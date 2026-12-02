@@ -1,0 +1,78 @@
+{
+  "at": "2026-12-02T03:07:21.112594+00:00",
+  "base": "c7d5cbcef9201c0dfed5d6399b09089d37bb503a",
+  "product_head": "81b13381cc9b413d474f35aea4c9ccf3aee32e68",
+  "head": "14557b33b539e445b2bb46e6d02946bcfa04f3e3",
+  "branch": "otz/pro03-next-r3-20261202",
+  "product_paths": {
+    "Source/Otzaria/Actions/Integration/ActionBackendCoordinatorFacade.swift": "930d6ce0bdf173c5cb45f7a2dc9181b65114d9b1",
+    "Source/Otzaria/Actions/Integration/ActionLiveBackendBridge.swift": "0092c05f88a275820a23c5ca2a4c0928dd1cf897",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionExecutor.swift": "16c7d2c3fc93e757e3633eaa439104a1367b3148"
+  },
+  "source_steps": [
+    {
+      "at": "2026-12-02T03:07:17.382541+00:00",
+      "donor": "adbdcd4e146ba498124e99ef75f0ed65847e3e3f",
+      "before": "c7d5cbcef9201c0dfed5d6399b09089d37bb503a",
+      "exit": 0,
+      "stderr": "",
+      "after": "bf869894762aed016fad6fa86d2502c33ab89cfc",
+      "stdout_sha256": "c60e7bd43df664c4de6953f466cca085d192253de47ecf9443ed2055ff5e713a"
+    },
+    {
+      "at": "2026-12-02T03:07:18.455370+00:00",
+      "donor": "c49aed1371dc906a8c690897dfc2b545be555b8f",
+      "before": "bf869894762aed016fad6fa86d2502c33ab89cfc",
+      "exit": 0,
+      "stderr": "",
+      "after": "cd8ee60632a0a114a9d0968cc4832295229973e0",
+      "stdout_sha256": "65910be6c230eec29625918599da0892705edb3477094ee58045f1f2e3e024a7"
+    },
+    {
+      "at": "2026-12-02T03:07:19.151740+00:00",
+      "donor": "1f0ef0e481aedf9581b362ad86fee00c4e25d880",
+      "before": "cd8ee60632a0a114a9d0968cc4832295229973e0",
+      "exit": 0,
+      "stderr": "",
+      "after": "81b13381cc9b413d474f35aea4c9ccf3aee32e68",
+      "stdout_sha256": "cce900eae08cc4325e77fbeb0da1a0105f520724647a59bc028dbe7e3b82e436"
+    }
+  ],
+  "evidence_steps": [
+    {
+      "at": "2026-12-02T03:07:20.191556+00:00",
+      "donor": "40273e6e9ea3666349cc3d28b2db4820cd13d6bd",
+      "before": "81b13381cc9b413d474f35aea4c9ccf3aee32e68",
+      "declared_added_paths": 208,
+      "exit": 0,
+      "stderr": "",
+      "after": "c23e65d88c48ed53f5907a1b39d4b6eeb6925025",
+      "stdout_sha256": "fe82f9554962328589412e2b3f7b63a0ebdea6fde40a51cba9218680a6a77678"
+    },
+    {
+      "at": "2026-12-02T03:07:20.556383+00:00",
+      "donor": "e82a38e9ed20ccf36fc9de1f09bcbb4edd7f5ecc",
+      "before": "c23e65d88c48ed53f5907a1b39d4b6eeb6925025",
+      "declared_added_paths": 15,
+      "exit": 0,
+      "stderr": "",
+      "after": "14557b33b539e445b2bb46e6d02946bcfa04f3e3",
+      "stdout_sha256": "f55a16f987070f714f80e0b4dfab37dfab02d1060ac556213893eb6b8021cef1"
+    }
+  ],
+  "review_sha256": "d5338623357b1bf51393ed588578502e094eb14b9a51115183d4f06d620319fb",
+  "frozen_h2_unchanged": true,
+  "new_tests": 0,
+  "native_executions": 0,
+  "current_source_metadata_rebound": false,
+  "current_app_or_sdk_admitted": false,
+  "published": false,
+  "original_intake_result_sha256": "044ca78a8a8064844d97a974ee9a4abb9621cf3aa30451f5311fdca22369f8a0",
+  "root_reviewed_upstream_main": "4203de5fd77beb119e5826e039be1a61325f7be0",
+  "upstream_all_three_paths_absent": true,
+  "upstream_fetched_ref_receipt": "UPSTREAM_REMOTE_REF.json",
+  "automatic_push_workflows_matching_candidate_branch_and_paths": 0,
+  "current_app_candidate_unchanged": "c7d5cbcef9201c0dfed5d6399b09089d37bb503a",
+  "source_gate_for_this_future_candidate": "PENDING_ORIGINAL_SOURCE_REBINDING_AND_GATE",
+  "native_acceptance_for_this_future_candidate": "NOT_RUN"
+}

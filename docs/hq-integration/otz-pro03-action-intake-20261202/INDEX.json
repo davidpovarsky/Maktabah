@@ -1,0 +1,35 @@
+{
+  "created_at": "2026-12-02T03:16:02.182885+00:00",
+  "files": [
+    {
+      "path": "EVIDENCE_RECONCILIATION.json",
+      "bytes": 5786,
+      "sha256": "1b97af38188cc1a099ce87d96f76f6de7d04b314b4045289ab5f31ef9b621760"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4045,
+      "sha256": "fe3e6d990e3d01056ac172284046128aa7965a627bd5aeebc42aa1e7fc7b2e95"
+    },
+    {
+      "path": "REVIEW.md",
+      "bytes": 16942,
+      "sha256": "d5338623357b1bf51393ed588578502e094eb14b9a51115183d4f06d620319fb"
+    },
+    {
+      "path": "ROOT_INTAKE.json",
+      "bytes": 3452,
+      "sha256": "04c4dbd2b8f1e06d79eb28a0f3480bbabfd6d9d89edb1ff1d3051bc7d51191ad"
+    },
+    {
+      "path": "UPSTREAM_AND_TRIGGER_READ.json",
+      "bytes": 25191,
+      "sha256": "2b7a7e2169bd4fe14ef2df6fca6f79badb92a24a84c70ae854ece2bef3f369d8"
+    },
+    {
+      "path": "UPSTREAM_REMOTE_REF.json",
+      "bytes": 1163,
+      "sha256": "e8d88d76f46ae4371e4d92256c312ae099985a595139e8aeaaea40b846a68c84"
+    }
+  ]
+}

@@ -1,0 +1,233 @@
+{
+  "upstream_remote_observed": "GitHub connected GET refs/heads/main at2026-12-02T03:10:33Z",
+  "upstream": {
+    "commit": {
+      "exit": 0,
+      "stdout": "4203de5fd77beb119e5826e039be1a61325f7be0\n84297735aae2abc831755c3bac57987ff07668a3\neac633bc469859573fdaaf7029d0a6ae68c21817\nchore: bump project version to 4.2.3 (build 198), update docs and zstd to version 1.6.0. (#163)\n",
+      "stderr": ""
+    },
+    "three_paths": {
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "ancestor": {
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  },
+  "workflow_tree": {
+    "exit": 0,
+    "stdout": "9ecbed095678306bc18f8cd39596fa06c0093fab\n",
+    "stderr": ""
+  },
+  "workflows": [
+    {
+      "path": ".github/workflows/cloudkit-schema.yml",
+      "sha256": "18fbe94d583c84f6f2e9924f5ffd1e4615fd691e6edef7e0e5d80ee7c876ec3a",
+      "trigger": "on:\n  workflow_dispatch:\n    inputs:\n      operation:\n        description: CloudKit schema operation\n        required: true\n        default: verify-production\n        type: choice\n        options:\n          - verify-production\n          - import-development\n"
+    },
+    {
+      "path": ".github/workflows/codeql.yml",
+      "sha256": "62240912bef82638f32722fb59e00a954beb33f6c9ed3c343468ce49152ec081",
+      "trigger": "on:\n  workflow_dispatch:\n"
+    },
+    {
+      "path": ".github/workflows/deploy-docs.yml",
+      "sha256": "74867b7b02e2e457bc5bda80a013fcdba3f84233dc713932896ff1882c8c9f75",
+      "trigger": "on:\n  push:\n    branches:\n      - main\n    paths:\n      - 'docs/**'\n      - 'mkdocs.yml'\n"
+    },
+    {
+      "path": ".github/workflows/ios-build-data-profile.yml",
+      "sha256": "7fcbb946be0140085c6c7655c51c3d700d1cd0dcb03323b19ac7c53a7cc60b8a",
+      "trigger": "on:\n  workflow_dispatch:\n    inputs:\n      data_profile:\n        description: Data profile to embed as the app default\n        required: true\n        default: production\n        type: choice\n        options:\n          - production\n          - miniTest10\n"
+    },
+    {
+      "path": ".github/workflows/ios-build.yml",
+      "sha256": "f6fec099024eaa4436ab493ddbd36ee298a20b350b75a78eba0815244560f792",
+      "trigger": "on:\n  workflow_dispatch:\n    inputs:\n      run_heavy_otzaria_acceptance:\n        description: Run the real production Swift download, resume, extraction and activation acceptance\n        required: false\n        default: false\n        type: boolean\n      run_corpus_acceptance:\n        description: Reindex the native-downloaded corpus (only when indexing semantics changed)\n        required: false\n        default: false\n        type: boolean\n      run_live_sefaria_smoke:\n        description: Run live Sefaria API and real smallest-package contract smoke\n        required: false\n        default: false\n        type: boolean\n"
+    },
+    {
+      "path": ".github/workflows/ios-testflight.yml",
+      "sha256": "673c1f72de9c24d53143c36dd18291a7363ad8d91671f295551d7193f783225b",
+      "trigger": "on:\n  workflow_dispatch:\n    inputs:\n      runner_route:\n        description: Runner routing only; original source, SDK, native, signing and release gates remain required\n        required: false\n        type: choice\n        default: standard\n        options:\n          - standard\n          - system-integration\n          - final-completion\n          - study-release\n      data_profile:\n        description: Data profile to embed as the app default\n        required: true\n        default: production\n        type: choice\n        options:\n          - production\n          - miniTest10\n      upload_to_testflight:\n        description: Validate and upload the exported IPA to App Store Connect/TestFlight\n        required: true\n        type: boolean\n        default: false\n      expected_sha:\n        description: Exact git commit SHA expected to be built and signed (fail-closed check)\n        required: false\n        type: string\n      ui_acceptance_run:\n        description: Completed full R27 real UI acceptance run for this exact candidate; mandatory before signing\n        required: true\n        type: string\n"
+    },
+    {
+      "path": ".github/workflows/live-activity-bridge.yml",
+      "sha256": "427678d3ae83c659912b2b009d0c8a5aed72027e6fd9f35ce300370a1690f4f6",
+      "trigger": "on:\n  workflow_run:\n    workflows:\n      - \"Apply ChavrusaText CloudKit Schema\"\n      - \"CodeQL Advanced\"\n      - \"iOS Build Data Profile IPA\"\n      - \"iOS Build\"\n      - \"Build Signed ChavrusaText iOS IPA and Upload to TestFlight\"\n      - \"Build miniTest10 Data Profile\"\n      - \"Build Otzaria Search Artifacts\"\n      - \"Otzaria Search Gates\"\n      - \"Jules PR Review\"\n      - \"Release Maktabah\"\n      - \"Swift Playgrounds Shared UI POC\"\n      - \"Upstream merge diagnostic 2026-09-04\"\n      - \"Upstream semantic merge and validation 2026-09-04\"\n      - \"Upstream resolved fast validation 2026-09-04\"\n      - \"Upstream resolved full validation 2026-09-04\"\n      - \"Build Zayit Demo Data\"\n      - \"Build Zayit Production Search Data\"\n      - \"Zayit Search Gates\"\n    types:\n      - in_progress\n      - completed\n"
+    },
+    {
+      "path": ".github/workflows/maktabah-batch-b-validation.yml",
+      "sha256": "0ec784852dcfac9f2af5a978a54d838a474482435a519e0d77e10ad15f337a57",
+      "trigger": "on:\n  push:\n    branches:\n      - \"validation/maktabah-batch-b-*\"\n      - \"validation/maktabah-build-8401-*\"\n  workflow_dispatch:\n"
+    },
+    {
+      "path": ".github/workflows/mini-test10-data-profile.yml",
+      "sha256": "9c7b6ab864f1c5c97925f0d840968d8c64beadf3680c620c192a286e820e8bc9",
+      "trigger": "on:\n  workflow_call:\n    inputs:\n      publish_release:\n        description: Publish the immutable miniTest10 release\n        required: true\n        type: boolean\n  workflow_dispatch:\n    inputs:\n      publish_release:\n        description: Publish the immutable miniTest10 release\n        required: true\n        type: boolean\n        default: true\n"
+    },
+    {
+      "path": ".github/workflows/otzaria-annotation-core194-combined-apple-v3.yml",
+      "sha256": "2299ef5aad8ea1b5e4bd6ea5109564939207f5cdcc3a1d6d21734820e565d286",
+      "trigger": "on:\n  push:\n    branches:\n      - codex/otzaria-annotation-core194-combined-apple-v3-20261120\n"
+    },
+    {
+      "path": ".github/workflows/otzaria-cloud-import-identity-apple.yml",
+      "sha256": "8e68ecbde26eafe64851ad38b546dffa5b36d8ac875a14a57d993a9949128ea7",
+      "trigger": "on:\n  push:\n    branches: [codex/otzaria-cloud-import-identity-apple-20261122]\n"
+    },
+    {
+      "path": ".github/workflows/otzaria-cold-search-core-validation.yml",
+      "sha256": "be5512a48abf51be945c0f7b901005bb591f72eb2785519a8906adf48e4c865b",
+      "trigger": "on:\n  push:\n    branches:\n      - codex/otzaria-cold-search-core-apple-v2-20261120\n"
+    },
+    {
+      "path": ".github/workflows/otzaria-cold-search-ownership-validation.yml",
+      "sha256": "a4d42f9cd085d9dc5b35d187d91f0ca986495e84236b22fa8d2cb0a4c5c13fb5",
+      "trigger": "on:\n  push:\n    branches:\n      - codex/otzaria-cold-search-ownership-v3-20261120\n"
+    },
+    {
+      "path": ".github/workflows/otzaria-completion-focused-native.yml",
+      "sha256": "39cb885a522f5c1a0f005d1c8910d5e363f7d5c0b2180f70b5b6a0737d4eb9b7",
+      "trigger": "on:\n  push:\n    branches: [codex/otzaria-native-package-cache-20261122]\n"
+    },
+    {
+      "path": ".github/workflows/otzaria-current-full-v40-native.yml",
+      "sha256": "56d05491713b9724bea882ce5603b73f0b2181f013aa18f6594a748e69a3ba62",
+      "trigger": "on:\n  workflow_dispatch:\n    inputs:\n      expected_sha:\n        description: Exact published source including final UI profile and qualified SDK admissions\n        required: true\n        type: string\n      reserved_other_bytes:\n        description: Explicit reservation for other disk growth; zero means no other concurrent growth\n        required: true\n        default: '0'\n        type: string\n      build_workspace_bytes:\n        description: Reviewed space for expanded SDKs, packages, DerivedData and temporary outputs, excluding compressed SDK archives\n        required: true\n        type: string\n"
+    },
+    {
+      "path": ".github/workflows/otzaria-current-miniapps-native.yml",
+      "sha256": "a9f0b93dc1b4cad9c9cd193b26ee24d6425fde87d4043a65643f312ca8bd307e",
+      "trigger": "on:\n  push:\n    branches:\n      - codex/otzaria-current-miniapps-native-20261129\n  workflow_dispatch:\n    inputs:\n      expected_sha:\n        description: Exact current source to build and exercise with the original MiniApps producer\n        required: true\n        type: string\n      runner_route:\n        description: Use the isolated final-completion Mac runner only after its registration and queue checks\n        required: false\n        type: choice\n        default: standard\n        options:\n          - standard\n          - final-completion\n"
+    },
+    {
+      "path": ".github/workflows/otzaria-final-native-push.yml",
+      "sha256": "a50a627c68a7b6c37d06a23dc644312c05e68d7314d12931010dcf7fb4f8db5e",
+      "trigger": "on:\n  push:\n    branches:\n      - codex/otzaria-final-native116-20261120\n"
+    },
+    {
+      "path": ".github/workflows/otzaria-final-release-push.yml",
+      "sha256": "e6c5df9ebf7d44398dd9ad323affa6539176add389c36ae2b7df19c35bf4a175",
+      "trigger": "on:\n  push:\n    branches:\n      - codex/otzaria-final-release114-20261120\n"
+    },
+    {
+      "path": ".github/workflows/otzaria-hanlin-live-native.yml",
+      "sha256": "cf2675f26984932c49014126314a45f9ce05b04c9f2286350f1ce00257685660",
+      "trigger": "on:\n  workflow_dispatch:\n  push:\n    branches: [codex/otzaria-hanlin-live-20261121]\n"
+    },
+    {
+      "path": ".github/workflows/otzaria-latest-multipart-components.yml",
+      "sha256": "e1c0d5ec840930a68deafd40db8b3694f8547bc63384a559776ff16930d684ff",
+      "trigger": "\"on\":\n  push:\n    branches: [codex/otzaria-latest-multipart-20261123]\n    paths:\n      - \".github/workflows/otzaria-latest-multipart-components.yml\"\n      - \"Tests/HQ/latest-multipart/**\"\n      - \"Source/Otzaria/Bootstrap/**\"\n      - \"Source/Otzaria/DataProfiles/**\"\n      - \"Source/Otzaria/Core/OtzariaDatabaseAccessController.swift\"\n"
+    },
+    {
+      "path": ".github/workflows/otzaria-library-query-apple.yml",
+      "sha256": "6daec499501e9500b8c84790212ba69e9480c8bdf0f84ab58bde0a754a22fad2",
+      "trigger": "on:\n  push:\n    branches:\n      - codex/otzaria-library-query-apple-20261129\n"
+    },
+    {
+      "path": ".github/workflows/otzaria-local-annotation-cloud-apple.yml",
+      "sha256": "3cdc4d9faa08c79ce7b66effbcd0dc0920030338b3dd7316974369b44a6abc4f",
+      "trigger": "on:\n  push:\n    branches:\n      - codex/otzaria-local-annotation-cloud-apple-reviewed-20261120\n"
+    },
+    {
+      "path": ".github/workflows/otzaria-local-annotation-editor-apple.yml",
+      "sha256": "c44d4a954e46dbc01475647d152c84f3d7c2a0640dbd6701f2e8cb40a73bb099",
+      "trigger": "on:\n  push:\n    branches:\n      - codex/otzaria-local-annotation-editor-apple-reviewed-v2-20261120\n"
+    },
+    {
+      "path": ".github/workflows/otzaria-native-creation-fence-apple.yml",
+      "sha256": "2405ecdc66c5a9e5537d2e29d5dc58978c0d30a4111da32393cd236d46d8faf7",
+      "trigger": "on:\n  push:\n    branches: [codex/otzaria-native-creation-fence-apple-20261122]\n"
+    },
+    {
+      "path": ".github/workflows/otzaria-native98-commentary-evidence.yml",
+      "sha256": "04b63203f554b17c495a1d1ded1cc44e1868ce2cc794a73159b8f52046d2fbe3",
+      "trigger": "on:\n  push:\n    branches: [codex/otzaria-native98-commentary-evidence-20261120]\n"
+    },
+    {
+      "path": ".github/workflows/otzaria-original-editor-stageb-native.yml",
+      "sha256": "4b23096007c715e673c2d31297a3984ad995e77dc95754f47fa6a10e282ac146",
+      "trigger": "on:\n  push:\n    branches: [codex/otzaria-original-editor-stageb-20261123]\n"
+    },
+    {
+      "path": ".github/workflows/otzaria-reader-groups-full-v32.yml",
+      "sha256": "5a2725cdd632a182669719cd0410a8d120a4fd9168882a73041e5a7d8312723c",
+      "trigger": "on:\n  push:\n    branches: [codex/otzaria-reader-groups-full-v32-20261123]\n    paths:\n      - 'Source/**'\n      - 'Maktabah-iOSUITests/**'\n      - 'Scripts/CI/reader-groups100-focused-native*'\n      - 'Scripts/CI/library-morph-focused-native*'\n      - 'Scripts/CI/native-cohort-artifacts.py'\n      - 'Scripts/CI/reader-full-v32-ui-observation*'\n      - 'docs/hq-integration/reader-full-v32-ui-observation-20261123/FullV32ObservationCatalog.swift'\n      - 'Scripts/CI/hq-stage2-focused-apple.inputs.json'\n      - '.github/workflows/otzaria-reader-groups-full-v32.yml'\n"
+    },
+    {
+      "path": ".github/workflows/otzaria-release96-capture-evidence.yml",
+      "sha256": "c8a8746e37de38250ae365e4445a0ad9c02b589aa3e3cb5824f4af060c420179",
+      "trigger": "on:\n  push:\n    branches: [codex/otzaria-release96-capture-evidence-20261120]\n"
+    },
+    {
+      "path": ".github/workflows/otzaria-search-artifacts.yml",
+      "sha256": "1892385d84e82f3742ce0b0690254fa1832736cccc14981ef906953e95ee3acd",
+      "trigger": "on:\n  workflow_call:\n    inputs:\n      native_existing_v32:\n        description: Run original full v32 app installation/query/relaunch only; never publish\n        required: false\n        type: boolean\n        default: false\n      native_expected_sha:\n        description: Exact reviewed workflow and application checkout for native v32 mode\n        required: false\n        type: string\n        default: \"\"\n      publish_release:\n        description: Publish verified package as a dedicated public data release\n        required: true\n        type: boolean\n      existing_release_tag:\n        description: Verify an existing artifact release without rebuilding the corpus\n        required: false\n        type: string\n        default: \"\"\n      repair_manifest_layout:\n        description: Republish an existing package with corrected extracted-file metadata\n        required: false\n        type: boolean\n        default: false\n  workflow_dispatch:\n    inputs:\n      native_existing_v32:\n        description: Run original full v32 app installation/query/relaunch only; never publish\n        required: false\n        type: boolean\n        default: false\n      native_expected_sha:\n        description: Exact reviewed workflow and application checkout for native v32 mode\n        required: false\n        type: string\n        default: \"\"\n      publish_release:\n        description: Publish verified package as a dedicated public data release\n        required: true\n        type: boolean\n        default: false\n      source_release_tag:\n        description: Target Otzaria/SeforimLibrary release tag (e.g. v32-20261010190601, or latest)\n        required: false\n        type: string\n        default: \"v32-20261010190601\"\n      existing_release_tag:\n        description: Verify an existing artifact release without rebuilding the corpus\n        required: false\n        type: string\n        default: \"\"\n      repair_manifest_layout:\n        description: Republish an existing package with corrected extracted-file metadata\n        required: false\n        type: boolean\n        default: false\n"
+    },
+    {
+      "path": ".github/workflows/otzaria-search-gates.yml",
+      "sha256": "b518b98ae6123a05e0b99fe886cce5754d4b808921d109655b93d9ee926ecb84",
+      "trigger": "on:\n  workflow_dispatch:\n    inputs:\n      build_search_artifacts:\n        description: Run the full-corpus prebuilt search artifact workflow\n        required: true\n        type: boolean\n        default: false\n      publish_release:\n        description: Publish the verified artifact as a public data release\n        required: true\n        type: boolean\n        default: true\n      verify_release_tag:\n        description: Verify an existing prebuilt release without rebuilding the corpus\n        required: false\n        type: string\n        default: \"\"\n      repair_manifest_layout:\n        description: Republish an existing package with corrected extracted-file metadata\n        required: false\n        type: boolean\n        default: false\n  push:\n    branches:\n      - \"codex/otzaria-search-upgrade-clean\"\n    paths: &otzaria_paths\n      - \"Source/Otzaria/**\"\n      - \"Source/iOS/MaktabahApp.swift\"\n      - \"Source/iOS/Managers/BootstrapManager.swift\"\n      - \"Source/iOS/Views/Bootstrap/BootstrapView.swift\"\n      - \"Source/iOS/Views/iPadLayout.swift\"\n      - \"Source/View/CoreDownloadProgressView.swift\"\n      - \"Source/Core/Database/ZstdShim.swift\"\n      - \"Maktabah.xcodeproj/project.pbxproj\"\n      - \"Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved\"\n      - \"Vendor/OtzariaSearchEngine/**\"\n      - \"Vendor/OtzariaBootstrapTests/**\"\n      - \"Vendor/ZayitSearchPort/**\"\n      - \"Scripts/CI/**\"\n      - \"Scripts/run-otzaria-corpus-acceptance.sh\"\n      - \"Scripts/run-otzaria-native-bootstrap-acceptance.sh\"\n      - \".github/workflows/otzaria-search-gates.yml\"\n      - \".github/workflows/ios-build.yml\"\n  pull_request:\n    paths: *otzaria_paths\n  schedule:\n    - cron: \"17 4 * * 1\"\n"
+    },
+    {
+      "path": ".github/workflows/otzaria-ui-sdk-intermediate.yml",
+      "sha256": "e67d8e97c13b3073fa4600d9826fdbcb43654187ed3195a208a52606a293a4ff",
+      "trigger": "on:\n  push:\n    branches:\n      - codex/otzaria-ui-sdk-intermediate-20261120\n"
+    },
+    {
+      "path": ".github/workflows/pr-build.yml",
+      "sha256": "30fd9692b51536cbe81937d6494ee8eb245062645f97c5b258a54ff0c886c07a",
+      "trigger": "on:\n  pull_request:\n    branches: [ \"main\" ]\n    types: [opened, synchronize, reopened]\n  workflow_dispatch:\n"
+    },
+    {
+      "path": ".github/workflows/pr-review.yml",
+      "sha256": "a3c278e19f131c53ab5c269e95a6f485cd5190c3dd51c34ac9613aad90683e23",
+      "trigger": "on:\n  pull_request:\n    types: [opened, synchronize, reopened, ready_for_review]\n    paths:\n      - 'Source/**'\n      - 'Maktabah.xcodeproj/**'\n      - 'ci_scripts/**'\n      - '.github/**'\n      - 'docs/**'\n      - 'mkdocs.yml'\n      - 'Package.swift'\n"
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "sha256": "43ba6f396bb6e637785fb01089ca2305a951ac5a3a0dc7e894969e73d61d40a4",
+      "trigger": "on:\n  push:\n    tags:\n      - \"v*\"\n      - \"V*\"\n  workflow_dispatch:\n    inputs:\n      tag:\n        description: \"Tag to release (leave blank for test build)\"\n        required: false\n        type: string\n      test_build_only:\n        description: \"Test build only (skip Release and Pages deployment)\"\n        required: false\n        type: boolean\n        default: false\n      skip_deployment:\n        description: \"Skip deploying appcast to GitHub Pages\"\n        required: false\n        type: boolean\n        default: false\n"
+    },
+    {
+      "path": ".github/workflows/sefaria-embedded-validation.yml",
+      "sha256": "5cc3dd733e0cfbd019e96a3285fdec779d0aa7a6d58f75e3d03ff1990dac0a3e",
+      "trigger": "on:\n  push:\n    branches:\n      - \"experiment/sefaria-mobile-original-embedded-*\"\n  workflow_dispatch:\n    inputs:\n      run_simulator_tests:\n        description: Run full iPad Simulator tests\n        required: true\n        type: boolean\n        default: true\n      runner_route:\n        description: Runner routing only; original source, SDK, native, signing and release gates remain required\n        required: false\n        type: choice\n        default: standard\n        options:\n          - standard\n          - system-integration\n          - final-completion\n          - study-release\n      validation_runner:\n        description: Xcode 27 acceptance, or macOS 26 SDK diagnostics (cannot satisfy iPadOS 27 gate)\n        required: true\n        type: choice\n        default: xcode-27\n        options:\n          - xcode-27\n          - macos-26\n      source_ref:\n        description: Optional immutable baseline SHA for original-app visual comparison; empty builds this commit\n        required: false\n        type: string\n        default: ''\n      run_production_release:\n        description: After the Debug UI matrix, validate a Release binary over the full native production corpus\n        required: true\n        type: boolean\n        default: false\n      ui_sdk_check_only:\n        description: Only check XCTest SDK compilation and portable workspace contracts; no app/runtime acceptance\n        required: true\n        type: boolean\n        default: false\n      books_updates_check_only:\n        description: Only run disposable Books Updates safety fixtures and Apple SDK typecheck; no app/device acceptance\n        required: false\n        type: boolean\n        default: false\n      hq_stage2_focused:\n        description: One unsigned integrated iOS app build with immutable prebuilt inputs; no runtime or data\n        required: true\n        type: boolean\n        default: false\n      hq_stage2_expected_sha:\n        description: Exact 40-character isolated commit required for focused app or R27 runtime mode\n        required: false\n        type: string\n        default: ''\n      runtime27_mode:\n        description: Manual R27 probe, Native/Release, or complete Apple Foundation TOC transport55 only; no distribution\n        required: true\n        type: choice\n        default: 'off'\n        options:\n          - 'off'\n          - probe\n          - ui\n          - release\n          - toc-transport\n      study_source_asset:\n        description: 'Required for release: JSON descriptor of sealed genuine three-provider draft-release asset (repository, release_id, asset_id, bytes, sha256)'\n        required: false\n        type: string\n        default: ''\n      ui_diagnostic_cases:\n        description: Optional exact Suite/testMethod diagnostics (phone suite on iPhone, others on 11-inch); never satisfies the full matrix or Release gate\n        required: false\n        type: string\n        default: ''\n"
+    },
+    {
+      "path": ".github/workflows/upstream-boundary-guard.yml",
+      "sha256": "717080cb78f128094de92b29ce69bbd5fcb3b3c4baf812e1f63140bbd2bfdb43",
+      "trigger": "on:\n  pull_request:\n    branches: [ \"main\", \"dev\", \"sync/**\" ]\n  push:\n    branches: [ \"main\", \"dev\", \"sync/**\" ]\n  workflow_dispatch:\n    inputs:\n      base_ref:\n        description: 'Approved baseline commit SHA'\n        required: false\n        default: 'c8defbf812d34dd22ea1b7b63b1a356c0e96fa8f'\n"
+    },
+    {
+      "path": ".github/workflows/upstream-resolved-fast-validation-2026-09-04.yml",
+      "sha256": "c345a228e395a020fb2ed43c313cb16cfbc321088d9e1cce06cf9493a4b3612b",
+      "trigger": "on:\n  workflow_dispatch:\n  push:\n    branches:\n      - codex/upstream-main-sync-2026-09-04-resolved\n    paths:\n      - .github/workflows/upstream-resolved-fast-validation-2026-09-04.yml\n      - Maktabah.xcodeproj/**\n      - Source/**\n"
+    },
+    {
+      "path": ".github/workflows/upstream-resolved-validation-2026-09-04.yml",
+      "sha256": "152daa90e94ab32b377287fbf2037ff5b8da514ff80284dbf7451c6ebccd0f97",
+      "trigger": "on:\n  workflow_dispatch:\n  push:\n    branches:\n      - codex/upstream-main-sync-2026-09-04-resolved\n    paths:\n      - .github/workflows/upstream-resolved-validation-2026-09-04.yml\n      - Maktabah.xcodeproj/**\n      - Source/**\n      - Vendor/**\n      - Scripts/**\n"
+    },
+    {
+      "path": ".github/workflows/zayit-demo-data.yml",
+      "sha256": "0a242a0463a9a99d410546d63980dced9309d42b8dd9d20f4b668837d0a1ba70",
+      "trigger": "on:\n  workflow_dispatch:\n"
+    },
+    {
+      "path": ".github/workflows/zayit-production-data.yml",
+      "sha256": "c91c60409b09c302589bc9baf97374501aacf99475479ed9e7962678440def25",
+      "trigger": "on:\n  workflow_dispatch:\n    inputs:\n      source_commit:\n        description: Exact Maktabah commit containing the builder/schema\n        required: true\n        type: string\n      database_tag:\n        description: Target Otzaria/SeforimLibrary release tag (e.g. v32-20261010190601, or latest)\n        required: false\n        type: string\n        default: \"v32-20261010190601\"\n      publish_release:\n        description: Publish the verified package as GitHub Release assets\n        required: true\n        type: boolean\n        default: false\n  push:\n    branches:\n      - codex/search-data-unification-parity\n"
+    },
+    {
+      "path": ".github/workflows/zayit-search-gates.yml",
+      "sha256": "e6aaf1178cdc490d6093aa6d852414e4272286233233d00b5ba8418592567f5c",
+      "trigger": "on:\n  workflow_dispatch:\n  pull_request:\n    paths:\n      - \"Vendor/ZayitSearchPort/**\"\n      - \".github/workflows/zayit-search-gates.yml\"\n  push:\n    paths:\n      - \"Vendor/ZayitSearchPort/**\"\n      - \".github/workflows/zayit-search-gates.yml\"\n"
+    }
+  ],
+  "native_started": false
+}

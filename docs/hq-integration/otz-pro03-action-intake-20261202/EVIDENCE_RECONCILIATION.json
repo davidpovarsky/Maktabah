@@ -1,0 +1,124 @@
+{
+  "schema": "otz-pro03-action-evidence-reconciliation-v1",
+  "observed_at": "2026-12-02T03:02:09.947671+00:00",
+  "review_scope": "Read-only retained original receipts, exact Git source hashes and original source semantics; no controls/builds rerun",
+  "manifest_artifacts_hash_matched": 204,
+  "public_identity": {
+    "counts": {
+      "affectedExecuted": 2,
+      "affectedPassed": 2,
+      "initialExecuted": 55,
+      "initialFailed": 2,
+      "initialPassed": 53,
+      "uniqueCovered": 55
+    },
+    "retained_initial_status": "FAIL",
+    "targeted_status": "PASS",
+    "coverage_receipt_sha256": "6b6fbc355af635644e4bf03522237e2aa3b7e1f56974cc308b657b0675e63571",
+    "initial_receipt_sha256": "6e3dcd38abe66f1fca58a46a65550112ecbe31f0c1244ef70cee7570449dd33d",
+    "targeted_receipt_sha256": "d165a291b46d655681a0a35583c3dbd21782ade3ba83bfb4101991e7d8cdb2cd",
+    "only_changed_control_inputs": [
+      "Tests/HQ/system-integration/otzaria-public-identity/ActionOtzariaPublicIdentityFixtures.swift",
+      "Tests/HQ/system-integration/otzaria-public-identity/run_controls.py"
+    ],
+    "production_and_generated_code_unchanged": true,
+    "real_core_dependency_reused": {
+      "inputs": 31,
+      "receiptSHA256": "6a2451006c30ffe256c3ff945f6114b55d6d6e397dbafa8891e61afbc6da3503",
+      "reused": true
+    },
+    "dependency_difference_for_three_path_candidate": "Only ActionExecutor changes to independently reviewed 1f0. These 55 controls invoke CatalogActionResolver/facade, not ActionExecutor.execute; receipt remains original executed binary evidence, not a new combined run."
+  },
+  "section_contract": {
+    "candidate_unique_passed": 24,
+    "baseline_unique_passed": 20,
+    "baseline_unique_failed": 4,
+    "initial_candidate_passed": 22,
+    "initial_candidate_failed": 2,
+    "targeted_candidate_passed": 2,
+    "coverage_receipt_sha256": "758d4504e285515d8110617075993267a0a7108eefa01eff7cd09360a785d723",
+    "initial_receipt_sha256": "615861597885179ef1bd5a428bcc02e79c4a1d8a8f36b9402a95428b3fa9a479",
+    "targeted_receipt_sha256": "bbd77326c87672d1f8bdfc42a06ce39a9161668311e555b1d8e1507cb7eb05e1",
+    "core_build_receipt_sha256": "a0d166182de4b7bd02b20edcd9ca7f0690ab1f0395d7bfa925771a3d934b2ea1",
+    "candidate_object_sha256": "dedf26a556bbf2f601bb72a5762bb2e00055e136ffe9b02401a3ce89f0865197",
+    "core_source_resource_inputs": 38,
+    "all_core_inputs_equal": true
+  },
+  "original_default32": {
+    "receipt_sha256": "d5268e14bc40da710978191a74aa414718cdb77833537cc612b1507454aed032",
+    "actual_result": {
+      "controls": [
+        {
+          "name": "public sourceText default bound accepts actual shorter focused suffix",
+          "status": "PASS"
+        }
+      ],
+      "failed": 0,
+      "native_runtime_executed": false,
+      "passed": 1,
+      "public_route_presented": false,
+      "scope": "original SQLite reading/provider/mapper/identity consumers; explicit platform boundaries"
+    },
+    "actual_sqlite_and_original_reading_unit_service": true,
+    "fixture_database_contains_user_data": false,
+    "exact_c49_two_source_inputs": true,
+    "exact_1f0_core_object": true,
+    "matched_original_inputs": 27,
+    "total_original_inputs": 33,
+    "h2_closure_differences": [
+      {
+        "path": "Source/ChavrusaText/SystemIntegration/Background/Integration/MaktabahBackgroundLibraryService.swift",
+        "sha256": "99d5b908143761873048e879d5ad7f647e616605630d5ad49f5d85a48cc2f26d",
+        "candidate_head": "c7d5cbcef9201c0dfed5d6399b09089d37bb503a",
+        "candidate_sha256": "b93c5812cc09fdbdd7b9c63897675021d7ee68ef7690896f71e9cd6b95970480",
+        "match": false,
+        "present": true
+      },
+      {
+        "path": "Source/ChavrusaText/SystemIntegration/Spotlight/Routing/MaktabahSpotlightRouter.swift",
+        "sha256": "7a09708b9670bcd2898b3cda9be277a47cef815a3cb82d7501bbb4f2058a79fb",
+        "candidate_head": "c7d5cbcef9201c0dfed5d6399b09089d37bb503a",
+        "candidate_sha256": null,
+        "match": false,
+        "present": false
+      },
+      {
+        "path": "Source/LibraryBackend/LibraryBackendProtocols.swift",
+        "sha256": "c44d8268c1dfb60ebb2570639ae7b4fc9f8667153cdc6816f77d62e5213b9582",
+        "candidate_head": "c7d5cbcef9201c0dfed5d6399b09089d37bb503a",
+        "candidate_sha256": "178a997bb5f5caba505b38d6ba83238244737556909ca4bd326547a393bbeae1",
+        "match": false,
+        "present": true
+      },
+      {
+        "path": "Source/Otzaria/Compatibility/OtzariaGenericBackendAdapter.swift",
+        "sha256": "846c645ac89dfa5517f8de13b82a593b7869f1983191e17517344d317ced514b",
+        "candidate_head": "c7d5cbcef9201c0dfed5d6399b09089d37bb503a",
+        "candidate_sha256": "567efe8a5379ed313a0c263222cd76d7f6f89810cc0573d0b577271a1033901c",
+        "match": false,
+        "present": true
+      },
+      {
+        "path": "Source/Sefaria/Reading/SefariaHybridCatalogStore.swift",
+        "sha256": "b84d5813a083aa056957dde38145219dac22e724e5f72ef902d6a7d7abd8d690",
+        "candidate_head": "c7d5cbcef9201c0dfed5d6399b09089d37bb503a",
+        "candidate_sha256": "9e5fb6bdaad8f76130725529fcf1121c2360d589b5715ef1d33138f9cef1aa64",
+        "match": false,
+        "present": true
+      },
+      {
+        "path": "Tests/HQ/system-integration/spotlight/BackgroundCatalogProviderBoundary.swift",
+        "sha256": "89a657aea71fecea224a32a3c448a2dcf7cb44c0eb20b812bf63379d7aeeac6d",
+        "candidate_head": "c7d5cbcef9201c0dfed5d6399b09089d37bb503a",
+        "candidate_sha256": null,
+        "match": false,
+        "present": false
+      }
+    ],
+    "h2_or_future_combined_service_qualified": false
+  },
+  "functional_tests_executed_by_reviewer": 0,
+  "builds_executed_by_reviewer": 0,
+  "native_executions_by_reviewer": 0,
+  "product_source_edits_by_reviewer": 0
+}
