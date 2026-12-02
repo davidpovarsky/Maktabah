@@ -2,6 +2,8 @@
 import SwiftUI
 import TorahInspectorCore
 import TorahInspectorUI
+import HanlinHostContracts
+import OtzariaActionCore
 #if DEBUG
 import CryptoKit
 import Darwin
@@ -14,6 +16,7 @@ struct OtzariaReaderSourcesInspectorHost: View {
     var navigationManager: iOSNavigationManager
     @Binding var inspectorSession: MaktabahTorahInspectorSession
     @Binding var selectedTool: TorahStudyTool
+    @Binding var selectedToolID: TorahStudyToolID
     let showsCloseButton: Bool
     let chrome: TorahInspectorChrome
     var contentID: UUID = UUID()
@@ -23,6 +26,9 @@ struct OtzariaReaderSourcesInspectorHost: View {
     var nativeSheet: NativeStudySheetContent? = nil
     var nativeNavigation: MaktabahNativeInspectorWorkspace? = nil
     @ObservedObject private var backendCoordinator = BackendCoordinator.shared
+    @Environment(\.otzariaHanlinChatOwner) private var hanlinOwner
+    var hanlinPresenter: OtzariaHanlinInspectorPresenter? = nil
+    var hanlinScope: OtzariaHanlinInspectorScope? = nil
 
     var body: some View {
         @Bindable var viewModel = viewModel
@@ -39,6 +45,12 @@ struct OtzariaReaderSourcesInspectorHost: View {
             } else {
                 EmptyView()
             }
+        }
+        .onChange(of: selectedTool) { _, value in
+            if selectedToolID != value.toolID { selectedToolID = value.toolID }
+        }
+        .onChange(of: nativeSheet?.isPeek) { _, peek in
+            if peek == true, selectedToolID == .ai { extensibleTool.wrappedValue = selectedTool.toolID }
         }
         .onChange(of: backendCoordinator.generation, initial: true) { previous, current in
             // This observer belongs to the host, including its hidden branch.
@@ -78,6 +90,15 @@ struct OtzariaReaderSourcesInspectorHost: View {
             }
         }
         .background {
+            if let hanlinPresenter, let hanlinScope {
+                ReaderSceneIdentityReader(observeWindow: { view, window in
+                    hanlinPresenter.observeSource(view, window: window,
+                        presentationID: hanlinScope.presentationID)
+                }, resolve: { _ in })
+                .frame(width: 0, height: 0).allowsHitTesting(false).accessibilityHidden(true)
+            }
+        }
+        .background {
             if let nativeNavigation {
                 let context = MaktabahNativeInspectorSelection.HostContext(
                     session: inspectorSession, repository: inspectorSession.repository, selection: selection,
@@ -94,26 +115,29 @@ struct OtzariaReaderSourcesInspectorHost: View {
         let originalNavigation = MaktabahNativeInspectorSelection.HostContext(
             session: inspectorSession, repository: repository, selection: selection,
             contentID: contentID, expandOriginalPeek: nativeSheet.map { original in { original.expand() } })
+        var actions = TorahInspectorHostActions(
+            onClose: closeOriginalInspector,
+            onOpenInNewTab: { selection in
+                guard let locator = inspectorSession.locator(for: selection) else { return }
+                navigationManager.openTorahInspectorLocationInNewTab(locator)
+            },
+            onAddNote: onAddNote, onOpenNote: onOpenNote, onDeleteNote: onDeleteNote,
+            showsCloseButton: showsCloseButton
+        )
+        actions.ai = aiCapability(selection: selection, session: originalSession, repository: repository)
         return TorahInspectorUI.TorahInspectorView(
                 repository: repository,
                 selection: selection,
                 entryMode: .relationships,
                 chrome: chrome,
-                selectedTool: $selectedTool,
+                selectedTool: extensibleTool,
+                configuration: .legacy,
                 presentationOptions: nativeSheet != nil
                     ? .init(showsStudyToolsTitle: false, showsSelectedSegmentTitle: false, usesMinimalChrome: true)
                     : (ChavrusaTextReaderUI.isEnabled
                         ? .init(showsStudyToolsTitle: false, showsSelectedSegmentTitle: false)
                         : .init()),
-                onClose: closeOriginalInspector,
-                onOpenInNewTab: { selection in
-                    guard let locator = inspectorSession.locator(for: selection) else { return }
-                    navigationManager.openTorahInspectorLocationInNewTab(locator)
-                },
-                onAddNote: onAddNote,
-                onOpenNote: onOpenNote,
-                onDeleteNote: onDeleteNote,
-                showsCloseButton: showsCloseButton
+                actions: actions
             )
             .torahInspectorNavigation(nativeNavigation?.hooks(context: originalNavigation))
             .id(ObjectIdentifier(repository))
@@ -154,6 +178,136 @@ struct OtzariaReaderSourcesInspectorHost: View {
                 }
             }
             #endif
+    }
+
+
+    @MainActor
+    private func aiCapability(selection: TorahInspectorSelection,
+                              session: MaktabahTorahInspectorSession,
+                              repository: TorahInspectorRepository) -> TorahInspectorAICapability? {
+        guard let owner = hanlinOwner, let presenter = hanlinPresenter, let scope = hanlinScope,
+              nativeSheet?.isPeek != true else { return nil }
+        let reader = viewModel
+        let generation = backendCoordinator.generation
+        let backend = backendCoordinator.activeBackendID
+        let mode = reader.currentReaderTextMode
+        let section = reader.backendSection?.locator.persistenceKey
+        let selected = reader.selectedSegmentLocator?.persistenceKey
+        let lineID = reader.otzariaSelectedLineAnchor?.id
+        let tabs = navigationManager.openTabs.filter { $0.id == navigationManager.activeTabId && $0.viewModel === reader }
+        let originalTab = tabs.count == 1 ? tabs[0] : nil
+        let originalTabID = originalTab?.id
+        let originalBookBackend = originalTab?.book.backendLocator?.backend
+        let originalWorkKey = originalTab?.book.backendLocator?.workKey
+        let originalPath = originalTab?.book.backendSearchPath
+        let originalBookID = originalWorkKey.flatMap(MaktabahTorahInspectorFormatting.otzariaBookID(from:))
+        let originalZayit = navigationManager.unifiedSearchSession.zayitSession
+        let values: [String?] = [
+            String(describing: ObjectIdentifier(reader)), String(describing: ObjectIdentifier(session)),
+            String(describing: ObjectIdentifier(repository)), contentID.uuidString,
+            String(generation), String(describing: backend), String(describing: mode.rawValue),
+            section, selected, lineID.map { String($0) }, selection.id,
+            originalTabID.map { String(describing: $0) },
+            originalBookBackend.map { String(describing: $0) }, originalWorkKey, originalPath,
+            String(describing: ObjectIdentifier(originalZayit)),
+        ]
+        guard let sourceKey = try? JSONEncoder().encode(values) else { return nil }
+        let validateCapturedSource: @MainActor @Sendable () throws -> Void = {
+            guard let originalTabID,
+                  inspectorSession === session, inspectorSession.repository === repository,
+                  navigationManager.activeTabId == originalTabID,
+                  navigationManager.activeReaderViewModel === reader,
+                  backendCoordinator.generation == generation, backendCoordinator.activeBackendID == backend,
+                  reader.currentReaderTextMode == mode,
+                  (reader.backendSection?.locator.persistenceKey).map({ Data($0.utf8) }) == section.map({ Data($0.utf8) }),
+                  (reader.selectedSegmentLocator?.persistenceKey).map({ Data($0.utf8) }) == selected.map({ Data($0.utf8) }),
+                  reader.otzariaSelectedLineAnchor?.id == lineID,
+                  navigationManager.unifiedSearchSession.zayitSession === originalZayit else {
+                throw HanlinHostError.staleContext
+            }
+            let current = navigationManager.openTabs.filter { $0.id == originalTabID }
+            guard current.count == 1, current[0].viewModel === reader,
+                  current[0].book.backendLocator?.backend == originalBookBackend,
+                  (current[0].book.backendLocator?.workKey).map({ Data($0.utf8) }) == originalWorkKey.map({ Data($0.utf8) }),
+                  current[0].book.backendSearchPath.map({ Data($0.utf8) }) == originalPath.map({ Data($0.utf8) }) else {
+                throw HanlinHostError.staleContext
+            }
+        }
+        let validateSource: @MainActor @Sendable () throws -> Void = {
+            try validateCapturedSource()
+            try scope.validateOriginalSource()
+            try validateCapturedSource()
+        }
+        return TorahInspectorAICapability(
+            id: presenter.id.uuidString + ":" + scope.presentationID.uuidString,
+            onContextRetired: { presenter.contextRetired($0) }
+        ) { context in
+            OtzariaHanlinInspectorChat(owner: owner, presenter: presenter, context: context,
+                scope: scope, sourceKey: sourceKey, validateSource: validateSource,
+                prepareOriginalTools: { identity, host in
+                    // This callback runs only AFTER the original current-work
+                    // consent/connection activation, before the first catalog.
+                    // Identity comes from the actual original Book, not a title
+                    // or a model-provided expected source.
+                    guard backend == .otzaria, originalBookBackend == .otzaria,
+                          context.focus.selection.providerID.utf8.elementsEqual(OtzariaCorpusIdentity.providerID.utf8),
+                          let originalBookID, let originalWorkKey, let originalPath,
+                          originalWorkKey.utf8.elementsEqual("book:\(originalBookID)".utf8) else {
+                        throw HanlinHostError.denied
+                    }
+                    let stableBookID = OtzariaCorpusIdentity.stableBookID(bookID: originalBookID, filePath: originalPath)
+                    let validateMountedSource: @MainActor @Sendable () throws -> Void = {
+                        try context.validate()
+                        try validateSource()
+                        try presenter.validateMountedContext(context.id)
+                        try context.validate()
+                        try presenter.validateMountedContext(context.id)
+                    }
+                    try validateMountedSource()
+                    await session.prepareProviderRegistry(zayit: originalZayit)
+                    try Task.checkCancellation()
+                    try validateMountedSource()
+                    guard let registry = session.providerRegistry else { throw HanlinHostError.staleContext }
+                    let validateRegistry: @MainActor @Sendable () throws -> Void = {
+                        try validateMountedSource()
+                        guard session.providerRegistry === registry else { throw HanlinHostError.staleContext }
+                    }
+                    let installation = try OtzariaHanlinTorahInstallation(registry: registry,
+                        workRef: ActionWorkRef(backend: .otzaria, workKey: originalWorkKey),
+                        validateSource: validateRegistry,
+                        resolveReference: { reference in
+                            try validateRegistry()
+                            let address = try OtzariaCorpusAddress(reference: reference)
+                            // Refuse another book BEFORE the shared registry can
+                            // read it; the original Core independently checks the
+                            // numeric work grant and bounds the returned source.
+                            let count = address.endLine - address.startLine + 1
+                            guard address.bookID == originalBookID, (1...100).contains(count) else {
+                                throw HanlinHostError.denied
+                            }
+                            return try OtzariaHanlinTorahReference(
+                                locator: ActionTextRef(backend: .otzaria, workKey: originalWorkKey,
+                                                       position: .legacyLine(Int64(address.startLine))),
+                                maximumSegments: count, stableBookID: stableBookID)
+                        })
+                    try await host.installReadOnlyTorah(installation, for: identity)
+                    try Task.checkCancellation()
+                    try validateRegistry()
+                },
+                presentation: owner.presentation, isPresented: owner.isPresented,
+                canAdmit: owner.canAdmitInspector)
+        }
+    }
+
+    private var extensibleTool: Binding<TorahStudyToolID> {
+        Binding(get: { selectedToolID }, set: { value in
+            // The original legacy binding invalidates its own tool witness.
+            // AI has no fabricated legacy value, so invalidate that same
+            // witness explicitly before changing the actual visible tool.
+            if let original = TorahStudyTool(rawValue: value.rawValue) { selectedTool = original }
+            else { nativeNavigation?.originalWillChange(.tool) }
+            selectedToolID = value
+        })
     }
 
     private func closeOriginalInspector() {

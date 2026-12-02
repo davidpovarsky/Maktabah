@@ -330,6 +330,9 @@ final class OtzariaHanlinChatSession: Identifiable {
     @ObservationIgnored private let onConnectionConfigured: @MainActor (UUID) throws -> Void
     @ObservationIgnored private let onRequestReadConnection: @MainActor (OtzariaHanlinConnectionRequest, OtzariaHanlinCurrentWorkReadScope) throws -> Void
     @ObservationIgnored private let sourceDestination: @MainActor (OtzariaHanlinSourceRequest) throws -> URL?
+    @ObservationIgnored private let prepareOriginalLibraryTools: (@MainActor () async throws -> Void)?
+    @ObservationIgnored private var originalLibraryPreparationAttempted = false
+    @ObservationIgnored private var originalLibraryPrepared = false
     @ObservationIgnored private var pendingHostResults: [String: HanlinHostResultEvent] = [:]
     @ObservationIgnored private var pendingSourceReceipts: [UUID: HanlinHostResultEvent] = [:]
     /// Ephemeral UI bindings to the original SDK's admitted receipt. History
@@ -369,6 +372,7 @@ final class OtzariaHanlinChatSession: Identifiable {
     @ObservationIgnored private var currentToolReferences: [HanlinSkillToolReference] = []
     @ObservationIgnored private var operation: Task<Void, Never>?
     @ObservationIgnored private var sourceNavigation: Task<Void, Error>?
+    @ObservationIgnored private var revocationTask: Task<Void, Error>?
     @ObservationIgnored private var closed = false
 
     init(identity: HanlinHostSession, host: OtzariaHanlinHostAdapter,
@@ -376,6 +380,7 @@ final class OtzariaHanlinChatSession: Identifiable {
          currentWorkReadOffer: OtzariaHanlinCurrentWorkReadScope? = nil,
          currentWorkReadScope: OtzariaHanlinCurrentWorkReadScope? = nil,
          requiredConfigurationID: UUID? = nil,
+         prepareOriginalLibraryTools: (@MainActor () async throws -> Void)? = nil,
          onConnectionConfigured: @escaping @MainActor (UUID) throws -> Void = { _ in },
          onRequestReadConnection: @escaping @MainActor (OtzariaHanlinConnectionRequest, OtzariaHanlinCurrentWorkReadScope) throws -> Void = { _, _ in throw HanlinHostError.denied },
          sourceDestination: @escaping @MainActor (OtzariaHanlinSourceRequest) throws -> URL?,
@@ -388,6 +393,7 @@ final class OtzariaHanlinChatSession: Identifiable {
         self.onPrepareNoteDraft = onPrepareNoteDraft
         self.currentWorkReadOffer = currentWorkReadOffer; self.currentWorkReadScope = currentWorkReadScope
         self.requiredConfigurationID = requiredConfigurationID
+        self.prepareOriginalLibraryTools = prepareOriginalLibraryTools
         self.onConnectionConfigured = onConnectionConfigured; self.onRequestReadConnection = onRequestReadConnection
         guard (currentWorkReadScope == nil) == (requiredConfigurationID == nil) else { throw HanlinHostError.denied }
         let descriptor = try OpenUICatalogs.host(appID: identity.context.namespace.app, research: true)
@@ -566,7 +572,15 @@ final class OtzariaHanlinChatSession: Identifiable {
                 try self.onConnectionConfigured(request.id)
                 OtzariaHanlinConnectionDiagnostic.record(.configurationActivated)
                 try await self.requireCurrent()
+                // Same retained configuration operation, after original consent
+                // activation and before the FIRST original catalog/SDK Session.
+                try await self.prepareOriginalLibraryBeforeCatalog()
                 let composed = try await self.configureAssistantHost()
+                // The owner may close while the original assistant prepares.
+                // A closed presentation must not issue a late SDK Session after
+                // its revocation task captured the existing original work.
+                try Task.checkCancellation()
+                guard !self.closed else { throw HanlinHostError.staleContext }
                 let session = HanlinAgentSession(identity: self.identity, host: composed, engine: engine,
                     store: self.store, capabilities: composed, interactions: OtzariaHanlinConversationInteractionSource())
                 session.onProviderToolApproval = { [weak self] approval in
@@ -734,6 +748,18 @@ final class OtzariaHanlinChatSession: Identifiable {
         guard let catalog = miniAppsCatalog, catalog.id == presentationID else { return }
         catalog.retire()
         miniAppsCatalog = nil
+    }
+
+    private func prepareOriginalLibraryBeforeCatalog() async throws {
+        if originalLibraryPrepared { return }
+        guard !closed, !originalLibraryPreparationAttempted else { throw HanlinHostError.staleContext }
+        originalLibraryPreparationAttempted = true
+        try await requireCurrent()
+        try await prepareOriginalLibraryTools?()
+        try Task.checkCancellation()
+        guard !closed else { throw HanlinHostError.staleContext }
+        try await requireCurrent()
+        originalLibraryPrepared = true
     }
 
     private func configureAssistantHost() async throws -> OtzariaHanlinComposedHost {
@@ -1228,12 +1254,16 @@ final class OtzariaHanlinChatSession: Identifiable {
         // while it is still current, then revoke before asynchronous SDK work.
         if !storageFailed { try? checkpoint() }
         store.revoke()
-        operation?.cancel(); operation = nil
-        sourceNavigation?.cancel(); sourceNavigation = nil
+        let pendingOperation = operation
+        let pendingNavigation = sourceNavigation
+        pendingOperation?.cancel(); operation = nil
+        pendingNavigation?.cancel(); sourceNavigation = nil
         revokeSourceControls()
         revokeConversationControls()
         let prior = agent
         let priorHost = composedHost
+        let originalLibrary = host
+        let originalIdentity = identity
         agent = nil; model = nil
         assistantHost = nil; composedHost = nil; assistantServices = nil
         capabilityCatalog.removeAll(); currentToolReferences.removeAll()
@@ -1244,7 +1274,30 @@ final class OtzariaHanlinChatSession: Identifiable {
         restoredCatalogSources.removeAll()
         draftCapabilities.removeAll(); messageCapabilities.removeAll()
         isConfigured = false; isConnecting = false; isStreaming = false; isNavigating = false
-        Task { await priorHost?.revoke(); await prior?.invalidate() }
+        // Retain the SAME original cancellation work. Joining the real SDK
+        // producer, tool executions and ordered persistence may fail closed;
+        // a cancellation request alone is never a successor-admission receipt.
+        revocationTask = Task { @MainActor in
+            await priorHost?.revoke()
+            var drainFailure: (any Error)?
+            do { try await prior?.invalidateAndDrain() }
+            catch { drainFailure = error }
+            await pendingOperation?.value
+            _ = await pendingNavigation?.result
+            // Original Core deadline races may return before a port actually
+            // stops. Observe those same workers after SDK admission/execute
+            // tasks ended; do not terminally retire the prequeued Return owner.
+            do { try await originalLibrary.waitForOriginalSessionWorkers(originalIdentity) }
+            catch { drainFailure = drainFailure ?? error }
+            if let drainFailure { throw drainFailure }
+        }
+    }
+
+    /// Called by the owner's separate dismissal task, never by an original
+    /// producer or navigation task joining itself. Revocation remains immediate.
+    func revokeAndDrain() async throws {
+        revoke()
+        try await revocationTask?.value
     }
 }
 #endif

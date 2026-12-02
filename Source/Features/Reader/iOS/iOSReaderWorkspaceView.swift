@@ -2,6 +2,7 @@ import FloatingPanel
 import SwiftUI
 import TorahInspectorCore
 import TorahInspectorUI
+import HanlinHostContracts
 import OtzariaUIRouting
 
 struct ContentsToggleIcon: View {
@@ -95,6 +96,8 @@ struct iOSReaderWorkspaceView: View {
     @State private var panelWidth = Self.defaultPanelWidth
     @State private var dragStartWidth: CGFloat?
     @State private var showPanelSheet = false
+    @State private var compactStudyPresentationID = UUID()
+    @State private var hanlinInspector = OtzariaHanlinInspectorPresenter()
     @State private var compactPanelDetent: PresentationDetent = .medium
     @State private var nativeStudyPresentation = NativeStudySheetPresentationState()
     @State private var nativeStudyDetent: PresentationDetent = .medium
@@ -103,6 +106,7 @@ struct iOSReaderWorkspaceView: View {
     @State private var pendingCompactContentsOpen = false
     @State private var floatingPanelState: FloatingPanelState? = .hidden
     @State private var selectedTool: TorahStudyTool = .commentaries
+    @State private var selectedToolID: TorahStudyToolID = .commentaries
     @State private var inspectorSession: MaktabahTorahInspectorSession
     @State private var inspectorContentID = UUID()
     @State private var editingAnnotation: Annotation?
@@ -135,9 +139,9 @@ struct iOSReaderWorkspaceView: View {
         self._floatingPanelState = State(
             initialValue: scenario == "studyFloatingFull" ? .full : .hidden
         )
-        self._selectedTool = State(
-            initialValue: scenario == "studyLinks" ? .links : scenario == "studyNotes" ? .notes : .commentaries
-        )
+        let initialTool: TorahStudyTool = scenario == "studyLinks" ? .links : scenario == "studyNotes" ? .notes : .commentaries
+        self._selectedTool = State(initialValue: initialTool)
+        self._selectedToolID = State(initialValue: initialTool.toolID)
         self._compactPanelDetent = State(initialValue: scenario == "studyCompactLarge" ? .large : .medium)
         self._runsCompactTOCTransitionSmoke = State(initialValue: scenario == "compactStudyToTOC")
         self._runsFloatingFullSmoke = State(initialValue: scenario == "studyFloatingFull")
@@ -226,6 +230,7 @@ struct iOSReaderWorkspaceView: View {
     var body: some View {
         let dismissingNoteEditorPresentationID = nativeNoteEditorPresentationID
         let dismissingStudyPresentationID = nativeStudyPresentation.presentation?.id
+        let dismissingCompactStudyID = compactStudyPresentationID
         Group {
             if !useWideLayout, compactUsesContentsFallback {
                 tocColumn
@@ -240,7 +245,8 @@ struct iOSReaderWorkspaceView: View {
                     session: { inspectorSession }, tool: { selectedTool }, contentID: { inspectorContentID },
                     isPeek: { usesNativeStudySheet && nativeStudyDetent == NativeStudySheetPresentation.peek },
                     blocked: { (!useWideLayout && (compactContentsRequested || compactUsesContentsFallback))
-                        || pendingCompactContentsOpen || editingAnnotation != nil || noteErrorMessage != nil }))
+                        || pendingCompactContentsOpen || editingAnnotation != nil || noteErrorMessage != nil
+                        || selectedToolID == .ai }))
         }
         .onAppear {
             updatePanelPresentation(animated: false)
@@ -249,7 +255,10 @@ struct iOSReaderWorkspaceView: View {
         .onChange(of: nativeRoutingSession.map(ObjectIdentifier.init), initial: true) { _, _ in
             attachNativeNoteEditor()
         }
-        .onDisappear { nativeRoutingSession?.detachNoteEditor(id: nativeNoteEditorOwnerID) }
+        .onDisappear {
+            hanlinInspector.invalidate()
+            nativeRoutingSession?.detachNoteEditor(id: nativeNoteEditorOwnerID)
+        }
         .onAppear { attachNativePhoneTOC() }
         .onChange(of: nativeRoutingSession.map(ObjectIdentifier.init), initial: true) { _, _ in
             attachNativePhoneTOC()
@@ -334,7 +343,9 @@ struct iOSReaderWorkspaceView: View {
                 viewModel.closeReaderInspector()
             }
         }
-        .sheet(isPresented: $showPanelSheet, onDismiss: compactPanelDidDismiss) {
+        .sheet(isPresented: $showPanelSheet, onDismiss: {
+            compactPanelDidDismiss(presentationID: dismissingCompactStudyID)
+        }) {
             compactStudyPanel
         }
         .sheet(item: nativeStudyBinding, onDismiss: {
@@ -549,13 +560,15 @@ struct iOSReaderWorkspaceView: View {
     private func inspectorPanel(
         showsCloseButton: Bool,
         chrome: TorahInspectorChrome,
-        nativeSheet: NativeStudySheetContent? = nil
+        nativeSheet: NativeStudySheetContent? = nil,
+        hanlinPresentationID: UUID? = nil
     ) -> some View {
         OtzariaReaderSourcesInspectorHost(
             viewModel: viewModel,
             navigationManager: navigationManager,
             inspectorSession: nativeInspectorWorkspace.originalBinding($inspectorSession, field: .session),
             selectedTool: nativeInspectorWorkspace.originalBinding($selectedTool, field: .tool),
+            selectedToolID: $selectedToolID,
             showsCloseButton: showsCloseButton,
             chrome: chrome,
             contentID: inspectorContentID,
@@ -571,14 +584,64 @@ struct iOSReaderWorkspaceView: View {
                 deleteNote(note, completion: completion)
             },
             nativeSheet: nativeSheet,
-            nativeNavigation: nativeInspectorWorkspace
+            nativeNavigation: nativeInspectorWorkspace,
+            hanlinPresenter: hanlinPresentationID == nil ? nil : hanlinInspector,
+            hanlinScope: hanlinPresentationID.map(inspectorHanlinScope)
         )
         .id("\(BackendCoordinator.shared.generation):\(viewModel.currentReaderTextMode.rawValue):\(inspectorContentID)")
     }
 
+
+    /// Actual Sheet ownership is kept outside the Kit subtree so a closing AI
+    /// child cannot turn disappearance into a fabricated dismissal callback.
+    private func inspectorHanlinScope(presentationID: UUID) -> OtzariaHanlinInspectorScope {
+        let capturedContent = inspectorContentID
+        let capturedSession = inspectorSession
+        let reader = viewModel
+        let native = nativeRoutingSession
+        let usesNative = usesNativeStudySheet
+        let validateSource: @MainActor () throws -> Void = {
+            guard inspectorContentID == capturedContent, inspectorSession === capturedSession,
+                  navigationManager.activeReaderViewModel === reader,
+                  nativeRoutingSession === native, native?.mounted == true, native?.foreground == true,
+                  usesNativeStudySheet == usesNative,
+                  editingAnnotation == nil, noteErrorMessage == nil,
+                  !pendingCompactContentsOpen, !compactContentsRequested else {
+                throw HanlinHostError.staleContext
+            }
+        }
+        return .init(presentationID: presentationID, validateOriginalSource: validateSource,
+            validatePresented: {
+                try validateSource()
+                guard reader.readerInspectorVisible else { throw HanlinHostError.staleContext }
+                if usesNative {
+                    guard nativeStudyPresentation.presentation?.id == presentationID,
+                          nativeStudyPresentation.isPresented else { throw HanlinHostError.staleContext }
+                } else {
+                    guard compactStudyPresentationID == presentationID, showPanelSheet else {
+                        throw HanlinHostError.staleContext
+                    }
+                }
+            }, dismissOriginal: { preservingSource in
+                if preservingSource {
+                    // A captured native continuation owns this exact selection.
+                    // Hide the original Sheet without clearing that source.
+                    reader.readerInspectorVisible = false
+                } else { reader.closeReaderInspector() }
+            }, reopenOriginal: {
+                try validateSource()
+                guard !reader.readerInspectorVisible, !showPanelSheet,
+                      nativeStudyPresentation.presentation == nil else { throw HanlinHostError.staleContext }
+                if selectedToolID != .ai { nativeInspectorWorkspace.originalWillChange(.tool) }
+                selectedToolID = .ai
+                reader.readerInspectorVisible = true
+            })
+    }
+
     private var compactStudyPanel: some View {
         let notePresentationID = nativeNoteEditorPresentationID
-        return inspectorPanel(showsCloseButton: true, chrome: .embeddedSheet)
+        return inspectorPanel(showsCloseButton: true, chrome: .embeddedSheet,
+                              hanlinPresentationID: compactStudyPresentationID)
             .presentationDetents([.medium, .large], selection: $compactPanelDetent)
             .presentationDragIndicator(.visible)
             .presentationBackgroundInteraction(.enabled(upThrough: .medium))
@@ -619,7 +682,8 @@ struct iOSReaderWorkspaceView: View {
                 subtitle: readerHeaderSubtitle,
                 excerpt: nativeStudyExcerpt,
                 expand: { nativeInspectorDetentBinding.wrappedValue = .medium }
-            )
+            ),
+            hanlinPresentationID: presentation.id
         )
         // Keep the real child presenter and observation mounted while the
         // original Inspector content obeys its existing close visibility.
@@ -683,6 +747,7 @@ struct iOSReaderWorkspaceView: View {
         #endif
         if !result.studyStillRequested, showPanel { viewModel.closeReaderInspector() }
         if result.showContents { presentContents() }
+        hanlinInspector.outerDidDismiss(presentationID: id)
     }
 
     private func noteEditorDidDismiss(presentationID: UUID, fromParentDismissal: Bool = false) {
@@ -997,6 +1062,7 @@ struct iOSReaderWorkspaceView: View {
                 floatingPanelState = .hidden
             } else {
                 floatingPanelState = .hidden
+                if !showPanelSheet { compactStudyPresentationID = UUID() }
                 showPanelSheet = true
             }
         }
@@ -1013,7 +1079,8 @@ struct iOSReaderWorkspaceView: View {
         }
     }
 
-    private func compactPanelDidDismiss() {
+    private func compactPanelDidDismiss(presentationID: UUID) {
+        defer { hanlinInspector.outerDidDismiss(presentationID: presentationID) }
         nativeInspectorWorkspace.originalWillChange(.foreign)
         if fallbackNoteHost == .compactStudy, editingAnnotation != nil {
             let presentationID = nativeNoteEditorPresentationID

@@ -6,6 +6,10 @@ Do not turn this into a duplicate issue tracker or a dump of temporary thoughts.
 
 ## Inbox
 
+- PRO-02 now exports the original SQLite reader and optional original Zayit bindings as separate Swift package products, compiling their source files in place. The shared runtime supplies actual native index opening and one Core access/reader owner; absent artifact fails closed. Binary provenance, checked producer adoption and device/consumer acceptance remain explicit gates. See docs/unified-ai-torah-20261202/ORIGINAL-ZAYIT-PACKAGE.md (2026-12-02).
+
+- PRO-02 provider integration retains the original Inspector session and the same scene-owned Zayit repository. Original source reads use optimistic canonical-generation snapshots outside exclusive legacy query paths; direct prepared Zayit queries may hold a shared lease. Cross-app adoption still requires the original public prepared-reader/search export and checked writer, not copied app engines. See docs/unified-ai-torah-20261202/MAKTABAH-PROVIDERS-HANDOFF.md (2026-12-02).
+
 Quick captures that still need classification.
 
 - Native production bootstrap evidence must bind the remote asset separately from the installed archive: v40 remote asset is a589-byte manifest while the archive is2,129,902,636 bytes. CI now verifies the bounded manifest digest and all official part identities, then the original three phase reports and actual nonzero resume. Use the original report.finalPath for the managed App Group database; a private-container legacy path is not authoritative. Source controls alone do not satisfy composed-build native installation acceptance (2026-11-23).
@@ -224,3 +228,14 @@ Example:
 Older completed/superseded items that still have historical value.
 
 - Stage B original SDK composition: reuse byte-identical SwiftPM Clang declarations through the host context; Firebase/Promises/Google/nanopb need one shared runtime product closure because the retained AnytypeOriginalEditor binary also defines their ObjC classes. Failure and focused repair evidence: docs/hq-integration/stageb-host-context-20261123. Native save/relaunch acceptance remains open. The shared-provider Host route is prepared in docs/hq-integration/stageb-shared-runtime-20261123, with complete source/header/library ownership checks and generated-project inverse; final core/Hanlin/ABI and native producer/Stage B gates remain open.
+
+
+## PRO-02 original reader source export — 2026-12-02
+
+- Implemented in the isolated feature branch: root OtzariaSharedCorpus Swift product compiles fourteen original reader/classifier files in place; one concrete Core provider factory is shared by Notebook and Anytype/Pinkha. The original app compiles the same base-edition/address contract and accepts bounded ranges via its existing prepared reader. See docs/unified-ai-torah-20261202/ORIGINAL-READER-PACKAGE.md.
+- Remaining measured work: original catalog loading occurs for stable-key/provider resolution; do not claim real-corpus latency before native measurement. Original Zayit artifact provenance and checked producer adoption are distinct acceptance gates.
+
+
+## OTZ-PRO-03 original full Hanlin composition - 2026-12-02
+
+Original8f24 + full541 are composed with Kit96 and accepted Library/Reader/MiniApps preserved. The exact original ActionCore appIntent/contribution/late-worker control passed1/1 on GCP Swift6.4.3; no App/native gate is inferred. See docs/pro03/full-hanlin-composition-20261202/INTEGRATION.md for ownership, full input identities, raw control evidence and remaining original SDK/UI/MiniApps-engine/signing/release gates. Unified Documents PRO-03 remains the sole final shared merger and three-app publisher.

@@ -1,0 +1,345 @@
+#if os(iOS)
+import Foundation
+import SwiftUI
+import HanlinHostContracts
+import HanlinAgentCore
+import HanlinExternalBridge
+import HanlinExternalBridgeUI
+
+/// Installed by the original account/deployment owner. Its process-owned OAuth
+/// client already owns the verified issuer/subject/resource and Keychain actor.
+/// A model endpoint/key is never a deployment or an external identity verifier.
+@MainActor
+final class OtzariaHanlinExternalDeployment {
+    let id: String
+    let gatewayURL: URL
+    let credentials: HanlinBridgeOAuthClient
+    let device: HanlinBridgeDeviceIdentity
+    let scope: HanlinBridgeScopeDisplay
+    let maximumAuthorityLifetime: TimeInterval
+    let authorizationSession: HanlinBridgeOAuthAuthorizationSession
+    private let validateOriginalAccount: @MainActor @Sendable () throws -> Void
+
+    init(id: String, gatewayURL: URL, credentials: HanlinBridgeOAuthClient,
+         device: HanlinBridgeDeviceIdentity, scope: HanlinBridgeScopeDisplay,
+         maximumAuthorityLifetime: TimeInterval = 900,
+         authorizationSession: @escaping HanlinBridgeOAuthAuthorizationSession,
+         validateOriginalAccount: @escaping @MainActor @Sendable () throws -> Void) throws {
+        guard !id.isEmpty, id.utf8.count <= 256,
+              !id.unicodeScalars.contains(where: CharacterSet.controlCharacters.contains),
+              maximumAuthorityLifetime.isFinite, (60...3_600).contains(maximumAuthorityLifetime),
+              gatewayURL.appendingPathComponent("mcp").absoluteString.utf8.elementsEqual(
+                credentials.configuration.resource.absoluteString.utf8) else {
+            throw HanlinExternalBridgeError.invalidConfiguration
+        }
+        // Reuse the original transport's configuration checks; do not introduce
+        // a second URL parser, OAuth store or network implementation.
+        _ = try HanlinBridgeHTTPTransport(gatewayURL: gatewayURL, credentials: credentials)
+        self.id = id
+        self.gatewayURL = gatewayURL
+        self.credentials = credentials
+        self.device = device
+        self.scope = scope
+        self.maximumAuthorityLifetime = maximumAuthorityLifetime
+        self.authorizationSession = authorizationSession
+        self.validateOriginalAccount = validateOriginalAccount
+        try validateOriginalAccount()
+    }
+
+    func validate() throws { try validateOriginalAccount() }
+}
+
+/// Owns one dedicated external conversation registration at a time. Every
+/// reconnect calls the ORIGINAL issuer for a fresh Session, while the original
+/// adapter/dispatcher and their replay/budget ledger remain the same instances.
+/// This object has no model, conversation storage, consent or domain engine.
+@MainActor
+final class OtzariaHanlinExternalAuthority {
+    let conversationID: UUID
+    let deployment: OtzariaHanlinExternalDeployment
+    private let composition: MaktabahNativeRoutingComposition
+    private weak var manager: iOSNavigationManager?
+    private let sourceAnchor: MaktabahNativeRoutingComposition.HanlinSourcePreparation
+    private var issuedSource: MaktabahNativeRoutingComposition.HanlinSourcePreparation?
+    private let validateOwner: @MainActor @Sendable () throws -> Void
+    private(set) var currentSession: HanlinHostSession?
+    private(set) var host: OtzariaHanlinHostAdapter?
+    private(set) var dispatcher: HanlinHostDispatcher?
+    private var deliveredInitialSession = false
+    private var authorizedUntil: Date?
+    private var closed = false
+    private var epoch = UUID()
+    private var activationTask: (id: UUID, task: Task<HanlinExternalActivation, any Error>)?
+    private var drains: [UUID: Task<Void, any Error>] = [:]
+    private var retirement: Task<Void, any Error>?
+
+    init(conversationID: UUID, deployment: OtzariaHanlinExternalDeployment,
+         composition: MaktabahNativeRoutingComposition, manager: iOSNavigationManager,
+         source: MaktabahNativeRoutingComposition.HanlinSourcePreparation,
+         validateOwner: @escaping @MainActor @Sendable () throws -> Void) {
+        self.conversationID = conversationID
+        self.deployment = deployment
+        self.composition = composition
+        self.manager = manager
+        sourceAnchor = source
+        self.validateOwner = validateOwner
+    }
+
+    func prepareInstallation() throws -> HanlinBridgeHostInstallation {
+        guard host == nil, currentSession == nil, !closed else { throw HanlinHostError.staleContext }
+        try validateSource()
+        try issueOriginalSession(source: sourceAnchor)
+        guard let host, let dispatcher else { throw HanlinHostError.staleContext }
+        let bridge = HanlinExternalHostBridge(host: host, dispatcher: dispatcher)
+        let transport = try HanlinBridgeHTTPTransport(gatewayURL: deployment.gatewayURL,
+                                                      credentials: deployment.credentials)
+        let client = HanlinExternalBridgeClient(bridge: bridge, transport: transport, device: deployment.device)
+        try validateSource()
+        return HanlinBridgeHostInstallation(client: client,
+            sessionProvider: { [self] in try await activation() },
+            validateHost: { [self] in try validateSource() },
+            invalidateExternalAuthority: { [self] in invalidateCurrentSession() },
+            drainExternalAuthority: { [self] in try await retireAndDrain().value },
+            authorizeConnection: { [self] in
+                try validateSource()
+                let ticket = epoch
+                try await deployment.credentials.authorize(using: deployment.authorizationSession)
+                try Task.checkCancellation()
+                guard ticket == epoch else { throw HanlinHostError.staleContext }
+                try validateSource()
+                // Only this explicit original OAuth/Connect action renews the
+                // bounded opt-in. Automatic retry cannot extend its deadline.
+                authorizedUntil = Date().addingTimeInterval(deployment.maximumAuthorityLifetime)
+            })
+    }
+
+    /// Source validity does not require an active external registration. P3
+    /// deliberately validates while the predecessor is retired and no successor
+    /// has been issued. A supplied Session must still be this exact registration.
+    func validateSource() throws {
+        guard !closed else { throw HanlinHostError.staleContext }
+        let ticket = epoch
+        try validateOwner()
+        guard !closed, ticket == epoch else { throw HanlinHostError.staleContext }
+        try deployment.validate()
+        guard !closed, ticket == epoch else { throw HanlinHostError.staleContext }
+        guard let manager else { throw HanlinHostError.staleContext }
+        let current = try composition.prepareHanlinSource(manager: manager, allowing: currentSession)
+        defer { current.retire() }
+        guard sourceAnchor.hasSameOriginalSource(as: current) else { throw HanlinHostError.staleContext }
+        try current.validate(allowing: currentSession)
+        if let session = currentSession {
+            guard let issuedSource else { throw HanlinHostError.staleContext }
+            try issuedSource.validate(allowing: session)
+            try composition.validateHanlinHostSession(session)
+        }
+        guard !closed, ticket == epoch else { throw HanlinHostError.staleContext }
+    }
+
+    /// Synchronous revocation belongs to this exact issued registration. The
+    /// original Composition's exact-session close cannot revoke a local successor.
+    func invalidateCurrentSession() {
+        epoch = UUID()
+        activationTask?.task.cancel()
+        guard let original = currentSession else { return }
+        currentSession = nil
+        issuedSource?.retire(); issuedSource = nil
+        composition.closeHanlinHostSession(original)
+        guard drains[original.id] == nil, let host else { return }
+        drains[original.id] = Task { try await host.drainRetiredSession(original) }
+    }
+
+    /// Only terminal checked retirement permits another local or external owner.
+    /// Retain a failed task: uncertainty cannot become success on recomposition.
+    @discardableResult
+    func retireAndDrain() -> Task<Void, any Error> {
+        if let retirement { return retirement }
+        closed = true
+        authorizedUntil = nil
+        let pending = activationTask?.task
+        invalidateCurrentSession()
+        sourceAnchor.retire()
+        let task = Task { @MainActor [self] in
+            if let pending { _ = await pending.result }
+            try await drainOriginalSessions()
+        }
+        retirement = task
+        return task
+    }
+
+    private func activation() async throws -> HanlinExternalActivation {
+        try validateSource()
+        guard activationTask == nil else { throw HanlinExternalBridgeError.staleRoute }
+        let id = UUID()
+        let task = Task { @MainActor [self] in
+            do {
+                guard let expiration = authorizedUntil, expiration > Date() else {
+                    throw HanlinExternalBridgeError.expiredLease
+                }
+                if deliveredInitialSession || currentSession == nil {
+                    guard let manager else { throw HanlinHostError.staleContext }
+                    // A new preparation may observe a reactivated native scene,
+                    // but it must still identify the exact original source.
+                    // Retired preparations/Session IDs are never restored.
+                    let next = try composition.prepareHanlinSource(manager: manager, allowing: currentSession)
+                    guard sourceAnchor.hasSameOriginalSource(as: next) else {
+                        next.retire(); throw HanlinHostError.staleContext
+                    }
+                    var adopted = false
+                    defer { if !adopted { next.retire() } }
+                    // This is the original native worker/receipt barrier, not
+                    // just transport cancellation or a retired route response.
+                    invalidateCurrentSessionForReconnect()
+                    try await drainOriginalSessions()
+                    try Task.checkCancellation()
+                    try next.validate()
+                    try issueOriginalSession(source: next)
+                    adopted = true
+                }
+                guard let session = currentSession, let host else { throw HanlinHostError.staleContext }
+                let ticket = epoch
+                let context = try await host.context(for: session)
+                try require(session, ticket: ticket)
+                guard context == session.context else { throw HanlinHostError.staleContext }
+                let catalog = try await host.catalog(for: context)
+                try require(session, ticket: ticket)
+                try catalog.validate()
+                guard catalog.context == session.context, session.context.selectionReferences.isEmpty,
+                      try composition.hanlinCurrentWorkReadScope(for: session) == nil else {
+                    throw HanlinHostError.denied
+                }
+                // No local name/schema copy. The original native metadata-only
+                // binding and Core policy determine these actual current aliases.
+                let aliases = Set(catalog.tools.filter { $0.writeGuarantee == .readOnly }.map(\.route.alias))
+                guard !aliases.isEmpty, aliases.count <= 128 else { throw HanlinHostError.denied }
+                try require(session, ticket: ticket)
+                guard authorizedUntil == expiration, expiration > Date() else {
+                    throw HanlinExternalBridgeError.expiredLease
+                }
+                deliveredInitialSession = true
+                return HanlinExternalActivation(session: session,
+                    access: HanlinExternalAccess(session: session, allowedAliases: aliases,
+                        allowsSelection: false, allowsWrites: false,
+                        expiresAt: expiration))
+            } catch {
+                invalidateCurrentSessionForReconnect()
+                // Join any partial real issuance before returning an error.
+                try await drainOriginalSessions()
+                throw error
+            }
+        }
+        activationTask = (id, task)
+        defer { if activationTask?.id == id { activationTask = nil } }
+        do {
+            let value = try await withTaskCancellationHandler {
+                try await task.value
+            } onCancel: { task.cancel() }
+            try Task.checkCancellation()
+            guard !closed, currentSession == value.session else { throw HanlinHostError.staleContext }
+            try validateSource()
+            guard !closed, currentSession == value.session else { throw HanlinHostError.staleContext }
+            return value
+        } catch {
+            invalidateCurrentSessionForReconnect()
+            try await drainOriginalSessions()
+            throw error
+        }
+    }
+
+    /// Called inside activation; it must not cancel or join that same task.
+    private func invalidateCurrentSessionForReconnect() {
+        epoch = UUID()
+        guard let original = currentSession else { return }
+        currentSession = nil
+        issuedSource?.retire(); issuedSource = nil
+        composition.closeHanlinHostSession(original)
+        guard drains[original.id] == nil, let host else { return }
+        drains[original.id] = Task { try await host.drainRetiredSession(original) }
+    }
+
+    private func issueOriginalSession(source: MaktabahNativeRoutingComposition.HanlinSourcePreparation) throws {
+        try validateSource()
+        try source.validate()
+        guard currentSession == nil, let manager else { throw HanlinHostError.staleContext }
+        let ticket = epoch
+        let issued = try composition.makeHanlinHostSession(manager: manager, conversationID: conversationID) { [weak self] in
+            self?.invalidateCurrentSession()
+        }
+        // The canonical issuer creates the real registration. Its new adapter
+        // is unused on reconnect; all external calls stay on the FIRST original
+        // adapter/dispatcher and the same Core, authority and replay ledger.
+        if host == nil {
+            host = issued.host
+            dispatcher = HanlinHostDispatcher(host: issued.host)
+        }
+        currentSession = issued.session
+        issuedSource = source
+        do {
+            guard !closed, ticket == epoch else { throw HanlinHostError.staleContext }
+            try validateSource()
+            try composition.validateHanlinHostSession(issued.session)
+            guard issued.session.conversationID == conversationID,
+                  issued.session.context.selectionReferences.isEmpty,
+                  try composition.hanlinCurrentWorkReadScope(for: issued.session) == nil else {
+                throw HanlinHostError.denied
+            }
+        } catch {
+            invalidateCurrentSessionForReconnect()
+            throw error
+        }
+    }
+
+    private func require(_ session: HanlinHostSession, ticket: UUID) throws {
+        try Task.checkCancellation()
+        guard !closed, epoch == ticket, currentSession == session else { throw HanlinHostError.staleContext }
+        try validateSource()
+        guard !closed, epoch == ticket, currentSession == session else { throw HanlinHostError.staleContext }
+    }
+
+    private func drainOriginalSessions() async throws {
+        let original = drains
+        var failure: (any Error)?
+        for (id, task) in original {
+            do { try await task.value; drains[id] = nil }
+            catch { failure = failure ?? error }
+        }
+        if let failure { throw failure }
+    }
+}
+
+private struct OtzariaHanlinExternalDeploymentKey: EnvironmentKey {
+    static let defaultValue: OtzariaHanlinExternalDeployment? = nil
+}
+
+extension EnvironmentValues {
+    /// The canonical native deployment/account owner supplies its real identity
+    /// and authorization session. Nil shows disabled original P3 settings.
+    var otzariaHanlinExternalDeployment: OtzariaHanlinExternalDeployment? {
+        get { self[OtzariaHanlinExternalDeploymentKey.self] }
+        set { self[OtzariaHanlinExternalDeploymentKey.self] = newValue }
+    }
+}
+
+/// Projects the SAME original P3 settings inside the local chat. Only the root
+/// modifier observes scene availability; dismissing this sheet during an
+/// exclusive handoff must not suspend or retire the root's pending factory.
+struct OtzariaHanlinBridgeSettingsProjection: View {
+    let scene: HanlinBridgeHostScene
+    @State private var showsSettings = false
+
+    var body: some View {
+        HanlinBridgeSettingsButton(openSettings: { showsSettings = true })
+            .sheet(isPresented: $showsSettings) {
+                NavigationStack {
+                    HanlinBridgeSettingsView(snapshot: scene.snapshot, scope: scene.scope,
+                        appearance: .init(), actions: scene.settingsActions)
+                        .toolbar {
+                            ToolbarItem(placement: .confirmationAction) {
+                                Button(String(localized: "Done")) { showsSettings = false }
+                            }
+                        }
+                }
+            }
+    }
+}
+#endif

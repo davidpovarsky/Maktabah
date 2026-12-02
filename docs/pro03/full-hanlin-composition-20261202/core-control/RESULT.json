@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "started_at": "2026-12-02T13:09:37.184499+00:00",
+  "finished_at": "2026-12-02T13:11:25.757196+00:00",
+  "elapsed_seconds": 108.59754068299662,
+  "exit_code": 0,
+  "timed_out": false,
+  "selectedCase": "OtzariaActionCoreTests.ReadSectionActionTests/testAppIntentContributionRetiresOnlyAfterOriginalWorkerJoins",
+  "actualCaseStarts": [
+    "ReadSectionActionTests.testAppIntentContributionRetiresOnlyAfterOriginalWorkerJoins"
+  ],
+  "actualCaseResults": [
+    [
+      "ReadSectionActionTests.testAppIntentContributionRetiresOnlyAfterOriginalWorkerJoins",
+      "passed",
+      "0.097"
+    ]
+  ],
+  "rawExecutedSummaries": [
+    [
+      "1",
+      "0",
+      "0"
+    ],
+    [
+      "1",
+      "0",
+      "0"
+    ]
+  ],
+  "sourceUnchanged": true,
+  "freeBytesAfter": 6903201792,
+  "warningDiagnosticCount": 0,
+  "errorDiagnosticCount": 0,
+  "stdout": {
+    "bytes": 666,
+    "sha256": "eaba05609aacc2013b7ad79079ec53c89afacd6750329b5a17b5ffbf376e6ba1"
+  },
+  "stderr": {
+    "bytes": 951,
+    "sha256": "2b9b7a36cce227b665eb7509bd6c184f6d9937f4ed08515daef0c600e96b2504"
+  },
+  "nativeAcceptance": false,
+  "appAcceptance": false,
+  "qualifiedFocusedPass": true
+}

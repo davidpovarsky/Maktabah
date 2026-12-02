@@ -45,9 +45,12 @@ public actor ActionExecutor {
     private struct Entry {
         let request: ActionRequest
         let authority: Authority
+        let contributionID: UUID?
         var result: ActionResult?
         var snapshot: ActionBackendSnapshot?
         var retainedResultBytes = 0
+        var activeWorkers = 0
+        var workerWaiters: [CheckedContinuation<Void, Never>] = []
     }
 
     public init(state: any ActionBackendStatePort, resolver: any ActionResolverPort, search: any ActionSearchPort,
@@ -74,6 +77,9 @@ public actor ActionExecutor {
             try Task.checkCancellation()
             let action = try ActionValidation.request(request, registry: registry)
             try ActionPolicy.authorize(action, context: context, backend: action.explicitBackend)
+            let contribution = ActionSourceTextContributionScope.current.flatMap {
+                $0.matches(executor: ObjectIdentifier(self), request: request, context: context) ? $0 : nil
+            }
             // Catalog metadata cannot create a count provider or a numeric result.
             if request.action == "search.countOccurrences", !(search is any ActionOccurrenceCountPort) {
                 throw ActionEngineFailure(.notSupported, "exact_count_unavailable")
@@ -92,7 +98,8 @@ public actor ActionExecutor {
             }
             let existing = ledger[key]
             if let existing {
-                guard try equivalent(existing.request, request), existing.authority == Authority(context) else { throw ActionEngineFailure(.failed, "request_replay_conflict") }
+                guard try equivalent(existing.request, request), existing.authority == Authority(context),
+                      existing.contributionID == contribution?.id else { throw ActionEngineFailure(.failed, "request_replay_conflict") }
                 guard existing.result != nil else { throw ActionEngineFailure(.unavailable, "request_in_progress") }
                 nativeInvocation = try beginNativeInvocation(context,
                     budget: .init(subject: context.subjectID, correlation: context.correlationID), isNewBudget: false)
@@ -103,7 +110,7 @@ public actor ActionExecutor {
                 guard budgets[budget] != nil || budgets.count < capacity else { throw ActionEngineFailure(.unavailable, "request_ledger_full") }
                 nativeInvocation = try beginNativeInvocation(context, budget: budget, isNewBudget: budgets[budget] == nil)
                 budgets[budget, default: 0] += 1
-                ledger[key] = Entry(request: request, authority: Authority(context))
+                ledger[key] = Entry(request: request, authority: Authority(context), contributionID: contribution?.id)
             }
             guard workers < maxWorkers else {
                 let result = failure(request, error: ActionEngineFailure(.unavailable, "executor_busy"))
@@ -111,6 +118,7 @@ public actor ActionExecutor {
                 return result
             }
             workers += 1
+            ledger[key]?.activeWorkers += 1
             beginNativeWorker(nativeInvocation)
             let duration = UInt64(request.deadlineMs ?? 5_000) * 1_000_000
             let (sum, overflow) = clock.now().addingReportingOverflow(duration)
@@ -118,9 +126,9 @@ public actor ActionExecutor {
             let result: ActionResult
             do {
                 result = try await ActionDeadline.run(until: deadline, clock: clock, operation: { [self] in
-                    try await perform(action, context: context, deadline: deadline, cached: existing)
-                }, onWorkerFinished: { [weak self, nativeInvocation] in
-                    await self?.workerFinished(nativeInvocation: nativeInvocation)
+                    try await perform(action, context: context, deadline: deadline, cached: existing, contribution: contribution)
+                }, onWorkerFinished: { [weak self, nativeInvocation, key] in
+                    await self?.workerFinished(request: key, nativeInvocation: nativeInvocation)
                 })
             } catch { result = failure(request, error: error) }
             let safe = checkedResult(result, request: request, context: context)
@@ -133,6 +141,21 @@ public actor ActionExecutor {
             }
             return safe
         } catch { return failure(request, error: error) }
+    }
+
+    /// Handoff-only join of the ORIGINAL worker, after the caller has stopped
+    /// admission and joined its execute() call. Normal timeouts still return
+    /// promptly; they do not imply that a cancellation-ignoring port has ended.
+    public func waitForOriginalWorker(_ request: ActionRequest, context: ActionExecutionContext) async throws {
+        let key = RequestKey(subject: context.subjectID, id: request.requestId)
+        guard let original = ledger[key] else { return } // No worker was admitted.
+        guard try equivalent(original.request, request), original.authority == Authority(context) else {
+            throw ActionEngineFailure(.failed, "request_replay_conflict")
+        }
+        guard original.activeWorkers > 0 else { return }
+        await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
+            ledger[key]?.workerWaiters.append(continuation)
+        }
     }
 
     /// Native process adapters close each one-shot invocation after receiving
@@ -183,8 +206,15 @@ public actor ActionExecutor {
         retireNativeInvocationIfReady(key)
     }
 
-    private func workerFinished(nativeInvocation key: BudgetKey? = nil) {
+    private func workerFinished(request requestKey: RequestKey? = nil, nativeInvocation key: BudgetKey? = nil) {
         workers -= 1
+        if let requestKey, var original = ledger[requestKey] {
+            original.activeWorkers -= 1
+            let waiters = original.activeWorkers == 0 ? original.workerWaiters : []
+            if original.activeWorkers == 0 { original.workerWaiters.removeAll() }
+            ledger[requestKey] = original
+            for waiter in waiters { waiter.resume() }
+        }
         guard let key, var owner = nativeInvocations[key] else { return }
         owner.workers -= 1; nativeInvocations[key] = owner
         retireNativeInvocationIfReady(key)
@@ -253,7 +283,8 @@ public actor ActionExecutor {
         _ = try await prepareNavigation(sceneID: sceneID, invocation: invocation, context: context)
     }
 
-    private func perform(_ action: ValidatedAction, context: ActionExecutionContext, deadline: UInt64, cached: Entry?) async throws -> ActionResult {
+    private func perform(_ action: ValidatedAction, context: ActionExecutionContext, deadline: UInt64, cached: Entry?,
+                         contribution: ActionSourceTextContributionScope?) async throws -> ActionResult {
         let request = action.request
         try checkDeadline(deadline)
         let snapshot = try await state.snapshot()
@@ -451,10 +482,31 @@ public actor ActionExecutor {
                 throw ActionEngineFailure(.notSupported, "source_text_unavailable")
             }
             let limit = try ActionValidation.integer(request.arguments, key: "maxSegments", default: 20, range: 1...100)
-            let section = try await reader.section(at: locator, maximumSegments: limit, invocation: invocation)
-            try await recheck(snapshot, deadline: deadline)
-            try validate(section, requested: locator, limit: limit, byteLimit: context.maxResultBytes)
-            result = completed(try ActionJSON.encoded(section).object ?? [:])
+            if let contribution {
+                let source = try await contribution.invoke(locator: locator, limit: limit, invocation: invocation)
+                try await recheck(snapshot, deadline: deadline)
+                guard !source.references.isEmpty, source.references.count <= limit,
+                      Set(source.references).count == source.references.count,
+                      source.payloadJSON.count <= context.maxResultBytes else {
+                    throw ActionPortError.invalidResponse
+                }
+                for ref in source.references {
+                    try ActionValidation.text(ref, backend: backend)
+                    guard ref.workKey.utf8.elementsEqual(locator.workKey.utf8),
+                          locator.catalogRevision == nil || ref.catalogRevision.map({ Data($0.utf8) }) == locator.catalogRevision.map({ Data($0.utf8) }),
+                          locator.dataRevision == nil || ref.dataRevision.map({ Data($0.utf8) }) == locator.dataRevision.map({ Data($0.utf8) }) else {
+                        throw ActionPortError.invalidResponse
+                    }
+                }
+                let payload = try JSONDecoder().decode(ActionJSON.self, from: source.payloadJSON)
+                guard payload.object != nil else { throw ActionPortError.invalidResponse }
+                result = completed([ActionSourceTextContribution.resultField: payload])
+            } else {
+                let section = try await reader.section(at: locator, maximumSegments: limit, invocation: invocation)
+                try await recheck(snapshot, deadline: deadline)
+                try validate(section, requested: locator, limit: limit, byteLimit: context.maxResultBytes)
+                result = completed(try ActionJSON.encoded(section).object ?? [:])
+            }
         case "reader.relatedRefs":
             guard let input = request.arguments["sourceLocator"] else {
                 throw ActionContractError.invalid("sourceLocator")

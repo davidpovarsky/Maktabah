@@ -1,0 +1,84 @@
+--- a/Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/ReadSectionActionTests.swift
++++ b/Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/ReadSectionActionTests.swift
+@@ -149,6 +149,81 @@
+         let calls = await gate.calls
+         XCTAssertEqual(calls, 1)
+     }
++    func testAppIntentContributionRetiresOnlyAfterOriginalWorkerJoins() async throws {
++        func nativeContext(correlation: UUID = UUID(), works: Set<String> = ["book:1"]) -> ActionExecutionContext {
++            .init(subjectID: "app-intent-contribution-lifetime", correlationID: correlation, origin: .appIntent,
++                  allowedBackends: [.otzaria], contentRights: [.otzaria], scopes: [.discovery, .contentRead],
++                  allowedWorkKeys: [.otzaria: works], foregroundSceneID: nil, pairedDeviceAvailable: true, maxActions: 1)
++        }
++
++        let state = SectionState(), other = MockPorts(), gate = ContributionProbe()
++        // Two ledger slots expose the one-action budget independently of ledger exhaustion.
++        let core = try ActionExecutor(state: state, resolver: other, search: other, ledgerCapacity: 2)
++        let original = nativeContext(), heldRequest = try contributionRequest()
++        let execution = Task {
++            try await core.executeSourceTextContribution(heldRequest, context: original) { input in
++                await gate.pause() // The original Core worker stays alive despite cancellation.
++                return .init(references: [input.sectionLocator], payloadJSON: Data("{\"late\":true}".utf8))
++            }
++        }
++        await gate.waitUntilEntered()
++        execution.cancel()
++        let cancelled = try await execution.value
++        XCTAssertEqual(cancelled.status, .cancelled)
++        XCTAssertNil(cancelled.data)
++
++        // A returned cancellation is not the native worker's completion.
++        await core.finishNativeInvocation(original)
++        let replay = await core.execute(heldRequest, context: original)
++        XCTAssertEqual(replay.error?.code, "request_replay_conflict",
++                       "The held contribution must retain its original ledger identity")
++        let foreign = nativeContext(correlation: original.correlationID, works: ["book:2"])
++        let foreignReplay = await core.execute(heldRequest, context: foreign)
++        XCTAssertEqual(foreignReplay.error?.code, "request_replay_conflict")
++        let stillCharged = await core.execute(try contributionRequest(), context: original)
++        XCTAssertEqual(stillCharged.error?.code, "action_budget_exceeded",
++                       "The cancelled but live worker must still own its native action budget")
++        let readsBeforeRelease = await state.reads
++        XCTAssertEqual(readsBeforeRelease, 0)
++
++        let premature = expectation(description: "Native retirement must not finish the held worker's join")
++        premature.isInverted = true
++        let joinStarted = expectation(description: "Original worker join is requested")
++        let handoff = Task {
++            joinStarted.fulfill()
++            try await core.waitForOriginalWorker(heldRequest, context: original)
++            if !(await gate.released) { premature.fulfill() }
++        }
++        await fulfillment(of: [joinStarted], timeout: 1)
++        await fulfillment(of: [premature], timeout: 0.05)
++        await gate.release()
++        try await handoff.value
++
++        // Reusing the exact correlation demonstrates budget retirement, not a new quota.
++        let sameBudgetRequest = try contributionRequest()
++        let reusedBudget = await core.execute(sameBudgetRequest, context: original)
++        XCTAssertEqual(reusedBudget.status, .completed)
++        XCTAssertNil(reusedBudget.data?[ActionSourceTextContribution.resultField])
++        try await core.waitForOriginalWorker(sameBudgetRequest, context: original)
++
++        // Keep that entry alive and use the second slot. A leaked held entry would fill the ledger.
++        let nextContext = nativeContext(), nextRequest = try contributionRequest()
++        let reusedCapacity = await core.execute(nextRequest, context: nextContext)
++        XCTAssertEqual(reusedCapacity.status, .completed)
++        XCTAssertNil(reusedCapacity.data?[ActionSourceTextContribution.resultField])
++        try await core.waitForOriginalWorker(nextRequest, context: nextContext)
++
++        // A foreign work grant cannot retire the newly admitted original correlation.
++        await core.finishNativeInvocation(foreign)
++        let foreignRetirement = await core.execute(try contributionRequest(), context: nativeContext())
++        XCTAssertEqual(foreignRetirement.error?.code, "request_ledger_full")
++        let calls = await gate.calls, reads = await state.reads
++        XCTAssertEqual(calls, 1, "No replay or reused native invocation may inherit the contribution callback")
++        XCTAssertEqual(reads, 2, "Only the two fresh admitted ordinary source requests may read the port")
++        await core.finishNativeInvocation(original)
++        await core.finishNativeInvocation(nextContext)
++    }
++
+ }
+ 
+ final class ReadSectionActionTests: XCTestCase, @unchecked Sendable {

@@ -4,7 +4,187 @@ import HanlinPlatformContracts
 import HanlinHostContracts
 import HanlinAgentCore
 import OtzariaActionCore
+import TorahInspectorCore
 @testable import OtzariaHanlinHostAdapter
+
+// These fixtures project the SAME original test reader through the real shared
+// registry. They do not stand in for an installed corpus or physical app proof.
+private actor SharedTorahHandoffObservation {
+    private var released = false
+    func release() { released = true }
+    func completedBeforeRelease() -> Bool { !released }
+}
+
+extension OtzariaHanlinHostAdapterTests {
+    private static var sharedSource: TorahSourceReference {
+        .init(providerID: "otzaria", stableBookID: "original/path/book-one.txt",
+            editionID: "Fixture edition", profileID: "miniTest10", generationID: "actual-fixture-generation",
+            canonicalRef: "otzaria:v1:1:0", sectionRef: "otzaria:v1:1:0", startLine: 0, endLine: 0)
+    }
+
+    private func sharedTorahSetup(grant: Bool = true, searchGrant: Bool = true) async throws
+        -> (CurrentWorkReaderFixture, OtzariaHanlinHostAdapter, HanlinHostSession, HanlinHostCatalog) {
+        let sharedRegistry = TorahProviderRegistry()
+        return try await currentWorkReaderSetup(grant: grant, searchGrant: searchGrant) { fixture, host, session in
+            try await sharedRegistry.register(.init(descriptor: .init(id: "otzaria", displayName: "Original fixture reader",
+                connectivity: .local, capabilities: [.text], attribution: .init(title: "Fixture source"), corpusID: "otzaria"),
+                read: { request in
+                    guard request.reference == Self.sharedSource.canonicalRef,
+                          let admitted = OtzariaHanlinTorahAdmission.current else { throw ActionPortError.unavailable }
+                    let section = try await fixture.section(at: admitted.input.sectionLocator,
+                        maximumSegments: admitted.input.maximumSegments, invocation: admitted.input.portInvocation)
+                    guard section.sectionLocator.workKey == "book:1", section.segments.count == 1,
+                          let segment = section.segments.first, segment.locator == section.sectionLocator else {
+                        throw ActionPortError.invalidResponse
+                    }
+                    return TorahResolvedText(source: Self.sharedSource, document: .init(providerID: "otzaria",
+                        requestedRef: request.reference, canonicalRef: Self.sharedSource.canonicalRef,
+                        sectionRef: Self.sharedSource.canonicalRef,
+                        segments: [.init(canonicalRef: Self.sharedSource.canonicalRef, text: segment.sourceText, ordinal: 0)],
+                        version: .init(language: "he", versionTitle: Self.sharedSource.editionID, license: "Fixture")))
+                }))
+            let installation = try OtzariaHanlinTorahInstallation(registry: sharedRegistry,
+                workRef: .init(backend: .otzaria, workKey: "book:1"), validateSource: {}, resolveReference: { reference in
+                    guard reference.utf8.elementsEqual(Self.sharedSource.canonicalRef.utf8) else { throw HanlinHostError.denied }
+                    return try .init(locator: .init(backend: .otzaria, workKey: "book:1", position: .legacyLine(0)),
+                        maximumSegments: 1, stableBookID: Self.sharedSource.stableBookID)
+                })
+            try await host.installReadOnlyTorah(installation, for: session)
+        }
+    }
+
+    private func sharedReadArguments(reference: String? = nil) throws -> Data {
+        try HanlinJSONValue.object(["providerID": .string("otzaria"),
+            "reference": .string(reference ?? Self.sharedSource.canonicalRef)]).canonicalJSONData()
+    }
+
+    private func sharedInvocation(_ session: HanlinHostSession, catalog: HanlinHostCatalog,
+                                  arguments: Data, alias: String = "torah_get_section") throws -> HanlinHostInvocation {
+        let tool = try XCTUnwrap(catalog.tools.first { $0.route.alias == alias })
+        return .init(request: .init(id: try .init(validating: "shared-" + UUID().uuidString.lowercased()),
+            logicalToolID: tool.route.logicalToolID, aliasUsed: alias, descriptorRevision: tool.route.descriptorRevision,
+            routingTableRevision: catalog.revision, arguments: try HanlinJSONValue.decodeCanonicalJSON(arguments),
+            origin: .assistantModel, deadline: Date().addingTimeInterval(30), limits: try .init(maximumOutputBytes: 65_536)),
+            session: session, runID: UUID(), step: 0, providerCallID: "original-shared-source",
+            writeGuarantee: .readOnly, expectedRevision: nil, originalArgumentsJSON: arguments)
+    }
+
+    private func sharedPayload<T: Decodable>(_ type: T.Type, result: HanlinHostExecutionResult) throws -> T {
+        guard case .completed(let contents) = result.result.outcome,
+              contents.count == 1, case .text(let text) = contents[0] else { throw HanlinHostError.resultMismatch }
+        return try JSONDecoder().decode(type, from: Data(text.utf8))
+    }
+
+    func testSharedTorahUsesOriginalDispatcherCoreAndSingleReader() async throws {
+        struct ReadOutput: Decodable { let source: TorahSourceReference; let segments: [TorahTextSegment] }
+        let (fixture, host, session, catalog) = try await sharedTorahSetup()
+        let aliases = Set(catalog.tools.map(\.route.alias))
+        XCTAssertTrue(aliases.contains("torah_get_section")); XCTAssertTrue(aliases.contains("torah_cite"))
+        XCTAssertTrue(aliases.contains("otzaria_search_query"))
+        XCTAssertFalse(aliases.contains("otzaria_reader_get_section"))
+        XCTAssertFalse(aliases.contains("torah_search_text")); XCTAssertFalse(aliases.contains("torah_insert_quote"))
+        let dispatcher = HanlinHostDispatcher(host: host)
+        let readEvent = try await dispatcher.dispatchEvent(alias: "torah_get_section",
+            argumentsJSON: String(decoding: sharedReadArguments(), as: UTF8.self),
+            providerCallID: "shared-reader", runID: UUID(), step: 0, session: session, catalog: catalog,
+            limits: .init(maximumOutputBytes: 65_536))
+        let read = readEvent.result
+        let output = try sharedPayload(ReadOutput.self, result: read)
+        XCTAssertEqual(output.source, Self.sharedSource)
+        XCTAssertNotEqual(output.source.stableBookID, "book:1", "Corpus identity must not become a work permission key")
+        XCTAssertEqual(output.segments.map(\.text), ["בראשית ברא אלהים"])
+        XCTAssertEqual(read.effectState, .confirmedNoEffect)
+        let arguments = try HanlinJSONValue.object([
+            "source": HanlinJSONValue.decodeCanonicalJSON(JSONEncoder().encode(output.source))]).canonicalJSONData()
+        let citeEvent = try await dispatcher.dispatchEvent(alias: "torah_cite", argumentsJSON: String(decoding: arguments, as: UTF8.self),
+            providerCallID: "shared-citation", runID: UUID(), step: 0, session: session, catalog: catalog,
+            limits: .init(maximumOutputBytes: 65_536))
+        let citation = try sharedPayload(TorahCitation.self, result: citeEvent.result)
+        XCTAssertEqual(citation.source, output.source)
+        XCTAssertEqual(citation.text, "בראשית ברא אלהים")
+        XCTAssertEqual(citation.segmentReferences, [output.source.canonicalRef])
+        let calls = await fixture.readerCalls
+        XCTAssertEqual(calls, ["reader.getSection", "reader.getSection"], "One original reader call per shared operation")
+        let binding = await fixture.binding
+        let expected = ActionTextRef(backend: .otzaria, workKey: "book:1", position: .legacyLine(0))
+        for event in [readEvent, citeEvent] {
+            XCTAssertEqual(try OtzariaHanlinSourceReceipt.locator(from: event, session: session, binding: binding), expected)
+        }
+        let missingOriginalProjection = try changedSourceJSON(readEvent) { $0["otzariaOriginalSource"] = nil }
+        XCTAssertThrowsError(try OtzariaHanlinSourceReceipt.locator(from: missingOriginalProjection,
+            session: session, binding: binding))
+        let staleOriginalProjection = try changedSourceJSON(citeEvent) { value in
+            var projection = try XCTUnwrap(value["otzariaOriginalSource"] as? [String: Any])
+            projection["backendGeneration"] = 94
+            value["otzariaOriginalSource"] = projection
+        }
+        XCTAssertThrowsError(try OtzariaHanlinSourceReceipt.locator(from: staleOriginalProjection,
+            session: session, binding: binding))
+        await fixture.replaceReaderContext(nil)
+        let revoked = await fixture.binding
+        XCTAssertThrowsError(try OtzariaHanlinSourceReceipt.locator(from: readEvent, session: session, binding: revoked))
+    }
+
+    func testSharedTorahDoesNotInferBookConsentOrAcceptForeignReference() async throws {
+        let (ungranted, _, _, metadata) = try await sharedTorahSetup(grant: false)
+        XCTAssertFalse(metadata.tools.contains { $0.route.alias.hasPrefix("torah_") })
+        XCTAssertTrue(metadata.tools.contains { $0.route.alias == "otzaria_search_query" })
+        let ungrantedReads = await ungranted.readerCalls
+        XCTAssertTrue(ungrantedReads.isEmpty)
+        let (fixture, host, session, catalog) = try await sharedTorahSetup()
+        let call = try sharedInvocation(session, catalog: catalog, arguments: sharedReadArguments(reference: "otzaria:v1:2:0"))
+        do { _ = try await host.execute(call) { _ in }; XCTFail("Foreign book entered the shared provider") }
+        catch { XCTAssertEqual(error as? HanlinHostError, .denied) }
+        let calls = await fixture.readerCalls
+        XCTAssertTrue(calls.isEmpty)
+        await fixture.replaceReaderContext(nil)
+        do {
+            _ = try await host.execute(sharedInvocation(session, catalog: catalog, arguments: sharedReadArguments())) { _ in }
+            XCTFail("The shared registry supplied missing native consent")
+        } catch { XCTAssertEqual(error as? HanlinHostError, .unknownTool) }
+    }
+
+    func testSharedTorahRetirementJoinsOriginalLateReaderAndKeepsAdapterHistory() async throws {
+        let (fixture, host, session, catalog) = try await sharedTorahSetup(searchGrant: false)
+        await fixture.suspendSection()
+        let call = try sharedInvocation(session, catalog: catalog, arguments: sharedReadArguments())
+        let work = Task { try await host.execute(call) { _ in } }
+        do { try await fixture.waitForSection() }
+        catch { work.cancel(); await fixture.releaseSection(); throw error }
+        await host.cancel(call.request.id)
+        let returned = await work.result
+        if case .success(let result) = returned, case .completed = result.result.outcome { XCTFail("Cancelled source text escaped") }
+        let premature = expectation(description: "Original late reader must finish before ownership transfer")
+        premature.isInverted = true
+        let observation = SharedTorahHandoffObservation()
+        let retirement = Task {
+            try await host.drainRetiredSession(session)
+            if await observation.completedBeforeRelease() { premature.fulfill() }
+        }
+        await fulfillment(of: [premature], timeout: 0.05)
+        await observation.release()
+        await fixture.releaseSection()
+        try await retirement.value
+        try await host.drainRetiredSession(session)
+        do { _ = try await host.context(for: session); XCTFail("Retired original session became current") }
+        catch { XCTAssertEqual(error as? HanlinHostError, .staleContext) }
+        let observedCancellation = await fixture.sectionObservedCancellation
+        XCTAssertTrue(observedCancellation)
+        await fixture.replaceReaderContext(nil)
+        let successor = HanlinHostSession(conversationID: session.conversationID, context: session.context)
+        _ = try await host.context(for: successor)
+        let nextCatalog = try await host.catalog(for: successor.context)
+        XCTAssertFalse(nextCatalog.tools.contains { $0.route.alias.hasPrefix("torah_") })
+        let replay = HanlinHostInvocation(request: call.request, session: successor, runID: call.runID,
+            step: call.step, providerCallID: call.providerCallID,
+            writeGuarantee: call.writeGuarantee, expectedRevision: call.expectedRevision,
+            originalArgumentsJSON: call.originalArgumentsJSON, resultID: call.resultID)
+        do { _ = try await host.execute(replay) { _ in }; XCTFail("New session reset the original adapter's replay ledger") }
+        catch { XCTAssertEqual(error as? HanlinHostError, .duplicateInvocation) }
+        let calls = await fixture.readerCalls
+        XCTAssertEqual(calls, ["reader.getSection"])
+    }
+}
 
 // The reader fixture supplies source data only. All authorization, validation,
 // discovery, result bounds, cancellation and dispatch remain the original Core.
@@ -1227,7 +1407,8 @@ extension OtzariaHanlinHostAdapterTests {
         return "{\"workRef\":{\"backend\":\"otzaria\",\"workKey\":\"" + work + "\"}}"
     }
 
-    private func currentWorkReaderSetup(grant: Bool = true, searchGrant: Bool = true) async throws
+    private func currentWorkReaderSetup(grant: Bool = true, searchGrant: Bool = true,
+        beforeCatalog: (@Sendable (CurrentWorkReaderFixture, OtzariaHanlinHostAdapter, HanlinHostSession) async throws -> Void)? = nil) async throws
         -> (CurrentWorkReaderFixture, OtzariaHanlinHostAdapter, HanlinHostSession, HanlinHostCatalog) {
         let context = HanlinHostContext(namespace: try .init(app: "otzaria", account: "reader-fixture",
             workspace: "reader-workspace", space: "otzaria"), sceneID: UUID(), generation: UUID(),
@@ -1244,6 +1425,7 @@ extension OtzariaHanlinHostAdapterTests {
         let core = try ActionExecutor(state: fixture, resolver: fixture, search: fixture)
         let adapter = try OtzariaHanlinHostAdapter(core: core, authority: fixture)
         let session = HanlinHostSession(conversationID: UUID(), context: context)
+        try await beforeCatalog?(fixture, adapter, session)
         return (fixture, adapter, session, try await adapter.catalog(for: context))
     }
 

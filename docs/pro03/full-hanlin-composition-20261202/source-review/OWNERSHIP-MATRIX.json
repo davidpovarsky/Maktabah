@@ -1,0 +1,1707 @@
+{
+  "schema": "otz.pro03.immutable-source-ownership-review.v1",
+  "scope": "Source-only independent review; no root working-tree reads or native execution",
+  "refs": {
+    "base": "4e7262920401d3cc8766b116f854404f45bf0f63",
+    "incoming": "541e120f0371385bc4e4f2eaa93915d22740b980",
+    "ours": "8f24ccff34e1b7f9bb7a86d96bde7d23a1949f4a",
+    "preview": "cd12b05087071ed0339b89dd3cc89485abe1d8e4",
+    "upstream": "4203de5fd77beb119e5826e039be1a61325f7be0"
+  },
+  "counts": {
+    "incoming_paths": 54,
+    "overlaps": 29,
+    "identical_current": 21,
+    "distinct_incoming": 33,
+    "explicit_conflicts": 5,
+    "distinct_automatic_merges": 3
+  },
+  "rows": [
+    {
+      "base": {
+        "blob": "12ce4931a51fea8aab69c126461e5558819fcb1b",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "incoming": {
+        "blob": "a4ea7d03ad289b8f3a876762cabced5fb0e4442a",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": {
+        "blob": "a33eb11b087efc655ae35bf274b674577d319e20",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours_equals_base": false,
+      "ours_equals_incoming": false,
+      "path": "Maktabah.xcodeproj/project.pbxproj",
+      "preview": {
+        "blob": "3cd7fce97f06b756933409d37449f972721c789b",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": false,
+      "preview_equals_ours": false,
+      "upstream": {
+        "blob": "9b3c071035faaddc259200520cde61378b1f278a",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "classification": "UPSTREAM_OWNED_SHARED_INTEGRATION_SEAM",
+      "provenance_basis": "Upstream path exists at fresh main4203; downstream SDK/App registration hunks",
+      "integration_owner": "Root integrator with original SDK package owner",
+      "affected_behavior": "Project membership and exact dependency pin",
+      "treatment": "ROOT_EXPLICIT_CONFLICT_RESOLUTION",
+      "acceptance_boundary": "Preserve Kit96 and accepted products/resources; full SDK/source admission and App build remain open"
+    },
+    {
+      "base": {
+        "blob": "634774a154d4dc0e6bc75f20b09e31d4273fa001",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "incoming": {
+        "blob": "50431f8d976223ebd6ac208e3dd5e560ff327ac1",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": {
+        "blob": "bc5b157aab02f6101a81495a9efa7c904808587e",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours_equals_base": false,
+      "ours_equals_incoming": false,
+      "path": "Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "preview": {
+        "blob": "1993212b361773731b8ae9b506fc9d751a3760c2",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": false,
+      "preview_equals_ours": false,
+      "upstream": {
+        "blob": "405a95c1e7f4684a4118410f068467fe1814d44c",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "classification": "UPSTREAM_OWNED_SHARED_INTEGRATION_SEAM",
+      "provenance_basis": "Upstream path exists at fresh main4203; downstream SDK/App registration hunks",
+      "integration_owner": "Root integrator with original SDK package owner",
+      "affected_behavior": "Project membership and exact dependency pin",
+      "treatment": "ROOT_EXPLICIT_CONFLICT_RESOLUTION",
+      "acceptance_boundary": "Preserve Kit96 and accepted products/resources; full SDK/source admission and App build remain open"
+    },
+    {
+      "base": null,
+      "incoming": {
+        "blob": "9f68e04d0489d7bd4994e3330ab7f9f0d82161cb",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": null,
+      "ours_equals_base": true,
+      "ours_equals_incoming": false,
+      "path": "MaktabahTests/OtzariaHanlinInspectorLifecycleTests.swift",
+      "preview": {
+        "blob": "9f68e04d0489d7bd4994e3330ab7f9f0d82161cb",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": true,
+      "preview_equals_ours": false,
+      "upstream": null,
+      "classification": "DOWNSTREAM_OWNED_TEST_SOURCE",
+      "provenance_basis": "Original consumer/component tests, not upstream runtime implementation",
+      "integration_owner": "Original corresponding component producer",
+      "affected_behavior": "Focused source contracts and component assertions",
+      "treatment": "INCOMING_UNIQUE_SOURCE_OR_EVIDENCE",
+      "acceptance_boundary": "Source presence is not an execution receipt; retain Native3 and other actual scope limits",
+      "retained_incoming_bytes": 2649,
+      "retained_incoming_sha256": "5f819e43fd0cb0cdd069bf20b1ed0d9bb2c6e957c3710aa93033423e4f26b84b"
+    },
+    {
+      "base": {
+        "blob": "fd260899fa5be4ea5575d43daa4c0bd4c81132a6",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "incoming": {
+        "blob": "30c5395c2bdda2ebe4eae1fa5ba0ee9af7db7795",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": {
+        "blob": "fd260899fa5be4ea5575d43daa4c0bd4c81132a6",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours_equals_base": true,
+      "ours_equals_incoming": false,
+      "path": "PROJECT_BOARD.md",
+      "preview": {
+        "blob": "30c5395c2bdda2ebe4eae1fa5ba0ee9af7db7795",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": true,
+      "preview_equals_ours": false,
+      "upstream": null,
+      "classification": "DOWNSTREAM_OWNED_EVIDENCE_OR_COORDINATION",
+      "provenance_basis": "Original source producer handoff/board documentation",
+      "integration_owner": "Original producer writes evidence; root resolves shared documentation",
+      "affected_behavior": "Source attribution, limits and ownership",
+      "treatment": "INCOMING_UNIQUE_SOURCE_OR_EVIDENCE",
+      "acceptance_boundary": "Do not reinterpret historical results or turn source proposal into acceptance"
+    },
+    {
+      "base": null,
+      "incoming": {
+        "blob": "bf7dad146da5db77e313c11af0ba4bd0eb84cfb6",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": {
+        "blob": "f0be923e94f64678a82ad997499ffdb8b33e0560",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours_equals_base": false,
+      "ours_equals_incoming": false,
+      "path": "Package.swift",
+      "preview": {
+        "blob": "92fd677ec46459f36cf92d76ebc7d49fea667a55",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": false,
+      "preview_equals_ours": false,
+      "upstream": null,
+      "classification": "DOWNSTREAM_OWNED_SHARED_PACKAGE_MANIFEST",
+      "provenance_basis": "Fork-added application/host manifest absent from fresh upstream main",
+      "integration_owner": "Root integrator with original package owners",
+      "affected_behavior": "Original package graph and harness imports",
+      "treatment": "ROOT_EXPLICIT_CONFLICT_RESOLUTION",
+      "acceptance_boundary": "Preserve Kit96; historical f74/968 harness cannot qualify new composition"
+    },
+    {
+      "base": {
+        "blob": "ebdae51f26e3c49aa85b40d387eb73cfd9becc8e",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "incoming": {
+        "blob": "3270745030cd73f3c7e830fc58999b9e006549da",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": {
+        "blob": "ebdae51f26e3c49aa85b40d387eb73cfd9becc8e",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours_equals_base": true,
+      "ours_equals_incoming": false,
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatOwner.swift",
+      "preview": {
+        "blob": "3270745030cd73f3c7e830fc58999b9e006549da",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": true,
+      "preview_equals_ours": false,
+      "upstream": null,
+      "classification": "DOWNSTREAM_OWNED",
+      "provenance_basis": "Original fork adapter5f1dea/chat e75f88; incoming PRO02 composition commits",
+      "integration_owner": "Original Hanlin app consumer producer; root integrates accepted f4 MiniApps",
+      "affected_behavior": "Original chat, consent, SDK drain, Inspector/ExternalBridge or read-only Torah seam",
+      "treatment": "INCOMING_UNIQUE_SOURCE_OR_EVIDENCE",
+      "acceptance_boundary": "No new engine; preserve MiniApps callbacks; current original SDK exports and App/UI acceptance required",
+      "retained_incoming_bytes": 50823,
+      "retained_incoming_sha256": "f904b054274e4209c82ac96c69ee38ce3f4e8e5925dafa19f62b3271168d5ac8"
+    },
+    {
+      "base": {
+        "blob": "606209cf23994d48b006d004bacb460fd3009f2d",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "incoming": {
+        "blob": "d519af65e69003a9bf30a4a102855fa98e1f7919",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": {
+        "blob": "555dc8ed95e57b6983954b9501a8cba0768a6a02",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours_equals_base": false,
+      "ours_equals_incoming": false,
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift",
+      "preview": {
+        "blob": "e702a5b697fb294714cc71d641ca3c0eb97745ec",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": false,
+      "preview_equals_ours": false,
+      "upstream": null,
+      "classification": "DOWNSTREAM_OWNED",
+      "provenance_basis": "Original fork adapter5f1dea/chat e75f88; incoming PRO02 composition commits",
+      "integration_owner": "Original Hanlin app consumer producer; root integrates accepted f4 MiniApps",
+      "affected_behavior": "Original chat, consent, SDK drain, Inspector/ExternalBridge or read-only Torah seam",
+      "treatment": "ROOT_EXPLICIT_CONFLICT_RESOLUTION",
+      "acceptance_boundary": "No new engine; preserve MiniApps callbacks; current original SDK exports and App/UI acceptance required",
+      "retained_incoming_bytes": 70402,
+      "retained_incoming_sha256": "3c1290e388f7cbb40e56d84f058b409a7786e6cb69cb5b47249845dbc30b753f"
+    },
+    {
+      "base": {
+        "blob": "5d18e708291aba53a179b20314935b7f946c7100",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "incoming": {
+        "blob": "4db950665436eb4c07fd03d14ba5a50f2fa36e7e",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": {
+        "blob": "689681a84a0d43cd555f923c94974338fbdcb242",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours_equals_base": false,
+      "ours_equals_incoming": false,
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift",
+      "preview": {
+        "blob": "a610378c99698042514174e989c2748320c35c21",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": false,
+      "preview_equals_ours": false,
+      "upstream": null,
+      "classification": "DOWNSTREAM_OWNED",
+      "provenance_basis": "Original fork adapter5f1dea/chat e75f88; incoming PRO02 composition commits",
+      "integration_owner": "Original Hanlin app consumer producer; root integrates accepted f4 MiniApps",
+      "affected_behavior": "Original chat, consent, SDK drain, Inspector/ExternalBridge or read-only Torah seam",
+      "treatment": "AUTOMERGED_DISTINCT_SOURCE_REVIEWED",
+      "acceptance_boundary": "No new engine; preserve MiniApps callbacks; current original SDK exports and App/UI acceptance required",
+      "retained_incoming_bytes": 32308,
+      "retained_incoming_sha256": "9579d1006aa7c4d0b1eca09f5abef7fd4ab61254151924bab85947953c187a7f"
+    },
+    {
+      "base": null,
+      "incoming": {
+        "blob": "33727aaae117f68b6fe915f778bf553aa4a88075",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": null,
+      "ours_equals_base": true,
+      "ours_equals_incoming": false,
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinExternalBridgeOwner.swift",
+      "preview": {
+        "blob": "33727aaae117f68b6fe915f778bf553aa4a88075",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": true,
+      "preview_equals_ours": false,
+      "upstream": null,
+      "classification": "DOWNSTREAM_OWNED",
+      "provenance_basis": "Original fork adapter5f1dea/chat e75f88; incoming PRO02 composition commits",
+      "integration_owner": "Original Hanlin app consumer producer; root integrates accepted f4 MiniApps",
+      "affected_behavior": "Original chat, consent, SDK drain, Inspector/ExternalBridge or read-only Torah seam",
+      "treatment": "INCOMING_UNIQUE_SOURCE_OR_EVIDENCE",
+      "acceptance_boundary": "No new engine; preserve MiniApps callbacks; current original SDK exports and App/UI acceptance required",
+      "retained_incoming_bytes": 17229,
+      "retained_incoming_sha256": "bd73e7c5630a2ef80a6c9757af66809c8d401470b413bbac6b2f5d5dd5820359"
+    },
+    {
+      "base": {
+        "blob": "fcc4310c3d3aaf10392974f2fc4430a0afa1727a",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "incoming": {
+        "blob": "c91a79d471a8112c0004439600e2a96cf9e62a50",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": {
+        "blob": "fcc4310c3d3aaf10392974f2fc4430a0afa1727a",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours_equals_base": true,
+      "ours_equals_incoming": false,
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinHostAdapter.swift",
+      "preview": {
+        "blob": "c91a79d471a8112c0004439600e2a96cf9e62a50",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": true,
+      "preview_equals_ours": false,
+      "upstream": null,
+      "classification": "DOWNSTREAM_OWNED",
+      "provenance_basis": "Original fork adapter5f1dea/chat e75f88; incoming PRO02 composition commits",
+      "integration_owner": "Original Hanlin app consumer producer; root integrates accepted f4 MiniApps",
+      "affected_behavior": "Original chat, consent, SDK drain, Inspector/ExternalBridge or read-only Torah seam",
+      "treatment": "INCOMING_UNIQUE_SOURCE_OR_EVIDENCE",
+      "acceptance_boundary": "No new engine; preserve MiniApps callbacks; current original SDK exports and App/UI acceptance required",
+      "retained_incoming_bytes": 59759,
+      "retained_incoming_sha256": "17f2a9d7a450cfe0ed8330cb8c02c99469b24a1927877b9d2c69a89acf129476"
+    },
+    {
+      "base": null,
+      "incoming": {
+        "blob": "52fcdbe6867f7af670631d603900ec7d12f73d29",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": null,
+      "ours_equals_base": true,
+      "ours_equals_incoming": false,
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinInspectorEmbedding.swift",
+      "preview": {
+        "blob": "52fcdbe6867f7af670631d603900ec7d12f73d29",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": true,
+      "preview_equals_ours": false,
+      "upstream": null,
+      "classification": "DOWNSTREAM_OWNED",
+      "provenance_basis": "Original fork adapter5f1dea/chat e75f88; incoming PRO02 composition commits",
+      "integration_owner": "Original Hanlin app consumer producer; root integrates accepted f4 MiniApps",
+      "affected_behavior": "Original chat, consent, SDK drain, Inspector/ExternalBridge or read-only Torah seam",
+      "treatment": "INCOMING_UNIQUE_SOURCE_OR_EVIDENCE",
+      "acceptance_boundary": "No new engine; preserve MiniApps callbacks; current original SDK exports and App/UI acceptance required",
+      "retained_incoming_bytes": 22214,
+      "retained_incoming_sha256": "3eaafc63cbc948882b21af1db61f2510d61760e9b3415e59646b40470e46cd6e"
+    },
+    {
+      "base": null,
+      "incoming": {
+        "blob": "c6fba0d5ba1c6a743464688b5d0be16276f9cc95",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": null,
+      "ours_equals_base": true,
+      "ours_equals_incoming": false,
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinTorahInstallation.swift",
+      "preview": {
+        "blob": "c6fba0d5ba1c6a743464688b5d0be16276f9cc95",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": true,
+      "preview_equals_ours": false,
+      "upstream": null,
+      "classification": "DOWNSTREAM_OWNED",
+      "provenance_basis": "Original fork adapter5f1dea/chat e75f88; incoming PRO02 composition commits",
+      "integration_owner": "Original Hanlin app consumer producer; root integrates accepted f4 MiniApps",
+      "affected_behavior": "Original chat, consent, SDK drain, Inspector/ExternalBridge or read-only Torah seam",
+      "treatment": "INCOMING_UNIQUE_SOURCE_OR_EVIDENCE",
+      "acceptance_boundary": "No new engine; preserve MiniApps callbacks; current original SDK exports and App/UI acceptance required",
+      "retained_incoming_bytes": 16631,
+      "retained_incoming_sha256": "289857c5df40cd5f89522cb0d16b067b1336f4e721a5d740fd55358259a6f8b5"
+    },
+    {
+      "base": {
+        "blob": "cb4727968cda12a571cfa72b2a970850486f8dc8",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "incoming": {
+        "blob": "e3d7faa4b5a75cb3e57e4006246049fbddcfbe65",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": {
+        "blob": "cb4727968cda12a571cfa72b2a970850486f8dc8",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours_equals_base": true,
+      "ours_equals_incoming": false,
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingHost.swift",
+      "preview": {
+        "blob": "e3d7faa4b5a75cb3e57e4006246049fbddcfbe65",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": true,
+      "preview_equals_ours": false,
+      "upstream": null,
+      "classification": "DOWNSTREAM_OWNED",
+      "provenance_basis": "Original routing Host d337c608 and incoming native retirement producer",
+      "integration_owner": "Original native routing producer; root integrator",
+      "affected_behavior": "Per-window retained retirement and original root admission",
+      "treatment": "INCOMING_UNIQUE_SOURCE_OR_EVIDENCE",
+      "acceptance_boundary": "Native3 only for exact primitive; ChatOwner/Integration/UIKit/drain not qualified by its three cases",
+      "retained_incoming_bytes": 27657,
+      "retained_incoming_sha256": "820ab6016fba4afcddd6e4a82b5e41736ab4cf9378b7e3320765903936aec654"
+    },
+    {
+      "base": null,
+      "incoming": {
+        "blob": "9751e622e455ed329d96480fe5ca525260b8121c",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": null,
+      "ours_equals_base": true,
+      "ours_equals_incoming": false,
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeRoutingRootRetirement.swift",
+      "preview": {
+        "blob": "9751e622e455ed329d96480fe5ca525260b8121c",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": true,
+      "preview_equals_ours": false,
+      "upstream": null,
+      "classification": "DOWNSTREAM_OWNED",
+      "provenance_basis": "Original routing Host d337c608 and incoming native retirement producer",
+      "integration_owner": "Original native routing producer; root integrator",
+      "affected_behavior": "Per-window retained retirement and original root admission",
+      "treatment": "INCOMING_UNIQUE_SOURCE_OR_EVIDENCE",
+      "acceptance_boundary": "Native3 only for exact primitive; ChatOwner/Integration/UIKit/drain not qualified by its three cases",
+      "retained_incoming_bytes": 4944,
+      "retained_incoming_sha256": "2f213a663853944a92046201bf46ecc6af4a9e15b4deb564eef407db0cac6201"
+    },
+    {
+      "base": null,
+      "incoming": {
+        "blob": "a1c667c7f7a00e67fd45f47967ff55f6f0484017",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": null,
+      "ours_equals_base": true,
+      "ours_equals_incoming": false,
+      "path": "Source/ChavrusaText/UIRoutingHost/Tests/ChavrusaUIRoutingHostTests/NativeRoutingRootRetirementTests.swift",
+      "preview": {
+        "blob": "a1c667c7f7a00e67fd45f47967ff55f6f0484017",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": true,
+      "preview_equals_ours": false,
+      "upstream": null,
+      "classification": "DOWNSTREAM_OWNED",
+      "provenance_basis": "Original routing Host d337c608 and incoming native retirement producer",
+      "integration_owner": "Original native routing producer; root integrator",
+      "affected_behavior": "Per-window retained retirement and original root admission",
+      "treatment": "INCOMING_UNIQUE_SOURCE_OR_EVIDENCE",
+      "acceptance_boundary": "Native3 only for exact primitive; ChatOwner/Integration/UIKit/drain not qualified by its three cases",
+      "retained_incoming_bytes": 7235,
+      "retained_incoming_sha256": "b95195bf350e3f4b61cac299f99de71cbc3de35d9767ddcf741c5811be9f9377"
+    },
+    {
+      "base": {
+        "blob": "9ca7b13c718fbcaa38e4ee448ecde4460d29496e",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "incoming": {
+        "blob": "30acf466560bc27f7934a20a2c0c194f046dedef",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": {
+        "blob": "9ca7b13c718fbcaa38e4ee448ecde4460d29496e",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours_equals_base": true,
+      "ours_equals_incoming": false,
+      "path": "Source/Features/Reader/iOS/iOSReaderWorkspaceView.swift",
+      "preview": {
+        "blob": "30acf466560bc27f7934a20a2c0c194f046dedef",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": true,
+      "preview_equals_ours": false,
+      "upstream": null,
+      "classification": "SHARED_INTEGRATION_SEAM_DOWNSTREAM_ORIGIN",
+      "provenance_basis": "Introduced at fork merge66dfe; absent from both parents and fresh upstream; protected Reader family",
+      "integration_owner": "Original Reader/Inspector producer; root owns integration",
+      "affected_behavior": "Actual outer Sheet, tool selection and source/dismissal ownership",
+      "treatment": "INCOMING_UNIQUE_SOURCE_OR_EVIDENCE",
+      "acceptance_boundary": "Narrow seam only; actual UIKit dismissal/foreground/selection regression remains open",
+      "retained_incoming_bytes": 52508,
+      "retained_incoming_sha256": "ec947f59a88b028209138817c938587f3f98fa3e8484778df7bd22e3003800c5"
+    },
+    {
+      "base": {
+        "blob": "562a08b03736e8c30b1bfbe1a34db705ef9e6f41",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "incoming": {
+        "blob": "ad8312cb32ce049d3474f50364f38675e1b87ec9",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": {
+        "blob": "16c7d2c3fc93e757e3633eaa439104a1367b3148",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours_equals_base": false,
+      "ours_equals_incoming": false,
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionExecutor.swift",
+      "preview": {
+        "blob": "ad8312cb32ce049d3474f50364f38675e1b87ec9",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": true,
+      "preview_equals_ours": false,
+      "upstream": null,
+      "classification": "DOWNSTREAM_OWNED_ORIGINAL_SHARED_CORE",
+      "provenance_basis": "Original executor7060be; original incoming contribution/worker-join extension",
+      "integration_owner": "Original ActionCore producer; root integrates",
+      "affected_behavior": "Canonical execution policy, contribution scope, replay/budget and worker accounting",
+      "treatment": "AUTOMERGED_DISTINCT_SOURCE_REVIEWED",
+      "acceptance_boundary": "Combined native invocation + contribution + late-worker focused case still needed; no duplicate dispatcher",
+      "retained_incoming_bytes": 79863,
+      "retained_incoming_sha256": "6ea67f639b923df9c7fb605dea944ab0168c59dd1f36f67cdb48f346d5a95a00"
+    },
+    {
+      "base": null,
+      "incoming": {
+        "blob": "e3a1b0e635a5d5f3d997eebbcf295f1d7a2b80e4",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": null,
+      "ours_equals_base": true,
+      "ours_equals_incoming": false,
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionSourceTextContribution.swift",
+      "preview": {
+        "blob": "e3a1b0e635a5d5f3d997eebbcf295f1d7a2b80e4",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": true,
+      "preview_equals_ours": false,
+      "upstream": null,
+      "classification": "DOWNSTREAM_OWNED_ORIGINAL_SHARED_CORE",
+      "provenance_basis": "Original executor7060be; original incoming contribution/worker-join extension",
+      "integration_owner": "Original ActionCore producer; root integrates",
+      "affected_behavior": "Canonical execution policy, contribution scope, replay/budget and worker accounting",
+      "treatment": "INCOMING_UNIQUE_SOURCE_OR_EVIDENCE",
+      "acceptance_boundary": "Combined native invocation + contribution + late-worker focused case still needed; no duplicate dispatcher",
+      "retained_incoming_bytes": 4964,
+      "retained_incoming_sha256": "119b75bab9183a652086aa53023029f8cbc7a7b7bb26928621912b342ec462c3"
+    },
+    {
+      "base": {
+        "blob": "f35aab162e849dbe6f321d22afa5bd4ada3ea579",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "incoming": {
+        "blob": "8d43ee8194a7b1e4906f610d1f1aaf28ae45f028",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": {
+        "blob": "f35aab162e849dbe6f321d22afa5bd4ada3ea579",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours_equals_base": true,
+      "ours_equals_incoming": false,
+      "path": "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/ReadSectionActionTests.swift",
+      "preview": {
+        "blob": "8d43ee8194a7b1e4906f610d1f1aaf28ae45f028",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": true,
+      "preview_equals_ours": false,
+      "upstream": null,
+      "classification": "DOWNSTREAM_OWNED_ORIGINAL_SHARED_CORE",
+      "provenance_basis": "Original executor7060be; original incoming contribution/worker-join extension",
+      "integration_owner": "Original ActionCore producer; root integrates",
+      "affected_behavior": "Canonical execution policy, contribution scope, replay/budget and worker accounting",
+      "treatment": "INCOMING_UNIQUE_SOURCE_OR_EVIDENCE",
+      "acceptance_boundary": "Combined native invocation + contribution + late-worker focused case still needed; no duplicate dispatcher"
+    },
+    {
+      "base": {
+        "blob": "440b95a9b609efac3bc0ef5bdac63821783d4393",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "incoming": {
+        "blob": "90cbb82bed4167de5d43973611a09adbc76dd7ab",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": {
+        "blob": "90cbb82bed4167de5d43973611a09adbc76dd7ab",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours_equals_base": false,
+      "ours_equals_incoming": true,
+      "path": "Source/Otzaria/Data/OtzariaBookSchemaCompatibility.swift",
+      "preview": {
+        "blob": "90cbb82bed4167de5d43973611a09adbc76dd7ab",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": true,
+      "preview_equals_ours": true,
+      "upstream": null,
+      "classification": "DOWNSTREAM_OWNED",
+      "provenance_basis": "Original isolated Otzaria/corpus/Zayit consumer producer; exact handoffs retained",
+      "integration_owner": "Original library/search/backend producer; root integrator",
+      "affected_behavior": "Schema, numeric/corpus identity, original source read and search adapter",
+      "treatment": "REUSE_EXACT_CURRENT_BYTES",
+      "acceptance_boundary": "Byte-identical current rows need no duplicate source intake; no added production corpus/runtime credit"
+    },
+    {
+      "base": {
+        "blob": "999d635b07cb3634933cf3b4e59e0eeb1ce9986b",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "incoming": {
+        "blob": "c49c1ea396d2ed254242d0040d34279e70ab85fc",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": {
+        "blob": "c49c1ea396d2ed254242d0040d34279e70ab85fc",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours_equals_base": false,
+      "ours_equals_incoming": true,
+      "path": "Source/Otzaria/Data/OtzariaSQLiteSourceRepository.swift",
+      "preview": {
+        "blob": "c49c1ea396d2ed254242d0040d34279e70ab85fc",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": true,
+      "preview_equals_ours": true,
+      "upstream": null,
+      "classification": "DOWNSTREAM_OWNED",
+      "provenance_basis": "Original isolated Otzaria/corpus/Zayit consumer producer; exact handoffs retained",
+      "integration_owner": "Original library/search/backend producer; root integrator",
+      "affected_behavior": "Schema, numeric/corpus identity, original source read and search adapter",
+      "treatment": "REUSE_EXACT_CURRENT_BYTES",
+      "acceptance_boundary": "Byte-identical current rows need no duplicate source intake; no added production corpus/runtime credit"
+    },
+    {
+      "base": {
+        "blob": "67bf5064caff54ed5125c0328dee41f8ed1ac755",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "incoming": {
+        "blob": "f092c9342341971304449a5391719671394bb0e8",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": {
+        "blob": "f092c9342341971304449a5391719671394bb0e8",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours_equals_base": false,
+      "ours_equals_incoming": true,
+      "path": "Source/Otzaria/Data/OtzariaSchema.swift",
+      "preview": {
+        "blob": "f092c9342341971304449a5391719671394bb0e8",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": true,
+      "preview_equals_ours": true,
+      "upstream": null,
+      "classification": "DOWNSTREAM_OWNED",
+      "provenance_basis": "Original isolated Otzaria/corpus/Zayit consumer producer; exact handoffs retained",
+      "integration_owner": "Original library/search/backend producer; root integrator",
+      "affected_behavior": "Schema, numeric/corpus identity, original source read and search adapter",
+      "treatment": "REUSE_EXACT_CURRENT_BYTES",
+      "acceptance_boundary": "Byte-identical current rows need no duplicate source intake; no added production corpus/runtime credit"
+    },
+    {
+      "base": null,
+      "incoming": {
+        "blob": "9767156ee55658efaca82154d6caf7da0ceef847",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": {
+        "blob": "9767156ee55658efaca82154d6caf7da0ceef847",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours_equals_base": false,
+      "ours_equals_incoming": true,
+      "path": "Source/Otzaria/Domain/OtzariaCorpusIdentity.swift",
+      "preview": {
+        "blob": "9767156ee55658efaca82154d6caf7da0ceef847",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": true,
+      "preview_equals_ours": true,
+      "upstream": null,
+      "classification": "DOWNSTREAM_OWNED",
+      "provenance_basis": "Original isolated Otzaria/corpus/Zayit consumer producer; exact handoffs retained",
+      "integration_owner": "Original library/search/backend producer; root integrator",
+      "affected_behavior": "Schema, numeric/corpus identity, original source read and search adapter",
+      "treatment": "REUSE_EXACT_CURRENT_BYTES",
+      "acceptance_boundary": "Byte-identical current rows need no duplicate source intake; no added production corpus/runtime credit"
+    },
+    {
+      "base": {
+        "blob": "0444ea876504aa95c90e51f1c20b9e3e9220e3c2",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "incoming": {
+        "blob": "3d4ed5516b7acbd43eea7bfdd592ba4d3eac6725",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": {
+        "blob": "3d4ed5516b7acbd43eea7bfdd592ba4d3eac6725",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours_equals_base": false,
+      "ours_equals_incoming": true,
+      "path": "Source/Otzaria/Domain/OtzariaModels.swift",
+      "preview": {
+        "blob": "3d4ed5516b7acbd43eea7bfdd592ba4d3eac6725",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": true,
+      "preview_equals_ours": true,
+      "upstream": null,
+      "classification": "DOWNSTREAM_OWNED",
+      "provenance_basis": "Original isolated Otzaria/corpus/Zayit consumer producer; exact handoffs retained",
+      "integration_owner": "Original library/search/backend producer; root integrator",
+      "affected_behavior": "Schema, numeric/corpus identity, original source read and search adapter",
+      "treatment": "REUSE_EXACT_CURRENT_BYTES",
+      "acceptance_boundary": "Byte-identical current rows need no duplicate source intake; no added production corpus/runtime credit"
+    },
+    {
+      "base": {
+        "blob": "a12be2b3407f5bffd4b4c55a08f2e325f453be95",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "incoming": {
+        "blob": "53cf9d8d1d4781adebda280da57f20cafe4f2878",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": {
+        "blob": "53cf9d8d1d4781adebda280da57f20cafe4f2878",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours_equals_base": false,
+      "ours_equals_incoming": true,
+      "path": "Source/Otzaria/Reading/MaktabahTorahInspectorAdapter.swift",
+      "preview": {
+        "blob": "53cf9d8d1d4781adebda280da57f20cafe4f2878",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": true,
+      "preview_equals_ours": true,
+      "upstream": null,
+      "classification": "DOWNSTREAM_OWNED_SHARED_READER_ADAPTER",
+      "provenance_basis": "Original Otzaria adapter lineage3bab0c7 and original PRO02 provider handoff",
+      "integration_owner": "Original Reader/library producer; root integrator",
+      "affected_behavior": "Original Inspector repository and source/provider projection",
+      "treatment": "REUSE_EXACT_CURRENT_BYTES",
+      "acceptance_boundary": "Identical rows reuse source only; new AI lifecycle requires original Kit/SDK and actual UI acceptance"
+    },
+    {
+      "base": null,
+      "incoming": {
+        "blob": "b0b9f7e9a5b2a085bba7fcbe9c33ce0749f11afd",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": {
+        "blob": "b0b9f7e9a5b2a085bba7fcbe9c33ce0749f11afd",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours_equals_base": false,
+      "ours_equals_incoming": true,
+      "path": "Source/Otzaria/Reading/MaktabahTorahProviderAdapter.swift",
+      "preview": {
+        "blob": "b0b9f7e9a5b2a085bba7fcbe9c33ce0749f11afd",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": true,
+      "preview_equals_ours": true,
+      "upstream": null,
+      "classification": "DOWNSTREAM_OWNED_SHARED_READER_ADAPTER",
+      "provenance_basis": "Original Otzaria adapter lineage3bab0c7 and original PRO02 provider handoff",
+      "integration_owner": "Original Reader/library producer; root integrator",
+      "affected_behavior": "Original Inspector repository and source/provider projection",
+      "treatment": "REUSE_EXACT_CURRENT_BYTES",
+      "acceptance_boundary": "Identical rows reuse source only; new AI lifecycle requires original Kit/SDK and actual UI acceptance"
+    },
+    {
+      "base": {
+        "blob": "7fd78194c52b8e6d3a8705af759ff4db87d7da91",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "incoming": {
+        "blob": "e523a08c05b5f13da90915bb28ea483226067458",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": {
+        "blob": "e523a08c05b5f13da90915bb28ea483226067458",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours_equals_base": false,
+      "ours_equals_incoming": true,
+      "path": "Source/Otzaria/Reading/OtzariaCategoryPathResolver.swift",
+      "preview": {
+        "blob": "e523a08c05b5f13da90915bb28ea483226067458",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": true,
+      "preview_equals_ours": true,
+      "upstream": null,
+      "classification": "DOWNSTREAM_OWNED_SHARED_READER_ADAPTER",
+      "provenance_basis": "Original Otzaria adapter lineage3bab0c7 and original PRO02 provider handoff",
+      "integration_owner": "Original Reader/library producer; root integrator",
+      "affected_behavior": "Original Inspector repository and source/provider projection",
+      "treatment": "REUSE_EXACT_CURRENT_BYTES",
+      "acceptance_boundary": "Identical rows reuse source only; new AI lifecycle requires original Kit/SDK and actual UI acceptance"
+    },
+    {
+      "base": {
+        "blob": "87aef6124886477d850d262ba150516cfdc2e6d3",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "incoming": {
+        "blob": "db869d5b8bed2c87664f299b76c34965bd4e2b37",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": {
+        "blob": "7c34c4d79e3c6d3f4fb5518fcf2e42dc6da2eb60",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours_equals_base": false,
+      "ours_equals_incoming": false,
+      "path": "Source/Otzaria/Reading/OtzariaReaderSourcesInspectorHost.swift",
+      "preview": {
+        "blob": "db869d5b8bed2c87664f299b76c34965bd4e2b37",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": true,
+      "preview_equals_ours": false,
+      "upstream": null,
+      "classification": "DOWNSTREAM_OWNED_SHARED_READER_ADAPTER",
+      "provenance_basis": "Original Otzaria adapter lineage3bab0c7 and original PRO02 provider handoff",
+      "integration_owner": "Original Reader/library producer; root integrator",
+      "affected_behavior": "Original Inspector repository and source/provider projection",
+      "treatment": "AUTOMERGED_DISTINCT_SOURCE_REVIEWED",
+      "acceptance_boundary": "Identical rows reuse source only; new AI lifecycle requires original Kit/SDK and actual UI acceptance",
+      "retained_incoming_bytes": 33113,
+      "retained_incoming_sha256": "f35e345420da06bc87eff2c421592c8e005e94f0df3ea56d5376f715e84dd095"
+    },
+    {
+      "base": null,
+      "incoming": {
+        "blob": "a8ec3eb8644bf251eac114a63afb23ef6bb6d309",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": {
+        "blob": "a8ec3eb8644bf251eac114a63afb23ef6bb6d309",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours_equals_base": false,
+      "ours_equals_incoming": true,
+      "path": "Source/Otzaria/SharedCorpus/OtzariaCorpusProvenance.swift",
+      "preview": {
+        "blob": "a8ec3eb8644bf251eac114a63afb23ef6bb6d309",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": true,
+      "preview_equals_ours": true,
+      "upstream": null,
+      "classification": "DOWNSTREAM_OWNED",
+      "provenance_basis": "Original isolated Otzaria/corpus/Zayit consumer producer; exact handoffs retained",
+      "integration_owner": "Original library/search/backend producer; root integrator",
+      "affected_behavior": "Schema, numeric/corpus identity, original source read and search adapter",
+      "treatment": "REUSE_EXACT_CURRENT_BYTES",
+      "acceptance_boundary": "Byte-identical current rows need no duplicate source intake; no added production corpus/runtime credit"
+    },
+    {
+      "base": null,
+      "incoming": {
+        "blob": "d37ba6b5d9b918e3fa6fc0ccec97a15346622851",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": {
+        "blob": "d37ba6b5d9b918e3fa6fc0ccec97a15346622851",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours_equals_base": false,
+      "ours_equals_incoming": true,
+      "path": "Source/Otzaria/SharedCorpus/OtzariaCorpusProvider.swift",
+      "preview": {
+        "blob": "d37ba6b5d9b918e3fa6fc0ccec97a15346622851",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": true,
+      "preview_equals_ours": true,
+      "upstream": null,
+      "classification": "DOWNSTREAM_OWNED",
+      "provenance_basis": "Original isolated Otzaria/corpus/Zayit consumer producer; exact handoffs retained",
+      "integration_owner": "Original library/search/backend producer; root integrator",
+      "affected_behavior": "Schema, numeric/corpus identity, original source read and search adapter",
+      "treatment": "REUSE_EXACT_CURRENT_BYTES",
+      "acceptance_boundary": "Byte-identical current rows need no duplicate source intake; no added production corpus/runtime credit"
+    },
+    {
+      "base": null,
+      "incoming": {
+        "blob": "c519aaa9fb1b45474d343253392a9288a7603c7d",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": {
+        "blob": "c519aaa9fb1b45474d343253392a9288a7603c7d",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours_equals_base": false,
+      "ours_equals_incoming": true,
+      "path": "Source/Otzaria/SharedCorpus/OtzariaCorpusReader.swift",
+      "preview": {
+        "blob": "c519aaa9fb1b45474d343253392a9288a7603c7d",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": true,
+      "preview_equals_ours": true,
+      "upstream": null,
+      "classification": "DOWNSTREAM_OWNED",
+      "provenance_basis": "Original isolated Otzaria/corpus/Zayit consumer producer; exact handoffs retained",
+      "integration_owner": "Original library/search/backend producer; root integrator",
+      "affected_behavior": "Schema, numeric/corpus identity, original source read and search adapter",
+      "treatment": "REUSE_EXACT_CURRENT_BYTES",
+      "acceptance_boundary": "Byte-identical current rows need no duplicate source intake; no added production corpus/runtime credit"
+    },
+    {
+      "base": null,
+      "incoming": {
+        "blob": "61e37e4032d9a9da34a567c9740d8e0b050c304d",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": {
+        "blob": "61e37e4032d9a9da34a567c9740d8e0b050c304d",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours_equals_base": false,
+      "ours_equals_incoming": true,
+      "path": "Source/Otzaria/SharedZayit/OtzariaSharedZayitRuntime.swift",
+      "preview": {
+        "blob": "61e37e4032d9a9da34a567c9740d8e0b050c304d",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": true,
+      "preview_equals_ours": true,
+      "upstream": null,
+      "classification": "DOWNSTREAM_OWNED",
+      "provenance_basis": "Original isolated Otzaria/corpus/Zayit consumer producer; exact handoffs retained",
+      "integration_owner": "Original library/search/backend producer; root integrator",
+      "affected_behavior": "Schema, numeric/corpus identity, original source read and search adapter",
+      "treatment": "REUSE_EXACT_CURRENT_BYTES",
+      "acceptance_boundary": "Byte-identical current rows need no duplicate source intake; no added production corpus/runtime credit"
+    },
+    {
+      "base": {
+        "blob": "fbf874038b30a0aa3a718bd51e41f1f43f7ad398",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "incoming": {
+        "blob": "e98c378de389680f9733990d3ae713d2a4270b0e",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": {
+        "blob": "e98c378de389680f9733990d3ae713d2a4270b0e",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours_equals_base": false,
+      "ours_equals_incoming": true,
+      "path": "Source/ZayitSearch/ZayitSearchSessionController.swift",
+      "preview": {
+        "blob": "e98c378de389680f9733990d3ae713d2a4270b0e",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": true,
+      "preview_equals_ours": true,
+      "upstream": null,
+      "classification": "DOWNSTREAM_OWNED",
+      "provenance_basis": "Original isolated Otzaria/corpus/Zayit consumer producer; exact handoffs retained",
+      "integration_owner": "Original library/search/backend producer; root integrator",
+      "affected_behavior": "Schema, numeric/corpus identity, original source read and search adapter",
+      "treatment": "REUSE_EXACT_CURRENT_BYTES",
+      "acceptance_boundary": "Byte-identical current rows need no duplicate source intake; no added production corpus/runtime credit"
+    },
+    {
+      "base": {
+        "blob": "4d92529c3cb50c391cac54343c7d57262ce1801c",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "incoming": {
+        "blob": "f143b449be8d7f58c8d55ad7a4b63c8b19a81a69",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": {
+        "blob": "4d92529c3cb50c391cac54343c7d57262ce1801c",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours_equals_base": true,
+      "ours_equals_incoming": false,
+      "path": "Tests/HQ/hanlin-host/OtzariaHanlinHostAdapterTests.swift",
+      "preview": {
+        "blob": "f143b449be8d7f58c8d55ad7a4b63c8b19a81a69",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": true,
+      "preview_equals_ours": false,
+      "upstream": null,
+      "classification": "DOWNSTREAM_OWNED_TEST_SOURCE",
+      "provenance_basis": "Original consumer/component tests, not upstream runtime implementation",
+      "integration_owner": "Original corresponding component producer",
+      "affected_behavior": "Focused source contracts and component assertions",
+      "treatment": "INCOMING_UNIQUE_SOURCE_OR_EVIDENCE",
+      "acceptance_boundary": "Source presence is not an execution receipt; retain Native3 and other actual scope limits"
+    },
+    {
+      "base": null,
+      "incoming": {
+        "blob": "02690fc3857d03a3b3097860316243b4c0190cb5",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": {
+        "blob": "02690fc3857d03a3b3097860316243b4c0190cb5",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours_equals_base": false,
+      "ours_equals_incoming": true,
+      "path": "Tests/OtzariaSharedCorpusTests/OtzariaSharedCorpusTests.swift",
+      "preview": {
+        "blob": "02690fc3857d03a3b3097860316243b4c0190cb5",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": true,
+      "preview_equals_ours": true,
+      "upstream": null,
+      "classification": "DOWNSTREAM_OWNED_TEST_SOURCE",
+      "provenance_basis": "Original consumer/component tests, not upstream runtime implementation",
+      "integration_owner": "Original corresponding component producer",
+      "affected_behavior": "Focused source contracts and component assertions",
+      "treatment": "REUSE_EXACT_CURRENT_BYTES",
+      "acceptance_boundary": "Source presence is not an execution receipt; retain Native3 and other actual scope limits"
+    },
+    {
+      "base": null,
+      "incoming": {
+        "blob": "104316874dff94081a58191911c80309f280234f",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": {
+        "blob": "104316874dff94081a58191911c80309f280234f",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours_equals_base": false,
+      "ours_equals_incoming": true,
+      "path": "Tests/OtzariaSharedZayitTests/OtzariaSharedZayitTests.swift",
+      "preview": {
+        "blob": "104316874dff94081a58191911c80309f280234f",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": true,
+      "preview_equals_ours": true,
+      "upstream": null,
+      "classification": "DOWNSTREAM_OWNED_TEST_SOURCE",
+      "provenance_basis": "Original consumer/component tests, not upstream runtime implementation",
+      "integration_owner": "Original corresponding component producer",
+      "affected_behavior": "Focused source contracts and component assertions",
+      "treatment": "REUSE_EXACT_CURRENT_BYTES",
+      "acceptance_boundary": "Source presence is not an execution receipt; retain Native3 and other actual scope limits"
+    },
+    {
+      "base": null,
+      "incoming": {
+        "blob": "d94fa286c22015ccda383be0015364073aef61ea",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": {
+        "blob": "d94fa286c22015ccda383be0015364073aef61ea",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours_equals_base": false,
+      "ours_equals_incoming": true,
+      "path": "Vendor/ZayitSearchPort/Rust/include/module.modulemap",
+      "preview": {
+        "blob": "d94fa286c22015ccda383be0015364073aef61ea",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": true,
+      "preview_equals_ours": true,
+      "upstream": null,
+      "classification": "SHARED_INTEGRATION_SEAM_IN_VENDOR_TREE",
+      "provenance_basis": "Original fork Zayit adapter0985b29; protected original external engine remains pinned",
+      "integration_owner": "Original Zayit bridge/library producer",
+      "affected_behavior": "Native modulemap and Swift source/search bridge",
+      "treatment": "REUSE_EXACT_CURRENT_BYTES",
+      "acceptance_boundary": "All four incoming rows already equal current; no engine rewrite or source pin upgrade"
+    },
+    {
+      "base": {
+        "blob": "107eb3214f47ae577622d30e93057ed71bee1298",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "incoming": {
+        "blob": "65ffd6c35ea27a2a3d5eda9dd625b72cd3e57048",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": {
+        "blob": "65ffd6c35ea27a2a3d5eda9dd625b72cd3e57048",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours_equals_base": false,
+      "ours_equals_incoming": true,
+      "path": "Vendor/ZayitSearchPort/Swift/ZayitSearchEngineBridge.swift",
+      "preview": {
+        "blob": "65ffd6c35ea27a2a3d5eda9dd625b72cd3e57048",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": true,
+      "preview_equals_ours": true,
+      "upstream": null,
+      "classification": "SHARED_INTEGRATION_SEAM_IN_VENDOR_TREE",
+      "provenance_basis": "Original fork Zayit adapter0985b29; protected original external engine remains pinned",
+      "integration_owner": "Original Zayit bridge/library producer",
+      "affected_behavior": "Native modulemap and Swift source/search bridge",
+      "treatment": "REUSE_EXACT_CURRENT_BYTES",
+      "acceptance_boundary": "All four incoming rows already equal current; no engine rewrite or source pin upgrade"
+    },
+    {
+      "base": {
+        "blob": "53ef9cfdde162f94579e61d6e94fbbe4c1da470a",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "incoming": {
+        "blob": "cc11b810fd26e7fdd4181bbd129beaea026dd7d6",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": {
+        "blob": "cc11b810fd26e7fdd4181bbd129beaea026dd7d6",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours_equals_base": false,
+      "ours_equals_incoming": true,
+      "path": "Vendor/ZayitSearchPort/Swift/ZayitSearchModels.swift",
+      "preview": {
+        "blob": "cc11b810fd26e7fdd4181bbd129beaea026dd7d6",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": true,
+      "preview_equals_ours": true,
+      "upstream": null,
+      "classification": "SHARED_INTEGRATION_SEAM_IN_VENDOR_TREE",
+      "provenance_basis": "Original fork Zayit adapter0985b29; protected original external engine remains pinned",
+      "integration_owner": "Original Zayit bridge/library producer",
+      "affected_behavior": "Native modulemap and Swift source/search bridge",
+      "treatment": "REUSE_EXACT_CURRENT_BYTES",
+      "acceptance_boundary": "All four incoming rows already equal current; no engine rewrite or source pin upgrade"
+    },
+    {
+      "base": {
+        "blob": "9566f2825a27dca85a884ae9bc57b1884692a8a9",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "incoming": {
+        "blob": "2b20d7f321e5a4eee1551c6bc62a7f50d19356d9",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": {
+        "blob": "2b20d7f321e5a4eee1551c6bc62a7f50d19356d9",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours_equals_base": false,
+      "ours_equals_incoming": true,
+      "path": "Vendor/ZayitSearchPort/Swift/ZayitSearchRepository.swift",
+      "preview": {
+        "blob": "2b20d7f321e5a4eee1551c6bc62a7f50d19356d9",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": true,
+      "preview_equals_ours": true,
+      "upstream": null,
+      "classification": "SHARED_INTEGRATION_SEAM_IN_VENDOR_TREE",
+      "provenance_basis": "Original fork Zayit adapter0985b29; protected original external engine remains pinned",
+      "integration_owner": "Original Zayit bridge/library producer",
+      "affected_behavior": "Native modulemap and Swift source/search bridge",
+      "treatment": "REUSE_EXACT_CURRENT_BYTES",
+      "acceptance_boundary": "All four incoming rows already equal current; no engine rewrite or source pin upgrade"
+    },
+    {
+      "base": null,
+      "incoming": {
+        "blob": "b71bb715bafe766512bb7702b429dc624c376b82",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": null,
+      "ours_equals_base": true,
+      "ours_equals_incoming": false,
+      "path": "docs/pro02/MAKTABAH_ROOT_RETIREMENT_20261202.md",
+      "preview": {
+        "blob": "b71bb715bafe766512bb7702b429dc624c376b82",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": true,
+      "preview_equals_ours": false,
+      "upstream": null,
+      "classification": "DOWNSTREAM_OWNED_EVIDENCE_OR_COORDINATION",
+      "provenance_basis": "Original source producer handoff/board documentation",
+      "integration_owner": "Original producer writes evidence; root resolves shared documentation",
+      "affected_behavior": "Source attribution, limits and ownership",
+      "treatment": "INCOMING_UNIQUE_SOURCE_OR_EVIDENCE",
+      "acceptance_boundary": "Do not reinterpret historical results or turn source proposal into acceptance"
+    },
+    {
+      "base": null,
+      "incoming": {
+        "blob": "8ad306c3f57a0e52086e878fdb0cf35faa0492dc",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": null,
+      "ours_equals_base": true,
+      "ours_equals_incoming": false,
+      "path": "docs/pro02/ORIGINAL-EXTERNAL-BRIDGE.md",
+      "preview": {
+        "blob": "8ad306c3f57a0e52086e878fdb0cf35faa0492dc",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": true,
+      "preview_equals_ours": false,
+      "upstream": null,
+      "classification": "DOWNSTREAM_OWNED_EVIDENCE_OR_COORDINATION",
+      "provenance_basis": "Original source producer handoff/board documentation",
+      "integration_owner": "Original producer writes evidence; root resolves shared documentation",
+      "affected_behavior": "Source attribution, limits and ownership",
+      "treatment": "INCOMING_UNIQUE_SOURCE_OR_EVIDENCE",
+      "acceptance_boundary": "Do not reinterpret historical results or turn source proposal into acceptance"
+    },
+    {
+      "base": null,
+      "incoming": {
+        "blob": "8b31a9357940b628ba849363af0786956cb4bbf6",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": null,
+      "ours_equals_base": true,
+      "ours_equals_incoming": false,
+      "path": "docs/pro02/ORIGINAL-INSPECTOR-HANLIN.md",
+      "preview": {
+        "blob": "8b31a9357940b628ba849363af0786956cb4bbf6",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": true,
+      "preview_equals_ours": false,
+      "upstream": null,
+      "classification": "DOWNSTREAM_OWNED_EVIDENCE_OR_COORDINATION",
+      "provenance_basis": "Original source producer handoff/board documentation",
+      "integration_owner": "Original producer writes evidence; root resolves shared documentation",
+      "affected_behavior": "Source attribution, limits and ownership",
+      "treatment": "INCOMING_UNIQUE_SOURCE_OR_EVIDENCE",
+      "acceptance_boundary": "Do not reinterpret historical results or turn source proposal into acceptance"
+    },
+    {
+      "base": null,
+      "incoming": {
+        "blob": "9947d2179a914793a40eb2a9c9c58d1df2289148",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": null,
+      "ours_equals_base": true,
+      "ours_equals_incoming": false,
+      "path": "docs/pro02/hanlin-source-preparation-owner-handoff/HANDOFF.json",
+      "preview": {
+        "blob": "9947d2179a914793a40eb2a9c9c58d1df2289148",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": true,
+      "preview_equals_ours": false,
+      "upstream": null,
+      "classification": "DOWNSTREAM_OWNED_EVIDENCE_OR_COORDINATION",
+      "provenance_basis": "Original source producer handoff/board documentation",
+      "integration_owner": "Original producer writes evidence; root resolves shared documentation",
+      "affected_behavior": "Source attribution, limits and ownership",
+      "treatment": "INCOMING_UNIQUE_SOURCE_OR_EVIDENCE",
+      "acceptance_boundary": "Do not reinterpret historical results or turn source proposal into acceptance"
+    },
+    {
+      "base": null,
+      "incoming": {
+        "blob": "d65483945dd9073ad0fb881e8882787896666679",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": null,
+      "ours_equals_base": true,
+      "ours_equals_incoming": false,
+      "path": "docs/pro02/hanlin-source-preparation-owner-handoff/HANLIN_SOURCE_PREPARATION.patch",
+      "preview": {
+        "blob": "d65483945dd9073ad0fb881e8882787896666679",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": true,
+      "preview_equals_ours": false,
+      "upstream": null,
+      "classification": "DOWNSTREAM_OWNED_EVIDENCE_OR_COORDINATION",
+      "provenance_basis": "Original source producer handoff/board documentation",
+      "integration_owner": "Original producer writes evidence; root resolves shared documentation",
+      "affected_behavior": "Source attribution, limits and ownership",
+      "treatment": "INCOMING_UNIQUE_SOURCE_OR_EVIDENCE",
+      "acceptance_boundary": "Do not reinterpret historical results or turn source proposal into acceptance"
+    },
+    {
+      "base": null,
+      "incoming": {
+        "blob": "c282812221c14203b79834813cd626c928191c99",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": null,
+      "ours_equals_base": true,
+      "ours_equals_incoming": false,
+      "path": "docs/pro02/hanlin-source-preparation-owner-handoff/README.md",
+      "preview": {
+        "blob": "c282812221c14203b79834813cd626c928191c99",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": true,
+      "preview_equals_ours": false,
+      "upstream": null,
+      "classification": "DOWNSTREAM_OWNED_EVIDENCE_OR_COORDINATION",
+      "provenance_basis": "Original source producer handoff/board documentation",
+      "integration_owner": "Original producer writes evidence; root resolves shared documentation",
+      "affected_behavior": "Source attribution, limits and ownership",
+      "treatment": "INCOMING_UNIQUE_SOURCE_OR_EVIDENCE",
+      "acceptance_boundary": "Do not reinterpret historical results or turn source proposal into acceptance"
+    },
+    {
+      "base": null,
+      "incoming": {
+        "blob": "c76687ba37d9c92de9eec049517406662812e91a",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": null,
+      "ours_equals_base": true,
+      "ours_equals_incoming": false,
+      "path": "docs/unified-ai-torah-20261202/MAKTABAH-HANLIN-ROOT-COMPOSITION.md",
+      "preview": {
+        "blob": "c76687ba37d9c92de9eec049517406662812e91a",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": true,
+      "preview_equals_ours": false,
+      "upstream": null,
+      "classification": "DOWNSTREAM_OWNED_EVIDENCE_OR_COORDINATION",
+      "provenance_basis": "Original source producer handoff/board documentation",
+      "integration_owner": "Original producer writes evidence; root resolves shared documentation",
+      "affected_behavior": "Source attribution, limits and ownership",
+      "treatment": "INCOMING_UNIQUE_SOURCE_OR_EVIDENCE",
+      "acceptance_boundary": "Do not reinterpret historical results or turn source proposal into acceptance"
+    },
+    {
+      "base": null,
+      "incoming": {
+        "blob": "9401f4c87982620359b8a7c9e31098bfdacf562d",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": null,
+      "ours_equals_base": true,
+      "ours_equals_incoming": false,
+      "path": "docs/unified-ai-torah-20261202/MAKTABAH-HOST-HARNESS.md",
+      "preview": {
+        "blob": "9401f4c87982620359b8a7c9e31098bfdacf562d",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": true,
+      "preview_equals_ours": false,
+      "upstream": null,
+      "classification": "DOWNSTREAM_OWNED_EVIDENCE_OR_COORDINATION",
+      "provenance_basis": "Original source producer handoff/board documentation",
+      "integration_owner": "Original producer writes evidence; root resolves shared documentation",
+      "affected_behavior": "Source attribution, limits and ownership",
+      "treatment": "INCOMING_UNIQUE_SOURCE_OR_EVIDENCE",
+      "acceptance_boundary": "Do not reinterpret historical results or turn source proposal into acceptance"
+    },
+    {
+      "base": null,
+      "incoming": {
+        "blob": "190b2eb2400bda8f138be9a13d74c2cbbc5cdffe",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": {
+        "blob": "190b2eb2400bda8f138be9a13d74c2cbbc5cdffe",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours_equals_base": false,
+      "ours_equals_incoming": true,
+      "path": "docs/unified-ai-torah-20261202/MAKTABAH-PROVIDERS-HANDOFF.md",
+      "preview": {
+        "blob": "190b2eb2400bda8f138be9a13d74c2cbbc5cdffe",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": true,
+      "preview_equals_ours": true,
+      "upstream": null,
+      "classification": "DOWNSTREAM_OWNED_EVIDENCE_OR_COORDINATION",
+      "provenance_basis": "Original source producer handoff/board documentation",
+      "integration_owner": "Original producer writes evidence; root resolves shared documentation",
+      "affected_behavior": "Source attribution, limits and ownership",
+      "treatment": "REUSE_EXACT_CURRENT_BYTES",
+      "acceptance_boundary": "Do not reinterpret historical results or turn source proposal into acceptance"
+    },
+    {
+      "base": null,
+      "incoming": {
+        "blob": "95971bb62baa29787bb4d041b6d699708ae11eb3",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": null,
+      "ours_equals_base": true,
+      "ours_equals_incoming": false,
+      "path": "docs/unified-ai-torah-20261202/MAKTABAH-SHARED-DOMAIN-TOOLS.md",
+      "preview": {
+        "blob": "95971bb62baa29787bb4d041b6d699708ae11eb3",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": true,
+      "preview_equals_ours": false,
+      "upstream": null,
+      "classification": "DOWNSTREAM_OWNED_EVIDENCE_OR_COORDINATION",
+      "provenance_basis": "Original source producer handoff/board documentation",
+      "integration_owner": "Original producer writes evidence; root resolves shared documentation",
+      "affected_behavior": "Source attribution, limits and ownership",
+      "treatment": "INCOMING_UNIQUE_SOURCE_OR_EVIDENCE",
+      "acceptance_boundary": "Do not reinterpret historical results or turn source proposal into acceptance"
+    },
+    {
+      "base": null,
+      "incoming": {
+        "blob": "4b6a346e8f7b6eeb72ddbef5b278bbec1a28e450",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": null,
+      "ours_equals_base": true,
+      "ours_equals_incoming": false,
+      "path": "docs/unified-ai-torah-20261202/ORIGINAL-CORE-TORAH-CONTRIBUTION.md",
+      "preview": {
+        "blob": "4b6a346e8f7b6eeb72ddbef5b278bbec1a28e450",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": true,
+      "preview_equals_ours": false,
+      "upstream": null,
+      "classification": "DOWNSTREAM_OWNED_EVIDENCE_OR_COORDINATION",
+      "provenance_basis": "Original source producer handoff/board documentation",
+      "integration_owner": "Original producer writes evidence; root resolves shared documentation",
+      "affected_behavior": "Source attribution, limits and ownership",
+      "treatment": "INCOMING_UNIQUE_SOURCE_OR_EVIDENCE",
+      "acceptance_boundary": "Do not reinterpret historical results or turn source proposal into acceptance"
+    },
+    {
+      "base": null,
+      "incoming": {
+        "blob": "d2e96192de2efd660b05f2c574d14dcc626defdb",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": {
+        "blob": "d2e96192de2efd660b05f2c574d14dcc626defdb",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours_equals_base": false,
+      "ours_equals_incoming": true,
+      "path": "docs/unified-ai-torah-20261202/ORIGINAL-READER-PACKAGE.md",
+      "preview": {
+        "blob": "d2e96192de2efd660b05f2c574d14dcc626defdb",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": true,
+      "preview_equals_ours": true,
+      "upstream": null,
+      "classification": "DOWNSTREAM_OWNED_EVIDENCE_OR_COORDINATION",
+      "provenance_basis": "Original source producer handoff/board documentation",
+      "integration_owner": "Original producer writes evidence; root resolves shared documentation",
+      "affected_behavior": "Source attribution, limits and ownership",
+      "treatment": "REUSE_EXACT_CURRENT_BYTES",
+      "acceptance_boundary": "Do not reinterpret historical results or turn source proposal into acceptance"
+    },
+    {
+      "base": null,
+      "incoming": {
+        "blob": "f855423c3405ab1d923856fde0f08464e0de3144",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": {
+        "blob": "b3afc45bd81b9beea13f97c44848679d7af1d4be",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours_equals_base": false,
+      "ours_equals_incoming": false,
+      "path": "docs/unified-ai-torah-20261202/ORIGINAL-ZAYIT-PACKAGE.md",
+      "preview": {
+        "blob": "fd0e7994f8fb45dc1d17c3e1c6d1edbad98ee616",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": false,
+      "preview_equals_ours": false,
+      "upstream": null,
+      "classification": "DOWNSTREAM_OWNED_EVIDENCE_OR_COORDINATION",
+      "provenance_basis": "Original source producer handoff/board documentation",
+      "integration_owner": "Original producer writes evidence; root resolves shared documentation",
+      "affected_behavior": "Source attribution, limits and ownership",
+      "treatment": "ROOT_EXPLICIT_CONFLICT_RESOLUTION",
+      "acceptance_boundary": "Do not reinterpret historical results or turn source proposal into acceptance"
+    },
+    {
+      "base": {
+        "blob": "914717c398e4e88d319e687a309f0fbeb117b57e",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "incoming": {
+        "blob": "46b061572ec5a3c2a255e716dc13a0325bbf0ba5",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours": {
+        "blob": "914717c398e4e88d319e687a309f0fbeb117b57e",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "ours_equals_base": true,
+      "ours_equals_incoming": false,
+      "path": "tools/hq-hanlin-host-contracts.py",
+      "preview": {
+        "blob": "46b061572ec5a3c2a255e716dc13a0325bbf0ba5",
+        "kind": "blob",
+        "mode": "100644"
+      },
+      "preview_equals_incoming": true,
+      "preview_equals_ours": false,
+      "upstream": null,
+      "classification": "DOWNSTREAM_OWNED_HARNESS",
+      "provenance_basis": "Original PRO02 host3 harness with explicit historical dependency pins",
+      "integration_owner": "Original harness/source producer",
+      "affected_behavior": "Original shared-Torah/Core contract execution helper",
+      "treatment": "INCOMING_UNIQUE_SOURCE_OR_EVIDENCE",
+      "acceptance_boundary": "f74/Kit968 historical pins; no execution by this reviewer and no current App/SDK credit"
+    }
+  ]
+}

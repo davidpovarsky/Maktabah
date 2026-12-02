@@ -1,11 +1,13 @@
 #if os(iOS)
 import SwiftUI
+import UIKit
 import HanlinChatUI
 import HanlinScriptUI
 import HanlinHostContracts
 import HanlinPresentationKit
 import HanlinRichUI
 import HanlinPlatformContracts
+import HanlinExternalBridgeUI
 import AI_Hanlin
 
 /// The actual native reader/global toolbar shares this scene's original owner.
@@ -23,13 +25,27 @@ struct OtzariaHanlinChatLaunchButton: View {
 }
 
 struct OtzariaHanlinChatPresentationHost: ViewModifier {
+    private struct DeploymentObservation: Hashable {
+        let owner: ObjectIdentifier?
+        let deployment: ObjectIdentifier?
+    }
     let owner: OtzariaHanlinChatOwner?
+    @Environment(\.otzariaHanlinExternalDeployment) private var deployment
+    @State private var unavailableBridge = HanlinBridgeHostScene(
+        appDisplayName: String(localized: "Otzaria"), deviceDisplayName: UIDevice.current.name)
     func body(content: Content) -> some View {
         let dismissedSessionID = owner?.presentation?.id
         return content
             .environment(\.otzariaHanlinChatOwner, owner)
+            // One scene-lived P3 model stays ABOVE every original chat/Inspector
+            // sheet. Closing a local chat cannot destroy its external factory.
+            .hanlinBridgeHost(owner?.bridgeScene ?? unavailableBridge, settingsPlacement: .topInset)
+            .task(id: DeploymentObservation(owner: owner.map(ObjectIdentifier.init),
+                                           deployment: deployment.map(ObjectIdentifier.init))) {
+                await owner?.configureExternalDeployment(deployment)
+            }
             .sheet(isPresented: Binding(
-                get: { owner?.isPresented == true && owner?.presentation?.id == dismissedSessionID },
+                get: { owner?.isModalPresented == true && owner?.presentation?.id == dismissedSessionID },
                 set: { [dismissedSessionID] in owner?.presentationBindingChanged($0, sessionID: dismissedSessionID) }),
                 onDismiss: { [dismissedSessionID] in owner?.didDismiss(sessionID: dismissedSessionID) }) {
                     if let owner, let session = owner.presentation {
@@ -41,7 +57,7 @@ struct OtzariaHanlinChatPresentationHost: ViewModifier {
 
 /// Composition of the canonical SDK layout, Markdown/OpenUI, tool activity,
 /// Morph composer and native editor. There is no host renderer or agent loop.
-private struct OtzariaHanlinChatView: View {
+struct OtzariaHanlinChatView: View {
     @Bindable var session: OtzariaHanlinChatSession
     let owner: OtzariaHanlinChatOwner
     @State private var showsConnection = false
@@ -149,6 +165,9 @@ private struct OtzariaHanlinChatView: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(String(localized: "Close"), action: session.close)
                         .accessibilityIdentifier("otzaria-hanlin-close")
+                }
+                ToolbarItem(placement: .secondaryAction) {
+                    OtzariaHanlinBridgeSettingsProjection(scene: owner.bridgeScene)
                 }
             }
         }
