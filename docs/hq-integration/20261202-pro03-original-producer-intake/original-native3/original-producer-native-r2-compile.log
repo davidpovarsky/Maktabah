@@ -1,0 +1,15 @@
+/Users/m1/builds/pro02-torah-20261202/MaktabahProducer/Source/Otzaria/Storage/ITorahSharedContainer.swift:1712:38: error: argument passed to call that takes no arguments
+1710 |         let operation = LOCK_EX | (nonblocking ? LOCK_NB : 0)
+1711 |         while true {
+1712 |             let result = Darwin.flock(descriptor, operation)
+     |                                      `- error: argument passed to call that takes no arguments
+1713 |             let code = errno
+1714 |             if result == 0 { return }
+
+/Users/m1/builds/pro02-torah-20261202/MaktabahProducer/Source/Otzaria/Storage/ITorahSharedContainer.swift:1723:38: error: argument passed to call that takes no arguments
+1721 |     private static func releaseFileLock(_ descriptor: Int32, name: String, path: String) {
+1722 |         while true {
+1723 |             let result = Darwin.flock(descriptor, LOCK_UN)
+     |                                      `- error: argument passed to call that takes no arguments
+1724 |             let code = errno
+1725 |             if result == 0 { return }

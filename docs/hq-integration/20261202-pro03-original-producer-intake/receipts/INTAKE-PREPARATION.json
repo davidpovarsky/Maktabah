@@ -1,0 +1,147 @@
+{
+  "at": "2026-12-02T07:25:00.546564+00:00",
+  "status": "EXACT_ORIGINAL_13_PATH_PREIMAGE_AND_7_NATIVE_INPUTS_MATCH_PROPOSED_INTAKE",
+  "future_preimage": "ce13c4d46a6dea295be9505ab0da3d02a285a285",
+  "base": "850af2de6ad1eac7a4f0471ec8b5e0aca3040b7b",
+  "donor": "e24582998b48c1a0e31ba2a23f86dd9ea12ee15d",
+  "published_original_successor": "655b5fe42e7c45edda3cdb829ac91db2e8d3b947",
+  "published_original_tree": "72ea63d67f65729232f3bdb5a8148be3dadf6709",
+  "patch_sha256": "fe0c524e486cb75366019bd13e6e4519cb733ea7778619692813c7451e54b0c9",
+  "original_two_call_binding_correction_only": true,
+  "native_source_binding": [
+    {
+      "path": "Source/Otzaria/Storage/ITorahSharedContainer.swift",
+      "bytes": 85044,
+      "sha256": "657290b1e73ded41f0d868193159424382099dee3a3cb0c6c1991222497a9bfa",
+      "matches_future_proposed_bytes": true
+    },
+    {
+      "path": "Source/Otzaria/DataProfiles/OtzariaDataProfile.swift",
+      "bytes": 3950,
+      "sha256": "3ac83a1f548b6ffb5a9a3a42f50cd25780c3162c077a5731ded94154e50f0348",
+      "matches_future_proposed_bytes": true
+    },
+    {
+      "path": "Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift",
+      "bytes": 2720,
+      "sha256": "b2dcb938d724eb01619e95d14a915f55de069da4b09ac007c15da92ecdd6d84d",
+      "matches_future_proposed_bytes": true
+    },
+    {
+      "path": "Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift",
+      "bytes": 1897,
+      "sha256": "115fe42f62dab2da50b649307a260a0f93fd34187d8fabdc2b6531c57a22ce53",
+      "matches_future_proposed_bytes": true
+    },
+    {
+      "path": "Vendor/OtzariaDataProfileTests/AppConfigShim.swift",
+      "bytes": 265,
+      "sha256": "65799df704dfec77c52ade8fd69df531750161ec7ec6bc5eb489b3c8a0d8c506",
+      "matches_future_proposed_bytes": true
+    },
+    {
+      "path": "Tests/HQ/otz-pro02-library-20261201/migration-publication/MigrationPublicationControls.swift",
+      "bytes": 14803,
+      "sha256": "6fd3ad61ee784e0d1182c495890740b860aab0fc7ab59bb6a6da14475ccb62ad",
+      "matches_future_proposed_bytes": true
+    },
+    {
+      "path": "Tests/HQ/otz-pro02-producer-20261202/ZayitPublicationControls.swift",
+      "bytes": 12903,
+      "sha256": "20383c5575e7a56ac6c775ae9e901ec1c4f475c4cf81a1eb5a5c3d3409ac0732",
+      "matches_future_proposed_bytes": true
+    }
+  ],
+  "compatibility": [
+    {
+      "path": "Source/Otzaria/Core/OtzariaDatabaseAccessController.swift",
+      "base_blob": "eb9959d06ee84c503213b60d389c46d4d7d4c538",
+      "current_preimage_blob": "eb9959d06ee84c503213b60d389c46d4d7d4c538",
+      "donor_blob": "356f88923783401f4918304e1a80f6ea7b1f94b4"
+    },
+    {
+      "path": "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactInstaller.swift",
+      "base_blob": "5035a9234bf5706569f730366adba7a275e2dab5",
+      "current_preimage_blob": "5035a9234bf5706569f730366adba7a275e2dab5",
+      "donor_blob": "27bd2969293ce4eaf9b363aa80576fc0b8bf4be2"
+    },
+    {
+      "path": "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactService.swift",
+      "base_blob": "f855a382ce1026d0cf8dca73830f21f7c649fb6a",
+      "current_preimage_blob": "f855a382ce1026d0cf8dca73830f21f7c649fb6a",
+      "donor_blob": "505a7e594c96672431424190c583bf73c0bdbd7b"
+    },
+    {
+      "path": "Source/Otzaria/Search/OtzariaMagicDictionaryManager.swift",
+      "base_blob": "805cab3b71a4266777eecc26d250cccf7d4005b9",
+      "current_preimage_blob": "805cab3b71a4266777eecc26d250cccf7d4005b9",
+      "donor_blob": "a288292a72357f3959164208c792d7d0ee5e2ce1"
+    },
+    {
+      "path": "Source/Otzaria/Search/OtzariaSearchIndexManager.swift",
+      "base_blob": "769972067b0d866a0914a9c8e511ff30f791161d",
+      "current_preimage_blob": "769972067b0d866a0914a9c8e511ff30f791161d",
+      "donor_blob": "9c33582bbfb9750c9c45d86134f88605e6a56a9e"
+    },
+    {
+      "path": "Source/Otzaria/Search/OtzariaTextSearchViewModel.swift",
+      "base_blob": "32f4e48c5dadda33b4cab3c35adbfe47666fe4c7",
+      "current_preimage_blob": "32f4e48c5dadda33b4cab3c35adbfe47666fe4c7",
+      "donor_blob": "c529dad2ae3df52da9d39255cf0169c4604fd61f"
+    },
+    {
+      "path": "Source/Otzaria/Storage/ITorahSharedContainer.swift",
+      "base_blob": "3e3d80e5013eb477ab490a561036b0d421bd3938",
+      "current_preimage_blob": "3e3d80e5013eb477ab490a561036b0d421bd3938",
+      "donor_blob": "3ace2b5c14dea2973a57a72a6643c5ed143695f6"
+    },
+    {
+      "path": "Source/ZayitSearch/ZayitSearchDistribution.swift",
+      "base_blob": "91fbf1eb47136ed87d8309252d025127c6139fa7",
+      "current_preimage_blob": "91fbf1eb47136ed87d8309252d025127c6139fa7",
+      "donor_blob": "cdf527eaf7a33c7461ed9c3d2161c43eb4522316"
+    },
+    {
+      "path": "Tests/HQ/cold-search-ownership/OwnershipBoundary.swift",
+      "base_blob": "ebb6f4f1985aaec2bfe3ad701675bcfeafa357b2",
+      "current_preimage_blob": "ebb6f4f1985aaec2bfe3ad701675bcfeafa357b2",
+      "donor_blob": "1f08ba6a03832b2a8dcbd7bd52abc8c9ae413f98"
+    },
+    {
+      "path": "Tests/HQ/cold-search-ownership/OwnershipCases.swift",
+      "base_blob": "8e72aa33b9aef676cacda8977d9554101b250ded",
+      "current_preimage_blob": "8e72aa33b9aef676cacda8977d9554101b250ded",
+      "donor_blob": "04759fab9fafe0e6566b1a4d33bdd92f9389ff76"
+    },
+    {
+      "path": "Tests/HQ/otz-pro02-producer-20261202/ZayitPublicationControls.swift",
+      "base_blob": null,
+      "current_preimage_blob": null,
+      "donor_blob": "eeea01e241206801e4e7d8918f71df948f87ae2f"
+    },
+    {
+      "path": "docs/pro02/ORIGINAL_PRODUCER_ADOPTION_20261202.md",
+      "base_blob": null,
+      "current_preimage_blob": null,
+      "donor_blob": "82c7d0e56f6c71bcc582bf5484e47431cebec3fd"
+    },
+    {
+      "path": "docs/pro02/ZAYIT_PUBLICATION_RECOVERY_20261202.md",
+      "base_blob": null,
+      "current_preimage_blob": null,
+      "donor_blob": "e57feee7d5fafa33575be834ea69594654c323f1"
+    }
+  ],
+  "native_controls_passed": 3,
+  "native_rerun": false,
+  "whole_app_native_accepted": false,
+  "current2dc_changed": false,
+  "source_applied": false,
+  "preserved_failures": [
+    "original R1 admission",
+    "original R2 Apple compile",
+    "normal-ubuntu local 6db/655b object Permission denied"
+  ],
+  "no_permissions_or_foreign_objects_changed": true,
+  "original_evidence_members_verified": 19
+}

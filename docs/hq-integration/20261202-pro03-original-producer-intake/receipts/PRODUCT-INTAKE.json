@@ -1,0 +1,99 @@
+{
+  "at": "2026-12-02T07:39:41.544672+00:00",
+  "status": "ORIGINAL_PRODUCER_PRODUCT_COMMIT_CONFIRMED_DESPITE_FIRST_COMMAND_ERROR",
+  "head": "e307ddec1dca0f4cceb0dc19c56895bd9b8f09ff",
+  "parent": "ce13c4d46a6dea295be9505ab0da3d02a285a285",
+  "tree": "5c0b5ac8145a41883f995a9e4a5b7b6a776f1d82",
+  "source_tree": "c7fcaa47c0ca1abd248fbd82973c31a30f0d5089",
+  "changed_paths": [
+    {
+      "path": "Source/Otzaria/Core/OtzariaDatabaseAccessController.swift",
+      "bytes": 15164,
+      "sha256": "30d22ec34b23d2d38594aca72a3e1460bb0acbb8d5030a125a69d07e8f7f23a2"
+    },
+    {
+      "path": "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactInstaller.swift",
+      "bytes": 20469,
+      "sha256": "147f10ec773f5160d1e8c437a7bf631d714bc92a7e4f004a21b1f07d8cebd8df"
+    },
+    {
+      "path": "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactService.swift",
+      "bytes": 9476,
+      "sha256": "8870b5a1b5dd756e94bb43b6fe649409829804127eb02bc93af1f112da621d14"
+    },
+    {
+      "path": "Source/Otzaria/Search/OtzariaMagicDictionaryManager.swift",
+      "bytes": 12092,
+      "sha256": "3cc48ba4c38ee37d5690ecb8926a84ad9429c3793a1a600c36e1a8af1b7d9975"
+    },
+    {
+      "path": "Source/Otzaria/Search/OtzariaSearchIndexManager.swift",
+      "bytes": 31993,
+      "sha256": "42d133b5c922fcc286dc1a40a3050d8fbd9641f8f37ca411398c9f540958277f"
+    },
+    {
+      "path": "Source/Otzaria/Search/OtzariaTextSearchViewModel.swift",
+      "bytes": 33234,
+      "sha256": "96d58901102745b00ef364bf49d94b701542a0120100625ceecf928c38f9ea8d"
+    },
+    {
+      "path": "Source/Otzaria/Storage/ITorahSharedContainer.swift",
+      "bytes": 85044,
+      "sha256": "657290b1e73ded41f0d868193159424382099dee3a3cb0c6c1991222497a9bfa"
+    },
+    {
+      "path": "Source/ZayitSearch/ZayitSearchDistribution.swift",
+      "bytes": 41174,
+      "sha256": "183581a4a4d3436726d7ee7efce8206052cb4b7ead92d5fc54b683395b6ba58c"
+    },
+    {
+      "path": "Tests/HQ/cold-search-ownership/OwnershipBoundary.swift",
+      "bytes": 12545,
+      "sha256": "506f483291899c7acff7c57bdd871a82d7e92ce64628ba7c0bb23b6ddbd965b5"
+    },
+    {
+      "path": "Tests/HQ/cold-search-ownership/OwnershipCases.swift",
+      "bytes": 26740,
+      "sha256": "678c24cf3b345330e1595e68e56e802605abf5554d9f29d2dc0ade607a6f0379"
+    },
+    {
+      "path": "Tests/HQ/otz-pro02-producer-20261202/ZayitPublicationControls.swift",
+      "bytes": 12903,
+      "sha256": "20383c5575e7a56ac6c775ae9e901ec1c4f475c4cf81a1eb5a5c3d3409ac0732"
+    },
+    {
+      "path": "docs/pro02/ORIGINAL_PRODUCER_ADOPTION_20261202.md",
+      "bytes": 5416,
+      "sha256": "2897a7f448abc2431d787f115236da27f317357821c8dc28772ddb6638d927b7"
+    },
+    {
+      "path": "docs/pro02/ZAYIT_PUBLICATION_RECOVERY_20261202.md",
+      "bytes": 6767,
+      "sha256": "c11d559e3b3ba36966785f8734702bcd52a5c69fab0c0c35a6149b81c0c47e91"
+    }
+  ],
+  "total_paths": 13,
+  "product_paths": 8,
+  "original_successor": "655b5fe42e7c45edda3cdb829ac91db2e8d3b947",
+  "all_13_postimages_equal_original_successor": true,
+  "source_inputs_match": 7,
+  "native_constructed_controls_reused": 3,
+  "tests_rerun": 0,
+  "whole_app_native_accepted": false,
+  "source_manifest_rebound": false,
+  "current2dc": {
+    "head": "2dc567bf57e4824f8b63e6cccf942330c1719548",
+    "status": "",
+    "manifest": "a6adcfe713732e660c41efae6a23ee965fc0d4468843a28752e1be8e677bb6f3",
+    "config": "717322b9179faabe2c6367e15ed1edd6a87eec56faec1b83a252361a9dd0b5f5"
+  },
+  "initial_commit_command_failure_retained": true,
+  "duplicate_product_commit": false,
+  "config_sha256": "ad73d711f375f4ca1e3f7bac79ab23d959517c7f5b9c965ce5e951718118d22c",
+  "actual_reader_uid": 999,
+  "actual_reader_groups": [
+    991,
+    1003
+  ],
+  "persistent_permission_account_config_changes": false
+}

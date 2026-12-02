@@ -1,0 +1,86 @@
+{
+  "source_sha": "74bf3a11499bcc64037c62278aac3e4e065cef94",
+  "source_tree": "f4c4e3cbbd703ede511b42c43e3b680f2b0c6223",
+  "started": "2026-12-02T06:18:05.266291+00:00",
+  "expected_cases": [
+    "installer_bridge_publishes_exact_pair",
+    "installer_record_requires_original_installer_authority",
+    "interrupted_installer_restores_exact_previous_pair"
+  ],
+  "phases": [],
+  "scope": "Three NEW constructed original Zayit publication-journal controls on native Apple Swift. Whole original storage source and original profile/fixture support; original fixture helper loses only @main in compiler input. No actual crash, real corpus/index engine, simultaneous readers, full distribution/App, device, or DB+index joint-generation proof.",
+  "source_inputs": 7,
+  "source_files": [
+    {
+      "path": "Source/Otzaria/Storage/ITorahSharedContainer.swift",
+      "bytes": 85058,
+      "sha256": "3afd1c1059c242aa487563662b5dd33a25bc45d2cc332aa5f3cbbbad2ca59237"
+    },
+    {
+      "path": "Source/Otzaria/DataProfiles/OtzariaDataProfile.swift",
+      "bytes": 3950,
+      "sha256": "3ac83a1f548b6ffb5a9a3a42f50cd25780c3162c077a5731ded94154e50f0348"
+    },
+    {
+      "path": "Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift",
+      "bytes": 2720,
+      "sha256": "b2dcb938d724eb01619e95d14a915f55de069da4b09ac007c15da92ecdd6d84d"
+    },
+    {
+      "path": "Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift",
+      "bytes": 1897,
+      "sha256": "115fe42f62dab2da50b649307a260a0f93fd34187d8fabdc2b6531c57a22ce53"
+    },
+    {
+      "path": "Vendor/OtzariaDataProfileTests/AppConfigShim.swift",
+      "bytes": 265,
+      "sha256": "65799df704dfec77c52ade8fd69df531750161ec7ec6bc5eb489b3c8a0d8c506"
+    },
+    {
+      "path": "Tests/HQ/otz-pro02-library-20261201/migration-publication/MigrationPublicationControls.swift",
+      "bytes": 14803,
+      "sha256": "6fd3ad61ee784e0d1182c495890740b860aab0fc7ab59bb6a6da14475ccb62ad"
+    },
+    {
+      "path": "Tests/HQ/otz-pro02-producer-20261202/ZayitPublicationControls.swift",
+      "bytes": 12903,
+      "sha256": "20383c5575e7a56ac6c775ae9e901ec1c4f475c4cf81a1eb5a5c3d3409ac0732"
+    }
+  ],
+  "helper_transform": {
+    "source": "/Users/m1/builds/pro02-torah-20261202/MaktabahProducer/Tests/HQ/otz-pro02-library-20261201/migration-publication/MigrationPublicationControls.swift",
+    "original_sha256": "6fd3ad61ee784e0d1182c495890740b860aab0fc7ab59bb6a6da14475ccb62ad",
+    "compiler_input": "/Users/m1/builds/pro02-torah-20261202/original-producer-native-r1/MigrationPublicationFixture.swift",
+    "compiler_input_sha256": "2ee6d83fdf9b604b43428c480ba1df12321fac43fe7aab75377ffe638dc2f3de",
+    "only_change": "Remove original helper's single @main annotation; keep entire original fixture implementation and do not call its main."
+  },
+  "swift_version": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+  "plan": {
+    "workspace": "/Users/m1/builds/pro02-torah-20261202/MaktabahProducer",
+    "workspace_lock_key": "4f23ac310989e2cf72262937.workspace.lock",
+    "project": "OriginalZayitPublication",
+    "profile": "swiftc-pro02",
+    "job_key": "159c46612c06c1e83067ef84",
+    "package_key": "ca62293f68554ad9d482aae7",
+    "derived": "/Users/m1/caches/managed/derived/159c46612c06c1e83067ef84",
+    "sources": "/Users/m1/caches/managed/sources/159c46612c06c1e83067ef84",
+    "packages": "/Users/m1/caches/managed/packages/ca62293f68554ad9d482aae7"
+  },
+  "free_bytes": 22636056576,
+  "incremental_estimate_bytes": 1073741824,
+  "margin_bytes": 2147483648,
+  "scratch_bytes_before": 0,
+  "other_native_processes": [
+    "74976 74968       00:51 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+  ],
+  "memory_pressure": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 34264 \nPages purgeable: 3215 \nPages purged: 107146411 \n\nSwap I/O:\nSwapins: 23852408 \nSwapouts: 27661807 \n\nPage Q counts:\nPages active: 340257 \nPages inactive: 339209 \nPages speculative: 464 \nPages throttled: 0 \nPages wired down: 220972 \n\nCompressor Stats:\nPages used by compressor: 79882 \nPages decompressed: 1726802844 \nPages compressed: 2578893022 \n\nFile I/O:\nPageins: 1752261445 \nPageouts: 7877180 \n\nSystem-wide memory free percentage: 70%\n",
+  "runner_error": "AssertionError('Resource/native owner admission failed')",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/m1/builds/pro02-torah-20261202/run-original-producer-native-r1.py\", line 43, in <module>\n    assert free>=need+margin and not record[\"other_native_processes\"],\"Resource/native owner admission failed\"\nAssertionError: Resource/native owner admission failed\n",
+  "source_inputs_unchanged": true,
+  "changed_inputs": [],
+  "completed": "2026-12-02T06:18:20.924019+00:00",
+  "exit": 1,
+  "free_bytes_after": 22589415424,
+  "own_marker_removed": true
+}

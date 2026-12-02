@@ -1,0 +1,5 @@
+{"case":"installer_bridge_publishes_exact_pair","status":"PASS"}
+2026-12-02 07:39:56.418 zayit-publication-controls[90274:45273413] ITorahSharedContainer: Pending migration retained for /Users/m1/builds/pro02-torah-20261202/original-producer-native-r3/fixtures/installer_record_requires_original_installer_authority/shared/Otzaria/Zayit/zayit-search-index: Dataset validation failed: Pending migration: Unknown record authority or unsafe member name
+{"case":"installer_record_requires_original_installer_authority","status":"PASS"}
+{"case":"interrupted_installer_restores_exact_previous_pair","status":"PASS"}
+{"actual_process_crash":false,"constructed_states":true,"cross_process_contention":false,"failed":0,"fixture_root":"\/Users\/m1\/builds\/pro02-torah-20261202\/original-producer-native-r3\/fixtures","native_index_engine":false,"passed":3,"power_loss":false,"real_corpus":false,"signed_device":false,"skipped":0,"two_reader_update":false}

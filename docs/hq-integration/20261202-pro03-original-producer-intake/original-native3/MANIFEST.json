@@ -1,0 +1,136 @@
+{
+  "sealed_at": "2026-12-02T06:41:21.279160+00:00",
+  "job": "job_97a0c990e46d",
+  "source": "655b5fe42e7c45edda3cdb829ac91db2e8d3b947",
+  "tree": "72ea63d67f65729232f3bdb5a8148be3dadf6709",
+  "native_test_methods_previously_passed": 89,
+  "additional_standalone_constructed_native_controls": 3,
+  "scope": "Three NEW constructed original Zayit publication-journal controls on native Apple Swift. Whole original storage source and original profile/fixture support; original fixture helper loses only @main in compiler input. No actual crash, real corpus/index engine, simultaneous readers, full distribution/App, device, or DB+index joint-generation proof.",
+  "actual_records": [
+    {
+      "case": "installer_bridge_publishes_exact_pair",
+      "status": "PASS"
+    },
+    {
+      "case": "installer_record_requires_original_installer_authority",
+      "status": "PASS"
+    },
+    {
+      "case": "interrupted_installer_restores_exact_previous_pair",
+      "status": "PASS"
+    },
+    {
+      "actual_process_crash": false,
+      "constructed_states": true,
+      "cross_process_contention": false,
+      "failed": 0,
+      "fixture_root": "/Users/m1/builds/pro02-torah-20261202/original-producer-native-r3/fixtures",
+      "native_index_engine": false,
+      "passed": 3,
+      "power_loss": false,
+      "real_corpus": false,
+      "signed_device": false,
+      "skipped": 0,
+      "two_reader_update": false
+    }
+  ],
+  "binary_sha256": "8a68cc0949b555d51bf2e58c3f6a453f376e377e80e975c75459a35e25155405",
+  "source_inputs_unchanged": true,
+  "files": [
+    {
+      "path": "original-producer-native-r1-input.json",
+      "bytes": 948,
+      "sha256": "f7b2b9b102f8aa8145708ee259cfaa66690aa1a4cba7e7da1416027823776008"
+    },
+    {
+      "path": "original-producer-native-r1-result.json",
+      "bytes": 5043,
+      "sha256": "bee39f3de72277ade19d82d176edfd94d45cddb2f8eed2945b88c0081cd74a2a"
+    },
+    {
+      "path": "run-original-producer-native-r1.py",
+      "bytes": 8886,
+      "sha256": "c0fc87e4762e4984e8f84936de9d9ada383942e3fe9173f31fa94e7adbb2bf3e"
+    },
+    {
+      "path": "original-producer-native-r1/MigrationPublicationFixture.swift",
+      "bytes": 14797,
+      "sha256": "2ee6d83fdf9b604b43428c480ba1df12321fac43fe7aab75377ffe638dc2f3de"
+    },
+    {
+      "path": "original-producer-native-r2-input.json",
+      "bytes": 948,
+      "sha256": "f7b2b9b102f8aa8145708ee259cfaa66690aa1a4cba7e7da1416027823776008"
+    },
+    {
+      "path": "original-producer-native-r2-launch.json",
+      "bytes": 5807,
+      "sha256": "ea030e21c5a53ed23f567c8cb8a0dad2dad0ed90430de0f8ef8f260c65d6e6d5"
+    },
+    {
+      "path": "original-producer-native-r2-result.json",
+      "bytes": 6378,
+      "sha256": "5896a3c5e5c0ee3cebff06b47edba07d210c9f8908d7cf1a5f4cc0c65b8f4747"
+    },
+    {
+      "path": "original-producer-native-r2-compile.log",
+      "bytes": 1064,
+      "sha256": "b5ca373b102864bcca02e5cfb1e0e117c3bd2ecab289a87fbd4f895a2a49ec6d"
+    },
+    {
+      "path": "run-original-producer-native-r2.py",
+      "bytes": 8886,
+      "sha256": "47333361447186c90ed7e17442ac4f24d2994566660f110ef8a035c91c3ca3d5"
+    },
+    {
+      "path": "original-producer-native-r2/MigrationPublicationFixture.swift",
+      "bytes": 14797,
+      "sha256": "2ee6d83fdf9b604b43428c480ba1df12321fac43fe7aab75377ffe638dc2f3de"
+    },
+    {
+      "path": "original-producer-native-r3-input.json",
+      "bytes": 948,
+      "sha256": "88cdae5cacef229882a37c4dd04f3b72bed9c776dcd37d1ccc34f05e889356ef"
+    },
+    {
+      "path": "original-producer-native-r3-launch.json",
+      "bytes": 5815,
+      "sha256": "9e577ed25c3108f3c76d63fdb9d66ca843a46eeafa880027e6726837eeb63b9b"
+    },
+    {
+      "path": "original-producer-native-r3-result.json",
+      "bytes": 8120,
+      "sha256": "e67fa92b9e07c1a2dfbb737eaa51802cf3715a7dc546eb53ec6e6f53bd764da7"
+    },
+    {
+      "path": "original-producer-native-r3-compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original-producer-native-r3-controls.log",
+      "bytes": 947,
+      "sha256": "adad02ba5be7f6e4ca34e78e98cf481ce9d2fe3ee029e2936c352d604709f415"
+    },
+    {
+      "path": "run-original-producer-native-r3.py",
+      "bytes": 8886,
+      "sha256": "80d303efd50297250cafb7903e9c783bd1867f4590d44232e7e3b275a755ccd8"
+    },
+    {
+      "path": "original-producer-native-r3/MigrationPublicationFixture.swift",
+      "bytes": 14797,
+      "sha256": "2ee6d83fdf9b604b43428c480ba1df12321fac43fe7aab75377ffe638dc2f3de"
+    },
+    {
+      "path": "original-producer-source-r1.json",
+      "bytes": 1518,
+      "sha256": "2acc198205b23b796105a96c40694d498e35e0d908cffba091c3960b857a4129"
+    },
+    {
+      "path": "original-producer-source-r3.json",
+      "bytes": 221,
+      "sha256": "9c80555016328da53387cd066729c21cceeee93a0bee0bb53ae2bcf5e727dc6e"
+    }
+  ]
+}

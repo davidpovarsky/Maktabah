@@ -1,0 +1,101 @@
+{
+  "source_sha": "655b5fe42e7c45edda3cdb829ac91db2e8d3b947",
+  "source_tree": "72ea63d67f65729232f3bdb5a8148be3dadf6709",
+  "started": "2026-12-02T06:39:53.635449+00:00",
+  "expected_cases": [
+    "installer_bridge_publishes_exact_pair",
+    "installer_record_requires_original_installer_authority",
+    "interrupted_installer_restores_exact_previous_pair"
+  ],
+  "phases": [],
+  "scope": "Three NEW constructed original Zayit publication-journal controls on native Apple Swift. Whole original storage source and original profile/fixture support; original fixture helper loses only @main in compiler input. No actual crash, real corpus/index engine, simultaneous readers, full distribution/App, device, or DB+index joint-generation proof.",
+  "source_inputs": 7,
+  "source_files": [
+    {
+      "path": "Source/Otzaria/Storage/ITorahSharedContainer.swift",
+      "bytes": 85044,
+      "sha256": "657290b1e73ded41f0d868193159424382099dee3a3cb0c6c1991222497a9bfa"
+    },
+    {
+      "path": "Source/Otzaria/DataProfiles/OtzariaDataProfile.swift",
+      "bytes": 3950,
+      "sha256": "3ac83a1f548b6ffb5a9a3a42f50cd25780c3162c077a5731ded94154e50f0348"
+    },
+    {
+      "path": "Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift",
+      "bytes": 2720,
+      "sha256": "b2dcb938d724eb01619e95d14a915f55de069da4b09ac007c15da92ecdd6d84d"
+    },
+    {
+      "path": "Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift",
+      "bytes": 1897,
+      "sha256": "115fe42f62dab2da50b649307a260a0f93fd34187d8fabdc2b6531c57a22ce53"
+    },
+    {
+      "path": "Vendor/OtzariaDataProfileTests/AppConfigShim.swift",
+      "bytes": 265,
+      "sha256": "65799df704dfec77c52ade8fd69df531750161ec7ec6bc5eb489b3c8a0d8c506"
+    },
+    {
+      "path": "Tests/HQ/otz-pro02-library-20261201/migration-publication/MigrationPublicationControls.swift",
+      "bytes": 14803,
+      "sha256": "6fd3ad61ee784e0d1182c495890740b860aab0fc7ab59bb6a6da14475ccb62ad"
+    },
+    {
+      "path": "Tests/HQ/otz-pro02-producer-20261202/ZayitPublicationControls.swift",
+      "bytes": 12903,
+      "sha256": "20383c5575e7a56ac6c775ae9e901ec1c4f475c4cf81a1eb5a5c3d3409ac0732"
+    }
+  ],
+  "helper_transform": {
+    "source": "/Users/m1/builds/pro02-torah-20261202/MaktabahProducer/Tests/HQ/otz-pro02-library-20261201/migration-publication/MigrationPublicationControls.swift",
+    "original_sha256": "6fd3ad61ee784e0d1182c495890740b860aab0fc7ab59bb6a6da14475ccb62ad",
+    "compiler_input": "/Users/m1/builds/pro02-torah-20261202/original-producer-native-r3/MigrationPublicationFixture.swift",
+    "compiler_input_sha256": "2ee6d83fdf9b604b43428c480ba1df12321fac43fe7aab75377ffe638dc2f3de",
+    "only_change": "Remove original helper's single @main annotation; keep entire original fixture implementation and do not call its main."
+  },
+  "swift_version": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+  "plan": {
+    "workspace": "/Users/m1/builds/pro02-torah-20261202/MaktabahProducer",
+    "workspace_lock_key": "4f23ac310989e2cf72262937.workspace.lock",
+    "project": "OriginalZayitPublication",
+    "profile": "swiftc-pro02",
+    "job_key": "159c46612c06c1e83067ef84",
+    "package_key": "ca62293f68554ad9d482aae7",
+    "derived": "/Users/m1/caches/managed/derived/159c46612c06c1e83067ef84",
+    "sources": "/Users/m1/caches/managed/sources/159c46612c06c1e83067ef84",
+    "packages": "/Users/m1/caches/managed/packages/ca62293f68554ad9d482aae7"
+  },
+  "free_bytes": 24222662656,
+  "incremental_estimate_bytes": 1073741824,
+  "margin_bytes": 2147483648,
+  "scratch_bytes_before": 31141888,
+  "other_native_processes": [],
+  "memory_pressure": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 275527 \nPages purgeable: 765 \nPages purged: 107151917 \n\nSwap I/O:\nSwapins: 23852536 \nSwapouts: 27661807 \n\nPage Q counts:\nPages active: 163895 \nPages inactive: 234664 \nPages speculative: 127727 \nPages throttled: 0 \nPages wired down: 147141 \n\nCompressor Stats:\nPages used by compressor: 66094 \nPages decompressed: 1726857524 \nPages compressed: 2579027171 \n\nFile I/O:\nPageins: 1753448868 \nPageouts: 7877180 \n\nSystem-wide memory free percentage: 78%\n",
+  "compile_command": [
+    "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    "-swift-version",
+    "6",
+    "-sdk",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+    "-parse-as-library",
+    "-j",
+    "1",
+    "-strict-concurrency=complete",
+    "-target",
+    "arm64-apple-macos26.0",
+    "-module-cache-path",
+    "/Users/m1/builds/pro02-torah-20261202/.build-maktabah-producer/module-cache",
+    "-o",
+    "/Users/m1/builds/pro02-torah-20261202/original-producer-native-r3/zayit-publication-controls",
+    "/Users/m1/builds/pro02-torah-20261202/MaktabahProducer/Source/Otzaria/Storage/ITorahSharedContainer.swift",
+    "/Users/m1/builds/pro02-torah-20261202/MaktabahProducer/Source/Otzaria/DataProfiles/OtzariaDataProfile.swift",
+    "/Users/m1/builds/pro02-torah-20261202/MaktabahProducer/Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift",
+    "/Users/m1/builds/pro02-torah-20261202/MaktabahProducer/Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift",
+    "/Users/m1/builds/pro02-torah-20261202/MaktabahProducer/Vendor/OtzariaDataProfileTests/AppConfigShim.swift",
+    "/Users/m1/builds/pro02-torah-20261202/original-producer-native-r3/MigrationPublicationFixture.swift",
+    "/Users/m1/builds/pro02-torah-20261202/MaktabahProducer/Tests/HQ/otz-pro02-producer-20261202/ZayitPublicationControls.swift",
+    "-lsqlite3"
+  ]
+}

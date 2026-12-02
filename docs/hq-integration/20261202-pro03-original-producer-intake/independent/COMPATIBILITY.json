@@ -1,0 +1,210 @@
+[
+  {
+    "path": "Source/Otzaria/Core/OtzariaDatabaseAccessController.swift",
+    "versions": {
+      "850af2de6ad1eac7a4f0471ec8b5e0aca3040b7b": {
+        "blob": "eb9959d06ee84c503213b60d389c46d4d7d4c538",
+        "bytes": 14419,
+        "sha256": "c1452e64fd0ef796730d511f484fba7b6bbba9232860296c6b9d4a8711ffa552"
+      },
+      "3a579ebb67b0d1a93495549a498ba11d12b1ac05": {
+        "blob": "eb9959d06ee84c503213b60d389c46d4d7d4c538",
+        "bytes": 14419,
+        "sha256": "c1452e64fd0ef796730d511f484fba7b6bbba9232860296c6b9d4a8711ffa552"
+      },
+      "ce13c4d46a6dea295be9505ab0da3d02a285a285": {
+        "blob": "eb9959d06ee84c503213b60d389c46d4d7d4c538",
+        "bytes": 14419,
+        "sha256": "c1452e64fd0ef796730d511f484fba7b6bbba9232860296c6b9d4a8711ffa552"
+      },
+      "e24582998b48c1a0e31ba2a23f86dd9ea12ee15d": {
+        "blob": "356f88923783401f4918304e1a80f6ea7b1f94b4",
+        "bytes": 15164,
+        "sha256": "30d22ec34b23d2d38594aca72a3e1460bb0acbb8d5030a125a69d07e8f7f23a2"
+      }
+    },
+    "all_target_preimages_equal": true
+  },
+  {
+    "path": "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactInstaller.swift",
+    "versions": {
+      "850af2de6ad1eac7a4f0471ec8b5e0aca3040b7b": {
+        "blob": "5035a9234bf5706569f730366adba7a275e2dab5",
+        "bytes": 19704,
+        "sha256": "76a27d56d8a97688689b0e4cdb0a98a759aed9206f32280715727c825342d811"
+      },
+      "3a579ebb67b0d1a93495549a498ba11d12b1ac05": {
+        "blob": "5035a9234bf5706569f730366adba7a275e2dab5",
+        "bytes": 19704,
+        "sha256": "76a27d56d8a97688689b0e4cdb0a98a759aed9206f32280715727c825342d811"
+      },
+      "ce13c4d46a6dea295be9505ab0da3d02a285a285": {
+        "blob": "5035a9234bf5706569f730366adba7a275e2dab5",
+        "bytes": 19704,
+        "sha256": "76a27d56d8a97688689b0e4cdb0a98a759aed9206f32280715727c825342d811"
+      },
+      "e24582998b48c1a0e31ba2a23f86dd9ea12ee15d": {
+        "blob": "27bd2969293ce4eaf9b363aa80576fc0b8bf4be2",
+        "bytes": 20469,
+        "sha256": "147f10ec773f5160d1e8c437a7bf631d714bc92a7e4f004a21b1f07d8cebd8df"
+      }
+    },
+    "all_target_preimages_equal": true
+  },
+  {
+    "path": "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactService.swift",
+    "versions": {
+      "850af2de6ad1eac7a4f0471ec8b5e0aca3040b7b": {
+        "blob": "f855a382ce1026d0cf8dca73830f21f7c649fb6a",
+        "bytes": 9207,
+        "sha256": "4700a442634b99aed60ebc3a8467d6d01fbee277ece015f598e9e51ece993c72"
+      },
+      "3a579ebb67b0d1a93495549a498ba11d12b1ac05": {
+        "blob": "f855a382ce1026d0cf8dca73830f21f7c649fb6a",
+        "bytes": 9207,
+        "sha256": "4700a442634b99aed60ebc3a8467d6d01fbee277ece015f598e9e51ece993c72"
+      },
+      "ce13c4d46a6dea295be9505ab0da3d02a285a285": {
+        "blob": "f855a382ce1026d0cf8dca73830f21f7c649fb6a",
+        "bytes": 9207,
+        "sha256": "4700a442634b99aed60ebc3a8467d6d01fbee277ece015f598e9e51ece993c72"
+      },
+      "e24582998b48c1a0e31ba2a23f86dd9ea12ee15d": {
+        "blob": "505a7e594c96672431424190c583bf73c0bdbd7b",
+        "bytes": 9476,
+        "sha256": "8870b5a1b5dd756e94bb43b6fe649409829804127eb02bc93af1f112da621d14"
+      }
+    },
+    "all_target_preimages_equal": true
+  },
+  {
+    "path": "Source/Otzaria/Search/OtzariaMagicDictionaryManager.swift",
+    "versions": {
+      "850af2de6ad1eac7a4f0471ec8b5e0aca3040b7b": {
+        "blob": "805cab3b71a4266777eecc26d250cccf7d4005b9",
+        "bytes": 10834,
+        "sha256": "1c880104e6390108af2a1576078c0290bac5b71b102c818aa57da9e85879c3e8"
+      },
+      "3a579ebb67b0d1a93495549a498ba11d12b1ac05": {
+        "blob": "805cab3b71a4266777eecc26d250cccf7d4005b9",
+        "bytes": 10834,
+        "sha256": "1c880104e6390108af2a1576078c0290bac5b71b102c818aa57da9e85879c3e8"
+      },
+      "ce13c4d46a6dea295be9505ab0da3d02a285a285": {
+        "blob": "805cab3b71a4266777eecc26d250cccf7d4005b9",
+        "bytes": 10834,
+        "sha256": "1c880104e6390108af2a1576078c0290bac5b71b102c818aa57da9e85879c3e8"
+      },
+      "e24582998b48c1a0e31ba2a23f86dd9ea12ee15d": {
+        "blob": "a288292a72357f3959164208c792d7d0ee5e2ce1",
+        "bytes": 12092,
+        "sha256": "3cc48ba4c38ee37d5690ecb8926a84ad9429c3793a1a600c36e1a8af1b7d9975"
+      }
+    },
+    "all_target_preimages_equal": true
+  },
+  {
+    "path": "Source/Otzaria/Search/OtzariaSearchIndexManager.swift",
+    "versions": {
+      "850af2de6ad1eac7a4f0471ec8b5e0aca3040b7b": {
+        "blob": "769972067b0d866a0914a9c8e511ff30f791161d",
+        "bytes": 31275,
+        "sha256": "79479fc08ea1e5ee4048a722fea1c0809a51cba545022aef188ccd9d44496924"
+      },
+      "3a579ebb67b0d1a93495549a498ba11d12b1ac05": {
+        "blob": "769972067b0d866a0914a9c8e511ff30f791161d",
+        "bytes": 31275,
+        "sha256": "79479fc08ea1e5ee4048a722fea1c0809a51cba545022aef188ccd9d44496924"
+      },
+      "ce13c4d46a6dea295be9505ab0da3d02a285a285": {
+        "blob": "769972067b0d866a0914a9c8e511ff30f791161d",
+        "bytes": 31275,
+        "sha256": "79479fc08ea1e5ee4048a722fea1c0809a51cba545022aef188ccd9d44496924"
+      },
+      "e24582998b48c1a0e31ba2a23f86dd9ea12ee15d": {
+        "blob": "9c33582bbfb9750c9c45d86134f88605e6a56a9e",
+        "bytes": 31993,
+        "sha256": "42d133b5c922fcc286dc1a40a3050d8fbd9641f8f37ca411398c9f540958277f"
+      }
+    },
+    "all_target_preimages_equal": true
+  },
+  {
+    "path": "Source/Otzaria/Search/OtzariaTextSearchViewModel.swift",
+    "versions": {
+      "850af2de6ad1eac7a4f0471ec8b5e0aca3040b7b": {
+        "blob": "32f4e48c5dadda33b4cab3c35adbfe47666fe4c7",
+        "bytes": 31344,
+        "sha256": "f3aaf0c70bc229393a192d565dc4feff0986bd446012efd8d3cac6d8fbf2974e"
+      },
+      "3a579ebb67b0d1a93495549a498ba11d12b1ac05": {
+        "blob": "32f4e48c5dadda33b4cab3c35adbfe47666fe4c7",
+        "bytes": 31344,
+        "sha256": "f3aaf0c70bc229393a192d565dc4feff0986bd446012efd8d3cac6d8fbf2974e"
+      },
+      "ce13c4d46a6dea295be9505ab0da3d02a285a285": {
+        "blob": "32f4e48c5dadda33b4cab3c35adbfe47666fe4c7",
+        "bytes": 31344,
+        "sha256": "f3aaf0c70bc229393a192d565dc4feff0986bd446012efd8d3cac6d8fbf2974e"
+      },
+      "e24582998b48c1a0e31ba2a23f86dd9ea12ee15d": {
+        "blob": "c529dad2ae3df52da9d39255cf0169c4604fd61f",
+        "bytes": 33234,
+        "sha256": "96d58901102745b00ef364bf49d94b701542a0120100625ceecf928c38f9ea8d"
+      }
+    },
+    "all_target_preimages_equal": true
+  },
+  {
+    "path": "Source/Otzaria/Storage/ITorahSharedContainer.swift",
+    "versions": {
+      "850af2de6ad1eac7a4f0471ec8b5e0aca3040b7b": {
+        "blob": "3e3d80e5013eb477ab490a561036b0d421bd3938",
+        "bytes": 74553,
+        "sha256": "8d80b0f16eeb6569d57aeeef259793475b59955f8b272abedf425af21cd7d474"
+      },
+      "3a579ebb67b0d1a93495549a498ba11d12b1ac05": {
+        "blob": "3e3d80e5013eb477ab490a561036b0d421bd3938",
+        "bytes": 74553,
+        "sha256": "8d80b0f16eeb6569d57aeeef259793475b59955f8b272abedf425af21cd7d474"
+      },
+      "ce13c4d46a6dea295be9505ab0da3d02a285a285": {
+        "blob": "3e3d80e5013eb477ab490a561036b0d421bd3938",
+        "bytes": 74553,
+        "sha256": "8d80b0f16eeb6569d57aeeef259793475b59955f8b272abedf425af21cd7d474"
+      },
+      "e24582998b48c1a0e31ba2a23f86dd9ea12ee15d": {
+        "blob": "3ace2b5c14dea2973a57a72a6643c5ed143695f6",
+        "bytes": 85058,
+        "sha256": "3afd1c1059c242aa487563662b5dd33a25bc45d2cc332aa5f3cbbbad2ca59237"
+      }
+    },
+    "all_target_preimages_equal": true
+  },
+  {
+    "path": "Source/ZayitSearch/ZayitSearchDistribution.swift",
+    "versions": {
+      "850af2de6ad1eac7a4f0471ec8b5e0aca3040b7b": {
+        "blob": "91fbf1eb47136ed87d8309252d025127c6139fa7",
+        "bytes": 37869,
+        "sha256": "494d54697abc65d6fc9a8342905f3b626278b230701b86932bf2eddd3da13edf"
+      },
+      "3a579ebb67b0d1a93495549a498ba11d12b1ac05": {
+        "blob": "91fbf1eb47136ed87d8309252d025127c6139fa7",
+        "bytes": 37869,
+        "sha256": "494d54697abc65d6fc9a8342905f3b626278b230701b86932bf2eddd3da13edf"
+      },
+      "ce13c4d46a6dea295be9505ab0da3d02a285a285": {
+        "blob": "91fbf1eb47136ed87d8309252d025127c6139fa7",
+        "bytes": 37869,
+        "sha256": "494d54697abc65d6fc9a8342905f3b626278b230701b86932bf2eddd3da13edf"
+      },
+      "e24582998b48c1a0e31ba2a23f86dd9ea12ee15d": {
+        "blob": "cdf527eaf7a33c7461ed9c3d2161c43eb4522316",
+        "bytes": 41174,
+        "sha256": "183581a4a4d3436726d7ee7efce8206052cb4b7ead92d5fc54b683395b6ba58c"
+      }
+    },
+    "all_target_preimages_equal": true
+  }
+]
