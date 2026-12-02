@@ -109,8 +109,20 @@ final class MaktabahSpotlightRouter {
             throw SpotlightNavigationError.sourceChanged
         }
         let snapshot = try composition.systemNavigationSnapshot()
-        @MainActor func requireSource() throws {
+        let activeGeneration = coordinator.generation
+        let invocation = ActionPortInvocation(requestId: request, snapshot: snapshot,
+            deadlineUptimeNanoseconds: end)
+        // The receiver owns the full invocation/resource/RPC check. This pure
+        // callback only rereads this retained window and original source owner.
+        @MainActor func requireNavigationSource() throws {
             try requireWindow()
+            guard coordinator.activeBackendID == identity.backend,
+                  coordinator.generation == activeGeneration, !coordinator.isTransitioning else {
+                throw SpotlightNavigationError.sourceChanged
+            }
+        }
+        @MainActor func requireSource() throws {
+            try requireNavigationSource()
             guard try composition.systemNavigationSnapshot() == snapshot else { throw SpotlightNavigationError.sourceChanged }
         }
         // After an actual source switch, use that original active provider's
@@ -131,35 +143,63 @@ final class MaktabahSpotlightRouter {
                 locator = LibraryReadingUnitPolicy.preferringRecent(locator, recentLocator: recent?.locator)
             }
             if LibraryReadingUnitPolicy.isWorkRoot(locator) {
-                let items = try await coordinator.navigationItems(for: work)
-                try requireSource()
-                locator = try LibraryReadingUnitPolicy.resolve(locator, navigationItems: items)
+                locator = try await MaktabahOriginalReadingUnit.firstLocator(for: work,
+                    coordinator: coordinator, invocation: invocation) { try requireSource() }
             }
             guard locator.backend == identity.backend,
                   locator.workKey.utf8.elementsEqual(work.locator.workKey.utf8) else {
                 throw SpotlightLibraryError.inconsistentSource
             }
             let original = ReaderDestinationResolver.resolve(locator: locator)
-            let content = ActionReaderDestination(sectionLocator: try ActionAppIdentityBridge.actionRef(original.sectionLocator),
-                focusLocator: try original.focusLocator.map(ActionAppIdentityBridge.actionRef), presentationMode: .newTab)
+            let section = try await ActionLiveBackendBridge.publicReference(
+                for: original.sectionLocator, invocation: invocation)
             try requireSource()
-            let result = try await composition.open(public: .init(destination: UIDestinationID(rawValue: "native.reader")!,
-                backend: snapshot.backend, content: content, presentation: .newTab),
-                manager: manager, origin: .deepLink, until: end)
+            let focus: ActionTextRef?
+            if let locator = original.focusLocator {
+                focus = try await ActionLiveBackendBridge.publicReference(for: locator, invocation: invocation)
+                try requireSource()
+            } else { focus = nil }
+            let content = ActionReaderDestination(sectionLocator: section, focusLocator: focus, presentationMode: .newTab)
             try requireSource()
+            let intent = PublicNavigationSpecV2(destination: UIDestinationID(rawValue: "native.reader")!,
+                backend: snapshot.backend, content: content, presentation: .newTab)
+            let result = try await composition.open(public: intent, manager: manager,
+                invocation: invocation, origin: .deepLink, validateSource: requireNavigationSource)
+            // Completion uses the retained window and the original receiver's
+            // validated result, not a source refresh after its own mutation.
+            try requireWindow()
             try NativeIntentOutcome.requireVisibleAcknowledgement(result)
             guard case .acknowledged(let receipt) = result, receipt.sceneID == session.sceneID,
-                  receipt.backendSnapshot == snapshot, receipt.route.content == content else {
+                  receipt.requestId == invocation.requestId,
+                  receipt.route.requestId == invocation.requestId,
+                  receipt.backendSnapshot == snapshot, receipt.route.backend == snapshot.backend,
+                  receipt.route.destination == intent.destination, receipt.route.content == content,
+                  receipt.route.presentation.kind == .newTab,
+                  receipt.appliedSceneRevision > receipt.basedOnSceneRevision,
+                  let core = receipt.coreReceipt, core.requestId == invocation.requestId,
+                  core.snapshot == snapshot, core.sceneID == session.sceneID.rawValue,
+                  core.destination == content else {
                 throw SpotlightNavigationError.windowChanged
             }
         case .category(let path):
-            let root = try await composition.open(public: .init(destination: UIDestinationID(rawValue: "native.library")!,
-                backend: snapshot.backend), manager: manager, origin: .deepLink, until: end)
-            try requireSource()
+            let intent = PublicNavigationSpecV2(destination: UIDestinationID(rawValue: "native.library")!,
+                backend: snapshot.backend)
+            let root = try await composition.open(public: intent, manager: manager,
+                invocation: invocation, origin: .deepLink, validateSource: requireNavigationSource)
+            try requireWindow()
             try NativeIntentOutcome.requireVisibleAcknowledgement(root)
-            guard case .acknowledged(let receipt) = root, receipt.sceneID == session.sceneID else {
+            guard case .acknowledged(let receipt) = root, receipt.sceneID == session.sceneID,
+                  receipt.requestId == invocation.requestId,
+                  receipt.route.requestId == invocation.requestId,
+                  receipt.backendSnapshot == snapshot, receipt.route.backend == snapshot.backend,
+                  receipt.route.destination == intent.destination, receipt.route.content == nil,
+                  receipt.route.presentation.kind == .currentTab, receipt.coreReceipt == nil,
+                  receipt.appliedSceneRevision > receipt.basedOnSceneRevision else {
                 throw SpotlightNavigationError.windowChanged
             }
+            // This is the precondition for the NEXT category/query mutation.
+            // Keep its complete source check after the root's own success.
+            try requireSource()
             // A visible original Library root can precede its asynchronous
             // catalog/list publication. Observe its actual model and UIKit
             // publication before touching the original category controls.
@@ -186,8 +226,9 @@ final class MaktabahSpotlightRouter {
             let result = try await service.apply(query: "", categoryScopeIdentifier: scope.record.id,
                                                  windowIdentifier: target.id)
             // The original service validates this SAME completed category,
-            // source and visible original list. Root preparation is not success.
-            try requireSource()
+            // source and visible original list. Its request ID and completion
+            // proof belong to that service; do not re-run a retired publication.
+            try requireWindow()
             try NativeIntentOutcome.requireVisibleAcknowledgement(result)
             guard case .acknowledged(let receipt) = result, receipt.sceneID == session.sceneID,
                   receipt.backendSnapshot == snapshot,
