@@ -1,0 +1,52 @@
+{
+  "command": [
+    "python3",
+    "Scripts/CI/test_hanlin_live_continuation.py",
+    "ContinuationModeAdmission.test_original_declaration_and_runtime_contract_select_exactly_one_case",
+    "-v"
+  ],
+  "duration_seconds": 4.649227142333984,
+  "exit_code": 0,
+  "inputs": {
+    "Maktabah-iOSUITests/HanlinConsumerAcceptanceTests.swift": {
+      "bytes": 78002,
+      "sha256": "7c48d8b01601f7ffb821f061d407533bc392aa26b7962a7d084f3c0076dc5015"
+    },
+    "Scripts/CI/runtime27-hanlin-live.py": {
+      "bytes": 54153,
+      "sha256": "9a57db15234f1c21756075b01e7ea500e9297b9f121a051f16edc9a986756af3"
+    },
+    "Scripts/CI/runtime27.py": {
+      "bytes": 26858,
+      "sha256": "da829d50cbb5461415748f3e2db6e3dd59d7a76dfa2e166f12a77d35be3bdc6b"
+    },
+    "Scripts/CI/test_hanlin_live_continuation.py": {
+      "bytes": 17930,
+      "sha256": "ec4a1998a982d87660a14f836d7b064d27550669e291e1e010031053b0293f88"
+    },
+    "Scripts/CI/verify-faithful-xctest.py": {
+      "bytes": 6009,
+      "sha256": "6a955fea0df8bb0b98ec140dc09c209608497dee7a6d83a5cfacd74bfb8298b7"
+    }
+  },
+  "outputs": {
+    "prior-controls.py": {
+      "bytes": 17956,
+      "sha256": "e4266808b213e4e275762abbd48718287310cf3644f6cfb42264fdb83d77977e"
+    },
+    "stderr.log": {
+      "bytes": 283,
+      "sha256": "4218fda00e377bcb0286a0647376ec4bb405051717e3f5546dc25ccee7caee20"
+    },
+    "stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "swiftc-version.txt": {
+      "bytes": 75,
+      "sha256": "5795b7899972e970dc6ab30bfb7bcedffd3a947b80f839df0e5c4cf3e7bd1193"
+    }
+  },
+  "scope": "Only the previously blocked new-selector declaration/control; actual existing Linux Swift frontend -dump-parse of original XCTest sources, not Apple compilation/native/provider acceptance; 18 passed controls not rerun",
+  "swiftc": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc"
+}

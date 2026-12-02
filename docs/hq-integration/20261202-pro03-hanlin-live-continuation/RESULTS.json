@@ -1,0 +1,39 @@
+{
+  "apple_compile": "NOT_RUN",
+  "attempts": [
+    {
+      "errors": 0,
+      "failures": 1,
+      "name": "attempt-01-source-contract-red",
+      "passed": 0,
+      "receipt_sha256": "745c2e77ce6f32aafdb3be4dd14719d160330e15d9835eb3139db0556df809c3",
+      "tests": 1
+    },
+    {
+      "errors": 1,
+      "failures": 0,
+      "name": "attempt-02-new-mode-controls",
+      "passed": 18,
+      "receipt_sha256": "35f3c5aec9a8e9ade8134a780c5609ac2f5771560aec8d9c8647c71fc4e9ce5a",
+      "tests": 19
+    },
+    {
+      "errors": 0,
+      "failures": 0,
+      "name": "attempt-03-new-selector-declaration",
+      "passed": 1,
+      "receipt_sha256": "b582d247ecfddd7e709f0b320526883b23d47b93474a1236c365ff2b82d5bf14",
+      "tests": 1
+    }
+  ],
+  "effective_distinct_new_controls_passed": 19,
+  "full_green_suite_rerun": false,
+  "independent_source_review": "PENDING",
+  "native_execution": "NOT_RUN",
+  "old_suite_replayed": false,
+  "pass_reuse": "18 unchanged control methods and all their helpers/globals retained; only failed declaration test executed with existing Swift PATH",
+  "provider_execution": "NOT_RUN",
+  "scope": "New mode source/policy controls only",
+  "sdk_pin_edited": false,
+  "shared_manifest_edited": false
+}

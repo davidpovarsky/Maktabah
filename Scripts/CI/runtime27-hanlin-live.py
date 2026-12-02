@@ -18,6 +18,7 @@ import uuid
 
 ROOT = Path(__file__).resolve().parents[2]
 SELECTOR = "HanlinLiveProviderAcceptanceTests/testOriginalLiveProviderUsesCanonicalCoreAndRevokesReadConsent"
+CONTINUATION_SELECTOR = "HanlinLiveProviderAcceptanceTests/testOriginalLiveProviderContinuesOpenUIAndPreservesUnsentDraftCapabilities"
 MODEL = "gemini-3.5-flash-lite"
 REVIEWED_SOURCE = "d3da55417a30e9a06b0255e2d0b561955034b260"
 ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/openai/"
@@ -159,6 +160,98 @@ def validate_connection_diagnostic(raw):
             and all(event["stage"] != "inputConsumed" for event in events[1:]),
             "Connection diagnostic is not bound to one original input consumption")
     return value
+
+
+def live_selector(continuation_case=False):
+    require(type(continuation_case) is bool, "Invalid live case selection")
+    return CONTINUATION_SELECTOR if continuation_case else SELECTOR
+
+
+def continuation_question(nonce, work_key, section):
+    """Match the original XCTest question using only independently derived fixture inputs."""
+    require(type(work_key) is str and re.fullmatch(r"book:[1-9][0-9]*", work_key)
+            and type(section) is str and re.fullmatch(r"0|[1-9][0-9]*", section),
+            "Invalid original continuation fixture locator")
+    arguments = json.dumps({"backend": "otzaria", "workRef": {"backend": "otzaria", "workKey": work_key},
+                            "section": section}, sort_keys=True, separators=(",", ":"))
+    return ("For continuation challenge " + nonce
+            + ", resolve the current reference again: call otzaria_catalog_resolve_reference exactly once with "
+            + arguments + ". Use no other tools. After its actual successful result, reply with exactly "
+            + "OTZARIA_CONTINUATION_DONE_" + nonce + " as plain text and nothing else.")
+
+
+def validate_continuation_witness(raw, *, nonce, work_key, section, diagnostic):
+    """Admit the separately selected XCTest's witness, never a substitute provider response."""
+    require(isinstance(raw, bytes) and 0 < len(raw) <= 1024 * 1024, "Invalid continuation witness size")
+
+    def unique_object(pairs):
+        value = {}
+        for key, item in pairs:
+            require(key not in value, "Duplicate continuation witness key")
+            value[key] = item
+        return value
+
+    def invalid_constant(_):
+        raise ValueError("Non-finite continuation witness value")
+
+    proof = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_object, parse_constant=invalid_constant)
+    require(type(proof) is dict and set(proof) == {
+        "status", "selector", "nonce", "model", "conversationID", "sessionID", "runIDs",
+        "renderTarget", "openUIContainer", "followUpButtonLabel", "followUpQuestion",
+        "capabilityPickerIdentifier", "capabilityID", "attachmentID", "capabilityRevision",
+        "nativeFollowUpActivations", "completedOriginalRuns", "unsentDraftPreserved",
+        "unsentCapabilityPreserved", "savedMessageCapabilityAttachmentsAbsent",
+        "providerWireBodyInspected", "credentialTypedOrExported", "workspacePreserved"},
+        "Unexpected original continuation witness schema")
+    require(proof["status"] == "NATIVE_ASSERTIONS_COMPLETED" and proof["selector"] == CONTINUATION_SELECTOR
+            and proof["nonce"] == nonce and proof["model"] == MODEL
+            and proof["renderTarget"] == "swiftui" and proof["openUIContainer"] == "hanlin-openui-swiftui-0"
+            and proof["followUpButtonLabel"] == "Continue " + nonce
+            and proof["followUpQuestion"] == continuation_question(nonce, work_key, section),
+            "Continuation witness differs from the selected native case or original fixture")
+
+    def canonical_uuid(value):
+        require(type(value) is str and len(value) == 36, "Invalid continuation UUID")
+        parsed = uuid.UUID(value)
+        require(str(parsed) == value.lower(), "Noncanonical continuation UUID")
+        return parsed
+
+    for field in ("conversationID", "sessionID", "attachmentID"):
+        canonical_uuid(proof[field])
+    runs = proof["runIDs"]
+    require(type(runs) is list and len(runs) == 2 and len({canonical_uuid(run) for run in runs}) == 2,
+            "Continuation requires two distinct original runs in one native session")
+    require(type(proof["nativeFollowUpActivations"]) is int and proof["nativeFollowUpActivations"] == 1
+            and type(proof["completedOriginalRuns"]) is int and proof["completedOriginalRuns"] == 2,
+            "Continuation requires one native activation and two completed original runs")
+    capability = proof["capabilityID"]
+    require(type(capability) is str and capability, "Missing actual original Skill identity")
+    reference = "".join(str(len(part.encode("utf-8"))) + ":" + part for part in ("skill", "hanlin.skills", capability))
+    require(proof["capabilityPickerIdentifier"] == "hanlin-capability-attach-" + reference
+            and type(proof["capabilityRevision"]) is str
+            and re.fullmatch(r"[a-f0-9]{64}", proof["capabilityRevision"]),
+            "Continuation Skill witness differs from its original capability reference")
+    require(all(proof[field] is True for field in ("unsentDraftPreserved", "unsentCapabilityPreserved",
+                                                 "savedMessageCapabilityAttachmentsAbsent", "workspacePreserved"))
+            and proof["providerWireBodyInspected"] is False and proof["credentialTypedOrExported"] is False,
+            "Incomplete native continuation preservation or unsupported provider-wire claim")
+    require(type(diagnostic) is dict and diagnostic.get("overflow") is False,
+            "Continuation requires the complete original connection diagnostic")
+    # This is the same finite journal admitted by capture_connection_diagnostic.
+    # Revalidate the public helper boundary without admitting free-form diagnostics.
+    events = validate_connection_diagnostic(json.dumps(diagnostic).encode())["events"]
+    for stage, count in (("inputConsumed", 1), ("configurationCompleted", 1), ("openIssued", 1),
+                         ("streamOpening", 2), ("streamFinished", 2), ("sendSettled", 2),
+                         ("runCompletionObserved", 2), ("streamFailed", 0), ("sessionInvalidated", 0)):
+        require(sum(event["stage"] == stage for event in events) == count,
+                "Incomplete original continuation diagnostic: " + stage)
+    for event in events:
+        if event["stage"] == "runCompletionObserved":
+            flags = event["flags"]
+            require(flags.get("matchingSession") is True and flags.get("completionSucceeded") is True
+                    and flags.get("completionCancelled") is False and flags.get("completionFailed") is False,
+                    "Continuation did not complete twice in its original SDK session")
+    return proof
 
 
 def bind_original_build(context, build):
@@ -381,7 +474,9 @@ def clean_private_input(udid):
 
 
 class LiveAcceptance:
-    def __init__(self, key, fixture_token=""):
+    def __init__(self, key, fixture_token="", *, continuation_case=False):
+        self.selector = live_selector(continuation_case)
+        self.continuation_case = continuation_case
         require(20 <= len(key) <= 4096 and all(32 < ord(c) < 127 for c in key), "Live credential unavailable")
         self._key = key
         self._patterns = [key.encode(), base64.b64encode(key.encode())]
@@ -395,11 +490,13 @@ class LiveAcceptance:
         self.redactions = 0
         self.witness = None
         self.connection_diagnostic_status = "NOT_CAPTURED"
+        self.connection_diagnostic = None
+        self.continuation_source = None
         self.database_relative = None
         self.database_sha256 = None
 
     def validate_selection(self, baseline, release_manifest, selection):
-        require(not baseline and release_manifest is None and selection == [SELECTOR],
+        require(not baseline and release_manifest is None and selection == [self.selector],
                 "Live input may only accompany the one explicit original live selector")
 
     def redact_evidence(self, text):
@@ -411,7 +508,7 @@ class LiveAcceptance:
         return text
 
     def stage(self, udid, container, label, selection):
-        require(self.udid is None and label == "11" and selection == [SELECTOR], "Unexpected second live stage")
+        require(self.udid is None and label == "11" and selection == [self.selector], "Unexpected second live stage")
         root = owned_application_root(udid).resolve(strict=True)
         data = Path(container).resolve(strict=True)
         require(data.parent == root and data.is_dir() and not Path(container).is_symlink(), "Wrong owned app container")
@@ -453,6 +550,12 @@ class LiveAcceptance:
                 if query:
                     break
         require(query is not None and digest(database) == oracle["database_sha256"], "No unchanged public query source")
+        if self.continuation_case:
+            require(type(selected["sourceBookId"]) is int and selected["sourceBookId"] > 0
+                    and type(paragraph["start_line_index"]) is int and paragraph["start_line_index"] >= 0,
+                    "Invalid independent original continuation source")
+            self.continuation_source = {"work_key": "book:" + str(selected["sourceBookId"]),
+                                        "section": str(paragraph["start_line_index"])}
         write(WORK / "fixture-query.json", {"database_sha256": oracle["database_sha256"], "book_id": selected["sourceBookId"],
               "current_line_index": paragraph["start_line_index"], "requested_line_index": selected["lineIndex"],
               "paragraph": paragraph, "query_line_id": query_row[0], "query_line_index": query_row[1],
@@ -464,9 +567,12 @@ class LiveAcceptance:
             json.dump({"nonce": self.nonce, "apiKey": self._key, "model": MODEL, "endpoint": ENDPOINT}, stream)
         require(target.stat().st_mode & 0o777 == 0o600, "Wrong private input permissions")
         self.staged = True
-        return {"TEST_RUNNER_OTZARIA_HANLIN_LIVE_PROVIDER_CASE": "1", "TEST_RUNNER_OTZARIA_HANLIN_LIVE_NONCE": self.nonce,
+        environment = {"TEST_RUNNER_OTZARIA_HANLIN_LIVE_PROVIDER_CASE": "1", "TEST_RUNNER_OTZARIA_HANLIN_LIVE_NONCE": self.nonce,
                 "TEST_RUNNER_OTZARIA_HANLIN_LIVE_MODEL": MODEL, "TEST_RUNNER_OTZARIA_HANLIN_LIVE_QUERY": query,
                 "TEST_RUNNER_OTZARIA_HANLIN_LIVE_SECTION": str(paragraph["start_line_index"])}
+        if self.continuation_case:
+            environment["TEST_RUNNER_OTZARIA_HANLIN_LIVE_CONTINUATION_CASE"] = "1"
+        return environment
 
 
     def capture_connection_diagnostic(self, root):
@@ -483,6 +589,7 @@ class LiveAcceptance:
         raw = file.read_bytes()
         self.scan(raw)
         proof = validate_connection_diagnostic(raw)
+        self.connection_diagnostic = proof
         target = WORK / "connection-stages.json"
         require(not target.exists(), "Preserve an already captured connection diagnostic")
         target.write_bytes(raw)
@@ -495,16 +602,27 @@ class LiveAcceptance:
         # Capture this finite diagnostic even when the final native witness is
         # absent. The existing private-input cleanup and success checks stay intact.
         self.capture_connection_diagnostic(root)
-        candidates = list(root.glob("*/Documents/otzaria-hanlin-live-" + self.nonce + ".json"))
+        prefix = "otzaria-hanlin-live-continuation-" if self.continuation_case else "otzaria-hanlin-live-"
+        candidates = list(root.glob("*/Documents/" + prefix + self.nonce + ".json"))
         require(len(candidates) == 1, "The original native live witness did not complete")
         file = candidates[0]
         require(not file.is_symlink() and file.stat().st_size <= 1024 * 1024, "Invalid native witness file")
+        if self.continuation_case:
+            require(file.is_file() and file.resolve(strict=True).is_relative_to(root)
+                    and not any(path.is_symlink() for path in (file.parent, file.parent.parent))
+                    and file.stat().st_mode & 0o777 == 0o600,
+                    "Invalid owned continuation witness file")
         raw = file.read_bytes()
         self.scan(raw)
         proof = json.loads(raw)
         require(self.database_relative == FIXTURE_RELATIVE, "Shared fixture identity changed")
         actual_database, actual_group = owned_fixture_database(udid, self.database_sha256)
-        require(proof.get("status") == "NATIVE_ASSERTIONS_COMPLETED" and proof.get("nonce") == self.nonce
+        if self.continuation_case:
+            require(self.continuation_source is not None, "Missing independent original continuation source")
+            proof = validate_continuation_witness(raw, nonce=self.nonce, **self.continuation_source,
+                                                  diagnostic=self.connection_diagnostic)
+        else:
+            require(proof.get("status") == "NATIVE_ASSERTIONS_COMPLETED" and proof.get("nonce") == self.nonce
                 and proof.get("model") == MODEL and proof.get("nativeConsentGranted") is True
                 and proof.get("nativeConsentRevoked") is True and proof.get("workspacePreserved") is True
                 and proof.get("credentialTypedOrExported") is False and proof.get("nativeReaderReceipt"),
@@ -543,11 +661,12 @@ class LiveAcceptance:
         return True
 
 
-def prepare_selection():
-    declaration = runpy.run_path(str(ROOT / "Scripts/CI/verify-faithful-xctest.py"))["validate_selections"]([SELECTOR])
+def prepare_selection(*, continuation_case=False):
+    selector = live_selector(continuation_case)
+    declaration = runpy.run_path(str(ROOT / "Scripts/CI/verify-faithful-xctest.py"))["validate_selections"]([selector])
     require(declaration["status"] == "DECLARATIONS_MATCH", "Live XCTest declaration missing")
-    contract = {"cases": [{"case_id": SELECTOR, "device": "ipad11"}], "execution_case_ids": [SELECTOR],
-                "execution_groups": [{"size": "11", "label": "11", "case_ids": [SELECTOR], "hid_comparison": False}],
+    contract = {"cases": [{"case_id": selector, "device": "ipad11"}], "execution_case_ids": [selector],
+                "execution_groups": [{"size": "11", "label": "11", "case_ids": [selector], "hid_comparison": False}],
                 "diagnostic_only": True, "required_nonzero_cases": 1, "hid_comparison": False}
     runpy.run_path(str(ROOT / "Scripts/CI/runtime27.py"))["execution_groups"](contract)
     write(WORK / "selection.json", contract)
@@ -597,7 +716,10 @@ def emergency_cleanup():
     return 1 if errors else 0
 
 
-def main(*, key_from_stdin=False, final_product_source=False):
+def main(*, key_from_stdin=False, final_product_source=False, continuation_case=False):
+    selector = live_selector(continuation_case)
+    require(not continuation_case or final_product_source is True,
+            "Continuation case requires explicit final product source admission")
     # No child process receives this step-only environment value, including Xcode.
     key = os.environ.pop("OTZARIA_HANLIN_LIVE_API_KEY", "")
     if key_from_stdin:
@@ -610,12 +732,12 @@ def main(*, key_from_stdin=False, final_product_source=False):
             os.environ.pop(name)
     # GH_TOKEN remains available to the original public-fixture installer, but
     # neither credential may appear in any admitted fixture or Native evidence.
-    live = LiveAcceptance(key, os.environ.get("GH_TOKEN", ""))
+    live = LiveAcceptance(key, os.environ.get("GH_TOKEN", ""), continuation_case=continuation_case)
     key = None
     require(not WORK.exists() and not OUT.exists(), "Preserve an existing live attempt")
     WORK.mkdir(parents=True, mode=0o700)
     OUT.mkdir(parents=True, mode=0o700)
-    report = {"status": "FAIL", "selector": SELECTOR, "model": MODEL, "endpoint": ENDPOINT,
+    report = {"status": "FAIL", "selector": selector, "model": MODEL, "endpoint": ENDPOINT,
               "execution": execution_identity(),
               "native116_acceptance": False, "release114_acceptance": False, "verified_completed_provider_conversations": 0}
     artifacts = ROOT / "build/artifacts"
@@ -624,7 +746,7 @@ def main(*, key_from_stdin=False, final_product_source=False):
     try:
         before = source_context(final_product_source=final_product_source)
         write(WORK / "source-before.json", before)
-        prepare_selection()
+        prepare_selection(continuation_case=continuation_case)
         require(not os.environ.get("FAITHFUL_RUNTIME27_RELEASE_MANIFEST") and not os.environ.get("FAITHFUL_RELEASE_XCTESTRUN"),
                 "Live workflow cannot import a full Release continuation")
         isolate_artifacts()
@@ -652,11 +774,14 @@ def main(*, key_from_stdin=False, final_product_source=False):
         strict = json.loads((artifacts / "runtime27/verified-11.json").read_text())
         require(matrix_code == 0 and len(device) == 1 and device[0]["status"] == "EXECUTED_PASS"
                 and device[0].get("ownedSimulatorCleanup") == "PASS" and strict.get("status") == "EXECUTED_PASS"
-                and strict.get("required_ui_cases") == [SELECTOR] and strict.get("executed_total") == 1
+                and strict.get("required_ui_cases") == [selector] and strict.get("executed_total") == 1
                 and strict.get("skipped") == 0 and strict.get("failed") == 0
                 and live.removed and live.consumed and live.witness is not None and live.redactions == 0,
                 "Original live acceptance did not fully pass")
-        report.update(status="LIVE_ORIGINAL_HOST_NATIVE_PASS", verified_completed_provider_conversations=1)
+        report.update(status="LIVE_ORIGINAL_HOST_CONTINUATION_NATIVE_PASS" if continuation_case else "LIVE_ORIGINAL_HOST_NATIVE_PASS",
+                      verified_completed_provider_conversations=1)
+        if continuation_case:
+            report.update(verified_completed_original_runs=2, provider_wire_body_inspected=False)
     except BaseException as error:
         report.update(failure_phase=phase, error_kind=type(error).__name__, matrix_exit_code=matrix_code)
     finally:
@@ -692,7 +817,7 @@ def main(*, key_from_stdin=False, final_product_source=False):
             if result.is_dir():
                 verified_path = raw / "runtime27/verified-11.json"
                 verified = json.loads(verified_path.read_text()) if verified_path.is_file() else {}
-                identifier = verified.get("cases", {}).get(SELECTOR, {}).get("identifier") or SELECTOR + "()"
+                identifier = verified.get("cases", {}).get(selector, {}).get("identifier") or selector + "()"
                 details = subprocess.run(["xcrun", "xcresulttool", "get", "test-results", "test-details", "--path", str(result),
                                           "--test-id", identifier], capture_output=True, timeout=120)
                 if details.returncode == 0:
@@ -722,17 +847,22 @@ def main(*, key_from_stdin=False, final_product_source=False):
             report.update(status="FAIL", failure_phase=phase, error_kind=type(error).__name__)
         live._key = None
         live._patterns.clear()
-    print(json.dumps({"status": report["status"], "selector": SELECTOR, "model": MODEL,
+    print(json.dumps({"status": report["status"], "selector": selector, "model": MODEL,
                       "failure_phase": report.get("failure_phase"), "artifact_admitted": (OUT / "admission.json").is_file()}))
-    return 0 if report["status"] == "LIVE_ORIGINAL_HOST_NATIVE_PASS" else 1
+    expected_status = "LIVE_ORIGINAL_HOST_CONTINUATION_NATIVE_PASS" if continuation_case else "LIVE_ORIGINAL_HOST_NATIVE_PASS"
+    return 0 if report["status"] == expected_status else 1
 
 
 def invocation_options(arguments):
-    allowed = {"--api-key-stdin", "--final-product-source"}
+    allowed = {"--api-key-stdin", "--final-product-source", "--continuation-case"}
     require(len(arguments) == len(set(arguments)) and set(arguments) <= allowed,
             "Unexpected live-runner arguments")
-    return {"key_from_stdin": "--api-key-stdin" in arguments,
-            "final_product_source": "--final-product-source" in arguments}
+    options = {"key_from_stdin": "--api-key-stdin" in arguments,
+               "final_product_source": "--final-product-source" in arguments,
+               "continuation_case": "--continuation-case" in arguments}
+    require(not options["continuation_case"] or options["final_product_source"],
+            "Continuation case requires explicit final product source admission")
+    return options
 
 
 if __name__ == "__main__":

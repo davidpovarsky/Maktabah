@@ -1,0 +1,21 @@
+test_continuation_stage_literals_match_original_diagnostic_enum (__main__.ContinuationSourceContract.test_continuation_stage_literals_match_original_diagnostic_enum) ... FAIL
+
+======================================================================
+FAIL: test_continuation_stage_literals_match_original_diagnostic_enum (__main__.ContinuationSourceContract.test_continuation_stage_literals_match_original_diagnostic_enum)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/Maktabah-otz-pro03-hanlin-live-continuation-20261202/Scripts/CI/test_hanlin_live_continuation.py", line 79, in test_continuation_stage_literals_match_original_diagnostic_enum
+    self.assertEqual(sorted(requested - allowed), [], "New native test requests an event the original producer cannot emit")
+AssertionError: Lists differ: ['configureCompleted'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'configureCompleted'
+
+- ['configureCompleted']
++ [] : New native test requests an event the original producer cannot emit
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)

@@ -1,0 +1,65 @@
+{
+  "files": {
+    "HANDOFF.md": {
+      "bytes": 9485,
+      "sha256": "2b8f4438350453c240af9f9d1642b67a0a80a7badae2bb8019e268c2d85f4ad2"
+    },
+    "RESULTS.json": {
+      "bytes": 1233,
+      "sha256": "9893409bea2efcfdaea1e6b7e57a9ef7b09cb415b9ee9a7f679b6e8e968ab1f1"
+    },
+    "SOURCE-PROOF.json": {
+      "bytes": 7778,
+      "sha256": "8f81a7c779fa205d1da30c46c90f4aed9547b284128e67ff2626df1b7c3ddfec"
+    },
+    "evidence/TRANSPORT-AND-ENVIRONMENT.json": {
+      "bytes": 5381,
+      "sha256": "77ca96356ff33ca2e7cabe96258f14a4f785df0db652095885dddabe07291f84"
+    },
+    "evidence/attempt-01-source-contract-red/RESULT.json": {
+      "bytes": 1324,
+      "sha256": "745c2e77ce6f32aafdb3be4dd14719d160330e15d9835eb3139db0556df809c3"
+    },
+    "evidence/attempt-01-source-contract-red/stderr.log": {
+      "bytes": 1231,
+      "sha256": "e07fd0cd50002401f7908b55e3aaee52e4fdcd9c9057f9207444a69766be2bc4"
+    },
+    "evidence/attempt-01-source-contract-red/stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/attempt-02-new-mode-controls/RESULT.json": {
+      "bytes": 1681,
+      "sha256": "35f3c5aec9a8e9ade8134a780c5609ac2f5771560aec8d9c8647c71fc4e9ce5a"
+    },
+    "evidence/attempt-02-new-mode-controls/stderr.log": {
+      "bytes": 4268,
+      "sha256": "fb1e5eb57e43aa764010e99ac3002563e4bd94f2167579ad050cf9e6e240a07a"
+    },
+    "evidence/attempt-02-new-mode-controls/stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/attempt-03-new-selector-declaration/RESULT.json": {
+      "bytes": 1950,
+      "sha256": "b582d247ecfddd7e709f0b320526883b23d47b93474a1236c365ff2b82d5bf14"
+    },
+    "evidence/attempt-03-new-selector-declaration/prior-controls.py": {
+      "bytes": 17956,
+      "sha256": "e4266808b213e4e275762abbd48718287310cf3644f6cfb42264fdb83d77977e"
+    },
+    "evidence/attempt-03-new-selector-declaration/stderr.log": {
+      "bytes": 283,
+      "sha256": "4218fda00e377bcb0286a0647376ec4bb405051717e3f5546dc25ccee7caee20"
+    },
+    "evidence/attempt-03-new-selector-declaration/stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/attempt-03-new-selector-declaration/swiftc-version.txt": {
+      "bytes": 75,
+      "sha256": "5795b7899972e970dc6ab30bfb7bcedffd3a947b80f839df0e5c4cf3e7bd1193"
+    }
+  },
+  "scope": "Sealed source-only handoff files; excludes this self-index"
+}

@@ -1,0 +1,200 @@
+{
+  "apple_compile_status": "NOT_RUN",
+  "base": "4e7262920401d3cc8766b116f854404f45bf0f63",
+  "branch": "otz/pro03-hanlin-live-continuation-20261202",
+  "changed_control_declarations_after_attempt02": [
+    "ContinuationModeAdmission.test_original_declaration_and_runtime_contract_select_exactly_one_case"
+  ],
+  "changed_runner_declarations": [
+    "LiveAcceptance.__init__",
+    "LiveAcceptance.capture",
+    "LiveAcceptance.capture_connection_diagnostic",
+    "LiveAcceptance.stage",
+    "LiveAcceptance.validate_selection",
+    "invocation_options",
+    "main",
+    "prepare_selection"
+  ],
+  "native_status": "NOT_RUN",
+  "new_runner_declarations": [
+    "continuation_question",
+    "live_selector",
+    "validate_continuation_witness"
+  ],
+  "old_suite_replayed": false,
+  "product_sources_unchanged": true,
+  "provider_status": "NOT_RUN",
+  "reused_passed_test_methods": [
+    "ContinuationCaptureBoundary.test_credential_scan_precedes_witness_admission",
+    "ContinuationCaptureBoundary.test_exact_new_witness_and_finite_journal_are_retained",
+    "ContinuationCaptureBoundary.test_missing_journal_is_not_native_success",
+    "ContinuationCaptureBoundary.test_old_case_filename_cannot_satisfy_new_case",
+    "ContinuationCaptureBoundary.test_redirected_parent_is_refused",
+    "ContinuationCaptureBoundary.test_witness_permissions_are_enforced",
+    "ContinuationModeAdmission.test_explicit_final_source_required_before_any_dispatch",
+    "ContinuationModeAdmission.test_modes_cannot_cross_select_or_import_baseline_release",
+    "ContinuationSourceContract.test_continuation_stage_literals_match_original_diagnostic_enum",
+    "ContinuationSourceContract.test_existing_live_method_and_shared_saved_conversation_remain_exact",
+    "ContinuationWitnessAdmission.test_distinct_canonical_run_and_session_ids_required",
+    "ContinuationWitnessAdmission.test_failed_cancelled_foreign_session_and_invalidation_refused",
+    "ContinuationWitnessAdmission.test_missing_overflow_and_incomplete_completion_diagnostics_refused",
+    "ContinuationWitnessAdmission.test_old_extra_missing_duplicate_and_oversized_witnesses_refused",
+    "ContinuationWitnessAdmission.test_one_activation_two_runs_and_boolean_preservation_are_strict",
+    "ContinuationWitnessAdmission.test_original_capability_reference_revision_and_utf8_identity",
+    "ContinuationWitnessAdmission.test_two_runs_one_session_policy_input_and_independent_question",
+    "ContinuationWitnessAdmission.test_wrong_case_nonce_model_render_and_question_refused"
+  ],
+  "review_patch": {
+    "bytes": 40328,
+    "sha256": "d0d2b4400cbdc9f309a4e0f3fc05548883613c4628f39f8458adcbdd80d68f61"
+  },
+  "scope": "Source-only exact-delta/reuse proof; no native acceptance",
+  "sdk_pin_mutated": false,
+  "sources": {
+    "Maktabah-iOSUITests/HanlinConsumerAcceptanceTests.swift": {
+      "bytes": 78002,
+      "sha256": "7c48d8b01601f7ffb821f061d407533bc392aa26b7962a7d084f3c0076dc5015"
+    },
+    "Scripts/CI/runtime27-hanlin-live.py": {
+      "bytes": 54153,
+      "sha256": "9a57db15234f1c21756075b01e7ea500e9297b9f121a051f16edc9a986756af3"
+    },
+    "Scripts/CI/test_hanlin_live_continuation.py": {
+      "bytes": 17930,
+      "sha256": "ec4a1998a982d87660a14f836d7b064d27550669e291e1e010031053b0293f88"
+    }
+  },
+  "ui_methods": {
+    "func testOriginalLiveProviderContinuesOpenUIAndPreservesUnsentDraftCapabilities(": {
+      "after": {
+        "bytes": 24572,
+        "sha256": "c5a5829dd2f0e6d089c83ae50bf6c0cad3cce7a21ccde5a469db259c84b13fb3"
+      },
+      "before": {
+        "bytes": 24568,
+        "sha256": "bb476ede69120aa18d43960524d8906af62616ac14e649dab4af92b36361b4ce"
+      },
+      "unchanged": false
+    },
+    "func testOriginalLiveProviderUsesCanonicalCoreAndRevokesReadConsent(": {
+      "after": {
+        "bytes": 19458,
+        "sha256": "879cbc1cd500c0c3fd35c88a90a8fa80492c78ce47640dad10ce504570638af3"
+      },
+      "before": {
+        "bytes": 19458,
+        "sha256": "879cbc1cd500c0c3fd35c88a90a8fa80492c78ce47640dad10ce504570638af3"
+      },
+      "unchanged": true
+    },
+    "private func savedConversation(": {
+      "after": {
+        "bytes": 1636,
+        "sha256": "5ad884631fa5b475cd6752c71d2029711432b1adb6c2a3bf7b1dda27689169f8"
+      },
+      "before": {
+        "bytes": 1636,
+        "sha256": "5ad884631fa5b475cd6752c71d2029711432b1adb6c2a3bf7b1dda27689169f8"
+      },
+      "unchanged": true
+    }
+  },
+  "unchanged_original_runner_declarations": {
+    "LiveAcceptance.admit": {
+      "bytes": 325,
+      "sha256": "e99373ddefb7f5bedab8302ceac12147116f220228a8e1df4c3155651fe86209"
+    },
+    "LiveAcceptance.cleanup": {
+      "bytes": 564,
+      "sha256": "2891207acb977b83e0d7fe8d72e3c5940f89e2b8b1354e186efa598effb8e30e"
+    },
+    "LiveAcceptance.redact_evidence": {
+      "bytes": 273,
+      "sha256": "436626b9873f6ddc4d2954e34f530208808722273e1961feb5d5cb91e1466022"
+    },
+    "LiveAcceptance.scan": {
+      "bytes": 149,
+      "sha256": "55aad8dd4cbdeaf1be0e711deb4445a380225c4c633be98a76202231688ebed0"
+    },
+    "actual_owned_app_group": {
+      "bytes": 1204,
+      "sha256": "4c56a6dffc6785d3be190f38bbaf64e275261cee1658b003998910240621d64c"
+    },
+    "application_source_admission": {
+      "bytes": 2650,
+      "sha256": "cfcb68ed47e4db3840a7245431710c71af41f081fe4941bc2a8e424ee017c55e"
+    },
+    "bind_original_build": {
+      "bytes": 3472,
+      "sha256": "d29f2b257833c7506d6c385bd6d208c846a7c0ec3d9d6c340846eec96df520a8"
+    },
+    "clean_private_input": {
+      "bytes": 685,
+      "sha256": "bdc5a51fac6e33f9eec1203fbfcb9d0355a50c461aca15daa7240b7f3af875f3"
+    },
+    "cleanup_owned_device": {
+      "bytes": 1341,
+      "sha256": "74ce38652629f55b7f52ecfa7d0ac47112a5ca3ae6d4437a71e34b03c843792c"
+    },
+    "digest": {
+      "bytes": 214,
+      "sha256": "59a2e4d5c0731260fc9a704714be1ad1b8e4caa1dc7d9845d4a798e22970c6c2"
+    },
+    "emergency_cleanup": {
+      "bytes": 501,
+      "sha256": "006a6c11abece497a586995695e969422f2a0e388c611af859245ac76a7bc41d"
+    },
+    "evidence_identity": {
+      "bytes": 581,
+      "sha256": "6d78a28fe7bdc2b0e4e4e0a5e011d7fee293875bc99000d023de40c5665e39c1"
+    },
+    "execution_identity": {
+      "bytes": 968,
+      "sha256": "bd209c2e274ab7e388d09fda2972be35b15466b55b3dcdb97a9fc40cb5494686"
+    },
+    "git": {
+      "bytes": 106,
+      "sha256": "b8eaa1c513d9590aa917c6bf7a18739e43fc921108b9d1998c4c1898a29b9983"
+    },
+    "isolate_artifacts": {
+      "bytes": 492,
+      "sha256": "854a4090402fd2c060b3c9f88cddd6f06dbd95da6356d9bc398fe84e5acc003b"
+    },
+    "owned_application_root": {
+      "bytes": 265,
+      "sha256": "e73baff62ea1373a2245175ed3690abc7dc5664f09e01f303ba23470b575c1e4"
+    },
+    "owned_fixture_database": {
+      "bytes": 907,
+      "sha256": "88896282f450399684ccbf900f75f84abd0452735a81b8d1cd5b284f4e760bec"
+    },
+    "require": {
+      "bytes": 89,
+      "sha256": "771470ca6047ea7b84814e6cc23c2357b927e95ad29ed2fbd7b34f2969c68de4"
+    },
+    "restore_artifacts": {
+      "bytes": 899,
+      "sha256": "e294535b077e671b6ccafebb21a92327cbc91632e716b02501882bd3549c4b76"
+    },
+    "source_context": {
+      "bytes": 3697,
+      "sha256": "ef9344515f69fdc1a0a8aae2f49969fc163bb7a9049c70c601f41b96cca53985"
+    },
+    "validate_connection_diagnostic": {
+      "bytes": 2278,
+      "sha256": "2f763cb220d5c9b5b9cf180c3da316108cf2b29b8bc7b62045f5612ae40c7501"
+    },
+    "verify_execution_owner": {
+      "bytes": 208,
+      "sha256": "aa41bddc006098a1fd1e309fc892b4410204ce6ffb0990654efd109f4528efdd"
+    },
+    "verify_qualified_sdk": {
+      "bytes": 640,
+      "sha256": "ec9badf359e737497c214d5e5bb82545f6572d0faedb1baef7036b1061552646"
+    },
+    "write": {
+      "bytes": 167,
+      "sha256": "c1924da405d623b8fc8fe8f0b9adadccfbeef7f9d1163533abca26437fa9521e"
+    }
+  }
+}

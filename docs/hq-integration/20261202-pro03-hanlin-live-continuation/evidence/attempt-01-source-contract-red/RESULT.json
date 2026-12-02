@@ -1,0 +1,39 @@
+{
+  "command": [
+    "python3",
+    "Scripts/CI/test_hanlin_live_continuation.py",
+    "ContinuationSourceContract.test_continuation_stage_literals_match_original_diagnostic_enum",
+    "-v"
+  ],
+  "duration_seconds": 0.3034803867340088,
+  "exit_code": 1,
+  "inputs": {
+    "Maktabah-iOSUITests/HanlinConsumerAcceptanceTests.swift": {
+      "bytes": 77998,
+      "sha256": "f45b2ea7c03f6b3f55afb73b3f7d311adccadea159d0f32b86583ae9c709f31b"
+    },
+    "Scripts/CI/runtime27-hanlin-live.py": {
+      "bytes": 45206,
+      "sha256": "5c0d3f295a48b59bb2d3e9bc12a7799dafb2f785ce47cff4c0fda2e03a9240d0"
+    },
+    "Scripts/CI/test_hanlin_live_continuation.py": {
+      "bytes": 17956,
+      "sha256": "e4266808b213e4e275762abbd48718287310cf3644f6cfb42264fdb83d77977e"
+    },
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift": {
+      "bytes": 67427,
+      "sha256": "3c7e639ff21e1ddf3f628bcdfaea1ac10b68d79677b7fc66f26a2b3cd9d78cae"
+    }
+  },
+  "outputs": {
+    "stderr.log": {
+      "bytes": 1231,
+      "sha256": "e07fd0cd50002401f7908b55e3aaee52e4fdcd9c9057f9207444a69766be2bc4"
+    },
+    "stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "scope": "One real source-contract control; no native/provider/Apple execution"
+}
