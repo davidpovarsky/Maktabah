@@ -61,7 +61,7 @@ final class OtzariaLibraryUpdateController {
         }
     }
 
-    func startUpdate() {
+    func startUpdate(mode: OtzariaCorpusInstallationMode = .databaseOnly) {
         guard !isChecking, !isInstalling,
               let release = availableRelease,
               let selection = checkedSelection,
@@ -89,6 +89,7 @@ final class OtzariaLibraryUpdateController {
                     acquiredResourceOwner = true
                     return try await OtzariaBootstrapAdapter.downloadAndInstallManagedDatabase(
                         expectedRelease: release,
+                        mode: mode,
                         beforePromotion: {
                             try self.validateContext(selection: selection, manifest: manifest)
                             // Promotion/activation/rollback is one non-cancellable commit.
@@ -211,6 +212,12 @@ struct OtzariaLibraryUpdateView: View {
                         )
                         Button("otzaria.update.install") { controller.startUpdate() }
                             .accessibilityIdentifier("otzaria-update-install")
+                        Button(String(localized: "Update library and search", table: "TorahCorpusUpdate")) {
+                            controller.startUpdate(mode: .databaseAndZayit)
+                        }
+                        .accessibilityIdentifier("otzaria-update-library-and-search")
+                        Text(String(localized: "Library-only installation remains available. A paired update keeps the previous library and search together if preparation fails.", table: "TorahCorpusUpdate"))
+                            .font(.footnote)
                     }
                 }
                 if let error = controller.errorMessage {

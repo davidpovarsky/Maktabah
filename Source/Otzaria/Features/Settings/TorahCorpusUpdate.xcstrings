@@ -1,0 +1,27 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Library-only installation remains available. A paired update keeps the previous library and search together if preparation fails." : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "يبقى تثبيت المكتبة فقط متاحًا. يحتفظ التحديث المشترك بالمكتبة والبحث السابقين معًا إذا تعذّر الإعداد." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Library-only installation remains available. A paired update keeps the previous library and search together if preparation fails." } },
+        "he" : { "stringUnit" : { "state" : "translated", "value" : "אפשר להמשיך להתקין את הספרייה בלבד. אם הכנת העדכון המשותף נכשלת, הספרייה והחיפוש הקודמים נשמרים יחד." } }
+      }
+    },
+    "Preparing search for the updated library" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "جارٍ إعداد البحث للمكتبة المحدّثة" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Preparing search for the updated library" } },
+        "he" : { "stringUnit" : { "state" : "translated", "value" : "הכנת החיפוש לספרייה המעודכנת" } }
+      }
+    },
+    "Update library and search" : {
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "تحديث المكتبة والبحث" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Update library and search" } },
+        "he" : { "stringUnit" : { "state" : "translated", "value" : "עדכון הספרייה והחיפוש" } }
+      }
+    }
+  },
+  "version" : "1.0"
+}

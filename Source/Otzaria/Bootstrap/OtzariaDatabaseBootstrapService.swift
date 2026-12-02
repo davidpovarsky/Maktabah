@@ -225,6 +225,13 @@ actor OtzariaDatabaseBootstrapService {
         currentStorage = nil
     }
 
+    /// The grouped journal already committed both members. Do not invoke the
+    /// independent database completer and consume a grouped rollback boundary.
+    func finishSuccessfulCorpusInstall(storage: OtzariaDatabaseStorage) async {
+        await downloader.cleanupAfterSuccessfulInstall(workspaceURL: storage.downloadsRoot)
+        currentStorage = nil
+    }
+
     func rollbackFailedActivation(storage: OtzariaDatabaseStorage) async throws {
         try await Task.detached(priority: .utility) { [installer] in
             try installer.rollbackPromotion(storage: storage)

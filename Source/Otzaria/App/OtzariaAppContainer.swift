@@ -159,14 +159,19 @@ final class OtzariaMaktabahBridge: @unchecked Sendable {
         _ = try openIfNeeded()
     }
 
-    func activateManagedDatabase(at url: URL) throws {
+    func activateManagedDatabase(
+        at url: URL, publication: ITorahSharedContainer.CorpusPublicationAdmission? = nil,
+        selectionAdmission: OtzariaSecurityScopedBookmarkStore.ManagedSelectionAdmission? = nil
+    ) throws {
         // Prove that the promoted file can be reopened before changing the
         // persisted selection or discarding an external bookmark.
         let candidate = try SQLiteDatabase(
             path: url.path,
             flags: SQLITE_OPEN_READONLY | SQLITE_OPEN_FULLMUTEX
         )
-        _ = try accessController.activateManagedDatabase(at: url)
+        _ = try accessController.activateManagedDatabase(
+            at: url, publication: publication, selectionAdmission: selectionAdmission
+        )
         lock.lock()
         dbGeneration &+= 1
         clearAllCaches()
@@ -174,6 +179,77 @@ final class OtzariaMaktabahBridge: @unchecked Sendable {
         openedDatabaseURL = url
         readingUnitService = nil
         lock.unlock()
+    }
+
+    /// Native admission belongs to this same original bridge and exact selected
+    /// managed source. The recursive bridge owner is acquired BEFORE any storage
+    /// lock; the callback is synchronous and cannot use openIfNeeded.
+    final class ManagedCorpusTransition {
+        private unowned let bridge: OtzariaMaktabahBridge
+        private var expected: OtzariaDatabaseAccessController.SelectionObservation
+        private let selectionAdmission: OtzariaSecurityScopedBookmarkStore.ManagedSelectionAdmission
+        private var active = true
+
+        fileprivate init(bridge: OtzariaMaktabahBridge,
+                         selection: OtzariaDatabaseAccessController.SelectionObservation,
+                         selectionAdmission: OtzariaSecurityScopedBookmarkStore.ManagedSelectionAdmission) {
+            self.bridge = bridge
+            expected = selection
+            self.selectionAdmission = selectionAdmission
+        }
+
+        func activate(_ publication: ITorahSharedContainer.CorpusPublicationAdmission) throws {
+            try validate()
+            guard let url = expected.url else { throw CancellationError() }
+            try publication.validate(databaseURL: url)
+            try bridge.activateManagedDatabase(
+                at: url, publication: publication, selectionAdmission: selectionAdmission
+            )
+            expected = bridge.accessController.selectionObservation()
+            guard expected.source == .managedInternal, expected.url == url else { throw CancellationError() }
+        }
+
+        fileprivate func validate() throws {
+            guard active, expected.source == .managedInternal,
+                  bridge.accessController.selectionObservation() == expected else { throw CancellationError() }
+            try selectionAdmission.validate(expectedRevision: expected.sharedSelectionRevision)
+        }
+
+        fileprivate func retire() { active = false }
+    }
+
+    func withManagedCorpusTransition<T>(
+        expected: OtzariaDatabaseAccessController.SelectionObservation,
+        _ operation: (ManagedCorpusTransition) throws -> T
+    ) throws -> T {
+        lock.lock()
+        defer { lock.unlock() }
+        return try accessController.withManagedCorpusSelection(expected: expected) { selectionAdmission in
+            let transition = ManagedCorpusTransition(
+                bridge: self, selection: expected, selectionAdmission: selectionAdmission
+            )
+            defer { transition.retire() }
+            try transition.validate()
+            resetConnection()
+            do {
+                let result = try operation(transition)
+                try transition.validate()
+                return result
+            } catch {
+                // No handle from a failed/uncertain publication escapes its scope.
+                resetConnection()
+                throw error
+            }
+        }
+    }
+
+    /// Filesystem recovery itself does not select a source. The original launch
+    /// path restores its bookmark/managed selection only after this scope exits.
+    func withClosedCorpusRecovery(_ operation: () throws -> Void) throws {
+        lock.lock()
+        defer { lock.unlock() }
+        resetConnection()
+        try operation()
     }
 
     @discardableResult

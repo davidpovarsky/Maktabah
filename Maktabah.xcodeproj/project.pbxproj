@@ -263,6 +263,8 @@
 		DAB100000000000000000003 /* OtzariaDatabaseDownloader.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAB000000000000000000003 /* OtzariaDatabaseDownloader.swift */; };
 		DAB100000000000000000004 /* OtzariaZstdStreamExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAB000000000000000000004 /* OtzariaZstdStreamExtractor.swift */; };
 		DAB100000000000000000005 /* OtzariaDatabaseInstaller.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAB000000000000000000005 /* OtzariaDatabaseInstaller.swift */; };
+		55EA40C632CBAF5CE419543B /* OtzariaCorpusGenerationInstaller.swift in Sources */ = {isa = PBXBuildFile; fileRef = 615741804D70A87870547A78 /* OtzariaCorpusGenerationInstaller.swift */; };
+		FF71BCC3BAEFD4862663EF5E /* TorahCorpusUpdate.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 77FD78D30EC90817B334544D /* TorahCorpusUpdate.xcstrings */; };
 		DAB100000000000000000006 /* OtzariaDatabaseBootstrapService.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAB000000000000000000006 /* OtzariaDatabaseBootstrapService.swift */; };
 		DAB100000000000000000007 /* OtzariaDownloadPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAB000000000000000000007 /* OtzariaDownloadPolicy.swift */; };
 		DAB100000000000000000008 /* OtzariaBookSchemaCompatibility.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAB000000000000000000008 /* OtzariaBookSchemaCompatibility.swift */; };
@@ -2587,6 +2589,7 @@
 		DAB000000000000000000003 /* OtzariaDatabaseDownloader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Bootstrap/OtzariaDatabaseDownloader.swift; sourceTree = "<group>"; };
 		DAB000000000000000000004 /* OtzariaZstdStreamExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Bootstrap/OtzariaZstdStreamExtractor.swift; sourceTree = "<group>"; };
 		DAB000000000000000000005 /* OtzariaDatabaseInstaller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Bootstrap/OtzariaDatabaseInstaller.swift; sourceTree = "<group>"; };
+		615741804D70A87870547A78 /* OtzariaCorpusGenerationInstaller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Bootstrap/OtzariaCorpusGenerationInstaller.swift; sourceTree = "<group>"; };
 		DAB000000000000000000006 /* OtzariaDatabaseBootstrapService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Bootstrap/OtzariaDatabaseBootstrapService.swift; sourceTree = "<group>"; };
 		DAB000000000000000000007 /* OtzariaDownloadPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Bootstrap/OtzariaDownloadPolicy.swift; sourceTree = "<group>"; };
 		DAB000000000000000000008 /* OtzariaBookSchemaCompatibility.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Data/OtzariaBookSchemaCompatibility.swift; sourceTree = "<group>"; };
@@ -2605,6 +2608,7 @@
 		E6A000000000000000000007 /* OtzariaPrebuiltSearchAcceptanceRunner.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OtzariaPrebuiltSearchAcceptanceRunner.swift; path = Source/Otzaria/Search/Distribution/OtzariaPrebuiltSearchAcceptanceRunner.swift; sourceTree = "<group>"; };
 		03A984F3D95C5DBF2C32440D /* OtzariaReaderSettingsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OtzariaReaderSettingsView.swift; path = Source/Otzaria/Features/Settings/OtzariaReaderSettingsView.swift; sourceTree = "<group>"; };
 		9118CC5C78D2E8FF1484EA70 /* OtzariaLibraryUpdateView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OtzariaLibraryUpdateView.swift; path = Source/Otzaria/Features/Settings/OtzariaLibraryUpdateView.swift; sourceTree = "<group>"; };
+		77FD78D30EC90817B334544D /* TorahCorpusUpdate.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; name = TorahCorpusUpdate.xcstrings; path = Source/Otzaria/Features/Settings/TorahCorpusUpdate.xcstrings; sourceTree = "<group>"; };
 		A46F726432B5886DFA444350 /* OtzariaLibraryUpdatePolicy.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OtzariaLibraryUpdatePolicy.swift; path = Source/Otzaria/Bootstrap/OtzariaLibraryUpdatePolicy.swift; sourceTree = "<group>"; };
 		077C910EADF2F817F070515C /* OtzariaSchema.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OtzariaSchema.swift; path = Source/Otzaria/Data/OtzariaSchema.swift; sourceTree = "<group>"; };
 		09EF1B92A2DA781C9E871A84 /* ZayitSearchView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ZayitSearchView.swift; path = Vendor/ZayitSearchPort/Swift/ZayitSearchView.swift; sourceTree = "<group>"; };
@@ -4695,6 +4699,7 @@
 				DAB000000000000000000003 /* OtzariaDatabaseDownloader.swift */,
 				DAB000000000000000000004 /* OtzariaZstdStreamExtractor.swift */,
 				DAB000000000000000000005 /* OtzariaDatabaseInstaller.swift */,
+				615741804D70A87870547A78 /* OtzariaCorpusGenerationInstaller.swift */,
 				DAB000000000000000000006 /* OtzariaDatabaseBootstrapService.swift */,
 				DAB000000000000000000007 /* OtzariaDownloadPolicy.swift */,
 				DAB000000000000000000008 /* OtzariaBookSchemaCompatibility.swift */,
@@ -4837,6 +4842,7 @@
 				F2E687966F83FF7CCE34EA1F /* OtzariaReaderViewModel.swift */,
 				03A984F3D95C5DBF2C32440D /* OtzariaReaderSettingsView.swift */,
 				9118CC5C78D2E8FF1484EA70 /* OtzariaLibraryUpdateView.swift */,
+				77FD78D30EC90817B334544D /* TorahCorpusUpdate.xcstrings */,
 				A46F726432B5886DFA444350 /* OtzariaLibraryUpdatePolicy.swift */,
 				6A73663299D0877E6E00AEE1 /* OtzariaSourcesView.swift */,
 				83ECD2364187A6F7291BFA35 /* OtzariaSourcesViewModel.swift */,
@@ -6762,6 +6768,7 @@
 		F305774A2FA46222005732C6 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
+				FF71BCC3BAEFD4862663EF5E /* TorahCorpusUpdate.xcstrings in Resources */,
 				79DA4EE26773BE98954F6D4E /* AnnotationBackfill.xcstrings in Resources */,
 				8E9E57F25E72945C19008FCD /* OriginalAnnotationEditor.xcstrings in Resources */,
 				1A92E5A3C0E241A340657AD4 /* ThirdPartyNotices in Resources */,
@@ -7896,6 +7903,7 @@
 				DAB100000000000000000003 /* OtzariaDatabaseDownloader.swift in Sources */,
 				DAB100000000000000000004 /* OtzariaZstdStreamExtractor.swift in Sources */,
 				DAB100000000000000000005 /* OtzariaDatabaseInstaller.swift in Sources */,
+				55EA40C632CBAF5CE419543B /* OtzariaCorpusGenerationInstaller.swift in Sources */,
 				DAB100000000000000000006 /* OtzariaDatabaseBootstrapService.swift in Sources */,
 				DAB100000000000000000007 /* OtzariaDownloadPolicy.swift in Sources */,
 				DAB100000000000000000008 /* OtzariaBookSchemaCompatibility.swift in Sources */,

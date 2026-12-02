@@ -103,7 +103,15 @@ final class OtzariaDatabaseAccessController: @unchecked Sendable {
         // Import the original owner selection once; extensions require its
         // shared record. A changed cross-process revision invalidates a lease.
         _ = try bookmarkStore.currentSelectionRevision()
-        if let currentURL { return currentURL }
+        let selected = selectionObservation()
+        if let currentURL = selected.url {
+            if selected.source == .managedInternal {
+                try ITorahSharedContainer.validateCorpusReadAdmission(
+                    profileID: OtzariaDataProfileRegistry.activeProfileID, databaseURL: currentURL
+                )
+            }
+            return currentURL
+        }
         scopedAccess?.stop()
         scopedAccess = nil
 
@@ -168,15 +176,31 @@ final class OtzariaDatabaseAccessController: @unchecked Sendable {
         }
     }
 
-    func activateManagedDatabase(at url: URL) throws -> URL {
+    func activateManagedDatabase(
+        at url: URL, publication: ITorahSharedContainer.CorpusPublicationAdmission? = nil,
+        selectionAdmission: OtzariaSecurityScopedBookmarkStore.ManagedSelectionAdmission? = nil
+    ) throws -> URL {
         let expectedURL = try managedInternalDatabaseURL().standardizedFileURL
         guard url.standardizedFileURL == expectedURL else {
             throw AccessError.invalidDatabase
         }
         try verifyExistsAndIsReadable(url)
-        try validateManagedDatabaseForRestore(at: url)
+        try validateManagedDatabaseForRestore(at: url, publication: publication)
 
-        try bookmarkStore.forget()
+        if let publication {
+            guard let selectionAdmission else { throw AccessError.invalidDatabase }
+            let selected = selectionObservation()
+            guard selected.source == .managedInternal, selected.url?.standardizedFileURL == expectedURL else {
+                throw AccessError.invalidDatabase
+            }
+            try publication.validate(databaseURL: url)
+            try selectionAdmission.validate(expectedRevision: selected.sharedSelectionRevision)
+            // It is already the selected managed source. Rewriting its durable
+            // tombstone would reacquire the same original selection lock.
+        } else {
+            guard selectionAdmission == nil else { throw AccessError.invalidDatabase }
+            try bookmarkStore.forget()
+        }
         scopedAccess?.stop()
         scopedAccess = nil
         publishSelection(url: url, source: .managedInternal)
@@ -189,6 +213,19 @@ final class OtzariaDatabaseAccessController: @unchecked Sendable {
         return url
     }
 
+    func withManagedCorpusSelection<T>(
+        expected: SelectionObservation,
+        _ operation: (OtzariaSecurityScopedBookmarkStore.ManagedSelectionAdmission) throws -> T
+    ) throws -> T {
+        guard expected.source == .managedInternal, let revision = expected.sharedSelectionRevision else {
+            throw AccessError.invalidDatabase
+        }
+        return try bookmarkStore.withManagedSelectionAdmission(expectedRevision: revision) { admission in
+            guard selectionObservation() == expected else { throw AccessError.invalidDatabase }
+            return try operation(admission)
+        }
+    }
+
     @discardableResult
     func clearSelection(deleteManagedInternalDatabase: Bool = false) -> Bool {
         do {
@@ -196,6 +233,7 @@ final class OtzariaDatabaseAccessController: @unchecked Sendable {
                 let profileID = OtzariaDataProfileRegistry.activeProfileID
                 let managedURL = try OtzariaDatabaseStorage(profileID: profileID).finalDatabaseURL
                 try ITorahStorageLock.withLock(name: "database-mutation-\(profileID)") {
+                    try ITorahSharedContainer.requireNoCorpusGenerationTransaction(profileID: profileID)
                     guard profileID == OtzariaDataProfileRegistry.activeProfileID else {
                         throw CancellationError()
                     }
@@ -280,7 +318,12 @@ final class OtzariaDatabaseAccessController: @unchecked Sendable {
     /// Managed databases have already passed the full SQLite integrity scan
     /// before atomic promotion. Cold launch must not repeat that multi-gigabyte
     /// scan on the scene-creation path.
-    private func validateManagedDatabaseForRestore(at url: URL) throws {
+    private func validateManagedDatabaseForRestore(
+        at url: URL, publication: ITorahSharedContainer.CorpusPublicationAdmission? = nil
+    ) throws {
+        try ITorahSharedContainer.validateCorpusReadAdmission(
+            profileID: OtzariaDataProfileRegistry.activeProfileID, databaseURL: url, publication: publication
+        )
         try verifyManagedInstallIdentityIfPresent(at: url)
 
         let database = try SQLiteDatabase(

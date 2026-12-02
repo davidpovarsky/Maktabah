@@ -35,6 +35,49 @@ struct OtzariaSecurityScopedBookmarkStore {
 
     func currentSelectionRevision() throws -> UUID { try record().revision }
 
+    /// The exact existing managed tombstone remains selected while an original
+    /// grouped publication performs its synchronous native activation. This is
+    /// the original nonblocking cross-process selection lock, not another store.
+    final class ManagedSelectionAdmission {
+        private let revision: UUID
+        private let validateBody: () throws -> Void
+        private var active = true
+
+        fileprivate init(revision: UUID, validate: @escaping () throws -> Void) {
+            self.revision = revision
+            validateBody = validate
+        }
+
+        func validate(expectedRevision: UUID?) throws {
+            guard active, expectedRevision == revision else {
+                throw BackgroundSharedStorageError.operationFailed
+            }
+            try validateBody()
+        }
+
+        fileprivate func retire() { active = false }
+    }
+
+    func withManagedSelectionAdmission<T>(
+        expectedRevision: UUID, _ operation: (ManagedSelectionAdmission) throws -> T
+    ) throws -> T {
+        try withSelectionLock {
+            let selectionFile = try file()
+            let validate = {
+                let current = try selectionFile.read(mayMigrate: false)
+                guard current.revision == expectedRevision, current.bookmark == nil else {
+                    throw BackgroundSharedStorageError.operationFailed
+                }
+            }
+            try validate()
+            let admission = ManagedSelectionAdmission(revision: expectedRevision, validate: validate)
+            defer { admission.retire() }
+            let result = try operation(admission)
+            try admission.validate(expectedRevision: expectedRevision)
+            return result
+        }
+    }
+
     func save(url: URL) throws {
         let data = try url.bookmarkData(options: bookmarkCreationOptions,
             includingResourceValuesForKeys: nil, relativeTo: nil)

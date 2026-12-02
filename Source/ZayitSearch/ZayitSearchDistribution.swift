@@ -135,7 +135,43 @@ extension ZayitSearchDistributionError: OtzariaStorageCapacityError {
 }
 
 /// The original package validator, shared by installation and journal recovery.
-private enum ZayitSearchArtifactValidation: Sendable {
+enum ZayitSearchArtifactValidation: Sendable {
+    nonisolated static func validateDatabaseIdentity(
+        _ manifest: ZayitSearchArtifactManifest,
+        installed: OtzariaDatabaseInstallationManifest, canonicalSHA256: String
+    ) throws {
+        guard manifest.component == "zayitIndex",
+              manifest.manifestSchemaVersion == ZayitSearchArtifactManifest.currentSchemaVersion,
+              manifest.engine.indexSchemaVersion == ZayitSearchArtifactManifest.currentIndexSchemaVersion,
+              OtzariaDataProfileCompatibility.matchesActiveProfile(
+                profileID: manifest.profileID, profileVersion: manifest.profileVersion
+              ),
+              installed.databaseFileSize == manifest.requiredDatabase.bytes,
+              installed.releaseTag == manifest.requiredDatabase.releaseTag,
+              installed.effectiveProfileID == manifest.effectiveProfileID,
+              installed.effectiveProfileVersion == manifest.effectiveProfileVersion,
+              OtzariaLibraryRelease.sha256Value(installed.digest)
+                == manifest.requiredDatabase.compressedAssetSHA256.lowercased(),
+              canonicalSHA256 == manifest.requiredDatabase.canonicalSHA256.lowercased() else {
+            throw ZayitSearchDistributionError.incompatible("the index does not identify the prepared DB generation")
+        }
+    }
+
+    /// The original streaming digest implementation, shared by transfer and
+    /// grouped preparation/recovery. No second checksum engine is introduced.
+    nonisolated static func digest(
+        _ url: URL, cancellation: () throws -> Void = { try Task.checkCancellation() }
+    ) throws -> String {
+        let handle = try FileHandle(forReadingFrom: url)
+        defer { try? handle.close() }
+        var hasher = SHA256()
+        while let data = try handle.read(upToCount: 4 * 1_024 * 1_024), !data.isEmpty {
+            try cancellation()
+            hasher.update(data: data)
+        }
+        return hasher.finalize().map { String(format: "%02x", $0) }.joined()
+    }
+
     nonisolated static func validate(_ url: URL, manifest: ZayitSearchArtifactManifest) throws {
         // Check the actual installed output of every declared compressed part.
         // Metadata presence alone cannot prove that Tantivy's segments survived.
@@ -204,6 +240,17 @@ private enum ZayitSearchArtifactValidation: Sendable {
             throw ZayitSearchDistributionError.validationFailed("metadata identity/count mismatch")
         }
     }
+}
+
+struct ZayitPreparedCorpusIndex: Sendable {
+    let storage: ZayitSearchArtifactStorage
+    let stagingURL: URL
+    let manifest: ZayitSearchArtifactManifest
+    let databaseManifest: OtzariaDatabaseInstallationManifest
+    let databaseSHA256: String
+    let databaseFile: OtzariaCorpusFileIdentity
+    let indexFile: OtzariaCorpusFileIdentity
+    let lexicalFile: OtzariaCorpusFileIdentity
 }
 
 struct ZayitSearchArtifactStorage: Sendable {
@@ -282,6 +329,7 @@ struct ZayitSearchArtifactStorage: Sendable {
     }
 
     fileprivate func recoverPublicationUnderLock() throws {
+        try ITorahSharedContainer.requireNoCorpusGenerationTransaction(profileID: profileID)
         try ITorahSharedContainer.recoverZayitPublicationUnderLock(
             profileID: profileID, destinationPayload: finalIndex,
             destinationMetadata: installedManifest,
@@ -337,6 +385,7 @@ actor ZayitSearchArtifactService {
     typealias Progress = @Sendable (ZayitSearchPackageState) -> Void
 
     private var installTask: Task<Void, Error>?
+    private var corpusPreparationTask: Task<ZayitPreparedCorpusIndex, Error>?
     private var cancelled = false
 
     func status(databaseURL: URL?) async -> ZayitSearchPackageState {
@@ -385,7 +434,9 @@ actor ZayitSearchArtifactService {
     }
 
     func install(databaseURL: URL, lexicalDatabaseURL: URL, progress: @escaping Progress) async throws {
-        guard installTask == nil else { throw ZayitSearchDistributionError.operationInProgress }
+        guard installTask == nil, corpusPreparationTask == nil else {
+            throw ZayitSearchDistributionError.operationInProgress
+        }
         try Task.checkCancellation()
         cancelled = false
         let task = Task {
@@ -421,6 +472,78 @@ actor ZayitSearchArtifactService {
             throw CancellationError()
         }
         try validateLexicalDatabase(artifact.manifest, url: lexicalDatabaseURL)
+        try await stage(artifact, storage: storage, stagingURL: storage.installingIndex, progress: progress)
+        do {
+            try checkCancellation()
+            try promote(storage: storage, manifest: artifact.manifest)
+            progress(.ready(artifact.manifest))
+        } catch let error as ITorahStorageLock.AcquisitionError {
+            throw error
+        } catch {
+            try? FileManager.default.removeItem(at: storage.installingIndex)
+            throw error
+        }
+    }
+
+    /// Uses the SAME release resolver, transfer loop, part checksums, extractor
+    /// and package validator. Preparation leaves both installed members intact.
+    func prepareForCorpus(
+        database: OtzariaPreparedDatabaseInstallation, lexicalDatabaseURL: URL,
+        progress: @escaping Progress
+    ) async throws -> ZayitPreparedCorpusIndex {
+        guard installTask == nil, corpusPreparationTask == nil else {
+            throw ZayitSearchDistributionError.operationInProgress
+        }
+        cancelled = false
+        let task = Task {
+            let storage = try ZayitSearchArtifactStorage()
+            try storage.recoverInterruptedPublication()
+            let installed = OtzariaDatabaseInstallationManifest(
+                release: database.release, databaseFileSize: database.databaseFileSize
+            )
+            let databaseFile = try OtzariaCorpusFileIdentity(database.stagingURL)
+            let canonical = try digest(database.stagingURL)
+            guard try OtzariaCorpusFileIdentity(database.stagingURL) == databaseFile else {
+                throw ZayitSearchDistributionError.incompatible("prepared database changed during validation")
+            }
+            let identity = PreparedDatabaseIdentity(manifest: installed, canonicalSHA256: canonical)
+            let artifact = try await resolveArtifact(preparedDatabase: identity)
+            try checkCancellation()
+            guard storage.profileID == OtzariaDataProfileRegistry.activeProfileID else { throw CancellationError() }
+            let lexicalFile = try OtzariaCorpusFileIdentity(lexicalDatabaseURL)
+            try validateLexicalDatabase(artifact.manifest, url: lexicalDatabaseURL)
+            guard try OtzariaCorpusFileIdentity(lexicalDatabaseURL) == lexicalFile else {
+                throw ZayitSearchDistributionError.incompatible("shared lexical resource changed during validation")
+            }
+            let staging = storage.root.appendingPathComponent(
+                "zayit-search-index.installing-\(ProcessInfo.processInfo.processIdentifier)-\(UUID().uuidString)",
+                isDirectory: true
+            )
+            do {
+                try await stage(artifact, storage: storage, stagingURL: staging, progress: progress)
+                try validateStaging(staging, manifest: artifact.manifest)
+                return ZayitPreparedCorpusIndex(storage: storage, stagingURL: staging, manifest: artifact.manifest,
+                    databaseManifest: installed, databaseSHA256: canonical,
+                    databaseFile: databaseFile, indexFile: try OtzariaCorpusFileIdentity(staging),
+                    lexicalFile: lexicalFile)
+            } catch {
+                try? FileManager.default.removeItem(at: staging)
+                throw error
+            }
+        }
+        corpusPreparationTask = task
+        defer { corpusPreparationTask = nil }
+        return try await withTaskCancellationHandler {
+            try await task.value
+        } onCancel: {
+            task.cancel()
+        }
+    }
+
+    private func stage(
+        _ artifact: ZayitResolvedArtifact, storage: ZayitSearchArtifactStorage,
+        stagingURL: URL, progress: @escaping Progress
+    ) async throws {
         try storage.prepare()
         let required = ZayitInstallCapacityPolicy.requiredBytes(
             extractedBytes: artifact.manifest.extractedBytes,
@@ -434,7 +557,7 @@ actor ZayitSearchArtifactService {
         // Only the admitted installation may recover leftovers and create staging.
         // Read-only status/discovery must never delete a suspended transfer's files.
         try storage.cleanupOrphans()
-        try FileManager.default.createDirectory(at: storage.installingIndex, withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: stagingURL, withIntermediateDirectories: true)
         var downloaded: Int64 = 0
         var extracted: Int64 = 0
         do {
@@ -453,7 +576,7 @@ actor ZayitSearchArtifactService {
                 try verify(local, part: part)
                 downloaded += part.packagedBytes
                 let baseExtracted = extracted
-                try extract(part, archive: local, root: storage.installingIndex) { consumed in
+                try extract(part, archive: local, root: stagingURL) { consumed in
                     progress(.installing(completed: baseExtracted + consumed, total: artifact.manifest.extractedBytes))
                 }
                 try checkCancellation()
@@ -461,13 +584,12 @@ actor ZayitSearchArtifactService {
                 try FileManager.default.removeItem(at: local)
             }
             try checkCancellation()
-            try promote(storage: storage, manifest: artifact.manifest)
-            progress(.ready(artifact.manifest))
+            try validateStaging(stagingURL, manifest: artifact.manifest)
         } catch let error as ITorahStorageLock.AcquisitionError {
             // Retain the validated candidate when publication ownership failed.
             throw error
         } catch {
-            try? FileManager.default.removeItem(at: storage.installingIndex)
+            try? FileManager.default.removeItem(at: stagingURL)
             if cancelled || error is CancellationError { throw ZayitSearchDistributionError.cancelled }
             throw error
         }
@@ -476,10 +598,13 @@ actor ZayitSearchArtifactService {
     func cancel() {
         cancelled = true
         installTask?.cancel()
+        corpusPreparationTask?.cancel()
     }
 
     func remove() throws {
-        guard installTask == nil else { throw ZayitSearchDistributionError.operationInProgress }
+        guard installTask == nil, corpusPreparationTask == nil else {
+            throw ZayitSearchDistributionError.operationInProgress
+        }
         let storage = try ZayitSearchArtifactStorage()
         try ITorahStorageLock.withLock(name: "zayit-search-mutation-\(storage.profileID)") {
             guard storage.profileID == OtzariaDataProfileRegistry.activeProfileID else {
@@ -507,7 +632,14 @@ private extension ZayitSearchArtifactService {
         enum CodingKeys: String, CodingKey { case name, browserDownloadURL = "browser_download_url" }
     }
 
-    func resolveArtifact(matching databaseURL: URL? = nil) async throws -> ZayitResolvedArtifact {
+    struct PreparedDatabaseIdentity {
+        let manifest: OtzariaDatabaseInstallationManifest
+        let canonicalSHA256: String
+    }
+
+    func resolveArtifact(
+        matching databaseURL: URL? = nil, preparedDatabase: PreparedDatabaseIdentity? = nil
+    ) async throws -> ZayitResolvedArtifact {
         if OtzariaDataProfileRegistry.activeProfileID != OtzariaDataProfileRegistry.productionID {
             let profile: OtzariaDataProfile
             do {
@@ -526,6 +658,9 @@ private extension ZayitSearchArtifactService {
             }
             if let databaseURL {
                 try validateCompatibility(manifest, databaseURL: databaseURL)
+            }
+            if let preparedDatabase {
+                try validatePreparedCompatibility(manifest, database: preparedDatabase)
             }
             return .init(
                 releaseTag: "otzaria-miniTest10-v\(profile.profileVersion)",
@@ -566,12 +701,27 @@ private extension ZayitSearchArtifactService {
                     continue
                 }
             }
+            if let preparedDatabase {
+                do { try validatePreparedCompatibility(manifest, database: preparedDatabase) }
+                catch { continue }
+            }
             return .init(releaseTag: release.tagName, manifest: manifest, partURLs: urls)
         }
         throw ZayitSearchDistributionError.unavailable
     }
 
+    func validatePreparedCompatibility(
+        _ manifest: ZayitSearchArtifactManifest, database: PreparedDatabaseIdentity
+    ) throws {
+        try ZayitSearchArtifactValidation.validateDatabaseIdentity(
+            manifest, installed: database.manifest, canonicalSHA256: database.canonicalSHA256
+        )
+    }
+
     func validateCompatibility(_ manifest: ZayitSearchArtifactManifest, databaseURL: URL) throws {
+        try ITorahSharedContainer.validateCorpusReadAdmission(
+            profileID: manifest.effectiveProfileID, databaseURL: databaseURL
+        )
         guard manifest.component == "zayitIndex",
               manifest.manifestSchemaVersion == ZayitSearchArtifactManifest.currentSchemaVersion,
               manifest.engine.indexSchemaVersion == ZayitSearchArtifactManifest.currentIndexSchemaVersion else {
@@ -757,14 +907,7 @@ private extension ZayitSearchArtifactService {
     }
 
     func digest(_ url: URL) throws -> String {
-        let handle = try FileHandle(forReadingFrom: url)
-        defer { try? handle.close() }
-        var hasher = SHA256()
-        while let data = try handle.read(upToCount: 4 * 1_024 * 1_024), !data.isEmpty {
-            try checkCancellation()
-            hasher.update(data: data)
-        }
-        return hasher.finalize().map { String(format: "%02x", $0) }.joined()
+        try ZayitSearchArtifactValidation.digest(url, cancellation: checkCancellation)
     }
 
     func checkCancellation() throws {
