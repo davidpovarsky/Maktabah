@@ -58,8 +58,29 @@ final class SystemIntegrationRuntimeInputTests: XCTestCase {
             try require(coordinator.activeBackendID == backend && !coordinator.isTransitioning,
                         "Original backend transition did not finish")
             let generation = coordinator.generation
+            let bridge = OtzariaMaktabahBridge.shared
+            let selection = OtzariaDatabaseAccessController.shared.selectionObservation()
+            let databaseGeneration = bridge.generationSnapshot()
+            let profile = OtzariaDataProfileRegistry.activeIdentity
+            let databasePath = bridge.databasePath
+            func requireOriginalSource() throws {
+                try Task.checkCancellation()
+                try require(coordinator.activeBackendID == backend && coordinator.generation == generation
+                            && !coordinator.isTransitioning, "Original read-action provider changed")
+                if backend == .otzaria {
+                    try require(selection == OtzariaDatabaseAccessController.shared.selectionObservation()
+                        && databaseGeneration == bridge.generationSnapshot()
+                        && databasePath == bridge.databasePath
+                        && selection.url?.path == databasePath
+                        && profile.id == OtzariaDataProfileRegistry.activeIdentity.id
+                        && profile.version == OtzariaDataProfileRegistry.activeIdentity.version,
+                        "Original Otzaria identity owner changed during witness production")
+                }
+            }
             let before = try await embeddedResourceFence(backend)
+            try requireOriginalSource()
             let roots = try await coordinator.catalog()
+            try requireOriginalSource()
             let works = uniqueWorks(roots)
             let originalBook: BooksData?
             if backend == .otzaria { originalBook = try OtzariaMaktabahBridge.shared.fetchBook(byId: 1) }
@@ -73,6 +94,7 @@ final class SystemIntegrationRuntimeInputTests: XCTestCase {
             let navigation = try await coordinator.navigationItems(for: work)
             let first = try LibraryReadingUnitPolicy.resolve(work.locator, navigationItems: navigation)
             let firstSection = try await coordinator.section(at: first)
+            try requireOriginalSource()
             let segment = try selectSource(firstSection.segments)
             let text = LibraryPresentationPolicy.text(source: segment.primaryText,
                 translation: segment.translation, mode: .source)
@@ -82,6 +104,7 @@ final class SystemIntegrationRuntimeInputTests: XCTestCase {
             request.options.searchMode = .phrase; request.options.matchMode = .exact
             request.options.wordDistance = 0
             let search = try await coordinator.search(request)
+            try requireOriginalSource()
             let sourceHits = try search.hits.filter { hit in
                 guard hit.locator.backend == segment.locator.backend,
                       hit.locator.position == segment.locator.position else { return false }
@@ -113,7 +136,8 @@ final class SystemIntegrationRuntimeInputTests: XCTestCase {
                     backend.rawValue, originalHit.locator.workKey, ref,
                     originalHit.versionTitle ?? "", originalHit.language ?? ""]), as: UTF8.self)
             } else { surfaceHitID = originalHit.id }
-            var source: [String: Any] = ["backend": backend.rawValue, "workKey": work.locator.workKey,
+            let publicWorkKey = originalBook.map { "book:\($0.id)" } ?? work.locator.workKey
+            var source: [String: Any] = ["backend": backend.rawValue, "workKey": publicWorkKey,
                 "title": LibraryPresentationPolicy.workTitle(title: work.title, heTitle: work.heTitle),
                 "reference": segment.heRef ?? firstSection.displayRef,
                 "locator": segment.locator.persistenceKey, "searchQuery": query,
@@ -137,7 +161,8 @@ final class SystemIntegrationRuntimeInputTests: XCTestCase {
             result["catalogWorkCount"] = works.count
             result["readActions"] = try await readActionInputs(roots: roots, work: work, segment: segment,
                 bookID: originalBook?.id, backend: backend, coordinator: coordinator, generation: generation,
-                catalogSHA256: try XCTUnwrap(result["catalogSHA256"] as? String))
+                catalogSHA256: try XCTUnwrap(result["catalogSHA256"] as? String),
+                requireOriginalSource: requireOriginalSource)
             result["generation"] = generation
             // Only original catalog/planner identities are used. No CSSearchableItem
             // or Spotlight projection is consulted to manufacture expected output.
@@ -157,6 +182,7 @@ final class SystemIntegrationRuntimeInputTests: XCTestCase {
             let group = try XCTUnwrap(FileManager.default.containerURL(
                 forSecurityApplicationGroupIdentifier: "group.com.davidpovarsky.chavrusatext"))
             result["sharedUserDataRoot"] = group.appendingPathComponent("SystemUserData/v1").path
+            try requireOriginalSource()
             result["status"] = "ORIGINAL_OWNER_INPUT_EXPORTED"
             try retain(result, directory: directory)
         } catch {
@@ -225,49 +251,85 @@ final class SystemIntegrationRuntimeInputTests: XCTestCase {
     private func readActionInputs(roots: [LibraryCatalogNode], work: LibraryWork,
                                   segment: LibraryTextSegment, bookID: Int?,
                                   backend: BackendID, coordinator: BackendCoordinator,
-                                  generation: UInt64, catalogSHA256: String) async throws -> [String: Any] {
+                                  generation: UInt64, catalogSHA256: String,
+                                  requireOriginalSource: () throws -> Void) async throws -> [String: Any] {
         let bridge = OtzariaMaktabahBridge.shared
-        let selection = OtzariaDatabaseAccessController.shared.selectionObservation()
-        let databaseGeneration = bridge.generationSnapshot()
-        let profile = OtzariaDataProfileRegistry.activeIdentity
-        let databasePath = bridge.databasePath
-        func requireOriginalSource() throws {
-            try Task.checkCancellation()
-            try require(coordinator.activeBackendID == backend && coordinator.generation == generation
-                        && !coordinator.isTransitioning, "Original read-action provider changed")
-            if backend == .otzaria {
-                try require(selection == OtzariaDatabaseAccessController.shared.selectionObservation()
-                    && databaseGeneration == bridge.generationSnapshot()
-                    && databasePath == bridge.databasePath
-                    && profile.id == OtzariaDataProfileRegistry.activeIdentity.id
-                    && profile.version == OtzariaDataProfileRegistry.activeIdentity.version,
-                    "Original Otzaria identity owner changed during witness production")
-            }
-        }
         var identityProofs: [[String: Any]] = []
+        var publicRootsBySuppliedKey: [String: TextLocator] = [:]
+        var canonicalRootsByPublicKey: [String: TextLocator] = [:]
         func sourceOwnedLocator(_ locator: TextLocator) throws -> TextLocator {
             try requireOriginalSource()
+            try require(locator.backend == backend, "Original identity has a foreign backend")
             guard locator.backend == .otzaria else { return locator }
-            guard case .legacyLine(let line) = locator.position, line >= 0,
-                  let original = try bridge.resolveBook(stableKey: locator.workKey, expectedBookId: 0),
+            try require(!locator.workKey.isEmpty && locator.workKey.utf8.count <= 2_048,
+                        "Original supplied private key is missing or oversized")
+            guard case .legacyLine(let line) = locator.position, line >= 0 else {
+                throw Failure.unavailable("Original Otzaria identity has an invalid position")
+            }
+            if let root = publicRootsBySuppliedKey[locator.workKey] {
+                return .init(backend: .otzaria, workKey: root.workKey, position: .legacyLine(line))
+            }
+            guard let original = try bridge.resolveBook(stableKey: locator.workKey, expectedBookId: 0),
+                  original.id > 0,
                   let root = original.backendLocator, root.backend == .otzaria,
-                  root.position == .legacyLine(0),
+                  root.position == .legacyLine(0), !root.workKey.isEmpty, root.workKey.utf8.count <= 2_048,
                   let roundTrip = try bridge.resolveBook(stableKey: root.workKey, expectedBookId: 0),
                   roundTrip.id == original.id, roundTrip.backendLocator == root else {
                 throw Failure.unavailable("Original reference/catalog alias has no independent owner proof")
             }
+            let publicRoot = TextLocator(backend: .otzaria, workKey: "book:\(original.id)", position: .legacyLine(0))
+            guard !locator.workKey.hasPrefix("book:") || locator.workKey == publicRoot.workKey,
+                  let numericRoundTrip = try bridge.resolveBook(stableKey: publicRoot.workKey, expectedBookId: 0),
+                  numericRoundTrip.id == original.id, numericRoundTrip.backendLocator == root else {
+                throw Failure.unavailable("Original numeric public identity has no independent owner round trip")
+            }
             try requireOriginalSource()
+            try require(canonicalRootsByPublicKey[publicRoot.workKey].map { $0 == root } ?? true,
+                        "Conflicting original private roots for one public book")
+            try require(canonicalRootsByPublicKey.allSatisfy { $0.value != root || $0.key == publicRoot.workKey },
+                        "One original private root cannot identify different public books")
+            // Two actual catalog-window keys, the selected numeric source, and
+            // at most three original numeric related targets. TOC keys remain
+            // the selected catalog key; Otzaria root reads never invent a
+            // navigation alias. Every repeated supplied key reuses one proof.
+            try require(identityProofs.count < 6, "Original public identity witness exceeds its six-key bound")
             identityProofs.append(["suppliedWorkKey": locator.workKey, "expectedBookIdArgument": 0,
                 "bookID": original.id, "canonicalWorkKey": root.workKey, "canonicalRoot": root.persistenceKey,
-                "roundTripBookID": roundTrip.id, "roundTripRoot": try XCTUnwrap(roundTrip.backendLocator).persistenceKey])
-            return .init(backend: .otzaria, workKey: root.workKey, position: .legacyLine(line))
+                "roundTripBookID": roundTrip.id, "roundTripRoot": try XCTUnwrap(roundTrip.backendLocator).persistenceKey,
+                "publicWorkKey": publicRoot.workKey, "publicRoot": publicRoot.persistenceKey,
+                "numericRoundTripBookID": numericRoundTrip.id,
+                "numericRoundTripRoot": try XCTUnwrap(numericRoundTrip.backendLocator).persistenceKey])
+            publicRootsBySuppliedKey[locator.workKey] = publicRoot
+            canonicalRootsByPublicKey[publicRoot.workKey] = root
+            return .init(backend: .otzaria, workKey: publicRoot.workKey, position: .legacyLine(line))
         }
         func identity(_ locator: TextLocator) -> [String: Any] {
             ["backend": locator.backend.rawValue, "workKey": locator.workKey, "locator": locator.persistenceKey]
         }
-        // Preserve the published List contract: the initial root stack is visited
-        // last-root-first; each category's children retain their original order.
-        // Expected work records are read directly from the independent catalog.
+        func requireOriginalSection(_ section: LibraryTextSection, focus: TextLocator) throws {
+            guard backend == .otzaria else { return }
+            try requireOriginalSource()
+            let locators = [section.locator] + section.segments.map(\.locator)
+                + [section.previous, section.next].compactMap { $0 }
+            try require(!section.segments.isEmpty && locators.allSatisfy {
+                guard $0.backend == .otzaria, $0.workKey == focus.workKey,
+                      case .legacyLine(let line) = $0.position else { return false }
+                return line >= 0
+            }, "Original Otzaria section, segment or adjacent locator left its proved numeric book")
+            try require(Set(section.segments.map(\.locator)).count == section.segments.count,
+                        "Original section contains ambiguous duplicate segment identities")
+        }
+        let publicWork = try sourceOwnedLocator(work.locator)
+        let publicSource = try sourceOwnedLocator(segment.locator)
+        try require(publicSource == segment.locator && publicSource.workKey == publicWork.workKey,
+                    "Original numeric source segment and independently proved public work disagree")
+        if backend == .otzaria {
+            try require(publicWork.position == .legacyLine(0)
+                && publicWork.workKey == "book:\(try XCTUnwrap(bookID))"
+                && canonicalRootsByPublicKey[publicWork.workKey] == work.locator,
+                "Original selected book is not its actual private catalog root")
+        }
+        // Preserve the published List traversal and actual original catalog.
         var pending = roots, catalog: [LibraryWork] = [], seen = Set<String>(), visited = 0
         while let node = pending.popLast() {
             visited += 1
@@ -284,6 +346,15 @@ final class SystemIntegrationRuntimeInputTests: XCTestCase {
         try require(catalog.count >= 2, "Need two genuine original works to verify catalog pagination")
         let offset = min(max(0, index - 1), catalog.count - 2)
         let window = Array(catalog[offset..<(offset + 2)])
+        let publicWindow = try window.map { try sourceOwnedLocator($0.locator) }
+        try require(Set(publicWindow.map(\.workKey)).count == 2
+            && publicWindow.filter { $0.workKey == publicWork.workKey }.count == 1,
+            "The actual catalog window must contain two distinct original public books")
+        if backend == .otzaria {
+            try require(zip(window, publicWindow).allSatisfy {
+                canonicalRootsByPublicKey[$0.1.workKey] == $0.0.locator
+            }, "Original catalog window is not made of actual private roots")
+        }
         let nodes = try await coordinator.tableOfContents(for: work)
         try requireOriginalSource()
         var tocPending = nodes.reversed().map { ($0, 0) }, entries: [LibraryTOCNode] = []
@@ -296,23 +367,39 @@ final class SystemIntegrationRuntimeInputTests: XCTestCase {
             tocPending.append(contentsOf: node.children.reversed().map { ($0, depth + 1) })
         }
         let firstContents = try XCTUnwrap(entries.first, "No original contents entry for the read-action journey")
-        func textWitness(_ requested: TextLocator) async throws -> ([String: Any], LibraryTextSection) {
+        let publicContents = try entries.map { try sourceOwnedLocator($0.locator) }
+        func textWitness(_ requested: TextLocator) async throws
+            -> (text: [String: Any], section: LibraryTextSection, resolved: TextLocator,
+                navigation: [LibraryNavigationItem]) {
+            let publicRequested = try sourceOwnedLocator(requested)
             var resolved = requested
-            if LibraryReadingUnitPolicy.isWorkRoot(requested) {
+            var navigation: [LibraryNavigationItem] = []
+            if backend != .otzaria && LibraryReadingUnitPolicy.isWorkRoot(requested) {
                 let originalWork = try XCTUnwrap(catalog.first { $0.locator.workKey == requested.workKey })
-                let navigation = try await coordinator.navigationItems(for: originalWork)
+                navigation = try await coordinator.navigationItems(for: originalWork)
                 try requireOriginalSource()
+                try require(navigation.allSatisfy {
+                    $0.locator.backend == backend && $0.locator.workKey == originalWork.locator.workKey
+                }, "Original navigation left its requested work")
                 resolved = try LibraryReadingUnitPolicy.resolve(requested, navigationItems: navigation)
             }
             let section = try await coordinator.section(at: resolved)
             try requireOriginalSource()
-            let bounded = try LibraryTextSectionWindow.make(section: section, focus: resolved, maximumSegments: 1)
+            // The original Otzaria provider owns firstReadingUnit, including a
+            // genuine start at line zero. Do not substitute a TOC entry or line1.
+            if backend == .otzaria && LibraryReadingUnitPolicy.isWorkRoot(requested) {
+                resolved = section.locator
+            }
+            let publicResolved = try sourceOwnedLocator(resolved)
+            try require(publicResolved.backend == publicRequested.backend
+                && publicResolved.workKey == publicRequested.workKey,
+                "Original section resolved to a different public work")
+            try requireOriginalSection(section, focus: publicResolved)
+            let bounded = try LibraryTextSectionWindow.make(section: section, focus: publicResolved, maximumSegments: 1)
             let original = try XCTUnwrap(bounded.segments.first)
             let text = original.sourceText.readerPlainText
             try require(!text.isEmpty && text.utf8.count <= 65_536,
                         "Original selected read-action text is missing or oversized")
-            // Independent compact-reader witness from the same original bounded
-            // segment. GetPassageText text keeps its existing source-only contract.
             let presentedMode = TextViewState.shared.readerTextMode
             try require(presentedMode == .source,
                         "The original display owner must actually be in source mode for the compact witness")
@@ -325,23 +412,25 @@ final class SystemIntegrationRuntimeInputTests: XCTestCase {
                 "text": presented, "sourceSHA256": digest(Data(presented.utf8)),
                 "projectedText": projected, "projectedSHA256": digest(Data(projected.utf8))
             ]
-            return (["locator": requested.persistenceKey, "resolvedLocator": resolved.persistenceKey,
-                     "text": text, "sourceSHA256": digest(Data(text.utf8)), "compact": compact], section)
+            return (["locator": publicRequested.persistenceKey, "resolvedLocator": publicResolved.persistenceKey,
+                     "text": text, "sourceSHA256": digest(Data(text.utf8)), "compact": compact],
+                    section, resolved, navigation)
         }
-        let (contentsText, contentsSection) = try await textWitness(firstContents.locator)
+        let contentsWitness = try await textWitness(firstContents.locator)
         let referenceInput: String
         switch segment.locator.position {
-        case .legacyLine(let line):
-            referenceInput = "\(try XCTUnwrap(bookID))|\(line)"
-        case .canonicalRef(let ref):
-            referenceInput = ref
+        case .legacyLine(let line): referenceInput = "\(try XCTUnwrap(bookID))|\(line)"
+        case .canonicalRef(let ref): referenceInput = ref
         }
         let normalized = try await coordinator.normalize(referenceInput)
         try requireOriginalSource()
-        // Embedded's trim-only normalizer cannot prove a work identity. Its
-        // actual canonical segment, catalog and original section own that proof.
+        if backend == .otzaria {
+            try require(normalized == publicSource,
+                        "Original numeric normalizer disagrees with its actual source segment")
+        }
+        // Embedded's trim-only normalizer cannot prove a work identity.
         let resolved = backend == .sefariaEmbedded ? segment.locator : try sourceOwnedLocator(normalized)
-        try require(resolved == segment.locator && resolved.workKey == work.locator.workKey,
+        try require(resolved == publicSource,
                     "Original resolver and source segment disagree; do not relabel a fixture")
         let providerInput = backend == .otzaria ? normalized : resolved
         let links = try await coordinator.links(for: providerInput)
@@ -350,28 +439,44 @@ final class SystemIntegrationRuntimeInputTests: XCTestCase {
                     "Need a nonempty genuine original relationship witness")
         let relatedPrefix = Array(links.prefix(3))
         let relatedLocators = try relatedPrefix.map { try sourceOwnedLocator($0.locator) }
-        try require(relatedLocators.allSatisfy { $0.backend == backend && seen.contains($0.workKey) },
-                    "An original related target is absent from the actual catalog")
-        let firstRelated = try XCTUnwrap(relatedLocators.first)
-        let (relatedText, relatedSection) = try await textWitness(firstRelated)
+        if backend == .otzaria {
+            try require(zip(relatedPrefix, relatedLocators).allSatisfy { $0.0.locator == $0.1 },
+                        "Original numeric relationship locators disagree with their public owners")
+            try require(relatedLocators.allSatisfy { publicLocator in
+                guard let originalRoot = canonicalRootsByPublicKey[publicLocator.workKey] else { return false }
+                return catalog.filter { $0.locator == originalRoot }.count == 1
+            }, "An original related target has no unique actual private catalog root")
+        } else {
+            try require(relatedLocators.allSatisfy { $0.backend == backend && seen.contains($0.workKey) },
+                        "An original related target is absent from the actual catalog")
+        }
+        let firstRelated = try XCTUnwrap(relatedPrefix.first)
+        let relatedWitness = try await textWitness(firstRelated.locator)
         try requireOriginalSource()
-        let rawWitness: [String: Any] = [
+        var rawWitness: [String: Any] = [
             "catalogSHA256": catalogSHA256,
             "catalogWindow": try object(window), "originalTOC": try object(nodes),
             "originalNormalizedLocator": try object(normalized),
             "originalProviderInput": providerInput.persistenceKey,
             "originalRelationships": try object(links), "identityProofs": identityProofs,
-            "contentsSection": try object(contentsSection), "relatedSection": try object(relatedSection)]
+            "contentsSection": try object(contentsWitness.section), "relatedSection": try object(relatedWitness.section),
+            "contentsRequestedLocator": try object(firstContents.locator),
+            "contentsResolvedLocator": try object(contentsWitness.resolved),
+            "contentsNavigation": try object(contentsWitness.navigation),
+            "relatedRequestedLocator": try object(firstRelated.locator),
+            "relatedResolvedLocator": try object(relatedWitness.resolved),
+            "relatedNavigation": try object(relatedWitness.navigation)]
+        if backend == .otzaria { rawWitness["publicIdentityContract"] = "otzaria-original-book-id-v1" }
         let raw = try JSONSerialization.data(withJSONObject: rawWitness, options: [.sortedKeys])
         return ["version": 1,
             "catalog": ["offset": offset, "limit": 2, "totalWorkCount": catalog.count,
-                "workKey": work.locator.workKey, "entries": window.map { identity($0.locator) }],
-            "contents": ["limit": 3, "entries": entries.map { identity($0.locator) }, "read": contentsText],
+                "workKey": publicWork.workKey, "entries": publicWindow.map(identity)],
+            "contents": ["limit": 3, "entries": publicContents.map(identity), "read": contentsWitness.text],
             "reference": ["input": referenceInput, "normalizedLocator": normalized.persistenceKey,
                 "expected": identity(resolved)],
             "related": ["limit": 3, "sourceLocator": resolved.persistenceKey,
                 "originalProviderInput": providerInput.persistenceKey,
-                "entries": relatedLocators.map(identity), "read": relatedText],
+                "entries": relatedLocators.map(identity), "read": relatedWitness.text],
             "rawWitnessJSON": String(decoding: raw, as: UTF8.self), "rawWitnessSHA256": digest(raw)]
     }
 
