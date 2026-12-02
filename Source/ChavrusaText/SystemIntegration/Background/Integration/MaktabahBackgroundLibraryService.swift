@@ -170,7 +170,13 @@ final class MaktabahBackgroundLibraryService {
         }
         let works = try await withTaskCancellationHandler { try await task.value } onCancel: { task.cancel() }
         try await check(invocation, session: session)
-        guard !works.isEmpty else { throw MaktabahBackgroundLibraryError.sourceUnavailable }
+        // A restored Otzaria database can authoritatively contain no books.
+        // Its provider throws on read failure; a successful empty snapshot must
+        // reach indexing so the last removed book is deleted and categories stay.
+        // Other providers do not attest a complete empty catalog.
+        guard backend == .otzaria || !works.isEmpty else {
+            throw MaktabahBackgroundLibraryError.sourceUnavailable
+        }
         return .init(nodes: nodes, works: works)
     }
 
