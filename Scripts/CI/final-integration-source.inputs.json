@@ -69,6 +69,7 @@
     "otz_pro03_reader_study_library_original_9ab9261f": "9ab9261f5f145eec7f1c510fa74e9076f766ca3d",
     "otz_pro03_reader_ui_original_c155e91e": "c155e91ebc164a2fa1cc962bbef483f7d1a19999",
     "otz_pro03_search_e671155e": "e671155e2dfc43d0b2b14bd816bc030910833e68",
+    "otz_pro03_sqlite_final_handle_close_8d662522": "8d662522dfae04c4ee6d39c844ee74d6593eae6e",
     "otz_pro03_study22_e4982e89": "e4982e89c08ac558dea43d34b2ff733715e50916",
     "otz_pro03_study_index_56213b19": "56213b1928c447652dd55c4fc04dc06c71ae66d0",
     "palette_localized_title": "2d8b09a08ba826988626f001317bf985923ca162",
@@ -133,11 +134,11 @@
     "wave3_retained_user_integration_29a": "29a731e273f9a757c743c49e182fece0e8047d46",
     "wave3_system_intent_localization": "9090271b6ccd132e0e3a39951c48e758e58a57cc"
   },
-  "application_source_sha": "934c1581383225a2ea0178f72e5713b5a0b32f77",
+  "application_source_sha": "8d662522dfae04c4ee6d39c844ee74d6593eae6e",
   "application_trees": {
     "Maktabah-iOSUITests": "4e616e9d788dbe1b220c75605d5434b4964e4772",
     "Maktabah.xcodeproj": "863e6c352781598e28bc3551e406bff4bd596358",
-    "Source": "c7fcaa47c0ca1abd248fbd82973c31a30f0d5089",
+    "Source": "b4c6436ee9925b194f7b8b6fdb7150919a744da3",
     "Vendor": "30c26c027b258b5ef913d5a97e37459716e48fe9"
   },
   "hanlin_source": "9bcdecfc829d446a773a78b249e894e204b1bcaa",
@@ -152,18 +153,18 @@
     "docs/hq-integration/mac-execution-20261124/SHARED_SOURCE.json": "ca09fffa74dfe026d36a424acc83f0287e12ee3f2697c4a5b2b67537f707d1ea"
   },
   "previous_source_binding": {
-    "application_source_sha": "85f68f0c5aa461dc0ff8e8040cab1cf900275c67",
+    "application_source_sha": "934c1581383225a2ea0178f72e5713b5a0b32f77",
     "manifest": "Scripts/CI/final-integration-source.inputs.json",
     "manifest_object": {
-      "bytes": 679453,
+      "bytes": 743690,
       "kind": "blob",
       "mode": "100644",
-      "object": "46c05e475fc1771c8a53202e7571305aa25508f0",
-      "sha256": "a393d3a49db593c8a35ff540f263864244e3eb18011aac189b3bd49e5cc79c07"
+      "object": "7ef0f0aebc409a2b57ee243c8b19e115a06ab35f",
+      "sha256": "5c50908f4cf291df5a63206d333963b01d2b85b1eecc79d22ff956e2af9b469b"
     },
-    "manifest_source": "934c1581383225a2ea0178f72e5713b5a0b32f77",
+    "manifest_source": "8d662522dfae04c4ee6d39c844ee74d6593eae6e",
     "purpose": "Retain the complete preceding source review; no historical runtime credit.",
-    "sha256": "a393d3a49db593c8a35ff540f263864244e3eb18011aac189b3bd49e5cc79c07"
+    "sha256": "5c50908f4cf291df5a63206d333963b01d2b85b1eecc79d22ff956e2af9b469b"
   },
   "product_delta": [
     {
@@ -1264,6 +1265,13 @@
           "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
         },
         "otz_pro03_search_e671155e": {
+          "bytes": 5988,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "634774a154d4dc0e6bc75f20b09e31d4273fa001",
+          "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
+        },
+        "otz_pro03_sqlite_final_handle_close_8d662522": {
           "bytes": 5988,
           "kind": "blob",
           "mode": "100644",
@@ -2649,6 +2657,13 @@
           "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
           "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
         },
+        "otz_pro03_sqlite_final_handle_close_8d662522": {
+          "bytes": 21971,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+          "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+        },
         "otz_pro03_study22_e4982e89": {
           "bytes": 21971,
           "kind": "blob",
@@ -3741,6 +3756,13 @@
           "object": "0873393a4a053d827388842cbf1f31164bbbfad7",
           "sha256": "7952017661d010458cdecd257de92f79602f5f48034bfa3833b1500cdc11714a"
         },
+        "otz_pro03_sqlite_final_handle_close_8d662522": {
+          "bytes": 86337,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "0873393a4a053d827388842cbf1f31164bbbfad7",
+          "sha256": "7952017661d010458cdecd257de92f79602f5f48034bfa3833b1500cdc11714a"
+        },
         "otz_pro03_study22_e4982e89": {
           "bytes": 86337,
           "kind": "blob",
@@ -4807,6 +4829,13 @@
           "sha256": "55ddf386c0cc145f65df57845391a804fe82f1428ea57d2987dbef55e12f6d53"
         },
         "otz_pro03_search_e671155e": {
+          "bytes": 15603,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "1c5e540ef1f940c2d05d933f69cca1bedd38e4b5",
+          "sha256": "55ddf386c0cc145f65df57845391a804fe82f1428ea57d2987dbef55e12f6d53"
+        },
+        "otz_pro03_sqlite_final_handle_close_8d662522": {
           "bytes": 15603,
           "kind": "blob",
           "mode": "100644",
@@ -6054,6 +6083,13 @@
           "mode": "100644",
           "object": "204fb0e20659c1970687bd34cda26eb43790a746",
           "sha256": "66c8a3c517c04aab9ec9f0b3bf171c67f01177c0fef7e9f5e89956b6c3bfa6ff"
+        },
+        "otz_pro03_sqlite_final_handle_close_8d662522": {
+          "bytes": 84828,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "1aa79fec07e5b65d59c7eb9fa4413ca418e2bce0",
+          "sha256": "70865ea4e5fbce141a54a0af2d6ac9a738f0eb83007187a05713a15b65111a50"
         },
         "otz_pro03_study22_e4982e89": {
           "bytes": 84635,
@@ -10155,6 +10191,13 @@
           "object": "df8ac7f92f7a4cd79bf33b9196c302dc89f71c3f",
           "sha256": "4fe483b8d2c796eed84e4f128d7a6bfb75770148d09bb3ba2e70cb6057d3ae63"
         },
+        "otz_pro03_sqlite_final_handle_close_8d662522": {
+          "bytes": 7474,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "fe975ab7c800265e637f0c12447ab2aa8a347874",
+          "sha256": "32e78875a4a88db9a0bc07d0032ef94156ba51bca9311e68b7c9d22c8691e6c8"
+        },
         "otz_pro03_study22_e4982e89": {
           "bytes": 7064,
           "kind": "blob",
@@ -11141,6 +11184,13 @@
           "mode": "100644",
           "object": "c9d99c5aadbe263cfe2ca0b14073fe8a3bcd8d14",
           "sha256": "6d753a647a46ac9f347f6305bc45b73b36d7940fa288243f3b5fe131c18d5f48"
+        },
+        "otz_pro03_sqlite_final_handle_close_8d662522": {
+          "bytes": 22382,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "02200f3d9a20bfb880509dafecf8e5d83b3427c9",
+          "sha256": "2030091772d9493172fbd97b45367217b07d8be6c37d2dbd99c5f5621867549a"
         },
         "otz_pro03_study22_e4982e89": {
           "bytes": 21681,
@@ -12699,6 +12749,13 @@
           "object": "884261beb9698e37e0dd9ccc7e37fde5596f0749",
           "sha256": "81361a0ef82bee0570ff52a679ccce349fa0e4913aba4d1f07a362f6adbdc118"
         },
+        "otz_pro03_sqlite_final_handle_close_8d662522": {
+          "bytes": 39203,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "3a9ce90473b3489971cb83bdfccd8952efc19e4e",
+          "sha256": "1b32bd31bec9740a8a9322e6a904f525c19e0528b9ed101902eb796852d18a47"
+        },
         "otz_pro03_study22_e4982e89": {
           "bytes": 38513,
           "kind": "blob",
@@ -13686,6 +13743,13 @@
           "object": "c303ba82bb82c5596a2fa923ed77756551fc4203",
           "sha256": "3bb0953ddde8c9b3fae14c65ae05bf53c84b2335dd7a1bf0a4fccf063ddce279"
         },
+        "otz_pro03_sqlite_final_handle_close_8d662522": {
+          "bytes": 9146,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+          "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+        },
         "otz_pro03_study22_e4982e89": {
           "bytes": 7198,
           "kind": "blob",
@@ -14647,6 +14711,13 @@
           "mode": "100644",
           "object": "1c7b291b7de5e4acb6235811f340aad88a7bac59",
           "sha256": "1447bbfedb8b40cc416e4651e0c0c30360e36174c29f0167ffd6206b1f9798f7"
+        },
+        "otz_pro03_sqlite_final_handle_close_8d662522": {
+          "bytes": 15008,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "a9cfb46a318716dd67e225cb628f683a052b13b4",
+          "sha256": "a28657a242218da814f5a1825f2c8ae60405ff088836fd4baefc380e0b095052"
         },
         "otz_pro03_study22_e4982e89": {
           "bytes": 14834,
@@ -16013,6 +16084,25 @@
       },
       "component": "otz_pro03_original_checked_library_producer_e307ddec",
       "path": "Source/Otzaria/Core/OtzariaDatabaseAccessController.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 2549,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "eca5a54e2e404a39c01424913e22e80783e15459",
+        "sha256": "2f15ef14ba6ce1b71176b241db097bf47ec5c713069568a0fc0e5e72377e0978"
+      },
+      "before": {
+        "bytes": 2291,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "81f5707dd0d93676cad97220b3a582b528cf8892",
+        "sha256": "cd813cd219f84f3a6cabbb926cb9217197ef5c20b1bda28a36aa2df486395823"
+      },
+      "component": "otz_pro03_sqlite_final_handle_close_8d662522",
+      "path": "Source/Otzaria/Core/OtzariaSQLiteConnection.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -17593,6 +17683,13 @@
           "mode": "100644",
           "object": "f8f05f312a67ab7e50577ab382bf3c84590c8d53",
           "sha256": "252849ada7ce942c1d934e35f5ee486e636ea49f00663308e99bbff37185b60f"
+        },
+        "otz_pro03_sqlite_final_handle_close_8d662522": {
+          "bytes": 38838,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "e4b01799608ac986fc52320ce78f0179b1aa2a0c",
+          "sha256": "5510458c0ee1d932dadd960faaee915b66aa614b261b88c6d1179f8f8553f6c8"
         },
         "otz_pro03_study22_e4982e89": {
           "bytes": 38402,
