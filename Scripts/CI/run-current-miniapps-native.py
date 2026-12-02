@@ -149,14 +149,72 @@ def prepare_inputs():
     return 0
 
 
-def require_existing_build(root, context):
+def require_current_export(root, context, build, expected):
+    """Admit one actual original export; UI source custody is separate from the three build trees."""
+    root = Path(root).resolve(strict=True)
+    path = root / 'build/artifacts/miniapps-native/native-products-manifest.json'
+    require(isinstance(expected, dict) and set(expected) == {'path', 'sha256'}
+            and expected['path'] == path.relative_to(root).as_posix()
+            and path.is_file() and not path.is_symlink() and path.resolve(strict=True) == path
+            and digest(path) == expected['sha256'],
+            'Missing or changed actual original product export')
+    manifest = json.loads(path.read_bytes())
+    require(manifest.get('schema_version') == 1
+            and manifest.get('status') == 'ACTUAL_BUILT_SIMULATOR_PRODUCTS_EXPORTED'
+            and manifest.get('build_status') == build['status']
+            and manifest.get('build_receipt_sha256') == digest(root / 'build/hq-stage2/result.json')
+            and all(manifest.get(key) == build.get(key) for key in (
+                'checkout_sha', 'application_source_sha', 'application_trees', 'hanlin_gitlink',
+                'xcode', 'swift', 'sdk_version'))
+            and manifest.get('ui_test_tree') == context['application_trees']['Maktabah-iOSUITests']
+                == command(['git', 'rev-parse', 'HEAD:Maktabah-iOSUITests'], cwd=root)
+            and manifest.get('native_ui_acceptance') == 'NOT_RUN_AT_EXPORT',
+            'Original exported source/UI/build/toolchain custody differs')
+    products = root / 'build/DerivedData/Build/Products'
+    require(products.is_dir() and products.resolve(strict=True) == products
+            and manifest.get('product_root') == products.relative_to(root).as_posix(),
+            'Unexpected original native product root')
+    names = manifest.get('exported_product_roots')
+    require(isinstance(names, list) and names and len(names) == len(set(names)) < 128
+            and all(isinstance(name, str) and name and not Path(name).is_absolute()
+                    and '..' not in Path(name).parts and Path(name).as_posix() == name for name in names)
+            and {'Debug-iphonesimulator/Maktabah.app',
+                 'Debug-iphonesimulator/Maktabah-iOSUITests-Runner.app'}.issubset(names),
+            'Missing/unsafe original exported product roots')
+    original = runpy.run_path(str(root / 'Scripts/CI/otzaria-miniapps-native.py'))
+    require(original['product_entries'](products, [products / name for name in names]) == manifest.get('files')
+            and original['binaries']() == manifest.get('binary_identity'),
+            'Actual original app/UI/product inventory changed after export')
+    handoff = runpy.run_path(str(root / 'Scripts/CI/runtime27_release_handoff.py'))
+    test_run = handoff['original_xctestrun'](root, {'products': [
+        {'path': (products / name).relative_to(root).as_posix(), **row}
+        for name, row in manifest['files'].items()]})
+    actual_runs = sorted(p.relative_to(products).as_posix() for p in products.glob('*.xctestrun'))
+    require(manifest.get('original_xctestrun') == actual_runs
+            and test_run.relative_to(products).as_posix() in actual_runs,
+            'Actual original UI configuration inventory differs')
+    archive = path.parent / 'Maktabah-MiniApps-native-products.tar.gz'
+    require(manifest.get('archive_name') == archive.name and archive.is_file()
+            and not archive.is_symlink() and archive.resolve(strict=True) == archive
+            and archive.stat().st_size == manifest.get('archive_bytes')
+            and digest(archive) == manifest.get('archive_sha256'),
+            'Original exported product archive changed')
+
+
+def require_existing_build(root, context, *, exported_product_manifest=None):
     build_path = root / 'build/hq-stage2/result.json'
     build = json.loads(build_path.read_bytes())
+    trees = context['application_trees']
+    if exported_product_manifest is not None:
+        require(set(trees) == {'Source', 'Vendor', 'Maktabah.xcodeproj', 'Maktabah-iOSUITests'}
+                and set(build.get('application_trees', {})) == {'Source', 'Vendor', 'Maktabah.xcodeproj'},
+                'Current-source intake requires the original three build trees and separate UI custody')
+        trees = {name: trees[name] for name in ('Source', 'Vendor', 'Maktabah.xcodeproj')}
     require(build.get('status') == 'SIMULATOR_BUILD_FOR_REAL_UI_PASS'
             and build.get('checkout_sha') == context['checkout_sha']
             and build.get('application_source_sha') == context['application_source_sha']
             and all(build.get('application_trees', {}).get(path) == value
-                    for path, value in context['application_trees'].items()),
+                    for path, value in trees.items()),
             'No actual matching immutable app and UI runner build')
     info = root / 'build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app/Info.plist'
     require(build.get('simulator_embedded_data_profile') == 'miniTest10'
@@ -167,23 +225,40 @@ def require_existing_build(root, context):
     require(digest(root / 'Maktabah.xcodeproj/project.pbxproj') == native.get('generated_project_sha256')
             and digest(root / 'Maktabah.xcworkspace/contents.xcworkspacedata') == native.get('workspace_sha256'),
             'Generated original project or workspace changed after compilation')
+    if exported_product_manifest is not None:
+        require_current_export(root, context, build, exported_product_manifest)
     return build
 
 
-def run_original_functions(driver):
+def run_original_functions(driver, *, current_source=None, recovery=False):
+    require(type(recovery) is bool and (not recovery or current_source is not None),
+            'Recovery requires explicit actual current-source product intake')
     execution, collection = 1, 1
     errors = {}
     try:
-        driver['prepare']()
+        driver['prepare'](**({'recovery': True} if recovery else {}))
         driver['export_built_products']()
+        if current_source is not None:
+            root = driver['ROOT']
+            require(driver['source_context']() == current_source,
+                    'Actual current MiniApps source changed during original export')
+            exported = driver['OUT'] / 'native-products-manifest.json'
+            proof = {'path': exported.relative_to(root).as_posix(), 'sha256': digest(exported)}
+            require_existing_build(root, current_source, exported_product_manifest=proof)
+            write_once(driver['OUT'] / 'current-source-product-intake.json', {
+                'status': 'ORIGINAL_THREE_BUILD_TREES_AND_SEPARATE_UI_EXPORT_VERIFIED',
+                'source_context': current_source, 'original_product_manifest': proof,
+                'build_receipt_sha256': digest(root / 'build/hq-stage2/result.json'),
+                'product_exports_by_wrapper': 1, 'app_builds_by_wrapper': 0,
+                'native_cases_executed_at_intake': 0})
         driver['restore_producer']()
-        execution = driver['execute']()
+        execution = driver['execute'](**({'recovery': True} if recovery else {}))
     except BaseException as error:
         execution = 130 if isinstance(error, KeyboardInterrupt) else 1
         errors['execution_error'] = type(error).__name__ + ': ' + str(error)
     finally:
         try:
-            collection = driver['collect']()
+            collection = driver['collect'](**({'recovery': True} if recovery else {}))
         except BaseException as error:
             collection = 130 if isinstance(error, KeyboardInterrupt) else 1
             errors['collection_error'] = type(error).__name__ + ': ' + str(error)
