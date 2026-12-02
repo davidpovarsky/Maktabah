@@ -11,7 +11,7 @@ final class OtzariaSQLiteSourceRepository: OtzariaSourceRepository {
     func sources(for line: OtzariaBookLine) async throws -> [OtzariaLinkedSource] {
         try await database.read { db in
             let categories = try Self.categoryMap(in: db)
-            let resolver = OtzariaCategoryPathResolver(categoriesById: categories)
+            let resolver = OtzariaCategoryPathResolver(libraryCategoriesByID: categories)
             let schema = try OtzariaBookSchemaCompatibility.projection(in: db)
             let capabilities = try OtzariaDatabaseCapabilities(database: db)
             let content = OtzariaLineContentCompatibility.projection(
@@ -91,20 +91,20 @@ final class OtzariaSQLiteSourceRepository: OtzariaSourceRepository {
         }
     }
 
-    private static func categoryMap(in db: OpaquePointer) throws -> [Int: CategoryData] {
+    private static func categoryMap(in db: OpaquePointer) throws -> [Int: OtzariaLibraryCategory] {
         let statement = try OtzariaSQLiteStatement(database: db, sql: """
             SELECT id, parentId, title, level, orderIndex
             FROM category
         """)
 
-        var categories: [Int: CategoryData] = [:]
+        var categories: [Int: OtzariaLibraryCategory] = [:]
         while try statement.step() {
-            let category = CategoryData(
+            let category = OtzariaLibraryCategory(
                 id: statement.columnInt(0),
-                name: statement.columnString(2) ?? "Untitled",
+                parentId: statement.columnType(1) == SQLITE_NULL ? nil : statement.columnInt(1),
+                title: statement.columnString(2) ?? "Untitled",
                 level: statement.columnInt(3),
-                order: statement.columnInt(4),
-                parentId: statement.columnType(1) == SQLITE_NULL ? nil : statement.columnInt(1)
+                orderIndex: statement.columnInt(4)
             )
             categories[category.id] = category
         }

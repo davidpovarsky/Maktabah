@@ -80,18 +80,22 @@ final class OtzariaLineContentDecoder {
         }
     }
 
+    #if !OTZARIA_SHARED_CORPUS
     convenience init(database: SQLiteDatabase, capabilities: OtzariaDatabaseCapabilities) throws {
         try self.init(database: database.dbPointer, capabilities: capabilities)
     }
+    #endif
 
     deinit {
         ZSTD_freeDCtx(context)
         for dictionary in dictionaries.values { ZSTD_freeDDict(dictionary) }
     }
 
+    #if !OTZARIA_SHARED_CORPUS
     func decode(row: SQLiteRow, at index: Int32) throws -> String {
         try decode(type: row.type(at: index), text: row.string(at: index), data: row.blob(at: index))
     }
+    #endif
 
     func decode(statement: OtzariaSQLiteStatement, at index: Int32) throws -> String {
         try decode(
@@ -194,6 +198,7 @@ enum OtzariaBookSchemaCompatibility {
         )
     }
 
+    #if !OTZARIA_SHARED_CORPUS
     static func projection(in database: SQLiteDatabase, alias: String = "b") throws
         -> OtzariaBookSchemaProjection {
         let columns = Set(try database.fetch(query: "PRAGMA table_info(book)") { row in
@@ -201,6 +206,7 @@ enum OtzariaBookSchemaCompatibility {
         })
         return projection(columns: columns, alias: alias)
     }
+    #endif
 
     static func projection(in database: OpaquePointer, alias: String = "b") throws
         -> OtzariaBookSchemaProjection {
@@ -221,6 +227,7 @@ enum OtzariaTOCSchemaCompatibility {
         )
     }
 
+    #if !OTZARIA_SHARED_CORPUS
     static func projection(
         in database: SQLiteDatabase,
         tocAlias: String = "te",
@@ -231,6 +238,7 @@ enum OtzariaTOCSchemaCompatibility {
         })
         return projection(columns: columns, tocAlias: tocAlias, lineAlias: lineAlias)
     }
+    #endif
 
     static func projection(
         in database: OpaquePointer,

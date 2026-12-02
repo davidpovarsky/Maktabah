@@ -89,7 +89,8 @@ struct OtzariaReaderSourcesInspectorHost: View {
     }
 
     private func originalInspector(selection: TorahInspectorSelection) -> some View {
-        let repository = inspectorSession.repository
+        let originalSession = inspectorSession
+        let repository = originalSession.repository
         let originalNavigation = MaktabahNativeInspectorSelection.HostContext(
             session: inspectorSession, repository: repository, selection: selection,
             contentID: contentID, expandOriginalPeek: nativeSheet.map { original in { original.expand() } })
@@ -116,6 +117,9 @@ struct OtzariaReaderSourcesInspectorHost: View {
             )
             .torahInspectorNavigation(nativeNavigation?.hooks(context: originalNavigation))
             .id(ObjectIdentifier(repository))
+            .task(id: ObjectIdentifier(repository)) {
+                await originalSession.prepareProviderRegistry(zayit: navigationManager.unifiedSearchSession.zayitSession)
+            }
             #if DEBUG
             .background {
                 if FullV32InspectorCacheObservation.enabled {
