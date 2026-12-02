@@ -913,8 +913,9 @@ public actor ActionExecutor {
     }
     private func validate(_ section: ActionSourceTextSection, requested: ActionTextRef,
                           limit: Int, byteLimit: Int) throws {
+        // A focused window can omit preceding source segments even when its
+        // remaining suffix is shorter than the requested maximum.
         guard !section.segments.isEmpty, section.segments.count <= limit,
-              !section.truncated || section.segments.count == limit,
               ActionValidation.nonempty(section.displayRef, max: 1_000) else {
             throw ActionPortError.invalidResponse
         }
