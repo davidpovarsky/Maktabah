@@ -54,6 +54,36 @@
       ]
     },
     {
+      "phase": "R3",
+      "selector": "SystemIntegrationShareAcceptanceTests/testReadShareReadsOriginalContentsAndReturnsSourceToSafariWithoutOpeningApp",
+      "allowanceSeconds": 300,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ]
+    },
+    {
+      "phase": "R3",
+      "selector": "SystemIntegrationShareAcceptanceTests/testReadShareReadsOriginalRelatedSourceAndReturnsItToSafariWithoutOpeningApp",
+      "allowanceSeconds": 300,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ]
+    },
+    {
+      "phase": "R3",
+      "selector": "SystemIntegrationShareAcceptanceTests/testReadShareCancelPreservesForeignHostWithoutOpeningApp",
+      "allowanceSeconds": 240,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ]
+    },
+    {
       "phase": "R4",
       "selector": "SystemIntegrationSpotlightAcceptanceTests/testSpotlightBookLongPressShowsOriginalPreviewThenColdOpenUsesOriginalReader",
       "allowanceSeconds": 300,

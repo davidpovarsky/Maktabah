@@ -80,8 +80,14 @@ def synthetic_read_action_witnesses(backend, source):
     def section(locator):
         return {"locator": locator, "segments": [{"locator": locator, "primaryText": text}]}
     def read(locator):
+        digest = hashlib.sha256(text.encode()).hexdigest()
+        # Explicit synthetic native-presentation input for policy controls only.
+        # Production expectations still come from the actual original hosted test.
+        compact = {"locator": identity(locator)["locator"], "mode": "source",
+                   "rawSourceSHA256": digest, "text": text, "sourceSHA256": digest,
+                   "projectedText": text, "projectedSHA256": digest}
         return {"locator": identity(locator)["locator"], "resolvedLocator": identity(locator)["locator"],
-                "text": text, "sourceSHA256": hashlib.sha256(text.encode()).hexdigest()}
+                "text": text, "sourceSHA256": digest, "compact": compact}
     catalog_sha = hashlib.sha256(b"SYNTHETIC CATALOG; NOT PRODUCTION").hexdigest()
     provider_input = identity(normalized)["locator"]
     raw_witness = {"catalogSHA256": catalog_sha, "catalogWindow": catalog,
@@ -159,7 +165,7 @@ class PhasePolicyControls(unittest.TestCase):
         if manifest.get("releasePhase") == "R6":
             # Keep exercising the exact preceding contract after the product
             # adds R6; the historical R5 manifest is unchanged. The selection
-            # retains all original cases and adds six required R2 journeys.
+            # retains the original cases plus six R2 and nine cumulative Read Share journeys.
             raw = (Path(__file__).parent / "fixtures/r5-policy-source.json").read_bytes()
             self.assertEqual(hashlib.sha256(raw).hexdigest(),
                 "420fb030cb620669b1ca1c6c87b30366b3e57ddbf2e194746edad8649de2fd7d")
@@ -253,6 +259,16 @@ class PhasePolicyControls(unittest.TestCase):
                 "processObservation": self.retain(f"case-{index}/process.json", process)})
         return result
 
+
+    def replace_original_actions_and_consumers(self, record, original):
+        """Synthetic control setup only: join every consumer to an altered oracle."""
+        self.replace_retained(record, original)
+        for case in self.result["cases"]:
+            incoming = json.loads(policy.read_record(self.build, case["runtimeInput"]))
+            if incoming["source"]["backend"] == original["backend"]:
+                incoming["readActions"] = copy.deepcopy(original["readActions"])
+                self.replace_retained(case["runtimeInput"], incoming)
+
     def verify(self):
         write(self.output / "RESULT.json", self.result)
         return policy.verify_result(self.build, self.repo, REVISION, UI_GUARD, HOSTED_GUARD)
@@ -261,7 +277,7 @@ class PhasePolicyControls(unittest.TestCase):
         manifest = json.loads((self.repo / policy.MANIFEST).read_bytes())
         save_paths = [*policy.share_surface_contract(self.repo, manifest)["sourceBindings"], manifest["engineSources"]]
         saved_bytes = {name: (self.repo / name).read_bytes() for name in save_paths}
-        for phase, count in [("R2", 12), ("R3", 15), ("R4", 21), ("R5", 35)]:
+        for phase, count in [("R2", 12), ("R3", 24), ("R4", 30), ("R5", 44)]:
             if phase in ("R3", "R4"):
                 document = install_original_read_share_metadata(self.repo)
                 if phase == "R4":
@@ -277,7 +293,7 @@ class PhasePolicyControls(unittest.TestCase):
             self.assertEqual((actual["phase"], len(actual["cases"])), (phase, count))
             self.assertTrue(all(int(r["phase"][1:]) <= int(phase[1:]) for r in actual["cases"]))
             budget = policy.orchestration_budget(self.repo)
-            expected = {"R2": 24_840, "R3": 28_800, "R4": 36_900, "R5": 55_560}
+            expected = {"R2": 24_840, "R3": 41_040, "R4": 49_140, "R5": 67_800}
             self.assertEqual(budget["additionalSeconds"], expected[phase])
             self.assertEqual(budget["caseCount"], count)
 
@@ -289,7 +305,7 @@ class PhasePolicyControls(unittest.TestCase):
         read_manifest = install_original_read_share_metadata(self.repo)
         read = policy.plan(self.repo)
         self.assertEqual((read["phase"], len(read["cases"]), read["shareSurface"]["role"], read["shareSurface"]["label"]),
-                         ("R3", 15, "Read", "readTitle"))
+                         ("R3", 24, "Read", "readTitle"))
         # Explicit synthetic composition of the original Read target with the
         # already original Spotlight row; no R4 native result is manufactured.
         read_manifest["targets"].append(next(row for row in save_manifest["targets"]
@@ -297,7 +313,7 @@ class PhasePolicyControls(unittest.TestCase):
         write(self.repo / policy.MANIFEST, read_manifest)
         preview = policy.plan(self.repo)
         self.assertEqual(set(preview["targets"]), set(save["targets"]))
-        self.assertEqual((preview["phase"], len(preview["cases"])), ("R4", 21))
+        self.assertEqual((preview["phase"], len(preview["cases"])), ("R4", 30))
 
     def test_read_source_rejects_mixed_principal_membership_catalog_and_activation(self):
         changes = (
@@ -407,7 +423,116 @@ class PhasePolicyControls(unittest.TestCase):
         self.assertEqual(self.verify()["status"], "SYSTEM_SURFACES_EXECUTED_PASS")
 
     def test_complete_synthetic_contract_only_qualifies_policy(self):
-        self.assertEqual(self.verify()["additional_ui_executed"], 35)
+        self.assertEqual(self.verify()["additional_ui_executed"], 44)
+
+
+    def test_read_share_selection_requires_authored_three_engine_rows(self):
+        original = json.loads((self.repo / policy.SELECTION).read_bytes())
+        authored = (REPO / "Maktabah-iOSUITests/SystemIntegrationShareAcceptanceTests.swift").read_text()
+        self.assertEqual(len(policy.READ_SHARE_CASES), 3)
+        for selector, allowance in policy.READ_SHARE_CASES:
+            self.assertIn("func " + selector.split("/", 1)[1] + "()", authored)
+            index = next(i for i, row in enumerate(original["cases"]) if row["selector"] == selector)
+            self.assertEqual(original["cases"][index], {"phase": "R3", "selector": selector,
+                "allowanceSeconds": allowance, "backends": list(policy.BACKENDS)})
+            for change in ("missing", "duplicate", "selector", "phase", "backend", "backend-order", "allowance"):
+                with self.subTest(selector=selector, change=change):
+                    value = copy.deepcopy(original)
+                    if change == "missing": value["cases"].pop(index)
+                    elif change == "duplicate": value["cases"].append(copy.deepcopy(value["cases"][index]))
+                    elif change == "selector": value["cases"][index]["selector"] += "Altered"
+                    elif change == "phase": value["cases"][index]["phase"] = "R5"
+                    elif change == "backend": value["cases"][index]["backends"].pop()
+                    elif change == "backend-order": value["cases"][index]["backends"].reverse()
+                    else: value["cases"][index]["allowanceSeconds"] -= 1
+                    write(self.repo / policy.SELECTION, value)
+                    with self.assertRaises(ValueError): policy.plan(self.repo)
+
+    def test_every_cumulative_read_share_execution_is_required(self):
+        original = copy.deepcopy(self.result)
+        selectors = {selector for selector, _ in policy.READ_SHARE_CASES}
+        identifiers = [case["id"] for case in original["plan"]["cases"] if case["selector"] in selectors]
+        self.assertEqual(len(identifiers), 9)
+        for identifier in identifiers:
+            with self.subTest(identifier=identifier):
+                self.result = copy.deepcopy(original)
+                self.result["cases"] = [case for case in self.result["cases"] if case["id"] != identifier]
+                with self.assertRaisesRegex(ValueError, "absent or duplicated"): self.verify()
+
+    def test_read_share_compact_oracle_is_required_and_source_bound(self):
+        # The positive input and all mutated records are synthetic policy controls.
+        # Rebind every consumer to the same altered native record: a later generic
+        # input mismatch must not conceal a missing compact-oracle admission check.
+        self.assertEqual(self.verify()["phase"], "R5")
+        for observation in self.result["originalInputs"]:
+            record = observation["input"]
+            original = json.loads(policy.read_record(self.build, record))
+            for journey in ("contents", "related"):
+                for change in ("missing", "null", "mode", "locator", "raw-source", "text", "projection",
+                               "empty-text", "empty-projection", "unbounded-text"):
+                    with self.subTest(backend=observation["backend"], journey=journey, change=change):
+                        value = copy.deepcopy(original)
+                        read = value["readActions"][journey]["read"]
+                        compact = read["compact"]
+                        if change == "missing": read.pop("compact")
+                        elif change == "null": read["compact"] = None
+                        elif change == "mode": compact["mode"] = "translation"
+                        elif change == "locator": compact["locator"] = "other|work|ref:outside"
+                        elif change == "raw-source": compact["rawSourceSHA256"] = "0" * 64
+                        elif change == "text": compact["text"] += " changed"
+                        elif change == "projection": compact["projectedText"] += " changed"
+                        elif change == "empty-text": compact["text"] = ""
+                        elif change == "empty-projection": compact["projectedText"] = ""
+                        else:
+                            compact["text"] = "X" * 65_537
+                            compact["sourceSHA256"] = hashlib.sha256(compact["text"].encode()).hexdigest()
+                        self.replace_original_actions_and_consumers(record, value)
+                        try:
+                            with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+                        finally:
+                            self.replace_original_actions_and_consumers(record, original)
+
+    def test_compact_oracle_requires_the_exact_unique_focused_original_segment(self):
+        record = self.result["originalInputs"][0]["input"]
+        original = json.loads(policy.read_record(self.build, record))
+        self.assertEqual(original["backend"], "otzaria")
+        for journey in ("contents", "related"):
+            for change in ("different-existing-segment", "duplicate-focused-segment"):
+                with self.subTest(journey=journey, change=change):
+                    value = copy.deepcopy(original)
+                    actions = value["readActions"]
+                    raw = json.loads(actions["rawWitnessJSON"])
+                    section = raw[journey + "Section"]
+                    extra = copy.deepcopy(section["segments"][0])
+                    if change == "different-existing-segment":
+                        extra["locator"]["position"]["integer"] += 1
+                        compact = actions[journey]["read"]["compact"]
+                        compact["locator"] = "otzaria|" + extra["locator"]["workKey"] + "|line:" + str(
+                            extra["locator"]["position"]["integer"])
+                        # Same genuine control bytes/hash in a different actual
+                        # section segment must not substitute for the focused one.
+                    section["segments"].append(extra)
+                    encoded = json.dumps(raw, ensure_ascii=False, sort_keys=True)
+                    actions.update(rawWitnessJSON=encoded, rawWitnessSHA256=hashlib.sha256(encoded.encode()).hexdigest())
+                    self.replace_original_actions_and_consumers(record, value)
+                    try:
+                        with self.assertRaisesRegex(ValueError, "compact"): self.verify()
+                    finally:
+                        self.replace_original_actions_and_consumers(record, original)
+
+    def test_r2_omission_does_not_allow_invalid_present_compact_or_share_omission(self):
+        record = self.result["originalInputs"][0]["input"]
+        original = json.loads(policy.read_record(self.build, record))
+        for journey in ("contents", "related"):
+            original["readActions"][journey]["read"].pop("compact")
+        self.assertEqual(policy.validate_read_action_inputs(original), original["readActions"])
+        with self.assertRaisesRegex(ValueError, "compact"):
+            policy.validate_read_action_inputs(original, require_compact=True)
+        # Optional for a preceding R2 source does not permit malformed fields
+        # that a newer exporter explicitly supplies.
+        original["readActions"]["contents"]["read"]["compact"] = {"mode": "translation"}
+        with self.assertRaisesRegex(ValueError, "compact"):
+            policy.validate_read_action_inputs(original)
 
     def test_read_action_selection_requires_both_exact_three_engine_rows(self):
         original = json.loads((self.repo / policy.SELECTION).read_bytes())
@@ -485,9 +610,16 @@ class PhasePolicyControls(unittest.TestCase):
     def test_runtime_input_must_carry_exact_original_read_action_witness(self):
         record = self.result["cases"][0]["runtimeInput"]
         original = json.loads(policy.read_record(self.build, record))
+        def alter_compact(value, field):
+            compact = value["readActions"]["contents"]["read"]["compact"]
+            compact[field] += " substituted"
+            digest_key = "sourceSHA256" if field == "text" else "projectedSHA256"
+            compact[digest_key] = hashlib.sha256(compact[field].encode()).hexdigest()
         for change in (lambda v: v.pop("readActions"),
                        lambda v: v["readActions"]["reference"].update(input="substitute"),
-                       lambda v: v["readActions"]["catalog"].update(offset=1)):
+                       lambda v: v["readActions"]["catalog"].update(offset=1),
+                       lambda v: alter_compact(v, "text"),
+                       lambda v: alter_compact(v, "projectedText")):
             value = copy.deepcopy(original); change(value); self.replace_retained(record, value)
             with self.assertRaisesRegex(ValueError, "different original input"): self.verify()
 

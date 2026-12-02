@@ -356,7 +356,7 @@ class Producer:
         require(source.get("status") == "ORIGINAL_OWNER_INPUT_EXPORTED" and source.get("backend") == backend
                 and source.get("sourceRevision") == self.revision and source.get("runID") == run_id,
                 "Original backend input is unavailable or belongs to another invocation")
-        validate_read_action_inputs(source)
+        validate_read_action_inputs(source, require_compact=self.phase.get("shareSurface") is not None)
         raw = {"summary": record(verification.with_name(verification.stem + ".summary.json"), self.build),
                "tests": record(verification.with_name(verification.stem + ".tests.json"), self.build),
                "log": record(self.output / (label + ".log"), self.build)}

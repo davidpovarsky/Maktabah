@@ -21,9 +21,12 @@ SCHEMA = "otzaria.r6-fresh-simulator/1"
 FORBIDDEN_DEVICE = "2F225B23-3149-4384-906F-8865483CBE41"
 # Historical 29-invocation cohort only; it does not admit the expanded plan.
 LEGACY_SELECTION_SHA256 = "0299a9a14b46cc2c7d1a3566be4f558a8dbba6e88c437bf9bf962b631430f05c"
-# Version 2 binds every ordered R2-R5 row, including six original read-action
-# journeys, while the exact eight R6 invocations below remain mandatory.
+# Historical version 2 bound all 35 prior R2-R5 invocations. This hash is
+# metadata only and never admits the expanded version 3 execution plan.
 R2_R5_SELECTION_V2_SHA256 = "fbe16d8a7214744bc468d0d52e8bc8c5aa11d61973ff98f89bf3a73a8622593b"
+# Version 3 binds all 44 ordered R2-R5 invocations, including nine genuine
+# cumulative Read Share journeys; the exact eight R6 cases remain mandatory.
+R2_R5_SELECTION_V3_SHA256 = "d710a68b9fa03de263eeebe7221443c2d43a4801e7499f2a1ec252e094acb0f6"
 CASE_PREFIX = "SystemIntegrationHanlinAcceptanceTests/"
 SYSTEM_UI_CATALOGS = {
     "Applications/Shortcuts.app/he.lproj/Localizable.strings": {"shortcutsRun": "Run Shortcut"},
@@ -79,15 +82,15 @@ def validate_original_request(raw, fixture, source_text):
 
 
 def validate_selection(selection):
-    legacy = [row for row in selection["cases"] if row.get("phase") != "R6"]
-    require(hashlib.sha256(json.dumps(legacy, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
-            == R2_R5_SELECTION_V2_SHA256,
-            "R6 v2 must bind all35 original R2-R5 invocations, order and allowances")
+    r2_r5 = [row for row in selection["cases"] if row.get("phase") != "R6"]
+    require(hashlib.sha256(json.dumps(r2_r5, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+            == R2_R5_SELECTION_V3_SHA256,
+            "R6 v3 must bind all 44 original R2-R5 invocations, order and allowances")
     expected = [{"phase": "R6", "selector": CASE_PREFIX + name, "allowanceSeconds": 300,
                  "backends": list(backends)} for name, backends in CASES.items()]
     require([row for row in selection["cases"] if row.get("phase") == "R6"] == expected,
             "R6 requires every reviewed native Hanlin/snippet/cancellation case")
-    require(selection["cases"] == legacy + expected,
+    require(selection["cases"] == r2_r5 + expected,
             "The complete R6 execution selection must retain its reviewed cohort order")
 
 

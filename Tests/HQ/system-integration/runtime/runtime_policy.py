@@ -19,6 +19,11 @@ READ_ACTION_SELECTORS = (
     "SystemIntegrationIntentAcceptanceTests/testBackgroundSystemIntentsListContentsAndReadOriginalTextWithAppTerminated",
     "SystemIntegrationIntentAcceptanceTests/testBackgroundSystemIntentsResolveRelatedAndReadOriginalTextWithAppTerminated",
 )
+READ_SHARE_CASES = (
+    ("SystemIntegrationShareAcceptanceTests/testReadShareReadsOriginalContentsAndReturnsSourceToSafariWithoutOpeningApp", 300),
+    ("SystemIntegrationShareAcceptanceTests/testReadShareReadsOriginalRelatedSourceAndReturnsItToSafariWithoutOpeningApp", 300),
+    ("SystemIntegrationShareAcceptanceTests/testReadShareCancelPreservesForeignHostWithoutOpeningApp", 240),
+)
 PHASE_TARGETS = {
     "R2": ("MaktabahSystemIntents",),
     "R3": ("MaktabahSystemIntents", "MaktabahAction", "MaktabahShare"),
@@ -315,6 +320,11 @@ def plan(repo):
         require(rows == [{"phase": "R2", "selector": selector, "allowanceSeconds": 240,
                           "backends": list(BACKENDS)}],
                 "R2 requires both original read-action journeys on all three engines")
+    for selector, allowance in READ_SHARE_CASES:
+        rows = [row for row in selection["cases"] if row.get("selector") == selector]
+        require(rows == [{"phase": "R3", "selector": selector, "allowanceSeconds": allowance,
+                          "backends": list(BACKENDS)}],
+                "R3 requires all original Read Share journeys on all three engines")
     require(cases, "No required system surface cases")
     return {"version": 2, "phase": phase, "language": "he", "locale": "he_IL",
             "targets": list(PHASE_TARGETS[phase]), "targetManifestSHA256": digest(path),
@@ -398,7 +408,7 @@ def required_catalogs(repo):
     return result
 
 
-def validate_read_action_inputs(original):
+def validate_read_action_inputs(original, *, require_compact=False):
     """Bind useful read-action expectations to one retained original-host export.
 
     This validates provenance and identity relationships. Only the original
@@ -583,6 +593,31 @@ def validate_read_action_inputs(original):
             (row for row in segments if raw_identity(row["locator"]) == resolved), None)
         require(selected is not None and isinstance(selected.get("primaryText"), str)
                 and selected["primaryText"], "Read action has no actual original focused segment")
+
+        compact = text.get("compact")
+        if compact is None:
+            require(not require_compact and "compact" not in text,
+                    "Missing required original compact presentation witness")
+            continue  # A preceding R2 exporter may omit the newer Share witness.
+        require(isinstance(compact, dict) and set(compact) == {
+                    "locator", "mode", "rawSourceSHA256", "text", "sourceSHA256",
+                    "projectedText", "projectedSHA256"},
+                "Malformed original compact presentation witness")
+        focused = raw_identity(selected["locator"])
+        require(compact["locator"] == focused["locator"]
+                and sum(raw_identity(row["locator"]) == focused for row in segments) == 1,
+                "Original compact identity must name the exact unique focused segment")
+        require(compact["mode"] == "source"
+                and compact["rawSourceSHA256"] == hashlib.sha256(selected["primaryText"].encode()).hexdigest(),
+                "Original compact mode or raw source bytes differ from the focused segment")
+        presented = bounded_string(compact["text"], 65_536, "compact presented text")
+        projected = bounded_string(compact["projectedText"], 65_536, "compact projected text")
+        require(hashlib.sha256(presented.encode()).hexdigest() == compact["sourceSHA256"]
+                and hashlib.sha256(projected.encode()).hexdigest() == compact["projectedSHA256"],
+                "Original compact native presentation or projection digest changed")
+        # Only the source-bound original hosted exporter runs the native
+        # presentation/projection policies. The full witness is carried unchanged
+        # into every UI case and compared to that retained original export.
     return actions
 
 
@@ -661,7 +696,7 @@ def verify_result(build_root, repo, expected_sha, ui_guard, hosted_guard):
         require(checked["status"] == hosted.get("status") == "HOSTED_XCTEST_EXECUTED_PASS"
                 and checked["executed_total"] == 1,
                 "Original input producer did not really execute")
-        validate_read_action_inputs(original)
+        validate_read_action_inputs(original, require_compact=expected.get("shareSurface") is not None)
         source_inputs[observation["backend"]] = original
     r6_rules, transport = None, None
     if expected["phase"] == "R6":

@@ -55,13 +55,13 @@ class HanlinPhaseControls(unittest.TestCase):
             shutil.copyfile(REPO / relative, target)
         atomic_json(self.repo / policy.MANIFEST, self.document)
 
-    def test_actual_r6_target_plan_preserves_35_and_adds_all_eight(self):
+    def test_actual_r6_target_plan_preserves_44_and_adds_all_eight(self):
         planned = policy.plan(self.repo)
         self.assertEqual(planned["phase"], "R6")
-        self.assertEqual(len(planned["cases"]), 43)
+        self.assertEqual(len(planned["cases"]), 52)
         self.assertEqual(sum(row["phase"] == "R6" for row in planned["cases"]), 8)
-        self.assertEqual(policy.orchestration_budget(self.repo)["additionalSeconds"], 67_200)
-        self.assertEqual(300 + 67_200 // 60, 1420)
+        self.assertEqual(policy.orchestration_budget(self.repo)["additionalSeconds"], 79_440)
+        self.assertEqual(300 + 79_440 // 60, 1624)
         self.assertEqual(set(policy.runtime_sources(self.repo)),
             set(policy.RUNTIME_SOURCES) | set(policy.R6_RUNTIME_SOURCES)
             | set(planned["shareSurface"]["sourceBindings"]))
@@ -93,18 +93,25 @@ class HanlinPhaseControls(unittest.TestCase):
             atomic_json(self.repo / policy.SELECTION, value)
             with self.assertRaises(ValueError): policy.plan(self.repo)
 
-    def test_whole_v2_selection_preserves_historical_rows_without_filtering_admission(self):
+    def test_whole_v3_selection_preserves_both_historical_cohorts_without_filtering_admission(self):
         selection = json.loads((self.repo / policy.SELECTION).read_bytes())
-        historical = [row for row in selection["cases"]
-                      if row["phase"] != "R6" and row["selector"] not in policy.READ_ACTION_SELECTORS]
+        read_share = {selector for selector, _ in policy.READ_SHARE_CASES}
+        v2 = [row for row in selection["cases"]
+              if row["phase"] != "R6" and row["selector"] not in read_share]
+        self.assertEqual(sum(len(row["backends"]) for row in v2), 35)
+        self.assertEqual(hashlib.sha256(json.dumps(v2, sort_keys=True,
+            separators=(",", ":")).encode()).hexdigest(), evidence.R2_R5_SELECTION_V2_SHA256)
+        historical = [row for row in v2 if row["selector"] not in policy.READ_ACTION_SELECTORS]
         self.assertEqual(sum(len(row["backends"]) for row in historical), 29)
         self.assertEqual(hashlib.sha256(json.dumps(historical, sort_keys=True,
             separators=(",", ":")).encode()).hexdigest(), evidence.LEGACY_SELECTION_SHA256)
-        # Only this explicit historical-metadata assertion filters rows.
+        # Only these explicit historical-metadata assertions filter rows.
         # The real validator always receives the complete current selection.
         evidence.validate_selection(selection)
         current = [row for row in selection["cases"] if row["phase"] != "R6"]
-        self.assertEqual(sum(len(row["backends"]) for row in current), 35)
+        self.assertEqual(sum(len(row["backends"]) for row in current), 44)
+        self.assertEqual(hashlib.sha256(json.dumps(current, sort_keys=True,
+            separators=(",", ":")).encode()).hexdigest(), evidence.R2_R5_SELECTION_V3_SHA256)
 
     def test_every_old_new_and_r6_row_is_bound_with_order_phase_backend_and_allowance(self):
         original = json.loads((self.repo / policy.SELECTION).read_bytes())
@@ -124,11 +131,11 @@ class HanlinPhaseControls(unittest.TestCase):
                     atomic_json(self.repo / policy.SELECTION, value)
                     with self.assertRaises(ValueError): policy.plan(self.repo)
 
-    def test_actual_43_case_plan_rejects_every_omitted_or_duplicated_execution(self):
+    def test_actual_52_case_plan_rejects_every_omitted_or_duplicated_execution(self):
         planned = policy.plan(self.repo)
         # Identity-coverage control only; no fabricated native PASS record.
         records = [{"id": case["id"]} for case in planned["cases"]]
-        self.assertEqual(len(records), 43)
+        self.assertEqual(len(records), 52)
         self.assertEqual(set(policy.required_case_bindings(records, planned)), {row["id"] for row in records})
         for index, row in enumerate(records):
             with self.subTest(identifier=row["id"]):
