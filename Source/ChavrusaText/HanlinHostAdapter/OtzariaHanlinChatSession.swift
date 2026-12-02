@@ -368,6 +368,7 @@ final class OtzariaHanlinChatSession: Identifiable {
     @ObservationIgnored private var currentToolReferences: [HanlinSkillToolReference] = []
     @ObservationIgnored private var operation: Task<Void, Never>?
     @ObservationIgnored private var sourceNavigation: Task<Void, Error>?
+    @ObservationIgnored private var revocationTask: Task<Void, Error>?
     @ObservationIgnored private var closed = false
 
     init(identity: HanlinHostSession, host: OtzariaHanlinHostAdapter,
@@ -566,6 +567,11 @@ final class OtzariaHanlinChatSession: Identifiable {
                 OtzariaHanlinConnectionDiagnostic.record(.configurationActivated)
                 try await self.requireCurrent()
                 let composed = try await self.configureAssistantHost()
+                // The owner may close while the original assistant prepares.
+                // A closed presentation must not issue a late SDK Session after
+                // its revocation task captured the existing original work.
+                try Task.checkCancellation()
+                guard !self.closed else { throw HanlinHostError.staleContext }
                 let session = HanlinAgentSession(identity: self.identity, host: composed, engine: engine,
                     store: self.store, capabilities: composed, interactions: OtzariaHanlinConversationInteractionSource())
                 session.onProviderToolApproval = { [weak self] approval in
@@ -1183,8 +1189,10 @@ final class OtzariaHanlinChatSession: Identifiable {
         // while it is still current, then revoke before asynchronous SDK work.
         if !storageFailed { try? checkpoint() }
         store.revoke()
-        operation?.cancel(); operation = nil
-        sourceNavigation?.cancel(); sourceNavigation = nil
+        let pendingOperation = operation
+        let pendingNavigation = sourceNavigation
+        pendingOperation?.cancel(); operation = nil
+        pendingNavigation?.cancel(); sourceNavigation = nil
         revokeSourceControls()
         revokeConversationControls()
         let prior = agent
@@ -1199,7 +1207,25 @@ final class OtzariaHanlinChatSession: Identifiable {
         restoredCatalogSources.removeAll()
         draftCapabilities.removeAll(); messageCapabilities.removeAll()
         isConfigured = false; isConnecting = false; isStreaming = false; isNavigating = false
-        Task { await priorHost?.revoke(); await prior?.invalidate() }
+        // Retain the SAME original cancellation work. Joining the real SDK
+        // producer, tool executions and ordered persistence may fail closed;
+        // a cancellation request alone is never a successor-admission receipt.
+        revocationTask = Task { @MainActor in
+            await priorHost?.revoke()
+            var drainFailure: (any Error)?
+            do { try await prior?.invalidateAndDrain() }
+            catch { drainFailure = error }
+            await pendingOperation?.value
+            _ = await pendingNavigation?.result
+            if let drainFailure { throw drainFailure }
+        }
+    }
+
+    /// Called by the owner's separate dismissal task, never by an original
+    /// producer or navigation task joining itself. Revocation remains immediate.
+    func revokeAndDrain() async throws {
+        revoke()
+        try await revocationTask?.value
     }
 }
 #endif

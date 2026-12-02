@@ -29,7 +29,7 @@ struct OtzariaHanlinChatPresentationHost: ViewModifier {
         return content
             .environment(\.otzariaHanlinChatOwner, owner)
             .sheet(isPresented: Binding(
-                get: { owner?.isPresented == true && owner?.presentation?.id == dismissedSessionID },
+                get: { owner?.isModalPresented == true && owner?.presentation?.id == dismissedSessionID },
                 set: { [dismissedSessionID] in owner?.presentationBindingChanged($0, sessionID: dismissedSessionID) }),
                 onDismiss: { [dismissedSessionID] in owner?.didDismiss(sessionID: dismissedSessionID) }) {
                     if let owner, let session = owner.presentation {
@@ -41,7 +41,7 @@ struct OtzariaHanlinChatPresentationHost: ViewModifier {
 
 /// Composition of the canonical SDK layout, Markdown/OpenUI, tool activity,
 /// Morph composer and native editor. There is no host renderer or agent loop.
-private struct OtzariaHanlinChatView: View {
+struct OtzariaHanlinChatView: View {
     @Bindable var session: OtzariaHanlinChatSession
     let owner: OtzariaHanlinChatOwner
     @State private var showsConnection = false

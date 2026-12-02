@@ -59,12 +59,135 @@ final class OtzariaHanlinChatOwner {
     @ObservationIgnored private var navigationTask: Task<Void, Never>?
     @ObservationIgnored private var retired = false
 
+    @ObservationIgnored private var inspectorEmbedding: OtzariaHanlinInspectorMount?
+    @ObservationIgnored private var presentationCompletion: Task<Void, Never>?
+    @ObservationIgnored private var failedDrainSessionID: UUID?
+    private struct InspectorReopen {
+        let originalSessionID: UUID
+        let mount: OtzariaHanlinInspectorMount
+        let conversationID: UUID
+        let namespace: HanlinConversationNamespace
+        let read: ReadReopen?
+    }
+    @ObservationIgnored private var pendingInspectorReopen: InspectorReopen?
+
+    var isModalPresented: Bool { isPresented && inspectorEmbedding == nil }
+    var inspectorContextID: UUID? { inspectorEmbedding?.context.id }
+    var canAdmitInspector: Bool {
+        !retired && presentation == nil && navigationTask == nil && presentationCompletion == nil
+    }
+
+    /// Called once from the actual Inspector container, never from a view factory.
+    func openInInspector(_ mount: OtzariaHanlinInspectorMount) -> Bool {
+        guard canAdmitInspector else { return false }
+        do {
+            try mount.validateAdmission()
+            let reopen = pendingInspectorReopen
+            if let reopen {
+                try reopen.mount.validateOriginalSource()
+                guard reopen.mount.validatesSameSource(as: mount),
+                      reopen.mount.context.id != mount.context.id,
+                      reopen.mount.scope.presentationID != mount.scope.presentationID else {
+                    throw HanlinHostError.staleContext
+                }
+            }
+            pendingInspectorReopen = nil
+            inspectorEmbedding = mount
+            openConversation(conversationID: reopen?.conversationID,
+                expectedNamespace: reopen?.namespace, readReopen: reopen?.read)
+            guard presentation != nil else {
+                inspectorEmbedding = nil
+                reopen?.read?.consent?.revoke()
+                return false
+            }
+            return true
+        } catch {
+            pendingInspectorReopen?.read?.consent?.revoke()
+            pendingInspectorReopen = nil
+            return false
+        }
+    }
+
+    func cancelInspectorReopen(presenterID: UUID) {
+        guard pendingInspectorReopen?.mount.presenterID == presenterID else { return }
+        pendingInspectorReopen?.read?.consent?.revoke()
+        pendingInspectorReopen = nil
+    }
+
+    /// Switching the existing source/tool retires AI without closing its Sheet.
+    /// No navigation, consent or history continuation is allowed on this path.
+    func retireInspectorContext(contextID: UUID) {
+        guard inspectorEmbedding?.context.id == contextID, isPresented else { return }
+        requestClose(dismissInspector: false)
+    }
+
+    func inspectorMountFinished(_ mount: OtzariaHanlinInspectorMount, afterOuterDismissal: Bool) {
+        guard inspectorEmbedding === mount, let current = presentation, !isPresented else { return }
+        finishOriginalPresentation(current, mount: mount, afterOuterDismissal: afterOuterDismissal)
+    }
+
+    /// Both native paths join the original SDK writer before a continuation can
+    /// create another Session. This task is separate from model/navigation work.
+    private func finishOriginalPresentation(_ current: OtzariaHanlinChatSession,
+        mount: OtzariaHanlinInspectorMount?, afterOuterDismissal: Bool) {
+        guard presentation === current, inspectorEmbedding === mount,
+              !isPresented, presentationCompletion == nil, failedDrainSessionID != current.id else { return }
+        presentationCompletion = Task { @MainActor [weak self] in
+            do { try await current.revokeAndDrain() }
+            catch {
+                guard let self, self.inspectorEmbedding === mount, self.presentation === current else { return }
+                self.presentationCompletion = nil
+                self.failedDrainSessionID = current.id
+                self.discardPresentation(current, mount: mount, permitsReplacement: false)
+                if !self.retired {
+                    self.manager?.alertMessage = .init(title: String(localized: "Study chat unavailable"),
+                        message: String(localized: "The previous study session could not finish closing."))
+                }
+                return
+            }
+            guard let self, self.inspectorEmbedding === mount, self.presentation === current else { return }
+            self.presentationCompletion = nil
+            if afterOuterDismissal { self.consumeDismissal(current, closedInspector: mount) }
+            else { self.discardPresentation(current, mount: mount) }
+        }
+    }
+
+    private func discardPresentation(_ current: OtzariaHanlinChatSession,
+                                     mount: OtzariaHanlinInspectorMount?, permitsReplacement: Bool = true) {
+        pendingNavigation?.cancel(); pendingNavigation = nil
+        pendingNoteDraft = nil; pendingHistory = nil
+        pendingReadReopen?.consent?.revoke(); pendingReadReopen = nil
+        connectionAfterMount = nil
+        composition.closeHanlinHostSession(current.identity)
+        nativeSession?.finishStudyChatPresentation(current.id)
+        // A failed SDK drain is not a completion receipt. Retain the closed
+        // original Session as an admission barrier until this native owner ends.
+        if permitsReplacement { presentation = nil }
+        host = nil; isPresented = false; presentedSceneID = nil
+        inspectorEmbedding = nil
+        mount?.release()
+    }
+
+    private func reopenInspector(_ mount: OtzariaHanlinInspectorMount, sessionID: UUID,
+                                 conversationID: UUID, namespace: HanlinConversationNamespace,
+                                 read: ReadReopen?) {
+        guard !retired, pendingInspectorReopen == nil else { read?.consent?.revoke(); return }
+        pendingInspectorReopen = .init(originalSessionID: sessionID, mount: mount,
+            conversationID: conversationID, namespace: namespace, read: read)
+        do { try mount.reopenOriginal() }
+        catch {
+            read?.consent?.revoke()
+            pendingInspectorReopen = nil
+        }
+    }
+
     init(manager: iOSNavigationManager, session: MaktabahNativeSceneSession,
          composition: MaktabahNativeRoutingComposition) {
         self.manager = manager; nativeSession = session; self.composition = composition
     }
 
     func open(conversationID: UUID? = nil, expectedNamespace: HanlinConversationNamespace? = nil) {
+        guard inspectorEmbedding == nil, pendingInspectorReopen == nil, presentationCompletion == nil else { return }
         openConversation(conversationID: conversationID, expectedNamespace: expectedNamespace, readReopen: nil)
     }
 
@@ -90,6 +213,7 @@ final class OtzariaHanlinChatOwner {
         }
         var issued: HanlinHostSession?
         do {
+            try inspectorEmbedding?.validateAdmission()
             let readConnection: (consent: MaktabahNativeRoutingComposition.HanlinReadConsent, dismissedSessionID: UUID, configurationID: UUID)?
             if let readReopen, let consent = readReopen.consent, let connection = readReopen.connection {
                 readConnection = (consent, readReopen.originalSessionID, connection.id)
@@ -112,7 +236,9 @@ final class OtzariaHanlinChatOwner {
             let scopedStore = OtzariaHanlinScopedConversationStore(identity: identity, store: conversations) { [weak self] in
                 guard let self, !self.retired, let nativeSession = self.nativeSession,
                       nativeSession.mounted, nativeSession.foreground else { throw HanlinHostError.staleContext }
+                try self.inspectorEmbedding?.validateAdmission()
                 try self.composition.validateHanlinHostSession(identity)
+                try self.inspectorEmbedding?.validateAdmission()
             }
             let readScope = try composition.hanlinCurrentWorkReadScope(for: identity)
             let readOffer = try? composition.hanlinCurrentWorkReadOffer(manager: manager, session: identity)
@@ -141,6 +267,7 @@ final class OtzariaHanlinChatOwner {
                     guard let self else { throw HanlinHostError.staleContext }
                     try self.queueNoteDraft(text, sessionID: sessionID)
                 })
+            try inspectorEmbedding?.validateAdmission()
             try nativeSession.beginStudyChatPresentation(sessionID)
             host = prepared.host; presentation = value; presentedSceneID = nil; isPresented = true
             if let connection = readReopen?.connection {
@@ -170,6 +297,8 @@ final class OtzariaHanlinChatOwner {
         guard let nativeSession, sceneID == nativeSession.sceneID.rawValue else {
             requestClose(sessionID: sessionID); return
         }
+        do { try inspectorEmbedding?.validateMounted() }
+        catch { requestClose(sessionID: sessionID); return }
         presentedSceneID = sceneID
         if let pending = connectionAfterMount, pending.sessionID == sessionID {
             connectionAfterMount = nil
@@ -181,7 +310,10 @@ final class OtzariaHanlinChatOwner {
         guard !retired, isPresented, let presentation, presentation.id == sessionID,
               let nativeSession, nativeSession.mounted, nativeSession.foreground,
               presentedSceneID == nativeSession.sceneID.rawValue else { throw HanlinHostError.staleContext }
+        try inspectorEmbedding?.validateMounted()
         try composition.validateHanlinHostSession(presentation.identity)
+        try inspectorEmbedding?.validateMounted()
+        guard isPresented, self.presentation === presentation else { throw HanlinHostError.staleContext }
     }
 
     private func queueNavigation(_ url: URL, sessionID: UUID) async throws {
@@ -279,7 +411,13 @@ final class OtzariaHanlinChatOwner {
         if !value && isPresented { requestClose(sessionID: sessionID) }
     }
 
-    func requestClose(sessionID: UUID? = nil, preservingContinuation: Bool = false) {
+    func requestClose(sessionID: UUID? = nil, preservingContinuation: Bool = false,
+                      dismissInspector: Bool = true) {
+        if let pending = pendingInspectorReopen,
+           sessionID == nil || pending.originalSessionID == sessionID {
+            pending.read?.consent?.revoke()
+            pendingInspectorReopen = nil
+        }
         OtzariaHanlinConnectionDiagnostic.record(.closeRequested, flags: [
             .hasPresentation: presentation != nil,
             .matchingSession: presentation != nil && (sessionID == nil || presentation?.id == sessionID),
@@ -296,6 +434,8 @@ final class OtzariaHanlinChatOwner {
         presentation.revoke()
         if pendingNavigation == nil { composition.closeHanlinHostSession(presentation.identity) }
         host = nil
+        inspectorEmbedding?.requestClose(dismissOuter: dismissInspector,
+                                          preservingSource: preservingContinuation)
     }
 
     /// SwiftUI calls this after the actual owned sheet finishes dismissing.
@@ -309,11 +449,25 @@ final class OtzariaHanlinChatOwner {
         // A superseded SwiftUI callback has no ownership over this sheet or its
         // pending grant, even if the current sheet is itself already dismissing.
         guard let sessionID, let current = presentation, current.id == sessionID, !isPresented else { return }
+        // Embedded completion comes only from its exact mount after BOTH native
+        // acknowledgements. The standalone callback cannot complete that path.
+        guard inspectorEmbedding == nil else { return }
+        finishOriginalPresentation(current, mount: nil, afterOuterDismissal: true)
+    }
+
+    private func consumeDismissal(_ current: OtzariaHanlinChatSession,
+                                  closedInspector: OtzariaHanlinInspectorMount?) {
+        guard presentation === current, inspectorEmbedding === closedInspector,
+              !isPresented, presentationCompletion == nil else { return }
+        if let closedInspector, !closedInspector.completedOuterDismissal { return }
+        let sessionID = current.id
         OtzariaHanlinConnectionDiagnostic.record(.dismissAccepted)
         current.revoke()
         if pendingNavigation == nil { composition.closeHanlinHostSession(current.identity) }
         nativeSession?.finishStudyChatPresentation(sessionID)
         presentation = nil; host = nil; isPresented = false; presentedSceneID = nil
+        inspectorEmbedding = nil
+        closedInspector?.release()
         connectionAfterMount = nil
         if let noteDraft = pendingNoteDraft {
             pendingNoteDraft = nil
@@ -347,13 +501,23 @@ final class OtzariaHanlinChatOwner {
             OtzariaHanlinConnectionDiagnostic.record(.readReopenEntered, flags: [
                 .hasConsent: readReopen.consent != nil, .hasConnection: readReopen.connection != nil,
             ])
-            openConversation(conversationID: readReopen.conversationID,
-                expectedNamespace: readReopen.namespace, readReopen: readReopen)
+            if let closedInspector {
+                reopenInspector(closedInspector, sessionID: sessionID, conversationID: readReopen.conversationID,
+                    namespace: readReopen.namespace, read: readReopen)
+            } else {
+                openConversation(conversationID: readReopen.conversationID,
+                    expectedNamespace: readReopen.namespace, readReopen: readReopen)
+            }
             return
         }
         if !retired, let history = pendingHistory {
             pendingHistory = nil
-            open(conversationID: history.id, expectedNamespace: history.namespace)
+            if let closedInspector {
+                reopenInspector(closedInspector, sessionID: sessionID, conversationID: history.id,
+                    namespace: history.namespace, read: nil)
+            } else {
+                open(conversationID: history.id, expectedNamespace: history.namespace)
+            }
             return
         }
         pendingHistory = nil
@@ -390,6 +554,7 @@ final class OtzariaHanlinChatOwner {
     func retire() {
         guard !retired else { return }
         retired = true
+        pendingInspectorReopen?.read?.consent?.revoke(); pendingInspectorReopen = nil
         if let presentation { nativeSession?.finishStudyChatPresentation(presentation.id) }
         navigationTask?.cancel(); navigationTask = nil
         pendingNavigation?.cancel(); pendingNavigation = nil; pendingHistory = nil

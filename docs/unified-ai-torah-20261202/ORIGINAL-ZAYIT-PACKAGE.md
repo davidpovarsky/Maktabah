@@ -71,8 +71,17 @@ the device library digest is
 `d69d4f5f0f6a79617deaa559762c1612e259982bec5081c8f429e2d5d54225ef`;
 the simulator library digest is
 `02955b2f1a6752d05f7ae31243f01c7eac52e015932ed4b335b2ba5fca1e7c26`.
-These observations alone do not prove the binary's Rust build provenance.
-This source handoff does not adopt, alter, relabel or rebuild that artifact.
+The parent subsequently joined all five current members (123,720,582 bytes) to
+original source `99f7927e4da72f2463417f5c2de2c4d20c6aa168`, run `44661774024`,
+job `136041463406`, artifact `14595389912`. The sealed binding is
+`/mnt/development/projects/evidence/torah-pro02-20261202/zayit-existing-binary-binding.json`
+(2,711 bytes), SHA-256
+`0ceaab9d4790a50c225cc8c13cb3378c9f307703ef8342eb5b880f2ac06970a9`.
+The original Rust/Scripts/Upstream build inputs match that producer; the package's
+only later Rust-tree delta is module-map metadata. The binary is attributed to
+its original build inputs, not to that modified packaging tree. The archived
+artifact bytes were not altered or rebuilt. This provenance join does not prove
+an installed paired corpus or a successful live native query.
 
 ## Consumer construction
 
@@ -164,15 +173,18 @@ OTZARIA_ZAYIT_TEST_TEXT
 ```
 
 The test never creates a replacement Tantivy index. A skipped iOS case provides
-no original-engine acceptance. Root is the sole native runner; this source
-handoff claims no native test result. The earlier five facade tests and original
-thirteen-reader evidence remain separate, without duplicate reruns.
+no original-engine acceptance. Root is the sole native runner. Parent job
+`882db82320c5` tested public source `f09c1c68a26b95e036b2bf380025c2c74d872db2`
+(tree `e05c47f4ac68401589cc62009dae249bcfd01ea3`): the five exported-facade tests
+and absent-artifact case passed; the actual iOS engine fixture was explicitly
+skipped. All 322 admitted input files were unchanged. The original thirteen-reader
+evidence remains separate; this source lane did not rerun it.
 
 ## Remaining acceptance and limits
 
 The original checked producer locks at
 `65d0a2625b2aec09d8478b97ba9fc77d751742af`, paired producer publication,
-real App Group entitlements, binary provenance, iOS native validation and
+real App Group entitlements, iOS native validation and
 actual consumer adoption still need their own acceptance evidence.
 Opening the original engine is not a full hash of every index byte.
 The old frozen app writer is not credited as repaired.
