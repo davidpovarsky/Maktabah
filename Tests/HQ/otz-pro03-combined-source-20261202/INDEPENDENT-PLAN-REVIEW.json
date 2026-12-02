@@ -1,0 +1,559 @@
+{
+  "schema": "otz-pro03-independent-combined-source-plan-review-v1",
+  "reviewed_at": "2026-12-02T00:25:45.709294+00:00",
+  "reviewer": "OTZ-PRO-03-MiniApps",
+  "status": "PASS_PLAN_REVIEW_ONLY_NOT_EXECUTED",
+  "plan": {
+    "gcp_path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-next-r2-20261201/build/otz-pro03-combined-source-20261202/COMBINED-SOURCE-REVIEW-4e726292.json",
+    "bytes": 35140,
+    "sha256": "ccd0ce2606a19783ae8c9e10fa997053b03a91dc56fdecbabb485f73b77d7412"
+  },
+  "candidate": "4e7262920401d3cc8766b116f854404f45bf0f63",
+  "previous_application": "d747e4830a906385e19918bb919c648466ab5d4e",
+  "previous_manifest": {
+    "sha256": "8fc635ce38865e0088f307d8dcdd14f73d5d0b9b510d889e091dfb2435af0c84",
+    "bytes": 481684,
+    "component_count": 114,
+    "product_delta_count": 460
+  },
+  "actual_product_trees": {
+    "Source": "46cd26f522c395e00da95b5c3a8628a868ff1f39",
+    "Vendor": "30c26c027b258b5ef913d5a97e37459716e48fe9",
+    "Maktabah.xcodeproj": "863e6c352781598e28bc3551e406bff4bd596358",
+    "Maktabah-iOSUITests": "4e616e9d788dbe1b220c75605d5434b4964e4772"
+  },
+  "row_count": 32,
+  "canonical_coverage": true,
+  "rows": [
+    {
+      "path": "Maktabah-iOSUITests/DeepLinkedCommentaryAcceptanceTests.swift",
+      "before_matches": true,
+      "after_matches": true,
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "component": "otz_pro03_reader_ui_original_c155e91e",
+      "component_sha": "c155e91ebc164a2fa1cc962bbef483f7d1a19999",
+      "component_object_matches": true
+    },
+    {
+      "path": "Maktabah-iOSUITests/GlobalSearchNativeAcceptanceTests.swift",
+      "before_matches": true,
+      "after_matches": true,
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "component": "otz_pro03_reader_ui_original_c155e91e",
+      "component_sha": "c155e91ebc164a2fa1cc962bbef483f7d1a19999",
+      "component_object_matches": true
+    },
+    {
+      "path": "Maktabah-iOSUITests/HanlinConsumerAcceptanceTests.swift",
+      "before_matches": true,
+      "after_matches": true,
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "component": "otz_pro03_hanlin_note_consumer_ce54f3f4",
+      "component_sha": "ce54f3f4a68691289e0698ad8f37cfa95c8d4794",
+      "component_object_matches": true
+    },
+    {
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatOwner.swift",
+      "before_matches": true,
+      "after_matches": true,
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "component": "otz_pro03_hanlin_note_consumer_ce54f3f4",
+      "component_sha": "ce54f3f4a68691289e0698ad8f37cfa95c8d4794",
+      "component_object_matches": true
+    },
+    {
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift",
+      "before_matches": true,
+      "after_matches": true,
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "component": "otz_pro03_hanlin_note_consumer_ce54f3f4",
+      "component_sha": "ce54f3f4a68691289e0698ad8f37cfa95c8d4794",
+      "component_object_matches": true
+    },
+    {
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift",
+      "before_matches": true,
+      "after_matches": true,
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "component": "otz_pro03_hanlin_note_consumer_ce54f3f4",
+      "component_sha": "ce54f3f4a68691289e0698ad8f37cfa95c8d4794",
+      "component_object_matches": true
+    },
+    {
+      "path": "Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift",
+      "before_matches": true,
+      "after_matches": true,
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "component": "otz_pro03_reader_study_library_original_9ab9261f",
+      "component_sha": "9ab9261f5f145eec7f1c510fa74e9076f766ca3d",
+      "component_object_matches": true
+    },
+    {
+      "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceModels.swift",
+      "before_matches": true,
+      "after_matches": true,
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "component": "otz_pro03_reader_study_library_original_9ab9261f",
+      "component_sha": "9ab9261f5f145eec7f1c510fa74e9076f766ca3d",
+      "component_object_matches": true
+    },
+    {
+      "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift",
+      "before_matches": true,
+      "after_matches": true,
+      "adoption": "EXPLICIT_REVIEWED_MERGE"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
+      "before_matches": true,
+      "after_matches": true,
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "component": "otz_pro03_hanlin_note_consumer_ce54f3f4",
+      "component_sha": "ce54f3f4a68691289e0698ad8f37cfa95c8d4794",
+      "component_object_matches": true
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "before_matches": true,
+      "after_matches": true,
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "component": "otz_pro03_original_note_producer_adoption_4c9c7d9b",
+      "component_sha": "4c9c7d9b0f456e812c1a08d144d8647b613652dd",
+      "component_object_matches": true
+    },
+    {
+      "path": "Source/Features/Reader/Models/OpenBookOptions.swift",
+      "before_matches": true,
+      "after_matches": true,
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "component": "otz_pro03_reader_study_library_original_9ab9261f",
+      "component_sha": "9ab9261f5f145eec7f1c510fa74e9076f766ca3d",
+      "component_object_matches": true
+    },
+    {
+      "path": "Source/Features/Reader/Models/ReaderState.swift",
+      "before_matches": true,
+      "after_matches": true,
+      "adoption": "EXPLICIT_REVIEWED_MERGE"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift",
+      "before_matches": true,
+      "after_matches": true,
+      "adoption": "EXPLICIT_REVIEWED_MERGE"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+iOS.swift",
+      "before_matches": true,
+      "after_matches": true,
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "component": "otz_pro03_reader_study_library_original_9ab9261f",
+      "component_sha": "9ab9261f5f145eec7f1c510fa74e9076f766ca3d",
+      "component_object_matches": true
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift",
+      "before_matches": true,
+      "after_matches": true,
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "component": "otz_pro03_original_mac_reader_9aca10eb",
+      "component_sha": "9aca10eb80315dfe4013268f0a96c44466e89e90",
+      "component_object_matches": true
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+      "before_matches": true,
+      "after_matches": true,
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "component": "otz_pro03_original_mac_reader_9aca10eb",
+      "component_sha": "9aca10eb80315dfe4013268f0a96c44466e89e90",
+      "component_object_matches": true
+    },
+    {
+      "path": "Source/Features/Reader/macOS/IbarotTextVC.swift",
+      "before_matches": true,
+      "after_matches": true,
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "component": "otz_pro03_original_mac_reader_9aca10eb",
+      "component_sha": "9aca10eb80315dfe4013268f0a96c44466e89e90",
+      "component_object_matches": true
+    },
+    {
+      "path": "Source/Features/Search/macOS/OptionSearchPopover.swift",
+      "before_matches": true,
+      "after_matches": true,
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "component": "otz_pro03_original_mac_reader_9aca10eb",
+      "component_sha": "9aca10eb80315dfe4013268f0a96c44466e89e90",
+      "component_object_matches": true
+    },
+    {
+      "path": "Source/Features/Search/macOS/OptionSearchVC.swift",
+      "before_matches": true,
+      "after_matches": true,
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "component": "otz_pro03_original_mac_reader_9aca10eb",
+      "component_sha": "9aca10eb80315dfe4013268f0a96c44466e89e90",
+      "component_object_matches": true
+    },
+    {
+      "path": "Source/LibraryBackend/BackendCoordinator.swift",
+      "before_matches": true,
+      "after_matches": true,
+      "adoption": "EXPLICIT_REVIEWED_MERGE"
+    },
+    {
+      "path": "Source/LibraryBackend/LibraryBackendProtocols.swift",
+      "before_matches": true,
+      "after_matches": true,
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "component": "otz_pro03_reader_study_library_original_9ab9261f",
+      "component_sha": "9ab9261f5f145eec7f1c510fa74e9076f766ca3d",
+      "component_object_matches": true
+    },
+    {
+      "path": "Source/LibraryBackend/MaktabahBackendAdapter.swift",
+      "before_matches": true,
+      "after_matches": true,
+      "adoption": "EXPLICIT_REVIEWED_MERGE"
+    },
+    {
+      "path": "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyAnnotatedText.swift",
+      "before_matches": true,
+      "after_matches": true,
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "component": "otz_pro03_reader_study_library_original_9ab9261f",
+      "component_sha": "9ab9261f5f145eec7f1c510fa74e9076f766ca3d",
+      "component_object_matches": true
+    },
+    {
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift",
+      "before_matches": true,
+      "after_matches": true,
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "component": "otz_pro03_reader_study_library_original_9ab9261f",
+      "component_sha": "9ab9261f5f145eec7f1c510fa74e9076f766ca3d",
+      "component_object_matches": true
+    },
+    {
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift",
+      "before_matches": true,
+      "after_matches": true,
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "component": "otz_pro03_reader_study_library_original_9ab9261f",
+      "component_sha": "9ab9261f5f145eec7f1c510fa74e9076f766ca3d",
+      "component_object_matches": true
+    },
+    {
+      "path": "Source/Localizable.xcstrings",
+      "before_matches": true,
+      "after_matches": true,
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "component": "otz_pro03_hanlin_note_localization_c7ee0f30",
+      "component_sha": "c7ee0f301226d46ac34ca976de50ed8ca2126e94",
+      "component_object_matches": true
+    },
+    {
+      "path": "Source/Otzaria/Storage/ITorahSharedContainer.swift",
+      "before_matches": true,
+      "after_matches": true,
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "component": "otz_pro03_original_library_journal_43cb5e45",
+      "component_sha": "43cb5e458cd403dcf6e14b6159c28e7d52903248",
+      "component_object_matches": true
+    },
+    {
+      "path": "Source/UI/iOS/Managers/iOSNavigationManager.swift",
+      "before_matches": true,
+      "after_matches": true,
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "component": "otz_pro03_reader_study_library_original_9ab9261f",
+      "component_sha": "9ab9261f5f145eec7f1c510fa74e9076f766ca3d",
+      "component_object_matches": true
+    },
+    {
+      "path": "Source/UI/iOS/Managers/iOSReaderSessionManager.swift",
+      "before_matches": true,
+      "after_matches": true,
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "component": "otz_pro03_reader_study_library_original_9ab9261f",
+      "component_sha": "9ab9261f5f145eec7f1c510fa74e9076f766ca3d",
+      "component_object_matches": true
+    },
+    {
+      "path": "Source/UI/macOS/TextView/IbarotTextView.swift",
+      "before_matches": true,
+      "after_matches": true,
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "component": "otz_pro03_original_mac_reader_9aca10eb",
+      "component_sha": "9aca10eb80315dfe4013268f0a96c44466e89e90",
+      "component_object_matches": true
+    },
+    {
+      "path": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "before_matches": true,
+      "after_matches": true,
+      "adoption": "EXPLICIT_REVIEWED_MERGE"
+    }
+  ],
+  "new_components": {
+    "otz_pro03_hanlin_note_consumer_ce54f3f4": {
+      "sha": "ce54f3f4a68691289e0698ad8f37cfa95c8d4794",
+      "is_actual_ancestor": true,
+      "new_name": true,
+      "actual_parents": [
+        "60a4abac0ffe27cba45ad45ab139e6869f2afa76"
+      ]
+    },
+    "otz_pro03_hanlin_note_localization_c7ee0f30": {
+      "sha": "c7ee0f301226d46ac34ca976de50ed8ca2126e94",
+      "is_actual_ancestor": true,
+      "new_name": true,
+      "actual_parents": [
+        "0da61b526ae376adc5727626101979aff9f6c434"
+      ]
+    },
+    "otz_pro03_original_library_journal_43cb5e45": {
+      "sha": "43cb5e458cd403dcf6e14b6159c28e7d52903248",
+      "is_actual_ancestor": true,
+      "new_name": true,
+      "actual_parents": [
+        "b7079eece5ff9facf88eaa760af90c2b762d6ca9"
+      ]
+    },
+    "otz_pro03_original_mac_reader_9aca10eb": {
+      "sha": "9aca10eb80315dfe4013268f0a96c44466e89e90",
+      "is_actual_ancestor": true,
+      "new_name": true,
+      "actual_parents": [
+        "9ab9261f5f145eec7f1c510fa74e9076f766ca3d"
+      ]
+    },
+    "otz_pro03_original_note_producer_adoption_4c9c7d9b": {
+      "sha": "4c9c7d9b0f456e812c1a08d144d8647b613652dd",
+      "is_actual_ancestor": true,
+      "new_name": true,
+      "actual_parents": [
+        "b0fa2de623e243d21d8ea68a16d1b68f72eba354"
+      ]
+    },
+    "otz_pro03_reader_study_library_original_9ab9261f": {
+      "sha": "9ab9261f5f145eec7f1c510fa74e9076f766ca3d",
+      "is_actual_ancestor": true,
+      "new_name": true,
+      "actual_parents": [
+        "18978dc640b71a58b8f9c6cec235d5dfc512dd0e"
+      ]
+    },
+    "otz_pro03_reader_ui_original_c155e91e": {
+      "sha": "c155e91ebc164a2fa1cc962bbef483f7d1a19999",
+      "is_actual_ancestor": true,
+      "new_name": true,
+      "actual_parents": [
+        "47d60843957ebdecd5cb35838cd210dbf323d988"
+      ]
+    }
+  },
+  "retained_components": {
+    "count": 114,
+    "all_original_name_sha_pairs_preserved": true,
+    "old_map_sha256": "eb771f24cb26490e186de43a8725a20396997e9c410eae7d772d3fc033b01e37",
+    "expected_total_after_preparation": 121,
+    "expected_map_sha256": "8bd3054d9a51c97831920b57a3de212680abb00b032961b688eccbf2ff463a77"
+  },
+  "historical_rows": {
+    "old_total_rows": 460,
+    "new_total_rows": 465,
+    "added_historical_rows": [
+      "Source/Features/Reader/Models/OpenBookOptions.swift",
+      "Source/Features/Reader/ViewModel/Extensions/Reader+iOS.swift",
+      "Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift",
+      "Source/Features/Reader/macOS/IbarotTextVC.swift",
+      "Source/Features/Search/macOS/OptionSearchPopover.swift"
+    ],
+    "removed_historical_rows": [],
+    "unaffected_historical_rows": 433
+  },
+  "explicit_compositions": {
+    "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift": {
+      "object": {
+        "mode": "100644",
+        "kind": "blob",
+        "object": "1aa79fec07e5b65d59c7eb9fa4413ca418e2bce0",
+        "bytes": 84828,
+        "sha256": "70865ea4e5fbce141a54a0af2d6ac9a738f0eb83007187a05713a15b65111a50"
+      },
+      "equals_b0fa": true
+    },
+    "Source/Features/Reader/Models/ReaderState.swift": {
+      "object": {
+        "mode": "100644",
+        "kind": "blob",
+        "object": "fe975ab7c800265e637f0c12447ab2aa8a347874",
+        "bytes": 7474,
+        "sha256": "32e78875a4a88db9a0bc07d0032ef94156ba51bca9311e68b7c9d22c8691e6c8"
+      },
+      "equals_b0fa": true
+    },
+    "Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift": {
+      "object": {
+        "mode": "100644",
+        "kind": "blob",
+        "object": "02200f3d9a20bfb880509dafecf8e5d83b3427c9",
+        "bytes": 22382,
+        "sha256": "2030091772d9493172fbd97b45367217b07d8be6c37d2dbd99c5f5621867549a"
+      },
+      "equals_b0fa": false,
+      "original_matches": 1,
+      "exact_owner_plus_try": true
+    },
+    "Source/LibraryBackend/BackendCoordinator.swift": {
+      "object": {
+        "mode": "100644",
+        "kind": "blob",
+        "object": "3a9ce90473b3489971cb83bdfccd8952efc19e4e",
+        "bytes": 39203,
+        "sha256": "1b32bd31bec9740a8a9322e6a904f525c19e0528b9ed101902eb796852d18a47"
+      },
+      "equals_b0fa": true
+    },
+    "Source/LibraryBackend/MaktabahBackendAdapter.swift": {
+      "object": {
+        "mode": "100644",
+        "kind": "blob",
+        "object": "a9cfb46a318716dd67e225cb628f683a052b13b4",
+        "bytes": 15008,
+        "sha256": "a28657a242218da814f5a1825f2c8ae60405ff088836fd4baefc380e0b095052"
+      },
+      "equals_b0fa": true
+    },
+    "Source/ZayitSearch/UnifiedSearchSessionController.swift": {
+      "object": {
+        "mode": "100644",
+        "kind": "blob",
+        "object": "e4b01799608ac986fc52320ce78f0179b1aa2a0c",
+        "bytes": 38838,
+        "sha256": "5510458c0ee1d932dadd960faaee915b66aa614b261b88c6d1179f8f8553f6c8"
+      },
+      "equals_b0fa": true
+    }
+  },
+  "note_producer_attribution": [
+    "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
+  ],
+  "preserved_trees": {
+    "Vendor": {
+      "before": "30c26c027b258b5ef913d5a97e37459716e48fe9",
+      "after": "30c26c027b258b5ef913d5a97e37459716e48fe9",
+      "equal": true
+    },
+    "Maktabah.xcodeproj": {
+      "before": "863e6c352781598e28bc3551e406bff4bd596358",
+      "after": "863e6c352781598e28bc3551e406bff4bd596358",
+      "equal": true
+    },
+    "Maktabah-iOSNativeTests": {
+      "before": "e758f3ac4dc7118f33e8cf4beb149d52159c3a2b",
+      "after": "e758f3ac4dc7118f33e8cf4beb149d52159c3a2b",
+      "equal": true
+    }
+  },
+  "unchanged_contracts": {
+    "hanlin_source": "9bcdecfc829d446a773a78b249e894e204b1bcaa",
+    "swift_ai_sdk_source": "abf0921c6e89e6521cc2b510ff11016b45a0ef08",
+    "native_qualified": false,
+    "preserved_build_inputs_canonical_sha256": "367149f9f2410551dafb52eb7635206af559940ca77e95082b3318a569553da8",
+    "preserved_historical_receipts": {
+      "Scripts/CI/runtime27-final-source-composition.inputs.json": "36d14ddf2b9c7cb594e0cc982acb1f0d8e69b808d3c5868876b9fe79d2c994b0",
+      "Scripts/CI/runtime27-original-editor-mac-source.inputs.json": "f58d3421dcec46d89c7de6d2cbf58a9c2a5178990631462ac5fce2fd6f458849",
+      "docs/hq-integration/mac-execution-20261124/SHARED_SOURCE.json": "ca09fffa74dfe026d36a424acc83f0287e12ee3f2697c4a5b2b67537f707d1ea"
+    }
+  },
+  "vendor_reference_unchanged": true,
+  "build_input_updates": {},
+  "localization": {
+    "previous_count": 806,
+    "new_count": 808,
+    "prior_entries_identical": true,
+    "added_keys": [
+      "Prepare note draft",
+      "The note draft could not be opened for the original reader selection."
+    ]
+  },
+  "original_helpers": {
+    "Scripts/CI/prepare-system-phase-source.py": {
+      "bytes": 13771,
+      "sha256": "f477fadf40e981f79e85326bbdaa143e4243c3fb711583700dc10b25331feaad",
+      "working_equal": true
+    },
+    "Scripts/CI/final_integration_source.py": {
+      "bytes": 52757,
+      "sha256": "f5185dd3ebde805bf50b7eb026d73d1d8d88a6c9382977f382658fb782042d55",
+      "working_equal": true
+    }
+  },
+  "profiles": {
+    "Scripts/CI/reader-full-v32-ui-observation.inputs.json": {
+      "existing_input_count": 56,
+      "new_provenance_paths_needed": [],
+      "unique_inputs": true,
+      "selected_case_ids": [
+        "FaithfulProductionReleaseTests/testTwentyOriginalFullV32ReaderOpensAndForcedRelaunch",
+        "FaithfulProductionReleaseTests/testOriginalFullV32InspectorRelationshipScalesAndReturn"
+      ],
+      "source_status": "R2_SOURCE_FROZEN_NEW_NATIVE_ACCEPTANCE_REQUIRED"
+    },
+    "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
+      "existing_input_count": 78,
+      "new_provenance_paths_needed": [],
+      "unique_inputs": true,
+      "selected_case_ids": [
+        "FaithfulProductionReleaseTests/testTwentyOriginalFullV40ReaderOpensAndForcedRelaunch",
+        "FaithfulProductionReleaseTests/testOriginalFullV40InspectorRelationshipScalesAndReturn"
+      ],
+      "source_status": "R2_SOURCE_FROZEN_NEW_NATIVE_ACCEPTANCE_REQUIRED"
+    }
+  },
+  "preparer_source_review": [
+    "Requires the exact clean reviewed HEAD and hash-bound external plan before any write.",
+    "Only adds fresh immutable component names; existing114 attribution pairs are not overwritten.",
+    "Checks every changed product/native path and owner object; rebuilds complete historical full-index patches and component-object maps.",
+    "Preserves prior source manifest by exact object/hash reference and retains existing historical receipt and SDK/resource/corpus contracts.",
+    "Writes six existing metadata/receipt paths: manifest, build binding, test-additions project review, two observation profiles, phase receipt.",
+    "Updates profile fingerprints from staged exact metadata or committed current source; profile paths cannot recursively depend on themselves. Existing selectors, corpus, inspector cardinalities, relaunch requirements and runtime-zero claims are untouched.",
+    "Original f518 source verifier remains required after root commits prepared metadata. This independent review did not execute it."
+  ],
+  "execution": {
+    "preparer_executed": false,
+    "original_source_gate_executed": false,
+    "tests_rerun": 0,
+    "native_executions": 0,
+    "root_edits": 0,
+    "product_edits": 0,
+    "signing_or_upload": false
+  },
+  "excluded_or_open": [
+    "Combined App and runtime qualification remain open; no source plan converts historical component evidence into current native acceptance.",
+    "Original9bc/Hanlin and existing first38d Debug admission remain separately guarded; this plan makes no SDK admission/signature claim.",
+    "Actionc908 resolver repair, A2UI/SDK4f, R3-R6 and checked-lock/shared-editor successors are excluded.",
+    "94bf is a separately reviewed test handoff and not adopted by this plan."
+  ],
+  "audit_files": {
+    "COMBINED-SOURCE-REVIEW-4e726292.json": {
+      "bytes": 35140,
+      "sha256": "ccd0ce2606a19783ae8c9e10fa997053b03a91dc56fdecbabb485f73b77d7412"
+    },
+    "PLAN_SOURCE_AUDIT.json": {
+      "bytes": 58098,
+      "sha256": "57b1b9088c73065441776af362bf9d2c1f2a203c1cff90dbd59eea4e0d9722d3"
+    },
+    "COMPLETENESS_AUDIT.json": {
+      "bytes": 2477,
+      "sha256": "e6d2be13b41c1d98fe56b5812bacbcfb6a5057cc33f2aa87fe51b1b565dbd012"
+    },
+    "ORIGINAL_HELPERS.json": {
+      "bytes": 70336,
+      "sha256": "88953a6d0e9465e0ea76d594084cf4fd71f293c154b11692b23f2d1300971262"
+    }
+  }
+}

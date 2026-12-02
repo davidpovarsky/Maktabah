@@ -1,0 +1,24 @@
+fatal: bad object a0e3b05df9d914cc886b843524915c509f70a852:Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/Maktabah-otz-pro03-next-r2-20261201/Scripts/CI/prepare-system-phase-source.py", line 257, in <module>
+    main()
+  File "/mnt/development/projects/worktrees/Maktabah-otz-pro03-next-r2-20261201/Scripts/CI/prepare-system-phase-source.py", line 253, in main
+    Preparation(args.root, args.review, args.review_sha256).prepare()
+  File "/mnt/development/projects/worktrees/Maktabah-otz-pro03-next-r2-20261201/Scripts/CI/prepare-system-phase-source.py", line 157, in prepare
+    name: self.object(revision, path)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/worktrees/Maktabah-otz-pro03-next-r2-20261201/Scripts/CI/prepare-system-phase-source.py", line 86, in object
+    return self.binding["source_object"](self.root, revision, path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/worktrees/Maktabah-otz-pro03-next-r2-20261201/Scripts/CI/final_integration_source.py", line 83, in source_object
+    raw = git(root, "show", revision + ":" + path)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/worktrees/Maktabah-otz-pro03-next-r2-20261201/Scripts/CI/final_integration_source.py", line 49, in git
+    return subprocess.check_output(["git", *args], cwd=root, timeout=90)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'a0e3b05df9d914cc886b843524915c509f70a852:Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift']' returned non-zero exit status 128.

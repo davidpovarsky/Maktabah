@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_0bbdd744d0a5",
+    "type": "job_result",
+    "source": "script_run@host_d9371d7904a92eba",
+    "severity": "info",
+    "tool": "script_run",
+    "host": "host_d9371d7904a92eba",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": 1796171952.831708,
+    "started_at": "2026-12-02T00:39:12.867578+00:00",
+    "finished_at": "2026-12-02T00:41:46.552485+00:00",
+    "duration_s": 153.68,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 900,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"invocation\": \"/mnt/development/projects/worktrees/Maktabah-otz-pro03-next-r2-20261201/build/otz-pro03-combined-source-20261202/COMBINED-SOURCE-GATE-INVOKED.py\", \"bytes\": 4442, \"sha256\": \"d30e5575ca6a392f620a4a1a5ff91fc9bc60bf4773bc11859b2592a2bd868331\"}\n{\"head\": \"6383060db961e5e881e4c1fe2ca9e55876b77907\", \"application_source\": \"4e7262920401d3cc8766b116f854404f45bf0f63\", \"started_at\": 1796171953.0592194, \"source_only\": true, \"native_executions\": 0, \"sdk_admission_granted\": false, \"status\": \"PASS\", \"manifest_sha256\": \"6a84cfb4d25e260cc2d4097a2d1fb6db9caffc9e83d9c1993d105c5cb6558ec0\", \"original_result_sha256\": \"6e666e63639a7fd4e8e245a4863485f497a5f630bf9d084ff8b55e93ce29b2a4\", \"source_rows\": 465, \"new_native_build_required\": true, \"native_stageb_qualified\": false, \"original_verifier_sha256\": \"f5185dd3ebde805bf50b7eb026d73d1d8d88a6c9382977f382658fb782042d55\", \"finished_at\": 1796172106.5139117, \"materialized_original_inputs\": 9}"
+  }
+}

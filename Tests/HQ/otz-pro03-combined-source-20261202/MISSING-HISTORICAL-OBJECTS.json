@@ -1,0 +1,55 @@
+{
+  "candidate": "4e7262920401d3cc8766b116f854404f45bf0f63",
+  "components": 121,
+  "paths": 32,
+  "unique_objects": 167,
+  "missing": [
+    {
+      "object": "79ec29212d736192fc40f81cf04f0e618d851ca9",
+      "references": [
+        {
+          "component": "reviewed_vendor_semantics_a0e3b05d",
+          "revision": "a0e3b05df9d914cc886b843524915c509f70a852",
+          "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift",
+          "mode": "100644"
+        }
+      ]
+    },
+    {
+      "object": "95e7c656e6089c7984e4fa58829d87fc95cfcf5b",
+      "references": [
+        {
+          "component": "reviewed_vendor_semantics_a0e3b05d",
+          "revision": "a0e3b05df9d914cc886b843524915c509f70a852",
+          "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
+          "mode": "100644"
+        }
+      ]
+    },
+    {
+      "object": "5f6025a293e23ee420aebccbad716153cdd2f401",
+      "references": [
+        {
+          "component": "reviewed_vendor_semantics_a0e3b05d",
+          "revision": "a0e3b05df9d914cc886b843524915c509f70a852",
+          "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+          "mode": "100644"
+        }
+      ]
+    },
+    {
+      "object": "cd203b75868d3f3a71c2630488d53ce1ec991876",
+      "references": [
+        {
+          "component": "reviewed_vendor_semantics_a0e3b05d",
+          "revision": "a0e3b05df9d914cc886b843524915c509f70a852",
+          "path": "Source/UI/iOS/Managers/iOSNavigationManager.swift",
+          "mode": "100644"
+        }
+      ]
+    }
+  ],
+  "count": 4,
+  "observed_at": 1796171500.8897614,
+  "status": ""
+}

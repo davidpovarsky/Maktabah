@@ -1,0 +1,53 @@
+{
+  "source": "4e7262920401d3cc8766b116f854404f45bf0f63",
+  "started_at": 1796171726.3668509,
+  "native_executions": 0,
+  "sdk_admission_granted": false,
+  "returncode": 0,
+  "status": "PASS",
+  "changed_paths": [
+    "Scripts/CI/final-integration-source.inputs.json",
+    "Scripts/CI/hq-stage2-focused-apple.inputs.json",
+    "Scripts/CI/hq-stage2-otzaria-test-additions.json",
+    "Scripts/CI/reader-full-v32-ui-observation.inputs.json",
+    "Scripts/CI/reader-full-v40-ui-observation.inputs.json",
+    "Tests/HQ/system-integration/release/phase-source/r2-prepared.json"
+  ],
+  "files": {
+    "Scripts/CI/final-integration-source.inputs.json": {
+      "bytes": 669412,
+      "sha256": "6a84cfb4d25e260cc2d4097a2d1fb6db9caffc9e83d9c1993d105c5cb6558ec0"
+    },
+    "Scripts/CI/hq-stage2-focused-apple.inputs.json": {
+      "bytes": 5317,
+      "sha256": "ba66848398059fbc68af4cf22f52423c7f4e49c258e6e8d65457cbaeabead049"
+    },
+    "Scripts/CI/hq-stage2-otzaria-test-additions.json": {
+      "bytes": 26794,
+      "sha256": "5b0f024d392dfa65b3783104f10704967779947fdef3f42661c55326edf7ccf5"
+    },
+    "Scripts/CI/reader-full-v32-ui-observation.inputs.json": {
+      "bytes": 14620,
+      "sha256": "bed1c23f0c9906fcd3fcab2f14a84c11bffd0c15f2bfacce70b0de249832dcf4"
+    },
+    "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
+      "bytes": 19066,
+      "sha256": "b3c9bcaa20d2466e8c11398f2e0c23f6856f220d556932fcf9d79b98c472a475"
+    },
+    "Tests/HQ/system-integration/release/phase-source/r2-prepared.json": {
+      "bytes": 37880,
+      "sha256": "e8cd4c025e87bf9381e5905a6a8cb033a9e319997d651f8a2a9de2491c98923d"
+    }
+  },
+  "finished_at": 1796171883.179382,
+  "logs": {
+    "STDOUT.txt": {
+      "bytes": 224,
+      "sha256": "6b2abdbde1cfa0a8a0063d710c0d9c6656f87528db8b1ccd70056560ee850fe4"
+    },
+    "STDERR.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

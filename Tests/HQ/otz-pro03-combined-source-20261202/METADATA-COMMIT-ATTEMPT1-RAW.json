@@ -1,0 +1,15 @@
+{
+  "ok": false,
+  "interpreter": "python3",
+  "sudo": false,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_b21ad2d404f34d23af239fde4dcb63fa/script.py"
+  ],
+  "output": "The following paths and/or pathspecs matched paths that exist\noutside of your sparse-checkout definition, so will not be\nupdated in the index:\nTests/HQ/system-integration/release/phase-source/r2-prepared.json\nhint: If you intend to update such entries, try one of the following:\nhint: * Use the --sparse option.\nhint: * Disable or modify the sparsity rules.\nhint: Disable this message with \"git config advice.updateSparsePath false\"\nTraceback (most recent call last):\n  File \"<string>\", line 20, in <module>\n  File \"<string>\", line 5, in g\n  File \"/usr/lib/python3.12/subprocess.py\", line 466, in check_output\n    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['git', '-c', 'gc.auto=0', '-C', '/mnt/development/projects/worktrees/Maktabah-otz-pro03-next-r2-20261201', 'add', '--', 'Scripts/CI/final-integration-source.inputs.json', 'Scripts/CI/hq-stage2-focused-apple.inputs.json', 'Scripts/CI/hq-stage2-otzaria-test-additions.json', 'Scripts/CI/reader-full-v32-ui-observation.inputs.json', 'Scripts/CI/reader-full-v40-ui-observation.inputs.json', 'Tests/HQ/system-integration/release/phase-source/r2-prepared.json']' returned non-zero exit status 1.",
+  "duration": 0.68,
+  "returncode": 1,
+  "hub_request_id": "hreq_27ba402df5a6483f"
+}

@@ -1,0 +1,22 @@
+{
+  "candidate": "4e7262920401d3cc8766b116f854404f45bf0f63",
+  "components": 121,
+  "explicit_paths": 10,
+  "unique_objects": 60,
+  "missing": [
+    {
+      "object": "79ec29212d736192fc40f81cf04f0e618d851ca9",
+      "references": [
+        {
+          "component": "reviewed_vendor_semantics_a0e3b05d",
+          "revision": "a0e3b05df9d914cc886b843524915c509f70a852",
+          "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift",
+          "mode": "100644"
+        }
+      ]
+    }
+  ],
+  "count": 1,
+  "observed_at": 1796171529.6226792,
+  "status": ""
+}

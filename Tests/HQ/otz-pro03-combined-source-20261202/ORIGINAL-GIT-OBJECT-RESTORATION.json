@@ -1,0 +1,107 @@
+{
+  "after": {
+    "bare_head_sha256": "fe42c0605139c6208651e5ccf2ea40371fce94cfa4b5bd1e598f46a4eff53bd2",
+    "config_sha256": "ad73d711f375f4ca1e3f7bac79ab23d959517c7f5b9c965ce5e951718118d22c",
+    "head": "4e7262920401d3cc8766b116f854404f45bf0f63",
+    "index_path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/Maktabah-portable.git/worktrees/Maktabah-otz-pro03-next-r2-20261201/index",
+    "index_sha256": "76b1e2cfb5dad89144d3738c2a1ce6c78dec090d417f07bf0fc61f783d91e6bc",
+    "refs_sha256": "637c32509c45f41de695a1ae59e880b9c973e89cc01509ebbfe67da878e921b1",
+    "status": ""
+  },
+  "before": {
+    "bare_head_sha256": "fe42c0605139c6208651e5ccf2ea40371fce94cfa4b5bd1e598f46a4eff53bd2",
+    "config_sha256": "ad73d711f375f4ca1e3f7bac79ab23d959517c7f5b9c965ce5e951718118d22c",
+    "head": "4e7262920401d3cc8766b116f854404f45bf0f63",
+    "index_path": "/mnt/development/projects/otzaria-portable-source-stage-20261201/Maktabah-portable.git/worktrees/Maktabah-otz-pro03-next-r2-20261201/index",
+    "index_sha256": "76b1e2cfb5dad89144d3738c2a1ce6c78dec090d417f07bf0fc61f783d91e6bc",
+    "refs_sha256": "637c32509c45f41de695a1ae59e880b9c973e89cc01509ebbfe67da878e921b1",
+    "status": ""
+  },
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "--git-dir",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/Maktabah-portable.git",
+        "index-pack",
+        "--strict",
+        "--stdin"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "pack\td91122c5e38e9b709c8271f83535cf7243988912\n"
+    }
+  ],
+  "common_git_dir": "/mnt/development/projects/otzaria-portable-source-stage-20261201/Maktabah-portable.git",
+  "config_unchanged": true,
+  "finished_at": "2026-12-02T00:35:05.903132+00:00",
+  "index_unchanged": true,
+  "native_commands": 0,
+  "objects_after": [
+    {
+      "bytes": 77004,
+      "oid": "79ec29212d736192fc40f81cf04f0e618d851ca9",
+      "original_path_mapping_verified": true,
+      "sha256": "48e518d7b7ab39a6b9ee4cc2ab6093667d3e071d44a39799dc908cd233cd1ae4",
+      "source_path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift",
+      "source_revision": "a0e3b05df9d914cc886b843524915c509f70a852"
+    },
+    {
+      "bytes": 265535,
+      "oid": "95e7c656e6089c7984e4fa58829d87fc95cfcf5b",
+      "original_path_mapping_verified": true,
+      "sha256": "326e52be2ba28577819ebab557fda886c39a9de95f8aad2010309feb2a89ae61",
+      "source_path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
+      "source_revision": "a0e3b05df9d914cc886b843524915c509f70a852"
+    },
+    {
+      "bytes": 158545,
+      "oid": "5f6025a293e23ee420aebccbad716153cdd2f401",
+      "original_path_mapping_verified": true,
+      "sha256": "48055b6e6c2b991391332c5534dcfdbe011bfed9d0d4d85a1bdc0b16c6fe16ff",
+      "source_path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "source_revision": "a0e3b05df9d914cc886b843524915c509f70a852"
+    },
+    {
+      "bytes": 52788,
+      "oid": "cd203b75868d3f3a71c2630488d53ce1ec991876",
+      "original_path_mapping_verified": true,
+      "sha256": "c9a920f60bd20c804628be8410a6563d24543d9ff00b412ce1b721ee3ef8d23d",
+      "source_path": "Source/UI/iOS/Managers/iOSNavigationManager.swift",
+      "source_revision": "a0e3b05df9d914cc886b843524915c509f70a852"
+    }
+  ],
+  "objects_before": [
+    "79ec29212d736192fc40f81cf04f0e618d851ca9 missing",
+    "95e7c656e6089c7984e4fa58829d87fc95cfcf5b missing",
+    "5f6025a293e23ee420aebccbad716153cdd2f401 missing",
+    "cd203b75868d3f3a71c2630488d53ce1ec991876 missing"
+  ],
+  "original_audits": [
+    {
+      "bytes": 1688,
+      "path": "/mnt/development/projects/evidence/otz-pro03-debug-sdk-20261201/historical-git-objects-a0e-20261202/MISSING-HISTORICAL-OBJECTS.json",
+      "sha256": "81bbb5916f78a86f0dfc68672a02dba3c190f58bbe0fddcf2142a43479270857"
+    },
+    {
+      "bytes": 588,
+      "path": "/mnt/development/projects/evidence/otz-pro03-debug-sdk-20261201/historical-git-objects-a0e-20261202/MISSING-FULL-COMPOSITION-OBJECTS.json",
+      "sha256": "3b023fd019ff3f6dbc41fa8b8bd1f75587e88cb630b53e7c5f72d3d58b0d5b3e"
+    }
+  ],
+  "pack": {
+    "bytes": 95030,
+    "git_sha1": "d91122c5e38e9b709c8271f83535cf7243988912",
+    "object_count": 4,
+    "only_full_blobs": true,
+    "sha256": "6a7c34ef7d61d7c4d1c0519fdef70b7bbf0e79fbaab0bdc3351d03093e1bc023"
+  },
+  "preparer_executions": 0,
+  "refs_unchanged": true,
+  "schema": "otz-pro03-exact-historical-git-object-import/1",
+  "started_at": "2026-12-02T00:35:05.514208+00:00",
+  "status": "FOUR_ORIGINAL_BLOBS_RESTORED_AND_READBACK_VERIFIED",
+  "uid": 1000,
+  "worktree_head_and_clean_status_unchanged": true,
+  "worktree_observed": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-next-r2-20261201"
+}

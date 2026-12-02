@@ -1,0 +1,21 @@
+{
+  "source": "4e7262920401d3cc8766b116f854404f45bf0f63",
+  "started_at": 1796171408.8313017,
+  "native_executions": 0,
+  "sdk_admission_granted": false,
+  "returncode": 1,
+  "status": "FAIL",
+  "error": "AssertionError: Original preparer failed; raw stdout/stderr retained",
+  "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 29, in <module>\nAssertionError: Original preparer failed; raw stdout/stderr retained\n",
+  "finished_at": 1796171427.2346995,
+  "logs": {
+    "STDOUT.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "STDERR.txt": {
+      "bytes": 2098,
+      "sha256": "90045c85aa5cb1f17b5fb55bbe58dcdc6850ff95f87b37ffd3d8615b487e37f0"
+    }
+  }
+}
