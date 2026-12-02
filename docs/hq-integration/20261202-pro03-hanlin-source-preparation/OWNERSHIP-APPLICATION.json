@@ -1,0 +1,12 @@
+{
+  "recorded_at": "2026-12-02T06:36:49.933490+00:00",
+  "source_commit": "fd854b89f80ac9bf3f2d3cb1db67282759bd4dba",
+  "source_postimage_sha256": "c5a21167d0193e8e992e3a34575621bb50956ced0aa413d57f7ce80d826f1dae",
+  "supersedes_closing_ownership_sentence_in": "HANDOFF.md",
+  "prior_handoff_sha256": "12a120144698a728e080c1fd0fe4f1097d107e3a0a1b8335a94574fa446f5f5e",
+  "clarification": "OTZ-PRO-03 owns intermediate candidate integration/intake and its one App executor. Unified Documents PRO-03 remains sole final shared merger and sole three-app publisher. Shared branch merges/final release retain that agreed coordination.",
+  "original_review_addendum": "/mnt/development/projects/evidence/otz-pro03-debug-sdk-20261201/independent-hanlin-source-preparation-review-20261202-ownership-addendum/OWNERSHIP-CLARIFICATION.md",
+  "original_review_addendum_sha256": "aac1349f13110412cb39b00409f7903e60563428fca3678f2e10513114feacde",
+  "source_or_acceptance_changes": false,
+  "controls_rerun": false
+}

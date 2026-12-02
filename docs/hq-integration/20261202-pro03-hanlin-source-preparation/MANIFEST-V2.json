@@ -1,0 +1,20 @@
+{
+  "schema": "otz-pro03-hanlin-source-preparation-ownership-addendum-v2",
+  "unchanged_original_manifest": {
+    "path": "docs/hq-integration/20261202-pro03-hanlin-source-preparation/MANIFEST.json",
+    "bytes": 5511,
+    "sha256": "0a65b98dabfc0314ec59fe77337d147164ab4bc58022ef67139ddf883c36530e"
+  },
+  "added_files": [
+    {
+      "path": "docs/hq-integration/20261202-pro03-hanlin-source-preparation/OWNERSHIP-CLARIFICATION.md",
+      "bytes": 837,
+      "sha256": "aac1349f13110412cb39b00409f7903e60563428fca3678f2e10513114feacde"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-hanlin-source-preparation/OWNERSHIP-APPLICATION.json",
+      "bytes": 1002,
+      "sha256": "1d79c5e155cdc08623c12e67cf1925307a8925ff4189202030235b515b7d9ef6"
+    }
+  ]
+}
