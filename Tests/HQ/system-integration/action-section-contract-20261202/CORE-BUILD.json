@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "OtzariaActionCore.o": "dedf26a556bbf2f601bb72a5762bb2e00055e136ffe9b02401a3ce89f0865197",
+    "OtzariaActionCore.swiftmodule/Project/x86_64-unknown-linux-gnu.swiftsourceinfo": "6b2f6b1c73db9629805f0e2584a7bbf895941e8dec8fa71ff084b3819341de93",
+    "OtzariaActionCore.swiftmodule/x86_64-unknown-linux-gnu.swiftdoc": "d9ab394b5b52e798df6a478015d63ee9f4c7c2cf78e3e93bce1114546bc6e136",
+    "OtzariaActionCore.swiftmodule/x86_64-unknown-linux-gnu.swiftmodule": "cb0738e5b096c2e69195d8828536bd5567a0fbc8da3c520716567f94f8404ca0",
+    "OtzariaActionCore_OtzariaActionCore.bundle/Info.plist": "5b1ec795a95ab9085dac85595695113ef7ae21cae8d1d5083379f03ad19d077d",
+    "OtzariaActionCore_OtzariaActionCore.bundle/action-catalog.v1.json": "208a0f190a8791a5188fe30291cacd6720ef90220bebdde5d21e0db4bc7bf7c8",
+    "OtzariaActionCore_OtzariaActionCore.bundle/action-request.v1.schema.json": "28f6d3540dcab9128b62b75b7eb22bf99999508c6fb901ad9a277e2900c05fca",
+    "OtzariaActionCore_OtzariaActionCore.bundle/action-result.v1.schema.json": "e17de05facb862a69add6a8668018cad08ce9a183aababd472a0280ef904d462",
+    "OtzariaActionCore_OtzariaActionCore.bundle/backend-acceptance-cases.v1.json": "248a6e2c7d4b8490334487a569ca2b58521c43058b7849a25773f2dea45242d0",
+    "OtzariaActionCore_OtzariaActionCore.bundle/backend-capability-matrix.v1.json": "f41dd24bcacc639f213c7711d5f1750fa163e4b03ab49c85e5f4a9dc6f33dda7",
+    "OtzariaActionCore_OtzariaActionCore.bundle/examples.v1.json": "e49b28afd3481960425582cc8e1f045b41cdc5927c97cbff814f789b8dadffa1"
+  },
+  "command": [
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift",
+    "build",
+    "--package-path",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ActionSectionContract/Source/Otzaria/Actions",
+    "--scratch-path",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-ActionSectionContract-20261202/core-build-01/CoreBuild",
+    "--target",
+    "OtzariaActionCore",
+    "--jobs",
+    "2"
+  ],
+  "compiler": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "exit_code": 0,
+  "finished_at": "2026-12-02T01:28:46.004992+00:00",
+  "log_sha256": "ed7ac85d47c3382ea9a91e6a91d935359e8eca3da984588d3cfffcf2450f0a73",
+  "native_executions": 0,
+  "object_sha256": "dedf26a556bbf2f601bb72a5762bb2e00055e136ffe9b02401a3ce89f0865197",
+  "portable_scope": "Original SwiftPM ActionCore target, full actual source; no Apple frameworks or app acceptance.",
+  "products_directory": "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-ActionSectionContract-20261202/core-build-01/CoreBuild/out/Products/Debug-linux-x86_64",
+  "source_manifest_sha256": "07a588b424d5ec4dd0aaf32da76e723ccee91d955000237445db45d82ca945cd",
+  "source_sha256": "68524bf1f9cc8d2326af32b29a9ed6f7d0d9681070b01b4be46c62b5df2a7be7",
+  "sources_unchanged": true,
+  "started_at": "2026-12-02T01:27:55.597070+00:00"
+}

@@ -1,0 +1,316 @@
+{
+  "created_at": "2026-12-02T01:37:10.745155+00:00",
+  "source_commit": "1f0ef0e481aedf9581b362ad86fee00c4e25d880",
+  "source_sha256": "68524bf1f9cc8d2326af32b29a9ed6f7d0d9681070b01b4be46c62b5df2a7be7",
+  "coverage": {
+    "baseline": {
+      "passed": 20,
+      "failed": 4,
+      "controls": [
+        {
+          "error": "Expected completed, got invalid_backend_response.",
+          "name": "focused middle suffix below requested maximum",
+          "status": "FAIL",
+          "receipt_sha256": "615861597885179ef1bd5a428bcc02e79c4a1d8a8f36b9402a95428b3fa9a479",
+          "fixture_sha256": "b8b10c2e8b5edcc5bbfca105cc24506230e13508913ac1bba06874e8d456b20e"
+        },
+        {
+          "error": "Expected completed, got invalid_backend_response.",
+          "name": "focused final suffix below requested maximum",
+          "status": "FAIL",
+          "receipt_sha256": "615861597885179ef1bd5a428bcc02e79c4a1d8a8f36b9402a95428b3fa9a479",
+          "fixture_sha256": "b8b10c2e8b5edcc5bbfca105cc24506230e13508913ac1bba06874e8d456b20e"
+        },
+        {
+          "name": "whole original section shorter than requested maximum",
+          "status": "PASS",
+          "receipt_sha256": "615861597885179ef1bd5a428bcc02e79c4a1d8a8f36b9402a95428b3fa9a479",
+          "fixture_sha256": "b8b10c2e8b5edcc5bbfca105cc24506230e13508913ac1bba06874e8d456b20e"
+        },
+        {
+          "name": "focused maximum-one window preserves source truncation",
+          "status": "PASS",
+          "receipt_sha256": "615861597885179ef1bd5a428bcc02e79c4a1d8a8f36b9402a95428b3fa9a479",
+          "fixture_sha256": "b8b10c2e8b5edcc5bbfca105cc24506230e13508913ac1bba06874e8d456b20e"
+        },
+        {
+          "name": "leading bounded prefix preserves source truncation",
+          "status": "PASS",
+          "receipt_sha256": "615861597885179ef1bd5a428bcc02e79c4a1d8a8f36b9402a95428b3fa9a479",
+          "fixture_sha256": "b8b10c2e8b5edcc5bbfca105cc24506230e13508913ac1bba06874e8d456b20e"
+        },
+        {
+          "error": "Expected completed, got invalid_backend_response.",
+          "name": "Sefaria focused suffix preserves canonical identities",
+          "status": "FAIL",
+          "receipt_sha256": "615861597885179ef1bd5a428bcc02e79c4a1d8a8f36b9402a95428b3fa9a479",
+          "fixture_sha256": "b8b10c2e8b5edcc5bbfca105cc24506230e13508913ac1bba06874e8d456b20e"
+        },
+        {
+          "error": "Expected completed, got invalid_backend_response.",
+          "name": "Embedded focused suffix preserves canonical identities",
+          "status": "FAIL",
+          "receipt_sha256": "bbd77326c87672d1f8bdfc42a06ce39a9161668311e555b1d8e1507cb7eb05e1",
+          "fixture_sha256": "390930dcd821e8d5f66afcbaef921af30a61a59b94ad8e2418ad4d784e235422"
+        },
+        {
+          "name": "matching catalog and data revisions survive",
+          "status": "PASS",
+          "receipt_sha256": "615861597885179ef1bd5a428bcc02e79c4a1d8a8f36b9402a95428b3fa9a479",
+          "fixture_sha256": "b8b10c2e8b5edcc5bbfca105cc24506230e13508913ac1bba06874e8d456b20e"
+        },
+        {
+          "name": "empty provider section remains refused",
+          "status": "PASS",
+          "receipt_sha256": "615861597885179ef1bd5a428bcc02e79c4a1d8a8f36b9402a95428b3fa9a479",
+          "fixture_sha256": "b8b10c2e8b5edcc5bbfca105cc24506230e13508913ac1bba06874e8d456b20e"
+        },
+        {
+          "name": "provider segment count above requested maximum remains refused",
+          "status": "PASS",
+          "receipt_sha256": "615861597885179ef1bd5a428bcc02e79c4a1d8a8f36b9402a95428b3fa9a479",
+          "fixture_sha256": "b8b10c2e8b5edcc5bbfca105cc24506230e13508913ac1bba06874e8d456b20e"
+        },
+        {
+          "name": "empty display reference remains refused",
+          "status": "PASS",
+          "receipt_sha256": "615861597885179ef1bd5a428bcc02e79c4a1d8a8f36b9402a95428b3fa9a479",
+          "fixture_sha256": "b8b10c2e8b5edcc5bbfca105cc24506230e13508913ac1bba06874e8d456b20e"
+        },
+        {
+          "name": "oversized display reference remains refused",
+          "status": "PASS",
+          "receipt_sha256": "615861597885179ef1bd5a428bcc02e79c4a1d8a8f36b9402a95428b3fa9a479",
+          "fixture_sha256": "b8b10c2e8b5edcc5bbfca105cc24506230e13508913ac1bba06874e8d456b20e"
+        },
+        {
+          "name": "duplicate segment locator remains refused",
+          "status": "PASS",
+          "receipt_sha256": "615861597885179ef1bd5a428bcc02e79c4a1d8a8f36b9402a95428b3fa9a479",
+          "fixture_sha256": "b8b10c2e8b5edcc5bbfca105cc24506230e13508913ac1bba06874e8d456b20e"
+        },
+        {
+          "name": "foreign section work remains refused",
+          "status": "PASS",
+          "receipt_sha256": "615861597885179ef1bd5a428bcc02e79c4a1d8a8f36b9402a95428b3fa9a479",
+          "fixture_sha256": "b8b10c2e8b5edcc5bbfca105cc24506230e13508913ac1bba06874e8d456b20e"
+        },
+        {
+          "name": "foreign segment work remains refused",
+          "status": "PASS",
+          "receipt_sha256": "615861597885179ef1bd5a428bcc02e79c4a1d8a8f36b9402a95428b3fa9a479",
+          "fixture_sha256": "b8b10c2e8b5edcc5bbfca105cc24506230e13508913ac1bba06874e8d456b20e"
+        },
+        {
+          "name": "foreign segment backend remains refused",
+          "status": "PASS",
+          "receipt_sha256": "615861597885179ef1bd5a428bcc02e79c4a1d8a8f36b9402a95428b3fa9a479",
+          "fixture_sha256": "b8b10c2e8b5edcc5bbfca105cc24506230e13508913ac1bba06874e8d456b20e"
+        },
+        {
+          "name": "negative source position remains refused",
+          "status": "PASS",
+          "receipt_sha256": "615861597885179ef1bd5a428bcc02e79c4a1d8a8f36b9402a95428b3fa9a479",
+          "fixture_sha256": "b8b10c2e8b5edcc5bbfca105cc24506230e13508913ac1bba06874e8d456b20e"
+        },
+        {
+          "name": "changed catalog revision remains refused",
+          "status": "PASS",
+          "receipt_sha256": "615861597885179ef1bd5a428bcc02e79c4a1d8a8f36b9402a95428b3fa9a479",
+          "fixture_sha256": "b8b10c2e8b5edcc5bbfca105cc24506230e13508913ac1bba06874e8d456b20e"
+        },
+        {
+          "name": "changed data revision remains refused",
+          "status": "PASS",
+          "receipt_sha256": "615861597885179ef1bd5a428bcc02e79c4a1d8a8f36b9402a95428b3fa9a479",
+          "fixture_sha256": "b8b10c2e8b5edcc5bbfca105cc24506230e13508913ac1bba06874e8d456b20e"
+        },
+        {
+          "name": "UTF8 source budget refuses partial text",
+          "status": "PASS",
+          "receipt_sha256": "615861597885179ef1bd5a428bcc02e79c4a1d8a8f36b9402a95428b3fa9a479",
+          "fixture_sha256": "b8b10c2e8b5edcc5bbfca105cc24506230e13508913ac1bba06874e8d456b20e"
+        },
+        {
+          "name": "generation change after source read remains stale",
+          "status": "PASS",
+          "receipt_sha256": "615861597885179ef1bd5a428bcc02e79c4a1d8a8f36b9402a95428b3fa9a479",
+          "fixture_sha256": "b8b10c2e8b5edcc5bbfca105cc24506230e13508913ac1bba06874e8d456b20e"
+        },
+        {
+          "name": "source cancellation returns no partial text",
+          "status": "PASS",
+          "receipt_sha256": "615861597885179ef1bd5a428bcc02e79c4a1d8a8f36b9402a95428b3fa9a479",
+          "fixture_sha256": "b8b10c2e8b5edcc5bbfca105cc24506230e13508913ac1bba06874e8d456b20e"
+        },
+        {
+          "name": "work restriction refuses source access",
+          "status": "PASS",
+          "receipt_sha256": "615861597885179ef1bd5a428bcc02e79c4a1d8a8f36b9402a95428b3fa9a479",
+          "fixture_sha256": "b8b10c2e8b5edcc5bbfca105cc24506230e13508913ac1bba06874e8d456b20e"
+        },
+        {
+          "name": "missing content rights refuses source access",
+          "status": "PASS",
+          "receipt_sha256": "bbd77326c87672d1f8bdfc42a06ce39a9161668311e555b1d8e1507cb7eb05e1",
+          "fixture_sha256": "390930dcd821e8d5f66afcbaef921af30a61a59b94ad8e2418ad4d784e235422"
+        }
+      ]
+    },
+    "candidate": {
+      "passed": 24,
+      "failed": 0,
+      "controls": [
+        {
+          "name": "focused middle suffix below requested maximum",
+          "status": "PASS",
+          "receipt_sha256": "615861597885179ef1bd5a428bcc02e79c4a1d8a8f36b9402a95428b3fa9a479",
+          "fixture_sha256": "b8b10c2e8b5edcc5bbfca105cc24506230e13508913ac1bba06874e8d456b20e"
+        },
+        {
+          "name": "focused final suffix below requested maximum",
+          "status": "PASS",
+          "receipt_sha256": "615861597885179ef1bd5a428bcc02e79c4a1d8a8f36b9402a95428b3fa9a479",
+          "fixture_sha256": "b8b10c2e8b5edcc5bbfca105cc24506230e13508913ac1bba06874e8d456b20e"
+        },
+        {
+          "name": "whole original section shorter than requested maximum",
+          "status": "PASS",
+          "receipt_sha256": "615861597885179ef1bd5a428bcc02e79c4a1d8a8f36b9402a95428b3fa9a479",
+          "fixture_sha256": "b8b10c2e8b5edcc5bbfca105cc24506230e13508913ac1bba06874e8d456b20e"
+        },
+        {
+          "name": "focused maximum-one window preserves source truncation",
+          "status": "PASS",
+          "receipt_sha256": "615861597885179ef1bd5a428bcc02e79c4a1d8a8f36b9402a95428b3fa9a479",
+          "fixture_sha256": "b8b10c2e8b5edcc5bbfca105cc24506230e13508913ac1bba06874e8d456b20e"
+        },
+        {
+          "name": "leading bounded prefix preserves source truncation",
+          "status": "PASS",
+          "receipt_sha256": "615861597885179ef1bd5a428bcc02e79c4a1d8a8f36b9402a95428b3fa9a479",
+          "fixture_sha256": "b8b10c2e8b5edcc5bbfca105cc24506230e13508913ac1bba06874e8d456b20e"
+        },
+        {
+          "name": "Sefaria focused suffix preserves canonical identities",
+          "status": "PASS",
+          "receipt_sha256": "615861597885179ef1bd5a428bcc02e79c4a1d8a8f36b9402a95428b3fa9a479",
+          "fixture_sha256": "b8b10c2e8b5edcc5bbfca105cc24506230e13508913ac1bba06874e8d456b20e"
+        },
+        {
+          "name": "Embedded focused suffix preserves canonical identities",
+          "status": "PASS",
+          "receipt_sha256": "bbd77326c87672d1f8bdfc42a06ce39a9161668311e555b1d8e1507cb7eb05e1",
+          "fixture_sha256": "390930dcd821e8d5f66afcbaef921af30a61a59b94ad8e2418ad4d784e235422"
+        },
+        {
+          "name": "matching catalog and data revisions survive",
+          "status": "PASS",
+          "receipt_sha256": "615861597885179ef1bd5a428bcc02e79c4a1d8a8f36b9402a95428b3fa9a479",
+          "fixture_sha256": "b8b10c2e8b5edcc5bbfca105cc24506230e13508913ac1bba06874e8d456b20e"
+        },
+        {
+          "name": "empty provider section remains refused",
+          "status": "PASS",
+          "receipt_sha256": "615861597885179ef1bd5a428bcc02e79c4a1d8a8f36b9402a95428b3fa9a479",
+          "fixture_sha256": "b8b10c2e8b5edcc5bbfca105cc24506230e13508913ac1bba06874e8d456b20e"
+        },
+        {
+          "name": "provider segment count above requested maximum remains refused",
+          "status": "PASS",
+          "receipt_sha256": "615861597885179ef1bd5a428bcc02e79c4a1d8a8f36b9402a95428b3fa9a479",
+          "fixture_sha256": "b8b10c2e8b5edcc5bbfca105cc24506230e13508913ac1bba06874e8d456b20e"
+        },
+        {
+          "name": "empty display reference remains refused",
+          "status": "PASS",
+          "receipt_sha256": "615861597885179ef1bd5a428bcc02e79c4a1d8a8f36b9402a95428b3fa9a479",
+          "fixture_sha256": "b8b10c2e8b5edcc5bbfca105cc24506230e13508913ac1bba06874e8d456b20e"
+        },
+        {
+          "name": "oversized display reference remains refused",
+          "status": "PASS",
+          "receipt_sha256": "615861597885179ef1bd5a428bcc02e79c4a1d8a8f36b9402a95428b3fa9a479",
+          "fixture_sha256": "b8b10c2e8b5edcc5bbfca105cc24506230e13508913ac1bba06874e8d456b20e"
+        },
+        {
+          "name": "duplicate segment locator remains refused",
+          "status": "PASS",
+          "receipt_sha256": "615861597885179ef1bd5a428bcc02e79c4a1d8a8f36b9402a95428b3fa9a479",
+          "fixture_sha256": "b8b10c2e8b5edcc5bbfca105cc24506230e13508913ac1bba06874e8d456b20e"
+        },
+        {
+          "name": "foreign section work remains refused",
+          "status": "PASS",
+          "receipt_sha256": "615861597885179ef1bd5a428bcc02e79c4a1d8a8f36b9402a95428b3fa9a479",
+          "fixture_sha256": "b8b10c2e8b5edcc5bbfca105cc24506230e13508913ac1bba06874e8d456b20e"
+        },
+        {
+          "name": "foreign segment work remains refused",
+          "status": "PASS",
+          "receipt_sha256": "615861597885179ef1bd5a428bcc02e79c4a1d8a8f36b9402a95428b3fa9a479",
+          "fixture_sha256": "b8b10c2e8b5edcc5bbfca105cc24506230e13508913ac1bba06874e8d456b20e"
+        },
+        {
+          "name": "foreign segment backend remains refused",
+          "status": "PASS",
+          "receipt_sha256": "615861597885179ef1bd5a428bcc02e79c4a1d8a8f36b9402a95428b3fa9a479",
+          "fixture_sha256": "b8b10c2e8b5edcc5bbfca105cc24506230e13508913ac1bba06874e8d456b20e"
+        },
+        {
+          "name": "negative source position remains refused",
+          "status": "PASS",
+          "receipt_sha256": "615861597885179ef1bd5a428bcc02e79c4a1d8a8f36b9402a95428b3fa9a479",
+          "fixture_sha256": "b8b10c2e8b5edcc5bbfca105cc24506230e13508913ac1bba06874e8d456b20e"
+        },
+        {
+          "name": "changed catalog revision remains refused",
+          "status": "PASS",
+          "receipt_sha256": "615861597885179ef1bd5a428bcc02e79c4a1d8a8f36b9402a95428b3fa9a479",
+          "fixture_sha256": "b8b10c2e8b5edcc5bbfca105cc24506230e13508913ac1bba06874e8d456b20e"
+        },
+        {
+          "name": "changed data revision remains refused",
+          "status": "PASS",
+          "receipt_sha256": "615861597885179ef1bd5a428bcc02e79c4a1d8a8f36b9402a95428b3fa9a479",
+          "fixture_sha256": "b8b10c2e8b5edcc5bbfca105cc24506230e13508913ac1bba06874e8d456b20e"
+        },
+        {
+          "name": "UTF8 source budget refuses partial text",
+          "status": "PASS",
+          "receipt_sha256": "615861597885179ef1bd5a428bcc02e79c4a1d8a8f36b9402a95428b3fa9a479",
+          "fixture_sha256": "b8b10c2e8b5edcc5bbfca105cc24506230e13508913ac1bba06874e8d456b20e"
+        },
+        {
+          "name": "generation change after source read remains stale",
+          "status": "PASS",
+          "receipt_sha256": "615861597885179ef1bd5a428bcc02e79c4a1d8a8f36b9402a95428b3fa9a479",
+          "fixture_sha256": "b8b10c2e8b5edcc5bbfca105cc24506230e13508913ac1bba06874e8d456b20e"
+        },
+        {
+          "name": "source cancellation returns no partial text",
+          "status": "PASS",
+          "receipt_sha256": "615861597885179ef1bd5a428bcc02e79c4a1d8a8f36b9402a95428b3fa9a479",
+          "fixture_sha256": "b8b10c2e8b5edcc5bbfca105cc24506230e13508913ac1bba06874e8d456b20e"
+        },
+        {
+          "name": "work restriction refuses source access",
+          "status": "PASS",
+          "receipt_sha256": "615861597885179ef1bd5a428bcc02e79c4a1d8a8f36b9402a95428b3fa9a479",
+          "fixture_sha256": "b8b10c2e8b5edcc5bbfca105cc24506230e13508913ac1bba06874e8d456b20e"
+        },
+        {
+          "name": "missing content rights refuses source access",
+          "status": "PASS",
+          "receipt_sha256": "bbd77326c87672d1f8bdfc42a06ce39a9161668311e555b1d8e1507cb7eb05e1",
+          "fixture_sha256": "390930dcd821e8d5f66afcbaef921af30a61a59b94ad8e2418ad4d784e235422"
+        }
+      ]
+    }
+  },
+  "counting": "24 distinct controls;22 retained candidate passes from initial run plus2 targeted fixture-correction passes. Not a new full-suite run.",
+  "core_build_count": 1,
+  "native_executions": 0,
+  "provider_retest_owner": "/root/menus_spotlight",
+  "provider_receipt_sha256": "d5268e14bc40da710978191a74aa414718cdb77833537cc612b1507454aed032"
+}

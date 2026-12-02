@@ -1,0 +1,20 @@
+{
+  "base": "0cf84851f062f0d689a718665907fa5419ee7f5a",
+  "diffSHA256": "8c2d407d3435fc07c764572439422b3a5b349b5e2b4f001369d581c21658a63d",
+  "finding": "No concrete blocking source defect found in this narrow correction.",
+  "limits": [
+    "This static review does not establish the future focused controls or original provider/default32 result. Those are owned by separate agents.",
+    "No original Core build, control suite, Mac call or product edit was performed by the reviewer."
+  ],
+  "reasoning": [
+    "The original Window sets isTruncated if either preceding source segments or following source segments are omitted. A focused suffix may be shorter than the limit while truthfully truncated.",
+    "The removed truncated-implies-full-count predicate contradicts that existing producer contract. The change preserves the original Window/result rather than changing segment content or flags.",
+    "The exact diff preserves nonempty and maximum segment count, display-reference bound, unique segment locators, text-byte budget, backend/work identity and requested catalog/data revision checks.",
+    "The change does not alter lookup, readiness, rights, cancellation, route privacy, schema or source proof."
+  ],
+  "reviewer": "/root/security_acceptance",
+  "scope": "Read-only exact production diff and original Window contract; no controls/builds/native execution or peer edits",
+  "sourceSHA256": "68524bf1f9cc8d2326af32b29a9ed6f7d0d9681070b01b4be46c62b5df2a7be7",
+  "timeUTC": "2026-12-02T01:27:33.027764+00:00",
+  "unchangedWindowSHA256": "91544eb636cf643eb975734aa186f2e476d9a4055aab2915aa48f7d5d46ee591"
+}

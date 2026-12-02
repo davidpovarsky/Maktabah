@@ -1,0 +1,135 @@
+{
+  "baseline_object_sha256": "87cfad86d697f0c0b9a0cc4b0717111669bde77f8e66012563718b9a5ff4cdda",
+  "baseline_receipt": "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-evidence/service-green-complete/RESULT.json",
+  "baseline_receipt_sha256": "b25a59f181ec3c4fbf7db25b1c874e3153236ee28d288353de0dce9b07fc6b77",
+  "baseline_source_sha256": "68c395ff948c5734a3f5f3fc21030b86ecc6092be0841f3e0ef69b1cf9f3701a",
+  "candidate_object_sha256": "dedf26a556bbf2f601bb72a5762bb2e00055e136ffe9b02401a3ce89f0865197",
+  "commands": [
+    {
+      "command": [
+        "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+        "-swift-version",
+        "6",
+        "-parse-as-library",
+        "-module-cache-path",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-ActionSectionContract-20261202/controls-attempt-02/baseline/ModuleCache",
+        "-I",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-evidence/ModuleBuild/out/Products/Debug-linux-x86_64",
+        "-o",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-ActionSectionContract-20261202/controls-attempt-02/baseline/section-contract-controls",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-ActionSectionContract-20261202/controls-attempt-02/inputs/LibraryBackendModels.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-ActionSectionContract-20261202/controls-attempt-02/inputs/LibraryTextSectionWindow.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-ActionSectionContract-20261202/controls-attempt-02/inputs/ActionAppIdentityBridge.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-ActionSectionContract-20261202/controls-attempt-02/inputs/ActionSectionContractFixtures.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/OTZ-PRO01-Spotlight-evidence/ModuleBuild/out/Products/Debug-linux-x86_64/OtzariaActionCore.o"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "baseline-compile-controls"
+    },
+    {
+      "command": [
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-ActionSectionContract-20261202/controls-attempt-02/baseline/section-contract-controls",
+        "Embedded focused suffix preserves canonical identities",
+        "missing content rights refuses source access"
+      ],
+      "exit_code": 1,
+      "name": "baseline-execute-controls",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "93b072b4987ac7dd140f2b2397160f2a9ba29968c43030dd42aa5bc19b755c80"
+    },
+    {
+      "command": [
+        "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+        "-swift-version",
+        "6",
+        "-parse-as-library",
+        "-module-cache-path",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-ActionSectionContract-20261202/controls-attempt-02/candidate/ModuleCache",
+        "-I",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-ActionSectionContract-20261202/core-build-01/CoreBuild/out/Products/Debug-linux-x86_64",
+        "-o",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-ActionSectionContract-20261202/controls-attempt-02/candidate/section-contract-controls",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-ActionSectionContract-20261202/controls-attempt-02/inputs/LibraryBackendModels.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-ActionSectionContract-20261202/controls-attempt-02/inputs/LibraryTextSectionWindow.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-ActionSectionContract-20261202/controls-attempt-02/inputs/ActionAppIdentityBridge.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-ActionSectionContract-20261202/controls-attempt-02/inputs/ActionSectionContractFixtures.swift",
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-ActionSectionContract-20261202/core-build-01/CoreBuild/out/Products/Debug-linux-x86_64/OtzariaActionCore.o"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "name": "candidate-compile-controls"
+    },
+    {
+      "command": [
+        "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-ActionSectionContract-20261202/controls-attempt-02/candidate/section-contract-controls",
+        "Embedded focused suffix preserves canonical identities",
+        "missing content rights refuses source access"
+      ],
+      "exit_code": 0,
+      "name": "candidate-execute-controls",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "be4c58cbc291db132f99cec0f1951b3deeda546c7f86c99ddbdf058ee9a86897"
+    }
+  ],
+  "compiled_inputs_sha256": {
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ActionSectionContract/Source/LibraryBackend/LibraryBackendModels.swift": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ActionSectionContract/Source/LibraryBackend/LibraryTextSectionWindow.swift": "91544eb636cf643eb975734aa186f2e476d9a4055aab2915aa48f7d5d46ee591",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ActionSectionContract/Source/Otzaria/Actions/Integration/ActionAppIdentityBridge.swift": "7f2982b8f228d5a2e959ca38176969843b930c13803dca2a25658e5f165eef08",
+    "/mnt/development/projects/otzaria-portable-source-stage-20261201/worktrees/OTZ-PRO01-ActionSectionContract/Tests/HQ/system-integration/action-section-contract-20261202/ActionSectionContractFixtures.swift": "390930dcd821e8d5f66afcbaef921af30a61a59b94ad8e2418ad4d784e235422"
+  },
+  "core_build_receipt": "/mnt/development/projects/otzaria-portable-source-stage-20261201/handoff/OTZ-PRO01-ActionSectionContract-20261202/core-build-01/RESULT.json",
+  "core_build_receipt_sha256": "a0d166182de4b7bd02b20edcd9ca7f0690ab1f0395d7bfa925771a3d934b2ea1",
+  "core_builds_in_this_run": 0,
+  "finished_at": "2026-12-02T01:34:42.043986+00:00",
+  "native_executions": 0,
+  "only_core_source_change": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionExecutor.swift",
+  "results": {
+    "baseline": {
+      "controls": [
+        {
+          "error": "Expected completed, got invalid_backend_response.",
+          "name": "Embedded focused suffix preserves canonical identities",
+          "status": "FAIL"
+        },
+        {
+          "name": "missing content rights refuses source access",
+          "status": "PASS"
+        }
+      ],
+      "exit_code": 1,
+      "failed": 1,
+      "native_executions": 0,
+      "passed": 1,
+      "scope": "Original complete Core public execute + original Window/models/identity bridge; fixture provider/authority ports"
+    },
+    "candidate": {
+      "controls": [
+        {
+          "name": "Embedded focused suffix preserves canonical identities",
+          "status": "PASS"
+        },
+        {
+          "name": "missing content rights refuses source access",
+          "status": "PASS"
+        }
+      ],
+      "exit_code": 0,
+      "failed": 0,
+      "native_executions": 0,
+      "passed": 2,
+      "scope": "Original complete Core public execute + original Window/models/identity bridge; fixture provider/authority ports"
+    }
+  },
+  "runner_sha256": "f560122e8d446c9761a98cc0cc81370a65648b97268816c343fc24197db47a44",
+  "scope": "Complete original Core execute, original full models/Window/identity bridge; provider/authority fixture ports. Actual SQLite provider retest is separately owned by menus_spotlight.",
+  "selected_controls": [
+    "Embedded focused suffix preserves canonical identities",
+    "missing content rights refuses source access"
+  ],
+  "source_manifest_sha256": "07a588b424d5ec4dd0aaf32da76e723ccee91d955000237445db45d82ca945cd",
+  "source_sha256": "68524bf1f9cc8d2326af32b29a9ed6f7d0d9681070b01b4be46c62b5df2a7be7",
+  "sources_unchanged": true,
+  "started_at": "2026-12-02T01:34:20.773597+00:00",
+  "status": "PASS"
+}
