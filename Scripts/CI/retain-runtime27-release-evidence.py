@@ -12,6 +12,8 @@ import os
 from pathlib import Path
 import platform
 import re
+import runpy
+import shutil
 import stat
 import subprocess
 
@@ -29,6 +31,13 @@ SYSTEM_LABELS = {'self-hosted', 'macos', 'arm64', 'otzaria-system-integration-20
 FINAL_LABELS = {'self-hosted', 'macos', 'arm64', 'otzaria-release-completion-20261130'}
 STUDY_LABELS = {'self-hosted', 'macos', 'arm64', 'otzaria-study-release-20261130'}
 STUDY_RUNNER = 'otzaria-study-release-20261130-m1'
+DEBUG_MODE = 'debug-build'
+DEBUG_JOB = 'runtime27-debug-build'
+DEBUG_JOB_NAME = 'Original Debug App build only (no native acceptance)'
+DEBUG_ADMISSION = 'Scripts/CI/original-editor-hosted-debug-job-38d21777.inputs.json'
+DEBUG_CONSUMER = 'Scripts/CI/runtime27-debug-consumer.py'
+DEBUG_METADATA = 'build/original-editor-hosted-metadata'
+DEBUG_PRODUCTS = 'build/DerivedData/Build/Products'
 
 
 def require(value, reason):
@@ -47,7 +56,104 @@ def load_transport(root):
     return module
 
 
+def debug_identity(root, environment, run, jobs, event):
+    """Explicit hosted Debug identity, separate from the original Release contract."""
+    head = subprocess.check_output(['git', '-C', str(root), 'rev-parse', 'HEAD'], timeout=90).decode().strip()
+    inputs = event.get('inputs', {})
+    require(isinstance(inputs, dict) and inputs.get('runtime27_mode') == DEBUG_MODE,
+            'Missing explicit hosted Debug build request')
+    def disabled(value, *, optional=False):
+        return value is False or value == 'false' or (optional and value in (None, ''))
+    require(inputs.get('runner_route', 'standard') == 'standard'
+            and inputs.get('validation_runner') == 'xcode-27'
+            and disabled(inputs.get('run_simulator_tests'))
+            and all(disabled(inputs.get(key), optional=True) for key in
+                    ('run_production_release', 'ui_sdk_check_only', 'books_updates_check_only', 'hq_stage2_focused'))
+            and all(inputs.get(key) in (None, '') for key in
+                    ('source_ref', 'study_source_asset', 'ui_diagnostic_cases')),
+            'Hosted Debug build cannot combine another runner, source or acceptance mode')
+    require(environment.get('GITHUB_ACTIONS') == 'true'
+            and environment.get('GITHUB_EVENT_NAME') == 'workflow_dispatch'
+            and environment.get('GITHUB_REPOSITORY') == REPOSITORY
+            and environment.get('RUNNER_OS') == 'macOS' and environment.get('RUNNER_ARCH') == 'ARM64'
+            and environment.get('RUNNER_ENVIRONMENT') == 'github-hosted'
+            and environment.get('GITHUB_JOB') == DEBUG_JOB
+            and environment.get('RUNTIME27_HANDOFF_TRANSPORT') == 'private-release-assets'
+            and environment.get('ORIGINAL_EDITOR_HOSTED_ADMISSION') == DEBUG_ADMISSION
+            and environment.get('ORIGINAL_EDITOR_HOSTED_ROUTES') in (None, '')
+            and 'OTZARIA_DEBUG_MIRROR_TRANSPORT' not in environment
+            and not environment.get('ORIGINAL_EDITOR_PREPARED_MANIFEST')
+            and not environment.get('ORIGINAL_EDITOR_PREPARED_SHA256')
+            and environment.get('CONFIGURATION') in (None, '', 'Debug')
+            and environment.get('PLATFORM_NAME') in (None, '', 'iphonesimulator')
+            and environment.get('VALIDATING_BASELINE') in (None, '', 'false')
+            and not any(environment.get(key) for key in
+                        ('FAITHFUL_RUNTIME27_RELEASE_MANIFEST', 'FAITHFUL_RELEASE_XCTESTRUN',
+                         'FAITHFUL_DIAGNOSTIC_CASES', 'FAITHFUL_RUNTIME27_MANIFEST')),
+            'Hosted Debug requires its explicit original single-admission/direct-GitHub environment')
+    require(re.fullmatch('[a-f0-9]{40}', head)
+            and head == inputs.get('hq_stage2_expected_sha') == environment.get('EXPECTED_CHECKOUT_SHA')
+            == environment.get('GITHUB_SHA') == environment.get('GITHUB_WORKFLOW_SHA'),
+            'Hosted Debug workflow and application must use the same exact execution commit')
+    numbers = {}
+    for name in ('GITHUB_RUN_ID', 'GITHUB_RUN_ATTEMPT'):
+        require(re.fullmatch('[1-9][0-9]*', environment.get(name, '')), 'Missing actual Debug run/attempt')
+        numbers[name] = int(environment[name])
+    ref = environment.get('GITHUB_REF', '')
+    workflow_ref = REPOSITORY + '/' + WORKFLOW + '@' + ref
+    require(ref.startswith('refs/heads/') and len(ref) > len('refs/heads/')
+            and environment.get('GITHUB_WORKFLOW_REF') == workflow_ref,
+            'Hosted Debug workflow/ref differs')
+    require(type(run.get('id')) is int and run['id'] == numbers['GITHUB_RUN_ID']
+            and type(run.get('run_attempt')) is int and run['run_attempt'] == numbers['GITHUB_RUN_ATTEMPT']
+            and run.get('head_sha') == head and run.get('event') == 'workflow_dispatch'
+            and run.get('head_branch') == ref.removeprefix('refs/heads/') and run.get('path') == WORKFLOW
+            and run.get('repository', {}).get('full_name') == REPOSITORY
+            and run.get('head_repository', {}).get('full_name') == REPOSITORY
+            and run.get('status') == 'in_progress' and run.get('conclusion') is None,
+            'Authenticated hosted Debug run differs from the actual workflow/source/attempt')
+    matches = [row for row in jobs if row.get('name') == DEBUG_JOB_NAME]
+    require(len(matches) == 1, 'Hosted Debug job is missing or ambiguous')
+    job = matches[0]
+    require(type(job.get('id')) is int and job['id'] > 0
+            and type(job.get('run_id')) is int and job['run_id'] == numbers['GITHUB_RUN_ID']
+            and type(job.get('run_attempt')) is int and job['run_attempt'] == numbers['GITHUB_RUN_ATTEMPT']
+            and job.get('head_sha') == head
+            and type(job.get('runner_id')) is int and job['runner_id'] > 0
+            and job.get('labels') == ['xcode-27']
+            and type(job.get('runner_group_id')) is int and job['runner_group_id'] == 0
+            and job.get('runner_group_name') == 'GitHub Actions'
+            and isinstance(environment.get('RUNNER_NAME'), str) and environment['RUNNER_NAME'].strip()
+            and job.get('runner_name') == environment['RUNNER_NAME']
+            and job.get('status') == 'in_progress' and job.get('conclusion') is None,
+            'Hosted Debug is not inside its actual standard Apple job')
+    execution = {}
+    for name in (SCRIPT, TRANSPORT, WORKFLOW, DEBUG_CONSUMER, DEBUG_ADMISSION,
+                 'Scripts/CI/final-integration-source.inputs.json',
+                 'Scripts/CI/select-runtime27-toolchain.py',
+                 'Scripts/CI/restore-original-editor-hosted-distribution.py'):
+        path = root / name
+        require(path.is_file() and not path.is_symlink() and path.resolve() == path,
+                'Hosted Debug execution input is aliased')
+        raw = path.read_bytes()
+        require(raw == subprocess.check_output(['git', '-C', str(root), 'show', 'HEAD:' + name], timeout=90),
+                'Hosted Debug input differs from committed execution bytes: ' + name)
+        execution[name] = {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+    require(execution[TRANSPORT]['sha256'] == TRANSPORT_SHA256, 'Reviewed private transport pin differs')
+    return {'repository': REPOSITORY, 'source_sha': head, 'run_id': numbers['GITHUB_RUN_ID'],
+            'run_attempt': numbers['GITHUB_RUN_ATTEMPT'], 'job': DEBUG_JOB, 'job_id': job['id'],
+            'job_name': DEBUG_JOB_NAME, 'stage': DEBUG_MODE, 'event': 'workflow_dispatch',
+            'head_branch': run['head_branch'], 'workflow_path': WORKFLOW, 'workflow_ref': workflow_ref,
+            'runner_id': job['runner_id'], 'runner_route': 'standard', 'runner_name': job['runner_name'],
+            'runner_group_name': job['runner_group_name'], 'runtime27_mode': DEBUG_MODE,
+            'execution_origin': 'AUTHENTICATED_GITHUB_ACTIONS_DEBUG_BUILD',
+            'configuration': 'Debug', 'platform': 'iphonesimulator',
+            'handoff_transport': 'private-release-assets', 'execution_inputs': execution}
+
+
 def identity(root, environment, run, jobs, event):
+    if event.get('inputs', {}).get('runtime27_mode') == DEBUG_MODE:
+        return debug_identity(root, environment, run, jobs, event)
     head = subprocess.check_output(['git', '-C', str(root), 'rev-parse', 'HEAD'], timeout=90).decode().strip()
     ref = environment.get('GITHUB_REF', '')
     selected = environment.get('GITHUB_JOB')
@@ -126,7 +232,7 @@ def identity(root, environment, run, jobs, event):
             'runtime27_mode': 'release', 'handoff_transport': 'private-release-assets', 'execution_inputs': execution}
 
 
-def inventory(root, transport):
+def inventory(root, transport, *, debug_build=False):
     """Select explicit raw-evidence roots; never the success handoff or build caches."""
     result = {}
 
@@ -157,11 +263,22 @@ def inventory(root, transport):
                 add(child, allowed, True)
 
     roots = [root / 'build/artifacts', *(root / 'build/hq-stage2' / name for name in HQ_EVIDENCE)]
+    if debug_build:
+        roots += [root / DEBUG_METADATA,
+                  *(root / DEBUG_PRODUCTS / 'Debug-iphonesimulator' / name
+                    for name in ('Maktabah.app', 'Maktabah-iOSUITests-Runner.app'))]
     for path in roots:
         if path.exists() or path.is_symlink():
             require(path.is_dir() and not path.is_symlink() and path.resolve() == path,
                     'Original R27 evidence root is aliased or not a directory')
             add(path, path, True)
+    if debug_build:
+        products = root / DEBUG_PRODUCTS
+        runs = list(products.glob('Maktabah-iOS_iphonesimulator*-arm64.xctestrun'))
+        require(len(runs) <= 1, 'Retained original Debug xctestrun is ambiguous')
+        for path in runs:
+            require(path.is_file() and not path.is_symlink(), 'Original xctestrun must be a regular file')
+            add(path, products, False)
     hq = root / 'build/hq-stage2'
     if hq.exists() or hq.is_symlink():
         require(hq.is_dir() and not hq.is_symlink() and hq.resolve() == hq, 'Original HQ root is aliased')
@@ -173,6 +290,60 @@ def inventory(root, transport):
     return result
 
 
+def debug_retention_capacity(root, directory, entries, transport):
+    # The unchanged Parts implementation keeps at most one 512-MiB part and
+    # removes only that owned part after authenticated upload/readback. Account
+    # for this separately from the compiler forecast; per-chunk checks remain.
+    metadata_reserve = 4 * len(json.dumps(entries).encode()) + 16 * 1024**2
+    required = transport.PART_BYTES + 1024**3 + metadata_reserve
+    free = shutil.disk_usage(root).free
+    observed = {'status': 'CAPACITY_PASS' if free >= required else 'REFUSED_INSUFFICIENT_RETENTION_CAPACITY',
+                'at_utc': datetime.now(timezone.utc).isoformat(), 'free_bytes': free,
+                'required_bytes': required, 'maximum_owned_part_bytes': transport.PART_BYTES,
+                'metadata_reserve_bytes': metadata_reserve, 'margin_bytes': 1024**3,
+                'regular_file_bytes': sum(row.get('bytes', 0) for row in entries.values()),
+                'outer_retention_step_seconds': 1800, 'compiler_forecast_used_as_archive_space': False,
+                'per_chunk_capacity_check_unchanged': True}
+    transport.write_new(directory / 'CAPACITY.json', observed)
+    require(free >= required, 'Measured private Debug retention workspace does not fit')
+    return observed
+
+
+def debug_product_binding(root, entries, context):
+    """Keep raw failure custody distinct from a matching original build fingerprint."""
+    name = 'build/artifacts/runtime27-debug-consumer/build/RESULT.json'
+    row = entries.get(name)
+    result = {'status': 'NO_ORIGINAL_BUILD_RESULT', 'successful_product_usability_inferred': False,
+              'downstream_original_source_sdk_signature_and_product_revalidation_required': True}
+    if row is None:
+        return result
+    if row.get('kind') != 'file':
+        result['status'] = 'ORIGINAL_BUILD_RESULT_IS_NOT_A_REGULAR_FILE'
+        return result
+    result['original_result'] = {key: row[key] for key in ('path', 'bytes', 'sha256')}
+    try:
+        raw = (root / name).read_bytes()
+        require(len(raw) == row['bytes'] and hashlib.sha256(raw).hexdigest() == row['sha256'],
+                'Original Debug result changed during retention')
+        report = json.loads(raw)
+        result['original_status'] = report.get('status')
+        result['status'] = 'RAW_ORIGINAL_FAILURE_OR_INCOMPLETE_RESULT'
+        if report.get('status') != 'ORIGINAL_DEBUG_APP_AND_UI_BUILD_ONLY_PASS':
+            return result
+        require(report.get('operation') == 'build' and report.get('native_cases_executed') == 0
+                and report.get('context_before', {}).get('github_actions') == context
+                and report.get('context_after', {}).get('github_actions') == context,
+                'Original Debug build result is not bound to this hosted job/source')
+        original = runpy.run_path(str(root / DEBUG_CONSUMER))
+        actual = original['product_fingerprint'](root)
+        require(actual == report.get('products_after'), 'Actual original Debug products differ from their build fingerprint')
+        result.update(status='MATCHED_ORIGINAL_BUILD_PRODUCT_FINGERPRINT', product_fingerprint=actual)
+    except (OSError, ValueError, KeyError, RuntimeError) as error:
+        result.update(status='ORIGINAL_BUILD_PRODUCT_FINGERPRINT_UNVERIFIED',
+                      error={'type': type(error).__name__, 'message': str(error)})
+    return result
+
+
 def create_draft(api, context, tag, transport):
     require(not any(row.get('tag_name') == tag for row in api.paged('repos/' + REPOSITORY + '/releases')),
             'This R27 source/run/attempt/job draft already exists; replacement is forbidden')
@@ -181,7 +352,9 @@ def create_draft(api, context, tag, transport):
     value = api.request('repos/' + REPOSITORY + '/releases', 'POST',
                         {'tag_name': tag, 'target_commitish': context['source_sha'], 'name': tag,
                          'draft': True, 'prerelease': False, 'generate_release_notes': False,
-                         'body': 'Private observed original R27 Release evidence. Retention grants no native or release acceptance.'})
+                         'body': ('Private observed original Debug build evidence. Retention grants no native or release acceptance.'
+                                  if context['runtime27_mode'] == DEBUG_MODE else
+                                  'Private observed original R27 Release evidence. Retention grants no native or release acceptance.')})
     transport.release_guard(value, context, tag)
     require(sum(row.get('tag_name') == tag for row in api.paged('repos/' + REPOSITORY + '/releases')) == 1,
             'Concurrent R27 draft creation is ambiguous')
@@ -223,26 +396,32 @@ def observe(api, environment):
 def retain(root, environment, api, event, transport):
     observed_run, observed_jobs = observe(api, environment)
     context = identity(root, environment, observed_run, observed_jobs, event)
-    prefix = ('otzaria-runtime27-release-' + context['stage'] + '-' + context['source_sha'][:12]
+    debug_build = context['runtime27_mode'] == DEBUG_MODE
+    prefix = (('otzaria-runtime27-debug-build-' if debug_build else 'otzaria-runtime27-release-' + context['stage'] + '-')
+              + context['source_sha'][:12]
               + '-run' + str(context['run_id']) + '-a' + str(context['run_attempt']))
-    directory = root / 'build/private-runtime27-release-retention' / prefix
+    directory = root / ('build/private-runtime27-debug-retention' if debug_build else 'build/private-runtime27-release-retention') / prefix
     require(not directory.exists() and directory.resolve(strict=False) == directory,
             'R27 retention workspace must be fresh and owned')
-    entries = inventory(root, transport)
+    entries = inventory(root, transport, debug_build=True) if debug_build else inventory(root, transport)
     directory.mkdir(parents=True)
     transport.write_new(directory / 'SOURCE_INPUTS.json',
                         {'context': context, 'observed_run': observed_run, 'observed_jobs': observed_jobs, 'files': entries})
+    capacity = debug_retention_capacity(root, directory, entries, transport) if debug_build else None
+    product_binding = debug_product_binding(root, entries, context) if debug_build else None
     release_id = create_draft(api, context, prefix, transport)
     publisher = transport.Publisher(api, context, prefix, release_id)
     transport.write_new(directory / 'DRAFT.json', publisher.current())
     parts = transport.Parts(directory, prefix, publisher)
     transport.archive(root, entries, parts)
-    require(inventory(root, transport) == entries, 'Original R27 output closure changed during retention')
+    final_entries = inventory(root, transport, debug_build=True) if debug_build else inventory(root, transport)
+    require(final_entries == entries, 'Original R27 output closure changed during retention')
     final_run, final_jobs = observe(api, environment)
     require(identity(root, environment, final_run, final_jobs, event) == context,
             'Original R27 execution identity changed during retention')
     publisher.current()
-    closure = {'schema': 'otzaria.private-runtime27-release-evidence/1',
+    closure = {'schema': ('otzaria.private-runtime27-debug-build-evidence/1' if debug_build
+                          else 'otzaria.private-runtime27-release-evidence/1'),
                'status': 'EXACT_OBSERVED_FILES_PRIVATELY_RETAINED', 'at_utc': datetime.now(timezone.utc).isoformat(),
                'producer_kind': 'github-actions', 'artifact_kind': 'private-release-asset', **context,
                'authenticated_run_before': observed_run, 'authenticated_run_after': final_run,
@@ -258,11 +437,20 @@ def retain(root, environment, api, event, transport):
                             'build/runtime27-public-gate', 'DerivedData, SDK distributions and general build caches'],
                'original_outcomes_modified': False, 'native_acceptance_inferred': False,
                'full_release_acceptance_inferred': False, 'testflight_acceptance_inferred': False}
+    if debug_build:
+        closure.update(retention_capacity=capacity, successful_product_usability_inferred=False,
+                       original_product_binding=product_binding,
+                       product_fingerprint_source='build/artifacts/runtime27-debug-consumer/build/RESULT.json',
+                       selection=closure['selection'] + ['Original hosted SDK metadata',
+                           'Exact original App/UI runner and arm64 xctestrun; partial products remain raw failure evidence'],
+                       excluded=['Other DerivedData and general build caches', 'SDK distribution/assets',
+                                 'build/private-runtime27-debug-retention', 'Credentials and source-control state'])
     index = directory / (prefix + '-INDEX.json')
     transport.write_new(index, closure)
     proof = publisher.publish(index, index.name)  # Last asset, only after all exact parts and identity rechecks.
     publisher.current()
-    receipt = {'schema': 'otzaria.private-runtime27-release-retention/1',
+    receipt = {'schema': ('otzaria.private-runtime27-debug-build-retention/1' if debug_build
+                          else 'otzaria.private-runtime27-release-retention/1'),
                'status': 'PRIVATE_RETENTION_COMPLETE_NO_ACCEPTANCE_INFERRED', **context,
                'release_id': release_id, 'draft': True, 'index': proof, 'parts': parts.parts,
                'original_output_files_deleted': 0, 'original_outcomes_modified': False,

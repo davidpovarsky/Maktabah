@@ -60,7 +60,7 @@ on:
         type: string
         default: ''
       runtime27_mode:
-        description: Manual R27 probe, Native/Release, or complete Apple Foundation TOC transport55 only; no distribution
+        description: Manual R27 probe, explicit Debug build-only, Native/Release, or Apple Foundation TOC transport55; no distribution
         required: true
         type: choice
         default: 'off'
@@ -70,6 +70,7 @@ on:
           - ui
           - release
           - toc-transport
+          - debug-build
       study_source_asset:
         description: 'Required for release: JSON descriptor of sealed genuine three-provider draft-release asset (repository, release_id, asset_id, bytes, sha256)'
         required: false
@@ -93,13 +94,77 @@ env:
   RUNTIME27_HANDOFF_TRANSPORT: private-release-assets
 
 concurrency:
-  group: sefaria-embedded-val-${{ github.ref }}-${{ inputs.runtime27_mode == 'toc-transport' && 'toc-transport' || inputs.books_updates_check_only && 'books-updates' || (inputs.runtime27_mode == 'probe' || (inputs.runtime27_mode == 'ui' || inputs.runtime27_mode == 'release')) && 'runtime27' || inputs.hq_stage2_focused && 'hq-stage2-focused' || inputs.ui_sdk_check_only && 'ui-sdk-only' || inputs.source_ref || 'candidate' }}-${{ inputs.validation_runner || 'xcode-27' }}-${{ inputs.ui_diagnostic_cases != '' && 'diagnostic' || 'matrix' }}${{ inputs.runner_route == 'system-integration' && '-system-integration' || inputs.runner_route == 'final-completion' && '-final-completion' || '' }}${{ inputs.runner_route == 'study-release' && inputs.runtime27_mode == 'release' && '-study-release' || '' }}
+  group: sefaria-embedded-val-${{ github.ref }}-${{ inputs.runtime27_mode == 'debug-build' && 'debug-build' || inputs.runtime27_mode == 'toc-transport' && 'toc-transport' || inputs.books_updates_check_only && 'books-updates' || (inputs.runtime27_mode == 'probe' || (inputs.runtime27_mode == 'ui' || inputs.runtime27_mode == 'release')) && 'runtime27' || inputs.hq_stage2_focused && 'hq-stage2-focused' || inputs.ui_sdk_check_only && 'ui-sdk-only' || inputs.source_ref || 'candidate' }}-${{ inputs.validation_runner || 'xcode-27' }}-${{ inputs.ui_diagnostic_cases != '' && 'diagnostic' || 'matrix' }}${{ inputs.runner_route == 'system-integration' && '-system-integration' || inputs.runner_route == 'final-completion' && '-final-completion' || '' }}${{ inputs.runner_route == 'study-release' && inputs.runtime27_mode == 'release' && '-study-release' || '' }}
   cancel-in-progress: true
 
 jobs:
+  runtime27-debug-build:
+    name: Original Debug App build only (no native acceptance)
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.runtime27_mode == 'debug-build' }}
+    runs-on: xcode-27
+    timeout-minutes: 360
+    permissions:
+      actions: read
+      contents: write
+    env:
+      # This opt-in job selects only the original successful Debug job. The
+      # workflow's legacy all-three selectors remain unchanged for other modes.
+      ORIGINAL_EDITOR_HOSTED_ROUTES: ''
+      ORIGINAL_EDITOR_HOSTED_ADMISSION: Scripts/CI/original-editor-hosted-debug-job-38d21777.inputs.json
+      EXPECTED_CHECKOUT_SHA: ${{ inputs.hq_stage2_expected_sha }}
+      GIT_TERMINAL_PROMPT: '0'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Require the same immutable manual Debug workflow and application
+        env:
+          REQUESTED_SHA: ${{ inputs.hq_stage2_expected_sha }}
+          REQUESTED_ROUTE: ${{ inputs.runner_route }}
+          REQUESTED_RUNNER: ${{ inputs.validation_runner }}
+          CONFLICT: ${{ inputs.run_simulator_tests || inputs.run_production_release || inputs.books_updates_check_only || inputs.ui_sdk_check_only || inputs.hq_stage2_focused || inputs.source_ref != '' || inputs.study_source_asset != '' || inputs.ui_diagnostic_cases != '' }}
+        run: |
+          [[ "$REQUESTED_SHA" =~ ^[a-f0-9]{40}$ && "$REQUESTED_SHA" == "$GITHUB_SHA" ]] || { echo "::error::Debug requires the same exact workflow/application commit"; exit 1; }
+          [[ "$CONFLICT" == false && "$REQUESTED_ROUTE" == standard && "$REQUESTED_RUNNER" == xcode-27 ]] || { echo "::error::Debug build-only cannot combine other modes or runners"; exit 1; }
+      - uses: actions/checkout@v4
+        id: debug_checkout
+        with:
+          ref: ${{ inputs.hq_stage2_expected_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Select the original Debug SDK-matched installed Apple toolchain
+        run: python3 Scripts/CI/select-runtime27-toolchain.py --github-env --original-editor-admission "$ORIGINAL_EDITOR_HOSTED_ADMISSION"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+      - name: Read the original source-pinned Zayit build mode
+        id: debug_zayit_source_mode
+        run: |
+          python3 - <<'PY_ZAYIT'
+          import json, os, pathlib
+          rebuild = json.loads(pathlib.Path('Scripts/CI/hq-stage2-focused-apple.inputs.json').read_bytes()).get('rebuild_zayit_framework', False)
+          assert type(rebuild) is bool
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write('rebuild=' + str(rebuild).lower() + '\n')
+          PY_ZAYIT
+      - name: Use Rust only for the original reviewed Zayit build
+        if: ${{ steps.debug_zayit_source_mode.outputs.rebuild == 'true' }}
+        uses: dtolnay/rust-toolchain@stable
+      - name: Authenticate the actual hosted job and run the original bounded Debug build
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 Scripts/CI/runtime27-debug-consumer.py build --debug-admission "$ORIGINAL_EDITOR_HOSTED_ADMISSION" --github-hosted-build
+      - name: Privately retain actual Debug evidence and original products, including failure
+        if: ${{ always() && steps.debug_checkout.outcome == 'success' }}
+        timeout-minutes: 30
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 Scripts/CI/retain-runtime27-release-evidence.py
+
   books-updates-check-only:
     name: Books Updates Apple safety checks (no app runtime acceptance)
-    if: ${{ inputs.books_updates_check_only }}
+    if: ${{ inputs.books_updates_check_only && inputs.runtime27_mode != 'debug-build' }}
     runs-on: ${{ inputs.validation_runner || 'xcode-27' }}
     timeout-minutes: 15
     steps:
@@ -603,7 +668,7 @@ jobs:
 
   hq-stage2-focused:
     name: Focused unsigned Maktabah-iOS (no runtime or data)
-    if: ${{ !inputs.books_updates_check_only && inputs.hq_stage2_focused && inputs.runtime27_mode != 'probe' && inputs.runtime27_mode != 'ui' && inputs.runtime27_mode != 'release' && inputs.runtime27_mode != 'toc-transport' }}
+    if: ${{ !inputs.books_updates_check_only && inputs.hq_stage2_focused && inputs.runtime27_mode != 'probe' && inputs.runtime27_mode != 'ui' && inputs.runtime27_mode != 'release' && inputs.runtime27_mode != 'toc-transport' && inputs.runtime27_mode != 'debug-build' }}
     runs-on: ${{ inputs.validation_runner || 'xcode-27' }}
     timeout-minutes: 60
     steps:
@@ -668,7 +733,7 @@ jobs:
 
   ui-sdk-check-only:
     name: Focused SDK and workspace checks (no app/runtime acceptance)
-    if: ${{ !inputs.books_updates_check_only && inputs.ui_sdk_check_only && !inputs.hq_stage2_focused && inputs.runtime27_mode != 'probe' && inputs.runtime27_mode != 'ui' && inputs.runtime27_mode != 'release' && inputs.runtime27_mode != 'toc-transport' }}
+    if: ${{ !inputs.books_updates_check_only && inputs.ui_sdk_check_only && !inputs.hq_stage2_focused && inputs.runtime27_mode != 'probe' && inputs.runtime27_mode != 'ui' && inputs.runtime27_mode != 'release' && inputs.runtime27_mode != 'toc-transport' && inputs.runtime27_mode != 'debug-build' }}
     runs-on: ${{ inputs.validation_runner || 'xcode-27' }}
     timeout-minutes: 15
     steps:
@@ -698,7 +763,7 @@ jobs:
 
   validate-sefaria-embedded:
     name: Validate Sefaria-Mobile Embedded Build and Runtime
-    if: ${{ !inputs.books_updates_check_only && !inputs.ui_sdk_check_only && !inputs.hq_stage2_focused && inputs.runtime27_mode != 'probe' && inputs.runtime27_mode != 'ui' && inputs.runtime27_mode != 'release' && inputs.runtime27_mode != 'toc-transport' }}
+    if: ${{ !inputs.books_updates_check_only && !inputs.ui_sdk_check_only && !inputs.hq_stage2_focused && inputs.runtime27_mode != 'probe' && inputs.runtime27_mode != 'ui' && inputs.runtime27_mode != 'release' && inputs.runtime27_mode != 'toc-transport' && inputs.runtime27_mode != 'debug-build' }}
     runs-on: ${{ inputs.validation_runner || 'xcode-27' }}
     timeout-minutes: 360
 

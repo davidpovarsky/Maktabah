@@ -1,0 +1,204 @@
+{
+  "schema": "otzaria.debug-hosted-ci-portable-controls/1",
+  "status": "PORTABLE_BOUNDARIES_PASS_NATIVE_NOT_RUN",
+  "at": "2026-12-02T08:23:58.396202+00:00",
+  "base_sha": "d2a67f49747e398d8ee3da8c71cd4508781c85a1",
+  "source_inputs": [
+    {
+      "path": ".github/workflows/sefaria-embedded-validation.yml",
+      "bytes": 62676,
+      "sha256": "07aff76fff70057f5fd859616b4f50397bd806cea22f08749f9082d9cf4652bb"
+    },
+    {
+      "path": "Scripts/CI/runtime27-debug-consumer.py",
+      "bytes": 46000,
+      "sha256": "bea33dfd29ea152580b598bf3f6f0173af7730c9e7d4e0a2d71737a8f3c5e34a"
+    },
+    {
+      "path": "Scripts/CI/retain-runtime27-release-evidence.py",
+      "bytes": 31730,
+      "sha256": "6d9884d5bad517a833405f751b982d31f0f3f4bcac4a8ebb755c607999ad1917"
+    },
+    {
+      "path": "Scripts/CI/test-runtime27-debug-hosted.py",
+      "bytes": 25758,
+      "sha256": "46a5fbc86a8273dff9a9f768eca9e7ac99c89de9dcf78e9c2388447a92e29628"
+    }
+  ],
+  "scope": "Real filesystem/Git; explicit synthetic GitHub metadata and private transport doubles; no authenticated hosted/native execution",
+  "baseline_red": {
+    "started_at": "2026-12-02T08:08:19.073518+00:00",
+    "finished_at": "2026-12-02T08:08:19.737723+00:00",
+    "exit_code": 1,
+    "elapsed_seconds": 0.6636622879887,
+    "stdout_bytes": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_bytes": 5573,
+    "stderr_sha256": "7ee17688cb66bef359caf27eb9ee11e4a9de40b317fe397d4501b4384b93d746",
+    "output": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-hosted-ci-20261202/build/otz-pro03-debug-hosted-ci-controls-20261202/attempt01-baseline-red",
+    "native_commands": 0
+  },
+  "baseline_start": {
+    "at": "2026-12-02T08:08:19.073518+00:00",
+    "argv": [
+      "python3",
+      "-B",
+      "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-hosted-ci-20261202/Scripts/CI/test-runtime27-debug-hosted.py",
+      "HostedIdentity.test_explicit_debug_identity_binds_real_fixture_head",
+      "ConsumerBoundaries.test_explicit_build_flag_only_for_build",
+      "WorkflowBoundary.test_new_job_is_explicit_isolated_and_has_private_failure_retention",
+      "HostedIdentity.test_debug_retention_adds_metadata_and_exact_products_only"
+    ],
+    "test_sha256": "2c18d30323fdcee82a29fec48b239e714537cc799539a4e553b315d92555a663",
+    "source_head": "d2a67f49747e398d8ee3da8c71cd4508781c85a1",
+    "scope": "PORTABLE_SYNTHETIC_METADATA_NO_NATIVE"
+  },
+  "implementation_pass": {
+    "started_at": "2026-12-02T08:15:32.413889+00:00",
+    "finished_at": "2026-12-02T08:15:34.502424+00:00",
+    "exit_code": 0,
+    "elapsed_seconds": 2.0882914940011688,
+    "stdout_bytes": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_bytes": 3366,
+    "stderr_sha256": "d26bdce7e7f45c32444749cedf6dcf925b60cae604136b27ff0ae023a044b166",
+    "output": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-hosted-ci-20261202/build/otz-pro03-debug-hosted-ci-controls-20261202/attempt02-implementation",
+    "native_commands": 0
+  },
+  "original_affected": {
+    "results": [
+      {
+        "name": "release-retainer",
+        "argv": [
+          "python3",
+          "-B",
+          "Scripts/CI/test-retain-runtime27-release-evidence.py"
+        ],
+        "started_at": "2026-12-02T08:16:38.840088+00:00",
+        "finished_at": "2026-12-02T08:16:40.082679+00:00",
+        "exit_code": 0,
+        "elapsed_seconds": 1.2425903110124636,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 2319,
+        "stderr_sha256": "594a4d6e0eb1506f5027f3942819a3b00dc6e7e1f17c480b4577b3c8f10008d5"
+      },
+      {
+        "name": "debug-refusals",
+        "argv": [
+          "python3",
+          "-B",
+          "Scripts/CI/test-runtime27-debug-consumer.py",
+          "RefusalControls"
+        ],
+        "started_at": "2026-12-02T08:16:40.082807+00:00",
+        "finished_at": "2026-12-02T08:16:40.380822+00:00",
+        "exit_code": 0,
+        "elapsed_seconds": 0.29802861300413497,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 5436,
+        "stderr_sha256": "5836079e4615f372603db50def0ce443bc9f764db77106220d45ac52849385fa"
+      }
+    ],
+    "scope": "ORIGINAL_AFFECTED_PORTABLE_CONTROLS_NO_NATIVE",
+    "native_commands": 0
+  },
+  "run_state_correction": {
+    "argv": [
+      "python3",
+      "-B",
+      "Scripts/CI/test-runtime27-debug-hosted.py",
+      "HostedIdentity"
+    ],
+    "started_at": "2026-12-02T08:21:34.563436+00:00",
+    "finished_at": "2026-12-02T08:21:36.325594+00:00",
+    "exit_code": 0,
+    "elapsed_seconds": 1.7621571100025903,
+    "stdout_bytes": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_bytes": 1999,
+    "stderr_sha256": "0af50ac50894d7504be9df95977817765026aadd0a858d2be79095d725d55f3e",
+    "output": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-hosted-ci-20261202/build/otz-pro03-debug-hosted-ci-controls-20261202/attempt04-run-state-correction",
+    "native_commands": 0
+  },
+  "new_unique_methods": 21,
+  "original_affected_methods": 21,
+  "correction_reexecuted_methods": 12,
+  "correction_changed_production_functions": [
+    "debug_identity"
+  ],
+  "unaffected_new_classes_byte_identical": [
+    "ConsumerBoundaries",
+    "WorkflowBoundary"
+  ],
+  "original_release_functions_byte_identical_after_correction": [
+    "require",
+    "load_transport",
+    "identity",
+    "inventory",
+    "debug_retention_capacity",
+    "debug_product_binding",
+    "create_draft",
+    "observe",
+    "retain",
+    "main"
+  ],
+  "source_admission_rebinding_required_before_execution": true,
+  "actual_hosted_capacity_observed": false,
+  "native_commands": 0,
+  "workflow_dispatches": 0,
+  "original_sdk_downloads": 0,
+  "current_2dc_worker_changed": false,
+  "original_runner_group_observation": {
+    "input": {
+      "path": "Scripts/CI/original-editor-hosted-debug-job-38d21777-provenance/producer.json",
+      "bytes": 861468,
+      "sha256": "bcffb356b5d0ff79e9d387ee3f116031cb2816102fa0c82a3dd8a8457eb6370d"
+    },
+    "json_path": "$.job",
+    "fields": {
+      "id": 142440544804,
+      "run_id": 46588607805,
+      "run_attempt": 1,
+      "head_sha": "38d217775b3ef8ec82d76ac82699db339708c265",
+      "status": "completed",
+      "conclusion": "success",
+      "runner_id": 1000028134,
+      "runner_name": "GitHub Actions 1000028134",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions",
+      "labels": [
+        "xcode-27"
+      ]
+    },
+    "historical_observation_not_current_hosted_identity": true
+  },
+  "retained_logs": [
+    {
+      "path": "Tests/HQ/otz-pro03-debug-hosted-ci-20261202/baseline-red.log",
+      "bytes": 5573,
+      "sha256": "7ee17688cb66bef359caf27eb9ee11e4a9de40b317fe397d4501b4384b93d746"
+    },
+    {
+      "path": "Tests/HQ/otz-pro03-debug-hosted-ci-20261202/new-hosted-controls.log",
+      "bytes": 3366,
+      "sha256": "d26bdce7e7f45c32444749cedf6dcf925b60cae604136b27ff0ae023a044b166"
+    },
+    {
+      "path": "Tests/HQ/otz-pro03-debug-hosted-ci-20261202/original-release-retainer.log",
+      "bytes": 2319,
+      "sha256": "594a4d6e0eb1506f5027f3942819a3b00dc6e7e1f17c480b4577b3c8f10008d5"
+    },
+    {
+      "path": "Tests/HQ/otz-pro03-debug-hosted-ci-20261202/original-debug-refusals.log",
+      "bytes": 5436,
+      "sha256": "5836079e4615f372603db50def0ce443bc9f764db77106220d45ac52849385fa"
+    },
+    {
+      "path": "Tests/HQ/otz-pro03-debug-hosted-ci-20261202/run-state-correction.log",
+      "bytes": 1999,
+      "sha256": "0af50ac50894d7504be9df95977817765026aadd0a858d2be79095d725d55f3e"
+    }
+  ]
+}

@@ -7,6 +7,7 @@ is invented for a coordinated local execution.
 """
 import argparse
 import contextlib
+from datetime import datetime, timezone
 import hashlib
 import json
 import os
@@ -14,6 +15,7 @@ from pathlib import Path
 import plistlib
 import re
 import runpy
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -127,6 +129,64 @@ def source_context(root, admission, *, current_build=False):
         source = original["source_context"](require_current_build=current_build)
     source["reviewed_driver_inputs"] = handoff.reviewed_driver_inputs(root)
     return source
+
+
+def authenticated_hosted(root, admission, evidence, label):
+    """Fresh authenticated run/jobs; no environment-only or saved identity claim."""
+    require(sys.platform == "darwin" and bool(os.environ.get("GH_TOKEN")),
+            "Hosted Debug requires actual Apple execution and existing GitHub authentication")
+    require(label in {"before", "after"}, "Unknown hosted identity observation")
+    retainer = module(root, "retain-runtime27-release-evidence.py")
+    require(admission == retainer["DEBUG_ADMISSION"], "Hosted Debug requires its exact original admission path")
+    event_path = Path(os.environ.get("GITHUB_EVENT_PATH", ""))
+    require(event_path.is_absolute() and event_path.is_file() and not event_path.is_symlink()
+            and event_path.resolve() == event_path, "Missing canonical actual GitHub dispatch event")
+    event = read(event_path)
+    transport = retainer["load_transport"](root)
+    run, jobs = retainer["observe"](transport.GitHub(), os.environ)
+    proof = {"status": "OBSERVED_IDENTITY_UNVERIFIED", "observed_run": run, "observed_jobs": jobs,
+             "observed_at": datetime.now(timezone.utc).isoformat(),
+             "dispatch_event_sha256": digest(event_path), "native_acceptance_inferred": False}
+    target = evidence / ("hosted-identity-" + label + ".json")
+    try:
+        identity = retainer["debug_identity"](root, os.environ, run, jobs, event)
+        proof.update(status="AUTHENTICATED_CURRENT_JOB_IDENTITY", context=identity)
+        return identity
+    except BaseException as error:
+        proof["error"] = {"type": type(error).__name__, "message": str(error)}
+        raise
+    finally:
+        with target.open("x", encoding="utf-8") as stream:
+            json.dump(proof, stream, sort_keys=True, indent=2)
+            stream.write("\n")
+
+
+def hosted_capacity(root, evidence, identity):
+    """Actual free space, with the reviewed forecast unchanged at the compiler."""
+    own, margin = 20 * 1024**3, 10 * 1024**3
+    free = shutil.disk_usage(root).free
+    observed = {"status": "CAPACITY_PASS" if free >= own + margin else "REFUSED_INSUFFICIENT_CAPACITY",
+                "observed_at": datetime.now(timezone.utc).isoformat(),
+                "checkout_sha": identity["source_sha"], "free_bytes": free,
+                "required_bytes": own + margin, "compiler_remaining_bytes": own, "margin_bytes": margin,
+                "nominal_runner_storage_used_as_measurement": False,
+                "compiler_forecast_is_measured_peak": False,
+                "private_retention_capacity_checked_separately": True}
+    with (evidence / "hosted-initial-capacity.json").open("x", encoding="utf-8") as stream:
+        json.dump(observed, stream, sort_keys=True, indent=2)
+        stream.write("\n")
+    require(free >= own + margin, "Measured hosted Debug preparation/compiler capacity does not fit")
+    directory = evidence / "compiler-capacity"
+    directory.mkdir()
+    plan = {"schema": "otzaria.compiler-capacity-plan/1", "checkout_sha": identity["source_sha"],
+            "revision": 1, "phase_authorized": True, "compiler_remaining_bytes": own,
+            "margin_bytes": margin, "other_phases": [],
+            "reason": "Explicit authenticated standard hosted Debug job on its isolated runner; "
+                      "recheck actual free bytes after original preparation using the unchanged compiler guard"}
+    with (directory / "0001.json").open("x", encoding="utf-8") as stream:
+        json.dump(plan, stream, sort_keys=True, indent=2)
+        stream.write("\n")
+    return directory.relative_to(root).as_posix()
 
 
 def debug_context(root, admission, *, current_build=True):
@@ -520,18 +580,45 @@ class Consumer:
 
     def execute(self):
         args = self.args
+        hosted = None
+        capacity_plans = args.compiler_capacity_plans
+        if args.github_hosted_build:
+            hosted = authenticated_hosted(ROOT, args.debug_admission, self.output, "before")
+            self.report["authenticated_hosted_before"] = hosted
+            capacity_plans = hosted_capacity(ROOT, self.output, hosted)
+            self.report["compiler_capacity_plans"] = capacity_plans
+            self.write()
         context = debug_context(ROOT, args.debug_admission, current_build=args.operation != "build")
+        if hosted:
+            context.update(execution_origin=hosted["execution_origin"], github_actions=hosted)
         self.report["context_before"] = context
         if args.operation == "build":
             require(not (ROOT / BUILD_RESULT).exists(), "Retain the original app build attempt before rebuilding")
+            if hosted:
+                # Direct fresh current_mirror GH GETs are selected by the
+                # authenticated identity guard, which refuses any Sentinel
+                # selector presence. The original restorer/validators remain.
+                self.run([sys.executable, "Scripts/CI/restore-original-editor-hosted-distribution.py",
+                          "--admission", args.debug_admission], "original-sdk-restore", 1800)
             command = [sys.executable, "Scripts/CI/hq-stage2-focused-apple.py", "--build-for-testing",
                        "--derived-data", "build/DerivedData", "--simulator-data-profile", "miniTest10",
                        "--original-editor-admission", args.debug_admission]
-            for name in ("prepared_inputs_manifest", "prepared_inputs_sha256", "compiler_capacity_plans"):
+            for name in ("prepared_inputs_manifest", "prepared_inputs_sha256"):
                 if getattr(args, name):
                     command += ["--" + name.replace("_", "-"), getattr(args, name)]
+            if capacity_plans:
+                command += ["--compiler-capacity-plans", capacity_plans]
             self.run(command, "original-app-build", 7200)
-            self.report["sdk_after"] = verify_debug_sdk(ROOT, args.debug_admission, self.output / "sdk-after")[2]
+            if hosted:
+                after = debug_context(ROOT, args.debug_admission)
+                current = authenticated_hosted(ROOT, args.debug_admission, self.output, "after")
+                require(current == hosted, "Authenticated hosted execution identity changed during the build")
+                after.update(execution_origin=current["execution_origin"], github_actions=current)
+                self.report["context_after"] = after
+                self.report["sdk_after"] = verify_debug_sdk(ROOT, args.debug_admission,
+                    self.output / "sdk-after", context=after)[2]
+            else:
+                self.report["sdk_after"] = verify_debug_sdk(ROOT, args.debug_admission, self.output / "sdk-after")[2]
             self.report["products_after"] = product_fingerprint(ROOT)
             self.report["status"] = "ORIGINAL_DEBUG_APP_AND_UI_BUILD_ONLY_PASS"
             return
@@ -621,6 +708,8 @@ def arguments(argv=None):
     parser.add_argument("--prepared-inputs-manifest")
     parser.add_argument("--prepared-inputs-sha256")
     parser.add_argument("--compiler-capacity-plans")
+    parser.add_argument("--github-hosted-build", action="store_true",
+                        help="Explicit standard hosted Debug build only; authentic current run/job identity required")
     args = parser.parse_args(argv)
     require(bool(args.selection) == (args.operation == "matrix"), "Only matrix requires an exact committed selection")
     require(bool(args.miniapps_inputs) == (args.operation in {"miniapps", "miniapps-recovery"}),
@@ -628,6 +717,9 @@ def arguments(argv=None):
     require(bool(args.prepared_inputs_manifest) == bool(args.prepared_inputs_sha256), "Prepared reuse needs its exact capture and digest")
     require(args.operation == "build" or not (args.prepared_inputs_manifest or args.compiler_capacity_plans),
             "Build preparation inputs cannot change native consumer selection")
+    require(not args.github_hosted_build or (args.operation == "build" and not
+            (args.prepared_inputs_manifest or args.prepared_inputs_sha256 or args.compiler_capacity_plans)),
+            "Hosted Debug owns its fresh build preparation and capacity plan; no native or borrowed-input route")
     return args
 
 
