@@ -1,0 +1,61 @@
+{
+  "affected_original_test_methods": 5,
+  "app_builds": 0,
+  "base_sha": "3ab5d1d0232b3c5c479bf4578dbc4b5d66a9c73a",
+  "command": [
+    "/usr/bin/python3",
+    "Scripts/CI/test-runtime27-debug-consumer.py",
+    "SDKDelegationControls",
+    "PackagePolicyControls",
+    "CompleteTargetPlanControls",
+    "HostEnrichmentControls",
+    "PreUIProofCustodyControls",
+    "HostedBudgetControls"
+  ],
+  "elapsed_seconds": 0.7214297269965755,
+  "exit_code": 0,
+  "files": {
+    "Scripts/CI/runtime27-debug-consumer.py": {
+      "bytes": 39639,
+      "sha256": "1b26d822ed2432a4b7c0e7bceb07c257a38ea69e12106fd80ed4d654cd99e5d2"
+    },
+    "Scripts/CI/runtime27-hosted-source-inputs.py": {
+      "bytes": 20027,
+      "sha256": "a0b3542bcfdec79a0ab9b03c3d357cd962b47486c5bbacc0751493f310d72fa4"
+    },
+    "Scripts/CI/test-runtime27-debug-consumer.py": {
+      "bytes": 47852,
+      "sha256": "4a984b0a9305671426b91abf45e264d3c1bf63f4717e851a8decc5d8bcc83fbc"
+    }
+  },
+  "native_commands": 0,
+  "native_ui_cases": 0,
+  "new_test_methods": 27,
+  "original_helpers_unchanged": {
+    "Scripts/CI/hq-original-editor-distribution.py": "2b63e43f4d4ade6497de0389dc634dda00ddd1a3feb1bf339b83a862083f01d8",
+    "Scripts/CI/original-editor-hosted-tests.py": "8f89c5a9eed84d346a3a596e969783c05440aeaf5e465f4d03fe00a1cbfcc5d8",
+    "Scripts/CI/original_editor_shared_runtime.py": "1627bc0de7718ae9c25950ef3463b801c92ec8e24b8b5441fa8904055d5dd68e",
+    "Scripts/CI/otzaria-miniapps-native.py": "f474de60511b8dd6447965af03c8b9182868dcb1a8c0f6bb4f7ce5170009d358",
+    "Scripts/CI/runtime27.py": "da829d50cbb5461415748f3e2db6e3dd59d7a76dfa2e166f12a77d35be3bdc6b",
+    "Scripts/CI/study-layout-native.py": "b5e7395701ac4bb81a1cb0460eabf1e38e74f4e2f82174efcb383819a882d48a"
+  },
+  "original_target_plan_fields": 16,
+  "prior_immutable_commit": "3ab5d1d0232b3c5c479bf4578dbc4b5d66a9c73a",
+  "raw_receipt_sha256": "14ed0534bf0028b4d876b437b7401e09fb51298445bec59c2be2ec2f69e9798a",
+  "schema": "otzaria.debug-consumer-review-followup/1",
+  "scope": "PORTABLE_FOCUSED_REVIEW_CORRECTION_CONTROLS_ONLY",
+  "scope_limits": {
+    "actual_sdk_admission": false,
+    "app_build": false,
+    "native_ui": false,
+    "release_device_archive": false,
+    "signature_acceptance": false,
+    "testflight": false
+  },
+  "started_at": "2026-12-01T22:18:09.947944+00:00",
+  "status": "PASS_PORTABLE_CORRECTION_CONTROLS_ONLY",
+  "test_log": "build/debug-consumer-controls-20261201/followup-attempt1.log",
+  "test_log_sha256": "86746e8a00ef89b529a74595d711ac0d4f35b317c33e8bd2d70e1c0b0bbd41ce",
+  "test_methods": 32,
+  "unchanged_suites_replayed": false
+}

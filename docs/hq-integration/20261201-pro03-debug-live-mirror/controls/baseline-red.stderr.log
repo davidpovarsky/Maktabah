@@ -1,0 +1,27 @@
+F
+======================================================================
+FAIL: test_explicit_selection_routes_to_separate_debug_transport (test_original_editor_debug_live_mirror.ScopeAndDefaultControls.test_explicit_selection_routes_to_separate_debug_transport)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/23280f645755/sdk-release-audit/debug-live-mirror/Scripts/CI/test_original_editor_debug_live_mirror.py", line 201, in test_explicit_selection_routes_to_separate_debug_transport
+    hosted.current_mirror(Path('/fixture'), CONFIG, Path('/fixture/build/evidence'), {'write': lambda *args: None})
+  File "/workspace/scratch/23280f645755/sdk-release-audit/debug-live-mirror/Scripts/CI/original_editor_hosted_admission.py", line 317, in current_mirror
+    release = fetch([endpoint])
+              ^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/23280f645755/sdk-release-audit/debug-live-mirror/Scripts/CI/original_editor_hosted_admission.py", line 315, in fetch
+    raw = subprocess.check_output(['gh', 'api', *arguments], cwd=root, timeout=90)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 1198, in _execute_mock_call
+    raise effect
+AssertionError: Default gh called for explicit relay
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)

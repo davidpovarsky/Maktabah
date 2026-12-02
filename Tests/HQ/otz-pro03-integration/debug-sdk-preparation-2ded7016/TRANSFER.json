@@ -1,0 +1,91 @@
+{
+  "archive_bytes": 79741,
+  "archive_sha256": "277c9e146daa7352b5152b363971a4ee6e9d12505eb025fb58cc57c3511aa84d",
+  "destination": "/mnt/development/projects/evidence/otz-pro03-debug-sdk-20261201/final-preparation-2ded7016",
+  "destination_host": "host_d9371d7904a92eba",
+  "files": [
+    {
+      "bytes": 46852,
+      "path": "build/otz-pro03-debug-sdk-proposal-2ded7016-attempt2/DEBUG_PREPARATION.json",
+      "sha256": "a578e11f15c585587247514ce39eb49b7a2ce7ddea0285734789269c61dbcfa3"
+    },
+    {
+      "bytes": 861468,
+      "path": "build/otz-pro03-debug-sdk-proposal-2ded7016-attempt2/Scripts/CI/original-editor-hosted-debug-job-38d21777-provenance/producer.json",
+      "sha256": "bcffb356b5d0ff79e9d387ee3f116031cb2816102fa0c82a3dd8a8457eb6370d"
+    },
+    {
+      "bytes": 16095,
+      "path": "build/otz-pro03-debug-sdk-proposal-2ded7016-attempt2/Scripts/CI/original-editor-hosted-debug-job-38d21777.inputs.json",
+      "sha256": "08f6aef8ae1af23c486b9992b3cd6a4aa65404a9d4ff15d9cb9c022e0a137fae"
+    },
+    {
+      "bytes": 1888,
+      "path": "build/otz-pro03-debug-sdk-preparation-evidence-2ded7016-attempt2/ACTUAL_RESULT.json",
+      "sha256": "2c0c43708948893ee552036460d60e05ee3a866cc63e8caa37f4138d5f8236ef"
+    },
+    {
+      "bytes": 876,
+      "path": "build/otz-pro03-debug-sdk-preparation-evidence-2ded7016-attempt2/PROCESS.json",
+      "sha256": "0a81d1e353e1c1853a82cad69db18bf276e2c0658405a75ad9ff3d72f860b39c"
+    },
+    {
+      "bytes": 1347,
+      "path": "build/otz-pro03-debug-sdk-preparation-evidence-2ded7016-attempt2/STARTED.json",
+      "sha256": "147cb8c212dd4a1ad672e1d3ec2527505a5795a568afbdee8c73343c9732c6d1"
+    },
+    {
+      "bytes": 0,
+      "path": "build/otz-pro03-debug-sdk-preparation-evidence-2ded7016-attempt2/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41631,
+      "path": "build/otz-pro03-debug-sdk-preparation-evidence-2ded7016-attempt2/stdout.log",
+      "sha256": "749a35a31d4d8b9f42fbb36c2f196a7b5ab25c704d3ffe143ad14df4ee079fea"
+    },
+    {
+      "bytes": 1360,
+      "path": "build/otz-pro03-debug-sdk-preparation-evidence-2ded7016-attempt1/ACTUAL_RESULT.json",
+      "sha256": "9bb7607e4945c5db009c5f1b011a15e5973ff8a534dcc31f1a5265b23fde597e"
+    },
+    {
+      "bytes": 877,
+      "path": "build/otz-pro03-debug-sdk-preparation-evidence-2ded7016-attempt1/PROCESS.json",
+      "sha256": "3dc368bdd0408a032f09671e6ff7fc4fd263895ef1ad51004f8d66fbb0ba3ea9"
+    },
+    {
+      "bytes": 1167,
+      "path": "build/otz-pro03-debug-sdk-preparation-evidence-2ded7016-attempt1/STARTED.json",
+      "sha256": "bccf7c423016f2b524310ccf1f57bf9fd440b74e6be7c4d4142de792fea9e0f3"
+    },
+    {
+      "bytes": 2550,
+      "path": "build/otz-pro03-debug-sdk-preparation-evidence-2ded7016-attempt1/stderr.log",
+      "sha256": "eec794e9c3fb819f91e773d9da52300b0cddfeba6238c87e90b6983d4941bb7f"
+    },
+    {
+      "bytes": 0,
+      "path": "build/otz-pro03-debug-sdk-preparation-evidence-2ded7016-attempt1/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 9985,
+      "path": "build/otz-pro03-debug-sdk-missing-ancestry-33f8-attempt1/MATERIALIZATION.json",
+      "sha256": "fc55d5258a1ba6b039ede296fa31cafdc2a19e3580da8c230a55e7de26cc4447"
+    },
+    {
+      "bytes": 22299,
+      "path": "build/otz-pro03-debug-sdk-missing-ancestry-33f8-attempt1/ORIGINAL_OBJECTS.json",
+      "sha256": "0c9ce23fcf55ba0ad151b3c42a0a22287272111b7f318c09c4b1400594fd2abe"
+    }
+  ],
+  "native_executed": false,
+  "observed_at": "2026-12-01T21:19:33.629579+00:00",
+  "schema": "otzaria.exact-evidence-transfer/1",
+  "source_checkout_sha": "2ded7016f2b04d04ccfb81eb788ed7757931e20c",
+  "source_host": "host_7ec8382e82747448",
+  "source_modified": false,
+  "status": "EXACT_BYTES_RETAINED",
+  "transport": "existing Windows OpenSSH development-server alias with strict host checking"
+}

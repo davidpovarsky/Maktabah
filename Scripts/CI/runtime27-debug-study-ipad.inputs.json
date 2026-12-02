@@ -1,0 +1,9 @@
+{
+  "schema": "otzaria.explicit-debug-selection/1",
+  "device": "ipad11",
+  "case_ids": [
+    "StudyLayoutPadAcceptanceTests/testOtzariaFourModesUseActualNativeReaderAndCommentary",
+    "StudyLayoutPadAcceptanceTests/testSefariaFourModesUseActualNativeReaderAndCommentary",
+    "StudyLayoutPadAcceptanceTests/testEmbeddedSefariaFourModesUseActualNativeReaderAndCommentary"
+  ]
+}
