@@ -176,7 +176,7 @@ live deployment/API probe. Root retains the real network benchmark gate.
 
 ## Focused qualification handoff — NOT_RUN
 
-`Tests/HQ/sefaria-exact/Package.swift` compiles 11 **original production source
+`Tests/HQ/sefaria-exact/Package.swift` compiles 13 **original production source
 files through relative symlinks**. It imports no Hanlin, Core registry, app UI or
 third-party dependency. Swift language mode matches the original `swiftc`-based
 Sefaria native harness. This qualifies an engine boundary only.
@@ -208,3 +208,18 @@ inventory binds every real engine file, the test and manifest, and every link.
 Rollback is the inverse of this isolated source commit: the original default
 reader and Boolean search remain intact; consumer code must omit exact capability
 when this seam is absent. Do not substitute default content for a bound source.
+
+## Original source-closure correction — 2026-12-02
+
+The parent’s first Native attempt on public source `c3313f751e07360097a112cc90161a3ab057b08a` (the exact e10 tree `2b35f6bf6421968cfd01c8f8831b4a18ff318f10`) failed compilation before any test executed. The retained raw log SHA-256 is `612fc63b6ccfb6f5a781b822f3aff1f7f50c4f01a5dbe58a793aa92c9d755adc`. The original navigation parser requires two production declarations omitted from this new harness.
+
+This successor adds relative source links to the actual unchanged files:
+
+| Original production input | Bytes | SHA-256 | Transitive closure |
+| --- | ---: | --- | --- |
+| `Source/ChavrusaText/Localization/ChavrusaTextLocalizationResolver.swift` | 5,433 | `929cbb3052f7ef57b9ef3d2d8827f2ef5fbb8e43c81449d4210a001cf2808a17` | Foundation and the existing linked `LibraryBackendModels.swift` declaration of `BackendID`. |
+| `Source/ChavrusaText/Localization/TalmudHebrewAddressFormatter.swift` | 2,831 | `8fbe763b1c4393c67c14a5b1887ac29b5531315940b5f8f6b619650647628ec2` | Foundation and its own original methods. |
+
+Both files are already explicit inputs of the original `Scripts/CI/sefaria-toc-apple55.py` and the original SefariaNativeTests command in `.github/workflows/ios-build.yml`. Those historical runners were read only; their tests were not replayed. No copied/stubbed declarations or additional engine were introduced. The complete harness now has 13 original production symlinks. All source bytes, the existing `Package.swift`, language mode, filter and 10 methods / 25 invocations remain unchanged. The reported `compactMap` diagnostic is not independently patched.
+
+Qualification of this corrected closure remains **NOT_RUN**. The source owner verified original Git bytes, link targets, exact physical input names and inventory hashes only; no Swift, compiler, resolver or Native command was executed. Parent retains the failed attempt and owns the next exact-source Native gate.
