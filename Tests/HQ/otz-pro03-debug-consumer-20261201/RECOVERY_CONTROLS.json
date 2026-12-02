@@ -1,0 +1,102 @@
+{
+  "apple_tools_executed": 0,
+  "native_cases_executed": 0,
+  "parent_sha": "46e0b6cc370e338ce88b2422ffade1dbb87a9834",
+  "proposal_sha256": "161a4586e17a8e10cc9441011bf1a3619bd4702c577759978d767662ea579eb2",
+  "raw_receipt": {
+    "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-consumer-20261201/build/debug-consumer-controls-20261201/recovery-attempt1.json",
+    "sha256": "6d6f922a9f7a065ef5ac37933be021a58bf7c42db87c0c004e63608a2ef937c6"
+  },
+  "recorded_at": "2026-12-01T22:58:16.383672+00:00",
+  "results": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "Scripts/CI/test_miniapps_recovery.py"
+      ],
+      "elapsed_seconds": 2.4268526380037656,
+      "exit_code": 0,
+      "log": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-consumer-20261201/build/debug-consumer-controls-20261201/recovery-attempt1.log",
+      "log_bytes": 5659,
+      "log_sha256": "3368cc968b009a571322c07ddcecf72133d19765baf687b2564368f1fba78176",
+      "started_at": "2026-12-01T22:54:16.106925+00:00",
+      "tests_passed": 33
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "Scripts/CI/test_current_miniapps_runner.py"
+      ],
+      "elapsed_seconds": 0.2156749830028275,
+      "exit_code": 0,
+      "log": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-consumer-20261201/build/debug-consumer-controls-20261201/recovery-default-attempt1.log",
+      "log_bytes": 1457,
+      "log_sha256": "d3c964039fa83fc5ba4dfe1dc4766fe19b3dfa9d912371a7d8f90b51a1ab86fc",
+      "started_at": "2026-12-01T22:54:16.107824+00:00",
+      "tests_passed": 9
+    }
+  ],
+  "schema": "otz-pro03-miniapps-recovery-source-controls/1",
+  "scope": "Synthetic portable test fixtures exercise real original inventory/xctestrun and read-only SQLite predicates. No App, simulator, SDK producer, signing or release execution.",
+  "source_files": {
+    "Scripts/CI/miniapps-recovery-evidence.py": {
+      "bytes": 26644,
+      "sha256": "c85a2e72402e9ba21674b6d9d3a484e60a4479a91cd7cb65e85c06859f535c87"
+    },
+    "Scripts/CI/otzaria-miniapps-native.py": {
+      "bytes": 87162,
+      "sha256": "0f2081fa70b5fa2073f06adbb5ee87f4ab57fbcc53e7b9eed0e5b988d12dbd3a"
+    },
+    "Scripts/CI/run-current-miniapps-native.py": {
+      "bytes": 19143,
+      "sha256": "4ef8c6fffc8dae74df92193478b2bb23d0490113c9b859e3c26850a224b9b8ec"
+    },
+    "Scripts/CI/runtime27-debug-consumer.py": {
+      "bytes": 40170,
+      "sha256": "bac9962d583242e5a0130e8c0326f5b25cc0d12eab55fe94512b981e40fdecf8"
+    },
+    "Scripts/CI/test_miniapps_recovery.py": {
+      "bytes": 35979,
+      "sha256": "32314f392a645f2f792c09550bea23561a4898842df2ff27858100267cea564d"
+    }
+  },
+  "source_preservation": {
+    "default_capture_body_AST_equal_after_removing_only_explicit_recovery_branch": true,
+    "original_helpers_byte_equal": [
+      "require",
+      "write",
+      "digest",
+      "capture",
+      "git",
+      "configuration",
+      "original_editor_admission",
+      "original_editor_build_arguments",
+      "miniapps_source_admission",
+      "verify_miniapps_source_ownership",
+      "source_context",
+      "restore_producer",
+      "binaries",
+      "native_context",
+      "expected_native_insert",
+      "original_launch_revision",
+      "verify_rich_returns",
+      "stage_file_workshop",
+      "actual_shared_file",
+      "verify_file_returns",
+      "verify_plain_file_return",
+      "reuse_ui_compile",
+      "run_from_existing_native_workflow",
+      "ActualMiniAppsProducer.redact_evidence",
+      "ActualMiniAppsProducer.configure_command",
+      "ActualMiniAppsProducer.capture_phone_picker",
+      "ActualMiniAppsProducer.cleanup"
+    ],
+    "original_product_inventory_loop_AST_equal_to_extracted_helper": true,
+    "original_three_selectors_two_groups_8_callbacks_preserved": true,
+    "sdk_admission_signature_source_producer_and_zero_skip_helpers_unmodified": true
+  },
+  "status": "PORTABLE_CONTROLS_PASS_NATIVE_NOT_RUN",
+  "total_tests_passed": 42
+}
