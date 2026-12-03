@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-12-03T20:45:24.830831+00:00",
+  "owner": "OTZ-FINAL-05-EXPERIENCES",
+  "conversation_id": "conv-5f84f8aa44634b7081fe824f812b9e16",
+  "run_id": "chat-825e23c3d2d0495fbf602d3ffbc65319",
+  "base_sha": "1642d47a25b9ea34d6743b71fad3f046654dcbc4",
+  "product_sha": "5e827403d6e51b6521a8bab833591c3db1e37e6d",
+  "classification": "FIX_REPRODUCED",
+  "source_sha256": {
+    "Source/ChavrusaText/MiniApps/OtzariaMiniAppsCoordinator.swift": "f708e2ec64009b4bee1eba0a2cf0fa6fea21e5aaa7ca021fdf6a2502bca0e8e9",
+    "Source/ChavrusaText/MiniApps/OtzariaMiniAppsDocument.swift": "0d21c657e2106ce3907059f11e2e8d3d12f83d1e793d7efe9b615fee77b22e74",
+    "Source/ChavrusaText/MiniApps/OtzariaMiniAppsPersistence.swift": "c0bf416e9f8f8988717009364bd65711c3e7b46b637c3a1fe8849df37973a464",
+    "Source/ChavrusaText/MiniApps/OtzariaMiniAppsReceiptJournal.swift": "1d267e07fe52e1ff47b5e1e788f175ce07acfbb11d3408bebc7e0503d58005ff",
+    "Tests/HQ/miniapps/OtzariaMiniAppsDocumentChecks.swift": "d25d4d8d5fcd6d73ead97e0686ff27a905d56dde4d60f7cd515d9796641811a1",
+    "Tests/HQ/miniapps/OtzariaMiniAppsReceiptChecks.swift": "d46c9071933aa26841d50c6c10a46219c8205d7f6daf96305ca68d8a78977a11",
+    "Source/Core/Database/SQLiteDatabase.swift": "9db707eb4b41d187adcc668fe50f69f59d830eb9209bf9ad04b28a5b9813254c"
+  },
+  "upstream": {
+    "repository": "bismillah-100/Maktabah",
+    "current_main": "4203de5fd77beb119e5826e039be1a61325f7be0",
+    "merge_base": "a0ed0df908a6cb38bc459d4baaeb400f447b2fc4",
+    "protected_files_changed": [],
+    "downstream_origin": "08a8e3609b21024b09f836419c18624075bd0ec5",
+    "affected_path_classification": "All four production files downstream-owned; Source/ChavrusaText absent in current upstream."
+  },
+  "dependency": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "sha": "99cee455f07354153d12e5213e0be68b5bfc37ca",
+    "exact_original_bridge_sources": "bridge-inputs.json",
+    "scope": "Foundation module compilation only for this consumer; no producer/native/catalog build and no shared source changes."
+  },
+  "baseline": {
+    "preparation_attempt1": "Swift compile failure in new test expression; 0 tests executed; exact diagnostic retained. Fixed test only before the baseline run.",
+    "actual_attempt2": {
+      "compile_exit": 0,
+      "run_exit": 41,
+      "finding": "Original journal accepts canonical-equivalent but byte-distinct JSON as replay."
+    }
+  },
+  "candidate": {
+    "toolchain": "Swift6.4.3 x86_64 Linux",
+    "document_checks": 15,
+    "receipt_checks": 8,
+    "failures": 0,
+    "process_restarts": 2,
+    "stderr": "",
+    "sqlite": "Unchanged original SQLiteDatabase.swift, real file-backed SQLite; existing TEXT-only unreachable zstd fixture. No compression acceptance claimed."
+  },
+  "behavior": {
+    "result_replay": "Exact UTF-8 identity required; changed payload conflicts and original receipt remains replayable.",
+    "current_note_and_draft": "Canonical-equivalent byte changes are treated as later edits; original rejection path keeps result pending.",
+    "source_context": "Exact captured quote including niqqud byte order required.",
+    "nil_empty": "Absent note and intentional empty note remain distinct."
+  },
+  "native_app_compile": "NOT_RUN",
+  "native_two_app_acceptance": "NOT_RUN",
+  "physical_ipad": "NOT_RUN",
+  "release": "Existing owner only; this commit alone is not release acceptance.",
+  "raw_build_path": "/mnt/development/projects/worktrees/Maktabah-otz-final05-experiences-20261203/build/otz-final05-miniapps-utf8-20261203"
+}

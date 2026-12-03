@@ -1,0 +1,23 @@
+{
+  "command": [
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+    "-swift-version",
+    "6",
+    "-warnings-as-errors",
+    "-I",
+    "/mnt/development/projects/worktrees/Maktabah-otz-final05-experiences-20261203/build/otz-final05-miniapps-utf8-20261203/bridge-products",
+    "-I",
+    "/mnt/development/projects/worktrees/Maktabah-otz-final05-experiences-20261203/build/otz-final05-miniapps-utf8-20261203/sqlite-module",
+    "/mnt/development/projects/worktrees/Maktabah-otz-final05-experiences-20261203/Source/Core/Database/SQLiteDatabase.swift",
+    "/mnt/development/projects/worktrees/Maktabah-otz-final05-experiences-20261203/Source/ChavrusaText/MiniApps/OtzariaMiniAppsReceiptJournal.swift",
+    "/mnt/development/projects/worktrees/Maktabah-otz-final05-experiences-20261203/Tests/HQ/miniapps/OtzariaMiniAppsReceiptChecks.swift",
+    "/mnt/development/projects/worktrees/Maktabah-otz-final05-experiences-20261203/Tests/HQ/miniapps/SQLiteTextOnlyTestSupport.swift",
+    "/mnt/development/projects/worktrees/Maktabah-otz-final05-experiences-20261203/build/otz-final05-miniapps-utf8-20261203/bridge-products/HanlinMiniAppsBridge.o",
+    "-o",
+    "/mnt/development/projects/worktrees/Maktabah-otz-final05-experiences-20261203/build/otz-final05-miniapps-utf8-20261203/receipt-red2"
+  ],
+  "compile_exit": 0,
+  "compile_output": "",
+  "run_exit": 41,
+  "run_output": "FAIL byte_distinct_result_must_not_replay_as_original\n"
+}

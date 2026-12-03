@@ -1,0 +1,46 @@
+{
+  "EVIDENCE.json": {
+    "bytes": 3559,
+    "sha256": "4a416c091c7c49297970ebb8ac04192dd9d30b73bd5ef6d6eb6ce97907d55eb1"
+  },
+  "bridge-compile.json": {
+    "bytes": 1263,
+    "sha256": "cdcfca4f6d020d615dddf6d9acc6cdc8484a1ec1593cd9ca9044428f916f2d05"
+  },
+  "bridge-compile.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "bridge-inputs.json": {
+    "bytes": 472,
+    "sha256": "41ffea24266ca82c879f2efc042f68fca1e55618ccdbda6dc2e7fcffe4c70bb5"
+  },
+  "candidate-consumer-checks.json": {
+    "bytes": 1769,
+    "sha256": "a17a6d196c1c7d6a6a2a6bec5489e633e52bdc7ceaa8e7daf9094edba1c85f8e"
+  },
+  "candidate-consumer-checks.log": {
+    "bytes": 1283,
+    "sha256": "02a6bd56b8920fae84a22940753c4f87b00d13a7a9d5f81146e5a4c9a81e7262"
+  },
+  "receipt-red-compile.log": {
+    "bytes": 834,
+    "sha256": "f8064682829814011dea8aaae5ee2863501519fb407144421bb00258e8e7f923"
+  },
+  "receipt-red.json": {
+    "bytes": 2215,
+    "sha256": "087f36698b189505fd410e336c2dd1f895559b1ba6c28899ad1e84e4802a6141"
+  },
+  "receipt-red2-compile.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "receipt-red2-run.log": {
+    "bytes": 54,
+    "sha256": "f9b59c76fb8d1fbb5ff1dc3e9f2aaa78b53f1eb164f1f191405e341ff9b1fce4"
+  },
+  "receipt-red2.json": {
+    "bytes": 1461,
+    "sha256": "32731a3e02d3f022e4587be2b49019adb1a21a345365f350cd8d5a2e5a2560d3"
+  }
+}
