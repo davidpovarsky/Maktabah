@@ -75,14 +75,19 @@ def main():
     parser.add_argument("--mode", choices=("packages-v1", "application-v1"), default="packages-v1")
     parser.add_argument("--source-repository", type=Path)
     parser.add_argument("--native-cache", type=Path)
+    parser.add_argument("--source-cache", type=Path,
+                        help="Explicit original Git checkout cache for a new application-v1 installation")
     parser.add_argument("--contract-only", action="store_true")
     args = parser.parse_args()
     if args.mode == "application-v1":
+        if args.source_cache is not None and (args.verify_only or args.contract_only):
+            parser.error("--source-cache is only used for a new application installation")
         if args.output.exists() or args.output.is_symlink():
             parser.error("Preserve existing application evidence; choose a new output path")
         from hanlin_application_source import prepare_application
         proof = prepare_application(ROOT, args.sha, source=args.source_repository,
-            cache=args.native_cache, check=args.verify_only, contract_only=args.contract_only)
+            cache=args.native_cache, source_cache=args.source_cache,
+            check=args.verify_only, contract_only=args.contract_only)
         args.output.parent.mkdir(parents=True, exist_ok=True)
         with args.output.open("x", encoding="utf-8") as stream:
             json.dump(proof, stream, indent=2, sort_keys=True)
@@ -90,7 +95,8 @@ def main():
         print(json.dumps({key: value for key, value in proof.items()
                           if key not in {"inventory", "profileQualification"}}))
         return
-    if args.source_repository is not None or args.native_cache is not None or args.contract_only:
+    if (args.source_repository is not None or args.native_cache is not None
+            or args.source_cache is not None or args.contract_only):
         parser.error("Application options require explicit --mode application-v1")
     proof = verify(args.sha) if args.verify_only else initialize(args.sha)
     args.output.parent.mkdir(parents=True, exist_ok=True)

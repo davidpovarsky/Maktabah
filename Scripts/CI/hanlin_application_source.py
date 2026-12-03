@@ -443,7 +443,9 @@ def installed_inventory(checkout, head, profile, bootstrap_patterns, native_path
     return dict(sorted(rows.items())), snapshots
 
 
-def invoke_original(installer, root, lock, cache, *, check):
+def invoke_original(installer, root, lock, cache, *, check, source_cache=None):
+    require(source_cache is None or not check,
+            "An explicit source cache is only used for new application installation")
     argv = [sys.executable, str(installer), "--host-root", str(root),
             "--lock", str(lock), "--destination", DESTINATION]
     if check:
@@ -451,6 +453,8 @@ def invoke_original(installer, root, lock, cache, *, check):
     else:
         require(cache is not None and cache.is_absolute(), "Explicit owned native cache is required")
         argv.extend(("--cache", str(cache)))
+        if source_cache is not None:
+            argv.extend(("--source-cache", str(source_cache)))
     result = subprocess.run(argv, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                             env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1",
                                  "GIT_TERMINAL_PROMPT": "0"})
@@ -558,7 +562,10 @@ def inspect_application(root, contract, raw, installer, lock, original, native):
     }
 
 
-def prepare_application(root, pin, *, source=None, cache=None, check=False, contract_only=False):
+def prepare_application(root, pin, *, source=None, cache=None, check=False, contract_only=False,
+                        source_cache=None):
+    require(source_cache is None or not (check or contract_only),
+            "An explicit source cache is only used for new application installation")
     root = Path(root).resolve(strict=True)
     contract, raw = read_contract(root)
     require(pin == contract["revision"], "Explicit SHA differs from the committed application contract")
@@ -573,6 +580,8 @@ def prepare_application(root, pin, *, source=None, cache=None, check=False, cont
     checkout = parent_destination_guard(root, contract)
     exists = os.path.lexists(checkout)
     if exists:
+        require(source_cache is None,
+                "An explicit source cache is only used for new application installation")
         head_index(checkout, contract)
         require(owned_path(checkout, MARKER).is_file(),
                 "Unmanaged/interrupted SDK is preserved; no relabel or overwrite")
@@ -581,6 +590,13 @@ def prepare_application(root, pin, *, source=None, cache=None, check=False, cont
     require(source is not None or exists, "Original immutable source repository is required")
     source = Path(source).resolve(strict=True) if source is not None else checkout
     verify_source(source, contract)
+    shared_source = None
+    if source_cache is not None:
+        shared_source = Path(source_cache)
+        require(shared_source.is_absolute(), "Explicit source cache must be an absolute original checkout")
+        shared_source = shared_source.resolve(strict=True)
+        if shared_source != source:
+            verify_source(shared_source, contract)
     bootstrap = {name: git(source, "show", contract["revision"] + ":" + name) for name in BOOTSTRAP}
     with tempfile.TemporaryDirectory(prefix="maktabah-original-hanlin-installer-") as temporary:
         stage = Path(temporary)
@@ -603,7 +619,9 @@ def prepare_application(root, pin, *, source=None, cache=None, check=False, cont
             return observed
         # Only the byte-identical original installer mutates its dependency.
         # Failure preserves literal partial output for original-owner review.
-        invoke_original(installer, root, lock, Path(cache) if cache is not None else None, check=False)
+        original_options = {"source_cache": shared_source} if shared_source is not None else {}
+        invoke_original(installer, root, lock, Path(cache) if cache is not None else None,
+                        check=False, **original_options)
         observed = inspect_application(root, contract, raw, installer, lock, original, native)
         marker = owned_path(checkout, MARKER)
         with marker.open("x", encoding="utf-8") as stream:

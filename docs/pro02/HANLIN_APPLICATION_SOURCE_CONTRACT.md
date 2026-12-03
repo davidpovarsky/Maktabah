@@ -182,3 +182,56 @@ The unit owns exactly:
 - `docs/pro02/HANLIN_APPLICATION_SOURCE_CONTRACT.md`
 
 Publication, original consumer composition, actual installation and native admission remain with their assigned original owners.
+
+## Explicit source cache for a new application installation
+
+The application-v1 consumer now exposes the original installer's optional
+`--source-cache` separately from `--source-repository`:
+
+```sh
+python3 Scripts/CI/prepare-hanlin-sdk.py \
+  --mode application-v1 \
+  --sha 99cee455f07354153d12e5213e0be68b5bfc37ca \
+  --source-repository /absolute/original/hanlin-checkout \
+  --source-cache /absolute/original/hanlin-cache-checkout \
+  --native-cache /absolute/owned/native-cache \
+  --output /absolute/absent/application-proof.json
+```
+
+This is a command shape for a separately admitted host and phase; it does not
+admit the retained compatibility9bc destination or authorize an installation.
+The committed host gitlink/ignore, qualified profile, independent original
+native-resource proof, destination ownership and complete final physical
+inventory remain mandatory.
+
+The source cache must be an absolute existing canonical Hanlin Git checkout.
+The existing immutable-source verifier authenticates the selected revision,
+tree, source files and manifest inputs in that cache before delegation. If its
+canonical path equals the already authenticated source repository, that exact
+verification is reused. The cache's working HEAD may be newer: only genuine
+objects for the selected immutable source are consumed. No source-cache files,
+index, refs, origin or trust settings are changed by this wrapper.
+
+The explicit option is forwarded to the byte-identical original installer,
+which applies its own canonical-origin check and shared clone/immutable checkout.
+Keep the borrowed original object store available. A shared Git cache is not
+an offline promise: missing original Git objects and absent checksum-addressed
+native archives may still require the original retrieval path. Artifact
+availability and capacity remain separately admitted prerequisites.
+`--source-repository` alone continues to authenticate source/bootstrap and
+does not implicitly select a shared cache.
+
+The cache option is refused with `--contract-only`, `--verify-only`, or an
+already existing managed destination, because those routes do not use a fresh
+source clone. It is also refused on the unchanged packages-v1 route. A missing,
+relative, foreign-origin or selected-revision-incomplete cache is refused before
+the external installer. An unmarked existing destination is still preserved
+and refused; direct preinstallation cannot manufacture the application marker.
+
+The added focused controls use the existing real Git/filesystem fixture,
+qualified original widget bytes as fixture data, and a doubled external
+installer boundary. They observe exact original delegation arguments,
+unchanged borrowed-cache bytes, original full post-install inventory,
+refusals before delegation, and legacy CLI routing. They do not run an SDK
+installer, generator, resolver, compiler or native runtime. Their actual
+execution receipt is recorded separately from the historical32-method result.

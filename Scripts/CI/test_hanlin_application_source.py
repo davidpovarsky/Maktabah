@@ -10,6 +10,7 @@ import importlib.util
 import io
 import json
 import os
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -477,6 +478,101 @@ class ApplicationSourceTests(unittest.TestCase):
                 self.assertFalse(self.sdk.exists())
 
 
+    def assert_fresh_install_cache_delegation(self, explicit_cache):
+        # The original external installer remains doubled. Real Git, the full
+        # source/physical inventory and the independent resource guards run.
+        source = self.base / "authenticated-source"
+        self.sdk.rename(source)
+        shared_cache = self.base / "shared-source-cache"
+        command(self.base, "clone", "--quiet", "--no-hardlinks", str(source), str(shared_cache))
+        command(shared_cache, "remote", "set-url", "origin", app.REPOSITORY)
+        write(shared_cache, "cache-newer-source.txt", "Cache HEAD need not be the selected immutable revision\n")
+        command(shared_cache, "add", "cache-newer-source.txt")
+        commit(shared_cache, "newer cache head")
+        cache_before = {p.relative_to(shared_cache).as_posix(): app.digest(p.read_bytes())
+                        for p in shared_cache.rglob("*") if p.is_file()}
+        cache_head = command(shared_cache, "rev-parse", "HEAD")
+        self.assertNotEqual(cache_head.decode().strip(), self.contract["revision"])
+        calls = []
+        real_run = subprocess.run
+
+        def observed_run(argv, *args, **kwargs):
+            if len(argv) > 1 and argv[0] == sys.executable and Path(argv[1]).name == "install.py":
+                calls.append(list(argv))
+                lock = json.loads(Path(argv[argv.index("--lock") + 1]).read_bytes())
+                self.assertEqual(lock, {"revision": self.contract["revision"], "products": list(app.PRODUCTS)})
+                self.assertEqual(argv[argv.index("--host-root") + 1], str(self.host))
+                self.assertEqual(argv[argv.index("--destination") + 1], app.DESTINATION)
+                if "--check" not in argv:
+                    self.assertFalse(self.sdk.exists())
+                    def preserve_fresh_marker(directory, names):
+                        return [Path(app.MARKER).name] if Path(directory) == source / Path(app.MARKER).parent else []
+                    shutil.copytree(source, self.sdk, ignore=preserve_fresh_marker)
+                return subprocess.CompletedProcess(argv, 0, json.dumps(self.receipt).encode(), b"")
+            return real_run(argv, *args, **kwargs)
+
+        options = {"source_cache": shared_cache} if explicit_cache else {}
+        with patch.object(subprocess, "run", side_effect=observed_run):
+            result = app.prepare_application(self.host, self.contract["revision"],
+                source=source, cache=self.base / "native-cache", **options)
+        self.assertEqual(len(calls), 2)
+        install, check = calls
+        self.assertNotIn("--check", install)
+        self.assertIn("--check", check)
+        self.assertNotIn("--source-cache", check)
+        if explicit_cache:
+            self.assertEqual(install[install.index("--source-cache") + 1], str(shared_cache.resolve()))
+        else:
+            self.assertNotIn("--source-cache", install)
+        self.assertEqual(command(shared_cache, "rev-parse", "HEAD"), cache_head)
+        self.assertEqual({p.relative_to(shared_cache).as_posix(): app.digest(p.read_bytes())
+                          for p in shared_cache.rglob("*") if p.is_file()}, cache_before)
+        self.assertEqual(json.loads((self.sdk / app.MARKER).read_bytes()), result)
+        self.assertFalse(result["nativeAcceptance"])
+        self.assertFalse(result["originalAppAdmission"])
+
+    def test_explicit_source_cache_reaches_original_delegate_and_is_preserved(self):
+        self.assert_fresh_install_cache_delegation(True)
+
+    def test_source_repository_alone_does_not_promise_source_cache_use(self):
+        self.assert_fresh_install_cache_delegation(False)
+
+    def test_invalid_source_caches_refuse_before_original_execution(self):
+        source = self.base / "authenticated-source"
+        self.sdk.rename(source)
+        foreign = self.base / "foreign-cache"
+        command(self.base, "clone", "--quiet", "--no-hardlinks", str(source), str(foreign))
+        command(foreign, "remote", "set-url", "origin", "https://example.invalid/foreign.git")
+        missing_revision = self.base / "wrong-revision-cache"
+        missing_revision.mkdir()
+        command(missing_revision, "init", "--quiet")
+        command(missing_revision, "remote", "add", "origin", app.REPOSITORY)
+        write(missing_revision, "unrelated.txt", "No selected source objects\n")
+        command(missing_revision, "add", ".")
+        commit(missing_revision)
+        for label, candidate in (
+                ("missing", self.base / "absent-cache"),
+                ("relative", Path("relative-cache")),
+                ("foreign-origin", foreign),
+                ("missing-selected-revision", missing_revision)):
+            with self.subTest(cache=label):
+                with patch.object(app, "invoke_original", side_effect=AssertionError("original execution must not be reached")) as invoke:
+                    with self.assertRaises((ValueError, FileNotFoundError, subprocess.CalledProcessError)):
+                        app.prepare_application(self.host, self.contract["revision"],
+                            source=source, cache=self.base / "native-cache", source_cache=candidate)
+                    invoke.assert_not_called()
+                self.assertFalse(self.sdk.exists())
+
+    def test_source_cache_is_rejected_for_read_only_or_existing_routes(self):
+        for options in ({"check": True}, {"contract_only": True}, {}):
+            with self.subTest(options=options):
+                self.rejected_before_original(
+                    lambda: app.prepare_application(self.host, self.contract["revision"],
+                        source=self.sdk, cache=self.base / "native-cache",
+                        source_cache=self.sdk, **options),
+                    "source cache.*new application installation")
+
+
 class LegacyEntrypointTests(unittest.TestCase):
     def test_legacy_verify_and_initialize_callables_stay_on_original_route(self):
         spec = importlib.util.spec_from_file_location("original_preparer", HERE / "prepare-hanlin-sdk.py")
@@ -495,6 +591,44 @@ class LegacyEntrypointTests(unittest.TestCase):
                     (verify if verify_only else initialize).assert_called_once_with("a" * 40)
                     (initialize if verify_only else verify).assert_not_called()
                     self.assertEqual(json.loads(output.read_bytes()), proof)
+
+
+    def test_explicit_source_cache_cli_is_only_an_application_install_option(self):
+        spec = importlib.util.spec_from_file_location("source_cache_preparer", HERE / "prepare-hanlin-sdk.py")
+        preparer = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(preparer)
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary)
+            output = base / "application.json"
+            source = base / "original-source"
+            source_cache = base / "source-cache"
+            native_cache = base / "native-cache"
+            proof = {"mode": "application-v1", "nativeAcceptance": False, "originalAppAdmission": False}
+            args = ["prepare-hanlin-sdk.py", "--mode", "application-v1", "--sha", "a" * 40,
+                    "--output", str(output), "--source-repository", str(source),
+                    "--source-cache", str(source_cache), "--native-cache", str(native_cache)]
+            with patch.dict(sys.modules, {"hanlin_application_source": app}), patch.object(app, "prepare_application", return_value=proof) as prepare, patch.object(sys, "argv", args):
+                preparer.main()
+            prepare.assert_called_once_with(preparer.ROOT, "a" * 40, source=source,
+                cache=native_cache, source_cache=source_cache, check=False, contract_only=False)
+            self.assertEqual(json.loads(output.read_bytes()), proof)
+            for label, extra in (
+                    ("legacy-default", []),
+                    ("legacy-explicit", ["--mode", "packages-v1"]),
+                    ("contract-only", ["--mode", "application-v1", "--contract-only"]),
+                    ("verify-only", ["--mode", "application-v1", "--verify-only"])):
+                with self.subTest(route=label):
+                    refused = base / (label + ".json")
+                    argv = ["prepare-hanlin-sdk.py", "--sha", "a" * 40,
+                            "--output", str(refused), "--source-cache", str(source_cache), *extra]
+                    with patch.object(sys, "argv", argv), patch.object(sys, "stderr", io.StringIO()), patch.object(app, "prepare_application") as prepare, patch.object(preparer, "initialize") as initialize, patch.object(preparer, "verify") as verify:
+                        with self.assertRaises(SystemExit) as refusal:
+                            preparer.main()
+                    self.assertEqual(refusal.exception.code, 2)
+                    prepare.assert_not_called()
+                    initialize.assert_not_called()
+                    verify.assert_not_called()
+                    self.assertFalse(refused.exists())
 
 
 if __name__ == "__main__":
