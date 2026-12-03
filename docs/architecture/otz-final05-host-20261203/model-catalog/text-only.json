@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "worker": "OTZ-FINAL-05-HOST",
+  "observed_at": "2026-12-03T22:35:43.438535+00:00",
+  "product_commit": "9fdeb22c48c098a5f19e402ce6bcb3bae77fb3e2",
+  "product_tree": "d474c67b5f1055be15b766b2dce4b996c923ab38",
+  "product_parent": "f6c173bd7ac85690a09dc7866bb673adce208974",
+  "original_source": {
+    "sdk99": "99cee455f07354153d12e5213e0be68b5bfc37ca",
+    "sdke09": "e09babf7bf11aa4e4c3bd9e1ed92360628ff4059",
+    "sources": [
+      {
+        "path": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinAgentSession.swift",
+        "sdk99_blob": "2218355fea683893cb463630f3451de1d50489cc",
+        "sdke09_blob": "2218355fea683893cb463630f3451de1d50489cc",
+        "equal": true
+      },
+      {
+        "path": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/Providers/HanlinAppleOnDeviceProvider.swift",
+        "sdk99_blob": "54d91e2c878b7d8af0c85d6d13744a0436edae13",
+        "sdke09_blob": "54d91e2c878b7d8af0c85d6d13744a0436edae13",
+        "equal": true
+      },
+      {
+        "path": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/Providers/HanlinLocalTextProvider.swift",
+        "sdk99_blob": "edba6496d7692f6b403639cbabea4e9861a26366",
+        "sdke09_blob": "edba6496d7692f6b403639cbabea4e9861a26366",
+        "equal": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinAISDKAgentEngine.swift",
+        "sdk99_blob": "98c2a92b74be3ccadd47e00b52f99be6a000d571",
+        "sdke09_blob": "98c2a92b74be3ccadd47e00b52f99be6a000d571",
+        "equal": true
+      },
+      {
+        "path": "AI_HLY/Downstream/SDK/HanlinApplicationHostModel.swift",
+        "sdk99_blob": "15eb4b02cea68963657b355682a8ceebe1d61b80",
+        "sdke09_blob": "15eb4b02cea68963657b355682a8ceebe1d61b80",
+        "equal": true
+      },
+      {
+        "path": "AI_HLY/Downstream/SDK/HanlinAssistantConversationHost.swift",
+        "sdk99_blob": "4994c985b0bb136deef05c3e84cce4d374a1112b",
+        "sdke09_blob": "4994c985b0bb136deef05c3e84cce4d374a1112b",
+        "equal": true
+      },
+      {
+        "path": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostContext.swift",
+        "sdk99_blob": "4066d54a7aa9aa77ffca4db47611623c193ec30a",
+        "sdke09_blob": "4066d54a7aa9aa77ffca4db47611623c193ec30a",
+        "equal": true
+      },
+      {
+        "path": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostIntegration.swift",
+        "sdk99_blob": "a43fab2862f70897a69372cd6a1eb103dd70723d",
+        "sdke09_blob": "a43fab2862f70897a69372cd6a1eb103dd70723d",
+        "equal": true
+      },
+      {
+        "path": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostNavigationTransition.swift",
+        "sdk99_blob": "05d524c01119976113b7741f55641754375c57c7",
+        "sdke09_blob": "05d524c01119976113b7741f55641754375c57c7",
+        "equal": true
+      }
+    ]
+  },
+  "product_file_hashes": {
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift": {
+      "before": "06728dbfe6b21065588d8513b9bd435ecaacd65c1e3e57bc3a5a29655d43339b",
+      "after": "7c90965ded78af492b24a6e34d74dee23a6d83b7a39f759a4df959cbc0931d6e"
+    },
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift": {
+      "before": "0403333069d2f5fd8cacb94bdb3521eb65ac4fb4d602a40304aec6524eb18e3d",
+      "after": "831ada3a2073a3f936a302d642760eb1ba9e5ea9867fac795b0ef5f72bee06f8"
+    },
+    "Tests/HQ/hanlin-consumer/OtzariaHanlinCatalogHostBindingTests.swift": {
+      "before": "d21ca0b07bc19e3987888a50bf59c54c3011261c44cc55785a21fb789012c052",
+      "after": "9fc58f2ed36bd6cac0dbd619cd1e0746198bb4657418019b02f5e9e33b00ef7a"
+    },
+    "tools/hq-hanlin-consumer-store.py": {
+      "before": "0bb6513a04350721456379c217945f2dc047b707186a37ea376cd854225e6b10",
+      "after": "eecd5ef0f295d658ee2ed9e1a6255ed2c3ad24a678aac33bbb07eb8aaa1c8549"
+    }
+  },
+  "issue": {
+    "agent_session": "Only the original localLLM provider branch suppresses definitions. Apple System otherwise receives the original host catalog.",
+    "apple_system": "The original System factory advertises supportsTools=false and HanlinAppleLanguageModel.doStream rejects nonempty tools without its explicit custom bridge.",
+    "engine": "HanlinAISDKAgentEngine maps the supplied definitions; the stored supportsToolUse flag does not remove those definitions.",
+    "assistant": "Original beginRequest prepares HanlinAssistantToolSource; text-only messages now skip this preparation."
+  },
+  "policy": [
+    {
+      "case": "Original prepared model supportsTools=false",
+      "result": "No model-facing tools; no book grant or attached tool/skill submission."
+    },
+    {
+      "case": "Original localLLM factory",
+      "result": "Same original text-only restriction, including inconsistent edited metadata."
+    },
+    {
+      "case": "Original Apple System kind+exact modelID",
+      "result": "Text-only restriction from original provider; original Apple engine retained."
+    },
+    {
+      "case": "Other original providers with supportsTools=true",
+      "result": "Existing original catalog, tools, skills and permission flow unchanged."
+    },
+    {
+      "case": "Custom Apple tool bridge with different model identity and advertised tools",
+      "result": "Not blanket-disabled by appleOnDevice provider kind; no new bridge or factory implemented."
+    }
+  ],
+  "invariants": [
+    "Existing HanlinAgentSession, original prepared engine and original conversation UUID retained.",
+    "HostAdapter, composed host, consent, cancel/drain and source navigation remain original; projection has no execution registry or grants.",
+    "Frozen original provider/model/key admission and nonce-before-binding activation remain unchanged.",
+    "Manual MiniApps and Assistant settings remain available in original user-driven surfaces.",
+    "Retained tool attachments are not silently discarded: text-only Send is disabled until user removes them."
+  ],
+  "validation": {
+    "swift_syntax": "PASS (three changed source files only; TEXT-ONLY-SYNTAX.json)",
+    "python_runner_syntax": "PASS",
+    "git_diff_check": "PASS",
+    "new_test_count": 9,
+    "new_tests_executed": 0,
+    "new_test_status": "NOT_RUN",
+    "native_admission": "REFUSED fresh Mac1 memory/load pressure and process-probe timeout; Mac2 current root evidence unsafe, not re-probed.",
+    "native_app": "NOT_RUN",
+    "apple_provider": "NOT_RUN",
+    "swiftdata_catalog": "NOT_RUN",
+    "model_network": "NOT_RUN",
+    "keychain": "NOT_RUN",
+    "testflight": "NOT_CLAIMED",
+    "prior_native20": "No rerun. Exact HostAdapter/store input hashes unchanged; original component scope only."
+  },
+  "localization": {
+    "owner": "root PR27",
+    "keys": [
+      "This model supports text only. Book access, tools, skills and MCP are unavailable for this connection.",
+      "Remove the attached tools or skills to send with this model.",
+      "This model cannot use book access. Turn off book access and connect again."
+    ]
+  },
+  "next_gate": "First nine binding/projection controls via original --catalog-binding harness when an authorized Apple slot is truly available; whole current App must separately typecheck/build and execute saved-model/UI/provider gates."
+}

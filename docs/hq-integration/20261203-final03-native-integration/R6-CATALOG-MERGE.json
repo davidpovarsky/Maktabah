@@ -1,0 +1,26 @@
+{
+  "schema": "otz-final03-r6-catalog-merge/1",
+  "parents": [
+    "30cd7add37857f8ed3b7907ef1dc794099f8926e",
+    "521193590ccfc9cfa8476d09644894f130a60e00"
+  ],
+  "source_sha256": {
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift": "aed666b0dc93737e880959841f8113b21a0b5a0c0f92604cf2eaa3f6360bde32",
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift": "c6d735f0622e30f104cca5f8961018d70c207a5517fcb67e4019c3df1cbadfc0"
+  },
+  "independent_source_review": "MENU_NAVIGATION_NO_CONCRETE_BLOCKER",
+  "command": [
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+    "-frontend",
+    "-parse",
+    "-target",
+    "arm64-apple-ios27.0",
+    "/mnt/development/projects/worktrees/Maktabah-otz-final03-native-20261203/Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift",
+    "/mnt/development/projects/worktrees/Maktabah-otz-final03-native-20261203/Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 2.0315561839961447,
+  "stdout": "",
+  "stderr": "",
+  "scope": "Changed two-file syntax only; no typecheck, SDK module load, App or OS acceptance. Original model catalog/capability/consent/revocation paths preserved; R6 background persistence restricted to explicitly opted-in original temporary/manual configuration. Catalog credentials remain owned by original SDK."
+}

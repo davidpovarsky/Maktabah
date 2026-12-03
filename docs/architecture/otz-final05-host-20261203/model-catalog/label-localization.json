@@ -1,0 +1,23 @@
+{
+  "original_sdk_refs": [
+    "99cee455f07354153d12e5213e0be68b5bfc37ca",
+    "e09babf7bf11aa4e4c3bd9e1ed92360628ff4059"
+  ],
+  "original_catalog_path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+  "original_catalog_git_blob": "c8c49df18bac7ffb6e87abd50aeb28f4de50253d",
+  "existing_Models": {
+    "en": "Models",
+    "he": "מודלים"
+  },
+  "missing_original_keys": [
+    "Model",
+    "API Keys"
+  ],
+  "consumer_fix": "Picker uses existing original Models key; provider button uses host String(localized: Providers). Actual original model/provider panels unchanged.",
+  "host_key": "Providers",
+  "host_hebrew": "ספקים",
+  "host_catalog": "Source/Localizable.xcstrings",
+  "host_localization_owner": "Root PR21 preserves peer translations and adds this seventh key.",
+  "view_sha256": "0403333069d2f5fd8cacb94bdb3521eb65ac4fb4d602a40304aec6524eb18e3d",
+  "scope": "Resource-source lookup plus changed-view syntax only; no generated symbol/resource build or native UI acceptance."
+}

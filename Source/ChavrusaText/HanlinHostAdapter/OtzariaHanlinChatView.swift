@@ -2,6 +2,7 @@
 import SwiftUI
 import UIKit
 import HanlinChatUI
+import HanlinLocalization
 import HanlinScriptUI
 import HanlinHostContracts
 import HanlinPresentationKit
@@ -88,6 +89,17 @@ struct OtzariaHanlinChatView: View {
                     .accessibilityIdentifier("otzaria-hanlin-book-access")
                 }
                 if let error = session.errorMessage { HanlinChatErrorBanner(errorMessage: error) }
+                if session.isConfigured && !session.supportsModelTools {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(String(localized: "This model supports text only. Book access, tools, skills and MCP are unavailable for this connection."))
+                        if !session.draftCapabilities.isEmpty {
+                            Text(String(localized: "Remove the attached tools or skills to send with this model."))
+                        }
+                    }
+                    .font(.footnote).foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal).padding(.vertical, 8)
+                    .accessibilityIdentifier("otzaria-hanlin-text-only-model")
+                }
                 if let request = session.assistantConsent.pending {
                     HanlinInlineToolApproval(requestID: request.id.uuidString, toolName: request.tool,
                         reviewText: String(decoding: request.originalArgumentsJSON ?? Data(), as: UTF8.self),
@@ -128,10 +140,12 @@ struct OtzariaHanlinChatView: View {
                             } label: {
                                 Label(String(localized: "Tools and skills"), systemImage: "sparkles")
                             }
+                            .disabled(!session.supportsModelTools)
                             .accessibilityIdentifier("otzaria-hanlin-choose-capabilities")
                             Button { showsMCPSelection = true } label: {
                                 Label(String(localized: "MCP servers for this chat"), systemImage: "server.rack")
                             }
+                            .disabled(!session.supportsModelTools)
                             .accessibilityIdentifier("otzaria-hanlin-mcp-selection")
                             NavigationLink {
                                 HanlinAssistantSettingsView(service: services)
@@ -432,54 +446,126 @@ private struct OtzariaHanlinConnectionView: View {
     @State private var allowBackgroundUse = false
     @State private var hasBackgroundConnection = false
     @State private var backgroundConnectionError: String?
+    @State private var usesSavedModel = false
+    @State private var catalogModel: HanlinApplicationModel?
+    @State private var catalogModelID: UUID?
+    @State private var catalogSurface: CatalogSurface?
+
+    private enum CatalogSurface: String, Identifiable {
+        case picker, models, providers
+        var id: String { rawValue }
+    }
+
     var body: some View {
         Form {
-            Section(String(localized: "Model connection")) {
-                TextField(String(localized: "Service address"), text: $endpoint)
-                    .keyboardType(.URL).textInputAutocapitalization(.never).autocorrectionDisabled()
-                    .accessibilityIdentifier("otzaria-hanlin-service-address")
-                TextField(String(localized: "Model"), text: $model)
-                    .textInputAutocapitalization(.never).autocorrectionDisabled()
-                    .accessibilityIdentifier("otzaria-hanlin-model")
-                SecureField(String(localized: "API key"), text: $credential)
-                    .textInputAutocapitalization(.never).autocorrectionDisabled()
-                    .accessibilityIdentifier("otzaria-hanlin-api-key")
-                Button(String(localized: "Connect")) {
-                    session.configure(endpoint: endpoint, modelID: model, credential: credential,
-                        allowCurrentWorkRead: allowCurrentWorkRead, allowBackgroundUse: allowBackgroundUse)
-                    credential = ""
+            Section {
+                Picker(String(localized: "Model connection"), selection: $usesSavedModel) {
+                    Text(String(localized: "Temporary connection")).tag(false)
+                    Text(String(localized: "Saved model")).tag(true)
+                }
+                .pickerStyle(.segmented)
+                .disabled(session.isConnecting || session.currentWorkReadScope != nil)
+                .accessibilityIdentifier("otzaria-hanlin-connection-kind")
+            }
+            if usesSavedModel {
+                Section {
+                    Button {
+                        if session.prepareModelCatalog() { catalogSurface = .picker }
+                    } label: {
+                        HStack {
+                            Label { Text("Models", bundle: HanlinLocalization.bundle) } icon: {
+                                Image(systemName: "sparkles")
+                            }
+                            Spacer()
+                            if let catalogModel { Text(catalogModel.displayName).foregroundStyle(.secondary) }
+                        }
+                    }
+                    .accessibilityIdentifier("otzaria-hanlin-original-model-picker")
+                    if let catalogModel {
+                        Text(catalogModel.provider + " · " + catalogModel.baseModelID)
+                            .font(.caption).foregroundStyle(.secondary)
+                        if !catalogModel.supportsTools {
+                            Text(String(localized: "This model supports text only. Book access, tools, skills and MCP are unavailable for this connection."))
+                                .font(.footnote).foregroundStyle(.secondary)
+                                .accessibilityIdentifier("otzaria-hanlin-selected-text-only-model")
+                        }
+                        Button(String(localized: "Connect")) {
+                            session.configureCatalogModel(catalogModel.id, allowCurrentWorkRead: allowCurrentWorkRead)
+                        }
+                        .disabled(session.isConnecting || session.currentWorkReadScope != nil)
+                        .accessibilityIdentifier("otzaria-hanlin-original-model-connect")
+                    }
+                    HStack {
+                        Button {
+                            if session.prepareModelCatalog() { catalogSurface = .models }
+                        } label: { Text("Models", bundle: HanlinLocalization.bundle) }
+                        .accessibilityIdentifier("otzaria-hanlin-original-models")
+                        Spacer()
+                        Button {
+                            if session.prepareModelCatalog() { catalogSurface = .providers }
+                        } label: { Text(String(localized: "Providers")) }
+                        .accessibilityIdentifier("otzaria-hanlin-original-providers")
+                    }
+                    .buttonStyle(.borderless)
+                    Text(String(localized: "Saved models and provider keys use Hanlin’s original settings for this app. Selecting a model does not send a message."))
+                        .font(.footnote)
+                } header: {
+                    Text("Models", bundle: HanlinLocalization.bundle)
                 }
                 .disabled(session.isConnecting || session.currentWorkReadScope != nil)
-                .accessibilityIdentifier("otzaria-hanlin-connect")
-            }
-            Section(String(localized: "Shortcuts and extensions", table: "SystemIntegration")) {
-                Toggle(String(localized: "Save this connection for Shortcuts and extensions", table: "SystemIntegration"),
-                    isOn: $allowBackgroundUse)
-                    .disabled(session.isConnecting)
-                    .accessibilityIdentifier("system-hanlin-allow-background")
-                Text(String(localized: "When enabled, your question and chosen passage can be sent to this model while the app is closed. The key is saved on this device for this study profile, group and library, and is available only while the device is unlocked.", table: "SystemIntegration"))
-                    .font(.footnote)
-                if hasBackgroundConnection {
-                    Button(String(localized: "Disable background use", table: "SystemIntegration"), role: .destructive) {
-                        do {
-                            try session.disableBackgroundConnection()
-                            hasBackgroundConnection = false
-                            allowBackgroundUse = false
-                            backgroundConnectionError = nil
-                        } catch { backgroundConnectionError = MaktabahHanlinFailure.message(error) }
+            } else {
+                Section(String(localized: "Model connection")) {
+                    TextField(String(localized: "Service address"), text: $endpoint)
+                        .keyboardType(.URL).textInputAutocapitalization(.never).autocorrectionDisabled()
+                        .accessibilityIdentifier("otzaria-hanlin-service-address")
+                    TextField(String(localized: "Model"), text: $model)
+                        .textInputAutocapitalization(.never).autocorrectionDisabled()
+                        .accessibilityIdentifier("otzaria-hanlin-model")
+                    SecureField(String(localized: "API key"), text: $credential)
+                        .textInputAutocapitalization(.never).autocorrectionDisabled()
+                        .accessibilityIdentifier("otzaria-hanlin-api-key")
+                    Button(String(localized: "Connect")) {
+                        session.configure(endpoint: endpoint, modelID: model, credential: credential,
+                            allowCurrentWorkRead: allowCurrentWorkRead, allowBackgroundUse: allowBackgroundUse)
+                        credential = ""
                     }
-                    .disabled(session.isConnecting)
-                    .accessibilityIdentifier("system-hanlin-disable-background")
-                    Text(String(localized: "Disabling prevents further background requests with this connection. The saved key remains protected on this device.", table: "SystemIntegration"))
-                        .font(.footnote)
+                    .disabled(session.isConnecting || session.currentWorkReadScope != nil)
+                    .accessibilityIdentifier("otzaria-hanlin-connect")
                 }
-                if let backgroundConnectionError { Text(backgroundConnectionError).font(.footnote).foregroundStyle(.red) }
-                if let error = MaktabahHanlinConnectionLifecycle.shared.errorMessage {
-                    Text(error).font(.footnote).foregroundStyle(.red)
-                    Button(String(localized: "Retry updating saved connections", table: "SystemIntegration")) {
-                        MaktabahHanlinConnectionLifecycle.shared.retry()
+            }
+            if !usesSavedModel || hasBackgroundConnection || backgroundConnectionError != nil
+                || MaktabahHanlinConnectionLifecycle.shared.errorMessage != nil {
+                Section(String(localized: "Shortcuts and extensions", table: "SystemIntegration")) {
+                    if !usesSavedModel {
+                        Toggle(String(localized: "Save this connection for Shortcuts and extensions", table: "SystemIntegration"),
+                            isOn: $allowBackgroundUse)
+                            .disabled(session.isConnecting)
+                            .accessibilityIdentifier("system-hanlin-allow-background")
+                        Text(String(localized: "When enabled, your question and chosen passage can be sent to this model while the app is closed. The key is saved on this device for this study profile, group and library, and is available only while the device is unlocked.", table: "SystemIntegration"))
+                            .font(.footnote)
                     }
-                    .accessibilityIdentifier("system-hanlin-retry-connections")
+                    if hasBackgroundConnection {
+                        Button(String(localized: "Disable background use", table: "SystemIntegration"), role: .destructive) {
+                            do {
+                                try session.disableBackgroundConnection()
+                                hasBackgroundConnection = false
+                                allowBackgroundUse = false
+                                backgroundConnectionError = nil
+                            } catch { backgroundConnectionError = MaktabahHanlinFailure.message(error) }
+                        }
+                        .disabled(session.isConnecting)
+                        .accessibilityIdentifier("system-hanlin-disable-background")
+                        Text(String(localized: "Disabling prevents further background requests with this connection. The saved key remains protected on this device.", table: "SystemIntegration"))
+                            .font(.footnote)
+                    }
+                    if let backgroundConnectionError { Text(backgroundConnectionError).font(.footnote).foregroundStyle(.red) }
+                    if let error = MaktabahHanlinConnectionLifecycle.shared.errorMessage {
+                        Text(error).font(.footnote).foregroundStyle(.red)
+                        Button(String(localized: "Retry updating saved connections", table: "SystemIntegration")) {
+                            MaktabahHanlinConnectionLifecycle.shared.retry()
+                        }
+                        .accessibilityIdentifier("system-hanlin-retry-connections")
+                    }
                 }
             }
             if let scope = session.currentWorkReadOffer, session.currentWorkReadScope == nil {
@@ -488,7 +574,7 @@ private struct OtzariaHanlinConnectionView: View {
                         .accessibilityIdentifier("otzaria-hanlin-consent-book-title")
                     Text(String(localized: "Library: Otzaria")).foregroundStyle(.secondary)
                     Toggle(String(localized: "Allow reading and searching this book for this chat"), isOn: $allowCurrentWorkRead)
-                        .disabled(session.isConnecting)
+                        .disabled(session.isConnecting || (!allowCurrentWorkRead && usesSavedModel && catalogModel?.supportsTools != true))
                         .accessibilityIdentifier("otzaria-hanlin-allow-current-book")
                     Text(String(localized: "When you send a message, text, table of contents and edition information from this book may be sent to the service and model above. This permission ends when the chat closes or its source changes."))
                         .font(.footnote)
@@ -505,7 +591,9 @@ private struct OtzariaHanlinConnectionView: View {
             }
             Section {
                 Text(String(localized: "This conversation uses your messages and permitted catalog metadata. Reading and searching are off unless you allow the displayed book. Book selections are not shared."))
-                if allowBackgroundUse || hasBackgroundConnection {
+                if usesSavedModel {
+                    Text(String(localized: "Conversations are saved for this study profile, group and library."))
+                } else if allowBackgroundUse || hasBackgroundConnection {
                     Text(String(localized: "The chat stays in this study profile, group and library. Background access uses only the connection you explicitly save here.", table: "SystemIntegration"))
                 } else {
                     Text(String(localized: "Conversations are saved for this study profile, group and library. Your API key lasts only until you close this chat."))
@@ -513,13 +601,44 @@ private struct OtzariaHanlinConnectionView: View {
             }
         }
         .accessibilityIdentifier("otzaria-hanlin-connection-form")
+        .onChange(of: usesSavedModel) { _, _ in
+            allowCurrentWorkRead = false
+            allowBackgroundUse = false
+        }
+        .onChange(of: catalogModelID) { _, _ in allowCurrentWorkRead = false }
+        .sheet(item: $catalogSurface) { surface in
+            if let context = session.modelCatalog {
+                NavigationStack {
+                    Group {
+                        switch surface {
+                        case .picker:
+                            HanlinModelPickerView(context: context, selection: $catalogModelID) { model in
+                                guard !session.isConnecting, session.prepareModelCatalog() else { return }
+                                catalogModel = model
+                                catalogSurface = nil
+                            }
+                        case .models:
+                            HanlinApplicationPanelView(context: context, panel: .models)
+                        case .providers:
+                            HanlinApplicationPanelView(context: context, panel: .providers)
+                        }
+                    }
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button(String(localized: "Close")) { catalogSurface = nil }
+                        }
+                    }
+                }
+                .accessibilityIdentifier("otzaria-hanlin-original-catalog-" + surface.rawValue)
+            }
+        }
         .onAppear {
             hasBackgroundConnection = session.hasBackgroundConnection()
 #if DEBUG && targetEnvironment(simulator)
             prefillLiveAcceptanceConnectionIfRequested()
 #endif
         }
-        .onDisappear { credential = "" }
+        .onDisappear { credential = ""; catalogSurface = nil }
     }
 
 #if DEBUG && targetEnvironment(simulator)
