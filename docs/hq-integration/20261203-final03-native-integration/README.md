@@ -57,10 +57,12 @@ Team `NA6HPWARQ2` and distribution identity `644940FCF25D1730DBD1BF7596AEBA7229E
 | --- | --- |
 | SystemIntents |004aecc9-e4d7-4eb3-a95a-102fa94cd909 |
 | Action |e21aa14f-0d07-4400-a2d3-4ab817ac1faf |
-| Share |87eac224-5fdd-4b7d-8e44cd39fbcf |
+| Share |87eac224-5fdd-4b7d-8b4d-8e44cd39fbcf |
 | SpotlightPreview |e6ae4a65-9f19-4411-8760-0bedae689df3 |
 
 All suffixes retain prefix `com.davidpovarsky.chavrusatext`. The original main profile is `4e665d33-3317-4924-85d5-7e786f6bbd07`. Existing profile contents carry the original three groups and get-task-allow=false. CMS content signatures were checked on Mac1; the CA trust chain was not independently revalidated. The same profile file hashes were verified on Mac2. See SIGNING.json for exact bytes, expiry and scope.
+
+The existing ios-testflight workflow already derives all four profile variables and the main-plus-four export mapping from the original target manifest, then verifies the archive and exported IPA. The source audit is in ../20261203-final03-source-binding/EXTENSION_EXPORT_MAPPING.json. No owner workflow change was necessary.
 
 These checks do not inspect the final signed .app/.appex products. That gate must verify effective entitlements, embedded profiles, App Group/keychain access and all four embedded products from the actual admitted candidate.
 
