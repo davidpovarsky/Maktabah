@@ -1,0 +1,68 @@
+{
+  "sourceCommit": "f568b9b5de46c254c324cdceff540fc877e6d4b9",
+  "scope": "Original validator on complete changedNativeRouting source; unchanged43-file declarations from prior44-file scan retained; whole46-file SDK target typechecked",
+  "helperSha256": "6a955fea0df8bb0b98ec140dc09c209608497dee7a6d83a5cfacd74bfb8298b7",
+  "selectors": [
+    "NativeRoutingAcceptanceTests/testGuidedPracticeRequiresOriginalNativeNavigationBeforeCoaching",
+    "NativeRoutingAcceptanceTests/testGuidedAutomaticJourneyCompletesExploresResumesAndReplays",
+    "NativeRoutingAcceptanceTests/testGuidedSearchJourneyUsesOriginalFocusedSearchControl",
+    "NativeRoutingAcceptanceTests/testGuidedVoiceOverFollowsInstructionsAndPreservesOriginalSearchKeyboardFocus",
+    "NativeRoutingAcceptanceTests/testGuidedStudyJourneyKeepsControlsInOriginalInspectorOnIPad",
+    "NativeRoutingPhoneAcceptanceTests/testGuidedStudyJourneyKeepsControlsInOriginalInspectorOnIPhone"
+  ],
+  "originalValidatorResult": {
+    "suites": [
+      {
+        "suite": "NativeRoutingAcceptanceTests",
+        "selection": "NativeRoutingAcceptanceTests/testGuidedPracticeRequiresOriginalNativeNavigationBeforeCoaching",
+        "expected": [
+          "testGuidedPracticeRequiresOriginalNativeNavigationBeforeCoaching"
+        ],
+        "status": "DECLARATIONS_MATCH"
+      },
+      {
+        "suite": "NativeRoutingAcceptanceTests",
+        "selection": "NativeRoutingAcceptanceTests/testGuidedAutomaticJourneyCompletesExploresResumesAndReplays",
+        "expected": [
+          "testGuidedAutomaticJourneyCompletesExploresResumesAndReplays"
+        ],
+        "status": "DECLARATIONS_MATCH"
+      },
+      {
+        "suite": "NativeRoutingAcceptanceTests",
+        "selection": "NativeRoutingAcceptanceTests/testGuidedSearchJourneyUsesOriginalFocusedSearchControl",
+        "expected": [
+          "testGuidedSearchJourneyUsesOriginalFocusedSearchControl"
+        ],
+        "status": "DECLARATIONS_MATCH"
+      },
+      {
+        "suite": "NativeRoutingAcceptanceTests",
+        "selection": "NativeRoutingAcceptanceTests/testGuidedVoiceOverFollowsInstructionsAndPreservesOriginalSearchKeyboardFocus",
+        "expected": [
+          "testGuidedVoiceOverFollowsInstructionsAndPreservesOriginalSearchKeyboardFocus"
+        ],
+        "status": "DECLARATIONS_MATCH"
+      },
+      {
+        "suite": "NativeRoutingAcceptanceTests",
+        "selection": "NativeRoutingAcceptanceTests/testGuidedStudyJourneyKeepsControlsInOriginalInspectorOnIPad",
+        "expected": [
+          "testGuidedStudyJourneyKeepsControlsInOriginalInspectorOnIPad"
+        ],
+        "status": "DECLARATIONS_MATCH"
+      },
+      {
+        "suite": "NativeRoutingPhoneAcceptanceTests",
+        "selection": "NativeRoutingPhoneAcceptanceTests/testGuidedStudyJourneyKeepsControlsInOriginalInspectorOnIPhone",
+        "expected": [
+          "testGuidedStudyJourneyKeepsControlsInOriginalInspectorOnIPhone"
+        ],
+        "status": "DECLARATIONS_MATCH"
+      }
+    ],
+    "status": "DECLARATIONS_MATCH"
+  },
+  "retainedOriginal44FileSelectionFailureSha256": "69b45d2b2a5124fcb50b7f4390002b87d69deea4c757e5f911edb1bc5110719d",
+  "runtime": "NOT_RUN"
+}
