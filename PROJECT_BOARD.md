@@ -239,3 +239,7 @@ Older completed/superseded items that still have historical value.
 ## OTZ-PRO-03 original full Hanlin composition - 2026-12-02
 
 Original8f24 + full541 are composed with Kit96 and accepted Library/Reader/MiniApps preserved. The exact original ActionCore appIntent/contribution/late-worker control passed1/1 on GCP Swift6.4.3; no App/native gate is inferred. See docs/pro03/full-hanlin-composition-20261202/INTEGRATION.md for ownership, full input identities, raw control evidence and remaining original SDK/UI/MiniApps-engine/signing/release gates. Unified Documents PRO-03 remains the sole final shared merger and three-app publisher.
+
+## OTZ-PRO-03 original package graph consumer - 2026-12-03
+
+The newer original Hanlin selected_source_paths API evaluates retained Swift manifests. Source inspection must use a separately qualified original graph plus the original nonexecuting closure checker; the explicit package-graph-v1 consumer now does so. The genuine four-package graph and four focused refusal/inventory controls passed; the current production contract remains unbound pending genuine native catalog/support reconciliation. See docs/hq-integration/20261203-pro03-original-package-graph-consumer/HANDOFF.md for exact source, evidence and remaining gates.

@@ -632,6 +632,272 @@ class LegacyEntrypointTests(unittest.TestCase):
 
 
 
+class ApplicationContractSelectionTests(unittest.TestCase):
+    """Real host Git/CLI routing; no SDK process or materialization is executed."""
+
+    def host(self):
+        temporary = tempfile.TemporaryDirectory(prefix="hanlin-graph-selection-")
+        self.addCleanup(temporary.cleanup)
+        root = Path(temporary.name)
+        command(root, "init", "--quiet")
+        return root
+
+    def preparer(self):
+        spec = importlib.util.spec_from_file_location("graph_contract_preparer", HERE / "prepare-hanlin-sdk.py")
+        value = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(value)
+        return value
+
+    def test_unbound_graph_contract_cannot_fall_back_or_reach_original(self):
+        root = self.host()
+        pending = json.dumps({"schema": app.GRAPH_SCHEMA,
+            "bindingStatus": "PENDING_ORIGINAL_GRAPH_QUALIFICATION",
+            "runtimeAcceptance": False}).encode()
+        write(root, app.GRAPH_CONTRACT, pending)
+        command(root, "add", ".")
+        commit(root)
+        for options in ({"check": True}, {"contract_only": True}, {}):
+            with self.subTest(options=options), \
+                    patch.object(app, "read_contract", side_effect=AssertionError("no legacy fallback")), \
+                    patch.object(app, "verify_source", side_effect=AssertionError("no source execution")), \
+                    patch.object(app, "invoke_original", side_effect=AssertionError("no original execution")):
+                with self.assertRaisesRegex(ValueError, "unbound"):
+                    app.prepare_application(root, "a" * 40,
+                        application_contract="package-graph-v1", **options)
+
+    def test_committed_graph_contract_bytes_are_mandatory(self):
+        root = self.host()
+        body = json.dumps({"schema": app.GRAPH_SCHEMA,
+            "bindingStatus": "PENDING_ORIGINAL_GRAPH_QUALIFICATION",
+            "runtimeAcceptance": False}).encode()
+        path = write(root, app.GRAPH_CONTRACT, body)
+        command(root, "add", ".")
+        commit(root)
+        path.write_bytes(body + b"\n")
+        with patch.object(app, "invoke_original", side_effect=AssertionError("no execution")):
+            with self.assertRaisesRegex(ValueError, "committed host input"):
+                app.prepare_application(root, "a" * 40, check=True,
+                                        application_contract="package-graph-v1")
+
+    def test_legacy_contract_cannot_be_relabelled_as_a_current_graph(self):
+        root = self.host()
+        value = json.loads((HERE / "hanlin-application-source.inputs.json").read_bytes())
+        value.update(schema=app.GRAPH_SCHEMA, bindingStatus="BOUND_ORIGINAL_GRAPH")
+        write(root, app.GRAPH_CONTRACT, json.dumps(value))
+        command(root, "add", ".")
+        commit(root)
+        with patch.object(app, "invoke_original", side_effect=AssertionError("no execution")):
+            with self.assertRaisesRegex(ValueError, "twenty-six"):
+                app.prepare_application(root, value["revision"], check=True,
+                                        application_contract="package-graph-v1")
+
+    def test_conflicting_graph_operations_refuse_before_contract_or_execution(self):
+        root = self.host()
+        with patch.object(app, "selected_application_contract",
+                          side_effect=AssertionError("no downgraded contract-only check")):
+            with self.assertRaisesRegex(ValueError, "mutually exclusive"):
+                app.prepare_application(root, "a" * 40, check=True, contract_only=True,
+                                        application_contract="package-graph-v1")
+
+    def test_default_contract_reader_preserves_actual_original_22_input_contract(self):
+        root = self.host()
+        body = (HERE / "hanlin-application-source.inputs.json").read_bytes()
+        write(root, app.CONTRACT, body)
+        command(root, "add", ".")
+        commit(root)
+        with patch.object(app, "read_graph_contract", side_effect=AssertionError("no graph fallback")):
+            value, raw = app.selected_application_contract(root, "source-v1")
+        self.assertEqual(raw, body)
+        self.assertEqual(value, json.loads(body))
+        self.assertEqual(len(value["manifestInputs"]), 22)
+        self.assertEqual(value["schema"], app.SCHEMA)
+
+    def test_unknown_api_contract_is_rejected_without_fallback(self):
+        root = self.host()
+        with patch.object(app, "read_contract", side_effect=AssertionError("no fallback")), \
+                patch.object(app, "read_graph_contract", side_effect=AssertionError("no fallback")):
+            for selection in (None, "", "source-v2", "packages-v1"):
+                with self.subTest(selection=selection):
+                    with self.assertRaisesRegex(ValueError, "Unknown explicit"):
+                        app.prepare_application(root, "a" * 40, application_contract=selection)
+
+    def test_explicit_selector_is_forwarded_only_in_application_mode(self):
+        preparer = self.preparer()
+        root = self.host()
+        for selection in ("source-v1", "package-graph-v1"):
+            for option in ("--verify-only", "--contract-only"):
+                with self.subTest(selection=selection, option=option):
+                    output = root / (selection + option + ".json")
+                    arguments = ["prepare-hanlin-sdk.py", "--sha", "a" * 40,
+                                 "--output", str(output), "--mode", "application-v1",
+                                 "--application-contract", selection, option]
+                    proof = {"mode": "application-v1", "nativeAcceptance": False}
+                    with patch.dict(sys.modules, {"hanlin_application_source": app}), \
+                            patch.object(sys, "argv", arguments), \
+                            patch.object(app, "prepare_application", return_value=proof) as prepare:
+                        preparer.main()
+                    self.assertEqual(prepare.call_args.kwargs, {
+                        "source": None, "cache": None, "source_cache": None,
+                        "check": option == "--verify-only",
+                        "contract_only": option == "--contract-only",
+                        "application_contract": selection})
+                    self.assertEqual(json.loads(output.read_bytes()), proof)
+
+    def test_application_selector_cannot_be_silently_ignored_in_legacy_mode(self):
+        preparer = self.preparer()
+        root = self.host()
+        for selection in ("source-v1", "package-graph-v1"):
+            for mode in ([], ["--mode", "packages-v1"]):
+                with self.subTest(selection=selection, mode=mode):
+                    output = root / ("refused-" + selection + str(len(mode)) + ".json")
+                    arguments = ["prepare-hanlin-sdk.py", "--sha", "a" * 40,
+                                 "--output", str(output), "--application-contract", selection, *mode]
+                    with patch.object(sys, "argv", arguments), \
+                            patch.object(sys, "stderr", io.StringIO()), \
+                            patch.object(preparer, "initialize") as initialize, \
+                            patch.object(preparer, "verify") as verify:
+                        with self.assertRaises(SystemExit) as refused:
+                            preparer.main()
+                    self.assertEqual(refused.exception.code, 2)
+                    initialize.assert_not_called()
+                    verify.assert_not_called()
+                    self.assertFalse(output.exists())
+
+
+class PackageGraphSourceTests(unittest.TestCase):
+    """Genuine qualified graph; tiny real-Git presence files, never an installed SDK.
+
+    The fixture is assembled only from the separately qualified original graph
+    and returned descriptions. It is an explicit external test input, not a
+    fabricated graph or a production native/prepared-support qualification.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        fixture_path = os.environ.get("HANLIN_APPLICATION_PACKAGE_GRAPH_FIXTURE")
+        installer_path = os.environ.get("HANLIN_APPLICATION_GRAPH_INSTALLER")
+        if not fixture_path or not installer_path:
+            raise unittest.SkipTest("Genuine external graph fixture or original installer not supplied; graph controls NOT_RUN")
+        cls.fixture = app.json_value(Path(fixture_path).read_bytes())
+        if cls.fixture.get("scope") != "QUALIFIED_ORIGINAL_GRAPH_WITH_SOURCE_PRESENCE_FIXTURES":
+            raise AssertionError("Explicit original graph/source-fixture scope is required")
+        cls.contract = cls.fixture["contract"]
+        cls.profile = cls.fixture["profile"]
+        installer = Path(installer_path)
+        if app.digest(installer.read_bytes()) != cls.contract["bootstrap"][app.BOOTSTRAP[0]]["sha256"]:
+            raise AssertionError("Original installer fixture identity differs")
+        cls.original = app.original_module(installer, "qualified_original_graph_tools")
+        graph = cls.profile["packageGraphQualification"]["graph"]
+        if app.canonical_json_sha256(graph) != cls.fixture["originalGraphSHA256"]:
+            raise AssertionError("Genuine original graph input differs")
+
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix="hanlin-qualified-graph-")
+        self.addCleanup(self.temporary.cleanup)
+        self.base = Path(self.temporary.name)
+        self.sdk = self.base / "source-presence-fixture"
+        self.sdk.mkdir()
+        self.contract = copy.deepcopy(type(self).contract)
+        self.profile = copy.deepcopy(type(self).profile)
+        graph = self.profile["packageGraphQualification"]["graph"]
+        manifests = self.fixture["retainedManifestText"]
+        for name in graph["sourcePaths"]:
+            path = self.sdk / name
+            if name in manifests:
+                body = manifests[name].encode("utf-8")
+                self.assertEqual(app.digest(body), self.contract["manifestInputs"][name])
+                write(self.sdk, name, body)
+            elif name.endswith(".py"):
+                write(self.sdk, name, "# Explicit source-presence fixture; never executed.\n")
+            else:
+                path.mkdir(parents=True, exist_ok=True)
+                write(path, "fixture-source.swift", "// Explicit tiny presence fixture; never compiled.\n")
+
+    def graph(self, profile=None):
+        return (profile or self.profile)["packageGraphQualification"]["graph"]
+
+    def refresh_graph_digest(self, profile):
+        qualification = profile["packageGraphQualification"]
+        qualification["graphSHA256"] = app.canonical_json_sha256(qualification["graph"])
+
+    def inspect(self):
+        return app.inspect_package_graph(self.sdk, self.contract, self.profile, self.original)
+
+    def test_complete_original_graph_check_does_not_evaluate_swift(self):
+        with patch.object(self.original, "selected_package_graph", side_effect=AssertionError("no selector")), \
+                patch.object(self.original, "selected_source_paths", side_effect=AssertionError("no selector")), \
+                patch.object(self.original, "package_description", side_effect=AssertionError("no Swift")), \
+                patch.object(self.original, "run", side_effect=AssertionError("no process")), \
+                patch.object(subprocess, "run", side_effect=AssertionError("no subprocess")):
+            graph, patterns = self.inspect()
+        self.assertEqual(graph, self.graph())
+        self.assertEqual(patterns, self.profile["packageGraphQualification"]["sourcePatterns"])
+        self.assertEqual(len(graph["filesystemPackages"]), 4)
+        self.assertEqual(len(graph["targetOwners"]), 87)
+        self.assertEqual(len(graph["binaryTargets"]), 23)
+
+    def test_retained_binary_omission_and_manifest_tamper_are_refused(self):
+        for name in ("Libffi", "NodeMobile"):
+            with self.subTest(binary=name):
+                profile = copy.deepcopy(self.profile)
+                graph = self.graph(profile)
+                graph["binaryTargets"] = [row for row in graph["binaryTargets"] if row["name"] != name]
+                profile["binaryTargets"] = graph["binaryTargets"]
+                self.refresh_graph_digest(profile)
+                with self.assertRaisesRegex(ValueError, "binary/managed closure"):
+                    app.qualified_package_graph(self.contract, profile)
+        manifest = "Vendor/NodeMobile/Package.swift"
+        with (self.sdk / manifest).open("ab") as stream:
+            stream.write(b"\n// changed retained package fixture\n")
+        with self.assertRaisesRegex(ValueError, "Retained package manifest differs"):
+            self.inspect()
+
+    def test_canonical_package_owner_and_physical_alias_are_refused(self):
+        profile = copy.deepcopy(self.profile)
+        self.graph(profile)["targetOwners"]["Libffi"]["packagePath"] = "."
+        self.refresh_graph_digest(profile)
+        with self.assertRaisesRegex(ValueError, "module owner differs"):
+            app.qualified_package_graph(self.contract, profile)
+        profile = copy.deepcopy(self.profile)
+        description = profile["description"]
+        description["targets"][-1]["name"] = description["targets"][0]["name"]
+        profile["descriptionSHA256"] = app.canonical_json_sha256(description)
+        profile["packageGraphQualification"]["rootDescriptionSHA256"] = profile["descriptionSHA256"]
+        with self.assertRaisesRegex(ValueError, "Duplicate original target"):
+            app.qualified_package_graph(self.contract, profile)
+        original = self.sdk / "Vendor/NodeMobile"
+        outside = self.base / "foreign-package-fixture"
+        original.rename(outside)
+        original.symlink_to(outside, target_is_directory=True)
+        with self.assertRaisesRegex(ValueError, "canonical SDK source ownership"):
+            self.inspect()
+
+    def test_retained_source_drift_cannot_hide_behind_git_status_or_graph(self):
+        graph, _ = self.inspect()
+        command(self.sdk, "init", "--quiet")
+        command(self.sdk, "remote", "add", "origin", app.REPOSITORY)
+        command(self.sdk, "add", ".")
+        commit(self.sdk)
+        fixture_git = {
+            "revision": command(self.sdk, "rev-parse", "HEAD").decode().strip(),
+            "tree": command(self.sdk, "rev-parse", "HEAD^{tree}").decode().strip(),
+        }
+        head = app.head_index(self.sdk, fixture_git)
+        inventory_profile = {"sourcePaths": graph["sourcePaths"], "generatedSHA256": {}}
+        before, _ = app.installed_inventory(self.sdk, head, inventory_profile,
+                                           self.original.BOOTSTRAP_PATTERNS, {}, {})
+        target = graph["targetOwners"]["HanlinExpoNativeAPICore"]["targetPath"] + "/fixture-source.swift"
+        self.assertIn(target, before)
+        preserved_graph = copy.deepcopy(graph)
+        command(self.sdk, "update-index", "--assume-unchanged", target)
+        write(self.sdk, target, "// Changed retained source after first observation.\n")
+        self.assertEqual(command(self.sdk, "status", "--porcelain", "--untracked-files=all"), b"")
+        self.assertEqual(self.graph(), preserved_graph)
+        with self.assertRaisesRegex(ValueError, "physical source bytes differ"):
+            app.installed_inventory(self.sdk, head, inventory_profile,
+                                    self.original.BOOTSTRAP_PATTERNS, {}, {})
+
+
 class OriginalInvocationStreamTests(unittest.TestCase):
     """Real disposable Python children; no Hanlin installer, Git or native run."""
 

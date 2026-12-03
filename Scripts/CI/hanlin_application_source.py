@@ -11,6 +11,7 @@ import hashlib
 import importlib.util
 import json
 import os
+import posixpath
 from pathlib import Path, PurePosixPath
 import re
 import stat
@@ -21,6 +22,55 @@ import tempfile
 REPOSITORY = "https://github.com/davidpovarsky/hanlin-ai.git"
 SCHEMA = "maktabah-hanlin-original-application-source-v1"
 CONTRACT = "Scripts/CI/hanlin-application-source.inputs.json"
+GRAPH_SCHEMA = "maktabah-hanlin-original-application-package-graph-v1"
+GRAPH_CONTRACT = "Scripts/CI/hanlin-application-package-graph.inputs.json"
+GRAPH_INPUTS = frozenset((
+    "AI_HLY/Downstream/RuntimeCore/Node/Native/Package.swift",
+    "Packages/HanlinAgentSDK/Package.swift",
+    "Packages/HanlinAppExtensionsSDK/Package.swift",
+    "Packages/HanlinExpoNativeAPI/Artifacts/Package.swift",
+    "Packages/HanlinExpoNativeAPI/Package.swift",
+    "Packages/HanlinExpoNativeAPI/Sources/Package.swift",
+    "Packages/HanlinExpoRuntime/Package.swift",
+    "Packages/HanlinExpoWidgetSubset/Package.swift",
+    "Packages/HanlinExternalBridge/Package.swift",
+    "Packages/HanlinMiniAppsBridge/Package.swift",
+    "Packages/HanlinNativeScriptRuntime/Package.swift",
+    "Packages/HanlinParityMiniApp/Package.swift",
+    "Packages/HanlinPlatform/Package.swift",
+    "Packages/HanlinPresentationSDK/Package.swift",
+    "Packages/HanlinProductSplit/Package.swift",
+    "Packages/HanlinQuickJS/Package.swift",
+    "Packages/HanlinSefariaMiniApp/Package.swift",
+    "Packages/HanlinSkillFormat/Package.swift",
+    "Packages/HanlinTextStudioMiniApp/Package.swift",
+    "Packages/HanlinTorahTools/Package.swift",
+    "Packages/HanlinWidgetSDK/Package.swift",
+    "Packages/HanlinWikipediaMiniApp/Package.swift",
+    "Packages/IOSSystemLite/Package.swift",
+    "Packages/TorahLibraryKit/Package.swift",
+    "Scripts/SDK/application_products.json",
+    "Vendor/NodeMobile/Package.swift",
+))
+# These are the retained original package owners, not replacement modules.
+GRAPH_PACKAGES = {
+    "AI_HLY/Downstream/RuntimeCore/Node/Native": (
+        "native", "HanlinNodeBridge", ("HanlinNodeBridge",)),
+    "Packages/HanlinExpoNativeAPI/Artifacts": (
+        "artifacts", "HanlinExpoLibffi", ("Libffi",)),
+    "Packages/HanlinExpoNativeAPI/Sources": (
+        "sources", "HanlinExpoNativeCore", ("HanlinExpoNativeAPICore", "HanlinExpoWorklets")),
+    "Vendor/NodeMobile": (
+        "nodemobile", "HanlinNodeMobileBinary", ("NodeMobile",)),
+}
+GRAPH_LOCAL_EDGES = frozenset((
+    (".", "sources", "HanlinExpoNativeCore", "Packages/HanlinExpoNativeAPI/Sources"),
+    (".", "native", "HanlinNodeBridge", "AI_HLY/Downstream/RuntimeCore/Node/Native"),
+    ("Packages/HanlinExpoNativeAPI/Sources", "artifacts", "HanlinExpoLibffi",
+     "Packages/HanlinExpoNativeAPI/Artifacts"),
+    ("AI_HLY/Downstream/RuntimeCore/Node/Native", "nodemobile", "HanlinNodeMobileBinary",
+     "Vendor/NodeMobile"),
+))
 DESTINATION = "Vendor/HanlinSDK"
 MARKER = ".hanlin-sdk/maktabah-application-source.json"
 INSTALLATION = ".hanlin-sdk/installation.json"
@@ -268,6 +318,286 @@ def read_contract(root):
     return value, raw
 
 
+def canonical_json_sha256(value):
+    # Same explicit UTF-8 encoding as the original graph qualification receipt.
+    return digest(json.dumps(value, sort_keys=True, ensure_ascii=False,
+                             separators=(",", ":"), allow_nan=False).encode("utf-8"))
+
+
+def graph_relative_path(source_root, package, value):
+    """Interpret a recorded path without consulting a host or evaluating Swift."""
+    require(isinstance(source_root, str) and source_root.startswith("/")
+            and posixpath.normpath(source_root) == source_root and source_root != "/"
+            and "\\" not in source_root, "Qualified graph source root is not canonical")
+    require(package == "." or isinstance(package, str), "Malformed original package owner")
+    if package != ".":
+        safe_relative(package)
+    require(isinstance(value, str) and value and "\\" not in value,
+            "Malformed original package path")
+    joined = posixpath.normpath(value if value.startswith("/")
+                               else posixpath.join(source_root, package, value))
+    require(joined.startswith(source_root + "/"),
+            "Recorded package path escapes the qualified original source")
+    result = joined[len(source_root) + 1:]
+    safe_relative(result)
+    return result
+
+
+def qualified_package_graph(contract, profile):
+    """Join a qualified original graph; never rediscover it by executing manifests."""
+    qualification = profile.get("packageGraphQualification")
+    require(isinstance(qualification, dict)
+            and qualification.get("status") == "QUALIFIED_ORIGINAL_SELECTED_PACKAGE_GRAPH"
+            and qualification.get("sourceRevision") == contract["revision"]
+            and qualification.get("sourceTree") == contract["tree"]
+            and qualification.get("selectedProducts") == contract["products"]
+            and qualification.get("installerSHA256") == contract["bootstrap"][BOOTSTRAP[0]]["sha256"]
+            and qualification.get("rootDescriptionSHA256") == profile["descriptionSHA256"]
+            and hex_value(qualification.get("receiptSHA256"), 64),
+            "A genuine source-bound original complete graph qualification is required")
+    graph = qualification.get("graph")
+    require(isinstance(graph, dict)
+            and set(graph) == {"sourcePaths", "filesystemPackages", "targetOwners", "binaryTargets"}
+            and canonical_json_sha256(graph) == qualification.get("graphSHA256"),
+            "Complete original graph identity differs")
+    require(graph["sourcePaths"] == profile["sourcePaths"]
+            and graph["binaryTargets"] == profile["binaryTargets"],
+            "Profile omits part of the original selected graph")
+    patterns = qualification.get("sourcePatterns")
+    require(isinstance(patterns, list) and patterns
+            and all(isinstance(item, str) and item.startswith("/") for item in patterns)
+            and len(patterns) == len(set(patterns)), "Original sparse patterns are incomplete")
+    source_root = qualification.get("sourceRoot")
+    graph_relative_path(source_root, ".", "Package.swift")
+    metadata = qualification.get("generatedManifest")
+    require(isinstance(metadata, dict)
+            and canonical_json_sha256(metadata) == qualification.get("generatedManifestSHA256")
+            and metadata.get("inputs") == contract["manifestInputs"]
+            and metadata.get("schemaVersion") == 1
+            and metadata.get("sourceOwnership") == "one original source path per target"
+            and metadata.get("selectedProducts") == contract["products"]
+            and sorted(metadata.get("products", [])) == contract["products"]
+            and metadata.get("applicationModule") == "AI_Hanlin"
+            and metadata.get("applicationSourceCount") == contract["applicationSourceCount"] == 643
+            and metadata.get("targets") == profile["targetCount"] == 82
+            and metadata.get("localPackageEdgesRemaining") == 2
+            and metadata.get("localPackageEdgesInClosure") == 4,
+            "Original complete generated manifest differs")
+
+    # These are independently recorded return values from the original helper.
+    # We check their declared ownership; we do not select products or traverse a
+    # substitute package graph, and do not execute package_description here.
+    recorded = qualification.get("packageDescriptions")
+    require(isinstance(recorded, dict) and set(recorded) == set(GRAPH_PACKAGES),
+            "All four original retained package descriptions are required")
+    descriptions = {".": profile["description"]}
+    for folder, row in recorded.items():
+        require(isinstance(row, dict)
+                and set(row) == {"description", "sha256", "returnReceiptSHA256"}
+                and isinstance(row["description"], dict)
+                and canonical_json_sha256(row["description"]) == row["sha256"]
+                and hex_value(row["returnReceiptSHA256"], 64),
+                "Original retained description identity differs")
+        descriptions[folder] = row["description"]
+    packages = graph["filesystemPackages"]
+    require(isinstance(packages, list)
+            and [row.get("path") for row in packages] == sorted(GRAPH_PACKAGES),
+            "Exact four-package closure is required")
+    retained = metadata.get("retainedPackages")
+    require(isinstance(retained, list)
+            and [row.get("path") for row in retained] == sorted(GRAPH_PACKAGES),
+            "Generated retained-package closure differs")
+    selected_targets = {}
+    original_targets = {}
+    for folder, description in descriptions.items():
+        targets = description.get("targets")
+        require(isinstance(targets, list) and targets
+                and all(isinstance(row, dict) and isinstance(row.get("name"), str) for row in targets),
+                "Original target description is incomplete")
+        target_map = {row["name"]: row for row in targets}
+        require(len(target_map) == len(targets), "Duplicate original target declaration")
+        if folder == ".":
+            require(len(targets) == 82 and description.get("name") == "HanlinSDK"
+                    and sorted(row["name"] for row in description.get("products", []))
+                        == contract["products"], "Original root target/product scope differs")
+            names = sorted(target_map)
+        else:
+            identity_name, package_name, expected_targets = GRAPH_PACKAGES[folder]
+            row = next(item for item in packages if item["path"] == folder)
+            manifest = folder + "/Package.swift"
+            require(set(row) == {"path", "identity", "name", "packageName",
+                                "manifestSHA256", "products", "targets"}
+                    and row["identity"] == identity_name
+                    and row["name"] == row["packageName"] == description.get("name") == package_name
+                    and row["manifestSHA256"] == contract["manifestInputs"][manifest]
+                    and row["targets"] == list(expected_targets),
+                    "Retained original package/manifest/target owner differs")
+            products = row["products"]
+            require(isinstance(products, list) and products and products == sorted(set(products)),
+                    "Retained selected product list differs")
+            for product in products:
+                matches = [item for item in description.get("products", []) if item.get("name") == product]
+                require(len(matches) == 1 and matches[0].get("targets")
+                        and set(matches[0]["targets"]).issubset(expected_targets),
+                        "Selected product has no exact retained original target owner")
+            names = list(expected_targets)
+            declared = next(item for item in retained if item["path"] == folder)
+            require(set(declared) == {"path", "identity", "name", "packageName",
+                                     "manifestSHA256", "targets", "dependencies"}
+                    and all(declared[key] == row[key] for key in
+                            ("path", "identity", "name", "packageName", "manifestSHA256"))
+                    and sorted(declared["targets"]) == names,
+                    "Generated retained package provenance differs")
+            declared_edges = {(folder, edge["identity"], edge["name"], edge["path"])
+                              for edge in declared["dependencies"]}
+            require(len(declared_edges) == len(declared["dependencies"])
+                    and declared_edges == {edge for edge in GRAPH_LOCAL_EDGES if edge[0] == folder},
+                    "Generated retained local edges differ")
+        for name in names:
+            require(name in target_map and name not in selected_targets,
+                    "Missing or duplicate module across original package owners")
+            selected_targets[name] = folder
+            original_targets[name] = target_map[name]
+
+    edges = set()
+    for folder, description in descriptions.items():
+        dependency_names = {}
+        for dependency in description.get("dependencies", []):
+            require(isinstance(dependency, dict) and len(dependency) == 1,
+                    "Malformed recorded package dependency")
+            if "fileSystem" in dependency:
+                values = dependency["fileSystem"]
+                require(isinstance(values, list) and len(values) == 1,
+                        "Malformed filesystem dependency")
+                item = values[0]
+                name = item.get("nameForTargetDependencyResolutionOnly") or item.get("identity")
+                require(isinstance(name, str) and isinstance(item.get("identity"), str),
+                        "Malformed original package identity")
+                path = graph_relative_path(source_root, folder, item.get("path"))
+                record = (item["identity"].lower(), name, path)
+                edges.add((folder, *record))
+            else:
+                require("sourceControl" in dependency
+                        and isinstance(dependency["sourceControl"], list)
+                        and len(dependency["sourceControl"]) == 1,
+                        "Unsupported recorded package dependency")
+                item = dependency["sourceControl"][0]
+                name = item.get("nameForTargetDependencyResolutionOnly") or item.get("identity")
+                require(isinstance(name, str) and isinstance(item.get("identity"), str),
+                        "Malformed remote package identity")
+                record = (item["identity"].lower(), name, None)
+            require(name.lower() not in dependency_names,
+                    "Ambiguous recorded package dependency")
+            dependency_names[name.lower()] = record
+    require(edges == GRAPH_LOCAL_EDGES, "Exact root and retained local package edges differ")
+
+    owners = graph["targetOwners"]
+    require(isinstance(owners, dict) and len(owners) == 87
+            and set(owners) == set(selected_targets), "Complete 87-module ownership differs")
+    expected_paths = {folder + "/Package.swift" for folder in GRAPH_PACKAGES}
+    binary_map = {}
+    for name, folder in selected_targets.items():
+        target = original_targets[name]
+        owner = owners[name]
+        require(isinstance(owner, dict) and set(owner) == {"packagePath", "targetPath"}
+                and owner["packagePath"] == folder, "Canonical original module owner differs")
+        remote_binary = target.get("type") == "binary" and target.get("url")
+        if remote_binary:
+            expected_path = None
+        else:
+            default = ("Tests/" if target.get("type") == "test" else "Sources/") + name
+            expected_path = graph_relative_path(source_root, folder, target.get("path") or default)
+        require(owner["targetPath"] == expected_path,
+                "Canonical original target path differs")
+        if target.get("type") == "binary":
+            binary_map[name] = target
+        else:
+            expected_paths.add(expected_path)
+            for setting in target.get("settings", []):
+                relative = setting.get("kind", {}).get("headerSearchPath", {}).get("_0")
+                if relative:
+                    expected_paths.add(graph_relative_path(source_root, expected_path, relative))
+    # Preserve original helper-added metadata/AppIntents resource source paths.
+    if {"TNSWidgets", "NSCWinterTC"} & owners.keys():
+        expected_paths.update(("Scripts/NativeScript/metadata_public_headers.py",
+                               "Scripts/NativeScript/build-metadata-tool.py"))
+    if "HanlinScriptingWidgets" in owners:
+        expected_paths.add("Packages/HanlinWidgetSDK/HostResources")
+    require(graph["sourcePaths"] == sorted(expected_paths),
+            "Original graph omits or adds a selected source/header/resource path")
+    binaries = graph["binaryTargets"]
+    require(isinstance(binaries, list) and len(binaries) == 23
+            and len({item.get("name") for item in binaries}) == 23
+            and {item["name"]: item for item in binaries} == binary_map
+            and {"Libffi", "NodeMobile"}.issubset(binary_map)
+            and len(profile["managedNativeTargets"]) == 15
+            and {"Libffi", "NodeMobile"}.issubset(profile["managedNativeTargets"]),
+            "Complete original binary/managed closure differs")
+    application = original_targets.get("AI_Hanlin", {})
+    require(isinstance(application.get("sources"), list)
+            and len(application["sources"]) == len(set(application["sources"])) == 643
+            and isinstance(application.get("resources"), list)
+            and len(application["resources"]) == 37,
+            "Original application source/resource declaration differs")
+    for name in application["sources"]:
+        safe_relative(name)
+    resource_paths = [item.get("path") for item in application["resources"]]
+    require(len(set(resource_paths)) == 37, "Duplicate original application resource")
+    for name in resource_paths:
+        safe_relative(name)
+    return graph
+
+
+def inspect_package_graph(checkout, contract, profile, original):
+    graph = qualified_package_graph(contract, profile)
+    # This original API only checks canonical selected paths and manifest bytes.
+    # The graph-producing APIs evaluate Swift and are deliberately not invoked.
+    original.verify_package_closure(checkout, graph)
+    patterns = original.source_patterns(graph["sourcePaths"])
+    require(patterns == profile["packageGraphQualification"]["sourcePatterns"],
+            "Original sparse patterns differ from the complete graph qualification")
+    return graph, patterns
+
+
+def read_graph_contract(root):
+    raw = regular_bytes(owned_path(root, GRAPH_CONTRACT))
+    require(raw == git(root, "show", "HEAD:" + GRAPH_CONTRACT),
+            "Package graph contract is not its committed host input")
+    value = json_value(raw)
+    require(value.get("schema") == GRAPH_SCHEMA
+            and value.get("bindingStatus") == "BOUND_ORIGINAL_GRAPH",
+            "Current package graph contract is unbound; genuine qualification is required")
+    require(value.get("repository") == REPOSITORY
+            and value.get("packageName") == "HanlinSDK" and value.get("destination") == DESTINATION
+            and value.get("runtimeAcceptance") is False
+            and hex_value(value.get("revision"), 40) and hex_value(value.get("tree"), 40)
+            and value.get("products") == list(PRODUCTS),
+            "Unexpected current package graph source or acceptance scope")
+    require(set(value.get("bootstrap", {})) == set(BOOTSTRAP)
+            and set(value.get("requiredOriginalSource", {})) == set(API_PATHS),
+            "Current original bootstrap or API inventory differs")
+    inputs = value.get("manifestInputs")
+    require(isinstance(inputs, dict) and set(inputs) == GRAPH_INPUTS
+            and all(hex_value(checksum, 64) for checksum in inputs.values()),
+            "Exact twenty-six original graph inputs are required")
+    for name, row in source_rows(value).items():
+        safe_relative(name)
+        require(isinstance(row, dict) and set(row) == {"bytes", "sha256", "gitBlob"}
+                and type(row["bytes"]) is int and row["bytes"] >= 0
+                and hex_value(row["sha256"], 64) and hex_value(row["gitBlob"], 40),
+                "Malformed current original source fingerprint")
+    profile = qualified_profile(value)
+    qualified_package_graph(value, profile)
+    return value, raw
+
+
+def selected_application_contract(root, selection):
+    if selection == "source-v1":
+        return read_contract(root)
+    require(selection == "package-graph-v1", "Unknown explicit application contract")
+    return read_graph_contract(root)
+
+
 def verify_source(source, contract):
     require_repository(source)
     revision = contract["revision"]
@@ -478,6 +808,8 @@ def invoke_original(installer, root, lock, cache, *, check, source_cache=None):
 def inspect_application(root, contract, raw, installer, lock, original, native):
     checkout = parent_destination_guard(root, contract)
     profile = qualified_profile(contract)
+    require(contract.get("schema") in (SCHEMA, GRAPH_SCHEMA), "Unknown application proof schema")
+    graph_mode = contract["schema"] == GRAPH_SCHEMA
     head = head_index(checkout, contract)
     for name, row in source_rows(contract).items():
         verify_blob(regular_bytes(owned_path(checkout, name)), row, name)
@@ -487,20 +819,29 @@ def inspect_application(root, contract, raw, installer, lock, original, native):
         require(digest(regular_bytes(owned_path(checkout, name))) == checksum,
                 "Generated output differs from independently qualified profile14")
     description = profile["description"]
-    source_paths = original.selected_source_paths(checkout, description)
-    patterns = original.source_patterns(source_paths)
-    targets = [item for item in description["targets"] if item["type"] == "binary"]
+    if graph_mode:
+        graph, patterns = inspect_package_graph(checkout, contract, profile, original)
+        source_paths = graph["sourcePaths"]
+    else:
+        source_paths = original.selected_source_paths(checkout, description)
+        patterns = original.source_patterns(source_paths)
+    targets = (graph["binaryTargets"] if graph_mode else
+               [item for item in description["targets"] if item["type"] == "binary"])
     require(source_paths == profile["sourcePaths"] and targets == profile["binaryTargets"]
             and sorted(item["name"] for item in description["products"]) == contract["products"]
             and len(description["targets"]) == profile["targetCount"],
             "Qualified original description/helper closure differs")
     metadata = json_value(regular_bytes(owned_path(checkout, GENERATED[1])))
+    if graph_mode:
+        qualification = profile["packageGraphQualification"]
+        require(metadata == qualification["generatedManifest"],
+                "Physical generated graph or original sparse patterns differ")
     require(metadata.get("selectedProducts") == contract["products"]
             and sorted(metadata.get("products", [])) == contract["products"]
             and metadata.get("applicationModule") == "AI_Hanlin"
             and metadata.get("applicationSourceCount") == contract["applicationSourceCount"]
             and metadata.get("targets") == profile["targetCount"]
-            and metadata.get("localPackageEdgesRemaining") == 0
+            and (graph_mode or metadata.get("localPackageEdgesRemaining") == 0)
             and metadata.get("inputs") == contract["manifestInputs"],
             "Generated profile lost the exact full application/input closure")
     receipt = json_value(regular_bytes(owned_path(checkout, INSTALLATION)))
@@ -511,7 +852,9 @@ def inspect_application(root, contract, raw, installer, lock, original, native):
     artifacts = {item["target"]: item for item in catalog["artifacts"]}
     for target in targets:
         if target["name"] in managed:
-            require(target.get("path") == artifacts[target["name"]]["installPath"],
+            target_path = (graph["targetOwners"][target["name"]]["targetPath"]
+                           if graph_mode else target.get("path"))
+            require(target_path == artifacts[target["name"]]["installPath"],
                     "Original native target install path differs")
         else:
             require(target.get("url") is not None, "Unmanaged local native target is not admitted")
@@ -521,6 +864,9 @@ def inspect_application(root, contract, raw, installer, lock, original, native):
             and receipt.get("products") == contract["products"]
             and receipt.get("generatedSHA256") == profile["generatedSHA256"]
             and receipt.get("sourcePaths") == source_paths
+            and (not graph_mode or
+                 (receipt.get("filesystemPackages") == graph["filesystemPackages"]
+                  and receipt.get("targetOwners") == graph["targetOwners"]))
             and receipt.get("sparsePatterns") == patterns
             and sorted(receipt.get("binaryTargets", [])) == sorted(names)
             and sorted(receipt.get("managedNativeTargets", [])) == managed,
@@ -562,7 +908,7 @@ def inspect_application(root, contract, raw, installer, lock, original, native):
             and json_value(regular_bytes(owned_path(checkout, NATIVE_INSTALLATION))) == native_receipt,
             "Original receipts changed during validation")
     return {
-        "schema": SCHEMA, "mode": "application-v1", "repository": REPOSITORY,
+        "schema": contract["schema"], "mode": "application-v1", "repository": REPOSITORY,
         "revision": contract["revision"], "tree": contract["tree"], "packageName": "HanlinSDK",
         "products": contract["products"], "contractSHA256": digest(raw),
         "profileQualification": profile,
@@ -577,16 +923,18 @@ def inspect_application(root, contract, raw, installer, lock, original, native):
 
 
 def prepare_application(root, pin, *, source=None, cache=None, check=False, contract_only=False,
-                        source_cache=None):
+                        source_cache=None, application_contract="source-v1"):
+    require(application_contract != "package-graph-v1" or not (check and contract_only),
+            "Current graph contract-only and installed verification are mutually exclusive")
     require(source_cache is None or not (check or contract_only),
             "An explicit source cache is only used for new application installation")
     root = Path(root).resolve(strict=True)
-    contract, raw = read_contract(root)
+    contract, raw = selected_application_contract(root, application_contract)
     require(pin == contract["revision"], "Explicit SHA differs from the committed application contract")
     if contract_only:
         require(source is not None, "Contract-only verification needs the original source repository")
         proof = verify_source(Path(source).resolve(strict=True), contract)
-        return {"schema": SCHEMA, "mode": "application-v1", "status": "SOURCE_CONTRACT_VERIFIED",
+        return {"schema": contract["schema"], "mode": "application-v1", "status": "SOURCE_CONTRACT_VERIFIED",
                 **proof, "contractSHA256": digest(raw), "products": contract["products"],
                 "profileStatus": contract["profileQualification"]["status"],
                 "materializationExecuted": False, "nativeAcceptance": False, "originalAppAdmission": False}
