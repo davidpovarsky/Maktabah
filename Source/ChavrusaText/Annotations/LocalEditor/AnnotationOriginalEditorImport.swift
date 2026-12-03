@@ -84,10 +84,23 @@ final class AnnotationOriginalEditorImportHistory {
     /// Waits for actual drain and its durable local receipt, never for an elapsed
     /// timeout or merely a returned invocation. This is not a remote-device ACK.
     func durableNativeReceipt() async throws -> URL {
+        guard let receipt = try await drainNativeOutcome() else {
+            throw AnnotationOriginalEditorReceiptError.unverifiedNativeResult
+        }
+        return receipt
+    }
+
+    /// Closing must join a genuine unverified callback too. Its absence of a
+    /// verified receipt is retained uncertainty, not a failed drain or an ACK.
+    fileprivate func drainNativeOutcome() async throws -> URL? {
         if native == nil {
             await withCheckedContinuation { nativeWaiters.append($0) }
         }
-        guard let durableWrite else { throw AnnotationOriginalEditorReceiptError.unverifiedNativeResult }
+        return try await recordedReceiptIfDrained()
+    }
+
+    fileprivate func recordedReceiptIfDrained() async throws -> URL? {
+        guard native != nil, let durableWrite else { return nil }
         return try await durableWrite.value
     }
 }
@@ -104,6 +117,7 @@ final class AnnotationOriginalEditorImportAttempt {
     private let sourceLifetime: AnytypeOriginalAnnotationImportSourceLifetime
     private var native: AnytypeOriginalAnnotationImportAttempt?
     private var invocationStarted = false
+    private var nativeInvocationStarted = false
 
     private init(
         local: AnnotationLocalEditorSession,
@@ -248,6 +262,9 @@ final class AnnotationOriginalEditorImportAttempt {
                     return .recordedWithoutOwnership(receipt)
                 }
                 do {
+                    // The original one-use invocation owns a genuine drain
+                    // callback even when its source admission is rejected.
+                    nativeInvocationStarted = true
                     try await native.invoke()
                     retire()
                     return .nativeAwaitReturned(receipt)
@@ -263,6 +280,14 @@ final class AnnotationOriginalEditorImportAttempt {
             lifetime.retire()
             local.retire()
         }
+    }
+
+    /// Prepared/rejected local work has no native callback to wait for. Once
+    /// invoked, join actual drain and any durable receipt before account close.
+    /// This never dispatches, retries or turns uncertainty into a remote ACK.
+    func drainAdmittedOutcome() async throws -> URL? {
+        guard nativeInvocationStarted else { return try await history.recordedReceiptIfDrained() }
+        return try await history.drainNativeOutcome()
     }
 
     @discardableResult
