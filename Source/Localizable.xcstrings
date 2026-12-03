@@ -16607,6 +16607,118 @@
           }
         }
       }
+    },
+    "Saved model": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved model"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מודל שמור"
+          }
+        }
+      }
+    },
+    "Temporary connection": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temporary connection"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חיבור זמני"
+          }
+        }
+      }
+    },
+    "Saved models and provider keys use Hanlin’s original settings for this app. Selecting a model does not send a message.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved models and provider keys use Hanlin’s original settings for this app. Selecting a model does not send a message."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מודלים שמורים ומפתחות ספקים מנוהלים בהגדרות Hanlin של יישום זה. בחירת מודל אינה שולחת הודעה."
+          }
+        }
+      }
+    },
+    "Model settings are unavailable for this study window.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model settings are unavailable for this study window."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הגדרות המודלים אינן זמינות בחלון הלימוד הזה."
+          }
+        }
+      }
+    },
+    "The selected model changed or is unavailable. Open Models or Providers and select it again.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The selected model changed or is unavailable. Open Models or Providers and select it again."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המודל שנבחר השתנה או אינו זמין. פתחו את המודלים או הספקים ובחרו אותו מחדש."
+          }
+        }
+      }
+    },
+    "Conversations are saved for this study profile, group and library.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conversations are saved for this study profile, group and library."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "השיחות נשמרות עבור פרופיל הלימוד, הקבוצה והספרייה האלה."
+          }
+        }
+      }
+    },
+    "Providers": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Providers"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ספקים"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
