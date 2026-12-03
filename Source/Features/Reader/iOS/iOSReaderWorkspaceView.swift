@@ -583,6 +583,7 @@ struct iOSReaderWorkspaceView: View {
             onDeleteNote: { note, _, completion in
                 deleteNote(note, completion: completion)
             },
+            onNoteUnavailable: { setNoteErrorMessage($0.localizedDescription) },
             nativeSheet: nativeSheet,
             nativeNavigation: nativeInspectorWorkspace,
             hanlinPresenter: hanlinPresentationID == nil ? nil : hanlinInspector,

@@ -86,6 +86,51 @@ struct OtzariaSharedCorpusTests {
         await reader.retire()
     }
 
+    @Test("Strict no-fill projection keeps original row bytes and exact source admission")
+    func strictNoFillPreservesOriginalProjectionAndIdentity() async throws {
+        let fixture = try await ReaderFixture.make(splitCompressed: true)
+        defer { fixture.remove() }
+        let reader = OtzariaCorpusReader(access: fixture.access())
+        let book = try await reader.book(stableBookID: ReaderFixture.stableBook)
+        let read = try await reader.read(book, startingAtLineIndex: 0, endingAtLineIndex: 2, limit: 3)
+        let registry = TorahProviderRegistry()
+        try await registry.register(reader.providerRegistration(attribution: .init(title: "Fixture")))
+        let original = try await registry.read(.init(source: read.source), providerID: "otzaria")
+        let strict = try await registry.read(.init(source: read.source,
+            textRequest: .init(fillInMissingSegments: false)), providerID: "otzaria")
+        #expect(strict.source == read.source)
+        #expect(strict.document.segments.map { Data($0.text.utf8) } == read.lines.map { Data($0.text.utf8) })
+        #expect(strict.document.segments.map(\.canonicalRef) == ["otzaria:v1:1:0", "otzaria:v1:1:2"])
+        #expect(strict.document.rawProviderPayload.utf8.elementsEqual(original.document.rawProviderPayload.utf8))
+
+        func changing(stableBookID: String? = nil, editionID: String? = nil,
+                      profileID: String? = nil, generationID: String? = nil) -> TorahSourceReference {
+            .init(providerID: read.source.providerID,
+                  stableBookID: stableBookID ?? read.source.stableBookID,
+                  editionID: editionID ?? read.source.editionID,
+                  profileID: profileID ?? read.source.profileID,
+                  generationID: generationID ?? read.source.generationID,
+                  canonicalRef: read.source.canonicalRef, sectionRef: read.source.sectionRef,
+                  startLine: read.source.startLine, endLine: read.source.endLine)
+        }
+        for changed in [changing(stableBookID: "another-book"), changing(editionID: "another-edition"),
+                        changing(profileID: "another-profile"), changing(generationID: "another-generation")] {
+            await #expect(throws: TorahProviderError.staleSource) {
+                _ = try await registry.read(.init(source: changed,
+                    textRequest: .init(fillInMissingSegments: false)), providerID: "otzaria")
+            }
+        }
+        await #expect(throws: TorahProviderError.capabilityUnavailable("otzaria")) {
+            _ = try await registry.read(.init(source: read.source,
+                textRequest: .init(language: "english", fillInMissingSegments: false)), providerID: "otzaria")
+        }
+        await #expect(throws: OtzariaCorpusReaderError.lineNotFound) {
+            _ = try await registry.read(.init(reference: "otzaria:v1:1:1",
+                textRequest: .init(fillInMissingSegments: false)), providerID: "otzaria")
+        }
+        await reader.retire()
+    }
+
     @Test("A missing start and a missing range end never substitute a neighboring row")
     func missingAddress() async throws {
         let fixture = try await ReaderFixture.make(splitCompressed: false)

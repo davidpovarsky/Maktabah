@@ -1,0 +1,29 @@
+{
+  "sourceCommit": "a7f000545982e5b371e25094add6c4e5d122c4ca",
+  "baseCommit": "7a1b012a54d711cb9306c89f7ba8f640e930588c",
+  "objects": 25,
+  "pack": "/mnt/development/projects/evidence/otz-final04-native-20261203/git-transfer/consumer-a7f0-storage-closure.pack",
+  "bytes": 75577,
+  "sha256": "5cf4b05c451b9e4fa948b96776f1f7173327dfcaae3556a82db93bb23250b484",
+  "addedOriginalSourceInputs": [
+    "Source/ChavrusaText/SystemIntegration/Writes/Storage/LegacyIdentitySharedDatabase.swift",
+    "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataEnvironment.swift",
+    "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataFileLease.swift",
+    "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataStorage.swift",
+    "Source/LibraryBackend/LegacyIdentityRegistry.swift",
+    "Source/LibraryBackend/QualifiedLocatorStore.swift",
+    "Source/Otzaria/Storage/ITorahAppGroupIdentifiers.swift",
+    "Source/Otzaria/Storage/ITorahSharedContainer.swift",
+    "Tests/AnnotationComponents/app-group-source-separation.json"
+  ],
+  "originalReconstructionBlobsIncluded": [
+    "Source/Otzaria/Storage/ITorahSharedContainer.swift",
+    "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataEnvironment.swift"
+  ],
+  "allObjectsAuthentic": true,
+  "macPack": "/Users/m1/builds/otz-final04-native-20261203/annotation-components/storage-closure-stage/consumer-a7f0-storage-closure.pack",
+  "macCheckout": "/Users/m1/builds/otz-final04-native-20261203/consumer-git",
+  "indexPack": "pack\tb1f2494a9ccd6f000db7449a8f324784555b20ad",
+  "consumerTree": "35ef6fc3fb8d86407f6038f5eb1bff460b66b514",
+  "sourcePacketSHA256": "d780e1f04e95c0e03079eb4e8e8d9a880f32ae78ee98da5cedaacb2b1676a80d"
+}

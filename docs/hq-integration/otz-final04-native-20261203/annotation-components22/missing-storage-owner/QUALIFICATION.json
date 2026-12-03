@@ -1,0 +1,12 @@
+{
+  "atUTC": "2026-12-03T22:36:56.014998+00:00",
+  "consumerCommit": "7a1b012a54d711cb9306c89f7ba8f640e930588c",
+  "providerCommit": "4cfeb1941dbe84778e04e46b2b13fe1a901f9688",
+  "executedTestCases": 0,
+  "nativeCompilation": "FAILED_MISSING_ORIGINAL_STORAGE_OWNER_MEMBERSHIP",
+  "nativeTests": "NOT_RUN",
+  "diagnostic": "AnnotationRepository.swift:121 cannot find MaktabahUserDataEnvironment in scope",
+  "originalEnvelopeStoreCompile": "Advanced past prior missing original store after complete input inclusion",
+  "requiredFix": "Close actual original storage/identity dependency sources; do not import SDK fixture boundary or slice source",
+  "providerSourceAndPinsAfter": "VERIFIED"
+}

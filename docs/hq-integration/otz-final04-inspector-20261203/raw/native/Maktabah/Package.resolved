@@ -1,0 +1,15 @@
+{
+  "originHash" : "ffed527b46eae37d0313067af212429fc72bd322da388aab7ef36324f8e618ba",
+  "pins" : [
+    {
+      "identity" : "zstd",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/facebook/zstd.git",
+      "state" : {
+        "revision" : "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+        "version" : "1.5.7"
+      }
+    }
+  ],
+  "version" : 3
+}

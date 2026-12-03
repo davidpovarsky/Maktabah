@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "providerCommit": "3067d5a3c02194fa5663ee3b24d881f14014d614",
+  "providerCommit": "4cfeb1941dbe84778e04e46b2b13fe1a901f9688",
   "providerModules": {
-    "Modules/UnifiedDocumentsSDK": "5f56085be88b9dca0119789e4cf673be5d8312d8",
-    "Modules/UnifiedDocumentsProvenance": "7ae8d09c138f34851e683ca9ea9166c5cdee58a1",
-    "Modules/PinkhaAnyHost": "1781299ea3228768fff50a8e0b51de073eb01d18",
-    "Modules/PinkhaAnyEngine": "fe435d3b517e617974eb120d236b4b718fd1ebc4",
-    "Modules/PinkhaAnyIntegration": "dc5ad218fa53d4857ee9d6ea6680b8ae283ad0c0",
-    "Modules/PinkhaKit": "9f21a55bf089e0898848dcde2bdc9cdcbaa09eee"
+    "Modules/UnifiedDocumentsSDK": "58df6805adaaa2005f5c9528f6f38502d31de167",
+    "Modules/UnifiedDocumentsProvenance": "fb4ec3a69b9eb4946725fc1bd16e025339f7cf21",
+    "Modules/PinkhaAnyHost": "e6eedafcea8db75ff763b81abf1d79044762910c",
+    "Modules/PinkhaAnyEngine": "ed2bd9998679148cfe814bdaa1b03d83be4ef77e",
+    "Modules/PinkhaAnyIntegration": "8b61946be95c213403016403a053900bdb042e67",
+    "Modules/PinkhaKit": "a20001f22127fce9c90a29f231473581f06d3fbf"
   },
   "externalPins": [
     {
@@ -33,7 +33,7 @@
       "kind": "remoteSourceControl",
       "location": "https://github.com/davidpovarsky/TorahInspectorKit.git",
       "state": {
-        "revision": "6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de"
+        "revision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea"
       }
     },
     {
@@ -46,7 +46,7 @@
       }
     }
   ],
-  "sourceBase": "462e132a5eb4fcc7a16434f308e428588c2e5b38",
+  "sourceBase": "8ae786fad9714223f14536908ab3225dd0671718",
   "macOnly": true,
   "expectedTests": {
     "AnnotationFirstSaveAcceptanceTests": 9,

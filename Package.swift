@@ -38,10 +38,18 @@ if ProcessInfo.processInfo.environment["OTZARIA_COMPONENT_SHARED_ROOT"] != nil {
         "ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorPersistence.swift",
         "ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorCloudOwnership.swift",
         "ChavrusaText/Annotations/LocalEditor/AnnotationCloudEnvelope.swift",
+        "ChavrusaText/Annotations/LocalEditor/AnnotationCloudEnvelopeStore.swift",
         "ChavrusaText/Annotations/UnifiedEditors/FirstSave/AnnotationFirstSavePersistence.swift",
         "ChavrusaText/Annotations/UnifiedDocuments/AnnotationExchangeUnifiedDocumentsModels.swift",
         "ChavrusaText/Annotations/UnifiedDocuments/AnnotationExchangeUnifiedDocumentsLedger.swift",
         "ChavrusaText/Annotations/UnifiedDocuments/OtzariaUnifiedAnnotationCarrierAuthority.swift",
+        "ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataEnvironment.swift",
+        "ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataStorage.swift",
+        "ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataFileLease.swift",
+        "ChavrusaText/SystemIntegration/Writes/Storage/LegacyIdentitySharedDatabase.swift",
+        "LibraryBackend/LegacyIdentityRegistry.swift",
+        "LibraryBackend/QualifiedLocatorStore.swift",
+        "Otzaria/Storage/ITorahAppGroupIdentifiers.swift",
     ]
     let acceptanceSources = [
         "AnnotationFirstSaveAcceptanceTests.swift",
@@ -132,7 +140,7 @@ if ProcessInfo.processInfo.environment["OTZARIA_COMPONENT_SHARED_ROOT"] != nil {
     } else {
         inspectorDependency = .package(
             url: "https://github.com/davidpovarsky/TorahInspectorKit.git",
-            revision: "96c94e6d730516982fc51bbdaaf78a0a2ce46963"
+            revision: "fc4b0aca347e6ad9f9172231b3f06d0fba184fea"
         )
     }
 
@@ -156,6 +164,7 @@ if ProcessInfo.processInfo.environment["OTZARIA_COMPONENT_SHARED_ROOT"] != nil {
         "Otzaria/SharedCorpus/OtzariaCorpusReader.swift",
         "Otzaria/SharedCorpus/OtzariaCorpusProvider.swift",
         "Otzaria/SharedCorpus/OtzariaCorpusProvenance.swift",
+        "Otzaria/Storage/ITorahAppGroupIdentifiers.swift",
     ]
 
     // Exclude the app's unrelated files without changing their Xcode membership.

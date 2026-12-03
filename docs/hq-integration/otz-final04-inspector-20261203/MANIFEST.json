@@ -1,0 +1,62 @@
+{
+  "raw/SEFARIA-ORIGINAL-INTAKE.json": {
+    "bytes": 3496,
+    "sha256": "27d4d03283d3f64c9cf3b6de1af51a34508a9ff8e1fb9511c080f23ed2a1363b"
+  },
+  "raw/STRICT-NO-FILL-INPUTS.json": {
+    "bytes": 10164,
+    "sha256": "cf806f978e7143a6add01ee8a3653040e3e5ef4fa993bb719ded23c0c1b526f4"
+  },
+  "raw/SEFARIA-NATIVE-EQUIVALENCE.json": {
+    "bytes": 8736,
+    "sha256": "a7c26419f1fbb5d308949fe31b40e02c63caac89052232e4318d4efae1a49270"
+  },
+  "raw/ORIGINAL-INSPECTOR-INTAKE.json": {
+    "bytes": 3106,
+    "sha256": "694bd825c1c129be9ef3a30997366ac91bbba2ac286978bf26d557e36a4bcf5c"
+  },
+  "raw/native/workspace-plan.json": {
+    "bytes": 520,
+    "sha256": "b3cc7dfdd39b64cca84bd19df0e52aaed8c2043cecf29e95bdb6f26cb236f63c"
+  },
+  "raw/native/native-start.json": {
+    "bytes": 2015,
+    "sha256": "05db258d4d4019e14477feaefcd37691aa7468751c5f18ddff45ea3c33817287"
+  },
+  "raw/native/native-result.json": {
+    "bytes": 2953,
+    "sha256": "5dc7c949fc803aeec2d6219d09d7424f542b04556f48881f51f9dfd514a942b2"
+  },
+  "raw/native/STRICT-NO-FILL-INPUTS.json": {
+    "bytes": 10164,
+    "sha256": "cf806f978e7143a6add01ee8a3653040e3e5ef4fa993bb719ded23c0c1b526f4"
+  },
+  "raw/native/native.log": {
+    "bytes": 529,
+    "sha256": "e128f7ece2152bde49fedde97f1ceef12290496088948f3dc484ed3387d3f47c"
+  },
+  "raw/native/native-r2-result.json": {
+    "bytes": 3565,
+    "sha256": "f4aa9213625d122299125bb862a8e8852cb4690f1adb9d27e8d5a3e54af3e588"
+  },
+  "raw/native/native-r2-start.json": {
+    "bytes": 2010,
+    "sha256": "a540251a99d0a96083ca1618d42175058ed92de51c2299f00c6312ecb3d2c488"
+  },
+  "raw/native/swift-r2-tests-swift-testing.xml": {
+    "bytes": 443,
+    "sha256": "7ca4b8bbf9b7222d22fb29f77f718b91e7253c1819d4fe763046485e918f175f"
+  },
+  "raw/native/staging-correction.json": {
+    "bytes": 356,
+    "sha256": "0f44de542bcc52cc0ecbfe8bfecf9be42f3ed4e394edcce8be34905968006552"
+  },
+  "raw/native/native-r2.log": {
+    "bytes": 2823,
+    "sha256": "3bb8a77a7523785916b32cad60ed8f930df9b4ae4ef509b687f2d52a92a3cbc5"
+  },
+  "raw/native/Maktabah/Package.resolved": {
+    "bytes": 378,
+    "sha256": "5d025fb221ce19df94682d10ce3f01bc38509723ceb3961947c5409b60e75513"
+  }
+}

@@ -1,0 +1,8 @@
+Fetching https://github.com/facebook/zstd.git
+[1/89338] Fetching zstd
+Fetched https://github.com/facebook/zstd.git (5.19s)
+Computing version for https://github.com/facebook/zstd.git
+Computed https://github.com/facebook/zstd.git at 1.5.7 (7.68s)
+Creating working copy for https://github.com/facebook/zstd.git
+Working copy of https://github.com/facebook/zstd.git resolved at 1.5.7
+error: 'source': product 'TorahInspectorCore' required by package 'source' target 'OtzariaSharedZayitTests' not found in package 'TorahInspectorKit'.

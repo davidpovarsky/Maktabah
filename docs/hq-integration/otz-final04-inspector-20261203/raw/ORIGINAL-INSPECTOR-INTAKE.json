@@ -1,0 +1,72 @@
+{
+  "created_utc": "2026-12-03T20:50:33.768445+00:00",
+  "base_sha": "1642d47a25b9ea34d6743b71fad3f046654dcbc4",
+  "candidate_sha": "a7ec5db73ae0af1233f6e02b38218c74d5ff3bf9",
+  "original_source_sha": "ad5cf05630379db7356dfbbae0ce7aeca0699195",
+  "original_parent": "541e120f0371385bc4e4f2eaa93915d22740b980",
+  "integrated_commit": "b2495e9e91efe9c781f8818bdb610ebaac8f23e3",
+  "files": [
+    {
+      "path": "Source/Features/Reader/iOS/iOSReaderWorkspaceView.swift",
+      "original_git_blob": "004d37ceaf9885eb7065bb14eac193ebe8aac275",
+      "candidate_git_blob": "004d37ceaf9885eb7065bb14eac193ebe8aac275",
+      "byte_equal": true
+    },
+    {
+      "path": "Source/Otzaria/Reading/MaktabahTorahInspectorAdapter.swift",
+      "original_git_blob": "4ce213712cbb3af0f55ca82af7e1d60d18b281a7",
+      "candidate_git_blob": "4ce213712cbb3af0f55ca82af7e1d60d18b281a7",
+      "byte_equal": true
+    },
+    {
+      "path": "Source/Otzaria/Reading/MaktabahTorahProviderAdapter.swift",
+      "original_git_blob": "4fa2f39c5fab7689e7ad9f5f20d0839913aadcd0",
+      "candidate_git_blob": "4fa2f39c5fab7689e7ad9f5f20d0839913aadcd0",
+      "byte_equal": true
+    },
+    {
+      "path": "Source/Otzaria/Reading/OtzariaReaderSourcesInspectorHost.swift",
+      "original_git_blob": "1c4117f16b2c02294e70661af12ab3b10df74ed2",
+      "candidate_git_blob": "1c4117f16b2c02294e70661af12ab3b10df74ed2",
+      "byte_equal": true
+    },
+    {
+      "path": "Source/Otzaria/SharedCorpus/OtzariaCorpusProvider.swift",
+      "original_git_blob": "c03dc993594b14ff7d6746c178440d60cc1d007a",
+      "candidate_git_blob": "c03dc993594b14ff7d6746c178440d60cc1d007a",
+      "byte_equal": true
+    },
+    {
+      "path": "Tests/OtzariaSharedCorpusTests/OtzariaSharedCorpusTests.swift",
+      "original_git_blob": "062aa9b7c8f59d0cb4d7d80358fd30c22c24ab93",
+      "candidate_git_blob": "062aa9b7c8f59d0cb4d7d80358fd30c22c24ab93",
+      "byte_equal": true
+    },
+    {
+      "path": "docs/unified-ai-torah-20261202/SEARCH_STATUS_ADOPTION.md",
+      "original_git_blob": "487e10c0e157e8668e86b9999a17315ce2c8cd18",
+      "candidate_git_blob": "487e10c0e157e8668e86b9999a17315ce2c8cd18",
+      "byte_equal": true
+    }
+  ],
+  "source_postimages_equal": true,
+  "git_diff_check": true,
+  "full_application_acceptance": false,
+  "kit_selection": {
+    "revision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+    "commit": "a7ec5db73ae0af1233f6e02b38218c74d5ff3bf9",
+    "files": [
+      "Package.swift",
+      "Maktabah.xcodeproj/project.pbxproj",
+      "Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+    ],
+    "gated_until": "Coherent original UnifiedDocuments/Hanlin producer graph qualification"
+  },
+  "unpassed_gates": [
+    "Original producer provenance + ABI and ASN.1 graph",
+    "Integrated three-host App Group entitlement and shared corpus runtime",
+    "Real paired v40 corpus/index install owned by FINAL01",
+    "Whole UI/Hanlin same-sheet acceptance on integrated source",
+    "Sefaria native current graph differs by additive LibraryCatalogSnapshot declarations; no blanket10/25 reuse"
+  ]
+}

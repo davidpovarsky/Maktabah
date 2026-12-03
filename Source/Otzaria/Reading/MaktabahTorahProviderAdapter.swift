@@ -7,7 +7,7 @@ import TorahInspectorCore
 /// no database, downloader, text decoder, search engine, or document-write grant.
 @MainActor
 final class MaktabahTorahProviderAdapter {
-    let registry = TorahProviderRegistry()
+    let registry: TorahProviderRegistry
     let id = UUID()
     private weak var session: MaktabahTorahInspectorSession?
     private weak var zayit: ZayitSearchSessionController?
@@ -16,21 +16,26 @@ final class MaktabahTorahProviderAdapter {
     private let bridge: OtzariaMaktabahBridge
     private let backend: BackendID
     private let backendGeneration: UInt64
+    private let validateOwner: @MainActor @Sendable () throws -> Void
     private var active = true
     private var preparedGenerationID: String?
     private var registration: Task<Void, Error>?
     private var operations: [UUID: @Sendable () -> Void] = [:]
 
     init(session: MaktabahTorahInspectorSession, repository: TorahInspectorRepository,
+         registry: TorahProviderRegistry,
          coordinator: BackendCoordinator, bridge: OtzariaMaktabahBridge,
-         zayit: ZayitSearchSessionController) {
+         zayit: ZayitSearchSessionController,
+         validateOwner: @escaping @MainActor @Sendable () throws -> Void) {
         self.session = session
         self.repository = repository
+        self.registry = registry
         self.coordinator = coordinator
         self.bridge = bridge
         self.zayit = zayit
         backend = coordinator.activeBackendID
         backendGeneration = coordinator.generation
+        self.validateOwner = validateOwner
     }
 
     func uses(_ original: ZayitSearchSessionController) -> Bool { zayit === original && active }
@@ -125,12 +130,15 @@ final class MaktabahTorahProviderAdapter {
 
     private func validateHost() throws {
         try Task.checkCancellation()
+        try validateOwner()
         guard active, let session, !coordinator.isTransitioning,
               coordinator.activeBackendID == backend,
               coordinator.generation == backendGeneration else {
             throw TorahProviderError.staleProvider(backend.rawValue)
         }
         try session.validateProviderSource(repository: repository, generation: backendGeneration)
+        try validateOwner()
+        guard active else { throw TorahProviderError.staleProvider(backend.rawValue) }
     }
 
     private struct Witness: Equatable, Sendable {
@@ -155,6 +163,10 @@ final class MaktabahTorahProviderAdapter {
             let epoch = SefariaJSRPCBridge.shared.currentSessionEpoch
             return .init(databaseGeneration: nil, selection: nil, profileID: nil, rpcEpoch: epoch)
         case .sefaria:
+            _ = try ITorahSharedContainer.resolveSharedRootURL()
+            guard SefariaBackend.shared.sharedStorageIsReady else {
+                throw TorahProviderError.unavailable(BackendID.sefaria.rawValue)
+            }
             return .init(databaseGeneration: nil, selection: nil, profileID: nil, rpcEpoch: nil)
         }
     }
@@ -196,6 +208,9 @@ final class MaktabahTorahProviderAdapter {
             return snapshot
         }
         guard try witness() == captured else { throw TorahProviderError.staleSource }
+        guard let session else { throw TorahProviderError.staleSource }
+        try session.acceptProviderCorpusGeneration(snapshot.generation.id, repository: repository,
+                                                   generation: backendGeneration)
         preparedGenerationID = snapshot.generation.id
         return .init(witness: captured, corpus: corpus, snapshot: snapshot)
     }
@@ -214,17 +229,109 @@ final class MaktabahTorahProviderAdapter {
         try validateHost()
     }
 
+    func corpusAvailability() async throws -> TorahCorpusAvailability {
+        try await run {
+            guard self.backend == .otzaria else { throw TorahProviderError.capabilityUnavailable("otzaria") }
+            // begin/finish validate the SAME original prepared Zayit engine;
+            // Core availability retains its actual staging/manifest status.
+            let operation = try await self.begin()
+            guard let corpus = operation.corpus, let snapshot = operation.snapshot else {
+                throw TorahProviderError.unavailable("otzaria")
+            }
+            let value = try await corpus.availability()
+            guard value.generation == snapshot.generation else { throw TorahProviderError.staleSource }
+            try await self.finish(operation)
+            return value
+        }
+    }
+
     private func read(_ request: TorahReadRequest) async throws -> TorahResolvedText {
+        if backend == .sefaria { return try await readExactSefaria(request) }
         // The original reader/session owns its language mode. Do not silently
         // turn a new request into a different edition or reconfigure the reader.
-        guard request.textRequest == TorahTextRequest() else {
+        let usesOriginalProjection = request.textRequest == TorahTextRequest()
+            || (backend == .otzaria && request.textRequest.language == TorahTextRequest().language)
+        guard usesOriginalProjection else {
             throw TorahProviderError.capabilityUnavailable(backend.rawValue)
         }
         let operation = try await begin()
-        let document = try await repository.document(for: request.reference, providerID: backend.rawValue)
+        guard let session else { throw TorahProviderError.staleSource }
+        let document = try await session.providerDocument(for: request.reference, providerID: backend.rawValue,
+            repository: repository, generation: backendGeneration)
         guard try witness() == operation.witness else { throw TorahProviderError.staleSource }
         let source = try await resolve(document: document, requestedReference: request.reference,
                                        operation: operation)
+        try await finish(operation)
+        return .init(source: source, document: document)
+    }
+
+    private struct CanonicalSefariaEdition: Codable {
+        let language: String
+        let title: String
+        let family: String
+    }
+
+    private func canonicalEdition(_ edition: SefariaExactEdition) throws -> String {
+        try edition.validate()
+        let encoder = JSONEncoder()
+        // Match the existing Pinkha/Notebook three-field representation,
+        // including its original JSON escaping policy.
+        encoder.outputFormatting = [.sortedKeys]
+        return String(decoding: try encoder.encode(CanonicalSefariaEdition(
+            language: edition.language, title: edition.title, family: edition.family)), as: UTF8.self)
+    }
+
+    private func exactSefariaEdition(_ source: TorahSourceReference) throws -> SefariaExactEdition {
+        try source.validate()
+        guard exact(source.providerID, BackendID.sefaria.rawValue),
+              source.profileID == nil, source.generationID == nil,
+              source.startLine == nil, source.endLine == nil,
+              source.editionID.utf8.count <= 4_096,
+              let object = try? JSONSerialization.jsonObject(with: Data(source.editionID.utf8)) as? [String: Any],
+              Set(object.keys) == Set(["language", "title", "family"]),
+              let value = try? JSONDecoder().decode(CanonicalSefariaEdition.self, from: Data(source.editionID.utf8)) else {
+            // Historical {language,actualLanguage,versionTitle} bytes remain
+            // unchanged. Their display-mode projection cannot prove this exact
+            // named edition, so it is explicitly refused before network I/O.
+            throw TorahProviderError.staleSource
+        }
+        let edition = SefariaExactEdition(language: value.language, title: value.title, family: value.family)
+        guard exact(try canonicalEdition(edition), source.editionID) else { throw TorahProviderError.staleSource }
+        return edition
+    }
+
+    private func sefariaSource(_ original: SefariaExactSource) throws -> TorahSourceReference {
+        let source = TorahSourceReference(providerID: BackendID.sefaria.rawValue,
+            stableBookID: original.bookTitle, editionID: try canonicalEdition(original.edition),
+            canonicalRef: original.canonicalRef, sectionRef: original.sectionRef)
+        try source.validate()
+        return source
+    }
+
+    private func readExactSefaria(_ request: TorahReadRequest) async throws -> TorahResolvedText {
+        guard let bound = request.expectedSource ?? request.sourceContext else {
+            // Legacy unbound readers keep their original display-mode API. An
+            // exact registry read never invents a default named edition.
+            throw TorahProviderError.capabilityUnavailable(BackendID.sefaria.rawValue)
+        }
+        let edition = try exactSefariaEdition(bound)
+        if let context = request.sourceContext { _ = try exactSefariaEdition(context) }
+        let operation = try await begin()
+        // The selected exact edition, not a preferred-language fallback, owns
+        // this projection. The original engine always disables missing fill.
+        let result = try await SefariaBackend.shared.remote.exactText(reference: request.reference, edition: edition)
+        guard try witness() == operation.witness else { throw TorahProviderError.staleSource }
+        let source = try sefariaSource(result.source)
+        let document = TorahTextDocument(providerID: BackendID.sefaria.rawValue,
+            requestedRef: request.reference, canonicalRef: result.source.canonicalRef,
+            hebrewRef: result.source.hebrewRef, sectionRef: result.source.sectionRef,
+            segments: result.segments.map { .init(canonicalRef: $0.canonicalRef, hebrewRef: $0.hebrewRef,
+                                                 text: $0.text, ordinal: $0.ordinal) },
+            previousSectionRef: result.previousSectionRef, nextSectionRef: result.nextSectionRef,
+            version: .init(language: result.source.edition.language, actualLanguage: result.source.actualLanguage,
+                languageFamilyName: result.source.edition.family, versionTitle: result.source.edition.title,
+                license: result.source.license, direction: result.source.direction),
+            rawProviderPayload: result.rawProviderPayload)
         try await finish(operation)
         return .init(source: source, document: document)
     }
@@ -308,7 +415,9 @@ final class MaktabahTorahProviderAdapter {
         _ = try await registry.read(.init(source: source), providerID: backend.rawValue, allowNetwork: true)
         let operation = try await begin()
         try requireGeneration(source, operation: operation)
-        let result = try await repository.links(for: source.canonicalRef, providerID: backend.rawValue)
+        guard let session else { throw TorahProviderError.staleSource }
+        let result = try await session.providerLinks(for: source.canonicalRef, providerID: backend.rawValue,
+            repository: repository, generation: backendGeneration)
         try await finish(operation)
         return result
     }
@@ -317,7 +426,9 @@ final class MaktabahTorahProviderAdapter {
         _ = try await registry.read(.init(source: source), providerID: backend.rawValue, allowNetwork: true)
         let operation = try await begin()
         try requireGeneration(source, operation: operation)
-        let result = try await repository.topics(for: source.canonicalRef, providerID: backend.rawValue)
+        guard let session else { throw TorahProviderError.staleSource }
+        let result = try await session.providerTopics(for: source.canonicalRef, providerID: backend.rawValue,
+            repository: repository, generation: backendGeneration)
         try await finish(operation)
         return result
     }
@@ -330,6 +441,22 @@ final class MaktabahTorahProviderAdapter {
     private func search(_ request: TorahProviderSearchRequest) async throws -> TorahProviderSearchPage {
         let operation = try await begin()
         let offset = try offset(request, providerID: backend.rawValue, operation: operation)
+        if backend == .sefaria {
+            // Stateless original-engine paging does not replace its retained
+            // foreground Boolean search session or visible results.
+            let page = try await SefariaBackend.shared.remote.exactSearch(
+                .init(query: request.query, offset: offset, limit: request.limit))
+            guard try witness() == operation.witness else { throw TorahProviderError.staleSource }
+            let hits = try page.hits.map { hit in
+                try Task.checkCancellation()
+                return TorahSearchHit(searchProviderID: BackendID.sefaria.rawValue,
+                    source: try sefariaSource(hit.source), title: hit.title, snippet: hit.snippet,
+                    sourceURL: hit.source.sourceURL, editionDisplayName: hit.source.edition.title)
+            }
+            try await finish(operation)
+            return .init(hits: hits, nextCursor: try cursor(next: page.nextOffset, after: offset,
+                request: request, providerID: backend.rawValue, operation: operation))
+        }
         // The original coordinator owns its registered search implementation.
         // No selection, navigation, search UI query or search results are mutated.
         let page = try await coordinator.search(.init(query: request.query, offset: offset, limit: request.limit))

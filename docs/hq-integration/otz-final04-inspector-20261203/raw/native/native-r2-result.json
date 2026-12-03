@@ -1,0 +1,85 @@
+{
+  "candidate_sha": "a7ec5db73ae0af1233f6e02b38218c74d5ff3bf9",
+  "candidate_tree": "4719c06a7d1c659640cf76ba437df3e1971ce86f",
+  "kit_sha": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+  "kit_tree": "b077537bdf3514e1c3a89165688e0b9006715d95",
+  "host": "scaleway-mac",
+  "scope": "Single original strict-no-fill provider/reader test; no installed corpus, native-iOS Zayit binary, UI, full app, signing or three-host acceptance",
+  "command": [
+    "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/otz-final04-inspector-a7ec5db7-20261203/Maktabah",
+    "--scratch-path",
+    "/Users/m1/builds/otz-final04-inspector-a7ec5db7-20261203/swift-scratch",
+    "--cache-path",
+    "/Users/m1/Library/Caches/org.swift.swiftpm",
+    "--jobs",
+    "1",
+    "--triple",
+    "arm64-apple-macos26.0",
+    "--filter",
+    "strictNoFillPreservesOriginalProjectionAndIdentity",
+    "--xunit-output",
+    "/Users/m1/builds/otz-final04-inspector-a7ec5db7-20261203/swift-r2-tests.xml"
+  ],
+  "source_count": 26,
+  "kit_input_count": 48,
+  "plan": {
+    "workspace": "/Users/m1/builds/otz-final04-inspector-a7ec5db7-20261203",
+    "workspace_lock_key": "b19d84011755699c9f60b6b0.workspace.lock",
+    "project": "Maktabah-Otzaria",
+    "profile": "swift-component",
+    "job_key": "fa577924cc11a925b96ec48f",
+    "package_key": "1f43ed61d21aac711502d940",
+    "derived": "/Users/m1/caches/managed/derived/fa577924cc11a925b96ec48f",
+    "sources": "/Users/m1/caches/managed/sources/fa577924cc11a925b96ec48f",
+    "packages": "/Users/m1/caches/managed/packages/1f43ed61d21aac711502d940"
+  },
+  "free_bytes_before": 13455400960,
+  "incremental_estimate_bytes": 1073741824,
+  "peer_growth_bytes": 2147483648,
+  "os_margin_bytes": 2147483648,
+  "started_utc": "2026-12-03T20:51:53.788373+00:00",
+  "retained_attempt1": "native-result.json / native.log: local package identity collision, zero methods executed; no source correction",
+  "exit_code": 0,
+  "duration_seconds": 35.979,
+  "closed_utc": "2026-12-03T20:52:29.768328+00:00",
+  "source_inputs_unchanged": true,
+  "kit_inputs_unchanged": true,
+  "free_bytes_after": 13465214976,
+  "tests": [
+    {
+      "name": "strictNoFillPreservesOriginalProjectionAndIdentity()",
+      "class": "OtzariaSharedCorpusTests.OtzariaSharedCorpusTests",
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "artifacts": {
+    "workspace-plan.json": "b3cc7dfdd39b64cca84bd19df0e52aaed8c2043cecf29e95bdb6f26cb236f63c",
+    "native-r2.log": "3bb8a77a7523785916b32cad60ed8f930df9b4ae4ef509b687f2d52a92a3cbc5",
+    "staging-correction.json": "0f44de542bcc52cc0ecbfe8bfecf9be42f3ed4e394edcce8be34905968006552",
+    "native.log": "e128f7ece2152bde49fedde97f1ceef12290496088948f3dc484ed3387d3f47c",
+    "native-result.json": "5dc7c949fc803aeec2d6219d09d7424f542b04556f48881f51f9dfd514a942b2",
+    "swift-r2-tests-swift-testing.xml": "7ca4b8bbf9b7222d22fb29f77f718b91e7253c1819d4fe763046485e918f175f",
+    "STRICT-NO-FILL-INPUTS.json": "cf806f978e7143a6add01ee8a3653040e3e5ef4fa993bb719ded23c0c1b526f4"
+  },
+  "resolved": {
+    "originHash": "ffed527b46eae37d0313067af212429fc72bd322da388aab7ef36324f8e618ba",
+    "pins": [
+      {
+        "identity": "zstd",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/facebook/zstd.git",
+        "state": {
+          "revision": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "version": "1.5.7"
+        }
+      }
+    ],
+    "version": 3
+  },
+  "result": "PASS"
+}
