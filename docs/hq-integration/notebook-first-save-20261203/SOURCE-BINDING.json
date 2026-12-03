@@ -1,0 +1,88 @@
+{
+  "sourceCommit": "b88cf0efc27ef544cb5ab26f4aa81a2858f79b61",
+  "sourceTree": "c8a80570a33dd19876b7ce936b1883eaccd5315e",
+  "testedRun": "run02",
+  "sourceChecks": {
+    "Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationStorage.swift": {
+      "committedSHA256": "e10b02e9d987c973077c0ef415291106d6831ec098d48f9559cae20fd28a4c7f",
+      "testedSHA256": "e10b02e9d987c973077c0ef415291106d6831ec098d48f9559cae20fd28a4c7f",
+      "matches": true
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorModels.swift": {
+      "committedSHA256": "59ccab3a7cb5004592e7c70889d57ce74a8679209ba7565069441ffb0d70c6dc",
+      "testedSHA256": "59ccab3a7cb5004592e7c70889d57ce74a8679209ba7565069441ffb0d70c6dc",
+      "matches": true
+    },
+    "Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationProjection.swift": {
+      "committedSHA256": "d60a9f1375b14b1da6d0a89743234b67c1ce877b157bd6593948e5638788f0ab",
+      "testedSHA256": "d60a9f1375b14b1da6d0a89743234b67c1ce877b157bd6593948e5638788f0ab",
+      "matches": true
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift": {
+      "committedSHA256": "6c84b979e0bce37bad2f65c0e9049881193a854f5f4ef10ada829e7884daa09d",
+      "testedSHA256": "6c84b979e0bce37bad2f65c0e9049881193a854f5f4ef10ada829e7884daa09d",
+      "matches": true
+    },
+    "Tests/NotebookFirstSave/FirstSaveConsumerCases.swift": {
+      "committedSHA256": "988dfbec89feb1042aaea47cd438aba319c3ee92e5fb4834bb4ad10e038a9349",
+      "testedSHA256": "988dfbec89feb1042aaea47cd438aba319c3ee92e5fb4834bb4ad10e038a9349",
+      "matches": true
+    }
+  },
+  "notebookPublishedCommit": "7162a75e0c8d5783959aac69b7e049fea2c61165",
+  "notebookActualRef": "8448fddc7cd0ad37c0f37b54ecaf197460b248f8",
+  "notebookTree": "5431998c1ad020232accb2876abb85f509e99679",
+  "extractedConsumerSectionSHA256": "8e16f57b62ff41ec3ef9241c73bc63a89a2ec26cc548787b0051e9c4e55903db",
+  "extractedQuickDraftSectionSHA256": "47d8dc3cfddaaba0e64c3f314114538d9a505bf8e992adc2712752d1451f28ec",
+  "rawEvidence": "/mnt/development/projects/evidence/otz-final04-notebook-first-save-20261203",
+  "files": {
+    "run01/toolchain.log": {
+      "sha256": "5795b7899972e970dc6ab30bfb7bcedffd3a947b80f839df0e5c4cf3e7bd1193",
+      "bytes": 75
+    },
+    "run01/RESULT.json": {
+      "sha256": "a88eda5e1bb79dd3feb72cc283f85ecc098e98df6147682e936c2896486a47fc",
+      "bytes": 1551
+    },
+    "run01/INPUTS.json": {
+      "sha256": "e050a5629db7cf4d3f379144cfa5cfdf1cc44d0096f039e07b2850d15c58026e",
+      "bytes": 2255
+    },
+    "run01/compile.log": {
+      "sha256": "926e58badf2238942fca701d2c20e46aa6702f46b1285eeabe7368f0c1b22233",
+      "bytes": 1501
+    },
+    "run02/toolchain.log": {
+      "sha256": "5795b7899972e970dc6ab30bfb7bcedffd3a947b80f839df0e5c4cf3e7bd1193",
+      "bytes": 75
+    },
+    "run02/RESULT.json": {
+      "sha256": "9c48ade877d38cf3dff9e64d19628141edfd52a2efd17b4d029140175fb9b39d",
+      "bytes": 1827
+    },
+    "run02/cases.log": {
+      "sha256": "fc10ccdb596dbd1a2217fb38ffef48c825fc1efdd47be9dd73c9281f815f0ee3",
+      "bytes": 697
+    },
+    "run02/INPUTS.json": {
+      "sha256": "d35c5d7186376bf52e6aa33c8e63b97dcdee0f26c64f0225954abb31e4191d89",
+      "bytes": 2453
+    },
+    "run02/compile.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "syntax01/RESULT.json": {
+      "sha256": "8548ddf8b10217afa48d85180f84d3f100ee4ba9c960805fd95fa19348b06662",
+      "bytes": 1758
+    },
+    "syntax01/syntax.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  "originalSQLite": "NOT_RUN",
+  "nativeOriginalEditor": "NOT_RUN",
+  "threeApplications": "NOT_RUN",
+  "durableProcessRecovery": "NOT_IMPLEMENTED"
+}

@@ -1,0 +1,24 @@
+{
+  "command": [
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+    "-frontend",
+    "-parse",
+    "-target",
+    "arm64-apple-ios26.0",
+    "-swift-version",
+    "6",
+    "/mnt/development/projects/agent-workspaces/Maktabah-final04-notebook-20261203/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift",
+    "/mnt/development/projects/agent-workspaces/Maktabah-final04-notebook-20261203/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift",
+    "/mnt/development/projects/agent-workspaces/Maktabah-final04-notebook-20261203/Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationEditorUI.swift",
+    "/mnt/development/projects/agent-workspaces/Maktabah-final04-notebook-20261203/Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationStorage.swift"
+  ],
+  "exit": 0,
+  "scope": "Swift parser only; canImport guarded native branches are NOT type-checked; no ABI/native qualification",
+  "inputs": {
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift": "6c84b979e0bce37bad2f65c0e9049881193a854f5f4ef10ada829e7884daa09d",
+    "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift": "1836352b5398ff385f7add606af539e652963e0254cc1ad627f5269ebfc113e9",
+    "Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationEditorUI.swift": "ecb76cf2e851fcbb82d774fbed9b8ae2e6258c08168e64416d3ffcabd158bf44",
+    "Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationStorage.swift": "e10b02e9d987c973077c0ef415291106d6831ec098d48f9559cae20fd28a4c7f"
+  },
+  "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

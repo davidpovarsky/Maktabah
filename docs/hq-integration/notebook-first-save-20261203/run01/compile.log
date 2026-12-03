@@ -1,0 +1,23 @@
+/mnt/development/projects/evidence/otz-final04-notebook-first-save-20261203/run01/Projection.swift:10:38: error: cannot find type 'AnnotationLocalEditorBodyFormat' in scope
+  8 |     static let formatVersion: Int64 = 1
+  9 | 
+ 10 |     static var supportedFormats: Set<AnnotationLocalEditorBodyFormat> {
+    |                                      `- error: cannot find type 'AnnotationLocalEditorBodyFormat' in scope
+ 11 |         get throws {
+ 12 |             Set(try NoteSyntax.allCases.map {
+
+/mnt/development/projects/evidence/otz-final04-notebook-first-save-20261203/run01/Projection.swift:11:9: error: getter of noncopyable type cannot be 'async' or 'throws'
+  9 | 
+ 10 |     static var supportedFormats: Set<AnnotationLocalEditorBodyFormat> {
+ 11 |         get throws {
+    |         `- error: getter of noncopyable type cannot be 'async' or 'throws'
+ 12 |             Set(try NoteSyntax.allCases.map {
+ 13 |                 try AnnotationLocalEditorBodyFormat(identifier: $0.rawValue, version: formatVersion)
+
+/mnt/development/projects/evidence/otz-final04-notebook-first-save-20261203/run01/Projection.swift:13:21: error: cannot find 'AnnotationLocalEditorBodyFormat' in scope
+ 11 |         get throws {
+ 12 |             Set(try NoteSyntax.allCases.map {
+ 13 |                 try AnnotationLocalEditorBodyFormat(identifier: $0.rawValue, version: formatVersion)
+    |                     `- error: cannot find 'AnnotationLocalEditorBodyFormat' in scope
+ 14 |             })
+ 15 |         }
