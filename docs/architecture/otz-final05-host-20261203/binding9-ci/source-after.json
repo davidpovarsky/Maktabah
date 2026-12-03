@@ -1,0 +1,65 @@
+{
+  "status": "ACTUAL_ORIGINAL_BINDING9_PASS",
+  "observed_at": "2026-12-03T23:10:27.905802+00:00",
+  "source_outcome": "success",
+  "component_outcome": "success",
+  "actual_files": {
+    "tools/hq-hanlin-consumer-store.py": {
+      "git_blob": "fc7dc4a575c4d0859ffc0db65c91cbdd8c406fa8",
+      "sha256": "eecd5ef0f295d658ee2ed9e1a6255ed2c3ad24a678aac33bbb07eb8aaa1c8549",
+      "bytes": 9756
+    },
+    "Scripts/CI/verify-faithful-xctest.py": {
+      "git_blob": "0084b85d78c0c9cedd0fbcd12363cec5d39afda1",
+      "sha256": "6a955fea0df8bb0b98ec140dc09c209608497dee7a6d83a5cfacd74bfb8298b7",
+      "bytes": 6009
+    },
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift": {
+      "git_blob": "260dd713c962fc7d6d5b491f52560b55c33c881e",
+      "sha256": "7c90965ded78af492b24a6e34d74dee23a6d83b7a39f759a4df959cbc0931d6e",
+      "bytes": 87746
+    },
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinConversationStore.swift": {
+      "git_blob": "a4f3dea64888bc2b6007bf98a11f6f55879fef71",
+      "sha256": "212b8baced4f22c0167dcba3e0a53b6fe4a3352028ef82e19a67f0238692f52e",
+      "bytes": 16702
+    },
+    "Tests/HQ/hanlin-consumer/OtzariaHanlinCatalogHostBindingTests.swift": {
+      "git_blob": "45c5d767577e4629e16944f584da8f1d0ced6a14",
+      "sha256": "9fc58f2ed36bd6cac0dbd619cd1e0746198bb4657418019b02f5e9e33b00ef7a",
+      "bytes": 10224
+    },
+    "Tests/HQ/hanlin-consumer/OtzariaHanlinConversationStoreTests.swift": {
+      "git_blob": "fe062b9c6bb172beecea81ed852234ea83de5f39",
+      "sha256": "9a5a4698aef7c5afb7a263a7b0ec8520febfa8bdd09fe534a6b4534c938749ee",
+      "bytes": 26617
+    }
+  },
+  "expected_tests": [
+    "testCancellationNeverReachesTheHostAndRevocationCannotResume",
+    "testDirectActivationUsesTheSameSessionAndIsSingleUse",
+    "testNativeValidationCannotSynchronouslyRevokeAndThenAuthorizeWork",
+    "testOriginalHandoffDeniesWorkUntilTheSameConversationHasANewSession",
+    "testOriginalHandoffRejectsForeignConversationAndNamespace",
+    "testPreparationRechecksTheActualCurrentHostCallback",
+    "testTextOnlyProjectionCancellationCannotReachTheOriginalOwner",
+    "testTextOnlyProjectionExposesNoToolsOrSkillInstructionsWithoutPreparingThem",
+    "testTextOnlyProjectionRejectsForeignIdentityAndOriginalOwnerRevocation"
+  ],
+  "passed_tests": [
+    "testCancellationNeverReachesTheHostAndRevocationCannotResume",
+    "testDirectActivationUsesTheSameSessionAndIsSingleUse",
+    "testNativeValidationCannotSynchronouslyRevokeAndThenAuthorizeWork",
+    "testOriginalHandoffDeniesWorkUntilTheSameConversationHasANewSession",
+    "testOriginalHandoffRejectsForeignConversationAndNamespace",
+    "testPreparationRechecksTheActualCurrentHostCallback",
+    "testTextOnlyProjectionCancellationCannotReachTheOriginalOwner",
+    "testTextOnlyProjectionExposesNoToolsOrSkillInstructionsWithoutPreparingThem",
+    "testTextOnlyProjectionRejectsForeignIdentityAndOriginalOwnerRevocation"
+  ],
+  "native_ui_executed": 0,
+  "provider_executed": false,
+  "full_app_qualified": false,
+  "checkout_sha": "9ec89ddf17ce42d95cb20e429d24ef128c3c6b3e",
+  "sdk_sha": "99cee455f07354153d12e5213e0be68b5bfc37ca"
+}
