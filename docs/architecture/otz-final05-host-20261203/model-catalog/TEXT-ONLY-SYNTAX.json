@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-03T22:35:12.225712+00:00",
+  "scope": "Swift syntax parse only; no SDK module load, typecheck, execution, Apple provider, native UI or App qualification",
+  "command": [
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+    "-frontend",
+    "-parse",
+    "-target",
+    "arm64-apple-ios27.0",
+    "/mnt/development/projects/worktrees/Maktabah-otz-final05-host-20261203/Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift",
+    "/mnt/development/projects/worktrees/Maktabah-otz-final05-host-20261203/Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift",
+    "/mnt/development/projects/worktrees/Maktabah-otz-final05-host-20261203/Tests/HQ/hanlin-consumer/OtzariaHanlinCatalogHostBindingTests.swift"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 1.848846359003801,
+  "before": {
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift": "7c90965ded78af492b24a6e34d74dee23a6d83b7a39f759a4df959cbc0931d6e",
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift": "831ada3a2073a3f936a302d642760eb1ba9e5ea9867fac795b0ef5f72bee06f8",
+    "Tests/HQ/hanlin-consumer/OtzariaHanlinCatalogHostBindingTests.swift": "9fc58f2ed36bd6cac0dbd619cd1e0746198bb4657418019b02f5e9e33b00ef7a"
+  },
+  "after": {
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift": "7c90965ded78af492b24a6e34d74dee23a6d83b7a39f759a4df959cbc0931d6e",
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift": "831ada3a2073a3f936a302d642760eb1ba9e5ea9867fac795b0ef5f72bee06f8",
+    "Tests/HQ/hanlin-consumer/OtzariaHanlinCatalogHostBindingTests.swift": "9fc58f2ed36bd6cac0dbd619cd1e0746198bb4657418019b02f5e9e33b00ef7a"
+  },
+  "stdout_bytes": 0,
+  "stderr_bytes": 0,
+  "python_runner_syntax": "PASS",
+  "authored_test_methods": [
+    "testPreparationRechecksTheActualCurrentHostCallback",
+    "testDirectActivationUsesTheSameSessionAndIsSingleUse",
+    "testOriginalHandoffDeniesWorkUntilTheSameConversationHasANewSession",
+    "testOriginalHandoffRejectsForeignConversationAndNamespace",
+    "testNativeValidationCannotSynchronouslyRevokeAndThenAuthorizeWork",
+    "testCancellationNeverReachesTheHostAndRevocationCannotResume",
+    "testTextOnlyProjectionExposesNoToolsOrSkillInstructionsWithoutPreparingThem",
+    "testTextOnlyProjectionRejectsForeignIdentityAndOriginalOwnerRevocation",
+    "testTextOnlyProjectionCancellationCannotReachTheOriginalOwner"
+  ],
+  "native_tests_executed": 0,
+  "native_test_status": "NOT_RUN"
+}

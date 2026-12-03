@@ -1,0 +1,59 @@
+{
+  "observed_at": "2026-12-03T22:35:43.438535+00:00",
+  "host": "scaleway-mac",
+  "purpose": "admit only FIRST nine current binding/projection tests, no old20 reexecution",
+  "probes": [
+    {
+      "command": [
+        "/usr/bin/uptime"
+      ],
+      "seconds": 1.7846422080183402,
+      "exit_code": 0,
+      "stdout": "23:35  up 9 days, 12:06, 1 user, load averages: 336.19 168.15 212.45\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/vm_stat"
+      ],
+      "seconds": 0.09565404197201133,
+      "exit_code": 0,
+      "stdout": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4215.\nPages active:                                 130190.\nPages inactive:                               121847.\nPages speculative:                              6790.\nPages throttled:                                   0.\nPages wired down:                             426945.\nPages purgeable:                                  10.\n\"Translation faults\":                    40935627604.\nPages copy-on-write:                      1062826222.\nPages zero filled:                       18526457705.\nPages reactivated:                        2648889257.\nPages purged:                              130135756.\nFile-backed pages:                            101120.\nAnonymous pages:                              157707.\nPages stored in compressor:                   924338.\nPages occupied by compressor:                 325049.\nDecompressions:                           2156696014.\nCompressions:                             3164420675.\nPageins:                                  2054316032.\nPageouts:                                    8872767.\nSwapins:                                    31304005.\nSwapouts:                                   38454078.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/bin/df",
+        "-k",
+        "/Users/m1"
+      ],
+      "seconds": 0.2565876659937203,
+      "exit_code": 0,
+      "stdout": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk3s5   482797652 362352780  38802632    91% 6168723 388026320    2%   /System/Volumes/Data\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/bin/ps",
+        "-axo",
+        "pid,ppid,user,comm,%cpu,%mem"
+      ],
+      "seconds": 4.372742749983445,
+      "timeout": true
+    }
+  ],
+  "own_root_exists": true,
+  "own_entries": [
+    "cache-store",
+    "store-native-source99.tar.gz",
+    "reader-current",
+    "store-red",
+    "cache-reader",
+    "store-green",
+    "reader-current-source99-kit96.tar.gz"
+  ],
+  "admission": "REFUSED",
+  "compile_launched": false,
+  "other_jobs_modified": false,
+  "next_action": "Continue source integration; do not launch under observed load/memory pressure."
+}

@@ -19,6 +19,14 @@
     "bytes": 1437,
     "sha256": "ecbe0272828a7122f5736f480a723c57d1ea29188c90c87a53dad1f1bc2848ba"
   },
+  "model-catalog/TEXT-ONLY-SYNTAX.json": {
+    "bytes": 2567,
+    "sha256": "f01f6bfc052f37e0e6ab8739aa8a08d8143cd2e7738c63b6952c74beaf205c4b"
+  },
+  "model-catalog/TEXT-ONLY.md": {
+    "bytes": 3364,
+    "sha256": "cde75378e77584943c37ac034eb7f0bff53e5fd680042e6aa7fcaefea341edee"
+  },
   "model-catalog/capacity.json": {
     "bytes": 2419,
     "sha256": "de980e8e353b358cab1d9811045aa8000793728909365fd91dfbb785399ffc40"
@@ -38,6 +46,22 @@
   "model-catalog/root-syntax.stdout": {
     "bytes": 0,
     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "model-catalog/text-only-native-admission.json": {
+    "bytes": 2836,
+    "sha256": "fb18b00499c643b20fe7b77c78f9abb6e1f36e6378069efdbcaf21b4a881000b"
+  },
+  "model-catalog/text-only-syntax.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "model-catalog/text-only-syntax.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "model-catalog/text-only.json": {
+    "bytes": 7231,
+    "sha256": "5ca966a3222128c2b837e6cc97795845657966f41bcc908c00922bc9289ab171"
   },
   "reader-native/NATIVE-RESULT.json": {
     "bytes": 10817,
