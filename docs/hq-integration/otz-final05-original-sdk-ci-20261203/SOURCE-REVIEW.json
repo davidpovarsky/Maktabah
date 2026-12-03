@@ -1,0 +1,28 @@
+{
+  "schema": "otz-final05-original-sdk-workflow-source/1",
+  "source_base": "d7bf37267f4a26878146a45133292a5352f9ae3d",
+  "sdk_revision": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+  "path": ".github/workflows/ios-build.yml",
+  "original_blob": "5838b3814a6723c76593c3e3f84dbcd004278d62",
+  "before_sha256": "f6fec099024eaa4436ab493ddbd36ee298a20b350b75a78eba0815244560f792",
+  "after_sha256": "be72d322ffaa70b05bdaed3fd71fd3c1f9d54f23c1b69304eef510ad01cf50c6",
+  "changed_jobs": [
+    "swiftpm",
+    "simulator-build",
+    "device-build"
+  ],
+  "commands": {
+    "swiftpm": "test \"$(git rev-parse HEAD:Vendor/HanlinSDK)\" = \"$HANLIN_SDK_SHA\"\npython3 Scripts/CI/prepare-hanlin-sdk.py \\\n  --mode application-v1 \\\n  --application-contract package-graph-v1 \\\n  --sha \"$HANLIN_SDK_SHA\" \\\n  --output build/logs/hanlin-sdk-source.json\n",
+    "simulator-build": "test \"$(git rev-parse HEAD:Vendor/HanlinSDK)\" = \"$HANLIN_SDK_SHA\"\npython3 Scripts/CI/prepare-hanlin-sdk.py \\\n  --mode application-v1 \\\n  --application-contract package-graph-v1 \\\n  --sha \"$HANLIN_SDK_SHA\" \\\n  --output build/logs/hanlin-sdk-source.json\n",
+    "device-build": "test \"$(git rev-parse HEAD:Vendor/HanlinSDK)\" = \"$HANLIN_SDK_SHA\"\npython3 Scripts/CI/prepare-hanlin-sdk.py \\\n  --mode application-v1 \\\n  --application-contract package-graph-v1 \\\n  --sha \"$HANLIN_SDK_SHA\" \\\n  --output build/logs/hanlin-sdk-source.json\n"
+  },
+  "exact_allowed_yaml_difference": true,
+  "only_manual_trigger_preserved": true,
+  "original_helpers_unchanged": true,
+  "runner_permissions_inputs_signing_build_commands_unchanged": true,
+  "ordering_reason": "application-v1 invokes the original Swift manifest generator; select the actual installed toolchain before SDK materialization",
+  "native_executed": 0,
+  "full_app_qualified": false,
+  "dispatched": false,
+  "promotion_requires": "Pair with exact original73ff consumer gitlink/graph contract and actual original install/verify-source. Current legacy source-v1 is preserved; full App/ABI/native/release remain separate."
+}
