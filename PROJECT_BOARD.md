@@ -224,3 +224,7 @@ Example:
 Older completed/superseded items that still have historical value.
 
 - Stage B original SDK composition: reuse byte-identical SwiftPM Clang declarations through the host context; Firebase/Promises/Google/nanopb need one shared runtime product closure because the retained AnytypeOriginalEditor binary also defines their ObjC classes. Failure and focused repair evidence: docs/hq-integration/stageb-host-context-20261123. Native save/relaunch acceptance remains open. The shared-provider Host route is prepared in docs/hq-integration/stageb-shared-runtime-20261123, with complete source/header/library ownership checks and generated-project inverse; final core/Hanlin/ABI and native producer/Stage B gates remain open.
+
+## Shared account adoption candidate — 2026-11-30
+
+- [ ] Review the isolated shared-account connection candidate from `394bf069` and run its native/signed acceptance before integrating it into the product release branch. It keeps the existing OpenAI-compatible engine and current-work consent; exact SDK pin, original transport redirect proof, upstream file ownership, test scope and unresolved source/signing gates are recorded in `docs/hq-integration/shared-accounts-20261130/README.md`. Do not reuse the previous final-source receipt for the changed candidate.
