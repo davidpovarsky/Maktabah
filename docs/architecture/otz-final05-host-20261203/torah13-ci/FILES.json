@@ -1,0 +1,100 @@
+{
+  "schema": "otz-final05-torah13-evidence-files/1",
+  "files": {
+    "ACCEPTANCE.json": {
+      "bytes": 6192,
+      "sha256": "058ebc23c689af1df90ef683bb6421c32b4f10bd6709a4f72846b40332109a95",
+      "git_blob": "685939590efe0992de90c91b1c417b1b47fb420d"
+    },
+    "HanlinAgentSDK-after.resolved.json": {
+      "bytes": 1771,
+      "sha256": "543da4b8e9fe589c8d071fa3599d30034cb39bd57e839ba6130f754cdad701ca",
+      "git_blob": "2b7ba99b77a93905bd2cee70069cb5a7dcfcbc57"
+    },
+    "HanlinAgentSDK-before.resolved.json": {
+      "bytes": 1771,
+      "sha256": "543da4b8e9fe589c8d071fa3599d30034cb39bd57e839ba6130f754cdad701ca",
+      "git_blob": "2b7ba99b77a93905bd2cee70069cb5a7dcfcbc57"
+    },
+    "HanlinPlatform-after.resolved.json": {
+      "bytes": 1771,
+      "sha256": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d",
+      "git_blob": "09c0181f5a6df0c2d1b21237c717bfae8f60cca5"
+    },
+    "HanlinPlatform-before.resolved.json": {
+      "bytes": 1771,
+      "sha256": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d",
+      "git_blob": "09c0181f5a6df0c2d1b21237c717bfae8f60cca5"
+    },
+    "HanlinTorahTools-after.resolved.json": {
+      "bytes": 1771,
+      "sha256": "c7d7bb90a819104f2746edc026dfda64a8744c1bffcd90d682f7113e26556903",
+      "git_blob": "39d615969f556ad72cbf3a8086574487c5147c88"
+    },
+    "HanlinTorahTools-before.resolved.json": {
+      "bytes": 1771,
+      "sha256": "c7d7bb90a819104f2746edc026dfda64a8744c1bffcd90d682f7113e26556903",
+      "git_blob": "39d615969f556ad72cbf3a8086574487c5147c88"
+    },
+    "RESULT.json": {
+      "bytes": 6446,
+      "sha256": "ab8520c0546f5580393dd10bcf42946ed702804ac0893b52b2735c8cf287f357",
+      "git_blob": "378743f3f02bd9b96d0faff7a6933f6dd5f81597"
+    },
+    "ci-performance-report.json": {
+      "bytes": 2731,
+      "sha256": "115dc0b0c4faa28c689765461cd0b6a95097bf755a98548bce776028bdfdd607",
+      "git_blob": "1c7e070f5b2ec28fb6b3368cabd7dcca046dec6b"
+    },
+    "memory_pressure.log": {
+      "bytes": 108,
+      "sha256": "e28148d4ecfbd6fd9ebaf4f87d2ff1bb45317def75517e6bb9447729e5af9e40",
+      "git_blob": "4a9affeb046e7be751d022f6540b846235eeeb42"
+    },
+    "package-graph.json": {
+      "bytes": 8120,
+      "sha256": "36a85bda29ce2a1b4d980c8b0665e742f2a04c3c60d5c970c72f4c51f18d9be4",
+      "git_blob": "2b17933582357baf249d4007433fa6b610db9874"
+    },
+    "package-graph.json.stderr": {
+      "bytes": 3831,
+      "sha256": "6a7c89f1690669005e42e262e4d1a3a667d83afb6d3b24510fe691126b5ceb92",
+      "git_blob": "54a31bd0c4134f62990a5f0cfec51672515e3e84"
+    },
+    "source-after.json": {
+      "bytes": 226174,
+      "sha256": "2c944978aef670e17d63d43d422d166b9221c5f7dc11683e8c481ce963a66517",
+      "git_blob": "f0b34f8cc803bddf0e0fab39ba50cdefcc7ceaff"
+    },
+    "source-before.json": {
+      "bytes": 227845,
+      "sha256": "61c5ae1d810f1a505d65e0d244186566f5cf03360cf36be9008e6c6d75524cae",
+      "git_blob": "8b85837ca276e089d56a7a5efdb0f79df5af21b5"
+    },
+    "swift-test.log": {
+      "bytes": 9911,
+      "sha256": "ea531a9524c3eaa76000ac1e7fa4a070e5ceab16da747b1bfb2f30b6bc9f3342",
+      "git_blob": "59c24d2780879c6505bebd4c7d97122dc134dcf7"
+    },
+    "swift-version.log": {
+      "bytes": 128,
+      "sha256": "448e3f9c46706640fe62ea0140ecfccbb330baba2076b2916c0423af9642ee06",
+      "git_blob": "079ddd11ea88c5cc3fc55e2d8799a7b5acb507f2"
+    },
+    "tests-swift-testing.xml": {
+      "bytes": 2306,
+      "sha256": "3b5899cebfa52709b18b7cf75d40e9594c54f03ca442e8c25573a5598a75394b",
+      "git_blob": "0ac74d7133ea553d2edf2b8d5bba0d9eabf5b6de"
+    },
+    "vm_stat.log": {
+      "bytes": 1247,
+      "sha256": "27e0f9ccc891e5617d28cae07a15c9c46f40a5323b7261dd20fee83e289cef4e",
+      "git_blob": "25597445fb21e7b656dad662f88aafc96b908862"
+    },
+    "xcode-version.log": {
+      "bytes": 31,
+      "sha256": "67c5b47bcf0e788aecae2f9b3af345813bdf7fe736faefb9666a7f4b2bf27ba7",
+      "git_blob": "be452d5caed3be6381a461e533eeefc4385442e8"
+    }
+  }
+}

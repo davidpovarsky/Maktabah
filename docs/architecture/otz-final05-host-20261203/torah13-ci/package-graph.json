@@ -1,0 +1,239 @@
+{
+  "identity": "hanlintorahtools",
+  "name": "HanlinTorahTools",
+  "url": "/Users/runner/work/Maktabah/Maktabah/.original-hanlin-sdk/Packages/HanlinTorahTools",
+  "version": "unspecified",
+  "path": "/Users/runner/work/Maktabah/Maktabah/.original-hanlin-sdk/Packages/HanlinTorahTools",
+  "traits": [
+    "default"
+  ],
+  "dependencies": [
+    {
+      "identity": "hanlinagentsdk",
+      "name": "HanlinAgentSDK",
+      "url": "/Users/runner/work/Maktabah/Maktabah/.original-hanlin-sdk/Packages/HanlinAgentSDK",
+      "version": "unspecified",
+      "path": "/Users/runner/work/Maktabah/Maktabah/.original-hanlin-sdk/Packages/HanlinAgentSDK",
+      "traits": [
+        "default"
+      ],
+      "dependencies": [
+        {
+          "identity": "hanlinplatform",
+          "name": "HanlinPlatform",
+          "url": "/Users/runner/work/Maktabah/Maktabah/.original-hanlin-sdk/Packages/HanlinPlatform",
+          "version": "unspecified",
+          "path": "/Users/runner/work/Maktabah/Maktabah/.original-hanlin-sdk/Packages/HanlinPlatform",
+          "traits": [
+            "default"
+          ],
+          "dependencies": [
+            {
+              "identity": "swiftyjson",
+              "name": "SwiftyJSON",
+              "url": "https://github.com/SwiftyJSON/SwiftyJSON.git",
+              "version": "5.0.1",
+              "path": "/Users/runner/work/Maktabah/Maktabah/build/hanlin-torah13-spm/checkouts/SwiftyJSON",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+
+              ]
+            },
+            {
+              "identity": "opentelemetry-swift-core",
+              "name": "opentelemetry-swift-core",
+              "url": "https://github.com/open-telemetry/opentelemetry-swift-core.git",
+              "version": "2.6.0",
+              "path": "/Users/runner/work/Maktabah/Maktabah/build/hanlin-torah13-spm/checkouts/opentelemetry-swift-core",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+                {
+                  "identity": "swift-atomics",
+                  "name": "swift-atomics",
+                  "url": "https://github.com/apple/swift-atomics.git",
+                  "version": "1.3.1",
+                  "path": "/Users/runner/work/Maktabah/Maktabah/build/hanlin-torah13-spm/checkouts/swift-atomics",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+
+                  ]
+                }
+              ]
+            },
+            {
+              "identity": "swift-ai-sdk",
+              "name": "SwiftAISDK",
+              "url": "https://github.com/davidpovarsky/swift-ai-sdk.git",
+              "version": "unspecified",
+              "path": "/Users/runner/work/Maktabah/Maktabah/build/hanlin-torah13-spm/checkouts/swift-ai-sdk",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+                {
+                  "identity": "swift-argument-parser",
+                  "name": "swift-argument-parser",
+                  "url": "https://github.com/apple/swift-argument-parser",
+                  "version": "1.8.2",
+                  "path": "/Users/runner/work/Maktabah/Maktabah/build/hanlin-torah13-spm/checkouts/swift-argument-parser",
+                  "traits": [
+                    "default"
+                  ],
+                  "dependencies": [
+
+                  ]
+                }
+              ]
+            },
+            {
+              "identity": "zipfoundation",
+              "name": "ZIPFoundation",
+              "url": "https://github.com/weichsel/ZIPFoundation.git",
+              "version": "0.9.21",
+              "path": "/Users/runner/work/Maktabah/Maktabah/build/hanlin-torah13-spm/checkouts/ZIPFoundation",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+
+              ]
+            }
+          ]
+        },
+        {
+          "identity": "swift-ai-sdk",
+          "name": "SwiftAISDK",
+          "url": "https://github.com/davidpovarsky/swift-ai-sdk.git",
+          "version": "unspecified",
+          "path": "/Users/runner/work/Maktabah/Maktabah/build/hanlin-torah13-spm/checkouts/swift-ai-sdk",
+          "traits": [
+            "default"
+          ],
+          "dependencies": [
+            {
+              "identity": "swift-argument-parser",
+              "name": "swift-argument-parser",
+              "url": "https://github.com/apple/swift-argument-parser",
+              "version": "1.8.2",
+              "path": "/Users/runner/work/Maktabah/Maktabah/build/hanlin-torah13-spm/checkouts/swift-argument-parser",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": "hanlinplatform",
+      "name": "HanlinPlatform",
+      "url": "/Users/runner/work/Maktabah/Maktabah/.original-hanlin-sdk/Packages/HanlinPlatform",
+      "version": "unspecified",
+      "path": "/Users/runner/work/Maktabah/Maktabah/.original-hanlin-sdk/Packages/HanlinPlatform",
+      "traits": [
+        "default"
+      ],
+      "dependencies": [
+        {
+          "identity": "swiftyjson",
+          "name": "SwiftyJSON",
+          "url": "https://github.com/SwiftyJSON/SwiftyJSON.git",
+          "version": "5.0.1",
+          "path": "/Users/runner/work/Maktabah/Maktabah/build/hanlin-torah13-spm/checkouts/SwiftyJSON",
+          "traits": [
+            "default"
+          ],
+          "dependencies": [
+
+          ]
+        },
+        {
+          "identity": "opentelemetry-swift-core",
+          "name": "opentelemetry-swift-core",
+          "url": "https://github.com/open-telemetry/opentelemetry-swift-core.git",
+          "version": "2.6.0",
+          "path": "/Users/runner/work/Maktabah/Maktabah/build/hanlin-torah13-spm/checkouts/opentelemetry-swift-core",
+          "traits": [
+            "default"
+          ],
+          "dependencies": [
+            {
+              "identity": "swift-atomics",
+              "name": "swift-atomics",
+              "url": "https://github.com/apple/swift-atomics.git",
+              "version": "1.3.1",
+              "path": "/Users/runner/work/Maktabah/Maktabah/build/hanlin-torah13-spm/checkouts/swift-atomics",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+
+              ]
+            }
+          ]
+        },
+        {
+          "identity": "swift-ai-sdk",
+          "name": "SwiftAISDK",
+          "url": "https://github.com/davidpovarsky/swift-ai-sdk.git",
+          "version": "unspecified",
+          "path": "/Users/runner/work/Maktabah/Maktabah/build/hanlin-torah13-spm/checkouts/swift-ai-sdk",
+          "traits": [
+            "default"
+          ],
+          "dependencies": [
+            {
+              "identity": "swift-argument-parser",
+              "name": "swift-argument-parser",
+              "url": "https://github.com/apple/swift-argument-parser",
+              "version": "1.8.2",
+              "path": "/Users/runner/work/Maktabah/Maktabah/build/hanlin-torah13-spm/checkouts/swift-argument-parser",
+              "traits": [
+                "default"
+              ],
+              "dependencies": [
+
+              ]
+            }
+          ]
+        },
+        {
+          "identity": "zipfoundation",
+          "name": "ZIPFoundation",
+          "url": "https://github.com/weichsel/ZIPFoundation.git",
+          "version": "0.9.21",
+          "path": "/Users/runner/work/Maktabah/Maktabah/build/hanlin-torah13-spm/checkouts/ZIPFoundation",
+          "traits": [
+            "default"
+          ],
+          "dependencies": [
+
+          ]
+        }
+      ]
+    },
+    {
+      "identity": "torahinspectorkit",
+      "name": "TorahInspectorKit",
+      "url": "/Users/runner/work/Maktabah/Maktabah/TorahInspectorKit",
+      "version": "unspecified",
+      "path": "/Users/runner/work/Maktabah/Maktabah/TorahInspectorKit",
+      "traits": [
+        "default"
+      ],
+      "dependencies": [
+
+      ]
+    }
+  ]
+}
+

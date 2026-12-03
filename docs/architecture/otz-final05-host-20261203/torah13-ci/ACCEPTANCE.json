@@ -1,0 +1,138 @@
+{
+  "schema": "otz-final05-original-torah13-native-acceptance/1",
+  "status": "ACTUAL_ORIGINAL_TORAH13_PASS",
+  "run": {
+    "id": 47225618793,
+    "job_id": 144679004280,
+    "workflow_id": 440243829,
+    "attempt": 1,
+    "url": "https://github.com/davidpovarsky/Maktabah/actions/runs/47225618793",
+    "pull_request": 33,
+    "head": "1c71de8b425ca329d4fb7427b927b4317e25ef77",
+    "merge": "5ed87d0add155b22e1d8f34a5e8628638e90148c",
+    "job_conclusion": "success"
+  },
+  "original_sources": {
+    "sdk_revision": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+    "sdk_tree": "71e86a7b46285a68045a16577964de19f507e1b4",
+    "kit_revision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+    "sdk_scoped_files": 709,
+    "kit_scoped_files": 48,
+    "kit_core_members": 14,
+    "source_before_after_identical": true,
+    "original_manifests_and_tests_unchanged": true,
+    "route": {
+      "bytes": 13947,
+      "sha256": "49d97ce0a1f2fba71881ba41d732d4a5216bbceb9424696c8c09ae17a92ff320",
+      "git_blob": "55d9228667a1b0e4ccbc2cd5fa3e1df353d52629"
+    },
+    "original_gate": {
+      "bytes": 8109,
+      "sha256": "f1c33bd512dd58a88bd0c268d5ae2034ec694c7cbdb79110a4b4dfba3835444d",
+      "git_blob": "254b4b5e13fbe82b506cc46aaaf753bbe4653a2c"
+    },
+    "scope_note": "Inventories include unused files and do not imply every scoped file was compiled. The original package selected HanlinTorahToolsTests and its real target dependency closure."
+  },
+  "artifact": {
+    "id": 15784625882,
+    "name": "hanlin-torah13-1c71de8b425ca329d4fb7427b927b4317e25ef77",
+    "bytes": 134978,
+    "sha256": "016c30e4941c35d47c9282d961c7618f51750671954b4d118a575f96418bc460",
+    "retained_path": "/mnt/development/projects/evidence/otz-final05-host-20261203/torah13-ci-47225618793/otz-final05-torah13-47225618793.zip"
+  },
+  "actual_environment": {
+    "os": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "architecture": "arm64",
+    "xcode": "Xcode 27.2\nBuild version 27B52\n",
+    "swift": "swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n"
+  },
+  "tests": {
+    "count": 13,
+    "passed": [
+      "uncertainNativeEffectUsesOriginalDispatcherReplayProtection",
+      "successWithoutAnOriginalReceiptIsNotReportedAsCommitted",
+      "dispatcherRetainsOriginalCommittedReceiptBeforeSuppressingStaleDelivery",
+      "revokingOriginalHostWhileReadSuspendsRejectsPublication",
+      "exactFreshCitationReachesOriginalAtomicCallbackWithItsReceipt",
+      "missingWriterOrExpectedRevisionNeverFetchesOrMutates",
+      "exactSchemaRejectsModelSuppliedQuoteTextAndLossyProjectionBeforeRead",
+      "staleSourceEditionCannotEnterOriginalEditor",
+      "originalAliasesAreUniqueAndWriteIsOmittedWithoutNativeAuthority",
+      "offlineSearchRetainsPartialFailuresAndDoesNotCallOnlineEngine",
+      "originalHostConsentDenialPreventsBothSourceReadAndMutation",
+      "dispatcherReadUsesOriginalRegistryAndExcludesRawProviderPayload",
+      "alreadyCancelledInvocationNeverReadsOrMutates"
+    ],
+    "failed": [],
+    "missing": [],
+    "raw_xml": "tests-swift-testing.xml",
+    "raw_xml_sha256": "3b5899cebfa52709b18b7cf75d40e9594c54f03ca442e8c25573a5598a75394b",
+    "raw_log_sha256": "ea531a9524c3eaa76000ac1e7fa4a070e5ceab16da747b1bfb2f30b6bc9f3342",
+    "result_sha256": "ab8520c0546f5580393dd10bcf42946ed702804ac0893b52b2735c8cf287f357",
+    "process_exit_code": 0
+  },
+  "graph": {
+    "raw": "package-graph.json",
+    "resolved_revisions": {
+      "opentelemetry-swift-core": "c6fcee77cfc21ba400366f12475217c7b6e1d605",
+      "swift-ai-sdk": "abf0921c6e89e6521cc2b510ff11016b45a0ef08",
+      "swift-argument-parser": "6a52f3251125d74daf04fcbd5e6f08a75d074382",
+      "swift-atomics": "0442cb5a3f98ab802acb777929fdb446bda11a34",
+      "swiftyjson": "b3dcd7dbd0d488e1a7077cb33b00f2083e382f07",
+      "zipfoundation": "e7048f0569f0ba37df26f8357f560b9d25e9a284"
+    },
+    "actual_checkout_revisions": {
+      "swiftyjson": "b3dcd7dbd0d488e1a7077cb33b00f2083e382f07",
+      "opentelemetry-swift-core": "c6fcee77cfc21ba400366f12475217c7b6e1d605",
+      "swift-atomics": "0442cb5a3f98ab802acb777929fdb446bda11a34",
+      "swift-ai-sdk": "abf0921c6e89e6521cc2b510ff11016b45a0ef08",
+      "swift-argument-parser": "6a52f3251125d74daf04fcbd5e6f08a75d074382",
+      "zipfoundation": "e7048f0569f0ba37df26f8357f560b9d25e9a284"
+    },
+    "all_actual_checkouts_match_pins": true,
+    "original_local_kit_override": "TORAH_INSPECTOR_KIT_PATH",
+    "original_package": "Packages/HanlinTorahTools"
+  },
+  "process_accounting": {
+    "bounded_commands": 6,
+    "all_reported_exit_codes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "timed_out_commands": 0,
+    "timeout_signals_sent": 0,
+    "wait_boundary": "Each recorded return code was obtained by the reviewed route helper Popen.wait before publication. All six wait calls completed normally; final GitHub job cleanup completed. No claim about unrelated host processes or unobserved process trees.",
+    "test_command_seconds": 352.88624820800004,
+    "total_seconds": 391.90122075
+  },
+  "warning": {
+    "distinct_diagnostics": 1,
+    "rendered_log_occurrences": 2,
+    "original_path": "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/Providers/HanlinLocalTextProvider.swift",
+    "line": 174,
+    "git_blob": "edba6496d7692f6b403639cbabea4e9861a26366",
+    "message": "assuming you mean Optional<LanguageModelV3ToolChoice>.none; did you mean LanguageModelV3ToolChoice.none instead?",
+    "source_unchanged": true,
+    "semantic_note": "The original guard final .none comparison resolves to Optional.none. Explicit nonnil tool-choice .none may be rejected; this focused TorahTools result does not exercise that provider."
+  },
+  "no_credit": {
+    "full_app": false,
+    "native_ui": false,
+    "live_corpus": false,
+    "provider_engine": false,
+    "actual_editor_write": false,
+    "native_artifact_abi": false,
+    "simulator_device_matrix": false,
+    "physical_protection": false,
+    "signing": false,
+    "testflight": false
+  },
+  "owner": {
+    "run": "chat-322e4c8f5dd4417c9a06ce7dc28550ba",
+    "agent": "agent-0906a967f97a440bb20f2a75ea88c5e2"
+  }
+}
