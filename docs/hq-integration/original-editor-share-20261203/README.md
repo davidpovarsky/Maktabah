@@ -112,11 +112,21 @@ other changed methods or the combined app.
 
 ## Remaining real qualification
 
-The source binding of the historical AnytypeOriginalAnnotationImportAttempt
-first-invocation drain guarantee is being retrieved from its original owner.
-The newer AnyNative branch is a different owner and supplies no evidence for
-that guarantee. The existing RevisionAttempt uses the same callback contract,
-but that consumer comment is not producer proof.
+The historical AnytypeOriginalAnnotationImportAttempt first-invocation drain
+source binding was retrieved after the first packet was sealed. The original
+wrapper and underlying implementation at8ae85a6490c4fb763fcd01d5f93345f7e071db92
+(and byte-identically at75a98ba98d6455eefc2c98113fa744b0f3c2e7bf) deliver the
+single callback after failed first admission or actual native import and any
+scheduled cancellation drain. Preparation failures and second invocation are
+explicitly excluded. This matches the consumer flag immediately before the
+first actual native invocation.
+
+Original verified binding:
+/mnt/development/projects/evidence/otz-final04-native-20261203/original-import-drain-source/SOURCE-BINDING.json
+11447B/SHA256166a1bd0026819dddbbe7760c196a023dd9673ee7303ba1ddbb932bd7703fe73.
+The linked original SDK292 artifact-input record is historical source evidence;
+it does not revalidate the currently loaded native binary, ABI or installed app.
+The newer AnyNative branch remains a separate owner and cannot substitute for it.
 
 **Full original SDK compilation, actual SQLite/native runtime, installed
 three-app behavior, cloud/device ACK, background/relaunch, entitlement/signing
@@ -128,3 +138,66 @@ The current app-host read/prepareSave/save/CAS contract and extension boundary
 were delivered to FINAL03 at Asana coordination story1221148501821320.
 FINAL03 retains captured-connection repository/extension helpers; no duplicate
 storage or original-editor implementation is introduced here.
+
+## Root review follow-up: explicit receipt-write recovery
+
+Product15503a7ebfaf7a556ac58c9210aab5eb7a0f675b and
+fixtures253fa5bc6d9cd17608879ca5214a6b2cefbfe05d close a reproduced
+recovery gap. After the independent durable write failed, retrying close
+previously awaited that same failed Task indefinitely across later attempts,
+even after the storage condition was repaired.
+
+The original ReceiptFile.persist already targets the captured profile and
+attempt UUID, accepts only byte-identical existing files, rejects conflicting or
+symlink histories, writes atomically and reads the bytes back. Its implementation
+is unchanged. The history now retains that original immutable validated write
+closure. Only explicit close retry can start a successor local write after a
+failure; a generation fence shares a successor among overlapping waiters.
+Successful writes are reused. Neither native invocation, source identity,
+account/Space, receipt nor remote ACK is recreated.
+
+Four new focused controls were run once against each relevant version:
+
+| New control | Before | Corrected |
+| --- | --- | --- |
+| Repaired storage can persist the same original receipt | FAIL | PASS |
+| Successful receipt retry performs no additional write | PASS | PASS |
+| Unverified result remains unverified with no native replay | PASS | PASS |
+| Retry refuses a wrong-attempt receipt | PASS | PASS |
+
+Before: compile0/execution1,3PASS1FAIL,
+job_e9bf0c081eba49ecac57b45b56e6d621.
+Corrected: compile0/execution0,4PASS0FAIL,
+job_f6c9ea9983904deb94fc8629a3904436.
+Every scenario retains exactly one native invocation. These are consumer
+components with the same explicit boundary doubles. The earlier9+8 cases were
+not repeated or relabeled as fresh results for this successor.
+
+Final Import.swift SHA256:
+cb368de837af93048beb93eea7e739f3cb86c596d262a5e50fa4a3fbd184896e.
+Final ProductionUI.swift SHA256:
+3225b1deb6f5986a0ebc3efb86e41912996ad490f1951ce236cb5fe192e6ab72.
+
+Follow-up packet,386745B/SHA256
+d7af0cde46a8d500d78bf7b9ad52be37137f258aacfe1d74a65f2dae0c328e36:
+
+- Google: /mnt/development/projects/evidence/otz-final04-share-lifecycle-20261203/original-share-receipt-retry-evidence.tar.gz
+- Mac1: /Users/m1/builds/otz-final04-share-lifecycle-20261203/retry-followup/original-share-receipt-retry-evidence.tar.gz
+
+All40 manifest members and archive bytes were verified after transfer. The first
+packet remains unchanged. Full native SDK/SQLite/UI acceptance remains NOT_RUN.
+
+### Rejected exploratory assumption
+
+An additional investigation initially assumed that public async retryClose
+requires a previous call to close. Original source disproved that assumption:
+AnytypeOriginalEditorAccountSession.swift at8ae85a6490c4fb763fcd01d5f93345f7e071db92,
+34289B/SHA256e794c6b38d0c98aa75ba9a021762157106df1630b280348e367a0d55e1d90869,
+normalizes to beginClose(retrying: retrying && closeFailed). It already
+handles a first retryClose correctly.
+
+The unnecessary consumer first-close flag and overly strict experimental fixture
+were removed. They supply no product failure or acceptance credit. Their raw
+records remain in the follow-up packet; experimental candidatejob_e1c63008f319
+timed out, and the final scoped process inspection found no remaining owned
+experimental processes. No unrelated process or artifact was changed.
