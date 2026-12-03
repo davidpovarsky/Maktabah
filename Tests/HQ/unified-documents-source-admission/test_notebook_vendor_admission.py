@@ -422,7 +422,175 @@ def composed_main():
                       "scope": receipt["scope"]}), flush=True)
     return 0 if not receipt["failed"] else 1
 
+def system_replay_main():
+    """Exercise the new real-Git replay boundary, never the full System gate."""
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--focused-system-replay", action="store_true", required=True)
+    parser.add_argument("--source-root", required=True, type=Path)
+    parser.add_argument("--candidate-root", required=True, type=Path)
+    parser.add_argument("--evidence-directory", required=True, type=Path)
+    args = parser.parse_args()
+    source = args.source_root.resolve(strict=True)
+    candidate = args.candidate_root.resolve(strict=True)
+    evidence = args.evidence_directory.resolve()
+    evidence.mkdir(parents=True, exist_ok=False)
+    source_sha = command(source, "rev-parse", "HEAD").decode().strip()
+    source_status = command(source, "status", "--porcelain=v1", "--untracked-files=all")
+    gate = runpy.run_path(str(source / "Scripts/CI/final_integration_source.py"))
+    system = gate["system_vendor_module"]()
+    helper_path = candidate / "Scripts/CI/reviewed_composed_notebook_vendor.py"
+    test_path = candidate / "Tests/HQ/unified-documents-source-admission/test_notebook_vendor_admission.py"
+    frozen = {str(path.relative_to(candidate)): hashlib.sha256(path.read_bytes()).hexdigest()
+              for path in (helper_path, test_path)}
+    module = runpy.run_path(str(helper_path))
+    product = system["REVIEW_SOURCE"]
+    metadata = module["SYSTEM_METADATA_SOURCE"]
+    assert metadata == "9b62fad8ccb20a37e1e1f7f8b43d2d6c002038ca"
+    paths = [system["MODULE_PATH"], system["REVIEW_PATH"], gate["VENDOR_REVIEW_PATH"],
+             gate["SEMANTIC_REVIEW_PATH"], gate["HANLIN_REVIEW_PATH"]]
+    fixture = evidence / "isolated-real-git-fixture"
+    clone = subprocess.run(["git", "clone", "--shared", "--no-checkout", str(source), str(fixture)],
+                           stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=90)
+    (evidence / "clone.stdout").write_bytes(clone.stdout)
+    (evidence / "clone.stderr").write_bytes(clone.stderr)
+    clone.check_returncode()
+    command(fixture, "update-ref", "--no-deref", "HEAD", source_sha)
+    for path in paths:
+        target = fixture / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(command(fixture, "show", source_sha + ":" + path))
+    started = datetime.now(timezone.utc).isoformat()
+    results, delegate_calls = [], []
+    replay = module["replay_original_system"]
+    # runpy's returned mapping need not be the live function globals.
+    replay_globals = replay.__globals__
+    assert replay_globals["SYSTEM_METADATA_SOURCE"] == metadata
+
+    def record(name, passed, detail):
+        row = {"name": name, "passed": passed, "detail": detail}
+        results.append(row)
+        with (evidence / "cases.jsonl").open("a") as log:
+            log.write(json.dumps(row, sort_keys=True) + "\n")
+        print(json.dumps(row, sort_keys=True), flush=True)
+
+    def observe_delegate(snapshot, original_product, reference, original_gate):
+        """Explicit final-delegate double: inspect bytes, run only load_review."""
+        assert original_gate is gate and reference == system["REFERENCE"]
+        assert original_product == product
+        assert command(snapshot, "rev-parse", "HEAD").decode().strip() == metadata
+        assert command(snapshot, "rev-parse", "HEAD:Vendor").decode().strip() == system["REVIEW_TREE"]
+        objects = command(fixture, "rev-parse", "--path-format=absolute",
+                          "--git-path", "objects").decode().strip()
+        assert (snapshot / ".git/objects/info/alternates").read_bytes() == (objects + "\n").encode()
+        for path in paths:
+            assert (snapshot / path).read_bytes() == command(fixture, "show", metadata + ":" + path)
+        review = system["load_review"](snapshot, reference, gate)
+        assert review["reviewed_product_source"] == product and review["native_qualified"] is False
+        physical = {}
+        for path, entry in gate["vendor_entries"](fixture, product).items():
+            if entry["kind"] == "commit":
+                assert (snapshot / path).is_dir()
+                continue
+            raw = (snapshot / path).read_bytes()
+            assert hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == entry["object"]
+            physical[path] = hashlib.sha256(raw).hexdigest()
+        assert len(physical) == 214
+        assert not command(snapshot, "diff", "--name-only", "--ignore-submodules=all",
+                           "HEAD", "--", "Vendor")
+        observation = {"metadata_head": metadata, "product_argument": original_product,
+                       "physical_vendor_files": len(physical),
+                       "physical_vendor_sha256": physical,
+                       "original_load_review": "PASS",
+                       "full_original_System_gate": "NOT_RUN",
+                       "delegate": "explicit observation double, not an admission receipt"}
+        delegate_calls.append(observation)
+        return {"application_source_sha": product, "reviewed_product_source": product,
+                "vendor_tree": system["REVIEW_TREE"], "native_qualified": False}
+
+    observed_system = dict(system, verify_system_vendor=observe_delegate)
+
+    def invoke():
+        return replay(fixture, gate, observed_system)
+
+    try:
+        returned = invoke()
+        record("authentic-metadata-head-retains-original-product-argument",
+               len(delegate_calls) == 1 and returned["application_source_sha"] == product,
+               {"metadata_head": metadata, "product_argument": product,
+                "physical_vendor_files": 214, "original_load_review": "PASS",
+                "full_original_System_gate": "NOT_RUN"})
+    except Exception as error:
+        record("authentic-metadata-head-retains-original-product-argument", False, repr(error))
+
+    def reject(name, operation, required_message):
+        before = len(delegate_calls)
+        try:
+            operation()
+        except RuntimeError as error:
+            record(name, required_message in str(error) and len(delegate_calls) == before, str(error))
+        except Exception as error:
+            record(name, False, "Wrong failure: " + repr(error))
+        else:
+            record(name, False, "Invalid input reached or passed the final delegate")
+
+    def wrong_carrier(name, revision, message):
+        replay_globals["SYSTEM_METADATA_SOURCE"] = revision
+        try:
+            reject(name, invoke, message)
+        finally:
+            replay_globals["SYSTEM_METADATA_SOURCE"] = metadata
+
+    wrong_carrier("product-without-later-metadata-is-refused", product,
+                  "A retained original System metadata object changed")
+    wrong_carrier("first-carrier-with-unfixed-original-helper-is-refused",
+                  "40883d1109797772649e646602204964416f0847",
+                  "A retained original System metadata object changed")
+    wrong_carrier("later-product-tree-cannot-substitute-for-metadata",
+                  module["F14_SOURCE"],
+                  "Original System metadata carrier changed the product Vendor tree")
+
+    for name, path in [
+        ("physical-system-contract-drift-is-refused", system["REVIEW_PATH"]),
+        ("physical-original-helper-drift-is-refused", system["MODULE_PATH"]),
+        ("physical-prior-contract-drift-is-refused", gate["HANLIN_REVIEW_PATH"]),
+    ]:
+        target = fixture / path
+        original = target.read_bytes()
+        target.write_bytes(original + b"\n")
+        try:
+            reject(name, invoke, "Uncommitted admission input: " + path)
+        finally:
+            target.write_bytes(original)
+
+    assert command(fixture, "rev-parse", "HEAD").decode().strip() == source_sha
+    assert command(source, "rev-parse", "HEAD").decode().strip() == source_sha
+    assert command(source, "status", "--porcelain=v1", "--untracked-files=all") == source_status
+    assert all(hashlib.sha256((candidate / path).read_bytes()).hexdigest() == digest
+               for path, digest in frozen.items())
+    assert all((fixture / path).read_bytes() == command(fixture, "show", source_sha + ":" + path)
+               for path in paths)
+    receipt = {
+        "started_at": started, "finished_at": datetime.now(timezone.utc).isoformat(),
+        "actual_source_head": source_sha, "product_argument": product,
+        "metadata_head": metadata, "input_hashes": frozen,
+        "passed": sum(row["passed"] for row in results),
+        "failed": sum(not row["passed"] for row in results),
+        "cases": results, "delegate_observations": delegate_calls,
+        "scope": "new replay provenance/materialization boundary with real Git and original load_review",
+        "full_original_System_gate": "NOT_RUN", "historical_20_controls": "NOT_RERUN",
+        "native_qualified": False,
+        "borrowed_objects": str(source),
+        "retained_original_red": "Root source-prepare18; no duplicate full gate invocation",
+    }
+    (evidence / "receipt.json").write_text(json.dumps(receipt, sort_keys=True, indent=2) + "\n")
+    print(json.dumps({"passed": receipt["passed"], "failed": receipt["failed"],
+                      "scope": receipt["scope"]}), flush=True)
+    return 0 if not receipt["failed"] else 1
+
+
 if __name__ == "__main__":
+    if "--focused-system-replay" in sys.argv:
+        sys.exit(system_replay_main())
     if "--focused-composed" in sys.argv:
         sys.exit(composed_main())
     sys.exit(main())

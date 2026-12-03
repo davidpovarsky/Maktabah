@@ -19,6 +19,8 @@ DONOR_SOURCE = "57f2adb6323992c14fb56fa9b149eca4cac3d548"
 VENDOR_TREE = "2ad5444d27c171ed8f7e9a0afbdd9c40c48f180c"
 F14_VENDOR_TREE = "ff75cc135900142c3a103fa1f070ca577241fd6c"
 SYSTEM_HELPER_SHA256 = "e814101c0bee93a66618bc42c7a27543f22162e4d057326153e405d84b4d0f00"
+# Genuine metadata-only descendant of the reviewed product, including both original fixes.
+SYSTEM_METADATA_SOURCE = "9b62fad8ccb20a37e1e1f7f8b43d2d6c002038ca"
 ZAYIT_PATHS = [
     "Vendor/ZayitSearchPort/Rust/include/module.modulemap",
     "Vendor/ZayitSearchPort/Swift/ZayitSearchEngineBridge.swift",
@@ -147,14 +149,39 @@ def verify_zayit_transition(root, source, review, gate, system):
 
 
 def replay_original_system(root, gate, system):
-    """Run the unchanged original System gate at its real canonical Git source."""
-    require = gate["require"]
-    objects = gate["text"](root, "rev-parse", "--path-format=absolute", "--git-path", "objects")
+    """Replay the product using its genuine later, source-identical metadata."""
+    require, text = gate["require"], gate["text"]
+    objects = text(root, "rev-parse", "--path-format=absolute", "--git-path", "objects")
     require(Path(objects).is_absolute() and "\n" not in objects and "\r" not in objects,
             "Invalid original Git object directory")
     source = system["REVIEW_SOURCE"]
-    paths = [system["REVIEW_PATH"], gate["VENDOR_REVIEW_PATH"],
-             gate["SEMANTIC_REVIEW_PATH"], gate["HANLIN_REVIEW_PATH"]]
+    metadata = SYSTEM_METADATA_SOURCE
+    head = text(root, "rev-parse", "HEAD")
+    require(gate["source_is_ancestor"](root, source, metadata)
+            and gate["source_is_ancestor"](root, metadata, F14_SOURCE)
+            and gate["source_is_ancestor"](root, metadata, head),
+            "Original System metadata carrier ancestry differs")
+    require(all(text(root, "rev-parse", revision + ":Vendor") == system["REVIEW_TREE"]
+                for revision in (source, metadata)),
+            "Original System metadata carrier changed the product Vendor tree")
+    prior_paths = [gate["VENDOR_REVIEW_PATH"], gate["SEMANTIC_REVIEW_PATH"],
+                   gate["HANLIN_REVIEW_PATH"]]
+    paths = [system["MODULE_PATH"], system["REVIEW_PATH"], *prior_paths]
+    metadata_bytes = {}
+    for path in paths:
+        entry = gate["source_object"](root, metadata, path)
+        require(entry is not None and entry["mode"] == "100644" and entry["kind"] == "blob"
+                and entry == gate["source_object"](root, head, path),
+                "A retained original System metadata object changed: " + path)
+        raw = gate["git"](root, "show", metadata + ":" + path)
+        require(raw == gate["committed_bytes"](root, path),
+                "A retained original System metadata file changed: " + path)
+        if path in prior_paths:
+            require(entry == gate["source_object"](root, source, path),
+                    "Original System metadata changed a prior contract: " + path)
+        metadata_bytes[path] = raw
+    require(gate["sha"](metadata_bytes[system["MODULE_PATH"]]) == SYSTEM_HELPER_SHA256,
+            "Original System verifier changed")
     entries = gate["vendor_entries"](root, source)
     with tempfile.TemporaryDirectory(prefix="maktabah-original-system-") as directory:
         snapshot = Path(directory).resolve()
@@ -165,8 +192,8 @@ def replay_original_system(root, gate, system):
         (snapshot / ".git/objects/info/alternates").write_bytes((objects + "\n").encode())
         run("config", "core.autocrlf", "false")
         run("config", "core.hooksPath", str(snapshot / ".empty-hooks"))
-        run("read-tree", source)
-        run("update-ref", "HEAD", source)
+        run("read-tree", metadata)
+        run("update-ref", "HEAD", metadata)
         for path, entry in entries.items():
             target = snapshot / path
             if entry["kind"] == "commit":
@@ -175,15 +202,14 @@ def replay_original_system(root, gate, system):
             require(entry["mode"] == "100644", "Unexpected original System Vendor mode")
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(gate["git"](root, "show", source + ":" + path))
-        for path in paths:
-            raw = gate["git"](root, "show", source + ":" + path)
-            require(raw == gate["committed_bytes"](root, path),
-                    "A retained original System contract changed: " + path)
+        for path, raw in metadata_bytes.items():
             target = snapshot / path
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(raw)
         result = system["verify_system_vendor"](snapshot, source, system["REFERENCE"], gate)
-        require(run("rev-parse", "HEAD").decode().strip() == source
+        require(run("rev-parse", "HEAD").decode().strip() == metadata
+                and result["application_source_sha"] == source
+                and result["reviewed_product_source"] == source
                 and result["vendor_tree"] == system["REVIEW_TREE"]
                 and result["native_qualified"] is False,
                 "Historical System replay lost its original source identity")
