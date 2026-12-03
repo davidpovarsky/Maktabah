@@ -1,0 +1,192 @@
+{
+  "schema": "otz-final03-pr35-readonly-intake/1",
+  "reviewer": "OTZ-FINAL-03/reader35_review",
+  "base": "55c006b544b2ee3eb92ad243f8bd12a322a38ab5",
+  "incoming": "4b40fe0a8b6d795bc501d2b0270b6ff4f3cba128",
+  "incoming_parent": "d7bf37267f4a26878146a45133292a5352f9ae3d",
+  "incoming_tree": "73ab1fba22d08ec007388414996c949f12c47ac9",
+  "changed_file": "Source/Otzaria/Reading/OtzariaReadingUnitService.swift",
+  "diff": {
+    "files": 1,
+    "additions": 7,
+    "deletions": 1
+  },
+  "service": {
+    "bytes": 32023,
+    "git_blob": "ae4053bdb18a42d53fa7f9d42d4f6ce1f33a9adb",
+    "sha256": "473567bd704b9fe1683f93c2be355623e80821fd4dc139725f93e1f817b423fe"
+  },
+  "original_input_sha256": {
+    "Source/Core/Database/SQLiteDatabase.swift": "9db707eb4b41d187adcc668fe50f69f59d830eb9209bf9ad04b28a5b9813254c",
+    "Source/Core/Database/ZstdShim.swift": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999",
+    "Source/Otzaria/Core/OtzariaSQLiteError.swift": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad",
+    "Source/Otzaria/Core/OtzariaSQLiteStatement.swift": "c7f9baa8540c0940e93cafc3e487b0427ea9740bd738d350c4e1590e0b455307",
+    "Source/Otzaria/Core/String+OtzariaText.swift": "f751ac5b16bac42d3a937ab8b40d7fc0b6876b55182934eaae6fbf146b00fda1",
+    "Source/Otzaria/Data/OtzariaSchema.swift": "01cf50b537d442744bb4d425bd0b8b6ce3eb00594154754349e254258eea137d",
+    "Source/Otzaria/Data/OtzariaBookSchemaCompatibility.swift": "c2e5e3bca9b29f78ea902de70faa042590aed8e6025bc02d3f6e2bff36df62a3",
+    "Source/Otzaria/Reading/OtzariaReadingUnit.swift": "f551d74b50c1b8f2949ce3eadf0133df865c5bf9f5c1a382a75fec37c3b3d372",
+    "Source/Otzaria/Reading/OtzariaReadingUnitDescriptor.swift": "9c01b971ef6093fc7f9a2ea9680353aa9ad9f6b3bb87f7eefd4ac9a6780a4b02",
+    "Source/Otzaria/Reading/OtzariaLineAnchor.swift": "46c7282330eba729c77ddfbf732582bdcbfef2fcc7473b455cc5061bdd3931a6",
+    "Source/Otzaria/Reading/OtzariaReadingUnitService.swift": "473567bd704b9fe1683f93c2be355623e80821fd4dc139725f93e1f817b423fe",
+    "Tests/HQ/sqlite/UnusedZstdBoundary.swift": "5812d8159c2c67a8a824bf49667c6701d81933bfe6b5667e9909f7284dfffab6",
+    "Tests/HQ/reader/FullSourceReaderAcceptance.swift": "143950278e6917cc87081235fa3e4104076a76514d78e049c6bc6399fdd2a690"
+  },
+  "binding": {
+    "base_matches": 12,
+    "compiled_input_count": 13,
+    "only_base_mismatch": "Source/Otzaria/Reading/OtzariaReadingUnitService.swift",
+    "base_service_sha256": "867665cb0a4c10b51b688eb73ef880b1e32d65ccaf33a0aadd21e6114ad35902",
+    "matches_after_exact_incoming_service": 13
+  },
+  "receipts": [
+    {
+      "path": "/mnt/development/projects/evidence/otz-pro03-final01-fullv40-intake-20261203/attempt01/FINAL-MANIFEST.json",
+      "bytes": 15251,
+      "sha256": "5343bf4c760ac791c267eaa6fc3c3f57dbb76115b15279539aba65649b536e32"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/otz-pro03-reader-memoization-adoption-20261203/resume03/RESULT.json",
+      "bytes": 12082,
+      "sha256": "2693c793931c3a2d082c525c3a20067715e8581261aa996a87348c733d6f5c15"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/otz-pro03-final01-fullv40-intake-20261203/attempt01/RESULT.original.json",
+      "bytes": 22493,
+      "sha256": "904fa1b245beac5ed12efb8a32525604e9e56e1d98a0570dab48bbdafd75642e"
+    }
+  ],
+  "original_native": {
+    "producer_commit": "fa1d8c5157d8b279e46e148a3481ef3d6638e55c",
+    "producer_tree": "e413430e5e8dbc410894a3acbc7322a4a4b017c5",
+    "host": "macOS-27.0-arm64-arm-64bit",
+    "swift": "Apple Swift 6.4 swiftlang-6.4.0.34.1 clang-2100.3.34.1",
+    "compile_exit": 0,
+    "execute_exit": 0,
+    "compile_timed_out": false,
+    "content_cases": 36,
+    "content_pass": 36,
+    "chapter_cases": 12,
+    "navigation_assertion_groups": 18,
+    "books": [
+      103,
+      28,
+      3152,
+      5869,
+      6049,
+      8042
+    ],
+    "native_ui_executed": 0,
+    "physical_device_executed": 0,
+    "database_sha256_before_and_after": "8389709c1702753af6f0719ef1c98c09854450e48ebb05fe1f95486b26348b01",
+    "terminal_receipt_limit": "Original RESULT records compile/execute exit fields; qualification supplies no separate standalone native-job/stdout terminal-receipt locator. Receipt reuse, not a new terminal poll."
+  },
+  "semantics": {
+    "per_call_only": true,
+    "immutable_index": true,
+    "synchronous_nonescaping_closure": true,
+    "per_row_cancellation_preserved": true,
+    "ordering_fallback_generation_guards_preserved": true,
+    "diagnostic_difference": "Repeated ancestry-cycle logging can be once per unique leaf rather than once per repeated source row."
+  },
+  "limits": [
+    "36 content cases plus 18 separate navigation assertion groups; not 54 XCTest methods",
+    "No UI, device, app/extension, App Group, scene, gestures, p95, RSS or latency acceptance",
+    "Original signpost boundary is no-op; original dictionary decoder executes; unused legacy compressed-column shim fails if invoked"
+  ],
+  "this_review": {
+    "native_reruns": 0,
+    "builds": 0,
+    "generator_runs": 0,
+    "database_reads": 0,
+    "source_index_ref_writes": 0
+  },
+  "decision": "NO_INTEGRATION_BLOCKER_EXACT_ORIGINAL_READER_INPUTS_AFTER_PR35",
+  "root_merge_verification": {
+    "at_utc": "2026-12-03T23:40:40.712995+00:00",
+    "verified_git_index_inputs": [
+      {
+        "path": "Source/Core/Database/SQLiteDatabase.swift",
+        "bytes": 29903,
+        "sha256": "9db707eb4b41d187adcc668fe50f69f59d830eb9209bf9ad04b28a5b9813254c"
+      },
+      {
+        "path": "Source/Core/Database/ZstdShim.swift",
+        "bytes": 3213,
+        "sha256": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999"
+      },
+      {
+        "path": "Source/Otzaria/Core/OtzariaSQLiteError.swift",
+        "bytes": 1363,
+        "sha256": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad"
+      },
+      {
+        "path": "Source/Otzaria/Core/OtzariaSQLiteStatement.swift",
+        "bytes": 2487,
+        "sha256": "c7f9baa8540c0940e93cafc3e487b0427ea9740bd738d350c4e1590e0b455307"
+      },
+      {
+        "path": "Source/Otzaria/Core/String+OtzariaText.swift",
+        "bytes": 5243,
+        "sha256": "f751ac5b16bac42d3a937ab8b40d7fc0b6876b55182934eaae6fbf146b00fda1"
+      },
+      {
+        "path": "Source/Otzaria/Data/OtzariaSchema.swift",
+        "bytes": 8815,
+        "sha256": "01cf50b537d442744bb4d425bd0b8b6ce3eb00594154754349e254258eea137d"
+      },
+      {
+        "path": "Source/Otzaria/Data/OtzariaBookSchemaCompatibility.swift",
+        "bytes": 10452,
+        "sha256": "c2e5e3bca9b29f78ea902de70faa042590aed8e6025bc02d3f6e2bff36df62a3"
+      },
+      {
+        "path": "Source/Otzaria/Reading/OtzariaReadingUnit.swift",
+        "bytes": 3559,
+        "sha256": "f551d74b50c1b8f2949ce3eadf0133df865c5bf9f5c1a382a75fec37c3b3d372"
+      },
+      {
+        "path": "Source/Otzaria/Reading/OtzariaReadingUnitDescriptor.swift",
+        "bytes": 2146,
+        "sha256": "9c01b971ef6093fc7f9a2ea9680353aa9ad9f6b3bb87f7eefd4ac9a6780a4b02"
+      },
+      {
+        "path": "Source/Otzaria/Reading/OtzariaLineAnchor.swift",
+        "bytes": 199,
+        "sha256": "46c7282330eba729c77ddfbf732582bdcbfef2fcc7473b455cc5061bdd3931a6"
+      },
+      {
+        "path": "Source/Otzaria/Reading/OtzariaReadingUnitService.swift",
+        "bytes": 32023,
+        "sha256": "473567bd704b9fe1683f93c2be355623e80821fd4dc139725f93e1f817b423fe"
+      },
+      {
+        "path": "Tests/HQ/sqlite/UnusedZstdBoundary.swift",
+        "bytes": 443,
+        "sha256": "5812d8159c2c67a8a824bf49667c6701d81933bfe6b5667e9909f7284dfffab6"
+      },
+      {
+        "path": "Tests/HQ/reader/FullSourceReaderAcceptance.swift",
+        "bytes": 6646,
+        "sha256": "143950278e6917cc87081235fa3e4104076a76514d78e049c6bc6399fdd2a690"
+      }
+    ],
+    "unchanged_source_acceptance_inputs": [
+      {
+        "path": "Maktabah.xcodeproj/project.pbxproj",
+        "sha256": "388f6c2a321fc9217f3197b19ba8071cdb0383d4e28198346c2575b2581e31e6"
+      },
+      {
+        "path": "Package.swift",
+        "sha256": "3602e7af22324addee21157dc5b8d3915e181aa946e093c9b11d0f68a0a21f24"
+      },
+      {
+        "path": "Scripts/CI/verify-otzaria-xcode-project.py",
+        "sha256": "9d9c3cf9c98c9a1fd2b499f48b18ff2cb3fd94ff9c3df278ad1bd9ee16602ecb"
+      }
+    ],
+    "source_tree_before_evidence": "6ee97d0112f11ca99d08a2b530b6a19d21fd5269",
+    "native_reruns": 0,
+    "generator_reruns": 0,
+    "original_verifier_reruns": 0
+  }
+}

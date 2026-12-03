@@ -1,0 +1,121 @@
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 211]
+[Planning deferred tasks]
+[12 / 121]
+[60 / 121]
+[62 / 122] OtzariaHanlinStoreProof_HanlinPlatformContracts
+[65 / 163]
+[66 / 163]
+[68 / 163]
+[69 / 163]
+[71 / 163]
+[72 / 163]
+[73 / 163]
+[74 / 163]
+[75 / 163]
+[77 / 163]
+[78 / 163]
+[79 / 163]
+[80 / 163]
+[81 / 163]
+[82 / 163]
+[83 / 163]
+[85 / 163]
+[86 / 163]
+[87 / 163]
+[88 / 163]
+[89 / 163]
+[91 / 163]
+[93 / 163]
+[95 / 163]
+[96 / 163] OtzariaHanlinStoreProof_HanlinPlatformContracts
+[98 / 163]
+[100 / 164] HanlinChatCore
+[102 / 166] HanlinChatCore
+[103 / 166] HanlinPlatformContracts
+[116 / 166] HanlinPresentationKit
+[117 / 166] HanlinPresentationKit
+[118 / 166] HanlinHostContracts
+[119 / 166] HanlinChatCore
+[125 / 167] HanlinPresentationKit
+[127 / 201] HanlinChatCore
+[129 / 201]
+[130 / 201]
+[132 / 201]
+[133 / 201]
+[135 / 201]
+[136 / 201]
+[138 / 201]
+[139 / 201]
+[140 / 201]
+[141 / 201]
+[142 / 201]
+[143 / 201]
+[144 / 201]
+[145 / 201]
+[146 / 201]
+[147 / 201]
+[148 / 201]
+[149 / 201]
+[150 / 201]
+[151 / 201]
+[152 / 201]
+[153 / 201]
+[154 / 201]
+[155 / 201]
+[155 / 201] HanlinPlatformContracts
+[156 / 201] HanlinChatCore
+[157 / 201]
+[158 / 201] HanlinPresentationKit
+[160 / 201] HanlinPresentationKit
+[162 / 201] HanlinPresentationKit
+[167 / 201] HanlinPresentationKit
+[169 / 202]
+[171 / 206] HanlinHostContracts
+[172 / 206] HanlinHostContracts
+[174 / 206] HanlinHostContracts
+[179 / 206] HanlinHostContracts
+[181 / 207] OtzariaHanlinConsumerStore
+[184 / 210] HanlinHostContracts
+[187 / 210] OtzariaHanlinConsumerStore
+[192 / 210] OtzariaHanlinConsumerStore
+[199 / 211] OtzariaHanlinConversationStoreTests-product
+[201 / 220]
+[203 / 220]
+[204 / 220]
+[205 / 220]
+[207 / 220] OtzariaHanlinConversationStoreTests-product
+[208 / 220] OtzariaHanlinConversationStoreTests-product
+[210 / 220] OtzariaHanlinConversationStoreTests-product
+[214 / 220] OtzariaHanlinConversationStoreTests-product
+[216 / 220] OtzariaHanlinConversationStoreTests-product
+[218 / 220] OtzariaHanlinConversationStoreTests-product
+Build complete! (87.49 sec)
+Test Suite 'Selected tests' started at 2026-12-03 23:10:24.858.
+Test Suite 'OtzariaHanlinConversationStoreTests.xctest' started at 2026-12-03 23:10:24.863.
+Test Suite 'OtzariaHanlinCatalogHostBindingTests' started at 2026-12-03 23:10:24.863.
+Test Case '-[OtzariaHanlinConversationStoreTests.OtzariaHanlinCatalogHostBindingTests testCancellationNeverReachesTheHostAndRevocationCannotResume]' started.
+Test Case '-[OtzariaHanlinConversationStoreTests.OtzariaHanlinCatalogHostBindingTests testCancellationNeverReachesTheHostAndRevocationCannotResume]' passed (0.006 seconds).
+Test Case '-[OtzariaHanlinConversationStoreTests.OtzariaHanlinCatalogHostBindingTests testDirectActivationUsesTheSameSessionAndIsSingleUse]' started.
+Test Case '-[OtzariaHanlinConversationStoreTests.OtzariaHanlinCatalogHostBindingTests testDirectActivationUsesTheSameSessionAndIsSingleUse]' passed (0.001 seconds).
+Test Case '-[OtzariaHanlinConversationStoreTests.OtzariaHanlinCatalogHostBindingTests testNativeValidationCannotSynchronouslyRevokeAndThenAuthorizeWork]' started.
+Test Case '-[OtzariaHanlinConversationStoreTests.OtzariaHanlinCatalogHostBindingTests testNativeValidationCannotSynchronouslyRevokeAndThenAuthorizeWork]' passed (0.001 seconds).
+Test Case '-[OtzariaHanlinConversationStoreTests.OtzariaHanlinCatalogHostBindingTests testOriginalHandoffDeniesWorkUntilTheSameConversationHasANewSession]' started.
+Test Case '-[OtzariaHanlinConversationStoreTests.OtzariaHanlinCatalogHostBindingTests testOriginalHandoffDeniesWorkUntilTheSameConversationHasANewSession]' passed (0.001 seconds).
+Test Case '-[OtzariaHanlinConversationStoreTests.OtzariaHanlinCatalogHostBindingTests testOriginalHandoffRejectsForeignConversationAndNamespace]' started.
+Test Case '-[OtzariaHanlinConversationStoreTests.OtzariaHanlinCatalogHostBindingTests testOriginalHandoffRejectsForeignConversationAndNamespace]' passed (0.001 seconds).
+Test Case '-[OtzariaHanlinConversationStoreTests.OtzariaHanlinCatalogHostBindingTests testPreparationRechecksTheActualCurrentHostCallback]' started.
+Test Case '-[OtzariaHanlinConversationStoreTests.OtzariaHanlinCatalogHostBindingTests testPreparationRechecksTheActualCurrentHostCallback]' passed (0.001 seconds).
+Test Case '-[OtzariaHanlinConversationStoreTests.OtzariaHanlinCatalogHostBindingTests testTextOnlyProjectionCancellationCannotReachTheOriginalOwner]' started.
+Test Case '-[OtzariaHanlinConversationStoreTests.OtzariaHanlinCatalogHostBindingTests testTextOnlyProjectionCancellationCannotReachTheOriginalOwner]' passed (0.001 seconds).
+Test Case '-[OtzariaHanlinConversationStoreTests.OtzariaHanlinCatalogHostBindingTests testTextOnlyProjectionExposesNoToolsOrSkillInstructionsWithoutPreparingThem]' started.
+Test Case '-[OtzariaHanlinConversationStoreTests.OtzariaHanlinCatalogHostBindingTests testTextOnlyProjectionExposesNoToolsOrSkillInstructionsWithoutPreparingThem]' passed (0.002 seconds).
+Test Case '-[OtzariaHanlinConversationStoreTests.OtzariaHanlinCatalogHostBindingTests testTextOnlyProjectionRejectsForeignIdentityAndOriginalOwnerRevocation]' started.
+Test Case '-[OtzariaHanlinConversationStoreTests.OtzariaHanlinCatalogHostBindingTests testTextOnlyProjectionRejectsForeignIdentityAndOriginalOwnerRevocation]' passed (0.001 seconds).
+Test Suite 'OtzariaHanlinCatalogHostBindingTests' passed at 2026-12-03 23:10:24.880.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.013 (0.016) seconds
+Test Suite 'OtzariaHanlinConversationStoreTests.xctest' passed at 2026-12-03 23:10:24.880.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.013 (0.017) seconds
+Test Suite 'Selected tests' passed at 2026-12-03 23:10:24.880.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.013 (0.022) seconds

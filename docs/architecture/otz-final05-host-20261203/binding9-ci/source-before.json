@@ -1,0 +1,92 @@
+{
+  "status": "EXACT_SOURCE_AND_TOOLCHAIN_ADMITTED",
+  "observed_at": "2026-12-03T23:08:26.437287+00:00",
+  "original_consumer_commit": "521193590ccfc9cfa8476d09644894f130a60e00",
+  "expected_blobs": {
+    "tools/hq-hanlin-consumer-store.py": "fc7dc4a575c4d0859ffc0db65c91cbdd8c406fa8",
+    "Scripts/CI/verify-faithful-xctest.py": "0084b85d78c0c9cedd0fbcd12363cec5d39afda1",
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift": "260dd713c962fc7d6d5b491f52560b55c33c881e",
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinConversationStore.swift": "a4f3dea64888bc2b6007bf98a11f6f55879fef71",
+    "Tests/HQ/hanlin-consumer/OtzariaHanlinCatalogHostBindingTests.swift": "45c5d767577e4629e16944f584da8f1d0ced6a14",
+    "Tests/HQ/hanlin-consumer/OtzariaHanlinConversationStoreTests.swift": "fe062b9c6bb172beecea81ed852234ea83de5f39"
+  },
+  "actual_files": {
+    "tools/hq-hanlin-consumer-store.py": {
+      "git_blob": "fc7dc4a575c4d0859ffc0db65c91cbdd8c406fa8",
+      "sha256": "eecd5ef0f295d658ee2ed9e1a6255ed2c3ad24a678aac33bbb07eb8aaa1c8549",
+      "bytes": 9756
+    },
+    "Scripts/CI/verify-faithful-xctest.py": {
+      "git_blob": "0084b85d78c0c9cedd0fbcd12363cec5d39afda1",
+      "sha256": "6a955fea0df8bb0b98ec140dc09c209608497dee7a6d83a5cfacd74bfb8298b7",
+      "bytes": 6009
+    },
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift": {
+      "git_blob": "260dd713c962fc7d6d5b491f52560b55c33c881e",
+      "sha256": "7c90965ded78af492b24a6e34d74dee23a6d83b7a39f759a4df959cbc0931d6e",
+      "bytes": 87746
+    },
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinConversationStore.swift": {
+      "git_blob": "a4f3dea64888bc2b6007bf98a11f6f55879fef71",
+      "sha256": "212b8baced4f22c0167dcba3e0a53b6fe4a3352028ef82e19a67f0238692f52e",
+      "bytes": 16702
+    },
+    "Tests/HQ/hanlin-consumer/OtzariaHanlinCatalogHostBindingTests.swift": {
+      "git_blob": "45c5d767577e4629e16944f584da8f1d0ced6a14",
+      "sha256": "9fc58f2ed36bd6cac0dbd619cd1e0746198bb4657418019b02f5e9e33b00ef7a",
+      "bytes": 10224
+    },
+    "Tests/HQ/hanlin-consumer/OtzariaHanlinConversationStoreTests.swift": {
+      "git_blob": "fe062b9c6bb172beecea81ed852234ea83de5f39",
+      "sha256": "9a5a4698aef7c5afb7a263a7b0ec8520febfa8bdd09fe534a6b4534c938749ee",
+      "bytes": 26617
+    }
+  },
+  "native_ui_executed": 0,
+  "provider_executed": false,
+  "checkout_sha": "9ec89ddf17ce42d95cb20e429d24ef128c3c6b3e",
+  "sdk_sha": "99cee455f07354153d12e5213e0be68b5bfc37ca",
+  "sdk_tree": "72d1e61ebb884a468171e88eae4ccd8f37fb8e02",
+  "capacity": {
+    "disk_total_bytes": 203486658560,
+    "disk_free_bytes": 48691515392,
+    "load_average": [
+      124.55419921875,
+      51.48583984375,
+      20.42138671875
+    ],
+    "logical_cpus": 3,
+    "fixture_source_bytes": 754193,
+    "estimated_incremental_disk_bytes": 539133491,
+    "working_margin_bytes": 134217728,
+    "memory_probes": [
+      {
+        "command": [
+          "/usr/bin/vm_stat"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.004090417000000457,
+        "stdout": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     5742.\nPages active:                                 185951.\nPages inactive:                               180392.\nPages speculative:                              7801.\nPages throttled:                                   0.\nPages wired down:                              59685.\nPages purgeable:                                 688.\n\"Translation faults\":                        1998594.\nPages copy-on-write:                          154292.\nPages zero filled:                            577630.\nPages reactivated:                             76936.\nPages purged:                                   3483.\nFile-backed pages:                            212843.\nAnonymous pages:                              161301.\nPages stored in compressor:                    60251.\nPages occupied by compressor:                  18491.\nDecompressions:                                 9554.\nCompressions:                                  77356.\nPageins:                                      259538.\nPageouts:                                        136.\nSwapins:                                           0.\nSwapouts:                                          0.\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "/usr/bin/memory_pressure",
+          "-Q"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.006104833999998505,
+        "stdout": "The system has 7516192768 (458752 pages with a page size of 16384).\nSystem-wide memory free percentage: 82%\n",
+        "stderr": ""
+      }
+    ]
+  },
+  "toolchain": {
+    "developer_directory": "/Applications/Xcode_27.2.app/Contents/Developer",
+    "xcode": "Xcode 27.2\nBuild version 27B52",
+    "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0",
+    "swift_path": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+    "os": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "architecture": "arm64"
+  }
+}
