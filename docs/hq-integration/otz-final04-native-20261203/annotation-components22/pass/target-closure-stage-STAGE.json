@@ -1,0 +1,16 @@
+{
+  "sourceCommit": "7a1b012a54d711cb9306c89f7ba8f640e930588c",
+  "baseCommit": "52d3e984eb74094086cb2a2e9cf008ba291f3a2d",
+  "objects": 7,
+  "pack": "/mnt/development/projects/evidence/otz-final04-native-20261203/git-transfer/consumer-7a1b-target-closure.pack",
+  "bytes": 24303,
+  "sha256": "4f68a12732d46aab450193f58c26560adab013066c5ddbd684c3ff6e242a0e5a",
+  "originalAddedBlob": "e44f1d266bb29e318d78844506f0522b31e2915a",
+  "allObjectsAuthentic": true,
+  "noRewrittenCommit": true,
+  "macPack": "/Users/m1/builds/otz-final04-native-20261203/annotation-components/target-closure-stage/consumer-7a1b-target-closure.pack",
+  "macCheckout": "/Users/m1/builds/otz-final04-native-20261203/consumer-git",
+  "indexPack": "pack\t5a95c171aa1a143894fce6ff1369fdd08a2b7304",
+  "consumerTree": "425b0b4a61b5404e65e87445d2dee44fda2115a2",
+  "sourcePacketSHA256": "f501cffdee27e403289ce3dd523bd0dd735642ba0b664c61470976cfe63100dc"
+}
