@@ -851,6 +851,7 @@ struct iOSIbarotTextView: UIViewRepresentable {
         )
 
         if let lastKey = context.coordinator.lastRenderKey, lastKey == currentKey,
+           SourceTextIdentity.sameBytes(lastKey.text, currentKey.text),
            let cached = context.coordinator.lastRenderedContent
         {
             return cached

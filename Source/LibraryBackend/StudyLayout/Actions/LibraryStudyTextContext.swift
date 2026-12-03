@@ -27,7 +27,7 @@ struct LibraryStudyTextContext: Hashable, Sendable {
 }
 
 enum LibraryStudyTextRanges {
-    static func sameBytes(_ lhs: String, _ rhs: String) -> Bool { lhs.utf8.elementsEqual(rhs.utf8) }
+    static func sameBytes(_ lhs: String, _ rhs: String) -> Bool { SourceTextIdentity.sameBytes(lhs, rhs) }
 
     static func valid(_ range: NSRange, in text: String) -> Bool {
         let count = text.utf16.count
