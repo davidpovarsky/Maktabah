@@ -1,20 +1,30 @@
 # Original annotation component acceptance
 
-This package compiles production Otzaria source files directly and runs the two
-existing acceptance suites: nine first-Save cases and thirteen shared-ledger
-cases. It does not use the earlier HQ boundary fixtures, replace the original
+With `OTZARIA_COMPONENT_SHARED_ROOT` present, this package compiles production
+Otzaria source files directly and defines the two existing acceptance suites:
+nine first-Save cases and thirteen shared-ledger cases. It does not use the earlier HQ boundary fixtures, replace the original
 owner or model types, generate a sliced copy of production source, or implement
 another storage engine. Its module is named `Maktabah` so the original tests keep
 their existing `@testable import Maktabah` and conditional module imports.
 
 ## Source and ownership
 
-The isolated source base is `724d1f939dfc7749b0bafe4d50b79a6e8e0319ad`:
-canonical `7576f667a27a16525bd2bc793df121beeed76d0b`, with the reviewed inactive
-first-Save prerequisite `7fb7a62ab11d36c831074eacca79a41cd9ac1a24` and shared-ledger
-prerequisite `3114f2e0510961b53d87801fc6aaa7e5d4292ec5` merged with their ancestry.
-The persistence files and both test suites are unchanged from those prerequisites.
-Their production activation and the global shared-authority cutover remain off.
+The historical standalone packet began at
+`724d1f939dfc7749b0bafe4d50b79a6e8e0319ad`: canonical
+`7576f667a27a16525bd2bc793df121beeed76d0b`, with the original inactive first-Save
+prerequisite `7fb7a62ab11d36c831074eacca79a41cd9ac1a24` and shared-ledger prerequisite
+`3114f2e0510961b53d87801fc6aaa7e5d4292ec5` retained in its ancestry.
+
+The current composed product source base is
+`462e132a5eb4fcc7a16434f308e428588c2e5b38`. It preserves the reviewed f14 lifecycle and ActionCore
+changes with the original 57f FirstSave source, then the original d030 fixes.
+`source-inputs.json` retains all 73 original paths, adds the genuine
+`ActionSourceTextContribution.swift` required by the complete ActionCore source
+inventory, and binds the new `test_source_separation.py` source-proof control.
+Its 75 rows use the actual composed bytes; the accepted ActionExecutor is retained.
+The selected component production inventory remains 24 files, and both original
+native test inventories retain exactly 9 + 13 methods. This metadata rebind grants
+no runtime activation, shared-authority cutover, native test or application acceptance.
 
 The root integration owner registers new production files in the three existing
 Xcode targets. `xcode-additions.json` identifies the exact files and source phases.
@@ -34,10 +44,16 @@ body hashes and original file hashes are in `source-separation.json`.
 
 | Original source | New production source | Preserved behavior |
 | --- | --- | --- |
-| `Annotation.swift` | `Annotation+LibraryResolution.swift` | The existing catalog/UI resolution extensions move out of the original value model. |
+| `Annotation.swift` | `Annotation+LibraryResolution.swift` | The original f14 guarded catalog/UI resolution stays in the App companion; the pure book-ID helper stays available in the extension-safe model. |
 | `ReusableFunc.swift` | `ReusableFunc+Alerts.swift` | The original `@MainActor ReusableFunc` type and actual AppKit/UIKit alert implementations remain intact; other methods remain in its original file as a same-type extension. |
 | `ReusableFunc.swift` | `Array+Chunked.swift` | The original collection helper moves without a replacement implementation. |
 | `String+Arabic.swift` | `String+ArabicDigits.swift` | Original digit conversion and its private helpers move together, keeping repository row decoding independent of reader typography. |
+
+The annotation schema-2 reconstruction joins the exact f14, donor 57f and common-base
+Git blobs, preserves both original extension guards, and requires exactly one
+original pure book-ID helper in the model. Schema 1 retains the original legacy
+reconstruction; schema 2 requires its explicit reconstruction record, and unknown
+schemas refuse. The other source-separation predicates remain unchanged.
 
 The original `ReusableFunc.swift` and `String+Arabic.swift` were byte-identical to
 the upstream source observed at `4203de5fd77beb119e5826e039be1a61325f7be0` before
@@ -64,8 +80,14 @@ compiled-out suite is not an accepted execution.
 
 The original SDK/provenance locks resolve Swift Crypto 3.12.3, Swift ASN.1 1.7.6
 and TorahInspectorKit revision `6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de`.
-The root package retains these constraints and adds the application's original
+The component mode retains these constraints and adds the application's original
 Zstd 1.5.7 pin. The expected four external revisions are recorded explicitly.
+When `OTZARIA_COMPONENT_SHARED_ROOT` is absent, the original f14 Corpus/Zayit mode
+retains TorahInspectorKit `96c94e6d730516982fc51bbdaaf78a0a2ce46963` and its original
+optional local/verified-Zayit configuration. These are mutually exclusive graphs;
+ZstdShim has one source owner per selected mode. A present empty or relative
+shared-root value preserves the original refusal instead of selecting the default.
+The historical component Kit6da closure is separate from application Kit96.
 Older sibling-package locks are not evidence that a different dependency graph
 is equivalent. No peer package or lock is edited by this packet.
 
@@ -109,5 +131,12 @@ Notebook's retained adapter operations, or any three-application UI flow.
 Unchanged queue rows and rollback behavior are component assertions; they are
 not evidence of network synchronization or cross-application acceptance.
 
-At source freeze, native compilation, all 22 native cases and application UI are
-**NOT_RUN**. The verification script always reports that boundary truthfully.
+For this composed source, native compilation, all 22 native cases and application
+UI are **NOT_RUN**. The verification script always reports that boundary truthfully.
+The exact Package manifest was evaluated on existing GCP Swift 6.4.3: the absent-key
+Corpus/Zayit graph passed, and present empty/relative values produced the original
+refusal. Positive component-mode manifest evaluation is **NOT_RUN** because a
+qualified physical provider checkout has not been established. No dependency
+resolution was performed. Original provider trees, external pins and native
+receipts remain separate admission requirements; historical passes are not
+relabelled as acceptance of this composed graph.
