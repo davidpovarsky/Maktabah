@@ -1,0 +1,114 @@
+{
+  "adaptation": {
+    "changes": [
+      "Original shared-account fields compose into existing temporary-connection Form, alongside existing original saved-model path.",
+      "Existing explicit connection action passes resolved endpoint/model/key together into unchanged Session configure.",
+      "Source/provider/account/shared-model change resets book consent; changing source also clears the former transient manual credential.",
+      "Original Models/Providers, text-only capability controls, ability to revoke existing book consent and original host-surface modifier preserved."
+    ],
+    "chatViewBaseBlob": "976bd6605f7b6728f1cc1a1b6a5fd251350619b1",
+    "noCanonicalConversationPrincipalDerived": true,
+    "noCredentialMigration": true,
+    "noDefaultAccountSelection": true,
+    "noSecretPersistenceAdded": true,
+    "noSessionOwnerOrStoreMutation": true
+  },
+  "base": "d7bf37267f4a26878146a45133292a5352f9ae3d",
+  "files": [
+    {
+      "bytes": 44455,
+      "gitBlob": "c34bb4fc9cb2d36fdbf5eada7df681fab94f7699",
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift",
+      "sha256": "c8e55f23912ff90112786611ad37595299e76e4b97005ed1daa121e493742b62"
+    },
+    {
+      "bytes": 10951,
+      "gitBlob": "eb90068bdc2ecddfe5ebe773d95b4009e898ea8a",
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinSharedAccountConnection.swift",
+      "sha256": "766d31a39c7d44845d165a84ed97cd717ebeb0b55663dc358beb01dd139ef012"
+    },
+    {
+      "bytes": 6702,
+      "gitBlob": "2b198e8fe55de08751d84a76166e497b91233bcf",
+      "path": "Source/ChavrusaText/HanlinHostAdapter/ITorahSharedAccounts.xcstrings",
+      "sha256": "e6dd76b9187dd7e8c984574037c57d024314e38cd340e4ad63646bbb513a6d3e"
+    },
+    {
+      "bytes": 7990,
+      "gitBlob": "70b5058d4a774c2115928528c1162c82e95211fe",
+      "path": "Maktabah-iOSNativeTests/OtzariaHanlinSharedAccountConnectionTests.swift",
+      "sha256": "6fc89b4cc47d5721ef3722b964e08d48c353dd8228be9f0f6b6cd8ceb9b01954"
+    },
+    {
+      "bytes": 1309,
+      "gitBlob": "7bce29cbc967cf86323dcfc2e2459d303dc03174",
+      "path": "Source/ChavrusaText-iOS.entitlements",
+      "sha256": "1c2949b379d5e52eaa84121ecb4cf04bfbc6797e51147d4b68917085f84de166"
+    },
+    {
+      "bytes": 1619,
+      "gitBlob": "613f9583bea91a0db48dfd449b09a2d94b455d5d",
+      "path": "Source/iOS-Info.plist",
+      "sha256": "060aa17f552f77d1893aeb7f1c5e6b04c08b748debb283a7416c8f57f43a5d9c"
+    }
+  ],
+  "localProductCommit": "11f251212e7751a48fc8d690f26f7d5afb94c679",
+  "originalConsumer": {
+    "base": "394bf069865ee358b54b8b9e7445d61e3e895842",
+    "commit": "1ea2632ad7757db1b950af46aec1b5f3c6707c03",
+    "pr": 6,
+    "repository": "davidpovarsky/Maktabah"
+  },
+  "originalFilesUnchanged": [
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinSharedAccountConnection.swift",
+    "Source/ChavrusaText/HanlinHostAdapter/ITorahSharedAccounts.xcstrings",
+    "Maktabah-iOSNativeTests/OtzariaHanlinSharedAccountConnectionTests.swift"
+  ],
+  "package": {
+    "adapterSourcesTree": "59eebfcba7bd1bfcaf4e925ca23459af34514f2b",
+    "comparison": "Exact Git tree identities; newer commits change Settings product UI/fixtures, not these exported products.",
+    "coreSourcesTree": "ccff6127107e07fcb3f805b8b6897345d7a35d14",
+    "products": [
+      "SharedSettingsKit",
+      "ITorahSharedAccountAdapter"
+    ],
+    "repository": "davidpovarsky/Settings-iOS",
+    "reviewedEquivalentRevisions": [
+      "784962fdf88eb826d854872fa72998a72f0dda66",
+      "ed5d7f1a5398593431bc0c14634ad6342589ba74"
+    ],
+    "revision": "43824c32b71f11fa0f4052f57c745a78d3030baa",
+    "rootManifestBlob": "5c6cf157b18d07fd1633b6a1fb169136f0a61f23"
+  },
+  "productTree": "b3612f55ab79b896e847d98406d0d2a6c065d3c3",
+  "publicProductCommit": "d2a8b7fd7429e1e116bdb0a12cb3b63d80a8c350",
+  "references": {
+    "consumerTask": "1221005219763949",
+    "coordinationTask": "1221124574832560",
+    "coreTask": "1221001737377088"
+  },
+  "remainingGates": [
+    "FINAL03-owned Xcode package/source/resource/test registration on the shared candidate.",
+    "Actual package resolution with resolver-produced Package.resolved and native app/test-target compilation.",
+    "Eight original consumer tests and manual/shared/saved form UI, RTL, consent freshness.",
+    "Expanded provisioned entitlements and separately signed original Settings/consumer runtime read/update/delete, locked/unavailable behavior.",
+    "Shared conversation canonical authority and External MCP issuer remain separate original-owner gates."
+  ],
+  "schema": "otz-final05-original-shared-settings-intake/1",
+  "transport": {
+    "blob": "b67b7a4d99f84be2e0cc3df7863d5b263b66aef7",
+    "originalNoRedirects": true,
+    "path": "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatProviderSession.swift",
+    "repository": "davidpovarsky/hanlin-ai",
+    "reviewedDistribution": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548"
+  },
+  "validation": {
+    "AppleTypecheck": "NOT_RUN",
+    "TestFlight": "NOT_RUN",
+    "coreOrAdapterTestsRepeated": 0,
+    "nativeTestsRun": 0,
+    "originalTestsAuthored": 8,
+    "signedTwoApp": "NOT_RUN",
+    "syntaxOnly": true
+  }
+}
