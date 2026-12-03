@@ -1,0 +1,242 @@
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 776]
+[Planning deferred tasks]
+[Starting]
+[7 / 375] TorahInspectorCore-product
+[130 / 375] EventSourceParser
+[172 / 376]
+[174 / 420] OpenTelemetryApi
+[176 / 463]
+[177 / 463]
+[178 / 463]
+[179 / 463]
+[181 / 463]
+[183 / 463]
+[185 / 463]
+[187 / 463]
+[189 / 463]
+[191 / 463]
+[193 / 463]
+[195 / 463]
+[197 / 463]
+[199 / 463]
+[201 / 463]
+[203 / 463]
+[204 / 463]
+[206 / 463]
+[208 / 463]
+[209 / 463]
+[212 / 463]
+[214 / 463]
+[215 / 463]
+[218 / 463]
+[219 / 463]
+[221 / 463]
+[222 / 463]
+[223 / 463]
+[226 / 463]
+[227 / 463]
+[229 / 463]
+[230 / 463]
+[231 / 463]
+[234 / 463]
+[235 / 463]
+[236 / 463]
+[238 / 463]
+[239 / 463] OpenTelemetryApi
+[241 / 463] OpenTelemetryApi
+[247 / 463] OpenTelemetryApi
+[249 / 463] OpenTelemetryApi
+[250 / 463]
+[251 / 463]
+[252 / 463]
+[253 / 463] OpenTelemetryApi
+[254 / 463]
+[255 / 463] OpenTelemetryApi
+[256 / 463]
+[258 / 463]
+[260 / 463] TorahInspectorCore
+[262 / 463] TorahInspectorCore
+[268 / 463] TorahInspectorCore
+[269 / 463] TorahInspectorCore-product
+[271 / 463] TorahInspectorCore-product
+[272 / 463] OpenTelemetryApi
+[275 / 463] OpenTelemetryApi
+[275 / 463] TorahInspectorCore
+[278 / 466] HanlinPlatformContracts
+[279 / 470] JSON
+[280 / 474] HanlinPlatformContracts
+[281 / 474] JSON
+[283 / 474] EventSourceParser
+[295 / 478] JSON
+[298 / 478] EventSourceParser
+[303 / 478] JSONRegexRuntime
+[305 / 478] HanlinPlatformContracts
+[307 / 478] HanlinPlatformContracts-product
+[308 / 478] HanlinPlatformContracts
+[313 / 478] EventSourceParser
+[314 / 478] EventSourceParser
+[317 / 480] OpenTelemetrySdk
+[320 / 487] AISDKProvider
+[322 / 495] OpenTelemetrySdk
+[329 / 495] OpenTelemetrySdk
+[330 / 495] AISDKProvider
+[331 / 495] OpenTelemetrySdk
+[334 / 495] AISDKProvider
+[339 / 495] OpenTelemetrySdk-product
+[340 / 495] OpenTelemetrySdk-product
+[341 / 495] AISDKProvider
+[343 / 495] AISDKProvider
+[344 / 495] AISDKZodAdapter
+[345 / 495] AISDKZodAdapter
+[346 / 495] AISDKProvider-product
+[347 / 495] AISDKProvider
+[349 / 495] JSON
+[350 / 496] JSONRegexRuntime
+[351 / 500] JSONRegexRuntime
+[352 / 500] JSONRegexRuntime
+[355 / 500] JSONRegexRuntime
+[360 / 500] HanlinExactJSONSchema
+[362 / 501] OpenTelemetryApi
+[364 / 506] AISDKZodAdapter
+[365 / 506] HanlinHostContracts
+[368 / 510] HanlinHostContracts
+[373 / 510] OpenTelemetrySdk
+[374 / 510] HanlinHostContracts
+[376 / 510] HanlinHostContracts
+[382 / 510] HanlinHostContracts-product
+[385 / 510] AISDKZodAdapter
+[387 / 510] AISDKZodAdapter
+[394 / 511] HanlinExactJSONSchema
+[394 / 511] JSONRegexRuntime
+[395 / 515] HanlinPlatformContracts
+[396 / 515] HanlinExactJSONSchema
+[398 / 515] HanlinExactJSONSchema
+[400 / 515] HanlinExactJSONSchema
+[405 / 515] HanlinExactJSONSchema
+[407 / 516] AISDKProviderUtils
+[409 / 521] AISDKProviderUtils
+[412 / 521] AISDKProviderUtils
+[417 / 521] AISDKProviderUtils
+[418 / 521] AISDKProviderUtils
+[420 / 521] OpenTelemetrySdk
+[422 / 523] OpenAICompatibleProvider
+[423 / 527] OpenAIProvider
+[424 / 531] OpenAICompatibleProvider
+[437 / 531] OpenAIProvider
+[438 / 531] OpenAIProvider-product
+[439 / 531] OpenAIProvider-product
+[440 / 531] OpenAIProvider-product
+[442 / 531] OpenAICompatibleProvider-product
+[443 / 531] OpenAICompatibleProvider-product
+[446 / 534] GoogleProvider
+[447 / 534] GatewayProvider
+[448 / 538] GoogleProvider
+[449 / 542] GatewayProvider
+[462 / 542] AnthropicProvider
+[464 / 546] AnthropicProvider
+[464 / 546] GoogleProvider
+[465 / 546] GoogleProvider
+[468 / 546] AnthropicProvider
+[474 / 546] GatewayProvider
+[476 / 546] GatewayProvider
+[477 / 546] AnthropicProvider
+[479 / 546] AnthropicProvider
+[480 / 546] AnthropicProvider-product
+[482 / 547] AnthropicProvider-product
+[483 / 551] AnthropicProvider-product
+[485 / 551] AISDKJSONSchema
+[487 / 551] AISDKJSONSchema
+[492 / 551] AISDKJSONSchema
+[494 / 551]
+[495 / 552] SwiftAISDK
+[496 / 563] SwiftAISDK
+[497 / 563] SwiftAISDK
+[499 / 563] SwiftAISDK
+[506 / 563] SwiftAISDK
+[507 / 563] SwiftAISDK-product
+[508 / 563] SwiftAISDK
+[509 / 563] SwiftAISDK-product
+[511 / 563] SwiftAISDK
+[512 / 563] SwiftAISDK
+[514 / 564] AISDKProviderUtils
+[515 / 564] AISDKProviderUtils
+[516 / 569]
+[518 / 569] HanlinChatCore
+[519 / 569] HanlinChatCore
+[520 / 569] HanlinChatCore
+[521 / 569] HanlinChatCore
+[526 / 569] HanlinChatCore
+[528 / 570]
+[529 / 580]
+[531 / 580]
+[532 / 580] OpenAIProvider
+[533 / 580] OpenAIProvider
+[534 / 580]
+[536 / 580] HanlinAgentCore
+[536 / 580] OpenAIProvider
+[544 / 580] HanlinAgentCore
+[545 / 580] HanlinAgentCore-product
+/Users/runner/work/Maktabah/Maktabah/.original-hanlin-sdk/Packages/HanlinAgentSDK/Sources/HanlinAgentCore/Providers/HanlinLocalTextProvider.swift:174:98: [1;33mwarning: [1;39massuming you mean 'Optional<LanguageModelV3ToolChoice>.none'; did you mean 'LanguageModelV3ToolChoice.none' instead?[0;0m
+[0;36m172 |[0;0m     static func request(_ options: LanguageModelV3CallOptions) throws -> HanlinLocalTextRequest {
+[0;36m173 |[0;0m         guard (options.tools ?? []).isEmpty,
+[0;36m174 |[0;0m               options.toolChoice == nil || options.toolChoice == .auto || options.toolChoice == .none else {
+    [0;36m|[0;0m                                                                                                 |`- [1;33mwarning: [1;39massuming you mean 'Optional<LanguageModelV3ToolChoice>.none'; did you mean 'LanguageModelV3ToolChoice.none' instead?[0;0m
+    [0;36m|[0;0m                                                                                                 |- [1;39mnote: [1;39mexplicitly specify 'Optional' to silence this warning[0;0m
+    [0;36m|[0;0m                                                                                                 `- [1;39mnote: [1;39muse 'LanguageModelV3ToolChoice.none' instead[0;0m
+[0;36m175 |[0;0m             throw HanlinHostError.unsupportedProviderCapability
+[0;36m176 |[0;0m         }
+[546 / 580] HanlinAgentCore
+[549 / 580] GatewayProvider
+[550 / 580] AnthropicProvider
+[552 / 581] GoogleProvider
+[554 / 585] HanlinTorahTools
+[555 / 585] HanlinTorahTools
+[557 / 585] HanlinTorahTools
+[562 / 585] HanlinTorahTools
+[566 / 585] SwiftAISDK
+[568 / 585] HanlinAgentCore
+[571 / 585]
+[572 / 586] HanlinTorahToolsTests-product
+[575 / 592] HanlinTorahToolsTests-product
+[576 / 592]
+[579 / 592] HanlinTorahToolsTests-product
+[581 / 592] HanlinTorahToolsTests-product
+[586 / 592] HanlinTorahToolsTests-product
+[588 / 592] AllIncludingTests
+[589 / 592]
+[590 / 592] HanlinTorahToolsTests-product
+Build complete! (317.82 sec)
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Shared Torah tools through original Hanlin host authority" started.
+◇ Test missingWriterOrExpectedRevisionNeverFetchesOrMutates() started.
+◇ Test uncertainNativeEffectUsesOriginalDispatcherReplayProtection() started.
+◇ Test exactSchemaRejectsModelSuppliedQuoteTextAndLossyProjectionBeforeRead() started.
+◇ Test staleSourceEditionCannotEnterOriginalEditor() started.
+◇ Test successWithoutAnOriginalReceiptIsNotReportedAsCommitted() started.
+◇ Test dispatcherReadUsesOriginalRegistryAndExcludesRawProviderPayload() started.
+◇ Test exactFreshCitationReachesOriginalAtomicCallbackWithItsReceipt() started.
+◇ Test dispatcherRetainsOriginalCommittedReceiptBeforeSuppressingStaleDelivery() started.
+◇ Test originalAliasesAreUniqueAndWriteIsOmittedWithoutNativeAuthority() started.
+◇ Test alreadyCancelledInvocationNeverReadsOrMutates() started.
+◇ Test revokingOriginalHostWhileReadSuspendsRejectsPublication() started.
+◇ Test originalHostConsentDenialPreventsBothSourceReadAndMutation() started.
+◇ Test offlineSearchRetainsPartialFailuresAndDoesNotCallOnlineEngine() started.
+✔ Test uncertainNativeEffectUsesOriginalDispatcherReplayProtection() passed after 12.282 seconds.
+✔ Test staleSourceEditionCannotEnterOriginalEditor() passed after 12.282 seconds.
+✔ Test exactSchemaRejectsModelSuppliedQuoteTextAndLossyProjectionBeforeRead() passed after 12.282 seconds.
+✔ Test successWithoutAnOriginalReceiptIsNotReportedAsCommitted() passed after 12.282 seconds.
+✔ Test exactFreshCitationReachesOriginalAtomicCallbackWithItsReceipt() passed after 12.282 seconds.
+✔ Test dispatcherRetainsOriginalCommittedReceiptBeforeSuppressingStaleDelivery() passed after 12.282 seconds.
+✔ Test originalAliasesAreUniqueAndWriteIsOmittedWithoutNativeAuthority() passed after 12.282 seconds.
+✔ Test missingWriterOrExpectedRevisionNeverFetchesOrMutates() passed after 12.282 seconds.
+✔ Test dispatcherReadUsesOriginalRegistryAndExcludesRawProviderPayload() passed after 12.282 seconds.
+✔ Test alreadyCancelledInvocationNeverReadsOrMutates() passed after 12.288 seconds.
+✔ Test revokingOriginalHostWhileReadSuspendsRejectsPublication() passed after 12.289 seconds.
+✔ Test offlineSearchRetainsPartialFailuresAndDoesNotCallOnlineEngine() passed after 14.113 seconds.
+✔ Test originalHostConsentDenialPreventsBothSourceReadAndMutation() passed after 14.189 seconds.
+✔ Suite "Shared Torah tools through original Hanlin host authority" passed after 14.190 seconds.
+✔ Test run with 13 tests in 1 suite passed after 14.191 seconds.

@@ -1,0 +1,94 @@
+{
+  "measured_seconds": 391.90122075,
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/vm_stat"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 0.004835333000002606,
+      "log": "vm_stat.log",
+      "log_sha256": "27e0f9ccc891e5617d28cae07a15c9c46f40a5323b7261dd20fee83e289cef4e"
+    },
+    {
+      "argv": [
+        "/usr/bin/memory_pressure",
+        "-Q"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 0.005917834000001676,
+      "log": "memory_pressure.log",
+      "log_sha256": "e28148d4ecfbd6fd9ebaf4f87d2ff1bb45317def75517e6bb9447729e5af9e40"
+    },
+    {
+      "argv": [
+        "xcodebuild",
+        "-version"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 3.4932932910000005,
+      "log": "xcode-version.log",
+      "log_sha256": "67c5b47bcf0e788aecae2f9b3af345813bdf7fe736faefb9666a7f4b2bf27ba7"
+    },
+    {
+      "argv": [
+        "xcrun",
+        "swift",
+        "--version"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 4.596011500000003,
+      "log": "swift-version.log",
+      "log_sha256": "448e3f9c46706640fe62ea0140ecfccbb330baba2076b2916c0423af9642ee06"
+    },
+    {
+      "argv": [
+        "xcrun",
+        "swift",
+        "package",
+        "--package-path",
+        "/Users/runner/work/Maktabah/Maktabah/.original-hanlin-sdk/Packages/HanlinTorahTools",
+        "--scratch-path",
+        "/Users/runner/work/Maktabah/Maktabah/build/hanlin-torah13-spm",
+        "show-dependencies",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 29.62445375,
+      "log": "package-graph.json",
+      "log_sha256": "36a85bda29ce2a1b4d980c8b0665e742f2a04c3c60d5c970c72f4c51f18d9be4",
+      "stderr_log": "package-graph.json.stderr",
+      "stderr_sha256": "6a7c89f1690669005e42e262e4d1a3a667d83afb6d3b24510fe691126b5ceb92"
+    },
+    {
+      "argv": [
+        "xcrun",
+        "swift",
+        "test",
+        "--package-path",
+        "/Users/runner/work/Maktabah/Maktabah/.original-hanlin-sdk/Packages/HanlinTorahTools",
+        "--scratch-path",
+        "/Users/runner/work/Maktabah/Maktabah/build/hanlin-torah13-spm",
+        "--jobs",
+        "1",
+        "--filter",
+        "HanlinTorahToolsTests",
+        "--xunit-output",
+        "/Users/runner/work/Maktabah/Maktabah/build/hanlin-torah13-ci/tests.xml"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 352.88624820800004,
+      "log": "swift-test.log",
+      "log_sha256": "ea531a9524c3eaa76000ac1e7fa4a070e5ceab16da747b1bfb2f30b6bc9f3342"
+    }
+  ],
+  "estimated_savings_seconds": null,
+  "tests_executed": 13
+}
