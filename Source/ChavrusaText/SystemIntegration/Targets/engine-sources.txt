@@ -23,6 +23,7 @@ Source/Core/SearchEngine/FtsQueryParser.swift
 Source/Core/SearchEngine/SearchMode.swift
 Source/Core/TextProcessing/ArabicTextRenderer.swift
 Source/Core/TextProcessing/String+Arabic.swift
+Source/Core/TextProcessing/String+ArabicDigits.swift
 Source/Core/TextProcessing/String+Search.swift
 Source/Core/TextProcessing/String+TextCleaning.swift
 Source/Core/TextProcessing/StringExt.swift

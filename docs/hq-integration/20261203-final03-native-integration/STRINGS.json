@@ -1,0 +1,132 @@
+{
+  "schema": "otz-final03-xcode184-v1",
+  "catalog": {
+    "path": "Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings",
+    "keys": 184,
+    "bytes": 145093,
+    "sha256": "c5af0e3575ec37973fa8354cb97ed2b8d38694467ba766afc01fe1d167d50f3c"
+  },
+  "generated": {
+    "path": "/Users/m1/builds/otz-final03-native-20261203/strings184/generated/GeneratedStringSymbols_SystemIntegration.swift",
+    "bytes": 65829,
+    "sha256": "840ec0d11656ff288cc8f08bc219cad6f0f87f29e17c4554d2416958409c290e"
+  },
+  "generation": {
+    "status": "PASS",
+    "xcode": "27.0 (27A266a)",
+    "job": "job_c76c47c6d6cb",
+    "exit_evidence": "Original script reached its following conditional typecheck only when generator returned0 and generated Swift existed; exact catalog and generated output were read back independently.",
+    "repeated": false
+  },
+  "native_typecheck": {
+    "status": "TIMEOUT",
+    "seconds": 90,
+    "job": "job_c76c47c6d6cb",
+    "result": {
+      "id": "job_c76c47c6d6cb",
+      "type": "job_result",
+      "source": "script_run@host_a7a5c99a2800101b",
+      "severity": "warning",
+      "tool": "script_run",
+      "host": "host_a7a5c99a2800101b",
+      "status": "failed",
+      "exit_code": 1,
+      "created_at": 1796331395.6007228,
+      "started_at": "2026-12-03T20:56:37.729051+00:00",
+      "finished_at": "2026-12-03T20:58:31.992679+00:00",
+      "duration_s": 114.26,
+      "error": null,
+      "output_truncated": false,
+      "timeout_s": 150,
+      "read": true,
+      "notified": {
+        "telegram": null,
+        "resend": null
+      },
+      "notify_spec": {},
+      "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_dc7ca091b41d4b87a5d776df34f94513/script.py\", line 17, in <module>\n    c=subprocess.run(cmd,capture_output=True,text=True,timeout=90);(root/'typecheck.log').write_text(c.stdout+c.stderr)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 507, in run\n    stdout, stderr = process.communicate(input, timeout=timeout)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 1134, in communicate\n    stdout, stderr = self._communicate(input, endtime, timeout)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 1980, in _communicate\n    self._check_timeout(endtime, orig_timeout, stdout, stderr)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 1178, in _check_timeout\n    raise TimeoutExpired(\nsubprocess.TimeoutExpired: Command '['xcrun', '--sdk', 'iphoneos', 'swiftc', '-typecheck', '-swift-version', '6', '-target', 'arm64-apple-ios27.0', '-sdk', '/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.0.sdk', '-module-cache-path', '/Users/m1/builds/otz-final03-native-20261203/strings184/ModuleCache', '/Users/m1/builds/otz-final03-native-20261203/strings184/generated/GeneratedStringSymbols_SystemIntegration.swift']' timed out after 90 seconds"
+    }
+  },
+  "prior79_gate81": {
+    "Mac1_refusal_retained": true,
+    "Mac_child_pid": 56083,
+    "Mac_controller_pgid": 56072,
+    "Mac_seconds": 0.18640850000000003,
+    "SSH_seconds": 2.3523250900325365,
+    "at": "2026-12-03T19:06:33.513614+00:00",
+    "binding": {
+      "bytes": 17058,
+      "path": "/mnt/development/projects/evidence/otz-pro-coordination-20261201/future-editors-integration-20261203/spotlight-xcstrings-mac2-acceptance81/ROOT-BINDING.json",
+      "sha256": "7d2557eb5285ba549ad6545c08de2d033079c9e12c11fe82dcc7a4b89e1dc9a5"
+    },
+    "cancelled": [],
+    "catalog": {
+      "bytes": 63921,
+      "entries": 79,
+      "path": "Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings",
+      "sha256": "0849229e5bf183929436e2cf3d97ee834a166485e6e894cfba35faf0a67a6dde"
+    },
+    "current_source_input_unchanged": true,
+    "exit": 0,
+    "finished": "2026-12-03T19:03:59.138101+00:00",
+    "five_new_manual_keys_present": true,
+    "foreign_work_or_shared_queue_changed": false,
+    "fresh_free_after": 370776137728,
+    "fresh_free_before": 370776182784,
+    "generated": {
+      "bytes": 28337,
+      "path": "/mnt/development/projects/evidence/otz-pro-coordination-20261201/future-editors-integration-20261203/spotlight-xcstrings-mac2-acceptance81/raw/mac-receipt/generated/GeneratedStringSymbols_SystemIntegration.swift",
+      "sha256": "935186e59d7b9129742db39621bbb05da996dc6477ff2f6605c31cc905477af7"
+    },
+    "generator_reaped": true,
+    "job": {
+      "bytes": 871,
+      "path": "/mnt/development/projects/evidence/otz-pro-coordination-20261201/future-editors-integration-20261203/spotlight-xcstrings-mac2-acceptance81/JOB-RESULT.json",
+      "sha256": "7c2e6e44464546d9e9a43cf6051c6dde4f956fac644b5e4caa97f489ff1d4e88"
+    },
+    "live_floor": 21474836480,
+    "max_recorded_group_rss": 17842176,
+    "max_recorded_own_disk": 139264,
+    "no_next_Mac_operation_allocated": true,
+    "original_generator_invocations": 1,
+    "raw_verification": {
+      "bytes": 10739,
+      "path": "/mnt/development/projects/evidence/otz-pro-coordination-20261201/future-editors-integration-20261203/spotlight-xcstrings-mac2-acceptance81/ROOT-RAW-VERIFICATION.json",
+      "sha256": "a2f8c38c319a2f8c0849c0768b2c87d69cbc42187fe6a4f14bb6d333894e332d"
+    },
+    "remaining_owned_child_group": [],
+    "schema": "otzaria.original-xcstrings-mac2-root-acceptance/1",
+    "scope": "Original full79-entrySystemIntegration catalog symbol generation and five exact new key literals only. No Swift compilation, App/native/UI, SDK installation, Archive, signing or release credit.",
+    "sharing_grant": "Root Ubuntu1000 permits normalUID999/Ubuntu1000 read/traverse of this new owned0755/0644 raw export",
+    "single_Root_allocation_terminal": true,
+    "source": "1642d47a25b9ea34d6743b71fad3f046654dcbc4",
+    "started": "2026-12-03T19:03:56.603957+00:00",
+    "state": "ACCEPTED_ONE_ORIGINAL_STRING_SYMBOL_GENERATOR_ONLY",
+    "tree": "2e14b7cfcfad9708eb04156ab8ef393732248c85"
+  },
+  "readback": {
+    "id": "job_0101783e7cbd",
+    "type": "job_result",
+    "source": "script_run@host_a7a5c99a2800101b",
+    "severity": "warning",
+    "tool": "script_run",
+    "host": "host_a7a5c99a2800101b",
+    "status": "timeout",
+    "exit_code": -1,
+    "created_at": 1796331731.9502861,
+    "started_at": "2026-12-03T21:02:12.120287+00:00",
+    "finished_at": "2026-12-03T21:03:15.162334+00:00",
+    "duration_s": 63.04,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 60,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "⏱️ Timeout. Output written before the timeout:\nREAD_STARTED 1796331732.7173839\n{\"catalog\": {\"path\": \"/Users/m1/builds/otz-final03-native-20261203/strings184/SystemIntegration.xcstrings\", \"bytes\": 145093, \"keys\": 184, \"sha256\": \"c5af0e3575ec37973fa8354cb97ed2b8d38694467ba766afc01fe1d167d50f3c\"}, \"generated\": [{\"path\": \"/Users/m1/builds/otz-final03-native-20261203/strings184/generated/GeneratedStringSymbols_SystemIntegration.swift\", \"bytes\": 65829, \"sha256\": \"840ec0d11656ff288cc8f08bc219cad6f0f87f29e17c4554d2416958409c290e\"}], \"generator_log\": \"\", \"native_typecheck\": \"TIMEOUT_90_SECONDS_NO_PASS\", \"original_job\": \"job_c76c47c6d6cb\", \"repeated_generation\": false}"
+  },
+  "scope": "Symbol generation only, plus retained unsuccessful optional Swift typecheck. Not App/native/UI/signing/release acceptance."
+}
