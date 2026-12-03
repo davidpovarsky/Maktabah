@@ -1,0 +1,399 @@
+{
+  "schema": "otz-final05-native-component-dependencies/1",
+  "candidate": "569534cabc4ead20d30d27a10e58fa5ce245c9cf",
+  "core_original_commit": "1642d47a25b9ea34d6743b71fad3f046654dcbc4",
+  "core_files": {
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/ActionBackendArgumentTarget.swift": {
+      "sha256": "f1c46980c4f39d98991629f04699d6a5ddf7cd8d4f4a1db1433d86ec02bba7b1",
+      "git_blob": "a36a7dfc079f6fdd2f8752b7d047aad43a2ab37c",
+      "bytes": 1618
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/ActionSearchArgumentMapping.swift": {
+      "sha256": "7134e762c385c6dbd4ad7ee21b0237f0ce5440943329911fe583cc1fd1684de6",
+      "git_blob": "a558a29aeaa892c03beeeb3e66d16a26d5c2878d",
+      "bytes": 1747
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/ActionSearchSemantics.swift": {
+      "sha256": "d28f2578557eac47cb15864823d7727e2b10c80921e97326f9de24cf4fbd90e5",
+      "git_blob": "ddd6a831edb9b1956ee09396069dd2bb0dde6ef3",
+      "bytes": 4725
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/BackendSemanticProfile.swift": {
+      "sha256": "8a01cf3b0de87b51d81c82f549c18bb0d1ed1e7243e1ef0a6a311bc9b8ac5f2d",
+      "git_blob": "8895c83f51c043fc59d801525647e978baff3ccb",
+      "bytes": 12045
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/EmbeddedActionResponseProof.swift": {
+      "sha256": "902863b2b4ef706176ed998e29ba550199eb6fc29c7bba7497b5f85e8a02ec40",
+      "git_blob": "1a605f41609c49e892649179be48d86bca8bdc39",
+      "bytes": 9437
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionCommentary.swift": {
+      "sha256": "89a02ef21a689fe24afccb612ba93593443818200e3b5bda4cffd42c35247717",
+      "git_blob": "f5708c9f55b37db5f0fa070d987b3d3073c0f388",
+      "bytes": 3725
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionJSON.swift": {
+      "sha256": "86f271de67b8e7de87c98f335cb714c31583d0f881e872170e1324c979cf7c93",
+      "git_blob": "26c77db83fc6bf10e7edd1aeb0a95a682d246768",
+      "bytes": 2619
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionNativeUIFailure.swift": {
+      "sha256": "3ab7a8fce4297ee72b16e72ae10891333bd26b00c66e6138e6b98640acd34666",
+      "git_blob": "94b347f4e0dc306527f27e68f5c5037a0e591f88",
+      "bytes": 1275
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionNoteDraft.swift": {
+      "sha256": "d63d8ad2bf2c284ec9ffb42a836d82b930c5d8eaa93c9b03cb0b424c4e3ec8f1",
+      "git_blob": "b2a58dff91dfa13ce0bb01e0a4b53eb2cb9eec28",
+      "bytes": 5097
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionOccurrenceCount.swift": {
+      "sha256": "ecac5538a3fae48ef1d3f3682f31b3407785aa8867bcbac1e78b462972d31dd7",
+      "git_blob": "8f25ebef32bf30ee0cb7ecd5a0ed6a49a328e819",
+      "bytes": 7473
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionOfflinePackages.swift": {
+      "sha256": "8dc4c515b8848b014e1e8c79d2ac5d6dc019591ba305b65459fb26f9fc9a557b",
+      "git_blob": "1b76ccb211d7e5e5e01dfb1c16ccb3ffa757392d",
+      "bytes": 1862
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionReferences.swift": {
+      "sha256": "5cf9d717005b4b9466e2519a50cc56befdfa00fe87fe368bd89156ce5d9d5f6e",
+      "git_blob": "8be81a26050222b2a3ada0d4d5ec4fe41cd4bbca",
+      "bytes": 8009
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionRequest.swift": {
+      "sha256": "666e87a1e3e7c9d6f7b7c6ca2a8a624b5368837f2666e9bc5b541f600e3a0014",
+      "git_blob": "18772cf8fe4be88b165db45434cd39af9eaa5959",
+      "bytes": 5919
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSchemaValidator.swift": {
+      "sha256": "2ace2006d6aefddb6e277da24d88f95abbdebd86665e8f40e1dae7db965e4843",
+      "git_blob": "cae77610732cc405ae8857e7c0588b45eb5ee266",
+      "bytes": 4589
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSearch.swift": {
+      "sha256": "59b585db5cd4fc0f05c5774bb1cdab4b9392940683c74302154bd1c77901b43a",
+      "git_blob": "4b2bf57b8be7b5cec1243809b127b3bc0a9d4e3c",
+      "bytes": 2353
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSearchContinuation.swift": {
+      "sha256": "9bf5428034fe430f3367ab03a5232496b123ede009219c9d00b08c45ad08e250",
+      "git_blob": "87059c3333555148739f42fd5e0a993706189eb8",
+      "bytes": 10506
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSearchResults.swift": {
+      "sha256": "912f536e17c9fdcc3d6392208678c4a931d9c94fa7c268adc2281b1d36791f01",
+      "git_blob": "41028d323eaba2d6e3a9f10865aa6c4eed0b6230",
+      "bytes": 5278
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionWireCodec.swift": {
+      "sha256": "0035a8a0f717e767330ad9fa9a98432323c521a3ef4f3ca888a0dbed74b327ab",
+      "git_blob": "3d30c8f4010fca13fff2a2c41bf0f2907d04d457",
+      "bytes": 9216
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionDeadline.swift": {
+      "sha256": "3cbeb8013798aba9782059e29bddf88d21a98714d6e2e342d7fc5e2257ba2c49",
+      "git_blob": "7086ec52c7d4c35cc12b81c1bc3106b231103a23",
+      "bytes": 3154
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionExecutor.swift": {
+      "sha256": "6ea67f639b923df9c7fb605dea944ab0168c59dd1f36f67cdb48f346d5a95a00",
+      "git_blob": "ad8312cb32ce049d3474f50364f38675e1b87ec9",
+      "bytes": 79863
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionSemanticJourneys.swift": {
+      "sha256": "11267448ee64f23ccbc858a5aaf0b89ae6dda208262177a0015cca52d6ed0a03",
+      "git_blob": "6ce8bb4db0122e9c74e30e68d36f6da4cb7c3201",
+      "bytes": 14414
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionSourceTextContribution.swift": {
+      "sha256": "119b75bab9183a652086aa53023029f8cbc7a7b7bb26928621912b342ec462c3",
+      "git_blob": "e3a1b0e635a5d5f3d997eebbcf295f1d7a2b80e4",
+      "bytes": 4964
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Policy/ActionExecutionContext.swift": {
+      "sha256": "aac053ac7dea75abe5eadac90f29e1605118ab20a886c9d1065f5b58d46342b9",
+      "git_blob": "e307ff135859121d7f5720b52277bc2387796eb9",
+      "bytes": 1673
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Policy/ActionPolicy.swift": {
+      "sha256": "bc356126c53d2022323ae1983c9e4e5a2204c4a2dd16a6721f009ab31c3807b6",
+      "git_blob": "dcaea3c26680124f33d7a2c90c719bde4f738d67",
+      "bytes": 4844
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Policy/ActionValidation.swift": {
+      "sha256": "1230c42e974b63bd26af3b60804d625ce9cea79cfe9b9186872ff50d0cb09086",
+      "git_blob": "67f0facd2d806ebc20160db038b3f63f98b09b6e",
+      "bytes": 7952
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionNavigationAuthority.swift": {
+      "sha256": "d88100268e2179bedac5eecce4941d28a8d9b64b2c525ff733cdc91b0d97afdb",
+      "git_blob": "37523a871a8d29172efb91a580f4817a8251ef81",
+      "bytes": 12181
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionNavigationContinuation.swift": {
+      "sha256": "7b171d100dcf5e20c2cafca81dd7b19ec9d3dc264f0121c8f18c544445d9d7eb",
+      "git_blob": "da83af48f63b821d98769fb4818ff7c5b8ef9cbb",
+      "bytes": 1327
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionPorts.swift": {
+      "sha256": "4c7a3843c97e454bae79579eab2bdd3a4c364d312d669435c69f81e8d79b2e15",
+      "git_blob": "492dc6bab27718f7cdd0ea7c5d8294919dff2da5",
+      "bytes": 8189
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionSearchContinuationAuthority.swift": {
+      "sha256": "fadde3192ca5d03ea9537c72265e883881b0b89ecfecc42021bb81685af26903",
+      "git_blob": "c04a6a7549d554d0336bf2bbbfd00d43b3c0c5af",
+      "bytes": 5039
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Registry/ActionRegistry.swift": {
+      "sha256": "eeddfc6f63093138bd7ad537cd1b20fe15d2d8efc6319ec9bb07452de191ac37",
+      "git_blob": "3e117dab91a96fdfffd4836797f4e291ba922092",
+      "bytes": 2110
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resolver/CatalogActionResolver+SourceSections.swift": {
+      "sha256": "9e6e9c568c4927bb760b69f95d845bb095ff279baf65ab9a4197632d70eedb0d",
+      "git_blob": "e1718ea08d404509008e347706b1bd34103381c6",
+      "bytes": 2922
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resolver/CatalogActionResolver.swift": {
+      "sha256": "3a81482b17d635a68525f62ef420ae59990372691a32b26e8e8b461ee80fb4ef",
+      "git_blob": "ae41a3d0ab4489ed70838f6c802918b3f034cb82",
+      "bytes": 28048
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/action-catalog.v1.json": {
+      "sha256": "208a0f190a8791a5188fe30291cacd6720ef90220bebdde5d21e0db4bc7bf7c8",
+      "git_blob": "0301b404b0792df72f58b185337517b2b17c719f",
+      "bytes": 43332
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/action-request.v1.schema.json": {
+      "sha256": "28f6d3540dcab9128b62b75b7eb22bf99999508c6fb901ad9a277e2900c05fca",
+      "git_blob": "d7061a0379b4200fad6b15d682fc5d8d7f715d40",
+      "bytes": 1510
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/action-result.v1.schema.json": {
+      "sha256": "e17de05facb862a69add6a8668018cad08ce9a183aababd472a0280ef904d462",
+      "git_blob": "7ddf4235e97f9d278b755a523a21491cbcee8742",
+      "bytes": 3669
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/backend-acceptance-cases.v1.json": {
+      "sha256": "248a6e2c7d4b8490334487a569ca2b58521c43058b7849a25773f2dea45242d0",
+      "git_blob": "806d1eff72612adf2d9463028599e74993d4fe30",
+      "bytes": 95749
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/backend-capability-matrix.v1.json": {
+      "sha256": "f41dd24bcacc639f213c7711d5f1750fa163e4b03ab49c85e5f4a9dc6f33dda7",
+      "git_blob": "9494c5d5f7e7c783dd8a72ba61381e2d68919039",
+      "bytes": 36033
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/examples.v1.json": {
+      "sha256": "e49b28afd3481960425582cc8e1f045b41cdc5927c97cbff814f789b8dadffa1",
+      "git_blob": "0ec9c6f2fc976ee1dd868008bafb7bf43e6861c6",
+      "bytes": 10140
+    }
+  },
+  "core_remote_directories": [
+    {
+      "name": "BackendSemantics",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics",
+      "sha": "0a42d19b990ba71f83584e1147c6ebad580f0990",
+      "type": "dir"
+    },
+    {
+      "name": "Contracts",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts",
+      "sha": "e957aa09177264e6174b230c80c2883ccfe1b03c",
+      "type": "dir"
+    },
+    {
+      "name": "Engine",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine",
+      "sha": "20d525d36db27e09f5bcc0d868cdafcf621a6604",
+      "type": "dir"
+    },
+    {
+      "name": "Policy",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Policy",
+      "sha": "3167c59e266d273f1eedcb095153b63469404c4f",
+      "type": "dir"
+    },
+    {
+      "name": "Ports",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports",
+      "sha": "594416f56d9d6d18e5403e9fc8de810619f6ba52",
+      "type": "dir"
+    },
+    {
+      "name": "Registry",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Registry",
+      "sha": "b3a9146e3b41278b8a31430deebbab887292f38a",
+      "type": "dir"
+    },
+    {
+      "name": "Resolver",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resolver",
+      "sha": "ba8cf11c30a56470f02efb76aa91d7275ce585d7",
+      "type": "dir"
+    },
+    {
+      "name": "Resources",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources",
+      "sha": "79e7fb51942d696839c83345941c0f76f61cf430",
+      "type": "dir"
+    }
+  ],
+  "kit_pin": "96c94e6d730516982fc51bbdaaf78a0a2ce46963",
+  "kit_files": {
+    "Sources/TorahInspectorCore/Models.swift": {
+      "sha256": "59a0c8639c8c778c67ff9c60db4b979e3ba7a39dff4c3fb669a54ae23dc113a0",
+      "git_blob": "aeb7cc4215456c2db9bda284f7e947c643507408",
+      "bytes": 24592
+    },
+    "Sources/TorahInspectorCore/ProviderProtocols.swift": {
+      "sha256": "9f5f28f1d71a97831827dce5dfe2324a60460fc7760137b9527e4c3815d20273",
+      "git_blob": "d5c478fbe89c8d269d49c7b9818888dcd7ef39d0",
+      "bytes": 510
+    },
+    "Sources/TorahInspectorCore/TorahCorpusAccess.swift": {
+      "sha256": "de486f7ee4cb24f731a6e754320b0751f9f3b1ae9109bcdefd15de39073d1c77",
+      "git_blob": "a0a4b7ec138880355f5eda791e0fa4674a960ac8",
+      "bytes": 6899
+    },
+    "Sources/TorahInspectorCore/TorahCorpusFileLease.swift": {
+      "sha256": "5df4980acefdfe78a38bf71ba9fe118510ecb67f76c0ced0d74429fc6b916674",
+      "git_blob": "2757f0ee71265d97dc9461a23ab1d940b13dcf28",
+      "bytes": 10562
+    },
+    "Sources/TorahInspectorCore/TorahCorpusManifestReader.swift": {
+      "sha256": "183dc0c608f0bd4e6cd74841ac3f1278437f391ab1e711ad0919c85a7cb3d6e4",
+      "git_blob": "dd34ff349cbedbe1910a8f4faa3c08f30a252906",
+      "bytes": 21086
+    },
+    "Sources/TorahInspectorCore/TorahInspectorCoordinator.swift": {
+      "sha256": "fccfc25ee56e165c6559aba52a1ccec39d10db6fd6a94a91c867cd38dc693116",
+      "git_blob": "da439bb1cf8019e31bc172986de5b8eecaf30bb0",
+      "bytes": 461
+    },
+    "Sources/TorahInspectorCore/TorahInspectorRepository.swift": {
+      "sha256": "519828f3d602811758d2698e00a06567b41d31d465b143175441f08873300040",
+      "git_blob": "e1f57e96079f5d93be37e1c014760763bc8d1bc7",
+      "bytes": 17499
+    },
+    "Sources/TorahInspectorCore/TorahProviderRegistry.swift": {
+      "sha256": "d5b08d892f4784712d9dc7eb07ece0147401ecece86fba3389bdd533c763ac7c",
+      "git_blob": "e32b85416297c066a84212dbf6307bcf96307ff5",
+      "bytes": 16383
+    },
+    "Sources/TorahInspectorCore/TorahReaderScrollStateMachine.swift": {
+      "sha256": "90173f3198133c6a746d00c9a6af9ad8cd854f5643f924d98e9095133da5bbdc",
+      "git_blob": "c67c042941bc3cbfda802b705ceebe5dff6c559a",
+      "bytes": 3444
+    },
+    "Sources/TorahInspectorCore/TorahRelatedDocumentsAccessError.swift": {
+      "sha256": "0ff22bb5a56ddff0235e7b6c5188c737b110cb2848d7e17dcaefc3ca1d6df2e6",
+      "git_blob": "7e2e810e4af9e2f9d848efc52739199e645b249d",
+      "bytes": 355
+    },
+    "Sources/TorahInspectorCore/TorahSearch.swift": {
+      "sha256": "153fee8fbac9da4c625a58dc80587c396131a82eb30a42b37802016ddafc9b6f",
+      "git_blob": "378c715f8aa482918768e2d49057655cecf4da9f",
+      "bytes": 5825
+    },
+    "Sources/TorahInspectorCore/TorahSourceReference.swift": {
+      "sha256": "6d5caaa89da9174de45d565b820cc9894d8596a109910c7bf183a08507552b3f",
+      "git_blob": "0e6ba953ee89cdef9454c8ca55ec30a1a7b13861",
+      "bytes": 8003
+    },
+    "Sources/TorahInspectorCore/TorahSourceTransfer.swift": {
+      "sha256": "994da5da2cb6b163083c7f3dea20cfe74c781211eea0f144b394a6d047affc97",
+      "git_blob": "17e72f52d4cdbd2355e04b384967f6f1b29c25de",
+      "bytes": 3410
+    },
+    "Sources/TorahInspectorCore/TorahToolSelectorStateMachine.swift": {
+      "sha256": "34dda44a571764ea98e43449422340ad7a00dbe4b0d43c0036d7d48ad8119729",
+      "git_blob": "64eabfd80cce2a21e403a8adcf887799c16fc738",
+      "bytes": 2005
+    }
+  },
+  "torah_installation": {
+    "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinTorahInstallation.swift",
+    "sha256": "289857c5df40cd5f89522cb0d16b067b1336f4e721a5d740fd55358259a6f8b5",
+    "git_blob": "c6fba0d5ba1c6a743464688b5d0be16276f9cc95",
+    "immutable_url": "https://github.com/davidpovarsky/Maktabah/blob/569534cabc4ead20d30d27a10e58fa5ce245c9cf/Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinTorahInstallation.swift"
+  },
+  "sdk_candidate": "e09babf7bf11aa4e4c3bd9e1ed92360628ff4059",
+  "sdk_relevant_locks": {
+    "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved": {
+      "swift-ai-sdk": {
+        "revision": "abf0921c6e89e6521cc2b510ff11016b45a0ef08"
+      },
+      "swift-argument-parser": {
+        "revision": "6a52f3251125d74daf04fcbd5e6f08a75d074382",
+        "version": "1.8.2"
+      },
+      "torahinspectorkit": {
+        "revision": "96c94e6d730516982fc51bbdaaf78a0a2ce46963"
+      }
+    },
+    "Packages/HanlinAgentSDK/Package.resolved": {
+      "swift-ai-sdk": {
+        "revision": "abf0921c6e89e6521cc2b510ff11016b45a0ef08"
+      },
+      "swift-argument-parser": {
+        "revision": "6a52f3251125d74daf04fcbd5e6f08a75d074382",
+        "version": "1.8.2"
+      }
+    },
+    "Packages/HanlinPlatform/Package.resolved": {
+      "swift-ai-sdk": {
+        "revision": "abf0921c6e89e6521cc2b510ff11016b45a0ef08"
+      },
+      "swift-argument-parser": {
+        "revision": "6a52f3251125d74daf04fcbd5e6f08a75d074382",
+        "version": "1.8.2"
+      }
+    }
+  },
+  "native_component_resolution": {
+    "originHash": "8a4afc10edd01378386f86ad0eaeedd90d1218ff1c6ecb4c23f24a9e4be8718b",
+    "pins": [
+      {
+        "identity": "swift-ai-sdk",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/davidpovarsky/swift-ai-sdk.git",
+        "state": {
+          "revision": "abf0921c6e89e6521cc2b510ff11016b45a0ef08"
+        }
+      },
+      {
+        "identity": "swift-argument-parser",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/apple/swift-argument-parser",
+        "state": {
+          "revision": "6a52f3251125d74daf04fcbd5e6f08a75d074382",
+          "version": "1.8.2"
+        }
+      }
+    ],
+    "version": 3
+  },
+  "native_component_toolchain": {
+    "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "architecture": "arm64",
+    "free_bytes": 14227914752,
+    "xcode": {
+      "rc": 0,
+      "output": "Xcode 27.0\nBuild version 27A266a",
+      "stderr": ""
+    },
+    "swift": {
+      "rc": 0,
+      "output": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+      "stderr": "swift-driver version: 1.168.6"
+    }
+  },
+  "scope": "Original component source/body/provider identities only. Binary native catalog/toolchain and full application acceptance remain separate."
+}
