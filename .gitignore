@@ -108,3 +108,6 @@ scratch/
 tools/test_runner.exe
 tools/test_runner.exp
 tools/test_runner.lib
+
+# Original managed Hanlin application SDK
+/Vendor/HanlinSDK/
