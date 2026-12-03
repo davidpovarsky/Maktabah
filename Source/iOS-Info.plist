@@ -40,5 +40,18 @@
 	</dict>
 	<key>RCTNewArchEnabled</key>
 	<true/>
+	<key>UTExportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>com.davidpovarsky.chavrusatext.library-item</string>
+			<key>UTTypeDescription</key>
+			<string>Otzaria Library Item</string>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.content</string>
+			</array>
+		</dict>
+	</array>
 </dict>
 </plist>

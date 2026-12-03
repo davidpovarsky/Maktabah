@@ -2480,6 +2480,22 @@
 			isa = PBXBuildFile;
 			fileRef = 6C3B24CFBDBE68AA60480B62 /* SpotlightNativeObservationWaiter.swift */;
 		};
+		0A585A39280415504A63425E /* CoreSpotlightLibrarySink.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = C22D35E2A91428068F0F2E37 /* CoreSpotlightLibrarySink.swift */;
+		};
+		B9E32D9B5B51C9326DBF9F31 /* MaktabahSpotlightCoordinator.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 0D00BCBBD0B944F8099A5B14 /* MaktabahSpotlightCoordinator.swift */;
+		};
+		7C4D3BE1D77E577CD9B89AE0 /* MaktabahSpotlightLifecycle.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = CBA622515A02CD619A974E7D /* MaktabahSpotlightLifecycle.swift */;
+		};
+		26EA675A38C5F6D63DE0C700 /* MaktabahSpotlightRouter.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 8603AF345F8B52778898EA8F /* MaktabahSpotlightRouter.swift */;
+		};
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -4512,6 +4528,30 @@
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = "Source/ChavrusaText/SystemIntegration/Spotlight/Routing/SpotlightNativeObservationWaiter.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		C22D35E2A91428068F0F2E37 /* CoreSpotlightLibrarySink.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/ChavrusaText/SystemIntegration/Spotlight/CoreSpotlightLibrarySink.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		0D00BCBBD0B944F8099A5B14 /* MaktabahSpotlightCoordinator.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/ChavrusaText/SystemIntegration/Spotlight/MaktabahSpotlightCoordinator.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		CBA622515A02CD619A974E7D /* MaktabahSpotlightLifecycle.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/ChavrusaText/SystemIntegration/Spotlight/MaktabahSpotlightLifecycle.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		8603AF345F8B52778898EA8F /* MaktabahSpotlightRouter.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/ChavrusaText/SystemIntegration/Spotlight/Routing/MaktabahSpotlightRouter.swift";
 			sourceTree = SOURCE_ROOT;
 		};
 /* End PBXFileReference section */
@@ -6574,6 +6614,10 @@
 				00394B046366AE470E90FB9F /* SpotlightCatalogIndexer.swift */,
 				FA5FCE0B6885319EF58E77C6 /* SpotlightCatalogDestination.swift */,
 				6C3B24CFBDBE68AA60480B62 /* SpotlightNativeObservationWaiter.swift */,
+				C22D35E2A91428068F0F2E37 /* CoreSpotlightLibrarySink.swift */,
+				0D00BCBBD0B944F8099A5B14 /* MaktabahSpotlightCoordinator.swift */,
+				CBA622515A02CD619A974E7D /* MaktabahSpotlightLifecycle.swift */,
+				8603AF345F8B52778898EA8F /* MaktabahSpotlightRouter.swift */,
 			);
 			name = SystemIntegration;
 			sourceTree = "<group>";
@@ -8612,6 +8656,10 @@
 				13FDAA6062A96F1F6DD52BA7 /* SpotlightCatalogIndexer.swift in Sources */,
 				10AAFFC4B907DD7DF29AF298 /* SpotlightCatalogDestination.swift in Sources */,
 				DD550363E2FACD9F25B508A5 /* SpotlightNativeObservationWaiter.swift in Sources */,
+				0A585A39280415504A63425E /* CoreSpotlightLibrarySink.swift in Sources */,
+				B9E32D9B5B51C9326DBF9F31 /* MaktabahSpotlightCoordinator.swift in Sources */,
+				7C4D3BE1D77E577CD9B89AE0 /* MaktabahSpotlightLifecycle.swift in Sources */,
+				26EA675A38C5F6D63DE0C700 /* MaktabahSpotlightRouter.swift in Sources */,
 			);
 		};
 		8E031407F5B8C0AA54243A7C /* Sources */ = {

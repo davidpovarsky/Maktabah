@@ -290,3 +290,11 @@ The Library query binding now includes the original 29d99 canonical category pre
 - Main-app membership increases 17→24. Four additive PBX regions introduce 14 records and the matching group/source references; every prior PBX byte and all other manifest values are preserved.
 - See docs/hq-integration/20261203-pro03-spotlight-support/HANDOFF.md and the canonical source71 runtime receipts for actual commit/acceptance. No lifecycle activation, SDK/extension/signing change or native credit.
 - Original entity, four operational files and additive app/resource hooks remain the next source steps. Shared-main/final publisher remains UD; original5c17 offer unchanged.
+
+
+## 2026-12-03 — OTZ-PRO-03 original Spotlight activation (source73)
+
+- Parent b0b3b92e91ab32afd2ecbc928dcd9551628f89f6. Exact original d85f464760befbe1a9444790e5c7547f73ae746e operational sink/coordinator/lifecycle/router, shared IndexedEntity prerequisite and additive app/user-activity hooks.
+- Four new original Swift bodies25,986bytes; all eleven Spotlight originals56,694bytes. Five original multilingual members74→79; appSources24→28 and four main-app PBX memberships. Sixteen verified forward/inverse regions across seven existing files.
+- Preserve annotation editor presentation/detached windows, multiple scenes, existing Library/reader/search/MiniApps handlers, source65/source68, original background/focused-window/public identity/typed Sefaria authority. No SDK/extension/signing changes.
+- Exact13path source operation and raw acceptance: spotlight-activation-source73. See docs/hq-integration/20261203-pro03-spotlight-activation/HANDOFF.md. Apple compilation, actual Spotlight native/UI and physical-device gates remain open. UD sole shared-main/release ownership and original5c17 publication offer remain unchanged.

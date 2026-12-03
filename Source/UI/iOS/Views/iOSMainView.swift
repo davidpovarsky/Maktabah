@@ -1,4 +1,5 @@
 import SwiftUI
+import CoreSpotlight
 
 enum iOSTab: Int, CaseIterable, Identifiable {
     case viewer = 0
@@ -81,6 +82,7 @@ struct iOSMainView: View {
     @State private var navigationManager: iOSNavigationManager
     @State private var selectedTab: iOSTab
     @State private var nativeRootPublications = MaktabahNativeRootPublicationSource()
+    @State private var spotlightRouter = MaktabahSpotlightRouter()
     @State private var columnVisibility: NavigationSplitViewVisibility = .all
     @State private var showSettings = false
     @State private var sidebar = ReaderSidebarPageCoordinator()
@@ -141,6 +143,10 @@ struct iOSMainView: View {
         .onOpenURL { url in
             handleOpenURL(url, bManager: bManager)
         }
+        .onContinueUserActivity(CSSearchableItemActionType) { activity in
+            spotlightRouter.receive(activity, manager: navigationManager)
+        }
+        .onDisappear { spotlightRouter.cancel() }
         .sheet(isPresented: originalSettingsPresentation) {
             NavigationStack {
                 SettingsView()
@@ -191,6 +197,7 @@ struct iOSMainView: View {
                 DonationManager.shared.checkAndPromptIOSSheet()
                 navigationManager.restoreSessionIfNeeded()
             } else if newPhase == .inactive || newPhase == .background {
+                if newPhase == .background { spotlightRouter.cancel() }
                 navigationManager.persistCurrentSession(immediate: true)
             }
         }
