@@ -17,7 +17,8 @@
     "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataStorage.swift",
     "Source/Otzaria/Bootstrap/OtzariaDatabaseStorage.swift",
     "Source/LibraryBackend/LibraryTextSectionWindow.swift",
-    "Source/SefariaEmbedded/Runtime/SefariaEmbeddedSharedStorage.swift"
+    "Source/SefariaEmbedded/Runtime/SefariaEmbeddedSharedStorage.swift",
+    "Source/LibraryBackend/LibraryCatalogCategoryIdentity.swift"
   ],
   "appResources": [
     "Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings"

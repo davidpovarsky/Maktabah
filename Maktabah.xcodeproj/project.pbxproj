@@ -2448,6 +2448,10 @@
 		D959EA194452F1C455CCB6C8 /* NotebookAnnotationProjection.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBDCDC4A5F13EC421F142BFD /* NotebookAnnotationProjection.swift */; };
 		1886853F49FA80A53F35820A /* NotebookAnnotationStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23BDA14B696355BE52229E29 /* NotebookAnnotationStorage.swift */; };
 		F34FB3AE5C3DBFBA5A87BD71 /* NotebookAnnotationEditorUI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B063DE24401510F5D26312F /* NotebookAnnotationEditorUI.swift */; };
+		753FCB2369CE8ACE08570CEE /* LibraryCatalogCategoryIdentity.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 34DF4EF3F99A4DAA0FA4FF92 /* LibraryCatalogCategoryIdentity.swift */;
+		};
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -4434,6 +4438,12 @@
 		FBDCDC4A5F13EC421F142BFD /* NotebookAnnotationProjection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Annotations/UnifiedEditors/Notebook/NotebookAnnotationProjection.swift"; sourceTree = "<group>"; };
 		23BDA14B696355BE52229E29 /* NotebookAnnotationStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Annotations/UnifiedEditors/Notebook/NotebookAnnotationStorage.swift"; sourceTree = "<group>"; };
 		5B063DE24401510F5D26312F /* NotebookAnnotationEditorUI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Annotations/UnifiedEditors/Notebook/NotebookAnnotationEditorUI.swift"; sourceTree = "<group>"; };
+		34DF4EF3F99A4DAA0FA4FF92 /* LibraryCatalogCategoryIdentity.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/LibraryBackend/LibraryCatalogCategoryIdentity.swift";
+			sourceTree = SOURCE_ROOT;
+		};
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -6486,6 +6496,7 @@
 				03E443B047837C3883245095 /* LibraryStudyTextContext.swift */,
 				591AC2B1E37F6F099A863F3A /* Annotation.swift */,
 				0DE147E3E5FB5B4994E798A5 /* ReaderState.swift */,
+				34DF4EF3F99A4DAA0FA4FF92 /* LibraryCatalogCategoryIdentity.swift */,
 			);
 			name = SystemIntegration;
 			sourceTree = "<group>";
@@ -8516,6 +8527,7 @@
 				218A8F22B62B33E3C3B624DC /* AnnotationEditorPresentationHost.swift in Sources */,
 				94FD6A6D6463C2665ADE3D32 /* OtzariaSourceAnchorBridge.swift in Sources */,
 				F5D7F49D3942BEE2C9DF590D /* OtzariaSourceAnchorNavigation.swift in Sources */,
+				753FCB2369CE8ACE08570CEE /* LibraryCatalogCategoryIdentity.swift in Sources */,
 			);
 		};
 		8E031407F5B8C0AA54243A7C /* Sources */ = {
