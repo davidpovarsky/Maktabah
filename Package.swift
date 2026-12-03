@@ -43,6 +43,13 @@ if ProcessInfo.processInfo.environment["OTZARIA_COMPONENT_SHARED_ROOT"] != nil {
         "ChavrusaText/Annotations/UnifiedDocuments/AnnotationExchangeUnifiedDocumentsModels.swift",
         "ChavrusaText/Annotations/UnifiedDocuments/AnnotationExchangeUnifiedDocumentsLedger.swift",
         "ChavrusaText/Annotations/UnifiedDocuments/OtzariaUnifiedAnnotationCarrierAuthority.swift",
+        "ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataEnvironment.swift",
+        "ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataStorage.swift",
+        "ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataFileLease.swift",
+        "ChavrusaText/SystemIntegration/Writes/Storage/LegacyIdentitySharedDatabase.swift",
+        "LibraryBackend/LegacyIdentityRegistry.swift",
+        "LibraryBackend/QualifiedLocatorStore.swift",
+        "Otzaria/Storage/ITorahAppGroupIdentifiers.swift",
     ]
     let acceptanceSources = [
         "AnnotationFirstSaveAcceptanceTests.swift",
@@ -157,6 +164,7 @@ if ProcessInfo.processInfo.environment["OTZARIA_COMPONENT_SHARED_ROOT"] != nil {
         "Otzaria/SharedCorpus/OtzariaCorpusReader.swift",
         "Otzaria/SharedCorpus/OtzariaCorpusProvider.swift",
         "Otzaria/SharedCorpus/OtzariaCorpusProvenance.swift",
+        "Otzaria/Storage/ITorahAppGroupIdentifiers.swift",
     ]
 
     // Exclude the app's unrelated files without changing their Xcode membership.

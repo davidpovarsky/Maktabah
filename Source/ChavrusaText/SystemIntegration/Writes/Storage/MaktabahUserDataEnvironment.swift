@@ -5,7 +5,7 @@ import Foundation
 enum MaktabahUserDataEnvironment {
     static let storage: MaktabahUserDataStorage? = {
         guard let group = FileManager.default.containerURL(
-            forSecurityApplicationGroupIdentifier: ITorahSharedContainer.chavrusaTextAppGroupIdentifier) else { return nil }
+            forSecurityApplicationGroupIdentifier: ITorahAppGroupIdentifiers.chavrusaTextAppGroupIdentifier) else { return nil }
         return MaktabahUserDataStorage(root: group.appendingPathComponent("SystemUserData/v1", isDirectory: true))
     }()
 
