@@ -2,6 +2,7 @@
 import SwiftUI
 import UIKit
 import HanlinChatUI
+import HanlinLocalization
 import HanlinScriptUI
 import HanlinHostContracts
 import HanlinPresentationKit
@@ -429,25 +430,87 @@ private struct OtzariaHanlinConnectionView: View {
     @State private var model = ""
     @State private var credential = ""
     @State private var allowCurrentWorkRead = false
+    @State private var usesSavedModel = false
+    @State private var catalogModel: HanlinApplicationModel?
+    @State private var catalogModelID: UUID?
+    @State private var catalogSurface: CatalogSurface?
+
+    private enum CatalogSurface: String, Identifiable {
+        case picker, models, providers
+        var id: String { rawValue }
+    }
+
     var body: some View {
         Form {
-            Section(String(localized: "Model connection")) {
-                TextField(String(localized: "Service address"), text: $endpoint)
-                    .keyboardType(.URL).textInputAutocapitalization(.never).autocorrectionDisabled()
-                    .accessibilityIdentifier("otzaria-hanlin-service-address")
-                TextField(String(localized: "Model"), text: $model)
-                    .textInputAutocapitalization(.never).autocorrectionDisabled()
-                    .accessibilityIdentifier("otzaria-hanlin-model")
-                SecureField(String(localized: "API key"), text: $credential)
-                    .textInputAutocapitalization(.never).autocorrectionDisabled()
-                    .accessibilityIdentifier("otzaria-hanlin-api-key")
-                Button(String(localized: "Connect")) {
-                    session.configure(endpoint: endpoint, modelID: model, credential: credential,
-                        allowCurrentWorkRead: allowCurrentWorkRead)
-                    credential = ""
+            Section {
+                Picker(String(localized: "Model connection"), selection: $usesSavedModel) {
+                    Text(String(localized: "Temporary connection")).tag(false)
+                    Text(String(localized: "Saved model")).tag(true)
+                }
+                .pickerStyle(.segmented)
+                .disabled(session.isConnecting || session.currentWorkReadScope != nil)
+                .accessibilityIdentifier("otzaria-hanlin-connection-kind")
+            }
+            if usesSavedModel {
+                Section {
+                    Button {
+                        if session.prepareModelCatalog() { catalogSurface = .picker }
+                    } label: {
+                        HStack {
+                            Label { Text("Model", bundle: HanlinLocalization.bundle) } icon: {
+                                Image(systemName: "sparkles")
+                            }
+                            Spacer()
+                            if let catalogModel { Text(catalogModel.displayName).foregroundStyle(.secondary) }
+                        }
+                    }
+                    .accessibilityIdentifier("otzaria-hanlin-original-model-picker")
+                    if let catalogModel {
+                        Text(catalogModel.provider + " · " + catalogModel.baseModelID)
+                            .font(.caption).foregroundStyle(.secondary)
+                        Button(String(localized: "Connect")) {
+                            session.configureCatalogModel(catalogModel.id, allowCurrentWorkRead: allowCurrentWorkRead)
+                        }
+                        .disabled(session.isConnecting || session.currentWorkReadScope != nil)
+                        .accessibilityIdentifier("otzaria-hanlin-original-model-connect")
+                    }
+                    HStack {
+                        Button {
+                            if session.prepareModelCatalog() { catalogSurface = .models }
+                        } label: { Text("Models", bundle: HanlinLocalization.bundle) }
+                        .accessibilityIdentifier("otzaria-hanlin-original-models")
+                        Spacer()
+                        Button {
+                            if session.prepareModelCatalog() { catalogSurface = .providers }
+                        } label: { Text("API Keys", bundle: HanlinLocalization.bundle) }
+                        .accessibilityIdentifier("otzaria-hanlin-original-providers")
+                    }
+                    .buttonStyle(.borderless)
+                    Text(String(localized: "Saved models and provider keys use Hanlin’s original settings for this app. Selecting a model does not send a message."))
+                        .font(.footnote)
+                } header: {
+                    Text("Models", bundle: HanlinLocalization.bundle)
                 }
                 .disabled(session.isConnecting || session.currentWorkReadScope != nil)
-                .accessibilityIdentifier("otzaria-hanlin-connect")
+            } else {
+                Section(String(localized: "Model connection")) {
+                    TextField(String(localized: "Service address"), text: $endpoint)
+                        .keyboardType(.URL).textInputAutocapitalization(.never).autocorrectionDisabled()
+                        .accessibilityIdentifier("otzaria-hanlin-service-address")
+                    TextField(String(localized: "Model"), text: $model)
+                        .textInputAutocapitalization(.never).autocorrectionDisabled()
+                        .accessibilityIdentifier("otzaria-hanlin-model")
+                    SecureField(String(localized: "API key"), text: $credential)
+                        .textInputAutocapitalization(.never).autocorrectionDisabled()
+                        .accessibilityIdentifier("otzaria-hanlin-api-key")
+                    Button(String(localized: "Connect")) {
+                        session.configure(endpoint: endpoint, modelID: model, credential: credential,
+                            allowCurrentWorkRead: allowCurrentWorkRead)
+                        credential = ""
+                    }
+                    .disabled(session.isConnecting || session.currentWorkReadScope != nil)
+                    .accessibilityIdentifier("otzaria-hanlin-connect")
+                }
             }
             if let scope = session.currentWorkReadOffer, session.currentWorkReadScope == nil {
                 Section {
@@ -472,16 +535,48 @@ private struct OtzariaHanlinConnectionView: View {
             }
             Section {
                 Text(String(localized: "This conversation uses your messages and permitted catalog metadata. Reading and searching are off unless you allow the displayed book. Book selections are not shared."))
-                Text(String(localized: "Conversations are saved for this study profile, group and library. Your API key lasts only until you close this chat."))
+                if usesSavedModel {
+                    Text(String(localized: "Conversations are saved for this study profile, group and library."))
+                } else {
+                    Text(String(localized: "Conversations are saved for this study profile, group and library. Your API key lasts only until you close this chat."))
+                }
             }
         }
         .accessibilityIdentifier("otzaria-hanlin-connection-form")
+        .onChange(of: usesSavedModel) { _, _ in allowCurrentWorkRead = false }
+        .onChange(of: catalogModelID) { _, _ in allowCurrentWorkRead = false }
+        .sheet(item: $catalogSurface) { surface in
+            if let context = session.modelCatalog {
+                NavigationStack {
+                    Group {
+                        switch surface {
+                        case .picker:
+                            HanlinModelPickerView(context: context, selection: $catalogModelID) { model in
+                                guard !session.isConnecting, session.prepareModelCatalog() else { return }
+                                catalogModel = model
+                                catalogSurface = nil
+                            }
+                        case .models:
+                            HanlinApplicationPanelView(context: context, panel: .models)
+                        case .providers:
+                            HanlinApplicationPanelView(context: context, panel: .providers)
+                        }
+                    }
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button(String(localized: "Close")) { catalogSurface = nil }
+                        }
+                    }
+                }
+                .accessibilityIdentifier("otzaria-hanlin-original-catalog-" + surface.rawValue)
+            }
+        }
         .onAppear {
 #if DEBUG && targetEnvironment(simulator)
             prefillLiveAcceptanceConnectionIfRequested()
 #endif
         }
-        .onDisappear { credential = "" }
+        .onDisappear { credential = ""; catalogSurface = nil }
     }
 
 #if DEBUG && targetEnvironment(simulator)

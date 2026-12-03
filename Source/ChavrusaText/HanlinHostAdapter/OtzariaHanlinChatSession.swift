@@ -27,16 +27,109 @@ struct OtzariaHanlinConversationInteractionSource: HanlinHostInteractionSource {
     }
 }
 
-/// One immutable, transient request from the native connection form. The nonce
-/// binds the user's current-work consent to this exact endpoint/model/key
-/// configuration without persisting or hashing a credential.
+/// The original SDK requires one process-owned model container. Install it
+/// before borrowing AssistantServices, then reuse it across host windows. This
+/// private application catalog never creates an SDK conversation or adopts the
+/// Hanlin app's CloudKit, App Group, credentials or conversation database.
+@MainActor
+private enum OtzariaHanlinApplicationCatalog {
+    private static var retained: HanlinApplicationContext?
+
+    static func context() throws -> HanlinApplicationContext {
+        guard let appID = Bundle.main.bundleIdentifier, !appID.isEmpty else {
+            throw HanlinHostError.invalidContext
+        }
+        if let retained {
+            guard retained.configuration.appIdentifier == appID else { throw HanlinHostError.staleContext }
+            return retained
+        }
+        let context = try HanlinApplicationContext(configuration: .init(
+            appIdentifier: appID, accountIdentifier: "local-provider-catalog",
+            workspaceIdentifier: "application-models", storage: .applicationSupport,
+            runtime: .applicationSupport(appIdentifier: appID)))
+        retained = context
+        return context
+    }
+}
+
+/// Carries only the original current-host callback. It grants no tool or book
+/// access. The original SDK retains and revalidates its frozen model, provider
+/// and protected credential generation before every request, including retries.
+@MainActor
+final class OtzariaHanlinCatalogHostBinding {
+    private enum Phase { case preparing, suspended, active, revoked }
+    private let origin: HanlinHostSession
+    private var phase: Phase = .preparing
+    private var generation = UUID()
+    private var validator: (@MainActor @Sendable () throws -> Void)?
+
+    init(origin: HanlinHostSession,
+         validate: @escaping @MainActor @Sendable () throws -> Void) {
+        self.origin = origin
+        validator = validate
+    }
+
+    func requireCurrent() throws {
+        try Task.checkCancellation()
+        let observed = generation
+        guard phase == .preparing || phase == .active, let validator else {
+            throw HanlinHostError.staleContext
+        }
+        try validator()
+        // A synchronous native validator may retire this exact callback.
+        guard generation == observed, phase == .preparing || phase == .active else {
+            throw HanlinHostError.staleContext
+        }
+        try Task.checkCancellation()
+    }
+
+    func suspendForOriginalHandoff() throws {
+        guard phase == .preparing else { throw HanlinHostError.staleContext }
+        try requireCurrent()
+        phase = .suspended; validator = nil; generation = UUID()
+    }
+
+    /// Called only after the existing host accepts the connection nonce. The
+    /// same conversation and namespace must survive its actual dismissal.
+    func activate(identity: HanlinHostSession,
+                  validate: @escaping @MainActor @Sendable () throws -> Void) throws {
+        guard identity.conversationID == origin.conversationID,
+              identity.context.namespace == origin.context.namespace,
+              (phase == .preparing && identity.id == origin.id)
+                || (phase == .suspended && identity.id != origin.id) else {
+            throw HanlinHostError.staleContext
+        }
+        let observed = generation
+        try validate()
+        guard generation == observed else { throw HanlinHostError.staleContext }
+        phase = .active; validator = validate; generation = UUID()
+        try requireCurrent()
+    }
+
+    func revoke() {
+        phase = .revoked; validator = nil; generation = UUID()
+    }
+}
+
+/// One immutable request from explicit native input. The nonce binds book
+/// consent either to the exact temporary configuration or to the original SDK's
+/// already-prepared catalog model. No credential is copied into host history.
 @MainActor
 final class OtzariaHanlinConnectionRequest {
+    enum Source {
+        case temporary(HanlinChatModelConfiguration)
+        case catalog(HanlinApplicationHostModel, OtzariaHanlinCatalogHostBinding)
+    }
+
     let id = UUID()
-    let configuration: HanlinChatModelConfiguration
+    let source: Source
     init(endpoint: String, modelID: String, credential: String) throws {
-        configuration = try OtzariaHanlinChatSession.configuration(
-            endpoint: endpoint, modelID: modelID, credential: credential)
+        source = .temporary(try OtzariaHanlinChatSession.configuration(
+            endpoint: endpoint, modelID: modelID, credential: credential))
+    }
+
+    init(model: HanlinApplicationHostModel, binding: OtzariaHanlinCatalogHostBinding) {
+        source = .catalog(model, binding)
     }
 }
 
@@ -308,6 +401,7 @@ final class OtzariaHanlinChatSession: Identifiable {
     private(set) var messageCapabilities: [UUID: [HanlinCapabilityAttachment]] = [:]
     private(set) var capabilityCatalog: [HanlinComposerCapabilityDescriptor] = []
     private(set) var assistantServices: HanlinAssistantServices?
+    private(set) var modelCatalog: HanlinApplicationContext?
     private(set) var miniAppsCatalog: OtzariaMiniAppsCatalogSession?
     let assistantConsent = HanlinAppToolConsent()
     private(set) var isNavigating = false
@@ -367,6 +461,10 @@ final class OtzariaHanlinChatSession: Identifiable {
     @ObservationIgnored private var isMutatingHistory = false
     @ObservationIgnored private var agent: HanlinAgentSession?
     @ObservationIgnored private var model: HanlinModelReference?
+    @ObservationIgnored private var modelSystemPrompt: String?
+    @ObservationIgnored private var catalogHostBinding: OtzariaHanlinCatalogHostBinding?
+    @ObservationIgnored private var preparingCatalogBinding: OtzariaHanlinCatalogHostBinding?
+    @ObservationIgnored private var connectionOperationID: UUID?
     @ObservationIgnored private var assistantHost: HanlinAssistantConversationHost?
     @ObservationIgnored private var composedHost: OtzariaHanlinComposedHost?
     @ObservationIgnored private var currentToolReferences: [HanlinSkillToolReference] = []
@@ -510,6 +608,82 @@ final class OtzariaHanlinChatSession: Identifiable {
         try validateOwner()
     }
 
+    /// Only the current native presentation opens the original settings or
+    /// picker. App-wide provider preferences outlive this session; its access
+    /// and model execution callbacks do not.
+    @discardableResult
+    func prepareModelCatalog() -> Bool {
+        guard !closed, !storageFailed, !isStreaming, !isConnecting else { return false }
+        do {
+            try validateOwner()
+            let context = try OtzariaHanlinApplicationCatalog.context()
+            try validateOwner()
+            guard !closed else { throw HanlinHostError.staleContext }
+            modelCatalog = context
+            return true
+        } catch {
+            if !closed { errorMessage = String(localized: "Model settings are unavailable for this study window.") }
+            return false
+        }
+    }
+
+    /// Select through the original catalog and prepare its original engine;
+    /// selecting or connecting still never sends a message. Preparation freezes
+    /// the SDK's provider/credential generation BEFORE a book-consent handoff.
+    func configureCatalogModel(_ modelID: UUID, allowCurrentWorkRead: Bool = false) {
+        guard !closed, !storageFailed, !isConfigured, !isConnecting, operation == nil else { return }
+        let attempt = UUID()
+        connectionOperationID = attempt
+        isConnecting = true
+        operation = Task { @MainActor [weak self] in
+            guard let self else { return }
+            let binding = OtzariaHanlinCatalogHostBinding(origin: self.identity) { [weak self] in
+                guard let self, !self.closed else { throw HanlinHostError.staleContext }
+                try self.validateOwner()
+            }
+            self.preparingCatalogBinding = binding
+            defer {
+                if self.connectionOperationID == attempt {
+                    self.preparingCatalogBinding = nil
+                    self.isConnecting = false; self.operation = nil; self.connectionOperationID = nil
+                }
+            }
+            do {
+                try await self.requireCurrent()
+                let context = try OtzariaHanlinApplicationCatalog.context()
+                self.modelCatalog = context
+                await context.prepareApplication()
+                try await self.requireCurrent()
+                let prepared = try await context.prepareModelForHost(modelID) {
+                    try binding.requireCurrent()
+                }
+                try await self.requireCurrent()
+                guard self.connectionOperationID == attempt else { throw HanlinHostError.staleContext }
+                let request = OtzariaHanlinConnectionRequest(model: prepared, binding: binding)
+                if allowCurrentWorkRead {
+                    guard self.currentWorkReadScope == nil, let offer = self.currentWorkReadOffer else {
+                        throw HanlinHostError.denied
+                    }
+                    try binding.suspendForOriginalHandoff()
+                    // No native work remains in this preparation. The existing
+                    // owner now carries this exact request through dismissal.
+                    self.preparingCatalogBinding = nil
+                    self.isConnecting = false; self.operation = nil; self.connectionOperationID = nil
+                    try self.onRequestReadConnection(request, offer)
+                } else {
+                    self.preparingCatalogBinding = nil
+                    self.isConnecting = false; self.operation = nil; self.connectionOperationID = nil
+                    self.configure(request)
+                }
+            } catch {
+                binding.revoke()
+                if !self.closed {
+                    self.errorMessage = String(localized: "The selected model changed or is unavailable. Open Models or Providers and select it again.")
+                }
+            }
+        }
+    }
+
     /// Explicit native input only. Reading is OFF unless this exact connection
     /// form action requests the displayed current work. That action only queues
     /// a source-bound dismissal/reopen; it never sends a model message.
@@ -558,18 +732,41 @@ final class OtzariaHanlinChatSession: Identifiable {
             OtzariaHanlinConnectionDiagnostic.record(.carriedConfigurationMismatch)
             onClose(); return
         }
+        let attempt = UUID()
+        connectionOperationID = attempt
         isConnecting = true
         operation = Task { @MainActor [weak self] in
             guard let self else { return }
-            defer { self.isConnecting = false; self.operation = nil }
+            defer {
+                if self.connectionOperationID == attempt {
+                    self.isConnecting = false; self.operation = nil; self.connectionOperationID = nil
+                }
+            }
             do {
                 try Task.checkCancellation()
                 try self.validateOwner()
-                let configuration = request.configuration
-                let engine = try HanlinAISDKAgentEngine(configuration: configuration,
-                    fetch: HanlinAISDKProviderFactory.makeFetch(sessionConfiguration: .ephemeral))
+                let engine: HanlinAISDKAgentEngine
+                let reference: HanlinModelReference
+                let systemPrompt: String?
+                switch request.source {
+                case .temporary(let configuration):
+                    engine = try HanlinAISDKAgentEngine(configuration: configuration,
+                        fetch: HanlinAISDKProviderFactory.makeFetch(sessionConfiguration: .ephemeral))
+                    reference = .init(provider: HanlinAISDKProviderFactory.descriptor(for: configuration).kind.rawValue,
+                                      modelID: configuration.baseModelID)
+                    systemPrompt = nil
+                case .catalog(let prepared, _):
+                    engine = prepared.engine; reference = prepared.reference; systemPrompt = prepared.systemPrompt
+                }
                 OtzariaHanlinConnectionDiagnostic.record(.engineConstructed)
                 try self.onConnectionConfigured(request.id)
+                if case .catalog(_, let binding) = request.source {
+                    try binding.activate(identity: self.identity) { [weak self] in
+                        guard let self, !self.closed else { throw HanlinHostError.staleContext }
+                        try self.validateOwner()
+                    }
+                    self.catalogHostBinding = binding
+                }
                 OtzariaHanlinConnectionDiagnostic.record(.configurationActivated)
                 try await self.requireCurrent()
                 // Same retained configuration operation, after original consent
@@ -623,12 +820,14 @@ final class OtzariaHanlinChatSession: Identifiable {
                     self.onClose()
                 }
                 self.agent = session
-                self.model = .init(provider: HanlinAISDKProviderFactory.descriptor(for: configuration).kind.rawValue,
-                                   modelID: configuration.baseModelID)
+                self.model = reference
+                self.modelSystemPrompt = systemPrompt
                 self.isConfigured = true
                 self.errorMessage = nil
                 OtzariaHanlinConnectionDiagnostic.record(.configurationCompleted)
             } catch {
+                if case .catalog(_, let binding) = request.source { binding.revoke() }
+                self.catalogHostBinding = nil
                 OtzariaHanlinConnectionDiagnostic.record(.configureFailed,
                     reason: OtzariaHanlinConnectionDiagnostic.reason(for: error))
                 if !self.closed {
@@ -768,6 +967,9 @@ final class OtzariaHanlinChatSession: Identifiable {
         try await requireCurrent()
         updateToolReferences(nativeCatalog)
         guard let appIdentifier = Bundle.main.bundleIdentifier else { throw HanlinHostError.invalidContext }
+        // The original runtime must retain this same model container even
+        // when a temporary connection or MiniApp is the first entry point.
+        _ = try OtzariaHanlinApplicationCatalog.context()
         let services = try HanlinAssistantServices.sharedRuntime(
             runtimeConfiguration: .applicationSupport(appIdentifier: appIdentifier),
             availableTools: { [weak self] in
@@ -891,7 +1093,8 @@ final class OtzariaHanlinChatSession: Identifiable {
                 try await self.requireCurrent()
                 let readInstructions = try self.currentWorkReadScope?.modelInstructions()
                     ?? "This conversation has no permission to read a book or selection or modify library data."
-                let instructions = OpenUICatalogs.instructions(for: profile)
+                let instructions = (self.modelSystemPrompt.map { $0 + "\n\n" } ?? "")
+                    + OpenUICatalogs.instructions(for: profile)
                     + "\nUse only the host's current advertised catalog. " + readInstructions
                     + " Do not invent citations or application actions."
                     + " The host adds an Open source control for successful catalog.resolveReference and reader.getSection receipts."
@@ -1247,6 +1450,9 @@ final class OtzariaHanlinChatSession: Identifiable {
     func revoke() {
         guard !closed else { return }
         closed = true
+        preparingCatalogBinding?.revoke(); preparingCatalogBinding = nil
+        catalogHostBinding?.revoke(); catalogHostBinding = nil
+        connectionOperationID = nil; modelSystemPrompt = nil; modelCatalog = nil
         if let catalog = miniAppsCatalog { dismissMiniAppsCatalog(catalog.id) }
         assistantHost?.revoke()
         assistantConsent.revoke()
