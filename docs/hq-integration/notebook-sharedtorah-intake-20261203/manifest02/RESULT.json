@@ -1,0 +1,137 @@
+{
+  "sourceCommit": "c4f8b49218b283a3333eeaad75bec17d381784f9",
+  "sourceTree": "f044e0082537faf4a8353f184df91c81abb26a64",
+  "sourceManifestSHA256": "718406a5d29904902c92aa4eacd7d0764e448600a1faa6c6f37154eb459ededf",
+  "sourceUnchanged": true,
+  "providerCommit": "4cfeb1941dbe84778e04e46b2b13fe1a901f9688",
+  "providerRoot": "/mnt/development/projects/agent-workspaces/anytype-final04-shared-torah-20261203",
+  "command": [
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift",
+    "package",
+    "--package-path",
+    "/mnt/development/projects/agent-workspaces/notebook-final04-sharedtorah-20261203/Packages/NotebookTorahIntegration",
+    "--scratch-path",
+    "/mnt/development/projects/evidence/otz-final04-notebook-sharedtorah-20261203/manifest02/scratch",
+    "--cache-path",
+    "/mnt/development/projects/evidence/otz-final04-notebook-sharedtorah-20261203/manifest02/cache",
+    "dump-package"
+  ],
+  "exit": 0,
+  "elapsedSeconds": 1.5358786582946777,
+  "scope": "Actual SwiftPM manifest evaluation only; no dependency resolution, source compilation, native module/ABI or host acceptance",
+  "stdoutSHA256": "efb21201bc9d8f9042c2a71e0491dc727f05fff27b532224aec6fabb876bfdd0",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "dependencies": [
+    {
+      "fileSystem": [
+        {
+          "identity": "notebookkit",
+          "path": "/mnt/development/projects/agent-workspaces/notebook-final04-sharedtorah-20261203/Packages/NotebookKit",
+          "productFilter": null,
+          "traits": [
+            {
+              "name": "default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sourceControl": [
+        {
+          "identity": "torahinspectorkit",
+          "location": {
+            "remote": [
+              {
+                "urlString": "https://github.com/davidpovarsky/TorahInspectorKit.git"
+              }
+            ]
+          },
+          "productFilter": null,
+          "requirement": {
+            "revision": [
+              "fc4b0aca347e6ad9f9172231b3f06d0fba184fea"
+            ]
+          },
+          "traits": [
+            {
+              "name": "default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "fileSystem": [
+        {
+          "identity": "pinkhakit",
+          "nameForTargetDependencyResolutionOnly": "PinkhaKit",
+          "path": "/mnt/development/projects/agent-workspaces/anytype-final04-shared-torah-20261203/Modules/PinkhaKit",
+          "productFilter": null,
+          "traits": [
+            {
+              "name": "default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "fileSystem": [
+        {
+          "identity": "pinkhasharedtorah",
+          "nameForTargetDependencyResolutionOnly": "PinkhaSharedTorah",
+          "path": "/mnt/development/projects/agent-workspaces/anytype-final04-shared-torah-20261203/Modules/PinkhaSharedTorah",
+          "productFilter": null,
+          "traits": [
+            {
+              "name": "default"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "targetDependencies": [
+    {
+      "product": [
+        "NotebookKit",
+        "NotebookKit",
+        null,
+        null
+      ]
+    },
+    {
+      "product": [
+        "TorahInspectorCore",
+        "TorahInspectorKit",
+        null,
+        null
+      ]
+    },
+    {
+      "product": [
+        "TorahInspectorUI",
+        "TorahInspectorKit",
+        null,
+        null
+      ]
+    },
+    {
+      "product": [
+        "PinkhaKit",
+        "PinkhaKit",
+        null,
+        null
+      ]
+    },
+    {
+      "product": [
+        "PinkhaSharedTorah",
+        "PinkhaSharedTorah",
+        null,
+        null
+      ]
+    }
+  ]
+}
