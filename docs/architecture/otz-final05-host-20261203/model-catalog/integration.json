@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "product_commit": "5007c50f4b284ee090201bd4d636f061bc8a2d96",
+  "product_tree": "03031a522c08d959e4ebf9dab41fa015d76c2b88",
+  "consumer_review_baseline": "4b6f8f32d7b5d5364d7c3752c27e3268b3fef7af",
+  "sdk99": "99cee455f07354153d12e5213e0be68b5bfc37ca",
+  "original_e09": "e09babf7bf11aa4e4c3bd9e1ed92360628ff4059",
+  "original_contracts": [
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationHostModel.swift",
+      "sdk99_blob": "15eb4b02cea68963657b355682a8ceebe1d61b80",
+      "e09_blob": "15eb4b02cea68963657b355682a8ceebe1d61b80",
+      "identical": true
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationComponents.swift",
+      "sdk99_blob": "60ddc7502bd7720876011e58e177e17bf743520d",
+      "e09_blob": "60ddc7502bd7720876011e58e177e17bf743520d",
+      "identical": true
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationContext.swift",
+      "sdk99_blob": "a00b17cb25cb73901c70db95328dcd71824ee00b",
+      "e09_blob": "4dc19b6d61a434b7cad187bb7295dc28ade89f3c",
+      "identical": false
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/HanlinApplicationRuntimeConfiguration.swift",
+      "sdk99_blob": "a71c1c7fa0ebdc3a357d3c0038db183283208231",
+      "e09_blob": "a71c1c7fa0ebdc3a357d3c0038db183283208231",
+      "identical": true
+    }
+  ],
+  "runtime_ownership": {
+    "direct_source_shared_runtime_calls": 1,
+    "owner": "existing OtzariaHanlinChatSession.configureAssistantHost",
+    "miniapps": "borrows the exact existing HanlinAssistantServices; no other process-owner allocation in current consumer Source",
+    "catalog": "one original HanlinApplicationContext retained across this app's windows",
+    "storage": ".applicationSupport; original schema; no CloudKit; no .hanlin store; no new ChatRecords or createConversation call",
+    "app_identifier": "actual Bundle.main.bundleIdentifier",
+    "account_identifier": "local-provider-catalog (private settings scope, not authenticated account identity)",
+    "workspace_identifier": "application-models",
+    "credentials": "original SDK versioned protected store scoped by original application configuration; no host copy/hash/history persistence"
+  },
+  "consumer_changes": {
+    "selection": "original HanlinModelPickerView; original Models and Providers panels",
+    "engine": "prepareModelForHost returns the original engine/reference/preset prompt used by existing HanlinAgentSession",
+    "consent": "prepare and freeze original admission before issuing native read consent; suspend callback during actual dismissal; original onConnectionConfigured(request.id) precedes one-time same conversation/namespace successor activation",
+    "revocation": "native callback binding revoked synchronously; original invalidateAndDrain remains owner; original private catalog stays application-owned",
+    "temporary_form": "retains existing native controls and ephemeral key behavior; distinct explicit saved/temporary choice",
+    "identity": "same existing conversation UUID/history; no OAuth principal or shared-history migration fabricated"
+  },
+  "validation": {
+    "product_swift_syntax": "ROOT-SYNTAX.json: original two exact product file hashes; syntax only, no typecheck",
+    "python_harness_syntax": "PASS compile() and local py_compile; no test execution",
+    "diff_check": "PASS",
+    "new_binding_controls_expected": 6,
+    "new_binding_controls_executed": 0,
+    "new_binding_controls_status": "NOT_RUN",
+    "old20_reexecuted": 0,
+    "full_app_typecheck": "NOT_RUN",
+    "swiftdata_keychain_runtime": "NOT_RUN",
+    "live_provider": "NOT_RUN",
+    "simulator_device_ui": "NOT_RUN",
+    "external_issuer": "NOT_CONFIGURED",
+    "testflight": "NOT_RUN"
+  },
+  "capacity": {
+    "mac1": {
+      "ok": true,
+      "output": "⏱️ Timeout",
+      "duration": 30.07,
+      "returncode": -1,
+      "timed_out": true
+    },
+    "mac2": {
+      "memory": {
+        "ok": true,
+        "output": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     8158.\nPages active:                                 175000.\nPages inactive:                               169214.\nPages speculative:                              4601.\nPages throttled:                                   0.\nPages wired down:                             319830.\nPages purgeable:                                 329.\n\"Translation faults\":                     1753351831.\nPages copy-on-write:                        25037990.\nPages zero filled:                         986589273.\nPages reactivated:                         213204994.\nPages purged:                                5368786.\nFile-backed pages:                            108814.\nAnonymous pages:                              240001.\nPages stored in compressor:                   831605.\nPages occupied by compressor:                 338245.\nDecompressions:                            186271819.\nCompressions:                              231543735.\nPageins:                                    73944560.\nPageouts:                                     490255.\nSwapins:                                     5756569.\nSwapouts:                                    7059180.",
+        "duration": 1.46,
+        "returncode": 0
+      },
+      "processes": {
+        "ok": true,
+        "output": "⏱️ Timeout\nA process this command started didn't stop when asked (for example one running as root through sudo) and is still running on the host.",
+        "duration": 15.5,
+        "returncode": -1,
+        "timed_out": true,
+        "left_running": true
+      },
+      "disk": {
+        "ok": true,
+        "output": "Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on\n/dev/disk2s5   482797652 250389360 186426624    58% 3695920 1864266240    0%   /System/Volumes/Data",
+        "duration": 6.36,
+        "returncode": 0
+      }
+    },
+    "decision": "NO_APPLE_COMPILE_LAUNCHED_CAPACITY_NOT_ADMITTED",
+    "new_binding_tests_executed": 0,
+    "old_20_tests_reexecuted": 0,
+    "google_runtime_gate": "NOT_RUN: unchanged original PlatformContracts requires CryptoKit; known missing Linux module was not retried or replaced."
+  },
+  "native_gate": {
+    "runner": "tools/hq-hanlin-consumer-store.py",
+    "mode": "--catalog-binding",
+    "source": "Complete production OtzariaHanlinCatalogHostBinding declaration byte-identical; original HostContracts, PlatformContracts, PresentationKit and message DTO bodies; no generated SDK interfaces",
+    "verifier": "existing Scripts/CI/verify-faithful-xctest.py, requires actual nonzero expected case execution",
+    "tests_path": "Tests/HQ/hanlin-consumer/OtzariaHanlinCatalogHostBindingTests.swift",
+    "run_condition": "usable allocated Apple capacity and exact source/SDK receipt; no repeated old20 tests"
+  },
+  "boundaries": [
+    "Original SDK HostModel and Component public APIs are byte-identical99/e09; ApplicationContext is not byte-identical and retains its native fixture-preload qualification gate.",
+    "No SharedSettingsKit equivalence or private global catalog to authenticated shared-history equivalence is claimed.",
+    "Changes are not product UI acceptance, provider-rotation runtime acceptance, Apple ABI or release distribution proof."
+  ],
+  "observed_at_utc": "2026-12-03T22:13:03.724753+00:00"
+}

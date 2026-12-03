@@ -1,0 +1,17 @@
+{
+  "observed_at": "2026-12-03T22:39:45.412696+00:00",
+  "command": [
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+    "-frontend",
+    "-parse",
+    "-target",
+    "arm64-apple-ios27.0",
+    "/mnt/development/projects/worktrees/Maktabah-otz-final05-host-20261203/Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift"
+  ],
+  "source_sha256": "151efef618d2d33cf35dbd8650d70d247d4bc95d36a7cc568faa70b77b0c4140",
+  "elapsed_seconds": 0.10370571300154552,
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "",
+  "scope": "Changed-view syntax parse only; pending book-consent revocation remains possible when original model capability changes. No UI execution or native typecheck."
+}

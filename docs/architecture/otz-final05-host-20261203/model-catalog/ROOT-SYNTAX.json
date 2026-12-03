@@ -1,0 +1,25 @@
+{
+  "schema": "otz-final05-model-catalog-syntax/1",
+  "argv": [
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+    "-frontend",
+    "-parse",
+    "-target",
+    "arm64-apple-ios27.0",
+    "/mnt/development/projects/worktrees/Maktabah-otz-final05-host-20261203/Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift",
+    "/mnt/development/projects/worktrees/Maktabah-otz-final05-host-20261203/Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift"
+  ],
+  "elapsedSeconds": 0.19166980497539043,
+  "returncode": 0,
+  "sourceBefore": {
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift": "06728dbfe6b21065588d8513b9bd435ecaacd65c1e3e57bc3a5a29655d43339b",
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift": "06fd07c508005d25c1d0b5f2334d2ea4a486cdfab25c3a97cdf8e6868d383a42"
+  },
+  "sourceAfter": {
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift": "06728dbfe6b21065588d8513b9bd435ecaacd65c1e3e57bc3a5a29655d43339b",
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift": "06fd07c508005d25c1d0b5f2334d2ea4a486cdfab25c3a97cdf8e6868d383a42"
+  },
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "scope": "syntax parser only, no typecheck/link/native/App/ABI acceptance"
+}

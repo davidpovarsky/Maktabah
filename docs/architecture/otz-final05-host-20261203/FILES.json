@@ -7,6 +7,66 @@
     "bytes": 1370,
     "sha256": "2c02ac08ad89863de7903e33cd3a75460974de2d41f090413c4b1db0f4d09e3e"
   },
+  "model-catalog/LABEL-SYNTAX.json": {
+    "bytes": 722,
+    "sha256": "7082813dcc53ccd59f315b9939dfa512dc0e89c64679ba2e02bb390621d3af87"
+  },
+  "model-catalog/README.md": {
+    "bytes": 4565,
+    "sha256": "1d93563dd3725c2c5e771054aa987335aa45f74147927f6bc0699b1ac1968dff"
+  },
+  "model-catalog/ROOT-SYNTAX.json": {
+    "bytes": 1437,
+    "sha256": "ecbe0272828a7122f5736f480a723c57d1ea29188c90c87a53dad1f1bc2848ba"
+  },
+  "model-catalog/TEXT-ONLY-CONSENT-SYNTAX.json": {
+    "bytes": 720,
+    "sha256": "dcdec191f4607d753d3ab99c9d30f22221d03d1b1b9d5dbfeb595d82ab0a37c6"
+  },
+  "model-catalog/TEXT-ONLY-SYNTAX.json": {
+    "bytes": 2567,
+    "sha256": "f01f6bfc052f37e0e6ab8739aa8a08d8143cd2e7738c63b6952c74beaf205c4b"
+  },
+  "model-catalog/TEXT-ONLY.md": {
+    "bytes": 3364,
+    "sha256": "cde75378e77584943c37ac034eb7f0bff53e5fd680042e6aa7fcaefea341edee"
+  },
+  "model-catalog/capacity.json": {
+    "bytes": 2419,
+    "sha256": "de980e8e353b358cab1d9811045aa8000793728909365fd91dfbb785399ffc40"
+  },
+  "model-catalog/integration.json": {
+    "bytes": 7364,
+    "sha256": "fc71c1401a9374507651a6e375214034bd52f706bed1f88f8dcf9155649ce388"
+  },
+  "model-catalog/label-localization.json": {
+    "bytes": 1044,
+    "sha256": "ffb7d4c834e5730869941eba0c14c3080156c30b197f2d5662813eea580ddaef"
+  },
+  "model-catalog/root-syntax.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "model-catalog/root-syntax.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "model-catalog/text-only-native-admission.json": {
+    "bytes": 2836,
+    "sha256": "fb18b00499c643b20fe7b77c78f9abb6e1f36e6378069efdbcaf21b4a881000b"
+  },
+  "model-catalog/text-only-syntax.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "model-catalog/text-only-syntax.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "model-catalog/text-only.json": {
+    "bytes": 7231,
+    "sha256": "5ca966a3222128c2b837e6cc97795845657966f41bcc908c00922bc9289ab171"
+  },
   "reader-native/NATIVE-RESULT.json": {
     "bytes": 10817,
     "sha256": "78adc95c19c251bf59f9aaf2e880618ce4a31bc3882755d5e3b09298091203f9"
