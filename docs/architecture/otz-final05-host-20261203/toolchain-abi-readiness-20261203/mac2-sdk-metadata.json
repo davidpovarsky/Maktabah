@@ -1,0 +1,70 @@
+{
+  "schema": "otz-final05-xcode27b-simulator-metadata/1",
+  "observed_utc": "2026-12-03T21:26:21.619403+00:00",
+  "hostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "sdk_rows": [
+    {
+      "path": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator.sdk",
+      "resolved_path": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator.sdk",
+      "symlink": false,
+      "SDKSettings.json": {
+        "Version": "27.2",
+        "DisplayName": "Simulator - iOS 27.2",
+        "CanonicalName": "iphonesimulator27.2",
+        "DefaultDeploymentTarget": "27.2"
+      },
+      "System/Library/CoreServices/SystemVersion.plist": {
+        "ProductBuildVersion": "24B8118",
+        "ProductVersion": "27.2"
+      }
+    },
+    {
+      "path": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk",
+      "resolved_path": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator.sdk",
+      "symlink": true,
+      "SDKSettings.json": {
+        "Version": "27.2",
+        "DisplayName": "Simulator - iOS 27.2",
+        "CanonicalName": "iphonesimulator27.2",
+        "DefaultDeploymentTarget": "27.2"
+      },
+      "System/Library/CoreServices/SystemVersion.plist": {
+        "ProductBuildVersion": "24B8118",
+        "ProductVersion": "27.2"
+      }
+    }
+  ],
+  "scope": "Read-only installed SDK metadata and process/global-selection observation; no compile or global mutation",
+  "global_selection_without_override": {
+    "command": [
+      "/usr/bin/xcode-select",
+      "-p"
+    ],
+    "timeout_seconds": 5,
+    "rc": 0,
+    "stdout": "/Applications/Xcode.app/Contents/Developer\n",
+    "stderr": ""
+  },
+  "observed_original_pid": {
+    "command": [
+      "/bin/ps",
+      "-p",
+      "16135",
+      "-o",
+      "pid,ppid,lstart,etime,%cpu,%mem,rss,comm"
+    ],
+    "timeout_seconds": 5,
+    "rc": 0,
+    "stdout": "  PID  PPID STARTED                      ELAPSED  %CPU %MEM    RSS COMM\n16135 16117 Thu Dec  3 22:15:19 2026       11:03   0.3  0.0   5696 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild\n",
+    "stderr": ""
+  },
+  "scoped_xcrun_swiftc": {
+    "command": [
+      "/usr/bin/xcrun",
+      "swiftc",
+      "--version"
+    ],
+    "timeout_seconds": 8,
+    "timed_out": true
+  }
+}

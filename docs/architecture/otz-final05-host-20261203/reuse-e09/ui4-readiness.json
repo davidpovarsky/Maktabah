@@ -1,0 +1,135 @@
+{
+  "schema": "otz-final05-existing-hanlin-ui4-readiness/1",
+  "observed_candidate": "569534cabc4ead20d30d27a10e58fa5ce245c9cf",
+  "unchanged_at": "579a5fdcf65159ad582c9a50974de32f471efbe7",
+  "status": "SOURCE_MAPPED_NOT_EXECUTED",
+  "ui_tests_executed": 0,
+  "new_runner_created": false,
+  "cases": [
+    {
+      "case_id": "HanlinConsumerAcceptanceTests/testOriginalChatDraftReopensAcrossNativeDismissAndAppRestart",
+      "device": "ipad11",
+      "status": "NOT_RUN",
+      "oracle": "Real normal bootstrap; original global Hanlin presentation; actual RTL/multiline editor; original history picker; identical draft and conversation after native dismissal and a changed app PID; no restored credential or automatic empty record."
+    },
+    {
+      "case_id": "HanlinReaderConsumerAcceptanceTests/testOriginalReaderChatReturnsToSameNativeWorkspace",
+      "device": "ipad11",
+      "oracle": "Original real bootstrap mounts the independently selected Otzaria source. Reader toolbar opens one scene-owned canonical chat with explicit model/content boundary; native dismissal restores the same exact source text and locator, scene/profile/group/active tab and complete original document identities.",
+      "status": "NOT_RUN"
+    },
+    {
+      "case_id": "HanlinReaderConsumerAcceptanceTests/testOriginalIPadCurrentWorkReadConsentReopensAndRevokesWithoutSending",
+      "device": "ipad11",
+      "status": "NOT_RUN",
+      "oracle": "Original realUI reader/session, default-OFF current-work consent, real configuration enable/confirm and onDismiss, same saved native conversation/draft, explicit revoke then metadata-only reopening, original reader/workspace preserved, no Send action."
+    },
+    {
+      "case_id": "HanlinReaderConsumerAcceptanceTests/testOriginalPhoneCurrentWorkReadConsentReopensAndRevokesWithoutSending",
+      "device": "iphone",
+      "status": "NOT_RUN",
+      "oracle": "Same original explicit current-work consent/revoke flow on the actual phone reader owner, same saved native conversation/draft and source/workspace, no Send action."
+    }
+  ],
+  "existing_selection_files": {
+    "Scripts/CI/runtime27-debug-hanlin-ipad.inputs.json": {
+      "schema": "otzaria.explicit-debug-selection/1",
+      "device": "ipad11",
+      "case_ids": [
+        "HanlinReaderConsumerAcceptanceTests/testOriginalIPadCurrentWorkReadConsentReopensAndRevokesWithoutSending"
+      ]
+    },
+    "Scripts/CI/runtime27-debug-hanlin-phone.inputs.json": {
+      "schema": "otzaria.explicit-debug-selection/1",
+      "device": "iphone",
+      "case_ids": [
+        "HanlinReaderConsumerAcceptanceTests/testOriginalPhoneCurrentWorkReadConsentReopensAndRevokesWithoutSending"
+      ]
+    }
+  },
+  "original_driver": {
+    "native": "Scripts/CI/runtime27.py",
+    "matrix": "Scripts/CI/run-faithful-ipad-matrix.py",
+    "bounded_debug": "Scripts/CI/runtime27-debug-consumer.py",
+    "bounded_debug_operation": "matrix",
+    "bounded_debug_selection_function": "selection_contract",
+    "actual_declarations": "Maktabah-iOSUITests/HanlinConsumerAcceptanceTests.swift",
+    "nonzero_case_verifier": "Scripts/CI/verify-faithful-xctest.py",
+    "catalog": "docs/hq-integration/runtime27/R27_CASES.json"
+  },
+  "original_build_paths": {
+    "app": "build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app",
+    "result": "build/hq-stage2/result.json",
+    "original_sdk_evidence": "build/hq-stage2/original-editor",
+    "matrix_result": "build/artifacts/faithful-ipad-matrix.json"
+  },
+  "admission": {
+    "current_app_required": "Matching full current application and UI test products; genuine SIMULATOR_BUILD_FOR_REAL_UI_PASS binding to checkout, Source/Vendor/Xcode trees, original package pins, generated project and xctestrun; historical 11301/cancelled build cannot substitute.",
+    "hanlin_sdk_required": "Existing original publisher catalog, successful native_artifacts install and verify-source; e09 source-equivalence alone grants no binary or app admission.",
+    "original_debug_route": "The existing bounded Debug consumer still requires its exact successful_debug_job_scope through original_editor_debug_job_admission.py and original_editor_hosted_admission.py; no replacement producer/job identity was invented.",
+    "apple_context": "Actual macOS/Xcode and matching iOS27 SDK/runtime identifier+build; build receipt xcode/swift/sdk equality and original SDK verification before and after UI.",
+    "data": "Build-time miniTest10; independently derived canonical fixture work/title/locator and original shared database; no smokeBypassBootstrap.",
+    "native_interaction": "Preserve existing cohort, actual HID preparation and Safari prototype oracle whenever original selection_contract requires them; retain screenshots, hierarchies, xcresult and nonzero exact case statuses.",
+    "whole_release": "These four cases belong to Native116. Active Release configurations contain no Hanlin cases; historical native-phase entries inside the Release JSON do not add them. Native116 UI4 and Release acceptance are separate required results.",
+    "provider_scope": "UI4 uses unused form values and sends no model request; the live original provider/continuation selectors have separate original drivers, nonce/credential protections and acceptance."
+  },
+  "exact_current_files": {
+    "Maktabah-iOSUITests/HanlinConsumerAcceptanceTests.swift": {
+      "sha256": "f45b2ea7c03f6b3f55afb73b3f7d311adccadea159d0f32b86583ae9c709f31b",
+      "git_blob": "5134fe9901ca93ef6efe61f263596a7bd7648ebd",
+      "bytes": 77998,
+      "immutable_url": "https://github.com/davidpovarsky/Maktabah/blob/569534cabc4ead20d30d27a10e58fa5ce245c9cf/Maktabah-iOSUITests/HanlinConsumerAcceptanceTests.swift"
+    },
+    "docs/hq-integration/runtime27/R27_CASES.json": {
+      "sha256": "6538c21575ff67d5bfa08f5966968a143407ddec81a9fc51b8b847c84df9c8ed",
+      "git_blob": "874fe0cfc89b211e6bd60cf90a6ab7826e8401e8",
+      "bytes": 200510,
+      "immutable_url": "https://github.com/davidpovarsky/Maktabah/blob/569534cabc4ead20d30d27a10e58fa5ce245c9cf/docs/hq-integration/runtime27/R27_CASES.json"
+    },
+    "Scripts/CI/runtime27.py": {
+      "sha256": "da829d50cbb5461415748f3e2db6e3dd59d7a76dfa2e166f12a77d35be3bdc6b",
+      "git_blob": "3feb6d8bf1b7a4ffb570cb65fd9d66c6cbbc0796",
+      "bytes": 26858,
+      "immutable_url": "https://github.com/davidpovarsky/Maktabah/blob/569534cabc4ead20d30d27a10e58fa5ce245c9cf/Scripts/CI/runtime27.py"
+    },
+    "Scripts/CI/runtime27-debug-consumer.py": {
+      "sha256": "b106d8613f3092b15e595997160272feb4885030f3d9f6edf0e3ddaa7a46ed09",
+      "git_blob": "5ed22d78865a61540c5cd008e51844be4b9ae89a",
+      "bytes": 108763,
+      "immutable_url": "https://github.com/davidpovarsky/Maktabah/blob/569534cabc4ead20d30d27a10e58fa5ce245c9cf/Scripts/CI/runtime27-debug-consumer.py"
+    },
+    "Scripts/CI/runtime27-debug-hanlin-ipad.inputs.json": {
+      "sha256": "5f873eb36f9d458e3c7d4aa2447518e842e21440026875dca173cf747334bb44",
+      "git_blob": "ba9635966ae220b51705c4ea468871c7946a714e",
+      "bytes": 208,
+      "immutable_url": "https://github.com/davidpovarsky/Maktabah/blob/569534cabc4ead20d30d27a10e58fa5ce245c9cf/Scripts/CI/runtime27-debug-hanlin-ipad.inputs.json"
+    },
+    "Scripts/CI/runtime27-debug-hanlin-phone.inputs.json": {
+      "sha256": "66bf7f1d81ae6cf7a6da3ffdb203f29e681a1726de9e136b70f6f3ad6be2c3ff",
+      "git_blob": "fb54608de40048f5aa6f0a067ae046f27be42679",
+      "bytes": 209,
+      "immutable_url": "https://github.com/davidpovarsky/Maktabah/blob/569534cabc4ead20d30d27a10e58fa5ce245c9cf/Scripts/CI/runtime27-debug-hanlin-phone.inputs.json"
+    },
+    "Scripts/CI/runtime27-release-manifest.json": {
+      "sha256": "0a7876e35f8363c55a1ed22ad1ed04dc7981033a251a0afd72c4440873876f66",
+      "git_blob": "3beb26136d07dd433c2a6720a955ba146fde1ccc",
+      "bytes": 64260,
+      "immutable_url": "https://github.com/davidpovarsky/Maktabah/blob/569534cabc4ead20d30d27a10e58fa5ce245c9cf/Scripts/CI/runtime27-release-manifest.json"
+    },
+    "Scripts/CI/verify-faithful-xctest.py": {
+      "sha256": "6a955fea0df8bb0b98ec140dc09c209608497dee7a6d83a5cfacd74bfb8298b7",
+      "git_blob": "0084b85d78c0c9cedd0fbcd12363cec5d39afda1",
+      "bytes": 6009,
+      "immutable_url": "https://github.com/davidpovarsky/Maktabah/blob/569534cabc4ead20d30d27a10e58fa5ce245c9cf/Scripts/CI/verify-faithful-xctest.py"
+    },
+    "Scripts/CI/runtime27_hanlin_source.py": {
+      "sha256": "5902235cdd0ec04e3df8afd27057878b29ffdc05b2717ed1e4956c5d36212829",
+      "git_blob": "09697fd633b69015b30b5e9acd33c3cdc7d25848",
+      "bytes": 6792,
+      "immutable_url": "https://github.com/davidpovarsky/Maktabah/blob/569534cabc4ead20d30d27a10e58fa5ce245c9cf/Scripts/CI/runtime27_hanlin_source.py"
+    }
+  },
+  "recorded_component_toolchain_reference": "../toolchain.json",
+  "recorded_component_toolchain_sha256": "5d3749fdba77aa51d8765a6fbf18a37de1b2184c3aeb66a66432f13d021fe7a0",
+  "scope": "Readiness map only. No App/Simulator/Device/UI/Release/TestFlight execution or success is inferred."
+}

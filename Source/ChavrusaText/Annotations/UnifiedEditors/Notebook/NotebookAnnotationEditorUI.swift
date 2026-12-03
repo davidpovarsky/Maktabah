@@ -11,11 +11,20 @@ struct NotebookAnnotationViewFactory: AnnotationEditorViewFactory {
     let presentationModes = Set(AnnotationEditorPresentationMode.allCases)
 
     func availability(for request: AnnotationEditorViewRequest) -> AnnotationEditorAvailability {
-        guard request.annotation.id != nil else { return .savedNoteRequired }
-        guard request.isReady, let inspected = request.inspected else { return .sourceUnavailable }
+        guard request.isReady else { return .sourceUnavailable }
         do { try request.requireCurrentOwner() }
         catch { return .sourceUnavailable }
         guard presentationModes.contains(request.mode) else { return .unsupportedContent }
+        if request.annotation.id == nil {
+            do {
+                guard let capture = request.captureFirstSaveDraft else { return .draftTransferUnavailable }
+                let draft = try capture()
+                guard draft.id == nil else { return .sourceUnavailable }
+                try NotebookAnnotationProjection.validate(draft.note ?? "")
+                return .available
+            } catch { return .draftTransferUnavailable }
+        }
+        guard let inspected = request.inspected else { return .sourceUnavailable }
         do { try request.validateSavedDraft() }
         catch { return .draftTransferUnavailable }
         do { _ = try NotebookAnnotationProjection.source(in: inspected) }
@@ -25,19 +34,43 @@ struct NotebookAnnotationViewFactory: AnnotationEditorViewFactory {
 
     func makePresentation(for request: AnnotationEditorViewRequest) throws -> AnnotationEditorHostedPresentation {
         try request.requireCurrentOwner()
-        try request.validateSavedDraft()
-        guard availability(for: request) == .available,
-              let inspected = request.inspected, let workspace = request.workspace else {
+        guard availability(for: request) == .available, let workspace = request.workspace else {
             throw NotebookEditorStorageError.unsupportedProjection
         }
         let lifetime = AnnotationLocalEditorLifetime()
-        let source = try AnnotationOriginalEditorSourceObservation(annotation: request.annotation,
-            store: AnnotationStore.shared, workspace: workspace, presentationLifetime: lifetime)
+        if request.annotation.id == nil {
+            guard let capture = request.captureFirstSaveDraft else { throw NotebookEditorError.invalidDraft }
+            let annotation = try capture()
+            let first = try AnnotationStore.shared.prepareFirstAnnotationEditor(annotation: annotation,
+                workspace: workspace, supportedFormats: NotebookAnnotationProjection.supportedFormats)
+            do {
+                let storage = try NotebookAnnotationFirstSaveStorage(first: first) { snapshot in
+                    try first.requireCurrent()
+                    return try Self.savedStorage(annotation: snapshot.annotation, inspected: snapshot,
+                        workspace: workspace, lifetime: lifetime)
+                }
+                let model = NotebookAnnotationEditorPresentation(annotation: first.annotation,
+                    storage: storage, lifetime: lifetime)
+                // Install the actual original draft before custody moves or the
+                // quick sheet disappears. This performs no storage operation.
+                try model.beginUnsaved(storage.draft)
+                return try AnnotationEditorHostedPresentation(editor: editor, request: request,
+                    retireUnopened: { model.retire() }, beginRetainedOpening: { model.beginRetainedOpening() }) {
+                        NotebookAnnotationEditorView(model: model,
+                            retainsModelWhenHidden: request.mode != .fullScreen)
+                    }
+            } catch {
+                lifetime.retire()
+                first.retire()
+                throw error
+            }
+        }
+
+        try request.validateSavedDraft()
+        guard let inspected = request.inspected else { throw NotebookEditorStorageError.unsupportedProjection }
         do {
-            let local = try AnnotationStore.shared.makeLocalAnnotationEditor(annotation: request.annotation,
-                supportedFormats: NotebookAnnotationProjection.supportedFormats)
-            try source.bindLocal(local)
-            let storage = try NotebookAnnotationStorage(local: local, sourceOwner: source, inspected: inspected)
+            let storage = try Self.savedStorage(annotation: request.annotation, inspected: inspected,
+                workspace: workspace, lifetime: lifetime)
             let model = NotebookAnnotationEditorPresentation(annotation: request.annotation,
                 storage: storage, lifetime: lifetime)
             return try AnnotationEditorHostedPresentation(editor: editor, request: request,
@@ -47,10 +80,26 @@ struct NotebookAnnotationViewFactory: AnnotationEditorViewFactory {
                 }
         } catch {
             lifetime.retire()
+            throw error
+        }
+    }
+
+    private static func savedStorage(annotation: Annotation, inspected: AnnotationLocalEditorSnapshot,
+                                     workspace: StudyWorkspaceNavigationAdapter,
+                                     lifetime: AnnotationLocalEditorLifetime) throws -> NotebookAnnotationStorage {
+        let source = try AnnotationOriginalEditorSourceObservation(annotation: annotation,
+            store: AnnotationStore.shared, workspace: workspace, presentationLifetime: lifetime)
+        do {
+            let local = try AnnotationStore.shared.makeLocalAnnotationEditor(annotation: annotation,
+                supportedFormats: NotebookAnnotationProjection.supportedFormats)
+            try source.bindLocal(local)
+            return try NotebookAnnotationStorage(local: local, sourceOwner: source, inspected: inspected)
+        } catch {
             source.retire()
             throw error
         }
     }
+
 }
 
 @MainActor @Observable
@@ -58,7 +107,7 @@ final class NotebookAnnotationEditorPresentation {
     enum Stage { case opening, editing, failed }
     let annotation: Annotation
     let session: NotebookEditorSession
-    let storage: NotebookAnnotationStorage
+    let storage: any NotebookAnnotationEditorStorage
     private let lifetime: AnnotationLocalEditorLifetime
     private(set) var stage: Stage = .opening
     private(set) var message: String?
@@ -67,7 +116,7 @@ final class NotebookAnnotationEditorPresentation {
     private var saveOperation: Task<Void, Never>?
     private var retainedOpening: Task<Void, Never>?
 
-    init(annotation: Annotation, storage: NotebookAnnotationStorage,
+    init(annotation: Annotation, storage: any NotebookAnnotationEditorStorage,
          lifetime: AnnotationLocalEditorLifetime) {
         self.annotation = annotation
         self.storage = storage
@@ -80,7 +129,16 @@ final class NotebookAnnotationEditorPresentation {
     }
 
     var canSave: Bool { !closed && storage.isCurrent && session.canSave }
-    var canClose: Bool { !session.isBusy && !session.hasUnacknowledgedSave && saveOperation == nil }
+    var canClose: Bool { !session.isBusy && !session.hasUnacknowledgedSave
+        && !session.hasUnacknowledgedCreation && saveOperation == nil }
+
+    func beginUnsaved(_ draft: NotebookEditorDraft) throws {
+        guard !started, !closed else { throw NotebookEditorError.busy }
+        try storage.requireCurrent()
+        try session.beginDraft(draft)
+        started = true
+        stage = .editing
+    }
 
     func beginRetainedOpening() {
         guard retainedOpening == nil, !started, !closed else { return }
@@ -94,7 +152,7 @@ final class NotebookAnnotationEditorPresentation {
         guard !started, !closed else { return }
         started = true
         do {
-            try await session.open(documentID: storage.local.annotationUUID.uuidString)
+            try await session.open(documentID: storage.editorDocumentID)
             try storage.requireCurrent()
             stage = .editing
         } catch {
@@ -193,7 +251,8 @@ struct NotebookAnnotationEditorView: View {
                         Text(message).font(.footnote).foregroundStyle(.secondary)
                             .accessibilityIdentifier("annotation-notebook-editor-status")
                     }
-                    if model.session.hasUnacknowledgedSave && !model.session.isBusy
+                    if (model.session.hasUnacknowledgedSave || model.session.hasUnacknowledgedCreation)
+                        && !model.session.isBusy
                         && model.storage.committedWithoutDelivery == nil {
                         Text("The save outcome is unresolved. Keep this draft open and retry when available.",
                              tableName: "UnifiedAnnotationEditors")

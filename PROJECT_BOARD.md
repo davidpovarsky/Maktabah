@@ -303,6 +303,8 @@ The Library query binding now includes the original 29d99 canonical category pre
 
 Integrated four reviewed Scripts/CI postimages over555b: six original Node package-owner/identity literals, the genuine0eb selected14 graph with actual Widget72 support, and two necessary legacy authentication hashes. All32+23 function/class bodies, current SDK99 source-v1 selection/pin, Vendor contents, application/Xcode/test trees and enforcement are preserved. Independent source review10504/e33e52bf6cf3adc9838d2c72c38602c35fc4d64f7971560a414ce1b969a1a5f4; full evidence and remaining gates: docs/hq-integration/20261203-pro03-hanlin-package-graph/HANDOFF.md. The actual committed reader is a separate next operation; current catalog/NodeHost/install/App/native gates remain open. Local source only; UD sole shared-main/release ownership and earlier5c17 offer unchanged.
 
+- OTZ-FINAL-04 original Share lifecycle: joined admitted startup/import/callback/durable receipt before original account close; late UI publication is fenced. Product85d1c1cafaf99bcf1656491f231ddf07a8f04215, fixtures61a4bc8fa648bc7da484e3249d8c741399809bd0. AppleSwift6.4 baseline3PASS6FAIL, corrected9PASS plus8 actual import-drain component controls. Producer callback source binding and full SDK/app/three-application acceptance remain open. See docs/hq-integration/original-editor-share-20261203 (2026-12-03).
+
 
 ## OTZ-FINAL-03 — native extension integration, 2026-12-03
 
