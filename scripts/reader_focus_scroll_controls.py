@@ -55,6 +55,8 @@ struct MockRenderResult {
     var scrolled: [NSRange] = []
     var popupCount = 0
     func scrollRangeToVisible(_ range: NSRange) { scrolled.append(range) }
+    // The native geometry helper is an explicit UIKit boundary in this portable suite.
+    func scrollReaderRangeToVisible(_ range: NSRange) { scrollRangeToVisible(range) }
     func setContentOffset(_ point: CGPoint, animated: Bool) { contentOffset = point }
     func displayedRange(for ann: Annotation) -> NSRange { ann.range }
     __ANNOTATION_SCROLL__

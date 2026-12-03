@@ -265,6 +265,42 @@ class iOSCustomIbarotTextView: UITextView {
         }
     }
 
+    /// Focus original displayed text using TextKit 2's measured geometry.
+    /// UITextView's range API can leave a laid-out TextKit 2 target offscreen.
+    @MainActor
+    func scrollReaderRangeToVisible(_ range: NSRange) {
+        guard range.location >= 0, range.length >= 0,
+              range.location <= textStorage.length,
+              range.length <= textStorage.length - range.location else { return }
+        guard let textLayoutManager else {
+            scrollRangeToVisible(range)
+            return
+        }
+        textLayoutManager.ensureLayout(for: range)
+        guard let start = position(from: beginningOfDocument, offset: range.location) else {
+            scrollRangeToVisible(range)
+            return
+        }
+        let targetRect: CGRect
+        if range.length == 0 {
+            targetRect = caretRect(for: start)
+        } else if let end = position(from: start, offset: range.length),
+                  let selection = textRange(from: start, to: end) {
+            targetRect = firstRect(for: selection)
+        } else {
+            scrollRangeToVisible(range)
+            return
+        }
+        guard !targetRect.isNull, !targetRect.isInfinite,
+              targetRect.origin.x.isFinite, targetRect.origin.y.isFinite,
+              targetRect.width.isFinite, targetRect.height.isFinite,
+              targetRect.width >= 0, targetRect.height > 0 else {
+            scrollRangeToVisible(range)
+            return
+        }
+        scrollRectToVisible(targetRect, animated: false)
+    }
+
     @MainActor
     func highlighAndScrollToAnns(_ ann: Annotation, validating isCurrent: (() -> Bool)? = nil) async {
         guard isCurrent?() ?? true else { return }
@@ -273,7 +309,7 @@ class iOSCustomIbarotTextView: UITextView {
               range.location <= textStorage.length,
               range.length <= textStorage.length - range.location else { return }
         textLayoutManager?.ensureLayout(for: range)
-        scrollRangeToVisible(range)
+        scrollReaderRangeToVisible(range)
         await popupText(for: [range], validating: isCurrent)
     }
 
@@ -1104,7 +1140,7 @@ struct iOSIbarotTextView: UIViewRepresentable {
                 coordinator.lastHandledSearchEventId = event.id
                 if let firstRange = searchRanges.first {
                     textView?.textLayoutManager?.ensureLayout(for: firstRange)
-                    textView?.scrollRangeToVisible(firstRange)
+                    textView?.scrollReaderRangeToVisible(firstRange)
                     await textView?.popupText(for: searchRanges, validating: isCurrentRender)
                 } else if event.isTOC, let tv = textView {
                     let effectiveTopInset = max(tv.adjustedContentInset.top, tv.safeAreaInsets.top)
@@ -1123,7 +1159,7 @@ struct iOSIbarotTextView: UIViewRepresentable {
                           displayedSelected.length <= textView.textStorage.length - displayedSelected.location,
                           coordinator.segmentFocusScroll.consume(ticket) else { return }
                     textView.textLayoutManager?.ensureLayout(for: displayedSelected)
-                    textView.scrollRangeToVisible(displayedSelected)
+                    textView.scrollReaderRangeToVisible(displayedSelected)
                 }
             }
         }
