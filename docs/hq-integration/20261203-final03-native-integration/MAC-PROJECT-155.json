@@ -1,0 +1,49 @@
+{
+  "original_receipt": {
+    "source": "338b328a06f2caaa0b36c40ee88d305523bf634e",
+    "scope": "ACTUAL_MAC_PROJECT_FORMAT_AND_SOURCE_MEMBERSHIP_ONLY",
+    "native_compile": "NOT_RUN",
+    "signed_product_entitlements": "NOT_RUN",
+    "started_utc": "2026-12-03T22:22:09Z",
+    "http_status": 200,
+    "pbx_sha256": "5c8098cc019d8a1919bffe43b2efe60116201804ed12c15c3b7abea2bf98d90d",
+    "plutil": {
+      "exit": 0,
+      "stdout": "/Users/m1/builds/otz-final03-native-20261203/project155-validation/project.pbxproj: OK\n",
+      "stderr": ""
+    },
+    "original_StringExt_targets": [
+      "Maktabah",
+      "Maktabah-Direct",
+      "Maktabah-iOS",
+      "MaktabahAction",
+      "MaktabahShare",
+      "MaktabahSpotlightPreview",
+      "MaktabahSystemIntents"
+    ],
+    "verified_single_helper_targets": [
+      "Maktabah",
+      "Maktabah-Direct",
+      "Maktabah-iOS",
+      "Maktabah-iOSUITests",
+      "MaktabahAction",
+      "MaktabahShare",
+      "MaktabahSpotlightPreview",
+      "MaktabahSystemIntents"
+    ],
+    "target_source_counts": {
+      "Maktabah": 389,
+      "Maktabah-Direct": 389,
+      "Maktabah-iOS": 725,
+      "Maktabah-iOSUITests": 3,
+      "MaktabahAction": 183,
+      "MaktabahShare": 205,
+      "MaktabahSpotlightPreview": 168,
+      "MaktabahSystemIntents": 186
+    },
+    "passed": true,
+    "ended_utc": "2026-12-03T22:22:10Z"
+  },
+  "counts_scope": "Explicit PBXSources entries; synchronized source groups additional.",
+  "scope": "Actual155 helper graph before incoming UnifiedDocuments nine memberships; source-format proof only."
+}
