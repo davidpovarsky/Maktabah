@@ -1,0 +1,94 @@
+{
+  "appleAPIRequests": 0,
+  "base": "4a6c6b83a0a878025dfe192ff6fc628ee36cdf92",
+  "baseTree": "9f06962c7929968eda85bd5fa685f2186acf99e7",
+  "branch": "otz/pro03-main-signing-selection-20261202",
+  "callSites": {
+    "installedAndExplicitProfileUseSameValidator": true,
+    "lines": "859-890",
+    "path": ".github/workflows/ios-testflight.yml"
+  },
+  "candidateUncommitted": true,
+  "changedFunctions": [
+    "validate_main_profile"
+  ],
+  "commitOrPublication": false,
+  "controls": {
+    "green": {
+      "failures": 0,
+      "methods": 15,
+      "path": "green01/RESULT.json",
+      "sha256": "f88016e3a5b06aba39aba795c855250aa9c9338fc94d40c27e107e538cbcacf3"
+    },
+    "red": {
+      "failures": 1,
+      "methods": 1,
+      "path": "red01/RESULT.json",
+      "sha256": "d1a13bc6f6398f887922ca50245682cea38ae102b033a94f9b020b9c936eb2ec"
+    }
+  },
+  "eightOriginalTestMethodBodiesByteEqual": true,
+  "files": [
+    {
+      "beforeSHA256": "b3e2cf2eea6b64d127829adb2b64208f28ead092d167605bc15efa6529c19e9d",
+      "bytes": 9995,
+      "classification": "downstream release CI",
+      "path": "Scripts/CI/existing_ios_signing.py",
+      "sha256": "5ef0a4f8ab4711dadae51c499a27d3d169afda93494155b1d0a97c8d0d19aea2"
+    },
+    {
+      "beforeSHA256": "57a0acedb289694257fafb4365946e4a3cca766fe7b34451fa0518e00e7e451d",
+      "bytes": 15555,
+      "classification": "directly affected original focused control / sanitized fixture",
+      "path": "Tests/HQ/system-integration/signing/test_existing_ios_signing.py",
+      "sha256": "2ea33498d438c7f1e2120c3496cf5c3541756538312efe08af261eed8f479192"
+    },
+    {
+      "beforeSHA256": null,
+      "bytes": 4038,
+      "classification": "directly affected original focused control / sanitized fixture",
+      "path": "Tests/HQ/system-integration/signing/main-profile-associated-domains-20261202.json",
+      "sha256": "9869b1b8854ad35aa6af97f7e7ef9386dd6e039cd4b86a9d4b72d63fcbccd47d"
+    }
+  ],
+  "nativeTests": 0,
+  "observedAt": "2026-12-02T11:23:08.452890+00:00",
+  "originalIntroduction": "22ff243b99419343dabdb5ba873ff66ecaa5a26d",
+  "privateInputs": {
+    "policyClock": "original explicit now argument fixed to actual observation time",
+    "realCMSRetained": false,
+    "realCertificateBytesRetained": false,
+    "testCertificateBytes": "existing synthetic CERT"
+  },
+  "schema": "otz-main-signing-selection-source-v1",
+  "signedAppAcceptance": false,
+  "sourceOwnerHeadUnchanged": "4a6c6b83a0a878025dfe192ff6fc628ee36cdf92",
+  "unchangedDependencies": [
+    {
+      "bytes": 11068,
+      "path": "Scripts/CI/system_signing_policy.py",
+      "sha256": "ab745f6ef207a0d062300c9a9c6bbaf3bc87fc8613bf8f49d8c60248cd0492c5"
+    },
+    {
+      "bytes": 5572,
+      "path": "Scripts/CI/verify-ios-signing-entitlements.py",
+      "sha256": "d1a0698cbf8eaba8f69d994f130274f5f07ecccab4415d8266f225492dcbe25a"
+    },
+    {
+      "bytes": 1114,
+      "path": "Source/ChavrusaText-iOS.entitlements",
+      "sha256": "44f805d3c0cd12b86a9045eba34e9bb641bb0806364530e1e17d52f2d5efea70"
+    }
+  ],
+  "unchangedFunctions": [
+    "command",
+    "identity_fingerprint",
+    "normalize_serial",
+    "inspect_identity",
+    "decode_profile",
+    "original_verifier",
+    "choose_profile",
+    "main"
+  ],
+  "worktree": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-main-signing-selection-20261202"
+}

@@ -1,0 +1,94 @@
+
+*** Signal 4: Backtracing from 0x7e850aec5808... done ***
+
+*** Program crashed: Illegal instruction at 0x00007e850aec5808 ***
+
+Platform: x86_64 Linux (Ubuntu 24.04.5 LTS)
+
+Thread 4 "DispatchWorker" crashed:
+
+0               0x00007e850aec5808 __DISPATCH_WAIT_FOR_QUEUE__ + 344 in libdispatch.so
+1 [ra]          0x00007e850aec5303 _dispatch_sync_f_slow + 194 in libdispatch.so
+2 [ra]          0x00007e850ae81b62 DispatchQueue.sync(execute:) + 145 in libswiftDispatch.so
+3 [ra]          0x00007e850b4785dc bool swift::RefCounts<swift::SideTableRefCountBits>::doDecrementSlow<(swift::PerformDeinit)1>(swift::SideTableRefCountBits, unsigned int) + 171 in libswiftCore.so
+4 [ra] [system] 0x00005a444a9947cf closure #1 in closure #1 in OtzariaSQLiteConnection.read<A>(_:) + 366 in sqlite-stress at //<compiler-generated>
+5 [ra] [thunk]  0x00005a444a9947f6 thunk for @escaping @callee_guaranteed @Sendable () -> () + 21 in sqlite-stress at //<compiler-generated>
+6 [ra]          0x00007e850aec1143 _dispatch_lane_serial_drain + 514 in libdispatch.so
+7 [ra]          0x00007e850aec1a2d _dispatch_lane_invoke + 236 in libdispatch.so
+8 [ra]          0x00007e850aec71b5 _dispatch_worker_thread + 660 in libdispatch.so
+9 [ra]          0x00007e8509c9cb64 <unknown> in libc.so.6
+
+Thread 0 "sqlite-stress":
+
+0      0x00007e8509c455eb <unknown> in libc.so.6
+1 [ra] 0x00007e850aec7788 _dispatch_sigsuspend + 23 in libdispatch.so
+2 [ra] 0x00007e850aec4c59 _dispatch_sig_thread + 8 in libdispatch.so
+3 [ra] 0x00007e8509c99400 <unknown> in libc.so.6
+4 [ra] 0x00007e8509c2a1d6 <unknown> in libc.so.6
+5 [ra] 0x00007e8509c2a28b <unknown> in libc.so.6
+
+Thread 1 "DispatchWorker":
+
+0      0x00007e8509c98e31 <unknown> in libc.so.6
+1 [ra] 0x00007e8509ca4e53 <unknown> in libc.so.6
+2 [ra] 0x00007e850aecec31 _dispatch_sema4_timedwait + 80 in libdispatch.so
+3 [ra] 0x00007e850aec7a21 _dispatch_semaphore_wait_slow + 32 in libdispatch.so
+4 [ra] 0x00007e850aec734e _dispatch_worker_thread + 1069 in libdispatch.so
+5 [ra] 0x00007e8509c9cb64 <unknown> in libc.so.6
+
+Thread 2 "DispatchWorker":
+
+0      0x00007e8509d2a292 <unknown> in libc.so.6
+1 [ra] 0x00007e850aece537 _dispatch_event_loop_drain + 54 in libdispatch.so
+2 [ra] 0x00007e850aec4022 _dispatch_mgr_invoke + 129 in libdispatch.so
+3 [ra] 0x00007e850aec3f8d _dispatch_mgr_thread + 108 in libdispatch.so
+4 [ra] 0x00007e850aec71b5 _dispatch_worker_thread + 660 in libdispatch.so
+5 [ra] 0x00007e8509c9cb64 <unknown> in libc.so.6
+
+Thread 3 "DispatchWorker":
+
+0      0x00007e850b96c440 <unknown> in libsqlite3.so.0.8.6
+1 [ra] 0x00007e850b97a838 <unknown> in libsqlite3.so.0.8.6
+2 [ra] 0x00007e850b9b20b2 <unknown> in libsqlite3.so.0.8.6
+3 [ra] 0x00007e850b9860d5 <unknown> in libsqlite3.so.0.8.6
+4 [ra] 0x00007e850b98650f <unknown> in libsqlite3.so.0.8.6
+5 [ra] 0x00007e850b9865fe <unknown> in libsqlite3.so.0.8.6
+6 [ra] 0x00007e850b979803 <unknown> in libsqlite3.so.0.8.6
+
+
+Registers:
+
+rax 0x0000000080000000  2147483648
+rdx 0x00007e85059fba40  13 00 00 00 00 00 00 00 00 00 00 10 00 00 00 00  ················
+rcx 0xff80002040000000  18410715415203282944
+rbx 0x0000000800000000  34359738368
+rsi 0x00007e85059fba40  13 00 00 00 00 00 00 00 00 00 00 10 00 00 00 00  ················
+rdi 0x0000000000000000  0
+rbp 0x00007e85059fba30  e0 ba 9f 05 85 7e 00 00 03 53 ec 0a 85 7e 00 00  àº···~···Sì··~··
+rsp 0x00007e85059fba00  26 de 23 00 00 00 00 00 20 c6 9f 05 85 7e 00 00  &Þ#····· Æ···~··
+ r8 0x00007e8500008b60  50 bb ee 0a 85 7e 00 00 02 00 00 00 00 00 00 00  P»î··~··········
+ r9 0x0000000000000013  19
+r10 0x00007e84fc001b70  e0 04 00 00 00 00 00 00 84 00 00 00 00 00 00 00  à···············
+r11 0x0000000000000050  80
+r12 0x006000158023de26  27021690108370470
+r13 0x00007e8500008b60  50 bb ee 0a 85 7e 00 00 02 00 00 00 00 00 00 00  P»î··~··········
+r14 0x00007e8500008b60  50 bb ee 0a 85 7e 00 00 02 00 00 00 00 00 00 00  P»î··~··········
+r15 0x0000002000000000  137438953472
+rip 0x00007e850aec5808  0f 0b 49 89 c5 e8 0e f5 ff ff 4c 89 e8 e9 21 ff  ··I·Åè·õÿÿL·èé!ÿ
+
+rflags 0x0000000000010246  ZF PF
+
+cs 0x0033  fs 0x0000  gs 0x0000
+
+
+Images (16 omitted):
+
+0x00005a444a98e000–0x00005a444a9a3c00 4227c909eaae778f6ccbf20568873ccda65aa3f5 sqlite-stress       /mnt/development/projects/itorah-quality-lab-runs/conv-5ee2d430ae46417b9e9d341cd2f1bd15/maktabah-sqlite-f14bc210-r1/build/sqlite-stress
+0x00007e8509c00000–0x00007e8509db0039 8cebda42d140fc2b09639f8b13a5d5f2e617ef09 libc.so.6           /usr/lib/x86_64-linux-gnu/libc.so.6
+0x00007e850ae60000–0x00007e850ae89798 469d5b386dd95951c450b58f5494fc07ed386339 libswiftDispatch.so /mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/lib/swift/linux/libswiftDispatch.so
+0x00007e850ae92000–0x00007e850aeda0d0 3874d40e3b354035874e842e883228a08cf5d450 libdispatch.so      /mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/lib/swift/linux/libdispatch.so
+0x00007e850b000000–0x00007e850b5db5f8 56f61e05e6f135410fb2bd04d992d38eecacbf69 libswiftCore.so     /mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/lib/swift/linux/libswiftCore.so
+0x00007e850b8c8000–0x00007e850b9f2455 018d7a1550616a6cd458ffa3d20abffc98444f9e libsqlite3.so.0.8.6 /usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6
+
+Backtrace took 0.11s
+

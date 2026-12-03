@@ -1,0 +1,11 @@
+test_modified_hq_body_after_original_sdk_verification_cannot_be_captured (__main__.OriginalDebugInputClosureControls.test_modified_hq_body_after_original_sdk_verification_cannot_be_captured) ... ok
+test_original_external_pod_privacy_body_is_not_rejected_as_foreign (__main__.OriginalDebugInputClosureControls.test_original_external_pod_privacy_body_is_not_rejected_as_foreign) ... ok
+test_actual_original_boundaries_capture_complete_bodies_without_acceptance (__main__.OriginalDebugInputCaptureControls.test_actual_original_boundaries_capture_complete_bodies_without_acceptance) ... ok
+test_capture_recheck_refuses_real_header_drift_and_preserves_build_receipt (__main__.OriginalDebugInputCaptureControls.test_capture_recheck_refuses_real_header_drift_and_preserves_build_receipt) ... ok
+test_hosted_capture_failure_cannot_publish_build_pass_or_replace_hq_failure_custody (__main__.OriginalDebugInputCaptureControls.test_hosted_capture_failure_cannot_publish_build_pass_or_replace_hq_failure_custody) ... ok
+test_manifest_paths_and_admission_are_reselected_not_trusted (__main__.OriginalDebugInputCaptureControls.test_manifest_paths_and_admission_are_reselected_not_trusted) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 11.866s
+
+OK

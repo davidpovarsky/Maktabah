@@ -1,0 +1,31 @@
+{
+  "base": "01660f612e88fa2725d52b9b6b5b23937c9a2ba2",
+  "files": [
+    {
+      "path": "Scripts/CI/hq-stage2-focused-apple.py",
+      "bytes": 80255,
+      "sha256": "67d57cb66397add1ea94d20081b6a5ca824cb376295b7f1dd5b02a197ef31831",
+      "base_sha256": "c70f194b26b6639db20541badb29226ac0081a0a7c0eb6b09014c9af16233ac8"
+    },
+    {
+      "path": "Scripts/CI/retain-runtime27-release-evidence.py",
+      "bytes": 36035,
+      "sha256": "ec4e5f9e29bb9818ac2628138c01d1a58a9dfdf5ffe3a959e9369de876372bba",
+      "base_sha256": "6d9884d5bad517a833405f751b982d31f0f3f4bcac4a8ebb755c607999ad1917"
+    },
+    {
+      "path": "Scripts/CI/test-hq-package-alternates.py",
+      "bytes": 11218,
+      "sha256": "3538d33d114f5e0f838ec3f5a4a377abf64294d9d74b00b89fced0e84312d31d",
+      "base_sha256": null
+    },
+    {
+      "path": "Scripts/CI/test-retain-runtime27-release-evidence.py",
+      "bytes": 28316,
+      "sha256": "18a13511a43f18817d9d2c6c1d22d7f3ad860427bf8ab66e5e668fd7fa7fb8f0",
+      "base_sha256": "2d562f1bf5754cfc073a650a5ff202db07d048a15d0f682943d4e76c2b871e09"
+    }
+  ],
+  "tests_executed": false,
+  "native_executed": false
+}

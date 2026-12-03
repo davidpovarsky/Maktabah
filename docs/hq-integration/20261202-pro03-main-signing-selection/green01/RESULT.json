@@ -1,0 +1,65 @@
+{
+  "appleAPIRequests": 0,
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "Tests/HQ/system-integration/signing/test_existing_ios_signing.py"
+  ],
+  "branch": "otz/pro03-main-signing-selection-20261202",
+  "controlScope": "15 focused original-file methods: eight existing guard controls plus seven affected Associated Domains controls; synthetic cert/decoder, original explicit clock input",
+  "cwd": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-main-signing-selection-20261202",
+  "elapsedSeconds": 0.278061,
+  "exitCode": 0,
+  "finishedAt": "2026-12-02T11:19:02.488798+00:00",
+  "head": "4a6c6b83a0a878025dfe192ff6fc628ee36cdf92",
+  "inputs": [
+    {
+      "bytes": 9995,
+      "path": "Scripts/CI/existing_ios_signing.py",
+      "sha256": "5ef0a4f8ab4711dadae51c499a27d3d169afda93494155b1d0a97c8d0d19aea2"
+    },
+    {
+      "bytes": 11068,
+      "path": "Scripts/CI/system_signing_policy.py",
+      "sha256": "ab745f6ef207a0d062300c9a9c6bbaf3bc87fc8613bf8f49d8c60248cd0492c5"
+    },
+    {
+      "bytes": 5572,
+      "path": "Scripts/CI/verify-ios-signing-entitlements.py",
+      "sha256": "d1a0698cbf8eaba8f69d994f130274f5f07ecccab4415d8266f225492dcbe25a"
+    },
+    {
+      "bytes": 15555,
+      "path": "Tests/HQ/system-integration/signing/test_existing_ios_signing.py",
+      "sha256": "2ea33498d438c7f1e2120c3496cf5c3541756538312efe08af261eed8f479192"
+    },
+    {
+      "bytes": 4038,
+      "path": "Tests/HQ/system-integration/signing/main-profile-associated-domains-20261202.json",
+      "sha256": "9869b1b8854ad35aa6af97f7e7ef9386dd6e039cd4b86a9d4b72d63fcbccd47d"
+    },
+    {
+      "bytes": 1114,
+      "path": "Source/ChavrusaText-iOS.entitlements",
+      "sha256": "44f805d3c0cd12b86a9045eba34e9bb641bb0806364530e1e17d52f2d5efea70"
+    }
+  ],
+  "logs": [
+    {
+      "bytes": 0,
+      "path": "stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2626,
+      "path": "stderr.log",
+      "sha256": "cf884208c46852818514e3adf2d969d7af7fdca2514b9352c15ab852f8efaf35"
+    }
+  ],
+  "nativeTests": 0,
+  "phase": "GREEN_CANDIDATE01",
+  "platform": "Linux-7.0.0-1018-gcp-x86_64-with-glibc2.39",
+  "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "schema": "otz-main-signing-selection-control-v1",
+  "startedAt": "2026-12-02T11:19:02.210731+00:00"
+}

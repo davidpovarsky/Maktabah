@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import fnmatch
 import hashlib
 import importlib.util
 import io
@@ -108,6 +109,20 @@ def validate_main_profile(profile: dict, declared: dict, identity: dict, team: s
             original.require_app_groups("App Store profile", profile["Entitlements"])
     except SystemExit as error:
         raise SigningError(captured.getvalue().strip() or "Original profile entitlement check failed") from error
+    key = "com.apple.developer.associated-domains"
+    if key in declared:
+        domains = declared[key]
+        require(isinstance(domains, list) and all(isinstance(x, str) and x for x in domains),
+                "Main target " + key + " must be a string array")
+        if domains:
+            allowed = profile["Entitlements"].get(key, [])
+            # Original profiles can authorize services with a scalar wildcard.
+            if isinstance(allowed, str):
+                allowed = [allowed]
+            require(isinstance(allowed, list) and all(isinstance(x, str) and x for x in allowed),
+                    "App Store profile has malformed " + key)
+            require(all(any(fnmatch.fnmatchcase(domain, pattern) for pattern in allowed) for domain in domains),
+                    "App Store profile does not authorize source-declared " + key)
     return record
 
 

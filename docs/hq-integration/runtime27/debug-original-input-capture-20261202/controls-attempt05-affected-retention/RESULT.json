@@ -1,0 +1,41 @@
+{
+  "api_execution": false,
+  "command": [
+    "python3",
+    "-B",
+    "Scripts/CI/test-retain-runtime27-release-evidence.py",
+    "OriginalDebugCaptureRetentionControls.test_exact_debug_capture_adds_bodies_once_and_keeps_real_stream_and_no_credit",
+    "OriginalDebugCaptureRetentionControls.test_streamed_body_mutation_refuses_final_capture_binding_and_index"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-input-capture-20261202",
+  "elapsed_seconds": 3.233267995994538,
+  "end": "2026-12-02T12:38:09.803914+00:00",
+  "exit_code": 0,
+  "logs": {
+    "stderr.log": {
+      "bytes": 502,
+      "sha256": "a8a2cf7de784e6fb839924a549f04b3ecfb3b45ea835468320ebe9b3ee7d0909"
+    },
+    "stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "native_execution": false,
+  "source_after": {
+    "Scripts/CI/otzaria-miniapps-native.py": "ad916998d234504b487f765a07cde2c18b30847678fc1afa037081feb291dee2",
+    "Scripts/CI/retain-runtime27-release-evidence.py": "45f2ff2edeacc71bf207ec9aa87dee9241f39f3e8b5e2eedf341eac8641b6ba9",
+    "Scripts/CI/runtime27-debug-consumer.py": "9dcaa798599feaea217b06b41ddd6aa2987499d0720312d74053d37f7e5ce0db",
+    "Scripts/CI/test-retain-runtime27-release-evidence.py": "3919103547ed93eb63fefa6f93343c5b0c1b044c58432b41528f89c674e7a2b3",
+    "Scripts/CI/test-runtime27-debug-consumer.py": "53e4c48ab127a9c888b5857e4f6edf871ccca65f6839123bdd294cdf04941052"
+  },
+  "source_before": {
+    "Scripts/CI/otzaria-miniapps-native.py": "ad916998d234504b487f765a07cde2c18b30847678fc1afa037081feb291dee2",
+    "Scripts/CI/retain-runtime27-release-evidence.py": "45f2ff2edeacc71bf207ec9aa87dee9241f39f3e8b5e2eedf341eac8641b6ba9",
+    "Scripts/CI/runtime27-debug-consumer.py": "9dcaa798599feaea217b06b41ddd6aa2987499d0720312d74053d37f7e5ce0db",
+    "Scripts/CI/test-retain-runtime27-release-evidence.py": "3919103547ed93eb63fefa6f93343c5b0c1b044c58432b41528f89c674e7a2b3",
+    "Scripts/CI/test-runtime27-debug-consumer.py": "53e4c48ab127a9c888b5857e4f6edf871ccca65f6839123bdd294cdf04941052"
+  },
+  "start": "2026-12-02T12:38:06.570652+00:00",
+  "tests_selected": "2 affected actual stream/end-to-end binding methods only; other four retainer controls reused"
+}

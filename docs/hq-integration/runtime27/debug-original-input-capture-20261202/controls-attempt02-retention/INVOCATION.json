@@ -1,0 +1,21 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "Scripts/CI/test-retain-runtime27-release-evidence.py",
+    "OriginalDebugCaptureRetentionControls"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-input-capture-20261202",
+  "start": "2026-12-02T12:25:26.868952+00:00",
+  "uid": 1000,
+  "source": {
+    "Scripts/CI/otzaria-miniapps-native.py": "ad916998d234504b487f765a07cde2c18b30847678fc1afa037081feb291dee2",
+    "Scripts/CI/retain-runtime27-release-evidence.py": "45f2ff2edeacc71bf207ec9aa87dee9241f39f3e8b5e2eedf341eac8641b6ba9",
+    "Scripts/CI/runtime27-debug-consumer.py": "9e92afd8d35c690d010dd83de746d80c353517343f8f3ee3910ca6c3a90a2ead",
+    "Scripts/CI/test-retain-runtime27-release-evidence.py": "3919103547ed93eb63fefa6f93343c5b0c1b044c58432b41528f89c674e7a2b3",
+    "Scripts/CI/test-runtime27-debug-consumer.py": "1f5288b36f3f5ce7369de4ef1492ef90e68bfe15ac27c9d73ee6e251026540b9"
+  },
+  "scope": "NEW_PORTABLE_CAPTURE_RETENTION_BOUNDARIES_ONLY",
+  "native": false,
+  "api": false
+}

@@ -1,0 +1,67 @@
+{
+  "started_at": "2026-12-02T14:46:46.515537+00:00",
+  "source": {
+    "runtime27_release_handoff.py": {
+      "bytes": 27754,
+      "sha256": "5171e64715c08a3e05fa22c66ef78c7481c56ffd9cb94c0584b92a5a6480aceb"
+    },
+    "runtime27_release_private_handoff.py": {
+      "bytes": 50802,
+      "sha256": "c10ea4d3ffa08361166a42ab8f90f71921a620703f1c3ac8e07af61796ab767c"
+    },
+    "original_editor_mac_projection.py": {
+      "bytes": 15600,
+      "sha256": "8829de1d86bd306effd38327279e2b9e39aa58e303ce9c5094642b40000234e1"
+    },
+    "hq-original-editor-distribution.py": {
+      "bytes": 74534,
+      "sha256": "8c4d19f0cebc725ffe6f5cadd1c5345ed37450f3dd782954d791d0a6d2ba0ea3"
+    },
+    "runtime27-debug-consumer.py": {
+      "bytes": 106879,
+      "sha256": "acb3c3c779bfe26264fe3ca974a353d2d9d5b2c14ff64a03721079df05f646ad"
+    },
+    "test-runtime27-release-handoff.py": {
+      "bytes": 27019,
+      "sha256": "94420ad5187dd1097978a5ba88a18434d82e3dd8ed76bfb08277da1fc8c5484a"
+    },
+    "test-runtime27-private-handoff.py": {
+      "bytes": 36879,
+      "sha256": "4490722db33b68f87fa3bedaa35efe54656761a57cec7f57335fec297437fe95"
+    },
+    "test-runtime27-debug-consumer.py": {
+      "bytes": 115731,
+      "sha256": "f75538967889d45710061349a1aa396cc9c41ab33de0393cd8dd632d1aaf1707"
+    },
+    "test-retain-runtime27-release-evidence.py": {
+      "bytes": 38178,
+      "sha256": "b0aa7cf4379bdc05f2a050e41d613c3e4c557b2799879e6cf3938ec044d847a8"
+    }
+  },
+  "groups": [
+    {
+      "label": "original-source-r4",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "Scripts/CI/test-runtime27-debug-consumer.py",
+        "ImportedOriginalSourcePreflightControls"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-original-import-20261202/build/debug-original-import-20261202/controls-attempt05-source-preflight/original-source-r4.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-original-import-20261202/build/debug-original-import-20261202/controls-attempt05-source-preflight/original-source-r4.stderr",
+        "bytes": 1010,
+        "sha256": "987b0fb6cba0fb8e50da76e885fc44c0287a20012565e88e9020b77fa197dfd6"
+      },
+      "tail": "test_changed_tracked_source_or_original_sdk_refuses_without_initializing_or_rewriting (__main__.ImportedOriginalSourcePreflightControls.test_changed_tracked_source_or_original_sdk_refuses_without_initializing_or_rewriting) ... ok\ntest_consumer_preparation_refuses_missing_packages_before_context_or_native_dispatch (__main__.ImportedOriginalSourcePreflightControls.test_consumer_preparation_refuses_missing_packages_before_context_or_native_dispatch) ... ok\ntest_missing_dirty_or_wrong_revision_package_refuses_before_hanlin_or_native (__main__.ImportedOriginalSourcePreflightControls.test_missing_dirty_or_wrong_revision_package_refuses_before_hanlin_or_native) ... ok\ntest_real_original_source_package_and_hanlin_verifiers_preserve_producer_and_output_context (__main__.ImportedOriginalSourcePreflightControls.test_real_original_source_package_and_hanlin_verifiers_preserve_producer_and_output_context) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 6.427s\n\nOK\n"
+    }
+  ],
+  "scope": "ACTUAL_PORTABLE_ORIGINAL_FUNCTIONS_EXPLICIT_SERVICE_APPLE_DOUBLES_NO_NATIVE",
+  "finished_at": "2026-12-02T14:46:54.987724+00:00",
+  "source_unchanged": true
+}

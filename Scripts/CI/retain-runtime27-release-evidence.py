@@ -16,6 +16,8 @@ import runpy
 import shutil
 import stat
 import subprocess
+import sys
+import time
 
 REPOSITORY = 'davidpovarsky/Maktabah'
 ROOT = Path(__file__).resolve().parents[2]
@@ -38,6 +40,8 @@ DEBUG_ADMISSION = 'Scripts/CI/original-editor-hosted-debug-job-38d21777.inputs.j
 DEBUG_CONSUMER = 'Scripts/CI/runtime27-debug-consumer.py'
 DEBUG_METADATA = 'build/original-editor-hosted-metadata'
 DEBUG_PRODUCTS = 'build/DerivedData/Build/Products'
+DRAFT_VISIBILITY_ROUNDS = 3
+DRAFT_VISIBILITY_PAUSE_SECONDS = 2
 
 
 def require(value, reason):
@@ -232,8 +236,8 @@ def identity(root, environment, run, jobs, event):
             'runtime27_mode': 'release', 'handoff_transport': 'private-release-assets', 'execution_inputs': execution}
 
 
-def inventory(root, transport, *, debug_build=False):
-    """Select explicit raw-evidence roots; never the success handoff or build caches."""
+def inventory_members(root, transport, specifications):
+    """Original raw member checks, also used by the finite Debug input capture."""
     result = {}
 
     def add(path, allowed, recurse):
@@ -262,6 +266,19 @@ def inventory(root, transport, *, debug_build=False):
             for child in sorted(path.iterdir()):
                 add(child, allowed, True)
 
+    for path, allowed, recurse in specifications:
+        add(path, allowed, recurse)
+    require(any(row['kind'] == 'file' for row in result.values()), 'No original R27 output exists to retain')
+    return result
+
+
+def inventory(root, transport, *, debug_build=False, debug_members=None):
+    """Select original raw roots and, only in Debug, already validated exact input members."""
+    specifications = []
+
+    def add(path, allowed, recurse):
+        specifications.append((path, allowed, recurse))
+
     roots = [root / 'build/artifacts', *(root / 'build/hq-stage2' / name for name in HQ_EVIDENCE)]
     if debug_build:
         roots += [root / DEBUG_METADATA,
@@ -271,7 +288,11 @@ def inventory(root, transport, *, debug_build=False):
         if path.exists() or path.is_symlink():
             require(path.is_dir() and not path.is_symlink() and path.resolve() == path,
                     'Original R27 evidence root is aliased or not a directory')
-            add(path, path, True)
+            # Only a freshly re-selected complete original Debug product closure
+            # may carry an alias between its included product roots.
+            product = root / DEBUG_PRODUCTS
+            allowed = product if debug_build and debug_members and path.is_relative_to(product) else path
+            add(path, allowed, True)
     if debug_build:
         products = root / DEBUG_PRODUCTS
         runs = list(products.glob('Maktabah-iOS_iphonesimulator*-arm64.xctestrun'))
@@ -286,7 +307,13 @@ def inventory(root, transport, *, debug_build=False):
             if path.suffix in transport.HQ_SUFFIXES:
                 require(path.is_file() and not path.is_symlink(), 'HQ diagnostic must be a regular direct file')
                 add(path, hq, False)
-    require(any(row['kind'] == 'file' for row in result.values()), 'No original R27 output exists to retain')
+    result = inventory_members(root, transport, specifications)
+    if debug_members is not None:
+        require(debug_build, 'Debug input capture cannot widen Release retention')
+        for name, row in debug_members.items():
+            require(row.get('path') == name and (name not in result or result[name] == row),
+                    'Captured Debug input differs from the original retained member')
+            result[name] = row
     return result
 
 
@@ -344,21 +371,98 @@ def debug_product_binding(root, entries, context):
     return result
 
 
-def create_draft(api, context, tag, transport):
-    require(not any(row.get('tag_name') == tag for row in api.paged('repos/' + REPOSITORY + '/releases')),
-            'This R27 source/run/attempt/job draft already exists; replacement is forbidden')
-    require(api.request('repos/' + REPOSITORY + '/commits/' + context['source_sha']).get('sha') == context['source_sha'],
-            'Exact R27 source is not published in its owned repository')
-    value = api.request('repos/' + REPOSITORY + '/releases', 'POST',
-                        {'tag_name': tag, 'target_commitish': context['source_sha'], 'name': tag,
-                         'draft': True, 'prerelease': False, 'generate_release_notes': False,
-                         'body': ('Private observed original Debug build evidence. Retention grants no native or release acceptance.'
-                                  if context['runtime27_mode'] == DEBUG_MODE else
-                                  'Private observed original R27 Release evidence. Retention grants no native or release acceptance.')})
-    transport.release_guard(value, context, tag)
-    require(sum(row.get('tag_name') == tag for row in api.paged('repos/' + REPOSITORY + '/releases')) == 1,
-            'Concurrent R27 draft creation is ambiguous')
-    return value['id']
+def debug_input_binding(root, context):
+    """A missing/refused capture preserves raw failure custody, never extra-path authority."""
+    result = {'status': 'NO_ORIGINAL_DEBUG_INPUT_CAPTURE', 'import_admission': False,
+              'native_acceptance': False, 'successful_product_usability_inferred': False}
+    name = 'build/artifacts/runtime27-debug-consumer/build/RESULT.json'
+    try:
+        path = root / name
+        if not path.exists():
+            return result, None
+        require(path.is_file() and not path.is_symlink() and path.resolve() == path,
+                'Original Debug result is missing or aliased')
+        report = json.loads(path.read_bytes())
+        if report.get('status') != 'ORIGINAL_DEBUG_APP_AND_UI_BUILD_ONLY_PASS':
+            result['status'] = 'ORIGINAL_BUILD_FAILED_OR_INCOMPLETE_NO_INPUT_ADMISSION'
+            return result, None
+        if 'original_debug_input_capture' not in report:
+            return result, None
+        original = runpy.run_path(str(root / DEBUG_CONSUMER))
+        value = original['validate_original_debug_input_capture'](root, context, report)
+        result.update(status='EXACT_ORIGINAL_DEBUG_INPUT_CAPTURE_RESELECTED',
+                      capture=report['original_debug_input_capture'],
+                      original_result_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+                      member_count=len(value['snapshot']['members']))
+        return result, value['snapshot']['members']
+    except (OSError, ValueError, KeyError, TypeError, RuntimeError, subprocess.CalledProcessError) as error:
+        result.update(status='ORIGINAL_DEBUG_INPUT_CAPTURE_REFUSED',
+                      error={'type': type(error).__name__, 'message': str(error)})
+        return result, None
+
+
+def create_draft(api, context, tag, transport, *, observations=None):
+    observations = observations if observations is not None else []
+
+    def begin(operation, **details):
+        row = {'operation': operation, 'at_utc': datetime.now(timezone.utc).isoformat(), **details}
+        observations.append(row)
+        return row
+
+    def complete_list(row):
+        values = api.paged('repos/' + REPOSITORY + '/releases')
+        require(isinstance(values, list) and all(isinstance(value, dict) and type(value.get('id')) is int
+                and value['id'] > 0 for value in values), 'R27 release list is malformed')
+        ids = [value['id'] for value in values]
+        matches = [value for value in values if value.get('tag_name') == tag]
+        row.update(release_count=len(values), release_ids=ids, matching_count=len(matches),
+                   matching_ids=[value['id'] for value in matches], matching_rows=matches)
+        require(len(set(ids)) == len(ids), 'R27 complete release list repeats an identity')
+        if 'created_id' in row:
+            for value in values:
+                if value['id'] == row['created_id']:
+                    transport.release_guard(value, context, tag, row['created_id'])
+        return matches
+
+    try:
+        row = begin('existing-draft-list')
+        require(not complete_list(row),
+                'This R27 source/run/attempt/job draft already exists; replacement is forbidden')
+        row = begin('published-source-get')
+        value = api.request('repos/' + REPOSITORY + '/commits/' + context['source_sha'])
+        row['observed_sha'] = value.get('sha')
+        require(value.get('sha') == context['source_sha'], 'Exact R27 source is not published in its owned repository')
+        row = begin('single-draft-post', post_attempted=True)
+        value = api.request('repos/' + REPOSITORY + '/releases', 'POST',
+                            {'tag_name': tag, 'target_commitish': context['source_sha'], 'name': tag,
+                             'draft': True, 'prerelease': False, 'generate_release_notes': False,
+                             'body': ('Private observed original Debug build evidence. Retention grants no native or release acceptance.'
+                                       if context['runtime27_mode'] == DEBUG_MODE else
+                                       'Private observed original R27 Release evidence. Retention grants no native or release acceptance.')})
+        row['response'] = value
+        transport.release_guard(value, context, tag)
+        release_id = value['id']
+        # Only an empty complete list may receive another observation. Each
+        # request keeps the original transport's 120-second timeout; this is a
+        # three-round bound, not a shorter wall-clock promise across pagination.
+        for attempt in range(1, DRAFT_VISIBILITY_ROUNDS + 1):
+            row = begin('created-draft-get', round=attempt, created_id=release_id)
+            current = api.request('repos/' + REPOSITORY + '/releases/' + str(release_id))
+            row['response'] = current
+            transport.release_guard(current, context, tag, release_id)
+            row = begin('created-draft-complete-list', round=attempt, created_id=release_id)
+            matches = complete_list(row)
+            require(len(matches) <= 1, 'Concurrent R27 draft creation is ambiguous')
+            if matches:
+                require(matches[0]['id'] == release_id, 'Complete R27 list selects a foreign created draft')
+                transport.release_guard(matches[0], context, tag, release_id)
+                return release_id
+            if attempt < DRAFT_VISIBILITY_ROUNDS:
+                time.sleep(DRAFT_VISIBILITY_PAUSE_SECONDS)
+        raise RuntimeError('Created R27 draft remained invisible after the bounded complete-list observations')
+    except Exception as error:
+        row['error'] = {'type': type(error).__name__, 'message': str(error)}
+        raise
 
 
 def observe(api, environment):
@@ -403,18 +507,41 @@ def retain(root, environment, api, event, transport):
     directory = root / ('build/private-runtime27-debug-retention' if debug_build else 'build/private-runtime27-release-retention') / prefix
     require(not directory.exists() and directory.resolve(strict=False) == directory,
             'R27 retention workspace must be fresh and owned')
-    entries = inventory(root, transport, debug_build=True) if debug_build else inventory(root, transport)
+    input_binding, debug_members = debug_input_binding(root, context) if debug_build else (None, None)
+    entries = inventory(root, transport, debug_build=True, debug_members=debug_members) if debug_build else inventory(root, transport)
     directory.mkdir(parents=True)
     transport.write_new(directory / 'SOURCE_INPUTS.json',
                         {'context': context, 'observed_run': observed_run, 'observed_jobs': observed_jobs, 'files': entries})
     capacity = debug_retention_capacity(root, directory, entries, transport) if debug_build else None
     product_binding = debug_product_binding(root, entries, context) if debug_build else None
-    release_id = create_draft(api, context, prefix, transport)
+    draft_observations = []
+    try:
+        release_id = create_draft(api, context, prefix, transport, observations=draft_observations)
+    except Exception as error:
+        failure = {'status': 'DRAFT_CREATION_REFUSED', 'source_sha': context['source_sha'], 'tag_name': prefix,
+                   'observation_round_limit': DRAFT_VISIBILITY_ROUNDS,
+                   'observations': draft_observations,
+                   'error': {'type': type(error).__name__, 'message': str(error)}}
+        # This also reaches the original job log if private retention cannot
+        # start. No credential value is part of the observed GitHub metadata.
+        print(json.dumps({**{key: value for key, value in failure.items() if key != 'observations'},
+                          'observations': [{key: value for key, value in row.items() if key in
+                                            ('operation', 'round', 'created_id', 'matching_count',
+                                             'matching_ids', 'post_attempted', 'error')}
+                                           for row in draft_observations]}), file=sys.stderr, flush=True)
+        transport.write_new(directory / 'DRAFT_CREATION.json', failure)
+        raise
+    transport.write_new(directory / 'DRAFT_CREATION.json',
+                        {'status': 'SINGLE_CREATED_DRAFT_VISIBLE', 'source_sha': context['source_sha'],
+                         'tag_name': prefix, 'created_id': release_id,
+                         'observation_round_limit': DRAFT_VISIBILITY_ROUNDS, 'observations': draft_observations})
     publisher = transport.Publisher(api, context, prefix, release_id)
     transport.write_new(directory / 'DRAFT.json', publisher.current())
     parts = transport.Parts(directory, prefix, publisher)
     transport.archive(root, entries, parts)
-    final_entries = inventory(root, transport, debug_build=True) if debug_build else inventory(root, transport)
+    final_input_binding, final_members = debug_input_binding(root, context) if debug_build else (None, None)
+    require(final_input_binding == input_binding, 'Original Debug input capture changed during retention')
+    final_entries = inventory(root, transport, debug_build=True, debug_members=final_members) if debug_build else inventory(root, transport)
     require(final_entries == entries, 'Original R27 output closure changed during retention')
     final_run, final_jobs = observe(api, environment)
     require(identity(root, environment, final_run, final_jobs, event) == context,
@@ -426,7 +553,8 @@ def retain(root, environment, api, event, transport):
                'producer_kind': 'github-actions', 'artifact_kind': 'private-release-asset', **context,
                'authenticated_run_before': observed_run, 'authenticated_run_after': final_run,
                'authenticated_jobs_before': observed_jobs, 'authenticated_jobs_after': final_jobs,
-               'release_id': release_id, 'tag_name': prefix, 'target_commitish': context['source_sha'],
+                'release_id': release_id, 'tag_name': prefix, 'target_commitish': context['source_sha'],
+                'draft_creation_observations': draft_observations,
                'draft': True, 'published_at': None, 'archive_format': 'tar.gz.split',
                'parts': parts.parts, 'compressed_bytes': parts.position, 'compressed_sha256': parts.hash.hexdigest(),
                'files': entries, 'regular_files': sum(row['kind'] == 'file' for row in entries.values()),
@@ -440,9 +568,11 @@ def retain(root, environment, api, event, transport):
     if debug_build:
         closure.update(retention_capacity=capacity, successful_product_usability_inferred=False,
                        original_product_binding=product_binding,
+                        original_input_capture=input_binding,
                        product_fingerprint_source='build/artifacts/runtime27-debug-consumer/build/RESULT.json',
                        selection=closure['selection'] + ['Original hosted SDK metadata',
-                           'Exact original App/UI runner and arm64 xctestrun; partial products remain raw failure evidence'],
+                            'Exact original App/UI runner and arm64 xctestrun; partial products remain raw failure evidence',
+                            'Only re-selected exact original Debug preparation and complete referenced-product inputs'],
                        excluded=['Other DerivedData and general build caches', 'SDK distribution/assets',
                                  'build/private-runtime27-debug-retention', 'Credentials and source-control state'])
     index = directory / (prefix + '-INDEX.json')

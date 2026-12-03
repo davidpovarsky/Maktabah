@@ -91,6 +91,19 @@ class ArchiveFixture(unittest.TestCase):
 
 
 class ArchiveTests(ArchiveFixture):
+    def test_release_extra_member_field_still_refuses_full_original_row(self):
+        self.pack()
+        name = self.receipt["members"][0]["path"]
+        for rows in (self.receipt["members"], self.receipt["products"]):
+            for row in rows:
+                if row["path"] == name:
+                    row["unexpected_receipt_field"] = True
+        # Original envelope validation permits this; original restored full-row
+        # equality is the independent refusal that the factoring must preserve.
+        handoff.validate_receipt(self.receipt, self.context, "build", self.receipt["archive"]["sha256"])
+        with self.assertRaisesRegex(ValueError, "Restored member|replace different"):
+            self.extract()
+
     def test_roundtrip_retains_every_byte_mode_and_original_plist(self):
         before = self.test_run.read_bytes()
         self.pack()
@@ -411,6 +424,79 @@ class ProvenanceTests(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError, "Missing pinned original menu source witnesses"):
                         handoff.reviewed_driver_inputs(Path("unused-synthetic-root"))
                     self.assertEqual(capture.call_count, 1)
+
+
+
+class ObservedDebugArchiveControls(unittest.TestCase):
+    def setUp(self):
+        import runpy
+        import runtime27_release_private_handoff as private
+        self.private = private
+        self.temporary = tempfile.TemporaryDirectory(prefix="observed-archive-control-")
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name).resolve()
+        write(self.root / "Pods/Original/header.h", b"Original archive-control body\n")
+        (self.root / "Pods/Original/alias.h").symlink_to("header.h")
+        retained = runpy.run_path(str(Path(__file__).with_name("retain-runtime27-release-evidence.py")))
+        transport = type("OriginalTransport", (), {"credential_name": staticmethod(private.PRIMITIVES["credential_name"]),
+                                                   "digest": staticmethod(handoff.digest)})
+        self.rows = retained["inventory_members"](self.root, transport, [(self.root / "Pods/Original", self.root, True)])
+        class Sink(io.BytesIO):
+            def finish_part(self):
+                pass
+        self.buffer = Sink()
+        private.PRIMITIVES["archive"](self.root, self.rows, self.buffer)
+        self.raw = self.buffer.getvalue()
+
+    def test_real_raw_member_times_preserve_provenance_without_requiring_consumer_inode(self):
+        target = self.root / "destination"
+        target.mkdir()
+        with tarfile.open(fileobj=io.BytesIO(self.raw), mode="r:gz") as archive:
+            members, expected = handoff.verify_archive_members(archive, list(self.rows.values()),
+                path_validator=self.private.debug_path, observed_mtime=True)
+            handoff.restore_archive_members(target, archive, members, expected, path_validator=self.private.debug_path,
+                                            observed_metadata=True)
+        for name, row in self.rows.items():
+            self.assertEqual(handoff.member_record(target, target / name, path_validator=self.private.debug_path),
+                             handoff.portable_member(row))
+            self.assertNotEqual((target / name).lstat().st_ino, row["inode"])
+        with self.assertRaises(ValueError):
+            handoff.safe_relative("Pods/Original/header.h")  # Original Release remains unchanged.
+
+    def test_debug_observed_projection_preserves_undeclared_field_refusal(self):
+        changed = copy.deepcopy(self.rows)
+        changed["Pods/Original/header.h"]["unreviewed_field"] = True
+        target = self.root / "undeclared"
+        target.mkdir()
+        with tarfile.open(fileobj=io.BytesIO(self.raw), mode="r:gz") as archive:
+            members, expected = handoff.verify_archive_members(archive, list(changed.values()),
+                path_validator=self.private.debug_path, observed_mtime=True)
+            with self.assertRaisesRegex(ValueError, "Restored member"):
+                handoff.restore_archive_members(target, archive, members, expected,
+                    path_validator=self.private.debug_path, observed_metadata=True)
+
+    def test_raw_time_special_type_and_credential_paths_refuse_before_restoration(self):
+        changed = copy.deepcopy(self.rows)
+        changed["Pods/Original/header.h"]["mtime_ns"] += 10**9
+        with tarfile.open(fileobj=io.BytesIO(self.raw), mode="r:gz") as archive, \
+                self.assertRaisesRegex(ValueError, "time/inode"):
+            handoff.verify_archive_members(archive, list(changed.values()),
+                path_validator=self.private.debug_path, observed_mtime=True)
+        for name in (".git/config", "Pods/.xcode.env", "Pods/AuthKey_private.p8", "../outside"):
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                self.private.debug_path(name)
+        modified = io.BytesIO()
+        with tarfile.open(fileobj=io.BytesIO(self.raw), mode="r:gz") as archive, \
+                tarfile.open(fileobj=modified, mode="w:gz") as output:
+            for member in archive.getmembers():
+                body = archive.extractfile(member).read() if member.isfile() else None
+                if member.isfile():
+                    member.type, member.size, member.linkname = tarfile.LNKTYPE, 0, "Pods/Original/alias.h"
+                    body = None
+                output.addfile(member, io.BytesIO(body) if body is not None else None)
+        with tarfile.open(fileobj=io.BytesIO(modified.getvalue()), mode="r:gz") as archive, self.assertRaises(ValueError):
+            handoff.verify_archive_members(archive, list(self.rows.values()),
+                path_validator=self.private.debug_path, observed_mtime=True)
 
 
 if __name__ == "__main__":

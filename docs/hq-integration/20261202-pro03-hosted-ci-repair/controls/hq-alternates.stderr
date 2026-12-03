@@ -1,0 +1,21 @@
+test_already_canonical_readonly_bytes_are_true_noop_with_metadata_preserved (__main__.PackageAlternates.test_already_canonical_readonly_bytes_are_true_noop_with_metadata_preserved) ... ok
+test_captured_alternate_alias_drift_is_refused (__main__.PackageAlternates.test_captured_alternate_alias_drift_is_refused) ... ok
+test_captured_alternate_drift_is_refused (__main__.PackageAlternates.test_captured_alternate_drift_is_refused) ... ok
+test_captured_head_drift_is_refused (__main__.PackageAlternates.test_captured_head_drift_is_refused) ... ok
+test_crlf_is_not_misreported_as_byte_equal_by_text_normalization (__main__.PackageAlternates.test_crlf_is_not_misreported_as_byte_equal_by_text_normalization) ... ok
+test_dirty_package_is_still_refused_by_original_postflight (__main__.PackageAlternates.test_dirty_package_is_still_refused_by_original_postflight) ... ok
+test_foreign_object_store_is_not_admitted (__main__.PackageAlternates.test_foreign_object_store_is_not_admitted) ... ok
+test_genuine_legacy_relocation_preserves_original_pin_and_clean_source (__main__.PackageAlternates.test_genuine_legacy_relocation_preserves_original_pin_and_clean_source) ... ok
+test_nested_repository_reference_is_refused (__main__.PackageAlternates.test_nested_repository_reference_is_refused) ... ok
+test_new_nested_foreign_reference_after_capture_is_refused (__main__.PackageAlternates.test_new_nested_foreign_reference_after_capture_is_refused) ... ok
+test_nonlegacy_current_reference_keeps_original_no_write_behavior (__main__.PackageAlternates.test_nonlegacy_current_reference_keeps_original_no_write_behavior) ... ok
+test_required_readonly_relocation_refuses_without_permission_workaround (__main__.PackageAlternates.test_required_readonly_relocation_refuses_without_permission_workaround) ... ok
+test_symlink_alternate_is_refused_without_following_it (__main__.PackageAlternates.test_symlink_alternate_is_refused_without_following_it) ... ok
+test_unverified_archive_refuses_before_any_update (__main__.PackageAlternates.test_unverified_archive_refuses_before_any_update) ... ok
+test_writable_already_canonical_file_is_not_rewritten (__main__.PackageAlternates.test_writable_already_canonical_file_is_not_rewritten) ... ok
+test_wrong_detached_pin_refuses_before_any_update (__main__.PackageAlternates.test_wrong_detached_pin_refuses_before_any_update) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.598s
+
+OK

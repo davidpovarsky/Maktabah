@@ -1,0 +1,234 @@
+{
+  "affected_prior_reexecuted": [
+    {
+      "method": "OriginalDebugInputCaptureControls.test_actual_original_boundaries_capture_complete_bodies_without_acceptance",
+      "method_source_sha256": "8f2baaf00813094c15c5c89f89b8654026ee7e93cf9b14e2ebd958156acd907c",
+      "original_receipt": "50b6768e9bbfadc13434a20bd5d585ab62b78d0a5479485500f9dfdefa05d1f9",
+      "path": "Scripts/CI/test-runtime27-debug-consumer.py",
+      "reason": "The full new original SDK binding is consumed by this successful snapshot/stream or by the guarded mutation path; the exact fixture binding changed."
+    },
+    {
+      "method": "OriginalDebugInputCaptureControls.test_capture_recheck_refuses_real_header_drift_and_preserves_build_receipt",
+      "method_source_sha256": "705cf98498ca470493301aa286a474c44907b82425f97d8004589e5f29733796",
+      "original_receipt": "50b6768e9bbfadc13434a20bd5d585ab62b78d0a5479485500f9dfdefa05d1f9",
+      "path": "Scripts/CI/test-runtime27-debug-consumer.py",
+      "reason": "The full new original SDK binding is consumed by this successful snapshot/stream or by the guarded mutation path; the exact fixture binding changed."
+    },
+    {
+      "method": "OriginalDebugInputCaptureControls.test_manifest_paths_and_admission_are_reselected_not_trusted",
+      "method_source_sha256": "b669d9729f01630f7b967940d3804ddb2449f140b70c9ffec01c3d5a8bf4e761",
+      "original_receipt": "50b6768e9bbfadc13434a20bd5d585ab62b78d0a5479485500f9dfdefa05d1f9",
+      "path": "Scripts/CI/test-runtime27-debug-consumer.py",
+      "reason": "The full new original SDK binding is consumed by this successful snapshot/stream or by the guarded mutation path; the exact fixture binding changed."
+    },
+    {
+      "method": "OriginalDebugInputCaptureControls.test_hosted_capture_failure_cannot_publish_build_pass_or_replace_hq_failure_custody",
+      "method_source_sha256": "c7d5b5e7cc40aa57b15b697d15211a863ee767a7478b9792ddb173fdb86fac5d",
+      "original_receipt": "50b6768e9bbfadc13434a20bd5d585ab62b78d0a5479485500f9dfdefa05d1f9",
+      "path": "Scripts/CI/test-runtime27-debug-consumer.py",
+      "reason": "The full new original SDK binding is consumed by this successful snapshot/stream or by the guarded mutation path; the exact fixture binding changed."
+    },
+    {
+      "method": "OriginalDebugCaptureRetentionControls.test_exact_debug_capture_adds_bodies_once_and_keeps_real_stream_and_no_credit",
+      "method_source_sha256": "d945140d3281c73eb2518e8c10f8f9fe6e3c7f5cb532f92034d29380f4da394d",
+      "original_receipt": "07aa0318b62986b65ab7fedc2b63e6e59bfffc0e9a0825ddb909acbf99ae2705",
+      "path": "Scripts/CI/test-retain-runtime27-release-evidence.py",
+      "reason": "The full new original SDK binding is consumed by this successful snapshot/stream or by the guarded mutation path; the exact fixture binding changed."
+    },
+    {
+      "method": "OriginalDebugCaptureRetentionControls.test_streamed_body_mutation_refuses_final_capture_binding_and_index",
+      "method_source_sha256": "9a82317acd0cd1cf63122d3278b6bcf36079f67d99a58c45cebf607fef619cd2",
+      "original_receipt": "07aa0318b62986b65ab7fedc2b63e6e59bfffc0e9a0825ddb909acbf99ae2705",
+      "path": "Scripts/CI/test-retain-runtime27-release-evidence.py",
+      "reason": "The full new original SDK binding is consumed by this successful snapshot/stream or by the guarded mutation path; the exact fixture binding changed."
+    }
+  ],
+  "candidate01_additional_red": {
+    "errors": 1,
+    "failures": 1,
+    "methods": 2,
+    "source_unchanged": true
+  },
+  "candidate01_initial": {
+    "all_first_attempts_passed": true,
+    "capture": 12,
+    "retention": 6
+  },
+  "candidate02_executed": {
+    "actual_passed": 8,
+    "affected_prior": 6,
+    "full_original18_replayed": false,
+    "new_red_to_green": 2
+  },
+  "earlier_boundaries_reused": [
+    {
+      "method": "OriginalDebugInputCaptureControls.test_zero_privacy_reasons_still_require_original_preparation_receipt",
+      "method_source_sha256": "4a42e46e106e523e033643f05d26999cfcbd19e5a4fcf3c73165c0ecad9f9e1a",
+      "original_receipt": "50b6768e9bbfadc13434a20bd5d585ab62b78d0a5479485500f9dfdefa05d1f9",
+      "path": "Scripts/CI/test-runtime27-debug-consumer.py",
+      "reason": "Original exercised refusal/delegation/member/capacity predicates and method bytes unchanged; the only shared fixture delta is the full SDK binding metadata. Its new successful capture and actual archive/post-stream integration are exercised in attempts04/05. Reused earlier boundary evidence, not a new run or an assertion that all transitive source bytes are unchanged."
+    },
+    {
+      "method": "OriginalDebugInputCaptureControls.test_changed_or_missing_dependency_body_cannot_be_substituted",
+      "method_source_sha256": "a4db0f7ced60c361a2c2f54afa397b428e2507823c61779bf9d8aabb254172ba",
+      "original_receipt": "50b6768e9bbfadc13434a20bd5d585ab62b78d0a5479485500f9dfdefa05d1f9",
+      "path": "Scripts/CI/test-runtime27-debug-consumer.py",
+      "reason": "Original exercised refusal/delegation/member/capacity predicates and method bytes unchanged; the only shared fixture delta is the full SDK binding metadata. Its new successful capture and actual archive/post-stream integration are exercised in attempts04/05. Reused earlier boundary evidence, not a new run or an assertion that all transitive source bytes are unchanged."
+    },
+    {
+      "method": "OriginalDebugInputCaptureControls.test_installed_locks_project_and_original_link_inverse_refuse_drift",
+      "method_source_sha256": "ef11bcf9d0330b23d3939c385344a6c5f2e6ed57d9da4cdff8c59e59e4a72d1f",
+      "original_receipt": "50b6768e9bbfadc13434a20bd5d585ab62b78d0a5479485500f9dfdefa05d1f9",
+      "path": "Scripts/CI/test-runtime27-debug-consumer.py",
+      "reason": "Original exercised refusal/delegation/member/capacity predicates and method bytes unchanged; the only shared fixture delta is the full SDK binding metadata. Its new successful capture and actual archive/post-stream integration are exercised in attempts04/05. Reused earlier boundary evidence, not a new run or an assertion that all transitive source bytes are unchanged."
+    },
+    {
+      "method": "OriginalDebugInputCaptureControls.test_original_private_header_forwarder_and_expo_witnesses_refuse_drift",
+      "method_source_sha256": "43d7017c66d955911fbe529fe877ef6d76c55c09723f06bee033d5e3b0f99adc",
+      "original_receipt": "50b6768e9bbfadc13434a20bd5d585ab62b78d0a5479485500f9dfdefa05d1f9",
+      "path": "Scripts/CI/test-runtime27-debug-consumer.py",
+      "reason": "Original exercised refusal/delegation/member/capacity predicates and method bytes unchanged; the only shared fixture delta is the full SDK binding metadata. Its new successful capture and actual archive/post-stream integration are exercised in attempts04/05. Reused earlier boundary evidence, not a new run or an assertion that all transitive source bytes are unchanged."
+    },
+    {
+      "method": "OriginalDebugInputCaptureControls.test_unsafe_aliases_are_refused_before_disallowed_body_read",
+      "method_source_sha256": "93c2c791f25f20cb4f9a83a3f2a488c68fbd242cd5c5a9b8975b9cfa7e4b6466",
+      "original_receipt": "50b6768e9bbfadc13434a20bd5d585ab62b78d0a5479485500f9dfdefa05d1f9",
+      "path": "Scripts/CI/test-runtime27-debug-consumer.py",
+      "reason": "Original exercised refusal/delegation/member/capacity predicates and method bytes unchanged; the only shared fixture delta is the full SDK binding metadata. Its new successful capture and actual archive/post-stream integration are exercised in attempts04/05. Reused earlier boundary evidence, not a new run or an assertion that all transitive source bytes are unchanged."
+    },
+    {
+      "method": "OriginalDebugInputCaptureControls.test_original_product_collector_keeps_alias_and_auxiliary_and_refuses_foreign_placeholder",
+      "method_source_sha256": "bb00c1bfd3947b96c0d60f37df3001254dd2661eb6bfe5db5ed88521d5542e88",
+      "original_receipt": "50b6768e9bbfadc13434a20bd5d585ab62b78d0a5479485500f9dfdefa05d1f9",
+      "path": "Scripts/CI/test-runtime27-debug-consumer.py",
+      "reason": "Original exercised refusal/delegation/member/capacity predicates and method bytes unchanged; the only shared fixture delta is the full SDK binding metadata. Its new successful capture and actual archive/post-stream integration are exercised in attempts04/05. Reused earlier boundary evidence, not a new run or an assertion that all transitive source bytes are unchanged."
+    },
+    {
+      "method": "OriginalDebugInputCaptureControls.test_source_job_failure_and_actual_plan_python_cannot_be_rebound",
+      "method_source_sha256": "2cf7826b04a2945f84b151cc8bf4f00ec2304c7c90ba0a1dda14db82425105d5",
+      "original_receipt": "50b6768e9bbfadc13434a20bd5d585ab62b78d0a5479485500f9dfdefa05d1f9",
+      "path": "Scripts/CI/test-runtime27-debug-consumer.py",
+      "reason": "Original exercised refusal/delegation/member/capacity predicates and method bytes unchanged; the only shared fixture delta is the full SDK binding metadata. Its new successful capture and actual archive/post-stream integration are exercised in attempts04/05. Reused earlier boundary evidence, not a new run or an assertion that all transitive source bytes are unchanged."
+    },
+    {
+      "method": "OriginalDebugInputCaptureControls.test_existing_nonhosted_build_does_not_gain_capture_or_native_authority",
+      "method_source_sha256": "c673bd4bafe930f73f83efd738b79680700f0fa61151a149cae8edb2433e6aaf",
+      "original_receipt": "50b6768e9bbfadc13434a20bd5d585ab62b78d0a5479485500f9dfdefa05d1f9",
+      "path": "Scripts/CI/test-runtime27-debug-consumer.py",
+      "reason": "Original exercised refusal/delegation/member/capacity predicates and method bytes unchanged; the only shared fixture delta is the full SDK binding metadata. Its new successful capture and actual archive/post-stream integration are exercised in attempts04/05. Reused earlier boundary evidence, not a new run or an assertion that all transitive source bytes are unchanged."
+    },
+    {
+      "method": "OriginalDebugCaptureRetentionControls.test_forged_arbitrary_path_is_refused_before_extra_member_authority",
+      "method_source_sha256": "026816ef091715d35c7489f96b028cc6da61a2de89051b0c33e2b07ce2895499",
+      "original_receipt": "07aa0318b62986b65ab7fedc2b63e6e59bfffc0e9a0825ddb909acbf99ae2705",
+      "path": "Scripts/CI/test-retain-runtime27-release-evidence.py",
+      "reason": "Original exercised refusal/delegation/member/capacity predicates and method bytes unchanged; the only shared fixture delta is the full SDK binding metadata. Its new successful capture and actual archive/post-stream integration are exercised in attempts04/05. Reused earlier boundary evidence, not a new run or an assertion that all transitive source bytes are unchanged."
+    },
+    {
+      "method": "OriginalDebugCaptureRetentionControls.test_debug_members_cannot_widen_original_release_inventory",
+      "method_source_sha256": "54c11772a3eae02aae49dc5fd8d8973a988b4d8ec7379ff1c2075e564835b9c4",
+      "original_receipt": "07aa0318b62986b65ab7fedc2b63e6e59bfffc0e9a0825ddb909acbf99ae2705",
+      "path": "Scripts/CI/test-retain-runtime27-release-evidence.py",
+      "reason": "Original exercised refusal/delegation/member/capacity predicates and method bytes unchanged; the only shared fixture delta is the full SDK binding metadata. Its new successful capture and actual archive/post-stream integration are exercised in attempts04/05. Reused earlier boundary evidence, not a new run or an assertion that all transitive source bytes are unchanged."
+    },
+    {
+      "method": "OriginalDebugCaptureRetentionControls.test_added_metadata_uses_unchanged_stream_capacity_before_any_transfer",
+      "method_source_sha256": "b6b8c1188969368ab6a73a1b7a61fd9ed6ab8ae06b4bf342f01ec63b85007008",
+      "original_receipt": "07aa0318b62986b65ab7fedc2b63e6e59bfffc0e9a0825ddb909acbf99ae2705",
+      "path": "Scripts/CI/test-retain-runtime27-release-evidence.py",
+      "reason": "Original exercised refusal/delegation/member/capacity predicates and method bytes unchanged; the only shared fixture delta is the full SDK binding metadata. Its new successful capture and actual archive/post-stream integration are exercised in attempts04/05. Reused earlier boundary evidence, not a new run or an assertion that all transitive source bytes are unchanged."
+    },
+    {
+      "method": "OriginalDebugCaptureRetentionControls.test_original_failed_missing_or_legacy_result_remains_failure_custody_only",
+      "method_source_sha256": "b52cc3acf63e24d7255797c16a873d9f74127e5f2458e911bc31d588ed4b955e",
+      "original_receipt": "07aa0318b62986b65ab7fedc2b63e6e59bfffc0e9a0825ddb909acbf99ae2705",
+      "path": "Scripts/CI/test-retain-runtime27-release-evidence.py",
+      "reason": "Original exercised refusal/delegation/member/capacity predicates and method bytes unchanged; the only shared fixture delta is the full SDK binding metadata. Its new successful capture and actual archive/post-stream integration are exercised in attempts04/05. Reused earlier boundary evidence, not a new run or an assertion that all transitive source bytes are unchanged."
+    }
+  ],
+  "no_claim": "No single final20-method execution, no native/SDK/authenticated-run/API qualification; fixtures are explicitly portable synthetic admissions with real Git/files/plists/original validators and streams.",
+  "raw_receipts": {
+    "controls-attempt01-capture": {
+      "bytes": 2053,
+      "end": "2026-12-02T12:25:08.249696+00:00",
+      "exit_code": 0,
+      "observed_pass_names": [
+        "actual_original_boundaries_capture_complete_bodies_without_acceptance",
+        "capture_recheck_refuses_real_header_drift_and_preserves_build_receipt",
+        "changed_or_missing_dependency_body_cannot_be_substituted",
+        "existing_nonhosted_build_does_not_gain_capture_or_native_authority",
+        "hosted_capture_failure_cannot_publish_build_pass_or_replace_hq_failure_custody",
+        "installed_locks_project_and_original_link_inverse_refuse_drift",
+        "manifest_paths_and_admission_are_reselected_not_trusted",
+        "original_private_header_forwarder_and_expo_witnesses_refuse_drift",
+        "original_product_collector_keeps_alias_and_auxiliary_and_refuses_foreign_placeholder",
+        "source_job_failure_and_actual_plan_python_cannot_be_rebound",
+        "unsafe_aliases_are_refused_before_disallowed_body_read",
+        "zero_privacy_reasons_still_require_original_preparation_receipt"
+      ],
+      "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-input-capture-20261202/build/debug-input-capture-20261202/controls-attempt01-capture/RESULT.json",
+      "sha256": "50b6768e9bbfadc13434a20bd5d585ab62b78d0a5479485500f9dfdefa05d1f9",
+      "start": "2026-12-02T12:25:03.315675+00:00",
+      "summary": "----------------------------------------------------------------------\nRan 12 tests in 4.611s\n\nOK"
+    },
+    "controls-attempt02-retention": {
+      "bytes": 2069,
+      "end": "2026-12-02T12:25:31.552662+00:00",
+      "exit_code": 0,
+      "observed_pass_names": [
+        "added_metadata_uses_unchanged_stream_capacity_before_any_transfer",
+        "debug_members_cannot_widen_original_release_inventory",
+        "exact_debug_capture_adds_bodies_once_and_keeps_real_stream_and_no_credit",
+        "forged_arbitrary_path_is_refused_before_extra_member_authority",
+        "original_failed_missing_or_legacy_result_remains_failure_custody_only",
+        "streamed_body_mutation_refuses_final_capture_binding_and_index"
+      ],
+      "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-input-capture-20261202/build/debug-input-capture-20261202/controls-attempt02-retention/RESULT.json",
+      "sha256": "07aa0318b62986b65ab7fedc2b63e6e59bfffc0e9a0825ddb909acbf99ae2705",
+      "start": "2026-12-02T12:25:26.868952+00:00",
+      "summary": "----------------------------------------------------------------------\nRan 6 tests in 4.405s\n\nOK"
+    },
+    "controls-attempt03-original-closure-red": {
+      "bytes": 1698,
+      "end": "2026-12-02T12:32:13.601627+00:00",
+      "exit_code": 1,
+      "observed_pass_names": [],
+      "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-input-capture-20261202/build/debug-input-capture-20261202/controls-attempt03-original-closure-red/RESULT.json",
+      "sha256": "5df71c6727e7e169d2b6cedf92d59e26a1b55f434994204069e71d713cc17f50",
+      "start": "2026-12-02T12:32:09.806382+00:00",
+      "summary": "----------------------------------------------------------------------\nRan 2 tests in 2.447s\n\nFAILED (failures=1, errors=1)"
+    },
+    "controls-attempt04-closure-green": {
+      "bytes": 2540,
+      "end": "2026-12-02T12:37:51.732101+00:00",
+      "exit_code": 0,
+      "observed_pass_names": [
+        "modified_hq_body_after_original_sdk_verification_cannot_be_captured",
+        "original_external_pod_privacy_body_is_not_rejected_as_foreign",
+        "actual_original_boundaries_capture_complete_bodies_without_acceptance",
+        "capture_recheck_refuses_real_header_drift_and_preserves_build_receipt",
+        "hosted_capture_failure_cannot_publish_build_pass_or_replace_hq_failure_custody",
+        "manifest_paths_and_admission_are_reselected_not_trusted"
+      ],
+      "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-input-capture-20261202/build/debug-input-capture-20261202/controls-attempt04-closure-green/RESULT.json",
+      "sha256": "e79056b8cdf7586798700e6116ef8ba5c8ce887a99e2a38173cae9a03287e0cb",
+      "start": "2026-12-02T12:37:38.750957+00:00",
+      "summary": "----------------------------------------------------------------------\nRan 6 tests in 11.866s\n\nOK"
+    },
+    "controls-attempt05-affected-retention": {
+      "bytes": 2278,
+      "end": "2026-12-02T12:38:09.803914+00:00",
+      "exit_code": 0,
+      "observed_pass_names": [
+        "exact_debug_capture_adds_bodies_once_and_keeps_real_stream_and_no_credit",
+        "streamed_body_mutation_refuses_final_capture_binding_and_index"
+      ],
+      "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-input-capture-20261202/build/debug-input-capture-20261202/controls-attempt05-affected-retention/RESULT.json",
+      "sha256": "8d283543f2c4abee76b8f8fbf4fbc1d722f5a5f47d3829fd83630b6066c66afe",
+      "start": "2026-12-02T12:38:06.570652+00:00",
+      "summary": "----------------------------------------------------------------------\nRan 2 tests in 2.855s\n\nOK"
+    }
+  },
+  "schema": "otz-pro03-debug-input-control-history/1",
+  "status": "PRECISE_AUTHOR_EVIDENCE_REUSE_MAPPING_REQUIRES_REVIEW"
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "otz-pro03-independent-main-signing-selector-review/1",
+  "decision": "ACCEPTED_SOURCE_WITH_DECLARED_EXECUTION_LIMITS",
+  "sealed_at": "2026-12-02T11:31:28.185490+00:00",
+  "base": "4a6c6b83a0a878025dfe192ff6fc628ee36cdf92",
+  "candidate_branch": "otz/pro03-main-signing-selection-20261202",
+  "reviewer": "OTZ-PRO-03-Release",
+  "candidate_uncommitted_at_readback": true,
+  "product_sha256": "5ef0a4f8ab4711dadae51c499a27d3d169afda93494155b1d0a97c8d0d19aea2",
+  "candidate_patch_sha256": "d4c69cd5ef920275fbe27008023a008b07b9f232a3882ad89609357922faf00f",
+  "verified_candidate_members": 11,
+  "workflow_trigger_files_read": 41,
+  "original_helper_functions_unchanged": 8,
+  "original_test_bodies_unchanged": 8,
+  "retained_actual_red_failures": 1,
+  "retained_actual_green_methods": 15,
+  "tests_rerun_by_reviewer": 0,
+  "apple_requests_by_reviewer": 0,
+  "native_commands_by_reviewer": 0,
+  "blocking_findings": [],
+  "signed_app_acceptance": false,
+  "review": {
+    "path": "REVIEW.md",
+    "bytes": 10189,
+    "sha256": "dd3cf6cc8f1a36b26c6d1569ac937ed6aec01165ee6327662ed6cb2ca5f62907"
+  }
+}

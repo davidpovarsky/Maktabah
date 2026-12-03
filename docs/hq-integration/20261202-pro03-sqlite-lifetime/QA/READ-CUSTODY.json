@@ -1,0 +1,51 @@
+{
+  "uid": 1001,
+  "gid": 1002,
+  "username": "d_povarsky",
+  "root": {
+    "uid": 1001,
+    "gid": 1003,
+    "mode": "0o2700"
+  },
+  "files": {
+    "summary.json": {
+      "bytes": 17629,
+      "sha256": "f06eb6ac99bcbe9bb16525d628a871206e358152a84edf9ab203d20031d5950f"
+    },
+    "reproduction-summary.json": {
+      "bytes": 3944,
+      "sha256": "605248be63da4cc53fff36b03a7703e2be9934774d2b5e13c27fa60f39840704"
+    },
+    "phases/r2-lifetime-4/stderr.txt": {
+      "bytes": 6933,
+      "sha256": "5707a43cef2dd78a34eb9013e18050bda83ee2e1bb935fd18f3ca0b2902d30f6"
+    },
+    "phases/r2-lifetime-4/receipt.json": {
+      "bytes": 1595,
+      "sha256": "5182414f966a0affa07094cbbeccb8c39f3c9616eaced3f3e37ecba831f43358"
+    },
+    "phases/r2-lifetime-repeat-4/stderr.txt": {
+      "bytes": 6986,
+      "sha256": "d9fae528210dfff89f4546d1804ce6bf1b04d84df8f22fc6143d066f2791958c"
+    },
+    "phases/r2-lifetime-repeat-4/receipt.json": {
+      "bytes": 1601,
+      "sha256": "cc06f1917d9113746034c972f118a4b6c3f4bb4cc75ade80cd2ebed8b6388aa9"
+    },
+    "phases/r2-lifetime-single-1/stderr.txt": {
+      "bytes": 5336,
+      "sha256": "540e09ad0f4399a0148ace4665d08fa4c78173be010ded7a74375d4f665c8e14"
+    },
+    "phases/r2-lifetime-single-1/receipt.json": {
+      "bytes": 1591,
+      "sha256": "dc11c864b6bce6f935a91bda19595c6c6ab1de25c873df0d2170f7105bc2f9e6"
+    }
+  },
+  "sourcePublic": {
+    "content": "import Foundation\nimport SQLite3\n\nfinal class OtzariaSQLiteConnection: @unchecked Sendable {\n    private var db: OpaquePointer?\n    private let queue = DispatchQueue(label: \"com.goldcreative.otsaria.sqlite\", qos: .userInitiated)\n\n    private init(db: OpaquePointer) {\n        self.db = db\n    }\n\n    deinit {\n        close()\n    }\n\n    static func openReadOnly(url: URL) throws -> OtzariaSQLiteConnection {\n        guard FileManager.default.fileExists(atPath: url.path) else {\n            throw OtzariaSQLiteError.openFailed(\n                message: \"הקובץ לא נמצא במכשיר. אם הוא ב-iCloud, פתח אותו פעם אחת באפליקציית Files כדי שיורד למכשיר.\",\n                code: SQLITE_CANTOPEN\n            )\n        }\n\n        var opened: OpaquePointer?\n        let sqliteURI = url.absoluteString + \"?mode=ro&immutable=1\"\n        let flags = SQLITE_OPEN_READONLY | SQLITE_OPEN_FULLMUTEX | SQLITE_OPEN_URI\n        let result = sqlite3_open_v2(sqliteURI, &opened, flags, nil)\n\n        guard result == SQLITE_OK, let opened else {\n            let message = otzariaSQLiteMessage(opened)\n            if let opened { sqlite3_close(opened) }\n            throw OtzariaSQLiteError.openFailed(message: message, code: result)\n        }\n\n        sqlite3_extended_result_codes(opened, 1)\n        sqlite3_exec(opened, \"PRAGMA query_only=ON;\", nil, nil, nil)\n        sqlite3_exec(opened, \"PRAGMA foreign_keys=ON;\", nil, nil, nil)\n\n        return OtzariaSQLiteConnection(db: opened)\n    }\n\n    func read<T>(_ work: @escaping @Sendable (OpaquePointer) throws -> T) async throws -> T {\n        try await withCheckedThrowingContinuation { continuation in\n            queue.async { [weak self] in\n                guard let self, let db = self.db else {\n                    continuation.resume(throwing: OtzariaSQLiteError.databaseClosed)\n                    return\n                }\n\n                do {\n                    continuation.resume(returning: try work(db))\n                } catch {\n                    continuation.resume(throwing: error)\n                }\n            }\n        }\n    }\n\n    func close() {\n        queue.sync {\n            if let db {\n                sqlite3_close(db)\n                self.db = nil\n            }\n        }\n    }\n}\n",
+    "encoding": "utf-8",
+    "sha": "81f5707dd0d93676cad97220b3a582b528cf8892",
+    "display_url": "https://github.com/davidpovarsky/Maktabah/blob/f14bc210f2dd72b86f9714e74f8f3f9913cd1027/Source/Otzaria/Core/OtzariaSQLiteConnection.swift",
+    "display_title": "OtzariaSQLiteConnection.swift"
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "base": "f14bc210f2dd72b86f9714e74f8f3f9913cd1027",
+  "code": {
+    "Source/Otzaria/Core/OtzariaSQLiteConnection.swift": {
+      "bytes": 2549,
+      "sha256": "2f15ef14ba6ce1b71176b241db097bf47ec5c713069568a0fc0e5e72377e0978"
+    },
+    "Tests/HQ/sqlite/OtzariaSQLiteLifetimeAcceptance.swift": {
+      "bytes": 10186,
+      "sha256": "5cd0b82718c2d79cdbb8fc22b612e964a663a337e20a6cf19501dffa61e152b4"
+    },
+    "Tests/HQ/sqlite/run_otzaria_lifetime.py": {
+      "bytes": 7326,
+      "sha256": "2549a40d9d367276ad3282251e377880fb14071fd6ed57be6074066058ed45e3"
+    }
+  },
+  "docs": {
+    "docs/hq-integration/20261202-pro03-sqlite-lifetime/BASELINE/RESULT.json": {
+      "bytes": 5816,
+      "sha256": "5d9af820735427cef396c965d05b04cd71a857b86f3fcfef4b22a23f0a0fab09"
+    },
+    "docs/hq-integration/20261202-pro03-sqlite-lifetime/BASELINE/same-queue-deinit.stderr": {
+      "bytes": 2902,
+      "sha256": "82c9f9166cb53cba74a23c6c326a6b9f9fb7b6fb8882449d8da7b39b3309932c"
+    },
+    "docs/hq-integration/20261202-pro03-sqlite-lifetime/GREEN/RESULT.json": {
+      "bytes": 9022,
+      "sha256": "022228d8986d34da5bfcf5df3fddd0915b50dd44a275581e53f08273314ee0a2"
+    },
+    "docs/hq-integration/20261202-pro03-sqlite-lifetime/GREEN/explicit-close-serialization.stdout": {
+      "bytes": 95,
+      "sha256": "84f8c56d7e99227733e4689e9fe8dc1f8db0c98495f544c132e8b8b978791a39"
+    },
+    "docs/hq-integration/20261202-pro03-sqlite-lifetime/GREEN/held-read-lifetime.stdout": {
+      "bytes": 85,
+      "sha256": "8422a52bc8f1ac81071683813fd5a767e5e718a0f37d7155d3a3e26f015247a6"
+    },
+    "docs/hq-integration/20261202-pro03-sqlite-lifetime/GREEN/off-queue-deinit.stdout": {
+      "bytes": 83,
+      "sha256": "a2986aec05affe9b49af7212ea591b71e94de650cd51fece81165ceb491daaef"
+    },
+    "docs/hq-integration/20261202-pro03-sqlite-lifetime/GREEN/same-queue-deinit.stdout": {
+      "bytes": 84,
+      "sha256": "f896a8c5c044d28e1507c1a66d409ffaabc47af89bab7c797f960a90917db77f"
+    },
+    "docs/hq-integration/20261202-pro03-sqlite-lifetime/HANDOFF.md": {
+      "bytes": 7244,
+      "sha256": "a00e8742f04da120c19f2ad8ecf7dff937e11f6dd530e515923b19b169503fa0"
+    },
+    "docs/hq-integration/20261202-pro03-sqlite-lifetime/PRESERVATION.json": {
+      "bytes": 992,
+      "sha256": "02c01dcbbce3273e34d277fbc9cadcbe9b2ade606fb8e93bf5a9a9fb36d9f5cc"
+    },
+    "docs/hq-integration/20261202-pro03-sqlite-lifetime/QA/READ-CUSTODY.json": {
+      "bytes": 4081,
+      "sha256": "19ae3ec15c57e43c4f4dcb2843571496e63cf44bbd20ba08042718afabe538ab"
+    },
+    "docs/hq-integration/20261202-pro03-sqlite-lifetime/QA/phases/r2-lifetime-4/receipt.json": {
+      "bytes": 1595,
+      "sha256": "5182414f966a0affa07094cbbeccb8c39f3c9616eaced3f3e37ecba831f43358"
+    },
+    "docs/hq-integration/20261202-pro03-sqlite-lifetime/QA/phases/r2-lifetime-4/stderr.txt": {
+      "bytes": 6933,
+      "sha256": "5707a43cef2dd78a34eb9013e18050bda83ee2e1bb935fd18f3ca0b2902d30f6"
+    },
+    "docs/hq-integration/20261202-pro03-sqlite-lifetime/QA/phases/r2-lifetime-repeat-4/receipt.json": {
+      "bytes": 1601,
+      "sha256": "cc06f1917d9113746034c972f118a4b6c3f4bb4cc75ade80cd2ebed8b6388aa9"
+    },
+    "docs/hq-integration/20261202-pro03-sqlite-lifetime/QA/phases/r2-lifetime-repeat-4/stderr.txt": {
+      "bytes": 6986,
+      "sha256": "d9fae528210dfff89f4546d1804ce6bf1b04d84df8f22fc6143d066f2791958c"
+    },
+    "docs/hq-integration/20261202-pro03-sqlite-lifetime/QA/phases/r2-lifetime-single-1/receipt.json": {
+      "bytes": 1591,
+      "sha256": "dc11c864b6bce6f935a91bda19595c6c6ab1de25c873df0d2170f7105bc2f9e6"
+    },
+    "docs/hq-integration/20261202-pro03-sqlite-lifetime/QA/phases/r2-lifetime-single-1/stderr.txt": {
+      "bytes": 5336,
+      "sha256": "540e09ad0f4399a0148ace4665d08fa4c78173be010ded7a74375d4f665c8e14"
+    },
+    "docs/hq-integration/20261202-pro03-sqlite-lifetime/QA/reproduction-summary.json": {
+      "bytes": 3944,
+      "sha256": "605248be63da4cc53fff36b03a7703e2be9934774d2b5e13c27fa60f39840704"
+    },
+    "docs/hq-integration/20261202-pro03-sqlite-lifetime/QA/summary.json": {
+      "bytes": 17629,
+      "sha256": "f06eb6ac99bcbe9bb16525d628a871206e358152a84edf9ab203d20031d5950f"
+    },
+    "docs/hq-integration/20261202-pro03-sqlite-lifetime/SETUP/INITIAL-SETUP-ERROR.json": {
+      "bytes": 2326,
+      "sha256": "cefa856e0e62aed14c76713ead9574adda6ebb04d7f1afc54901cefd974f8bad"
+    },
+    "docs/hq-integration/20261202-pro03-sqlite-lifetime/SETUP/SETUP-RECOVERY.json": {
+      "bytes": 1912,
+      "sha256": "8e0e4576ab57f0488f7bd8cd1e11b8afc30a6b58e802bbc4be4603aca858267a"
+    },
+    "docs/hq-integration/20261202-pro03-sqlite-lifetime/SOURCE.json": {
+      "bytes": 1013,
+      "sha256": "177747c8b58e1461902ecd2ba68b63d784bb7e32e0cb9d77d9b865f2d11f848f"
+    }
+  },
+  "scope": "one original production file +two focused controls +exact retained evidence; no commit/native"
+}

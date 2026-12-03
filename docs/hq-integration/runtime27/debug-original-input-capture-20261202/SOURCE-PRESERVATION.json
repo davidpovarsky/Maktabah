@@ -1,0 +1,478 @@
+{
+  "at_utc": "2026-12-02T12:40:26.259763+00:00",
+  "base": "0d3d1a995269a5541611e3d8041b2e6308b2f8ec",
+  "candidate02_changed_existing_definitions_from01": {
+    "Scripts/CI/runtime27-debug-consumer.py": [
+      "original_debug_input_selection",
+      "original_debug_input_snapshot"
+    ],
+    "Scripts/CI/test-runtime27-debug-consumer.py": [
+      "OriginalDebugInputFixture.__init__"
+    ]
+  },
+  "candidate_source_sha256": "83463ed7a465394f634a97966d4d1f5731e5d874638fc1bc8868a8e82cca0add",
+  "files": {
+    "Scripts/CI/otzaria-miniapps-native.py": {
+      "added": [
+        {
+          "bytes": 4511,
+          "first_line": 325,
+          "last_line": 409,
+          "name": "original_product_reference_closure",
+          "sha256": "ce9b903d6ce27a0096a0bb5ba0cf6c1592e89787986a571885df57adc725ba7b"
+        }
+      ],
+      "changed": [
+        {
+          "after": {
+            "bytes": 2867,
+            "first_line": 412,
+            "last_line": 449,
+            "sha256": "8ada92a7476fde103a3fe2361004dd3a48a29c3cde0f497d020875461adb2733"
+          },
+          "before": {
+            "bytes": 6949,
+            "first_line": 325,
+            "last_line": 441,
+            "sha256": "668df321783f994b3991846b02301b01bc0bd5660ae585a5b342043ad4e3eb02"
+          },
+          "name": "export_built_products"
+        }
+      ],
+      "original_definition_count": 39,
+      "unchanged_definition_count": 38
+    },
+    "Scripts/CI/retain-runtime27-release-evidence.py": {
+      "added": [
+        {
+          "bytes": 1873,
+          "first_line": 239,
+          "last_line": 272,
+          "name": "inventory_members",
+          "sha256": "4e04858d110dffcc8d58c6897ebe7db5ace7f5f4b34e496c614857f6661d02d5"
+        },
+        {
+          "bytes": 1766,
+          "first_line": 374,
+          "last_line": 401,
+          "name": "debug_input_binding",
+          "sha256": "931fc13379bd86de229c62147b0fc8c85294b7853975aa74dbb0e497588b0711"
+        }
+      ],
+      "changed": [
+        {
+          "after": {
+            "bytes": 2463,
+            "first_line": 275,
+            "last_line": 317,
+            "sha256": "c7301a20ccb42c783972080657721fe3de8339555658bbab44b5ab63ba4bb922"
+          },
+          "before": {
+            "bytes": 3207,
+            "first_line": 239,
+            "last_line": 294,
+            "sha256": "a4b37ed7f9db9206df10df9a4ebbf854a59131f91556b72e44c23bd24761c3f0"
+          },
+          "name": "inventory"
+        },
+        {
+          "after": {
+            "bytes": 7558,
+            "first_line": 500,
+            "last_line": 590,
+            "sha256": "9432b7a2a0883fa2d9cc6c236924ac1068b96b978c6c78714e27c5c612da6b61"
+          },
+          "before": {
+            "bytes": 6998,
+            "first_line": 447,
+            "last_line": 532,
+            "sha256": "c5b10bb0aa08a07e026e371c8e2dfd4ba575827a02c9c62801bcbcbed40be199"
+          },
+          "name": "retain"
+        }
+      ],
+      "original_definition_count": 11,
+      "unchanged_definition_count": 9
+    },
+    "Scripts/CI/runtime27-debug-consumer.py": {
+      "added": [
+        {
+          "bytes": 2309,
+          "first_line": 470,
+          "last_line": 513,
+          "name": "original_input_path_specs",
+          "sha256": "dfb85c991f0a2ef052f46263e3b563bbbb95ba22e2c241555327e9503c8b0acb"
+        },
+        {
+          "bytes": 10052,
+          "first_line": 516,
+          "last_line": 655,
+          "name": "original_debug_input_selection",
+          "sha256": "605bc5bf4c0442525b1244a0cee77b7352f5fe69b47574cf9247c7dade33ca56"
+        },
+        {
+          "bytes": 4457,
+          "first_line": 658,
+          "last_line": 713,
+          "name": "original_debug_input_snapshot",
+          "sha256": "6b3aefa1bbecf3200e9b01cec67fff758a9614e83783c6d948497cf3c9c16cba"
+        },
+        {
+          "bytes": 952,
+          "first_line": 716,
+          "last_line": 728,
+          "name": "capture_original_debug_inputs",
+          "sha256": "f9c84aa57316d34b4b771c9992817a9191171d3915b7b54b0a3e0e7125094aa2"
+        },
+        {
+          "bytes": 1679,
+          "first_line": 731,
+          "last_line": 752,
+          "name": "validate_original_debug_input_capture",
+          "sha256": "a5ab2b8c416a59741a2ec58649fe8251afa30312e9e7c40522aadea1be582bb6"
+        }
+      ],
+      "changed": [
+        {
+          "after": {
+            "bytes": 9006,
+            "first_line": 868,
+            "last_line": 989,
+            "sha256": "3aab25c29f4cd09ae33587c8d448c8c2913b130eced2b2a92efa2131c97033ae"
+          },
+          "before": {
+            "bytes": 8799,
+            "first_line": 581,
+            "last_line": 699,
+            "sha256": "a0115db9a645a91f0ec9f58e2701169e959291c0e45e3fa7805badeb1f0a2b0a"
+          },
+          "name": "Consumer.execute"
+        }
+      ],
+      "original_definition_count": 33,
+      "unchanged_definition_count": 32
+    },
+    "Scripts/CI/test-retain-runtime27-release-evidence.py": {
+      "added": [
+        {
+          "bytes": 923,
+          "first_line": 486,
+          "last_line": 498,
+          "name": "OriginalDebugCaptureRetentionControls.setUp",
+          "sha256": "f1420ac1008fdf9c76ddecc8efc5ab4cd3af56505e7d4b489753cc845c42f0d6"
+        },
+        {
+          "bytes": 571,
+          "first_line": 500,
+          "last_line": 510,
+          "name": "OriginalDebugCaptureRetentionControls.boundaries",
+          "sha256": "9310bc4212682f34fe4623a6354d2aee2493640bc3e34a9b5dd32527e077d43b"
+        },
+        {
+          "bytes": 1854,
+          "first_line": 512,
+          "last_line": 534,
+          "name": "OriginalDebugCaptureRetentionControls.test_exact_debug_capture_adds_bodies_once_and_keeps_real_stream_and_no_credit",
+          "sha256": "d945140d3281c73eb2518e8c10f8f9fe6e3c7f5cb532f92034d29380f4da394d"
+        },
+        {
+          "bytes": 950,
+          "first_line": 536,
+          "last_line": 549,
+          "name": "OriginalDebugCaptureRetentionControls.test_forged_arbitrary_path_is_refused_before_extra_member_authority",
+          "sha256": "026816ef091715d35c7489f96b028cc6da61a2de89051b0c33e2b07ce2895499"
+        },
+        {
+          "bytes": 738,
+          "first_line": 551,
+          "last_line": 561,
+          "name": "OriginalDebugCaptureRetentionControls.test_debug_members_cannot_widen_original_release_inventory",
+          "sha256": "54c11772a3eae02aae49dc5fd8d8973a988b4d8ec7379ff1c2075e564835b9c4"
+        },
+        {
+          "bytes": 944,
+          "first_line": 563,
+          "last_line": 576,
+          "name": "OriginalDebugCaptureRetentionControls.test_streamed_body_mutation_refuses_final_capture_binding_and_index",
+          "sha256": "9a82317acd0cd1cf63122d3278b6bcf36079f67d99a58c45cebf607fef619cd2"
+        },
+        {
+          "bytes": 1342,
+          "first_line": 578,
+          "last_line": 597,
+          "name": "OriginalDebugCaptureRetentionControls.test_added_metadata_uses_unchanged_stream_capacity_before_any_transfer",
+          "sha256": "b6b8c1188969368ab6a73a1b7a61fd9ed6ab8ae06b4bf342f01ec63b85007008"
+        },
+        {
+          "bytes": 1099,
+          "first_line": 599,
+          "last_line": 615,
+          "name": "OriginalDebugCaptureRetentionControls.test_original_failed_missing_or_legacy_result_remains_failure_custody_only",
+          "sha256": "b52cc3acf63e24d7255797c16a873d9f74127e5f2458e911bc31d588ed4b955e"
+        }
+      ],
+      "changed": [],
+      "original_definition_count": 37,
+      "unchanged_definition_count": 37
+    },
+    "Scripts/CI/test-runtime27-debug-consumer.py": {
+      "added": [
+        {
+          "bytes": 14603,
+          "first_line": 813,
+          "last_line": 973,
+          "name": "OriginalDebugInputFixture.__init__",
+          "sha256": "4fa730d6db544b12351ecbc4e124e2f1401ade3c44ba54ce82777199ee48c5c2"
+        },
+        {
+          "bytes": 257,
+          "first_line": 975,
+          "last_line": 979,
+          "name": "OriginalDebugInputFixture.write",
+          "sha256": "ff4b818ac15d4caa6b6a2fc9ce7449855d1dea1141d5c060258e7dd6b62ceec1"
+        },
+        {
+          "bytes": 71,
+          "first_line": 981,
+          "last_line": 982,
+          "name": "OriginalDebugInputFixture.sha",
+          "sha256": "918cfb8a6af55dfbd2e84a5b7f75e2b411e5809b5adc578ffd7008cbf28dadc1"
+        },
+        {
+          "bytes": 121,
+          "first_line": 984,
+          "last_line": 985,
+          "name": "OriginalDebugInputFixture.git",
+          "sha256": "980bde7bdccf74f14e0a95b273cba59052dee684ac00dce9aa7f64d95e7db8f2"
+        },
+        {
+          "bytes": 1841,
+          "first_line": 987,
+          "last_line": 1009,
+          "name": "OriginalDebugInputFixture.set_privacy",
+          "sha256": "fbcc608f8544c16038113c8244ae38f56271a273872717f8cfef3b71e0d5fccb"
+        },
+        {
+          "bytes": 364,
+          "first_line": 1011,
+          "last_line": 1016,
+          "name": "OriginalDebugInputFixture.boundaries",
+          "sha256": "600176335fbbceb4e197f0e6b996822eb4d60b9068dfad8446de7e19803bb4b1"
+        },
+        {
+          "bytes": 177,
+          "first_line": 1018,
+          "last_line": 1020,
+          "name": "OriginalDebugInputFixture.selection",
+          "sha256": "03fb2deacdcca1e73110c499f162a864f682d5704b3b3deeb72dbd474a06bb78"
+        },
+        {
+          "bytes": 165,
+          "first_line": 1022,
+          "last_line": 1024,
+          "name": "OriginalDebugInputFixture.snapshot",
+          "sha256": "c1a2d7c09da6e167347c3ccbd9239b7814d5f4edc22460d8f22a69e8a9952846"
+        },
+        {
+          "bytes": 395,
+          "first_line": 1026,
+          "last_line": 1031,
+          "name": "OriginalDebugInputFixture.capture",
+          "sha256": "eb30695abf6f9d9404ec60545eea9bd76dc5a02390d2abe8cf84b55bd1bbf201"
+        },
+        {
+          "bytes": 165,
+          "first_line": 1035,
+          "last_line": 1038,
+          "name": "OriginalDebugInputCaptureControls.setUp",
+          "sha256": "41e7437b186561709dbba7f4d23e1f4879aac0a4b9fa47c4b333598368adec63"
+        },
+        {
+          "bytes": 1649,
+          "first_line": 1040,
+          "last_line": 1061,
+          "name": "OriginalDebugInputCaptureControls.test_actual_original_boundaries_capture_complete_bodies_without_acceptance",
+          "sha256": "8f2baaf00813094c15c5c89f89b8654026ee7e93cf9b14e2ebd958156acd907c"
+        },
+        {
+          "bytes": 368,
+          "first_line": 1063,
+          "last_line": 1069,
+          "name": "OriginalDebugInputCaptureControls.test_zero_privacy_reasons_still_require_original_preparation_receipt",
+          "sha256": "4a42e46e106e523e033643f05d26999cfcbd19e5a4fcf3c73165c0ecad9f9e1a"
+        },
+        {
+          "bytes": 550,
+          "first_line": 1071,
+          "last_line": 1081,
+          "name": "OriginalDebugInputCaptureControls.test_changed_or_missing_dependency_body_cannot_be_substituted",
+          "sha256": "a4db0f7ced60c361a2c2f54afa397b428e2507823c61779bf9d8aabb254172ba"
+        },
+        {
+          "bytes": 831,
+          "first_line": 1083,
+          "last_line": 1097,
+          "name": "OriginalDebugInputCaptureControls.test_installed_locks_project_and_original_link_inverse_refuse_drift",
+          "sha256": "ef11bcf9d0330b23d3939c385344a6c5f2e6ed57d9da4cdff8c59e59e4a72d1f"
+        },
+        {
+          "bytes": 637,
+          "first_line": 1099,
+          "last_line": 1109,
+          "name": "OriginalDebugInputCaptureControls.test_original_private_header_forwarder_and_expo_witnesses_refuse_drift",
+          "sha256": "43d7017c66d955911fbe529fe877ef6d76c55c09723f06bee033d5e3b0f99adc"
+        },
+        {
+          "bytes": 1339,
+          "first_line": 1111,
+          "last_line": 1136,
+          "name": "OriginalDebugInputCaptureControls.test_unsafe_aliases_are_refused_before_disallowed_body_read",
+          "sha256": "93c2c791f25f20cb4f9a83a3f2a488c68fbd242cd5c5a9b8975b9cfa7e4b6466"
+        },
+        {
+          "bytes": 1007,
+          "first_line": 1138,
+          "last_line": 1151,
+          "name": "OriginalDebugInputCaptureControls.test_original_product_collector_keeps_alias_and_auxiliary_and_refuses_foreign_placeholder",
+          "sha256": "bb00c1bfd3947b96c0d60f37df3001254dd2661eb6bfe5db5ed88521d5542e88"
+        },
+        {
+          "bytes": 1457,
+          "first_line": 1153,
+          "last_line": 1174,
+          "name": "OriginalDebugInputCaptureControls.test_source_job_failure_and_actual_plan_python_cannot_be_rebound",
+          "sha256": "2cf7826b04a2945f84b151cc8bf4f00ec2304c7c90ba0a1dda14db82425105d5"
+        },
+        {
+          "bytes": 916,
+          "first_line": 1176,
+          "last_line": 1189,
+          "name": "OriginalDebugInputCaptureControls.test_capture_recheck_refuses_real_header_drift_and_preserves_build_receipt",
+          "sha256": "705cf98498ca470493301aa286a474c44907b82425f97d8004589e5f29733796"
+        },
+        {
+          "bytes": 899,
+          "first_line": 1191,
+          "last_line": 1204,
+          "name": "OriginalDebugInputCaptureControls.test_manifest_paths_and_admission_are_reselected_not_trusted",
+          "sha256": "b669d9729f01630f7b967940d3804ddb2449f140b70c9ffec01c3d5a8bf4e761"
+        },
+        {
+          "bytes": 1850,
+          "first_line": 1206,
+          "last_line": 1234,
+          "name": "OriginalDebugInputCaptureControls.execute_build_boundary",
+          "sha256": "c8ae6342b7f37bec8ed3295e2f22f8c30d596d922889e92d78705233ed24ad1b"
+        },
+        {
+          "bytes": 784,
+          "first_line": 1236,
+          "last_line": 1246,
+          "name": "OriginalDebugInputCaptureControls.test_hosted_capture_failure_cannot_publish_build_pass_or_replace_hq_failure_custody",
+          "sha256": "c7d5b5e7cc40aa57b15b697d15211a863ee767a7478b9792ddb173fdb86fac5d"
+        },
+        {
+          "bytes": 682,
+          "first_line": 1248,
+          "last_line": 1256,
+          "name": "OriginalDebugInputCaptureControls.test_existing_nonhosted_build_does_not_gain_capture_or_native_authority",
+          "sha256": "c673bd4bafe930f73f83efd738b79680700f0fa61151a149cae8edb2433e6aaf"
+        },
+        {
+          "bytes": 115,
+          "first_line": 1261,
+          "last_line": 1263,
+          "name": "OriginalDebugInputClosureControls.setUp",
+          "sha256": "1e20747da4c0813e4ac7427b9cd715d34f8eec17a4a418f69df9c9af03cbbd3e"
+        },
+        {
+          "bytes": 1097,
+          "first_line": 1265,
+          "last_line": 1280,
+          "name": "OriginalDebugInputClosureControls.test_original_external_pod_privacy_body_is_not_rejected_as_foreign",
+          "sha256": "4bbffc7ce6715902e90c774e6d9c308b7e27df6d368358431e2646fe8663e405"
+        },
+        {
+          "bytes": 826,
+          "first_line": 1282,
+          "last_line": 1292,
+          "name": "OriginalDebugInputClosureControls.test_modified_hq_body_after_original_sdk_verification_cannot_be_captured",
+          "sha256": "c5463924cbb40fa8e02edbbf03d614c942c1d59e7c3a1656b5c789a867ad6b83"
+        }
+      ],
+      "changed": [],
+      "original_definition_count": 84,
+      "unchanged_definition_count": 84
+    }
+  },
+  "native_execution": false,
+  "original_miniapps_collector": {
+    "bytes": 4191,
+    "entire_body_byte_identical": true,
+    "old_export_prefix_suffix_preserved_except_call_and_two_returned_fields": true,
+    "sha256": "7c040dbdc7f7ae3486bf1bb9194aefdf717092ee44e6f1b72acd4e265b426d31"
+  },
+  "original_retainer_member_walker": {
+    "bytes": 1521,
+    "entire_body_byte_identical": true,
+    "sha256": "17a9e026c7e54ab85dc739789097bc785c4b95399928a8aa6230c723620c39da"
+  },
+  "product_and_workflow_changes": [],
+  "protected_sources": {
+    "Scripts/CI/hq-original-editor-distribution.py": {
+      "bytes": 74112,
+      "sha256": "2b63e43f4d4ade6497de0389dc634dda00ddd1a3feb1bf339b83a862083f01d8"
+    },
+    "Scripts/CI/hq-stage2-focused-apple.py": {
+      "bytes": 80255,
+      "sha256": "67d57cb66397add1ea94d20081b6a5ca824cb376295b7f1dd5b02a197ef31831"
+    },
+    "Scripts/CI/miniapps-consumer-runtime-closure.py": {
+      "bytes": 14302,
+      "sha256": "8a66495974bb07f07d7baf306234ba4c6625ce1f4b3344fd7ce94be1f5a17187"
+    },
+    "Scripts/CI/original_editor_debug_job_admission.py": {
+      "bytes": 8007,
+      "sha256": "5ade1a6f481b62c95185c7ca62c7ea7544659da14cdbaa58a9e0603de91ad803"
+    },
+    "Scripts/CI/original_editor_host_clang_context.py": {
+      "bytes": 6257,
+      "sha256": "db090ba38c6e9cfa2d1d3603fad43708d0e6cf30dd06f7193ff79ff6f5bf0e14"
+    },
+    "Scripts/CI/original_editor_mac_projection.py": {
+      "bytes": 11458,
+      "sha256": "0e6080141d07fa91ba5f2b014443c6bd865971ec778ff0dd46c2fa11fc40978c"
+    },
+    "Scripts/CI/original_editor_shared_runtime.py": {
+      "bytes": 27643,
+      "sha256": "1627bc0de7718ae9c25950ef3463b801c92ec8e24b8b5441fa8904055d5dd68e"
+    },
+    "Scripts/CI/retain-current-miniapps-evidence.py": {
+      "bytes": 21285,
+      "sha256": "5ecd77d7175ef2d0c7610ce7decd5eafe3d831e909b73651a6c46766e51b243f"
+    },
+    "Scripts/CI/runtime27-hosted-source-inputs.py": {
+      "bytes": 20027,
+      "sha256": "a0b3542bcfdec79a0ab9b03c3d357cd962b47486c5bbacc0751493f310d72fa4"
+    },
+    "Scripts/CI/runtime27-original-editor-native.py": {
+      "bytes": 57951,
+      "sha256": "8b7f1ab66729207084364d04c41f48bafd7b4ee4082700217b7f345afeb9a5b8"
+    },
+    "Scripts/CI/runtime27_release_handoff.py": {
+      "bytes": 24671,
+      "sha256": "3365ca68ebc3bbd09cdd29acd1822e1576ef5152d1aa767379386ab7bc439a42"
+    },
+    "Scripts/CI/runtime27_release_private_handoff.py": {
+      "bytes": 24875,
+      "sha256": "bfa9df9d086dcef76f5cc440d361bce0e3076430e0f26e7538093cb623949c65"
+    }
+  },
+  "schema": "otz-pro03-debug-input-source-preservation/1",
+  "status": "AUTHOR_LITERAL_SOURCE_COMPARISON_PASS_NOT_INDEPENDENT_REVIEW",
+  "tests_rerun_by_this_comparison": false,
+  "unchanged_01_factorization_source": {
+    "miniapps": "ad916998d234504b487f765a07cde2c18b30847678fc1afa037081feb291dee2",
+    "retainer": "45f2ff2edeacc71bf207ec9aa87dee9241f39f3e8b5e2eedf341eac8641b6ba9"
+  }
+}

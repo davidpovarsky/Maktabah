@@ -1,9 +1,9 @@
 {
-  "application_source_sha": "934c1581383225a2ea0178f72e5713b5a0b32f77",
+  "application_source_sha": "bc35c30d58ef8c6582d481ac52d0efdc062991f4",
   "application_trees": {
     "Maktabah-iOSUITests": "4e616e9d788dbe1b220c75605d5434b4964e4772",
     "Maktabah.xcodeproj": "863e6c352781598e28bc3551e406bff4bd596358",
-    "Source": "c7fcaa47c0ca1abd248fbd82973c31a30f0d5089",
+    "Source": "7568920860beb6415284acab895b3a594efeab99",
     "Vendor": "30c26c027b258b5ef913d5a97e37459716e48fe9"
   },
   "catalog_compiled_sources": [
@@ -93,16 +93,19 @@
     "Tests/HQ/system-integration/runtime/RuntimeSourceOracle.swift",
     "Scripts/CI/final_integration_source.py",
     "Scripts/CI/reviewed_system_vendor.py",
-    "Scripts/CI/reviewed-system-vendor.inputs.json"
+    "Scripts/CI/reviewed-system-vendor.inputs.json",
+    "Scripts/CI/reviewed_composed_notebook_vendor.py",
+    "Scripts/CI/reviewed-composed-notebook-vendor.inputs.json",
+    "Scripts/CI/reviewed-notebook-editor.inputs.json"
   ],
   "input_sha256": {
     ".github/workflows/otzaria-reader-groups-full-v32.yml": "5a2725cdd632a182669719cd0410a8d120a4fd9168882a73041e5a7d8312723c",
     "Maktabah-iOSNativeTests/SystemIntegrationRuntimeInputTests.swift": "226d7dc22ee591ca85440036bcedf807644b7c2fa0adb4806932d852c360e1cf",
     "Maktabah-iOSUITests/FaithfulReaderUIAcceptanceTests.swift": "0cd1b1dd35ba522adc813e1e2d06cd2ee232a38afabed2869e98a06c81b343ec",
     "Scripts/CI/final_integration_source.py": "f5185dd3ebde805bf50b7eb026d73d1d8d88a6c9382977f382658fb782042d55",
-    "Scripts/CI/hq-original-editor-distribution.py": "2b63e43f4d4ade6497de0389dc634dda00ddd1a3feb1bf339b83a862083f01d8",
-    "Scripts/CI/hq-stage2-focused-apple.inputs.json": "74c3aa25265dc8df04860e7a6278590e2d771f62bb56192f0a620dd3954a4eb5",
-    "Scripts/CI/hq-stage2-focused-apple.py": "c70f194b26b6639db20541badb29226ac0081a0a7c0eb6b09014c9af16233ac8",
+    "Scripts/CI/hq-original-editor-distribution.py": "2a6a11208a3b864299a16f74f847f9cdcb221c0c5f111a4b8a5f7745b8fd16b4",
+    "Scripts/CI/hq-stage2-focused-apple.inputs.json": "6cfa233cde7937e4abaedd5e00ce92adff95f8d4079042eac6c428a5719cb645",
+    "Scripts/CI/hq-stage2-focused-apple.py": "67d57cb66397add1ea94d20081b6a5ca824cb376295b7f1dd5b02a197ef31831",
     "Scripts/CI/library-morph-focused-native.inputs.json": "2e61c9a97a7cb3862fdf1c716575541d322b3ca0d0dbe381da43f32ca4071e4d",
     "Scripts/CI/library-morph-focused-native.py": "13d9c4dbb24591b6406e6a3da5c0d619c5785c726d894182383d899ce9373fc3",
     "Scripts/CI/mac-prepared-inputs.py": "38f403c94b4289ec43e13bbb97d7ce9b288a353e710e4a406a50f05dcc08a6c9",

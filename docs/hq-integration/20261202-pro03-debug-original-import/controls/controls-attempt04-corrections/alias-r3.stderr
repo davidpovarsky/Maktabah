@@ -1,0 +1,7 @@
+test_original_pod_header_alias_cannot_authorize_unreviewed_root_file (__main__.OriginalDebugAliasRoleControls.test_original_pod_header_alias_cannot_authorize_unreviewed_root_file) ... ok
+test_original_same_pod_header_and_generated_modulemap_aliases_remain_usable (__main__.OriginalDebugAliasRoleControls.test_original_same_pod_header_and_generated_modulemap_aliases_remain_usable) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 17.852s
+
+OK

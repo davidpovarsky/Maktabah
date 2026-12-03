@@ -799,6 +799,12 @@ def relocate_verified_package_alternates(report):
         require(path.resolve(strict=True).is_relative_to(base), "Package Git metadata resolved outside its root")
         return path
 
+    def state(path):
+        value = owned(path).lstat()
+        require(stat.S_ISREG(value.st_mode), "Package Git input is not a regular file")
+        return {key: getattr(value, "st_" + key) for key in
+                ("dev", "ino", "mode", "uid", "gid", "nlink", "size", "mtime_ns", "ctime_ns")}
+
     owned(repositories)
     owned(checkouts)
     rows, pending = [], []
@@ -807,12 +813,14 @@ def relocate_verified_package_alternates(report):
         require(identity in report["package_pins"], "Unpinned package checkout: " + checkout.name)
         alternate = owned(checkout / ".git/objects/info/alternates")
         head_file = owned(checkout / ".git/HEAD")
+        alternate_state, head_state = state(alternate), state(head_file)
         original_head_bytes = head_file.read_bytes()
         original_head = original_head_bytes.decode("ascii").strip()
         require(re.fullmatch(r"[0-9a-f]{40}", original_head) is not None
                 and original_head == report["package_pins"][identity],
                 "Package HEAD is not the pinned detached commit: " + checkout.name)
-        raw = alternate.read_text()
+        original_alternate_bytes = alternate.read_bytes()
+        raw = original_alternate_bytes.decode("utf-8")
         require(raw.endswith("\n") and len(raw.splitlines()) == 1, "Ambiguous package object alternate")
         old = PurePosixPath(raw.strip())
         require(old.is_absolute() and ".." not in old.parts, "Unsafe package object alternate")
@@ -834,27 +842,70 @@ def relocate_verified_package_alternates(report):
         row = {"checkout": str(checkout.relative_to(base)), "old_object_path": str(old),
                "new_object_path": str(target), "relocated": relocated, "original_head": original_head,
                "pinned_revision": report["package_pins"][identity],
-               "alternate_before_sha256": hashlib.sha256(raw.encode()).hexdigest(),
-               "head_before_sha256": hashlib.sha256(original_head_bytes).hexdigest()}
+               "alternate_before_sha256": hashlib.sha256(original_alternate_bytes).hexdigest(),
+               "head_before_sha256": hashlib.sha256(original_head_bytes).hexdigest(),
+               "alternate_before_state": alternate_state, "head_before_state": head_state,
+               "write_required": relocated and original_alternate_bytes != (str(target) + "\n").encode("utf-8"),
+               "write_attempted": False, "write_performed": False}
         rows.append(row)
-        pending.append((checkout, alternate, head_file, original_head_bytes, target, row))
+        pending.append((checkout, alternate, head_file, original_alternate_bytes, original_head_bytes, target, row))
     require({p.name.casefold() for p in checkouts.iterdir()} == set(report["package_pins"]),
             "Resolved package inventory differs from pinned identities")
-    for checkout, alternate, head_file, original_head_bytes, target, row in pending:
-        if row["relocated"]:
-            alternate.write_text(str(target) + "\n")
-        require(head_file.read_bytes() == original_head_bytes, "Relocation changed the original HEAD bytes")
-        head = capture("git", "-C", str(checkout), "rev-parse", "HEAD")
-        require(head == row["original_head"] == row["pinned_revision"],
-                "Relocated package commit differs from the original pin")
-        require(not capture("git", "-C", str(checkout), "status", "--porcelain"),
-                "Relocated package source is dirty")
-        row.update(verified_head=head, status="CLEAN", alternate_after_sha256=digest(alternate),
-                   head_after_sha256=digest(head_file))
+
+    def unchanged(alternate, head_file, alternate_bytes, head_bytes, target, row):
+        owned(target)
+        require(target.is_dir() and target.parent.parent == repositories and target.name == "objects" and
+                not (target / "info/alternates").exists() and not any(p.is_symlink() for p in target.rglob("*")),
+                "Captured package object store changed or gained a foreign reference")
+        require(state(alternate) == row["alternate_before_state"] and
+                alternate.read_bytes() == alternate_bytes,
+                "Captured package alternate changed before relocation")
+        require(state(head_file) == row["head_before_state"] and head_file.read_bytes() == head_bytes,
+                "Captured package HEAD changed before relocation")
+
+    operation, current = "captured-input-verification", None
+    try:
+        # Check the complete captured closure before any write, then fence each
+        # individual update again. Correct hosted bytes never require write access.
+        for checkout, alternate, head_file, alternate_bytes, head_bytes, target, row in pending:
+            current = row
+            unchanged(alternate, head_file, alternate_bytes, head_bytes, target, row)
+        for checkout, alternate, head_file, alternate_bytes, head_bytes, target, row in pending:
+            current, operation = row, "captured-input-verification"
+            unchanged(alternate, head_file, alternate_bytes, head_bytes, target, row)
+            expected_bytes = (str(target) + "\n").encode("utf-8") if row["write_required"] else alternate_bytes
+            if row["write_required"]:
+                operation = "write-required-alternate"
+                row.update(write_attempted=True, write_performed=None)
+                require(alternate.write_bytes(expected_bytes) == len(expected_bytes),
+                        "Package alternate write was incomplete")
+                require(owned(alternate).read_bytes() == expected_bytes, "Package alternate write readback differs")
+                row["write_performed"] = True
+            operation = "post-relocation-verification"
+            require(owned(alternate).read_bytes() == expected_bytes, "Package alternate changed after relocation")
+            if not row["write_required"]:
+                require(state(alternate) == row["alternate_before_state"], "No-op changed package alternate metadata")
+            require(state(head_file) == row["head_before_state"] and head_file.read_bytes() == head_bytes,
+                    "Relocation changed the original HEAD bytes or metadata")
+            head = capture("git", "-C", str(checkout), "rev-parse", "HEAD")
+            require(head == row["original_head"] == row["pinned_revision"],
+                    "Relocated package commit differs from the original pin")
+            require(not capture("git", "-C", str(checkout), "status", "--porcelain"),
+                    "Relocated package source is dirty")
+            row.update(verified_head=head, status="CLEAN", alternate_after_sha256=digest(alternate),
+                       head_after_sha256=digest(head_file), alternate_after_state=state(alternate))
+    except Exception as error:
+        failure = {"status": "FAILED", "operation": operation,
+                   "checkout": current["checkout"] if current else None,
+                   "error": {"type": type(error).__name__, "message": str(error)}, "packages": rows}
+        report["package_alternates_relocation_failure"] = failure
+        (OUT / "package-alternates-relocation-failure.json").write_text(json.dumps(failure, indent=2) + "\n")
+        raise
     report["package_alternates_relocation"] = rows
     (OUT / "package-alternates-relocation.json").write_text(json.dumps(
         {"status": "PASS", "source_changes": 0, "verified_packages": len(rows),
-         "relocated_alternates": sum(r["relocated"] for r in rows), "packages": rows}, indent=2) + "\n")
+         "legacy_path_alternates": sum(r["relocated"] for r in rows),
+         "relocated_alternates": sum(r["write_performed"] is True for r in rows), "packages": rows}, indent=2) + "\n")
 
 
 def verify_actual_sources(report):

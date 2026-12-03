@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Real filesystem/Git and explicit transport-double R27 controls; no native credit."""
 import copy
+import contextlib
 import hashlib
 import importlib.util
 import io
@@ -11,6 +12,7 @@ import subprocess
 import tarfile
 import tempfile
 import unittest
+from unittest import mock
 from urllib.parse import parse_qs, urlsplit
 
 HERE = Path(__file__).resolve().parent
@@ -296,6 +298,340 @@ class R27Boundaries(unittest.TestCase):
                 MOD.observe(self.api, self.environment)
 
 
+class DraftVisibilityAPI(FakeAPI):
+    """Original transport harness with explicitly synthetic visibility responses."""
+    def __init__(self, context, job):
+        super().__init__(context, job)
+        self.posts = self.exact_reads = self.post_lists = 0
+        self.hidden_lists = 0
+        self.list_mutation = self.exact_mutation = None
+        self.read_error = self.post_error = None
+
+    def request(self, endpoint, method='GET', payload=None):
+        if method == 'POST':
+            self.posts += 1
+            value = super().request(endpoint, method, payload)
+            if self.post_error:
+                raise self.post_error
+            return value
+        if endpoint.endswith('/releases/17'):
+            self.exact_reads += 1
+            if self.read_error:
+                raise self.read_error
+            value = super().request(endpoint, method, payload)
+            return self.exact_mutation(value) if self.exact_mutation else value
+        return super().request(endpoint, method, payload)
+
+    def paged(self, endpoint):
+        rows = super().paged(endpoint)
+        if endpoint.endswith('/releases') and self.posts:
+            self.post_lists += 1
+            if self.post_lists <= self.hidden_lists:
+                return []
+            return self.list_mutation(rows) if self.list_mutation else rows
+        return rows
+
+
+class DraftVisibilityBoundaries(unittest.TestCase):
+    setUp = R27Boundaries.setUp
+    tearDown = R27Boundaries.tearDown
+    identity = R27Boundaries.identity
+
+    def selected(self):
+        context = self.identity()
+        api = DraftVisibilityAPI(self.context, self.job)
+        tag = 'otzaria-runtime27-release-native-' + self.head[:12] + '-run77-a1'
+        return api, context, tag, []
+
+    def create(self, api, context, tag, observations):
+        return MOD.create_draft(api, context, tag, self.transport, observations=observations)
+
+    def test_immediate_exact_visibility_uses_one_post_and_preserves_original_guard(self):
+        api, context, tag, observations = self.selected()
+        with mock.patch.object(MOD.time, 'sleep') as pause:
+            self.assertEqual(self.create(api, context, tag, observations), 17)
+        self.assertEqual((api.posts, api.exact_reads, api.post_lists), (1, 1, 1))
+        self.assertEqual(observations[-1]['matching_ids'], [17])
+        pause.assert_not_called()
+
+    def test_two_zero_lists_then_exact_visibility_never_reposts(self):
+        api, context, tag, observations = self.selected()
+        api.hidden_lists = 2
+        with mock.patch.object(MOD.time, 'sleep') as pause:
+            self.assertEqual(self.create(api, context, tag, observations), 17)
+        self.assertEqual((api.posts, api.exact_reads, api.post_lists), (1, 3, 3))
+        rows = [row for row in observations if row['operation'] == 'created-draft-complete-list']
+        self.assertEqual([row['matching_count'] for row in rows], [0, 0, 1])
+        self.assertEqual(pause.call_args_list, [mock.call(2), mock.call(2)])
+
+    def test_persistent_zero_refuses_at_finite_round_bound_and_retains_observations(self):
+        api, context, tag, observations = self.selected()
+        api.hidden_lists = 100
+        with mock.patch.object(MOD.time, 'sleep') as pause, \
+                self.assertRaisesRegex(RuntimeError, 'bounded complete-list'):
+            self.create(api, context, tag, observations)
+        self.assertEqual((api.posts, api.exact_reads, api.post_lists), (1, 3, 3))
+        self.assertEqual(pause.call_count, 2)
+        self.assertEqual(observations[-1]['matching_ids'], [])
+        self.assertEqual(observations[-1]['error']['type'], 'RuntimeError')
+
+    def test_preexisting_draft_is_not_reused_or_replaced(self):
+        api, context, tag, observations = self.selected()
+        api.release = {'id': 17, 'tag_name': tag}
+        with self.assertRaisesRegex(RuntimeError, 'replacement is forbidden'):
+            self.create(api, context, tag, observations)
+        self.assertEqual((api.posts, api.exact_reads), (0, 0))
+
+    def test_duplicate_ids_or_two_matching_drafts_refuse_immediately(self):
+        for different_id in (False, True):
+            with self.subTest(different_id=different_id):
+                api, context, tag, observations = self.selected()
+                api.list_mutation = lambda rows: rows + [{**rows[0], 'id': 18 if different_id else 17}]
+                with mock.patch.object(MOD.time, 'sleep') as pause, self.assertRaises(RuntimeError):
+                    self.create(api, context, tag, observations)
+                self.assertEqual((api.posts, api.post_lists), (1, 1))
+                self.assertEqual(observations[-1]['matching_count'], 2)
+                pause.assert_not_called()
+
+    def test_foreign_single_matching_id_is_not_accepted(self):
+        api, context, tag, observations = self.selected()
+        api.list_mutation = lambda rows: [{**rows[0], 'id': 18}]
+        with mock.patch.object(MOD.time, 'sleep') as pause, self.assertRaisesRegex(RuntimeError, 'foreign created draft'):
+            self.create(api, context, tag, observations)
+        self.assertEqual(api.posts, 1)
+        self.assertEqual(observations[-1]['matching_ids'], [18])
+        pause.assert_not_called()
+
+    def test_direct_id_published_source_tag_and_identity_changes_refuse_before_list(self):
+        for change in ({'draft': False, 'published_at': '2026-12-02T10:00:00Z'},
+                       {'target_commitish': 'b' * 40}, {'tag_name': 'foreign'}, {'id': 18}):
+            with self.subTest(change=change):
+                api, context, tag, observations = self.selected()
+                api.exact_mutation = lambda value: {**value, **change}
+                with mock.patch.object(MOD.time, 'sleep') as pause, self.assertRaisesRegex(RuntimeError, 'exact unpublished'):
+                    self.create(api, context, tag, observations)
+                self.assertEqual((api.posts, api.exact_reads, api.post_lists), (1, 1, 0))
+                self.assertEqual(observations[-1]['operation'], 'created-draft-get')
+                pause.assert_not_called()
+
+    def test_complete_list_source_or_publication_drift_refuses_immediately(self):
+        for change in ({'draft': False, 'published_at': '2026-12-02T10:00:00Z'},
+                       {'target_commitish': 'b' * 40}, {'tag_name': 'foreign'}):
+            with self.subTest(change=change):
+                api, context, tag, observations = self.selected()
+                api.list_mutation = lambda rows: [{**rows[0], **change}]
+                with mock.patch.object(MOD.time, 'sleep') as pause, self.assertRaisesRegex(RuntimeError, 'exact unpublished'):
+                    self.create(api, context, tag, observations)
+                self.assertEqual((api.posts, api.post_lists), (1, 1))
+                pause.assert_not_called()
+
+    def test_exact_get_api_error_is_not_retried_or_converted_to_zero_visibility(self):
+        api, context, tag, observations = self.selected()
+        api.read_error = TimeoutError('Explicit transport timeout fixture')
+        with mock.patch.object(MOD.time, 'sleep') as pause, self.assertRaises(TimeoutError):
+            self.create(api, context, tag, observations)
+        self.assertEqual((api.posts, api.exact_reads, api.post_lists), (1, 1, 0))
+        self.assertEqual(observations[-1]['error']['type'], 'TimeoutError')
+        pause.assert_not_called()
+
+    def test_complete_list_api_error_is_not_retried_or_converted_to_zero_visibility(self):
+        api, context, tag, observations = self.selected()
+        def fail(rows):
+            raise TimeoutError('Explicit paginated-list transport timeout fixture')
+        api.list_mutation = fail
+        with mock.patch.object(MOD.time, 'sleep') as pause, self.assertRaises(TimeoutError):
+            self.create(api, context, tag, observations)
+        self.assertEqual((api.posts, api.exact_reads, api.post_lists), (1, 1, 1))
+        self.assertEqual(observations[-1]['operation'], 'created-draft-complete-list')
+        self.assertEqual(observations[-1]['error']['type'], 'TimeoutError')
+        self.assertNotIn('matching_count', observations[-1])
+        pause.assert_not_called()
+
+    def test_unknown_post_effect_is_preserved_without_get_or_second_post(self):
+        api, context, tag, observations = self.selected()
+        api.post_error = TimeoutError('Explicit after-creation transport failure fixture')
+        with self.assertRaises(TimeoutError):
+            self.create(api, context, tag, observations)
+        self.assertEqual((api.posts, api.exact_reads, api.post_lists), (1, 0, 0))
+        self.assertIsNotNone(api.release)
+        self.assertEqual(observations[-1]['operation'], 'single-draft-post')
+        self.assertIs(observations[-1]['post_attempted'], True)
+
+    def test_original_retainer_preserves_failed_creation_file_and_no_uploads(self):
+        api, context, tag, observations = self.selected()
+        api.hidden_lists = 100
+        stderr = io.StringIO()
+        with mock.patch.object(MOD.time, 'sleep'), mock.patch.object(MOD.sys, 'stderr', stderr), \
+                self.assertRaisesRegex(RuntimeError, 'bounded complete-list'):
+            MOD.retain(self.root, self.environment, api, self.event, self.transport)
+        p = self.root / 'build/private-runtime27-release-retention' / tag / 'DRAFT_CREATION.json'
+        receipt = json.loads(p.read_bytes())
+        self.assertEqual(receipt['status'], 'DRAFT_CREATION_REFUSED')
+        self.assertEqual(receipt['source_sha'], self.head)
+        self.assertEqual(receipt['observations'][-1]['matching_count'], 0)
+        self.assertEqual(api.posts, 1)
+        self.assertEqual(api.upload_names, [])
+        self.assertEqual((self.artifacts / 'result.json').read_bytes(), self.failed)
+        visible = json.loads(stderr.getvalue())
+        self.assertEqual(visible['error']['type'], 'RuntimeError')
+        self.assertFalse(any('response' in row or 'matching_rows' in row for row in visible['observations']))
+
+
+class OriginalDebugCaptureRetentionControls(unittest.TestCase):
+    """Actual files/archive and original validators; API/source admission doubles.
+
+    This joins the new capture to the existing private stream. It makes no
+    hosted, native, SDK, Release handoff or successful product claim.
+    """
+    def setUp(self):
+        self.capture_controls = module('original_debug_input_controls', HERE / 'test-runtime27-debug-consumer.py')
+        self.driver = self.capture_controls.driver
+        self.fixture = self.capture_controls.OriginalDebugInputFixture()
+        self.addCleanup(self.fixture.temporary.cleanup)
+        self.root = self.fixture.root
+        self.transport = self.fixture.transport
+        self.fixture.write(MOD.DEBUG_CONSUMER, (HERE / Path(MOD.DEBUG_CONSUMER).name).read_bytes())
+        self.environment = {'GITHUB_RUN_ID': '77', 'GITHUB_RUN_ATTEMPT': '1'}
+        self.job = {'id': 201, 'name': MOD.DEBUG_JOB_NAME, 'run_id': 77, 'run_attempt': 1,
+                    'head_sha': self.fixture.head, 'runner_id': 3, 'runner_group_name': 'GitHub Actions',
+                    'labels': ['xcode-27'], 'status': 'in_progress', 'conclusion': None}
+        self.api = FakeAPI(self.fixture.hosted, self.job)
+
+    @contextlib.contextmanager
+    def boundaries(self):
+        actual = MOD.runpy.run_path
+        def load_original(path, *args, **kwargs):
+            if Path(path) == self.root / MOD.DEBUG_CONSUMER:
+                # Execute these actual original functions with only the
+                # declared platform/source admission doubles from the fixture.
+                return vars(self.driver)
+            return actual(path, *args, **kwargs)
+        with self.fixture.boundaries(), mock.patch.object(MOD.runpy, 'run_path', side_effect=load_original):
+            yield
+
+    def test_exact_debug_capture_adds_bodies_once_and_keeps_real_stream_and_no_credit(self):
+        self.fixture.capture()
+        with self.boundaries(), mock.patch.object(MOD, 'identity', return_value=self.fixture.hosted):
+            receipt, directory = MOD.retain(self.root, self.environment, self.api, {}, self.transport)
+        index = json.loads(self.api.payloads[receipt['index']['asset']['id']])
+        self.assertEqual(index['schema'], 'otzaria.private-runtime27-debug-build-evidence/1')
+        self.assertEqual(index['original_input_capture']['status'], 'EXACT_ORIGINAL_DEBUG_INPUT_CAPTURE_RESELECTED')
+        self.assertEqual(self.transport.PART_BYTES, 512 * 1024**2)
+        body = b''.join(self.api.payloads[row['asset']['id']] for row in receipt['parts'])
+        with tarfile.open(fileobj=io.BytesIO(body), mode='r:gz') as archive:
+            names = archive.getnames()
+            self.assertEqual(len(names), len(set(names)))
+            self.assertEqual(set(names), set(index['files']))
+            for name in ('Pods/OriginalDependency/PrivacyInfo.xcprivacy',
+                         'Pods/PromisesObjC/private/FBLPromisePrivate.h',
+                         self.driver.PRODUCTS + '/Debug-iphonesimulator/Auxiliary.framework/Auxiliary'):
+                self.assertEqual(archive.extractfile(name).read(), (self.root / name).read_bytes())
+            for pod, row in self.fixture.libraries.items():
+                self.assertIn(row['path'], names)
+                self.assertEqual(archive.extractfile(row['path']).read(), (self.root / row['path']).read_bytes())
+        self.assertFalse(any(name.startswith('build/fixture-original-sdk/') for name in index['files']))
+        self.assertTrue(self.api.upload_names[-1].endswith('-INDEX.json'))
+        self.assertFalse(list(directory.glob('*.part*')))
+        for key in ('import_admission', 'native_acceptance', 'successful_product_usability_inferred'):
+            self.assertIs(index['original_input_capture'][key], False)
+        self.assertIs(index['successful_product_usability_inferred'], False)
+
+
+    def test_streamed_original_host_archive_drift_retains_failure_without_final_index(self):
+        f = self.fixture
+        f.capture()
+        actual_archive = self.transport.archive
+        def archive_then_mutate(*args):
+            actual_archive(*args)
+            (self.root / f.libraries['FirebaseCore']['path']).write_bytes(b'Changed after actual archive stream\n')
+        with self.boundaries(), mock.patch.object(MOD, 'identity', return_value=f.hosted), \
+                mock.patch.object(self.transport, 'archive', side_effect=archive_then_mutate), \
+                self.assertRaisesRegex(RuntimeError, 'capture changed during retention'):
+            MOD.retain(self.root, self.environment, self.api, {}, self.transport)
+        self.assertTrue(self.api.upload_names)
+        self.assertFalse(any(name.endswith('-INDEX.json') for name in self.api.upload_names))
+
+    def test_forged_arbitrary_path_is_refused_before_extra_member_authority(self):
+        f = self.fixture
+        f.capture()
+        value = self.driver.read(self.root / self.driver.INPUT_CAPTURE_PATH)
+        value['snapshot']['members']['unrelated/private.txt'] = {'path': 'unrelated/private.txt', 'kind': 'file', 'sha256': 'f' * 64}
+        f.write(self.driver.INPUT_CAPTURE_PATH, value)
+        f.report['original_debug_input_capture'] = self.driver.proof_file(self.root, self.root / self.driver.INPUT_CAPTURE_PATH)
+        f.write('build/artifacts/runtime27-debug-consumer/build/RESULT.json', f.report)
+        with self.boundaries():
+            binding, members = MOD.debug_input_binding(self.root, f.hosted)
+        self.assertEqual(binding['status'], 'ORIGINAL_DEBUG_INPUT_CAPTURE_REFUSED')
+        self.assertIsNone(members)
+        self.assertFalse((self.root / 'unrelated').exists())
+        self.assertEqual(self.api.upload_names, [])
+
+    def test_debug_members_cannot_widen_original_release_inventory(self):
+        f = self.fixture
+        f.capture()
+        with self.boundaries():
+            _, members = MOD.debug_input_binding(self.root, f.hosted)
+        with self.assertRaisesRegex(RuntimeError, 'cannot widen Release'):
+            MOD.inventory(self.root, self.transport, debug_members=members)
+        release = MOD.inventory(self.root, self.transport)
+        self.assertFalse(any(name.startswith(('Pods/', self.driver.PRODUCTS + '/')) for name in release))
+        self.assertIn(self.driver.INPUT_CAPTURE_PATH, release)  # Raw diagnostic only.
+        self.assertEqual(MOD.TRANSPORT_SHA256, '5ecd77d7175ef2d0c7610ce7decd5eafe3d831e909b73651a6c46766e51b243f')
+
+    def test_streamed_body_mutation_refuses_final_capture_binding_and_index(self):
+        f = self.fixture
+        f.capture()
+        actual_archive = self.transport.archive
+        def archive_then_mutate(*args):
+            actual_archive(*args)
+            (self.root / 'Pods/nanopb/include/pb.h').write_bytes(b'Changed after the actual original stream\n')
+        with self.boundaries(), mock.patch.object(MOD, 'identity', return_value=f.hosted), \
+                mock.patch.object(self.transport, 'archive', side_effect=archive_then_mutate), \
+                self.assertRaisesRegex(RuntimeError, 'capture changed during retention'):
+            MOD.retain(self.root, self.environment, self.api, {}, self.transport)
+        self.assertTrue(self.api.upload_names)
+        self.assertFalse(any(name.endswith('-INDEX.json') for name in self.api.upload_names))
+        self.assertTrue((self.root / self.driver.INPUT_CAPTURE_PATH).is_file())
+
+    def test_added_metadata_uses_unchanged_stream_capacity_before_any_transfer(self):
+        f = self.fixture
+        f.capture()
+        with self.boundaries():
+            _, members = MOD.debug_input_binding(self.root, f.hosted)
+        entries = MOD.inventory(self.root, self.transport, debug_build=True, debug_members=members)
+        base = {name: row for name, row in entries.items() if name not in members}
+        old_required = self.transport.PART_BYTES + 1024**3 + 4 * len(json.dumps(base).encode()) + 16 * 1024**2
+        required = self.transport.PART_BYTES + 1024**3 + 4 * len(json.dumps(entries).encode()) + 16 * 1024**2
+        self.assertGreater(required, old_required)
+        output = self.root / 'build/capacity-control'
+        output.mkdir()
+        with mock.patch.object(MOD.shutil, 'disk_usage', return_value=mock.Mock(free=required - 1)), \
+                self.assertRaisesRegex(RuntimeError, 'does not fit'):
+            MOD.debug_retention_capacity(self.root, output, entries, self.transport)
+        receipt = json.loads((output / 'CAPACITY.json').read_bytes())
+        self.assertEqual(receipt['required_bytes'], required)
+        self.assertEqual(receipt['maximum_owned_part_bytes'], 512 * 1024**2)
+        self.assertEqual(receipt['margin_bytes'], 1024**3)
+        self.assertEqual(self.api.upload_names, [])
+
+    def test_original_failed_missing_or_legacy_result_remains_failure_custody_only(self):
+        f = self.fixture
+        with self.boundaries():
+            binding, members = MOD.debug_input_binding(self.root, f.hosted)
+        self.assertEqual(binding['status'], 'NO_ORIGINAL_DEBUG_INPUT_CAPTURE')
+        self.assertIsNone(members)
+        name = 'build/artifacts/runtime27-debug-consumer/build/RESULT.json'
+        for status, expected in (('FAIL', 'ORIGINAL_BUILD_FAILED_OR_INCOMPLETE_NO_INPUT_ADMISSION'),
+                                 ('ORIGINAL_DEBUG_APP_AND_UI_BUILD_ONLY_PASS', 'NO_ORIGINAL_DEBUG_INPUT_CAPTURE')):
+            f.write(name, {'status': status})
+            with self.boundaries():
+                binding, members = MOD.debug_input_binding(self.root, f.hosted)
+            self.assertEqual(binding['status'], expected)
+            self.assertIsNone(members)
+            self.assertFalse(binding['native_acceptance'])
+            self.assertFalse(binding['import_admission'])
+            self.assertEqual(json.loads((self.root / name).read_bytes()), {'status': status})
+
+
 if __name__ == '__main__':
-    result = unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(R27Boundaries))
-    raise SystemExit(0 if result.wasSuccessful() else 1)
+    unittest.main(verbosity=2)

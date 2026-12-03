@@ -1,0 +1,95 @@
+{
+  "schema": "otz-pro03-original-helper-focused-portable-controls/1",
+  "started_at": "2026-12-02T10:44:26.665531+00:00",
+  "uid": 1000,
+  "head": "01660f612e88fa2725d52b9b6b5b23937c9a2ba2",
+  "source": {
+    "base": "01660f612e88fa2725d52b9b6b5b23937c9a2ba2",
+    "files": [
+      {
+        "path": "Scripts/CI/hq-stage2-focused-apple.py",
+        "bytes": 80255,
+        "sha256": "67d57cb66397add1ea94d20081b6a5ca824cb376295b7f1dd5b02a197ef31831",
+        "base_sha256": "c70f194b26b6639db20541badb29226ac0081a0a7c0eb6b09014c9af16233ac8"
+      },
+      {
+        "path": "Scripts/CI/retain-runtime27-release-evidence.py",
+        "bytes": 36035,
+        "sha256": "ec4e5f9e29bb9818ac2628138c01d1a58a9dfdf5ffe3a959e9369de876372bba",
+        "base_sha256": "6d9884d5bad517a833405f751b982d31f0f3f4bcac4a8ebb755c607999ad1917"
+      },
+      {
+        "path": "Scripts/CI/test-hq-package-alternates.py",
+        "bytes": 11218,
+        "sha256": "3538d33d114f5e0f838ec3f5a4a377abf64294d9d74b00b89fced0e84312d31d",
+        "base_sha256": null
+      },
+      {
+        "path": "Scripts/CI/test-retain-runtime27-release-evidence.py",
+        "bytes": 28316,
+        "sha256": "18a13511a43f18817d9d2c6c1d22d7f3ad860427bf8ab66e5e668fd7fa7fb8f0",
+        "base_sha256": "2d562f1bf5754cfc073a650a5ff202db07d048a15d0f682943d4e76c2b871e09"
+      }
+    ],
+    "tests_executed": false,
+    "native_executed": false
+  },
+  "native_executions": 0,
+  "apple_commands": 0,
+  "provider_requests": 0,
+  "fixtures": "Real owned disposable Git/filesystem; explicit synthetic archive/API identities; no native qualification.",
+  "commands": [
+    {
+      "name": "hq-alternates",
+      "argv": [
+        "python3",
+        "-B",
+        "Scripts/CI/test-hq-package-alternates.py"
+      ],
+      "expected_cases": 16,
+      "started_at": "2026-12-02T10:44:26.665824+00:00",
+      "finished_at": "2026-12-02T10:44:27.584880+00:00",
+      "elapsed_s": 0.9190723270003218,
+      "exit_code": 0,
+      "stdout": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-hosted-ci-repair-20261202/build/hosted-ci-repair-20261202/controls-attempt01/hq-alternates.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-hosted-ci-repair-20261202/build/hosted-ci-repair-20261202/controls-attempt01/hq-alternates.stderr",
+        "bytes": 2449,
+        "sha256": "34e9c0b1c2da613ce5d1acce1159c5ccfff413111dbef4b54f8bf10b41db1d5f"
+      }
+    },
+    {
+      "name": "retainer",
+      "argv": [
+        "python3",
+        "-B",
+        "Scripts/CI/test-retain-runtime27-release-evidence.py",
+        "DraftVisibilityBoundaries",
+        "R27Boundaries.test_full_raw_transport_preserves_failure_and_uploads_closure_last",
+        "R27Boundaries.test_mid_retention_job_change_prevents_a_false_final_closure"
+      ],
+      "expected_cases": 14,
+      "started_at": "2026-12-02T10:44:27.585382+00:00",
+      "finished_at": "2026-12-02T10:44:29.156910+00:00",
+      "elapsed_s": 1.5715412129939068,
+      "exit_code": 0,
+      "stdout": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-hosted-ci-repair-20261202/build/hosted-ci-repair-20261202/controls-attempt01/retainer.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-hosted-ci-repair-20261202/build/hosted-ci-repair-20261202/controls-attempt01/retainer.stderr",
+        "bytes": 2527,
+        "sha256": "f979a40a5b28ba8bce7fb643d650723c07f9a7bf07225a56c71ce80d0bc79cf0"
+      }
+    }
+  ],
+  "source_unchanged": true,
+  "status": "PASS_FOCUSED_PORTABLE_CONTROLS_ONLY",
+  "finished_at": "2026-12-02T10:44:29.158099+00:00"
+}

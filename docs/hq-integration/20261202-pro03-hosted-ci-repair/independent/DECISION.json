@@ -1,0 +1,119 @@
+{
+  "schema": "otz-pro03-independent-ci-repair-source-review/1",
+  "status": "ACCEPTED_SOURCE_WITH_DECLARED_LIMITS",
+  "reviewer": {
+    "tests_run": 0,
+    "github_requests": 0,
+    "native_commands": 0,
+    "provider_requests": 0,
+    "source_or_index_changes": 0,
+    "draft_mutations": 0
+  },
+  "author": "OTZ-PRO-03-SDK-Release",
+  "base": "01660f612e88fa2725d52b9b6b5b23937c9a2ba2",
+  "branch": "otz/pro03-debug-hosted-ci-repair-20261202",
+  "candidate_source_sha256": "6274bb685195a1fd49482ca3a147d9b2c59ed395edac8e3575ec1676406e737e",
+  "staged_diff_sha256": "05730f65f610ecf16490d22d29b8e8cf1230b56076e7b0222af1281d5bf84236",
+  "files": [
+    {
+      "path": "Scripts/CI/hq-stage2-focused-apple.py",
+      "bytes": 80255,
+      "sha256": "67d57cb66397add1ea94d20081b6a5ca824cb376295b7f1dd5b02a197ef31831",
+      "base_sha256": "c70f194b26b6639db20541badb29226ac0081a0a7c0eb6b09014c9af16233ac8",
+      "index_exact": true,
+      "base_exit": 0,
+      "base_stderr": ""
+    },
+    {
+      "path": "Scripts/CI/retain-runtime27-release-evidence.py",
+      "bytes": 36035,
+      "sha256": "ec4e5f9e29bb9818ac2628138c01d1a58a9dfdf5ffe3a959e9369de876372bba",
+      "base_sha256": "6d9884d5bad517a833405f751b982d31f0f3f4bcac4a8ebb755c607999ad1917",
+      "index_exact": true,
+      "base_exit": 0,
+      "base_stderr": ""
+    },
+    {
+      "path": "Scripts/CI/test-hq-package-alternates.py",
+      "bytes": 11218,
+      "sha256": "3538d33d114f5e0f838ec3f5a4a377abf64294d9d74b00b89fced0e84312d31d",
+      "base_sha256": null,
+      "index_exact": true,
+      "base_exit": 128,
+      "base_stderr": "fatal: path 'Scripts/CI/test-hq-package-alternates.py' exists on disk, but not in '01660f612e88fa2725d52b9b6b5b23937c9a2ba2'\n"
+    },
+    {
+      "path": "Scripts/CI/test-retain-runtime27-release-evidence.py",
+      "bytes": 28316,
+      "sha256": "18a13511a43f18817d9d2c6c1d22d7f3ad860427bf8ab66e5e668fd7fa7fb8f0",
+      "base_sha256": "2d562f1bf5754cfc073a650a5ff202db07d048a15d0f682943d4e76c2b871e09",
+      "index_exact": true,
+      "base_exit": 0,
+      "base_stderr": ""
+    }
+  ],
+  "blocking_findings": [],
+  "author_control_result_sha256": "86a995acb2dcb402b059a12a121435e6d4e9f073702d119d794d6613b4343254",
+  "controls": [
+    {
+      "name": "RESULT.json",
+      "bytes": 3925,
+      "sha256": "86a995acb2dcb402b059a12a121435e6d4e9f073702d119d794d6613b4343254"
+    },
+    {
+      "name": "hq-alternates.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "hq-alternates.stderr",
+      "bytes": 2449,
+      "sha256": "34e9c0b1c2da613ce5d1acce1159c5ccfff413111dbef4b54f8bf10b41db1d5f"
+    },
+    {
+      "name": "retainer.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "retainer.stderr",
+      "bytes": 2527,
+      "sha256": "f979a40a5b28ba8bce7fb643d650723c07f9a7bf07225a56c71ce80d0bc79cf0"
+    }
+  ],
+  "author_methods": {
+    "hq": 16,
+    "retainer_new": 12,
+    "retainer_original_directly_affected": 2
+  },
+  "author_scope": "Portable actual-helper controls with disclosed disposable Git/filesystem and synthetic archive/API fixtures; no Apple or live API execution",
+  "index_compatibility": {
+    "reviewed_scope": "Immutable016 Scripts/CI, .github/workflows, Tests/HQ and exact named strict reader publisher/fetcher",
+    "strict_reader_sha256": "bfa9df9d086dcef76f5cc440d361bce0e3076430e0f26e7538093cb623949c65",
+    "strict_schema": "otzaria.private-runtime27-handoff/1",
+    "changed_schemas": [
+      "otzaria.private-runtime27-debug-build-evidence/1",
+      "otzaria.private-runtime27-release-evidence/1"
+    ],
+    "field": "draft_creation_observations",
+    "same_protocol": false,
+    "blocking_reader_found": false,
+    "external_consumers_not_certified": true
+  },
+  "limits": [
+    "Original EACCES inner syscall/mode not established",
+    "Historical immediate release-list count absent; eventual consistency is inference",
+    "Typed HQ failure report starts at captured-input/write/postflight, not all initial checks",
+    "DRAFT_CREATION serialized after create_draft return/raise; not a per-request kill-safe journal",
+    "At most three visibility rounds; unchanged120s/request and complete pagination do not imply a shorter global deadline",
+    "Sequential filesystem checks and point-in-time GitHub lists are not new atomic locks",
+    "Actual new hosted App/retention gate remains unexecuted by reviewer"
+  ],
+  "retained_reviewer_failures": [
+    "Abbreviated-vs-full-index diff representation mismatch",
+    "rg unavailable; exact immutable git grep fallback",
+    "One Sentinel internal error followed by bounded own-source read"
+  ],
+  "root_intake_required": true,
+  "source_acceptance_only": true
+}

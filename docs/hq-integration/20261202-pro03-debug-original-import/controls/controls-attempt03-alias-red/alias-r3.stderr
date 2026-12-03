@@ -1,0 +1,14 @@
+test_original_pod_header_alias_cannot_authorize_unreviewed_root_file (__main__.OriginalDebugAliasRoleControls.test_original_pod_header_alias_cannot_authorize_unreviewed_root_file) ... FAIL
+
+======================================================================
+FAIL: test_original_pod_header_alias_cannot_authorize_unreviewed_root_file (__main__.OriginalDebugAliasRoleControls.test_original_pod_header_alias_cannot_authorize_unreviewed_root_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-original-import-20261202/Scripts/CI/test-runtime27-debug-consumer.py", line 1490, in test_original_pod_header_alias_cannot_authorize_unreviewed_root_file
+    with self.assertRaisesRegex(RuntimeError, "alias.*role|role.*alias"):
+AssertionError: RuntimeError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 3.676s
+
+FAILED (failures=1)

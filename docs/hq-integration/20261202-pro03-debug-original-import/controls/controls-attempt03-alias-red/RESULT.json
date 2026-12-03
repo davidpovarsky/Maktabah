@@ -1,0 +1,88 @@
+{
+  "started_at": "2026-12-02T14:32:44.984559+00:00",
+  "source": {
+    "runtime27_release_handoff.py": {
+      "bytes": 27592,
+      "sha256": "bd806f4110ac88f1e7b2fc38111c791b14e62efabb8fc950d5fca6a43f447f19"
+    },
+    "runtime27_release_private_handoff.py": {
+      "bytes": 50043,
+      "sha256": "e5fbfca83a492231b26d5ff96055b96281e386424f86c665f3e377221c71b1f9"
+    },
+    "original_editor_mac_projection.py": {
+      "bytes": 15600,
+      "sha256": "8829de1d86bd306effd38327279e2b9e39aa58e303ce9c5094642b40000234e1"
+    },
+    "hq-original-editor-distribution.py": {
+      "bytes": 74534,
+      "sha256": "8c4d19f0cebc725ffe6f5cadd1c5345ed37450f3dd782954d791d0a6d2ba0ea3"
+    },
+    "runtime27-debug-consumer.py": {
+      "bytes": 99136,
+      "sha256": "1a66482df5a7bc65f822c3baed64ec680d3bec5dae21af357d594d4b94118bac"
+    },
+    "test-runtime27-release-handoff.py": {
+      "bytes": 26198,
+      "sha256": "f736e8a816fa1a05bf51d909fc039b3497541e2670e2598218cc1b3e4c13c65c"
+    },
+    "test-runtime27-private-handoff.py": {
+      "bytes": 36879,
+      "sha256": "4490722db33b68f87fa3bedaa35efe54656761a57cec7f57335fec297437fe95"
+    },
+    "test-runtime27-debug-consumer.py": {
+      "bytes": 104610,
+      "sha256": "ac2a9d1102ff7709cfcefb3513be48210dae6bc33d68f579d98e6820098a7df3"
+    },
+    "test-retain-runtime27-release-evidence.py": {
+      "bytes": 38178,
+      "sha256": "b0aa7cf4379bdc05f2a050e41d613c3e4c557b2799879e6cf3938ec044d847a8"
+    }
+  },
+  "groups": [
+    {
+      "label": "alias-r3",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "Scripts/CI/test-runtime27-debug-consumer.py",
+        "OriginalDebugAliasRoleControls"
+      ],
+      "exit_code": 1,
+      "stdout": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-original-import-20261202/build/debug-original-import-20261202/controls-attempt03-alias-red/alias-r3.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-original-import-20261202/build/debug-original-import-20261202/controls-attempt03-alias-red/alias-r3.stderr",
+        "bytes": 1004,
+        "sha256": "9863f7c046aa2352bd32a7990c06a7c6a4d080d58ada5c8d4d9f9b9650914269"
+      },
+      "tail": "test_original_pod_header_alias_cannot_authorize_unreviewed_root_file (__main__.OriginalDebugAliasRoleControls.test_original_pod_header_alias_cannot_authorize_unreviewed_root_file) ... FAIL\n\n======================================================================\nFAIL: test_original_pod_header_alias_cannot_authorize_unreviewed_root_file (__main__.OriginalDebugAliasRoleControls.test_original_pod_header_alias_cannot_authorize_unreviewed_root_file)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-original-import-20261202/Scripts/CI/test-runtime27-debug-consumer.py\", line 1490, in test_original_pod_header_alias_cannot_authorize_unreviewed_root_file\n    with self.assertRaisesRegex(RuntimeError, \"alias.*role|role.*alias\"):\nAssertionError: RuntimeError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 3.676s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "label": "original-import-positive",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "Scripts/CI/test-runtime27-private-handoff.py",
+        "OriginalDebugPrivateImportControls.test_actual_original_raw_archive_materializes_exact_source_projections_and_libraries"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-original-import-20261202/build/debug-original-import-20261202/controls-attempt03-alias-red/original-import-positive.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-pro03-debug-original-import-20261202/build/debug-original-import-20261202/controls-attempt03-alias-red/original-import-positive.stderr",
+        "bytes": 320,
+        "sha256": "d0a8f36cd1bf616c62354d796aaa7e0b03b1e1f2e1d6d8f4aa3fc4e742f81534"
+      },
+      "tail": "test_actual_original_raw_archive_materializes_exact_source_projections_and_libraries (__main__.OriginalDebugPrivateImportControls.test_actual_original_raw_archive_materializes_exact_source_projections_and_libraries) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 3.749s\n\nOK\n"
+    }
+  ],
+  "scope": "ACTUAL_PORTABLE_ORIGINAL_FUNCTIONS_EXPLICIT_SERVICE_APPLE_DOUBLES_NO_NATIVE",
+  "finished_at": "2026-12-02T14:32:53.437388+00:00",
+  "source_unchanged": true
+}

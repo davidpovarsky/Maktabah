@@ -322,19 +322,8 @@ def product_entries(products, roots):
     return entries
 
 
-def export_built_products():
-    """Retain the complete real products before a Simulator infrastructure failure."""
-    build_path = ROOT / "build/hq-stage2/result.json"
-    build = json.loads(build_path.read_text())
-    require(build["status"] == "SIMULATOR_BUILD_FOR_REAL_UI_PASS"
-            and build["checkout_sha"] == os.environ["EXPECTED_CHECKOUT_SHA"],
-            "Only the actual successful immutable native build can be exported")
-    products = ROOT / "build/DerivedData/Build/Products"
-    primary_roots = [products / "Debug-iphonesimulator/Maktabah.app",
-                     products / "Debug-iphonesimulator/Maktabah-iOSUITests-Runner.app"]
-    runtime_closure = runpy.run_path(str(ROOT / "Scripts/CI/miniapps-consumer-runtime-closure.py"))["audit"](
-        ROOT, primary_roots[0], OUT / "consumer-runtime-closure")
-    test_runs = sorted(products.glob("*.xctestrun"))
+def original_product_reference_closure(products, primary_roots, test_runs):
+    """The original export traversal, shared without granting export or native credit."""
     require(all(path.is_dir() for path in primary_roots) and test_runs, "Original native products are incomplete")
     roots = [*primary_roots, *test_runs]
     referenced_products, platform_references = [], []
@@ -416,6 +405,25 @@ def export_built_products():
                             "Native product has a nonportable absolute symlink")
                     include_product(path.parent / os.readlink(path))
     roots.sort()
+    return {"roots": roots, "referenced_products": sorted(set(referenced_products)),
+            "platform_references": sorted(set(platform_references))}
+
+
+def export_built_products():
+    """Retain the complete real products before a Simulator infrastructure failure."""
+    build_path = ROOT / "build/hq-stage2/result.json"
+    build = json.loads(build_path.read_text())
+    require(build["status"] == "SIMULATOR_BUILD_FOR_REAL_UI_PASS"
+            and build["checkout_sha"] == os.environ["EXPECTED_CHECKOUT_SHA"],
+            "Only the actual successful immutable native build can be exported")
+    products = ROOT / "build/DerivedData/Build/Products"
+    primary_roots = [products / "Debug-iphonesimulator/Maktabah.app",
+                     products / "Debug-iphonesimulator/Maktabah-iOSUITests-Runner.app"]
+    runtime_closure = runpy.run_path(str(ROOT / "Scripts/CI/miniapps-consumer-runtime-closure.py"))["audit"](
+        ROOT, primary_roots[0], OUT / "consumer-runtime-closure")
+    test_runs = sorted(products.glob("*.xctestrun"))
+    closure = original_product_reference_closure(products, primary_roots, test_runs)
+    roots = closure["roots"]
     entries = product_entries(products, roots)
     archive = OUT / "Maktabah-MiniApps-native-products.tar.gz"
     require(not archive.exists(), "An earlier authentic product archive must not be overwritten")
@@ -433,8 +441,8 @@ def export_built_products():
         "product_root": "build/DerivedData/Build/Products", "files": entries,
         "original_xctestrun": [path.relative_to(products).as_posix() for path in test_runs],
         "exported_product_roots": [path.relative_to(products).as_posix() for path in roots],
-        "original_test_product_references": sorted(set(referenced_products)),
-        "xcode_platform_provided_references": sorted(set(platform_references)),
+        "original_test_product_references": closure["referenced_products"],
+        "xcode_platform_provided_references": closure["platform_references"],
         "binary_identity": binaries(), "consumer_runtime_closure": runtime_closure,
         "native_ui_acceptance": "NOT_RUN_AT_EXPORT",
         "physical_signing_status": "NOT_VALIDATED_BY_SIMULATOR"})

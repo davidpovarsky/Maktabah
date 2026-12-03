@@ -1,0 +1,13 @@
+test_raw_time_special_type_and_credential_paths_refuse_before_restoration (__main__.ObservedDebugArchiveControls.test_raw_time_special_type_and_credential_paths_refuse_before_restoration) ... ok
+test_real_raw_member_times_preserve_provenance_without_requiring_consumer_inode (__main__.ObservedDebugArchiveControls.test_real_raw_member_times_preserve_provenance_without_requiring_consumer_inode) ... ok
+test_roundtrip_retains_every_byte_mode_and_original_plist (__main__.ArchiveTests.test_roundtrip_retains_every_byte_mode_and_original_plist) ... ok
+test_internal_versioned_framework_aliases_roundtrip (__main__.ArchiveTests.test_internal_versioned_framework_aliases_roundtrip) ... ok
+test_corrupt_archive_is_rejected_before_extraction (__main__.ArchiveTests.test_corrupt_archive_is_rejected_before_extraction) ... ok
+test_missing_extra_duplicate_members_are_rejected (__main__.ArchiveTests.test_missing_extra_duplicate_members_are_rejected) ... ok
+test_existing_different_product_is_never_overwritten (__main__.ArchiveTests.test_existing_different_product_is_never_overwritten) ... ok
+test_existing_external_parent_link_is_rejected (__main__.ArchiveTests.test_existing_external_parent_link_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.455s
+
+OK

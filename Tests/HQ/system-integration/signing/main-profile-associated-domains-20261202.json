@@ -1,0 +1,97 @@
+{
+  "declaredEntitlements": {
+    "aps-environment": "development",
+    "com.apple.developer.associated-domains": [
+      "applinks:davidpovarsky.github.io"
+    ],
+    "com.apple.developer.icloud-container-identifiers": [
+      "iCloud.com.davidpovarsky.chavrusatext"
+    ],
+    "com.apple.developer.icloud-services": [
+      "CloudDocuments",
+      "CloudKit"
+    ],
+    "com.apple.developer.ubiquity-container-identifiers": [
+      "iCloud.com.davidpovarsky.chavrusatext"
+    ],
+    "com.apple.developer.ubiquity-kvstore-identifier": "$(TeamIdentifierPrefix)$(CFBundleIdentifier)",
+    "com.apple.security.application-groups": [
+      "group.com.davidpovarsky.chavrusatext",
+      "group.com.davidpovarsky.itorah",
+      "group.com.itorah.shared"
+    ]
+  },
+  "expectedCompleteSelection": "4e665d33-3317-4924-85d5-7e786f6bbd07",
+  "observationSHA256": "78c5b9e5efeb815efe495203529f8ad53d166b5acf324a40deb9f7d17b1314d8",
+  "observedAt": "2026-12-02T10:47:35.213602+00:00",
+  "observedOriginalSelection": "b8a435ad-bff8-4a9d-b43f-e96a0905d690",
+  "profiles": [
+    {
+      "Entitlements": {
+        "application-identifier": "NA6HPWARQ2.com.davidpovarsky.chavrusatext",
+        "aps-environment": "production",
+        "com.apple.developer.associated-domains": "*",
+        "com.apple.developer.icloud-container-identifiers": [
+          "iCloud.com.davidpovarsky.chavrusatext"
+        ],
+        "com.apple.developer.icloud-services": "*",
+        "com.apple.developer.team-identifier": "NA6HPWARQ2",
+        "com.apple.developer.ubiquity-container-identifiers": [
+          "iCloud.com.davidpovarsky.chavrusatext"
+        ],
+        "com.apple.developer.ubiquity-kvstore-identifier": "NA6HPWARQ2.*",
+        "com.apple.security.application-groups": [
+          "group.com.davidpovarsky.itorah",
+          "group.com.davidpovarsky.chavrusatext",
+          "group.com.itorah.shared"
+        ],
+        "get-task-allow": false
+      },
+      "ExpirationDate": "2027-09-07T07:25:00+00:00",
+      "Name": "ChavrusaText App Store Associated Domains 20261126",
+      "TeamIdentifier": [
+        "NA6HPWARQ2"
+      ],
+      "UUID": "4e665d33-3317-4924-85d5-7e786f6bbd07",
+      "observedCertificateSHA1": [
+        "644940FCF25D1730DBD1BF7596AEBA7229E2B8FD"
+      ],
+      "sourceCMS_SHA256": "ae8b531d912908973ba8212adf8e0dfad4c5c88c320fe4c9ae59804ffe2b2b7b"
+    },
+    {
+      "Entitlements": {
+        "application-identifier": "NA6HPWARQ2.com.davidpovarsky.chavrusatext",
+        "aps-environment": "production",
+        "com.apple.developer.icloud-container-identifiers": [
+          "iCloud.com.davidpovarsky.chavrusatext"
+        ],
+        "com.apple.developer.icloud-services": "*",
+        "com.apple.developer.team-identifier": "NA6HPWARQ2",
+        "com.apple.developer.ubiquity-container-identifiers": [
+          "iCloud.com.davidpovarsky.chavrusatext"
+        ],
+        "com.apple.developer.ubiquity-kvstore-identifier": "NA6HPWARQ2.*",
+        "com.apple.security.application-groups": [
+          "group.com.davidpovarsky.itorah",
+          "group.com.davidpovarsky.chavrusatext",
+          "group.com.itorah.shared"
+        ],
+        "get-task-allow": false
+      },
+      "ExpirationDate": "2027-09-07T07:25:00+00:00",
+      "Name": "iTorah Integration App Store Otzaria Main 20261126 bd8bb2d3",
+      "TeamIdentifier": [
+        "NA6HPWARQ2"
+      ],
+      "UUID": "b8a435ad-bff8-4a9d-b43f-e96a0905d690",
+      "observedCertificateSHA1": [
+        "644940FCF25D1730DBD1BF7596AEBA7229E2B8FD"
+      ],
+      "sourceCMS_SHA256": "14276755b10f8ee2e27cfcb9ad47bd525e68c752dcdcf93de5e567706c9471f6"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "Sanitized actual installed-profile metadata only. Tests substitute explicitly synthetic certificate bytes and freeze only original policy clock; no CMS, key, token or device data. Not signed-product or native evidence.",
+  "sourceEntitlementsSHA256": "44f805d3c0cd12b86a9045eba34e9bb641bb0806364530e1e17d52f2d5efea70",
+  "sourceReference": "01660f612e88fa2725d52b9b6b5b23937c9a2ba2"
+}

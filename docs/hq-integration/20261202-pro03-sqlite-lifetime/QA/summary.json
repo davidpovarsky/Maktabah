@@ -1,0 +1,457 @@
+{
+  "ended_at": "2026-12-02T15:01:48.601965+00:00",
+  "source_commit": "f14bc210f2dd72b86f9714e74f8f3f9913cd1027",
+  "source_manifest": {
+    "repository": "davidpovarsky/Maktabah",
+    "commit_sha": "f14bc210f2dd72b86f9714e74f8f3f9913cd1027",
+    "origin": "verified local Git mirror exact committed objects",
+    "files": [
+      {
+        "repository_path": "Source/Otzaria/Core/OtzariaSQLiteConnection.swift",
+        "relative_path": "original/OtzariaSQLiteConnection.swift",
+        "git_blob": "81f5707dd0d93676cad97220b3a582b528cf8892",
+        "sha256": "cd813cd219f84f3a6cabbb926cb9217197ef5c20b1bda28a36aa2df486395823",
+        "bytes": 2291
+      },
+      {
+        "repository_path": "Source/Otzaria/Core/OtzariaSQLiteError.swift",
+        "relative_path": "original/OtzariaSQLiteError.swift",
+        "git_blob": "d7c8fd55da61a251eb175434778a6d4ff6e403ff",
+        "sha256": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad",
+        "bytes": 1363
+      },
+      {
+        "repository_path": "Source/Otzaria/Core/OtzariaSQLiteStatement.swift",
+        "relative_path": "original/OtzariaSQLiteStatement.swift",
+        "git_blob": "fdf96bf2363cd3f5c3bdf2dbb8ec773f8ad52641",
+        "sha256": "c7f9baa8540c0940e93cafc3e487b0427ea9740bd738d350c4e1590e0b455307",
+        "bytes": 2487
+      }
+    ],
+    "product_source_edits": 0
+  },
+  "build": {
+    "started_at": "2026-12-02T14:59:13.611762+00:00",
+    "ended_at": "2026-12-02T14:59:28.631949+00:00",
+    "command": [
+      "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+      "-swift-version",
+      "6",
+      "-O",
+      "-g",
+      "-parse-as-library",
+      "-module-name",
+      "QAOriginalOtzariaSQLite",
+      "-I",
+      "/mnt/development/projects/itorah-quality-lab-runs/conv-5ee2d430ae46417b9e9d341cd2f1bd15/maktabah-sqlite-f14bc210-r1/SQLite3",
+      "/mnt/development/projects/itorah-quality-lab-runs/conv-5ee2d430ae46417b9e9d341cd2f1bd15/maktabah-sqlite-f14bc210-r1/original/OtzariaSQLiteConnection.swift",
+      "/mnt/development/projects/itorah-quality-lab-runs/conv-5ee2d430ae46417b9e9d341cd2f1bd15/maktabah-sqlite-f14bc210-r1/original/OtzariaSQLiteError.swift",
+      "/mnt/development/projects/itorah-quality-lab-runs/conv-5ee2d430ae46417b9e9d341cd2f1bd15/maktabah-sqlite-f14bc210-r1/original/OtzariaSQLiteStatement.swift",
+      "/mnt/development/projects/itorah-quality-lab-runs/conv-5ee2d430ae46417b9e9d341cd2f1bd15/maktabah-sqlite-f14bc210-r1/SQLiteHarness.swift",
+      "-o",
+      "/mnt/development/projects/itorah-quality-lab-runs/conv-5ee2d430ae46417b9e9d341cd2f1bd15/maktabah-sqlite-f14bc210-r1/build/sqlite-stress",
+      "-lsqlite3"
+    ],
+    "returncode": 0,
+    "harness_sha256": "01d7f76fddb694490dbd705fa6b30576f5d4480dc3ac79109e97e27631ec7c13",
+    "source_commit": "f14bc210f2dd72b86f9714e74f8f3f9913cd1027",
+    "binary_sha256": "3d289bd0ddef25f7aa2fe5a929c9c994f7b12ad623a98da319ce2ed55a4644d7",
+    "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "phases": [
+    {
+      "identity": {
+        "source_commit": "f14bc210f2dd72b86f9714e74f8f3f9913cd1027",
+        "binary_sha256": "3d289bd0ddef25f7aa2fe5a929c9c994f7b12ad623a98da319ce2ed55a4644d7",
+        "fixture_sha256": "0c39493183842cecad532f82c884ebc3cc5c655f2e2b23f50ed4dd54e969e863",
+        "mode": "parallel",
+        "handles": 2,
+        "operations_requested": 5000,
+        "seed": 202612020302
+      },
+      "started_at": "2026-12-02T15:01:28.059550+00:00",
+      "ended_at": "2026-12-02T15:01:34.252898+00:00",
+      "returncode": 0,
+      "timed_out": false,
+      "status": "PASS",
+      "completed_read_actions": 5000,
+      "successful_rows": 5000,
+      "expected_closed_refusals": 0,
+      "close_actions": 0,
+      "latency_ns": {
+        "median": 630479.5,
+        "p95": 2669198,
+        "max": 16305510
+      },
+      "final_events": [
+        {
+          "elapsed_ns": 5701409007,
+          "event": "result",
+          "mode": "parallel",
+          "monotonic_ns": 163180825223532,
+          "operations_completed": 5000,
+          "status": "PASS"
+        }
+      ],
+      "invalid_event_lines": [],
+      "events_sha256": "2b6731c96233e499774768b8cd0ce32391b88619cc53896706ec428b55819899",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resource_report": {
+        "method": "POSIX wait4, Linux ru_maxrss is KiB",
+        "pid": 2338702,
+        "returncode": 0,
+        "terminating_signal": null,
+        "wall_seconds": 5.810356581991073,
+        "user_cpu_seconds": 4.580482,
+        "system_cpu_seconds": 0.7647959999999999,
+        "peak_rss_bytes": 26398720,
+        "minor_page_faults": 1306,
+        "major_page_faults": 66,
+        "voluntary_context_switches": 10434,
+        "involuntary_context_switches": 3305,
+        "input_blocks": 8128,
+        "output_blocks": 1352,
+        "ended_at": "2026-12-02T15:01:34.067573+00:00"
+      },
+      "monitor_note": "POSIX wait4 measures the actual Swift child; live samples target its recorded PID."
+    },
+    {
+      "identity": {
+        "source_commit": "f14bc210f2dd72b86f9714e74f8f3f9913cd1027",
+        "binary_sha256": "3d289bd0ddef25f7aa2fe5a929c9c994f7b12ad623a98da319ce2ed55a4644d7",
+        "fixture_sha256": "0c39493183842cecad532f82c884ebc3cc5c655f2e2b23f50ed4dd54e969e863",
+        "mode": "parallel",
+        "handles": 3,
+        "operations_requested": 5000,
+        "seed": 202612020303
+      },
+      "started_at": "2026-12-02T15:01:34.283515+00:00",
+      "ended_at": "2026-12-02T15:01:40.425280+00:00",
+      "returncode": 0,
+      "timed_out": false,
+      "status": "PASS",
+      "completed_read_actions": 5000,
+      "successful_rows": 5000,
+      "expected_closed_refusals": 0,
+      "close_actions": 0,
+      "latency_ns": {
+        "median": 671905.5,
+        "p95": 3214009,
+        "max": 16113430
+      },
+      "final_events": [
+        {
+          "elapsed_ns": 5554642130,
+          "event": "result",
+          "mode": "parallel",
+          "monotonic_ns": 163186952649581,
+          "operations_completed": 5000,
+          "status": "PASS"
+        }
+      ],
+      "invalid_event_lines": [],
+      "events_sha256": "e69cd26abde51ab55dc2b6ff1cda14a3482e5231eb12458e759f7bb7cda85896",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resource_report": {
+        "method": "POSIX wait4, Linux ru_maxrss is KiB",
+        "pid": 2338729,
+        "returncode": 0,
+        "terminating_signal": null,
+        "wall_seconds": 5.601140848972136,
+        "user_cpu_seconds": 4.865426,
+        "system_cpu_seconds": 0.7519779999999999,
+        "peak_rss_bytes": 27357184,
+        "minor_page_faults": 1549,
+        "major_page_faults": 1,
+        "voluntary_context_switches": 11640,
+        "involuntary_context_switches": 4793,
+        "input_blocks": 552,
+        "output_blocks": 1344,
+        "ended_at": "2026-12-02T15:01:40.200435+00:00"
+      },
+      "monitor_note": "POSIX wait4 measures the actual Swift child; live samples target its recorded PID."
+    },
+    {
+      "identity": {
+        "source_commit": "f14bc210f2dd72b86f9714e74f8f3f9913cd1027",
+        "binary_sha256": "3d289bd0ddef25f7aa2fe5a929c9c994f7b12ad623a98da319ce2ed55a4644d7",
+        "fixture_sha256": "0c39493183842cecad532f82c884ebc3cc5c655f2e2b23f50ed4dd54e969e863",
+        "mode": "parallel",
+        "handles": 4,
+        "operations_requested": 5000,
+        "seed": 202612020304
+      },
+      "started_at": "2026-12-02T15:01:40.460140+00:00",
+      "ended_at": "2026-12-02T15:01:46.276910+00:00",
+      "returncode": 0,
+      "timed_out": false,
+      "status": "PASS",
+      "completed_read_actions": 5000,
+      "successful_rows": 5000,
+      "expected_closed_refusals": 0,
+      "close_actions": 0,
+      "latency_ns": {
+        "median": 856019.5,
+        "p95": 3977115,
+        "max": 17522213
+      },
+      "final_events": [
+        {
+          "elapsed_ns": 5245694985,
+          "event": "result",
+          "mode": "parallel",
+          "monotonic_ns": 163192778802517,
+          "operations_completed": 5000,
+          "status": "PASS"
+        }
+      ],
+      "invalid_event_lines": [],
+      "events_sha256": "eba8dbeb025dd8f1ab68596e62abb3cc1b06eb82cce76fcd73e1b45b03ddc190",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resource_report": {
+        "method": "POSIX wait4, Linux ru_maxrss is KiB",
+        "pid": 2338800,
+        "returncode": 0,
+        "terminating_signal": null,
+        "wall_seconds": 5.334349704993656,
+        "user_cpu_seconds": 4.45235,
+        "system_cpu_seconds": 0.7152489999999999,
+        "peak_rss_bytes": 28184576,
+        "minor_page_faults": 1763,
+        "major_page_faults": 0,
+        "voluntary_context_switches": 11629,
+        "involuntary_context_switches": 4712,
+        "input_blocks": 0,
+        "output_blocks": 1344,
+        "ended_at": "2026-12-02T15:01:46.029864+00:00"
+      },
+      "monitor_note": "POSIX wait4 measures the actual Swift child; live samples target its recorded PID."
+    },
+    {
+      "identity": {
+        "source_commit": "f14bc210f2dd72b86f9714e74f8f3f9913cd1027",
+        "binary_sha256": "3d289bd0ddef25f7aa2fe5a929c9c994f7b12ad623a98da319ce2ed55a4644d7",
+        "fixture_sha256": "0c39493183842cecad532f82c884ebc3cc5c655f2e2b23f50ed4dd54e969e863",
+        "mode": "close-race",
+        "handles": 2,
+        "operations_requested": 500,
+        "seed": 202612020602
+      },
+      "started_at": "2026-12-02T15:01:46.301817+00:00",
+      "ended_at": "2026-12-02T15:01:46.725939+00:00",
+      "returncode": 0,
+      "timed_out": false,
+      "status": "PASS",
+      "completed_read_actions": 500,
+      "successful_rows": 2,
+      "expected_closed_refusals": 498,
+      "close_actions": 2,
+      "latency_ns": {
+        "median": 216916.5,
+        "p95": 1164218,
+        "max": 6437401
+      },
+      "final_events": [
+        {
+          "elapsed_ns": 255159138,
+          "event": "result",
+          "mode": "close-race",
+          "monotonic_ns": 163193427173996,
+          "operations_completed": 500,
+          "status": "PASS"
+        }
+      ],
+      "invalid_event_lines": [],
+      "events_sha256": "1dc28e87ad0edcb03d480797cdb920ecff2fef91d9a2abea5361ce69d33d763c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resource_report": {
+        "method": "POSIX wait4, Linux ru_maxrss is KiB",
+        "pid": 2338876,
+        "returncode": 0,
+        "terminating_signal": null,
+        "wall_seconds": 0.28212001197971404,
+        "user_cpu_seconds": 0.19347499999999998,
+        "system_cpu_seconds": 0.045017999999999996,
+        "peak_rss_bytes": 24993792,
+        "minor_page_faults": 990,
+        "major_page_faults": 0,
+        "voluntary_context_switches": 1011,
+        "involuntary_context_switches": 322,
+        "input_blocks": 0,
+        "output_blocks": 168,
+        "ended_at": "2026-12-02T15:01:46.668900+00:00"
+      },
+      "monitor_note": "POSIX wait4 measures the actual Swift child; live samples target its recorded PID."
+    },
+    {
+      "identity": {
+        "source_commit": "f14bc210f2dd72b86f9714e74f8f3f9913cd1027",
+        "binary_sha256": "3d289bd0ddef25f7aa2fe5a929c9c994f7b12ad623a98da319ce2ed55a4644d7",
+        "fixture_sha256": "0c39493183842cecad532f82c884ebc3cc5c655f2e2b23f50ed4dd54e969e863",
+        "mode": "close-race",
+        "handles": 3,
+        "operations_requested": 500,
+        "seed": 202612020603
+      },
+      "started_at": "2026-12-02T15:01:46.729872+00:00",
+      "ended_at": "2026-12-02T15:01:47.103519+00:00",
+      "returncode": 0,
+      "timed_out": false,
+      "status": "PASS",
+      "completed_read_actions": 500,
+      "successful_rows": 3,
+      "expected_closed_refusals": 497,
+      "close_actions": 3,
+      "latency_ns": {
+        "median": 371924.5,
+        "p95": 2671981,
+        "max": 10915493
+      },
+      "final_events": [
+        {
+          "elapsed_ns": 242350876,
+          "event": "result",
+          "mode": "close-race",
+          "monotonic_ns": 163193835233323,
+          "operations_completed": 500,
+          "status": "PASS"
+        }
+      ],
+      "invalid_event_lines": [],
+      "events_sha256": "a881eb50ff6fd7bc2c91f7abc1ed69b09dbed5281db63ea75f1b3d4d68c0c89e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resource_report": {
+        "method": "POSIX wait4, Linux ru_maxrss is KiB",
+        "pid": 2338895,
+        "returncode": 0,
+        "terminating_signal": null,
+        "wall_seconds": 0.2675028280063998,
+        "user_cpu_seconds": 0.17743199999999998,
+        "system_cpu_seconds": 0.036497,
+        "peak_rss_bytes": 25493504,
+        "minor_page_faults": 1033,
+        "major_page_faults": 0,
+        "voluntary_context_switches": 885,
+        "involuntary_context_switches": 427,
+        "input_blocks": 0,
+        "output_blocks": 168,
+        "ended_at": "2026-12-02T15:01:47.077205+00:00"
+      },
+      "monitor_note": "POSIX wait4 measures the actual Swift child; live samples target its recorded PID."
+    },
+    {
+      "identity": {
+        "source_commit": "f14bc210f2dd72b86f9714e74f8f3f9913cd1027",
+        "binary_sha256": "3d289bd0ddef25f7aa2fe5a929c9c994f7b12ad623a98da319ce2ed55a4644d7",
+        "fixture_sha256": "0c39493183842cecad532f82c884ebc3cc5c655f2e2b23f50ed4dd54e969e863",
+        "mode": "close-race",
+        "handles": 4,
+        "operations_requested": 500,
+        "seed": 202612020604
+      },
+      "started_at": "2026-12-02T15:01:47.107986+00:00",
+      "ended_at": "2026-12-02T15:01:47.473211+00:00",
+      "returncode": 0,
+      "timed_out": false,
+      "status": "PASS",
+      "completed_read_actions": 500,
+      "successful_rows": 4,
+      "expected_closed_refusals": 496,
+      "close_actions": 4,
+      "latency_ns": {
+        "median": 436783.0,
+        "p95": 1612215,
+        "max": 13208513
+      },
+      "final_events": [
+        {
+          "elapsed_ns": 205726076,
+          "event": "result",
+          "mode": "close-race",
+          "monotonic_ns": 163194187169323,
+          "operations_completed": 500,
+          "status": "PASS"
+        }
+      ],
+      "invalid_event_lines": [],
+      "events_sha256": "d975d3af840c55083b9ead28977a54e49db2e14523219f08e13798fc6a0763c6",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resource_report": {
+        "method": "POSIX wait4, Linux ru_maxrss is KiB",
+        "pid": 2338911,
+        "returncode": 0,
+        "terminating_signal": null,
+        "wall_seconds": 0.22776075900765136,
+        "user_cpu_seconds": 0.167119,
+        "system_cpu_seconds": 0.037863,
+        "peak_rss_bytes": 25436160,
+        "minor_page_faults": 1064,
+        "major_page_faults": 0,
+        "voluntary_context_switches": 924,
+        "involuntary_context_switches": 432,
+        "input_blocks": 0,
+        "output_blocks": 168,
+        "ended_at": "2026-12-02T15:01:47.428721+00:00"
+      },
+      "monitor_note": "POSIX wait4 measures the actual Swift child; live samples target its recorded PID."
+    },
+    {
+      "identity": {
+        "source_commit": "f14bc210f2dd72b86f9714e74f8f3f9913cd1027",
+        "binary_sha256": "3d289bd0ddef25f7aa2fe5a929c9c994f7b12ad623a98da319ce2ed55a4644d7",
+        "fixture_sha256": "0c39493183842cecad532f82c884ebc3cc5c655f2e2b23f50ed4dd54e969e863",
+        "mode": "lifetime",
+        "handles": 4,
+        "operations_requested": 2000,
+        "seed": 202612020904
+      },
+      "started_at": "2026-12-02T15:01:47.478287+00:00",
+      "ended_at": "2026-12-02T15:01:48.553560+00:00",
+      "returncode": 132,
+      "timed_out": false,
+      "status": "FAIL",
+      "completed_read_actions": 9,
+      "successful_rows": 9,
+      "expected_closed_refusals": 0,
+      "close_actions": 0,
+      "latency_ns": {
+        "median": 4479057,
+        "p95": 5970741,
+        "max": 5970741
+      },
+      "final_events": [],
+      "invalid_event_lines": [],
+      "events_sha256": "f76256c100eb9659909ab88547bf1e0e8980c0b5898c4789ed358942cce17cf4",
+      "stderr_sha256": "5707a43cef2dd78a34eb9013e18050bda83ee2e1bb935fd18f3ca0b2902d30f6",
+      "resource_report": {
+        "method": "POSIX wait4, Linux ru_maxrss is KiB",
+        "pid": 2338932,
+        "returncode": -4,
+        "terminating_signal": 4,
+        "wall_seconds": 0.8817585369979497,
+        "user_cpu_seconds": 0.183145,
+        "system_cpu_seconds": 0.106323,
+        "peak_rss_bytes": 26304512,
+        "minor_page_faults": 3870,
+        "major_page_faults": 58,
+        "voluntary_context_switches": 265,
+        "involuntary_context_switches": 245,
+        "input_blocks": 14656,
+        "output_blocks": 24,
+        "ended_at": "2026-12-02T15:01:48.516167+00:00"
+      },
+      "monitor_note": "POSIX wait4 measures the actual Swift child; live samples target its recorded PID."
+    }
+  ],
+  "integrity": {
+    "quick_check": "ok",
+    "rows": 10000,
+    "all_synthetic_rows_match": true,
+    "before_sha256": "0c39493183842cecad532f82c884ebc3cc5c655f2e2b23f50ed4dd54e969e863",
+    "after_sha256": "0c39493183842cecad532f82c884ebc3cc5c655f2e2b23f50ed4dd54e969e863",
+    "status": "PASS"
+  },
+  "actual_completed_read_actions": 16509,
+  "status": "FAIL",
+  "scope": "Original production SQLite connection/error/statement sources on Linux x86_64 with a synthetic read-only database. No App, UI, full corpus, SDK, App Group, iPad, crash recovery or physical-device acceptance."
+}

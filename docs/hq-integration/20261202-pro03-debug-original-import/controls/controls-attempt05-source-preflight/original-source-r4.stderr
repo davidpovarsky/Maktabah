@@ -1,0 +1,9 @@
+test_changed_tracked_source_or_original_sdk_refuses_without_initializing_or_rewriting (__main__.ImportedOriginalSourcePreflightControls.test_changed_tracked_source_or_original_sdk_refuses_without_initializing_or_rewriting) ... ok
+test_consumer_preparation_refuses_missing_packages_before_context_or_native_dispatch (__main__.ImportedOriginalSourcePreflightControls.test_consumer_preparation_refuses_missing_packages_before_context_or_native_dispatch) ... ok
+test_missing_dirty_or_wrong_revision_package_refuses_before_hanlin_or_native (__main__.ImportedOriginalSourcePreflightControls.test_missing_dirty_or_wrong_revision_package_refuses_before_hanlin_or_native) ... ok
+test_real_original_source_package_and_hanlin_verifiers_preserve_producer_and_output_context (__main__.ImportedOriginalSourcePreflightControls.test_real_original_source_package_and_hanlin_verifiers_preserve_producer_and_output_context) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 6.427s
+
+OK

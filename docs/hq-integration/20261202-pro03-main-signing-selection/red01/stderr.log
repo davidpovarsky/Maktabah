@@ -1,0 +1,17 @@
+test_observed_equal_expiry_inventory_selects_complete_profile (__main__.MainProfileAssociatedDomainTests.test_observed_equal_expiry_inventory_selects_complete_profile) ... FAIL
+
+======================================================================
+FAIL: test_observed_equal_expiry_inventory_selects_complete_profile (__main__.MainProfileAssociatedDomainTests.test_observed_equal_expiry_inventory_selects_complete_profile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/Maktabah-otz-pro03-main-signing-selection-20261202/Tests/HQ/system-integration/signing/test_existing_ios_signing.py", line 159, in test_observed_equal_expiry_inventory_selects_complete_profile
+    self.assertEqual(selected["uuid"], self.complete)
+AssertionError: 'b8a435ad-bff8-4a9d-b43f-e96a0905d690' != '4e665d33-3317-4924-85d5-7e786f6bbd07'
+- b8a435ad-bff8-4a9d-b43f-e96a0905d690
++ 4e665d33-3317-4924-85d5-7e786f6bbd07
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.005s
+
+FAILED (failures=1)

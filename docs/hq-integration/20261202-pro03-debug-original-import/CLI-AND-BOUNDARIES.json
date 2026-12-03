@@ -1,0 +1,168 @@
+{
+  "schema": "otz-pro03.debug-original-import-source-handoff/1",
+  "authority": "Root intermediate integrator and sole App/native executor; no native/publication authorization from this receipt",
+  "source": {
+    "base": "be6005e59dbeaf25bfd6f943e3909fde30bd99af",
+    "branch": "otz/pro03-debug-original-import-20261202",
+    "source_manifest_sha256": "2db3534b2c2e6490870a00014717eae5888140c732da15b826a0cf007f339aff",
+    "diff_sha256": "93edcadb332accd5f9490c1e7e68c7473c183b0fa669c638315003c7394b97b6",
+    "uncommitted": true
+  },
+  "producer": {
+    "driver": "Scripts/CI/runtime27-debug-consumer.py",
+    "operation": "build",
+    "flag": "--github-hosted-build",
+    "source_requirement": "same final immutable HEAD/CI bytes as consumer",
+    "successful_original_debug_job_required": true,
+    "actual_successful_producer_observed_for_this_candidate": false
+  },
+  "request": {
+    "schema": "otzaria.original-debug-import-request/1",
+    "file_root": "build/",
+    "digest_required": true,
+    "fields": [
+      "repository",
+      "source_sha",
+      "source_tree",
+      "workflow_path",
+      "producer_run_id",
+      "producer_run_attempt",
+      "producer_job_id",
+      "producer_job_name",
+      "producer_branch",
+      "release_id",
+      "index_asset_id",
+      "index_sha256",
+      "compressed_bytes",
+      "compressed_sha256",
+      "capture_manifest_sha256",
+      "debug_admission_path",
+      "debug_admission_sha256",
+      "consumer_capacity"
+    ],
+    "capacity_fields": [
+      "owner",
+      "observed_at",
+      "peer_remaining_growth_bytes",
+      "margin_bytes"
+    ]
+  },
+  "execution_context": {
+    "auth": "Existing original gh API transport under real consumer account; no invented GITHUB_* producer identity or archived credentials",
+    "normal_m1_auth_last_peer_observation": "2026-12-02T14:03:50Z accounts[] / unauthenticated; not re-probed by author",
+    "root_allocation_is_external": true,
+    "source_packages_are_external": true
+  },
+  "original_debug_admission": "Scripts/CI/original-editor-hosted-debug-job-38d21777.inputs.json",
+  "operations": [
+    {
+      "operation": "import",
+      "argv": [
+        "python3",
+        "Scripts/CI/runtime27-debug-consumer.py",
+        "import",
+        "--debug-admission",
+        "Scripts/CI/original-editor-hosted-debug-job-38d21777.inputs.json",
+        "--debug-capture-request",
+        "build/requests/original-debug-import.json",
+        "--debug-capture-request-sha256",
+        "<reviewed-request-sha256>"
+      ],
+      "native": false,
+      "output": "build/artifacts/runtime27-debug-consumer/import/ADMISSION.json"
+    },
+    {
+      "operation": "matrix",
+      "required_options": [
+        "--debug-admission",
+        "--imported-debug-admission",
+        "--imported-debug-admission-sha256",
+        "--selection"
+      ],
+      "original_selections": [
+        "Scripts/CI/runtime27-debug-hanlin-phone.inputs.json",
+        "Scripts/CI/runtime27-debug-hanlin-ipad.inputs.json",
+        "Scripts/CI/runtime27-debug-study-ipad.inputs.json"
+      ],
+      "original_runner": "Scripts/CI/run-faithful-ipad-matrix.py"
+    },
+    {
+      "operation": "miniapps",
+      "required_options": [
+        "--debug-admission",
+        "--imported-debug-admission",
+        "--imported-debug-admission-sha256",
+        "--miniapps-inputs"
+      ],
+      "inputs": "Scripts/CI/otzaria-miniapps-native-9565-9bcdecfc.inputs.json",
+      "original_runner": "Scripts/CI/run-current-miniapps-native.py",
+      "standalone_producer_required": true,
+      "native_case_count": 3
+    },
+    {
+      "operation": "miniapps-recovery",
+      "required_options": [
+        "--debug-admission",
+        "--imported-debug-admission",
+        "--imported-debug-admission-sha256",
+        "--miniapps-inputs"
+      ],
+      "inputs": "Scripts/CI/otzaria-miniapps-native-9565-9bcdecfc.inputs.json",
+      "separate_fresh_scope": true,
+      "native_case_count": 1
+    }
+  ],
+  "live_origin_chain": [
+    "Consumer.prepare_import_origin",
+    "runtime27_release_private_handoff.authenticate_debug_import_origin",
+    "same process-local factory object",
+    "preflight_imported_original_sources",
+    "verify_debug_sdk",
+    "validate_target_plan and verify_built_app",
+    "recheck after original native operation"
+  ],
+  "serialized_admission_is_capability": false,
+  "imported_host6_and_extra_build_refused": true,
+  "materialization": {
+    "canonical_same_HEAD_destination": true,
+    "new_owned_packet": true,
+    "whole_archive_verified_before_restore": true,
+    "no_clobber": true,
+    "projection_paths": [
+      "Maktabah.xcodeproj/project.pbxproj",
+      "Source/PrivacyInfo.xcprivacy"
+    ],
+    "archive_max_bytes": 6442450944,
+    "unpacked_max_bytes": 12884901888,
+    "part_max_bytes": 536870912,
+    "index_max_bytes": 67108864,
+    "capacity_formula": "compressed + complete unpacked upper bound + one 512MiB part + 2*64MiB bounded metadata +16MiB projection preimage allowance + explicit peer remaining growth + positive owner margin",
+    "budget_is_source_or_native_authority": false
+  },
+  "source_preflight": {
+    "function": "preflight_imported_original_sources",
+    "original_hq": "verify_actual_sources",
+    "original_hanlin": "prepare-hanlin-sdk.verify",
+    "initializer_called": false,
+    "lazy_fetch_disabled": true,
+    "scoped_OUT_restored_in_finally": true,
+    "producer_receipts_rewritten": false,
+    "implementation_hashes": {
+      "Scripts/CI/hq-stage2-focused-apple.py": "67d57cb66397add1ea94d20081b6a5ca824cb376295b7f1dd5b02a197ef31831",
+      "Scripts/CI/prepare-hanlin-sdk.py": "5c4dafad120a3b6b7f9dc21bc7f0687e53fbbaf20ef876efaee939aff1064a1c"
+    }
+  },
+  "controls": {
+    "attempt01": "23 PASS /11 shared fixture setup errors",
+    "attempt02": "two genuine regression RED",
+    "attempt03": "one alias regression RED /one original positive PASS",
+    "attempt04": "21 PASS",
+    "attempt05": "4 PASS",
+    "distinct_methods_with_retained_pass": 44,
+    "last_pass_reuse": 19,
+    "final_44_suite_run": false,
+    "history_sha256": "43d7d2cca1b2445305ed00a551358724df477f30dea46fc8293778128ca6e776",
+    "native_tests_run": 0,
+    "real_api_calls": 0
+  }
+}

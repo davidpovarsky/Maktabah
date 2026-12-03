@@ -1,0 +1,230 @@
+{
+  "base": "be6005e59dbeaf25bfd6f943e3909fde30bd99af",
+  "branch": "otz/pro03-debug-original-import-20261202",
+  "code": [
+    {
+      "path": "Scripts/CI/runtime27_release_handoff.py",
+      "bytes": 27754,
+      "sha256": "5171e64715c08a3e05fa22c66ef78c7481c56ffd9cb94c0584b92a5a6480aceb"
+    },
+    {
+      "path": "Scripts/CI/runtime27_release_private_handoff.py",
+      "bytes": 50802,
+      "sha256": "c10ea4d3ffa08361166a42ab8f90f71921a620703f1c3ac8e07af61796ab767c"
+    },
+    {
+      "path": "Scripts/CI/original_editor_mac_projection.py",
+      "bytes": 15600,
+      "sha256": "8829de1d86bd306effd38327279e2b9e39aa58e303ce9c5094642b40000234e1"
+    },
+    {
+      "path": "Scripts/CI/hq-original-editor-distribution.py",
+      "bytes": 74534,
+      "sha256": "8c4d19f0cebc725ffe6f5cadd1c5345ed37450f3dd782954d791d0a6d2ba0ea3"
+    },
+    {
+      "path": "Scripts/CI/runtime27-debug-consumer.py",
+      "bytes": 106879,
+      "sha256": "acb3c3c779bfe26264fe3ca974a353d2d9d5b2c14ff64a03721079df05f646ad"
+    },
+    {
+      "path": "Scripts/CI/test-runtime27-release-handoff.py",
+      "bytes": 27019,
+      "sha256": "94420ad5187dd1097978a5ba88a18434d82e3dd8ed76bfb08277da1fc8c5484a"
+    },
+    {
+      "path": "Scripts/CI/test-runtime27-private-handoff.py",
+      "bytes": 36879,
+      "sha256": "4490722db33b68f87fa3bedaa35efe54656761a57cec7f57335fec297437fe95"
+    },
+    {
+      "path": "Scripts/CI/test-runtime27-debug-consumer.py",
+      "bytes": 115731,
+      "sha256": "f75538967889d45710061349a1aa396cc9c41ab33de0393cd8dd632d1aaf1707"
+    },
+    {
+      "path": "Scripts/CI/test-retain-runtime27-release-evidence.py",
+      "bytes": 38178,
+      "sha256": "b0aa7cf4379bdc05f2a050e41d613c3e4c557b2799879e6cf3938ec044d847a8"
+    }
+  ],
+  "proof_documents": [
+    {
+      "path": "docs/hq-integration/20261202-pro03-debug-original-import/CLI-AND-BOUNDARIES.json",
+      "bytes": 6193,
+      "sha256": "720ca015ea994f21350b44749cbd7be8a7c45dcfa0b64d53d1a9fdd73f71a0cd"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-debug-original-import/CONTROL-HISTORY-initial.json",
+      "bytes": 49545,
+      "sha256": "2653a5ca7f5d3b674363f50211eae632e29a69c2509300241a78c2d61ff375da"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-debug-original-import/CONTROL-HISTORY-v2.json",
+      "bytes": 52680,
+      "sha256": "43d7d2cca1b2445305ed00a551358724df477f30dea46fc8293778128ca6e776"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-debug-original-import/FUNCTION-BOUNDARIES.json",
+      "bytes": 29920,
+      "sha256": "e3fa33d647c03eacf01faf9b215c706af57aa27b87aeadc6d12383fd55635211"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-debug-original-import/HANDOFF.md",
+      "bytes": 16447,
+      "sha256": "5a1db37a862b59c6463accb4c49fccee1ac98ffbdd979d706a4909b92110f6cf"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-debug-original-import/PRESERVATION.json",
+      "bytes": 1712,
+      "sha256": "67fbacfed673a0b263050397d920550a2bcbf02acfdd8257ddf44dc1aec6b170"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-debug-original-import/REVIEW-CUSTODY.json",
+      "bytes": 920,
+      "sha256": "82d2cf550589746cc3cef7107e5365b4ea73ad322dbab4120f1f1c19cfb4e392"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-debug-original-import/SOURCE.json",
+      "bytes": 1888,
+      "sha256": "2db3534b2c2e6490870a00014717eae5888140c732da15b826a0cf007f339aff"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-debug-original-import/controls/controls-attempt01/RESULT.json",
+      "bytes": 28885,
+      "sha256": "dd11a3c6c380dbcf92faa0a01db5d8749dc856b5fbe45c0f6b7d32f35f28b5db"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-debug-original-import/controls/controls-attempt01/archive.stderr",
+      "bytes": 1308,
+      "sha256": "be3c3bcf995061550a79f09cf23b75e014284587b264ae1bf9bf55c892d29073"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-debug-original-import/controls/controls-attempt01/consumer.stderr",
+      "bytes": 2235,
+      "sha256": "7077c6f8723c1f50cf0467b9f7a4d231ebf46d95745119ebf37318e44d5998ba"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-debug-original-import/controls/controls-attempt01/private.stderr",
+      "bytes": 20325,
+      "sha256": "83f23e6f89fdc3395ef7222b253eb803a723b881974162b7a6325a4df21c16c8"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-debug-original-import/controls/controls-attempt01/retention.stderr",
+      "bytes": 714,
+      "sha256": "a5033bbacaf31fc755de2a6ab515150abbd917c3ce86d4c2f900f5dc0e8362a4"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-debug-original-import/controls/controls-attempt02-review-red/RESULT.json",
+      "bytes": 6649,
+      "sha256": "4d0b71c412346c1d4227bf9e24ec800c3041a433dbd1982b999d2e41851746c1"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-debug-original-import/controls/controls-attempt02-review-red/private-r2.stderr",
+      "bytes": 2079,
+      "sha256": "d5239140e66b31f30cab1af493a3594d2bc48fde0a671e3a18075a03598a1467"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-debug-original-import/controls/controls-attempt02-review-red/release-r1.stderr",
+      "bytes": 949,
+      "sha256": "5a2b74f245913b09c6c6f4fd732999bce4ffd86c203c940f12759b6c4761b9fb"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-debug-original-import/controls/controls-attempt03-alias-red/RESULT.json",
+      "bytes": 4909,
+      "sha256": "c7674f54e2ca6c7a50ce6ff615ad0087932811b3ee4045c968dd8f24d16ce3e1"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-debug-original-import/controls/controls-attempt03-alias-red/alias-r3.stderr",
+      "bytes": 1004,
+      "sha256": "9863f7c046aa2352bd32a7990c06a7c6a4d080d58ada5c8d4d9f9b9650914269"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-debug-original-import/controls/controls-attempt03-alias-red/original-import-positive.stderr",
+      "bytes": 320,
+      "sha256": "d0a8f36cd1bf616c62354d796aaa7e0b03b1e1f2e1d6d8f4aa3fc4e742f81534"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-debug-original-import/controls/controls-attempt04-corrections/RESULT.json",
+      "bytes": 9198,
+      "sha256": "fb842c20011795acaf771807086e5a2f852f1818a34a7a8c33b65d12e22c9570"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-debug-original-import/controls/controls-attempt04-corrections/alias-r3.stderr",
+      "bytes": 487,
+      "sha256": "0c02f97b1cdc567acdf294bdae2136c7e168175cec81b330311772282668cd3d"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-debug-original-import/controls/controls-attempt04-corrections/archive-r1.stderr",
+      "bytes": 1062,
+      "sha256": "96265fdd62b8425e96868611d9e359280db4059bd155bf855d3331ac15b17773"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-debug-original-import/controls/controls-attempt04-corrections/private-r2.stderr",
+      "bytes": 2769,
+      "sha256": "14181cbc47aa29fff71708247f06cbbd0003447b165edaf507c9de2f5ab27901"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-debug-original-import/controls/controls-attempt05-source-preflight/RESULT.json",
+      "bytes": 3614,
+      "sha256": "7052ed51f88f9740a8c394c8421b90cf974e82c5328df345437e03df457a2da2"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-debug-original-import/controls/controls-attempt05-source-preflight/original-source-r4.stderr",
+      "bytes": 1010,
+      "sha256": "987b0fb6cba0fb8e50da76e885fc44c0287a20012565e88e9020b77fa197dfd6"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-debug-original-import/reviews/mini-REVIEW.md",
+      "bytes": 10787,
+      "sha256": "cf3e64543199741e3ba0b9e556460c61e35a6aadc485b109efc96b5df412a84c"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro03-debug-original-import/reviews/sdk-REVIEW.md",
+      "bytes": 5779,
+      "sha256": "6777dd2b4126353ad77ee88ac085cc99e01fd82354a29c2d600700458f1c81bc"
+    }
+  ],
+  "this_manifest_path": "docs/hq-integration/20261202-pro03-debug-original-import/MANIFEST.json",
+  "intended_tracked_paths": [
+    "Scripts/CI/runtime27_release_handoff.py",
+    "Scripts/CI/runtime27_release_private_handoff.py",
+    "Scripts/CI/original_editor_mac_projection.py",
+    "Scripts/CI/hq-original-editor-distribution.py",
+    "Scripts/CI/runtime27-debug-consumer.py",
+    "Scripts/CI/test-runtime27-release-handoff.py",
+    "Scripts/CI/test-runtime27-private-handoff.py",
+    "Scripts/CI/test-runtime27-debug-consumer.py",
+    "Scripts/CI/test-retain-runtime27-release-evidence.py",
+    "docs/hq-integration/20261202-pro03-debug-original-import/CLI-AND-BOUNDARIES.json",
+    "docs/hq-integration/20261202-pro03-debug-original-import/CONTROL-HISTORY-initial.json",
+    "docs/hq-integration/20261202-pro03-debug-original-import/CONTROL-HISTORY-v2.json",
+    "docs/hq-integration/20261202-pro03-debug-original-import/FUNCTION-BOUNDARIES.json",
+    "docs/hq-integration/20261202-pro03-debug-original-import/HANDOFF.md",
+    "docs/hq-integration/20261202-pro03-debug-original-import/PRESERVATION.json",
+    "docs/hq-integration/20261202-pro03-debug-original-import/REVIEW-CUSTODY.json",
+    "docs/hq-integration/20261202-pro03-debug-original-import/SOURCE.json",
+    "docs/hq-integration/20261202-pro03-debug-original-import/controls/controls-attempt01/RESULT.json",
+    "docs/hq-integration/20261202-pro03-debug-original-import/controls/controls-attempt01/archive.stderr",
+    "docs/hq-integration/20261202-pro03-debug-original-import/controls/controls-attempt01/consumer.stderr",
+    "docs/hq-integration/20261202-pro03-debug-original-import/controls/controls-attempt01/private.stderr",
+    "docs/hq-integration/20261202-pro03-debug-original-import/controls/controls-attempt01/retention.stderr",
+    "docs/hq-integration/20261202-pro03-debug-original-import/controls/controls-attempt02-review-red/RESULT.json",
+    "docs/hq-integration/20261202-pro03-debug-original-import/controls/controls-attempt02-review-red/private-r2.stderr",
+    "docs/hq-integration/20261202-pro03-debug-original-import/controls/controls-attempt02-review-red/release-r1.stderr",
+    "docs/hq-integration/20261202-pro03-debug-original-import/controls/controls-attempt03-alias-red/RESULT.json",
+    "docs/hq-integration/20261202-pro03-debug-original-import/controls/controls-attempt03-alias-red/alias-r3.stderr",
+    "docs/hq-integration/20261202-pro03-debug-original-import/controls/controls-attempt03-alias-red/original-import-positive.stderr",
+    "docs/hq-integration/20261202-pro03-debug-original-import/controls/controls-attempt04-corrections/RESULT.json",
+    "docs/hq-integration/20261202-pro03-debug-original-import/controls/controls-attempt04-corrections/alias-r3.stderr",
+    "docs/hq-integration/20261202-pro03-debug-original-import/controls/controls-attempt04-corrections/archive-r1.stderr",
+    "docs/hq-integration/20261202-pro03-debug-original-import/controls/controls-attempt04-corrections/private-r2.stderr",
+    "docs/hq-integration/20261202-pro03-debug-original-import/controls/controls-attempt05-source-preflight/RESULT.json",
+    "docs/hq-integration/20261202-pro03-debug-original-import/controls/controls-attempt05-source-preflight/original-source-r4.stderr",
+    "docs/hq-integration/20261202-pro03-debug-original-import/reviews/mini-REVIEW.md",
+    "docs/hq-integration/20261202-pro03-debug-original-import/reviews/sdk-REVIEW.md",
+    "docs/hq-integration/20261202-pro03-debug-original-import/MANIFEST.json"
+  ],
+  "native_or_api_execution": false,
+  "commit_created": false
+}

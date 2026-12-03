@@ -391,5 +391,246 @@ class PublicGateMetadata(unittest.TestCase):
             self.stage()
 
 
+
+class OriginalDebugPrivateImportControls(unittest.TestCase):
+    """Original capture, stream, Git, archive and importer; no service/Apple claim."""
+    def setUp(self):
+        controls = runpy.run_path(str(CI / "test-runtime27-debug-consumer.py"))
+        self.fixture = controls["DebugImportFixture"]()
+        self.addCleanup(self.fixture.temporary.cleanup)
+        self.addCleanup(self.fixture.clean_consumers)
+        self.driver = self.fixture.driver
+        self.fixture.packet()
+        self.target = self.fixture.destination()
+        self.request = self.fixture.request
+
+    def imported(self):
+        self.origin, self.proof = self.fixture.import_to(self.target)
+        return self.origin
+
+    def test_actual_original_raw_archive_materializes_exact_source_projections_and_libraries(self):
+        f = self.fixture
+        canonical = {name: (self.target / name).read_bytes() for name in ("Maktabah.xcodeproj/project.pbxproj", "Source/PrivacyInfo.xcprivacy")}
+        self.imported()
+        for name in canonical:
+            self.assertNotEqual((self.target / name).read_bytes(), canonical[name])
+            self.assertEqual((self.target / name).read_bytes(), (f.root / name).read_bytes())
+        for row in f.libraries.values():
+            self.assertEqual((self.target / row["path"]).read_bytes(), (f.root / row["path"]).read_bytes())
+        self.assertEqual((self.target / self.driver.BUILD_RESULT).read_bytes(), (f.root / self.driver.BUILD_RESULT).read_bytes())
+        self.assertEqual((self.target / self.driver.INPUT_CAPTURE_PATH).read_bytes(), (f.root / self.driver.INPUT_CAPTURE_PATH).read_bytes())
+        self.assertEqual(self.proof["aggregate_workflow_conclusion"], "failure")
+        self.assertEqual(self.proof["producer_job"]["conclusion"], "success")
+        self.assertFalse(self.proof["native_acceptance"])
+        self.assertTrue(all(method == "GET" for method, _ in f.api.calls))
+        self.assertFalse(any("/actions/artifacts/" in endpoint for _, endpoint in f.api.calls))
+
+    def test_own_authenticated_download_counter_changes_do_not_replace_asset_identity(self):
+        f = self.fixture
+        changes = []
+        def count_download(asset, path):
+            for row in f.api.rows:
+                if row["id"] == asset["id"]:
+                    row["download_count"] = row.get("download_count", 0) + 1
+                    changes.append(row["id"])
+            f.api.rows.reverse()  # Complete-list ordering is not asset identity.
+            f.api.release["assets"] = copy.deepcopy(f.api.rows)
+        f.api.after_download = count_download
+        self.imported()
+        self.assertGreaterEqual(len(changes), 2)  # Real INDEX + archive body retrieval.
+        self.assertEqual(self.proof["producer_job"]["conclusion"], "success")
+        self.assertTrue(all(method == "GET" for method, _ in f.api.calls))
+        self.assertFalse(self.proof["native_acceptance"])
+
+    def test_after_download_digest_id_draft_and_upload_window_drift_refuse(self):
+        f = self.fixture
+        before_rows, before_release = copy.deepcopy(f.api.rows), copy.deepcopy(f.api.release)
+        for change in ("digest", "id", "draft", "upload-window"):
+            f.api.rows, f.api.release = copy.deepcopy(before_rows), copy.deepcopy(before_release)
+            target = f.destination("fresh-" + change)
+            def mutate(asset, path, change=change):
+                if ".part" not in asset["name"]:
+                    return
+                row = next(row for row in f.api.rows if row["id"] == asset["id"])
+                if change == "digest":
+                    row["digest"] = "sha256:" + "0" * 64
+                elif change == "id":
+                    row["id"] += 100000
+                elif change == "draft":
+                    f.api.release["draft"] = False
+                else:
+                    row["updated_at"] = "2026-12-02T10:06:00Z"
+            f.api.after_download = mutate
+            with self.subTest(change=change), self.assertRaises((ValueError, RuntimeError)):
+                f.import_to(target)
+            self.assertFalse((target / self.driver.APP).exists())
+
+    def test_exact_request_source_workflow_and_capacity_are_required_before_network(self):
+        for key, value in (("source_sha", "f" * 40), ("source_tree", "f" * 40),
+                           ("workflow_path", "foreign.yml"), ("schema", original.PROTOCOL),
+                           ("consumer_capacity", {"owner": "unknown", "observed_at": "2026-12-02T10:06:00Z",
+                                                  "peer_remaining_growth_bytes": None, "margin_bytes": 1})):
+            request = {**copy.deepcopy(self.request), key: value}
+            with self.subTest(key=key), self.fixture.imported_boundaries(), self.assertRaises(ValueError):
+                private.authenticate_debug_import_origin(self.target, request, self.target / "build/refused" / key,
+                                                         operation="import", api=self.fixture.api)
+            self.assertEqual(self.fixture.api.calls, [])
+        for budget in ({"peer_remaining_growth_bytes": True}, {"margin_bytes": 0}, {"margin_bytes": 2**64}):
+            request = copy.deepcopy(self.request)
+            request["consumer_capacity"].update(budget)
+            with self.subTest(budget=budget), self.assertRaises(ValueError):
+                private.debug_source(self.target, request)
+
+    def test_failed_foreign_duplicate_or_unallocated_original_job_refuses_before_product_exposure(self):
+        f = self.fixture
+        original_job = copy.deepcopy(f.api.job)
+        for key, value in (("conclusion", "failure"), ("status", "in_progress"), ("runner_id", 0),
+                           ("head_sha", "f" * 40), ("runner_group_id", 1), ("labels", ["macos-26"])):
+            f.api.job = {**copy.deepcopy(original_job), key: value}
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                f.import_to(self.target, evidence="job-" + key)
+            self.assertFalse((self.target / self.driver.APP).exists())
+        f.api.job = original_job
+        f.api.job_edit = lambda value: value.update(total_count=2, jobs=value["jobs"] * 2)
+        with self.assertRaises((ValueError, RuntimeError)):
+            f.import_to(self.target, evidence="duplicate-job")
+        f.api.job_edit = None
+        f.api.run_edit = lambda value: value["head_repository"].update(id=1)
+        with self.assertRaisesRegex(ValueError, "fork"):
+            f.import_to(self.target, evidence="fork")
+
+    def test_published_duplicate_and_changed_after_download_private_metadata_refuse(self):
+        f = self.fixture
+        f.api.release["draft"] = False
+        with self.assertRaises((ValueError, RuntimeError)):
+            f.import_to(self.target, evidence="published")
+        f.api.release["draft"] = True
+        before = copy.deepcopy(f.api.rows)
+        f.api.rows.append(copy.deepcopy(before[0]))
+        with self.assertRaisesRegex(ValueError, "Repeated"):
+            f.import_to(self.target, evidence="duplicate-assets")
+        f.api.rows = before
+        def change(asset, path):
+            if ".part" in asset["name"]:
+                f.api.release["draft"] = False
+        f.api.after_download = change
+        with self.assertRaises((ValueError, RuntimeError)):
+            f.import_to(self.target, evidence="changed-during-download")
+        self.assertFalse((self.target / self.driver.APP).exists())
+        self.assertTrue(all(method == "GET" for method, _ in f.api.calls))
+
+    def test_corrupt_actual_part_and_capacity_failure_never_expose_products(self):
+        f = self.fixture
+        first = f.index["parts"][0]["asset"]
+        f.api.payloads[first["id"]] += b"Changed actual bytes"
+        with self.assertRaisesRegex(ValueError, "bytes differ"):
+            f.import_to(self.target, evidence="corrupt")
+        self.assertFalse((self.target / self.driver.APP).exists())
+        other = f.destination("capacity")
+        with patch.object(private.shutil, "disk_usage", return_value=type("Disk", (), {"free": 1})()), \
+                self.assertRaisesRegex(ValueError, "does not fit"):
+            f.import_to(other, evidence="capacity")
+        value = json.loads((other / "build/import-control/capacity/CAPACITY.json").read_bytes())
+        self.assertEqual(value["one_transfer_part_bytes"], 512 * 1024**2)
+        self.assertEqual(value["reviewed_budget"], self.request["consumer_capacity"])
+        self.assertFalse((other / self.driver.APP).exists())
+
+    def test_foreign_project_preimage_refuses_without_overwrite(self):
+        name = "Maktabah.xcodeproj/project.pbxproj"
+        (self.target / name).write_bytes(b"Preserve another owner's source\n")
+        with self.assertRaisesRegex(RuntimeError, "foreign"):
+            self.fixture.import_to(self.target)
+        self.assertEqual((self.target / name).read_bytes(), b"Preserve another owner's source\n")
+        self.assertFalse((self.target / self.driver.APP).exists())
+
+    def test_live_origin_rejects_json_boolean_new_instance_duplicate_module_and_serialization(self):
+        import pickle
+        origin = self.imported()
+        with self.fixture.imported_boundaries():
+            self.assertEqual(private.debug_origin_snapshot(origin, self.target)["producer_root"], str(self.fixture.root))
+            for value in ({}, True, self.proof, object.__new__(private.AuthenticatedDebugImportOrigin)):
+                with self.subTest(type=type(value).__name__), self.assertRaises(ValueError):
+                    private.debug_origin_snapshot(value, self.target)
+            duplicate = runpy.run_path(str(CI / "runtime27_release_private_handoff.py"))
+            with self.assertRaises(ValueError):
+                duplicate["debug_origin_snapshot"](origin, self.target)
+            with self.assertRaises(TypeError):
+                private.AuthenticatedDebugImportOrigin()
+            with self.assertRaises(TypeError):
+                pickle.dumps(origin)
+
+    def test_source_or_original_receipt_drift_retires_live_origin_before_new_use(self):
+        origin = self.imported()
+        f = self.fixture
+        name = self.driver.SDK_EVIDENCE + "/app-target-plan.json"
+        original_bytes = (self.target / name).read_bytes()
+        (self.target / name).write_bytes(original_bytes + b" ")
+        with self.assertRaisesRegex(ValueError, "receipt changed"):
+            private.debug_origin_snapshot(origin, self.target)
+        (self.target / name).write_bytes(original_bytes)
+        with f.imported_boundaries():
+            private.recheck_debug_origin(origin, self.target)
+            library = self.target / f.libraries["FirebaseCore"]["path"]
+            library.write_bytes(b"Changed actual captured archive\n")
+            with self.assertRaises(RuntimeError):
+                private.recheck_debug_origin(origin, self.target)
+
+    def test_original_full_plan_uses_authenticated_producer_python_only(self):
+        origin = self.imported()
+        f = self.fixture
+        api = f.modules["hq-original-editor-distribution.py"]
+        with f.imported_boundaries(), patch.object(self.driver.sys, "executable", "/different/consumer/python"):
+            with self.assertRaisesRegex(RuntimeError, "complete Debug target plan"):
+                self.driver.validate_target_plan(self.target, f.build, f.raw,
+                    self.driver.digest(self.target / self.driver.SDK_EVIDENCE / "distribution-admission.json"), f.plan, api)
+            self.driver.validate_target_plan(self.target, f.build, f.raw,
+                self.driver.digest(self.target / self.driver.SDK_EVIDENCE / "distribution-admission.json"), f.plan, api,
+                imported_debug_origin=origin)
+            with self.assertRaises(ValueError):
+                self.driver.validate_target_plan(self.target, f.build, f.raw,
+                    self.driver.digest(self.target / self.driver.SDK_EVIDENCE / "distribution-admission.json"), f.plan, api,
+                    imported_debug_origin={"producer_python": f.plan["python"]})
+
+    def test_original_pre_ui_embed_guard_accepts_only_live_bound_origin_without_after_ui(self):
+        origin = self.imported()
+        f = self.fixture
+        api = f.modules["hq-original-editor-distribution.py"]
+        admitted = {**f.raw, "resource_bundles": []}
+        evidence = self.target / "build/embed-control"
+        evidence.mkdir()
+        shutil.copy2(self.target / self.driver.SDK_EVIDENCE / "app-embedding.json", evidence / "app-embedding.json")
+        calls = []
+        def command(*args, **kwargs):
+            calls.append((args, kwargs))
+            raise RuntimeError("Reached actual original signature command boundary")
+        function = api["verify_built_app"]
+        with patch.dict(function.__globals__, require_unchanged=lambda *a: None, app_bundle=lambda root, app: app,
+                        command=command), self.fixture.imported_boundaries():
+            with self.assertRaisesRegex(RuntimeError, "signature command boundary"):
+                function(self.target, admitted, self.target / self.driver.APP, evidence, imported_debug_origin=origin)
+            self.assertEqual(len(calls), 1)
+            with self.assertRaises(ValueError):
+                function(self.target, admitted, self.target / self.driver.APP, evidence, imported_debug_origin={})
+            self.assertEqual(len(calls), 1)
+        embedding = self.driver.read(evidence / "app-embedding.json")
+        embedding["target"] = "/foreign/prefix/" + self.driver.APP
+        with self.assertRaises(ValueError):
+            private.validate_debug_origin_embedding(origin, self.target, self.target / self.driver.APP, embedding)
+
+    def test_later_native_command_reauthenticates_terminal_job_and_never_redownloads_valid_packet(self):
+        self.imported()
+        f = self.fixture
+        downloaded = []
+        f.api.after_download = lambda *a: downloaded.append(a)
+        second, proof = f.import_to(self.target, operation="matrix", cached=self.proof["packet"], evidence="fresh-native")
+        self.assertEqual(downloaded, [])
+        self.assertEqual(proof["operation"], "matrix")
+        self.assertIsNot(second, self.origin)
+        f.api.job["conclusion"] = "failure"
+        with self.assertRaises(ValueError):
+            f.import_to(self.target, operation="miniapps", cached=self.proof["packet"], evidence="refused-native")
+        self.assertFalse(proof["native_acceptance"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

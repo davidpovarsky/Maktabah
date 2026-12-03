@@ -1,0 +1,47 @@
+{
+  "schema": "otz-pro03-debug-capture-author-closure-findings/1",
+  "candidate_source_sha256": "781143d25cbf8922100431c52c23edeb7f0c334a5574249bdacbcc39c55fcbfc",
+  "frozen_source": true,
+  "status": "TWO_AUTHOR_FINDINGS_REPRODUCED_NO_FIX_APPLIED",
+  "original_passes": {
+    "capture": "50b6768e9bbfadc13434a20bd5d585ab62b78d0a5479485500f9dfdefa05d1f9",
+    "retention": "07aa0318b62986b65ab7fedc2b63e6e59bfffc0e9a0825ddb909acbf99ae2705"
+  },
+  "new_red": {
+    "result": "5df71c6727e7e169d2b6cedf92d59e26a1b55f434994204069e71d713cc17f50",
+    "source": "a6ff96e34d1a672b417a5282fd217095632d9102a32889dc4c90e103c8850873",
+    "stderr": "51ec8835c4c1dd468c900511df8130a06ffade73708be6e4c782274a225b3e9d",
+    "failures": 1,
+    "errors": 1,
+    "passed": 0
+  },
+  "original_producer": {
+    "path": "Scripts/CI/hq-stage2-focused-apple.py",
+    "sha256": "67d57cb66397add1ea94d20081b6a5ca824cb376295b7f1dd5b02a197ef31831",
+    "function": "audit_generated_privacy",
+    "rule": "Installed Pods plus each original Podfile.lock EXTERNAL SOURCES :path/path, resolved within repository, contribute *.xcprivacy declarations and exact retained sha256.xcprivacy bodies."
+  },
+  "findings": [
+    {
+      "id": "AUTHOR-CAPTURE-01",
+      "new_function": "original_debug_input_selection",
+      "actual": "Valid external Pod .xcprivacy contributor is refused by new Pods-only path role.",
+      "minimal_correction": "Admit only the exact .xcprivacy source path already bound by the original unchanged HQ receipt and original semantic verification, with the existing canonical/credential/relative-alias/root checks; its retained copy remains under build/hq-stage2/privacy-dependency-inputs. Do not copy an external-source tree."
+    },
+    {
+      "id": "AUTHOR-CAPTURE-02",
+      "new_function": "original_debug_input_snapshot",
+      "actual": "Current HQ receipt bytes can differ from the build_receipt_sha256 in the original closed sdk_after binding without new capture refusal.",
+      "minimal_correction": "Compare the entire original verify_debug_sdk binding row to current raw/config/HQ hashes and fixed path/scope/no-credit fields before capturing any new input bodies. No new verification engine/API or source assertion."
+    }
+  ],
+  "scope": {
+    "source_only": true,
+    "no_new_api": true,
+    "no_native": true,
+    "no_pin_or_workflow_change": true,
+    "no_previous_control_rerun": true,
+    "not_independent_review": true
+  },
+  "pending": "Root review response before altering frozen source; two minimal production hunks, exact fixture binding and two durable new focused methods only."
+}

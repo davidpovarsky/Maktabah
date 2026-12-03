@@ -1,0 +1,53 @@
+{
+  "base": "be6005e59dbeaf25bfd6f943e3909fde30bd99af",
+  "branch": "otz/pro03-debug-original-import-20261202",
+  "created_at": "2026-12-02T14:52:49.745283+00:00",
+  "scope": "FROZEN_ORIGINAL_DEBUG_IMPORT_R1_R2_R3_R4_SOURCE_ONLY_NO_NATIVE_NO_API",
+  "files": [
+    {
+      "path": "Scripts/CI/runtime27_release_handoff.py",
+      "bytes": 27754,
+      "sha256": "5171e64715c08a3e05fa22c66ef78c7481c56ffd9cb94c0584b92a5a6480aceb"
+    },
+    {
+      "path": "Scripts/CI/runtime27_release_private_handoff.py",
+      "bytes": 50802,
+      "sha256": "c10ea4d3ffa08361166a42ab8f90f71921a620703f1c3ac8e07af61796ab767c"
+    },
+    {
+      "path": "Scripts/CI/original_editor_mac_projection.py",
+      "bytes": 15600,
+      "sha256": "8829de1d86bd306effd38327279e2b9e39aa58e303ce9c5094642b40000234e1"
+    },
+    {
+      "path": "Scripts/CI/hq-original-editor-distribution.py",
+      "bytes": 74534,
+      "sha256": "8c4d19f0cebc725ffe6f5cadd1c5345ed37450f3dd782954d791d0a6d2ba0ea3"
+    },
+    {
+      "path": "Scripts/CI/runtime27-debug-consumer.py",
+      "bytes": 106879,
+      "sha256": "acb3c3c779bfe26264fe3ca974a353d2d9d5b2c14ff64a03721079df05f646ad"
+    },
+    {
+      "path": "Scripts/CI/test-runtime27-release-handoff.py",
+      "bytes": 27019,
+      "sha256": "94420ad5187dd1097978a5ba88a18434d82e3dd8ed76bfb08277da1fc8c5484a"
+    },
+    {
+      "path": "Scripts/CI/test-runtime27-private-handoff.py",
+      "bytes": 36879,
+      "sha256": "4490722db33b68f87fa3bedaa35efe54656761a57cec7f57335fec297437fe95"
+    },
+    {
+      "path": "Scripts/CI/test-runtime27-debug-consumer.py",
+      "bytes": 115731,
+      "sha256": "f75538967889d45710061349a1aa396cc9c41ab33de0393cd8dd632d1aaf1707"
+    },
+    {
+      "path": "Scripts/CI/test-retain-runtime27-release-evidence.py",
+      "bytes": 38178,
+      "sha256": "b0aa7cf4379bdc05f2a050e41d613c3e4c557b2799879e6cf3938ec044d847a8"
+    }
+  ]
+}
