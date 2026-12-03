@@ -1,0 +1,137 @@
+warning: 'consumer-git': dependency 'swift-asn1' is not used by any target
+warning: 'consumer-git': dependency 'swift-asn1' is not used by any target
+Building for debugging...
+[Computing dependencies]
+[Using on-disk description]
+[7 / 292] libzstd-product
+[38 / 292] TorahInspectorCore
+[68 / 292] PinkhaAnyEngine
+[111 / 292] swift-crypto_Crypto
+[112 / 292] swift-crypto_Crypto
+[113 / 292] swift-crypto_Crypto
+[116 / 303]
+[117 / 303]
+[122 / 303] libzstd
+[123 / 303]
+[128 / 303]
+[130 / 303] libzstd
+[131 / 303] libzstd
+[132 / 303] libzstd
+[134 / 303] libzstd
+[136 / 303] libzstd
+[137 / 303] libzstd
+[138 / 303] libzstd
+[141 / 303] libzstd
+[142 / 303] libzstd
+[146 / 303] libzstd
+[149 / 303] libzstd
+[151 / 303] libzstd
+[153 / 303] libzstd
+[157 / 303] libzstd
+[162 / 303] libzstd
+[165 / 303] libzstd
+[170 / 303] libzstd
+[173 / 303] libzstd
+[178 / 303] libzstd
+[180 / 303] libzstd
+[184 / 303]
+[188 / 304] TorahInspectorCore
+[197 / 304] TorahInspectorCore
+[201 / 304]
+[204 / 305] PinkhaKit
+[207 / 307] PinkhaKit
+[222 / 307] PinkhaKit
+[223 / 308] OtzariaActionCore
+[234 / 308]
+[235 / 309] Crypto
+[243 / 309] Crypto-product
+[244 / 310] OtzariaActionCore-product
+[246 / 321] PinkhaAnyEngine
+[248 / 321] PinkhaAnyEngine
+[255 / 321] PinkhaAnyEngine
+[256 / 321] PinkhaAnyEngine
+[257 / 321] PinkhaAnyEngine
+[258 / 321] PinkhaAnyEngine-product
+[259 / 321] PinkhaAnyEngine-product
+[260 / 321] PinkhaAnyIntegration
+[261 / 321] PinkhaAnyIntegration
+[263 / 322]
+[265 / 333] PinkhaAnyIntegration
+[266 / 333] PinkhaAnyIntegration
+[267 / 333] PinkhaAnyIntegration
+[270 / 333] PinkhaAnyIntegration
+[274 / 333] PinkhaAnyIntegration
+[275 / 333] PinkhaAnyIntegration
+[276 / 333] PinkhaAnyIntegration-product
+[277 / 333] PinkhaAnyIntegration
+[278 / 333] PinkhaAnyIntegration-product
+[280 / 333] PinkhaAnyIntegration
+[282 / 333]
+[283 / 334]
+[285 / 345] PinkhaAnyHost
+[287 / 345] PinkhaAnyHost
+[293 / 345] PinkhaAnyHost
+[295 / 345] PinkhaAnyHost
+/Users/m1/builds/otz-final04-native-20261203/provider-git/Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyHeartMigrationPrivateStorage.swift:92:9: [1;33mwarning: [1;39m'defer' statement at end of scope always executes immediately; replace with 'do' statement to silence this warning[0;0m
+ [0;36m90 |[0;0m         let current = try Self.openJournalDirectories(journalFD, parent: journalParent,
+ [0;36m91 |[0;0m             scope: journalScope, captured: capturedDirectories)
+ [0;36m92 |[0;0m         defer { for (_, fd) in current.reversed() { _ = close(fd) } }
+    [0;36m|[0;0m         `- [1;33mwarning: [1;39m'defer' statement at end of scope always executes immediately; replace with 'do' statement to silence this warning[0;0m
+ [0;36m93 |[0;0m     }
+ [0;36m94 |[0;0m 
+[296 / 345] PinkhaAnyHost
+[297 / 345] PinkhaAnyHost-product
+[298 / 345] PinkhaAnyHost
+[299 / 345] PinkhaAnyHost
+[300 / 345] UnifiedDocumentsSDK
+[302 / 346] UnifiedDocumentsSDK
+[303 / 357] UnifiedDocumentsSDK
+[304 / 357] UnifiedDocumentsSDK
+[306 / 357] UnifiedDocumentsSDK
+[312 / 357] UnifiedDocumentsSDK
+[314 / 357] UnifiedDocumentsSDK
+[315 / 357] UnifiedDocumentsSDK
+[316 / 357] UnifiedDocumentsSDK
+[317 / 357] UnifiedDocumentsSDK
+[319 / 357] UnifiedDocumentsSDK
+[319 / 357] UnifiedDocumentsProvenance
+[321 / 357]
+[322 / 358]
+[324 / 361] UnifiedDocumentsProvenance
+[327 / 361] UnifiedDocumentsProvenance
+[333 / 362] PinkhaAnyIntegration
+[335 / 398]
+[337 / 398]
+[339 / 398]
+[341 / 398]
+[344 / 398]
+[345 / 398]
+[346 / 398]
+[347 / 398]
+[349 / 398]
+[350 / 398]
+[352 / 398]
+[353 / 398] PinkhaAnyIntegration-product
+[354 / 398]
+[356 / 398]
+[356 / 398] PinkhaAnyHost
+[357 / 398]
+[359 / 398] Maktabah
+[360 / 398] PinkhaAnyHost
+[361 / 398] PinkhaAnyHost
+[362 / 398] Maktabah
+[368 / 398] Maktabah
+[370 / 398] Maktabah
+error: SwiftCompile normal arm64 /Users/m1/builds/otz-final04-native-20261203/consumer-git/Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorPersistence.swift failed with a nonzero exit code. Command line:     cd /Users/m1/builds/otz-final04-native-20261203
+    builtin-SwiftPerFileCompile AnnotationLocalEditorPersistence.swift
+/Users/m1/builds/otz-final04-native-20261203/consumer-git/Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorPersistence.swift:422:39: [1;31merror: [1;39mcannot find 'AnnotationCloudEnvelopeStore' in scope[0;0m
+ [0;36m420 |[0;0m                     let before = writes
+ [0;36m421 |[0;0m                     let value = try AnnotationCloudUploadValue.committed(witness.saved, digest: digest)
+ [0;36m422 |[0;0m                     let changes = try [4;39mAnnotationCloudEnvelopeStore[0;0m(connection: connection, digest: digest)
+     [0;36m|[0;0m                                       `- [1;31merror: [1;39mcannot find 'AnnotationCloudEnvelopeStore' in scope[0;0m
+ [0;36m423 |[0;0m                         .recordAcknowledgementLocked(value, destination: destination)
+ [0;36m424 |[0;0m                     writes = try cloudWritesLocked()
+Failed frontend command:
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c /Users/m1/builds/otz-final04-native-20261203/consumer-git/Source/ChavrusaText/Annotations/AnnotationCloudImportIdentity.swift /Users/m1/builds/otz-final04-native-20261203/consumer-git/Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeIdentity.swift /Users/m1/builds/otz-final04-native-20261203/consumer-git/Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeLedger.swift /Users/m1/builds/otz-final04-native-20261203/consumer-git/Source/ChavrusaText/Annotations/Exchange/TorahAnnotationEnvelope.swift /Users/m1/builds/otz-final04-native-20261203/consumer-git/Source/ChavrusaText/Annotations/LocalEditor/AnnotationCloudEnvelope.swift /Users/m1/builds/otz-final04-native-20261203/consumer-git/Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorCloudOwnership.swift -primary-file /Users/m1/builds/otz-final04-native-20261203/consumer-git/Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorModels.swift -primary-file /Users/m1/builds/otz-final04-native-20261203/consumer-git/Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorPersistence.swift -primary-file /Users/m1/builds/otz-final04-native-20261203/consumer-git/Source/ChavrusaText/Annotations/UnifiedDocuments/AnnotationExchangeUnifiedDocumentsLedger.swift /Users/m1/builds/otz-final04-native-20261203/consumer-git/Source/ChavrusaText/Annotations/UnifiedDocuments/AnnotationExchangeUnifiedDocumentsModels.swift /Users/m1/builds/otz-final04-native-20261203/consumer-git/Source/ChavrusaText/Annotations/UnifiedDocuments/OtzariaUnifiedAnnotationCarrierAuthority.swift /Users/m1/builds/otz-final04-native-20261203/consumer-git/Source/ChavrusaText/Annotations/UnifiedEditors/FirstSave/AnnotationFirstSavePersistence.swift /Users/m1/builds/otz-final04-native-20261203/consumer-git/Source/Core/CloudKit/SyncPendingStore.swift /Users/m1/builds/otz-final04-native-20261203/consumer-git/Source/Core/Collections/Array+Chunked.swift /Users/m1/builds/otz-final04-native-20261203/consumer-git/Source/Core/Configuration/AppLogger.swift /Users/m1/builds/otz-final04-native-20261203/consumer-git/Source/Core/Configuration/ReusableFunc+Alerts.swift /Users/m1/builds/otz-final04-native-20261203/consumer-git/Source/Core/Database/SQLiteDatabase.swift /Users/m1/builds/otz-final04-native-20261203/consumer-git/Source/Core/Database/ZSTDContextWrapper.swift /Users/m1/builds/otz-final04-native-20261203/consumer-git/Source/Core/Database/ZstdDecompressor.swift /Users/m1/builds/otz-final04-native-20261203/consumer-git/Source/Core/Database/ZstdShim.swift /Users/m1/builds/otz-final04-native-20261203/consumer-git/Source/Core/TextProcessing/String+ArabicDigits.swift /Users/m1/builds/otz-final04-native-20261203/consumer-git/Source/Features/Annotations/Database/AnnotationRepository.swift /Users/m1/builds/otz-final04-native-20261203/consumer-git/Source/Features/Annotations/Models/Annotation.swift /Users/m1/builds/otz-final04-native-20261203/consumer-git/Source/LibraryBackend/LibraryBackendModels.swift -supplementary-output-file-map /Users/m1/builds/otz-final04-native-20261203/annotation-component-build/out/Intermediates.noindex/OtzariaAnnotationComponentAcceptance.build/Debug/Maktabah-t.build/Objects-normal/arm64/supplementaryOutputs-24 -target arm64-apple-macos15.0 -module-can-import-version AppKit 2775.10.103.1 2775.10.103 -module-can-import-version CryptoKit 383.1.1 0 -module-can-import-version Darwin 428.0.10 0 -module-can-import UnifiedDocumentsProvenance -module-can-import UnifiedDocumentsSDK -disable-cross-import-overlay-search -swift-module-cross-import Darwin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/Darwin.swiftcrossimport/xlocale.swiftoverlay -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libFoundationMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#FoundationMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libObservationMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#ObservationMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libPreviewsMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#PreviewsMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#SwiftMacros -load-resolved-plugin /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins/libSwiftUIMacros.dylib\#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server\#SwiftUIMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file /Users/m1/builds/otz-final04-native-20261203/annotation-component-build/out/Intermediates.noindex/OtzariaAnnotationComponentAcceptance.build/Debug/Maktabah-t.build/Objects-normal/arm64/Maktabah-dependencies-1.json -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -I /Users/m1/builds/otz-final04-native-20261203/annotation-component-build/out/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/m1/builds/otz-final04-native-20261203/annotation-component-build/out/Products/Debug/PackageFrameworks -F /Users/m1/builds/otz-final04-native-20261203/annotation-component-build/out/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -module-cache-path /Users/m1/builds/otz-final04-native-20261203/annotation-component-build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -color-diagnostics -Xcc -fcolor-diagnostics -enable-testing -g -debug-info-format\=dwarf -dwarf-version\=5 -swift-version 6 -Onone -D SWIFT_PACKAGE -D DEBUG -D SWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -D Xcode -serialize-debugging-options -enable-experimental-feature DebugDescriptionMacro -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file /Users/m1/builds/otz-final04-native-20261203/annotation-component-build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /Users/m1/builds/otz-final04-native-20261203 -enable-anonymous-context-mangled-names -file-compilation-dir /Users/m1/builds/otz-final04-native-20261203 -Xcc -fmodule-map-file\=/Users/m1/builds/otz-final04-native-20261203/annotation-component-build/checkouts/zstd/lib/module.modulemap -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -ivfsstatcache -Xcc /Users/m1/builds/otz-final04-native-20261203/annotation-component-build/out/SDKStatCaches.noindex/macosx27.0-26A425-80c5bbf1d171475443272936d42f90a37231f6df4def33e022ae2eb8f782df1a.sdkstatcache -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -Xcc -I/Users/m1/builds/otz-final04-native-20261203/annotation-component-build/checkouts/zstd/lib -Xcc -I/Users/m1/builds/otz-final04-native-20261203/annotation-component-build/out/Products/Debug/include -Xcc -I/Users/m1/builds/otz-final04-native-20261203/annotation-component-build/out/Intermediates.noindex/OtzariaAnnotationComponentAcceptance.build/Debug/Maktabah-t.build/DerivedSources-normal/arm64 -Xcc -I/Users/m1/builds/otz-final04-native-20261203/annotation-component-build/out/Intermediates.noindex/OtzariaAnnotationComponentAcceptance.build/Debug/Maktabah-t.build/DerivedSources/arm64 -Xcc -I/Users/m1/builds/otz-final04-native-20261203/annotation-component-build/out/Intermediates.noindex/OtzariaAnnotationComponentAcceptance.build/Debug/Maktabah-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -no-auto-bridging-header-chaining -module-name Maktabah -package-name consumer_git -const-gather-protocols-file /Users/m1/builds/otz-final04-native-20261203/annotation-component-build/out/Intermediates.noindex/OtzariaAnnotationComponentAcceptance.build/Debug/Maktabah-t.build/Objects-normal/arm64/Maktabah_const_extract_protocols.json -disable-clang-spi -clang-target arm64-apple-macos27.0 -target-sdk-version 27.0 -target-sdk-name macosx27.0 -in-process-plugin-server-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -parse-as-library -o /Users/m1/builds/otz-final04-native-20261203/annotation-component-build/out/Intermediates.noindex/OtzariaAnnotationComponentAcceptance.build/Debug/Maktabah-t.build/Objects-normal/arm64/AnnotationLocalEditorModels.o -o /Users/m1/builds/otz-final04-native-20261203/annotation-component-build/out/Intermediates.noindex/OtzariaAnnotationComponentAcceptance.build/Debug/Maktabah-t.build/Objects-normal/arm64/AnnotationLocalEditorPersistence.o -o /Users/m1/builds/otz-final04-native-20261203/annotation-component-build/out/Intermediates.noindex/OtzariaAnnotationComponentAcceptance.build/Debug/Maktabah-t.build/Objects-normal/arm64/AnnotationExchangeUnifiedDocumentsLedger.o -debug-module-path /Users/m1/builds/otz-final04-native-20261203/annotation-component-build/out/Intermediates.noindex/OtzariaAnnotationComponentAcceptance.build/Debug/Maktabah-t.build/Objects-normal/arm64/Maktabah.swiftmodule -index-unit-output-path /OtzariaAnnotationComponentAcceptance.build/Debug/Maktabah-t.build/Objects-normal/arm64/AnnotationLocalEditorModels.o -index-unit-output-path /OtzariaAnnotationComponentAcceptance.build/Debug/Maktabah-t.build/Objects-normal/arm64/AnnotationLocalEditorPersistence.o -index-unit-output-path /OtzariaAnnotationComponentAcceptance.build/Debug/Maktabah-t.build/Objects-normal/arm64/AnnotationExchangeUnifiedDocumentsLedger.o -index-store-path /Users/m1/builds/otz-final04-native-20261203/annotation-component-build/out -index-system-modules
+error: Build failed
+error: fatalError

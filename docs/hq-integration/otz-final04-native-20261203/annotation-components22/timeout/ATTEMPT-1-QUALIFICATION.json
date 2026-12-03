@@ -1,0 +1,13 @@
+{
+  "atUTC": "2026-12-03T22:21:35.839253+00:00",
+  "consumerCommit": "52d3e984eb74094086cb2a2e9cf008ba291f3a2d",
+  "providerCommit": "4cfeb1941dbe84778e04e46b2b13fe1a901f9688",
+  "commandInvoked": true,
+  "executedTestCases": 0,
+  "testCaseStatus": "NOT_RUN",
+  "compileStatus": "TIMEOUT_BEFORE_TEST_DISCOVERY",
+  "rawResultTestsRunFieldMeans": "swift test command was invoked; does not mean XCTest cases executed",
+  "afterSourceAndPinsVerificationExit": 0,
+  "warmScratchPreserved": "/Users/m1/builds/otz-final04-native-20261203/annotation-component-build",
+  "continuation": "Resume same warm scratch on same source/pins once capacity permits; no case has run yet."
+}

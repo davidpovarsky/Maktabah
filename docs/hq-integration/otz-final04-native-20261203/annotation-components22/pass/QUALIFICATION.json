@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "qualifiedAtUTC": "2026-12-03T22:45:39.216946+00:00",
+  "result": "PASS",
+  "scope": "Original Maktabah native component acceptance with actual SQLite and original coherent SDK sources; not full UIKit/application or three-app AppGroup acceptance",
+  "consumer": {
+    "localCommit": "a7f000545982e5b371e25094add6c4e5d122c4ca",
+    "publishedEquivalent": "c79967bbbc11206f6e9f99acee898bc60b40df64",
+    "tree": "35ef6fc3fb8d86407f6038f5eb1bff460b66b514",
+    "sourcePacketSHA256": "d780e1f04e95c0e03079eb4e8e8d9a880f32ae78ee98da5cedaacb2b1676a80d",
+    "sourceInputCount": 86,
+    "selectedProductionSources": 32
+  },
+  "provider": {
+    "localCommit": "4cfeb1941dbe84778e04e46b2b13fe1a901f9688",
+    "publishedEquivalent": "e835feb792f7ab87f4847772fe704e22d08c7878",
+    "qualifiedModuleTrees": {
+      "Modules/UnifiedDocumentsSDK": "58df6805adaaa2005f5c9528f6f38502d31de167",
+      "Modules/UnifiedDocumentsProvenance": "fb4ec3a69b9eb4946725fc1bd16e025339f7cf21",
+      "Modules/PinkhaAnyHost": "e6eedafcea8db75ff763b81abf1d79044762910c",
+      "Modules/PinkhaAnyEngine": "ed2bd9998679148cfe814bdaa1b03d83be4ef77e",
+      "Modules/PinkhaAnyIntegration": "8b61946be95c213403016403a053900bdb042e67",
+      "Modules/PinkhaKit": "a20001f22127fce9c90a29f231473581f06d3fbf"
+    }
+  },
+  "externalPins": [
+    {
+      "identity": "swift-asn1",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/apple/swift-asn1.git",
+      "state": {
+        "revision": "811e7af3a1829600a9bc34e03ff70d2e849c28c7",
+        "version": "1.7.6"
+      }
+    },
+    {
+      "identity": "swift-crypto",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/apple/swift-crypto.git",
+      "state": {
+        "revision": "e8d6eba1fef23ae5b359c46b03f7d94be2f41fed",
+        "version": "3.12.3"
+      }
+    },
+    {
+      "identity": "torahinspectorkit",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/davidpovarsky/TorahInspectorKit.git",
+      "state": {
+        "revision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea"
+      }
+    },
+    {
+      "identity": "zstd",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/facebook/zstd.git",
+      "state": {
+        "revision": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+        "version": "1.5.7"
+      }
+    }
+  ],
+  "native": {
+    "host": "Mac1/host_4b47bdb65d00e49d",
+    "job": "job_d42617eef953",
+    "toolchain": {
+      "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+      "xcode": "Xcode 27.0\nBuild version 27A266a"
+    },
+    "testCommandExitCode": 0,
+    "testCommandFinishedAtUTC": "2026-12-03T22:43:32.953257+00:00",
+    "testCommandDurationSeconds": 85.219,
+    "caseExecutionSeconds": 1.405,
+    "engine": "XCTest",
+    "started": 22,
+    "passed": 22,
+    "failed": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "suite": "AnnotationFirstSaveAcceptanceTests",
+        "method": "testCommitGuardProtectsOuterCommitAndPreservesOrdinaryNestedRollback",
+        "result": "PASS"
+      },
+      {
+        "suite": "AnnotationFirstSaveAcceptanceTests",
+        "method": "testFailedRichCommitRollsBackRowTagsPendingAndHistoryThenSameOperationCanRetry",
+        "result": "PASS"
+      },
+      {
+        "suite": "AnnotationFirstSaveAcceptanceTests",
+        "method": "testForeignPreparedOperationIsRejectedBeforeAdmittingLocalCreation",
+        "result": "PASS"
+      },
+      {
+        "suite": "AnnotationFirstSaveAcceptanceTests",
+        "method": "testOwnerRetirementBeforeAndDuringFirstSaveLeavesNoPartialAnnotation",
+        "result": "PASS"
+      },
+      {
+        "suite": "AnnotationFirstSaveAcceptanceTests",
+        "method": "testPreparationIsInertAndExplicitSaveCommitsOneOriginalRichAnnotation",
+        "result": "PASS"
+      },
+      {
+        "suite": "AnnotationFirstSaveAcceptanceTests",
+        "method": "testRetainedHistoricalCreationCannotReplaceAnAdvancedCurrentHead",
+        "result": "PASS"
+      },
+      {
+        "suite": "AnnotationFirstSaveAcceptanceTests",
+        "method": "testRetirementAfterCommitSuppressesDeliveryWithoutUndoingReceipt",
+        "result": "PASS"
+      },
+      {
+        "suite": "AnnotationFirstSaveAcceptanceTests",
+        "method": "testSameOperationReplaysAndFreshOperationsCannotAdoptItsReceipt",
+        "result": "PASS"
+      },
+      {
+        "suite": "AnnotationFirstSaveAcceptanceTests",
+        "method": "testSuccessfulCommitIsNeverReportedAsRollbackWhenGuardUnwindsAfterward",
+        "result": "PASS"
+      },
+      {
+        "suite": "UnifiedAnnotationLedgerAcceptanceTests",
+        "method": "testActualProvenanceCallbackParsesOriginalEnvelopeAndRetainsCanonicalSDKIntent",
+        "result": "PASS"
+      },
+      {
+        "suite": "UnifiedAnnotationLedgerAcceptanceTests",
+        "method": "testActualProvenanceCallbackRefusesChangedCASDestinationAndEnvelopeBeforeRetention",
+        "result": "PASS"
+      },
+      {
+        "suite": "UnifiedAnnotationLedgerAcceptanceTests",
+        "method": "testActualProvenanceRecheckRejectsRevokedConsentAndRetainsTheHistoricalIntent",
+        "result": "PASS"
+      },
+      {
+        "suite": "UnifiedAnnotationLedgerAcceptanceTests",
+        "method": "testCrossProfileAccountAndForeignObservationCannotReadOrRenewAnIntent",
+        "result": "PASS"
+      },
+      {
+        "suite": "UnifiedAnnotationLedgerAcceptanceTests",
+        "method": "testExistingNativeConsentLinkThenUnlinkDoesNotRenewAnOldObservation",
+        "result": "PASS"
+      },
+      {
+        "suite": "UnifiedAnnotationLedgerAcceptanceTests",
+        "method": "testExplicitRetentionIsAtomicAndLeavesOriginalAnnotationHistoryAndCloudQueueIntact",
+        "result": "PASS"
+      },
+      {
+        "suite": "UnifiedAnnotationLedgerAcceptanceTests",
+        "method": "testOwnerRetiredAfterIntentInsertRollsBackExtensionAtActualOuterCommit",
+        "result": "PASS"
+      },
+      {
+        "suite": "UnifiedAnnotationLedgerAcceptanceTests",
+        "method": "testPartialFutureSchemaAndPendingOriginalDeletionFailClosed",
+        "result": "PASS"
+      },
+      {
+        "suite": "UnifiedAnnotationLedgerAcceptanceTests",
+        "method": "testRetainedOperationReopensAndReplaysExactBytesWithoutNewIdentityOrCAS",
+        "result": "PASS"
+      },
+      {
+        "suite": "UnifiedAnnotationLedgerAcceptanceTests",
+        "method": "testRevocationAndNewOptInUseMonotonicCASAndCannotReactivateOldOperation",
+        "result": "PASS"
+      },
+      {
+        "suite": "UnifiedAnnotationLedgerAcceptanceTests",
+        "method": "testRevokedConsentCannotAuthorizeANewOperationEvenAfterFreshObservationAndLaterHeads",
+        "result": "PASS"
+      },
+      {
+        "suite": "UnifiedAnnotationLedgerAcceptanceTests",
+        "method": "testSourceChangeOrAdvancedLedgerHeadRefusesTheCapturedIntentBeforeExtensionWrites",
+        "result": "PASS"
+      },
+      {
+        "suite": "UnifiedAnnotationLedgerAcceptanceTests",
+        "method": "testUnselectedReceiptIsImmutableAndSurvivesReleaseWithoutSelectingOrDeletingData",
+        "result": "PASS"
+      }
+    ],
+    "countsBySuite": {
+      "AnnotationFirstSaveAcceptanceTests": 9,
+      "UnifiedAnnotationLedgerAcceptanceTests": 13
+    },
+    "xmlProduced": false,
+    "rawLogIsAuthoritative": true
+  },
+  "strictSourceAndPinVerification": {
+    "beforeExitCode": 0,
+    "afterExitCode": 0,
+    "appGroupSeparation": "VERIFIED_ORIGINAL_IDENTIFIER_BYTES_AND_STORAGE_OWNER"
+  },
+  "retainedPriorAttempts": [
+    {
+      "consumer": "52d3e984eb74094086cb2a2e9cf008ba291f3a2d",
+      "result": "900s compile timeout before any XCTest case",
+      "evidenceFolder": "annotation-components-attempt1"
+    },
+    {
+      "consumer": "52d3e984eb74094086cb2a2e9cf008ba291f3a2d",
+      "result": "Missing complete original AnnotationCloudEnvelopeStore component source",
+      "evidenceFolder": "annotation-components-resume1-compile-failure"
+    },
+    {
+      "consumer": "7a1b012a54d711cb9306c89f7ba8f640e930588c",
+      "result": "Missing original MaktabahUserDataEnvironment/storage component closure",
+      "evidenceFolder": "annotation-components-resume2-storage-dependency-failure"
+    }
+  ],
+  "fullNativeUIKit": "NOT_RUN",
+  "threeApplicationAcceptance": "NOT_RUN",
+  "signedAppGroupEntitlements": "NOT_RUN",
+  "applicationSourceMembership": "Existing FINAL03 owner coordinating actual app/extension inclusion",
+  "duplicatePassingTestRuns": 0,
+  "artifacts": [
+    {
+      "path": "Package.resolved",
+      "bytes": 1171,
+      "sha256": "b3cd09f07fbc6079988e9f5e4375657a969b0a058053f33f7114e2faf5662697"
+    },
+    {
+      "path": "app-group-source-separation.json",
+      "bytes": 1896,
+      "sha256": "175c55df551f38a9dab8f3eede660ac9abf69a0d79c6572f683e6da7151bcba0"
+    },
+    {
+      "path": "dependencies.json",
+      "bytes": 1827,
+      "sha256": "fcffab8b0ce8aee6ebcba45baf6c6c93d7ad5c24b3169415e86709c8b383f59d"
+    },
+    {
+      "path": "native-22.log",
+      "bytes": 13929,
+      "sha256": "8d6189124e11205282971d6a6e403e903d3fab127fb7319970c62cfc3878cef9"
+    },
+    {
+      "path": "result.json",
+      "bytes": 14265,
+      "sha256": "d21558e410cffb81cefa95024357bf0879b68427bc358e4a372039ff9a48f191"
+    },
+    {
+      "path": "source-after.json",
+      "bytes": 606,
+      "sha256": "587c24dd6b4e2011c0e6aea8e4aec21402407e328d7ffd93394f6ab42afa2df0"
+    },
+    {
+      "path": "source-after.log",
+      "bytes": 606,
+      "sha256": "587c24dd6b4e2011c0e6aea8e4aec21402407e328d7ffd93394f6ab42afa2df0"
+    },
+    {
+      "path": "source-before.json",
+      "bytes": 606,
+      "sha256": "587c24dd6b4e2011c0e6aea8e4aec21402407e328d7ffd93394f6ab42afa2df0"
+    },
+    {
+      "path": "source-before.log",
+      "bytes": 606,
+      "sha256": "587c24dd6b4e2011c0e6aea8e4aec21402407e328d7ffd93394f6ab42afa2df0"
+    },
+    {
+      "path": "source-inputs.json",
+      "bytes": 15075,
+      "sha256": "d780e1f04e95c0e03079eb4e8e8d9a880f32ae78ee98da5cedaacb2b1676a80d"
+    },
+    {
+      "path": "source-separation.json",
+      "bytes": 3430,
+      "sha256": "0dfe15112aa74ad2082077d08908731cc102954a3d4e08a998abb60044087ca8"
+    },
+    {
+      "path": "tests-swift-testing.xml",
+      "bytes": 180,
+      "sha256": "002188e3c3f25b722bc464029e336417c4a752a57ca1e5da8598d0f1bc6d4eb9"
+    }
+  ]
+}

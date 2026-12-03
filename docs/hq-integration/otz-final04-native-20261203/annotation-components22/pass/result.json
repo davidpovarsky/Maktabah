@@ -1,0 +1,197 @@
+{
+  "startedAt": "2026-12-03T22:42:02.497189+00:00",
+  "consumerCommit": "a7f000545982e5b371e25094add6c4e5d122c4ca",
+  "providerCommit": "4cfeb1941dbe84778e04e46b2b13fe1a901f9688",
+  "scratchPath": "/Users/m1/builds/otz-final04-native-20261203/annotation-component-build",
+  "reuseWarmCompile": true,
+  "expectedTests": {
+    "AnnotationFirstSaveAcceptanceTests": 9,
+    "UnifiedAnnotationLedgerAcceptanceTests": 13
+  },
+  "commands": [
+    {
+      "name": "source-before",
+      "command": [
+        "python3",
+        "/Users/m1/builds/otz-final04-native-20261203/consumer-git/Tests/AnnotationComponents/verify_packet.py",
+        "--shared-root",
+        "/Users/m1/builds/otz-final04-native-20261203/provider-git",
+        "--resolved",
+        "/Users/m1/builds/otz-final04-native-20261203/consumer-git/Package.resolved",
+        "--output",
+        "/Users/m1/builds/otz-final04-native-20261203/annotation-components/resume-3/source-before.json"
+      ],
+      "startedAt": "2026-12-03T22:42:03.887867+00:00",
+      "pid": 29517,
+      "exitCode": 0,
+      "durationSeconds": 3.845,
+      "finishedAt": "2026-12-03T22:42:07.732512+00:00"
+    },
+    {
+      "name": "native-22",
+      "command": [
+        "swift",
+        "test",
+        "--package-path",
+        "/Users/m1/builds/otz-final04-native-20261203/consumer-git",
+        "--scratch-path",
+        "/Users/m1/builds/otz-final04-native-20261203/annotation-component-build",
+        "-j",
+        "1",
+        "--filter",
+        "AnnotationFirstSaveAcceptanceTests|UnifiedAnnotationLedgerAcceptanceTests",
+        "--xunit-output",
+        "/Users/m1/builds/otz-final04-native-20261203/annotation-components/resume-3/tests.xml"
+      ],
+      "startedAt": "2026-12-03T22:42:07.734207+00:00",
+      "pid": 29571,
+      "exitCode": 0,
+      "durationSeconds": 85.219,
+      "finishedAt": "2026-12-03T22:43:32.953257+00:00"
+    },
+    {
+      "name": "source-after",
+      "command": [
+        "python3",
+        "/Users/m1/builds/otz-final04-native-20261203/consumer-git/Tests/AnnotationComponents/verify_packet.py",
+        "--shared-root",
+        "/Users/m1/builds/otz-final04-native-20261203/provider-git",
+        "--resolved",
+        "/Users/m1/builds/otz-final04-native-20261203/consumer-git/Package.resolved",
+        "--output",
+        "/Users/m1/builds/otz-final04-native-20261203/annotation-components/resume-3/source-after.json"
+      ],
+      "startedAt": "2026-12-03T22:43:32.955294+00:00",
+      "pid": 31547,
+      "exitCode": 0,
+      "durationSeconds": 3.201,
+      "finishedAt": "2026-12-03T22:43:36.156633+00:00"
+    }
+  ],
+  "commandInvoked": true,
+  "executedTestCases": 22,
+  "scope": "Actual original production annotation component and SQLite; not UIKit or full three-app acceptance",
+  "correction": "Canonical original App Group identifiers separated with exact reconstruction; all six complete original storage and identity sources included;86 frozen inputs,32 production; original22 test bodies unchanged",
+  "previousFailureReceipt": "/Users/m1/builds/otz-final04-native-20261203/annotation-components/resume-2/result.json",
+  "capacity": {
+    "atUTC": "2026-12-03T22:42:02.817528+00:00",
+    "freeBytes": 37115924480,
+    "load": [
+      310.4228515625,
+      401.517578125,
+      316.24169921875
+    ],
+    "memoryPressure": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 35%\n",
+    "memoryFreePercentage": 35
+  },
+  "toolchain": {
+    "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+    "xcode": "Xcode 27.0\nBuild version 27A266a"
+  },
+  "sourcePacketSHA256": "d780e1f04e95c0e03079eb4e8e8d9a880f32ae78ee98da5cedaacb2b1676a80d",
+  "testExitCode": 0,
+  "afterVerificationExit": 0,
+  "executedTestCaseStartLines": [
+    "Test Case '-[AnnotationComponentAcceptanceTests.AnnotationFirstSaveAcceptanceTests testCommitGuardProtectsOuterCommitAndPreservesOrdinaryNestedRollback]' started.",
+    "Test Case '-[AnnotationComponentAcceptanceTests.AnnotationFirstSaveAcceptanceTests testFailedRichCommitRollsBackRowTagsPendingAndHistoryThenSameOperationCanRetry]' started.",
+    "Test Case '-[AnnotationComponentAcceptanceTests.AnnotationFirstSaveAcceptanceTests testForeignPreparedOperationIsRejectedBeforeAdmittingLocalCreation]' started.",
+    "Test Case '-[AnnotationComponentAcceptanceTests.AnnotationFirstSaveAcceptanceTests testOwnerRetirementBeforeAndDuringFirstSaveLeavesNoPartialAnnotation]' started.",
+    "Test Case '-[AnnotationComponentAcceptanceTests.AnnotationFirstSaveAcceptanceTests testPreparationIsInertAndExplicitSaveCommitsOneOriginalRichAnnotation]' started.",
+    "Test Case '-[AnnotationComponentAcceptanceTests.AnnotationFirstSaveAcceptanceTests testRetainedHistoricalCreationCannotReplaceAnAdvancedCurrentHead]' started.",
+    "Test Case '-[AnnotationComponentAcceptanceTests.AnnotationFirstSaveAcceptanceTests testRetirementAfterCommitSuppressesDeliveryWithoutUndoingReceipt]' started.",
+    "Test Case '-[AnnotationComponentAcceptanceTests.AnnotationFirstSaveAcceptanceTests testSameOperationReplaysAndFreshOperationsCannotAdoptItsReceipt]' started.",
+    "Test Case '-[AnnotationComponentAcceptanceTests.AnnotationFirstSaveAcceptanceTests testSuccessfulCommitIsNeverReportedAsRollbackWhenGuardUnwindsAfterward]' started.",
+    "Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testActualProvenanceCallbackParsesOriginalEnvelopeAndRetainsCanonicalSDKIntent]' started.",
+    "Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testActualProvenanceCallbackRefusesChangedCASDestinationAndEnvelopeBeforeRetention]' started.",
+    "Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testActualProvenanceRecheckRejectsRevokedConsentAndRetainsTheHistoricalIntent]' started.",
+    "Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testCrossProfileAccountAndForeignObservationCannotReadOrRenewAnIntent]' started.",
+    "Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testExistingNativeConsentLinkThenUnlinkDoesNotRenewAnOldObservation]' started.",
+    "Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testExplicitRetentionIsAtomicAndLeavesOriginalAnnotationHistoryAndCloudQueueIntact]' started.",
+    "Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testOwnerRetiredAfterIntentInsertRollsBackExtensionAtActualOuterCommit]' started.",
+    "Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testPartialFutureSchemaAndPendingOriginalDeletionFailClosed]' started.",
+    "Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testRetainedOperationReopensAndReplaysExactBytesWithoutNewIdentityOrCAS]' started.",
+    "Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testRevocationAndNewOptInUseMonotonicCASAndCannotReactivateOldOperation]' started.",
+    "Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testRevokedConsentCannotAuthorizeANewOperationEvenAfterFreshObservationAndLaterHeads]' started.",
+    "Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testSourceChangeOrAdvancedLedgerHeadRefusesTheCapturedIntentBeforeExtensionWrites]' started.",
+    "Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testUnselectedReceiptIsImmutableAndSurvivesReleaseWithoutSelectingOrDeletingData]' started."
+  ],
+  "executedTestCaseOutcomeLines": [
+    "Test Case '-[AnnotationComponentAcceptanceTests.AnnotationFirstSaveAcceptanceTests testCommitGuardProtectsOuterCommitAndPreservesOrdinaryNestedRollback]' passed (0.012 seconds).",
+    "Test Case '-[AnnotationComponentAcceptanceTests.AnnotationFirstSaveAcceptanceTests testFailedRichCommitRollsBackRowTagsPendingAndHistoryThenSameOperationCanRetry]' passed (0.074 seconds).",
+    "Test Case '-[AnnotationComponentAcceptanceTests.AnnotationFirstSaveAcceptanceTests testForeignPreparedOperationIsRejectedBeforeAdmittingLocalCreation]' passed (0.052 seconds).",
+    "Test Case '-[AnnotationComponentAcceptanceTests.AnnotationFirstSaveAcceptanceTests testOwnerRetirementBeforeAndDuringFirstSaveLeavesNoPartialAnnotation]' passed (0.098 seconds).",
+    "Test Case '-[AnnotationComponentAcceptanceTests.AnnotationFirstSaveAcceptanceTests testPreparationIsInertAndExplicitSaveCommitsOneOriginalRichAnnotation]' passed (0.083 seconds).",
+    "Test Case '-[AnnotationComponentAcceptanceTests.AnnotationFirstSaveAcceptanceTests testRetainedHistoricalCreationCannotReplaceAnAdvancedCurrentHead]' passed (0.088 seconds).",
+    "Test Case '-[AnnotationComponentAcceptanceTests.AnnotationFirstSaveAcceptanceTests testRetirementAfterCommitSuppressesDeliveryWithoutUndoingReceipt]' passed (0.033 seconds).",
+    "Test Case '-[AnnotationComponentAcceptanceTests.AnnotationFirstSaveAcceptanceTests testSameOperationReplaysAndFreshOperationsCannotAdoptItsReceipt]' passed (0.112 seconds).",
+    "Test Case '-[AnnotationComponentAcceptanceTests.AnnotationFirstSaveAcceptanceTests testSuccessfulCommitIsNeverReportedAsRollbackWhenGuardUnwindsAfterward]' passed (0.044 seconds).",
+    "Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testActualProvenanceCallbackParsesOriginalEnvelopeAndRetainsCanonicalSDKIntent]' passed (0.058 seconds).",
+    "Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testActualProvenanceCallbackRefusesChangedCASDestinationAndEnvelopeBeforeRetention]' passed (0.028 seconds).",
+    "Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testActualProvenanceRecheckRejectsRevokedConsentAndRetainsTheHistoricalIntent]' passed (0.063 seconds).",
+    "Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testCrossProfileAccountAndForeignObservationCannotReadOrRenewAnIntent]' passed (0.052 seconds).",
+    "Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testExistingNativeConsentLinkThenUnlinkDoesNotRenewAnOldObservation]' passed (0.036 seconds).",
+    "Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testExplicitRetentionIsAtomicAndLeavesOriginalAnnotationHistoryAndCloudQueueIntact]' passed (0.018 seconds).",
+    "Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testOwnerRetiredAfterIntentInsertRollsBackExtensionAtActualOuterCommit]' passed (0.017 seconds).",
+    "Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testPartialFutureSchemaAndPendingOriginalDeletionFailClosed]' passed (0.108 seconds).",
+    "Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testRetainedOperationReopensAndReplaysExactBytesWithoutNewIdentityOrCAS]' passed (0.122 seconds).",
+    "Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testRevocationAndNewOptInUseMonotonicCASAndCannotReactivateOldOperation]' passed (0.103 seconds).",
+    "Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testRevokedConsentCannotAuthorizeANewOperationEvenAfterFreshObservationAndLaterHeads]' passed (0.057 seconds).",
+    "Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testSourceChangeOrAdvancedLedgerHeadRefusesTheCapturedIntentBeforeExtensionWrites]' passed (0.079 seconds).",
+    "Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testUnselectedReceiptIsImmutableAndSurvivesReleaseWithoutSelectingOrDeletingData]' passed (0.067 seconds)."
+  ],
+  "summaryLines": [
+    "Test Suite 'Selected tests' started at 2026-12-03 23:43:31.085.",
+    "Test Suite 'AnnotationComponentAcceptanceTests.xctest' started at 2026-12-03 23:43:31.088.",
+    "Test Suite 'AnnotationFirstSaveAcceptanceTests' started at 2026-12-03 23:43:31.088.",
+    "Test Suite 'AnnotationFirstSaveAcceptanceTests' passed at 2026-12-03 23:43:31.687.",
+    "\t Executed 9 tests, with 0 failures (0 unexpected) in 0.598 (0.599) seconds",
+    "Test Suite 'UnifiedAnnotationLedgerAcceptanceTests' started at 2026-12-03 23:43:31.687.",
+    "Test Suite 'UnifiedAnnotationLedgerAcceptanceTests' passed at 2026-12-03 23:43:32.496.",
+    "\t Executed 13 tests, with 0 failures (0 unexpected) in 0.807 (0.809) seconds",
+    "Test Suite 'AnnotationComponentAcceptanceTests.xctest' passed at 2026-12-03 23:43:32.498.",
+    "\t Executed 22 tests, with 0 failures (0 unexpected) in 1.405 (1.410) seconds",
+    "Test Suite 'Selected tests' passed at 2026-12-03 23:43:32.498.",
+    "\t Executed 22 tests, with 0 failures (0 unexpected) in 1.405 (1.413) seconds"
+  ],
+  "nativeTestLogContains22Pass": true,
+  "xmlProduced": false,
+  "finishedAt": "2026-12-03T22:43:36.166628+00:00",
+  "freeAfterBytes": 40853020672,
+  "outputs": [
+    {
+      "path": "Package.resolved",
+      "bytes": 1171,
+      "sha256": "b3cd09f07fbc6079988e9f5e4375657a969b0a058053f33f7114e2faf5662697"
+    },
+    {
+      "path": "native-22.log",
+      "bytes": 13929,
+      "sha256": "8d6189124e11205282971d6a6e403e903d3fab127fb7319970c62cfc3878cef9"
+    },
+    {
+      "path": "source-after.json",
+      "bytes": 606,
+      "sha256": "587c24dd6b4e2011c0e6aea8e4aec21402407e328d7ffd93394f6ab42afa2df0"
+    },
+    {
+      "path": "source-after.log",
+      "bytes": 606,
+      "sha256": "587c24dd6b4e2011c0e6aea8e4aec21402407e328d7ffd93394f6ab42afa2df0"
+    },
+    {
+      "path": "source-before.json",
+      "bytes": 606,
+      "sha256": "587c24dd6b4e2011c0e6aea8e4aec21402407e328d7ffd93394f6ab42afa2df0"
+    },
+    {
+      "path": "source-before.log",
+      "bytes": 606,
+      "sha256": "587c24dd6b4e2011c0e6aea8e4aec21402407e328d7ffd93394f6ab42afa2df0"
+    },
+    {
+      "path": "tests-swift-testing.xml",
+      "bytes": 180,
+      "sha256": "002188e3c3f25b722bc464029e336417c4a752a57ca1e5da8598d0f1bc6d4eb9"
+    }
+  ]
+}

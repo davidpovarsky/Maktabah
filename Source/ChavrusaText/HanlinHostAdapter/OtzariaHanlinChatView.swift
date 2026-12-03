@@ -229,9 +229,46 @@ struct OtzariaHanlinChatView: View {
             }
             return ["https", "http"].contains(url.scheme?.lowercased() ?? "") ? .systemAction : .discarded
         })
+        .hanlinHostSurfaceStyle(hostSurfaceDescriptor)
         .accessibilityIdentifier("otzaria-hanlin-chat")
     }
 
+
+    /// Read the original observable Reader preferences on every render. These
+    /// current host tokens never replace a saved message profile or catalog.
+    private var hostSurfaceDescriptor: HostSurfaceDescriptor {
+        let reader = TextViewState.shared
+        let nativeFont = reader.currentFont
+        let installedFont = HostInstalledFont(postScriptName: nativeFont.fontName,
+                                              basePointSize: Double(nativeFont.pointSize))
+        let textToken: HostTypographyToken? = installedFont.isValid
+            ? .init(.body, installedFont: installedFont) : nil
+        let background = reader.backgroundColor
+        func palette(dark: Bool, contrast: UIAccessibilityContrast) -> HostSurfacePalette {
+            // A global chat in the opposite system scheme keeps the original
+            // semantic colors; Reader-hosted chat inherits the Reader's scheme.
+            guard background.isDark == dark else { return .init() }
+            let traits = UITraitCollection(traitsFrom: [
+                UITraitCollection(userInterfaceStyle: dark ? .dark : .light),
+                UITraitCollection(accessibilityContrast: contrast)
+            ])
+            let color = background.nsColor.resolvedColor(with: traits)
+            var red: CGFloat = 0, green: CGFloat = 0, blue: CGFloat = 0, alpha: CGFloat = 0
+            guard color.getRed(&red, green: &green, blue: &blue, alpha: &alpha),
+                  [red, green, blue, alpha].allSatisfy(\.isFinite) else { return .init() }
+            func byte(_ component: CGFloat) -> UInt8 {
+                UInt8((min(1, max(0, component)) * 255).rounded())
+            }
+            return .init(background: .init(red: byte(red), green: byte(green),
+                                          blue: byte(blue), alpha: byte(alpha)))
+        }
+        return .init(title: String(localized: "Otzaria"), systemImageName: "books.vertical",
+                     palettes: .init(light: palette(dark: false, contrast: .normal),
+                                     dark: palette(dark: true, contrast: .normal),
+                                     increasedContrastLight: palette(dark: false, contrast: .high),
+                                     increasedContrastDark: palette(dark: true, contrast: .high)),
+                     typography: .init(body: textToken, source: textToken))
+    }
 
     private var capabilitySelection: some View {
         NavigationStack {

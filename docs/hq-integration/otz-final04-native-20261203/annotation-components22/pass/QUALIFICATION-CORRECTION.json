@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "atUTC": "2026-12-03T22:52:39.678780+00:00",
+  "kind": "Derived evidence wording correction; no test rerun",
+  "originalQualificationSHA256": "6d3146f6145d98232045780aaeefdfdb59eb05bb9c3c55467f61efc40b6edd10",
+  "originalQualificationRetainedUnmodified": true,
+  "originalControllerResultRetainedUnmodified": true,
+  "originalArchiveRetainedUnmodified": true,
+  "correctionTo": "The generic no-XML wording and initial native.xmlProduced=false describe only the requested tests.xml path, not all emitted report files.",
+  "requestedXCTestXML": {
+    "path": "tests.xml",
+    "produced": false
+  },
+  "actualSwiftTestingXML": {
+    "path": "tests-swift-testing.xml",
+    "bytes": 180,
+    "sha256": "002188e3c3f25b722bc464029e336417c4a752a57ca1e5da8598d0f1bc6d4eb9",
+    "createdAtUTCObservedOnOriginalMac": "2026-12-03T22:43:32.749321+00:00",
+    "mtimeUTCVerifiedFromOriginalArchive": "2026-12-03T22:43:32.766904+00:00",
+    "withinActualNativeCommandWindow": true,
+    "suiteAttributes": {
+      "name": "TestResults",
+      "errors": "0",
+      "tests": "0",
+      "failures": "0",
+      "skipped": "0",
+      "time": "0.000941417"
+    },
+    "testCaseElements": 0,
+    "qualifiesXCTest22": false
+  },
+  "actualXCTestResult": {
+    "source": "native-22.log",
+    "started": 22,
+    "passed": 22,
+    "failed": 0,
+    "skipped": 0,
+    "authoritative": true,
+    "changed": false
+  },
+  "notStale": true,
+  "noSyntheticXML": true,
+  "compilerOrTestRerun": false
+}

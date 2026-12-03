@@ -1,0 +1,12 @@
+{
+  "atUTC": "2026-12-03T22:27:38.985216+00:00",
+  "consumerCommit": "52d3e984eb74094086cb2a2e9cf008ba291f3a2d",
+  "providerCommit": "4cfeb1941dbe84778e04e46b2b13fe1a901f9688",
+  "executedTestCases": 0,
+  "nativeCompilation": "FAILED_REAL_MISSING_ORIGINAL_SOURCE_MEMBERSHIP",
+  "nativeTests": "NOT_RUN",
+  "diagnostic": "AnnotationLocalEditorPersistence.swift:422 cannot find AnnotationCloudEnvelopeStore in scope",
+  "requiredFix": "Include the complete existing70,817B original AnnotationCloudEnvelopeStore.swift in the component target and frozen input packet; no production source change or stub",
+  "providerSourceAndPinsAfter": "VERIFIED",
+  "warmScratchRetained": "/Users/m1/builds/otz-final04-native-20261203/annotation-component-build"
+}

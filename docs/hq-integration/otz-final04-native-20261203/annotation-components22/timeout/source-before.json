@@ -1,0 +1,14 @@
+{
+  "sourceStatus": "VERIFIED_ORIGINAL_SOURCES_AND_MOVED_BODIES",
+  "sourcePacketSHA256": "ff37bb0b57b941086624a6441714e4ba2a86b218148207ecc3357b9593b97d6b",
+  "sourceInputCount": 76,
+  "providerStatus": "VERIFIED_ORIGINAL_MODULE_TREES",
+  "resolutionStatus": "NOT_CHECKED_RESOLVED_FILE",
+  "expectedOriginalCases": {
+    "AnnotationFirstSaveAcceptanceTests": 9,
+    "UnifiedAnnotationLedgerAcceptanceTests": 13
+  },
+  "nativeCompilation": "NOT_RUN",
+  "nativeTests": "NOT_RUN",
+  "applicationUI": "NOT_RUN"
+}

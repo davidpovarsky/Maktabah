@@ -1,0 +1,160 @@
+warning: 'consumer-git': dependency 'swift-asn1' is not used by any target
+warning: 'consumer-git': dependency 'swift-asn1' is not used by any target
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 454]
+[Planning deferred tasks]
+[7 / 292] libzstd-product
+[56 / 292] libzstd
+[58 / 303]
+[63 / 303]
+[66 / 303]
+[70 / 303]
+[71 / 303] libzstd
+[73 / 303] libzstd
+[78 / 303] libzstd
+[79 / 303] libzstd
+[82 / 303] libzstd
+[83 / 303] libzstd
+[86 / 303] libzstd
+[90 / 303] libzstd
+[94 / 303] libzstd
+[95 / 303] libzstd
+[99 / 303] libzstd
+[106 / 303] libzstd
+[107 / 303] libzstd
+[110 / 303] libzstd
+[115 / 303] libzstd
+[119 / 303] libzstd
+[122 / 303] libzstd
+[127 / 303]
+[187 / 304] OtzariaActionCore_OtzariaActionCore
+[189 / 354]
+[190 / 354]
+[191 / 354]
+[193 / 354]
+[195 / 354]
+[196 / 354]
+[199 / 354]
+[202 / 354]
+[205 / 354]
+[207 / 354]
+[208 / 354]
+[211 / 354]
+[213 / 354]
+[214 / 354] libzstd-product
+[216 / 354]
+[218 / 354]
+[220 / 354]
+[222 / 354]
+[224 / 354] PinkhaKit_PinkhaKit
+[225 / 354]
+[228 / 354]
+[232 / 354] TorahInspectorCore
+[233 / 354] TorahInspectorCore
+[234 / 354] TorahInspectorCore
+[241 / 354] TorahInspectorCore
+[242 / 354] TorahInspectorCore
+[243 / 354] TorahInspectorCore-product
+[244 / 354] TorahInspectorCore-product
+[246 / 354] TorahInspectorCore
+[247 / 354] TorahInspectorCore
+[255 / 355] PinkhaKit
+[257 / 366] PinkhaKit
+[259 / 366] PinkhaKit
+[266 / 366] PinkhaKit
+[267 / 366] PinkhaKit-product
+[268 / 366] PinkhaKit-product
+[269 / 366] PinkhaKit
+[271 / 366] PinkhaKit
+[272 / 366] PinkhaKit
+[272 / 366]
+[276 / 368] Crypto
+[277 / 379] OtzariaActionCore
+[278 / 427]
+[281 / 427] OtzariaActionCore
+[288 / 427]
+[289 / 427]
+[291 / 427]
+[294 / 427]
+[294 / 427] PinkhaKit
+[296 / 427] OtzariaActionCore_OtzariaActionCore
+[298 / 427]
+[300 / 427]
+[302 / 427]
+[304 / 427]
+[306 / 427]
+[309 / 427]
+[311 / 427]
+[313 / 427] OtzariaActionCore_OtzariaActionCore
+[315 / 427] OtzariaActionCore_OtzariaActionCore
+[316 / 427]
+[319 / 427]
+[320 / 427]
+[321 / 427]
+[322 / 427]
+[323 / 427]
+[324 / 427]
+[325 / 427] OtzariaActionCore
+[326 / 427]
+[327 / 427] OtzariaActionCore
+[328 / 427]
+[329 / 427] OtzariaActionCore-product
+[330 / 427] OtzariaActionCore-product
+[338 / 427] OtzariaActionCore
+[339 / 427] OtzariaActionCore
+[340 / 427] OtzariaActionCore
+[341 / 427] OtzariaActionCore
+[342 / 427] OtzariaActionCore
+[344 / 427] OtzariaActionCore
+[344 / 427] Crypto
+[345 / 427] Crypto
+[347 / 427] Crypto
+[348 / 427] PinkhaAnyEngine
+[349 / 427] Crypto
+[351 / 427] Crypto
+[352 / 427] Crypto
+[353 / 427] Crypto
+[354 / 427] Crypto
+[355 / 427] Crypto
+[355 / 427]
+[358 / 428]
+[360 / 439] PinkhaAnyEngine
+[361 / 439] PinkhaAnyEngine
+[363 / 439] PinkhaAnyEngine
+[369 / 439] PinkhaAnyEngine
+[370 / 439] PinkhaAnyEngine
+[371 / 439] PinkhaAnyEngine-product
+[372 / 439] PinkhaAnyEngine-product
+[373 / 439] PinkhaAnyEngine
+[374 / 439] PinkhaAnyIntegration
+[375 / 439]
+[377 / 440] Crypto
+[379 / 451] PinkhaAnyIntegration
+[380 / 451] PinkhaAnyIntegration
+[381 / 451] PinkhaAnyIntegration
+[387 / 451] PinkhaAnyIntegration
+[389 / 451] PinkhaAnyIntegration
+[390 / 451] PinkhaAnyIntegration
+[391 / 451] PinkhaAnyIntegration-product
+[392 / 451] PinkhaAnyIntegration-product
+[393 / 451] PinkhaAnyIntegration
+[394 / 451] PinkhaAnyHost
+[399 / 452] OtzariaActionCore
+[401 / 463] OtzariaActionCore
+[402 / 463] PinkhaAnyHost
+[403 / 463] PinkhaAnyHost
+[410 / 463] PinkhaAnyHost
+[411 / 463] PinkhaAnyHost
+/Users/m1/builds/otz-final04-native-20261203/provider-git/Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyHeartMigrationPrivateStorage.swift:92:9: [1;33mwarning: [1;39m'defer' statement at end of scope always executes immediately; replace with 'do' statement to silence this warning[0;0m
+ [0;36m90 |[0;0m         let current = try Self.openJournalDirectories(journalFD, parent: journalParent,
+ [0;36m91 |[0;0m             scope: journalScope, captured: capturedDirectories)
+ [0;36m92 |[0;0m         defer { for (_, fd) in current.reversed() { _ = close(fd) } }
+    [0;36m|[0;0m         `- [1;33mwarning: [1;39m'defer' statement at end of scope always executes immediately; replace with 'do' statement to silence this warning[0;0m
+ [0;36m93 |[0;0m     }
+ [0;36m94 |[0;0m 
+[412 / 463] PinkhaAnyHost
+[413 / 463] PinkhaAnyHost
+[414 / 463] PinkhaAnyHost
+[415 / 463] PinkhaAnyHost
+[417 / 463] PinkhaAnyHost

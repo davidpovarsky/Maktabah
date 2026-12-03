@@ -1,0 +1,92 @@
+{
+  "schema": "otz-final05-original-host-surface-consumer/1",
+  "status": "ORIGINAL_HOST_STYLE_SOURCE_IMPLEMENTED_NATIVE_ACCEPTANCE_OPEN",
+  "product": {
+    "local_commit": "229c12769bcfd9390c3b62a3fc9653731d6f6d91",
+    "published_commit": "c383950b64a565e8fbedcaab971187702babda2d",
+    "exact_tree": "e598013c0792cd8977f1b00e654c6842372276ee",
+    "base": "521193590ccfc9cfa8476d09644894f130a60e00",
+    "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift",
+    "preimage_sha256": "151efef618d2d33cf35dbd8650d70d247d4bc95d36a7cc568faa70b77b0c4140",
+    "source_sha256": "9266d70fc79f9b036cf2576668e91a93de817fdd5ca59dfa5cf1dac81e1a6490",
+    "blob": "976bd6605f7b6728f1cc1a1b6a5fd251350619b1",
+    "added_lines": 37
+  },
+  "original_api": [
+    "HostSurfaceDescriptor schema1",
+    "HostInstalledFont",
+    "HostTypographyToken",
+    "HostSurfacePalettes",
+    "HostSurfacePalette",
+    "HanlinChatUI.hanlinHostSurfaceStyle"
+  ],
+  "source_behavior": {
+    "typography": "Reads TextViewState.shared.currentFont during the existing view render; forwards its current PostScript name and unscaled point size to original body/source tokens. The original SDK retains font-availability fallback and Dynamic Type scaling.",
+    "colors": "Reads the existing BackgroundColor.nsColor, resolves normal/increased-contrast native traits, obtains extended-sRGB UIKit components, checks finiteness, then bounds and quantizes them into the original UInt8 sRGB contract. The selected Reader color is supplied only for its matching light/dark scheme; the opposite scheme inherits original Hanlin semantic colors.",
+    "live_updates": "The helper reads the original @Observable Reader font and background properties in body evaluation. No captured style cache, new preference, user-data store or history mutation is introduced.",
+    "composition": "One original hanlinHostSurfaceStyle modifier applies to the existing ChatView subtree, including its original presented surfaces. No renderer, Composer, engine or UI Registry is replaced.",
+    "preserved": [
+      "PR25 model/provider labels and text-only capability controls",
+      "Original book-consent end control",
+      "Conversation UUID and saved message profile/catalog versions",
+      "All Session/action authority code",
+      "Reader preferences and source/rendering APIs",
+      "Original motion, material, RTL and accessibility implementations"
+    ]
+  },
+  "verification": {
+    "raw_receipt": "SOURCE-CHECK.json",
+    "swift_parse_exit": 0,
+    "original_sdk_api_bytes_equal_between": [
+      "99cee455f07354153d12e5213e0be68b5bfc37ca",
+      "e09babf7bf11aa4e4c3bd9e1ed92360628ff4059"
+    ],
+    "new_tests": 0,
+    "native_tests": 0,
+    "full_apple_typecheck": "NOT_RUN",
+    "visual_rtl_dynamic_type_voiceover": "NOT_RUN",
+    "review": "Root reviewed the exact 37-line diff and authorized ordinary publication/merge. No redundant palette-function mirror test or native build was started."
+  },
+  "color_contract_source": {
+    "url": "https://developer.apple.com/documentation/uikit/uicolor/getred(_:green:blue:alpha:)",
+    "authority": "Apple Developer Documentation",
+    "reviewed_fact": "For iOS10+ UIColor.getRed returns extended-sRGB components and reports whether conversion succeeded. The original Hanlin UInt8 wire contract supplies the bounded target representation."
+  },
+  "boundaries": {
+    "full_a2ui_agent_adapter": "Original adapter remains internal and conditionally compiled; this change does not clone/export it.",
+    "component_motion_acceptance": "Broader W5 component and native performance acceptance remains separate.",
+    "testflight": "No upload or acceptance credit."
+  },
+  "unchanged_original_reader_inputs": {
+    "Source/Core/TextProcessing/TextViewState.swift": {
+      "sha256": "2a83bcb89837b905fcbe1cd651344a449dc3cda920e963d2057cbdc201ff4e5f",
+      "bytes": 10296,
+      "git_blob": "96afb9c805fd4ba0d58499fc9f071ede10a16a24"
+    },
+    "Source/Features/Reader/Models/BackgroundColor.swift": {
+      "sha256": "e4787d1d7354d0ebb40e536e7995c3647819abeb3424a8d0f8a0d8f09372edaf",
+      "bytes": 938,
+      "git_blob": "efd0e06796a67869f254adc78f87e897294be425"
+    },
+    "Source/Assets.xcassets/BgDark.colorset/Contents.json": {
+      "sha256": "bb71ba05724740eb67a62b15be62d05203c3a70a407d1d1802f3c379531eb035",
+      "bytes": 320,
+      "git_blob": "14569a34494c26354b6dedd186c712061b2aacb2"
+    },
+    "Source/Assets.xcassets/BgGray.colorset/Contents.json": {
+      "sha256": "b3528b2aba99e499f1a299e2a8afc2b6609e270caf80dd6c2e1a05e7eb7b7708",
+      "bytes": 320,
+      "git_blob": "5d0c21d312d491f9cca079348490b400156ed996"
+    },
+    "Source/Assets.xcassets/BgSepia.colorset/Contents.json": {
+      "sha256": "3882f49872f131176596eb620576eb5b7272e3a30af35ebc94eff23abb154361",
+      "bytes": 329,
+      "git_blob": "c68b94a62b873d59d33b0a100c8ebcf148d18682"
+    },
+    "Source/Assets.xcassets/BgSepiaDark.colorset/Contents.json": {
+      "sha256": "47f9b6067289474a636ebe1ec981bd564e226f368c83d75ff9bd9d0927caa2b0",
+      "bytes": 326,
+      "git_blob": "fcfb2eb5adf3e8d4a0ca7d3cd8bb31d933e08146"
+    }
+  }
+}
