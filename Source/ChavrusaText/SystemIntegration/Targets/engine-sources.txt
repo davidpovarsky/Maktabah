@@ -27,6 +27,7 @@ Source/Core/TextProcessing/String+ArabicDigits.swift
 Source/Core/TextProcessing/String+Search.swift
 Source/Core/TextProcessing/String+TextCleaning.swift
 Source/Core/TextProcessing/StringExt.swift
+Source/Core/TextProcessing/SourceTextIdentity.swift
 Source/Core/TextProcessing/StringInterner.swift
 Source/Core/TextProcessing/TextStorage.swift
 Source/Core/TextProcessing/TextViewState.swift

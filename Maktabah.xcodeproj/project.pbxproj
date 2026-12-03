@@ -5263,6 +5263,38 @@
 			isa = PBXBuildFile;
 			fileRef = 6E5CCBC9FDD8F6A553D7E72D /* String+ArabicDigits.swift */;
 		};
+		4BDC0814A8B651058E9756F6 /* SourceTextIdentity.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = E62E916FE3014E4D7DB23D06 /* SourceTextIdentity.swift */;
+		};
+		F208C54A2E4FFD79965560EF /* SourceTextIdentity.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = E62E916FE3014E4D7DB23D06 /* SourceTextIdentity.swift */;
+		};
+		40987BDFFB439F88EEEA8827 /* SourceTextIdentity.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = E62E916FE3014E4D7DB23D06 /* SourceTextIdentity.swift */;
+		};
+		7D212F0D74545F1A234B507A /* SourceTextIdentity.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = E62E916FE3014E4D7DB23D06 /* SourceTextIdentity.swift */;
+		};
+		FA60874E95990001FDAD92D1 /* SourceTextIdentity.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = E62E916FE3014E4D7DB23D06 /* SourceTextIdentity.swift */;
+		};
+		A1C6F1220D959090E9C47486 /* SourceTextIdentity.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = E62E916FE3014E4D7DB23D06 /* SourceTextIdentity.swift */;
+		};
+		96FA3DBF0008A51CBC78C65F /* SourceTextIdentity.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = E62E916FE3014E4D7DB23D06 /* SourceTextIdentity.swift */;
+		};
+		9338A4381C87CED224AF8777 /* SourceTextIdentity.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = E62E916FE3014E4D7DB23D06 /* SourceTextIdentity.swift */;
+		};
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -7766,6 +7798,12 @@
 			path = "Source/Core/TextProcessing/String+ArabicDigits.swift";
 			sourceTree = SOURCE_ROOT;
 		};
+		E62E916FE3014E4D7DB23D06 /* SourceTextIdentity.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/Core/TextProcessing/SourceTextIdentity.swift";
+			sourceTree = SOURCE_ROOT;
+		};
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -9953,6 +9991,7 @@
 				3A6F53C47C25699D638E9287 /* ThemeComponents.swift */,
 				CAF4BE1830EED136F18D583C /* InfoPlist.xcstrings */,
 				6E5CCBC9FDD8F6A553D7E72D /* String+ArabicDigits.swift */,
+				E62E916FE3014E4D7DB23D06 /* SourceTextIdentity.swift */,
 			);
 			name = SystemIntegration;
 			sourceTree = "<group>";
@@ -10677,6 +10716,7 @@
 			files = (
 				C4A8DB401E51468BAD4D09D7 /* LibraryBackendModels.swift in Sources */,
 				5F7BD518EAADB68B72FCEA68 /* LibraryStudyTextContext.swift in Sources */,
+				F208C54A2E4FFD79965560EF /* SourceTextIdentity.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -11096,6 +11136,7 @@
 				51610611C206A5AD8C37B231 /* AnnotationEditorDraftSwitch.swift in Sources */,
 				88ADA7E64AC6920787BDB075 /* AnnotationEditorSettingsUI.swift in Sources */,
 				84DC3A3583C5624B1A77681E /* OtzariaSourceAnchorBridge.swift in Sources */,
+				40987BDFFB439F88EEEA8827 /* SourceTextIdentity.swift in Sources */,
 			);
 		};
 		4B7C90A52F83494200454BE1 /* Sources */ = {
@@ -11489,6 +11530,7 @@
 				0FF7AA345278FCC2BB421DD1 /* AnnotationEditorDraftSwitch.swift in Sources */,
 				0FDE97EDECE2694345504092 /* AnnotationEditorSettingsUI.swift in Sources */,
 				E85391FB191EC7C59A45FE64 /* OtzariaSourceAnchorBridge.swift in Sources */,
+				7D212F0D74545F1A234B507A /* SourceTextIdentity.swift in Sources */,
 			);
 		};
 		4BD8A4E3307E521A00E04BCB /* Sources */ = {
@@ -12223,6 +12265,7 @@
 				8CEE669DFC598712C26A44EF /* MaktabahHanlinConnectionEntity.swift in Sources */,
 				9672055F81DF8CB534818564 /* MaktabahPassageAnswerSnippet.swift in Sources */,
 				005546DEFA1ECE85D1DEE7F9 /* MaktabahHanlinConnectionLifecycle.swift in Sources */,
+				4BDC0814A8B651058E9756F6 /* SourceTextIdentity.swift in Sources */,
 			);
 		};
 		8E031407F5B8C0AA54243A7C /* Sources */ = {
@@ -12288,6 +12331,7 @@
 				968C72BF94B6DCE089410723 /* FtsQueryParser.swift in Sources */,
 				F729EE21ADD3E5A99374D39F /* SearchMode.swift in Sources */,
 				A3037344565F997C850F7156 /* ArabicTextRenderer.swift in Sources */,
+				FA60874E95990001FDAD92D1 /* SourceTextIdentity.swift in Sources */,
 				77845F0D26ABBE87784C8C7B /* String+Arabic.swift in Sources */,
 				1B9B767B19E37C31D68AD2D0 /* String+ArabicDigits.swift in Sources */,
 				8CAC819FFA8DC139196B51A3 /* String+Search.swift in Sources */,
@@ -12477,6 +12521,7 @@
 				1EA82CD083656A95195ADEA1 /* FtsQueryParser.swift in Sources */,
 				AB8246DB18E7A195DEF21526 /* SearchMode.swift in Sources */,
 				0FA3FC37F513133AA4E2C92C /* ArabicTextRenderer.swift in Sources */,
+				A1C6F1220D959090E9C47486 /* SourceTextIdentity.swift in Sources */,
 				418B90642001D987CD61FA22 /* String+Arabic.swift in Sources */,
 				CEF0D4BFE082060DBC2ABE9A /* String+ArabicDigits.swift in Sources */,
 				2CA51CF46BE5B32E6F9BF1CB /* String+Search.swift in Sources */,
@@ -12652,6 +12697,7 @@
 				85607D6D7C81515B4D8E0CF6 /* FtsQueryParser.swift in Sources */,
 				DAE75F6316B77C4186AC91C8 /* SearchMode.swift in Sources */,
 				8EFFAB0DD0F0A79D18323311 /* ArabicTextRenderer.swift in Sources */,
+				96FA3DBF0008A51CBC78C65F /* SourceTextIdentity.swift in Sources */,
 				29C52245DDE92258B7380553 /* String+Arabic.swift in Sources */,
 				5F8A39CDAE9A8EB2188F479C /* String+ArabicDigits.swift in Sources */,
 				23429561EB69E5128E39113D /* String+Search.swift in Sources */,
@@ -12856,6 +12902,7 @@
 				846B8B65CE2104D22DDF5A35 /* FtsQueryParser.swift in Sources */,
 				DA337B8AF23BDCF5F50F43C3 /* SearchMode.swift in Sources */,
 				9F56370C3FFD5F175DA9B9F5 /* ArabicTextRenderer.swift in Sources */,
+				9338A4381C87CED224AF8777 /* SourceTextIdentity.swift in Sources */,
 				6C636F8E4A7776B9872E8EA7 /* String+Arabic.swift in Sources */,
 				23B67D0200E810ABF623C982 /* String+ArabicDigits.swift in Sources */,
 				2B29717CA278F9F7CF75885B /* String+Search.swift in Sources */,
