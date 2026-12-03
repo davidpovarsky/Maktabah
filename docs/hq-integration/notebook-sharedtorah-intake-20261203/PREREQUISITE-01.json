@@ -1,0 +1,7 @@
+{
+  "job": "job_d8f250e3653f",
+  "actualSSHExit": 1,
+  "gitExit": 128,
+  "reason": "readonly provider git ownership check refused; no SwiftPM command ran",
+  "safeCorrection": "command-local safe.directory limited to the exact owner-supplied original provider checkout; no global setting"
+}

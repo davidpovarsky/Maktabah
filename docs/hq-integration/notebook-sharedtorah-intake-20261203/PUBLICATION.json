@@ -1,0 +1,45 @@
+{
+  "repository": "davidpovarsky/notebook-hebrew",
+  "combinedPublishedSource": "7f6ccbf478b7fef145953cdb0d1226956f2366aa",
+  "combinedParent": "7162a75e0c8d5783959aac69b7e049fea2c61165",
+  "combinedBranch": "otz/final04-notebook-sharedtorah-20261203",
+  "localTestSource": "c4f8b49218b283a3333eeaad75bec17d381784f9",
+  "localSourceTree": "f044e0082537faf4a8353f184df91c81abb26a64",
+  "sourceEquivalence": "Local parent8448 has the same tree as published7162; GitHub compare proves one changed manifest only; published blob readback matches the tested manifest.",
+  "manifestPath": "Packages/NotebookTorahIntegration/Package.swift",
+  "manifestBlob": "18d5fd34f7e2e79fcdc69d181383821c75f59d5d",
+  "manifestSHA256": "718406a5d29904902c92aa4eacd7d0764e448600a1faa6c6f37154eb459ededf",
+  "unchangedCombinedCoreTrees": {
+    "NotebookKit": "1c0b07dc36be99c5ae675b69110386f45a2326e7",
+    "NotesSyncKit": "aee8e19c4d9a88517a9568296f4faefb20961770"
+  },
+  "pairedOriginalProvider": "4cfeb1941dbe84778e04e46b2b13fe1a901f9688",
+  "originalOwnerIntegration": {
+    "branch": "codex/notebook-p2-kit-fc4-20261203",
+    "preflightBase": "a2412ea503bf8ab437e5f2456b5ced3e39003849",
+    "manifestOnlyHead": "f44167d9262c7af19c8d34f52bca64185ebf5d4b",
+    "pullRequest": "https://github.com/davidpovarsky/notebook-hebrew/pull/2",
+    "merged": true,
+    "mergeCommit": "022276248f25c4041483f8219d73e379e2ec737a",
+    "mergedAt": "2026-12-03T21:54:14Z",
+    "changedFiles": [
+      "Packages/NotebookTorahIntegration/Package.swift"
+    ],
+    "expectedHeadUsed": true,
+    "force": false,
+    "existingNotesPR1": "Unchanged draft owned by existing source-ID integration owner; original owner branch022 does not include that fix. Combined7f6 retains7162 plus manifest."
+  },
+  "verification": {
+    "manifestEvaluation": "PASS exit0, GoogleSwift6.4.3,1.5358786582946777s",
+    "fullGraph": "Owned by original Torah producer; not duplicated here",
+    "nativeIOS": "NOT_RUN",
+    "threeApplications": "NOT_RUN",
+    "newBinaryProduced": false
+  },
+  "coordination": {
+    "task": "1221057628639131",
+    "comment": "1221149968788047",
+    "parentConversation": "conv-536328b5b96e4f86af982f669bb036df"
+  },
+  "rawEvidence": "/mnt/development/projects/evidence/otz-final04-notebook-sharedtorah-20261203"
+}
