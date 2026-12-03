@@ -1,0 +1,22 @@
+{
+  "inputs.json": {
+    "bytes": 8420,
+    "sha256": "8c5d6bb6c37d9195a375493741932966da52166e9357102f061087b1de59ac5e"
+  },
+  "result.json": {
+    "bytes": 1295,
+    "sha256": "bc8c78ba191a676870581c12e77c2e80978d09e5f1883629189b5eb64933891e"
+  },
+  "test.log": {
+    "bytes": 5267,
+    "sha256": "6a62f8e4f70880bbcac1ea3c0568c6c4ac748a9b2875959c30508da289c4ebfa"
+  },
+  "tests-swift-testing.xml": {
+    "bytes": 1741,
+    "sha256": "c8d52fb571ea131fcbf81295312d32024e2e90b1fb6d7b62c08f6a676eaee976"
+  },
+  "source.tar.gz": {
+    "bytes": 54437,
+    "sha256": "abb72a4d2d7a05365ecb5d6e93e09cdbe612802baf58b6022c02dc0b0a8eb446"
+  }
+}

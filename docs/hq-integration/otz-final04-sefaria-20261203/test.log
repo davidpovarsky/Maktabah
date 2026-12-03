@@ -1,0 +1,92 @@
+Building for debugging...
+[Planning deferred tasks]
+[12 / 50]
+[28 / 51]
+[31 / 99]
+[33 / 99]
+[34 / 99]
+[37 / 99]
+[38 / 99]
+[40 / 99]
+[42 / 99]
+[43 / 99]
+[46 / 99]
+[47 / 99]
+[48 / 99]
+[49 / 99]
+[51 / 99]
+[52 / 99]
+[54 / 99]
+[55 / 99]
+[57 / 99]
+[58 / 99]
+[59 / 99]
+[60 / 99]
+[61 / 99]
+[62 / 99]
+[63 / 99]
+[64 / 99]
+[65 / 99]
+[67 / 99] OriginalSefariaEngine
+[70 / 99] OriginalSefariaEngine
+[75 / 99] OriginalSefariaEngine
+[76 / 99] OriginalSefariaEngineTests-product
+[77 / 99] OriginalSefariaEngineTests-product
+[79 / 99] OriginalSefariaEngine
+[80 / 99] OriginalSefariaEngine
+[81 / 99] OriginalSefariaEngine
+[82 / 99]
+[89 / 100]
+[90 / 105]
+[93 / 105] OriginalSefariaEngineTests-product
+[96 / 105] OriginalSefariaEngineTests-product
+[101 / 105] AllIncludingTests
+[103 / 105] OriginalSefariaEngineTests-product
+Build complete! (25,14 secs)
+Test Suite 'All tests' started at 2026-12-03 22:05:41.606.
+Test Suite 'All tests' passed at 2026-12-03 22:05:41.607.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite SefariaExactSourceTests started.
+◇ Test sectionFollowsActualAddressesAndRetainsVersionHoles() started.
+◇ Test postReceiptCapsAndRequestCapsRefuseResults() started.
+◇ Test incompleteSectionIsRefusedWithoutPartialPublication(_:) started.
+◇ Test originalTransientInvalidationRefusesLateMetadata() started.
+◇ Test partialServiceResponseCannotBecomeExactHits(_:) started.
+◇ Test exactPagePreservesOriginalBooleanContinuation() started.
+◇ Test exactSegmentUsesOnlyTheVerifiedNamedEdition() started.
+◇ Test originalCancellationStopsHeldTransportAndPublishesNothing() started.
+◇ Test case passing 1 argument navigation → .missing to incompleteSectionIsRefusedWithoutPartialPublication(_:) started.
+◇ Test case passing 1 argument navigation → .cycle to incompleteSectionIsRefusedWithoutPartialPublication(_:) started.
+◇ Test searchUsesMetadataOnlyAndAdvancesByRawRows() started.
+◇ Test case passing 1 argument navigation → .wrongSection to incompleteSectionIsRefusedWithoutPartialPublication(_:) started.
+◇ Test strictReadRejectsUnprovenReferenceOrEdition(_:) started.
+◇ Test case passing 1 argument navigation → .tooManyCells to incompleteSectionIsRefusedWithoutPartialPublication(_:) started.
+◇ Test case passing 1 argument failure → .timeout to partialServiceResponseCannotBecomeExactHits(_:) started.
+◇ Test case passing 1 argument failure → .shardFailure to partialServiceResponseCannotBecomeExactHits(_:) started.
+◇ Test case passing 1 argument failure → .missingEdition to partialServiceResponseCannotBecomeExactHits(_:) started.
+◇ Test case passing 1 argument mismatch → .metadataReference to strictReadRejectsUnprovenReferenceOrEdition(_:) started.
+◇ Test case passing 1 argument mismatch → .textReference to strictReadRejectsUnprovenReferenceOrEdition(_:) started.
+◇ Test case passing 1 argument mismatch → .family to strictReadRejectsUnprovenReferenceOrEdition(_:) started.
+◇ Test case passing 1 argument failure → .emptyPositiveTotal to partialServiceResponseCannotBecomeExactHits(_:) started.
+◇ Test case passing 1 argument mismatch → .indexTitle to strictReadRejectsUnprovenReferenceOrEdition(_:) started.
+◇ Test case passing 1 argument mismatch → .duplicateMetadata to strictReadRejectsUnprovenReferenceOrEdition(_:) started.
+◇ Test case passing 1 argument mismatch → .bucket to strictReadRejectsUnprovenReferenceOrEdition(_:) started.
+◇ Test case passing 1 argument mismatch → .duplicateBody to strictReadRejectsUnprovenReferenceOrEdition(_:) started.
+◇ Test case passing 1 argument mismatch → .warnings to strictReadRejectsUnprovenReferenceOrEdition(_:) started.
+◇ Test case passing 1 argument mismatch → .missingActualLanguage to strictReadRejectsUnprovenReferenceOrEdition(_:) started.
+◇ Test case passing 1 argument mismatch → .canonicalUnicode to strictReadRejectsUnprovenReferenceOrEdition(_:) started.
+✔ Test postReceiptCapsAndRequestCapsRefuseResults() passed after 0.030 seconds.
+✔ Test originalCancellationStopsHeldTransportAndPublishesNothing() passed after 0.033 seconds.
+✔ Test partialServiceResponseCannotBecomeExactHits(_:) with 4 test cases passed after 0.035 seconds.
+✔ Test strictReadRejectsUnprovenReferenceOrEdition(_:) with 10 test cases passed after 0.035 seconds.
+✔ Test originalTransientInvalidationRefusesLateMetadata() passed after 0.036 seconds.
+✔ Test searchUsesMetadataOnlyAndAdvancesByRawRows() passed after 0.036 seconds.
+✔ Test sectionFollowsActualAddressesAndRetainsVersionHoles() passed after 0.038 seconds.
+✔ Test incompleteSectionIsRefusedWithoutPartialPublication(_:) with 4 test cases passed after 0.038 seconds.
+✔ Test exactPagePreservesOriginalBooleanContinuation() passed after 0.038 seconds.
+✔ Test exactSegmentUsesOnlyTheVerifiedNamedEdition() passed after 0.040 seconds.
+✔ Suite SefariaExactSourceTests passed after 0.040 seconds.
+✔ Test run with 10 tests in 1 suite passed after 0.040 seconds.
