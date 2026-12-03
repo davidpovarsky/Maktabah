@@ -38,6 +38,12 @@ class TabsBarCell: UICollectionViewCell {
     }
 
     private let label = ReaderTabFadeOutLabel()
+    var closeButtonTitleFormat = String(localized: "Close %@") {
+        didSet {
+            guard oldValue != closeButtonTitleFormat, let model else { return }
+            applyModel(model)
+        }
+    }
     let removeButton = UIButton(type: .system)
     private let faviconImage = UIImageView()
     private let separatorView = UIView()
@@ -386,7 +392,7 @@ class TabsBarCell: UICollectionViewCell {
         label.text = model.title
         label.accessibilityLabel = model.title
         label.accessibilityIdentifier = "reader-document-tab-" + model.id.uuidString
-        removeButton.accessibilityLabel = "סגור " + model.title
+        removeButton.accessibilityLabel = String(format: closeButtonTitleFormat, model.title)
     }
 }
 

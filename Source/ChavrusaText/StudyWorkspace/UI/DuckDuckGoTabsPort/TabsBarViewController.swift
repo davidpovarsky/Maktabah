@@ -29,6 +29,16 @@ protocol TabsBarDelegate: AnyObject {
     func tabsBarDidRequestTabSwitcher(_ controller: TabsBarViewController)
 }
 
+/// Rendered strings from the existing app localization owner. The standalone
+/// source port retains native Bundle localization as its default.
+struct ReaderTabsLabels: Equatable {
+    var openBook = String(localized: "Open a book from the library")
+    var allTabs = String(localized: "All Tabs")
+    var closeTab = String(localized: "Close Tab")
+    var closeOtherTabs = String(localized: "Close Other Tabs")
+    var closeBookFormat = String(localized: "Close %@")
+}
+
 class TabsBarViewController: UIViewController {
     static let viewDidLayoutNotification = Notification.Name("ChavrusaText.DocumentTabs.didLayout")
     struct Constants {
@@ -66,6 +76,16 @@ class TabsBarViewController: UIViewController {
     private weak var tabAwaitingSelection: ReaderBookTabAdapter?
     private var animatesSelectionReveal = false
     private let addTabButtonBackground = UIView()
+    var labels = ReaderTabsLabels() {
+        didSet {
+            guard isViewLoaded, oldValue != labels else { return }
+            addTabButton.accessibilityLabel = labels.openBook
+            refreshTabSwitcherButton()
+            for case let cell as TabsBarCell in collectionView.visibleCells {
+                cell.closeButtonTitleFormat = labels.closeBookFormat
+            }
+        }
+    }
     var theme = ReaderTabsTheme() {
         didSet {
             guard isViewLoaded else { return }
@@ -146,7 +166,7 @@ class TabsBarViewController: UIViewController {
         ])
         addTabButton.addTarget(self, action: #selector(onNewTabPressed), for: .touchUpInside)
         tabSwitcherButton.addTarget(self, action: #selector(onOverviewPressed), for: .touchUpInside)
-        addTabButton.accessibilityLabel = "פתח ספר מהספרייה"
+        addTabButton.accessibilityLabel = labels.openBook
         [addTabButton, tabSwitcherButton].forEach { button in
             button.heightAnchor.constraint(equalToConstant: Constants.buttonHeight).isActive = true
             button.widthAnchor.constraint(equalToConstant: Constants.buttonWidth).isActive = true
@@ -156,7 +176,7 @@ class TabsBarViewController: UIViewController {
     @objc private func onNewTabPressed() { delegate?.tabsBarDidRequestNewTab(self) }
     @objc private func onOverviewPressed() { delegate?.tabsBarDidRequestTabSwitcher(self) }
     private func refreshTabSwitcherButton() {
-        tabSwitcherButton.accessibilityLabel = "כל הכרטיסיות"
+        tabSwitcherButton.accessibilityLabel = labels.allTabs
         tabSwitcherButton.accessibilityValue = String(tabsCount)
     }
     static func create() -> TabsBarViewController {
@@ -386,10 +406,12 @@ extension TabsBarViewController: UICollectionViewDelegate {
                         contextMenuConfigurationForItemAt indexPath: IndexPath,
                         point: CGPoint) -> UIContextMenuConfiguration? {
         tabAwaitingSelection = nil
-        guard tabsModel?.get(tabAt: indexPath.row) != nil else { return nil }
+        guard let tabID = tabsModel?.get(tabAt: indexPath.row)?.id else { return nil }
 
-        return UIContextMenuConfiguration(identifier: NSNumber(value: indexPath.row), previewProvider: nil) { [weak self] _ in
-            self?.makeTabContextMenu(forTabAt: indexPath.row)
+        // UIKit can ask for actions or previews after tabs have moved or
+        // closed. The original book identity, never its old row, owns them.
+        return UIContextMenuConfiguration(identifier: tabID as NSUUID, previewProvider: nil) { [weak self] _ in
+            self?.makeTabContextMenu(forTabID: tabID)
         }
     }
 
@@ -409,7 +431,7 @@ extension TabsBarViewController: UICollectionViewDelegate {
     func collectionView(_ collectionView: UICollectionView,
                         willDisplayContextMenu configuration: UIContextMenuConfiguration,
                         animator: UIContextMenuInteractionAnimating?) {
-        flareBackground.beginPreview(forRow: (configuration.identifier as? NSNumber)?.intValue, animator: animator)
+        flareBackground.beginPreview(forRow: tabIndex(for: configuration), animator: animator)
     }
 
     func collectionView(_ collectionView: UICollectionView,
@@ -427,13 +449,19 @@ extension TabsBarViewController: UICollectionViewDelegate {
     }
 
     private func tabMenuPreview(for configuration: UIContextMenuConfiguration) -> UITargetedPreview? {
-        guard let row = (configuration.identifier as? NSNumber)?.intValue,
+        guard let row = tabIndex(for: configuration),
               let cell = collectionView.cellForItem(at: IndexPath(item: row, section: 0)) else {
             return nil
         }
         let parameters = UIPreviewParameters()
         applyTabLiftStyle(to: parameters, cell: cell, backgroundColor: tabLiftBackgroundColor)
         return UITargetedPreview(view: cell, parameters: parameters)
+    }
+
+    private func tabIndex(for configuration: UIContextMenuConfiguration) -> Int? {
+        guard let id = configuration.identifier as? NSUUID else { return nil }
+        let tabID = id as UUID
+        return tabsModel?.tabs.firstIndex { $0.id == tabID }
     }
 
     /// Gives the lifted tab a card background.
@@ -606,10 +634,10 @@ extension TabsBarViewController: UICollectionViewDropDelegate {
 
 extension TabsBarViewController {
 
-    private func makeTabContextMenu(forTabAt index: Int) -> UIMenu? {
-        guard let tab = tabsModel?.get(tabAt: index) else { return nil }
+    private func makeTabContextMenu(forTabID id: UUID) -> UIMenu? {
+        guard let tab = tabsModel?.tabs.first(where: { $0.id == id }) else { return nil }
 
-        let closeTab = UIAction(title: "סגור כרטיסייה",
+        let closeTab = UIAction(title: labels.closeTab,
                                 image: UIImage(systemName: "xmark"),
                                 attributes: .destructive) { [weak self] _ in
             self?.closeTabFromContextMenu(tab)
@@ -619,7 +647,7 @@ extension TabsBarViewController {
             return UIMenu(children: [closeTab])
         }
 
-        let closeOtherTabs = UIAction(title: "סגור כרטיסיות אחרות",
+        let closeOtherTabs = UIAction(title: labels.closeOtherTabs,
                                       image: UIImage(systemName: "rectangle.stack.badge.minus"),
                                       attributes: .destructive) { [weak self] _ in
             self?.closeOtherTabsFromContextMenu(keeping: tab)
@@ -662,6 +690,7 @@ extension TabsBarViewController: UICollectionViewDataSource {
         }
         let isCurrent = indexPath.row == currentIndex
         let isNextCurrent = indexPath.row + 1 == currentIndex
+        cell.closeButtonTitleFormat = labels.closeBookFormat
         cell.update(model: model, isCurrent: isCurrent, isNextCurrent: isNextCurrent, hidesInactiveCloseButton: isStripOverflowing, isFireModeEnabled: false, withTheme: theme)
         cell.onRemove = { [weak self, weak model] in
             guard let self = self, let model = model,
