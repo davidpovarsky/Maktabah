@@ -11,16 +11,38 @@ enum OtzariaMiniAppsDocumentChecks {
             print("PASS " + name)
         }
         func document(reader: Bool = false, text: String = "שלום 🌟 עולם",
-                      selection: MiniAppTextSelection? = .init(location: 5, length: 2, text: "🌟")) -> OtzariaMiniAppsDocument {
+                      selection: MiniAppTextSelection? = .init(location: 5, length: 2, text: "🌟"),
+                      context: String = "מקור עברי") -> OtzariaMiniAppsDocument {
             .init(profile: "/original/Annotations.sqlite", annotationID: reader ? nil : 37,
                 annotationUUID: "A200F438-6170-4BBD-8CFC-5803B7C26F1D", bookID: -23, contentID: 51,
                 rangeLocation: 91, rangeLength: 12, diacriticsLocation: 102, diacriticsLength: 14,
-                context: "מקור עברי", page: 4, part: 1, color: "#FFFFFF", annotationType: 0,
+                context: context, page: 4, part: 1, color: "#FFFFFF", annotationType: 0,
                 createdAt: 1740000000, originalNote: reader ? nil : text, draftNote: reader ? "" : text,
                 tags: ["מקור", "study"], locatorJSON: "{\"workKey\":\"Berakhot\"}", title: "ברכות",
                 isReaderSelection: reader, editorID: nil, selection: reader ? nil : selection)
         }
         let note = document()
+        let composed = "שָׁלוֹם \u{00E9}"
+        let decomposed = "שָׁלוֹם e\u{0301}"
+        let captured = document(text: composed, selection: nil)
+        try check(composed == decomposed && !composed.utf8.elementsEqual(decomposed.utf8),
+            "unicode_fixture_is_equal_for_swift_but_has_distinct_bytes")
+        try check(captured.matchesOriginalNote(composed) && !captured.matchesOriginalNote(decomposed),
+            "canonical_equivalent_later_note_edit_is_preserved")
+        try check(captured.matchesDraftNote(composed) && !captured.matchesDraftNote(decomposed),
+            "canonical_equivalent_live_draft_is_not_overwritten")
+        try check(document(reader: true).matchesOriginalNote(nil)
+            && !document(reader: true).matchesOriginalNote("")
+            && !document(text: "", selection: nil).matchesOriginalNote(nil)
+            && document(text: "", selection: nil).matchesOriginalNote(""),
+            "absent_note_and_explicit_empty_note_remain_distinct")
+        let originalNiqqud = "ש\u{05B8}\u{05C1}"
+        let reorderedNiqqud = "ש\u{05C1}\u{05B8}"
+        let quoted = document(context: originalNiqqud)
+        try check(originalNiqqud == reorderedNiqqud
+            && quoted.matchesSourceContext(originalNiqqud)
+            && !quoted.matchesSourceContext(reorderedNiqqud),
+            "source_quote_bytes_remain_bound_to_captured_offsets")
         let source = MiniAppSourceContext(appID: "com.davidpovarsky.chavrusatext", displayName: "Otzaria",
             metadata: try note.metadata)
         try check(try OtzariaMiniAppsDocument.restore(from: source) == note, "cold_capture_roundtrip_hebrew_anchor_profile")
