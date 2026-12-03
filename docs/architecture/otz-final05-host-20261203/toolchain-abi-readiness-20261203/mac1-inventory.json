@@ -1,0 +1,137 @@
+{
+  "schema": "otz-final05-existing-xcode-inventory/1",
+  "observed_utc": "2026-12-03T21:23:57.879244+00:00",
+  "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "uid": 501,
+  "architecture": "arm64",
+  "disk": {
+    "total": 494384795648,
+    "used": 487116132352,
+    "free": 7268663296
+  },
+  "loadavg": [
+    172.7890625,
+    289.77392578125,
+    248.04833984375
+  ],
+  "installed_xcodes": [
+    {
+      "path": "/Applications/Xcode.app",
+      "symlink": false,
+      "resolved_path": "/Applications/Xcode.app",
+      "Contents/version.plist": {
+        "CFBundleShortVersionString": "27.0",
+        "CFBundleVersion": "25183.107.5",
+        "ProductBuildVersion": "27A266a"
+      },
+      "Contents/Info.plist": {
+        "CFBundleIdentifier": "com.apple.dt.Xcode",
+        "CFBundleShortVersionString": "27.0",
+        "CFBundleVersion": "25183.107.5",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266",
+        "DTCompiler": "com.apple.compilers.llvm.clang.1_0"
+      },
+      "developer_dir_exists": true,
+      "swiftc_exists": true
+    }
+  ],
+  "toolchains": [],
+  "cache_candidates": [],
+  "scope": {
+    "read_only": true,
+    "no_compiler_or_build_started": true,
+    "no_download_or_install": true,
+    "no_global_selection_changed": true
+  },
+  "selected_developer_dir": {
+    "rc": 0,
+    "stdout": "/Applications/Xcode.app/Contents/Developer\n",
+    "stderr": ""
+  },
+  "vm_stat": {
+    "rc": 0,
+    "stdout": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     5108.\nPages active:                                 168296.\nPages inactive:                               157432.\nPages speculative:                              9865.\nPages throttled:                                   0.\nPages wired down:                             366145.\nPages purgeable:                                  53.\n\"Translation faults\":                    40669908201.\nPages copy-on-write:                      1055808113.\nPages zero filled:                       18449435927.\nPages reactivated:                        2615498004.\nPages purged:                              128001034.\nFile-backed pages:                            142810.\nAnonymous pages:                              192783.\nPages stored in compressor:                   872866.\nPages occupied by compressor:                 308202.\nDecompressions:                           2123115902.\nCompressions:                             3114684227.\nPageins:                                  2033539678.\nPageouts:                                    8761709.\nSwapins:                                    30026461.\nSwapouts:                                   35557298.\n",
+    "stderr": ""
+  },
+  "memsize": {
+    "rc": 0,
+    "stdout": "17179869184\n",
+    "stderr": ""
+  },
+  "swap": {
+    "rc": 0,
+    "stdout": "total = 14336.00M  used = 13345.00M  free = 991.00M  (encrypted)\n",
+    "stderr": ""
+  },
+  "active_tool_processes": [
+    "  267     1 09-10:54:00   0.0  0.0   1632 /System/Library/Frameworks/Security.framework/Versions/A/XPCServices/com.apple.CodeSigningHelper.xpc/Contents/MacOS/com.apple.CodeSigningHelper",
+    "  623     1 09-10:17:43   0.0  0.0   2800 /Library/Developer/PrivateFrameworks/CoreSimulator.framework/Resources/bin/simdiskimaged",
+    " 1063  3078    05:40:30   0.0  0.0     96 /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.3CDVUO/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/TextToSpeechVoiceBankingSupport.framework/Support/voicebankingd",
+    " 1066  3078    05:40:30   0.0  0.1  11200 /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.3CDVUO/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/trustd",
+    " 1174 14247    05:40:17   0.0  0.0     96 /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.3CDVUO/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/AppIntentsLiveEntitySupport.framework/XPCServices/AppIntentsLiveEntityService.xpc/AppIntentsLiveEntityService",
+    " 2181 71762    10:09:46   0.0  0.0     96 /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.dmYYVr/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/sensorkitd",
+    " 2309 71762    10:09:34   0.0  0.0     48 /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.dmYYVr/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/Frameworks/CallKit.framework/XPCServices/com.apple.CallKit.CallDirectory.xpc/com.apple.CallKit.CallDirectory",
+    " 2325 71762    10:09:31   0.0  0.0     48 /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.dmYYVr/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/IMDPersistence.framework/IMAutomaticHistoryDeletionAgent.app/IMAutomaticHistoryDeletionAgent",
+    " 2426 71762    10:09:11   0.0  0.0     48 /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.dmYYVr/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/IMDPersistence.framework/XPCServices/IMDPersistenceAgent.xpc/IMDPersistenceAgent",
+    " 3074     1    10:07:53   0.0  0.0   3872 /Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/SimRenderingServices.simdeviceio/Contents/XPCServices/SimRenderServer.xpc/Contents/MacOS/SimRenderServer",
+    " 3075     1    10:07:53   0.0  0.0   3664 /Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/SimRenderingServices.simdeviceio/Contents/XPCServices/SimMetalHost.xpc/Contents/MacOS/SimMetalHost",
+    " 3076     1    10:07:53   0.0  0.0   3040 /Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/SimRenderingServices.simdeviceio/Contents/XPCServices/SimMetalHost.xpc/Contents/MacOS/SimMetalHost",
+    " 3077     1    10:07:53   0.0  0.0   2944 /Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/SimRenderingServices.simdeviceio/Contents/XPCServices/SimMetalHost.xpc/Contents/MacOS/SimMetalHost",
+    " 3080  3078    10:07:52   0.0  0.0   3776 /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.3CDVUO/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/UserEventAgent",
+    " 3081  3078    10:07:52   0.2  0.3  51984 /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.3CDVUO/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/CoreServices/SpringBoard.app/SpringBoard",
+    " 3082  3078    10:07:52   0.0  0.0   6592 /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.3CDVUO/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/logd",
+    " 3083  3078    10:07:52   0.0  0.0    800 /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.3CDVUO/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/AssistantServices.framework/assistantd",
+    " 3084  3078    10:07:52   0.0  0.2  26656 /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.3CDVUO/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/runningboardd",
+    " 3086  3078    10:07:52   0.0  0.0   1280 /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.3CDVUO/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/ReplicatorCore.framework/Support/replicatord",
+    " 3087  3078    10:07:52   0.0  0.1  13008 /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.3CDVUO/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/Frameworks/Accounts.framework/accountsd",
+    " 3088  3078    10:07:52   0.0  0.0   4480 /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.3CDVUO/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/MediaRemote.framework/Support/mediaremoted"
+  ],
+  "bounded_cache_scan": [
+    {
+      "path": "/Users/m1/Downloads",
+      "exists": true,
+      "entries_examined": 84,
+      "max_depth": 2,
+      "truncated": false
+    },
+    {
+      "path": "/Users/m1/caches",
+      "exists": true,
+      "entries_examined": 1142,
+      "max_depth": 2,
+      "truncated": false
+    },
+    {
+      "path": "/Users/m1/tooling",
+      "exists": false
+    },
+    {
+      "path": "/Users/m1/builds",
+      "exists": true,
+      "entries_examined": 1444,
+      "max_depth": 2,
+      "truncated": false
+    },
+    {
+      "path": "/Users/m1/Library/Caches/com.apple.dt.Xcode",
+      "exists": true,
+      "entries_examined": 1267,
+      "max_depth": 2,
+      "truncated": false
+    },
+    {
+      "path": "/Users/m1/Library/Caches/xcodes",
+      "exists": false
+    },
+    {
+      "path": "/Users/m1/Library/Caches/com.robotsandpencils.XcodesApp",
+      "exists": false
+    },
+    {
+      "path": "/Users/m1/Library/Application Support/com.robotsandpencils.XcodesApp",
+      "exists": false
+    }
+  ],
+  "process_observation_scope": "Process output was bounded to the first 16,000 characters before filtering; not a complete live-job inventory."
+}

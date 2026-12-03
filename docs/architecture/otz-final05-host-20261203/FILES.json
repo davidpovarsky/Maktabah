@@ -79,6 +79,26 @@
     "bytes": 6851,
     "sha256": "d07db0c32d3ac36e6012bbf2ee4551894acc8b7086c4374542195387e9138e9f"
   },
+  "toolchain-abi-readiness-20261203/README.md": {
+    "bytes": 2892,
+    "sha256": "80da0b9760dee32fee8fa067ff60d9719e4b4c55959a7586c3378a16f661e457"
+  },
+  "toolchain-abi-readiness-20261203/mac1-inventory.json": {
+    "bytes": 10295,
+    "sha256": "cf37f10bcfad7bab58d2137c0c9f5ea9d54497a1c2c61828260926fbdadb0df8"
+  },
+  "toolchain-abi-readiness-20261203/mac2-executable-readback.json": {
+    "bytes": 2689,
+    "sha256": "1b641e36e4ed6865b8dd31b4a791ef59bb59d1962d341bd7546f966b6f41c784"
+  },
+  "toolchain-abi-readiness-20261203/mac2-inventory.json": {
+    "bytes": 6168,
+    "sha256": "f3fe999e991d40c7c16f4b1e06b341e92d1493b8c17336724ba8eec85dfa1b86"
+  },
+  "toolchain-abi-readiness-20261203/mac2-sdk-metadata.json": {
+    "bytes": 2460,
+    "sha256": "96e9bb3f90ae2ca32354e6fa4abe07f87f868c008ae97b1bb64556a9d45eb8f0"
+  },
   "toolchain.json": {
     "bytes": 449,
     "sha256": "5d3749fdba77aa51d8765a6fbf18a37de1b2184c3aeb66a66432f13d021fe7a0"
