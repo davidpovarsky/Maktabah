@@ -25,6 +25,7 @@ def main():
     p.add_argument("--fixtures", required=True, type=pathlib.Path)
     p.add_argument("--output", required=True, type=pathlib.Path)
     p.add_argument("--swiftc", required=True)
+    p.add_argument("--cases", type=pathlib.Path)
     a = p.parse_args()
     a.output.mkdir(parents=True, exist_ok=False)
     source = a.source.read_text()
@@ -32,7 +33,13 @@ def main():
     attempt = body(source, "@MainActor\nfinal class AnnotationOriginalEditorImportAttempt")
     preparation = body(attempt, "    static func prepare(")
     attempt = attempt.replace(preparation, "")
-    generated = a.fixtures.read_text().replace("// __PRODUCTION_HISTORY__", history).replace("// __PRODUCTION_ATTEMPT__", attempt)
+    fixture = a.fixtures.read_text()
+    if a.cases:
+        fixture = fixture[:fixture.index("@main struct ImportDrainChecks")] + a.cases.read_text()
+    retry_call = ("return try await drainAdmittedOutcome(retrying: true)"
+                  if "func drainAdmittedOutcome(retrying: Bool" in attempt
+                  else "return try await drainAdmittedOutcome()")
+    generated = fixture.replace("// __PRODUCTION_HISTORY__", history).replace("// __PRODUCTION_ATTEMPT__", attempt).replace("// __EXPLICIT_RETRY_CALL__", retry_call)
     generated_path = a.output / "ImportDrainChecks.swift"
     generated_path.write_text(generated)
     receipt = {
@@ -45,6 +52,8 @@ def main():
         "generatedSHA256": hashlib.sha256(generated.encode()).hexdigest(),
         "changesToExtractedProduction": ["unrelated static prepare factory omitted; constructor/invoke/history/drain unchanged"],
         "nativeSDKSQLiteUIAcceptance": "NOT_RUN",
+        "focusedCasesSHA256": hashlib.sha256(a.cases.read_bytes()).hexdigest() if a.cases else None,
+        "retryCallBinding": retry_call if a.cases else None,
     }
     receipt["toolchain"] = subprocess.run([a.swiftc, "--version"], capture_output=True, text=True).stdout.strip()
     binary = a.output / "import-drain-checks"

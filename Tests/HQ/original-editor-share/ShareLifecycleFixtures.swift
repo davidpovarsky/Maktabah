@@ -154,7 +154,7 @@ enum ITorahSharedContainer { static let chavrusaTextAppGroupIdentifier = "group.
     }
     func requestCancellation() { world.cancellationRequests += 1 }
     func retire() {}
-    func drainAdmittedOutcome() async throws -> URL? {
+    func drainAdmittedOutcome(retrying: Bool = false) async throws -> URL? {
         guard invoked else { return nil }
         return try await history.drainedReceipt()
     }

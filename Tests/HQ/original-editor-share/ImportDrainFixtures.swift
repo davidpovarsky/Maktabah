@@ -104,7 +104,7 @@ final class AnytypeOriginalAnnotationImportSourceLifetime: @unchecked Sendable {
 final class ProbeFileIO: @unchecked Sendable {
     private let condition = NSCondition()
     private var open: Bool
-    private let failure: Bool
+    private var failure: Bool
     private var entered = false
     private var entries: [CheckedContinuation<Void, Never>] = []
     private var writes = 0
@@ -126,8 +126,9 @@ final class ProbeFileIO: @unchecked Sendable {
         for waiter in pending { waiter.resume() }
         condition.lock()
         while !open { condition.wait() }
+        let failed = failure
         condition.unlock()
-        if failure { throw ProbeError.persistence }
+        if failed { throw ProbeError.persistence }
         return URL(fileURLWithPath: "/captured/verified-native-receipt.json")
     }
     func release() { condition.lock(); open = true; condition.broadcast(); condition.unlock() }
