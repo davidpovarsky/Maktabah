@@ -27,6 +27,26 @@
     "bytes": 11200,
     "sha256": "18ed9569c8ce55f7bb3384c555be9a779d7e5896fc241575ce6358566165bf14"
   },
+  "reuse-e09/README.md": {
+    "bytes": 3170,
+    "sha256": "7e1e70f7912498a6fbe76fa020bedbfa0dff8791bf00166e62792f67827e24a0"
+  },
+  "reuse-e09/current-candidate-source.json": {
+    "bytes": 2947,
+    "sha256": "ef47f92e76d993d2e3c2ac950b576090c130860200c1dfa82935c8567b64319c"
+  },
+  "reuse-e09/original-dependency-comparison.json": {
+    "bytes": 18291,
+    "sha256": "2c581fdd62d5b70274bf92b77bfd0b4c72a8e8745ff2fcba829872ee3cf9b848"
+  },
+  "reuse-e09/sdk-input-comparison.json": {
+    "bytes": 82007,
+    "sha256": "2bdf445c833cac9335a615cf76eae55e43ec61ba48f403ed32abfcf437012850"
+  },
+  "reuse-e09/ui4-readiness.json": {
+    "bytes": 9036,
+    "sha256": "04ef13cf983672e3e63d2130d742a5bd4ee7499b3fe138a30dea695b17b39af3"
+  },
   "store-native/green-NATIVE-RESULT.json": {
     "bytes": 1479,
     "sha256": "4add8f9977ad377ca74a0e92cd5c17a2b29081e594b8b81c23809b81117cf122"
