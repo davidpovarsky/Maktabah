@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceBase": "462e132a5eb4fcc7a16434f308e428588c2e5b38",
+  "sourceBase": "8ae786fad9714223f14536908ab3225dd0671718",
   "componentTarget": "Maktabah",
   "selectedProductionSourceCount": 24,
   "completeDirectories": [
@@ -9,7 +9,7 @@
   "files": {
     "Maktabah-iOSNativeTests/AnnotationFirstSaveAcceptanceTests.swift": "81c05c83d08884a56e1371d2bc2df5c3ace543abc4b06e1ee23ccf8deadc478b",
     "Maktabah-iOSNativeTests/UnifiedAnnotationLedgerAcceptanceTests.swift": "0dac2dc5f90478b58f406058d1cc523488f69c46336aa12dfde195ef6215d8c4",
-    "Package.swift": "8f9ca14cf03ad4790aef8de0d5f7e13bdce5e734e0977e2a7dbc9cbd947ccf69",
+    "Package.swift": "ffed527b46eae37d0313067af212429fc72bd322da388aab7ef36324f8e618ba",
     "Source/ChavrusaText/Annotations/AnnotationCloudImportIdentity.swift": "176c9caa5780dafff2622f2e2fbf40410f66bbaab3a10bbbcfffcac80ee9c787",
     "Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeIdentity.swift": "32e9c8fcfd662c8562a1d5e0f64cbfd3bde1134651472a56d637ac4a8569760b",
     "Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeLedger.swift": "1398b11b5d5f3793f07aa04592698e38624d1b6674473b67305ff64cfda54621",
@@ -77,7 +77,7 @@
     "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/backend-capability-matrix.v1.json": "f41dd24bcacc639f213c7711d5f1750fa163e4b03ab49c85e5f4a9dc6f33dda7",
     "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/examples.v1.json": "e49b28afd3481960425582cc8e1f045b41cdc5927c97cbff814f789b8dadffa1",
     "Tests/AnnotationComponents/README.md": "f810efd1685dcc18500fe50322ebf8a107f3472d1f1582d03ca0ed1e34897779",
-    "Tests/AnnotationComponents/dependencies.json": "bd8a4ee182028b72013cf969912031c586e579e16821c7243268cfa39267aae4",
+    "Tests/AnnotationComponents/dependencies.json": "fcffab8b0ce8aee6ebcba45baf6c6c93d7ad5c24b3169415e86709c8b383f59d",
     "Tests/AnnotationComponents/source-separation.json": "0dfe15112aa74ad2082077d08908731cc102954a3d4e08a998abb60044087ca8",
     "Tests/AnnotationComponents/test_source_separation.py": "48ed4f534bc8b84a304716b34c76a0fba3c98fef6f0f14c91cf97332bfdfc998",
     "Tests/AnnotationComponents/verify_packet.py": "78e1e300896449504736331e8ee5d55c5de8bf1558f854a69d3b05be5180573a",
