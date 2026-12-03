@@ -1,0 +1,73 @@
+{
+  "schema": "otzaria.original-editor-inspection.component.v1",
+  "scope": "exact-method Swift component with explicit SDK/SQLite/SwiftUI boundary doubles",
+  "productPath": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift",
+  "productSHA256": "89eccc0bc450d8ea3e704a268bced866c1611161ee3e0d33a661cbac2c966d85",
+  "methodSHA256": "d9029b40dc47ce3fa80095be143dc31bec4f49a46d684844a3f65aabd788c983",
+  "disappearSHA256": "c93a5bf5774ed90fdc5a5544882dd32eab2aceeea94e32e88abb64df8dd6406a",
+  "fixtureSHA256": "5de783b236e5f661f424cfca9df600498232d6ac7bf8b0f3144bc5903134e556",
+  "generatedSHA256": "c2103b4bd23ff9e1fe5b7234824245f5bcdf12b2f796a7278d30c6479eaa127d",
+  "changesToExtractedMethod": [
+    "private visibility removed"
+  ],
+  "nativeUIAcceptance": "NOT_RUN",
+  "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "compileCommand": [
+    "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    "-parse-as-library",
+    "-swift-version",
+    "6",
+    "/Users/m1/builds/otz-final04-inspection-race-20261203/baseline-r1/InspectionChecks.swift",
+    "-o",
+    "/Users/m1/builds/otz-final04-inspection-race-20261203/baseline-r1/inspection-checks"
+  ],
+  "compileExit": 0,
+  "executionExit": 1,
+  "checks": [
+    {
+      "availability": "unavailable",
+      "messagePresent": true,
+      "name": "late-retired-read-preserves-successor",
+      "passed": false
+    },
+    {
+      "availability": "unavailable",
+      "messagePresent": true,
+      "name": "late-retired-link-read-preserves-successor",
+      "passed": false
+    },
+    {
+      "availability": "unavailable",
+      "messagePresent": true,
+      "name": "hidden-inspection-does-not-publish-error",
+      "passed": false
+    },
+    {
+      "availability": "unavailable",
+      "messagePresent": true,
+      "name": "current-read-failure-remains-visible",
+      "passed": true
+    },
+    {
+      "availability": "rich",
+      "messagePresent": false,
+      "name": "current-linked-inspection-resumes-once",
+      "passed": true
+    },
+    {
+      "availability": "rich",
+      "messagePresent": true,
+      "name": "late-error-keeps-successor-loading",
+      "passed": false
+    },
+    {
+      "availability": "checking",
+      "messagePresent": false,
+      "name": "cancelled-current-read-remains-silent",
+      "passed": true
+    }
+  ],
+  "passed": 3,
+  "failed": 4,
+  "status": "CHECKS_FAILED"
+}

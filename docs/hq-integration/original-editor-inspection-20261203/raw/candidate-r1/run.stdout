@@ -1,0 +1,44 @@
+[
+  {
+    "availability" : "rich",
+    "messagePresent" : false,
+    "name" : "late-retired-read-preserves-successor",
+    "passed" : true
+  },
+  {
+    "availability" : "rich",
+    "messagePresent" : false,
+    "name" : "late-retired-link-read-preserves-successor",
+    "passed" : true
+  },
+  {
+    "availability" : "checking",
+    "messagePresent" : false,
+    "name" : "hidden-inspection-does-not-publish-error",
+    "passed" : true
+  },
+  {
+    "availability" : "unavailable",
+    "messagePresent" : true,
+    "name" : "current-read-failure-remains-visible",
+    "passed" : true
+  },
+  {
+    "availability" : "rich",
+    "messagePresent" : false,
+    "name" : "current-linked-inspection-resumes-once",
+    "passed" : true
+  },
+  {
+    "availability" : "rich",
+    "messagePresent" : false,
+    "name" : "late-error-keeps-successor-loading",
+    "passed" : true
+  },
+  {
+    "availability" : "checking",
+    "messagePresent" : false,
+    "name" : "cancelled-current-read-remains-silent",
+    "passed" : true
+  }
+]

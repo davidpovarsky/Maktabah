@@ -21,7 +21,7 @@ changes with the original 57f FirstSave source, then the original d030 fixes.
 `source-inputs.json` retains all 73 original paths, adds the genuine
 `ActionSourceTextContribution.swift` required by the complete ActionCore source
 inventory, and binds the new `test_source_separation.py` source-proof control.
-Its 75 rows use the actual composed bytes; the accepted ActionExecutor is retained.
+Its 76 rows use the actual composed bytes and include the physical-provider input regression control; the accepted ActionExecutor is retained.
 The selected component production inventory remains 24 files, and both original
 native test inventories retain exactly 9 + 13 methods. This metadata rebind grants
 no runtime activation, shared-authority cutover, native test or application acceptance.
@@ -77,6 +77,14 @@ producer commit `3067d5a3c02194fa5663ee3b24d881f14014d614`. A different reposito
 HEAD is acceptable only when every recorded module tree and worktree input is
 identical. A partial copy, changed module, missing provenance module or silently
 compiled-out suite is not an accepted execution.
+
+The source gate also checks every tracked provider input against its actual
+physical bytes and Git executable mode. A sparse checkout, skipped tracked file,
+redirected directory or symlink cannot stand in for the original compiler input.
+An unchanged Git tree or empty diff alone is insufficient because Git may omit
+`skip-worktree` and `assume-unchanged` inputs from those reports. The eight portable
+controls in `test_provider_inputs.py` exercise this boundary without resolving,
+compiling or rerunning any original SDK or application suite.
 
 The original SDK/provenance locks resolve Swift Crypto 3.12.3, Swift ASN.1 1.7.6
 and TorahInspectorKit revision `6da2de8fdc8eb8961f7b331d5ffbb3cf2737b5de`.
