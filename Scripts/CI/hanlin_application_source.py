@@ -455,9 +455,23 @@ def invoke_original(installer, root, lock, cache, *, check, source_cache=None):
         argv.extend(("--cache", str(cache)))
         if source_cache is not None:
             argv.extend(("--source-cache", str(source_cache)))
-    result = subprocess.run(argv, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                            env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1",
-                                 "GIT_TERMINAL_PROMPT": "0"})
+    try:
+        result = subprocess.run(argv, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1",
+                                     "GIT_TERMINAL_PROMPT": "0"})
+    except subprocess.CalledProcessError as failure:
+        # These PIPEs are binary. Preserve the original bytes before the caller's
+        # traceback, without changing this failure into a different exception.
+        for name, data in (("stdout", failure.stdout), ("stderr", failure.stderr)):
+            if data:
+                try:
+                    stream = getattr(sys, name).buffer
+                    stream.write(data)
+                    stream.flush()
+                except Exception as forwarding_error:
+                    failure.add_note(
+                        f"Could not forward original installer {name}: {forwarding_error!r}")
+        raise
     return json_value(result.stdout)
 
 

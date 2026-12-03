@@ -1,0 +1,87 @@
+{
+  "application": {
+    "acceptance": "ORIGINAL_INSTALLATION_AND_PHYSICAL_SOURCE_INVENTORY_ONLY",
+    "contract": {
+      "path": "Scripts/CI/hanlin-application-source.inputs.json",
+      "sha256": "70b9e94c108645bf8a647b8cf23099b46dc4bb544327c56ca93d84cd2c06d422"
+    },
+    "generated_sha256": {
+      "Package.swift": "53b02d8e4a1d1dae37106f07e342fdd34e79bd5177f0da2aa5855fe77e4f125d",
+      "docs/agent-sdk/unified-package-manifest.json": "74005b2bc02a2d462bd5daccb5c025f7257654d5fd96b17998a57270d4811923"
+    },
+    "mode": "application-v1",
+    "native_acceptance": false,
+    "native_prepared_binding_sha256": "00836c46486e0aad42d4235387f8f5d3b0d1cef3d0f2ceb6d985cde059711b51",
+    "native_prepared_source_sha256": {
+      "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/ExpoWidgets.bundle": "6ec4f91b442f8c387f2ea339f503b5a39082878811806cb58179236d06323aed",
+      "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/ExpoWidgetsLayoutRegistry.json": "71c9d33ca106b100af05bbb627934736fc082bfcf2bb33c412ead9eb0c5840b5",
+      "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/Info.plist": "06a9c2c6630712a6761042823033448a59a6242cf6e93ddd57edabad88ff724b",
+      "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/README.txt": "ecab392c89bea2ecf2153f046c9107dec788736ed800907c2c51ab353a5d4a06",
+      "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/original-runtime-receipt.json": "930fa2685c39e238da2ff557a6653bc7530a5a64edc9166b63dd720b410c01d0"
+    },
+    "original_app_admission": false,
+    "products": [
+      "HanlinAgentCore",
+      "HanlinApplication",
+      "HanlinChatCore",
+      "HanlinChatUI",
+      "HanlinExternalBridge",
+      "HanlinExternalBridgeUI",
+      "HanlinHostContracts",
+      "HanlinMiniAppsBridge",
+      "HanlinMiniAppsPicker",
+      "HanlinPlatformContracts",
+      "HanlinPresentationKit",
+      "HanlinRichUI",
+      "HanlinScriptUI",
+      "HanlinTorahTools"
+    ],
+    "revision": "99cee455f07354153d12e5213e0be68b5bfc37ca",
+    "tree": "72d1e61ebb884a468171e88eae4ccd8f37fb8e02",
+    "verifier": {
+      "path": "Scripts/CI/hanlin_application_source.py",
+      "sha256": "80ce16c44060e5b656d76105bffffac12a4c6843e74bd4d345bc996bbef9ced5"
+    }
+  },
+  "base_source": "918fb34d8ff31722ae1d3ac1c8e341f99b327bde",
+  "base_vendor_tree": "2ad5444d27c171ed8f7e9a0afbdd9c40c48f180c",
+  "build_input_transition": {
+    "after": "application-v1",
+    "before": "ABSENT",
+    "field": "hanlin_source_mode"
+  },
+  "compiled_producer_admission": "PENDING_CURRENT_SOURCE_MATCHING_NATIVE_ACCEPTANCE",
+  "gitlink_transition": {
+    "after": {
+      "kind": "commit",
+      "mode": "160000",
+      "object": "99cee455f07354153d12e5213e0be68b5bfc37ca"
+    },
+    "before": {
+      "kind": "commit",
+      "mode": "160000",
+      "object": "9bcdecfc829d446a773a78b249e894e204b1bcaa"
+    },
+    "path": "Vendor/HanlinSDK"
+  },
+  "host_ignore": {
+    "bytes": 2512,
+    "git_blob": "19cd970ee96145a5e6edf952864e823cff7b363a",
+    "path": ".gitignore",
+    "sha256": "a4864d1db70ec21d2edb68fe007cceba197cee8637d1466b504961bc5256e0dd"
+  },
+  "migration_parent": "05b79ccb2faee46faab63ccea8a37d815f923863",
+  "migration_source": "4a4523ada4e4991149e535d5abf6a7eecbfd844f",
+  "native_qualified": false,
+  "preserved_inventory": {
+    "entries": 217,
+    "sha256": "0cdbb2d442696a957817a67baf85d299545cd6681b3a99fea7962f06980b7ec3"
+  },
+  "prior_review": {
+    "manifest": "Scripts/CI/reviewed-composed-notebook-vendor.inputs.json",
+    "sha256": "29af695275aeeb9bbf31cfd328cf50fb62757a267e5428bfb07bef4496c69026"
+  },
+  "schema": "otzaria.reviewed-composed-hanlin-application-vendor-source/1",
+  "scope": "EXACT_ORIGINAL_SOURCE_COMPOSITION_AND_MANAGED_HANLIN_INSTALLATION_ONLY",
+  "vendor_tree": "061a9d224e9440ea08fad74eb0198801081fdd9d"
+}

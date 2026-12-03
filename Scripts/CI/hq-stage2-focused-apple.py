@@ -298,15 +298,65 @@ def preflight(config):
     return result
 
 
-def prepare_original_hanlin(config, report, *, verify_only=False):
+def prepare_original_hanlin(config, report, *, verify_only=False, audit_context=None):
     suffix = "-after" if verify_only else ""
+    mode = config.get("hanlin_source_mode", "packages-v1")
+    require(mode in ("packages-v1", "application-v1"), "Unknown original Hanlin source mode")
+    require(audit_context in (None, "prepared-reuse") and (audit_context is None or verify_only),
+            "Unknown original Hanlin verification context")
+    if mode == "application-v1" and audit_context == "prepared-reuse":
+        # The prepared receipt is checked both before reuse and after compilation.
+        # Preserve each original CLI proof under its own exclusive audit identity.
+        suffix = "-before-reuse"
     proof = OUT / ("hanlin-sdk-inputs" + suffix + ".json")
     command = [sys.executable, "Scripts/CI/prepare-hanlin-sdk.py",
                "--sha", config["hanlin_gitlink"], "--output", str(proof)]
-    if verify_only:
+    application = None
+    if mode == "application-v1":
+        application = runpy.run_path(str(ROOT / "Scripts/CI/hanlin_application_source.py"))
+        contract, contract_raw = application["read_contract"](ROOT)
+        profile = application["qualified_profile"](contract)
+        require(config["hanlin_gitlink"] == contract["revision"],
+                "HQ Hanlin pin differs from the committed application contract")
+        checkout = application["parent_destination_guard"](ROOT, contract)
+        marker = application["owned_path"](checkout, application["MARKER"])
+        require(checkout.is_dir() and marker.is_file(),
+                "Original Hanlin application installation is absent or unmanaged; "
+                "complete the separately authorized original application-v1 materialization before HQ")
+        # HQ consumes a managed installation. It never starts the full-source
+        # installer or its network/cache preparation as an implicit build step.
+        command.extend(("--mode", "application-v1", "--verify-only"))
+    elif verify_only:
         command.append("--verify-only")
     logged(command, "hanlin-sdk" + suffix + ".log", report)
     evidence = json.loads(proof.read_text())
+    if application is not None:
+        evidence = application["json_value"](application["regular_bytes"](proof))
+        retained = application["json_value"](application["regular_bytes"](marker))
+        require(isinstance(evidence, dict) and evidence == retained,
+                "HQ Hanlin proof differs from the original managed installation inventory")
+        expected = {
+            "schema": application["SCHEMA"], "mode": "application-v1",
+            "repository": contract["repository"], "revision": contract["revision"],
+            "tree": contract["tree"], "packageName": contract["packageName"],
+            "products": contract["products"], "contractSHA256": application["digest"](contract_raw),
+            "profileQualification": profile,
+            "acceptance": "ORIGINAL_INSTALLATION_AND_PHYSICAL_SOURCE_INVENTORY_ONLY",
+            "excludedInstallationMetadata": [".git", ".hanlin-sdk", "untracked SwiftPM cache members"],
+        }
+        require(all(evidence.get(key) == value for key, value in expected.items())
+                and evidence.get("nativeAcceptance") is False
+                and evidence.get("originalAppAdmission") is False,
+                "HQ requires the complete original application installation proof, not contract-only or native acceptance")
+        require(isinstance(evidence.get("inventory"), dict) and evidence["inventory"]
+                and evidence.get("nativeManagedSourceSHA256")
+                    == profile["nativePreparedSourceQualification"]["filesSHA256"],
+                "HQ Hanlin proof lacks the full physical/native-source inventory")
+        for field, name in (("originalInstallationSHA256", application["INSTALLATION"]),
+                            ("originalNativeInstallationSHA256", application["NATIVE_INSTALLATION"])):
+            require(evidence.get(field) == application["digest"](
+                        application["regular_bytes"](application["owned_path"](checkout, name))),
+                    "HQ Hanlin proof differs from its original installation receipts")
     if verify_only:
         require(evidence == report["hanlin_sdk_source"], "Original Hanlin source changed during Apple compilation")
     else:
@@ -1156,7 +1206,7 @@ def main():
         if args.prepared_inputs_manifest:
             prepared = runpy.run_path(str(ROOT / "Scripts/CI/mac-prepared-inputs.py"))
             prepared["admit"](ROOT, args.prepared_inputs_manifest, args.prepared_inputs_sha256, config, report)
-            prepare_original_hanlin(config, report, verify_only=True)
+            prepare_original_hanlin(config, report, verify_only=True, audit_context="prepared-reuse")
         else:
             prepare_original_hanlin(config, report)
             prepare_react_sources(config, report)

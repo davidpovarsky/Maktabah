@@ -7,6 +7,7 @@ producer, SDK, application, UI or release acceptance.
 """
 import hashlib
 import os
+import runpy
 from pathlib import Path
 import subprocess
 import tempfile
@@ -272,3 +273,292 @@ def additional_consumer_paths(review, gate, system):
 def verify_build_inputs(before, after, review, gate, system):
     return system["verify_system_build_inputs"](
         before, after, _predecessor(review, gate, system), gate)
+
+# Explicit full-application successor. The earlier public routes and predicates
+# above retain their original contracts and source/native acceptance scope.
+APPLICATION_REVIEW_PATH = "Scripts/CI/reviewed-composed-hanlin99-vendor.inputs.json"
+APPLICATION_REVIEW_SHA256 = "25acd3d703648e9f209c94b55d8c2b57d721bc6290e451078484dfb23a2b2b52"
+APPLICATION_REFERENCE = {"manifest": APPLICATION_REVIEW_PATH,
+                         "sha256": APPLICATION_REVIEW_SHA256}
+APPLICATION_BASE = "918fb34d8ff31722ae1d3ac1c8e341f99b327bde"
+APPLICATION_MIGRATION = "4a4523ada4e4991149e535d5abf6a7eecbfd844f"
+APPLICATION_VENDOR_TREE = "061a9d224e9440ea08fad74eb0198801081fdd9d"
+
+
+def requires_application_vendor(root, source, gate):
+    return (gate["source_is_ancestor"](root, APPLICATION_MIGRATION, source)
+            or gate["source_is_ancestor"](
+                root, APPLICATION_MIGRATION, gate["text"](root, "rev-parse", "HEAD")))
+
+
+def load_application_review(root, reference, gate):
+    require = gate["require"]
+    require(reference == APPLICATION_REFERENCE,
+            "Missing exact managed Hanlin application Vendor review")
+    raw = gate["committed_bytes"](root, APPLICATION_REVIEW_PATH)
+    require(gate["sha"](raw) == APPLICATION_REVIEW_SHA256,
+            "Managed Hanlin application Vendor contract changed")
+    review = gate["strict_json"](raw)
+    require(set(review) == {
+        "schema", "scope", "native_qualified", "compiled_producer_admission",
+        "base_source", "base_vendor_tree", "migration_source", "migration_parent",
+        "vendor_tree", "prior_review", "gitlink_transition", "preserved_inventory",
+        "host_ignore", "application", "build_input_transition"}
+        and review["schema"] == "otzaria.reviewed-composed-hanlin-application-vendor-source/1"
+        and review["scope"] ==
+            "EXACT_ORIGINAL_SOURCE_COMPOSITION_AND_MANAGED_HANLIN_INSTALLATION_ONLY"
+        and review["native_qualified"] is False
+        and review["compiled_producer_admission"] ==
+            "PENDING_CURRENT_SOURCE_MATCHING_NATIVE_ACCEPTANCE"
+        and review["base_source"] == APPLICATION_BASE
+        and review["base_vendor_tree"] == VENDOR_TREE
+        and review["migration_source"] == APPLICATION_MIGRATION
+        and review["vendor_tree"] == APPLICATION_VENDOR_TREE
+        and review["prior_review"] == REFERENCE
+        and review["gitlink_transition"]["path"] == "Vendor/HanlinSDK"
+        and review["application"]["mode"] == "application-v1"
+        and review["application"]["native_acceptance"] is False
+        and review["application"]["original_app_admission"] is False
+        and review["build_input_transition"] == {
+            "field": "hanlin_source_mode", "before": "ABSENT", "after": "application-v1"},
+        "Unexpected managed Hanlin application Vendor transition")
+    return review
+
+
+def application_transition(root, source, reference, gate):
+    """Return only the pinned source transition, not installation acceptance."""
+    if not requires_application_vendor(root, source, gate) and reference != APPLICATION_REFERENCE:
+        return None
+    review = load_application_review(root, reference, gate)
+    return {
+        "reference": dict(APPLICATION_REFERENCE),
+        "hanlin_source": review["application"]["revision"],
+        "hanlin_source_mode": review["application"]["mode"],
+        "profile_input_paths": [
+            APPLICATION_REVIEW_PATH, review["application"]["verifier"]["path"],
+            review["application"]["contract"]["path"], review["host_ignore"]["path"]],
+    }
+
+
+def verify_application_tree(root, source, head, review, prior, gate, system):
+    """Bind the real migration, retained original lineage and physical leaves."""
+    require, text = gate["require"], gate["text"]
+    base, migration = review["base_source"], review["migration_source"]
+    require(text(root, "rev-list", "--parents", "-n", "1", migration).split()
+                == [migration, review["migration_parent"]]
+            and text(root, "rev-list", "--parents", "-n", "1",
+                     review["migration_parent"]).split()
+                == [review["migration_parent"], base]
+            and gate["source_is_ancestor"](root, system["REVIEW_SOURCE"], F14_SOURCE)
+            and gate["source_is_ancestor"](root, gate["NOTEBOOK_REVIEW_SOURCE"], DONOR_SOURCE)
+            and gate["source_is_ancestor"](root, F14_SOURCE, base)
+            and gate["source_is_ancestor"](root, DONOR_SOURCE, base)
+            and gate["source_is_ancestor"](root, migration, source)
+            and gate["source_is_ancestor"](root, source, head),
+            "Managed Hanlin migration lost its genuine original ancestry")
+    require(text(root, "rev-parse", base + ":Vendor") == VENDOR_TREE
+            and text(root, "rev-parse", F14_SOURCE + ":Vendor") == F14_VENDOR_TREE
+            and all(text(root, "rev-parse", revision + ":Vendor") == APPLICATION_VENDOR_TREE
+                    for revision in (migration, source, head)),
+            "Managed Hanlin Vendor tree differs from the exact migration")
+    # Retain the original binary-tree and leaf proof of the Notebook addition
+    # at its real preceding source; the current HEAD is never relabelled as it.
+    raw = gate["git"](root, "cat-file", "tree", VENDOR_TREE)
+    original_raw = gate["_without_notebook_gitlink"](raw)
+    require(original_raw == gate["git"](root, "cat-file", "tree", F14_VENDOR_TREE)
+            and hashlib.sha1(b"tree " + str(len(original_raw)).encode()
+                             + b"\0" + original_raw).hexdigest() == F14_VENDOR_TREE,
+            "Retained original Notebook addition changed")
+    f14, previous = gate["vendor_entries"](root, F14_SOURCE), gate["vendor_entries"](root, base)
+    require(previous.get(gate["NOTEBOOK_GITLINK"]) == {
+                key: prior["gitlink"][key] for key in ("mode", "kind", "object")}
+            and {path: entry for path, entry in previous.items()
+                 if path != gate["NOTEBOOK_GITLINK"]} == f14
+            and prior["preserved_f14_inventory"] == {
+                "entries": len(f14), "sha256": gate["canonical"](f14)},
+            "Retained f14/Notebook original leaf inventory changed")
+    current = gate["vendor_entries"](root, source)
+    change = review["gitlink_transition"]
+    preserved = {path: row for path, row in previous.items() if path != change["path"]}
+    require(previous.get(change["path"]) == change["before"]
+            and current.get(change["path"]) == change["after"]
+            and {path: row for path, row in current.items() if path != change["path"]} == preserved
+            and review["preserved_inventory"] == {
+                "entries": len(preserved), "sha256": gate["canonical"](preserved)},
+            "An original Vendor leaf changed outside the exact Hanlin gitlink")
+    ignore = review["host_ignore"]
+    ignore_raw = gate["committed_bytes"](root, ignore["path"])
+    require(len(ignore_raw) == ignore["bytes"] and gate["sha"](ignore_raw) == ignore["sha256"]
+            and text(root, "rev-parse", source + ":" + ignore["path"]) == ignore["git_blob"]
+            and text(root, "rev-parse", migration + ":" + ignore["path"]) == ignore["git_blob"],
+            "Original managed Hanlin host ignore binding changed")
+    notebook = gate["load_notebook_vendor_review"](root, {
+        "manifest": gate["NOTEBOOK_REVIEW_PATH"], "sha256": gate["NOTEBOOK_REVIEW_SHA256"]})
+    gitmodules_sha256 = gate["verify_notebook_gitmodules"](root, source, head, notebook)
+    physical = gate["_verify_regular_git_files"](root, {
+        path: entry for path, entry in current.items() if entry["kind"] == "blob"})
+    require(not text(root, "diff", "--name-only", "--ignore-submodules=all",
+                     "HEAD", "--", "Vendor", ".gitmodules")
+            and not text(root, "ls-files", "--others", "--exclude-standard",
+                         "--", "Vendor", ".gitmodules"),
+            "Managed application Vendor source contains unreviewed working inputs")
+    return physical, notebook, gitmodules_sha256
+
+
+def application_host_status(root, gate):
+    """No staged or unrelated work is admitted by an installed SDK exception."""
+    require = gate["require"]
+    require(not gate["git"](root, "diff", "--cached", "--name-only", "-z", "HEAD"),
+            "Staged host changes are not managed Hanlin source")
+    raw = gate["git"](root, "status", "--porcelain=v1", "-z",
+                      "--untracked-files=all", "--ignore-submodules=none")
+    require(raw in (b"", b" M Vendor/HanlinSDK\0"),
+            "Only the original managed Hanlin worktree indication is allowed")
+    return raw.decode("utf-8")
+
+
+def original_application_observation(root, review, gate):
+    """Run the unchanged original installation/inventory check, without install."""
+    require = gate["require"]
+    application = review["application"]
+    verifier, contract_binding = application["verifier"], application["contract"]
+    helper_raw = gate["committed_bytes"](root, verifier["path"])
+    contract_raw = gate["committed_bytes"](root, contract_binding["path"])
+    require(gate["sha"](helper_raw) == verifier["sha256"]
+            and gate["sha"](contract_raw) == contract_binding["sha256"],
+            "Original application verifier or contract changed")
+    original = runpy.run_path(str(root / verifier["path"]))
+    contract, actual_raw = original["read_contract"](root)
+    profile = original["qualified_profile"](contract)
+    require(actual_raw == contract_raw and contract["revision"] == application["revision"]
+            and contract["tree"] == application["tree"]
+            and contract["products"] == application["products"]
+            and profile["generatedSHA256"] == application["generated_sha256"]
+            and profile["nativePreparedSourceQualification"]["filesSHA256"]
+                == application["native_prepared_source_sha256"]
+            and profile["nativePreparedSourceQualification"]["bindingSHA256"]
+                == application["native_prepared_binding_sha256"],
+            "Original application selected profile differs from the transition")
+    checkout = original["parent_destination_guard"](root, contract)
+    marker = original["owned_path"](checkout, original["MARKER"])
+    # Capture the genuine original marker bytes; their content is not authority
+    # for skipping the complete original verification below.
+    marker_raw = original["regular_bytes"](marker)
+    observed = original["prepare_application"](root, application["revision"], check=True)
+    require(original["regular_bytes"](marker) == marker_raw
+            and original["json_value"](marker_raw) == observed
+            and observed["mode"] == application["mode"]
+            and observed["revision"] == application["revision"]
+            and observed["tree"] == application["tree"]
+            and observed["products"] == application["products"]
+            and observed["contractSHA256"] == contract_binding["sha256"]
+            and observed["profileQualification"] == profile
+            and observed["nativeManagedSourceSHA256"] == application["native_prepared_source_sha256"]
+            and observed["acceptance"] == application["acceptance"]
+            and observed["nativeAcceptance"] is False and observed["originalAppAdmission"] is False,
+            "Original managed application observation or marker changed")
+    require(gate["committed_bytes"](root, verifier["path"]) == helper_raw
+            and gate["committed_bytes"](root, contract_binding["path"]) == contract_raw,
+            "Original application inputs changed during inspection")
+    return observed, gate["sha"](marker_raw)
+
+
+def verify_application_vendor(root, source, reference, gate, system):
+    root = Path(root).resolve(strict=True)
+    head = gate["text"](root, "rev-parse", "HEAD")
+    review = load_application_review(root, reference, gate)
+    prior = load_review(root, review["prior_review"], gate, system)
+    physical, notebook, gitmodules_sha256 = verify_application_tree(
+        root, source, head, review, prior, gate, system)
+    scopes = verify_zayit_transition(root, source, prior, gate, system)
+    notebook_sdk = gate["verify_notebook_sdk_checkout"](root, notebook)
+    predecessor = replay_original_system(root, gate, system)
+    observed, marker_sha256 = original_application_observation(root, review, gate)
+    host_status = application_host_status(root, gate)
+    gate["require"](gate["text"](root, "rev-parse", "HEAD") == head,
+                    "Managed application host changed during admission")
+    return {
+        "scope": review["scope"], "manifest": APPLICATION_REVIEW_PATH,
+        "manifest_sha256": APPLICATION_REVIEW_SHA256, "application_source_sha": source,
+        "observed_head": head, "vendor_tree": APPLICATION_VENDOR_TREE,
+        "components": {**prior["components"], "hanlin_migration": APPLICATION_MIGRATION},
+        "physical_source_sha256": physical, "gitmodules_sha256": gitmodules_sha256,
+        "original_notebook_sdk": notebook_sdk, "producer_scopes": scopes,
+        "build_inputs": predecessor["build_inputs"], "consumer_inputs": predecessor["consumer_inputs"],
+        "historical_predecessor": predecessor, "reviewed_zayit_source_transition": prior["zayit_transition"],
+        "original_hanlin_application": observed, "original_hanlin_marker_sha256": marker_sha256,
+        "hanlin_source_mode": "application-v1", "host_status": host_status,
+        "compiled_producer_admission": review["compiled_producer_admission"],
+        "native_qualified": False, "new_app_build_required": True,
+        "new_metro_bundle_required": True,
+    }
+
+
+def verify_application_host_status(root, previous, gate):
+    """Fresh SDK-only reinspection, not a reuse of the outer Git M indicator."""
+    root = Path(root).resolve(strict=True)
+    require, text = gate["require"], gate["text"]
+    review = load_application_review(root, {
+        "manifest": previous.get("manifest"), "sha256": previous.get("manifest_sha256")}, gate)
+    head = text(root, "rev-parse", "HEAD")
+    require(previous.get("scope") == review["scope"] and previous.get("native_qualified") is False
+            and previous.get("vendor_tree") == APPLICATION_VENDOR_TREE
+            and previous.get("hanlin_source_mode") == "application-v1"
+            and previous.get("observed_head") == head
+            and gate["source_is_ancestor"](root, APPLICATION_MIGRATION, previous["application_source_sha"])
+            and gate["source_is_ancestor"](root, previous["application_source_sha"], head)
+            and text(root, "rev-parse", head + ":Vendor") == APPLICATION_VENDOR_TREE,
+            "Managed application recheck lost its exact host/source identity")
+    observed, marker_sha256 = original_application_observation(root, review, gate)
+    require(observed == previous.get("original_hanlin_application")
+            and marker_sha256 == previous.get("original_hanlin_marker_sha256"),
+            "Original managed application inventory or marker drifted after admission")
+    host_status = application_host_status(root, gate)
+    require(type(previous.get("host_status")) is str and host_status == previous["host_status"]
+            and text(root, "rev-parse", "HEAD") == head,
+            "Host source or managed application status changed after admission")
+    return host_status
+
+
+def application_predecessor(review, gate, system):
+    gate["require"](review.get("manifest") == APPLICATION_REVIEW_PATH
+                    and review.get("manifest_sha256") == APPLICATION_REVIEW_SHA256
+                    and review.get("hanlin_source_mode") == "application-v1"
+                    and review.get("vendor_tree") == APPLICATION_VENDOR_TREE
+                    and review.get("native_qualified") is False
+                    and review.get("compiled_producer_admission") ==
+                        "PENDING_CURRENT_SOURCE_MATCHING_NATIVE_ACCEPTANCE",
+                    "Unpinned managed application consumer plan")
+    previous = review["historical_predecessor"]
+    gate["require"](previous.get("manifest") == system["REVIEW_PATH"]
+                    and previous.get("manifest_sha256") == system["REVIEW_SHA256"]
+                    and previous.get("native_qualified") is False,
+                    "Original System predecessor was relabelled")
+    return previous
+
+
+def application_consumer_paths(review, gate, system):
+    return system["consumer_paths"](application_predecessor(review, gate, system), gate)
+
+
+def application_additional_consumer_paths(review, gate, system):
+    return system["additional_consumer_paths"](application_predecessor(review, gate, system), gate)
+
+
+def verify_application_build_inputs(before, after, review, gate, system):
+    gate["require"]("hanlin_source_mode" not in before
+                    and after.get("hanlin_source_mode") == "application-v1"
+                    and after.get("hanlin_gitlink") ==
+                        review["original_hanlin_application"]["revision"],
+                    "Only the exact original full application build mode is admitted")
+    previous = application_predecessor(review, gate, system)
+    without_mode = {key: value for key, value in after.items() if key != "hanlin_source_mode"}
+    original = system["verify_system_build_inputs"](before, without_mode, previous, gate)
+    return {
+        "original_system": original,
+        "hanlin_application": {
+            "field": "hanlin_source_mode", "before": "ABSENT", "after": "application-v1",
+            "revision": review["original_hanlin_application"]["revision"],
+            "review_manifest": APPLICATION_REVIEW_PATH,
+            "review_sha256": APPLICATION_REVIEW_SHA256},
+    }

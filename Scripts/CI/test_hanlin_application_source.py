@@ -631,5 +631,105 @@ class LegacyEntrypointTests(unittest.TestCase):
                     self.assertFalse(refused.exists())
 
 
+
+class OriginalInvocationStreamTests(unittest.TestCase):
+    """Real disposable Python children; no Hanlin installer, Git or native run."""
+
+    def invoke_child(self, body, *, broken_stdout=False):
+        with tempfile.TemporaryDirectory(prefix="hanlin-invocation-streams-") as temporary:
+            root = Path(temporary)
+            child = root / "disposable-child.py"
+            child.write_text(body, encoding="utf-8")
+            out_bytes, err_bytes = io.BytesIO(), io.BytesIO()
+            out_text = io.TextIOWrapper(out_bytes, encoding="utf-8")
+            err_text = io.TextIOWrapper(err_bytes, encoding="utf-8")
+            actual_run = subprocess.run
+            seen_failures = []
+
+            def observed_run(*args, **kwargs):
+                # Observe the genuine raised object; the actual child still runs.
+                try:
+                    return actual_run(*args, **kwargs)
+                except subprocess.CalledProcessError as failure:
+                    seen_failures.append(failure)
+                    raise
+
+            class BrokenBinarySink:
+                def write(self, data):
+                    raise OSError("fixture stdout sink unavailable")
+                def flush(self):
+                    raise AssertionError("write already failed")
+
+            class BrokenTextSink:
+                buffer = BrokenBinarySink()
+
+            with patch.object(app.subprocess, "run", side_effect=observed_run), \
+                    patch.object(app.sys, "stdout", BrokenTextSink() if broken_stdout else out_text), \
+                    patch.object(app.sys, "stderr", err_text):
+                try:
+                    value = app.invoke_original(
+                        child, root, root / "lock.json", root / "native-cache", check=False)
+                    failure = None
+                except subprocess.CalledProcessError as caught:
+                    value, failure = None, caught
+            out_text.flush()
+            err_text.flush()
+            observed = {
+                "value": value, "failure": failure, "seen_failures": seen_failures,
+                "stdout": out_bytes.getvalue(), "stderr": err_bytes.getvalue(),
+                "expected_argv": [sys.executable, str(child), "--host-root", str(root),
+                    "--lock", str(root / "lock.json"), "--destination", app.DESTINATION,
+                    "--cache", str(root / "native-cache")],
+            }
+            out_text.close()
+            err_text.close()
+            return observed
+
+    def test_failed_original_streams_survive_and_exception_is_preserved(self):
+        stdout = b"original stdout\r\n\xff\x00tail"
+        stderr = b"original cause\r\n\xfe\x00detail\n"
+        body = ("import sys\n"
+                f"sys.stdout.buffer.write({stdout!r}); sys.stdout.buffer.flush()\n"
+                f"sys.stderr.buffer.write({stderr!r}); sys.stderr.buffer.flush()\n"
+                "raise SystemExit(23)\n")
+        observed = self.invoke_child(body)
+        failure = observed["failure"]
+        self.assertIs(failure, observed["seen_failures"][0])
+        self.assertEqual(failure.returncode, 23)
+        self.assertEqual(failure.cmd, observed["expected_argv"])
+        self.assertEqual(failure.stdout, stdout)
+        self.assertEqual(failure.stderr, stderr)
+        self.assertEqual(observed["stdout"], stdout)
+        self.assertEqual(observed["stderr"], stderr)
+
+    def test_success_json_and_quiet_forwarding_remain_unchanged(self):
+        expected = {"fixture": True, "nativeAcceptance": False}
+        body = ("import sys\n"
+                f"sys.stdout.buffer.write({json.dumps(expected).encode()!r})\n"
+                "sys.stderr.buffer.write(b'fixture success note\\n')\n")
+        observed = self.invoke_child(body)
+        self.assertIsNone(observed["failure"])
+        self.assertEqual(observed["seen_failures"], [])
+        self.assertEqual(observed["value"], expected)
+        self.assertEqual(observed["stdout"], b"")
+        self.assertEqual(observed["stderr"], b"")
+
+    def test_forwarding_error_preserves_original_failure_and_other_stream(self):
+        body = ("import sys\n"
+                "sys.stdout.buffer.write(b'original stdout')\n"
+                "sys.stderr.buffer.write(b'original failure detail')\n"
+                "raise SystemExit(29)\n")
+        observed = self.invoke_child(body, broken_stdout=True)
+        failure = observed["failure"]
+        self.assertIs(failure, observed["seen_failures"][0])
+        self.assertEqual(failure.returncode, 29)
+        self.assertEqual(failure.stdout, b"original stdout")
+        self.assertEqual(failure.stderr, b"original failure detail")
+        self.assertEqual(observed["stderr"], b"original failure detail")
+        self.assertTrue(any("Could not forward original installer stdout" in note
+                            and "fixture stdout sink unavailable" in note
+                            for note in getattr(failure, "__notes__", ())))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

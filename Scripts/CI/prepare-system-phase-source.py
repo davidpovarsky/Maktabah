@@ -62,9 +62,23 @@ class Preparation:
         self.source = self.review["application_source_sha"]
         require(re.fullmatch(r"[a-f0-9]{40}", self.source or ""), "Unfrozen source")
         require(self.text("rev-parse", "HEAD") == self.source, "Use the exact reviewed source")
-        require(not self.text("status", "--porcelain"), "Use a clean isolated worktree")
+        preliminary_status = self.git("status", "--porcelain=v1", "--untracked-files=all")
+        require(preliminary_status in (b"", b" M Vendor/HanlinSDK\n"),
+                "Use a clean isolated worktree or only the unadmitted Hanlin worktree indication")
         sys.path.insert(0, str(self.root / "Scripts/CI"))
         self.binding = runpy.run_path(str(self.root / "Scripts/CI/final_integration_source.py"))
+        self.application_transition = self.binding["application_vendor_transition"](
+            self.root, self.source, self.review["reviewed_vendor_source"])
+        self.application_vendor = None
+        if self.application_transition is None:
+            require(not self.text("status", "--porcelain"), "Use a clean isolated worktree")
+            self.initial_host_status = b""
+        else:
+            # A full original inspection authenticates the managed submodule
+            # before its narrowly scoped working-tree indication is admitted.
+            self.application_vendor = self.binding["verify_reviewed_vendor"](
+                self.root, self.source, self.review["reviewed_vendor_source"])
+            self.initial_host_status = self.application_vendor["host_status"]
         self.pending = {}
 
     def git(self, *args):
@@ -170,13 +184,24 @@ class Preparation:
             "purpose": "Retain the complete preceding source review; no historical runtime credit.",
         }
         value["reviewed_vendor_source"] = copy.deepcopy(self.review["reviewed_vendor_source"])
-        vendor = self.binding["verify_reviewed_vendor"](
-            self.root, self.source, value["reviewed_vendor_source"])
+        vendor = self.application_vendor
+        if vendor is None:
+            vendor = self.binding["verify_reviewed_vendor"](
+                self.root, self.source, value["reviewed_vendor_source"])
         historical_build = json.loads(self.raw(BUILD, value["integration_base"]))
         proposed = copy.deepcopy(build)
         require(set(self.review["build_input_updates"]) <= {"embedded_js_overlay_paths"},
                 "This preparer cannot change SDK, engine, resource, or corpus contracts")
         proposed.update(self.review["build_input_updates"])
+        if self.application_transition is not None:
+            pin = self.application_transition["hanlin_source"]
+            require(re.fullmatch(r"[a-f0-9]{40}", pin or "")
+                    and pin == self.text("rev-parse", self.source + ":Vendor/HanlinSDK")
+                    and self.application_transition["hanlin_source_mode"] == "application-v1",
+                    "Reviewed original application source transition changed")
+            value["hanlin_source"] = pin
+            proposed["hanlin_gitlink"] = pin
+            proposed["hanlin_source_mode"] = "application-v1"
         value["reviewed_build_input_transition"] = self.binding["verify_reviewed_build_inputs"](
             historical_build, proposed, vendor)
         old_project_review = copy.deepcopy(additions["final_integrated_project_review"])
@@ -206,14 +231,19 @@ class Preparation:
                                              sha(manifest_raw), sha(additions_raw), vendor)
         self.stage(BUILD, proposed)
         profiles = {}
-        require(self.review["profile_input_additions"] == list(VENDOR_PROVENANCE),
+        provenance = list(VENDOR_PROVENANCE)
+        if self.application_transition is not None:
+            for path in self.application_transition["profile_input_paths"]:
+                if path not in provenance:
+                    provenance.append(path)
+        require(self.review["profile_input_additions"] == provenance,
                 "Explicitly review the original dispatcher and additional Vendor admission inputs")
         for path in PROFILES:
             profile = self.value(path)
             inputs = list(profile["execution_input_paths"])
             require(len(inputs) == len(set(inputs)) and not set(inputs).intersection(PROFILES),
                     "Unexpected profile input dependency")
-            added = [name for name in VENDOR_PROVENANCE if name not in inputs]
+            added = [name for name in provenance if name not in inputs]
             inputs.extend(added)
             profile["execution_input_paths"] = inputs
             profile["application_source_sha"], profile["application_trees"] = self.source, trees
@@ -235,8 +265,14 @@ class Preparation:
         }
         receipt_path = "Tests/HQ/system-integration/release/phase-source/" + self.review["phase"].lower() + "-prepared.json"
         self.stage(receipt_path, receipt)
-        require(self.text("rev-parse", "HEAD") == self.source
-                and not self.text("status", "--porcelain"), "Worktree changed during preparation")
+        require(self.text("rev-parse", "HEAD") == self.source,
+                "Source changed during preparation")
+        if self.application_transition is None:
+            require(not self.text("status", "--porcelain"), "Worktree changed during preparation")
+        else:
+            require(self.binding["verify_application_vendor_host_status"](
+                        self.root, self.application_vendor) == self.initial_host_status,
+                    "Managed application or outer worktree status changed during preparation")
         for path, raw in self.pending.items():
             destination = self.root / path
             destination.parent.mkdir(parents=True, exist_ok=True)
@@ -255,3 +291,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

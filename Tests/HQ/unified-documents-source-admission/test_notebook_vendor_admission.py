@@ -588,7 +588,315 @@ def system_replay_main():
     return 0 if not receipt["failed"] else 1
 
 
+def application_main():
+    """New transition controls: real Git; final SDK inspection explicitly doubled."""
+    import copy
+    from unittest.mock import patch
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--focused-application", action="store_true")
+    parser.add_argument("--source-root", required=True, type=Path)
+    parser.add_argument("--candidate-root", required=True, type=Path)
+    parser.add_argument("--evidence-directory", required=True, type=Path)
+    parser.add_argument("--original-hanlin-source", required=True, type=Path)
+    args = parser.parse_args()
+    source = args.source_root.resolve(strict=True)
+    candidate = args.candidate_root.resolve(strict=True)
+    original_source = args.original_hanlin_source.resolve(strict=True)
+    evidence = args.evidence_directory.resolve()
+    evidence.mkdir(parents=True, exist_ok=False)
+    started = datetime.now(timezone.utc).isoformat()
+    migration = "4a4523ada4e4991149e535d5abf6a7eecbfd844f"
+    source_head = command(source, "rev-parse", "HEAD").decode().strip()
+    assert source_head == migration
+    paths = [
+        "Scripts/CI/reviewed_composed_notebook_vendor.py",
+        "Scripts/CI/final_integration_source.py",
+        "Scripts/CI/reviewed-composed-hanlin99-vendor.inputs.json",
+        "Scripts/CI/hanlin_application_source.py",
+    ]
+    frozen = {name: hashlib.sha256((candidate / name).read_bytes()).hexdigest() for name in paths}
+    fixture = evidence / "isolated-git-fixture"
+    subprocess.run(["git", "clone", "--shared", "--no-checkout", str(source), str(fixture)],
+                   stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True, timeout=90)
+    command(fixture, "config", "core.autocrlf", "false")
+    command(fixture, "config", "core.hooksPath", str(evidence / "empty-hooks"))
+    command(fixture, "update-ref", "--no-deref", "HEAD", migration)
+    command(fixture, "read-tree", migration)
+    for name in paths:
+        raw = (candidate / name).read_bytes()
+        oid = command(fixture, "hash-object", "-w", "--stdin", data=raw).decode().strip()
+        command(fixture, "update-index", "--add", "--cacheinfo", "100644," + oid + "," + name)
+    tree = command(fixture, "write-tree").decode().strip()
+    baseline = command(fixture, "-c", "user.name=PRO-03 isolated transition controls",
+                       "-c", "user.email=pro-03@localhost", "commit-tree", tree, "-p", migration,
+                       "-m", "DISPOSABLE CONTROL: original migration plus proposed admission").decode().strip()
+    command(fixture, "update-ref", "--no-deref", "HEAD", baseline)
+    command(fixture, "sparse-checkout", "init", "--cone")
+    command(fixture, "sparse-checkout", "set", "Scripts/CI", "Vendor")
+    command(fixture, "checkout", "--detach", "--force", baseline)
+    gate = runpy.run_path(str(fixture / "Scripts/CI/final_integration_source.py"))
+    composed, system = gate["composed_vendor_module"](), gate["system_vendor_module"]()
+    reference = composed["APPLICATION_REFERENCE"]
+    review = composed["load_application_review"](fixture, reference, gate)
+    prior = composed["load_review"](fixture, composed["REFERENCE"], gate, system)
+    results = []
+
+    def record(name, passed, detail):
+        row = {"name": name, "passed": bool(passed), "detail": detail}
+        results.append(row)
+        with (evidence / "cases.jsonl").open("a") as stream:
+            stream.write(json.dumps(row, sort_keys=True) + "\n")
+        print(json.dumps(row, sort_keys=True), flush=True)
+
+    def reject(name, operation, message, exception=(RuntimeError, ValueError, FileNotFoundError)):
+        try:
+            operation()
+        except exception as error:
+            record(name, message in str(error), type(error).__name__ + ": " + str(error))
+        except Exception as error:
+            record(name, False, "Wrong failure: " + repr(error))
+        else:
+            record(name, False, "Invalid input was admitted")
+
+    def exact_tree(declared=baseline):
+        return composed["verify_application_tree"](
+            fixture, declared, command(fixture, "rev-parse", "HEAD").decode().strip(),
+            review, prior, gate, system)
+
+    physical, notebook, modules = exact_tree()
+    transition = gate["application_vendor_transition"](fixture, baseline, reference)
+    record("real-migration-and-complete-retained-physical-leaves",
+           len(physical) == 215 and len(review["application"]["products"]) == 14
+           and transition["hanlin_source"] == review["application"]["revision"]
+           and transition["hanlin_source_mode"] == "application-v1"
+           and transition["profile_input_paths"] == [
+               composed["APPLICATION_REVIEW_PATH"], review["application"]["verifier"]["path"],
+               review["application"]["contract"]["path"], ".gitignore"],
+           {"migration": migration, "disposable_head": baseline,
+            "preserved_vendor_leaves": review["preserved_inventory"],
+            "physical_regular_files": len(physical), "gitmodules_sha256": modules,
+            "full_original_installation": "NOT_EXECUTED"})
+    reject("new-head-cannot-downgrade-to-old-composed-reference",
+           lambda: gate["verify_reviewed_vendor"](fixture, composed["APPLICATION_BASE"], composed["REFERENCE"]),
+           "Missing exact managed Hanlin application Vendor review")
+    reject("changed-new-reference-is-refused",
+           lambda: gate["application_vendor_transition"](fixture, baseline, dict(reference, sha256="0" * 64)),
+           "Missing exact managed Hanlin application Vendor review")
+    reject("old-public-composed-tree-predicate-is-unchanged",
+           lambda: composed["verify_composed_vendor"](fixture, baseline, composed["REFERENCE"], gate, system),
+           "Current Vendor tree differs from the exact composed intake")
+
+    def mutation(name, path, mode, raw=None, oid=None):
+        index = evidence / ("index-" + name)
+        env = dict(os.environ, GIT_INDEX_FILE=str(index))
+        command(fixture, "read-tree", baseline, env=env)
+        if oid is None:
+            oid = command(fixture, "hash-object", "-w", "--stdin", data=raw).decode().strip()
+        command(fixture, "update-index", "--add", "--cacheinfo", mode + "," + oid + "," + path, env=env)
+        changed_tree = command(fixture, "write-tree", env=env).decode().strip()
+        return command(fixture, "-c", "user.name=PRO-03 isolated transition controls",
+                       "-c", "user.email=pro-03@localhost", "commit-tree", changed_tree,
+                       "-p", baseline, "-m", "DISPOSABLE CONTROL: " + name).decode().strip()
+
+    for name, path, mode, raw, oid in [
+        ("foreign-vendor-leaf", sorted(physical)[0], "100644", b"CONTROL CHANGE\n", None),
+        ("wrong-hanlin-pin", "Vendor/HanlinSDK", "160000", None,
+         review["gitlink_transition"]["before"]["object"]),
+    ]:
+        changed = mutation(name, path, mode, raw=raw, oid=oid)
+        command(fixture, "update-ref", "--no-deref", "HEAD", changed)
+        try:
+            reject(name + "-is-refused", lambda: exact_tree(changed),
+                   "Managed Hanlin Vendor tree differs from the exact migration")
+        finally:
+            command(fixture, "update-ref", "--no-deref", "HEAD", baseline)
+    contract_path = fixture / composed["APPLICATION_REVIEW_PATH"]
+    raw_contract = contract_path.read_bytes()
+    contract_path.write_bytes(raw_contract + b"\n")
+    try:
+        reject("uncommitted-transition-contract-is-refused",
+               lambda: composed["load_application_review"](fixture, reference, gate),
+               "Uncommitted admission input")
+    finally:
+        contract_path.write_bytes(raw_contract)
+    reject("missing-original-notebook-cannot-reach-sdk-admission",
+           lambda: gate["verify_reviewed_vendor"](fixture, baseline, reference),
+           "Notebook SDK is not its own exact original Git checkout")
+
+    # A genuine original99 Git index, with only root files sparsely checked out,
+    # supplies an honest submodule status fixture. This is NOT an installation.
+    sdk = fixture / "Vendor/HanlinSDK"
+    sdk.mkdir(parents=True, exist_ok=True)
+    command(sdk, "init", "--quiet")
+    objects = command(original_source, "rev-parse", "--path-format=absolute",
+                      "--git-path", "objects").decode().strip()
+    assert Path(objects).is_absolute() and "\n" not in objects and "\r" not in objects
+    (sdk / ".git/objects/info/alternates").write_bytes((objects + "\n").encode())
+    command(sdk, "remote", "add", "origin", "https://github.com/davidpovarsky/hanlin-ai.git")
+    command(sdk, "config", "core.autocrlf", "false")
+    command(sdk, "config", "core.hooksPath", str(evidence / "empty-hooks"))
+    pin = review["application"]["revision"]
+    command(sdk, "update-ref", "--no-deref", "HEAD", pin)
+    command(sdk, "sparse-checkout", "init", "--cone")
+    command(sdk, "sparse-checkout", "set")
+    command(sdk, "read-tree", "-mu", pin)
+    original_app = runpy.run_path(str(fixture / review["application"]["verifier"]["path"]))
+    reject("absent-managed-marker-refuses-without-installer",
+           lambda: composed["original_application_observation"](fixture, review, gate),
+           "maktabah-application-source.json")
+    contract, contract_bytes = original_app["read_contract"](fixture)
+    profile = original_app["qualified_profile"](contract)
+    observed = {
+        "schema": original_app["SCHEMA"], "mode": "application-v1",
+        "revision": pin, "tree": contract["tree"], "products": contract["products"],
+        "contractSHA256": hashlib.sha256(contract_bytes).hexdigest(),
+        "profileQualification": profile,
+        "nativeManagedSourceSHA256": review["application"]["native_prepared_source_sha256"],
+        "acceptance": review["application"]["acceptance"],
+        "nativeAcceptance": False, "originalAppAdmission": False,
+        "inventory": {"CONTROL_ONLY": {"sha256": hashlib.sha256(b"delegate observation").hexdigest()}},
+    }
+    marker = sdk / original_app["MARKER"]
+    marker.parent.mkdir(parents=True, exist_ok=True)
+    marker.write_text(json.dumps(observed, sort_keys=True) + "\n")
+    # This deliberate foreign file would be rejected by real installed_inventory.
+    # It creates a stable actual Git M for the final-delegate observer controls.
+    (sdk / "CONTROL-UNTRACKED-NOT-INSTALLED").write_text("NOT A MANAGED SDK\n")
+    actual_status = composed["application_host_status"](fixture, gate)
+    assert actual_status == " M Vendor/HanlinSDK\0"
+    calls = []
+    delegate_state = {"observed": observed, "error": None}
+    actual_run_path = runpy.run_path
+    actual_app_path = str(fixture / review["application"]["verifier"]["path"])
+
+    def observe_prepare(root, revision, **options):
+        calls.append({"root": str(root), "revision": revision, "options": options})
+        assert Path(root) == fixture and revision == pin and options == {"check": True}
+        if delegate_state["error"] is not None:
+            raise ValueError(delegate_state["error"])
+        return copy.deepcopy(delegate_state["observed"])
+
+    def observe_load(path, *args, **kwargs):
+        actual = actual_run_path(path, *args, **kwargs)
+        if str(path) == actual_app_path:
+            actual["prepare_application"] = observe_prepare
+        return actual
+
+    # Only the final original installation inspector is replaced. Real contract,
+    # qualified profile, original path checks, bytes and host Git remain active.
+    with patch.object(runpy, "run_path", side_effect=observe_load):
+        first, marker_sha = composed["original_application_observation"](fixture, review, gate)
+        prior_review = {
+            "scope": review["scope"], "manifest": reference["manifest"],
+            "manifest_sha256": reference["sha256"], "native_qualified": False,
+            "compiled_producer_admission": review["compiled_producer_admission"],
+            "application_source_sha": baseline, "observed_head": baseline,
+            "vendor_tree": composed["APPLICATION_VENDOR_TREE"],
+            "hanlin_source_mode": "application-v1", "host_status": actual_status,
+            "original_hanlin_application": first, "original_hanlin_marker_sha256": marker_sha,
+        }
+        final = gate["verify_application_vendor_host_status"](fixture, prior_review)
+        record("final-sdk-check-is-fresh-and-json-safe",
+               final == actual_status and json.loads(json.dumps(final)) == actual_status
+               and len(calls) == 2 and all(row["options"] == {"check": True} for row in calls),
+               {"scope": "FINAL_ORIGINAL_INSPECTION_DELEGATE_OBSERVER",
+                "original_calls": calls, "outer_status": final,
+                "real_materialization_or_native_acceptance": False})
+        changed_observation = copy.deepcopy(observed)
+        changed_observation["inventory"]["CONTROL_ONLY"]["sha256"] = hashlib.sha256(b"changed observation").hexdigest()
+        delegate_state["observed"] = changed_observation
+        marker.write_text(json.dumps(changed_observation, sort_keys=True) + "\n")
+        reject("internal-inventory-drift-with-same-outer-M-is-refused",
+               lambda: gate["verify_application_vendor_host_status"](fixture, prior_review),
+               "inventory or marker drifted after admission")
+        delegate_state["observed"] = observed
+        marker.write_text(json.dumps(observed, sort_keys=True) + "\n\n")
+        reject("marker-byte-drift-with-same-json-and-outer-M-is-refused",
+               lambda: gate["verify_application_vendor_host_status"](fixture, prior_review),
+               "inventory or marker drifted after admission")
+        marker.write_text(json.dumps(observed, sort_keys=True) + "\n")
+        delegate_state["error"] = "CONTROL original managed inspection refused changed bytes"
+        reject("original-inspector-refusal-is-propagated",
+               lambda: gate["verify_application_vendor_host_status"](fixture, prior_review),
+               "original managed inspection refused")
+        delegate_state["error"] = None
+
+    # Real host/index changes, never a fabricated porcelain response.
+    dirty = fixture / ".gitignore"
+    old_ignore = dirty.read_bytes()
+    dirty.write_bytes(old_ignore + b"\n# CONTROL DIRTY\n")
+    try:
+        reject("unrelated-host-working-change-is-refused",
+               lambda: composed["application_host_status"](fixture, gate),
+               "Only the original managed Hanlin")
+        command(fixture, "add", "--", ".gitignore")
+        reject("staged-host-change-is-refused",
+               lambda: composed["application_host_status"](fixture, gate),
+               "Staged host changes")
+    finally:
+        command(fixture, "reset", "-q", "HEAD", "--", ".gitignore")
+        dirty.write_bytes(old_ignore)
+    unrelated = fixture / "CONTROL-OUTER-UNTRACKED"
+    unrelated.write_text("CONTROL ONLY\n")
+    try:
+        reject("unrelated-untracked-host-file-is-refused",
+               lambda: composed["application_host_status"](fixture, gate),
+               "Only the original managed Hanlin")
+    finally:
+        unrelated.unlink()
+
+    system_definition = system["load_review"](fixture, system["REFERENCE"], gate)
+    predecessor = {
+        "manifest": system["REVIEW_PATH"], "manifest_sha256": system["REVIEW_SHA256"],
+        "native_qualified": False, "consumer_inputs": system["CONSUMERS"],
+        "build_inputs": system_definition["build_inputs"],
+    }
+    before = json.loads(command(fixture, "show", gate["INTEGRATION_BASE"] + ":" + gate["INPUTS"]))
+    after = json.loads(command(fixture, "show", migration + ":" + gate["INPUTS"]))
+    after.update(hanlin_gitlink=pin, hanlin_source_mode="application-v1")
+    reviewed = dict(prior_review, historical_predecessor=predecessor)
+    accepted = gate["verify_reviewed_build_inputs"](before, after, reviewed)
+    record("only-new-mode-delegates-unchanged-original-build-predicates",
+           accepted["hanlin_application"]["revision"] == pin
+           and accepted["original_system"]["after"] == list(system["JS_PATHS"]),
+           {"scope": "ORIGINAL_BUILD_INPUT_FUNCTION_ONLY", "transition": accepted})
+    for name, changed, message in [
+        ("missing-mode", {k: v for k, v in after.items() if k != "hanlin_source_mode"},
+         "Only the exact original full application build mode"),
+        ("legacy-mode", dict(after, hanlin_source_mode="packages-v1"),
+         "Only the exact original full application build mode"),
+        ("unrelated-engine-key", dict(after, permit_other_engine=True),
+         "Unreviewed R2 engine, resource, artifact or build input"),
+    ]:
+        reject(name + "-is-refused",
+               lambda value=changed: gate["verify_reviewed_build_inputs"](before, value, reviewed), message)
+
+    assert command(source, "rev-parse", "HEAD").decode().strip() == source_head
+    assert command(fixture, "rev-parse", "HEAD").decode().strip() == baseline
+    assert all(hashlib.sha256((candidate / name).read_bytes()).hexdigest() == value
+               for name, value in frozen.items())
+    receipt = {
+        "started_at": started, "finished_at": datetime.now(timezone.utc).isoformat(),
+        "source_head": source_head, "disposable_fixture_head": baseline,
+        "candidate_sha256": frozen, "passed": sum(row["passed"] for row in results),
+        "failed": sum(not row["passed"] for row in results), "cases": results,
+        "original_delegate_observations": calls,
+        "physical_original_vendor_sha256": physical,
+        "scope": "NEW_SOURCE_TRANSITION_WITH_REAL_GIT_AND_EXPLICIT_FINAL_INSPECTOR_OBSERVER",
+        "actual_managed_sdk_installation": "NOT_RUN",
+        "complete_original_historical_System_replay": "NOT_RERUN",
+        "old_test_groups": "NOT_RERUN", "native_qualified": False,
+    }
+    (evidence / "receipt.json").write_text(json.dumps(receipt, sort_keys=True, indent=2) + "\n")
+    print(json.dumps({"passed": receipt["passed"], "failed": receipt["failed"],
+                      "scope": receipt["scope"]}), flush=True)
+    return 0 if not receipt["failed"] else 1
+
+
 if __name__ == "__main__":
+    if "--focused-application" in sys.argv:
+        sys.exit(application_main())
     if "--focused-system-replay" in sys.argv:
         sys.exit(system_replay_main())
     if "--focused-composed" in sys.argv:
