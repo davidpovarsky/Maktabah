@@ -1,0 +1,50 @@
+{
+  "sourceHead": "1782219aea382f82835410f7a8f7959c59aeb8d9",
+  "notebookRef": "8448fddc7cd0ad37c0f37b54ecaf197460b248f8",
+  "notebookTree": "5431998c1ad020232accb2876abb85f509e99679",
+  "inputs": {
+    "Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationStorage.swift": {
+      "sha256": "e10b02e9d987c973077c0ef415291106d6831ec098d48f9559cae20fd28a4c7f",
+      "bytes": 26672
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorModels.swift": {
+      "sha256": "59ccab3a7cb5004592e7c70889d57ce74a8679209ba7565069441ffb0d70c6dc",
+      "bytes": 9699
+    },
+    "Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationProjection.swift": {
+      "sha256": "d60a9f1375b14b1da6d0a89743234b67c1ce877b157bd6593948e5638788f0ab",
+      "bytes": 4689
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift": {
+      "sha256": "6c84b979e0bce37bad2f65c0e9049881193a854f5f4ef10ada829e7884daa09d",
+      "bytes": 58160
+    },
+    "notebook:Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorStorage.swift": {
+      "sha256": "2d267fca094897ef6ea10d27a46cd907c12f73e9b69405f4b441b60f43ea7297",
+      "bytes": 5482
+    },
+    "notebook:Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorDraft.swift": {
+      "sha256": "a8312624d130d0509305e845db9a45e199c7b32645ba2fbc65bd23e5ddc3b466",
+      "bytes": 4404
+    },
+    "notebook:Packages/NotebookKit/Sources/NotebookKit/Markdown/NoteSyntax.swift": {
+      "sha256": "4c6fee3eb7184aef9768ad05049f7496a7b7e74268dc3a57f956072fe0de7fb1",
+      "bytes": 3863
+    },
+    "Tests/NotebookFirstSave/FirstSaveConsumerCases.swift": {
+      "sha256": "988dfbec89feb1042aaea47cd438aba319c3ee92e5fb4834bb4ad10e038a9349",
+      "bytes": 20000
+    }
+  },
+  "productionConsumerSectionSHA256": "8e16f57b62ff41ec3ef9241c73bc63a89a2ec26cc548787b0051e9c4e55903db",
+  "quickDraftSectionSHA256": "47d8dc3cfddaaba0e64c3f314114538d9a505bf8e992adc2712752d1451f28ec",
+  "transformations": [
+    "Exact first-Save class and port; only production owner conformance removed for the explicit fixture",
+    "Exact production projection after platform/import guard removal",
+    "Exact quick-draft struct with explicit UIColor boundary double",
+    "Whole original Notebook contract/draft/syntax files without changes"
+  ],
+  "originalSQLite": "NOT_RUN",
+  "originalUIKit": "NOT_RUN",
+  "threeApps": "NOT_RUN"
+}

@@ -1,10 +1,10 @@
 #if os(iOS) && !MAKTABAH_EXTENSION
 import Foundation
 
-/// Inactive consumer boundary for a genuine SDK unsaved-draft contract. This
-/// captures the original book/profile/scene and reserves a UUID in memory;
+/// Original first-Save owner used by the genuine Notebook unsaved-draft contract.
+/// Captures the original book/profile/scene and reserves a UUID in memory;
 /// nothing is inserted until an explicit Save supplies a prepared operation.
-/// No chooser, preference or production view currently calls this entry point.
+/// Native host qualification remains separate from this source integration.
 @MainActor
 final class AnnotationFirstSaveSession {
     let id: UUID
@@ -141,8 +141,8 @@ final class AnnotationFirstSaveSession {
 }
 
 extension AnnotationStore {
-    /// Preparation only. Await the genuine SDK draft/create contract and native
-    /// gates before connecting this to any production route or default choice.
+    /// Preparation only. The Notebook consumer calls its original SDK beginDraft
+    /// before presenting; persistence still requires the user's explicit Save.
     @MainActor
     func prepareFirstAnnotationEditor(annotation: Annotation,
                                       workspace: StudyWorkspaceNavigationAdapter,

@@ -1,0 +1,70 @@
+{
+  "schema": "otzaria.original-editor-import-drain.component.v1",
+  "scope": "unchanged import history and invoke/drain; explicit SDK/SQLite/persistence boundaries",
+  "productSHA256": "3444275efe37c05edff98583c1564af4a24cc22491b41a5e5938312158162581",
+  "historySHA256": "6a840790dd078e7ab36f12bbf6d4c0d434065c08d0e4f4dd8113246b65e89d5d",
+  "attemptSHA256": "e791a9b0a7994685fdd8212819a5728b1834a604f94fd6c5dff16030103ade67",
+  "fixtureSHA256": "15aaa0c339e0758aba216ed0ab4d2690accd2fb95df57473837a7fdaee795638",
+  "generatedSHA256": "1620c9e90db40833ac1f94f77c8dd55ce18dc33d8c6e15a3103a9548bc332ba0",
+  "changesToExtractedProduction": [
+    "unrelated static prepare factory omitted; constructor/invoke/history/drain unchanged"
+  ],
+  "nativeSDKSQLiteUIAcceptance": "NOT_RUN",
+  "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "compileCommand": [
+    "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    "-parse-as-library",
+    "-swift-version",
+    "6",
+    "/Users/m1/builds/otz-final04-share-lifecycle-20261203/import-drain-01/ImportDrainChecks.swift",
+    "-o",
+    "/Users/m1/builds/otz-final04-share-lifecycle-20261203/import-drain-01/import-drain-checks"
+  ],
+  "compileExit": 0,
+  "executionExit": 0,
+  "checks": [
+    {
+      "name": "prepared-without-invoke-does-not-wait",
+      "nativeCalls": 0,
+      "passed": true
+    },
+    {
+      "name": "dispatch-transition-error-never-waits-for-native",
+      "nativeCalls": 0,
+      "passed": true
+    },
+    {
+      "name": "cancelled-local-transition-has-no-native-callback",
+      "nativeCalls": 0,
+      "passed": true
+    },
+    {
+      "name": "thrown-native-await-joins-unverified-callback",
+      "nativeCalls": 1,
+      "passed": true
+    },
+    {
+      "name": "verified-callback-joins-independent-durable-write",
+      "nativeCalls": 1,
+      "passed": true
+    },
+    {
+      "name": "durable-write-error-is-not-a-successful-drain",
+      "nativeCalls": 1,
+      "passed": true
+    },
+    {
+      "name": "wrong-attempt-receipt-never-persists",
+      "nativeCalls": 1,
+      "passed": true
+    },
+    {
+      "name": "unverified-outcome-stays-unverified-and-single-shot",
+      "nativeCalls": 1,
+      "passed": true
+    }
+  ],
+  "passed": 8,
+  "failed": 0,
+  "status": "PASS"
+}

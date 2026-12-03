@@ -1,0 +1,52 @@
+{
+  "schema": "otzaria.original-editor-import-drain.component.v1",
+  "scope": "unchanged import history and invoke/drain; explicit SDK/SQLite/persistence boundaries",
+  "productSHA256": "3444275efe37c05edff98583c1564af4a24cc22491b41a5e5938312158162581",
+  "historySHA256": "6a840790dd078e7ab36f12bbf6d4c0d434065c08d0e4f4dd8113246b65e89d5d",
+  "attemptSHA256": "e791a9b0a7994685fdd8212819a5728b1834a604f94fd6c5dff16030103ade67",
+  "fixtureSHA256": "8b2745f0db51846e42f7989919877a3c1828d4313573659885f4c8fb04c5adb8",
+  "generatedSHA256": "4457066be18bbd7dfad00d8c85ddfc54ca6387a226373b3b833d7090d76b63a6",
+  "changesToExtractedProduction": [
+    "unrelated static prepare factory omitted; constructor/invoke/history/drain unchanged"
+  ],
+  "nativeSDKSQLiteUIAcceptance": "NOT_RUN",
+  "focusedCasesSHA256": "d2cd4eedd39171d25aea9fe522661b6989a1920ea4f4c13d21af7ea5f6a2a986",
+  "retryCallBinding": "return try await drainAdmittedOutcome()",
+  "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "compileCommand": [
+    "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    "-parse-as-library",
+    "-swift-version",
+    "6",
+    "/Users/m1/builds/otz-final04-share-lifecycle-20261203/retry-followup/baseline/ImportDrainChecks.swift",
+    "-o",
+    "/Users/m1/builds/otz-final04-share-lifecycle-20261203/retry-followup/baseline/import-drain-checks"
+  ],
+  "compileExit": 0,
+  "executionExit": 1,
+  "checks": [
+    {
+      "name": "explicit-retry-recovers-original-local-receipt-only",
+      "nativeCalls": 1,
+      "passed": false
+    },
+    {
+      "name": "successful-receipt-retry-does-not-write-again",
+      "nativeCalls": 1,
+      "passed": true
+    },
+    {
+      "name": "retry-preserves-unverified-outcome-without-native-replay",
+      "nativeCalls": 1,
+      "passed": true
+    },
+    {
+      "name": "retry-cannot-adopt-wrong-attempt-receipt",
+      "nativeCalls": 1,
+      "passed": true
+    }
+  ],
+  "passed": 3,
+  "failed": 1,
+  "status": "CHECKS_FAILED"
+}

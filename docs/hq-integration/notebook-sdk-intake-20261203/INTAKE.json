@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "scope": "Forward original Notebook SDK intake; not full-host acceptance",
+  "maktabahBase": "1642d47a25b9ea34d6743b71fad3f046654dcbc4",
+  "previousNotebook": "718d21f2127c0b2e561f807f2ffed81f202e3ca8",
+  "notebookSource": "7162a75e0c8d5783959aac69b7e049fea2c61165",
+  "notebookTree": "5431998c1ad020232accb2876abb85f509e99679",
+  "testedLocalEquivalentSource": "8448fddc7cd0ad37c0f37b54ecaf197460b248f8",
+  "githubPR": "https://github.com/davidpovarsky/notebook-hebrew/pull/1",
+  "sourceAncestry": {
+    "previousIsAncestor": true,
+    "aheadBy": 42
+  },
+  "sdkSourceEvidence": {
+    "testedOriginalSDK": "6a900a5a18a868c7bcea7e81aef930c9bf0617b5",
+    "originalUIKitBuildSource": "402f4c3fc5c2e48c2e639e91b720e4159edae7e4",
+    "originalUIKitBuildLogSHA256": "072604fc39cbcc0d9345e206c58c0577e0c8bc4322fc2dfb9f577a5a11971297",
+    "sourceBoundSDKCases": 23,
+    "allRerunAtCandidate": false,
+    "verifiedOriginalRawRun": {
+      "path": "/mnt/development/projects/evidence/notebook-pro01-editor-draft-20261201/passed-6a900a5/draft-run.json",
+      "sha256": "134385025db01e6bcc2d85601b47863618a97f22e84c0f71eee0d335f86f6086"
+    },
+    "verifiedOriginalSDKLog": {
+      "path": "/mnt/development/projects/evidence/notebook-pro01-editor-draft-20261201/passed-6a900a5/sdk.log",
+      "sha256": "5fcc09008539ff9ce045d6cb7a68a60f87c4334cb26c8b5f2a4b5a1ebb9081f3"
+    }
+  },
+  "byteIdenticalBetween6a402AndCandidate": {
+    "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorSession.swift": "c25aab5b32d1b4a3adca3ac315a22155ca3b30f5c5efebfb1d006a3705a9c1d7",
+    "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorDraft.swift": "a8312624d130d0509305e845db9a45e199c7b32645ba2fbc65bd23e5ddc3b466",
+    "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorStorage.swift": "2d267fca094897ef6ea10d27a46cd907c12f73e9b69405f4b441b60f43ea7297",
+    "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorView.swift": "9195fe417939a5023d25712734f254c975e0fdb953c1b8e29c56340b9a8e6892",
+    "Packages/NotebookKit/Package.swift": "fd90ee872433db2fbfa5d957d4a96c0a57daafaac5a7174a1a81f3596939fbd2",
+    "Packages/NotebookKit/Package.resolved": "f6af87ba0e68fbf88c27ed41a504afafaab7b442447a6568d3213813439248df"
+  },
+  "notesSourceID": {
+    "source": "7162a75e0c8d5783959aac69b7e049fea2c61165",
+    "localSource": "8448fddc7cd0ad37c0f37b54ecaf197460b248f8",
+    "cases": 5,
+    "passLogSHA256": "fd9c2443585903aabc995908968e998e6cd47aef9ae9c68cba0b69464472f00b",
+    "reusedNotRerun": true,
+    "activatesSharedNativeDestination": false,
+    "fix3SuppliesOriginalID": false
+  },
+  "inspectorPins": {
+    "Packages/NotebookTorahIntegration/Package.swift": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+    "Packages/NotebookHanlinIntegration/Package.swift": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea"
+  },
+  "pending": [
+    "Current7162 UIKit and Maktabah original host acceptance",
+    "Coherent original UnifiedDocumentsSDK/provenance provider and Apple ABI",
+    "Current Notebook workspace/Torah/Hanlin host qualification",
+    "Original SDK general nonterminal saved-rich checkpoint/export+restore API",
+    "Native source-ID binding and complete batch ACK",
+    "Physical device and three-application acceptance"
+  ],
+  "notebookProductionCodeEdited": false,
+  "releaseOwnerUnchanged": true
+}
