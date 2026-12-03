@@ -1,0 +1,201 @@
+name: Original Hanlin host binding nine controls
+
+"on":
+  pull_request:
+    branches: [otz/pro03-hanlin-application99-20261203]
+    types: [opened, synchronize, reopened]
+    paths: [.github/workflows/otzaria-hanlin-binding9-apple.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hanlin-binding9-${{ github.head_ref }}
+  cancel-in-progress: false
+
+jobs:
+  binding9:
+    name: First original host binding and text-only controls
+    if: github.repository == 'davidpovarsky/Maktabah' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'otz/final05-hanlin-binding9-ci-20261203'
+    runs-on: xcode-27
+    timeout-minutes: 15
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+      EXPECTED_CHECKOUT_SHA: ${{ github.event.pull_request.head.sha }}
+      ORIGINAL_SDK_SHA: 99cee455f07354153d12e5213e0be68b5bfc37ca
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Check out the exact reviewed consumer inputs
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 1
+          submodules: false
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/otzaria-hanlin-binding9-apple.yml
+            /tools/hq-hanlin-consumer-store.py
+            /Scripts/CI/verify-faithful-xctest.py
+            /Tests/HQ/hanlin-consumer/
+            /Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift
+            /Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinConversationStore.swift
+      - name: Check out genuine original SDK99 contracts and presentation sources
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: davidpovarsky/hanlin-ai
+          ref: 99cee455f07354153d12e5213e0be68b5bfc37ca
+          path: .original-hanlin-sdk
+          fetch-depth: 1
+          submodules: false
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Packages/HanlinPlatform/Sources/HanlinPlatformContracts/
+            /Packages/HanlinAgentSDK/Sources/HanlinHostContracts/
+            /Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/
+            /Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatMessage.swift
+      - name: Admit exact source and existing Apple toolchain
+        id: source
+        timeout-minutes: 2
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import datetime, hashlib, json, os, pathlib, platform, shutil, subprocess, time
+          root = pathlib.Path.cwd()
+          output = root / 'build/hanlin-binding9-ci'
+          output.mkdir(parents=True, exist_ok=False)
+          pins = {
+              'tools/hq-hanlin-consumer-store.py': 'fc7dc4a575c4d0859ffc0db65c91cbdd8c406fa8',
+              'Scripts/CI/verify-faithful-xctest.py': '0084b85d78c0c9cedd0fbcd12363cec5d39afda1',
+              'Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift': '260dd713c962fc7d6d5b491f52560b55c33c881e',
+              'Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinConversationStore.swift': 'a4f3dea64888bc2b6007bf98a11f6f55879fef71',
+              'Tests/HQ/hanlin-consumer/OtzariaHanlinCatalogHostBindingTests.swift': '45c5d767577e4629e16944f584da8f1d0ced6a14',
+              'Tests/HQ/hanlin-consumer/OtzariaHanlinConversationStoreTests.swift': 'fe062b9c6bb172beecea81ed852234ea83de5f39',
+          }
+          def command(argv):
+              return subprocess.check_output(argv, text=True, timeout=30).strip()
+          report = {'status': 'FAILED', 'observed_at': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                    'original_consumer_commit': '521193590ccfc9cfa8476d09644894f130a60e00',
+                    'expected_blobs': pins, 'actual_files': {}, 'native_ui_executed': 0, 'provider_executed': False}
+          try:
+              report['checkout_sha'] = command(['git', 'rev-parse', 'HEAD'])
+              assert report['checkout_sha'] == os.environ['EXPECTED_CHECKOUT_SHA']
+              assert not command(['git', 'status', '--porcelain', '--untracked-files=no'])
+              for path, expected in pins.items():
+                  raw = (root / path).read_bytes()
+                  blob = hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()
+                  report['actual_files'][path] = {'git_blob': blob, 'sha256': hashlib.sha256(raw).hexdigest(), 'bytes': len(raw)}
+                  assert blob == expected == command(['git', 'rev-parse', 'HEAD:' + path]), path
+              sdk = root / '.original-hanlin-sdk'
+              report['sdk_sha'] = command(['git', '-C', str(sdk), 'rev-parse', 'HEAD'])
+              report['sdk_tree'] = command(['git', '-C', str(sdk), 'rev-parse', 'HEAD^{tree}'])
+              assert report['sdk_sha'] == os.environ['ORIGINAL_SDK_SHA']
+              assert not command(['git', '-C', str(sdk), 'status', '--porcelain', '--untracked-files=no'])
+              assert platform.system() == 'Darwin'
+              prefixes = ['Packages/HanlinPlatform/Sources/HanlinPlatformContracts',
+                  'Packages/HanlinAgentSDK/Sources/HanlinHostContracts',
+                  'Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit',
+                  'Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatMessage.swift']
+              listing = command(['git', '-C', str(sdk), 'ls-tree', '-r', '-l', report['sdk_sha'], '--'] + prefixes)
+              source_bytes = sum(int(line.split('\t', 1)[0].split()[3]) for line in listing.splitlines())
+              source_bytes += sum(item['bytes'] for item in report['actual_files'].values())
+              disk = shutil.disk_usage(root)
+              # This small original fixture has no external packages or app
+              # archive. Allow 512 MiB for fresh compiler intermediates plus
+              # three source copies and a modest 128 MiB working margin.
+              estimate = 512 * 1024**2 + 3 * source_bytes
+              capacity = {'disk_total_bytes': disk.total, 'disk_free_bytes': disk.free,
+                  'load_average': os.getloadavg(), 'logical_cpus': os.cpu_count(),
+                  'fixture_source_bytes': source_bytes, 'estimated_incremental_disk_bytes': estimate,
+                  'working_margin_bytes': 128 * 1024**2, 'memory_probes': []}
+              report['capacity'] = capacity
+              for executable, arguments in [('vm_stat', []), ('memory_pressure', ['-Q'])]:
+                  selected = shutil.which(executable)
+                  if selected is None:
+                      capacity['memory_probes'].append({'command': executable, 'available': False})
+                      assert executable != 'vm_stat', 'Actual memory snapshot unavailable'
+                      continue
+                  started = time.monotonic()
+                  try:
+                      probe = subprocess.run([selected] + arguments, capture_output=True, text=True, timeout=5)
+                  except subprocess.TimeoutExpired:
+                      capacity['memory_probes'].append({'command': executable, 'timeout': True,
+                          'elapsed_seconds': time.monotonic() - started})
+                      raise
+                  capacity['memory_probes'].append({'command': [selected] + arguments, 'exit_code': probe.returncode,
+                      'elapsed_seconds': time.monotonic() - started, 'stdout': probe.stdout, 'stderr': probe.stderr})
+                  assert probe.returncode == 0, 'Actual memory snapshot failed'
+              assert disk.free > estimate + capacity['working_margin_bytes'], 'Bounded fixture would exceed measured free disk'
+              report['toolchain'] = {'developer_directory': os.environ['DEVELOPER_DIR'],
+                  'xcode': command(['xcodebuild', '-version']), 'swift': command(['swift', '--version']),
+                  'swift_path': command(['xcrun', '--find', 'swift']), 'os': platform.platform(), 'architecture': platform.machine()}
+              assert 'Xcode 27.2' in report['toolchain']['xcode'] and 'Build version 27B52' in report['toolchain']['xcode']
+              assert not (root / 'build/hcs').exists(), 'Do not overwrite or share an unqualified compiler cache'
+              report['status'] = 'EXACT_SOURCE_AND_TOOLCHAIN_ADMITTED'
+          finally:
+              (output / 'source-before.json').write_text(json.dumps(report, indent=2) + '\n')
+          PY
+      - name: Run only the nine new controls through the original consumer harness
+        id: component
+        timeout-minutes: 7
+        run: >-
+          python3 tools/hq-hanlin-consumer-store.py
+          --catalog-binding
+          --sdk-sha 99cee455f07354153d12e5213e0be68b5bfc37ca
+          --sdk-repo .original-hanlin-sdk
+          --artifacts-dir build/hanlin-binding9-ci/component
+      - name: Require nine actual outcomes and unchanged original inputs
+        if: always()
+        timeout-minutes: 2
+        env:
+          SOURCE_OUTCOME: ${{ steps.source.outcome }}
+          COMPONENT_OUTCOME: ${{ steps.component.outcome }}
+        run: |
+          python3 - <<'PY'
+          import datetime, hashlib, json, os, pathlib, subprocess
+          root = pathlib.Path.cwd()
+          output = root / 'build/hanlin-binding9-ci'
+          output.mkdir(parents=True, exist_ok=True)
+          before_path = output / 'source-before.json'
+          before = json.loads(before_path.read_text()) if before_path.is_file() else {}
+          result_path = output / 'component/RESULT.json'
+          result = json.loads(result_path.read_text()) if result_path.is_file() else {}
+          after = {'status': 'FAILED', 'observed_at': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                   'source_outcome': os.environ['SOURCE_OUTCOME'], 'component_outcome': os.environ['COMPONENT_OUTCOME'],
+                   'actual_files': {}, 'expected_tests': result.get('expected', []), 'passed_tests': result.get('passed', []),
+                   'native_ui_executed': 0, 'provider_executed': False, 'full_app_qualified': False}
+          try:
+              assert before.get('status') == 'EXACT_SOURCE_AND_TOOLCHAIN_ADMITTED'
+              for path, expected in before['actual_files'].items():
+                  raw = (root / path).read_bytes()
+                  actual = {'git_blob': hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest(),
+                            'sha256': hashlib.sha256(raw).hexdigest(), 'bytes': len(raw)}
+                  after['actual_files'][path] = actual
+                  assert actual == expected, path
+              after['checkout_sha'] = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+              after['sdk_sha'] = subprocess.check_output(['git', '-C', '.original-hanlin-sdk', 'rev-parse', 'HEAD'], text=True).strip()
+              assert after['checkout_sha'] == before['checkout_sha'] == os.environ['EXPECTED_CHECKOUT_SHA']
+              assert after['sdk_sha'] == before['sdk_sha'] == result.get('sdk_sha') == os.environ['ORIGINAL_SDK_SHA']
+              assert not subprocess.check_output(['git', 'status', '--porcelain', '--untracked-files=no'], text=True).strip()
+              assert not subprocess.check_output(['git', '-C', '.original-hanlin-sdk', 'status', '--porcelain', '--untracked-files=no'], text=True).strip()
+              assert result.get('source_sha') == after['checkout_sha']
+              assert result.get('selections') == ['OtzariaHanlinCatalogHostBindingTests']
+              assert result.get('status') == 'PASS_ACTUAL_CATALOG_HOST_BINDING_CONTROLS'
+              assert result.get('exit_code') == result.get('swift_process_exit_code') == 0
+              assert result.get('test_verification', {}).get('status') == 'EXECUTED_PASS'
+              assert len(after['expected_tests']) == len(after['passed_tests']) == 9
+              assert set(after['expected_tests']) == set(after['passed_tests'])
+              assert after['source_outcome'] == after['component_outcome'] == 'success'
+              after['status'] = 'ACTUAL_ORIGINAL_BINDING9_PASS'
+          finally:
+              (output / 'source-after.json').write_text(json.dumps(after, indent=2) + '\n')
+          PY
+      - name: Preserve raw original outcomes and exact input evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hanlin-binding9-${{ github.event.pull_request.head.sha }}
+          path: build/hanlin-binding9-ci/
+          if-no-files-found: error
+          retention-days: 30
