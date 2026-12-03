@@ -1,0 +1,190 @@
+{
+  "actual_candidate_binding": {
+    "developer_directory": null,
+    "kit_native_path": null,
+    "owned_scratch_path": null,
+    "reason": "Root owns original manifest/generated graph candidate and native capacity. No actual native workspace, compiler or completed source admission is invented.",
+    "requirements": [
+      "SDK candidate HEAD must be immutable and recorded; actual3 TorahTools production files and2 test files must match the original e09 source fingerprints",
+      "All14 Core files and original Kit Package.swift must match immutablefc4 Git blobs, with exact file membership and no untracked production Swift replacements",
+      "Original nested manifests and every resolved dependency must belong to the coherent candidate; record actual Package.resolved and original source package identities",
+      "Use existing original TORAH_INSPECTOR_KIT_PATH override for this focused test only; production host continues the single root HanlinSDK graph",
+      "Fresh actual CPU/memory/disk check and existing native owner allocation, without interrupting another job",
+      "No reused output directory may overwrite an earlier run; preserve actual compiler log and raw Testing output"
+    ],
+    "sdk_candidate_commit": null,
+    "sdk_candidate_native_path": null,
+    "status": "REQUIRED_BEFORE_EXECUTION"
+  },
+  "command": {
+    "argv": [
+      "xcrun",
+      "swift",
+      "test",
+      "--package-path",
+      "<verified SDK candidate>/Packages/HanlinTorahTools",
+      "--scratch-path",
+      "<owned existing or bounded cache>",
+      "--jobs",
+      "1",
+      "--filter",
+      "HanlinTorahToolsTests"
+    ],
+    "environment": {
+      "DEVELOPER_DIR": "<admitted existing Xcode directory>",
+      "TORAH_INSPECTOR_KIT_PATH": "<verified exactfc4 native checkout>"
+    },
+    "expected_method_names": [
+      "originalAliasesAreUniqueAndWriteIsOmittedWithoutNativeAuthority",
+      "dispatcherReadUsesOriginalRegistryAndExcludesRawProviderPayload",
+      "exactSchemaRejectsModelSuppliedQuoteTextAndLossyProjectionBeforeRead",
+      "offlineSearchRetainsPartialFailuresAndDoesNotCallOnlineEngine",
+      "revokingOriginalHostWhileReadSuspendsRejectsPublication",
+      "missingWriterOrExpectedRevisionNeverFetchesOrMutates",
+      "originalHostConsentDenialPreventsBothSourceReadAndMutation",
+      "staleSourceEditionCannotEnterOriginalEditor",
+      "exactFreshCitationReachesOriginalAtomicCallbackWithItsReceipt",
+      "uncertainNativeEffectUsesOriginalDispatcherReplayProtection",
+      "dispatcherRetainsOriginalCommittedReceiptBeforeSuppressingStaleDelivery",
+      "successWithoutAnOriginalReceiptIsNotReportedAsCommitted",
+      "alreadyCancelledInvocationNeverReadsOrMutates"
+    ],
+    "expected_original_methods": 13,
+    "gates_after_execution": [
+      "Actual exit status plus all13 original method outcomes, including no skipped method",
+      "Before/after source, manifests, selected Git revisions and resolved pins unchanged",
+      "Raw logs retained with hashes and actual compiler version; no reconstruction of failure/success statuses",
+      "Result remains scoped original component tests; no claim for native UI/corpus/editor writes/Native116/device/release/TestFlight"
+    ]
+  },
+  "execution_accounting": {
+    "apple_jobs_started": 0,
+    "full_acceptance": false,
+    "native_ui_cases_executed": 0,
+    "producer_jobs_started": 0,
+    "swift_compiles_started": 0,
+    "tests_executed": 0
+  },
+  "execution_owner": "Existing root-owned native slot after HOST six-control job and fresh capacity admission",
+  "hanlin_production_source_revision": "e09babf7bf11aa4e4c3bd9e1ed92360628ff4059",
+  "kit_core_members": [
+    {
+      "bytes": 27450,
+      "git_blob": "35b712face2777de246be4f358d85417ce5460f5",
+      "path": "Sources/TorahInspectorCore/Models.swift",
+      "type": "file"
+    },
+    {
+      "bytes": 510,
+      "git_blob": "d5c478fbe89c8d269d49c7b9818888dcd7ef39d0",
+      "path": "Sources/TorahInspectorCore/ProviderProtocols.swift",
+      "type": "file"
+    },
+    {
+      "bytes": 7112,
+      "git_blob": "1227d03fd415d124ca60cc18564e8743cb702b8c",
+      "path": "Sources/TorahInspectorCore/TorahCorpusAccess.swift",
+      "type": "file"
+    },
+    {
+      "bytes": 10562,
+      "git_blob": "2757f0ee71265d97dc9461a23ab1d940b13dcf28",
+      "path": "Sources/TorahInspectorCore/TorahCorpusFileLease.swift",
+      "type": "file"
+    },
+    {
+      "bytes": 21086,
+      "git_blob": "dd34ff349cbedbe1910a8f4faa3c08f30a252906",
+      "path": "Sources/TorahInspectorCore/TorahCorpusManifestReader.swift",
+      "type": "file"
+    },
+    {
+      "bytes": 461,
+      "git_blob": "da439bb1cf8019e31bc172986de5b8eecaf30bb0",
+      "path": "Sources/TorahInspectorCore/TorahInspectorCoordinator.swift",
+      "type": "file"
+    },
+    {
+      "bytes": 21488,
+      "git_blob": "9df3d3a0a1a8995740293ab4abc57df022aa38a1",
+      "path": "Sources/TorahInspectorCore/TorahInspectorRepository.swift",
+      "type": "file"
+    },
+    {
+      "bytes": 17551,
+      "git_blob": "ce7300caaf96c2aeaade98e0da97c8d9496f137a",
+      "path": "Sources/TorahInspectorCore/TorahProviderRegistry.swift",
+      "type": "file"
+    },
+    {
+      "bytes": 3444,
+      "git_blob": "c67c042941bc3cbfda802b705ceebe5dff6c559a",
+      "path": "Sources/TorahInspectorCore/TorahReaderScrollStateMachine.swift",
+      "type": "file"
+    },
+    {
+      "bytes": 355,
+      "git_blob": "7e2e810e4af9e2f9d848efc52739199e645b249d",
+      "path": "Sources/TorahInspectorCore/TorahRelatedDocumentsAccessError.swift",
+      "type": "file"
+    },
+    {
+      "bytes": 6055,
+      "git_blob": "beef0cb47a64dce646ec19fea3d7f6880ad75d02",
+      "path": "Sources/TorahInspectorCore/TorahSearch.swift",
+      "type": "file"
+    },
+    {
+      "bytes": 9015,
+      "git_blob": "c68559be99ebec16e2d60481f4dda200840d235e",
+      "path": "Sources/TorahInspectorCore/TorahSourceReference.swift",
+      "type": "file"
+    },
+    {
+      "bytes": 4030,
+      "git_blob": "f44901dd984b2d66cdc64a8611a23e86556f72cd",
+      "path": "Sources/TorahInspectorCore/TorahSourceTransfer.swift",
+      "type": "file"
+    },
+    {
+      "bytes": 2005,
+      "git_blob": "64eabfd80cce2a21e403a8adcf887799c16fc738",
+      "path": "Sources/TorahInspectorCore/TorahToolSelectorStateMachine.swift",
+      "type": "file"
+    }
+  ],
+  "kit_package_manifest_git_blob": "5ec0de7727f3e99768c8f49d95734c74d90c1571",
+  "launched": false,
+  "original_hanlin_required_inputs": {
+    "Packages/HanlinTorahTools/Sources/HanlinTorahTools/HanlinTorahHostAuthority.swift": {
+      "bytes": 4109,
+      "git_blob": "cd16f97ab161baec2879abee767dfcbe6675d02a",
+      "sha256": "0c692364c905ad69aebd1ab1567a09d400d7df579c48d48a1e585da2ed273a90"
+    },
+    "Packages/HanlinTorahTools/Sources/HanlinTorahTools/HanlinTorahToolContributor.swift": {
+      "bytes": 18613,
+      "git_blob": "a16f7d0d40d28d38e32f890dd11c9a8b268b9c77",
+      "sha256": "50226c8fa0a84a0f6e52f19c51d5e103146b6bdeffda9c5b45962c10db9a78d7"
+    },
+    "Packages/HanlinTorahTools/Sources/HanlinTorahTools/HanlinTorahToolSchema.swift": {
+      "bytes": 5966,
+      "git_blob": "ef9892904b27259766a68b3bc9d9ae7d4eae0643",
+      "sha256": "38ffee4715602ff30e8fc0bd1613d5f14c3f68fb1e3dac36d6de24a9eb33dfdb"
+    },
+    "Packages/HanlinTorahTools/Tests/HanlinTorahToolsTests/HanlinTorahToolsTests.swift": {
+      "bytes": 11573,
+      "git_blob": "d6003c3bbe110673615dd4a5caf769ade0774a7f",
+      "sha256": "0f08909abe3894a5d4e53d2e47414d0ba2e55507091fa714aa5277b10936a51c"
+    },
+    "Packages/HanlinTorahTools/Tests/HanlinTorahToolsTests/TorahToolsFixtures.swift": {
+      "bytes": 9989,
+      "git_blob": "44f79fa98af1805c202df32f6fe7ecc86815cbfb",
+      "sha256": "9da72f07d5ecd16ee2d4e1dd770d6d0d7f4ecdddede761cf6a73f962e55ba53b"
+    }
+  },
+  "prepared_at_utc": "2026-12-03T22:03:22.448734+00:00",
+  "schema": "otz-final05-original-torahtools13-source-gate/1",
+  "source_review_commit": "b58e6225a2139ce43b91b0704f1737b4730aab64",
+  "status": "PREPARED_SOURCE_INPUTS_ONLY_NOT_EXECUTED",
+  "torah_inspector_kit_revision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea"
+}
