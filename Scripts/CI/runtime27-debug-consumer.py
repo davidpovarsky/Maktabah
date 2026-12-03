@@ -304,11 +304,9 @@ def validate_host_enrichment(root, build, raw, fresh, api, evidence):
         preimage.write_text(original)
         expected_route = shared["plan_pod_link_route"](Path(directory), source, configuration="Debug")
     require(route == expected_route, "Original shared Pod route differs from its actual exact inverse")
-    require(raw.get("shared_hanlin_source_verified") == {
-        "files": source["hanlin_files"], "maktabah_revision": build["hanlin_sdk_source"]["sha"],
-        "framework_revision": fresh["hanlin_source"]["revision"],
-        "comparison": "EXACT_COMPLETE_PACKAGE_SOURCES_RESOURCES_MANIFESTS_AND_OPERATIVE_LOCKS"},
-        "Original Hanlin source enrichment differs")
+    require(raw.get("shared_hanlin_source_verified")
+            == shared["hanlin_source_enrichment"](root, source, build, fresh),
+            "Original Hanlin source enrichment differs")
 
 
 def validate_target_plan(root, build, raw, raw_sha, plan, api, *, imported_debug_origin=None):

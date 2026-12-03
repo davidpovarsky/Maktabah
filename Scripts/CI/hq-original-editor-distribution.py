@@ -519,6 +519,18 @@ def require_device_dynamic_platform(architectures, platform_output):
             "Release device dependency is not an actual iOS arm64 image")
 
 
+def preflight_hanlin_source(root, config):
+    """Refuse mixed or unbound consumer selection before original restoration."""
+    root = Path(root).resolve(strict=True)
+    name = "Scripts/CI/original_editor_shared_runtime.py"
+    path = owned_path(root, name)
+    require(path.read_bytes() == subprocess.check_output(
+        ["git", "show", "HEAD:" + name], cwd=root, timeout=90),
+        "Shared source consumer differs from its committed implementation")
+    shared = runpy.run_path(str(path))
+    return shared["application_preflight"](root, config)
+
+
 def admit(root, admission_path, evidence, *, swift=None, sdk=None):
     root, admission_path, evidence = Path(root).resolve(), Path(admission_path), Path(evidence)
     relative = admission_path.relative_to(root).as_posix() if admission_path.is_absolute() else admission_path.as_posix()
@@ -545,6 +557,7 @@ def admit(root, admission_path, evidence, *, swift=None, sdk=None):
         continuation = runpy.run_path(str(owned_path(root, "Scripts/CI/original_editor_continuation_admission.py")))
         continuation["validate_configuration"](config)
         continuation["validate_paths"](root, config, globals())
+    preflight_hanlin_source(root, config)
     require(re.fullmatch(r"[a-f0-9]{40}", config.get("source_sha", "")), "Unfinalized original SDK source")
     if local is None and hosted is None:
         require(all(type(config.get(k)) is int and config[k] > 0 for k in ["run_id", "run_attempt", "artifact_id", "archive_bytes"]),
@@ -924,10 +937,11 @@ def prepare(root, admission_path, report, out, logged, *, variant=None, apply_pr
     admitted["shared_package_policy"] = policy
     distribution = root / admitted["distribution_root"]
     if shared:
-        preparation = runpy.run_path(str(owned_path(root, "Scripts/CI/prepare_hanlin_source_composition.py")))
-        historical = preparation["prepare"](root, admitted["shared_runtime"], report["hanlin_sdk_source"])
-        if historical is not None:
-            write(evidence / "hanlin-historical-object-preparation.json", historical)
+        if admitted["shared_runtime"].get("hanlin_source_mode", "packages-v1") == "packages-v1":
+            preparation = runpy.run_path(str(owned_path(root, "Scripts/CI/prepare_hanlin_source_composition.py")))
+            historical = preparation["prepare"](root, admitted["shared_runtime"], report["hanlin_sdk_source"])
+            if historical is not None:
+                write(evidence / "hanlin-historical-object-preparation.json", historical)
         source_proof = shared["verify_host_sources"](root, admitted, report)
         admitted["shared_host_sources"] = source_proof
         composition = shared["project_clang_context"](root, distribution, admitted["clang_import_context"])
@@ -955,11 +969,8 @@ def prepare(root, admission_path, report, out, logged, *, variant=None, apply_pr
                       producer_runtime_absence=runtime_absence_proof(root, distribution, evidence / "swift-syntax-sdk"),
                       consumer_runtime_absence_required=True)
     if shared:
-        admitted["shared_hanlin_source_verified"] = {
-            "files": admitted["shared_host_sources"]["hanlin_files"],
-            "maktabah_revision": report["hanlin_sdk_source"]["sha"],
-            "framework_revision": admitted["hanlin_source"]["revision"],
-            "comparison": "EXACT_COMPLETE_PACKAGE_SOURCES_RESOURCES_MANIFESTS_AND_OPERATIVE_LOCKS"}
+        admitted["shared_hanlin_source_verified"] = shared["hanlin_source_enrichment"](
+            root, admitted["shared_host_sources"], report, admitted)
     else:
         # The framework contains the original Hanlin modules. Equality of a remote
         # swift-ai-sdk pin alone cannot prove equality of these local SDK sources.

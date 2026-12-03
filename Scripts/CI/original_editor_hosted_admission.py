@@ -439,7 +439,16 @@ def validate_source_qualification(config, qualification, before, after, original
     return heart
 
 
-def validate_release_qualification(config, qualification, before, after, original, values, observed, api):
+def producer_shared_configuration(root, config, api):
+    shared = config['shared_runtime']
+    if not {'hanlin_source_mode', 'host_application_source_contract'}.intersection(shared):
+        # Preserve the original absent-selector Release comparison exactly.
+        return {key: value for key, value in shared.items() if key != 'host_source_equivalence'}
+    require(root is not None, 'Selected shared application source requires its actual consumer root')
+    return api['preflight_hanlin_source'](root, config)
+
+
+def validate_release_qualification(config, qualification, before, after, original, values, observed, api, *, root=None):
     """Keep Debug source facts, Release job identity and native donor identity separate."""
     debug, context, execution, production, native = (values[key] for key in
         ('debug_qualification', 'debug_producer_context', 'release_execution', 'production_input', 'native_adoption'))
@@ -560,8 +569,7 @@ def validate_release_qualification(config, qualification, before, after, origina
             and str(production.get('run_id')) == str(config['run_id'])
             and production.get('signing_team_id') == config.get('signing_team_id')
             and production['native_source_tree'] == heart['native_qualification'].get('native_source_tree')
-            and production.get('shared_runtime') == {key: value for key, value in config['shared_runtime'].items()
-                                                    if key != 'host_source_equivalence'},
+            and production.get('shared_runtime') == producer_shared_configuration(root, config, api),
             'Committed Release input changed original observed facts outside transport paths')
     role_map = {'execution': 'release_execution', 'source_before': 'source_before', 'source_after': 'source_after',
                 'abi': 'native_adoption', 'abi_source_before': 'source_before', 'abi_execution': 'debug_producer_context'}
@@ -586,7 +594,7 @@ def validate_provenance(root, config, qualification, api):
             'Restored and independently transported SDK qualification differ')
     if config['schema'] == PRODUCTION_SCHEMA:
         values = {key: read_transported(root, config, key, api) for key in RELEASE_ROLES | {'debug_packet'}}
-        heart = validate_release_qualification(config, qualification, before, after, original, values, observed, api)
+        heart = validate_release_qualification(config, qualification, before, after, original, values, observed, api, root=root)
     else:
         heart = validate_source_qualification(config, qualification, before, after, original, api)
     retained = read_transported(root, config, 'raw_output_retention', api)
@@ -609,7 +617,9 @@ def select_admission(root, relative, api):
     path = api['owned_path'](root, relative)
     require(path.read_bytes() == subprocess.check_output(['git', 'show', 'HEAD:' + relative], cwd=root, timeout=60),
             'Hosted admission differs from its committed bytes')
-    validate_configuration(api['read_json'](path))
+    config = api['read_json'](path)
+    validate_configuration(config)
+    api['preflight_hanlin_source'](root, config)
     return path
 
 

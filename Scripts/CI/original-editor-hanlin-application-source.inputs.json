@@ -1,0 +1,24 @@
+{
+  "schema": "otzaria.shared-editor-hanlin-application-source/1",
+  "bindingStatus": "UNBOUND_ORIGINAL_PRODUCER_HANDOFF_REQUIRED",
+  "scope": "EXACT_COMPLETE_APPLICATION_PROOF_AND_ORIGINAL_SHARED_COMPILED_SOURCE",
+  "mode": "application-v1",
+  "consumerAPI": {
+    "path": "Scripts/CI/runtime27_hanlin_source.py",
+    "sha256": "5902235cdd0ec04e3df8afd27057878b29ffdc05b2717ed1e4956c5d36212829"
+  },
+  "application": null,
+  "applicationProofSHA256": null,
+  "producer": null,
+  "compiledSourceInventory": null,
+  "producerOwnershipSHA256": null,
+  "originalPackageLockSHA256": null,
+  "nativeAcceptance": false,
+  "remainingBindings": [
+    "Actual authenticated original managed installation and complete proof for the selected source-v1 or package-graph-v1 contract.",
+    "PRO-02 matching original editor producer source/tree/run/attempt and immutable archive, export, qualification, original source and Hanlin snapshot hashes.",
+    "Complete original compiled-source map membership/digest and entire original shared-runtime ownership receipt, including original module, binary, dependency and Clang checks.",
+    "Actual same-source, same-profile source/layout and operative lock equality. No historical 38d/9bc or 9565 receipt is promoted.",
+    "Root review and explicit committed consumer admission selector. UD PRO-03 retains shared merging/publication and original owners retain all producer work."
+  ]
+}

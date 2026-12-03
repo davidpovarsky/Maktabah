@@ -10,10 +10,11 @@ from pathlib import Path
 import plistlib
 import re
 import shlex
+import runpy
 
 from original_editor_host_clang_context import bounded_file, digest, host_module_inventory, modules, require
 from original_editor_clang_imports import read_clang_imports
-from original_editor_hanlin_source_composition import read_source_review, verify_source_composition
+from original_editor_hanlin_source_composition import read_source_review, verify_source_composition, original
 import original_editor_current_hosted_ownership as current_ownership
 
 RUNTIME = 'OriginalEditorSharedFirebase'
@@ -43,6 +44,37 @@ CLANG_PODS = {
 HANLIN_ROOTS = ('Packages/HanlinAgentSDK/', 'Packages/HanlinPlatform/', 'Packages/HanlinPresentationSDK/')
 POD_XCCONFIG = 'Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS.debug.xcconfig'
 SWIFT_POD_MODULES = ('FirebaseCoreInternal', 'Promises')
+
+
+def application_reader(root):
+    """Authenticate the new consumer reader using the existing committed-byte route."""
+    root = Path(root).resolve(strict=True)
+    name = 'Scripts/CI/original_editor_hanlin_application_source.py'
+    path = root / name
+    require(path.is_file() and not path.is_symlink() and path.resolve() == path,
+            'Shared application reader is missing or aliased')
+    require(path.read_bytes() == original.git(root, 'show', 'HEAD:' + name),
+            'Shared application reader differs from its committed source')
+    return runpy.run_path(str(path))
+
+
+def application_preflight(root, config):
+    return application_reader(root)['producer_shared_configuration'](root, config)
+
+
+def hanlin_source_enrichment(root, source, report, admitted):
+    mode = admitted['shared_runtime'].get('hanlin_source_mode', 'packages-v1')
+    require(mode in ('packages-v1', 'application-v1'), 'Unknown admitted shared Hanlin source mode')
+    if mode == 'application-v1':
+        return application_reader(root)['enrichment'](source, report, admitted)
+    require('host_application_source_contract' not in admitted['shared_runtime']
+            and report['hanlin_sdk_source'].get('mode') != 'application-v1'
+            and 'revision' not in report['hanlin_sdk_source'],
+            'Application proof cannot use legacy shared enrichment')
+    return {'files': source['hanlin_files'],
+            'maktabah_revision': report['hanlin_sdk_source']['sha'],
+            'framework_revision': admitted['hanlin_source']['revision'],
+            'comparison': 'EXACT_COMPLETE_PACKAGE_SOURCES_RESOURCES_MANIFESTS_AND_OPERATIVE_LOCKS'}
 
 
 def validate_provider(root, config, qualification, admitted):
@@ -88,7 +120,15 @@ def validate_provider(root, config, qualification, admitted):
     equivalence = shared.get('host_source_equivalence')
     equivalence = read_source_review(root, equivalence, shared['hanlin_revision']) if equivalence is not None else None
     current_proof = current_ownership.distribution_proof(config, owner, admitted, distribution) if current else None
+    source_mode = shared.get('hanlin_source_mode', 'packages-v1')
+    require(source_mode in ('packages-v1', 'application-v1'), 'Unknown shared Hanlin source mode')
+    application = (application_reader(root)['validate_provider'](root, config, qualification, admitted)
+                   if source_mode == 'application-v1' else None)
+    require(source_mode != 'packages-v1' or 'host_application_source_contract' not in shared,
+            'Application contract cannot use legacy shared source admission')
     return {'schema': 1, 'producer_identity': identity, 'ownership': owner,
+            **({'hanlin_source_mode': 'application-v1', 'host_application_source_contract': application}
+               if application is not None else {}),
             **({'host_source_equivalence': equivalence} if equivalence is not None else {}),
             'host_products': PRODUCTS, 'host_pod_versions': shared['host_pod_versions'],
             **({'implementation_modules': list(implementations), current_ownership.FIELD: current_proof}
@@ -101,7 +141,16 @@ def validate_provider(root, config, qualification, admitted):
 def verify_host_sources(root, admitted, report):
     shared = admitted['shared_runtime']
     owner = shared['ownership']
-    host_files, hanlin_identity = verify_source_composition(root, shared, report['hanlin_sdk_source'])
+    source_mode = shared.get('hanlin_source_mode', 'packages-v1')
+    require(source_mode in ('packages-v1', 'application-v1'), 'Unknown admitted shared source mode')
+    if source_mode == 'application-v1':
+        host_files, hanlin_identity = application_reader(root)['verify_application_sources'](root, admitted, report)
+    else:
+        require('host_application_source_contract' not in shared
+                and report['hanlin_sdk_source'].get('mode') != 'application-v1'
+                and 'revision' not in report['hanlin_sdk_source'],
+                'Application proof cannot enter the legacy source composition')
+        host_files, hanlin_identity = verify_source_composition(root, shared, report['hanlin_sdk_source'])
     locks = {}
     for name in [
         'Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved',
