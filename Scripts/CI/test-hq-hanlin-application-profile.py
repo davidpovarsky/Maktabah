@@ -7,6 +7,7 @@ boundary is replaced with constructed installed-receipt data. These controls
 qualify dispatch and receipt rejection, not the physical SDK or its installer.
 """
 import copy
+from contextlib import contextmanager
 import hashlib
 import importlib.util
 import json
@@ -279,6 +280,204 @@ class HQApplicationProfile(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "original check failed"):
                 HQ.prepare_original_hanlin(self.config, self.report)
         self.assertNotIn("hanlin_sdk_source", self.report)
+
+
+    @contextmanager
+    def reviewed_routing_fixture(self, selection="source-v1", *, omitted=False,
+                                 graph_protocol=False, wrong_path=False,
+                                 wrong_hash=False, wrong_schema=False,
+                                 marker_drift=False, preflight_drift=False):
+        """Original loaders/CLI with an explicitly constructed admission record.
+
+        Only a positive graph reader and the installed check are doubled. The
+        pending graph uses its unchanged Git-backed reader. The fixture review
+        digest is rebound solely in the loaded original guard, never production.
+        """
+        import runpy
+        import types
+
+        def load(path, name):
+            spec = importlib.util.spec_from_file_location(name, path)
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            return module
+
+        original = load(self.root / HELPER_PATH, "hq_routing_original_helper")
+        for name in ("final_integration_source.py", "reviewed_composed_notebook_vendor.py",
+                     "prepare-hanlin-sdk.py"):
+            self.write("Scripts/CI/" + name, (HERE / name).read_bytes())
+        review_path = "Scripts/CI/reviewed-composed-hanlin99-vendor.inputs.json"
+        review = json.loads((HERE / Path(review_path).name).read_bytes())
+        if omitted:
+            review["application"].pop("application_contract", None)
+        else:
+            review["application"]["application_contract"] = selection
+        selected = "source-v1" if omitted else selection
+        graph_contract = copy.deepcopy(self.contract)
+        graph_contract["schema"] = original.GRAPH_SCHEMA
+        graph_raw = (json.dumps(graph_contract, sort_keys=True) + "\n").encode()
+        if not graph_protocol:
+            graph_raw = (HERE / Path(original.GRAPH_CONTRACT).name).read_bytes()
+        self.write(original.GRAPH_CONTRACT, graph_raw)
+        if selected == "package-graph-v1":
+            review["application"]["contract"] = {
+                "path": original.CONTRACT if wrong_path else original.GRAPH_CONTRACT,
+                "sha256": "0" * 64 if wrong_hash else checksum(graph_raw)}
+        review_raw = (json.dumps(review, sort_keys=True) + "\n").encode()
+        self.write(review_path, review_raw)
+        self.git("add", "Scripts")
+        self.git("-c", "user.name=HQ routing fixture", "-c", "user.email=hq-routing@localhost",
+                 "-c", "commit.gpgSign=false", "-c", "core.hooksPath=/dev/null",
+                 "commit", "--quiet", "--allow-empty", "-m", "Constructed reviewed-routing fixture")
+        binding = load(self.root / "Scripts/CI/final_integration_source.py", "hq_routing_binding")
+        composed = load(self.root / "Scripts/CI/reviewed_composed_notebook_vendor.py",
+                        "hq_routing_composed_guard")
+        reference = {"manifest": review_path, "sha256": checksum(review_raw)}
+        output = copy.deepcopy(self.receipt)
+        if graph_protocol:
+            output["schema"] = original.SCHEMA if wrong_schema else original.GRAPH_SCHEMA
+            output["contractSHA256"] = checksum(graph_raw)
+        self.output = output
+        self.seal_marker(output)
+        self.config["application_source_sha"] = review["migration_source"]
+        self.report = {"reviewed_vendor_source": {
+            "hanlin_source_mode": "application-v1",
+            "application_source_sha": self.config["application_source_sha"],
+            "manifest": reference["manifest"], "manifest_sha256": reference["sha256"],
+            "original_hanlin_application": copy.deepcopy(output)}}
+        if preflight_drift:
+            self.report["reviewed_vendor_source"]["original_hanlin_application"][
+                "inventory"]["Fixture.swift"]["bytes"] = 1
+        self.calls = []
+        self.routing_number = getattr(self, "routing_number", 0) + 1
+        self.out = self.root / ("build/routing-" + str(self.routing_number))
+        self.out.mkdir()
+        original_run_path = runpy.run_path
+        cli = original_run_path(str(self.root / "Scripts/CI/prepare-hanlin-sdk.py"))
+        inspection = types.ModuleType("hanlin_application_source")
+
+        def inspect(*args, **kwargs):
+            if marker_drift:
+                changed = copy.deepcopy(output)
+                changed["inventory"]["Fixture.swift"]["bytes"] = 1
+                self.seal_marker(changed)
+            return copy.deepcopy(output)
+
+        inspection.prepare_application = mock.Mock(side_effect=inspect)
+
+        def original_cli_output(argv, name, report):
+            self.calls.append((list(argv), name))
+            with mock.patch.object(sys, "argv", argv[1:]), \
+                    mock.patch.dict(sys.modules, {"hanlin_application_source": inspection}):
+                cli["main"]()
+
+        def route_module(path, *args, **kwargs):
+            if Path(path) == self.root / "Scripts/CI/final_integration_source.py":
+                return vars(binding)
+            if Path(path) == self.root / HELPER_PATH:
+                return vars(original)
+            return original_run_path(path, *args, **kwargs)
+
+        graph_patch = (mock.patch.object(original, "read_graph_contract",
+                                        return_value=(graph_contract, graph_raw))
+                       if graph_protocol else mock.patch.object(
+                           original, "read_graph_contract", wraps=original.read_graph_contract))
+        with mock.patch.object(composed, "APPLICATION_REVIEW_SHA256", reference["sha256"]), \
+                mock.patch.object(composed, "APPLICATION_REFERENCE", reference), \
+                mock.patch.object(binding, "composed_vendor_module", return_value=vars(composed)), \
+                mock.patch.object(original, "read_contract", wraps=original.read_contract) as legacy, \
+                graph_patch as graph, \
+                mock.patch.object(HQ.runpy, "run_path", side_effect=route_module), \
+                mock.patch.object(HQ, "ROOT", self.root), mock.patch.object(HQ, "OUT", self.out), \
+                mock.patch.object(HQ, "logged", side_effect=original_cli_output):
+            yield output, inspection.prepare_application, legacy, graph
+
+    def test_reviewed_graph_forwards_reader_cli_and_distinct_reuse_checks(self):
+        with self.reviewed_routing_fixture("package-graph-v1", graph_protocol=True) as values:
+            output, inspect, legacy, graph = values
+            HQ.prepare_original_hanlin(self.config, self.report)
+            before = copy.deepcopy(self.report["hanlin_sdk_source"])
+            HQ.prepare_original_hanlin(self.config, self.report, verify_only=True,
+                                       audit_context="prepared-reuse")
+            HQ.prepare_original_hanlin(self.config, self.report, verify_only=True)
+            self.assertEqual(self.report["hanlin_sdk_source"], before)
+            self.assertEqual(before, output)
+            self.assertEqual([Path(argv[argv.index("--output") + 1]).name for argv, _ in self.calls],
+                             ["hanlin-sdk-inputs.json", "hanlin-sdk-inputs-before-reuse.json",
+                              "hanlin-sdk-inputs-after.json"])
+            legacy.assert_not_called()
+            self.assertEqual(graph.call_count, 3)
+            self.assertEqual(inspect.call_count, 3)
+            for argv, _ in self.calls:
+                self.assertEqual(argv[-2:], ["--application-contract", "package-graph-v1"])
+                self.assertIn("--verify-only", argv)
+            for call in inspect.call_args_list:
+                self.assertEqual(call.args, (self.root, self.contract["revision"]))
+                self.assertEqual(call.kwargs, {"source": None, "cache": None, "source_cache": None,
+                    "check": True, "contract_only": False, "application_contract": "package-graph-v1"})
+
+    def test_reviewed_default_and_source_keep_original_cli_default(self):
+        for omitted in (True, False):
+            with self.subTest(omitted=omitted), self.reviewed_routing_fixture(
+                    "source-v1", omitted=omitted) as values:
+                output, inspect, legacy, graph = values
+                HQ.prepare_original_hanlin(self.config, self.report)
+                self.assertEqual(self.report["hanlin_sdk_source"], output)
+                legacy.assert_called_once_with(self.root)
+                graph.assert_not_called()
+                self.assertNotIn("--application-contract", self.calls[0][0])
+                self.assertEqual(self.calls[0][0][-3:], ["--mode", "application-v1", "--verify-only"])
+                self.assertNotIn("application_contract", inspect.call_args.kwargs)
+
+    def test_reviewed_pending_graph_uses_original_refusal_before_cli(self):
+        # The baseline ignores this authenticated selector and succeeds through
+        # the real legacy reader plus constructed installed-check output. The
+        # candidate must instead reach the unchanged original pending reader.
+        with self.reviewed_routing_fixture("package-graph-v1") as values:
+            _, inspect, legacy, graph = values
+            with self.assertRaisesRegex(ValueError, "contract is unbound"):
+                HQ.prepare_original_hanlin(self.config, self.report)
+            legacy.assert_not_called()
+            graph.assert_called_once_with(self.root)
+            inspect.assert_not_called()
+            self.assertEqual(self.calls, [])
+            self.assertNotIn("hanlin_sdk_source", self.report)
+
+    def test_reviewed_unknown_selection_refuses_before_reader_or_cli(self):
+        for selection in (None, "packages-v1", "package-graph", 1, []):
+            with self.subTest(selection=selection), self.reviewed_routing_fixture(selection) as values:
+                _, inspect, legacy, graph = values
+                with self.assertRaisesRegex(RuntimeError, "Unknown explicit composed application contract"):
+                    HQ.prepare_original_hanlin(self.config, self.report)
+                legacy.assert_not_called()
+                graph.assert_not_called()
+                inspect.assert_not_called()
+                self.assertEqual(self.calls, [])
+
+    def test_reviewed_contract_path_and_hash_are_not_overridden(self):
+        for changes, message in (({"wrong_path": True}, "contract path differs"),
+                                 ({"wrong_hash": True}, "contract differs from its reviewed binding")):
+            with self.subTest(changes=changes), self.reviewed_routing_fixture(
+                    "package-graph-v1", graph_protocol=True, **changes) as values:
+                _, inspect, _, _ = values
+                with self.assertRaisesRegex(RuntimeError, message):
+                    HQ.prepare_original_hanlin(self.config, self.report)
+                inspect.assert_not_called()
+                self.assertEqual(self.calls, [])
+
+    def test_reviewed_graph_receipt_schema_marker_and_preflight_match(self):
+        cases = (({"wrong_schema": True}, "complete original application installation"),
+                 ({"marker_drift": True}, "differs from the original managed"),
+                 ({"preflight_drift": True}, "authenticated Vendor source preflight"))
+        for changes, message in cases:
+            with self.subTest(changes=changes), self.reviewed_routing_fixture(
+                    "package-graph-v1", graph_protocol=True, **changes) as values:
+                _, inspect, _, _ = values
+                with self.assertRaisesRegex(RuntimeError, message):
+                    HQ.prepare_original_hanlin(self.config, self.report)
+                inspect.assert_called_once()
+                self.assertNotIn("hanlin_sdk_source", self.report)
+
 
 
 if __name__ == "__main__":

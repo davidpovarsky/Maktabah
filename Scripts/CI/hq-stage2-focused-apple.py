@@ -312,9 +312,41 @@ def prepare_original_hanlin(config, report, *, verify_only=False, audit_context=
     command = [sys.executable, "Scripts/CI/prepare-hanlin-sdk.py",
                "--sha", config["hanlin_gitlink"], "--output", str(proof)]
     application = None
+    reviewed_application = None
     if mode == "application-v1":
+        # The existing source preflight authenticates this exact Vendor review.
+        # Its explicit selector is the authority; no second build-input selector
+        # or schema-based inference is introduced.
+        selection = "source-v1"
+        vendor = report.get("reviewed_vendor_source")
+        if vendor is not None:
+            require(isinstance(vendor, dict)
+                    and vendor.get("hanlin_source_mode") == "application-v1"
+                    and isinstance(config.get("application_source_sha"), str)
+                    and re.fullmatch(r"[a-f0-9]{40}", config["application_source_sha"])
+                    and vendor.get("application_source_sha") == config["application_source_sha"],
+                    "HQ application review differs from its authenticated source preflight")
+            binding = runpy.run_path(str(ROOT / "Scripts/CI/final_integration_source.py"))
+            composed = binding["composed_vendor_module"]()
+            review = composed["load_application_review"](ROOT, {
+                "manifest": vendor.get("manifest"),
+                "sha256": vendor.get("manifest_sha256")}, binding)
+            reviewed_application = review["application"]
+            selection = composed["application_contract_selection"](reviewed_application, binding)
+            verifier = reviewed_application["verifier"]
+            require(verifier["path"] == "Scripts/CI/hanlin_application_source.py"
+                    and hashlib.sha256(binding["committed_bytes"](
+                        ROOT, verifier["path"])).hexdigest() == verifier["sha256"],
+                    "HQ original application verifier differs from its reviewed binding")
         application = runpy.run_path(str(ROOT / "Scripts/CI/hanlin_application_source.py"))
-        contract, contract_raw = application["read_contract"](ROOT)
+        if reviewed_application is not None:
+            selected_path = application["CONTRACT"] if selection == "source-v1" else application["GRAPH_CONTRACT"]
+            require(reviewed_application["contract"]["path"] == selected_path,
+                    "HQ application contract path differs from its reviewed selection")
+        contract, contract_raw = application["selected_application_contract"](ROOT, selection)
+        if reviewed_application is not None:
+            require(application["digest"](contract_raw) == reviewed_application["contract"]["sha256"],
+                    "HQ selected application contract differs from its reviewed binding")
         profile = application["qualified_profile"](contract)
         require(config["hanlin_gitlink"] == contract["revision"],
                 "HQ Hanlin pin differs from the committed application contract")
@@ -326,6 +358,8 @@ def prepare_original_hanlin(config, report, *, verify_only=False, audit_context=
         # HQ consumes a managed installation. It never starts the full-source
         # installer or its network/cache preparation as an implicit build step.
         command.extend(("--mode", "application-v1", "--verify-only"))
+        if selection != "source-v1":
+            command.extend(("--application-contract", selection))
     elif verify_only:
         command.append("--verify-only")
     logged(command, "hanlin-sdk" + suffix + ".log", report)
@@ -336,7 +370,7 @@ def prepare_original_hanlin(config, report, *, verify_only=False, audit_context=
         require(isinstance(evidence, dict) and evidence == retained,
                 "HQ Hanlin proof differs from the original managed installation inventory")
         expected = {
-            "schema": application["SCHEMA"], "mode": "application-v1",
+            "schema": contract["schema"], "mode": "application-v1",
             "repository": contract["repository"], "revision": contract["revision"],
             "tree": contract["tree"], "packageName": contract["packageName"],
             "products": contract["products"], "contractSHA256": application["digest"](contract_raw),
@@ -357,6 +391,9 @@ def prepare_original_hanlin(config, report, *, verify_only=False, audit_context=
             require(evidence.get(field) == application["digest"](
                         application["regular_bytes"](application["owned_path"](checkout, name))),
                     "HQ Hanlin proof differs from its original installation receipts")
+        if reviewed_application is not None:
+            require(evidence == vendor.get("original_hanlin_application"),
+                    "HQ Hanlin proof differs from its authenticated Vendor source preflight")
     if verify_only:
         require(evidence == report["hanlin_sdk_source"], "Original Hanlin source changed during Apple compilation")
     else:
