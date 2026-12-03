@@ -1,0 +1,18 @@
+{
+  "schema": "otz-final05-text-only-provider-localization/1",
+  "baseSource": "1f969b83477f00941702e995ff82ffd66324a069",
+  "originalBlob": "7071b06408bae29dd9ef9e3ff54ecfdc3de139ca",
+  "existingKeys": 815,
+  "addedKeys": [
+    "This model supports text only. Book access, tools, skills and MCP are unavailable for this connection.",
+    "Remove the attached tools or skills to send with this model.",
+    "This model cannot use book access. Turn off book access and connect again."
+  ],
+  "allExistingEntriesAndRawPrefixPreserved": true,
+  "totalKeys": 818,
+  "consumer": "Original model capability correction in existing OtzariaHanlinChatSession/OtzariaHanlinChatView; public PR25",
+  "validation": "JSON parsed and exact three additions; each old value preserved",
+  "nativeAppBuild": false,
+  "stringSymbols81Reuse": false,
+  "remainingGate": "Current Xcode resource generation and native localized text-only model/consent UI"
+}
