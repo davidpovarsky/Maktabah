@@ -277,7 +277,7 @@ def verify_build_inputs(before, after, review, gate, system):
 # Explicit full-application successor. The earlier public routes and predicates
 # above retain their original contracts and source/native acceptance scope.
 APPLICATION_REVIEW_PATH = "Scripts/CI/reviewed-composed-hanlin99-vendor.inputs.json"
-APPLICATION_REVIEW_SHA256 = "b4b3c9e2e539759cac0914ca892cb21089e239969f56baf19ac74ce9ec7a3bce"
+APPLICATION_REVIEW_SHA256 = "77039dc0a917dacf88fe11ed9dc30ce87376507033a693eef19188f62946f5a0"
 APPLICATION_REFERENCE = {"manifest": APPLICATION_REVIEW_PATH,
                          "sha256": APPLICATION_REVIEW_SHA256}
 APPLICATION_BASE = "918fb34d8ff31722ae1d3ac1c8e341f99b327bde"

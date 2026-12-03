@@ -25,7 +25,7 @@ CONTRACT = "Scripts/CI/hanlin-application-source.inputs.json"
 GRAPH_SCHEMA = "maktabah-hanlin-original-application-package-graph-v1"
 GRAPH_CONTRACT = "Scripts/CI/hanlin-application-package-graph.inputs.json"
 GRAPH_INPUTS = frozenset((
-    "AI_HLY/Downstream/RuntimeCore/Node/Native/Package.swift",
+    "AI_HLY/Downstream/RuntimeCore/Node/Package.swift",
     "Packages/HanlinAgentSDK/Package.swift",
     "Packages/HanlinAppExtensionsSDK/Package.swift",
     "Packages/HanlinExpoNativeAPI/Artifacts/Package.swift",
@@ -54,8 +54,8 @@ GRAPH_INPUTS = frozenset((
 ))
 # These are the retained original package owners, not replacement modules.
 GRAPH_PACKAGES = {
-    "AI_HLY/Downstream/RuntimeCore/Node/Native": (
-        "native", "HanlinNodeBridge", ("HanlinNodeBridge",)),
+    "AI_HLY/Downstream/RuntimeCore/Node": (
+        "node", "HanlinNodeBridge", ("HanlinNodeBridge",)),
     "Packages/HanlinExpoNativeAPI/Artifacts": (
         "artifacts", "HanlinExpoLibffi", ("Libffi",)),
     "Packages/HanlinExpoNativeAPI/Sources": (
@@ -65,10 +65,10 @@ GRAPH_PACKAGES = {
 }
 GRAPH_LOCAL_EDGES = frozenset((
     (".", "sources", "HanlinExpoNativeCore", "Packages/HanlinExpoNativeAPI/Sources"),
-    (".", "native", "HanlinNodeBridge", "AI_HLY/Downstream/RuntimeCore/Node/Native"),
+    (".", "node", "HanlinNodeBridge", "AI_HLY/Downstream/RuntimeCore/Node"),
     ("Packages/HanlinExpoNativeAPI/Sources", "artifacts", "HanlinExpoLibffi",
      "Packages/HanlinExpoNativeAPI/Artifacts"),
-    ("AI_HLY/Downstream/RuntimeCore/Node/Native", "nodemobile", "HanlinNodeMobileBinary",
+    ("AI_HLY/Downstream/RuntimeCore/Node", "nodemobile", "HanlinNodeMobileBinary",
      "Vendor/NodeMobile"),
 ))
 DESTINATION = "Vendor/HanlinSDK"
