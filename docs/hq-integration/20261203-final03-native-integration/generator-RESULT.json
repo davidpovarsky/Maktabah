@@ -1,0 +1,71 @@
+{
+  "head": "8f4fb8628cb6141ceb22cf172172ef2bb56b5d6c",
+  "inputs": {
+    "Scripts/CI/system-integration-targets.py": "264426b15f8fd025c5210ba4a857ecb829f7009f16522c159da2977f647bd488",
+    "Scripts/CI/system-integration-project.py": "845b3d94873e9efab2c4d001bb7bc5081adc67e347d9d05d7bb71db46ad4a124",
+    "Source/ChavrusaText/SystemIntegration/Targets/targets.json": "0bf91634a0c2e1e1c1a71898100ff09787c6c9dc1e55ca6eeab9f7fa72d3d9b6",
+    "Source/ChavrusaText/SystemIntegration/Targets/engine-sources.txt": "dc72a94f4974dbfb3e75f5775a8465d0281b348d3e9a99fca446a37f78bfa9b1"
+  },
+  "argv": [
+    "python3",
+    "Scripts/CI/system-integration-targets.py"
+  ],
+  "pid": 3982663,
+  "rc": 0,
+  "reason": "completed",
+  "seconds": 50.490708112716675,
+  "output": "{\"targets\": [\"MaktabahSystemIntents\", \"MaktabahAction\", \"MaktabahSpotlightPreview\", \"MaktabahShare\"], \"engineSourceCount\": 153, \"nativeBuild\": \"NOT_RUN_BY_PROJECT_GENERATOR\"}\n",
+  "errors": "",
+  "artifacts": [
+    {
+      "path": "Maktabah.xcodeproj/project.pbxproj",
+      "sha256": "4ffc402d3b540434905b0365231b40a7712946a43fc850a0627cd4401c6c6f1b",
+      "bytes": 1043436
+    },
+    {
+      "path": "Maktabah.xcodeproj/xcshareddata/xcschemes/Maktabah-iOS.xcscheme",
+      "sha256": "b2b0938a3f0e7d2e119fdb4624273725b6ae22f37a2a97db0534c17fa104176c",
+      "bytes": 3943
+    },
+    {
+      "path": "Maktabah.xcodeproj/xcshareddata/xcschemes/MaktabahShare.xcscheme",
+      "sha256": "6dd0d648bd7211c2dd4f9fd934937ba312f2ccf751ab445c062519c8406c654d",
+      "bytes": 742
+    },
+    {
+      "path": "Maktabah.xcodeproj/xcshareddata/xcschemes/Maktabah.xcscheme",
+      "sha256": "d16780bbf0a642ff52fea6ff0bd1763c6f9bb3520c9344e604f60bb69c5a4b7b",
+      "bytes": 3856
+    },
+    {
+      "path": "Maktabah.xcodeproj/xcshareddata/xcschemes/MaktabahWidgetExtension.xcscheme",
+      "sha256": "82bd50d76fd01b009ce45a3ff4a4b41eb4a11258a5997ac99e7bb7c451107d9e",
+      "bytes": 5183
+    },
+    {
+      "path": "Maktabah.xcodeproj/xcshareddata/xcschemes/MaktabahSystemIntents.xcscheme",
+      "sha256": "c38dec31056328edbe393d50613fc0d9752345f3b7f2fc321f9d9f8f0b78cd8a",
+      "bytes": 758
+    },
+    {
+      "path": "Maktabah.xcodeproj/xcshareddata/xcschemes/Maktabah-Direct.xcscheme",
+      "sha256": "619f2f059534ac1a4bec4f83e2c00c344f569d83f96189bcde6a845f2c34efee",
+      "bytes": 3337
+    },
+    {
+      "path": "Maktabah.xcodeproj/xcshareddata/xcschemes/MaktabahAction.xcscheme",
+      "sha256": "b7db3c5816b0cb50c2b219d421f770c72ee2f7b86a7921cfbb301729e4d41984",
+      "bytes": 744
+    },
+    {
+      "path": "Maktabah.xcodeproj/xcshareddata/xcschemes/MaktabahSpotlightPreview.xcscheme",
+      "sha256": "0d921e0911868ebf616f049f3a9e0abd2ce1558eac0a866cc7988553e821c8bf",
+      "bytes": 764
+    },
+    {
+      "path": "Maktabah.xcodeproj/xcshareddata/xcschemes/Maktabah-iOSNativeTests.xcscheme",
+      "sha256": "4459c74b79d69719568368712fe38d16b0803bd6e92befe08a281ba72be91787",
+      "bytes": 1976
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "head": "8f4fb8628cb6141ceb22cf172172ef2bb56b5d6c",
+  "inputs": {
+    "Scripts/CI/system-integration-targets.py": "264426b15f8fd025c5210ba4a857ecb829f7009f16522c159da2977f647bd488",
+    "Scripts/CI/system-integration-project.py": "845b3d94873e9efab2c4d001bb7bc5081adc67e347d9d05d7bb71db46ad4a124",
+    "Source/ChavrusaText/SystemIntegration/Targets/targets.json": "0bf91634a0c2e1e1c1a71898100ff09787c6c9dc1e55ca6eeab9f7fa72d3d9b6",
+    "Source/ChavrusaText/SystemIntegration/Targets/engine-sources.txt": "dc72a94f4974dbfb3e75f5775a8465d0281b348d3e9a99fca446a37f78bfa9b1"
+  },
+  "argv": [
+    "python3",
+    "Scripts/CI/system-integration-targets.py"
+  ],
+  "pid": 3982663,
+  "at": 1796332232.5156457
+}
