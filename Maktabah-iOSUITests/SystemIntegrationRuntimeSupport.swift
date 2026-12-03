@@ -43,6 +43,7 @@ struct SystemIntegrationRuntimeInput: Decodable {
         let previewText: String
         let categoryQuery: String
         let categoryLabel: String
+        let categorySourcePath: [String]
         let categoryScopeIdentifier: String
         let categoryDescendantIdentifier: String
         let excludedRootIdentifiers: [String]
@@ -123,7 +124,8 @@ class SystemIntegrationRuntimeBase: MaktabahUITestBase {
     private(set) var runtimeInput: SystemIntegrationRuntimeInput?
 
     @MainActor
-    func prepareRuntime() throws -> SystemIntegrationRuntimeInput {
+    func prepareRuntime(beforeHostTermination: (@MainActor (SystemIntegrationRuntimeInput) throws -> Void)? = nil)
+        throws -> SystemIntegrationRuntimeInput {
         let input = try SystemIntegrationRuntimeInput.load()
         runtimeInput = input
         // Each selector owns its foreign test page. Terminate a prior failed
@@ -142,6 +144,7 @@ class SystemIntegrationRuntimeBase: MaktabahUITestBase {
         XCTAssertTrue(app.otherElements["library-column"].waitForExistence(timeout: 60),
             "Require the original source-ready library after normal bootstrap.")
         _ = try SystemIntegrationOriginalStore(input: input).publishedDatabaseURL()
+        try beforeHostTermination?(input)
         app.terminate()
         XCTAssertTrue(app.wait(for: .notRunning, timeout: 10))
         captureSystemState("before-cold-system-invocation")
