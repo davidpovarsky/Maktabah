@@ -1,0 +1,21 @@
+{
+  "command": [
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+    "-swift-version",
+    "6",
+    "-parse-as-library",
+    "-whole-module-optimization",
+    "-emit-object",
+    "-emit-module",
+    "-module-name",
+    "HanlinMiniAppsBridge",
+    "-emit-module-path",
+    "/mnt/development/projects/worktrees/Maktabah-otz-final05-experiences-20261203/build/otz-final05-miniapps-utf8-20261203/bridge-products/HanlinMiniAppsBridge.swiftmodule",
+    "/mnt/development/projects/agent-workspaces/Maktabah-otz-pro03-hanlin-application99-20261203/Vendor/HanlinSDK/Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppBridgeStore.swift",
+    "/mnt/development/projects/agent-workspaces/Maktabah-otz-pro03-hanlin-application99-20261203/Vendor/HanlinSDK/Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppContracts.swift",
+    "/mnt/development/projects/agent-workspaces/Maktabah-otz-pro03-hanlin-application99-20261203/Vendor/HanlinSDK/Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppPreferences.swift",
+    "-o",
+    "/mnt/development/projects/worktrees/Maktabah-otz-final05-experiences-20261203/build/otz-final05-miniapps-utf8-20261203/bridge-products/HanlinMiniAppsBridge.o"
+  ],
+  "exit": 0
+}

@@ -63,8 +63,8 @@ enum OtzariaMiniAppsPersistence {
                 guard var current = try read(id: id, connection: connection),
                       current.ckRecordId == document.annotationUUID,
                       current.bkId == document.bookID, current.contentId == document.contentID,
-                      current.createdAt == document.createdAt, current.context == document.context,
-                      current.note == document.originalNote else {
+                      current.createdAt == document.createdAt, document.matchesSourceContext(current.context),
+                      document.matchesOriginalNote(current.note) else {
                     throw OtzariaMiniAppsError.changedDocument
                 }
                 // Recheck the original rich-body ledger inside the same result
@@ -201,8 +201,8 @@ enum OtzariaMiniAppsPersistence {
                   let current = try read(id: id, connection: connection),
                   current.ckRecordId == document.annotationUUID,
                   current.bkId == document.bookID, current.contentId == document.contentID,
-                  current.createdAt == document.createdAt, current.context == document.context,
-                  current.note.map({ Array($0.utf8) }) == document.originalNote.map({ Array($0.utf8) }) else {
+                  current.createdAt == document.createdAt, document.matchesSourceContext(current.context),
+                  document.matchesOriginalNote(current.note) else {
                 throw OtzariaMiniAppsError.changedDocument
             }
             try connection.lifetime.requireCurrent()

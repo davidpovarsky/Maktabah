@@ -322,7 +322,7 @@ final class OtzariaMiniAppsCoordinator {
             let editor = document.editorID.flatMap { editors[$0] }.flatMap {
                 $0.currentText() == nil ? nil : $0
             }
-            if let current = editor?.currentText(), current != document.draftNote {
+            if let current = editor?.currentText(), !document.matchesDraftNote(current) {
                 throw OtzariaMiniAppsError.changedDocument
             }
             let attachments = try retainAttachments(result, store: store)

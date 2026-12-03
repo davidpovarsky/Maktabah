@@ -43,6 +43,25 @@ struct OtzariaMiniAppsDocument: Codable, Equatable, Sendable {
         return try JSONDecoder().decode(Self.self, from: data)
     }
 
+    /// Captured offsets and receipts belong to the original bytes. Swift's
+    /// canonical Unicode equality must not authorize overwriting a later edit.
+    func matchesOriginalNote(_ current: String?) -> Bool {
+        switch (originalNote, current) {
+        case (nil, nil): return true
+        case let (.some(expected), .some(actual)):
+            return expected.utf8.elementsEqual(actual.utf8)
+        default: return false
+        }
+    }
+
+    func matchesDraftNote(_ current: String) -> Bool {
+        draftNote.utf8.elementsEqual(current.utf8)
+    }
+
+    func matchesSourceContext(_ current: String) -> Bool {
+        context.utf8.elementsEqual(current.utf8)
+    }
+
     func editedText(_ result: MiniAppResult, attachmentURLs: [UUID: URL] = [:]) throws -> String {
         let items = try result.items.map { item -> MiniAppContent in
             if let text = item.text { return .init(kind: .text, text: text) }
