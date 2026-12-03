@@ -18,7 +18,14 @@
     "Source/Otzaria/Bootstrap/OtzariaDatabaseStorage.swift",
     "Source/LibraryBackend/LibraryTextSectionWindow.swift",
     "Source/SefariaEmbedded/Runtime/SefariaEmbeddedSharedStorage.swift",
-    "Source/LibraryBackend/LibraryCatalogCategoryIdentity.swift"
+    "Source/LibraryBackend/LibraryCatalogCategoryIdentity.swift",
+    "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightLibraryIdentity.swift",
+    "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightCatalogProjection.swift",
+    "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightProjectionStore.swift",
+    "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightLibraryStorage.swift",
+    "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightCatalogIndexer.swift",
+    "Source/ChavrusaText/SystemIntegration/Spotlight/Routing/SpotlightCatalogDestination.swift",
+    "Source/ChavrusaText/SystemIntegration/Spotlight/Routing/SpotlightNativeObservationWaiter.swift"
   ],
   "appResources": [
     "Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings"

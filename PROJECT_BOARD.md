@@ -283,3 +283,10 @@ The Library query binding now includes the original 29d99 canonical category pre
 - On parent5fcb6aff937327acc2538275b107d6c51ee18274, adopt exactly three original composition edits: scene-filtered scope discovery, original service factory and default intent registration. Product SHA256e6a22b6fd367c0040dc1d03780fa9bae9d8e586907cff9cc467960f6c682908e.
 - Full byte inverse preserves all367008 outside-edit bytes; existing query completion and public/semantic guards remain. No SDK/project/target/editor/signing change.
 - See docs/hq-integration/20261203-pro03-scene-library-query-service/HANDOFF.md and canonical scene-query-service-source68 runtime receipts. Spotlight support/hooks, managed SDK, App/native and release acceptance remain open; prior5c17 publisher offer unchanged.
+
+### 2026-12-03 — original Spotlight support (source71)
+
+- OTZ-PRO-03 integrates seven exact d85f464760befbe1a9444790e5c7547f73ae746e support files on parent f43f2ce06e5194777a3ed15356049a8b6aa3c411: identities, projection, storage, batched indexer, destination validation and native observation.
+- Main-app membership increases 17→24. Four additive PBX regions introduce 14 records and the matching group/source references; every prior PBX byte and all other manifest values are preserved.
+- See docs/hq-integration/20261203-pro03-spotlight-support/HANDOFF.md and the canonical source71 runtime receipts for actual commit/acceptance. No lifecycle activation, SDK/extension/signing change or native credit.
+- Original entity, four operational files and additive app/resource hooks remain the next source steps. Shared-main/final publisher remains UD; original5c17 offer unchanged.

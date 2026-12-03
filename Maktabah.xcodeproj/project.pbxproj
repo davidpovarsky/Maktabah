@@ -2452,6 +2452,34 @@
 			isa = PBXBuildFile;
 			fileRef = 34DF4EF3F99A4DAA0FA4FF92 /* LibraryCatalogCategoryIdentity.swift */;
 		};
+		8F4A5EC8AA3023B014FE7073 /* SpotlightLibraryIdentity.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 11F5AE0E077E93DD4BAA442E /* SpotlightLibraryIdentity.swift */;
+		};
+		9BA6ACD3454EE12BDA59859F /* SpotlightCatalogProjection.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 99655019F15FF2D61FF8CC51 /* SpotlightCatalogProjection.swift */;
+		};
+		4878B847A1CE614568306BBD /* SpotlightProjectionStore.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 6B25E6FE785CD13FFF34EAAC /* SpotlightProjectionStore.swift */;
+		};
+		4DD4A1E65CF8C1E7DF3B0D59 /* SpotlightLibraryStorage.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 90DD5951A25C6693BD1BEEF6 /* SpotlightLibraryStorage.swift */;
+		};
+		13FDAA6062A96F1F6DD52BA7 /* SpotlightCatalogIndexer.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 00394B046366AE470E90FB9F /* SpotlightCatalogIndexer.swift */;
+		};
+		10AAFFC4B907DD7DF29AF298 /* SpotlightCatalogDestination.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = FA5FCE0B6885319EF58E77C6 /* SpotlightCatalogDestination.swift */;
+		};
+		DD550363E2FACD9F25B508A5 /* SpotlightNativeObservationWaiter.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 6C3B24CFBDBE68AA60480B62 /* SpotlightNativeObservationWaiter.swift */;
+		};
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -4442,6 +4470,48 @@
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = "Source/LibraryBackend/LibraryCatalogCategoryIdentity.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		11F5AE0E077E93DD4BAA442E /* SpotlightLibraryIdentity.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightLibraryIdentity.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		99655019F15FF2D61FF8CC51 /* SpotlightCatalogProjection.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightCatalogProjection.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		6B25E6FE785CD13FFF34EAAC /* SpotlightProjectionStore.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightProjectionStore.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		90DD5951A25C6693BD1BEEF6 /* SpotlightLibraryStorage.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightLibraryStorage.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		00394B046366AE470E90FB9F /* SpotlightCatalogIndexer.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightCatalogIndexer.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		FA5FCE0B6885319EF58E77C6 /* SpotlightCatalogDestination.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/ChavrusaText/SystemIntegration/Spotlight/Routing/SpotlightCatalogDestination.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		6C3B24CFBDBE68AA60480B62 /* SpotlightNativeObservationWaiter.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/ChavrusaText/SystemIntegration/Spotlight/Routing/SpotlightNativeObservationWaiter.swift";
 			sourceTree = SOURCE_ROOT;
 		};
 /* End PBXFileReference section */
@@ -6497,6 +6567,13 @@
 				591AC2B1E37F6F099A863F3A /* Annotation.swift */,
 				0DE147E3E5FB5B4994E798A5 /* ReaderState.swift */,
 				34DF4EF3F99A4DAA0FA4FF92 /* LibraryCatalogCategoryIdentity.swift */,
+				11F5AE0E077E93DD4BAA442E /* SpotlightLibraryIdentity.swift */,
+				99655019F15FF2D61FF8CC51 /* SpotlightCatalogProjection.swift */,
+				6B25E6FE785CD13FFF34EAAC /* SpotlightProjectionStore.swift */,
+				90DD5951A25C6693BD1BEEF6 /* SpotlightLibraryStorage.swift */,
+				00394B046366AE470E90FB9F /* SpotlightCatalogIndexer.swift */,
+				FA5FCE0B6885319EF58E77C6 /* SpotlightCatalogDestination.swift */,
+				6C3B24CFBDBE68AA60480B62 /* SpotlightNativeObservationWaiter.swift */,
 			);
 			name = SystemIntegration;
 			sourceTree = "<group>";
@@ -8528,6 +8605,13 @@
 				94FD6A6D6463C2665ADE3D32 /* OtzariaSourceAnchorBridge.swift in Sources */,
 				F5D7F49D3942BEE2C9DF590D /* OtzariaSourceAnchorNavigation.swift in Sources */,
 				753FCB2369CE8ACE08570CEE /* LibraryCatalogCategoryIdentity.swift in Sources */,
+				8F4A5EC8AA3023B014FE7073 /* SpotlightLibraryIdentity.swift in Sources */,
+				9BA6ACD3454EE12BDA59859F /* SpotlightCatalogProjection.swift in Sources */,
+				4878B847A1CE614568306BBD /* SpotlightProjectionStore.swift in Sources */,
+				4DD4A1E65CF8C1E7DF3B0D59 /* SpotlightLibraryStorage.swift in Sources */,
+				13FDAA6062A96F1F6DD52BA7 /* SpotlightCatalogIndexer.swift in Sources */,
+				10AAFFC4B907DD7DF29AF298 /* SpotlightCatalogDestination.swift in Sources */,
+				DD550363E2FACD9F25B508A5 /* SpotlightNativeObservationWaiter.swift in Sources */,
 			);
 		};
 		8E031407F5B8C0AA54243A7C /* Sources */ = {
