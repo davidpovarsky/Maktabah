@@ -291,6 +291,14 @@ def requires_application_vendor(root, source, gate):
                 root, APPLICATION_MIGRATION, gate["text"](root, "rev-parse", "HEAD")))
 
 
+def application_contract_selection(application, gate):
+    """Select an original contract explicitly; omission preserves source-v1."""
+    selection = application.get("application_contract", "source-v1")
+    gate["require"](selection in ("source-v1", "package-graph-v1"),
+                    "Unknown explicit composed application contract")
+    return selection
+
+
 def load_application_review(root, reference, gate):
     require = gate["require"]
     require(reference == APPLICATION_REFERENCE,
@@ -322,6 +330,7 @@ def load_application_review(root, reference, gate):
         and review["build_input_transition"] == {
             "field": "hanlin_source_mode", "before": "ABSENT", "after": "application-v1"},
         "Unexpected managed Hanlin application Vendor transition")
+    application_contract_selection(review["application"], gate)
     return review
 
 
@@ -421,6 +430,7 @@ def original_application_observation(root, review, gate):
     """Run the unchanged original installation/inventory check, without install."""
     require = gate["require"]
     application = review["application"]
+    selection = application_contract_selection(application, gate)
     verifier, contract_binding = application["verifier"], application["contract"]
     helper_raw = gate["committed_bytes"](root, verifier["path"])
     contract_raw = gate["committed_bytes"](root, contract_binding["path"])
@@ -428,7 +438,10 @@ def original_application_observation(root, review, gate):
             and gate["sha"](contract_raw) == contract_binding["sha256"],
             "Original application verifier or contract changed")
     original = runpy.run_path(str(root / verifier["path"]))
-    contract, actual_raw = original["read_contract"](root)
+    contract_path = original["CONTRACT"] if selection == "source-v1" else original["GRAPH_CONTRACT"]
+    require(contract_binding["path"] == contract_path,
+            "Composed application contract path differs from its explicit selection")
+    contract, actual_raw = original["selected_application_contract"](root, selection)
     profile = original["qualified_profile"](contract)
     require(actual_raw == contract_raw and contract["revision"] == application["revision"]
             and contract["tree"] == application["tree"]
@@ -444,9 +457,11 @@ def original_application_observation(root, review, gate):
     # Capture the genuine original marker bytes; their content is not authority
     # for skipping the complete original verification below.
     marker_raw = original["regular_bytes"](marker)
-    observed = original["prepare_application"](root, application["revision"], check=True)
+    observed = original["prepare_application"](
+        root, application["revision"], check=True, application_contract=selection)
     require(original["regular_bytes"](marker) == marker_raw
             and original["json_value"](marker_raw) == observed
+            and observed["schema"] == contract["schema"]
             and observed["mode"] == application["mode"]
             and observed["revision"] == application["revision"]
             and observed["tree"] == application["tree"]
