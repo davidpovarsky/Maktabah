@@ -48,44 +48,25 @@
     "Vendor/NodeMobile/Package.swift": "3a62865fa76b8d306e37702c5964920492c9b0a2abcdd478258948a944049d61"
   },
   "metadataQualificationEvidence": {
-    "bytes": 16356,
-    "descriptionRelocation": {
-      "callCanonicalSHA256": "47cc433bf3f90fc38fdbb9b3d02686de097043dea9d3ca0bc588a2ef6927b194",
-      "changedFields": 2,
-      "changes": [
-        {
-          "after": "/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/source/Packages/HanlinExpoNativeAPI/Sources",
-          "before": "/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/generation-source/Packages/HanlinExpoNativeAPI/Sources",
-          "dependencyIndex": 22,
-          "identity": "sources",
-          "name": "HanlinExpoNativeCore",
-          "pointer": "/dependencies/22/fileSystem/0/path"
-        },
-        {
-          "after": "/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/source/AI_HLY/Downstream/RuntimeCore/Node",
-          "before": "/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/generation-source/AI_HLY/Downstream/RuntimeCore/Node",
-          "dependencyIndex": 23,
-          "identity": "node",
-          "name": "HanlinNodeBridge",
-          "pointer": "/dependencies/23/fileSystem/0/path"
-        }
-      ],
-      "inverseJSONEquality": true,
-      "packageKindPreserved": true,
-      "rawCanonicalSHA256": "0cef69a65066a20acd66055a20568cc7d7ed29bdb516fb91f485bd1e183cb062"
-    },
+    "admissionInputsSHA256": "d575f7e14753f1b145236bb2bc8fffd39f3e029827fe73e7cb928ced1037cd2f",
+    "bytes": 103272,
+    "descriptionRelocationPerformed": false,
     "installerRun": false,
     "nativeAcceptance": false,
     "originalAppAdmission": false,
-    "path": "/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/graph-output/GRAPH-QUALIFICATION.json",
+    "originalCalls": [
+      "generate_manifest.py --products selected14",
+      "swift package dump-package",
+      "install.py:selected_package_graph",
+      "install.py:source_patterns"
+    ],
+    "originalFunctionIdentityUnchanged": true,
+    "originalNestedCallsCaptured": 4,
+    "path": "/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/GRAPH-QUALIFICATION.json",
     "physicalSourceQualification": false,
-    "rootAcceptance": {
-      "bytes": 3428,
-      "directory": "/mnt/development/projects/evidence/otz-pro-coordination-20261201/future-editors-integration-20261203/hanlin0eb-selected14-review66",
-      "sha256": "6231ee57da9ee98015d5cda04372863b7067e0aaf89df8117637b775a3c35e91"
-    },
-    "schema": "otzaria.original-hanlin-selected-package-graph-qualification/1",
-    "sha256": "9187146af365605f2d50673e4f257c20fc99386a28b8e13b02bdb76bf066785e"
+    "schema": "otz-final05-original-e09-selected14-graph-v1",
+    "sha256": "82951ef44b74909630b01de5c7f5e3726add1334b98c2b5fc492342adf282c34",
+    "sourceCaptureSHA256": "921b38596bdce4f2eb9b93d8946ceda67b4fbe24fd898974c8b4b6cf8c97576f"
   },
   "nativeCatalog": {
     "bytes": 29920,
@@ -913,7 +894,7 @@
             {
               "identity": "sources",
               "nameForTargetDependencyResolutionOnly": "HanlinExpoNativeCore",
-              "path": "/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/source/Packages/HanlinExpoNativeAPI/Sources",
+              "path": "/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoNativeAPI/Sources",
               "productFilter": null,
               "traits": [
                 {
@@ -928,7 +909,7 @@
             {
               "identity": "node",
               "nameForTargetDependencyResolutionOnly": "HanlinNodeBridge",
-              "path": "/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/source/AI_HLY/Downstream/RuntimeCore/Node",
+              "path": "/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/AI_HLY/Downstream/RuntimeCore/Node",
               "productFilter": null,
               "traits": [
                 {
@@ -942,7 +923,7 @@
       "name": "HanlinSDK",
       "packageKind": {
         "root": [
-          "/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/generation-source"
+          "/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source"
         ]
       },
       "pkgConfig": null,
@@ -1401,7 +1382,7 @@
               "kind": {
                 "unsafeFlags": {
                   "_0": [
-                    "-F/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/generation-source/Packages/HanlinExpoNativeAPI/../HanlinExpoRuntime/Artifacts/ModularFrameworks",
+                    "-F/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoNativeAPI/../HanlinExpoRuntime/Artifacts/ModularFrameworks",
                     "-Xlinker",
                     "-undefined",
                     "-Xlinker",
@@ -1576,11 +1557,11 @@
                     "-Xcc",
                     "-Wno-non-modular-include-in-framework-module",
                     "-Xcc",
-                    "-I/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/generation-source/Packages/HanlinExpoRuntime/../HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include",
+                    "-I/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoRuntime/../HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include",
                     "-Xcc",
-                    "-I/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/generation-source/Packages/HanlinExpoRuntime/../HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/bridge",
+                    "-I/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoRuntime/../HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/bridge",
                     "-Xcc",
-                    "-F/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/generation-source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
+                    "-F/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
                     "-Xcc",
                     "-F../Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
                     "-Xcc",
@@ -1588,7 +1569,7 @@
                     "-Xcc",
                     "-FPackages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
                     "-Xcc",
-                    "-I/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/generation-source/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders",
+                    "-I/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders",
                     "-Xcc",
                     "-I../Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders",
                     "-Xcc",
@@ -1596,7 +1577,7 @@
                     "-Xcc",
                     "-IPackages/HanlinExpoRuntime/Artifacts/ReactModularHeaders",
                     "-Xcc",
-                    "-I/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/generation-source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
+                    "-I/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
                     "-Xcc",
                     "-I../Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
                     "-Xcc",
@@ -1604,7 +1585,7 @@
                     "-Xcc",
                     "-IPackages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
                     "-Xcc",
-                    "-I/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/generation-source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
+                    "-I/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
                     "-Xcc",
                     "-I../Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
                     "-Xcc",
@@ -1612,7 +1593,7 @@
                     "-Xcc",
                     "-IPackages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
                     "-Xcc",
-                    "-I/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/generation-source/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers",
+                    "-I/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers",
                     "-Xcc",
                     "-I../Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers",
                     "-Xcc",
@@ -1857,11 +1838,11 @@
                     "-Xcc",
                     "-Wno-non-modular-include-in-framework-module",
                     "-Xcc",
-                    "-I/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/generation-source/Packages/HanlinExpoRuntime/../HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include",
+                    "-I/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoRuntime/../HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include",
                     "-Xcc",
-                    "-I/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/generation-source/Packages/HanlinExpoRuntime/../HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/bridge",
+                    "-I/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoRuntime/../HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/bridge",
                     "-Xcc",
-                    "-F/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/generation-source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
+                    "-F/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
                     "-Xcc",
                     "-F../Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
                     "-Xcc",
@@ -1869,7 +1850,7 @@
                     "-Xcc",
                     "-FPackages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
                     "-Xcc",
-                    "-I/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/generation-source/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders",
+                    "-I/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders",
                     "-Xcc",
                     "-I../Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders",
                     "-Xcc",
@@ -1877,7 +1858,7 @@
                     "-Xcc",
                     "-IPackages/HanlinExpoRuntime/Artifacts/ReactModularHeaders",
                     "-Xcc",
-                    "-I/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/generation-source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
+                    "-I/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
                     "-Xcc",
                     "-I../Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
                     "-Xcc",
@@ -1885,7 +1866,7 @@
                     "-Xcc",
                     "-IPackages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
                     "-Xcc",
-                    "-I/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/generation-source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
+                    "-I/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
                     "-Xcc",
                     "-I../Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
                     "-Xcc",
@@ -1893,7 +1874,7 @@
                     "-Xcc",
                     "-IPackages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
                     "-Xcc",
-                    "-I/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/generation-source/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers",
+                    "-I/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers",
                     "-Xcc",
                     "-I../Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers",
                     "-Xcc",
@@ -5183,7 +5164,7 @@
       },
       "traits": []
     },
-    "descriptionSHA256": "47cc433bf3f90fc38fdbb9b3d02686de097043dea9d3ca0bc588a2ef6927b194",
+    "descriptionSHA256": "b0c96e09deb76060a8227d8c6a25208509ae2b150a5319dd39482f77c3078aea",
     "generatedSHA256": {
       "Package.swift": "6f263efdae3f371a9d27620b356729f4b21f6852d602b6bdab3cb45655b015b3",
       "docs/agent-sdk/unified-package-manifest.json": "822abca90cfc0c43c9975f7abd5beb061e477e28d774b90d85c948145e0c9790"
@@ -5208,7 +5189,7 @@
     "nativePreparedSourceQualification": {
       "archiveBytes": 40472,
       "archiveSHA256": "7bff4329c53727687d7025f4c2badc64670ffabcca8ca00199b9b9d750e0f578",
-      "bindingSHA256": "ccd7519f30b20c93aa1603545a0d3d645dd402574d860de4230545001632355a",
+      "bindingSHA256": "e2ed2cd6202bd24d1611fbf03fea207ef1356a46a7a8e36c5bd0c42f6c64f4a2",
       "filesSHA256": {
         "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/ExpoWidgets.bundle": "6ec4f91b442f8c387f2ea339f503b5a39082878811806cb58179236d06323aed",
         "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/ExpoWidgetsLayoutRegistry.json": "71c9d33ca106b100af05bbb627934736fc082bfcf2bb33c412ead9eb0c5840b5",
@@ -5216,12 +5197,12 @@
         "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/README.txt": "ecab392c89bea2ecf2153f046c9107dec788736ed800907c2c51ab353a5d4a06",
         "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/original-runtime-receipt.json": "930fa2685c39e238da2ff557a6653bc7530a5a64edc9166b63dd720b410c01d0"
       },
-      "sourceRevision": "0eb304433b7c054d511c94fa94dbf138a3cc8c71",
-      "sourceTree": "a484d1933751aab140a4f3b691b85b2b55febb49",
+      "sourceRevision": "e09babf7bf11aa4e4c3bd9e1ed92360628ff4059",
+      "sourceTree": "7ebb252db552cecba3a6d0604b158b821bc6d4be",
       "status": "QUALIFIED_ORIGINAL_PUBLISHED_SUPPORT",
       "target": "HanlinExpoWidgetRuntimeSupport"
     },
-    "originalDescriptionSHA256": "0cef69a65066a20acd66055a20568cc7d7ed29bdb516fb91f485bd1e183cb062",
+    "originalDescriptionSHA256": "b0c96e09deb76060a8227d8c6a25208509ae2b150a5319dd39482f77c3078aea",
     "packageGraphQualification": {
       "generatedManifest": {
         "applicationModule": "AI_Hanlin",
@@ -6085,7 +6066,7 @@
                   {
                     "identity": "nodemobile",
                     "nameForTargetDependencyResolutionOnly": "HanlinNodeMobileBinary",
-                    "path": "/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/source/Vendor/NodeMobile",
+                    "path": "/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Vendor/NodeMobile",
                     "productFilter": null,
                     "traits": [
                       {
@@ -6099,7 +6080,7 @@
             "name": "HanlinNodeBridge",
             "packageKind": {
               "root": [
-                "/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/source/AI_HLY/Downstream/RuntimeCore/Node"
+                "/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/AI_HLY/Downstream/RuntimeCore/Node"
               ]
             },
             "pkgConfig": null,
@@ -6171,8 +6152,8 @@
             },
             "traits": []
           },
-          "returnReceiptSHA256": "0bc09aef9781824cba88064898a30c56ef0ee0e779b3333b1c68d88b7a7f5f94",
-          "sha256": "af55e6f5c297ac1c94716512f1a1ebfc6386f324b042de464dc1fbe63f8fc202"
+          "returnReceiptSHA256": "14e62021f24de9e53fa348c2c5f4fa48c0887636fcbab753d47b4681e10bd99f",
+          "sha256": "cd02217bf367555fa634773942921a9351e970833871963f9c62cb7b918b66c1"
         },
         "Packages/HanlinExpoNativeAPI/Artifacts": {
           "description": {
@@ -6183,7 +6164,7 @@
             "name": "HanlinExpoLibffi",
             "packageKind": {
               "root": [
-                "/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/source/Packages/HanlinExpoNativeAPI/Artifacts"
+                "/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoNativeAPI/Artifacts"
               ]
             },
             "pkgConfig": null,
@@ -6227,8 +6208,8 @@
             },
             "traits": []
           },
-          "returnReceiptSHA256": "04becde5bdd7a5dbc6ce67aa9c8f59b33dacc29e99d89be445d0efb8e349a965",
-          "sha256": "2d5fe67f4966a799adc62f620e838625661b9c1110d694a49b7493683244ca8c"
+          "returnReceiptSHA256": "14e62021f24de9e53fa348c2c5f4fa48c0887636fcbab753d47b4681e10bd99f",
+          "sha256": "a19fb8df8e5a36298468c9462fb79fd79169c1ecc8bb8e869dcf0388b7a3c888"
         },
         "Packages/HanlinExpoNativeAPI/Sources": {
           "description": {
@@ -6241,7 +6222,7 @@
                   {
                     "identity": "artifacts",
                     "nameForTargetDependencyResolutionOnly": "HanlinExpoLibffi",
-                    "path": "/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/source/Packages/HanlinExpoNativeAPI/Artifacts",
+                    "path": "/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoNativeAPI/Artifacts",
                     "productFilter": null,
                     "traits": [
                       {
@@ -6255,7 +6236,7 @@
             "name": "HanlinExpoNativeCore",
             "packageKind": {
               "root": [
-                "/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/source/Packages/HanlinExpoNativeAPI/Sources"
+                "/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoNativeAPI/Sources"
               ]
             },
             "pkgConfig": null,
@@ -6309,16 +6290,16 @@
                           "-DWORKLETS_VERSION=0.13.0",
                           "-Wno-quoted-include-in-framework-header",
                           "-Wno-non-modular-include-in-framework-module",
-                          "-I/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/include",
-                          "-I/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/Common/cpp",
-                          "-I/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/apple",
-                          "-I/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/generated",
-                          "-I/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/generated/rnworklets",
-                          "-F/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ModularFrameworks",
-                          "-I/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ReactModularHeaders",
-                          "-I/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
-                          "-I/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
-                          "-I/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers"
+                          "-I/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/include",
+                          "-I/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/Common/cpp",
+                          "-I/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/apple",
+                          "-I/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/generated",
+                          "-I/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/generated/rnworklets",
+                          "-F/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ModularFrameworks",
+                          "-I/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ReactModularHeaders",
+                          "-I/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
+                          "-I/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
+                          "-I/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers"
                         ]
                       }
                     },
@@ -6352,7 +6333,7 @@
                     "kind": {
                       "unsafeFlags": {
                         "_0": [
-                          "-F/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ModularFrameworks",
+                          "-F/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ModularFrameworks",
                           "-Xlinker",
                           "-undefined",
                           "-Xlinker",
@@ -6403,35 +6384,35 @@
                           "-DFOLLY_USE_LIBCPP=1",
                           "-DFOLLY_CFG_NO_COROUTINES=1",
                           "-DTARGET_ENGINE_HERMES=1",
-                          "-I/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ExpoModulesCore.xcframework/ios-arm64/ExpoModulesCore.framework/Headers",
+                          "-I/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ExpoModulesCore.xcframework/ios-arm64/ExpoModulesCore.framework/Headers",
                           "-DNS_GSD_BACKEND_HERMES=1",
                           "-DNATIVESCRIPT_REACT_NATIVE=1",
                           "-DREACT_NATIVE_PRODUCTION=1",
                           "-DRN_DEBUG_STRING_CONVERTIBLE=0",
                           "-Wno-quoted-include-in-framework-header",
                           "-Wno-non-modular-include-in-framework-module",
-                          "-I/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include",
-                          "-I/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/bridge",
-                          "-I/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/nativescript",
-                          "-I/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/nativescript/ios",
-                          "-I/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/nativescript/native-api",
-                          "-I/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/nativescript/native-api/ffi/objc/hermes",
-                          "-I/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/nativescript/native-api/ffi/objc/shared",
-                          "-I/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/nativescript/native-api/ffi/objc/shared/bridge",
-                          "-I/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/nativescript/native-api/metadata/include",
-                          "-I/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/nativescript/ios/vendor/libffi/include",
-                          "-I/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/generated",
-                          "-I/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/generated/NativeScriptNativeApiSpec",
-                          "-I/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/include",
-                          "-I/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/Common/cpp",
-                          "-I/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/apple",
-                          "-I/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/generated",
-                          "-I/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/generated/rnworklets",
-                          "-F/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ModularFrameworks",
-                          "-I/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ReactModularHeaders",
-                          "-I/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
-                          "-I/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
-                          "-I/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers"
+                          "-I/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include",
+                          "-I/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/bridge",
+                          "-I/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/nativescript",
+                          "-I/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/nativescript/ios",
+                          "-I/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/nativescript/native-api",
+                          "-I/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/nativescript/native-api/ffi/objc/hermes",
+                          "-I/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/nativescript/native-api/ffi/objc/shared",
+                          "-I/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/nativescript/native-api/ffi/objc/shared/bridge",
+                          "-I/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/nativescript/native-api/metadata/include",
+                          "-I/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/nativescript/ios/vendor/libffi/include",
+                          "-I/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/generated",
+                          "-I/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/generated/NativeScriptNativeApiSpec",
+                          "-I/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/include",
+                          "-I/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/Common/cpp",
+                          "-I/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/apple",
+                          "-I/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/generated",
+                          "-I/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/generated/rnworklets",
+                          "-F/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ModularFrameworks",
+                          "-I/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ReactModularHeaders",
+                          "-I/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
+                          "-I/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
+                          "-I/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers"
                         ]
                       }
                     },
@@ -6465,7 +6446,7 @@
                     "kind": {
                       "unsafeFlags": {
                         "_0": [
-                          "-F/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ModularFrameworks",
+                          "-F/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ModularFrameworks",
                           "-Xlinker",
                           "-undefined",
                           "-Xlinker",
@@ -6484,8 +6465,8 @@
             },
             "traits": []
           },
-          "returnReceiptSHA256": "83bf80b5e6c69ff866dff08aeee59ba4afcbee24c4e3679f8b8b00f7eed1e98f",
-          "sha256": "818fec0ec87f611ef3b3cd8a9c36e4c85013e6287584d256afc618c64a66fced"
+          "returnReceiptSHA256": "14e62021f24de9e53fa348c2c5f4fa48c0887636fcbab753d47b4681e10bd99f",
+          "sha256": "5b7fea6a783f4d8b03ea23cdf41165c9a77e1e3c2c4047134e3613b3eb0d5522"
         },
         "Vendor/NodeMobile": {
           "description": {
@@ -6496,7 +6477,7 @@
             "name": "HanlinNodeMobileBinary",
             "packageKind": {
               "root": [
-                "/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/source/Vendor/NodeMobile"
+                "/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source/Vendor/NodeMobile"
               ]
             },
             "pkgConfig": null,
@@ -6545,12 +6526,12 @@
             },
             "traits": []
           },
-          "returnReceiptSHA256": "a3a92a5a3cf1841f83e51fbcbbf5736a5aae728c7625852a99c92fd41bc32938",
-          "sha256": "fd8e7b19e862b3c3037a6459a7be3682c6bb587b7378912428fe14e44034e799"
+          "returnReceiptSHA256": "14e62021f24de9e53fa348c2c5f4fa48c0887636fcbab753d47b4681e10bd99f",
+          "sha256": "04e456baa31ffdc556421e07957d8378421aa08bc3cc51a79488beb67e898404"
         }
       },
-      "receiptSHA256": "9187146af365605f2d50673e4f257c20fc99386a28b8e13b02bdb76bf066785e",
-      "rootDescriptionSHA256": "47cc433bf3f90fc38fdbb9b3d02686de097043dea9d3ca0bc588a2ef6927b194",
+      "receiptSHA256": "82951ef44b74909630b01de5c7f5e3726add1334b98c2b5fc492342adf282c34",
+      "rootDescriptionSHA256": "b0c96e09deb76060a8227d8c6a25208509ae2b150a5319dd39482f77c3078aea",
       "selectedProducts": [
         "HanlinAgentCore",
         "HanlinApplication",
@@ -6650,12 +6631,12 @@
         "/Scripts/NativeScript/build-metadata-tool.py",
         "/Scripts/NativeScript/metadata_public_headers.py"
       ],
-      "sourceRevision": "0eb304433b7c054d511c94fa94dbf138a3cc8c71",
-      "sourceRoot": "/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-selected14-graph-qualification-20261203/source",
-      "sourceTree": "a484d1933751aab140a4f3b691b85b2b55febb49",
+      "sourceRevision": "e09babf7bf11aa4e4c3bd9e1ed92360628ff4059",
+      "sourceRoot": "/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/source",
+      "sourceTree": "7ebb252db552cecba3a6d0604b158b821bc6d4be",
       "status": "QUALIFIED_ORIGINAL_SELECTED_PACKAGE_GRAPH"
     },
-    "receiptSHA256": "9187146af365605f2d50673e4f257c20fc99386a28b8e13b02bdb76bf066785e",
+    "receiptSHA256": "82951ef44b74909630b01de5c7f5e3726add1334b98c2b5fc492342adf282c34",
     "selectedProducts": [
       "HanlinAgentCore",
       "HanlinApplication",
@@ -6744,17 +6725,18 @@
       "Scripts/NativeScript/metadata_public_headers.py",
       "Vendor/NodeMobile/Package.swift"
     ],
-    "sourceRevision": "0eb304433b7c054d511c94fa94dbf138a3cc8c71",
-    "sourceTree": "a484d1933751aab140a4f3b691b85b2b55febb49",
+    "sourceRevision": "e09babf7bf11aa4e4c3bd9e1ed92360628ff4059",
+    "sourceTree": "7ebb252db552cecba3a6d0604b158b821bc6d4be",
     "status": "QUALIFIED_ORIGINAL_GENERATOR",
     "targetCount": 82
   },
   "remainingBindings": [
-    "Original0eb selected14 generation and complete graph metadata are bound to phase66; Widget72 now supplies the exact immutable published support archive/five bodies. BOUND_ORIGINAL_GRAPH identifies those metadata/support inputs only and does not select this contract for the current App.",
-    "The unchanged original committed reader has not yet run on this successor. Root must authenticate the four actual source preimages/modes and commit the reviewed candidate before a genuine read_graph_contract check; no committed-file guard may be mocked or bypassed.",
-    "Current catalog da5eaca19ca815eea02a232593d5ab2201864577fbf36dd1ae1617a37c3ad4cb still has six of sixteen recipe-input mismatches at0eb. The original source/native checks and current NodeHost/MiniAppSDK source/prepared-Widget joins remain mandatory.",
-    "The current99 source-v1 contract, gitlink and selected Vendor route remain unchanged. A future0eb consumer migration needs its own explicit reviewed Vendor selection, source/cache ownership, gitlink/ignore/destination admission and complete selected physical inventory; preserve all retained partial installations.",
-    "Full original installation/native receipts, managed marker, the original a3c915 six-output source rebind, matching shared-host/editor compiled-source/ownership/locks/Pods/Clang/signature proof and current original App/native gates remain unqualified. Historical344 fixtures and producer3fd data are not relabelled as0eb."
+    "Exact e09 selected14 original generation and complete original graph metadata are qualified. The immutable existing Widget support is read back under the exact e09 helper/catalog. BOUND_ORIGINAL_GRAPH admits those source/metadata/support identities only; runtimeAcceptance remains false.",
+    "Active source-v1 contract, Vendor/HanlinSDK99 route, gitlink, pins, original installer and consumer admission helper are unchanged. This graph contract is preparation for coherent original distribution intake.",
+    "Original e09 native run47184938636 attempt3 job144594564098 is in progress. Its completed original native/Host acceptance, original publisher and twenty immutable current assets remain required; no prepared or historical catalog is substituted.",
+    "The catalog committed at e09 is still the prior c96d publication. After the original publisher succeeds, its original owner must commit the authentic catalog and root manifest through the original distribution path. The reviewed distribution revision/tree and unchanged source inputs must then replace the consumer pin/contract coherently; do not copy three recipe files into SDK99 or overwrite a retained partial installation.",
+    "Original native_artifacts install plus verify-source and full physical selected SDK inventory are mandatory. Hosted Xcode27.2/27B52 compiled Expo modules require actual matching consumer import acceptance; Mac2 matching toolchain availability is being independently qualified.",
+    "Current shared host/editor/provider locks, Debug and Release simulator/device, native product regressions and sole-owner integrated TestFlight release remain separate actual gates. Source-equivalent20 macOS component test results may be reused only within their proven187SDK/38ActionCore/14Kit input scope."
   ],
   "repository": "https://github.com/davidpovarsky/hanlin-ai.git",
   "requiredOriginalSource": {
@@ -6799,57 +6781,31 @@
       "sha256": "f2c25489fb57ed52710b760fcf75eb3ad1a9e6ac3f2badc8c051b5f363a2a4df"
     }
   },
-  "revision": "0eb304433b7c054d511c94fa94dbf138a3cc8c71",
+  "revision": "e09babf7bf11aa4e4c3bd9e1ed92360628ff4059",
   "runtimeAcceptance": false,
   "schema": "maktabah-hanlin-original-application-package-graph-v1",
   "supportQualificationEvidence": {
     "appAcceptance": false,
     "archiveBytes": 40472,
+    "bytes": 3337,
     "catalogReleaseTag": "sdk-native-v1-e8daa24dda5e6a392f9fbda1a19613e465979d3e8fedaaacf8a675569419870a",
     "catalogSourceCommit": "c96d2975a2fa80d60686d159b090e9e2bd74bfc8",
     "currentNodeHostQualified": false,
     "currentRecipeInputsQualified": false,
-    "expandedFileBytes": 172961,
-    "independentReadJoin": {
-      "bytes": 36334,
-      "path": "/mnt/development/projects/evidence/otz-pro03-hanlin0eb-widget-actual-review-20261203/read01/RAW-JOIN.json",
-      "sha256": "8db359ecb13f4685c16d9a003732a81f30d87d2cd3776543f2fd2fb408e1dee6"
-    },
+    "downloadOrExtractPerformed": false,
     "installedSDK": false,
     "nativeAcceptance": false,
     "nativeCatalogQualified": false,
-    "originalBinding": {
-      "bytes": 8738,
-      "path": "/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-widget-support-qualification-20261203/qualification-output/ORIGINAL-SUPPORT-BINDING.json",
-      "sha256": "ccd7519f30b20c93aa1603545a0d3d645dd402574d860de4230545001632355a"
-    },
-    "originalExplicitCalls": [
+    "originalCalls": [
       "load_catalog",
-      "download",
       "digest",
-      "archive_members",
-      "extract_verified",
       "widget_source_hashes"
     ],
-    "originalJob": "job_7daf053438cc",
-    "originalQualification": {
-      "bytes": 16780,
-      "path": "/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-widget-support-qualification-20261203/qualification-output/WIDGET-QUALIFICATION.json",
-      "sha256": "505476a9282b0a6d6b0db6fceb3be0c5fb7b82e9ae183ce1f3ad94730894923d"
-    },
-    "originalReaderExecution": "NOT_RUN_ON_THIS_SUCCESSOR",
-    "originalResult": {
-      "bytes": 22684,
-      "path": "/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-widget-support-qualification-20261203/RESULT.json",
-      "sha256": "5d6e42b1d4d8abfcb34aacaa6b383f5c4db3758a96537c2932dde2bea70449e2"
-    },
-    "phase": "/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-widget-support-qualification-20261203",
-    "rootAcceptance": {
-      "bytes": 4015,
-      "path": "/mnt/development/projects/evidence/otz-pro-coordination-20261201/future-editors-integration-20261203/hanlin0eb-widget-support-acceptance72/ROOT-ACCEPTANCE.json",
-      "sha256": "e68fa519f847c2968b14a03c5e05d26245bde4047fb70e0df7353f78ecb1738b"
-    },
-    "scope": "Original published Widget archive and five file bytes only, independently joined to the immutable0eb helper/catalog; no installed SDK or native/App claim."
+    "originalFunctionsUnmodified": true,
+    "path": "/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203/E09-IMMUTABLE-WIDGET-SUPPORT-BINDING.json",
+    "reuseOfAcceptedBindingSHA256": "ccd7519f30b20c93aa1603545a0d3d645dd402574d860de4230545001632355a",
+    "scope": "Readback of same immutable published Widget support under exact e09 original helper/catalog. This catalog producer remains c96d; it is not the current e09 native catalog and cannot satisfy current install/verify-source.",
+    "sha256": "e2ed2cd6202bd24d1611fbf03fea207ef1356a46a7a8e36c5bd0c42f6c64f4a2"
   },
-  "tree": "a484d1933751aab140a4f3b691b85b2b55febb49"
+  "tree": "7ebb252db552cecba3a6d0604b158b821bc6d4be"
 }

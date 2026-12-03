@@ -1,0 +1,22 @@
+{
+  "activeConsumerPinChanged": false,
+  "consumerBase": "1642d47a25b9ea34d6743b71fad3f046654dcbc4",
+  "contract": {
+    "afterSHA256": "cc0156ad7b8f4f92b7b6b0d3e0b59abc23b9b7e7263d3dc97ea91c605bc8745a",
+    "beforeSHA256": "a21d0b2c2b98eec29010b412571cbd4e54944d7874a25aa1266fd60e72c06b36",
+    "path": "Scripts/CI/hanlin-application-package-graph.inputs.json"
+  },
+  "filesystemPackages": 4,
+  "generatedSHA256": {
+    "Package.swift": "6f263efdae3f371a9d27620b356729f4b21f6852d602b6bdab3cb45655b015b3",
+    "docs/agent-sdk/unified-package-manifest.json": "822abca90cfc0c43c9975f7abd5beb061e477e28d774b90d85c948145e0c9790"
+  },
+  "nativeAcceptance": false,
+  "nativePublisherChanged": false,
+  "originalSource": "e09babf7bf11aa4e4c3bd9e1ed92360628ff4059",
+  "originalTree": "7ebb252db552cecba3a6d0604b158b821bc6d4be",
+  "phase": "/mnt/development/projects/agent-workspaces/otz-final05-e09-selected14-20261203",
+  "schema": "otz-final05-e09-sdk-intake-candidate-v1",
+  "sourcePaths": 70,
+  "targetCount": 82
+}
