@@ -1,0 +1,158 @@
+{
+  "schema": "otz-final03-mac-project156/1",
+  "source": "db4ca50916da4d2221e937d8a6221179898cb6ce",
+  "source_url": "https://raw.githubusercontent.com/davidpovarsky/Maktabah/db4ca50916da4d2221e937d8a6221179898cb6ce/Maktabah.xcodeproj/project.pbxproj",
+  "pbx_sha256": "388f6c2a321fc9217f3197b19ba8071cdb0383d4e28198346c2575b2581e31e6",
+  "bytes": 1054263,
+  "capacity": {
+    "free_bytes": 43787575296,
+    "load_average": [
+      783.1171875,
+      356.8896484375,
+      261.7373046875
+    ],
+    "scope": "Small read-only project-format validation; no Xcode build/compiler/simulator allocation"
+  },
+  "plutil_exit": 0,
+  "plutil_stdout": "/Users/m1/builds/otz-final03-native-20261203/project156-validation/project.pbxproj: OK\n",
+  "plutil_stderr": "",
+  "conversion_exit": 0,
+  "native_app_build": "NOT_RUN",
+  "signed_product_entitlements": "NOT_RUN",
+  "os_interaction_tests": "NOT_RUN",
+  "targets": {
+    "Maktabah": {
+      "explicit_source_count": 393,
+      "canonical_leaf_count": 1,
+      "text_identity_count": 1,
+      "firstsave_persistence_count": 0,
+      "firstsave_session_count": 0
+    },
+    "Maktabah-Direct": {
+      "explicit_source_count": 393,
+      "canonical_leaf_count": 1,
+      "text_identity_count": 1,
+      "firstsave_persistence_count": 0,
+      "firstsave_session_count": 0
+    },
+    "Maktabah-iOS": {
+      "explicit_source_count": 731,
+      "canonical_leaf_count": 1,
+      "text_identity_count": 1,
+      "firstsave_persistence_count": 1,
+      "firstsave_session_count": 1
+    },
+    "MaktabahSystemIntents": {
+      "explicit_source_count": 187,
+      "canonical_leaf_count": 1,
+      "text_identity_count": 1,
+      "firstsave_persistence_count": 0,
+      "firstsave_session_count": 0,
+      "configurations": {
+        "Debug": {
+          "PRODUCT_BUNDLE_IDENTIFIER": "com.davidpovarsky.chavrusatext.SystemIntents",
+          "DEVELOPMENT_TEAM": "NA6HPWARQ2",
+          "PROVISIONING_PROFILE_SPECIFIER": "$(MAKTABAH_INTENTS_PROFILE_SPECIFIER)",
+          "CODE_SIGN_ENTITLEMENTS": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
+          "APPLICATION_EXTENSION_API_ONLY": "YES"
+        },
+        "Release": {
+          "PRODUCT_BUNDLE_IDENTIFIER": "com.davidpovarsky.chavrusatext.SystemIntents",
+          "DEVELOPMENT_TEAM": "NA6HPWARQ2",
+          "PROVISIONING_PROFILE_SPECIFIER": "$(MAKTABAH_INTENTS_PROFILE_SPECIFIER)",
+          "CODE_SIGN_ENTITLEMENTS": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
+          "APPLICATION_EXTENSION_API_ONLY": "YES"
+        }
+      }
+    },
+    "MaktabahAction": {
+      "explicit_source_count": 184,
+      "canonical_leaf_count": 1,
+      "text_identity_count": 1,
+      "firstsave_persistence_count": 0,
+      "firstsave_session_count": 0,
+      "configurations": {
+        "Debug": {
+          "PRODUCT_BUNDLE_IDENTIFIER": "com.davidpovarsky.chavrusatext.Action",
+          "DEVELOPMENT_TEAM": "NA6HPWARQ2",
+          "PROVISIONING_PROFILE_SPECIFIER": "$(MAKTABAH_ACTION_PROFILE_SPECIFIER)",
+          "CODE_SIGN_ENTITLEMENTS": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
+          "APPLICATION_EXTENSION_API_ONLY": "YES"
+        },
+        "Release": {
+          "PRODUCT_BUNDLE_IDENTIFIER": "com.davidpovarsky.chavrusatext.Action",
+          "DEVELOPMENT_TEAM": "NA6HPWARQ2",
+          "PROVISIONING_PROFILE_SPECIFIER": "$(MAKTABAH_ACTION_PROFILE_SPECIFIER)",
+          "CODE_SIGN_ENTITLEMENTS": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
+          "APPLICATION_EXTENSION_API_ONLY": "YES"
+        }
+      }
+    },
+    "MaktabahShare": {
+      "explicit_source_count": 206,
+      "canonical_leaf_count": 1,
+      "text_identity_count": 1,
+      "firstsave_persistence_count": 0,
+      "firstsave_session_count": 0,
+      "configurations": {
+        "Debug": {
+          "PRODUCT_BUNDLE_IDENTIFIER": "com.davidpovarsky.chavrusatext.Share",
+          "DEVELOPMENT_TEAM": "NA6HPWARQ2",
+          "PROVISIONING_PROFILE_SPECIFIER": "$(MAKTABAH_SHARE_PROFILE_SPECIFIER)",
+          "CODE_SIGN_ENTITLEMENTS": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
+          "APPLICATION_EXTENSION_API_ONLY": "YES"
+        },
+        "Release": {
+          "PRODUCT_BUNDLE_IDENTIFIER": "com.davidpovarsky.chavrusatext.Share",
+          "DEVELOPMENT_TEAM": "NA6HPWARQ2",
+          "PROVISIONING_PROFILE_SPECIFIER": "$(MAKTABAH_SHARE_PROFILE_SPECIFIER)",
+          "CODE_SIGN_ENTITLEMENTS": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
+          "APPLICATION_EXTENSION_API_ONLY": "YES"
+        }
+      }
+    },
+    "MaktabahSpotlightPreview": {
+      "explicit_source_count": 169,
+      "canonical_leaf_count": 1,
+      "text_identity_count": 1,
+      "firstsave_persistence_count": 0,
+      "firstsave_session_count": 0,
+      "configurations": {
+        "Debug": {
+          "PRODUCT_BUNDLE_IDENTIFIER": "com.davidpovarsky.chavrusatext.SpotlightPreview",
+          "DEVELOPMENT_TEAM": "NA6HPWARQ2",
+          "PROVISIONING_PROFILE_SPECIFIER": "$(MAKTABAH_SPOTLIGHT_PREVIEW_PROFILE_SPECIFIER)",
+          "CODE_SIGN_ENTITLEMENTS": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
+          "APPLICATION_EXTENSION_API_ONLY": "YES"
+        },
+        "Release": {
+          "PRODUCT_BUNDLE_IDENTIFIER": "com.davidpovarsky.chavrusatext.SpotlightPreview",
+          "DEVELOPMENT_TEAM": "NA6HPWARQ2",
+          "PROVISIONING_PROFILE_SPECIFIER": "$(MAKTABAH_SPOTLIGHT_PREVIEW_PROFILE_SPECIFIER)",
+          "CODE_SIGN_ENTITLEMENTS": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
+          "APPLICATION_EXTENSION_API_ONLY": "YES"
+        }
+      }
+    },
+    "Maktabah-iOSUITests": {
+      "explicit_source_count": 3,
+      "canonical_leaf_count": 0,
+      "text_identity_count": 1,
+      "firstsave_persistence_count": 0,
+      "firstsave_session_count": 0
+    }
+  },
+  "duration_seconds": 1.150465875,
+  "finished_utc": "2026-12-03T23:14:57.149610+00:00",
+  "status": "PASS_SOURCE_FORMAT_AND_MEMBERSHIP_ONLY",
+  "scope": "Native macOS plutil on exact published project bytes; actual source-phase membership and unchanged original4 target settings. Explicit phase counts exclude synchronized test-group members. Not Xcode compilation, signing, installed extensions or OS UI acceptance.",
+  "sentinel_job": {
+    "id": "job_29fde8a91aa3",
+    "status": "succeeded",
+    "exit_code": 0,
+    "started_at": "2026-12-03T23:14:55.213465+00:00",
+    "finished_at": "2026-12-03T23:14:57.172806+00:00",
+    "duration_s": 1.96,
+    "output_truncated": false
+  }
+}
