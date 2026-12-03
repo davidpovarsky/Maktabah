@@ -34,9 +34,11 @@ struct OtzariaHanlinConversationInteractionSource: HanlinHostInteractionSource {
 final class OtzariaHanlinConnectionRequest {
     let id = UUID()
     let configuration: HanlinChatModelConfiguration
-    init(endpoint: String, modelID: String, credential: String) throws {
+    let allowsBackgroundUse: Bool
+    init(endpoint: String, modelID: String, credential: String, allowsBackgroundUse: Bool = false) throws {
         configuration = try OtzariaHanlinChatSession.configuration(
             endpoint: endpoint, modelID: modelID, credential: credential)
+        self.allowsBackgroundUse = allowsBackgroundUse
     }
 }
 
@@ -513,7 +515,8 @@ final class OtzariaHanlinChatSession: Identifiable {
     /// Explicit native input only. Reading is OFF unless this exact connection
     /// form action requests the displayed current work. That action only queues
     /// a source-bound dismissal/reopen; it never sends a model message.
-    func configure(endpoint: String, modelID: String, credential: String, allowCurrentWorkRead: Bool = false) {
+    func configure(endpoint: String, modelID: String, credential: String, allowCurrentWorkRead: Bool = false,
+                   allowBackgroundUse: Bool = false) {
         OtzariaHanlinConnectionDiagnostic.record(.connectEntered, flags: [
             .closed: closed, .storageFailed: storageFailed, .configured: isConfigured,
             .connecting: isConnecting, .hasOperation: operation != nil,
@@ -525,7 +528,8 @@ final class OtzariaHanlinChatSession: Identifiable {
             return
         }
         do {
-            let request = try OtzariaHanlinConnectionRequest(endpoint: endpoint, modelID: modelID, credential: credential)
+            let request = try OtzariaHanlinConnectionRequest(endpoint: endpoint, modelID: modelID, credential: credential,
+                allowsBackgroundUse: allowBackgroundUse)
             OtzariaHanlinConnectionDiagnostic.record(.requestValidated)
             if allowCurrentWorkRead {
                 guard currentWorkReadScope == nil, let offer = currentWorkReadOffer else { throw HanlinHostError.denied }
@@ -621,6 +625,11 @@ final class OtzariaHanlinChatSession: Identifiable {
                     OtzariaHanlinConnectionDiagnostic.record(.sessionInvalidated, flags: [.closed: self?.closed ?? true])
                     guard let self, !self.closed else { return }
                     self.onClose()
+                }
+                if request.allowsBackgroundUse {
+                    try self.validateOwner()
+                    try MaktabahHanlinConnections.enable(namespace: self.identity.context.namespace,
+                        title: self.backgroundConnectionTitle(), configuration: configuration)
                 }
                 self.agent = session
                 self.model = .init(provider: HanlinAISDKProviderFactory.descriptor(for: configuration).kind.rawValue,
@@ -812,6 +821,29 @@ final class OtzariaHanlinChatSession: Identifiable {
         }
         return .init(modelID: model, company: "OPENAI", apiType: "OpenAI", endpoint: url,
                      apiKey: credential, supportsToolUse: true)
+    }
+
+    func hasBackgroundConnection() -> Bool {
+        guard !closed, (try? validateOwner()) != nil,
+              let scope = try? MaktabahHanlinConnectionScope(namespace: identity.context.namespace) else { return false }
+        return (try? MaktabahHanlinConnections.load(scope)) != nil
+    }
+
+    func disableBackgroundConnection() throws {
+        guard !closed else { throw HanlinHostError.staleContext }
+        try validateOwner()
+        try MaktabahHanlinConnections.disable(namespace: identity.context.namespace)
+    }
+
+    private func backgroundConnectionTitle() throws -> String {
+        let namespace = identity.context.namespace
+        let snapshot = StudyWorkspaceStore.forCurrentProcess().snapshot
+        guard let profile = snapshot?.profiles.first(where: { $0.id.uuidString == namespace.account }),
+              let group = snapshot?.groups.first(where: {
+                  $0.id.uuidString == namespace.workspace && $0.profileID == profile.id
+              }), let backend = BackendID(rawValue: namespace.space) else { throw HanlinHostError.staleContext }
+        let library = LibraryPresentationPolicy.prefersHebrew() ? backend.displayName : backend.englishDisplayName
+        return [profile.name, group.name, library].joined(separator: " · ")
     }
 
     func send() {
