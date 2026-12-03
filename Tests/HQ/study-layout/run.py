@@ -10,7 +10,7 @@ def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--suite',choices=['data','sql','embedded','actions'],required=True)
+    ap.add_argument('--suite',choices=['data','ranges','sql','embedded','actions'],required=True)
     args=ap.parse_args()
     out=ROOT/'build'/'study-layout-tests'/args.suite
     out.mkdir(parents=True,exist_ok=True)
@@ -18,7 +18,7 @@ def main():
     if not swift: raise RuntimeError('swiftc unavailable')
     neutral=['Source/LibraryBackend/LibraryBackendModels.swift','Source/LibraryBackend/LibraryBackendProtocols.swift',
              'Source/Sefaria/Domain/SefariaModels.swift','Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift']
-    production=neutral+(['Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift'] if args.suite=='data' else [] if args.suite=='embedded' else [
+    production=neutral+(['Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift'] if args.suite in ('data','ranges') else [] if args.suite=='embedded' else [
         'Source/Core/Database/SQLiteDatabase.swift','Source/Core/Database/ZstdShim.swift',
         'Source/Otzaria/Core/OtzariaSQLiteError.swift','Source/Otzaria/Core/OtzariaSQLiteStatement.swift',
         'Source/Otzaria/Core/String+OtzariaText.swift','Source/Otzaria/Data/OtzariaSchema.swift',
@@ -96,7 +96,7 @@ def main():
         prefix=body[:body.index('/// A local optimistic witness.')].replace('import OtzariaActionCore','')
         generated=out/'ExchangeContracts.swift';generated.write_text(prefix,encoding='utf-8')
         extra.append(generated);inputs.append(envelope)
-    test=HERE/({'data':'StudyDataAcceptance.swift','sql':'StudySQLiteAcceptance.swift','embedded':'StudyEmbeddedDecoderAcceptance.swift','actions':'StudyActionsAcceptance.swift'}[args.suite])
+    test=HERE/({'data':'StudyDataAcceptance.swift','ranges':'StudyHierarchicalRangeAcceptance.swift','sql':'StudySQLiteAcceptance.swift','embedded':'StudyEmbeddedDecoderAcceptance.swift','actions':'StudyActionsAcceptance.swift'}[args.suite])
     exe=out/('acceptance.exe' if os.name=='nt' else 'acceptance')
     command=[swift,'-swift-version','6','-parse-as-library','-Xfrontend','-strict-concurrency=complete',*flags,
              *[str(ROOT/p) for p in production],*[str(p) for p in extra],str(test),'-o',str(exe)]

@@ -35,8 +35,8 @@ struct LibraryStudyCommentaryPane: View {
         Binding(get: {
             switch side {
             case .right: return rightGroup ?? ""
-            case .left: return preferences.leftGroupID ?? ""
-            case .all: return preferences.leftGroupID ?? ""
+            case .left, .all:
+                return preferences.leftGroupID.flatMap { selectedGroups.contains($0) ? $0 : nil } ?? ""
             }
         }, set: { value in
             var next = preferences

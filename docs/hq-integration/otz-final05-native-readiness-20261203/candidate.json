@@ -1,0 +1,10 @@
+{
+  "driver_sha256": "13dbf0fcdb8eca7c8cee1a0a29b442695328331d375a575442686a9e3bacbc95",
+  "duration_seconds": 25.039189406030346,
+  "exit_code": 0,
+  "log_sha256": "339a8add8d03462a36cc92668d3b7e4ec859a38ebd215d6953e35c9f1ea38442",
+  "native_cases_executed": 0,
+  "raw_bytes": 1465,
+  "raw_text": "test_changed_selection_bytes_refuse_before_original_catalog_or_products (__main__.GuidedSelectionAdmission.test_changed_selection_bytes_refuse_before_original_catalog_or_products) ... ok\ntest_cross_device_guide_selection_is_refused (__main__.GuidedSelectionAdmission.test_cross_device_guide_selection_is_refused) ... ok\ntest_ipad_guides_keep_original_safari_oracle_and_exact_declared_scope (__main__.GuidedSelectionAdmission.test_ipad_guides_keep_original_safari_oracle_and_exact_declared_scope) ... ok\ntest_original_hanlin_selection_keeps_existing_native116_cohort (__main__.GuidedSelectionAdmission.test_original_hanlin_selection_keeps_existing_native116_cohort) ... ok\ntest_phone_study_guide_uses_original_phone_cohort_without_invented_oracle (__main__.GuidedSelectionAdmission.test_phone_study_guide_uses_original_phone_cohort_without_invented_oracle) ... ok\ntest_removed_original_method_fails_actual_swift_declaration_reader (__main__.GuidedSelectionAdmission.test_removed_original_method_fails_actual_swift_declaration_reader) ... ok\ntest_separate_two_app_producer_cases_remain_refused (__main__.GuidedSelectionAdmission.test_separate_two_app_producer_cases_remain_refused) ... ok\ntest_unselected_original_practice_method_is_not_implicitly_admitted (__main__.GuidedSelectionAdmission.test_unselected_original_practice_method_is_not_implicitly_admitted) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 24.822s\n\nOK\n",
+  "swift_path": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc"
+}

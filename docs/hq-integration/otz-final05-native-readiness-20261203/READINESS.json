@@ -1,0 +1,361 @@
+{
+  "authenticated_source_files": {
+    "Maktabah-iOSUITests/MiniAppsAnnotationAcceptanceTests.swift": {
+      "bytes": 133350,
+      "git_blob": "ab176fde73d155743ead2236b1723925976929af",
+      "sha256": "511c8ad3bcffa7522014782117113e2a1184882cf5149d260629126b98d8b184"
+    },
+    "Maktabah-iOSUITests/NativeRoutingAcceptanceTests.swift": {
+      "bytes": 416200,
+      "git_blob": "ad5daec774fe4213793dbfdaaa6241e1742f4561",
+      "sha256": "c30085c998aa46142ee9159266af61838327a2bcee55613bc927a54437453cbe"
+    },
+    "Scripts/CI/hq-stage2-focused-apple.inputs.json": {
+      "bytes": 5317,
+      "git_blob": "0c29c254d77dc7c6e6ce34604ffb20b48696e6cd",
+      "sha256": "a05fa5b2b7688ffa2b407e37e0b4bdc04754c669ba9523fdd4f7a8c5424d136f"
+    },
+    "Scripts/CI/otzaria-miniapps-native.py": {
+      "bytes": 91616,
+      "git_blob": "53d0308316041bb59280cce26d977933c8af43f5",
+      "sha256": "8c4cfd190043cf96d7fd7f51c5eb19a12d392df91b779214aa0ceefd2702d192"
+    },
+    "Scripts/CI/run-current-miniapps-native.py": {
+      "bytes": 19143,
+      "git_blob": "57c11ccb4a171cd717c318a879a7c982ff367c03",
+      "sha256": "4ef8c6fffc8dae74df92193478b2bb23d0490113c9b859e3c26850a224b9b8ec"
+    },
+    "Scripts/CI/runtime27-debug-consumer.py": {
+      "bytes": 110454,
+      "git_blob": "f9c9555e15acb4541858ee525405aa9b46db3333",
+      "sha256": "13dbf0fcdb8eca7c8cee1a0a29b442695328331d375a575442686a9e3bacbc95"
+    },
+    "Scripts/CI/runtime27-debug-guide-ipad.inputs.json": {
+      "bytes": 381,
+      "git_blob": "b24acf472a619c1cec7d9dc2e6450dccecf0a6a6",
+      "sha256": "7e98a46f8a401f7824beb77677a73762511aa2f350ac00b393f6f0e8c32aca91"
+    },
+    "Scripts/CI/runtime27-debug-guide-phone.inputs.json": {
+      "bytes": 194,
+      "git_blob": "2cec64163c7babc11c44f5b7cd10e39b47eebbbc",
+      "sha256": "20d89f99e084f2654700bc099f659bc93e1c6f5624914aca94da102c183c1250"
+    },
+    "Scripts/CI/runtime27-release-manifest.json": {
+      "bytes": 64260,
+      "git_blob": "3beb26136d07dd433c2a6720a955ba146fde1ccc",
+      "sha256": "0a7876e35f8363c55a1ed22ad1ed04dc7981033a251a0afd72c4440873876f66"
+    },
+    "Scripts/CI/test_runtime27_guided_selection.py": {
+      "bytes": 8135,
+      "git_blob": "385ab2580232d725d0ffbdec43d035ecf16736a5",
+      "sha256": "5da14b8025e36e519eb1ff137a8068ef76bfafae93ca06c4316f19086ec20aeb"
+    },
+    "Source/Otzaria/DataProfiles/miniTest10.profile.json": {
+      "bytes": 1321,
+      "git_blob": "63546b09c0bf1592e52503a532619adfe14935d8",
+      "sha256": "511264cad1ff3a89dc7c3a2fe58cb430d31acf40eb689d88e1ae2e8b0571a658"
+    },
+    "docs/hq-integration/runtime27/R27_CASES.json": {
+      "bytes": 200510,
+      "git_blob": "874fe0cfc89b211e6bd60cf90a6ab7826e8401e8",
+      "sha256": "6538c21575ff67d5bfa08f5966968a143407ddec81a9fc51b8b847c84df9c8ed"
+    }
+  },
+  "current_route": {
+    "argument_values_ready": false,
+    "arguments": [
+      "python3",
+      "Scripts/CI/runtime27-debug-consumer.py",
+      "miniapps",
+      "--debug-admission",
+      "<original current Debug admission committed path>",
+      "--miniapps-inputs",
+      "<original same-revision MiniApps producer profile committed path>"
+    ],
+    "entrypoint": "Scripts/CI/runtime27-debug-consumer.py",
+    "guards_retained": [
+      "Explicit committed canonical profile path and exact bytes",
+      "Full current application source proof equals original App build proof",
+      "Source/Vendor/project/UI trees and exact product export identity",
+      "Actual unchanged embedded miniTest10 Info.plist",
+      "Original generated project/workspace/binaries and image-origin receipts",
+      "No prior native evidence overwrite",
+      "Original collector failure/interrupt preservation",
+      "No new app build by run_original_functions",
+      "Original complete two-app result/SQLite/corpus/RTL acceptance"
+    ],
+    "historical_entrypoint": {
+      "cli_modes": [
+        "prepare-inputs",
+        "run-existing-build"
+      ],
+      "current_route_uses_legacy_context_or_hydration": false,
+      "decision": "Preserve this historical workflow. The existing explicit runtime27 current-source caller already bypasses those historical hardpins while retaining original product/source admission.",
+      "legacy_consumer": "9bcdecfc829d446a773a78b249e894e204b1bcaa",
+      "legacy_producer": "9565a9e4775901a4cee6f0402d7fd2978fab6612",
+      "path": "Scripts/CI/run-current-miniapps-native.py"
+    },
+    "operation": "miniapps",
+    "original_call": "run-current-miniapps-native.py.run_original_functions(driver, current_source=source)",
+    "reason": "No authentic current application-v1 simulator MiniApps producer manifest/archive/profile is available. The exact Debug/build source admission also still requires final current-source rebinding.",
+    "required_profile_fields": {
+      "consumer_sdk_source_sha": "Must equal actual committed Vendor/HanlinSDK gitlink",
+      "consumer_source_mode": "application-v1",
+      "github_actions": "Actual producer_run_id and producer_artifact_name app-split-<real run ID>, verified original producer manifest, source, build status, archive hash and installed app identity",
+      "local_mac": "Actual absolute original producer manifest path plus SHA256 and original preparation review; no placeholder path/hash is admissible",
+      "producer_origin": "Original github-actions app-split artifact OR an original validated local-mac producer manifest",
+      "producer_repository": "davidpovarsky/hanlin-ai",
+      "producer_source_sha": "Must equal consumer_sdk_source_sha; no historical bridge equivalence in application-v1"
+    },
+    "source_proof": "otzaria-miniapps-native.py.miniapps_source_admission then original runtime27_hanlin_source.verify_application_source"
+  },
+  "guide_admission_product": {
+    "commit": "85dd4c3544b7f6b18910d1a3f7230317d3829504",
+    "native_cases_executed": 0,
+    "status": "FOCUSED_ADMISSION_FIX_ONLY",
+    "tree": "8831f6f9267ae85e424e73cba043ba1ddbedcc6a"
+  },
+  "local_product_commit": "85dd4c3544b7f6b18910d1a3f7230317d3829504",
+  "no_credit": {
+    "archive_accepted": false,
+    "full_native116_acceptance": false,
+    "full_release_acceptance": false,
+    "native_cases_executed": 0,
+    "release_device_accepted": false,
+    "study22_acceptance": false,
+    "testflight_upload": false
+  },
+  "original_guides": {
+    "admission_change": "Only four original device-specific Guide methods added to existing explicit Debug selector. Actual Swift declaration validation, original per-device oracle and HID predicates, fresh-output rules and false full-acceptance flags retained.",
+    "cases": [
+      {
+        "case_id": "NativeRoutingAcceptanceTests/testGuidedAutomaticJourneyCompletesExploresResumesAndReplays",
+        "device": "ipad11",
+        "oracle": "Original visible Library/Search/History controls; fresh guided-tour native receipt for each step, Explore/Resume, Finish/Replay and Stop; original screenshots retained."
+      },
+      {
+        "case_id": "NativeRoutingAcceptanceTests/testGuidedSearchJourneyUsesOriginalFocusedSearchControl",
+        "device": "ipad11",
+        "oracle": "Original Find a text journey; fresh guided-tour native receipt per destination, visible system keyboard and original focused global-search-query control, then History and Finish."
+      },
+      {
+        "case_id": "NativeRoutingAcceptanceTests/testGuidedStudyJourneyKeepsControlsInOriginalInspectorOnIPad",
+        "device": "ipad11",
+        "oracle": "Exact installed miniTest10 source and original iPad reader; fresh guided-tour native receipt at Reader/Inspector/Reader, original Inspector and hittable Guide controls, then Finish."
+      },
+      {
+        "case_id": "NativeRoutingAcceptanceTests/testGuidedStudyJourneyKeepsControlsInOriginalInspectorOnIPhone",
+        "device": "iphone",
+        "oracle": "Exact installed miniTest10 source and original iPhone reader; fresh guided-tour native receipt at Reader/Inspector/Reader, original compact Inspector and hittable Guide controls, then Finish."
+      }
+    ],
+    "entrypoint": "Scripts/CI/runtime27-debug-consumer.py",
+    "historic_native116_catalog_unchanged": true,
+    "invocations": [
+      {
+        "actual_native_cases_when_executed": 4,
+        "argv": [
+          "python3",
+          "Scripts/CI/runtime27-debug-consumer.py",
+          "matrix",
+          "--debug-admission",
+          "<exact original current Debug admission committed path>",
+          "--selection",
+          "Scripts/CI/runtime27-debug-guide-ipad.inputs.json"
+        ],
+        "mandatory_original_oracle": "SafariPrototypeReferenceTests/testOriginalCompactAndExpandedToolbarOracle",
+        "selected_guide_cases": 3
+      },
+      {
+        "actual_native_cases_when_executed": 1,
+        "argv": [
+          "python3",
+          "Scripts/CI/runtime27-debug-consumer.py",
+          "matrix",
+          "--debug-admission",
+          "<exact original current Debug admission committed path>",
+          "--selection",
+          "Scripts/CI/runtime27-debug-guide-phone.inputs.json"
+        ],
+        "mandatory_original_oracle": null,
+        "selected_guide_cases": 1
+      }
+    ],
+    "native_status": "NOT_RUN",
+    "release_catalog_unchanged": true,
+    "runtime_requirements": [
+      "Same genuine full Debug App and original UI bundle built with miniTest10",
+      "Original miniTest10-v6 database and sealed reader metadata/lines fixtures",
+      "Exact source, source packages, original native artifact provenance, SDK/toolchain/runtime admission",
+      "Original Safari prototype oracle for iPad; no synthetic receipts or smoke bootstrap",
+      "Separate owned disposable simulator attempts; preserve and retain prior attempt evidence using existing approved workflow"
+    ],
+    "source_tests_unchanged": true,
+    "wave3_historical_inventory_unchanged": true
+  },
+  "original_miniapps": {
+    "consumer_bundle": "com.davidpovarsky.chavrusatext",
+    "corpus_group": "group.com.davidpovarsky.itorah",
+    "file_workshop": {
+      "actualImport": false,
+      "files": {
+        "MiniApps/FileWorkshop/FileWorkshop.hanlinNativeScript": {
+          "bytes": 4498,
+          "gitBlob": "6ef7250205553cb605ec458b6cc5c8927269a258",
+          "sha256": "4b514641bae4700e6cc2a722eabad2f1316a6fb4558496b647a47c5a70a02c69"
+        },
+        "MiniApps/FileWorkshop/PACKAGE.json": {
+          "bytes": 607,
+          "gitBlob": "7c8e2f903f4e203edfdbee8e25792d81fc250407",
+          "sha256": "05a3ac7c447614023402e911eeb8b896c5be6297610e46dbe0155c0768ddee97"
+        },
+        "MiniApps/FileWorkshop/source/nativescript/app/bundle.mjs": {
+          "bytes": 10557,
+          "gitBlob": "68c6cf8fc1d02ceab40f4bfb3fc2caef90a191db",
+          "sha256": "120977275cf7f28447fcfe422b8c3c26b604cda0bd7e5af67ca11f8550a8eeaf"
+        },
+        "MiniApps/FileWorkshop/source/nativescript/app/package.json": {
+          "bytes": 327,
+          "gitBlob": "66e02f8577d9f1636a0a82b3b5ed619dc4d5fba6",
+          "sha256": "c0082b4731adfad3352ab7971b5ca0cee55cb0f9722e64563a42937e870c4333"
+        },
+        "MiniApps/FileWorkshop/source/script.json": {
+          "bytes": 709,
+          "gitBlob": "97d1266a7aba3ae3a1093ce2461886a3d1c94ea4",
+          "sha256": "1646e3433362ee59bdd3993403ed4be82b83d62937d78ea7219540dac7f3ca5b"
+        }
+      },
+      "nativeExecuted": false,
+      "scope": "READ_ONLY_COMMITTED_SOURCE_ARCHIVE_IDENTITY_ONLY",
+      "status": "PASS"
+    },
+    "native_status": "NOT_RUN",
+    "producer_bundle": "com.itorah.hanlinminiapps",
+    "recovery": {
+      "case_id": "MiniAppsAnnotationAcceptanceTests/testPendingTextStudioResultResumesAfterOriginalAnnotationFolderReturns",
+      "native_status": "NOT_RUN",
+      "operation": "miniapps-recovery",
+      "scope": "Separate original wrong-library recovery invocation using the same admitted current source/producer; not counted as the original three-case acceptance"
+    },
+    "selectors": [
+      {
+        "case_id": "MiniAppsAnnotationAcceptanceTests/testOriginalNoteReturnsTextFromActualMiniAppsAndPersistsAfterRelaunch",
+        "device": "ipad11",
+        "group": "11-reader",
+        "oracle": "Actual TextStudio catalog/UI and bridge; native annotation/rich document five durable result receipts, warm/cold relaunch, replay idempotence, original reader source context, unchanged canonical corpus",
+        "original_test_allowance_seconds": 900
+      },
+      {
+        "case_id": "MiniAppsAnnotationAcceptanceTests/testOriginalNativeFilesRoundTripAndReplayAfterColdReopen",
+        "device": "ipad11",
+        "group": "11-reader",
+        "oracle": "Actual original File Workshop installation UI; native readAttachment/writeAttachment/complete, warm/cold returned file bytes, distinct same-name blocks, cancellation, original archive and replay",
+        "original_test_allowance_seconds": 1200
+      },
+      {
+        "case_id": "MiniAppsAnnotationAcceptanceTests/testSharedPickerHebrewRTLUsesNativeEditingAndPersistsPreferences",
+        "device": "iphone",
+        "group": "phone",
+        "oracle": "Original Hebrew producer/catalog/picker; actual native RTL geometry, editing and preference persistence"
+      }
+    ],
+    "shared_group": "group.com.itorah.shared",
+    "stage": "Original Producer.stage installs actual producer, checks both installed apps resolve one shared App Group, validates actual process/image origins and stages only committed File Workshop archive; XCTest imports via original UI",
+    "textstudio": "Actual producer must publish nativeapp.textstudio catalog; no catalog/result/document/receipt injected"
+  },
+  "owner": "OTZ-FINAL-05-EXPERIENCES",
+  "portable_validation": {
+    "baseline": {
+      "failures": 3,
+      "original_result": {
+        "driver_sha256": "b106d8613f3092b15e595997160272feb4885030f3d9f6edf0e3ddaa7a46ed09",
+        "duration_seconds": 7.3280213690013625,
+        "exit_code": 1,
+        "log_sha256": "409a27596315a177f6b83985a2920c61e79af144b60cc9a31ce96a3b71792c1c",
+        "native_cases_executed": 0,
+        "raw_bytes": 5351,
+        "swift_path": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc"
+      },
+      "passed": 5,
+      "reason": "Original four Guide methods not admitted by original explicit Debug selector",
+      "tests": 8
+    },
+    "candidate": {
+      "failures": 0,
+      "original_result": {
+        "driver_sha256": "13dbf0fcdb8eca7c8cee1a0a29b442695328331d375a575442686a9e3bacbc95",
+        "duration_seconds": 25.039189406030346,
+        "exit_code": 0,
+        "log_sha256": "339a8add8d03462a36cc92668d3b7e4ec859a38ebd215d6953e35c9f1ea38442",
+        "native_cases_executed": 0,
+        "raw_bytes": 1465,
+        "swift_path": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc"
+      },
+      "passed": 8,
+      "tests": 8
+    },
+    "initial_environment_failure": "First run lacked swiftc on PATH; retained separately. Authoritative RED/GREEN use the already installed /mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin.",
+    "installed_sdk_proof_supplied": false,
+    "native_execution": false,
+    "scope": "Admission and declaration controls only; real temporary Git committed-input reader, original group validator, original Release HID predicate, original Swift6.4.3 declaration parser",
+    "test": "Scripts/CI/test_runtime27_guided_selection.py"
+  },
+  "recorded_at_utc": "2026-12-03T21:50:23.753482+00:00",
+  "remaining_original_gates": [
+    {
+      "actual_reviewed_consumer_gitlink": "99cee455f07354153d12e5213e0be68b5bfc37ca",
+      "gate": "Rebind original build source/admission to current full candidate and accepted SDK revision",
+      "observed_application_source_sha": "8b60682ca9ad568484c77c59470c82bd3fec372a",
+      "observed_hanlin_gitlink": "9bcdecfc829d446a773a78b249e894e204b1bcaa",
+      "observed_input": "Scripts/CI/hq-stage2-focused-apple.inputs.json",
+      "observed_sha256": "a05fa5b2b7688ffa2b407e37e0b4bdc04754c669ba9523fdd4f7a8c5424d136f",
+      "owner": "Existing current App/source admission owner and OTZ-FINAL-05 root intake",
+      "profile_or_admission_fabricated": false
+    },
+    {
+      "gate": "Same-revision genuine HanlinMiniApps simulator app/catalog and original manifest/archive; then commit exact application-v1 profile",
+      "observed_original_device_job": {
+        "acceptance_inferred": false,
+        "attempt": 3,
+        "job_id": 144594564098,
+        "origin": "NATIVE_SDK_PRODUCER_WORKER_REPORT",
+        "producer_source": "e09babf7bf11aa4e4c3bd9e1ed92360628ff4059",
+        "run_id": 47184938636,
+        "scope": "Device20 SDK assets/full device App/unsigned IPA; no HanlinMiniApps simulator archive or app-split"
+      },
+      "owner": "Original Hanlin PRO03 producer task1221075810967698",
+      "phase52_clarification": {
+        "artifact_substitute": false,
+        "scope": "Original source routing controls only, no accepted full app producer",
+        "source": "b093ea2f3574a916ccb7ddb650df81776ea2bb6d"
+      }
+    },
+    {
+      "build_dispatched_by_this_worker": false,
+      "gate": "Run original current full App/UI once; reuse matching products for selected Guide and Hanlin scopes with original guards; run real MiniApps only after same-source simulator producer exists",
+      "owner": "Existing shared native/release owner"
+    },
+    {
+      "gate": "Full integrated candidate acceptance and single original TestFlight upload; maintenance11301 cannot establish this candidate",
+      "owner": "Existing UD-G7 release owner task1221057340948111",
+      "upload_dispatched_by_this_worker": false
+    }
+  ],
+  "schema": "otz-final05-original-miniapps-guide-native-readiness/1",
+  "source_corpus": {
+    "database_sha256": "d3d9bfcc2320a987a0391ad23fa72abcf6fd1fa0f3cba95adc05096e05a9edef",
+    "installed_database_observed_by_this_worker": false,
+    "profile": "Source/Otzaria/DataProfiles/miniTest10.profile.json",
+    "profile_id": "miniTest10",
+    "profile_sha256": "511264cad1ff3a89dc7c3a2fe58cb430d31acf40eb689d88e1ae2e8b0571a658",
+    "profile_version": 6,
+    "reader_lines_sha256": "51632762100689aa2da6a6d360a6434d4fa4caf5e57971f4ad8e327ab6e173dc",
+    "reader_metadata_sha256": "c6ca39044f6a62728f8f7e40e86d4080c89dc8927ced5ae6d724079efb5f896b"
+  },
+  "status": "SOURCE_FIXTURE_AND_FOCUSED_ADMISSION_READY_NATIVE_NOT_RUN",
+  "subsequent_shared_source": {
+    "origin": "ROOT_REPORTED; original runtime27-debug-consumer.py blob independently rechecked before edit",
+    "sha": "7c3e0d531d04b547cf6f5669f76b1b225bb4f4c6"
+  },
+  "verified_shared_source": "3a979c86d2e871f678f91919886a4a318cb0e257"
+}

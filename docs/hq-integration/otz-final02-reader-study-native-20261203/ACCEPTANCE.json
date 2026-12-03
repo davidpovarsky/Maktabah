@@ -1,0 +1,302 @@
+{
+  "schema": 1,
+  "conversation": "conv-bd7fa1614188433f8402da3146bb1c54",
+  "scope": "OTZ-FINAL-02 Reader, Study Layouts and Native UX",
+  "source_branch": "otz/final02-reader-study-native-20261203",
+  "product_branch": "otz/pro03-hanlin-application99-20261203",
+  "pull_request": "https://github.com/davidpovarsky/Maktabah/pull/12",
+  "publication": "Exact Google source blobs published through authenticated GitHub; remote commit metadata differs. No force push.",
+  "commits": [
+    {
+      "scope": "Hierarchical Study ranges",
+      "google": "e20d171935a2fe200f8d1b078be00d31a3e0dcd1",
+      "published": "0d30a4e1ce98bfa0775759386099f76c41240c04"
+    },
+    {
+      "scope": "One-shot stale-safe Reader focus",
+      "google": "50d66d39647ec4aec9c57a035359f12d1ab926cd",
+      "published": "5605b88d7f71cf17b583cc0bd3513052676847e7"
+    },
+    {
+      "scope": "Original UIKit tabs",
+      "google": "aa99ce108617fb47c1a8eef67f2d09d4480bbd2c",
+      "published": "d113a26b834351d7f15df9508ce2114246b66443"
+    },
+    {
+      "scope": "Original Search and TOC dispatch",
+      "google": "66c7aa4334b9f892bbeac9f868a9a11dd4178bdc",
+      "published": "2c47dd7510689abf16c5930830aecb2d99ffe369"
+    },
+    {
+      "scope": "Study source byte identity",
+      "google": "f0737270ec4f30e54ac1b6372694603a3a5b1a82",
+      "published": "14f6c8aa5bf5c8a85bdf5eccc6c1e6630f94e60a"
+    },
+    {
+      "scope": "Available commentary picker value",
+      "google": "8251c6c00e3e7a461a2649a179cb284620aeec05",
+      "published": "ef7bd5c63e03a96c329b3080abf4b0e9eb49cba0"
+    },
+    {
+      "scope": "Reachable font-size control",
+      "google": "448377b3c390f14c7ee7a39d359aad5c6adbd14a",
+      "published": "653232f5b9eac606a9a9dd440371d936ca1b364b"
+    },
+    {
+      "scope": "Original inner and outer cache source identity",
+      "google": "63904bf4e869b0bad806203ecf71252804317116",
+      "published": "4dc90ecdeae8a6556fa5e4575b41bd5a45eac398"
+    },
+    {
+      "scope": "Shared fast Study identity",
+      "google": "98eedcadc0ff40b14d724c4c92e97127f47c3001",
+      "published": "6042034a4443e05d7f423dbecef5db9bc80b38ff"
+    },
+    {
+      "scope": "Measured native TextKit focus and exact component fixtures",
+      "google_source": [
+        "b6de9af7e05e405a0f072030a81bf9d8344c2e59",
+        "4b2e19b83ee4b9cb173143e0ae2357da36092bde"
+      ],
+      "google_integrated": "8cb51812724b075f8cfd90a9c5c640e847e21fe8",
+      "published": "a0eaac789fda7a38e50173c1d15e323c4c755a0c"
+    }
+  ],
+  "validation": [
+    {
+      "name": "Study descendant ranges",
+      "baseline": {
+        "pass": 23,
+        "fail": 21
+      },
+      "candidate": {
+        "pass": 44,
+        "fail": 0
+      },
+      "scope": "Original Foundation models/repository with fixture data; not live providers or UI."
+    },
+    {
+      "name": "Study integrated source",
+      "source": "2c47dd7510689abf16c5930830aecb2d99ffe369",
+      "result": "44 ranges PASS and original data suite PASS after updated SefariaModels input",
+      "receipt": "/mnt/development/projects/evidence/otz-final02-integrated-study-2c47-20261203/RESULT.json",
+      "sha256": "8e90e6167675f5fe3d0a02b494e87026eb6d9d1b8767705c00c46a1bce2cec92"
+    },
+    {
+      "name": "Reader focus controls",
+      "baseline": {
+        "pass": 6,
+        "fail": 24
+      },
+      "candidate": {
+        "pass": 30,
+        "fail": 0
+      },
+      "scope": "Original method bodies; explicit UIKit/model/mapping doubles. Native geometry evidence is separate."
+    },
+    {
+      "name": "Original UIKit tab package",
+      "baseline": {
+        "failed_tests": 1,
+        "assertion_failures": 4
+      },
+      "candidate": {
+        "pass": 7,
+        "fail": 0,
+        "skip": 0
+      },
+      "scope": "Actual Xcode27A / iOS27 iPad simulator original UIKit package, not whole app tabs or two OS windows.",
+      "receipt": "/mnt/development/projects/diagnostics/otz-final02-chrome-native-20261203-convbd7fa161/RESULT.json",
+      "sha256": "df96dbb9a6cd0b088f716ad5302a6d08ef5d344990563760ba1bf3d1ca75c046"
+    },
+    {
+      "name": "Search dispatch",
+      "baseline": {
+        "pass": 37,
+        "fail": 9
+      },
+      "candidate": {
+        "pass": 46,
+        "fail": 0
+      },
+      "scope": "Complete original extension and Foundation model/resolver inputs; provider/storage/UI boundaries controlled."
+    },
+    {
+      "name": "Study source identity",
+      "baseline": {
+        "pass": 18,
+        "fail": 12
+      },
+      "candidate": {
+        "pass": 30,
+        "fail": 0
+      },
+      "scope": "Original cache/selection/annotation bodies with explicit renderer/UI/model boundaries."
+    },
+    {
+      "name": "Outer Reader cache",
+      "baseline": {
+        "pass": 20,
+        "fail": 9
+      },
+      "candidate": {
+        "pass": 29,
+        "fail": 0
+      },
+      "scope": "Original cache method with real Foundation source strings and explicit rendering/UI boundaries."
+    },
+    {
+      "name": "Processed content cache and Unicode",
+      "baseline": {
+        "pass": 34,
+        "fail": 21
+      },
+      "candidate": {
+        "pass": 55,
+        "fail": 0
+      },
+      "apple": {
+        "pass": 55,
+        "fail": 0
+      },
+      "final_core_delegate_apple": {
+        "pass": 3,
+        "fail": 0
+      },
+      "scope": "Original cache admission and comparator; three actual noncontiguous NSString fallback cases on Apple. No app performance credit."
+    },
+    {
+      "name": "SwiftUI commentary binding",
+      "baseline": {
+        "methods": 8,
+        "failed_methods": 4,
+        "assertion_failures": 6
+      },
+      "candidate": {
+        "pass": 8,
+        "fail": 0
+      },
+      "xcode_gate": "NOT_CLEAN: CAS result import failed after TEST SUCCEEDED; candidate xcresult lacks Info.plist",
+      "scope": "Real SwiftUI.Binding, original getter/setter/group properties and explicit preferences/model doubles; not rendered Picker or App acceptance."
+    },
+    {
+      "name": "Font-size value contract",
+      "baseline": {
+        "pass": 7,
+        "fail": 3
+      },
+      "candidate": {
+        "pass": 10,
+        "fail": 0
+      },
+      "scope": "Exact original binding/model and declared range; explicit Binding/storage double, not native gestures."
+    },
+    {
+      "name": "Native AppKit spacing hypothesis",
+      "baseline": {
+        "pass": 32,
+        "fail": 0
+      },
+      "candidate": {
+        "pass": 32,
+        "fail": 0
+      },
+      "disposition": "Hypothesis disproved. Proposed reset and product test addition removed. No defect fix claimed."
+    },
+    {
+      "name": "Actual UIKit Reader focus",
+      "initial_native_result": {
+        "pass": 2,
+        "fail": 4,
+        "skip": 0
+      },
+      "probe": "Plain native UITextView range API remained at offset0; measured TextKit target rectangle moved to3423.5",
+      "affected_final_run": {
+        "pass": 5,
+        "fail": 0,
+        "skip": 0,
+        "xcode_exit": 0,
+        "includes": "Four affected methods and one new caret/bounds method"
+      },
+      "prior_negative_paths_reused": [
+        "testInvalidAnnotationNeverReachesNativeScrollAPI",
+        "testQueuedFocusCannotScrollReplacedNativeContent"
+      ],
+      "scope": "Real UIWindow/UITextView/TextKit2, original focus/helper bodies and explicit reader/model/render mapping/popup boundaries. Not full SwiftUI App, provider data, physical HID or Study22.",
+      "exact_product_wrapper_sha256": "103356f6e8182281a7cec4ff90a46c891c5f21f271d8af14b353b36c90c461f5",
+      "exact_compiled_region_equivalence": "Test input differs only by one terminal LF; all extracted method bytes match. SOURCE-EOL-CLOSURE.json retained.",
+      "portable30_result_sha256": "8bd7bb7dc27acb29d1b7f83c182fffccb9273c977585ac4476a6a8bf8414aa08",
+      "negative_reuse_receipt_sha256": "abc4569c1f841ab10a183ff000be7dc62fca7a1f9fd426358129c0ea30cb0550",
+      "evidence": "/mnt/development/projects/evidence/otz-final02-native-reader-convbd7fa161/native-range-fix",
+      "xcresult": "/Users/m1/builds/otz-final02-native-reader-convbd7fa161/native-geometry-r1.xcresult"
+    }
+  ],
+  "performance": {
+    "input_utf8_bytes": 589824,
+    "updates_per_pair": 128,
+    "balanced_pairs": 4,
+    "additional_cpu_ms_per_update": [
+      0.087,
+      0.139
+    ],
+    "scope": "Same-process paired outer-cache microbenchmark; variable host wall time. Not full Reader/TextKit/device performance acceptance."
+  },
+  "historical_lineage": {
+    "baseline": "1642d47a25b9ea34d6743b71fad3f046654dcbc4",
+    "verified_ancestors": [
+      "f1a12ccb9ab286f881a527a39fee234db3c7c025",
+      "b4499cb8e764588bb650e14655d163f5821f3325",
+      "ea148d6551f5068b51070f07a0281affd05fdb92",
+      "f09c1c68a26b95e036b2bf380025c2c74d872db2",
+      "8f52d792be1ee86bea003ccdb7e9593b7f54fb2b"
+    ],
+    "grouped": {
+      "original": "9b8c35c5ce73c0919bb1e18da02b2a58bc05121f",
+      "original_is_ancestor": false,
+      "intake": "791fb5cea2bb2086ec4e076090019c103deffc72",
+      "intake_is_ancestor": true,
+      "original_postimages_matching_intake": 16
+    },
+    "planner1447": "Reusable only for unchanged two Swift files and original runner geometry closure; not data, native UI, live engines or Study22."
+  },
+  "product_gates": {
+    "study_phases": "All14 read. 01/02 remain completed only at their original bounded inventory/contracts scopes;03–14 require their original product conditions.",
+    "study22": "19 iPad +3 iPhone, plus separate original embedded observer and sealed three-provider oracle. Not qualified by these component checks.",
+    "release136_overlap": "Only16 Study selectors overlap Release136+2;6 additional tab cold-restore and VoiceOver/HID cases remain in original additive Study gate.",
+    "native116": "58 known affected and58 reuse unresolved at reconciled historical packet; final source needs per-case impact review. No80-case or reduced-gate automatic PASS.",
+    "full_application": "Current admitted original SDK catalog/install/verify-source and source-matched App still required.",
+    "release": "MAIN_SESSION remains original upload owner at Asana1221057340948111. Maintenance11301/6d26b28f007765abc369e8f8664328c3a45226e1 is separate.",
+    "native_remaining": [
+      "Three live engines in four layouts",
+      "RTL/LTR original app scene geometry",
+      "Full keyboard navigation and VoiceOver",
+      "iPad multitasking and two actual OS windows",
+      "Provider-specific installed offline content",
+      "Original full-corpus and physical iPad performance",
+      "W5 complete original Component/Motion/Presentation and data-backed feature acceptance"
+    ],
+    "reader24h": "Existing Google 0fb345999ded39a2d68e91e348d449bd06b2408c run untouched; synthetic Linux dual-SQLite scope, not current native App."
+  },
+  "source_candidate": {
+    "head": "a0eaac789fda7a38e50173c1d15e323c4c755a0c",
+    "tree": "e5fc5ba7e78c8d3a0252063deb03cc659ebb9bf9",
+    "google_integrated": "8cb51812724b075f8cfd90a9c5c640e847e21fe8",
+    "entire_tree_equal": true
+  },
+  "sdk_owner_observation": {
+    "source": "e09babf7bf11aa4e4c3bd9e1ed92360628ff4059",
+    "run": 47184938636,
+    "attempt": 3,
+    "job": 144594564098,
+    "owner_report_at": "2026-12-03T21:42:00Z",
+    "status": "Original unsigned app build in progress; prepared export/upload succeeded. Full job/catalog/install success not yet established.",
+    "observer": "Existing FINAL05 native owner; no duplicate producer by FINAL02."
+  },
+  "review_workflow": {
+    "status": "FAILED_BEFORE_REVIEW",
+    "job": 144620535351,
+    "run": 47208861821,
+    "cause": "Unable to resolve action bismillah-100/jules-pr-reviewer, not found",
+    "protections_or_workflow_changed": false
+  }
+}

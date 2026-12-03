@@ -147,7 +147,8 @@ class ArabicTextRenderer: @unchecked Sendable {
         )
 
         let processed: ProcessedArabicContent
-        if let bookId, let contentId, let cached = BookPageCache.shared.getProcessed(bookId: bookId, contentId: contentId, key: key) {
+        if let bookId, let contentId, let cached = BookPageCache.shared.getProcessed(bookId: bookId, contentId: contentId, key: key),
+           SourceTextIdentity.sameBytes(cached.sourceText, text) {
             processed = cached
         } else {
             processed = buildProcessedArabicContent(

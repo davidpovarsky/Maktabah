@@ -7,6 +7,7 @@ struct DocumentTabsHost: UIViewControllerRepresentable {
     let onClose: (UUID) -> Void
     let onReorder: (UUID, Int) -> Void
     let backgroundColor: UIColor
+    @Environment(\.locale) private var locale
 
     func makeCoordinator() -> Coordinator { Coordinator(self) }
     func makeUIViewController(context: Context) -> TabsBarViewController {
@@ -17,6 +18,7 @@ struct DocumentTabsHost: UIViewControllerRepresentable {
     func updateUIViewController(_ controller: TabsBarViewController, context: Context) {
         let coordinator = context.coordinator
         let oldIDs = coordinator.model.tabs.map(\.id)
+        let selectionChanged = coordinator.model.selectedID != selectedID
         coordinator.parent = self
         let old = Dictionary(uniqueKeysWithValues: coordinator.model.tabs.map { ($0.id, $0) })
         coordinator.model.tabs = tabs.map { tab in
@@ -27,13 +29,23 @@ struct DocumentTabsHost: UIViewControllerRepresentable {
         coordinator.model.selectedID = selectedID
         coordinator.model.onMove = onReorder
         controller.loadViewIfNeeded()
+        let localized = StudyWorkspaceText(locale: locale)
+        controller.labels = ReaderTabsLabels(
+            openBook: localized("Open a book from the library", "פתח ספר מהספרייה"),
+            allTabs: localized("All Tabs", "כל הכרטיסיות"),
+            closeTab: localized("Close Tab", "סגור כרטיסייה"),
+            closeOtherTabs: localized("Close Other Tabs", "סגור כרטיסיות אחרות"),
+            closeBookFormat: localized("Close %@", "סגור %@")
+        )
         controller.theme = ReaderTabsTheme(tabsBarBackgroundColor: .appSecondaryBackground, omniBarBackgroundColor: backgroundColor)
+        // Reader/chrome updates can arrive while the user browses other open
+        // books. Only a new selection should move the strip's viewport.
         if oldIDs == tabs.map(\.id) {
-            controller.refreshStyleInPlace(tabsModel: coordinator.model, scrollToSelected: true)
+            controller.refreshStyleInPlace(tabsModel: coordinator.model, scrollToSelected: selectionChanged)
         } else {
             // A single reload owns membership changes, including 0→1 and N→0. No diffable
             // reconfiguration or asynchronous scroll uses an obsolete item snapshot.
-            controller.refresh(tabsModel: coordinator.model, scrollToSelected: true)
+            controller.refresh(tabsModel: coordinator.model, scrollToSelected: selectionChanged)
         }
     }
 

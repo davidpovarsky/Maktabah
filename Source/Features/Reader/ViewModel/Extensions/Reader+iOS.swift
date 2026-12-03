@@ -41,16 +41,16 @@ extension ReaderViewModel {
     }
 
     func didSelectTOCNode(id: Int, title: String = "") {
-        annotationEvent = nil
+        didSelectTOCNode(id: id)
         searchEvent = title.isEmpty ? nil : ReaderHighlightEvent(
             query: title,
             contentId: id,
             isTOC: true
         )
-        didSelectTOCNode(id: id)
     }
 
     func didSelectSearch(query: String, contentId: Int) {
+        targetAnnotation = nil
         searchText = query
         highlightTerms = nil
         searchHighlightFocusLocator = nil

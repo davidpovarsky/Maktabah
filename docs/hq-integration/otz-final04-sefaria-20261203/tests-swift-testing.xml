@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="TestResults" errors="0" tests="10" failures="0" skipped="0" time="0.040960042">
+    <testcase classname="OriginalSefariaEngineTests.SefariaExactSourceTests" name="incompleteSectionIsRefusedWithoutPartialPublication(_:)" time="0.038272125" />
+    <testcase classname="OriginalSefariaEngineTests.SefariaExactSourceTests" name="sectionFollowsActualAddressesAndRetainsVersionHoles()" time="0.038254041" />
+    <testcase classname="OriginalSefariaEngineTests.SefariaExactSourceTests" name="partialServiceResponseCannotBecomeExactHits(_:)" time="0.035132875" />
+    <testcase classname="OriginalSefariaEngineTests.SefariaExactSourceTests" name="originalCancellationStopsHeldTransportAndPublishesNothing()" time="0.033953125" />
+    <testcase classname="OriginalSefariaEngineTests.SefariaExactSourceTests" name="exactSegmentUsesOnlyTheVerifiedNamedEdition()" time="0.040465875" />
+    <testcase classname="OriginalSefariaEngineTests.SefariaExactSourceTests" name="postReceiptCapsAndRequestCapsRefuseResults()" time="0.030921792" />
+    <testcase classname="OriginalSefariaEngineTests.SefariaExactSourceTests" name="strictReadRejectsUnprovenReferenceOrEdition(_:)" time="0.035802792" />
+    <testcase classname="OriginalSefariaEngineTests.SefariaExactSourceTests" name="originalTransientInvalidationRefusesLateMetadata()" time="0.036547625" />
+    <testcase classname="OriginalSefariaEngineTests.SefariaExactSourceTests" name="exactPagePreservesOriginalBooleanContinuation()" time="0.038349083" />
+    <testcase classname="OriginalSefariaEngineTests.SefariaExactSourceTests" name="searchUsesMetadataOnlyAndAdvancesByRawRows()" time="0.036941084" />
+  </testsuite>
+</testsuites>

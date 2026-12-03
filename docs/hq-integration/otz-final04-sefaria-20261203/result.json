@@ -1,0 +1,37 @@
+{
+  "source": "1b6ea6e6b0405cc2407634b90b2d070be98391cd",
+  "publishedEquivalent": "21d0f4ff6f5067d1b29fc1e5945008d9ae266b03",
+  "tree": "4e68c76a5934e721a6159c2f514b437e129196f8",
+  "inputs": 28,
+  "command": [
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/otz-final04-native-20261203/sefaria-current/Maktabah/Tests/HQ/sefaria-exact",
+    "--scratch-path",
+    "/Users/m1/builds/otz-final04-native-20261203/sefaria-current/build",
+    "-j",
+    "1",
+    "--xunit-output",
+    "/Users/m1/builds/otz-final04-native-20261203/sefaria-current/tests.xml"
+  ],
+  "startedAtUTC": "2026-12-03T21:05:13.359188+00:00",
+  "finishedAtUTC": "2026-12-03T21:05:41.797575+00:00",
+  "durationSeconds": 28.437946916,
+  "exitCode": 0,
+  "inputsUnchanged": true,
+  "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "freeBytesBefore": 13076852736,
+  "freeBytesAfter": 12973744128,
+  "outputs": {
+    "test.log": {
+      "bytes": 5267,
+      "sha256": "6a62f8e4f70880bbcac1ea3c0568c6c4ac748a9b2875959c30508da289c4ebfa"
+    },
+    "tests-swift-testing.xml": {
+      "bytes": 1741,
+      "sha256": "c8d52fb571ea131fcbf81295312d32024e2e90b1fb6d7b62c08f6a676eaee976"
+    }
+  }
+}

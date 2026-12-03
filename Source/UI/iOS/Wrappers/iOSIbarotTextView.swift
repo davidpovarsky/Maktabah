@@ -265,21 +265,61 @@ class iOSCustomIbarotTextView: UITextView {
         }
     }
 
+    /// Focus original displayed text using TextKit 2's measured geometry.
+    /// UITextView's range API can leave a laid-out TextKit 2 target offscreen.
     @MainActor
-    func highlighAndScrollToAnns(_ ann: Annotation) async {
-        let range = displayedRange(for: ann)
-        guard range.location >= 0, range.length > 0 else { return }
-        textLayoutManager?.ensureLayout(for: range)
-        scrollRangeToVisible(range)
-        await popupText(for: [range])
+    func scrollReaderRangeToVisible(_ range: NSRange) {
+        guard range.location >= 0, range.length >= 0,
+              range.location <= textStorage.length,
+              range.length <= textStorage.length - range.location else { return }
+        guard let textLayoutManager else {
+            scrollRangeToVisible(range)
+            return
+        }
+        textLayoutManager.ensureLayout(for: range)
+        guard let start = position(from: beginningOfDocument, offset: range.location) else {
+            scrollRangeToVisible(range)
+            return
+        }
+        let targetRect: CGRect
+        if range.length == 0 {
+            targetRect = caretRect(for: start)
+        } else if let end = position(from: start, offset: range.length),
+                  let selection = textRange(from: start, to: end) {
+            targetRect = firstRect(for: selection)
+        } else {
+            scrollRangeToVisible(range)
+            return
+        }
+        guard !targetRect.isNull, !targetRect.isInfinite,
+              targetRect.origin.x.isFinite, targetRect.origin.y.isFinite,
+              targetRect.width.isFinite, targetRect.height.isFinite,
+              targetRect.width >= 0, targetRect.height > 0 else {
+            scrollRangeToVisible(range)
+            return
+        }
+        scrollRectToVisible(targetRect, animated: false)
     }
 
     @MainActor
-    func popupText(for ranges: [NSRange]) async {
+    func highlighAndScrollToAnns(_ ann: Annotation, validating isCurrent: (() -> Bool)? = nil) async {
+        guard isCurrent?() ?? true else { return }
+        let range = displayedRange(for: ann)
+        guard range.location >= 0, range.length > 0,
+              range.location <= textStorage.length,
+              range.length <= textStorage.length - range.location else { return }
+        textLayoutManager?.ensureLayout(for: range)
+        scrollReaderRangeToVisible(range)
+        await popupText(for: [range], validating: isCurrent)
+    }
+
+    @MainActor
+    func popupText(for ranges: [NSRange], validating isCurrent: (() -> Bool)? = nil) async {
+        guard isCurrent?() ?? true else { return }
         textLayoutManager?.ensureLayout(for: ranges)
 
         try? await Task.sleep(for: .seconds(0.15))
-        guard !Task.isCancelled else { return }
+        guard !Task.isCancelled, isCurrent?() ?? true else { return }
 
         let nsString = textStorage.string as NSString
         guard let firstRange = ranges.first,
@@ -577,6 +617,44 @@ fileprivate struct DecorationSignature: Hashable {
     let selectedSegmentRange: NSRange?
 }
 
+// Downstream one-shot focus state for the original native reader. Render-only
+// updates must not replay a completed navigation or revive an older callback.
+private struct ReaderFocusScrollIdentity: Equatable {
+    let reader: ObjectIdentifier
+    let bookID: Int?
+    let contentID: Int
+    let contentRequestID: UUID?
+    let sourceRange: NSRange
+}
+
+private struct ReaderFocusScrollState {
+    struct Ticket: Equatable {
+        let id = UUID()
+        let identity: ReaderFocusScrollIdentity
+    }
+
+    private var current: Ticket?
+    private var consumed = false
+
+    mutating func observe(_ identity: ReaderFocusScrollIdentity?) {
+        guard current?.identity != identity else { return }
+        current = identity.map { Ticket(identity: $0) }
+        consumed = false
+    }
+
+    var pending: Ticket? { consumed ? nil : current }
+
+    mutating func consume(_ ticket: Ticket) -> Bool {
+        guard current == ticket, !consumed else { return false }
+        consumed = true
+        return true
+    }
+
+    mutating func suppressCurrent() {
+        consumed = true
+    }
+}
+
 /// SwiftUI Wrapper for iOSCustomIbarotTextView
 struct iOSIbarotTextView: UIViewRepresentable {
     @Binding var text: String
@@ -810,11 +888,13 @@ struct iOSIbarotTextView: UIViewRepresentable {
         )
 
         if let lastKey = context.coordinator.lastRenderKey, lastKey == currentKey,
+           SourceTextIdentity.sameBytes(lastKey.text, currentKey.text),
            let cached = context.coordinator.lastRenderedContent
         {
             return cached
         }
 
+        context.coordinator.animationTask?.cancel()
         context.coordinator.renderGeneration += 1
         let newlyRendered = renderAttributedContent(
             textView: textView,
@@ -985,51 +1065,102 @@ struct iOSIbarotTextView: UIViewRepresentable {
         context: Context,
         searchRanges: [NSRange]
     ) {
+        let coordinator = context.coordinator
+        let contentRequestID = viewModel.contentLoadCoordinator.currentRequestToken()?.id
+        coordinator.segmentFocusScroll.observe(selectedSegmentRange.map {
+            ReaderFocusScrollIdentity(
+                reader: ObjectIdentifier(viewModel),
+                bookID: viewModel.currentBook?.id,
+                contentID: viewModel.currentContentId,
+                contentRequestID: contentRequestID,
+                sourceRange: $0
+            )
+        })
         guard textView.window != nil else { return }
 
+        let renderGeneration = coordinator.renderGeneration
+        let contentID = viewModel.currentContentId
+        let bookID = viewModel.currentBook?.id
+        let isCurrentRender = { [weak coordinator, weak viewModel, weak textView] in
+            guard let coordinator, let viewModel, let textView else { return false }
+            return coordinator.parent.viewModel === viewModel
+                && coordinator.renderGeneration == renderGeneration
+                && viewModel.currentContentId == contentID
+                && viewModel.currentBook?.id == bookID
+                && viewModel.contentLoadCoordinator.currentRequestToken()?.id == contentRequestID
+                && textView.currentRenderResult?.sourceText.utf8.elementsEqual(viewModel.contentText.utf8) == true
+                && textView.window != nil
+                && !textView.isDragging && !textView.isTracking && !textView.isDecelerating
+        }
+
         if let target = targetAnnotation {
-            context.coordinator.animationTask?.cancel()
-            context.coordinator.animationTask = Task { @MainActor [weak textView] in
-                await textView?.highlighAndScrollToAnns(target)
+            coordinator.segmentFocusScroll.suppressCurrent()
+            let hasNewAnnotationEvent = annotationEvent.map {
+                coordinator.lastHandledAnnotationEventId != $0.id
+            } ?? false
+            guard target.contentId == contentID,
+                  coordinator.lastHandledTargetAnnotation != target
+                    || hasNewAnnotationEvent else { return }
+            coordinator.animationTask?.cancel()
+            coordinator.animationTask = Task { @MainActor [weak textView, weak coordinator] in
+                guard !Task.isCancelled, isCurrentRender(), let coordinator,
+                      coordinator.parent.viewModel.targetAnnotation == target,
+                      coordinator.parent.viewModel.annotationEvent?.id == annotationEvent?.id else { return }
+                coordinator.lastHandledTargetAnnotation = target
+                coordinator.lastHandledAnnotationEventId = annotationEvent?.id
+                await textView?.highlighAndScrollToAnns(target, validating: isCurrentRender)
             }
             return
         }
+        coordinator.lastHandledTargetAnnotation = nil
 
         if let event = annotationEvent,
-           event.annotation.contentId == viewModel.currentContentId,
-           context.coordinator.lastHandledAnnotationEventId != event.id
+           event.annotation.contentId == contentID,
+           coordinator.lastHandledAnnotationEventId != event.id
         {
-            context.coordinator.lastHandledAnnotationEventId = event.id
-            context.coordinator.animationTask?.cancel()
-            context.coordinator.animationTask = Task { @MainActor [weak textView] in
-                await textView?.highlighAndScrollToAnns(event.annotation)
+            coordinator.segmentFocusScroll.suppressCurrent()
+            coordinator.animationTask?.cancel()
+            coordinator.animationTask = Task { @MainActor [weak textView, weak coordinator] in
+                guard !Task.isCancelled, isCurrentRender(), let coordinator,
+                      coordinator.parent.viewModel.annotationEvent?.id == event.id else { return }
+                coordinator.lastHandledAnnotationEventId = event.id
+                await textView?.highlighAndScrollToAnns(event.annotation, validating: isCurrentRender)
             }
         }
 
         if let event = searchEvent,
-           event.contentId == viewModel.currentContentId,
+           event.contentId == contentID,
            !searchRanges.isEmpty || event.isTOC,
-           context.coordinator.lastHandledSearchEventId != event.id
+           coordinator.lastHandledSearchEventId != event.id
         {
-            context.coordinator.lastHandledSearchEventId = event.id
-            context.coordinator.animationTask?.cancel()
-            context.coordinator.animationTask = Task { @MainActor [weak textView] in
+            coordinator.segmentFocusScroll.suppressCurrent()
+            coordinator.animationTask?.cancel()
+            coordinator.animationTask = Task { @MainActor [weak textView, weak coordinator] in
+                guard !Task.isCancelled, isCurrentRender(), let coordinator,
+                      coordinator.parent.viewModel.searchEvent?.id == event.id else { return }
+                coordinator.lastHandledSearchEventId = event.id
                 if let firstRange = searchRanges.first {
                     textView?.textLayoutManager?.ensureLayout(for: firstRange)
-                    textView?.scrollRangeToVisible(firstRange)
-                    await textView?.popupText(for: searchRanges)
+                    textView?.scrollReaderRangeToVisible(firstRange)
+                    await textView?.popupText(for: searchRanges, validating: isCurrentRender)
                 } else if event.isTOC, let tv = textView {
                     let effectiveTopInset = max(tv.adjustedContentInset.top, tv.safeAreaInsets.top)
                     tv.setContentOffset(CGPoint(x: 0, y: -effectiveTopInset), animated: true)
                 }
             }
-        } else if let selectedSegmentRange,
+        } else if let ticket = coordinator.segmentFocusScroll.pending,
                   let renderResult = textView.currentRenderResult {
-            let displayedSelected = renderResult.displayedRange(forSourceRange: selectedSegmentRange)
+            let displayedSelected = renderResult.displayedRange(forSourceRange: ticket.identity.sourceRange)
             if displayedSelected.location != NSNotFound, displayedSelected.length > 0 {
-                DispatchQueue.main.async { [weak textView] in
-                    textView?.textLayoutManager?.ensureLayout(for: displayedSelected)
-                    textView?.scrollRangeToVisible(displayedSelected)
+                DispatchQueue.main.async { [weak textView, weak coordinator, weak viewModel] in
+                    guard isCurrentRender(), let textView, let coordinator, let viewModel,
+                          viewModel.selectedSegmentRange == ticket.identity.sourceRange,
+                          displayedSelected.location >= 0,
+                          displayedSelected.location <= textView.textStorage.length,
+                          displayedSelected.length <= textView.textStorage.length - displayedSelected.location,
+                          coordinator.segmentFocusScroll.consume(ticket) else { return }
+                    textView.textLayoutManager?.ensureLayout(for: displayedSelected)
+                    textView.scrollReaderRangeToVisible(displayedSelected)
                 }
             }
         }
@@ -1058,6 +1189,8 @@ struct iOSIbarotTextView: UIViewRepresentable {
         var lastKnownScrollPosition: CGPoint?
         var lastHandledSearchEventId: UUID?
         var lastHandledAnnotationEventId: UUID?
+        var lastHandledTargetAnnotation: Annotation?
+        fileprivate var segmentFocusScroll = ReaderFocusScrollState()
         var lastRenderKey: RenderCacheKey?
         var lastRenderedContent: RenderedAttributedContent?
         var lastBackgroundColorIndex: Int?
@@ -1147,6 +1280,17 @@ struct iOSIbarotTextView: UIViewRepresentable {
         // MARK: - Pull-to-Navigate Scroll Detection
 
         func scrollViewWillBeginDragging(_ scrollView: UIScrollView) {
+            segmentFocusScroll.suppressCurrent()
+            animationTask?.cancel()
+            if let event = parent.searchEvent, event.contentId == parent.viewModel.currentContentId {
+                lastHandledSearchEventId = event.id
+            }
+            if let event = parent.annotationEvent, event.annotation.contentId == parent.viewModel.currentContentId {
+                lastHandledAnnotationEventId = event.id
+            }
+            if let target = parent.targetAnnotation, target.contentId == parent.viewModel.currentContentId {
+                lastHandledTargetAnnotation = target
+            }
             ReaderNavigationChromeScrollReporter.report(scrollView, reader: parent.viewModel, beginsDrag: true)
             manualDragStartOffset = scrollView.contentOffset.y
             didClearSearchForCurrentDrag = false

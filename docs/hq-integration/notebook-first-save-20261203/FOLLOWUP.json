@@ -1,0 +1,57 @@
+{
+  "inspectedIntegration": "385e4bb8eacb5426f1903c4ab0ab4cf026318e62",
+  "followupSource": "0b1b94a992dc0a78ec5f08e4bf3a61a6517707de",
+  "sourceReviewOnly": true,
+  "unsavedEligibility": [
+    "inspectSavedNote increments generation before any branch",
+    "nil annotation.id assigns plain then returns without await",
+    "allowsExpansion is true for plain and rich",
+    "chooser isReady requires allowsExpansion and no child presentation",
+    "saved read completion/catch must match generation; saved read also matches exact local session"
+  ],
+  "inspectionFunctionSHA256": "2316a0cfa331841967a46216ff4aba0791277a3cda059f4e350ebf34ad8c1e69",
+  "uiCorrection": "Suppress legacy save-first fallback for an unsaved modern chooser; preserve actual entryMessage and saved/legacy restrictions",
+  "notebookCore": {
+    "source": "7162a75e0c8d5783959aac69b7e049fea2c61165",
+    "manifest": "Packages/NotebookKit/Package.swift",
+    "dependencies": [
+      "../NotesSyncKit",
+      "beautiful-mermaid-swift exact1.0.4",
+      "SwiftMath from1.7.3"
+    ],
+    "sharedTorahDependency": false,
+    "optionalTorahAndHanlinManifestPin": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea"
+  },
+  "appleCapacityObserved": {
+    "mac1": {
+      "host": "host_4b47bdb65d00e49d",
+      "freeBytes": 9806213120,
+      "load": [
+        124.48,
+        92.67,
+        130.74
+      ],
+      "xcode": "27.0 / 27A266a"
+    },
+    "mac2": {
+      "host": "host_a7a5c99a2800101b",
+      "freeBytes": 201880899584,
+      "load": [
+        830.35,
+        723.7,
+        598.1
+      ],
+      "xcode": "27.0 version.plist; version command timed out8s"
+    }
+  },
+  "nativeArtifactInspection": {
+    "path": "/Users/m1/builds/notebook-pro01-ios-402f4c3-20261201",
+    "source": "402f4c3fc5c2e48c2e639e91b720e4159edae7e4",
+    "archiveSHA256": "e506e0918f2c83fec2e673b54a339df357ba30a29854b6b3c373f874e9349877",
+    "payloadBytes": 244004941,
+    "is7162Artifact": false,
+    "usedForCompile": false
+  },
+  "nativeTypecheck": "NOT_RUN: no current7162module proved; severe live load; no competing compiler launched",
+  "nextAction": "Obtain/compile exact original7162NotebookKit iOS module with full source/toolchain receipt, then typecheck integrated consumer on allocated Apple capacity. Existing native worker owns actual AnnotationComponents9+13 SQLite test."
+}

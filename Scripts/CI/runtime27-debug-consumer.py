@@ -46,6 +46,32 @@ NO_CREDIT = {"full_native116_acceptance": False, "study22_acceptance": False,
              "archive_accepted": False, "testflight_upload": False}
 
 
+# Original Guide methods are an explicit Debug supplement. They do not expand
+# Native116 or Release cohorts; actual Swift declarations and original device
+# oracles are still checked below before any product or native execution.
+EXPLICIT_GUIDE_CASES = [
+    {
+        "case_id": "NativeRoutingAcceptanceTests/testGuidedAutomaticJourneyCompletesExploresResumesAndReplays",
+        "device": "ipad11",
+        "oracle": "Original visible Library/Search/History controls; fresh guided-tour native receipt for each step, Explore/Resume, Finish/Replay and Stop; original screenshots retained."
+    },
+    {
+        "case_id": "NativeRoutingAcceptanceTests/testGuidedSearchJourneyUsesOriginalFocusedSearchControl",
+        "device": "ipad11",
+        "oracle": "Original Find a text journey; fresh guided-tour native receipt per destination, visible system keyboard and original focused global-search-query control, then History and Finish."
+    },
+    {
+        "case_id": "NativeRoutingAcceptanceTests/testGuidedStudyJourneyKeepsControlsInOriginalInspectorOnIPad",
+        "device": "ipad11",
+        "oracle": "Exact installed miniTest10 source and original iPad reader; fresh guided-tour native receipt at Reader/Inspector/Reader, original Inspector and hittable Guide controls, then Finish."
+    },
+    {
+        "case_id": "NativeRoutingAcceptanceTests/testGuidedStudyJourneyKeepsControlsInOriginalInspectorOnIPhone",
+        "device": "iphone",
+        "oracle": "Exact installed miniTest10 source and original iPhone reader; fresh guided-tour native receipt at Reader/Inspector/Reader, original compact Inspector and hittable Guide controls, then Finish."
+    }
+]
+
 def require(value, reason):
     if not value:
         raise RuntimeError(reason)
@@ -1298,7 +1324,7 @@ def selection_contract(root, name):
                and row["data_profile"] == "miniTest10" and "content_size" not in row]
     require(len(cohorts) == 1, "Missing original device/oracle contract")
     cohort = cohorts[0]
-    rows = {row["case_id"]: row for row in original["cases"] + original.get("supplemental_cases", [])
+    rows = {row["case_id"]: row for row in original["cases"] + original.get("supplemental_cases", []) + EXPLICIT_GUIDE_CASES
             if row["device"] == device}
     allowed = set(rows) | set(cohort["required_ui_cases"])
     require(set(requested) <= allowed, "Selection is absent from the current original native source contract")

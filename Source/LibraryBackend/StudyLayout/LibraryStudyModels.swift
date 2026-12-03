@@ -160,11 +160,15 @@ enum LibraryStudyReferenceCoverage {
             guard let components = Address.components(tail), components.count <= start.values.count else { return false }
             end = Address(prefix: start.prefix, values: Array(start.values.dropLast(components.count)) + components)
         }
-        guard requested.values.count == start.values.count,
+        guard requested.values.count >= start.values.count,
               end.values.count == start.values.count,
               !end.values.lexicographicallyPrecedes(start.values) else { return false }
-        return !requested.values.lexicographicallyPrecedes(start.values)
-            && !end.values.lexicographicallyPrecedes(requested.values)
+        // A chapter/verse range also covers its deeper canonical segments.
+        // Compare at the range's depth without widening a shorter request into
+        // a partially covered parent. Keep the complete segment locator intact.
+        let requestedAtRangeDepth = requested.values.prefix(start.values.count)
+        return !requestedAtRangeDepth.lexicographicallyPrecedes(start.values)
+            && !end.values.lexicographicallyPrecedes(requestedAtRangeDepth)
     }
 
     private struct Address {
