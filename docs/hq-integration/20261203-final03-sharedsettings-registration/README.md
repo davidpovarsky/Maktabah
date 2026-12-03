@@ -19,3 +19,7 @@ INDEPENDENT-REVIEW.json records a second agent review of every changed/unchanged
 ## Actual paired source intake
 
 PAIRED-INTAKE.json records normal merges of shared d034 and original PR32 head5277. The final ChatView is the exact independently reviewed original-owner b5a996bf postimage; current R6 Session1ecff092 is preserved byte-for-byte. Shared credentials remain transient and explicitly disallow background persistence; manual opt-in, resets, UUID/catalog/consent, Reader styling and existing recovery controls are retained. All three original peer adapter/catalog/test inputs are now tracked together with their actual registration. The existing default Keychain group and all three AppGroups are preserved; expanded signing and runtime remain unverified. No generator, native format check, compiler or test was repeated for these unchanged registered inputs.
+
+## Current paired project source verification
+
+The unchanged original verifier was invoked once on the new paired PBX after exact Git materialization of all196 Otzaria Swift and131 UIRoutingHost inputs plus its required original helpers/FirstSave files. PAIRED-PROJECT-VERIFIER.json records the actual exit0 and raw output. It validates current app/package ownership, FirstSave membership, both search frameworks and required dictionaries; it does not establish Apple compilation or runtime acceptance.
