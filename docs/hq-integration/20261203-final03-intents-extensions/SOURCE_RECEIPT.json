@@ -1,0 +1,368 @@
+{
+  "schema": 1,
+  "kind": "source_integrity_only",
+  "base": "1642d47a25b9ea34d6743b71fad3f046654dcbc4",
+  "head": "cbb046a9bcab4620feb99d8d612722259f01d4c6",
+  "branch": "otz/final03-intents-extensions-20261203",
+  "at": "2026-12-03T20:43:13.114057+00:00",
+  "files": [
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundShortcuts.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "original_source": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "verification": "exact_original",
+      "bytes": 3008,
+      "sha256": "c0c831041441bda32f50e1a0f20a96e013f43fc53cf0b36f0c6bb829c2b3ae60"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Common/MaktabahExtensionViewHost.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "original_source": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "verification": "exact_original",
+      "bytes": 982,
+      "sha256": "db8c94f554ac44bf4b36441231dfa5a76c95526556f1534f3f1b34fd3b6f702c"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings",
+      "classification": "DOWNSTREAM_OWNED",
+      "original_source": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "verification": "original_catalog_semantics_preserving_current_bytes",
+      "bytes": 145093,
+      "sha256": "c5af0e3575ec37973fa8354cb97ed2b8d38694467ba766afc01fe1d167d50f3c"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Configuration/MaktabahHanlinConnectionLifecycle.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "original_source": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "verification": "exact_original",
+      "bytes": 6160,
+      "sha256": "9e0acef83714066c3a803d8d2ff70eda352a46f7e6acf3999127f0004abd072f"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Configuration/MaktabahHanlinConnectionScope.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "original_source": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "verification": "exact_original",
+      "bytes": 5022,
+      "sha256": "a4e2a8be64fb759a562851376949d0ccf1695b55a98879e9bee4915f81dc8342"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Configuration/MaktabahHanlinConnections.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "original_source": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "verification": "exact_original",
+      "bytes": 8610,
+      "sha256": "e2d7f1b7d4e087c77c1709924132abecbe6ddf94ddf19eab084b45ca05a06be6"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Core/MaktabahHanlinRequestPolicy.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "original_source": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "verification": "exact_original",
+      "bytes": 4911,
+      "sha256": "c7412297bcd547bdbd4497576b8ebded80bc649d3fec6b6d870c9d15e2e92dfc"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Core/MaktabahHanlinRequestResult.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "original_source": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "verification": "exact_original",
+      "bytes": 1428,
+      "sha256": "978f5a885b54d0f12800af5c5c2e2b12b86ae51cee1949281c0628b42f71b89a"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinPassageSelection.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "original_source": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "verification": "exact_original",
+      "bytes": 3318,
+      "sha256": "3f0bfb5229be9cc78dbf6dbd2e28aa691767f394a17adfc09ba316c846163d24"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinRequestControl.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "original_source": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "verification": "exact_original",
+      "bytes": 1502,
+      "sha256": "9157f1fb009574e2dccfb306440b1799f05745462c1d3b2db65492f2a248a19c"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinResponder.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "original_source": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "verification": "exact_original",
+      "bytes": 8145,
+      "sha256": "1e146d0914e9bc877c62693c9cd5563b4f880f73dcfd08f0efc0d9a08dc65f05"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinTransportAdmission.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "original_source": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "verification": "exact_original",
+      "bytes": 2440,
+      "sha256": "e243f1b59d3da98551ea45d57ade21b6db5f61987a6cf327d9a4416cadf385d6"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Intents/AskMaktabahPassageIntent.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "original_source": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "verification": "exact_original",
+      "bytes": 3633,
+      "sha256": "63a83c1101e06adc9622e1a335519996d05b033f6c9cea7281d86d7b77380e9d"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Intents/MaktabahHanlinConnectionEntity.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "original_source": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "verification": "exact_original",
+      "bytes": 2192,
+      "sha256": "c08009d4f57be2d8ab8487f20702b1e44ba9a8f8d619e67ebda86dc80a586a8a"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Presentation/MaktabahCompactHanlinModel.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "original_source": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "verification": "exact_original",
+      "bytes": 4037,
+      "sha256": "ef88ebc3b02b6ae082c977c825ade76a307a3e77770e28a7fc89003890ce3422"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Presentation/MaktabahCompactHanlinView.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "original_source": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "verification": "exact_original",
+      "bytes": 6913,
+      "sha256": "dab5d4af69cd604c80c2d8501193118667e0bab74b9a2ffc8b3062209bb3bc01"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Presentation/MaktabahHanlinSharePresentation.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "original_source": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "verification": "exact_original",
+      "bytes": 2569,
+      "sha256": "b9815b7126cc31a812330d7500fab065b71a753dfa8118f380f207fd1bca3c0c"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Presentation/LibraryCompactTextView.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "original_source": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "verification": "exact_original",
+      "bytes": 2409,
+      "sha256": "cb126c8ed00383018cc44b9178b6117c3b7243b555fa444bd339cc8dc248fc31"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Configuration/Action-Info.plist",
+      "classification": "DOWNSTREAM_OWNED",
+      "original_source": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "verification": "exact_original",
+      "bytes": 1472,
+      "sha256": "5b26442e9715b1979a73c4d4e494c827f88072bef4a88a99f50c6a26cb9545c6"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Configuration/Share-Info.plist",
+      "classification": "DOWNSTREAM_OWNED",
+      "original_source": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "verification": "exact_original",
+      "bytes": 1407,
+      "sha256": "5d420cc4e1a513dd536c3bb9c73f6e89c5edd22eea4961e6038bb3cb42686710"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Configuration/SystemExtension.entitlements",
+      "classification": "DOWNSTREAM_OWNED",
+      "original_source": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "verification": "exact_original",
+      "bytes": 426,
+      "sha256": "12e8abd8c0cd7b8412775f6c97e8b8324526a496cefdc9ff37904e719de8720f"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Core/MaktabahSharedInput.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "original_source": "cb7250e031b52bdce1659483dc1839caf9ba4c66",
+      "verification": "exact_original",
+      "bytes": 3433,
+      "sha256": "eb67bc34af1816529cc562c94c392ccfcb12a6514f1d5dbba2966e4a32cc4c57"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Integration/MaktabahExtensionInputLoader.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "original_source": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "verification": "exact_original",
+      "bytes": 5538,
+      "sha256": "dffa787c8afadd6ea4e3d40b6876e1e40bcbfb203b06821bb1bc111a091ca59c"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Integration/MaktabahShareViewController.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "original_source": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "verification": "exact_original",
+      "bytes": 2459,
+      "sha256": "167a5da20321a2843aede4e8da09038eca2af9449e3555aeaa87a9286632bac5"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Resources/Action/InfoPlist.xcstrings",
+      "classification": "DOWNSTREAM_OWNED",
+      "original_source": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "verification": "exact_original",
+      "bytes": 791,
+      "sha256": "e55c4177cffc2cfe642172d6e3a72d4b4294b6fa75a32d521c9a0e9fec4b8c92"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Resources/Save/InfoPlist.xcstrings",
+      "classification": "DOWNSTREAM_OWNED",
+      "original_source": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "verification": "exact_original",
+      "bytes": 752,
+      "sha256": "21782a25d65e50fbd0b4ade89ca6de42f3a7ade5887ea905f42885df351b7682"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Resources/SharePreprocessing.js",
+      "classification": "DOWNSTREAM_OWNED",
+      "original_source": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "verification": "exact_original",
+      "bytes": 507,
+      "sha256": "7c38025f5c1534802c8e4e3d84d0fe4e8a393a94557b979221d765b399eac40d"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareModel.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "original_source": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "verification": "exact_original",
+      "bytes": 16859,
+      "sha256": "8745b019b7085447ae5fc97ab657f7289e6b2923e7c37cccc9d5d82266ac1c27"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareView.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "original_source": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2 + 818e301111e67ee08c73a33363227465de0d0d8b",
+      "verification": "exact_original_plus_reviewed_copy_menu",
+      "bytes": 12193,
+      "sha256": "f461256f2e372ab98ec7f2a2e8fe29f36d2dca01ba25340e7cb429392aeac014"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactSourceLinksView.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "original_source": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "verification": "exact_original",
+      "bytes": 3148,
+      "sha256": "a4115d66688e1be84107d5a4559985ca882ce824e29453c95a9e31f70b995451"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahShareCopy.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "original_source": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "verification": "exact_original",
+      "bytes": 3588,
+      "sha256": "c4addcf1fe28dc8a85abe66c85d022325ba22cb4e5ea599f1f86529b0a02ce2c"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahSaveShareView.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "original_source": "818e301111e67ee08c73a33363227465de0d0d8b",
+      "verification": "exact_original",
+      "bytes": 1573,
+      "sha256": "3672a7704f58961915a2b2cba6624a7287020624ab2e9da95c56fb9edaf094b5"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahSaveShareViewController.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "original_source": "818e301111e67ee08c73a33363227465de0d0d8b",
+      "verification": "exact_original",
+      "bytes": 2887,
+      "sha256": "82aec5def4e08dde64fcf0acabd97190eed43bb80d15caf01120124d859d590c"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahShareWriteSession.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "original_source": "818e301111e67ee08c73a33363227465de0d0d8b",
+      "verification": "exact_original",
+      "bytes": 6712,
+      "sha256": "063d99b130f4cb1cea0e20878490c8c58f5c3ec43d41d9249fda2eab0051c0fa"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Snippets/MaktabahPassageAnswerSnippet.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "original_source": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "verification": "exact_original",
+      "bytes": 3788,
+      "sha256": "4f4eaf6a7f0cbcba27b451cc99757185544626e5e6aab4d26e7d7fe26c40f073"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahBackgroundNoteDraft.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "original_source": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "verification": "exact_original",
+      "bytes": 6629,
+      "sha256": "fe7064e1af88bf6c29eb2861dcc02e9b075d3d4ff3c00d77e9799dad4a4eea56"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahBackgroundUserDataService.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "original_source": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "verification": "exact_original",
+      "bytes": 12519,
+      "sha256": "84fd0f0935babda0c1fcd07d1c5a363114233feb5854eabd0920f9c34ceaeb40"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahOriginalNoteCommit.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "original_source": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "verification": "exact_original",
+      "bytes": 4755,
+      "sha256": "0b176fb9d2a598969427ab7aa3e44fd00d04dc1c7a561c76e321631a537feae6"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahUserDataWriteError.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "original_source": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "verification": "exact_original",
+      "bytes": 1143,
+      "sha256": "5e56d70d4ebb9c8ff766bd1f5cc9c644c5945518fb6ec75f38a899d2254680ff"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Intents/MaktabahUserDataIntents.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "original_source": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "verification": "exact_original",
+      "bytes": 3879,
+      "sha256": "5045129697e0738f7974098f41615caf9b859243df11c3aa16d17f0e16432e93"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Presentation/MaktabahCompactNoteEditor.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "original_source": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "verification": "exact_original",
+      "bytes": 1389,
+      "sha256": "f9056747285d2260362443565a19c3646125ba88153df3ff01164860adeac162"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Refresh/MaktabahSharedUserDataObserver.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "original_source": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "verification": "exact_original",
+      "bytes": 1405,
+      "sha256": "e9c066e013433d95a203c75c900653da779586c2079a7ed63ea2511ccc5e77af"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Refresh/SharedUserDataChangeSignal.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "original_source": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "verification": "exact_original",
+      "bytes": 2730,
+      "sha256": "eca369d6dff65da5af240bd951a6aaf31232d8bad1776e490dc0d93eb175828c"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/AppShortcuts.xcstrings",
+      "classification": "DOWNSTREAM_OWNED",
+      "original_source": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "verification": "exact_original",
+      "bytes": 11014,
+      "sha256": "608a88a8ebbd43575ce650d37e583a3279a4618de99f8059fb31a5c1b56d13f6"
+    }
+  ],
+  "existing_catalog_keys_preserved": 79,
+  "catalog_keys": 184,
+  "native_execution": "NOT_RUN",
+  "root_owns_native_checks": true,
+  "no_engine_store_sdk_replacement": true,
+  "status": "READY_FOR_NATIVE_INTEGRATION"
+}
