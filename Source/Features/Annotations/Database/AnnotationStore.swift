@@ -74,12 +74,16 @@ final class AnnotationStore: Sendable {
         emit(.treeInvalidated)
 
         if isNewDb {
+            #if !MAKTABAH_EXTENSION
             CloudKitSyncManager.shared.resetChangeToken()
+            #endif
         }
 
         let backfilled = try repository.backfillCloudKitFieldsIfNeeded()
         if !backfilled.isEmpty {
+            #if !MAKTABAH_EXTENSION
             CloudKitSyncManager.shared.upload(annotations: backfilled, debounce: false)
+            #endif
         }
     }
 
@@ -219,7 +223,9 @@ final class AnnotationStore: Sendable {
         updateCacheAfterAdd(saved)
         pushRecentColor(saved)
 
+        #if !MAKTABAH_EXTENSION
         CloudKitSyncManager.shared.upload(annotations: [saved], trackPending: false)
+        #endif
         emit(.added(saved))
     }
 
@@ -229,7 +235,9 @@ final class AnnotationStore: Sendable {
         updateCacheAfterUpdate(updated)
         pushRecentColor(updated)
 
+        #if !MAKTABAH_EXTENSION
         CloudKitSyncManager.shared.upload(annotations: [updated], trackPending: false)
+        #endif
         emit(.updated(updated))
     }
 
@@ -239,7 +247,9 @@ final class AnnotationStore: Sendable {
         updateCacheAfterDelete(id: id, annotation: deleted)
 
         if let ckId = deleted?.ckRecordId {
+            #if !MAKTABAH_EXTENSION
             CloudKitSyncManager.shared.delete(ckRecordIds: [ckId], target: .annotation, trackPending: false)
+            #endif
         }
 
         emit(.deleted(id: id, annotation: deleted))
@@ -252,7 +262,9 @@ final class AnnotationStore: Sendable {
         clearAllCaches()
 
         if !updated.isEmpty {
+            #if !MAKTABAH_EXTENSION
             CloudKitSyncManager.shared.upload(annotations: updated, trackPending: false)
+            #endif
         }
 
         emit(.treeInvalidated)
@@ -306,12 +318,15 @@ final class AnnotationStore: Sendable {
             }
         }
 
+        #if !MAKTABAH_EXTENSION
         CloudKitSyncManager.shared.upload(annotations: annotations, trackPending: false)
+        #endif
         emit(.batchUpdated(annotations))
     }
 
     // MARK: - CloudKit Sync
 
+    #if !MAKTABAH_EXTENSION
     @discardableResult
     func applyCloudKitChanges(annotationsToSave: [Annotation], recordIdsToDelete: [String],
                              envelopeBatch: AnnotationCloudImportBatch? = nil) -> Bool {
@@ -365,6 +380,8 @@ final class AnnotationStore: Sendable {
         return true
     }
 
+    #endif
+
     func nukeDatabase() {
         do {
             try repository.nukeDatabase()
@@ -392,7 +409,9 @@ final class AnnotationStore: Sendable {
         if count > 0 {
             clearAllCaches()
             emit(.treeInvalidated)
+            #if !MAKTABAH_EXTENSION
             CloudKitSyncManager.shared.upload(annotations: modified, debounce: true)
+            #endif
         }
 
         return count
