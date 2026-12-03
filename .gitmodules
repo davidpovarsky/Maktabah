@@ -4,3 +4,6 @@
 [submodule "Vendor/HanlinSDK"]
 	path = Vendor/HanlinSDK
 	url = https://github.com/davidpovarsky/hanlin-ai.git
+[submodule "Vendor/NotebookEditorSDK"]
+	path = Vendor/NotebookEditorSDK
+	url = https://github.com/davidpovarsky/notebook-hebrew.git

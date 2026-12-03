@@ -29,6 +29,14 @@ struct iOSAnnotationEditorSheet: View {
     @State private var originalEditorModal: AnnotationOriginalEditorModal?
     #endif
 
+    private var showsLegacyExpandedEditorButton: Bool {
+        #if MAKTABAH_EXTENSION
+        true
+        #else
+        false
+        #endif
+    }
+
     private var allowsPlainEditing: Bool {
         #if os(iOS) && canImport(AnytypeOriginalEditor)
         AnnotationOriginalEditorProductionEntry.qualificationOwnsEntry
@@ -102,7 +110,8 @@ struct iOSAnnotationEditorSheet: View {
                           nativeEditorIsMounted: editorTextView?.window != nil,
                           selectedColorHex: selectedColorHex, isUnderline: isUnderline,
                           tagsText: tagsText)
-                }, availability: nativeEditorBinding($originalEditorAvailability), present: { nativeEditorStateWillChange(); originalEditorModal = $0 })
+                }, availability: nativeEditorBinding($originalEditorAvailability), present: { nativeEditorStateWillChange(); originalEditorModal = $0 },
+                   showsOpenButton: showsLegacyExpandedEditorButton)
                 #endif
 
                 ThemeSection {

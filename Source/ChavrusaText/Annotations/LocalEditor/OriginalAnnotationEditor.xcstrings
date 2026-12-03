@@ -2218,6 +2218,7 @@
     },
     "Keep the version on this device?": {
       "extractionState": "manual",
+      "generatesSymbol": false,
       "localizations": {
         "en": {
           "stringUnit": {

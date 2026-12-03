@@ -147,12 +147,23 @@ class SQLiteDatabase: @unchecked Sendable {
     }
 
     func transaction(_ block: () throws -> Void) throws {
+        try transaction(commitGuard: nil, block)
+    }
+
+    /// Optional synchronous admission around the actual outer COMMIT. The guard
+    /// may hold existing owner lifetimes, but must not await or reenter them.
+    /// A nested SAVEPOINT cannot provide this guarantee and is refused.
+    func transaction(commitGuard: ((() throws -> Void) throws -> Void)?,
+                     _ block: () throws -> Void) throws {
         lock.lock()
         defer { lock.unlock() }
 
         // Cek apakah sudah dalam transaksi aktif untuk mendukung nested transaction.
         // SQLite tidak mendukung nested BEGIN TRANSACTION — gunakan SAVEPOINT sebagai gantinya.
         let isNested = sqlite3_get_autocommit(dbPointer) == 0
+        guard !isNested || commitGuard == nil else {
+            throw SQLiteError.executionFailed("Commit ownership guard requires an outer transaction.")
+        }
 
         if isNested {
             savepointCounter += 1
@@ -175,7 +186,27 @@ class SQLiteDatabase: @unchecked Sendable {
             do {
                 try block()
                 _resetAllCachedStatements()
-                try _executeNoLock(query: "COMMIT;")
+                if let commitGuard {
+                    var committed = false
+                    do {
+                        try commitGuard {
+                            guard !committed else {
+                                throw SQLiteError.executionFailed("The transaction already committed.")
+                            }
+                            try self._executeNoLock(query: "COMMIT;")
+                            committed = true
+                        }
+                    } catch {
+                        // A guard unwinding after a successful COMMIT cannot
+                        // turn that durable write into a reported rollback.
+                        if !committed { throw error }
+                    }
+                    guard committed else {
+                        throw SQLiteError.executionFailed("Commit ownership was not admitted.")
+                    }
+                } else {
+                    try _executeNoLock(query: "COMMIT;")
+                }
             } catch {
                 _resetAllCachedStatements()
                 try? _executeNoLock(query: "ROLLBACK;")

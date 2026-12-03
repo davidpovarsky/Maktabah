@@ -79,6 +79,7 @@ struct AnnotationOriginalEditorProductionEntry: View {
     let draft: @MainActor () -> AnnotationOriginalEditorEntryDraft
     @Binding var availability: AnnotationOriginalEditorAvailability
     let present: @MainActor (AnnotationOriginalEditorModal) -> Void
+    var showsOpenButton: Bool = true
 
     @State private var inspected: AnnotationLocalEditorSnapshot?
     @State private var inspection: AnnotationLocalEditorSession?
@@ -98,9 +99,16 @@ struct AnnotationOriginalEditorProductionEntry: View {
     private var entryError: String? {
         do {
             try draft().requireUnchanged(annotation)
-            guard workspace != nil, availability.allowsExpansion, inspected != nil else {
+            guard workspace != nil, availability.allowsExpansion, let inspected else {
                 throw AnnotationOriginalEditorUIError.unavailable
             }
+            #if canImport(NotebookKit) && !MAKTABAH_EXTENSION
+            if NotebookAnnotationProjection.documentType(in: inspected) != nil {
+                return String(localized: "This note uses Notebook source. Use Notebook to edit it.",
+                              table: "UnifiedAnnotationEditors")
+            }
+            #endif
+            _ = try AnnotationOriginalEditorMount.nativeBody(in: inspected)
             return nil
         } catch { return error.localizedDescription }
     }
@@ -115,27 +123,38 @@ struct AnnotationOriginalEditorProductionEntry: View {
 
     var body: some View {
         if !Self.qualificationOwnsEntry {
+            #if !MAKTABAH_EXTENSION
+            if !showsOpenButton {
+                AnnotationEditorChoiceRow(annotation: annotation, inspected: inspected,
+                    isReady: availability.allowsExpansion && !childPresented,
+                    allowsOriginalPlain: annotation.id == nil || availability.allowsPlainEditing,
+                    validateSavedDraft: { try draft().requireUnchanged(annotation) },
+                    present: { content in presentOwned(.init { content }) })
+            }
+            #endif
             ThemeSection {
-                Button {
-                    do {
-                        try draft().requireUnchanged(annotation)
-                        guard let workspace, let inspected, availability.allowsExpansion else {
-                            throw AnnotationOriginalEditorUIError.unavailable
+                if showsOpenButton {
+                    Button {
+                        do {
+                            try draft().requireUnchanged(annotation)
+                            guard let workspace, let inspected, availability.allowsExpansion else {
+                                throw AnnotationOriginalEditorUIError.unavailable
+                            }
+                            presentOwned(.init {
+                                AnnotationOriginalEditorProductionView(model: .init(annotation: annotation,
+                                    inspected: inspected, workspace: workspace))
+                            })
+                        } catch { entryMessage = error.localizedDescription }
+                    } label: {
+                        Label {
+                            Text("Open expanded editor", tableName: "OriginalAnnotationEditor")
+                        } icon: {
+                            Image(systemName: "arrow.up.left.and.arrow.down.right")
                         }
-                        presentOwned(.init {
-                            AnnotationOriginalEditorProductionView(model: .init(annotation: annotation,
-                                inspected: inspected, workspace: workspace))
-                        })
-                    } catch { entryMessage = error.localizedDescription }
-                } label: {
-                    Label {
-                        Text("Open expanded editor", tableName: "OriginalAnnotationEditor")
-                    } icon: {
-                        Image(systemName: "arrow.up.left.and.arrow.down.right")
                     }
+                    .accessibilityIdentifier("annotation-expanded-editor-open")
+                    .disabled(entryError != nil)
                 }
-                .accessibilityIdentifier("annotation-expanded-editor-open")
-                .disabled(entryError != nil)
 
                 if annotation.id != nil {
                     Button {
@@ -316,8 +335,12 @@ struct AnnotationOriginalEditorProductionEntry: View {
                 availability = .plain
                 return
             }
+            var formats = try AnnotationOriginalEditorMount.supportedFormats
+            #if canImport(NotebookKit) && !MAKTABAH_EXTENSION
+            formats.formUnion(try NotebookAnnotationProjection.supportedFormats)
+            #endif
             let local = try AnnotationStore.shared.makeLocalAnnotationEditor(
-                annotation: annotation, supportedFormats: AnnotationOriginalEditorMount.supportedFormats
+                annotation: annotation, supportedFormats: formats
             )
             inspection = local
             defer { local.retire() }
@@ -336,14 +359,28 @@ struct AnnotationOriginalEditorProductionEntry: View {
                   snapshot.annotation.tags.map({ Array($0.utf8) }) == annotation.tags.map({ Array($0.utf8) }) else {
                 throw AnnotationOriginalEditorUIError.changed
             }
-            let native = try AnnotationOriginalEditorMount.nativeBody(in: snapshot)
+            let hasOriginalNativeBody: Bool
+            let hasRichBody: Bool
+            #if canImport(NotebookKit) && !MAKTABAH_EXTENSION
+            if NotebookAnnotationProjection.documentType(in: snapshot) != nil {
+                _ = try NotebookAnnotationProjection.source(in: snapshot)
+                hasOriginalNativeBody = false
+                hasRichBody = true
+            } else {
+                hasOriginalNativeBody = try AnnotationOriginalEditorMount.nativeBody(in: snapshot) != nil
+                hasRichBody = hasOriginalNativeBody
+            }
+            #else
+            hasOriginalNativeBody = try AnnotationOriginalEditorMount.nativeBody(in: snapshot) != nil
+            hasRichBody = hasOriginalNativeBody
+            #endif
             inspected = snapshot
             linkedState = try await local.linkedState(snapshot: snapshot)
-            availability = native == nil ? .plain : .rich
+            availability = hasRichBody ? .rich : .plain
             // Resume only this unchanged, visible annotation in its original
             // scene/profile. A different editor/account owner is never stolen.
             if automaticallyResume && scenePhase == .active && !childPresented,
-               availability == .rich, linkedState?.links.isEmpty == false,
+               hasOriginalNativeBody, availability == .rich, linkedState?.links.isEmpty == false,
                automaticAttempt != snapshot.version?.mutationID,
                linkedState?.unresolvedReconciliationLinks.isEmpty == true,
                !(linkedState?.deliveries.contains(where: {
@@ -481,10 +518,12 @@ final class AnnotationOriginalEditorProductionPresentation: Identifiable {
     private(set) var annotation: Annotation
     private var inspected: AnnotationLocalEditorSnapshot?
     private let workspace: StudyWorkspaceNavigationAdapter
+    private let requireOriginalOwner: @MainActor () throws -> Void
     private let presentationLifetime = AnnotationLocalEditorLifetime()
     private var local: AnnotationLocalEditorSession?
     private var source: AnnotationOriginalEditorSourceObservation?
     private var operation: Task<Void, Never>?
+    private var retainedOpening: Task<Void, Never>?
     private var started = false
     private var closed = false
     private(set) var mount: AnnotationOriginalEditorMount?
@@ -495,14 +534,34 @@ final class AnnotationOriginalEditorProductionPresentation: Identifiable {
     @ObservationIgnored private var pendingMiniAppsContext: AnytypeOriginalEditorMiniAppsContext?
 
     init(annotation: Annotation, inspected: AnnotationLocalEditorSnapshot?,
-         workspace: StudyWorkspaceNavigationAdapter) {
+         workspace: StudyWorkspaceNavigationAdapter,
+         requireOriginalOwner: @escaping @MainActor () throws -> Void = {}) {
         self.annotation = annotation
         self.inspected = inspected
         self.workspace = workspace
+        self.requireOriginalOwner = requireOriginalOwner
     }
 
     var canSave: Bool { stage == .editing && !closed }
     var canClose: Bool { stage != .saving }
+
+    #if !MAKTABAH_EXTENSION
+    /// Presentation preference only, bound to this live original source owner.
+    /// It cannot save, close, retire or move the current private draft.
+    func editorPreferenceScope() throws -> AnnotationEditorPreferenceScope {
+        guard canSave, let source else { throw AnnotationEditorSwitchError.unavailable }
+        try source.requireCurrent()
+        return try .init(profileID: source.profileID, documentID: source.annotationUUID.uuidString)
+    }
+    #endif
+
+    func beginRetainedOpening() {
+        guard retainedOpening == nil, !started, !closed else { return }
+        retainedOpening = Task { [self] in
+            await begin()
+            retainedOpening = nil
+        }
+    }
 
     func begin() async {
         guard !started, !closed else { return }
@@ -524,6 +583,9 @@ final class AnnotationOriginalEditorProductionPresentation: Identifiable {
     }
 
     private func open(expected: AnnotationLocalEditorSnapshot?) async throws {
+        // Opening can run after the chooser has yielded the main actor.
+        // Recheck its captured mapping before observing the active source.
+        try requireOriginalOwner()
         mount?.retire()
         source?.retire()
         local?.retire()
@@ -680,6 +742,7 @@ final class AnnotationOriginalEditorProductionPresentation: Identifiable {
         cancelMiniAppsLaunch()
         OtzariaMiniAppsCoordinator.shared.unregisterOriginalEditor(id: id)
         presentationLifetime.retire()
+        retainedOpening?.cancel()
         operation?.cancel()
         mount?.retire()
         source?.retire()
@@ -690,6 +753,7 @@ final class AnnotationOriginalEditorProductionPresentation: Identifiable {
     isolated deinit {
         OtzariaMiniAppsCoordinator.shared.unregisterOriginalEditor(id: id)
         presentationLifetime.retire()
+        retainedOpening?.cancel()
         operation?.cancel()
         mount?.retire()
         source?.retire()
@@ -700,7 +764,11 @@ final class AnnotationOriginalEditorProductionPresentation: Identifiable {
 @MainActor
 struct AnnotationOriginalEditorProductionView: View {
     @Environment(\.dismiss) private var dismiss
+    #if !MAKTABAH_EXTENSION
+    @Environment(\.annotationRetainedEditorClose) private var closeRetainedPresentation
+    #endif
     let model: AnnotationOriginalEditorProductionPresentation
+    var retainsModelWhenHidden = false
     @State private var showDiscardConfirmation = false
 
     var body: some View {
@@ -763,6 +831,12 @@ struct AnnotationOriginalEditorProductionView: View {
                 .background(.bar)
             }
             .toolbar {
+                #if !MAKTABAH_EXTENSION
+                ToolbarItem(placement: .topBarTrailing) {
+                    AnnotationEditorNextOpeningMenu(isEnabled: model.canSave,
+                        scope: { try model.editorPreferenceScope() })
+                }
+                #endif
                 ToolbarItem(placement: .bottomBar) {
                     Button { model.requestMiniApps() } label: {
                         Label("Mini Apps", systemImage: "square.grid.2x2")
@@ -793,7 +867,7 @@ struct AnnotationOriginalEditorProductionView: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button {
                         if model.canSave { showDiscardConfirmation = true }
-                        else { model.close(); dismiss() }
+                        else { closeOriginalEditor() }
                     } label: {
                         Text("Close", tableName: "OriginalAnnotationEditor")
                     }
@@ -816,7 +890,7 @@ struct AnnotationOriginalEditorProductionView: View {
                 Text("Discard this draft?", tableName: "OriginalAnnotationEditor"),
                 isPresented: $showDiscardConfirmation, titleVisibility: .visible
             ) {
-                Button(role: .destructive) { model.close(); dismiss() } label: {
+                Button(role: .destructive) { closeOriginalEditor() } label: {
                     Text("Discard draft", tableName: "OriginalAnnotationEditor")
                 }
                 Button(role: .cancel) {} label: {
@@ -826,8 +900,21 @@ struct AnnotationOriginalEditorProductionView: View {
                 Text("The saved note will stay unchanged.", tableName: "OriginalAnnotationEditor")
             }
         }
-        .task { await model.begin() }
-        .onDisappear { model.retire() }
+        .task {
+            if !retainsModelWhenHidden { await model.begin() }
+        }
+        .onDisappear {
+            if !retainsModelWhenHidden { model.retire() }
+        }
+    }
+
+    private func closeOriginalEditor() {
+        guard model.canClose else { return }
+        model.close()
+        #if !MAKTABAH_EXTENSION
+        if let closeRetainedPresentation { closeRetainedPresentation(); return }
+        #endif
+        dismiss()
     }
 }
 

@@ -1,6 +1,9 @@
 import Foundation
 import SQLite3
 import OtzariaActionCore
+#if canImport(UnifiedDocumentsSDK)
+import UnifiedDocumentsSDK
+#endif
 
 struct AnnotationExchangeDelivery: Sendable, Equatable {
     let messageID: UUID
@@ -60,6 +63,17 @@ final class AnnotationExchangeLedger: Sendable {
     init(database: SQLiteDatabase, digest: any AnnotationExchangeDigesting) {
         self.database = database; self.digest = digest
     }
+
+    #if canImport(UnifiedDocumentsSDK)
+    /// Explicit downstream extension on this exact original handle. No second
+    /// connection, body store, source witness or replacement identity is made.
+    func unifiedDocumentsState(scope: AnnotationExchangeUnifiedScope,
+                               connection: AnnotationLocalEditorConnection,
+                               owner: AnnotationLocalEditorLifetime) throws -> AnnotationExchangeUnifiedDocumentsLedger {
+        guard connection.database === database else { throw AnnotationExchangeUnifiedDocumentsError.wrongOwner }
+        return try .init(scope: scope, connection: connection, owner: owner, ledger: self, digest: digest)
+    }
+    #endif
 
     /// Deliberately explicit: construction and read-only discovery never migrate.
     /// An existing v1 store upgrades only inside this same SQLite transaction.

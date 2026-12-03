@@ -333,15 +333,22 @@ final class AnnotationRepository: SyncPendingManaging, Sendable {
         return db.lastInsertRowId()
     }
 
+    /// Reserves the original CloudKit/document identity in memory only. Both
+    /// ordinary insertion and an explicitly saved native draft use this rule.
+    func assigningAnnotationIdentityForInsertion(_ annotation: Annotation) -> Annotation {
+        var annotationToSave = annotation
+        if annotationToSave.ckRecordId == nil {
+            annotationToSave.ckRecordId = UUID().uuidString
+        }
+        return annotationToSave
+    }
+
     @discardableResult
     func addAnnotation(_ annotation: Annotation) throws -> (id: Int64, saved: Annotation) {
         guard let _db else { throw NSError(domain: "DBNil", code: 1) }
         var rowId: Int64 = 0
 
-        var annotationToSave = annotation
-        if annotationToSave.ckRecordId == nil {
-            annotationToSave.ckRecordId = UUID().uuidString
-        }
+        var annotationToSave = assigningAnnotationIdentityForInsertion(annotation)
         annotationToSave.lastModified = now
 
         let sanitizedTags = sanitizeTagNames(annotationToSave.tags)

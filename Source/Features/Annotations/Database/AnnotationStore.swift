@@ -209,13 +209,18 @@ final class AnnotationStore: Sendable {
     func addAnnotation(_ annotation: Annotation) throws -> Int64 {
         let (rowId, saved) = try repository.addAnnotation(annotation)
 
+        publishAddedAnnotation(saved)
+        return rowId
+    }
+
+    /// Publication for an already-committed original insertion. Native first
+    /// Save calls this only after outer COMMIT and current-owner validation.
+    func publishAddedAnnotation(_ saved: Annotation) {
         updateCacheAfterAdd(saved)
         pushRecentColor(saved)
 
         CloudKitSyncManager.shared.upload(annotations: [saved], trackPending: false)
         emit(.added(saved))
-
-        return rowId
     }
 
     func updateAnnotation(_ annotation: Annotation) throws {

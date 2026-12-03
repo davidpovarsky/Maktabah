@@ -111,6 +111,10 @@ def requires_reviewed_vendor(root, source):
             or source_is_ancestor(root, VENDOR_REVIEW_SOURCE, text(root, "rev-parse", "HEAD")))
 
 
+def composed_vendor_module():
+    return runpy.run_path(str(Path(__file__).with_name("reviewed_composed_notebook_vendor.py")))
+
+
 def system_vendor_module():
     """Load the separate current intake; historical predicate bodies stay intact."""
     return runpy.run_path(str(Path(__file__).with_name("reviewed_system_vendor.py")))
@@ -207,8 +211,13 @@ def verify_vendor_scope(root, source, scope):
 def verify_reviewed_vendor(root, source, reference):
     root = Path(root).resolve(strict=True)
     system = system_vendor_module()
+    composed = composed_vendor_module()
+    if composed["requires_composed_vendor"](root, source, globals()) or reference == composed["REFERENCE"]:
+        return composed["verify_composed_vendor"](root, source, reference, globals(), system)
     if system["requires_system_vendor"](root, source, globals()) or reference == system["REFERENCE"]:
         return system["verify_system_vendor"](root, source, reference, globals())
+    if requires_notebook_vendor(root, source) or reference == {"manifest": NOTEBOOK_REVIEW_PATH, "sha256": NOTEBOOK_REVIEW_SHA256}:
+        return verify_notebook_vendor(root, source, reference)
     if requires_hanlin_vendor(root, source) or reference == {"manifest": HANLIN_REVIEW_PATH, "sha256": HANLIN_REVIEW_SHA256}:
         return verify_hanlin_vendor(root, source, reference)
     if requires_semantic_vendor(root, source) or reference == {"manifest": SEMANTIC_REVIEW_PATH, "sha256": SEMANTIC_REVIEW_SHA256}:
@@ -277,8 +286,13 @@ def verify_reviewed_vendor(root, source, reference):
 
 def verify_reviewed_build_inputs(before, after, review):
     system = system_vendor_module()
+    composed = composed_vendor_module()
+    if review.get("manifest") == composed["REVIEW_PATH"]:
+        return composed["verify_build_inputs"](before, after, review, globals(), system)
     if review.get("manifest") == system["REVIEW_PATH"]:
         return system["verify_system_build_inputs"](before, after, review, globals())
+    if review.get("manifest") == NOTEBOOK_REVIEW_PATH:
+        return verify_notebook_build_inputs(before, after, review)
     if review.get("manifest") == HANLIN_REVIEW_PATH:
         return verify_hanlin_build_inputs(before, after, review)
     if review.get("manifest") == SEMANTIC_REVIEW_PATH:
@@ -328,8 +342,12 @@ def reviewed_vendor_source_plan(root, config):
     review["input_transition"] = transition
     js_paths, native_paths = reviewed_vendor_consumer_paths(review)
     system = system_vendor_module()
-    additional = (system["additional_consumer_paths"](review, globals())
-                  if review["manifest"] == system["REVIEW_PATH"] else {})
+    composed = composed_vendor_module()
+    if review["manifest"] == composed["REVIEW_PATH"]:
+        additional = composed["additional_consumer_paths"](review, globals(), system)
+    else:
+        additional = (system["additional_consumer_paths"](review, globals())
+                      if review["manifest"] == system["REVIEW_PATH"] else {})
     consumed_paths = [*js_paths, *native_paths,
                       *(path for paths in additional.values() for path in paths)]
     review["embedded_bundle_build"] = {
@@ -579,10 +597,11 @@ def verify_semantic_vendor(root, source, reference):
 
 def _verify_semantic_vendor_snapshot(root, source, reference, checkout_vendor_tree):
     # The public semantic route keeps its original checkout predicate. The only
-    # other caller verifies this exact historical snapshot as the predecessor
-    # of the separately pinned, one-gitlink Hanlin transition below.
+    # other callers verify this exact historical snapshot as predecessor evidence
+    # for the separately pinned Hanlin and additive Notebook transitions below.
     require(checkout_vendor_tree == SEMANTIC_REVIEW_TREE
-            or (checkout_vendor_tree == HANLIN_REVIEW_TREE and source == SEMANTIC_REVIEW_SOURCE),
+            or (checkout_vendor_tree == HANLIN_REVIEW_TREE and source == SEMANTIC_REVIEW_SOURCE)
+            or (checkout_vendor_tree == NOTEBOOK_REVIEW_TREE and source == SEMANTIC_REVIEW_SOURCE),
             "Unreviewed semantic snapshot context")
     root = Path(root).resolve(strict=True)
     head = text(root, "rev-parse", "HEAD")
@@ -701,8 +720,13 @@ def _verify_semantic_build_inputs(before, after, review):
 
 def reviewed_vendor_consumer_paths(review):
     system = system_vendor_module()
+    composed = composed_vendor_module()
+    if review.get("manifest") == composed["REVIEW_PATH"]:
+        return composed["consumer_paths"](review, globals(), system)
     if review.get("manifest") == system["REVIEW_PATH"]:
         return system["consumer_paths"](review, globals())
+    if review["manifest"] == NOTEBOOK_REVIEW_PATH and review["manifest_sha256"] == NOTEBOOK_REVIEW_SHA256:
+        return reviewed_vendor_consumer_paths(review["historical_predecessor"])
     if review["manifest"] == HANLIN_REVIEW_PATH and review["manifest_sha256"] == HANLIN_REVIEW_SHA256:
         return SEMANTIC_JS_PATHS, SEMANTIC_NATIVE_PATHS
     if review["manifest"] == SEMANTIC_REVIEW_PATH and review["manifest_sha256"] == SEMANTIC_REVIEW_SHA256:
@@ -753,6 +777,16 @@ def load_hanlin_vendor_review(root, reference):
 
 
 def verify_hanlin_vendor(root, source, reference):
+    return _verify_hanlin_vendor_snapshot(root, source, reference, HANLIN_REVIEW_TREE)
+
+
+def _verify_hanlin_vendor_snapshot(root, source, reference, checkout_vendor_tree):
+    # Public Hanlin admission retains its exact original checkout predicate.
+    # Only the new closed transition may verify the frozen historical snapshot
+    # while independently admitting the actual additive Notebook tree.
+    require(checkout_vendor_tree == HANLIN_REVIEW_TREE
+            or (checkout_vendor_tree == NOTEBOOK_REVIEW_TREE and source == HANLIN_REVIEW_SOURCE),
+            "Unreviewed Hanlin snapshot context")
     root = Path(root).resolve(strict=True)
     head = text(root, "rev-parse", "HEAD")
     review = load_hanlin_vendor_review(root, reference)
@@ -762,10 +796,10 @@ def verify_hanlin_vendor(root, source, reference):
             and source_is_ancestor(root, HANLIN_REVIEW_SOURCE, source)
             and source_is_ancestor(root, source, head), "Hanlin source intake ancestry differs")
     require(text(root, "rev-parse", source + ":Vendor") == HANLIN_REVIEW_TREE
-            and text(root, "rev-parse", head + ":Vendor") == HANLIN_REVIEW_TREE,
+            and text(root, "rev-parse", head + ":Vendor") == checkout_vendor_tree,
             "Current Vendor tree differs from the exact Hanlin source")
     predecessor = _verify_semantic_vendor_snapshot(root, SEMANTIC_REVIEW_SOURCE,
-        {"manifest": SEMANTIC_REVIEW_PATH, "sha256": SEMANTIC_REVIEW_SHA256}, HANLIN_REVIEW_TREE)
+        {"manifest": SEMANTIC_REVIEW_PATH, "sha256": SEMANTIC_REVIEW_SHA256}, checkout_vendor_tree)
     require(review["previous_review"] == {"manifest": SEMANTIC_REVIEW_PATH,
         "sha256": SEMANTIC_REVIEW_SHA256, "source": SEMANTIC_REVIEW_SOURCE,
         "vendor_tree": SEMANTIC_REVIEW_TREE, "object": source_object(root, head, SEMANTIC_REVIEW_PATH)},
@@ -838,3 +872,197 @@ def verify_hanlin_build_inputs(before, after, review):
     # The Hanlin binding is validated against the real gitlink by verify().
     # All engine/resource/artifact inputs and all five JS paths are unchanged.
     return _verify_semantic_build_inputs(before, after, review)
+
+# One additive original Notebook SDK intake. This contract does not alter the
+# historical Hanlin/semantic snapshots or confer SDK, app or release acceptance.
+NOTEBOOK_REVIEW_SOURCE = "6f7a7915a5795d15df4895913ea10af27a310cd3"
+NOTEBOOK_REVIEW_PATH = "Scripts/CI/reviewed-notebook-editor.inputs.json"
+NOTEBOOK_REVIEW_SHA256 = "832438e4c9203ebcde15527f21fc47b48754eb000fc5c8187335da06e4b79182"
+NOTEBOOK_REVIEW_TREE = "363c67e8ccbf79089c97581de9a605fe822ceafe"
+NOTEBOOK_GITLINK = "Vendor/NotebookEditorSDK"
+NOTEBOOK_PIN = "718d21f2127c0b2e561f807f2ffed81f202e3ca8"
+NOTEBOOK_REPOSITORY = "https://github.com/davidpovarsky/notebook-hebrew.git"
+NOTEBOOK_PACKAGE_TREES = {
+    "Packages/NotebookKit": "cf66446c3feb4737d4ccdbf3824003e7783386e9",
+    "Packages/NotesSyncKit": "a9ea1f7470b446d9daa61f6921dbb15584b2a290",
+}
+NOTEBOOK_GITMODULES_ADDITION = (
+    '[submodule "Vendor/NotebookEditorSDK"]\n'
+    '\tpath = Vendor/NotebookEditorSDK\n'
+    '\turl = https://github.com/davidpovarsky/notebook-hebrew.git\n'
+).encode()
+
+
+def requires_notebook_vendor(root, source):
+    # The checkout ancestry also fences attempts to select an old declaration.
+    return (source_is_ancestor(root, NOTEBOOK_REVIEW_SOURCE, source)
+            or source_is_ancestor(root, NOTEBOOK_REVIEW_SOURCE, text(root, "rev-parse", "HEAD")))
+
+
+def load_notebook_vendor_review(root, reference):
+    require(reference == {"manifest": NOTEBOOK_REVIEW_PATH, "sha256": NOTEBOOK_REVIEW_SHA256},
+            "Missing exact additive Notebook review; historical declarations cannot admit this checkout")
+    raw = committed_bytes(root, NOTEBOOK_REVIEW_PATH)
+    require(sha(raw) == NOTEBOOK_REVIEW_SHA256, "Notebook source contract changed")
+    value = strict_json(raw)
+    require(set(value) == {"schema", "scope", "native_qualified", "reviewed_product_source",
+        "vendor_tree", "previous_review", "gitlink", "gitmodules", "original_sdk"}
+        and value["schema"] == "otzaria.reviewed-original-notebook-editor-source/1"
+        and value["scope"] == "ADDITIVE_ORIGINAL_SDK_SOURCE_IDENTITY_ONLY"
+        and value["native_qualified"] is False
+        and value["reviewed_product_source"] == NOTEBOOK_REVIEW_SOURCE
+        and value["vendor_tree"] == NOTEBOOK_REVIEW_TREE
+        and value["previous_review"] == {"manifest": HANLIN_REVIEW_PATH,
+            "sha256": HANLIN_REVIEW_SHA256, "source": HANLIN_REVIEW_SOURCE,
+            "vendor_tree": HANLIN_REVIEW_TREE}
+        and value["gitlink"] == {"path": NOTEBOOK_GITLINK, "mode": "160000", "kind": "commit", "object": NOTEBOOK_PIN}
+        and value["original_sdk"]["repository"] == NOTEBOOK_REPOSITORY
+        and value["original_sdk"]["revision"] == NOTEBOOK_PIN
+        and value["original_sdk"]["package_trees"] == NOTEBOOK_PACKAGE_TREES,
+        "Unexpected additive Notebook source contract")
+    return value
+
+
+def _without_notebook_gitlink(raw):
+    """Remove exactly the one admitted entry from raw Git tree bytes."""
+    kept, found, offset = [], 0, 0
+    while offset < len(raw):
+        end = raw.find(b"\0", offset)
+        require(end >= 0 and end + 21 <= len(raw), "Malformed Vendor tree object")
+        header = raw[offset:end]
+        parts = header.split(b" ", 1)
+        require(len(parts) == 2, "Malformed Vendor tree entry")
+        entry = raw[offset:end + 21]
+        if parts[1] == b"NotebookEditorSDK":
+            require(header == b"160000 NotebookEditorSDK"
+                    and raw[end + 1:end + 21].hex() == NOTEBOOK_PIN,
+                    "Unreviewed Notebook gitlink mode or pin")
+            found += 1
+        else:
+            kept.append(entry)
+        offset = end + 21
+    require(found == 1, "Missing or duplicate original Notebook gitlink")
+    return b"".join(kept)
+
+
+def verify_notebook_vendor_tree(root, source, head):
+    for revision in (source, head):
+        require(text(root, "rev-parse", revision + ":Vendor") == NOTEBOOK_REVIEW_TREE,
+                "Current Vendor tree differs from the exact additive Notebook intake")
+    raw = git(root, "cat-file", "tree", NOTEBOOK_REVIEW_TREE)
+    preserved_raw = _without_notebook_gitlink(raw)
+    require(preserved_raw == git(root, "cat-file", "tree", HANLIN_REVIEW_TREE)
+            and hashlib.sha1(b"tree " + str(len(preserved_raw)).encode() + b"\0" + preserved_raw).hexdigest() == HANLIN_REVIEW_TREE,
+            "Original Vendor tree changed outside the single Notebook gitlink")
+    before, after = vendor_entries(root, HANLIN_REVIEW_SOURCE), vendor_entries(root, source)
+    require(after.get(NOTEBOOK_GITLINK) == {"mode": "160000", "kind": "commit", "object": NOTEBOOK_PIN}
+            and {path: entry for path, entry in after.items() if path != NOTEBOOK_GITLINK} == before,
+            "An original Vendor leaf was added, removed or changed")
+    return before
+
+
+def verify_notebook_gitmodules(root, source, head, review):
+    before = git(root, "show", HANLIN_REVIEW_SOURCE + ":.gitmodules")
+    expected = before + NOTEBOOK_GITMODULES_ADDITION
+    binding = review["gitmodules"]
+    require(set(binding) == {"before", "after"}
+            and binding["before"] == source_object(root, HANLIN_REVIEW_SOURCE, ".gitmodules")
+            and binding["after"] == source_object(root, NOTEBOOK_REVIEW_SOURCE, ".gitmodules")
+            and binding["after"]["mode"] == "100644"
+            and all(source_object(root, revision, ".gitmodules") == binding["after"] for revision in (source, head))
+            and git(root, "show", source + ":.gitmodules") == expected
+            and regular_source_bytes(root, ".gitmodules") == expected,
+            "Notebook submodule declaration changed beyond its exact canonical addition")
+    return sha(expected)
+
+
+def _verify_regular_git_files(root, entries):
+    """Hash actual tracked bytes as well as Git objects; dirty flags cannot hide edits."""
+    physical = {}
+    for path, entry in entries.items():
+        require(entry["mode"] in ("100644", "100755") and entry["kind"] == "blob",
+                "Unexpected alias or nested source link: " + path)
+        raw = regular_source_bytes(root, path)
+        require(hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == entry["object"]
+                and bool((root / path).stat().st_mode & 0o111) == (entry["mode"] == "100755"),
+                "Actual source bytes or mode differ from the pinned original: " + path)
+        physical[path] = sha(raw)
+    return physical
+
+
+def verify_notebook_sdk_checkout(root, review):
+    sdk = root / NOTEBOOK_GITLINK
+    require(sdk.is_dir() and sdk.resolve() == sdk and not sdk.is_symlink(),
+            "Missing or aliased original Notebook SDK checkout")
+    require(Path(text(sdk, "rev-parse", "--show-toplevel")).resolve() == sdk
+            and text(sdk, "rev-parse", "HEAD") == NOTEBOOK_PIN,
+            "Notebook SDK is not its own exact original Git checkout")
+    require(text(sdk, "config", "--get", "remote.origin.url") == NOTEBOOK_REPOSITORY,
+            "Notebook SDK origin differs from its canonical repository")
+    require(not text(sdk, "status", "--porcelain=v1", "--untracked-files=all", "--ignore-submodules=none"),
+            "Notebook SDK has dirty or untracked nested source")
+    for path, expected in NOTEBOOK_PACKAGE_TREES.items():
+        require(text(sdk, "rev-parse", NOTEBOOK_PIN + ":" + path) == expected,
+                "Original Notebook package tree differs: " + path)
+    resource = review["original_sdk"]["resource_script"]
+    require(resource["path"] == "Config/notebookkit-resources.sh"
+            and source_object(sdk, NOTEBOOK_PIN, resource["path"]) == resource["object"],
+            "Original Notebook resource producer differs")
+    entries = {}
+    for row in git(sdk, "ls-tree", "-r", "-z", NOTEBOOK_PIN).split(b"\0"):
+        if not row:
+            continue
+        metadata, path = row.decode().split("\t", 1)
+        mode, kind, identity = metadata.split()
+        require(path not in entries, "Duplicate original SDK source path")
+        entries[path] = {"mode": mode, "kind": kind, "object": identity}
+    physical = _verify_regular_git_files(sdk, entries)
+    require(text(sdk, "rev-parse", "HEAD") == NOTEBOOK_PIN
+            and not text(sdk, "status", "--porcelain=v1", "--untracked-files=all", "--ignore-submodules=none"),
+            "Notebook SDK changed during source admission")
+    return {"repository": NOTEBOOK_REPOSITORY, "revision": NOTEBOOK_PIN,
+        "package_trees": NOTEBOOK_PACKAGE_TREES, "resource_script": resource,
+        "verified_tracked_files": len(physical), "physical_source_sha256": physical,
+        "native_qualified": False}
+
+
+def verify_notebook_vendor(root, source, reference):
+    root = Path(root).resolve(strict=True)
+    head = text(root, "rev-parse", "HEAD")
+    review = load_notebook_vendor_review(root, reference)
+    require(source_is_ancestor(root, HANLIN_REVIEW_SOURCE, NOTEBOOK_REVIEW_SOURCE)
+            and source_is_ancestor(root, NOTEBOOK_REVIEW_SOURCE, source)
+            and source_is_ancestor(root, source, head), "Notebook source intake ancestry differs")
+    preserved = verify_notebook_vendor_tree(root, source, head)
+    gitmodules_sha256 = verify_notebook_gitmodules(root, source, head, review)
+    physical_original = _verify_regular_git_files(root, {
+        path: entry for path, entry in preserved.items() if entry["kind"] == "blob"})
+    sdk = verify_notebook_sdk_checkout(root, review)
+    # This invokes every original review/producer/build check on its ORIGINAL
+    # source snapshot. Its result is retained as historical evidence, never
+    # retagged to the new source or promoted to native acceptance.
+    predecessor = _verify_hanlin_vendor_snapshot(root, HANLIN_REVIEW_SOURCE,
+        {"manifest": HANLIN_REVIEW_PATH, "sha256": HANLIN_REVIEW_SHA256}, NOTEBOOK_REVIEW_TREE)
+    require(text(root, "rev-parse", "HEAD") == head
+            and not text(root, "status", "--porcelain=v1", "--untracked-files=all",
+                         "--ignore-submodules=none", "--", "Vendor", ".gitmodules"),
+            "Vendor source or nested checkout changed during Notebook admission")
+    return {"scope": review["scope"], "manifest": NOTEBOOK_REVIEW_PATH,
+        "manifest_sha256": NOTEBOOK_REVIEW_SHA256, "reviewed_product_source": NOTEBOOK_REVIEW_SOURCE,
+        "application_source_sha": source, "vendor_tree": NOTEBOOK_REVIEW_TREE,
+        "previous_vendor_tree": HANLIN_REVIEW_TREE, "preserved_previous_vendor_entries": len(preserved),
+        "new_gitlink": review["gitlink"], "gitmodules_sha256": gitmodules_sha256,
+        "preserved_vendor_files_sha256": physical_original, "original_notebook_sdk": sdk,
+        "historical_predecessor": predecessor,
+        "physical_source_sha256": predecessor["physical_source_sha256"],
+        "producer_scopes": predecessor["producer_scopes"], "build_inputs": predecessor["build_inputs"],
+        "native_qualified": False, "new_app_build_required": True,
+        "producer_inputs_changed_from_predecessor": False, "new_metro_bundle_required": False}
+
+
+def verify_notebook_build_inputs(before, after, review):
+    require(review.get("manifest") == NOTEBOOK_REVIEW_PATH
+            and review.get("manifest_sha256") == NOTEBOOK_REVIEW_SHA256
+            and review.get("native_qualified") is False,
+            "Unpinned Notebook build-input contract")
+    return verify_hanlin_build_inputs(before, after, review["historical_predecessor"])

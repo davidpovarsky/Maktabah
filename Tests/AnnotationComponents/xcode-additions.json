@@ -1,0 +1,39 @@
+{
+  "status": "ROOT_REGISTRATION_PENDING",
+  "paths": [
+    "Source/LibraryBackend/Annotations/Annotation+LibraryResolution.swift",
+    "Source/Core/Configuration/ReusableFunc+Alerts.swift",
+    "Source/Core/Collections/Array+Chunked.swift",
+    "Source/Core/TextProcessing/String+ArabicDigits.swift"
+  ],
+  "targets": [
+    {
+      "target": "Maktabah",
+      "sourcesPhase": "4B3202242EDAFE85003B95D1",
+      "originalFiles": [
+        "Annotation.swift",
+        "ReusableFunc.swift",
+        "String+Arabic.swift"
+      ]
+    },
+    {
+      "target": "Maktabah-Direct",
+      "sourcesPhase": "4B7C90A52F83494200454BE1",
+      "originalFiles": [
+        "Annotation.swift",
+        "ReusableFunc.swift",
+        "String+Arabic.swift"
+      ]
+    },
+    {
+      "target": "Maktabah-iOS",
+      "sourcesPhase": "F30576E22FA46222005732C6",
+      "originalFiles": [
+        "Annotation.swift",
+        "ReusableFunc.swift",
+        "String+Arabic.swift"
+      ]
+    }
+  ],
+  "retainExistingSourceMemberships": true
+}
