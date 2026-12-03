@@ -214,7 +214,7 @@
     "artifactAdmission": "Existing original producer must provide real published catalog and native_artifacts install/verify-source receipts. This handoff does not establish that gate.",
     "compatibility": "Current package graph/ABI and Debug/Release Simulator/Device remain with coordinated owners. No pin/deployment-target change here.",
     "releaseOwnerTask": "1221057340948111",
-    "testFlight": "Not run by this worker; sole existing release owner. Cancelled11301 is not delivery evidence.",
+    "testFlight": "No upload by this worker. Cancelled CI11301 is distinct from MAIN_SESSION's reported Mac2 maintenance11301 VALID/IN_BETA_TESTING delivery. The maintenance source excludes full integration; it grants no full-candidate TestFlight credit. See successorRecords for exact source/report.",
     "historicalEvidence": "No Native116/Release114/Release136+2/Study22 PASS is promoted by this handoff."
   },
   "asana": {
@@ -427,5 +427,36 @@
       "rawGit99ManifestSHA256": "7f0a3a090973f678e274efecdd989f6164674d66487c643055e99995ea620bbb",
       "meaning": "The original selected14 generator intentionally differs from the all-product Git99 root manifest. Both qualified generated outputs match the existing contract; no source or products were changed here. This is not a native artifact install receipt."
     }
-  }
+  },
+  "successorRecords": [
+    {
+      "recordVersion": "OTZ-FINAL-05-EXPERIENCES-20261203.2",
+      "meaning": "Follow-up identity and release clarification; the authenticated10380 source snapshot above is preserved.",
+      "latestSharedCandidateReportedByParent": "569534cabc4ead20d30d27a10e58fa5ce245c9cf",
+      "ingressCorrection": {
+        "localCommit": "1fd9899e8ed6ed13391e984c07d17c1611485ea5",
+        "path": "Source/ChavrusaText/MiniApps/OtzariaMiniAppsCoordinator.swift",
+        "sha256": "841ea35d0c83015ef791b8cbc5594bee7f8eeb0d299f7adf530e5c3e8a1a89a5",
+        "change": "showReader now uses existing LibraryStudyTextRanges.sameBytes before applying captured UTF16 selection, matching original Study selection semantics.",
+        "nativeCallsiteAcceptance": "NOT_RUN",
+        "validation": "One guard reviewed and diff checked; no additional test suite or native build claimed."
+      },
+      "releaseClarification": {
+        "originalCIRun11301": "CANCELLED",
+        "maintenanceDelivery": {
+          "source": "6d26b28f007765abc369e8f8664328c3a45226e1",
+          "build": "11301",
+          "host": "Mac2",
+          "statusReported": "VALID / IN_BETA_TESTING",
+          "reportedAtUTC": "2026-12-03T20:47:00Z",
+          "reportedBy": "MAIN_SESSION, relayed by OTZ-FINAL-05 root",
+          "independentlyVerifiedByThisWorker": false,
+          "scope": "Separate early maintenance candidate; excludes the full integrated Hanlin/MiniApps/Guide product."
+        },
+        "fullIntegratedCandidateTestFlight": "NOT_ESTABLISHED by this record; no credit transferred from maintenance11301.",
+        "releaseOwnerTask": "1221057340948111",
+        "competingUploadStarted": false
+      }
+    }
+  ]
 }
