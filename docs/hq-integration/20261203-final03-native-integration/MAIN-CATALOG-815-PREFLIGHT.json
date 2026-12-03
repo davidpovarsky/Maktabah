@@ -1,0 +1,14 @@
+{
+  "scope": "Main Localizable815 tool preflight only",
+  "host": "scaleway-mac",
+  "query": [
+    "xcrun",
+    "xcstringstool",
+    "help",
+    "generate-symbols"
+  ],
+  "result": "TIMEOUT",
+  "symbol_generation": "NOT_STARTED",
+  "native_compile": "NOT_RUN",
+  "reason": "Actual bounded tool-help query timed out under host load; retain separate current-resource gate. SystemIntegration184 generation proof is unchanged and not transferred to main815."
+}
