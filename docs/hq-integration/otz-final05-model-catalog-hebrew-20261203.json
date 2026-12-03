@@ -9,7 +9,8 @@
     "Saved models and provider keys use Hanlin’s original settings for this app. Selecting a model does not send a message.",
     "Model settings are unavailable for this study window.",
     "The selected model changed or is unavailable. Open Models or Providers and select it again.",
-    "Conversations are saved for this study profile, group and library."
+    "Conversations are saved for this study profile, group and library.",
+    "Providers"
   ],
   "allExistingEntriesAndRawPrefixPreserved": true,
   "sourceLanguage": "en",
@@ -17,9 +18,13 @@
     "en",
     "he"
   ],
-  "sourceConsumerLocalCommit": "5007c50f4b284ee090201bd4d636f061bc8a2d96",
-  "validation": "JSON parsed; exact six additions; every existing value and raw source prefix retained",
+  "sourceConsumerLocalCommit": "f6c173bd7ac85690a09dc7866bb673adce208974",
+  "validation": "JSON parsed; exact seven additions (815 total); every existing value and raw source prefix retained",
   "nativeAppBuild": false,
   "stringSymbols81Reuse": false,
-  "remainingGate": "Current Xcode resource generation and native localized settings/model/consent UI acceptance"
+  "remainingGate": "Current Xcode resource generation and native localized settings/model/consent UI acceptance",
+  "originalSDKLabelAudit": {
+    "models": "Original Models key is translated in the original Hanlin bundle",
+    "providers": "Original API Keys key is absent; host Providers key supplies the Hebrew label"
+  }
 }

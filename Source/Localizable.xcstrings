@@ -16703,6 +16703,22 @@
           }
         }
       }
+    },
+    "Providers": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Providers"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ספקים"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
