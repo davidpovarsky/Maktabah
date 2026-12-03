@@ -7,6 +7,10 @@
     "bytes": 1370,
     "sha256": "2c02ac08ad89863de7903e33cd3a75460974de2d41f090413c4b1db0f4d09e3e"
   },
+  "model-catalog/LABEL-SYNTAX.json": {
+    "bytes": 722,
+    "sha256": "7082813dcc53ccd59f315b9939dfa512dc0e89c64679ba2e02bb390621d3af87"
+  },
   "model-catalog/README.md": {
     "bytes": 4565,
     "sha256": "1d93563dd3725c2c5e771054aa987335aa45f74147927f6bc0699b1ac1968dff"
@@ -22,6 +26,10 @@
   "model-catalog/integration.json": {
     "bytes": 7364,
     "sha256": "fc71c1401a9374507651a6e375214034bd52f706bed1f88f8dcf9155649ce388"
+  },
+  "model-catalog/label-localization.json": {
+    "bytes": 1044,
+    "sha256": "ffb7d4c834e5730869941eba0c14c3080156c30b197f2d5662813eea580ddaef"
   },
   "model-catalog/root-syntax.stderr": {
     "bytes": 0,

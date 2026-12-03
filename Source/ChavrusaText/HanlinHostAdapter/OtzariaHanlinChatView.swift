@@ -457,7 +457,7 @@ private struct OtzariaHanlinConnectionView: View {
                         if session.prepareModelCatalog() { catalogSurface = .picker }
                     } label: {
                         HStack {
-                            Label { Text("Model", bundle: HanlinLocalization.bundle) } icon: {
+                            Label { Text("Models", bundle: HanlinLocalization.bundle) } icon: {
                                 Image(systemName: "sparkles")
                             }
                             Spacer()
@@ -482,7 +482,7 @@ private struct OtzariaHanlinConnectionView: View {
                         Spacer()
                         Button {
                             if session.prepareModelCatalog() { catalogSurface = .providers }
-                        } label: { Text("API Keys", bundle: HanlinLocalization.bundle) }
+                        } label: { Text(String(localized: "Providers")) }
                         .accessibilityIdentifier("otzaria-hanlin-original-providers")
                     }
                     .buttonStyle(.borderless)

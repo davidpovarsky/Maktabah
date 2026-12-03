@@ -1,0 +1,18 @@
+{
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "",
+  "duration_seconds": 1.4925219169817865,
+  "command": [
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+    "-frontend",
+    "-parse",
+    "-target",
+    "arm64-apple-ios27.0",
+    "/mnt/development/projects/worktrees/Maktabah-otz-final05-host-20261203/Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift"
+  ],
+  "source_sha256_before": "0403333069d2f5fd8cacb94bdb3521eb65ac4fb4d602a40304aec6524eb18e3d",
+  "source_sha256_after": "0403333069d2f5fd8cacb94bdb3521eb65ac4fb4d602a40304aec6524eb18e3d",
+  "scope": "SYNTAX_ONLY_CHANGED_VIEW; no module loading/typecheck/native UI",
+  "at_utc": "2026-12-03T22:15:23.185316+00:00"
+}
