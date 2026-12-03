@@ -276,3 +276,10 @@ Adopt the exact original UD `c695897f9975adee3a64f6e7684f377283e06c02` first-sav
 ## OTZ-PRO-03 canonical Library category prerequisite — 2026-12-03
 
 The Library query binding now includes the original 29d99 canonical category preparation and identity helper, with the helper registered only in Maktabah-iOS. The current unfiltered planner, model, publication revisions and original registry supply the dependency closure. Existing provider formulas are equivalent and retain their later reader/search fixes. The exact four-path source change and base a10 are documented in docs/hq-integration/20261203-pro03-canonical-library-category/HANDOFF.md. This prerequisite prepares the generic system caller; native Library/Spotlight behavior and the separate semantic-source and shared-editor contracts remain open. Source65 retains actual commit/command evidence and adds no native PASS.
+
+### 2026-12-03 — original scene-scoped Library query service (source68)
+
+- Integrator: OTZ-PRO-03. Original System/Library source: OTZ-PRO-01/02, donor29d99ad414f53a3c5e7a276f6992066d3d2426fa.
+- On parent5fcb6aff937327acc2538275b107d6c51ee18274, adopt exactly three original composition edits: scene-filtered scope discovery, original service factory and default intent registration. Product SHA256e6a22b6fd367c0040dc1d03780fa9bae9d8e586907cff9cc467960f6c682908e.
+- Full byte inverse preserves all367008 outside-edit bytes; existing query completion and public/semantic guards remain. No SDK/project/target/editor/signing change.
+- See docs/hq-integration/20261203-pro03-scene-library-query-service/HANDOFF.md and canonical scene-query-service-source68 runtime receipts. Spotlight support/hooks, managed SDK, App/native and release acceptance remain open; prior5c17 publisher offer unchanged.

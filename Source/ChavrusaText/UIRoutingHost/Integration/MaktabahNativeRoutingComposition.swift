@@ -1177,12 +1177,14 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
         guard try backend.currentBackendSnapshot() == snapshot else { throw ActionPortError.staleState }
         return values
     }
-    private func libraryQueryScopeCatalog(_ lookup: NativeLibraryQueryIntentService.Lookup) throws
+    private func libraryQueryScopeCatalog(_ lookup: NativeLibraryQueryIntentService.Lookup,
+                                          sceneID: UIStableID? = nil) throws
         -> NativeLibraryQueryIntentService.ScopeCatalog {
         try Task.checkCancellation()
         let snapshot = try backend.currentBackendSnapshot()
         var records: [NativeLibraryQueryIntentService.ScopeRecord] = []
-        for (id, entry) in scenes.sorted(by: { $0.key.rawValue < $1.key.rawValue }) where entry.session.mounted {
+        for (id, entry) in scenes.sorted(by: { $0.key.rawValue < $1.key.rawValue }) where entry.session.mounted
+            && (sceneID == nil || id == sceneID) {
             guard entry.session.sceneID == id, let original = entry.session.libraryQueryBinding,
                   original.sceneID == id else { continue }
             records += try original.scopeCatalog(lookup)
@@ -1191,6 +1193,22 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
         guard try backend.currentBackendSnapshot() == snapshot else { throw ActionPortError.staleState }
         return .init(snapshot: snapshot, records: records)
     }
+    /// The same original service used by native intents. System navigation can
+    /// restrict discovery to its exact receiving scene without replacing any
+    /// original query admission, setters or completed-surface validation.
+    func originalLibraryQueryService(sceneID: UIStableID? = nil) -> NativeLibraryQueryIntentService {
+        NativeLibraryQueryIntentService(snapshot: { [self] in
+            try backend.currentBackendSnapshot()
+        }, scopes: { [self] in
+            try libraryQueryScopeCatalog($0, sceneID: sceneID)
+        }, windows: { [self] in
+            try libraryQueryWindows().filter { sceneID == nil || $0.sceneID == sceneID }
+        }, navigate: { [self] in
+            do { return try await applyLibraryQuery($0) }
+            catch { logIntentFailure(error, stage: "library_query"); throw error }
+        })
+    }
+
     /// Reuse the original manager-bound cold mount/foreground continuation.
     /// Returning a session grants no navigation or source mutation authority.
     func sessionForSystemNavigation(manager: iOSNavigationManager, until end: UInt64) async throws
@@ -4222,17 +4240,7 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
             catch { logIntentFailure(error, stage: "library_item"); throw error }
         })
         AppDependencyManager.shared.add(dependency: libraryService)
-        let libraryQueryService = NativeLibraryQueryIntentService(snapshot: { [self] in
-            try backend.currentBackendSnapshot()
-        }, scopes: { [self] in
-            try libraryQueryScopeCatalog($0)
-        }, windows: { [self] in
-            try libraryQueryWindows()
-        }, navigate: { [self] in
-            do { return try await applyLibraryQuery($0) }
-            catch { logIntentFailure(error, stage: "library_query"); throw error }
-        })
-        AppDependencyManager.shared.add(dependency: libraryQueryService)
+        AppDependencyManager.shared.add(dependency: originalLibraryQueryService())
         let bookInformationService = NativeBookInfoIntentService(read: { [self] in
             try librarySelectionCatalog($0)
         }, windows: { [self] in
