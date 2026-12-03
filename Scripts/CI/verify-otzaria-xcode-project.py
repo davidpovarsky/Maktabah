@@ -101,6 +101,35 @@ resolved_source_paths = {identifier: project_relative_path(identifier)
                          for identifier, item in objects.items()
                          if item.get('isa') == 'PBXFileReference'}
 target = objects['F30576DD2FA46222005732C6']
+# Notebook's first Save calls these original implementations from the iOS
+# editor. Require real resolved paths, exactly one app registration, and no
+# accidental registration in macOS, extension, or test targets.
+first_save_paths = (
+    'Source/ChavrusaText/Annotations/UnifiedEditors/FirstSave/AnnotationFirstSavePersistence.swift',
+    'Source/ChavrusaText/Annotations/UnifiedEditors/FirstSave/AnnotationFirstSaveSession.swift',
+)
+for expected in first_save_paths:
+    if not (root / expected).is_file():
+        missing.append(f'First Save source missing on disk: {expected}')
+    refs = [identifier for identifier, path in resolved_source_paths.items() if path == expected]
+    if len(refs) != 1:
+        missing.append(f'First Save requires exactly one source reference: {expected}')
+        continue
+    for native_target in objects.values():
+        if native_target.get('isa') != 'PBXNativeTarget':
+            continue
+        count = sum(
+            objects[build_file].get('fileRef') == refs[0]
+            for phase_id in native_target['buildPhases']
+            if objects[phase_id]['isa'] == 'PBXSourcesBuildPhase'
+            for build_file in objects[phase_id]['files']
+        )
+        required = 1 if native_target is target else 0
+        if count != required:
+            missing.append(
+                f"First Save requires {required} source membership in "
+                f"{native_target['name']}, found {count}: {expected}"
+            )
 framework_phase = next(objects[item] for item in target['buildPhases'] if objects[item]['isa'] == 'PBXFrameworksBuildPhase')
 package_roots = {'Actions': 'OtzariaActionCore', 'UIRouting': 'OtzariaUIRouting'}
 package_specs = {f'Source/Otzaria/{folder}': name for folder, name in package_roots.items()}
@@ -186,5 +215,5 @@ if missing:
 print(
     "Verified Maktabah-iOS app/package source ownership for "
     f"{sum('.build' not in path.relative_to(root).parts for path in (root / 'Source/Otzaria').rglob('*.swift'))} Otzaria Swift files, "
-    "both search frameworks, and required dictionaries"
+    "Notebook first Save, both search frameworks, and required dictionaries"
 )

@@ -2496,6 +2496,8 @@
 			isa = PBXBuildFile;
 			fileRef = 8603AF345F8B52778898EA8F /* MaktabahSpotlightRouter.swift */;
 		};
+		395094D2BD81E8E639E42322 /* AnnotationFirstSavePersistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3741FDD4ACBB43D18DAB16D5 /* AnnotationFirstSavePersistence.swift */; };
+		6BC6AD0D452A6A5613A4A009 /* AnnotationFirstSaveSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = B95FD2D48DAA961C8B567E80 /* AnnotationFirstSaveSession.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -4554,6 +4556,8 @@
 			path = "Source/ChavrusaText/SystemIntegration/Spotlight/Routing/MaktabahSpotlightRouter.swift";
 			sourceTree = SOURCE_ROOT;
 		};
+		3741FDD4ACBB43D18DAB16D5 /* AnnotationFirstSavePersistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Annotations/UnifiedEditors/FirstSave/AnnotationFirstSavePersistence.swift"; sourceTree = "<group>"; };
+		B95FD2D48DAA961C8B567E80 /* AnnotationFirstSaveSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Annotations/UnifiedEditors/FirstSave/AnnotationFirstSaveSession.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -4811,6 +4815,8 @@
 				CF0000000000000000000010 /* ReaderContentLoadCoordinator.swift */,
 				CF0000000000000000000011 /* ReaderRenderedHighlightInspector.swift */,
 				CF0000000000000000000012 /* BackendSessionIntegrityRepair.swift */,
+				3741FDD4ACBB43D18DAB16D5 /* AnnotationFirstSavePersistence.swift */,
+				B95FD2D48DAA961C8B567E80 /* AnnotationFirstSaveSession.swift */,
 			);
 			path = ChavrusaText;
 			sourceTree = "<group>";
@@ -8660,6 +8666,8 @@
 				B9E32D9B5B51C9326DBF9F31 /* MaktabahSpotlightCoordinator.swift in Sources */,
 				7C4D3BE1D77E577CD9B89AE0 /* MaktabahSpotlightLifecycle.swift in Sources */,
 				26EA675A38C5F6D63DE0C700 /* MaktabahSpotlightRouter.swift in Sources */,
+				395094D2BD81E8E639E42322 /* AnnotationFirstSavePersistence.swift in Sources */,
+				6BC6AD0D452A6A5613A4A009 /* AnnotationFirstSaveSession.swift in Sources */,
 			);
 		};
 		8E031407F5B8C0AA54243A7C /* Sources */ = {
