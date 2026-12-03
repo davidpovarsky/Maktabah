@@ -13,6 +13,7 @@ struct AnnotationEditorViewRequest {
     let isReady: Bool
     let mode: AnnotationEditorPresentationMode
     let validateSavedDraft: @MainActor () throws -> Void
+    var captureFirstSaveDraft: (@MainActor () throws -> Annotation)? = nil
 
     /// The sheet captures its real scene/profile once. A callback from that
     /// sheet cannot retarget itself to whichever account became current later.
@@ -130,6 +131,7 @@ struct AnnotationEditorChoiceRow: View {
     let isReady: Bool
     let allowsOriginalPlain: Bool
     let validateSavedDraft: @MainActor () throws -> Void
+    var captureFirstSaveDraft: (@MainActor () throws -> Annotation)? = nil
     let present: @MainActor (AnyView) -> Void
 
     @State private var preferences = AnnotationEditorPreferences.shared
@@ -162,7 +164,7 @@ struct AnnotationEditorChoiceRow: View {
     private var request: AnnotationEditorViewRequest {
         .init(annotation: annotation, workspace: workspace, owner: expectedOwner,
               inspected: inspected, isReady: isReady, mode: presentationMode,
-              validateSavedDraft: validateSavedDraft)
+              validateSavedDraft: validateSavedDraft, captureFirstSaveDraft: captureFirstSaveDraft)
     }
 
     var body: some View {
@@ -283,7 +285,7 @@ struct AnnotationEditorChoiceRow: View {
         do {
             // The original dirty-draft guard is deliberately preserved. A
             // preference change never saves a note merely to pass this check.
-            try validateSavedDraft()
+            if annotation.id != nil || editor != .notebook { try validateSavedDraft() }
             let presentation = try factory.makePresentation(for: request)
             var delivered = false
             defer { if !delivered { presentation.abandonBeforePresentation() } }

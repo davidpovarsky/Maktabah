@@ -41,6 +41,28 @@ struct AnnotationOriginalEditorEntryDraft {
             throw AnnotationOriginalEditorUIError.saveChangesFirst
         }
     }
+    /// Capture only this mounted quick editor. Reservation and persistence
+    /// belong to the original first-Save owner, after the new editor is chosen.
+    func captureFirstSave(_ annotation: Annotation) throws -> Annotation {
+        guard annotation.id == nil, nativeEditorIsMounted, let nativeText,
+              nativeText.utf8.elementsEqual(text.utf8) else {
+            throw AnnotationOriginalEditorUIError.changed
+        }
+        var captured = annotation
+        captured.note = nativeText
+        captured.colorHex = isUnderline
+            && (selectedColorHex.isEmpty || selectedColorHex == "#000000"
+                || selectedColorHex.caseInsensitiveCompare(UIColor.label.hexString()) == .orderedSame)
+            ? "#000000" : selectedColorHex
+        captured.type = isUnderline ? .underline : .highlight
+        // The same original quick-sheet tag projection; the original repository
+        // still sanitizes these names in its one atomic first-Save transaction.
+        captured.tags = tagsText.replacing("،", with: ",").split(separator: ",")
+            .compactMap { let tag = String($0).trimmingCharacters(in: .whitespacesAndNewlines)
+                return tag.isEmpty ? nil : tag }
+        return captured
+    }
+
 }
 
 private enum AnnotationOriginalEditorUIError: LocalizedError {
@@ -130,6 +152,7 @@ struct AnnotationOriginalEditorProductionEntry: View {
                     isReady: availability.allowsExpansion && !childPresented,
                     allowsOriginalPlain: annotation.id == nil || availability.allowsPlainEditing,
                     validateSavedDraft: { try draft().requireUnchanged(annotation) },
+                    captureFirstSaveDraft: { try draft().captureFirstSave(annotation) },
                     present: { content in presentOwned(.init { content }) })
             }
             #endif
