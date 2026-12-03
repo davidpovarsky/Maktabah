@@ -1,0 +1,31 @@
+{
+  "candidateGeneratorSHA256": "264426b15f8fd025c5210ba4a857ecb829f7009f16522c159da2977f647bd488",
+  "inputFiles": {
+    "Maktabah.xcodeproj/project.pbxproj": {
+      "bytes": 821985,
+      "sha256": "7a66fed39359f4169c86058be706399fe05c6491896ad83fd66dfa07b94dc11a"
+    },
+    "Scripts/CI/system-integration-project.py": {
+      "bytes": 5049,
+      "sha256": "845b3d94873e9efab2c4d001bb7bc5081adc67e347d9d05d7bb71db46ad4a124"
+    },
+    "Scripts/CI/system-integration-targets.py": {
+      "bytes": 18428,
+      "sha256": "98ea48ae7f1c6fd59f79cc8c2b2015d4eef88b3a1b6bd702abb5a474942e66a3"
+    },
+    "Source/ChavrusaText/SystemIntegration/Targets/engine-sources.txt": {
+      "bytes": 8516,
+      "sha256": "dde773dce0fabd09f1a6d06628504a9d66d8276feb324918e447722d162bd693"
+    },
+    "Source/ChavrusaText/SystemIntegration/Targets/targets.json": {
+      "bytes": 24714,
+      "sha256": "0bf91634a0c2e1e1c1a71898100ff09787c6c9dc1e55ca6eeab9f7fa72d3d9b6"
+    }
+  },
+  "isolatedRoot": "/mnt/development/projects/worktrees/Maktabah-otz-final03-target-perf-verify-20261203",
+  "nativeAcceptance": "NOT_RUN",
+  "root": "/mnt/development/projects/worktrees/Maktabah-otz-final03-native-20261203",
+  "runs": [],
+  "scope": "Actual original project generator only; no Apple build/native acceptance",
+  "sourceHead": "867526ad21089a8c671a4f0693d3fbe034e7fcf8"
+}

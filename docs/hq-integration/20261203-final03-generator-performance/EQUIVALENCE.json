@@ -1,0 +1,21 @@
+{
+  "cachedAndUncachedPBXByteIdentical": true,
+  "candidateGeneratorSHA256": "3b2b29ffd3277bcfae3ab212260d954e7518c25022d42c82e05981289db60b47",
+  "originalGeneratorSHA256": "f9bd6d4b952817e7fe291579b9ace0ab9f0e5e920a341dd59b8da098ed2b4b2c",
+  "results": {
+    "baseline": {
+      "pbxBytes": 837362,
+      "pbxSHA256": "ccfffec54a76834deb63b69ff1fcf52c31ea3d25175be2be505708989ea0a323",
+      "seconds": 5.0468,
+      "targetLookupCalls": 25
+    },
+    "candidate": {
+      "pbxBytes": 837362,
+      "pbxSHA256": "ccfffec54a76834deb63b69ff1fcf52c31ea3d25175be2be505708989ea0a323",
+      "seconds": 1.9131,
+      "targetLookupCalls": 2
+    }
+  },
+  "scope": "Read-only in-memory PBX comparison, no product build",
+  "steps": "original member duplicates,package duplicates,retired resource,create target,14 original QuickLook files,2resources,original package"
+}
