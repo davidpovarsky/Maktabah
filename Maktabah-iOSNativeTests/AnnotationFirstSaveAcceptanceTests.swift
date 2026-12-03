@@ -77,13 +77,27 @@ final class AnnotationFirstSaveAcceptanceTests: XCTestCase {
     func testFailedRichCommitRollsBackRowTagsPendingAndHistoryThenSameOperationCanRetry() throws {
         let fixture = try Fixture()
         try fixture.ledger.installSchema()
-        try fixture.database.execute(query: """
-            CREATE TRIGGER reject_first_save_version
-            BEFORE INSERT ON otzaria_annotation_exchange_versions
-            BEGIN SELECT RAISE(ABORT, 'first-save acceptance rollback'); END;
-            """)
         let operation = try fixture.prepare(source: "Whole atomic draft תורה")
-        XCTAssertThrowsError(try fixture.persistence.commit(operation))
+        var rejectedVersionInsert = false
+        try withUnsafeMutablePointer(to: &rejectedVersionInsert) { rejected in
+            let handle = fixture.database.dbPointer
+            // The ledger verifies its schema before beginning a write. Deny
+            // this connection's real INSERT without introducing a trigger.
+            let status = sqlite3_set_authorizer(handle, { context, action, table, _, _, _ in
+                guard action == SQLITE_INSERT, let context, let table,
+                      String(cString: table) == "otzaria_annotation_exchange_versions" else {
+                    return SQLITE_OK
+                }
+                context.assumingMemoryBound(to: Bool.self).pointee = true
+                return SQLITE_DENY
+            }, rejected)
+            XCTAssertEqual(status, SQLITE_OK)
+            defer { sqlite3_set_authorizer(handle, nil, nil) }
+            XCTAssertThrowsError(try fixture.persistence.commit(operation)) {
+                XCTAssertNotEqual($0 as? AnnotationExchangeError, .schemaMismatch)
+            }
+        }
+        XCTAssertTrue(rejectedVersionInsert)
         XCTAssertNil(operation.committedReceipt, "An inner savepoint is not an outer commit receipt")
         for table in ["annotations", "annotation_tags", "tags", "sync_pending",
                       "otzaria_annotation_exchange_versions", "otzaria_annotation_exchange_heads",
@@ -91,7 +105,6 @@ final class AnnotationFirstSaveAcceptanceTests: XCTestCase {
             XCTAssertEqual(try fixture.count(table), 0, "Outer rollback must cover \(table)")
         }
         XCTAssertEqual(sqlite3_get_autocommit(fixture.database.dbPointer), 1)
-        try fixture.database.execute(query: "DROP TRIGGER reject_first_save_version;")
         let saved = try fixture.persistence.commit(operation).saved
         XCTAssertFalse(saved.receipt.replayed, "A rolled-back attempt has no durable receipt")
         XCTAssertEqual(saved.receipt.mutationID, operation.mutationID)
@@ -112,11 +125,25 @@ final class AnnotationFirstSaveAcceptanceTests: XCTestCase {
 
         let during = try Fixture()
         try during.ledger.installSchema()
-        try during.installRetirementTrigger()
         let operation = try during.prepare(source: "revoked during original SQLite write")
+        let handle = during.database.dbPointer
+        // Observe a real version row insertion on this fixture's connection,
+        // with the original SQLite schema still intact.
+        let owner = Unmanaged.passUnretained(during.owner).toOpaque()
+        sqlite3_update_hook(handle, { context, action, schema, table, _ in
+            guard action == SQLITE_INSERT, let context, let schema, let table,
+                  String(cString: schema) == "main",
+                  String(cString: table) == "otzaria_annotation_exchange_versions" else { return }
+            Unmanaged<AnnotationLocalEditorLifetime>.fromOpaque(context).takeUnretainedValue().retire()
+        }, owner)
+        defer {
+            sqlite3_update_hook(handle, nil, nil)
+            withExtendedLifetime(during.owner) {}
+        }
         XCTAssertThrowsError(try during.persistence.commit(operation)) {
             XCTAssertEqual($0 as? AnnotationLocalEditorError, .retired)
         }
+        XCTAssertNil(operation.committedReceipt)
         XCTAssertFalse(during.owner.isCurrent)
         for table in ["annotations", "tags", "annotation_tags", "sync_pending",
                       "otzaria_annotation_exchange_versions", "otzaria_annotation_exchange_heads"] {
@@ -309,24 +336,6 @@ final class AnnotationFirstSaveAcceptanceTests: XCTestCase {
                 throw AnnotationLocalEditorError.unsupportedEnvelope
             }
             return try XCTUnwrap(envelope.richBody?.bytes)
-        }
-
-        func installRetirementTrigger() throws {
-            let pointer = Unmanaged.passRetained(owner).toOpaque()
-            let result = sqlite3_create_function_v2(database.dbPointer, "retire_first_save_owner", 0,
-                SQLITE_UTF8, pointer, { context, _, _ in
-                    guard let context, let value = sqlite3_user_data(context) else { return }
-                    Unmanaged<AnnotationLocalEditorLifetime>.fromOpaque(value).takeUnretainedValue().retire()
-                    sqlite3_result_int(context, 1)
-                }, nil, nil, { value in
-                    if let value { Unmanaged<AnnotationLocalEditorLifetime>.fromOpaque(value).release() }
-                })
-            XCTAssertEqual(result, SQLITE_OK)
-            try database.execute(query: """
-                CREATE TRIGGER revoke_first_save_owner
-                AFTER INSERT ON otzaria_annotation_exchange_versions
-                BEGIN SELECT retire_first_save_owner(); END;
-                """)
         }
     }
 }
