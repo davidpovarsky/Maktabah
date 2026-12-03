@@ -100,7 +100,7 @@ struct ViewOptionsView: View {
                         Text("Font Size: \(Int(state.fontSize))")
                         HStack {
                             Text("A").font(.system(size: 12))
-                            Slider(value: fontSizeBinding, in: 12 ... 48, step: 2)
+                            Slider(value: fontSizeBinding, in: 14 ... 48, step: 2)
                             Text("A").font(.system(size: 24))
                         }
                     }
