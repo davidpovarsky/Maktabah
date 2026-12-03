@@ -1,5 +1,92 @@
 import Foundation
 
+/// Named-edition identity for exact shared-source reads. The original reader's
+/// persisted LibraryTextVersionSelection and its default behavior are unchanged.
+/// `language` is Sefaria's direction bucket; it never supplies a guessed family.
+struct SefariaExactEdition: Sendable {
+    let language: String
+    let title: String
+    let family: String
+
+    func validate() throws {
+        guard ["he", "en"].contains(language),
+              SefariaExactIdentity.isValid(title, limit: 2_048),
+              SefariaExactIdentity.isValid(family, limit: 128),
+              !title.contains("|"), !family.contains("|") else {
+            throw LibraryBackendError.invalidLocator
+        }
+    }
+
+    func matches(_ version: SefariaVersion) -> Bool {
+        SefariaExactIdentity.equal(language, version.language)
+            && SefariaExactIdentity.equal(title, version.versionTitle)
+            && version.languageFamilyName.map { SefariaExactIdentity.equal(family, $0) } == true
+    }
+}
+
+/// All identity and classification fields below come from original API records.
+/// actualLanguage is transient metadata, not a fourth persistent edition key.
+struct SefariaExactSource: Sendable {
+    let canonicalRef: String
+    let sectionRef: String
+    let bookTitle: String
+    let hebrewRef: String?
+    let edition: SefariaExactEdition
+    let actualLanguage: String
+    let direction: String
+    let sourceURL: URL?
+    let license: String?
+}
+
+struct SefariaExactTextSegment: Sendable {
+    let canonicalRef: String
+    let hebrewRef: String?
+    let text: String
+    /// Original one-based index, retaining holes in the selected version.
+    let ordinal: Int
+}
+
+struct SefariaExactTextResult: Sendable {
+    let source: SefariaExactSource
+    let segments: [SefariaExactTextSegment]
+    let previousSectionRef: String?
+    let nextSectionRef: String?
+    /// The original JSON values, bounded and re-encoded; not original wire bytes.
+    let rawProviderPayload: String
+}
+
+struct SefariaExactSearchHit: Sendable {
+    let source: SefariaExactSource
+    let title: String
+    let snippet: String
+    let score: Double?
+}
+
+struct SefariaExactSearchPage: Sendable {
+    let hits: [SefariaExactSearchHit]
+    let total: Int
+    let rawHitCount: Int
+    let nextOffset: Int?
+    /// The original service's relation; nil never means an exact total.
+    let totalRelation: String?
+}
+
+enum SefariaExactIdentity {
+    static func equal(_ lhs: String, _ rhs: String) -> Bool {
+        lhs.utf8.elementsEqual(rhs.utf8)
+    }
+
+    static func isValid(_ value: String, limit: Int = 4_096) -> Bool {
+        !value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            && value.utf8.count <= limit
+            && !value.unicodeScalars.contains(where: CharacterSet.controlCharacters.contains)
+    }
+
+    static var invalidResponse: LibraryBackendError {
+        .invalidResponse("Sefaria did not return one complete, exact source.")
+    }
+}
+
 enum SefariaCatalogIdentity {
     static func categoryID(path: [String]) -> String {
         let encodedPath = path.map {

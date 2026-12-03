@@ -266,14 +266,7 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
 
         invalidateSearchSession()
 
-        let url = try configuration.apiURL(path: "/api/search-wrapper")
-        let response = try await client.post(SefariaSearchResponseDTO.self, url: url, body: SefariaSearchBody(
-            query: request.query,
-            start: request.offset,
-            size: request.limit,
-            filters: request.filters,
-            options: request.options
-        ))
+        let response = try await basicSearchResponse(SefariaSearchResponseDTO.self, request: request)
         let page = try projectSearchResponse(response, request: request)
         hydrateCatalogInBackgroundIfNeeded()
         return page
@@ -890,6 +883,361 @@ actor SefariaRemoteStore: LibraryCatalogProviding, LibraryVersionedTextProviding
             children: entry.contents.map { mapCatalog($0, parentPath: path) })
     }
 
+}
+
+// MARK: - Exact shared sources through the original remote engine
+
+extension SefariaRemoteStore {
+    /// This is the existing basic service request, shared with ordinary search.
+    /// It does not alter the original OR/CONTAINS continuation or reader caches.
+    private func basicSearchResponse<Response: Decodable & Sendable>(
+        _ type: Response.Type, request: LibrarySearchRequest
+    ) async throws -> Response {
+        let url = try configuration.apiURL(path: "/api/search-wrapper")
+        return try await client.post(type, url: url, body: SefariaSearchBody(
+            query: request.query, start: request.offset, size: request.limit,
+            filters: request.filters, options: request.options))
+    }
+
+    /// Reads one explicitly selected edition. No default source, companion
+    /// translation, section redirect, missing-segment fill or legacy alias cache.
+    func exactText(reference: String, edition: SefariaExactEdition) async throws -> SefariaExactTextResult {
+        try Task.checkCancellation()
+        try edition.validate()
+        guard SefariaExactIdentity.isValid(reference) else { throw LibraryBackendError.invalidLocator }
+        let generation = searchServiceGeneration
+        async let referenceCall = exactReference(reference)
+        async let versionsCall = exactVersions(reference)
+        async let textCall = exactJSON(pathPrefix: "/api/v3/texts/", reference: reference,
+            query: [URLQueryItem(name: "version", value: edition.family + "|" + edition.title),
+                    URLQueryItem(name: "fill_in_missing_segments", value: "0"),
+                    URLQueryItem(name: "return_format", value: "text_only")], maximumBytes: 4_194_304)
+        let (metadata, versions, payload) = try await (referenceCall, versionsCall, textCall)
+        try validateExactGeneration(generation)
+        let selected = try exactVersion(edition, versions: versions, book: metadata.indexTitle)
+        try SefariaExactPayload.requireNoWarnings(payload.value)
+        let text = try exactDecode(SefariaTextsV3DTO.self, data: payload.data)
+        let sectionRef = try metadata.sectionReference()
+        guard SefariaExactIdentity.equal(text.ref, reference),
+              SefariaExactIdentity.equal(text.indexTitle, metadata.indexTitle),
+              SefariaExactIdentity.equal(text.sectionRef, sectionRef),
+              text.versions.count == 1, let version = text.versions.first,
+              edition.matches(version),
+              sameOptionalIdentity(version.actualLanguage, selected.version.actualLanguage),
+              sameOptionalIdentity(version.direction, selected.version.direction),
+              version.license == nil || selected.version.license == nil
+                || sameOptionalIdentity(version.license, selected.version.license) else {
+            throw SefariaExactIdentity.invalidResponse
+        }
+        let source = try exactSource(metadata: metadata, version: selected.version)
+        let segments = try await exactSegments(version.text, metadata: metadata, generation: generation)
+        let previous = try exactNavigation(text.prev, metadata.navigation.previousSectionRef)
+        let next = try exactNavigation(text.next, metadata.navigation.nextSectionRef)
+        guard let raw = String(data: payload.data, encoding: .utf8) else {
+            throw SefariaExactIdentity.invalidResponse
+        }
+        try validateExactGeneration(generation)
+        return .init(source: source, segments: segments, previousSectionRef: previous,
+                     nextSectionRef: next, rawProviderPayload: raw)
+    }
+
+    /// Stateless bounded preview page. Raw service offset remains the only
+    /// pagination position; Core's caller binds it to its query/source lifetime.
+    /// This never hydrates full text or resets a foreground Boolean search.
+    func exactSearch(_ request: LibrarySearchRequest) async throws -> SefariaExactSearchPage {
+        try Task.checkCancellation()
+        guard SefariaExactIdentity.isValid(request.query),
+              (0..<10_000).contains(request.offset), (1...100).contains(request.limit),
+              request.limit <= 10_000 - request.offset,
+              request.scopeWorkKeys.isEmpty, request.filters.count <= 32,
+              request.filters.allSatisfy({ SefariaExactIdentity.isValid($0, limit: 1_024) }),
+              (0...100).contains(request.options.wordDistance),
+              request.options.searchMode == .phrase || request.options.searchMode == .near else {
+            throw LibraryBackendError.capabilityUnavailable
+        }
+        let generation = searchServiceGeneration
+        let raw = try await basicSearchResponse(SefariaJSONValue.self, request: request)
+        let data = try SefariaExactPayload.data(raw, maximumBytes: 4_194_304)
+        try SefariaExactPayload.requireNoWarnings(raw)
+        let status = try exactDecode(SefariaExactSearchStatusDTO.self, data: data)
+        let response = try exactDecode(SefariaSearchResponseDTO.self, data: data)
+        let count = response.hits.hits.count
+        let consumed = request.offset + count
+        guard !status.timedOut, status.shards.failed == 0, count <= request.limit,
+              response.hits.total.relation.map({ ["eq", "gte"].contains($0) }) ?? true,
+              response.hits.total.relation != "eq" || response.hits.total.value >= consumed,
+              // Both an exact total and a lower bound can prove rows remain.
+              // Such an empty page must not become terminal success.
+              count > 0 || response.hits.total.relation == nil
+                || response.hits.total.value <= request.offset else {
+            throw SefariaExactIdentity.invalidResponse
+        }
+        try validateExactGeneration(generation)
+
+        struct HitIdentity: Hashable { let reference: Data; let title: Data; let language: Data }
+        var unique: [SefariaSearchResponseDTO.Hit] = []
+        var seen = Set<HitIdentity>()
+        var references: [String] = []
+        var seenReferences = Set<Data>()
+        for hit in response.hits.hits {
+            try Task.checkCancellation()
+            guard SefariaExactIdentity.isValid(hit.source.ref),
+                  let title = hit.source.version, SefariaExactIdentity.isValid(title, limit: 2_048),
+                  let language = hit.source.lang, ["he", "en"].contains(language),
+                  hit.score.map(\.isFinite) ?? true else { throw SefariaExactIdentity.invalidResponse }
+            let identity = HitIdentity(reference: Data(hit.source.ref.utf8),
+                                       title: Data(title.utf8), language: Data(language.utf8))
+            guard seen.insert(identity).inserted else { continue }
+            unique.append(hit)
+            if seenReferences.insert(identity.reference).inserted { references.append(hit.source.ref) }
+        }
+        let lookups = references.map { reference in
+            ExactLookup(reference: reference, editions: unique.filter {
+                SefariaExactIdentity.equal($0.source.ref, reference)
+            }.compactMap { hit in
+                guard let title = hit.source.version, let language = hit.source.lang else { return nil }
+                return ExactSelection(title: title, language: language)
+            })
+        }
+        let metadata = try await exactSearchMetadata(lookups, generation: generation)
+        var results: [SefariaExactSearchHit] = []
+        for hit in unique {
+            try Task.checkCancellation()
+            guard let item = metadata[Data(hit.source.ref.utf8)],
+                  item.reference.isSegment, let title = hit.source.version, let language = hit.source.lang else {
+                throw SefariaExactIdentity.invalidResponse
+            }
+            let matching = item.versions.filter {
+                SefariaExactIdentity.equal($0.version.versionTitle, title)
+                    && SefariaExactIdentity.equal($0.version.language, language)
+            }
+            guard matching.count == 1, let selected = matching.first,
+                  SefariaExactIdentity.equal(selected.bookTitle, item.reference.indexTitle) else {
+                throw SefariaExactIdentity.invalidResponse
+            }
+            if let claimedBook = hit.source.indexTitle,
+               !SefariaExactIdentity.equal(claimedBook, item.reference.indexTitle) {
+                throw SefariaExactIdentity.invalidResponse
+            }
+            let source = try exactSource(metadata: item.reference, version: selected.version)
+            let field = request.options.matchMode == .hebrewLemmatized
+                && request.query.unicodeScalars.contains(where: { (0x0590...0x05FF).contains(Int($0.value)) })
+                ? "naive_lemmatizer" : "exact"
+            let preview = hit.highlight?[field]?.first ?? hit.source.content
+                ?? hit.source.naiveLemmatizer ?? hit.source.exact ?? ""
+            guard preview.utf8.count <= 65_536 else { throw SefariaExactIdentity.invalidResponse }
+            results.append(.init(source: source, title: source.hebrewRef ?? source.canonicalRef,
+                                 snippet: preview.readerPlainText, score: hit.score))
+        }
+        let next = count > 0 && consumed < 10_000
+            && (response.hits.total.relation != "eq" || consumed < response.hits.total.value)
+            ? consumed : nil
+        try validateExactGeneration(generation)
+        return .init(hits: results, total: response.hits.total.value, rawHitCount: count,
+                     nextOffset: next, totalRelation: response.hits.total.relation)
+    }
+
+    private struct ExactJSON: Sendable { let value: SefariaJSONValue; let data: Data }
+    private struct ExactMetadata: Sendable {
+        let reference: SefariaExactReferenceDTO
+        let versions: [SefariaExactVersionDTO]
+    }
+    private struct ExactSelection: Sendable { let title: String; let language: String }
+    private struct ExactLookup: Sendable { let reference: String; let editions: [ExactSelection] }
+
+    private func exactJSON(pathPrefix: String, reference: String, query: [URLQueryItem] = [],
+                           maximumBytes: Int) async throws -> ExactJSON {
+        try Task.checkCancellation()
+        let url = try configuration.apiURL(pathPrefix: pathPrefix, pathComponent: reference, queryItems: query)
+        let value = try await client.get(SefariaJSONValue.self, url: url)
+        let data = try SefariaExactPayload.data(value, maximumBytes: maximumBytes)
+        return .init(value: value, data: data)
+    }
+
+    private func exactReference(_ reference: String) async throws -> SefariaExactReferenceDTO {
+        guard SefariaExactIdentity.isValid(reference) else { throw LibraryBackendError.invalidLocator }
+        let payload = try await exactJSON(pathPrefix: "/api/ref/", reference: reference, maximumBytes: 262_144)
+        try SefariaExactPayload.requireNoWarnings(payload.value)
+        let metadata = try exactDecode(SefariaExactReferenceDTO.self, data: payload.data)
+        try metadata.validate(reference: reference)
+        return metadata
+    }
+
+    private func exactVersions(_ reference: String) async throws -> [SefariaExactVersionDTO] {
+        let payload = try await exactJSON(pathPrefix: "/api/texts/versions/", reference: reference,
+                                          maximumBytes: 2_097_152)
+        let versions = try exactDecode([SefariaExactVersionDTO].self, data: payload.data)
+        guard (1...512).contains(versions.count) else { throw SefariaExactIdentity.invalidResponse }
+        return versions
+    }
+
+    private func exactSearchMetadata(_ lookups: [ExactLookup], generation: UInt64) async throws -> [Data: ExactMetadata] {
+        try await withThrowingTaskGroup(of: ExactMetadata.self) { group in
+            var next = min(4, lookups.count)
+            for lookup in lookups.prefix(next) {
+                group.addTask { [self] in try await exactMetadata(lookup, generation: generation) }
+            }
+            var result: [Data: ExactMetadata] = [:]
+            for try await item in group {
+                try Task.checkCancellation()
+                result[Data(item.reference.normalized.utf8)] = item
+                if next < lookups.count {
+                    let lookup = lookups[next]
+                    next += 1
+                    group.addTask { [self] in try await exactMetadata(lookup, generation: generation) }
+                }
+            }
+            return result
+        }
+    }
+
+    private func exactMetadata(_ lookup: ExactLookup, generation: UInt64) async throws -> ExactMetadata {
+        try validateExactGeneration(generation)
+        async let referenceCall = exactReference(lookup.reference)
+        async let versionsCall = exactVersions(lookup.reference)
+        let (metadata, versions) = try await (referenceCall, versionsCall)
+        try validateExactGeneration(generation)
+        // Discard every unrequested edition before returning from the child.
+        // The page never retains 100 complete book-version catalogs.
+        let selected = try lookup.editions.map { requested in
+            try Task.checkCancellation()
+            let matches = versions.filter {
+                SefariaExactIdentity.equal($0.version.versionTitle, requested.title)
+                    && SefariaExactIdentity.equal($0.version.language, requested.language)
+            }
+            guard matches.count == 1, let version = matches.first,
+                  SefariaExactIdentity.equal(version.bookTitle, metadata.indexTitle) else {
+                throw SefariaExactIdentity.invalidResponse
+            }
+            return version
+        }
+        return .init(reference: metadata, versions: selected)
+    }
+
+    private func exactVersion(_ edition: SefariaExactEdition, versions: [SefariaExactVersionDTO],
+                              book: String) throws -> SefariaExactVersionDTO {
+        let matches = versions.filter {
+            SefariaExactIdentity.equal($0.version.versionTitle, edition.title)
+                && SefariaExactIdentity.equal($0.version.language, edition.language)
+        }
+        guard matches.count == 1, let selected = matches.first,
+              SefariaExactIdentity.equal(selected.bookTitle, book), edition.matches(selected.version) else {
+            throw SefariaExactIdentity.invalidResponse
+        }
+        return selected
+    }
+
+    private func exactSource(metadata: SefariaExactReferenceDTO,
+                             version: SefariaVersion) throws -> SefariaExactSource {
+        guard let family = version.languageFamilyName, let actualLanguage = version.actualLanguage,
+              SefariaExactIdentity.isValid(actualLanguage, limit: 64),
+              let direction = version.direction, direction == (version.language == "he" ? "rtl" : "ltr"),
+              version.license.map({ SefariaExactIdentity.isValid($0, limit: 1_024) }) ?? true else {
+            throw SefariaExactIdentity.invalidResponse
+        }
+        let edition = SefariaExactEdition(language: version.language, title: version.versionTitle, family: family)
+        try edition.validate()
+        let url = try metadata.urlRef.map { reference in
+            try configuration.apiURL(pathPrefix: "/", pathComponent: reference,
+                queryItems: [URLQueryItem(name: direction == "rtl" ? "vhe" : "ven",
+                                         value: family + "|" + version.versionTitle)])
+        }
+        return .init(canonicalRef: metadata.normalized, sectionRef: try metadata.sectionReference(),
+            bookTitle: metadata.indexTitle, hebrewRef: metadata.hebrew, edition: edition,
+            actualLanguage: actualLanguage, direction: direction, sourceURL: url, license: version.license)
+    }
+
+    private func exactSegments(_ value: SefariaJSONValue?, metadata: SefariaExactReferenceDTO,
+                                generation: UInt64) async throws -> [SefariaExactTextSegment] {
+        let cells: [SefariaJSONValue]
+        switch value {
+        case .some(.string(let text)) where metadata.isSegment: cells = [.string(text)]
+        case .some(.array(let values)): cells = values
+        default: throw SefariaExactIdentity.invalidResponse
+        }
+        guard (1...100).contains(cells.count), !metadata.isSegment || cells.count == 1 else {
+            throw SefariaExactIdentity.invalidResponse
+        }
+        let texts: [String?] = try cells.map { cell in
+            switch cell {
+            case .null: return nil
+            case .string(let text):
+                guard text.utf8.count <= 262_144 else { throw SefariaExactIdentity.invalidResponse }
+                let plain = text.readerPlainText
+                return plain.isEmpty ? nil : plain
+            default: throw SefariaExactIdentity.invalidResponse
+            }
+        }
+        if metadata.isSegment {
+            guard let text = texts[0], let ordinal = metadata.startIndexes.last else {
+                throw SefariaExactIdentity.invalidResponse
+            }
+            return [.init(canonicalRef: metadata.normalized, hebrewRef: metadata.hebrew,
+                          text: text, ordinal: ordinal)]
+        }
+
+        // RefView publishes actual first_subref/next_segment_ref. Follow those
+        // original addresses instead of appending guessed colon/index suffixes.
+        // Every nonempty selected-version slot must be accounted for; a limit,
+        // missing hop or changed section refuses the whole read, never truncates.
+        var remaining = Set(texts.indices.filter { texts[$0] != nil })
+        guard !remaining.isEmpty, var reference = metadata.navigation.firstSubref,
+              let lastReference = metadata.navigation.lastSubref else { throw SefariaExactIdentity.invalidResponse }
+        var result: [SefariaExactTextSegment] = []
+        var seen = Set<Data>()
+        var previousOrdinal = 0
+        for _ in 0..<100 {
+            guard seen.insert(Data(reference.utf8)).inserted else { throw SefariaExactIdentity.invalidResponse }
+            let segment = try await exactReference(reference)
+            try validateExactGeneration(generation)
+            guard segment.isSegment,
+                  SefariaExactIdentity.equal(segment.indexTitle, metadata.indexTitle),
+                  SefariaExactIdentity.equal(try segment.sectionReference(), metadata.normalized),
+                  segment.startIndexes.dropLast().elementsEqual(metadata.startIndexes),
+                  let ordinal = segment.startIndexes.last, ordinal > previousOrdinal,
+                  ordinal <= texts.count else { throw SefariaExactIdentity.invalidResponse }
+            previousOrdinal = ordinal
+            if let text = texts[ordinal - 1] {
+                result.append(.init(canonicalRef: segment.normalized, hebrewRef: segment.hebrew,
+                                    text: text, ordinal: ordinal))
+                remaining.remove(ordinal - 1)
+            }
+            if remaining.isEmpty { return result }
+            guard let next = segment.navigation.nextSegmentRef,
+                  !SefariaExactIdentity.equal(reference, lastReference) else {
+                throw SefariaExactIdentity.invalidResponse
+            }
+            reference = next
+        }
+        throw SefariaExactIdentity.invalidResponse
+    }
+
+    private func exactNavigation(_ text: String?, _ metadata: String?) throws -> String? {
+        guard text.map({ SefariaExactIdentity.isValid($0) }) ?? true,
+              metadata.map({ SefariaExactIdentity.isValid($0) }) ?? true,
+              text == nil || metadata == nil || sameOptionalIdentity(text, metadata) else {
+            throw SefariaExactIdentity.invalidResponse
+        }
+        return text ?? metadata
+    }
+
+    private func sameOptionalIdentity(_ lhs: String?, _ rhs: String?) -> Bool {
+        switch (lhs, rhs) {
+        case (.none, .none): true
+        case (.some(let lhs), .some(let rhs)): SefariaExactIdentity.equal(lhs, rhs)
+        default: false
+        }
+    }
+
+    private func exactDecode<Value: Decodable>(_ type: Value.Type, data: Data) throws -> Value {
+        do { return try JSONDecoder().decode(type, from: data) }
+        catch { throw SefariaExactIdentity.invalidResponse }
+    }
+
+    private func validateExactGeneration(_ generation: UInt64) throws {
+        try Task.checkCancellation()
+        guard searchServiceGeneration == generation else { throw LibraryBackendError.staleRequest }
+    }
 }
 
 /// Shared with source-qualified controls; no alternate transport or provider.

@@ -1,5 +1,149 @@
 import Foundation
 
+/// Additive strict metadata view. Ordinary reader DTOs retain their existing
+/// tolerant/default semantics; shared sources opt in to this exact contract.
+struct SefariaExactReferenceDTO: Decodable, Sendable {
+    let isRef: Bool
+    let normalized: String
+    let hebrew: String?
+    let urlRef: String?
+    let indexTitle: String
+    let nodeType: String
+    let depth: Int
+    let startIndexes: [Int]
+    let endIndexes: [Int]
+    let navigation: Navigation
+
+    enum CodingKeys: String, CodingKey {
+        case isRef = "is_ref", normalized, hebrew, urlRef = "url_ref"
+        case indexTitle = "index_title", nodeType = "node_type", depth
+        case startIndexes = "start_indexes", endIndexes = "end_indexes"
+        case navigation = "navigation_refs"
+    }
+
+    struct Navigation: Decodable, Sendable {
+        let shortestPathToRoot: [String]
+        let firstSubref: String?
+        let lastSubref: String?
+        let nextSegmentRef: String?
+        let previousSectionRef: String?
+        let nextSectionRef: String?
+
+        enum CodingKeys: String, CodingKey {
+            case shortestPathToRoot = "shortest_path_to_root"
+            case firstSubref = "first_subref", lastSubref = "last_subref"
+            case nextSegmentRef = "next_segment_ref"
+            case previousSectionRef = "prev_section_ref", nextSectionRef = "next_section_ref"
+        }
+    }
+
+    var isSegment: Bool { startIndexes.count == depth }
+    var isSection: Bool { startIndexes.count == depth - 1 }
+
+    func validate(reference: String) throws {
+        guard isRef, SefariaExactIdentity.equal(normalized, reference),
+              ["JaggedArrayNode", "DictionaryEntryNode"].contains(nodeType),
+              (1...32).contains(depth), isSegment || isSection,
+              startIndexes == endIndexes, startIndexes.allSatisfy({ $0 > 0 }),
+              SefariaExactIdentity.isValid(indexTitle),
+              hebrew.map({ SefariaExactIdentity.isValid($0) }) ?? true,
+              urlRef.map({ SefariaExactIdentity.isValid($0) }) ?? true,
+              navigation.shortestPathToRoot.count <= 64,
+              navigation.shortestPathToRoot.allSatisfy({ SefariaExactIdentity.isValid($0) }),
+              [navigation.firstSubref, navigation.lastSubref, navigation.nextSegmentRef,
+               navigation.previousSectionRef, navigation.nextSectionRef].allSatisfy({
+                  $0.map { SefariaExactIdentity.isValid($0) } ?? true
+              }) else { throw SefariaExactIdentity.invalidResponse }
+        if isSegment {
+            guard let section = navigation.shortestPathToRoot.last,
+                  !SefariaExactIdentity.equal(section, normalized) else {
+                throw SefariaExactIdentity.invalidResponse
+            }
+        }
+    }
+
+    func sectionReference() throws -> String {
+        if isSection { return normalized }
+        guard isSegment, let section = navigation.shortestPathToRoot.last else {
+            throw SefariaExactIdentity.invalidResponse
+        }
+        return section
+    }
+}
+
+/// The original version endpoint includes the canonical index title as well as
+/// the existing SefariaVersion. Do not erase family through generic .metadata.
+struct SefariaExactVersionDTO: Decodable, Sendable {
+    let bookTitle: String
+    let version: SefariaVersion
+
+    enum CodingKeys: String, CodingKey { case title }
+
+    init(from decoder: Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        bookTitle = try values.decode(String.self, forKey: .title)
+        version = try SefariaVersion(from: decoder)
+    }
+}
+
+struct SefariaExactSearchStatusDTO: Decodable, Sendable {
+    let timedOut: Bool
+    let shards: Shards
+    enum CodingKeys: String, CodingKey { case timedOut = "timed_out", shards = "_shards" }
+    struct Shards: Decodable, Sendable { let failed: Int }
+}
+
+/// The SAME HTTP client returns decoded JSON. These checks bound further
+/// processing/publication after receipt and decoding; they are not a streaming
+/// or transport-memory limit. No second JSON parser or HTTP client is created.
+enum SefariaExactPayload {
+    static func data(_ value: SefariaJSONValue, maximumBytes: Int) throws -> Data {
+        var remaining = maximumBytes
+        var nodes = 0
+        func inspect(_ value: SefariaJSONValue, depth: Int) throws {
+            try Task.checkCancellation()
+            nodes += 1
+            guard nodes <= 16_384, depth <= 32 else { throw SefariaExactIdentity.invalidResponse }
+            switch value {
+            case .string(let string):
+                guard string.utf8.count <= remaining else { throw SefariaExactIdentity.invalidResponse }
+                remaining -= string.utf8.count
+            case .array(let values):
+                guard values.count <= 16_384 else { throw SefariaExactIdentity.invalidResponse }
+                for value in values { try inspect(value, depth: depth + 1) }
+            case .object(let values):
+                guard values.count <= 4_096 else { throw SefariaExactIdentity.invalidResponse }
+                for (key, value) in values {
+                    guard key.utf8.count <= remaining else { throw SefariaExactIdentity.invalidResponse }
+                    remaining -= key.utf8.count
+                    try inspect(value, depth: depth + 1)
+                }
+            case .number(let number):
+                guard number.isFinite else { throw SefariaExactIdentity.invalidResponse }
+            case .bool, .null: break
+            }
+        }
+        try inspect(value, depth: 0)
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys]
+        let data = try encoder.encode(value)
+        guard data.count <= maximumBytes else { throw SefariaExactIdentity.invalidResponse }
+        try Task.checkCancellation()
+        return data
+    }
+
+    static func requireNoWarnings(_ value: SefariaJSONValue) throws {
+        guard case .object(let object) = value, object["error"] == nil else {
+            throw SefariaExactIdentity.invalidResponse
+        }
+        switch object["warnings"] {
+        case nil, .some(.null): break
+        case .some(.array(let values)) where values.isEmpty: break
+        default: throw SefariaExactIdentity.invalidResponse
+        }
+    }
+}
+
 struct SefariaTextsV3DTO: Codable, Sendable {
     let versions: [SefariaVersion]
     let ref: String
