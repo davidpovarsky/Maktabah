@@ -1,0 +1,22 @@
+{
+  "files": {
+    "READINESS.json": {
+      "bytes": 18587,
+      "sha256": "91cfa165b2abffa094ecf966d9af877a3e71ba35bb7498b1f4aed0498914b89c"
+    },
+    "baseline.json": {
+      "bytes": 5832,
+      "sha256": "993e8763e86ea443d4d1b4e9aaeb1196286305f20c4a06efb7974640b5f75a6a"
+    },
+    "candidate.json": {
+      "bytes": 1870,
+      "sha256": "96ddf2508b62902bca4b520a0b9c9307e50f29413dc6f8c877fbc74d72bede00"
+    },
+    "initial-missing-swiftc-baseline.json": {
+      "bytes": 7189,
+      "sha256": "4785718911cf7d850fcb5cd0d34aa843bc133f942464aa421710da9d69ad8719"
+    }
+  },
+  "native_cases_executed": 0,
+  "schema": "otz-final05-source-evidence-manifest/1"
+}
