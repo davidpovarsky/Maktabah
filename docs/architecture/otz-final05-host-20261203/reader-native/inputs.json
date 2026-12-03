@@ -1,0 +1,1152 @@
+{
+  "Package.swift": {
+    "bytes": 1553,
+    "sha256": "8a4afc10edd01378386f86ad0eaeedd90d1218ff1c6ecb4c23f24a9e4be8718b",
+    "source": "Generated source-only qualification manifest; exact immutable provider dependency"
+  },
+  "Sources/HanlinAgentCore/HanlinHostDispatcher.swift": {
+    "bytes": 22656,
+    "sha256": "254d59b8691e24e727662dfe4a2278a88ffef8f09b7102dadce29c80ced1fa77",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinHostDispatcher.swift"
+  },
+  "Sources/HanlinAgentCore/HanlinHostSchemaValidation.swift": {
+    "bytes": 12703,
+    "sha256": "3607f6a6fe85707f61ce2c3f4e1bdd96e9ef64a3c85f81508406ad289d72c088",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinHostSchemaValidation.swift"
+  },
+  "Sources/HanlinExactJSONSchema/Compilation/CompiledJSONSchema.swift": {
+    "bytes": 4975,
+    "sha256": "2639c72c7b42cd4a0816dab710d0d7c6921cf009e91846eac933af8c83669fcd",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Compilation/CompiledJSONSchema.swift"
+  },
+  "Sources/HanlinExactJSONSchema/Compilation/JSONSchemaCompilationFailure.swift": {
+    "bytes": 1688,
+    "sha256": "4b38701876847b4f9af0df4e497c02b860dda140bdb48b7562378ea614718ccf",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Compilation/JSONSchemaCompilationFailure.swift"
+  },
+  "Sources/HanlinExactJSONSchema/Compilation/JSONSchemaCompiler.swift": {
+    "bytes": 30702,
+    "sha256": "35e778b77a0d19605720aaade9ebcbba50d19820bc71f5d24f977cfd7f4a6271",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Compilation/JSONSchemaCompiler.swift"
+  },
+  "Sources/HanlinExactJSONSchema/Compilation/JSONSchemaPlan.swift": {
+    "bytes": 2635,
+    "sha256": "8750d589a612cedd08fe3e012992913a2b8bfc4a3c7c41f1ec134540e6dad38a",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Compilation/JSONSchemaPlan.swift"
+  },
+  "Sources/HanlinExactJSONSchema/Compilation/JSONSchemaQualifiedNode.swift": {
+    "bytes": 2789,
+    "sha256": "5fd72da9bbf6bab51d2e236a4ac9e2f69ae0265ad297d6c914ec18cc3484886f",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Compilation/JSONSchemaQualifiedNode.swift"
+  },
+  "Sources/HanlinExactJSONSchema/Compilation/JSONSchemaShape.swift": {
+    "bytes": 4017,
+    "sha256": "f2995734eff28d4432ec56c5aa482ffeb99333e44fb25eb8bc7eb163ef9aca32",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Compilation/JSONSchemaShape.swift"
+  },
+  "Sources/HanlinExactJSONSchema/Compilation/JSONSchemaVocabulary.swift": {
+    "bytes": 1912,
+    "sha256": "de5c816b8bbcc0d75a13a04af738cda46292fa0aad57a0ffe75e393290d57cdb",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Compilation/JSONSchemaVocabulary.swift"
+  },
+  "Sources/HanlinExactJSONSchema/Construction/JSONSchemaBuilder.swift": {
+    "bytes": 1925,
+    "sha256": "e8d335c494a4e6212b4ad3e9cf59c6693b74d327eaef1729b9a100be2c3fdce8",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Construction/JSONSchemaBuilder.swift"
+  },
+  "Sources/HanlinExactJSONSchema/Document/JSONCompositionScope+URI.swift": {
+    "bytes": 1960,
+    "sha256": "8285ec82055ec0ad70a50d87d75026d96f50d7f5b02b7c45e0eadc490ed22628",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Document/JSONCompositionScope+URI.swift"
+  },
+  "Sources/HanlinExactJSONSchema/Document/JSONSchemaBuiltins.swift": {
+    "bytes": 9029,
+    "sha256": "fd23708635df6a68605a8e215c170c01fc71e29b2e895ee13cea7faf5e330bfc",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Document/JSONSchemaBuiltins.swift"
+  },
+  "Sources/HanlinExactJSONSchema/Document/JSONSchemaDocument.swift": {
+    "bytes": 2827,
+    "sha256": "0561cec5d6265ef3d6225f0d76944a40ddcfccfa1f8074e693c101653c2a072e",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Document/JSONSchemaDocument.swift"
+  },
+  "Sources/HanlinExactJSONSchema/Document/JSONSchemaRegistry.swift": {
+    "bytes": 3648,
+    "sha256": "2e2fff0b67e6762c48a64a58ebc880562afbc1c6147ef65521e3a5fea226e8cc",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Document/JSONSchemaRegistry.swift"
+  },
+  "Sources/HanlinExactJSONSchema/Document/JSONSchemaURI.swift": {
+    "bytes": 5301,
+    "sha256": "bdddd1b45df09f7f9fe2e0841fabfdc848771b0170b8d1f9473207e9ab3555d2",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Document/JSONSchemaURI.swift"
+  },
+  "Sources/HanlinExactJSONSchema/Document/JSONSchemaURINormalization.swift": {
+    "bytes": 5027,
+    "sha256": "257c6d2627b416b63868493f96b965caf14bc2997eb7d0d4f5c49899deb068a1",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Document/JSONSchemaURINormalization.swift"
+  },
+  "Sources/HanlinExactJSONSchema/Documentation.docc/CompiledPlanConvenience.md": {
+    "bytes": 1254,
+    "sha256": "2b133d5716cdde41fd6b19bdca2b1a4ef34a13bab215c178ac3e685dadca38a7",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Documentation.docc/CompiledPlanConvenience.md"
+  },
+  "Sources/HanlinExactJSONSchema/Documentation.docc/JSONSchema.md": {
+    "bytes": 4486,
+    "sha256": "7c9943ff2bcaf7a62245aa33fa7caaf001abb5612b2346e14c40975621e154d7",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Documentation.docc/JSONSchema.md"
+  },
+  "Sources/HanlinExactJSONSchema/Documentation.docc/OfflineValidation.md": {
+    "bytes": 3844,
+    "sha256": "302c23ee718f68e5815e3831b55efac7e2b00e7cf26dc76f64ed4b07906c58e7",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Documentation.docc/OfflineValidation.md"
+  },
+  "Sources/HanlinExactJSONSchema/Documentation.docc/ProviderSchemas.md": {
+    "bytes": 3475,
+    "sha256": "cf937e7c5b3960a50ee05218f51fa3d108899a3bd6a9883177097116ee76d868",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Documentation.docc/ProviderSchemas.md"
+  },
+  "Sources/HanlinExactJSONSchema/Evaluation/JSONAnnotationState.swift": {
+    "bytes": 2009,
+    "sha256": "9ca85ad7f4b1152ca7d9934d7a49dd3d07efe97216923b505f727338bddca396",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Evaluation/JSONAnnotationState.swift"
+  },
+  "Sources/HanlinExactJSONSchema/Evaluation/JSONEvaluationFrame.swift": {
+    "bytes": 2069,
+    "sha256": "4dbee2a99f2aebc8ba222cd2a2c7a4a13faa23c8d1f514604d3d4b3bf3eb824f",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Evaluation/JSONEvaluationFrame.swift"
+  },
+  "Sources/HanlinExactJSONSchema/Evaluation/JSONSchemaAssertions.swift": {
+    "bytes": 4939,
+    "sha256": "de96f177dae54eb59e8dd5e9f374d2b8914257e392d8a5e9a8980421f4b38225",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Evaluation/JSONSchemaAssertions.swift"
+  },
+  "Sources/HanlinExactJSONSchema/Evaluation/JSONSchemaEvaluation.swift": {
+    "bytes": 37761,
+    "sha256": "ba8c31aad7cad07e71211fa783e20eae52647dd486ddc8dd24a736c2335e1215",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Evaluation/JSONSchemaEvaluation.swift"
+  },
+  "Sources/HanlinExactJSONSchema/Evaluation/JSONSchemaEvaluationFailure.swift": {
+    "bytes": 903,
+    "sha256": "a8d2749d4ab009df1d9d711f40df45ecb1c00a65887a0ef29137980c897c8e14",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Evaluation/JSONSchemaEvaluationFailure.swift"
+  },
+  "Sources/HanlinExactJSONSchema/Evaluation/JSONSchemaValidator.swift": {
+    "bytes": 2521,
+    "sha256": "4501f8a82579e2e83ed47fb4cfbb4c1f71a1cf4404611c6b71b84877eead9868",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Evaluation/JSONSchemaValidator.swift"
+  },
+  "Sources/HanlinExactJSONSchema/Formats/JSONIDNA.swift": {
+    "bytes": 7286,
+    "sha256": "ed5ca34e71aef53de3bcea2b35398070290dd7b73e10e9cf3a496a61dceb840e",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Formats/JSONIDNA.swift"
+  },
+  "Sources/HanlinExactJSONSchema/Formats/JSONIDNAData.swift": {
+    "bytes": 490730,
+    "sha256": "d913095e3077f7d26e822e651605a65c25b4f4caf2c461b2cf75ce634447380e",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Formats/JSONIDNAData.swift"
+  },
+  "Sources/HanlinExactJSONSchema/Formats/JSONIDNAMapping.swift": {
+    "bytes": 2585,
+    "sha256": "fe5411ba21feb7cea86a919648f35a88f356c7498e9025b32985242108a97d0d",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Formats/JSONIDNAMapping.swift"
+  },
+  "Sources/HanlinExactJSONSchema/Formats/JSONIDNAUnicode.swift": {
+    "bytes": 4232,
+    "sha256": "e6c039eea8433b62eb80c9aabdff3731eebc357be7e5ce7b15dd8c9971ef1d06",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Formats/JSONIDNAUnicode.swift"
+  },
+  "Sources/HanlinExactJSONSchema/Formats/JSONPunycode.swift": {
+    "bytes": 5210,
+    "sha256": "cf1da2684b0fc7cad05fb2944b681ef51b5be24ec5f28a04bc61b7e9f5ccaa70",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Formats/JSONPunycode.swift"
+  },
+  "Sources/HanlinExactJSONSchema/Formats/JSONSchemaFormats.swift": {
+    "bytes": 8772,
+    "sha256": "0f7441c6862545d9506cbdb181a1a47e64301770919c5d87b9e58d6a9d451d23",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Formats/JSONSchemaFormats.swift"
+  },
+  "Sources/HanlinExactJSONSchema/Formats/JSONSchemaIdentifierFormats.swift": {
+    "bytes": 7349,
+    "sha256": "0e39bc94078579feb9c95279fe802ad310b87ea8f716027be240f323a31749d0",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Formats/JSONSchemaIdentifierFormats.swift"
+  },
+  "Sources/HanlinExactJSONSchema/Formats/JSONSchemaMailboxFormats.swift": {
+    "bytes": 2406,
+    "sha256": "ec097e5519df67a5cb3020fef8d4a46b4c95ad4867a0f95b1a4ccd32ee61c10f",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Formats/JSONSchemaMailboxFormats.swift"
+  },
+  "Sources/HanlinExactJSONSchema/Inspection/JSONDeclaredAnnotations.swift": {
+    "bytes": 708,
+    "sha256": "c3799efa714da046b52957d1bd980492f7c690193f4f20b538e5d8fe2fc227df",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Inspection/JSONDeclaredAnnotations.swift"
+  },
+  "Sources/HanlinExactJSONSchema/Inspection/JSONSchemaNodeView.swift": {
+    "bytes": 6411,
+    "sha256": "f632cb9989512673ba059819322b7826469e9e8795863dcafa3f8229fee2d7a4",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Inspection/JSONSchemaNodeView.swift"
+  },
+  "Sources/HanlinExactJSONSchema/Inspection/JSONSchemaReferenceTarget.swift": {
+    "bytes": 938,
+    "sha256": "5bd2503a8b4782e750efe59e12794176e1523569b52b19a2fe2b1fc09aca0b9d",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Inspection/JSONSchemaReferenceTarget.swift"
+  },
+  "Sources/HanlinExactJSONSchema/Limits/JSONSchemaOptions.swift": {
+    "bytes": 1875,
+    "sha256": "6e85ae15308b9d547b6a876a7a931b17a3775083491453501ffd3c5a6bfe4ec1",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Limits/JSONSchemaOptions.swift"
+  },
+  "Sources/HanlinExactJSONSchema/Output/JSONValidationIssue.swift": {
+    "bytes": 1306,
+    "sha256": "9fa5be20bc66211c6bc9a7010821568940264528089010e12146b74460fd3a93",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Output/JSONValidationIssue.swift"
+  },
+  "Sources/HanlinExactJSONSchema/Output/JSONValidationOutput.swift": {
+    "bytes": 616,
+    "sha256": "d84dc4fd914e471d6f3cbfcd0c960147f0d06dae850add4735c8725919306073",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Output/JSONValidationOutput.swift"
+  },
+  "Sources/HanlinExactJSONSchema/Output/JSONValidationOutputAdapter.swift": {
+    "bytes": 6922,
+    "sha256": "d8bd6105b267ef4164ca7113f277c4c01c7f216a7810907310214f89db336547",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Output/JSONValidationOutputAdapter.swift"
+  },
+  "Sources/HanlinExactJSONSchema/Output/JSONValidationResult.swift": {
+    "bytes": 2827,
+    "sha256": "f0660738bc64492243d9b59b92d8dc31a9305c618ee59db66db8da17ae055a3d",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Output/JSONValidationResult.swift"
+  },
+  "Sources/HanlinExactJSONSchema/Providers/JSONSchemaProviderInspection.swift": {
+    "bytes": 18285,
+    "sha256": "934d7bed2755e93ebf5b8b58cba9d6a61f2c586d1ab77b92820c9008630311f6",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Providers/JSONSchemaProviderInspection.swift"
+  },
+  "Sources/HanlinExactJSONSchema/Providers/JSONSchemaProviderProfile.swift": {
+    "bytes": 8323,
+    "sha256": "528ef47a89242d68220d99e408e5e5b5d473252cd84ecfc0c85d3fe488421ab5",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Providers/JSONSchemaProviderProfile.swift"
+  },
+  "Sources/HanlinExactJSONSchema/Providers/OpenAIJSONSchemaBridge.swift": {
+    "bytes": 16714,
+    "sha256": "8f98402084880e8527f70ea1d70a595b7a87596c8f3de8f9c4b01ea945acceb5",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Providers/OpenAIJSONSchemaBridge.swift"
+  },
+  "Sources/HanlinExactJSONSchema/Resources/Draft2020-12/Provenance.json": {
+    "bytes": 3029,
+    "sha256": "6ce1ca706dd99ebea2cf129fcb836ab08965a4caac970cb7d5fc427ea3e3ce7b",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Resources/Draft2020-12/Provenance.json"
+  },
+  "Sources/HanlinExactJSONSchema/Resources/Draft2020-12/meta/applicator.json": {
+    "bytes": 1659,
+    "sha256": "c4a6e4147b91fef7fea6dc058cb1bf93402f7414b76578a8b16aaf1dad6aacef",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Resources/Draft2020-12/meta/applicator.json"
+  },
+  "Sources/HanlinExactJSONSchema/Resources/Draft2020-12/meta/content.json": {
+    "bytes": 519,
+    "sha256": "08343747764e4a5814262793cf4d652057a7913863c5950d43297e8e1fdac5b6",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Resources/Draft2020-12/meta/content.json"
+  },
+  "Sources/HanlinExactJSONSchema/Resources/Draft2020-12/meta/core.json": {
+    "bytes": 1564,
+    "sha256": "c2d12a8e4dd11d336dfc83a3f663aa4c69f0b49b3beb094ffeb25b5316f4803d",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Resources/Draft2020-12/meta/core.json"
+  },
+  "Sources/HanlinExactJSONSchema/Resources/Draft2020-12/meta/format-annotation.json": {
+    "bytes": 448,
+    "sha256": "abc775adfefd89d22358170d9bf93f4ebd2349563bbbedd60f02bef7c812bcc0",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Resources/Draft2020-12/meta/format-annotation.json"
+  },
+  "Sources/HanlinExactJSONSchema/Resources/Draft2020-12/meta/format-assertion.json": {
+    "bytes": 445,
+    "sha256": "c52242b9a1bb786b26c3e82c7add428c31f9c96e575dce99e56ea5feaa6da20c",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Resources/Draft2020-12/meta/format-assertion.json"
+  },
+  "Sources/HanlinExactJSONSchema/Resources/Draft2020-12/meta/meta-data.json": {
+    "bytes": 892,
+    "sha256": "8f76d6e14f41b9b92ef933b708cdc5144c8b5268651ad11918485fb1754f1c76",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Resources/Draft2020-12/meta/meta-data.json"
+  },
+  "Sources/HanlinExactJSONSchema/Resources/Draft2020-12/meta/unevaluated.json": {
+    "bytes": 506,
+    "sha256": "2dbfbcb73994b670b0976492adee1fffb46c21682784d2f5a4ca561f9e2d0cb4",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Resources/Draft2020-12/meta/unevaluated.json"
+  },
+  "Sources/HanlinExactJSONSchema/Resources/Draft2020-12/meta/validation.json": {
+    "bytes": 2834,
+    "sha256": "7010a31e541f32d2be721e2de348df75c9b36876a3ed304877fc0abda1d37a58",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Resources/Draft2020-12/meta/validation.json"
+  },
+  "Sources/HanlinExactJSONSchema/Resources/Draft2020-12/schema.json": {
+    "bytes": 2452,
+    "sha256": "41da76f5afb7ce062d248f762463a92f7ca47e4e0f905b224ba6afeef91ded0f",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Resources/Draft2020-12/schema.json"
+  },
+  "Sources/HanlinHostContracts/HanlinAgentAuthoring.swift": {
+    "bytes": 12964,
+    "sha256": "ec5034a8eca3446cf26ebc374d720e8dc6575e507ae1f8bbbfcf08c137f23a59",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinAgentAuthoring.swift"
+  },
+  "Sources/HanlinHostContracts/HanlinAgentProfile.swift": {
+    "bytes": 17301,
+    "sha256": "360c64d9176bd9bb4f687c59c261a00ffc7a3020f673fa696ae5ec6610e6ff0b",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinAgentProfile.swift"
+  },
+  "Sources/HanlinHostContracts/HanlinAgentProfileHistory.swift": {
+    "bytes": 12008,
+    "sha256": "073feb0a946c4c1d63a2bb392fa56cf1d6788bb8083b2ccdbacc3d03b15dc3b5",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinAgentProfileHistory.swift"
+  },
+  "Sources/HanlinHostContracts/HanlinAgentRunLineage.swift": {
+    "bytes": 773,
+    "sha256": "ba744969e443ae671af1ea085df3175e490ded62211d393f3b88169e896c7d1d",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinAgentRunLineage.swift"
+  },
+  "Sources/HanlinHostContracts/HanlinAgentTeam.swift": {
+    "bytes": 10765,
+    "sha256": "b1d46dc155266c73fc955dc12fbdee7da9b6f6994092fc34ec5d3ea287cbdea8",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinAgentTeam.swift"
+  },
+  "Sources/HanlinHostContracts/HanlinAgentToolScope.swift": {
+    "bytes": 2435,
+    "sha256": "596f7a106cd42a47ec9665b990ccc1d5be46e5dd991bd0ea58f75b4adeb36eb3",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinAgentToolScope.swift"
+  },
+  "Sources/HanlinHostContracts/HanlinAgentTrigger.swift": {
+    "bytes": 21197,
+    "sha256": "6e81c88b902cffe86b7685754abfb9d7e59e357a135e10c0d902e8ace36397ba",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinAgentTrigger.swift"
+  },
+  "Sources/HanlinHostContracts/HanlinAgentWorkflow.swift": {
+    "bytes": 21966,
+    "sha256": "b65cd8e2abb5e12c2cedf7f0f4a99027e4345e6bad680248c6a251a5fb4a084f",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinAgentWorkflow.swift"
+  },
+  "Sources/HanlinHostContracts/HanlinConversationStore.swift": {
+    "bytes": 6257,
+    "sha256": "e38647178fa879541ececc82d91e4219d9ffe016e820e0b3e58b2810e784149f",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinConversationStore.swift"
+  },
+  "Sources/HanlinHostContracts/HanlinHostContext.swift": {
+    "bytes": 8843,
+    "sha256": "fd308d1d583a0205fb1305677b87878d6e82396b21eb20082ddd335981be2f6f",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostContext.swift"
+  },
+  "Sources/HanlinHostContracts/HanlinHostEvents.swift": {
+    "bytes": 1989,
+    "sha256": "1bd20a915332012ea2156260f062b138d519c1ecd6eabe0a7338587f6e8eba2b",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostEvents.swift"
+  },
+  "Sources/HanlinHostContracts/HanlinHostIntegration.swift": {
+    "bytes": 9826,
+    "sha256": "caf7beba523d9e462ef8b173b814308d22047cc666aa47a19e1e564162916124",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostIntegration.swift"
+  },
+  "Sources/HanlinHostContracts/HanlinHostInteraction.swift": {
+    "bytes": 1621,
+    "sha256": "067a6e3e0a8099e14345d2d67ca24b706bd352f4e28ce84aea6caa8360f627c5",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostInteraction.swift"
+  },
+  "Sources/HanlinHostContracts/HanlinHostNavigationTransition.swift": {
+    "bytes": 3084,
+    "sha256": "4800f100ff21fd3ea3a4b8f6dde016f5e17eb7a07b328cf689d39ca9a86e2ea3",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinHostNavigationTransition.swift"
+  },
+  "Sources/HanlinHostContracts/HanlinSharedConversation.swift": {
+    "bytes": 9742,
+    "sha256": "f622475356d29baaaace0b2875795e83a1c21996a1d72eeac18194d7eeeb2cd0",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinSharedConversation.swift"
+  },
+  "Sources/HanlinHostContracts/HanlinSharedConversationStore.swift": {
+    "bytes": 2917,
+    "sha256": "a55006a9f4754e555aa73c422a008aecd2ac2a766bf8d9f48f7625392939912f",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinSharedConversationStore.swift"
+  },
+  "Sources/HanlinPlatformContracts/HanlinAgentWorkspaceIdentity.swift": {
+    "bytes": 2897,
+    "sha256": "d99ec0e6a0e6370a56a05b7c8ea5eb99995aba68a1caada9d3060e5306526d2d",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinAgentWorkspaceIdentity.swift"
+  },
+  "Sources/HanlinPlatformContracts/HanlinAssistantToolDeclaration.swift": {
+    "bytes": 5839,
+    "sha256": "eced270fa6b134eb082125550af2518f59d43b72ff99fe75ec05b7150aa8b6ab",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinAssistantToolDeclaration.swift"
+  },
+  "Sources/HanlinPlatformContracts/HanlinCapabilityAttachment.swift": {
+    "bytes": 6229,
+    "sha256": "eb8ec5975b912c87f973064fef9ce000051894b27e9c58fdeec7f4aee23a531b",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinCapabilityAttachment.swift"
+  },
+  "Sources/HanlinPlatformContracts/HanlinCatalogContracts.swift": {
+    "bytes": 9413,
+    "sha256": "757478b238a1fc3144ef51c70275539502f959dd2aca9e67dbbf2449b24f7473",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinCatalogContracts.swift"
+  },
+  "Sources/HanlinPlatformContracts/HanlinChatStructuredPart.swift": {
+    "bytes": 3784,
+    "sha256": "07479b91a7ce77a8fdf5d53f3cb16939d9d46b0287efbd50b8b20b446c8ea2fa",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinChatStructuredPart.swift"
+  },
+  "Sources/HanlinPlatformContracts/HanlinComposerConfiguration.swift": {
+    "bytes": 15251,
+    "sha256": "3693dca787f4c4baf6f3362073013845712ed59557b67eac3f45dbc682f0bf86",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinComposerConfiguration.swift"
+  },
+  "Sources/HanlinPlatformContracts/HanlinComposerTemporalValue.swift": {
+    "bytes": 6030,
+    "sha256": "d3fa4305e79ebdb72a440d3fc3931ec159dcf9d31b875190be0151182690f576",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinComposerTemporalValue.swift"
+  },
+  "Sources/HanlinPlatformContracts/HanlinContractError.swift": {
+    "bytes": 5423,
+    "sha256": "ad59a698345d7c218b3787c721b93fc6104ae462f7f11000d9204b1dd03e8518",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinContractError.swift"
+  },
+  "Sources/HanlinPlatformContracts/HanlinDescriptors.swift": {
+    "bytes": 45063,
+    "sha256": "6ddfa1da79db8f84f26c5cd1894043c2f9a8b5626fabbe674ac8541c3456d2bb",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinDescriptors.swift"
+  },
+  "Sources/HanlinPlatformContracts/HanlinExposureContracts.swift": {
+    "bytes": 21909,
+    "sha256": "a975c82c8584d3f46e06150efc1222c4688283c62b5cb767b777fbafaf08ed64",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinExposureContracts.swift"
+  },
+  "Sources/HanlinPlatformContracts/HanlinIdentifiers.swift": {
+    "bytes": 16108,
+    "sha256": "02d34beb9cd36bc236e0326427e800d369c50cab0d052b773c2e8c19bb0c6f8c",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinIdentifiers.swift"
+  },
+  "Sources/HanlinPlatformContracts/HanlinJSONSchemaDocument.swift": {
+    "bytes": 4842,
+    "sha256": "d763b95edd959241d4c6931892802eb20f1bf90bd21037ed6371c4d68a5e661a",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinJSONSchemaDocument.swift"
+  },
+  "Sources/HanlinPlatformContracts/HanlinManifestJSONValue.swift": {
+    "bytes": 3308,
+    "sha256": "ebf50ac1114b9f7c3d2264ab2ef86dadb7b3b720c5e4201901a7cbcc30a64e72",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinManifestJSONValue.swift"
+  },
+  "Sources/HanlinPlatformContracts/HanlinManifestSchema.swift": {
+    "bytes": 565,
+    "sha256": "c1dd837d01913bc58b72d62cf47a9a21ef4bf1f23a1b3ccdaf93858e987c4d23",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinManifestSchema.swift"
+  },
+  "Sources/HanlinPlatformContracts/HanlinMiniAppAuthoring.swift": {
+    "bytes": 5169,
+    "sha256": "ef40e7b0ee39954a7d704a121adb03a13b1cd02db0cba8c28e47fb0af49a7a33",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinMiniAppAuthoring.swift"
+  },
+  "Sources/HanlinPlatformContracts/HanlinMiniAppContracts.swift": {
+    "bytes": 6472,
+    "sha256": "eb880c3c00a789bcd21d8e0cbc353018e32b4e7d7f781415809781751515ae63",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinMiniAppContracts.swift"
+  },
+  "Sources/HanlinPlatformContracts/HanlinPackagePath.swift": {
+    "bytes": 1600,
+    "sha256": "ab230354fd913397dfb2cb776bdde629fe0cf603b17729a7b9dc7cd9aab98c76",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinPackagePath.swift"
+  },
+  "Sources/HanlinPlatformContracts/HanlinPermissionContracts.swift": {
+    "bytes": 8912,
+    "sha256": "f0911d44d578d35f2714b30e4aa925a953475d54fb4f9ee2da39cf0f8590fed3",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinPermissionContracts.swift"
+  },
+  "Sources/HanlinPlatformContracts/HanlinPreparedRuntimeVersion.swift": {
+    "bytes": 1806,
+    "sha256": "e7e6dcb882b853a086c8ea33023de3a3f6889eefd6ed7c7075ba26d1ba511134",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinPreparedRuntimeVersion.swift"
+  },
+  "Sources/HanlinPlatformContracts/HanlinPresentationContracts.swift": {
+    "bytes": 12525,
+    "sha256": "2e6c055d35355a88b2ba92ea88ddc07fe932cb00bc006dfe9b241d43f1f07548",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinPresentationContracts.swift"
+  },
+  "Sources/HanlinPlatformContracts/HanlinRuntimeProfiles.swift": {
+    "bytes": 5825,
+    "sha256": "43bffad1d4245d9a00924aab08ffd498a622d32321b5165ff036f0e425140262",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinRuntimeProfiles.swift"
+  },
+  "Sources/HanlinPlatformContracts/HanlinScriptContracts.swift": {
+    "bytes": 32209,
+    "sha256": "a4977c18a612674e935f2068005b759de4890dc088764b86b4eaf616c3e1932c",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinScriptContracts.swift"
+  },
+  "Sources/HanlinPlatformContracts/HanlinSessionContracts.swift": {
+    "bytes": 6805,
+    "sha256": "03493cb4f2f414088282d97b2b4c0a01a918c0df1db78451974400bbfcba7386",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinSessionContracts.swift"
+  },
+  "Sources/HanlinPlatformContracts/HanlinShortcutProgress.swift": {
+    "bytes": 881,
+    "sha256": "da618582dbed4d29b36fe512fe566c1dfc3382156ba4e2f5e88076dc77f90d00",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinShortcutProgress.swift"
+  },
+  "Sources/HanlinPlatformContracts/HanlinShortcutValueCodec.swift": {
+    "bytes": 2577,
+    "sha256": "633f70697d883b7c2b0e5a70bba016d6341ca55cc25038c2c87ba4edfbf5d605",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinShortcutValueCodec.swift"
+  },
+  "Sources/HanlinPlatformContracts/HanlinSkillContracts.swift": {
+    "bytes": 3494,
+    "sha256": "cb8910c6d12ac4cc0f8546e89a0a514151fc9d3cd53d30aacd8abc479f2af99f",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinSkillContracts.swift"
+  },
+  "Sources/HanlinPlatformContracts/HanlinStoreFileAccess.swift": {
+    "bytes": 523,
+    "sha256": "ee87c52bc778c1a3848c37e125a709378f69e032ca91f80cc58f250a3c81a3f5",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinStoreFileAccess.swift"
+  },
+  "Sources/HanlinPlatformContracts/HanlinToolApprovalDescriptor.swift": {
+    "bytes": 2265,
+    "sha256": "f091f9d83f629f5ba94b4fd30c6775255226f13a671eb047a1dc40f3c3a30ca7",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinToolApprovalDescriptor.swift"
+  },
+  "Sources/HanlinPlatformContracts/HanlinToolContracts.swift": {
+    "bytes": 7298,
+    "sha256": "8ce9c0771689e43f24b42fb16b0f1bf2a545628e99f972b625af57314257156d",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinToolContracts.swift"
+  },
+  "Sources/HanlinPlatformContracts/HanlinValue.swift": {
+    "bytes": 57167,
+    "sha256": "cd266a8b820ae8673fd576697bc30d77ba5dd563feaa670f7e5b2f18319ff3d8",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinValue.swift"
+  },
+  "Sources/HanlinPlatformContracts/HanlinVersions.swift": {
+    "bytes": 15847,
+    "sha256": "014a9f0d5d078b84cda43d805e8b95b89203cabd834254f4e30030805e8dad0f",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinVersions.swift"
+  },
+  "Sources/HanlinPlatformContracts/HanlinWireProtocol.swift": {
+    "bytes": 6725,
+    "sha256": "13fc4ffbffef08ac7d439f6e9f961b4b94b05d6d0e45ba3cec6522709b7870d7",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinWireProtocol.swift"
+  },
+  "Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json": {
+    "bytes": 26766,
+    "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json"
+  },
+  "Sources/HanlinTorahTools/HanlinTorahHostAuthority.swift": {
+    "bytes": 4109,
+    "sha256": "0c692364c905ad69aebd1ab1567a09d400d7df579c48d48a1e585da2ed273a90",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinTorahTools/Sources/HanlinTorahTools/HanlinTorahHostAuthority.swift"
+  },
+  "Sources/HanlinTorahTools/HanlinTorahToolContributor.swift": {
+    "bytes": 18613,
+    "sha256": "50226c8fa0a84a0f6e52f19c51d5e103146b6bdeffda9c5b45962c10db9a78d7",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinTorahTools/Sources/HanlinTorahTools/HanlinTorahToolContributor.swift"
+  },
+  "Sources/HanlinTorahTools/HanlinTorahToolSchema.swift": {
+    "bytes": 5966,
+    "sha256": "38ffee4715602ff30e8fc0bd1613d5f14c3f68fb1e3dac36d6de24a9eb33dfdb",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinTorahTools/Sources/HanlinTorahTools/HanlinTorahToolSchema.swift"
+  },
+  "Sources/JSON/Codec/JSONLexer.swift": {
+    "bytes": 8519,
+    "sha256": "0bfe86c1044068dfa5481b219ca85e9713e307494dd5818b056219b8f7157edf",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Codec/JSONLexer.swift"
+  },
+  "Sources/JSON/Codec/JSONParser.swift": {
+    "bytes": 3884,
+    "sha256": "9cf5f49d6902d4b837249415a8981f1d9da16f9c6f1dc56e8f68821e1788fee9",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Codec/JSONParser.swift"
+  },
+  "Sources/JSON/Codec/JSONParsingOptions.swift": {
+    "bytes": 515,
+    "sha256": "bc524c7443e1503235fed3344e67c74d74c9eeb804d4a45052944223c6313278",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Codec/JSONParsingOptions.swift"
+  },
+  "Sources/JSON/Codec/JSONTokenMachine.swift": {
+    "bytes": 9952,
+    "sha256": "200a84cd2f4173ec42fb27a8b71d16f2e21c6f268c8ba851cdc78a5ca633ac71",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Codec/JSONTokenMachine.swift"
+  },
+  "Sources/JSON/Codec/JSONWriter.swift": {
+    "bytes": 11390,
+    "sha256": "aab11e0c955428baaa171550d8623d7fe431375c140821faea88d3c45548344d",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Codec/JSONWriter.swift"
+  },
+  "Sources/JSON/Codec/JSONWritingOptions.swift": {
+    "bytes": 2901,
+    "sha256": "d343c1ae906502f0ac148f1ed97d9a0e4c81e159dee9607a4fa35db891e05462",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Codec/JSONWritingOptions.swift"
+  },
+  "Sources/JSON/Coding/JSONBase64.swift": {
+    "bytes": 3482,
+    "sha256": "947073c8a5654111ef500adc5f8b18231850bbbfe788830efed07232270e497e",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Coding/JSONBase64.swift"
+  },
+  "Sources/JSON/Coding/JSONCodableBridge.swift": {
+    "bytes": 10131,
+    "sha256": "d58ee2824d23c3089405f84eb368ee018b929d5bbde3a8d6ced5e501a5aec41e",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Coding/JSONCodableBridge.swift"
+  },
+  "Sources/JSON/Coding/JSONCodablePayload.swift": {
+    "bytes": 10112,
+    "sha256": "945f9e5d385f8b1900738b82b552fd14ef6045df37ecc7aad5576900a15a1719",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Coding/JSONCodablePayload.swift"
+  },
+  "Sources/JSON/Coding/JSONCodingStrategies.swift": {
+    "bytes": 4976,
+    "sha256": "8012bebfdde427cfe15e5a97e9ce1b5521201fe237e2aec1ecfb16a21b9921b8",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Coding/JSONCodingStrategies.swift"
+  },
+  "Sources/JSON/Coding/JSONDecodingContainers.swift": {
+    "bytes": 5303,
+    "sha256": "ee87c54be912f015724221c76507b5427f49dfefce68e2bc11bd9596d42826d1",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Coding/JSONDecodingContainers.swift"
+  },
+  "Sources/JSON/Coding/JSONEncodingContainers.swift": {
+    "bytes": 5181,
+    "sha256": "592aa275bc5b05aff66156f9aa69287c9c5d4c47ea9207923edfa78af5af976a",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Coding/JSONEncodingContainers.swift"
+  },
+  "Sources/JSON/Coding/JSONValueConveniences.swift": {
+    "bytes": 1714,
+    "sha256": "fb1b019e94cb42f0945e3b4fb8302e591f93276155c7d7a87706dbe993629d84",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Coding/JSONValueConveniences.swift"
+  },
+  "Sources/JSON/Coding/JSONValueDecoder.swift": {
+    "bytes": 7560,
+    "sha256": "7412f92ae9e7fb1a9915fe6fa9fa707ebaa9943f02c2aac142d8b7fc08434a63",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Coding/JSONValueDecoder.swift"
+  },
+  "Sources/JSON/Coding/JSONValueEncoder.swift": {
+    "bytes": 10398,
+    "sha256": "6d055afca916c0fa1873213227dd54c03c949c07e0463bfe6abc47efd6a83923",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Coding/JSONValueEncoder.swift"
+  },
+  "Sources/JSON/Construction/JSONArrayAccumulator.swift": {
+    "bytes": 2814,
+    "sha256": "c7e004cfaaba7c1a0809b47ff972999b6842cb6e8dee23d55ae997e78220a34e",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Construction/JSONArrayAccumulator.swift"
+  },
+  "Sources/JSON/Construction/JSONConstruction.swift": {
+    "bytes": 1634,
+    "sha256": "372f1fdff9bd352395e2a5bec414b6d362e0cc44247ebdfb6220c44317832c54",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Construction/JSONConstruction.swift"
+  },
+  "Sources/JSON/Construction/JSONObjectAccumulator.swift": {
+    "bytes": 3624,
+    "sha256": "363f223a352faad908d67f36927fb0dd412d2ac87674a929c2a63ee8a578e7ea",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Construction/JSONObjectAccumulator.swift"
+  },
+  "Sources/JSON/Diagnostics/JSONDiagnostic.swift": {
+    "bytes": 1416,
+    "sha256": "f43e86ebd59a9c049b18e6e28fd83c2d6df18cf2c48b7a9a9bb5bd881f36c255",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Diagnostics/JSONDiagnostic.swift"
+  },
+  "Sources/JSON/Diagnostics/JSONOperationReport.swift": {
+    "bytes": 974,
+    "sha256": "61a7d70e1b1671c5bfac654914a313facf11d0ad53e23009442ac88c0c3d4085",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Diagnostics/JSONOperationReport.swift"
+  },
+  "Sources/JSON/Diagnostics/JSONOperationStatistics.swift": {
+    "bytes": 1260,
+    "sha256": "46f40f622274ca68759542b55c77d4ff241906471948412f6eccd0ac62b4b73c",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Diagnostics/JSONOperationStatistics.swift"
+  },
+  "Sources/JSON/Diagnostics/JSONPreview.swift": {
+    "bytes": 8991,
+    "sha256": "b531db0a64dc3410c56fac09ca35ff8b26a25c5247a0197526e57578c181a013",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Diagnostics/JSONPreview.swift"
+  },
+  "Sources/JSON/Diagnostics/JSONRedaction.swift": {
+    "bytes": 899,
+    "sha256": "9b391a0ac214560ab908e869ff5e1b1262927ebc26fb6fadace0d10944c2c004",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Diagnostics/JSONRedaction.swift"
+  },
+  "Sources/JSON/Diagnostics/JSONSourceLocation.swift": {
+    "bytes": 1165,
+    "sha256": "000e4c79f7c84fd1a487ed326b727d8e12e5e945a56f340fe48b65a89a9cd22b",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Diagnostics/JSONSourceLocation.swift"
+  },
+  "Sources/JSON/Document/JSONDocument.swift": {
+    "bytes": 3480,
+    "sha256": "a6d76885249dce45cc9a005b3c5ac0ae962e29593a806804c832a8f7df8542f3",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Document/JSONDocument.swift"
+  },
+  "Sources/JSON/Document/JSONSourceMap.swift": {
+    "bytes": 5568,
+    "sha256": "7cd79a933b77edc92856f95c769611fded22ec2ae1ed83a14253acbd309da020",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Document/JSONSourceMap.swift"
+  },
+  "Sources/JSON/Documentation.docc/CommandLine.md": {
+    "bytes": 4339,
+    "sha256": "2f98ed79c784327c487e4129ac8b4d6628ad69bab6e92e636da55f7c40bef74a",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Documentation.docc/CommandLine.md"
+  },
+  "Sources/JSON/Documentation.docc/Composition.md": {
+    "bytes": 6392,
+    "sha256": "d9e9b33223170f241307ba75065951c4b014e822160dc44d429c95b913cba360",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Documentation.docc/Composition.md"
+  },
+  "Sources/JSON/Documentation.docc/ExactPersistence.md": {
+    "bytes": 2196,
+    "sha256": "1f100fa19e7b1b951c7eacf0bdbb6db7fb53d3589aae84f343d23992c010d837",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Documentation.docc/ExactPersistence.md"
+  },
+  "Sources/JSON/Documentation.docc/ExactValuesAndCoding.md": {
+    "bytes": 3301,
+    "sha256": "d8f99b89d0e9562c1b4536e0a1e25945c6bfd012e87a0b3ef7630f21757388fb",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Documentation.docc/ExactValuesAndCoding.md"
+  },
+  "Sources/JSON/Documentation.docc/JSON.md": {
+    "bytes": 4004,
+    "sha256": "e5b8666baa5b97bb1922d75857bc7867e0a392396352b00d1ee1e24d3c17d894",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Documentation.docc/JSON.md"
+  },
+  "Sources/JSON/Documentation.docc/QuickEntryPoints.md": {
+    "bytes": 2892,
+    "sha256": "a1134f57009a57ff742607a9fc6fcb6647bbffda76be0e29f555a47796ab27aa",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Documentation.docc/QuickEntryPoints.md"
+  },
+  "Sources/JSON/Documentation.docc/ScopedReads.md": {
+    "bytes": 2026,
+    "sha256": "d88772ab57e40970d117affbd521521841cc6b731ec8c2d5d2fb6ffdb960e35d",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Documentation.docc/ScopedReads.md"
+  },
+  "Sources/JSON/Errors/JSONAccessFailure.swift": {
+    "bytes": 777,
+    "sha256": "8967165e53b28e012d474dc05649623127ab63db051effcd2256003f8b06263c",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Errors/JSONAccessFailure.swift"
+  },
+  "Sources/JSON/Errors/JSONFailure.swift": {
+    "bytes": 3773,
+    "sha256": "5937e7c9053734c3efe6e837df7b939a7b8840024370c8d85b9b2aca74ebdce3",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Errors/JSONFailure.swift"
+  },
+  "Sources/JSON/Errors/JSONResourceViolation.swift": {
+    "bytes": 1803,
+    "sha256": "21fda7d2a6739aecdc75ddc4890fdeab5d3a275d204e97c74caae0f56a44bfa6",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Errors/JSONResourceViolation.swift"
+  },
+  "Sources/JSON/Integrity/JSONHashMeter.swift": {
+    "bytes": 787,
+    "sha256": "09be0dccc3baa72aab941f70b89a5b636296fe94cbc195907e86fd0f5844020d",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Integrity/JSONHashMeter.swift"
+  },
+  "Sources/JSON/Integrity/JSONSHA256Core.swift": {
+    "bytes": 6115,
+    "sha256": "836dbefe041866769d2075a253965221833fd8b8dc86280e3b588a9c6fd43ddd",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Integrity/JSONSHA256Core.swift"
+  },
+  "Sources/JSON/Limits/JSONCompositionScope.swift": {
+    "bytes": 10434,
+    "sha256": "8b037499876b06cceca68a580e58a836f1ae02da180adc4e27a24c04db1aa15f",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Limits/JSONCompositionScope.swift"
+  },
+  "Sources/JSON/Limits/JSONLimits.swift": {
+    "bytes": 13317,
+    "sha256": "4d1fbd123f0e36867ca5d61c2d9c56a7475e022ea2ca692353fbf127d8d90935",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Limits/JSONLimits.swift"
+  },
+  "Sources/JSON/Limits/JSONOperationContext.swift": {
+    "bytes": 447,
+    "sha256": "2ebff5b890211a4e733b0355c42175cd48d16e0df693fb6d6b7eba93da1313b7",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Limits/JSONOperationContext.swift"
+  },
+  "Sources/JSON/Limits/JSONWorkMeter.swift": {
+    "bytes": 14710,
+    "sha256": "01eafd1d592f7d0de4770075366c6c49145c5617052ba86a368ba6503b974905",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Limits/JSONWorkMeter.swift"
+  },
+  "Sources/JSON/Number/DecimalComponents.swift": {
+    "bytes": 3359,
+    "sha256": "218b42a151efc078af9bf19236b057ac1954ba945f96af789269cb66706935fb",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Number/DecimalComponents.swift"
+  },
+  "Sources/JSON/Number/JSONNumber.swift": {
+    "bytes": 8015,
+    "sha256": "d981ecaaa6ca0e9db513020eb44521c53dc28662c51a173565c31fb6eca3d8f7",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Number/JSONNumber.swift"
+  },
+  "Sources/JSON/Number/JSONNumberConversions.swift": {
+    "bytes": 14631,
+    "sha256": "da3f8a64315704a9fd565a0b4de57c742a527dd9069fb03597e4aa2b29f53f33",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Number/JSONNumberConversions.swift"
+  },
+  "Sources/JSON/Pointer/JSONEditing.swift": {
+    "bytes": 3920,
+    "sha256": "011fbef903aec7ca124f4aec4932c3ba7f800b3d7a541cded1e7ce953051259f",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Pointer/JSONEditing.swift"
+  },
+  "Sources/JSON/Pointer/JSONLocationComponent.swift": {
+    "bytes": 326,
+    "sha256": "84ca17f092fd3cdc982f3914d2f932273f8201b9a4d1700921a44e47172efdf8",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Pointer/JSONLocationComponent.swift"
+  },
+  "Sources/JSON/Pointer/JSONPointer.swift": {
+    "bytes": 14041,
+    "sha256": "b3280f6389cad8e603e43d84f8fabae08695f146f857b96e6f475071b8d7e604",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Pointer/JSONPointer.swift"
+  },
+  "Sources/JSON/Reading/JSONReadCursor.swift": {
+    "bytes": 18030,
+    "sha256": "3fbb2d769b334f372059d185797b042d8cb331455d7491c1b6f27cb7c0242877",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Reading/JSONReadCursor.swift"
+  },
+  "Sources/JSON/Reading/JSONReadPreparation.swift": {
+    "bytes": 1634,
+    "sha256": "c765d839d93160c043bcc24d3f6dd4f7bc520bf3e1a5e9aa2379e5e7bafcd39a",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Reading/JSONReadPreparation.swift"
+  },
+  "Sources/JSON/Reading/JSONReadScope.swift": {
+    "bytes": 12929,
+    "sha256": "350f8abc8256bb3a2a7bde336219bb8b949c75b4992903eb9707e59922f13d88",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Reading/JSONReadScope.swift"
+  },
+  "Sources/JSON/Value/JSON.swift": {
+    "bytes": 3715,
+    "sha256": "25ffc8de088d856c4024000c0f15a26ab83166d0fbd2c76eae6ff3ae7cddf85d",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Value/JSON.swift"
+  },
+  "Sources/JSON/Value/JSONAccessors.swift": {
+    "bytes": 2829,
+    "sha256": "0adb18990c6a33e99d5b079733a3a6f563662e19e0af61e57eab2b41f000d5aa",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Value/JSONAccessors.swift"
+  },
+  "Sources/JSON/Value/JSONComparison.swift": {
+    "bytes": 5999,
+    "sha256": "b7e2766ee075385b6d18e7bfeb4f0d9b5a9d7b8fc4b54e3f0cb1086064bdfa18",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Value/JSONComparison.swift"
+  },
+  "Sources/JSON/Value/JSONEntryPoints.swift": {
+    "bytes": 4821,
+    "sha256": "90821dd5f292d7ee95bbdc78913eb342566e2eaf481d428392d3d6031ddf6c11",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Value/JSONEntryPoints.swift"
+  },
+  "Sources/JSON/Value/JSONExactKeyIndex.swift": {
+    "bytes": 5591,
+    "sha256": "0c1d712ebdec398192cdd2200f4996aed132563b23eee8ba2a307796852dcfb2",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Value/JSONExactKeyIndex.swift"
+  },
+  "Sources/JSON/Value/JSONFingerprint.swift": {
+    "bytes": 3317,
+    "sha256": "afc4df472eaae6f6979a7b6caa113bc327e4f2213da359ff8cd9d8300ba03b3d",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Value/JSONFingerprint.swift"
+  },
+  "Sources/JSON/Value/JSONKey.swift": {
+    "bytes": 3676,
+    "sha256": "2b3760d60ba265a975dcf4eb8277269a3fa069e25d4ef2105a7b94e64620b3ce",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Value/JSONKey.swift"
+  },
+  "Sources/JSON/Value/JSONMember.swift": {
+    "bytes": 1019,
+    "sha256": "f599ce06e6c73543e2485ce25d1774e6a0b7bb1666e4ab38986392f51415afa6",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Value/JSONMember.swift"
+  },
+  "Sources/JSON/Value/JSONObject.swift": {
+    "bytes": 7506,
+    "sha256": "a418915f32a4c17cc1ebec6f21ae2e53c955e294e209cdfa130704dd4c14a9db",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Value/JSONObject.swift"
+  },
+  "Sources/JSON/Value/JSONPresence.swift": {
+    "bytes": 3098,
+    "sha256": "28ec8114c4be35f803031e6da081a948bf43b8d3606bcbe8035cbb663ffac3e3",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Value/JSONPresence.swift"
+  },
+  "Sources/JSONRegexRuntime/RegexBudget.swift": {
+    "bytes": 509,
+    "sha256": "0383a74c7c34aea18ef1b930f51c80036191a96df0587182593ba653fcdb5276",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONRegexRuntime/RegexBudget.swift"
+  },
+  "Sources/JSONRegexRuntime/RegexCompiler.swift": {
+    "bytes": 6001,
+    "sha256": "21029f841ca3116fdf1ccdcf9fb5d0bce6021ac480b3bd4f64d4a3597a024b11",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONRegexRuntime/RegexCompiler.swift"
+  },
+  "Sources/JSONRegexRuntime/RegexParser.swift": {
+    "bytes": 19514,
+    "sha256": "222f05e55d16b4239bc73152150d14c5985151f2fab0971a59c4fa740f0a6e58",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONRegexRuntime/RegexParser.swift"
+  },
+  "Sources/JSONRegexRuntime/RegexProgram.swift": {
+    "bytes": 1512,
+    "sha256": "fbf639092c0dc2e1a2ff7fce3b65232cb7e2db5dde1294329fbc92561799c8de",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONRegexRuntime/RegexProgram.swift"
+  },
+  "Sources/JSONRegexRuntime/RegexUnicodeTables.swift": {
+    "bytes": 354636,
+    "sha256": "7b3c4ebb5cdbc1823f8c3f33e3a9d47321282053b76f84460480ab75503d40d5",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONRegexRuntime/RegexUnicodeTables.swift"
+  },
+  "Sources/JSONRegexRuntime/RegexVM.swift": {
+    "bytes": 13744,
+    "sha256": "f1115f97548180e6021a7e86cecdf234700b1290e9a0cbbf1961532679e4b7ca",
+    "source": "99cee455f07354153d12e5213e0be68b5bfc37ca:Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONRegexRuntime/RegexVM.swift"
+  },
+  "Sources/OtzariaActionCore/BackendSemantics/ActionBackendArgumentTarget.swift": {
+    "bytes": 1618,
+    "sha256": "f1c46980c4f39d98991629f04699d6a5ddf7cd8d4f4a1db1433d86ec02bba7b1",
+    "source": "1642d47a25b9ea34d6743b71fad3f046654dcbc4:Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/ActionBackendArgumentTarget.swift"
+  },
+  "Sources/OtzariaActionCore/BackendSemantics/ActionSearchArgumentMapping.swift": {
+    "bytes": 1747,
+    "sha256": "7134e762c385c6dbd4ad7ee21b0237f0ce5440943329911fe583cc1fd1684de6",
+    "source": "1642d47a25b9ea34d6743b71fad3f046654dcbc4:Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/ActionSearchArgumentMapping.swift"
+  },
+  "Sources/OtzariaActionCore/BackendSemantics/ActionSearchSemantics.swift": {
+    "bytes": 4725,
+    "sha256": "d28f2578557eac47cb15864823d7727e2b10c80921e97326f9de24cf4fbd90e5",
+    "source": "1642d47a25b9ea34d6743b71fad3f046654dcbc4:Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/ActionSearchSemantics.swift"
+  },
+  "Sources/OtzariaActionCore/BackendSemantics/BackendSemanticProfile.swift": {
+    "bytes": 12045,
+    "sha256": "8a01cf3b0de87b51d81c82f549c18bb0d1ed1e7243e1ef0a6a311bc9b8ac5f2d",
+    "source": "1642d47a25b9ea34d6743b71fad3f046654dcbc4:Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/BackendSemanticProfile.swift"
+  },
+  "Sources/OtzariaActionCore/BackendSemantics/EmbeddedActionResponseProof.swift": {
+    "bytes": 9437,
+    "sha256": "902863b2b4ef706176ed998e29ba550199eb6fc29c7bba7497b5f85e8a02ec40",
+    "source": "1642d47a25b9ea34d6743b71fad3f046654dcbc4:Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/EmbeddedActionResponseProof.swift"
+  },
+  "Sources/OtzariaActionCore/Contracts/ActionCommentary.swift": {
+    "bytes": 3725,
+    "sha256": "89a02ef21a689fe24afccb612ba93593443818200e3b5bda4cffd42c35247717",
+    "source": "1642d47a25b9ea34d6743b71fad3f046654dcbc4:Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionCommentary.swift"
+  },
+  "Sources/OtzariaActionCore/Contracts/ActionJSON.swift": {
+    "bytes": 2619,
+    "sha256": "86f271de67b8e7de87c98f335cb714c31583d0f881e872170e1324c979cf7c93",
+    "source": "1642d47a25b9ea34d6743b71fad3f046654dcbc4:Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionJSON.swift"
+  },
+  "Sources/OtzariaActionCore/Contracts/ActionNativeUIFailure.swift": {
+    "bytes": 1275,
+    "sha256": "3ab7a8fce4297ee72b16e72ae10891333bd26b00c66e6138e6b98640acd34666",
+    "source": "1642d47a25b9ea34d6743b71fad3f046654dcbc4:Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionNativeUIFailure.swift"
+  },
+  "Sources/OtzariaActionCore/Contracts/ActionNoteDraft.swift": {
+    "bytes": 5097,
+    "sha256": "d63d8ad2bf2c284ec9ffb42a836d82b930c5d8eaa93c9b03cb0b424c4e3ec8f1",
+    "source": "1642d47a25b9ea34d6743b71fad3f046654dcbc4:Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionNoteDraft.swift"
+  },
+  "Sources/OtzariaActionCore/Contracts/ActionOccurrenceCount.swift": {
+    "bytes": 7473,
+    "sha256": "ecac5538a3fae48ef1d3f3682f31b3407785aa8867bcbac1e78b462972d31dd7",
+    "source": "1642d47a25b9ea34d6743b71fad3f046654dcbc4:Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionOccurrenceCount.swift"
+  },
+  "Sources/OtzariaActionCore/Contracts/ActionOfflinePackages.swift": {
+    "bytes": 1862,
+    "sha256": "8dc4c515b8848b014e1e8c79d2ac5d6dc019591ba305b65459fb26f9fc9a557b",
+    "source": "1642d47a25b9ea34d6743b71fad3f046654dcbc4:Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionOfflinePackages.swift"
+  },
+  "Sources/OtzariaActionCore/Contracts/ActionReferences.swift": {
+    "bytes": 8009,
+    "sha256": "5cf9d717005b4b9466e2519a50cc56befdfa00fe87fe368bd89156ce5d9d5f6e",
+    "source": "1642d47a25b9ea34d6743b71fad3f046654dcbc4:Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionReferences.swift"
+  },
+  "Sources/OtzariaActionCore/Contracts/ActionRequest.swift": {
+    "bytes": 5919,
+    "sha256": "666e87a1e3e7c9d6f7b7c6ca2a8a624b5368837f2666e9bc5b541f600e3a0014",
+    "source": "1642d47a25b9ea34d6743b71fad3f046654dcbc4:Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionRequest.swift"
+  },
+  "Sources/OtzariaActionCore/Contracts/ActionSchemaValidator.swift": {
+    "bytes": 4589,
+    "sha256": "2ace2006d6aefddb6e277da24d88f95abbdebd86665e8f40e1dae7db965e4843",
+    "source": "1642d47a25b9ea34d6743b71fad3f046654dcbc4:Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSchemaValidator.swift"
+  },
+  "Sources/OtzariaActionCore/Contracts/ActionSearch.swift": {
+    "bytes": 2353,
+    "sha256": "59b585db5cd4fc0f05c5774bb1cdab4b9392940683c74302154bd1c77901b43a",
+    "source": "1642d47a25b9ea34d6743b71fad3f046654dcbc4:Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSearch.swift"
+  },
+  "Sources/OtzariaActionCore/Contracts/ActionSearchContinuation.swift": {
+    "bytes": 10506,
+    "sha256": "9bf5428034fe430f3367ab03a5232496b123ede009219c9d00b08c45ad08e250",
+    "source": "1642d47a25b9ea34d6743b71fad3f046654dcbc4:Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSearchContinuation.swift"
+  },
+  "Sources/OtzariaActionCore/Contracts/ActionSearchResults.swift": {
+    "bytes": 5278,
+    "sha256": "912f536e17c9fdcc3d6392208678c4a931d9c94fa7c268adc2281b1d36791f01",
+    "source": "1642d47a25b9ea34d6743b71fad3f046654dcbc4:Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSearchResults.swift"
+  },
+  "Sources/OtzariaActionCore/Contracts/ActionWireCodec.swift": {
+    "bytes": 9216,
+    "sha256": "0035a8a0f717e767330ad9fa9a98432323c521a3ef4f3ca888a0dbed74b327ab",
+    "source": "1642d47a25b9ea34d6743b71fad3f046654dcbc4:Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionWireCodec.swift"
+  },
+  "Sources/OtzariaActionCore/Engine/ActionDeadline.swift": {
+    "bytes": 3154,
+    "sha256": "3cbeb8013798aba9782059e29bddf88d21a98714d6e2e342d7fc5e2257ba2c49",
+    "source": "1642d47a25b9ea34d6743b71fad3f046654dcbc4:Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionDeadline.swift"
+  },
+  "Sources/OtzariaActionCore/Engine/ActionExecutor.swift": {
+    "bytes": 79863,
+    "sha256": "6ea67f639b923df9c7fb605dea944ab0168c59dd1f36f67cdb48f346d5a95a00",
+    "source": "1642d47a25b9ea34d6743b71fad3f046654dcbc4:Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionExecutor.swift"
+  },
+  "Sources/OtzariaActionCore/Engine/ActionSemanticJourneys.swift": {
+    "bytes": 14414,
+    "sha256": "11267448ee64f23ccbc858a5aaf0b89ae6dda208262177a0015cca52d6ed0a03",
+    "source": "1642d47a25b9ea34d6743b71fad3f046654dcbc4:Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionSemanticJourneys.swift"
+  },
+  "Sources/OtzariaActionCore/Engine/ActionSourceTextContribution.swift": {
+    "bytes": 4964,
+    "sha256": "119b75bab9183a652086aa53023029f8cbc7a7b7bb26928621912b342ec462c3",
+    "source": "1642d47a25b9ea34d6743b71fad3f046654dcbc4:Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionSourceTextContribution.swift"
+  },
+  "Sources/OtzariaActionCore/Policy/ActionExecutionContext.swift": {
+    "bytes": 1673,
+    "sha256": "aac053ac7dea75abe5eadac90f29e1605118ab20a886c9d1065f5b58d46342b9",
+    "source": "1642d47a25b9ea34d6743b71fad3f046654dcbc4:Source/Otzaria/Actions/Sources/OtzariaActionCore/Policy/ActionExecutionContext.swift"
+  },
+  "Sources/OtzariaActionCore/Policy/ActionPolicy.swift": {
+    "bytes": 4844,
+    "sha256": "bc356126c53d2022323ae1983c9e4e5a2204c4a2dd16a6721f009ab31c3807b6",
+    "source": "1642d47a25b9ea34d6743b71fad3f046654dcbc4:Source/Otzaria/Actions/Sources/OtzariaActionCore/Policy/ActionPolicy.swift"
+  },
+  "Sources/OtzariaActionCore/Policy/ActionValidation.swift": {
+    "bytes": 7952,
+    "sha256": "1230c42e974b63bd26af3b60804d625ce9cea79cfe9b9186872ff50d0cb09086",
+    "source": "1642d47a25b9ea34d6743b71fad3f046654dcbc4:Source/Otzaria/Actions/Sources/OtzariaActionCore/Policy/ActionValidation.swift"
+  },
+  "Sources/OtzariaActionCore/Ports/ActionNavigationAuthority.swift": {
+    "bytes": 12181,
+    "sha256": "d88100268e2179bedac5eecce4941d28a8d9b64b2c525ff733cdc91b0d97afdb",
+    "source": "1642d47a25b9ea34d6743b71fad3f046654dcbc4:Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionNavigationAuthority.swift"
+  },
+  "Sources/OtzariaActionCore/Ports/ActionNavigationContinuation.swift": {
+    "bytes": 1327,
+    "sha256": "7b171d100dcf5e20c2cafca81dd7b19ec9d3dc264f0121c8f18c544445d9d7eb",
+    "source": "1642d47a25b9ea34d6743b71fad3f046654dcbc4:Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionNavigationContinuation.swift"
+  },
+  "Sources/OtzariaActionCore/Ports/ActionPorts.swift": {
+    "bytes": 8189,
+    "sha256": "4c7a3843c97e454bae79579eab2bdd3a4c364d312d669435c69f81e8d79b2e15",
+    "source": "1642d47a25b9ea34d6743b71fad3f046654dcbc4:Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionPorts.swift"
+  },
+  "Sources/OtzariaActionCore/Ports/ActionSearchContinuationAuthority.swift": {
+    "bytes": 5039,
+    "sha256": "fadde3192ca5d03ea9537c72265e883881b0b89ecfecc42021bb81685af26903",
+    "source": "1642d47a25b9ea34d6743b71fad3f046654dcbc4:Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionSearchContinuationAuthority.swift"
+  },
+  "Sources/OtzariaActionCore/Registry/ActionRegistry.swift": {
+    "bytes": 2110,
+    "sha256": "eeddfc6f63093138bd7ad537cd1b20fe15d2d8efc6319ec9bb07452de191ac37",
+    "source": "1642d47a25b9ea34d6743b71fad3f046654dcbc4:Source/Otzaria/Actions/Sources/OtzariaActionCore/Registry/ActionRegistry.swift"
+  },
+  "Sources/OtzariaActionCore/Resolver/CatalogActionResolver+SourceSections.swift": {
+    "bytes": 2922,
+    "sha256": "9e6e9c568c4927bb760b69f95d845bb095ff279baf65ab9a4197632d70eedb0d",
+    "source": "1642d47a25b9ea34d6743b71fad3f046654dcbc4:Source/Otzaria/Actions/Sources/OtzariaActionCore/Resolver/CatalogActionResolver+SourceSections.swift"
+  },
+  "Sources/OtzariaActionCore/Resolver/CatalogActionResolver.swift": {
+    "bytes": 28048,
+    "sha256": "3a81482b17d635a68525f62ef420ae59990372691a32b26e8e8b461ee80fb4ef",
+    "source": "1642d47a25b9ea34d6743b71fad3f046654dcbc4:Source/Otzaria/Actions/Sources/OtzariaActionCore/Resolver/CatalogActionResolver.swift"
+  },
+  "Sources/OtzariaActionCore/Resources/action-catalog.v1.json": {
+    "bytes": 43332,
+    "sha256": "208a0f190a8791a5188fe30291cacd6720ef90220bebdde5d21e0db4bc7bf7c8",
+    "source": "1642d47a25b9ea34d6743b71fad3f046654dcbc4:Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/action-catalog.v1.json"
+  },
+  "Sources/OtzariaActionCore/Resources/action-request.v1.schema.json": {
+    "bytes": 1510,
+    "sha256": "28f6d3540dcab9128b62b75b7eb22bf99999508c6fb901ad9a277e2900c05fca",
+    "source": "1642d47a25b9ea34d6743b71fad3f046654dcbc4:Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/action-request.v1.schema.json"
+  },
+  "Sources/OtzariaActionCore/Resources/action-result.v1.schema.json": {
+    "bytes": 3669,
+    "sha256": "e17de05facb862a69add6a8668018cad08ce9a183aababd472a0280ef904d462",
+    "source": "1642d47a25b9ea34d6743b71fad3f046654dcbc4:Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/action-result.v1.schema.json"
+  },
+  "Sources/OtzariaActionCore/Resources/backend-acceptance-cases.v1.json": {
+    "bytes": 95749,
+    "sha256": "248a6e2c7d4b8490334487a569ca2b58521c43058b7849a25773f2dea45242d0",
+    "source": "1642d47a25b9ea34d6743b71fad3f046654dcbc4:Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/backend-acceptance-cases.v1.json"
+  },
+  "Sources/OtzariaActionCore/Resources/backend-capability-matrix.v1.json": {
+    "bytes": 36033,
+    "sha256": "f41dd24bcacc639f213c7711d5f1750fa163e4b03ab49c85e5f4a9dc6f33dda7",
+    "source": "1642d47a25b9ea34d6743b71fad3f046654dcbc4:Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/backend-capability-matrix.v1.json"
+  },
+  "Sources/OtzariaActionCore/Resources/examples.v1.json": {
+    "bytes": 10140,
+    "sha256": "e49b28afd3481960425582cc8e1f045b41cdc5927c97cbff814f789b8dadffa1",
+    "source": "1642d47a25b9ea34d6743b71fad3f046654dcbc4:Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/examples.v1.json"
+  },
+  "Sources/OtzariaHanlinHostAdapter/OtzariaHanlinHostAdapter.swift": {
+    "bytes": 59939,
+    "sha256": "d8e4237e63c4a3914859c4119e2558abae3d2cd2bfc79ba98c122dd48c9779bf",
+    "source": "WORKING:Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinHostAdapter.swift"
+  },
+  "Sources/OtzariaHanlinHostAdapter/OtzariaHanlinTorahInstallation.swift": {
+    "bytes": 16631,
+    "sha256": "289857c5df40cd5f89522cb0d16b067b1336f4e721a5d740fd55358259a6f8b5",
+    "source": "WORKING:Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinTorahInstallation.swift"
+  },
+  "Sources/TorahInspectorCore/Models.swift": {
+    "bytes": 24592,
+    "sha256": "59a0c8639c8c778c67ff9c60db4b979e3ba7a39dff4c3fb669a54ae23dc113a0",
+    "source": "96c94e6d730516982fc51bbdaaf78a0a2ce46963:Sources/TorahInspectorCore/Models.swift"
+  },
+  "Sources/TorahInspectorCore/ProviderProtocols.swift": {
+    "bytes": 510,
+    "sha256": "9f5f28f1d71a97831827dce5dfe2324a60460fc7760137b9527e4c3815d20273",
+    "source": "96c94e6d730516982fc51bbdaaf78a0a2ce46963:Sources/TorahInspectorCore/ProviderProtocols.swift"
+  },
+  "Sources/TorahInspectorCore/TorahCorpusAccess.swift": {
+    "bytes": 6899,
+    "sha256": "de486f7ee4cb24f731a6e754320b0751f9f3b1ae9109bcdefd15de39073d1c77",
+    "source": "96c94e6d730516982fc51bbdaaf78a0a2ce46963:Sources/TorahInspectorCore/TorahCorpusAccess.swift"
+  },
+  "Sources/TorahInspectorCore/TorahCorpusFileLease.swift": {
+    "bytes": 10562,
+    "sha256": "5df4980acefdfe78a38bf71ba9fe118510ecb67f76c0ced0d74429fc6b916674",
+    "source": "96c94e6d730516982fc51bbdaaf78a0a2ce46963:Sources/TorahInspectorCore/TorahCorpusFileLease.swift"
+  },
+  "Sources/TorahInspectorCore/TorahCorpusManifestReader.swift": {
+    "bytes": 21086,
+    "sha256": "183dc0c608f0bd4e6cd74841ac3f1278437f391ab1e711ad0919c85a7cb3d6e4",
+    "source": "96c94e6d730516982fc51bbdaaf78a0a2ce46963:Sources/TorahInspectorCore/TorahCorpusManifestReader.swift"
+  },
+  "Sources/TorahInspectorCore/TorahInspectorCoordinator.swift": {
+    "bytes": 461,
+    "sha256": "fccfc25ee56e165c6559aba52a1ccec39d10db6fd6a94a91c867cd38dc693116",
+    "source": "96c94e6d730516982fc51bbdaaf78a0a2ce46963:Sources/TorahInspectorCore/TorahInspectorCoordinator.swift"
+  },
+  "Sources/TorahInspectorCore/TorahInspectorRepository.swift": {
+    "bytes": 17499,
+    "sha256": "519828f3d602811758d2698e00a06567b41d31d465b143175441f08873300040",
+    "source": "96c94e6d730516982fc51bbdaaf78a0a2ce46963:Sources/TorahInspectorCore/TorahInspectorRepository.swift"
+  },
+  "Sources/TorahInspectorCore/TorahProviderRegistry.swift": {
+    "bytes": 16383,
+    "sha256": "d5b08d892f4784712d9dc7eb07ece0147401ecece86fba3389bdd533c763ac7c",
+    "source": "96c94e6d730516982fc51bbdaaf78a0a2ce46963:Sources/TorahInspectorCore/TorahProviderRegistry.swift"
+  },
+  "Sources/TorahInspectorCore/TorahReaderScrollStateMachine.swift": {
+    "bytes": 3444,
+    "sha256": "90173f3198133c6a746d00c9a6af9ad8cd854f5643f924d98e9095133da5bbdc",
+    "source": "96c94e6d730516982fc51bbdaaf78a0a2ce46963:Sources/TorahInspectorCore/TorahReaderScrollStateMachine.swift"
+  },
+  "Sources/TorahInspectorCore/TorahRelatedDocumentsAccessError.swift": {
+    "bytes": 355,
+    "sha256": "0ff22bb5a56ddff0235e7b6c5188c737b110cb2848d7e17dcaefc3ca1d6df2e6",
+    "source": "96c94e6d730516982fc51bbdaaf78a0a2ce46963:Sources/TorahInspectorCore/TorahRelatedDocumentsAccessError.swift"
+  },
+  "Sources/TorahInspectorCore/TorahSearch.swift": {
+    "bytes": 5825,
+    "sha256": "153fee8fbac9da4c625a58dc80587c396131a82eb30a42b37802016ddafc9b6f",
+    "source": "96c94e6d730516982fc51bbdaaf78a0a2ce46963:Sources/TorahInspectorCore/TorahSearch.swift"
+  },
+  "Sources/TorahInspectorCore/TorahSourceReference.swift": {
+    "bytes": 8003,
+    "sha256": "6d5caaa89da9174de45d565b820cc9894d8596a109910c7bf183a08507552b3f",
+    "source": "96c94e6d730516982fc51bbdaaf78a0a2ce46963:Sources/TorahInspectorCore/TorahSourceReference.swift"
+  },
+  "Sources/TorahInspectorCore/TorahSourceTransfer.swift": {
+    "bytes": 3410,
+    "sha256": "994da5da2cb6b163083c7f3dea20cfe74c781211eea0f144b394a6d047affc97",
+    "source": "96c94e6d730516982fc51bbdaaf78a0a2ce46963:Sources/TorahInspectorCore/TorahSourceTransfer.swift"
+  },
+  "Sources/TorahInspectorCore/TorahToolSelectorStateMachine.swift": {
+    "bytes": 2005,
+    "sha256": "34dda44a571764ea98e43449422340ad7a00dbe4b0d43c0036d7d48ad8119729",
+    "source": "96c94e6d730516982fc51bbdaaf78a0a2ce46963:Sources/TorahInspectorCore/TorahToolSelectorStateMachine.swift"
+  },
+  "Tests/OtzariaHanlinHostAdapterTests/AdapterTests.swift": {
+    "bytes": 133442,
+    "sha256": "f152251be0fbd46a2eacb10f26ad7253dda384ff384fdc3f1be562f40cc9e2d3",
+    "source": "WORKING:Tests/HQ/hanlin-host/OtzariaHanlinHostAdapterTests.swift"
+  }
+}

@@ -1,0 +1,121 @@
+Building for debugging...
+[Computing dependencies]
+[Constructing description]
+[Pre-planning 1 / 211]
+[Planning deferred tasks]
+[Finalizing plan]
+[Creating build graph]
+[Constructing 197 / 472]
+[Starting]
+[9 / 121]
+[38 / 121] HanlinPlatformContracts
+[62 / 121] OtzariaHanlinStoreProof_HanlinPlatformContracts
+[63 / 122] OtzariaHanlinStoreProof_HanlinPlatformContracts
+[65 / 170]
+[67 / 170]
+[68 / 170]
+[69 / 170]
+[70 / 170]
+[71 / 170]
+[72 / 170]
+[73 / 170]
+[75 / 170]
+[77 / 170]
+[80 / 170]
+[82 / 170]
+[83 / 170]
+[86 / 170]
+[88 / 170] OtzariaHanlinStoreProof_HanlinPlatformContracts
+[89 / 170]
+[91 / 170] OtzariaHanlinStoreProof_HanlinPlatformContracts
+[92 / 170]
+[93 / 170]
+[94 / 170]
+[95 / 170]
+[97 / 170]
+[99 / 170]
+[100 / 170]
+[102 / 170] OtzariaHanlinStoreProof_HanlinPlatformContracts
+[104 / 170] OtzariaHanlinStoreProof_HanlinPlatformContracts
+[105 / 170] HanlinPlatformContracts
+[107 / 170] HanlinPlatformContracts
+[114 / 170] HanlinPlatformContracts
+[115 / 170] HanlinPlatformContracts
+[116 / 170] HanlinPlatformContracts
+[117 / 170] HanlinPresentationKit
+[118 / 170] HanlinPresentationKit
+[120 / 170] HanlinPlatformContracts
+[120 / 170] HanlinHostContracts
+[123 / 171] HanlinPlatformContracts
+[125 / 173] HanlinChatCore
+[133 / 174] HanlinPresentationKit
+[136 / 215]
+[137 / 215]
+[139 / 215]
+[142 / 215]
+[143 / 215]
+[145 / 215]
+[146 / 215]
+[149 / 215]
+[151 / 215]
+[153 / 215]
+[155 / 215]
+[156 / 215]
+[158 / 215]
+[160 / 215]
+[161 / 215]
+[162 / 215]
+[164 / 215] HanlinChatCore
+[165 / 215] HanlinPresentationKit
+[167 / 215] HanlinPresentationKit
+[169 / 215] HanlinPresentationKit
+[174 / 215] HanlinPresentationKit
+[176 / 215] HanlinPresentationKit
+[177 / 215] HanlinPresentationKit
+[178 / 215] HanlinPresentationKit
+[179 / 215] HanlinPresentationKit
+[180 / 215] HanlinPresentationKit
+[181 / 215] HanlinPresentationKit
+[183 / 216] HanlinHostContracts
+[184 / 227] HanlinHostContracts
+[185 / 227] HanlinHostContracts
+[187 / 227] HanlinHostContracts
+[195 / 227] HanlinHostContracts
+[196 / 227] OtzariaHanlinConsumerStore
+[197 / 227] HanlinHostContracts
+[198 / 227] HanlinHostContracts
+[200 / 227] HanlinHostContracts
+[200 / 227] HanlinChatCore
+[202 / 227] HanlinHostContracts
+[204 / 228]
+[206 / 230] OtzariaHanlinConsumerStore
+[219 / 231] OtzariaHanlinConversationStoreTests-product
+[221 / 239]
+[222 / 239]
+[223 / 239]
+[225 / 239]
+[227 / 239] OtzariaHanlinConversationStoreTests-product
+[229 / 239] OtzariaHanlinConversationStoreTests-product
+[235 / 239] AllIncludingTests
+Build complete! (62,53 secs)
+Test Suite 'Selected tests' started at 2026-12-03 21:49:52.848.
+Test Suite 'OtzariaHanlinConversationStoreTests.xctest' started at 2026-12-03 21:49:52.849.
+Test Suite 'OtzariaHanlinConversationStoreTests' started at 2026-12-03 21:49:52.849.
+Test Case '-[OtzariaHanlinConversationStoreTests.OtzariaHanlinConversationStoreTests testSynchronousOwnerRevocationPreventsEveryReadAndWrite]' started.
+/Users/m1/builds/otz-final05-host-1642/store-red/package/Tests/OtzariaHanlinConversationStoreTests/OtzariaHanlinConversationStoreTests.swift:191: error: -[OtzariaHanlinConversationStoreTests.OtzariaHanlinConversationStoreTests testSynchronousOwnerRevocationPreventsEveryReadAndWrite] : XCTAssertThrowsError failed: did not throw an error - history
+/Users/m1/builds/otz-final05-host-1642/store-red/package/Tests/OtzariaHanlinConversationStoreTests/OtzariaHanlinConversationStoreTests.swift:191: error: -[OtzariaHanlinConversationStoreTests.OtzariaHanlinConversationStoreTests testSynchronousOwnerRevocationPreventsEveryReadAndWrite] : XCTAssertThrowsError failed: did not throw an error - metadata
+/Users/m1/builds/otz-final05-host-1642/store-red/package/Tests/OtzariaHanlinConversationStoreTests/OtzariaHanlinConversationStoreTests.swift:191: error: -[OtzariaHanlinConversationStoreTests.OtzariaHanlinConversationStoreTests testSynchronousOwnerRevocationPreventsEveryReadAndWrite] : XCTAssertThrowsError failed: did not throw an error - saveHistory
+/Users/m1/builds/otz-final05-host-1642/store-red/package/Tests/OtzariaHanlinConversationStoreTests/OtzariaHanlinConversationStoreTests.swift:194: error: -[OtzariaHanlinConversationStoreTests.OtzariaHanlinConversationStoreTests testSynchronousOwnerRevocationPreventsEveryReadAndWrite] : XCTAssertEqual failed: ("2409 bytes") is not equal to ("2376 bytes") - saveHistory
+/Users/m1/builds/otz-final05-host-1642/store-red/package/Tests/OtzariaHanlinConversationStoreTests/OtzariaHanlinConversationStoreTests.swift:191: error: -[OtzariaHanlinConversationStoreTests.OtzariaHanlinConversationStoreTests testSynchronousOwnerRevocationPreventsEveryReadAndWrite] : XCTAssertThrowsError failed: did not throw an error - saveMetadata
+/Users/m1/builds/otz-final05-host-1642/store-red/package/Tests/OtzariaHanlinConversationStoreTests/OtzariaHanlinConversationStoreTests.swift:194: error: -[OtzariaHanlinConversationStoreTests.OtzariaHanlinConversationStoreTests testSynchronousOwnerRevocationPreventsEveryReadAndWrite] : XCTAssertEqual failed: ("2372 bytes") is not equal to ("2372 bytes") - saveMetadata
+/Users/m1/builds/otz-final05-host-1642/store-red/package/Tests/OtzariaHanlinConversationStoreTests/OtzariaHanlinConversationStoreTests.swift:191: error: -[OtzariaHanlinConversationStoreTests.OtzariaHanlinConversationStoreTests testSynchronousOwnerRevocationPreventsEveryReadAndWrite] : XCTAssertThrowsError failed: did not throw an error - deleteMetadata
+/Users/m1/builds/otz-final05-host-1642/store-red/package/Tests/OtzariaHanlinConversationStoreTests/OtzariaHanlinConversationStoreTests.swift:194: error: -[OtzariaHanlinConversationStoreTests.OtzariaHanlinConversationStoreTests testSynchronousOwnerRevocationPreventsEveryReadAndWrite] : XCTAssertEqual failed: ("1901 bytes") is not equal to ("2375 bytes") - deleteMetadata
+Test Case '-[OtzariaHanlinConversationStoreTests.OtzariaHanlinConversationStoreTests testSynchronousOwnerRevocationPreventsEveryReadAndWrite]' failed (0.247 seconds).
+Test Suite 'OtzariaHanlinConversationStoreTests' failed at 2026-12-03 21:49:53.096.
+	 Executed 1 test, with 8 failures (0 unexpected) in 0.247 (0.247) seconds
+Test Suite 'OtzariaHanlinConversationStoreTests.xctest' failed at 2026-12-03 21:49:53.096.
+	 Executed 1 test, with 8 failures (0 unexpected) in 0.247 (0.247) seconds
+Test Suite 'Selected tests' failed at 2026-12-03 21:49:53.097.
+	 Executed 1 test, with 8 failures (0 unexpected) in 0.247 (0.248) seconds
+Note: Some test targets reported failures:
+  - OtzariaHanlinConversationStoreTests (XCTest)
