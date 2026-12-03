@@ -1,7 +1,48 @@
 import XCTest
+import UIKit
 @testable import DuckDuckGoBookTabs
 
 final class TabsLifecycleTests: XCTestCase {
+    @MainActor
+    func testContextMenuKeepsItsOriginalBookAfterReorderAndRetiresAfterClose() throws {
+        let controller = TabsBarViewController(showsToolbarButtons: false)
+        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 650, height: 44))
+        window.rootViewController = controller
+        window.isHidden = false
+        defer { window.isHidden = true; window.rootViewController = nil }
+        controller.loadViewIfNeeded()
+        controller.view.frame = window.bounds
+        let tabs = ["בראשית", "שמות", "ויקרא"].map { ReaderBookTabAdapter(id: UUID(), title: $0) }
+        let model = ReaderBookTabsModel(tabs: tabs, currentIndex: 0)
+        controller.refresh(tabsModel: model)
+        controller.view.layoutIfNeeded()
+        let collectionView = controller.collectionView
+        let originalBook = tabs[1]
+        let configuration = try XCTUnwrap(controller.collectionView(
+            collectionView, contextMenuConfigurationForItemAt: IndexPath(item: 1, section: 0), point: .zero))
+        XCTAssertEqual(configuration.identifier as? NSUUID, originalBook.id as NSUUID)
+
+        // UIKit retains this configuration while the same scene's live tabs
+        // change. Its preview must follow the book, not whoever inherits row 1.
+        model.tabs = [tabs[1], tabs[2], tabs[0]]
+        controller.refresh(tabsModel: model)
+        controller.view.layoutIfNeeded()
+        let originalCell = try XCTUnwrap(collectionView.cellForItem(at: IndexPath(item: 0, section: 0)))
+        XCTAssertIdentical(originalCell.window, window)
+        let preview = try XCTUnwrap(controller.collectionView(
+            collectionView, previewForHighlightingContextMenuWithConfiguration: configuration))
+        XCTAssertIdentical(preview.view, originalCell)
+
+        model.tabs = [tabs[2], tabs[0]]
+        controller.refresh(tabsModel: model)
+        controller.view.layoutIfNeeded()
+        XCTAssertNil(controller.collectionView(
+            collectionView, previewForHighlightingContextMenuWithConfiguration: configuration),
+            "A closed book must not transfer its old menu to another row")
+        XCTAssertNil(controller.collectionView(
+            collectionView, previewForDismissingContextMenuWithConfiguration: configuration))
+    }
+
     @MainActor
     func testInjectedReaderThemeUpdatesTheLoadedNativeStrip() throws {
         let controller = TabsBarViewController(showsToolbarButtons: false)
@@ -51,12 +92,41 @@ final class TabsLifecycleTests: XCTestCase {
     func testBookTitleChangesUpdateTheOriginalCellWithoutReloadingIt() throws {
         let model = ReaderBookTabAdapter(id: UUID(), title: "כותרת זמנית")
         let cell = TabsBarCell(frame: CGRect(x: 0, y: 0, width: 200, height: 40))
+        cell.closeButtonTitleFormat = "סגור %@"
         cell.update(model: model, isCurrent: true, isNextCurrent: false, hidesInactiveCloseButton: false, isFireModeEnabled: false, withTheme: ReaderTabsTheme())
         let label = try XCTUnwrap(cell.accessibilityElements?.first as? UILabel)
         XCTAssertEqual(label.text, "כותרת זמנית")
         model.title = "בראשית"
         XCTAssertEqual(label.text, "בראשית")
         XCTAssertEqual(cell.removeButton.accessibilityLabel, "סגור בראשית")
+    }
+
+    @MainActor
+    func testHostLanguageUpdatesNativeLabelsWithoutReloadingTheBookCells() throws {
+        let controller = TabsBarViewController()
+        controller.loadViewIfNeeded()
+        controller.view.frame = CGRect(x: 0, y: 0, width: 650, height: 44)
+        let tab = ReaderBookTabAdapter(id: UUID(), title: "בראשית")
+        let model = ReaderBookTabsModel(tabs: [tab], currentIndex: 0)
+        controller.refresh(tabsModel: model)
+        controller.view.layoutIfNeeded()
+        let cell = try XCTUnwrap(controller.collectionView.cellForItem(at: IndexPath(item: 0, section: 0)) as? TabsBarCell)
+        let languages: [(ReaderTabsLabels, String)] = [
+            (.init(openBook: "Open a book from the library", allTabs: "All Tabs", closeTab: "Close Tab",
+                   closeOtherTabs: "Close Other Tabs", closeBookFormat: "Close %@"), "Close "),
+            (.init(openBook: "פתח ספר מהספרייה", allTabs: "כל הכרטיסיות", closeTab: "סגור כרטיסייה",
+                   closeOtherTabs: "סגור כרטיסיות אחרות", closeBookFormat: "סגור %@"), "סגור ")
+        ]
+        for (labels, closePrefix) in languages {
+            controller.labels = labels
+            XCTAssertEqual(controller.addTabButton.accessibilityLabel, labels.openBook)
+            XCTAssertEqual(controller.tabSwitcherButton.accessibilityLabel, labels.allTabs)
+            XCTAssertEqual(cell.removeButton.accessibilityLabel, closePrefix + tab.title)
+            XCTAssertIdentical(cell, controller.collectionView.cellForItem(at: IndexPath(item: 0, section: 0)))
+            tab.title += " %"
+            XCTAssertEqual(cell.removeButton.accessibilityLabel, closePrefix + tab.title,
+                           "The existing title observer must retain the injected language and literal book title")
+        }
     }
 
     @MainActor
