@@ -1,0 +1,149 @@
+{
+  "schema": "otz-final05-existing-xcode-inventory/1",
+  "observed_utc": "2026-12-03T21:24:07.997050+00:00",
+  "hostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "uid": 501,
+  "architecture": "arm64",
+  "disk": {
+    "total": 494384795648,
+    "used": 285895692288,
+    "free": 208489103360
+  },
+  "loadavg": [
+    678.96484375,
+    593.28857421875,
+    544.73974609375
+  ],
+  "installed_xcodes": [
+    {
+      "path": "/Applications/Xcode.app",
+      "symlink": false,
+      "resolved_path": "/Applications/Xcode.app",
+      "Contents/version.plist": {
+        "CFBundleShortVersionString": "27.0",
+        "CFBundleVersion": "25183.107.5",
+        "ProductBuildVersion": "27A266a"
+      },
+      "Contents/Info.plist": {
+        "CFBundleIdentifier": "com.apple.dt.Xcode",
+        "CFBundleShortVersionString": "27.0",
+        "CFBundleVersion": "25183.107.5",
+        "DTXcode": "2700",
+        "DTXcodeBuild": "27A266",
+        "DTCompiler": "com.apple.compilers.llvm.clang.1_0"
+      },
+      "developer_dir_exists": true,
+      "swiftc_exists": true
+    },
+    {
+      "path": "/Applications/Xcode_27.2.app",
+      "symlink": false,
+      "resolved_path": "/Applications/Xcode_27.2.app",
+      "Contents/version.plist": {
+        "CFBundleShortVersionString": "27.2",
+        "CFBundleVersion": "25400.63.5",
+        "ProductBuildVersion": "27B52"
+      },
+      "Contents/Info.plist": {
+        "CFBundleIdentifier": "com.apple.dt.Xcode",
+        "CFBundleShortVersionString": "27.2",
+        "CFBundleVersion": "25400.63.5",
+        "DTXcode": "2720",
+        "DTXcodeBuild": "27B51",
+        "DTCompiler": "com.apple.compilers.llvm.clang.1_0"
+      },
+      "developer_dir_exists": true,
+      "swiftc_exists": true
+    }
+  ],
+  "toolchains": [],
+  "cache_candidates": [],
+  "scope": {
+    "read_only": true,
+    "no_compiler_or_build_started": true,
+    "no_download_or_install": true,
+    "no_global_selection_changed": true
+  },
+  "selected_developer_dir": {
+    "rc": 0,
+    "stdout": "/Applications/Xcode.app/Contents/Developer\n",
+    "stderr": ""
+  },
+  "vm_stat": {
+    "rc": 0,
+    "stdout": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    26075.\nPages active:                                  90342.\nPages inactive:                                81575.\nPages speculative:                              8131.\nPages throttled:                                   0.\nPages wired down:                             570033.\nPages purgeable:                                1171.\n\"Translation faults\":                     1505931561.\nPages copy-on-write:                        21691109.\nPages zero filled:                         886775436.\nPages reactivated:                         160485560.\nPages purged:                                3667243.\nFile-backed pages:                             78347.\nAnonymous pages:                              101701.\nPages stored in compressor:                   547398.\nPages occupied by compressor:                 238886.\nDecompressions:                            131636686.\nCompressions:                              168272960.\nPageins:                                    58687253.\nPageouts:                                     371616.\nSwapins:                                     3698194.\nSwapouts:                                    4701021.\n",
+    "stderr": ""
+  },
+  "memsize": {
+    "rc": 0,
+    "stdout": "17179869184\n",
+    "stderr": ""
+  },
+  "swap": {
+    "rc": 0,
+    "stdout": "total = 1024.00M  used = 597.38M  free = 426.62M  (encrypted)\n",
+    "stderr": ""
+  },
+  "active_tool_processes": [
+    "16135 16117    08:53   0.0  0.0   3344 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild",
+    "16513 16135    08:39   0.0  0.0   2096 /Applications/Xcode.app/Contents/SharedFrameworks/SwiftBuild.framework/Versions/A/PlugIns/SWBBuildService.bundle/Contents/MacOS/SWBBuildService",
+    "18469 16135    07:05   0.0  0.0   1376 /Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/bin/simctl",
+    "18765     1    06:29   0.0  0.0   6576 /Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/XPCServices/com.apple.CoreSimulator.CoreSimulatorService.xpc/Contents/MacOS/com.apple.CoreSimulator.CoreSimulatorService",
+    "18766     1    06:29   0.0  0.0    592 /Library/Developer/PrivateFrameworks/CoreSimulator.framework/Resources/bin/simdiskimaged",
+    "18768     1    06:29   0.0  0.0    608 /Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/XPCServices/SimulatorTrampoline.xpc/Contents/MacOS/SimulatorTrampoline",
+    "18769     1    06:29   0.0  0.0   1392 /Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/XPCServices/SimLaunchHost.arm64.xpc/Contents/MacOS/SimLaunchHost.arm64"
+  ],
+  "bounded_cache_scan": [
+    {
+      "path": "/Users/m1/Downloads",
+      "exists": true,
+      "entries_examined": 0,
+      "max_depth": 2,
+      "truncated": false
+    },
+    {
+      "path": "/Users/m1/caches",
+      "exists": true,
+      "entries_examined": 29,
+      "max_depth": 2,
+      "truncated": false
+    },
+    {
+      "path": "/Users/m1/tooling",
+      "exists": true,
+      "entries_examined": 28,
+      "max_depth": 2,
+      "truncated": false
+    },
+    {
+      "path": "/Users/m1/builds",
+      "exists": true,
+      "entries_examined": 29,
+      "max_depth": 2,
+      "truncated": false
+    },
+    {
+      "path": "/Users/m1/Library/Caches/com.apple.dt.Xcode",
+      "exists": true,
+      "entries_examined": 51,
+      "max_depth": 2,
+      "truncated": false
+    },
+    {
+      "path": "/Users/m1/Library/Caches/xcodes",
+      "exists": true,
+      "entries_examined": 5,
+      "max_depth": 2,
+      "truncated": false
+    },
+    {
+      "path": "/Users/m1/Library/Caches/com.robotsandpencils.XcodesApp",
+      "exists": false
+    },
+    {
+      "path": "/Users/m1/Library/Application Support/com.robotsandpencils.XcodesApp",
+      "exists": false
+    }
+  ],
+  "process_observation_scope": "Process output was bounded to the first 16,000 characters before filtering; not a complete live-job inventory."
+}

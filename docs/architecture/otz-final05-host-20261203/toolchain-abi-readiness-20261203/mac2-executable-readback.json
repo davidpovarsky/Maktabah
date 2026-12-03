@@ -1,0 +1,101 @@
+{
+  "schema": "otz-final05-per-command-xcode-readback/1",
+  "observed_utc": "2026-12-03T21:25:13.779541+00:00",
+  "hostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "developer_dir": "/Applications/Xcode_27.2.app/Contents/Developer",
+  "scope": "Read-only version and SDK-path queries; no compile, simulator launch or global selection change",
+  "commands": [
+    {
+      "command": [
+        "/Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild",
+        "-version"
+      ],
+      "timeout_seconds": 8,
+      "returncode": 0,
+      "stdout": "Xcode 27.2\nBuild version 27B52\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "--version"
+      ],
+      "timeout_seconds": 8,
+      "returncode": 0,
+      "stdout": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n",
+      "stderr": "swift-driver version: 1.168.6 "
+    },
+    {
+      "command": [
+        "/usr/bin/xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "--show-sdk-version"
+      ],
+      "timeout_seconds": 5,
+      "timed_out": true
+    },
+    {
+      "command": [
+        "/usr/bin/xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "--show-sdk-path"
+      ],
+      "timeout_seconds": 5,
+      "timed_out": true
+    },
+    {
+      "command": [
+        "/usr/bin/xcrun",
+        "--sdk",
+        "iphoneos",
+        "--show-sdk-version"
+      ],
+      "timeout_seconds": 5,
+      "returncode": 0,
+      "stdout": "27.2\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/xcrun",
+        "--sdk",
+        "iphoneos",
+        "--show-sdk-path"
+      ],
+      "timeout_seconds": 5,
+      "returncode": 0,
+      "stdout": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/xcode-select",
+        "-p"
+      ],
+      "timeout_seconds": 4,
+      "returncode": 0,
+      "stdout": "/Applications/Xcode_27.2.app/Contents/Developer\n",
+      "stderr": ""
+    }
+  ],
+  "iphoneos_settings": {
+    "SDKSettings.json": {
+      "Version": "27.2",
+      "DisplayName": "iOS 27.2",
+      "CanonicalName": "iphoneos27.2",
+      "DefaultDeploymentTarget": "27.2"
+    },
+    "SDKSettings.plist": {
+      "Version": "27.2",
+      "DisplayName": "iOS 27.2",
+      "CanonicalName": "iphoneos27.2",
+      "DefaultDeploymentTarget": "27.2"
+    },
+    "System/Library/CoreServices/SystemVersion.plist": {
+      "ProductBuildVersion": "24B8118",
+      "ProductVersion": "27.2"
+    }
+  }
+}
