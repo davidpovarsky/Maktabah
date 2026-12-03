@@ -1,5 +1,5 @@
 {
-  "schema": "otz-final03-xcode184-v1",
+  "schema": "otz-final03-xcode184-v2",
   "catalog": {
     "path": "Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings",
     "keys": 184,
@@ -12,11 +12,16 @@
     "sha256": "840ec0d11656ff288cc8f08bc219cad6f0f87f29e17c4554d2416958409c290e"
   },
   "generation": {
-    "status": "PASS",
+    "status": "GENERATED_ARTIFACT_OBSERVED",
     "xcode": "27.0 (27A266a)",
     "job": "job_c76c47c6d6cb",
-    "exit_evidence": "Original script reached its following conditional typecheck only when generator returned0 and generated Swift existed; exact catalog and generated output were read back independently.",
-    "repeated": false
+    "repeated": false,
+    "prior_control_flow_inference": "Original script reached its following conditional typecheck only when generator returned0 and generated Swift existed; exact catalog and generated output were read back independently.",
+    "independent_exit": "NOT_RETAINED",
+    "argv": "NOT_RETAINED",
+    "stdout_receipt": "NOT_RETAINED",
+    "qualification": "Exact catalog and generated Swift were independently read back. Original temporary controller is absent and generator.log is empty. The combined job exited1 during the following optional90s Swift typecheck. A categorical generator exit0 is not established by the retained receipt.",
+    "audit_story": "1221151005327510"
   },
   "native_typecheck": {
     "status": "TIMEOUT",
@@ -128,5 +133,5 @@
     "notify_spec": {},
     "output": "⏱️ Timeout. Output written before the timeout:\nREAD_STARTED 1796331732.7173839\n{\"catalog\": {\"path\": \"/Users/m1/builds/otz-final03-native-20261203/strings184/SystemIntegration.xcstrings\", \"bytes\": 145093, \"keys\": 184, \"sha256\": \"c5af0e3575ec37973fa8354cb97ed2b8d38694467ba766afc01fe1d167d50f3c\"}, \"generated\": [{\"path\": \"/Users/m1/builds/otz-final03-native-20261203/strings184/generated/GeneratedStringSymbols_SystemIntegration.swift\", \"bytes\": 65829, \"sha256\": \"840ec0d11656ff288cc8f08bc219cad6f0f87f29e17c4554d2416958409c290e\"}], \"generator_log\": \"\", \"native_typecheck\": \"TIMEOUT_90_SECONDS_NO_PASS\", \"original_job\": \"job_c76c47c6d6cb\", \"repeated_generation\": false}"
   },
-  "scope": "Symbol generation only, plus retained unsuccessful optional Swift typecheck. Not App/native/UI/signing/release acceptance."
+  "scope": "Observed source-bound generated Swift artifact; independent generator argv/exit were not retained. Original gate81 remains separate. Optional typecheck timed out. No App/native/UI/signing/release acceptance."
 }
