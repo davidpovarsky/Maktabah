@@ -1,0 +1,16 @@
+{
+  "source_sha256": "fc84c453b29757f46dcf87fd6bd1ddf90fab652ae2465856bb41e75f8eb975b3",
+  "command": [
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+    "-frontend",
+    "-parse",
+    "-target",
+    "arm64-apple-ios27.0",
+    "/mnt/development/projects/worktrees/Maktabah-otz-final03-native-20261203/Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 0.14566362096229568,
+  "stdout": "",
+  "stderr": "",
+  "scope": "Final auto-merged View syntax only, after materializing its exact tracked blob. Earlier attempt never reached this parser. Unchanged Session not repeated. No Apple typecheck or native UI acceptance."
+}

@@ -5331,6 +5331,42 @@
 			isa = PBXBuildFile;
 			fileRef = 99D456E61DFE222B19E18CA0 /* OtzariaUnifiedAnnotationCarrierAuthority.swift */;
 		};
+		9BD95128096A2E5366606F08 /* ITorahAppGroupIdentifiers.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 31DAF9873FEA28AE686D0F3B /* ITorahAppGroupIdentifiers.swift */;
+		};
+		F4B493F7A35DA0D92C31B1C7 /* AnnotationFirstSavePersistence.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = E2E971453A4CC886EF1BAC05 /* AnnotationFirstSavePersistence.swift */;
+		};
+		F50A9AE19C95B965A609BB7F /* AnnotationFirstSaveSession.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = F22E370DB3CAD49E6A452A98 /* AnnotationFirstSaveSession.swift */;
+		};
+		D47902816E6712C69F970818 /* ITorahAppGroupIdentifiers.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 31DAF9873FEA28AE686D0F3B /* ITorahAppGroupIdentifiers.swift */;
+		};
+		4BD8E327BE0AC01CAE55E9F9 /* ITorahAppGroupIdentifiers.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 31DAF9873FEA28AE686D0F3B /* ITorahAppGroupIdentifiers.swift */;
+		};
+		8E7EAFD9AD7D67FF2959B842 /* ITorahAppGroupIdentifiers.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 31DAF9873FEA28AE686D0F3B /* ITorahAppGroupIdentifiers.swift */;
+		};
+		6B735FC8474B3D61AE4C552A /* ITorahAppGroupIdentifiers.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 31DAF9873FEA28AE686D0F3B /* ITorahAppGroupIdentifiers.swift */;
+		};
+		F89DB23CB4C501D5212B0905 /* ITorahAppGroupIdentifiers.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 31DAF9873FEA28AE686D0F3B /* ITorahAppGroupIdentifiers.swift */;
+		};
+		374656B8C63D3E83DBB21690 /* ITorahAppGroupIdentifiers.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 31DAF9873FEA28AE686D0F3B /* ITorahAppGroupIdentifiers.swift */;
+		};
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -7858,6 +7894,24 @@
 			path = "Source/ChavrusaText/Annotations/UnifiedDocuments/OtzariaUnifiedAnnotationCarrierAuthority.swift";
 			sourceTree = SOURCE_ROOT;
 		};
+		31DAF9873FEA28AE686D0F3B /* ITorahAppGroupIdentifiers.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/Otzaria/Storage/ITorahAppGroupIdentifiers.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		E2E971453A4CC886EF1BAC05 /* AnnotationFirstSavePersistence.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/ChavrusaText/Annotations/UnifiedEditors/FirstSave/AnnotationFirstSavePersistence.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		F22E370DB3CAD49E6A452A98 /* AnnotationFirstSaveSession.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Source/ChavrusaText/Annotations/UnifiedEditors/FirstSave/AnnotationFirstSaveSession.swift";
+			sourceTree = SOURCE_ROOT;
+		};
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -10049,6 +10103,9 @@
 				EE816F2C173E2FBB5D000326 /* AnnotationExchangeUnifiedDocumentsModels.swift */,
 				A3131B4B7EA8430B4156005B /* AnnotationExchangeUnifiedDocumentsLedger.swift */,
 				99D456E61DFE222B19E18CA0 /* OtzariaUnifiedAnnotationCarrierAuthority.swift */,
+				31DAF9873FEA28AE686D0F3B /* ITorahAppGroupIdentifiers.swift */,
+				E2E971453A4CC886EF1BAC05 /* AnnotationFirstSavePersistence.swift */,
+				F22E370DB3CAD49E6A452A98 /* AnnotationFirstSaveSession.swift */,
 			);
 			name = SystemIntegration;
 			sourceTree = "<group>";
@@ -11197,6 +11254,7 @@
 				1367AAFB4024404E2418B8B5 /* AnnotationExchangeUnifiedDocumentsModels.swift in Sources */,
 				DA29FE0875F409CD77D9409D /* AnnotationExchangeUnifiedDocumentsLedger.swift in Sources */,
 				7360C5CC55D5AE7D51AD0FCF /* OtzariaUnifiedAnnotationCarrierAuthority.swift in Sources */,
+				D47902816E6712C69F970818 /* ITorahAppGroupIdentifiers.swift in Sources */,
 			);
 		};
 		4B7C90A52F83494200454BE1 /* Sources */ = {
@@ -11594,6 +11652,7 @@
 				FD4F51F21F51FBDFB6A11870 /* AnnotationExchangeUnifiedDocumentsModels.swift in Sources */,
 				0CEBAC2223B3222CC8846842 /* AnnotationExchangeUnifiedDocumentsLedger.swift in Sources */,
 				F4B06EB44CE5E037704A915B /* OtzariaUnifiedAnnotationCarrierAuthority.swift in Sources */,
+				4BD8E327BE0AC01CAE55E9F9 /* ITorahAppGroupIdentifiers.swift in Sources */,
 			);
 		};
 		4BD8A4E3307E521A00E04BCB /* Sources */ = {
@@ -12332,6 +12391,9 @@
 				1B98AAC7D396B74DE96F89B3 /* AnnotationExchangeUnifiedDocumentsModels.swift in Sources */,
 				FAC384E0E96D8431FE5B98B7 /* AnnotationExchangeUnifiedDocumentsLedger.swift in Sources */,
 				9A5E0A2DC78CA2D9B27D7C56 /* OtzariaUnifiedAnnotationCarrierAuthority.swift in Sources */,
+				9BD95128096A2E5366606F08 /* ITorahAppGroupIdentifiers.swift in Sources */,
+				F4B493F7A35DA0D92C31B1C7 /* AnnotationFirstSavePersistence.swift in Sources */,
+				F50A9AE19C95B965A609BB7F /* AnnotationFirstSaveSession.swift in Sources */,
 			);
 		};
 		8E031407F5B8C0AA54243A7C /* Sources */ = {
@@ -12495,6 +12557,7 @@
 				67A70DC3FC96B6A19AC699DB /* OtzariaSearchModels.swift in Sources */,
 				12AE60A3C33733C04DECD03B /* OtzariaSearchSnippetRenderer.swift in Sources */,
 				6A8A7DA8B3A5FC33E98DFE60 /* OtzariaTantivySearchRepository.swift in Sources */,
+				8E7EAFD9AD7D67FF2959B842 /* ITorahAppGroupIdentifiers.swift in Sources */,
 				FD643A2CAF07232BB737E5D7 /* ITorahSharedContainer.swift in Sources */,
 				0426731A6F6313EB0F3481B2 /* SefariaBackend.swift in Sources */,
 				1F605DD4D1903ADA436191B6 /* SefariaDiskCache.swift in Sources */,
@@ -12683,6 +12746,7 @@
 				8660F10A646BEB8509204F9D /* OtzariaSearchModels.swift in Sources */,
 				8F545EE750C82E85040424EB /* OtzariaSearchSnippetRenderer.swift in Sources */,
 				9C7C91F8C0D6D237F96070B8 /* OtzariaTantivySearchRepository.swift in Sources */,
+				6B735FC8474B3D61AE4C552A /* ITorahAppGroupIdentifiers.swift in Sources */,
 				6C478706E9899065F9062706 /* ITorahSharedContainer.swift in Sources */,
 				BF47796E869FA567A7FFB9F7 /* SefariaBackend.swift in Sources */,
 				BF6B01BDD1A28576FFB168A3 /* SefariaDiskCache.swift in Sources */,
@@ -12858,6 +12922,7 @@
 				13354D4F7D25424205A7F08D /* OtzariaSearchModels.swift in Sources */,
 				9B3EA4C21A127895009C9C82 /* OtzariaSearchSnippetRenderer.swift in Sources */,
 				476AD74AAAF56EB56CF99A83 /* OtzariaTantivySearchRepository.swift in Sources */,
+				F89DB23CB4C501D5212B0905 /* ITorahAppGroupIdentifiers.swift in Sources */,
 				9C8BCBDD4A4F4C1D98D27C2A /* ITorahSharedContainer.swift in Sources */,
 				CC3AE6C70E3352F608AAD740 /* SefariaBackend.swift in Sources */,
 				DE339FACD6A47A2E943EB3F1 /* SefariaDiskCache.swift in Sources */,
@@ -13069,6 +13134,7 @@
 				F50EB37BDFF5D8F3A4388E3B /* OtzariaSearchModels.swift in Sources */,
 				87EB64E9FC9D40BEE711BCE4 /* OtzariaSearchSnippetRenderer.swift in Sources */,
 				40DC30D3D03FD4D11ADCD5B8 /* OtzariaTantivySearchRepository.swift in Sources */,
+				374656B8C63D3E83DBB21690 /* ITorahAppGroupIdentifiers.swift in Sources */,
 				1FD9CCF6BB0A9C42ADDD9682 /* ITorahSharedContainer.swift in Sources */,
 				7544CEE4D7A4D98D5790B9D1 /* SefariaBackend.swift in Sources */,
 				666861AC7F6FBAA3ACBA634C /* SefariaDiskCache.swift in Sources */,

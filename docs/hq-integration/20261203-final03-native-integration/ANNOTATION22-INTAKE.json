@@ -1,0 +1,55 @@
+{
+  "schema": "otz-final03-annotation22-intake/1",
+  "reviewed_source": "14dae8a269fc1d6c1907365126a1c79bedf2a67e",
+  "original_shared_source": "d7bf37267f4a26878146a45133292a5352f9ae3d",
+  "original_native_source": "a7f000545982e5b371e25094add6c4e5d122c4ca",
+  "original_provider": "4cfeb1941dbe84778e04e46b2b13fe1a901f9688",
+  "recorded_inputs": 86,
+  "matching_inputs": 82,
+  "missing_inputs": 0,
+  "selected_production_sources": 32,
+  "matching_selected_production_sources": 30,
+  "changes": [
+    {
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorModels.swift",
+      "expected": "59ccab3a7cb5004592e7c70889d57ce74a8679209ba7565069441ffb0d70c6dc",
+      "actual": "a23f2cacc1607ee8ffb7e76e6eab547536b3bd834d1bbbd4d4c7de871028a521",
+      "scope": "Four additional !MAKTABAH_EXTENSION predicates under os(iOS); actual macOS body unchanged."
+    },
+    {
+      "path": "Source/Features/Annotations/Database/AnnotationRepository.swift",
+      "expected": "5c0c7056b2ca1abc16111b65f528b1d280bd052af21970f63258827581b3e3c6",
+      "actual": "b742fb2ed7efae06fdc62c4e2a75ad7a0cca89f1c1f412bc369ec6f9b64a1d54",
+      "scope": "Active captured-connection/serialized addAnnotation path plus extension-only plain-write boundary."
+    },
+    {
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionExecutor.swift",
+      "expected": "6ea67f639b923df9c7fb605dea944ab0168c59dd1f36f67cdb48f346d5a95a00",
+      "actual": "b54733ce70e28e9326d7e5073a04c8830c47bb4ed100a73aa72565bc2dccdaaf",
+      "scope": "Original R5 executeUserDataMutation entrypoint."
+    },
+    {
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Policy/ActionExecutionContext.swift",
+      "expected": "aac053ac7dea75abe5eadac90f29e1605118ab20a886c9d1065f5b58d46342b9",
+      "actual": "db6e08a5e436bf38db37af732755beab236e5b52bfa4b1d166501fd50536e06c",
+      "scope": "Original R5 userDataWrite scope."
+    }
+  ],
+  "additional_dependency_sources": {
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionUserDataMutation.swift": "bde6df4dbc5e53e857857bd980b4170096fc7586768328834ce9b8007543a402",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionUserDataMutationRunner.swift": "8eaf3f0e1ad395fcae0b1c02f4214a063e5813530433a1d3a080abc91c9358ef"
+  },
+  "callsite_review": "The original22 do not exercise addAnnotation or the changed ActionCore entrypoints. FirstSave uses an explicit connection and unchanged insertAnnotationRow/replaceTags/database/sync path. Ledger seeds SQL and uses unchanged mapRow. No concrete runtime subset of22 covers those new entrypoints; repeating22 would not directly test them.",
+  "original_result": {
+    "xctest_cases": 22,
+    "first_save": 9,
+    "ledger": 13,
+    "failures": 0,
+    "raw_log": "docs/hq-integration/otz-final04-native-20261203/annotation-components22/pass/native-22.log",
+    "sha256": "8d6189124e11205282971d6a6e403e903d3fab127fb7319970c62cfc3878cef9"
+  },
+  "current_component_compile": "NOT_VERIFIED",
+  "current_tree_annotation22_acceptance": "NOT_INFERRED",
+  "original_packet_modified": false,
+  "tests_repeated": false
+}
