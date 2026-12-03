@@ -536,7 +536,7 @@ private struct OtzariaHanlinConnectionView: View {
                         .accessibilityIdentifier("otzaria-hanlin-consent-book-title")
                     Text(String(localized: "Library: Otzaria")).foregroundStyle(.secondary)
                     Toggle(String(localized: "Allow reading and searching this book for this chat"), isOn: $allowCurrentWorkRead)
-                        .disabled(session.isConnecting || (usesSavedModel && catalogModel?.supportsTools != true))
+                        .disabled(session.isConnecting || (!allowCurrentWorkRead && usesSavedModel && catalogModel?.supportsTools != true))
                         .accessibilityIdentifier("otzaria-hanlin-allow-current-book")
                     Text(String(localized: "When you send a message, text, table of contents and edition information from this book may be sent to the service and model above. This permission ends when the chat closes or its source changes."))
                         .font(.footnote)
