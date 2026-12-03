@@ -1,0 +1,15 @@
+{
+  "sourceStatus": "VERIFIED_ORIGINAL_SOURCES_AND_MOVED_BODIES",
+  "sourcePacketSHA256": "d780e1f04e95c0e03079eb4e8e8d9a880f32ae78ee98da5cedaacb2b1676a80d",
+  "sourceInputCount": 86,
+  "appGroupIdentifierSeparation": "VERIFIED_ORIGINAL_IDENTIFIER_BYTES_AND_STORAGE_OWNER",
+  "providerStatus": "VERIFIED_ORIGINAL_MODULE_TREES",
+  "resolutionStatus": "VERIFIED_ORIGINAL_EXTERNAL_PINS",
+  "expectedOriginalCases": {
+    "AnnotationFirstSaveAcceptanceTests": 9,
+    "UnifiedAnnotationLedgerAcceptanceTests": 13
+  },
+  "nativeCompilation": "NOT_RUN",
+  "nativeTests": "NOT_RUN",
+  "applicationUI": "NOT_RUN"
+}

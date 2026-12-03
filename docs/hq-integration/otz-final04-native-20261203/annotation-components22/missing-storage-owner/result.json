@@ -1,0 +1,139 @@
+{
+  "startedAt": "2026-12-03T22:30:42.274651+00:00",
+  "consumerCommit": "7a1b012a54d711cb9306c89f7ba8f640e930588c",
+  "providerCommit": "4cfeb1941dbe84778e04e46b2b13fe1a901f9688",
+  "scratchPath": "/Users/m1/builds/otz-final04-native-20261203/annotation-component-build",
+  "reuseWarmCompile": true,
+  "expectedTests": {
+    "AnnotationFirstSaveAcceptanceTests": 9,
+    "UnifiedAnnotationLedgerAcceptanceTests": 13
+  },
+  "commands": [
+    {
+      "name": "source-before",
+      "command": [
+        "python3",
+        "/Users/m1/builds/otz-final04-native-20261203/consumer-git/Tests/AnnotationComponents/verify_packet.py",
+        "--shared-root",
+        "/Users/m1/builds/otz-final04-native-20261203/provider-git",
+        "--resolved",
+        "/Users/m1/builds/otz-final04-native-20261203/consumer-git/Package.resolved",
+        "--output",
+        "/Users/m1/builds/otz-final04-native-20261203/annotation-components/resume-2/source-before.json"
+      ],
+      "startedAt": "2026-12-03T22:30:42.991473+00:00",
+      "pid": 21903,
+      "exitCode": 0,
+      "durationSeconds": 1.063,
+      "finishedAt": "2026-12-03T22:30:44.054860+00:00"
+    },
+    {
+      "name": "native-22",
+      "command": [
+        "swift",
+        "test",
+        "--package-path",
+        "/Users/m1/builds/otz-final04-native-20261203/consumer-git",
+        "--scratch-path",
+        "/Users/m1/builds/otz-final04-native-20261203/annotation-component-build",
+        "-j",
+        "1",
+        "--filter",
+        "AnnotationFirstSaveAcceptanceTests|UnifiedAnnotationLedgerAcceptanceTests",
+        "--xunit-output",
+        "/Users/m1/builds/otz-final04-native-20261203/annotation-components/resume-2/tests.xml"
+      ],
+      "startedAt": "2026-12-03T22:30:44.055893+00:00",
+      "pid": 21947,
+      "exitCode": 1,
+      "durationSeconds": 14.701,
+      "finishedAt": "2026-12-03T22:30:58.757371+00:00"
+    },
+    {
+      "name": "source-after",
+      "command": [
+        "python3",
+        "/Users/m1/builds/otz-final04-native-20261203/consumer-git/Tests/AnnotationComponents/verify_packet.py",
+        "--shared-root",
+        "/Users/m1/builds/otz-final04-native-20261203/provider-git",
+        "--resolved",
+        "/Users/m1/builds/otz-final04-native-20261203/consumer-git/Package.resolved",
+        "--output",
+        "/Users/m1/builds/otz-final04-native-20261203/annotation-components/resume-2/source-after.json"
+      ],
+      "startedAt": "2026-12-03T22:30:58.758080+00:00",
+      "pid": 22086,
+      "exitCode": 0,
+      "durationSeconds": 0.924,
+      "finishedAt": "2026-12-03T22:30:59.681718+00:00"
+    }
+  ],
+  "commandInvoked": true,
+  "executedTestCases": 0,
+  "scope": "Actual original production annotation component and SQLite; not UIKit or full three-app acceptance",
+  "correction": "Complete original AnnotationCloudEnvelopeStore added to target; all production and test bodies unchanged;77 frozen inputs",
+  "previousFailureReceipt": "/Users/m1/builds/otz-final04-native-20261203/annotation-components/resume-1/result.json",
+  "capacity": {
+    "atUTC": "2026-12-03T22:30:42.400977+00:00",
+    "freeBytes": 42665947136,
+    "load": [
+      61.65576171875,
+      140.65625,
+      237.111328125
+    ],
+    "memoryPressure": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 34%\n",
+    "memoryFreePercentage": 34
+  },
+  "toolchain": {
+    "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+    "xcode": "Xcode 27.0\nBuild version 27A266a"
+  },
+  "sourcePacketSHA256": "f501cffdee27e403289ce3dd523bd0dd735642ba0b664c61470976cfe63100dc",
+  "testExitCode": 1,
+  "afterVerificationExit": 0,
+  "executedTestCaseStartLines": [],
+  "executedTestCaseOutcomeLines": [],
+  "summaryLines": [
+    "error: SwiftCompile normal arm64 /Users/m1/builds/otz-final04-native-20261203/consumer-git/Source/Features/Annotations/Database/AnnotationRepository.swift failed with a nonzero exit code. Command line:     cd /Users/m1/builds/otz-final04-native-20261203",
+    "/Users/m1/builds/otz-final04-native-20261203/consumer-git/Source/Features/Annotations/Database/AnnotationRepository.swift:121:28: \u001b[1;31merror: \u001b[1;39mcannot find 'MaktabahUserDataEnvironment' in scope\u001b[0;0m",
+    "     \u001b[0;36m|\u001b[0;0m                            `- \u001b[1;31merror: \u001b[1;39mcannot find 'MaktabahUserDataEnvironment' in scope\u001b[0;0m",
+    "error: Build failed",
+    "error: fatalError"
+  ],
+  "nativeTestLogContains22Pass": false,
+  "xmlProduced": false,
+  "finishedAt": "2026-12-03T22:30:59.696372+00:00",
+  "freeAfterBytes": 42649042944,
+  "outputs": [
+    {
+      "path": "Package.resolved",
+      "bytes": 1171,
+      "sha256": "b3cd09f07fbc6079988e9f5e4375657a969b0a058053f33f7114e2faf5662697"
+    },
+    {
+      "path": "native-22.log",
+      "bytes": 13463,
+      "sha256": "217c084912a153202f53a4a84c94e18cc3d6741b4e0de8fd9057273e7fdf97d9"
+    },
+    {
+      "path": "source-after.json",
+      "bytes": 516,
+      "sha256": "377a633329888ee7061f47aac2050c305ca438c95db96ead37776fb95a2a256a"
+    },
+    {
+      "path": "source-after.log",
+      "bytes": 516,
+      "sha256": "377a633329888ee7061f47aac2050c305ca438c95db96ead37776fb95a2a256a"
+    },
+    {
+      "path": "source-before.json",
+      "bytes": 516,
+      "sha256": "377a633329888ee7061f47aac2050c305ca438c95db96ead37776fb95a2a256a"
+    },
+    {
+      "path": "source-before.log",
+      "bytes": 516,
+      "sha256": "377a633329888ee7061f47aac2050c305ca438c95db96ead37776fb95a2a256a"
+    }
+  ]
+}

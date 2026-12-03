@@ -1,0 +1,228 @@
+{
+  "atUTC": "2026-12-03T22:47:33.661635+00:00",
+  "testedConsumerCommit": "a7f000545982e5b371e25094add6c4e5d122c4ca",
+  "testedProviderCommit": "4cfeb1941dbe84778e04e46b2b13fe1a901f9688",
+  "files": [
+    {
+      "path": "pass/QUALIFICATION.json",
+      "bytes": 10375,
+      "sha256": "6d3146f6145d98232045780aaeefdfdb59eb05bb9c3c55467f61efc40b6edd10",
+      "canonicalSource": "/mnt/development/projects/evidence/otz-final04-native-20261203/annotation-components-a7f000-22-pass/QUALIFICATION.json"
+    },
+    {
+      "path": "pass/result.json",
+      "bytes": 14265,
+      "sha256": "d21558e410cffb81cefa95024357bf0879b68427bc358e4a372039ff9a48f191",
+      "canonicalSource": "/mnt/development/projects/evidence/otz-final04-native-20261203/annotation-components-a7f000-22-pass/result.json"
+    },
+    {
+      "path": "pass/native-22.log",
+      "bytes": 13929,
+      "sha256": "8d6189124e11205282971d6a6e403e903d3fab127fb7319970c62cfc3878cef9",
+      "canonicalSource": "/mnt/development/projects/evidence/otz-final04-native-20261203/annotation-components-a7f000-22-pass/native-22.log"
+    },
+    {
+      "path": "pass/source-before.json",
+      "bytes": 606,
+      "sha256": "587c24dd6b4e2011c0e6aea8e4aec21402407e328d7ffd93394f6ab42afa2df0",
+      "canonicalSource": "/mnt/development/projects/evidence/otz-final04-native-20261203/annotation-components-a7f000-22-pass/source-before.json"
+    },
+    {
+      "path": "pass/source-after.json",
+      "bytes": 606,
+      "sha256": "587c24dd6b4e2011c0e6aea8e4aec21402407e328d7ffd93394f6ab42afa2df0",
+      "canonicalSource": "/mnt/development/projects/evidence/otz-final04-native-20261203/annotation-components-a7f000-22-pass/source-after.json"
+    },
+    {
+      "path": "pass/Package.resolved",
+      "bytes": 1171,
+      "sha256": "b3cd09f07fbc6079988e9f5e4375657a969b0a058053f33f7114e2faf5662697",
+      "canonicalSource": "/mnt/development/projects/evidence/otz-final04-native-20261203/annotation-components-a7f000-22-pass/Package.resolved"
+    },
+    {
+      "path": "pass/dependencies.json",
+      "bytes": 1827,
+      "sha256": "fcffab8b0ce8aee6ebcba45baf6c6c93d7ad5c24b3169415e86709c8b383f59d",
+      "canonicalSource": "/mnt/development/projects/evidence/otz-final04-native-20261203/annotation-components-a7f000-22-pass/dependencies.json"
+    },
+    {
+      "path": "pass/source-inputs.json",
+      "bytes": 15075,
+      "sha256": "d780e1f04e95c0e03079eb4e8e8d9a880f32ae78ee98da5cedaacb2b1676a80d",
+      "canonicalSource": "/mnt/development/projects/evidence/otz-final04-native-20261203/annotation-components-a7f000-22-pass/source-inputs.json"
+    },
+    {
+      "path": "pass/source-separation.json",
+      "bytes": 3430,
+      "sha256": "0dfe15112aa74ad2082077d08908731cc102954a3d4e08a998abb60044087ca8",
+      "canonicalSource": "/mnt/development/projects/evidence/otz-final04-native-20261203/annotation-components-a7f000-22-pass/source-separation.json"
+    },
+    {
+      "path": "pass/app-group-source-separation.json",
+      "bytes": 1896,
+      "sha256": "175c55df551f38a9dab8f3eede660ac9abf69a0d79c6572f683e6da7151bcba0",
+      "canonicalSource": "/mnt/development/projects/evidence/otz-final04-native-20261203/annotation-components-a7f000-22-pass/app-group-source-separation.json"
+    },
+    {
+      "path": "pass/target-closure-stage-STAGE.json",
+      "bytes": 924,
+      "sha256": "d5479802343205c626847b687ed4b3a5579f3e3d54457485e1030917877f801f",
+      "canonicalSource": "/mnt/development/projects/evidence/otz-final04-native-20261203/annotation-components-a7f000-22-pass/target-closure-stage-STAGE.json"
+    },
+    {
+      "path": "pass/storage-closure-stage-STAGE.json",
+      "bytes": 1741,
+      "sha256": "f90ffabb1c8da383a745cb698c2a4edf087885c3fbf092a5c375f884e3c694d6",
+      "canonicalSource": "/mnt/development/projects/evidence/otz-final04-native-20261203/annotation-components-a7f000-22-pass/storage-closure-stage-STAGE.json"
+    },
+    {
+      "path": "pass/ARCHIVE-READBACK.json",
+      "bytes": 2648,
+      "sha256": "34ffbeb01dd5090eec1bae9eea86f89dce91288656f90dad521911c56fd04c55",
+      "canonicalSource": "/mnt/development/projects/evidence/otz-final04-native-20261203/annotation-components-a7f000-22-pass/ARCHIVE-READBACK.json"
+    },
+    {
+      "path": "pass/evidence.tar.gz",
+      "bytes": 15806,
+      "sha256": "ff55410d87bf556899d7c63d0bfc593f00a458c476b8b3ebce2bdcc9a73585a4",
+      "canonicalSource": "/mnt/development/projects/evidence/otz-final04-native-20261203/annotation-components-a7f000-22-pass/evidence.tar.gz"
+    },
+    {
+      "path": "timeout/ATTEMPT-1-QUALIFICATION.json",
+      "bytes": 671,
+      "sha256": "5c760814297c6bb65de415eaa6ff9ae1b0c8abcea736420ae143c3472585cefc",
+      "canonicalSource": "/mnt/development/projects/evidence/otz-final04-native-20261203/annotation-components-attempt1/ATTEMPT-1-QUALIFICATION.json"
+    },
+    {
+      "path": "timeout/result.json",
+      "bytes": 8379,
+      "sha256": "68c7f2a5a4af633d49f991821a419e9d4bdd504b037fa0d4e5b356e9a40c97ba",
+      "canonicalSource": "/mnt/development/projects/evidence/otz-final04-native-20261203/annotation-components-attempt1/result.json"
+    },
+    {
+      "path": "timeout/native-22.log",
+      "bytes": 4890,
+      "sha256": "2cda2e7e0172f80addc5c1aef223af4abc15f4e5d65b2a4671b1baeccfdeadfa",
+      "canonicalSource": "/mnt/development/projects/evidence/otz-final04-native-20261203/annotation-components-attempt1/native-22.log"
+    },
+    {
+      "path": "timeout/source-before.json",
+      "bytes": 510,
+      "sha256": "2b1d47d87d1948bb741b2fc5ca1e1629782ed123e8655823a239ba8166b7bbb7",
+      "canonicalSource": "/mnt/development/projects/evidence/otz-final04-native-20261203/annotation-components-attempt1/source-before.json"
+    },
+    {
+      "path": "timeout/source-after.json",
+      "bytes": 516,
+      "sha256": "2ad36e7c3dfa66b694b05fa8b661991e15b515d2b1b550711fa20d6cd706f687",
+      "canonicalSource": "/mnt/development/projects/evidence/otz-final04-native-20261203/annotation-components-attempt1/source-after.json"
+    },
+    {
+      "path": "timeout/Package.resolved",
+      "bytes": 1171,
+      "sha256": "b3cd09f07fbc6079988e9f5e4375657a969b0a058053f33f7114e2faf5662697",
+      "canonicalSource": "/mnt/development/projects/evidence/otz-final04-native-20261203/annotation-components-attempt1/Package.resolved"
+    },
+    {
+      "path": "timeout/evidence.tar.gz",
+      "bytes": 7352,
+      "sha256": "da9bd72a17ce845a67efadf4329cad7e10bbeede63ca5c4e9b98b413c8dc7b67",
+      "canonicalSource": "/mnt/development/projects/evidence/otz-final04-native-20261203/annotation-components-attempt1/evidence.tar.gz"
+    },
+    {
+      "path": "missing-envelope-store/QUALIFICATION.json",
+      "bytes": 747,
+      "sha256": "feffd5531995722bc98e7c27a7e3fccd49a7d18cc6918b7f557974e929bc3b26",
+      "canonicalSource": "/mnt/development/projects/evidence/otz-final04-native-20261203/annotation-components-resume1-compile-failure/QUALIFICATION.json"
+    },
+    {
+      "path": "missing-envelope-store/result.json",
+      "bytes": 5381,
+      "sha256": "cc8a6511bf96a141cf07c65583fe08d3d47f106326ca5901be0e4d155b78c0d6",
+      "canonicalSource": "/mnt/development/projects/evidence/otz-final04-native-20261203/annotation-components-resume1-compile-failure/result.json"
+    },
+    {
+      "path": "missing-envelope-store/native-22.log",
+      "bytes": 15852,
+      "sha256": "939accfd72e071abaaba0ee956cf54bd3876884ff2966f093ebbf3c60d7ebf64",
+      "canonicalSource": "/mnt/development/projects/evidence/otz-final04-native-20261203/annotation-components-resume1-compile-failure/native-22.log"
+    },
+    {
+      "path": "missing-envelope-store/source-before.json",
+      "bytes": 516,
+      "sha256": "2ad36e7c3dfa66b694b05fa8b661991e15b515d2b1b550711fa20d6cd706f687",
+      "canonicalSource": "/mnt/development/projects/evidence/otz-final04-native-20261203/annotation-components-resume1-compile-failure/source-before.json"
+    },
+    {
+      "path": "missing-envelope-store/source-after.json",
+      "bytes": 516,
+      "sha256": "2ad36e7c3dfa66b694b05fa8b661991e15b515d2b1b550711fa20d6cd706f687",
+      "canonicalSource": "/mnt/development/projects/evidence/otz-final04-native-20261203/annotation-components-resume1-compile-failure/source-after.json"
+    },
+    {
+      "path": "missing-envelope-store/Package.resolved",
+      "bytes": 1171,
+      "sha256": "b3cd09f07fbc6079988e9f5e4375657a969b0a058053f33f7114e2faf5662697",
+      "canonicalSource": "/mnt/development/projects/evidence/otz-final04-native-20261203/annotation-components-resume1-compile-failure/Package.resolved"
+    },
+    {
+      "path": "missing-envelope-store/evidence.tar.gz",
+      "bytes": 5749,
+      "sha256": "407781ad055f1e3b8c73556622fba549673d827b200f14af9eefb6b6085e6799",
+      "canonicalSource": "/mnt/development/projects/evidence/otz-final04-native-20261203/annotation-components-resume1-compile-failure/evidence.tar.gz"
+    },
+    {
+      "path": "missing-storage-owner/QUALIFICATION.json",
+      "bytes": 691,
+      "sha256": "90fdc6db23311b83e4cd3602b676e82b639b46f6d71f0acf41bbb1f6fef3204e",
+      "canonicalSource": "/mnt/development/projects/evidence/otz-final04-native-20261203/annotation-components-resume2-storage-dependency-failure/QUALIFICATION.json"
+    },
+    {
+      "path": "missing-storage-owner/result.json",
+      "bytes": 5587,
+      "sha256": "f6d739f5dff5204f06ab0941ee7f6bba9e159c70dfed38bfd36db2b237ee7b81",
+      "canonicalSource": "/mnt/development/projects/evidence/otz-final04-native-20261203/annotation-components-resume2-storage-dependency-failure/result.json"
+    },
+    {
+      "path": "missing-storage-owner/native-22.log",
+      "bytes": 13463,
+      "sha256": "217c084912a153202f53a4a84c94e18cc3d6741b4e0de8fd9057273e7fdf97d9",
+      "canonicalSource": "/mnt/development/projects/evidence/otz-final04-native-20261203/annotation-components-resume2-storage-dependency-failure/native-22.log"
+    },
+    {
+      "path": "missing-storage-owner/source-before.json",
+      "bytes": 516,
+      "sha256": "377a633329888ee7061f47aac2050c305ca438c95db96ead37776fb95a2a256a",
+      "canonicalSource": "/mnt/development/projects/evidence/otz-final04-native-20261203/annotation-components-resume2-storage-dependency-failure/source-before.json"
+    },
+    {
+      "path": "missing-storage-owner/source-after.json",
+      "bytes": 516,
+      "sha256": "377a633329888ee7061f47aac2050c305ca438c95db96ead37776fb95a2a256a",
+      "canonicalSource": "/mnt/development/projects/evidence/otz-final04-native-20261203/annotation-components-resume2-storage-dependency-failure/source-after.json"
+    },
+    {
+      "path": "missing-storage-owner/Package.resolved",
+      "bytes": 1171,
+      "sha256": "b3cd09f07fbc6079988e9f5e4375657a969b0a058053f33f7114e2faf5662697",
+      "canonicalSource": "/mnt/development/projects/evidence/otz-final04-native-20261203/annotation-components-resume2-storage-dependency-failure/Package.resolved"
+    },
+    {
+      "path": "missing-storage-owner/evidence.tar.gz",
+      "bytes": 5127,
+      "sha256": "870619c840c8e5647089cb113a950ade24609078fe303bb88b0981a8b58748aa",
+      "canonicalSource": "/mnt/development/projects/evidence/otz-final04-native-20261203/annotation-components-resume2-storage-dependency-failure/evidence.tar.gz"
+    },
+    {
+      "path": "native-controller.py",
+      "bytes": 5393,
+      "sha256": "24173efafe836429b35a4aedd35ba9c01ba9779ca24e3f642675cd71a9ea28d8",
+      "canonicalSource": "/mnt/development/projects/evidence/otz-final04-native-20261203/controllers/resume-3.py"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5628,
+      "sha256": "216a8ab669600d6bf0cf7516227e85ce016b8dd248d669f11eadfcf710ccfcfb"
+    }
+  ]
+}

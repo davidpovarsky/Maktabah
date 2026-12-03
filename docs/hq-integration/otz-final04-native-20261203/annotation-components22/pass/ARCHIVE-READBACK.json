@@ -1,0 +1,84 @@
+{
+  "atUTC": "2026-12-03T22:45:40.930408+00:00",
+  "path": "/mnt/development/projects/evidence/otz-final04-native-20261203/annotation-components-a7f000-22-pass/evidence.tar.gz",
+  "bytes": 15806,
+  "sha256": "ff55410d87bf556899d7c63d0bfc593f00a458c476b8b3ebce2bdcc9a73585a4",
+  "verifiedReadback": true,
+  "members": [
+    {
+      "path": "Package.resolved",
+      "bytes": 1171,
+      "sha256": "b3cd09f07fbc6079988e9f5e4375657a969b0a058053f33f7114e2faf5662697"
+    },
+    {
+      "path": "QUALIFICATION.json",
+      "bytes": 10375,
+      "sha256": "6d3146f6145d98232045780aaeefdfdb59eb05bb9c3c55467f61efc40b6edd10"
+    },
+    {
+      "path": "app-group-source-separation.json",
+      "bytes": 1896,
+      "sha256": "175c55df551f38a9dab8f3eede660ac9abf69a0d79c6572f683e6da7151bcba0"
+    },
+    {
+      "path": "dependencies.json",
+      "bytes": 1827,
+      "sha256": "fcffab8b0ce8aee6ebcba45baf6c6c93d7ad5c24b3169415e86709c8b383f59d"
+    },
+    {
+      "path": "native-22.log",
+      "bytes": 13929,
+      "sha256": "8d6189124e11205282971d6a6e403e903d3fab127fb7319970c62cfc3878cef9"
+    },
+    {
+      "path": "result.json",
+      "bytes": 14265,
+      "sha256": "d21558e410cffb81cefa95024357bf0879b68427bc358e4a372039ff9a48f191"
+    },
+    {
+      "path": "source-after.json",
+      "bytes": 606,
+      "sha256": "587c24dd6b4e2011c0e6aea8e4aec21402407e328d7ffd93394f6ab42afa2df0"
+    },
+    {
+      "path": "source-after.log",
+      "bytes": 606,
+      "sha256": "587c24dd6b4e2011c0e6aea8e4aec21402407e328d7ffd93394f6ab42afa2df0"
+    },
+    {
+      "path": "source-before.json",
+      "bytes": 606,
+      "sha256": "587c24dd6b4e2011c0e6aea8e4aec21402407e328d7ffd93394f6ab42afa2df0"
+    },
+    {
+      "path": "source-before.log",
+      "bytes": 606,
+      "sha256": "587c24dd6b4e2011c0e6aea8e4aec21402407e328d7ffd93394f6ab42afa2df0"
+    },
+    {
+      "path": "source-inputs.json",
+      "bytes": 15075,
+      "sha256": "d780e1f04e95c0e03079eb4e8e8d9a880f32ae78ee98da5cedaacb2b1676a80d"
+    },
+    {
+      "path": "source-separation.json",
+      "bytes": 3430,
+      "sha256": "0dfe15112aa74ad2082077d08908731cc102954a3d4e08a998abb60044087ca8"
+    },
+    {
+      "path": "tests-swift-testing.xml",
+      "bytes": 180,
+      "sha256": "002188e3c3f25b722bc464029e336417c4a752a57ca1e5da8598d0f1bc6d4eb9"
+    },
+    {
+      "path": "target-closure-stage-STAGE.json",
+      "bytes": 924,
+      "sha256": "d5479802343205c626847b687ed4b3a5579f3e3d54457485e1030917877f801f"
+    },
+    {
+      "path": "storage-closure-stage-STAGE.json",
+      "bytes": 1741,
+      "sha256": "f90ffabb1c8da383a745cb698c2a4edf087885c3fbf092a5c375f884e3c694d6"
+    }
+  ]
+}
