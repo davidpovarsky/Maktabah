@@ -6,7 +6,7 @@ const cfg = JSON.parse(Buffer.from(process.argv[1], "base64").toString("utf8"));
 const repo = cfg.ownerRepo || "davidpovarsky/Maktabah";
 const bound = 48 * 1024 * 1024;
 function run(program, args, input) {
-  return cp.execFileSync(program, args, {input, maxBuffer: bound, timeout:180000, encoding:null});
+  return cp.execFileSync(program, args, {input, maxBuffer: bound, timeout:180000, encoding:null, stdio:["pipe","pipe","pipe"]});
 }
 function quote(s) { return "'" + s.replace(/'/g, "'\\''") + "'"; }
 function ssh(command, input) {
@@ -16,6 +16,25 @@ function api(endpoint, payload) {
   const args=["api","repos/"+repo+"/"+endpoint];
   if (payload !== undefined) args.push("--method","POST","--input","-");
   return JSON.parse(run("gh", args, payload === undefined ? undefined : Buffer.from(JSON.stringify(payload))).toString("utf8"));
+}
+function createExact(kind, expected, payload) {
+  const endpoint="git/"+({blob:"blobs",tree:"trees",commit:"commits"}[kind]);
+  for(let attempt=1;attempt<=3;attempt++) {
+    try { return api(endpoint,payload); }
+    catch(error) {
+      const detail=String(error.stderr || error.message);
+      if(!/HTTP (502|503|504)/.test(detail)) throw new Error("Object write failed "+kind+" "+expected+": "+detail.slice(0,500));
+      console.log(JSON.stringify({stage:"transient-object-response",type:kind,sha:expected,attempt,refUpdated:false}));
+      try {
+        const observed=api(endpoint+"/"+expected);
+        if(observed.sha===expected) return observed;
+      } catch(readError) {
+        const readDetail=String(readError.stderr || readError.message);
+        if(!/HTTP (404|502|503|504)/.test(readDetail)) throw readError;
+      }
+      if(attempt===3) throw new Error("Transient object write not recovered "+kind+" "+expected);
+    }
+  }
 }
 function sha(kind, raw) { return crypto.createHash("sha1").update(Buffer.from(kind+" "+raw.length+"\0")).update(raw).digest("hex"); }
 function hash(raw) { return crypto.createHash("sha256").update(raw).digest("hex"); }
@@ -101,7 +120,7 @@ if(cfg.mode==="probe-import") {
         if(e.type!=="blob" || !inline.has(e.sha)) return e;
         const item={...e,content:inline.get(e.sha)};delete item.sha;return item;
       })};
-      const created=api("git/"+({blob:"blobs",tree:"trees",commit:"commits"}[f.type]),payload);
+      const created=createExact(f.type,f.sha,payload);
       assert(created.sha===f.sha,"Created "+f.type+" SHA mismatch expected "+f.sha+" actual "+created.sha);
       if(++posts%20===0) console.log(JSON.stringify({stage:"objects",posts,lastSHA:f.sha,refUpdated:false}));
     }
@@ -111,6 +130,11 @@ if(cfg.mode==="probe-import") {
       objects:frames.length,apiPosts:posts,planSHA256:end.sha256,refUpdated:false,sourceHost:hostname}));
   }
 } else if(cfg.mode==="import") {
+  if(cfg.freshRef) {
+    const ref=api("git/ref/"+cfg.freshRef);assert(ref.object.type==="commit","Fresh ref is not a commit");
+    if(ref.object.sha!==cfg.head) console.log(JSON.stringify({stage:"fresh-head-advanced",previous:cfg.head,head:ref.object.sha,refUpdated:false}));
+    cfg.head=ref.object.sha;
+  }
   const compare=api("compare/"+cfg.base+"..."+cfg.head+"?per_page=100");
   assert(compare.merge_base_commit.sha===cfg.base,"Expected base is not shared merge base");
   assert(compare.total_commits===compare.commits.length && compare.total_commits<=100,"Comparison truncated/too large");

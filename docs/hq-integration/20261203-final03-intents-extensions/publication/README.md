@@ -52,3 +52,7 @@ For inverse import, mode is import, importer is the full import_git_objects.py p
 ## API references
 
 The official GitHub REST [commit](https://docs.github.com/en/rest/git/commits), [tree](https://docs.github.com/en/rest/git/trees) and [blob](https://docs.github.com/en/rest/git/blobs) interfaces define the explicit identity/date, full tree and base64 content fields used here. Source hashes, not normalized display metadata or inferred filenames, decide whether an object was preserved.
+
+## Completed prefix and fresh history receipts
+
+TERMINAL-03c-4a-579.json records the terminal responses for exact 03c publication and original 4a/579 signed-history imports. The unchanged published prefix SHA is ready for subsequent delta publication, excluding independently verified current remote ancestry. No ref was updated. Transient HTTP 502/503/504 immutable-object responses use bounded retries following readback; permission and authentication failures are not retried.
