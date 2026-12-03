@@ -418,6 +418,11 @@ class NativeRoutingAcceptanceTests: FaithfulReaderUIBase {
 // receipt/refusal oracles. No phone-specific shortcut bypasses scene validation.
 final class NativeRoutingPhoneAcceptanceTests: NativeRoutingAcceptanceTests {
     @MainActor
+    func testGuidedStudyJourneyKeepsControlsInOriginalInspectorOnIPhone() throws {
+        try requireGuidedStudyJourney(expectedPad: false)
+    }
+
+    @MainActor
     func testPhoneWarmHistoryUsesActualForegroundScene() throws {
         XCTAssertEqual(UIDevice.current.userInterfaceIdiom, .phone)
         try runHistoryOnPhone(cold: false, rejectedBackend: false)
@@ -980,12 +985,7 @@ extension NativeRoutingAcceptanceTests {
         try requireGuidedStudyJourney(expectedPad: true)
     }
 
-    @MainActor
-    func testGuidedStudyJourneyKeepsControlsInOriginalInspectorOnIPhone() throws {
-        try requireGuidedStudyJourney(expectedPad: false)
-    }
-
-    @MainActor private func requireGuidedStudyJourney(expectedPad: Bool) throws {
+    @MainActor fileprivate func requireGuidedStudyJourney(expectedPad: Bool) throws {
         _ = try launchCurrentCanonicalReader(expectedPad: expectedPad)
         let menu = app.buttons["otzaria-guided-tour"]
         XCTAssertTrue(menu.waitForExistence(timeout: 20))
