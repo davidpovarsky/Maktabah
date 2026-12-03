@@ -165,6 +165,43 @@ def verify_separation(root, record):
             "Digit conversion declarations do not reconstruct the complete original file")
 
 
+
+def verify_app_group_identifiers(root, record):
+    source_commit = record["sourceCommit"]
+    require(re.fullmatch(r"[0-9a-f]{40}", source_commit) is not None,
+            "Invalid original App Group source identity")
+    require(set(record["files"]) == {
+        "Source/Otzaria/Storage/ITorahSharedContainer.swift",
+        "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataEnvironment.swift",
+    }, "App Group separation source inventory differs")
+    for relative, entry in record["files"].items():
+        current = (root / relative).read_bytes()
+        require(sha256(current) == entry["currentSHA256"],
+                "App Group production source differs: " + relative)
+        reconstructed = current
+        for change in entry["replacements"]:
+            moved = change["current"].encode()
+            original = change["original"].encode()
+            require(reconstructed.count(moved) == 1,
+                    "App Group original declaration placement changed: " + relative)
+            reconstructed = reconstructed.replace(moved, original, 1)
+        original = subprocess.check_output(
+            ["git", "-C", str(root), "show", source_commit + ":" + relative])
+        require(sha256(original) == entry["originalSHA256"] and reconstructed == original,
+                "App Group production bodies do not reconstruct original source: " + relative)
+    canonical = (root / record["canonicalPath"]).read_text()
+    require(sha256(canonical.encode()) == record["canonicalSHA256"],
+            "Canonical App Group source differs")
+    for declaration in record["originalDeclarations"]:
+        require(canonical.count(declaration) == 1,
+                "Canonical App Group literal differs from original declaration")
+    require(record["originalDeclarations"] == [
+        '    static let appGroupIdentifier = "group.com.davidpovarsky.itorah"',
+        '    static let chavrusaTextAppGroupIdentifier = "group.com.davidpovarsky.chavrusatext"',
+    ], "Canonical App Group identifiers changed")
+    return "VERIFIED_ORIGINAL_IDENTIFIER_BYTES_AND_STORAGE_OWNER"
+
+
 def verify_provider(path, dependencies):
     require(path.is_absolute() and path.is_dir(), "Provider checkout must be an existing absolute path")
     for relative, expected_tree in dependencies["providerModules"].items():
@@ -249,6 +286,8 @@ def main():
                   if path.is_file()}
         require(actual == expected, "Original package source inventory differs: " + relative)
     verify_separation(root, separation)
+    app_groups = verify_app_group_identifiers(
+        root, json.loads((config / "app-group-source-separation.json").read_text()))
     observed_cases = {}
     for suite, entry in packet["testCases"].items():
         source = (root / entry["path"]).read_text()
@@ -260,6 +299,7 @@ def main():
         "sourceStatus": "VERIFIED_ORIGINAL_SOURCES_AND_MOVED_BODIES",
         "sourcePacketSHA256": sha256((config / "source-inputs.json").read_bytes()),
         "sourceInputCount": len(packet["files"]),
+        "appGroupIdentifierSeparation": app_groups,
         "providerStatus": verify_provider(args.shared_root, dependencies)
                           if args.shared_root else "NOT_CHECKED_PHYSICAL_CHECKOUT",
         "resolutionStatus": verify_resolved(args.resolved, dependencies)

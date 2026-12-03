@@ -33,10 +33,10 @@ enum ITorahSharedContainerError: LocalizedError, Sendable {
 ///   Readers never see incomplete or half-written assets.
 enum ITorahSharedContainer: Sendable {
     /// Ecosystem-wide shared App Group identifier for the Torah corpus and search engine.
-    static let appGroupIdentifier = "group.com.davidpovarsky.itorah"
+    static let appGroupIdentifier = ITorahAppGroupIdentifiers.appGroupIdentifier
 
     /// ChavrusaText app-specific App Group identifier, reserved for app-specific state.
-    static let chavrusaTextAppGroupIdentifier = "group.com.davidpovarsky.chavrusatext"
+    static let chavrusaTextAppGroupIdentifier = ITorahAppGroupIdentifiers.chavrusaTextAppGroupIdentifier
 
     /// Subdirectory inside the container for Otzaria data.
     static let otzariaNamespace = "Otzaria"
