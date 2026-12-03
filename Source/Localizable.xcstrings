@@ -16719,6 +16719,54 @@
           }
         }
       }
+    },
+    "This model supports text only. Book access, tools, skills and MCP are unavailable for this connection.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This model supports text only. Book access, tools, skills and MCP are unavailable for this connection."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מודל זה תומך בטקסט בלבד. גישה לספר, כלים, כישורים ו־MCP אינם זמינים בחיבור הזה."
+          }
+        }
+      }
+    },
+    "Remove the attached tools or skills to send with this model.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove the attached tools or skills to send with this model."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כדי לשלוח הודעה למודל הזה, הסירו את הכלים או הכישורים שצורפו."
+          }
+        }
+      }
+    },
+    "This model cannot use book access. Turn off book access and connect again.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This model cannot use book access. Turn off book access and connect again."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מודל זה אינו יכול להשתמש בגישה לספר. כבו את הגישה לספר והתחברו מחדש."
+          }
+        }
+      }
     }
   },
   "version": "1.0"
