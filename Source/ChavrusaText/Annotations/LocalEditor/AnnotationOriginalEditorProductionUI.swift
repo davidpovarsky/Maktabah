@@ -41,6 +41,28 @@ struct AnnotationOriginalEditorEntryDraft {
             throw AnnotationOriginalEditorUIError.saveChangesFirst
         }
     }
+    /// Capture only this mounted quick editor. Reservation and persistence
+    /// belong to the original first-Save owner, after the new editor is chosen.
+    func captureFirstSave(_ annotation: Annotation) throws -> Annotation {
+        guard annotation.id == nil, nativeEditorIsMounted, let nativeText,
+              nativeText.utf8.elementsEqual(text.utf8) else {
+            throw AnnotationOriginalEditorUIError.changed
+        }
+        var captured = annotation
+        captured.note = nativeText
+        captured.colorHex = isUnderline
+            && (selectedColorHex.isEmpty || selectedColorHex == "#000000"
+                || selectedColorHex.caseInsensitiveCompare(UIColor.label.hexString()) == .orderedSame)
+            ? "#000000" : selectedColorHex
+        captured.type = isUnderline ? .underline : .highlight
+        // The same original quick-sheet tag projection; the original repository
+        // still sanitizes these names in its one atomic first-Save transaction.
+        captured.tags = tagsText.replacing("،", with: ",").split(separator: ",")
+            .compactMap { let tag = String($0).trimmingCharacters(in: .whitespacesAndNewlines)
+                return tag.isEmpty ? nil : tag }
+        return captured
+    }
+
 }
 
 private enum AnnotationOriginalEditorUIError: LocalizedError {
@@ -130,6 +152,7 @@ struct AnnotationOriginalEditorProductionEntry: View {
                     isReady: availability.allowsExpansion && !childPresented,
                     allowsOriginalPlain: annotation.id == nil || availability.allowsPlainEditing,
                     validateSavedDraft: { try draft().requireUnchanged(annotation) },
+                    captureFirstSaveDraft: { try draft().captureFirstSave(annotation) },
                     present: { content in presentOwned(.init { content }) })
             }
             #endif
@@ -946,7 +969,10 @@ private final class AnnotationOriginalEditorSharePresentation: Identifiable {
     private var presentation: AnytypeOriginalEditorAccountSession.Presentation?
     private var account: AnytypeOriginalEditorAccountSession?
     private var attempt: AnnotationOriginalEditorImportAttempt?
+    private var startupTask: Task<Void, Never>?
     private var operation: Task<Void, Never>?
+    // Retirement is monotonic; late history never reopens the presentation.
+    private var closeRequested = false
     private var closeTask: Task<Void, Never>?
     private var began = false
     private(set) var stage = Stage.opening
@@ -954,7 +980,7 @@ private final class AnnotationOriginalEditorSharePresentation: Identifiable {
     private(set) var localStopNeedsRetry = false
     var controller: UIViewController? { presentation?.viewController }
     var spaceID: String? { account?.identity.spaceID }
-    var canClose: Bool { stage != .sending && stage != .closing && stage != .closed }
+    var canClose: Bool { !closeRequested && stage != .sending && stage != .closing && stage != .closed }
 
     init(annotation: Annotation, inspected: AnnotationLocalEditorSnapshot,
          workspace: StudyWorkspaceNavigationAdapter) {
@@ -964,9 +990,31 @@ private final class AnnotationOriginalEditorSharePresentation: Identifiable {
     }
 
     func begin() async {
-        guard !began else { return }
+        guard !began, !closeRequested, !Task.isCancelled else { return }
         began = true
+        let startup = Task { [self] in await beginOwned() }
+        startupTask = startup
+        // The SwiftUI caller can disappear while the original detached I/O
+        // continues. Close retains and joins the actual admitted worker.
+        await withTaskCancellationHandler {
+            await startup.value
+        } onCancel: { startup.cancel() }
+        startupTask = nil
+    }
+
+    private func requireOpen() throws {
+        guard !closeRequested else { throw AnnotationLocalEditorError.retired }
+        try Task.checkCancellation()
+    }
+
+    private func advance(to next: Stage) {
+        guard !closeRequested else { return }
+        stage = next
+    }
+
+    private func beginOwned() async {
         do {
+            try requireOpen()
             let observation = try AnnotationOriginalEditorSourceObservation(
                 annotation: annotation, store: AnnotationStore.shared,
                 workspace: workspace, presentationLifetime: lifetime)
@@ -984,29 +1032,30 @@ private final class AnnotationOriginalEditorSharePresentation: Identifiable {
                   try AnnotationOriginalEditorMount.nativeBody(in: snapshot) != nil else {
                 throw AnnotationOriginalEditorUIError.changed
             }
+            try requireOpen()
             self.snapshot = snapshot
             try await AnnotationOriginalEditorReplayCoordinator.shared.prepareForOriginalEditor()
-            try observation.requireCurrent(); try Task.checkCancellation()
+            try observation.requireCurrent(); try requireOpen()
             localStopNeedsRetry = true
             try await AnytypeOriginalEditorModule.suspendLocalAnnotationRuntime(
                 appGroup: ITorahSharedContainer.chavrusaTextAppGroupIdentifier)
             localStopNeedsRetry = false
             try observation.requireCurrent()
-            try Task.checkCancellation()
+            try requireOpen()
             presentation = try AnytypeOriginalEditorAccountSession.makePresentation(
                 appGroup: ITorahSharedContainer.chavrusaTextAppGroupIdentifier,
                 onReady: { [weak self] session in self?.selected(session) },
                 onFailure: { [weak self] _ in self?.authenticationFailed() })
-            stage = .authenticating
+            advance(to: .authenticating)
         } catch {
-            if stage != .closing && stage != .closed { stage = .failed }
+            if stage != .closing && stage != .closed { advance(to: .failed) }
         }
     }
 
     func retryLocalStop() {
-        guard stage == .failed, localStopNeedsRetry, presentation == nil,
+        guard !closeRequested, stage == .failed, localStopNeedsRetry, presentation == nil,
               operation == nil, let observation else { return }
-        stage = .opening
+        advance(to: .opening)
         operation = Task { [self] in
             defer { operation = nil }
             do {
@@ -1014,38 +1063,38 @@ private final class AnnotationOriginalEditorSharePresentation: Identifiable {
                     appGroup: ITorahSharedContainer.chavrusaTextAppGroupIdentifier)
                 localStopNeedsRetry = false
                 try observation.requireCurrent()
-                try Task.checkCancellation()
+                try requireOpen()
                 presentation = try AnytypeOriginalEditorAccountSession.makePresentation(
                     appGroup: ITorahSharedContainer.chavrusaTextAppGroupIdentifier,
                     onReady: { [weak self] session in self?.selected(session) },
                     onFailure: { [weak self] _ in self?.authenticationFailed() })
-                stage = .authenticating
+                advance(to: .authenticating)
             } catch {
-                if stage != .closing && stage != .closed { stage = .failed }
+                if stage != .closing && stage != .closed { advance(to: .failed) }
             }
         }
     }
 
     private func selected(_ session: AnytypeOriginalEditorAccountSession) {
-        guard stage == .authenticating else { return }
+        guard !closeRequested, stage == .authenticating else { return }
         do {
             try observation?.requireCurrent()
             guard lifetime.isCurrent, observation != nil else { throw AnnotationOriginalEditorUIError.closed }
             try session.validateCurrent()
             account = session
-            stage = .confirmation
-        } catch { stage = .failed }
+            advance(to: .confirmation)
+        } catch { advance(to: .failed) }
     }
 
     private func authenticationFailed() {
         guard stage != .closing, stage != .closed, stage != .closeFailed else { return }
-        stage = .failed
+        advance(to: .failed)
     }
 
     func sendSavedNote() {
-        guard stage == .confirmation, operation == nil,
+        guard !closeRequested, stage == .confirmation, operation == nil,
               let local, let snapshot, let observation, let account else { return }
-        stage = .sending
+        advance(to: .sending)
         operation = Task { [self] in
             defer { operation = nil }
             do {
@@ -1058,6 +1107,7 @@ private final class AnnotationOriginalEditorSharePresentation: Identifiable {
                     throw AnnotationOriginalEditorUIError.changed
                 case .prepared(let attempt):
                     self.attempt = attempt
+                    try requireOpen()
                     let invocation = try await attempt.invoke()
                     switch invocation {
                     case .recordedWithoutOwnership:
@@ -1066,24 +1116,37 @@ private final class AnnotationOriginalEditorSharePresentation: Identifiable {
                         // The returned await is NOT success. Only its independent
                         // genuine readback and completed durable write earn this UI.
                         receiptURL = try await attempt.history.durableNativeReceipt()
-                        stage = .copied
+                        advance(to: .copied)
                     }
                 }
-            } catch { stage = .failed }
+            } catch { advance(to: .failed) }
         }
     }
 
     func close(retrying: Bool = false) {
         guard canClose || (retrying && stage == .closeFailed) else { return }
         guard closeTask == nil else { return }
+        closeRequested = true
+        // Neither admitted worker awaits closeTask, so this cannot join itself.
+        let startup = startupTask
+        let pending = operation
+        startup?.cancel(); pending?.cancel()
         lifetime.retire()
         observation?.retire()
         local?.retire()
+        attempt?.requestCancellation()
         attempt?.retire()
         stage = .closing
         closeTask = Task { [self] in
             defer { closeTask = nil }
             do {
+                if let startup { await startup.value }
+                if let pending { await pending.value }
+                // A cancelled invoke waiter can precede the original callback.
+                // Keep its account until actual drain and durable writing finish.
+                if let attempt, let actual = try await attempt.drainAdmittedOutcome(retrying: retrying) {
+                    receiptURL = actual
+                }
                 if let presentation {
                     if retrying { try await presentation.retryClose() }
                     else { try await presentation.close() }
@@ -1096,11 +1159,10 @@ private final class AnnotationOriginalEditorSharePresentation: Identifiable {
     }
 
     func removed() {
+        guard !closeRequested else { return }
         // Covers scene/window removal independently of the close button. The
         // original one-use import keeps its late drained history and never retries.
-        attempt?.requestCancellation()
-        operation?.cancel()
-        if stage == .sending { stage = .failed }
+        if stage == .sending { advance(to: .failed) }
         close()
     }
 

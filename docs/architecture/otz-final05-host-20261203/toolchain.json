@@ -1,0 +1,16 @@
+{
+  "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "platform": "macOS-27.0-arm64-arm-64bit",
+  "architecture": "arm64",
+  "free_bytes": 14227914752,
+  "xcode": {
+    "rc": 0,
+    "output": "Xcode 27.0\nBuild version 27A266a",
+    "stderr": ""
+  },
+  "swift": {
+    "rc": 0,
+    "output": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+    "stderr": "swift-driver version: 1.168.6"
+  }
+}

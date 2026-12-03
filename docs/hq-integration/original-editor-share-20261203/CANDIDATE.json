@@ -1,0 +1,91 @@
+{
+  "schema": "otzaria.original-editor-share.component.v1",
+  "scope": "byte-identical Share class; explicit original SDK/SQLite/UI boundary doubles",
+  "productPath": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift",
+  "productSHA256": "9ad089ebce689564d901f0701fdac9d566dfe39a5339c70d2cc3b83ec601e09e",
+  "classSHA256": "afedf8fd020b2454531f26a0ce96349d199b95a621fcd32d05db6989a4207d2f",
+  "fixtureSHA256": "000e43b46f455d33a191c065e05727577bba4e1259fe7afe281d28e383c87fe5",
+  "generatedSHA256": "5fa5912e68be5b40cd2b1ae17b9d77c1fd94c659513a137771190e4f25c41f51",
+  "changesToExtractedProduction": [],
+  "nativeSDKSQLiteUIAcceptance": "NOT_RUN",
+  "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "compileCommand": [
+    "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    "-parse-as-library",
+    "-swift-version",
+    "6",
+    "/Users/m1/builds/otz-final04-share-lifecycle-20261203/candidate-01/ShareLifecycleChecks.swift",
+    "-o",
+    "/Users/m1/builds/otz-final04-share-lifecycle-20261203/candidate-01/share-checks"
+  ],
+  "compileExit": 0,
+  "executionExit": 0,
+  "checks": [
+    {
+      "closeCalls": 0,
+      "name": "close-joins-admitted-read",
+      "nativeCalls": 0,
+      "passed": true,
+      "stage": "closed"
+    },
+    {
+      "closeCalls": 0,
+      "name": "close-joins-original-local-stop",
+      "nativeCalls": 0,
+      "passed": true,
+      "stage": "closed"
+    },
+    {
+      "closeCalls": 1,
+      "name": "close-joins-invoke-callback-and-durable-write",
+      "nativeCalls": 1,
+      "passed": true,
+      "stage": "closed"
+    },
+    {
+      "closeCalls": 1,
+      "name": "unknown-thrown-await-still-joins-real-drain",
+      "nativeCalls": 1,
+      "passed": true,
+      "stage": "closed"
+    },
+    {
+      "closeCalls": 1,
+      "name": "cancel-before-invoke-never-waits-for-missing-callback",
+      "nativeCalls": 0,
+      "passed": true,
+      "stage": "closed"
+    },
+    {
+      "closeCalls": 1,
+      "name": "verified-copy-keeps-original-receipt",
+      "nativeCalls": 1,
+      "passed": true,
+      "stage": "closed"
+    },
+    {
+      "closeCalls": 1,
+      "name": "current-preparation-error-remains-visible",
+      "nativeCalls": 0,
+      "passed": true,
+      "stage": "closed"
+    },
+    {
+      "closeCalls": 0,
+      "name": "durable-write-failure-keeps-account-owner",
+      "nativeCalls": 1,
+      "passed": true,
+      "stage": "closeFailed"
+    },
+    {
+      "closeCalls": 1,
+      "name": "close-retry-reuses-original-presentation",
+      "nativeCalls": 0,
+      "passed": true,
+      "stage": "closed"
+    }
+  ],
+  "passed": 9,
+  "failed": 0,
+  "status": "PASS"
+}

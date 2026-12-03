@@ -1,0 +1,52 @@
+{
+  "schema": "otzaria.original-editor-import-drain.component.v1",
+  "scope": "unchanged import history and invoke/drain; explicit SDK/SQLite/persistence boundaries",
+  "productSHA256": "cb368de837af93048beb93eea7e739f3cb86c596d262a5e50fa4a3fbd184896e",
+  "historySHA256": "e26b952959f8ea06dad36cddfab1666d8e763b7bf7504b6a7a4b08bbc4f2a956",
+  "attemptSHA256": "ecbf657170f1cbefaab0e418e99da86c2180766a8472dec44d4b8fc9e646d450",
+  "fixtureSHA256": "8b2745f0db51846e42f7989919877a3c1828d4313573659885f4c8fb04c5adb8",
+  "generatedSHA256": "0ae5713b526b7eb2db06e7fcdf62fd3e21c8dcd0378c6868ed8242ccfd9f4aa2",
+  "changesToExtractedProduction": [
+    "unrelated static prepare factory omitted; constructor/invoke/history/drain unchanged"
+  ],
+  "nativeSDKSQLiteUIAcceptance": "NOT_RUN",
+  "focusedCasesSHA256": "d2cd4eedd39171d25aea9fe522661b6989a1920ea4f4c13d21af7ea5f6a2a986",
+  "retryCallBinding": "return try await drainAdmittedOutcome(retrying: true)",
+  "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "compileCommand": [
+    "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    "-parse-as-library",
+    "-swift-version",
+    "6",
+    "/Users/m1/builds/otz-final04-share-lifecycle-20261203/retry-followup/candidate/ImportDrainChecks.swift",
+    "-o",
+    "/Users/m1/builds/otz-final04-share-lifecycle-20261203/retry-followup/candidate/import-drain-checks"
+  ],
+  "compileExit": 0,
+  "executionExit": 0,
+  "checks": [
+    {
+      "name": "explicit-retry-recovers-original-local-receipt-only",
+      "nativeCalls": 1,
+      "passed": true
+    },
+    {
+      "name": "successful-receipt-retry-does-not-write-again",
+      "nativeCalls": 1,
+      "passed": true
+    },
+    {
+      "name": "retry-preserves-unverified-outcome-without-native-replay",
+      "nativeCalls": 1,
+      "passed": true
+    },
+    {
+      "name": "retry-cannot-adopt-wrong-attempt-receipt",
+      "nativeCalls": 1,
+      "passed": true
+    }
+  ],
+  "passed": 4,
+  "failed": 0,
+  "status": "PASS"
+}

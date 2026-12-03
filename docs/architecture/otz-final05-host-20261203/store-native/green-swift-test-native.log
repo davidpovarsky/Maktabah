@@ -1,0 +1,57 @@
+Building for debugging...
+[Constructing description]
+[Planning deferred tasks]
+[2 / 13] OtzariaHanlinConversationStoreTests-product
+[9 / 19] HanlinPlatformContracts
+[11 / 30] HanlinPlatformContracts
+[12 / 30] HanlinPlatformContracts
+[13 / 30] HanlinPlatformContracts
+[16 / 32] HanlinPlatformContracts
+[18 / 32] HanlinPlatformContracts
+[20 / 32] HanlinPlatformContracts
+[21 / 32] HanlinPlatformContracts
+[23 / 32] HanlinPlatformContracts
+[24 / 32] HanlinPlatformContracts
+[29 / 38]
+[30 / 39] HanlinPlatformContracts
+[33 / 50] HanlinHostContracts
+[35 / 52] HanlinHostContracts
+[38 / 52] HanlinHostContracts
+[40 / 52] HanlinHostContracts
+[42 / 52] HanlinHostContracts
+[43 / 52] HanlinHostContracts
+[44 / 52] HanlinHostContracts
+[48 / 58] HanlinPresentationKit
+[50 / 59]
+[53 / 72] HanlinPresentationKit
+[56 / 72] HanlinPresentationKit
+[58 / 72] HanlinPresentationKit
+[59 / 72] HanlinPresentationKit
+[60 / 72] HanlinPresentationKit
+[62 / 72] HanlinPresentationKit
+[63 / 72] HanlinPresentationKit
+[64 / 72] HanlinPresentationKit
+[68 / 78]
+[69 / 79] HanlinChatCore
+[75 / 83] HanlinChatCore
+[79 / 89] OtzariaHanlinConsumerStore
+[81 / 90]
+[84 / 94] OtzariaHanlinConsumerStore
+[90 / 95] OtzariaHanlinConversationStoreTests-product
+[93 / 98] OtzariaHanlinConversationStoreTests-product
+[94 / 98] OtzariaHanlinConversationStoreTests-product
+[97 / 103] OtzariaHanlinConversationStoreTests-product
+[101 / 102] OtzariaHanlinConversationStoreTests-product
+[102 / 102] OtzariaHanlinConversationStoreTests-product
+Build complete! (33,71 secs)
+Test Suite 'Selected tests' started at 2026-12-03 21:52:29.319.
+Test Suite 'OtzariaHanlinConversationStoreTests.xctest' started at 2026-12-03 21:52:29.320.
+Test Suite 'OtzariaHanlinConversationStoreTests' started at 2026-12-03 21:52:29.320.
+Test Case '-[OtzariaHanlinConversationStoreTests.OtzariaHanlinConversationStoreTests testSynchronousOwnerRevocationPreventsEveryReadAndWrite]' started.
+Test Case '-[OtzariaHanlinConversationStoreTests.OtzariaHanlinConversationStoreTests testSynchronousOwnerRevocationPreventsEveryReadAndWrite]' passed (0.031 seconds).
+Test Suite 'OtzariaHanlinConversationStoreTests' passed at 2026-12-03 21:52:29.351.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.031 (0.031) seconds
+Test Suite 'OtzariaHanlinConversationStoreTests.xctest' passed at 2026-12-03 21:52:29.351.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.031 (0.031) seconds
+Test Suite 'Selected tests' passed at 2026-12-03 21:52:29.351.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.031 (0.032) seconds

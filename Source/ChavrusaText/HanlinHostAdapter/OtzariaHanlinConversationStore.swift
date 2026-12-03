@@ -286,6 +286,9 @@ final class OtzariaHanlinScopedConversationStore: HanlinConversationStore {
             throw HanlinHostError.staleContext
         }
         try validateOwner()
+        // The native validator may synchronously retire this exact lease. Its
+        // return cannot authorize a file read or commit after that revocation.
+        guard !revoked else { throw HanlinHostError.staleContext }
     }
     func load(_ id: UUID, namespace: HanlinConversationNamespace) throws -> HanlinConversationRecord? {
         try validate(id, namespace: namespace)

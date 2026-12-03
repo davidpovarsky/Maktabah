@@ -1,0 +1,59 @@
+{
+  "candidate": "569534cabc4ead20d30d27a10e58fa5ce245c9cf",
+  "retrieval": "GitHub official connector immutable ref, full base64 content",
+  "files": [
+    {
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinConversationStore.swift",
+      "bytes": 16702,
+      "sha256": "212b8baced4f22c0167dcba3e0a53b6fe4a3352028ef82e19a67f0238692f52e",
+      "git_blob": "a4f3dea64888bc2b6007bf98a11f6f55879fef71",
+      "matches_native_input": true,
+      "immutable_url": "https://github.com/davidpovarsky/Maktabah/blob/569534cabc4ead20d30d27a10e58fa5ce245c9cf/Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinConversationStore.swift"
+    },
+    {
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinHostAdapter.swift",
+      "bytes": 59939,
+      "sha256": "d8e4237e63c4a3914859c4119e2558abae3d2cd2bfc79ba98c122dd48c9779bf",
+      "git_blob": "c8e88d89711c326b557889eb917ca88c2395b7b8",
+      "matches_native_input": true,
+      "immutable_url": "https://github.com/davidpovarsky/Maktabah/blob/569534cabc4ead20d30d27a10e58fa5ce245c9cf/Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinHostAdapter.swift"
+    },
+    {
+      "path": "Tests/HQ/hanlin-consumer/OtzariaHanlinConversationStoreTests.swift",
+      "bytes": 26617,
+      "sha256": "9a5a4698aef7c5afb7a263a7b0ec8520febfa8bdd09fe534a6b4534c938749ee",
+      "git_blob": "fe062b9c6bb172beecea81ed852234ea83de5f39",
+      "matches_native_input": true,
+      "immutable_url": "https://github.com/davidpovarsky/Maktabah/blob/569534cabc4ead20d30d27a10e58fa5ce245c9cf/Tests/HQ/hanlin-consumer/OtzariaHanlinConversationStoreTests.swift"
+    },
+    {
+      "path": "Tests/HQ/hanlin-host/OtzariaHanlinHostAdapterTests.swift",
+      "bytes": 133442,
+      "sha256": "f152251be0fbd46a2eacb10f26ad7253dda384ff384fdc3f1be562f40cc9e2d3",
+      "git_blob": "0a0a61bacc8f85746e0f70ab017fca79c59d576c",
+      "matches_native_input": true,
+      "immutable_url": "https://github.com/davidpovarsky/Maktabah/blob/569534cabc4ead20d30d27a10e58fa5ce245c9cf/Tests/HQ/hanlin-host/OtzariaHanlinHostAdapterTests.swift"
+    }
+  ],
+  "later_candidate": {
+    "sha": "579a5fdcf65159ad582c9a50974de32f471efbe7",
+    "status": "ahead",
+    "base": "569534cabc4ead20d30d27a10e58fa5ce245c9cf",
+    "merge_base": "569534cabc4ead20d30d27a10e58fa5ce245c9cf",
+    "total_commits": 4,
+    "changed_paths": [
+      {
+        "path": "Source/ChavrusaText/MiniApps/OtzariaMiniAppsCoordinator.swift",
+        "blob": "37c467b76692f97eef8725c8569c761876836ad7",
+        "status": "modified"
+      },
+      {
+        "path": "docs/hq-integration/otz-final05-wave2-wave4-original-api-20261203.json",
+        "blob": "6917f9d25c95d3b68eff0deb0a102f95d218d604",
+        "status": "added"
+      }
+    ],
+    "component_inputs_changed": false,
+    "comparison_url": "https://api.github.com/repos/davidpovarsky/Maktabah/compare/569534cabc4ead20d30d27a10e58fa5ce245c9cf...579a5fdcf65159ad582c9a50974de32f471efbe7"
+  }
+}

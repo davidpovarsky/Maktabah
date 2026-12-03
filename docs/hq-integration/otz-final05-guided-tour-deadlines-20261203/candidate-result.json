@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift",
+    "test",
+    "--package-path",
+    "/mnt/development/projects/worktrees/Maktabah-otz-final05-experiences-20261203/Source/Otzaria/UIRouting",
+    "--scratch-path",
+    "/mnt/development/projects/worktrees/Maktabah-otz-final05-experiences-20261203/build/otz-final05-guide-deadlines-20261203/spm",
+    "-j",
+    "1",
+    "--filter",
+    "GuidedNavigationTests"
+  ],
+  "returncode": 0,
+  "duration_seconds": 15.146,
+  "source_sha256": "5569929e58514347364d7fd234fbf176ad5c4f7a1276eae56468c4865bdd595b",
+  "test_sha256": "22d73852b9fd2fdcc567c9b92f1baeb52ac2e05ed4c4e53af0dfed5baa00e65c"
+}

@@ -1,0 +1,299 @@
+{
+  "status": "PASS_FOCUSED_ORIGINAL_READER_COMPONENT",
+  "sdk_sha": "99cee455f07354153d12e5213e0be68b5bfc37ca",
+  "kit_sha": "96c94e6d730516982fc51bbdaaf78a0a2ce46963",
+  "source_sha": "1642d47a25b9ea34d6743b71fad3f046654dcbc4",
+  "source_files": 230,
+  "source_changed": [],
+  "swift_exit_code": 0,
+  "seconds": 147.98716402053833,
+  "command": [
+    "/usr/bin/xcrun",
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/otz-final05-host-1642/reader-current/package",
+    "--scratch-path",
+    "/Users/m1/builds/otz-final05-host-1642/cache-reader",
+    "-j",
+    "1",
+    "-Xswiftc",
+    "-strict-concurrency=complete",
+    "--filter",
+    "OtzariaHanlinHostAdapterTests/(testCurrentWorkReader|testSourceReceiptDoesNotInventDestinationForOtherReaderResults)"
+  ],
+  "verification": {
+    "suites": [
+      {
+        "suite": "OtzariaHanlinHostAdapterTests",
+        "selection": "OtzariaHanlinHostAdapterTests/testCurrentWorkReaderAvailabilityRemainsOriginalCoreDecision",
+        "expected": [
+          "testCurrentWorkReaderAvailabilityRemainsOriginalCoreDecision"
+        ],
+        "passed": [
+          "testCurrentWorkReaderAvailabilityRemainsOriginalCoreDecision"
+        ],
+        "failed": [],
+        "missing": [],
+        "status": "EXECUTED_PASS"
+      },
+      {
+        "suite": "OtzariaHanlinHostAdapterTests",
+        "selection": "OtzariaHanlinHostAdapterTests/testCurrentWorkReaderCancellationReachesOriginalCoreWorker",
+        "expected": [
+          "testCurrentWorkReaderCancellationReachesOriginalCoreWorker"
+        ],
+        "passed": [
+          "testCurrentWorkReaderCancellationReachesOriginalCoreWorker"
+        ],
+        "failed": [],
+        "missing": [],
+        "status": "EXECUTED_PASS"
+      },
+      {
+        "suite": "OtzariaHanlinHostAdapterTests",
+        "selection": "OtzariaHanlinHostAdapterTests/testCurrentWorkReaderCatalogSchemaBytesStayStableAcrossDiscovery",
+        "expected": [
+          "testCurrentWorkReaderCatalogSchemaBytesStayStableAcrossDiscovery"
+        ],
+        "passed": [
+          "testCurrentWorkReaderCatalogSchemaBytesStayStableAcrossDiscovery"
+        ],
+        "failed": [],
+        "missing": [],
+        "status": "EXECUTED_PASS"
+      },
+      {
+        "suite": "OtzariaHanlinHostAdapterTests",
+        "selection": "OtzariaHanlinHostAdapterTests/testCurrentWorkReaderContextWithoutRightsCannotRead",
+        "expected": [
+          "testCurrentWorkReaderContextWithoutRightsCannotRead"
+        ],
+        "passed": [
+          "testCurrentWorkReaderContextWithoutRightsCannotRead"
+        ],
+        "failed": [],
+        "missing": [],
+        "status": "EXECUTED_PASS"
+      },
+      {
+        "suite": "OtzariaHanlinHostAdapterTests",
+        "selection": "OtzariaHanlinHostAdapterTests/testCurrentWorkReaderDiscoveryReusesOnlyItsExactSharedContext",
+        "expected": [
+          "testCurrentWorkReaderDiscoveryReusesOnlyItsExactSharedContext"
+        ],
+        "passed": [
+          "testCurrentWorkReaderDiscoveryReusesOnlyItsExactSharedContext"
+        ],
+        "failed": [],
+        "missing": [],
+        "status": "EXECUTED_PASS"
+      },
+      {
+        "suite": "OtzariaHanlinHostAdapterTests",
+        "selection": "OtzariaHanlinHostAdapterTests/testCurrentWorkReaderExecutesAllSixOriginalCorePorts",
+        "expected": [
+          "testCurrentWorkReaderExecutesAllSixOriginalCorePorts"
+        ],
+        "passed": [
+          "testCurrentWorkReaderExecutesAllSixOriginalCorePorts"
+        ],
+        "failed": [],
+        "missing": [],
+        "status": "EXECUTED_PASS"
+      },
+      {
+        "suite": "OtzariaHanlinHostAdapterTests",
+        "selection": "OtzariaHanlinHostAdapterTests/testCurrentWorkReaderGrantPreservesRiskAndExactOriginalScope",
+        "expected": [
+          "testCurrentWorkReaderGrantPreservesRiskAndExactOriginalScope"
+        ],
+        "passed": [
+          "testCurrentWorkReaderGrantPreservesRiskAndExactOriginalScope"
+        ],
+        "failed": [],
+        "missing": [],
+        "status": "EXECUTED_PASS"
+      },
+      {
+        "suite": "OtzariaHanlinHostAdapterTests",
+        "selection": "OtzariaHanlinHostAdapterTests/testCurrentWorkReaderModelCannotSelectBackendOrAuthority",
+        "expected": [
+          "testCurrentWorkReaderModelCannotSelectBackendOrAuthority"
+        ],
+        "passed": [
+          "testCurrentWorkReaderModelCannotSelectBackendOrAuthority"
+        ],
+        "failed": [],
+        "missing": [],
+        "status": "EXECUTED_PASS"
+      },
+      {
+        "suite": "OtzariaHanlinHostAdapterTests",
+        "selection": "OtzariaHanlinHostAdapterTests/testCurrentWorkReaderOnlyGrantDoesNotAuthorizeSearch",
+        "expected": [
+          "testCurrentWorkReaderOnlyGrantDoesNotAuthorizeSearch"
+        ],
+        "passed": [
+          "testCurrentWorkReaderOnlyGrantDoesNotAuthorizeSearch"
+        ],
+        "failed": [],
+        "missing": [],
+        "status": "EXECUTED_PASS"
+      },
+      {
+        "suite": "OtzariaHanlinHostAdapterTests",
+        "selection": "OtzariaHanlinHostAdapterTests/testCurrentWorkReaderOriginalSDKDispatcherKeepsSourceAndReadOnlyReceipt",
+        "expected": [
+          "testCurrentWorkReaderOriginalSDKDispatcherKeepsSourceAndReadOnlyReceipt"
+        ],
+        "passed": [
+          "testCurrentWorkReaderOriginalSDKDispatcherKeepsSourceAndReadOnlyReceipt"
+        ],
+        "failed": [],
+        "missing": [],
+        "status": "EXECUTED_PASS"
+      },
+      {
+        "suite": "OtzariaHanlinHostAdapterTests",
+        "selection": "OtzariaHanlinHostAdapterTests/testCurrentWorkReaderRejectsForeignIdentityBeforeSourceAccess",
+        "expected": [
+          "testCurrentWorkReaderRejectsForeignIdentityBeforeSourceAccess"
+        ],
+        "passed": [
+          "testCurrentWorkReaderRejectsForeignIdentityBeforeSourceAccess"
+        ],
+        "failed": [],
+        "missing": [],
+        "status": "EXECUTED_PASS"
+      },
+      {
+        "suite": "OtzariaHanlinHostAdapterTests",
+        "selection": "OtzariaHanlinHostAdapterTests/testCurrentWorkReaderRejectsOtherWorkBeforeEveryOriginalPort",
+        "expected": [
+          "testCurrentWorkReaderRejectsOtherWorkBeforeEveryOriginalPort"
+        ],
+        "passed": [
+          "testCurrentWorkReaderRejectsOtherWorkBeforeEveryOriginalPort"
+        ],
+        "failed": [],
+        "missing": [],
+        "status": "EXECUTED_PASS"
+      },
+      {
+        "suite": "OtzariaHanlinHostAdapterTests",
+        "selection": "OtzariaHanlinHostAdapterTests/testCurrentWorkReaderRejectsResultFromAnotherWork",
+        "expected": [
+          "testCurrentWorkReaderRejectsResultFromAnotherWork"
+        ],
+        "passed": [
+          "testCurrentWorkReaderRejectsResultFromAnotherWork"
+        ],
+        "failed": [],
+        "missing": [],
+        "status": "EXECUTED_PASS"
+      },
+      {
+        "suite": "OtzariaHanlinHostAdapterTests",
+        "selection": "OtzariaHanlinHostAdapterTests/testCurrentWorkReaderRelatedSourcesFiltersLinkedWorksWithoutCreatingNavigationAuthority",
+        "expected": [
+          "testCurrentWorkReaderRelatedSourcesFiltersLinkedWorksWithoutCreatingNavigationAuthority"
+        ],
+        "passed": [
+          "testCurrentWorkReaderRelatedSourcesFiltersLinkedWorksWithoutCreatingNavigationAuthority"
+        ],
+        "failed": [],
+        "missing": [],
+        "status": "EXECUTED_PASS"
+      },
+      {
+        "suite": "OtzariaHanlinHostAdapterTests",
+        "selection": "OtzariaHanlinHostAdapterTests/testCurrentWorkReaderRequiresSeparateExplicitContentGrant",
+        "expected": [
+          "testCurrentWorkReaderRequiresSeparateExplicitContentGrant"
+        ],
+        "passed": [
+          "testCurrentWorkReaderRequiresSeparateExplicitContentGrant"
+        ],
+        "failed": [],
+        "missing": [],
+        "status": "EXECUTED_PASS"
+      },
+      {
+        "suite": "OtzariaHanlinHostAdapterTests",
+        "selection": "OtzariaHanlinHostAdapterTests/testCurrentWorkReaderRetainsOriginal32KiBResultBudget",
+        "expected": [
+          "testCurrentWorkReaderRetainsOriginal32KiBResultBudget"
+        ],
+        "passed": [
+          "testCurrentWorkReaderRetainsOriginal32KiBResultBudget"
+        ],
+        "failed": [],
+        "missing": [],
+        "status": "EXECUTED_PASS"
+      },
+      {
+        "suite": "OtzariaHanlinHostAdapterTests",
+        "selection": "OtzariaHanlinHostAdapterTests/testCurrentWorkReaderRevocationDuringReadSuppressesResult",
+        "expected": [
+          "testCurrentWorkReaderRevocationDuringReadSuppressesResult"
+        ],
+        "passed": [
+          "testCurrentWorkReaderRevocationDuringReadSuppressesResult"
+        ],
+        "failed": [],
+        "missing": [],
+        "status": "EXECUTED_PASS"
+      },
+      {
+        "suite": "OtzariaHanlinHostAdapterTests",
+        "selection": "OtzariaHanlinHostAdapterTests/testCurrentWorkReaderRevocationHidesRoutesAndRejectsOldDescriptor",
+        "expected": [
+          "testCurrentWorkReaderRevocationHidesRoutesAndRejectsOldDescriptor"
+        ],
+        "passed": [
+          "testCurrentWorkReaderRevocationHidesRoutesAndRejectsOldDescriptor"
+        ],
+        "failed": [],
+        "missing": [],
+        "status": "EXECUTED_PASS"
+      },
+      {
+        "suite": "OtzariaHanlinHostAdapterTests",
+        "selection": "OtzariaHanlinHostAdapterTests/testSourceReceiptDoesNotInventDestinationForOtherReaderResults",
+        "expected": [
+          "testSourceReceiptDoesNotInventDestinationForOtherReaderResults"
+        ],
+        "passed": [
+          "testSourceReceiptDoesNotInventDestinationForOtherReaderResults"
+        ],
+        "failed": [],
+        "missing": [],
+        "status": "EXECUTED_PASS"
+      }
+    ],
+    "status": "EXECUTED_PASS"
+  },
+  "resolved_pins": [
+    {
+      "identity": "swift-ai-sdk",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/davidpovarsky/swift-ai-sdk.git",
+      "state": {
+        "revision": "abf0921c6e89e6521cc2b510ff11016b45a0ef08"
+      }
+    },
+    {
+      "identity": "swift-argument-parser",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/apple/swift-argument-parser",
+      "state": {
+        "revision": "6a52f3251125d74daf04fcbd5e6f08a75d074382",
+        "version": "1.8.2"
+      }
+    }
+  ],
+  "log_sha256": "18ed9569c8ce55f7bb3384c555be9a779d7e5896fc241575ce6358566165bf14",
+  "free_bytes": 14788132864,
+  "boundary": "Complete unchanged SDK99 contract/Torah/JSON modules, original complete dispatcher and schema-validator files, original Kit96Core and ActionCore with actual whole adapter/installation/test source. Explicit backend/native receipt doubles; 19 affected reader tests only. No full SDK package-graph, app, provider, corpus, UI or device acceptance."
+}

@@ -1,0 +1,86 @@
+{
+  "README.md": {
+    "bytes": 4737,
+    "sha256": "66b0ad6616ec628fee7d8fb8c3b7da9a080483607d051bfa2ae616c7e816fd56"
+  },
+  "SUMMARY.json": {
+    "bytes": 1370,
+    "sha256": "2c02ac08ad89863de7903e33cd3a75460974de2d41f090413c4b1db0f4d09e3e"
+  },
+  "reader-native/NATIVE-RESULT.json": {
+    "bytes": 10817,
+    "sha256": "78adc95c19c251bf59f9aaf2e880618ce4a31bc3882755d5e3b09298091203f9"
+  },
+  "reader-native/Package.resolved": {
+    "bytes": 653,
+    "sha256": "78399fd0cf7f5d8d557d39b612011543db8b712e2e57d7b1b13c957c186ea1ae"
+  },
+  "reader-native/inputs.json": {
+    "bytes": 71902,
+    "sha256": "8fdf9018ef3c0bca56afa93ca887b978cd193288645ada9a9260693d53e541c0"
+  },
+  "reader-native/selections.json": {
+    "bytes": 1823,
+    "sha256": "9efbabb0b5a4e53c20f22f3152293266e629a7865e0adad30eaa448f5a0c38cc"
+  },
+  "reader-native/swift-test-native.log": {
+    "bytes": 11200,
+    "sha256": "18ed9569c8ce55f7bb3384c555be9a779d7e5896fc241575ce6358566165bf14"
+  },
+  "reuse-e09/README.md": {
+    "bytes": 3170,
+    "sha256": "7e1e70f7912498a6fbe76fa020bedbfa0dff8791bf00166e62792f67827e24a0"
+  },
+  "reuse-e09/current-candidate-source.json": {
+    "bytes": 2947,
+    "sha256": "ef47f92e76d993d2e3c2ac950b576090c130860200c1dfa82935c8567b64319c"
+  },
+  "reuse-e09/original-dependency-comparison.json": {
+    "bytes": 18291,
+    "sha256": "2c581fdd62d5b70274bf92b77bfd0b4c72a8e8745ff2fcba829872ee3cf9b848"
+  },
+  "reuse-e09/sdk-input-comparison.json": {
+    "bytes": 82007,
+    "sha256": "2bdf445c833cac9335a615cf76eae55e43ec61ba48f403ed32abfcf437012850"
+  },
+  "reuse-e09/ui4-readiness.json": {
+    "bytes": 9036,
+    "sha256": "04ef13cf983672e3e63d2130d742a5bd4ee7499b3fe138a30dea695b17b39af3"
+  },
+  "store-native/green-NATIVE-RESULT.json": {
+    "bytes": 1479,
+    "sha256": "4add8f9977ad377ca74a0e92cd5c17a2b29081e594b8b81c23809b81117cf122"
+  },
+  "store-native/green-inputs.json": {
+    "bytes": 16596,
+    "sha256": "28abf7fd0977f43a79327933f5454dbcef85fa3e0d3846faae595e3a59d17a22"
+  },
+  "store-native/green-native-source-inventory.json": {
+    "bytes": 9102,
+    "sha256": "445265ae211c718bae9b1f67511ac33755e0e6af9011b662c00648d606d688b6"
+  },
+  "store-native/green-swift-test-native.log": {
+    "bytes": 2716,
+    "sha256": "bb14f96951fc71e54a81486716a7170b2246973190b2ccf347d9ee55324b782a"
+  },
+  "store-native/red-NATIVE-RESULT.json": {
+    "bytes": 1534,
+    "sha256": "2021c2863d01b909210fdb42256cd54125a77e167133cfa06f6d5566da96484d"
+  },
+  "store-native/red-inputs.json": {
+    "bytes": 16596,
+    "sha256": "8761053b8bacf99493ea92b745e362792beba646ede4d48b14327c66b21ffde7"
+  },
+  "store-native/red-native-source-inventory.json": {
+    "bytes": 9102,
+    "sha256": "9a4cf0751af432e328f5530601d609a0a3eba3b4ff561edd6fc775e850f59cd1"
+  },
+  "store-native/red-swift-test-native.log": {
+    "bytes": 6851,
+    "sha256": "d07db0c32d3ac36e6012bbf2ee4551894acc8b7086c4374542195387e9138e9f"
+  },
+  "toolchain.json": {
+    "bytes": 449,
+    "sha256": "5d3749fdba77aa51d8765a6fbf18a37de1b2184c3aeb66a66432f13d021fe7a0"
+  }
+}

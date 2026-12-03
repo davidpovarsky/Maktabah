@@ -2,6 +2,17 @@
 import Foundation
 import NotebookKit
 
+/// One host presentation over the original saved or reserved annotation owner.
+@MainActor
+protocol NotebookAnnotationEditorStorage: NotebookEditorStorage {
+    var editorDocumentID: String { get }
+    var isCurrent: Bool { get }
+    var committedWithoutDelivery: AnnotationExchangeCommit? { get }
+    func requireCurrent() throws
+    func preferenceScope() throws -> AnnotationEditorPreferenceScope
+    func retire()
+}
+
 /// Narrow ports mirror the existing host operations, with no implementation or
 /// authority of their own. Production injects only the original host owners.
 @MainActor
@@ -40,7 +51,7 @@ enum NotebookAnnotationDeliveryError: Error {
 /// Identity, source witness, CAS, durable operation receipts, unknown envelope
 /// fields, sync_pending, CloudKit and outbox remain in AnnotationLocalEditorSession.
 @MainActor
-final class NotebookAnnotationStorage: NotebookEditorStorage {
+final class NotebookAnnotationStorage: NotebookAnnotationEditorStorage {
     private struct Pending {
         let changes: NotebookEditorChanges
         let baseline: NotebookEditorDocument
@@ -62,6 +73,8 @@ final class NotebookAnnotationStorage: NotebookEditorStorage {
     private var acknowledged: Acknowledged?
     private var busy = false
     private(set) var committedWithoutDelivery: AnnotationExchangeCommit?
+
+    var editorDocumentID: String { local.annotationUUID.uuidString }
 
     var isCurrent: Bool { sourceOwner.isCurrent && local.isCurrent && committedWithoutDelivery == nil }
 
@@ -291,6 +304,242 @@ final class NotebookAnnotationStorage: NotebookEditorStorage {
               expected.version == actual.version else {
             throw NotebookEditorStorageError.conflict(currentRevision: NotebookAnnotationProjection.revision(actual))
         }
+    }
+}
+
+// MARK: - Original unsaved draft / atomic first Save
+
+/// A narrow testable port over the EXISTING first-Save transaction owner.
+@MainActor
+protocol NotebookAnnotationCreationSession: AnyObject {
+    var annotationUUID: UUID { get }
+    var annotation: Annotation { get }
+    var profileID: UUID { get }
+    var isCurrent: Bool { get }
+    func requireCurrent() throws
+    func prepareSave(mutationID: UUID, body: TorahAnnotationEnvelope.RichBody,
+                     textPreview: String, editorRevision: String?) throws -> AnnotationFirstSaveOperation
+    func save(_ operation: AnnotationFirstSaveOperation) async throws -> AnnotationLocalEditorOutcome
+    func retire()
+}
+extension AnnotationFirstSaveSession: NotebookAnnotationCreationSession {}
+
+/// No row, revision or new store exists while this original SDK draft is open.
+/// Explicit Create retains the original prepared operation through unknown ACK,
+/// then hands later edits to the existing saved-annotation storage adapter.
+@MainActor
+final class NotebookAnnotationFirstSaveStorage: NotebookAnnotationEditorStorage {
+    private struct Pending {
+        let request: NotebookEditorCreateRequest
+        let operation: AnnotationFirstSaveOperation
+    }
+    private struct Acknowledged {
+        let request: NotebookEditorCreateRequest
+        let document: NotebookEditorDocument
+        let receipt: AnnotationExchangeCommit
+    }
+
+    let first: any NotebookAnnotationCreationSession
+    let draft: NotebookEditorDraft
+    private let makeSavedStorage: @MainActor (AnnotationLocalEditorSnapshot) throws -> any NotebookAnnotationEditorStorage
+    private var savedStorage: (any NotebookAnnotationEditorStorage)?
+    private var pending: Pending?
+    private var acknowledged: Acknowledged?
+    private var busy = false
+    private var hasHistoricalCommit = false
+    private(set) var committedWithoutDelivery: AnnotationExchangeCommit?
+
+    init(first: any NotebookAnnotationCreationSession,
+         makeSavedStorage: @escaping @MainActor (AnnotationLocalEditorSnapshot) throws -> any NotebookAnnotationEditorStorage) throws {
+        try first.requireCurrent()
+        guard first.annotation.id == nil else { throw NotebookEditorStorageError.unsupportedProjection }
+        let source = first.annotation.note ?? ""
+        try NotebookAnnotationProjection.validate(source)
+        self.first = first
+        self.makeSavedStorage = makeSavedStorage
+        draft = NotebookEditorDraft(documentID: first.annotationUUID.uuidString,
+            projectionID: "annotation-draft", title: first.annotation.resolvedBookTitle,
+            source: source, syntax: .markdown, capabilities: [.editSource])
+    }
+
+    var editorDocumentID: String { first.annotationUUID.uuidString }
+    var isCurrent: Bool {
+        first.isCurrent && committedWithoutDelivery == nil && !hasHistoricalCommit
+            && (savedStorage?.isCurrent ?? true)
+    }
+
+    func requireCurrent() throws {
+        try first.requireCurrent()
+        guard committedWithoutDelivery == nil, !hasHistoricalCommit else {
+            throw NotebookAnnotationDeliveryError.committedWithoutOwnership
+        }
+        try savedStorage?.requireCurrent()
+    }
+
+    func preferenceScope() throws -> AnnotationEditorPreferenceScope {
+        try requireCurrent()
+        return try .init(profileID: first.profileID, documentID: editorDocumentID)
+    }
+
+    func load(documentID: String) async throws -> NotebookEditorDocument {
+        guard !busy else { throw NotebookEditorError.busy }
+        guard pending == nil else { throw NotebookEditorError.unresolvedCreation }
+        try requireCurrent()
+        guard Self.exact(documentID, editorDocumentID), let savedStorage else {
+            throw NotebookEditorStorageError.notFound
+        }
+        return try await savedStorage.load(documentID: documentID)
+    }
+
+    func create(request: NotebookEditorCreateRequest) async throws -> NotebookEditorDocument {
+        guard !busy else { throw NotebookEditorError.busy }
+        if let acknowledged {
+            guard pending == nil, Self.sameRequest(request, acknowledged.request),
+                  let savedStorage else { throw NotebookEditorError.unresolvedCreation }
+            busy = true
+            defer { busy = false }
+            do {
+                try requireCurrent()
+                // A historical creation receipt must not replace a later CAS head.
+                let current = try await savedStorage.load(documentID: editorDocumentID)
+                try requireCurrent()
+                guard Self.sameDocument(current, acknowledged.document) else {
+                    throw NotebookEditorError.invalidStorageResponse
+                }
+                return acknowledged.document
+            } catch {
+                committedWithoutDelivery = acknowledged.receipt
+                throw NotebookAnnotationDeliveryError.committedWithoutOwnership
+            }
+        }
+
+        let operation: Pending
+        if let pending {
+            guard Self.sameRequest(request, pending.request) else {
+                throw NotebookEditorError.unresolvedCreation
+            }
+            // Neither a proven original commit nor its historical proof permits
+            // another dispatch. Keep the original draft/operation for recovery.
+            guard committedWithoutDelivery == nil, !hasHistoricalCommit else {
+                throw NotebookAnnotationDeliveryError.committedWithoutOwnership
+            }
+            try requireCurrent()
+            operation = pending
+        } else {
+            do { try requireCurrent() }
+            catch { throw NotebookEditorStorageError.permissionDenied }
+            guard request.operationID == draft.operationID,
+                  request.reservedDocumentID.map({ Self.exact($0, editorDocumentID) }) == true,
+                  Self.exact(request.title, draft.title), request.syntax == draft.syntax,
+                  request.opaqueContext == draft.opaqueContext else {
+                throw NotebookEditorStorageError.unsupportedProjection
+            }
+            let body = try NotebookAnnotationProjection.body(source: request.source, syntax: request.syntax)
+            let prepared: AnnotationFirstSaveOperation
+            do {
+                prepared = try first.prepareSave(mutationID: request.operationID, body: body,
+                    textPreview: NotebookAnnotationProjection.preview(of: request.source),
+                    editorRevision: request.operationID.uuidString)
+            } catch { throw NotebookEditorStorageError.unsupportedProjection }
+            operation = .init(request: request, operation: prepared)
+            pending = operation
+        }
+
+        busy = true
+        defer { busy = false }
+        let outcome: AnnotationLocalEditorOutcome
+        do { outcome = try await first.save(operation.operation) }
+        catch {
+            // Original first-Save retains these facts after the outer COMMIT.
+            // They are proof of a past operation, never a current document.
+            committedWithoutDelivery = operation.operation.committedReceipt
+            hasHistoricalCommit = operation.operation.historicalCommit != nil
+            throw error
+        }
+
+        let committed: AnnotationLocalEditorCommitted
+        switch outcome {
+        case .completedWithoutOwnership(let receipt):
+            try validate(receipt, operation: operation)
+            committedWithoutDelivery = receipt
+            throw NotebookAnnotationDeliveryError.committedWithoutOwnership
+        case .committed(let value):
+            try validate(value.receipt, operation: operation)
+            committed = value
+        }
+
+        // Everything below follows a real COMMIT. A projection/readback failure
+        // must NEVER escape as NotebookEditorStorageError (which means no write).
+        var adopted: (any NotebookAnnotationEditorStorage)?
+        do {
+            try requireCurrent()
+            guard committed.snapshot.annotationUUID == first.annotationUUID,
+                  committed.snapshot.revision == committed.receipt.revision,
+                  committed.snapshot.version?.mutationID == request.operationID,
+                  committed.snapshot.version?.payloadDigest == committed.receipt.payloadDigest else {
+                throw NotebookEditorError.invalidStorageResponse
+            }
+            let expected = try NotebookAnnotationProjection.document(from: committed.snapshot, title: request.title)
+            guard Self.exact(expected.documentID, editorDocumentID),
+                  Self.exact(expected.source, request.source), expected.syntax == request.syntax else {
+                throw NotebookEditorError.invalidStorageResponse
+            }
+            let storage = try makeSavedStorage(committed.snapshot)
+            adopted = storage
+            let loaded = try await storage.load(documentID: editorDocumentID)
+            try requireCurrent()
+            try storage.requireCurrent()
+            guard Self.sameDocument(loaded, expected) else { throw NotebookEditorError.invalidStorageResponse }
+            savedStorage = storage
+            acknowledged = .init(request: request, document: loaded, receipt: committed.receipt)
+            pending = nil
+            return loaded
+        } catch {
+            adopted?.retire()
+            committedWithoutDelivery = committed.receipt
+            throw NotebookAnnotationDeliveryError.committedWithoutOwnership
+        }
+    }
+
+    func save(changes: NotebookEditorChanges,
+              basedOn baseline: NotebookEditorDocument) async throws -> NotebookEditorDocument {
+        guard !busy else { throw NotebookEditorError.busy }
+        guard pending == nil else { throw NotebookEditorError.unresolvedCreation }
+        try requireCurrent()
+        guard let savedStorage else { throw NotebookEditorStorageError.notFound }
+        do { return try await savedStorage.save(changes: changes, basedOn: baseline) }
+        catch {
+            if let receipt = savedStorage.committedWithoutDelivery { committedWithoutDelivery = receipt }
+            throw error
+        }
+    }
+
+    func retire() {
+        first.retire()
+        savedStorage?.retire()
+    }
+
+    private func validate(_ receipt: AnnotationExchangeCommit, operation: Pending) throws {
+        guard receipt.mutationID == operation.request.operationID,
+              receipt.annotationUUID == first.annotationUUID,
+              receipt.namespace == AnnotationLocalEditorPersistence.namespace,
+              receipt.revision > 0, AnnotationExchangeValidation.digest(receipt.payloadDigest) else {
+            throw NotebookEditorError.invalidStorageResponse
+        }
+    }
+
+    private static func exact(_ lhs: String, _ rhs: String) -> Bool { lhs.utf8.elementsEqual(rhs.utf8) }
+    private static func sameRequest(_ lhs: NotebookEditorCreateRequest, _ rhs: NotebookEditorCreateRequest) -> Bool {
+        lhs.operationID == rhs.operationID && exact(lhs.title, rhs.title)
+            && exact(lhs.source, rhs.source) && lhs.syntax == rhs.syntax
+            && lhs.opaqueContext == rhs.opaqueContext
+            && lhs.reservedDocumentID.map { Array($0.utf8) } == rhs.reservedDocumentID.map { Array($0.utf8) }
+    }
+    private static func sameDocument(_ lhs: NotebookEditorDocument, _ rhs: NotebookEditorDocument) -> Bool {
+        exact(lhs.documentID, rhs.documentID) && exact(lhs.projectionID, rhs.projectionID)
+            && exact(lhs.revision, rhs.revision) && exact(lhs.title, rhs.title) && exact(lhs.source, rhs.source)
+            && lhs.syntax == rhs.syntax && lhs.assetBaseURL == rhs.assetBaseURL
+            && lhs.opaqueState == rhs.opaqueState && lhs.capabilities == rhs.capabilities
     }
 }
 #endif

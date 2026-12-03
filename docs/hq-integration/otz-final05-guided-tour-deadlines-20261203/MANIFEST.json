@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "files": [
+    {
+      "path": "GuidedNavigationTests.red.swift",
+      "bytes": 11372,
+      "sha256": "b4bb7f263c512c51ba212b51dafbac0841e46fcf1d18ff56d63f5692b5693704"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4345,
+      "sha256": "fabd2218b697d56de9afa3c4d1f7fe61a3390348c0a461071db22a3c6b4a8db6"
+    },
+    {
+      "path": "baseline-result.json",
+      "bytes": 672,
+      "sha256": "a1db1ebebe455b316620246faf99903d160e8044d4ed27b3fe7567469ad5900e"
+    },
+    {
+      "path": "baseline-resumed.log.json",
+      "bytes": 8222,
+      "sha256": "052be69a36346409419c23977b5ce1e117659e38cea1a2d1b0da8260862f635c"
+    },
+    {
+      "path": "baseline.log.json",
+      "bytes": 459,
+      "sha256": "429be1e3a4f0c06200fca17032afd4aa388655477b6db468f18c12a78f4bf42d"
+    },
+    {
+      "path": "candidate-result.json",
+      "bytes": 681,
+      "sha256": "478e8f4697caad5bd540d8602142adbb803d1c299e7797c94944c45882836242"
+    },
+    {
+      "path": "candidate.log.json",
+      "bytes": 5625,
+      "sha256": "5536f5ee1418c349134787007d7eff4eab46b15d9168c2bab89ebacaef1b2760"
+    },
+    {
+      "path": "source-identity.json",
+      "bytes": 2348,
+      "sha256": "442fbffff8d1dd17cbc54a1c3d9a69efbb9714414726e5c756700e0c52b67a45"
+    }
+  ]
+}

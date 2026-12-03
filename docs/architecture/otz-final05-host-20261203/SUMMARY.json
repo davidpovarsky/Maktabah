@@ -1,0 +1,43 @@
+{
+  "schema": "otz-final05-host-native-components/1",
+  "base_sha": "1642d47a25b9ea34d6743b71fad3f046654dcbc4",
+  "product_commits": [
+    "6a8102e039fe247ea55f929ce43bde6766563f2f",
+    "2d09145653113bf9919c3b873b4cee116604d3c3"
+  ],
+  "sdk_sha": "99cee455f07354153d12e5213e0be68b5bfc37ca",
+  "kit_core_sha": "96c94e6d730516982fc51bbdaaf78a0a2ce46963",
+  "provider_source_sha": "abf0921c6e89e6521cc2b510ff11016b45a0ef08",
+  "store": {
+    "red_test_count": 1,
+    "red_assertion_failures": 8,
+    "green_test_count": 1,
+    "green_failures": 0,
+    "operations": [
+      "history",
+      "metadata",
+      "saveHistory",
+      "saveMetadata",
+      "deleteMetadata"
+    ]
+  },
+  "reader": {
+    "selected_tests": 19,
+    "executed_pass": 19,
+    "failed": 0,
+    "source_files_verified": 230
+  },
+  "runtime": "Mac1 arm64 macOS27 Xcode27A266a Swift6.4",
+  "full_app_acceptance": false,
+  "sdk_native_catalog_qualified": false,
+  "source_archives": [
+    {
+      "path": "/mnt/development/projects/evidence/otz-final05-host-20261203/store-native-source99.tar.gz",
+      "sha256": "dc61c02441aefeb887318b064341a94fff207262240851e52193b6364a524e89"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/otz-final05-host-20261203/reader-current-source99-kit96.tar.gz",
+      "sha256": "138451f775e0d3b242e20d114d6f7bc67f7eda496fb37da01257157bd032a178"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "compileCommand": [
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+    "-swift-version",
+    "6",
+    "-parse-as-library",
+    "-module-cache-path",
+    "/mnt/development/projects/evidence/otz-final04-notebook-first-save-20261203/run01/module-cache",
+    "/mnt/development/projects/evidence/otz-final04-notebook-first-save-20261203/run02/BodyFormat.swift",
+    "/mnt/development/projects/evidence/otz-final04-notebook-first-save-20261203/run02/Consumer.swift",
+    "/mnt/development/projects/evidence/otz-final04-notebook-first-save-20261203/run02/FirstSaveConsumerCases.swift",
+    "/mnt/development/projects/evidence/otz-final04-notebook-first-save-20261203/run02/NoteSyntax.swift",
+    "/mnt/development/projects/evidence/otz-final04-notebook-first-save-20261203/run02/NotebookEditorDraft.swift",
+    "/mnt/development/projects/evidence/otz-final04-notebook-first-save-20261203/run02/NotebookEditorStorage.swift",
+    "/mnt/development/projects/evidence/otz-final04-notebook-first-save-20261203/run02/Projection.swift",
+    "/mnt/development/projects/evidence/otz-final04-notebook-first-save-20261203/run02/QuickDraft.swift",
+    "-o",
+    "/mnt/development/projects/evidence/otz-final04-notebook-first-save-20261203/run02/consumer-cases"
+  ],
+  "compileExit": 0,
+  "startedAt": 1796332610.674147,
+  "elapsedSeconds": 6.057022571563721,
+  "executionExit": 0,
+  "passed": 10,
+  "failed": 0,
+  "sourceInputsUnchanged": true,
+  "cases.log": {
+    "sha256": "fc10ccdb596dbd1a2217fb38ffef48c825fc1efdd47be9dd73c9281f815f0ee3",
+    "bytes": 697
+  },
+  "compile.log": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "toolchain.log": {
+    "sha256": "5795b7899972e970dc6ab30bfb7bcedffd3a947b80f839df0e5c4cf3e7bd1193",
+    "bytes": 75
+  }
+}

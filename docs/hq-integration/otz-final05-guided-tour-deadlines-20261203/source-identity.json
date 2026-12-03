@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "product_commit": "21844d02054ff19d7c06727c177986d08074ffdf",
+  "product_tree": "8922f9ba74667b90f19056a85019c61e3a3a60d2",
+  "parent": "3f11867810f54ed6a8fdbbc7fc836b66ac6af9e4",
+  "source_paths": {
+    "Source/Otzaria/UIRouting/Sources/OtzariaUIRouting/Guides/GuidedNavigation.swift": {
+      "sha256": "5569929e58514347364d7fd234fbf176ad5c4f7a1276eae56468c4865bdd595b",
+      "git_blob": "6f7ff810be7be45b5382a53ad2cc72cee5792cce"
+    },
+    "Source/Otzaria/UIRouting/Tests/OtzariaUIRoutingTests/Guides/GuidedNavigationTests.swift": {
+      "sha256": "22d73852b9fd2fdcc567c9b92f1baeb52ac2e05ed4c4e53af0dfed5baa00e65c",
+      "git_blob": "364504271d115757553f70b985d949d66bb2566a"
+    },
+    "Source/Otzaria/UIRouting/Tests/OtzariaUIRoutingTests/Registry/DiscoveryTests.swift": {
+      "sha256": "28cc9bf0b35ff333794816ddbb3aba4d4dfee21c8dca0e1a82d72013691fc051",
+      "git_blob": "661aa81d03a591ccff49d4a69bef1ff65661aace"
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionDeadline.swift": {
+      "sha256": "3cbeb8013798aba9782059e29bddf88d21a98714d6e2e342d7fc5e2257ba2c49",
+      "git_blob": "7086ec52c7d4c35cc12b81c1bc3106b231103a23"
+    },
+    "Source/Otzaria/UIRouting/Package.swift": {
+      "sha256": "8b9dcabb4f131d53675e560fb853b1a7038b9af17cc84d6adf3aafaca092bf09",
+      "git_blob": "1c7d5d67a69d7ec920575a19e00d0118d3611cc8"
+    },
+    "Source/Otzaria/Actions/Package.swift": {
+      "sha256": "f3c61079df27e8b27ad08675db230b478995218f3f781993488a622390799944",
+      "git_blob": "6e0f66e23a58df559e2eccdd62c5b894437aada8"
+    }
+  },
+  "actions_tree": "6ec551d4f00700a9fcf300f48c86fefd27f67b87",
+  "baseline_controller_sha256": "8e02c43fe534d2f703be0539a6b910bb99759b140966c1ea560654fc41669ad4",
+  "toolchain": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "host": "development-server",
+  "scope": "Portable original UIGuideRun and original ActionClock contract; scripted scene fixture, not mounted native app",
+  "baseline": {
+    "executed": 12,
+    "test_cases_failed": 3,
+    "assertion_failures": 8,
+    "existing_cases_passed": 9,
+    "returncode": 1
+  },
+  "candidate": {
+    "executed": 18,
+    "failures": 0,
+    "returncode": 0
+  },
+  "native_application": "NOT_RUN",
+  "simulator_device_release": "NOT_RUN",
+  "testflight": "NOT_RUN"
+}
