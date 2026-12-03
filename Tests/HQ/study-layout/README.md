@@ -104,3 +104,30 @@ production Apple digest remains an Apple-platform responsibility. This suite
 does not compile SwiftUI/UIKit, execute MiniApps/Hanlin or qualify CloudKit
 transport. The `sql` suite additionally verifies that target paragraph conversion
 uses Otzaria's original native plain-text implementation.
+
+## Hierarchical canonical reference ranges
+
+`python Tests/HQ/study-layout/run.py --suite ranges` compiles the complete
+Foundation model/repository sources and checks chapter, verse/comment, daf and
+complex-node ranges against deeper canonical segments. The range retains its
+original depth and both boundaries; a shorter parent, reversed range, wrong work,
+wrong node, neighbouring target or other provider is never admitted. Both Sefaria
+provider mappings preserve the original relationship identity, edition metadata,
+Hebrew/translation bytes and complete source/target locators.
+
+The focused regression has 44 checks (32 coverage cases and 12 graph/target
+checks). On source `1642d47a25b9ea34d6743b71fad3f046654dcbc4`, 21 failed and
+23 passed. With the range-depth comparison fix, all 44 passed under the Google
+Swift 6.4.3 compiler with strict concurrency. The unchanged `data` suite also
+passed, including explicit-edition isolation, cache generation, retry, stale
+completion, cancellation and the original six-target order witness. The tested
+`LibraryStudyModels.swift` postimage SHA-256 is
+`235520d7d9d2e9926055f1bb550e87f21a68237c2fdaf28c19cd5cc2f9487d1a`.
+
+The immutable baseline and candidate receipts are under
+`/mnt/development/projects/evidence/otz-final02-study-convbd7fa161/`
+(`range-baseline/RESULT.json`, `range-candidate/RESULT.json` and
+`range-candidate/DATA-RESULT.json`). Inputs retain exact source hashes and the
+baseline Git blob identities. These executions qualify the reference mapping
+and repository regression only. They do not exercise live Sefaria engines,
+Hermes, SwiftUI/UIKit, VoiceOver, Study22 or product release acceptance.
