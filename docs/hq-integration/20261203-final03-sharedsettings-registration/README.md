@@ -9,3 +9,9 @@ One changed-input generator run completed successfully in 38.925 seconds. Exact 
 Five byte-identical duplicate PBX object declarations already exist in the base. The initial strict uniqueness review rejected that inherited condition; the recorded before/after audit proves these five are unchanged and no new duplicate exists. A generic legacy-product read also missed inline original refs; the scoped new-product audit validates the exact two targets. Neither review recovery reran the generator or a native test.
 
 This is project-source registration, not native acceptance. Apple project parsing for the changed PBX, package resolution, current App/native-test compilation, the original SharedSettings8 and signed two-app keychain runtime remain open. No native tests or builds were launched by this worker. FINAL05 retains connection-form/source ownership; FINAL03 retains project registration; existing G7 retains the only staged release path. See REGISTRATION.json for exact identities and scope.
+
+## Actual changed-project native validation
+
+MAC-PROJECT-REGISTRATION.json retains the original Mac1 result bytes (SHA256ef44d3378b8ce83f1c61b389e562d5b7e417944b538d9e715a9adac893897ada). Native plutil lint and JSON conversion both exited0 on the exact public78a0 project, and the parsed graph confirms both original Settings products link only to iOS host/native tests. The original synchronized test folder remains. This is the first native format check for the changed PBX288329; it is not package resolution, compilation, SharedSettings8 or signed-keychain runtime acceptance.
+
+INDEPENDENT-REVIEW.json records a second agent review of every changed/unchanged target phase and exact upstream43824c32 package products. No generator or native test was repeated. This registration must be integrated together with original PR32 or its reviewed descendant; the three peer inputs are deliberately not committed here.
