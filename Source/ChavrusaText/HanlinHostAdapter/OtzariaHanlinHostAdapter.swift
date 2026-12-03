@@ -14,7 +14,7 @@ public struct OtzariaHanlinBinding: Sendable, Equatable {
     /// navigation keep their original context; model arguments cannot select it.
     public let searchExecutionContext: ActionExecutionContext?
     /// The same explicit current-work consent may separately authorize the
-    /// original reader's text, contents, navigation and edition queries.
+    /// original reader's text, contents, navigation, edition and scoped link queries.
     /// Only the fixed reader action set below may consume this context.
     public let readerExecutionContext: ActionExecutionContext?
     public let backend: ActionBackendSnapshot
@@ -326,11 +326,12 @@ public actor OtzariaHanlinHostAdapter: HanlinHostNavigationTransitionSource {
     ]
 
     /// Original risk-tier-one actions covered by explicit access to one book.
-    /// Linked works, note operations, navigation and package mutations are not
-    /// part of this grant. ActionCore retains its own schema, rights and budget.
+    /// Related-source metadata stays inside this same work grant through the
+    /// original Core output filter. Linked-work reads, note operations, navigation
+    /// and package mutations are not granted. Core retains its schema and budget.
     public static let currentWorkReaderActions: Set<String> = [
         "reader.getSection", "reader.getTOC", "reader.getNavigationStructures",
-        "reader.navigationItems", "reader.listVersions",
+        "reader.navigationItems", "reader.listVersions", "reader.relatedSources",
     ]
     public static let currentWorkReadActions = currentWorkReaderActions.union(["search.query"])
 
@@ -346,6 +347,7 @@ public actor OtzariaHanlinHostAdapter: HanlinHostNavigationTransitionSource {
         "reader.get-navigation-structures": "reader.getNavigationStructures",
         "reader.navigation-items": "reader.navigationItems",
         "reader.list-versions": "reader.listVersions",
+        "reader.related-sources": "reader.relatedSources",
     ]
 
     public init(core: ActionExecutor, authority: any OtzariaHanlinHostAuthority) throws {

@@ -190,7 +190,7 @@ extension OtzariaHanlinHostAdapterTests {
 // discovery, result bounds, cancellation and dispatch remain the original Core.
 private actor CurrentWorkReaderFixture: ActionBackendStatePort, ActionResolverPort, ActionSearchPort,
     ActionSourceTextPort, ActionTableOfContentsPort, ActionNavigationStructurePort,
-    ActionNavigationItemsPort, ActionVersionListPort, OtzariaHanlinHostAuthority {
+    ActionNavigationItemsPort, ActionVersionListPort, ActionRelatedSourcesPort, OtzariaHanlinHostAuthority {
     var binding: OtzariaHanlinBinding
     var readerCalls: [String] = []
     var reportReads = 0
@@ -263,6 +263,17 @@ private actor CurrentWorkReaderFixture: ActionBackendStatePort, ActionResolverPo
     func versions(for work: ActionWorkRef, invocation: ActionPortInvocation) async throws -> [ActionTextVersion] {
         readerCalls.append("reader.listVersions")
         return [.init(title: "Fixture edition", language: "he", isPrimary: true)]
+    }
+    func relatedSources(for locator: ActionTextRef, invocation: ActionPortInvocation) async throws -> [ActionRelatedSource] {
+        readerCalls.append("reader.relatedSources")
+        // Return the original provider's unfiltered relationships. The real Core
+        // must apply this exact grant before any Hanlin-visible result escapes.
+        return [
+            .init(locator: .init(backend: locator.backend, workKey: "book:2", position: .legacyLine(1)),
+                  displayRef: "FORBIDDEN_RELATED_WORK", category: "Commentary", relationshipType: "commentary"),
+            .init(locator: .init(backend: locator.backend, workKey: locator.workKey, position: .legacyLine(1)),
+                  displayRef: "Fixture related source", category: "Commentary", relationshipType: "commentary"),
+        ]
     }
     func replaceReaderContext(_ context: ActionExecutionContext?) {
         binding = .init(context: binding.context, executionContext: binding.executionContext, backend: binding.backend,
@@ -1396,13 +1407,18 @@ extension OtzariaHanlinHostAdapterTests {
          ("reader.get-toc", "reader.getTOC", "Fixture chapter"),
          ("reader.get-navigation-structures", "reader.getNavigationStructures", "fixture-chapters"),
          ("reader.navigation-items", "reader.navigationItems", "Fixture navigation item"),
-         ("reader.list-versions", "reader.listVersions", "Fixture edition")]
+         ("reader.list-versions", "reader.listVersions", "Fixture edition"),
+         ("reader.related-sources", "reader.relatedSources", "Fixture related source")]
     }
 
     private func currentWorkReaderArguments(_ wire: String, work: String = "book:1") -> String {
         if wire == "reader.get-section" {
             return "{\"sectionLocator\":{\"backend\":\"otzaria\",\"workKey\":\"" + work
                 + "\",\"position\":{\"kind\":\"legacyLine\",\"value\":0}},\"maxSegments\":2}"
+        }
+        if wire == "reader.related-sources" {
+            return "{\"sourceLocator\":{\"backend\":\"otzaria\",\"workKey\":\"" + work
+                + "\",\"position\":{\"kind\":\"legacyLine\",\"value\":0}},\"limit\":25}"
         }
         return "{\"workRef\":{\"backend\":\"otzaria\",\"workKey\":\"" + work + "\"}}"
     }
@@ -1517,7 +1533,7 @@ extension OtzariaHanlinHostAdapterTests {
         XCTAssertTrue(calls.isEmpty)
     }
 
-    func testCurrentWorkReaderExecutesAllFiveOriginalCorePorts() async throws {
+    func testCurrentWorkReaderExecutesAllSixOriginalCorePorts() async throws {
         let (fixture, adapter, session, catalog) = try await currentWorkReaderSetup()
         for route in currentWorkReaderRoutes {
             let value = try await adapter.execute(invocation(session, catalog,
@@ -1531,6 +1547,33 @@ extension OtzariaHanlinHostAdapterTests {
         }
         let calls = await fixture.readerCalls
         XCTAssertEqual(calls, currentWorkReaderRoutes.map(\.action))
+    }
+
+    func testCurrentWorkReaderRelatedSourcesFiltersLinkedWorksWithoutCreatingNavigationAuthority() async throws {
+        let (fixture, adapter, session, catalog) = try await currentWorkReaderSetup()
+        let route = try XCTUnwrap(catalog.tools.first {
+            $0.route.logicalToolID.localToolID.rawValue == "reader.related-sources"
+        })
+        let original = try XCTUnwrap(ActionRegistry().descriptor(for: "reader.relatedSources"))
+        let originalSchema = try JSONDecoder().decode(ActionJSON.self, from: try XCTUnwrap(route.originalInputSchemaJSON))
+        XCTAssertEqual(originalSchema, original.argumentsSchema, "The original schema is the only input contract")
+        let dispatcher = HanlinHostDispatcher(host: adapter)
+        let event = try await dispatcher.dispatchEvent(alias: route.route.alias,
+            argumentsJSON: currentWorkReaderArguments("reader.related-sources"),
+            providerCallID: "original-related-source", runID: UUID(), step: 0,
+            session: session, catalog: catalog, limits: .init(maximumOutputBytes: 32_768))
+        let result = try completedAction(event.result)
+        let links = try XCTUnwrap(result.data?["sources"]).decoded(as: [ActionRelatedSource].self)
+        XCTAssertEqual(links.map(\.locator.workKey), ["book:1"])
+        XCTAssertEqual(links.map(\.displayRef), ["Fixture related source"])
+        XCTAssertEqual(event.result.effectState, .confirmedNoEffect)
+        XCTAssertFalse(String(decoding: try JSONEncoder().encode(event.result), as: UTF8.self)
+            .contains("FORBIDDEN_RELATED_WORK"))
+        let binding = await fixture.binding
+        XCTAssertNil(try OtzariaHanlinSourceReceipt.locator(from: event, session: session, binding: binding),
+            "A relationship list is not a selected-source navigation receipt")
+        let calls = await fixture.readerCalls
+        XCTAssertEqual(calls, ["reader.relatedSources"])
     }
 
     func testCurrentWorkReaderRejectsOtherWorkBeforeEveryOriginalPort() async throws {
