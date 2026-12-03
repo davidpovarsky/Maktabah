@@ -157,7 +157,7 @@ final class OtzariaMiniAppsCoordinator {
 
     func showReader(sourceText: String, range: NSRange, reader: ReaderViewModel, textView: UITextView) {
         do {
-            guard sourceText == reader.contentText, textView.window != nil,
+            guard LibraryStudyTextRanges.sameBytes(sourceText, reader.contentText), textView.window != nil,
                   let swiftRange = Range(range, in: sourceText) else { throw MiniAppBridgeError.invalidSelection }
             let selectedText = String(sourceText[swiftRange])
             let draft = try reader.makeAnnotationDraft(in: range, mode: .highlight,
