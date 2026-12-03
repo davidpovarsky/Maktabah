@@ -1,0 +1,13 @@
+{
+  "source": "2be4349e9a8a7e4b3db1363627afe34509fc4c00",
+  "fileCount": 90,
+  "uid": 501,
+  "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "disk": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk3s5   482797652 418497996  13072568    97% 7093631 130725680    5%   /System/Volumes/Data\n",
+  "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "xcode": "Xcode 27.0\nBuild version 27A266a\n",
+  "archiveSHA256": "d0ea59c4a608cb9c75fb1716bf11e740e7479885b60f83021eaedeaa1fc337d9",
+  "warmCache": "/Users/m1/builds/Maktabah-914ac2-system-notes-validation/core-build",
+  "cacheDecision": "NOT_REUSED: production ActionCore differs from source495f23ec; new exact current package with original additive mutation entry",
+  "scope": "only UserDataMutationTests and original Darwin note commits; no original18portable rerun; no signing/simulator or userDB"
+}
