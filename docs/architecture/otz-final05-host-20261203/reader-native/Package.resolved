@@ -1,0 +1,23 @@
+{
+  "originHash" : "8a4afc10edd01378386f86ad0eaeedd90d1218ff1c6ecb4c23f24a9e4be8718b",
+  "pins" : [
+    {
+      "identity" : "swift-ai-sdk",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/davidpovarsky/swift-ai-sdk.git",
+      "state" : {
+        "revision" : "abf0921c6e89e6521cc2b510ff11016b45a0ef08"
+      }
+    },
+    {
+      "identity" : "swift-argument-parser",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/apple/swift-argument-parser",
+      "state" : {
+        "revision" : "6a52f3251125d74daf04fcbd5e6f08a75d074382",
+        "version" : "1.8.2"
+      }
+    }
+  ],
+  "version" : 3
+}

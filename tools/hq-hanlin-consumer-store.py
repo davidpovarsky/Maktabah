@@ -60,7 +60,7 @@ let package = Package(name: "OtzariaHanlinStoreProof",
     platforms: [.macOS(.v26), .iOS("27.0")], targets: [
         .target(name: "HanlinPlatformContracts", resources: [.process("Resources")]),
         .target(name: "HanlinHostContracts", dependencies: ["HanlinPlatformContracts"]),
-        .target(name: "HanlinPresentationKit"),
+        .target(name: "HanlinPresentationKit", dependencies: ["HanlinPlatformContracts"]),
         .target(name: "HanlinChatCore"),
         .target(name: "OtzariaHanlinConsumerStore", dependencies:
             ["HanlinHostContracts", "HanlinPlatformContracts", "HanlinPresentationKit", "HanlinChatCore"]),

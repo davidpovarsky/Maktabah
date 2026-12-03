@@ -1,0 +1,46 @@
+{
+  "phase": "RED",
+  "sdk_sha": "99cee455f07354153d12e5213e0be68b5bfc37ca",
+  "source_sha": "1642d47a25b9ea34d6743b71fad3f046654dcbc4",
+  "source_files": 65,
+  "source_changed": [],
+  "exit_code": 1,
+  "seconds": 76.82813286781311,
+  "command": [
+    "/usr/bin/xcrun",
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/otz-final05-host-1642/store-red/package",
+    "--scratch-path",
+    "/Users/m1/builds/otz-final05-host-1642/cache-store",
+    "-j",
+    "1",
+    "-Xswiftc",
+    "-strict-concurrency=complete",
+    "--filter",
+    "OtzariaHanlinConversationStoreTests/testSynchronousOwnerRevocationPreventsEveryReadAndWrite"
+  ],
+  "verification": {
+    "suites": [
+      {
+        "suite": "OtzariaHanlinConversationStoreTests",
+        "selection": "OtzariaHanlinConversationStoreTests/testSynchronousOwnerRevocationPreventsEveryReadAndWrite",
+        "expected": [
+          "testSynchronousOwnerRevocationPreventsEveryReadAndWrite"
+        ],
+        "passed": [],
+        "failed": [
+          "testSynchronousOwnerRevocationPreventsEveryReadAndWrite"
+        ],
+        "missing": [
+          "testSynchronousOwnerRevocationPreventsEveryReadAndWrite"
+        ],
+        "status": "FAIL"
+      }
+    ],
+    "status": "FAIL"
+  },
+  "log_sha256": "d07db0c32d3ac36e6012bbf2ee4551894acc8b7086c4374542195387e9138e9f",
+  "boundary": "Original SDK99 contract/presentation source and unchanged message DTO; complete app scoped store filesystem test. No iOS app, provider, UI or shared canonical store acceptance."
+}

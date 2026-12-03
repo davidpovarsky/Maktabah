@@ -1,0 +1,296 @@
+{
+  "schema": 1,
+  "status": "NOT_RUN",
+  "base_commit": "e9e5a798bf2031c9eaca00e1e6fd8b30da8fb0b7",
+  "base_tree": "b88e2fdee9b89cbc44effe4432b23c1ccc039393",
+  "branch": "pro02/maktabah-sefaria-exact-20261202",
+  "scope": "Original app Sefaria actor/client only; no Core registry, Hanlin, UI, live API, corpus or performance acceptance",
+  "parent_native_command": "swift test --package-path Tests/HQ/sefaria-exact --filter SefariaExactSourceTests",
+  "production_sources": [
+    {
+      "path": "Source/ChavrusaText/Localization/ChavrusaTextLocalizationResolver.swift",
+      "bytes": 5433,
+      "sha256": "929cbb3052f7ef57b9ef3d2d8827f2ef5fbb8e43c81449d4210a001cf2808a17",
+      "baseline_sha256": "929cbb3052f7ef57b9ef3d2d8827f2ef5fbb8e43c81449d4210a001cf2808a17",
+      "changed": false
+    },
+    {
+      "path": "Source/ChavrusaText/Localization/TalmudHebrewAddressFormatter.swift",
+      "bytes": 2831,
+      "sha256": "8fbe763b1c4393c67c14a5b1887ac29b5531315940b5f8f6b619650647628ec2",
+      "baseline_sha256": "8fbe763b1c4393c67c14a5b1887ac29b5531315940b5f8f6b619650647628ec2",
+      "changed": false
+    },
+    {
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "baseline_sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "changed": false
+    },
+    {
+      "path": "Source/LibraryBackend/LibraryBackendProtocols.swift",
+      "bytes": 8248,
+      "sha256": "178a997bb5f5caba505b38d6ba83238244737556909ca4bd326547a393bbeae1",
+      "baseline_sha256": "178a997bb5f5caba505b38d6ba83238244737556909ca4bd326547a393bbeae1",
+      "changed": false
+    },
+    {
+      "path": "Source/LibraryBackend/LibraryPresentationPolicy+Display.swift",
+      "bytes": 2067,
+      "sha256": "2c1fb6af7a1d28add6249bde17b52695ef138fd65860f320814ed6cc638b5384",
+      "baseline_sha256": "2c1fb6af7a1d28add6249bde17b52695ef138fd65860f320814ed6cc638b5384",
+      "changed": false
+    },
+    {
+      "path": "Source/Sefaria/Cache/SefariaDiskCache.swift",
+      "bytes": 2149,
+      "sha256": "11aaa12a3b50e5121f62651408518ed5c10c826cbd1bb5ed34362df81bb3ebac",
+      "baseline_sha256": "11aaa12a3b50e5121f62651408518ed5c10c826cbd1bb5ed34362df81bb3ebac",
+      "changed": false
+    },
+    {
+      "path": "Source/Sefaria/Domain/SefariaModels.swift",
+      "bytes": 15510,
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e",
+      "baseline_sha256": "9db878b285dc69a0c86f4b7a97eab923860bd9d6aa07b2b3d6f572a0dce8ac81",
+      "changed": true
+    },
+    {
+      "path": "Source/Sefaria/Domain/SefariaNavigationParser.swift",
+      "bytes": 34785,
+      "sha256": "c867b7384455f87e5bddec526f0f1c5bc9af4f7ec73707260df6de6c311e8a5f",
+      "baseline_sha256": "c867b7384455f87e5bddec526f0f1c5bc9af4f7ec73707260df6de6c311e8a5f",
+      "changed": false
+    },
+    {
+      "path": "Source/Sefaria/Network/SefariaDTOs.swift",
+      "bytes": 28563,
+      "sha256": "56681f88a450d000adc56ed08db4a791e7d6efd898f277cd50c247e6885aa7f0",
+      "baseline_sha256": "26ead1f0adfc7d5e0acf920a5dda3937140ca8aab7f5b72a46465f2352c4be71",
+      "changed": true
+    },
+    {
+      "path": "Source/Sefaria/Network/SefariaHTTPClient.swift",
+      "bytes": 18702,
+      "sha256": "7e064e33a19f032e2175c0d4658f97c23e0fd70d77bc1eabe9e535e7b3aabefd",
+      "baseline_sha256": "7e064e33a19f032e2175c0d4658f97c23e0fd70d77bc1eabe9e535e7b3aabefd",
+      "changed": false
+    },
+    {
+      "path": "Source/Sefaria/Network/SefariaNetworkConfiguration.swift",
+      "bytes": 2368,
+      "sha256": "649ee30d66557af5ee27126306bc7700e7f6f9166aabec41d6fc2960a4e11ee3",
+      "baseline_sha256": "649ee30d66557af5ee27126306bc7700e7f6f9166aabec41d6fc2960a4e11ee3",
+      "changed": false
+    },
+    {
+      "path": "Source/Sefaria/Network/SefariaRemoteStore.swift",
+      "bytes": 63054,
+      "sha256": "7c39f5f65f0addb4177799df6431153b6125500d2bed94c698ef78fc97b4558e",
+      "baseline_sha256": "b5f574b845861c68aa80bb38befa8703217b9628be199fc4132f6a9d5d184395",
+      "changed": true
+    },
+    {
+      "path": "Source/Sefaria/Offline/SefariaExportModels.swift",
+      "bytes": 16634,
+      "sha256": "2a1316aa7d0dc9a1f0bf1ee1b85d6bebe08f61ba5a867e1e8957c4adbaae2453",
+      "baseline_sha256": "2a1316aa7d0dc9a1f0bf1ee1b85d6bebe08f61ba5a867e1e8957c4adbaae2453",
+      "changed": false
+    }
+  ],
+  "harness_and_document": [
+    {
+      "path": "Tests/HQ/sefaria-exact/Package.swift",
+      "bytes": 587,
+      "sha256": "d8c12c6868e85c6063bc01cd530fe2abffa12e1f2a05afbcd07b22cfd6a7dc32"
+    },
+    {
+      "path": "Tests/HQ/sefaria-exact/Tests/OriginalSefariaEngineTests/SefariaExactSourceTests.swift",
+      "bytes": 20704,
+      "sha256": "02b31a85240e6cc0867f65e80bce8cf82877915d710fc192ed27826b14c60e35"
+    },
+    {
+      "path": "docs/pro02/MAKTABAH_SEFARIA_EXACT_20261202.md",
+      "bytes": 16552,
+      "sha256": "bd640da1d77ba339f5390a69d80ba40bf46459467613607fa92ef899e169bffe"
+    }
+  ],
+  "source_links": [
+    {
+      "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/ChavrusaTextLocalizationResolver.swift",
+      "kind": "symlink",
+      "target": "../../../../../Source/ChavrusaText/Localization/ChavrusaTextLocalizationResolver.swift",
+      "link_sha256": "3eb5b43d464836389601ae39dd305b1c90a07acd6a698d705c8cdc6df2294f70",
+      "production_path": "Source/ChavrusaText/Localization/ChavrusaTextLocalizationResolver.swift",
+      "production_sha256": "929cbb3052f7ef57b9ef3d2d8827f2ef5fbb8e43c81449d4210a001cf2808a17"
+    },
+    {
+      "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/LibraryBackendModels.swift",
+      "kind": "symlink",
+      "target": "../../../../../Source/LibraryBackend/LibraryBackendModels.swift",
+      "link_sha256": "9547ec0ecdcfdca7c8a124e10984b92cc49fa6e9c6ad1d1ac1806a3b8e0484ee",
+      "production_path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "production_sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/LibraryBackendProtocols.swift",
+      "kind": "symlink",
+      "target": "../../../../../Source/LibraryBackend/LibraryBackendProtocols.swift",
+      "link_sha256": "51223fec0321e624a7064c94a444c7e7827b0337d3232237d59669624eed63ee",
+      "production_path": "Source/LibraryBackend/LibraryBackendProtocols.swift",
+      "production_sha256": "178a997bb5f5caba505b38d6ba83238244737556909ca4bd326547a393bbeae1"
+    },
+    {
+      "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/LibraryPresentationPolicy+Display.swift",
+      "kind": "symlink",
+      "target": "../../../../../Source/LibraryBackend/LibraryPresentationPolicy+Display.swift",
+      "link_sha256": "222049c6395fb57fb8b712afd1722852308318e6e67800c78597ca7625793b6e",
+      "production_path": "Source/LibraryBackend/LibraryPresentationPolicy+Display.swift",
+      "production_sha256": "2c1fb6af7a1d28add6249bde17b52695ef138fd65860f320814ed6cc638b5384"
+    },
+    {
+      "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/SefariaDTOs.swift",
+      "kind": "symlink",
+      "target": "../../../../../Source/Sefaria/Network/SefariaDTOs.swift",
+      "link_sha256": "edf317873b7a18daed81ef422561a4e753d17f4fa3d63164eca480a592a14de3",
+      "production_path": "Source/Sefaria/Network/SefariaDTOs.swift",
+      "production_sha256": "56681f88a450d000adc56ed08db4a791e7d6efd898f277cd50c247e6885aa7f0"
+    },
+    {
+      "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/SefariaDiskCache.swift",
+      "kind": "symlink",
+      "target": "../../../../../Source/Sefaria/Cache/SefariaDiskCache.swift",
+      "link_sha256": "01cd51faa09882a58e01abbc5ce2c014210a5ecc9630d2efa7b019149bac10ea",
+      "production_path": "Source/Sefaria/Cache/SefariaDiskCache.swift",
+      "production_sha256": "11aaa12a3b50e5121f62651408518ed5c10c826cbd1bb5ed34362df81bb3ebac"
+    },
+    {
+      "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/SefariaExportModels.swift",
+      "kind": "symlink",
+      "target": "../../../../../Source/Sefaria/Offline/SefariaExportModels.swift",
+      "link_sha256": "e4d898157cc872334de3c01192cda2fe12a04cf38ce5d644e5b91b7c80064e78",
+      "production_path": "Source/Sefaria/Offline/SefariaExportModels.swift",
+      "production_sha256": "2a1316aa7d0dc9a1f0bf1ee1b85d6bebe08f61ba5a867e1e8957c4adbaae2453"
+    },
+    {
+      "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/SefariaHTTPClient.swift",
+      "kind": "symlink",
+      "target": "../../../../../Source/Sefaria/Network/SefariaHTTPClient.swift",
+      "link_sha256": "a4253c9ae3e07c54b4b073c3bbe9bebdf06f6cfb3a5baf041e61b7497e5e0e8f",
+      "production_path": "Source/Sefaria/Network/SefariaHTTPClient.swift",
+      "production_sha256": "7e064e33a19f032e2175c0d4658f97c23e0fd70d77bc1eabe9e535e7b3aabefd"
+    },
+    {
+      "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/SefariaModels.swift",
+      "kind": "symlink",
+      "target": "../../../../../Source/Sefaria/Domain/SefariaModels.swift",
+      "link_sha256": "92314d45f33c16483fbe9316bcfe098c0d57c1d79e2771bca0cf2deb3f926617",
+      "production_path": "Source/Sefaria/Domain/SefariaModels.swift",
+      "production_sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e"
+    },
+    {
+      "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/SefariaNavigationParser.swift",
+      "kind": "symlink",
+      "target": "../../../../../Source/Sefaria/Domain/SefariaNavigationParser.swift",
+      "link_sha256": "c67aff1b55ca2974b929c7f4d2ed3ee994ca6e0f3cee1fbc1b86cf11ee727203",
+      "production_path": "Source/Sefaria/Domain/SefariaNavigationParser.swift",
+      "production_sha256": "c867b7384455f87e5bddec526f0f1c5bc9af4f7ec73707260df6de6c311e8a5f"
+    },
+    {
+      "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/SefariaNetworkConfiguration.swift",
+      "kind": "symlink",
+      "target": "../../../../../Source/Sefaria/Network/SefariaNetworkConfiguration.swift",
+      "link_sha256": "b017b3438bc95b667aaab54589cbaa418814b194fece5f26ff05b2ffa6d26a09",
+      "production_path": "Source/Sefaria/Network/SefariaNetworkConfiguration.swift",
+      "production_sha256": "649ee30d66557af5ee27126306bc7700e7f6f9166aabec41d6fc2960a4e11ee3"
+    },
+    {
+      "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/SefariaRemoteStore.swift",
+      "kind": "symlink",
+      "target": "../../../../../Source/Sefaria/Network/SefariaRemoteStore.swift",
+      "link_sha256": "dbd2de4a0bb1febead8e2e71cf671ec11a0b0174036439c34430bba423587060",
+      "production_path": "Source/Sefaria/Network/SefariaRemoteStore.swift",
+      "production_sha256": "7c39f5f65f0addb4177799df6431153b6125500d2bed94c698ef78fc97b4558e"
+    },
+    {
+      "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/TalmudHebrewAddressFormatter.swift",
+      "kind": "symlink",
+      "target": "../../../../../Source/ChavrusaText/Localization/TalmudHebrewAddressFormatter.swift",
+      "link_sha256": "efe283cc1b644845e9cb510f308d9b7cf776837c393a3644941e3a070e22be8f",
+      "production_path": "Source/ChavrusaText/Localization/TalmudHebrewAddressFormatter.swift",
+      "production_sha256": "8fbe763b1c4393c67c14a5b1887ac29b5531315940b5f8f6b619650647628ec2"
+    }
+  ],
+  "new_methods": [
+    {
+      "name": "exactSegmentUsesOnlyTheVerifiedNamedEdition",
+      "constructed_invocations": 1
+    },
+    {
+      "name": "strictReadRejectsUnprovenReferenceOrEdition",
+      "constructed_invocations": 10
+    },
+    {
+      "name": "sectionFollowsActualAddressesAndRetainsVersionHoles",
+      "constructed_invocations": 1
+    },
+    {
+      "name": "incompleteSectionIsRefusedWithoutPartialPublication",
+      "constructed_invocations": 4
+    },
+    {
+      "name": "searchUsesMetadataOnlyAndAdvancesByRawRows",
+      "constructed_invocations": 1
+    },
+    {
+      "name": "exactPagePreservesOriginalBooleanContinuation",
+      "constructed_invocations": 1
+    },
+    {
+      "name": "partialServiceResponseCannotBecomeExactHits",
+      "constructed_invocations": 4
+    },
+    {
+      "name": "originalCancellationStopsHeldTransportAndPublishesNothing",
+      "constructed_invocations": 1
+    },
+    {
+      "name": "originalTransientInvalidationRefusesLateMetadata",
+      "constructed_invocations": 1
+    },
+    {
+      "name": "postReceiptCapsAndRequestCapsRefuseResults",
+      "constructed_invocations": 1
+    }
+  ],
+  "method_count": 10,
+  "constructed_invocation_count": 25,
+  "source_tree_inventory_contract": "Before and after qualification compare these exact 13 link names/targets and all 13 real source file bytes, plus the manifest and single test file; reject additional auto-discovered source/resource inputs in the harness target directories. Inventory excludes itself. Parent controls actual native execution.",
+  "primary_source_commit": "Sefaria/Sefaria-Project@c2d97b2ddba032999f402cebc8ca584204b0c404",
+  "limits_are_post_receipt_and_decode": true,
+  "section_maximum_metadata_hops": 100,
+  "compiler_executed": false,
+  "tests_executed": false,
+  "live_api_executed": false,
+  "source_correction_parent": "e14ac51d032f537ea728ec29fd438cfa5c0737e1",
+  "empty_positive_total_control": "One parameterized invocation exercises both eq and gte responses with zero rows and a lower bound beyond the requested offset.",
+  "harness_closure_correction": {
+    "source_base": "c3313f751e07360097a112cc90161a3ab057b08a",
+    "worktree": "/mnt/development/projects/worktrees/Maktabah-pro02-sefaria-harness-closure-20261202",
+    "original_added_sources": [
+      "Source/ChavrusaText/Localization/ChavrusaTextLocalizationResolver.swift",
+      "Source/ChavrusaText/Localization/TalmudHebrewAddressFormatter.swift"
+    ],
+    "original_dependency_lists": [
+      "Scripts/CI/sefaria-toc-apple55.py",
+      ".github/workflows/ios-build.yml"
+    ],
+    "parent_native_failure_log_sha256": "612fc63b6ccfb6f5a781b822f3aff1f7f50c4f01a5dbe58a793aa92c9d755adc",
+    "parent_native_outcome_before_correction": "Compilation failed before any test executed",
+    "production_modified": false,
+    "test_manifest_filter_or_language_modified": false,
+    "compiler_executed_on_corrected_closure": false,
+    "tests_executed_on_corrected_closure": false
+  }
+}

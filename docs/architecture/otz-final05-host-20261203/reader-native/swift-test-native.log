@@ -1,0 +1,198 @@
+Fetching https://github.com/davidpovarsky/swift-ai-sdk.git from cache
+Fetched https://github.com/davidpovarsky/swift-ai-sdk.git from cache (0.53s)
+Fetching https://github.com/apple/swift-argument-parser from cache
+Fetched https://github.com/apple/swift-argument-parser from cache (0.44s)
+Computing version for https://github.com/apple/swift-argument-parser
+Computed https://github.com/apple/swift-argument-parser at 1.8.2 (0.83s)
+Creating working copy for https://github.com/apple/swift-argument-parser
+Working copy of https://github.com/apple/swift-argument-parser resolved at 1.8.2
+Creating working copy for https://github.com/davidpovarsky/swift-ai-sdk.git
+Working copy of https://github.com/davidpovarsky/swift-ai-sdk.git resolved at abf0921c6e89e6521cc2b510ff11016b45a0ef08
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 444]
+[Planning deferred tasks]
+[7 / 238] AllIncludingTests
+[109 / 239] TorahInspectorCore
+[114 / 289]
+[117 / 289]
+[120 / 289]
+[122 / 289]
+[126 / 289]
+[129 / 289]
+[130 / 289]
+[133 / 289]
+[135 / 289]
+[138 / 289]
+[142 / 289]
+[147 / 289]
+[149 / 289]
+[151 / 289]
+[154 / 289]
+[156 / 289]
+[158 / 289]
+[161 / 289] TorahInspectorCore
+[169 / 289] TorahInspectorCore
+[171 / 289] TorahInspectorCore
+[172 / 289] TorahInspectorCore
+[173 / 289] TorahInspectorCore
+[174 / 289] TorahInspectorCore
+[175 / 289] TorahInspectorCore
+[176 / 289] TorahInspectorCore
+[176 / 289]
+[189 / 290]
+[191 / 301] OtzariaActionCore
+[193 / 301] OtzariaActionCore
+[199 / 301] OtzariaActionCore
+[201 / 301] OtzariaActionCore
+[202 / 301] OtzariaActionCore
+[203 / 301] OtzariaActionCore
+[204 / 301] OtzariaActionCore
+[206 / 301] OtzariaActionCore
+[206 / 301]
+[208 / 304] JSON
+[211 / 315] HanlinPlatformContracts
+[214 / 326] JSON
+[219 / 338] HanlinPlatformContracts
+[221 / 338] HanlinPlatformContracts
+[222 / 338] AISDKProvider
+[235 / 338] JSON
+[236 / 338] JSON
+[238 / 338] JSON
+[239 / 338] JSONRegexRuntime
+[240 / 338] JSON
+[242 / 338] JSON
+[243 / 338] JSON
+[244 / 338] HanlinPlatformContracts
+[247 / 338] HanlinPlatformContracts
+[249 / 338] HanlinPlatformContracts
+[250 / 338] HanlinPlatformContracts
+[251 / 338] HanlinPlatformContracts
+[252 / 338] HanlinPlatformContracts
+[254 / 338] HanlinPlatformContracts
+[254 / 338] HanlinHostContracts
+[255 / 338] AISDKProvider
+[258 / 338] AISDKProvider
+[259 / 338] AISDKProvider-product
+[260 / 338] AISDKProvider-product
+[261 / 338] AISDKProvider-product
+[263 / 338] AISDKProvider
+[264 / 338] AISDKProvider
+[265 / 338] AISDKProvider
+[265 / 338]
+[268 / 338] HanlinPlatformContracts
+[270 / 338] JSON
+[273 / 339]
+[275 / 346] JSONRegexRuntime
+[277 / 346] JSONRegexRuntime
+[283 / 346] JSONRegexRuntime
+[285 / 346] JSONRegexRuntime
+[286 / 346] JSON
+[288 / 347]
+[290 / 358] HanlinHostContracts
+[292 / 358] HanlinHostContracts
+[298 / 358] HanlinHostContracts
+[301 / 358] HanlinHostContracts
+[302 / 358] HanlinHostContracts
+[303 / 358] HanlinHostContracts
+[304 / 358] HanlinHostContracts
+[305 / 358] HanlinHostContracts
+[305 / 358]
+[307 / 359] JSONRegexRuntime
+[308 / 370] HanlinExactJSONSchema
+[311 / 370] HanlinExactJSONSchema
+[317 / 370] HanlinExactJSONSchema
+[319 / 370] HanlinHostContracts
+[320 / 370] HanlinExactJSONSchema
+[321 / 370] HanlinExactJSONSchema
+[323 / 370] HanlinExactJSONSchema
+[325 / 370] HanlinExactJSONSchema
+[326 / 370] HanlinExactJSONSchema
+[326 / 370] HanlinAgentCore
+[328 / 371] JSONRegexRuntime
+[329 / 374] HanlinHostContracts
+[338 / 374] HanlinAgentCore
+[340 / 375]
+[342 / 379] HanlinTorahTools
+[345 / 379] HanlinTorahTools
+[350 / 379] HanlinTorahTools
+[353 / 380]
+[355 / 383] OtzariaHanlinHostAdapter
+[357 / 383] OtzariaHanlinHostAdapter
+[367 / 383] OtzariaHanlinHostAdapter
+[369 / 384] OtzariaHanlinHostAdapterTests-product
+[372 / 415]
+[374 / 415]
+[375 / 415]
+[377 / 415]
+[378 / 415]
+[379 / 415]
+[381 / 415]
+[382 / 415]
+[383 / 415]
+[384 / 415]
+[385 / 415]
+[387 / 415]
+[388 / 415]
+[389 / 415]
+[390 / 415]
+[391 / 415]
+[392 / 415]
+[393 / 415]
+[394 / 415]
+[396 / 415]
+[399 / 415]
+[401 / 415]
+[403 / 415] OtzariaHanlinHostAdapterTests-product
+[405 / 415] OtzariaHanlinHostAdapterTests-product
+[411 / 415] AllIncludingTests
+[412 / 415]
+[413 / 415] OtzariaHanlinHostAdapterTests-product
+Build complete! (137,32 secs)
+Test Suite 'Selected tests' started at 2026-12-03 21:58:58.036.
+Test Suite 'OtzariaHanlinHostAdapterTests.xctest' started at 2026-12-03 21:58:58.037.
+Test Suite 'OtzariaHanlinHostAdapterTests' started at 2026-12-03 21:58:58.037.
+Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testCurrentWorkReaderAvailabilityRemainsOriginalCoreDecision]' started.
+Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testCurrentWorkReaderAvailabilityRemainsOriginalCoreDecision]' passed (0.071 seconds).
+Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testCurrentWorkReaderCancellationReachesOriginalCoreWorker]' started.
+Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testCurrentWorkReaderCancellationReachesOriginalCoreWorker]' passed (0.081 seconds).
+Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testCurrentWorkReaderCatalogSchemaBytesStayStableAcrossDiscovery]' started.
+Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testCurrentWorkReaderCatalogSchemaBytesStayStableAcrossDiscovery]' passed (0.115 seconds).
+Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testCurrentWorkReaderContextWithoutRightsCannotRead]' started.
+Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testCurrentWorkReaderContextWithoutRightsCannotRead]' passed (0.063 seconds).
+Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testCurrentWorkReaderDiscoveryReusesOnlyItsExactSharedContext]' started.
+Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testCurrentWorkReaderDiscoveryReusesOnlyItsExactSharedContext]' passed (0.082 seconds).
+Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testCurrentWorkReaderExecutesAllSixOriginalCorePorts]' started.
+Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testCurrentWorkReaderExecutesAllSixOriginalCorePorts]' passed (0.077 seconds).
+Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testCurrentWorkReaderGrantPreservesRiskAndExactOriginalScope]' started.
+Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testCurrentWorkReaderGrantPreservesRiskAndExactOriginalScope]' passed (0.052 seconds).
+Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testCurrentWorkReaderModelCannotSelectBackendOrAuthority]' started.
+Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testCurrentWorkReaderModelCannotSelectBackendOrAuthority]' passed (0.054 seconds).
+Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testCurrentWorkReaderOnlyGrantDoesNotAuthorizeSearch]' started.
+Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testCurrentWorkReaderOnlyGrantDoesNotAuthorizeSearch]' passed (0.045 seconds).
+Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testCurrentWorkReaderOriginalSDKDispatcherKeepsSourceAndReadOnlyReceipt]' started.
+Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testCurrentWorkReaderOriginalSDKDispatcherKeepsSourceAndReadOnlyReceipt]' passed (0.047 seconds).
+Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testCurrentWorkReaderRejectsForeignIdentityBeforeSourceAccess]' started.
+Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testCurrentWorkReaderRejectsForeignIdentityBeforeSourceAccess]' passed (0.193 seconds).
+Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testCurrentWorkReaderRejectsOtherWorkBeforeEveryOriginalPort]' started.
+Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testCurrentWorkReaderRejectsOtherWorkBeforeEveryOriginalPort]' passed (0.069 seconds).
+Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testCurrentWorkReaderRejectsResultFromAnotherWork]' started.
+Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testCurrentWorkReaderRejectsResultFromAnotherWork]' passed (0.044 seconds).
+Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testCurrentWorkReaderRelatedSourcesFiltersLinkedWorksWithoutCreatingNavigationAuthority]' started.
+Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testCurrentWorkReaderRelatedSourcesFiltersLinkedWorksWithoutCreatingNavigationAuthority]' passed (0.059 seconds).
+Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testCurrentWorkReaderRequiresSeparateExplicitContentGrant]' started.
+Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testCurrentWorkReaderRequiresSeparateExplicitContentGrant]' passed (0.072 seconds).
+Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testCurrentWorkReaderRetainsOriginal32KiBResultBudget]' started.
+Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testCurrentWorkReaderRetainsOriginal32KiBResultBudget]' passed (0.049 seconds).
+Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testCurrentWorkReaderRevocationDuringReadSuppressesResult]' started.
+Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testCurrentWorkReaderRevocationDuringReadSuppressesResult]' passed (0.067 seconds).
+Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testCurrentWorkReaderRevocationHidesRoutesAndRejectsOldDescriptor]' started.
+Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testCurrentWorkReaderRevocationHidesRoutesAndRejectsOldDescriptor]' passed (0.097 seconds).
+Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testSourceReceiptDoesNotInventDestinationForOtherReaderResults]' started.
+Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testSourceReceiptDoesNotInventDestinationForOtherReaderResults]' passed (0.244 seconds).
+Test Suite 'OtzariaHanlinHostAdapterTests' passed at 2026-12-03 21:58:59.619.
+	 Executed 19 tests, with 0 failures (0 unexpected) in 1.581 (1.582) seconds
+Test Suite 'OtzariaHanlinHostAdapterTests.xctest' passed at 2026-12-03 21:58:59.620.
+	 Executed 19 tests, with 0 failures (0 unexpected) in 1.581 (1.582) seconds
+Test Suite 'Selected tests' passed at 2026-12-03 21:58:59.620.
+	 Executed 19 tests, with 0 failures (0 unexpected) in 1.581 (1.583) seconds

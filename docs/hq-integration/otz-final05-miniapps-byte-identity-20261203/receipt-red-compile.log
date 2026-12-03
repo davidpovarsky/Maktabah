@@ -1,0 +1,8 @@
+/mnt/development/projects/worktrees/Maktabah-otz-final05-experiences-20261203/Tests/HQ/miniapps/OtzariaMiniAppsReceiptChecks.swift:122:13: error: operator can throw but expression is not marked with 'try'
+120 |         let preserved = replay.replayed && replay.value == "original bytes"
+121 |             && stored?.utf8.elementsEqual(original.utf8) == true
+122 |             && (try count(database, table: "notes")) == before + 1
+    |             |  `- note: call is to 'rethrows' function, but argument function can throw
+    |             `- error: operator can throw but expression is not marked with 'try'
+123 |         // Keep the older focused counts independent from this additional request.
+124 |         try database.execute(query: "DELETE FROM miniapps_result_receipts WHERE request_id = ?;", parameters: [id.uuidString])

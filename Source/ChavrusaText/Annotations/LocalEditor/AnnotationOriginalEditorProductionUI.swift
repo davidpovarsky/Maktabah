@@ -83,6 +83,7 @@ struct AnnotationOriginalEditorProductionEntry: View {
 
     @State private var inspected: AnnotationLocalEditorSnapshot?
     @State private var inspection: AnnotationLocalEditorSession?
+    @State private var inspectionGeneration: UInt64 = 0
     @State private var entryMessage: String?
     @State private var linkedState: AnnotationLocalEditorLinkedState?
     @State private var childPresented = false
@@ -288,6 +289,7 @@ struct AnnotationOriginalEditorProductionEntry: View {
                 }
             }
             .onDisappear {
+                inspectionGeneration &+= 1
                 inspection?.retire()
                 inspection = nil
             }
@@ -319,6 +321,8 @@ struct AnnotationOriginalEditorProductionEntry: View {
     }
 
     private func inspectSavedNote(automaticallyResume: Bool = false) async {
+        inspectionGeneration &+= 1
+        let generation = inspectionGeneration
         inspection?.retire()
         inspection = nil
         inspected = nil
@@ -346,6 +350,7 @@ struct AnnotationOriginalEditorProductionEntry: View {
             defer { local.retire() }
             let snapshot = try await local.read()
             try Task.checkCancellation()
+            guard inspectionGeneration == generation, inspection === local else { return }
             guard snapshot.annotation.id == annotation.id,
                   snapshot.annotationUUID == uuid,
                   snapshot.annotation.ckRecordId.map({ Array($0.utf8) }) == annotation.ckRecordId.map({ Array($0.utf8) }),
@@ -374,8 +379,13 @@ struct AnnotationOriginalEditorProductionEntry: View {
             hasOriginalNativeBody = try AnnotationOriginalEditorMount.nativeBody(in: snapshot) != nil
             hasRichBody = hasOriginalNativeBody
             #endif
+            let observedLinkedState = try await local.linkedState(snapshot: snapshot)
+            try Task.checkCancellation()
+            // Foreground and child-dismissal refreshes can supersede this read.
+            // Publish only a complete observation from the latest visible owner.
+            guard inspectionGeneration == generation, inspection === local else { return }
             inspected = snapshot
-            linkedState = try await local.linkedState(snapshot: snapshot)
+            linkedState = observedLinkedState
             availability = hasRichBody ? .rich : .plain
             // Resume only this unchanged, visible annotation in its original
             // scene/profile. A different editor/account owner is never stolen.
@@ -390,7 +400,9 @@ struct AnnotationOriginalEditorProductionEntry: View {
                 openLinkedSync()
             }
         } catch {
-            guard !Task.isCancelled else { return }
+            // Retirement of a superseded inspection is expected. It must not
+            // replace the newer observation with an unavailable/error state.
+            guard inspectionGeneration == generation, !Task.isCancelled else { return }
             availability = .unavailable
             entryMessage = String(localized: "The saved note could not be checked. Close and reopen it before editing.",
                                   table: "OriginalAnnotationEditor")

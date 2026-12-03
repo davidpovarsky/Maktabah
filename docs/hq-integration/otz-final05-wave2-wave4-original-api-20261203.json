@@ -1,0 +1,462 @@
+{
+  "schemaVersion": 1,
+  "kind": "source-authenticated-capability-handoff",
+  "recordVersion": "OTZ-FINAL-05-EXPERIENCES-20261203.1",
+  "versionMeaning": "Versions this evidence record, not a new runtime registry or a replacement SDK API.",
+  "audience": {
+    "wave2": "Original Reader/Study consumers",
+    "wave4": "Original Inspector embedding",
+    "wave3": "Owns SnippetIntent, UI Registry and system navigation"
+  },
+  "publishedChanges": [
+    {
+      "scope": "MiniApps exact-byte note/result identity",
+      "product": "54284b11babf625764b0dfd12805e3d0181813d9",
+      "evidence": "6eb24145efd9dd92bf45a2ad763c2e766090cfac",
+      "sharedMerge": "4e096b3f8fc385e8d528fbdbfe8b31acde81018e",
+      "evidencePath": "docs/hq-integration/otz-final05-miniapps-byte-identity-20261203",
+      "validation": "15 document checks and 8 receipt checks PASS against original SDK99 bridge; real SQLite subprocess durability, not iOS relaunch"
+    },
+    {
+      "scope": "Guided Tours deliberate pauses and active navigation budget",
+      "product": "ebe3d4222b247ef40303dce64b01c5dfe85d038d",
+      "evidence": "82c87d1123218cc9e6473cecab2854155457545c",
+      "sharedMerge": "4a431694f6a6725277a815ab90a97cc513d295d2",
+      "evidencePath": "docs/hq-integration/otz-final05-guided-tour-deadlines-20261203",
+      "validation": "3 actual baseline regressions; candidate 18 portable original controller tests PASS; native 4 selectors still NOT_RUN"
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "presentation-profile",
+      "originalAPI": [
+        "PresentationReference(id, version)",
+        "PresentationProfile",
+        "ConversationPresentationAssignment",
+        "HostPresentationDescriptor",
+        "ProfileResolver.resolve(host:conversationID:assignment:contentKind:)"
+      ],
+      "versionBoundary": "Profile/catalog references carry explicit versions; an explicit conversation assignment has priority over content/host defaults. Preserve the same conversation UUID.",
+      "consumerPaths": [
+        "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift",
+        "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift",
+        "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatOwner.swift"
+      ],
+      "currentUse": "Existing chat resolves selected original profile and persists each message's resolved snapshot.",
+      "wave2": "Use existing chat owner with the exact source/session and original profile selection.",
+      "wave4": "Embed the same chat session through original Inspector presenter. Do not allocate another composer/chat/store.",
+      "nativeStatus": "Current complete candidate NOT_RUN"
+    },
+    {
+      "id": "message-openui",
+      "originalAPI": [
+        "PresentationMessageIdentity",
+        "MessagePresentationSnapshot",
+        "MessageOpenUIStateStore",
+        "MessageOpenUIStateStore.mergeRendererState(_:previous:)",
+        "OpenUIInlineParts.split",
+        "PresentationAction",
+        "HanlinPresentationHost"
+      ],
+      "versionBoundary": "Identity is appID + existing conversation UUID + message UUID; catalog versions are explicit in MessageRichPart. Historical state does not grant current authority.",
+      "consumerPaths": [
+        "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift",
+        "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift"
+      ],
+      "currentUse": "Original OpenUIBlock and original message state are consumed in existing chat; original conversation writer persists snapshots.",
+      "actionBoundary": "Return PresentationAction identity/partID to live originating session. Original host consent, source and scene checks remain mandatory.",
+      "nativeStatus": "Current Apple/RTL/VoiceOver/rendering acceptance required"
+    },
+    {
+      "id": "current-host-surface",
+      "originalAPI": [
+        "HostSurfaceDescriptor(schemaVersion:1,...)",
+        "HostSurfaceResolution",
+        "HostDirectionalInsets",
+        "HostTypography",
+        "HostSurfacePalettes",
+        "HostContentProfileBinding"
+      ],
+      "versionBoundary": "Descriptor schema1; current host styling stays separate from persisted historical profiles/catalog versions.",
+      "availableInOriginalSDK": true,
+      "currentUse": "Reviewed consumer calls OpenUICatalogs.host. Custom palette, installed-font and content-default integration is not established by this handoff.",
+      "wave2": "Use original directional insets and semantic font roles when adopting host tokens; retain actual reader text/ranges/Hebrew/niqqud and accessibility.",
+      "wave4": "Use actual original Inspector containment and current host surface; never restore permission from style/history.",
+      "nativeStatus": "Source/API availability; visual/performance/RTL acceptance NOT_RUN"
+    },
+    {
+      "id": "components-and-motion",
+      "originalAPI": [
+        "HanlinComponentDefinition",
+        "HanlinComponentProtocolMapping",
+        "ComponentCatalogDescriptor.validateComponentDefinitions()",
+        "PresentationProfile.motionPresetID"
+      ],
+      "versionBoundary": "Metadata maps to exact catalog reference and original OpenUI/A2UI type. SDK default motionPresetID is v1.relaxed. Metadata does not install a renderer or grant an effect.",
+      "currentUse": "Original PresentationKit/ChatUI remain the implementation. No parallel ComponentKit/MotionKit or new UI Registry.",
+      "requiredOriginalOwnerWork": "No new complete W0-W6 Component/Motion native release established by this worker. Original PRO owner must publish implementations and versioned admission evidence before consumer delivery can be claimed.",
+      "nativeStatus": "Metadata/source availability is not W5 product acceptance"
+    },
+    {
+      "id": "miniapps-library",
+      "originalAPI": [
+        "HanlinMiniAppsServices.catalog",
+        "HanlinMiniAppsServices.launch",
+        "HanlinMiniAppsServices.packageManagement",
+        "HanlinMiniAppsLibrary(services:)"
+      ],
+      "consumerPaths": [
+        "Source/ChavrusaText/MiniApps/OtzariaMiniAppsCatalogSession.swift",
+        "Source/ChavrusaText/MiniApps/OtzariaMiniAppsCatalogView.swift"
+      ],
+      "currentUse": "CatalogSession borrows original assistant preparation/services, validates parent/generation around callbacks, and retires its own presentation lease. CatalogView mounts original library.",
+      "wave2": "Use existing original chat/catalog owner or reader selection route.",
+      "wave4": "Borrow existing session services; do not replace process runtime, package registry or grant store.",
+      "nativeStatus": "Original full composition still requires current native artifact and candidate acceptance"
+    },
+    {
+      "id": "miniapps-return-and-save",
+      "originalAPI": [
+        "MiniAppInvocation",
+        "MiniAppSourceContext",
+        "MiniAppCallbacks",
+        "MiniAppResult",
+        "MiniAppBridgeStore",
+        "MiniAppTextEditing"
+      ],
+      "consumerPaths": [
+        "Source/ChavrusaText/MiniApps/OtzariaMiniAppsCoordinator.swift",
+        "Source/ChavrusaText/MiniApps/OtzariaMiniAppsDocument.swift",
+        "Source/ChavrusaText/MiniApps/OtzariaMiniAppsPersistence.swift",
+        "Source/ChavrusaText/MiniApps/OtzariaMiniAppsReceiptJournal.swift",
+        "Source/UI/iOS/Wrappers/iOSIbarotTextView.swift",
+        "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyAnnotatedText.swift"
+      ],
+      "versionBoundary": {
+        "annotationMetadata": "otzaria.annotation.v1",
+        "nativeEditorMetadata": "otzaria.original-editor.miniapps.v1",
+        "nativeEditorFilesMetadata": "otzaria.original-editor.files.v1",
+        "SDKPin": "99cee455f07354153d12e5213e0be68b5bfc37ca"
+      },
+      "currentUse": "Actual original selection and locator enter original picker. Native editor supplies its real native context/files. Original database commits receipt and annotation atomically. Exact replay is a no-op; byte-distinct conflicting replay is rejected.",
+      "wave2": "Use OtzariaMiniAppsCoordinator.showReader/showStudySelection from original native selection; retain UTF16 coordinates and source identity.",
+      "wave4": "Use existing editor/native context and durable original receipt path; typed note URLs never become attachment authority.",
+      "acceptance": "15 document + 8 receipt portable PASS; actual current TextStudio/File Workshop warm/cold and multiwindow UI still required",
+      "nativeStatus": "Current complete candidate NOT_RUN"
+    },
+    {
+      "id": "guided-navigation",
+      "originalAPI": [
+        "UIGuideDefinition",
+        "UIGuideRun",
+        "PublicNavigationSpecV2",
+        "UISceneSnapshot",
+        "UISceneReceipt",
+        "ActionClock"
+      ],
+      "versionBoundary": {
+        "guideScenarioJSON": 1,
+        "publicNavigationSpec": 2,
+        "maximumSteps": 12,
+        "maximumOperations": 24,
+        "perNativeActionSeconds": 15,
+        "cumulativeActiveNavigationSeconds": 180
+      },
+      "consumerPaths": [
+        "Source/Otzaria/UIRouting/Sources/OtzariaUIRouting/Guides/GuidedNavigation.swift",
+        "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingHost.swift"
+      ],
+      "currentUse": "Original mounted scene owns navigation. Manual/automatic dispatch share original port and bounded deadline. Human reading/Explore pauses do not spend action time; cancelled children count until joined. External receipt window remains bounded.",
+      "wave2": "Use original reader/study journey and source locator; scene/backend revision and actual visible presentation must confirm each step.",
+      "wave4": "Keep controls in actual original Inspector; coach mark rendering cannot synthesize acknowledgement.",
+      "acceptance": "18 portable tests PASS; original 4 native selectors NOT_RUN",
+      "nativeSelectors": [
+        "MaktabahUITests/NativeRoutingAcceptanceTests/testGuidedAutomaticJourneyCompletesExploresResumesAndReplays",
+        "MaktabahUITests/NativeRoutingAcceptanceTests/testGuidedSearchJourneyUsesOriginalFocusedSearchControl",
+        "MaktabahUITests/NativeRoutingAcceptanceTests/testGuidedStudyJourneyKeepsControlsInOriginalInspectorOnIPad",
+        "MaktabahUITests/NativeRoutingAcceptanceTests/testGuidedStudyJourneyKeepsControlsInOriginalInspectorOnIPhone"
+      ]
+    },
+    {
+      "id": "a2ui-registered-projection",
+      "originalAPI": [
+        "HanlinA2UIResultStore.register",
+        "HanlinA2UIResultStore.registerModelPart",
+        "HanlinA2UIResultStore.receive(_:sequence:for:)",
+        "HanlinA2UIResultStore.finishRun",
+        "HanlinA2UIResultStore.sealRun",
+        "HanlinA2UIResultStore.discardAll",
+        "HanlinA2UIResultProjectionSource",
+        "HanlinChatContentProjection",
+        "HanlinChatContentProjectionSource"
+      ],
+      "versionBoundary": "Exact run/result/origin/generation; original store mints generation and owns ordered frame ingestion. Model parts use message identity, never fabricated tool call IDs.",
+      "bounds": {
+        "messageParts": 128,
+        "markdownUTF8BytesPerMessage": 1048576,
+        "projectionSourceMessages": 256
+      },
+      "admission": "Projection requires already-registered original owner. Never infer surface authority from .file, prose, fenced JSON or a fake owner.",
+      "lifecycle": "Successful producer EOF uses finishRun. Cancellation/failure/invalidation seal/discard; teardown discardAll. Original live sink validates originating host/session for each action.",
+      "gap": {
+        "originalAdapterPath": "AI_HLY/Downstream/ChatPresentation/AgentSDK/HanlinA2UIAgentPresentationAdapter.swift",
+        "originalAdapter": "HanlinA2UIAgentPresentationAdapter",
+        "visibility": "internal final class",
+        "compileGate": "#if HANLIN_A2UI_POC",
+        "impact": "Public ordered store exists, but original full agent-to-presentation adapter is not exported to Maktabah in this source. Full A2UI stream integration is not established.",
+        "requiredAction": "Original Hanlin producer exports/adopts existing adapter through its approved public composition seam with its actual tests. Otzaria then consumes it; do not clone."
+      },
+      "nativeStatus": "NOT_RUN; no synthetic .file projection workaround"
+    }
+  ],
+  "nativeAndReleaseGates": {
+    "sourceIdentity": "Authenticated API files match original Git objects. Qualified generated selected14 root manifest is recorded separately; source checks are not native acceptance.",
+    "artifactAdmission": "Existing original producer must provide real published catalog and native_artifacts install/verify-source receipts. This handoff does not establish that gate.",
+    "compatibility": "Current package graph/ABI and Debug/Release Simulator/Device remain with coordinated owners. No pin/deployment-target change here.",
+    "releaseOwnerTask": "1221057340948111",
+    "testFlight": "No upload by this worker. Cancelled CI11301 is distinct from MAIN_SESSION's reported Mac2 maintenance11301 VALID/IN_BETA_TESTING delivery. The maintenance source excludes full integration; it grants no full-candidate TestFlight credit. See successorRecords for exact source/report.",
+    "historicalEvidence": "No Native116/Release114/Release136+2/Study22 PASS is promoted by this handoff."
+  },
+  "asana": {
+    "presentation": "1220636669052920",
+    "sharedComponentsMotion": "1221078279485730",
+    "W5": "1221078484608088",
+    "guidedToursHandoff": "1220940180760874",
+    "miniAppsBridge": "1220828323110690",
+    "UIRegistryOwner": "1220542467495722"
+  },
+  "source": {
+    "originalSDKRepository": "davidpovarsky/hanlin-ai",
+    "originalSDKRevision": "99cee455f07354153d12e5213e0be68b5bfc37ca",
+    "reviewedConsumerLocalRevision": "10380b4150029205fd67fc5dc221b5684b794d2d",
+    "latestSharedCandidateReportedByParent": "4a431694f6a6725277a815ab90a97cc513d295d2",
+    "authenticatedOriginalSDKFiles": [
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/PresentationProfile.swift",
+        "bytes": 13985,
+        "sha256": "4ec72603c1e300e4551faf24073e3c62807b16877b2070c29712397ea141e3f4",
+        "gitBlob": "c48ae4553f5f17edab1e5a9f506b4975b3f1d2a5"
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/HostSurfaceDescriptor.swift",
+        "bytes": 9230,
+        "sha256": "bc9ca63ca64c7508c9b0855ffd6d976027efc50ef4b26fd25edb2436e183cfed",
+        "gitBlob": "65b62970819fff2dd64daa2e8a315bab6b9464d2"
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/MessageOpenUIStateStore.swift",
+        "bytes": 7480,
+        "sha256": "42a72f6df44c088c00d16751e8fffbdb14ef27a0c35335d0511848ecc52bdfaf",
+        "gitBlob": "3c23d1ad7bab76cc6a1ccbe64ad1baed0238935e"
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/HanlinComponentDefinition.swift",
+        "bytes": 13273,
+        "sha256": "8e71d75966cda8b7d0133cf6f9959f03908a7f0baba5892d3087c6b9d76b5b23",
+        "gitBlob": "cdedd2882a97612fb5f726b6880637a45d917e91"
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinMiniAppsUI/HanlinMiniAppsServices.swift",
+        "bytes": 1877,
+        "sha256": "0a0efd44f373f4069e39388b5a85a8b568943d8496abea6d121e246e9162f0db",
+        "gitBlob": "b30673fa4c3ab9232a6153a8894ed67f991ddc2b"
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UIResultOwner.swift",
+        "bytes": 14380,
+        "sha256": "6ad4c82fe8b4038ebe84ad56c9b445cb116020192b4e54949efbd16e0c90eadc",
+        "gitBlob": "2a21d04be60607abdb34d2e98ef6dad39f9f9e60"
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UIResultProjectionSource.swift",
+        "bytes": 1582,
+        "sha256": "8b6da50e32d8e7ba2e15eafc3b77b51fa0eb98541592a361329c20e7eecdd3ab",
+        "gitBlob": "381f4640de03ef800fa270af19ece2d69f741149"
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinChatContentProjection.swift",
+        "bytes": 3586,
+        "sha256": "0bae6b919c4c5748f624944e637b02a1a8980af338b8ecb78fa94053f0638142",
+        "gitBlob": "c3bde0dd3f2535e0694ff6e1e600d505249168f6"
+      },
+      {
+        "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppContracts.swift",
+        "bytes": 9297,
+        "sha256": "68dd3e2a75baa2cb92b3b8dacf2595ca7d73d1421316c00ac29f5bad18c93f42",
+        "gitBlob": "b9ecd557d14a1248faa1be84d2fe0ac842c1b972"
+      },
+      {
+        "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppBridgeStore.swift",
+        "bytes": 11436,
+        "sha256": "a50fcd574c1716c62440ec46ed58e4576d0906c3084b9a7a0e1b3ddad97a1048",
+        "gitBlob": "6e53a5dcaec0b46e36ee314cba4e2c152bae6b4d"
+      },
+      {
+        "path": "AI_HLY/Downstream/ChatPresentation/AgentSDK/HanlinA2UIAgentPresentationAdapter.swift",
+        "bytes": 15900,
+        "sha256": "c3132c5fdb258d159389f5c8d6ec3c373fafcfb70a7db183916f263a0021a48a",
+        "gitBlob": "cf002ea211e1d413d8ac8def37c02f482df68cdc"
+      }
+    ],
+    "authenticatedConsumerFiles": [
+      {
+        "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatOwner.swift",
+        "bytes": 50823,
+        "sha256": "f904b054274e4209c82ac96c69ee38ce3f4e8e5925dafa19f62b3271168d5ac8",
+        "gitBlob": "3270745030cd73f3c7e830fc58999b9e006549da"
+      },
+      {
+        "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift",
+        "bytes": 72869,
+        "sha256": "251895932b978d99b6cd8135222d19e1b7f9be66826629368b33ec85d8bed047",
+        "gitBlob": "83b33876365e8f7b0029641eca9d94d71f7f089f"
+      },
+      {
+        "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift",
+        "bytes": 33312,
+        "sha256": "77e0a286d7160318ce3076051f7c11156577a7794b5eb857882e1bd059b5a19c",
+        "gitBlob": "a610378c99698042514174e989c2748320c35c21"
+      },
+      {
+        "path": "Source/ChavrusaText/MiniApps/OtzariaMiniAppsCatalogSession.swift",
+        "bytes": 4735,
+        "sha256": "fcc8809c947a892295d5bedf85c2206ebb7cb53e5eb909c1a0b56b8a30be39e0",
+        "gitBlob": "cacfd25977ab3bcd1d9e2de060427d3f0434d1ea"
+      },
+      {
+        "path": "Source/ChavrusaText/MiniApps/OtzariaMiniAppsCatalogView.swift",
+        "bytes": 1677,
+        "sha256": "20c99b318e86fe17e298dab32b3717247f9fe37c7c5cf559d2ae67b5cb0ae12a",
+        "gitBlob": "745d65040521d1a4c066424a7bfc8cadbef3d25d"
+      },
+      {
+        "path": "Source/ChavrusaText/MiniApps/OtzariaMiniAppsCoordinator.swift",
+        "bytes": 41683,
+        "sha256": "f708e2ec64009b4bee1eba0a2cf0fa6fea21e5aaa7ca021fdf6a2502bca0e8e9",
+        "gitBlob": "7a15264f010eb13eec955f3fb8c6fef3f5fd00ec"
+      },
+      {
+        "path": "Source/ChavrusaText/MiniApps/OtzariaMiniAppsDocument.swift",
+        "bytes": 4275,
+        "sha256": "0d21c657e2106ce3907059f11e2e8d3d12f83d1e793d7efe9b615fee77b22e74",
+        "gitBlob": "695f6136cb6c965d83b079653d9972e23dc75490"
+      },
+      {
+        "path": "Source/ChavrusaText/MiniApps/OtzariaMiniAppsPersistence.swift",
+        "bytes": 15587,
+        "sha256": "c0bf416e9f8f8988717009364bd65711c3e7b46b637c3a1fe8849df37973a464",
+        "gitBlob": "daa764c4857b1a63a2413d04e48c4edee6fdd3a3"
+      },
+      {
+        "path": "Source/ChavrusaText/MiniApps/OtzariaMiniAppsReceiptJournal.swift",
+        "bytes": 2388,
+        "sha256": "1d267e07fe52e1ff47b5e1e788f175ce07acfbb11d3408bebc7e0503d58005ff",
+        "gitBlob": "d65f9aaf2f6d17c733660f973aeb0019cef2d96e"
+      },
+      {
+        "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingHost.swift",
+        "bytes": 27657,
+        "sha256": "820ab6016fba4afcddd6e4a82b5e41736ab4cf9378b7e3320765903936aec654",
+        "gitBlob": "e3d7faa4b5a75cb3e57e4006246049fbddcfbe65"
+      },
+      {
+        "path": "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyAnnotatedText.swift",
+        "bytes": 13580,
+        "sha256": "c6c151d5e0d081eaec24d80e365bf2a6700e6cacbe1e5bb2c10108fb2b3f041a",
+        "gitBlob": "18c12da4312aab678cbc7760b03141849c679c75"
+      },
+      {
+        "path": "Source/Otzaria/UIRouting/Sources/OtzariaUIRouting/Guides/GuidedNavigation.swift",
+        "bytes": 13001,
+        "sha256": "5569929e58514347364d7fd234fbf176ad5c4f7a1276eae56468c4865bdd595b",
+        "gitBlob": "6f7ff810be7be45b5382a53ad2cc72cee5792cce"
+      },
+      {
+        "path": "Source/UI/iOS/Wrappers/iOSIbarotTextView.swift",
+        "bytes": 61208,
+        "sha256": "72fca68f6a677ddc4aab3d09f87a222c2b49467dbcfa9d824581d47b552606f9",
+        "gitBlob": "273d47c792eef5150c64a9342ef6d18786f36741"
+      },
+      {
+        "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinInspectorEmbedding.swift",
+        "bytes": 22214,
+        "sha256": "3eaafc63cbc948882b21af1db61f2510d61760e9b3415e59646b40470e46cd6e",
+        "gitBlob": "52fcdbe6867f7af670631d603900ec7d12f73d29"
+      },
+      {
+        "path": "Scripts/CI/hanlin-application-source.inputs.json",
+        "bytes": 190781,
+        "sha256": "70b9e94c108645bf8a647b8cf23099b46dc4bb544327c56ca93d84cd2c06d422",
+        "gitBlob": "9fd3fb4275405d47345c4e38eb1510d81339726c"
+      }
+    ],
+    "selectedProfile": {
+      "contractPath": "Scripts/CI/hanlin-application-source.inputs.json",
+      "contractSHA256": "70b9e94c108645bf8a647b8cf23099b46dc4bb544327c56ca93d84cd2c06d422",
+      "qualification": "QUALIFIED_ORIGINAL_GENERATOR",
+      "targetCount": 87,
+      "applicationSourceCount": 643,
+      "selectedProducts": [
+        "HanlinAgentCore",
+        "HanlinApplication",
+        "HanlinChatCore",
+        "HanlinChatUI",
+        "HanlinExternalBridge",
+        "HanlinExternalBridgeUI",
+        "HanlinHostContracts",
+        "HanlinMiniAppsBridge",
+        "HanlinMiniAppsPicker",
+        "HanlinPlatformContracts",
+        "HanlinPresentationKit",
+        "HanlinRichUI",
+        "HanlinScriptUI",
+        "HanlinTorahTools"
+      ],
+      "generatedOutputs": [
+        {
+          "path": "Package.swift",
+          "sha256": "53b02d8e4a1d1dae37106f07e342fdd34e79bd5177f0da2aa5855fe77e4f125d",
+          "matchesQualifiedOriginalGenerator": true
+        },
+        {
+          "path": "docs/agent-sdk/unified-package-manifest.json",
+          "sha256": "74005b2bc02a2d462bd5daccb5c025f7257654d5fd96b17998a57270d4811923",
+          "matchesQualifiedOriginalGenerator": true
+        }
+      ],
+      "rawGit99ManifestSHA256": "7f0a3a090973f678e274efecdd989f6164674d66487c643055e99995ea620bbb",
+      "meaning": "The original selected14 generator intentionally differs from the all-product Git99 root manifest. Both qualified generated outputs match the existing contract; no source or products were changed here. This is not a native artifact install receipt."
+    }
+  },
+  "successorRecords": [
+    {
+      "recordVersion": "OTZ-FINAL-05-EXPERIENCES-20261203.2",
+      "meaning": "Follow-up identity and release clarification; the authenticated10380 source snapshot above is preserved.",
+      "latestSharedCandidateReportedByParent": "569534cabc4ead20d30d27a10e58fa5ce245c9cf",
+      "ingressCorrection": {
+        "localCommit": "1fd9899e8ed6ed13391e984c07d17c1611485ea5",
+        "path": "Source/ChavrusaText/MiniApps/OtzariaMiniAppsCoordinator.swift",
+        "sha256": "841ea35d0c83015ef791b8cbc5594bee7f8eeb0d299f7adf530e5c3e8a1a89a5",
+        "change": "showReader now uses existing LibraryStudyTextRanges.sameBytes before applying captured UTF16 selection, matching original Study selection semantics.",
+        "nativeCallsiteAcceptance": "NOT_RUN",
+        "validation": "One guard reviewed and diff checked; no additional test suite or native build claimed."
+      },
+      "releaseClarification": {
+        "originalCIRun11301": "CANCELLED",
+        "maintenanceDelivery": {
+          "source": "6d26b28f007765abc369e8f8664328c3a45226e1",
+          "build": "11301",
+          "host": "Mac2",
+          "statusReported": "VALID / IN_BETA_TESTING",
+          "reportedAtUTC": "2026-12-03T20:47:00Z",
+          "reportedBy": "MAIN_SESSION, relayed by OTZ-FINAL-05 root",
+          "independentlyVerifiedByThisWorker": false,
+          "scope": "Separate early maintenance candidate; excludes the full integrated Hanlin/MiniApps/Guide product."
+        },
+        "fullIntegratedCandidateTestFlight": "NOT_ESTABLISHED by this record; no credit transferred from maintenance11301.",
+        "releaseOwnerTask": "1221057340948111",
+        "competingUploadStarted": false
+      }
+    }
+  ]
+}

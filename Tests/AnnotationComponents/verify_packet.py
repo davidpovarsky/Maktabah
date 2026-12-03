@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import re
+import stat
 import subprocess
 import sys
 
@@ -169,6 +170,7 @@ def verify_provider(path, dependencies):
     for relative, expected_tree in dependencies["providerModules"].items():
         require(git(path, "rev-parse", "HEAD:" + relative) == expected_tree,
                 "Original provider module tree differs: " + relative)
+        verify_provider_files(path, relative)
         require(not git(path, "diff", "--name-only", "HEAD", "--", relative),
                 "Original provider module has edited tracked files: " + relative)
         require(not git(path, "ls-files", "--others", "--exclude-standard", "--", relative),
@@ -177,6 +179,39 @@ def verify_provider(path, dependencies):
                         relative + "/Sources"),
                 "Original provider sources contain ignored extra inputs: " + relative)
     return "VERIFIED_ORIGINAL_MODULE_TREES"
+
+
+def verify_provider_files(root, module):
+    # Git's index may mark a tracked file skip-worktree or assume-unchanged.
+    # Neither an unchanged HEAD tree nor an empty diff proves those bytes are
+    # physically present for SwiftPM. Check the real compiler inputs as well.
+    records = git(root, "ls-tree", "-rz", "--full-tree", "HEAD", "--", module)
+    require(records, "Original provider module has no tracked inputs: " + module)
+    for record in records.split("\0"):
+        if not record:
+            continue
+        header, relative = record.split("\t", 1)
+        mode, kind, expected_blob = header.split(" ")
+        require(kind == "blob" and mode in ("100644", "100755"),
+                "Unsupported original provider input mode: " + relative)
+        components = Path(relative).parts
+        require(not Path(relative).is_absolute() and ".." not in components,
+                "Invalid original provider input path: " + relative)
+        parent = root
+        for component in components[:-1]:
+            parent = parent / component
+            require(parent.is_dir() and not parent.is_symlink(),
+                    "Original provider directory is missing or redirected: " + relative)
+        physical = root / relative
+        require(physical.exists() and not physical.is_symlink(),
+                "Original provider input is missing or redirected: " + relative)
+        observed = physical.stat()
+        require(stat.S_ISREG(observed.st_mode),
+                "Original provider input is not a regular file: " + relative)
+        require(bool(observed.st_mode & 0o111) == (mode == "100755"),
+                "Original provider executable mode differs: " + relative)
+        require(git_blob_sha1(physical.read_bytes()) == expected_blob,
+                "Original provider physical bytes differ: " + relative)
 
 
 def verify_resolved(path, dependencies):

@@ -1,0 +1,13 @@
+{
+  "command": [
+    "python3",
+    "/mnt/development/projects/worktrees/Maktabah-otz-final05-experiences-20261203/Tests/HQ/miniapps/run_checks.py",
+    "--swiftc",
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+    "--bridge-products",
+    "/mnt/development/projects/worktrees/Maktabah-otz-final05-experiences-20261203/build/otz-final05-miniapps-utf8-20261203/bridge-products"
+  ],
+  "exit": 0,
+  "stdout": "PASS unicode_fixture_is_equal_for_swift_but_has_distinct_bytes\nPASS canonical_equivalent_later_note_edit_is_preserved\nPASS canonical_equivalent_live_draft_is_not_overwritten\nPASS absent_note_and_explicit_empty_note_remain_distinct\nPASS source_quote_bytes_remain_bound_to_captured_offsets\nPASS cold_capture_roundtrip_hebrew_anchor_profile\nPASS actual_note_utf16_selection_replacement\nPASS read_only_reader_selection_returns_annotation_not_book\nPASS insertion_uses_original_note_selection\nPASS empty_document_replacement_is_retained\nPASS url_result_is_preserved_in_plain_note\nPASS attachment_result_references_host_retained_file\nPASS missing_file_never_becomes_empty_note\nPASS changed_original_selection_preserved\nPASS display_operation_does_not_edit_document\nRESULT 15 PASS / 0 FAIL\nCOMMITTED_WITHOUT_TRANSPORT_ACK\nREPLAYED_WITHOUT_SECOND_EDIT\nPASS edit_and_receipt_commit_in_original_sqlite_transaction\nPASS same_result_replay_does_not_run_edit\nPASS conflicting_callback_preserves_original_edit\nPASS byte_distinct_result_must_not_replay_as_original\nPASS profile_retirement_rolls_back_edit_and_receipt\nPASS failed_native_edit_never_leaves_ack_receipt\nPASS first_process_durably_saves_before_callback_ack\nPASS new_process_replays_saved_receipt_without_duplicate\nRESULT 8 PASS / 0 FAIL\n",
+  "stderr": ""
+}

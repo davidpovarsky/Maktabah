@@ -23,6 +23,14 @@ enum OtzariaMiniAppsReceiptChecks {
         let path = directory.appendingPathComponent("notes.sqlite").path
         let database = try SQLiteDatabase(path: path)
         try database.execute(query: "CREATE TABLE notes (id INTEGER PRIMARY KEY, text TEXT NOT NULL);")
+        if CommandLine.arguments.contains("--unicode-only") {
+            guard try rejectsCanonicallyEquivalentReceipt(database) else {
+                print("FAIL byte_distinct_result_must_not_replay_as_original")
+                exit(41)
+            }
+            print("PASS byte_distinct_result_must_not_replay_as_original")
+            return
+        }
         var passed = 0
         func check(_ value: @autoclosure () throws -> Bool, _ label: String) throws {
             guard try value() else { throw Failure() }
@@ -41,6 +49,9 @@ enum OtzariaMiniAppsReceiptChecks {
         } catch MiniAppBridgeError.conflictingResult {
             try check(count(database, table: "notes") == 1, "conflicting_callback_preserves_original_edit")
         }
+        try check(rejectsCanonicallyEquivalentReceipt(database),
+            "byte_distinct_result_must_not_replay_as_original")
+
         var validations = 0
         do {
             _ = try OtzariaMiniAppsReceiptJournal.commit(requestID: UUID(), resultJSON: "retired",
@@ -86,6 +97,34 @@ enum OtzariaMiniAppsReceiptChecks {
                 : "new_process_replays_saved_receipt_without_duplicate")
         }
         print("RESULT \(passed) PASS / 0 FAIL")
+    }
+
+    /// Swift considers these JSON strings canonically equivalent. The transport
+    /// identity still differs: accepting it as replay would acknowledge new bytes
+    /// without committing them or surfacing the required conflict.
+    static func rejectsCanonicallyEquivalentReceipt(_ database: SQLiteDatabase) throws -> Bool {
+        let original = "{\"text\":\"שָׁלוֹם \u{00E9}\"}"
+        let changed = "{\"text\":\"שָׁלוֹם e\u{0301}\"}"
+        guard original == changed, !original.utf8.elementsEqual(changed.utf8) else { throw Failure() }
+        let id = UUID()
+        let before = try count(database, table: "notes")
+        _ = try write(database: database, id: id, result: original, text: "original bytes")
+        var refused = false
+        do { _ = try write(database: database, id: id, result: changed, text: "must not replace") }
+        catch MiniAppBridgeError.conflictingResult { refused = true }
+        let replay = try write(database: database, id: id, result: original, text: "must not replace")
+        let stored = try database.fetch(query:
+            "SELECT result_json FROM miniapps_result_receipts WHERE request_id = ?;", parameters: [id.uuidString]) {
+                $0.string(at: 0) ?? ""
+            }.first
+        let after = try count(database, table: "notes")
+        let preserved = replay.replayed && replay.value == "original bytes"
+            && stored?.utf8.elementsEqual(original.utf8) == true
+            && after == before + 1
+        // Keep the older focused counts independent from this additional request.
+        try database.execute(query: "DELETE FROM miniapps_result_receipts WHERE request_id = ?;", parameters: [id.uuidString])
+        try database.execute(query: "DELETE FROM notes WHERE text = 'original bytes';")
+        return refused && preserved
     }
 
     static func count(_ db: SQLiteDatabase, table: String) throws -> Int {

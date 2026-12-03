@@ -15,6 +15,11 @@ final class OtzariaHanlinConversationStoreTests: XCTestCase {
         var isCurrent = true
     }
 
+    @MainActor private final class ReentrantAuthority {
+        weak var scoped: OtzariaHanlinScopedConversationStore?
+        func validate() { scoped?.revoke() }
+    }
+
     private func fixture() throws -> (URL, HanlinHostSession, OtzariaHanlinHistory) {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent("otzaria-owned-store-" + UUID().uuidString)
         let namespace = try HanlinConversationNamespace(app: "otzaria", account: UUID().uuidString,
@@ -154,6 +159,40 @@ final class OtzariaHanlinConversationStoreTests: XCTestCase {
         do { try await port.save(metadata(identity), replacing: nil); XCTFail("Stale callback must fail") }
         catch { XCTAssertEqual(error as? HanlinHostError, .staleContext) }
         XCTAssertEqual(try Data(contentsOf: file(root, identity)), before)
+    }
+
+    func testSynchronousOwnerRevocationPreventsEveryReadAndWrite() async throws {
+        for operation in ["history", "metadata", "saveHistory", "saveMetadata", "deleteMetadata"] {
+            let (root, identity, history) = try fixture()
+            defer { try? FileManager.default.removeItem(at: root) }
+            let store = OtzariaHanlinConversationStore(rootURL: root)
+            _ = try store.saveHistory(history, id: identity.conversationID,
+                namespace: identity.context.namespace, replacing: nil)
+            try store.saveMetadata(metadata(identity), replacing: nil)
+            let before = try Data(contentsOf: file(root, identity))
+            let authority = ReentrantAuthority()
+            let scoped = OtzariaHanlinScopedConversationStore(identity: identity, store: store) {
+                authority.validate()
+            }
+            authority.scoped = scoped
+            var changed = history
+            changed.draft = "A synchronously revoked owner must not commit this draft"
+            func perform() throws {
+                switch operation {
+                case "history": _ = try scoped.history()
+                case "metadata": _ = try scoped.load(identity.conversationID, namespace: identity.context.namespace)
+                case "saveHistory": _ = try scoped.saveHistory(changed, replacing: 0)
+                case "saveMetadata": try scoped.save(metadata(identity, revision: 1), replacing: 0)
+                case "deleteMetadata": try scoped.delete(identity.conversationID,
+                    namespace: identity.context.namespace, replacing: 0)
+                default: XCTFail("Unknown test operation")
+                }
+            }
+            XCTAssertThrowsError(try perform(), operation) {
+                XCTAssertEqual($0 as? HanlinHostError, .staleContext, operation)
+            }
+            XCTAssertEqual(try Data(contentsOf: file(root, identity)), before, operation)
+        }
     }
 
     func testExplicitHistoryDeletionCannotBeResurrectedByDelayedFirstSDKSave() async throws {

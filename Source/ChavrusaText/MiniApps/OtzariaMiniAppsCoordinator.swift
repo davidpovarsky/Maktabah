@@ -157,7 +157,7 @@ final class OtzariaMiniAppsCoordinator {
 
     func showReader(sourceText: String, range: NSRange, reader: ReaderViewModel, textView: UITextView) {
         do {
-            guard sourceText == reader.contentText, textView.window != nil,
+            guard LibraryStudyTextRanges.sameBytes(sourceText, reader.contentText), textView.window != nil,
                   let swiftRange = Range(range, in: sourceText) else { throw MiniAppBridgeError.invalidSelection }
             let selectedText = String(sourceText[swiftRange])
             let draft = try reader.makeAnnotationDraft(in: range, mode: .highlight,
@@ -322,7 +322,7 @@ final class OtzariaMiniAppsCoordinator {
             let editor = document.editorID.flatMap { editors[$0] }.flatMap {
                 $0.currentText() == nil ? nil : $0
             }
-            if let current = editor?.currentText(), current != document.draftNote {
+            if let current = editor?.currentText(), !document.matchesDraftNote(current) {
                 throw OtzariaMiniAppsError.changedDocument
             }
             let attachments = try retainAttachments(result, store: store)
