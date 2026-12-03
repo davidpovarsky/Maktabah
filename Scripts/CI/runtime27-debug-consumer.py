@@ -66,7 +66,7 @@ EXPLICIT_GUIDE_CASES = [
         "oracle": "Exact installed miniTest10 source and original iPad reader; fresh guided-tour native receipt at Reader/Inspector/Reader, original Inspector and hittable Guide controls, then Finish."
     },
     {
-        "case_id": "NativeRoutingAcceptanceTests/testGuidedStudyJourneyKeepsControlsInOriginalInspectorOnIPhone",
+        "case_id": "NativeRoutingPhoneAcceptanceTests/testGuidedStudyJourneyKeepsControlsInOriginalInspectorOnIPhone",
         "device": "iphone",
         "oracle": "Exact installed miniTest10 source and original iPhone reader; fresh guided-tour native receipt at Reader/Inspector/Reader, original compact Inspector and hittable Guide controls, then Finish."
     }
