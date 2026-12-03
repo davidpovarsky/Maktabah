@@ -1,0 +1,136 @@
+{
+  "schema": "otz-final05-binding9-actual-native-acceptance/1",
+  "status": "ACTUAL_ORIGINAL_BINDING9_PASS",
+  "observed_at": "2026-12-03T23:10:27.905802+00:00",
+  "run": {
+    "id": 47222838864,
+    "job_id": 144669320480,
+    "workflow_id": 440230156,
+    "url": "https://github.com/davidpovarsky/Maktabah/actions/runs/47222838864",
+    "attempt": 1,
+    "conclusion": "success",
+    "pull_request": 31
+  },
+  "artifact": {
+    "id": 15783501918,
+    "name": "hanlin-binding9-9ec89ddf17ce42d95cb20e429d24ef128c3c6b3e",
+    "sha256": "fdc88a4469b218110a18b4073b72e2940e5f573d54d9c44f16ef04caf63f67a9",
+    "bytes": 176376,
+    "retained_path": "/mnt/development/projects/evidence/otz-final05-host-20261203/binding9-ci-47222838864/otz-final05-binding9-47222838864.zip"
+  },
+  "immutable_consumer": "9ec89ddf17ce42d95cb20e429d24ef128c3c6b3e",
+  "product_integration": "521193590ccfc9cfa8476d09644894f130a60e00",
+  "original_sdk": "99cee455f07354153d12e5213e0be68b5bfc37ca",
+  "toolchain": {
+    "developer_directory": "/Applications/Xcode_27.2.app/Contents/Developer",
+    "xcode": "Xcode 27.2\nBuild version 27B52",
+    "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0",
+    "swift_path": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+    "os": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "architecture": "arm64"
+  },
+  "tests": {
+    "expected": [
+      "testCancellationNeverReachesTheHostAndRevocationCannotResume",
+      "testDirectActivationUsesTheSameSessionAndIsSingleUse",
+      "testNativeValidationCannotSynchronouslyRevokeAndThenAuthorizeWork",
+      "testOriginalHandoffDeniesWorkUntilTheSameConversationHasANewSession",
+      "testOriginalHandoffRejectsForeignConversationAndNamespace",
+      "testPreparationRechecksTheActualCurrentHostCallback",
+      "testTextOnlyProjectionCancellationCannotReachTheOriginalOwner",
+      "testTextOnlyProjectionExposesNoToolsOrSkillInstructionsWithoutPreparingThem",
+      "testTextOnlyProjectionRejectsForeignIdentityAndOriginalOwnerRevocation"
+    ],
+    "passed": [
+      "testCancellationNeverReachesTheHostAndRevocationCannotResume",
+      "testDirectActivationUsesTheSameSessionAndIsSingleUse",
+      "testNativeValidationCannotSynchronouslyRevokeAndThenAuthorizeWork",
+      "testOriginalHandoffDeniesWorkUntilTheSameConversationHasANewSession",
+      "testOriginalHandoffRejectsForeignConversationAndNamespace",
+      "testPreparationRechecksTheActualCurrentHostCallback",
+      "testTextOnlyProjectionCancellationCannotReachTheOriginalOwner",
+      "testTextOnlyProjectionExposesNoToolsOrSkillInstructionsWithoutPreparingThem",
+      "testTextOnlyProjectionRejectsForeignIdentityAndOriginalOwnerRevocation"
+    ],
+    "count": 9,
+    "failed": [],
+    "missing": [],
+    "warnings": 0,
+    "swift_exit_code": 0,
+    "strict_verifier": "EXECUTED_PASS",
+    "raw_log_sha256": "9ad63f204c852584df886a2a3e441ceb1539a11b64bfede4cfa7abb00d2d5ec8"
+  },
+  "compiled_production_boundary": {
+    "sha256": "7c90965ded78af492b24a6e34d74dee23a6d83b7a39f759a4df959cbc0931d6e",
+    "bytes": 87746,
+    "compiled_declaration_start_byte": 2589,
+    "compiled_declaration_end_byte": 7584,
+    "compiled_declaration_sha256": "80251a8d51b48821db47d3312861fb5bac7f0dda57db362b99373b80e4818868",
+    "compiled_file_sha256": "d3621b8c34082c843c210c00467f4635b57957e505ebb48277affad8a5c6940f"
+  },
+  "source_equality": {
+    "consumer_before_after": true,
+    "current_shared_revision": "d7bf37267f4a26878146a45133292a5352f9ae3d",
+    "current_shared_files": [
+      {
+        "path": "tools/hq-hanlin-consumer-store.py",
+        "expected": "fc7dc4a575c4d0859ffc0db65c91cbdd8c406fa8",
+        "actual": "fc7dc4a575c4d0859ffc0db65c91cbdd8c406fa8",
+        "match": true
+      },
+      {
+        "path": "Scripts/CI/verify-faithful-xctest.py",
+        "expected": "0084b85d78c0c9cedd0fbcd12363cec5d39afda1",
+        "actual": "0084b85d78c0c9cedd0fbcd12363cec5d39afda1",
+        "match": true
+      },
+      {
+        "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift",
+        "expected": "260dd713c962fc7d6d5b491f52560b55c33c881e",
+        "actual": "260dd713c962fc7d6d5b491f52560b55c33c881e",
+        "match": true
+      },
+      {
+        "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinConversationStore.swift",
+        "expected": "a4f3dea64888bc2b6007bf98a11f6f55879fef71",
+        "actual": "a4f3dea64888bc2b6007bf98a11f6f55879fef71",
+        "match": true
+      },
+      {
+        "path": "Tests/HQ/hanlin-consumer/OtzariaHanlinCatalogHostBindingTests.swift",
+        "expected": "45c5d767577e4629e16944f584da8f1d0ced6a14",
+        "actual": "45c5d767577e4629e16944f584da8f1d0ced6a14",
+        "match": true
+      },
+      {
+        "path": "Tests/HQ/hanlin-consumer/OtzariaHanlinConversationStoreTests.swift",
+        "expected": "fe062b9c6bb172beecea81ed852234ea83de5f39",
+        "actual": "fe062b9c6bb172beecea81ed852234ea83de5f39",
+        "match": true
+      }
+    ],
+    "original_sdk_current_revision": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+    "original_sdk_current_tree": "71e86a7b46285a68045a16577964de19f507e1b4",
+    "original_sdk_identical_complete_scoped_module_members": 62,
+    "reuse_receipt": "SDK73FF-INPUT-IDENTITY.json",
+    "no_repeat_execution": true
+  },
+  "boundaries": {
+    "native_ui_executed": 0,
+    "provider_executed": false,
+    "original_model_engine_executed": false,
+    "swift_data_catalog_executed": false,
+    "keychain_executed": false,
+    "whole_app_typechecked": false,
+    "native_artifact_abi_qualified": false,
+    "physical_protection_verified": false,
+    "canonical_authenticated_shared_history_qualified": false,
+    "testflight_qualified": false
+  },
+  "evidence_scope": "The existing original-source consumer harness compiled the complete production current-host binding and text-only projection declaration with original complete HostContracts, PlatformContracts, PresentationKit and ChatMessage DTOs. Nine actual XCTest controls executed. The original provider engine, native model/catalog UI and remaining ChatSession declaration were outside the compiled component. Earlier NOT_RUN and local-capacity observations remain historical and unmodified.",
+  "owner": {
+    "run": "chat-322e4c8f5dd4417c9a06ce7dc28550ba",
+    "agent": "agent-0906a967f97a440bb20f2a75ea88c5e2",
+    "asana_status": "1221151759757121"
+  }
+}
