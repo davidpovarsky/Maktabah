@@ -286,6 +286,74 @@ def prepare(*, recovery=False):
     write(OUT / "source-before.json", context)
 
 
+def producer_manifest_path(destination):
+    manifests = list(destination.rglob("producer-manifest.json"))
+    if len(manifests) == 1:
+        return manifests[0]  # Preserve the historical single-export contract.
+    require(len(manifests) == 2, "Actual producer artifact has an ambiguous manifest set")
+    finals = [path for path in manifests
+              if path.parent / "consumer-build/producer-manifest.json" in manifests]
+    require(len(finals) == 1, "Actual producer artifact has an unrecognized checkpoint layout")
+    final = finals[0]
+    paths = (final, final.parent / "consumer-build/producer-manifest.json")
+    require(all(path.is_file() and not path.is_symlink() for path in paths),
+            "Original producer manifests must be regular files")
+    values = [json.loads(path.read_text()) for path in paths]
+    immutable = ("schema_version", "execution_origin", "producer_sha", "run_id", "bundle_id",
+                 "app_relative_path", "executable_name", "executable_sha256", "archive_name",
+                 "build_status", "architecture", "sdk", "physical_signing_status",
+                 "build_log_name", "build_log_sha256", "source_identity", "app_files")
+    require(all(key in values[0] and key in values[1] and values[0][key] == values[1][key]
+                for key in immutable), "Original producer checkpoint differs from the final build identity")
+    require(values[0]["schema_version"] == 1
+            and values[0]["execution_origin"] == "github-actions"
+            and values[0]["build_status"] == "EXECUTED_PASS"
+            and values[0]["physical_signing_status"] == "NOT_VALIDATED_BY_SIMULATOR"
+            and values[1].get("native_acceptance_status") == "NATIVE_ACCEPTANCE_RUNNING"
+            and isinstance(values[0].get("native_acceptance_status"), str)
+            and values[0]["native_acceptance_status"] not in ("", "NATIVE_ACCEPTANCE_RUNNING"),
+            "Original producer checkpoint is not its build-only snapshot")
+    receipts = []
+    for path, value in zip(paths, values):
+        # The original exporter freezes a distinct receipt at each stage. Bind
+        # both to the same real build; native acceptance is deliberately separate.
+        for key, filename in (("build_receipt", "producer-build-receipt.json"),
+                              ("build_log", "build.log"),
+                              ("archive", "HanlinMiniApps-simulator.zip")):
+            target = path.parent / filename
+            require(value.get(key + "_name") == filename and target.is_file()
+                    and not target.is_symlink() and digest(target) == value.get(key + "_sha256"),
+                    "Original producer checkpoint custody differs: " + filename)
+        receipt = json.loads((path.parent / "producer-build-receipt.json").read_text())
+        identity_path = path.parent / "source-identity.json"
+        require(identity_path.is_file() and not identity_path.is_symlink()
+                and digest(identity_path) == receipt.get("source_identity_sha256")
+                and json.loads(identity_path.read_text()) == value["source_identity"]
+                and value["source_identity"].get("commit") == value["producer_sha"]
+                and receipt.get("sha") == value["producer_sha"]
+                and receipt.get("build") == value["build_status"]
+                and receipt.get("status") == value["native_acceptance_status"]
+                and receipt.get("architecture") == value["architecture"]
+                and receipt.get("runtime", {}).get("version") == value["sdk"],
+                "Original producer frozen receipt differs from its source/build identity")
+        events = [json.loads(line) for line in (path.parent / "commands.jsonl").read_text().splitlines()]
+        require(any(event.get("argv") == receipt.get("build_command")
+                    and event.get("log") == "build.log" and event.get("exit") == 0
+                    and event.get("sha256") == value["build_log_sha256"] for event in events),
+                "Original producer successful build command is missing")
+        signature = value.get("codesign_verification", {})
+        signature_log = path.parent / "export-codesign.log"
+        require(signature.get("status") == "EXECUTED_PASS"
+                and signature.get("log_name") == signature_log.name and signature_log.is_file()
+                and not signature_log.is_symlink()
+                and digest(signature_log) == signature.get("log_sha256"),
+                "Original producer simulator signature receipt differs")
+        receipts.append(receipt)
+    require(receipts[0].get("build_command") == receipts[1].get("build_command"),
+            "Original producer checkpoint was built by a different command")
+    return final
+
+
 def restore_producer():
     config = configuration()
     write(OUT / "miniapps-bridge-source-proof.json", verify_miniapps_source_ownership())
@@ -311,9 +379,7 @@ def restore_producer():
         time.sleep(15)
     subprocess.run(["gh", "run", "download", run_id, "--repo", repository,
                     "--name", config["producer_artifact_name"], "--dir", str(destination)], cwd=ROOT, check=True, timeout=300)
-    manifests = list(destination.rglob("producer-manifest.json"))
-    require(len(manifests) == 1, "Actual producer artifact must contain one manifest")
-    manifest_path = manifests[0]
+    manifest_path = producer_manifest_path(destination)
     manifest = json.loads(manifest_path.read_text())
     require(manifest["schema_version"] == 1
             and manifest["producer_sha"] == config["producer_source_sha"]
