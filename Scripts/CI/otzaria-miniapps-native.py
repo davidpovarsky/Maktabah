@@ -144,12 +144,37 @@ def original_editor_build_arguments():
     return ["--original-editor-routes"]
 
 
+def miniapps_consumer_source_mode(config, inputs):
+    mode = config.get("consumer_source_mode", "packages-v1")
+    require(mode in ("packages-v1", "application-v1"), "Unknown MiniApps consumer source mode")
+    require(inputs.get("hanlin_source_mode", "packages-v1") == mode,
+            "MiniApps consumer mode differs from its explicit original build inputs")
+    return mode
+
+
 def miniapps_source_admission(config, inputs):
+    mode = miniapps_consumer_source_mode(config, inputs)
     producer = config["producer_source_sha"]
     consumer = config.get("consumer_sdk_source_sha", producer)
     require(inputs["hanlin_gitlink"] == consumer
             and git("rev-parse", "HEAD:Vendor/HanlinSDK") == consumer,
             "Consumer shared SDK differs from its explicit source pin")
+    if mode == "application-v1":
+        # This is a distinct current-application profile, not a broader meaning
+        # for the historical 9565 -> 9bc picker-only equivalence.
+        require(config.get("consumer_sdk_source_sha") == consumer == producer
+                and "miniapps_source_equivalence" not in config,
+                "Application MiniApps requires a same-revision original producer, without a historical equivalence")
+        selected = INPUTS.relative_to(ROOT).as_posix()
+        require(os.environ.get("OTZARIA_MINIAPPS_PRODUCER_INPUTS") == selected,
+                "Application MiniApps requires its explicit committed producer profile")
+        api = runpy.run_path(str(ROOT / "Scripts/CI/runtime27_hanlin_source.py"))
+        require(json.loads(api["committed_bytes"](ROOT, selected)) == config,
+                "Application MiniApps producer profile changed after selection")
+        proof = api["verify_application_source"](ROOT, inputs)
+        require(api["proof_pin"](proof) == consumer,
+                "Original application proof differs from the MiniApps consumer pin")
+        return proof
     pin = config.get("miniapps_source_equivalence")
     if pin is None:
         require(consumer == producer,
@@ -163,6 +188,12 @@ def verify_miniapps_source_ownership():
     config = configuration()
     inputs = json.loads(BUILD_INPUTS.read_text())
     admitted = miniapps_source_admission(config, inputs)
+    if miniapps_consumer_source_mode(config, inputs) == "application-v1":
+        return {"status": "ORIGINAL_APPLICATION_MINIAPPS_SOURCE_VERIFIED",
+                "scope": "SAME_REVISION_ORIGINAL_MANAGED_APPLICATION_NO_NEW_NATIVE_ACCEPTANCE",
+                "producer_source_sha": config["producer_source_sha"],
+                "consumer_sdk_source_sha": inputs["hanlin_gitlink"],
+                "application_source": admitted, "new_native_acceptance": False}
     helper = runpy.run_path(str(ROOT / "Scripts/CI/original_editor_hanlin_equivalence.py"))
     return helper["verify_miniapps_sources"](
         ROOT, config["producer_source_sha"], inputs["hanlin_gitlink"], admitted)
@@ -185,12 +216,27 @@ def source_context():
     bridge_admission = miniapps_source_admission(config, inputs)
     original = runpy.run_path(str(ROOT / "Scripts/CI/completion-focused-native.py"))
     editor_admission = original_editor_admission(config)
-    return {"checkout_sha": head, "application_source_sha": source, "application_trees": trees,
-            "producer_inputs": config,
-            "miniapps_bridge_source_equivalence": bridge_admission,
-            "original_editor_admission": editor_admission,
-            "original_case_catalog_sha256": digest(ROOT / "docs/hq-integration/runtime27/R27_CASES.json"),
-            "execution_inputs": original["exact_working_inputs"](["Scripts/CI", ".github/workflows", "Maktabah-iOSUITests", "tools", "MiniApps/FileWorkshop"])}
+    context = {"checkout_sha": head, "application_source_sha": source, "application_trees": trees,
+               "producer_inputs": config,
+               "miniapps_bridge_source_equivalence": bridge_admission,
+               "original_editor_admission": editor_admission,
+               "original_case_catalog_sha256": digest(ROOT / "docs/hq-integration/runtime27/R27_CASES.json"),
+               "execution_inputs": original["exact_working_inputs"](["Scripts/CI", ".github/workflows", "Maktabah-iOSUITests", "tools", "MiniApps/FileWorkshop"])}
+    if miniapps_consumer_source_mode(config, inputs) == "application-v1":
+        context["miniapps_bridge_source_equivalence"] = None
+        context["miniapps_application_source"] = bridge_admission
+    return context
+
+
+def require_application_build_source(context, build):
+    application = context.get("miniapps_application_source")
+    require(isinstance(application, dict)
+            and application.get("hanlin_source_mode") == "application-v1"
+            and isinstance(application.get("hanlin_sdk_source"), dict)
+            and application["hanlin_sdk_source"]
+            and build.get("hanlin_sdk_source") == application["hanlin_sdk_source"]
+            and build.get("hanlin_gitlink") == context["producer_inputs"]["consumer_sdk_source_sha"],
+            "Original MiniApps build differs from the complete current application source proof")
 
 
 def native_scope(recovery=False):
@@ -416,6 +462,17 @@ def export_built_products():
     require(build["status"] == "SIMULATOR_BUILD_FOR_REAL_UI_PASS"
             and build["checkout_sha"] == os.environ["EXPECTED_CHECKOUT_SHA"],
             "Only the actual successful immutable native build can be exported")
+    config = configuration()
+    inputs = json.loads(BUILD_INPUTS.read_text())
+    mode = miniapps_consumer_source_mode(config, inputs)
+    before = json.loads((OUT / "source-before.json").read_text())
+    require(mode == miniapps_consumer_source_mode(before["producer_inputs"], inputs),
+            "MiniApps consumer source mode changed before original product export")
+    if mode == "application-v1":
+        current = source_context()
+        require(current == before,
+                "Application MiniApps source changed before original product export")
+        require_application_build_source(current, build)
     products = ROOT / "build/DerivedData/Build/Products"
     primary_roots = [products / "Debug-iphonesimulator/Maktabah.app",
                      products / "Debug-iphonesimulator/Maktabah-iOSUITests-Runner.app"]
@@ -1224,7 +1281,15 @@ def collect(*, recovery=False):
         require(digest(ROOT / "Maktabah.xcodeproj/project.pbxproj") == native["generated_project_sha256"]
                 and digest(ROOT / "Maktabah.xcworkspace/contents.xcworkspacedata") == native["workspace_sha256"],
                 "Original generated CocoaPods project/workspace changed")
-        hq["prepare_original_hanlin"](json.loads(BUILD_INPUTS.read_text()), build, verify_only=True)
+        if "miniapps_application_source" in context:
+            # source_context already obtained the fresh original check=True proof.
+            # The completed HQ CLI proof is exclusive producer evidence; do not
+            # attempt to write hanlin-sdk-inputs-after.json a second time.
+            require_application_build_source(context, build)
+            write(OUT / "original-post-ui-application-source-audit.json",
+                  context["miniapps_application_source"])
+        else:
+            hq["prepare_original_hanlin"](json.loads(BUILD_INPUTS.read_text()), build, verify_only=True)
         write(OUT / "original-post-ui-input-audit.json", build)
         contract = json.loads(MANIFEST.read_text())
         runpy.run_path(str(ROOT / "Scripts/CI/runtime27.py"))["collect_cases"](report, contract)
