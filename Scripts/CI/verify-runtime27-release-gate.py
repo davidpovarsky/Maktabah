@@ -19,6 +19,7 @@ import shutil
 ROOT = Path(__file__).resolve().parents[2]
 GUARD = runpy.run_path(str(ROOT / "tools/verify_xcresult_zero_skips.py"))
 FINAL_PUSH = runpy.run_path(str(ROOT / "Scripts/CI/runtime27_final_push.py"))
+HANLIN_SOURCE = runpy.run_path(str(ROOT / "Scripts/CI/runtime27_hanlin_source.py"))
 
 
 def require(value, reason):
@@ -133,7 +134,8 @@ def verify_artifact_evidence(root, tested_sha, manifest, manifest_sha, applicati
         require(build["actual_package_checkouts"][package] == {"head": revision, "status": "CLEAN"},
                 "Actual pinned package source mismatch")
     expected_sdk = required_inputs["hanlin_sdk_source"]
-    require(build.get("hanlin_gitlink") == expected_sdk["sha"] and build.get("hanlin_sdk_source") == expected_sdk,
+    require(build.get("hanlin_gitlink") == HANLIN_SOURCE["proof_pin"](required_inputs)
+            and build.get("hanlin_sdk_source") == expected_sdk,
             "Original Hanlin source does not match the candidate")
     for name in ["hanlin-sdk-inputs.json", "hanlin-sdk-inputs-after.json"]:
         require(json.loads(read(root, "hq-stage2/" + name).read_text()) == expected_sdk,
@@ -221,10 +223,20 @@ def candidate_dependency_requirements():
             and all(re.fullmatch(r"[a-f0-9]{40}", revision) for revision in package_pins.values()),
             "Invalid or duplicate candidate package revisions")
     sdk_pin = subprocess.check_output(["git", "rev-parse", "HEAD:Vendor/HanlinSDK"], cwd=ROOT, text=True).strip()
-    original = runpy.run_path(str(ROOT / "Scripts/CI/prepare-hanlin-sdk.py"))
-    sdk_source = original["verify"](sdk_pin)
-    return {"package_pins": package_pins, "package_resolved_sha256": hashlib.sha256(raw).hexdigest(),
-            "hanlin_sdk_source": sdk_source}
+    config = HANLIN_SOURCE["read_config"](ROOT)
+    mode = HANLIN_SOURCE["source_mode"](config)
+    result = {"package_pins": package_pins, "package_resolved_sha256": hashlib.sha256(raw).hexdigest()}
+    if mode == "packages-v1":
+        # Preserve the original default verifier and its complete legacy proof.
+        original = runpy.run_path(str(ROOT / "Scripts/CI/prepare-hanlin-sdk.py"))
+        result["hanlin_sdk_source"] = original["verify"](sdk_pin)
+    else:
+        require(config.get("hanlin_gitlink") == sdk_pin,
+                "Application preparation pin differs from the committed SDK Gitlink")
+        result.update(HANLIN_SOURCE["verify_application_source"](ROOT, config))
+        require(HANLIN_SOURCE["proof_pin"](result) == sdk_pin,
+                "Original application proof differs from the candidate Gitlink")
+    return result
 
 
 def verify_prepared_inputs(approved_path):
@@ -256,7 +268,8 @@ def verify_prepared_inputs(approved_path):
     helper["verify_actual_sources"](build)
     return {"status": "RELEASE_UI_INPUTS_PASS", "checkout_sha": approved["candidate_sha"],
             "tested_checkout_sha": approved["tested_sha"], "actual_source_inputs_verified": build["actual_source_inputs_verified"],
-            "actual_package_checkouts": build["actual_package_checkouts"], "hanlin_sdk_sha": expected_dependencies["hanlin_sdk_source"]["sha"]}
+            "actual_package_checkouts": build["actual_package_checkouts"],
+            "hanlin_sdk_sha": HANLIN_SOURCE["proof_pin"](expected_dependencies)}
 
 
 def main():

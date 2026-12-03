@@ -1142,7 +1142,22 @@ def preflight_imported_original_sources(root, origin, evidence):
     require(evidence.resolve() == evidence and evidence.is_relative_to(root / "build") and not evidence.exists(),
             "Retain the previous original source preflight")
     private_handoff.recheck_debug_origin(origin, root)
+    config = committed_json(root, "Scripts/CI/hq-stage2-focused-apple.inputs.json")
+    hanlin_mode = config.get("hanlin_source_mode", "packages-v1")
+    require(hanlin_mode in ("packages-v1", "application-v1"), "Unknown original Hanlin source mode")
     implementation_names = ("Scripts/CI/hq-stage2-focused-apple.py", "Scripts/CI/prepare-hanlin-sdk.py")
+    if hanlin_mode == "application-v1":
+        implementation_names += (
+            "Scripts/CI/runtime27_hanlin_source.py", "Scripts/CI/final_integration_source.py",
+            "Scripts/CI/reviewed_composed_notebook_vendor.py", "Scripts/CI/reviewed_system_vendor.py",
+            "Scripts/CI/hanlin_application_source.py")
+        # Authenticate every newly imported host verifier before executing it.
+        for name in implementation_names:
+            path = owned(root, name, "Scripts/CI/")
+            require(path.is_file() and not path.is_symlink()
+                    and path.read_bytes() == subprocess.check_output(
+                        ["git", "show", "HEAD:" + name], cwd=root, timeout=90),
+                    "Imported original verifier differs from committed source: " + name)
     implementations = {name: {"bytes": (root / name).stat().st_size, "sha256": digest(root / name)}
                        for name in implementation_names}
     build_path, source_path = root / BUILD_RESULT, root / "build/hq-stage2/actual-source-inputs.json"
@@ -1150,15 +1165,17 @@ def preflight_imported_original_sources(root, origin, evidence):
               "build/hq-stage2/actual-source-inputs.json": proof_file(root, source_path)}
     build = read(build_path)
     hq = module(root, "hq-stage2-focused-apple.py")
-    hanlin = module(root, "prepare-hanlin-sdk.py")
-    config = committed_json(root, "Scripts/CI/hq-stage2-focused-apple.inputs.json")
+    hanlin = module(root, "prepare-hanlin-sdk.py") if hanlin_mode == "packages-v1" else None
     pins = build.get("package_pins")
     require(isinstance(pins, dict) and pins and pins == hq["pins"](
         root / "Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"),
         "Original successful build and current committed package pins differ")
     expected_hanlin = build.get("hanlin_sdk_source", {})
-    require(expected_hanlin.get("sha") == config["hanlin_gitlink"],
-            "Original Hanlin source receipt and committed pin differ")
+    if hanlin_mode == "packages-v1":
+        require(expected_hanlin.get("sha") == config["hanlin_gitlink"],
+                "Original Hanlin source receipt and committed pin differ")
+    else:
+        require(isinstance(expected_hanlin, dict), "Missing original application source proof")
     evidence.mkdir(parents=True)
     audit = {"package_pins": json.loads(json.dumps(pins))}
     result = {"status": "ORIGINAL_SOURCE_PREFLIGHT_STARTED", "verifier_implementations": implementations,
@@ -1182,7 +1199,19 @@ def preflight_imported_original_sources(root, origin, evidence):
         require((evidence / "actual-source-inputs.json").read_bytes() == source_path.read_bytes(),
                 "Fresh original actual-source inventory differs from the producer")
         with environment({"GIT_NO_LAZY_FETCH": "1", "GIT_TERMINAL_PROMPT": "0"}):
-            actual_hanlin = hanlin["verify"](config["hanlin_gitlink"])
+            if hanlin_mode == "packages-v1":
+                actual_hanlin = hanlin["verify"](config["hanlin_gitlink"])
+            else:
+                require(all({"bytes": (root / name).stat().st_size, "sha256": digest(root / name)} == record
+                            for name, record in implementations.items()),
+                        "Original verifier implementation changed before application verification")
+                consumer = module(root, "runtime27_hanlin_source.py")
+                require(consumer["APPLICATION_IMPLEMENTATIONS"] == implementation_names[2:],
+                        "Original application verifier implementation closure differs")
+                actual = consumer["verify_application_source"](root, config)
+                require(consumer["proof_pin"](actual) == config["hanlin_gitlink"],
+                        "Original application proof differs from the committed pin")
+                actual_hanlin = actual["hanlin_sdk_source"]
         require(actual_hanlin == expected_hanlin,
                 "Fresh original Hanlin verification differs from the successful build")
         require(all(proof_file(root, root / name) == record for name, record in before.items()),
