@@ -1,90 +1,1651 @@
 {
-  "application_source_sha": "bc35c30d58ef8c6582d481ac52d0efdc062991f4",
+  "application_source_sha": "8b60682ca9ad568484c77c59470c82bd3fec372a",
   "application_trees": {
-    "Maktabah-iOSUITests": "4e616e9d788dbe1b220c75605d5434b4964e4772",
-    "Maktabah.xcodeproj": "863e6c352781598e28bc3551e406bff4bd596358",
-    "Source": "7568920860beb6415284acab895b3a594efeab99",
-    "Vendor": "30c26c027b258b5ef913d5a97e37459716e48fe9"
+    "Maktabah-iOSUITests": "902234e129c17d3d4df1646f1cb40ba3423ce339",
+    "Maktabah.xcodeproj": "b2be48530f1072a65b35e690de486bf71a384818",
+    "Source": "bc084001e691dbad33d1afc01f08b49c8d3e4ab1",
+    "Vendor": "2ad5444d27c171ed8f7e9a0afbdd9c40c48f180c"
   },
-  "complete_product_delta_count": 471,
-  "manifest_sha256": "23d2c253d55335d5b56726fb4c73116940baabf060e05039da6b4f527f78521b",
-  "native_test_tree": "e758f3ac4dc7118f33e8cf4beb149d52159c3a2b",
+  "complete_product_delta_count": 523,
+  "manifest_sha256": "f4617ac8ec209b0ab239bf73e50f1b33580540d4641993c7ca1f1ed9a79a33da",
+  "native_test_tree": "3b247d26c9d4c4ea76dedca5f51c2ae265cb5755",
   "native_ui_executed": 0,
   "phase": "R2",
   "profiles": {
     "Scripts/CI/reader-full-v32-ui-observation.inputs.json": {
       "added_provenance_inputs": [],
-      "bytes": 14620,
-      "execution_input_count": 56,
-      "sha256": "e505b820fead710fc2c3ad88cf9420f87981857a06a869ab41cb285548160bb5"
+      "bytes": 15172,
+      "execution_input_count": 59,
+      "sha256": "9f6f7cbdb75347ab82ff483e4912731639e80b1f9065a0f385c8483a56217e1f"
     },
     "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
       "added_provenance_inputs": [],
-      "bytes": 19066,
-      "execution_input_count": 78,
-      "sha256": "5d63327ba3db0fa5d9aa4bfcce0be39fe8f74b2795ecbe470fe69fbb703522b0"
+      "bytes": 19618,
+      "execution_input_count": 81,
+      "sha256": "86c6e8fd145ec64e96be41b095c4162c6b2f5b45873bdf647fdb73754b86b090"
     }
   },
   "review": {
-    "application_source_sha": "bc35c30d58ef8c6582d481ac52d0efdc062991f4",
+    "application_source_sha": "8b60682ca9ad568484c77c59470c82bd3fec372a",
     "application_trees": {
-      "Maktabah-iOSUITests": "4e616e9d788dbe1b220c75605d5434b4964e4772",
-      "Maktabah.xcodeproj": "863e6c352781598e28bc3551e406bff4bd596358",
-      "Source": "7568920860beb6415284acab895b3a594efeab99",
-      "Vendor": "30c26c027b258b5ef913d5a97e37459716e48fe9"
+      "Maktabah-iOSUITests": "902234e129c17d3d4df1646f1cb40ba3423ce339",
+      "Maktabah.xcodeproj": "b2be48530f1072a65b35e690de486bf71a384818",
+      "Source": "bc084001e691dbad33d1afc01f08b49c8d3e4ab1",
+      "Vendor": "2ad5444d27c171ed8f7e9a0afbdd9c40c48f180c"
     },
     "build_input_updates": {},
-    "native_test_tree": "e758f3ac4dc7118f33e8cf4beb149d52159c3a2b",
+    "native_test_tree": "3b247d26c9d4c4ea76dedca5f51c2ae265cb5755",
     "new_components": {
-      "otz_pro03_annotation_confirmation_symbol_bc35c30d": "bc35c30d58ef8c6582d481ac52d0efdc062991f4"
+      "otz_pro03_full_hanlin_source_f14bc210": "f14bc210f2dd72b86f9714e74f8f3f9913cd1027",
+      "ud_pro02_annotation_notebook_source_57f2adb6": "57f2adb6323992c14fb56fa9b149eca4cac3d548"
     },
     "phase": "R2",
-    "previous_manifest_sha256": "3547349d492cc2bbf59c5da53fc603bd9aea5c63df4321f491afcf2aefdc99e0",
+    "previous_manifest_sha256": "23d2c253d55335d5b56726fb4c73116940baabf060e05039da6b4f527f78521b",
     "profile_input_additions": [
       "Scripts/CI/final_integration_source.py",
       "Scripts/CI/reviewed_system_vendor.py",
       "Scripts/CI/reviewed-system-vendor.inputs.json"
     ],
-    "project_review_scope": "Only one original annotation catalog symbol-generation metadata field changes in product source. Project blob, SDK/Vendor and UI/native test trees are byte-identical. Preserve the complete preceding project review and record zero-byte project delta; no native, editor, provider or release acceptance is transferred.",
-    "reviewed_native_test_delta": [],
+    "project_review_scope": "Exact PBX debb9ad8 and lock 377d0ce5 preserve f14 full Hanlin, MiniApps, System, Reader, all original pins and Kit96, and add the original 57f Notebook718 package/product/resource and annotation source/test memberships. Composed source review ea74c585 and five-path handoff 5e16377c accepted these exact bytes. Keep all 78 original standalone Otzaria engine test entries excluded, all four artifact identities, seven embedded JS overlays, resource/corpus contracts and historical receipts unchanged. This source review grants no rebuilt SDK, native App, component test, current compiled-producer or release acceptance.",
+    "reviewed_native_test_delta": [
+      {
+        "after": {
+          "bytes": 19466,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "299725176e7296661ae8a73febaf13f48fefdd17",
+          "sha256": "df816d07391a1300374956352d8753338f9118acabf65c977f2e09a5deb4f197"
+        },
+        "before": null,
+        "component": "ud_pro02_annotation_notebook_source_57f2adb6",
+        "path": "Maktabah-iOSNativeTests/AnnotationFirstSaveAcceptanceTests.swift",
+        "reason": "Adopt the byte-exact 57f component object for original nine first-Save native test methods. This binds original test source only; no execution or expanded native credit is transferred."
+      },
+      {
+        "after": {
+          "bytes": 22024,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "769f1d228039d2c68c063c87b791d377dd351d17",
+          "sha256": "1b5fe474037e0cbb1db74dff6630c13aa87bc893c1d0c06c7fda9378c3697baf"
+        },
+        "before": null,
+        "component": "ud_pro02_annotation_notebook_source_57f2adb6",
+        "path": "Maktabah-iOSNativeTests/NotebookAnnotationConsumerTests.swift",
+        "reason": "Adopt the byte-exact 57f component object for original Notebook consumer native test source. This binds original test source only; no execution or expanded native credit is transferred."
+      },
+      {
+        "after": {
+          "bytes": 29310,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "4e0eaaf97c8d2f0e7362509a6ee57d50523e3e76",
+          "sha256": "0dac2dc5f90478b58f406058d1cc523488f69c46336aa12dfde195ef6215d8c4"
+        },
+        "before": null,
+        "component": "ud_pro02_annotation_notebook_source_57f2adb6",
+        "path": "Maktabah-iOSNativeTests/UnifiedAnnotationLedgerAcceptanceTests.swift",
+        "reason": "Adopt the byte-exact 57f component object for original thirteen shared-ledger native test methods. This binds original test source only; no execution or expanded native credit is transferred."
+      }
+    ],
     "reviewed_product_delta": [
       {
         "adoption": "UNCHANGED_COMPONENT_OBJECT",
         "after": {
-          "bytes": 86369,
+          "bytes": 135399,
           "kind": "blob",
           "mode": "100644",
-          "object": "a9c6555820ec0ed58bf261894eab66d9c459e66e",
-          "sha256": "69cfbde0256d332bdefc563b7f675a96e66e4644c5a595f2bed0b31e5416909f"
+          "object": "ea647219d415519c61f4f356787797801de697d4",
+          "sha256": "7398d9379780ab93121978461523eafc216383e40465277cd435bec6edb7a13e"
         },
         "before": {
-          "bytes": 86337,
+          "bytes": 118047,
           "kind": "blob",
           "mode": "100644",
-          "object": "0873393a4a053d827388842cbf1f31164bbbfad7",
-          "sha256": "7952017661d010458cdecd257de92f79602f5f48034bfa3833b1500cdc11714a"
+          "object": "d468e40ca180746d446932f35ee208e2b5f0f89a",
+          "sha256": "0a7cd74eb830cd94296e0fac7584edb0d19560b0fd31bcba35d7d5b46298d9b1"
         },
-        "component": "otz_pro03_annotation_confirmation_symbol_bc35c30d",
-        "path": "Source/ChavrusaText/Annotations/LocalEditor/OriginalAnnotationEditor.xcstrings",
-        "reason": "Exact root-reviewed original annotation catalog correction: add generatesSymbol=false only to the existing Keep the version on this device? entry. Preserve all177 keys and en/he values, original6527 conflict-review callers and unchanged global symbol-generation settings. Actual original3d Xcode27A266a error named the collision; prior localization-compile component evidence does not cover this generator. New focused generator and App acceptance remain required."
+        "component": "ud_pro02_annotation_notebook_source_57f2adb6",
+        "path": "Maktabah-iOSUITests/ProductionAnnotationEditorAcceptanceTests.swift",
+        "reason": "Adopt the byte-exact 57f component object for original retained editor UI acceptance test source. This binds original test source only; no execution or expanded native credit is transferred."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 10287,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "e8ccac165fd4c2d3d689c49487291e7f47c4ed16",
+          "sha256": "3d7d181a14664c2620f4db3a69875cfdf00d2207af7b7cf585d7afcf07815552"
+        },
+        "before": null,
+        "component": "ud_pro02_annotation_notebook_source_57f2adb6",
+        "path": "Maktabah-iOSUITests/UnifiedAnnotationEditorPreferenceAcceptanceTests.swift",
+        "reason": "Adopt the byte-exact 57f component object for original editor preference UI acceptance test source. This binds original test source only; no execution or expanded native credit is transferred."
+      },
+      {
+        "adoption": "EXPLICIT_REVIEWED_MERGE",
+        "after": {
+          "bytes": 814775,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "b0ed7c8fbaa91b7ce0fdfacf0ab72e4895d3f2b5",
+          "sha256": "debb9ad8c3e3db0ef729fcc99e760dd1274caa1cb683c3a5f6b0b381a4b97972"
+        },
+        "before": {
+          "bytes": 792300,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "12ce4931a51fea8aab69c126461e5558819fcb1b",
+          "sha256": "d503cd905e4f16eb2a2c404ff7d5202d42ddc86c1f50988eb2e4af94f9a73d50"
+        },
+        "path": "Maktabah.xcodeproj/project.pbxproj",
+        "reason": "Preserve the accepted f14 Hanlin, MiniApps, System, Reader and Kit96 project; add the original donor Notebook718 local package/product/resource phase and original annotation source, UI-test and native-test memberships. Exact PBX debb9ad8 was independently reviewed in the five-path composed admission packet and peer ea74c585; the standalone Otzaria engine tests remain excluded. No compiled or native acceptance is inferred."
+      },
+      {
+        "adoption": "EXPLICIT_REVIEWED_MERGE",
+        "after": {
+          "bytes": 6786,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "c7cb0a9769c8d70ca224b3a7291e787a42b1e1e7",
+          "sha256": "377d0ce54708fb2187e8690a8f3689bc6df468217ec563641e9d726246fb3391"
+        },
+        "before": {
+          "bytes": 5988,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "634774a154d4dc0e6bc75f20b09e31d4273fa001",
+          "sha256": "3bfa3fdb2cf6941a47dd46279d0de4850a059525e0d61838f775a232f9c273b8"
+        },
+        "path": "Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+        "reason": "Compose the exact f14 pin map with only the three additional original Notebook dependency pins from 57f, preserving Kit96 and every existing f14 revision; retain exact lock 377d0ce5 from the accepted PBX/package review. Do not substitute component-mode Kit6da or the unadmitted Notebook402 pin."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 110019,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "90a4be262ec3b9837cdbd8a0533715ca35208819",
+          "sha256": "1398b11b5d5f3793f07aa04592698e38624d1b6674473b67305ff64cfda54621"
+        },
+        "before": {
+          "bytes": 109246,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "db58af4a3652ae955cc84787696e117e729610f6",
+          "sha256": "2a32e4433a0c1487a9a194f031c9d86f5202aaa33e4b7aa782af6b6d6610cab0"
+        },
+        "component": "ud_pro02_annotation_notebook_source_57f2adb6",
+        "path": "Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeLedger.swift",
+        "reason": "Adopt the byte-exact 57f component object for original annotation exchange ledger. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "EXPLICIT_REVIEWED_MERGE",
+        "after": {
+          "bytes": 56824,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "27c1a16908a2a837f505c379c125f1efeae5d6c4",
+          "sha256": "89eccc0bc450d8ea3e704a268bced866c1611161ee3e0d33a661cbac2c966d85"
+        },
+        "before": {
+          "bytes": 52774,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "acad57d089e3c14c7e2ed4ec779a513663723942",
+          "sha256": "4691b555290e0863664346ebbccbd9d95d7f69f0d5c09c2701d186451efaf3ba"
+        },
+        "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift",
+        "reason": "Use the original 57f retained presentation and its reviewed original a3/published ae933 owner correction: capture requireOriginalOwner and invoke it at the start of deferred open before observing or replacing the source. Preserve the existing real mount, MiniApps save/reopen, retained task and explicit retirement behavior. Exact postimage 89eccc0b is joined by peer review 5914b7d8; original App/SDK execution remains pending."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 36991,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "e29ba57042b79f40df3264e80f6be2619ef548e1",
+          "sha256": "d2105545bd83f66c22a3a1094948d46a3b1045440a3d4b647bdcb2930ce7e3fa"
+        },
+        "before": null,
+        "component": "ud_pro02_annotation_notebook_source_57f2adb6",
+        "path": "Source/ChavrusaText/Annotations/UnifiedDocuments/AnnotationExchangeUnifiedDocumentsLedger.swift",
+        "reason": "Adopt the byte-exact 57f component object for original Unified Documents annotation ledger. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 7881,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "21038a9fa73157d2254d6900038f84b5d9c82deb",
+          "sha256": "dfcaa981b7990a646ac4905b9d35869b527a93bddba83eae45beba7ab79789f8"
+        },
+        "before": null,
+        "component": "ud_pro02_annotation_notebook_source_57f2adb6",
+        "path": "Source/ChavrusaText/Annotations/UnifiedDocuments/AnnotationExchangeUnifiedDocumentsModels.swift",
+        "reason": "Adopt the byte-exact 57f component object for original Unified Documents annotation models. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 5273,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "8af398c667b6dfc87babc845a5b8174232cad3ae",
+          "sha256": "53764e18194a225bf7fd57a3f2619807bed7f66a2eec399e605864c6b77fa8f3"
+        },
+        "before": null,
+        "component": "ud_pro02_annotation_notebook_source_57f2adb6",
+        "path": "Source/ChavrusaText/Annotations/UnifiedDocuments/OtzariaNotebookUnifiedDocuments.swift",
+        "reason": "Adopt the byte-exact 57f component object for original Notebook/Unified Documents consumer glue. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 17141,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "191273f81f8353066d2700c35d788ee9fb507e32",
+          "sha256": "9e3c33e45dcf3d72b8cfceecb9f416e04f30b795a887288f366a7eba20069c64"
+        },
+        "before": null,
+        "component": "ud_pro02_annotation_notebook_source_57f2adb6",
+        "path": "Source/ChavrusaText/Annotations/UnifiedDocuments/OtzariaSourceAnchorBridge.swift",
+        "reason": "Adopt the byte-exact 57f component object for original source-anchor bridge. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 2626,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "39207943f382a1e1f55ec5928469269d8724fc92",
+          "sha256": "3ce66b08b2082276b01bce490c8f2ac0075aebe47207d37f5feab0bc031800e2"
+        },
+        "before": null,
+        "component": "ud_pro02_annotation_notebook_source_57f2adb6",
+        "path": "Source/ChavrusaText/Annotations/UnifiedDocuments/OtzariaSourceAnchorNavigation.swift",
+        "reason": "Adopt the byte-exact 57f component object for original source-anchor navigation. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 9054,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6fa0f391f2360340fcc38c56b4faa931f7ac9913",
+          "sha256": "3f4f731bb67a86c24f78fea4dbe5b911b33721a95e0116bde2e79a1d80d086b8"
+        },
+        "before": null,
+        "component": "ud_pro02_annotation_notebook_source_57f2adb6",
+        "path": "Source/ChavrusaText/Annotations/UnifiedDocuments/OtzariaUnifiedAnnotationCarrierAuthority.swift",
+        "reason": "Adopt the byte-exact 57f component object for original annotation carrier authority. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 6612,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "ff324f5b2f2fb845d6540e440e73e2390018996e",
+          "sha256": "47e66ac73194033134a100beb8c03fbb03ad308a6beecc02dd1c86bf942c66e0"
+        },
+        "before": null,
+        "component": "ud_pro02_annotation_notebook_source_57f2adb6",
+        "path": "Source/ChavrusaText/Annotations/UnifiedDocuments/OtzariaUnifiedMigrationAuthority.swift",
+        "reason": "Adopt the byte-exact 57f component object for original migration authority with its existing activation boundary. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 1447,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "36b303d3c437e6cd692d7b495ecf6abfb3ec5879",
+          "sha256": "791b53bc89b97c447443803b005e7f55d2650293d57acb039cf7207da04850f1"
+        },
+        "before": null,
+        "component": "ud_pro02_annotation_notebook_source_57f2adb6",
+        "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorAvailability.swift",
+        "reason": "Adopt the byte-exact 57f component object for original editor availability model. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "EXPLICIT_REVIEWED_MERGE",
+        "after": {
+          "bytes": 19485,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d54b8d7b542ad1513afbb36ca430aee09ef2d9b3",
+          "sha256": "46eb3ff0965ada8956121190c71eb9e579710e27a198d74184bc2cd1969460db"
+        },
+        "before": null,
+        "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift",
+        "reason": "Keep the original 57f chooser, registry and retained factory, with the exact original owner correction passing request.requireCurrentOwner into AnnotationOriginalEditorProductionPresentation. Exact postimage 46eb3ff0 is the independently reviewed a3/ae933 result, not a new registry, engine or authorization; direct-model source review does not claim whole-factory native coverage."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 6307,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "f3c7c87ece043abeb893a7fdf1668e7422bebe06",
+          "sha256": "adab32b87db20c45cff311c959c82298bf099d2a0aea4bc58249c4781bc9919b"
+        },
+        "before": null,
+        "component": "ud_pro02_annotation_notebook_source_57f2adb6",
+        "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorDraftSwitch.swift",
+        "reason": "Adopt the byte-exact 57f component object for original editor draft switching. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 4929,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "1b589e39aec1ff0ba70bccfd076795e1af0cf446",
+          "sha256": "3cb9974e41985ce2a2ec3e131ff00923cac7fce753c9f2fcce3b926800ccafae"
+        },
+        "before": null,
+        "component": "ud_pro02_annotation_notebook_source_57f2adb6",
+        "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPreferences.swift",
+        "reason": "Adopt the byte-exact 57f component object for original editor preferences. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 15782,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "2382310ef26861d754660c206f65b314d5d0e7ef",
+          "sha256": "3ff81da5cc00e8700bbc11b7ead28e5a5a8b2be372b02384cf60e6110d06b750"
+        },
+        "before": null,
+        "component": "ud_pro02_annotation_notebook_source_57f2adb6",
+        "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPresentationHost.swift",
+        "reason": "Adopt the byte-exact 57f component object for original retained presentation registry and host. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 3816,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "7d1d7d3eb4656efed4c260e0a9965d30d67fea03",
+          "sha256": "06d28125f8c072932061e5314761d030ba346c0700c96a3576eef1adae148d3c"
+        },
+        "before": null,
+        "component": "ud_pro02_annotation_notebook_source_57f2adb6",
+        "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorSettingsUI.swift",
+        "reason": "Adopt the byte-exact 57f component object for original editor settings row. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 12785,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "33df024f676b012028497f4485643a3344c53ec0",
+          "sha256": "f91f90edfc993ae8d846bbdd532dca9cf5bfabfa9dd2b33001cbe695d68dea79"
+        },
+        "before": null,
+        "component": "ud_pro02_annotation_notebook_source_57f2adb6",
+        "path": "Source/ChavrusaText/Annotations/UnifiedEditors/FirstSave/AnnotationFirstSavePersistence.swift",
+        "reason": "Adopt the byte-exact 57f component object for original first-Save persistence. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 7721,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "ae5eb8feb7e8bb5cd9c585d6a1e383c225ba69c5",
+          "sha256": "a5491a77fdae68e8741d93e3f0acb1c29ba299f9abb14055940135f99b11dd9b"
+        },
+        "before": null,
+        "component": "ud_pro02_annotation_notebook_source_57f2adb6",
+        "path": "Source/ChavrusaText/Annotations/UnifiedEditors/FirstSave/AnnotationFirstSaveSession.swift",
+        "reason": "Adopt the byte-exact 57f component object for original first-Save session. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 11977,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "f3d538ceb8383d1e36b1d30c1d15e6042f651029",
+          "sha256": "74002a39abc109e3eb318ce47d244613e7fac9a6011e02666a085f83770c0f30"
+        },
+        "before": null,
+        "component": "ud_pro02_annotation_notebook_source_57f2adb6",
+        "path": "Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationEditorUI.swift",
+        "reason": "Adopt the byte-exact 57f component object for original Notebook718 editor UI adapter. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 4689,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "12cae8e87307332f30738a2b290323688790a783",
+          "sha256": "d60a9f1375b14b1da6d0a89743234b67c1ce877b157bd6593948e5638788f0ab"
+        },
+        "before": null,
+        "component": "ud_pro02_annotation_notebook_source_57f2adb6",
+        "path": "Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationProjection.swift",
+        "reason": "Adopt the byte-exact 57f component object for original Notebook annotation projection. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 14475,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "2d09cee7fb1c1d10b1b8745d074b31ef50fc93ca",
+          "sha256": "2d9f508c50fbe1bea1d615ffe25a2aabcbb2fca418d93fff925dc17ab75276d1"
+        },
+        "before": null,
+        "component": "ud_pro02_annotation_notebook_source_57f2adb6",
+        "path": "Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationStorage.swift",
+        "reason": "Adopt the byte-exact 57f component object for original Notebook annotation storage adapter. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 19579,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "492349584d54aeaf5f750e282bdf5323c092f0ce",
+          "sha256": "aae6fe35527127e72ed7b13a9f1b0a46fc73c473a3cde8be36252d74c12c9fc7"
+        },
+        "before": null,
+        "component": "ud_pro02_annotation_notebook_source_57f2adb6",
+        "path": "Source/ChavrusaText/Annotations/UnifiedEditors/UnifiedAnnotationEditors.xcstrings",
+        "reason": "Adopt the byte-exact 57f component object for original unified-editor translations. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 50823,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "3270745030cd73f3c7e830fc58999b9e006549da",
+          "sha256": "f904b054274e4209c82ac96c69ee38ce3f4e8e5925dafa19f62b3271168d5ac8"
+        },
+        "before": {
+          "bytes": 23435,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "ebdae51f26e3c49aa85b40d387eb73cfd9becc8e",
+          "sha256": "0867d373e39e43815e4b0ac8e5f745202500d1d967d204c4e419bca2b281c1fe"
+        },
+        "component": "otz_pro03_full_hanlin_source_f14bc210",
+        "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatOwner.swift",
+        "reason": "Adopt the byte-exact f14 component object for original chat-owner lifetime and retirement. Fuller original SDK exports and real App/lifecycle acceptance remain separately required; historical Debug38d does not qualify this source."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 72869,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "83b33876365e8f7b0029641eca9d94d71f7f089f",
+          "sha256": "251895932b978d99b6cd8135222d19e1b7f9be66826629368b33ec85d8bed047"
+        },
+        "before": {
+          "bytes": 67427,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "606209cf23994d48b006d004bacb460fd3009f2d",
+          "sha256": "3c7e639ff21e1ddf3f628bcdfaea1ac10b68d79677b7fc66f26a2b3cd9d78cae"
+        },
+        "component": "otz_pro03_full_hanlin_source_f14bc210",
+        "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift",
+        "reason": "Adopt the byte-exact f14 component object for original session preparation, MiniApps members and retirement/drain joins. Fuller original SDK exports and real App/lifecycle acceptance remain separately required; historical Debug38d does not qualify this source."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 33312,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "a610378c99698042514174e989c2748320c35c21",
+          "sha256": "77e0a286d7160318ce3076051f7c11156577a7794b5eb857882e1bd059b5a19c"
+        },
+        "before": {
+          "bytes": 31204,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "5d18e708291aba53a179b20314935b7f946c7100",
+          "sha256": "531a38d8c8651b940b1c02710d1e4e0300c3dd3128ac27933aa6db13de433e66"
+        },
+        "component": "otz_pro03_full_hanlin_source_f14bc210",
+        "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift",
+        "reason": "Adopt the byte-exact f14 component object for original chat view/session ownership and accepted callback composition. Fuller original SDK exports and real App/lifecycle acceptance remain separately required; historical Debug38d does not qualify this source."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 17229,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "33727aaae117f68b6fe915f778bf553aa4a88075",
+          "sha256": "bd73e7c5630a2ef80a6c9757af66809c8d401470b413bbac6b2f5d5dd5820359"
+        },
+        "before": null,
+        "component": "otz_pro03_full_hanlin_source_f14bc210",
+        "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinExternalBridgeOwner.swift",
+        "reason": "Adopt the byte-exact f14 component object for original external bridge ownership and retirement. Fuller original SDK exports and real App/lifecycle acceptance remain separately required; historical Debug38d does not qualify this source."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 59759,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "c91a79d471a8112c0004439600e2a96cf9e62a50",
+          "sha256": "17f2a9d7a450cfe0ed8330cb8c02c99469b24a1927877b9d2c69a89acf129476"
+        },
+        "before": {
+          "bytes": 46090,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "fcc4310c3d3aaf10392974f2fc4430a0afa1727a",
+          "sha256": "9032fe8c1939def659fa71f87eee29b3ab326aa24f2a56d8c6b4620e5c28a95f"
+        },
+        "component": "otz_pro03_full_hanlin_source_f14bc210",
+        "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinHostAdapter.swift",
+        "reason": "Adopt the byte-exact f14 component object for original host-adapter source/lifecycle contract. Fuller original SDK exports and real App/lifecycle acceptance remain separately required; historical Debug38d does not qualify this source."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 22214,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "52fcdbe6867f7af670631d603900ec7d12f73d29",
+          "sha256": "3eaafc63cbc948882b21af1db61f2510d61760e9b3415e59646b40470e46cd6e"
+        },
+        "before": null,
+        "component": "otz_pro03_full_hanlin_source_f14bc210",
+        "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinInspectorEmbedding.swift",
+        "reason": "Adopt the byte-exact f14 component object for original inspector embedding and source/lifetime boundary. Fuller original SDK exports and real App/lifecycle acceptance remain separately required; historical Debug38d does not qualify this source."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 16631,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "c6fba0d5ba1c6a743464688b5d0be16276f9cc95",
+          "sha256": "289857c5df40cd5f89522cb0d16b067b1336f4e721a5d740fd55358259a6f8b5"
+        },
+        "before": null,
+        "component": "otz_pro03_full_hanlin_source_f14bc210",
+        "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinTorahInstallation.swift",
+        "reason": "Adopt the byte-exact f14 component object for original Torah installation and source-bound integration. Fuller original SDK exports and real App/lifecycle acceptance remain separately required; historical Debug38d does not qualify this source."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 4735,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "cacfd25977ab3bcd1d9e2de060427d3f0434d1ea",
+          "sha256": "fcc8809c947a892295d5bedf85c2206ebb7cb53e5eb909c1a0b56b8a30be39e0"
+        },
+        "before": null,
+        "component": "otz_pro03_full_hanlin_source_f14bc210",
+        "path": "Source/ChavrusaText/MiniApps/OtzariaMiniAppsCatalogSession.swift",
+        "reason": "Adopt the byte-exact f14 component object for accepted original MiniApps catalog session and generation-fenced callbacks. Fuller original SDK exports and real App/lifecycle acceptance remain separately required; historical Debug38d does not qualify this source."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 1677,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "745d65040521d1a4c066424a7bfc8cadbef3d25d",
+          "sha256": "20c99b318e86fe17e298dab32b3717247f9fe37c7c5cf559d2ae67b5cb0ae12a"
+        },
+        "before": null,
+        "component": "otz_pro03_full_hanlin_source_f14bc210",
+        "path": "Source/ChavrusaText/MiniApps/OtzariaMiniAppsCatalogView.swift",
+        "reason": "Adopt the byte-exact f14 component object for accepted original MiniApps catalog view and retained session. Fuller original SDK exports and real App/lifecycle acceptance remain separately required; historical Debug38d does not qualify this source."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 27657,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "e3d7faa4b5a75cb3e57e4006246049fbddcfbe65",
+          "sha256": "820ab6016fba4afcddd6e4a82b5e41736ab4cf9378b7e3320765903936aec654"
+        },
+        "before": {
+          "bytes": 21336,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "cb4727968cda12a571cfa72b2a970850486f8dc8",
+          "sha256": "53ef35c683f1790d2cc0d9d5acab825fd5c70d947793f345e1d0ebac5316cd75"
+        },
+        "component": "otz_pro03_full_hanlin_source_f14bc210",
+        "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingHost.swift",
+        "reason": "Adopt the byte-exact f14 component object for original native routing owner/retirement integration. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 4944,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "9751e622e455ed329d96480fe5ca525260b8121c",
+          "sha256": "2f213a663853944a92046201bf46ecc6af4a9e15b4deb564eef407db0cac6201"
+        },
+        "before": null,
+        "component": "otz_pro03_full_hanlin_source_f14bc210",
+        "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeRoutingRootRetirement.swift",
+        "reason": "Adopt the byte-exact f14 component object for original root retirement primitive. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 7235,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "a1c667c7f7a00e67fd45f47967ff55f6f0484017",
+          "sha256": "b95195bf350e3f4b61cac299f99de71cbc3de35d9767ddcf741c5811be9f9377"
+        },
+        "before": null,
+        "component": "otz_pro03_full_hanlin_source_f14bc210",
+        "path": "Source/ChavrusaText/UIRoutingHost/Tests/ChavrusaUIRoutingHostTests/NativeRoutingRootRetirementTests.swift",
+        "reason": "Adopt the byte-exact f14 component object for original primitive retirement test source without replay or expanded credit. This binds original test source only; no execution or expanded native credit is transferred."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 324,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "38c69e03f863999fa937609fb0c478ddb38be953",
+          "sha256": "71ec900a2f4f008158bc7d7b6391177bb6eb7012be2e76417704d4c240ab9213"
+        },
+        "before": null,
+        "component": "ud_pro02_annotation_notebook_source_57f2adb6",
+        "path": "Source/Core/Collections/Array+Chunked.swift",
+        "reason": "Adopt the byte-exact 57f component object for original separated collection helper. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 1536,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "b14e63eff8865b03d44f56e55165dbc148f572be",
+          "sha256": "d1de2b91325e373239ef74be6f61ea731e92f8d8734b9433aa4eb2da4c2b1aa9"
+        },
+        "before": null,
+        "component": "ud_pro02_annotation_notebook_source_57f2adb6",
+        "path": "Source/Core/Configuration/ReusableFunc+Alerts.swift",
+        "reason": "Adopt the byte-exact 57f component object for original separated AppKit/UIKit alerts. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 13366,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "90e00238d741449411c28b840df71b9202eea5aa",
+          "sha256": "3def2955693e56cd370ae3b84ec65a27bd7f720f695f7f9c15fd75ece382ef2f"
+        },
+        "before": {
+          "bytes": 14942,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "9804cb1132925d130b9045a062ca99d46e907260",
+          "sha256": "dcfbf50da4a828231dcaeb0d83da6eaecbaade6bfc7e47ad691ad026853e87b7"
+        },
+        "component": "ud_pro02_annotation_notebook_source_57f2adb6",
+        "path": "Source/Core/Configuration/ReusableFunc.swift",
+        "reason": "Adopt the byte-exact 57f component object for original preserved same-type reusable helpers. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "EXPLICIT_REVIEWED_MERGE",
+        "after": {
+          "bytes": 29903,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "9b34db6fce7e047d06b3e6ecff7d5eb580594fee",
+          "sha256": "9db707eb4b41d187adcc668fe50f69f59d830eb9209bf9ad04b28a5b9813254c"
+        },
+        "before": {
+          "bytes": 28375,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "68a7c04a9252f18a999ec0bf0cbcb01f0efa2c6d",
+          "sha256": "242347447a000ddf2655ce488690528897c01e0bea103d320dbceba98ed84138"
+        },
+        "path": "Source/Core/Database/SQLiteDatabase.swift",
+        "reason": "Combine the donor original transaction/first-Save database body with f14's stored Sendable fileLifetime and initializer parameter, so the original shared-folder lease remains held for the actual SQLite handle lifetime. The exact donor-to-final delta adds only that retained lifetime property and argument; transaction and commit-guard semantics stay in the original donor body."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 12083,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "ba55408aea3d36c1b181d6de05cca449d924afc5",
+          "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9"
+        },
+        "before": {
+          "bytes": 14329,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "fe53891934e35365933489dbe8b08b68c6979918",
+          "sha256": "7be1f7712869a79f2481f454fcc1707e931438d313cdc71c8e5fece498cafdf3"
+        },
+        "component": "ud_pro02_annotation_notebook_source_57f2adb6",
+        "path": "Source/Core/TextProcessing/String+Arabic.swift",
+        "reason": "Adopt the byte-exact 57f component object for original preserved reader Arabic helpers. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 2395,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "5c5330f4b64a55e29a8d05ad200e1945653706d6",
+          "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363"
+        },
+        "before": null,
+        "component": "ud_pro02_annotation_notebook_source_57f2adb6",
+        "path": "Source/Core/TextProcessing/String+ArabicDigits.swift",
+        "reason": "Adopt the byte-exact 57f component object for original separated Arabic digit helpers. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "EXPLICIT_REVIEWED_MERGE",
+        "after": {
+          "bytes": 47723,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "c203709f6e627d58b32ce0ee56bce12b68e6fd48",
+          "sha256": "5c0c7056b2ca1abc16111b65f528b1d280bd052af21970f63258827581b3e3c6"
+        },
+        "before": {
+          "bytes": 47353,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "800d1323c9302f5217e00ad42f2ff7353ce5dcf4",
+          "sha256": "f9454ce991e293f08845e1bf7c7cdaf442987742e9309a37357b1da87bcdb415"
+        },
+        "path": "Source/Features/Annotations/Database/AnnotationRepository.swift",
+        "reason": "Retain the donor original first-Save, shared-ledger and repository logic while preserving f14's throwing connection setup, actual MaktabahUserDataEnvironment connection lifetime, SQLite fileLifetime argument and extension-safe error reporting. Reconnection still retires and replaces the original local editor lifetime under the state lock; no alternate persistence implementation is introduced."
+      },
+      {
+        "adoption": "EXPLICIT_REVIEWED_MERGE",
+        "after": {
+          "bytes": 15914,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "53b8fdaa80ee6b5be21467fcdfe07fba1444a8a5",
+          "sha256": "28dd542786cd86b0e62a47b66e4e0d340f45893cfdf16db663ea5202958052eb"
+        },
+        "before": {
+          "bytes": 15659,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "b43e6f1e1e32e82ebf1563843618b00a46086e12",
+          "sha256": "691c5241098d1b4b2f2272ad4dae5fad47921168ca04743c6d345a5fe9606fb8"
+        },
+        "path": "Source/Features/Annotations/Database/AnnotationStore.swift",
+        "reason": "Retain the original donor annotation and first-Save store while preserving f14 reloadAfterExternalChanges, which clears the existing caches and emits the existing treeInvalidated event after external extension commits. This is the exact six-line f14 addition to the donor store, not a new publication or mutation authority."
+      },
+      {
+        "adoption": "EXPLICIT_REVIEWED_MERGE",
+        "after": {
+          "bytes": 1580,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+        },
+        "before": {
+          "bytes": 6413,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "20fc56426172f8a9d27cdc31e796a7f59970e192",
+          "sha256": "37bf4d00b0326bf8b5442da93aab7125e9af9217fce71a9ce99be370d208a5b7"
+        },
+        "path": "Source/Features/Annotations/Models/Annotation.swift",
+        "reason": "Preserve the original donor component-safe Annotation value body and place the exact f14 pure extractOtzariaBookId helper in that model once. The accepted schema-2 source proof reconstructs the actual f14/donor/common-base bodies, including original helper order, and forbids downgrade or hash-only fallback; review 50a1beda and verifier 4371d851 remain authoritative."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 6201,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6fa2cad8f09553a16293fa630c7346691cadab93",
+          "sha256": "4e0cc88490a2b25a03aa1dea6bc5ccbb0067b5b9238cf4d82780b0990ad45d60"
+        },
+        "before": {
+          "bytes": 6060,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "1c01ba601e16b4d4a05198b6d6f1fdb40dc15b28",
+          "sha256": "c2e15b55714924aed00c8c93d38ae7cca113c725b9cefc8bb854b93ee2df24a8"
+        },
+        "component": "ud_pro02_annotation_notebook_source_57f2adb6",
+        "path": "Source/Features/Reader/iOS/Toolbar/iOSBookAnnotationsView.swift",
+        "reason": "Adopt the byte-exact 57f component object for original reader-owned return-to-reader editor integration. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 28677,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "f07e4a55cba3cde1af732daa96a090d1c562faf0",
+          "sha256": "08dcb0ff693a1682a1ebb68066ddc46e49f2d545a667487b847e6373cfa8b0c5"
+        },
+        "before": {
+          "bytes": 28458,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "17253985fea692d4fcd6ea217cb2377b458de3e3",
+          "sha256": "a66a98a65601cbc779d9dbfd42887c0e2adf3457bdfdcd4cc4c3bf6c5dd2f528"
+        },
+        "component": "ud_pro02_annotation_notebook_source_57f2adb6",
+        "path": "Source/Features/Reader/iOS/iOSAnnotationEditorSheet.swift",
+        "reason": "Adopt the byte-exact 57f component object for original reader annotation chooser and quick-editor behavior. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 52508,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "30acf466560bc27f7934a20a2c0c194f046dedef",
+          "sha256": "ec947f59a88b028209138817c938587f3f98fa3e8484778df7bd22e3003800c5"
+        },
+        "before": {
+          "bytes": 48720,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "9ca7b13c718fbcaa38e4ee448ecde4460d29496e",
+          "sha256": "756e0a17a60d4c653e9a5b68068e393b901297a21454176af07655c527b8fd36"
+        },
+        "component": "otz_pro03_full_hanlin_source_f14bc210",
+        "path": "Source/Features/Reader/iOS/iOSReaderWorkspaceView.swift",
+        "reason": "Adopt the byte-exact f14 component object for minimal original Reader lifetime/routing hook. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 22494,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "46e66a4bb39aec5c3ba8b63a0680c6ec5aab6a00",
+          "sha256": "34083a3deb9dab9e54a4979bc2a2933627e1ff83a522170f2e97a8dd959a48bd"
+        },
+        "before": {
+          "bytes": 22395,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6de6dc461eb148525e001c7e2ddcf9ba3581b14c",
+          "sha256": "50e06827c91312943351a375ba05853a22ce0de678659f89055e82768383b421"
+        },
+        "component": "ud_pro02_annotation_notebook_source_57f2adb6",
+        "path": "Source/Features/Setting/SettingsView.swift",
+        "reason": "Adopt the byte-exact 57f component object for original editor preference row under the existing extension guard. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "EXPLICIT_REVIEWED_MERGE",
+        "after": {
+          "bytes": 4968,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "537bac3ad5570284bc8a75d6c81871fb2484c75f",
+          "sha256": "58f3be9e7e1d5b9291236bbda7dd51c6aaac47664816e7c9d784833830862f55"
+        },
+        "before": null,
+        "path": "Source/LibraryBackend/Annotations/Annotation+LibraryResolution.swift",
+        "reason": "Keep the original moved resolution companion while preserving both exact f14 !MAKTABAH_EXTENSION fences and removing its duplicate pure book-ID helper because that helper remains in the model. The accepted schema-2 reconstruction verifies the original guarded body and untouched legacy separation rules; no extension UI/catalog implementation is added."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 79863,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "ad8312cb32ce049d3474f50364f38675e1b87ec9",
+          "sha256": "6ea67f639b923df9c7fb605dea944ab0168c59dd1f36f67cdb48f346d5a95a00"
+        },
+        "before": {
+          "bytes": 76454,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "16c7d2c3fc93e757e3633eaa439104a1367b3148",
+          "sha256": "68524bf1f9cc8d2326af32b29a9ed6f7d0d9681070b01b4be46c62b5df2a7be7"
+        },
+        "component": "otz_pro03_full_hanlin_source_f14bc210",
+        "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionExecutor.swift",
+        "reason": "Adopt the byte-exact f14 component object for accepted original contribution, native-invocation and late-worker accounting union. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 4964,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "e3a1b0e635a5d5f3d997eebbcf295f1d7a2b80e4",
+          "sha256": "119b75bab9183a652086aa53023029f8cbc7a7b7bb26928621912b342ec462c3"
+        },
+        "before": null,
+        "component": "otz_pro03_full_hanlin_source_f14bc210",
+        "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionSourceTextContribution.swift",
+        "reason": "Adopt the byte-exact f14 component object for original source-text contribution lifetime implementation. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 15901,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "b8a708f6740c431944ba629f7d303d8aa1afc48a",
+          "sha256": "9673f9dd3a99c34b4cddef4bec3f0a82dd858622bc0d16b51f4ed4356cff425b"
+        },
+        "before": {
+          "bytes": 4582,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "f35aab162e849dbe6f321d22afa5bd4ada3ea579",
+          "sha256": "f1dd79dfea5b2cddc92c8f0bff603d8cf522b4516e3418e773f69ac4453e9663"
+        },
+        "component": "otz_pro03_full_hanlin_source_f14bc210",
+        "path": "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/ReadSectionActionTests.swift",
+        "reason": "Adopt the byte-exact f14 component object for original ReadSection tests including the single retained focused contribution/native-invocation case. This binds original test source only; no execution or expanded native credit is transferred."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 39373,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "20055c4a39b3b7f7a49707a2cf2428cf6c9c9c52",
+          "sha256": "06176aaa7998b6a827c1ed0881671d6a940dcb244f817b7e81326084ff4b7300"
+        },
+        "before": {
+          "bytes": 35869,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "484243f62e4aa3858b4f9c51102b45b8cfa24234",
+          "sha256": "e7b39bfe6e4ef81bc3fd9b5aa69206c6a8b4c841bdbe6920c06cf4e2831d03e4"
+        },
+        "component": "otz_pro03_full_hanlin_source_f14bc210",
+        "path": "Source/Otzaria/App/OtzariaAppContainer.swift",
+        "reason": "Adopt the byte-exact f14 component object for original application corpus/bootstrap container. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 12870,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "5509276d90d76f1e297f35977b522a2e94c862b8",
+          "sha256": "e0230dad1b2346ab1b172794a1f729ac6a6a1f6ff732f478739948e7dae088e4"
+        },
+        "before": {
+          "bytes": 7299,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "79f659eb3da3b78ad2d67cbc11f52e75213d6336",
+          "sha256": "11cb7aa686fe0426724d68e28003d55cea936d2b42b9ecacfca857588b61ebf0"
+        },
+        "component": "otz_pro03_full_hanlin_source_f14bc210",
+        "path": "Source/Otzaria/Bootstrap/OtzariaBootstrapAdapter.swift",
+        "reason": "Adopt the byte-exact f14 component object for original corpus bootstrap adapter. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 12883,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "09240e40355803d02b24747a7b1aa4072933553f",
+          "sha256": "86387af81e9d09a7e7c7fe73a70c6bf285a7930703dab49017868d9f8e6bff71"
+        },
+        "before": null,
+        "component": "otz_pro03_full_hanlin_source_f14bc210",
+        "path": "Source/Otzaria/Bootstrap/OtzariaCorpusGenerationInstaller.swift",
+        "reason": "Adopt the byte-exact f14 component object for original corpus generation installer. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 11600,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "b02a14e43e2b41abff09bd13510469f0268362f5",
+          "sha256": "1a5e4afbb177c51d8653294c80cf2c405ae31207acb446d225fc344215e26167"
+        },
+        "before": {
+          "bytes": 11234,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "b1aa0e494e51e17bf3d8039a08b2a95a20e4f2ac",
+          "sha256": "8c138198f41830eca491508e57b8c67508a580eeb36e00c0a61d7600eabbdff5"
+        },
+        "component": "otz_pro03_full_hanlin_source_f14bc210",
+        "path": "Source/Otzaria/Bootstrap/OtzariaDatabaseBootstrapService.swift",
+        "reason": "Adopt the byte-exact f14 component object for original database bootstrap service. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 17256,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "948eb2114e92df60c72c048c55a51d633b7834ab",
+          "sha256": "646a8a2b4927eb79b194a96c17b1dc73b9540bbe8b6491aa945b573711a5b520"
+        },
+        "before": {
+          "bytes": 16844,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "1378d3c9e4f792a013e7ade5bbac642bec88a60a",
+          "sha256": "4472b688f8ef8afc9ed81721cb31412e985ce9c428853805f86e6fe8a0326551"
+        },
+        "component": "otz_pro03_full_hanlin_source_f14bc210",
+        "path": "Source/Otzaria/Bootstrap/OtzariaDatabaseInstaller.swift",
+        "reason": "Adopt the byte-exact f14 component object for original database installation contract. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 17462,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "5d7fa6c9ab663476b8714e66017276ba1f15a95a",
+          "sha256": "22e1d816a0fbbf8b54742ab699b6c13df3f5582e009f22427dcd3ed07d5a16ea"
+        },
+        "before": {
+          "bytes": 15164,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "356f88923783401f4918304e1a80f6ea7b1f94b4",
+          "sha256": "30d22ec34b23d2d38594aca72a3e1460bb0acbb8d5030a125a69d07e8f7f23a2"
+        },
+        "component": "otz_pro03_full_hanlin_source_f14bc210",
+        "path": "Source/Otzaria/Core/OtzariaDatabaseAccessController.swift",
+        "reason": "Adopt the byte-exact f14 component object for original database access ownership. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 5653,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "4de571030b4291296ee37d2226cd80e8c191f6f2",
+          "sha256": "904f5e4c3b970e50ed6d41c5ac6bba032547ac0796571193a40f6297550c9ec6"
+        },
+        "before": {
+          "bytes": 3926,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "32b411cfd89a1c0679805d6d5e65ae31a6882b07",
+          "sha256": "036a8406a2e50403f4a07d8f58f5e9fc8de1b25bef51cb9824e2324077ad1391"
+        },
+        "component": "otz_pro03_full_hanlin_source_f14bc210",
+        "path": "Source/Otzaria/Core/OtzariaSecurityScopedBookmarkStore.swift",
+        "reason": "Adopt the byte-exact f14 component object for original security-scoped bookmark ownership. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 10452,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "90cbb82bed4167de5d43973611a09adbc76dd7ab",
+          "sha256": "c2e5e3bca9b29f78ea902de70faa042590aed8e6025bc02d3f6e2bff36df62a3"
+        },
+        "before": {
+          "bytes": 10284,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "440b95a9b609efac3bc0ef5bdac63821783d4393",
+          "sha256": "42c0f319f3483278c201d1f6a63878c0e94fd63bf30a4a1a6bd69a743aec3fc1"
+        },
+        "component": "otz_pro03_full_hanlin_source_f14bc210",
+        "path": "Source/Otzaria/Data/OtzariaBookSchemaCompatibility.swift",
+        "reason": "Adopt the byte-exact f14 component object for original book schema compatibility rules. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 5025,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "c49c1ea396d2ed254242d0040d34279e70ab85fc",
+          "sha256": "9e8ffcbb980e1783233d5cc54b422a2393eec3d8d49ebcd7fb11fc2c9ed1cf32"
+        },
+        "before": {
+          "bytes": 4982,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "999d635b07cb3634933cf3b4e59e0eeb1ce9986b",
+          "sha256": "42c897fb095720e08b2580fe45e25135e4496887af444018697ad93ccb9c6fab"
+        },
+        "component": "otz_pro03_full_hanlin_source_f14bc210",
+        "path": "Source/Otzaria/Data/OtzariaSQLiteSourceRepository.swift",
+        "reason": "Adopt the byte-exact f14 component object for original SQLite source repository. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 8815,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "f092c9342341971304449a5391719671394bb0e8",
+          "sha256": "01cf50b537d442744bb4d425bd0b8b6ce3eb00594154754349e254258eea137d"
+        },
+        "before": {
+          "bytes": 8773,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "67bf5064caff54ed5125c0328dee41f8ed1ac755",
+          "sha256": "feabd62c4a170d5762bcc6bef09b27d1e736f122aa385dd5c2a148acb24829ad"
+        },
+        "component": "otz_pro03_full_hanlin_source_f14bc210",
+        "path": "Source/Otzaria/Data/OtzariaSchema.swift",
+        "reason": "Adopt the byte-exact f14 component object for original database schema. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 2697,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "9767156ee55658efaca82154d6caf7da0ceef847",
+          "sha256": "04b5f2512e1b351ffcc39099b8d79e425ec572cfb851808b63b3fb1758e38d45"
+        },
+        "before": null,
+        "component": "otz_pro03_full_hanlin_source_f14bc210",
+        "path": "Source/Otzaria/Domain/OtzariaCorpusIdentity.swift",
+        "reason": "Adopt the byte-exact f14 component object for original corpus identity. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 5255,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "3d4ed5516b7acbd43eea7bfdd592ba4d3eac6725",
+          "sha256": "8964882c57ed906c41f5d775e486c1b4c3bfa95c4140c2cd9a80905e54a486cb"
+        },
+        "before": {
+          "bytes": 4723,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "0444ea876504aa95c90e51f1c20b9e3e9220e3c2",
+          "sha256": "12ad63da275f52eb98b8c89fae7b71c0189756fb482e5d461106a64af44e9c68"
+        },
+        "component": "otz_pro03_full_hanlin_source_f14bc210",
+        "path": "Source/Otzaria/Domain/OtzariaModels.swift",
+        "reason": "Adopt the byte-exact f14 component object for original domain models. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 14139,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "5440ae1ad6b239fce580b61a09e26768c0d9c599",
+          "sha256": "70dd24e1ec7c97bc2a137321805ceb2fa06235355ff4962bde8804a796e3d95a"
+        },
+        "before": {
+          "bytes": 13501,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "981fa36cdb68aaf4ec88c264f83c667827879fcc",
+          "sha256": "b4b2d8ec632198f008aa94c74ede61fa1a95e20aebadcf9a5f5d4cd0bed59298"
+        },
+        "component": "otz_pro03_full_hanlin_source_f14bc210",
+        "path": "Source/Otzaria/Features/Settings/OtzariaLibraryUpdateView.swift",
+        "reason": "Adopt the byte-exact f14 component object for original library-update settings view. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 1857,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d9a6779909bcd85aae99107a0a4d175082f36257",
+          "sha256": "b3c4683d12d4b96b5ca002bd662c242ec05391e1964b116181a2cb6f9b320442"
+        },
+        "before": null,
+        "component": "otz_pro03_full_hanlin_source_f14bc210",
+        "path": "Source/Otzaria/Features/Settings/TorahCorpusUpdate.xcstrings",
+        "reason": "Adopt the byte-exact f14 component object for original corpus-update translations. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 54437,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "53cf9d8d1d4781adebda280da57f20cafe4f2878",
+          "sha256": "d76ad957fc0f133f447b4df8802ba56cd3fabd3934d8f91ff9d0f00b5c342ba0"
+        },
+        "before": {
+          "bytes": 49469,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "a12be2b3407f5bffd4b4c55a08f2e325f453be95",
+          "sha256": "87d9fa76dfaba4cc6ee82d6491568dce214843a6a5976c0d8c0903bd5ef625ad"
+        },
+        "component": "otz_pro03_full_hanlin_source_f14bc210",
+        "path": "Source/Otzaria/Reading/MaktabahTorahInspectorAdapter.swift",
+        "reason": "Adopt the byte-exact f14 component object for original Torah inspector adapter. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 25941,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "b0b9f7e9a5b2a085bba7fcbe9c33ce0749f11afd",
+          "sha256": "6dc176072ae2e3e6df905b05c80a7e6a5731349d895fe1c3b617432fd7c4e265"
+        },
+        "before": null,
+        "component": "otz_pro03_full_hanlin_source_f14bc210",
+        "path": "Source/Otzaria/Reading/MaktabahTorahProviderAdapter.swift",
+        "reason": "Adopt the byte-exact f14 component object for original Torah provider adapter. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 1031,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "e523a08c05b5f13da90915bb28ea483226067458",
+          "sha256": "1eef8a0721d48e644631db33bbc7ee524c5945e56c7e2f374d3080caaf544a9a"
+        },
+        "before": {
+          "bytes": 571,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "7fd78194c52b8e6d3a8705af759ff4db87d7da91",
+          "sha256": "ba469fd3bda902397b4170ffe79d341591354e737bae3b6845ce1e8d099d759f"
+        },
+        "component": "otz_pro03_full_hanlin_source_f14bc210",
+        "path": "Source/Otzaria/Reading/OtzariaCategoryPathResolver.swift",
+        "reason": "Adopt the byte-exact f14 component object for original category-path resolution. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 33113,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "db869d5b8bed2c87664f299b76c34965bd4e2b37",
+          "sha256": "f35e345420da06bc87eff2c421592c8e005e94f0df3ea56d5376f715e84dd095"
+        },
+        "before": {
+          "bytes": 23189,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "87aef6124886477d850d262ba150516cfdc2e6d3",
+          "sha256": "adc585d6f3f75820f788fc549ad32a6a25e83be52faf429f1c8fc96b377f201f"
+        },
+        "component": "otz_pro03_full_hanlin_source_f14bc210",
+        "path": "Source/Otzaria/Reading/OtzariaReaderSourcesInspectorHost.swift",
+        "reason": "Adopt the byte-exact f14 component object for original Reader source inspector with accepted preparation/retirement integration. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 12286,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "52ee1ea4ac1bbbf1ac288371f1918959fadbe038",
+          "sha256": "0cae3215ba8d913dae4fd6359f7f1619b4c498e952ab4e705c5f1855bba25cfe"
+        },
+        "before": {
+          "bytes": 12092,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "a288292a72357f3959164208c792d7d0ee5e2ce1",
+          "sha256": "3cc48ba4c38ee37d5690ecb8926a84ad9429c3793a1a600c36e1a8af1b7d9975"
+        },
+        "component": "otz_pro03_full_hanlin_source_f14bc210",
+        "path": "Source/Otzaria/Search/OtzariaMagicDictionaryManager.swift",
+        "reason": "Adopt the byte-exact f14 component object for original dictionary manager. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 5900,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "a8ec3eb8644bf251eac114a63afb23ef6bb6d309",
+          "sha256": "6b783f6335bfae06fc7b6c0624ed00ff8c99637a21abfbb244e7f437fbcd28be"
+        },
+        "before": null,
+        "component": "otz_pro03_full_hanlin_source_f14bc210",
+        "path": "Source/Otzaria/SharedCorpus/OtzariaCorpusProvenance.swift",
+        "reason": "Adopt the byte-exact f14 component object for original shared corpus provenance. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 6909,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d37ba6b5d9b918e3fa6fc0ccec97a15346622851",
+          "sha256": "9b6ec287670e150f3adb5eff68ad405a3b7ac5dbe7a72c80c837200392f64291"
+        },
+        "before": null,
+        "component": "otz_pro03_full_hanlin_source_f14bc210",
+        "path": "Source/Otzaria/SharedCorpus/OtzariaCorpusProvider.swift",
+        "reason": "Adopt the byte-exact f14 component object for original shared corpus provider. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 12507,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "c519aaa9fb1b45474d343253392a9288a7603c7d",
+          "sha256": "1248974b31c56108318b6fb7e92e5d7cda49de40cf55c098443153412fdd9504"
+        },
+        "before": null,
+        "component": "otz_pro03_full_hanlin_source_f14bc210",
+        "path": "Source/Otzaria/SharedCorpus/OtzariaCorpusReader.swift",
+        "reason": "Adopt the byte-exact f14 component object for original shared corpus reader. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 12469,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "61e37e4032d9a9da34a567c9740d8e0b050c304d",
+          "sha256": "c000ee4536fec4e0d359465bb6c25c85f5c962475d092fa2eb92e1bf70b55b24"
+        },
+        "before": null,
+        "component": "otz_pro03_full_hanlin_source_f14bc210",
+        "path": "Source/Otzaria/SharedZayit/OtzariaSharedZayitRuntime.swift",
+        "reason": "Adopt the byte-exact f14 component object for original shared Zayit runtime contract. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 114294,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "db39c0fa2d5435d3b923d18ac65aabcd90c2a531",
+          "sha256": "93f5f24a7e3da04ed20cd01476f281dc5cab451e67774b28ed92e2339a009efd"
+        },
+        "before": {
+          "bytes": 85044,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "2c6ea5a62e36288eacb5bbd2c05178bee5ce3f1f",
+          "sha256": "657290b1e73ded41f0d868193159424382099dee3a3cb0c6c1991222497a9bfa"
+        },
+        "component": "otz_pro03_full_hanlin_source_f14bc210",
+        "path": "Source/Otzaria/Storage/ITorahSharedContainer.swift",
+        "reason": "Adopt the byte-exact f14 component object for original shared container source. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "EXPLICIT_REVIEWED_MERGE",
+        "after": {
+          "bytes": 17455,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "cb7c27c0e454aa9a45d3ea92bca427512fffb431",
+          "sha256": "b78f33183a30d86d1a6017f4c669937824426d564e1ebb52a883d1e0fe1f5854"
+        },
+        "before": {
+          "bytes": 16912,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "e5f7227f4cdc92f166a0c9bdf6c4315f8cb99a9a",
+          "sha256": "24758a5c8a201c9b1276c7e41870697bfe448859d2d6f09fd9b10807e929551a"
+        },
+        "path": "Source/UI/iOS/MaktabahApp.swift",
+        "reason": "Keep all f14 App/extension boundaries, diagnostic bypass, user-data preparation/error/retry flow, library storage startup, defaults publication and active annotation reload. Add only the original donor presentation-host modifier outside the theme-reset identity and the UUID detached WindowGroup with existing environment objects, as reviewed in 5914b7d8; no new App container, service owner or release authority."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 48214,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "5f9410bcd463657e7b48108b82b2fa1da2500c94",
+          "sha256": "37c74b909d72a3f1f152535fbddfa48f8bcb3859e233b197aa8777f596f1f777"
+        },
+        "before": {
+          "bytes": 41174,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "cdf527eaf7a33c7461ed9c3d2161c43eb4522316",
+          "sha256": "183581a4a4d3436726d7ee7efce8206052cb4b7ead92d5fc54b683395b6ba58c"
+        },
+        "component": "otz_pro03_full_hanlin_source_f14bc210",
+        "path": "Source/ZayitSearch/ZayitSearchDistribution.swift",
+        "reason": "Adopt the byte-exact f14 component object for original Zayit distribution selection. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 15590,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "e98c378de389680f9733990d3ae713d2a4270b0e",
+          "sha256": "6074c461da3ef0ff28948dda7a3b0ec39fa7d2b230e865347d8a9c4c736a5709"
+        },
+        "before": {
+          "bytes": 11976,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "fbf874038b30a0aa3a718bd51e41f1f43f7ad398",
+          "sha256": "c52a2fd15c4bc04826d9ff402f3cc794595c63c097d5ee957db9ec3d042f0746"
+        },
+        "component": "otz_pro03_full_hanlin_source_f14bc210",
+        "path": "Source/ZayitSearch/ZayitSearchSessionController.swift",
+        "reason": "Adopt the byte-exact f14 component object for original Zayit search-session integration. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 1176,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "2f8df58bafd1f291e3f8301f6ca88110fe70c5fd",
+          "sha256": "f49a2c0048e8f3cc5d4af05f3c572475cd9865c688ebb73479e10cb82008bb70"
+        },
+        "before": {
+          "bytes": 1061,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "9fb969d36d812ccca1bf905d46cbe6b849c60792",
+          "sha256": "b7c960f94454e99ba9ff43eaec8e84c2fd4b4c8c4c44050d5e82332e95c078e3"
+        },
+        "component": "ud_pro02_annotation_notebook_source_57f2adb6",
+        "path": "Source/iOS-Info.plist",
+        "reason": "Adopt the byte-exact 57f component object for original Notebook/editor application document metadata. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "kind": "commit",
+          "mode": "160000",
+          "object": "718d21f2127c0b2e561f807f2ffed81f202e3ca8"
+        },
+        "before": null,
+        "component": "ud_pro02_annotation_notebook_source_57f2adb6",
+        "path": "Vendor/NotebookEditorSDK",
+        "reason": "Adopt the byte-exact 57f component object for original Notebook gitlink 718d21f2127c0b2e561f807f2ffed81f202e3ca8. Existing original activation, ownership and dependency requirements remain in force; this is source attribution only."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 76,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d94fa286c22015ccda383be0015364073aef61ea",
+          "sha256": "9252228d2eb2c9da13c844c6be454ace057648d096af763d72913c7ce77d06ac"
+        },
+        "before": null,
+        "component": "otz_pro03_full_hanlin_source_f14bc210",
+        "path": "Vendor/ZayitSearchPort/Rust/include/module.modulemap",
+        "reason": "Adopt the byte-exact f14 component object for original f14 Zayit modulemap boundary. The composed Vendor contract separately preserves the exact historical producer scope and keeps current compiled-producer admission pending."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 3028,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "65ffd6c35ea27a2a3d5eda9dd625b72cd3e57048",
+          "sha256": "47d644af4d52e28aaa51995bbe72245a3a01c9cd4711abdf0738b63261891c1f"
+        },
+        "before": {
+          "bytes": 2945,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "107eb3214f47ae577622d30e93057ed71bee1298",
+          "sha256": "cfa1502dceb268e720a5897a90133b73842800bbbab489c3d21a39f97481dba0"
+        },
+        "component": "otz_pro03_full_hanlin_source_f14bc210",
+        "path": "Vendor/ZayitSearchPort/Swift/ZayitSearchEngineBridge.swift",
+        "reason": "Adopt the byte-exact f14 component object for original f14 Zayit Swift engine bridge. The composed Vendor contract separately preserves the exact historical producer scope and keeps current compiled-producer admission pending."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 5361,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "cc11b810fd26e7fdd4181bbd129beaea026dd7d6",
+          "sha256": "91c9d4893ab6a5292e604e222db597cf7876b2932887e5e543b55c1a9a8296d9"
+        },
+        "before": {
+          "bytes": 5330,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "53ef9cfdde162f94579e61d6e94fbbe4c1da470a",
+          "sha256": "0562a5c95d409b1dfda55e7929f50fdb9ebf5a589791c1b54b0dba929bb5bd83"
+        },
+        "component": "otz_pro03_full_hanlin_source_f14bc210",
+        "path": "Vendor/ZayitSearchPort/Swift/ZayitSearchModels.swift",
+        "reason": "Adopt the byte-exact f14 component object for original f14 Zayit Swift models. The composed Vendor contract separately preserves the exact historical producer scope and keeps current compiled-producer admission pending."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 1676,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "2b20d7f321e5a4eee1551c6bc62a7f50d19356d9",
+          "sha256": "758c535ad2c1fe09807e6ebdbf701730036b02760118c306c881e014ecfc9dd0"
+        },
+        "before": {
+          "bytes": 655,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "9566f2825a27dca85a884ae9bc57b1884692a8a9",
+          "sha256": "0c210cfa2b59554a37d2c1f6b4dd15e7c82f17326e2414f29f0fb2e4a9fd1d46"
+        },
+        "component": "otz_pro03_full_hanlin_source_f14bc210",
+        "path": "Vendor/ZayitSearchPort/Swift/ZayitSearchRepository.swift",
+        "reason": "Adopt the byte-exact f14 component object for original f14 Zayit Swift repository. The composed Vendor contract separately preserves the exact historical producer scope and keeps current compiled-producer admission pending."
       }
     ],
     "reviewed_vendor_source": {
-      "manifest": "Scripts/CI/reviewed-system-vendor.inputs.json",
-      "sha256": "8b98c1c363b7e4baf1d0676bd6f6de41345232d15ef2fb554fe357679694af07"
+      "manifest": "Scripts/CI/reviewed-composed-notebook-vendor.inputs.json",
+      "sha256": "29af695275aeeb9bbf31cfd328cf50fb62757a267e5428bfb07bef4496c69026"
     },
     "schema": "otzaria.system-phase-source-review/1",
     "source_only_review": {
-      "actual_hosted_failure_causal_summary_sha256": "7186311f10269e69441cf46ca449341c3e6d2b22c1574045e8f1e0a326c2bcc0",
-      "actual_parent": "3d4c6e160230d1a18320802bd514177881296976",
-      "installed_authority_sha256": "ddeb23a58179bc39e224d74ee770700d5d85f0a07ab462ac4976c25fd53bd9f6",
-      "new_native_or_control_execution": false,
-      "product_receipt_sha256": "75a3570cb86170b23e6a572f76850d6a732dfe8b042ea187c6f1371844e7624c",
-      "reviewed_candidate_sha256": "69cfbde0256d332bdefc563b7f675a96e66e4644c5a595f2bed0b31e5416909f"
+      "compiled_producer_admission": "PENDING_CURRENT_SOURCE_MATCHING_NATIVE_ACCEPTANCE",
+      "component_packet": {
+        "complete_actioncore_source_files": 38,
+        "dependencies_sha256": "bd8a4ee182028b72013cf969912031c586e579e16821c7243268cfa39267aae4",
+        "native": "NOT_RUN",
+        "original_native_methods": [
+          9,
+          13
+        ],
+        "positive_component_provider_mode": "NOT_RUN",
+        "preserved_original_rows": 73,
+        "readme_sha256": "f16fa876cb57cc2685f68ae258e27969e52ba32fe049d35a7674978868986b7a",
+        "selected_production_sources": 24,
+        "six_original_provider_trees_unchanged": true,
+        "sourceBase": "462e132a5eb4fcc7a16434f308e428588c2e5b38",
+        "source_inputs_sha256": "b8ea133cbb48808bfccdbe0faec834587d5fb1174b2f8862ecf38b2b6787622b",
+        "source_rows": 75
+      },
+      "exact_57f_native_paths": 3,
+      "exact_57f_product_paths": 31,
+      "exact_f14_product_paths": 46,
+      "explicit_product_merges": 10,
+      "full_source_gate_executed_by_reviewer": false,
+      "historical_debug_sdk": {
+        "bound_manifest_sha256": "3547349d492cc2bbf59c5da53fc603bd9aea5c63df4321f491afcf2aefdc99e0",
+        "config_sha256": "c7abd911b7cd43a449fcaddb8244f199c7d014a960eae945dfe5a6fe6c0af0de",
+        "full_hanlin99_admitted": false,
+        "hanlin_gitlink": "9bcdecfc829d446a773a78b249e894e204b1bcaa",
+        "new_app_admission": "NOT_GRANTED",
+        "sdk_source": "38d217775b3ef8ec82d76ac82699db339708c265"
+      },
+      "metadata_source": "2eb599d603eccda4cea34d0b8da3fd984d5b20d3",
+      "native_qualified": false,
+      "new_accepted_components": 2,
+      "original_preparer_executed_by_reviewer": false,
+      "ownership": "Root owns OTZ source integration and any admitted App execution; Unified Documents PRO-03 remains sole final shared merger and three-app publisher.",
+      "preceding_metadata_carrier": "d030b59b62594c14312d5a0d8b324bedc3599a88",
+      "preceding_product_source": "bc35c30d58ef8c6582d481ac52d0efdc062991f4",
+      "preserve_existing_accepted_components": 134,
+      "product_base": "462e132a5eb4fcc7a16434f308e428588c2e5b38",
+      "publication_or_dispatch_granted": false,
+      "reader_execution_input_counts": {
+        "v32": 59,
+        "v40": 81
+      },
+      "reader_input_paths_precommitted": [
+        "Scripts/CI/reviewed_composed_notebook_vendor.py",
+        "Scripts/CI/reviewed-composed-notebook-vendor.inputs.json",
+        "Scripts/CI/reviewed-notebook-editor.inputs.json"
+      ],
+      "scope": "EXACT_COMPOSED_SOURCE_ATTRIBUTION_REQUIRES_NEW_NATIVE_ACCEPTANCE",
+      "source_reviewer_reports": [
+        {
+          "path": "/mnt/development/projects/evidence/otz-pro03-composed-vendor-peer-review-20261203/REVIEW.md",
+          "sha256": "ea74c5855b898e668303a76e45c8fcc8aee04d8acd1a9371e7ac9e309e43c054"
+        },
+        {
+          "path": "/mnt/development/projects/evidence/otz-pro03-editor-threeway-f14-20261203/review01/REVIEW.md",
+          "sha256": "5914b7d82c6e45c2cfcdbbcaae6e67656df51d03527d5ddcb173eaec620fada6"
+        },
+        {
+          "path": "/mnt/development/projects/evidence/otz-pro03-debug-sdk-20261201/full-editors-original-rebind-plan-20261203/component-peer-closed01/REVIEW.md",
+          "sha256": "b3b5d2b5ef2b9f54810d46d8644b5070d103b0b1b0f0cd74640cfc8116a56fd4"
+        },
+        {
+          "path": "/mnt/development/projects/evidence/otz-pro03-debug-sdk-20261201/package-annotation-peer-review-20261203/closed-schema-successor02/REVIEW-BINDING-CORRECTED.md",
+          "sha256": "50a1bedaafc4edc88278dc751e6a9c4e7e360e95093db4fb90fd501b967afc69"
+        }
+      ],
+      "tests_executed_by_reviewer": false
     }
   },
   "schema": "otzaria.system-phase-source-preparation/1",
-  "separate_review_sha256": "5f1fa7ec410469d0722e4ca37080e90e4cc2c3060a7dedc17721a74d13bcd2be",
+  "separate_review_sha256": "28005981a974b3342d47a4dd7e584e478c54a2edb1f728380d2c9baaa40019c5",
   "status": "SOURCE_BOUND_NATIVE_NOT_RUN",
   "testflight_uploaded": false
 }
