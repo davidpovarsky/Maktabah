@@ -1,0 +1,57 @@
+{
+  "appAcceptance": false,
+  "archive": {
+    "bytes": 40472,
+    "path": "/mnt/development/projects/agent-workspaces/otz-pro03-hanlin0eb-widget-support-qualification-20261203/archive-cache/7bff4329c53727687d7025f4c2badc64670ffabcca8ca00199b9b9d750e0f578-HanlinExpoWidgetRuntimeSupport.zip",
+    "sha256": "7bff4329c53727687d7025f4c2badc64670ffabcca8ca00199b9b9d750e0f578"
+  },
+  "atUTC": "2026-12-03T21:25:30.683061+00:00",
+  "catalogReleaseTag": "sdk-native-v1-e8daa24dda5e6a392f9fbda1a19613e465979d3e8fedaaacf8a675569419870a",
+  "catalogSHA256": "da5eaca19ca815eea02a232593d5ab2201864577fbf36dd1ae1617a37c3ad4cb",
+  "catalogSourceCommit": "c96d2975a2fa80d60686d159b090e9e2bd74bfc8",
+  "currentNodeHostQualified": false,
+  "currentRecipeInputsQualified": false,
+  "downloadOrExtractPerformed": false,
+  "filesSHA256": {
+    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/ExpoWidgets.bundle": "6ec4f91b442f8c387f2ea339f503b5a39082878811806cb58179236d06323aed",
+    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/ExpoWidgetsLayoutRegistry.json": "71c9d33ca106b100af05bbb627934736fc082bfcf2bb33c412ead9eb0c5840b5",
+    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/Info.plist": "06a9c2c6630712a6761042823033448a59a6242cf6e93ddd57edabad88ff724b",
+    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/README.txt": "ecab392c89bea2ecf2153f046c9107dec788736ed800907c2c51ab353a5d4a06",
+    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/original-runtime-receipt.json": "930fa2685c39e238da2ff557a6653bc7530a5a64edc9166b63dd720b410c01d0"
+  },
+  "installerRun": false,
+  "nativeAcceptance": false,
+  "nativeCatalogQualified": false,
+  "nativeHelperSHA256": "3be7bccbde64f269d837713740a4edbca9a2868118755fd78393b51f0a614a66",
+  "originalCalls": [
+    "load_catalog",
+    "digest",
+    "widget_source_hashes"
+  ],
+  "originalFunctionsUnmodified": true,
+  "publishedRecord": {
+    "archive": "HanlinExpoWidgetRuntimeSupport.zip",
+    "bytes": 40472,
+    "checksum": "7bff4329c53727687d7025f4c2badc64670ffabcca8ca00199b9b9d750e0f578",
+    "installPaths": [
+      "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle"
+    ],
+    "kind": "host-support",
+    "metadataTool": null,
+    "requiredBy": [
+      "ExpoUI",
+      "ExpoModulesCore",
+      "NodeMobile"
+    ],
+    "root": "HanlinExpoWidgetRuntimeSupport",
+    "target": "HanlinExpoWidgetRuntimeSupport",
+    "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-e8daa24dda5e6a392f9fbda1a19613e465979d3e8fedaaacf8a675569419870a/HanlinExpoWidgetRuntimeSupport.zip"
+  },
+  "reuseOfAcceptedBindingSHA256": "ccd7519f30b20c93aa1603545a0d3d645dd402574d860de4230545001632355a",
+  "schema": "otz-final05-e09-published-widget-support-binding-v1",
+  "scope": "Readback of same immutable published Widget support under exact e09 original helper/catalog. This catalog producer remains c96d; it is not the current e09 native catalog and cannot satisfy current install/verify-source.",
+  "sourceChanged": false,
+  "sourceRevision": "e09babf7bf11aa4e4c3bd9e1ed92360628ff4059",
+  "sourceTree": "7ebb252db552cecba3a6d0604b158b821bc6d4be",
+  "state": "EXACT_EXISTING_PUBLISHED_ARCHIVE_AND_FIVE_ORIGINAL_FILES"
+}
