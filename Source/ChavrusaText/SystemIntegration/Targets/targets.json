@@ -410,7 +410,9 @@
     "Maktabah-iOS": [
       "Source/ChavrusaText/Annotations/UnifiedDocuments/AnnotationExchangeUnifiedDocumentsModels.swift",
       "Source/ChavrusaText/Annotations/UnifiedDocuments/AnnotationExchangeUnifiedDocumentsLedger.swift",
-      "Source/ChavrusaText/Annotations/UnifiedDocuments/OtzariaUnifiedAnnotationCarrierAuthority.swift"
+      "Source/ChavrusaText/Annotations/UnifiedDocuments/OtzariaUnifiedAnnotationCarrierAuthority.swift",
+      "Source/ChavrusaText/Annotations/UnifiedEditors/FirstSave/AnnotationFirstSavePersistence.swift",
+      "Source/ChavrusaText/Annotations/UnifiedEditors/FirstSave/AnnotationFirstSaveSession.swift"
     ]
   },
   "retiredAppResources": [
