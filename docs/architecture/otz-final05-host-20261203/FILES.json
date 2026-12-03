@@ -7,6 +7,30 @@
     "bytes": 1370,
     "sha256": "2c02ac08ad89863de7903e33cd3a75460974de2d41f090413c4b1db0f4d09e3e"
   },
+  "model-catalog/README.md": {
+    "bytes": 4565,
+    "sha256": "1d93563dd3725c2c5e771054aa987335aa45f74147927f6bc0699b1ac1968dff"
+  },
+  "model-catalog/ROOT-SYNTAX.json": {
+    "bytes": 1437,
+    "sha256": "ecbe0272828a7122f5736f480a723c57d1ea29188c90c87a53dad1f1bc2848ba"
+  },
+  "model-catalog/capacity.json": {
+    "bytes": 2419,
+    "sha256": "de980e8e353b358cab1d9811045aa8000793728909365fd91dfbb785399ffc40"
+  },
+  "model-catalog/integration.json": {
+    "bytes": 7364,
+    "sha256": "fc71c1401a9374507651a6e375214034bd52f706bed1f88f8dcf9155649ce388"
+  },
+  "model-catalog/root-syntax.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "model-catalog/root-syntax.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
   "reader-native/NATIVE-RESULT.json": {
     "bytes": 10817,
     "sha256": "78adc95c19c251bf59f9aaf2e880618ce4a31bc3882755d5e3b09298091203f9"
