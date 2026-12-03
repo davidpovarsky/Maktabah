@@ -1,0 +1,18 @@
+{
+  "baseline.swift": {
+    "bytes": 56824,
+    "sha256": "89eccc0bc450d8ea3e704a268bced866c1611161ee3e0d33a661cbac2c966d85"
+  },
+  "candidate.swift": {
+    "bytes": 57640,
+    "sha256": "2039b81e84db1c19f5d7af1febb9fe30644e9b814067d43388961b3bb5875781"
+  },
+  "InspectionFixtures.swift": {
+    "bytes": 11102,
+    "sha256": "5de783b236e5f661f424cfca9df600498232d6ac7bf8b0f3144bc5903134e556"
+  },
+  "driver.py": {
+    "bytes": 4304,
+    "sha256": "2b866d9992aba1fccf544fedff134a5bf52c48fa0ee7c376619a4d0bd721d589"
+  }
+}

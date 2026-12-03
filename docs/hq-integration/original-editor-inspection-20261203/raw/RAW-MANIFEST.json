@@ -1,0 +1,78 @@
+{
+  "candidate.swift": {
+    "bytes": 57640,
+    "sha256": "2039b81e84db1c19f5d7af1febb9fe30644e9b814067d43388961b3bb5875781"
+  },
+  "INPUT-MANIFEST.json": {
+    "bytes": 520,
+    "sha256": "6cb5a335b21014aeac207ee419453932745571e795bc4449e296efe8b1088449"
+  },
+  "candidate-r1-driver.log": {
+    "bytes": 2487,
+    "sha256": "409ce0995e0805598fa10efed041d48dd96ce0b5efaa4e1de3ac1b04a637296e"
+  },
+  "baseline.swift": {
+    "bytes": 56824,
+    "sha256": "89eccc0bc450d8ea3e704a268bced866c1611161ee3e0d33a661cbac2c966d85"
+  },
+  "InspectionFixtures.swift": {
+    "bytes": 11102,
+    "sha256": "5de783b236e5f661f424cfca9df600498232d6ac7bf8b0f3144bc5903134e556"
+  },
+  "driver.py": {
+    "bytes": 4304,
+    "sha256": "2b866d9992aba1fccf544fedff134a5bf52c48fa0ee7c376619a4d0bd721d589"
+  },
+  "baseline-r1-driver.log": {
+    "bytes": 2511,
+    "sha256": "5761a29d1571b58e49a6fcdc9a64e66892a92029c4e3dbf9bf4b9914192f2b42"
+  },
+  "baseline-r1/run.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "baseline-r1/RESULT.json": {
+    "bytes": 2511,
+    "sha256": "5761a29d1571b58e49a6fcdc9a64e66892a92029c4e3dbf9bf4b9914192f2b42"
+  },
+  "baseline-r1/inspection-checks": {
+    "bytes": 257280,
+    "sha256": "a7cff6e6efe3da1fa8bbbda78e9a8d8bed8677a3bcc5e13f58f403e867a99672"
+  },
+  "baseline-r1/InspectionChecks.swift": {
+    "bytes": 15330,
+    "sha256": "c2103b4bd23ff9e1fe5b7234824245f5bcdf12b2f796a7278d30c6479eaa127d"
+  },
+  "baseline-r1/run.stdout": {
+    "bytes": 1033,
+    "sha256": "ea3c4d6eca06f77a2b59cfb39b8b160e2072967e78ad3f7a725ac55b4e2991c6"
+  },
+  "baseline-r1/compile.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "candidate-r1/run.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "candidate-r1/RESULT.json": {
+    "bytes": 2487,
+    "sha256": "409ce0995e0805598fa10efed041d48dd96ce0b5efaa4e1de3ac1b04a637296e"
+  },
+  "candidate-r1/inspection-checks": {
+    "bytes": 257360,
+    "sha256": "ac3b23e9a4612514dd3a3e04b4a984797c71db2013012d17dc067ade0256796f"
+  },
+  "candidate-r1/InspectionChecks.swift": {
+    "bytes": 16090,
+    "sha256": "5de511d270a462df2c8138c83122639280769fefd4c598bae6a8b0a8bac57a63"
+  },
+  "candidate-r1/run.stdout": {
+    "bytes": 1016,
+    "sha256": "747939c85bdd4617748b0d35da452b4e28adc89c836bbe40dcb564fec27dadce"
+  },
+  "candidate-r1/compile.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
