@@ -1,0 +1,46 @@
+{
+  "scope": "SOURCE_API_AND_SYNTAX_ONLY_NO_APPLE_TYPECHECK_OR_NATIVE_UI",
+  "base": "521193590ccfc9cfa8476d09644894f130a60e00",
+  "sdk_gitlink": "99cee455f07354153d12e5213e0be68b5bfc37ca",
+  "file": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift",
+  "source_sha256": "9266d70fc79f9b036cf2576668e91a93de817fdd5ca59dfa5cf1dac81e1a6490",
+  "command": [
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+    "-frontend",
+    "-parse",
+    "/mnt/development/projects/worktrees/Maktabah-otz-final05-experiences-20261203/Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift"
+  ],
+  "exit_code": 0,
+  "output": "",
+  "seconds": 0.8261411190032959,
+  "swift": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "original_api_files": {
+    "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/HostSurfaceDescriptor.swift": [
+      {
+        "source": "99cee455f07354153d12e5213e0be68b5bfc37ca",
+        "sha256": "bc9ca63ca64c7508c9b0855ffd6d976027efc50ef4b26fd25edb2436e183cfed",
+        "bytes": 9230
+      },
+      {
+        "source": "e09babf7bf11aa4e4c3bd9e1ed92360628ff4059",
+        "sha256": "bc9ca63ca64c7508c9b0855ffd6d976027efc50ef4b26fd25edb2436e183cfed",
+        "bytes": 9230
+      }
+    ],
+    "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinHostSurfaceStyle.swift": [
+      {
+        "source": "99cee455f07354153d12e5213e0be68b5bfc37ca",
+        "sha256": "be556eb8fcb0321f5492dbe7897ed913e2c2b817367dc516c111d10bb889dda7",
+        "bytes": 11168
+      },
+      {
+        "source": "e09babf7bf11aa4e4c3bd9e1ed92360628ff4059",
+        "sha256": "be556eb8fcb0321f5492dbe7897ed913e2c2b817367dc516c111d10bb889dda7",
+        "bytes": 11168
+      }
+    ]
+  },
+  "native_tests": 0,
+  "full_app_typecheck": "NOT_RUN",
+  "visual_acceptance": "NOT_RUN"
+}
