@@ -111,6 +111,61 @@ final class OtzariaHanlinCatalogHostBinding {
     }
 }
 
+/// Restricts the original host protocol for a model that cannot accept tools.
+/// The existing host still owns identity, cancellation and source navigation;
+/// this projection has no registry, execution path, consent or stored grants.
+actor OtzariaHanlinTextOnlyHost: HanlinHostNavigationTransitionSource, HanlinHostCapabilitySource {
+    nonisolated let apiVersion: HanlinAPIVersion
+    private let identity: HanlinHostSession
+    private let original: any HanlinHostNavigationTransitionSource & HanlinHostCapabilitySource
+
+    init(identity: HanlinHostSession,
+         original: any HanlinHostNavigationTransitionSource & HanlinHostCapabilitySource) {
+        self.identity = identity; self.original = original; apiVersion = original.apiVersion
+    }
+
+    func context(for session: HanlinHostSession) async throws -> HanlinHostContext {
+        try Task.checkCancellation()
+        guard session == identity else { throw HanlinHostError.staleContext }
+        let current = try await original.context(for: session)
+        try Task.checkCancellation()
+        guard current == identity.context else { throw HanlinHostError.staleContext }
+        return current
+    }
+
+    func catalog(for context: HanlinHostContext) async throws -> HanlinHostCatalog {
+        guard context == identity.context else { throw HanlinHostError.staleContext }
+        let current = try await self.context(for: identity)
+        return .init(apiVersion: apiVersion, revision: .init(0), context: current, tools: [])
+    }
+
+    func prepareStep(_ step: Int, session: HanlinHostSession) async throws -> HanlinHostStepPreparation {
+        _ = try await context(for: session)
+        return .init(activeAliases: [])
+    }
+
+    func execute(_ invocation: HanlinHostInvocation,
+                 progress: @escaping HanlinHostProgressHandler) async throws -> HanlinHostExecutionResult {
+        _ = try await context(for: invocation.session)
+        throw HanlinHostError.unsupportedProviderCapability
+    }
+
+    func cancel(_ invocation: HanlinToolInvocationID) async { await original.cancel(invocation) }
+
+    func open(_ destination: HanlinHostDestination) async throws -> HanlinHostNavigationResult {
+        guard destination.context == identity.context else { throw HanlinHostError.staleContext }
+        _ = try await context(for: identity)
+        return try await original.open(destination)
+    }
+
+    func openWithContextTransition(_ destination: HanlinHostDestination,
+                                   session: HanlinHostSession) async throws -> HanlinHostNavigationReceipt {
+        guard destination.context == identity.context else { throw HanlinHostError.staleContext }
+        _ = try await context(for: session)
+        return try await original.openWithContextTransition(destination, session: session)
+    }
+}
+
 /// One immutable request from explicit native input. The nonce binds book
 /// consent either to the exact temporary configuration or to the original SDK's
 /// already-prepared catalog model. No credential is copied into host history.
@@ -123,13 +178,17 @@ final class OtzariaHanlinConnectionRequest {
 
     let id = UUID()
     let source: Source
+    let supportsTools: Bool
     init(endpoint: String, modelID: String, credential: String) throws {
-        source = .temporary(try OtzariaHanlinChatSession.configuration(
-            endpoint: endpoint, modelID: modelID, credential: credential))
+        let configuration = try OtzariaHanlinChatSession.configuration(
+            endpoint: endpoint, modelID: modelID, credential: credential)
+        source = .temporary(configuration)
+        supportsTools = configuration.supportsToolUse
     }
 
-    init(model: HanlinApplicationHostModel, binding: OtzariaHanlinCatalogHostBinding) {
+    init(model: HanlinApplicationHostModel, binding: OtzariaHanlinCatalogHostBinding, supportsTools: Bool) {
         source = .catalog(model, binding)
+        self.supportsTools = supportsTools
     }
 }
 
@@ -400,6 +459,7 @@ final class OtzariaHanlinChatSession: Identifiable {
     private(set) var draftCapabilities: [HanlinCapabilityAttachment] = [] { didSet { historyChanged() } }
     private(set) var messageCapabilities: [UUID: [HanlinCapabilityAttachment]] = [:]
     private(set) var capabilityCatalog: [HanlinComposerCapabilityDescriptor] = []
+    private(set) var supportsModelTools = true
     private(set) var assistantServices: HanlinAssistantServices?
     private(set) var modelCatalog: HanlinApplicationContext?
     private(set) var miniAppsCatalog: OtzariaMiniAppsCatalogSession?
@@ -588,6 +648,7 @@ final class OtzariaHanlinChatSession: Identifiable {
         canBeginTurn
             && !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
             && draft.utf8.count <= 32_768
+            && (supportsModelTools || draftCapabilities.isEmpty)
             && draftCapabilities.allSatisfy { attachment in
                 capabilityCatalog.first(where: { $0.id == attachment.reference.id })?
                     .validationIssues(for: attachment).isEmpty == true
@@ -657,10 +718,18 @@ final class OtzariaHanlinChatSession: Identifiable {
                 let prepared = try await context.prepareModelForHost(modelID) {
                     try binding.requireCurrent()
                 }
+                let provider = await prepared.engine.providerDescriptor.kind
+                // Respect the original model's declared capability. Its local
+                // factories additionally constrain localLLM and Apple System;
+                // a custom Apple tool bridge is not narrowed by provider alone.
+                let supportsTools = prepared.model.supportsTools && provider != .localLLM
+                    && !(provider == .appleOnDevice
+                         && prepared.reference.modelID == HanlinAppleOnDeviceProvider.modelID)
                 try await self.requireCurrent()
                 guard self.connectionOperationID == attempt else { throw HanlinHostError.staleContext }
-                let request = OtzariaHanlinConnectionRequest(model: prepared, binding: binding)
+                let request = OtzariaHanlinConnectionRequest(model: prepared, binding: binding, supportsTools: supportsTools)
                 if allowCurrentWorkRead {
+                    guard supportsTools else { throw HanlinHostError.unsupportedProviderCapability }
                     guard self.currentWorkReadScope == nil, let offer = self.currentWorkReadOffer else {
                         throw HanlinHostError.denied
                     }
@@ -678,7 +747,12 @@ final class OtzariaHanlinChatSession: Identifiable {
             } catch {
                 binding.revoke()
                 if !self.closed {
-                    self.errorMessage = String(localized: "The selected model changed or is unavailable. Open Models or Providers and select it again.")
+                    if allowCurrentWorkRead, let hostError = error as? HanlinHostError,
+                       case .unsupportedProviderCapability = hostError {
+                        self.errorMessage = String(localized: "This model cannot use book access. Turn off book access and connect again.")
+                    } else {
+                        self.errorMessage = String(localized: "The selected model changed or is unavailable. Open Models or Providers and select it again.")
+                    }
                 }
             }
         }
@@ -745,6 +819,9 @@ final class OtzariaHanlinChatSession: Identifiable {
             do {
                 try Task.checkCancellation()
                 try self.validateOwner()
+                guard request.supportsTools || self.currentWorkReadScope == nil else {
+                    throw HanlinHostError.unsupportedProviderCapability
+                }
                 let engine: HanlinAISDKAgentEngine
                 let reference: HanlinModelReference
                 let systemPrompt: String?
@@ -778,10 +855,13 @@ final class OtzariaHanlinChatSession: Identifiable {
                 // its revocation task captured the existing original work.
                 try Task.checkCancellation()
                 guard !self.closed else { throw HanlinHostError.staleContext }
-                let session = HanlinAgentSession(identity: self.identity, host: composed, engine: engine,
-                    store: self.store, capabilities: composed, interactions: OtzariaHanlinConversationInteractionSource())
+                let modelHost: any HanlinHostNavigationTransitionSource & HanlinHostCapabilitySource
+                if request.supportsTools { modelHost = composed }
+                else { modelHost = OtzariaHanlinTextOnlyHost(identity: self.identity, original: composed) }
+                let session = HanlinAgentSession(identity: self.identity, host: modelHost, engine: engine,
+                    store: self.store, capabilities: modelHost, interactions: OtzariaHanlinConversationInteractionSource())
                 session.onProviderToolApproval = { [weak self] approval in
-                    guard let self, !self.closed, self.isStreaming, approval.session == self.identity,
+                    guard let self, self.supportsModelTools, !self.closed, self.isStreaming, approval.session == self.identity,
                           (try? self.validateOwner()) != nil else { return false }
                     return await self.assistantConsent.request(approval)
                 }
@@ -822,6 +902,8 @@ final class OtzariaHanlinChatSession: Identifiable {
                 self.agent = session
                 self.model = reference
                 self.modelSystemPrompt = systemPrompt
+                self.supportsModelTools = request.supportsTools
+                if !request.supportsTools { self.capabilityCatalog.removeAll(); self.currentToolReferences.removeAll() }
                 self.isConfigured = true
                 self.errorMessage = nil
                 OtzariaHanlinConnectionDiagnostic.record(.configurationCompleted)
@@ -845,7 +927,7 @@ final class OtzariaHanlinChatSession: Identifiable {
     /// Opening a picker does not prepare a request or execute a tool.
     @discardableResult
     func refreshCapabilityCatalog() -> Bool {
-        guard !closed, !isStreaming, let assistantHost else { return false }
+        guard supportsModelTools, !closed, !isStreaming, let assistantHost else { return false }
         do {
             try validateOwner()
             capabilityCatalog = try assistantHost.capabilityCatalog()
@@ -857,7 +939,7 @@ final class OtzariaHanlinChatSession: Identifiable {
     }
 
     func attachCapability(_ descriptor: HanlinComposerCapabilityDescriptor, actionID: String?) {
-        guard !closed, !isStreaming, !storageFailed else { return }
+        guard supportsModelTools, !closed, !isStreaming, !storageFailed else { return }
         do {
             try validateOwner()
             guard let current = capabilityCatalog.first(where: { $0.id == descriptor.id }),
@@ -875,7 +957,7 @@ final class OtzariaHanlinChatSession: Identifiable {
     }
 
     func updateCapability(_ attachment: HanlinCapabilityAttachment) {
-        guard !closed, !isStreaming, !storageFailed,
+        guard supportsModelTools, !closed, !isStreaming, !storageFailed,
               let index = draftCapabilities.firstIndex(where: { $0.id == attachment.id }) else { return }
         do {
             try validateOwner()
@@ -1038,6 +1120,7 @@ final class OtzariaHanlinChatSession: Identifiable {
         guard canBeginTurn, let agent, let model, let profile, let assistantHost,
               !prompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
               prompt.utf8.count <= 32_768,
+              supportsModelTools || selectedCapabilities.isEmpty,
               interaction == nil || selectedCapabilities.isEmpty else { return false }
         let userMessage = HanlinChatMessage.user(prompt)
         isMutatingHistory = true
@@ -1086,10 +1169,12 @@ final class OtzariaHanlinChatSession: Identifiable {
             }
             do {
                 try await self.requireCurrent()
-                let nativeCatalog = try await self.host.catalog(for: self.identity.context)
-                try await self.requireCurrent()
-                self.updateToolReferences(nativeCatalog)
-                try await assistantHost.beginRequest(hostCatalog: nativeCatalog, attachments: selectedCapabilities)
+                if self.supportsModelTools {
+                    let nativeCatalog = try await self.host.catalog(for: self.identity.context)
+                    try await self.requireCurrent()
+                    self.updateToolReferences(nativeCatalog)
+                    try await assistantHost.beginRequest(hostCatalog: nativeCatalog, attachments: selectedCapabilities)
+                }
                 try await self.requireCurrent()
                 let readInstructions = try self.currentWorkReadScope?.modelInstructions()
                     ?? "This conversation has no permission to read a book or selection or modify library data."

@@ -12,7 +12,7 @@ parser.add_argument("--sdk-sha", required=True)
 parser.add_argument("--sdk-repo", type=Path, help="Existing checkout with exact original SDK commit")
 parser.add_argument("--only-testing", action="append", help="Exact suite/method; default retains every declared test")
 parser.add_argument("--catalog-binding", action="store_true",
-                    help="Only the actual current-host callback binding and its six lifecycle controls")
+                    help="Only the actual current-host binding and text-only projection lifecycle controls")
 args = parser.parse_args()
 if not re.fullmatch(r"[a-f0-9]{40}", args.sdk_sha):
     raise SystemExit("Exact SDK source SHA required")
@@ -57,7 +57,7 @@ for source, target in [
     destination.write_bytes(raw)
     inputs[source] = {"sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw)}
 if args.catalog_binding:
-    # Compile the complete production declaration byte-for-byte. Only its three
+    # Compile the complete production declarations byte-for-byte. Only their three
     # original imports are repeated; no SDK interfaces or engine bodies are
     # fabricated. The surrounding iOS UI/engine remains a separate app gate.
     source = "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift"
@@ -138,7 +138,7 @@ report = {
     "xctest_verifier_sha256": hashlib.sha256(verifier_path.read_bytes()).hexdigest(),
     "swift_log_sha256": hashlib.sha256((out / "swift-test.log").read_bytes()).hexdigest(),
     "native_ui_executed": 0, "physical_protection_verified": False, "provider_executed": False,
-    "boundary": ("Complete production current-host callback binding with original HanlinHostSession/namespace DTOs and actual cancellation/revocation/handoff controls. No original model/provider engine, Keychain, SwiftData catalog, UIKit or whole-app typecheck proof."
+    "boundary": ("Complete production current-host callback binding and text-only host projection with original HanlinHostSession/namespace DTOs and actual cancellation/revocation/handoff controls. No original model/provider engine, Keychain, SwiftData catalog, UIKit or whole-app typecheck proof."
                  if args.catalog_binding else "Complete app store with actual Foundation files, independent host/SDK CAS, scoped lease rejection and platform filesystem write failure. Complete original SDK contract/presentation modules and unchanged message DTO; no engine/provider, UIKit scene, native navigation or physical protection proof.")
 }
 (out / "RESULT.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")

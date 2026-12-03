@@ -89,6 +89,17 @@ struct OtzariaHanlinChatView: View {
                     .accessibilityIdentifier("otzaria-hanlin-book-access")
                 }
                 if let error = session.errorMessage { HanlinChatErrorBanner(errorMessage: error) }
+                if session.isConfigured && !session.supportsModelTools {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(String(localized: "This model supports text only. Book access, tools, skills and MCP are unavailable for this connection."))
+                        if !session.draftCapabilities.isEmpty {
+                            Text(String(localized: "Remove the attached tools or skills to send with this model."))
+                        }
+                    }
+                    .font(.footnote).foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal).padding(.vertical, 8)
+                    .accessibilityIdentifier("otzaria-hanlin-text-only-model")
+                }
                 if let request = session.assistantConsent.pending {
                     HanlinInlineToolApproval(requestID: request.id.uuidString, toolName: request.tool,
                         reviewText: String(decoding: request.originalArgumentsJSON ?? Data(), as: UTF8.self),
@@ -129,10 +140,12 @@ struct OtzariaHanlinChatView: View {
                             } label: {
                                 Label(String(localized: "Tools and skills"), systemImage: "sparkles")
                             }
+                            .disabled(!session.supportsModelTools)
                             .accessibilityIdentifier("otzaria-hanlin-choose-capabilities")
                             Button { showsMCPSelection = true } label: {
                                 Label(String(localized: "MCP servers for this chat"), systemImage: "server.rack")
                             }
+                            .disabled(!session.supportsModelTools)
                             .accessibilityIdentifier("otzaria-hanlin-mcp-selection")
                             NavigationLink {
                                 HanlinAssistantSettingsView(service: services)
@@ -468,6 +481,11 @@ private struct OtzariaHanlinConnectionView: View {
                     if let catalogModel {
                         Text(catalogModel.provider + " · " + catalogModel.baseModelID)
                             .font(.caption).foregroundStyle(.secondary)
+                        if !catalogModel.supportsTools {
+                            Text(String(localized: "This model supports text only. Book access, tools, skills and MCP are unavailable for this connection."))
+                                .font(.footnote).foregroundStyle(.secondary)
+                                .accessibilityIdentifier("otzaria-hanlin-selected-text-only-model")
+                        }
                         Button(String(localized: "Connect")) {
                             session.configureCatalogModel(catalogModel.id, allowCurrentWorkRead: allowCurrentWorkRead)
                         }
@@ -518,7 +536,7 @@ private struct OtzariaHanlinConnectionView: View {
                         .accessibilityIdentifier("otzaria-hanlin-consent-book-title")
                     Text(String(localized: "Library: Otzaria")).foregroundStyle(.secondary)
                     Toggle(String(localized: "Allow reading and searching this book for this chat"), isOn: $allowCurrentWorkRead)
-                        .disabled(session.isConnecting)
+                        .disabled(session.isConnecting || (usesSavedModel && catalogModel?.supportsTools != true))
                         .accessibilityIdentifier("otzaria-hanlin-allow-current-book")
                     Text(String(localized: "When you send a message, text, table of contents and edition information from this book may be sent to the service and model above. This permission ends when the chat closes or its source changes."))
                         .font(.footnote)
