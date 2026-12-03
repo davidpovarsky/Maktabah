@@ -1,20 +1,21 @@
 {
   "schemaVersion": 1,
-  "sourceBase": "8ae786fad9714223f14536908ab3225dd0671718",
+  "sourceBase": "52d3e984eb74094086cb2a2e9cf008ba291f3a2d",
   "componentTarget": "Maktabah",
-  "selectedProductionSourceCount": 24,
+  "selectedProductionSourceCount": 25,
   "completeDirectories": [
     "Source/Otzaria/Actions/Sources"
   ],
   "files": {
     "Maktabah-iOSNativeTests/AnnotationFirstSaveAcceptanceTests.swift": "81c05c83d08884a56e1371d2bc2df5c3ace543abc4b06e1ee23ccf8deadc478b",
     "Maktabah-iOSNativeTests/UnifiedAnnotationLedgerAcceptanceTests.swift": "0dac2dc5f90478b58f406058d1cc523488f69c46336aa12dfde195ef6215d8c4",
-    "Package.swift": "ffed527b46eae37d0313067af212429fc72bd322da388aab7ef36324f8e618ba",
+    "Package.swift": "702d3ae82d08a91248a4b8b85fd897ea6590816e05aaa18771a8c42a1ce77ab0",
     "Source/ChavrusaText/Annotations/AnnotationCloudImportIdentity.swift": "176c9caa5780dafff2622f2e2fbf40410f66bbaab3a10bbbcfffcac80ee9c787",
     "Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeIdentity.swift": "32e9c8fcfd662c8562a1d5e0f64cbfd3bde1134651472a56d637ac4a8569760b",
     "Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeLedger.swift": "1398b11b5d5f3793f07aa04592698e38624d1b6674473b67305ff64cfda54621",
     "Source/ChavrusaText/Annotations/Exchange/TorahAnnotationEnvelope.swift": "4907f35328791b0da7fa2dd85b75bc7b4162031e8c5067c461eef3b2e8260a29",
     "Source/ChavrusaText/Annotations/LocalEditor/AnnotationCloudEnvelope.swift": "161d12a38cf5ec92608b9510c6fc2f8e5a9fb966cc2c0b5ce3f772318d8364e5",
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationCloudEnvelopeStore.swift": "ea3b3fc3cd9b91c352dcc634c4580543a0f2a888ea75d230dccec0c44e720044",
     "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorCloudOwnership.swift": "c14a53c081c11b35acd1815d03dd1cdd6b50af93a3da8543832bdb9701e16a50",
     "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorModels.swift": "59ccab3a7cb5004592e7c70889d57ce74a8679209ba7565069441ffb0d70c6dc",
     "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorPersistence.swift": "6292cbc042928e5d0accaa5bedcbfe441c32bf52ef8a68501af133e4a2fe1b96",
@@ -79,10 +80,10 @@
     "Tests/AnnotationComponents/README.md": "f810efd1685dcc18500fe50322ebf8a107f3472d1f1582d03ca0ed1e34897779",
     "Tests/AnnotationComponents/dependencies.json": "fcffab8b0ce8aee6ebcba45baf6c6c93d7ad5c24b3169415e86709c8b383f59d",
     "Tests/AnnotationComponents/source-separation.json": "0dfe15112aa74ad2082077d08908731cc102954a3d4e08a998abb60044087ca8",
+    "Tests/AnnotationComponents/test_provider_inputs.py": "15e0f52f371226cf6283974458b5aae3bb8970bd55afa2b124dee06b10c75315",
     "Tests/AnnotationComponents/test_source_separation.py": "48ed4f534bc8b84a304716b34c76a0fba3c98fef6f0f14c91cf97332bfdfc998",
     "Tests/AnnotationComponents/verify_packet.py": "78e1e300896449504736331e8ee5d55c5de8bf1558f854a69d3b05be5180573a",
-    "Tests/AnnotationComponents/xcode-additions.json": "b4c37667e2cfdb2bb40ac8a26a938692efd46b90c067f8d86cbb0b6726475e90",
-    "Tests/AnnotationComponents/test_provider_inputs.py": "15e0f52f371226cf6283974458b5aae3bb8970bd55afa2b124dee06b10c75315"
+    "Tests/AnnotationComponents/xcode-additions.json": "b4c37667e2cfdb2bb40ac8a26a938692efd46b90c067f8d86cbb0b6726475e90"
   },
   "testCases": {
     "AnnotationFirstSaveAcceptanceTests": {

@@ -38,6 +38,7 @@ if ProcessInfo.processInfo.environment["OTZARIA_COMPONENT_SHARED_ROOT"] != nil {
         "ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorPersistence.swift",
         "ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorCloudOwnership.swift",
         "ChavrusaText/Annotations/LocalEditor/AnnotationCloudEnvelope.swift",
+        "ChavrusaText/Annotations/LocalEditor/AnnotationCloudEnvelopeStore.swift",
         "ChavrusaText/Annotations/UnifiedEditors/FirstSave/AnnotationFirstSavePersistence.swift",
         "ChavrusaText/Annotations/UnifiedDocuments/AnnotationExchangeUnifiedDocumentsModels.swift",
         "ChavrusaText/Annotations/UnifiedDocuments/AnnotationExchangeUnifiedDocumentsLedger.swift",
