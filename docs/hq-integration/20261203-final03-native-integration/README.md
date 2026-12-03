@@ -1,0 +1,77 @@
+# OTZ-FINAL-03 — Apple system integration
+
+This changes the existing Maktabah product graph and original system integrations. It does not establish acceptance of the full current signed application. Native operating-system gates below remain open until the existing producer and release owners supply a matching admitted product.
+
+## Source and ownership
+
+The isolated implementation branch is `otz/final03-native-20261203`. Initial source was verified at `1642d47a25b9ea34d6743b71fad3f046654dcbc4`; subsequent shared source was normally merged at `579a5fdcf65159ad582c9a50974de32f471efbe7` and `4b6f8f32d7b5d5364d7c3752c27e3268b3fef7af`. The latter intake is local merge `abd91539380898d0fdd33044912d0d05a125edb3`. Its only conflict was two independently appended PROJECT_BOARD entries; both were retained. Imported compiler logs keep their original bytes, including whitespace.
+
+Original donor families are Menu `8a7db9c91a7b1766dea1f69b75353683fbd6f6a8`, Spotlight `1797f7d5`, and R6 `cf1557d2e4a6a5509a0b5ad17c324709058ea6b2`. Old files were not substituted wholesale for current Reader, Study, editor or Hanlin files. Original contracts and conditional boundaries were restored around current implementations.
+
+The existing G7 release owner remains responsible for one upload per admitted candidate/stage. Maintenance build 11301 from `6d26b28f007765abc369e8f8664328c3a45226e1` is a separate line and does not contain this integrated source. FINAL05 is the sole observer of original Hanlin producer run 47184938636 attempt 3; this contribution dispatched no replacement producer, full-app workflow or competing upload.
+
+## Product changes
+
+| Area | Change in the original product | Remaining acceptance |
+| --- | --- | --- |
+| SYS-00 / target graph | Restore all four original targets, profile variables, entitlements and current engine dependencies through the original generator. All six Hanlin products refer to the existing Vendor/HanlinSDK package identifier. The engine manifest currently contains 154 original paths, including current Array+Chunked and String+ArabicDigits. | Current whole-target Apple compilation and signed product inspection. |
+| SYS-R1 / Menu and Scene | Retain original hierarchical catalog, menu callers and original window-observation contracts. Existing 18 portable controls were retained after exact source/dependency checks. | Real Menu6 and system-menu UI6, window selection and gestures. |
+| SYS-R2 / background actions | Integrate original background library service, entities, shortcuts and App Intents using existing ActionCore. | Cold-process reading/search and Siri/Shortcuts with the main app closed. |
+| SYS-R3 / Action and Share | Restore original compact product rendering and source links. Search row uses an injected original snippet provider; the app keeps current request identity, query cache, cancellation/debounce and original resolution. Extension rows consume resolved hits without the foreground singleton. | Full extension compilation and actual system Action/Share presentation. |
+| SYS-R4 / Spotlight and Quick Look | Restore original preview/controller and text rendering. Real UI harness waits for exact book/category projection acknowledgement before terminating the app. Eight actual SQLite readiness controls cover uncommitted/committed WAL visibility. | SpringBoard indexing, rich long-press preview, exact cold opening and correct scene. |
+| SYS-R5 / user-data writes | Restore captured original annotation repository connection, original write policy, transaction/cancellation/idempotency contract, shared refresh and original editor save hooks. Rich or unknown documents fail closed instead of being flattened. | Signed App Group operation, background Share authoring, original rich-editor lifetime and OS invocation. |
+| SYS-R6 / Hanlin | Restore default-off background connection opt-in, original credential/configuration flow, compact Hanlin view and interactive snippet consumers. Reconnect the existing lifecycle after workspace attachment. | Original qualified SDK, background transport, native interactive snippet and signed keychain/App Group behaviour. |
+| UI navigation / guided tours | Fix VoiceOver focus on current instructions and blocked state; keep one guide panel in the actual visible same-scene Inspector. Move the unchanged iPhone journey to the class selected by the original runner. Preserve RouteSpec, ActionCore, public links and existing navigation contracts. | Guide6 runtime, VoiceOver speech/tap/doubleTap, real screens and original Native116/Release/Study gates. |
+
+### Important source corrections
+
+The R6 observer protocol was already present. The whole original `StudyWorkspaceStore.swift` matches donor SHA256 `22d20126a623b7593080a8a1f17b59a1003c821ecf0c25426df2ffc476a20aea`. Only 10 original post-attach lines were missing in `StudyWorkspaceNavigationAdapter.swift`; current focusLocator and selected text-version behaviour were retained.
+
+Annotation.swift was a false positive in the broad textual guard scan after an upstream extraction. It was not changed. The actual repairs restore 9 original CloudKit regions in AnnotationStore and 4 Anytype conditions in AnnotationLocalEditorModels. Removing those guard changes reproduces the main-body source; the actual changed iOS extension branch still requires native qualification.
+
+The Search SDK attempt used 17 real production inputs and failed because that bounded input closure omitted original dependencies. Its full raw diagnostics are retained. No primary-file retry was run and no Search target PASS is claimed.
+
+## Actual evidence and precise scope
+
+| Evidence | Result | Source and limit |
+| --- | --- | --- |
+| Original ActionCore UserDataMutationTests | 14 executed, 0 failures on real Mac1 Swift6.4 | Source `2be4349e9a8a7e4b3db1363627afe34509fc4c00`; all 41 recorded production/package/resource and 25 test inputs match the integrated cohort. |
+| Original native note transaction harness | 10 groups passed | Harness `11e1fa2cc7d7de61ddfdf63a994c770e6d3139ff`, original SQLite/repository/sync-pending, actual separate child-process replay, cancellation and rollback. This is a disposable macOS component database, not a signed extension. |
+| Notes source binding |19/20 direct production inputs and all 3 boundary/assertion inputs byte-identical | The sole difference is 4 iOS conditional guards already excluded by the actual arm64-apple-macos15.0 command. All 12 indexed evidence artifacts match. ReusableFunc is not part of the executed final harness; original Array+Chunked is. |
+| Spotlight projection readiness |8/8 SQLite controls passed | Real Foundation/CryptoKit/SQLite3 and actual WAL visibility. Not OS indexing/preview acceptance. |
+| Original whole UITest source cohort | 46 source files SDK typechecked, 0 errors | Real Xcode27A266a / Swift6.4 / iOS27 Simulator SDK / XCTest. 1,599 existing warnings. Final job `job_f024bb11548f`, exact original cohort f568b9b5. No application or UI journey was executed. |
+| Guide selection | 5 iPad +1 iPhone selectors match the original declarations | Original runner/validator retained; no Native116 or Release136+2 count changed. |
+| Original Menu/Spotlight portable evidence | 18/18 retained, 0 reruns | Original callers, three host contracts, two helper bodies and receiver signature verified. Not UIKit/OS acceptance. |
+| Original Xcode string gate 81 | Existing 79-key evidence inspected and retained | No identical rerun. |
+| Restored 184-key string catalog |Actual Xcode symbol generation succeeded once | Catalog SHA256 `c5af0e3575ec37973fa8354cb97ed2b8d38694467ba766afc01fe1d167d50f3c`; generated Swift SHA256 `840ec0d11656ff288cc8f08bc219cad6f0f87f29e17c4554d2416958409c290e`. Optional standalone typecheck timed out 90s; not a compile PASS. |
+| Original target generator |154-source generation exit 0 in 48.041s | PBX SHA256 `01e0591be03b2d737f67cfe0d9bb66e0d69143d550cac1578990a22b76cc4faa`. Project generation is not native compilation. |
+| Universal Link transport |Origin and Apple CDN both returned 200 and identical 318-byte AASA JSON | Correct team/app identifier and /chavrusatext/action/v2/* route. No Safari/device/window claim. |
+
+The source-binding receipt is in `../20261203-final03-source-binding/SOURCE_BINDING.json`. Raw failures and final passes are retained alongside each test cohort, rather than discarded. Menu/UI evidence was also archived in dev_archive_crypt with verified readback; archive identity and receipt are in `../20261203-final03-menu-nav/ARCHIVE-RECEIPT.json`.
+
+## Existing signing configuration
+
+Team `NA6HPWARQ2` and distribution identity `644940FCF25D1730DBD1BF7596AEBA7229E2B8FD` were observed through the existing signing keychain. No new credential, key, account, certificate or bundle ID was created.
+
+| Original suffix | Existing provisioning profile UUID |
+| --- | --- |
+| SystemIntents |004aecc9-e4d7-4eb3-a95a-102fa94cd909 |
+| Action |e21aa14f-0d07-4400-a2d3-4ab817ac1faf |
+| Share |87eac224-5fdd-4b7d-8e44cd39fbcf |
+| SpotlightPreview |e6ae4a65-9f19-4411-8760-0bedae689df3 |
+
+All suffixes retain prefix `com.davidpovarsky.chavrusatext`. The original main profile is `4e665d33-3317-4924-85d5-7e786f6bbd07`. Existing profile contents carry the original three groups and get-task-allow=false. CMS content signatures were checked on Mac1; the CA trust chain was not independently revalidated. The same profile file hashes were verified on Mac2. See SIGNING.json for exact bytes, expiry and scope.
+
+These checks do not inspect the final signed .app/.appex products. That gate must verify effective entitlements, embedded profiles, App Group/keychain access and all four embedded products from the actual admitted candidate.
+
+## Open gates and next owned action
+
+1. Original producer/release owners must admit a matching Hanlin SDK artifact/catalog and full current source before the original full-app and four-extension build.
+2. Inspect actual signed products and effective entitlements, then install the matched candidate/corpus.
+3. Execute the original Menu6, system-menu UI6, Guide6, Spotlight2, cold Siri/Shortcuts, Action/Share/notes and interactive Snippet journeys. Preserve original assertions, windows, real engine, source identity and lifecycle observations.
+4. Use the canonical Native116 owner/impact manifest, Release114, Release136+2 and Study22 ownership. The current owner packet contains 58 known retests plus 58 unresolved reuse decisions; this work does not blindly credit 80 old cases or restart 116. Unchanged evidence is reusable only with its source and dependency identities.
+5. Complete physical-device/Safari gates and the existing staged release; no test component receipt is a substitute.
+
+A live cross-owner source dependency is coordinated with FINAL02 PR12: its new SourceTextIdentity helper must be in a pure production source compiled by app, extension engine and UITest targets. The current UITest graph includes full LibraryStudyTextContext and LibraryBackendModels; simply adding the entire mixed UIKit StringExt file would expand that closure. The original sameBytes implementation/API and existing tests must be preserved. This pending integration is not reported as completed here.
+
+No active 24-hour reader directory, production service, user database, unique signing asset or foreign process was deleted or stopped. A bounded Mac2 reconciliation found no remaining process with this work's exact strings184 path.
