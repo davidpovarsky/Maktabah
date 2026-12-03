@@ -111,9 +111,12 @@ struct LibraryStudyTextBlock: UIViewRepresentable {
             highlightTerms: highlightTerms, direction: direction,
             sizeCategory: String(describing: sizeCategory)
         )
-        guard coordinator.lastKey != key else { return }
+        // Canonically equal text may have different UTF-16 offsets. Keep
+        // cached layout and captured selection bound to the exact source.
+        let sameSource = coordinator.lastKey?.text.utf8.elementsEqual(text.utf8) == true
+        guard coordinator.lastKey != key || !sameSource else { return }
 
-        let sameDocument = coordinator.lastKey?.locator == locator && coordinator.lastKey?.text == text
+        let sameDocument = coordinator.lastKey?.locator == locator && sameSource
         let previousSelection = sameDocument ? coordinator.mappedSelection(in: view)?.sourceRange : nil
         coordinator.isApplyingContent = true
         defer { coordinator.isApplyingContent = false }
@@ -260,7 +263,7 @@ struct LibraryStudyTextBlock: UIViewRepresentable {
         init(_ parent: LibraryStudyTextBlock) { self.parent = parent }
 
         func mappedSelection(in view: UITextView, range: NSRange? = nil) -> MappedSelection? {
-            guard let result = renderResult, result.sourceText == parent.text else { return nil }
+            guard let result = renderResult, result.sourceText.utf8.elementsEqual(parent.text.utf8) else { return nil }
             let mapping = ClosureRangeMappingProvider { result.remapSourceRange($0) }
             let mapped = ReaderSelectionRangeMapper().mapSelection(
                 displayedRange: range ?? view.selectedRange, sourceText: result.sourceText,
@@ -284,7 +287,7 @@ struct LibraryStudyTextBlock: UIViewRepresentable {
             guard recognizer.state == .ended, recognizer.numberOfTouches == 1,
                   let view = recognizer.view as? UITextView,
                   view.selectedRange.length == 0, !view.isDragging, !view.isDecelerating,
-                  let result = renderResult, result.sourceText == parent.text else { return }
+                  let result = renderResult, result.sourceText.utf8.elementsEqual(parent.text.utf8) else { return }
             let point = recognizer.location(in: view)
             guard view.bounds.contains(point), let position = view.closestPosition(to: point) else { return }
             let displayedIndex = view.offset(from: view.beginningOfDocument, to: position)
@@ -376,14 +379,16 @@ struct LibraryStudyTextBlock: UIViewRepresentable {
         }
 
         fileprivate func addAnnotation(range: NSRange, source: String, mode: AnnotationMode, color: UIColor) {
-            guard source == parent.text, renderResult?.sourceText == source,
+            guard source.utf8.elementsEqual(parent.text.utf8),
+                  renderResult?.sourceText.utf8.elementsEqual(source.utf8) == true,
                   LibraryStudyTextBlock.valid(range, length: (source as NSString).length),
                   Range(range, in: source) != nil else { return }
             parent.onAddAnnotation?(parent.locator, range, mode, source, color)
         }
 
         private func isCurrent(_ locator: TextLocator, text: String) -> Bool {
-            parent.locator == locator && parent.text == text && renderResult?.sourceText == text
+            parent.locator == locator && parent.text.utf8.elementsEqual(text.utf8) &&
+                renderResult?.sourceText.utf8.elementsEqual(text.utf8) == true
         }
     }
 }
