@@ -118,6 +118,21 @@
     "Maktabah-iOSUITests": [
       "Source/LibraryBackend/LibraryBackendModels.swift",
       "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift"
+    ],
+    "Maktabah": [
+      "Source/ChavrusaText/Annotations/UnifiedDocuments/AnnotationExchangeUnifiedDocumentsModels.swift",
+      "Source/ChavrusaText/Annotations/UnifiedDocuments/AnnotationExchangeUnifiedDocumentsLedger.swift",
+      "Source/ChavrusaText/Annotations/UnifiedDocuments/OtzariaUnifiedAnnotationCarrierAuthority.swift"
+    ],
+    "Maktabah-Direct": [
+      "Source/ChavrusaText/Annotations/UnifiedDocuments/AnnotationExchangeUnifiedDocumentsModels.swift",
+      "Source/ChavrusaText/Annotations/UnifiedDocuments/AnnotationExchangeUnifiedDocumentsLedger.swift",
+      "Source/ChavrusaText/Annotations/UnifiedDocuments/OtzariaUnifiedAnnotationCarrierAuthority.swift"
+    ],
+    "Maktabah-iOS": [
+      "Source/ChavrusaText/Annotations/UnifiedDocuments/AnnotationExchangeUnifiedDocumentsModels.swift",
+      "Source/ChavrusaText/Annotations/UnifiedDocuments/AnnotationExchangeUnifiedDocumentsLedger.swift",
+      "Source/ChavrusaText/Annotations/UnifiedDocuments/OtzariaUnifiedAnnotationCarrierAuthority.swift"
     ]
   },
   "retiredAppResources": [
