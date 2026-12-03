@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 from pathlib import Path
 import argparse
+import hashlib
+import os
 import re
 import runpy
 import sys
@@ -158,10 +160,64 @@ for relative_path, name in package_specs.items():
 overview_bridge = root / "Source/ChavrusaText/ReaderHost/ReaderOverviewPresentation.swift"
 if overview_bridge.is_file() and "/* ReaderOverviewPresentation.swift in Sources */" not in sources:
     missing.append(overview_bridge.relative_to(root).as_posix())
+# Only these four public adapter units are SPM-only. The other original reader
+# files remain app compilation units. This map is reviewed against the exact
+# root Package.swift below; changed manifest bytes require ownership re-review,
+# never an automatic hash refresh or a directory-wide source exemption.
+root_spm_only_sources = {
+    'Source/Otzaria/SharedCorpus/OtzariaCorpusReader.swift': 'OtzariaSharedCorpus',
+    'Source/Otzaria/SharedCorpus/OtzariaCorpusProvider.swift': 'OtzariaSharedCorpus',
+    'Source/Otzaria/SharedCorpus/OtzariaCorpusProvenance.swift': 'OtzariaSharedCorpus',
+    'Source/Otzaria/SharedZayit/OtzariaSharedZayitRuntime.swift': 'OtzariaSharedZayit',
+}
+root_package = root / 'Package.swift'
+root_spm_authority = False
+if 'OTZARIA_COMPONENT_SHARED_ROOT' in os.environ:
+    missing.append('Root SPM app ownership requires the original non-component package graph')
+elif not root_package.is_file() or root_package.is_symlink():
+    missing.append('Root SPM ownership requires the original regular Package.swift')
+elif hashlib.sha256(root_package.read_bytes()).hexdigest() != (
+    '8f9ca14cf03ad4790aef8de0d5f7e13bdce5e734e0977e2a7dbc9cbd947ccf69'
+):
+    missing.append('Root SPM ownership changed: re-review Package.swift and the exact source map')
+else:
+    root_spm_authority = True
+    for expected, package_name in root_spm_only_sources.items():
+        if not (root / expected).is_file():
+            missing.append(f'{package_name}: original SPM source missing on disk: {expected}')
+        for native_target in objects.values():
+            if native_target.get('isa') != 'PBXNativeTarget':
+                continue
+            count = sum(
+                resolved_source_paths.get(objects[build_file].get('fileRef')) == expected
+                for phase_id in native_target['buildPhases']
+                if objects[phase_id]['isa'] == 'PBXSourcesBuildPhase'
+                for build_file in objects[phase_id]['files']
+            )
+            if count:
+                missing.append(
+                    f"SPM-owned source compiled into {native_target['name']} "
+                    f"({count} memberships): {expected} ({package_name})"
+                )
+            # Current app/extension targets use explicit Sources. Any future
+            # synchronized root covering these units needs its own review.
+            for group in native_target.get('fileSystemSynchronizedGroups', []):
+                group_path = project_relative_path(group)
+                if group_path is None:
+                    missing.append(f"Unresolved synchronized source root in {native_target['name']}")
+                elif (group_path in {'', '.'} or expected == group_path
+                      or expected.startswith(group_path.rstrip('/') + '/')):
+                    missing.append(
+                        f"SPM-owned source covered by {native_target['name']} "
+                        f"synchronized root: {expected} ({package_name})"
+                    )
+
 for source in sorted((root / "Source" / "Otzaria").rglob("*.swift")):
     if '.build' in source.relative_to(root).parts:
         continue
     if "Experimental" in source.parts:
+        continue
+    if root_spm_authority and source.relative_to(root).as_posix() in root_spm_only_sources:
         continue
     relative = source.relative_to(root / 'Source/Otzaria').parts
     if relative[0] in package_roots:
