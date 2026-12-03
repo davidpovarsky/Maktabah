@@ -1,0 +1,215 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Choose an account with an approved OpenAI-compatible service address.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לבחור חשבון עם כתובת שירות מאושרת שתואמת ל־OpenAI."
+          }
+        }
+      }
+    },
+    "Choose a shared provider and account before connecting.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לבחור ספק וחשבון משותף לפני ההתחברות."
+          }
+        }
+      }
+    },
+    "Enter a valid model before connecting.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש להזין מודל תקין לפני ההתחברות."
+          }
+        }
+      }
+    },
+    "This shared account is no longer available. Refresh and choose an account.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "החשבון המשותף הזה אינו זמין עוד. יש לרענן ולבחור חשבון."
+          }
+        }
+      }
+    },
+    "The account's service address changed or needs approval in iTorah Settings.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כתובת השירות של החשבון השתנתה או זקוקה לאישור בהגדרות iTorah."
+          }
+        }
+      }
+    },
+    "This shared credential has expired. Update it in iTorah Settings.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תוקף פרטי ההתחברות המשותפים פג. יש לעדכן אותם בהגדרות iTorah."
+          }
+        }
+      }
+    },
+    "This connection requires an API key for the selected service.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חיבור זה דורש מפתח API של השירות שנבחר."
+          }
+        }
+      }
+    },
+    "Shared account storage is unavailable. Check access in iTorah Settings and try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אחסון החשבונות המשותפים אינו זמין. יש לבדוק את הגישה בהגדרות iTorah ולנסות שוב."
+          }
+        }
+      }
+    },
+    "Shared provider": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ספק משותף"
+          }
+        }
+      }
+    },
+    "Choose a provider": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בחירת ספק"
+          }
+        }
+      }
+    },
+    "Shared account": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חשבון משותף"
+          }
+        }
+      }
+    },
+    "Choose an account": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בחירת חשבון"
+          }
+        }
+      }
+    },
+    "Approved service address": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כתובת השירות שאושרה"
+          }
+        }
+      }
+    },
+    "Choose an OpenAI-compatible account. Gemini requires its approved /v1beta/openai address. Other login types stay in their original apps.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לבחור חשבון שתואם ל־OpenAI. עבור Gemini נדרשת כתובת מאושרת עם הנתיב ‎/v1beta/openai. סוגי התחברות אחרים נשארים באפליקציות המקוריות שלהם."
+          }
+        }
+      }
+    },
+    "No shared accounts are available for this provider. Add one in iTorah Settings, then refresh.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין חשבונות משותפים זמינים עבור ספק זה. יש להוסיף חשבון בהגדרות iTorah ולרענן."
+          }
+        }
+      }
+    },
+    "Refresh shared accounts": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רענון חשבונות משותפים"
+          }
+        }
+      }
+    },
+    "Use a shared iTorah account": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שימוש בחשבון iTorah משותף"
+          }
+        }
+      }
+    },
+    "This chat uses the selected shared account until it closes. Changes in iTorah Settings apply when you connect again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצ׳אט משתמש בחשבון המשותף שנבחר עד לסגירתו. שינויים בהגדרות iTorah יחולו בהתחברות הבאה."
+          }
+        }
+      }
+    },
+    "Some accounts need service-address approval in iTorah Settings before they can be used.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חלק מהחשבונות זקוקים לאישור כתובת השירות בהגדרות iTorah לפני שניתן להשתמש בהם."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

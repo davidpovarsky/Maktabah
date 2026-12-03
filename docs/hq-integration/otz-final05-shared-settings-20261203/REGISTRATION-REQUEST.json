@@ -1,0 +1,75 @@
+{
+  "exclusions": [
+    "No package products in widget/extension/macOS targets.",
+    "No alternate local/nested copy of SharedSettingsKit.",
+    "Preserve all existing package references and native ownership.",
+    "Resolver creates Package.resolved; do not fabricate it."
+  ],
+  "fileMutationByThisAgent": {
+    "packageResolved": false,
+    "projectPBX": false,
+    "sourceTargetGenerator": false
+  },
+  "hostResource": {
+    "blob": "2b198e8fe55de08751d84a76166e497b91233bcf",
+    "path": "Source/ChavrusaText/HanlinHostAdapter/ITorahSharedAccounts.xcstrings",
+    "target": "Maktabah-iOS"
+  },
+  "hostSource": {
+    "blob": "eb90068bdc2ecddfe5ebe773d95b4009e898ea8a",
+    "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinSharedAccountConnection.swift",
+    "target": "Maktabah-iOS"
+  },
+  "owner": "FINAL03",
+  "products": [
+    {
+      "name": "SharedSettingsKit",
+      "targets": [
+        "Maktabah-iOS",
+        "Maktabah-iOSNativeTests"
+      ]
+    },
+    {
+      "name": "ITorahSharedAccountAdapter",
+      "targets": [
+        "Maktabah-iOS",
+        "Maktabah-iOSNativeTests"
+      ]
+    }
+  ],
+  "repositoryURL": "https://github.com/davidpovarsky/Settings-iOS.git",
+  "requirement": {
+    "kind": "revision",
+    "revision": "43824c32b71f11fa0f4052f57c745a78d3030baa"
+  },
+  "schema": "otz-final05-original-shared-settings-registration/1",
+  "signingSource": {
+    "actualExpandedProvisioning": "NOT_RUN",
+    "bundleIdentifier": "com.davidpovarsky.chavrusatext",
+    "entitlementsPath": "Source/ChavrusaText-iOS.entitlements",
+    "infoKey": "SharedKeychainAccessGroup",
+    "infoPath": "Source/iOS-Info.plist",
+    "infoValue": "$(AppIdentifierPrefix)com.itorah.shared.credentials",
+    "keychainAccessGroups": [
+      "$(AppIdentifierPrefix)$(PRODUCT_BUNDLE_IDENTIFIER)",
+      "$(AppIdentifierPrefix)com.itorah.shared.credentials"
+    ],
+    "preservedAppGroups": [
+      "group.com.davidpovarsky.chavrusatext",
+      "group.com.davidpovarsky.itorah",
+      "group.com.itorah.shared"
+    ]
+  },
+  "sourceBase": "d7bf37267f4a26878146a45133292a5352f9ae3d",
+  "sourceOwner": "OTZ-FINAL-05-EXPERIENCES",
+  "sourceProductCommit": "d2a8b7fd7429e1e116bdb0a12cb3b63d80a8c350",
+  "sourceProductTree": "b3612f55ab79b896e847d98406d0d2a6c065d3c3",
+  "status": "REQUEST_TO_EXISTING_PROJECT_OWNER_NOT_REGISTRATION_RECEIPT",
+  "testSource": {
+    "blob": "70b5058d4a774c2115928528c1162c82e95211fe",
+    "count": 8,
+    "path": "Maktabah-iOSNativeTests/OtzariaHanlinSharedAccountConnectionTests.swift",
+    "selector": "Maktabah-iOSNativeTests/OtzariaHanlinSharedAccountConnectionTests",
+    "target": "Maktabah-iOSNativeTests"
+  }
+}

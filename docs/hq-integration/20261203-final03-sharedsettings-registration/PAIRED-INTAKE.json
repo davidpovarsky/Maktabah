@@ -1,0 +1,106 @@
+{
+  "schema": "otz-final03-pr32-r6-compatibility-review/1",
+  "reviewer": "OTZ-FINAL-03/reader35_review",
+  "incoming": "5277fa2054c55a3fe6cc1c592cd5ba59f91ce734",
+  "shared": "d034efae07f651dfa14396bc5bb9b0655eb509d2",
+  "requiredRegistration": "78a0b0b6ae19ee15ad838f9a6834538540eae3be",
+  "decision": "COMPATIBLE_WITH_PAIRED_REGISTRATION_AND_CURRENT_R6_SESSION",
+  "view": {
+    "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift",
+    "sharedEqualsDb4": true,
+    "shared": {
+      "bytes": 45531,
+      "blob": "5c7a1b32c2e99ffcccb436133f6d255880c1655f",
+      "sha256": "fc84c453b29757f46dcf87fd6bd1ddf90fab652ae2465856bb41e75f8eb975b3"
+    },
+    "incoming": {
+      "bytes": 47851,
+      "blob": "b5a996bf3e88ac5cbf9d750dfdb3281d0dd67441",
+      "sha256": "236389467fd10012541f794b3c93339f3078c9d7474aa9bc0886bc64a5734d18"
+    },
+    "additions": 49,
+    "deletions": 11,
+    "manualBackgroundDefaultOff": true,
+    "manualExplicitBackgroundGrantPreserved": true,
+    "sharedBackgroundGrantExplicitFalse": true,
+    "bothSourceModeChangesResetReadAndBackgroundConsent": true,
+    "existingBackgroundDisableAndRecoveryControlsPreserved": true,
+    "catalogUUIDConsentAndReaderStylingOutsideDeltaUnchanged": true
+  },
+  "session": {
+    "fileChangedByPR32": false,
+    "integrationRequirement": "Preserve current shared R6 Session; do not replace it with incoming branch's older local Session.",
+    "ownerDeclaredRequiredPeerBlob": "1ecff092388d540e57d2d0fd809335f10b30775f"
+  },
+  "info": {
+    "path": "Source/iOS-Info.plist",
+    "bytes": 1619,
+    "blob": "613f9583bea91a0db48dfd449b09a2d94b455d5d",
+    "sha256": "060aa17f552f77d1893aeb7f1c5e6b04c08b748debb283a7416c8f57f43a5d9c",
+    "onlyAddition": {
+      "SharedKeychainAccessGroup": "$(AppIdentifierPrefix)com.itorah.shared.credentials"
+    },
+    "originalEntriesPreserved": true
+  },
+  "entitlements": {
+    "path": "Source/ChavrusaText-iOS.entitlements",
+    "bytes": 1309,
+    "blob": "7bce29cbc967cf86323dcfc2e2459d303dc03174",
+    "sha256": "1c2949b379d5e52eaa84121ecb4cf04bfbc6797e51147d4b68917085f84de166",
+    "onlyAddedKey": "keychain-access-groups",
+    "addedGroups": [
+      "$(AppIdentifierPrefix)$(PRODUCT_BUNDLE_IDENTIFIER)",
+      "$(AppIdentifierPrefix)com.itorah.shared.credentials"
+    ],
+    "originalEntriesPreserved": true,
+    "preservedAppGroups": [
+      "group.com.davidpovarsky.chavrusatext",
+      "group.com.davidpovarsky.itorah",
+      "group.com.itorah.shared"
+    ]
+  },
+  "limitations": [
+    "Source compatibility review only.",
+    "No new Swift syntax parse, typecheck, build or test execution.",
+    "Current full-app and original SharedSettings8 acceptance remain open.",
+    "Expanded provisioning, signed entitlements and shared two-app keychain runtime remain open."
+  ],
+  "thisReview": {
+    "swiftParses": 0,
+    "builds": 0,
+    "tests": 0,
+    "sourceIndexRefWrites": 0
+  },
+  "actual_intake": {
+    "at_utc": "2026-12-03T23:56:26.426358+00:00",
+    "registration_parent": "1c1438f8e26e2ffd63eb2631f6f70b3fef204d80",
+    "shared_merge": "5ed15d901f1c1797f7a7c374d3edf1c4a8a8fbc0",
+    "incoming": "5277fa2054c55a3fe6cc1c592cd5ba59f91ce734",
+    "conflicts": [
+      "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift"
+    ],
+    "conflict_resolution": "Exact independently reviewed original peer View only; no Session replacement",
+    "source_tree_before_evidence": "c40f7bf420e7f9d0277670a591555ae1800dcca5",
+    "preserved_projection_inputs": [
+      {
+        "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinSharedAccountConnection.swift",
+        "preserved_at": "/mnt/development/projects/evidence/otz-final03-sharedsettings-registration-20261203/root-intake-preserved-inputs/Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinSharedAccountConnection.swift",
+        "sha256": "766d31a39c7d44845d165a84ed97cd717ebeb0b55663dc358beb01dd139ef012"
+      },
+      {
+        "path": "Source/ChavrusaText/HanlinHostAdapter/ITorahSharedAccounts.xcstrings",
+        "preserved_at": "/mnt/development/projects/evidence/otz-final03-sharedsettings-registration-20261203/root-intake-preserved-inputs/Source/ChavrusaText/HanlinHostAdapter/ITorahSharedAccounts.xcstrings",
+        "sha256": "e6dd76b9187dd7e8c984574037c57d024314e38cd340e4ad63646bbb513a6d3e"
+      },
+      {
+        "path": "Maktabah-iOSNativeTests/OtzariaHanlinSharedAccountConnectionTests.swift",
+        "preserved_at": "/mnt/development/projects/evidence/otz-final03-sharedsettings-registration-20261203/root-intake-preserved-inputs/Maktabah-iOSNativeTests/OtzariaHanlinSharedAccountConnectionTests.swift",
+        "sha256": "6fc89b4cc47d5721ef3722b964e08d48c353dd8228be9f0f6b6cd8ceb9b01954"
+      }
+    ],
+    "native_reruns": 0,
+    "generator_reruns": 0,
+    "mac_format_reruns": 0,
+    "source_verifier_pending_for_changed_project": true
+  }
+}

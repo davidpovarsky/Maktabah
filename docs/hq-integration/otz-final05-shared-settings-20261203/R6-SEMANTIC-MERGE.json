@@ -1,0 +1,73 @@
+{
+  "schema": "otz-final05-shared-settings-r6-semantic-merge/1",
+  "recorded_at_utc": "2026-12-03T23:22:01.439992+00:00",
+  "source_parents": {
+    "peerCommit": "db4ca50916da4d2221e937d8a6221179898cb6ce",
+    "peerViewBlob": "5c7a1b32c2e99ffcccb436133f6d255880c1655f",
+    "peerSessionBlob": "1ecff092388d540e57d2d0fd809335f10b30775f",
+    "ownPublicCommit": "e2156941cc3e922b4066925be398066ffd086d6f",
+    "ownLocalCommit": "b4aabc06311e86760d732c5ca3455fda2f4c745e",
+    "ownViewBlob": "c34bb4fc9cb2d36fdbf5eada7df681fab94f7699",
+    "sourceFile": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift"
+  },
+  "combined_view": {
+    "git_blob": "b5a996bf3e88ac5cbf9d750dfdb3281d0dd67441",
+    "sha256": "236389467fd10012541f794b3c93339f3078c9d7474aa9bc0886bc64a5734d18",
+    "bytes": 47851
+  },
+  "review_diff_vs_exact_R6": {
+    "path": "/mnt/development/projects/agent-workspaces/otz-final05-shared-settings-r6-20261203/shared-settings-r6-review.diff",
+    "sha256": "f372cf4cf77c5d35dab3d9d5bfab18d4557a0fb68fdecffc1e05811a71d7104e",
+    "added_lines": 49,
+    "deleted_lines": 11,
+    "repository_path": "docs/hq-integration/otz-final05-shared-settings-20261203/R6-PEER-DIFF.patch"
+  },
+  "checks": {
+    "swift_syntax_parse": {
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "git_diff_check": {
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "session_unchanged_sha256": "7c90965ded78af492b24a6e34d74dee23a6d83b7a39f759a4df959cbc0931d6e",
+    "native_tests_run": 0,
+    "whole_app_typecheck": false,
+    "signed_keychain_eligibility": false
+  },
+  "integration_dependency": "FINAL03 original package/source/resource/test registrations and real peer Session/ActionCore closure; not supplied or modified by this preparation",
+  "product_commit": {
+    "local": "19820ba2022beaca82ee029fa97c5145759e881d",
+    "published": "5f50087673246284e933e7f212898888994ea0a1",
+    "exact_tree": "8b2c0f284fe87b02aa3b5cd166638f22a1336933"
+  },
+  "review": {
+    "owner": "OTZ-FINAL-05 ROOT",
+    "decision": "APPROVED_EXACT_SOURCE_DIFF",
+    "combined_git_blob": "b5a996bf3e88ac5cbf9d750dfdb3281d0dd67441"
+  },
+  "required_behavior": [
+    "Shared-account Connect passes allowBackgroundUse:false explicitly to original R6 Session.",
+    "Manual temporary Connect preserves R6's explicit allowBackgroundUse grant.",
+    "Both saved/manual and manual/shared source mode changes reset background consent.",
+    "Shared-account mode hides the save-background toggle; existing disable and retry controls remain available.",
+    "Shared-account frozen-current-chat explanation precedes any unrelated persisted-background-connection explanation.",
+    "Original models/providers, book-read consent, host styling and one original ChatSession remain unchanged outside the connection-form merge."
+  ],
+  "integration_state": "PUBLISHED_REVIEWABLE_PREPARATION_NOT_INTEGRATED",
+  "integration_limits": {
+    "registration_owner": "FINAL03 existing project generator",
+    "required_peer_session_commit": "db4ca50916da4d2221e937d8a6221179898cb6ce",
+    "required_peer_session_blob": "1ecff092388d540e57d2d0fd809335f10b30775f",
+    "local_pre_R6_session_unchanged": true,
+    "session_or_project_files_edited": false,
+    "source_only_merge_forbidden": true,
+    "original_shared_settings_native8": "NOT_RUN",
+    "actual_full_app": "NOT_RUN",
+    "signed_shared_keychain": "NOT_RUN"
+  },
+  "observed_shared_ref_before_publication": "469b7b6eafa1923486d3cab36fbc7823947ed91c"
+}
