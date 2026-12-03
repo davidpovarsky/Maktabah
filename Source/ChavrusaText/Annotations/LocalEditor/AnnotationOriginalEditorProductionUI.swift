@@ -299,7 +299,11 @@ struct AnnotationOriginalEditorProductionEntry: View {
                          tableName: "OriginalAnnotationEditor")
                         .font(.footnote)
                 }
-                if let message = entryMessage ?? entryError {
+                // The modern chooser can transfer an unsaved draft to Notebook.
+                // Keep the legacy save-first hint only for its original route;
+                // a real inspection/action error still remains visible here.
+                if let message = entryMessage
+                    ?? (annotation.id != nil || showsOpenButton ? entryError : nil) {
                     Text(message).font(.footnote).foregroundStyle(.secondary)
                         .accessibilityIdentifier("annotation-expanded-editor-entry-status")
                 }
