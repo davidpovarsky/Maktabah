@@ -79,7 +79,10 @@ public final class UIGuideRun {
     @ObservationIgnored private var attempt: UUID?
     @ObservationIgnored private var draining = false
     @ObservationIgnored private var mode: Mode = .automatic
-    @ObservationIgnored private var deadline: UInt64 = 0
+    // Bound actual navigation, including suspended or cancelling children.
+    // Reading, practice preparation and Explore do not spend this budget.
+    @ObservationIgnored private var remainingNavigationTime: UInt64 = 0
+    @ObservationIgnored private var navigationStartedAt: UInt64?
     @ObservationIgnored private var stepDeadline: UInt64 = 0
     @ObservationIgnored private var operations = 0
     @ObservationIgnored private var expectedScene: UISceneSnapshot?
@@ -105,7 +108,7 @@ public final class UIGuideRun {
         self.mode = mode
         stepIndex = 0
         operations = 0
-        deadline = clock.now() + 180_000_000_000
+        remainingNavigationTime = 180_000_000_000
         beginStep()
     }
 
@@ -150,10 +153,7 @@ public final class UIGuideRun {
     /// The practice button invokes the same real native action as automatic
     /// navigation. A tap becomes coaching only after the actual receipt.
     public func performManualNavigation() {
-        guard phase == .awaitingUser, clock.now() < stepDeadline else {
-            if phase == .awaitingUser { phase = .blocked(.cancelled) }
-            return
-        }
+        guard phase == .awaitingUser else { return }
         guard let scene = observe(), let expectedScene,
               scene.sceneID == sceneID, scene.backendSnapshot == expectedScene.backendSnapshot else {
             phase = .blocked(.staleState)
@@ -184,7 +184,7 @@ public final class UIGuideRun {
 
     private func beginStep() {
         coachingReceipt = nil
-        guard clock.now() < deadline, operations < 24 else { phase = .blocked(.cancelled); return }
+        guard remainingNavigationTime > 0, operations < 24 else { phase = .blocked(.cancelled); return }
         guard let scene = observe(), scene.sceneID == sceneID else { phase = .blocked(.requiresForeground); return }
         if let backend = step.destination.backend, backend != scene.backendSnapshot.backend {
             phase = .blocked(.requiresBackendSwitch)
@@ -192,13 +192,19 @@ public final class UIGuideRun {
         }
         operations += 1
         expectedScene = scene
-        stepDeadline = min(deadline, clock.now() + 15_000_000_000)
+        // Keep the original short window for an externally supplied receipt.
+        // A deliberate practice tap will issue its own fresh native action.
+        stepDeadline = clock.now() + min(remainingNavigationTime, 15_000_000_000)
         if mode == .manual { phase = .awaitingUser; return }
         dispatch(step.destination, from: scene)
     }
 
     private func dispatch(_ intent: PublicNavigationSpecV2, from scene: UISceneSnapshot) {
-        let key = UUID(), end = stepDeadline
+        let startedAt = clock.now()
+        let end = startedAt + min(remainingNavigationTime, 15_000_000_000)
+        let key = UUID()
+        stepDeadline = end
+        navigationStartedAt = startedAt
         attempt = key
         phase = .navigating
         task = Task { [weak self, open] in
@@ -210,6 +216,7 @@ public final class UIGuideRun {
             guard let self, self.attempt == key else { return }
             self.task = nil
             self.attempt = nil
+            self.consumeNavigationTime()
             switch outcome {
             case .success(let reply): self.finish(reply)
             case .failure(let error): self.phase = .blocked(error.status)
@@ -226,8 +233,17 @@ public final class UIGuideRun {
         draining = true
         running.cancel()
         await running.value
+        consumeNavigationTime()
         task = nil
         draining = false
+    }
+
+    private func consumeNavigationTime() {
+        guard let startedAt = navigationStartedAt else { return }
+        navigationStartedAt = nil
+        let now = clock.now()
+        let elapsed = now >= startedAt ? now - startedAt : remainingNavigationTime
+        remainingNavigationTime -= min(remainingNavigationTime, elapsed)
     }
 
     private func finish(_ result: UISceneAcknowledgement) {

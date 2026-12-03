@@ -157,12 +157,174 @@ final class GuidedNavigationTests: XCTestCase {
         XCTAssertEqual(host.calls, [Host.library])
     }
 
+    func testManualPracticeStartsItsNavigationDeadlineAtTheUserTap() async throws {
+        let clock = DiscoveryClock()
+        let host = Host()
+        let run = try host.run(clock: clock)
+        run.start(.manual)
+        clock.advance(to: clock.now() + 60_000_000_000)
+        let tappedAt = clock.now()
+        run.performManualNavigation()
+        await settle(run)
+        XCTAssertEqual(run.phase, .coaching)
+        XCTAssertEqual(host.calls, [Host.library])
+        XCTAssertEqual(host.deadlines.last, tappedAt + 15_000_000_000)
+    }
+
+    func testReadingCoachingDoesNotConsumeTheNavigationBudget() async throws {
+        let clock = DiscoveryClock()
+        let host = Host()
+        let run = try host.run(clock: clock)
+        run.start(.automatic)
+        await settle(run)
+        clock.advance(to: clock.now() + 240_000_000_000)
+        run.next()
+        await settle(run)
+        XCTAssertEqual(run.phase, .coaching)
+        XCTAssertEqual(host.calls, [Host.library, Host.history])
+    }
+
+    func testExploringDoesNotConsumeTheNavigationBudgetAndResumesFresh() async throws {
+        let clock = DiscoveryClock()
+        let host = Host()
+        let run = try host.run(clock: clock)
+        run.start(.automatic)
+        await settle(run)
+        let firstRequest = try XCTUnwrap(host.requests.first)
+        await run.explore()
+        clock.advance(to: clock.now() + 240_000_000_000)
+        run.resume()
+        await settle(run)
+        XCTAssertEqual(run.phase, .coaching)
+        XCTAssertEqual(host.calls, [Host.library, Host.library])
+        XCTAssertNotEqual(host.requests.last, firstRequest)
+    }
+
+    func testPausedPracticeDoesNotExtendAnExternallyCapturedReceiptWindow() async throws {
+        let clock = DiscoveryClock()
+        let host = Host()
+        let run = try host.run(clock: clock)
+        run.start(.manual)
+        let receipt = host.acknowledge(.init(destination: Host.library))
+        clock.advance(to: clock.now() + 16_000_000_000)
+        run.observeManualNavigation(receipt)
+        XCTAssertEqual(run.phase, .blocked(.cancelled))
+        XCTAssertTrue(host.calls.isEmpty)
+    }
+
+    func testFreshPracticeStillRejectsAnOverdueNativeReceipt() async throws {
+        let clock = DiscoveryClock()
+        let host = Host()
+        host.suspend = true
+        let run = try host.run(clock: clock)
+        run.start(.manual)
+        clock.advance(to: clock.now() + 60_000_000_000)
+        run.performManualNavigation()
+        let pending = try await pendingNavigation(host)
+        clock.advance(to: try XCTUnwrap(host.deadlines.last))
+        host.pending = nil
+        pending.resume()
+        await settle(run)
+        XCTAssertEqual(run.phase, .blocked(.cancelled))
+    }
+
+    func testActualNavigationTimeIsCumulativeAcrossHumanPauses() async throws {
+        let clock = DiscoveryClock()
+        let host = Host()
+        host.suspend = true
+        let run = try host.run(clock: clock)
+        run.start(.automatic)
+        for _ in 0..<12 {
+            let pending = try await pendingNavigation(host)
+            XCTAssertEqual(host.deadlines.last, clock.now() + 15_000_000_000)
+            clock.advance(to: clock.now() + 14_000_000_000)
+            host.pending = nil
+            pending.resume()
+            await settle(run)
+            XCTAssertEqual(run.phase, .coaching)
+            await run.explore()
+            clock.advance(to: clock.now() + 240_000_000_000)
+            run.resume()
+        }
+        // Twelve real fourteen-second actions leave twelve of the 180 seconds.
+        let pending = try await pendingNavigation(host)
+        let deadline = try XCTUnwrap(host.deadlines.last)
+        XCTAssertEqual(deadline, clock.now() + 12_000_000_000)
+        clock.advance(to: deadline)
+        host.pending = nil
+        pending.resume()
+        await settle(run)
+        XCTAssertEqual(run.phase, .blocked(.cancelled))
+        XCTAssertEqual(host.calls.count, 13)
+    }
+
+    func testCancellationSpendsNavigationTimeUntilTheChildActuallyJoins() async throws {
+        let clock = DiscoveryClock()
+        let host = Host()
+        host.suspend = true
+        let run = try host.run(clock: clock)
+        run.start(.automatic)
+        let pending = try await pendingNavigation(host)
+        let explore = Task { await run.explore() }
+        for _ in 0..<1000 {
+            if run.phase == .exploring { break }
+            await Task.yield()
+        }
+        XCTAssertEqual(run.phase, .exploring)
+        clock.advance(to: clock.now() + 180_000_000_000)
+        run.resume()
+        XCTAssertEqual(host.calls.count, 1, "A cancelling child must join before another action")
+        host.pending = nil
+        pending.resume()
+        await explore.value
+        run.resume()
+        XCTAssertEqual(run.phase, .blocked(.cancelled))
+        XCTAssertEqual(host.calls.count, 1)
+    }
+
+    func testHumanPausesDoNotResetTheOperationLimit() async throws {
+        let clock = DiscoveryClock()
+        let host = Host()
+        let run = try host.run(clock: clock)
+        run.start(.automatic)
+        for _ in 0..<24 {
+            await settle(run)
+            guard run.phase == .coaching else { return XCTFail("Expected an admitted action") }
+            await run.explore()
+            clock.advance(to: clock.now() + 240_000_000_000)
+            run.resume()
+        }
+        XCTAssertEqual(run.phase, .blocked(.cancelled))
+        XCTAssertEqual(host.calls.count, 24)
+    }
+
+    func testPausedPracticeRevalidatesTheSceneBeforeIssuingAFreshAction() async throws {
+        let clock = DiscoveryClock()
+        let host = Host()
+        let run = try host.run(clock: clock)
+        run.start(.manual)
+        clock.advance(to: clock.now() + 60_000_000_000)
+        host.observation = .init(sceneID: host.scene, revision: 2,
+                                 backendSnapshot: .init(backend: .otzaria, generation: 6))
+        run.performManualNavigation()
+        XCTAssertEqual(run.phase, .blocked(.staleState))
+        XCTAssertTrue(host.calls.isEmpty)
+    }
+
     func testDefinitionBoundsAndLocalization() throws {
         let library = UIGuideDefinition.Step(destination: .init(destination: Host.library), english: "Library", hebrew: "ספרייה")
         XCTAssertEqual(library.coachingText(language: "he"), "ספרייה")
         XCTAssertEqual(library.coachingText(language: "en"), "Library")
         XCTAssertThrowsError(try UIGuideDefinition(steps: Array(repeating: library, count: 13)))
         XCTAssertThrowsError(try UIGuideDefinition(json: Data(#"{"version":2,"steps":[]}"#.utf8)))
+    }
+
+    private func pendingNavigation(_ host: Host) async throws -> CheckedContinuation<Void, Never> {
+        for _ in 0..<1000 {
+            if let pending = host.pending { return pending }
+            await Task.yield()
+        }
+        return try XCTUnwrap(host.pending, "The original navigation port did not start")
     }
 
     private func settle(_ run: UIGuideRun) async {
@@ -180,6 +342,7 @@ final class GuidedNavigationTests: XCTestCase {
         let backend = ActionBackendSnapshot(backend: .otzaria, generation: 5)
         var calls = [UIDestinationID]()
         var requests = [UUID]()
+        var deadlines = [UInt64]()
         var publishVisibleRoute = true
         var publishPassivePresentation = false
         var passivePresentation: RouteSpec?
@@ -189,14 +352,16 @@ final class GuidedNavigationTests: XCTestCase {
 
         init() { observation = .init(sceneID: scene, revision: 1, backendSnapshot: backend) }
 
-        func run(verifyVisible: (@MainActor (UISceneReceipt) -> Bool)? = nil) throws -> UIGuideRun {
+        func run(clock: any ActionClock = SystemActionClock(),
+                 verifyVisible: (@MainActor (UISceneReceipt) -> Bool)? = nil) throws -> UIGuideRun {
             let definition = try UIGuideDefinition(steps: [
                 .init(destination: .init(destination: Self.library), english: "Library", hebrew: "ספרייה"),
                 .init(destination: .init(destination: Self.history), english: "History", hebrew: "היסטוריה")
             ])
-            return .init(definition: definition, sceneID: scene, observe: { self.observation },
-                         verifyVisible: verifyVisible) { intent, _, _ in
+            return .init(definition: definition, sceneID: scene, clock: clock, observe: { self.observation },
+                         verifyVisible: verifyVisible) { intent, _, deadline in
                 self.calls.append(intent.destination)
+                self.deadlines.append(deadline)
                 if self.suspend { await withCheckedContinuation { self.pending = $0 } }
                 return .acknowledged(self.acknowledge(intent))
             }
