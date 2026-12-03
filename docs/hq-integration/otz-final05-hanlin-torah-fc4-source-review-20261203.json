@@ -1,0 +1,229 @@
+{
+  "binary_boundary": {
+    "old_reader20_receipt_scope": "ExactKit96 only, as reported by original Host worker; not relabeled tofc4.",
+    "reason": "Defaulted new initializer parameters change constructor signatures, and several public structs gain stored fields. A96-compiled HanlinTorahTools/module/binary cannot be credited for a mixedfc4 graph based on this review. Rebuild source coherently or use an explicitly proven matching original artifact.",
+    "required_graph": "One root Hanlin SDK graph plus one exact TorahInspectorKit dependency at the accepted revision, regenerated through original generator. Do not add a second nested HanlinTorahTools package to the production host.",
+    "scope": "Source inference from exact initializer/struct changes; no binary symbol/link experiment was run.",
+    "status": "DO_NOT_ASSUME_ABI_COMPATIBILITY_FROM_SOURCE_COMPATIBILITY"
+  },
+  "exact_source_and_authority": [
+    "Original descriptor revision2 JSON input schema retains providerID,stableBookID,editionID,profileID,generationID,canonicalRef,sectionRef,startLine,endLine and rejects extra properties.",
+    "Read expectedSource binds all specified edition/profile/address fields by original UTF8 source identity; optional unspecified generation may resolve once exactly as before.",
+    "cite/insertQuote always call original registry.citation, which re-reads the requested source and real segments; provider snippets are never citation text.",
+    "Original contributor revalidates current host namespace/account/scene/document/revision/selection/consent and provider access around suspensions through required authority callbacks.",
+    "Original HanlinHostDispatcher remains sole invocation reservation, deadline/cancellation, receipt retention and replay authority.",
+    "Only original atomic quote insertion callback can commit a write, with correlated receipt and expected revision; no model destination/quote body/consent/network authority is introduced.",
+    "These read/cite tools do not navigate. Real navigation remains the original host ActionCore/NativePublicNavigationURLV2 path; returned source identity does not create a navigation grant."
+  ],
+  "findings": [
+    {
+      "change": "TorahTextDocument adds optional resolvedSource with default nil; Inspector selection/focus add optional exact-source context and identity.",
+      "hanlin_effect": "Original ReadOutput copies source/segments/version/section/adjacent references, excludes rawProviderPayload and does not serialize the whole document; newly populated resolvedSource therefore does not silently change this exact read output.",
+      "path": "Sources/TorahInspectorCore/Models.swift",
+      "verdict": "NO_SOURCE_BREAK_FOUND"
+    },
+    {
+      "change": "TorahReadRequest adds defaulted sourceContext; source identityKey and hasSameEdition are additive. TorahProviderError cases remain unchanged.",
+      "hanlin_effect": "Original read(reference:expectedSource:) and registry citation source initializer remain source-compatible. Hanlin's exhaustive SearchOutput error switch still covers all original cases. The existing exact expectedSource and byte equality are retained.",
+      "path": "Sources/TorahInspectorCore/TorahSourceReference.swift",
+      "verdict": "NO_SOURCE_BREAK_FOUND"
+    },
+    {
+      "change": "Validates optional continuation context and returns document with the actual validated resolvedSource; limits optional search editionDisplayName to4096 UTF8 bytes.",
+      "hanlin_effect": "Original e09 passes no continuation context, so existing exact source read rules are retained. Source validation, provider registration fencing, cancellation and fresh citation path remain; host authority is independently rechecked before/after awaits by contributor.",
+      "path": "Sources/TorahInspectorCore/TorahProviderRegistry.swift",
+      "verdict": "NO_SOURCE_BREAK_FOUND"
+    },
+    {
+      "change": "TorahSearchHit gains optional editionDisplayName and a defaulted initializer parameter.",
+      "hanlin_effect": "SearchOutput encodes original hits; if a provider supplies a real edition label it can add an optional output field. Stable source IDs remain the authority, labels are not parsed into edition IDs, and full original output byte limits remain.",
+      "path": "Sources/TorahInspectorCore/TorahSearch.swift",
+      "verdict": "ADDITIVE_OUTPUT_FIELD_REQUIRES_COHERENT_REBUILD"
+    },
+    {
+      "change": "Adds exact selection and continuation registry reads, with no unversioned-cache fallback. Default notesFetcher now throws capabilityUnavailable instead of returning empty.",
+      "hanlin_effect": "The notes change is observable runtime semantics, not a Swift source compile break. HanlinTorahToolContributor uses TorahProviderRegistry directly and never constructs/calls this repository or its notes fetcher; Inspector consumers remain FINAL04's scope.",
+      "path": "Sources/TorahInspectorCore/TorahInspectorRepository.swift",
+      "verdict": "NO_DIRECT_HANLIN_CALLSITE_IMPACT"
+    },
+    {
+      "change": "Adds public TorahCorpusAvailability initializer.",
+      "hanlin_effect": "Original HanlinTorahTools does not construct this type; additive API.",
+      "path": "Sources/TorahInspectorCore/TorahCorpusAccess.swift",
+      "verdict": "NO_DIRECT_HANLIN_CALLSITE_IMPACT"
+    },
+    {
+      "change": "Adds optional sourceContext/defaulted initializer argument and exact source-aware transfer identity.",
+      "hanlin_effect": "Original HanlinTorahTools does not construct a source transfer or use its ID. A durable quote still re-reads the requested source through registry.citation; no search snippet or transfer text can become model-supplied quote authority.",
+      "path": "Sources/TorahInspectorCore/TorahSourceTransfer.swift",
+      "verdict": "NO_DIRECT_HANLIN_CALLSITE_IMPACT"
+    }
+  ],
+  "kit_candidate_pin": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+  "kit_compare": {
+    "base": "96c94e6d730516982fc51bbdaaf78a0a2ce46963",
+    "changed_core_files": [
+      {
+        "changed_lines": 60,
+        "git_blob_at_fc4": "35b712face2777de246be4f358d85417ce5460f5",
+        "path": "Sources/TorahInspectorCore/Models.swift",
+        "reviewed_diff_from": "96c94e6d730516982fc51bbdaaf78a0a2ce46963"
+      },
+      {
+        "changed_lines": 6,
+        "git_blob_at_fc4": "1227d03fd415d124ca60cc18564e8743cb702b8c",
+        "path": "Sources/TorahInspectorCore/TorahCorpusAccess.swift",
+        "reviewed_diff_from": "96c94e6d730516982fc51bbdaaf78a0a2ce46963"
+      },
+      {
+        "changed_lines": 75,
+        "git_blob_at_fc4": "9df3d3a0a1a8995740293ab4abc57df022aa38a1",
+        "path": "Sources/TorahInspectorCore/TorahInspectorRepository.swift",
+        "reviewed_diff_from": "96c94e6d730516982fc51bbdaaf78a0a2ce46963"
+      },
+      {
+        "changed_lines": 22,
+        "git_blob_at_fc4": "ce7300caaf96c2aeaade98e0da97c8d9496f137a",
+        "path": "Sources/TorahInspectorCore/TorahProviderRegistry.swift",
+        "reviewed_diff_from": "96c94e6d730516982fc51bbdaaf78a0a2ce46963"
+      },
+      {
+        "changed_lines": 6,
+        "git_blob_at_fc4": "beef0cb47a64dce646ec19fea3d7f6880ad75d02",
+        "path": "Sources/TorahInspectorCore/TorahSearch.swift",
+        "reviewed_diff_from": "96c94e6d730516982fc51bbdaaf78a0a2ce46963"
+      },
+      {
+        "changed_lines": 18,
+        "git_blob_at_fc4": "c68559be99ebec16e2d60481f4dda200840d235e",
+        "path": "Sources/TorahInspectorCore/TorahSourceReference.swift",
+        "reviewed_diff_from": "96c94e6d730516982fc51bbdaaf78a0a2ce46963"
+      },
+      {
+        "changed_lines": 17,
+        "git_blob_at_fc4": "f44901dd984b2d66cdc64a8611a23e86556f72cd",
+        "path": "Sources/TorahInspectorCore/TorahSourceTransfer.swift",
+        "reviewed_diff_from": "96c94e6d730516982fc51bbdaaf78a0a2ce46963"
+      }
+    ],
+    "commits": 7,
+    "head": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+    "status": "ahead",
+    "url": "https://github.com/davidpovarsky/TorahInspectorKit/compare/96c94e6d730516982fc51bbdaaf78a0a2ce46963...fc4b0aca347e6ad9f9172231b3f06d0fba184fea"
+  },
+  "kit_original_pin": "96c94e6d730516982fc51bbdaaf78a0a2ce46963",
+  "no_credit": {
+    "binary_abi_accepted": false,
+    "compile_executed": false,
+    "full_native116_acceptance": false,
+    "full_release_acceptance": false,
+    "native_cases_executed": 0,
+    "package_graph_accepted": false,
+    "testflight_upload": false,
+    "tests_executed": 0
+  },
+  "original_hanlin_files": {
+    "Packages/HanlinTorahTools/Package.swift": {
+      "bytes": 1727,
+      "git_blob": "a21299c7fc4aa911ca711a2e6deeb2f68e192691",
+      "sha256": "5314e1230e3256b1f2162be23d4051ab4c05ff5ca129c3fb5382d304b108d35f"
+    },
+    "Packages/HanlinTorahTools/README.md": {
+      "bytes": 8913,
+      "git_blob": "10497c9101d21acc6d1b27d5109b08c5f32641db",
+      "sha256": "3f4535970c1f7352a6093ec6806f97279523b55898b3ffbf0a33c1a2bbaa31f4"
+    },
+    "Packages/HanlinTorahTools/Sources/HanlinTorahTools/HanlinTorahHostAuthority.swift": {
+      "bytes": 4109,
+      "git_blob": "cd16f97ab161baec2879abee767dfcbe6675d02a",
+      "sha256": "0c692364c905ad69aebd1ab1567a09d400d7df579c48d48a1e585da2ed273a90"
+    },
+    "Packages/HanlinTorahTools/Sources/HanlinTorahTools/HanlinTorahToolContributor.swift": {
+      "bytes": 18613,
+      "git_blob": "a16f7d0d40d28d38e32f890dd11c9a8b268b9c77",
+      "sha256": "50226c8fa0a84a0f6e52f19c51d5e103146b6bdeffda9c5b45962c10db9a78d7"
+    },
+    "Packages/HanlinTorahTools/Sources/HanlinTorahTools/HanlinTorahToolSchema.swift": {
+      "bytes": 5966,
+      "git_blob": "ef9892904b27259766a68b3bc9d9ae7d4eae0643",
+      "sha256": "38ffee4715602ff30e8fc0bd1613d5f14c3f68fb1e3dac36d6de24a9eb33dfdb"
+    },
+    "Packages/HanlinTorahTools/Tests/HanlinTorahToolsTests/HanlinTorahToolsTests.swift": {
+      "bytes": 11573,
+      "git_blob": "d6003c3bbe110673615dd4a5caf769ade0774a7f",
+      "sha256": "0f08909abe3894a5d4e53d2e47414d0ba2e55507091fa714aa5277b10936a51c"
+    },
+    "Packages/HanlinTorahTools/Tests/HanlinTorahToolsTests/TorahToolsFixtures.swift": {
+      "bytes": 9989,
+      "git_blob": "44f79fa98af1805c202df32f6fe7ecc86815cbfb",
+      "sha256": "9da72f07d5ecd16ee2d4e1dd770d6d0d7f4ecdddede761cf6a73f962e55ba53b"
+    }
+  },
+  "original_hanlin_source": "e09babf7bf11aa4e4c3bd9e1ed92360628ff4059",
+  "owner": "OTZ-FINAL-05-EXPERIENCES",
+  "previous_reviewed_sdk": "99cee455f07354153d12e5213e0be68b5bfc37ca",
+  "recorded_at_utc": "2026-12-03T21:56:19.288289+00:00",
+  "schema": "otz-final05-original-hanlin-torah-fc4-source-compatibility/1",
+  "smallest_genuine_gate": {
+    "additional_existing_kit_core_tests": {
+      "action": "Reuse only authenticated exact-input existing evidence if available; do not claim it validates the new Hanlin+fc4 combination.",
+      "git_blob": "2146385cddc6a47bf5cddc351ae6b22be892a701",
+      "methods": [
+        "searchSelectionAndActualTransferKeepEditionBytesAndLegacyDecode",
+        "strictRepositoryRefusesUnversionedCacheAndMissingBridge",
+        "adjacentOriginalReferenceKeepsResolvedEditionAndGeneration",
+        "missingNotesCapabilityIsNotAnEmptyOriginalNotesResult"
+      ],
+      "path": "Tests/TorahInspectorCoreTests/TorahInspectorExactSourceTests.swift"
+    },
+    "command_argv": [
+      "swift",
+      "test",
+      "--package-path",
+      "<owned original SDK candidate>/Packages/HanlinTorahTools",
+      "--scratch-path",
+      "<owned admitted cache>",
+      "--jobs",
+      "1",
+      "--filter",
+      "HanlinTorahToolsTests"
+    ],
+    "existing_override": "TORAH_INSPECTOR_KIT_PATH=<verified exactfc4 checkout>",
+    "existing_package": "Packages/HanlinTorahTools",
+    "fixture_scope": "The original13 tests use the real original dispatcher/schema validator/registry with explicitly synthetic domain provider/editor fixtures. They establish component compatibility only, not live corpus, actual editor writes, native Reader navigation, UIKit, signed app, device or TestFlight.",
+    "owner": "Existing original SDK producer/native runner after fresh capacity admission",
+    "required_source_binding": [
+      "Verify exact original3 production Swift files and2 original test files below",
+      "Verify all actual TorahInspectorCore sources against immutablefc4 and record Package.swift/Package.resolved and toolchain",
+      "Use original manifest override solely for focused validation, while production consumes the root HanlinSDK product",
+      "Run one original13-test suite; do not replay old96 results or add a new dispatcher/provider implementation"
+    ],
+    "status": "NOT_RUN_NO_MAC_JOB_STARTED",
+    "tests": [
+      "originalAliasesAreUniqueAndWriteIsOmittedWithoutNativeAuthority",
+      "dispatcherReadUsesOriginalRegistryAndExcludesRawProviderPayload",
+      "exactSchemaRejectsModelSuppliedQuoteTextAndLossyProjectionBeforeRead",
+      "offlineSearchRetainsPartialFailuresAndDoesNotCallOnlineEngine",
+      "revokingOriginalHostWhileReadSuspendsRejectsPublication",
+      "missingWriterOrExpectedRevisionNeverFetchesOrMutates",
+      "originalHostConsentDenialPreventsBothSourceReadAndMutation",
+      "staleSourceEditionCannotEnterOriginalEditor",
+      "exactFreshCitationReachesOriginalAtomicCallbackWithItsReceipt",
+      "uncertainNativeEffectUsesOriginalDispatcherReplayProtection",
+      "dispatcherRetainsOriginalCommittedReceiptBeforeSuppressingStaleDelivery",
+      "successWithoutAnOriginalReceiptIsNotReportedAsCommitted",
+      "alreadyCancelledInvocationNeverReadsOrMutates"
+    ]
+  },
+  "source_change_facts": {
+    "consumer_product_or_navigation_edited_by_this_worker": false,
+    "hanlin_torah_other_files_changed_99_to_e09": [
+      "Packages/HanlinTorahTools/Package.swift",
+      "Packages/HanlinTorahTools/README.md"
+    ],
+    "hanlin_torah_production_sources_changed_99_to_e09": [],
+    "original_sdk_or_producer_edited_by_this_worker": false,
+    "root_or_nested_manifest_edited_by_this_worker": false
+  },
+  "status": "NO_SOURCE_BREAK_FOUND_COHERENT_BUILD_AND_COMBINATION_TEST_NOT_RUN"
+}

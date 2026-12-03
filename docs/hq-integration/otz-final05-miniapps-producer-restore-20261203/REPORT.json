@@ -1,0 +1,80 @@
+{
+  "schema": "otz-final05-miniapps-original-producer-restore-controls/1",
+  "scope": "Portable execution of the original consumer restore function with explicit transport and product fixtures. No actual SDK/App build, native UI, signing or producer execution.",
+  "product": {
+    "commit": "2f12ee4fcf81953be432591c208eb8437488934c",
+    "tree": "c705cc9f5c5c60d385c14e456553f3d8b4bc158f",
+    "parent": "bea09b93b5ff2f88ead357589733c58ffb4f6922",
+    "path": "Scripts/CI/otzaria-miniapps-native.py",
+    "before_sha256": "8c4cfd190043cf96d7fd7f51c5eb19a12d392df91b779214aa0ceefd2702d192",
+    "after_sha256": "b7c0ebfceaffd107169674ae723ecc08100a4dbae482b8a46273b6e6dc9274bf",
+    "diff": {
+      "insertions": 69,
+      "deletions": 3
+    }
+  },
+  "tests": {
+    "path": "Scripts/CI/test_miniapps_producer_restore.py",
+    "sha256": "664a42524ef6861126695dc8d768cda3860a3d05a4a20204ad5308f504ba237d",
+    "count": 14,
+    "red": {
+      "passed": 13,
+      "errors": 1,
+      "exit_code": 1,
+      "receipt": "RED-final-test.json"
+    },
+    "green": {
+      "passed": 14,
+      "errors": 0,
+      "failures": 0,
+      "exit_code": 0,
+      "receipt": "GREEN.json"
+    },
+    "native_executed": 0
+  },
+  "defect": "The existing original producer exports a final manifest and an immutable consumer-build checkpoint into one uploaded artifact. The existing recursive count==1 check rejects the genuine pair before restoring the actual app.",
+  "behavior": {
+    "accepted": "Historical single export remains supported. For a pair, only parent final plus its consumer-build child is recognized, with 17 matching immutable identity/build/app fields, both frozen receipt/source/build-command/log/archive/signature digests, and the original build-only checkpoint status.",
+    "preserved": [
+      "Actual GitHub run/source pin",
+      "Committed application-v1 source proof",
+      "Final archive digest",
+      "Extracted bundle identity and executable digest",
+      "Original three MiniApps UI selectors and separate recovery selector",
+      "Native acceptance and physical signing status remain separate",
+      "No producer or SDK source edited"
+    ],
+    "refused": [
+      "Unknown or extra manifest",
+      "Unrecognized checkpoint location",
+      "Conflicting producer/run/source/app inventory/build-log/architecture/SDK",
+      "Changed frozen receipt",
+      "Rehashed receipt with wrong source or a different command",
+      "Changed checkpoint archive",
+      "Symlink checkpoint manifest",
+      "Wrong actual GitHub run source",
+      "Changed final archive",
+      "Changed extracted executable"
+    ]
+  },
+  "evidence_history": {
+    "initial_red": "RED-initial.json: original driver reproduced the pair rejection.",
+    "first_candidate": "CANDIDATE-first-attempt.json retained: the fixture transport initially dereferenced a symlink, so the link-rejection control did not reach the intended predicate. No product fault or native result was hidden.",
+    "correction": "The fixture copy now preserves symlinks. The final test bytes were then executed both against the exact original Git driver bytes and the corrected current driver.",
+    "baseline_execution": "RED-final-test.json records the complete immutable Git-source loader. Its traceback source-line display can reflect the current local file; the executed baseline bytes and their SHA256 are explicitly bound in the receipt.",
+    "no_redundant_native_execution": true
+  },
+  "coordination": {
+    "task": "1221124574832560",
+    "notes_updated_preserving_all_prior": true,
+    "readback_verified": true,
+    "automated_comment_created": false
+  },
+  "remaining": {
+    "actual_published_same_source_simulator_producer": "NOT_DISPATCHED_BY_THIS_WORKER",
+    "current_full_consumer_native_ui": "NOT_RUN",
+    "sdk_install_verify_source": "OWNER_GATE",
+    "physical_signing": "NOT_CLAIMED",
+    "full_candidate_testflight": "NOT_CLAIMED"
+  }
+}
