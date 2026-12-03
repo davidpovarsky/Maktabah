@@ -457,6 +457,23 @@
         "releaseOwnerTask": "1221057340948111",
         "competingUploadStarted": false
       }
+    },
+    {
+      "recordVersion": "OTZ-FINAL-05-HOST-SURFACE-20261203.1",
+      "scope": "current-host-surface",
+      "originalAPISchemaVersion": 1,
+      "publishedProduct": "c383950b64a565e8fbedcaab971187702babda2d",
+      "localProduct": "229c12769bcfd9390c3b62a3fc9653731d6f6d91",
+      "sourceSHA256": "9266d70fc79f9b036cf2576668e91a93de817fdd5ca59dfa5cf1dac81e1a6490",
+      "evidencePath": "docs/hq-integration/otz-final05-host-surface-20261203",
+      "currentUse": "The original ChatView now applies HanlinChatUI.hanlinHostSurfaceStyle using live original Reader font and matching-scheme background tokens. Stored conversation/message profile and catalog versions remain separate.",
+      "wave2": "Existing Reader/Study chat embedding inherits this consumer; no new UI Registry or Reader engine is needed.",
+      "wave4": "The existing Inspector's same ChatView consumes the same current host surface; retain its canonical conversation owner.",
+      "originalSDK": "99cee455f07354153d12e5213e0be68b5bfc37ca",
+      "originalAPIsAlsoByteIdenticalAt": "e09babf7bf11aa4e4c3bd9e1ed92360628ff4059",
+      "validation": "Swift6.4.3 complete changed-file syntax parse exit0 and original API/source review only. Native typecheck/rendering/RTL/Dynamic Type/VoiceOver acceptance NOT_RUN.",
+      "nativeTests": 0,
+      "historyRule": "This successor supplements the original authenticated snapshot without rewriting its earlier capability/native acceptance claims."
     }
   ]
 }
