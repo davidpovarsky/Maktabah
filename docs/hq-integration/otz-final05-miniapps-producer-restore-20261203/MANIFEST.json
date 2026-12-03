@@ -1,0 +1,32 @@
+{
+  "schema": "otz-final05-miniapps-original-producer-restore-evidence/1",
+  "product_commit": "2f12ee4fcf81953be432591c208eb8437488934c",
+  "product_tree": "c705cc9f5c5c60d385c14e456553f3d8b4bc158f",
+  "native_tests": 0,
+  "files": {
+    "CANDIDATE-first-attempt.json": {
+      "sha256": "be5763d21b8d1f135b11e816cf8e4cfb80dc27f3ef56f1d74a0a375de963fc8c",
+      "bytes": 3463
+    },
+    "GREEN.json": {
+      "sha256": "c7ed9ce3d63c2fff9df1d867c7b1a487f960aa6bbc5a1ea94ef5875eef2d6849",
+      "bytes": 2833
+    },
+    "RED-final-test.json": {
+      "sha256": "22446601a75f76f643aee21b465dcd17b77789ebcf295298fcd86dd365339e43",
+      "bytes": 4789
+    },
+    "RED-initial.json": {
+      "sha256": "28a0542d1aff38373c50c3fc5f62d5a151606e7503c026abe5a506ced7f64407",
+      "bytes": 4169
+    },
+    "REPORT.json": {
+      "sha256": "2c74c765ecc6f3e06896b739ed32482f437096f6cb8c7be2ea63fe2da6ace47e",
+      "bytes": 3923
+    },
+    "original-simulator-producer-route.json": {
+      "sha256": "be20fff2a35321c58ea6ee2d4dfa57d7cacbfee6deeeef9a21c4c10609400bc8",
+      "bytes": 9059
+    }
+  }
+}
