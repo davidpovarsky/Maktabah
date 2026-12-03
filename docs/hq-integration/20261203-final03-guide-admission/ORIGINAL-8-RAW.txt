@@ -1,0 +1,61 @@
+test_changed_selection_bytes_refuse_before_original_catalog_or_products (__main__.GuidedSelectionAdmission.test_changed_selection_bytes_refuse_before_original_catalog_or_products) ... ok
+test_cross_device_guide_selection_is_refused (__main__.GuidedSelectionAdmission.test_cross_device_guide_selection_is_refused) ... ok
+test_ipad_guides_keep_original_safari_oracle_and_exact_declared_scope (__main__.GuidedSelectionAdmission.test_ipad_guides_keep_original_safari_oracle_and_exact_declared_scope) ... ERROR
+test_original_hanlin_selection_keeps_existing_native116_cohort (__main__.GuidedSelectionAdmission.test_original_hanlin_selection_keeps_existing_native116_cohort) ... ERROR
+test_phone_study_guide_uses_original_phone_cohort_without_invented_oracle (__main__.GuidedSelectionAdmission.test_phone_study_guide_uses_original_phone_cohort_without_invented_oracle) ... ERROR
+test_removed_original_method_fails_actual_swift_declaration_reader (__main__.GuidedSelectionAdmission.test_removed_original_method_fails_actual_swift_declaration_reader) ... ok
+test_separate_two_app_producer_cases_remain_refused (__main__.GuidedSelectionAdmission.test_separate_two_app_producer_cases_remain_refused) ... ok
+test_unselected_original_practice_method_is_not_implicitly_admitted (__main__.GuidedSelectionAdmission.test_unselected_original_practice_method_is_not_implicitly_admitted) ... ok
+
+======================================================================
+ERROR: test_ipad_guides_keep_original_safari_oracle_and_exact_declared_scope (__main__.GuidedSelectionAdmission.test_ipad_guides_keep_original_safari_oracle_and_exact_declared_scope)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/Maktabah-otz-final03-guide-admission-20261203/Scripts/CI/test_runtime27_guided_selection.py", line 91, in test_ipad_guides_keep_original_safari_oracle_and_exact_declared_scope
+    result = self.admit(PAD)
+             ^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/worktrees/Maktabah-otz-final03-guide-admission-20261203/Scripts/CI/test_runtime27_guided_selection.py", line 71, in admit
+    return API["selection_contract"](self.root, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/worktrees/Maktabah-otz-final03-guide-admission-20261203/Scripts/CI/runtime27-debug-consumer.py", line 1345, in selection_contract
+    require(declarations["status"] == "DECLARATIONS_MATCH",
+  File "/mnt/development/projects/worktrees/Maktabah-otz-final03-guide-admission-20261203/Scripts/CI/runtime27-debug-consumer.py", line 77, in require
+    raise RuntimeError(reason)
+RuntimeError: Selected methods are absent from this exact checkout: {"source_error": "[Errno 2] No such file or directory: 'swiftc'", "status": "FAIL", "suites": []}
+
+======================================================================
+ERROR: test_original_hanlin_selection_keeps_existing_native116_cohort (__main__.GuidedSelectionAdmission.test_original_hanlin_selection_keeps_existing_native116_cohort)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/Maktabah-otz-final03-guide-admission-20261203/Scripts/CI/test_runtime27_guided_selection.py", line 148, in test_original_hanlin_selection_keeps_existing_native116_cohort
+    result = self.admit(HANLIN)
+             ^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/worktrees/Maktabah-otz-final03-guide-admission-20261203/Scripts/CI/test_runtime27_guided_selection.py", line 71, in admit
+    return API["selection_contract"](self.root, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/worktrees/Maktabah-otz-final03-guide-admission-20261203/Scripts/CI/runtime27-debug-consumer.py", line 1345, in selection_contract
+    require(declarations["status"] == "DECLARATIONS_MATCH",
+  File "/mnt/development/projects/worktrees/Maktabah-otz-final03-guide-admission-20261203/Scripts/CI/runtime27-debug-consumer.py", line 77, in require
+    raise RuntimeError(reason)
+RuntimeError: Selected methods are absent from this exact checkout: {"source_error": "[Errno 2] No such file or directory: 'swiftc'", "status": "FAIL", "suites": []}
+
+======================================================================
+ERROR: test_phone_study_guide_uses_original_phone_cohort_without_invented_oracle (__main__.GuidedSelectionAdmission.test_phone_study_guide_uses_original_phone_cohort_without_invented_oracle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/Maktabah-otz-final03-guide-admission-20261203/Scripts/CI/test_runtime27_guided_selection.py", line 102, in test_phone_study_guide_uses_original_phone_cohort_without_invented_oracle
+    result = self.admit(PHONE)
+             ^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/worktrees/Maktabah-otz-final03-guide-admission-20261203/Scripts/CI/test_runtime27_guided_selection.py", line 71, in admit
+    return API["selection_contract"](self.root, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/worktrees/Maktabah-otz-final03-guide-admission-20261203/Scripts/CI/runtime27-debug-consumer.py", line 1345, in selection_contract
+    require(declarations["status"] == "DECLARATIONS_MATCH",
+  File "/mnt/development/projects/worktrees/Maktabah-otz-final03-guide-admission-20261203/Scripts/CI/runtime27-debug-consumer.py", line 77, in require
+    raise RuntimeError(reason)
+RuntimeError: Selected methods are absent from this exact checkout: {"source_error": "[Errno 2] No such file or directory: 'swiftc'", "status": "FAIL", "suites": []}
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.981s
+
+FAILED (errors=3)

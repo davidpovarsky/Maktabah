@@ -1,0 +1,18 @@
+{
+  "donor": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+  "before_head": "d3889466fc38ba2806592c2169553aa1681ceb45",
+  "scope": "Only original compilation conditions. Existing main-app bodies including publishAddedAnnotation reproduce byte-for-byte after stripping added conditions.",
+  "files": [
+    {
+      "path": "Source/Features/Annotations/Database/AnnotationStore.swift",
+      "before_sha256": "28dd542786cd86b0e62a47b66e4e0d340f45893cfdf16db663ea5202958052eb",
+      "after_sha256": "ab7bf992319ce811e0b6729e8efa0982d63eab4f16eafb941430643d73afb292"
+    },
+    {
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorModels.swift",
+      "before_sha256": "59ccab3a7cb5004592e7c70889d57ce74a8679209ba7565069441ffb0d70c6dc",
+      "after_sha256": "a23f2cacc1607ee8ffb7e76e6eab547536b3bd834d1bbbd4d4c7de871028a521"
+    }
+  ],
+  "annotation_model_false_positive": "Annotation.swift foreground resolver/title bodies already extracted; no change required or made."
+}

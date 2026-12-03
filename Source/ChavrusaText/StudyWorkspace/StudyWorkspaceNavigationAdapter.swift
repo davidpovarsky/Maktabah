@@ -752,6 +752,16 @@ final class StudyWorkspaceNavigationAdapter {
         do {
             let backend = BackendCoordinator.shared.activeBackendID
             try store.attach(scene: sceneID, legacyTabs: capture(manager.openTabs, backend: backend), activeID: manager.activeTabId)
+            #if os(iOS) && !MAKTABAH_EXTENSION
+            do { try MaktabahHanlinConnectionLifecycle.shared.start(observing: store) }
+            catch {
+                // The original workspace is already attached/persisted. Keep
+                // its restoration running; the original connection form also
+                // retains this failure and exposes an explicit retry.
+                errorMessage = MaktabahHanlinConnectionLifecycle.shared.errorMessage
+                    ?? MaktabahHanlinFailure.message(error)
+            }
+            #endif
             attached = true
             if let selected = group {
                 // Restore the sidecar's selected group; never import the canonical session twice.

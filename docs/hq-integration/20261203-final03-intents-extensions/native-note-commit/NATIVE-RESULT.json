@@ -1,0 +1,19 @@
+{
+  "source": "11e1fa2cc7d7de61ddfdf63a994c770e6d3139ff",
+  "coreSource": "2be4349e9a8a7e4b3db1363627afe34509fc4c00",
+  "status": "PASS_NATIVE_ORIGINAL_NOTE_TRANSACTIONS",
+  "command": [
+    "python3",
+    "/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Tests/HQ/system-integration/writes/run_note_commits.py",
+    "--core-build",
+    "/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/core-build"
+  ],
+  "exit": 0,
+  "seconds": 8.54,
+  "log": "/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/native-note-commit-current.log",
+  "sha256": "b590639e9d10aaff2e7d21a084c1f619697a31011a34661b6cb5994bc35b1a1d",
+  "summaryPresent": true,
+  "sourceChanged": [],
+  "endUTC": "2026-12-03T21:02:57Z",
+  "boundary": "Actual original repository/SQLite/identity/sync-pending under owned temporary databases; unrelated rich editor/tag/document display declarations remain original harness doubles. No system extension process, AppGroup data, simulator, signed bundle, Siri, Share-sheet, scene or device acceptance."
+}

@@ -1,0 +1,17 @@
+{
+  "status": "prepared_not_applied_product_code",
+  "owner": "FINAL05 existing Hanlin owner / root integration",
+  "donor": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+  "reviewBase": "1642d47a25b9ea34d6743b71fad3f046654dcbc4",
+  "scope": "Original opt-in form/request/enable/load/disable and lifecycle retry only; current SDK interactions, source receipts, reader authority, navigation/drain and MiniApps remain byte-preserved outside listed method-level insertions. Current static configuration implementation preserved.",
+  "patchSHA256": "cec09aaf2ffd6106af43afe6343f0f781768a713a39abd7266f91f96f8002ac1",
+  "inputs": {
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift": "251895932b978d99b6cd8135222d19e1b7f9be66826629368b33ec85d8bed047",
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift": "77e0a286d7160318ce3076051f7c11156577a7794b5eb857882e1bd059b5a19c"
+  },
+  "requires": [
+    "Current target graph includes original R6 source bodies already restored",
+    "Existing FINAL05 owner approval of method-level application",
+    "Native SDK UI/background runtime verification; source inspection not PASS"
+  ]
+}

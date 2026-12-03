@@ -418,6 +418,11 @@ class NativeRoutingAcceptanceTests: FaithfulReaderUIBase {
 // receipt/refusal oracles. No phone-specific shortcut bypasses scene validation.
 final class NativeRoutingPhoneAcceptanceTests: NativeRoutingAcceptanceTests {
     @MainActor
+    func testGuidedStudyJourneyKeepsControlsInOriginalInspectorOnIPhone() throws {
+        try requireGuidedStudyJourney(expectedPad: false)
+    }
+
+    @MainActor
     func testPhoneWarmHistoryUsesActualForegroundScene() throws {
         XCTAssertEqual(UIDevice.current.userInterfaceIdiom, .phone)
         try runHistoryOnPhone(cold: false, rejectedBackend: false)
@@ -871,16 +876,116 @@ extension NativeRoutingAcceptanceTests {
     }
 
     @MainActor
+    func testGuidedVoiceOverFollowsInstructionsAndPreservesOriginalSearchKeyboardFocus() throws {
+        let service = XCUIDevice.shared.voiceOverService
+        let priorVoiceOver = service.isEnabled
+        defer {
+            do {
+                if priorVoiceOver && !service.isEnabled { try service.enable() }
+                if !priorVoiceOver && service.isEnabled { try service.disable() }
+            } catch { XCTFail("Could not restore the original VoiceOver state: \(error)") }
+        }
+        for language in ["en", "he"] {
+            if service.isEnabled { try service.disable() }
+            configure("otzaria")
+            let languageIndex = try XCTUnwrap(app.launchArguments.firstIndex(of: "-AppleLanguages"))
+            let localeIndex = try XCTUnwrap(app.launchArguments.firstIndex(of: "-AppleLocale"))
+            app.launchArguments[languageIndex + 1] = "(" + language + ")"
+            app.launchArguments[localeIndex + 1] = language == "he" ? "he_IL" : "en_US"
+            app.launch()
+            XCTAssertTrue(app.otherElements["library-column"].waitForExistence(timeout: 40))
+            try service.enable()
+            XCTAssertTrue(service.isEnabled)
+            let hebrew = language == "he"
+            try requireVoiceOverGuideStep("native.library",
+                coaching: hebrew ? "מתחילים בנושא או באוסף מתוך הספרייה." : "Start with a topic or collection in the library.") {
+                try activateVoiceOverGuideControl(app.buttons["otzaria-guided-tour"],
+                    label: hebrew ? "סיור מודרך" : "Guided tour")
+                try activateVoiceOverGuideControl(app.buttons[hebrew ? "מציאת טקסט" : "Find a text"],
+                    label: hebrew ? "מציאת טקסט" : "Find a text")
+                try activateVoiceOverGuideControl(app.buttons[hebrew ? "אוטומטי" : "Automatic"],
+                    label: hebrew ? "אוטומטי" : "Automatic")
+            }
+            try requireVoiceOverGuideStep("native.search",
+                coaching: hebrew ? "שדה החיפוש ממוקד. אפשר להזין כותר או ביטוי; שיטוט חופשי מאפשר לנסות."
+                    : "The search field is focused. Enter a title or phrase; Explore lets you try it.") {
+                try activateVoiceOverGuideControl(app.buttons["otzaria-guided-tour-advance"],
+                    label: hebrew ? "הבא" : "Next")
+            }
+            XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 10),
+                "VoiceOver instruction focus must preserve the original search keyboard responder")
+            let search = app.descendants(matching: .any).matching(identifier: "global-search-query")
+            XCTAssertEqual(search.count, 1)
+            XCTAssertTrue(search.element.isHittable)
+            try activateVoiceOverGuideControl(app.buttons["otzaria-guided-tour-explore"],
+                label: hebrew ? "שיטוט חופשי" : "Explore")
+            XCTAssertTrue(app.staticTexts["otzaria-guided-tour-instruction"].waitForNonExistence(timeout: 10))
+            XCTAssertTrue(app.keyboards.firstMatch.exists,
+                "Leaving the coach must retain the existing focused search control")
+            capture("guided-original-VoiceOver-focus-" + language)
+            app.terminate()
+        }
+    }
+
+    @MainActor private func activateVoiceOverGuideControl(_ control: XCUIElement, label: String) throws {
+        XCTAssertTrue(control.waitForExistence(timeout: 10))
+        XCTAssertTrue(control.isHittable)
+        XCTAssertEqual(control.label, label)
+        control.tap()
+        // Select with a real VoiceOver gesture, prove the current spoken
+        // control, then activate it. No coordinate or synthetic action port.
+        try requireGuideVoiceOverSpeech(label)
+        control.doubleTap()
+    }
+
+    @MainActor private func requireVoiceOverGuideStep(_ destination: String, coaching: String,
+                                                     action: () throws -> Void) throws {
+        let before = try actualNativeReceiptLines()
+        try action()
+        let instructions = app.staticTexts.matching(identifier: "otzaria-guided-tour-instruction")
+        let exactInstruction = instructions.matching(NSPredicate(format: "label == %@", coaching)).element
+        XCTAssertTrue(exactInstruction.waitForExistence(timeout: 20))
+        XCTAssertEqual(instructions.count, 1, "Exactly one original visible coach instruction must own focus")
+        XCTAssertEqual(instructions.element.label, coaching)
+        XCTAssertFalse(instructions.element.frame.isEmpty)
+        try requireNewSystemIntentReceipt(destination: destination, presentation: "currentTab",
+                                          before: before, receiptSource: "guided-tour")
+        // currentSpeech observes the system's current focus. Do not move
+        // forward to find the text, which would only prove reachability.
+        try requireGuideVoiceOverSpeech(coaching)
+    }
+
+    @MainActor private func requireGuideVoiceOverSpeech(_ expected: String) throws {
+        let service = XCUIDevice.shared.voiceOverService
+        XCTAssertTrue(service.isEnabled)
+        func normalized(_ value: String) -> String {
+            value.split(whereSeparator: { $0.isWhitespace }).joined(separator: " ")
+                .trimmingCharacters(in: .punctuationCharacters.union(.whitespacesAndNewlines))
+        }
+        let text = normalized(expected)
+        XCTAssertFalse(text.isEmpty)
+        var observed: [String] = []
+        let focused = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            MainActor.assumeIsolated {
+                guard let speech = try? service.currentSpeech().utterance else { return false }
+                if observed.last != speech { observed.append(speech) }
+                return normalized(speech).contains(text)
+            }
+        }, object: nil)
+        let result = XCTWaiter.wait(for: [focused], timeout: 10)
+        let attachment = XCTAttachment(string: observed.enumerated()
+            .map { "\($0.offset): \($0.element)" }.joined(separator: "\n"))
+        attachment.name = "guided-original-current-VoiceOver-speech-" + UUID().uuidString
+        attachment.lifetime = .keepAlways; add(attachment)
+        XCTAssertEqual(result, .completed, "Real current VoiceOver focus must speak the original instruction/control")
+    }
+
+    @MainActor
     func testGuidedStudyJourneyKeepsControlsInOriginalInspectorOnIPad() throws {
         try requireGuidedStudyJourney(expectedPad: true)
     }
 
-    @MainActor
-    func testGuidedStudyJourneyKeepsControlsInOriginalInspectorOnIPhone() throws {
-        try requireGuidedStudyJourney(expectedPad: false)
-    }
-
-    @MainActor private func requireGuidedStudyJourney(expectedPad: Bool) throws {
+    @MainActor fileprivate func requireGuidedStudyJourney(expectedPad: Bool) throws {
         _ = try launchCurrentCanonicalReader(expectedPad: expectedPad)
         let menu = app.buttons["otzaria-guided-tour"]
         XCTAssertTrue(menu.waitForExistence(timeout: 20))
@@ -904,6 +1009,53 @@ extension NativeRoutingAcceptanceTests {
         capture("guided-study-original-inspector-and-reader")
         app.buttons["Finish"].tap()
         XCTAssertTrue(app.buttons["Finish"].waitForNonExistence(timeout: 10))
+        try requireSinglePracticeCoachInOriginalInspector()
+    }
+
+    @MainActor private func requireSinglePracticeCoachInOriginalInspector() throws {
+        let original = try actualReaderWorkspace().current()
+        let locator = app.staticTexts["reader-current-locator"].label
+        let menu = app.buttons["otzaria-guided-tour"]
+        menu.tap()
+        app.buttons["Study the current text"].tap()
+        app.buttons["Practice"].tap()
+        try requireGuideStep("native.reader", coaching: "Continue from the current text and position.") {
+            app.buttons["otzaria-guided-tour-open"].tap()
+        }
+        app.buttons["otzaria-guided-tour-advance"].tap()
+        let open = app.buttons.matching(identifier: "otzaria-guided-tour-open")
+        XCTAssertTrue(open.firstMatch.waitForExistence(timeout: 10))
+        let study = try originalStudyToolsActionInWindow()
+        XCTAssertTrue(study.isHittable)
+        study.tap()
+        let inspector = app.descendants(matching: .any).matching(identifier: "torah-inspector-panel").firstMatch
+        XCTAssertTrue(inspector.waitForExistence(timeout: 20))
+        XCTAssertTrue(inspector.isHittable)
+        let instructions = app.staticTexts.matching(identifier: "otzaria-guided-tour-instruction")
+        let oneOwner = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            MainActor.assumeIsolated {
+                instructions.count == 1 && open.count == 1 && open.element.isHittable
+            }
+        }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [oneOwner], timeout: 10), .completed,
+            "An awaiting practice step has one coach in the actual Inspector, including on iPad")
+        XCTAssertEqual(instructions.element.label,
+            "The original study tools show sources and commentary for this text.")
+        try requireGuideStep("native.reader.inspector", presentation: "inspector",
+            coaching: "The original study tools show sources and commentary for this text.") {
+            open.element.tap()
+        }
+        try closeOriginalInspectorAndRequireReader(locator)
+        app.buttons["otzaria-guided-tour-advance"].tap()
+        let blocked = instructions.matching(NSPredicate(format: "label == %@", "This step is unavailable.")).element
+        XCTAssertTrue(blocked.waitForExistence(timeout: 10),
+            "A retired original Inspector receipt cannot advance the guide")
+        XCTAssertEqual(instructions.count, 1, "The same window's root owns the blocked coach after Inspector removal")
+        XCTAssertTrue(app.buttons["otzaria-guided-tour-stop"].isHittable)
+        try requirePreservedOriginalWorkspace(original)
+        capture("guided-practice-single-original-inspector-owner")
+        app.buttons["otzaria-guided-tour-stop"].tap()
+        XCTAssertTrue(blocked.waitForNonExistence(timeout: 10))
     }
 
     @MainActor private func requireGuideStep(_ destination: String, presentation: String = "currentTab",

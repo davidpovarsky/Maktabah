@@ -1,0 +1,1721 @@
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:16:60: error: cannot find type 'PlatformFont' in scope
+ 14 | 
+ 15 | extension ReusableFunc {
+ 16 |     static func bundledArabicFont(ofSize size: CGFloat) -> PlatformFont {
+    |                                                            `- error: cannot find type 'PlatformFont' in scope
+ 17 |         PlatformFont(name: "KFGQPCUthmanTahaNaskh", size: size)
+ 18 |             ?? PlatformFont.systemFont(ofSize: size)
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:123:62: error: cannot find type 'CellIViewIdentifier' in scope
+121 |     // MARK: - TABLEVIEW
+122 | 
+123 |     static func registerNib(tableView: NSTableView, nibName: CellIViewIdentifier, cellIdentifier: CellIViewIdentifier) {
+    |                                                              `- error: cannot find type 'CellIViewIdentifier' in scope
+124 |         if let folderNib = NSNib(nibNamed: nibName.rawValue, bundle: nil) {
+125 |             tableView.register(folderNib, forIdentifier: NSUserInterfaceItemIdentifier(rawValue: cellIdentifier.rawValue))
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:123:99: error: cannot find type 'CellIViewIdentifier' in scope
+121 |     // MARK: - TABLEVIEW
+122 | 
+123 |     static func registerNib(tableView: NSTableView, nibName: CellIViewIdentifier, cellIdentifier: CellIViewIdentifier) {
+    |                                                                                                   `- error: cannot find type 'CellIViewIdentifier' in scope
+124 |         if let folderNib = NSNib(nibNamed: nibName.rawValue, bundle: nil) {
+125 |             tableView.register(folderNib, forIdentifier: NSUserInterfaceItemIdentifier(rawValue: cellIdentifier.rawValue))
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:17:9: error: cannot find 'PlatformFont' in scope
+ 15 | extension ReusableFunc {
+ 16 |     static func bundledArabicFont(ofSize size: CGFloat) -> PlatformFont {
+ 17 |         PlatformFont(name: "KFGQPCUthmanTahaNaskh", size: size)
+    |         `- error: cannot find 'PlatformFont' in scope
+ 18 |             ?? PlatformFont.systemFont(ofSize: size)
+ 19 |     }
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:18:16: error: cannot find 'PlatformFont' in scope
+ 16 |     static func bundledArabicFont(ofSize size: CGFloat) -> PlatformFont {
+ 17 |         PlatformFont(name: "KFGQPCUthmanTahaNaskh", size: size)
+ 18 |             ?? PlatformFont.systemFont(ofSize: size)
+    |                `- error: cannot find 'PlatformFont' in scope
+ 19 |     }
+ 20 | 
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:18:13: error: no '??' candidates produce the expected contextual result type '_'
+ 16 |     static func bundledArabicFont(ofSize size: CGFloat) -> PlatformFont {
+ 17 |         PlatformFont(name: "KFGQPCUthmanTahaNaskh", size: size)
+ 18 |             ?? PlatformFont.systemFont(ofSize: size)
+    |             `- error: no '??' candidates produce the expected contextual result type '_'
+ 19 |     }
+ 20 | 
+
+Swift.??:1:13: note: '??' produces '_', not the expected contextual result type '_'
+1 | public func ?? <T>(optional: consuming T?, defaultValue: @autoclosure () throws -> T) rethrows -> T where T : ~Copyable
+  |             |- note: '??' produces '_', not the expected contextual result type '_'
+  |             `- note: '??' produces 'T', not the expected contextual result type '_'
+
+Swift.??:1:13: note: '??' produces 'T?', not the expected contextual result type '_'
+1 | public func ?? <T>(optional: consuming T?, defaultValue: @autoclosure () throws -> T?) rethrows -> T? where T : ~Copyable
+  |             `- note: '??' produces 'T?', not the expected contextual result type '_'
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:27:46: warning: main actor-isolated property 'cell' can not be referenced from a nonisolated context
+ 20 | 
+ 21 |     #if os(macOS)
+ 22 |     static func setupSearchField(
+    |                 `- note: add '@MainActor' to make static method 'setupSearchField(_:systemSymbolName:)' part of global actor 'MainActor'
+ 23 |         _ searchField: NSSearchField,
+ 24 |         systemSymbolName: String = "line.3.horizontal.decrease.circle"
+ 25 |     ) {
+ 26 |         // Asumsikan 'searchField' adalah instance dari NSSearchField Anda
+ 27 |         if let searchFieldCell = searchField.cell as? NSSearchFieldCell {
+    |                                              `- warning: main actor-isolated property 'cell' can not be referenced from a nonisolated context
+ 28 |             if let searchButton = searchFieldCell.searchButtonCell {
+ 29 |                 // 1. Buat NSImage baru untuk ikon yang diinginkan
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSControl.h:128:47: note: property declared here
+126 | @property (class, nullable) Class cellClass;
+127 | 
+128 | @property (nullable, strong) __kindof NSCell *cell;
+    |                                               `- note: property declared here
+129 | 
+130 | - (nullable __kindof NSCell *)selectedCell;
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:28:51: warning: main actor-isolated property 'searchButtonCell' can not be referenced from a nonisolated context
+ 20 | 
+ 21 |     #if os(macOS)
+ 22 |     static func setupSearchField(
+    |                 `- note: add '@MainActor' to make static method 'setupSearchField(_:systemSymbolName:)' part of global actor 'MainActor'
+ 23 |         _ searchField: NSSearchField,
+ 24 |         systemSymbolName: String = "line.3.horizontal.decrease.circle"
+    :
+ 26 |         // Asumsikan 'searchField' adalah instance dari NSSearchField Anda
+ 27 |         if let searchFieldCell = searchField.cell as? NSSearchFieldCell {
+ 28 |             if let searchButton = searchFieldCell.searchButtonCell {
+    |                                                   `- warning: main actor-isolated property 'searchButtonCell' can not be referenced from a nonisolated context
+ 29 |                 // 1. Buat NSImage baru untuk ikon yang diinginkan
+ 30 |                 let customImage = NSImage(systemSymbolName: systemSymbolName, accessibilityDescription: .none)
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSSearchFieldCell.h:38:44: note: property declared here
+36 | - (instancetype)initImageCell:(nullable NSImage *)image NS_UNAVAILABLE;
+37 | 
+38 | @property (nullable, strong) NSButtonCell *searchButtonCell;
+   |                                            `- note: property declared here
+39 |     // can modify, set or cancel search button.
+40 | 
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:33:30: warning: main actor-isolated property 'image' can not be mutated from a nonisolated context
+ 20 | 
+ 21 |     #if os(macOS)
+ 22 |     static func setupSearchField(
+    |                 `- note: add '@MainActor' to make static method 'setupSearchField(_:systemSymbolName:)' part of global actor 'MainActor'
+ 23 |         _ searchField: NSSearchField,
+ 24 |         systemSymbolName: String = "line.3.horizontal.decrease.circle"
+    :
+ 31 | 
+ 32 |                 // 2. Setel NSImage baru ke searchButtonCell
+ 33 |                 searchButton.image = customImage
+    |                              `- warning: main actor-isolated property 'image' can not be mutated from a nonisolated context
+ 34 | 
+ 35 |                 // Pilihan: Jika Anda ingin gambar yang sama untuk status alternatif (misalnya, saat ditekan),
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSCell.h:149:39: note: mutation of this property is only permitted within the actor
+147 | - (void)takeObjectValueFrom:(nullable id)sender;
+148 | - (void)takeIntegerValueFrom:(nullable id)sender API_AVAILABLE(macos(10.5));
+149 | @property (nullable, strong) NSImage *image;
+    |                                       `- note: mutation of this property is only permitted within the actor
+150 | @property NSControlSize controlSize;
+151 | @property (nullable, strong) id representedObject;
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:37:30: warning: main actor-isolated property 'alternateImage' can not be mutated from a nonisolated context
+ 20 | 
+ 21 |     #if os(macOS)
+ 22 |     static func setupSearchField(
+    |                 `- note: add '@MainActor' to make static method 'setupSearchField(_:systemSymbolName:)' part of global actor 'MainActor'
+ 23 |         _ searchField: NSSearchField,
+ 24 |         systemSymbolName: String = "line.3.horizontal.decrease.circle"
+    :
+ 35 |                 // Pilihan: Jika Anda ingin gambar yang sama untuk status alternatif (misalnya, saat ditekan),
+ 36 |                 // Anda juga dapat menyetel properti alternateImage.
+ 37 |                 searchButton.alternateImage = customImage
+    |                              `- warning: main actor-isolated property 'alternateImage' can not be mutated from a nonisolated context
+ 38 |             }
+ 39 |         }
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSButtonCell.h:99:39: note: mutation of this property is only permitted within the actor
+ 97 | @property (copy) NSAttributedString *attributedAlternateTitle;
+ 98 | 
+ 99 | @property (nullable, strong) NSImage *alternateImage;
+    |                                       `- note: mutation of this property is only permitted within the actor
+100 | @property NSCellImagePosition imagePosition;
+101 | @property NSImageScaling imageScaling API_AVAILABLE(macos(10.5));
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:48:35: warning: main actor-isolated property 'recentSearches' can not be referenced from a nonisolated context
+ 40 |     }
+ 41 | 
+ 42 |     static func updateBuiltInRecents(with newQuery: String, in searchField: NSSearchField) {
+    |                 `- note: add '@MainActor' to make static method 'updateBuiltInRecents(with:in:)' part of global actor 'MainActor'
+ 43 |         if newQuery.isEmpty { return }
+ 44 |         let maxRecents = 10
+    :
+ 46 | 
+ 47 |         // 1. Akses properti recentSearches bawaan
+ 48 |         var recents = searchField.recentSearches
+    |                                   `- warning: main actor-isolated property 'recentSearches' can not be referenced from a nonisolated context
+ 49 | 
+ 50 |         // 2. Terapkan Logika Penimpaan (LIFO - Last In, First Out)
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSSearchField.h:37:39: note: property declared here
+35 | 
+36 | /* if app wants to do custom search lists. will return empty array if no searches */
+37 | @property (copy) NSArray<NSString *> *recentSearches;
+   |                                       `- note: property declared here
+38 | 
+39 | /* must be set to use. default is nil which means no autosave. */
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:66:21: warning: main actor-isolated property 'recentSearches' can not be mutated from a nonisolated context
+ 40 |     }
+ 41 | 
+ 42 |     static func updateBuiltInRecents(with newQuery: String, in searchField: NSSearchField) {
+    |                 `- note: add '@MainActor' to make static method 'updateBuiltInRecents(with:in:)' part of global actor 'MainActor'
+ 43 |         if newQuery.isEmpty { return }
+ 44 |         let maxRecents = 10
+    :
+ 64 | 
+ 65 |         // 3. Simpan kembali ke properti, yang akan memicu penyimpanan di UserDefaults
+ 66 |         searchField.recentSearches = recents
+    |                     `- warning: main actor-isolated property 'recentSearches' can not be mutated from a nonisolated context
+ 67 |     }
+ 68 | 
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSSearchField.h:37:39: note: mutation of this property is only permitted within the actor
+35 | 
+36 | /* if app wants to do custom search lists. will return empty array if no searches */
+37 | @property (copy) NSArray<NSString *> *recentSearches;
+   |                                       `- note: mutation of this property is only permitted within the actor
+38 | 
+39 | /* must be set to use. default is nil which means no autosave. */
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:79:26: error: cannot find 'InitProgress' in scope
+ 77 | 
+ 78 |         // 2. Muat view controller dari XIB
+ 79 |         let progressVC = InitProgress(nibName: "InitProgress", bundle: nil)
+    |                          `- error: cannot find 'InitProgress' in scope
+ 80 |         let progressView = progressVC.view
+ 81 | 
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:74:23: warning: main actor-isolated property 'subviews' can not be referenced from a nonisolated context
+ 70 |     /// - Parameters:
+ 71 |     ///   - view: view yang akan bertindak sebagai induk untuk jendela yang akan ditambahkan sebagai child window.
+ 72 |     static func showProgressWindow(_ parentView: NSView) {
+    |                 `- note: add '@MainActor' to make static method 'showProgressWindow' part of global actor 'MainActor'
+ 73 |         // 1. Cek apakah view sudah ada untuk menghindari duplikasi
+ 74 |         if parentView.subviews.first(where: { $0.identifier?.rawValue == "ProgressOverlay" }) != nil {
+    |                       `- warning: main actor-isolated property 'subviews' can not be referenced from a nonisolated context
+ 75 |             return
+ 76 |         }
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSView.h:88:46: note: property declared here
+ 86 | @property (nullable, readonly, unsafe_unretained) NSWindow *window;
+ 87 | @property (nullable, readonly, unsafe_unretained) NSView *superview;
+ 88 | @property (copy) NSArray<__kindof NSView *> *subviews;
+    |                                              `- note: property declared here
+ 89 | - (BOOL)isDescendantOf:(NSView *)view;
+ 90 | - (nullable NSView *)ancestorSharedWithView:(NSView *)view;
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:74:50: warning: main actor-isolated property 'identifier' can not be referenced from a nonisolated context
+ 72 |     static func showProgressWindow(_ parentView: NSView) {
+ 73 |         // 1. Cek apakah view sudah ada untuk menghindari duplikasi
+ 74 |         if parentView.subviews.first(where: { $0.identifier?.rawValue == "ProgressOverlay" }) != nil {
+    |                                                  `- warning: main actor-isolated property 'identifier' can not be referenced from a nonisolated context
+ 75 |             return
+ 76 |         }
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSUserInterfaceItemIdentification.h:26:58: note: property declared here
+24 | The slash '/', backslash '\', and colon ':' characters are reserved and should not be used in identifiers.
+25 | */
+26 | @property (nullable, copy) NSUserInterfaceItemIdentifier identifier;
+   |                                                          `- note: property declared here
+27 | 
+28 | @end
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:117:20: error: type 'Logger' has no member 'app'
+115 |                 progressView.removeFromSuperview()
+116 |             }
+117 |             Logger.app.debug("Progress view removed from parent view")
+    |                    `- error: type 'Logger' has no member 'app'
+118 |         }
+119 |     }
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:103:45: warning: main actor-isolated property 'subviews' can not be referenced from a nonisolated context
+ 99 |     /// Fungsi untuk menutup jendela progress pemuatan atau pembaruan data.
+100 |     /// - Parameter parentWindow: Jendela induk (`NSWindow`) tempat jendela progres ditampilkan sebagai child window.
+101 |     static func closeProgressWindow(_ parentView: NSView) {
+    |                 `- note: add '@MainActor' to make static method 'closeProgressWindow' part of global actor 'MainActor'
+102 |         // Cari progressView di dalam parentView menggunakan identifier
+103 |         guard let progressView = parentView.subviews.first(where: { $0.identifier?.rawValue == "ProgressOverlay" }) else {
+    |                                             `- warning: main actor-isolated property 'subviews' can not be referenced from a nonisolated context
+104 |             return
+105 |         }
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSView.h:88:46: note: property declared here
+ 86 | @property (nullable, readonly, unsafe_unretained) NSWindow *window;
+ 87 | @property (nullable, readonly, unsafe_unretained) NSView *superview;
+ 88 | @property (copy) NSArray<__kindof NSView *> *subviews;
+    |                                              `- note: property declared here
+ 89 | - (BOOL)isDescendantOf:(NSView *)view;
+ 90 | - (nullable NSView *)ancestorSharedWithView:(NSView *)view;
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:103:72: warning: main actor-isolated property 'identifier' can not be referenced from a nonisolated context
+101 |     static func closeProgressWindow(_ parentView: NSView) {
+102 |         // Cari progressView di dalam parentView menggunakan identifier
+103 |         guard let progressView = parentView.subviews.first(where: { $0.identifier?.rawValue == "ProgressOverlay" }) else {
+    |                                                                        `- warning: main actor-isolated property 'identifier' can not be referenced from a nonisolated context
+104 |             return
+105 |         }
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSUserInterfaceItemIdentification.h:26:58: note: property declared here
+24 | The slash '/', backslash '\', and colon ':' characters are reserved and should not be used in identifiers.
+25 | */
+26 | @property (nullable, copy) NSUserInterfaceItemIdentifier identifier;
+   |                                                          `- note: property declared here
+27 | 
+28 | @end
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:127:20: error: type 'Logger' has no member 'app'
+125 |             tableView.register(folderNib, forIdentifier: NSUserInterfaceItemIdentifier(rawValue: cellIdentifier.rawValue))
+126 |         } else {
+127 |             Logger.app.error("couldnt register Nib \(cellIdentifier.rawValue, privacy: .public)")
+    |                    `- error: type 'Logger' has no member 'app'
+128 |         }
+129 |     }
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:134:17: warning: call to main actor-isolated initializer 'init(contentRect:styleMask:backing:defer:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+131 |     // MARK: - WINDOW
+132 | 
+133 |     static func makeTitlelessWindow(contentView: NSView, size: NSSize) -> NSWindow {
+    |                 `- note: add '@MainActor' to make static method 'makeTitlelessWindow(contentView:size:)' part of global actor 'MainActor'
+134 |         let w = NSWindow(
+    |                 `- warning: call to main actor-isolated initializer 'init(contentRect:styleMask:backing:defer:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+135 |             contentRect: NSRect(origin: .zero, size: size),
+136 |             styleMask: [.titled, .fullSizeContentView],
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSWindow.h:293:1: note: calls to initializer 'init(contentRect:styleMask:backing:defer:)' from outside of its actor context are implicitly asynchronous
+ 291 | - (NSRect)contentRectForFrameRect:(NSRect)frameRect;
+ 292 | 
+ 293 | - (instancetype)initWithContentRect:(NSRect)contentRect styleMask:(NSWindowStyleMask)style backing:(NSBackingStoreType)backingStoreType defer:(BOOL)flag NS_DESIGNATED_INITIALIZER;
+     | |- note: calls to initializer 'init(contentRect:styleMask:backing:defer:)' from outside of its actor context are implicitly asynchronous
+     | `- note: main actor isolation inferred from inheritance from class 'NSResponder'
+ 294 | - (instancetype)initWithContentRect:(NSRect)contentRect styleMask:(NSWindowStyleMask)style backing:(NSBackingStoreType)backingStoreType defer:(BOOL)flag screen:(nullable NSScreen *)screen;
+ 295 | - (instancetype)initWithCoder:(NSCoder *)coder NS_UNAVAILABLE; // Use initWithContentRect:. This method will throw an exception for coders that support allowsKeyedCoding, and is only available for compatibility with non keyed coding.
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:140:11: warning: main actor-isolated property 'contentView' can not be mutated from a nonisolated context
+131 |     // MARK: - WINDOW
+132 | 
+133 |     static func makeTitlelessWindow(contentView: NSView, size: NSSize) -> NSWindow {
+    |                 `- note: add '@MainActor' to make static method 'makeTitlelessWindow(contentView:size:)' part of global actor 'MainActor'
+134 |         let w = NSWindow(
+135 |             contentRect: NSRect(origin: .zero, size: size),
+    :
+138 |             defer: false
+139 |         )
+140 |         w.contentView = contentView
+    |           `- warning: main actor-isolated property 'contentView' can not be mutated from a nonisolated context
+141 |         w.titlebarAppearsTransparent = true
+142 |         w.isMovableByWindowBackground = true
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSWindow.h:337:47: note: mutation of this property is only permitted within the actor
+ 335 | - (void)setTitleWithRepresentedFilename:(NSString *)filename;
+ 336 | @property (getter=isExcludedFromWindowsMenu) BOOL excludedFromWindowsMenu;
+ 337 | @property (nullable, strong) __kindof NSView *contentView;
+     |                                               `- note: mutation of this property is only permitted within the actor
+ 338 | @property (nullable, weak) id<NSWindowDelegate> delegate;
+ 339 | @property (readonly) NSInteger windowNumber;
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:141:11: warning: main actor-isolated property 'titlebarAppearsTransparent' can not be mutated from a nonisolated context
+131 |     // MARK: - WINDOW
+132 | 
+133 |     static func makeTitlelessWindow(contentView: NSView, size: NSSize) -> NSWindow {
+    |                 `- note: add '@MainActor' to make static method 'makeTitlelessWindow(contentView:size:)' part of global actor 'MainActor'
+134 |         let w = NSWindow(
+135 |             contentRect: NSRect(origin: .zero, size: size),
+    :
+139 |         )
+140 |         w.contentView = contentView
+141 |         w.titlebarAppearsTransparent = true
+    |           `- warning: main actor-isolated property 'titlebarAppearsTransparent' can not be mutated from a nonisolated context
+142 |         w.isMovableByWindowBackground = true
+143 |         w.isOpaque = false
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSWindow.h:309:16: note: mutation of this property is only permitted within the actor
+ 307 | 
+ 308 | /// When \c YES, the titlebar doesn't draw its background, allowing all buttons to show through, and "click through" to happen. In general, this is only useful when \c NSFullSizeContentViewWindowMask is set.
+ 309 | @property BOOL titlebarAppearsTransparent API_AVAILABLE(macos(10.10));
+     |                `- note: mutation of this property is only permitted within the actor
+ 310 | 
+ 311 | /// Specifies how the titlebar area of the window should appear when the window displays an NSToolbar
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:142:11: warning: main actor-isolated property 'isMovableByWindowBackground' can not be mutated from a nonisolated context
+131 |     // MARK: - WINDOW
+132 | 
+133 |     static func makeTitlelessWindow(contentView: NSView, size: NSSize) -> NSWindow {
+    |                 `- note: add '@MainActor' to make static method 'makeTitlelessWindow(contentView:size:)' part of global actor 'MainActor'
+134 |         let w = NSWindow(
+135 |             contentRect: NSRect(origin: .zero, size: size),
+    :
+140 |         w.contentView = contentView
+141 |         w.titlebarAppearsTransparent = true
+142 |         w.isMovableByWindowBackground = true
+    |           `- warning: main actor-isolated property 'isMovableByWindowBackground' can not be mutated from a nonisolated context
+143 |         w.isOpaque = false
+144 |         w.backgroundColor = .clear
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSWindow.h:414:53: note: mutation of this property is only permitted within the actor
+ 412 | @property (getter=isMovable) BOOL movable API_AVAILABLE(macos(10.6));
+ 413 | 
+ 414 | @property (getter=isMovableByWindowBackground) BOOL movableByWindowBackground;
+     |                                                     `- note: mutation of this property is only permitted within the actor
+ 415 | 
+ 416 | @property BOOL hidesOnDeactivate;
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:143:11: warning: main actor-isolated property 'isOpaque' can not be mutated from a nonisolated context
+131 |     // MARK: - WINDOW
+132 | 
+133 |     static func makeTitlelessWindow(contentView: NSView, size: NSSize) -> NSWindow {
+    |                 `- note: add '@MainActor' to make static method 'makeTitlelessWindow(contentView:size:)' part of global actor 'MainActor'
+134 |         let w = NSWindow(
+135 |             contentRect: NSRect(origin: .zero, size: size),
+    :
+141 |         w.titlebarAppearsTransparent = true
+142 |         w.isMovableByWindowBackground = true
+143 |         w.isOpaque = false
+    |           `- warning: main actor-isolated property 'isOpaque' can not be mutated from a nonisolated context
+144 |         w.backgroundColor = .clear
+145 |         w.hasShadow = true
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSWindow.h:517:34: note: mutation of this property is only permitted within the actor
+ 515 | - (void)invalidateShadow;
+ 516 | @property CGFloat alphaValue;
+ 517 | @property (getter=isOpaque) BOOL opaque;
+     |                                  `- note: mutation of this property is only permitted within the actor
+ 518 | 
+ 519 | 
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:144:11: warning: main actor-isolated property 'backgroundColor' can not be mutated from a nonisolated context
+131 |     // MARK: - WINDOW
+132 | 
+133 |     static func makeTitlelessWindow(contentView: NSView, size: NSSize) -> NSWindow {
+    |                 `- note: add '@MainActor' to make static method 'makeTitlelessWindow(contentView:size:)' part of global actor 'MainActor'
+134 |         let w = NSWindow(
+135 |             contentRect: NSRect(origin: .zero, size: size),
+    :
+142 |         w.isMovableByWindowBackground = true
+143 |         w.isOpaque = false
+144 |         w.backgroundColor = .clear
+    |           `- warning: main actor-isolated property 'backgroundColor' can not be mutated from a nonisolated context
+145 |         w.hasShadow = true
+146 |         w.titleVisibility = .hidden
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSWindow.h:401:44: note: mutation of this property is only permitted within the actor
+ 399 | - (BOOL)tryToPerform:(SEL)action with:(nullable id)object;
+ 400 | - (nullable id)validRequestorForSendType:(nullable NSPasteboardType)sendType returnType:(nullable NSPasteboardType)returnType;
+ 401 | @property (null_resettable, copy) NSColor *backgroundColor;
+     |                                            `- note: mutation of this property is only permitted within the actor
+ 402 | 
+ 403 | /* Indicates the thickness of a given border of the window. NSMinYEdge is the bottom edge of the window, while NSMaxYEdge is the top edge of the window. This method may throw an exception for values that don't apply to the current window styleMask; specifically, passing NSMaxYEdge for a non-textured window will always raise. The contentBorder does not include the titlebar or toolbar.
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:145:11: warning: main actor-isolated property 'hasShadow' can not be mutated from a nonisolated context
+131 |     // MARK: - WINDOW
+132 | 
+133 |     static func makeTitlelessWindow(contentView: NSView, size: NSSize) -> NSWindow {
+    |                 `- note: add '@MainActor' to make static method 'makeTitlelessWindow(contentView:size:)' part of global actor 'MainActor'
+134 |         let w = NSWindow(
+135 |             contentRect: NSRect(origin: .zero, size: size),
+    :
+143 |         w.isOpaque = false
+144 |         w.backgroundColor = .clear
+145 |         w.hasShadow = true
+    |           `- warning: main actor-isolated property 'hasShadow' can not be mutated from a nonisolated context
+146 |         w.titleVisibility = .hidden
+147 |         w.isReleasedWhenClosed = false
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSWindow.h:514:16: note: mutation of this property is only permitted within the actor
+ 512 | @property (nullable, readonly, strong) NSScreen *deepestScreen;
+ 513 | 
+ 514 | @property BOOL hasShadow;
+     |                `- note: mutation of this property is only permitted within the actor
+ 515 | - (void)invalidateShadow;
+ 516 | @property CGFloat alphaValue;
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:146:11: warning: main actor-isolated property 'titleVisibility' can not be mutated from a nonisolated context
+131 |     // MARK: - WINDOW
+132 | 
+133 |     static func makeTitlelessWindow(contentView: NSView, size: NSSize) -> NSWindow {
+    |                 `- note: add '@MainActor' to make static method 'makeTitlelessWindow(contentView:size:)' part of global actor 'MainActor'
+134 |         let w = NSWindow(
+135 |             contentRect: NSRect(origin: .zero, size: size),
+    :
+144 |         w.backgroundColor = .clear
+145 |         w.hasShadow = true
+146 |         w.titleVisibility = .hidden
+    |           `- warning: main actor-isolated property 'titleVisibility' can not be mutated from a nonisolated context
+147 |         w.isReleasedWhenClosed = false
+148 |         w.standardWindowButton(.closeButton)?.isHidden = true
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSWindow.h:306:35: note: mutation of this property is only permitted within the actor
+ 304 | 
+ 305 | /// See the enum values for how this property works.
+ 306 | @property NSWindowTitleVisibility titleVisibility API_AVAILABLE(macos(10.10)); // Default value is NSWindowTitleVisible
+     |                                   `- note: mutation of this property is only permitted within the actor
+ 307 | 
+ 308 | /// When \c YES, the titlebar doesn't draw its background, allowing all buttons to show through, and "click through" to happen. In general, this is only useful when \c NSFullSizeContentViewWindowMask is set.
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:147:11: warning: main actor-isolated property 'isReleasedWhenClosed' can not be mutated from a nonisolated context
+131 |     // MARK: - WINDOW
+132 | 
+133 |     static func makeTitlelessWindow(contentView: NSView, size: NSSize) -> NSWindow {
+    |                 `- note: add '@MainActor' to make static method 'makeTitlelessWindow(contentView:size:)' part of global actor 'MainActor'
+134 |         let w = NSWindow(
+135 |             contentRect: NSRect(origin: .zero, size: size),
+    :
+145 |         w.hasShadow = true
+146 |         w.titleVisibility = .hidden
+147 |         w.isReleasedWhenClosed = false
+    |           `- warning: main actor-isolated property 'isReleasedWhenClosed' can not be mutated from a nonisolated context
+148 |         w.standardWindowButton(.closeButton)?.isHidden = true
+149 |         w.standardWindowButton(.miniaturizeButton)?.isHidden = true
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSWindow.h:393:46: note: mutation of this property is only permitted within the actor
+ 391 | @property (readonly) NSEventModifierFlags resizeFlags;
+ 392 | - (void)close;
+ 393 | @property (getter=isReleasedWhenClosed) BOOL releasedWhenClosed;
+     |                                              `- note: mutation of this property is only permitted within the actor
+ 394 | - (void)miniaturize:(nullable id)sender;
+ 395 | - (void)deminiaturize:(nullable id)sender;
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:148:47: warning: main actor-isolated property 'isHidden' can not be mutated from a nonisolated context
+131 |     // MARK: - WINDOW
+132 | 
+133 |     static func makeTitlelessWindow(contentView: NSView, size: NSSize) -> NSWindow {
+    |                 `- note: add '@MainActor' to make static method 'makeTitlelessWindow(contentView:size:)' part of global actor 'MainActor'
+134 |         let w = NSWindow(
+135 |             contentRect: NSRect(origin: .zero, size: size),
+    :
+146 |         w.titleVisibility = .hidden
+147 |         w.isReleasedWhenClosed = false
+148 |         w.standardWindowButton(.closeButton)?.isHidden = true
+    |                                               `- warning: main actor-isolated property 'isHidden' can not be mutated from a nonisolated context
+149 |         w.standardWindowButton(.miniaturizeButton)?.isHidden = true
+150 |         w.standardWindowButton(.zoomButton)?.isHidden = true
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSView.h:92:34: note: mutation of this property is only permitted within the actor
+ 90 | - (nullable NSView *)ancestorSharedWithView:(NSView *)view;
+ 91 | @property (nullable, readonly, assign) NSView *opaqueAncestor;
+ 92 | @property (getter=isHidden) BOOL hidden;
+    |                                  `- note: mutation of this property is only permitted within the actor
+ 93 | @property (getter=isHiddenOrHasHiddenAncestor, readonly) BOOL hiddenOrHasHiddenAncestor;
+ 94 | 
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:148:11: warning: call to main actor-isolated instance method 'standardWindowButton' in a synchronous nonisolated context [#ActorIsolatedCall]
+131 |     // MARK: - WINDOW
+132 | 
+133 |     static func makeTitlelessWindow(contentView: NSView, size: NSSize) -> NSWindow {
+    |                 `- note: add '@MainActor' to make static method 'makeTitlelessWindow(contentView:size:)' part of global actor 'MainActor'
+134 |         let w = NSWindow(
+135 |             contentRect: NSRect(origin: .zero, size: size),
+    :
+146 |         w.titleVisibility = .hidden
+147 |         w.isReleasedWhenClosed = false
+148 |         w.standardWindowButton(.closeButton)?.isHidden = true
+    |           `- warning: call to main actor-isolated instance method 'standardWindowButton' in a synchronous nonisolated context [#ActorIsolatedCall]
+149 |         w.standardWindowButton(.miniaturizeButton)?.isHidden = true
+150 |         w.standardWindowButton(.zoomButton)?.isHidden = true
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSWindow.h:606:1: note: calls to instance method 'standardWindowButton' from outside of its actor context are implicitly asynchronous
+ 604 | 
+ 605 | + (nullable NSButton *)standardWindowButton:(NSWindowButton)b forStyleMask:(NSWindowStyleMask)styleMask;
+ 606 | - (nullable NSButton *)standardWindowButton:(NSWindowButton)b;
+     | |- note: calls to instance method 'standardWindowButton' from outside of its actor context are implicitly asynchronous
+     | `- note: main actor isolation inferred from inheritance from class 'NSResponder'
+ 607 | 
+ 608 | - (void)addChildWindow:(NSWindow *)childWin ordered:(NSWindowOrderingMode)place;
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:149:53: warning: main actor-isolated property 'isHidden' can not be mutated from a nonisolated context
+131 |     // MARK: - WINDOW
+132 | 
+133 |     static func makeTitlelessWindow(contentView: NSView, size: NSSize) -> NSWindow {
+    |                 `- note: add '@MainActor' to make static method 'makeTitlelessWindow(contentView:size:)' part of global actor 'MainActor'
+134 |         let w = NSWindow(
+135 |             contentRect: NSRect(origin: .zero, size: size),
+    :
+147 |         w.isReleasedWhenClosed = false
+148 |         w.standardWindowButton(.closeButton)?.isHidden = true
+149 |         w.standardWindowButton(.miniaturizeButton)?.isHidden = true
+    |                                                     `- warning: main actor-isolated property 'isHidden' can not be mutated from a nonisolated context
+150 |         w.standardWindowButton(.zoomButton)?.isHidden = true
+151 |         return w
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSView.h:92:34: note: mutation of this property is only permitted within the actor
+ 90 | - (nullable NSView *)ancestorSharedWithView:(NSView *)view;
+ 91 | @property (nullable, readonly, assign) NSView *opaqueAncestor;
+ 92 | @property (getter=isHidden) BOOL hidden;
+    |                                  `- note: mutation of this property is only permitted within the actor
+ 93 | @property (getter=isHiddenOrHasHiddenAncestor, readonly) BOOL hiddenOrHasHiddenAncestor;
+ 94 | 
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:149:11: warning: call to main actor-isolated instance method 'standardWindowButton' in a synchronous nonisolated context [#ActorIsolatedCall]
+131 |     // MARK: - WINDOW
+132 | 
+133 |     static func makeTitlelessWindow(contentView: NSView, size: NSSize) -> NSWindow {
+    |                 `- note: add '@MainActor' to make static method 'makeTitlelessWindow(contentView:size:)' part of global actor 'MainActor'
+134 |         let w = NSWindow(
+135 |             contentRect: NSRect(origin: .zero, size: size),
+    :
+147 |         w.isReleasedWhenClosed = false
+148 |         w.standardWindowButton(.closeButton)?.isHidden = true
+149 |         w.standardWindowButton(.miniaturizeButton)?.isHidden = true
+    |           `- warning: call to main actor-isolated instance method 'standardWindowButton' in a synchronous nonisolated context [#ActorIsolatedCall]
+150 |         w.standardWindowButton(.zoomButton)?.isHidden = true
+151 |         return w
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSWindow.h:606:1: note: calls to instance method 'standardWindowButton' from outside of its actor context are implicitly asynchronous
+ 604 | 
+ 605 | + (nullable NSButton *)standardWindowButton:(NSWindowButton)b forStyleMask:(NSWindowStyleMask)styleMask;
+ 606 | - (nullable NSButton *)standardWindowButton:(NSWindowButton)b;
+     | |- note: calls to instance method 'standardWindowButton' from outside of its actor context are implicitly asynchronous
+     | `- note: main actor isolation inferred from inheritance from class 'NSResponder'
+ 607 | 
+ 608 | - (void)addChildWindow:(NSWindow *)childWin ordered:(NSWindowOrderingMode)place;
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:150:46: warning: main actor-isolated property 'isHidden' can not be mutated from a nonisolated context
+131 |     // MARK: - WINDOW
+132 | 
+133 |     static func makeTitlelessWindow(contentView: NSView, size: NSSize) -> NSWindow {
+    |                 `- note: add '@MainActor' to make static method 'makeTitlelessWindow(contentView:size:)' part of global actor 'MainActor'
+134 |         let w = NSWindow(
+135 |             contentRect: NSRect(origin: .zero, size: size),
+    :
+148 |         w.standardWindowButton(.closeButton)?.isHidden = true
+149 |         w.standardWindowButton(.miniaturizeButton)?.isHidden = true
+150 |         w.standardWindowButton(.zoomButton)?.isHidden = true
+    |                                              `- warning: main actor-isolated property 'isHidden' can not be mutated from a nonisolated context
+151 |         return w
+152 |     }
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSView.h:92:34: note: mutation of this property is only permitted within the actor
+ 90 | - (nullable NSView *)ancestorSharedWithView:(NSView *)view;
+ 91 | @property (nullable, readonly, assign) NSView *opaqueAncestor;
+ 92 | @property (getter=isHidden) BOOL hidden;
+    |                                  `- note: mutation of this property is only permitted within the actor
+ 93 | @property (getter=isHiddenOrHasHiddenAncestor, readonly) BOOL hiddenOrHasHiddenAncestor;
+ 94 | 
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:150:11: warning: call to main actor-isolated instance method 'standardWindowButton' in a synchronous nonisolated context [#ActorIsolatedCall]
+131 |     // MARK: - WINDOW
+132 | 
+133 |     static func makeTitlelessWindow(contentView: NSView, size: NSSize) -> NSWindow {
+    |                 `- note: add '@MainActor' to make static method 'makeTitlelessWindow(contentView:size:)' part of global actor 'MainActor'
+134 |         let w = NSWindow(
+135 |             contentRect: NSRect(origin: .zero, size: size),
+    :
+148 |         w.standardWindowButton(.closeButton)?.isHidden = true
+149 |         w.standardWindowButton(.miniaturizeButton)?.isHidden = true
+150 |         w.standardWindowButton(.zoomButton)?.isHidden = true
+    |           `- warning: call to main actor-isolated instance method 'standardWindowButton' in a synchronous nonisolated context [#ActorIsolatedCall]
+151 |         return w
+152 |     }
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSWindow.h:606:1: note: calls to instance method 'standardWindowButton' from outside of its actor context are implicitly asynchronous
+ 604 | 
+ 605 | + (nullable NSButton *)standardWindowButton:(NSWindowButton)b forStyleMask:(NSWindowStyleMask)styleMask;
+ 606 | - (nullable NSButton *)standardWindowButton:(NSWindowButton)b;
+     | |- note: calls to instance method 'standardWindowButton' from outside of its actor context are implicitly asynchronous
+     | `- note: main actor isolation inferred from inheritance from class 'NSResponder'
+ 607 | 
+ 608 | - (void)addChildWindow:(NSWindow *)childWin ordered:(NSWindowOrderingMode)place;
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:161:22: warning: call to main actor-isolated initializer 'init(contentRect:styleMask:backing:defer:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+152 |     }
+153 | 
+154 |     static func makeWindow(
+    |                 `- note: add '@MainActor' to make static method 'makeWindow(contentView:styleMask:size:title:centered:)' part of global actor 'MainActor'
+155 |         contentView: NSView,
+156 |         styleMask: NSWindow.StyleMask,
+    :
+159 |         centered: Bool = true
+160 |     ) -> NSWindow {
+161 |         let window = NSWindow(
+    |                      `- warning: call to main actor-isolated initializer 'init(contentRect:styleMask:backing:defer:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+162 |             contentRect: contentView.frame,
+163 |             styleMask: styleMask,
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSWindow.h:293:1: note: calls to initializer 'init(contentRect:styleMask:backing:defer:)' from outside of its actor context are implicitly asynchronous
+ 291 | - (NSRect)contentRectForFrameRect:(NSRect)frameRect;
+ 292 | 
+ 293 | - (instancetype)initWithContentRect:(NSRect)contentRect styleMask:(NSWindowStyleMask)style backing:(NSBackingStoreType)backingStoreType defer:(BOOL)flag NS_DESIGNATED_INITIALIZER;
+     | |- note: calls to initializer 'init(contentRect:styleMask:backing:defer:)' from outside of its actor context are implicitly asynchronous
+     | `- note: main actor isolation inferred from inheritance from class 'NSResponder'
+ 294 | - (instancetype)initWithContentRect:(NSRect)contentRect styleMask:(NSWindowStyleMask)style backing:(NSBackingStoreType)backingStoreType defer:(BOOL)flag screen:(nullable NSScreen *)screen;
+ 295 | - (instancetype)initWithCoder:(NSCoder *)coder NS_UNAVAILABLE; // Use initWithContentRect:. This method will throw an exception for coders that support allowsKeyedCoding, and is only available for compatibility with non keyed coding.
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:162:38: warning: main actor-isolated property 'frame' can not be referenced from a nonisolated context
+152 |     }
+153 | 
+154 |     static func makeWindow(
+    |                 `- note: add '@MainActor' to make static method 'makeWindow(contentView:styleMask:size:title:centered:)' part of global actor 'MainActor'
+155 |         contentView: NSView,
+156 |         styleMask: NSWindow.StyleMask,
+    :
+160 |     ) -> NSWindow {
+161 |         let window = NSWindow(
+162 |             contentRect: contentView.frame,
+    |                                      `- warning: main actor-isolated property 'frame' can not be referenced from a nonisolated context
+163 |             styleMask: styleMask,
+164 |             backing: .buffered,
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSView.h:129:18: note: property declared here
+127 | - (void)setFrameOrigin:(NSPoint)newOrigin;
+128 | - (void)setFrameSize:(NSSize)newSize;
+129 | @property NSRect frame;
+    |                  `- note: property declared here
+130 | @property CGFloat frameRotation;
+131 | @property CGFloat frameCenterRotation API_AVAILABLE(macos(10.5));
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:168:16: warning: main actor-isolated property 'title' can not be mutated from a nonisolated context
+152 |     }
+153 | 
+154 |     static func makeWindow(
+    |                 `- note: add '@MainActor' to make static method 'makeWindow(contentView:styleMask:size:title:centered:)' part of global actor 'MainActor'
+155 |         contentView: NSView,
+156 |         styleMask: NSWindow.StyleMask,
+    :
+166 |         )
+167 | 
+168 |         window.title = title
+    |                `- warning: main actor-isolated property 'title' can not be mutated from a nonisolated context
+169 |         window.contentView = contentView
+170 |         window.isReleasedWhenClosed = false
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSWindow.h:297:28: note: mutation of this property is only permitted within the actor
+ 295 | - (instancetype)initWithCoder:(NSCoder *)coder NS_UNAVAILABLE; // Use initWithContentRect:. This method will throw an exception for coders that support allowsKeyedCoding, and is only available for compatibility with non keyed coding.
+ 296 | 
+ 297 | @property (copy) NSString *title;
+     |                            `- note: mutation of this property is only permitted within the actor
+ 298 | 
+ 299 | /*!
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:169:16: warning: main actor-isolated property 'contentView' can not be mutated from a nonisolated context
+152 |     }
+153 | 
+154 |     static func makeWindow(
+    |                 `- note: add '@MainActor' to make static method 'makeWindow(contentView:styleMask:size:title:centered:)' part of global actor 'MainActor'
+155 |         contentView: NSView,
+156 |         styleMask: NSWindow.StyleMask,
+    :
+167 | 
+168 |         window.title = title
+169 |         window.contentView = contentView
+    |                `- warning: main actor-isolated property 'contentView' can not be mutated from a nonisolated context
+170 |         window.isReleasedWhenClosed = false
+171 |         if centered { window.center() }
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSWindow.h:337:47: note: mutation of this property is only permitted within the actor
+ 335 | - (void)setTitleWithRepresentedFilename:(NSString *)filename;
+ 336 | @property (getter=isExcludedFromWindowsMenu) BOOL excludedFromWindowsMenu;
+ 337 | @property (nullable, strong) __kindof NSView *contentView;
+     |                                               `- note: mutation of this property is only permitted within the actor
+ 338 | @property (nullable, weak) id<NSWindowDelegate> delegate;
+ 339 | @property (readonly) NSInteger windowNumber;
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:170:16: warning: main actor-isolated property 'isReleasedWhenClosed' can not be mutated from a nonisolated context
+152 |     }
+153 | 
+154 |     static func makeWindow(
+    |                 `- note: add '@MainActor' to make static method 'makeWindow(contentView:styleMask:size:title:centered:)' part of global actor 'MainActor'
+155 |         contentView: NSView,
+156 |         styleMask: NSWindow.StyleMask,
+    :
+168 |         window.title = title
+169 |         window.contentView = contentView
+170 |         window.isReleasedWhenClosed = false
+    |                `- warning: main actor-isolated property 'isReleasedWhenClosed' can not be mutated from a nonisolated context
+171 |         if centered { window.center() }
+172 | 
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSWindow.h:393:46: note: mutation of this property is only permitted within the actor
+ 391 | @property (readonly) NSEventModifierFlags resizeFlags;
+ 392 | - (void)close;
+ 393 | @property (getter=isReleasedWhenClosed) BOOL releasedWhenClosed;
+     |                                              `- note: mutation of this property is only permitted within the actor
+ 394 | - (void)miniaturize:(nullable id)sender;
+ 395 | - (void)deminiaturize:(nullable id)sender;
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:171:30: warning: call to main actor-isolated instance method 'center()' in a synchronous nonisolated context [#ActorIsolatedCall]
+152 |     }
+153 | 
+154 |     static func makeWindow(
+    |                 `- note: add '@MainActor' to make static method 'makeWindow(contentView:styleMask:size:title:centered:)' part of global actor 'MainActor'
+155 |         contentView: NSView,
+156 |         styleMask: NSWindow.StyleMask,
+    :
+169 |         window.contentView = contentView
+170 |         window.isReleasedWhenClosed = false
+171 |         if centered { window.center() }
+    |                              `- warning: call to main actor-isolated instance method 'center()' in a synchronous nonisolated context [#ActorIsolatedCall]
+172 | 
+173 |         return window
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSWindow.h:421:1: note: calls to instance method 'center()' from outside of its actor context are implicitly asynchronous
+ 419 | @property BOOL canHide;
+ 420 | 
+ 421 | - (void)center;
+     | |- note: calls to instance method 'center()' from outside of its actor context are implicitly asynchronous
+     | `- note: main actor isolation inferred from inheritance from class 'NSResponder'
+ 422 | - (void)makeKeyAndOrderFront:(nullable id)sender;
+ 423 | - (void)orderFront:(nullable id)sender;
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:198:21: warning: main actor-isolated property 'isHidden' can not be mutated from a nonisolated context
+189 |     }
+190 | 
+191 |     static func unhideSearchField(
+    |                 `- note: add '@MainActor' to make static method 'unhideSearchField(searchFieldIsHidden:searchField:scrollViewTopConstraint:)' part of global actor 'MainActor'
+192 |         searchFieldIsHidden: Bool,
+193 |         searchField: NSSearchField,
+    :
+196 |         let hide = searchFieldIsHidden
+197 | 
+198 |         searchField.isHidden = hide
+    |                     `- warning: main actor-isolated property 'isHidden' can not be mutated from a nonisolated context
+199 | 
+200 |         // 3. Buat Constraint yang Baru
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSView.h:92:34: note: mutation of this property is only permitted within the actor
+ 90 | - (nullable NSView *)ancestorSharedWithView:(NSView *)view;
+ 91 | @property (nullable, readonly, assign) NSView *opaqueAncestor;
+ 92 | @property (getter=isHidden) BOOL hidden;
+    |                                  `- note: mutation of this property is only permitted within the actor
+ 93 | @property (getter=isHiddenOrHasHiddenAncestor, readonly) BOOL hiddenOrHasHiddenAncestor;
+ 94 | 
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:204:25: warning: call to main actor-isolated instance method 'becomeFirstResponder()' in a synchronous nonisolated context [#ActorIsolatedCall]
+189 |     }
+190 | 
+191 |     static func unhideSearchField(
+    |                 `- note: add '@MainActor' to make static method 'unhideSearchField(searchFieldIsHidden:searchField:scrollViewTopConstraint:)' part of global actor 'MainActor'
+192 |         searchFieldIsHidden: Bool,
+193 |         searchField: NSSearchField,
+    :
+202 |             // KONDISI 1: TIDAK TERSEMBUNYI (Unhide)
+203 |             scrollViewTopConstraint.constant = 92
+204 |             searchField.becomeFirstResponder()
+    |                         `- warning: call to main actor-isolated instance method 'becomeFirstResponder()' in a synchronous nonisolated context [#ActorIsolatedCall]
+205 |         } else {
+206 |             // KONDISI 2: TERSEMBUNYI (Hide)
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSResponder.h:107:1: note: calls to instance method 'becomeFirstResponder()' from outside of its actor context are implicitly asynchronous
+105 | - (void)noResponderFor:(SEL)eventSelector;
+106 | @property (readonly) BOOL acceptsFirstResponder;
+107 | - (BOOL)becomeFirstResponder;
+    | `- note: calls to instance method 'becomeFirstResponder()' from outside of its actor context are implicitly asynchronous
+108 | - (BOOL)resignFirstResponder;
+109 | 
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:216:33: warning: call to main actor-isolated initializer 'init()' in a synchronous nonisolated context [#ActorIsolatedCall]
+213 | 
+214 |     #if os(macOS)
+215 |     static func helpSearchOpt(_ sender: NSButton) {
+    |                 `- note: add '@MainActor' to make static method 'helpSearchOpt' part of global actor 'MainActor'
+216 |         let searchHelpPopover = NSPopover()
+    |                                 `- warning: call to main actor-isolated initializer 'init()' in a synchronous nonisolated context [#ActorIsolatedCall]
+217 |         if searchHelpPopover.isShown {
+218 |             searchHelpPopover.close()
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSPopover.h:62:1: note: calls to initializer 'init()' from outside of its actor context are implicitly asynchronous
+ 60 | #endif
+ 61 | 
+ 62 | - (instancetype)init NS_DESIGNATED_INITIALIZER;
+    | |- note: calls to initializer 'init()' from outside of its actor context are implicitly asynchronous
+    | `- note: main actor isolation inferred from inheritance from class 'NSResponder'
+ 63 | - (nullable instancetype)initWithCoder:(NSCoder *)coder NS_DESIGNATED_INITIALIZER;
+ 64 |     
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:217:30: warning: main actor-isolated property 'isShown' can not be referenced from a nonisolated context
+213 | 
+214 |     #if os(macOS)
+215 |     static func helpSearchOpt(_ sender: NSButton) {
+    |                 `- note: add '@MainActor' to make static method 'helpSearchOpt' part of global actor 'MainActor'
+216 |         let searchHelpPopover = NSPopover()
+217 |         if searchHelpPopover.isShown {
+    |                              `- warning: main actor-isolated property 'isShown' can not be referenced from a nonisolated context
+218 |             searchHelpPopover.close()
+219 |             return
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSPopover.h:129:42: note: property declared here
+127 | /*  YES if the popover is being shown, NO otherwise. The popover is considered to be shown from the point when -showRelativeToRect:ofView:preferredEdge: is invoked until the popover is closed in response to an invocation of either -close or -performClose:.
+128 |  */
+129 | @property(readonly, getter=isShown) BOOL shown;
+    |                                          `- note: property declared here
+130 | 
+131 | /// Returns \c YES if the window is detached to an implicitly created detached window, \c NO otherwise. This method does not apply when the popover is detached to a window returned with \c -detachableWindowForPopover:.
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:218:31: warning: call to main actor-isolated instance method 'close()' in a synchronous nonisolated context [#ActorIsolatedCall]
+213 | 
+214 |     #if os(macOS)
+215 |     static func helpSearchOpt(_ sender: NSButton) {
+    |                 `- note: add '@MainActor' to make static method 'helpSearchOpt' part of global actor 'MainActor'
+216 |         let searchHelpPopover = NSPopover()
+217 |         if searchHelpPopover.isShown {
+218 |             searchHelpPopover.close()
+    |                               `- warning: call to main actor-isolated instance method 'close()' in a synchronous nonisolated context [#ActorIsolatedCall]
+219 |             return
+220 |         }
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSPopover.h:191:1: note: calls to instance method 'close()' from outside of its actor context are implicitly asynchronous
+189 | /*  Forces the popover to close without consulting its delegate.  Any popovers nested within the popovers will also receive a close message.  When a window is closed in response to the -close message being sent, all of its popovers will be closed.  The popover will animate out when closed (unless the animates property is set to NO).
+190 |  */
+191 | - (void)close;
+    | |- note: calls to instance method 'close()' from outside of its actor context are implicitly asynchronous
+    | `- note: main actor isolation inferred from inheritance from class 'NSResponder'
+192 | 
+193 | @end
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:222:27: warning: main actor-isolated property 'contentViewController' can not be mutated from a nonisolated context
+213 | 
+214 |     #if os(macOS)
+215 |     static func helpSearchOpt(_ sender: NSButton) {
+    |                 `- note: add '@MainActor' to make static method 'helpSearchOpt' part of global actor 'MainActor'
+216 |         let searchHelpPopover = NSPopover()
+217 |         if searchHelpPopover.isShown {
+    :
+220 |         }
+221 | 
+222 |         searchHelpPopover.contentViewController = createSearchHelpContentViewController()
+    |                           `- warning: main actor-isolated property 'contentViewController' can not be mutated from a nonisolated context
+223 |         searchHelpPopover.behavior = .transient
+224 |         searchHelpPopover.show(relativeTo: sender.bounds, of: sender, preferredEdge: .minX)
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSPopover.h:121:56: note: mutation of this property is only permitted within the actor
+119 | /*  The view controller that manages the content of the popover.  The default value is nil.  You must set the content view controller of the popover to a non-nil value before the popover is shown.  Changes to the popover's content view controller while the popover is shown will animate (provided animates is YES). 
+120 |  */
+121 | @property(nullable, retain) IBOutlet NSViewController *contentViewController;
+    |                                                        `- note: mutation of this property is only permitted within the actor
+122 | 
+123 | /*  The content size of the popover.  The popover's content size is set to match the size of the content view when the content view controller is set.  Changes to the content size of the popover will animate while the popover is shown (provided animates is YES). 
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:223:27: warning: main actor-isolated property 'behavior' can not be mutated from a nonisolated context
+213 | 
+214 |     #if os(macOS)
+215 |     static func helpSearchOpt(_ sender: NSButton) {
+    |                 `- note: add '@MainActor' to make static method 'helpSearchOpt' part of global actor 'MainActor'
+216 |         let searchHelpPopover = NSPopover()
+217 |         if searchHelpPopover.isShown {
+    :
+221 | 
+222 |         searchHelpPopover.contentViewController = createSearchHelpContentViewController()
+223 |         searchHelpPopover.behavior = .transient
+    |                           `- warning: main actor-isolated property 'behavior' can not be mutated from a nonisolated context
+224 |         searchHelpPopover.show(relativeTo: sender.bounds, of: sender, preferredEdge: .minX)
+225 |     }
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSPopover.h:113:29: note: mutation of this property is only permitted within the actor
+111 | /*  The behavior of the popover.  The default behavior is NSPopoverBehaviorApplicationDefined. See the declaration of NSPopoverBehavior above for more information about popover behaviors. 
+112 |  */
+113 | @property NSPopoverBehavior behavior;
+    |                             `- note: mutation of this property is only permitted within the actor
+114 | 
+115 | /*  Should the popover be animated when it shows, closes, or appears to transition to a detachable window.  This property also controls whether the popover animates when the content view or content size changes. AppKit does not guarantee which behaviors will be animated or that this property will be respected; it is regarded as a hint.  The default value is YES. 
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:224:27: warning: call to main actor-isolated instance method 'show(relativeTo:of:preferredEdge:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+213 | 
+214 |     #if os(macOS)
+215 |     static func helpSearchOpt(_ sender: NSButton) {
+    |                 `- note: add '@MainActor' to make static method 'helpSearchOpt' part of global actor 'MainActor'
+216 |         let searchHelpPopover = NSPopover()
+217 |         if searchHelpPopover.isShown {
+    :
+222 |         searchHelpPopover.contentViewController = createSearchHelpContentViewController()
+223 |         searchHelpPopover.behavior = .transient
+224 |         searchHelpPopover.show(relativeTo: sender.bounds, of: sender, preferredEdge: .minX)
+    |                           `- warning: call to main actor-isolated instance method 'show(relativeTo:of:preferredEdge:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+225 |     }
+226 | 
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSPopover.h:176:1: note: calls to instance method 'show(relativeTo:of:preferredEdge:)' from outside of its actor context are implicitly asynchronous
+174 | ///
+175 | /// - Note: If the positioning view isn’t visible (its window isn’t visible, or the positioning rect is outside of its visible rect), this method does nothing.
+176 | - (void)showRelativeToRect:(NSRect)positioningRect ofView:(NSView *)positioningView preferredEdge:(NSRectEdge)preferredEdge;
+    | |- note: calls to instance method 'show(relativeTo:of:preferredEdge:)' from outside of its actor context are implicitly asynchronous
+    | `- note: main actor isolation inferred from inheritance from class 'NSResponder'
+177 | 
+178 | /**
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:224:51: warning: main actor-isolated property 'bounds' can not be referenced from a nonisolated context
+213 | 
+214 |     #if os(macOS)
+215 |     static func helpSearchOpt(_ sender: NSButton) {
+    |                 `- note: add '@MainActor' to make static method 'helpSearchOpt' part of global actor 'MainActor'
+216 |         let searchHelpPopover = NSPopover()
+217 |         if searchHelpPopover.isShown {
+    :
+222 |         searchHelpPopover.contentViewController = createSearchHelpContentViewController()
+223 |         searchHelpPopover.behavior = .transient
+224 |         searchHelpPopover.show(relativeTo: sender.bounds, of: sender, preferredEdge: .minX)
+    |                                                   `- warning: main actor-isolated property 'bounds' can not be referenced from a nonisolated context
+225 |     }
+226 | 
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSView.h:139:18: note: property declared here
+137 | - (void)scaleUnitSquareToSize:(NSSize)newUnitSize;
+138 | - (void)rotateByAngle:(CGFloat)angle;
+139 | @property NSRect bounds;
+    |                  `- note: property declared here
+140 | 
+141 | @property (getter=isFlipped, readonly) BOOL flipped;
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:230:25: warning: call to main actor-isolated initializer 'init()' in a synchronous nonisolated context [#ActorIsolatedCall]
+225 |     }
+226 | 
+227 |     private static func createSearchHelpContentViewController() -> NSViewController {
+    |                         `- note: add '@MainActor' to make static method 'createSearchHelpContentViewController()' part of global actor 'MainActor'
+228 |         let preferredWidth: CGFloat = 250
+229 |         let preferredHeight: CGFloat = 250
+230 |         let contentVC = NSViewController()
+    |                         `- warning: call to main actor-isolated initializer 'init()' in a synchronous nonisolated context [#ActorIsolatedCall]
+231 |         contentVC.preferredContentSize = NSSize(width: preferredWidth, height: preferredHeight)
+232 | 
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSResponder.h:23:1: note: calls to initializer 'init()' from outside of its actor context are implicitly asynchronous
+ 21 | @interface NSResponder : NSObject <NSCoding>
+ 22 | 
+ 23 | - (instancetype)init NS_DESIGNATED_INITIALIZER;
+    | |- note: calls to initializer 'init()' from outside of its actor context are implicitly asynchronous
+    | `- note: main actor isolation inferred from inheritance from class 'NSResponder'
+ 24 | - (nullable instancetype)initWithCoder:(NSCoder *)coder NS_DESIGNATED_INITIALIZER;
+ 25 | 
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:231:19: warning: main actor-isolated property 'preferredContentSize' can not be mutated from a nonisolated context
+225 |     }
+226 | 
+227 |     private static func createSearchHelpContentViewController() -> NSViewController {
+    |                         `- note: add '@MainActor' to make static method 'createSearchHelpContentViewController()' part of global actor 'MainActor'
+228 |         let preferredWidth: CGFloat = 250
+229 |         let preferredHeight: CGFloat = 250
+230 |         let contentVC = NSViewController()
+231 |         contentVC.preferredContentSize = NSSize(width: preferredWidth, height: preferredHeight)
+    |                   `- warning: main actor-isolated property 'preferredContentSize' can not be mutated from a nonisolated context
+232 | 
+233 |         let mainView = NSView(frame: NSRect(x: 0, y: 0, width: preferredWidth, height: preferredHeight))
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSViewController.h:127:18: note: mutation of this property is only permitted within the actor
+125 | /* Expresses the view's desired size.  May be consulted by a parent ViewController when performing layout.
+126 |  */
+127 | @property NSSize preferredContentSize API_AVAILABLE(macos(10.10));
+    |                  `- note: mutation of this property is only permitted within the actor
+128 | 
+129 | /*  The base implementation sends -updateConstraints to the view. When a view has a view controller, this message is sent to the view controller during the autolayout updateConstraints pass in lieu of sending updateConstraints directly to the view. You may override this method in a NSViewController subclass for updating custom constraints instead of subclassing your view and overriding -[NSView updateConstraints].  Overrides must call super or send -updateConstraints to the view. This method is only called for applications that link on 10.10 and higher.
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:233:24: warning: call to main actor-isolated initializer 'init(frame:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+225 |     }
+226 | 
+227 |     private static func createSearchHelpContentViewController() -> NSViewController {
+    |                         `- note: add '@MainActor' to make static method 'createSearchHelpContentViewController()' part of global actor 'MainActor'
+228 |         let preferredWidth: CGFloat = 250
+229 |         let preferredHeight: CGFloat = 250
+    :
+231 |         contentVC.preferredContentSize = NSSize(width: preferredWidth, height: preferredHeight)
+232 | 
+233 |         let mainView = NSView(frame: NSRect(x: 0, y: 0, width: preferredWidth, height: preferredHeight))
+    |                        `- warning: call to main actor-isolated initializer 'init(frame:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+234 |         contentVC.view = mainView
+235 | 
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSView.h:83:1: note: calls to initializer 'init(frame:)' from outside of its actor context are implicitly asynchronous
+ 81 | @interface NSView : NSResponder <NSAnimatablePropertyContainer, NSUserInterfaceItemIdentification, NSDraggingDestination, NSAppearanceCustomization, NSAccessibilityElement, NSAccessibility>
+ 82 | 
+ 83 | - (instancetype)initWithFrame:(NSRect)frameRect NS_DESIGNATED_INITIALIZER;
+    | |- note: calls to initializer 'init(frame:)' from outside of its actor context are implicitly asynchronous
+    | `- note: main actor isolation inferred from inheritance from class 'NSResponder'
+ 84 | - (nullable instancetype)initWithCoder:(NSCoder *)coder NS_DESIGNATED_INITIALIZER;
+ 85 | 
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:234:19: warning: main actor-isolated property 'view' can not be mutated from a nonisolated context
+225 |     }
+226 | 
+227 |     private static func createSearchHelpContentViewController() -> NSViewController {
+    |                         `- note: add '@MainActor' to make static method 'createSearchHelpContentViewController()' part of global actor 'MainActor'
+228 |         let preferredWidth: CGFloat = 250
+229 |         let preferredHeight: CGFloat = 250
+    :
+232 | 
+233 |         let mainView = NSView(frame: NSRect(x: 0, y: 0, width: preferredWidth, height: preferredHeight))
+234 |         contentVC.view = mainView
+    |                   `- warning: main actor-isolated property 'view' can not be mutated from a nonisolated context
+235 | 
+236 |         let stackView = NSStackView()
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSViewController.h:78:37: note: mutation of this property is only permitted within the actor
+ 76 | /* The default implementation of the getter first invokes [self loadView] if the view hasn't been set yet. After -loadView is called, -viewDidLoad will be called. The setter can be used to assign a view that's created in a different manner than what -view's default implementation would do.
+ 77 | */
+ 78 | @property (strong) IBOutlet NSView *view;
+    |                                     `- note: mutation of this property is only permitted within the actor
+ 79 | 
+ 80 | /* Returns the view controller's view, or nil if the view has not been loaded.
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:236:25: warning: call to main actor-isolated initializer 'init()' in a synchronous nonisolated context [#ActorIsolatedCall]
+225 |     }
+226 | 
+227 |     private static func createSearchHelpContentViewController() -> NSViewController {
+    |                         `- note: add '@MainActor' to make static method 'createSearchHelpContentViewController()' part of global actor 'MainActor'
+228 |         let preferredWidth: CGFloat = 250
+229 |         let preferredHeight: CGFloat = 250
+    :
+234 |         contentVC.view = mainView
+235 | 
+236 |         let stackView = NSStackView()
+    |                         `- warning: call to main actor-isolated initializer 'init()' in a synchronous nonisolated context [#ActorIsolatedCall]
+237 |         stackView.orientation = .vertical
+238 |         stackView.alignment = .leading
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSResponder.h:23:1: note: calls to initializer 'init()' from outside of its actor context are implicitly asynchronous
+ 21 | @interface NSResponder : NSObject <NSCoding>
+ 22 | 
+ 23 | - (instancetype)init NS_DESIGNATED_INITIALIZER;
+    | |- note: calls to initializer 'init()' from outside of its actor context are implicitly asynchronous
+    | `- note: main actor isolation inferred from inheritance from class 'NSView'
+ 24 | - (nullable instancetype)initWithCoder:(NSCoder *)coder NS_DESIGNATED_INITIALIZER;
+ 25 | 
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:237:19: warning: main actor-isolated property 'orientation' can not be mutated from a nonisolated context
+225 |     }
+226 | 
+227 |     private static func createSearchHelpContentViewController() -> NSViewController {
+    |                         `- note: add '@MainActor' to make static method 'createSearchHelpContentViewController()' part of global actor 'MainActor'
+228 |         let preferredWidth: CGFloat = 250
+229 |         let preferredHeight: CGFloat = 250
+    :
+235 | 
+236 |         let stackView = NSStackView()
+237 |         stackView.orientation = .vertical
+    |                   `- warning: main actor-isolated property 'orientation' can not be mutated from a nonisolated context
+238 |         stackView.alignment = .leading
+239 |         stackView.spacing = 12
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSStackView.h:115:44: note: mutation of this property is only permitted within the actor
+113 | 
+114 | /// Orientation of the StackView, defaults to NSUserInterfaceLayoutOrientationHorizontal
+115 | @property NSUserInterfaceLayoutOrientation orientation;
+    |                                            `- note: mutation of this property is only permitted within the actor
+116 | 
+117 | #if !TARGET_OS_IPHONE
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:238:19: warning: main actor-isolated property 'alignment' can not be mutated from a nonisolated context
+225 |     }
+226 | 
+227 |     private static func createSearchHelpContentViewController() -> NSViewController {
+    |                         `- note: add '@MainActor' to make static method 'createSearchHelpContentViewController()' part of global actor 'MainActor'
+228 |         let preferredWidth: CGFloat = 250
+229 |         let preferredHeight: CGFloat = 250
+    :
+236 |         let stackView = NSStackView()
+237 |         stackView.orientation = .vertical
+238 |         stackView.alignment = .leading
+    |                   `- warning: main actor-isolated property 'alignment' can not be mutated from a nonisolated context
+239 |         stackView.spacing = 12
+240 |         stackView.edgeInsets = NSEdgeInsetsZero
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSStackView.h:120:29: note: mutation of this property is only permitted within the actor
+118 | 
+119 | /// Describes how subviews are aligned within the StackView, defaults to `NSLayoutAttributeCenterY` for horizontal stacks, `NSLayoutAttributeCenterX` for vertical stacks. Setting `NSLayoutAttributeNotAnAttribute` will cause the internal alignment constraints to not be created, and could result in an ambiguous layout. Setting an inapplicable attribute for the set orientation will result in the alignment being ignored (similar to its handling with NSLayoutAttributeNotAnAttribute). The alignment constraints are established at a priority of `NSLayoutPriorityDefaultLow` and are overridable for individual views using external constraints.
+120 | @property NSLayoutAttribute alignment;
+    |                             `- note: mutation of this property is only permitted within the actor
+121 | #endif
+122 | 
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:239:19: warning: main actor-isolated property 'spacing' can not be mutated from a nonisolated context
+225 |     }
+226 | 
+227 |     private static func createSearchHelpContentViewController() -> NSViewController {
+    |                         `- note: add '@MainActor' to make static method 'createSearchHelpContentViewController()' part of global actor 'MainActor'
+228 |         let preferredWidth: CGFloat = 250
+229 |         let preferredHeight: CGFloat = 250
+    :
+237 |         stackView.orientation = .vertical
+238 |         stackView.alignment = .leading
+239 |         stackView.spacing = 12
+    |                   `- warning: main actor-isolated property 'spacing' can not be mutated from a nonisolated context
+240 |         stackView.edgeInsets = NSEdgeInsetsZero
+241 |         stackView.translatesAutoresizingMaskIntoConstraints = false
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSStackView.h:132:19: note: mutation of this property is only permitted within the actor
+130 | 
+131 | /// Default (minimum) spacing between each view
+132 | @property CGFloat spacing;
+    |                   `- note: mutation of this property is only permitted within the actor
+133 | 
+134 | /*
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:240:19: warning: main actor-isolated property 'edgeInsets' can not be mutated from a nonisolated context
+225 |     }
+226 | 
+227 |     private static func createSearchHelpContentViewController() -> NSViewController {
+    |                         `- note: add '@MainActor' to make static method 'createSearchHelpContentViewController()' part of global actor 'MainActor'
+228 |         let preferredWidth: CGFloat = 250
+229 |         let preferredHeight: CGFloat = 250
+    :
+238 |         stackView.alignment = .leading
+239 |         stackView.spacing = 12
+240 |         stackView.edgeInsets = NSEdgeInsetsZero
+    |                   `- warning: main actor-isolated property 'edgeInsets' can not be mutated from a nonisolated context
+241 |         stackView.translatesAutoresizingMaskIntoConstraints = false
+242 |         mainView.addSubview(stackView)
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSStackView.h:124:24: note: mutation of this property is only permitted within the actor
+122 | 
+123 | /// Default padding inside the StackView, around all of the subviews.
+124 | @property NSEdgeInsets edgeInsets;
+    |                        `- note: mutation of this property is only permitted within the actor
+125 | 
+126 | /// The spacing and sizing distribution of stacked views along the primary axis.
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:241:19: warning: main actor-isolated property 'translatesAutoresizingMaskIntoConstraints' can not be mutated from a nonisolated context
+225 |     }
+226 | 
+227 |     private static func createSearchHelpContentViewController() -> NSViewController {
+    |                         `- note: add '@MainActor' to make static method 'createSearchHelpContentViewController()' part of global actor 'MainActor'
+228 |         let preferredWidth: CGFloat = 250
+229 |         let preferredHeight: CGFloat = 250
+    :
+239 |         stackView.spacing = 12
+240 |         stackView.edgeInsets = NSEdgeInsetsZero
+241 |         stackView.translatesAutoresizingMaskIntoConstraints = false
+    |                   `- warning: main actor-isolated property 'translatesAutoresizingMaskIntoConstraints' can not be mutated from a nonisolated context
+242 |         mainView.addSubview(stackView)
+243 | 
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSLayoutConstraint.h:276:16: note: mutation of this property is only permitted within the actor
+274 | /* by default, the autoresizing mask on a view gives rise to constraints that fully determine the view's position.  To do anything interesting with constraints, you need to turn that off. IB will turn it off.
+275 |  */
+276 | @property BOOL translatesAutoresizingMaskIntoConstraints API_AVAILABLE(macos(10.7));
+    |                `- note: mutation of this property is only permitted within the actor
+277 | 
+278 | /* constraint based layout engages lazily when someone tries to use it.  If you do all of your constraint set up in -updateConstraints, you might never even receive updateConstraints if no one makes a constraint.  To fix this chicken and egg problem, override this method to return YES if your view needs the window to use constraint based layout.  
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:242:18: warning: call to main actor-isolated instance method 'addSubview' in a synchronous nonisolated context [#ActorIsolatedCall]
+225 |     }
+226 | 
+227 |     private static func createSearchHelpContentViewController() -> NSViewController {
+    |                         `- note: add '@MainActor' to make static method 'createSearchHelpContentViewController()' part of global actor 'MainActor'
+228 |         let preferredWidth: CGFloat = 250
+229 |         let preferredHeight: CGFloat = 250
+    :
+240 |         stackView.edgeInsets = NSEdgeInsetsZero
+241 |         stackView.translatesAutoresizingMaskIntoConstraints = false
+242 |         mainView.addSubview(stackView)
+    |                  `- warning: call to main actor-isolated instance method 'addSubview' in a synchronous nonisolated context [#ActorIsolatedCall]
+243 | 
+244 |         let constant: CGFloat = 20
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSView.h:101:1: note: calls to instance method 'addSubview' from outside of its actor context are implicitly asynchronous
+ 99 | - (void)viewDidUnhide API_AVAILABLE(macos(10.5));
+100 | 
+101 | - (void)addSubview:(NSView *)view;
+    | |- note: calls to instance method 'addSubview' from outside of its actor context are implicitly asynchronous
+    | `- note: main actor isolation inferred from inheritance from class 'NSResponder'
+102 | - (void)addSubview:(NSView *)view positioned:(NSWindowOrderingMode)place relativeTo:(nullable NSView *)otherView;
+103 | - (void)sortSubviewsUsingFunction:(NSComparisonResult (NS_NOESCAPE *)(__kindof NSView *, __kindof NSView *,  void * _Nullable))compare context:(nullable void *)context;
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:246:23: warning: main actor-isolated property 'topAnchor' can not be referenced from a nonisolated context
+225 |     }
+226 | 
+227 |     private static func createSearchHelpContentViewController() -> NSViewController {
+    |                         `- note: add '@MainActor' to make static method 'createSearchHelpContentViewController()' part of global actor 'MainActor'
+228 |         let preferredWidth: CGFloat = 250
+229 |         let preferredHeight: CGFloat = 250
+    :
+244 |         let constant: CGFloat = 20
+245 |         NSLayoutConstraint.activate([
+246 |             stackView.topAnchor.constraint(equalTo: mainView.topAnchor, constant: constant),
+    |                       `- warning: main actor-isolated property 'topAnchor' can not be referenced from a nonisolated context
+247 |             stackView.bottomAnchor.constraint(equalTo: mainView.bottomAnchor, constant: -constant),
+248 |             stackView.leadingAnchor.constraint(equalTo: mainView.leadingAnchor, constant: constant),
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSLayoutConstraint.h:228:51: note: property declared here
+226 | @property (readonly, strong) NSLayoutXAxisAnchor *leftAnchor API_AVAILABLE(macos(10.11));
+227 | @property (readonly, strong) NSLayoutXAxisAnchor *rightAnchor API_AVAILABLE(macos(10.11));
+228 | @property (readonly, strong) NSLayoutYAxisAnchor *topAnchor API_AVAILABLE(macos(10.11));
+    |                                                   `- note: property declared here
+229 | @property (readonly, strong) NSLayoutYAxisAnchor *bottomAnchor API_AVAILABLE(macos(10.11));
+230 | @property (readonly, strong) NSLayoutDimension *widthAnchor API_AVAILABLE(macos(10.11));
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:246:62: warning: main actor-isolated property 'topAnchor' can not be referenced from a nonisolated context
+225 |     }
+226 | 
+227 |     private static func createSearchHelpContentViewController() -> NSViewController {
+    |                         `- note: add '@MainActor' to make static method 'createSearchHelpContentViewController()' part of global actor 'MainActor'
+228 |         let preferredWidth: CGFloat = 250
+229 |         let preferredHeight: CGFloat = 250
+    :
+244 |         let constant: CGFloat = 20
+245 |         NSLayoutConstraint.activate([
+246 |             stackView.topAnchor.constraint(equalTo: mainView.topAnchor, constant: constant),
+    |                                                              `- warning: main actor-isolated property 'topAnchor' can not be referenced from a nonisolated context
+247 |             stackView.bottomAnchor.constraint(equalTo: mainView.bottomAnchor, constant: -constant),
+248 |             stackView.leadingAnchor.constraint(equalTo: mainView.leadingAnchor, constant: constant),
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSLayoutConstraint.h:228:51: note: property declared here
+226 | @property (readonly, strong) NSLayoutXAxisAnchor *leftAnchor API_AVAILABLE(macos(10.11));
+227 | @property (readonly, strong) NSLayoutXAxisAnchor *rightAnchor API_AVAILABLE(macos(10.11));
+228 | @property (readonly, strong) NSLayoutYAxisAnchor *topAnchor API_AVAILABLE(macos(10.11));
+    |                                                   `- note: property declared here
+229 | @property (readonly, strong) NSLayoutYAxisAnchor *bottomAnchor API_AVAILABLE(macos(10.11));
+230 | @property (readonly, strong) NSLayoutDimension *widthAnchor API_AVAILABLE(macos(10.11));
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:247:23: warning: main actor-isolated property 'bottomAnchor' can not be referenced from a nonisolated context
+225 |     }
+226 | 
+227 |     private static func createSearchHelpContentViewController() -> NSViewController {
+    |                         `- note: add '@MainActor' to make static method 'createSearchHelpContentViewController()' part of global actor 'MainActor'
+228 |         let preferredWidth: CGFloat = 250
+229 |         let preferredHeight: CGFloat = 250
+    :
+245 |         NSLayoutConstraint.activate([
+246 |             stackView.topAnchor.constraint(equalTo: mainView.topAnchor, constant: constant),
+247 |             stackView.bottomAnchor.constraint(equalTo: mainView.bottomAnchor, constant: -constant),
+    |                       `- warning: main actor-isolated property 'bottomAnchor' can not be referenced from a nonisolated context
+248 |             stackView.leadingAnchor.constraint(equalTo: mainView.leadingAnchor, constant: constant),
+249 |             stackView.trailingAnchor.constraint(equalTo: mainView.trailingAnchor, constant: -constant),
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSLayoutConstraint.h:229:51: note: property declared here
+227 | @property (readonly, strong) NSLayoutXAxisAnchor *rightAnchor API_AVAILABLE(macos(10.11));
+228 | @property (readonly, strong) NSLayoutYAxisAnchor *topAnchor API_AVAILABLE(macos(10.11));
+229 | @property (readonly, strong) NSLayoutYAxisAnchor *bottomAnchor API_AVAILABLE(macos(10.11));
+    |                                                   `- note: property declared here
+230 | @property (readonly, strong) NSLayoutDimension *widthAnchor API_AVAILABLE(macos(10.11));
+231 | @property (readonly, strong) NSLayoutDimension *heightAnchor API_AVAILABLE(macos(10.11));
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:247:65: warning: main actor-isolated property 'bottomAnchor' can not be referenced from a nonisolated context
+225 |     }
+226 | 
+227 |     private static func createSearchHelpContentViewController() -> NSViewController {
+    |                         `- note: add '@MainActor' to make static method 'createSearchHelpContentViewController()' part of global actor 'MainActor'
+228 |         let preferredWidth: CGFloat = 250
+229 |         let preferredHeight: CGFloat = 250
+    :
+245 |         NSLayoutConstraint.activate([
+246 |             stackView.topAnchor.constraint(equalTo: mainView.topAnchor, constant: constant),
+247 |             stackView.bottomAnchor.constraint(equalTo: mainView.bottomAnchor, constant: -constant),
+    |                                                                 `- warning: main actor-isolated property 'bottomAnchor' can not be referenced from a nonisolated context
+248 |             stackView.leadingAnchor.constraint(equalTo: mainView.leadingAnchor, constant: constant),
+249 |             stackView.trailingAnchor.constraint(equalTo: mainView.trailingAnchor, constant: -constant),
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSLayoutConstraint.h:229:51: note: property declared here
+227 | @property (readonly, strong) NSLayoutXAxisAnchor *rightAnchor API_AVAILABLE(macos(10.11));
+228 | @property (readonly, strong) NSLayoutYAxisAnchor *topAnchor API_AVAILABLE(macos(10.11));
+229 | @property (readonly, strong) NSLayoutYAxisAnchor *bottomAnchor API_AVAILABLE(macos(10.11));
+    |                                                   `- note: property declared here
+230 | @property (readonly, strong) NSLayoutDimension *widthAnchor API_AVAILABLE(macos(10.11));
+231 | @property (readonly, strong) NSLayoutDimension *heightAnchor API_AVAILABLE(macos(10.11));
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:248:23: warning: main actor-isolated property 'leadingAnchor' can not be referenced from a nonisolated context
+225 |     }
+226 | 
+227 |     private static func createSearchHelpContentViewController() -> NSViewController {
+    |                         `- note: add '@MainActor' to make static method 'createSearchHelpContentViewController()' part of global actor 'MainActor'
+228 |         let preferredWidth: CGFloat = 250
+229 |         let preferredHeight: CGFloat = 250
+    :
+246 |             stackView.topAnchor.constraint(equalTo: mainView.topAnchor, constant: constant),
+247 |             stackView.bottomAnchor.constraint(equalTo: mainView.bottomAnchor, constant: -constant),
+248 |             stackView.leadingAnchor.constraint(equalTo: mainView.leadingAnchor, constant: constant),
+    |                       `- warning: main actor-isolated property 'leadingAnchor' can not be referenced from a nonisolated context
+249 |             stackView.trailingAnchor.constraint(equalTo: mainView.trailingAnchor, constant: -constant),
+250 |         ])
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSLayoutConstraint.h:224:51: note: property declared here
+222 |  See NSLayoutAnchor.h for more details.
+223 |  */
+224 | @property (readonly, strong) NSLayoutXAxisAnchor *leadingAnchor API_AVAILABLE(macos(10.11));
+    |                                                   `- note: property declared here
+225 | @property (readonly, strong) NSLayoutXAxisAnchor *trailingAnchor API_AVAILABLE(macos(10.11));
+226 | @property (readonly, strong) NSLayoutXAxisAnchor *leftAnchor API_AVAILABLE(macos(10.11));
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:248:66: warning: main actor-isolated property 'leadingAnchor' can not be referenced from a nonisolated context
+225 |     }
+226 | 
+227 |     private static func createSearchHelpContentViewController() -> NSViewController {
+    |                         `- note: add '@MainActor' to make static method 'createSearchHelpContentViewController()' part of global actor 'MainActor'
+228 |         let preferredWidth: CGFloat = 250
+229 |         let preferredHeight: CGFloat = 250
+    :
+246 |             stackView.topAnchor.constraint(equalTo: mainView.topAnchor, constant: constant),
+247 |             stackView.bottomAnchor.constraint(equalTo: mainView.bottomAnchor, constant: -constant),
+248 |             stackView.leadingAnchor.constraint(equalTo: mainView.leadingAnchor, constant: constant),
+    |                                                                  `- warning: main actor-isolated property 'leadingAnchor' can not be referenced from a nonisolated context
+249 |             stackView.trailingAnchor.constraint(equalTo: mainView.trailingAnchor, constant: -constant),
+250 |         ])
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSLayoutConstraint.h:224:51: note: property declared here
+222 |  See NSLayoutAnchor.h for more details.
+223 |  */
+224 | @property (readonly, strong) NSLayoutXAxisAnchor *leadingAnchor API_AVAILABLE(macos(10.11));
+    |                                                   `- note: property declared here
+225 | @property (readonly, strong) NSLayoutXAxisAnchor *trailingAnchor API_AVAILABLE(macos(10.11));
+226 | @property (readonly, strong) NSLayoutXAxisAnchor *leftAnchor API_AVAILABLE(macos(10.11));
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:249:23: warning: main actor-isolated property 'trailingAnchor' can not be referenced from a nonisolated context
+225 |     }
+226 | 
+227 |     private static func createSearchHelpContentViewController() -> NSViewController {
+    |                         `- note: add '@MainActor' to make static method 'createSearchHelpContentViewController()' part of global actor 'MainActor'
+228 |         let preferredWidth: CGFloat = 250
+229 |         let preferredHeight: CGFloat = 250
+    :
+247 |             stackView.bottomAnchor.constraint(equalTo: mainView.bottomAnchor, constant: -constant),
+248 |             stackView.leadingAnchor.constraint(equalTo: mainView.leadingAnchor, constant: constant),
+249 |             stackView.trailingAnchor.constraint(equalTo: mainView.trailingAnchor, constant: -constant),
+    |                       `- warning: main actor-isolated property 'trailingAnchor' can not be referenced from a nonisolated context
+250 |         ])
+251 | 
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSLayoutConstraint.h:225:51: note: property declared here
+223 |  */
+224 | @property (readonly, strong) NSLayoutXAxisAnchor *leadingAnchor API_AVAILABLE(macos(10.11));
+225 | @property (readonly, strong) NSLayoutXAxisAnchor *trailingAnchor API_AVAILABLE(macos(10.11));
+    |                                                   `- note: property declared here
+226 | @property (readonly, strong) NSLayoutXAxisAnchor *leftAnchor API_AVAILABLE(macos(10.11));
+227 | @property (readonly, strong) NSLayoutXAxisAnchor *rightAnchor API_AVAILABLE(macos(10.11));
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:249:67: warning: main actor-isolated property 'trailingAnchor' can not be referenced from a nonisolated context
+225 |     }
+226 | 
+227 |     private static func createSearchHelpContentViewController() -> NSViewController {
+    |                         `- note: add '@MainActor' to make static method 'createSearchHelpContentViewController()' part of global actor 'MainActor'
+228 |         let preferredWidth: CGFloat = 250
+229 |         let preferredHeight: CGFloat = 250
+    :
+247 |             stackView.bottomAnchor.constraint(equalTo: mainView.bottomAnchor, constant: -constant),
+248 |             stackView.leadingAnchor.constraint(equalTo: mainView.leadingAnchor, constant: constant),
+249 |             stackView.trailingAnchor.constraint(equalTo: mainView.trailingAnchor, constant: -constant),
+    |                                                                   `- warning: main actor-isolated property 'trailingAnchor' can not be referenced from a nonisolated context
+250 |         ])
+251 | 
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSLayoutConstraint.h:225:51: note: property declared here
+223 |  */
+224 | @property (readonly, strong) NSLayoutXAxisAnchor *leadingAnchor API_AVAILABLE(macos(10.11));
+225 | @property (readonly, strong) NSLayoutXAxisAnchor *trailingAnchor API_AVAILABLE(macos(10.11));
+    |                                                   `- note: property declared here
+226 | @property (readonly, strong) NSLayoutXAxisAnchor *leftAnchor API_AVAILABLE(macos(10.11));
+227 | @property (readonly, strong) NSLayoutXAxisAnchor *rightAnchor API_AVAILABLE(macos(10.11));
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:252:26: warning: call to main actor-isolated initializer 'init(labelWithString:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+225 |     }
+226 | 
+227 |     private static func createSearchHelpContentViewController() -> NSViewController {
+    |                         `- note: add '@MainActor' to make static method 'createSearchHelpContentViewController()' part of global actor 'MainActor'
+228 |         let preferredWidth: CGFloat = 250
+229 |         let preferredHeight: CGFloat = 250
+    :
+250 |         ])
+251 | 
+252 |         let titleLabel = NSTextField(labelWithString: NSLocalizedString("searchOptionsHelp", comment: ""))
+    |                          `- warning: call to main actor-isolated initializer 'init(labelWithString:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+253 |         titleLabel.font = NSFont.boldSystemFont(ofSize: 16)
+254 |         stackView.addArrangedSubview(titleLabel)
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSTextField.h:98:1: note: calls to initializer 'init(labelWithString:)' from outside of its actor context are implicitly asynchronous
+ 96 |  @return An initialized text field object.
+ 97 |  */
+ 98 | + (instancetype)labelWithString:(NSString *)stringValue API_AVAILABLE(macos(10.12));
+    | |- note: calls to initializer 'init(labelWithString:)' from outside of its actor context are implicitly asynchronous
+    | `- note: main actor isolation inferred from inheritance from class 'NSControl'
+ 99 | 
+100 | /*!
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:253:20: warning: main actor-isolated property 'font' can not be mutated from a nonisolated context
+225 |     }
+226 | 
+227 |     private static func createSearchHelpContentViewController() -> NSViewController {
+    |                         `- note: add '@MainActor' to make static method 'createSearchHelpContentViewController()' part of global actor 'MainActor'
+228 |         let preferredWidth: CGFloat = 250
+229 |         let preferredHeight: CGFloat = 250
+    :
+251 | 
+252 |         let titleLabel = NSTextField(labelWithString: NSLocalizedString("searchOptionsHelp", comment: ""))
+253 |         titleLabel.font = NSFont.boldSystemFont(ofSize: 16)
+    |                    `- warning: main actor-isolated property 'font' can not be mutated from a nonisolated context
+254 |         stackView.addArrangedSubview(titleLabel)
+255 | 
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSControl.h:60:36: note: mutation of this property is only permitted within the actor
+ 58 | /* The following methods apply only to controls with apparent textual content of some sort (buttons with labels, textfields, etc.).
+ 59 |  */
+ 60 | @property (nullable, copy) NSFont *font;
+    |                                    `- note: mutation of this property is only permitted within the actor
+ 61 | 
+ 62 | @property BOOL usesSingleLineMode API_AVAILABLE(macos(10.10));
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:254:19: warning: call to main actor-isolated instance method 'addArrangedSubview' in a synchronous nonisolated context [#ActorIsolatedCall]
+225 |     }
+226 | 
+227 |     private static func createSearchHelpContentViewController() -> NSViewController {
+    |                         `- note: add '@MainActor' to make static method 'createSearchHelpContentViewController()' part of global actor 'MainActor'
+228 |         let preferredWidth: CGFloat = 250
+229 |         let preferredHeight: CGFloat = 250
+    :
+252 |         let titleLabel = NSTextField(labelWithString: NSLocalizedString("searchOptionsHelp", comment: ""))
+253 |         titleLabel.font = NSFont.boldSystemFont(ofSize: 16)
+254 |         stackView.addArrangedSubview(titleLabel)
+    |                   `- warning: call to main actor-isolated instance method 'addArrangedSubview' in a synchronous nonisolated context [#ActorIsolatedCall]
+255 | 
+256 |         let options: [(title: String, desc: String)] = [
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSStackView.h:155:1: note: calls to instance method 'addArrangedSubview' from outside of its actor context are implicitly asynchronous
+153 |  * Adds a view to the end of the arrangedSubviews list. If the view is not a subview of the receiver, it will be added as one.
+154 |  */
+155 | - (void)addArrangedSubview:(NSView *)view API_AVAILABLE(macos(10.11));
+    | |- note: calls to instance method 'addArrangedSubview' from outside of its actor context are implicitly asynchronous
+    | `- note: main actor isolation inferred from inheritance from class 'NSView'
+156 | 
+157 | /*!
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:264:29: warning: call to main actor-isolated initializer 'init()' in a synchronous nonisolated context [#ActorIsolatedCall]
+225 |     }
+226 | 
+227 |     private static func createSearchHelpContentViewController() -> NSViewController {
+    |                         `- note: add '@MainActor' to make static method 'createSearchHelpContentViewController()' part of global actor 'MainActor'
+228 |         let preferredWidth: CGFloat = 250
+229 |         let preferredHeight: CGFloat = 250
+    :
+262 | 
+263 |         for (title, desc) in options {
+264 |             let separator = NSBox()
+    |                             `- warning: call to main actor-isolated initializer 'init()' in a synchronous nonisolated context [#ActorIsolatedCall]
+265 |             separator.boxType = .separator
+266 |             stackView.addArrangedSubview(separator)
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSResponder.h:23:1: note: calls to initializer 'init()' from outside of its actor context are implicitly asynchronous
+ 21 | @interface NSResponder : NSObject <NSCoding>
+ 22 | 
+ 23 | - (instancetype)init NS_DESIGNATED_INITIALIZER;
+    | |- note: calls to initializer 'init()' from outside of its actor context are implicitly asynchronous
+    | `- note: main actor isolation inferred from inheritance from class 'NSView'
+ 24 | - (nullable instancetype)initWithCoder:(NSCoder *)coder NS_DESIGNATED_INITIALIZER;
+ 25 | 
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:265:23: warning: main actor-isolated property 'boxType' can not be mutated from a nonisolated context
+225 |     }
+226 | 
+227 |     private static func createSearchHelpContentViewController() -> NSViewController {
+    |                         `- note: add '@MainActor' to make static method 'createSearchHelpContentViewController()' part of global actor 'MainActor'
+228 |         let preferredWidth: CGFloat = 250
+229 |         let preferredHeight: CGFloat = 250
+    :
+263 |         for (title, desc) in options {
+264 |             let separator = NSBox()
+265 |             separator.boxType = .separator
+    |                       `- warning: main actor-isolated property 'boxType' can not be mutated from a nonisolated context
+266 |             stackView.addArrangedSubview(separator)
+267 | 
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSBox.h:39:21: note: mutation of this property is only permitted within the actor
+37 | @interface NSBox : NSView
+38 | 
+39 | @property NSBoxType boxType;
+   |                     `- note: mutation of this property is only permitted within the actor
+40 | @property NSTitlePosition titlePosition;
+41 | @property (copy) NSString *title;
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:266:23: warning: call to main actor-isolated instance method 'addArrangedSubview' in a synchronous nonisolated context [#ActorIsolatedCall]
+225 |     }
+226 | 
+227 |     private static func createSearchHelpContentViewController() -> NSViewController {
+    |                         `- note: add '@MainActor' to make static method 'createSearchHelpContentViewController()' part of global actor 'MainActor'
+228 |         let preferredWidth: CGFloat = 250
+229 |         let preferredHeight: CGFloat = 250
+    :
+264 |             let separator = NSBox()
+265 |             separator.boxType = .separator
+266 |             stackView.addArrangedSubview(separator)
+    |                       `- warning: call to main actor-isolated instance method 'addArrangedSubview' in a synchronous nonisolated context [#ActorIsolatedCall]
+267 | 
+268 |             let titleLbl = NSTextField(wrappingLabelWithString: title)
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSStackView.h:155:1: note: calls to instance method 'addArrangedSubview' from outside of its actor context are implicitly asynchronous
+153 |  * Adds a view to the end of the arrangedSubviews list. If the view is not a subview of the receiver, it will be added as one.
+154 |  */
+155 | - (void)addArrangedSubview:(NSView *)view API_AVAILABLE(macos(10.11));
+    | |- note: calls to instance method 'addArrangedSubview' from outside of its actor context are implicitly asynchronous
+    | `- note: main actor isolation inferred from inheritance from class 'NSView'
+156 | 
+157 | /*!
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:268:28: warning: call to main actor-isolated initializer 'init(wrappingLabelWithString:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+225 |     }
+226 | 
+227 |     private static func createSearchHelpContentViewController() -> NSViewController {
+    |                         `- note: add '@MainActor' to make static method 'createSearchHelpContentViewController()' part of global actor 'MainActor'
+228 |         let preferredWidth: CGFloat = 250
+229 |         let preferredHeight: CGFloat = 250
+    :
+266 |             stackView.addArrangedSubview(separator)
+267 | 
+268 |             let titleLbl = NSTextField(wrappingLabelWithString: title)
+    |                            `- warning: call to main actor-isolated initializer 'init(wrappingLabelWithString:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+269 |             titleLbl.font = NSFont.systemFont(ofSize: 13, weight: .semibold)
+270 |             stackView.addArrangedSubview(titleLbl)
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSTextField.h:105:1: note: calls to initializer 'init(wrappingLabelWithString:)' from outside of its actor context are implicitly asynchronous
+103 |  @return An initialized text field object.
+104 |  */
+105 | + (instancetype)wrappingLabelWithString:(NSString *)stringValue API_AVAILABLE(macos(10.12));
+    | |- note: calls to initializer 'init(wrappingLabelWithString:)' from outside of its actor context are implicitly asynchronous
+    | `- note: main actor isolation inferred from inheritance from class 'NSControl'
+106 | 
+107 | /*!
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:269:22: warning: main actor-isolated property 'font' can not be mutated from a nonisolated context
+225 |     }
+226 | 
+227 |     private static func createSearchHelpContentViewController() -> NSViewController {
+    |                         `- note: add '@MainActor' to make static method 'createSearchHelpContentViewController()' part of global actor 'MainActor'
+228 |         let preferredWidth: CGFloat = 250
+229 |         let preferredHeight: CGFloat = 250
+    :
+267 | 
+268 |             let titleLbl = NSTextField(wrappingLabelWithString: title)
+269 |             titleLbl.font = NSFont.systemFont(ofSize: 13, weight: .semibold)
+    |                      `- warning: main actor-isolated property 'font' can not be mutated from a nonisolated context
+270 |             stackView.addArrangedSubview(titleLbl)
+271 | 
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSControl.h:60:36: note: mutation of this property is only permitted within the actor
+ 58 | /* The following methods apply only to controls with apparent textual content of some sort (buttons with labels, textfields, etc.).
+ 59 |  */
+ 60 | @property (nullable, copy) NSFont *font;
+    |                                    `- note: mutation of this property is only permitted within the actor
+ 61 | 
+ 62 | @property BOOL usesSingleLineMode API_AVAILABLE(macos(10.10));
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:270:23: warning: call to main actor-isolated instance method 'addArrangedSubview' in a synchronous nonisolated context [#ActorIsolatedCall]
+225 |     }
+226 | 
+227 |     private static func createSearchHelpContentViewController() -> NSViewController {
+    |                         `- note: add '@MainActor' to make static method 'createSearchHelpContentViewController()' part of global actor 'MainActor'
+228 |         let preferredWidth: CGFloat = 250
+229 |         let preferredHeight: CGFloat = 250
+    :
+268 |             let titleLbl = NSTextField(wrappingLabelWithString: title)
+269 |             titleLbl.font = NSFont.systemFont(ofSize: 13, weight: .semibold)
+270 |             stackView.addArrangedSubview(titleLbl)
+    |                       `- warning: call to main actor-isolated instance method 'addArrangedSubview' in a synchronous nonisolated context [#ActorIsolatedCall]
+271 | 
+272 |             let descLbl = NSTextField(wrappingLabelWithString: desc)
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSStackView.h:155:1: note: calls to instance method 'addArrangedSubview' from outside of its actor context are implicitly asynchronous
+153 |  * Adds a view to the end of the arrangedSubviews list. If the view is not a subview of the receiver, it will be added as one.
+154 |  */
+155 | - (void)addArrangedSubview:(NSView *)view API_AVAILABLE(macos(10.11));
+    | |- note: calls to instance method 'addArrangedSubview' from outside of its actor context are implicitly asynchronous
+    | `- note: main actor isolation inferred from inheritance from class 'NSView'
+156 | 
+157 | /*!
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:272:27: warning: call to main actor-isolated initializer 'init(wrappingLabelWithString:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+225 |     }
+226 | 
+227 |     private static func createSearchHelpContentViewController() -> NSViewController {
+    |                         `- note: add '@MainActor' to make static method 'createSearchHelpContentViewController()' part of global actor 'MainActor'
+228 |         let preferredWidth: CGFloat = 250
+229 |         let preferredHeight: CGFloat = 250
+    :
+270 |             stackView.addArrangedSubview(titleLbl)
+271 | 
+272 |             let descLbl = NSTextField(wrappingLabelWithString: desc)
+    |                           `- warning: call to main actor-isolated initializer 'init(wrappingLabelWithString:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+273 |             descLbl.font = NSFont.systemFont(ofSize: 13)
+274 |             descLbl.setContentHuggingPriority(.defaultLow, for: .horizontal)
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSTextField.h:105:1: note: calls to initializer 'init(wrappingLabelWithString:)' from outside of its actor context are implicitly asynchronous
+103 |  @return An initialized text field object.
+104 |  */
+105 | + (instancetype)wrappingLabelWithString:(NSString *)stringValue API_AVAILABLE(macos(10.12));
+    | |- note: calls to initializer 'init(wrappingLabelWithString:)' from outside of its actor context are implicitly asynchronous
+    | `- note: main actor isolation inferred from inheritance from class 'NSControl'
+106 | 
+107 | /*!
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:273:21: warning: main actor-isolated property 'font' can not be mutated from a nonisolated context
+225 |     }
+226 | 
+227 |     private static func createSearchHelpContentViewController() -> NSViewController {
+    |                         `- note: add '@MainActor' to make static method 'createSearchHelpContentViewController()' part of global actor 'MainActor'
+228 |         let preferredWidth: CGFloat = 250
+229 |         let preferredHeight: CGFloat = 250
+    :
+271 | 
+272 |             let descLbl = NSTextField(wrappingLabelWithString: desc)
+273 |             descLbl.font = NSFont.systemFont(ofSize: 13)
+    |                     `- warning: main actor-isolated property 'font' can not be mutated from a nonisolated context
+274 |             descLbl.setContentHuggingPriority(.defaultLow, for: .horizontal)
+275 |             stackView.addArrangedSubview(descLbl)
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSControl.h:60:36: note: mutation of this property is only permitted within the actor
+ 58 | /* The following methods apply only to controls with apparent textual content of some sort (buttons with labels, textfields, etc.).
+ 59 |  */
+ 60 | @property (nullable, copy) NSFont *font;
+    |                                    `- note: mutation of this property is only permitted within the actor
+ 61 | 
+ 62 | @property BOOL usesSingleLineMode API_AVAILABLE(macos(10.10));
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:274:21: warning: call to main actor-isolated instance method 'setContentHuggingPriority(_:for:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+225 |     }
+226 | 
+227 |     private static func createSearchHelpContentViewController() -> NSViewController {
+    |                         `- note: add '@MainActor' to make static method 'createSearchHelpContentViewController()' part of global actor 'MainActor'
+228 |         let preferredWidth: CGFloat = 250
+229 |         let preferredHeight: CGFloat = 250
+    :
+272 |             let descLbl = NSTextField(wrappingLabelWithString: desc)
+273 |             descLbl.font = NSFont.systemFont(ofSize: 13)
+274 |             descLbl.setContentHuggingPriority(.defaultLow, for: .horizontal)
+    |                     `- warning: call to main actor-isolated instance method 'setContentHuggingPriority(_:for:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+275 |             stackView.addArrangedSubview(descLbl)
+276 |         }
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSLayoutConstraint.h:338:1: note: calls to instance method 'setContentHuggingPriority(_:for:)' from outside of its actor context are implicitly asynchronous
+336 | #if !TARGET_OS_IPHONE
+337 | - (NSLayoutPriority)contentHuggingPriorityForOrientation:(NSLayoutConstraintOrientation)orientation API_AVAILABLE(macos(10.7));
+338 | - (void)setContentHuggingPriority:(NSLayoutPriority)priority forOrientation:(NSLayoutConstraintOrientation)orientation API_AVAILABLE(macos(10.7));
+    | |- note: calls to instance method 'setContentHuggingPriority(_:for:)' from outside of its actor context are implicitly asynchronous
+    | `- note: main actor isolation inferred from inheritance from class 'NSResponder'
+339 | 
+340 | - (NSLayoutPriority)contentCompressionResistancePriorityForOrientation:(NSLayoutConstraintOrientation)orientation API_AVAILABLE(macos(10.7));
+
+/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift:275:23: warning: call to main actor-isolated instance method 'addArrangedSubview' in a synchronous nonisolated context [#ActorIsolatedCall]
+225 |     }
+226 | 
+227 |     private static func createSearchHelpContentViewController() -> NSViewController {
+    |                         `- note: add '@MainActor' to make static method 'createSearchHelpContentViewController()' part of global actor 'MainActor'
+228 |         let preferredWidth: CGFloat = 250
+229 |         let preferredHeight: CGFloat = 250
+    :
+273 |             descLbl.font = NSFont.systemFont(ofSize: 13)
+274 |             descLbl.setContentHuggingPriority(.defaultLow, for: .horizontal)
+275 |             stackView.addArrangedSubview(descLbl)
+    |                       `- warning: call to main actor-isolated instance method 'addArrangedSubview' in a synchronous nonisolated context [#ActorIsolatedCall]
+276 |         }
+277 | 
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSStackView.h:155:1: note: calls to instance method 'addArrangedSubview' from outside of its actor context are implicitly asynchronous
+153 |  * Adds a view to the end of the arrangedSubviews list. If the view is not a subview of the receiver, it will be added as one.
+154 |  */
+155 | - (void)addArrangedSubview:(NSView *)view API_AVAILABLE(macos(10.11));
+    | |- note: calls to instance method 'addArrangedSubview' from outside of its actor context are implicitly asynchronous
+    | `- note: main actor isolation inferred from inheritance from class 'NSView'
+156 | 
+157 | /*!
+
+[#ActorIsolatedCall]: <https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call>
+Traceback (most recent call last):
+  File "/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Tests/HQ/system-integration/writes/run_note_commits.py", line 54, in <module>
+    subprocess.run(["xcrun", "swiftc", "-swift-version", "6", "-parse-as-library",
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 528, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['xcrun', 'swiftc', '-swift-version', '6', '-parse-as-library', '-D', 'MAKTABAH_EXTENSION', '-target', 'arm64-apple-macos15.0', '-I', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/core-build/out/Products/Debug', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Database/SQLiteDatabase.swift', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Collections/Array+Chunked.swift', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/CloudKit/SyncPendingStore.swift', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/LibraryBackend/LibraryBackendModels.swift', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/LibraryBackend/LegacyIdentityRegistry.swift', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/LibraryBackend/QualifiedLocatorStore.swift', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Features/Annotations/Models/Annotation.swift', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Features/Annotations/Database/AnnotationRepository.swift', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/ChavrusaText/Annotations/AnnotationCloudImportIdentity.swift', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/ChavrusaText/Annotations/Exchange/TorahAnnotationEnvelope.swift', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeLedger.swift', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeIdentity.swift', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorModels.swift', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorStoragePolicy.swift', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalTagBodyProjection.swift', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Core/Configuration/ReusableFunc.swift', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataFileLease.swift', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataStorage.swift', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/ChavrusaText/SystemIntegration/Writes/Storage/LegacyIdentitySharedDatabase.swift', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahUserDataWriteError.swift', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahOriginalNoteCommit.swift', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Tests/HQ/system-integration/writes/StorageBoundary.swift', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Tests/HQ/system-integration/writes/NativeNoteCommitBoundary.swift', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Tests/HQ/system-integration/writes/NativeNoteCommitAcceptance.swift', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/core-build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionOccurrenceCount.o', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/core-build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionCommentary.o', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/core-build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionUserDataMutation.o', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/core-build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionSchemaValidator.o', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/core-build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionJSON.o', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/core-build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionRegistry.o', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/core-build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/CatalogActionResolver.o', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/core-build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionSearch.o', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/core-build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionNativeUIFailure.o', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/core-build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/resource_bundle_accessor.o', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/core-build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionBackendArgumentTarget.o', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/core-build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionSearchContinuation.o', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/core-build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionOfflinePackages.o', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/core-build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionSearchArgumentMapping.o', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/core-build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionSemanticJourneys.o', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/core-build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionExecutionContext.o', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/core-build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/CatalogActionResolver+SourceSections.o', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/core-build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionReferences.o', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/core-build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionSearchResults.o', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/core-build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionNoteDraft.o', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/core-build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionSearchSemantics.o', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/core-build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionNavigationAuthority.o', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/core-build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionRequest.o', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/core-build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionSourceTextContribution.o', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/core-build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionExecutor.o', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/core-build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionSearchContinuationAuthority.o', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/core-build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/BackendSemanticProfile.o', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/core-build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionUserDataMutationRunner.o', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/core-build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionValidation.o', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/core-build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionPolicy.o', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/core-build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/EmbeddedActionResponseProof.o', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/core-build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionNavigationContinuation.o', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/core-build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionWireCodec.o', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/core-build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionDeadline.o', '/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/core-build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionPorts.o', '-o', '/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/maktabah-note-commit-tests-ktqutuvm/note-commit-tests']' returned non-zero exit status 1.

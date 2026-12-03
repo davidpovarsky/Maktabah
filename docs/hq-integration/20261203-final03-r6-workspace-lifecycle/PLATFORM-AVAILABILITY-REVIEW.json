@@ -1,0 +1,69 @@
+{
+  "reviewedRoot": "882e6b3a44a39dd272357c30de3816d9f6f996fe",
+  "kind": "SOURCE_ONLY_AVAILABILITY_REVIEW",
+  "callerPath": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift",
+  "beforeSha256": "d3364055fd440e0771121aeb608ca5ab2eb103eb185b2c61ab82dea7c876dda3",
+  "afterSha256": "3455d1357826f7c6cd46c6a29c2268c2ecddbd0fff02de6ff9251bb90877c731",
+  "changedLines": 1,
+  "outsideGuardByteIdentical": true,
+  "oldGuard": "!MAKTABAH_EXTENSION",
+  "newGuard": "os(iOS) && !MAKTABAH_EXTENSION",
+  "calleeGuard": "os(iOS) && !MAKTABAH_EXTENSION",
+  "currentMacOSBuildFailureEstablished": false,
+  "reason": "Adapter and lifecycle both belong only to Maktabah-iOS; align caller availability explicitly with callee without changing iOS behavior or extension exclusion",
+  "chatReadScope": "Only root807 new references in ChatSession/View reviewed at882; both entire files already inside #if os(iOS), both registered only to Maktabah-iOS; no chat source edits needed",
+  "sources": [
+    {
+      "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift",
+      "sha256": "d3364055fd440e0771121aeb608ca5ab2eb103eb185b2c61ab82dea7c876dda3",
+      "firstLine": "import SwiftUI",
+      "registeredTarget": "Maktabah-iOS",
+      "sourcePhase": "F30576E22FA46222005732C6"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Configuration/MaktabahHanlinConnectionLifecycle.swift",
+      "sha256": "9e0acef83714066c3a803d8d2ff70eda352a46f7e6acf3999127f0004abd072f",
+      "firstLine": "#if os(iOS) && !MAKTABAH_EXTENSION",
+      "registeredTarget": "Maktabah-iOS",
+      "sourcePhase": "F30576E22FA46222005732C6"
+    },
+    {
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift",
+      "sha256": "cbfb6d1868c6c520baffe95686b699bc7bf472e5dbf6f2f4d1cf6add1b8bb514",
+      "firstLine": "#if os(iOS)",
+      "registeredTarget": "Maktabah-iOS",
+      "sourcePhase": "F30576E22FA46222005732C6"
+    },
+    {
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift",
+      "sha256": "6b353efea98ab4bafa8eb4efcd7d0e4860d90e735d1b22187bcdca90059d4154",
+      "firstLine": "#if os(iOS)",
+      "registeredTarget": "Maktabah-iOS",
+      "sourcePhase": "F30576E22FA46222005732C6"
+    }
+  ],
+  "connectionTypeDefinitions": [
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Configuration/MaktabahHanlinConnectionScope.swift",
+      "sha256": "a4e2a8be64fb759a562851376949d0ccf1695b55a98879e9bee4915f81dc8342",
+      "firstLines": [
+        "#if os(iOS)",
+        "import Foundation",
+        "import HanlinHostContracts",
+        ""
+      ]
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Configuration/MaktabahHanlinConnections.swift",
+      "sha256": "e2d7f1b7d4e087c77c1709924132abecbe6ddf94ddf19eab084b45ca05a06be6",
+      "firstLines": [
+        "#if os(iOS)",
+        "import Foundation",
+        "import HanlinChatCore",
+        "import HanlinHostContracts"
+      ]
+    }
+  ],
+  "compilerExecutions": 0,
+  "runtimeExecutions": 0
+}

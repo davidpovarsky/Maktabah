@@ -1,0 +1,38 @@
+{
+  "schema": "otz-final03-live-universal-link-transport-v1",
+  "method": "GET with redirect manual, no auth",
+  "origin": {
+    "url": "https://davidpovarsky.github.io/.well-known/apple-app-site-association",
+    "status": 200,
+    "headers": {
+      "content-type": "application/octet-stream",
+      "location": null,
+      "last-modified": "Thu, 03 Dec 2026 16:59:39 GMT"
+    },
+    "bytes": 318,
+    "body": "{\n  \"applinks\": {\n    \"details\": [\n      {\n        \"appIDs\": [\n          \"NA6HPWARQ2.com.davidpovarsky.chavrusatext\"\n        ],\n        \"components\": [\n          {\n            \"/\": \"/chavrusatext/action/v2/*\",\n            \"comment\": \"Versioned public ChavrusaText navigation\"\n          }\n        ]\n      }\n    ]\n  }\n}\n"
+  },
+  "apple_cdn": {
+    "url": "https://app-site-association.cdn-apple.com/a/v1/davidpovarsky.github.io",
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "location": null,
+      "apple-failure-reason": null,
+      "apple-failure-details": null,
+      "last-modified": null
+    },
+    "bytes": 318,
+    "body": "{\n  \"applinks\": {\n    \"details\": [\n      {\n        \"appIDs\": [\n          \"NA6HPWARQ2.com.davidpovarsky.chavrusatext\"\n        ],\n        \"components\": [\n          {\n            \"/\": \"/chavrusatext/action/v2/*\",\n            \"comment\": \"Versioned public ChavrusaText navigation\"\n          }\n        ]\n      }\n    ]\n  }\n}\n"
+  },
+  "body_equal": true,
+  "app_identifier": "NA6HPWARQ2.com.davidpovarsky.chavrusatext",
+  "associated_domain": "applinks:davidpovarsky.github.io",
+  "source_ref": "579a5fdcf65159ad582c9a50974de32f471efbe7",
+  "source_path": "Source/ChavrusaText-iOS.entitlements",
+  "scope": "Live origin and Apple CDN return same public AASA for the existing main App ID and /chavrusatext/action/v2/* path. No redirect or failure header at Apple CDN. This is transport/cache verification, not an installed-device Safari-to-app/window result.",
+  "device_safari_gates": "NOT_RUN",
+  "apple_reference": "https://developer.apple.com/documentation/technotes/tn3155-debugging-universal-links",
+  "clock_before_cdn_probe_utc": "2026-12-03T21:39:02Z",
+  "observed_date_utc": "2026-12-03"
+}

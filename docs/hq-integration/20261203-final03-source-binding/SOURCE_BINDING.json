@@ -1,0 +1,235 @@
+{
+  "auditedRootHead": "fb536028bcb8f03f948021cd194f6de4c6b56cb0",
+  "core14": {
+    "allRecordedTestInputsByteIdentical": true,
+    "allRecordedTestInputsCount": 25,
+    "existingLogSHA256": "92a890bd7f9e1c55fdfaa0f13d7fd5d11957b699b8dd6feffc229c4878ee8388",
+    "productionInputs": {
+      "Source/Otzaria/Actions/Package.swift": "f3c61079df27e8b27ad08675db230b478995218f3f781993488a622390799944",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/ActionBackendArgumentTarget.swift": "f1c46980c4f39d98991629f04699d6a5ddf7cd8d4f4a1db1433d86ec02bba7b1",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/ActionSearchArgumentMapping.swift": "7134e762c385c6dbd4ad7ee21b0237f0ce5440943329911fe583cc1fd1684de6",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/ActionSearchSemantics.swift": "d28f2578557eac47cb15864823d7727e2b10c80921e97326f9de24cf4fbd90e5",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/BackendSemanticProfile.swift": "8a01cf3b0de87b51d81c82f549c18bb0d1ed1e7243e1ef0a6a311bc9b8ac5f2d",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/EmbeddedActionResponseProof.swift": "902863b2b4ef706176ed998e29ba550199eb6fc29c7bba7497b5f85e8a02ec40",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionCommentary.swift": "89a02ef21a689fe24afccb612ba93593443818200e3b5bda4cffd42c35247717",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionJSON.swift": "86f271de67b8e7de87c98f335cb714c31583d0f881e872170e1324c979cf7c93",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionNativeUIFailure.swift": "3ab7a8fce4297ee72b16e72ae10891333bd26b00c66e6138e6b98640acd34666",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionNoteDraft.swift": "d63d8ad2bf2c284ec9ffb42a836d82b930c5d8eaa93c9b03cb0b424c4e3ec8f1",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionOccurrenceCount.swift": "ecac5538a3fae48ef1d3f3682f31b3407785aa8867bcbac1e78b462972d31dd7",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionOfflinePackages.swift": "8dc4c515b8848b014e1e8c79d2ac5d6dc019591ba305b65459fb26f9fc9a557b",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionReferences.swift": "5cf9d717005b4b9466e2519a50cc56befdfa00fe87fe368bd89156ce5d9d5f6e",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionRequest.swift": "666e87a1e3e7c9d6f7b7c6ca2a8a624b5368837f2666e9bc5b541f600e3a0014",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSchemaValidator.swift": "2ace2006d6aefddb6e277da24d88f95abbdebd86665e8f40e1dae7db965e4843",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSearch.swift": "59b585db5cd4fc0f05c5774bb1cdab4b9392940683c74302154bd1c77901b43a",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSearchContinuation.swift": "9bf5428034fe430f3367ab03a5232496b123ede009219c9d00b08c45ad08e250",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSearchResults.swift": "912f536e17c9fdcc3d6392208678c4a931d9c94fa7c268adc2281b1d36791f01",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionUserDataMutation.swift": "bde6df4dbc5e53e857857bd980b4170096fc7586768328834ce9b8007543a402",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionWireCodec.swift": "0035a8a0f717e767330ad9fa9a98432323c521a3ef4f3ca888a0dbed74b327ab",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionDeadline.swift": "3cbeb8013798aba9782059e29bddf88d21a98714d6e2e342d7fc5e2257ba2c49",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionExecutor.swift": "b54733ce70e28e9326d7e5073a04c8830c47bb4ed100a73aa72565bc2dccdaaf",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionSemanticJourneys.swift": "11267448ee64f23ccbc858a5aaf0b89ae6dda208262177a0015cca52d6ed0a03",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionSourceTextContribution.swift": "119b75bab9183a652086aa53023029f8cbc7a7b7bb26928621912b342ec462c3",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionUserDataMutationRunner.swift": "8eaf3f0e1ad395fcae0b1c02f4214a063e5813530433a1d3a080abc91c9358ef",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Policy/ActionExecutionContext.swift": "db6e08a5e436bf38db37af732755beab236e5b52bfa4b1d166501fd50536e06c",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Policy/ActionPolicy.swift": "bc356126c53d2022323ae1983c9e4e5a2204c4a2dd16a6721f009ab31c3807b6",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Policy/ActionValidation.swift": "1230c42e974b63bd26af3b60804d625ce9cea79cfe9b9186872ff50d0cb09086",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionNavigationAuthority.swift": "d88100268e2179bedac5eecce4941d28a8d9b64b2c525ff733cdc91b0d97afdb",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionNavigationContinuation.swift": "7b171d100dcf5e20c2cafca81dd7b19ec9d3dc264f0121c8f18c544445d9d7eb",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionPorts.swift": "4c7a3843c97e454bae79579eab2bdd3a4c364d312d669435c69f81e8d79b2e15",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionSearchContinuationAuthority.swift": "fadde3192ca5d03ea9537c72265e883881b0b89ecfecc42021bb81685af26903",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Registry/ActionRegistry.swift": "eeddfc6f63093138bd7ad537cd1b20fe15d2d8efc6319ec9bb07452de191ac37",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resolver/CatalogActionResolver+SourceSections.swift": "9e6e9c568c4927bb760b69f95d845bb095ff279baf65ab9a4197632d70eedb0d",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resolver/CatalogActionResolver.swift": "3a81482b17d635a68525f62ef420ae59990372691a32b26e8e8b461ee80fb4ef",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/action-catalog.v1.json": "208a0f190a8791a5188fe30291cacd6720ef90220bebdde5d21e0db4bc7bf7c8",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/action-request.v1.schema.json": "28f6d3540dcab9128b62b75b7eb22bf99999508c6fb901ad9a277e2900c05fca",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/action-result.v1.schema.json": "e17de05facb862a69add6a8668018cad08ce9a183aababd472a0280ef904d462",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/backend-acceptance-cases.v1.json": "248a6e2c7d4b8490334487a569ca2b58521c43058b7849a25773f2dea45242d0",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/backend-capability-matrix.v1.json": "f41dd24bcacc639f213c7711d5f1750fa163e4b03ab49c85e5f4a9dc6f33dda7",
+      "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/examples.v1.json": "e49b28afd3481960425582cc8e1f045b41cdc5927c97cbff814f789b8dadffa1"
+    },
+    "productionInputsAllByteIdentical": true,
+    "productionInputsCount": 41,
+    "qualification": "Existing actual14-test result reusable for identical selected package inputs; no rerun",
+    "selectedTest": "UserDataMutationTests"
+  },
+  "evidenceIntegrity": {
+    "all12IndexedEvidenceFilesMatch": true,
+    "indexPath": "docs/hq-integration/20261203-final03-intents-extensions/native-note-commit/INDEX.json",
+    "indexSHA256": "2724a74711150eb3bef8927085640f074076b7e37ece862f3eb2cf6f1ba008e8",
+    "indexedFileCount": 12
+  },
+  "futureUITestDependencyRisk": {
+    "currentImplementation": "LibraryStudyTextRanges.sameBytes compares lhs.utf8.elementsEqual(rhs.utf8) locally",
+    "fullStringExtDependencies": [
+      "Original PlatformFont alias in Source/Extensions/PlatformColor+Hex.swift",
+      "Original Arabic matching in String+Search.swift with String+Arabic.swift, then String+TextCleaning.swift and further original models/settings/storage",
+      "Original Hebrew matching in Source/Otzaria/Core/String+OtzariaText.swift"
+    ],
+    "noSourceChangeMadeHere": true,
+    "recommendation": "Owner should place the same pure SourceTextIdentity implementation in a dedicated original production source file and root add that file to app, extension engine and UITest source memberships. Preserve the original implementation; no test stubs or duplicate helper. Root coordinates FINAL02 in Asana1221149945863869.",
+    "risk": "Moving this body behind SourceTextIdentity declared in full StringExt.swift adds a new type to UITest compilation; UITest membership currently carries LibraryBackendModels and LibraryStudyTextContext but not StringExt.swift",
+    "state": "SourceTextIdentity not in audited current root; future FINAL02 change reported by owner"
+  },
+  "kind": "SOURCE_BINDING_ONLY_NO_NEW_TEST_OR_MAC_COMMAND",
+  "limits": [
+    "Source binding is not a new execution result.",
+    "Existing harness contains explicitly declared unrelated display/tag/rich-editor boundaries, retained unchanged.",
+    "No production AppGroup access, iOS extension cold lifecycle, signed product, system gesture, UI, or device PASS is inferred.",
+    "SourceTextIdentity follow-up must be bound again to the eventual exact owner SHA; no claim it is already present."
+  ],
+  "notes10": {
+    "define": "MAKTABAH_EXTENSION",
+    "directInputs": [
+      {
+        "currentSHA256": "9db707eb4b41d187adcc668fe50f69f59d830eb9209bf9ad04b28a5b9813254c",
+        "path": "Source/Core/Database/SQLiteDatabase.swift",
+        "recordedSHA256": "9db707eb4b41d187adcc668fe50f69f59d830eb9209bf9ad04b28a5b9813254c"
+      },
+      {
+        "currentSHA256": "71ec900a2f4f008158bc7d7b6391177bb6eb7012be2e76417704d4c240ab9213",
+        "path": "Source/Core/Collections/Array+Chunked.swift",
+        "recordedSHA256": "71ec900a2f4f008158bc7d7b6391177bb6eb7012be2e76417704d4c240ab9213"
+      },
+      {
+        "currentSHA256": "ee211046bdc2e4bd8a3fc01fee9471f64b48b471b079ba5ea25a6e80de3e7f14",
+        "path": "Source/Core/CloudKit/SyncPendingStore.swift",
+        "recordedSHA256": "ee211046bdc2e4bd8a3fc01fee9471f64b48b471b079ba5ea25a6e80de3e7f14"
+      },
+      {
+        "currentSHA256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+        "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+        "recordedSHA256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+      },
+      {
+        "currentSHA256": "a4f9904516b93b1f0135c458fd6c537e123f91b5bb3d589e56ce6604d1a31025",
+        "path": "Source/LibraryBackend/LegacyIdentityRegistry.swift",
+        "recordedSHA256": "a4f9904516b93b1f0135c458fd6c537e123f91b5bb3d589e56ce6604d1a31025"
+      },
+      {
+        "currentSHA256": "31ad859705bf42d86c7eaac232f1807ab1233d61a279c62e5362d082443a4f82",
+        "path": "Source/LibraryBackend/QualifiedLocatorStore.swift",
+        "recordedSHA256": "31ad859705bf42d86c7eaac232f1807ab1233d61a279c62e5362d082443a4f82"
+      },
+      {
+        "currentSHA256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7",
+        "path": "Source/Features/Annotations/Models/Annotation.swift",
+        "recordedSHA256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+      },
+      {
+        "currentSHA256": "b742fb2ed7efae06fdc62c4e2a75ad7a0cca89f1c1f412bc369ec6f9b64a1d54",
+        "path": "Source/Features/Annotations/Database/AnnotationRepository.swift",
+        "recordedSHA256": "b742fb2ed7efae06fdc62c4e2a75ad7a0cca89f1c1f412bc369ec6f9b64a1d54"
+      },
+      {
+        "currentSHA256": "176c9caa5780dafff2622f2e2fbf40410f66bbaab3a10bbbcfffcac80ee9c787",
+        "path": "Source/ChavrusaText/Annotations/AnnotationCloudImportIdentity.swift",
+        "recordedSHA256": "176c9caa5780dafff2622f2e2fbf40410f66bbaab3a10bbbcfffcac80ee9c787"
+      },
+      {
+        "currentSHA256": "4907f35328791b0da7fa2dd85b75bc7b4162031e8c5067c461eef3b2e8260a29",
+        "path": "Source/ChavrusaText/Annotations/Exchange/TorahAnnotationEnvelope.swift",
+        "recordedSHA256": "4907f35328791b0da7fa2dd85b75bc7b4162031e8c5067c461eef3b2e8260a29"
+      },
+      {
+        "currentSHA256": "1398b11b5d5f3793f07aa04592698e38624d1b6674473b67305ff64cfda54621",
+        "path": "Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeLedger.swift",
+        "recordedSHA256": "1398b11b5d5f3793f07aa04592698e38624d1b6674473b67305ff64cfda54621"
+      },
+      {
+        "currentSHA256": "32e9c8fcfd662c8562a1d5e0f64cbfd3bde1134651472a56d637ac4a8569760b",
+        "path": "Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeIdentity.swift",
+        "recordedSHA256": "32e9c8fcfd662c8562a1d5e0f64cbfd3bde1134651472a56d637ac4a8569760b"
+      },
+      {
+        "currentSHA256": "a23f2cacc1607ee8ffb7e76e6eab547536b3bd834d1bbbd4d4c7de871028a521",
+        "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorModels.swift",
+        "recordedSHA256": "59ccab3a7cb5004592e7c70889d57ce74a8679209ba7565069441ffb0d70c6dc"
+      },
+      {
+        "currentSHA256": "1a26a28de55292592c439b45b212766f6362e2dfeb2f5fda1c2216b57bcb9f6c",
+        "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorStoragePolicy.swift",
+        "recordedSHA256": "1a26a28de55292592c439b45b212766f6362e2dfeb2f5fda1c2216b57bcb9f6c"
+      },
+      {
+        "currentSHA256": "0f4b8316515430b15ef901cef509fbb489163d45b0303e2922729a2bdf78f246",
+        "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalTagBodyProjection.swift",
+        "recordedSHA256": "0f4b8316515430b15ef901cef509fbb489163d45b0303e2922729a2bdf78f246"
+      },
+      {
+        "currentSHA256": "91d058b7d627c06f3a0aff9f2075c78c6e687598232f57df7072f82e902cbfe6",
+        "path": "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataFileLease.swift",
+        "recordedSHA256": "91d058b7d627c06f3a0aff9f2075c78c6e687598232f57df7072f82e902cbfe6"
+      },
+      {
+        "currentSHA256": "2da9fef54b29d7db92dd30be0313774bcef6cd13cb522d49df690452aa1ccfb0",
+        "path": "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataStorage.swift",
+        "recordedSHA256": "2da9fef54b29d7db92dd30be0313774bcef6cd13cb522d49df690452aa1ccfb0"
+      },
+      {
+        "currentSHA256": "00351e697ef775ae3322d5d792298eba0a9e6adf7ef07f9a2dbbe47b30dfbc88",
+        "path": "Source/ChavrusaText/SystemIntegration/Writes/Storage/LegacyIdentitySharedDatabase.swift",
+        "recordedSHA256": "00351e697ef775ae3322d5d792298eba0a9e6adf7ef07f9a2dbbe47b30dfbc88"
+      },
+      {
+        "currentSHA256": "5e56d70d4ebb9c8ff766bd1f5cc9c644c5945518fb6ec75f38a899d2254680ff",
+        "path": "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahUserDataWriteError.swift",
+        "recordedSHA256": "5e56d70d4ebb9c8ff766bd1f5cc9c644c5945518fb6ec75f38a899d2254680ff"
+      },
+      {
+        "currentSHA256": "0b176fb9d2a598969427ab7aa3e44fd00d04dc1c7a561c76e321631a537feae6",
+        "path": "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahOriginalNoteCommit.swift",
+        "recordedSHA256": "0b176fb9d2a598969427ab7aa3e44fd00d04dc1c7a561c76e321631a537feae6"
+      },
+      {
+        "currentSHA256": "409e0de46071f9fe5cb6bd489a30f3a99c4e0568ac275d037b63efaa76b6dd55",
+        "path": "Tests/HQ/system-integration/writes/StorageBoundary.swift",
+        "recordedSHA256": "409e0de46071f9fe5cb6bd489a30f3a99c4e0568ac275d037b63efaa76b6dd55"
+      },
+      {
+        "currentSHA256": "a87d760bfa0df478c3b48bcac6362d04d3abad29e49d07c848bcbf8ed6916908",
+        "path": "Tests/HQ/system-integration/writes/NativeNoteCommitBoundary.swift",
+        "recordedSHA256": "a87d760bfa0df478c3b48bcac6362d04d3abad29e49d07c848bcbf8ed6916908"
+      },
+      {
+        "currentSHA256": "e931e651ede02f2532cec53ed26e3d8810bbf957af7242c0a4f02c40d79a013b",
+        "path": "Tests/HQ/system-integration/writes/NativeNoteCommitAcceptance.swift",
+        "recordedSHA256": "e931e651ede02f2532cec53ed26e3d8810bbf957af7242c0a4f02c40d79a013b"
+      }
+    ],
+    "directSourceInputsCount": 23,
+    "existingLogSHA256": "b590639e9d10aaff2e7d21a084c1f619697a31011a34661b6cb5994bc35b1a1d",
+    "harness": "Tests/HQ/system-integration/writes/run_note_commits.py",
+    "harnessBoundaryAndAssertionInputsByteIdentical": true,
+    "harnessSHA256": "2878daa346fdfaff96dac17beed375285bc2d0001cc2be5d80a5cc52e72fee73",
+    "productionInputsByteIdenticalCount": 19,
+    "productionInputsCount": 20,
+    "qualification": "Existing actual macOS original SQLite transaction result reusable for this unchanged effective macOS input cohort; no iOS extension/runtime claim",
+    "target": "arm64-apple-macos15.0"
+  },
+  "observedUTC": "2026-12-03T21:54:22.116436+00:00",
+  "onlyTextualChange": {
+    "change": "Exactly four additions of && !MAKTABAH_EXTENSION to existing os(iOS) && canImport(AnytypeOriginalEditor) clauses",
+    "currentSHA256": "a23f2cacc1607ee8ffb7e76e6eab547536b3bd834d1bbbd4d4c7de871028a521",
+    "iOSQualification": "The added extension guards affect iOS source selection; macOS notes10 cannot qualify iOS target/runtime behavior",
+    "macOSConditionalInvariance": "os(iOS) is false in both old and current clauses for the actual arm64-apple-macos15.0 command; all affected code was excluded before and remains excluded",
+    "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorModels.swift",
+    "recordedSHA256": "59ccab3a7cb5004592e7c70889d57ce74a8679209ba7565069441ffb0d70c6dc",
+    "removingOnlyThoseFourAdditionsReproducesRecordedBytes": true
+  },
+  "requestedBaseline": "32a82fc84fee712e9e2687d10167f65fb962c9ea",
+  "sourceManifest": {
+    "byteIdenticalEntries": 90,
+    "path": "docs/hq-integration/20261203-final03-intents-extensions/native-note-commit/SOURCE.json",
+    "recordedCoreSource": "2be4349e9a8a7e4b3db1363627afe34509fc4c00",
+    "recordedNoteSource": "11e1fa2cc7d7de61ddfdf63a994c770e6d3139ff",
+    "sha256": "50bee5a4fecb6ef6589aa04f13f86d1227b1f7e88e53e740b67d1484e3fdb5e2",
+    "totalEntries": 91
+  },
+  "unusedRecordedInput": {
+    "actualReplacement": "Source/Core/Collections/Array+Chunked.swift",
+    "actualReplacementSHA256": "71ec900a2f4f008158bc7d7b6391177bb6eb7012be2e76417704d4c240ab9213",
+    "classification": "Recorded in broad SOURCE.json but absent from the final executed harness paths; not a compiled production input",
+    "path": "Source/Core/Configuration/ReusableFunc.swift",
+    "sha256": "3def2955693e56cd370ae3b84ec65a27bd7f720f695f7f9c15fd75ece382ef2f"
+  }
+}

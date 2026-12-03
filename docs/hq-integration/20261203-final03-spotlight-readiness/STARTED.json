@@ -1,0 +1,21 @@
+{
+  "scope": "Exact test-only readiness witness; not product native acceptance",
+  "sourceSHA256": "e67e480ba213f4bbddedf14ec4073e4ed826cd1e0c65da3d635e05383fd1abd0",
+  "helperBodySHA256": "948de533e8992db5ef8e4f1bebb000bb0b6f658030f37c5801ef5c10edf5cef4",
+  "helperCompilationSHA256": "3d08a52f28755c8f17a7f353018e6d13f902908823d200e1c3b1c029ff032b25",
+  "driverSHA256": "001fae2161fb122ca047a05d1abb33a97c3431a4bef648e46a2ad3fa9f5997f1",
+  "command": [
+    "xcrun",
+    "swiftc",
+    "-swift-version",
+    "6",
+    "-parse-as-library",
+    "-module-cache-path",
+    "/Users/m1/builds/otz-final03-spotlight-readiness-20261203/ModuleCache",
+    "/Users/m1/builds/otz-final03-spotlight-readiness-20261203/Readiness.swift",
+    "/Users/m1/builds/otz-final03-spotlight-readiness-20261203/Controls.swift",
+    "-o",
+    "/Users/m1/builds/otz-final03-spotlight-readiness-20261203/SpotlightReadinessControls"
+  ],
+  "startedUTC": "2026-12-03T20:45:16.072828+00:00"
+}

@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 from pathlib import Path
 import argparse
+import hashlib
+import os
 import re
 import runpy
 import sys
@@ -101,6 +103,35 @@ resolved_source_paths = {identifier: project_relative_path(identifier)
                          for identifier, item in objects.items()
                          if item.get('isa') == 'PBXFileReference'}
 target = objects['F30576DD2FA46222005732C6']
+# Notebook's first Save calls these original implementations from the iOS
+# editor. Require real resolved paths, exactly one app registration, and no
+# accidental registration in macOS, extension, or test targets.
+first_save_paths = (
+    'Source/ChavrusaText/Annotations/UnifiedEditors/FirstSave/AnnotationFirstSavePersistence.swift',
+    'Source/ChavrusaText/Annotations/UnifiedEditors/FirstSave/AnnotationFirstSaveSession.swift',
+)
+for expected in first_save_paths:
+    if not (root / expected).is_file():
+        missing.append(f'First Save source missing on disk: {expected}')
+    refs = [identifier for identifier, path in resolved_source_paths.items() if path == expected]
+    if len(refs) != 1:
+        missing.append(f'First Save requires exactly one source reference: {expected}')
+        continue
+    for native_target in objects.values():
+        if native_target.get('isa') != 'PBXNativeTarget':
+            continue
+        count = sum(
+            objects[build_file].get('fileRef') == refs[0]
+            for phase_id in native_target['buildPhases']
+            if objects[phase_id]['isa'] == 'PBXSourcesBuildPhase'
+            for build_file in objects[phase_id]['files']
+        )
+        required = 1 if native_target is target else 0
+        if count != required:
+            missing.append(
+                f"First Save requires {required} source membership in "
+                f"{native_target['name']}, found {count}: {expected}"
+            )
 framework_phase = next(objects[item] for item in target['buildPhases'] if objects[item]['isa'] == 'PBXFrameworksBuildPhase')
 package_roots = {'Actions': 'OtzariaActionCore', 'UIRouting': 'OtzariaUIRouting'}
 package_specs = {f'Source/Otzaria/{folder}': name for folder, name in package_roots.items()}
@@ -129,10 +160,64 @@ for relative_path, name in package_specs.items():
 overview_bridge = root / "Source/ChavrusaText/ReaderHost/ReaderOverviewPresentation.swift"
 if overview_bridge.is_file() and "/* ReaderOverviewPresentation.swift in Sources */" not in sources:
     missing.append(overview_bridge.relative_to(root).as_posix())
+# Only these four public adapter units are SPM-only. The other original reader
+# files remain app compilation units. This map is reviewed against the exact
+# root Package.swift below; changed manifest bytes require ownership re-review,
+# never an automatic hash refresh or a directory-wide source exemption.
+root_spm_only_sources = {
+    'Source/Otzaria/SharedCorpus/OtzariaCorpusReader.swift': 'OtzariaSharedCorpus',
+    'Source/Otzaria/SharedCorpus/OtzariaCorpusProvider.swift': 'OtzariaSharedCorpus',
+    'Source/Otzaria/SharedCorpus/OtzariaCorpusProvenance.swift': 'OtzariaSharedCorpus',
+    'Source/Otzaria/SharedZayit/OtzariaSharedZayitRuntime.swift': 'OtzariaSharedZayit',
+}
+root_package = root / 'Package.swift'
+root_spm_authority = False
+if 'OTZARIA_COMPONENT_SHARED_ROOT' in os.environ:
+    missing.append('Root SPM app ownership requires the original non-component package graph')
+elif not root_package.is_file() or root_package.is_symlink():
+    missing.append('Root SPM ownership requires the original regular Package.swift')
+elif hashlib.sha256(root_package.read_bytes()).hexdigest() != (
+    '3602e7af22324addee21157dc5b8d3915e181aa946e093c9b11d0f68a0a21f24'
+):
+    missing.append('Root SPM ownership changed: re-review Package.swift and the exact source map')
+else:
+    root_spm_authority = True
+    for expected, package_name in root_spm_only_sources.items():
+        if not (root / expected).is_file():
+            missing.append(f'{package_name}: original SPM source missing on disk: {expected}')
+        for native_target in objects.values():
+            if native_target.get('isa') != 'PBXNativeTarget':
+                continue
+            count = sum(
+                resolved_source_paths.get(objects[build_file].get('fileRef')) == expected
+                for phase_id in native_target['buildPhases']
+                if objects[phase_id]['isa'] == 'PBXSourcesBuildPhase'
+                for build_file in objects[phase_id]['files']
+            )
+            if count:
+                missing.append(
+                    f"SPM-owned source compiled into {native_target['name']} "
+                    f"({count} memberships): {expected} ({package_name})"
+                )
+            # Current app/extension targets use explicit Sources. Any future
+            # synchronized root covering these units needs its own review.
+            for group in native_target.get('fileSystemSynchronizedGroups', []):
+                group_path = project_relative_path(group)
+                if group_path is None:
+                    missing.append(f"Unresolved synchronized source root in {native_target['name']}")
+                elif (group_path in {'', '.'} or expected == group_path
+                      or expected.startswith(group_path.rstrip('/') + '/')):
+                    missing.append(
+                        f"SPM-owned source covered by {native_target['name']} "
+                        f"synchronized root: {expected} ({package_name})"
+                    )
+
 for source in sorted((root / "Source" / "Otzaria").rglob("*.swift")):
     if '.build' in source.relative_to(root).parts:
         continue
     if "Experimental" in source.parts:
+        continue
+    if root_spm_authority and source.relative_to(root).as_posix() in root_spm_only_sources:
         continue
     relative = source.relative_to(root / 'Source/Otzaria').parts
     if relative[0] in package_roots:
@@ -186,5 +271,5 @@ if missing:
 print(
     "Verified Maktabah-iOS app/package source ownership for "
     f"{sum('.build' not in path.relative_to(root).parts for path in (root / 'Source/Otzaria').rglob('*.swift'))} Otzaria Swift files, "
-    "both search frameworks, and required dictionaries"
+    "Notebook first Save, both search frameworks, and required dictionaries"
 )

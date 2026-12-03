@@ -1,0 +1,167 @@
+{
+  "schema": "otz-final03-signing-preflight-v1",
+  "observed_date": "2026-12-03",
+  "identity": {
+    "sha1": "644940FCF25D1730DBD1BF7596AEBA7229E2B8FD",
+    "team": "NA6HPWARQ2",
+    "mac1": {
+      "profile": "/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/004AECC9-E4D7-4EB3-A95A-102FA94CD909.mobileprovision",
+      "bytes": 12726,
+      "contains_bundle": true,
+      "cms_rc": 1,
+      "cms_stdout_bytes": 0,
+      "cms_stderr": "security: cert import failed: Write permissions error.\nsecurity: problem decoding\n",
+      "identity_rc": 0,
+      "identity_stdout": "  1) 644940FCF25D1730DBD1BF7596AEBA7229E2B8FD \"Apple Distribution: David Povarsky (NA6HPWARQ2)\"\n     1 valid identities found\n",
+      "identity_stderr": ""
+    },
+    "mac2": {
+      "profile": "/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/004aecc9-e4d7-4eb3-a95a-102fa94cd909.mobileprovision",
+      "bytes": 12726,
+      "contains_bundle": true,
+      "cms_rc": 1,
+      "cms_stdout_bytes": 0,
+      "cms_stderr": "security: cert import failed: Write permissions error.\nsecurity: problem decoding\n",
+      "identity_rc": 0,
+      "identity_stdout": "  1) 644940FCF25D1730DBD1BF7596AEBA7229E2B8FD \"Apple Distribution: David Povarsky (NA6HPWARQ2)\"\n     1 valid identities found\n",
+      "identity_stderr": ""
+    }
+  },
+  "mac1_profiles": [
+    {
+      "path": "/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/004AECC9-E4D7-4EB3-A95A-102FA94CD909.mobileprovision",
+      "sha256": "f583f9cbf89553cf99a7f9bcb9e96470b032bd06d37048ae6dc7acec13879843",
+      "uuid": "004aecc9-e4d7-4eb3-a95a-102fa94cd909",
+      "name": "Maktabah iOS SystemIntents App Store Groups 20261203",
+      "id": "NA6HPWARQ2.com.davidpovarsky.chavrusatext.SystemIntents",
+      "team": [
+        "NA6HPWARQ2"
+      ],
+      "groups": [
+        "group.com.itorah.shared",
+        "group.com.davidpovarsky.itorah",
+        "group.com.davidpovarsky.chavrusatext"
+      ],
+      "get_task_allow": false,
+      "expiry": "2027-09-07 07:25:00",
+      "cms_content_signature_verified": true,
+      "trust_chain_revalidated": false
+    },
+    {
+      "path": "/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/E6AE4A65-9F19-4411-8760-0BEDAE689DF3.mobileprovision",
+      "sha256": "d587d7081a752ab28859c1ecb37a142aca1322f8d9f64b5f58f1817b95e5dbc8",
+      "uuid": "e6ae4a65-9f19-4411-8760-0bedae689df3",
+      "name": "Maktabah iOS SpotlightPreview App Store Groups 20261203",
+      "id": "NA6HPWARQ2.com.davidpovarsky.chavrusatext.SpotlightPreview",
+      "team": [
+        "NA6HPWARQ2"
+      ],
+      "groups": [
+        "group.com.itorah.shared",
+        "group.com.davidpovarsky.itorah",
+        "group.com.davidpovarsky.chavrusatext"
+      ],
+      "get_task_allow": false,
+      "expiry": "2027-09-07 07:25:00",
+      "cms_content_signature_verified": true,
+      "trust_chain_revalidated": false
+    },
+    {
+      "path": "/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/E21AA14F-0D07-4400-A2D3-4AB817AC1FAF.mobileprovision",
+      "sha256": "e7fbe9d56ee519d6ef839342bc22fe3e1eec1dbd94907d74ef4a58e614469c70",
+      "uuid": "e21aa14f-0d07-4400-a2d3-4ab817ac1faf",
+      "name": "Maktabah iOS Action App Store Groups 20261203",
+      "id": "NA6HPWARQ2.com.davidpovarsky.chavrusatext.Action",
+      "team": [
+        "NA6HPWARQ2"
+      ],
+      "groups": [
+        "group.com.davidpovarsky.itorah",
+        "group.com.davidpovarsky.chavrusatext",
+        "group.com.itorah.shared"
+      ],
+      "get_task_allow": false,
+      "expiry": "2027-09-07 07:25:00",
+      "cms_content_signature_verified": true,
+      "trust_chain_revalidated": false
+    },
+    {
+      "path": "/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/87EAC224-5FDD-4B7D-8B4D-8E44CD39FBCF.mobileprovision",
+      "sha256": "ac0f57593e65f9db6855269ea8665a7a3583955f601bec6fa705c18cee8a862c",
+      "uuid": "87eac224-5fdd-4b7d-8b4d-8e44cd39fbcf",
+      "name": "Maktabah iOS Share App Store Groups 20261203",
+      "id": "NA6HPWARQ2.com.davidpovarsky.chavrusatext.Share",
+      "team": [
+        "NA6HPWARQ2"
+      ],
+      "groups": [
+        "group.com.davidpovarsky.chavrusatext",
+        "group.com.itorah.shared",
+        "group.com.davidpovarsky.itorah"
+      ],
+      "get_task_allow": false,
+      "expiry": "2027-09-07 07:25:00",
+      "cms_content_signature_verified": true,
+      "trust_chain_revalidated": false
+    },
+    {
+      "path": "/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/4E665D33-3317-4924-85D5-7E786F6BBD07.mobileprovision",
+      "sha256": "ae8b531d912908973ba8212adf8e0dfad4c5c88c320fe4c9ae59804ffe2b2b7b",
+      "uuid": "4e665d33-3317-4924-85d5-7e786f6bbd07",
+      "name": "ChavrusaText App Store Associated Domains 20261126",
+      "id": "NA6HPWARQ2.com.davidpovarsky.chavrusatext",
+      "team": [
+        "NA6HPWARQ2"
+      ],
+      "groups": [
+        "group.com.davidpovarsky.itorah",
+        "group.com.davidpovarsky.chavrusatext",
+        "group.com.itorah.shared"
+      ],
+      "get_task_allow": false,
+      "expiry": "2027-09-07 07:25:00",
+      "cms_content_signature_verified": true,
+      "trust_chain_revalidated": false
+    }
+  ],
+  "mac2_same_profile_bytes": [
+    {
+      "uuid": "004aecc9-e4d7-4eb3-a95a-102fa94cd909",
+      "sha256": "f583f9cbf89553cf99a7f9bcb9e96470b032bd06d37048ae6dc7acec13879843",
+      "path": "/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/004aecc9-e4d7-4eb3-a95a-102fa94cd909.mobileprovision"
+    },
+    {
+      "uuid": "e6ae4a65-9f19-4411-8760-0bedae689df3",
+      "sha256": "d587d7081a752ab28859c1ecb37a142aca1322f8d9f64b5f58f1817b95e5dbc8",
+      "path": "/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/e6ae4a65-9f19-4411-8760-0bedae689df3.mobileprovision"
+    },
+    {
+      "uuid": "e21aa14f-0d07-4400-a2d3-4ab817ac1faf",
+      "sha256": "e7fbe9d56ee519d6ef839342bc22fe3e1eec1dbd94907d74ef4a58e614469c70",
+      "path": "/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/e21aa14f-0d07-4400-a2d3-4ab817ac1faf.mobileprovision"
+    },
+    {
+      "uuid": "87eac224-5fdd-4b7d-8b4d-8e44cd39fbcf",
+      "sha256": "ac0f57593e65f9db6855269ea8665a7a3583955f601bec6fa705c18cee8a862c",
+      "path": "/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/87eac224-5fdd-4b7d-8b4d-8e44cd39fbcf.mobileprovision"
+    },
+    {
+      "uuid": "4e665d33-3317-4924-85d5-7e786f6bbd07",
+      "sha256": "ae8b531d912908973ba8212adf8e0dfad4c5c88c320fe4c9ae59804ffe2b2b7b",
+      "path": "/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/4e665d33-3317-4924-85d5-7e786f6bbd07.mobileprovision"
+    }
+  ],
+  "scope": "Existing dedicated signing identity and profile byte/metadata preflight. CMS content signatures were verified with openssl; CA trust chain was not revalidated by this inspection. Current signed product effective entitlements and OS launches remain open.",
+  "no_new_accounts_or_certificates": true,
+  "no_bundle_id_changes": true,
+  "effective_signed_product_entitlements": "NOT_RUN_NO_CURRENT_INTEGRATED_PRODUCT",
+  "existing_keychain_scope": {
+    "group": "group.com.davidpovarsky.chavrusatext",
+    "sdk_store": "HanlinKeychainCredentialStore",
+    "accessibility": "whenUnlocked",
+    "synchronizable": false,
+    "configuration_api_key_empty": true,
+    "additional_entitlement_not_required_by_Apple_documented_app_group_access": "https://developer.apple.com/documentation/security/sharing-access-to-keychain-items-among-a-collection-of-apps",
+    "actual_signed_cross_process_keychain_execution": "NOT_RUN"
+  }
+}

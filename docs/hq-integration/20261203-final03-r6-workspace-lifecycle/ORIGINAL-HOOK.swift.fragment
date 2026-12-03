@@ -1,0 +1,10 @@
+            #if !MAKTABAH_EXTENSION
+            do { try MaktabahHanlinConnectionLifecycle.shared.start(observing: store) }
+            catch {
+                // The original workspace is already attached/persisted. Keep
+                // its restoration running; the original connection form also
+                // retains this failure and exposes an explicit retry.
+                errorMessage = MaktabahHanlinConnectionLifecycle.shared.errorMessage
+                    ?? MaktabahHanlinFailure.message(error)
+            }
+            #endif

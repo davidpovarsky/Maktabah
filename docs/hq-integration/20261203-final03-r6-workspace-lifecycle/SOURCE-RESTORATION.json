@@ -1,0 +1,19 @@
+{
+  "base": "807af91f4a3cb0d7fbd3abada47edea22a69b1c8",
+  "donor": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+  "productCommit": "19adc3dfc0872240a5593729a0c3e5e794165dae",
+  "branch": "otz/final03-r6-observer-20261203",
+  "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift",
+  "scope": "Only exact original10-line lifecycle registration after successful original store.attach; no Store/protocol/layout/reader edit",
+  "sourceBeforeSha256": "70865ea4e5fbce141a54a0af2d6ac9a738f0eb83007187a05713a15b65111a50",
+  "sourceAfterSha256": "d3364055fd440e0771121aeb608ca5ab2eb103eb185b2c61ab82dea7c876dda3",
+  "hookSha256": "a6fec3ebfb2c6903a224af542a29ac649bef3f1ef571946ecb453371381f1cd5",
+  "outsideHookByteIdentical": true,
+  "storePath": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceStore.swift",
+  "currentStoreEqualsOriginalDonor": true,
+  "storeSha256": "22d20126a623b7593080a8a1f17b59a1003c821ecf0c25426df2ffc476a20aea",
+  "currentFocusLocatorAndVersionFixesRetained": true,
+  "libraryStudyModelsTouched": false,
+  "nativeRuntime": "NOT_RUN",
+  "appleSDK": "NOT_RUN_FOR_THIS_HOOK"
+}

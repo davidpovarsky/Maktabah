@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\DAVID\AppData\Local\Temp\otz-final03-guide-admission-36fc7491\Scripts\CI\test_runtime27_guided_selection.py", line 20, in <module>
+    API = runpy.run_path(str(ROOT / "Scripts/CI/runtime27-debug-consumer.py"))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\DAVID\AppData\Local\Temp\otz-final03-guide-admission-36fc7491\Scripts\CI\runtime27-debug-consumer.py", line 28, in <module>
+    import original_editor_debug_job_admission as debug_job
+ModuleNotFoundError: No module named 'original_editor_debug_job_admission'

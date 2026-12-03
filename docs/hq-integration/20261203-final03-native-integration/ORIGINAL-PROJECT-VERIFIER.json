@@ -1,0 +1,18 @@
+{
+  "schema": "otz-final03-original-project-verifier/1",
+  "source": "db4ca50916da4d2221e937d8a6221179898cb6ce",
+  "command": [
+    "/usr/bin/python3",
+    "/mnt/development/projects/worktrees/Maktabah-otz-final03-native-20261203/Scripts/CI/verify-otzaria-xcode-project.py"
+  ],
+  "exit_code": 1,
+  "duration_seconds": 0.4269484039978124,
+  "stdout": "",
+  "stderr": "Missing Maktabah-iOS project membership:\n  Source/Otzaria/SharedCorpus/OtzariaCorpusProvenance.swift\n  Source/Otzaria/SharedCorpus/OtzariaCorpusProvider.swift\n  Source/Otzaria/SharedCorpus/OtzariaCorpusReader.swift\n  Source/Otzaria/SharedZayit/OtzariaSharedZayitRuntime.swift\n",
+  "complete_tracked_otzaria_swift_inputs": 196,
+  "host_files_materialized": 131,
+  "verifier_sha256": "f544feae9af32269c2e68640fbe0ab8f04ee9dba9b801f331a480eb851cb7bf5",
+  "pbx_sha256": "388f6c2a321fc9217f3197b19ba8071cdb0383d4e28198346c2575b2581e31e6",
+  "assertions_modified": false,
+  "scope": "Original current verifier, with all tracked scanned source physically present. No native compilation or OS acceptance."
+}

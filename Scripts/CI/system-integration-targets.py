@@ -20,9 +20,25 @@ def put(p, section, identifier, name, lines):
 def array(key, values):
     return [key + " = ("] + ["\t" + value + "," for value in values] + [");"]
 
+def target_phase(p, name, role):
+    # Only stable IDs are cached. Never retain PBX text or offsets: put/append
+    # still read the current object after every preceding mutation.
+    cache = p.__dict__.setdefault("_system_target_phases", {})
+    if name not in cache:
+        target_id, target = p.target(name)
+        phases = {}
+        for candidate in ("Sources", "Frameworks", "Resources"):
+            match = re.search(r"([A-F0-9]{24}) /\* " + candidate + r" \*/", target)
+            if match:
+                phases[candidate] = match.group(1)
+        cache[name] = (target_id, phases)
+    target_id, phases = cache[name]
+    if role not in phases:
+        raise ValueError("Native target phase not found: " + name + "." + role)
+    return target_id, phases[role]
+
 def member(p, root, name, relative, role):
-    target_id, target = p.target(name)
-    phase = re.search(r"([A-F0-9]{24}) /\* " + role + r" \*/", target).group(1)
+    target_id, phase = target_phase(p, name, role)
     path = Path(relative)
     if path.is_absolute() or ".." in path.parts:
         raise ValueError("Unsafe path: " + relative)
@@ -52,8 +68,7 @@ def retire_resource(p, name, relative):
     path = Path(relative)
     if path.is_absolute() or ".." in path.parts or path.suffix != ".xcstrings":
         raise ValueError("Unsafe retired catalog: " + relative)
-    target_id, target = p.target(name)
-    phase = re.search(r"([A-F0-9]{24}) /\* Resources \*/", target).group(1)
+    target_id, phase = target_phase(p, name, "Resources")
     ref = p.identifier("file:" + path.as_posix())
     build = p.identifier("build:" + target_id + ":" + path.as_posix())
     declared = [bool(re.search(r"(?m)^\t\t" + ident + r" /\*", p.text))
@@ -88,8 +103,7 @@ def retire_resource(p, name, relative):
         raise ValueError("Retired resource still has another owner: " + relative)
 
 def package(p,name,product_name,package_id):
-    target_id,target = p.target(name)
-    phase = re.search(r"([A-F0-9]{24}) /\* Frameworks \*/",target).group(1)
+    target_id, phase = target_phase(p, name, "Frameworks")
     product = p.identifier("package-product:" + target_id + ":" + product_name)
     build = p.identifier("package-build:" + target_id + ":" + product_name)
     put(p,"XCSwiftPackageProductDependency",product,product_name,
@@ -158,6 +172,8 @@ def create(p,root,d,app_id,project_id,products):
         array("buildRules",[]) + array("dependencies",[]) + ["name = " + q(name) + ";"] +
         array("packageProductDependencies",[]) + ["productName = " + q(name) + ";",
         "productReference = " + product + ";","productType = " + q("com.apple.product-type." + kind) + ";"])
+    # create() is the only operation that replaces a target/phase graph.
+    p.__dict__.setdefault("_system_target_phases", {})[name] = (ident, phases)
     p.append(project_id,"targets",ident + " /* " + name + " */,")
     p.append(products,"children",product + " /* " + name + ".appex */,")
     proxy,dependency = [p.identifier(k + ":" + name) for k in ("proxy","dependency")]
@@ -226,8 +242,15 @@ def main():
     p.append(project_id,"packageReferences",background + " /* MaktabahBackgroundCore */,")
     packages={"MaktabahBackgroundCore":background,"OtzariaActionCore":"44E970B960139E9AA64F4E71",
               "TorahInspectorCore":"A10000000000000000000001","ZIPFoundation":"CEF000000000000000000001",
-              "libzstd":"F30576E12FA46222005732C6"}
+              "libzstd":"F30576E12FA46222005732C6",
+              "HanlinChatCore":"7ACD0375437AEDE1033DEFB5",
+              "HanlinScriptExtensions":"7ACD0375437AEDE1033DEFB5",
+              "HanlinScriptUI":"7ACD0375437AEDE1033DEFB5",
+              "HanlinHostContracts":"7ACD0375437AEDE1033DEFB5",
+              "HanlinChatUI":"7ACD0375437AEDE1033DEFB5",
+              "HanlinPresentationKit":"7ACD0375437AEDE1033DEFB5"}
     package(p,"Maktabah-iOS","MaktabahBackgroundCore",background)
+    for name in manifest.get("appPackages", []): package(p,"Maktabah-iOS",name,packages[name])
     for relative in manifest["appSources"]: member(p,root,"Maktabah-iOS",relative,"Sources")
     retired_resources = manifest.get("retiredAppResources", [])
     if set(retired_resources) & set(manifest["appResources"]):

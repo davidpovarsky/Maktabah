@@ -1,0 +1,122 @@
+{
+  "addedTargetMemberships": {
+    "Maktabah-iOS": [
+      "Source/ChavrusaText/Annotations/UnifiedEditors/FirstSave/AnnotationFirstSavePersistence.swift",
+      "Source/ChavrusaText/Annotations/UnifiedEditors/FirstSave/AnnotationFirstSaveSession.swift"
+    ]
+  },
+  "baseCommit": "3720ebf8f4a152455bd620c0cd299f7b61ca0703",
+  "firstSaveBoundary": {
+    "persistence": "Original transaction composition over current AnnotationRepository/LocalEditor owners; no alternate database or engine",
+    "scope": "Both exact tracked files added only to existingTargetSources.Maktabah-iOS. Sparse working copies are absent, but canonical Git blobs exist; original generator already supports Git-backed member paths.",
+    "session": "Entire file is guarded by #if os(iOS) && !MAKTABAH_EXTENSION; original NotebookAnnotationStorage declares its creation-session conformance"
+  },
+  "invariants": {
+    "firstSaveNotAddedToExtensionsOrMacApps": true,
+    "noCompilerOrNativeTest": true,
+    "noGeneratorRun": true,
+    "noSDKOrEngineDuplication": true,
+    "noSourceBodiesChanged": true,
+    "packageOwnedFilesNotAdded": true
+  },
+  "kind": "ORIGINAL_APP_SOURCE_OWNERSHIP_CORRECTION_NO_COMPILATION",
+  "manifest": {
+    "afterSHA256": "de0f06727c70f91b13cf28f2ba0836868b353516574e3268c1326c9dc856b682",
+    "beforeSHA256": "53c22d938eda8e17e1f2294a3c4b8fb5cf4d1b965467fe8a6f97e5bd5424707e",
+    "path": "Source/ChavrusaText/SystemIntegration/Targets/targets.json"
+  },
+  "observedUTC": "2026-12-03T22:47:50.328808+00:00",
+  "otherTargetsChanged": [],
+  "packageOwnership": {
+    "OtzariaSharedCorpus": {
+      "declarationLines": [
+        177,
+        197
+      ],
+      "platforms": [
+        "iOS17",
+        "macOS14"
+      ],
+      "product": ".library(name: \"OtzariaSharedCorpus\", targets: [\"OtzariaSharedCorpus\"])",
+      "sourceList": "readerSources",
+      "sourceListLines": [
+        140,
+        158
+      ],
+      "sources": [
+        "Source/Otzaria/SharedCorpus/OtzariaCorpusProvenance.swift",
+        "Source/Otzaria/SharedCorpus/OtzariaCorpusProvider.swift",
+        "Source/Otzaria/SharedCorpus/OtzariaCorpusReader.swift"
+      ],
+      "target": "OtzariaSharedCorpus"
+    },
+    "OtzariaSharedZayit": {
+      "availability": "Runtime always imports OtzariaSharedCorpus; original native path requires os(iOS) && OTZARIA_ORIGINAL_ZAYIT_AVAILABLE, otherwise initialization fails closed.",
+      "declarationLines": [
+        236,
+        252
+      ],
+      "dependencies": [
+        "OtzariaSharedCorpus",
+        "TorahInspectorCore",
+        "OriginalZayitC/MaktabahZayitSearch only when explicitly configured for iOS"
+      ],
+      "product": ".library(name: \"OtzariaSharedZayit\", targets: [\"OtzariaSharedZayit\"])",
+      "sourceList": "zayitSources",
+      "sources": [
+        "Source/Otzaria/SharedZayit/OtzariaSharedZayitRuntime.swift"
+      ],
+      "target": "OtzariaSharedZayit"
+    },
+    "appReferencesOutsideThoseFourFiles": "No Source tree references to OtzariaCorpusReader/OtzariaCorpusProvenance/OtzariaSharedZayitRuntime or import OtzariaSharedCorpus outside those four files",
+    "manifestPath": "Package.swift",
+    "manifestSHA256": "8f9ca14cf03ad4790aef8de0d5f7e13bdce5e734e0977e2a7dbc9cbd947ccf69",
+    "reasonNotAddedToApp": "These consumer-facing shared package sources are compiled by their existing original package targets. The app has no OtzariaSharedCorpus product dependency; direct inclusion would introduce an unavailable module and duplicate SDK ownership."
+  },
+  "sourceIdentity": {
+    "Source/ChavrusaText/Annotations/UnifiedEditors/FirstSave/AnnotationFirstSavePersistence.swift": {
+      "bytes": 12785,
+      "gitTrackedAtBase": true,
+      "materializedInSparseRoot": false,
+      "sha256": "f91f90edfc993ae8d846bbdd532dca9cf5bfabfa9dd2b33001cbe695d68dea79"
+    },
+    "Source/ChavrusaText/Annotations/UnifiedEditors/FirstSave/AnnotationFirstSaveSession.swift": {
+      "bytes": 7724,
+      "gitTrackedAtBase": true,
+      "materializedInSparseRoot": false,
+      "sha256": "75043403df22613311ff7659286e6469b420ead217f5f06038efba95ea5fbd3e"
+    },
+    "Source/Otzaria/SharedCorpus/OtzariaCorpusProvenance.swift": {
+      "bytes": 5900,
+      "gitTrackedAtBase": true,
+      "materializedInSparseRoot": false,
+      "sha256": "6b783f6335bfae06fc7b6c0624ed00ff8c99637a21abfbb244e7f437fbcd28be"
+    },
+    "Source/Otzaria/SharedCorpus/OtzariaCorpusProvider.swift": {
+      "bytes": 6909,
+      "gitTrackedAtBase": true,
+      "materializedInSparseRoot": false,
+      "sha256": "9b6ec287670e150f3adb5eff68ad405a3b7ac5dbe7a72c80c837200392f64291"
+    },
+    "Source/Otzaria/SharedCorpus/OtzariaCorpusReader.swift": {
+      "bytes": 12507,
+      "gitTrackedAtBase": true,
+      "materializedInSparseRoot": false,
+      "sha256": "1248974b31c56108318b6fb7e92e5d7cda49de40cf55c098443153412fdd9504"
+    },
+    "Source/Otzaria/SharedZayit/OtzariaSharedZayitRuntime.swift": {
+      "bytes": 12469,
+      "gitTrackedAtBase": true,
+      "materializedInSparseRoot": false,
+      "sha256": "c000ee4536fec4e0d359465bb6c25c85f5c962475d092fa2eb92e1bf70b55b24"
+    }
+  },
+  "verifierFinding": {
+    "coordinationOwner": "Existing PRO03 PR28 verifier/PBX owner, via root; no parallel verifier or PBX patch here.",
+    "currentRule": "The broad Source/Otzaria *.swift scan exempts only package_roots Actions and UIRouting; it otherwise requires a filename in Maktabah-iOS Sources.",
+    "path": "Scripts/CI/verify-otzaria-xcode-project.py",
+    "recommendedBoundedRule": "Recognize exactly the four source paths listed here as original root Package.swift-owned facade/runtime sources; require each absent from app Sources and skip only their app-required check. Preserve all existing app/package checks and actual shared underlying repository/domain source memberships. Do not blanket-exclude all root SwiftPM readerSources, which intentionally reuse original app code.",
+    "sha256": "f544feae9af32269c2e68640fbe0ab8f04ee9dba9b801f331a480eb851cb7bf5",
+    "verifierExecution": "NOT_RUN; original generator and owner verifier follow this manifest commit."
+  }
+}

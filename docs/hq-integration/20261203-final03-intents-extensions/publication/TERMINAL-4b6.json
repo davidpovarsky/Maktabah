@@ -1,0 +1,24 @@
+{
+  "status": "EXACT_GITHUB_OBJECTS_IMPORTED",
+  "head": "4b6f8f32d7b5d5364d7c3752c27e3268b3fef7af",
+  "base": "579a5fdcf65159ad582c9a50974de32f471efbe7",
+  "objectCount": 168,
+  "rawBytes": 1203758,
+  "transportSHA256": "bcb1c61f413252131fe0e8fdd98461e6aecfba58e11aa4cafff1a5574e0a50fd",
+  "windowsPID": 7768,
+  "exitCode": 0,
+  "durationSeconds": 138.42,
+  "refUpdated": false,
+  "worktreeUpdated": false,
+  "independentLocalReadback": {
+    "actualGitSHA": "4b6f8f32d7b5d5364d7c3752c27e3268b3fef7af",
+    "tree": "f3613e8ae7d2282e3616a3a597f0b86943408d4a",
+    "rawSHA256": "4088f544adaff97e4b7ca39a3dab8604b46ceb2982d4370d133b7c2e475185cf",
+    "rawBytes": 1312,
+    "parents": [
+      "7c3e0d531d04b547cf6f5669f76b1b225bb4f4c6",
+      "691bfd85aec6c758ebe2a4d44f70da96a74d1638"
+    ]
+  },
+  "asanaStory": "1221149987710101"
+}

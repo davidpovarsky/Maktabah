@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "base": "1642d47a25b9ea34d6743b71fad3f046654dcbc4",
+  "donor": "1797f7d56183f23fe547af6aba5c331508c038e7",
+  "files": [
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/MaktabahSpotlightPreviewController.swift",
+      "bytes": 4016,
+      "sha256": "f1b345d34332beb90b87dbbf18b03006d48d149272b5314aecdca9d595ee7e89",
+      "blob": "bf398639f582ef8e0d24d3edffdab78861ff829f"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightPreviewView.swift",
+      "bytes": 2754,
+      "sha256": "6713693e3b2a68efc27554c352c4f5fd7c0ec507a11cb7c98405a1a62c35abd2",
+      "blob": "71cda6b7882758272865e11a5c9feb5b309d0a26"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/Preview-Info.plist",
+      "bytes": 1246,
+      "sha256": "faa181436bad8d0f136ed68c60d5c3af72f3e6659fe117d736688c2aa9309e2a",
+      "blob": "893c431f345bf08a30f45a64e46d0466197e2c55"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/Resources/InfoPlist.xcstrings",
+      "bytes": 769,
+      "sha256": "dfbd13cc12605c550a225b80c48ebba914d08a52f63034710565b466b643ecd1",
+      "blob": "a71c050d7b6feacf45cf96586cecfabe4c983963"
+    }
+  ],
+  "bytes": 8785,
+  "sourceIdentity": "exact original donor blobs",
+  "sourceChecks": {
+    "plistParses": true,
+    "searchableItemsEnabled": true,
+    "displayNameLocales": [
+      "ar",
+      "en",
+      "he",
+      "id"
+    ]
+  },
+  "nativeTestsExecuted": 0,
+  "nativeStatus": "NOT_RUN",
+  "requiredTarget": {
+    "name": "MaktabahSpotlightPreview",
+    "kind": "app-extension",
+    "bundleIdentifier": "com.davidpovarsky.chavrusatext.SpotlightPreview",
+    "profileKey": "SPOTLIGHT_PREVIEW",
+    "info": "Source/ChavrusaText/SystemIntegration/Spotlight/Preview-Info.plist",
+    "entitlements": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
+    "sources": [
+      "Source/ChavrusaText/ReaderRendering/ReaderSelectionRangeMapper.swift",
+      "Source/ChavrusaText/Search/ReaderSearchContextCoordinator.swift",
+      "Source/ChavrusaText/SystemIntegration/Common/MaktabahSystemAppearance.swift",
+      "Source/ChavrusaText/SystemIntegration/Presentation/LibraryCompactTextView.swift",
+      "Source/ChavrusaText/SystemIntegration/Spotlight/MaktabahSpotlightPreviewController.swift",
+      "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightCatalogProjection.swift",
+      "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightLibraryIdentity.swift",
+      "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightLibraryStorage.swift",
+      "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightPreviewView.swift",
+      "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightProjectionStore.swift",
+      "Source/Core/TextProcessing/TextStorage.swift",
+      "Source/LibraryBackend/StudyLayout/Rendering/LibraryStudyTextBlock.swift",
+      "Source/UI/iOS/MaktabahApp.swift",
+      "Source/UI/iOS/Wrappers/iOSIbarotTextView.swift"
+    ],
+    "packages": [
+      "MaktabahBackgroundCore",
+      "OtzariaActionCore",
+      "TorahInspectorCore",
+      "ZIPFoundation",
+      "libzstd"
+    ],
+    "resources": [
+      "Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings",
+      "Source/Localizable.xcstrings",
+      "Source/Assets.xcassets",
+      "Source/Core/Configuration/Typhography/Fonts/Lateef-Bold.ttf",
+      "Source/Core/Configuration/Typhography/Fonts/Lateef-Regular.ttf",
+      "Source/Core/Configuration/Typhography/Fonts/ScheherazadeNew-Regular.ttf",
+      "Source/Core/Configuration/Typhography/Fonts/UthmanTN1-Ver10.otf",
+      "Source/Features/Widget/Config/NotoNaskhArabic-Medium.ttf",
+      "Source/Otzaria/DataProfiles/miniTest10.profile.json",
+      "Vendor/OtzariaSearchEngine/Resources/dictionary.json",
+      "Vendor/OtzariaSearchEngine/Resources/Acronyms.json",
+      "Source/PrivacyInfo.xcprivacy",
+      "Source/ChavrusaText/SystemIntegration/Spotlight/Resources/InfoPlist.xcstrings",
+      "Source/Features/Annotations/Models/Annotation.xcstrings"
+    ],
+    "swiftObjCInteropMode": "objc"
+  },
+  "sharedRendererOwner": "OTZ-FINAL-03 intents_extensions",
+  "targetConfigurationOwner": "OTZ-FINAL-03 root",
+  "releaseOwner": "existing UD-G7 owner; no competing upload"
+}

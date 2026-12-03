@@ -4578,6 +4578,18 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         return .init(destination: state.destination, presentation: state.presentation,
             content: state.content, state: state.state, focus: actual)
     }
+    /// The existing Inspector witness owns its coach in every guide phase.
+    /// Reading the observed publication also invalidates the root SwiftUI view
+    /// on mount/removal; the live check rejects a detached or replaced surface.
+    var guideInspectorIsVisible: Bool {
+        let destination = UIDestinationID(rawValue: "native.reader.inspector")!
+        guard mounted, foreground, visible[destination]?.isVisible == true,
+              let evidence = visibilityChecks[destination]?(), evidence.isVisible,
+              evidence.sceneID == sceneID,
+              let actual = try? surface(.inspector), actual == evidence.surface else { return false }
+        return true
+    }
+
     /// Recheck the original UIKit surface after the navigation request has been retired.
     func guidePresentationIdentity(for route: RouteSpec) throws -> NativeSceneIdentity? {
         guard mounted, foreground, isPresentationReady(for: route), let kind = surfaceKind(route.destination),

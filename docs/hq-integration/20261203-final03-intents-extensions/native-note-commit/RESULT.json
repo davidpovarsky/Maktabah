@@ -1,0 +1,48 @@
+{
+  "source": "2be4349e9a8a7e4b3db1363627afe34509fc4c00",
+  "owner": "otz-final03-intents-extensions",
+  "startUTC": "2026-12-03T20:58:29Z",
+  "pid": 61062,
+  "priorAttempt": {
+    "job": "job_f19669dd4f36",
+    "status": "Sentinel20s timeout interrupted compilation before any test execution",
+    "log": "core-user-mutation.log",
+    "sha256": "3d96b63e0ac507cfccdb2c468462f467885912e595a381f91e1db005c24ed808"
+  },
+  "checks": [
+    {
+      "name": "core-user-mutation-resume",
+      "command": [
+        "xcrun",
+        "swift",
+        "test",
+        "--package-path",
+        "/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Source/Otzaria/Actions",
+        "--scratch-path",
+        "/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/core-build",
+        "--filter",
+        "UserDataMutationTests"
+      ],
+      "exit": 0,
+      "seconds": 22.328,
+      "log": "/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/core-user-mutation-resume.log",
+      "sha256": "92a890bd7f9e1c55fdfaa0f13d7fd5d11957b699b8dd6feffc229c4878ee8388"
+    },
+    {
+      "name": "native-note-commit",
+      "command": [
+        "python3",
+        "/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/Tests/HQ/system-integration/writes/run_note_commits.py",
+        "--core-build",
+        "/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/core-build"
+      ],
+      "exit": 1,
+      "seconds": 6.539,
+      "log": "/Users/m1/builds/Maktabah-final03-2be4349e-note-commit/native-note-commit.log",
+      "sha256": "c4d690558a9c06a60cce0cb61b6935db307b5f55c5e2611c2d69a6ff92a4914c"
+    }
+  ],
+  "endUTC": "2026-12-03T20:58:58Z",
+  "diskAfter": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk3s5   482797652 417128888  14441676    97% 7106115 144416760    5%   /System/Volumes/Data\n",
+  "passed": false
+}

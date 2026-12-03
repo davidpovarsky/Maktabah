@@ -33,6 +33,18 @@ struct MaktabahNativeShortcuts: AppShortcutsProvider {
             phrases: ["Get related sources in \(.applicationName)"],
             shortTitle: LocalizedStringResource("Get Related Sources", table: "SystemIntegration"),
             systemImageName: "link")
+        AppShortcut(intent: AddMaktabahNoteIntent(),
+            phrases: ["Add a note in \(.applicationName)"],
+            shortTitle: LocalizedStringResource("Add a Passage Note", table: "SystemIntegration"),
+            systemImageName: "square.and.pencil")
+        AppShortcut(intent: SetMaktabahPassageFavoriteIntent(),
+            phrases: ["Set a passage favorite in \(.applicationName)"],
+            shortTitle: LocalizedStringResource("Set Passage Favorite", table: "SystemIntegration"),
+            systemImageName: "star")
+        AppShortcut(intent: SetMaktabahBookFavoriteIntent(),
+            phrases: ["Set a book favorite in \(.applicationName)"],
+            shortTitle: LocalizedStringResource("Set Book Favorite", table: "SystemIntegration"),
+            systemImageName: "book.closed")
     }
 }
 #endif

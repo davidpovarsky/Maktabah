@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/Maktabah-otz-final03-native-20261203/Scripts/CI/system-integration-targets.py", line 297, in <module>
+    if __name__=="__main__": main()
+                             ^^^^^^
+  File "/mnt/development/projects/worktrees/Maktabah-otz-final03-native-20261203/Scripts/CI/system-integration-targets.py", line 254, in main
+    for relative in manifest["appSources"]: member(p,root,"Maktabah-iOS",relative,"Sources")
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/worktrees/Maktabah-otz-final03-native-20261203/Scripts/CI/system-integration-targets.py", line 49, in member
+    raise ValueError("Missing original member: " + relative)
+ValueError: Missing original member: Source/ChavrusaText/SystemIntegration/Background/Integration/MaktabahBackgroundLibraryService.swift

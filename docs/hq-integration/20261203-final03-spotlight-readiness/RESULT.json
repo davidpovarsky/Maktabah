@@ -1,0 +1,66 @@
+{
+  "scope": "Exact test-only readiness witness; not product native acceptance",
+  "sourceSHA256": "e67e480ba213f4bbddedf14ec4073e4ed826cd1e0c65da3d635e05383fd1abd0",
+  "helperBodySHA256": "948de533e8992db5ef8e4f1bebb000bb0b6f658030f37c5801ef5c10edf5cef4",
+  "helperCompilationSHA256": "3d08a52f28755c8f17a7f353018e6d13f902908823d200e1c3b1c029ff032b25",
+  "driverSHA256": "001fae2161fb122ca047a05d1abb33a97c3431a4bef648e46a2ad3fa9f5997f1",
+  "command": [
+    "xcrun",
+    "swiftc",
+    "-swift-version",
+    "6",
+    "-parse-as-library",
+    "-module-cache-path",
+    "/Users/m1/builds/otz-final03-spotlight-readiness-20261203/ModuleCache",
+    "/Users/m1/builds/otz-final03-spotlight-readiness-20261203/Readiness.swift",
+    "/Users/m1/builds/otz-final03-spotlight-readiness-20261203/Controls.swift",
+    "-o",
+    "/Users/m1/builds/otz-final03-spotlight-readiness-20261203/SpotlightReadinessControls"
+  ],
+  "startedUTC": "2026-12-03T20:45:16.072828+00:00",
+  "compileExit": 0,
+  "executableSHA256": "5d66a809d6c2c85ae82f6657fca6f14804b00b1de11eef47a48437d8ffedc4bc",
+  "runtimeExit": 0,
+  "controls": {
+    "cases": [
+      {
+        "name": "missing_database_does_not_create",
+        "status": "PASS"
+      },
+      {
+        "name": "pending_or_partial_rows_cannot_authorize_cold_termination",
+        "status": "PASS"
+      },
+      {
+        "name": "previous_payload_acknowledgement_is_not_current",
+        "status": "PASS"
+      },
+      {
+        "name": "different_backend_cannot_supply_requested_rows",
+        "status": "PASS"
+      },
+      {
+        "name": "acknowledged_corrupt_payload_is_rejected",
+        "status": "PASS"
+      },
+      {
+        "name": "unsupported_schema_is_rejected",
+        "status": "PASS"
+      },
+      {
+        "name": "two_exact_acknowledgements_read_without_database_changes",
+        "status": "PASS"
+      },
+      {
+        "name": "real_wal_publication_waits_for_original_committed_acknowledgement",
+        "status": "PASS"
+      }
+    ],
+    "failed": 0,
+    "passed": 8,
+    "scope": "Exact new test-only SQLite readiness witness; no app or system UI"
+  },
+  "elapsedSeconds": 3.515,
+  "finishedUTC": "2026-12-03T20:45:19.587957+00:00",
+  "compileLogSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

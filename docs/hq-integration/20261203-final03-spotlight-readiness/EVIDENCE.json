@@ -1,0 +1,47 @@
+{
+  "baseCommit": "7b5fa07ebe3c65622467afe583442dcc1f1cfa7f",
+  "files": {
+    "CONTROLS.json": {
+      "bytes": 954,
+      "sha256": "e6e7e939ee60725791fdf528232600136629de0c594d08165461cd3a137da1f4"
+    },
+    "Controls.swift": {
+      "bytes": 8722,
+      "sha256": "001fae2161fb122ca047a05d1abb33a97c3431a4bef648e46a2ad3fa9f5997f1"
+    },
+    "README.md": {
+      "bytes": 2837,
+      "sha256": "a060c014f6137c4204beb87cde70a81cbc454f843dccb15739d6d06a43fb85bb"
+    },
+    "RESULT.json": {
+      "bytes": 2287,
+      "sha256": "4031efe2feba32fb1fc0bd08b30d8ca1e22b18f7df1ab778efa65d7be671132b"
+    },
+    "Readiness.swift": {
+      "bytes": 4572,
+      "sha256": "3d08a52f28755c8f17a7f353018e6d13f902908823d200e1c3b1c029ff032b25"
+    },
+    "STARTED.json": {
+      "bytes": 961,
+      "sha256": "9057094493f506d5a932a58b8a2f73c93e67bdccb2f68373e32a18f4c141294e"
+    },
+    "compile.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runtime.log": {
+      "bytes": 955,
+      "sha256": "3d9a85db152150fe1827de02c44e34db37041805f9294d6c664c3d20f72f6293"
+    }
+  },
+  "host": "host_4b47bdb65d00e49d",
+  "nativeProductAcceptance": "NOT_RUN",
+  "runtimeDirectory": "/Users/m1/builds/otz-final03-spotlight-readiness-20261203",
+  "schema": "otzaria.spotlight-readiness.evidence.v1",
+  "sourceFiles": {
+    "Maktabah-iOSUITests/SystemIntegrationRuntimeSupport.swift": "fe93c43871c5bc51c81039c19b56b7d0c2ce5d82f1198b6c4ca1c03e356dcb32",
+    "Maktabah-iOSUITests/SystemIntegrationSpotlightAcceptanceTests.swift": "e67e480ba213f4bbddedf14ec4073e4ed826cd1e0c65da3d635e05383fd1abd0"
+  },
+  "toolchain": "Apple Swift 6.4; Xcode 27.0 27A266a",
+  "validationJob": "job_70553051d00e"
+}

@@ -131,7 +131,7 @@ struct MaktabahNativeRoutingHost: ViewModifier {
             .environment(\.otzariaGuidedReadingDestination, guideReadingDestination)
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 if let guidedTour, guidedTour.step.destination.destination.rawValue != "native.reader.inspector"
-                    || guidedTour.phase != .coaching {
+                    || session?.guideInspectorIsVisible != true {
                     OtzariaGuidedTourPanel(run: guidedTour)
                 }
             }
@@ -378,8 +378,22 @@ struct OtzariaGuidedTourButton: View {
 private struct OtzariaGuidedTourPanel: View {
     let run: UIGuideRun
     @Environment(\.locale) private var locale
+    @AccessibilityFocusState(for: .voiceOver) private var focusedInstruction: InstructionFocus?
+    private struct InstructionFocus: Hashable, Sendable {
+        let step: Int
+        let text: String
+    }
     private var language: String { locale.language.languageCode?.identifier ?? "en" }
     private func text(_ english: String, _ hebrew: String) -> String { guideText(english, hebrew, language: language) }
+    private var instruction: InstructionFocus {
+        let message: String
+        if case .blocked = run.phase {
+            message = text("This step is unavailable.", "השלב הזה אינו זמין.")
+        } else {
+            message = run.step.coachingText(language: language)
+        }
+        return .init(step: run.stepIndex, text: message)
+    }
 
     var body: some View {
         switch run.phase {
@@ -388,10 +402,20 @@ private struct OtzariaGuidedTourPanel: View {
             VStack(alignment: .leading, spacing: 10) {
                 if run.phase == .navigating {
                     ProgressView(text("Opening…", "פותח…"))
-                } else if case .blocked = run.phase {
-                    Text(text("This step is unavailable.", "השלב הזה אינו זמין."))
                 } else {
-                    Text(run.step.coachingText(language: language))
+                    let message = instruction
+                    Text(message.text)
+                        .accessibilityIdentifier("otzaria-guided-tour-instruction")
+                        .accessibilityFocused($focusedInstruction, equals: message)
+                        .task(id: message) {
+                            // Let the actual instruction enter the accessibility
+                            // tree. Removal/replacement cancels this view task.
+                            await Task.yield()
+                            guard !Task.isCancelled else { return }
+                            // VoiceOver has its own focus; the original search
+                            // field keeps its native keyboard first responder.
+                            focusedInstruction = message
+                        }
                 }
                 ViewThatFits(in: .horizontal) {
                     HStack { controls }
@@ -409,15 +433,22 @@ private struct OtzariaGuidedTourPanel: View {
     @ViewBuilder private var controls: some View {
         if run.phase == .awaitingUser {
             Button(text("Open", "פתיחה")) { run.performManualNavigation() }
+                .accessibilityIdentifier("otzaria-guided-tour-open")
         }
         if run.phase == .coaching {
-            if run.stepIndex > 0 { Button(text("Back", "חזרה")) { run.back() } }
+            if run.stepIndex > 0 {
+                Button(text("Back", "חזרה")) { run.back() }
+                    .accessibilityIdentifier("otzaria-guided-tour-back")
+            }
             Button(run.isLastStep ? text("Finish", "סיום הסיור") : text("Next", "הבא")) { run.next() }
+                .accessibilityIdentifier("otzaria-guided-tour-advance")
         }
         if run.phase != .navigating {
             Button(text("Explore", "שיטוט חופשי")) { Task { await run.explore() } }
+                .accessibilityIdentifier("otzaria-guided-tour-explore")
         }
         Button(text("Stop", "סיום")) { Task { await run.stop() } }
+            .accessibilityIdentifier("otzaria-guided-tour-stop")
     }
 
     static func searchTour() throws -> UIGuideDefinition {

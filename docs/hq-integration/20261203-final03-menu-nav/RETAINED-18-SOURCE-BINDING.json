@@ -1,0 +1,95 @@
+{
+  "sourceCommit": "f568b9b5de46c254c324cdceff540fc877e6d4b9",
+  "acceptedEvidenceCommit": "8a7db9c91a7b1766dea1f69b75353683fbd6f6a8",
+  "acceptedMenuSource": "ff518e79db54cb7dc7df50930cad91f3859d92c1",
+  "acceptedSpotlightSource": "d85f464760befbe1a9444790e5c7547f73ae746e",
+  "retainedPortableControls": 18,
+  "menuControls": 9,
+  "spotlightControls": 9,
+  "controlsReexecuted": 0,
+  "scope": "Current exact caller sources plus original accepted helper/host contracts; no new portable result and no real receiver/UIKit/system runtime coverage",
+  "retainedFiles": [
+    {
+      "path": "docs/hq-integration/20261202-pro01-menu-public-invocation/HANDOFF.md",
+      "bytes": 7642,
+      "sha256": "ce3ad1dc00735a49e2a29ff9f86bf967c2ad1e53e06af7d1d10fd1e507606284"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro01-menu-public-invocation/EVIDENCE-MANIFEST.json",
+      "bytes": 6098,
+      "sha256": "062d183e89d49524d51a334ca8214f8122dd13e3453d0c257242cac2fb4a9bd6"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro01-menu-public-invocation/receipts/CALLER-RUNTIME-01.json",
+      "bytes": 7619,
+      "sha256": "aa0cdd627e2c670750909bbd2a44a3dc5095dcb04060f430795e8ca36cbf8f7d"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro01-menu-public-invocation/receipts/CALLER-RUNTIME-01.stdout",
+      "bytes": 5840,
+      "sha256": "3292d3983b557d85feb24fa27624779dd577844c456f9ad10a27067dff2bd1de"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro01-menu-public-invocation/receipts/PROJECTION-MANIFEST.json",
+      "bytes": 1656,
+      "sha256": "56ca6b74e5911cfbe22c26b59f98db7b4de0f80243b691642b8260b8ec75db48"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro01-menu-public-invocation/IMMUTABLE-DEPENDENCY-ALIGNMENT.json",
+      "bytes": 1701,
+      "sha256": "2dfbdbff7a8198e98a8fa432a6967bb861d6e1209b8a7fe520c8d7a647315668"
+    },
+    {
+      "path": "docs/hq-integration/20261202-pro01-menu-public-invocation/IMMUTABLE-RECEIVER-API.json",
+      "bytes": 1923,
+      "sha256": "806536783e36969cb78baef11694b52f1d4bf10fa2007d39768543845270e831"
+    }
+  ],
+  "currentCallers": [
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuActions.swift",
+      "actualSha256": "c9abd098f962dfd7ec26d6dd3bc9bb3b0828ebbc6e22276a6b89d0780224514b",
+      "acceptedSha256": "c9abd098f962dfd7ec26d6dd3bc9bb3b0828ebbc6e22276a6b89d0780224514b",
+      "identical": true
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/Routing/MaktabahSpotlightRouter.swift",
+      "actualSha256": "cee4c705f2b2e68e27eb22ee6be24a499b7a2437a46f82f063cb774159e3d320",
+      "acceptedSha256": "cee4c705f2b2e68e27eb22ee6be24a499b7a2437a46f82f063cb774159e3d320",
+      "identical": true
+    }
+  ],
+  "currentHostContracts": [
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeWindowObservation.swift",
+      "actualSha256": "b9500b0abb21230a85f73f9814ef4e7ce2b75b12ab382d950ba336ace32c9570",
+      "acceptedSha256": "b9500b0abb21230a85f73f9814ef4e7ce2b75b12ab382d950ba336ace32c9570",
+      "identical": true
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeIntentOutcome.swift",
+      "actualSha256": "18857428d6a4c9f89a5a243f362368c504af5837f5efbcc54a1213e8aee7e5c9",
+      "acceptedSha256": "18857428d6a4c9f89a5a243f362368c504af5837f5efbcc54a1213e8aee7e5c9",
+      "identical": true
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeLibraryQueryIntentService.swift",
+      "actualSha256": "450ba155ac52752be59fcc1d45b6dbaa70f6ab58e6a3ff984a847ff052e23e8d",
+      "acceptedSha256": "450ba155ac52752be59fcc1d45b6dbaa70f6ab58e6a3ff984a847ff052e23e8d",
+      "identical": true
+    }
+  ],
+  "currentOriginalHelpers": [
+    {
+      "name": "sessionForSystemNavigation",
+      "acceptedSha256": "aded4a29d897cb22b7bb5e53e96c7c984c823ebe6a3029aa939d59e2fc7cdf1c",
+      "declarationPresentByteForByte": true
+    },
+    {
+      "name": "systemNavigationSnapshot",
+      "acceptedSha256": "6ae85cde2e451764f721c1e15b0827e588712bd392c211de9097b545833c2deb",
+      "declarationPresentByteForByte": true
+    }
+  ],
+  "receiverSignaturePreserved": true
+}

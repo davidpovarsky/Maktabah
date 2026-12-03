@@ -1,0 +1,38 @@
+{
+  "sourceCommit": "f568b9b5de46c254c324cdceff540fc877e6d4b9",
+  "nativeRuntime": "NOT_RUN",
+  "nativeSelectors": [
+    "Maktabah-iOSNativeTests/SystemMenuNativeAcceptanceTests/testEveryOriginalCatalogNodeSurvivesProductionLazyExpansion",
+    "Maktabah-iOSNativeTests/SystemMenuNativeAcceptanceTests/testOriginalReaderTOCRebuildsAndRejectsRetiredTabLease",
+    "Maktabah-iOSNativeTests/SystemMenuNativeAcceptanceTests/testTwoRealScenesRouteNativeCommandsOnlyToFocusedReader",
+    "Maktabah-iOSNativeTests/SystemMenuNativeAcceptanceTests/testOriginalSavedPositionsRemainDistinctAndDeletedBookmarkCannotNavigate",
+    "Maktabah-iOSNativeTests/SystemMenuNativeAcceptanceTests/testOriginalCommentaryMenuRetiresAfterSameTabPassageABA",
+    "Maktabah-iOSNativeTests/SystemMenuNativeAcceptanceTests/testActualReaderAbsenceDisablesReaderAndTabCommands"
+  ],
+  "menuUISelectors": [
+    "Maktabah-iOSUITests/SystemMenuBarAcceptanceTests/testActualMenuBarBrowsesCatalogAndOpensNonFirstRealWork",
+    "Maktabah-iOSUITests/SystemMenuBarAcceptanceTests/testActualMenuTOCRefreshesForSelectedOriginalReader",
+    "Maktabah-iOSUITests/SystemMenuBarAcceptanceTests/testActualHistoryMenuOpensExactOriginalSavedPassage",
+    "Maktabah-iOSUITests/SystemMenuBarAcceptanceTests/testActualBookmarkMenuUsesOriginalFavoriteAndExactPassage",
+    "Maktabah-iOSUITests/SystemMenuBarAcceptanceTests/testHebrewNativeLabelsBoundsKeyboardAndDisabledReaderState",
+    "Maktabah-iOSUITests/SystemMenuBarAcceptanceTests/testTwoActualMenuWindowsKeepFocusSpecificReaderAndTabs"
+  ],
+  "originalRunner": "Scripts/CI/runtime27-hosted-source-inputs.py",
+  "requiredHostReceipt": "build/hq-stage2/result.json with SIMULATOR_BUILD_FOR_REAL_UI_PASS and current exact source",
+  "requiredApp": "build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app",
+  "corpus": {
+    "bytes": 4355063808,
+    "sha256": "8389709c1702753af6f0719ef1c98c09854450e48ebb05fe1f95486b26348b01"
+  },
+  "boundOriginalInputs": [
+    "Tests/HQ/study-layout/full-v40-preparation/BOUNDED-DATA-HANDOFF.json",
+    "docs/hq-integration/wave2-20261127/reader/perf-natural-target-batch01-recovered-v40/DISCOVERY.json"
+  ],
+  "requires": [
+    "Original Anytype SDK admission and successful actual application build",
+    "Original native host/XCTest target, real app entitlements unchanged",
+    "Owned SDK-matched13-inch iPad runtime and verified full-v40 installation",
+    "Normal production bootstrap; OTZARIA_SYSTEM_MENU_NATIVE_ACCEPTANCE=1; fresh UUID workspace",
+    "Exact six native results with original verify-hosted-native-xctest.py; no skips; visible menu six separate"
+  ]
+}

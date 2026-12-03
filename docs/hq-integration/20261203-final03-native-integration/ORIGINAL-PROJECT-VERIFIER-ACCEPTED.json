@@ -1,0 +1,25 @@
+{
+  "schema": "otz-final03-original-project-verifier-current/1",
+  "parents": [
+    "ddd780171c3bb73221dc2f688d9ea7f64e366210",
+    "1da3c237daba07f62e9e2f7e1cc4254fa7df6de9"
+  ],
+  "candidate_tree_before_receipts": "2d78b0a5dc7b87bd78bebdbaac55e74291be351e",
+  "command": [
+    "/usr/bin/python3",
+    "/mnt/development/projects/worktrees/Maktabah-otz-final03-native-20261203/Scripts/CI/verify-otzaria-xcode-project.py"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 0.5133040769724175,
+  "stdout": "Verified Maktabah-iOS app/package source ownership for 196 Otzaria Swift files, Notebook first Save, both search frameworks, and required dictionaries\n",
+  "stderr": "",
+  "package_sha256": "3602e7af22324addee21157dc5b8d3915e181aa946e093c9b11d0f68a0a21f24",
+  "original_verifier_sha256": "8349f097b2f884aaa9f613992d660df9d6f5b65ab72e806694ca8295ed4d631e",
+  "current_verifier_sha256": "9d9c3cf9c98c9a1fd2b499f48b18ff2cb3fd94ff9c3df278ad1bd9ee16602ecb",
+  "pbx_sha256": "388f6c2a321fc9217f3197b19ba8071cdb0383d4e28198346c2575b2581e31e6",
+  "tracked_otzaria_swift_physically_present": 196,
+  "guard_change": "One explicitly independently reviewed Package identity literal only; every original predicate and assertion retained.",
+  "native_test_repeated": false,
+  "native_build": "NOT_RUN",
+  "recovery_scope": "The earlier controller failed after invoking the verifier but before retaining its output because sparse merge removed the evidence directory. That result is UNKNOWN_NOT_COUNTED. The retained recovery correctly rejected two absent FirstSave files after the sparse merge. Both exact tracked blobs are now restored before this final source-verifier run. No native/compiler/XCTest case was repeated."
+}

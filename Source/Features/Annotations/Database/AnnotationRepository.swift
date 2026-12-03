@@ -345,7 +345,21 @@ final class AnnotationRepository: SyncPendingManaging, Sendable {
 
     @discardableResult
     func addAnnotation(_ annotation: Annotation) throws -> (id: Int64, saved: Annotation) {
-        guard let _db else { throw NSError(domain: "DBNil", code: 1) }
+        let connection = try captureLocalEditorConnection()
+        return try connection.database.withSerializedAccess {
+            try connection.lifetime.withCurrent {
+                try addAnnotation(annotation, using: connection)
+            }
+        }
+    }
+
+    /// Same original insertion, tags and sync queue, on the captured owner.
+    /// The caller holds this connection's SQLite serialization and lifetime.
+    /// Do not read repository state or reenter its lifetime from this body.
+    @discardableResult
+    func addAnnotation(_ annotation: Annotation, using connection: AnnotationLocalEditorConnection)
+        throws -> (id: Int64, saved: Annotation) {
+        let database = connection.database
         var rowId: Int64 = 0
 
         var annotationToSave = assigningAnnotationIdentityForInsertion(annotation)
@@ -353,12 +367,12 @@ final class AnnotationRepository: SyncPendingManaging, Sendable {
 
         let sanitizedTags = sanitizeTagNames(annotationToSave.tags)
 
-        try transaction {
-            rowId = try self.insertAnnotationRow(annotationToSave, into: _db)
+        try database.transaction {
+            rowId = try self.insertAnnotationRow(annotationToSave, into: database)
             if rowId > 0 {
-                try self.replaceTags(sanitizedTags, for: rowId)
+                try self.replaceTags(sanitizedTags, for: rowId, database: database)
                 if let ckId = annotationToSave.ckRecordId {
-                    try self.addPendingSync(ckRecordId: ckId, operation: "upload")
+                    try connection.syncPending.addPendingSync(ckRecordId: ckId, operation: "upload")
                 }
             } else {
                 throw NSError(domain: "InsertError", code: -1)
@@ -385,9 +399,15 @@ final class AnnotationRepository: SyncPendingManaging, Sendable {
         try transaction(cleanupTags: true) {
             // Recheck the actual current body inside this original transaction.
             // A prior sheet inspection cannot authorize overwriting a rich note.
+            #if MAKTABAH_EXTENSION
+            try AnnotationLocalEditorStoragePolicy.requirePlainWrite(
+                database: _db, annotationID: id, originalRecordID: annotation.ckRecordId
+            )
+            #else
             try AnnotationLocalEditorPersistence.requirePlainWrite(
                 database: _db, annotationID: id, originalRecordID: annotation.ckRecordId
             )
+            #endif
             let sql = "UPDATE \(annotationsTable) SET \(colAnnColor) = ?, \(colAnnType) = ?, \(colAnnNote) = ?, \(colAnnLastModified) = ? WHERE \(colAnnId) = ?;"
             let params: [Any] = [
                 updatedAnnotation.colorHex,

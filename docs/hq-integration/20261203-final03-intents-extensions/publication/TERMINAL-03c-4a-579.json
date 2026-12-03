@@ -1,0 +1,71 @@
+{
+  "recordedUTC": "2026-12-03",
+  "status": "EXACT_SOURCE_OBJECTS_VERIFIED",
+  "publicationRefUpdated": false,
+  "worktreeUpdatedByImports": false,
+  "receipts": [
+    {
+      "windowsPID": 33976,
+      "completed": true,
+      "events": [
+        {
+          "status": "EXACT_OBJECT_GRAPH_PUBLISHED_NO_REF",
+          "head": "03cdb96d3c8d84e0bc32965b0483b2f94fd9a1d2",
+          "tree": "6171767aa5ec4a8bc9944af6232cda9a6373b04e",
+          "base": "1642d47a25b9ea34d6743b71fad3f046654dcbc4",
+          "objects": 290,
+          "apiPosts": 170,
+          "planSHA256": "04fbb68f5b21e6223b8e4220289086a7067f4ff06cd8903e61c4c2e69b5313de",
+          "refUpdated": false,
+          "sourceHost": "development-server"
+        }
+      ]
+    },
+    {
+      "windowsPID": 1844,
+      "completed": true,
+      "events": [
+        {
+          "status": "EXACT_GITHUB_OBJECTS_IMPORTED",
+          "head": "4a431694f6a6725277a815ab90a97cc513d295d2",
+          "base": "1642d47a25b9ea34d6743b71fad3f046654dcbc4",
+          "objectCount": 144,
+          "rawBytes": 679518,
+          "freeBefore": 4637310976,
+          "freeAfter": 4636549120,
+          "refUpdated": false,
+          "worktreeUpdated": false,
+          "transportSHA256": "9b43cd4dc76c72d7e307511e3fe54e14fe4f0db8f73f393da46e14d80257994b"
+        }
+      ]
+    },
+    {
+      "windowsPID": 39228,
+      "completed": true,
+      "events": [
+        {
+          "status": "EXACT_GITHUB_OBJECTS_IMPORTED",
+          "head": "579a5fdcf65159ad582c9a50974de32f471efbe7",
+          "base": "4a431694f6a6725277a815ab90a97cc513d295d2",
+          "objectCount": 115,
+          "rawBytes": 985354,
+          "freeBefore": 4358049792,
+          "freeAfter": 4357861376,
+          "refUpdated": false,
+          "worktreeUpdated": false,
+          "transportSHA256": "fe1e44e43dc472b542d274fe4180f96b4716dda6798f9a7d7c7c19a6d4a18366"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Initial prefix publication received HTTP502; exact immutable object readback and bounded retry completed. No refs changed.",
+    "Signed remote history was recovered from original signature payloads, accepted only when raw Git SHA matched.",
+    "PID32528 command assembly failed before SSH or object import; restarted as PID7768 with explicit full command."
+  ],
+  "programSHA256": {
+    "export_git_objects.py": "b7dfcb7619c7f2c6faae69fe05bb2db3b0c9e9e1b36317ae75c3a04d37c8f678",
+    "github_object_bridge.js": "10274e04bf30b9591202f796de421c517ccbaf7713e0c169a7f753138404643c",
+    "import_git_objects.py": "ce37889c3677fc9f73ca2b0cf849bfae73ee7dc2c67e29dc9b0eff6a6a7fa8ab"
+  }
+}
