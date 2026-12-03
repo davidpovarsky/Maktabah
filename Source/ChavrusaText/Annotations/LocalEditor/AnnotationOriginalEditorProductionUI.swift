@@ -1121,7 +1121,7 @@ private final class AnnotationOriginalEditorSharePresentation: Identifiable {
                 if let pending { await pending.value }
                 // A cancelled invoke waiter can precede the original callback.
                 // Keep its account until actual drain and durable writing finish.
-                if let attempt, let actual = try await attempt.drainAdmittedOutcome() {
+                if let attempt, let actual = try await attempt.drainAdmittedOutcome(retrying: retrying) {
                     receiptURL = actual
                 }
                 if let presentation {
