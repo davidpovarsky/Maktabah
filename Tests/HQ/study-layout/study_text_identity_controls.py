@@ -175,6 +175,8 @@ exit(failed == 0 ? 0 : 1)
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, required=True)
+    parser.add_argument("--text-ranges", type=Path)
+    parser.add_argument("--identity-source", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--swiftc", default=shutil.which("swiftc"))
     args = parser.parse_args()
@@ -194,7 +196,14 @@ def main():
     start = source.index(start_marker)
     end = source.index("        let previousSelection", start)
     parts["cache_admission"] = source[start:end]
-    program = (PRELUDE + parts["valid"] + "\n" + parts["key"] + COORDINATOR
+    helper = ""
+    if args.text_ranges:
+        parts["same_bytes"] = declaration(args.text_ranges.read_text(), "static func sameBytes(")
+        helper = "import Foundation\nenum LibraryStudyTextRanges {\n" + parts["same_bytes"] + "\n}\n"
+    if args.identity_source:
+        parts["byte_identity"] = declaration(args.identity_source.read_text(), "enum SourceTextIdentity {")
+        helper = "import Foundation\n" + parts["byte_identity"] + "\n" + helper
+    program = (helper + PRELUDE + parts["valid"] + "\n" + parts["key"] + COORDINATOR
                + parts["selection"] + "\n" + parts["annotation"] + "\n"
                + parts["current"] + "\n"
                + "}\n@MainActor func recordRenderDecision(coordinator: Coordinator, text: String, locator: TextLocator, key: LibraryStudyTextBlock.RenderKey) {\n"
@@ -210,6 +219,8 @@ def main():
     receipt = {
         "at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "source_sha256": hashlib.sha256(source_bytes).hexdigest(),
+        "text_ranges_sha256": hashlib.sha256(args.text_ranges.read_bytes()).hexdigest() if args.text_ranges else None,
+        "identity_source_sha256": hashlib.sha256(args.identity_source.read_bytes()).hexdigest() if args.identity_source else None,
         "bodies": {name: hashlib.sha256(body.encode()).hexdigest() for name, body in parts.items()},
         "generated_sha256": hashlib.sha256(program.encode()).hexdigest(),
         "command": command, "compile_exit": build.returncode,
