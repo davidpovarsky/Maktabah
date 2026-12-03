@@ -1,0 +1,123 @@
+{
+  "schema": "otz-final03-sharedsettings-registration/1",
+  "base": "55c006b544b2ee3eb92ad243f8bd12a322a38ab5",
+  "peerHead": "e2156941cc3e922b4066925be398066ffd086d6f",
+  "generator": {
+    "argv": [
+      "python3",
+      "Scripts/CI/system-integration-targets.py",
+      "--root",
+      "/mnt/development/projects/worktrees/Maktabah-otz-final03-sharedsettings-registration-20261203"
+    ],
+    "exit": 0,
+    "elapsedSeconds": 38.925,
+    "stdout": "{\"targets\": [\"MaktabahSystemIntents\", \"MaktabahAction\", \"MaktabahSpotlightPreview\", \"MaktabahShare\"], \"engineSourceCount\": 156, \"nativeBuild\": \"NOT_RUN_BY_PROJECT_GENERATOR\"}\n",
+    "stderr": ""
+  },
+  "peerProjectionInputs": [
+    {
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinSharedAccountConnection.swift",
+      "blob": "eb90068bdc2ecddfe5ebe773d95b4009e898ea8a",
+      "sha256": "766d31a39c7d44845d165a84ed97cd717ebeb0b55663dc358beb01dd139ef012",
+      "bytes": 10951
+    },
+    {
+      "path": "Source/ChavrusaText/HanlinHostAdapter/ITorahSharedAccounts.xcstrings",
+      "blob": "2b198e8fe55de08751d84a76166e497b91233bcf",
+      "sha256": "e6dd76b9187dd7e8c984574037c57d024314e38cd340e4ad63646bbb513a6d3e",
+      "bytes": 6702
+    },
+    {
+      "path": "Maktabah-iOSNativeTests/OtzariaHanlinSharedAccountConnectionTests.swift",
+      "blob": "70b5058d4a774c2115928528c1162c82e95211fe",
+      "sha256": "6fc89b4cc47d5721ef3722b964e08d48c353dd8228be9f0f6b6cd8ceb9b01954",
+      "bytes": 7990
+    }
+  ],
+  "nativeBuild": "NOT_RUN",
+  "testsExecuted": 0,
+  "status": "SOURCE_REGISTRATION_GENERATED_AND_REVIEWED_NATIVE_OPEN",
+  "pbx": {
+    "bytes": 1057857,
+    "sha256": "288329ff2f12306b80a318f29e836f599d26f496494827de24a5d546fe0db04b",
+    "changedExistingObjectIDs": [
+      "091DEDAE2623080B2ECBDAC7",
+      "4B3202202EDAFE85003B95D1",
+      "9A7A8DF8CEC43F196DDCD80A",
+      "9F91FCAA9FB3D9D4DA1C685F",
+      "F30576DD2FA46222005732C6",
+      "F30576E22FA46222005732C6",
+      "F30577472FA46222005732C6",
+      "F305774A2FA46222005732C6"
+    ],
+    "addedObjectIDs": [
+      "2A4EBC625635F18DBEF5237E",
+      "30EA901A400772BE9E30A87D",
+      "3D3792256D62745129E587C9",
+      "4A9FE1115BECC35F51ABA805",
+      "5C408B9E4F22582FB19A9A76",
+      "5FE622D5A3957B9B0FA303C8",
+      "70AE743D70C12B798B68F8A9",
+      "70E03AA5B29537496DDFB2C4",
+      "76FB0E6370D7429026C9775B",
+      "84CFEB30DAD8B3A7141B56F0",
+      "AACFCDB826CEAB222CBC703E",
+      "D09760481EBB7DBE13501F5E",
+      "DE08418B93194C672B121F61"
+    ],
+    "removedObjectIDs": [],
+    "allOtherParsedObjectBodiesByteIdentical": true,
+    "patchOnlyAdds79Lines": true
+  },
+  "packageProductsByTarget": {
+    "Maktabah-iOS": [
+      "ITorahSharedAccountAdapter",
+      "SharedSettingsKit"
+    ],
+    "Maktabah-iOSNativeTests": [
+      "ITorahSharedAccountAdapter",
+      "SharedSettingsKit"
+    ]
+  },
+  "nativeTestMembership": {
+    "kind": "existing PBXFileSystemSynchronizedRootGroup",
+    "id": "DB44B80150B4C113F2D62723",
+    "root": "Maktabah-iOSNativeTests",
+    "exceptions": false,
+    "explicitDuplicateAdded": false
+  },
+  "inheritedDuplicateObjects": {
+    "count": 5,
+    "ids": [
+      "240682637A5169A63619E577",
+      "3373C7B02164CDBB77BFFF48",
+      "C2CCE35AFE445BF8BEF37C5F",
+      "FB254BD29A50C530E907662A",
+      "FDB5242B5960EB1507BD74A6"
+    ],
+    "disposition": "Byte-identical duplicates inherited from base and unchanged; not new registrations."
+  },
+  "reviewRecoveries": [
+    "Strict global uniqueness assertion rejected5pre-existing identical declarations; delta review preserves exact baseline and rejects new duplicates.",
+    "Generic legacy product lookup missed inline legacy refs; scoped new-product ID audit verifies exact original target scope instead. No generator/native invocation repeated.",
+    "Initial Git add refused the new receipt directory outside inherited sparse patterns; exact5files staged with --sparse, no source or generator replay."
+  ],
+  "unchanged": {
+    "engineSourceCount": 156,
+    "rootPackageSwift": true,
+    "packageResolved": true,
+    "existingPackageReferences": true,
+    "extensionConfigurationsAndPhases": true,
+    "otherPlatformTargets": true,
+    "entitlementsAndInfoPlists": true,
+    "firstSaveMemberships": true,
+    "canonicalAppGroup7AndSourceTextIdentity8": true
+  },
+  "nativeGates": [
+    "Apple plutil of changed PBX",
+    "actual Settings package resolution",
+    "current whole-App/native-test compilation",
+    "original SharedSettings8 execution",
+    "signed shared keychain capability and two-app runtime"
+  ]
+}
