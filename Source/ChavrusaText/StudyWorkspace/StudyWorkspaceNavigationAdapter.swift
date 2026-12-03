@@ -752,7 +752,7 @@ final class StudyWorkspaceNavigationAdapter {
         do {
             let backend = BackendCoordinator.shared.activeBackendID
             try store.attach(scene: sceneID, legacyTabs: capture(manager.openTabs, backend: backend), activeID: manager.activeTabId)
-            #if !MAKTABAH_EXTENSION
+            #if os(iOS) && !MAKTABAH_EXTENSION
             do { try MaktabahHanlinConnectionLifecycle.shared.start(observing: store) }
             catch {
                 // The original workspace is already attached/persisted. Keep

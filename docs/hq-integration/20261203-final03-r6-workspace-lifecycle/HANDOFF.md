@@ -34,3 +34,9 @@ Root's existing inbox coordination story1221149228760792 covered FINAL02/05. The
 Google worktree: `/mnt/development/projects/worktrees/Maktabah-otz-final03-r6-observer-20261203`.
 Evidence source: `/mnt/development/projects/evidence/otz-final03-r6-observer-20261203`.
 Conversation `conv-a17972e58b3f4b00815952b2d4f3f805`, agent `agent-9cfe628a7d434a29944cf9cbcd0c11db`.
+
+## Final availability alignment
+
+At root882e6b3a44a39dd272357c30de3816d9f6f996fe the adapter and lifecycle are both registered only in Maktabah-iOS. No current macOS undefined-type failure was established. The adapter has no whole-file platform guard, so the restored caller guard is now explicitly #if os(iOS) && !MAKTABAH_EXTENSION, exactly matching the callee. This changes one guard line; the original hook body and all other adapter bytes remain unchanged. iOS behavior and extension exclusion are equivalent.
+
+Root807's new ChatSession/View references were checked narrowly: both complete files already have #if os(iOS) and only Maktabah-iOS membership. They require no source changes. PLATFORM-AVAILABILITY-REVIEW.json records actual source hashes and target context. No compiler or runtime test was launched.
