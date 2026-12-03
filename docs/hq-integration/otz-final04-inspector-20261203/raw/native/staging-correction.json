@@ -1,0 +1,9 @@
+{
+  "original_attempt": "native-result.json",
+  "source_sha": "a7ec5db73ae0af1233f6e02b38218c74d5ff3bf9",
+  "old_directory": "source",
+  "new_directory": "Maktabah",
+  "reason": "Root and local dependency both used package identity source; rename only consumer staging directory",
+  "compiler_input_changes": false,
+  "test_methods_executed_attempt1": 0
+}

@@ -1,0 +1,93 @@
+{
+  "source": "665def4ff943240b97a1b3b2197f5f812dbb5476",
+  "base": "1642d47a25b9ea34d6743b71fad3f046654dcbc4",
+  "result": "52cb995d03a5114a53bfbcb0820c55359b1d1b67",
+  "paths": [
+    {
+      "path": "Source/Sefaria/Domain/SefariaModels.swift",
+      "blob": "db3ec99fc81e6f6f1a7be24819d1d32ee06f045c"
+    },
+    {
+      "path": "Source/Sefaria/Network/SefariaDTOs.swift",
+      "blob": "9086d75178a668702711b51e346718381a83a22b"
+    },
+    {
+      "path": "Source/Sefaria/Network/SefariaRemoteStore.swift",
+      "blob": "d195c398a78b20c7faa0a4d9b5bcc9fe8999831a"
+    },
+    {
+      "path": "Tests/HQ/sefaria-exact/Package.swift",
+      "blob": "38f0990edd0cf92fff3bec3b5bf350823cfe6d4f"
+    },
+    {
+      "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/ChavrusaTextLocalizationResolver.swift",
+      "blob": "3637ac953f005448dcf91071dba1b55dcfa1fd32"
+    },
+    {
+      "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/LibraryBackendModels.swift",
+      "blob": "a0403dc0fca807c0a452a00d5eeaa97dd29e0d8f"
+    },
+    {
+      "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/LibraryBackendProtocols.swift",
+      "blob": "8200bbaf8713a833e0c07fa9e19f091cd843d505"
+    },
+    {
+      "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/LibraryPresentationPolicy+Display.swift",
+      "blob": "0ffaab97fc1fd16257a89f9db0788433c124b9f9"
+    },
+    {
+      "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/SefariaDTOs.swift",
+      "blob": "ec3c5ad37e47d675aeecae5e15c1bff3fd7fde91"
+    },
+    {
+      "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/SefariaDiskCache.swift",
+      "blob": "a756a2e0b477fedb2521df4e0adb5ecb83e55443"
+    },
+    {
+      "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/SefariaExportModels.swift",
+      "blob": "c12fa436cf2464e7df2504a94b67f62e27464a0f"
+    },
+    {
+      "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/SefariaHTTPClient.swift",
+      "blob": "e6f4fbf7debcfd02bfb3bf8992de7a216dfc4a9c"
+    },
+    {
+      "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/SefariaModels.swift",
+      "blob": "09364aee873c17c8d48541b9d00d9a2be0614a59"
+    },
+    {
+      "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/SefariaNavigationParser.swift",
+      "blob": "db9b7e41c1e5a508f3007c3e1cd0980cc4a4de8b"
+    },
+    {
+      "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/SefariaNetworkConfiguration.swift",
+      "blob": "3e4c55a732f1292912ab0d813fdbaf4c329c595b"
+    },
+    {
+      "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/SefariaRemoteStore.swift",
+      "blob": "7d9962a37296537cd864430a0cbfed76d232c5fb"
+    },
+    {
+      "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/TalmudHebrewAddressFormatter.swift",
+      "blob": "24007334574baa150e291a0302558cf78ea54485"
+    },
+    {
+      "path": "Tests/HQ/sefaria-exact/Tests/OriginalSefariaEngineTests/SefariaExactSourceTests.swift",
+      "blob": "43ad39135119542c807c891fbf85576a529491b1"
+    },
+    {
+      "path": "docs/pro02/MAKTABAH_SEFARIA_EXACT_20261202.md",
+      "blob": "9105ce4fcafd814b46a4985a58463a0cd631d441"
+    },
+    {
+      "path": "docs/pro02/MAKTABAH_SEFARIA_EXACT_SOURCE_INVENTORY.json",
+      "blob": "e36ffa079f2dae248d256ef8896bc3ec880e389f"
+    }
+  ],
+  "all_postimages_exact": true,
+  "checks": [
+    "git diff --cached --check"
+  ],
+  "native_app": "NOT_RUN",
+  "at": "2026-12-03T20:39:57.030703+00:00"
+}
