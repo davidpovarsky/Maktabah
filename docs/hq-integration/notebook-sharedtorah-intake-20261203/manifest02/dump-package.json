@@ -1,0 +1,226 @@
+{
+  "cLanguageStandard" : null,
+  "cxxLanguageStandard" : null,
+  "defaultLocalization" : "en",
+  "dependencies" : [
+    {
+      "fileSystem" : [
+        {
+          "identity" : "notebookkit",
+          "path" : "/mnt/development/projects/agent-workspaces/notebook-final04-sharedtorah-20261203/Packages/NotebookKit",
+          "productFilter" : null,
+          "traits" : [
+            {
+              "name" : "default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sourceControl" : [
+        {
+          "identity" : "torahinspectorkit",
+          "location" : {
+            "remote" : [
+              {
+                "urlString" : "https://github.com/davidpovarsky/TorahInspectorKit.git"
+              }
+            ]
+          },
+          "productFilter" : null,
+          "requirement" : {
+            "revision" : [
+              "fc4b0aca347e6ad9f9172231b3f06d0fba184fea"
+            ]
+          },
+          "traits" : [
+            {
+              "name" : "default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "fileSystem" : [
+        {
+          "identity" : "pinkhakit",
+          "nameForTargetDependencyResolutionOnly" : "PinkhaKit",
+          "path" : "/mnt/development/projects/agent-workspaces/anytype-final04-shared-torah-20261203/Modules/PinkhaKit",
+          "productFilter" : null,
+          "traits" : [
+            {
+              "name" : "default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "fileSystem" : [
+        {
+          "identity" : "pinkhasharedtorah",
+          "nameForTargetDependencyResolutionOnly" : "PinkhaSharedTorah",
+          "path" : "/mnt/development/projects/agent-workspaces/anytype-final04-shared-torah-20261203/Modules/PinkhaSharedTorah",
+          "productFilter" : null,
+          "traits" : [
+            {
+              "name" : "default"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "name" : "NotebookTorahIntegration",
+  "packageKind" : {
+    "root" : [
+      "/mnt/development/projects/agent-workspaces/notebook-final04-sharedtorah-20261203/Packages/NotebookTorahIntegration"
+    ]
+  },
+  "pkgConfig" : null,
+  "platforms" : [
+    {
+      "options" : [
+
+      ],
+      "platformName" : "macos",
+      "version" : "27.0"
+    },
+    {
+      "options" : [
+
+      ],
+      "platformName" : "ios",
+      "version" : "27.0"
+    }
+  ],
+  "products" : [
+    {
+      "name" : "NotebookTorahIntegration",
+      "settings" : [
+
+      ],
+      "targets" : [
+        "NotebookTorahIntegration"
+      ],
+      "type" : {
+        "library" : [
+          "automatic"
+        ]
+      }
+    }
+  ],
+  "providers" : null,
+  "swiftLanguageVersions" : null,
+  "targets" : [
+    {
+      "dependencies" : [
+        {
+          "product" : [
+            "NotebookKit",
+            "NotebookKit",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "TorahInspectorCore",
+            "TorahInspectorKit",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "TorahInspectorUI",
+            "TorahInspectorKit",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "PinkhaKit",
+            "PinkhaKit",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "PinkhaSharedTorah",
+            "PinkhaSharedTorah",
+            null,
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "NotebookTorahIntegration",
+      "packageAccess" : true,
+      "resources" : [
+        {
+          "path" : "Resources/Localization",
+          "rule" : {
+            "process" : {
+
+            }
+          }
+        }
+      ],
+      "settings" : [
+
+      ],
+      "type" : "regular"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "NotebookTorahIntegration",
+            null
+          ]
+        },
+        {
+          "product" : [
+            "NotebookKit",
+            "NotebookKit",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "TorahInspectorCore",
+            "TorahInspectorKit",
+            null,
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "NotebookTorahIntegrationTests",
+      "packageAccess" : true,
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "test"
+    }
+  ],
+  "toolsVersion" : {
+    "_version" : "6.0.0"
+  },
+  "traits" : [
+
+  ]
+}

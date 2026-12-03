@@ -1,0 +1,30 @@
+{
+  "schema": "otz-final05-original-model-catalog-localization/1",
+  "baseSource": "949ad5addedcffbe8f559be71644dc9ad77524d5",
+  "originalBlob": "db4c980546fbb25111a7240bb1174d73386aa416",
+  "existingKeys": 808,
+  "addedKeys": [
+    "Saved model",
+    "Temporary connection",
+    "Saved models and provider keys use Hanlin’s original settings for this app. Selecting a model does not send a message.",
+    "Model settings are unavailable for this study window.",
+    "The selected model changed or is unavailable. Open Models or Providers and select it again.",
+    "Conversations are saved for this study profile, group and library.",
+    "Providers"
+  ],
+  "allExistingEntriesAndRawPrefixPreserved": true,
+  "sourceLanguage": "en",
+  "languages": [
+    "en",
+    "he"
+  ],
+  "sourceConsumerLocalCommit": "f6c173bd7ac85690a09dc7866bb673adce208974",
+  "validation": "JSON parsed; exact seven additions (815 total); every existing value and raw source prefix retained",
+  "nativeAppBuild": false,
+  "stringSymbols81Reuse": false,
+  "remainingGate": "Current Xcode resource generation and native localized settings/model/consent UI acceptance",
+  "originalSDKLabelAudit": {
+    "models": "Original Models key is translated in the original Hanlin bundle",
+    "providers": "Original API Keys key is absent; host Providers key supplies the Hebrew label"
+  }
+}
