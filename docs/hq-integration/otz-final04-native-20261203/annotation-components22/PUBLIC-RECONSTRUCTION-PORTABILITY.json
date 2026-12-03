@@ -1,0 +1,46 @@
+{
+  "atUTC": "2026-12-03T22:51:06.529398+00:00",
+  "purpose": "Public-clone replay of source reconstruction without local-only Git ancestor",
+  "testedNativeConsumer": "a7f000545982e5b371e25094add6c4e5d122c4ca",
+  "publishedEquivalentTestedConsumer": "c79967bbbc11206f6e9f99acee898bc60b40df64",
+  "originalLocalReconstructionParent": "7a1b012a54d711cb9306c89f7ba8f640e930588c",
+  "publishedReconstructionParent": "af7bb3db05c1897d2631d8c0000ebc524982f824",
+  "equivalentParentTree": "425b0b4a61b5404e65e87445d2dee44fda2115a2",
+  "preimages": [
+    {
+      "path": "Source/Otzaria/Storage/ITorahSharedContainer.swift",
+      "originalSHA256": "93f5f24a7e3da04ed20cd01476f281dc5cab451e67774b28ed92e2339a009efd",
+      "publishedOriginalBlob": "db39c0fa2d5435d3b923d18ac65aabcd90c2a531"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataEnvironment.swift",
+      "originalSHA256": "d8fa1639bd4b171e89f86161e266cd0536e744cf0032eda438f897027558bf70",
+      "publishedOriginalBlob": "085f87c2ec582a2cd65a888f7b16391b6b9f4fe8"
+    }
+  ],
+  "changedFrozenInputPaths": [
+    "Tests/AnnotationComponents/app-group-source-separation.json"
+  ],
+  "sourcePacketSHA256Before": "d780e1f04e95c0e03079eb4e8e8d9a880f32ae78ee98da5cedaacb2b1676a80d",
+  "sourcePacketSHA256After": "85f96477a7e2a3860d7af94112f4cfe9ef5b6f9b948dca7e53e521cb6326a459",
+  "allCompilerInputsAndOriginal22TestBodiesUnchanged": true,
+  "providerModuleTreesAndExternalPinsUnchanged": true,
+  "sourceVerificationOnly": true,
+  "nativeCompileOrTestRerun": false,
+  "originalNativeReceiptsModified": false,
+  "sourceGate": {
+    "sourceStatus": "VERIFIED_ORIGINAL_SOURCES_AND_MOVED_BODIES",
+    "sourcePacketSHA256": "85f96477a7e2a3860d7af94112f4cfe9ef5b6f9b948dca7e53e521cb6326a459",
+    "sourceInputCount": 86,
+    "appGroupIdentifierSeparation": "VERIFIED_ORIGINAL_IDENTIFIER_BYTES_AND_STORAGE_OWNER",
+    "providerStatus": "VERIFIED_ORIGINAL_MODULE_TREES",
+    "resolutionStatus": "NOT_CHECKED_RESOLVED_FILE",
+    "expectedOriginalCases": {
+      "AnnotationFirstSaveAcceptanceTests": 9,
+      "UnifiedAnnotationLedgerAcceptanceTests": 13
+    },
+    "nativeCompilation": "NOT_RUN",
+    "nativeTests": "NOT_RUN",
+    "applicationUI": "NOT_RUN"
+  }
+}
