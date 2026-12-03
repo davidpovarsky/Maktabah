@@ -1,0 +1,22 @@
+{
+  "afterSHA256": "d112431207efc77d78d37fcc68b28b13ea5bbed657b4ed3dc4e7d485d81ec475",
+  "beforeSHA256": "72fca68f6a677ddc4aab3d09f87a222c2b49467dbcfa9d824581d47b552606f9",
+  "donorCommit": "1797f7d56183f23fe547af6aba5c331508c038e7",
+  "donorFileSHA256": "a66cf584e33b21ddf07ee4c0257d8d4d58761549007b4fdd969be9a0f5b024a8",
+  "exactOriginalBodyPreserved": true,
+  "final02CoordinationTask": "1221124574832560",
+  "foregroundDeclarationsMatched": [
+    "PullDirection",
+    "PullNavigationIndicatorView",
+    "ReaderTextIndexMapper",
+    "RenderSignature",
+    "AnnotationRenderSignature",
+    "DecorationSignature",
+    "iOSIbarotTextView"
+  ],
+  "nativeTypecheck": "NOT_RUN",
+  "originalCompactUITextViewSHA256": "01be6e50a6f278cf4446454fb64760f61a32211fbad4085b2b884df7642b8f66",
+  "path": "Source/UI/iOS/Wrappers/iOSIbarotTextView.swift",
+  "scope": "Original conditional boundary restored on current layout; source evidence only",
+  "sourceBase": "1642d47a25b9ea34d6743b71fad3f046654dcbc4"
+}
