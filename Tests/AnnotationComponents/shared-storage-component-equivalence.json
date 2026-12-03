@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "scope": "Selected annotation-component source and dependency equivalence only. No native rerun or whole-application acceptance.",
+  "sharedBase": "521193590ccfc9cfa8476d09644894f130a60e00",
+  "frozenNative": {
+    "localCommit": "a7f000545982e5b371e25094add6c4e5d122c4ca",
+    "publishedExactTreeCommit": "c79967bbbc11206f6e9f99acee898bc60b40df64",
+    "tree": "35ef6fc3fb8d86407f6038f5eb1bff460b66b514",
+    "providerCommit": "4cfeb1941dbe84778e04e46b2b13fe1a901f9688",
+    "originalTestCounts": {
+      "AnnotationFirstSaveAcceptanceTests": 9,
+      "UnifiedAnnotationLedgerAcceptanceTests": 13
+    },
+    "rawLog": "docs/hq-integration/otz-final04-native-20261203/annotation-components22/pass/native-22.log",
+    "rawLogSHA256": "8d6189124e11205282971d6a6e403e903d3fab127fb7319970c62cfc3878cef9",
+    "proofCommit": "e117ab3c53f469330059fce624121d321d895c91",
+    "proofCommitIdentity": "Local native-owner commit, published mapping recorded separately by the release coordinator.",
+    "testResultAttribution": "22 XCTest cases passed in the original raw log. The 180-byte Swift Testing XML reports zero cases and is not proof of those XCTest cases."
+  },
+  "selectedPackage": {
+    "selectionEnvironmentKey": "OTZARIA_COMPONENT_SHARED_ROOT",
+    "status": "BYTE_IDENTICAL_TO_FROZEN_NATIVE_SELECTED_BRANCH",
+    "selectedRegionSHA256": "42a0b15dedc4705bbcbbd40b5686ff2d5d2ec53b0b4bb832c10da618c4643c8f",
+    "frozenWholePackageSHA256": "bf1cddbc04fa4e1b803ab22c15be52fc4db805424f18910b29589ca303ab152b",
+    "sharedWholePackageSHA256": "3602e7af22324addee21157dc5b8d3915e181aa946e093c9b11d0f68a0a21f24",
+    "wholePackageDifference": "Only the unselected default graph TorahInspectorKit revision differs: shared retains Kit96; frozen native tree contains fc4.",
+    "selectedProductionSources": {
+      "Source/Core/Database/SQLiteDatabase.swift": "9db707eb4b41d187adcc668fe50f69f59d830eb9209bf9ad04b28a5b9813254c",
+      "Source/Core/Database/ZstdDecompressor.swift": "628261e8c41cee3db3eb87c90da7f3b25d2f3e1cc180599b8456a635507ea09c",
+      "Source/Core/Database/ZSTDContextWrapper.swift": "3401e17dddb255c66065806016bf858728c4f5a4928cbfce485334c2d17a77bd",
+      "Source/Core/Database/ZstdShim.swift": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999",
+      "Source/Core/Configuration/AppLogger.swift": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436",
+      "Source/Core/Configuration/ReusableFunc+Alerts.swift": "d1de2b91325e373239ef74be6f61ea731e92f8d8734b9433aa4eb2da4c2b1aa9",
+      "Source/Core/Collections/Array+Chunked.swift": "71ec900a2f4f008158bc7d7b6391177bb6eb7012be2e76417704d4c240ab9213",
+      "Source/Core/TextProcessing/String+ArabicDigits.swift": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363",
+      "Source/Core/CloudKit/SyncPendingStore.swift": "ee211046bdc2e4bd8a3fc01fee9471f64b48b471b079ba5ea25a6e80de3e7f14",
+      "Source/LibraryBackend/LibraryBackendModels.swift": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "Source/Features/Annotations/Models/Annotation.swift": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7",
+      "Source/Features/Annotations/Database/AnnotationRepository.swift": "5c0c7056b2ca1abc16111b65f528b1d280bd052af21970f63258827581b3e3c6",
+      "Source/ChavrusaText/Annotations/AnnotationCloudImportIdentity.swift": "176c9caa5780dafff2622f2e2fbf40410f66bbaab3a10bbbcfffcac80ee9c787",
+      "Source/ChavrusaText/Annotations/Exchange/TorahAnnotationEnvelope.swift": "4907f35328791b0da7fa2dd85b75bc7b4162031e8c5067c461eef3b2e8260a29",
+      "Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeIdentity.swift": "32e9c8fcfd662c8562a1d5e0f64cbfd3bde1134651472a56d637ac4a8569760b",
+      "Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeLedger.swift": "1398b11b5d5f3793f07aa04592698e38624d1b6674473b67305ff64cfda54621",
+      "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorModels.swift": "59ccab3a7cb5004592e7c70889d57ce74a8679209ba7565069441ffb0d70c6dc",
+      "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorPersistence.swift": "6292cbc042928e5d0accaa5bedcbfe441c32bf52ef8a68501af133e4a2fe1b96",
+      "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorCloudOwnership.swift": "c14a53c081c11b35acd1815d03dd1cdd6b50af93a3da8543832bdb9701e16a50",
+      "Source/ChavrusaText/Annotations/LocalEditor/AnnotationCloudEnvelope.swift": "161d12a38cf5ec92608b9510c6fc2f8e5a9fb966cc2c0b5ce3f772318d8364e5",
+      "Source/ChavrusaText/Annotations/LocalEditor/AnnotationCloudEnvelopeStore.swift": "ea3b3fc3cd9b91c352dcc634c4580543a0f2a888ea75d230dccec0c44e720044",
+      "Source/ChavrusaText/Annotations/UnifiedEditors/FirstSave/AnnotationFirstSavePersistence.swift": "f91f90edfc993ae8d846bbdd532dca9cf5bfabfa9dd2b33001cbe695d68dea79",
+      "Source/ChavrusaText/Annotations/UnifiedDocuments/AnnotationExchangeUnifiedDocumentsModels.swift": "dfcaa981b7990a646ac4905b9d35869b527a93bddba83eae45beba7ab79789f8",
+      "Source/ChavrusaText/Annotations/UnifiedDocuments/AnnotationExchangeUnifiedDocumentsLedger.swift": "d2105545bd83f66c22a3a1094948d46a3b1045440a3d4b647bdcb2930ce7e3fa",
+      "Source/ChavrusaText/Annotations/UnifiedDocuments/OtzariaUnifiedAnnotationCarrierAuthority.swift": "3f4f731bb67a86c24f78fea4dbe5b911b33721a95e0116bde2e79a1d80d086b8",
+      "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataEnvironment.swift": "fa4a75ab61bcd75aaef2c5505ecba39d291292050b3f847967a847773b25841a",
+      "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataStorage.swift": "2da9fef54b29d7db92dd30be0313774bcef6cd13cb522d49df690452aa1ccfb0",
+      "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataFileLease.swift": "91d058b7d627c06f3a0aff9f2075c78c6e687598232f57df7072f82e902cbfe6",
+      "Source/ChavrusaText/SystemIntegration/Writes/Storage/LegacyIdentitySharedDatabase.swift": "00351e697ef775ae3322d5d792298eba0a9e6adf7ef07f9a2dbbe47b30dfbc88",
+      "Source/LibraryBackend/LegacyIdentityRegistry.swift": "a4f9904516b93b1f0135c458fd6c537e123f91b5bb3d589e56ce6604d1a31025",
+      "Source/LibraryBackend/QualifiedLocatorStore.swift": "31ad859705bf42d86c7eaac232f1807ab1233d61a279c62e5362d082443a4f82",
+      "Source/Otzaria/Storage/ITorahAppGroupIdentifiers.swift": "22bbf13b90e8caa66ab628c3cb0ffa36697b27719bd1b1d916a372eca3063130"
+    },
+    "originalTestSources": {
+      "Maktabah-iOSNativeTests/AnnotationFirstSaveAcceptanceTests.swift": "81c05c83d08884a56e1371d2bc2df5c3ace543abc4b06e1ee23ccf8deadc478b",
+      "Maktabah-iOSNativeTests/UnifiedAnnotationLedgerAcceptanceTests.swift": "0dac2dc5f90478b58f406058d1cc523488f69c46336aa12dfde195ef6215d8c4"
+    }
+  },
+  "componentDependencies": {
+    "path": "Tests/AnnotationComponents/dependencies.json",
+    "sha256": "fcffab8b0ce8aee6ebcba45baf6c6c93d7ad5c24b3169415e86709c8b383f59d",
+    "status": "BYTE_IDENTICAL_TO_FROZEN_NATIVE_COMPONENT_ADMISSION_RECORD",
+    "providerModules": {
+      "Modules/UnifiedDocumentsSDK": "58df6805adaaa2005f5c9528f6f38502d31de167",
+      "Modules/UnifiedDocumentsProvenance": "fb4ec3a69b9eb4946725fc1bd16e025339f7cf21",
+      "Modules/PinkhaAnyHost": "e6eedafcea8db75ff763b81abf1d79044762910c",
+      "Modules/PinkhaAnyEngine": "ed2bd9998679148cfe814bdaa1b03d83be4ef77e",
+      "Modules/PinkhaAnyIntegration": "8b61946be95c213403016403a053900bdb042e67",
+      "Modules/PinkhaKit": "a20001f22127fce9c90a29f231473581f06d3fbf"
+    },
+    "externalPins": [
+      {
+        "identity": "swift-asn1",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/apple/swift-asn1.git",
+        "state": {
+          "revision": "811e7af3a1829600a9bc34e03ff70d2e849c28c7",
+          "version": "1.7.6"
+        }
+      },
+      {
+        "identity": "swift-crypto",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/apple/swift-crypto.git",
+        "state": {
+          "revision": "e8d6eba1fef23ae5b359c46b03f7d94be2f41fed",
+          "version": "3.12.3"
+        }
+      },
+      {
+        "identity": "torahinspectorkit",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/davidpovarsky/TorahInspectorKit.git",
+        "state": {
+          "revision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea"
+        }
+      },
+      {
+        "identity": "zstd",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/facebook/zstd.git",
+        "state": {
+          "revision": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "version": "1.5.7"
+        }
+      }
+    ]
+  },
+  "defaultApplicationGraph": {
+    "torahInspectorKitRevision": "96c94e6d730516982fc51bbdaaf78a0a2ce46963",
+    "status": "SHARED_BASE_PIN_AND_DEPENDENCY_DECLARATIONS_PRESERVED",
+    "onlyDefaultBranchSourceChange": "\"Otzaria/Storage/ITorahAppGroupIdentifiers.swift\",",
+    "trackedResolutionFilesModified": false,
+    "nativeArtifactOrProductActivationChange": false
+  },
+  "appGroupSourceReconstruction": {
+    "receipt": "Tests/AnnotationComponents/app-group-source-separation.json",
+    "sourceCommit": "521193590ccfc9cfa8476d09644894f130a60e00",
+    "nativePredecessor": "7a1b012a54d711cb9306c89f7ba8f640e930588c",
+    "publicBaseOriginalsEqualNativePredecessor": true,
+    "originals": {
+      "Source/Otzaria/Storage/ITorahSharedContainer.swift": {
+        "originalSHA256": "93f5f24a7e3da04ed20cd01476f281dc5cab451e67774b28ed92e2339a009efd",
+        "currentSHA256": "d337c4da68078dacf0ca155fd0ab89925694d9e43fdb363ff1e5e31e44be3aa7",
+        "reconstructedExactly": true
+      },
+      "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataEnvironment.swift": {
+        "originalSHA256": "d8fa1639bd4b171e89f86161e266cd0536e744cf0032eda438f897027558bf70",
+        "currentSHA256": "fa4a75ab61bcd75aaef2c5505ecba39d291292050b3f847967a847773b25841a",
+        "reconstructedExactly": true
+      }
+    },
+    "identifierBytes": [
+      "group.com.davidpovarsky.itorah",
+      "group.com.davidpovarsky.chavrusatext"
+    ],
+    "productionScope": "Two existing Container String initializer forwards and one Environment owner reference; all other bytes in both original files unchanged."
+  },
+  "packet": {
+    "sourceInputCount": 86,
+    "selectedProductionSourceCount": 32,
+    "status": "ACTUAL_SHARED_BYTES_RECORDED",
+    "differencesFromFrozenInputHashes": [
+      "Package.swift",
+      "Tests/AnnotationComponents/app-group-source-separation.json"
+    ],
+    "metadataRebinding": "sourceBase and App Group sourceCommit use the public shared predecessor; no local-only Git object is required by the new App Group reconstruction."
+  },
+  "targetMembership": {
+    "status": "FINAL03_OWNER_PENDING_MANIFEST_AND_GENERATED_PROJECTION",
+    "coordinationStory": "1221151126691531",
+    "mainTargets": [
+      "Maktabah",
+      "Maktabah-Direct",
+      "Maktabah-iOS"
+    ],
+    "existingEngineTarget": "MaktabahSystemIntents",
+    "pendingEngineTargets": [
+      "MaktabahSystemIntents",
+      "MaktabahAction",
+      "MaktabahSpotlightPreview",
+      "MaktabahShare"
+    ],
+    "manifestOrPBXEditedHere": false
+  },
+  "acceptanceLimits": {
+    "sharedLeafNativeCompilation": "NOT_RUN",
+    "sharedLeafNativeTests": "NOT_RUN",
+    "applicationUI": "NOT_RUN",
+    "originalNativeProviderABI": "OPEN_EXISTING_PRODUCER_GATE",
+    "threeApplicationAcceptance": "NOT_CLAIMED"
+  }
+}

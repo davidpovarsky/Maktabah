@@ -1,0 +1,138 @@
+warning: 'consumer-git': dependency 'swift-asn1' is not used by any target
+warning: 'consumer-git': dependency 'swift-asn1' is not used by any target
+Building for debugging...
+[Computing dependencies]
+[Provisioning 3 / 26]
+[Constructing description]
+[Pre-planning 1 / 454]
+[Planning 187 / 454]
+[Planning 395 / 454]
+[Planning deferred tasks]
+[Constructing 897 / 1130]
+[1 / 115]
+[3 / 47] PinkhaKit_PinkhaKit
+[8 / 36] PinkhaAnyHost
+[10 / 47] Maktabah
+[11 / 47] Maktabah
+[13 / 46] Maktabah
+[17 / 46] Maktabah
+[19 / 46] Maktabah
+[20 / 46] Maktabah
+[20 / 52] Maktabah
+[21 / 61] Maktabah
+[23 / 61] Maktabah
+[24 / 61] Maktabah
+[25 / 61] Maktabah
+[26 / 61] Maktabah
+[27 / 63] Maktabah
+[28 / 63] Maktabah
+[29 / 63] Maktabah
+[30 / 63] Maktabah
+[31 / 63] Maktabah
+[32 / 63] Maktabah
+[33 / 63] Maktabah
+[34 / 63] Maktabah
+[35 / 63] Maktabah
+[37 / 63] Maktabah
+[39 / 63] Maktabah
+[40 / 63] Maktabah
+[41 / 63] Maktabah
+[41 / 63] AnnotationComponentAcceptanceTests-product
+[45 / 63] UnifiedDocumentsSDK
+[47 / 63] Maktabah
+[50 / 64] AnnotationComponentAcceptanceTests-product
+[53 / 73]
+[56 / 73]
+[57 / 73] AnnotationComponentAcceptanceTests-product
+[58 / 73]
+[60 / 73] AnnotationComponentAcceptanceTests-product
+[61 / 73] AnnotationComponentAcceptanceTests-product
+[63 / 73] AnnotationComponentAcceptanceTests-product
+[64 / 73] AnnotationComponentAcceptanceTests-product
+[67 / 73] AnnotationComponentAcceptanceTests-product
+[69 / 73] AnnotationComponentAcceptanceTests-product
+[70 / 73]
+[71 / 73] AnnotationComponentAcceptanceTests-product
+Build complete! (65,70 secs)
+Test Suite 'Selected tests' started at 2026-12-03 23:43:31.085.
+Test Suite 'AnnotationComponentAcceptanceTests.xctest' started at 2026-12-03 23:43:31.088.
+Test Suite 'AnnotationFirstSaveAcceptanceTests' started at 2026-12-03 23:43:31.088.
+Test Case '-[AnnotationComponentAcceptanceTests.AnnotationFirstSaveAcceptanceTests testCommitGuardProtectsOuterCommitAndPreservesOrdinaryNestedRollback]' started.
+Test Case '-[AnnotationComponentAcceptanceTests.AnnotationFirstSaveAcceptanceTests testCommitGuardProtectsOuterCommitAndPreservesOrdinaryNestedRollback]' passed (0.012 seconds).
+Test Case '-[AnnotationComponentAcceptanceTests.AnnotationFirstSaveAcceptanceTests testFailedRichCommitRollsBackRowTagsPendingAndHistoryThenSameOperationCanRetry]' started.
+Test Case '-[AnnotationComponentAcceptanceTests.AnnotationFirstSaveAcceptanceTests testFailedRichCommitRollsBackRowTagsPendingAndHistoryThenSameOperationCanRetry]' passed (0.074 seconds).
+Test Case '-[AnnotationComponentAcceptanceTests.AnnotationFirstSaveAcceptanceTests testForeignPreparedOperationIsRejectedBeforeAdmittingLocalCreation]' started.
+Test Case '-[AnnotationComponentAcceptanceTests.AnnotationFirstSaveAcceptanceTests testForeignPreparedOperationIsRejectedBeforeAdmittingLocalCreation]' passed (0.052 seconds).
+Test Case '-[AnnotationComponentAcceptanceTests.AnnotationFirstSaveAcceptanceTests testOwnerRetirementBeforeAndDuringFirstSaveLeavesNoPartialAnnotation]' started.
+Test Case '-[AnnotationComponentAcceptanceTests.AnnotationFirstSaveAcceptanceTests testOwnerRetirementBeforeAndDuringFirstSaveLeavesNoPartialAnnotation]' passed (0.098 seconds).
+Test Case '-[AnnotationComponentAcceptanceTests.AnnotationFirstSaveAcceptanceTests testPreparationIsInertAndExplicitSaveCommitsOneOriginalRichAnnotation]' started.
+Test Case '-[AnnotationComponentAcceptanceTests.AnnotationFirstSaveAcceptanceTests testPreparationIsInertAndExplicitSaveCommitsOneOriginalRichAnnotation]' passed (0.083 seconds).
+Test Case '-[AnnotationComponentAcceptanceTests.AnnotationFirstSaveAcceptanceTests testRetainedHistoricalCreationCannotReplaceAnAdvancedCurrentHead]' started.
+Test Case '-[AnnotationComponentAcceptanceTests.AnnotationFirstSaveAcceptanceTests testRetainedHistoricalCreationCannotReplaceAnAdvancedCurrentHead]' passed (0.088 seconds).
+Test Case '-[AnnotationComponentAcceptanceTests.AnnotationFirstSaveAcceptanceTests testRetirementAfterCommitSuppressesDeliveryWithoutUndoingReceipt]' started.
+Test Case '-[AnnotationComponentAcceptanceTests.AnnotationFirstSaveAcceptanceTests testRetirementAfterCommitSuppressesDeliveryWithoutUndoingReceipt]' passed (0.033 seconds).
+Test Case '-[AnnotationComponentAcceptanceTests.AnnotationFirstSaveAcceptanceTests testSameOperationReplaysAndFreshOperationsCannotAdoptItsReceipt]' started.
+Test Case '-[AnnotationComponentAcceptanceTests.AnnotationFirstSaveAcceptanceTests testSameOperationReplaysAndFreshOperationsCannotAdoptItsReceipt]' passed (0.112 seconds).
+Test Case '-[AnnotationComponentAcceptanceTests.AnnotationFirstSaveAcceptanceTests testSuccessfulCommitIsNeverReportedAsRollbackWhenGuardUnwindsAfterward]' started.
+Test Case '-[AnnotationComponentAcceptanceTests.AnnotationFirstSaveAcceptanceTests testSuccessfulCommitIsNeverReportedAsRollbackWhenGuardUnwindsAfterward]' passed (0.044 seconds).
+Test Suite 'AnnotationFirstSaveAcceptanceTests' passed at 2026-12-03 23:43:31.687.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.598 (0.599) seconds
+Test Suite 'UnifiedAnnotationLedgerAcceptanceTests' started at 2026-12-03 23:43:31.687.
+Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testActualProvenanceCallbackParsesOriginalEnvelopeAndRetainsCanonicalSDKIntent]' started.
+Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testActualProvenanceCallbackParsesOriginalEnvelopeAndRetainsCanonicalSDKIntent]' passed (0.058 seconds).
+Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testActualProvenanceCallbackRefusesChangedCASDestinationAndEnvelopeBeforeRetention]' started.
+Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testActualProvenanceCallbackRefusesChangedCASDestinationAndEnvelopeBeforeRetention]' passed (0.028 seconds).
+Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testActualProvenanceRecheckRejectsRevokedConsentAndRetainsTheHistoricalIntent]' started.
+Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testActualProvenanceRecheckRejectsRevokedConsentAndRetainsTheHistoricalIntent]' passed (0.063 seconds).
+Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testCrossProfileAccountAndForeignObservationCannotReadOrRenewAnIntent]' started.
+Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testCrossProfileAccountAndForeignObservationCannotReadOrRenewAnIntent]' passed (0.052 seconds).
+Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testExistingNativeConsentLinkThenUnlinkDoesNotRenewAnOldObservation]' started.
+Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testExistingNativeConsentLinkThenUnlinkDoesNotRenewAnOldObservation]' passed (0.036 seconds).
+Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testExplicitRetentionIsAtomicAndLeavesOriginalAnnotationHistoryAndCloudQueueIntact]' started.
+Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testExplicitRetentionIsAtomicAndLeavesOriginalAnnotationHistoryAndCloudQueueIntact]' passed (0.018 seconds).
+Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testOwnerRetiredAfterIntentInsertRollsBackExtensionAtActualOuterCommit]' started.
+Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testOwnerRetiredAfterIntentInsertRollsBackExtensionAtActualOuterCommit]' passed (0.017 seconds).
+Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testPartialFutureSchemaAndPendingOriginalDeletionFailClosed]' started.
+Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testPartialFutureSchemaAndPendingOriginalDeletionFailClosed]' passed (0.108 seconds).
+Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testRetainedOperationReopensAndReplaysExactBytesWithoutNewIdentityOrCAS]' started.
+Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testRetainedOperationReopensAndReplaysExactBytesWithoutNewIdentityOrCAS]' passed (0.122 seconds).
+Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testRevocationAndNewOptInUseMonotonicCASAndCannotReactivateOldOperation]' started.
+Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testRevocationAndNewOptInUseMonotonicCASAndCannotReactivateOldOperation]' passed (0.103 seconds).
+Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testRevokedConsentCannotAuthorizeANewOperationEvenAfterFreshObservationAndLaterHeads]' started.
+Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testRevokedConsentCannotAuthorizeANewOperationEvenAfterFreshObservationAndLaterHeads]' passed (0.057 seconds).
+Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testSourceChangeOrAdvancedLedgerHeadRefusesTheCapturedIntentBeforeExtensionWrites]' started.
+Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testSourceChangeOrAdvancedLedgerHeadRefusesTheCapturedIntentBeforeExtensionWrites]' passed (0.079 seconds).
+Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testUnselectedReceiptIsImmutableAndSurvivesReleaseWithoutSelectingOrDeletingData]' started.
+Test Case '-[AnnotationComponentAcceptanceTests.UnifiedAnnotationLedgerAcceptanceTests testUnselectedReceiptIsImmutableAndSurvivesReleaseWithoutSelectingOrDeletingData]' passed (0.067 seconds).
+Test Suite 'UnifiedAnnotationLedgerAcceptanceTests' passed at 2026-12-03 23:43:32.496.
+	 Executed 13 tests, with 0 failures (0 unexpected) in 0.807 (0.809) seconds
+Test Suite 'AnnotationComponentAcceptanceTests.xctest' passed at 2026-12-03 23:43:32.498.
+	 Executed 22 tests, with 0 failures (0 unexpected) in 1.405 (1.410) seconds
+Test Suite 'Selected tests' passed at 2026-12-03 23:43:32.498.
+	 Executed 22 tests, with 0 failures (0 unexpected) in 1.405 (1.413) seconds
+PRO03_FIRST_SAVE_FIXTURE /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/PRO03-first-save-ADC892E4-0C32-4C4B-99F1-56F288C16963
+PRO03_FIRST_SAVE_FIXTURE /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/PRO03-first-save-D2F52AE4-E05E-4634-8D53-C63E038D0246
+PRO03_FIRST_SAVE_FIXTURE /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/PRO03-first-save-DDC97EB8-759A-4A15-A37B-0ED823F99C58
+PRO03_FIRST_SAVE_FIXTURE /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/PRO03-first-save-A4B0BDF1-FC26-4241-BA37-ABE06B9E794C
+PRO03_FIRST_SAVE_FIXTURE /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/PRO03-first-save-9DD06273-6053-4005-820E-87130D3D5188
+PRO03_FIRST_SAVE_FIXTURE /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/PRO03-first-save-925FD041-D1A5-496D-ACF3-8DADC2A3E09E
+PRO03_FIRST_SAVE_FIXTURE /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/PRO03-first-save-349526EE-CE5C-4D15-B0AF-00972202065E
+PRO03_FIRST_SAVE_FIXTURE /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/PRO03-first-save-B75CF89C-6CC4-4337-ADEE-2BAE2FABA42E
+PRO03_FIRST_SAVE_FIXTURE /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/PRO03-first-save-2C226BDA-DCC8-4B54-BAD6-60D1F18ECB76
+PRO03_FIRST_SAVE_FIXTURE /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/PRO03-first-save-F351478F-92A5-404E-A5B1-5E198AD9ECC7
+PRO03_FIRST_SAVE_FIXTURE /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/PRO03-first-save-38803D21-2904-44E2-B1DE-1113C163E2E4
+PRO03_UNIFIED_LEDGER_FIXTURE /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/PRO03-Unified-Ledger-FD06AC7B-687D-459D-9591-233EAC6DED75
+PRO03_UNIFIED_LEDGER_FIXTURE /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/PRO03-Unified-Ledger-331D6B35-37AA-44ED-B7FE-F4A34B8EAB28
+PRO03_UNIFIED_LEDGER_FIXTURE /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/PRO03-Unified-Ledger-D254378F-A243-4C44-B68C-32B6048CA09E
+PRO03_UNIFIED_LEDGER_FIXTURE /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/PRO03-Unified-Ledger-E4D9FD39-C0D5-43DE-9E36-C7D408E43144
+PRO03_UNIFIED_LEDGER_FIXTURE /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/PRO03-Unified-Ledger-081B6904-73B4-4EFC-A700-B4F76235D3EE
+PRO03_UNIFIED_LEDGER_FIXTURE /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/PRO03-Unified-Ledger-D5C27D10-C3B6-4E71-9575-023038E066EC
+PRO03_UNIFIED_LEDGER_FIXTURE /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/PRO03-Unified-Ledger-12F91A41-AF1D-4F74-88E3-7686FBD0BB13
+PRO03_UNIFIED_LEDGER_FIXTURE /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/PRO03-Unified-Ledger-7831102F-3CF3-4413-B7A6-E4EE491312D8
+PRO03_UNIFIED_LEDGER_FIXTURE /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/PRO03-Unified-Ledger-8B694966-6D7F-4C3B-855F-7231A845118B
+PRO03_UNIFIED_LEDGER_FIXTURE /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/PRO03-Unified-Ledger-C548AE8A-6072-4C0B-8E48-F6A2796F10ED
+PRO03_UNIFIED_LEDGER_FIXTURE /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/PRO03-Unified-Ledger-F8B7C5F8-33F5-4A13-A81D-66317C43D436
+PRO03_UNIFIED_LEDGER_FIXTURE /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/PRO03-Unified-Ledger-4DC686C6-4D5D-4B5E-95F3-9A6B0E628CB7
+PRO03_UNIFIED_LEDGER_FIXTURE /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/PRO03-Unified-Ledger-C5F872CA-BA57-4ED8-9634-A2304608EAEB
+PRO03_UNIFIED_LEDGER_FIXTURE /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/PRO03-Unified-Ledger-26C6EE91-1A12-4DF4-B59E-546EDDF53355
+PRO03_UNIFIED_LEDGER_FIXTURE /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/PRO03-Unified-Ledger-D79C5DAC-C4B4-4E32-AA56-10E6AD1FB6A9

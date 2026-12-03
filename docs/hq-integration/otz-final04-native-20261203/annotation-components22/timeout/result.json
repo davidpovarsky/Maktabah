@@ -1,0 +1,264 @@
+{
+  "startedAt": "2026-12-03T21:55:01.224862+00:00",
+  "consumerCommit": "52d3e984eb74094086cb2a2e9cf008ba291f3a2d",
+  "providerCommit": "4cfeb1941dbe84778e04e46b2b13fe1a901f9688",
+  "expectedTests": {
+    "AnnotationFirstSaveAcceptanceTests": 9,
+    "UnifiedAnnotationLedgerAcceptanceTests": 13
+  },
+  "commands": [
+    {
+      "name": "provider-index-pack",
+      "command": [
+        "git",
+        "-C",
+        "/Users/m1/builds/otz-final04-native-20261203/provider-git",
+        "index-pack",
+        "--stdin"
+      ],
+      "startedAt": "2026-12-03T21:55:05.675228+00:00",
+      "exitCode": 0,
+      "durationSeconds": 0.218
+    },
+    {
+      "name": "provider-checkout",
+      "command": [
+        "git",
+        "-C",
+        "/Users/m1/builds/otz-final04-native-20261203/provider-git",
+        "checkout",
+        "--detach",
+        "4cfeb1941dbe84778e04e46b2b13fe1a901f9688"
+      ],
+      "startedAt": "2026-12-03T21:55:05.922774+00:00",
+      "exitCode": 0,
+      "durationSeconds": 0.447
+    },
+    {
+      "name": "consumer-clone",
+      "command": [
+        "git",
+        "clone",
+        "--shared",
+        "--no-checkout",
+        "/Users/m1/builds/Maktabah-otz-pro03-debug-import-2a7ff567-20261202",
+        "/Users/m1/builds/otz-final04-native-20261203/consumer-git"
+      ],
+      "startedAt": "2026-12-03T21:55:06.369734+00:00",
+      "exitCode": 0,
+      "durationSeconds": 0.081
+    },
+    {
+      "name": "consumer-index-pack",
+      "command": [
+        "git",
+        "-C",
+        "/Users/m1/builds/otz-final04-native-20261203/consumer-git",
+        "index-pack",
+        "--stdin"
+      ],
+      "startedAt": "2026-12-03T21:55:06.452195+00:00",
+      "exitCode": 0,
+      "durationSeconds": 0.495
+    },
+    {
+      "name": "consumer-checkout",
+      "command": [
+        "git",
+        "-C",
+        "/Users/m1/builds/otz-final04-native-20261203/consumer-git",
+        "checkout",
+        "--detach",
+        "52d3e984eb74094086cb2a2e9cf008ba291f3a2d"
+      ],
+      "startedAt": "2026-12-03T21:55:06.989510+00:00",
+      "exitCode": 0,
+      "durationSeconds": 0.126
+    },
+    {
+      "name": "source-before",
+      "command": [
+        "python3",
+        "/Users/m1/builds/otz-final04-native-20261203/consumer-git/Tests/AnnotationComponents/verify_packet.py",
+        "--shared-root",
+        "/Users/m1/builds/otz-final04-native-20261203/provider-git",
+        "--output",
+        "/Users/m1/builds/otz-final04-native-20261203/annotation-components/source-before.json"
+      ],
+      "startedAt": "2026-12-03T21:55:07.115780+00:00",
+      "exitCode": 0,
+      "durationSeconds": 0.815
+    },
+    {
+      "name": "resolve",
+      "command": [
+        "swift",
+        "package",
+        "--package-path",
+        "/Users/m1/builds/otz-final04-native-20261203/consumer-git",
+        "--scratch-path",
+        "/Users/m1/builds/otz-final04-native-20261203/annotation-component-build",
+        "resolve"
+      ],
+      "startedAt": "2026-12-03T21:55:08.529222+00:00",
+      "exitCode": 0,
+      "durationSeconds": 17.719
+    },
+    {
+      "name": "source-resolved",
+      "command": [
+        "python3",
+        "/Users/m1/builds/otz-final04-native-20261203/consumer-git/Tests/AnnotationComponents/verify_packet.py",
+        "--shared-root",
+        "/Users/m1/builds/otz-final04-native-20261203/provider-git",
+        "--resolved",
+        "/Users/m1/builds/otz-final04-native-20261203/consumer-git/Package.resolved",
+        "--output",
+        "/Users/m1/builds/otz-final04-native-20261203/annotation-components/source-resolved.json"
+      ],
+      "startedAt": "2026-12-03T21:55:26.248175+00:00",
+      "exitCode": 0,
+      "durationSeconds": 1.312
+    },
+    {
+      "name": "native-22",
+      "command": [
+        "swift",
+        "test",
+        "--package-path",
+        "/Users/m1/builds/otz-final04-native-20261203/consumer-git",
+        "--scratch-path",
+        "/Users/m1/builds/otz-final04-native-20261203/annotation-component-build",
+        "-j",
+        "1",
+        "--filter",
+        "AnnotationFirstSaveAcceptanceTests|UnifiedAnnotationLedgerAcceptanceTests",
+        "--xunit-output",
+        "/Users/m1/builds/otz-final04-native-20261203/annotation-components/tests.xml"
+      ],
+      "startedAt": "2026-12-03T21:55:27.560374+00:00",
+      "exitCode": 124,
+      "durationSeconds": 900.196
+    },
+    {
+      "name": "source-after",
+      "command": [
+        "python3",
+        "/Users/m1/builds/otz-final04-native-20261203/consumer-git/Tests/AnnotationComponents/verify_packet.py",
+        "--shared-root",
+        "/Users/m1/builds/otz-final04-native-20261203/provider-git",
+        "--resolved",
+        "/Users/m1/builds/otz-final04-native-20261203/consumer-git/Package.resolved",
+        "--output",
+        "/Users/m1/builds/otz-final04-native-20261203/annotation-components/source-after.json"
+      ],
+      "startedAt": "2026-12-03T22:10:27.781698+00:00",
+      "exitCode": 0,
+      "durationSeconds": 27.722
+    }
+  ],
+  "testsRun": true,
+  "scope": "Original Maktabah component package, actual SQLite and original SDK sources; not UIKit or three-app UI",
+  "sourcePacketSHA256": "ff37bb0b57b941086624a6441714e4ba2a86b218148207ecc3357b9593b97d6b",
+  "capacity": {
+    "atUTC": "2026-12-03T21:55:07.930775+00:00",
+    "freeBytes": 10054152192,
+    "load": [
+      89.35546875,
+      54.52099609375,
+      75.3564453125
+    ],
+    "memoryPressure": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 35%\n"
+  },
+  "toolchain": {
+    "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+    "xcode": "Xcode 27.0\nBuild version 27A266a"
+  },
+  "testExitCode": 124,
+  "afterVerificationExit": 0,
+  "nativeTestLogContains22Pass": false,
+  "finishedAt": "2026-12-03T22:10:55.519820+00:00",
+  "freeAfterBytes": 1181761536,
+  "outputs": [
+    {
+      "path": "resolve.log",
+      "bytes": 1543,
+      "sha256": "038420891856f58506bfbfd7b5dc529c73810ec5a7c410a06f22f0fccbea2f4e"
+    },
+    {
+      "path": "provider-4cf-complete.pack",
+      "bytes": 3227953,
+      "sha256": "2e9ea00204c16aebad5db7cdda3ac1a01374909f65b2d527a3fe21880e46c177"
+    },
+    {
+      "path": "source-after.log",
+      "bytes": 516,
+      "sha256": "2ad36e7c3dfa66b694b05fa8b661991e15b515d2b1b550711fa20d6cd706f687"
+    },
+    {
+      "path": "source-before.json",
+      "bytes": 510,
+      "sha256": "2b1d47d87d1948bb741b2fc5ca1e1629782ed123e8655823a239ba8166b7bbb7"
+    },
+    {
+      "path": "source-after.json",
+      "bytes": 516,
+      "sha256": "2ad36e7c3dfa66b694b05fa8b661991e15b515d2b1b550711fa20d6cd706f687"
+    },
+    {
+      "path": "consumer-checkout.log",
+      "bytes": 471,
+      "sha256": "85fab0f61187be0a88c94e8b10031d0da2150870292e658f1f1d6982d0635327"
+    },
+    {
+      "path": "source-resolved.json",
+      "bytes": 516,
+      "sha256": "2ad36e7c3dfa66b694b05fa8b661991e15b515d2b1b550711fa20d6cd706f687"
+    },
+    {
+      "path": "Package.resolved",
+      "bytes": 1171,
+      "sha256": "b3cd09f07fbc6079988e9f5e4375657a969b0a058053f33f7114e2faf5662697"
+    },
+    {
+      "path": "native-22.log",
+      "bytes": 4890,
+      "sha256": "2cda2e7e0172f80addc5c1aef223af4abc15f4e5d65b2a4671b1baeccfdeadfa"
+    },
+    {
+      "path": "consumer-index-pack.log",
+      "bytes": 46,
+      "sha256": "42a9596e884199ba6e4b442261b9ee4fe0b590ce441c0455c83528c3ab264276"
+    },
+    {
+      "path": "consumer-52d3-authentic.pack",
+      "bytes": 2317311,
+      "sha256": "7e6eb6b629c4f3d8b8d9c19b1664b13deff32cbd16a48b211ad8752c951161c3"
+    },
+    {
+      "path": "provider-checkout.log",
+      "bytes": 100,
+      "sha256": "322fc2454d0e499871d36d561b63d43bb7352cc6662035d7230e3104cb59c43b"
+    },
+    {
+      "path": "provider-index-pack.log",
+      "bytes": 46,
+      "sha256": "4ce91942849e72d8cd277233ea00787f683afd0a79f0ab8dc70e2b9deb1c5685"
+    },
+    {
+      "path": "consumer-clone.log",
+      "bytes": 82,
+      "sha256": "7371c06b0775f476fb426a272abff9563de28a8c046da8675a076f944ae91a61"
+    },
+    {
+      "path": "source-resolved.log",
+      "bytes": 516,
+      "sha256": "2ad36e7c3dfa66b694b05fa8b661991e15b515d2b1b550711fa20d6cd706f687"
+    },
+    {
+      "path": "source-before.log",
+      "bytes": 510,
+      "sha256": "2b1d47d87d1948bb741b2fc5ca1e1629782ed123e8655823a239ba8166b7bbb7"
+    }
+  ]
+}

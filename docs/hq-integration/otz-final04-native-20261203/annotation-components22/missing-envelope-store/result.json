@@ -1,0 +1,137 @@
+{
+  "startedAt": "2026-12-03T22:22:11.041128+00:00",
+  "consumerCommit": "52d3e984eb74094086cb2a2e9cf008ba291f3a2d",
+  "providerCommit": "4cfeb1941dbe84778e04e46b2b13fe1a901f9688",
+  "scratchPath": "/Users/m1/builds/otz-final04-native-20261203/annotation-component-build",
+  "reuseWarmCompile": true,
+  "expectedTests": {
+    "AnnotationFirstSaveAcceptanceTests": 9,
+    "UnifiedAnnotationLedgerAcceptanceTests": 13
+  },
+  "commands": [
+    {
+      "name": "source-before",
+      "command": [
+        "python3",
+        "/Users/m1/builds/otz-final04-native-20261203/consumer-git/Tests/AnnotationComponents/verify_packet.py",
+        "--shared-root",
+        "/Users/m1/builds/otz-final04-native-20261203/provider-git",
+        "--resolved",
+        "/Users/m1/builds/otz-final04-native-20261203/consumer-git/Package.resolved",
+        "--output",
+        "/Users/m1/builds/otz-final04-native-20261203/annotation-components/resume-1/source-before.json"
+      ],
+      "startedAt": "2026-12-03T22:22:14.089970+00:00",
+      "pid": 16917,
+      "exitCode": 0,
+      "durationSeconds": 1.813,
+      "finishedAt": "2026-12-03T22:22:15.902933+00:00"
+    },
+    {
+      "name": "native-22",
+      "command": [
+        "swift",
+        "test",
+        "--package-path",
+        "/Users/m1/builds/otz-final04-native-20261203/consumer-git",
+        "--scratch-path",
+        "/Users/m1/builds/otz-final04-native-20261203/annotation-component-build",
+        "-j",
+        "1",
+        "--filter",
+        "AnnotationFirstSaveAcceptanceTests|UnifiedAnnotationLedgerAcceptanceTests",
+        "--xunit-output",
+        "/Users/m1/builds/otz-final04-native-20261203/annotation-components/resume-1/tests.xml"
+      ],
+      "startedAt": "2026-12-03T22:22:15.903827+00:00",
+      "pid": 16983,
+      "exitCode": 1,
+      "durationSeconds": 132.661,
+      "finishedAt": "2026-12-03T22:24:28.564312+00:00"
+    },
+    {
+      "name": "source-after",
+      "command": [
+        "python3",
+        "/Users/m1/builds/otz-final04-native-20261203/consumer-git/Tests/AnnotationComponents/verify_packet.py",
+        "--shared-root",
+        "/Users/m1/builds/otz-final04-native-20261203/provider-git",
+        "--resolved",
+        "/Users/m1/builds/otz-final04-native-20261203/consumer-git/Package.resolved",
+        "--output",
+        "/Users/m1/builds/otz-final04-native-20261203/annotation-components/resume-1/source-after.json"
+      ],
+      "startedAt": "2026-12-03T22:24:28.565384+00:00",
+      "pid": 18374,
+      "exitCode": 0,
+      "durationSeconds": 2.617,
+      "finishedAt": "2026-12-03T22:24:31.182117+00:00"
+    }
+  ],
+  "commandInvoked": true,
+  "executedTestCases": 0,
+  "scope": "Actual original production annotation component and SQLite; not UIKit or full three-app acceptance",
+  "capacity": {
+    "atUTC": "2026-12-03T22:22:11.318173+00:00",
+    "freeBytes": 43237982208,
+    "load": [
+      83.4453125,
+      220.5712890625,
+      333.6533203125
+    ],
+    "memoryPressure": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 35%\n",
+    "memoryFreePercentage": 35
+  },
+  "toolchain": {
+    "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+    "xcode": "Xcode 27.0\nBuild version 27A266a"
+  },
+  "sourcePacketSHA256": "ff37bb0b57b941086624a6441714e4ba2a86b218148207ecc3357b9593b97d6b",
+  "testExitCode": 1,
+  "afterVerificationExit": 0,
+  "executedTestCaseStartLines": [],
+  "executedTestCaseOutcomeLines": [],
+  "summaryLines": [
+    "error: SwiftCompile normal arm64 /Users/m1/builds/otz-final04-native-20261203/consumer-git/Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorPersistence.swift failed with a nonzero exit code. Command line:     cd /Users/m1/builds/otz-final04-native-20261203",
+    "/Users/m1/builds/otz-final04-native-20261203/consumer-git/Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorPersistence.swift:422:39: \u001b[1;31merror: \u001b[1;39mcannot find 'AnnotationCloudEnvelopeStore' in scope\u001b[0;0m",
+    "     \u001b[0;36m|\u001b[0;0m                                       `- \u001b[1;31merror: \u001b[1;39mcannot find 'AnnotationCloudEnvelopeStore' in scope\u001b[0;0m",
+    "error: Build failed",
+    "error: fatalError"
+  ],
+  "nativeTestLogContains22Pass": false,
+  "xmlProduced": false,
+  "finishedAt": "2026-12-03T22:24:31.183835+00:00",
+  "freeAfterBytes": 48712892416,
+  "outputs": [
+    {
+      "path": "Package.resolved",
+      "bytes": 1171,
+      "sha256": "b3cd09f07fbc6079988e9f5e4375657a969b0a058053f33f7114e2faf5662697"
+    },
+    {
+      "path": "native-22.log",
+      "bytes": 15852,
+      "sha256": "939accfd72e071abaaba0ee956cf54bd3876884ff2966f093ebbf3c60d7ebf64"
+    },
+    {
+      "path": "source-after.json",
+      "bytes": 516,
+      "sha256": "2ad36e7c3dfa66b694b05fa8b661991e15b515d2b1b550711fa20d6cd706f687"
+    },
+    {
+      "path": "source-after.log",
+      "bytes": 516,
+      "sha256": "2ad36e7c3dfa66b694b05fa8b661991e15b515d2b1b550711fa20d6cd706f687"
+    },
+    {
+      "path": "source-before.json",
+      "bytes": 516,
+      "sha256": "2ad36e7c3dfa66b694b05fa8b661991e15b515d2b1b550711fa20d6cd706f687"
+    },
+    {
+      "path": "source-before.log",
+      "bytes": 516,
+      "sha256": "2ad36e7c3dfa66b694b05fa8b661991e15b515d2b1b550711fa20d6cd706f687"
+    }
+  ]
+}
