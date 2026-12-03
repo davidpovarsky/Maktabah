@@ -1,0 +1,78 @@
+test_changed_selection_bytes_refuse_before_original_catalog_or_products (__main__.GuidedSelectionAdmission.test_changed_selection_bytes_refuse_before_original_catalog_or_products) ... ok
+test_cross_device_guide_selection_is_refused (__main__.GuidedSelectionAdmission.test_cross_device_guide_selection_is_refused) ... 
+  test_cross_device_guide_selection_is_refused (__main__.GuidedSelectionAdmission.test_cross_device_guide_selection_is_refused) (device='iphone') ... FAIL
+  test_cross_device_guide_selection_is_refused (__main__.GuidedSelectionAdmission.test_cross_device_guide_selection_is_refused) (device='ipad11') ... FAIL
+test_ipad_guides_keep_original_safari_oracle_and_exact_declared_scope (__main__.GuidedSelectionAdmission.test_ipad_guides_keep_original_safari_oracle_and_exact_declared_scope) ... ok
+test_original_hanlin_selection_keeps_existing_native116_cohort (__main__.GuidedSelectionAdmission.test_original_hanlin_selection_keeps_existing_native116_cohort) ... ok
+test_phone_study_guide_uses_original_phone_cohort_without_invented_oracle (__main__.GuidedSelectionAdmission.test_phone_study_guide_uses_original_phone_cohort_without_invented_oracle) ... ok
+test_removed_original_method_fails_actual_swift_declaration_reader (__main__.GuidedSelectionAdmission.test_removed_original_method_fails_actual_swift_declaration_reader) ... ERROR
+test_separate_two_app_producer_cases_remain_refused (__main__.GuidedSelectionAdmission.test_separate_two_app_producer_cases_remain_refused) ... FAIL
+test_unselected_original_practice_method_is_not_implicitly_admitted (__main__.GuidedSelectionAdmission.test_unselected_original_practice_method_is_not_implicitly_admitted) ... FAIL
+
+======================================================================
+ERROR: test_removed_original_method_fails_actual_swift_declaration_reader (__main__.GuidedSelectionAdmission.test_removed_original_method_fails_actual_swift_declaration_reader)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\DAVID\AppData\Local\Temp\otz-final03-guide-admission-36fc7491\Scripts\CI\test_runtime27_guided_selection.py", line 134, in test_removed_original_method_fails_actual_swift_declaration_reader
+    before = path.read_text()
+             ^^^^^^^^^^^^^^^^
+  File "C:\Users\DAVID\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1028, in read_text
+    return f.read()
+           ^^^^^^^^
+  File "C:\Users\DAVID\AppData\Local\Programs\Python\Python312\Lib\encodings\cp1252.py", line 23, in decode
+    return codecs.charmap_decode(input,self.errors,decoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeDecodeError: 'charmap' codec can't decode byte 0x9d in position 55459: character maps to <undefined>
+
+======================================================================
+FAIL: test_cross_device_guide_selection_is_refused (__main__.GuidedSelectionAdmission.test_cross_device_guide_selection_is_refused) (device='iphone')
+----------------------------------------------------------------------
+RuntimeError: Input differs from committed bytes: Scripts/CI/runtime27-debug-guide-ipad.inputs.json
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\DAVID\AppData\Local\Temp\otz-final03-guide-admission-36fc7491\Scripts\CI\test_runtime27_guided_selection.py", line 115, in test_cross_device_guide_selection_is_refused
+    with self.assertRaisesRegex(RuntimeError, "absent from the current original native source contract"):
+AssertionError: "absent from the current original native source contract" does not match "Input differs from committed bytes: Scripts/CI/runtime27-debug-guide-ipad.inputs.json"
+
+======================================================================
+FAIL: test_cross_device_guide_selection_is_refused (__main__.GuidedSelectionAdmission.test_cross_device_guide_selection_is_refused) (device='ipad11')
+----------------------------------------------------------------------
+RuntimeError: Input differs from committed bytes: Scripts/CI/runtime27-debug-guide-phone.inputs.json
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\DAVID\AppData\Local\Temp\otz-final03-guide-admission-36fc7491\Scripts\CI\test_runtime27_guided_selection.py", line 115, in test_cross_device_guide_selection_is_refused
+    with self.assertRaisesRegex(RuntimeError, "absent from the current original native source contract"):
+AssertionError: "absent from the current original native source contract" does not match "Input differs from committed bytes: Scripts/CI/runtime27-debug-guide-phone.inputs.json"
+
+======================================================================
+FAIL: test_separate_two_app_producer_cases_remain_refused (__main__.GuidedSelectionAdmission.test_separate_two_app_producer_cases_remain_refused)
+----------------------------------------------------------------------
+RuntimeError: Input differs from committed bytes: Scripts/CI/runtime27-debug-guide-ipad.inputs.json
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\DAVID\AppData\Local\Temp\otz-final03-guide-admission-36fc7491\Scripts\CI\test_runtime27_guided_selection.py", line 144, in test_separate_two_app_producer_cases_remain_refused
+    with self.assertRaisesRegex(RuntimeError, "separate original live/producer/receipt driver"):
+AssertionError: "separate original live/producer/receipt driver" does not match "Input differs from committed bytes: Scripts/CI/runtime27-debug-guide-ipad.inputs.json"
+
+======================================================================
+FAIL: test_unselected_original_practice_method_is_not_implicitly_admitted (__main__.GuidedSelectionAdmission.test_unselected_original_practice_method_is_not_implicitly_admitted)
+----------------------------------------------------------------------
+RuntimeError: Input differs from committed bytes: Scripts/CI/runtime27-debug-guide-ipad.inputs.json
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\DAVID\AppData\Local\Temp\otz-final03-guide-admission-36fc7491\Scripts\CI\test_runtime27_guided_selection.py", line 122, in test_unselected_original_practice_method_is_not_implicitly_admitted
+    with self.assertRaisesRegex(RuntimeError, "absent from the current original native source contract"):
+AssertionError: "absent from the current original native source contract" does not match "Input differs from committed bytes: Scripts/CI/runtime27-debug-guide-ipad.inputs.json"
+
+----------------------------------------------------------------------
+Ran 8 tests in 73.658s
+
+FAILED (failures=4, errors=1)

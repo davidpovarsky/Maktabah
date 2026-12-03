@@ -1,0 +1,1286 @@
+{
+  "files": {
+    "Maktabah-iOSUITests/BackendTransitionAcceptanceTests.swift": {
+      "bytes": 5997,
+      "sha256": "d01812c706ae6753e721b64081956bb0ef0f69b95a5ad13aef9779b47458a7fd"
+    },
+    "Maktabah-iOSUITests/BookHistoryScopeAcceptanceTests.swift": {
+      "bytes": 5480,
+      "sha256": "b74b6846391df20795290da565f8b4ed76deaed187875ebd20add6a11c6a59ce"
+    },
+    "Maktabah-iOSUITests/Build8401SevenDefectsAcceptanceTests.swift": {
+      "bytes": 142688,
+      "sha256": "ef11b311f8c2fbc612f9c1f9e68f0242412c14196a3fd3405dc945bc4aece3e5"
+    },
+    "Maktabah-iOSUITests/Build8601ThreeRegressionsAcceptanceTests.swift": {
+      "bytes": 5521,
+      "sha256": "52bdd5ab72f3405d5da91bd9f0678a7fc0f32a4ce791ceb2c14b59327aaced18"
+    },
+    "Maktabah-iOSUITests/DeepLinkedCommentaryAcceptanceTests.swift": {
+      "bytes": 67074,
+      "sha256": "f6e71bac9dfd6499585c5bb8b9a27043d3e767494ec61ebc865ff94ef51aff0b"
+    },
+    "Maktabah-iOSUITests/FaithfulReaderUIAcceptanceTests.swift": {
+      "bytes": 371699,
+      "sha256": "0cd1b1dd35ba522adc813e1e2d06cd2ee232a38afabed2869e98a06c81b343ec"
+    },
+    "Maktabah-iOSUITests/GlobalSearchNativeAcceptanceTests.swift": {
+      "bytes": 222322,
+      "sha256": "3d3fcba93f808176153994d5ec2a13f6d9a149b905aa329f190b8f9a1b409922"
+    },
+    "Maktabah-iOSUITests/HanlinConsumerAcceptanceTests.swift": {
+      "bytes": 77998,
+      "sha256": "f45b2ea7c03f6b3f55afb73b3f7d311adccadea159d0f32b86583ae9c709f31b"
+    },
+    "Maktabah-iOSUITests/HighlightAnnotationAcceptanceTests.swift": {
+      "bytes": 4123,
+      "sha256": "59fc8f100d87efcc3012b8b86f50b0d4e9a88ef60b9b99d7ee8ec4d4ce74f6dd"
+    },
+    "Maktabah-iOSUITests/HistoryLocalizationAcceptanceTests.swift": {
+      "bytes": 3648,
+      "sha256": "99d93b13bd0fbbd092d9320e618af55afd77647036a195637845aa95d2e3c50c"
+    },
+    "Maktabah-iOSUITests/MaktabahUITestBase.swift": {
+      "bytes": 9357,
+      "sha256": "7d92066ce4ec3f38b0ff0042ca43a736f5eae21ce7339666e418ed8df0827424"
+    },
+    "Maktabah-iOSUITests/MiniAppsAnnotationAcceptanceTests.swift": {
+      "bytes": 133350,
+      "sha256": "511c8ad3bcffa7522014782117113e2a1184882cf5149d260629126b98d8b184"
+    },
+    "Maktabah-iOSUITests/NativeAnnotationSelectionAcceptanceTests.swift": {
+      "bytes": 1669,
+      "sha256": "4fef5e674660d333aa43908c436b225a1404de219d6656280b89300684940968"
+    },
+    "Maktabah-iOSUITests/NativeHiddenActivePhoneReaderTabAcceptanceTests.swift": {
+      "bytes": 1511,
+      "sha256": "df2a74beaee99eadd112613a7eca19f75eb68280660d802bb58b24e25fb1871b"
+    },
+    "Maktabah-iOSUITests/NativeHiddenActivePhoneWorkspaceSelectionAcceptanceTests.swift": {
+      "bytes": 1636,
+      "sha256": "0eb7a591b11f940e6c04950e7e64c088aa5b3637d81d089ba94c3fa484afa464"
+    },
+    "Maktabah-iOSUITests/NativeHistoryRecordAcceptanceTests.swift": {
+      "bytes": 2840,
+      "sha256": "b68a56f5550c33a82414081467cc29dd95f41a7b05f4a750aaadf40c1f82b6b8"
+    },
+    "Maktabah-iOSUITests/NativeLibraryTOCComponentAcceptanceTests.swift": {
+      "bytes": 13565,
+      "sha256": "cbc2af8f7d48a74bcfb8e619d6bfb7be2efb7af811e2e3991acfc8c17ba41014"
+    },
+    "Maktabah-iOSUITests/NativePublicSearchContinuationAcceptanceTests.swift": {
+      "bytes": 1937,
+      "sha256": "822da13472beeed20ac2e02a234ea74e86d9586929316b12065b0b661707d35e"
+    },
+    "Maktabah-iOSUITests/NativeReaderTabAcceptanceTests.swift": {
+      "bytes": 1583,
+      "sha256": "2af6d183cdb25f2c1676dda1640f1fd92d3a06ae17b16be57d5d54f5c29decb1"
+    },
+    "Maktabah-iOSUITests/NativeRoutingAcceptanceTests.swift": {
+      "bytes": 425509,
+      "sha256": "38dfac8dd9967243bb30cd71acb96951f87b21cf23eb78b8a276bc5d077d8583"
+    },
+    "Maktabah-iOSUITests/NativeSavedResultsAcceptanceTests.swift": {
+      "bytes": 1549,
+      "sha256": "c026ff096c068f3f20b5758a22f6f848f2c62e59d15839b4f469ef19d853faee"
+    },
+    "Maktabah-iOSUITests/NativeSearchContinuationAcceptanceTests.swift": {
+      "bytes": 1709,
+      "sha256": "3bac10707d8a675e55d03c612472b34070f8102417ad90082c3239c409936c55"
+    },
+    "Maktabah-iOSUITests/NativeSearchEntryAcceptanceTests.swift": {
+      "bytes": 1121,
+      "sha256": "78254ce06bce715793b9d4b2c974e6db940a80767b561af909fc97b01c322ce0"
+    },
+    "Maktabah-iOSUITests/NativeSefariaSurfaceAcceptanceTests.swift": {
+      "bytes": 10779,
+      "sha256": "a3eee637b85119073a474085755123c5aed2bc706d7bcbd99666faedc60dd687"
+    },
+    "Maktabah-iOSUITests/NativeSiriAcceptanceTests.swift": {
+      "bytes": 692,
+      "sha256": "abc3d1e80f7a0268fdb7097233ab62bac867ac30f2fbd59fb48b17cb1bed06ed"
+    },
+    "Maktabah-iOSUITests/NativeStudySheetAcceptanceTests.swift": {
+      "bytes": 33147,
+      "sha256": "963e90d9810b83e50e9763db5965396ab2d7bdabec41e58fefac29fde99a7628"
+    },
+    "Maktabah-iOSUITests/NativeWorkspaceComponentAcceptanceTests.swift": {
+      "bytes": 5758,
+      "sha256": "ed705060a498944f220efb23ed59e2be23819b9738a48e3b02f25f46e80fab88"
+    },
+    "Maktabah-iOSUITests/NativeWorkspaceSelectionAcceptanceTests.swift": {
+      "bytes": 2407,
+      "sha256": "e9e8b88188399e30c05471444cd75a59ca3ea4b84fa5acc37addffc2044ebc48"
+    },
+    "Maktabah-iOSUITests/OriginalEditorAnnotationAcceptanceTests.swift": {
+      "bytes": 22385,
+      "sha256": "d02dec78c501096c82d4cf07b57c94e1844db612abb86d127ff86d3cc41e0994"
+    },
+    "Maktabah-iOSUITests/ProductionAnnotationEditorAcceptanceTests.swift": {
+      "bytes": 135399,
+      "sha256": "7398d9379780ab93121978461523eafc216383e40465277cd435bec6edb7a13e"
+    },
+    "Maktabah-iOSUITests/ProductionOtzariaAcceptanceTests.swift": {
+      "bytes": 72871,
+      "sha256": "03f61db1bd4720f3e68fffbdec523b3b8d5a0493f5636ae144fad6626d97c377"
+    },
+    "Maktabah-iOSUITests/PullNavigationAcceptanceTests.swift": {
+      "bytes": 4954,
+      "sha256": "0bd7a4b833ef9d8036b077238d179053df6e6b0f1596382b7e59c2f55ceb41b5"
+    },
+    "Maktabah-iOSUITests/R27NativeInteractionAcceptanceTests.swift": {
+      "bytes": 36297,
+      "sha256": "7f1816d21f8933e675beab48df1d23a6115178fc685245417b0d19a448d7f786"
+    },
+    "Maktabah-iOSUITests/SefariaEmbeddedAcceptanceTests.swift": {
+      "bytes": 32332,
+      "sha256": "65145c30861efa74994edd9539c93d748d8b67dd4a77beb8332a4295960acba3"
+    },
+    "Maktabah-iOSUITests/Sidebar11201AcceptanceTests.swift": {
+      "bytes": 19775,
+      "sha256": "f34fcdda9abd7e8fded43d02c8105655298d201dc34a3d5bb7ce4e2007527be8"
+    },
+    "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift": {
+      "bytes": 137427,
+      "sha256": "e817e5064f9d63962a195d717f14dca81ba1c07d73515f15d0dbf3c94933814c"
+    },
+    "Maktabah-iOSUITests/SystemIntegrationIntentAcceptanceTests.swift": {
+      "bytes": 13560,
+      "sha256": "e44455b0f89d7b4a3973bd4ccb85c97ba721e7d247d9891a38d5e08104b3d8d2"
+    },
+    "Maktabah-iOSUITests/SystemIntegrationOriginalStore.swift": {
+      "bytes": 10168,
+      "sha256": "7bb865d5308c127227d7e7e2282a8d1e6ecf1e3aa39938597af993b36f6302ea"
+    },
+    "Maktabah-iOSUITests/SystemIntegrationRuntimeSupport.swift": {
+      "bytes": 23752,
+      "sha256": "fe93c43871c5bc51c81039c19b56b7d0c2ce5d82f1198b6c4ca1c03e356dcb32"
+    },
+    "Maktabah-iOSUITests/SystemIntegrationShareAcceptanceTests.swift": {
+      "bytes": 11046,
+      "sha256": "01a63b31058d74dbf8892d6963f7c083850390b4e97679e174e7e3572415bbd3"
+    },
+    "Maktabah-iOSUITests/SystemIntegrationSpotlightAcceptanceTests.swift": {
+      "bytes": 14115,
+      "sha256": "e67e480ba213f4bbddedf14ec4073e4ed826cd1e0c65da3d635e05383fd1abd0"
+    },
+    "Maktabah-iOSUITests/SystemMenuBarAcceptanceTests.swift": {
+      "bytes": 28792,
+      "sha256": "d8a0e01280a416772f155912491bf289430364c3e89952954c8a829df8ae708c"
+    },
+    "Maktabah-iOSUITests/UnifiedAnnotationEditorPreferenceAcceptanceTests.swift": {
+      "bytes": 10287,
+      "sha256": "3d7d181a14664c2620f4db3a69875cfdf00d2207af7b7cf585d7afcf07815552"
+    },
+    "Maktabah-iOSUITests/iPadTabBarAcceptanceTests.swift": {
+      "bytes": 3665,
+      "sha256": "1e3b18971be087a618d282d486c1a8826035a6f94a34fd247af0114538f6309f"
+    },
+    "Scripts/CI/SDKPrivateMirror/mirror_qualified_sdk.py": {
+      "bytes": 25523,
+      "sha256": "324007629bbce7f5d4f5552b5295324404ae4a9f300dd61782e5e6cbe93a25b1"
+    },
+    "Scripts/CI/SDKPrivateMirror/prepare_debug_job_admission.py": {
+      "bytes": 19414,
+      "sha256": "f5fd31dce9764101d07cbc7eecff0df1c378edba10d9981f993b0744fe69d1e0"
+    },
+    "Scripts/CI/SDKPrivateMirror/prepare_hosted_admissions.py": {
+      "bytes": 24799,
+      "sha256": "65b1801e4258a8eaf7553ce13896caebcf86715b8de5ee9cd9357a58446b6c56"
+    },
+    "Scripts/CI/SDKPrivateMirror/test_mirror_small_metadata.py": {
+      "bytes": 6092,
+      "sha256": "aee325bdfa719f6c2fea5a533d9d87c4a3acddedd10d555a217bdda354d2009f"
+    },
+    "Scripts/CI/SDKPrivateMirror/test_mirror_variant_binding.py": {
+      "bytes": 8816,
+      "sha256": "29cd1390a378442037c7633c144f9b32ca8f008f733e40ebfb455bab74ea1872"
+    },
+    "Scripts/CI/SDKPrivateMirror/test_prepare_debug_job_admission.py": {
+      "bytes": 9698,
+      "sha256": "e993a2f3ac6b5a60cbea014755df5665eb2c8a6511ac4d7766577552db21a82b"
+    },
+    "Scripts/CI/SDKPrivateMirror/test_prepare_hosted_admissions.py": {
+      "bytes": 15338,
+      "sha256": "2725136ec5ad6882136523c1a93fbdf2eb61666fca66d49d7f1a7e6ab2d856eb"
+    },
+    "Scripts/CI/annotation-combined-core194-apple.py": {
+      "bytes": 61025,
+      "sha256": "2a3261b14034b665d6a5f4f5e2b619c0da234a35df4bab16ddfb06f4dcbe737f"
+    },
+    "Scripts/CI/annotation-disconnect-apple.py": {
+      "bytes": 27172,
+      "sha256": "d5d1842259590866b68c11180422a20c2432ab07daba73623196ea5861f52568"
+    },
+    "Scripts/CI/app-store-connect-provisioning.py": {
+      "bytes": 8992,
+      "sha256": "df9cf4d21d049b4f129d65913bd774c43d7d31a7d3dd29cb9d5fd40b8dda067f"
+    },
+    "Scripts/CI/build-faithful-prototype-reference.py": {
+      "bytes": 6195,
+      "sha256": "758ff01dde3da164e5220bb531d9d78e47e46dfb4da70d62bdcdb1807e3da40f"
+    },
+    "Scripts/CI/build-offline-transport-probe.py": {
+      "bytes": 5129,
+      "sha256": "2915b36a34d79a64c262ccb6e685ea59d2392c365f9a249baad53d9b95dd6667"
+    },
+    "Scripts/CI/cache-key-inputs.py": {
+      "bytes": 865,
+      "sha256": "81033663abc229e3546d6faf12d2cb1d731996aab2d035fc609082e08c369960"
+    },
+    "Scripts/CI/cloud-import-identity-apple.py": {
+      "bytes": 10772,
+      "sha256": "3bb14de7d15e4bb0aa6667fa3bc103b409deb409bed33537e40cbd3694ea2a16"
+    },
+    "Scripts/CI/collect-faithful-simulator-failure.py": {
+      "bytes": 1743,
+      "sha256": "25ea5c086b234583c84d306692ccfbf3c098c4c1fd3ed14c30278f29beb800f6"
+    },
+    "Scripts/CI/collect-runtime27-palette-log.py": {
+      "bytes": 4713,
+      "sha256": "4eca164c61e84d39f0a01e193020ba6245058d1c198d2aa1490cfa0152fd304f"
+    },
+    "Scripts/CI/compiler_phase_capacity.py": {
+      "bytes": 5063,
+      "sha256": "7b15081c0128a31212f48bd62f16c7bec1595b0457bc82acb6a09deb5b9b692e"
+    },
+    "Scripts/CI/completion-focused-native.py": {
+      "bytes": 10835,
+      "sha256": "a355447144d28a0f6bc09def3a3b8bb1cfd055a2b9f383cb2b275e5579342fea"
+    },
+    "Scripts/CI/current_full_v40_hosted.py": {
+      "bytes": 40822,
+      "sha256": "b282d1debddb62c7e69551689a52e36f23d637a8a8ce334850d532f124aa764a"
+    },
+    "Scripts/CI/existing_ios_signing.py": {
+      "bytes": 9995,
+      "sha256": "5ef0a4f8ab4711dadae51c499a27d3d169afda93494155b1d0a97c8d0d19aea2"
+    },
+    "Scripts/CI/final_integration_source.py": {
+      "bytes": 68111,
+      "sha256": "4970d384173f41c84e238605a1bbf5784a963bfd8058a935aa5103d19bf82b3b"
+    },
+    "Scripts/CI/hanlin_application_source.py": {
+      "bytes": 56073,
+      "sha256": "30eb88162d5d4880933c364ed0464467ec92f6bb55bc875c48b10ada1dfaaa0f"
+    },
+    "Scripts/CI/hq-original-editor-distribution.py": {
+      "bytes": 75165,
+      "sha256": "245e6f4f4db2d51d73694cfae64a8f2e51efdd5d5fe58c8279ec994f2a453d37"
+    },
+    "Scripts/CI/hq-stage2-focused-apple.py": {
+      "bytes": 86603,
+      "sha256": "4e85ab10b41178ca9f1981f852abfd07c1501d352b9c1089146e3dd2610e2c39"
+    },
+    "Scripts/CI/hq-v32-prebuilt-native.py": {
+      "bytes": 29386,
+      "sha256": "36ef3c8369e69607912b3805d4d3646b0166e2716e2cc9d18f86b2fdf2876436"
+    },
+    "Scripts/CI/library-morph-focused-native.py": {
+      "bytes": 11955,
+      "sha256": "13d9c4dbb24591b6406e6a3da5c0d619c5785c726d894182383d899ce9373fc3"
+    },
+    "Scripts/CI/library-query-apple.py": {
+      "bytes": 19006,
+      "sha256": "4ac1f9390b2f1f7919497ea388f1385a0df9face6d3f0e404c2f9b811d7718ac"
+    },
+    "Scripts/CI/library-query-source-controls/generate.py": {
+      "bytes": 6412,
+      "sha256": "6340ef469d348a942c44d674647feb4a278c884ba442275bf804c9e85f1ac760"
+    },
+    "Scripts/CI/library-v40-focused-native.py": {
+      "bytes": 25748,
+      "sha256": "91ea48f43e976d671d14a16616267b127cda182394bff81673d78a403b7f6b66"
+    },
+    "Scripts/CI/library_v40_hosted_source.py": {
+      "bytes": 7200,
+      "sha256": "4c52fef9c8d20ca9d7c497cf815f4ef77c5e68c3b0c60391885e24189839a34b"
+    },
+    "Scripts/CI/local-annotation-cloud-apple.py": {
+      "bytes": 30332,
+      "sha256": "f39979e99c8d3172bc105b17ff0f6e373b65e9de9f2dd34efffce83f933f5fd6"
+    },
+    "Scripts/CI/local-annotation-editor-apple.py": {
+      "bytes": 26964,
+      "sha256": "7bb6ab2ebd5ce8d7f2ea92c7cd59171cf2c96d39371250cc1fd533715d8d7628"
+    },
+    "Scripts/CI/mac-prepared-inputs.py": {
+      "bytes": 16112,
+      "sha256": "38f403c94b4289ec43e13bbb97d7ce9b288a353e710e4a406a50f05dcc08a6c9"
+    },
+    "Scripts/CI/macho_symbol_coverage.py": {
+      "bytes": 12200,
+      "sha256": "2b82b3d30251bb07dd7fb62d4e5e6c7cb04e7ffd22cc96c6c4a00eb1507be6e8"
+    },
+    "Scripts/CI/miniapps-consumer-runtime-closure.py": {
+      "bytes": 14302,
+      "sha256": "8a66495974bb07f07d7baf306234ba4c6625ce1f4b3344fd7ce94be1f5a17187"
+    },
+    "Scripts/CI/miniapps-local-producer.py": {
+      "bytes": 21907,
+      "sha256": "ab0add5c7d80a11a17d625a44da49934cf0653a8250573f6f23ecce084f39cb9"
+    },
+    "Scripts/CI/miniapps-recovery-evidence.py": {
+      "bytes": 26644,
+      "sha256": "c85a2e72402e9ba21674b6d9d3a484e60a4479a91cd7cb65e85c06859f535c87"
+    },
+    "Scripts/CI/miniapps-simulator-containers.py": {
+      "bytes": 10524,
+      "sha256": "64fbcba5b642ffefc8188301abc0540e706f39d1165e98d87268a398d2472ef7"
+    },
+    "Scripts/CI/miniapps-simulator-entitlements.py": {
+      "bytes": 3658,
+      "sha256": "aa1cfcd4f371dd25a637bc56ab281ef94f8bcdcc2bb415b9125dd0b0aa0b27a8"
+    },
+    "Scripts/CI/miniapps_private_input_routes.py": {
+      "bytes": 6989,
+      "sha256": "01e9d4abf2a37b769cebf9f3f37c2b95adb1241cd731b9db06d158454ceb5bb6"
+    },
+    "Scripts/CI/miniapps_producer_routes.py": {
+      "bytes": 1460,
+      "sha256": "92c194e38f32b650caf1392fc50695cd11af50ef7f1881d010babfd57d0022a7"
+    },
+    "Scripts/CI/miniapps_runtime_image_origin.py": {
+      "bytes": 19204,
+      "sha256": "491fd2e958350771b0c55037ad5256149b4b3a0654d01db95c6fa6aed8b061bc"
+    },
+    "Scripts/CI/native-cohort-artifacts.py": {
+      "bytes": 4914,
+      "sha256": "cf7092191b7058041fe894673380865c9048bab15e224a027b34687123082b03"
+    },
+    "Scripts/CI/native-creation-fence-apple.py": {
+      "bytes": 14577,
+      "sha256": "2f27ea1453c8f455aae1d860b597b5a044ed9ede55225481630abb8cd8888fd2"
+    },
+    "Scripts/CI/native98-commentary-evidence.py": {
+      "bytes": 18410,
+      "sha256": "61826896dd6bfdcad1f462ebd508454a201facde921c1a57d72568cb6d4cef72"
+    },
+    "Scripts/CI/ordinary-native-exchange-ui.py": {
+      "bytes": 33392,
+      "sha256": "5812f6780cd90fb585d3fabf49659ecc746767f1dafce9086168f75cce3fa6aa"
+    },
+    "Scripts/CI/ordinary-native-two-full-apps.py": {
+      "bytes": 39805,
+      "sha256": "f3f25d462ba16d197ec6cd518aee1642447f7ecb40f0e0eead554165eb8286ca"
+    },
+    "Scripts/CI/original-editor-build-routes.py": {
+      "bytes": 5235,
+      "sha256": "b1b87f01af2eb02128a38a2459e59a9f5b63514ea1bee39405bbe9881fa8b3dc"
+    },
+    "Scripts/CI/original-editor-device-embed.py": {
+      "bytes": 1131,
+      "sha256": "c07885bcaff63b33117ee01ad6c1f0a5750671cbc974f52358a968f42b1111aa"
+    },
+    "Scripts/CI/original-editor-hosted-tests.py": {
+      "bytes": 13001,
+      "sha256": "8f89c5a9eed84d346a3a596e969783c05440aeaf5e465f4d03fe00a1cbfcc5d8"
+    },
+    "Scripts/CI/original-editor-routed-embed.py": {
+      "bytes": 606,
+      "sha256": "76ba32e2d60007c0ae673e6db94f7c37e996ae81d0fd539c110d72dafc2a2a81"
+    },
+    "Scripts/CI/original_editor_clang_imports.py": {
+      "bytes": 9420,
+      "sha256": "1d2030869cb809e8ec04bc2738debc480f5c8b46daa38fe338267d3cd4d6f579"
+    },
+    "Scripts/CI/original_editor_continuation_admission.py": {
+      "bytes": 29084,
+      "sha256": "94e70b21fb323670e81a6903ee7a253d9b3cdf9183e9082f548905827e5d57ef"
+    },
+    "Scripts/CI/original_editor_current_hosted_ownership.py": {
+      "bytes": 23218,
+      "sha256": "5618cedec8a74a251bcf1de9ba6f47d479c0c42717eda1a7218ed5988762aec5"
+    },
+    "Scripts/CI/original_editor_debug_job_admission.py": {
+      "bytes": 8007,
+      "sha256": "5ade1a6f481b62c95185c7ca62c7ea7544659da14cdbaa58a9e0603de91ad803"
+    },
+    "Scripts/CI/original_editor_debug_live_mirror.py": {
+      "bytes": 25125,
+      "sha256": "93c764f9bf3d4f196700e6168c2abaf31c9cf3c128fc2520ec3ab3d02084a87f"
+    },
+    "Scripts/CI/original_editor_device_signature.py": {
+      "bytes": 36951,
+      "sha256": "22fbb613ab621abdcc34139efeebea685dc0666733331c7e78614c8cc64fd757"
+    },
+    "Scripts/CI/original_editor_hanlin_application_source.py": {
+      "bytes": 17427,
+      "sha256": "a35f375f5a790d73fcdec4b45516231ebe079d69a9925b5f3493720e1f5f53ed"
+    },
+    "Scripts/CI/original_editor_hanlin_equivalence.py": {
+      "bytes": 15493,
+      "sha256": "fb4fc231001d29273fbd97635284a7e5112fc2d6c978d76106a5ac95fdfc71ca"
+    },
+    "Scripts/CI/original_editor_hanlin_source_composition.py": {
+      "bytes": 10834,
+      "sha256": "975abc1a7096651cb3a554189fdd625ebaae79ed74baa3600117a13b8aceade3"
+    },
+    "Scripts/CI/original_editor_host_clang_context.py": {
+      "bytes": 6257,
+      "sha256": "db090ba38c6e9cfa2d1d3603fad43708d0e6cf30dd06f7193ff79ff6f5bf0e14"
+    },
+    "Scripts/CI/original_editor_hosted_admission.py": {
+      "bytes": 46735,
+      "sha256": "a4fd0556e60ba2c4139a2825a0ad79c590b96ed4aa1fc0467e9e8767364ac74f"
+    },
+    "Scripts/CI/original_editor_hosted_routes.py": {
+      "bytes": 6187,
+      "sha256": "34de7f6891122fa46ff6b2f8ecf23edc981628827a457893c192ee546919175d"
+    },
+    "Scripts/CI/original_editor_local_admission.py": {
+      "bytes": 39173,
+      "sha256": "525a593692a16fe8c58b85220d1ca2a05811092ca8214d04f9c7bdd13e6920be"
+    },
+    "Scripts/CI/original_editor_mac_projection.py": {
+      "bytes": 15600,
+      "sha256": "8829de1d86bd306effd38327279e2b9e39aa58e303ce9c5094642b40000234e1"
+    },
+    "Scripts/CI/original_editor_mac_source.py": {
+      "bytes": 13015,
+      "sha256": "12c400a52530d93a736b4ada6a9ca051bca88451459b7eb8e3b7ca586e8f8eec"
+    },
+    "Scripts/CI/original_editor_production_admission.py": {
+      "bytes": 11412,
+      "sha256": "8daaefe83af0591a9ca08925d6d52fd470d5bdc653dcca192020c9cae5436ffa"
+    },
+    "Scripts/CI/original_editor_saved_body_abi.py": {
+      "bytes": 6662,
+      "sha256": "06deb356bd730fb1e7309d1f44243b55633682167ea50549f6319c5d6d899c70"
+    },
+    "Scripts/CI/original_editor_sdk_routes.py": {
+      "bytes": 22894,
+      "sha256": "f64dcf73ecd68e653086abaf65c083c297edfbb9be9e3f276083c104b1b85491"
+    },
+    "Scripts/CI/original_editor_shared_runtime.py": {
+      "bytes": 30606,
+      "sha256": "c4052b2d0af6bee867cf7d57f37319d289a38915990749c18231a126796f42bb"
+    },
+    "Scripts/CI/original_editor_signed_consumer_admission.py": {
+      "bytes": 28880,
+      "sha256": "eca9a44d0f2b0f7872a089e640c857c3c33925684dee630ddaa1487c61fe5e16"
+    },
+    "Scripts/CI/otzaria-miniapps-native.py": {
+      "bytes": 91616,
+      "sha256": "8c4cfd190043cf96d7fd7f51c5eb19a12d392df91b779214aa0ceefd2702d192"
+    },
+    "Scripts/CI/otzaria_bootstrap_evidence.py": {
+      "bytes": 13811,
+      "sha256": "2b50c70d7a4b5c821047677f8abec6a3ef0e000ebc98038b6b42e16381c0fc43"
+    },
+    "Scripts/CI/prepare-faithful-ipad-fixtures.py": {
+      "bytes": 4384,
+      "sha256": "19c79cbcd58669ec0a2605fff33e4778367c9fe1bec1a7eea4cf888d9485072d"
+    },
+    "Scripts/CI/prepare-final-owner-review.py": {
+      "bytes": 17856,
+      "sha256": "9e650f0f7e2d6924ab3db9b14c8db71ed5059d644d4db8629da7abd7d68cbb62"
+    },
+    "Scripts/CI/prepare-hanlin-sdk.py": {
+      "bytes": 6257,
+      "sha256": "a8cabc134c0c30d00392fec5ce6f2932a43e0b92000815bbf8b281cd7a0f4153"
+    },
+    "Scripts/CI/prepare-ios-macro-authorization.py": {
+      "bytes": 3362,
+      "sha256": "26c483cf04a41d16ccde9a35767b39e31f7b59d51f891c0089024012b0ea65f5"
+    },
+    "Scripts/CI/prepare-local-original-editor-input.py": {
+      "bytes": 19078,
+      "sha256": "36106cca4ada07cdaaaf67f8d0cc0ff12d63b59b1683e14026fdd9d9a6522e58"
+    },
+    "Scripts/CI/prepare-managed-library-update-context.py": {
+      "bytes": 6390,
+      "sha256": "3799cbfc76a167a5096fdff9ab6add6023520a5cda70e493a3a54959d29e419c"
+    },
+    "Scripts/CI/prepare-normal-ios-workspace.py": {
+      "bytes": 10923,
+      "sha256": "9e1dccb457808dc90d693940b5c34ecc2820da0f9dec126868a6132dfda862a4"
+    },
+    "Scripts/CI/prepare-pinned-sharp-libvips.py": {
+      "bytes": 6252,
+      "sha256": "37a279a3ab6e1bf7ece3d92c657a8c4f5e1fcb9e5007564b4aef0408f0eee764"
+    },
+    "Scripts/CI/prepare-production-inspector-oracle.py": {
+      "bytes": 13760,
+      "sha256": "74c4f8d773bb2716866b803d6436799de70d99493d9fc04f72da57c8e41b50c6"
+    },
+    "Scripts/CI/prepare-production-search-preview-oracle.py": {
+      "bytes": 38536,
+      "sha256": "df18479cc17098cb15251d664fac5064d036170104aab09cfada0ea94e0bd940"
+    },
+    "Scripts/CI/prepare-reader-full-v40-profile.py": {
+      "bytes": 14132,
+      "sha256": "c5836f4e2f980a8a31310f305dc9ecde38f709dd38b6bf1ec243f8508cd538c9"
+    },
+    "Scripts/CI/prepare-swift-packages.py": {
+      "bytes": 3813,
+      "sha256": "a849c3d438a8bd84a031a4d3bc93f7522ea1203a047f91c3284346a0b3f0e85d"
+    },
+    "Scripts/CI/prepare-system-embedded-bundle.py": {
+      "bytes": 16186,
+      "sha256": "0c85823587c1c151af9466c9a08008423c1ae55b46407c04bac5fb8901477962"
+    },
+    "Scripts/CI/prepare-system-phase-source.py": {
+      "bytes": 16009,
+      "sha256": "a3c915da3018aff281fb30c1cd3df3737f0ffdcdd0ba49de326c681af340c821"
+    },
+    "Scripts/CI/prepare_hanlin_source_composition.py": {
+      "bytes": 7956,
+      "sha256": "fd0e85621c4a3f37b93dad92be6489f1af60a500e73f4882c8bba7e820fea0cb"
+    },
+    "Scripts/CI/production-annotation-native.py": {
+      "bytes": 21515,
+      "sha256": "e1c20b326cbcecf0ded659baa9c53901f3bc2dbf7ea673756ef4c5e1ca57915c"
+    },
+    "Scripts/CI/production-study-v40-ui.py": {
+      "bytes": 61274,
+      "sha256": "887196e04b721491e629afba55ed239533d78b1f5e3da7004e9c6cf21a5f3755"
+    },
+    "Scripts/CI/reader-continuous-pull-host.py": {
+      "bytes": 33013,
+      "sha256": "e36664701bbb370133d889fb6c370648be240d47330c13edcda021918fac87ca"
+    },
+    "Scripts/CI/reader-full-v32-ui-observation.py": {
+      "bytes": 84518,
+      "sha256": "75e1f2a609d1807c481fd8a28110940e68d8c9e97a2eb0092750db2107765d49"
+    },
+    "Scripts/CI/reader-full-v40-ui-observation.py": {
+      "bytes": 33328,
+      "sha256": "dbbc3bd27044417c8faee9f17583089ce2da9463a3e1715d9403164903ed1317"
+    },
+    "Scripts/CI/reader-groups100-focused-native.py": {
+      "bytes": 13550,
+      "sha256": "6c0402fcd55617d3250adad84290c08c22dacddab7775c7620de8e1b0c363186"
+    },
+    "Scripts/CI/reader-groups100-v40-focused-native.py": {
+      "bytes": 32422,
+      "sha256": "c6e3b0dc5b8aab6dfbfec3cf3621b58bc8bc91407f8184ac30372dcd421bd5e3"
+    },
+    "Scripts/CI/reader-v40-natural-inspector-catalog.py": {
+      "bytes": 35539,
+      "sha256": "9119a6201cb7d148957cd2d64fba4846ef0bed24afca2ee49f0313743f2b44af"
+    },
+    "Scripts/CI/reader-v40-perbook-mode-performance.py": {
+      "bytes": 65732,
+      "sha256": "02aea7270400acfab92f2d474a7367f6412e349d909f9eec3da746e2bb247100"
+    },
+    "Scripts/CI/release96-capture-evidence.py": {
+      "bytes": 18873,
+      "sha256": "bc7ffe737455410eab6fc442929672cdc39167c580620db3a4d4f431c48ab474"
+    },
+    "Scripts/CI/restore-miniapps-private-producer.py": {
+      "bytes": 9739,
+      "sha256": "a04affb437e9b826d4075a8e2827e3e851b82b0a7a694c295256bd8999dd406b"
+    },
+    "Scripts/CI/restore-original-editor-distribution.py": {
+      "bytes": 12957,
+      "sha256": "5c20c9f7f44dadd7ea1f19abb53bad21de563c10d4443e55730ba4f293a1cd90"
+    },
+    "Scripts/CI/restore-original-editor-hosted-distribution.py": {
+      "bytes": 4829,
+      "sha256": "9a092926d6a42648b8b63df491b3a7d2d0f66d91d1be2a09ea984ec7523a5cce"
+    },
+    "Scripts/CI/retain-current-full-v40-evidence.py": {
+      "bytes": 11066,
+      "sha256": "4cdd1404c69f1429fc51918de97f39e828caec968ecc52547088f36710a86987"
+    },
+    "Scripts/CI/retain-current-miniapps-evidence.py": {
+      "bytes": 21285,
+      "sha256": "5ecd77d7175ef2d0c7610ce7decd5eafe3d831e909b73651a6c46766e51b243f"
+    },
+    "Scripts/CI/retain-current-miniapps-final-evidence.py": {
+      "bytes": 10055,
+      "sha256": "22429480ea6dd5e4ed094bc9572b2777819d5fce72a821e6521f3539254898c7"
+    },
+    "Scripts/CI/retain-runtime27-release-evidence.py": {
+      "bytes": 39496,
+      "sha256": "45f2ff2edeacc71bf207ec9aa87dee9241f39f3e8b5e2eedf341eac8641b6ba9"
+    },
+    "Scripts/CI/retain-testflight-private-evidence.py": {
+      "bytes": 21712,
+      "sha256": "f14ec2c4acb2b6868fc061de01545a330406794bec7d59c175d1fdb28c239e4c"
+    },
+    "Scripts/CI/reuse-host48.py": {
+      "bytes": 7762,
+      "sha256": "98a407dedd0da4575cee7fc70bfdb4fe5b62effd513654ea3dd7d52700ac686b"
+    },
+    "Scripts/CI/reuse-sefaria-toc-apple55.py": {
+      "bytes": 11254,
+      "sha256": "6d96167942eab67525aa0d14eed33f95e763fff2a5d4ce52367d3c980a29bca3"
+    },
+    "Scripts/CI/reviewed_composed_notebook_vendor.py": {
+      "bytes": 34014,
+      "sha256": "85f7327b623d1bd4adce8de53f45db0ae2612720bf8d0de3b18c014f3f98ea1f"
+    },
+    "Scripts/CI/reviewed_system_vendor.py": {
+      "bytes": 16416,
+      "sha256": "e814101c0bee93a66618bc42c7a27543f22162e4d057326153e405d84b4d0f00"
+    },
+    "Scripts/CI/run-current-miniapps-native.py": {
+      "bytes": 19143,
+      "sha256": "4ef8c6fffc8dae74df92193478b2bb23d0490113c9b859e3c26850a224b9b8ec"
+    },
+    "Scripts/CI/run-faithful-ipad-matrix.py": {
+      "bytes": 53127,
+      "sha256": "c805a28de4e238466f105b4979509b037c27c2aa9b8dcddc38e6fea2bc4885e6"
+    },
+    "Scripts/CI/run-faithful-production-release.py": {
+      "bytes": 13528,
+      "sha256": "614db5f0f46d3644c1f6657657f726a74b5c92b407f3bc89fd38f776d0993d30"
+    },
+    "Scripts/CI/runtime27-debug-consumer.py": {
+      "bytes": 110459,
+      "sha256": "3ecea9401fe7d1c7fb829ad255bc247cad29eeb46119159843ce3cd8a7399dae"
+    },
+    "Scripts/CI/runtime27-debug-guide-ipad.inputs.json": {
+      "bytes": 381,
+      "sha256": "7e98a46f8a401f7824beb77677a73762511aa2f350ac00b393f6f0e8c32aca91"
+    },
+    "Scripts/CI/runtime27-debug-guide-phone.inputs.json": {
+      "bytes": 199,
+      "sha256": "e25efc32a4790758a88b88b28fb5f191081d417b5d9074cd487f1132f6783bab"
+    },
+    "Scripts/CI/runtime27-debug-hanlin-ipad.inputs.json": {
+      "bytes": 208,
+      "sha256": "5f873eb36f9d458e3c7d4aa2447518e842e21440026875dca173cf747334bb44"
+    },
+    "Scripts/CI/runtime27-fixture-oracle.py": {
+      "bytes": 6211,
+      "sha256": "58fcfb1e0ad0d00dcf91d1e74c162b736d3225580dd440e383fffb76a9afc429"
+    },
+    "Scripts/CI/runtime27-fixture-recovery.py": {
+      "bytes": 1355,
+      "sha256": "2dc5f680dde048cbb46463bcf1ca159e41ebb786c87074210175882275853c00"
+    },
+    "Scripts/CI/runtime27-hanlin-live.py": {
+      "bytes": 45206,
+      "sha256": "5c0d3f295a48b59bb2d3e9bc12a7799dafb2f785ce47cff4c0fda2e03a9240d0"
+    },
+    "Scripts/CI/runtime27-hid.py": {
+      "bytes": 8944,
+      "sha256": "7488ccd1d101b5ae455815906b06f5671ca820eaabc18c6ef4b92c492e2172b0"
+    },
+    "Scripts/CI/runtime27-hosted-source-inputs.py": {
+      "bytes": 20027,
+      "sha256": "a0b3542bcfdec79a0ab9b03c3d357cd962b47486c5bbacc0751493f310d72fa4"
+    },
+    "Scripts/CI/runtime27-live-paragraph-oracle.py": {
+      "bytes": 3958,
+      "sha256": "afd366826c36cdab0d18b1d1cf091f9f4a9ca027d0a2330cdc2b4859c6786655"
+    },
+    "Scripts/CI/runtime27-original-editor-native.py": {
+      "bytes": 57951,
+      "sha256": "8b7f1ab66729207084364d04c41f48bafd7b4ee4082700217b7f345afeb9a5b8"
+    },
+    "Scripts/CI/runtime27-release-manifest.json": {
+      "bytes": 64260,
+      "sha256": "0a7876e35f8363c55a1ed22ad1ed04dc7981033a251a0afd72c4440873876f66"
+    },
+    "Scripts/CI/runtime27-release-stages.py": {
+      "bytes": 24899,
+      "sha256": "2d7e7bd0ea0cab00dc1c943d1d3830f555201572c9f8748ad2656228e6ebc59f"
+    },
+    "Scripts/CI/runtime27-release.py": {
+      "bytes": 15000,
+      "sha256": "3f8e89f126fb532f87d360f0b8f346e6addd4a6130d0a96a49f0296b872f2918"
+    },
+    "Scripts/CI/runtime27-url-delivery.py": {
+      "bytes": 6311,
+      "sha256": "16b506e585ef4a111cae9cc7cb767fc58e70a73fdfbb4598f80214ed298f5a80"
+    },
+    "Scripts/CI/runtime27.py": {
+      "bytes": 26858,
+      "sha256": "da829d50cbb5461415748f3e2db6e3dd59d7a76dfa2e166f12a77d35be3bdc6b"
+    },
+    "Scripts/CI/runtime27_final_push.py": {
+      "bytes": 14017,
+      "sha256": "ceebe1718dd1c77d7dfd92b727b8edd704b2c06318de4bee18c60393a50e3433"
+    },
+    "Scripts/CI/runtime27_hanlin_source.py": {
+      "bytes": 6792,
+      "sha256": "5902235cdd0ec04e3df8afd27057878b29ffdc05b2717ed1e4956c5d36212829"
+    },
+    "Scripts/CI/runtime27_hosted_inputs.py": {
+      "bytes": 14605,
+      "sha256": "e7483a12152d737f27ea0b02185b9207a2262bd26d31988b133868f5f28a14d0"
+    },
+    "Scripts/CI/runtime27_interruption.py": {
+      "bytes": 7650,
+      "sha256": "4f41dfe0175d4da2983cf4c9df1e126e63eb00d3418dcf89149de81b350e488c"
+    },
+    "Scripts/CI/runtime27_release_handoff.py": {
+      "bytes": 27754,
+      "sha256": "5171e64715c08a3e05fa22c66ef78c7481c56ffd9cb94c0584b92a5a6480aceb"
+    },
+    "Scripts/CI/runtime27_release_private_handoff.py": {
+      "bytes": 50802,
+      "sha256": "c10ea4d3ffa08361166a42ab8f90f71921a620703f1c3ac8e07af61796ab767c"
+    },
+    "Scripts/CI/sefaria-toc-apple55.py": {
+      "bytes": 14675,
+      "sha256": "682fa506c34af463844327850c5df0119b4c0c8fab0249527949b424809e465f"
+    },
+    "Scripts/CI/select-ipad-simulator.py": {
+      "bytes": 2166,
+      "sha256": "254739972d21289d387cd95f7e4a803aedb4da63bdc459e2a5adcdf558d6f8f4"
+    },
+    "Scripts/CI/select-runtime27-toolchain.py": {
+      "bytes": 11373,
+      "sha256": "70971f7ffa7d9d8ff1e94e82c47e268cef0cd35352740abfc8ae69e4be86d7da"
+    },
+    "Scripts/CI/shutdown-faithful-simulator.py": {
+      "bytes": 2814,
+      "sha256": "da381cad8763c864fabcf68164504be8ca8ddbc19839e4007347ae9e24f93192"
+    },
+    "Scripts/CI/study-layout-native.py": {
+      "bytes": 36704,
+      "sha256": "b5e7395701ac4bb81a1cb0460eabf1e38e74f4e2f82174efcb383819a882d48a"
+    },
+    "Scripts/CI/study-layout-source-oracle.py": {
+      "bytes": 11830,
+      "sha256": "da5ae29f65c34c3f5a4831fc179dfdeccac438d6eedcff75798dcea2604de7c9"
+    },
+    "Scripts/CI/study-ui-offline-execution.py": {
+      "bytes": 62459,
+      "sha256": "8b811fc03208001f2cc988fce526f7373ae4cd340adb6594077fd18c26a17202"
+    },
+    "Scripts/CI/study-ui-offline-exercises.py": {
+      "bytes": 56645,
+      "sha256": "d0431a3a58b9e30cd3195744df8bd745c80ee5622261f650da09d603242ae45b"
+    },
+    "Scripts/CI/study-ui-offline-heartbeat.py": {
+      "bytes": 3946,
+      "sha256": "cf2b0ec31c9b21eb88a7ebb76a7658014ee44dfad53b2e35dc0b5c4203d574d9"
+    },
+    "Scripts/CI/study-ui-offline-oracle.py": {
+      "bytes": 66214,
+      "sha256": "14cdb114a733c698d99b98c290619ec42a8c72beebbad5ab968d105e33e336ee"
+    },
+    "Scripts/CI/study-ui-offline-window.py": {
+      "bytes": 78428,
+      "sha256": "7916b28178d19bad9ad10789510f0bb08cfd116e8c1e65f72c6a2f986fb627c2"
+    },
+    "Scripts/CI/study-ui-pending-execution.py": {
+      "bytes": 19358,
+      "sha256": "92815771c88138601ba2feed379d7a665c5f00a14c6f27478e14c55319045340"
+    },
+    "Scripts/CI/study-ui-pending-sql.py": {
+      "bytes": 119300,
+      "sha256": "a8df46b5445d330eecf0e1943b2e95fb7c5aaa7a975204f3c459e466c6303004"
+    },
+    "Scripts/CI/study-ui-prerequisites.py": {
+      "bytes": 49535,
+      "sha256": "7922abf4c56a0729c5dbe6ede6e627ac3644082a2a4f9e75ee212a7bbeedc2a6"
+    },
+    "Scripts/CI/study-ui-search-log.py": {
+      "bytes": 30960,
+      "sha256": "5f2be3e510e8bd67a8f77a845d2d1fd4d9da78ecc3b9c86c3fc10e887f921ecc"
+    },
+    "Scripts/CI/study-ui-settings-receipts.py": {
+      "bytes": 42922,
+      "sha256": "01e73bb98b1fbccfd2a2fd20db41b774ecd358e2417ded2379c0e7cdf82b5aef"
+    },
+    "Scripts/CI/study-ui-sqlite-wait.py": {
+      "bytes": 58976,
+      "sha256": "4e2421361013659285c67459601bc705c2d89a2b7abe2313a0a4974b0b34dcee"
+    },
+    "Scripts/CI/study-ui-trace-exports.py": {
+      "bytes": 37661,
+      "sha256": "8a548083c5cf4a1746e1a694628060cb2ab4f826c62d96d1764234dac4be7043"
+    },
+    "Scripts/CI/study_layout_embedded_oracle.py": {
+      "bytes": 13842,
+      "sha256": "77dc1620a029a9fbef8fb19287e51f427fc5a80a0e9401b806973b0e1756f689"
+    },
+    "Scripts/CI/study_layout_gate.py": {
+      "bytes": 54609,
+      "sha256": "8a8c9552fd232e171b98ae17ee93d8e89571caa90c82b196fe1a89d5191fc342"
+    },
+    "Scripts/CI/study_layout_source_contract.py": {
+      "bytes": 9574,
+      "sha256": "3a720d32d2343276033a429d08ea595dbd4cde1cb8d9f44dc42e5a7f1cdb2a52"
+    },
+    "Scripts/CI/system-extension-signing.py": {
+      "bytes": 16495,
+      "sha256": "4a8517f6e8f5707095bc40343eea568900cb96083a0ca813993a3d9c1f068c14"
+    },
+    "Scripts/CI/system-integration-project.py": {
+      "bytes": 5049,
+      "sha256": "845b3d94873e9efab2c4d001bb7bc5081adc67e347d9d05d7bb71db46ad4a124"
+    },
+    "Scripts/CI/system-integration-targets.py": {
+      "bytes": 19175,
+      "sha256": "264426b15f8fd025c5210ba4a857ecb829f7009f16522c159da2977f647bd488"
+    },
+    "Scripts/CI/system-phase-workflow-deadline.py": {
+      "bytes": 12019,
+      "sha256": "d42b3392f0006cf569ce613cf632cd11f40c398483619bd67f1e84c3c583e895"
+    },
+    "Scripts/CI/system-search-identity-check.py": {
+      "bytes": 12482,
+      "sha256": "2c6cd9b5ac4fa7155afb10ee7283e0a0de75aee669aa99e982250e89aebba2e3"
+    },
+    "Scripts/CI/system_phase_evidence_packet.py": {
+      "bytes": 10977,
+      "sha256": "db08ca77ee8e5788a47b8432bd1adf5514a700ba46bdb0d6916d6dcc892caea5"
+    },
+    "Scripts/CI/system_phase_private_evidence.py": {
+      "bytes": 25546,
+      "sha256": "2b07baa726d520954cdcc66c673acde28ac0c4ed01a2c0377f952fd1cb85699d"
+    },
+    "Scripts/CI/system_signing_policy.py": {
+      "bytes": 11068,
+      "sha256": "ab745f6ef207a0d062300c9a9c6bbaf3bc87fc8613bf8f49d8c60248cd0492c5"
+    },
+    "Scripts/CI/test-9401-exact-source.py": {
+      "bytes": 10626,
+      "sha256": "be4c6f2c5cb41a98fa3635e3141c959a0b52ab990c996f311d624f5323fe8c09"
+    },
+    "Scripts/CI/test-annotation-combined-core194-apple.py": {
+      "bytes": 38572,
+      "sha256": "d42db8edc79a5dbb3e25e2edab1f96abb353d044810ad8825b8482161035ca8a"
+    },
+    "Scripts/CI/test-annotation-disconnect-apple.py": {
+      "bytes": 21310,
+      "sha256": "2dd6666c359cc2d8ff0a281851a546a0be20993b0fef5427b05f6976a539783c"
+    },
+    "Scripts/CI/test-cloudkit-rich-envelope-schema.py": {
+      "bytes": 7379,
+      "sha256": "639162ae8ec067f566566748d5f06356bdb85b38de2cc79e0585a35583d61192"
+    },
+    "Scripts/CI/test-faithful-tabs-in-app.py": {
+      "bytes": 6986,
+      "sha256": "1042050138db72c975361170fdc530dc9076fdf6a90ddb124d37a35d42b9f578"
+    },
+    "Scripts/CI/test-faithful-workspace.py": {
+      "bytes": 1805,
+      "sha256": "13dd6477d2b142c4637f6f79231f17d379e0e042a0bceb715d8693a1cd4cbec5"
+    },
+    "Scripts/CI/test-hq-hanlin-application-profile.py": {
+      "bytes": 27566,
+      "sha256": "be8f6dd0ea16d7341c3fe5a755da8c0b41cab1c409411d29b7eb5719e92c8014"
+    },
+    "Scripts/CI/test-hq-package-alternates.py": {
+      "bytes": 11218,
+      "sha256": "3538d33d114f5e0f838ec3f5a4a377abf64294d9d74b00b89fced0e84312d31d"
+    },
+    "Scripts/CI/test-library-morph-composition.py": {
+      "bytes": 4122,
+      "sha256": "01f1ac563d9edcc90c3131c52a6d9a36e58aaab859b36bd5f75e731510440b47"
+    },
+    "Scripts/CI/test-local-annotation-cloud-apple.py": {
+      "bytes": 29447,
+      "sha256": "1b2a21f84ae9690b283844b3907608b8338a9e3c067f941f36fd356d532ad059"
+    },
+    "Scripts/CI/test-local-annotation-editor-apple.py": {
+      "bytes": 23499,
+      "sha256": "42bd75d6cf87a3bb62d7f184c339be011ffc8bd4620a98fd495f928b3abb7211"
+    },
+    "Scripts/CI/test-native-reader-reservation.py": {
+      "bytes": 2255,
+      "sha256": "b69457e2a64ef86808b9b2240217f1acd45cca82fb8a7f6053a35351dd6b50c7"
+    },
+    "Scripts/CI/test-native-sidebar-policy.py": {
+      "bytes": 723,
+      "sha256": "fc4d75cffde13b6b77fd9210054f5bd7f080ea7ab04688531afa2149613163b2"
+    },
+    "Scripts/CI/test-native98-commentary-evidence.py": {
+      "bytes": 14434,
+      "sha256": "2e1178acbeb759a21c2811d1321c99139ff394437b468501850c73f06314e406"
+    },
+    "Scripts/CI/test-normal-ios-raw-capture.py": {
+      "bytes": 15828,
+      "sha256": "93e60a94780893b3fe2ef830d2168842c9dd3f04222d432eb8f23ab22ea19dd5"
+    },
+    "Scripts/CI/test-normal-ios-toolchain.py": {
+      "bytes": 15337,
+      "sha256": "bced71f7dfb4bf96db462acfe0bf0dbbd40ed73b0e7f4cf7b1126ea18a42ca5d"
+    },
+    "Scripts/CI/test-normal-ios-workspace.py": {
+      "bytes": 22434,
+      "sha256": "aa05a08a9c9057652f572ffa840d57cc8e1cbfffb588a37a322430643464dd77"
+    },
+    "Scripts/CI/test-original-editor-hanlin-source-composition.py": {
+      "bytes": 18156,
+      "sha256": "e920057d18194a4f08c8a91376c71df7b6294a32f322f5d4918270d4293f79b8"
+    },
+    "Scripts/CI/test-original-editor-host-clang-context.py": {
+      "bytes": 5839,
+      "sha256": "06a6c401df78c58e1f7bb4b6182bdd73c31822143e03f87b3ba84a70ce2ac349"
+    },
+    "Scripts/CI/test-original-editor-hosted-admission.py": {
+      "bytes": 62234,
+      "sha256": "9b8d996c58f6181c3ac7c1954ad2fcab1fac3e98cea1f76b54d3a6ee90bd45e1"
+    },
+    "Scripts/CI/test-otzaria-package-registration.py": {
+      "bytes": 3589,
+      "sha256": "b9609973f3272e7ab962639918226636d2280c56bbf59e3d63014619f8021b61"
+    },
+    "Scripts/CI/test-owner-release-approval.py": {
+      "bytes": 13175,
+      "sha256": "45a6917073d8153e84e7aab075fb1046842dde297e93e15a77656ba1d1c3210a"
+    },
+    "Scripts/CI/test-prepare-final-owner-review.py": {
+      "bytes": 10103,
+      "sha256": "8b82b02cfd3010ae56a17401e5f8f43ec20819951abb4eb2b13e5e895b34680b"
+    },
+    "Scripts/CI/test-release96-capture-evidence.py": {
+      "bytes": 16059,
+      "sha256": "caa5b93724c7bf5e32b24d538dffca759a25a14e345bb0a3d817e45d3287eda6"
+    },
+    "Scripts/CI/test-retain-current-miniapps-evidence.py": {
+      "bytes": 14671,
+      "sha256": "c39367643f776baef1e3d8055f0b7f19bd9818d4a984741c35b49671d621d7a1"
+    },
+    "Scripts/CI/test-retain-current-miniapps-final-evidence.py": {
+      "bytes": 17304,
+      "sha256": "170f2a1e859f0ce0f6ba88d3d79d7f092a437f48b59a667521fd278741523277"
+    },
+    "Scripts/CI/test-retain-runtime27-release-evidence.py": {
+      "bytes": 38178,
+      "sha256": "b0aa7cf4379bdc05f2a050e41d613c3e4c557b2799879e6cf3938ec044d847a8"
+    },
+    "Scripts/CI/test-retain-testflight-private-evidence.py": {
+      "bytes": 19936,
+      "sha256": "8e0a96f9f3b3118015cd7093a27008a57814a2a5c4c77f95517f11db40dc176b"
+    },
+    "Scripts/CI/test-reviewed-composed-application-routing.py": {
+      "bytes": 11584,
+      "sha256": "cbfaeab7ec95980eea3387d1a9e90da4e8d8e4565e51c5e76fed89dbf95a383d"
+    },
+    "Scripts/CI/test-reviewed-hanlin-consumer.py": {
+      "bytes": 12129,
+      "sha256": "a5015a54340a48806dd0f0431e56b94bbb9fa88914451d3c2c582f6afc30eb0e"
+    },
+    "Scripts/CI/test-reviewed-semantic-vendor-source.py": {
+      "bytes": 28858,
+      "sha256": "ae102fb832feb732eadc0c2cc80fbc9d5889897d6e963be7e4a69623cfa85b89"
+    },
+    "Scripts/CI/test-reviewed-system-vendor.py": {
+      "bytes": 14050,
+      "sha256": "a0513c63a6b76d91f8f8a722be5ce7743ad9a03808b4b01b915d7ec6b8d232d0"
+    },
+    "Scripts/CI/test-reviewed-vendor-source.py": {
+      "bytes": 25046,
+      "sha256": "6a86e849af4a28360025008e3c819843aa13b5a767c1b155c391025b07745eee"
+    },
+    "Scripts/CI/test-runtime27-debug-consumer.py": {
+      "bytes": 115731,
+      "sha256": "f75538967889d45710061349a1aa396cc9c41ab33de0393cd8dd632d1aaf1707"
+    },
+    "Scripts/CI/test-runtime27-debug-hosted.py": {
+      "bytes": 25758,
+      "sha256": "46a5fbc86a8273dff9a9f768eca9e7ac99c89de9dcf78e9c2388447a92e29628"
+    },
+    "Scripts/CI/test-runtime27-fixture-oracle.py": {
+      "bytes": 5414,
+      "sha256": "ca6e0f1b600f4601c5cf35453a735c2ba195978c220235f56df7f96608839c97"
+    },
+    "Scripts/CI/test-runtime27-fixture-recovery.py": {
+      "bytes": 2966,
+      "sha256": "ac0afbc8c79d4cbb0c999156e41ff26811be37374ec00459b09af0a75f9a6a0c"
+    },
+    "Scripts/CI/test-runtime27-hanlin-source.py": {
+      "bytes": 18287,
+      "sha256": "c5ae8e4aa58c619e0c84c5090bd5e47edcd4cfa04910987ed41e45ed4977d719"
+    },
+    "Scripts/CI/test-runtime27-hid.py": {
+      "bytes": 9508,
+      "sha256": "55331d080ade96946fd1fa817af437c64128dd1f1a9d94fe873712de79fb114d"
+    },
+    "Scripts/CI/test-runtime27-live-paragraph-oracle.py": {
+      "bytes": 4338,
+      "sha256": "82862be6f49f73fed56dc59e332e47c73d5fc2295f1f115330e6d25ec249c182"
+    },
+    "Scripts/CI/test-runtime27-private-handoff.py": {
+      "bytes": 36879,
+      "sha256": "4490722db33b68f87fa3bedaa35efe54656761a57cec7f57335fec297437fe95"
+    },
+    "Scripts/CI/test-runtime27-public-search-url-delivery.py": {
+      "bytes": 6906,
+      "sha256": "1f424c012a5789d5a05be13731651d527e91e2b542eb0ddc02cacc44f96eb791"
+    },
+    "Scripts/CI/test-runtime27-release-gate.py": {
+      "bytes": 31793,
+      "sha256": "eea971e4ca0672377f4063b19950ad483c5d6ab4e4830a35851b72bafdbfff49"
+    },
+    "Scripts/CI/test-runtime27-release-handoff.py": {
+      "bytes": 27019,
+      "sha256": "94420ad5187dd1097978a5ba88a18434d82e3dd8ed76bfb08277da1fc8c5484a"
+    },
+    "Scripts/CI/test-runtime27-release-producer.py": {
+      "bytes": 21614,
+      "sha256": "165fc66332cd5a3c77369bd0c7e591ff4d21ddfeea24ba0f5f6b13412ea1696b"
+    },
+    "Scripts/CI/test-runtime27-release-stages.py": {
+      "bytes": 24713,
+      "sha256": "25f3cac568ff960545d46e45d039b64c7385a085735dd00c41a1c78456566c84"
+    },
+    "Scripts/CI/test-runtime27-url-delivery.py": {
+      "bytes": 9685,
+      "sha256": "4469d13c99c4591dc810880e2ee7c0da714a21537dcbe922ea379b9a53efb723"
+    },
+    "Scripts/CI/test-shutdown-faithful-simulator.py": {
+      "bytes": 2259,
+      "sha256": "6423e1eeba3aeb719f7f6fd72eea200d1c97afea65ba0eaf31da5657ff5e4c03"
+    },
+    "Scripts/CI/test-strict-10601-contracts.py": {
+      "bytes": 6426,
+      "sha256": "caea685049cc4bf4a0d03c1bb1b611fd1b6bf752ddf39c235014d5bd5c014c37"
+    },
+    "Scripts/CI/test-strict-10601-portable.py": {
+      "bytes": 2017,
+      "sha256": "bae6ddf462dbc5c8562379472dc47903b18c5b7d4832457badcf4040e6731dad"
+    },
+    "Scripts/CI/test-study-layout-source-inputs.py": {
+      "bytes": 7418,
+      "sha256": "32905f3e55675e91614dc8f214da60d23f4ddad3131cc1633671368bd515cb53"
+    },
+    "Scripts/CI/test-study-release-runner-route.py": {
+      "bytes": 12874,
+      "sha256": "254a79fa1880b253425a008eda3d93924799110fd5ae3544175ea4f346c8bc16"
+    },
+    "Scripts/CI/test-v32-prebuilt-native.py": {
+      "bytes": 13547,
+      "sha256": "4ac3e8933d1ee6ebd6d679995abef283db90e50610f0816abc38780a7b2dcd41"
+    },
+    "Scripts/CI/test-v32-seed-workspace.py": {
+      "bytes": 6493,
+      "sha256": "70a3c017f30ccc154d518ae73fd7c611c69e46e8ed159355912154736de0b411"
+    },
+    "Scripts/CI/test-verify-faithful-xctest.py": {
+      "bytes": 4710,
+      "sha256": "a97fc97872023abe8763dd38ce04aacd12b434626916e722c564c1cdd669a9d6"
+    },
+    "Scripts/CI/test-wait-for-testflight-build.py": {
+      "bytes": 15763,
+      "sha256": "d161983a8ccc9152ae142a3c0272ec499e3e5238e3696dbea9715a2010e556e3"
+    },
+    "Scripts/CI/test-zayit-framework-source-closure.py": {
+      "bytes": 5943,
+      "sha256": "0ababa4165e3bf9ededa8a441f2cdaa91f1a38d04c2d4662823a6c3515c475ef"
+    },
+    "Scripts/CI/test_current_full_v40_hosted.py": {
+      "bytes": 38536,
+      "sha256": "ecb6c4cdd6d328c4931f31caaadd4691089b826d300fe21ea0437267b4e3f3a3"
+    },
+    "Scripts/CI/test_current_hosted_source_profiles.py": {
+      "bytes": 23580,
+      "sha256": "c1aeb9b5402c1133a15db4095b2bed801a3498774bdb7a7c4534fb256dbab56a"
+    },
+    "Scripts/CI/test_current_miniapps_runner.py": {
+      "bytes": 7147,
+      "sha256": "7727462b5b7cdd306365636aabc188b2a7fb48ec6262046f31bd72d566b0f31d"
+    },
+    "Scripts/CI/test_final_source_composition.py": {
+      "bytes": 7333,
+      "sha256": "1b0acf75556fab6c9f0980657142412b3b47b9db2cba1989fe6c3fc70166ab1f"
+    },
+    "Scripts/CI/test_hanlin_application_source.py": {
+      "bytes": 57848,
+      "sha256": "6dde2c9a994bc9bddefafc029058ca0c71ed834716bc46e652512830667c2c99"
+    },
+    "Scripts/CI/test_hanlin_live_diagnostic.py": {
+      "bytes": 8583,
+      "sha256": "7cd99da74797786dee9a2126181c1f1167e53d4fa5e56e91b0cf1c07736e6fe2"
+    },
+    "Scripts/CI/test_hanlin_live_final_source.py": {
+      "bytes": 13133,
+      "sha256": "f33332109d6ef537264343f55b69f6b14df0a5e3e3e82884f4a11f4a1323234d"
+    },
+    "Scripts/CI/test_hanlin_source_preparation.py": {
+      "bytes": 17496,
+      "sha256": "d82f410c1f39d06bed021605b1d2efdcd170a9b9a11db96b81c4a255ec231303"
+    },
+    "Scripts/CI/test_hq_stage2_macro_trust.py": {
+      "bytes": 4316,
+      "sha256": "3873184a71073e8c30cddbcfb4f83879a306e0701bf6e6dcec3596a8b66a8dd8"
+    },
+    "Scripts/CI/test_hq_verified_input_cache.py": {
+      "bytes": 8440,
+      "sha256": "e9e18fccd285f555e0a846275e8ddf62081ead8048cc8c1154a23cf69536cb93"
+    },
+    "Scripts/CI/test_library_v40_hosted_source.py": {
+      "bytes": 21258,
+      "sha256": "78b2e115f59097be11fc14f1d0c5ebf2ce36437c30f7f9895527309b03d844f6"
+    },
+    "Scripts/CI/test_macho_symbol_coverage.py": {
+      "bytes": 7126,
+      "sha256": "703df48969a4ed1590240dc1741cec647f8f6356f9efa70c360db07044e6fe50"
+    },
+    "Scripts/CI/test_miniapps_acceptance_guards.py": {
+      "bytes": 8449,
+      "sha256": "69711536f8235ae143a7d61e961b96058aec7a7e247b95cafbea61b69d0a57af"
+    },
+    "Scripts/CI/test_miniapps_application_source.py": {
+      "bytes": 20123,
+      "sha256": "7cb0224e0826fa7cbc9431e640abbc0c3cbeac48d3c462d90db5b7a3651c10ae"
+    },
+    "Scripts/CI/test_miniapps_private_input_routes.py": {
+      "bytes": 15672,
+      "sha256": "1a7b1bc142496516ae690248975f8fb249e790f0ded1995dc3cb1ab93568ea91"
+    },
+    "Scripts/CI/test_miniapps_private_transport.py": {
+      "bytes": 4991,
+      "sha256": "5d03795e242a09769ae5be329280b3ab3e90bdc0968d0216e83180c5246a8f57"
+    },
+    "Scripts/CI/test_miniapps_producer_routes.py": {
+      "bytes": 3304,
+      "sha256": "794ab6eff2c12ef34ecfa3f49abb21b75b6ab0e79668dfdd57506eac6dea864a"
+    },
+    "Scripts/CI/test_miniapps_recovery.py": {
+      "bytes": 35979,
+      "sha256": "32314f392a645f2f792c09550bea23561a4898842df2ff27858100267cea564d"
+    },
+    "Scripts/CI/test_miniapps_runtime_closure.py": {
+      "bytes": 2401,
+      "sha256": "47b0490bfa2431f947fad280788bd8cec582077658348e2b8857a638d91fee3b"
+    },
+    "Scripts/CI/test_miniapps_runtime_image_origin.py": {
+      "bytes": 7835,
+      "sha256": "387838bc42bcd1b7cd12a985a49fc21ca276f8e67487aa3f022386070a07fcb4"
+    },
+    "Scripts/CI/test_original_editor_current_hosted_ownership.py": {
+      "bytes": 27891,
+      "sha256": "2f545432f63506a0c517b5cf5938dfc716cc5bfd91393083e8dad39b9192418a"
+    },
+    "Scripts/CI/test_original_editor_debug_job_admission.py": {
+      "bytes": 16973,
+      "sha256": "335d264a43e5e975864542de83955cf1d1e3a7825989f02038432670b9b14973"
+    },
+    "Scripts/CI/test_original_editor_debug_live_mirror.py": {
+      "bytes": 31200,
+      "sha256": "3f0afc4420065e299a3186e64d284fa3afb5d68621eec395fec31faf0963a1f9"
+    },
+    "Scripts/CI/test_original_editor_device_signature.py": {
+      "bytes": 12992,
+      "sha256": "dbb7574bebb05d25e5a63d7fa623a22148c89444933cb06e1cf4e34f8818c7b7"
+    },
+    "Scripts/CI/test_original_editor_donor_admission.py": {
+      "bytes": 12586,
+      "sha256": "8c2cd047e95e428da7b9a3880e3c927a1c96b41d454d543cc2b522a853ae8a23"
+    },
+    "Scripts/CI/test_original_editor_hanlin_equivalence.py": {
+      "bytes": 8047,
+      "sha256": "912edc91af8613999d6ab40745bbdbebcc6f84ea745e5bc010b859cf9709ac37"
+    },
+    "Scripts/CI/test_original_editor_hosted_device_signature.py": {
+      "bytes": 9989,
+      "sha256": "b4c8b61dd8862a1c8f30f26ce5e3736a5d9331d6fc11aecd8976129d4f7872d9"
+    },
+    "Scripts/CI/test_original_editor_local_admission.py": {
+      "bytes": 7607,
+      "sha256": "2e2f62e5aae472c29ff07289d3d9aa937626ebbbd20ddd31d2594d3595392f07"
+    },
+    "Scripts/CI/test_original_editor_mac_source.py": {
+      "bytes": 4490,
+      "sha256": "df815511f6b90a7c4d7756a28620774a45ad300a682b429bffb984ba580dbee8"
+    },
+    "Scripts/CI/test_original_editor_miniapps_admission.py": {
+      "bytes": 6924,
+      "sha256": "d858cfc14932adba0bac4011d4de32b47138a1f94174da37a76e1d102ec8af7f"
+    },
+    "Scripts/CI/test_original_editor_sdk_routes.py": {
+      "bytes": 12700,
+      "sha256": "61423f82e375db218a1927baa9dd2279c1a082bdd435c5ed42d235aab84ef8fa"
+    },
+    "Scripts/CI/test_original_editor_shared_runtime.py": {
+      "bytes": 15754,
+      "sha256": "e296c7cfad56f744952ca92c7256c90bc2582cb4e27611efd03bd86a3d2e9578"
+    },
+    "Scripts/CI/test_original_editor_stageb_admission.py": {
+      "bytes": 11929,
+      "sha256": "54bb50a4e07552702a96a479c26f8138390420966f82fa05fe88f6d376f5d23e"
+    },
+    "Scripts/CI/test_otzaria_bootstrap_evidence.py": {
+      "bytes": 10201,
+      "sha256": "583b61ed0425fb1ad6c5722e1c9dc130921dc7eadb605afd688ca5997d40c98d"
+    },
+    "Scripts/CI/test_prepare_reader_full_v40_profile.py": {
+      "bytes": 17131,
+      "sha256": "e047ca9736a84f99d86f8679d5f2d5e8c8d5feaad336834dc4b0f07d239842aa"
+    },
+    "Scripts/CI/test_runtime27_final_sdk_source.py": {
+      "bytes": 2403,
+      "sha256": "87b24da9f62245a69e387bb9edde722ba4a58d25f7d1c9fe1835b8856e76d2d5"
+    },
+    "Scripts/CI/test_runtime27_guided_selection.py": {
+      "bytes": 8135,
+      "sha256": "5da14b8025e36e519eb1ff137a8068ef76bfafae93ca06c4316f19086ec20aeb"
+    },
+    "Scripts/CI/test_shared_editor_hanlin_application_source.py": {
+      "bytes": 23907,
+      "sha256": "7ced0f16fdbff91362341f9970bee711bb2663c9c7782ed89aaba727cc7b771d"
+    },
+    "Scripts/CI/test_shared_host_product_scope.py": {
+      "bytes": 40246,
+      "sha256": "9a513b72c5d0a941909025bf35d1dd94f3cd8124b100cf11f9a74be8d25a7964"
+    },
+    "Scripts/CI/typecheck-faithful-ui-tests.py": {
+      "bytes": 25357,
+      "sha256": "f0a0ddcb581c533ac488ebbee7de2749adf4e07278f8d3653be57861de4c6a6b"
+    },
+    "Scripts/CI/verify-9401-exact-source.py": {
+      "bytes": 37831,
+      "sha256": "2a9969ee5326224e54b24c926dfc6f7a9b212b989aec11f50109cd08e693dc50"
+    },
+    "Scripts/CI/verify-cloudkit-production-schema.py": {
+      "bytes": 4826,
+      "sha256": "b680861074ad084d6541572deaa6e015e5aa15f4064f4fc6f00a5a7dbb75c08f"
+    },
+    "Scripts/CI/verify-faithful-xctest.py": {
+      "bytes": 6009,
+      "sha256": "6a955fea0df8bb0b98ec140dc09c209608497dee7a6d83a5cfacd74bfb8298b7"
+    },
+    "Scripts/CI/verify-hosted-native-xctest.py": {
+      "bytes": 8589,
+      "sha256": "e8c7fbc5180058fc31f5e99c6b47a015bdea6b2d102aa0392145c6a49ed14c97"
+    },
+    "Scripts/CI/verify-ios-signing-entitlements.py": {
+      "bytes": 5572,
+      "sha256": "d1a0698cbf8eaba8f69d994f130274f5f07ecccab4415d8266f225492dcbe25a"
+    },
+    "Scripts/CI/verify-otzaria-xcode-project.py": {
+      "bytes": 8549,
+      "sha256": "f544feae9af32269c2e68640fbe0ab8f04ee9dba9b801f331a480eb851cb7bf5"
+    },
+    "Scripts/CI/verify-owner-release-approval.py": {
+      "bytes": 9969,
+      "sha256": "ab0da734ad6328da65da410e4d09d4e2911e423c82d7808df452fe8dae90aaaa"
+    },
+    "Scripts/CI/verify-release-stage-preservation.py": {
+      "bytes": 11308,
+      "sha256": "1d0f08ea9e854843354ac1520652e06581454ca1289d37f035b7c24be6c238d9"
+    },
+    "Scripts/CI/verify-runtime27-release-gate.py": {
+      "bytes": 23341,
+      "sha256": "4a9e86e3eea222a36f0b08ef427bbbc6e047d0ff88ee9c9ebb7b2459af86b9ee"
+    },
+    "Scripts/CI/verify-study-layout-release-gate.py": {
+      "bytes": 13418,
+      "sha256": "4ffe300aa2ec387e0f952cca8af072093b254d743ecbb0bbf9f0b02346322996"
+    },
+    "Scripts/CI/verify-ui-sdk-intermediate-source.py": {
+      "bytes": 6007,
+      "sha256": "1e81f07d3076ac188770c896a1ac4d57d46821d4ffe28c0024468a8114808440"
+    },
+    "Scripts/CI/verify-upstream-boundary.py": {
+      "bytes": 38157,
+      "sha256": "70cf39a26e0010122467c9775d9290a93da2a82dcc792c48b679251a4e93baca"
+    },
+    "Scripts/CI/voiceover-stream-diagnostic.py": {
+      "bytes": 25806,
+      "sha256": "ec17728afcccb0171cd5ec4dc79288bc2e936df0efd6f1ef1cc35aedcda62d2b"
+    },
+    "Scripts/CI/wait-for-testflight-build.py": {
+      "bytes": 18604,
+      "sha256": "0faacba26c5353df8238153e713aa8937b96535b638bdbb0daf890bcfa1f4e84"
+    },
+    "docs/hq-integration/runtime27/R27_CASES.json": {
+      "bytes": 200510,
+      "sha256": "6538c21575ff67d5bfa08f5966968a143407ddec81a9fc51b8b847c84df9c8ed"
+    }
+  },
+  "product_sha": "36fc7491e8933a8c6443c6345a72fc6bc162a6be",
+  "source_head": "692641ba3b8f13d4975950258360380d253e4790"
+}

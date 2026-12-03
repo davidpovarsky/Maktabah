@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "exit_code": 0,
+  "command": [
+    "C:\\Users\\DAVID\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "Scripts/CI/test_runtime27_guided_selection.py",
+    "GuidedSelectionAdmission.test_cross_device_guide_selection_is_refused",
+    "GuidedSelectionAdmission.test_removed_original_method_fails_actual_swift_declaration_reader",
+    "GuidedSelectionAdmission.test_separate_two_app_producer_cases_remain_refused",
+    "GuidedSelectionAdmission.test_unselected_original_practice_method_is_not_implicitly_admitted"
+  ],
+  "original_test_source_unchanged": true,
+  "scope": "Only four methods that failed under Windows default newline/encoding; prior passed four not repeated",
+  "environment_overrides": {
+    "PYTHONUTF8": "1",
+    "GIT_CONFIG_COUNT": "1",
+    "GIT_CONFIG_KEY_0": "core.autocrlf",
+    "GIT_CONFIG_VALUE_0": "false"
+  },
+  "global_git_configuration_changed": false,
+  "original_test_sha256": "5da14b8025e36e519eb1ff137a8068ef76bfafae93ca06c4316f19086ec20aeb",
+  "raw_log_sha256": "2def918c7a8969d38be47ea10ee230b2507572d5fdcbe707937da5725feac626",
+  "started_utc": "2026-12-03T22:17:33.145338+00:00",
+  "finished_utc": "2026-12-03T22:18:05.927658+00:00",
+  "native_runtime": "NOT_RUN",
+  "Apple_SDK_typecheck": "NOT_RUN"
+}

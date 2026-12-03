@@ -1,0 +1,19 @@
+{
+  "status": "FAIL",
+  "exit_code": 1,
+  "execution_count_on_windows": 1,
+  "prior_google_environmental_failure_retained": true,
+  "source_head": "692641ba3b8f13d4975950258360380d253e4790",
+  "product_sha": "36fc7491e8933a8c6443c6345a72fc6bc162a6be",
+  "original_test_sha256": "5da14b8025e36e519eb1ff137a8068ef76bfafae93ca06c4316f19086ec20aeb",
+  "verified_source_count": 320,
+  "swift_version": "Swift version 6.3.3 (swift-6.3.3-RELEASE)\nTarget: x86_64-unknown-windows-msvc\nBuild config: +assertions",
+  "python_version": "3.12.5 (tags/v3.12.5:ff3bc82, Aug  6 2024, 20:45:27) [MSC v.1940 64 bit (AMD64)]",
+  "started_utc": "2026-12-03T22:15:43.430109+00:00",
+  "finished_utc": "2026-12-03T22:16:57.557712+00:00",
+  "native_runtime": "NOT_RUN",
+  "Apple_SDK_typecheck": "NOT_RUN",
+  "source_manifest_sha256": "3993e30c4c1593cc60553c649546f176f649607af8cf82c53074eb6523ceec92",
+  "raw_log_sha256": "9059e9751159a503a5319e43a0c22f42ac3beedf80f18f59b6cccca466e9853e",
+  "windows_path": "C:\\Users\\DAVID\\AppData\\Local\\Temp\\otz-final03-guide-admission-36fc7491"
+}
