@@ -7,7 +7,7 @@
     "Source/Otzaria/Actions/Sources"
   ],
   "files": {
-    "Maktabah-iOSNativeTests/AnnotationFirstSaveAcceptanceTests.swift": "df816d07391a1300374956352d8753338f9118acabf65c977f2e09a5deb4f197",
+    "Maktabah-iOSNativeTests/AnnotationFirstSaveAcceptanceTests.swift": "81c05c83d08884a56e1371d2bc2df5c3ace543abc4b06e1ee23ccf8deadc478b",
     "Maktabah-iOSNativeTests/UnifiedAnnotationLedgerAcceptanceTests.swift": "0dac2dc5f90478b58f406058d1cc523488f69c46336aa12dfde195ef6215d8c4",
     "Package.swift": "8f9ca14cf03ad4790aef8de0d5f7e13bdce5e734e0977e2a7dbc9cbd947ccf69",
     "Source/ChavrusaText/Annotations/AnnotationCloudImportIdentity.swift": "176c9caa5780dafff2622f2e2fbf40410f66bbaab3a10bbbcfffcac80ee9c787",
@@ -76,12 +76,13 @@
     "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/backend-acceptance-cases.v1.json": "248a6e2c7d4b8490334487a569ca2b58521c43058b7849a25773f2dea45242d0",
     "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/backend-capability-matrix.v1.json": "f41dd24bcacc639f213c7711d5f1750fa163e4b03ab49c85e5f4a9dc6f33dda7",
     "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/examples.v1.json": "e49b28afd3481960425582cc8e1f045b41cdc5927c97cbff814f789b8dadffa1",
-    "Tests/AnnotationComponents/README.md": "f16fa876cb57cc2685f68ae258e27969e52ba32fe049d35a7674978868986b7a",
+    "Tests/AnnotationComponents/README.md": "f810efd1685dcc18500fe50322ebf8a107f3472d1f1582d03ca0ed1e34897779",
     "Tests/AnnotationComponents/dependencies.json": "bd8a4ee182028b72013cf969912031c586e579e16821c7243268cfa39267aae4",
     "Tests/AnnotationComponents/source-separation.json": "0dfe15112aa74ad2082077d08908731cc102954a3d4e08a998abb60044087ca8",
     "Tests/AnnotationComponents/test_source_separation.py": "48ed4f534bc8b84a304716b34c76a0fba3c98fef6f0f14c91cf97332bfdfc998",
-    "Tests/AnnotationComponents/verify_packet.py": "4371d851e565e3d20846a5cc16b7022aed01e0eb1bf8eaf9ad32317716497762",
-    "Tests/AnnotationComponents/xcode-additions.json": "b4c37667e2cfdb2bb40ac8a26a938692efd46b90c067f8d86cbb0b6726475e90"
+    "Tests/AnnotationComponents/verify_packet.py": "78e1e300896449504736331e8ee5d55c5de8bf1558f854a69d3b05be5180573a",
+    "Tests/AnnotationComponents/xcode-additions.json": "b4c37667e2cfdb2bb40ac8a26a938692efd46b90c067f8d86cbb0b6726475e90",
+    "Tests/AnnotationComponents/test_provider_inputs.py": "15e0f52f371226cf6283974458b5aae3bb8970bd55afa2b124dee06b10c75315"
   },
   "testCases": {
     "AnnotationFirstSaveAcceptanceTests": {
