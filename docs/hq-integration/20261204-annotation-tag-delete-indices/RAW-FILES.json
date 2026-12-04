@@ -1,0 +1,456 @@
+{
+  "at": "2026-12-04T14:18:04.909961+00:00",
+  "files": [
+    {
+      "path": "_host/STAGED-CANDIDATE.json",
+      "bytes": 431,
+      "sha256": "e444380c360e5250107175274afe3dfc6b7e7f7b168edc751557b1409238161b"
+    },
+    {
+      "path": "_host/fit.py",
+      "bytes": 1485,
+      "sha256": "7d3093453eef9330c23d2dc6e66353dede538467cd5752e95e933502b578c5cc"
+    },
+    {
+      "path": "_host/launch.py",
+      "bytes": 3261,
+      "sha256": "f0b832beda52220b39888bec595369e4f35d58891dcbfb14886085ad8c930051"
+    },
+    {
+      "path": "baseline01-AFTER.json",
+      "bytes": 2158,
+      "sha256": "142dafe627bf7ede8e34020dd55c3a38913557a98328cf90917aa3d5b5ed4b0a"
+    },
+    {
+      "path": "baseline01-FIT.json",
+      "bytes": 2107,
+      "sha256": "19545a10fd265c47b277cfc397b6f70e4fcd7ab0bed83d582ace5ab4afba8c6d"
+    },
+    {
+      "path": "baseline01-START.json",
+      "bytes": 927,
+      "sha256": "40b1f4df3c378824e53f1fe89541a59b17a5bde691beb1be1f8da7bbc28a275d"
+    },
+    {
+      "path": "baseline01-WRAPPER.json",
+      "bytes": 131,
+      "sha256": "86ffd15be1d5e3dbb5f3cf65ffac453cfdddd3a7c8627b080f640e3d0bca939f"
+    },
+    {
+      "path": "baseline01-wrapper.stderr",
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "path": "baseline01-wrapper.stdout",
+      "bytes": 342,
+      "sha256": "8877208979ef0169db0965a70572bc30d3747947e4788b2ea9df0c5fba78a02c"
+    },
+    {
+      "path": "baseline01/CASES.json",
+      "bytes": 50370,
+      "sha256": "9ed202635ed329f9b7fdde77345cdc31d6e3faa5f09b8872d900c19aacc3bae0"
+    },
+    {
+      "path": "baseline01/MANIFEST.json",
+      "bytes": 20152,
+      "sha256": "f79a892e0352ea23ab172cdb6bc067a6a365df184f9b1cfdac58457080dbd0fe"
+    },
+    {
+      "path": "baseline01/RESULT.json",
+      "bytes": 368,
+      "sha256": "7322ffee221583b600447b2e80a83afb330e2f8dbfb4480970b546f9d67e5021"
+    },
+    {
+      "path": "baseline01/compile.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline01/compile.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline01/generated/OriginalDefaults.swift",
+      "bytes": 1508,
+      "sha256": "9245c7d389ea2f3902d4330bb251eb86ec9cd8bbe0cc58a4f9dfe3561ce058bd"
+    },
+    {
+      "path": "baseline01/generated/OriginalRemovalConsumer.swift",
+      "bytes": 934,
+      "sha256": "8d418dc8359206b1183eb83f307f74c3cbfe0595c32f6732fc0bb79a94827f3f"
+    },
+    {
+      "path": "baseline01/generated/OriginalRemovingHarakat.swift",
+      "bytes": 147,
+      "sha256": "8378437328db251b7ac9f6d5315abedf7298d480331556f4cb9c866cc87a2230"
+    },
+    {
+      "path": "baseline01/generated/OriginalTagSanitizer.swift",
+      "bytes": 817,
+      "sha256": "a064a4dd6ec3f5d6d45214fe59aebc00bfe5fd8602f7bc6c229fc708959b0151"
+    },
+    {
+      "path": "baseline01/generated/symbols/GeneratedStringSymbols_Annotation.swift",
+      "bytes": 12025,
+      "sha256": "596a7af3bb0020797b3a1dcf8b2ec478feeea74888df617371c45bdeb5d55d0b"
+    },
+    {
+      "path": "baseline01/inputs/Source/Core/Configuration/UserDefaults.swift",
+      "bytes": 13671,
+      "sha256": "309e7e43cc304cfa64f53d76f791056de447319d02bd45ceb7af66a10c509311"
+    },
+    {
+      "path": "baseline01/inputs/Source/Core/TextProcessing/String+Arabic.swift",
+      "bytes": 12083,
+      "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9"
+    },
+    {
+      "path": "baseline01/inputs/Source/Core/TextProcessing/String+ArabicDigits.swift",
+      "bytes": 2395,
+      "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363"
+    },
+    {
+      "path": "baseline01/inputs/Source/Core/TextProcessing/String+TextCleaning.swift",
+      "bytes": 21065,
+      "sha256": "dcbe10e5674006c54848a3275a710a3f74a95d946cfb2b160ee6330c6b5f604d"
+    },
+    {
+      "path": "baseline01/inputs/Source/Core/TextProcessing/StringInterner.swift",
+      "bytes": 1386,
+      "sha256": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935"
+    },
+    {
+      "path": "baseline01/inputs/Source/Extensions/RandomAccessCollection+Insertion.swift",
+      "bytes": 752,
+      "sha256": "e5a73928963a786431498b3e4f3ac212b128480e19d5be1ce721cf85f701263b"
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Annotations/Database/AnnotationRepository.swift",
+      "bytes": 48666,
+      "sha256": "b742fb2ed7efae06fdc62c4e2a75ad7a0cca89f1c1f412bc369ec6f9b64a1d54"
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Annotations/Database/AnnotationStore.swift",
+      "bytes": 16370,
+      "sha256": "ab7bf992319ce811e0b6729e8efa0982d63eab4f16eafb941430643d73afb292"
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Annotations/Database/AnnotationTreeBuilder.swift",
+      "bytes": 35763,
+      "sha256": "ae87d36954404b6ae84d19dcc8ea1f9114d5ff6c9451087f02e8805d8e00ae9d"
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Annotations/Models/Annotation.swift",
+      "bytes": 1580,
+      "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Annotations/Models/Annotation.xcstrings",
+      "bytes": 22965,
+      "sha256": "1dfe01236dca2623e014985336eb27bea9cacc2962fdb26c98218887ffd3a049"
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Annotations/Models/AnnotationChangeTypes.swift",
+      "bytes": 1589,
+      "sha256": "50b4f7de8063055ba59ca8dbf1bb626916d013485186adadfdc67dde5a9fdb1b"
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Annotations/Models/AnnotationEvent.swift",
+      "bytes": 317,
+      "sha256": "72fb388dc624aa7981c80a23cfc6e0201b28582a19cf7d809e1f4a57e9beeeaa"
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Annotations/Models/AnnotationNode.swift",
+      "bytes": 4515,
+      "sha256": "c27ace715087039f77265ea395f04fe041ce80dd87a283282cd0ad5f898b124f"
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Annotations/Models/AnnotationSortOption.swift",
+      "bytes": 405,
+      "sha256": "85a4ca3f8d64598d27e291302bae29c24e4f76b838625bdf1e272ca78355d453"
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Annotations/ViewModel/AnnotationViewModel.swift",
+      "bytes": 12197,
+      "sha256": "d798201565959f6007e7b36085ed520ec1de9248a6b39d807dbcee0d9f1e7d72"
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDataSource.swift",
+      "bytes": 13193,
+      "sha256": "6aadc7d1f2e5b097f2bfe7991e79bb6474682205f5546de0634c34a7ba3b55cc"
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Library/Models/BooksData.swift",
+      "bytes": 1899,
+      "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea"
+    },
+    {
+      "path": "baseline01/inputs/Source/LibraryBackend/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "path": "baseline01/inputs/Tests/AnnotationTagDeleteIndices/Cases.swift",
+      "bytes": 19385,
+      "sha256": "5e1a33700780db73090bfd4016c15c5ca9fa14759e2f8515cd9ea6a58cf1c0a5"
+    },
+    {
+      "path": "baseline01/inputs/Tests/AnnotationTagDeleteIndices/MetadataBoundary.swift",
+      "bytes": 1132,
+      "sha256": "87d1b0eea2ce4ec160dda7965db372e65fdbb30fe446d7ce3cc61179a8653bf2"
+    },
+    {
+      "path": "baseline01/inputs/Tests/AnnotationTagDeleteIndices/OutlineAPIBoundary.swift",
+      "bytes": 743,
+      "sha256": "aec475d8a3cf71b73902ee7f56705033c4b61401fe7067ef9b88db6bb95f3f36"
+    },
+    {
+      "path": "baseline01/inputs/Tests/AnnotationTagDeleteIndices/run.py",
+      "bytes": 12781,
+      "sha256": "73b91beff84ab90e89b3cd2a4e3824702576d302203087105fa051cf79b0c328"
+    },
+    {
+      "path": "baseline01/run.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline01/run.stdout.txt",
+      "bytes": 36,
+      "sha256": "cf8cd22c3d3eb8ff5d761ced68de16b00b41eb89c01d860a1b8f9d6c3db6fb5b"
+    },
+    {
+      "path": "baseline01/symbols.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline01/symbols.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate01-AFTER.json",
+      "bytes": 1983,
+      "sha256": "319f5d77f3306055169bfaf310929bb2683189de69fe0f7fc4d81471954b5a7b"
+    },
+    {
+      "path": "candidate01-FIT.json",
+      "bytes": 1930,
+      "sha256": "4f0f901f935f46b75fbfd263d217284680d842a5c292fb4e91b0f0bf4b05f37c"
+    },
+    {
+      "path": "candidate01-START.json",
+      "bytes": 930,
+      "sha256": "0873ca1f0616e6b70e27f2c38720b068fa7945dc946d09b1292fc343a2e9b48e"
+    },
+    {
+      "path": "candidate01-WRAPPER.json",
+      "bytes": 132,
+      "sha256": "6a8d1983296d2e69a581be8d55ee7a9eb84dcfc970a62a0e9ae66945cf3470c0"
+    },
+    {
+      "path": "candidate01-wrapper.stderr",
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "path": "candidate01-wrapper.stdout",
+      "bytes": 342,
+      "sha256": "d99390cd7f935a100b481d86c84931e52f59442f4d774886fadaf6075407bf02"
+    },
+    {
+      "path": "candidate01/CASES.json",
+      "bytes": 50360,
+      "sha256": "72191a3c45c1ecff8817b7590862b2cc17665e31965e1f41bb9e437bee13dde5"
+    },
+    {
+      "path": "candidate01/MANIFEST.json",
+      "bytes": 20179,
+      "sha256": "f6b6843700d1ec8f30a01e0cba6c1d903a543fbbfb78dbd4e7083083cd703267"
+    },
+    {
+      "path": "candidate01/RESULT.json",
+      "bytes": 368,
+      "sha256": "abea5afcd965237aa3494f381b8f553401000299fc5a913bea56d6f41c233185"
+    },
+    {
+      "path": "candidate01/compile.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate01/compile.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate01/generated/OriginalDefaults.swift",
+      "bytes": 1508,
+      "sha256": "9245c7d389ea2f3902d4330bb251eb86ec9cd8bbe0cc58a4f9dfe3561ce058bd"
+    },
+    {
+      "path": "candidate01/generated/OriginalRemovalConsumer.swift",
+      "bytes": 934,
+      "sha256": "8d418dc8359206b1183eb83f307f74c3cbfe0595c32f6732fc0bb79a94827f3f"
+    },
+    {
+      "path": "candidate01/generated/OriginalRemovingHarakat.swift",
+      "bytes": 147,
+      "sha256": "8378437328db251b7ac9f6d5315abedf7298d480331556f4cb9c866cc87a2230"
+    },
+    {
+      "path": "candidate01/generated/OriginalTagSanitizer.swift",
+      "bytes": 817,
+      "sha256": "a064a4dd6ec3f5d6d45214fe59aebc00bfe5fd8602f7bc6c229fc708959b0151"
+    },
+    {
+      "path": "candidate01/generated/symbols/GeneratedStringSymbols_Annotation.swift",
+      "bytes": 12025,
+      "sha256": "596a7af3bb0020797b3a1dcf8b2ec478feeea74888df617371c45bdeb5d55d0b"
+    },
+    {
+      "path": "candidate01/inputs/Source/Core/Configuration/UserDefaults.swift",
+      "bytes": 13671,
+      "sha256": "309e7e43cc304cfa64f53d76f791056de447319d02bd45ceb7af66a10c509311"
+    },
+    {
+      "path": "candidate01/inputs/Source/Core/TextProcessing/String+Arabic.swift",
+      "bytes": 12083,
+      "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9"
+    },
+    {
+      "path": "candidate01/inputs/Source/Core/TextProcessing/String+ArabicDigits.swift",
+      "bytes": 2395,
+      "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363"
+    },
+    {
+      "path": "candidate01/inputs/Source/Core/TextProcessing/String+TextCleaning.swift",
+      "bytes": 21065,
+      "sha256": "dcbe10e5674006c54848a3275a710a3f74a95d946cfb2b160ee6330c6b5f604d"
+    },
+    {
+      "path": "candidate01/inputs/Source/Core/TextProcessing/StringInterner.swift",
+      "bytes": 1386,
+      "sha256": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935"
+    },
+    {
+      "path": "candidate01/inputs/Source/Extensions/RandomAccessCollection+Insertion.swift",
+      "bytes": 752,
+      "sha256": "e5a73928963a786431498b3e4f3ac212b128480e19d5be1ce721cf85f701263b"
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Annotations/Database/AnnotationRepository.swift",
+      "bytes": 48666,
+      "sha256": "b742fb2ed7efae06fdc62c4e2a75ad7a0cca89f1c1f412bc369ec6f9b64a1d54"
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Annotations/Database/AnnotationStore.swift",
+      "bytes": 16370,
+      "sha256": "ab7bf992319ce811e0b6729e8efa0982d63eab4f16eafb941430643d73afb292"
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Annotations/Database/AnnotationTreeBuilder.swift",
+      "bytes": 35774,
+      "sha256": "de5174027b0961dd0636bbee8c8c4c338706c61c1ac120cb7ea354bf7ac63bbd"
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Annotations/Models/Annotation.swift",
+      "bytes": 1580,
+      "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Annotations/Models/Annotation.xcstrings",
+      "bytes": 22965,
+      "sha256": "1dfe01236dca2623e014985336eb27bea9cacc2962fdb26c98218887ffd3a049"
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Annotations/Models/AnnotationChangeTypes.swift",
+      "bytes": 1589,
+      "sha256": "50b4f7de8063055ba59ca8dbf1bb626916d013485186adadfdc67dde5a9fdb1b"
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Annotations/Models/AnnotationEvent.swift",
+      "bytes": 317,
+      "sha256": "72fb388dc624aa7981c80a23cfc6e0201b28582a19cf7d809e1f4a57e9beeeaa"
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Annotations/Models/AnnotationNode.swift",
+      "bytes": 4515,
+      "sha256": "c27ace715087039f77265ea395f04fe041ce80dd87a283282cd0ad5f898b124f"
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Annotations/Models/AnnotationSortOption.swift",
+      "bytes": 405,
+      "sha256": "85a4ca3f8d64598d27e291302bae29c24e4f76b838625bdf1e272ca78355d453"
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Annotations/ViewModel/AnnotationViewModel.swift",
+      "bytes": 12197,
+      "sha256": "d798201565959f6007e7b36085ed520ec1de9248a6b39d807dbcee0d9f1e7d72"
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDataSource.swift",
+      "bytes": 13193,
+      "sha256": "6aadc7d1f2e5b097f2bfe7991e79bb6474682205f5546de0634c34a7ba3b55cc"
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Library/Models/BooksData.swift",
+      "bytes": 1899,
+      "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea"
+    },
+    {
+      "path": "candidate01/inputs/Source/LibraryBackend/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "path": "candidate01/inputs/Tests/AnnotationTagDeleteIndices/Cases.swift",
+      "bytes": 19385,
+      "sha256": "5e1a33700780db73090bfd4016c15c5ca9fa14759e2f8515cd9ea6a58cf1c0a5"
+    },
+    {
+      "path": "candidate01/inputs/Tests/AnnotationTagDeleteIndices/MetadataBoundary.swift",
+      "bytes": 1132,
+      "sha256": "87d1b0eea2ce4ec160dda7965db372e65fdbb30fe446d7ce3cc61179a8653bf2"
+    },
+    {
+      "path": "candidate01/inputs/Tests/AnnotationTagDeleteIndices/OutlineAPIBoundary.swift",
+      "bytes": 743,
+      "sha256": "aec475d8a3cf71b73902ee7f56705033c4b61401fe7067ef9b88db6bb95f3f36"
+    },
+    {
+      "path": "candidate01/inputs/Tests/AnnotationTagDeleteIndices/run.py",
+      "bytes": 12781,
+      "sha256": "73b91beff84ab90e89b3cd2a4e3824702576d302203087105fa051cf79b0c328"
+    },
+    {
+      "path": "candidate01/run.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate01/run.stdout.txt",
+      "bytes": 35,
+      "sha256": "9ec0603fee1111eef609ada07ee5726cb6e25e6eebf1034fc100bf216a1e74b0"
+    },
+    {
+      "path": "candidate01/symbols.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate01/symbols.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "count": 89,
+  "excluded": [
+    "compiled executable",
+    "module-cache"
+  ],
+  "qualification": "Only retained source, resources, generated compiler inputs, raw output and lifecycle receipts; no new execution"
+}

@@ -1,0 +1,14 @@
+{
+  "phase": "candidate01",
+  "symbols_exit": 0,
+  "compile_exit": 0,
+  "runtime_exit": 0,
+  "wrapper_exit": 0,
+  "passed": 306,
+  "failed": 0,
+  "expected_check_count": 306,
+  "setup_errors": [],
+  "inputs_unchanged": true,
+  "finished_at": "2026-12-04T14:16:49.722554+00:00",
+  "manifest_sha256": "f6b6843700d1ec8f30a01e0cba6c1d903a543fbbfb78dbd4e7083083cd703267"
+}

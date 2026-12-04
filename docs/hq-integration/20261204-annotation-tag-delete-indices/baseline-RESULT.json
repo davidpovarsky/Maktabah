@@ -1,0 +1,14 @@
+{
+  "phase": "baseline01",
+  "symbols_exit": 0,
+  "compile_exit": 0,
+  "runtime_exit": 1,
+  "wrapper_exit": 1,
+  "passed": 279,
+  "failed": 27,
+  "expected_check_count": 306,
+  "setup_errors": [],
+  "inputs_unchanged": true,
+  "finished_at": "2026-12-04T14:14:39.218461+00:00",
+  "manifest_sha256": "f79a892e0352ea23ab172cdb6bc067a6a365df184f9b1cfdac58457080dbd0fe"
+}

@@ -1,0 +1,1662 @@
+{
+  "cases" : [
+    {
+      "detail" : "actual 2, expected 2",
+      "name" : "adjacent two emptied roots: original producer membership count",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "adjacent two emptied roots: one original deletion event",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "adjacent two emptied roots: event kind identity and payload preserved",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "adjacent two emptied roots: original root identity retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "adjacent two emptied roots: removed annotation identities exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "adjacent two emptied roots: removed parent identities exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "adjacent two emptied roots: empty-parent flags exact",
+      "passed" : true
+    },
+    {
+      "detail" : "received [0, 0], expected root [0, 1]",
+      "name" : "adjacent two emptied roots: all removal indices use pre-delete positions",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "name" : "adjacent two emptied roots: remaining root order exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "adjacent two emptied roots: retained child order and identity exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "adjacent two emptied roots: unrelated original node values retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "adjacent two emptied roots: no added or updated entries",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "adjacent two emptied roots: consumer calls once per affected parent",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "adjacent two emptied roots: consumer IndexSets equal original positions",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "name" : "adjacent two emptied roots: consumer original animation option retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "adjacent two emptied roots: Foundation consumer projection matches remaining model",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "name" : "adjacent two emptied roots: consumer does not mutate source nodes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "adjacent two emptied roots: repeated absent deletion preserves original event",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "adjacent two emptied roots: repeated deletion emits empty diff and preserves roots",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "adjacent two emptied roots: repeated deletion produces no consumer removal",
+      "passed" : true
+    },
+    {
+      "detail" : "actual 3, expected 3",
+      "name" : "three emptied roots: original producer membership count",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "three emptied roots: one original deletion event",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "three emptied roots: event kind identity and payload preserved",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "three emptied roots: original root identity retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "three emptied roots: removed annotation identities exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "three emptied roots: removed parent identities exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "three emptied roots: empty-parent flags exact",
+      "passed" : true
+    },
+    {
+      "detail" : "received [0, 0, 0], expected root [0, 1, 2]",
+      "name" : "three emptied roots: all removal indices use pre-delete positions",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "name" : "three emptied roots: remaining root order exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "three emptied roots: retained child order and identity exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "three emptied roots: unrelated original node values retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "three emptied roots: no added or updated entries",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "three emptied roots: consumer calls once per affected parent",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "three emptied roots: consumer IndexSets equal original positions",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "name" : "three emptied roots: consumer original animation option retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "three emptied roots: Foundation consumer projection matches remaining model",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "name" : "three emptied roots: consumer does not mutate source nodes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "three emptied roots: repeated absent deletion preserves original event",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "three emptied roots: repeated deletion emits empty diff and preserves roots",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "three emptied roots: repeated deletion produces no consumer removal",
+      "passed" : true
+    },
+    {
+      "detail" : "actual 3, expected 3",
+      "name" : "nonadjacent emptied roots: original producer membership count",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "nonadjacent emptied roots: one original deletion event",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "nonadjacent emptied roots: event kind identity and payload preserved",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "nonadjacent emptied roots: original root identity retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "nonadjacent emptied roots: removed annotation identities exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "nonadjacent emptied roots: removed parent identities exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "nonadjacent emptied roots: empty-parent flags exact",
+      "passed" : true
+    },
+    {
+      "detail" : "received [0, 2, 2], expected root [0, 3, 4]",
+      "name" : "nonadjacent emptied roots: all removal indices use pre-delete positions",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "name" : "nonadjacent emptied roots: remaining root order exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "nonadjacent emptied roots: retained child order and identity exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "nonadjacent emptied roots: unrelated original node values retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "nonadjacent emptied roots: no added or updated entries",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "nonadjacent emptied roots: consumer calls once per affected parent",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "nonadjacent emptied roots: consumer IndexSets equal original positions",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "name" : "nonadjacent emptied roots: consumer original animation option retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "nonadjacent emptied roots: Foundation consumer projection matches remaining model",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "name" : "nonadjacent emptied roots: consumer does not mutate source nodes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "nonadjacent emptied roots: repeated absent deletion preserves original event",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "nonadjacent emptied roots: repeated deletion emits empty diff and preserves roots",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "nonadjacent emptied roots: repeated deletion produces no consumer removal",
+      "passed" : true
+    },
+    {
+      "detail" : "actual 3, expected 3",
+      "name" : "mixed root and child removals: original producer membership count",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "mixed root and child removals: one original deletion event",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "mixed root and child removals: event kind identity and payload preserved",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "mixed root and child removals: original root identity retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "mixed root and child removals: removed annotation identities exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "mixed root and child removals: removed parent identities exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "mixed root and child removals: empty-parent flags exact",
+      "passed" : true
+    },
+    {
+      "detail" : "received [0, 1, 1], expected root [0, 2]",
+      "name" : "mixed root and child removals: all removal indices use pre-delete positions",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "name" : "mixed root and child removals: remaining root order exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "mixed root and child removals: retained child order and identity exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "mixed root and child removals: unrelated original node values retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "mixed root and child removals: no added or updated entries",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "mixed root and child removals: consumer calls once per affected parent",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "mixed root and child removals: consumer IndexSets equal original positions",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "name" : "mixed root and child removals: consumer original animation option retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "mixed root and child removals: Foundation consumer projection matches remaining model",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "name" : "mixed root and child removals: consumer does not mutate source nodes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "mixed root and child removals: repeated absent deletion preserves original event",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "mixed root and child removals: repeated deletion emits empty diff and preserves roots",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "mixed root and child removals: repeated deletion produces no consumer removal",
+      "passed" : true
+    },
+    {
+      "detail" : "actual 2, expected 2",
+      "name" : "only child removals: original producer membership count",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "only child removals: one original deletion event",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "only child removals: event kind identity and payload preserved",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "only child removals: original root identity retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "only child removals: removed annotation identities exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "only child removals: removed parent identities exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "only child removals: empty-parent flags exact",
+      "passed" : true
+    },
+    {
+      "detail" : "received [1, 1], expected root []",
+      "name" : "only child removals: all removal indices use pre-delete positions",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "only child removals: remaining root order exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "only child removals: retained child order and identity exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "only child removals: unrelated original node values retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "only child removals: no added or updated entries",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "only child removals: consumer calls once per affected parent",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "only child removals: consumer IndexSets equal original positions",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "only child removals: consumer original animation option retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "only child removals: Foundation consumer projection matches remaining model",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "only child removals: consumer does not mutate source nodes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "only child removals: repeated absent deletion preserves original event",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "only child removals: repeated deletion emits empty diff and preserves roots",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "only child removals: repeated deletion produces no consumer removal",
+      "passed" : true
+    },
+    {
+      "detail" : "actual 1, expected 1",
+      "name" : "one empty root amid retained roots: original producer membership count",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "one empty root amid retained roots: one original deletion event",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "one empty root amid retained roots: event kind identity and payload preserved",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "one empty root amid retained roots: original root identity retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "one empty root amid retained roots: removed annotation identities exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "one empty root amid retained roots: removed parent identities exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "one empty root amid retained roots: empty-parent flags exact",
+      "passed" : true
+    },
+    {
+      "detail" : "received [1], expected root [1]",
+      "name" : "one empty root amid retained roots: all removal indices use pre-delete positions",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "one empty root amid retained roots: remaining root order exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "one empty root amid retained roots: retained child order and identity exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "one empty root amid retained roots: unrelated original node values retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "one empty root amid retained roots: no added or updated entries",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "one empty root amid retained roots: consumer calls once per affected parent",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "one empty root amid retained roots: consumer IndexSets equal original positions",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "one empty root amid retained roots: consumer original animation option retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "one empty root amid retained roots: Foundation consumer projection matches remaining model",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "one empty root amid retained roots: consumer does not mutate source nodes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "one empty root amid retained roots: repeated absent deletion preserves original event",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "one empty root amid retained roots: repeated deletion emits empty diff and preserves roots",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "one empty root amid retained roots: repeated deletion produces no consumer removal",
+      "passed" : true
+    },
+    {
+      "detail" : "actual 2, expected 2",
+      "name" : "original sanitizer deduplicates tags: original producer membership count",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "original sanitizer deduplicates tags: one original deletion event",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "original sanitizer deduplicates tags: event kind identity and payload preserved",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "original sanitizer deduplicates tags: original root identity retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "original sanitizer deduplicates tags: removed annotation identities exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "original sanitizer deduplicates tags: removed parent identities exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "original sanitizer deduplicates tags: empty-parent flags exact",
+      "passed" : true
+    },
+    {
+      "detail" : "received [0, 0], expected root [0, 1]",
+      "name" : "original sanitizer deduplicates tags: all removal indices use pre-delete positions",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "name" : "original sanitizer deduplicates tags: remaining root order exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "original sanitizer deduplicates tags: retained child order and identity exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "original sanitizer deduplicates tags: unrelated original node values retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "original sanitizer deduplicates tags: no added or updated entries",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "original sanitizer deduplicates tags: consumer calls once per affected parent",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "original sanitizer deduplicates tags: consumer IndexSets equal original positions",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "name" : "original sanitizer deduplicates tags: consumer original animation option retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "original sanitizer deduplicates tags: Foundation consumer projection matches remaining model",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "name" : "original sanitizer deduplicates tags: consumer does not mutate source nodes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "original sanitizer deduplicates tags: repeated absent deletion preserves original event",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "original sanitizer deduplicates tags: repeated deletion emits empty diff and preserves roots",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "original sanitizer deduplicates tags: repeated deletion produces no consumer removal",
+      "passed" : true
+    },
+    {
+      "detail" : "actual 2, expected 2",
+      "name" : "deleted event without annotation payload: original producer membership count",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "deleted event without annotation payload: one original deletion event",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "deleted event without annotation payload: event kind identity and payload preserved",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "deleted event without annotation payload: original root identity retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "deleted event without annotation payload: removed annotation identities exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "deleted event without annotation payload: removed parent identities exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "deleted event without annotation payload: empty-parent flags exact",
+      "passed" : true
+    },
+    {
+      "detail" : "received [0, 0], expected root [0, 1]",
+      "name" : "deleted event without annotation payload: all removal indices use pre-delete positions",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "name" : "deleted event without annotation payload: remaining root order exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "deleted event without annotation payload: retained child order and identity exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "deleted event without annotation payload: unrelated original node values retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "deleted event without annotation payload: no added or updated entries",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "deleted event without annotation payload: consumer calls once per affected parent",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "deleted event without annotation payload: consumer IndexSets equal original positions",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "name" : "deleted event without annotation payload: consumer original animation option retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "deleted event without annotation payload: Foundation consumer projection matches remaining model",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "name" : "deleted event without annotation payload: consumer does not mutate source nodes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "deleted event without annotation payload: repeated absent deletion preserves original event",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "deleted event without annotation payload: repeated deletion emits empty diff and preserves roots",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "deleted event without annotation payload: repeated deletion produces no consumer removal",
+      "passed" : true
+    },
+    {
+      "detail" : "actual 0, expected 0",
+      "name" : "absent annotation id: original producer membership count",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "absent annotation id: one original deletion event",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "absent annotation id: event kind identity and payload preserved",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "absent annotation id: original root identity retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "absent annotation id: removed annotation identities exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "absent annotation id: removed parent identities exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "absent annotation id: empty-parent flags exact",
+      "passed" : true
+    },
+    {
+      "detail" : "received [], expected root []",
+      "name" : "absent annotation id: all removal indices use pre-delete positions",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "absent annotation id: remaining root order exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "absent annotation id: retained child order and identity exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "absent annotation id: unrelated original node values retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "absent annotation id: no added or updated entries",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "absent annotation id: consumer calls once per affected parent",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "absent annotation id: consumer IndexSets equal original positions",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "absent annotation id: consumer original animation option retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "absent annotation id: Foundation consumer projection matches remaining model",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "absent annotation id: consumer does not mutate source nodes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "absent annotation id: repeated absent deletion preserves original event",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "absent annotation id: repeated deletion emits empty diff and preserves roots",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "absent annotation id: repeated deletion produces no consumer removal",
+      "passed" : true
+    },
+    {
+      "detail" : "actual 2, expected 2",
+      "name" : "true tag named Untagged retained separately: original producer membership count",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "true tag named Untagged retained separately: one original deletion event",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "true tag named Untagged retained separately: event kind identity and payload preserved",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "true tag named Untagged retained separately: original root identity retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "true tag named Untagged retained separately: removed annotation identities exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "true tag named Untagged retained separately: removed parent identities exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "true tag named Untagged retained separately: empty-parent flags exact",
+      "passed" : true
+    },
+    {
+      "detail" : "received [0, 0], expected root [0, 1]",
+      "name" : "true tag named Untagged retained separately: all removal indices use pre-delete positions",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "name" : "true tag named Untagged retained separately: remaining root order exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "true tag named Untagged retained separately: retained child order and identity exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "true tag named Untagged retained separately: unrelated original node values retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "true tag named Untagged retained separately: no added or updated entries",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "true tag named Untagged retained separately: consumer calls once per affected parent",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "true tag named Untagged retained separately: consumer IndexSets equal original positions",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "name" : "true tag named Untagged retained separately: consumer original animation option retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "true tag named Untagged retained separately: Foundation consumer projection matches remaining model",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "name" : "true tag named Untagged retained separately: consumer does not mutate source nodes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "true tag named Untagged retained separately: repeated absent deletion preserves original event",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "true tag named Untagged retained separately: repeated deletion emits empty diff and preserves roots",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "true tag named Untagged retained separately: repeated deletion produces no consumer removal",
+      "passed" : true
+    },
+    {
+      "detail" : "actual 1, expected 1",
+      "name" : "untagged parent removal: original producer membership count",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "untagged parent removal: one original deletion event",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "untagged parent removal: event kind identity and payload preserved",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "untagged parent removal: original root identity retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "untagged parent removal: removed annotation identities exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "untagged parent removal: removed parent identities exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "untagged parent removal: empty-parent flags exact",
+      "passed" : true
+    },
+    {
+      "detail" : "received [2], expected root [2]",
+      "name" : "untagged parent removal: all removal indices use pre-delete positions",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "untagged parent removal: remaining root order exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "untagged parent removal: retained child order and identity exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "untagged parent removal: unrelated original node values retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "untagged parent removal: no added or updated entries",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "untagged parent removal: consumer calls once per affected parent",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "untagged parent removal: consumer IndexSets equal original positions",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "untagged parent removal: consumer original animation option retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "untagged parent removal: Foundation consumer projection matches remaining model",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "untagged parent removal: consumer does not mutate source nodes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "untagged parent removal: repeated absent deletion preserves original event",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "untagged parent removal: repeated deletion emits empty diff and preserves roots",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "untagged parent removal: repeated deletion produces no consumer removal",
+      "passed" : true
+    },
+    {
+      "detail" : "actual 3, expected 3",
+      "name" : "descending root order: original producer membership count",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "descending root order: one original deletion event",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "descending root order: event kind identity and payload preserved",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "descending root order: original root identity retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "descending root order: removed annotation identities exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "descending root order: removed parent identities exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "descending root order: empty-parent flags exact",
+      "passed" : true
+    },
+    {
+      "detail" : "received [0, 2, 2], expected root [0, 3, 4]",
+      "name" : "descending root order: all removal indices use pre-delete positions",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "name" : "descending root order: remaining root order exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "descending root order: retained child order and identity exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "descending root order: unrelated original node values retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "descending root order: no added or updated entries",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "descending root order: consumer calls once per affected parent",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "descending root order: consumer IndexSets equal original positions",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "name" : "descending root order: consumer original animation option retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "descending root order: Foundation consumer projection matches remaining model",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "name" : "descending root order: consumer does not mutate source nodes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "descending root order: repeated absent deletion preserves original event",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "descending root order: repeated deletion emits empty diff and preserves roots",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "descending root order: repeated deletion produces no consumer removal",
+      "passed" : true
+    },
+    {
+      "detail" : "actual 3, expected 3",
+      "name" : "createdAt sorting keeps original indices: original producer membership count",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "createdAt sorting keeps original indices: one original deletion event",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "createdAt sorting keeps original indices: event kind identity and payload preserved",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "createdAt sorting keeps original indices: original root identity retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "createdAt sorting keeps original indices: removed annotation identities exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "createdAt sorting keeps original indices: removed parent identities exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "createdAt sorting keeps original indices: empty-parent flags exact",
+      "passed" : true
+    },
+    {
+      "detail" : "received [0, 2, 2], expected root [0, 3, 4]",
+      "name" : "createdAt sorting keeps original indices: all removal indices use pre-delete positions",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "name" : "createdAt sorting keeps original indices: remaining root order exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "createdAt sorting keeps original indices: retained child order and identity exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "createdAt sorting keeps original indices: unrelated original node values retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "createdAt sorting keeps original indices: no added or updated entries",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "createdAt sorting keeps original indices: consumer calls once per affected parent",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "createdAt sorting keeps original indices: consumer IndexSets equal original positions",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "name" : "createdAt sorting keeps original indices: consumer original animation option retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "createdAt sorting keeps original indices: Foundation consumer projection matches remaining model",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "name" : "createdAt sorting keeps original indices: consumer does not mutate source nodes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "createdAt sorting keeps original indices: repeated absent deletion preserves original event",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "createdAt sorting keeps original indices: repeated deletion emits empty diff and preserves roots",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "createdAt sorting keeps original indices: repeated deletion produces no consumer removal",
+      "passed" : true
+    },
+    {
+      "detail" : "actual 1, expected 1",
+      "name" : "timeline empty bucket: original producer membership count",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "timeline empty bucket: one original deletion event",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "timeline empty bucket: event kind identity and payload preserved",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "timeline empty bucket: original root identity retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "timeline empty bucket: removed annotation identities exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "timeline empty bucket: removed parent identities exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "timeline empty bucket: empty-parent flags exact",
+      "passed" : true
+    },
+    {
+      "detail" : "received [0], expected root [0]",
+      "name" : "timeline empty bucket: all removal indices use pre-delete positions",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "timeline empty bucket: remaining root order exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "timeline empty bucket: retained child order and identity exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "timeline empty bucket: unrelated original node values retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "timeline empty bucket: no added or updated entries",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "timeline empty bucket: consumer calls once per affected parent",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "timeline empty bucket: consumer IndexSets equal original positions",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "timeline empty bucket: consumer original animation option retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "timeline empty bucket: Foundation consumer projection matches remaining model",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "timeline empty bucket: consumer does not mutate source nodes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "timeline empty bucket: repeated absent deletion preserves original event",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "timeline empty bucket: repeated deletion emits empty diff and preserves roots",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "timeline empty bucket: repeated deletion produces no consumer removal",
+      "passed" : true
+    },
+    {
+      "detail" : "actual 1, expected 1",
+      "name" : "timeline retained sibling: original producer membership count",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "timeline retained sibling: one original deletion event",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "timeline retained sibling: event kind identity and payload preserved",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "timeline retained sibling: original root identity retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "timeline retained sibling: removed annotation identities exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "timeline retained sibling: removed parent identities exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "timeline retained sibling: empty-parent flags exact",
+      "passed" : true
+    },
+    {
+      "detail" : "received [0], expected root []",
+      "name" : "timeline retained sibling: all removal indices use pre-delete positions",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "timeline retained sibling: remaining root order exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "timeline retained sibling: retained child order and identity exact",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "timeline retained sibling: unrelated original node values retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "timeline retained sibling: no added or updated entries",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "timeline retained sibling: consumer calls once per affected parent",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "timeline retained sibling: consumer IndexSets equal original positions",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "timeline retained sibling: consumer original animation option retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "timeline retained sibling: Foundation consumer projection matches remaining model",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "timeline retained sibling: consumer does not mutate source nodes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "timeline retained sibling: repeated absent deletion preserves original event",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "timeline retained sibling: repeated deletion emits empty diff and preserves roots",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "timeline retained sibling: repeated deletion produces no consumer removal",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "book grouping preserved: original book producer has one target",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "book grouping preserved: original deleted event retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "book grouping preserved: book event keeps its original non-tag shape",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "book grouping preserved: target absent from original book tree",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "book grouping preserved: unrelated book node identity and payload retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "name" : "book grouping preserved: surviving book identity retained",
+      "passed" : true
+    }
+  ],
+  "failed" : 27,
+  "observations" : [
+    {
+      "actualRootIndices" : "0,0",
+      "consumerRootIndices" : "0",
+      "expectedRootIndices" : "0,1",
+      "originalConsumerBoundary" : "NSOutlineView.removeItems override records call without invoking super; no visual update",
+      "originalRootTitles" : "tag|alpha;tag|beta",
+      "scenario" : "adjacent two emptied roots"
+    },
+    {
+      "actualRootIndices" : "0,0,0",
+      "consumerRootIndices" : "0",
+      "expectedRootIndices" : "0,1,2",
+      "originalConsumerBoundary" : "NSOutlineView.removeItems override records call without invoking super; no visual update",
+      "originalRootTitles" : "tag|alpha;tag|beta;tag|gamma",
+      "scenario" : "three emptied roots"
+    },
+    {
+      "actualRootIndices" : "0,2,2",
+      "consumerRootIndices" : "0,2",
+      "expectedRootIndices" : "0,3,4",
+      "originalConsumerBoundary" : "NSOutlineView.removeItems override records call without invoking super; no visual update",
+      "originalRootTitles" : "tag|alpha;tag|beta;tag|delta;tag|gamma;tag|omega;tag|zulu",
+      "scenario" : "nonadjacent emptied roots"
+    },
+    {
+      "actualRootIndices" : "0,1",
+      "consumerRootIndices" : "0,1",
+      "expectedRootIndices" : "0,2",
+      "originalConsumerBoundary" : "NSOutlineView.removeItems override records call without invoking super; no visual update",
+      "originalRootTitles" : "tag|alpha;tag|beta;tag|gamma",
+      "scenario" : "mixed root and child removals"
+    },
+    {
+      "actualRootIndices" : "",
+      "consumerRootIndices" : "",
+      "expectedRootIndices" : "",
+      "originalConsumerBoundary" : "NSOutlineView.removeItems override records call without invoking super; no visual update",
+      "originalRootTitles" : "tag|alpha;tag|beta",
+      "scenario" : "only child removals"
+    },
+    {
+      "actualRootIndices" : "1",
+      "consumerRootIndices" : "1",
+      "expectedRootIndices" : "1",
+      "originalConsumerBoundary" : "NSOutlineView.removeItems override records call without invoking super; no visual update",
+      "originalRootTitles" : "tag|alpha;tag|beta;tag|gamma",
+      "scenario" : "one empty root amid retained roots"
+    },
+    {
+      "actualRootIndices" : "0,0",
+      "consumerRootIndices" : "0",
+      "expectedRootIndices" : "0,1",
+      "originalConsumerBoundary" : "NSOutlineView.removeItems override records call without invoking super; no visual update",
+      "originalRootTitles" : "tag|alpha;tag|beta",
+      "scenario" : "original sanitizer deduplicates tags"
+    },
+    {
+      "actualRootIndices" : "0,0",
+      "consumerRootIndices" : "0",
+      "expectedRootIndices" : "0,1",
+      "originalConsumerBoundary" : "NSOutlineView.removeItems override records call without invoking super; no visual update",
+      "originalRootTitles" : "tag|alpha;tag|beta",
+      "scenario" : "deleted event without annotation payload"
+    },
+    {
+      "actualRootIndices" : "",
+      "consumerRootIndices" : "",
+      "expectedRootIndices" : "",
+      "originalConsumerBoundary" : "NSOutlineView.removeItems override records call without invoking super; no visual update",
+      "originalRootTitles" : "tag|alpha;tag|beta",
+      "scenario" : "absent annotation id"
+    },
+    {
+      "actualRootIndices" : "0,0",
+      "consumerRootIndices" : "0",
+      "expectedRootIndices" : "0,1",
+      "originalConsumerBoundary" : "NSOutlineView.removeItems override records call without invoking super; no visual update",
+      "originalRootTitles" : "tag|alpha;tag|Untagged;untagged|Untagged",
+      "scenario" : "true tag named Untagged retained separately"
+    },
+    {
+      "actualRootIndices" : "2",
+      "consumerRootIndices" : "2",
+      "expectedRootIndices" : "2",
+      "originalConsumerBoundary" : "NSOutlineView.removeItems override records call without invoking super; no visual update",
+      "originalRootTitles" : "tag|beta;tag|Untagged;untagged|Untagged",
+      "scenario" : "untagged parent removal"
+    },
+    {
+      "actualRootIndices" : "0,2,2",
+      "consumerRootIndices" : "0,2",
+      "expectedRootIndices" : "0,3,4",
+      "originalConsumerBoundary" : "NSOutlineView.removeItems override records call without invoking super; no visual update",
+      "originalRootTitles" : "tag|alpha;tag|beta;tag|delta;tag|gamma;tag|omega;tag|zulu",
+      "scenario" : "descending root order"
+    },
+    {
+      "actualRootIndices" : "0,2,2",
+      "consumerRootIndices" : "0,2",
+      "expectedRootIndices" : "0,3,4",
+      "originalConsumerBoundary" : "NSOutlineView.removeItems override records call without invoking super; no visual update",
+      "originalRootTitles" : "tag|alpha;tag|beta;tag|delta;tag|gamma;tag|omega;tag|zulu",
+      "scenario" : "createdAt sorting keeps original indices"
+    },
+    {
+      "actualRootIndices" : "0",
+      "consumerRootIndices" : "0",
+      "expectedRootIndices" : "0",
+      "originalConsumerBoundary" : "NSOutlineView.removeItems override records call without invoking super; no visual update",
+      "originalRootTitles" : "dateBucket|November 2023",
+      "scenario" : "timeline empty bucket"
+    },
+    {
+      "actualRootIndices" : "",
+      "consumerRootIndices" : "",
+      "expectedRootIndices" : "",
+      "originalConsumerBoundary" : "NSOutlineView.removeItems override records call without invoking super; no visual update",
+      "originalRootTitles" : "dateBucket|November 2023",
+      "scenario" : "timeline retained sibling"
+    }
+  ],
+  "passed" : 279,
+  "scope" : "Whole original builder and queue, exact original consumer body; memory-only read\/event ports and NSOutlineView API recorder. No DB, rendered UI, App or SDK acceptance.",
+  "setupErrors" : [
+
+  ]
+}
