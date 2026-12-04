@@ -175,6 +175,9 @@ private extension OtzariaSearchArtifactDownloader {
         do {
             try verify(url, part: part)
             return true
+        } catch OtzariaSearchArtifactError.cancelled {
+            // Cancellation does not invalidate an already downloaded part.
+            throw OtzariaSearchArtifactError.cancelled
         } catch {
             try? FileManager.default.removeItem(at: url)
             return false
