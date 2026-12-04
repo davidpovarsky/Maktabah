@@ -1,0 +1,47 @@
+[
+  {
+    "bytes": 15187,
+    "path": "Source/Core/Configuration/SettingsActions.swift",
+    "sha256": "102868ab32919cada418bbf70870b06e71044358a50772352950c8c7e23489d1"
+  },
+  {
+    "bytes": 699,
+    "path": "Source/Core/Configuration/StorageError.swift",
+    "sha256": "0dc56f97c490a4b3bed8f585f6267fa22c37bb61fc9c4feefd801f62f7ee6f8c"
+  },
+  {
+    "bytes": 26215,
+    "path": "Source/Core/Configuration/AppConfig.swift",
+    "sha256": "76eb7485cab2bea3d1e9e3888db7c6d5f0d17d4f3f5330d98cfb0026b8a40204"
+  },
+  {
+    "bytes": 14519,
+    "path": "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataStorage.swift",
+    "sha256": "2da9fef54b29d7db92dd30be0313774bcef6cd13cb522d49df690452aa1ccfb0"
+  },
+  {
+    "bytes": 294,
+    "path": "Tests/FolderPickerSecurityScope/ScopeRecorder.h",
+    "sha256": "9f08d1ad9f202e7da44e1a1aac3e0d8e8cb5201a3b25d1cb6b2690753a289b76"
+  },
+  {
+    "bytes": 6196,
+    "path": "Tests/FolderPickerSecurityScope/ScopeRecorder.m",
+    "sha256": "d84c771b281fefaeb4324ccc672186d286dea7d6a9db537bd4a9dfc7cd51c061"
+  },
+  {
+    "bytes": 2484,
+    "path": "Tests/FolderPickerSecurityScope/ComponentBoundaries.swift",
+    "sha256": "d15c01b7e77a4f336745251bc0994b2ca757ab2a32c05f8221201b054da5a4bf"
+  },
+  {
+    "bytes": 20076,
+    "path": "Tests/FolderPickerSecurityScope/Cases.swift",
+    "sha256": "99fe593b99b34ad09f6b2ab346985a5e5e477a0e0e3b7b11dbb3cbc88193fd74"
+  },
+  {
+    "bytes": 10754,
+    "path": "Tests/FolderPickerSecurityScope/run.py",
+    "sha256": "093c86ca30cd3a771c8424c25f97457f047a4298dab9d52f7f5bc7ee533d9f9c"
+  }
+]

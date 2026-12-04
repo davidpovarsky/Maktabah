@@ -1,0 +1,120 @@
+{
+  "allocation": {
+    "gid": "1221166407885737",
+    "created_at": "2026-12-04T12:47:12.105Z",
+    "created_by": {
+      "gid": "1219597879016933",
+      "name": "\u05d3\u05d5\u05d3 \u05e4\u05d5\u05d1\u05e8\u05e1\u05e7\u05d9",
+      "resource_type": "user"
+    },
+    "resource_type": "story",
+    "text": "OTZ-COMPLETION-PRO \u2014 execution ownership and revised folder-access scope, 2026-12-04 12:47 UTC.\n\nWorker Documents/native (chat-5c5e0a87f77c45ba8cf78650bb975590) owns branch otz/completion-folder-picker-scope-20261204 from f219511e324caaf2fa99ef06e3a409c01f1ca5e7. Sole product file: Source/Core/Configuration/SettingsActions.swift, current blob 3ab957d5e76a9075693251318df51369057c37ac / SHA102868ab32919cada418bbf70870b06e71044358a50772352950c8c7e23489d1. Dedicated proof path Tests/FolderPickerSecurityScope and own integration documentation/evidence only.\n\nThe first one-line proposal b6021560 is WITHDRAWN before edits: the collision path retains retryURL, and the original changeAnnotationsBaseUrl validates that destination before acquiring its own scope. Root read the entire original helper/validator/coordinator, all actual callers, independent file-lease scopes, resolvedPath ownership, and Apple\u2019s current start/stop and directory-picker contracts.\n\nAuthorized two-site correction only:\n1. Add a matching defer/stop in DocumentPickerCoordinator\u2019s successful acquisition branch, around the unchanged synchronous onPick callback.\n2. Move the existing validateNewDirectoryURL call below changeAnnotationsBaseUrl\u2019s existing successful start and defer. Preserve the validator, migration, bootstrap, bookmark, store/lease, callbacks and errors otherwise.\nThis deliberately gives cannotAccessSecurityScope precedence over invalidDirectory when both are invalid; a granted invalid directory retains invalidDirectory and releases the helper\u2019s grant. AppConfig.resolvedPath is a distinct lifetime contract and remains outside scope.\n\nProof must freeze genuine original and candidate controls before product changes. Compile the complete original delegate class and exact original helper/validator through explicitly declared boundaries. First qualify any process-local Apple Foundation URL recorder; failure is setup, not product RED. Retained collision retry starts with ZERO external destination grants and must observe validation under the helper\u2019s own acquisition. Count grants per exact URL; cover success, denial, invalid destination, empty/cancel, repeated selection, multiple URL selection, reentrancy and independent retained ownership; release on every applicable terminal path. No migration/database/provider/UI presentation/sandbox entitlement/App/native acceptance claim from these controls. No old native suite replay.\n\nOwnership independently checked: G5 latest stories through PR99; whole immutable Swift caller inventory; 193 physical/Git roots at12:33 plus exact193-root delta at12:43:52 (e4cce302, no ownership/index/source/process/HEAD changes); all10 missing-object/index-permission/stripped-projection exceptions individually retained, never treated as vacancy. Root\u2019s direct all-alias Heartbeat snapshot12:46:44 reads953 files/225 matching records with zero errors, SHA916b7ebc; no new scoped owner. The active Wave3 Settings UI lane, original storage/SDK/GO owners and both sibling product files are excluded. Primary Windows SSH recovery was observed from its sole infrastructure owner; this allocation makes no infrastructure changes.\n\nRevised source packet3a1171af and retry requirements5e68a53b are the accepted scope; no product change or fixture execution had occurred when allocated. Prefer Mac1 only after fresh actual fit and current process/ownership check; Reader\u2019s citation processes are terminal. Keep maximum parallel work, disclose setup failures, then publish an ordinary branch for independent root+peer review. Parent acceptance remains open.",
+    "type": "comment",
+    "resource_subtype": "comment_added"
+  },
+  "worker_ack": {
+    "gid": "1221166410334512",
+    "created_at": "2026-12-04T12:54:16.552Z",
+    "is_pinned": false,
+    "text": "OTZ-COMPLETION-PRO / Documents ACK allocation 1221166407885737. Taking only Source/Core/Configuration/SettingsActions.swift on isolated otz/completion-folder-picker-scope-20261204 from f219511e324caaf2fa99ef06e3a409c01f1ca5e7, plus Tests/FolderPickerSecurityScope and its proof. Revised two-site scope 3a1171af/5e68a53b accepted; one-line proposal b602 remains withdrawn. First freeze complete original delegate and exact helper/validator controls, qualify the process-local Foundation recorder, then genuine baseline before editing. Retained retry begins with zero external destination grants. No database/migration/UI presentation/App/sandbox entitlement acceptance claim. Original owners and resolvedPath remain excluded. No native job has started.",
+    "html_text": "<body>OTZ-COMPLETION-PRO / Documents ACK allocation 1221166407885737. Taking only Source/Core/Configuration/SettingsActions.swift on isolated otz/completion-folder-picker-scope-20261204 from f219511e324caaf2fa99ef06e3a409c01f1ca5e7, plus Tests/FolderPickerSecurityScope and its proof. Revised two-site scope 3a1171af/5e68a53b accepted; one-line proposal b602 remains withdrawn. First freeze complete original delegate and exact helper/validator controls, qualify the process-local Foundation recorder, then genuine baseline before editing. Retained retry begins with zero external destination grants. No database/migration/UI presentation/App/sandbox entitlement acceptance claim. Original owners and resolvedPath remain excluded. No native job has started.</body>",
+    "created_by": {
+      "gid": "1219597879016933",
+      "resource_type": "user",
+      "name": "\u05d3\u05d5\u05d3 \u05e4\u05d5\u05d1\u05e8\u05e1\u05e7\u05d9"
+    }
+  },
+  "route_probe": {
+    "ok": true,
+    "output": "{\n  \"timestamp\": \"2026-12-04T13:02:06.564638+00:00\",\n  \"read_only\": true,\n  \"kind\": \"apple\",\n  \"urgency\": \"normal\",\n  \"purpose\": \"test\",\n  \"server\": {\n    \"host\": \"torah-social\",\n    \"online\": true,\n    \"logical_cpus\": 4,\n    \"ram_total_gb\": 15.61,\n    \"ram_available_gb\": 11.61,\n    \"free_disk_gb\": 29.06,\n    \"build_disk\": \"/mnt/development\"\n  },\n  \"windows\": {\n    \"host\": \"david-win\",\n    \"online\": false,\n    \"reason\": \"ssh: Could not resolve hostname david-win: Temporary failure in name resolution\"\n  },\n  \"mac\": {\n    \"host\": \"scaleway-mac\",\n    \"online\": false,\n    \"signing_capable\": true,\n    \"reason\": \"Host key verification failed.\"\n  },\n  \"mac2\": {\n    \"host\": \"scaleway-mac-2\",\n    \"online\": false,\n    \"signing_capable\": true,\n    \"reason\": \"Host key verification failed.\"\n  },\n  \"mac_runners\": [\n    {\n      \"host\": \"scaleway-mac\",\n      \"online\": false,\n      \"signing_capable\": true,\n      \"reason\": \"Host key verification failed.\"\n    },\n    {\n      \"host\": \"scaleway-mac-2\",\n      \"online\": false,\n      \"signing_capable\": true,\n      \"reason\": \"Host key verification failed.\"\n    }\n  ],\n  \"recommended_mac_host\": null,\n  \"github\": {\n    \"status\": \"not_checked\",\n    \"reason\": \"pass --repo OWNER/REPO\"\n  },\n  \"recommendation\": \"GITHUB_MACOS_REQUIRED\",\n  \"note\": \"Agent must verify exact SHA/workflow, valid evidence, free Actions minutes, remaining build disk and ownership before dispatch. Both scaleway-mac and scaleway-mac-2 support Apple signing, TestFlight uploads, and dev_archive_crypt. No job has been started.\"\n}",
+    "duration": 1.33,
+    "returncode": 0
+  },
+  "stage_archive": {
+    "sha256": "f1a8504c7bb61aa2a13cd46046b0ab84f5a38bcc179f4655dad0d8377da100a3",
+    "manifest": [
+      {
+        "path": "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataStorage.swift",
+        "bytes": 14519,
+        "sha256": "2da9fef54b29d7db92dd30be0313774bcef6cd13cb522d49df690452aa1ccfb0"
+      },
+      {
+        "path": "Source/Core/Configuration/AppConfig.swift",
+        "bytes": 26215,
+        "sha256": "76eb7485cab2bea3d1e9e3888db7c6d5f0d17d4f3f5330d98cfb0026b8a40204"
+      },
+      {
+        "path": "Source/Core/Configuration/SettingsActions.swift",
+        "bytes": 15187,
+        "sha256": "102868ab32919cada418bbf70870b06e71044358a50772352950c8c7e23489d1"
+      },
+      {
+        "path": "Source/Core/Configuration/StorageError.swift",
+        "bytes": 699,
+        "sha256": "0dc56f97c490a4b3bed8f585f6267fa22c37bb61fc9c4feefd801f62f7ee6f8c"
+      },
+      {
+        "path": "Tests/FolderPickerSecurityScope/Cases.swift",
+        "bytes": 20076,
+        "sha256": "99fe593b99b34ad09f6b2ab346985a5e5e477a0e0e3b7b11dbb3cbc88193fd74"
+      },
+      {
+        "path": "Tests/FolderPickerSecurityScope/ComponentBoundaries.swift",
+        "bytes": 2484,
+        "sha256": "d15c01b7e77a4f336745251bc0994b2ca757ab2a32c05f8221201b054da5a4bf"
+      },
+      {
+        "path": "Tests/FolderPickerSecurityScope/README.md",
+        "bytes": 2633,
+        "sha256": "c677f0854dcac4618fc0f250ba6833251684a791c9a05ed54fc2d2cb54749c9a"
+      },
+      {
+        "path": "Tests/FolderPickerSecurityScope/ScopeRecorder.h",
+        "bytes": 294,
+        "sha256": "9f08d1ad9f202e7da44e1a1aac3e0d8e8cb5201a3b25d1cb6b2690753a289b76"
+      },
+      {
+        "path": "Tests/FolderPickerSecurityScope/ScopeRecorder.m",
+        "bytes": 6196,
+        "sha256": "d84c771b281fefaeb4324ccc672186d286dea7d6a9db537bd4a9dfc7cd51c061"
+      },
+      {
+        "path": "Tests/FolderPickerSecurityScope/run.py",
+        "bytes": 10754,
+        "sha256": "093c86ca30cd3a771c8424c25f97457f047a4298dab9d52f7f5bc7ee533d9f9c"
+      },
+      {
+        "path": "fit.py",
+        "bytes": 1480,
+        "sha256": "09235688cf47879dc89c75dc28de5d0ff396488500ec8ddb93ddd87b07f515ba"
+      },
+      {
+        "path": "launch.py",
+        "bytes": 3117,
+        "sha256": "cb2ad335d8246b723db273995384e3a44a5b03bc28bed49a87d352f81e73e78d"
+      }
+    ]
+  },
+  "upstream": {
+    "repository": "bismillah-100/Maktabah",
+    "ref": "4203de5fd77beb119e5826e039be1a61325f7be0",
+    "blob": "4f801ba6bff05e76263e055700fce768b9538b7a",
+    "whole_file_sha256": "50036b6c5400e7f9361e19694dc5058841a27cf159d6a03b188557579e2df86b",
+    "original_coordinator_exact": true,
+    "coordinator_sha256": "1cbc249ce42cd704d960ef6bbc38bd17cec11ddc64f098155243cfcb88b40d70"
+  },
+  "ownership": {
+    "product": "Source/Core/Configuration/SettingsActions.swift",
+    "classification": "UPSTREAM_OWNED with existing shared-storage integration in private helper",
+    "scope": "Only delegate acquisition lifetime and helper preflight order",
+    "downstream_alternative": "A new coordinator/store would duplicate the original private path; these two original lifecycle sites are necessary to retain the existing synchronous callback/retry contract.",
+    "preserved": "Original callbacks, validator body, migration/bootstrap/bookmark/lease bodies, original resolvedPath, Settings UI, SDK, database and provider"
+  },
+  "qualification_limits": [
+    "API Boolean grants are recorded responses, not kernel sandbox grants",
+    "Native Foundation URL and FileManager call dispatch is qualified before behavioral checks",
+    "Only original full coordinator, chooser/helper/validator members, StorageError and original value declarations execute",
+    "Memory-only unmounted UI/configuration/bootstrap/bookmark/migration/tree ports",
+    "No database/migration/provider/UI/App/entitlement acceptance; original physical gates remain open"
+  ]
+}
