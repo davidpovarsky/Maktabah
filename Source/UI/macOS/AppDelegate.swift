@@ -306,8 +306,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         if lastSavedSession == session {
             return
         }
-        lastSavedSession = session
-        ReaderStateManager.saveTabsSession(session)
+        if ReaderStateManager.saveTabsSession(session) {
+            lastSavedSession = session
+        }
     }
 
     func setupWindowObserver() {
