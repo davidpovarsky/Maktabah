@@ -1,0 +1,20 @@
+diff --git a/Source/Features/Reader/iOS/Toolbar/iOSBookAnnotationsView.swift b/Source/Features/Reader/iOS/Toolbar/iOSBookAnnotationsView.swift
+index 6fa2cad..3f3398c 100644
+--- a/Source/Features/Reader/iOS/Toolbar/iOSBookAnnotationsView.swift
++++ b/Source/Features/Reader/iOS/Toolbar/iOSBookAnnotationsView.swift
+@@ -60,7 +60,14 @@ struct iOSBookAnnotationsView: View {
+                         try updateAnnotation(updated)
+                     },
+                     onDelete: { _ in
+-                        Task { await deleteAnnotation(ann) }
++                        do {
++                            guard let onDelete else { throw AnnotationLocalEditorError.noConnection }
++                            try onDelete(ann)
++                            UINotificationFeedbackGenerator().notificationOccurred(.warning)
++                        } catch {
++                            UINotificationFeedbackGenerator().notificationOccurred(.error)
++                            throw error
++                        }
+                     }
+                 )
+                 #if !MAKTABAH_EXTENSION

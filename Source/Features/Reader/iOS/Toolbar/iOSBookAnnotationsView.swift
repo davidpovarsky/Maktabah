@@ -60,7 +60,14 @@ struct iOSBookAnnotationsView: View {
                         try updateAnnotation(updated)
                     },
                     onDelete: { _ in
-                        Task { await deleteAnnotation(ann) }
+                        do {
+                            guard let onDelete else { throw AnnotationLocalEditorError.noConnection }
+                            try onDelete(ann)
+                            UINotificationFeedbackGenerator().notificationOccurred(.warning)
+                        } catch {
+                            UINotificationFeedbackGenerator().notificationOccurred(.error)
+                            throw error
+                        }
                     }
                 )
                 #if !MAKTABAH_EXTENSION

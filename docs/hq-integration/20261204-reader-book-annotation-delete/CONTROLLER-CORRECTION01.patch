@@ -1,0 +1,27 @@
+--- controller01
++++ controller02
+@@ -18,8 +18,8 @@
+ BASE = "6d5f7cd5bbe7bb406438a17af88c60caec6a9152"
+ PRODUCT = "Source/Features/Reader/iOS/Toolbar/iOSBookAnnotationsView.swift"
+ RUNNER = "Tests/HQ/reader/ReaderBookAnnotationDeleteControls.py"
+-RUNNER_SHA = "beedb2a3f667e2e2dcc3f4646d93f7b96fcb493f47801ababd27088fe33295f3"
+-STAGED_SHA = "6754c4593a521265d0de13de4eaebd1aebc771088d788ceef32cecb1022c1b57"
++RUNNER_SHA = "e355553ce0aa55c79c467cfaafde9767d9eb4047051795873ee014008ed6b8cb"
++STAGED_SHA = "2528ef72c55d42f643c9319479d04a9e5eae9fa85b5b71ef20ff52c0f49fc566"
+ ORIGINAL_SHA = "4e0cc88490a2b25a03aa1dea6bc5ccbb0067b5b9238cf4d82780b0990ad45d60"
+ COMPILER_SHA = "84b410d8143298f90ab0b721d488dab90e2fdbf23577ae6186162832a1155cb7"
+ 
+@@ -149,10 +149,10 @@
+     assert re.fullmatch(r"(baseline|candidate)[0-9]{2}", args.phase)
+     assert os.getuid() == 501 and platform.node() == "b9c3396a-d75c-4700-870e-9cb7387c97ae"
+     assert ROOT.is_dir() and not ROOT.is_symlink()
+-    source_root = ROOT / "input01"
++    source_root = ROOT / "input02"
+     source, runner = source_root / PRODUCT, source_root / RUNNER
+-    assert sha(ROOT / "STAGED01.json") == STAGED_SHA
+-    staged = json.loads((ROOT / "STAGED01.json").read_text())
++    assert sha(ROOT / "STAGED02.json") == STAGED_SHA
++    staged = json.loads((ROOT / "STAGED02.json").read_text())
+     assert staged["base"] == BASE and len(staged["files"]) == 13
+     expected = {r["path"]: r["sha256"] for r in staged["files"]}
+     assert expected[PRODUCT] == ORIGINAL_SHA and expected[RUNNER] == RUNNER_SHA

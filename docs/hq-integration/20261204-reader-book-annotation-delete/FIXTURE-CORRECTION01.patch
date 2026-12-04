@@ -1,0 +1,23 @@
+--- beed/ReaderBookAnnotationDeleteControls.py
++++ successor/ReaderBookAnnotationDeleteControls.py
+@@ -262,6 +262,9 @@
+ @main @MainActor enum ReaderBookAnnotationDeleteChecks {
+     static var rows: [[String: Any]] = []
+     static var scenarios: [String] = []
++    // The actor-isolated synchronous witness keeps Foundation's thread query
++    // out of an async function without changing actor or scheduling behavior.
++    static func mainThreadWitness() -> Bool { Thread.isMainThread }
+     static func check(_ name: String, _ actual: Any, _ expected: Any) {
+         let a = try! JSONSerialization.data(withJSONObject: actual, options: [.sortedKeys, .fragmentsAllowed])
+         let b = try! JSONSerialization.data(withJSONObject: expected, options: [.sortedKeys, .fragmentsAllowed])
+@@ -466,8 +469,9 @@
+ 
+         let names = rows.compactMap { $0["name"] as? String }
+         let expected: [String] = __EXPECTED_NAMES__
++        let onMainThread = mainThreadWitness()
+         let qualification: [[String: Any]] = [
+-            ["name": "main_actor_on_main_thread", "actual": Thread.isMainThread, "expected": true, "passed": Thread.isMainThread],
++            ["name": "main_actor_on_main_thread", "actual": onMainThread, "expected": true, "passed": onMainThread],
+             ["name": "configured_memory_ports_only", "actual": store.portErrors, "expected": [String](), "passed": store.portErrors.isEmpty],
+             ["name": "all_task_handles_joined", "actual": FixtureTasks.launched == FixtureTasks.joined, "expected": true, "passed": FixtureTasks.launched == FixtureTasks.joined],
+             ["name": "no_pending_task_handles", "actual": FixtureTasks.pending.count, "expected": 0, "passed": FixtureTasks.pending.isEmpty],

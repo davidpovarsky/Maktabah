@@ -1,0 +1,122 @@
+{
+  "schema": "otz-reader-book-delete-qualified-pair/1",
+  "base": "6d5f7cd5bbe7bb406438a17af88c60caec6a9152",
+  "qualified_pair": [
+    "baseline02",
+    "candidate01"
+  ],
+  "baseline": {
+    "passed": 69,
+    "failed": 36,
+    "setup_passed": 8,
+    "result_sha256": "4ca663e3a8e72bc0dd9c3ddddabe107be6284d604039b8b5d03ef41273aea8b9"
+  },
+  "candidate": {
+    "passed": 105,
+    "failed": 0,
+    "setup_passed": 8,
+    "result_sha256": "8553f19b46467823babcd13a6a2b8a09d013e7e467559429f618a500e57d2442"
+  },
+  "same_ordered_product_names_and_expected_values": 105,
+  "same_setup_checks": 8,
+  "actual_changed_names": [
+    "direct_refusal.error_code",
+    "direct_refusal.error_message",
+    "direct_refusal.immediate_request",
+    "direct_refusal.immediate_feedback",
+    "direct_refusal.immediate_order",
+    "sheet_refusal.immediate_open",
+    "sheet_refusal.immediate_error",
+    "sheet_refusal.immediate_request",
+    "sheet_refusal.immediate_feedback",
+    "sheet_refusal.immediate_order",
+    "sheet_refusal.settled_open",
+    "sheet_refusal.settled_error",
+    "sheet_refusal.settled_order",
+    "retry.first_open",
+    "retry.first_error",
+    "retry.dismiss_once",
+    "retry.order",
+    "success.immediate_full_id",
+    "success.immediate_return",
+    "success.immediate_reload",
+    "success.immediate_refresh",
+    "success.immediate_warning",
+    "success.immediate_order",
+    "success.settled_order",
+    "missing_direct.original_error_case",
+    "missing_direct.immediate_feedback",
+    "missing_direct.settled_feedback",
+    "missing_sheet.immediate_open",
+    "missing_sheet.immediate_error_present",
+    "missing_sheet.immediate_feedback",
+    "missing_sheet.immediate_order",
+    "missing_sheet.settled_open",
+    "missing_sheet.settled_feedback",
+    "independent.first_error",
+    "independent.first_open",
+    "independent.order"
+  ],
+  "raw_file_count": 125,
+  "archive_member_count": 126,
+  "archive_sha256": "4283fb8bfe7eec8f13417992928f8443b57bba367badc871902a14562e7fe2fc",
+  "raw_index_sha256": "43006f2e06e2b265346128643886927a30daa51c55a01882ab03014916a8f6b9",
+  "source_snapshots_verified": 26,
+  "unchanged_inputs_between_qualified_phases": 12,
+  "original_member_snapshots_verified": 16,
+  "callback_declarations_verified": 4,
+  "generated_files_reconstructed": 6,
+  "task_observation_inverses_verified": 4,
+  "two_whole_original_models_per_phase": true,
+  "five_compile_inputs_per_phase": true,
+  "same_compiler_sdk_python_driver_and_receivers": true,
+  "sole_product_whole_file_inverse_exact": true,
+  "actual_task_observation": {
+    "baseline": {
+      "joined": [
+        "editor",
+        "editor",
+        "editor",
+        "editor",
+        "editor",
+        "editor",
+        "editor",
+        "editor",
+        "editor",
+        "context-menu",
+        "context-menu",
+        "context-menu"
+      ],
+      "launched": [
+        "editor",
+        "editor",
+        "editor",
+        "editor",
+        "editor",
+        "editor",
+        "editor",
+        "editor",
+        "editor",
+        "context-menu",
+        "context-menu",
+        "context-menu"
+      ],
+      "pending": 0
+    },
+    "candidate": {
+      "joined": [
+        "context-menu",
+        "context-menu",
+        "context-menu"
+      ],
+      "launched": [
+        "context-menu",
+        "context-menu",
+        "context-menu"
+      ],
+      "pending": 0
+    }
+  },
+  "unqualified_baseline01": "Retained compile-only Thread.isMainThread async-call diagnostic; no runtime or behavioral claim.",
+  "scope": "Original synchronous callback/Sheet/Reader members plus two complete models. Memory Store, reload/refresh/feedback/state/dismissal ports; real original Tasks retained and awaited. No mounted UI, actual DB/CloudKit, native editor custody, App, SDK or previous PR112 campaign."
+}

@@ -1,0 +1,29 @@
+{
+  "previous_runner_sha256": "beedb2a3f667e2e2dcc3f4646d93f7b96fcb493f47801ababd27088fe33295f3",
+  "runner_sha256": "e355553ce0aa55c79c467cfaafde9767d9eb4047051795873ee014008ed6b8cb",
+  "runner_bytes": 42284,
+  "patch_sha256": "e8fe5ea13c9e36f0a477212a6b1791a301195f6f67f423b340fb42ea83abd653",
+  "manifest_sha256": "a038e3838f39a914f6240bea74b386531e4a368540b88e27d542f8c8b86dc57e",
+  "original_inputs_unchanged": 12,
+  "extractions_and_task_inverses_unchanged": true,
+  "callback_declarations_unchanged": true,
+  "inventory_sha256": "ac2909f9726f7e4753b49cbc64cf43d823bfe2ec0ed11e2bdfa7745aee226ae3",
+  "generated": [
+    {
+      "path": "Boundaries.swift",
+      "bytes": 5417,
+      "sha256": "5a37cdd3cdfd70d1c41a10d03e49940b2464895b0280ec31baddf78f9360c10e"
+    },
+    {
+      "path": "OriginalMembers.swift",
+      "bytes": 2495,
+      "sha256": "15bf3cedb7dacdecf7bdce19cbcf5349d469c9bfbb6143fa8c0343f5f138bebc"
+    },
+    {
+      "path": "Driver.swift",
+      "bytes": 20187,
+      "sha256": "c84bdc62f335f13ccdd198cc88db9697e3543b09d192e60447e7bc2982bb5788"
+    }
+  ],
+  "qualification": "Fixture-only synchronous MainActor thread witness after actual baseline01 compile-only diagnostic. Product original, zero native executions by this preparation."
+}
