@@ -10,6 +10,12 @@
             "value" : "إضافة ملاحظة"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הוסף הערה"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25,6 +31,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "إضافة وسوم"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הוסף תגיות"
           }
         },
         "id" : {
@@ -50,6 +62,12 @@
             "value" : "%lld annotations imported successfully"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld הערות יובאו בהצלחה"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -65,6 +83,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "حذف التعليق التوضيحي"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מחק הערה"
           }
         },
         "id" : {
@@ -84,6 +108,12 @@
             "value" : "حذف التمييز"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מחק הדגשה"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -99,6 +129,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "حذف الوسم"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מחק תגית"
           }
         },
         "id" : {
@@ -124,6 +160,12 @@
             "value" : "Delete Highlight & Note"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מחק הדגשה והערה"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -145,6 +187,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Delete Tag & Annotation"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מחק תגית והערה"
           }
         },
         "id" : {
@@ -170,6 +218,12 @@
             "value" : "Some annotations may already exist. How would you like to handle duplicates?"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ייתכן שחלק מההערות כבר קיימות. כיצד לטפל בכפילויות?"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -187,6 +241,12 @@
             "value" : "تعديل التعليق"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ערוך הערה"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -202,6 +262,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "تعديل الملاحظة"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ערוך הערה"
           }
         },
         "id" : {
@@ -227,6 +293,12 @@
             "value" : "Export Annotations (JSON)"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ייצוא הערות (JSON)"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -242,6 +314,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "التجميع حسب الكتاب"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "קבץ לפי ספר"
           }
         },
         "id" : {
@@ -261,6 +339,12 @@
             "value" : "التجميع حسب الوسم"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "קבץ לפי תגית"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -276,6 +360,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "التجميع الزمني"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "קבץ לפי ציר זמן"
           }
         },
         "id" : {
@@ -295,6 +385,12 @@
             "value" : "تمييز"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הדגשה"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -310,6 +406,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "استيراد التعليقات"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ייבוא הערות"
           }
         },
         "id" : {
@@ -335,6 +437,12 @@
             "value" : "Import Annotations (JSON)"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ייבוא הערות (JSON)"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -350,6 +458,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الشهر الماضي"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "החודש שעבר"
           }
         },
         "id" : {
@@ -375,6 +489,12 @@
             "value" : "'%1$@' already exists. All annotations from '%2$@' will be merged into '%1$@'."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "התגית '%1$@' כבר קיימת. כל ההערות מהתגית '%2$@' ימוזגו לתגית '%1$@'."
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -396,6 +516,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Merge Tags?"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "למזג תגיות?"
           }
         },
         "id" : {
@@ -421,6 +547,12 @@
             "value" : "No annotations found in the selected file."
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לא נמצאו הערות בקובץ שנבחר."
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -438,6 +570,12 @@
             "value" : "إزالة الوسوم"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הסר תגיות"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -453,6 +591,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "إعادة تسمية الوسم"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שנה שם תגית"
           }
         },
         "id" : {
@@ -478,6 +622,12 @@
             "value" : "Re-Synchronise All Data"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "סנכרן מחדש את כל הנתונים"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -493,6 +643,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "البحث في التعليقات التوضيحية"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "חיפוש בהערות"
           }
         },
         "id" : {
@@ -518,6 +674,12 @@
             "value" : "All"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הכל"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -539,6 +701,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Book"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ספר"
           }
         },
         "id" : {
@@ -564,6 +732,12 @@
             "value" : "Context"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הקשר"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -585,6 +759,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Note"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הערה"
           }
         },
         "id" : {
@@ -610,6 +790,12 @@
             "value" : "Tag"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תגית"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -625,6 +811,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "هذا الشهر"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "החודש"
           }
         },
         "id" : {
@@ -644,6 +836,12 @@
             "value" : "هذا الأسبوع"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "השבוע"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -659,6 +857,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "الزمني"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ציר זמן"
           }
         },
         "id" : {
@@ -678,6 +882,12 @@
             "value" : "اليوم"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "היום"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -695,6 +905,12 @@
             "value" : "بدون وسم"
           }
         },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ללא תגית"
+          }
+        },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
@@ -710,6 +926,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "البارحة"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אתמול"
           }
         },
         "id" : {

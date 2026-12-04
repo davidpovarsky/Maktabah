@@ -1,0 +1,252 @@
+{
+  "baselineHebrewBundleMissing" : true,
+  "baselineHebrewMatches" : 0,
+  "baselineLocalizations" : [
+    "ar",
+    "en",
+    "id"
+  ],
+  "candidateLocalizations" : [
+    "ar",
+    "en",
+    "he",
+    "id"
+  ],
+  "expectedHebrewEntries" : 37,
+  "formatChecks" : [
+    true,
+    true
+  ],
+  "formattedImport" : "7 הערות יובאו בהצלחה",
+  "formattedMerge" : "התגית '⁨חדש⁩' כבר קיימת. כל ההערות מהתגית '⁨ישן⁩' ימוזגו לתגית '⁨חדש⁩'.",
+  "mismatches" : [
+
+  ],
+  "passed" : true,
+  "qualification" : "Actual Foundation Bundle localizedString and String formatting over actual compiled catalogs; explicit Hebrew resource bundle, no application locale selection, UI, storage, import or SDK execution.",
+  "rows" : [
+    {
+      "actual" : "הוסף הערה",
+      "baseline" : "Add Note",
+      "expected" : "הוסף הערה",
+      "key" : "Add Note"
+    },
+    {
+      "actual" : "הוסף תגיות",
+      "baseline" : "Add Tags",
+      "expected" : "הוסף תגיות",
+      "key" : "Add Tags"
+    },
+    {
+      "actual" : "מחק הערה",
+      "baseline" : "Delete Annotation",
+      "expected" : "מחק הערה",
+      "key" : "Delete Annotation"
+    },
+    {
+      "actual" : "מחק הדגשה",
+      "baseline" : "Delete Highlight",
+      "expected" : "מחק הדגשה",
+      "key" : "Delete Highlight"
+    },
+    {
+      "actual" : "מחק תגית",
+      "baseline" : "Delete Tag",
+      "expected" : "מחק תגית",
+      "key" : "Delete Tag"
+    },
+    {
+      "actual" : "ערוך הערה",
+      "baseline" : "Edit Annotation",
+      "expected" : "ערוך הערה",
+      "key" : "Edit Annotation"
+    },
+    {
+      "actual" : "ערוך הערה",
+      "baseline" : "Edit Note",
+      "expected" : "ערוך הערה",
+      "key" : "Edit Note"
+    },
+    {
+      "actual" : "קבץ לפי ספר",
+      "baseline" : "Group by Book",
+      "expected" : "קבץ לפי ספר",
+      "key" : "Group by Book"
+    },
+    {
+      "actual" : "קבץ לפי תגית",
+      "baseline" : "Group by Tag",
+      "expected" : "קבץ לפי תגית",
+      "key" : "Group by Tag"
+    },
+    {
+      "actual" : "קבץ לפי ציר זמן",
+      "baseline" : "Group by Timeline",
+      "expected" : "קבץ לפי ציר זמן",
+      "key" : "Group by Timeline"
+    },
+    {
+      "actual" : "הדגשה",
+      "baseline" : "Highlight",
+      "expected" : "הדגשה",
+      "key" : "Highlight"
+    },
+    {
+      "actual" : "ייבוא הערות",
+      "baseline" : "Import Annotations",
+      "expected" : "ייבוא הערות",
+      "key" : "Import Annotations"
+    },
+    {
+      "actual" : "החודש שעבר",
+      "baseline" : "Last Month",
+      "expected" : "החודש שעבר",
+      "key" : "Last Month"
+    },
+    {
+      "actual" : "הסר תגיות",
+      "baseline" : "Remove Tags",
+      "expected" : "הסר תגיות",
+      "key" : "Remove Tags"
+    },
+    {
+      "actual" : "שנה שם תגית",
+      "baseline" : "Rename Tag",
+      "expected" : "שנה שם תגית",
+      "key" : "Rename Tag"
+    },
+    {
+      "actual" : "חיפוש בהערות",
+      "baseline" : "Search Annotations",
+      "expected" : "חיפוש בהערות",
+      "key" : "Search Annotations"
+    },
+    {
+      "actual" : "החודש",
+      "baseline" : "This Month",
+      "expected" : "החודש",
+      "key" : "This Month"
+    },
+    {
+      "actual" : "השבוע",
+      "baseline" : "This Week",
+      "expected" : "השבוע",
+      "key" : "This Week"
+    },
+    {
+      "actual" : "ציר זמן",
+      "baseline" : "Timeline",
+      "expected" : "ציר זמן",
+      "key" : "Timeline"
+    },
+    {
+      "actual" : "היום",
+      "baseline" : "Today",
+      "expected" : "היום",
+      "key" : "Today"
+    },
+    {
+      "actual" : "ללא תגית",
+      "baseline" : "Untagged",
+      "expected" : "ללא תגית",
+      "key" : "Untagged"
+    },
+    {
+      "actual" : "אתמול",
+      "baseline" : "Yesterday",
+      "expected" : "אתמול",
+      "key" : "Yesterday"
+    },
+    {
+      "actual" : "%lld הערות יובאו בהצלחה",
+      "baseline" : "%lld annotations imported successfully",
+      "expected" : "%lld הערות יובאו בהצלחה",
+      "key" : "annotationsImportedSuccess"
+    },
+    {
+      "actual" : "מחק הדגשה והערה",
+      "baseline" : "Delete Highlight & Note",
+      "expected" : "מחק הדגשה והערה",
+      "key" : "deleteHighlightNote"
+    },
+    {
+      "actual" : "מחק תגית והערה",
+      "baseline" : "Delete Tag & Annotation",
+      "expected" : "מחק תגית והערה",
+      "key" : "deleteTagAnnotation"
+    },
+    {
+      "actual" : "ייתכן שחלק מההערות כבר קיימות. כיצד לטפל בכפילויות?",
+      "baseline" : "Some annotations may already exist. How would you like to handle duplicates?",
+      "expected" : "ייתכן שחלק מההערות כבר קיימות. כיצד לטפל בכפילויות?",
+      "key" : "duplicateAnnotationsPrompt"
+    },
+    {
+      "actual" : "ייצוא הערות (JSON)",
+      "baseline" : "Export Annotations (JSON)",
+      "expected" : "ייצוא הערות (JSON)",
+      "key" : "exportAnnotationsJson"
+    },
+    {
+      "actual" : "ייבוא הערות (JSON)",
+      "baseline" : "Import Annotations (JSON)",
+      "expected" : "ייבוא הערות (JSON)",
+      "key" : "importAnnotationsJson"
+    },
+    {
+      "actual" : "התגית '%1$@' כבר קיימת. כל ההערות מהתגית '%2$@' ימוזגו לתגית '%1$@'.",
+      "baseline" : "'%1$@' already exists. All annotations from '%2$@' will be merged into '%1$@'.",
+      "expected" : "התגית '%1$@' כבר קיימת. כל ההערות מהתגית '%2$@' ימוזגו לתגית '%1$@'.",
+      "key" : "mergeTagsMessage"
+    },
+    {
+      "actual" : "למזג תגיות?",
+      "baseline" : "Merge Tags?",
+      "expected" : "למזג תגיות?",
+      "key" : "mergeTagsPrompt"
+    },
+    {
+      "actual" : "לא נמצאו הערות בקובץ שנבחר.",
+      "baseline" : "No annotations found in the selected file.",
+      "expected" : "לא נמצאו הערות בקובץ שנבחר.",
+      "key" : "noAnnotationsFoundInFile"
+    },
+    {
+      "actual" : "סנכרן מחדש את כל הנתונים",
+      "baseline" : "Re-Synchronise All Data",
+      "expected" : "סנכרן מחדש את כל הנתונים",
+      "key" : "reSynchroniseAllData"
+    },
+    {
+      "actual" : "הכל",
+      "baseline" : "All",
+      "expected" : "הכל",
+      "key" : "searchScopeAll"
+    },
+    {
+      "actual" : "ספר",
+      "baseline" : "Book",
+      "expected" : "ספר",
+      "key" : "searchScopeBook"
+    },
+    {
+      "actual" : "הקשר",
+      "baseline" : "Context",
+      "expected" : "הקשר",
+      "key" : "searchScopeContext"
+    },
+    {
+      "actual" : "הערה",
+      "baseline" : "Note",
+      "expected" : "הערה",
+      "key" : "searchScopeNote"
+    },
+    {
+      "actual" : "תגית",
+      "baseline" : "Tag",
+      "expected" : "תגית",
+      "key" : "searchScopeTag"
+    }
+  ],
+  "verifiedHebrewEntries" : 37
+}

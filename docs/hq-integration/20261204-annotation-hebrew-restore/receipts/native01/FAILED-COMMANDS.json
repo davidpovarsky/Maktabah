@@ -1,0 +1,66 @@
+[
+  {
+    "name": "before-catalog",
+    "command": [
+      "xcrun",
+      "xcstringstool",
+      "compile",
+      "/Users/m1/validation/otz-completion-annotation-hebrew-restore-29cba681/inputs/before/Annotation.xcstrings",
+      "--output-directory",
+      "/Users/m1/validation/otz-completion-annotation-hebrew-restore-29cba681/native01/before.bundle/Contents/Resources"
+    ],
+    "exit": 0,
+    "started": 1796368814.8943958,
+    "seconds": 0.0376
+  },
+  {
+    "name": "restored-catalog",
+    "command": [
+      "xcrun",
+      "xcstringstool",
+      "compile",
+      "/Users/m1/validation/otz-completion-annotation-hebrew-restore-29cba681/inputs/restored/Annotation.xcstrings",
+      "--output-directory",
+      "/Users/m1/validation/otz-completion-annotation-hebrew-restore-29cba681/native01/restored.bundle/Contents/Resources"
+    ],
+    "exit": 0,
+    "started": 1796368814.932263,
+    "seconds": 0.0231
+  },
+  {
+    "name": "swift-compile",
+    "command": [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-parse-as-library",
+      "-swift-version",
+      "6",
+      "-j",
+      "1",
+      "-target",
+      "arm64-apple-macos15.0",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+      "-module-cache-path",
+      "/Users/m1/validation/otz-completion-annotation-hebrew-restore-29cba681/native01/module-cache",
+      "/Users/m1/validation/otz-completion-annotation-hebrew-restore-29cba681/inputs/Lookup.swift",
+      "-o",
+      "/Users/m1/validation/otz-completion-annotation-hebrew-restore-29cba681/native01/AnnotationHebrewLookup"
+    ],
+    "exit": 0,
+    "started": 1796368814.966107,
+    "seconds": 1.7962
+  },
+  {
+    "name": "foundation-lookup",
+    "command": [
+      "/Users/m1/validation/otz-completion-annotation-hebrew-restore-29cba681/native01/AnnotationHebrewLookup",
+      "/Users/m1/validation/otz-completion-annotation-hebrew-restore-29cba681/native01/before.bundle",
+      "/Users/m1/validation/otz-completion-annotation-hebrew-restore-29cba681/native01/restored.bundle",
+      "/Users/m1/validation/otz-completion-annotation-hebrew-restore-29cba681/inputs/expected-he.json",
+      "/Users/m1/validation/otz-completion-annotation-hebrew-restore-29cba681/native01/LOOKUP.json"
+    ],
+    "exit": 1,
+    "started": 1796368816.762327,
+    "seconds": 0.2033
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "base": "f4c312f314f65c798d90e6fabce01fc044743a0a",
+  "baseTree": "69c6c1dd86e01c2a56d50399f1824a7f83837d04",
+  "productPath": "Source/Features/Annotations/Models/Annotation.xcstrings",
+  "beforeBlob": "238e8bb2a3e2a676fb59e2af888a96e8c93553ff",
+  "restoredBlob": "cd0b43c1a0264b3692c09f10ec33e2c0a5611244",
+  "beforeSHA256": "1a5364d2a5f36c614f91933d1225547db1ed92614a9ac3615f3219d1445b88ba",
+  "restoredSHA256": "1dfe01236dca2623e014985336eb27bea9cacc2962fdb26c98218887ffd3a049",
+  "historicalCommit": "6ace315b2d33a640e322146fdf275aefb80d0470",
+  "keyCount": 37,
+  "restoredHebrewCount": 37,
+  "sameKeysInOrder": true,
+  "allNonHebrewBytesIdentical": true,
+  "semanticChanges": "exact historical37 he stringUnit entries only",
+  "formatSignatures": [
+    {
+      "key": "annotationsImportedSuccess",
+      "signature": {
+        "%lld": 1
+      }
+    },
+    {
+      "key": "mergeTagsMessage",
+      "signature": {
+        "%1$@": 2,
+        "%2$@": 1
+      }
+    }
+  ],
+  "addedLines": 222,
+  "removedLines": 0,
+  "guidanceBlobs": [
+    "100644 03d462f7a9083b6bbf5b425521eb530864e6abdc 0\tAGENTS.md",
+    "100644 77952126169991d431766f44b5d62ecd2567a189 0\tPROJECT_AGENT_GUIDANCE.md"
+  ]
+}
