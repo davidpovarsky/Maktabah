@@ -1,0 +1,13 @@
+diff --git a/Source/Features/Search/iOS/iOSSearchFilterViewController.swift b/Source/Features/Search/iOS/iOSSearchFilterViewController.swift
+index c8f8e6a..2c50511 100644
+--- a/Source/Features/Search/iOS/iOSSearchFilterViewController.swift
++++ b/Source/Features/Search/iOS/iOSSearchFilterViewController.swift
+@@ -230,6 +230,8 @@ struct SearchFilterUIKitView: UIViewControllerRepresentable {
+             uiViewController.applyCategories(displayedCategories)
+         } else if uiViewController.selectedBookIds != viewModel.selectedBookIds {
+             uiViewController.selectedBookIds = viewModel.selectedBookIds
++            let snapshot = uiViewController.dataSource.snapshot()
++            uiViewController.reconfigureItems(snapshot.itemIdentifiers)
+         }
+     }
+ 

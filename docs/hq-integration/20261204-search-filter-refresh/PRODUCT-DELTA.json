@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-04T11:04:11.840759+00:00",
+  "path": "Source/Features/Search/iOS/iOSSearchFilterViewController.swift",
+  "base": "0a17860d7d27819bc0787024baf5d40d08a01c93",
+  "beforeSHA256": "8f87f5f0b2a25fe212a0b1cee6d414dfb8929439e870b08e399af679bb99538f",
+  "afterSHA256": "58f7b72a83212b8a5baa922f9012fcdba044586ae767078d7647d2c32cda5b9a",
+  "afterBlob": "2c50511983cfc4661f18c1575b5221e4a00f4f84",
+  "afterBytes": 14928,
+  "exactInverse": true,
+  "onlyScope": "SearchFilterUIKitView selection-only branch",
+  "originalModalUnchanged": true,
+  "diff": "diff --git a/Source/Features/Search/iOS/iOSSearchFilterViewController.swift b/Source/Features/Search/iOS/iOSSearchFilterViewController.swift\nindex c8f8e6a..2c50511 100644\n--- a/Source/Features/Search/iOS/iOSSearchFilterViewController.swift\n+++ b/Source/Features/Search/iOS/iOSSearchFilterViewController.swift\n@@ -230,6 +230,8 @@ struct SearchFilterUIKitView: UIViewControllerRepresentable {\n             uiViewController.applyCategories(displayedCategories)\n         } else if uiViewController.selectedBookIds != viewModel.selectedBookIds {\n             uiViewController.selectedBookIds = viewModel.selectedBookIds\n+            let snapshot = uiViewController.dataSource.snapshot()\n+            uiViewController.reconfigureItems(snapshot.itemIdentifiers)\n         }\n     }\n \n"
+}

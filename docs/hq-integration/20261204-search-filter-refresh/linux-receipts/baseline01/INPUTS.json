@@ -1,0 +1,89 @@
+{
+  "scope": "verbatim original method/state dispatch; explicit memory-only UIKit/SwiftUI receivers",
+  "noClaims": [
+    "UIKit rendering",
+    "SwiftUI representable lifecycle",
+    "App/engine/database/native campaign"
+  ],
+  "inputs": {
+    "filter": {
+      "path": "Source/Features/Search/iOS/iOSSearchFilterViewController.swift",
+      "bytes": 14790,
+      "sha256": "8f87f5f0b2a25fe212a0b1cee6d414dfb8929439e870b08e399af679bb99538f",
+      "retained": "inputs/filter.swift"
+    },
+    "base": {
+      "path": "Source/UI/iOS/Views/Common/BaseHierarchicalListViewController.swift",
+      "bytes": 8425,
+      "sha256": "eedd84680e0a8d224a75fbf4f7c197d13b367f7be0a053a4d3c1d04171a460e9",
+      "retained": "inputs/base.swift"
+    },
+    "parent": {
+      "path": "Source/UI/iOS/Views/Common/iOSHierarchicalCollectionViewController.swift",
+      "bytes": 22907,
+      "sha256": "e7b6c848b16ff3c9b2651a84ba7b2d4343a57f8bcb128992c60283dcb3a9f30d",
+      "retained": "inputs/parent.swift"
+    },
+    "session": {
+      "path": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "bytes": 38838,
+      "sha256": "5510458c0ee1d932dadd960faaee915b66aa614b261b88c6d1179f8f8553f6c8",
+      "retained": "inputs/session.swift"
+    },
+    "execution": {
+      "path": "Source/Features/Search/ViewModel/Extensions/Search+Execution.swift",
+      "bytes": 13731,
+      "sha256": "170c63332d8c380660ba6ccf7bd5ff6e3864e1285f5bf00eedae88faafe6fa4e",
+      "retained": "inputs/execution.swift"
+    },
+    "caller": {
+      "path": "Source/UI/iOS/Views/iPadLayout.swift",
+      "bytes": 24340,
+      "sha256": "e22b6668a3a8c2c821405634b20c53d4359039f9bbc8f519a34937cdc913844b",
+      "retained": "inputs/caller.swift"
+    },
+    "runner": {
+      "bytes": 23142,
+      "sha256": "e247a5fd31ba8766b20803a609cdecd633730a11ad5f4cbf85e644bbe9613bdd",
+      "retained": "inputs/runner.py"
+    }
+  },
+  "extractions": {
+    "update": {
+      "sha256": "3e8a20ca4ec6cbea1ff9bce757038b02870f2d9b3dee23babd224d0cf815b67e",
+      "text": "    func updateUIViewController(_ uiViewController: iOSSearchFilterViewController, context: Context) {\n        uiViewController.onShowBookInfo = onShowBookInfo\n        context.coordinator.onTap = onTap\n\n        let structureChanged = context.coordinator.hasChanged(trigger: updateTrigger)\n\n        if structureChanged {\n            uiViewController.selectedBookIds = viewModel.selectedBookIds\n            uiViewController.applyCategories(displayedCategories)\n        } else if uiViewController.selectedBookIds != viewModel.selectedBookIds {\n            uiViewController.selectedBookIds = viewModel.selectedBookIds\n        }\n    }"
+    },
+    "has_changed": {
+      "sha256": "632f872220da1ad93a2231741c457fad27683bf72a10c01c79147cd29550dd8b",
+      "text": "        func hasChanged(trigger: Int) -> Bool {\n            if trigger != lastTrigger {\n                lastTrigger = trigger\n                return true\n            }\n            return false\n        }"
+    },
+    "set_selected": {
+      "sha256": "84f21a16243f2b20d3ad62a3cb85402662d3b654b1a20ddd579a73d9a68f886a",
+      "text": "    func setSelectedBooks(_ bookIds: Set<Int>) {\n        selectedBookIds = bookIds\n    }"
+    },
+    "clear_filter": {
+      "sha256": "77709642002d9f4290f019c0798691a59ffcc6e386072e37b11df350b8aa5d8a",
+      "text": "    func clearFilter() {\n        selectedBookIds.removeAll()\n        searchViewModel?.setSelectedBooks([])\n    }"
+    },
+    "reconfigure_items": {
+      "sha256": "bc1a78bc1b5370f646131c11adcff940dd254f1652560c6106177d13bddf56f8",
+      "text": "    func reconfigureItems(_ items: [ItemType]) {\n        guard isViewLoaded, dataSource != nil else { return }\n        let validItems = items.compactMap { item -> ItemType? in\n            guard dataSource.indexPath(for: item) != nil else { return nil }\n            return item\n        }\n        guard !validItems.isEmpty else { return }\n        var snapshot = dataSource.snapshot()\n        snapshot.reconfigureItems(validItems)\n        dataSource.apply(snapshot, animatingDifferences: false)\n    }"
+    },
+    "selected_property": {
+      "sha256": "c736a7a18ddf16804954837099302d91b915f14b1535627c5a9066c53e03a26f",
+      "text": "    var selectedBookIds: Set<Int> = []"
+    },
+    "selection_callback": {
+      "sha256": "a0b1337cb0927c635b886c4c444688a61346156fc7f2597df2c27613b5595738",
+      "text": "    var onSelectionChanged: ((Set<Int>) -> Void)?"
+    }
+  },
+  "generatedSHA256": "71f9a9a916753a69a2c98ce281ff4c3f15bee30a70ec9bb67673515093fd4c03",
+  "boundaries": [
+    "Original complete files retained; only seven named declarations execute.",
+    "Context/coordinator storage and model receivers are memory-only declarations.",
+    "Snapshot/indexPath/apply are recording ports with fixture-supplied current IDs.",
+    "Book-info metadata and category arrays are opaque callback/delivery ports.",
+    "No port computes a visual checkbox outcome; assertions inspect original dispatch/state effects."
+  ]
+}

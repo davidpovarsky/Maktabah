@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-04T11:07:25.839699+00:00",
+  "cpus": 4,
+  "load": [
+    4.73583984375,
+    3.9609375,
+    4.18310546875
+  ],
+  "memory": {
+    "MemTotal": "16369232 kB",
+    "MemAvailable": "11827256 kB",
+    "SwapTotal": "0 kB",
+    "SwapFree": "0 kB"
+  },
+  "freeDisk": 22842580992,
+  "compilerProcesses": [],
+  "candidateOutputExists": false
+}

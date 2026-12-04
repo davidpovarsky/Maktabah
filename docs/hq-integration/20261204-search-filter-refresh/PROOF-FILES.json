@@ -1,0 +1,227 @@
+[
+  {
+    "path": "docs/hq-integration/20261204-search-filter-refresh/BASELINE-LAUNCH.json",
+    "bytes": 1165,
+    "sha256": "320df654be1f4c0bb359eec86d5f74f97b09fe9c006078f2b327ffff4406c321"
+  },
+  {
+    "path": "docs/hq-integration/20261204-search-filter-refresh/CANDIDATE-FIT.json",
+    "bytes": 350,
+    "sha256": "03e8de27a2b0902539a141e9cc7a8f6988116af50f5d421cec9f58c8adf0abc6"
+  },
+  {
+    "path": "docs/hq-integration/20261204-search-filter-refresh/CANDIDATE-LAUNCH.json",
+    "bytes": 1013,
+    "sha256": "afab9103ef18d455921f62628f1be2b76ed41f4d4f7317b2bac00f6239ce1a52"
+  },
+  {
+    "path": "docs/hq-integration/20261204-search-filter-refresh/CLONE-SETUP.json",
+    "bytes": 4711,
+    "sha256": "41d60949fa3cc424c5df985cf878727ba2ea91af2b54050e51cd2302345f61fb"
+  },
+  {
+    "path": "docs/hq-integration/20261204-search-filter-refresh/DIFF-CHECK.json",
+    "bytes": 839,
+    "sha256": "f70367b46834985674e7fd016fcf383bf3ac9258f393faac75990b80f0cbde1b"
+  },
+  {
+    "path": "docs/hq-integration/20261204-search-filter-refresh/INTAKE-DECISION.json",
+    "bytes": 7204,
+    "sha256": "08baa7f8bf282e3f57ac008af0681feccaf4af7688b657ca3308300eed07a3d4"
+  },
+  {
+    "path": "docs/hq-integration/20261204-search-filter-refresh/PAIR-COMPARISON.json",
+    "bytes": 3902,
+    "sha256": "42f95aea43add9b5383bcec93ab18dd77f7f201383d0e94de17dcb0634fd040f"
+  },
+  {
+    "path": "docs/hq-integration/20261204-search-filter-refresh/PRODUCT-DELTA.json",
+    "bytes": 1351,
+    "sha256": "c868116c73a8dcfb7c2ad058667b970265a89d4e2f45cfa83f47c898e44c361c"
+  },
+  {
+    "path": "docs/hq-integration/20261204-search-filter-refresh/PRODUCT.patch",
+    "bytes": 775,
+    "sha256": "5141d595327ecae580f556e591be71a39de4b200c86d2523147f294be8127e30"
+  },
+  {
+    "path": "docs/hq-integration/20261204-search-filter-refresh/QUALIFICATION.json",
+    "bytes": 2399,
+    "sha256": "183414f9c1f1718613fb2f9498d283f148cac6bb1b4d474e4ad25c07ffcdeba4"
+  },
+  {
+    "path": "docs/hq-integration/20261204-search-filter-refresh/README.md",
+    "bytes": 6103,
+    "sha256": "80696bd58523ecd24b09faba9cc8c72fcb5ccd513ed34a94d9c48a25c2ae9101"
+  },
+  {
+    "path": "docs/hq-integration/20261204-search-filter-refresh/linux-receipts/baseline01/CASES.json",
+    "bytes": 5473,
+    "sha256": "ab9a1b92746311c88cccc2330037754903831497a114eddb402348cdb075edd2"
+  },
+  {
+    "path": "docs/hq-integration/20261204-search-filter-refresh/linux-receipts/baseline01/INPUTS.json",
+    "bytes": 5032,
+    "sha256": "5ce77d1bc3fb069fe18b7dad167a5ca4460d9005d0bcf12012f5c7be775b065e"
+  },
+  {
+    "path": "docs/hq-integration/20261204-search-filter-refresh/linux-receipts/baseline01/OriginalMethods.swift",
+    "bytes": 15877,
+    "sha256": "71f9a9a916753a69a2c98ce281ff4c3f15bee30a70ec9bb67673515093fd4c03"
+  },
+  {
+    "path": "docs/hq-integration/20261204-search-filter-refresh/linux-receipts/baseline01/RESULT.json",
+    "bytes": 2462,
+    "sha256": "8b3899958d70ef21a1439780b603b4bc3aab63cf211961060a52f80eb97da6e5"
+  },
+  {
+    "path": "docs/hq-integration/20261204-search-filter-refresh/linux-receipts/baseline01/compile.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "docs/hq-integration/20261204-search-filter-refresh/linux-receipts/baseline01/compile.stdout.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "docs/hq-integration/20261204-search-filter-refresh/linux-receipts/baseline01/inputs/base.swift",
+    "bytes": 8425,
+    "sha256": "eedd84680e0a8d224a75fbf4f7c197d13b367f7be0a053a4d3c1d04171a460e9"
+  },
+  {
+    "path": "docs/hq-integration/20261204-search-filter-refresh/linux-receipts/baseline01/inputs/caller.swift",
+    "bytes": 24340,
+    "sha256": "e22b6668a3a8c2c821405634b20c53d4359039f9bbc8f519a34937cdc913844b"
+  },
+  {
+    "path": "docs/hq-integration/20261204-search-filter-refresh/linux-receipts/baseline01/inputs/execution.swift",
+    "bytes": 13731,
+    "sha256": "170c63332d8c380660ba6ccf7bd5ff6e3864e1285f5bf00eedae88faafe6fa4e"
+  },
+  {
+    "path": "docs/hq-integration/20261204-search-filter-refresh/linux-receipts/baseline01/inputs/filter.swift",
+    "bytes": 14790,
+    "sha256": "8f87f5f0b2a25fe212a0b1cee6d414dfb8929439e870b08e399af679bb99538f"
+  },
+  {
+    "path": "docs/hq-integration/20261204-search-filter-refresh/linux-receipts/baseline01/inputs/parent.swift",
+    "bytes": 22907,
+    "sha256": "e7b6c848b16ff3c9b2651a84ba7b2d4343a57f8bcb128992c60283dcb3a9f30d"
+  },
+  {
+    "path": "docs/hq-integration/20261204-search-filter-refresh/linux-receipts/baseline01/inputs/runner.py",
+    "bytes": 23142,
+    "sha256": "e247a5fd31ba8766b20803a609cdecd633730a11ad5f4cbf85e644bbe9613bdd"
+  },
+  {
+    "path": "docs/hq-integration/20261204-search-filter-refresh/linux-receipts/baseline01/inputs/session.swift",
+    "bytes": 38838,
+    "sha256": "5510458c0ee1d932dadd960faaee915b66aa614b261b88c6d1179f8f8553f6c8"
+  },
+  {
+    "path": "docs/hq-integration/20261204-search-filter-refresh/linux-receipts/baseline01/runtime.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "docs/hq-integration/20261204-search-filter-refresh/linux-receipts/baseline01/runtime.stdout.txt",
+    "bytes": 25,
+    "sha256": "956f687da3a37ce0aacf81a55c88d7ab1f1fd625f475007f412b8e82676c6645"
+  },
+  {
+    "path": "docs/hq-integration/20261204-search-filter-refresh/linux-receipts/baseline01/version.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "docs/hq-integration/20261204-search-filter-refresh/linux-receipts/baseline01/version.stdout.txt",
+    "bytes": 75,
+    "sha256": "5795b7899972e970dc6ab30bfb7bcedffd3a947b80f839df0e5c4cf3e7bd1193"
+  },
+  {
+    "path": "docs/hq-integration/20261204-search-filter-refresh/linux-receipts/candidate01/CASES.json",
+    "bytes": 5984,
+    "sha256": "8422f8ac4a538825d5aef484c39333df5d4c26b3c0bad81d4431b11c7d2b8b68"
+  },
+  {
+    "path": "docs/hq-integration/20261204-search-filter-refresh/linux-receipts/candidate01/INPUTS.json",
+    "bytes": 5172,
+    "sha256": "5c605375ef80fbfd4285d03390ec6b30988da80f0126898b63b544cf28d78211"
+  },
+  {
+    "path": "docs/hq-integration/20261204-search-filter-refresh/linux-receipts/candidate01/OriginalMethods.swift",
+    "bytes": 16015,
+    "sha256": "f5437df07fe1883daaf98af59dce20605ffad33cc89fbef2cce919b2a8513dcb"
+  },
+  {
+    "path": "docs/hq-integration/20261204-search-filter-refresh/linux-receipts/candidate01/RESULT.json",
+    "bytes": 2465,
+    "sha256": "af53c4ec7401708bb3eaaf275fe08b4bf04f536eb6281b3ca7b5516c2e12865e"
+  },
+  {
+    "path": "docs/hq-integration/20261204-search-filter-refresh/linux-receipts/candidate01/compile.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "docs/hq-integration/20261204-search-filter-refresh/linux-receipts/candidate01/compile.stdout.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "docs/hq-integration/20261204-search-filter-refresh/linux-receipts/candidate01/inputs/base.swift",
+    "bytes": 8425,
+    "sha256": "eedd84680e0a8d224a75fbf4f7c197d13b367f7be0a053a4d3c1d04171a460e9"
+  },
+  {
+    "path": "docs/hq-integration/20261204-search-filter-refresh/linux-receipts/candidate01/inputs/caller.swift",
+    "bytes": 24340,
+    "sha256": "e22b6668a3a8c2c821405634b20c53d4359039f9bbc8f519a34937cdc913844b"
+  },
+  {
+    "path": "docs/hq-integration/20261204-search-filter-refresh/linux-receipts/candidate01/inputs/execution.swift",
+    "bytes": 13731,
+    "sha256": "170c63332d8c380660ba6ccf7bd5ff6e3864e1285f5bf00eedae88faafe6fa4e"
+  },
+  {
+    "path": "docs/hq-integration/20261204-search-filter-refresh/linux-receipts/candidate01/inputs/filter.swift",
+    "bytes": 14928,
+    "sha256": "58f7b72a83212b8a5baa922f9012fcdba044586ae767078d7647d2c32cda5b9a"
+  },
+  {
+    "path": "docs/hq-integration/20261204-search-filter-refresh/linux-receipts/candidate01/inputs/parent.swift",
+    "bytes": 22907,
+    "sha256": "e7b6c848b16ff3c9b2651a84ba7b2d4343a57f8bcb128992c60283dcb3a9f30d"
+  },
+  {
+    "path": "docs/hq-integration/20261204-search-filter-refresh/linux-receipts/candidate01/inputs/runner.py",
+    "bytes": 23142,
+    "sha256": "e247a5fd31ba8766b20803a609cdecd633730a11ad5f4cbf85e644bbe9613bdd"
+  },
+  {
+    "path": "docs/hq-integration/20261204-search-filter-refresh/linux-receipts/candidate01/inputs/session.swift",
+    "bytes": 38838,
+    "sha256": "5510458c0ee1d932dadd960faaee915b66aa614b261b88c6d1179f8f8553f6c8"
+  },
+  {
+    "path": "docs/hq-integration/20261204-search-filter-refresh/linux-receipts/candidate01/runtime.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "docs/hq-integration/20261204-search-filter-refresh/linux-receipts/candidate01/runtime.stdout.txt",
+    "bytes": 24,
+    "sha256": "2b0e9a226aff89a29a5f2d0547799909b2d25e66929e1d6854efa20bf7acb65f"
+  },
+  {
+    "path": "docs/hq-integration/20261204-search-filter-refresh/linux-receipts/candidate01/version.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "docs/hq-integration/20261204-search-filter-refresh/linux-receipts/candidate01/version.stdout.txt",
+    "bytes": 75,
+    "sha256": "5795b7899972e970dc6ab30bfb7bcedffd3a947b80f839df0e5c4cf3e7bd1193"
+  }
+]

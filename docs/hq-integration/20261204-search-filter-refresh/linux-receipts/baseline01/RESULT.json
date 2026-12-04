@@ -1,0 +1,54 @@
+{
+  "hostname": "development-server",
+  "platform": "Linux-7.0.0-1018-gcp-x86_64-with-glibc2.39",
+  "python": "/usr/bin/python3",
+  "runnerSHA256": "e247a5fd31ba8766b20803a609cdecd633730a11ad5f4cbf85e644bbe9613bdd",
+  "compiler": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+  "compilerResolvedPath": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift-driver",
+  "compilerSHA256": "af1677fded5375ea13562c192426a847958228870ba4a26648d7f79086da835e",
+  "generatedSHA256": "71f9a9a916753a69a2c98ce281ff4c3f15bee30a70ec9bb67673515093fd4c03",
+  "version": {
+    "argv": [
+      "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+      "--version"
+    ],
+    "exit": 0,
+    "seconds": 0.9556343629956245,
+    "stdoutSHA256": "5795b7899972e970dc6ab30bfb7bcedffd3a947b80f839df0e5c4cf3e7bd1193",
+    "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "compile": {
+    "argv": [
+      "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+      "-swift-version",
+      "6",
+      "-parse-as-library",
+      "-j",
+      "1",
+      "-module-cache-path",
+      "/mnt/development/projects/evidence/otz-completion-search-filter-refresh-20261204/linux-receipts/baseline01/module-cache",
+      "/mnt/development/projects/evidence/otz-completion-search-filter-refresh-20261204/linux-receipts/baseline01/OriginalMethods.swift",
+      "-o",
+      "/mnt/development/projects/evidence/otz-completion-search-filter-refresh-20261204/linux-receipts/baseline01/original-filter-controls"
+    ],
+    "exit": 0,
+    "seconds": 7.935042402008548,
+    "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "runtime": {
+    "argv": [
+      "/mnt/development/projects/evidence/otz-completion-search-filter-refresh-20261204/linux-receipts/baseline01/original-filter-controls",
+      "/mnt/development/projects/evidence/otz-completion-search-filter-refresh-20261204/linux-receipts/baseline01/CASES.json"
+    ],
+    "exit": 1,
+    "seconds": 0.041732126963324845,
+    "stdoutSHA256": "956f687da3a37ce0aacf81a55c88d7ab1f1fd625f475007f412b8e82676c6645",
+    "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "caseCount": 59,
+  "passed": 45,
+  "failed": 14,
+  "inputHashesUnchanged": true,
+  "wrapperExit": 1
+}

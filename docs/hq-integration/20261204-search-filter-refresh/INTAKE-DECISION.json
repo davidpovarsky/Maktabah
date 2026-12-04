@@ -1,0 +1,70 @@
+{
+  "shared": "0a17860d7d27819bc0787024baf5d40d08a01c93",
+  "status": "READ_ONLY_PROPOSAL_NOT_ALLOCATED",
+  "productScope": [
+    "Source/Features/Search/iOS/iOSSearchFilterViewController.swift"
+  ],
+  "branchProposal": "otz/completion-search-filter-selection-refresh-20261204",
+  "current": {
+    "blob": "c8f8e6a86323129cbe8021784acd6569d8a70b58",
+    "method": "    func updateUIViewController(_ uiViewController: iOSSearchFilterViewController, context: Context) {\n        uiViewController.onShowBookInfo = onShowBookInfo\n        context.coordinator.onTap = onTap\n\n        let structureChanged = context.coordinator.hasChanged(trigger: updateTrigger)\n\n        if structureChanged {\n            uiViewController.selectedBookIds = viewModel.selectedBookIds\n            uiViewController.applyCategories(displayedCategories)\n        } else if uiViewController.selectedBookIds != viewModel.selectedBookIds {\n            uiViewController.selectedBookIds = viewModel.selectedBookIds\n        }\n    }\n",
+    "methodSHA256": "0bda7f5bcde05af3af6fe21b9e4f241c0aa2db518ee1df0e8e8d9dba52aba126"
+  },
+  "upstream": {
+    "repository": "bismillah-100/Maktabah",
+    "ref": "4203de5fd77beb119e5826e039be1a61325f7be0",
+    "blob": "13653841d4b2eb7715fc5cfeef66cb159ba9cecf",
+    "method": "    func updateUIViewController(_ uiViewController: iOSSearchFilterViewController, context: Context) {\n        uiViewController.onShowBookInfo = onShowBookInfo\n        context.coordinator.onTap = onTap\n\n        let structureChanged = context.coordinator.hasChanged(trigger: updateTrigger)\n\n        if structureChanged {\n            uiViewController.selectedBookIds = viewModel.selectedBookIds\n            uiViewController.applyCategories(displayedCategories)\n        } else if uiViewController.selectedBookIds != viewModel.selectedBookIds {\n            uiViewController.selectedBookIds = viewModel.selectedBookIds\n        }\n    }\n",
+    "methodSHA256": "0bda7f5bcde05af3af6fe21b9e4f241c0aa2db518ee1df0e8e8d9dba52aba126"
+  },
+  "caller": {
+    "path": "Source/UI/iOS/Views/iPadLayout.swift",
+    "blob": "c8dfca5f276c595974048001876b16ec08c7657a",
+    "body": "    private var searchSidebarContent: some View {\n        NavigationStack {\n            ZStack {\n                Color.appBackground.ignoresSafeArea()\n                SearchFilterUIKitView(\n                    viewModel: bManager.searchViewModel,\n                    displayedCategories: bManager.searchViewModel.displayedCategories,\n                    updateTrigger: bManager.searchViewModel.updateTrigger,\n                    onTap: {}\n                )\n                .themeTint()\n            }\n            .navigationTitle(String(localized: \"search.filterByBooksTitle\"))\n            .navigationBarTitleDisplayMode(.inline)\n            .searchable(\n                text: $bManager.searchViewModel.filterText,\n                placement: .navigationBarDrawer(displayMode: .always),\n                prompt: String(localized: \"Search Book\")\n            )\n            .toolbarBackground(Color.appBackground, for: .navigationBar)\n            .toolbarBackground(.visible, for: .navigationBar)\n            .toolbar {\n                ToolbarItem(placement: .topBarTrailing) {\n                    if !bManager.unifiedSearchSession.selectedBookIds.isEmpty {\n                        Button(String(localized: \"Clear All\")) {\n                            bManager.unifiedSearchSession.clearFilter()\n                        }\n                    }\n                }\n            }\n        }\n    }\n"
+  },
+  "session": {
+    "path": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+    "blob": "e4b01799608ac986fc52320ce78f0179b1aa2a0c",
+    "body": "    func clearFilter() {\n        selectedBookIds.removeAll()\n        searchViewModel?.setSelectedBooks([])\n    }\n"
+  },
+  "setter": {
+    "path": "Source/Features/Search/ViewModel/Extensions/Search+Execution.swift",
+    "blob": "1c6b30f04d90b3f883ffcfe6249de1d522d32d07",
+    "body": "    func setSelectedBooks(_ bookIds: Set<Int>) {\n        selectedBookIds = bookIds\n    }\n"
+  },
+  "base": {
+    "path": "Source/UI/iOS/Views/Common/BaseHierarchicalListViewController.swift",
+    "blob": "8353ec080aa9352c26356da787d39f5d00108966",
+    "body": "    func reconfigureItems(_ items: [ItemType]) {\n        guard isViewLoaded, dataSource != nil else { return }\n        let validItems = items.compactMap { item -> ItemType? in\n            guard dataSource.indexPath(for: item) != nil else { return nil }\n            return item\n        }\n        guard !validItems.isEmpty else { return }\n        var snapshot = dataSource.snapshot()\n        snapshot.reconfigureItems(validItems)\n        dataSource.apply(snapshot, animatingDifferences: false)\n    }\n"
+  },
+  "parent": {
+    "path": "Source/UI/iOS/Views/Common/iOSHierarchicalCollectionViewController.swift",
+    "blob": "807c719d796b5f6cbbae67bc0021e449bf539197"
+  },
+  "provenance": "MODIFIED_UPSTREAM file; allocated candidate method remains byte-identical to maintained upstream; new refresh not an upstream backport.",
+  "asana": [
+    "1220546245946205",
+    "1221075583891406"
+  ],
+  "ownershipReceipt": "OWNERSHIP-20261204T104654.json",
+  "ownershipJoin": "OWNERSHIP-REPOSITORY-JOIN.json",
+  "siblingClearance": {
+    "reader": "No current or queued iOSSearchFilterViewController.swift or SearchFilterUIKitView; History+Core read-only intake.",
+    "documents": "No current or queued controller/wrapper; AnnotationEditorPreferences read-only intake."
+  },
+  "primaryAPI": "https://developer.apple.com/documentation/uikit/nsdiffabledatasourcesnapshot-swift.struct/reconfigureitems(_:)",
+  "testBoundary": "Proposed verbatim original update/hasChanged/selection declaration/base reconfigureItems/clearFilter/setSelectedBooks component with declared in-memory Context/model/snapshot/indexPath/apply receivers; no UIKit rendering, actual SwiftUI lifecycle, full App/engine/DB/native campaign execution.",
+  "expected": "After actual sidebar Clear All with unchanged category trigger, update the same controller selection before requesting current snapshot IDs through existing reconfigureItems. No category structural apply or selection callback; unchanged selection remains no-op; changed trigger retains original structure path; original base guard filters stale IDs.",
+  "at": "2026-12-04T10:53:09.773667+00:00",
+  "upstreamMethodExact": true,
+  "wave3": {
+    "ref": "2135f160a1989da2f9bff2b20c39d15aa0dd4120",
+    "blob": "a5066b010668c0981254748145ff564b493cf0b1",
+    "methodExact": true
+  },
+  "qualificationNotes": [
+    "Initial read-only git grep wrapper timed out; exact own git process tree was identified and terminated. No peer process touched. No source conclusion from that attempt.",
+    "Ownership transport timed out while same root subprocess continued; complete471338B receipt was read from own evidence after completion, and exact wrapper terminal subsequently verified. No scan restart.",
+    "Initial repository-classification regex was wrong and remains unqualified; v2 and final join correct metadata only. Mixed-remote Maktabah source trees remain included."
+  ]
+}

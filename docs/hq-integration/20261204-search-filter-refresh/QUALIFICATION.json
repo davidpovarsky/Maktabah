@@ -1,0 +1,45 @@
+{
+  "at": "2026-12-04T11:09:16.450505+00:00",
+  "decision": "PASS for allocated original-method dispatch/state component; no full UIKit or Native acceptance",
+  "pairSHA256": "42f95aea43add9b5383bcec93ab18dd77f7f201383d0e94de17dcb0634fd040f",
+  "product": "Source/Features/Search/iOS/iOSSearchFilterViewController.swift",
+  "productSHA256": "58f7b72a83212b8a5baa922f9012fcdba044586ae767078d7647d2c32cda5b9a",
+  "runner": "Tests/HQ/search/SearchFilterSelectionRefreshTests.py",
+  "runnerSHA256": "e247a5fd31ba8766b20803a609cdecd633730a11ad5f4cbf85e644bbe9613bdd",
+  "actualRegression": "Existing visible sidebar external Clear All changes selection without structure trigger; original selection-only branch did not request existing item refresh",
+  "fix": "After assigning selectedBookIds, pass current snapshot identifiers to original guarded reconfigureItems",
+  "preserved": [
+    "modal branch and lifetime fix",
+    "structure-change apply path",
+    "equal-selection no-op",
+    "callback replacement",
+    "no onSelectionChanged feedback",
+    "original parent guard and index-path validity filtering",
+    "all source outside allocated two-line branch"
+  ],
+  "productDiffCheckExit": 0,
+  "sources": {
+    "upstreamRepository": "bismillah-100/Maktabah",
+    "upstreamRef": "4203de5fd77beb119e5826e039be1a61325f7be0",
+    "upstreamBlob": "13653841d4b2eb7715fc5cfeef66cb159ba9cecf",
+    "classification": "UPSTREAM_OWNED; existing downstream additions preserved; minimal original wrapper bug fix, not an upstream backport",
+    "actualCaller": "Source/UI/iOS/Views/iPadLayout.swift searchSidebarContent",
+    "existingPrimitive": "Source/UI/iOS/Views/Common/BaseHierarchicalListViewController.swift reconfigureItems",
+    "primaryAPIReference": "https://developer.apple.com/documentation/uikit/nsdiffabledatasourcesnapshot-swift.struct/reconfigureitems(_:)"
+  },
+  "allocation": {
+    "rootStory": "1221163451021359",
+    "workerACK": "1221163735923290",
+    "task": "1220546245946205",
+    "ownershipSHA256": "eedaf47b6bbc39ac93d20228c00e117e1814b7598056fe2edd7ca205fe43a198",
+    "repositoryJoinSHA256": "c80749fb1a4980cb007bc8426e6a0a3461a5c9f9f795bc7f62effff50aa733f9",
+    "staleRowsNeverTreatedAsVacancy": true
+  },
+  "noClaims": [
+    "UIKit rendering",
+    "SwiftUI representable lifecycle",
+    "Native/App acceptance",
+    "engine/database/corpus",
+    "performance comparison"
+  ]
+}
