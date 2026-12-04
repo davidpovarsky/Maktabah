@@ -1,0 +1,49 @@
+{
+  "base": "877845cfb528f0681daf3d2273968db26a2cf31f",
+  "branch": "otz/completion-search-filter-visibility-20261204",
+  "product": "Source/ChavrusaText/Search/UI/GlobalSearchResultsHeader.swift",
+  "originalSHA256": "fc6cd46b1e4254ce085185b4fcd6dec26c3f8bee231935430ce1155012cbf3aa",
+  "originalBlob": "f344cd93d59db08421eaef6759d6cfb704eedf4c",
+  "candidateSHA256": "5197130122c34523b886f19b1beb66b0e30ff4fa95e3ec023f660b8b90327a9e",
+  "allocation": {
+    "asanaTask": "1220546245946205",
+    "rootStory": "1221172150294242",
+    "workerAcknowledgement": "1221172147050223",
+    "rootAllocationReceiptSHA256": "11bc982973af14e5b91bc09d21437dc9feec0f3f67fb6e4b4a5c14cbf9674ce8",
+    "time": "2026-12-04T15:29:11Z"
+  },
+  "ownership": {
+    "intakeDirectory": "/mnt/development/projects/evidence/otz-completion-search-filter-visibility-intake-20261204",
+    "proposalSHA256": "00e1dcdcb456dea3ffeaa62fcc515e6ded65ca5e3152c27e71c28a7c0d7f2e80",
+    "first216ContextsSHA256": "c7f4ba7740948276750f4d8ba94ea71e51d287b38a6e7497c38cb1652792efdf",
+    "supplement43SHA256": "4ee3642d7f7ec268ba43e93f22903319f4d4ed42ce506eb5da1e1dbd89a40366",
+    "joinedContexts": 259,
+    "lastRootDirectHeartbeat": "2026-12-04T15:25:53Z",
+    "directHeartbeat": {
+      "files": 986,
+      "relatedRecords": 231,
+      "errors": 0
+    },
+    "exceptions": "17 historical metadata errors, missing linked paths and nine stripped/sparse diagnostic states explicitly retained. Active original scopes reconciled as occupied and disjoint; no vacancy inferred from age, errors or absent files.",
+    "siblingExclusions": "Reader Library author pagination and Docs batch tag update scopes disjoint; no current header writer."
+  },
+  "provenance": {
+    "classification": "Downstream ChavrusaText original file; not an upstream backport",
+    "introduced": "bf5e119a833c973e240f0b50e8e3fc3e15d783b1",
+    "laterSourceChange": "da1838d8ccf1a9171fe3c3b37ba9e23ea546f1cc",
+    "maintainedUpstream": "bismillah-100/Maktabah@4203de5fd77beb119e5826e039be1a61325f7be0",
+    "maintainedUpstreamExactPath": "404 at original read",
+    "oldBlobCompared": "b310ecc3b2ad680a0c25f5c8c4ced5bd2a3560ee"
+  },
+  "reachableRoute": {
+    "source": "Original iOSMainView retains navigationManager; original iPad/iPhone SearchModeView routes use its retained unifiedSearchSession; GlobalSearchContent results mount this header, whose initial local state may differ from retained filter text.",
+    "qualification": "Source-defined header reconstruction with retained session. Actual adaptive-layout/App execution not run. Not every iPad resize changes layout: existing faithful-reader condition can retain iPad layout. Query-type-then-undo was rejected as a route because original configurationDidChange latches invalidation."
+  },
+  "preparation": {
+    "canonicalReceiptSHA256": "a594e757390072e145f880b17a389716020ed61ce46ecfcae419294101ee0173",
+    "initialCloneFailure": "Own shared clone from frozen partial checkout failed on a missing promised blob; readback proved no surviving new checkout. Original source checkout untouched.",
+    "recovery": "New own exact-base shallow/blob-filtered GitHub clone using existing authorized account; no shared Git trust, credentials or permission changes."
+  },
+  "scopeCarry": "Changes to the original header alter whole application source tuples; retained earlier App/native receipts remain attributed to their original inputs. This packet qualifies only its declared original-header component.",
+  "transport": "Exact native archive was read through the already-authorized Sentinel route in twelve verified chunks. An issued temporary download link returned HTTP403/error1010 before any GCP file write; no identity/header/access change attempted."
+}

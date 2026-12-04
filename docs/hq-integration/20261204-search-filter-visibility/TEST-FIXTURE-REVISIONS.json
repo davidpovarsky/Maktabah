@@ -1,0 +1,55 @@
+{
+  "trace02": {
+    "at": "2026-12-04T15:55:54.353383+00:00",
+    "before": "7df9c8e69c9dfb2a8f386aabdfffe621defd0292e8a38794382805bfa3ee7ce3",
+    "after": "efd04bd0769406f4568fd057016f153993cd4424b43dee3cc03edc2ca266e2e7",
+    "reason": "Baseline01 compiled0 but ran0product/21of22qualification: post-drain trace included an actual later TextField equal-value binding echo. Retain it unqualified and retain248B auxiliary XPC stderr. No safety condition, product oracle or source changed.",
+    "change": "Snapshot exact synchronous original-action trace immediately at return, before RunLoop; keep complete chronological hook/request timeline and per-invocation synchronous/post-drain traces.",
+    "neverExecutedDraft": "0c215c06070b383740c3ad117b556e0856f4e70cdc710297b3f3be0491d17c95 added synchronous capture but final pre-execution refinement also retains full invocation chronology.",
+    "fixedCounts": {
+      "product": 87,
+      "qualification": 22
+    },
+    "prepareExit": 0,
+    "prepareStdout": "{\"preparedOnly\": true, \"nativeRuns\": 0, \"productChecks\": 0, \"out\": \"/mnt/development/projects/evidence/otz-completion-search-filter-visibility-29cba681/baseline-prepared02\", \"manifest\": \"6ce1ed759ff7677a0639b8f12282f5b75de1fb8ba67fc74d3e5a3236cb15fd53\"}\n",
+    "prepareStderr": ""
+  },
+  "witness03": {
+    "at": 1796400296.7095444,
+    "fromRunnerSHA256": "efd04bd0769406f4568fd057016f153993cd4424b43dee3cc03edc2ca266e2e7",
+    "toRunnerSHA256": "f0696fd97cd66c99614dff72ea2db84d7ecf492564c8e6309a0bf12b39c01cd7",
+    "productSHA256": "fc6cd46b1e4254ce085185b4fcd6dec26c3f8bee231935430ce1155012cbf3aa",
+    "productStillOriginal": true,
+    "reason": "Baseline02 raw 63/24+22 is unqualified: a late retired native witness overwrote the latest-created witness snapshot. No product changes.",
+    "boundary": "Added a test-only per-header stable @State UUID, carried only to passive receivers and original-return-unchanged action/label probes. Latest actually-created native witness selects instance; old/new snapshots, creation/capture events, field sets and all chronology retained. No probe changes original state or algorithm.",
+    "originalProductInventory": 87,
+    "newQualificationInventory": 26,
+    "newQualificationNames": [
+      "host.remount.current-receiver",
+      "host.remount.fresh-local-state",
+      "host.remount.current-actions",
+      "host.remount.current-field"
+    ],
+    "expectedProductOraclesChanged": false,
+    "unqualifiedPriorPhases": [
+      "baseline01",
+      "baseline02"
+    ],
+    "nativeRunsThisStep": 0
+  },
+  "qualifiedRunner": "f0696fd97cd66c99614dff72ea2db84d7ecf492564c8e6309a0bf12b39c01cd7",
+  "qualifiedPhases": [
+    "baseline03",
+    "candidate01"
+  ],
+  "unqualifiedPhases": [
+    "baseline01",
+    "baseline02"
+  ],
+  "unexecutedIntermediateDrafts": [
+    "0c215c06070b383740c3ad117b556e0856f4e70cdc710297b3f3be0491d17c95",
+    "5bf9307a5d61f9c40c65d38e27f48c37d27981b53e71db74ada6b1b30ce10ef5",
+    "ee5eeafc908bf7c29a384d9f59a5b3de2ed406ca70c34aeab02fed56b059efd1"
+  ],
+  "note": "These intermediate local drafts were never staged/executed. Final87 product expected values preserved,26 qualification names independently frozen."
+}
