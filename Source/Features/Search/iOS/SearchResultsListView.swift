@@ -127,9 +127,7 @@ struct SearchResultsListView: View {
                         #endif
                     }
                     Button(String(localized: "Copy with source", defaultValue: "העתק עם מקור"), systemImage: "text.quote") {
-                        let source = item.bookTitle
-                        let body = item.attributedText.string
-                        let combined = [body, source].filter { !$0.isEmpty }.joined(separator: "\n")
+                        let combined = item.formatForClipboard()
                         #if canImport(UIKit)
                         UIPasteboard.general.string = combined
                         #endif
