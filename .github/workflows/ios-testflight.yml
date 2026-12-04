@@ -1357,6 +1357,8 @@ jobs:
             --bundle-id "$APP_BUNDLE_ID" \
             --version "1.0.0" \
             --build-number "$BUILD_NUMBER" \
+            --internal-group-id 04958ecd-edac-4820-b277-8cc626e1ff64 \
+            --require-group-build-relationship \
             --timeout-seconds 5400 \
             --interval-seconds 30 \
             --output "$result"

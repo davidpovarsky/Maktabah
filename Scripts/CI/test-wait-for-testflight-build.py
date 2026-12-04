@@ -267,6 +267,23 @@ class ExitReceipts(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertEqual(receipt["internalGroup"]["access"], "ALL_BUILDS")
 
+    def test_required_membership_checks_the_all_builds_group_list(self):
+        api = FixtureClient()
+        api.group["attributes"]["hasAccessToAllBuilds"] = True
+        result = MOD.query(api, BUNDLE, VERSION, NUMBER, internal_group_id=GROUP,
+                           require_group_build_relationship=True)
+        self.assertEqual(result["verificationState"], "VERIFIED")
+        self.assertIs(result["internalGroup"]["buildListed"], True)
+
+    def test_required_membership_waits_for_the_all_builds_group_list(self):
+        api = FixtureClient()
+        api.group["attributes"]["hasAccessToAllBuilds"] = True
+        api.members = [{"data": []}]
+        result = MOD.query(api, BUNDLE, VERSION, NUMBER, internal_group_id=GROUP,
+                           require_group_build_relationship=True)
+        self.assertEqual(result["verificationState"], "WAITING_FOR_INTERNAL_GROUP")
+        self.assertIs(result["internalGroup"]["buildListed"], False)
+
     def test_wrong_group_app_or_external_group_never_passes(self):
         mutations = [
             lambda row: row.update(id="another-group"),
