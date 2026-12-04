@@ -1,0 +1,14 @@
+{
+  "label": "candidate",
+  "compile_exit": 0,
+  "inputs_sha256": "f8d28faa944177557d8b8d409683208bccbd8f7c1f971809df04d4407b0eebc2",
+  "compile_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "run_exit": 0,
+  "executable_sha256": "d3be0577d868de1419256042245c4a77d88a44243b9b924c9aa03161059916db",
+  "run_sha256": "9c5018a5ac3d0888db9f5f694095b2f4b03c4794f414ff14b6ec4bfd63b432e7",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "passed": 32,
+  "failed": 0,
+  "failed_checks": [],
+  "test_state": "EXECUTED_PASS"
+}

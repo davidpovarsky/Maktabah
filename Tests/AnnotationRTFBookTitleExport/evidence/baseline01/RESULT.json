@@ -1,0 +1,25 @@
+{
+  "label": "baseline",
+  "compile_exit": 0,
+  "inputs_sha256": "43d6817fedd8c8f464bf337d6eeed48eb97b82fe3a05e2db80b22488a1a9d81f",
+  "compile_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "run_exit": 1,
+  "executable_sha256": "b103a28ee968924b2451635bdd8c0c6d4cb9c82020e0c7160779240a175af590",
+  "run_sha256": "9c78779a55cff2764f085d2973627d9ce0e5c5c47c2bd9644a5285324ee671d8",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "passed": 22,
+  "failed": 10,
+  "failed_checks": [
+    "qualified-sefaria-cached.title",
+    "qualified-sefaria-work-key.title",
+    "qualified-embedded-cached.title",
+    "qualified-otzaria-prefixed-id.title",
+    "qualified-otzaria-numeric-id.title",
+    "legacy-surrogate-cached-title.title",
+    "legacy-surrogate-work-key.title",
+    "qualified-source-wins-legacy-id-collision.title",
+    "missing-positive-source-fallback.title",
+    "missing-negative-source-fallback.title"
+  ],
+  "test_state": "EXECUTED_FAIL"
+}

@@ -1,0 +1,90 @@
+{
+  "label": "candidate",
+  "at": "2026-12-04T05:44:45.401321+00:00",
+  "toolchain": "swift-driver version: 1.168.6 Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "xcode": "Xcode 27.0\nBuild version 27A266a",
+  "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+  "target": "arm64-apple-macosx15.0",
+  "sources": [
+    {
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationRTFExporter.swift",
+      "sha256": "19de11c2e4d3b6369af042969b88e4a6c0caf79adad16181927052a019ec4702",
+      "bytes": 5173,
+      "kind": "complete-original-production-file"
+    },
+    {
+      "path": "Source/Features/Annotations/Models/Annotation.swift",
+      "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7",
+      "bytes": 1580,
+      "kind": "complete-original-production-file"
+    },
+    {
+      "path": "Source/Features/Annotations/Models/AnnotationNode.swift",
+      "sha256": "1c73ff3edbc122af24050ecc088d7142c85d886547336167375bfd4d26e48392",
+      "bytes": 4413,
+      "kind": "complete-original-production-file"
+    },
+    {
+      "path": "Source/LibraryBackend/Annotations/Annotation+LibraryResolution.swift",
+      "sha256": "58f3be9e7e1d5b9291236bbda7dd51c6aaac47664816e7c9d784833830862f55",
+      "bytes": 4968,
+      "kind": "complete-original-production-file"
+    },
+    {
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "bytes": 32419,
+      "kind": "complete-original-production-file"
+    },
+    {
+      "path": "Source/Extensions/Date+Formatting.swift",
+      "sha256": "d415bd98ff4e683c052b260a678616a1056360fb0950ea8602866bb58d9181c6",
+      "bytes": 683,
+      "kind": "complete-original-production-file"
+    },
+    {
+      "path": "Source/Extensions/PlatformColor+Hex.swift",
+      "sha256": "3ba047ea1d78e5293b3856f755b522bdacdfca90e7797e0644c06f5584b1dc06",
+      "bytes": 2543,
+      "kind": "complete-original-production-file"
+    },
+    {
+      "path": "Tests/AnnotationRTFBookTitleExport/MetadataBoundaries.swift",
+      "sha256": "fdeaf22e3e402eaff4e21b2ca6e65c26b02f25943237a999bb8eb07f69f3ffe7",
+      "bytes": 2400,
+      "kind": "declared-test-boundary"
+    },
+    {
+      "path": "Tests/AnnotationRTFBookTitleExport/Cases.swift",
+      "sha256": "43f6a462daf842ba72b0594558b8d55f0f911c19a00f8e104ec91c67cf650c32",
+      "bytes": 8377,
+      "kind": "test-cases"
+    }
+  ],
+  "command": [
+    "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    "-swift-version",
+    "6",
+    "-parse-as-library",
+    "-j",
+    "1",
+    "-sdk",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+    "-target",
+    "arm64-apple-macosx15.0",
+    "-module-cache-path",
+    "/Users/m1/validation/otz-completion-annotation-rtf-title-29cba681/candidate01/module-cache",
+    "/Users/m1/validation/otz-completion-annotation-rtf-title-29cba681/candidate01/inputs/Source/Features/Annotations/macOS/OutlineView/AnnotationRTFExporter.swift",
+    "/Users/m1/validation/otz-completion-annotation-rtf-title-29cba681/candidate01/inputs/Source/Features/Annotations/Models/Annotation.swift",
+    "/Users/m1/validation/otz-completion-annotation-rtf-title-29cba681/candidate01/inputs/Source/Features/Annotations/Models/AnnotationNode.swift",
+    "/Users/m1/validation/otz-completion-annotation-rtf-title-29cba681/candidate01/inputs/Source/LibraryBackend/Annotations/Annotation+LibraryResolution.swift",
+    "/Users/m1/validation/otz-completion-annotation-rtf-title-29cba681/candidate01/inputs/Source/LibraryBackend/LibraryBackendModels.swift",
+    "/Users/m1/validation/otz-completion-annotation-rtf-title-29cba681/candidate01/inputs/Source/Extensions/Date+Formatting.swift",
+    "/Users/m1/validation/otz-completion-annotation-rtf-title-29cba681/candidate01/inputs/Source/Extensions/PlatformColor+Hex.swift",
+    "/Users/m1/validation/otz-completion-annotation-rtf-title-29cba681/candidate01/inputs/Tests/MetadataBoundaries.swift",
+    "/Users/m1/validation/otz-completion-annotation-rtf-title-29cba681/candidate01/inputs/Tests/Cases.swift",
+    "-o",
+    "/Users/m1/validation/otz-completion-annotation-rtf-title-29cba681/candidate01/RTFBookTitleCases"
+  ],
+  "scope": "Seven complete original production files; actual AppKit exporter and native RTF decode; in-memory read-only metadata ports. No database, UserDefaults, SDK, package resolution, App or UI execution."
+}

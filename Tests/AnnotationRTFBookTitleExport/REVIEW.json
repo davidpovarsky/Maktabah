@@ -1,0 +1,156 @@
+{
+  "scope": "Original macOS annotation RTF book title integration",
+  "base": "8aa65263ab2d903798e36c7d353e766ad4fda128",
+  "base_tree": "ec3f3cce2bc2813b933abed5ddff98806e21536e",
+  "branch": "otz/completion-annotation-rtf-title-20261204",
+  "upstream": {
+    "repository": "bismillah-100/Maktabah",
+    "branch": "main",
+    "sha": "4203de5fd77beb119e5826e039be1a61325f7be0",
+    "exporter_blob": "a74c9ded9b86bc6c8c06cf0bbe49398acf545017"
+  },
+  "product": {
+    "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationRTFExporter.swift",
+    "classification": "UPSTREAM_OWNED minimal existing-helper hookup",
+    "baseline_sha256": "96802c192a8416aed4c31b1c980bd5e0562c9f73d41362c10c36c001c2722531",
+    "candidate_sha256": "19de11c2e4d3b6369af042969b88e4a6c0caf79adad16181927052a019ec4702",
+    "candidate_blob": "073b5ba558af651b1929a3ffe17970284d520248",
+    "lines_added": 1,
+    "lines_removed": 1
+  },
+  "native": {
+    "baseline_job": "job_d00424995936",
+    "candidate_job": "job_31e9a90f70ac",
+    "baseline": {
+      "label": "baseline",
+      "compile_exit": 0,
+      "inputs_sha256": "43d6817fedd8c8f464bf337d6eeed48eb97b82fe3a05e2db80b22488a1a9d81f",
+      "compile_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "run_exit": 1,
+      "executable_sha256": "b103a28ee968924b2451635bdd8c0c6d4cb9c82020e0c7160779240a175af590",
+      "run_sha256": "9c78779a55cff2764f085d2973627d9ce0e5c5c47c2bd9644a5285324ee671d8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": 22,
+      "failed": 10,
+      "failed_checks": [
+        "qualified-sefaria-cached.title",
+        "qualified-sefaria-work-key.title",
+        "qualified-embedded-cached.title",
+        "qualified-otzaria-prefixed-id.title",
+        "qualified-otzaria-numeric-id.title",
+        "legacy-surrogate-cached-title.title",
+        "legacy-surrogate-work-key.title",
+        "qualified-source-wins-legacy-id-collision.title",
+        "missing-positive-source-fallback.title",
+        "missing-negative-source-fallback.title"
+      ],
+      "test_state": "EXECUTED_FAIL"
+    },
+    "candidate": {
+      "label": "candidate",
+      "compile_exit": 0,
+      "inputs_sha256": "f8d28faa944177557d8b8d409683208bccbd8f7c1f971809df04d4407b0eebc2",
+      "compile_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "run_exit": 0,
+      "executable_sha256": "d3be0577d868de1419256042245c4a77d88a44243b9b924c9aa03161059916db",
+      "run_sha256": "9c5018a5ac3d0888db9f5f694095b2f4b03c4794f414ff14b6ec4bfd63b432e7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": 32,
+      "failed": 0,
+      "failed_checks": [],
+      "test_state": "EXECUTED_PASS"
+    },
+    "toolchain": "swift-driver version: 1.168.6 Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+    "xcode": "Xcode 27.0\nBuild version 27A266a",
+    "target": "arm64-apple-macosx15.0",
+    "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+    "inputs_differ": [
+      {
+        "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationRTFExporter.swift",
+        "baseline": "96802c192a8416aed4c31b1c980bd5e0562c9f73d41362c10c36c001c2722531",
+        "candidate": "19de11c2e4d3b6369af042969b88e4a6c0caf79adad16181927052a019ec4702"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "path": "baseline01/INPUTS.json",
+      "sha256": "43d6817fedd8c8f464bf337d6eeed48eb97b82fe3a05e2db80b22488a1a9d81f",
+      "bytes": 4607
+    },
+    {
+      "path": "baseline01/RESULT.json",
+      "sha256": "a7787439a82eaaf18a216d944ff715db10df53ff08c5c385e21c80dcd52dbe7d",
+      "bytes": 1026
+    },
+    {
+      "path": "baseline01/compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "baseline01/run.json",
+      "sha256": "9c78779a55cff2764f085d2973627d9ce0e5c5c47c2bd9644a5285324ee671d8",
+      "bytes": 8201
+    },
+    {
+      "path": "baseline01/run.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "candidate01/INPUTS.json",
+      "sha256": "f8d28faa944177557d8b8d409683208bccbd8f7c1f971809df04d4407b0eebc2",
+      "bytes": 4619
+    },
+    {
+      "path": "candidate01/RESULT.json",
+      "sha256": "a7fa7080a4e64f42b5cf86a59d70d5a2da9cea8ee514ed24c42f1e2bc05b4e53",
+      "bytes": 593
+    },
+    {
+      "path": "candidate01/compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "candidate01/run.json",
+      "sha256": "9c5018a5ac3d0888db9f5f694095b2f4b03c4794f414ff14b6ec4bfd63b432e7",
+      "bytes": 8308
+    },
+    {
+      "path": "candidate01/run.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ],
+  "qualification": {
+    "complete_production_files": 7,
+    "compile_inputs": 9,
+    "executed": "Full original AppKit exporter, actual RTF serialization/decode, original title-resolution body and value models",
+    "boundary_fixtures": "In-memory read-only library/registry metadata; trap-only unrelated repository/index methods; compile-only generated DateBucket localization symbols",
+    "not_executed": [
+      "database",
+      "UserDefaults",
+      "SDK",
+      "SwiftPM",
+      "App build",
+      "mounted UI",
+      "OS share sheet",
+      "physical device",
+      "filtered AnnotationImportSafety"
+    ]
+  },
+  "coordination": {
+    "conversation": "conv-29cba681280745669204bb615df8dbb9",
+    "asana_claim": "1221156415085727",
+    "heartbeat_at": 1796362843,
+    "owner_check_at": "2026-12-04T05:36:30Z",
+    "worktrees": 127,
+    "unchanged": 116,
+    "retained_old_read_failures": 9,
+    "bulk_absent_or_empty_index": 2,
+    "matching_cwd_processes": 0
+  },
+  "rollback": "Restore only the previous exporter title lookup; no persistent data/schema changes."
+}

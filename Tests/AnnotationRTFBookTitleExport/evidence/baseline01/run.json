@@ -1,0 +1,167 @@
+{
+  "checks" : [
+    {
+      "name" : "legacy-positive-book.title",
+      "observed" : "ספר בראשית — מקור ישן • الجزء: א • الصفحة: ב  -- לימוד  -- תג שני",
+      "passed" : true
+    },
+    {
+      "name" : "legacy-positive-book.roundtrip",
+      "observed" : "טקסט מקור — אבג 😀\n\"הערה מקורית\"\nספר בראשית — מקור ישן • الجزء: א • الصفحة: ב  -- לימוד  -- תג שני\nSep 13, 2020 at 12:26 PM\n\n\n\n",
+      "passed" : true
+    },
+    {
+      "name" : "qualified-sefaria-cached.title",
+      "observed" : "<Unknown Book> • الجزء: א • الصفحة: ב  -- לימוד  -- תג שני",
+      "passed" : false
+    },
+    {
+      "name" : "qualified-sefaria-cached.roundtrip",
+      "observed" : "טקסט מקור — אבג 😀\n\"הערה מקורית\"\n<Unknown Book> • الجزء: א • الصفحة: ב  -- לימוד  -- תג שני\nSep 13, 2020 at 12:26 PM\n\n\n\n",
+      "passed" : true
+    },
+    {
+      "name" : "qualified-sefaria-work-key.title",
+      "observed" : "<Unknown Book> • الجزء: א • الصفحة: ב  -- לימוד  -- תג שני",
+      "passed" : false
+    },
+    {
+      "name" : "qualified-sefaria-work-key.roundtrip",
+      "observed" : "טקסט מקור — אבג 😀\n\"הערה מקורית\"\n<Unknown Book> • الجزء: א • الصفحة: ב  -- לימוד  -- תג שני\nSep 13, 2020 at 12:26 PM\n\n\n\n",
+      "passed" : true
+    },
+    {
+      "name" : "qualified-embedded-cached.title",
+      "observed" : "<Unknown Book> • الجزء: א • الصفحة: ב  -- לימוד  -- תג שני",
+      "passed" : false
+    },
+    {
+      "name" : "qualified-embedded-cached.roundtrip",
+      "observed" : "טקסט מקור — אבג 😀\n\"הערה מקורית\"\n<Unknown Book> • الجزء: א • الصفحة: ב  -- לימוד  -- תג שני\nSep 13, 2020 at 12:26 PM\n\n\n\n",
+      "passed" : true
+    },
+    {
+      "name" : "qualified-otzaria-prefixed-id.title",
+      "observed" : "<Unknown Book> • الجزء: א • الصفحة: ב  -- לימוד  -- תג שני",
+      "passed" : false
+    },
+    {
+      "name" : "qualified-otzaria-prefixed-id.roundtrip",
+      "observed" : "טקסט מקור — אבג 😀\n\"הערה מקורית\"\n<Unknown Book> • الجزء: א • الصفحة: ב  -- לימוד  -- תג שני\nSep 13, 2020 at 12:26 PM\n\n\n\n",
+      "passed" : true
+    },
+    {
+      "name" : "qualified-otzaria-numeric-id.title",
+      "observed" : "<Unknown Book> • الجزء: א • الصفحة: ב  -- לימוד  -- תג שני",
+      "passed" : false
+    },
+    {
+      "name" : "qualified-otzaria-numeric-id.roundtrip",
+      "observed" : "טקסט מקור — אבג 😀\n\"הערה מקורית\"\n<Unknown Book> • الجزء: א • الصفحة: ב  -- לימוד  -- תג שני\nSep 13, 2020 at 12:26 PM\n\n\n\n",
+      "passed" : true
+    },
+    {
+      "name" : "legacy-surrogate-cached-title.title",
+      "observed" : "<Unknown Book> • الجزء: א • الصفحة: ב  -- לימוד  -- תג שני",
+      "passed" : false
+    },
+    {
+      "name" : "legacy-surrogate-cached-title.roundtrip",
+      "observed" : "טקסט מקור — אבג 😀\n\"הערה מקורית\"\n<Unknown Book> • الجزء: א • الصفحة: ב  -- לימוד  -- תג שני\nSep 13, 2020 at 12:26 PM\n\n\n\n",
+      "passed" : true
+    },
+    {
+      "name" : "legacy-surrogate-work-key.title",
+      "observed" : "<Unknown Book> • الجزء: א • الصفحة: ב  -- לימוד  -- תג שני",
+      "passed" : false
+    },
+    {
+      "name" : "legacy-surrogate-work-key.roundtrip",
+      "observed" : "טקסט מקור — אבג 😀\n\"הערה מקורית\"\n<Unknown Book> • الجزء: א • الصفحة: ב  -- לימוד  -- תג שני\nSep 13, 2020 at 12:26 PM\n\n\n\n",
+      "passed" : true
+    },
+    {
+      "name" : "qualified-source-wins-legacy-id-collision.title",
+      "observed" : "ספר בראשית — מקור ישן • الجزء: א • الصفحة: ב  -- לימוד  -- תג שני",
+      "passed" : false
+    },
+    {
+      "name" : "qualified-source-wins-legacy-id-collision.roundtrip",
+      "observed" : "טקסט מקור — אבג 😀\n\"הערה מקורית\"\nספר בראשית — מקור ישן • الجزء: א • الصفحة: ב  -- לימוד  -- תג שני\nSep 13, 2020 at 12:26 PM\n\n\n\n",
+      "passed" : true
+    },
+    {
+      "name" : "missing-positive-source-fallback.title",
+      "observed" : "<Unknown Book> • الجزء: א • الصفحة: ב  -- לימוד  -- תג שני",
+      "passed" : false
+    },
+    {
+      "name" : "missing-positive-source-fallback.roundtrip",
+      "observed" : "טקסט מקור — אבג 😀\n\"הערה מקורית\"\n<Unknown Book> • الجزء: א • الصفحة: ב  -- לימוד  -- תג שני\nSep 13, 2020 at 12:26 PM\n\n\n\n",
+      "passed" : true
+    },
+    {
+      "name" : "missing-negative-source-fallback.title",
+      "observed" : "<Unknown Book> • الجزء: א • الصفحة: ב  -- לימוד  -- תג שני",
+      "passed" : false
+    },
+    {
+      "name" : "missing-negative-source-fallback.roundtrip",
+      "observed" : "טקסט מקור — אבג 😀\n\"הערה מקורית\"\n<Unknown Book> • الجزء: א • الصفحة: ב  -- לימוד  -- תג שני\nSep 13, 2020 at 12:26 PM\n\n\n\n",
+      "passed" : true
+    },
+    {
+      "name" : "original-context",
+      "observed" : "טקסט מקור — אבג 😀\n\"הערה מקורית\"\nספר בראשית — מקור ישן • الجزء: א • الصفحة: ב  -- לימוד  -- תג שני\nSep 13, 2020 at 12:26 PM\n\n\n\n",
+      "passed" : true
+    },
+    {
+      "name" : "original-note",
+      "observed" : "טקסט מקור — אבג 😀\n\"הערה מקורית\"\nספר בראשית — מקור ישן • الجزء: א • الصفحة: ב  -- לימוד  -- תג שני\nSep 13, 2020 at 12:26 PM\n\n\n\n",
+      "passed" : true
+    },
+    {
+      "name" : "original-part-page-tags",
+      "observed" : "טקסט מקור — אבג 😀\n\"הערה מקורית\"\nספר בראשית — מקור ישן • الجزء: א • الصفحة: ב  -- לימוד  -- תג שני\nSep 13, 2020 at 12:26 PM\n\n\n\n",
+      "passed" : true
+    },
+    {
+      "name" : "original-trailing-spacing",
+      "observed" : "טקסט מקור — אבג 😀\n\"הערה מקורית\"\nספר בראשית — מקור ישן • الجزء: א • الصفحة: ב  -- לימוד  -- תג שני\nSep 13, 2020 at 12:26 PM\n\n\n\n",
+      "passed" : true
+    },
+    {
+      "name" : "original-rtl-style",
+      "observed" : "",
+      "passed" : true
+    },
+    {
+      "name" : "original-highlight-style",
+      "observed" : "",
+      "passed" : true
+    },
+    {
+      "name" : "original-underline-style",
+      "observed" : "",
+      "passed" : true
+    },
+    {
+      "name" : "original-optional-note",
+      "observed" : "טקסט מקור — אבג 😀\nספר בראשית — מקור ישן • الجزء: א • الصفحة: ב  -- לימוד  -- תג שני\nSep 13, 2020 at 12:26 PM\n\n\n\n",
+      "passed" : true
+    },
+    {
+      "name" : "original-tree-order",
+      "observed" : "קבוצת ספרים\nקבוצה מקורית\nטקסט מקור — אבג 😀\n\"הערה מקורית\"\nספר בראשית — מקור ישן • الجزء: א • الصفحة: ב  -- לימוד  -- תג שני\nSep 13, 2020 at 12:26 PM\n\n\n\nטקסט מקור — אבג 😀\nספר בראשית — מקור ישן • الجزء: א • الصفحة: ב  -- לימוד  -- תג שני\nSep 13, 2020 at 12:26 PM\n\n\n\n",
+      "passed" : true
+    },
+    {
+      "name" : "original-tree-annotation-count",
+      "observed" : "",
+      "passed" : true
+    }
+  ],
+  "failed" : 10,
+  "passed" : 22,
+  "scope" : "Actual AppKit RTF exporter/decode; seven complete original source files; in-memory read-only metadata ports; no database, app UI or SDK execution"
+}
