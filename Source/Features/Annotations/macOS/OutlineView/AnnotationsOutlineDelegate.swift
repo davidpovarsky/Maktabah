@@ -133,7 +133,7 @@ extension AnnotationOutlineDataSource: NSOutlineViewDelegate, NSTableViewDelegat
     func tableView(_ tableView: NSTableView, rowActionsForRow row: Int, edge: NSTableView.RowActionEdge) -> [NSTableViewRowAction] {
         guard edge == .trailing else { return [] }
 
-        let deleteAction = NSTableViewRowAction(style: .destructive, title: "Delete") { [weak self] _, _ in
+        let deleteAction = NSTableViewRowAction(style: .destructive, title: "Delete".localized) { [weak self] _, _ in
             guard let self else { return }
             deleteMenuItem.representedObject = row
             deleteItem(deleteMenuItem)

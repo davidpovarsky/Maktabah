@@ -1,0 +1,86 @@
+{
+  "at": "2026-12-04T08:42:12.785598+00:00",
+  "base": "a991b9b2172c0facbaa6241d83b1ff0b47ca4b00",
+  "baseTree": "2b3c09504452ceeaf15ef9a9e7eefe097f2a67a8",
+  "branch": "otz/completion-annotation-delete-label-20261204",
+  "scope": [
+    "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDelegate.swift"
+  ],
+  "qualification": "SOURCE-ONLY: existing localization hookup; no native/component/UI execution, no deletion/store/database/import call.",
+  "product": {
+    "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDelegate.swift",
+    "beforeBlob": "d4fdbc54ecb6f9f7c5b286bdf3111f37399a033c",
+    "afterBlob": "36e2179c2968d607104811a8145869443cb6c79c",
+    "beforeSHA256": "1638fb0ad954525c8b8007f7765fc2158db97f229633101be4c4c069f56f5046",
+    "afterSHA256": "2037fd53d8cbc5ece5434b1f3fc19094b1231dd7910d3bb95fb65ba22cb632ec",
+    "beforeBytes": 6758,
+    "afterBytes": 6768,
+    "oneReplacement": true,
+    "inverseRestoresAllOriginalBytes": true,
+    "callbackSHA256": "7fb8f307610933d4912d9e040615884eb53eb97c39fd91ab5c1c4678f051c59a",
+    "callbackUnchanged": true,
+    "callback": "{ [weak self] _, _ in\n            guard let self else { return }\n            deleteMenuItem.representedObject = row\n            deleteItem(deleteMenuItem)\n        }\n"
+  },
+  "helper": {
+    "path": "Source/Core/TextProcessing/StringExt.swift",
+    "blob": "b859125ebc4f805bebb2e0446933dfb44c7d2bc4",
+    "sha256": "abe131690c68119906c7f8c51cac97d9d1d0ab1bd5dec635c19a86f37132a0d6",
+    "exactMember": "    var localized: String {\n        Bundle.main.localizedString(forKey: self, value: nil, table: nil)\n    }\n",
+    "memberSHA256": "cad4289f84910bb8434b3e4cbfc932174f153a74f9c6c9fb3561d4a189b208aa",
+    "modified": false
+  },
+  "catalog": {
+    "path": "Source/Localizable.xcstrings",
+    "blob": "0cb596072ff7ee5be52573de0184a1f235296856",
+    "sha256": "196076e7dd1982a6ca5095dd6e7addeabfbdc4496b584101871ae578115c9e19",
+    "sourceLanguage": "en",
+    "keys": 818,
+    "existingKey": "Delete",
+    "existingLocalizations": {
+      "ar": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "حذف"
+        }
+      },
+      "id": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Hapus"
+        }
+      },
+      "he": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "מחק"
+        }
+      }
+    },
+    "modified": false,
+    "newTranslation": false
+  },
+  "preserved": [
+    "row action callback",
+    "destructive style",
+    "icon and symbol configuration",
+    "row eligibility",
+    "all bytes outside one title expression",
+    "existing catalog/helper",
+    "all other owners"
+  ],
+  "ownership": {
+    "unionRoots": 178,
+    "physicalExactCopies": 24,
+    "clean": 168,
+    "retainedExceptions": 10,
+    "processes": 0,
+    "receipt": "ADDITIONAL-OWNERSHIP-20261204T083824.json",
+    "sha256": "45165c7707d606e46835b085c24c7c7e44d6a6b8bf57188e9f0948097da76a34",
+    "originalScanSHA256": "9fa7505a319c11b3b250a9ae18e729bf4cca6e48aa501dc382d7eb5e86d383d7",
+    "AsanaClaim": "1221160297985605",
+    "rootFreshAsanaHeartbeat": "08:39-08:40 UTC",
+    "readerExactPathClearance": true
+  },
+  "tests": "No new literal-mirroring tests or native run; original resource/helper/source contract reviewed. Broader Hebrew/RTL/UI/App acceptance stays open.",
+  "rollback": "Revert only the one title expression; no data or migration is involved."
+}
