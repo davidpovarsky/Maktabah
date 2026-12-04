@@ -1,0 +1,27 @@
+{
+  "started": "2026-12-04T11:03:03.837630+00:00",
+  "ended": "2026-12-04T11:03:13.299704+00:00",
+  "argv": [
+    "nice",
+    "-n",
+    "10",
+    "runuser",
+    "-u",
+    "ubuntu",
+    "--",
+    "/usr/bin/python3",
+    "/mnt/development/projects/worktrees/Maktabah-otz-completion-search-filter-refresh-20261204/Tests/HQ/search/SearchFilterSelectionRefreshTests.py",
+    "--repo",
+    "/mnt/development/projects/worktrees/Maktabah-otz-completion-search-filter-refresh-20261204",
+    "--output",
+    "/mnt/development/projects/evidence/otz-completion-search-filter-refresh-20261204/linux-receipts/baseline01",
+    "--swiftc",
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc"
+  ],
+  "exit": 1,
+  "stdout": "{\"output\": \"/mnt/development/projects/evidence/otz-completion-search-filter-refresh-20261204/linux-receipts/baseline01\", \"compileExit\": 0, \"runtimeExit\": 1, \"passed\": 45, \"failed\": 14, \"wrapperExit\": 1}\n",
+  "stderr": "",
+  "runnerSHA256": "e247a5fd31ba8766b20803a609cdecd633730a11ad5f4cbf85e644bbe9613bdd",
+  "productSHA256": "8f87f5f0b2a25fe212a0b1cee6d414dfb8929439e870b08e399af679bb99538f",
+  "resultExists": true
+}

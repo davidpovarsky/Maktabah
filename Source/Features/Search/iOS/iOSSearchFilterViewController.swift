@@ -230,6 +230,8 @@ struct SearchFilterUIKitView: UIViewControllerRepresentable {
             uiViewController.applyCategories(displayedCategories)
         } else if uiViewController.selectedBookIds != viewModel.selectedBookIds {
             uiViewController.selectedBookIds = viewModel.selectedBookIds
+            let snapshot = uiViewController.dataSource.snapshot()
+            uiViewController.reconfigureItems(snapshot.itemIdentifiers)
         }
     }
 

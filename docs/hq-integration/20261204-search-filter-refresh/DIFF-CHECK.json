@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-04T11:10:53.419368+00:00",
+  "wholeStagedTree": {
+    "exit": 2,
+    "stdout": "docs/hq-integration/20261204-search-filter-refresh/PRODUCT.patch:13: trailing whitespace.\n+ \ndocs/hq-integration/20261204-search-filter-refresh/PRODUCT.patch:13: new blank line at EOF.\ndocs/hq-integration/20261204-search-filter-refresh/linux-receipts/baseline01/inputs/session.swift:892: new blank line at EOF.\ndocs/hq-integration/20261204-search-filter-refresh/linux-receipts/candidate01/inputs/session.swift:892: new blank line at EOF.\n",
+    "stderr": ""
+  },
+  "productOnly": {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "decision": "Preserve exact raw source/patch evidence bytes. Diagnostics are only retained patch context whitespace and unchanged original session.swift EOF, not product or harness whitespace."
+}

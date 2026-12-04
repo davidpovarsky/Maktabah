@@ -1,0 +1,147 @@
+{
+  "at": "2026-12-04T11:09:16.450505+00:00",
+  "base": "0a17860d7d27819bc0787024baf5d40d08a01c93",
+  "branch": "otz/completion-search-filter-refresh-20261204",
+  "scope": "Original dispatch/state methods, memory-only UI receivers; Linux component only",
+  "caseCount": 59,
+  "orderedNamesAndExpectedValuesIdentical": true,
+  "sameHostInterpreterCompilerAndRunner": true,
+  "sameVersionOutput": true,
+  "changedInputKeys": [
+    "filter"
+  ],
+  "changedExtractionKeys": [
+    "update"
+  ],
+  "generatedSwiftDiffIsExactlyProductAddition": true,
+  "productInverseExact": true,
+  "allRetainedInputsAndLogsRehashed": true,
+  "currentProductAndAllInputsMatchCandidate": true,
+  "phases": {
+    "baseline01": {
+      "passed": 45,
+      "failed": 14,
+      "compileExit": 0,
+      "runtimeExit": 1,
+      "wrapperExit": 1,
+      "groups": {
+        "clear": {
+          "passed": 8,
+          "failed": 6
+        },
+        "equal": {
+          "passed": 4,
+          "failed": 0
+        },
+        "replace": {
+          "passed": 3,
+          "failed": 6
+        },
+        "structure": {
+          "passed": 7,
+          "failed": 0
+        },
+        "set_equal": {
+          "passed": 4,
+          "failed": 0
+        },
+        "callbacks": {
+          "passed": 4,
+          "failed": 0
+        },
+        "empty": {
+          "passed": 5,
+          "failed": 1
+        },
+        "stale": {
+          "passed": 4,
+          "failed": 1
+        },
+        "parent": {
+          "passed": 6,
+          "failed": 0
+        }
+      },
+      "hashes": {
+        "RESULT.json": "8b3899958d70ef21a1439780b603b4bc3aab63cf211961060a52f80eb97da6e5",
+        "INPUTS.json": "5ce77d1bc3fb069fe18b7dad167a5ca4460d9005d0bcf12012f5c7be775b065e",
+        "CASES.json": "ab9a1b92746311c88cccc2330037754903831497a114eddb402348cdb075edd2",
+        "OriginalMethods.swift": "71f9a9a916753a69a2c98ce281ff4c3f15bee30a70ec9bb67673515093fd4c03"
+      }
+    },
+    "candidate01": {
+      "passed": 59,
+      "failed": 0,
+      "compileExit": 0,
+      "runtimeExit": 0,
+      "wrapperExit": 0,
+      "groups": {
+        "clear": {
+          "passed": 14,
+          "failed": 0
+        },
+        "equal": {
+          "passed": 4,
+          "failed": 0
+        },
+        "replace": {
+          "passed": 9,
+          "failed": 0
+        },
+        "structure": {
+          "passed": 7,
+          "failed": 0
+        },
+        "set_equal": {
+          "passed": 4,
+          "failed": 0
+        },
+        "callbacks": {
+          "passed": 4,
+          "failed": 0
+        },
+        "empty": {
+          "passed": 6,
+          "failed": 0
+        },
+        "stale": {
+          "passed": 5,
+          "failed": 0
+        },
+        "parent": {
+          "passed": 6,
+          "failed": 0
+        }
+      },
+      "hashes": {
+        "RESULT.json": "af53c4ec7401708bb3eaaf275fe08b4bf04f536eb6281b3ca7b5516c2e12865e",
+        "INPUTS.json": "5c605375ef80fbfd4285d03390ec6b30988da80f0126898b63b544cf28d78211",
+        "CASES.json": "8422f8ac4a538825d5aef484c39333df5d4c26b3c0bad81d4431b11c7d2b8b68",
+        "OriginalMethods.swift": "f5437df07fe1883daaf98af59dce20605ffad33cc89fbef2cce919b2a8513dcb"
+      }
+    }
+  },
+  "baselineFailures": [
+    "clear.current_snapshot_ids_queried",
+    "clear.one_snapshot_apply",
+    "clear.exact_valid_ids",
+    "clear.snapshot_structure_preserved",
+    "clear.nonanimated_apply",
+    "clear.selection_published_before_apply",
+    "replace.current_snapshot_ids",
+    "replace.exact_reconfiguration",
+    "replace.one_apply",
+    "replace.two_original_snapshot_reads",
+    "replace.nonanimated_apply",
+    "replace.selection_before_apply",
+    "empty.current_snapshot_read",
+    "stale.all_current_ids_queried"
+  ],
+  "noClaims": [
+    "UIKit rendering",
+    "SwiftUI representable lifecycle",
+    "Native/App acceptance",
+    "engine/database/corpus",
+    "performance comparison"
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "at": "2026-12-04T10:57:38.895258+00:00",
+  "repo": "/mnt/development/projects/worktrees/Maktabah-otz-completion-search-filter-refresh-20261204",
+  "branch": "otz/completion-search-filter-refresh-20261204",
+  "head": "0a17860d7d27819bc0787024baf5d40d08a01c93",
+  "status": "",
+  "steps": [
+    {
+      "args": [
+        "git",
+        "init",
+        "--quiet",
+        "/mnt/development/projects/worktrees/Maktabah-otz-completion-search-filter-refresh-20261204"
+      ],
+      "exit": 0,
+      "out": "",
+      "err": ""
+    },
+    {
+      "args": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/Maktabah-otz-completion-search-filter-refresh-20261204",
+        "remote",
+        "add",
+        "origin",
+        "https://github.com/davidpovarsky/Maktabah.git"
+      ],
+      "exit": 0,
+      "out": "",
+      "err": ""
+    },
+    {
+      "args": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/Maktabah-otz-completion-search-filter-refresh-20261204",
+        "fetch",
+        "--depth=1",
+        "--filter=blob:none",
+        "origin",
+        "0a17860d7d27819bc0787024baf5d40d08a01c93"
+      ],
+      "exit": 0,
+      "out": "",
+      "err": "From https://github.com/davidpovarsky/Maktabah\n * branch            0a17860d7d27819bc0787024baf5d40d08a01c93 -> FETCH_HEAD\n"
+    },
+    {
+      "args": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/Maktabah-otz-completion-search-filter-refresh-20261204",
+        "sparse-checkout",
+        "init",
+        "--no-cone"
+      ],
+      "exit": 0,
+      "out": "",
+      "err": ""
+    },
+    {
+      "args": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/Maktabah-otz-completion-search-filter-refresh-20261204",
+        "sparse-checkout",
+        "set",
+        "--no-cone",
+        "--stdin"
+      ],
+      "exit": 0,
+      "out": "",
+      "err": ""
+    },
+    {
+      "args": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/Maktabah-otz-completion-search-filter-refresh-20261204",
+        "switch",
+        "--quiet",
+        "-c",
+        "otz/completion-search-filter-refresh-20261204",
+        "FETCH_HEAD"
+      ],
+      "exit": 0,
+      "out": "",
+      "err": ""
+    },
+    {
+      "args": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/Maktabah-otz-completion-search-filter-refresh-20261204",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "out": "0a17860d7d27819bc0787024baf5d40d08a01c93\n",
+      "err": ""
+    },
+    {
+      "args": [
+        "git",
+        "--no-optional-locks",
+        "-C",
+        "/mnt/development/projects/worktrees/Maktabah-otz-completion-search-filter-refresh-20261204",
+        "status",
+        "--porcelain=v1"
+      ],
+      "exit": 0,
+      "out": "",
+      "err": ""
+    }
+  ],
+  "files": {
+    "AGENTS.md": {
+      "bytes": 13706,
+      "sha256": "ead4e63822204a76688fda9b32a352cbd41768c4f96ade1701a79d8eb60bc3c2",
+      "blob": "03d462f7a9083b6bbf5b425521eb530864e6abdc"
+    },
+    "PROJECT_AGENT_GUIDANCE.md": {
+      "bytes": 6019,
+      "sha256": "2c693a6e13a6c878c31bb249f40a01427e74dfc9e29d912a043f4c6dda6ed1c0",
+      "blob": "77952126169991d431766f44b5d62ecd2567a189"
+    },
+    "Source/Features/Search/iOS/iOSSearchFilterViewController.swift": {
+      "bytes": 14790,
+      "sha256": "8f87f5f0b2a25fe212a0b1cee6d414dfb8929439e870b08e399af679bb99538f",
+      "blob": "c8f8e6a86323129cbe8021784acd6569d8a70b58"
+    },
+    "Source/UI/iOS/Views/Common/BaseHierarchicalListViewController.swift": {
+      "bytes": 8425,
+      "sha256": "eedd84680e0a8d224a75fbf4f7c197d13b367f7be0a053a4d3c1d04171a460e9",
+      "blob": "8353ec080aa9352c26356da787d39f5d00108966"
+    },
+    "Source/UI/iOS/Views/Common/iOSHierarchicalCollectionViewController.swift": {
+      "bytes": 22907,
+      "sha256": "e7b6c848b16ff3c9b2651a84ba7b2d4343a57f8bcb128992c60283dcb3a9f30d",
+      "blob": "807c719d796b5f6cbbae67bc0021e449bf539197"
+    },
+    "Source/ZayitSearch/UnifiedSearchSessionController.swift": {
+      "bytes": 38838,
+      "sha256": "5510458c0ee1d932dadd960faaee915b66aa614b261b88c6d1179f8f8553f6c8",
+      "blob": "e4b01799608ac986fc52320ce78f0179b1aa2a0c"
+    },
+    "Source/Features/Search/ViewModel/Extensions/Search+Execution.swift": {
+      "bytes": 13731,
+      "sha256": "170c63332d8c380660ba6ccf7bd5ff6e3864e1285f5bf00eedae88faafe6fa4e",
+      "blob": "1c6b30f04d90b3f883ffcfe6249de1d522d32d07"
+    },
+    "Source/UI/iOS/Views/iPadLayout.swift": {
+      "bytes": 24340,
+      "sha256": "e22b6668a3a8c2c821405634b20c53d4359039f9bbc8f519a34937cdc913844b",
+      "blob": "c8dfca5f276c595974048001876b16ec08c7657a"
+    }
+  }
+}
