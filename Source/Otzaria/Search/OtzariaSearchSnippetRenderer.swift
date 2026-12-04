@@ -4,16 +4,16 @@ import Foundation
 /// by upstream. This type must never alter a query or indexing input.
 enum OtzariaSearchSnippetRenderer {
     static func plainText(fromHTML input: String) -> String {
-        var text = input
+        // Remove markup before decoding entities so escaped angle brackets
+        // remain literal source text, including text inside a highlight.
+        var text = input.replacingOccurrences(of: #"<[^>]+>"#, with: " ", options: .regularExpression)
         let replacements: [(String, String)] = [
-            ("<br>", "\n"), ("<br/>", "\n"), ("<br />", "\n"),
             ("&nbsp;", " "), ("&quot;", "\""), ("&apos;", "'"),
             ("&#39;", "'"), ("&lt;", "<"), ("&gt;", ">"), ("&amp;", "&")
         ]
         for (source, destination) in replacements {
             text = text.replacingOccurrences(of: source, with: destination, options: .caseInsensitive)
         }
-        text = text.replacingOccurrences(of: #"<[^>]+>"#, with: " ", options: .regularExpression)
         return text.replacingOccurrences(of: #"\s+"#, with: " ", options: .regularExpression)
             .trimmingCharacters(in: .whitespacesAndNewlines)
     }
