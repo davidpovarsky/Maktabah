@@ -1,0 +1,12 @@
+{
+  "inputs": {
+    "Source/Features/Annotations/Models/AnnotationNode.swift": "1c73ff3edbc122af24050ecc088d7142c85d886547336167375bfd4d26e48392",
+    "Source/Features/Annotations/Models/Annotation.swift": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7",
+    "Source/LibraryBackend/LibraryBackendModels.swift": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+    "Source/Features/Annotations/Models/Annotation.xcstrings": "1a5364d2a5f36c614f91933d1225547db1ed92614a9ac3615f3219d1445b88ba",
+    "Tests/AnnotationDateBuckets/Cases.swift": "6ab220098f1685c90b1c37801d52b5e9d7bc2587e831c0c47d9b69c70488bd28",
+    "Tests/AnnotationDateBuckets/run.py": "d008f9489608ea92d89897758bd0d1818bf483360cc78e37a02d975d6d858d07"
+  },
+  "sourceRoot": "/Users/m1/validation/otz-completion-annotation-date-buckets-29cba681/baseline-source",
+  "host": "Mac1"
+}

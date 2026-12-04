@@ -1,0 +1,22 @@
+{
+  "command": [
+    "nice",
+    "-n",
+    "10",
+    "python3",
+    "/Users/m1/validation/otz-completion-annotation-date-buckets-29cba681/baseline-source/Tests/AnnotationDateBuckets/run.py",
+    "--source-root",
+    "/Users/m1/validation/otz-completion-annotation-date-buckets-29cba681/baseline-source",
+    "--output-root",
+    "/Users/m1/validation/otz-completion-annotation-date-buckets-29cba681/baseline01",
+    "--phase",
+    "baseline01",
+    "--source-sha",
+    "2c56d5d9319b9a8b1102fbaee92e31e40f85be49"
+  ],
+  "started": 1796369998.499072,
+  "seconds": 4.88359808921814,
+  "returncode": 1,
+  "stdout": "{\"phase\": \"baseline01\", \"symbolExit\": 0, \"compileExit\": 0, \"runExit\": 1, \"wrapperExit\": 1, \"passed\": 29, \"failed\": 24, \"failedChecks\": [\"past reference today\", \"same reference day later instant\", \"past reference yesterday\", \"future reference today\", \"future reference yesterday\", \"yesterday across year boundary\", \"today at year start\", \"Monday week spans December January\", \"start of cross-year Monday week\", \"Sunday week spans December January\", \"ISO calendar cross-year week\", \"leap day yesterday\", \"January final day yesterday\", \"UTC day boundary\", \"Jerusalem same local day\", \"Los Angeles same local day\", \"Tokyo different local days\", \"UTC same instants one local day\", \"New York 23-hour yesterday\", \"New York 25-hour yesterday\", \"New York late fall-back yesterday\", \"Hebrew calendar reference today\", \"Hebrew calendar reference yesterday\", \"Hebrew calendar same week spans new year\"], \"manifestSHA256\": \"7a0a2abec4f3baeeb329dc9948d3ae3f833441664f5e571a08d2caa4ffecfa85\", \"casesSHA256\": \"254ad5e67172c8a5ac4ffaefd9e8d4bab5ff6f55b9436e62c757df0cc7ac7f0e\"}\n",
+  "stderr": ""
+}

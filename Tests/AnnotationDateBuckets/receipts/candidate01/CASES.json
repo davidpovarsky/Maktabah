@@ -1,0 +1,560 @@
+{
+  "checks" : [
+    {
+      "actual" : "today",
+      "calendar" : "gregorian",
+      "expected" : "today",
+      "firstWeekday" : 2,
+      "instant" : "2020-06-17T06:00:00Z",
+      "minimumDaysInFirstWeek" : 4,
+      "name" : "past reference today",
+      "passed" : true,
+      "reference" : "2020-06-17T12:00:00Z",
+      "timeZone" : "GMT"
+    },
+    {
+      "actual" : "today",
+      "calendar" : "gregorian",
+      "expected" : "today",
+      "firstWeekday" : 2,
+      "instant" : "2020-06-17T23:59:59Z",
+      "minimumDaysInFirstWeek" : 4,
+      "name" : "same reference day later instant",
+      "passed" : true,
+      "reference" : "2020-06-17T00:00:01Z",
+      "timeZone" : "GMT"
+    },
+    {
+      "actual" : "yesterday",
+      "calendar" : "gregorian",
+      "expected" : "yesterday",
+      "firstWeekday" : 2,
+      "instant" : "2020-06-16T23:59:59Z",
+      "minimumDaysInFirstWeek" : 4,
+      "name" : "past reference yesterday",
+      "passed" : true,
+      "reference" : "2020-06-17T00:00:01Z",
+      "timeZone" : "GMT"
+    },
+    {
+      "actual" : "today",
+      "calendar" : "gregorian",
+      "expected" : "today",
+      "firstWeekday" : 2,
+      "instant" : "2035-06-17T06:00:00Z",
+      "minimumDaysInFirstWeek" : 4,
+      "name" : "future reference today",
+      "passed" : true,
+      "reference" : "2035-06-17T12:00:00Z",
+      "timeZone" : "GMT"
+    },
+    {
+      "actual" : "yesterday",
+      "calendar" : "gregorian",
+      "expected" : "yesterday",
+      "firstWeekday" : 2,
+      "instant" : "2035-06-16T12:00:00Z",
+      "minimumDaysInFirstWeek" : 4,
+      "name" : "future reference yesterday",
+      "passed" : true,
+      "reference" : "2035-06-17T12:00:00Z",
+      "timeZone" : "GMT"
+    },
+    {
+      "actual" : "thisWeek",
+      "calendar" : "gregorian",
+      "expected" : "thisWeek",
+      "firstWeekday" : 2,
+      "instant" : "2020-06-15T12:00:00Z",
+      "minimumDaysInFirstWeek" : 4,
+      "name" : "same fixed week",
+      "passed" : true,
+      "reference" : "2020-06-18T12:00:00Z",
+      "timeZone" : "GMT"
+    },
+    {
+      "actual" : "thisMonth",
+      "calendar" : "gregorian",
+      "expected" : "thisMonth",
+      "firstWeekday" : 2,
+      "instant" : "2020-06-08T12:00:00Z",
+      "minimumDaysInFirstWeek" : 4,
+      "name" : "previous week same month",
+      "passed" : true,
+      "reference" : "2020-06-18T12:00:00Z",
+      "timeZone" : "GMT"
+    },
+    {
+      "actual" : "lastMonth",
+      "calendar" : "gregorian",
+      "expected" : "lastMonth",
+      "firstWeekday" : 2,
+      "instant" : "2020-05-31T12:00:00Z",
+      "minimumDaysInFirstWeek" : 4,
+      "name" : "previous calendar month",
+      "passed" : true,
+      "reference" : "2020-06-18T12:00:00Z",
+      "timeZone" : "GMT"
+    },
+    {
+      "actual" : "older(year: 2020, month: 4)",
+      "calendar" : "gregorian",
+      "expected" : "older(year: 2020, month: 4)",
+      "firstWeekday" : 2,
+      "instant" : "2020-04-30T12:00:00Z",
+      "minimumDaysInFirstWeek" : 4,
+      "name" : "older month",
+      "passed" : true,
+      "reference" : "2020-06-18T12:00:00Z",
+      "timeZone" : "GMT"
+    },
+    {
+      "actual" : "older(year: 2019, month: 6)",
+      "calendar" : "gregorian",
+      "expected" : "older(year: 2019, month: 6)",
+      "firstWeekday" : 2,
+      "instant" : "2019-06-18T12:00:00Z",
+      "minimumDaysInFirstWeek" : 4,
+      "name" : "older year",
+      "passed" : true,
+      "reference" : "2020-06-18T12:00:00Z",
+      "timeZone" : "GMT"
+    },
+    {
+      "actual" : "yesterday",
+      "calendar" : "gregorian",
+      "expected" : "yesterday",
+      "firstWeekday" : 2,
+      "instant" : "2020-12-31T12:00:00Z",
+      "minimumDaysInFirstWeek" : 4,
+      "name" : "yesterday across year boundary",
+      "passed" : true,
+      "reference" : "2021-01-01T12:00:00Z",
+      "timeZone" : "GMT"
+    },
+    {
+      "actual" : "today",
+      "calendar" : "gregorian",
+      "expected" : "today",
+      "firstWeekday" : 2,
+      "instant" : "2021-01-01T00:00:00Z",
+      "minimumDaysInFirstWeek" : 4,
+      "name" : "today at year start",
+      "passed" : true,
+      "reference" : "2021-01-01T23:00:00Z",
+      "timeZone" : "GMT"
+    },
+    {
+      "actual" : "thisWeek",
+      "calendar" : "gregorian",
+      "expected" : "thisWeek",
+      "firstWeekday" : 2,
+      "instant" : "2020-12-31T12:00:00Z",
+      "minimumDaysInFirstWeek" : 4,
+      "name" : "Monday week spans December January",
+      "passed" : true,
+      "reference" : "2021-01-03T12:00:00Z",
+      "timeZone" : "GMT"
+    },
+    {
+      "actual" : "thisWeek",
+      "calendar" : "gregorian",
+      "expected" : "thisWeek",
+      "firstWeekday" : 2,
+      "instant" : "2020-12-28T12:00:00Z",
+      "minimumDaysInFirstWeek" : 4,
+      "name" : "start of cross-year Monday week",
+      "passed" : true,
+      "reference" : "2021-01-03T12:00:00Z",
+      "timeZone" : "GMT"
+    },
+    {
+      "actual" : "thisWeek",
+      "calendar" : "gregorian",
+      "expected" : "thisWeek",
+      "firstWeekday" : 1,
+      "instant" : "2020-12-31T12:00:00Z",
+      "minimumDaysInFirstWeek" : 1,
+      "name" : "Sunday week spans December January",
+      "passed" : true,
+      "reference" : "2021-01-02T12:00:00Z",
+      "timeZone" : "GMT"
+    },
+    {
+      "actual" : "lastMonth",
+      "calendar" : "gregorian",
+      "expected" : "lastMonth",
+      "firstWeekday" : 1,
+      "instant" : "2020-12-31T12:00:00Z",
+      "minimumDaysInFirstWeek" : 1,
+      "name" : "Sunday first starts a new week",
+      "passed" : true,
+      "reference" : "2021-01-03T12:00:00Z",
+      "timeZone" : "GMT"
+    },
+    {
+      "actual" : "thisWeek",
+      "calendar" : "gregorian",
+      "expected" : "thisWeek",
+      "firstWeekday" : 2,
+      "instant" : "2021-06-04T12:00:00Z",
+      "minimumDaysInFirstWeek" : 4,
+      "name" : "Monday first includes prior Friday",
+      "passed" : true,
+      "reference" : "2021-06-06T12:00:00Z",
+      "timeZone" : "GMT"
+    },
+    {
+      "actual" : "thisMonth",
+      "calendar" : "gregorian",
+      "expected" : "thisMonth",
+      "firstWeekday" : 1,
+      "instant" : "2021-06-04T12:00:00Z",
+      "minimumDaysInFirstWeek" : 1,
+      "name" : "Sunday first excludes prior Friday",
+      "passed" : true,
+      "reference" : "2021-06-06T12:00:00Z",
+      "timeZone" : "GMT"
+    },
+    {
+      "actual" : "thisWeek",
+      "calendar" : "iso8601",
+      "expected" : "thisWeek",
+      "firstWeekday" : 2,
+      "instant" : "2020-12-31T12:00:00Z",
+      "minimumDaysInFirstWeek" : 4,
+      "name" : "ISO calendar cross-year week",
+      "passed" : true,
+      "reference" : "2021-01-03T12:00:00Z",
+      "timeZone" : "GMT"
+    },
+    {
+      "actual" : "lastMonth",
+      "calendar" : "gregorian",
+      "expected" : "lastMonth",
+      "firstWeekday" : 2,
+      "instant" : "2020-12-15T12:00:00Z",
+      "minimumDaysInFirstWeek" : 4,
+      "name" : "prior year month outside current week",
+      "passed" : true,
+      "reference" : "2021-01-03T12:00:00Z",
+      "timeZone" : "GMT"
+    },
+    {
+      "actual" : "older(year: 2021, month: 1)",
+      "calendar" : "gregorian",
+      "expected" : "older(year: 2021, month: 1)",
+      "firstWeekday" : 2,
+      "instant" : "2021-01-07T12:00:00Z",
+      "minimumDaysInFirstWeek" : 4,
+      "name" : "same week number in different year remains older",
+      "passed" : true,
+      "reference" : "2022-01-06T12:00:00Z",
+      "timeZone" : "GMT"
+    },
+    {
+      "actual" : "thisWeek",
+      "calendar" : "gregorian",
+      "expected" : "thisWeek",
+      "firstWeekday" : 2,
+      "instant" : "2020-03-31T12:00:00Z",
+      "minimumDaysInFirstWeek" : 4,
+      "name" : "week wins over previous month",
+      "passed" : true,
+      "reference" : "2020-04-02T12:00:00Z",
+      "timeZone" : "GMT"
+    },
+    {
+      "actual" : "thisMonth",
+      "calendar" : "gregorian",
+      "expected" : "thisMonth",
+      "firstWeekday" : 2,
+      "instant" : "2020-06-01T12:00:00Z",
+      "minimumDaysInFirstWeek" : 4,
+      "name" : "same current month outside week",
+      "passed" : true,
+      "reference" : "2020-06-18T12:00:00Z",
+      "timeZone" : "GMT"
+    },
+    {
+      "actual" : "lastMonth",
+      "calendar" : "gregorian",
+      "expected" : "lastMonth",
+      "firstWeekday" : 2,
+      "instant" : "2020-02-29T12:00:00Z",
+      "minimumDaysInFirstWeek" : 4,
+      "name" : "leap day previous month",
+      "passed" : true,
+      "reference" : "2020-03-02T12:00:00Z",
+      "timeZone" : "GMT"
+    },
+    {
+      "actual" : "yesterday",
+      "calendar" : "gregorian",
+      "expected" : "yesterday",
+      "firstWeekday" : 2,
+      "instant" : "2020-02-29T12:00:00Z",
+      "minimumDaysInFirstWeek" : 4,
+      "name" : "leap day yesterday",
+      "passed" : true,
+      "reference" : "2020-03-01T12:00:00Z",
+      "timeZone" : "GMT"
+    },
+    {
+      "actual" : "yesterday",
+      "calendar" : "gregorian",
+      "expected" : "yesterday",
+      "firstWeekday" : 2,
+      "instant" : "2020-01-31T12:00:00Z",
+      "minimumDaysInFirstWeek" : 4,
+      "name" : "January final day yesterday",
+      "passed" : true,
+      "reference" : "2020-02-01T12:00:00Z",
+      "timeZone" : "GMT"
+    },
+    {
+      "actual" : "older(year: 2020, month: 2)",
+      "calendar" : "gregorian",
+      "expected" : "older(year: 2020, month: 2)",
+      "firstWeekday" : 2,
+      "instant" : "2020-02-29T12:00:00Z",
+      "minimumDaysInFirstWeek" : 4,
+      "name" : "old leap day",
+      "passed" : true,
+      "reference" : "2021-03-01T12:00:00Z",
+      "timeZone" : "GMT"
+    },
+    {
+      "actual" : "yesterday",
+      "calendar" : "gregorian",
+      "expected" : "yesterday",
+      "firstWeekday" : 2,
+      "instant" : "2020-02-14T22:00:00Z",
+      "minimumDaysInFirstWeek" : 4,
+      "name" : "UTC day boundary",
+      "passed" : true,
+      "reference" : "2020-02-15T00:30:00Z",
+      "timeZone" : "GMT"
+    },
+    {
+      "actual" : "today",
+      "calendar" : "gregorian",
+      "expected" : "today",
+      "firstWeekday" : 2,
+      "instant" : "2020-02-14T22:00:00Z",
+      "minimumDaysInFirstWeek" : 4,
+      "name" : "Jerusalem same local day",
+      "passed" : true,
+      "reference" : "2020-02-15T00:30:00Z",
+      "timeZone" : "Asia\/Jerusalem"
+    },
+    {
+      "actual" : "today",
+      "calendar" : "gregorian",
+      "expected" : "today",
+      "firstWeekday" : 2,
+      "instant" : "2020-02-14T22:00:00Z",
+      "minimumDaysInFirstWeek" : 4,
+      "name" : "Los Angeles same local day",
+      "passed" : true,
+      "reference" : "2020-02-15T00:30:00Z",
+      "timeZone" : "America\/Los_Angeles"
+    },
+    {
+      "actual" : "yesterday",
+      "calendar" : "gregorian",
+      "expected" : "yesterday",
+      "firstWeekday" : 2,
+      "instant" : "2020-02-15T10:00:00Z",
+      "minimumDaysInFirstWeek" : 4,
+      "name" : "Tokyo different local days",
+      "passed" : true,
+      "reference" : "2020-02-15T16:30:00Z",
+      "timeZone" : "Asia\/Tokyo"
+    },
+    {
+      "actual" : "today",
+      "calendar" : "gregorian",
+      "expected" : "today",
+      "firstWeekday" : 2,
+      "instant" : "2020-02-15T10:00:00Z",
+      "minimumDaysInFirstWeek" : 4,
+      "name" : "UTC same instants one local day",
+      "passed" : true,
+      "reference" : "2020-02-15T16:30:00Z",
+      "timeZone" : "GMT"
+    },
+    {
+      "actual" : "yesterday",
+      "calendar" : "gregorian",
+      "expected" : "yesterday",
+      "firstWeekday" : 2,
+      "instant" : "2024-03-10T05:30:00Z",
+      "minimumDaysInFirstWeek" : 4,
+      "name" : "New York 23-hour yesterday",
+      "passed" : true,
+      "reference" : "2024-03-11T04:30:00Z",
+      "timeZone" : "America\/New_York"
+    },
+    {
+      "actual" : "thisMonth",
+      "calendar" : "gregorian",
+      "expected" : "thisMonth",
+      "firstWeekday" : 2,
+      "instant" : "2024-03-10T04:30:00Z",
+      "minimumDaysInFirstWeek" : 4,
+      "name" : "New York two calendar days within 24 hours",
+      "passed" : true,
+      "reference" : "2024-03-11T04:15:00Z",
+      "timeZone" : "America\/New_York"
+    },
+    {
+      "actual" : "yesterday",
+      "calendar" : "gregorian",
+      "expected" : "yesterday",
+      "firstWeekday" : 2,
+      "instant" : "2024-11-03T04:30:00Z",
+      "minimumDaysInFirstWeek" : 4,
+      "name" : "New York 25-hour yesterday",
+      "passed" : true,
+      "reference" : "2024-11-04T05:30:00Z",
+      "timeZone" : "America\/New_York"
+    },
+    {
+      "actual" : "yesterday",
+      "calendar" : "gregorian",
+      "expected" : "yesterday",
+      "firstWeekday" : 2,
+      "instant" : "2024-11-04T04:30:00Z",
+      "minimumDaysInFirstWeek" : 4,
+      "name" : "New York late fall-back yesterday",
+      "passed" : true,
+      "reference" : "2024-11-04T05:15:00Z",
+      "timeZone" : "America\/New_York"
+    },
+    {
+      "actual" : "today",
+      "calendar" : "hebrew",
+      "expected" : "today",
+      "firstWeekday" : 2,
+      "instant" : "2020-06-17T06:00:00Z",
+      "minimumDaysInFirstWeek" : 4,
+      "name" : "Hebrew calendar reference today",
+      "passed" : true,
+      "reference" : "2020-06-17T12:00:00Z",
+      "timeZone" : "GMT"
+    },
+    {
+      "actual" : "yesterday",
+      "calendar" : "hebrew",
+      "expected" : "yesterday",
+      "firstWeekday" : 2,
+      "instant" : "2020-06-16T12:00:00Z",
+      "minimumDaysInFirstWeek" : 4,
+      "name" : "Hebrew calendar reference yesterday",
+      "passed" : true,
+      "reference" : "2020-06-17T12:00:00Z",
+      "timeZone" : "GMT"
+    },
+    {
+      "actual" : "thisWeek",
+      "calendar" : "hebrew",
+      "expected" : "thisWeek",
+      "firstWeekday" : 1,
+      "instant" : "2019-09-29T12:00:00Z",
+      "minimumDaysInFirstWeek" : 1,
+      "name" : "Hebrew calendar same week spans new year",
+      "passed" : true,
+      "reference" : "2019-10-02T12:00:00Z",
+      "timeZone" : "GMT"
+    },
+    {
+      "actual" : "",
+      "expected" : "",
+      "name" : "original chronological ascending order",
+      "passed" : true
+    },
+    {
+      "actual" : "",
+      "expected" : "",
+      "name" : "original chronological descending order",
+      "passed" : true
+    },
+    {
+      "actual" : "",
+      "expected" : "",
+      "name" : "original strict self comparison older(year: 2019, month: 12)",
+      "passed" : true
+    },
+    {
+      "actual" : "",
+      "expected" : "",
+      "name" : "original strict self comparison older(year: 2020, month: 1)",
+      "passed" : true
+    },
+    {
+      "actual" : "",
+      "expected" : "",
+      "name" : "original strict self comparison older(year: 2020, month: 2)",
+      "passed" : true
+    },
+    {
+      "actual" : "",
+      "expected" : "",
+      "name" : "original strict self comparison lastMonth",
+      "passed" : true
+    },
+    {
+      "actual" : "",
+      "expected" : "",
+      "name" : "original strict self comparison thisMonth",
+      "passed" : true
+    },
+    {
+      "actual" : "",
+      "expected" : "",
+      "name" : "original strict self comparison thisWeek",
+      "passed" : true
+    },
+    {
+      "actual" : "",
+      "expected" : "",
+      "name" : "original strict self comparison yesterday",
+      "passed" : true
+    },
+    {
+      "actual" : "",
+      "expected" : "",
+      "name" : "original strict self comparison today",
+      "passed" : true
+    },
+    {
+      "actual" : "",
+      "expected" : "",
+      "name" : "original older month order",
+      "passed" : true
+    },
+    {
+      "actual" : "",
+      "expected" : "",
+      "name" : "original older year order",
+      "passed" : true
+    },
+    {
+      "actual" : "",
+      "expected" : "",
+      "name" : "default current-time path remains today",
+      "passed" : true
+    },
+    {
+      "actual" : "",
+      "expected" : "",
+      "name" : "default current-time path remains yesterday",
+      "passed" : true
+    }
+  ],
+  "failed" : 0,
+  "fixtureCount" : 39,
+  "passed" : 53,
+  "qualification" : "Full original AnnotationNode, Annotation and LibraryBackendModels with actual Foundation Calendar. Original catalog-generated symbols. No tree builder, storage, database, UI, SDK or application execution."
+}

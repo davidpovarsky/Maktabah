@@ -1,0 +1,133 @@
+{
+  "phase": "candidate01",
+  "base": "2c56d5d9319b9a8b1102fbaee92e31e40f85be49",
+  "at": "2026-12-04T07:40:59.094748+00:00",
+  "qualification": {
+    "fullOriginalProductionFiles": [
+      "Source/Features/Annotations/Models/AnnotationNode.swift",
+      "Source/Features/Annotations/Models/Annotation.swift",
+      "Source/LibraryBackend/LibraryBackendModels.swift"
+    ],
+    "originalSymbolResource": "Source/Features/Annotations/Models/Annotation.xcstrings",
+    "extraction": null,
+    "replacementModelsOrCalendarLogic": null,
+    "notClaimed": [
+      "full tree builder",
+      "storage/database",
+      "mounted UI",
+      "SDK",
+      "application acceptance"
+    ]
+  },
+  "inputs": [
+    {
+      "path": "Source/Features/Annotations/Models/AnnotationNode.swift",
+      "bytes": 4437,
+      "sha256": "b7bc1fa41e936e7d2264d102381012736401b8104dd3d97202b8e2f20478b4b6",
+      "gitBlob": "fa43553ea871872429ba11ef0315f111381ae617"
+    },
+    {
+      "path": "Source/Features/Annotations/Models/Annotation.swift",
+      "bytes": 1580,
+      "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7",
+      "gitBlob": "d952a5f23cc0bade5c96343e91180479fc0ff0fd"
+    },
+    {
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "gitBlob": "99449ab86273bbf6e9f128bf0f5e64f4bafd0821"
+    },
+    {
+      "path": "Source/Features/Annotations/Models/Annotation.xcstrings",
+      "bytes": 17370,
+      "sha256": "1a5364d2a5f36c614f91933d1225547db1ed92614a9ac3615f3219d1445b88ba",
+      "gitBlob": "238e8bb2a3e2a676fb59e2af888a96e8c93553ff"
+    },
+    {
+      "path": "Tests/AnnotationDateBuckets/Cases.swift",
+      "bytes": 8906,
+      "sha256": "6ab220098f1685c90b1c37801d52b5e9d7bc2587e831c0c47d9b69c70488bd28",
+      "gitBlob": "281f50689ac92bd94fd14719fcdfa8ec37d3f650"
+    },
+    {
+      "path": "Tests/AnnotationDateBuckets/run.py",
+      "bytes": 6140,
+      "sha256": "d008f9489608ea92d89897758bd0d1818bf483360cc78e37a02d975d6d858d07",
+      "gitBlob": "bff736ac6f5d368b9f8c5e0167748738b0d4ed70"
+    }
+  ],
+  "commands": [
+    {
+      "name": "symbols",
+      "command": [
+        "xcrun",
+        "xcstringstool",
+        "generate-symbols",
+        "/Users/m1/validation/otz-completion-annotation-date-buckets-29cba681/candidate01/inputs/Source/Features/Annotations/Models/Annotation.xcstrings",
+        "--output-directory",
+        "/Users/m1/validation/otz-completion-annotation-date-buckets-29cba681/candidate01/generated",
+        "--language",
+        "swift"
+      ],
+      "exit": 0,
+      "started": 1796370059.297813,
+      "seconds": 0.0406
+    },
+    {
+      "name": "compile",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-parse-as-library",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-module-name",
+        "Maktabah",
+        "-target",
+        "arm64-apple-macos15.0",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+        "-j",
+        "1",
+        "-module-cache-path",
+        "/Users/m1/validation/otz-completion-annotation-date-buckets-29cba681/candidate01/module-cache",
+        "/Users/m1/validation/otz-completion-annotation-date-buckets-29cba681/candidate01/inputs/Source/Features/Annotations/Models/AnnotationNode.swift",
+        "/Users/m1/validation/otz-completion-annotation-date-buckets-29cba681/candidate01/inputs/Source/Features/Annotations/Models/Annotation.swift",
+        "/Users/m1/validation/otz-completion-annotation-date-buckets-29cba681/candidate01/inputs/Source/LibraryBackend/LibraryBackendModels.swift",
+        "/Users/m1/validation/otz-completion-annotation-date-buckets-29cba681/candidate01/generated/GeneratedStringSymbols_Annotation.swift",
+        "/Users/m1/validation/otz-completion-annotation-date-buckets-29cba681/candidate01/inputs/Tests/AnnotationDateBuckets/Cases.swift",
+        "-o",
+        "/Users/m1/validation/otz-completion-annotation-date-buckets-29cba681/candidate01/AnnotationDateBucketCases"
+      ],
+      "exit": 0,
+      "started": 1796370059.338725,
+      "seconds": 5.0462
+    },
+    {
+      "name": "cases",
+      "command": [
+        "/Users/m1/validation/otz-completion-annotation-date-buckets-29cba681/candidate01/AnnotationDateBucketCases"
+      ],
+      "exit": 0,
+      "started": 1796370064.3849258,
+      "seconds": 0.1874
+    }
+  ],
+  "toolchain": {
+    "swiftc": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+    "host": "macOS-27.0-arm64-arm-64bit",
+    "swift": "swift-driver version: 1.168.6 Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+    "xcode": "Xcode 27.0\nBuild version 27A266a",
+    "target": "arm64-apple-macos15.0",
+    "jobs": 1
+  },
+  "generatedSymbols": [
+    {
+      "name": "GeneratedStringSymbols_Annotation.swift",
+      "sha256": "596a7af3bb0020797b3a1dcf8b2ec478feeea74888df617371c45bdeb5d55d0b",
+      "bytes": 12025
+    }
+  ]
+}
