@@ -234,6 +234,9 @@ struct iOSTOCView: View {
                         .onChange(of: tocViewModel.tocRanges.count) { _, _ in
                             scrollSelected(proxy: proxy)
                         }
+                        .onChange(of: tocViewModel.tocNodes.map(ObjectIdentifier.init)) { _, _ in
+                            scrollSelected(proxy: proxy)
+                        }
                         .onChange(of: selectedId) { _, _ in
                             scrollSelected(proxy: proxy)
                         }
