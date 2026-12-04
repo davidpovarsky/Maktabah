@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-04T07:13:15.866544+00:00",
+  "files": [
+    {
+      "path": "before/Annotation.xcstrings",
+      "bytes": 17370,
+      "sha256": "1a5364d2a5f36c614f91933d1225547db1ed92614a9ac3615f3219d1445b88ba"
+    },
+    {
+      "path": "restored/Annotation.xcstrings",
+      "bytes": 22965,
+      "sha256": "1dfe01236dca2623e014985336eb27bea9cacc2962fdb26c98218887ffd3a049"
+    },
+    {
+      "path": "expected-he.json",
+      "bytes": 1765,
+      "sha256": "46fd88093542553282e8f267031745db2e4285fa7aaa105d95b54fe3280937a8"
+    },
+    {
+      "path": "Lookup.swift",
+      "bytes": 3452,
+      "sha256": "53d81f5fa372c6502c1e98c3db18b2b7de9d6193b94c3729495d37b37ee91552"
+    },
+    {
+      "path": "qualify.py",
+      "bytes": 5618,
+      "sha256": "6fc03ec9a22db652394cf4e2f84c22ae88672a48db8cf871cf4acb54bd296a51"
+    }
+  ],
+  "memory": "System-wide memory free percentage: 41%",
+  "disk": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk2s5   482797652 333913772  98707904    78% 4869509 987079040    0%   /System/Volumes/Data\n",
+  "processes": []
+}

@@ -1,0 +1,18 @@
+{
+  "command": [
+    "nice",
+    "-n",
+    "10",
+    "python3",
+    "/Users/m1/validation/otz-completion-annotation-hebrew-restore-29cba681/inputs/qualify.py",
+    "--input-root",
+    "/Users/m1/validation/otz-completion-annotation-hebrew-restore-29cba681/inputs",
+    "--output-root",
+    "/Users/m1/validation/otz-completion-annotation-hebrew-restore-29cba681/native01"
+  ],
+  "started": 1796368814.8510761,
+  "seconds": 2.1228060722351074,
+  "returncode": 1,
+  "stdout": "",
+  "stderr": ""
+}

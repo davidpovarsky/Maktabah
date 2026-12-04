@@ -1,0 +1,109 @@
+{
+  "inputs": {
+    "before/Annotation.xcstrings": {
+      "bytes": 17370,
+      "sha256": "1a5364d2a5f36c614f91933d1225547db1ed92614a9ac3615f3219d1445b88ba"
+    },
+    "restored/Annotation.xcstrings": {
+      "bytes": 22965,
+      "sha256": "1dfe01236dca2623e014985336eb27bea9cacc2962fdb26c98218887ffd3a049"
+    },
+    "expected-he.json": {
+      "bytes": 1765,
+      "sha256": "46fd88093542553282e8f267031745db2e4285fa7aaa105d95b54fe3280937a8"
+    },
+    "Lookup.swift": {
+      "bytes": 3583,
+      "sha256": "17477024aebf3d5da2cc790d41b667a395010336c6859ae877ac2ddad27bf8df"
+    },
+    "qualify.py": {
+      "bytes": 5618,
+      "sha256": "6fc03ec9a22db652394cf4e2f84c22ae88672a48db8cf871cf4acb54bd296a51"
+    }
+  },
+  "commands": [
+    {
+      "name": "before-catalog",
+      "command": [
+        "xcrun",
+        "xcstringstool",
+        "compile",
+        "/Users/m1/validation/otz-completion-annotation-hebrew-restore-29cba681/inputs-v2/before/Annotation.xcstrings",
+        "--output-directory",
+        "/Users/m1/validation/otz-completion-annotation-hebrew-restore-29cba681/native02/before.bundle/Contents/Resources"
+      ],
+      "exit": 0,
+      "started": 1796368868.2059898,
+      "seconds": 0.029
+    },
+    {
+      "name": "restored-catalog",
+      "command": [
+        "xcrun",
+        "xcstringstool",
+        "compile",
+        "/Users/m1/validation/otz-completion-annotation-hebrew-restore-29cba681/inputs-v2/restored/Annotation.xcstrings",
+        "--output-directory",
+        "/Users/m1/validation/otz-completion-annotation-hebrew-restore-29cba681/native02/restored.bundle/Contents/Resources"
+      ],
+      "exit": 0,
+      "started": 1796368868.235229,
+      "seconds": 0.03
+    },
+    {
+      "name": "swift-compile",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-parse-as-library",
+        "-swift-version",
+        "6",
+        "-j",
+        "1",
+        "-target",
+        "arm64-apple-macos15.0",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+        "-module-cache-path",
+        "/Users/m1/validation/otz-completion-annotation-hebrew-restore-29cba681/native02/module-cache",
+        "/Users/m1/validation/otz-completion-annotation-hebrew-restore-29cba681/inputs-v2/Lookup.swift",
+        "-o",
+        "/Users/m1/validation/otz-completion-annotation-hebrew-restore-29cba681/native02/AnnotationHebrewLookup"
+      ],
+      "exit": 0,
+      "started": 1796368868.2784839,
+      "seconds": 2.3569
+    },
+    {
+      "name": "foundation-lookup",
+      "command": [
+        "/Users/m1/validation/otz-completion-annotation-hebrew-restore-29cba681/native02/AnnotationHebrewLookup",
+        "/Users/m1/validation/otz-completion-annotation-hebrew-restore-29cba681/native02/before.bundle",
+        "/Users/m1/validation/otz-completion-annotation-hebrew-restore-29cba681/native02/restored.bundle",
+        "/Users/m1/validation/otz-completion-annotation-hebrew-restore-29cba681/inputs-v2/expected-he.json",
+        "/Users/m1/validation/otz-completion-annotation-hebrew-restore-29cba681/native02/LOOKUP.json"
+      ],
+      "exit": 0,
+      "started": 1796368870.63544,
+      "seconds": 0.1455
+    }
+  ],
+  "beforeResources": {
+    "ar.lproj/Annotation.strings": "eb418ee8b20cd0db2acd3f9a3a1b60513c8c7a50b1604741c97892a136a4f88c",
+    "en.lproj/Annotation.strings": "435a6e0678f900fec2a3a5c9f7f504b6aa8912362f365eb0833c8417a37716bf",
+    "id.lproj/Annotation.strings": "a168a0387c8d40fc425062d1605367ba6e0d7c8ac9a09fddbf7b8308362dd32f"
+  },
+  "restoredResources": {
+    "ar.lproj/Annotation.strings": "eb418ee8b20cd0db2acd3f9a3a1b60513c8c7a50b1604741c97892a136a4f88c",
+    "en.lproj/Annotation.strings": "435a6e0678f900fec2a3a5c9f7f504b6aa8912362f365eb0833c8417a37716bf",
+    "he.lproj/Annotation.strings": "2506d584895138a25e359c6616ec4fc71b06bf89adaa3690c20e7c3445e81403",
+    "id.lproj/Annotation.strings": "a168a0387c8d40fc425062d1605367ba6e0d7c8ac9a09fddbf7b8308362dd32f"
+  },
+  "toolchain": {
+    "swiftc": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+    "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+    "xcode": "Xcode 27.0\nBuild version 27A266a",
+    "host": "macOS-27.0-arm64-arm-64bit"
+  },
+  "qualification": "Two resource compiles and one Foundation resource-only executable. No original application/OS UI/SDK/storage/import execution."
+}

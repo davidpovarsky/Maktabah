@@ -1,0 +1,96 @@
+{
+  "scope": "Exact historical Hebrew Annotation catalog restoration; resource compilation and explicit Foundation language-bundle lookup only",
+  "base": "f4c312f314f65c798d90e6fabce01fc044743a0a",
+  "historical": "6ace315b2d33a640e322146fdf275aefb80d0470",
+  "structural": {
+    "base": "f4c312f314f65c798d90e6fabce01fc044743a0a",
+    "baseTree": "69c6c1dd86e01c2a56d50399f1824a7f83837d04",
+    "productPath": "Source/Features/Annotations/Models/Annotation.xcstrings",
+    "beforeBlob": "238e8bb2a3e2a676fb59e2af888a96e8c93553ff",
+    "restoredBlob": "cd0b43c1a0264b3692c09f10ec33e2c0a5611244",
+    "beforeSHA256": "1a5364d2a5f36c614f91933d1225547db1ed92614a9ac3615f3219d1445b88ba",
+    "restoredSHA256": "1dfe01236dca2623e014985336eb27bea9cacc2962fdb26c98218887ffd3a049",
+    "historicalCommit": "6ace315b2d33a640e322146fdf275aefb80d0470",
+    "keyCount": 37,
+    "restoredHebrewCount": 37,
+    "sameKeysInOrder": true,
+    "allNonHebrewBytesIdentical": true,
+    "semanticChanges": "exact historical37 he stringUnit entries only",
+    "formatSignatures": [
+      {
+        "key": "annotationsImportedSuccess",
+        "signature": {
+          "%lld": 1
+        }
+      },
+      {
+        "key": "mergeTagsMessage",
+        "signature": {
+          "%1$@": 2,
+          "%2$@": 1
+        }
+      }
+    ],
+    "addedLines": 222,
+    "removedLines": 0,
+    "guidanceBlobs": [
+      "100644 03d462f7a9083b6bbf5b425521eb530864e6abdc 0\tAGENTS.md",
+      "100644 77952126169991d431766f44b5d62ecd2567a189 0\tPROJECT_AGENT_GUIDANCE.md"
+    ]
+  },
+  "finalRun": "native02",
+  "initialRun": "native01",
+  "initialFailure": "37/37 exact entries, but the format assertion omitted actual Foundation FSI/PDI directional isolates around object substitutions. Strict native exit1 was correctly propagated.",
+  "fixtureCorrection": "Exact expected formatted string includes U+2068/U+2069 around the same new/old/new argument sequence; no stripping or normalization, no catalog change.",
+  "inputDeltas": {
+    "unchanged": [
+      "before/Annotation.xcstrings",
+      "restored/Annotation.xcstrings",
+      "expected-he.json",
+      "qualify.py"
+    ],
+    "changedOnly": "Lookup.swift"
+  },
+  "result": {
+    "resourceCompileExits": [
+      0,
+      0
+    ],
+    "swiftCompileExit": 0,
+    "foundationLookupExit": 0,
+    "verifiedHebrewEntries": 37,
+    "baselineHebrewBundleMissing": true,
+    "baselineHebrewMatches": 0,
+    "existingLocaleResourceBytesUnchanged": true,
+    "formatChecks": [
+      true,
+      true
+    ],
+    "lookupSHA256": "8102c4baeba70cd0058f2698ec6b5174e944eda6504d7698ac59e4b30339d4fd",
+    "manifestSHA256": "21c5fdf634299e039a07afe5e259e757c9997aa697fffc6f1cd6518d09362db7"
+  },
+  "toolchain": {
+    "swiftc": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+    "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+    "xcode": "Xcode 27.0\nBuild version 27A266a",
+    "host": "macOS-27.0-arm64-arm-64bit"
+  },
+  "ownership": {
+    "asanaClaim": "1221157801296612",
+    "scanAt": "2026-12-04T06:59:41Z",
+    "repositories": 156,
+    "sourcePath": "Source/Features/Annotations/Models/Annotation.xcstrings",
+    "exceptions": "Seven retained object/index read failures plus two FINAL03 absent/empty-index states were treated as occupied/unknown; root separately verified actual active claims exclude this catalog.",
+    "parentApproval": "Root independently checked original R5 receipts, current Heartbeat, actual9531 SDK/bridge scopes and exact catalog before allocation."
+  },
+  "boundaries": [
+    "No application locale selection or mounted UI acceptance",
+    "No storage, import, database, SDK, extension or full application execution",
+    "Historical R5 builds remain historical and are not attributed to this current branch"
+  ],
+  "namespaces": {
+    "gcp": "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-annotation-hebrew-restore-20261204",
+    "mac": "/Users/m1/validation/otz-completion-annotation-hebrew-restore-29cba681"
+  }
+}
