@@ -1,0 +1,238 @@
+{
+  "base": "e6d694a25cddb5683cdca075777ff71071a580f5",
+  "qualified_runs": {
+    "baseline01": {
+      "result": {
+        "started_at": "2026-12-04T03:39:51.556633+00:00",
+        "command": [
+          "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+          "-swift-version",
+          "6",
+          "-strict-concurrency=complete",
+          "-warnings-as-errors",
+          "-I",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/build/completion-miniapps/bridge-products",
+          "-I",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/build/completion-miniapps/sqlite-module",
+          "-module-cache-path",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/build/completion-miniapps/module-cache",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/Source/Core/Database/SQLiteDatabase.swift",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/Source/ChavrusaText/MiniApps/OtzariaMiniAppsReceiptJournal.swift",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/Tests/HQ/miniapps/OtzariaMiniAppsDocumentIdentityChecks.swift",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/Tests/HQ/miniapps/SQLiteTextOnlyTestSupport.swift",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/build/completion-miniapps/bridge-products/HanlinMiniAppsBridge.o",
+          "-o",
+          "/mnt/development/projects/evidence/otz-completion-pro-20261204/miniapps/baseline01/checks"
+        ],
+        "input_sha256": {
+          "Source/Core/Database/SQLiteDatabase.swift": "9db707eb4b41d187adcc668fe50f69f59d830eb9209bf9ad04b28a5b9813254c",
+          "Source/ChavrusaText/MiniApps/OtzariaMiniAppsReceiptJournal.swift": "1d267e07fe52e1ff47b5e1e788f175ce07acfbb11d3408bebc7e0503d58005ff",
+          "Tests/HQ/miniapps/OtzariaMiniAppsDocumentIdentityChecks.swift": "ff033cde89655bbb628d199cd2fe21b55697fd043a8fc2d14bf6cacdcd2ba98c",
+          "Tests/HQ/miniapps/SQLiteTextOnlyTestSupport.swift": "df0cee3bfd06c77d66ba3826470ac38ade6a22d779bed9c1e0503c470999ce11"
+        },
+        "bridge_object_sha256": "8de39aed258f811557e71c73f2141efb623ca7824f88bec18d094b7df211949c",
+        "scope": "Original SQLiteDatabase and receipt journal, real temporary SQLite file, original precompiled HanlinMiniAppsBridge; no native UI/SDK acceptance",
+        "compile_exit": 0,
+        "run_exit": 1,
+        "passed": 16,
+        "failed": 3
+      },
+      "logs": {
+        "compile.stdout": "",
+        "compile.stderr": "",
+        "run.stdout": "PASS Latin fixture has distinct original identity bytes\nPASS Latin first original result commits once\nPASS Latin identical bytes preserve replay behavior\nPASS Latin real SQLite retains distinct opaque IDs\nFAIL Latin foreign document cannot inherit successful acknowledgment\nPASS Latin rejection preserves durable receipt and original note\nPASS Hebrew presentation fixture has distinct original identity bytes\nPASS Hebrew presentation first original result commits once\nPASS Hebrew presentation identical bytes preserve replay behavior\nPASS Hebrew presentation real SQLite retains distinct opaque IDs\nFAIL Hebrew presentation foreign document cannot inherit successful acknowledgment\nPASS Hebrew presentation rejection preserves durable receipt and original note\nPASS Hebrew marks fixture has distinct original identity bytes\nPASS Hebrew marks first original result commits once\nPASS Hebrew marks identical bytes preserve replay behavior\nPASS Hebrew marks real SQLite retains distinct opaque IDs\nFAIL Hebrew marks foreign document cannot inherit successful acknowledgment\nPASS Hebrew marks rejection preserves durable receipt and original note\nPASS all independent requests retain exactly one note and receipt\nRESULT 16 PASS / 3 FAIL\n",
+        "run.stderr": ""
+      }
+    },
+    "candidate01": {
+      "result": {
+        "started_at": "2026-12-04T03:45:59.025930+00:00",
+        "command": [
+          "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+          "-swift-version",
+          "6",
+          "-strict-concurrency=complete",
+          "-warnings-as-errors",
+          "-I",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/build/completion-miniapps/bridge-products",
+          "-I",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/build/completion-miniapps/sqlite-module",
+          "-module-cache-path",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/build/completion-miniapps/module-cache",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/Source/Core/Database/SQLiteDatabase.swift",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/Source/ChavrusaText/MiniApps/OtzariaMiniAppsReceiptJournal.swift",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/Tests/HQ/miniapps/OtzariaMiniAppsDocumentIdentityChecks.swift",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/Tests/HQ/miniapps/SQLiteTextOnlyTestSupport.swift",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/build/completion-miniapps/bridge-products/HanlinMiniAppsBridge.o",
+          "-o",
+          "/mnt/development/projects/evidence/otz-completion-pro-20261204/miniapps/candidate01/checks"
+        ],
+        "scope": "Original SQLiteDatabase and receipt journal, real temporary SQLite file, original precompiled HanlinMiniAppsBridge; no native UI/SDK acceptance",
+        "input_sha256": {
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/Source/Core/Database/SQLiteDatabase.swift": "9db707eb4b41d187adcc668fe50f69f59d830eb9209bf9ad04b28a5b9813254c",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/Source/ChavrusaText/MiniApps/OtzariaMiniAppsReceiptJournal.swift": "28cd0244894ec1ececfa52c5e299ea5005bad137c4e46bab57aab8919363a09a",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/Tests/HQ/miniapps/OtzariaMiniAppsDocumentIdentityChecks.swift": "ff033cde89655bbb628d199cd2fe21b55697fd043a8fc2d14bf6cacdcd2ba98c",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/Tests/HQ/miniapps/SQLiteTextOnlyTestSupport.swift": "df0cee3bfd06c77d66ba3826470ac38ade6a22d779bed9c1e0503c470999ce11"
+        },
+        "bridge_object_sha256": "8de39aed258f811557e71c73f2141efb623ca7824f88bec18d094b7df211949c",
+        "compile_exit": 0,
+        "run_exit": 0,
+        "passed": 19,
+        "failed": 0
+      },
+      "logs": {
+        "compile.stdout": "",
+        "compile.stderr": "",
+        "run.stdout": "PASS Latin fixture has distinct original identity bytes\nPASS Latin first original result commits once\nPASS Latin identical bytes preserve replay behavior\nPASS Latin real SQLite retains distinct opaque IDs\nPASS Latin foreign document cannot inherit successful acknowledgment\nPASS Latin rejection preserves durable receipt and original note\nPASS Hebrew presentation fixture has distinct original identity bytes\nPASS Hebrew presentation first original result commits once\nPASS Hebrew presentation identical bytes preserve replay behavior\nPASS Hebrew presentation real SQLite retains distinct opaque IDs\nPASS Hebrew presentation foreign document cannot inherit successful acknowledgment\nPASS Hebrew presentation rejection preserves durable receipt and original note\nPASS Hebrew marks fixture has distinct original identity bytes\nPASS Hebrew marks first original result commits once\nPASS Hebrew marks identical bytes preserve replay behavior\nPASS Hebrew marks real SQLite retains distinct opaque IDs\nPASS Hebrew marks foreign document cannot inherit successful acknowledgment\nPASS Hebrew marks rejection preserves durable receipt and original note\nPASS all independent requests retain exactly one note and receipt\nRESULT 19 PASS / 0 FAIL\n",
+        "run.stderr": ""
+      }
+    },
+    "persistence-baseline02": {
+      "result": {
+        "started_at": "2026-12-04T03:45:16.109695+00:00",
+        "command": [
+          "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+          "-swift-version",
+          "6",
+          "-strict-concurrency=complete",
+          "-warnings-as-errors",
+          "-I",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/build/completion-miniapps/bridge-products",
+          "-I",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/build/completion-miniapps/sqlite-module",
+          "-module-cache-path",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/build/completion-miniapps/module-cache",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/Source/Core/Database/SQLiteDatabase.swift",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/Source/ChavrusaText/MiniApps/OtzariaMiniAppsReceiptJournal.swift",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/Source/ChavrusaText/MiniApps/OtzariaMiniAppsDocument.swift",
+          "/mnt/development/projects/evidence/otz-completion-pro-20261204/miniapps/persistence-baseline02/Persistence.swift",
+          "/mnt/development/projects/evidence/otz-completion-pro-20261204/miniapps/persistence-baseline02/OriginalPlainWriteGuard.swift",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/Tests/HQ/miniapps/SQLiteTextOnlyTestSupport.swift",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/Tests/HQ/miniapps/OtzariaMiniAppsPersistenceIdentitySupport.swift",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/Tests/HQ/miniapps/OtzariaMiniAppsPersistenceIdentityChecks.swift",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/build/completion-miniapps/bridge-products/HanlinMiniAppsBridge.o",
+          "-o",
+          "/mnt/development/projects/evidence/otz-completion-pro-20261204/miniapps/persistence-baseline02/checks"
+        ],
+        "inputs_sha256": {
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/Source/Core/Database/SQLiteDatabase.swift": "9db707eb4b41d187adcc668fe50f69f59d830eb9209bf9ad04b28a5b9813254c",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/Source/ChavrusaText/MiniApps/OtzariaMiniAppsReceiptJournal.swift": "1d267e07fe52e1ff47b5e1e788f175ce07acfbb11d3408bebc7e0503d58005ff",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/Source/ChavrusaText/MiniApps/OtzariaMiniAppsDocument.swift": "0d21c657e2106ce3907059f11e2e8d3d12f83d1e793d7efe9b615fee77b22e74",
+          "/mnt/development/projects/evidence/otz-completion-pro-20261204/miniapps/persistence-baseline02/Persistence.swift": "5028ed468d2cc96e8e87e2c0e52511e83b4d92bfb708afbd8deee4f16eee00ea",
+          "/mnt/development/projects/evidence/otz-completion-pro-20261204/miniapps/persistence-baseline02/OriginalPlainWriteGuard.swift": "a3e8245ed9a5f4ab8e0a4e2c3ac5bc4cd5a5ef80be720a041f2a0f34fd97320a",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/Tests/HQ/miniapps/SQLiteTextOnlyTestSupport.swift": "df0cee3bfd06c77d66ba3826470ac38ade6a22d779bed9c1e0503c470999ce11",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/Tests/HQ/miniapps/OtzariaMiniAppsPersistenceIdentitySupport.swift": "5bf3b9b77ca35bb10c342eac26696cc098ecae40413b232959f44406537bdd87",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/Tests/HQ/miniapps/OtzariaMiniAppsPersistenceIdentityChecks.swift": "f7827d60adff898118e1e9b42523f30dd315825b37e03e5eed12d4760a6a1546"
+        },
+        "original_plain_write_source_sha256": "6292cbc042928e5d0accaa5bedcbfe441c32bf52ef8a68501af133e4a2fe1b96",
+        "original_plain_write_method_sha256": "235f0f9d031174f53c4ba032c5f21bebb11837e66c4ae6980dc2601f48b7593b",
+        "scope": "Whole original MiniApps persistence except outer iOS guard, original SQLite/journal/document; exact original requirePlainWrite method retained; explicit repository/annotation/CloudKit boundary doubles; no rich-ledger schema; no native/editor/provider claim",
+        "compile_exit": 0,
+        "run_exit": 1,
+        "passed": 15,
+        "failed": 15
+      },
+      "logs": {
+        "compile.stdout": "",
+        "compile.stderr": "",
+        "run.stdout": "PASS Latin foreign record cannot receive false successful UPDATE\nPASS Latin refused update leaves no success receipt or upload\nFAIL Latin saved annotation requires exact record identity\nPASS Latin same exact record updates original SQLite and commits once\nPASS Latin same exact record retains durable replay\nFAIL Latin committed receipt rejects foreign document\nFAIL Latin repeated callback rejects foreign document\nPASS Latin foreign replay never dispatches another edit or upload\nFAIL Latin retained files require original saved note identity\nFAIL Latin original receipt cannot acknowledge a replacement row\nPASS Hebrew presentation foreign record cannot receive false successful UPDATE\nPASS Hebrew presentation refused update leaves no success receipt or upload\nFAIL Hebrew presentation saved annotation requires exact record identity\nPASS Hebrew presentation same exact record updates original SQLite and commits once\nPASS Hebrew presentation same exact record retains durable replay\nFAIL Hebrew presentation committed receipt rejects foreign document\nFAIL Hebrew presentation repeated callback rejects foreign document\nPASS Hebrew presentation foreign replay never dispatches another edit or upload\nFAIL Hebrew presentation retained files require original saved note identity\nFAIL Hebrew presentation original receipt cannot acknowledge a replacement row\nPASS Hebrew marks foreign record cannot receive false successful UPDATE\nPASS Hebrew marks refused update leaves no success receipt or upload\nFAIL Hebrew marks saved annotation requires exact record identity\nPASS Hebrew marks same exact record updates original SQLite and commits once\nPASS Hebrew marks same exact record retains durable replay\nFAIL Hebrew marks committed receipt rejects foreign document\nFAIL Hebrew marks repeated callback rejects foreign document\nPASS Hebrew marks foreign replay never dispatches another edit or upload\nFAIL Hebrew marks retained files require original saved note identity\nFAIL Hebrew marks original receipt cannot acknowledge a replacement row\nRESULT 15 PASS / 15 FAIL\n",
+        "run.stderr": ""
+      }
+    },
+    "persistence-candidate01": {
+      "result": {
+        "started_at": "2026-12-04T03:46:01.597048+00:00",
+        "command": [
+          "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+          "-swift-version",
+          "6",
+          "-strict-concurrency=complete",
+          "-warnings-as-errors",
+          "-I",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/build/completion-miniapps/bridge-products",
+          "-I",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/build/completion-miniapps/sqlite-module",
+          "-module-cache-path",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/build/completion-miniapps/module-cache",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/Source/Core/Database/SQLiteDatabase.swift",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/Source/ChavrusaText/MiniApps/OtzariaMiniAppsReceiptJournal.swift",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/Source/ChavrusaText/MiniApps/OtzariaMiniAppsDocument.swift",
+          "/mnt/development/projects/evidence/otz-completion-pro-20261204/miniapps/persistence-candidate01/Persistence.swift",
+          "/mnt/development/projects/evidence/otz-completion-pro-20261204/miniapps/persistence-candidate01/OriginalPlainWriteGuard.swift",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/Tests/HQ/miniapps/SQLiteTextOnlyTestSupport.swift",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/Tests/HQ/miniapps/OtzariaMiniAppsPersistenceIdentitySupport.swift",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/Tests/HQ/miniapps/OtzariaMiniAppsPersistenceIdentityChecks.swift",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/build/completion-miniapps/bridge-products/HanlinMiniAppsBridge.o",
+          "-o",
+          "/mnt/development/projects/evidence/otz-completion-pro-20261204/miniapps/persistence-candidate01/checks"
+        ],
+        "scope": "Whole original MiniApps persistence except outer iOS guard, original SQLite/journal/document; exact original requirePlainWrite method retained; explicit repository/annotation/CloudKit boundary doubles; no rich-ledger schema; no native/editor/provider claim",
+        "input_sha256": {
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/Source/Core/Database/SQLiteDatabase.swift": "9db707eb4b41d187adcc668fe50f69f59d830eb9209bf9ad04b28a5b9813254c",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/Source/ChavrusaText/MiniApps/OtzariaMiniAppsReceiptJournal.swift": "28cd0244894ec1ececfa52c5e299ea5005bad137c4e46bab57aab8919363a09a",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/Source/ChavrusaText/MiniApps/OtzariaMiniAppsDocument.swift": "0d21c657e2106ce3907059f11e2e8d3d12f83d1e793d7efe9b615fee77b22e74",
+          "/mnt/development/projects/evidence/otz-completion-pro-20261204/miniapps/persistence-candidate01/Persistence.swift": "cabe159e966556a927244856378af96985b054db024e8a210a4e77e3fc45bfb4",
+          "/mnt/development/projects/evidence/otz-completion-pro-20261204/miniapps/persistence-candidate01/OriginalPlainWriteGuard.swift": "a3e8245ed9a5f4ab8e0a4e2c3ac5bc4cd5a5ef80be720a041f2a0f34fd97320a",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/Tests/HQ/miniapps/SQLiteTextOnlyTestSupport.swift": "df0cee3bfd06c77d66ba3826470ac38ade6a22d779bed9c1e0503c470999ce11",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/Tests/HQ/miniapps/OtzariaMiniAppsPersistenceIdentitySupport.swift": "5bf3b9b77ca35bb10c342eac26696cc098ecae40413b232959f44406537bdd87",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/Tests/HQ/miniapps/OtzariaMiniAppsPersistenceIdentityChecks.swift": "f7827d60adff898118e1e9b42523f30dd315825b37e03e5eed12d4760a6a1546"
+        },
+        "bridge_object_sha256": "8de39aed258f811557e71c73f2141efb623ca7824f88bec18d094b7df211949c",
+        "compile_exit": 0,
+        "run_exit": 0,
+        "passed": 30,
+        "failed": 0
+      },
+      "logs": {
+        "compile.stdout": "",
+        "compile.stderr": "",
+        "run.stdout": "PASS Latin foreign record cannot receive false successful UPDATE\nPASS Latin refused update leaves no success receipt or upload\nPASS Latin saved annotation requires exact record identity\nPASS Latin same exact record updates original SQLite and commits once\nPASS Latin same exact record retains durable replay\nPASS Latin committed receipt rejects foreign document\nPASS Latin repeated callback rejects foreign document\nPASS Latin foreign replay never dispatches another edit or upload\nPASS Latin retained files require original saved note identity\nPASS Latin original receipt cannot acknowledge a replacement row\nPASS Hebrew presentation foreign record cannot receive false successful UPDATE\nPASS Hebrew presentation refused update leaves no success receipt or upload\nPASS Hebrew presentation saved annotation requires exact record identity\nPASS Hebrew presentation same exact record updates original SQLite and commits once\nPASS Hebrew presentation same exact record retains durable replay\nPASS Hebrew presentation committed receipt rejects foreign document\nPASS Hebrew presentation repeated callback rejects foreign document\nPASS Hebrew presentation foreign replay never dispatches another edit or upload\nPASS Hebrew presentation retained files require original saved note identity\nPASS Hebrew presentation original receipt cannot acknowledge a replacement row\nPASS Hebrew marks foreign record cannot receive false successful UPDATE\nPASS Hebrew marks refused update leaves no success receipt or upload\nPASS Hebrew marks saved annotation requires exact record identity\nPASS Hebrew marks same exact record updates original SQLite and commits once\nPASS Hebrew marks same exact record retains durable replay\nPASS Hebrew marks committed receipt rejects foreign document\nPASS Hebrew marks repeated callback rejects foreign document\nPASS Hebrew marks foreign replay never dispatches another edit or upload\nPASS Hebrew marks retained files require original saved note identity\nPASS Hebrew marks original receipt cannot acknowledge a replacement row\nRESULT 30 PASS / 0 FAIL\n",
+        "run.stderr": ""
+      }
+    },
+    "original-receipt-regression01": {
+      "result": {
+        "started_at": "2026-12-04T03:46:06.156655+00:00",
+        "command": [
+          "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+          "-swift-version",
+          "6",
+          "-strict-concurrency=complete",
+          "-warnings-as-errors",
+          "-I",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/build/completion-miniapps/bridge-products",
+          "-I",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/build/completion-miniapps/sqlite-module",
+          "-module-cache-path",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/build/completion-miniapps/module-cache",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/Source/Core/Database/SQLiteDatabase.swift",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/Source/ChavrusaText/MiniApps/OtzariaMiniAppsReceiptJournal.swift",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/Tests/HQ/miniapps/OtzariaMiniAppsReceiptChecks.swift",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/Tests/HQ/miniapps/SQLiteTextOnlyTestSupport.swift",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/build/completion-miniapps/bridge-products/HanlinMiniAppsBridge.o",
+          "-o",
+          "/mnt/development/projects/evidence/otz-completion-pro-20261204/miniapps/original-receipt-regression01/checks"
+        ],
+        "scope": "Original SQLiteDatabase and receipt journal, real temporary SQLite file, original precompiled HanlinMiniAppsBridge; no native UI/SDK acceptance",
+        "input_sha256": {
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/Source/Core/Database/SQLiteDatabase.swift": "9db707eb4b41d187adcc668fe50f69f59d830eb9209bf9ad04b28a5b9813254c",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/Source/ChavrusaText/MiniApps/OtzariaMiniAppsReceiptJournal.swift": "28cd0244894ec1ececfa52c5e299ea5005bad137c4e46bab57aab8919363a09a",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/Tests/HQ/miniapps/OtzariaMiniAppsReceiptChecks.swift": "d46c9071933aa26841d50c6c10a46219c8205d7f6daf96305ca68d8a78977a11",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-miniapps-20261204/Tests/HQ/miniapps/SQLiteTextOnlyTestSupport.swift": "df0cee3bfd06c77d66ba3826470ac38ade6a22d779bed9c1e0503c470999ce11"
+        },
+        "bridge_object_sha256": "8de39aed258f811557e71c73f2141efb623ca7824f88bec18d094b7df211949c",
+        "compile_exit": 0,
+        "run_exit": 0,
+        "passed": 8,
+        "failed": 0
+      },
+      "logs": {
+        "compile.stdout": "",
+        "compile.stderr": "",
+        "run.stdout": "COMMITTED_WITHOUT_TRANSPORT_ACK\nREPLAYED_WITHOUT_SECOND_EDIT\nPASS edit_and_receipt_commit_in_original_sqlite_transaction\nPASS same_result_replay_does_not_run_edit\nPASS conflicting_callback_preserves_original_edit\nPASS byte_distinct_result_must_not_replay_as_original\nPASS profile_retirement_rolls_back_edit_and_receipt\nPASS failed_native_edit_never_leaves_ack_receipt\nPASS first_process_durably_saves_before_callback_ack\nPASS new_process_replays_saved_receipt_without_duplicate\nRESULT 8 PASS / 0 FAIL\n",
+        "run.stderr": ""
+      }
+    }
+  },
+  "unqualified_setup": "persistence-baseline01 omitted the original plain-write admission; not counted. Exact original admission restored in baseline02. Original UPDATE safety was already correct."
+}
