@@ -144,35 +144,65 @@ extension ReaderViewModel {
     }
 
     func jumpToPart(_ part: Int) {
-        guard let book = currentBook else { return }
+        guard let book = currentBook, book.backendLocator == nil else { return }
         let bkid = String(book.id)
+        let connection = bookConnection
+        let database = connection.db
+        let archive = connection.currentArchiveId
+        let backend = BackendCoordinator.shared.activeBackendID
+        let backendGeneration = BackendCoordinator.shared.generation
+        let adapterEnabled = OtzariaBookConnectionAdapter.isEnabled
         Task.detached { [weak self] in
             guard let self else { return }
-            let minPage = await self.bookConnection.getMinPagesInPart(bkid: bkid, part: part)
-            guard let result = await self.bookConnection.getContent(
+            let minPage = connection.getMinPagesInPart(bkid: bkid, part: part)
+            guard let result = connection.getContent(
                 bkid: bkid, part: part, page: minPage
             )
             else { return }
 
             await MainActor.run { [result] in
-                self.updateContentState(with: result)
+                self.updateContentState(with: result, validating: {
+                    self.currentBook === book
+                        && self.currentBook?.backendLocator == nil
+                        && self.bookConnection === connection
+                        && connection.db === database
+                        && connection.currentArchiveId == archive
+                        && BackendCoordinator.shared.activeBackendID == backend
+                        && BackendCoordinator.shared.generation == backendGeneration
+                        && OtzariaBookConnectionAdapter.isEnabled == adapterEnabled
+                })
             }
         }
     }
 
     func jumpToPage(_ page: Int) {
-        guard let book = currentBook else { return }
+        guard let book = currentBook, book.backendLocator == nil else { return }
         let bkid = String(book.id)
         let part = currentPart ?? -1 <= 1 ? 1 : currentPart!
+        let connection = bookConnection
+        let database = connection.db
+        let archive = connection.currentArchiveId
+        let backend = BackendCoordinator.shared.activeBackendID
+        let backendGeneration = BackendCoordinator.shared.generation
+        let adapterEnabled = OtzariaBookConnectionAdapter.isEnabled
         Task.detached { [weak self] in
             guard let self else { return }
-            guard let result = await self.bookConnection.getContent(
+            guard let result = connection.getContent(
                 bkid: bkid, part: part, page: page
             )
             else { return }
 
             await MainActor.run { [result] in
-                self.updateContentState(with: result)
+                self.updateContentState(with: result, validating: {
+                    self.currentBook === book
+                        && self.currentBook?.backendLocator == nil
+                        && self.bookConnection === connection
+                        && connection.db === database
+                        && connection.currentArchiveId == archive
+                        && BackendCoordinator.shared.activeBackendID == backend
+                        && BackendCoordinator.shared.generation == backendGeneration
+                        && OtzariaBookConnectionAdapter.isEnabled == adapterEnabled
+                })
             }
         }
     }

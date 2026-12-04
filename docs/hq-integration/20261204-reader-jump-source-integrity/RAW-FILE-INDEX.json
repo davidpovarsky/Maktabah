@@ -1,0 +1,2155 @@
+{
+  "files": [
+    {
+      "path": "CANDIDATE-STAGED.json",
+      "bytes": 5225,
+      "sha256": "2709ba1f6e61e8ff5f2f62e5cb947a7f9c9bd951f7778c7087d7b56d5c6d3569"
+    },
+    {
+      "path": "DEPENDENCY-PLAN01.json",
+      "bytes": 34226,
+      "sha256": "e89eb271fb43a9d3ab1e5239c147dc9c6e1c7d2d5e1f4a6752c64d747648cf52"
+    },
+    {
+      "path": "DEPENDENCY-PLAN01.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "DEPENDENCY-PLAN01.stdout",
+      "bytes": 34226,
+      "sha256": "e89eb271fb43a9d3ab1e5239c147dc9c6e1c7d2d5e1f4a6752c64d747648cf52"
+    },
+    {
+      "path": "DEPENDENCY-VERIFIED01.json",
+      "bytes": 1012,
+      "sha256": "d59e0faf7fa6e3f3dc7817639fa99ffa209f5c8c0946d91cb04d1c445a48bee2"
+    },
+    {
+      "path": "ReaderJumpNativePhase.py",
+      "bytes": 16251,
+      "sha256": "ba3fcd19db7123c4090ff8c0928fd5dd3be766054be97bc9909391f55c88559a"
+    },
+    {
+      "path": "STAGED01.json",
+      "bytes": 7794,
+      "sha256": "b2b3f4b3d353ab3e3d5e37486d5d421642ef259042d55c6df51b8c1cbe762b3f"
+    },
+    {
+      "path": "baseline01-AFTER.json",
+      "bytes": 968375,
+      "sha256": "a610611f8858afc3f98ba1647d9a8a361688082163dbd7479b0d3e698dd4f06f"
+    },
+    {
+      "path": "baseline01-FIT.json",
+      "bytes": 921298,
+      "sha256": "8583267dfe4eda56cdd5b2cec5878f836bb845b2c27e0f1987171723e18e6ce9"
+    },
+    {
+      "path": "baseline01-LAUNCH.json",
+      "bytes": 3606,
+      "sha256": "2e6461fac2af34f3fb30d90f9670987b07fb7f4a5c39a4dc2d8ef625d850fa56"
+    },
+    {
+      "path": "baseline01-WRAPPER.json",
+      "bytes": 402,
+      "sha256": "a5a0920b2e0885c927dc2f7b57d0ae77f3ed367a8b1ccd8764a5fd50911d14cf"
+    },
+    {
+      "path": "baseline01-wrapper.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline01-wrapper.stdout",
+      "bytes": 470,
+      "sha256": "1f469454a5e38a8b23d9b1bbe18dc324169e79e98d11256e11b20bac68269428"
+    },
+    {
+      "path": "baseline01/CASES.json",
+      "bytes": 214917,
+      "sha256": "f8e82aae9338c8184fee6e10d8c76d615141cf07af5966260f11a2151485fa45"
+    },
+    {
+      "path": "baseline01/COMMANDS.json",
+      "bytes": 6754,
+      "sha256": "36429695428d2561d5d8572b5b2ad58de49112f465e0b362546c9712a4d02327"
+    },
+    {
+      "path": "baseline01/EXPECTED-INVENTORY.json",
+      "bytes": 124901,
+      "sha256": "eedc1e75d9b537643c6aaed9c3ea011b399458c27590aa9af6a9d1f59a5b3f2d"
+    },
+    {
+      "path": "baseline01/INPUTS.json",
+      "bytes": 37509,
+      "sha256": "ba215d4eae7a7a254f8e26b88668088eac4ddd07661d9c2e57b70829e4e29937"
+    },
+    {
+      "path": "baseline01/RESULT.json",
+      "bytes": 191308,
+      "sha256": "a5f1ec2a4a9d8cf12d2462dda744400e8827dc9399e5a61173100dbf18c49dcb"
+    },
+    {
+      "path": "baseline01/compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline01/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline01/fixture/first.sqlite",
+      "bytes": 278528,
+      "sha256": "9050356735850e13a69fc8f99d8fff0218dffca8fe49a7f6a57dec0de65a3aa9"
+    },
+    {
+      "path": "baseline01/fixture/second.sqlite",
+      "bytes": 278528,
+      "sha256": "1c3a66bfff662920ec3ff36399e6bf0e6e69a60ec51cc7b89667d44c4861ca9c"
+    },
+    {
+      "path": "baseline01/generated/00-BookConnection.swift",
+      "bytes": 18726,
+      "sha256": "e17a2f9f5fccba5161ea64a20856b6badcbc521e9487ece4207d7034efc18a13"
+    },
+    {
+      "path": "baseline01/generated/01-SQLiteDatabase.swift",
+      "bytes": 29975,
+      "sha256": "f0b3cd80cebf6d0d8b48234732b21551e7422cb7c9c4b25046beb3a6e6f02171"
+    },
+    {
+      "path": "baseline01/generated/02-OtzariaBookConnectionAdapter.swift",
+      "bytes": 4878,
+      "sha256": "1e0f2a291650c8be49168de213f498f49aa4285a93f6d23815c701898dd0f84b"
+    },
+    {
+      "path": "baseline01/generated/03-ArchiveErrors.swift",
+      "bytes": 2837,
+      "sha256": "e3b3571017011141e3fd3c1028d576f6019e7e422a76aa109c6bc9b4b13ad058"
+    },
+    {
+      "path": "baseline01/generated/04-AppLogger.swift",
+      "bytes": 1513,
+      "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436"
+    },
+    {
+      "path": "baseline01/generated/05-BookContent.swift",
+      "bytes": 719,
+      "sha256": "82983363bf2fd19e7294fcef37e6502ad8b5b7781547faa49415608657a90ef5"
+    },
+    {
+      "path": "baseline01/generated/06-CleanedTextKey.swift",
+      "bytes": 456,
+      "sha256": "1ff574a78bfc2cf661b6c80e4f98333cc1fa666e54ee4d3a209b8c50ae477673"
+    },
+    {
+      "path": "baseline01/generated/07-ProcessedArabicContent.swift",
+      "bytes": 1266,
+      "sha256": "2f4a5248cd40b4c68a2d5e8a6ef89eab83f3df6163f9a3862e0f112651b0e9f8"
+    },
+    {
+      "path": "baseline01/generated/08-TOC.swift",
+      "bytes": 519,
+      "sha256": "7aaf1e8185e7d72c230c0689ef0666dd6096894977f1d7d7f308873c0726dc50"
+    },
+    {
+      "path": "baseline01/generated/09-TOCNode.swift",
+      "bytes": 1139,
+      "sha256": "42c28989766ad887946c01b69a2bebb0e46d0342de8ad63f78f67a1d795f8152"
+    },
+    {
+      "path": "baseline01/generated/10-BookPageCache.swift",
+      "bytes": 9206,
+      "sha256": "55ce1d4b902d82ed1536f20ec8e21b265cd5739a4ae1c62094b95a07a4bae780"
+    },
+    {
+      "path": "baseline01/generated/11-BooksData.swift",
+      "bytes": 1899,
+      "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea"
+    },
+    {
+      "path": "baseline01/generated/12-StringInterner.swift",
+      "bytes": 1386,
+      "sha256": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935"
+    },
+    {
+      "path": "baseline01/generated/13-String+Arabic.swift",
+      "bytes": 12083,
+      "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9"
+    },
+    {
+      "path": "baseline01/generated/14-String+ArabicDigits.swift",
+      "bytes": 2395,
+      "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363"
+    },
+    {
+      "path": "baseline01/generated/15-LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "path": "baseline01/generated/16-LibraryBackendProtocols.swift",
+      "bytes": 9146,
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+    },
+    {
+      "path": "baseline01/generated/17-LibraryStudyModels.swift",
+      "bytes": 11729,
+      "sha256": "235520d7d9d2e9926055f1bb550e87f21a68237c2fdaf28c19cd5cc2f9487d1a"
+    },
+    {
+      "path": "baseline01/generated/18-LibraryStudyLayoutPreferences.swift",
+      "bytes": 11604,
+      "sha256": "fda7814f5743128c0cbe8efe803f7398272b0e489f96378ae2a13987982ff894"
+    },
+    {
+      "path": "baseline01/generated/19-SefariaModels.swift",
+      "bytes": 15510,
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e"
+    },
+    {
+      "path": "baseline01/generated/20-BackendCoordinator.swift",
+      "bytes": 40053,
+      "sha256": "2ed59e34912cb1e1a0b37c74b28117bf97bb21ccaae62e56cb0035be52e514d1"
+    },
+    {
+      "path": "baseline01/generated/21-ReaderContentLoadCoordinator.swift",
+      "bytes": 12268,
+      "sha256": "1ce79e9b4fe86a35c1a3d786cffb4b3878097965a6c9e473287bcd3e79700108"
+    },
+    {
+      "path": "baseline01/generated/22-ReaderInitialContentRequest.swift",
+      "bytes": 2841,
+      "sha256": "b1a8fb7778da58078bd051c0f04bc75fccacffbc0b675c8c7db6efb9ac628a1a"
+    },
+    {
+      "path": "baseline01/generated/23-ReaderBackendPagingCoordinator.swift",
+      "bytes": 4616,
+      "sha256": "bdfd4e1f6786da17afeae806e90810c185048648025c9adb8bf02e1aa040902d"
+    },
+    {
+      "path": "baseline01/generated/24-ViewModelBase.swift",
+      "bytes": 2267,
+      "sha256": "e88982664867a2ad76674348ed57b454b648eed598d4c7d01c3a5513a9de61dd"
+    },
+    {
+      "path": "baseline01/generated/25-NotificationToken.swift",
+      "bytes": 592,
+      "sha256": "7422e78fc78fdbbba352093781fc3a828ebcc09baaaae5887298c50fc924a3f8"
+    },
+    {
+      "path": "baseline01/generated/26-ZstdDecompressor.swift",
+      "bytes": 4845,
+      "sha256": "628261e8c41cee3db3eb87c90da7f3b25d2f3e1cc180599b8456a635507ea09c"
+    },
+    {
+      "path": "baseline01/generated/27-ZSTDContextWrapper.swift",
+      "bytes": 335,
+      "sha256": "3401e17dddb255c66065806016bf858728c4f5a4928cbfce485334c2d17a77bd"
+    },
+    {
+      "path": "baseline01/generated/28-ZstdShim.swift",
+      "bytes": 3213,
+      "sha256": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999"
+    },
+    {
+      "path": "baseline01/generated/Controls.swift",
+      "bytes": 46974,
+      "sha256": "d2e4bf04d6f2b0a95923c6d02718915a47f0ae6ebedb9e38066a6e0b977121aa"
+    },
+    {
+      "path": "baseline01/generated/FixtureBoundaries.swift",
+      "bytes": 5963,
+      "sha256": "505a462ae36ae69c73b94e172eff4ff8664dac9af7f930c04bb7a13fed3b8050"
+    },
+    {
+      "path": "baseline01/generated/OriginalReaderReceiver.swift",
+      "bytes": 7799,
+      "sha256": "b26ef842f40c947792a1faf736fa1d37f2d4a98d4f38edc83ddf0725ad70bd0f"
+    },
+    {
+      "path": "baseline01/generated/OriginalUtilityMembers.swift",
+      "bytes": 1444,
+      "sha256": "9b715422818143fa066f7d81aa841ca85ae3f03c07559675e692ed05d9d92cef"
+    },
+    {
+      "path": "baseline01/inputs/Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "bytes": 6786,
+      "sha256": "cadcaa0950380800a5309fdfaa2581ce0a503b3b6717246890cde6332e5e5e25"
+    },
+    {
+      "path": "baseline01/inputs/PROJECT_AGENT_GUIDANCE.md",
+      "bytes": 6019,
+      "sha256": "2c693a6e13a6c878c31bb249f40a01427e74dfc9e29d912a043f4c6dda6ed1c0"
+    },
+    {
+      "path": "baseline01/inputs/Package.swift",
+      "bytes": 14210,
+      "sha256": "bf1cddbc04fa4e1b803ab22c15be52fc4db805424f18910b29589ca303ab152b"
+    },
+    {
+      "path": "baseline01/inputs/Source/ChavrusaText/Navigation/ReaderBackendPagingCoordinator.swift",
+      "bytes": 4616,
+      "sha256": "bdfd4e1f6786da17afeae806e90810c185048648025c9adb8bf02e1aa040902d"
+    },
+    {
+      "path": "baseline01/inputs/Source/ChavrusaText/Navigation/ReaderContentLoadCoordinator.swift",
+      "bytes": 12268,
+      "sha256": "1ce79e9b4fe86a35c1a3d786cffb4b3878097965a6c9e473287bcd3e79700108"
+    },
+    {
+      "path": "baseline01/inputs/Source/ChavrusaText/Navigation/ReaderInitialContentRequest.swift",
+      "bytes": 2841,
+      "sha256": "b1a8fb7778da58078bd051c0f04bc75fccacffbc0b675c8c7db6efb9ac628a1a"
+    },
+    {
+      "path": "baseline01/inputs/Source/Core/Configuration/AppLogger.swift",
+      "bytes": 1513,
+      "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436"
+    },
+    {
+      "path": "baseline01/inputs/Source/Core/Database/ArchiveErrors.swift",
+      "bytes": 2837,
+      "sha256": "e3b3571017011141e3fd3c1028d576f6019e7e422a76aa109c6bc9b4b13ad058"
+    },
+    {
+      "path": "baseline01/inputs/Source/Core/Database/BookConnection.swift",
+      "bytes": 18726,
+      "sha256": "e17a2f9f5fccba5161ea64a20856b6badcbc521e9487ece4207d7034efc18a13"
+    },
+    {
+      "path": "baseline01/inputs/Source/Core/Database/DatabaseManager.swift",
+      "bytes": 16704,
+      "sha256": "b7c02ed88929454b2ac8625fb3a0e6dc726cd5e5092cd837d0cc7e9403bfd87f"
+    },
+    {
+      "path": "baseline01/inputs/Source/Core/Database/SQLiteDatabase.swift",
+      "bytes": 29975,
+      "sha256": "f0b3cd80cebf6d0d8b48234732b21551e7422cb7c9c4b25046beb3a6e6f02171"
+    },
+    {
+      "path": "baseline01/inputs/Source/Core/Database/ZSTDContextWrapper.swift",
+      "bytes": 335,
+      "sha256": "3401e17dddb255c66065806016bf858728c4f5a4928cbfce485334c2d17a77bd"
+    },
+    {
+      "path": "baseline01/inputs/Source/Core/Database/ZstdDecompressor.swift",
+      "bytes": 4845,
+      "sha256": "628261e8c41cee3db3eb87c90da7f3b25d2f3e1cc180599b8456a635507ea09c"
+    },
+    {
+      "path": "baseline01/inputs/Source/Core/Database/ZstdShim.swift",
+      "bytes": 3213,
+      "sha256": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999"
+    },
+    {
+      "path": "baseline01/inputs/Source/Core/Models/NotificationToken.swift",
+      "bytes": 592,
+      "sha256": "7422e78fc78fdbbba352093781fc3a828ebcc09baaaae5887298c50fc924a3f8"
+    },
+    {
+      "path": "baseline01/inputs/Source/Core/TextProcessing/ArabicTextRenderer.swift",
+      "bytes": 22375,
+      "sha256": "081490bb73a937166d746e5bdf6ad4314f08427b696f285cd7abb5521474ed0f"
+    },
+    {
+      "path": "baseline01/inputs/Source/Core/TextProcessing/String+Arabic.swift",
+      "bytes": 12083,
+      "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9"
+    },
+    {
+      "path": "baseline01/inputs/Source/Core/TextProcessing/String+ArabicDigits.swift",
+      "bytes": 2395,
+      "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363"
+    },
+    {
+      "path": "baseline01/inputs/Source/Core/TextProcessing/String+TextCleaning.swift",
+      "bytes": 21065,
+      "sha256": "dcbe10e5674006c54848a3275a710a3f74a95d946cfb2b160ee6330c6b5f604d"
+    },
+    {
+      "path": "baseline01/inputs/Source/Core/TextProcessing/StringInterner.swift",
+      "bytes": 1386,
+      "sha256": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935"
+    },
+    {
+      "path": "baseline01/inputs/Source/Core/ViewModels/Base/ViewModelBase.swift",
+      "bytes": 2267,
+      "sha256": "e88982664867a2ad76674348ed57b454b648eed598d4c7d01c3a5513a9de61dd"
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Library/Database/LibraryDataManager.swift",
+      "bytes": 45333,
+      "sha256": "05653a3a9e7f86bd0825f65961afe39f8e34d54e5ff137317d14504b788dfa17"
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Library/Models/BooksData.swift",
+      "bytes": 1899,
+      "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea"
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Reader/Cache/BookPageCache.swift",
+      "bytes": 9206,
+      "sha256": "55ce1d4b902d82ed1536f20ec8e21b265cd5739a4ae1c62094b95a07a4bae780"
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Reader/Models/BookContent.swift",
+      "bytes": 719,
+      "sha256": "82983363bf2fd19e7294fcef37e6502ad8b5b7781547faa49415608657a90ef5"
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Reader/Models/CleanedTextKey.swift",
+      "bytes": 456,
+      "sha256": "1ff574a78bfc2cf661b6c80e4f98333cc1fa666e54ee4d3a209b8c50ae477673"
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Reader/Models/ProcessedArabicContent.swift",
+      "bytes": 1266,
+      "sha256": "2f4a5248cd40b4c68a2d5e8a6ef89eab83f3df6163f9a3862e0f112651b0e9f8"
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Reader/Models/TOC.swift",
+      "bytes": 519,
+      "sha256": "7aaf1e8185e7d72c230c0689ef0666dd6096894977f1d7d7f308873c0726dc50"
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Reader/Models/TOCNode.swift",
+      "bytes": 1139,
+      "sha256": "42c28989766ad887946c01b69a2bebb0e46d0342de8ad63f78f67a1d795f8152"
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift",
+      "bytes": 22382,
+      "sha256": "2030091772d9493172fbd97b45367217b07d8be6c37d2dbd99c5f5621867549a"
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Reader/ViewModel/Extensions/Reader+Navigation.swift",
+      "bytes": 6612,
+      "sha256": "493faa9900538d798bab1bc6ad88ce040a53784e078de8c36541ffe7d559b22a"
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Reader/ViewModel/Extensions/Reader+iOS.swift",
+      "bytes": 3985,
+      "sha256": "1b884808738ff14381997db9549e729665a2ba46330c44ce0f473a851c4e9ab8"
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift",
+      "bytes": 11932,
+      "sha256": "18370ba16f7a0fda9615b3c17fd17e8ddc213bbfe6173d6722287151caabfa3c"
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+      "bytes": 19073,
+      "sha256": "3dc1669b3e1c3380ab01c4c302ada16924fa58e9b3472043157d08b2ab3288ca"
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Reader/iOS/Toolbar/iOSReaderNavigationPopoverView.swift",
+      "bytes": 10741,
+      "sha256": "59212349bc82314c6487248f9b7cbc051ea2f95a44482e665559bbf845f35441"
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Reader/macOS/Navigation.swift",
+      "bytes": 3431,
+      "sha256": "b3ff28711a720e1c85c7ca3995c1513ac416fa4433e3e1ca69c5627ae8e8a202"
+    },
+    {
+      "path": "baseline01/inputs/Source/LibraryBackend/BackendCoordinator.swift",
+      "bytes": 39930,
+      "sha256": "1edb32c791991cf8756a16bbc2876f01a96e6aa680bbef3d09d04bf3c4065250"
+    },
+    {
+      "path": "baseline01/inputs/Source/LibraryBackend/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "path": "baseline01/inputs/Source/LibraryBackend/LibraryBackendProtocols.swift",
+      "bytes": 9146,
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+    },
+    {
+      "path": "baseline01/inputs/Source/LibraryBackend/StudyLayout/LibraryStudyLayoutPreferences.swift",
+      "bytes": 11604,
+      "sha256": "fda7814f5743128c0cbe8efe803f7398272b0e489f96378ae2a13987982ff894"
+    },
+    {
+      "path": "baseline01/inputs/Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift",
+      "bytes": 11729,
+      "sha256": "235520d7d9d2e9926055f1bb550e87f21a68237c2fdaf28c19cd5cc2f9487d1a"
+    },
+    {
+      "path": "baseline01/inputs/Source/Otzaria/Compatibility/OtzariaBackendActivation.swift",
+      "bytes": 400,
+      "sha256": "4d67a143d659e36bd64935667962df046a2b7a6a2e65569421c86f797a2cece5"
+    },
+    {
+      "path": "baseline01/inputs/Source/Otzaria/Compatibility/OtzariaBookConnectionAdapter.swift",
+      "bytes": 4878,
+      "sha256": "1e0f2a291650c8be49168de213f498f49aa4285a93f6d23815c701898dd0f84b"
+    },
+    {
+      "path": "baseline01/inputs/Source/Sefaria/Domain/SefariaModels.swift",
+      "bytes": 15510,
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e"
+    },
+    {
+      "path": "baseline01/reader-jump-source-integrity-controls",
+      "bytes": 4540856,
+      "sha256": "1a434c9dd6051ec695360f29f8db662000dc97e27547130cac0c4d286464b439"
+    },
+    {
+      "path": "baseline01/runner.py",
+      "bytes": 55256,
+      "sha256": "0bca94ba7c5d5b96c0df82948f8c74e7352a0a7f070c260e443b45945402502a"
+    },
+    {
+      "path": "baseline01/runtime.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline01/runtime.stdout",
+      "bytes": 43,
+      "sha256": "ecba64e2e9c0ebf8b5da58fd04ede6465b330060e0d82f18754d97a273d5db06"
+    },
+    {
+      "path": "baseline01/sdk.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline01/sdk.stdout",
+      "bytes": 99,
+      "sha256": "7da0fd6d11521838939c36a6c45bfaeb893ecd0f8db281f9093f2c93af465ed1"
+    },
+    {
+      "path": "baseline01/version.stderr",
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "path": "baseline01/version.stdout",
+      "bytes": 98,
+      "sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83"
+    },
+    {
+      "path": "candidate01-AFTER.json",
+      "bytes": 822260,
+      "sha256": "9e417f60711a73193b986cc82d111c17b39e00c6faec59e842b5ffd0a85539b7"
+    },
+    {
+      "path": "candidate01-FIT.json",
+      "bytes": 827066,
+      "sha256": "b450d1888164a43ed36f53034cf9dce3e47c024f88495b2bbcf4f2e59d34003a"
+    },
+    {
+      "path": "candidate01-LAUNCH.json",
+      "bytes": 3605,
+      "sha256": "83f99a4017e349d96089dc80ad4cd4d8c960f1b7e00044a34eef20fae30f5d89"
+    },
+    {
+      "path": "candidate01-WRAPPER.json",
+      "bytes": 403,
+      "sha256": "74fe5c72862461ff822be259842129235a5d9566c54fd8516054f78847b88e37"
+    },
+    {
+      "path": "candidate01-wrapper.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate01-wrapper.stdout",
+      "bytes": 462,
+      "sha256": "9e1774a23e168748b681825b71ff5cdc493039c417bb3548c59f71933513d3fa"
+    },
+    {
+      "path": "candidate01/CASES.json",
+      "bytes": 204489,
+      "sha256": "394574cc68e599625761fe28dbd8b5f662d0904055cc82be253c4795293994be"
+    },
+    {
+      "path": "candidate01/COMMANDS.json",
+      "bytes": 6792,
+      "sha256": "8173a91e270301afb9672639dbf69e94e72f0ae0be81ee85647bc76d4d2a6348"
+    },
+    {
+      "path": "candidate01/EXPECTED-INVENTORY.json",
+      "bytes": 124901,
+      "sha256": "eedc1e75d9b537643c6aaed9c3ea011b399458c27590aa9af6a9d1f59a5b3f2d"
+    },
+    {
+      "path": "candidate01/INPUTS.json",
+      "bytes": 37577,
+      "sha256": "6d6201150cf75ef5a652593688d2cf5b96153e32504d8b0d5f319ae474aef442"
+    },
+    {
+      "path": "candidate01/RESULT.json",
+      "bytes": 181111,
+      "sha256": "40f1655106c47c2d43a5cff4813ff2bf537f364ff951adeff42a734b5344a0ed"
+    },
+    {
+      "path": "candidate01/compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate01/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate01/fixture/first.sqlite",
+      "bytes": 278528,
+      "sha256": "9050356735850e13a69fc8f99d8fff0218dffca8fe49a7f6a57dec0de65a3aa9"
+    },
+    {
+      "path": "candidate01/fixture/second.sqlite",
+      "bytes": 278528,
+      "sha256": "1c3a66bfff662920ec3ff36399e6bf0e6e69a60ec51cc7b89667d44c4861ca9c"
+    },
+    {
+      "path": "candidate01/generated/00-BookConnection.swift",
+      "bytes": 18726,
+      "sha256": "e17a2f9f5fccba5161ea64a20856b6badcbc521e9487ece4207d7034efc18a13"
+    },
+    {
+      "path": "candidate01/generated/01-SQLiteDatabase.swift",
+      "bytes": 29975,
+      "sha256": "f0b3cd80cebf6d0d8b48234732b21551e7422cb7c9c4b25046beb3a6e6f02171"
+    },
+    {
+      "path": "candidate01/generated/02-OtzariaBookConnectionAdapter.swift",
+      "bytes": 4878,
+      "sha256": "1e0f2a291650c8be49168de213f498f49aa4285a93f6d23815c701898dd0f84b"
+    },
+    {
+      "path": "candidate01/generated/03-ArchiveErrors.swift",
+      "bytes": 2837,
+      "sha256": "e3b3571017011141e3fd3c1028d576f6019e7e422a76aa109c6bc9b4b13ad058"
+    },
+    {
+      "path": "candidate01/generated/04-AppLogger.swift",
+      "bytes": 1513,
+      "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436"
+    },
+    {
+      "path": "candidate01/generated/05-BookContent.swift",
+      "bytes": 719,
+      "sha256": "82983363bf2fd19e7294fcef37e6502ad8b5b7781547faa49415608657a90ef5"
+    },
+    {
+      "path": "candidate01/generated/06-CleanedTextKey.swift",
+      "bytes": 456,
+      "sha256": "1ff574a78bfc2cf661b6c80e4f98333cc1fa666e54ee4d3a209b8c50ae477673"
+    },
+    {
+      "path": "candidate01/generated/07-ProcessedArabicContent.swift",
+      "bytes": 1266,
+      "sha256": "2f4a5248cd40b4c68a2d5e8a6ef89eab83f3df6163f9a3862e0f112651b0e9f8"
+    },
+    {
+      "path": "candidate01/generated/08-TOC.swift",
+      "bytes": 519,
+      "sha256": "7aaf1e8185e7d72c230c0689ef0666dd6096894977f1d7d7f308873c0726dc50"
+    },
+    {
+      "path": "candidate01/generated/09-TOCNode.swift",
+      "bytes": 1139,
+      "sha256": "42c28989766ad887946c01b69a2bebb0e46d0342de8ad63f78f67a1d795f8152"
+    },
+    {
+      "path": "candidate01/generated/10-BookPageCache.swift",
+      "bytes": 9206,
+      "sha256": "55ce1d4b902d82ed1536f20ec8e21b265cd5739a4ae1c62094b95a07a4bae780"
+    },
+    {
+      "path": "candidate01/generated/11-BooksData.swift",
+      "bytes": 1899,
+      "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea"
+    },
+    {
+      "path": "candidate01/generated/12-StringInterner.swift",
+      "bytes": 1386,
+      "sha256": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935"
+    },
+    {
+      "path": "candidate01/generated/13-String+Arabic.swift",
+      "bytes": 12083,
+      "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9"
+    },
+    {
+      "path": "candidate01/generated/14-String+ArabicDigits.swift",
+      "bytes": 2395,
+      "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363"
+    },
+    {
+      "path": "candidate01/generated/15-LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "path": "candidate01/generated/16-LibraryBackendProtocols.swift",
+      "bytes": 9146,
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+    },
+    {
+      "path": "candidate01/generated/17-LibraryStudyModels.swift",
+      "bytes": 11729,
+      "sha256": "235520d7d9d2e9926055f1bb550e87f21a68237c2fdaf28c19cd5cc2f9487d1a"
+    },
+    {
+      "path": "candidate01/generated/18-LibraryStudyLayoutPreferences.swift",
+      "bytes": 11604,
+      "sha256": "fda7814f5743128c0cbe8efe803f7398272b0e489f96378ae2a13987982ff894"
+    },
+    {
+      "path": "candidate01/generated/19-SefariaModels.swift",
+      "bytes": 15510,
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e"
+    },
+    {
+      "path": "candidate01/generated/20-BackendCoordinator.swift",
+      "bytes": 40053,
+      "sha256": "2ed59e34912cb1e1a0b37c74b28117bf97bb21ccaae62e56cb0035be52e514d1"
+    },
+    {
+      "path": "candidate01/generated/21-ReaderContentLoadCoordinator.swift",
+      "bytes": 12268,
+      "sha256": "1ce79e9b4fe86a35c1a3d786cffb4b3878097965a6c9e473287bcd3e79700108"
+    },
+    {
+      "path": "candidate01/generated/22-ReaderInitialContentRequest.swift",
+      "bytes": 2841,
+      "sha256": "b1a8fb7778da58078bd051c0f04bc75fccacffbc0b675c8c7db6efb9ac628a1a"
+    },
+    {
+      "path": "candidate01/generated/23-ReaderBackendPagingCoordinator.swift",
+      "bytes": 4616,
+      "sha256": "bdfd4e1f6786da17afeae806e90810c185048648025c9adb8bf02e1aa040902d"
+    },
+    {
+      "path": "candidate01/generated/24-ViewModelBase.swift",
+      "bytes": 2267,
+      "sha256": "e88982664867a2ad76674348ed57b454b648eed598d4c7d01c3a5513a9de61dd"
+    },
+    {
+      "path": "candidate01/generated/25-NotificationToken.swift",
+      "bytes": 592,
+      "sha256": "7422e78fc78fdbbba352093781fc3a828ebcc09baaaae5887298c50fc924a3f8"
+    },
+    {
+      "path": "candidate01/generated/26-ZstdDecompressor.swift",
+      "bytes": 4845,
+      "sha256": "628261e8c41cee3db3eb87c90da7f3b25d2f3e1cc180599b8456a635507ea09c"
+    },
+    {
+      "path": "candidate01/generated/27-ZSTDContextWrapper.swift",
+      "bytes": 335,
+      "sha256": "3401e17dddb255c66065806016bf858728c4f5a4928cbfce485334c2d17a77bd"
+    },
+    {
+      "path": "candidate01/generated/28-ZstdShim.swift",
+      "bytes": 3213,
+      "sha256": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999"
+    },
+    {
+      "path": "candidate01/generated/Controls.swift",
+      "bytes": 46974,
+      "sha256": "d2e4bf04d6f2b0a95923c6d02718915a47f0ae6ebedb9e38066a6e0b977121aa"
+    },
+    {
+      "path": "candidate01/generated/FixtureBoundaries.swift",
+      "bytes": 5963,
+      "sha256": "505a462ae36ae69c73b94e172eff4ff8664dac9af7f930c04bb7a13fed3b8050"
+    },
+    {
+      "path": "candidate01/generated/OriginalReaderReceiver.swift",
+      "bytes": 9620,
+      "sha256": "5da0a6e88edf093b5da618b31523a3ce2f6ba12b7a30c8c3204fd600247c3a2d"
+    },
+    {
+      "path": "candidate01/generated/OriginalUtilityMembers.swift",
+      "bytes": 1444,
+      "sha256": "9b715422818143fa066f7d81aa841ca85ae3f03c07559675e692ed05d9d92cef"
+    },
+    {
+      "path": "candidate01/inputs/Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "bytes": 6786,
+      "sha256": "cadcaa0950380800a5309fdfaa2581ce0a503b3b6717246890cde6332e5e5e25"
+    },
+    {
+      "path": "candidate01/inputs/PROJECT_AGENT_GUIDANCE.md",
+      "bytes": 6019,
+      "sha256": "2c693a6e13a6c878c31bb249f40a01427e74dfc9e29d912a043f4c6dda6ed1c0"
+    },
+    {
+      "path": "candidate01/inputs/Package.swift",
+      "bytes": 14210,
+      "sha256": "bf1cddbc04fa4e1b803ab22c15be52fc4db805424f18910b29589ca303ab152b"
+    },
+    {
+      "path": "candidate01/inputs/Source/ChavrusaText/Navigation/ReaderBackendPagingCoordinator.swift",
+      "bytes": 4616,
+      "sha256": "bdfd4e1f6786da17afeae806e90810c185048648025c9adb8bf02e1aa040902d"
+    },
+    {
+      "path": "candidate01/inputs/Source/ChavrusaText/Navigation/ReaderContentLoadCoordinator.swift",
+      "bytes": 12268,
+      "sha256": "1ce79e9b4fe86a35c1a3d786cffb4b3878097965a6c9e473287bcd3e79700108"
+    },
+    {
+      "path": "candidate01/inputs/Source/ChavrusaText/Navigation/ReaderInitialContentRequest.swift",
+      "bytes": 2841,
+      "sha256": "b1a8fb7778da58078bd051c0f04bc75fccacffbc0b675c8c7db6efb9ac628a1a"
+    },
+    {
+      "path": "candidate01/inputs/Source/Core/Configuration/AppLogger.swift",
+      "bytes": 1513,
+      "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436"
+    },
+    {
+      "path": "candidate01/inputs/Source/Core/Database/ArchiveErrors.swift",
+      "bytes": 2837,
+      "sha256": "e3b3571017011141e3fd3c1028d576f6019e7e422a76aa109c6bc9b4b13ad058"
+    },
+    {
+      "path": "candidate01/inputs/Source/Core/Database/BookConnection.swift",
+      "bytes": 18726,
+      "sha256": "e17a2f9f5fccba5161ea64a20856b6badcbc521e9487ece4207d7034efc18a13"
+    },
+    {
+      "path": "candidate01/inputs/Source/Core/Database/DatabaseManager.swift",
+      "bytes": 16704,
+      "sha256": "b7c02ed88929454b2ac8625fb3a0e6dc726cd5e5092cd837d0cc7e9403bfd87f"
+    },
+    {
+      "path": "candidate01/inputs/Source/Core/Database/SQLiteDatabase.swift",
+      "bytes": 29975,
+      "sha256": "f0b3cd80cebf6d0d8b48234732b21551e7422cb7c9c4b25046beb3a6e6f02171"
+    },
+    {
+      "path": "candidate01/inputs/Source/Core/Database/ZSTDContextWrapper.swift",
+      "bytes": 335,
+      "sha256": "3401e17dddb255c66065806016bf858728c4f5a4928cbfce485334c2d17a77bd"
+    },
+    {
+      "path": "candidate01/inputs/Source/Core/Database/ZstdDecompressor.swift",
+      "bytes": 4845,
+      "sha256": "628261e8c41cee3db3eb87c90da7f3b25d2f3e1cc180599b8456a635507ea09c"
+    },
+    {
+      "path": "candidate01/inputs/Source/Core/Database/ZstdShim.swift",
+      "bytes": 3213,
+      "sha256": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999"
+    },
+    {
+      "path": "candidate01/inputs/Source/Core/Models/NotificationToken.swift",
+      "bytes": 592,
+      "sha256": "7422e78fc78fdbbba352093781fc3a828ebcc09baaaae5887298c50fc924a3f8"
+    },
+    {
+      "path": "candidate01/inputs/Source/Core/TextProcessing/ArabicTextRenderer.swift",
+      "bytes": 22375,
+      "sha256": "081490bb73a937166d746e5bdf6ad4314f08427b696f285cd7abb5521474ed0f"
+    },
+    {
+      "path": "candidate01/inputs/Source/Core/TextProcessing/String+Arabic.swift",
+      "bytes": 12083,
+      "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9"
+    },
+    {
+      "path": "candidate01/inputs/Source/Core/TextProcessing/String+ArabicDigits.swift",
+      "bytes": 2395,
+      "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363"
+    },
+    {
+      "path": "candidate01/inputs/Source/Core/TextProcessing/String+TextCleaning.swift",
+      "bytes": 21065,
+      "sha256": "dcbe10e5674006c54848a3275a710a3f74a95d946cfb2b160ee6330c6b5f604d"
+    },
+    {
+      "path": "candidate01/inputs/Source/Core/TextProcessing/StringInterner.swift",
+      "bytes": 1386,
+      "sha256": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935"
+    },
+    {
+      "path": "candidate01/inputs/Source/Core/ViewModels/Base/ViewModelBase.swift",
+      "bytes": 2267,
+      "sha256": "e88982664867a2ad76674348ed57b454b648eed598d4c7d01c3a5513a9de61dd"
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Library/Database/LibraryDataManager.swift",
+      "bytes": 45333,
+      "sha256": "05653a3a9e7f86bd0825f65961afe39f8e34d54e5ff137317d14504b788dfa17"
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Library/Models/BooksData.swift",
+      "bytes": 1899,
+      "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea"
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Reader/Cache/BookPageCache.swift",
+      "bytes": 9206,
+      "sha256": "55ce1d4b902d82ed1536f20ec8e21b265cd5739a4ae1c62094b95a07a4bae780"
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Reader/Models/BookContent.swift",
+      "bytes": 719,
+      "sha256": "82983363bf2fd19e7294fcef37e6502ad8b5b7781547faa49415608657a90ef5"
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Reader/Models/CleanedTextKey.swift",
+      "bytes": 456,
+      "sha256": "1ff574a78bfc2cf661b6c80e4f98333cc1fa666e54ee4d3a209b8c50ae477673"
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Reader/Models/ProcessedArabicContent.swift",
+      "bytes": 1266,
+      "sha256": "2f4a5248cd40b4c68a2d5e8a6ef89eab83f3df6163f9a3862e0f112651b0e9f8"
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Reader/Models/TOC.swift",
+      "bytes": 519,
+      "sha256": "7aaf1e8185e7d72c230c0689ef0666dd6096894977f1d7d7f308873c0726dc50"
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Reader/Models/TOCNode.swift",
+      "bytes": 1139,
+      "sha256": "42c28989766ad887946c01b69a2bebb0e46d0342de8ad63f78f67a1d795f8152"
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift",
+      "bytes": 22382,
+      "sha256": "2030091772d9493172fbd97b45367217b07d8be6c37d2dbd99c5f5621867549a"
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Reader/ViewModel/Extensions/Reader+Navigation.swift",
+      "bytes": 8433,
+      "sha256": "d605ecd8bda986e1b399366c3437a61dd95db101f2f12b50620ea7c3c6d776a9"
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Reader/ViewModel/Extensions/Reader+iOS.swift",
+      "bytes": 3985,
+      "sha256": "1b884808738ff14381997db9549e729665a2ba46330c44ce0f473a851c4e9ab8"
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift",
+      "bytes": 11932,
+      "sha256": "18370ba16f7a0fda9615b3c17fd17e8ddc213bbfe6173d6722287151caabfa3c"
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+      "bytes": 19073,
+      "sha256": "3dc1669b3e1c3380ab01c4c302ada16924fa58e9b3472043157d08b2ab3288ca"
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Reader/iOS/Toolbar/iOSReaderNavigationPopoverView.swift",
+      "bytes": 10741,
+      "sha256": "59212349bc82314c6487248f9b7cbc051ea2f95a44482e665559bbf845f35441"
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Reader/macOS/Navigation.swift",
+      "bytes": 3431,
+      "sha256": "b3ff28711a720e1c85c7ca3995c1513ac416fa4433e3e1ca69c5627ae8e8a202"
+    },
+    {
+      "path": "candidate01/inputs/Source/LibraryBackend/BackendCoordinator.swift",
+      "bytes": 39930,
+      "sha256": "1edb32c791991cf8756a16bbc2876f01a96e6aa680bbef3d09d04bf3c4065250"
+    },
+    {
+      "path": "candidate01/inputs/Source/LibraryBackend/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "path": "candidate01/inputs/Source/LibraryBackend/LibraryBackendProtocols.swift",
+      "bytes": 9146,
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+    },
+    {
+      "path": "candidate01/inputs/Source/LibraryBackend/StudyLayout/LibraryStudyLayoutPreferences.swift",
+      "bytes": 11604,
+      "sha256": "fda7814f5743128c0cbe8efe803f7398272b0e489f96378ae2a13987982ff894"
+    },
+    {
+      "path": "candidate01/inputs/Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift",
+      "bytes": 11729,
+      "sha256": "235520d7d9d2e9926055f1bb550e87f21a68237c2fdaf28c19cd5cc2f9487d1a"
+    },
+    {
+      "path": "candidate01/inputs/Source/Otzaria/Compatibility/OtzariaBackendActivation.swift",
+      "bytes": 400,
+      "sha256": "4d67a143d659e36bd64935667962df046a2b7a6a2e65569421c86f797a2cece5"
+    },
+    {
+      "path": "candidate01/inputs/Source/Otzaria/Compatibility/OtzariaBookConnectionAdapter.swift",
+      "bytes": 4878,
+      "sha256": "1e0f2a291650c8be49168de213f498f49aa4285a93f6d23815c701898dd0f84b"
+    },
+    {
+      "path": "candidate01/inputs/Source/Sefaria/Domain/SefariaModels.swift",
+      "bytes": 15510,
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e"
+    },
+    {
+      "path": "candidate01/reader-jump-source-integrity-controls",
+      "bytes": 4540904,
+      "sha256": "9af172b3f668e711c921496ad8cd9a8b77eab9110218cf0a48c87a94cd8ef41d"
+    },
+    {
+      "path": "candidate01/runner.py",
+      "bytes": 55256,
+      "sha256": "0bca94ba7c5d5b96c0df82948f8c74e7352a0a7f070c260e443b45945402502a"
+    },
+    {
+      "path": "candidate01/runtime.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate01/runtime.stdout",
+      "bytes": 41,
+      "sha256": "da84649a31291871ef99367fc866b8a14ab32e2490fb1637094d44628b4dece7"
+    },
+    {
+      "path": "candidate01/sdk.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate01/sdk.stdout",
+      "bytes": 99,
+      "sha256": "7da0fd6d11521838939c36a6c45bfaeb893ecd0f8db281f9093f2c93af465ed1"
+    },
+    {
+      "path": "candidate01/version.stderr",
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "path": "candidate01/version.stdout",
+      "bytes": 98,
+      "sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83"
+    },
+    {
+      "path": "dependency-build01-AFTER.json",
+      "bytes": 925399,
+      "sha256": "dfde73fc72e805520e46290afbb1cc03e77bf3f0e06fa9454c4ba3c6534e4982"
+    },
+    {
+      "path": "dependency-build01-FIT.json",
+      "bytes": 920542,
+      "sha256": "06cce92301ef8c5522bef4af9eb99b01d94d896205fd24633f0a3df45fc045aa"
+    },
+    {
+      "path": "dependency-build01-LAUNCH.json",
+      "bytes": 3443,
+      "sha256": "220baaea8cd587a22b1b1f417f2684982344e27f4f9ebfac721785d1725ef864"
+    },
+    {
+      "path": "dependency-build01-WRAPPER.json",
+      "bytes": 409,
+      "sha256": "09387c1d9812ca1054e5154db7754ebc9fb847266b308f648d8ab28aaafdab58"
+    },
+    {
+      "path": "dependency-build01-wrapper.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01-wrapper.stdout",
+      "bytes": 577,
+      "sha256": "9e7b23f5d8a7c50f291c792153408ccbf5fe51c07362f8337c147a88de339e0d"
+    },
+    {
+      "path": "dependency-build01/PLAN.json",
+      "bytes": 34226,
+      "sha256": "e89eb271fb43a9d3ab1e5239c147dc9c6e1c7d2d5e1f4a6752c64d747648cf52"
+    },
+    {
+      "path": "dependency-build01/RESULT.json",
+      "bytes": 43182,
+      "sha256": "6e17485d7587f8612d5734db577e9179b7c499944f7c9184210ef2f737a85b04"
+    },
+    {
+      "path": "dependency-build01/archive.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/archive.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/builder.py",
+      "bytes": 5884,
+      "sha256": "d02231d5893f2db79da432108187529566a46b51a926218d20b82d81c9e1fc45"
+    },
+    {
+      "path": "dependency-build01/compile-00.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-00.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-01.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-01.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-02.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-02.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-03.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-03.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-04.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-04.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-05.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-05.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-06.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-06.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-07.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-07.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-08.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-08.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-09.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-09.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-10.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-10.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-11.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-11.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-12.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-12.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-13.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-13.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-14.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-14.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-15.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-15.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-16.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-16.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-17.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-17.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-18.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-18.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-19.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-19.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-20.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-20.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-21.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-21.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-22.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-22.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-23.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-23.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-24.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-24.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-25.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-25.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-26.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-26.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-27.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-27.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-28.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-28.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-29.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-29.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-30.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/compile-30.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dependency-build01/libzstd-original-1.5.7.a",
+      "bytes": 3970288,
+      "sha256": "3a40f92afbff0a767a4300e59cee3836e2ae891f27502f33297e90d990c7f790"
+    },
+    {
+      "path": "dependency-build01/objects/00-debug.c.o",
+      "bytes": 2088,
+      "sha256": "04b209487b17092c709d14cb57faad78dde08ad9008162824b1986e745688e64"
+    },
+    {
+      "path": "dependency-build01/objects/01-entropy_common.c.o",
+      "bytes": 16752,
+      "sha256": "cef1242bdbec5b36dadd481f712e37d5315709b0004e143086eefc360fd94888"
+    },
+    {
+      "path": "dependency-build01/objects/02-error_private.c.o",
+      "bytes": 9760,
+      "sha256": "2cc036756c1dd59ae4357f469fe44b965f6dd1a1fe31c81d85962dfe95c4ef26"
+    },
+    {
+      "path": "dependency-build01/objects/03-fse_decompress.c.o",
+      "bytes": 31112,
+      "sha256": "a99bd6a0045547baac22fd1990dcd22d3e183006a46fa9f8898231eac9d1827b"
+    },
+    {
+      "path": "dependency-build01/objects/04-pool.c.o",
+      "bytes": 5304,
+      "sha256": "f58e73c26e035c31d62b944174f86fca95f4b25ded8713c6a14caee32e0ca7c0"
+    },
+    {
+      "path": "dependency-build01/objects/05-threading.c.o",
+      "bytes": 2032,
+      "sha256": "1838e3e734108e46900a94c059ade01a1157a87747cfa06c43ada5ac6770a66d"
+    },
+    {
+      "path": "dependency-build01/objects/06-xxhash.c.o",
+      "bytes": 22424,
+      "sha256": "7698d627c1d46c51e5446e70b5aa14bb83269c403aab1ee53c112fb21df7127c"
+    },
+    {
+      "path": "dependency-build01/objects/07-zstd_common.c.o",
+      "bytes": 6328,
+      "sha256": "2a84b5e74aa5ca08b50066d3d8f19b0668422e7e84b7134311fb38867ed9998a"
+    },
+    {
+      "path": "dependency-build01/objects/08-fse_compress.c.o",
+      "bytes": 31328,
+      "sha256": "a0121657ad7a19ac9d5a1bdb5307b61ef9233bb40e3985e2144d4f19c4746d28"
+    },
+    {
+      "path": "dependency-build01/objects/09-hist.c.o",
+      "bytes": 11392,
+      "sha256": "6eda4e75f9d7eb64c1af8d30ab545606c06f41610c8f905b6437a56d1dff31b6"
+    },
+    {
+      "path": "dependency-build01/objects/10-huf_compress.c.o",
+      "bytes": 115472,
+      "sha256": "957687d74a04744be5f1b983c073360752c95dc04d5d43ee99d05245ba6cc6bc"
+    },
+    {
+      "path": "dependency-build01/objects/11-zstd_compress.c.o",
+      "bytes": 290800,
+      "sha256": "2bcc04be9244db08cf96ce299f6ca676d4186ec1ec75c1c8885823c84ec866c8"
+    },
+    {
+      "path": "dependency-build01/objects/12-zstd_compress_literals.c.o",
+      "bytes": 14016,
+      "sha256": "22aeb25e4897e21022c1e7a0097474b31178fc8cb2308cac00a90e45b8340463"
+    },
+    {
+      "path": "dependency-build01/objects/13-zstd_compress_sequences.c.o",
+      "bytes": 29736,
+      "sha256": "5aeef65e498ba23dbc446ce2a34c2a266e043047d9de2b2e2447b53cc2737a55"
+    },
+    {
+      "path": "dependency-build01/objects/14-zstd_compress_superblock.c.o",
+      "bytes": 43904,
+      "sha256": "274f33bf21d79b474a01de7c9317309899c4af2bbc8aae91cb20d70cce0583d2"
+    },
+    {
+      "path": "dependency-build01/objects/15-zstd_double_fast.c.o",
+      "bytes": 182712,
+      "sha256": "68a3f7eb72f3442a858cb20330947d2f8aaceb6e082706b88a8dfbde0c35dad1"
+    },
+    {
+      "path": "dependency-build01/objects/16-zstd_fast.c.o",
+      "bytes": 195528,
+      "sha256": "4a2d739dab05db3ef65d0c5598ee2c329ff7c740ed77bbb3fc729340bce56d3f"
+    },
+    {
+      "path": "dependency-build01/objects/17-zstd_lazy.c.o",
+      "bytes": 1938728,
+      "sha256": "4f12ceb19e40f0c60b53c124b86ee37c08c9bc3a5f271c465982a6dc8932fc5b"
+    },
+    {
+      "path": "dependency-build01/objects/18-zstd_ldm.c.o",
+      "bytes": 47072,
+      "sha256": "1cc19f47d13c3e9aab070bda558fd5760eded3655913345158d3fea4c09cd1ab"
+    },
+    {
+      "path": "dependency-build01/objects/19-zstd_opt.c.o",
+      "bytes": 199544,
+      "sha256": "9a6d2ad47cb433c3d016f4c8558fe9513e2aebc8ba5b466684cf82a4fe9e70fd"
+    },
+    {
+      "path": "dependency-build01/objects/20-zstd_preSplit.c.o",
+      "bytes": 13736,
+      "sha256": "bc9cbd7690225ebc6707fb694a252e70eca95768a0769b5c78d986def5308b7f"
+    },
+    {
+      "path": "dependency-build01/objects/21-zstdmt_compress.c.o",
+      "bytes": 75288,
+      "sha256": "a2d48c109d975915b3330c4f214bf16afc399f08553b12f6854bee99f6e5eebc"
+    },
+    {
+      "path": "dependency-build01/objects/22-huf_decompress.c.o",
+      "bytes": 155680,
+      "sha256": "b4eb994640931949aed2675cc8485592a1035fd1446c8d714690a099a4d1d6f9"
+    },
+    {
+      "path": "dependency-build01/objects/23-huf_decompress_amd64.S.o",
+      "bytes": 760,
+      "sha256": "5ea6b659938fa4222ef2489a6aa3b02458985f832a4e2455c50ddaf9645866ae"
+    },
+    {
+      "path": "dependency-build01/objects/24-zstd_ddict.c.o",
+      "bytes": 18808,
+      "sha256": "c0a744e565a9f771e7a29c51e0ea8726b9d0b7ae5234164bca4fa50c99aa6c0f"
+    },
+    {
+      "path": "dependency-build01/objects/25-zstd_decompress.c.o",
+      "bytes": 92864,
+      "sha256": "7187e596a171895b537dade37d04b78a719f2ed4214a318f770226738b47c13b"
+    },
+    {
+      "path": "dependency-build01/objects/26-zstd_decompress_block.c.o",
+      "bytes": 159320,
+      "sha256": "403281af31e6c19345c0267f282af00afd9827b4a937f0ffb9d0283ef554c983"
+    },
+    {
+      "path": "dependency-build01/objects/27-cover.c.o",
+      "bytes": 48536,
+      "sha256": "cc6aa9372952c57703608f9cf1a24c8d2c97b3ac3289f7e233a66520477ce4fe"
+    },
+    {
+      "path": "dependency-build01/objects/28-divsufsort.c.o",
+      "bytes": 86880,
+      "sha256": "90a4cd2aa8846a50dbbca00349f147f2f69345fad70e34dce99c3c5812ab3ebd"
+    },
+    {
+      "path": "dependency-build01/objects/29-fastcover.c.o",
+      "bytes": 35592,
+      "sha256": "d2d67efe4598e3b26f8a32187ee7ebdfc9364250d58c7cd83fe250824c7c7eda"
+    },
+    {
+      "path": "dependency-build01/objects/30-zdict.c.o",
+      "bytes": 71280,
+      "sha256": "b73045b3e73482f7a9974112eb735e7cb49cd9dbb9ed524d278345909e12a5e3"
+    },
+    {
+      "path": "dependency-source01/MANIFEST.json",
+      "bytes": 23205,
+      "sha256": "8c04744f44692769db52d10e88622664e63e28f746eef2e71943ec7bab2198fe"
+    },
+    {
+      "path": "dependency-source01/SOURCE.tar.gz",
+      "bytes": 489778,
+      "sha256": "ef0aa08b828eb1e31e3ed6be89a7b918a27df8be2c42cb5240fbef099b91a699"
+    },
+    {
+      "path": "dependency-source01/source/COPYING",
+      "bytes": 18091,
+      "sha256": "f9c375a1be4a41f7b70301dd83c91cb89e41567478859b77eef375a52d782505"
+    },
+    {
+      "path": "dependency-source01/source/LICENSE",
+      "bytes": 1549,
+      "sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8"
+    },
+    {
+      "path": "dependency-source01/source/Package.swift",
+      "bytes": 1264,
+      "sha256": "e8115ff36b45c8ff2395ed3cfaac87eb8c913ade5b766818714f7e7d31b8fe01"
+    },
+    {
+      "path": "dependency-source01/source/lib/common/allocations.h",
+      "bytes": 1637,
+      "sha256": "6a718e8edaca112abdc0bdfa7de67edefaa44c8d9e514b79672ab58ab3a9118a"
+    },
+    {
+      "path": "dependency-source01/source/lib/common/bits.h",
+      "bytes": 5956,
+      "sha256": "5bb7693a35d7ce03f8715c0b1e237062285e052250fdd34f72f38e7e92365090"
+    },
+    {
+      "path": "dependency-source01/source/lib/common/bitstream.h",
+      "bytes": 18727,
+      "sha256": "a9461685c9add6f609078acc950a08db4c02e6e6a849d550f45182ba2ae38556"
+    },
+    {
+      "path": "dependency-source01/source/lib/common/compiler.h",
+      "bytes": 16644,
+      "sha256": "d19829705d8039437ffba873df2b58d20d7b876d58da479121d2e515df55cbf7"
+    },
+    {
+      "path": "dependency-source01/source/lib/common/cpu.h",
+      "bytes": 5438,
+      "sha256": "23d520b536a6f23114e66549d03a967b1f24b15560c5b1ebd47ee392ccee4a1c"
+    },
+    {
+      "path": "dependency-source01/source/lib/common/debug.c",
+      "bytes": 1091,
+      "sha256": "7ab1ea104acf3243fc1cd4e6d2514046f1dfc1101c7c676145c8da080e8c24ca"
+    },
+    {
+      "path": "dependency-source01/source/lib/common/debug.h",
+      "bytes": 3925,
+      "sha256": "8260cd5087b8309679c61b772b535688993c61a675a30481b8ae55b45740ba15"
+    },
+    {
+      "path": "dependency-source01/source/lib/common/entropy_common.c",
+      "bytes": 13308,
+      "sha256": "7dfce29c6bc807645b1f0c373dad94bbb49603b175a84e72d1739bf9df65feb8"
+    },
+    {
+      "path": "dependency-source01/source/lib/common/error_private.c",
+      "bytes": 3905,
+      "sha256": "3f5873b2626ca1cdf554b7ec7b04ea0ef296fd0f6882d7fad42448b7e2dbb41c"
+    },
+    {
+      "path": "dependency-source01/source/lib/common/error_private.h",
+      "bytes": 6438,
+      "sha256": "ae077bb433eb150ee247410a0357f910b9c07be839c6a9abe0b2e6b18ceb716d"
+    },
+    {
+      "path": "dependency-source01/source/lib/common/fse.h",
+      "bytes": 30033,
+      "sha256": "5235ce1e512bf80204d013b1f4cecd776fdaa9effddb48308bce08f6d0b84499"
+    },
+    {
+      "path": "dependency-source01/source/lib/common/fse_decompress.c",
+      "bytes": 12478,
+      "sha256": "84eba7030a036b36363a5108e760428ce549f1a833bec6464dc755f6ed51a6fb"
+    },
+    {
+      "path": "dependency-source01/source/lib/common/huf.h",
+      "bytes": 14119,
+      "sha256": "9a83d899c8c9bf03389d482562090ec2443bc0f87f27864a2b891b180333f2d4"
+    },
+    {
+      "path": "dependency-source01/source/lib/common/mem.h",
+      "bytes": 12939,
+      "sha256": "4dd5fe76fa30a020cd4b3af3134ae143920300a1fe54baac1a5da73297e66783"
+    },
+    {
+      "path": "dependency-source01/source/lib/common/pool.c",
+      "bytes": 11782,
+      "sha256": "9431e26cf7ca46ffb878f17df31198046664d592ae208dfbe3715e82b87af79d"
+    },
+    {
+      "path": "dependency-source01/source/lib/common/pool.h",
+      "bytes": 2569,
+      "sha256": "bca19a2408e85f31bad3a13f205de92ac26ecda0c5af96fdd7f213ce03d9fc78"
+    },
+    {
+      "path": "dependency-source01/source/lib/common/portability_macros.h",
+      "bytes": 4916,
+      "sha256": "75e2b43968b70decc6bd17876833be04894035594ddc1e745cd6b70be8265637"
+    },
+    {
+      "path": "dependency-source01/source/lib/common/threading.c",
+      "bytes": 4886,
+      "sha256": "50448323b46a8e1bde042ee88ec44fcfc646f3d4aeba8a06be54d26a710ed78d"
+    },
+    {
+      "path": "dependency-source01/source/lib/common/threading.h",
+      "bytes": 5112,
+      "sha256": "9ca63027ea64046acacccbe056a414d37ea7ea428ce299fe08abe53c204c5c65"
+    },
+    {
+      "path": "dependency-source01/source/lib/common/xxhash.c",
+      "bytes": 607,
+      "sha256": "8444d064922f434b67b708a987981aa21dfeece735b48c82d31f7027d0ccef03"
+    },
+    {
+      "path": "dependency-source01/source/lib/common/xxhash.h",
+      "bytes": 262488,
+      "sha256": "8cb837b21a8fe9a6b9dbcd0961ab16e733bfcbfa9e003f3a496ce07ae80aa8ee"
+    },
+    {
+      "path": "dependency-source01/source/lib/common/zstd_common.c",
+      "bytes": 1683,
+      "sha256": "f49eb8023a90d3de925373bd9ee0d36ed46b26c529840b64220397446cd73795"
+    },
+    {
+      "path": "dependency-source01/source/lib/common/zstd_deps.h",
+      "bytes": 3010,
+      "sha256": "9c77ea7d0afa8d5c868a7839e178a446a82d88eb75fd56f2fd7d9d96c5ab7c11"
+    },
+    {
+      "path": "dependency-source01/source/lib/common/zstd_internal.h",
+      "bytes": 10911,
+      "sha256": "ad3d95ce2b81a8c5c6b00cfe6323d8e80cacb690d3b5883725cd0d939f4f576f"
+    },
+    {
+      "path": "dependency-source01/source/lib/common/zstd_trace.h",
+      "bytes": 4562,
+      "sha256": "17f6daa4c7e97055cd1ed7bcf4d9241a4e79b465f083c5d732fda1df2f0be11e"
+    },
+    {
+      "path": "dependency-source01/source/lib/compress/clevels.h",
+      "bytes": 6860,
+      "sha256": "d764daa89b7a636d26fe96ff3536c5075e9867fb5dddbf8c9d57023a8ff4a155"
+    },
+    {
+      "path": "dependency-source01/source/lib/compress/fse_compress.c",
+      "bytes": 24103,
+      "sha256": "5070807a489757b87c1e1f50332b099e8ffe22971228218111eef64d3321ae82"
+    },
+    {
+      "path": "dependency-source01/source/lib/compress/hist.c",
+      "bytes": 7650,
+      "sha256": "1a613082642b9cabdeecd3b5929f7230cbb2f8344a28f5010f3aec12cb647ab8"
+    },
+    {
+      "path": "dependency-source01/source/lib/compress/hist.h",
+      "bytes": 3754,
+      "sha256": "9e3363e69d5fa35c1f6e8d2970c6c2453c06fd8a8ab3cc516a14c77d07cdea35"
+    },
+    {
+      "path": "dependency-source01/source/lib/compress/huf_compress.c",
+      "bytes": 58546,
+      "sha256": "0be78471f5175e49bbacb898d8b107bb8f7e13adc84780e0625be5861f016086"
+    },
+    {
+      "path": "dependency-source01/source/lib/compress/zstd_compress.c",
+      "bytes": 345541,
+      "sha256": "10c315ae609d49b2fc431521aa95908086e69fd917991c5ed9a875af3d1208e8"
+    },
+    {
+      "path": "dependency-source01/source/lib/compress/zstd_compress_internal.h",
+      "bytes": 68505,
+      "sha256": "ab7754413cef565da559bda7eb738bc2b3708c48877cb9ec37aff767d32c57d1"
+    },
+    {
+      "path": "dependency-source01/source/lib/compress/zstd_compress_literals.c",
+      "bytes": 9155,
+      "sha256": "a8f25f1bd4c0d2d9dda3355d2103c9dfbd0b7056bfd373e29e923662bfea5596"
+    },
+    {
+      "path": "dependency-source01/source/lib/compress/zstd_compress_literals.h",
+      "bytes": 1613,
+      "sha256": "02270cd6bc060279217861776a53adb67f8d7e54f47f59d2a4ddcef2e705fe2d"
+    },
+    {
+      "path": "dependency-source01/source/lib/compress/zstd_compress_sequences.c",
+      "bytes": 20004,
+      "sha256": "3f4334c19ed770c4007bc12df4098026d4eb1a6fbebfbf36df58054e7babc3e9"
+    },
+    {
+      "path": "dependency-source01/source/lib/compress/zstd_compress_sequences.h",
+      "bytes": 2224,
+      "sha256": "361d108d7d452ed26f0ae4b39964f8e62166ed91d03347a5229e5d228734efc8"
+    },
+    {
+      "path": "dependency-source01/source/lib/compress/zstd_compress_superblock.c",
+      "bytes": 34085,
+      "sha256": "dd62ed79ee1feec78b2e5bfc63417ccbdcda426f4220d112b0fcd8a9d0c7e667"
+    },
+    {
+      "path": "dependency-source01/source/lib/compress/zstd_compress_superblock.h",
+      "bytes": 1168,
+      "sha256": "6b097999ea1d91776ca5a12e5ee02c1ed15edfcd31ba07b9ada94b0955195677"
+    },
+    {
+      "path": "dependency-source01/source/lib/compress/zstd_cwksp.h",
+      "bytes": 28892,
+      "sha256": "ed77c2739b18b9800b97785262526a1dd4f385311ca5c2caa20b6f2a35f3735d"
+    },
+    {
+      "path": "dependency-source01/source/lib/compress/zstd_double_fast.c",
+      "bytes": 35303,
+      "sha256": "9f6d003c2fe1208737bec685910324220424ba47d0323fa30d9d5f53c50e91da"
+    },
+    {
+      "path": "dependency-source01/source/lib/compress/zstd_double_fast.h",
+      "bytes": 1767,
+      "sha256": "d9c29c9c004f572532265e12af78d5949c0908f4ef0bb0158977bcf80e1cf92b"
+    },
+    {
+      "path": "dependency-source01/source/lib/compress/zstd_fast.c",
+      "bytes": 38104,
+      "sha256": "8037320f321836652e73ab6cbf7b8f1f4c97cef38835ac6b4aaf0af716aa398d"
+    },
+    {
+      "path": "dependency-source01/source/lib/compress/zstd_fast.h",
+      "bytes": 1178,
+      "sha256": "dffdf43fae7ee10a2acc04e6a5eaaf03f7d3572898117a06c330d647eed5591d"
+    },
+    {
+      "path": "dependency-source01/source/lib/compress/zstd_lazy.c",
+      "bytes": 102821,
+      "sha256": "dd6ccf357165dc8cb574ea56a34ff1db57b7b31728b32103d0c6b72319fd45b1"
+    },
+    {
+      "path": "dependency-source01/source/lib/compress/zstd_lazy.h",
+      "bytes": 9684,
+      "sha256": "6f13007fbd6824058a73b097960446defe265e33b22c7c6dc2304dcf53998bbf"
+    },
+    {
+      "path": "dependency-source01/source/lib/compress/zstd_ldm.c",
+      "bytes": 29313,
+      "sha256": "4a2bef3612ae4a9e15a78a55541a152091fa8ba160410db24d495bd6dd57249e"
+    },
+    {
+      "path": "dependency-source01/source/lib/compress/zstd_ldm.h",
+      "bytes": 4365,
+      "sha256": "bd0cb86041d3a72fd7846e141a41aadae229c8e331a2117df7f6b70a1b4cb08c"
+    },
+    {
+      "path": "dependency-source01/source/lib/compress/zstd_ldm_geartab.h",
+      "bytes": 6077,
+      "sha256": "7285ac8ba1f0fa57a8cd8158bd427ded4e70e32a58e73b57c420b83a76e5e6e3"
+    },
+    {
+      "path": "dependency-source01/source/lib/compress/zstd_opt.c",
+      "bytes": 72006,
+      "sha256": "625936ee3fb02d789abb894c1fbc2918ee47582434094c963b630da13532c876"
+    },
+    {
+      "path": "dependency-source01/source/lib/compress/zstd_opt.h",
+      "bytes": 3046,
+      "sha256": "9b677efbae28909034d3c24f37dc5c4295d267cf477bf04e14653579f90d8b6e"
+    },
+    {
+      "path": "dependency-source01/source/lib/compress/zstd_preSplit.c",
+      "bytes": 8729,
+      "sha256": "8d7da15de31318ebb7dfe2f2e2c79f05b0d0563dcb92d4525814d05a279d0d64"
+    },
+    {
+      "path": "dependency-source01/source/lib/compress/zstd_preSplit.h",
+      "bytes": 1175,
+      "sha256": "910facb2e3442e42a6952c514223c4502d95ed957bf7dc73982b3b03785b361b"
+    },
+    {
+      "path": "dependency-source01/source/lib/compress/zstdmt_compress.c",
+      "bytes": 84098,
+      "sha256": "c83db699b4041bf4db89c5558db490dd295635f1eeefd60b643fbc862bbac7b5"
+    },
+    {
+      "path": "dependency-source01/source/lib/compress/zstdmt_compress.h",
+      "bytes": 4574,
+      "sha256": "033fb25d96b4295c3d0158edf4d1bd4067f42aac39427706754e6c034b20f80f"
+    },
+    {
+      "path": "dependency-source01/source/lib/decompress/huf_decompress.c",
+      "bytes": 76910,
+      "sha256": "710a88d877d5dc5c83a4f839392996f337ec81cf38006c4a5be6042de5b54828"
+    },
+    {
+      "path": "dependency-source01/source/lib/decompress/huf_decompress_amd64.S",
+      "bytes": 15150,
+      "sha256": "7fe53316261517a8f877b793f3bfba8305a3f9ff05c5947f1d709aaff346f1dc"
+    },
+    {
+      "path": "dependency-source01/source/lib/decompress/zstd_ddict.c",
+      "bytes": 9182,
+      "sha256": "38bf812283d61f4cd1f6aea30f84b43317418257c4e6fc198b09b436bd484397"
+    },
+    {
+      "path": "dependency-source01/source/lib/decompress/zstd_ddict.h",
+      "bytes": 1319,
+      "sha256": "a97a250fd2f956e3ae419ddde68ae1f9fe4025bc0373254058d31bbd352fa71c"
+    },
+    {
+      "path": "dependency-source01/source/lib/decompress/zstd_decompress.c",
+      "bytes": 102400,
+      "sha256": "029580818b7e9cd38d9d07c63516b00ceaa943ffcfbd099fc5ccbe3628fa362f"
+    },
+    {
+      "path": "dependency-source01/source/lib/decompress/zstd_decompress_block.c",
+      "bytes": 101467,
+      "sha256": "9cb8bcb07aeb87e4717a9c8a86d20832dc525dde2c1b72efdaaab7c937f43b87"
+    },
+    {
+      "path": "dependency-source01/source/lib/decompress/zstd_decompress_block.h",
+      "bytes": 2682,
+      "sha256": "62ee0c6ae3f7353020538397f436b59743da8acb922068841b346f480f7078ac"
+    },
+    {
+      "path": "dependency-source01/source/lib/decompress/zstd_decompress_internal.h",
+      "bytes": 9683,
+      "sha256": "73217b49a644c0fcf567b70677cae31449ba9f50a235ef3b681001c3f36dc56d"
+    },
+    {
+      "path": "dependency-source01/source/lib/dictBuilder/cover.c",
+      "bytes": 44541,
+      "sha256": "2419631b20b0f4867d0f3c178fc4a3006d05f58e8ce3ce6657133f85ed40d683"
+    },
+    {
+      "path": "dependency-source01/source/lib/dictBuilder/cover.h",
+      "bytes": 4828,
+      "sha256": "6e2906e7e5c486a5b7f479f60210ff67d068b2c58744ad6a936ba5a9f4a23755"
+    },
+    {
+      "path": "dependency-source01/source/lib/dictBuilder/divsufsort.c",
+      "bytes": 54649,
+      "sha256": "2081acb08865f623857d2c0dcb0e79fce9489f01416528c30cfee7097915c616"
+    },
+    {
+      "path": "dependency-source01/source/lib/dictBuilder/divsufsort.h",
+      "bytes": 2295,
+      "sha256": "14c16c2f67019875a2ea6cd07a4e803adfadce448e0b80351c51e5f910230d38"
+    },
+    {
+      "path": "dependency-source01/source/lib/dictBuilder/fastcover.c",
+      "bytes": 28575,
+      "sha256": "0b8b511e6370e89cb257d1a4b4d8e77add5537ffb999cfe5e7e59e454c93f38f"
+    },
+    {
+      "path": "dependency-source01/source/lib/dictBuilder/zdict.c",
+      "bytes": 44432,
+      "sha256": "dbe57910c9d446bbf2195f31bdba5cffef2c80b93c0325e9df8c9ffa744b0aa3"
+    },
+    {
+      "path": "dependency-source01/source/lib/zdict.h",
+      "bytes": 26516,
+      "sha256": "abacadb94e3f79e591f4b1648e839b0160fbf4291211fd01bdba1380269b245c"
+    },
+    {
+      "path": "dependency-source01/source/lib/zstd.h",
+      "bytes": 181748,
+      "sha256": "9b4bc8245565c98ccfc61c07749928b57e7c0f6fddb0530c4f6aa1971893d88b"
+    },
+    {
+      "path": "dependency-source01/source/lib/zstd_errors.h",
+      "bytes": 4278,
+      "sha256": "66a8c3f71d12ea6e797e4f622f31f3f8f81c41b36f48cad4f5de7d8bfb6aac0a"
+    }
+  ],
+  "excluded_reproducible_cache_paths": [
+    "baseline01/module-cache/3EKV1F323MTPK/Accessibility-RCJSN2GG3RAR.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/AppKit-2VI8NB39I5AT6.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/ApplicationServices-3NXEUUZF9JJBD.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/CFNetwork-1PNPO1ORVQZLS.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/CUPS-1HLHMKUB322XA.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/ColorSync-3EIM4S8RXNRVI.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/CoreData-1KHK1L2CYC2N6.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/CoreFoundation-16SA8WK3L6MQN.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/CoreGraphics-1PSDCAYCIV3T9.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/CoreImage-39ZO87840M5PP.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/CoreServices-39NCTJOEW7PQ2.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/CoreText-3FAL1B4J38DIR.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/CoreTransferable-27T896KGHFB3R.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/CoreVideo-DBBGB2LXU3HG.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/Darwin-1FXX23EKWOBA9.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/DataDetection-R5W4QHNMPWVH.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/DeveloperToolsSupport-3SUCMSK9ZS2JA.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/DiskArbitration-3LBJF5I58QD8.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/Dispatch-R76HXUP80TVL.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/Foundation-24LYWIP48SHNP.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/IOKit-1IAL9NTK1TABA.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/IOSurface-26455DPS9NDS0.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/ImageIO-2ZSF831VT29UB.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/MachO-20RPYVQSX341K.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/Metal-1GCZV9N85NJOH.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/OSLog-218FBXNFJGY61.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/ObjectiveC-1G8H182PQX3QE.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/OpenGL-H89XJT7GTCP.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/QuartzCore-39A8LQKF980J1.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/SQLite3-2IQTAS6IV1ETW.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/Security-3QCVXOV25KK54.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/Spatial-1JZLH83HN83CS.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/SwiftShims-2IMTS4WWRU7VJ.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/SwiftUICore-86HIVXUC6WOA.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/Symbols-3KC1789KJFX94.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/UniformTypeIdentifiers-1OLJP4K3PLM48.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/XPC-T0ZXCAST7PE3.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/_AvailabilityInternal-2YSBQADOLX02V.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/_Builtin_float-2OQWMRBVRD4OJ.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/_Builtin_intrinsics-2OQWMRBVRD4OJ.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/_Builtin_inttypes-2OQWMRBVRD4OJ.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/_Builtin_limits-2OQWMRBVRD4OJ.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/_Builtin_stdarg-2OQWMRBVRD4OJ.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/_Builtin_stdatomic-2OQWMRBVRD4OJ.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/_Builtin_stdbool-2OQWMRBVRD4OJ.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/_Builtin_stddef-2OQWMRBVRD4OJ.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/_Builtin_stdint-2OQWMRBVRD4OJ.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/_Builtin_tgmath-2OQWMRBVRD4OJ.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/_DarwinFoundation1-2YSBQADOLX02V.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/_DarwinFoundation2-3J4ZFA06I5V1P.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/_DarwinFoundation3-2NSGASPTSNBVQ.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/_SwiftConcurrencyShims-2IMTS4WWRU7VJ.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/launch-3T3BU4MASLMUM.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/libDER-26DYHF6GC6WWA.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/libkern-2KQ0X67RTM1JF.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/os-2MV8OP7R98AN8.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/os_object-2MV8OP7R98AN8.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/os_workgroup-2MV8OP7R98AN8.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/ptrauth-2OQWMRBVRD4OJ.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/ptrcheck-2OQWMRBVRD4OJ.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/simd-KY25Q80SBOHY.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/string_h-47SZ9A199RUD.pcm",
+    "baseline01/module-cache/3EKV1F323MTPK/sys_types-3J4ZFA06I5V1P.pcm",
+    "baseline01/module-cache/Accessibility-1I5VXALINCFVS.swiftmodule",
+    "baseline01/module-cache/AppKit-1ET5HRFVKXRNI.swiftmodule",
+    "baseline01/module-cache/ColorSync-32TOZM2L9W5BZ.swiftmodule",
+    "baseline01/module-cache/Combine-6GZPDYDBZP28.swiftmodule",
+    "baseline01/module-cache/CoreData-3GGY508JJII7D.swiftmodule",
+    "baseline01/module-cache/CoreFoundation-371HMVRS2UE1.swiftmodule",
+    "baseline01/module-cache/CoreGraphics-3KMUWHTZVHJCH.swiftmodule",
+    "baseline01/module-cache/CoreImage-EQ6GVRIJ6PWD.swiftmodule",
+    "baseline01/module-cache/CoreText-1JUSAC7A48NOK.swiftmodule",
+    "baseline01/module-cache/CoreTransferable-3STMBQQYPIPJ4.swiftmodule",
+    "baseline01/module-cache/CoreVideo-3VEKTHYLJ83HU.swiftmodule",
+    "baseline01/module-cache/Darwin-ZIPXO1PM4JCS.swiftmodule",
+    "baseline01/module-cache/DataDetection-2C02H6LS9LSQD.swiftmodule",
+    "baseline01/module-cache/DeveloperToolsSupport-2HS5DWG2DOZAD.swiftmodule",
+    "baseline01/module-cache/Dispatch-11LT09ESHVL65.swiftmodule",
+    "baseline01/module-cache/Foundation-2Z43AO0N9NLCS.swiftmodule",
+    "baseline01/module-cache/IOKit-1GW0EE3NTXFO0.swiftmodule",
+    "baseline01/module-cache/ImageIO-3062VE9ZRINGN.swiftmodule",
+    "baseline01/module-cache/Metal-1HHIMBXINP5ZU.swiftmodule",
+    "baseline01/module-cache/OSLog-LF66F88E90OP.swiftmodule",
+    "baseline01/module-cache/ObjectiveC-2LO7CQKQ2K199.swiftmodule",
+    "baseline01/module-cache/Observation-2TSSX6J1W2M80.swiftmodule",
+    "baseline01/module-cache/QuartzCore-3JMKWKADHRYUQ.swiftmodule",
+    "baseline01/module-cache/Spatial-22D0X1PWT1H13.swiftmodule",
+    "baseline01/module-cache/Swift-7JL1KBZ3A6V3.swiftmodule",
+    "baseline01/module-cache/SwiftOnoneSupport-22SXL8KA5EVWY.swiftmodule",
+    "baseline01/module-cache/SwiftUICore-35FWHSIN7SVIV.swiftmodule",
+    "baseline01/module-cache/Symbols-1Q8BM7L1HKG3Y.swiftmodule",
+    "baseline01/module-cache/Synchronization-24PJP7FS29HMQ.swiftmodule",
+    "baseline01/module-cache/System-2WOS0QESGAL9G.swiftmodule",
+    "baseline01/module-cache/UniformTypeIdentifiers-3OBC4T4VCUKF7.swiftmodule",
+    "baseline01/module-cache/XPC-3TT0Y6MN9KKUZ.swiftmodule",
+    "baseline01/module-cache/_Builtin_float-3LWTRXF2NUUQU.swiftmodule",
+    "baseline01/module-cache/_Concurrency-PXYIQ3WRN940.swiftmodule",
+    "baseline01/module-cache/_DarwinFoundation1-EP5BXQR2PB2R.swiftmodule",
+    "baseline01/module-cache/_DarwinFoundation2-251F0692A6LPF.swiftmodule",
+    "baseline01/module-cache/_DarwinFoundation3-1PIV42JPMDZAJ.swiftmodule",
+    "baseline01/module-cache/_StringProcessing-25AG38YRGPEB3.swiftmodule",
+    "baseline01/module-cache/modules.timestamp",
+    "baseline01/module-cache/os-2CH0OSMU12LE4.swiftmodule",
+    "baseline01/module-cache/simd-2UP0SOZ8TQBOR.swiftmodule",
+    "candidate01/module-cache/3EKV1F323MTPK/Accessibility-RCJSN2GG3RAR.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/AppKit-2VI8NB39I5AT6.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/ApplicationServices-3NXEUUZF9JJBD.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/CFNetwork-1PNPO1ORVQZLS.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/CUPS-1HLHMKUB322XA.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/ColorSync-3EIM4S8RXNRVI.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/CoreData-1KHK1L2CYC2N6.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/CoreFoundation-16SA8WK3L6MQN.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/CoreGraphics-1PSDCAYCIV3T9.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/CoreImage-39ZO87840M5PP.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/CoreServices-39NCTJOEW7PQ2.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/CoreText-3FAL1B4J38DIR.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/CoreTransferable-27T896KGHFB3R.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/CoreVideo-DBBGB2LXU3HG.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/Darwin-1FXX23EKWOBA9.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/DataDetection-R5W4QHNMPWVH.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/DeveloperToolsSupport-3SUCMSK9ZS2JA.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/DiskArbitration-3LBJF5I58QD8.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/Dispatch-R76HXUP80TVL.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/Foundation-24LYWIP48SHNP.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/IOKit-1IAL9NTK1TABA.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/IOSurface-26455DPS9NDS0.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/ImageIO-2ZSF831VT29UB.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/MachO-20RPYVQSX341K.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/Metal-1GCZV9N85NJOH.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/OSLog-218FBXNFJGY61.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/ObjectiveC-1G8H182PQX3QE.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/OpenGL-H89XJT7GTCP.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/QuartzCore-39A8LQKF980J1.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/SQLite3-2IQTAS6IV1ETW.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/Security-3QCVXOV25KK54.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/Spatial-1JZLH83HN83CS.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/SwiftShims-2IMTS4WWRU7VJ.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/SwiftUICore-86HIVXUC6WOA.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/Symbols-3KC1789KJFX94.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/UniformTypeIdentifiers-1OLJP4K3PLM48.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/XPC-T0ZXCAST7PE3.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/_AvailabilityInternal-2YSBQADOLX02V.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/_Builtin_float-2OQWMRBVRD4OJ.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/_Builtin_intrinsics-2OQWMRBVRD4OJ.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/_Builtin_inttypes-2OQWMRBVRD4OJ.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/_Builtin_limits-2OQWMRBVRD4OJ.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/_Builtin_stdarg-2OQWMRBVRD4OJ.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/_Builtin_stdatomic-2OQWMRBVRD4OJ.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/_Builtin_stdbool-2OQWMRBVRD4OJ.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/_Builtin_stddef-2OQWMRBVRD4OJ.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/_Builtin_stdint-2OQWMRBVRD4OJ.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/_Builtin_tgmath-2OQWMRBVRD4OJ.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/_DarwinFoundation1-2YSBQADOLX02V.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/_DarwinFoundation2-3J4ZFA06I5V1P.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/_DarwinFoundation3-2NSGASPTSNBVQ.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/_SwiftConcurrencyShims-2IMTS4WWRU7VJ.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/launch-3T3BU4MASLMUM.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/libDER-26DYHF6GC6WWA.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/libkern-2KQ0X67RTM1JF.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/os-2MV8OP7R98AN8.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/os_object-2MV8OP7R98AN8.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/os_workgroup-2MV8OP7R98AN8.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/ptrauth-2OQWMRBVRD4OJ.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/ptrcheck-2OQWMRBVRD4OJ.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/simd-KY25Q80SBOHY.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/string_h-47SZ9A199RUD.pcm",
+    "candidate01/module-cache/3EKV1F323MTPK/sys_types-3J4ZFA06I5V1P.pcm",
+    "candidate01/module-cache/Accessibility-1I5VXALINCFVS.swiftmodule",
+    "candidate01/module-cache/AppKit-1ET5HRFVKXRNI.swiftmodule",
+    "candidate01/module-cache/ColorSync-32TOZM2L9W5BZ.swiftmodule",
+    "candidate01/module-cache/Combine-6GZPDYDBZP28.swiftmodule",
+    "candidate01/module-cache/CoreData-3GGY508JJII7D.swiftmodule",
+    "candidate01/module-cache/CoreFoundation-371HMVRS2UE1.swiftmodule",
+    "candidate01/module-cache/CoreGraphics-3KMUWHTZVHJCH.swiftmodule",
+    "candidate01/module-cache/CoreImage-EQ6GVRIJ6PWD.swiftmodule",
+    "candidate01/module-cache/CoreText-1JUSAC7A48NOK.swiftmodule",
+    "candidate01/module-cache/CoreTransferable-3STMBQQYPIPJ4.swiftmodule",
+    "candidate01/module-cache/CoreVideo-3VEKTHYLJ83HU.swiftmodule",
+    "candidate01/module-cache/Darwin-ZIPXO1PM4JCS.swiftmodule",
+    "candidate01/module-cache/DataDetection-2C02H6LS9LSQD.swiftmodule",
+    "candidate01/module-cache/DeveloperToolsSupport-2HS5DWG2DOZAD.swiftmodule",
+    "candidate01/module-cache/Dispatch-11LT09ESHVL65.swiftmodule",
+    "candidate01/module-cache/Foundation-2Z43AO0N9NLCS.swiftmodule",
+    "candidate01/module-cache/IOKit-1GW0EE3NTXFO0.swiftmodule",
+    "candidate01/module-cache/ImageIO-3062VE9ZRINGN.swiftmodule",
+    "candidate01/module-cache/Metal-1HHIMBXINP5ZU.swiftmodule",
+    "candidate01/module-cache/OSLog-LF66F88E90OP.swiftmodule",
+    "candidate01/module-cache/ObjectiveC-2LO7CQKQ2K199.swiftmodule",
+    "candidate01/module-cache/Observation-2TSSX6J1W2M80.swiftmodule",
+    "candidate01/module-cache/QuartzCore-3JMKWKADHRYUQ.swiftmodule",
+    "candidate01/module-cache/Spatial-22D0X1PWT1H13.swiftmodule",
+    "candidate01/module-cache/Swift-7JL1KBZ3A6V3.swiftmodule",
+    "candidate01/module-cache/SwiftOnoneSupport-22SXL8KA5EVWY.swiftmodule",
+    "candidate01/module-cache/SwiftUICore-35FWHSIN7SVIV.swiftmodule",
+    "candidate01/module-cache/Symbols-1Q8BM7L1HKG3Y.swiftmodule",
+    "candidate01/module-cache/Synchronization-24PJP7FS29HMQ.swiftmodule",
+    "candidate01/module-cache/System-2WOS0QESGAL9G.swiftmodule",
+    "candidate01/module-cache/UniformTypeIdentifiers-3OBC4T4VCUKF7.swiftmodule",
+    "candidate01/module-cache/XPC-3TT0Y6MN9KKUZ.swiftmodule",
+    "candidate01/module-cache/_Builtin_float-3LWTRXF2NUUQU.swiftmodule",
+    "candidate01/module-cache/_Concurrency-PXYIQ3WRN940.swiftmodule",
+    "candidate01/module-cache/_DarwinFoundation1-EP5BXQR2PB2R.swiftmodule",
+    "candidate01/module-cache/_DarwinFoundation2-251F0692A6LPF.swiftmodule",
+    "candidate01/module-cache/_DarwinFoundation3-1PIV42JPMDZAJ.swiftmodule",
+    "candidate01/module-cache/_StringProcessing-25AG38YRGPEB3.swiftmodule",
+    "candidate01/module-cache/modules.timestamp",
+    "candidate01/module-cache/os-2CH0OSMU12LE4.swiftmodule",
+    "candidate01/module-cache/simd-2UP0SOZ8TQBOR.swiftmodule"
+  ],
+  "boundary": "Only this component. Includes actual binaries, original private dependency objects/archive, disposable fixture DBs, full inputs/generated bodies and raw commands/fit/exit logs. No original campaign or user data."
+}
