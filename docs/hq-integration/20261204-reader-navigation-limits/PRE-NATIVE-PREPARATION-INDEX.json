@@ -1,0 +1,95 @@
+{
+  "qualification": "Preparation only; not test executions. Exact full originals are retained in the native archive.",
+  "files": [
+    {
+      "path": "prepare01/EXPECTED-INVENTORY.json",
+      "bytes": 33112,
+      "sha256": "1813452e60c44228aa92e0708e47b7c80d8c9586bdf0d42a634819c9ee051dfb"
+    },
+    {
+      "path": "prepare01/INPUTS.json",
+      "bytes": 23614,
+      "sha256": "17d1117eb35f8fb5a262b082d4a892b06a8502c1ae699a177cf042b70bf3642a"
+    },
+    {
+      "path": "prepare01/runner.py",
+      "bytes": 42287,
+      "sha256": "bad3bd1ce072dae0477d006974e63eabc78de11a62ce239a44e76ef2cce308bf"
+    },
+    {
+      "path": "prepare02/EXPECTED-INVENTORY.json",
+      "bytes": 33650,
+      "sha256": "d1b125881efe228f0c1b1b7bad5d6e61ed62bd25a65944c21f6913112ec85428"
+    },
+    {
+      "path": "prepare02/INPUTS.json",
+      "bytes": 23614,
+      "sha256": "c897b1a2b7dec43a9770cd320109d4c359348ca104e9bb705218fdd403eb4313"
+    },
+    {
+      "path": "prepare02/runner.py",
+      "bytes": 43871,
+      "sha256": "29dd5fe07e0098a824170fa98cd69226e5da299f9e8e408b79ed169595b2dd6f"
+    },
+    {
+      "path": "prepare03/EXPECTED-INVENTORY.json",
+      "bytes": 33650,
+      "sha256": "d1b125881efe228f0c1b1b7bad5d6e61ed62bd25a65944c21f6913112ec85428"
+    },
+    {
+      "path": "prepare03/INPUTS.json",
+      "bytes": 23614,
+      "sha256": "f57c669c265d4e21c96b28a964945c264a2edcdb3ea9aa17abac5d8e3bd9a187"
+    },
+    {
+      "path": "prepare03/runner.py",
+      "bytes": 44195,
+      "sha256": "962c5d6043548c500ac89c4e3a23821e79d18e25fff42e39f058b66c22cc9f84"
+    },
+    {
+      "path": "prepare04/EXPECTED-INVENTORY.json",
+      "bytes": 33650,
+      "sha256": "d1b125881efe228f0c1b1b7bad5d6e61ed62bd25a65944c21f6913112ec85428"
+    },
+    {
+      "path": "prepare04/INPUTS.json",
+      "bytes": 23614,
+      "sha256": "eb06a53893b9055841bb3e4aa7935e9d139761a89a916d1f7adec06d60fb0aaf"
+    },
+    {
+      "path": "prepare04/runner.py",
+      "bytes": 44231,
+      "sha256": "07a0125e7e5769ca7d3d5ebe5fce4b0b3a491c505e36c315079c3ad03ae31db7"
+    },
+    {
+      "path": "prepare05/EXPECTED-INVENTORY.json",
+      "bytes": 33650,
+      "sha256": "d1b125881efe228f0c1b1b7bad5d6e61ed62bd25a65944c21f6913112ec85428"
+    },
+    {
+      "path": "prepare05/INPUTS.json",
+      "bytes": 25141,
+      "sha256": "3b7c393ee6ad24f5d8594254a8e5fe75e7b7aba8ddcaab0c244c4759edf3b20b"
+    },
+    {
+      "path": "prepare05/runner.py",
+      "bytes": 44542,
+      "sha256": "6dbbc770a21cd4c950df25ccc729e841849d4b2bd31d6f361f3a0a5ff2abf52a"
+    },
+    {
+      "path": "prepare06/EXPECTED-INVENTORY.json",
+      "bytes": 33650,
+      "sha256": "d1b125881efe228f0c1b1b7bad5d6e61ed62bd25a65944c21f6913112ec85428"
+    },
+    {
+      "path": "prepare06/INPUTS.json",
+      "bytes": 25141,
+      "sha256": "ec4ed57029af8cb1ad97163dd088cea7229d034c8e46d44b4d85973e1f2effe6"
+    },
+    {
+      "path": "prepare06/runner.py",
+      "bytes": 44801,
+      "sha256": "2f574944461d8b8449e2871d599f52430616d342aec61b38fc034ef6a53549f7"
+    }
+  ]
+}
