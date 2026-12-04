@@ -1,0 +1,85 @@
+{
+  "at": "2026-12-04T11:54:07.011018+00:00",
+  "base": "dbe965f7048db81ff3aea7448f3da0decdcd2439",
+  "branch": "otz/completion-search-field-click-20261204",
+  "scope": [
+    "Source/UI/macOS/Add-On View/SearchField/DSFSearchField.swift",
+    "Tests/HQ/search/DSFSearchFieldMouseDispatchTests.py"
+  ],
+  "allocation": {
+    "task": "1220546245946205",
+    "rootStory": "1221164690474051",
+    "workerACK": "1221164337744444",
+    "owner": "OTZ-COMPLETION-PRO / core_search",
+    "boundary": "sole original non-search-button guard; exact event forwarding; original active engines/UI/SDK/native scopes preserved"
+  },
+  "ownership": {
+    "receipt": "/mnt/development/projects/evidence/otz-completion-search-field-click-20261204/OWNERSHIP-20261204T112507.json",
+    "sha256": "a6e45fd862397536c17c3404daf7e8696d2350cb355aa82e71262e4423dea529",
+    "repositoryJoinSHA256": "551f01dc45d3217f51dae74f08715f12f1362285b419c3d641dd65da25c42038",
+    "liveHeartbeatSHA256": "f19031594028fc9814146e8ef69b1e3da8d7cf3446937d64bd68c822ede74e6e",
+    "maktabahContexts": 177,
+    "physicalTargetCopies": 22,
+    "indexedTargetCopies": 172,
+    "metadataExceptionsRetained": 19,
+    "scopedCWDProcesses": 0,
+    "allObservedSourceBlobs": "144b81dfda92fabbdec7798f4e25294940b7e5f9",
+    "noStaleOwnerVacancyInference": true
+  },
+  "upstream": {
+    "classification": "UPSTREAM_OWNED application adaptation of MIT vendor control",
+    "application": "bismillah-100/Maktabah",
+    "applicationRef": "4203de5fd77beb119e5826e039be1a61325f7be0",
+    "applicationBlob": "144b81dfda92fabbdec7798f4e25294940b7e5f9",
+    "entirePreimageMatches": true,
+    "vendor": "dagronf/DSFSearchField",
+    "vendorRef": "8f118439e1e74b3afb8dc8cbdc049d7979aa045e",
+    "vendorPath": "Sources/DSFSearchField/DSFSearchField.swift",
+    "vendorBlob": "670f7253c365fba3a82d4be0c1a22550ce06dd15",
+    "vendorHasMouseDownOverride": false,
+    "noticePreserved": true
+  },
+  "callerWitnesses": [
+    {
+      "path": "Source/UI/macOS/Window/MainWindow.swift",
+      "blob": "913a74e80dfc7db3fb6556a2fed5f523d5885087",
+      "role": "installs SplitVC and toolbar route"
+    },
+    {
+      "path": "Source/UI/macOS/SplitView/SplitVC.swift",
+      "blob": "63d53acc53b46dcb0aa2ea78a836340586a29c7d",
+      "role": "shows library/search sidebars and toolbar accessory"
+    },
+    {
+      "path": "Source/UI/macOS/SplitView/SplitVCAccessoryItem.swift",
+      "blob": "c0cc97cbb413659dc5567e1e3a09e985e9116d31",
+      "role": "creates actual DSFSearchField"
+    },
+    {
+      "path": "Source/Features/Library/macOS/LibraryVC.swift",
+      "blob": "87d82e80e93c1029a615770c00657dd1d9aec70a",
+      "role": "original field IBOutlet and manager hookup"
+    },
+    {
+      "path": "Source/Features/Library/macOS/LibraryViewManager.swift",
+      "blob": "496854369414d53837f7289521a0491dc5afd44c",
+      "role": "original searchTermChangeCallback feeds searchQuery"
+    },
+    {
+      "path": "Source/UI/macOS/XIB/Base.lproj/LibraryVC.xib",
+      "blob": "022c8c6a7a0d230d0aca56c81363bb498f140e34",
+      "role": "editable/selectable original DSFSearchField class"
+    },
+    {
+      "path": "Source/Features/Search/macOS/SearchSidebarVC.swift",
+      "blob": "84f8dc71ddf91bea13d41f4492100b84b4497f17",
+      "role": "actual original search field consumer"
+    },
+    {
+      "path": "Source/Core/Configuration/ReusableFunc.swift",
+      "blob": "90e00238d741449411c28b840df71b9202eea5aa",
+      "role": "setup changes search icons; no mouse dispatch workaround"
+    }
+  ],
+  "nativeBoundary": "Complete original AppKit class with declared value port and process-local dispatch endpoints; no native field-editor/menu UI acceptance."
+}

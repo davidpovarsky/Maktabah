@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-04T11:52:15.812318+00:00",
+  "verdict": "PASS_WITH_EXPLICIT_DISPATCH_BOUNDARY",
+  "pairSHA256": "2a69616aa654231ef6ff0349fe52094e5577a0b2cdc4dba331bad55001527fd1",
+  "sourceOnlyDelta": "In the original non-search-button guard, forward the exact event once to super.mouseDown and return. All other product bytes unchanged.",
+  "origin": "UPSTREAM_OWNED application adaptation of MIT vendor control; entire preimage matches maintained application 4203de5fd77beb119e5826e039be1a61325f7be0. Vendor main 8f118439e1e74b3afb8dc8cbdc049d7979aa045e has no mouseDown override. This is a narrow application correction, not a replacement/backport.",
+  "execution": "Same Mac2 complete original AppKit class, real NSEvent and cell geometry; one MainWindow.rtl value port and two declared process-local superclass/menu dispatch recorders. Original method implementations restored. No field editor or foreground popup executes.",
+  "readOnlyTransportIncident": "Initial combined receipt read was truncated by connector and failed JSON parsing; not used as evidence. Seven bounded immutable reads matched all 56 source/log/receipt files byte-for-byte before this qualification. No test rerun.",
+  "limitations": [
+    "field-editor focus",
+    "rendered UI",
+    "App/native gate",
+    "engine/database",
+    "persistence",
+    "performance"
+  ],
+  "ownership": "Fresh allocated exact-file/header/index/physical/process/HB/Asana joins retained; no stale owner interpreted as vacant; protected original scopes unchanged.",
+  "nativeJobsTerminal": true,
+  "noAdditionalRunNeeded": true
+}

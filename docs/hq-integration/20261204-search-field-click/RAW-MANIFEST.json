@@ -1,0 +1,292 @@
+{
+  "at": "2026-12-04T11:49:59.970249+00:00",
+  "root": "/Users/m1/validation/otz-completion-search-field-click-29cba681",
+  "files": [
+    {
+      "path": "baseline01/CASES.json",
+      "bytes": 11638,
+      "sha256": "5acad0d759db4acc7e405ba3b30b0fcca24d76f52eec523d005fe10d742119a6"
+    },
+    {
+      "path": "baseline01/Cases.swift",
+      "bytes": 11444,
+      "sha256": "ed4490c38af651e325d119d6a306652cfe1b70cbc28f9826786c9892ef6f79bf"
+    },
+    {
+      "path": "baseline01/INPUTS.json",
+      "bytes": 6961,
+      "sha256": "35cc1b9a83c5ac4afc3b4a9b93b8f04f04831c2c0bdd14cd1569f5881886910b"
+    },
+    {
+      "path": "baseline01/RESULT.json",
+      "bytes": 369,
+      "sha256": "62d4a57aedaa32a10779a48a7e49195ffecc877d30ec2e417b82a0ad7506ff6b"
+    },
+    {
+      "path": "baseline01/Recorder.h",
+      "bytes": 491,
+      "sha256": "ff75b80a634929e0799cde9ea08b0c3545c1e415a9b680e666ff29006a87ee53"
+    },
+    {
+      "path": "baseline01/Recorder.m",
+      "bytes": 4038,
+      "sha256": "cd043549d67c59697fc5d009c587c28d13ad1b583cd00bff569466c15d4e033e"
+    },
+    {
+      "path": "baseline01/clang-version.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline01/clang-version.stdout.txt",
+      "bytes": 201,
+      "sha256": "4e8a77bcb032deb6591b0db384ff9808d01d9030f00e2d877394df88a12a2536"
+    },
+    {
+      "path": "baseline01/compile-original.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline01/compile-original.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline01/compile-recorder.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline01/compile-recorder.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline01/inputs/Source/UI/macOS/Add-On View/SearchField/DSFSearchField.swift",
+      "bytes": 9409,
+      "sha256": "356fad937d38a19df99052fa27e540fcad9bbd9d644e5701842fa951646e2553"
+    },
+    {
+      "path": "baseline01/inputs/Tests/HQ/search/DSFSearchFieldMouseDispatchTests.py",
+      "bytes": 23699,
+      "sha256": "95ced513bf3ecc820d6bf3ed82dc8b9b05a9eda1e3e47c82cc73bc2aa2cb55ae"
+    },
+    {
+      "path": "baseline01/runtime.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline01/runtime.stdout.txt",
+      "bytes": 34,
+      "sha256": "82e2f65dbfe3952a866fc06ba3fb63af410a56322af805564c5d1b30b93a8d58"
+    },
+    {
+      "path": "baseline01/swift-version.stderr.txt",
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "path": "baseline01/swift-version.stdout.txt",
+      "bytes": 98,
+      "sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83"
+    },
+    {
+      "path": "baseline01/xcode-version.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline01/xcode-version.stdout.txt",
+      "bytes": 33,
+      "sha256": "694b44731d0b415c5b11d844151e466d7f5e200a95627efda377f232f1a6ab77"
+    },
+    {
+      "path": "candidate01/CASES.json",
+      "bytes": 11607,
+      "sha256": "f7f5352dc8f624067daac7f8e3fda321f53e459b83fd26326654d55ea6c4ab40"
+    },
+    {
+      "path": "candidate01/Cases.swift",
+      "bytes": 11444,
+      "sha256": "ed4490c38af651e325d119d6a306652cfe1b70cbc28f9826786c9892ef6f79bf"
+    },
+    {
+      "path": "candidate01/INPUTS.json",
+      "bytes": 6966,
+      "sha256": "da19a235c2391080a2e7a5c7620d7fec11a77c2676c3d7e2be212daafb9aab83"
+    },
+    {
+      "path": "candidate01/RESULT.json",
+      "bytes": 369,
+      "sha256": "51d20091d7c032bd3b81f030d3430eeb5401a7ab238cbcdbf0c27ec9f4f4ef4d"
+    },
+    {
+      "path": "candidate01/Recorder.h",
+      "bytes": 491,
+      "sha256": "ff75b80a634929e0799cde9ea08b0c3545c1e415a9b680e666ff29006a87ee53"
+    },
+    {
+      "path": "candidate01/Recorder.m",
+      "bytes": 4038,
+      "sha256": "cd043549d67c59697fc5d009c587c28d13ad1b583cd00bff569466c15d4e033e"
+    },
+    {
+      "path": "candidate01/clang-version.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate01/clang-version.stdout.txt",
+      "bytes": 201,
+      "sha256": "4e8a77bcb032deb6591b0db384ff9808d01d9030f00e2d877394df88a12a2536"
+    },
+    {
+      "path": "candidate01/compile-original.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate01/compile-original.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate01/compile-recorder.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate01/compile-recorder.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate01/inputs/Source/UI/macOS/Add-On View/SearchField/DSFSearchField.swift",
+      "bytes": 9470,
+      "sha256": "3b3eb0d9fd8278f2c2e48cb9f8e6e997418b488a55a03c9ca3f9bd3bf2abdad9"
+    },
+    {
+      "path": "candidate01/inputs/Tests/HQ/search/DSFSearchFieldMouseDispatchTests.py",
+      "bytes": 23699,
+      "sha256": "95ced513bf3ecc820d6bf3ed82dc8b9b05a9eda1e3e47c82cc73bc2aa2cb55ae"
+    },
+    {
+      "path": "candidate01/runtime.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate01/runtime.stdout.txt",
+      "bytes": 33,
+      "sha256": "cbe157b41db7cc31e70c25ff3280b1c471c28f16c9ca6a85a64f4216a6c83adf"
+    },
+    {
+      "path": "candidate01/swift-version.stderr.txt",
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "path": "candidate01/swift-version.stdout.txt",
+      "bytes": 98,
+      "sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83"
+    },
+    {
+      "path": "candidate01/xcode-version.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate01/xcode-version.stdout.txt",
+      "bytes": 33,
+      "sha256": "694b44731d0b415c5b11d844151e466d7f5e200a95627efda377f232f1a6ab77"
+    },
+    {
+      "path": "CANDIDATE-STAGING.json",
+      "bytes": 335,
+      "sha256": "09868e8f2875610539f9c9c8234264bcfd98f8a4196be9b0cfb188a348595c58"
+    },
+    {
+      "path": "STAGING.json",
+      "bytes": 657,
+      "sha256": "617f892f35d61e0f53a84c8c898aa5ea98f4da1fac9fc34a02cf515f00e5ce1f"
+    },
+    {
+      "path": "baseline01-AFTER.json",
+      "bytes": 550,
+      "sha256": "a597502e8c28820b65547839064cbfb334343ca9120df1cd34e4c503fe93c679"
+    },
+    {
+      "path": "baseline01-FIT.json",
+      "bytes": 551,
+      "sha256": "76ebb0e2d4cb61bfa5687a1e8427e98e7169b51ad3f0df27b0d48f7702e50164"
+    },
+    {
+      "path": "baseline01-LAUNCHER.py",
+      "bytes": 5104,
+      "sha256": "55a38b4149abfbe1b80de0d275688fca14d04761c9fef960d73dde5611ff70d0"
+    },
+    {
+      "path": "baseline01-START.json",
+      "bytes": 607,
+      "sha256": "78217feec16810b2b693ef4ffc81f3a97d713665c8c887c4e69de9cfef045d3c"
+    },
+    {
+      "path": "baseline01-WRAPPER.json",
+      "bytes": 618,
+      "sha256": "2535427637e1ae491db39f239dfd767c86457bb1d8be4a074402a8a6d11c0ab7"
+    },
+    {
+      "path": "baseline01-wrapper.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline01-wrapper.stdout",
+      "bytes": 343,
+      "sha256": "6e7e91f75ae86420889277df3f996612c6d1fdb4a6eea130562783af34185213"
+    },
+    {
+      "path": "candidate01-AFTER.json",
+      "bytes": 550,
+      "sha256": "bc92b8e86a663e78ae4d021080236eba1a23335b7962e869e99118a8d77367ec"
+    },
+    {
+      "path": "candidate01-FIT.json",
+      "bytes": 550,
+      "sha256": "41feffaba3a2d4ffeaff536dd3168afde1abe8abfeb32fb0e37a83c99111a609"
+    },
+    {
+      "path": "candidate01-LAUNCHER.py",
+      "bytes": 5105,
+      "sha256": "93f0b1f1a12d433e6484c838fcd5e85f2744b27956565531fb00b97858b359d6"
+    },
+    {
+      "path": "candidate01-START.json",
+      "bytes": 609,
+      "sha256": "d64532562fb76362b23344791c03cc7cdba9e4ab30b6c290b48d852c2aa04772"
+    },
+    {
+      "path": "candidate01-WRAPPER.json",
+      "bytes": 619,
+      "sha256": "398303f53e84450cef9e2842a1cfd4586ad0786663f3ebc2d679c37cc8b96239"
+    },
+    {
+      "path": "candidate01-wrapper.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate01-wrapper.stdout",
+      "bytes": 343,
+      "sha256": "a2d1069214498bc8cb66606fcc3d22b522e671e9013f81dab9e1186ea88ef43d"
+    }
+  ],
+  "archive": {
+    "path": "RAW-EVIDENCE.tar.gz",
+    "bytes": 36927,
+    "sha256": "8b4c4e5d620b2f6d1e02ca33462b0305fd28660e73c5473a7d3b3721e0faefc7",
+    "format": "deterministic gzip tar, 56 actual UTF-8 source/log/receipt files; no binary/object/module caches"
+  }
+}
