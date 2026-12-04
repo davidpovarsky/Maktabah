@@ -124,7 +124,7 @@ extension String {
 extension UnicodeScalar {
     var isHebrewNikudOrTaamim: Bool {
         return ((value >= 0x0591 && value <= 0x05AF) || (value >= 0x05B0 && value <= 0x05C7))
-            && value != 0x05BE && value != 0x05C0 && value != 0x05C3
+            && value != 0x05BE && value != 0x05C0 && value != 0x05C3 && value != 0x05C6
     }
 }
 
