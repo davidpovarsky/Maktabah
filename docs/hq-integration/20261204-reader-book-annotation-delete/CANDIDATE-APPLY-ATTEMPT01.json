@@ -1,0 +1,19 @@
+{
+  "attempt": {
+    "content": [
+      {
+        "type": "text",
+        "text": "tool call error: tool call failed for `codex_apps/sentinelx.sentinel_exec`\n\nCaused by:\n    Mcp error: -32603: Internal error"
+      }
+    ],
+    "isError": true
+  },
+  "readback": {
+    "ok": true,
+    "output": "{\"product_sha256\": \"4e0cc88490a2b25a03aa1dea6bc5ccbb0067b5b9238cf4d82780b0990ad45d60\", \"product_bytes\": 6201, \"artifacts\": {\"CANDIDATE-DELTA01.json\": {\"exists\": false}, \"PRODUCT.patch\": {\"exists\": false}}, \"processes\": []}",
+    "duration": 0.23,
+    "returncode": 0,
+    "_notice": "You have 44 unread SentinelX notification(s) (job results and/or announcements). Call notifications_check to read them."
+  },
+  "qualification": "First candidate writer returned transport error; exact readback found original product, both outputs absent, exact writer processes absent. No candidate mutation observed from that attempt."
+}

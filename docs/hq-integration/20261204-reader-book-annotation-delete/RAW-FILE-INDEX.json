@@ -1,0 +1,647 @@
+{
+  "schema": "otz-reader-book-delete-raw-index/1",
+  "files": [
+    {
+      "path": "CANDIDATE-STAGED.json",
+      "bytes": 1647,
+      "sha256": "542609ce88938728b95e9496660aacaf7486c22995d05c536d1c3d75348533d2"
+    },
+    {
+      "path": "PRE-CANDIDATE-FIT01.json",
+      "bytes": 723530,
+      "sha256": "853c5a5cfae87680ce743010cec93f9dd8f97a2f078b74951c74c474a454f7b5"
+    },
+    {
+      "path": "PRE-NATIVE-FIT01.json",
+      "bytes": 941746,
+      "sha256": "2efe3d43e5343cd56a1ee491b54328cc1f0fd36dfca52709522299b0f3d7c485"
+    },
+    {
+      "path": "PRE-NATIVE-FIT02.json",
+      "bytes": 714971,
+      "sha256": "ec1c17adb54b5906e8c4c396396f7a4b4693e5268aca3706fe26784fca8b6184"
+    },
+    {
+      "path": "ReaderBookDeleteNativePhase.py",
+      "bytes": 16361,
+      "sha256": "13e7b53f8d607649ede5058355e1906239f5f87321fa3ebb345835ac484df72e"
+    },
+    {
+      "path": "ReaderBookDeleteNativePhase02.py",
+      "bytes": 16361,
+      "sha256": "cc1a22b1f4318b966861d2021dca6ae98455b5b74aaa796cfca5fca518e70de5"
+    },
+    {
+      "path": "STAGED01.json",
+      "bytes": 3109,
+      "sha256": "6754c4593a521265d0de13de4eaebd1aebc771088d788ceef32cecb1022c1b57"
+    },
+    {
+      "path": "STAGED02.json",
+      "bytes": 3087,
+      "sha256": "2528ef72c55d42f643c9319479d04a9e5eae9fa85b5b71ef20ff52c0f49fc566"
+    },
+    {
+      "path": "baseline01-AFTER.json",
+      "bytes": 931166,
+      "sha256": "d90f481dba671afd43e487886588ecc0bf520b54df635db29461b3064dee097b"
+    },
+    {
+      "path": "baseline01-FIT.json",
+      "bytes": 937990,
+      "sha256": "638dbad8168875d01063fdb25d0350bcc814d29ac70e0b609327b56a664edb7c"
+    },
+    {
+      "path": "baseline01-LAUNCH.json",
+      "bytes": 3422,
+      "sha256": "25ed220249ec5290c9c9252decaf20ebdbce3a7a6b959b904430105182cef70e"
+    },
+    {
+      "path": "baseline01-WRAPPER.json",
+      "bytes": 401,
+      "sha256": "2163e0c3557b56fd8cc5612620e1ad678c621da2c568eab1d70186e3e6f51bbb"
+    },
+    {
+      "path": "baseline01-wrapper.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline01-wrapper.stdout",
+      "bytes": 297,
+      "sha256": "6990e241e971895e025c541dfeb4af19ec5085698a251338e6f8ad39b1d44c36"
+    },
+    {
+      "path": "baseline01/Boundaries.swift",
+      "bytes": 5417,
+      "sha256": "5a37cdd3cdfd70d1c41a10d03e49940b2464895b0280ec31baddf78f9360c10e"
+    },
+    {
+      "path": "baseline01/Driver.swift",
+      "bytes": 19929,
+      "sha256": "ca795b9cf4877d9771e454d0849133ce2f930ffafdd6fb5ecf22ba405577c643"
+    },
+    {
+      "path": "baseline01/EXPECTED-INVENTORY.json",
+      "bytes": 3914,
+      "sha256": "ac2909f9726f7e4753b49cbc64cf43d823bfe2ec0ed11e2bdfa7745aee226ae3"
+    },
+    {
+      "path": "baseline01/MANIFEST.json",
+      "bytes": 17419,
+      "sha256": "16ee9512bac3b111599bb986ceb700ff1c6d22e82678d5000748b53c97eff6df"
+    },
+    {
+      "path": "baseline01/OriginalMembers.swift",
+      "bytes": 2495,
+      "sha256": "15bf3cedb7dacdecf7bdce19cbcf5349d469c9bfbb6143fa8c0343f5f138bebc"
+    },
+    {
+      "path": "baseline01/RESULT.json",
+      "bytes": 4251,
+      "sha256": "d82de780e7ce429442630548ab3f71a14bc785017958540dda8f9a3d93370097"
+    },
+    {
+      "path": "baseline01/compile.stderr",
+      "bytes": 9771,
+      "sha256": "cde95c697c5b89423dc1bd3012946ee777ea72cb8975adeb086d1c4c07c5aecc"
+    },
+    {
+      "path": "baseline01/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline01/compiler-version.stderr",
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "path": "baseline01/compiler-version.stdout",
+      "bytes": 98,
+      "sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83"
+    },
+    {
+      "path": "baseline01/extracted/book_context_action.txt",
+      "bytes": 103,
+      "sha256": "00e9c743839c7c82ead855c7840477a22b4a391e7aeb2cbbe7d233e4b45e7623"
+    },
+    {
+      "path": "baseline01/extracted/book_delete_helper.txt",
+      "bytes": 304,
+      "sha256": "bd49be8153a6876df0e29da0e5913b3c89168545a4803af58399f09e7abb5ee4"
+    },
+    {
+      "path": "baseline01/extracted/book_editor_callback.txt",
+      "bytes": 99,
+      "sha256": "be9dda8d20aa2852be328ffc731becd41ad4f62c91beae5c40d9eed0ef7c9675"
+    },
+    {
+      "path": "baseline01/extracted/original_error_enum.txt",
+      "bytes": 273,
+      "sha256": "1213abb2f6234d0b4cb9071a61287b71ded1e677d37adcfb1e5f3b5051932168"
+    },
+    {
+      "path": "baseline01/extracted/parent_callback.txt",
+      "bytes": 178,
+      "sha256": "261ad9abc8c010dcfa72102e6181ddd22d73a6a04767f872c92ff347375699ef"
+    },
+    {
+      "path": "baseline01/extracted/reader_delete.txt",
+      "bytes": 206,
+      "sha256": "dcb996aa7de027efca743e51eee8a3aff556fdd7fbb82623f15ff821a02b6aaf"
+    },
+    {
+      "path": "baseline01/extracted/sheet_alert_ok.txt",
+      "bytes": 90,
+      "sha256": "acdeb171d52024859a4170cb8a95ee8859f4b1655aacad7389bdc336f6e7e783"
+    },
+    {
+      "path": "baseline01/extracted/sheet_delete.txt",
+      "bytes": 679,
+      "sha256": "5eb1c02083e2be4547d9de79c43c6aeea2fa963e105886176021553500fbfdfc"
+    },
+    {
+      "path": "baseline01/inputs/PROJECT_AGENT_GUIDANCE.md",
+      "bytes": 6019,
+      "sha256": "2c693a6e13a6c878c31bb249f40a01427e74dfc9e29d912a043f4c6dda6ed1c0"
+    },
+    {
+      "path": "baseline01/inputs/Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorModels.swift",
+      "bytes": 9791,
+      "sha256": "a23f2cacc1607ee8ffb7e76e6eab547536b3bd834d1bbbd4d4c7de871028a521"
+    },
+    {
+      "path": "baseline01/inputs/Source/ChavrusaText/Annotations/ReaderAnnotationRefreshCoordinator.swift",
+      "bytes": 1595,
+      "sha256": "4af1daa03c7ff1c5c573d205c12b800ea2dc37dcbdae9713fc4b494da7b86048"
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Annotations/Database/AnnotationStore.swift",
+      "bytes": 16370,
+      "sha256": "ab7bf992319ce811e0b6729e8efa0982d63eab4f16eafb941430643d73afb292"
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Annotations/Models/Annotation.swift",
+      "bytes": 1580,
+      "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Reader/ViewModel/Extensions/Reader+Annotation.swift",
+      "bytes": 5456,
+      "sha256": "9cb5c06596b751bff69fed774768700d86f6307a6e800ec0fde8f815f37ed62a"
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Reader/iOS/Toolbar/iOSBookAnnotationsView.swift",
+      "bytes": 6201,
+      "sha256": "4e0cc88490a2b25a03aa1dea6bc5ccbb0067b5b9238cf4d82780b0990ad45d60"
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Reader/iOS/iOSAnnotationEditorSheet.swift",
+      "bytes": 31901,
+      "sha256": "cdd9c5740a5bb0798f5982dd0b86a3759ac1546c47e73436e7e19922cecb0803"
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Reader/iOS/iOSReaderView.swift",
+      "bytes": 13409,
+      "sha256": "5e4eb29c6369a03d04aeb8c01ced2103a45ca2699c191c66a1a78cd3e5a39e08"
+    },
+    {
+      "path": "baseline01/inputs/Source/LibraryBackend/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "path": "baseline01/inputs/Tests/HQ/annotations/AnnotationListDeleteErrorControls.py",
+      "bytes": 29636,
+      "sha256": "bcdb836338e31fe94319f49120a6c6223c46a25915a25c2060e73b936f8b65fa"
+    },
+    {
+      "path": "baseline01/inputs/Tests/HQ/miniapps/run_saved_note_presentation_checks.py",
+      "bytes": 9057,
+      "sha256": "71a2c02054dc60ccfa8a83bb0fba82186af6703fbf3d0bdc295912280d3679d8"
+    },
+    {
+      "path": "baseline01/inputs/Tests/HQ/reader/ReaderBookAnnotationDeleteControls.py",
+      "bytes": 42026,
+      "sha256": "beedb2a3f667e2e2dcc3f4646d93f7b96fcb493f47801ababd27088fe33295f3"
+    },
+    {
+      "path": "baseline02-AFTER.json",
+      "bytes": 815743,
+      "sha256": "bb7eedede75ad3070c0fe6ea181ba94407424134b18dc44a046ec96028914061"
+    },
+    {
+      "path": "baseline02-FIT.json",
+      "bytes": 821938,
+      "sha256": "86b2cbcd22dea71482356fc4a537396999a386d68fdf1c51e351129aff7d1001"
+    },
+    {
+      "path": "baseline02-LAUNCH.json",
+      "bytes": 3422,
+      "sha256": "d00014531c5c2d0e21c57ff42b71c53de76965779ba057ec90a5b6b9132170f0"
+    },
+    {
+      "path": "baseline02-WRAPPER.json",
+      "bytes": 401,
+      "sha256": "c625de7138e5a2e33e1d4f34b1cc0641615f9f7c4af0f88ad9059daee6b61bd0"
+    },
+    {
+      "path": "baseline02-wrapper.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline02-wrapper.stdout",
+      "bytes": 223,
+      "sha256": "b92f417143d80f6dd43cc9c7992efe4a6738660220300743e359d36602ced9e0"
+    },
+    {
+      "path": "baseline02/Boundaries.swift",
+      "bytes": 5417,
+      "sha256": "5a37cdd3cdfd70d1c41a10d03e49940b2464895b0280ec31baddf78f9360c10e"
+    },
+    {
+      "path": "baseline02/CASES.json",
+      "bytes": 20793,
+      "sha256": "1d7c5212de28b49aa41bfe1299afcd229f174224bbdabbfd46ad1b77900ebd3d"
+    },
+    {
+      "path": "baseline02/Driver.swift",
+      "bytes": 20187,
+      "sha256": "c84bdc62f335f13ccdd198cc88db9697e3543b09d192e60447e7bc2982bb5788"
+    },
+    {
+      "path": "baseline02/EXPECTED-INVENTORY.json",
+      "bytes": 3914,
+      "sha256": "ac2909f9726f7e4753b49cbc64cf43d823bfe2ec0ed11e2bdfa7745aee226ae3"
+    },
+    {
+      "path": "baseline02/MANIFEST.json",
+      "bytes": 17419,
+      "sha256": "eff1523f389af6e9de12a4e9ed32ca300ba31e21a40071c732f55efc864cbec3"
+    },
+    {
+      "path": "baseline02/OriginalMembers.swift",
+      "bytes": 2495,
+      "sha256": "15bf3cedb7dacdecf7bdce19cbcf5349d469c9bfbb6143fa8c0343f5f138bebc"
+    },
+    {
+      "path": "baseline02/RESULT.json",
+      "bytes": 5594,
+      "sha256": "4ca663e3a8e72bc0dd9c3ddddabe107be6284d604039b8b5d03ef41273aea8b9"
+    },
+    {
+      "path": "baseline02/compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline02/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline02/compiler-version.stderr",
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "path": "baseline02/compiler-version.stdout",
+      "bytes": 98,
+      "sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83"
+    },
+    {
+      "path": "baseline02/extracted/book_context_action.txt",
+      "bytes": 103,
+      "sha256": "00e9c743839c7c82ead855c7840477a22b4a391e7aeb2cbbe7d233e4b45e7623"
+    },
+    {
+      "path": "baseline02/extracted/book_delete_helper.txt",
+      "bytes": 304,
+      "sha256": "bd49be8153a6876df0e29da0e5913b3c89168545a4803af58399f09e7abb5ee4"
+    },
+    {
+      "path": "baseline02/extracted/book_editor_callback.txt",
+      "bytes": 99,
+      "sha256": "be9dda8d20aa2852be328ffc731becd41ad4f62c91beae5c40d9eed0ef7c9675"
+    },
+    {
+      "path": "baseline02/extracted/original_error_enum.txt",
+      "bytes": 273,
+      "sha256": "1213abb2f6234d0b4cb9071a61287b71ded1e677d37adcfb1e5f3b5051932168"
+    },
+    {
+      "path": "baseline02/extracted/parent_callback.txt",
+      "bytes": 178,
+      "sha256": "261ad9abc8c010dcfa72102e6181ddd22d73a6a04767f872c92ff347375699ef"
+    },
+    {
+      "path": "baseline02/extracted/reader_delete.txt",
+      "bytes": 206,
+      "sha256": "dcb996aa7de027efca743e51eee8a3aff556fdd7fbb82623f15ff821a02b6aaf"
+    },
+    {
+      "path": "baseline02/extracted/sheet_alert_ok.txt",
+      "bytes": 90,
+      "sha256": "acdeb171d52024859a4170cb8a95ee8859f4b1655aacad7389bdc336f6e7e783"
+    },
+    {
+      "path": "baseline02/extracted/sheet_delete.txt",
+      "bytes": 679,
+      "sha256": "5eb1c02083e2be4547d9de79c43c6aeea2fa963e105886176021553500fbfdfc"
+    },
+    {
+      "path": "baseline02/inputs/PROJECT_AGENT_GUIDANCE.md",
+      "bytes": 6019,
+      "sha256": "2c693a6e13a6c878c31bb249f40a01427e74dfc9e29d912a043f4c6dda6ed1c0"
+    },
+    {
+      "path": "baseline02/inputs/Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorModels.swift",
+      "bytes": 9791,
+      "sha256": "a23f2cacc1607ee8ffb7e76e6eab547536b3bd834d1bbbd4d4c7de871028a521"
+    },
+    {
+      "path": "baseline02/inputs/Source/ChavrusaText/Annotations/ReaderAnnotationRefreshCoordinator.swift",
+      "bytes": 1595,
+      "sha256": "4af1daa03c7ff1c5c573d205c12b800ea2dc37dcbdae9713fc4b494da7b86048"
+    },
+    {
+      "path": "baseline02/inputs/Source/Features/Annotations/Database/AnnotationStore.swift",
+      "bytes": 16370,
+      "sha256": "ab7bf992319ce811e0b6729e8efa0982d63eab4f16eafb941430643d73afb292"
+    },
+    {
+      "path": "baseline02/inputs/Source/Features/Annotations/Models/Annotation.swift",
+      "bytes": 1580,
+      "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+    },
+    {
+      "path": "baseline02/inputs/Source/Features/Reader/ViewModel/Extensions/Reader+Annotation.swift",
+      "bytes": 5456,
+      "sha256": "9cb5c06596b751bff69fed774768700d86f6307a6e800ec0fde8f815f37ed62a"
+    },
+    {
+      "path": "baseline02/inputs/Source/Features/Reader/iOS/Toolbar/iOSBookAnnotationsView.swift",
+      "bytes": 6201,
+      "sha256": "4e0cc88490a2b25a03aa1dea6bc5ccbb0067b5b9238cf4d82780b0990ad45d60"
+    },
+    {
+      "path": "baseline02/inputs/Source/Features/Reader/iOS/iOSAnnotationEditorSheet.swift",
+      "bytes": 31901,
+      "sha256": "cdd9c5740a5bb0798f5982dd0b86a3759ac1546c47e73436e7e19922cecb0803"
+    },
+    {
+      "path": "baseline02/inputs/Source/Features/Reader/iOS/iOSReaderView.swift",
+      "bytes": 13409,
+      "sha256": "5e4eb29c6369a03d04aeb8c01ced2103a45ca2699c191c66a1a78cd3e5a39e08"
+    },
+    {
+      "path": "baseline02/inputs/Source/LibraryBackend/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "path": "baseline02/inputs/Tests/HQ/annotations/AnnotationListDeleteErrorControls.py",
+      "bytes": 29636,
+      "sha256": "bcdb836338e31fe94319f49120a6c6223c46a25915a25c2060e73b936f8b65fa"
+    },
+    {
+      "path": "baseline02/inputs/Tests/HQ/miniapps/run_saved_note_presentation_checks.py",
+      "bytes": 9057,
+      "sha256": "71a2c02054dc60ccfa8a83bb0fba82186af6703fbf3d0bdc295912280d3679d8"
+    },
+    {
+      "path": "baseline02/inputs/Tests/HQ/reader/ReaderBookAnnotationDeleteControls.py",
+      "bytes": 42284,
+      "sha256": "e355553ce0aa55c79c467cfaafde9767d9eb4047051795873ee014008ed6b8cb"
+    },
+    {
+      "path": "baseline02/runtime.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline02/runtime.stdout",
+      "bytes": 37,
+      "sha256": "518e5360c7bca23e24145f05dc3b166c683ba318943758844cb50fb4d77bd5cd"
+    },
+    {
+      "path": "candidate01-AFTER.json",
+      "bytes": 820117,
+      "sha256": "5b63721baa817164abf6a4cec87d75adb99ef7a94a3a7f9ca264e994317b78c8"
+    },
+    {
+      "path": "candidate01-FIT.json",
+      "bytes": 826309,
+      "sha256": "484f3d6f0f8bdb7358b6c2186ca653ac9ee84c41a79ae37a427deec791b0f2ab"
+    },
+    {
+      "path": "candidate01-LAUNCH.json",
+      "bytes": 3426,
+      "sha256": "0157b458cf90dc69562e29cecabffe19efe8d3240e04350c84ae18db7bde3a3d"
+    },
+    {
+      "path": "candidate01-WRAPPER.json",
+      "bytes": 402,
+      "sha256": "9bd7f28508dbaadc31b649245c4f1c272a4736439b5174b7b12d8f4b981cfa97"
+    },
+    {
+      "path": "candidate01-wrapper.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate01-wrapper.stdout",
+      "bytes": 223,
+      "sha256": "dda1065f5a1db064ecd18b29b41a3f9ff327fec1bfc00d5e34e553c8b23d9788"
+    },
+    {
+      "path": "candidate01/Boundaries.swift",
+      "bytes": 5417,
+      "sha256": "5a37cdd3cdfd70d1c41a10d03e49940b2464895b0280ec31baddf78f9360c10e"
+    },
+    {
+      "path": "candidate01/CASES.json",
+      "bytes": 21089,
+      "sha256": "7d6e8ed8fa81bfb2d1629172f7e16bd0bb51a8e8cf18c44dab6892d4a5e27acf"
+    },
+    {
+      "path": "candidate01/Driver.swift",
+      "bytes": 20187,
+      "sha256": "c84bdc62f335f13ccdd198cc88db9697e3543b09d192e60447e7bc2982bb5788"
+    },
+    {
+      "path": "candidate01/EXPECTED-INVENTORY.json",
+      "bytes": 3914,
+      "sha256": "ac2909f9726f7e4753b49cbc64cf43d823bfe2ec0ed11e2bdfa7745aee226ae3"
+    },
+    {
+      "path": "candidate01/MANIFEST.json",
+      "bytes": 17425,
+      "sha256": "a2eb26415286a202916f6da0d0369beae3bf02e4b348f6b8932a35835f5c1188"
+    },
+    {
+      "path": "candidate01/OriginalMembers.swift",
+      "bytes": 2855,
+      "sha256": "a0a0eddfa11ae05dfebed94a8ffaf434286c767a63e5d8f1afb9a65c3fdc4954"
+    },
+    {
+      "path": "candidate01/RESULT.json",
+      "bytes": 5330,
+      "sha256": "8553f19b46467823babcd13a6a2b8a09d013e7e467559429f618a500e57d2442"
+    },
+    {
+      "path": "candidate01/compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate01/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate01/compiler-version.stderr",
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "path": "candidate01/compiler-version.stdout",
+      "bytes": 98,
+      "sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83"
+    },
+    {
+      "path": "candidate01/extracted/book_context_action.txt",
+      "bytes": 103,
+      "sha256": "00e9c743839c7c82ead855c7840477a22b4a391e7aeb2cbbe7d233e4b45e7623"
+    },
+    {
+      "path": "candidate01/extracted/book_delete_helper.txt",
+      "bytes": 304,
+      "sha256": "bd49be8153a6876df0e29da0e5913b3c89168545a4803af58399f09e7abb5ee4"
+    },
+    {
+      "path": "candidate01/extracted/book_editor_callback.txt",
+      "bytes": 499,
+      "sha256": "949819dde5543e666e0b2093d19e6064d6a9b59bc164df09b745e481908587a0"
+    },
+    {
+      "path": "candidate01/extracted/original_error_enum.txt",
+      "bytes": 273,
+      "sha256": "1213abb2f6234d0b4cb9071a61287b71ded1e677d37adcfb1e5f3b5051932168"
+    },
+    {
+      "path": "candidate01/extracted/parent_callback.txt",
+      "bytes": 178,
+      "sha256": "261ad9abc8c010dcfa72102e6181ddd22d73a6a04767f872c92ff347375699ef"
+    },
+    {
+      "path": "candidate01/extracted/reader_delete.txt",
+      "bytes": 206,
+      "sha256": "dcb996aa7de027efca743e51eee8a3aff556fdd7fbb82623f15ff821a02b6aaf"
+    },
+    {
+      "path": "candidate01/extracted/sheet_alert_ok.txt",
+      "bytes": 90,
+      "sha256": "acdeb171d52024859a4170cb8a95ee8859f4b1655aacad7389bdc336f6e7e783"
+    },
+    {
+      "path": "candidate01/extracted/sheet_delete.txt",
+      "bytes": 679,
+      "sha256": "5eb1c02083e2be4547d9de79c43c6aeea2fa963e105886176021553500fbfdfc"
+    },
+    {
+      "path": "candidate01/inputs/PROJECT_AGENT_GUIDANCE.md",
+      "bytes": 6019,
+      "sha256": "2c693a6e13a6c878c31bb249f40a01427e74dfc9e29d912a043f4c6dda6ed1c0"
+    },
+    {
+      "path": "candidate01/inputs/Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorModels.swift",
+      "bytes": 9791,
+      "sha256": "a23f2cacc1607ee8ffb7e76e6eab547536b3bd834d1bbbd4d4c7de871028a521"
+    },
+    {
+      "path": "candidate01/inputs/Source/ChavrusaText/Annotations/ReaderAnnotationRefreshCoordinator.swift",
+      "bytes": 1595,
+      "sha256": "4af1daa03c7ff1c5c573d205c12b800ea2dc37dcbdae9713fc4b494da7b86048"
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Annotations/Database/AnnotationStore.swift",
+      "bytes": 16370,
+      "sha256": "ab7bf992319ce811e0b6729e8efa0982d63eab4f16eafb941430643d73afb292"
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Annotations/Models/Annotation.swift",
+      "bytes": 1580,
+      "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Reader/ViewModel/Extensions/Reader+Annotation.swift",
+      "bytes": 5456,
+      "sha256": "9cb5c06596b751bff69fed774768700d86f6307a6e800ec0fde8f815f37ed62a"
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Reader/iOS/Toolbar/iOSBookAnnotationsView.swift",
+      "bytes": 6601,
+      "sha256": "f0878d299b29ffe6590fa29e9160ae583bcf80d18a5a981250b484e6711434de"
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Reader/iOS/iOSAnnotationEditorSheet.swift",
+      "bytes": 31901,
+      "sha256": "cdd9c5740a5bb0798f5982dd0b86a3759ac1546c47e73436e7e19922cecb0803"
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Reader/iOS/iOSReaderView.swift",
+      "bytes": 13409,
+      "sha256": "5e4eb29c6369a03d04aeb8c01ced2103a45ca2699c191c66a1a78cd3e5a39e08"
+    },
+    {
+      "path": "candidate01/inputs/Source/LibraryBackend/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "path": "candidate01/inputs/Tests/HQ/annotations/AnnotationListDeleteErrorControls.py",
+      "bytes": 29636,
+      "sha256": "bcdb836338e31fe94319f49120a6c6223c46a25915a25c2060e73b936f8b65fa"
+    },
+    {
+      "path": "candidate01/inputs/Tests/HQ/miniapps/run_saved_note_presentation_checks.py",
+      "bytes": 9057,
+      "sha256": "71a2c02054dc60ccfa8a83bb0fba82186af6703fbf3d0bdc295912280d3679d8"
+    },
+    {
+      "path": "candidate01/inputs/Tests/HQ/reader/ReaderBookAnnotationDeleteControls.py",
+      "bytes": 42284,
+      "sha256": "e355553ce0aa55c79c467cfaafde9767d9eb4047051795873ee014008ed6b8cb"
+    },
+    {
+      "path": "candidate01/runtime.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate01/runtime.stdout",
+      "bytes": 37,
+      "sha256": "be819a7714a8b2f5ab8d216390a5b71a17f4cae5d8c4ae0e277da0fe2efefe73"
+    }
+  ],
+  "total_bytes": 8425474,
+  "file_count": 125,
+  "phases": [
+    "baseline01",
+    "baseline02",
+    "candidate01"
+  ],
+  "qualified_pair": [
+    "baseline02",
+    "candidate01"
+  ],
+  "unqualified": {
+    "phase": "baseline01",
+    "reason": "Fixture Thread.isMainThread direct async-call compile error; no runtime or behavioral evidence."
+  },
+  "excluded_from_transport": "Private compiler module caches and executable checks binaries remain on the owned Mac. Their contents are not presented as source or raw assertion evidence; executable SHA256 is retained in each qualified RESULT.",
+  "excluded_path_count": 161
+}

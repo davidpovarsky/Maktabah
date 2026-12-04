@@ -1,0 +1,26 @@
+{
+  "at": "2026-12-04T20:53:25.801789+00:00",
+  "base": "6d5f7cd5bbe7bb406438a17af88c60caec6a9152",
+  "branch": "otz/completion-reader-book-annotation-delete-20261204",
+  "product": "Source/Features/Reader/iOS/Toolbar/iOSBookAnnotationsView.swift",
+  "before_sha256": "4e0cc88490a2b25a03aa1dea6bc5ccbb0067b5b9238cf4d82780b0990ad45d60",
+  "after_sha256": "f0878d299b29ffe6590fa29e9160ae583bcf80d18a5a981250b484e6711434de",
+  "before_git_blob": "6fa2cad8f09553a16293fa630c7346691cadab93",
+  "after_git_blob": "3f3398c3993e02b4f72d20295cac99e786460919",
+  "before_bytes": 6201,
+  "after_bytes": 6601,
+  "before": "                    onDelete: { _ in\n                        Task { await deleteAnnotation(ann) }\n                    }",
+  "after": "                    onDelete: { _ in\n                        do {\n                            guard let onDelete else { throw AnnotationLocalEditorError.noConnection }\n                            try onDelete(ann)\n                            UINotificationFeedbackGenerator().notificationOccurred(.warning)\n                        } catch {\n                            UINotificationFeedbackGenerator().notificationOccurred(.error)\n                            throw error\n                        }\n                    }",
+  "whole_file_inverse_exact": true,
+  "unchanged_runner_sha256": "e355553ce0aa55c79c467cfaafde9767d9eb4047051795873ee014008ed6b8cb",
+  "qualified_baseline_phase": "baseline02",
+  "qualified_baseline_result_sha256": "4ca663e3a8e72bc0dd9c3ddddabe107be6284d604039b8b5d03ef41273aea8b9",
+  "qualified_baseline_actual": {
+    "product_passed": 69,
+    "product_failed": 36,
+    "qualification_passed": 8
+  },
+  "scoped_processes": [],
+  "patch_sha256": "f5490c463e1ade51373e724579a655ca2bd53cb80e66aa8e3396a5ec9238c904",
+  "scope": "Only saved-editor callback. Context-menu/helper/mount/Sheet/Reader/store/models and all other source bytes remain original. No candidate native execution by this script."
+}
