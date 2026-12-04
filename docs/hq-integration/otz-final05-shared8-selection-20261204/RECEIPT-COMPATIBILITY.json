@@ -1,0 +1,23 @@
+{
+  "schema": "otz-final05-hosted-build-receipt-compatibility/1",
+  "sourceCommit": "49cbe560dfa8bad3e70ff9c1ecef20bb09789ecc",
+  "inspection": "Committed Git-object grep included sparse-excluded Scripts, tools and .github. Exact consumers were read; no tests rerun.",
+  "newFields": [
+    "hosted-build-receipt.json.native_bundle_inputs",
+    "RESULT.json.hosted_build_receipt"
+  ],
+  "consumers": [
+    {
+      "path": "Scripts/CI/study-layout-source-oracle.py",
+      "blob": "d6768834a5ea8d230f1ad5b306ac504f762aa0b3",
+      "behavior": "capture_context/context_files validate the complete receipt by basename/size/hash and retain its exact bytes; no fixed-key hosted-build decoder."
+    },
+    {
+      "path": "Scripts/CI/system_phase_evidence_packet.py",
+      "blob": "dd7ec53503648e94746bc1acfd78e954c6ca2be4",
+      "behavior": "inventory records admission.hostedBuildReceipt as an opaque file with path/size/hash; no recursive selection of added bundle members or hosted-receipt key whitelist."
+    }
+  ],
+  "result": "COMPATIBLE_ADDITIVE_FIELDS_SOURCE_REVIEW_ONLY",
+  "nativeAcceptance": false
+}
