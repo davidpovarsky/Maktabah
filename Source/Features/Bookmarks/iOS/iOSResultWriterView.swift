@@ -79,7 +79,7 @@ struct iOSResultWriterView: View {
             }
             newFolderName = ""
         } catch {
-            alertMessage = "Failed to create folder."
+            alertMessage = NSLocalizedString("errorCreateFolderTitle", comment: "")
             showAlert = true
         }
     }
@@ -99,7 +99,7 @@ struct iOSResultWriterView: View {
             )
             dismiss()
         } catch {
-            alertMessage = "Failed to save some results."
+            alertMessage = NSLocalizedString("errorSaveResultTitle", comment: "")
             showAlert = true
         }
     }
