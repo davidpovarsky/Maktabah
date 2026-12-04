@@ -1,0 +1,110 @@
+{
+  "application": {
+    "acceptance": "ORIGINAL_INSTALLATION_AND_PHYSICAL_SOURCE_INVENTORY_ONLY",
+    "application_contract": "package-graph-v1",
+    "contract": {
+      "path": "Scripts/CI/hanlin-application-package-graph.inputs.json",
+      "sha256": "240354923d1162184db0512cbb17728f5db46c5b14660d904f5d10894ec3e174"
+    },
+    "generated_sha256": {
+      "Package.swift": "f7ffb803085bb6633f04e9f68edea66d1444a49435f37b3ec0f2b380a2ed9dc5",
+      "docs/agent-sdk/unified-package-manifest.json": "e71cc62eeea0efe64917fd0e3d2ce30f61b8fc38b57fc7482a407bce1444347a"
+    },
+    "mode": "application-v1",
+    "native_acceptance": false,
+    "native_prepared_binding_sha256": "6e3bd2549634a3eccbb5adb81e47cef76cb11721084e1d5663ec539948529ef7",
+    "native_prepared_source_sha256": {
+      "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/ExpoWidgets.bundle": "6ec4f91b442f8c387f2ea339f503b5a39082878811806cb58179236d06323aed",
+      "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/ExpoWidgetsLayoutRegistry.json": "71c9d33ca106b100af05bbb627934736fc082bfcf2bb33c412ead9eb0c5840b5",
+      "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/Info.plist": "06a9c2c6630712a6761042823033448a59a6242cf6e93ddd57edabad88ff724b",
+      "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/README.txt": "ecab392c89bea2ecf2153f046c9107dec788736ed800907c2c51ab353a5d4a06",
+      "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/original-runtime-receipt.json": "7d5519c036d4bf4e354cb7419f7f15fcece3610bd10acd1fa414201aa99c8b60"
+    },
+    "original_app_admission": false,
+    "products": [
+      "HanlinAgentCore",
+      "HanlinApplication",
+      "HanlinChatCore",
+      "HanlinChatUI",
+      "HanlinExternalBridge",
+      "HanlinExternalBridgeUI",
+      "HanlinHostContracts",
+      "HanlinMiniAppsBridge",
+      "HanlinMiniAppsPicker",
+      "HanlinPlatformContracts",
+      "HanlinPresentationKit",
+      "HanlinRichUI",
+      "HanlinScriptUI",
+      "HanlinTorahTools"
+    ],
+    "revision": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+    "tree": "71e86a7b46285a68045a16577964de19f507e1b4",
+    "verifier": {
+      "path": "Scripts/CI/hanlin_application_source.py",
+      "sha256": "30eb88162d5d4880933c364ed0464467ec92f6bb55bc875c48b10ada1dfaaa0f"
+    }
+  },
+  "base_notebook_transition": {
+    "after": {
+      "kind": "commit",
+      "mode": "160000",
+      "object": "7162a75e0c8d5783959aac69b7e049fea2c61165"
+    },
+    "before": {
+      "kind": "commit",
+      "mode": "160000",
+      "object": "718d21f2127c0b2e561f807f2ffed81f202e3ca8"
+    },
+    "path": "Vendor/NotebookEditorSDK"
+  },
+  "base_source": "55c006b544b2ee3eb92ad243f8bd12a322a38ab5",
+  "base_tree": "241b2c034e33791c66afc6e97410f5e9c9cd9924",
+  "base_vendor_tree": "933e9b1ee7c075b467e8379696d90584264bd3fc",
+  "build_input_transition": {
+    "after": "application-v1",
+    "before": "ABSENT",
+    "field": "hanlin_source_mode"
+  },
+  "compiled_producer_admission": "PENDING_CURRENT_SOURCE_MATCHING_NATIVE_ACCEPTANCE",
+  "gitlink_transition": {
+    "after": {
+      "kind": "commit",
+      "mode": "160000",
+      "object": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548"
+    },
+    "before": {
+      "kind": "commit",
+      "mode": "160000",
+      "object": "99cee455f07354153d12e5213e0be68b5bfc37ca"
+    },
+    "path": "Vendor/HanlinSDK"
+  },
+  "host_ignore": {
+    "bytes": 2512,
+    "git_blob": "19cd970ee96145a5e6edf952864e823cff7b363a",
+    "path": ".gitignore",
+    "sha256": "a4864d1db70ec21d2edb68fe007cceba197cee8637d1466b504961bc5256e0dd"
+  },
+  "legacy_application_review": {
+    "manifest": "Scripts/CI/reviewed-composed-hanlin99-vendor.inputs.json",
+    "sha256": "77039dc0a917dacf88fe11ed9dc30ce87376507033a693eef19188f62946f5a0"
+  },
+  "migration_parent": "55c006b544b2ee3eb92ad243f8bd12a322a38ab5",
+  "migration_source": "80398c6ee628a1ff4e8b586dbe80fddd6c176409",
+  "native_qualified": false,
+  "notebook_source_review": {
+    "manifest": "Scripts/CI/reviewed-notebook7162-source.inputs.json",
+    "sha256": "af0491932867f2aa10c967eb7f0e4a38bb25033a2b3d6b87666d2bb6500d9b54"
+  },
+  "preserved_inventory": {
+    "entries": 217,
+    "sha256": "037faea67a94fc13ee4f47bc74cb94cf2d8dde1cf64c6cb8482dff435f835e33"
+  },
+  "prior_review": {
+    "manifest": "Scripts/CI/reviewed-composed-notebook-vendor.inputs.json",
+    "sha256": "29af695275aeeb9bbf31cfd328cf50fb62757a267e5428bfb07bef4496c69026"
+  },
+  "schema": "otzaria.reviewed-composed-hanlin73ff-vendor-source/1",
+  "scope": "EXACT_ORIGINAL_SOURCE_COMPOSITION_AND_MANAGED_HANLIN_INSTALLATION_ONLY",
+  "vendor_tree": "fd8cedc3db075159cc5410d91eb2353f1b240271"
+}

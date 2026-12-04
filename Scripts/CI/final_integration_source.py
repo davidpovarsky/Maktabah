@@ -213,7 +213,7 @@ def verify_reviewed_vendor(root, source, reference):
     system = system_vendor_module()
     composed = composed_vendor_module()
     if (composed["requires_application_vendor"](root, source, globals())
-            or reference == composed["APPLICATION_REFERENCE"]):
+            or composed["is_application_reference"](reference)):
         return composed["verify_application_vendor"](root, source, reference, globals(), system)
     if composed["requires_composed_vendor"](root, source, globals()) or reference == composed["REFERENCE"]:
         return composed["verify_composed_vendor"](root, source, reference, globals(), system)
@@ -290,7 +290,7 @@ def verify_reviewed_vendor(root, source, reference):
 def verify_reviewed_build_inputs(before, after, review):
     system = system_vendor_module()
     composed = composed_vendor_module()
-    if review.get("manifest") == composed["APPLICATION_REVIEW_PATH"]:
+    if composed["is_application_plan"](review):
         return composed["verify_application_build_inputs"](before, after, review, globals(), system)
     if review.get("manifest") == composed["REVIEW_PATH"]:
         return composed["verify_build_inputs"](before, after, review, globals(), system)
@@ -348,7 +348,7 @@ def reviewed_vendor_source_plan(root, config):
     js_paths, native_paths = reviewed_vendor_consumer_paths(review)
     system = system_vendor_module()
     composed = composed_vendor_module()
-    if review["manifest"] == composed["APPLICATION_REVIEW_PATH"]:
+    if composed["is_application_plan"](review):
         additional = composed["application_additional_consumer_paths"](review, globals(), system)
     elif review["manifest"] == composed["REVIEW_PATH"]:
         additional = composed["additional_consumer_paths"](review, globals(), system)
@@ -436,8 +436,7 @@ def verify_build_binding(before, after, value, manifest_path, expected_sha256, a
     additional_fields = {"final_product_source"}
     if vendor_review is not None:
         composed = composed_vendor_module()
-        if (vendor_review.get("manifest") == composed["APPLICATION_REVIEW_PATH"]
-                and vendor_review.get("manifest_sha256") == composed["APPLICATION_REVIEW_SHA256"]):
+        if composed["is_application_plan"](vendor_review):
             require(after.get("hanlin_source_mode") == "application-v1",
                     "Managed original application build mode differs")
             additional_fields.add("hanlin_source_mode")
@@ -736,7 +735,7 @@ def _verify_semantic_build_inputs(before, after, review):
 def reviewed_vendor_consumer_paths(review):
     system = system_vendor_module()
     composed = composed_vendor_module()
-    if review.get("manifest") == composed["APPLICATION_REVIEW_PATH"]:
+    if composed["is_application_plan"](review):
         return composed["application_consumer_paths"](review, globals(), system)
     if review.get("manifest") == composed["REVIEW_PATH"]:
         return composed["consumer_paths"](review, globals(), system)
@@ -1007,40 +1006,51 @@ def _verify_regular_git_files(root, entries):
     return physical
 
 
-def verify_notebook_sdk_checkout(root, review):
+def _verify_notebook_sdk_source(root, review, pin, package_trees, *,
+                                expected_tree=None, expected_entries=None):
     sdk = root / NOTEBOOK_GITLINK
     require(sdk.is_dir() and sdk.resolve() == sdk and not sdk.is_symlink(),
             "Missing or aliased original Notebook SDK checkout")
     require(Path(text(sdk, "rev-parse", "--show-toplevel")).resolve() == sdk
-            and text(sdk, "rev-parse", "HEAD") == NOTEBOOK_PIN,
+            and text(sdk, "rev-parse", "HEAD") == pin,
             "Notebook SDK is not its own exact original Git checkout")
     require(text(sdk, "config", "--get", "remote.origin.url") == NOTEBOOK_REPOSITORY,
             "Notebook SDK origin differs from its canonical repository")
     require(not text(sdk, "status", "--porcelain=v1", "--untracked-files=all", "--ignore-submodules=none"),
             "Notebook SDK has dirty or untracked nested source")
-    for path, expected in NOTEBOOK_PACKAGE_TREES.items():
-        require(text(sdk, "rev-parse", NOTEBOOK_PIN + ":" + path) == expected,
+    if expected_tree is not None:
+        require(text(sdk, "rev-parse", pin + "^{tree}") == expected_tree,
+                "Current Notebook SDK root tree differs")
+    for path, expected in package_trees.items():
+        require(text(sdk, "rev-parse", pin + ":" + path) == expected,
                 "Original Notebook package tree differs: " + path)
     resource = review["original_sdk"]["resource_script"]
     require(resource["path"] == "Config/notebookkit-resources.sh"
-            and source_object(sdk, NOTEBOOK_PIN, resource["path"]) == resource["object"],
+            and source_object(sdk, pin, resource["path"]) == resource["object"],
             "Original Notebook resource producer differs")
     entries = {}
-    for row in git(sdk, "ls-tree", "-r", "-z", NOTEBOOK_PIN).split(b"\0"):
+    for row in git(sdk, "ls-tree", "-r", "-z", pin).split(b"\0"):
         if not row:
             continue
         metadata, path = row.decode().split("\t", 1)
         mode, kind, identity = metadata.split()
         require(path not in entries, "Duplicate original SDK source path")
         entries[path] = {"mode": mode, "kind": kind, "object": identity}
+    if expected_entries is not None:
+        require(entries == expected_entries, "Current Notebook SDK omits or changes its complete public inventory")
     physical = _verify_regular_git_files(sdk, entries)
-    require(text(sdk, "rev-parse", "HEAD") == NOTEBOOK_PIN
+    require(text(sdk, "rev-parse", "HEAD") == pin
             and not text(sdk, "status", "--porcelain=v1", "--untracked-files=all", "--ignore-submodules=none"),
             "Notebook SDK changed during source admission")
-    return {"repository": NOTEBOOK_REPOSITORY, "revision": NOTEBOOK_PIN,
-        "package_trees": NOTEBOOK_PACKAGE_TREES, "resource_script": resource,
+    return {"repository": NOTEBOOK_REPOSITORY, "revision": pin,
+        "package_trees": package_trees, "resource_script": resource,
         "verified_tracked_files": len(physical), "physical_source_sha256": physical,
         "native_qualified": False}
+
+
+def verify_notebook_sdk_checkout(root, review):
+    """Preserve the exact historical718 physical source predicates."""
+    return _verify_notebook_sdk_source(root, review, NOTEBOOK_PIN, NOTEBOOK_PACKAGE_TREES)
 
 
 def verify_notebook_vendor(root, source, reference):
@@ -1095,3 +1105,116 @@ def verify_application_vendor_host_status(root, previous_review):
     """Fresh full original SDK inspection and comparison to its prior observation."""
     composed = composed_vendor_module()
     return composed["verify_application_host_status"](root, previous_review, globals())
+
+
+# A separate exact public source descriptor; no physical or UIKit credit is
+# carried by these data. The historical718 descriptor above remains unchanged.
+NOTEBOOK7162_REVIEW_PATH = "Scripts/CI/reviewed-notebook7162-source.inputs.json"
+NOTEBOOK7162_REVIEW_SHA256 = "af0491932867f2aa10c967eb7f0e4a38bb25033a2b3d6b87666d2bb6500d9b54"
+NOTEBOOK7162_REFERENCE = {"manifest": NOTEBOOK7162_REVIEW_PATH,
+                         "sha256": NOTEBOOK7162_REVIEW_SHA256}
+NOTEBOOK7162_PIN = "7162a75e0c8d5783959aac69b7e049fea2c61165"
+NOTEBOOK7162_TREE = "5431998c1ad020232accb2876abb85f509e99679"
+NOTEBOOK7162_PACKAGE_TREES = {
+    "Packages/NotebookKit": "1c0b07dc36be99c5ae675b69110386f45a2326e7",
+    "Packages/NotesSyncKit": "aee8e19c4d9a88517a9568296f4faefb20961770",
+}
+NOTEBOOK7162_INVENTORY_PATH = "Scripts/CI/notebook7162-source-inventory.inputs.json"
+NOTEBOOK7162_INVENTORY_SHA256 = "6440033ac5ce09a36e30db85ac5ab16ddbe110a323970af0a2b0b5794af821e3"
+
+
+def load_notebook7162_source_review(root, reference):
+    require(reference == NOTEBOOK7162_REFERENCE,
+            "Missing exact current Notebook7162 source descriptor")
+    raw = committed_bytes(root, NOTEBOOK7162_REVIEW_PATH)
+    require(len(raw) == 2098 and sha(raw) == NOTEBOOK7162_REVIEW_SHA256,
+            "Current Notebook7162 source descriptor changed")
+    value = strict_json(raw)
+    require(set(value) == {"schema", "scope", "native_qualified",
+            "physical_source_verified", "gitlink", "original_sdk",
+            "source_inventory", "accepted_source_intake"}
+            and value["schema"] == "otzaria.reviewed-original-notebook-sdk-source/2"
+            and value["scope"] == "EXACT_GIT_SOURCE_DESCRIPTOR_REQUIRES_PHYSICAL_SOURCE_INSPECTION"
+            and value["native_qualified"] is False
+            and value["physical_source_verified"] is False
+            and value["gitlink"] == {"path": NOTEBOOK_GITLINK, "mode": "160000",
+                "kind": "commit", "object": NOTEBOOK7162_PIN}
+            and value["original_sdk"]["repository"] == NOTEBOOK_REPOSITORY
+            and value["original_sdk"]["revision"] == NOTEBOOK7162_PIN
+            and value["original_sdk"]["tree"] == NOTEBOOK7162_TREE
+            and value["original_sdk"]["package_trees"] == NOTEBOOK7162_PACKAGE_TREES,
+            "Unexpected current Notebook7162 source descriptor")
+    inventory = value["source_inventory"]
+    require(inventory["path"] == NOTEBOOK7162_INVENTORY_PATH
+            and inventory["sha256"] == NOTEBOOK7162_INVENTORY_SHA256
+            and inventory["format"] == "otzaria.actual-git-source-inventory/1"
+            and inventory["regular_file_count"] == 1004
+            and inventory["gitlinks"] == inventory["symlinks"] == 0,
+            "Current Notebook7162 complete inventory binding differs")
+    source_intake = value["accepted_source_intake"]
+    intake_raw = committed_bytes(root, source_intake["path"])
+    require(source_intake["source"] == "7c3e0d531d04b547cf6f5669f76b1b225bb4f4c6"
+            and source_intake["path"] == "docs/hq-integration/notebook-sdk-intake-20261203/INTAKE.json"
+            and source_intake["scope"] == "Forward original Notebook SDK intake; not full-host acceptance"
+            and len(intake_raw) == source_intake["bytes"] == 3356
+            and sha(intake_raw) == source_intake["sha256"]
+                == "4edaca61429e73499a6c2d138512aa7c50c023787d8b7b308719816146118a71"
+            and source_object(root, source_intake["source"], source_intake["path"])["object"]
+                == source_intake["git_blob"] == "763c8d30b41d5eb2b68675eecbed9345661d8452",
+            "Original Notebook7162 source intake changed or was relabelled")
+    return value
+
+
+def notebook7162_source_inventory(root, review):
+    # This exact retained Git capture was consumed by the original physical
+    # inspection. Its historical creation scope remains byte-for-byte intact.
+    require(review == load_notebook7162_source_review(root, NOTEBOOK7162_REFERENCE),
+            "Unpinned current Notebook7162 inspection input")
+    binding = review["source_inventory"]
+    raw = committed_bytes(root, NOTEBOOK7162_INVENTORY_PATH)
+    require(len(raw) == binding["bytes"] == 206264
+            and sha(raw) == NOTEBOOK7162_INVENTORY_SHA256,
+            "Current Notebook7162 retained Git inventory changed")
+    value = strict_json(raw)
+    require(set(value) == {"canonical_sha256", "files", "scope"}
+            and value["scope"] ==
+                "Genuine Git metadata join; original physical whole-body inspector remains pending"
+            and isinstance(value["files"], dict) and len(value["files"]) == 1004
+            and canonical(value["files"]) == value["canonical_sha256"]
+                == binding["canonical_sha256"],
+            "Incomplete current Notebook7162 retained Git source inventory")
+    entries, directories, folded = {}, {"."}, set()
+    logical_bytes = rounded_bytes = 0
+    for path, entry in value["files"].items():
+        require(path == Path(path).as_posix() and not Path(path).is_absolute()
+                and ".." not in Path(path).parts and Path(path).parts
+                and path.casefold() not in folded
+                and set(entry) == {"mode", "kind", "object", "bytes"}
+                and entry["kind"] == "blob" and entry["mode"] in ("100644", "100755")
+                and re.fullmatch(r"[a-f0-9]{40}", entry["object"])
+                and type(entry["bytes"]) is int and entry["bytes"] >= 0,
+                "Unexpected original Notebook7162 inventory entry")
+        folded.add(path.casefold())
+        directories.update(str(parent) for parent in Path(path).parents)
+        logical_bytes += entry["bytes"]
+        rounded_bytes += ((entry["bytes"] + 4095) // 4096) * 4096
+        entries[path] = {key: entry[key] for key in ("mode", "kind", "object")}
+    require(len(entries) == binding["regular_file_count"] == 1004
+            and binding["symlinks"] == binding["gitlinks"] == 0
+            and len(directories) == binding["directory_count_including_root"] == 172
+            and logical_bytes == binding["logical_bytes"] == 121963940
+            and rounded_bytes == binding["file_bytes_rounded_4096"] == 124260352,
+            "Current Notebook7162 derived complete source inventory differs")
+    return entries
+
+
+def verify_notebook7162_sdk_checkout(root, review):
+    entries = notebook7162_source_inventory(root, review)
+    observed = _verify_notebook_sdk_source(
+        root, review, NOTEBOOK7162_PIN, NOTEBOOK7162_PACKAGE_TREES,
+        expected_tree=NOTEBOOK7162_TREE, expected_entries=entries)
+    observed.update(tree=NOTEBOOK7162_TREE,
+        source_descriptor=dict(NOTEBOOK7162_REFERENCE),
+        source_inventory_sha256=NOTEBOOK7162_INVENTORY_SHA256,
+        physical_source_verified=True)
+    return observed

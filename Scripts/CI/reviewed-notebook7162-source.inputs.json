@@ -1,0 +1,53 @@
+{
+  "accepted_source_intake": {
+    "bytes": 3356,
+    "git_blob": "763c8d30b41d5eb2b68675eecbed9345661d8452",
+    "path": "docs/hq-integration/notebook-sdk-intake-20261203/INTAKE.json",
+    "repository": "https://github.com/davidpovarsky/Maktabah.git",
+    "scope": "Forward original Notebook SDK intake; not full-host acceptance",
+    "sha256": "4edaca61429e73499a6c2d138512aa7c50c023787d8b7b308719816146118a71",
+    "source": "7c3e0d531d04b547cf6f5669f76b1b225bb4f4c6"
+  },
+  "gitlink": {
+    "kind": "commit",
+    "mode": "160000",
+    "object": "7162a75e0c8d5783959aac69b7e049fea2c61165",
+    "path": "Vendor/NotebookEditorSDK"
+  },
+  "native_qualified": false,
+  "original_sdk": {
+    "package_trees": {
+      "Packages/NotebookKit": "1c0b07dc36be99c5ae675b69110386f45a2326e7",
+      "Packages/NotesSyncKit": "aee8e19c4d9a88517a9568296f4faefb20961770"
+    },
+    "repository": "https://github.com/davidpovarsky/notebook-hebrew.git",
+    "resource_script": {
+      "object": {
+        "bytes": 3566,
+        "kind": "blob",
+        "mode": "100755",
+        "object": "77da01acd4d37eb49bd0f7d1f0564127a38be10e",
+        "sha256": "fa8b698d3df63e2a63b871c5634fcc79e74e87730d6f2ff70e736ff6a7042971"
+      },
+      "path": "Config/notebookkit-resources.sh"
+    },
+    "revision": "7162a75e0c8d5783959aac69b7e049fea2c61165",
+    "tree": "5431998c1ad020232accb2876abb85f509e99679"
+  },
+  "physical_source_verified": false,
+  "schema": "otzaria.reviewed-original-notebook-sdk-source/2",
+  "scope": "EXACT_GIT_SOURCE_DESCRIPTOR_REQUIRES_PHYSICAL_SOURCE_INSPECTION",
+  "source_inventory": {
+    "bytes": 206264,
+    "canonical_sha256": "12cf5c5569fa81f7efc4884a1bb4c4bc62b907b2f8d72f08dc21e42abb36fe2e",
+    "directory_count_including_root": 172,
+    "file_bytes_rounded_4096": 124260352,
+    "format": "otzaria.actual-git-source-inventory/1",
+    "gitlinks": 0,
+    "logical_bytes": 121963940,
+    "path": "Scripts/CI/notebook7162-source-inventory.inputs.json",
+    "regular_file_count": 1004,
+    "sha256": "6440033ac5ce09a36e30db85ac5ab16ddbe110a323970af0a2b0b5794af821e3",
+    "symlinks": 0
+  }
+}
