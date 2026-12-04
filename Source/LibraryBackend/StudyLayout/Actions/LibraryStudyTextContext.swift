@@ -9,6 +9,28 @@ struct LibraryStudyTextContext: Hashable, Sendable {
     let fragmentRange: NSRange
     let readerRange: NSRange?
 
+    // Context equality controls the original annotation lifetime. Canonically
+    // equal commentary can still have different source bytes and range ownership.
+    static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.locator == rhs.locator && lhs.title == rhs.title
+            && lhs.fragmentRange == rhs.fragmentRange && lhs.readerRange == rhs.readerRange
+            && LibraryStudyTextRanges.sameBytes(lhs.documentText, rhs.documentText)
+    }
+
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(locator)
+        hasher.combine(title)
+        hasher.combine(fragmentRange)
+        hasher.combine(readerRange)
+        let usedContiguousBytes = documentText.utf8.withContiguousStorageIfAvailable { bytes in
+            hasher.combine(bytes: UnsafeRawBufferPointer(bytes))
+            return true
+        } ?? false
+        if !usedContiguousBytes {
+            Data(documentText.utf8).withUnsafeBytes { hasher.combine(bytes: $0) }
+        }
+    }
+
     var text: String { LibraryStudyTextRanges.substring(documentText, range: fragmentRange) ?? "" }
     var isValid: Bool { LibraryStudyTextRanges.valid(fragmentRange, in: documentText) }
 
