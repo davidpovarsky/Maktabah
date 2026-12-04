@@ -1,0 +1,36 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":true,\"job\":{\"id\":\"job_ad369f9e5bc3\",\"type\":\"job_result\",\"source\":\"exec@host_4b47bdb65d00e49d\",\"severity\":\"warning\",\"tool\":\"exec\",\"host\":\"host_4b47bdb65d00e49d\",\"status\":\"failed\",\"exit_code\":1,\"created_at\":1796378818.0689762,\"started_at\":null,\"finished_at\":\"2026-12-04T10:07:01.847925+00:00\",\"duration_s\":48.65,\"error\":null,\"output_truncated\":false,\"timeout_s\":70.0,\"read\":false,\"notified\":{\"telegram\":null,\"resend\":null},\"notify_spec\":{},\"output\":\"Traceback (most recent call last):\\n  File \\\"<string>\\\", line 9, in <module>\\n  File \\\"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\\\", line 507, in run\\n    stdout, stderr = process.communicate(input, timeout=timeout)\\n  File \\\"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\\\", line 1134, in communicate\\n    stdout, stderr = self._communicate(input, endtime, timeout)\\n  File \\\"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\\\", line 1980, in _communicate\\n    self._check_timeout(endtime, orig_timeout, stdout, stderr)\\n  File \\\"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\\\", line 1178, in _check_timeout\\n    raise TimeoutExpired(\\nsubprocess.TimeoutExpired: Command '['nice', '-n', '10', 'xcrun', 'lldb', '--batch', '-o', 'run', '-k', 'thread backtrace all', '-o', 'quit', '--', '/Users/m1/validation/otz-completion-annotation-untagged-update-29cba681/baseline01/annotation-untagged-controls', '/Users/m1/validation/otz-completion-annotation-untagged-update-29cba681/baseline01/DIAGNOSTIC-CASES.json']' timed out after 45 seconds\"}}"
+    }
+  ],
+  "structuredContent": {
+    "ok": true,
+    "job": {
+      "id": "job_ad369f9e5bc3",
+      "type": "job_result",
+      "source": "exec@host_4b47bdb65d00e49d",
+      "severity": "warning",
+      "tool": "exec",
+      "host": "host_4b47bdb65d00e49d",
+      "status": "failed",
+      "exit_code": 1,
+      "created_at": 1796378818.0689762,
+      "started_at": null,
+      "finished_at": "2026-12-04T10:07:01.847925+00:00",
+      "duration_s": 48.65,
+      "error": null,
+      "output_truncated": false,
+      "timeout_s": 70,
+      "read": false,
+      "notified": {
+        "telegram": null,
+        "resend": null
+      },
+      "notify_spec": {},
+      "output": "Traceback (most recent call last):\n  File \"<string>\", line 9, in <module>\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 507, in run\n    stdout, stderr = process.communicate(input, timeout=timeout)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 1134, in communicate\n    stdout, stderr = self._communicate(input, endtime, timeout)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 1980, in _communicate\n    self._check_timeout(endtime, orig_timeout, stdout, stderr)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 1178, in _check_timeout\n    raise TimeoutExpired(\nsubprocess.TimeoutExpired: Command '['nice', '-n', '10', 'xcrun', 'lldb', '--batch', '-o', 'run', '-k', 'thread backtrace all', '-o', 'quit', '--', '/Users/m1/validation/otz-completion-annotation-untagged-update-29cba681/baseline01/annotation-untagged-controls', '/Users/m1/validation/otz-completion-annotation-untagged-update-29cba681/baseline01/DIAGNOSTIC-CASES.json']' timed out after 45 seconds"
+    }
+  },
+  "isError": false
+}

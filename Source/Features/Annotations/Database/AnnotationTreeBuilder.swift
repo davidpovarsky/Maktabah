@@ -608,41 +608,11 @@ final class AnnotationTreeBuilder: @unchecked Sendable {
     }
 
     private func updateAnnotationInTagTree(_ annotation: Annotation, root: AnnotationNode) -> TagUpdateDiff {
-        guard let id = annotation.id else {
+        guard annotation.id != nil else {
             return TagUpdateDiff(removed: [], added: [], updated: [])
         }
 
-        let title = displayTitle(for: annotation)
-        let newTags = Set(AnnotationRepository.shared.sanitizeTagNames(annotation.tags))
-        let existingTagNodes = root.children.filter { $0.children.contains { $0.annotation?.id == id } }
-        let existingTagNames = Set(existingTagNodes.compactMap { $0.kind == .tag ? $0.title : nil })
-        let isCurrentlyUntagged = existingTagNodes.contains { $0.kind == .untagged }
-
-        let updateContext = TagUpdateContext(
-            annotation: annotation,
-            title: title,
-            root: root,
-            existingTagNames: existingTagNames,
-            newTags: newTags,
-            isCurrentlyUntagged: isCurrentlyUntagged
-        )
-
-        let removedEntries = collectRemovedEntriesForUpdate(
-            id: id,
-            existingTagNodes: existingTagNodes,
-            context: updateContext
-        )
-
-        let updatedNodes = updateExistingAnnotationNodes(
-            id: id,
-            context: updateContext
-        )
-
-        let addedEntries = collectAddedEntriesForUpdate(
-            context: updateContext
-        )
-
-        return TagUpdateDiff(removed: removedEntries, added: addedEntries, updated: updatedNodes)
+        return performBatchTagTreeUpdate([annotation], root: root)
     }
 
     private func removeAnnotationFromTagTree(id: Int64, root: AnnotationNode) -> TagUpdateDiff {

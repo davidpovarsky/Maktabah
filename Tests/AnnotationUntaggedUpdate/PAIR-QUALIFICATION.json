@@ -1,0 +1,744 @@
+{
+  "at": "2026-12-04T10:25:37.167943+00:00",
+  "base": "4129b8bf2bd2ca4e7f107764251e118e7e5c1cb5",
+  "product": "Source/Features/Annotations/Database/AnnotationTreeBuilder.swift",
+  "before_sha256": "51c265aee29348976b4761e3c8a045132f34878715dee3a5f4f69975be610714",
+  "after_sha256": "ae87d36954404b6ae84d19dcc8ea1f9114d5ff6c9451087f02e8805d8e00ae9d",
+  "whole_file_inverse_exact": true,
+  "unchanged_batch_sha256": "5571bbf181dd3484077fb3b4c49ce93a5739beea9022a53bca93db92a1402ff8",
+  "input_count_per_phase": 20,
+  "changed_inputs": [
+    "Source/Features/Annotations/Database/AnnotationTreeBuilder.swift"
+  ],
+  "unchanged_inputs": 19,
+  "whole_original_source_count": 12,
+  "exact_original_members": 8,
+  "generated_files_unchanged": true,
+  "same_259_unique_ordered_case_names": true,
+  "actual_results": {
+    "baseline02": {
+      "phase": "baseline02",
+      "symbols_exit": 0,
+      "compile_exit": 0,
+      "runtime_exit": 1,
+      "wrapper_exit": 1,
+      "passed": 224,
+      "failed": 35,
+      "expected_check_count": 259,
+      "inputs_unchanged": true,
+      "finished_at": "2026-12-04T10:16:33.354247+00:00",
+      "manifest_sha256": "a697f26a2a36cd5aee4da978fb05c75ef2c6ce7d833e8deda8afdc95a3206897"
+    },
+    "candidate01": {
+      "phase": "candidate01",
+      "symbols_exit": 0,
+      "compile_exit": 0,
+      "runtime_exit": 0,
+      "wrapper_exit": 0,
+      "passed": 259,
+      "failed": 0,
+      "expected_check_count": 259,
+      "inputs_unchanged": true,
+      "finished_at": "2026-12-04T10:18:41.064680+00:00",
+      "manifest_sha256": "643168659738365c552b167f55c5c165896fc6fe36885ab1b7b1b98b6b8b37cd"
+    }
+  },
+  "input_bindings": {
+    "baseline02": [
+      {
+        "path": "Source/Features/Annotations/Database/AnnotationTreeBuilder.swift",
+        "sha256": "51c265aee29348976b4761e3c8a045132f34878715dee3a5f4f69975be610714",
+        "matches": "base Git"
+      },
+      {
+        "path": "Source/Features/Annotations/Models/AnnotationNode.swift",
+        "sha256": "c27ace715087039f77265ea395f04fe041ce80dd87a283282cd0ad5f898b124f",
+        "matches": "base Git"
+      },
+      {
+        "path": "Source/Features/Annotations/Models/Annotation.swift",
+        "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7",
+        "matches": "base Git"
+      },
+      {
+        "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+        "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+        "matches": "base Git"
+      },
+      {
+        "path": "Source/Features/Library/Models/BooksData.swift",
+        "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea",
+        "matches": "base Git"
+      },
+      {
+        "path": "Source/Features/Annotations/Models/AnnotationSortOption.swift",
+        "sha256": "85a4ca3f8d64598d27e291302bae29c24e4f76b838625bdf1e272ca78355d453",
+        "matches": "base Git"
+      },
+      {
+        "path": "Source/Features/Annotations/Models/AnnotationChangeTypes.swift",
+        "sha256": "50b4f7de8063055ba59ca8dbf1bb626916d013485186adadfdc67dde5a9fdb1b",
+        "matches": "base Git"
+      },
+      {
+        "path": "Source/Features/Annotations/Models/AnnotationEvent.swift",
+        "sha256": "72fb388dc624aa7981c80a23cfc6e0201b28582a19cf7d809e1f4a57e9beeeaa",
+        "matches": "base Git"
+      },
+      {
+        "path": "Source/Extensions/RandomAccessCollection+Insertion.swift",
+        "sha256": "e5a73928963a786431498b3e4f3ac212b128480e19d5be1ce721cf85f701263b",
+        "matches": "base Git"
+      },
+      {
+        "path": "Source/Core/TextProcessing/String+Arabic.swift",
+        "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9",
+        "matches": "base Git"
+      },
+      {
+        "path": "Source/Core/TextProcessing/String+ArabicDigits.swift",
+        "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363",
+        "matches": "base Git"
+      },
+      {
+        "path": "Source/Core/TextProcessing/StringInterner.swift",
+        "sha256": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935",
+        "matches": "base Git"
+      },
+      {
+        "path": "Source/Features/Annotations/Database/AnnotationRepository.swift",
+        "sha256": "b742fb2ed7efae06fdc62c4e2a75ad7a0cca89f1c1f412bc369ec6f9b64a1d54",
+        "matches": "base Git"
+      },
+      {
+        "path": "Source/Core/Configuration/UserDefaults.swift",
+        "sha256": "309e7e43cc304cfa64f53d76f791056de447319d02bd45ceb7af66a10c509311",
+        "matches": "base Git"
+      },
+      {
+        "path": "Source/Features/Annotations/ViewModel/AnnotationViewModel.swift",
+        "sha256": "d798201565959f6007e7b36085ed520ec1de9248a6b39d807dbcee0d9f1e7d72",
+        "matches": "base Git"
+      },
+      {
+        "path": "Source/Core/TextProcessing/String+TextCleaning.swift",
+        "sha256": "dcbe10e5674006c54848a3275a710a3f74a95d946cfb2b160ee6330c6b5f604d",
+        "matches": "base Git"
+      },
+      {
+        "path": "Source/Features/Annotations/Models/Annotation.xcstrings",
+        "sha256": "1dfe01236dca2623e014985336eb27bea9cacc2962fdb26c98218887ffd3a049",
+        "matches": "base Git"
+      },
+      {
+        "path": "Tests/AnnotationUntaggedUpdate/Cases.swift",
+        "sha256": "d1eba24960263e05356f84fe81e22903d253acdbe48b4b9d5d404c25624cd072",
+        "matches": "current exact worktree"
+      },
+      {
+        "path": "Tests/AnnotationUntaggedUpdate/MetadataBoundary.swift",
+        "sha256": "87d1b0eea2ce4ec160dda7965db372e65fdbb30fe446d7ce3cc61179a8653bf2",
+        "matches": "current exact worktree"
+      },
+      {
+        "path": "Tests/AnnotationUntaggedUpdate/run.py",
+        "sha256": "8f15139ff72defe298cc7b57d125389e16bcd603ca44532441e994d930859405",
+        "matches": "current exact worktree"
+      }
+    ],
+    "candidate01": [
+      {
+        "path": "Source/Features/Annotations/Database/AnnotationTreeBuilder.swift",
+        "sha256": "ae87d36954404b6ae84d19dcc8ea1f9114d5ff6c9451087f02e8805d8e00ae9d",
+        "matches": "current exact worktree"
+      },
+      {
+        "path": "Source/Features/Annotations/Models/AnnotationNode.swift",
+        "sha256": "c27ace715087039f77265ea395f04fe041ce80dd87a283282cd0ad5f898b124f",
+        "matches": "current exact worktree"
+      },
+      {
+        "path": "Source/Features/Annotations/Models/Annotation.swift",
+        "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7",
+        "matches": "current exact worktree"
+      },
+      {
+        "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+        "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+        "matches": "current exact worktree"
+      },
+      {
+        "path": "Source/Features/Library/Models/BooksData.swift",
+        "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea",
+        "matches": "current exact worktree"
+      },
+      {
+        "path": "Source/Features/Annotations/Models/AnnotationSortOption.swift",
+        "sha256": "85a4ca3f8d64598d27e291302bae29c24e4f76b838625bdf1e272ca78355d453",
+        "matches": "current exact worktree"
+      },
+      {
+        "path": "Source/Features/Annotations/Models/AnnotationChangeTypes.swift",
+        "sha256": "50b4f7de8063055ba59ca8dbf1bb626916d013485186adadfdc67dde5a9fdb1b",
+        "matches": "current exact worktree"
+      },
+      {
+        "path": "Source/Features/Annotations/Models/AnnotationEvent.swift",
+        "sha256": "72fb388dc624aa7981c80a23cfc6e0201b28582a19cf7d809e1f4a57e9beeeaa",
+        "matches": "current exact worktree"
+      },
+      {
+        "path": "Source/Extensions/RandomAccessCollection+Insertion.swift",
+        "sha256": "e5a73928963a786431498b3e4f3ac212b128480e19d5be1ce721cf85f701263b",
+        "matches": "current exact worktree"
+      },
+      {
+        "path": "Source/Core/TextProcessing/String+Arabic.swift",
+        "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9",
+        "matches": "current exact worktree"
+      },
+      {
+        "path": "Source/Core/TextProcessing/String+ArabicDigits.swift",
+        "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363",
+        "matches": "current exact worktree"
+      },
+      {
+        "path": "Source/Core/TextProcessing/StringInterner.swift",
+        "sha256": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935",
+        "matches": "current exact worktree"
+      },
+      {
+        "path": "Source/Features/Annotations/Database/AnnotationRepository.swift",
+        "sha256": "b742fb2ed7efae06fdc62c4e2a75ad7a0cca89f1c1f412bc369ec6f9b64a1d54",
+        "matches": "current exact worktree"
+      },
+      {
+        "path": "Source/Core/Configuration/UserDefaults.swift",
+        "sha256": "309e7e43cc304cfa64f53d76f791056de447319d02bd45ceb7af66a10c509311",
+        "matches": "current exact worktree"
+      },
+      {
+        "path": "Source/Features/Annotations/ViewModel/AnnotationViewModel.swift",
+        "sha256": "d798201565959f6007e7b36085ed520ec1de9248a6b39d807dbcee0d9f1e7d72",
+        "matches": "current exact worktree"
+      },
+      {
+        "path": "Source/Core/TextProcessing/String+TextCleaning.swift",
+        "sha256": "dcbe10e5674006c54848a3275a710a3f74a95d946cfb2b160ee6330c6b5f604d",
+        "matches": "current exact worktree"
+      },
+      {
+        "path": "Source/Features/Annotations/Models/Annotation.xcstrings",
+        "sha256": "1dfe01236dca2623e014985336eb27bea9cacc2962fdb26c98218887ffd3a049",
+        "matches": "current exact worktree"
+      },
+      {
+        "path": "Tests/AnnotationUntaggedUpdate/Cases.swift",
+        "sha256": "d1eba24960263e05356f84fe81e22903d253acdbe48b4b9d5d404c25624cd072",
+        "matches": "current exact worktree"
+      },
+      {
+        "path": "Tests/AnnotationUntaggedUpdate/MetadataBoundary.swift",
+        "sha256": "87d1b0eea2ce4ec160dda7965db372e65fdbb30fe446d7ce3cc61179a8653bf2",
+        "matches": "current exact worktree"
+      },
+      {
+        "path": "Tests/AnnotationUntaggedUpdate/run.py",
+        "sha256": "8f15139ff72defe298cc7b57d125389e16bcd603ca44532441e994d930859405",
+        "matches": "current exact worktree"
+      }
+    ]
+  },
+  "diagnostics": {
+    "compile_stderr_bytes": 0,
+    "runtime_stderr_bytes": 0,
+    "launcher_stderr": "swift-driver version: 1.168.6 (same in both phases, compiler version query)"
+  },
+  "toolchain": {
+    "swiftc": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    "compiler_sha256": "84b410d8143298f90ab0b721d488dab90e2fdbf23577ae6186162832a1155cb7",
+    "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+    "xcode": "Xcode 27.0\nBuild version 27A266a",
+    "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+    "host": "macOS-27.0-arm64-arm-64bit",
+    "target": "arm64-apple-macos15.0",
+    "jobs": 1
+  },
+  "same_observed_host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "same_host_and_toolchain_boundary": "Observed same host, compiler hash, SDK path, OS version and flags; OS framework binaries were not separately hashed.",
+  "actual_check_names": [
+    "untagged note edit: one original updated publication",
+    "untagged note edit: same original root object",
+    "untagged note edit: target groups are exact",
+    "untagged note edit: one target per expected group",
+    "untagged note edit: complete updated annotation survives",
+    "untagged note edit: updated title uses original display title",
+    "untagged note edit: retained nodes keep original identity",
+    "untagged note edit: other nodes and metadata stay exact",
+    "untagged note edit: updated diff contains every retained node",
+    "untagged note edit: updated diff carries the new full value",
+    "untagged note edit: only departing memberships removed",
+    "untagged note edit: only new memberships added",
+    "untagged note edit: no empty groups remain",
+    "untagged note edit: unchanged batch path reaches expected model",
+    "untagged note edit: single state agrees with original batch state",
+    "untagged note edit: single diff agrees with original batch diff",
+    "untagged color and type: one original updated publication",
+    "untagged color and type: same original root object",
+    "untagged color and type: target groups are exact",
+    "untagged color and type: one target per expected group",
+    "untagged color and type: complete updated annotation survives",
+    "untagged color and type: updated title uses original display title",
+    "untagged color and type: retained nodes keep original identity",
+    "untagged color and type: other nodes and metadata stay exact",
+    "untagged color and type: updated diff contains every retained node",
+    "untagged color and type: updated diff carries the new full value",
+    "untagged color and type: only departing memberships removed",
+    "untagged color and type: only new memberships added",
+    "untagged color and type: no empty groups remain",
+    "untagged color and type: unchanged batch path reaches expected model",
+    "untagged color and type: single state agrees with original batch state",
+    "untagged color and type: single diff agrees with original batch diff",
+    "untagged full value: one original updated publication",
+    "untagged full value: same original root object",
+    "untagged full value: target groups are exact",
+    "untagged full value: one target per expected group",
+    "untagged full value: complete updated annotation survives",
+    "untagged full value: updated title uses original display title",
+    "untagged full value: retained nodes keep original identity",
+    "untagged full value: other nodes and metadata stay exact",
+    "untagged full value: updated diff contains every retained node",
+    "untagged full value: updated diff carries the new full value",
+    "untagged full value: only departing memberships removed",
+    "untagged full value: only new memberships added",
+    "untagged full value: no empty groups remain",
+    "untagged full value: unchanged batch path reaches expected model",
+    "untagged full value: single state agrees with original batch state",
+    "untagged full value: single diff agrees with original batch diff",
+    "untagged clear note nil: one original updated publication",
+    "untagged clear note nil: same original root object",
+    "untagged clear note nil: target groups are exact",
+    "untagged clear note nil: one target per expected group",
+    "untagged clear note nil: complete updated annotation survives",
+    "untagged clear note nil: updated title uses original display title",
+    "untagged clear note nil: retained nodes keep original identity",
+    "untagged clear note nil: other nodes and metadata stay exact",
+    "untagged clear note nil: updated diff contains every retained node",
+    "untagged clear note nil: updated diff carries the new full value",
+    "untagged clear note nil: only departing memberships removed",
+    "untagged clear note nil: only new memberships added",
+    "untagged clear note nil: no empty groups remain",
+    "untagged clear note nil: unchanged batch path reaches expected model",
+    "untagged clear note nil: single state agrees with original batch state",
+    "untagged clear note nil: single diff agrees with original batch diff",
+    "untagged clear note empty: one original updated publication",
+    "untagged clear note empty: same original root object",
+    "untagged clear note empty: target groups are exact",
+    "untagged clear note empty: one target per expected group",
+    "untagged clear note empty: complete updated annotation survives",
+    "untagged clear note empty: updated title uses original display title",
+    "untagged clear note empty: retained nodes keep original identity",
+    "untagged clear note empty: other nodes and metadata stay exact",
+    "untagged clear note empty: updated diff contains every retained node",
+    "untagged clear note empty: updated diff carries the new full value",
+    "untagged clear note empty: only departing memberships removed",
+    "untagged clear note empty: only new memberships added",
+    "untagged clear note empty: no empty groups remain",
+    "untagged clear note empty: unchanged batch path reaches expected model",
+    "untagged clear note empty: single state agrees with original batch state",
+    "untagged clear note empty: single diff agrees with original batch diff",
+    "whitespace tags remain untagged: one original updated publication",
+    "whitespace tags remain untagged: same original root object",
+    "whitespace tags remain untagged: target groups are exact",
+    "whitespace tags remain untagged: one target per expected group",
+    "whitespace tags remain untagged: complete updated annotation survives",
+    "whitespace tags remain untagged: updated title uses original display title",
+    "whitespace tags remain untagged: retained nodes keep original identity",
+    "whitespace tags remain untagged: other nodes and metadata stay exact",
+    "whitespace tags remain untagged: updated diff contains every retained node",
+    "whitespace tags remain untagged: updated diff carries the new full value",
+    "whitespace tags remain untagged: only departing memberships removed",
+    "whitespace tags remain untagged: only new memberships added",
+    "whitespace tags remain untagged: no empty groups remain",
+    "whitespace tags remain untagged: unchanged batch path reaches expected model",
+    "whitespace tags remain untagged: single state agrees with original batch state",
+    "whitespace tags remain untagged: single diff agrees with original batch diff",
+    "unchanged untagged value: one original updated publication",
+    "unchanged untagged value: same original root object",
+    "unchanged untagged value: target groups are exact",
+    "unchanged untagged value: one target per expected group",
+    "unchanged untagged value: complete updated annotation survives",
+    "unchanged untagged value: updated title uses original display title",
+    "unchanged untagged value: retained nodes keep original identity",
+    "unchanged untagged value: other nodes and metadata stay exact",
+    "unchanged untagged value: updated diff contains every retained node",
+    "unchanged untagged value: updated diff carries the new full value",
+    "unchanged untagged value: only departing memberships removed",
+    "unchanged untagged value: only new memberships added",
+    "unchanged untagged value: no empty groups remain",
+    "unchanged untagged value: unchanged batch path reaches expected model",
+    "unchanged untagged value: single state agrees with original batch state",
+    "unchanged untagged value: single diff agrees with original batch diff",
+    "same named tags: one original updated publication",
+    "same named tags: same original root object",
+    "same named tags: target groups are exact",
+    "same named tags: one target per expected group",
+    "same named tags: complete updated annotation survives",
+    "same named tags: updated title uses original display title",
+    "same named tags: retained nodes keep original identity",
+    "same named tags: other nodes and metadata stay exact",
+    "same named tags: updated diff contains every retained node",
+    "same named tags: updated diff carries the new full value",
+    "same named tags: only departing memberships removed",
+    "same named tags: only new memberships added",
+    "same named tags: no empty groups remain",
+    "same named tags: unchanged batch path reaches expected model",
+    "same named tags: single state agrees with original batch state",
+    "same named tags: single diff agrees with original batch diff",
+    "duplicate and whitespace tag sanitizer: one original updated publication",
+    "duplicate and whitespace tag sanitizer: same original root object",
+    "duplicate and whitespace tag sanitizer: target groups are exact",
+    "duplicate and whitespace tag sanitizer: one target per expected group",
+    "duplicate and whitespace tag sanitizer: complete updated annotation survives",
+    "duplicate and whitespace tag sanitizer: updated title uses original display title",
+    "duplicate and whitespace tag sanitizer: retained nodes keep original identity",
+    "duplicate and whitespace tag sanitizer: other nodes and metadata stay exact",
+    "duplicate and whitespace tag sanitizer: updated diff contains every retained node",
+    "duplicate and whitespace tag sanitizer: updated diff carries the new full value",
+    "duplicate and whitespace tag sanitizer: only departing memberships removed",
+    "duplicate and whitespace tag sanitizer: only new memberships added",
+    "duplicate and whitespace tag sanitizer: no empty groups remain",
+    "duplicate and whitespace tag sanitizer: unchanged batch path reaches expected model",
+    "duplicate and whitespace tag sanitizer: single state agrees with original batch state",
+    "duplicate and whitespace tag sanitizer: single diff agrees with original batch diff",
+    "untagged to named: one original updated publication",
+    "untagged to named: same original root object",
+    "untagged to named: target groups are exact",
+    "untagged to named: one target per expected group",
+    "untagged to named: complete updated annotation survives",
+    "untagged to named: updated title uses original display title",
+    "untagged to named: retained nodes keep original identity",
+    "untagged to named: other nodes and metadata stay exact",
+    "untagged to named: updated diff contains every retained node",
+    "untagged to named: updated diff carries the new full value",
+    "untagged to named: only departing memberships removed",
+    "untagged to named: only new memberships added",
+    "untagged to named: no empty groups remain",
+    "untagged to named: unchanged batch path reaches expected model",
+    "untagged to named: single state agrees with original batch state",
+    "untagged to named: single diff agrees with original batch diff",
+    "named to untagged: one original updated publication",
+    "named to untagged: same original root object",
+    "named to untagged: target groups are exact",
+    "named to untagged: one target per expected group",
+    "named to untagged: complete updated annotation survives",
+    "named to untagged: updated title uses original display title",
+    "named to untagged: retained nodes keep original identity",
+    "named to untagged: other nodes and metadata stay exact",
+    "named to untagged: updated diff contains every retained node",
+    "named to untagged: updated diff carries the new full value",
+    "named to untagged: only departing memberships removed",
+    "named to untagged: only new memberships added",
+    "named to untagged: no empty groups remain",
+    "named to untagged: unchanged batch path reaches expected model",
+    "named to untagged: single state agrees with original batch state",
+    "named to untagged: single diff agrees with original batch diff",
+    "named to whitespace untagged: one original updated publication",
+    "named to whitespace untagged: same original root object",
+    "named to whitespace untagged: target groups are exact",
+    "named to whitespace untagged: one target per expected group",
+    "named to whitespace untagged: complete updated annotation survives",
+    "named to whitespace untagged: updated title uses original display title",
+    "named to whitespace untagged: retained nodes keep original identity",
+    "named to whitespace untagged: other nodes and metadata stay exact",
+    "named to whitespace untagged: updated diff contains every retained node",
+    "named to whitespace untagged: updated diff carries the new full value",
+    "named to whitespace untagged: only departing memberships removed",
+    "named to whitespace untagged: only new memberships added",
+    "named to whitespace untagged: no empty groups remain",
+    "named to whitespace untagged: unchanged batch path reaches expected model",
+    "named to whitespace untagged: single state agrees with original batch state",
+    "named to whitespace untagged: single diff agrees with original batch diff",
+    "partial tag reparent: one original updated publication",
+    "partial tag reparent: same original root object",
+    "partial tag reparent: target groups are exact",
+    "partial tag reparent: one target per expected group",
+    "partial tag reparent: complete updated annotation survives",
+    "partial tag reparent: updated title uses original display title",
+    "partial tag reparent: retained nodes keep original identity",
+    "partial tag reparent: other nodes and metadata stay exact",
+    "partial tag reparent: updated diff contains every retained node",
+    "partial tag reparent: updated diff carries the new full value",
+    "partial tag reparent: only departing memberships removed",
+    "partial tag reparent: only new memberships added",
+    "partial tag reparent: no empty groups remain",
+    "partial tag reparent: unchanged batch path reaches expected model",
+    "partial tag reparent: single state agrees with original batch state",
+    "partial tag reparent: single diff agrees with original batch diff",
+    "complete tag reparent: one original updated publication",
+    "complete tag reparent: same original root object",
+    "complete tag reparent: target groups are exact",
+    "complete tag reparent: one target per expected group",
+    "complete tag reparent: complete updated annotation survives",
+    "complete tag reparent: updated title uses original display title",
+    "complete tag reparent: retained nodes keep original identity",
+    "complete tag reparent: other nodes and metadata stay exact",
+    "complete tag reparent: updated diff contains every retained node",
+    "complete tag reparent: updated diff carries the new full value",
+    "complete tag reparent: only departing memberships removed",
+    "complete tag reparent: only new memberships added",
+    "complete tag reparent: no empty groups remain",
+    "complete tag reparent: unchanged batch path reaches expected model",
+    "complete tag reparent: single state agrees with original batch state",
+    "complete tag reparent: single diff agrees with original batch diff",
+    "named Untagged is distinct: one original updated publication",
+    "named Untagged is distinct: same original root object",
+    "named Untagged is distinct: target groups are exact",
+    "named Untagged is distinct: one target per expected group",
+    "named Untagged is distinct: complete updated annotation survives",
+    "named Untagged is distinct: updated title uses original display title",
+    "named Untagged is distinct: retained nodes keep original identity",
+    "named Untagged is distinct: other nodes and metadata stay exact",
+    "named Untagged is distinct: updated diff contains every retained node",
+    "named Untagged is distinct: updated diff carries the new full value",
+    "named Untagged is distinct: only departing memberships removed",
+    "named Untagged is distinct: only new memberships added",
+    "named Untagged is distinct: no empty groups remain",
+    "named Untagged is distinct: unchanged batch path reaches expected model",
+    "named Untagged is distinct: single state agrees with original batch state",
+    "named Untagged is distinct: single diff agrees with original batch diff",
+    "actual Untagged tag edit: one original updated publication",
+    "actual Untagged tag edit: same original root object",
+    "actual Untagged tag edit: target groups are exact",
+    "actual Untagged tag edit: one target per expected group",
+    "actual Untagged tag edit: complete updated annotation survives",
+    "actual Untagged tag edit: updated title uses original display title",
+    "actual Untagged tag edit: retained nodes keep original identity",
+    "actual Untagged tag edit: other nodes and metadata stay exact",
+    "actual Untagged tag edit: updated diff contains every retained node",
+    "actual Untagged tag edit: updated diff carries the new full value",
+    "actual Untagged tag edit: only departing memberships removed",
+    "actual Untagged tag edit: only new memberships added",
+    "actual Untagged tag edit: no empty groups remain",
+    "actual Untagged tag edit: unchanged batch path reaches expected model",
+    "actual Untagged tag edit: single state agrees with original batch state",
+    "actual Untagged tag edit: single diff agrees with original batch diff",
+    "nil ID: original public route emits one reload",
+    "nil ID: existing model stays unchanged",
+    "nil ID: no nil-ID annotation installed"
+  ],
+  "baseline_failures": [
+    {
+      "detail": "",
+      "name": "untagged note edit: complete updated annotation survives",
+      "passed": false
+    },
+    {
+      "detail": "",
+      "name": "untagged note edit: updated title uses original display title",
+      "passed": false
+    },
+    {
+      "detail": "actual=0, expected=1",
+      "name": "untagged note edit: updated diff contains every retained node",
+      "passed": false
+    },
+    {
+      "detail": "",
+      "name": "untagged note edit: single state agrees with original batch state",
+      "passed": false
+    },
+    {
+      "detail": "",
+      "name": "untagged note edit: single diff agrees with original batch diff",
+      "passed": false
+    },
+    {
+      "detail": "",
+      "name": "untagged color and type: complete updated annotation survives",
+      "passed": false
+    },
+    {
+      "detail": "actual=0, expected=1",
+      "name": "untagged color and type: updated diff contains every retained node",
+      "passed": false
+    },
+    {
+      "detail": "",
+      "name": "untagged color and type: single state agrees with original batch state",
+      "passed": false
+    },
+    {
+      "detail": "",
+      "name": "untagged color and type: single diff agrees with original batch diff",
+      "passed": false
+    },
+    {
+      "detail": "",
+      "name": "untagged full value: complete updated annotation survives",
+      "passed": false
+    },
+    {
+      "detail": "actual=0, expected=1",
+      "name": "untagged full value: updated diff contains every retained node",
+      "passed": false
+    },
+    {
+      "detail": "",
+      "name": "untagged full value: single state agrees with original batch state",
+      "passed": false
+    },
+    {
+      "detail": "",
+      "name": "untagged full value: single diff agrees with original batch diff",
+      "passed": false
+    },
+    {
+      "detail": "",
+      "name": "untagged clear note nil: complete updated annotation survives",
+      "passed": false
+    },
+    {
+      "detail": "",
+      "name": "untagged clear note nil: updated title uses original display title",
+      "passed": false
+    },
+    {
+      "detail": "actual=0, expected=1",
+      "name": "untagged clear note nil: updated diff contains every retained node",
+      "passed": false
+    },
+    {
+      "detail": "",
+      "name": "untagged clear note nil: single state agrees with original batch state",
+      "passed": false
+    },
+    {
+      "detail": "",
+      "name": "untagged clear note nil: single diff agrees with original batch diff",
+      "passed": false
+    },
+    {
+      "detail": "",
+      "name": "untagged clear note empty: complete updated annotation survives",
+      "passed": false
+    },
+    {
+      "detail": "",
+      "name": "untagged clear note empty: updated title uses original display title",
+      "passed": false
+    },
+    {
+      "detail": "actual=0, expected=1",
+      "name": "untagged clear note empty: updated diff contains every retained node",
+      "passed": false
+    },
+    {
+      "detail": "",
+      "name": "untagged clear note empty: single state agrees with original batch state",
+      "passed": false
+    },
+    {
+      "detail": "",
+      "name": "untagged clear note empty: single diff agrees with original batch diff",
+      "passed": false
+    },
+    {
+      "detail": "",
+      "name": "whitespace tags remain untagged: complete updated annotation survives",
+      "passed": false
+    },
+    {
+      "detail": "",
+      "name": "whitespace tags remain untagged: updated title uses original display title",
+      "passed": false
+    },
+    {
+      "detail": "actual=0, expected=1",
+      "name": "whitespace tags remain untagged: updated diff contains every retained node",
+      "passed": false
+    },
+    {
+      "detail": "",
+      "name": "whitespace tags remain untagged: single state agrees with original batch state",
+      "passed": false
+    },
+    {
+      "detail": "",
+      "name": "whitespace tags remain untagged: single diff agrees with original batch diff",
+      "passed": false
+    },
+    {
+      "detail": "actual=0, expected=1",
+      "name": "unchanged untagged value: updated diff contains every retained node",
+      "passed": false
+    },
+    {
+      "detail": "",
+      "name": "unchanged untagged value: single diff agrees with original batch diff",
+      "passed": false
+    },
+    {
+      "detail": "",
+      "name": "named Untagged is distinct: complete updated annotation survives",
+      "passed": false
+    },
+    {
+      "detail": "",
+      "name": "named Untagged is distinct: updated title uses original display title",
+      "passed": false
+    },
+    {
+      "detail": "actual=0, expected=1",
+      "name": "named Untagged is distinct: updated diff contains every retained node",
+      "passed": false
+    },
+    {
+      "detail": "",
+      "name": "named Untagged is distinct: single state agrees with original batch state",
+      "passed": false
+    },
+    {
+      "detail": "",
+      "name": "named Untagged is distinct: single diff agrees with original batch diff",
+      "passed": false
+    }
+  ],
+  "execution_boundary": {
+    "whole_original_sources": [
+      "Source/Features/Annotations/Database/AnnotationTreeBuilder.swift",
+      "Source/Features/Annotations/Models/AnnotationNode.swift",
+      "Source/Features/Annotations/Models/Annotation.swift",
+      "Source/LibraryBackend/LibraryBackendModels.swift",
+      "Source/Features/Library/Models/BooksData.swift",
+      "Source/Features/Annotations/Models/AnnotationSortOption.swift",
+      "Source/Features/Annotations/Models/AnnotationChangeTypes.swift",
+      "Source/Features/Annotations/Models/AnnotationEvent.swift",
+      "Source/Extensions/RandomAccessCollection+Insertion.swift",
+      "Source/Core/TextProcessing/String+Arabic.swift",
+      "Source/Core/TextProcessing/String+ArabicDigits.swift",
+      "Source/Core/TextProcessing/StringInterner.swift"
+    ],
+    "original_resource": "Source/Features/Annotations/Models/Annotation.xcstrings",
+    "whole_builder_unchanged_for_harness": true,
+    "actual_execution": "Original Combine event subscription, serial tree queue, original full rebuild, single/batch update paths and diff publisher. The original synchronous root accessor drains each event before inspection.",
+    "memory_boundaries": "Only Store.events/loadAnnotations and LibraryDataManager.getBook are in-memory ports. No original repository/store initializer or database method is compiled. Exact original pure tag sanitizer functions are retained in a declaration shell.",
+    "defaults_boundary": "Four exact original annotation-default declarations and the original hideMissingBookAnnotations property. Only process-local NSArgumentDomain volatile values are set and restored; no persistent defaults writes.",
+    "normalizer_boundary": "Exact original String.removingHarakat member closes the three whole original Arabic helper files.",
+    "not_claimed": [
+      "database or storage",
+      "annotation import",
+      "CloudKit",
+      "mounted UI",
+      "application",
+      "SDK",
+      "physical device or release acceptance"
+    ]
+  },
+  "unqualified_preparation": {
+    "baseline01": "Full original compile0; SIGTRAP -5 before CASES. Retained separately; not product RED.",
+    "fixture_correction": "Only Combine subscriber creation moved from inherited MainActor test main into nonisolated lock-protected Recorder.subscribe; no original source/assertion change.",
+    "diagnostic": "One own LLDB attempt timed out without captured backtrace. No debugger retry. Subsequent Mac1 exec Errno35 retained; read-only reconciliation10:14:31 found no own debugger/component.",
+    "causality": "Actor context is the source-informed setup diagnosis; no crash backtrace obtained."
+  }
+}

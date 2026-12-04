@@ -1,0 +1,83 @@
+{
+  "archive_sha256": "545a1cccb31c75a8d470a2b370b05139b895af25e6d14a8a9f30405995018913",
+  "files": [
+    {
+      "path": "baseline01/MANIFEST.json",
+      "bytes": 17507,
+      "sha256": "47a0b4cc971c8b66834b23d2edd462d2e265638b1da1a85050bf351eb5e42d17"
+    },
+    {
+      "path": "baseline01/RESULT.json",
+      "bytes": 351,
+      "sha256": "d87d36aab895a5c9b307355d2dfbd2e4212a2bc8bcd8a82a54130a7a9d459ae6"
+    },
+    {
+      "path": "baseline01/compile.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline01/compile.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline01/inputs/Tests/AnnotationUntaggedUpdate/Cases.swift",
+      "bytes": 16379,
+      "sha256": "c4859cc94b47ae7341d5a802ff91c0955c3433c7600aaa7b6989f778c001b2e9"
+    },
+    {
+      "path": "baseline01/run.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline01/run.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline01/symbols.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline01/symbols.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline01-AFTER.json",
+      "bytes": 2092,
+      "sha256": "dd33c000a47369b55c500d4f8ece299a1d607586377a2715ab3f84f6438e68d7"
+    },
+    {
+      "path": "baseline01-FIT.json",
+      "bytes": 2105,
+      "sha256": "d108761186be0a670a19e7fef5f4d3a3604d999b6361399c525fabe641050a5d"
+    },
+    {
+      "path": "baseline01-START.json",
+      "bytes": 568,
+      "sha256": "bcccbbdcedc120a72b77213e8e0f3bbeeabef72156407e329cfbdd2ab19f4bb7"
+    },
+    {
+      "path": "baseline01-WRAPPER.json",
+      "bytes": 978,
+      "sha256": "124518ac12cc6a4a7cd6b151d5b1b234da99a642b22b1a46b873460166e58a51"
+    },
+    {
+      "path": "baseline01-wrapper.stderr",
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "path": "baseline01-wrapper.stdout",
+      "bytes": 327,
+      "sha256": "34f080aba8e02ed9613936506f879021149e5ad952d2e8705bf727476bccc33a"
+    }
+  ],
+  "output": "/mnt/development/projects/evidence/otz-completion-annotation-untagged-update-29cba681/unqualified-mac1",
+  "source_host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "qualified_product_red": false
+}

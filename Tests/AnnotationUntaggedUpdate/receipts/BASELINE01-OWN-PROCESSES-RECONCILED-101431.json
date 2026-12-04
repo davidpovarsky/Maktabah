@@ -1,0 +1,18 @@
+{
+  "status": "fulfilled",
+  "value": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"ok\":true,\"output\":\"{\\\"at\\\": \\\"2026-12-04T10:14:31.028906+00:00\\\", \\\"possible_own_diagnostic_or_component_processes\\\": [], \\\"read_only\\\": true}\",\"duration\":0.26,\"returncode\":0}"
+      }
+    ],
+    "structuredContent": {
+      "ok": true,
+      "output": "{\"at\": \"2026-12-04T10:14:31.028906+00:00\", \"possible_own_diagnostic_or_component_processes\": [], \"read_only\": true}",
+      "duration": 0.26,
+      "returncode": 0
+    },
+    "isError": false
+  }
+}

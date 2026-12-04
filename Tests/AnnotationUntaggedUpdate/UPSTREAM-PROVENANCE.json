@@ -1,0 +1,10 @@
+{
+  "repository": "bismillah-100/Maktabah",
+  "ref": "4203de5fd77beb119e5826e039be1a61325f7be0",
+  "path": "Source/Features/Annotations/Database/AnnotationTreeBuilder.swift",
+  "blob": "31f5c790d16021169fa7b5e3a8d25750d1f2d810",
+  "original_upstream_member": "    private func updateAnnotationInTagTree(_ annotation: Annotation, root: AnnotationNode) -> TagUpdateDiff {\n        performBatchTagTreeUpdate([annotation], root: root)\n    }\n",
+  "scope": "Reuse existing current-branch batch implementation; preserve the current nil-ID guard. No other upstream source was imported.",
+  "base": "4129b8bf2bd2ca4e7f107764251e118e7e5c1cb5",
+  "base_blob": "9cbbf62d3ddf4c1047860b443935dc1e74c9bf9c"
+}
