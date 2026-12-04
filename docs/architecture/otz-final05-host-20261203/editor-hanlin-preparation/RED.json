@@ -1,0 +1,64 @@
+{
+  "schema": "otz-final05-editor-hanlin-preparation-red/1",
+  "status": "BASELINE_FAILED",
+  "exit_code": 1,
+  "executed": 8,
+  "passed": 2,
+  "failed": 6,
+  "errors": 0,
+  "cases": [
+    {
+      "method": "test_authenticated_graph_reaches_original_graph_cli_without_legacy_fallback",
+      "status": "FAIL"
+    },
+    {
+      "method": "test_authenticated_preflight_receipt_mismatch_refuses_before_pods",
+      "status": "FAIL"
+    },
+    {
+      "method": "test_changed_managed_inventory_refuses_before_pods",
+      "status": "FAIL"
+    },
+    {
+      "method": "test_default_legacy_preserves_exact_original_verify_command",
+      "status": "ok"
+    },
+    {
+      "method": "test_explicit_packages_preserves_exact_original_verify_command",
+      "status": "ok"
+    },
+    {
+      "method": "test_missing_managed_marker_refuses_before_cli_or_pods",
+      "status": "FAIL"
+    },
+    {
+      "method": "test_source_application_initial_check_publishes_only_verified_managed_proof",
+      "status": "FAIL"
+    },
+    {
+      "method": "test_unknown_authenticated_selector_refuses_before_cli_or_pods",
+      "status": "FAIL"
+    }
+  ],
+  "baseline_original_caller_git_blob": "f6de941dc6ebf1b8ed5845c7525aa056f06a1273",
+  "baseline_original_caller_sha256": "b1b87f01af2eb02128a38a2459e59a9f5b63514ea1bee39405bbe9881fa8b3dc",
+  "original_source_revision": "5ed87d0add155b22e1d8f34a5e8628638e90148c",
+  "original_dependency_git_blobs": {
+    "Scripts/CI/original-editor-build-routes.py": "f6de941dc6ebf1b8ed5845c7525aa056f06a1273",
+    "Scripts/CI/hq-stage2-focused-apple.py": "f9355c35f2fb792788e7f3592bfa7e8eb8548217",
+    "Scripts/CI/test-hq-hanlin-application-profile.py": "f29aaa2dc67d462b454088a62ce6fe979337e713",
+    "Scripts/CI/original_editor_sdk_routes.py": "3f878f2f0586ef44d6c7f2330c8f9a4e4797a9a2",
+    "Scripts/CI/hanlin-application-source.inputs.json": "9fd3fb4275405d47345c4e38eb1510d81339726c",
+    "Scripts/CI/hanlin-application-package-graph.inputs.json": "355226c84398824db9e21ba6deaa9dc960f3ce7f",
+    "Scripts/CI/hanlin_application_source.py": "2fd098fa72044c29439ddc294813362c7f8b25b6",
+    "Scripts/CI/final_integration_source.py": "aaab3cb82c2f69ccfd96f6da92e8c742cfc633d3",
+    "Scripts/CI/reviewed_composed_notebook_vendor.py": "c4898a652e93b2d69e27d3cf5cfbd2d191023c55",
+    "Scripts/CI/prepare-hanlin-sdk.py": "27a73347783b5d0f17026de08c845cc9b329ed13",
+    "Scripts/CI/reviewed-composed-hanlin99-vendor.inputs.json": "122af336d859df00e391405ec93534f4da2e0f0f"
+  },
+  "test_sha256": "0c855925e1ca34df2aa442cb5298708c2687a98bfd1a09811bed9cc66be19f35",
+  "raw_log_sha256": "c3965aad5cd765ea4b72033c2d75efef0837ce3a12815566e816df55f27db2fc",
+  "execution_host": "ChatGPT scratch Linux Python3.12, exact original source snapshot",
+  "source_observation": "Eleven original Git blobs were verified before RED. GREEN separately retains a complete before/after source ledger. No claim of a separate RED post-execution ledger.",
+  "physical_sdk_or_apple_execution": false
+}

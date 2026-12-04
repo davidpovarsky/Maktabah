@@ -1,0 +1,77 @@
+test_authenticated_graph_reaches_original_graph_cli_without_legacy_fallback (__main__.OriginalEditorHanlinPreparationControls.test_authenticated_graph_reaches_original_graph_cli_without_legacy_fallback) ... FAIL
+test_authenticated_preflight_receipt_mismatch_refuses_before_pods (__main__.OriginalEditorHanlinPreparationControls.test_authenticated_preflight_receipt_mismatch_refuses_before_pods) ... FAIL
+test_changed_managed_inventory_refuses_before_pods (__main__.OriginalEditorHanlinPreparationControls.test_changed_managed_inventory_refuses_before_pods) ... FAIL
+test_default_legacy_preserves_exact_original_verify_command (__main__.OriginalEditorHanlinPreparationControls.test_default_legacy_preserves_exact_original_verify_command) ... ok
+test_explicit_packages_preserves_exact_original_verify_command (__main__.OriginalEditorHanlinPreparationControls.test_explicit_packages_preserves_exact_original_verify_command) ... ok
+test_missing_managed_marker_refuses_before_cli_or_pods (__main__.OriginalEditorHanlinPreparationControls.test_missing_managed_marker_refuses_before_cli_or_pods) ... FAIL
+test_source_application_initial_check_publishes_only_verified_managed_proof (__main__.OriginalEditorHanlinPreparationControls.test_source_application_initial_check_publishes_only_verified_managed_proof) ... FAIL
+test_unknown_authenticated_selector_refuses_before_cli_or_pods (__main__.OriginalEditorHanlinPreparationControls.test_unknown_authenticated_selector_refuses_before_cli_or_pods) ... FAIL
+
+======================================================================
+FAIL: test_authenticated_graph_reaches_original_graph_cli_without_legacy_fallback (__main__.OriginalEditorHanlinPreparationControls.test_authenticated_graph_reaches_original_graph_cli_without_legacy_fallback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d80613c55cb2/host-investigation/caller-scope/source/Scripts/CI/test_original_editor_hanlin_preparation.py", line 163, in test_authenticated_graph_reaches_original_graph_cli_without_legacy_fallback
+    graph_reader.assert_called_once_with(self.fixture.root)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 960, in assert_called_once_with
+    raise AssertionError(msg)
+AssertionError: Expected 'read_graph_contract' to be called once. Called 0 times.
+
+======================================================================
+FAIL: test_authenticated_preflight_receipt_mismatch_refuses_before_pods (__main__.OriginalEditorHanlinPreparationControls.test_authenticated_preflight_receipt_mismatch_refuses_before_pods)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d80613c55cb2/host-investigation/caller-scope/source/Scripts/CI/test_original_editor_hanlin_preparation.py", line 200, in test_authenticated_preflight_receipt_mismatch_refuses_before_pods
+    self.assert_refused_before_native_preparation("authenticated Vendor source preflight")
+  File "/workspace/scratch/d80613c55cb2/host-investigation/caller-scope/source/Scripts/CI/test_original_editor_hanlin_preparation.py", line 112, in assert_refused_before_native_preparation
+    with self.assertRaisesRegex((RuntimeError, ValueError), message):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (<class 'RuntimeError'>, <class 'ValueError'>) not raised
+
+======================================================================
+FAIL: test_changed_managed_inventory_refuses_before_pods (__main__.OriginalEditorHanlinPreparationControls.test_changed_managed_inventory_refuses_before_pods)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d80613c55cb2/host-investigation/caller-scope/source/Scripts/CI/test_original_editor_hanlin_preparation.py", line 193, in test_changed_managed_inventory_refuses_before_pods
+    self.assert_refused_before_native_preparation("differs from the original managed")
+  File "/workspace/scratch/d80613c55cb2/host-investigation/caller-scope/source/Scripts/CI/test_original_editor_hanlin_preparation.py", line 112, in assert_refused_before_native_preparation
+    with self.assertRaisesRegex((RuntimeError, ValueError), message):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (<class 'RuntimeError'>, <class 'ValueError'>) not raised
+
+======================================================================
+FAIL: test_missing_managed_marker_refuses_before_cli_or_pods (__main__.OriginalEditorHanlinPreparationControls.test_missing_managed_marker_refuses_before_cli_or_pods)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d80613c55cb2/host-investigation/caller-scope/source/Scripts/CI/test_original_editor_hanlin_preparation.py", line 186, in test_missing_managed_marker_refuses_before_cli_or_pods
+    self.assert_refused_before_native_preparation("absent or unmanaged")
+  File "/workspace/scratch/d80613c55cb2/host-investigation/caller-scope/source/Scripts/CI/test_original_editor_hanlin_preparation.py", line 112, in assert_refused_before_native_preparation
+    with self.assertRaisesRegex((RuntimeError, ValueError), message):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (<class 'RuntimeError'>, <class 'ValueError'>) not raised
+
+======================================================================
+FAIL: test_source_application_initial_check_publishes_only_verified_managed_proof (__main__.OriginalEditorHanlinPreparationControls.test_source_application_initial_check_publishes_only_verified_managed_proof)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d80613c55cb2/host-investigation/caller-scope/source/Scripts/CI/test_original_editor_hanlin_preparation.py", line 147, in test_source_application_initial_check_publishes_only_verified_managed_proof
+    source_reader.assert_called_once_with(self.fixture.root)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/mock.py", line 960, in assert_called_once_with
+    raise AssertionError(msg)
+AssertionError: Expected 'read_contract' to be called once. Called 0 times.
+
+======================================================================
+FAIL: test_unknown_authenticated_selector_refuses_before_cli_or_pods (__main__.OriginalEditorHanlinPreparationControls.test_unknown_authenticated_selector_refuses_before_cli_or_pods)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d80613c55cb2/host-investigation/caller-scope/source/Scripts/CI/test_original_editor_hanlin_preparation.py", line 176, in test_unknown_authenticated_selector_refuses_before_cli_or_pods
+    self.assert_refused_before_native_preparation("Unknown explicit composed application contract")
+  File "/workspace/scratch/d80613c55cb2/host-investigation/caller-scope/source/Scripts/CI/test_original_editor_hanlin_preparation.py", line 112, in assert_refused_before_native_preparation
+    with self.assertRaisesRegex((RuntimeError, ValueError), message):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (<class 'RuntimeError'>, <class 'ValueError'>) not raised
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.543s
+
+FAILED (failures=6)

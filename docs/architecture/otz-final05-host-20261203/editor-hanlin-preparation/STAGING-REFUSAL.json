@@ -1,0 +1,9 @@
+{
+  "status": "INITIAL_STAGING_REFUSED_STALE_LOCAL_GRAPH_BEFORE_MUTATION_OR_EXECUTION",
+  "local_parent": "08278b99531f931ea8adf9a479cc2054aee37f89",
+  "path": "Scripts/CI/hanlin-application-package-graph.inputs.json",
+  "local_parent_blob": "b0df04430447004e349b271081fad2ebbaa8cc47",
+  "required_public_5ed_blob": "355226c84398824db9e21ba6deaa9dc960f3ce7f",
+  "tests_executed_in_refused_attempt": 0,
+  "resolution": "Read all eleven exact public5ed Git blob objects without lazy fetch into the owned source snapshot; candidate caller/test bytes matched product files, then executed GREEN once. No contract/source verifier was edited."
+}

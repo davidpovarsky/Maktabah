@@ -1,0 +1,36 @@
+{
+  "schema": "otz-final05-editor-hanlin-preparation-evidence/1",
+  "product_commit": "90ec3551666a8b84785dfc777f2625c70dbaf1c6",
+  "files": {
+    "GREEN.json": {
+      "bytes": 6158,
+      "sha256": "ca59ba41500260a2a61881afc7c09afe8ff72e76a7621c75e33fc1c51e2d1dcf",
+      "git_blob": "ffa9ef5a7aef11a0c1a79ecf83aee2db833051c1"
+    },
+    "GREEN.log": {
+      "bytes": 9531,
+      "sha256": "300d5c0b4a7e1a280e3370f9b1a59619e3665cac3aad64de8717adc85d867d19",
+      "git_blob": "145e4a9d9a414e37b90e9ab81aeac4a274525cab"
+    },
+    "README.md": {
+      "bytes": 2654,
+      "sha256": "2125e9b166ab1eaeb0c76221b21bf7776d20918bb2ac83a78b23a752cec86774",
+      "git_blob": "3e7972bda429669d0e2fe98221c93483c50583ab"
+    },
+    "RED.json": {
+      "bytes": 2991,
+      "sha256": "55eebc6cd3807e6c60c349d5d38c6553c36cc1857974fc6149a356f068172ef2",
+      "git_blob": "dfe8ecf19eb914b4f6a22bfe1ecae6ad43499cf6"
+    },
+    "RED.log": {
+      "bytes": 7650,
+      "sha256": "c3965aad5cd765ea4b72033c2d75efef0837ce3a12815566e816df55f27db2fc",
+      "git_blob": "b137d0aa0d653edb093a9d51bfa482ea69dc0c81"
+    },
+    "STAGING-REFUSAL.json": {
+      "bytes": 639,
+      "sha256": "0f15d2ea20eb7392827a762fa7dfeaa0c55920a859cafcfa0273d20b1df9e185",
+      "git_blob": "7faa1dbe9bc0eb81a061bf748b22b5c3aba1e32e"
+    }
+  }
+}
