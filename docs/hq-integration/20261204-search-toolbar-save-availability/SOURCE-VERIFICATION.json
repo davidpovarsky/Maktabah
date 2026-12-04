@@ -1,0 +1,80 @@
+{
+  "at": "2026-12-04T20:25:23.419325+00:00",
+  "base": "6d5f7cd5bbe7bb406438a17af88c60caec6a9152",
+  "branch": "otz/completion-search-toolbar-save-availability-20261204",
+  "source_path": "Source/Features/Search/iOS/SearchComponents.swift",
+  "before_sha256": "61abb04cafb4cd0daaa0aaa99724a93ffad7d5aa0e5f454ddfa5f7318fab2c8b",
+  "after_sha256": "85620f580f9370645008a1d495c9bcd0cfe43a7f21070c0809f3420e47fc4a35",
+  "before_blob": "505eb9ff52842307b8b800a0cd207e151e6416bf",
+  "after_blob": "3c0da17d1b09adac827b35859940fcfbdc575b77",
+  "before_bytes": 37364,
+  "after_bytes": 37388,
+  "only_change": {
+    "before": "if !viewModel.results.isEmpty && canSaveResults {",
+    "after": "if !viewModel.results.isEmpty && canSaveResults && onSaveResults != nil {"
+  },
+  "whole_file_inverse": true,
+  "diff_numstat": "1/1",
+  "diff_check_exit": 0,
+  "product_patch_sha256": "f120d4c6f4dc0062fff2c7f614f34783e40711affce06324864f1a45c1a4429f",
+  "new_reader_scope_read": {
+    "path": "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-reader-book-annotation-delete-20261204",
+    "exit": 0,
+    "index": "100644 505eb9ff52842307b8b800a0cd207e151e6416bf 0\tSource/Features/Search/iOS/SearchComponents.swift\n",
+    "stderr": "",
+    "physical_exists": false
+  },
+  "syntax": {
+    "status": "EXECUTED_PASS",
+    "scope": "Linux Swift frontend syntax parsing only; no Apple SDK typecheck or UI/runtime acceptance",
+    "compiler": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+    "resolved_compiler": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift-driver",
+    "compiler_sha256": "af1677fded5375ea13562c192426a847958228870ba4a26648d7f79086da835e",
+    "platform": "Linux-7.0.0-1018-gcp-x86_64-with-glibc2.39",
+    "commands": [
+      {
+        "label": "version",
+        "argv": [
+          "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+          "--version"
+        ],
+        "exit": 0,
+        "duration_s": 0.9869351387023926,
+        "stdout_sha256": "5795b7899972e970dc6ab30bfb7bcedffd3a947b80f839df0e5c4cf3e7bd1193",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 75,
+        "stderr_bytes": 0
+      },
+      {
+        "label": "parse",
+        "argv": [
+          "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+          "-frontend",
+          "-parse",
+          "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-search-toolbar-save-availability-20261204/Source/Features/Search/iOS/SearchComponents.swift"
+        ],
+        "exit": 0,
+        "duration_s": 0.08428812026977539,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 0,
+        "stderr_bytes": 0
+      }
+    ]
+  },
+  "native_tests": "NOT_RUN; no new boolean/mirror/native suite per allocation",
+  "ui_acceptance": "NOT_RUN; source-grounded visibility correction only",
+  "status": "1 .M N... 100644 100644 100644 505eb9ff52842307b8b800a0cd207e151e6416bf 505eb9ff52842307b8b800a0cd207e151e6416bf Source/Features/Search/iOS/SearchComponents.swift\n",
+  "original_source_verification_sha256": "3d55ae78d778ca47a486c3dbee586102a451e79e16915a9ea14551b67465e9f4",
+  "whole_staged_whitespace_check": {
+    "argv": [
+      "diff",
+      "--cached",
+      "--check"
+    ],
+    "exit": 2,
+    "stdout": "docs/hq-integration/20261204-search-toolbar-save-availability/PRODUCT.patch:8: trailing whitespace.\n+ \n",
+    "stderr": ""
+  },
+  "whitespace_classification": "Product file passes. Whole staged tree reports one authentic unified-diff blank-context space in PRODUCT.patch; the raw patch is intentionally preserved, not described as whitespace-clean."
+}

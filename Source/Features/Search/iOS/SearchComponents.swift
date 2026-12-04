@@ -631,7 +631,7 @@ struct SearchToolbar: ToolbarContent {
                     }
                 }
 
-                if !viewModel.results.isEmpty && canSaveResults {
+                if !viewModel.results.isEmpty && canSaveResults && onSaveResults != nil {
                     Button(action: { onSaveResults?() }) {
                         Label("Save Results", systemImage: "pencil.line")
                     }

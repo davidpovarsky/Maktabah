@@ -1,0 +1,13 @@
+diff --git a/Source/Features/Search/iOS/SearchComponents.swift b/Source/Features/Search/iOS/SearchComponents.swift
+index 505eb9f..3c0da17 100644
+--- a/Source/Features/Search/iOS/SearchComponents.swift
++++ b/Source/Features/Search/iOS/SearchComponents.swift
+@@ -631,7 +631,7 @@ struct SearchToolbar: ToolbarContent {
+                     }
+                 }
+ 
+-                if !viewModel.results.isEmpty && canSaveResults {
++                if !viewModel.results.isEmpty && canSaveResults && onSaveResults != nil {
+                     Button(action: { onSaveResults?() }) {
+                         Label("Save Results", systemImage: "pencil.line")
+                     }
