@@ -1,0 +1,9 @@
+{
+  "source_test_exit": 0,
+  "source_test_stdout": "",
+  "source_test_stderr": "",
+  "all_evidence_exit": 2,
+  "all_evidence_stdout": "docs/hq-integration/20261204-reader-navigation-limits/PRODUCT.patch:13: trailing whitespace.\n+ \ndocs/hq-integration/20261204-reader-navigation-limits/PRODUCT.patch:18: trailing whitespace.\n+ \ndocs/hq-integration/20261204-reader-navigation-limits/PRODUCT.patch:24: trailing whitespace.\n+ \n",
+  "all_evidence_stderr": "",
+  "qualification": "Original raw PRODUCT.patch context whitespace retained; production and new runner check clean."
+}

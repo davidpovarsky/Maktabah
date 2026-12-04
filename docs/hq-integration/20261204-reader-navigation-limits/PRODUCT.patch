@@ -1,0 +1,48 @@
+--- a/Source/Features/Reader/ViewModel/Extensions/Reader+Navigation.swift
++++ b/Source/Features/Reader/ViewModel/Extensions/Reader+Navigation.swift
+@@ -101,20 +101,42 @@
+         guard currentBook?.backendLocator == nil else { return }
+         guard let part = currentPart, let book = currentBook else { return }
+         let bkid = String(book.id)
++        let connection = bookConnection
++        let database = connection.db
++        let archive = connection.currentArchiveId
++        let backend = BackendCoordinator.shared.activeBackendID
++        let backendGeneration = BackendCoordinator.shared.generation
++        let adapterEnabled = OtzariaBookConnectionAdapter.isEnabled
+ 
+         Task.detached { [weak self] in
+             guard let self else { return }
+-            let total = await self.bookConnection.getTotalParts(bkid: bkid)
++            let total = connection.getTotalParts(bkid: bkid)
+ 
+             let juz = part < 1 ? 1 : part
+-            let minPg = await self.bookConnection.getMinPagesInPart(bkid: bkid, part: juz)
+-            let maxPg = await self.bookConnection.getPagesInPart(bkid: bkid, part: juz)
++            let minPg = connection.getMinPagesInPart(bkid: bkid, part: juz)
++            let maxPg = connection.getPagesInPart(bkid: bkid, part: juz)
+ 
+             await MainActor.run {
++                @MainActor func isCurrent() -> Bool {
++                    self.currentBook === book
++                        && self.currentBook?.backendLocator == nil
++                        && self.currentPart == part
++                        && self.bookConnection === connection
++                        && connection.db === database
++                        && connection.currentArchiveId == archive
++                        && BackendCoordinator.shared.activeBackendID == backend
++                        && BackendCoordinator.shared.generation == backendGeneration
++                        && OtzariaBookConnectionAdapter.isEnabled == adapterEnabled
++                }
++                // An observed write can synchronously change the reader's source.
++                guard isCurrent() else { return }
+                 self.totalParts = total
++                guard isCurrent() else { return }
+                 self.minPageInPart = minPg
++                guard isCurrent() else { return }
+                 self.maxPageInPart = maxPg
+                 #if os(macOS)
++                guard isCurrent() else { return }
+                 self.onNavigationLimitsChanged?()
+                 #endif
+             }
