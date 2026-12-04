@@ -124,7 +124,7 @@ def main():
     swift = output / "OriginalDeleteChecks.swift"
     swift.write_text(complete)
     binary = output / "checks"
-    command = [args.swiftc, "-swift-version", "6", "-strict-concurrency=complete",
+    command = [args.swiftc, "-parse-as-library", "-swift-version", "6", "-strict-concurrency=complete",
                "-warnings-as-errors", "-module-cache-path", str(output / "module-cache"),
                str(swift), "-o", str(binary)]
     sha = lambda data: hashlib.sha256(data).hexdigest()
