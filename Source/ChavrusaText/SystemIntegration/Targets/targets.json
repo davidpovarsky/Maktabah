@@ -53,10 +53,12 @@
     "Source/ChavrusaText/SystemIntegration/Snippets/MaktabahPassageAnswerSnippet.swift",
     "Source/ChavrusaText/SystemIntegration/Hanlin/Configuration/MaktabahHanlinConnectionLifecycle.swift",
     "Source/Core/TextProcessing/SourceTextIdentity.swift",
-    "Source/Otzaria/Storage/ITorahAppGroupIdentifiers.swift"
+    "Source/Otzaria/Storage/ITorahAppGroupIdentifiers.swift",
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinSharedAccountConnection.swift"
   ],
   "appResources": [
-    "Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings"
+    "Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings",
+    "Source/ChavrusaText/HanlinHostAdapter/ITorahSharedAccounts.xcstrings"
   ],
   "inheritMembership": [
     {
@@ -427,5 +429,27 @@
   ],
   "appPackages": [
     "HanlinScriptExtensions"
+  ],
+  "hostRemotePackages": [
+    {
+      "repositoryURL": "https://github.com/davidpovarsky/Settings-iOS.git",
+      "revision": "43824c32b71f11fa0f4052f57c745a78d3030baa",
+      "products": [
+        {
+          "name": "SharedSettingsKit",
+          "targets": [
+            "Maktabah-iOS",
+            "Maktabah-iOSNativeTests"
+          ]
+        },
+        {
+          "name": "ITorahSharedAccountAdapter",
+          "targets": [
+            "Maktabah-iOS",
+            "Maktabah-iOSNativeTests"
+          ]
+        }
+      ]
+    }
   ]
 }

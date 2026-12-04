@@ -1,0 +1,131 @@
+{
+  "schema": "otz-final03-sharedsettings-native-project/1",
+  "source": "78a0b0b6ae19ee15ad838f9a6834538540eae3be",
+  "started_utc": "2026-12-03T23:47:02.954717+00:00",
+  "host": "macOS-27.0-arm64-arm-64bit",
+  "status": "ACTUAL_MAC_PLUTIL_AND_CHANGED_PACKAGE_SCOPE_PASS",
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/plutil",
+        "-lint",
+        "/Users/m1/builds/otz-final03-native-20261203/sharedsettings-registration-78a0/project.pbxproj"
+      ],
+      "exit": 0,
+      "seconds": 0.08661625000000006,
+      "stderr": "",
+      "stdout_sha256": "93cdd48c080373f416547b15184a1a0abf58112a022008f118aa14feff4263d2"
+    },
+    {
+      "argv": [
+        "/usr/bin/plutil",
+        "-convert",
+        "json",
+        "-o",
+        "-",
+        "/Users/m1/builds/otz-final03-native-20261203/sharedsettings-registration-78a0/project.pbxproj"
+      ],
+      "exit": 0,
+      "seconds": 0.05561445799999998,
+      "stderr": "",
+      "stdout_sha256": "60f90f2ad346c3b697d5ae6a220590a1c626b8f99133b3fc5ed1e3511a7463c3"
+    }
+  ],
+  "native_tests_executed": 0,
+  "app_compilations": 0,
+  "signed_product_acceptance": false,
+  "capacity": {
+    "free_bytes": 75025289216,
+    "load": [
+      84.0986328125,
+      168.22216796875,
+      236.07177734375
+    ]
+  },
+  "pbx": {
+    "bytes": 1057857,
+    "sha256": "288329ff2f12306b80a318f29e836f599d26f496494827de24a5d546fe0db04b",
+    "url": "https://raw.githubusercontent.com/davidpovarsky/Maktabah/78a0b0b6ae19ee15ad838f9a6834538540eae3be/Maktabah.xcodeproj/project.pbxproj"
+  },
+  "package": {
+    "id": "4A9FE1115BECC35F51ABA805",
+    "definition": {
+      "isa": "XCRemoteSwiftPackageReference",
+      "repositoryURL": "https://github.com/davidpovarsky/Settings-iOS.git",
+      "requirement": {
+        "kind": "revision",
+        "revision": "43824c32b71f11fa0f4052f57c745a78d3030baa"
+      }
+    },
+    "products": {
+      "2A4EBC625635F18DBEF5237E": "SharedSettingsKit",
+      "5FE622D5A3957B9B0FA303C8": "ITorahSharedAccountAdapter",
+      "76FB0E6370D7429026C9775B": "ITorahSharedAccountAdapter",
+      "70AE743D70C12B798B68F8A9": "SharedSettingsKit"
+    },
+    "target_coverage": {
+      "Maktabah-iOSUITests": {
+        "products": [],
+        "linked_frameworks": []
+      },
+      "MaktabahTests": {
+        "products": [],
+        "linked_frameworks": []
+      },
+      "Maktabah-iOSNativeTests": {
+        "products": [
+          "ITorahSharedAccountAdapter",
+          "SharedSettingsKit"
+        ],
+        "linked_frameworks": [
+          "ITorahSharedAccountAdapter",
+          "SharedSettingsKit"
+        ]
+      },
+      "MaktabahAction": {
+        "products": [],
+        "linked_frameworks": []
+      },
+      "Maktabah": {
+        "products": [],
+        "linked_frameworks": []
+      },
+      "MaktabahShare": {
+        "products": [],
+        "linked_frameworks": []
+      },
+      "MaktabahSpotlightPreview": {
+        "products": [],
+        "linked_frameworks": []
+      },
+      "MaktabahSystemIntents": {
+        "products": [],
+        "linked_frameworks": []
+      },
+      "MaktabahWidgetExtension": {
+        "products": [],
+        "linked_frameworks": []
+      },
+      "Maktabah-iOS": {
+        "products": [
+          "ITorahSharedAccountAdapter",
+          "SharedSettingsKit"
+        ],
+        "linked_frameworks": [
+          "ITorahSharedAccountAdapter",
+          "SharedSettingsKit"
+        ]
+      },
+      "Maktabah-Direct": {
+        "products": [],
+        "linked_frameworks": []
+      }
+    }
+  },
+  "limits": [
+    "No package resolution, Apple compilation, native test execution, signed products or runtime keychain acceptance",
+    "Five inherited byte-identical duplicate PBX declarations are unchanged in source; no new duplicates introduced",
+    "Registration must integrate with original PR32 source/resource/test/form/signing successor"
+  ],
+  "finished_utc": "2026-12-03T23:47:03.802190+00:00"
+}

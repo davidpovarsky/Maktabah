@@ -111,8 +111,46 @@ def package(p,name,product_name,package_id):
          "productName = " + q(product_name) + ";"])
     put(p,"PBXBuildFile",build,product_name + " in Frameworks",
         ["isa = PBXBuildFile;","productRef = " + product + " /* " + product_name + " */;"])
+    target = p.block(target_id)
+    if not re.search(r"\bpackageProductDependencies = \(", target.group()):
+        # Original synchronized native-test targets have no products until the
+        # first explicitly admitted package. Preserve the rest of their graph.
+        anchor = "\t\t\tproductName = "
+        if target.group().count(anchor) != 1:
+            raise ValueError("Package target has no unique product-name anchor: " + name)
+        value = target.group().replace(anchor,
+            "\t\t\tpackageProductDependencies = (\n\t\t\t);\n" + anchor, 1)
+        p.text = p.text[:target.start()] + value + p.text[target.end():]
     p.append(target_id,"packageProductDependencies",product + " /* " + product_name + " */,")
     p.append(phase,"files",build + " /* " + product_name + " in Frameworks */,")
+
+def host_remote_package(p, project_id, definition):
+    """Register an original revision-pinned package in the iOS host/test only."""
+    repository = definition["repositoryURL"]
+    revision = definition["revision"]
+    if (not re.fullmatch(r"https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\.git", repository)
+            or not re.fullmatch(r"[0-9a-f]{40}", revision)):
+        raise ValueError("Host package requires an exact original GitHub revision")
+    identifier = p.identifier("remote-package:" + repository)
+    existing = re.findall(r'(?ms)^\t\t([A-F0-9]{24}) /\* [^\n]* \*/ = \{\n'
+        r'\t\t\tisa = XCRemoteSwiftPackageReference;\n'
+        r'\t\t\trepositoryURL = "' + re.escape(repository) + r'";', p.text)
+    if any(candidate != identifier for candidate in existing):
+        raise ValueError("Original host package already has another project owner: " + repository)
+    name = repository.rsplit("/", 1)[1].removesuffix(".git")
+    put(p, "XCRemoteSwiftPackageReference", identifier, 'XCRemoteSwiftPackageReference "' + name + '"',
+        ["isa = XCRemoteSwiftPackageReference;", "repositoryURL = " + q(repository) + ";",
+         "requirement = {", "\tkind = revision;", "\trevision = " + revision + ";", "};"])
+    p.append(project_id, "packageReferences", identifier + ' /* ' + name + ' */,')
+    for product in definition["products"]:
+        name = product["name"]
+        if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", name):
+            raise ValueError("Invalid original host package product: " + name)
+        targets = product["targets"]
+        if not targets or not set(targets) <= {"Maktabah-iOS", "Maktabah-iOSNativeTests"}:
+            raise ValueError("Host package cannot enter an extension or another platform")
+        for target in targets:
+            package(p, target, name, identifier)
 
 def create(p,root,d,app_id,project_id,products):
     name,kind = d["name"],d["kind"]
@@ -250,6 +288,8 @@ def main():
               "HanlinChatUI":"7ACD0375437AEDE1033DEFB5",
               "HanlinPresentationKit":"7ACD0375437AEDE1033DEFB5"}
     package(p,"Maktabah-iOS","MaktabahBackgroundCore",background)
+    for definition in manifest.get("hostRemotePackages", []):
+        host_remote_package(p, project_id, definition)
     for name in manifest.get("appPackages", []): package(p,"Maktabah-iOS",name,packages[name])
     for relative in manifest["appSources"]: member(p,root,"Maktabah-iOS",relative,"Sources")
     retired_resources = manifest.get("retiredAppResources", [])

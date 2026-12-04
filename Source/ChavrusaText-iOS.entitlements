@@ -29,5 +29,10 @@
 		<string>group.com.davidpovarsky.itorah</string>
 		<string>group.com.itorah.shared</string>
 	</array>
+	<key>keychain-access-groups</key>
+	<array>
+		<string>$(AppIdentifierPrefix)$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+		<string>$(AppIdentifierPrefix)com.itorah.shared.credentials</string>
+	</array>
 </dict>
 </plist>

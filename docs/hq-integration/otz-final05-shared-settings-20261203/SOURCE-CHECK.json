@@ -1,0 +1,60 @@
+{
+  "AppleTypecheck": "NOT_RUN",
+  "arguments": [
+    "-frontend",
+    "-parse"
+  ],
+  "compiler": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+  "diffCheck": {
+    "returncode": 0,
+    "stderr": "",
+    "stdout": ""
+  },
+  "localProductCommit": "11f251212e7751a48fc8d690f26f7d5afb94c679",
+  "nativeTestsExecuted": 0,
+  "plists": {
+    "appGroups": [
+      "group.com.davidpovarsky.chavrusatext",
+      "group.com.davidpovarsky.itorah",
+      "group.com.itorah.shared"
+    ],
+    "keychainGroups": [
+      "$(AppIdentifierPrefix)$(PRODUCT_BUNDLE_IDENTIFIER)",
+      "$(AppIdentifierPrefix)com.itorah.shared.credentials"
+    ],
+    "parse": "PASS",
+    "sharedInfo": "$(AppIdentifierPrefix)com.itorah.shared.credentials"
+  },
+  "productCommit": "d2a8b7fd7429e1e116bdb0a12cb3b63d80a8c350",
+  "purpose": "Syntax and configuration parsing only; original eight native tests retained, not executed.",
+  "schema": "otz-final05-original-shared-settings-source-check/1",
+  "signedCapabilities": "NOT_RUN",
+  "syntax": [
+    {
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift",
+      "returncode": 0,
+      "scope": "SYNTAX_ONLY",
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinSharedAccountConnection.swift",
+      "returncode": 0,
+      "scope": "SYNTAX_ONLY",
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "path": "Maktabah-iOSNativeTests/OtzariaHanlinSharedAccountConnectionTests.swift",
+      "returncode": 0,
+      "scope": "SYNTAX_ONLY",
+      "stderr": "",
+      "stdout": ""
+    }
+  ],
+  "translations": {
+    "allHebrew": true,
+    "count": 19,
+    "sourceLanguage": "en"
+  }
+}
