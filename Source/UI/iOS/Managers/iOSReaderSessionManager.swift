@@ -71,10 +71,9 @@ final class iOSReaderSessionManager: @unchecked Sendable {
             do {
                 let data = try Data(contentsOf: sessionFileURL)
                 let session = try JSONDecoder().decode(iOSReaderSession.self, from: data)
-                if !session.tabs.isEmpty {
-                    Logger.reader.info("Loaded iOS reader session with \(session.tabs.count) tabs.")
-                    return session
-                }
+                // A valid empty session preserves an intentional close-all.
+                Logger.reader.info("Loaded iOS reader session with \(session.tabs.count) tabs.")
+                return session
             } catch {
                 Logger.reader.error("Failed to decode iOS reader session: \(error.localizedDescription, privacy: .public)")
             }
