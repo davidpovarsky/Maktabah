@@ -36,6 +36,70 @@ def module(name):
     return runpy.run_path(str(ROOT / "Scripts/CI" / name))
 
 
+CORE_BRIDGE_CASES = (
+    "SystemIntegrationRuntimeInputTests/testCoreAdmittedOriginalBridgeReadAndPublicationFence",
+    "SystemIntegrationRuntimeInputTests/testCoreAdmittedOriginalBridgeErrorDrainsBorrowedHandle",
+    "SystemIntegrationRuntimeInputTests/testCoreAdmittedOriginalBridgeCancellationDrainsBorrowedHandle",
+    "SystemIntegrationRuntimeInputTests/testCoreAdmittedOriginalBridgeResetDrainsBorrowedHandle",
+    "SystemIntegrationRuntimeInputTests/testCoreAdmittedOriginalBridgeDrainsEarlierLegacyBorrow",
+    "SystemIntegrationRuntimeInputTests/testCoreAdmittedOriginalBridgeCoreFailureReleasesReservation",
+    "SystemIntegrationRuntimeInputTests/testCoreAdmittedOriginalEarlyRejectionRetiresBeforeLeaseRelease",
+    "SystemIntegrationRuntimeInputTests/testCoreScopedOriginalZayitProviderBetweenVisiblePages",
+    "SystemIntegrationRuntimeInputTests/testCoreAdmittedOriginalPreparedGlobalSearchRetiresEngine",
+)
+CORE_BRIDGE_SOURCE = "Maktabah-iOSNativeTests/SystemIntegrationRuntimeInputTests.swift"
+CORE_BRIDGE_SOURCE_SHA256 = "0d5e0b498d87361425d14459def6cfb3c04c5d8e272b58b1df6b93186ec4b760"
+CORE_GROUP = "group.com.davidpovarsky.itorah"
+
+
+def core_bridge_selection(root):
+    root = Path(root)
+    require(digest(root / CORE_BRIDGE_SOURCE) == CORE_BRIDGE_SOURCE_SHA256,
+            "Core bridge reuse requires the reviewed nine-method source, not an older hosted bundle")
+    declarations = module("verify-faithful-xctest.py")["validate_selections"](
+        list(CORE_BRIDGE_CASES), root / TARGET)
+    require(declarations["status"] == "DECLARATIONS_MATCH",
+            "The nine exact original App-host methods are absent: " + json.dumps(declarations, sort_keys=True))
+    return list(CORE_BRIDGE_CASES)
+
+
+def prepared_file_observation(path, *, metadata):
+    # Reuse G7's observed installation; never rehash the multi-GB corpus or
+    # implement Core validation here. The actual tests still acquire Core.
+    path = Path(path)
+    require(path.is_file() and not path.is_symlink() and path.resolve(strict=True) == path,
+            "Prepared native input is absent or redirected")
+    info = path.stat()
+    require(info.st_uid == os.getuid() and info.st_size > 0, "Prepared input has a different owner or is empty")
+    result = {"device": info.st_dev, "inode": info.st_ino, "bytes": info.st_size,
+              "mtime_ns": info.st_mtime_ns, "ctime_ns": info.st_ctime_ns}
+    if metadata:
+        require(info.st_size <= 4_000_000, "Original index/installation metadata is oversized")
+        result["sha256"] = digest(path)
+        after = path.stat()
+        require((after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns, after.st_ctime_ns)
+                == (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns),
+                "Prepared metadata changed during observation")
+    return result
+
+
+def original_host_image(app):
+    # Same complete installed-image comparison as the original System runner;
+    # only the OS container metadata is outside the built application.
+    app = Path(app)
+    result = {}
+    for path in sorted(app.rglob("*")):
+        relative = path.relative_to(app).as_posix()
+        if relative == ".com.apple.mobile_container_manager.metadata.plist":
+            continue
+        if path.is_symlink():
+            result[relative] = {"link": str(path.readlink())}
+        elif path.is_file():
+            result[relative] = {"bytes": path.stat().st_size, "sha256": digest(path)}
+    require(result and "Info.plist" in result, "Missing actual original host image")
+    return result
+
+
 SHARED_SETTINGS_CASES = (
     "OtzariaHanlinSharedAccountConnectionTests/testSharedModeNeverSelectsTheSettingsDefaultOrInvokesHostAutomatically",
     "OtzariaHanlinSharedAccountConnectionTests/testOnlyTheExplicitAccountEndpointModelAndKeyReachTheExistingHostCallback",
@@ -56,13 +120,20 @@ def shared_settings_selection(root):
     return list(SHARED_SETTINGS_CASES)
 
 
-def admit_shared_settings_bundle(root, context, app_inputs, native_run):
+def admit_shared_settings_bundle(root, context, app_inputs, native_run, *, origin="runtime27-hosted"):
     root = Path(root)
-    previous = root / "build/artifacts/runtime27-hosted"
+    require(origin in {"runtime27-hosted", "runtime27-hosted-build-only"}, "Unknown original hosted build origin")
+    previous = root / "build/artifacts" / origin
     result_path = previous / "RESULT.json"
     result = handoff.read_json(result_path)
     require(result.get("context") == context and result.get("owned_cleanup") == "PASS",
             "Reuse requires the completed original hosted owner's exact context and cleanup")
+    if origin == "runtime27-hosted-build-only":
+        require(result.get("status") == "ORIGINAL_HOSTED_TEST_BUILD_ONLY_PASS"
+                and result.get("build_hosted_only") is True
+                and result.get("native_cases_executed") == 0
+                and result.get("test_execution_status") == "NOT_RUN",
+                "The new build-only owner did not complete its genuine build and postchecks")
     builds = [row for row in result.get("commands", []) if row.get("label") == "build-real-hosted-tests"]
     require(len(builds) == 1 and builds[0].get("status") == "PASS" and builds[0].get("returncode") == 0,
             "The original owner has not completed the actual hosted test build")
@@ -87,13 +158,28 @@ def admit_shared_settings_bundle(root, context, app_inputs, native_run):
 
 
 class Producer:
-    def __init__(self, *, debug_admission=None, shared_settings=False):
+    def __init__(self, *, debug_admission=None, shared_settings=False, build_hosted_only=False,
+                 core_bridge_preparation=None, core_bridge_preparation_sha256=None):
         require(sys.platform == "darwin", "Execute only against actual Apple native products")
         require(not OUT.exists(), "Keep the previous hosted attempt and its raw results")
         self.shared_settings_cases = shared_settings_selection(ROOT) if shared_settings else []
+        self.core_bridge_cases = core_bridge_selection(ROOT) if core_bridge_preparation else []
+        self.core_bridge_preparation = core_bridge_preparation
+        self.core_bridge_preparation_sha256 = core_bridge_preparation_sha256
+        # Establish non-ownership before signal registration or attachment.
+        # No interruption may turn the supplied G7 UDID into our cleanup target.
+        self.owns_simulator = not bool(core_bridge_preparation)
+        self.build_hosted_only = build_hosted_only
+        require(sum((bool(core_bridge_preparation), shared_settings, build_hosted_only)) <= 1,
+                "Select one original hosted scope")
+        require(not build_hosted_only or debug_admission, "Build-only requires explicit original Debug admission")
         OUT.mkdir(parents=True)
         self.controller = runtime27_interruption.InterruptController().install()
         self.report = {"status": "FAIL", "native_ui_acceptance": False, "full_release_acceptance": False}
+        if self.core_bridge_cases:
+            self.report["core_bridge_postchecks"] = "NOT_VERIFIED"
+        if build_hosted_only:
+            self.report.update(build_hosted_only=True, native_cases_executed=0, test_execution_status="NOT_RUN")
         self.debug_admission = debug_admission
         if debug_admission is not None:
             self.report["debug_consumer_scope"] = module("runtime27-debug-consumer.py")["SCHEMA"]
@@ -201,8 +287,15 @@ class Producer:
         if MENU_COMMENTARY_CASE in cases:
             commentary = original_menu_commentary_input(ROOT, self.report.get("installed_corpus", {}))
             handoff.write_json(OUT / (label + "-commentary-source-input.json"), commentary)
+        core_input = {}
+        if self.core_bridge_cases:
+            require(label == "core-bridge" and list(cases) == list(CORE_BRIDGE_CASES),
+                    "Core bridge mode cannot execute another cohort")
+            core_input = {"core_bridge_run_id": self.report["core_bridge_run_id"],
+                          "core_bridge_source_sha": self.report["context"]["checkout_sha"]}
         projection = projected_test_run(original, destination, PRODUCTS, APP, str(uuid.uuid4()),
-                                        commentary_locator_json=commentary["locator_json"] if commentary else None)
+                                        commentary_locator_json=commentary["locator_json"] if commentary else None,
+                                        **core_input)
         handoff.write_json(OUT / (label + "-test-inputs.json"), projection)
         (OUT / destination.name).write_bytes(destination.read_bytes())
         result = OUT / (label + ".xcresult")
@@ -210,7 +303,7 @@ class Producer:
             "-destination", "platform=iOS Simulator,id=" + self.udid,
             "-parallel-testing-enabled", "NO", "-maximum-concurrent-test-simulator-destinations", "1",
             "-resultBundlePath", str(result), *["-only-testing:" + TARGET + "/" + case for case in cases]]
-        self.run(command, label + "-test", 1800 if label == "menus" else 600)
+        self.run(command, label + "-test", 1800 if label in {"menus", "core-bridge"} else 600)
         receipt = OUT / (label + "-verification.json")
         verify = [sys.executable, "Scripts/CI/verify-hosted-native-xctest.py", "--xcresult", str(result),
                   "--log", str(OUT / (label + "-test.log")), "--expected-device", self.udid, "--out", str(receipt)]
@@ -269,6 +362,131 @@ class Producer:
                 "Original app/UI/native test products changed during SharedSettings8")
         self.report.update(status="ORIGINAL_HOSTED_SHARED_SETTINGS8_PASS", native_cases_executed=8)
 
+    def core_bridge_preparation_document(self, context):
+        # The exact handoff digest is an explicit Root/G7 operator input, not
+        # a self-asserted device selector. G7 records its fresh original device
+        # and preparation observations; this lane never creates or prepares it.
+        proof = module("runtime27-debug-consumer.py")["owned"](
+            ROOT, self.core_bridge_preparation, "build/artifacts/runtime27-core-bridge-preparation/")
+        require(proof.is_file() and not proof.is_symlink()
+                and proof.stat().st_uid == os.getuid() and proof.stat().st_size <= 1_000_000
+                and digest(proof) == self.core_bridge_preparation_sha256,
+                "Require the exact operator-pinned G7 preparation handoff")
+        prepared = handoff.read_json(proof)
+        require(set(prepared) == {"schema", "execution_owner", "owner_run_id", "source_sha", "runtime",
+                "simulator_udid", "hosted_build_origin", "hosted_build", "test_source", "profile", "app_group",
+                "inputs", "original_observations"}
+                and prepared["schema"] == "otzaria.core-bridge9.prepared-device/1"
+                and prepared["execution_owner"] == "MAIN_SESSION/G7"
+                and prepared["source_sha"] == context["checkout_sha"]
+                and prepared["runtime"] == context["runtime"] and prepared["profile"] == "production"
+                and prepared["hosted_build_origin"] in {"runtime27-hosted", "runtime27-hosted-build-only"}
+                and prepared["hosted_build"] == evidence(
+                    ROOT / "build/artifacts" / prepared["hosted_build_origin"] / "hosted-build-receipt.json")
+                and prepared["test_source"] == evidence(ROOT / CORE_BRIDGE_SOURCE),
+                "G7 preparation is not for the exact admitted source, native bundle and runtime")
+        require(str(uuid.UUID(prepared["owner_run_id"])) == prepared["owner_run_id"],
+                "G7 observation requires its exact owner run")
+        udid = prepared["simulator_udid"]
+        require(str(uuid.UUID(udid)).upper() == udid, "Noncanonical prepared device UUID")
+        # Both G7 authority and actual current ownership are necessary; an
+        # arbitrary UDID or a historic installer PASS grants neither.
+        observations = prepared["original_observations"]
+        require(set(observations) == {"device", "core", "tantivy"},
+                "Require G7's real ownership and both original prepared-input observations")
+        for record in observations.values():
+            require(set(record) == {"path", "relativePath", "bytes", "sha256"}, "Malformed original G7 observation identity")
+            path = module("runtime27-debug-consumer.py")["owned"](ROOT, record["path"], "build/artifacts/")
+            require(path != proof and path.is_file() and not path.is_symlink()
+                    and path.stat().st_uid == os.getuid() and path.stat().st_size <= 16_000_000
+                    and record == {"path": record["path"], **evidence(path)},
+                    "Original G7 observation is missing, changed, aliased or belongs to another workspace")
+        return proof, prepared
+
+    def admit_prepared_core_bridge_device(self, context, *, after=False):
+        proof, prepared = self.core_bridge_preparation_document(context)
+        udid = prepared["simulator_udid"]
+        require(self.owns_simulator is False, "Borrowed device must never acquire cleanup ownership")
+        label = "after" if after else "before"
+        devices = json.loads(self.run(["xcrun", "simctl", "list", "devices", "-j"],
+                                     "prepared-devices-" + label, 60))["devices"]
+        matches = [(runtime, row) for runtime, rows in devices.items() for row in rows if row.get("udid") == udid]
+        require(len(matches) == 1 and matches[0][0] == context["runtime"]["identifier"]
+                and matches[0][1].get("state") == "Booted" and matches[0][1].get("isAvailable") is True,
+                "The exact G7-owned SDK-matched prepared device is not uniquely booted")
+        data = Path(matches[0][1]["dataPath"])
+        require(data == Path.home() / "Library/Developer/CoreSimulator/Devices" / udid / "data"
+                and data.resolve(strict=True) == data and data.stat().st_uid == os.getuid(),
+                "Prepared simulator belongs to a different OS user or data root")
+        resolved = {}
+        for kind in ("app", CORE_GROUP):
+            path = Path(self.run(["xcrun", "simctl", "get_app_container", udid, BUNDLE, kind],
+                                "prepared-container-" + kind + "-" + label, 60).strip())
+            require(path.is_dir() and path.resolve(strict=True) == path and path.is_relative_to(data)
+                    and path.stat().st_uid == os.getuid(), "Prepared native container is foreign or redirected")
+            resolved[kind] = path
+        require(str(resolved[CORE_GROUP]) == prepared["app_group"]
+                and original_host_image(resolved["app"]) == original_host_image(APP),
+                "Actual installed host/native-bundle image or Core App Group differs")
+        canonical = {
+            "database": "Otzaria/seforim.db",
+            "database_manifest": "Otzaria/seforim-installation.json",
+            "lexical": "Otzaria/SearchResources/lexical.db",
+            "zayit_manifest": "Otzaria/Zayit/zayit-installation.json",
+            "zayit_metadata": "Otzaria/Zayit/zayit-search-index/zayit-index-metadata.json",
+            "zayit_meta": "Otzaria/Zayit/zayit-search-index/meta.json",
+        }
+        tantivy = {"tantivy_meta": "meta.json", "tantivy_identity": "otzaria_search_identity.json",
+                   "tantivy_manifest": "otzaria_prebuilt_installation.json"}
+        require(set(prepared["inputs"]) == set(canonical) | set(tantivy),
+                "Missing real Core/lexical/Zayit/Tantivy preparation inputs")
+        parents = set()
+        for role, row in prepared["inputs"].items():
+            require(set(row) == {"path", "observation"}, "Unknown prepared-input fields")
+            path = Path(row["path"])
+            require(path.is_relative_to(data), "Prepared input is outside the actual G7 device")
+            if role in canonical:
+                require(path == resolved[CORE_GROUP] / canonical[role], "Noncanonical Core input")
+            else:
+                require(path.name == tantivy[role] and path.parent.name == "managed-library",
+                        "Require the original managed Tantivy input observation")
+                parents.add(path.parent)
+            require(row["observation"] == prepared_file_observation(path, metadata=role not in {"database", "lexical"}),
+                    "G7 preparation observation is stale: " + role)
+        require(len(parents) == 1, "Tantivy inputs do not belong to the same original managed index")
+        self.udid = udid
+        self.report["device"] = {"udid": udid, "owned": False, "execution_owner": "MAIN_SESSION/G7",
+                                "runtime": context["runtime"], "cleanup": "RETAIN_FOR_ORIGINAL_OWNER"}
+        self.report["core_bridge_preparation_" + label] = evidence(proof)
+
+    def execute_core_bridge(self, context, debug, before, original_ui, ui_bytes):
+        require(debug is not None, "Core bridge reuse requires explicit original Debug admission")
+        candidates = list(PRODUCTS.glob(TARGET + "_iphonesimulator*-arm64.xctestrun"))
+        require(len(candidates) == 1, "Require the original Xcode-generated hosted test run")
+        _, prepared = self.core_bridge_preparation_document(context)
+        self.report["original_bundle_reuse"] = admit_shared_settings_bundle(
+            ROOT, context, before, candidates[0], origin=prepared["hosted_build_origin"])
+        products_before = debug["product_fingerprint"](ROOT)
+        self.admit_prepared_core_bridge_device(context)
+        self.report["core_bridge_run_id"] = str(uuid.uuid4())
+        receipt = self.test(candidates[0], "core-bridge", self.core_bridge_cases)
+        observed = module("verify-hosted-native-xctest.py")["verify_receipt"](receipt)
+        require(observed["executed_total"] == len(CORE_BRIDGE_CASES)
+                and set(observed["cases"]) == set(CORE_BRIDGE_CASES)
+                and observed["required_hosted_cases"] == sorted(CORE_BRIDGE_CASES),
+                "Execute exactly the nine original App-host cases with the unchanged zero-skip verifier")
+        self.admit_prepared_core_bridge_device(context, after=True)
+        self.report["sdk_after"] = debug["verify_debug_sdk"](
+            ROOT, self.debug_admission, OUT / "debug-sdk-after", after_ui=True,
+            before_verification=self.report["sdk_before"])[2]
+        require(debug["debug_context"](ROOT, self.debug_admission) == context
+                and immutable_app_inputs(APP) == before and original_ui.read_bytes() == ui_bytes
+                and debug["product_fingerprint"](ROOT) == products_before,
+                "Original source/toolchain/SDK/app/UI/native products changed during Core bridge acceptance")
+        self.report.update(status="ORIGINAL_HOSTED_CORE_BRIDGE9_PASS", native_cases_executed=9,
+                           core_bridge_postchecks="PASS",
+                           core_bridge_cases=list(CORE_BRIDGE_CASES), core_bridge_verification=evidence(receipt))
+
     def execute(self):
         debug = module("runtime27-debug-consumer.py") if self.debug_admission is not None else None
         context = (debug["debug_context"](ROOT, self.debug_admission) if debug is not None else handoff.context(ROOT))
@@ -290,11 +508,16 @@ class Producer:
         self.run(["codesign", "--verify", "--deep", "--strict", str(APP)], "verify-original-app-signature", 120)
         before_entitlements = self.app_entitlements("original-app-entitlements")
         before = immutable_app_inputs(APP)
+        if self.build_hosted_only:
+            self.report["hosted_immutable_before"] = debug["hosted_product_fingerprint"](ROOT)
         executable = APP / plistlib.loads((APP / "Info.plist").read_bytes())["CFBundleExecutable"]
         self.report["original_signed_app_executable_sha256"] = digest(executable)
         original_ui = list(PRODUCTS.glob("Maktabah-iOS_iphonesimulator*-arm64.xctestrun"))
         require(len(original_ui) == 1, "Require the unchanged original native UI test-run file")
         ui_bytes = original_ui[0].read_bytes()
+        if self.core_bridge_cases:
+            self.execute_core_bridge(context, debug, before, original_ui[0], ui_bytes)
+            return
         if self.shared_settings_cases:
             self.execute_shared_settings(context, debug, before, original_ui[0], ui_bytes)
             return
@@ -319,6 +542,19 @@ class Producer:
         self.restore_project()
         candidates = list(PRODUCTS.glob(TARGET + "_iphonesimulator*-arm64.xctestrun"))
         require(len(candidates) == 1, "Require the actual Xcode-generated native-test scheme product")
+        if self.build_hosted_only:
+            require(debug is not None, "Build-only requires the original Debug source/SDK route")
+            self.report["sdk_after"] = debug["verify_debug_sdk"](
+                ROOT, self.debug_admission, OUT / "debug-sdk-after", after_ui=True,
+                before_verification=self.report["sdk_before"])[2]
+            require(debug["debug_context"](ROOT, self.debug_admission) == context
+                    and immutable_app_inputs(APP) == before and original_ui[0].read_bytes() == ui_bytes,
+                    "Original source/toolchain/SDK/app/UI inputs changed during the native build")
+            self.report["hosted_immutable_after"] = debug["hosted_product_fingerprint"](ROOT)
+            require(self.report["hosted_immutable_after"] == self.report["hosted_immutable_before"],
+                    "Original hosted build changed the App/UI Runner products before receipt publication")
+        # The explicit build-only stage publishes success only after all of its
+        # real build/postchecks; the default producer keeps its original order.
         build_receipt = {"status": "ORIGINAL_HOSTED_TEST_BUILD_PASS", "source_sha": context["checkout_sha"],
             "original_app_inputs": before, "original_ui_xctestrun_unchanged": True,
             "native_xctestrun": evidence(candidates[0]), "native_ui_acceptance": False,
@@ -326,6 +562,10 @@ class Producer:
             "main_jsbundle_sha256": digest(APP / "main.jsbundle")}
         handoff.write_json(OUT / "hosted-build-receipt.json", build_receipt)
         self.report["hosted_build_receipt"] = evidence(OUT / "hosted-build-receipt.json")
+        if self.build_hosted_only:
+            self.report.update(status="ORIGINAL_HOSTED_TEST_BUILD_ONLY_PASS",
+                               native_cases_executed=0, test_execution_status="NOT_RUN")
+            return
         self.create_simulator(context)
         self.install_production()
         menu_receipt = self.test(candidates[0], "menus", MENU_CASES)
@@ -382,7 +622,7 @@ class Producer:
         with self.controller.cleanup_scope():
             runtime27_interruption.run_isolated_cleanup_step("retain_original_capture", self.retain_capture, errors)
             runtime27_interruption.run_isolated_cleanup_step("restore_original_project", self.restore_project, errors)
-            if self.udid:
+            if self.udid and self.owns_simulator:
                 runtime27_interruption.run_isolated_cleanup_step("shutdown_owned_simulator", lambda: self.run(
                     [sys.executable, "Scripts/CI/shutdown-faithful-simulator.py", self.udid],
                     "shutdown-owned-simulator", 300, cleanup=True), errors)
@@ -401,7 +641,20 @@ def arguments(argv=None):
     parser.add_argument("--debug-admission")
     parser.add_argument("--shared-settings", action="store_true",
                         help="Reuse the original hosted test bundle and execute only SharedSettings8")
+    parser.add_argument("--build-hosted-only", action="store_true",
+                        help="G7-owned original native-bundle build only; no device, corpus or test execution")
+    parser.add_argument("--core-bridge", action="store_true", help="Only the reviewed nine App-host methods; no preparation")
+    parser.add_argument("--core-bridge-preparation")
+    parser.add_argument("--core-bridge-preparation-sha256")
     args = parser.parse_args(argv)
+    require(bool(args.core_bridge_preparation) == bool(args.core_bridge_preparation_sha256) == args.core_bridge
+            and sum((args.core_bridge, args.shared_settings, args.build_hosted_only)) <= 1,
+            "Core bridge requires only its explicit closed cohort and exact G7 preparation pair")
+    require(not args.core_bridge or (args.debug_admission
+            and re.fullmatch("[a-f0-9]{64}", args.core_bridge_preparation_sha256)),
+            "Core bridge reuse requires original Debug admission and the pinned G7 handoff")
+    require(not args.build_hosted_only or args.debug_admission,
+            "Build-only requires explicit original Debug admission")
     require(not args.shared_settings or args.debug_admission,
             "SharedSettings8 reuse requires explicit original Debug admission")
     return args
@@ -412,7 +665,14 @@ def main():
     args = arguments()
     if args.shared_settings:
         OUT = ROOT / "build/artifacts/runtime27-shared-settings"
-    producer = Producer(debug_admission=args.debug_admission, shared_settings=args.shared_settings)
+    if args.core_bridge:
+        OUT = ROOT / "build/artifacts/runtime27-core-bridge"
+    if args.build_hosted_only:
+        OUT = ROOT / "build/artifacts/runtime27-hosted-build-only"
+    producer = Producer(debug_admission=args.debug_admission, shared_settings=args.shared_settings,
+                        build_hosted_only=args.build_hosted_only,
+                        core_bridge_preparation=args.core_bridge_preparation,
+                        core_bridge_preparation_sha256=args.core_bridge_preparation_sha256)
     try:
         producer.execute()
     except BaseException as error:
@@ -423,6 +683,10 @@ def main():
     print(json.dumps({key: producer.report[key] for key in
         ["status", "native_ui_acceptance", "full_release_acceptance", "owned_cleanup"]}, indent=2))
     expected = "ORIGINAL_HOSTED_SHARED_SETTINGS8_PASS" if args.shared_settings else "ORIGINAL_HOSTED_MENUS_AND_SOURCE_INPUTS_PASS"
+    if args.core_bridge:
+        expected = "ORIGINAL_HOSTED_CORE_BRIDGE9_PASS"
+    if args.build_hosted_only:
+        expected = "ORIGINAL_HOSTED_TEST_BUILD_ONLY_PASS"
     return 0 if producer.report["status"] == expected else 1
 
 

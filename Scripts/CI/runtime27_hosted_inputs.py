@@ -187,7 +187,8 @@ def native_target(document):
     return target
 
 
-def projected_test_run(original, destination, products, app, namespace, *, commentary_locator_json=None):
+def projected_test_run(original, destination, products, app, namespace, *, commentary_locator_json=None,
+                       core_bridge_run_id=None, core_bridge_source_sha=None):
     original, destination, products, app = map(Path, (original, destination, products, app))
     require(str(uuid.UUID(namespace)) == namespace, "Require an exact fresh workspace namespace")
     require(original.parent == destination.parent == products and not destination.exists(),
@@ -211,6 +212,16 @@ def projected_test_run(original, destination, products, app, namespace, *, comme
     require("OTZARIA_SYSTEM_MENU_NATIVE_ACCEPTANCE" not in environment
             and MENU_COMMENTARY_ENV not in environment,
             "Unexpected inherited native acceptance override")
+    if core_bridge_run_id is not None or core_bridge_source_sha is not None:
+        require(isinstance(core_bridge_run_id, str) and str(uuid.UUID(core_bridge_run_id)) == core_bridge_run_id
+                and isinstance(core_bridge_source_sha, str)
+                and re.fullmatch("[a-f0-9]{40}", core_bridge_source_sha),
+                "Core bridge projection requires both the exact run UUID and admitted source SHA")
+        require(commentary_locator_json is None
+                and not any(key.startswith("SYSTEM_SURFACE_") for key in environment),
+                "Core bridge input cannot inherit or mix another system-surface invocation")
+        environment["SYSTEM_SURFACE_INPUT_RUN_ID"] = core_bridge_run_id
+        environment["SYSTEM_SURFACE_SOURCE_REVISION"] = core_bridge_source_sha
     environment["OTZARIA_SYSTEM_MENU_NATIVE_ACCEPTANCE"] = "1"
     if commentary_locator_json is not None:
         validate_commentary_locator(commentary_locator_json)
@@ -225,6 +236,8 @@ def projected_test_run(original, destination, products, app, namespace, *, comme
     result = {"original_sha256": hashlib.sha256(raw).hexdigest(), "projected_sha256": digest(destination),
               "namespace": namespace, "only_changed_keys": ["EnvironmentVariables", "CommandLineArguments"],
               "target": TARGET, "host": str(app), "ui_acceptance": False}
+    if core_bridge_run_id is not None:
+        result["core_bridge_input"] = {"run_id": core_bridge_run_id, "source_sha": core_bridge_source_sha}
     if commentary_locator_json is not None:
         result["commentary_locator_sha256"] = hashlib.sha256(commentary_locator_json.encode()).hexdigest()
     return result

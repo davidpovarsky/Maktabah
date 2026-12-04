@@ -1391,7 +1391,9 @@ def validate_matrix_result(report, contract, matrix, context):
 class Consumer:
     def __init__(self, args):
         self.args = args
-        self.scope = "shared-settings" if getattr(args, "shared_settings", False) else args.operation
+        self.scope = ("hosted-build-only" if getattr(args, "build_hosted_only", False) else
+                      "core-bridge" if getattr(args, "core_bridge", False) else
+                      "shared-settings" if getattr(args, "shared_settings", False) else args.operation)
         self.import_origin = None
         self.imported_python = None
         self.output = ROOT / "build/artifacts/runtime27-debug-consumer" / self.scope
@@ -1535,15 +1537,32 @@ class Consumer:
         self.report["products_before"] = before
         if args.operation == "hosted":
             shared_settings = getattr(args, "shared_settings", False)
+            core_bridge = getattr(args, "core_bridge", False)
+            build_hosted_only = getattr(args, "build_hosted_only", False)
             self.report["hosted_immutable_before"] = hosted_product_fingerprint(ROOT)
             command = [sys.executable, "Scripts/CI/runtime27-hosted-source-inputs.py", "--debug-admission", args.debug_admission]
             if shared_settings:
                 command.append("--shared-settings")
-            self.run(command, "original-shared-settings" if shared_settings else "original-hosted-menus-and-study-inputs", 7200)
+            if core_bridge:
+                command += ["--core-bridge", "--core-bridge-preparation", args.core_bridge_preparation,
+                            "--core-bridge-preparation-sha256", args.core_bridge_preparation_sha256]
+            if build_hosted_only:
+                command.append("--build-hosted-only")
+            self.run(command, "original-hosted-build-only" if build_hosted_only else
+                     "original-core-bridge" if core_bridge else
+                     "original-shared-settings" if shared_settings else "original-hosted-menus-and-study-inputs", 7200)
             hosted_path = ROOT / ("build/artifacts/runtime27-shared-settings/RESULT.json" if shared_settings
                                   else "build/artifacts/runtime27-hosted/RESULT.json")
+            if core_bridge:
+                hosted_path = ROOT / "build/artifacts/runtime27-core-bridge/RESULT.json"
+            if build_hosted_only:
+                hosted_path = ROOT / "build/artifacts/runtime27-hosted-build-only/RESULT.json"
             hosted = read(hosted_path)
             expected_status = "ORIGINAL_HOSTED_SHARED_SETTINGS8_PASS" if shared_settings else "ORIGINAL_HOSTED_MENUS_AND_SOURCE_INPUTS_PASS"
+            if core_bridge:
+                expected_status = "ORIGINAL_HOSTED_CORE_BRIDGE9_PASS"
+            if build_hosted_only:
+                expected_status = "ORIGINAL_HOSTED_TEST_BUILD_ONLY_PASS"
             require(hosted.get("status") == expected_status
                     and hosted.get("debug_consumer_scope") == SCHEMA and hosted.get("owned_cleanup") == "PASS",
                     "Original hosted native execution or source capture is incomplete")
@@ -1555,6 +1574,26 @@ class Consumer:
                         "The requested original SharedSettings8 execution is absent")
                 self.report["shared_settings_verification"] = hosted["shared_settings_verification"]
                 self.report["native_cases_executed"] = len(expected)
+            if core_bridge:
+                expected = module(ROOT, "runtime27-hosted-source-inputs.py")["CORE_BRIDGE_CASES"]
+                require(hosted.get("core_bridge_cases") == list(expected)
+                        and isinstance(hosted.get("core_bridge_verification"), dict)
+                        and hosted.get("native_cases_executed") == len(expected)
+                        and hosted.get("context") == context
+                        and hosted.get("core_bridge_postchecks") == "PASS"
+                        and hosted.get("core_bridge_preparation_before") == hosted.get("core_bridge_preparation_after"),
+                        "The exact same-source nine-case prepared-device execution is incomplete")
+                self.report["core_bridge_verification"] = hosted["core_bridge_verification"]
+                self.report["native_cases_executed"] = len(expected)
+            if build_hosted_only:
+                require(hosted.get("build_hosted_only") is True and hosted.get("native_cases_executed") == 0
+                        and hosted.get("test_execution_status") == "NOT_RUN"
+                        and hosted.get("context") == context and "device" not in hosted
+                        and isinstance(hosted.get("hosted_build_receipt"), dict),
+                        "Original explicit native build-only handoff is incomplete")
+                self.report["native_cases_executed"] = 0
+                self.report["hosted_build_receipt"] = hosted["hosted_build_receipt"]
+                self.report["test_execution_status"] = "NOT_RUN"
             self.report["original_hosted_result_sha256"] = digest(hosted_path)
         elif args.operation == "matrix":
             contract = selection_contract(ROOT, args.selection)
@@ -1607,7 +1646,8 @@ class Consumer:
                 self.report["original_miniapps_three_case_acceptance"] = not recovery
                 self.report["miniapps_recovery_acceptance"] = recovery
         self.report["products_after"] = product_fingerprint(ROOT)
-        if args.operation == "hosted" and not getattr(args, "shared_settings", False):
+        if args.operation == "hosted" and not (getattr(args, "shared_settings", False)
+                                               or getattr(args, "core_bridge", False)):
             self.report["hosted_immutable_after"] = hosted_product_fingerprint(ROOT)
             require(self.report["hosted_immutable_after"] == self.report["hosted_immutable_before"],
                     "Hosted build changed original app code/resources/UI products outside the original plug-in/signature rule")
@@ -1631,6 +1671,12 @@ def arguments(argv=None):
     parser.add_argument("--selection")
     parser.add_argument("--shared-settings", action="store_true",
                         help="Execute only SharedSettings8 using the existing original hosted test bundle")
+    parser.add_argument("--build-hosted-only", action="store_true",
+                        help="Only G7's original native-bundle build; no native test execution")
+    parser.add_argument("--core-bridge", action="store_true",
+                        help="Only the reviewed nine App-host methods on G7's already-prepared device")
+    parser.add_argument("--core-bridge-preparation")
+    parser.add_argument("--core-bridge-preparation-sha256")
     parser.add_argument("--miniapps-inputs")
     parser.add_argument("--prepared-inputs-manifest")
     parser.add_argument("--prepared-inputs-sha256")
@@ -1642,6 +1688,14 @@ def arguments(argv=None):
     parser.add_argument("--github-hosted-build", action="store_true",
                         help="Explicit standard hosted Debug build only; authentic current run/job identity required")
     args = parser.parse_args(argv)
+    require(bool(args.core_bridge_preparation) == bool(args.core_bridge_preparation_sha256) == args.core_bridge
+            and sum((args.core_bridge, args.shared_settings, args.build_hosted_only)) <= 1,
+            "Core bridge requires its closed cohort and both exact G7 preparation inputs")
+    require(not args.core_bridge or (args.operation == "hosted"
+            and re.fullmatch("[a-f0-9]{64}", args.core_bridge_preparation_sha256)),
+            "Core bridge is only the original hosted reuse operation with a pinned preparation receipt")
+    require(not args.build_hosted_only or args.operation == "hosted",
+            "The original native build-only stage is only an explicit hosted operation")
     require(not args.shared_settings or args.operation == "hosted",
             "SharedSettings8 requires the existing original app-hosted operation")
     require(bool(args.debug_capture_request) == bool(args.debug_capture_request_sha256)
