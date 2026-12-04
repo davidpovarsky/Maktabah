@@ -1391,9 +1391,10 @@ def validate_matrix_result(report, contract, matrix, context):
 class Consumer:
     def __init__(self, args):
         self.args = args
+        self.scope = "shared-settings" if getattr(args, "shared_settings", False) else args.operation
         self.import_origin = None
         self.imported_python = None
-        self.output = ROOT / "build/artifacts/runtime27-debug-consumer" / args.operation
+        self.output = ROOT / "build/artifacts/runtime27-debug-consumer" / self.scope
         require(not self.output.exists(), "Retain the previous bounded Debug attempt")
         self.output.mkdir(parents=True)
         self.original = module(ROOT, "runtime27.py")
@@ -1403,7 +1404,7 @@ class Consumer:
                        "native_cases_executed": 0, "configuration": "Debug", **NO_CREDIT}
 
     def run(self, command, label, timeout):
-        name = "explicit-debug-" + self.args.operation + "-" + label + ".log"
+        name = "explicit-debug-" + self.scope + "-" + label + ".log"
         require(not (self.original["OUT"] / name).exists(), "Previous command evidence must be retained")
         record = {"command": command, "timeout_seconds": timeout, "log": str((self.original["OUT"] / name).relative_to(ROOT))}
         self.report.setdefault("commands", []).append(record)
@@ -1533,14 +1534,28 @@ class Consumer:
         before = product_fingerprint(ROOT)
         self.report["products_before"] = before
         if args.operation == "hosted":
+            shared_settings = getattr(args, "shared_settings", False)
             self.report["hosted_immutable_before"] = hosted_product_fingerprint(ROOT)
-            self.run([sys.executable, "Scripts/CI/runtime27-hosted-source-inputs.py", "--debug-admission", args.debug_admission],
-                     "original-hosted-menus-and-study-inputs", 7200)
-            hosted = read(ROOT / "build/artifacts/runtime27-hosted/RESULT.json")
-            require(hosted.get("status") == "ORIGINAL_HOSTED_MENUS_AND_SOURCE_INPUTS_PASS"
+            command = [sys.executable, "Scripts/CI/runtime27-hosted-source-inputs.py", "--debug-admission", args.debug_admission]
+            if shared_settings:
+                command.append("--shared-settings")
+            self.run(command, "original-shared-settings" if shared_settings else "original-hosted-menus-and-study-inputs", 7200)
+            hosted_path = ROOT / ("build/artifacts/runtime27-shared-settings/RESULT.json" if shared_settings
+                                  else "build/artifacts/runtime27-hosted/RESULT.json")
+            hosted = read(hosted_path)
+            expected_status = "ORIGINAL_HOSTED_SHARED_SETTINGS8_PASS" if shared_settings else "ORIGINAL_HOSTED_MENUS_AND_SOURCE_INPUTS_PASS"
+            require(hosted.get("status") == expected_status
                     and hosted.get("debug_consumer_scope") == SCHEMA and hosted.get("owned_cleanup") == "PASS",
-                    "Original hosted menu/Embedded source capture is incomplete")
-            self.report["original_hosted_result_sha256"] = digest(ROOT / "build/artifacts/runtime27-hosted/RESULT.json")
+                    "Original hosted native execution or source capture is incomplete")
+            if shared_settings:
+                expected = module(ROOT, "runtime27-hosted-source-inputs.py")["SHARED_SETTINGS_CASES"]
+                require(hosted.get("shared_settings_cases") == list(expected)
+                        and isinstance(hosted.get("shared_settings_verification"), dict)
+                        and hosted.get("native_cases_executed") == len(expected),
+                        "The requested original SharedSettings8 execution is absent")
+                self.report["shared_settings_verification"] = hosted["shared_settings_verification"]
+                self.report["native_cases_executed"] = len(expected)
+            self.report["original_hosted_result_sha256"] = digest(hosted_path)
         elif args.operation == "matrix":
             contract = selection_contract(ROOT, args.selection)
             require_fresh_matrix(ROOT, contract["execution_groups"])
@@ -1592,7 +1607,7 @@ class Consumer:
                 self.report["original_miniapps_three_case_acceptance"] = not recovery
                 self.report["miniapps_recovery_acceptance"] = recovery
         self.report["products_after"] = product_fingerprint(ROOT)
-        if args.operation == "hosted":
+        if args.operation == "hosted" and not getattr(args, "shared_settings", False):
             self.report["hosted_immutable_after"] = hosted_product_fingerprint(ROOT)
             require(self.report["hosted_immutable_after"] == self.report["hosted_immutable_before"],
                     "Hosted build changed original app code/resources/UI products outside the original plug-in/signature rule")
@@ -1614,6 +1629,8 @@ def arguments(argv=None):
     parser.add_argument("operation", choices=["build", "import", "hosted", "matrix", "miniapps", "miniapps-recovery"])
     parser.add_argument("--debug-admission", required=True)
     parser.add_argument("--selection")
+    parser.add_argument("--shared-settings", action="store_true",
+                        help="Execute only SharedSettings8 using the existing original hosted test bundle")
     parser.add_argument("--miniapps-inputs")
     parser.add_argument("--prepared-inputs-manifest")
     parser.add_argument("--prepared-inputs-sha256")
@@ -1625,6 +1642,8 @@ def arguments(argv=None):
     parser.add_argument("--github-hosted-build", action="store_true",
                         help="Explicit standard hosted Debug build only; authentic current run/job identity required")
     args = parser.parse_args(argv)
+    require(not args.shared_settings or args.operation == "hosted",
+            "SharedSettings8 requires the existing original app-hosted operation")
     require(bool(args.debug_capture_request) == bool(args.debug_capture_request_sha256)
             and bool(args.debug_capture_request) == (args.operation == "import"),
             "Only import requires its exact reviewed Debug capture request and digest")

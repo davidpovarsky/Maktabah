@@ -36,10 +36,61 @@ def module(name):
     return runpy.run_path(str(ROOT / "Scripts/CI" / name))
 
 
+SHARED_SETTINGS_CASES = (
+    "OtzariaHanlinSharedAccountConnectionTests/testSharedModeNeverSelectsTheSettingsDefaultOrInvokesHostAutomatically",
+    "OtzariaHanlinSharedAccountConnectionTests/testOnlyTheExplicitAccountEndpointModelAndKeyReachTheExistingHostCallback",
+    "OtzariaHanlinSharedAccountConnectionTests/testChangingProviderAndRefreshingRequireAnotherExplicitAccountChoice",
+    "OtzariaHanlinSharedAccountConnectionTests/testDeletedSelectedAccountNeverDispatchesOrFallsBackToDefault",
+    "OtzariaHanlinSharedAccountConnectionTests/testChangedApprovedOriginNeverDispatchesTheOldPickerSelection",
+    "OtzariaHanlinSharedAccountConnectionTests/testNativeGeminiEndpointIsNotSilentlyRewrittenForCompatibleTransport",
+    "OtzariaHanlinSharedAccountConnectionTests/testSameOriginEndpointChangeRequiresANewChoiceBeforeHostDispatch",
+    "OtzariaHanlinSharedAccountConnectionTests/testLegacyUnboundAccountIsNotSelectedOrMigrated",
+)
+
+
+def shared_settings_selection(root):
+    declarations = module("verify-faithful-xctest.py")["validate_selections"](
+        list(SHARED_SETTINGS_CASES), Path(root) / TARGET)
+    require(declarations["status"] == "DECLARATIONS_MATCH",
+            "The exact original SharedSettings8 methods are absent: " + json.dumps(declarations, sort_keys=True))
+    return list(SHARED_SETTINGS_CASES)
+
+
+def admit_shared_settings_bundle(root, context, app_inputs, native_run):
+    root = Path(root)
+    previous = root / "build/artifacts/runtime27-hosted"
+    result_path = previous / "RESULT.json"
+    result = handoff.read_json(result_path)
+    require(result.get("context") == context and result.get("owned_cleanup") == "PASS",
+            "Reuse requires the completed original hosted owner's exact context and cleanup")
+    builds = [row for row in result.get("commands", []) if row.get("label") == "build-real-hosted-tests"]
+    require(len(builds) == 1 and builds[0].get("status") == "PASS" and builds[0].get("returncode") == 0,
+            "The original owner has not completed the actual hosted test build")
+    receipt_path = previous / "hosted-build-receipt.json"
+    require(result.get("hosted_build_receipt") == evidence(receipt_path),
+            "Original hosted build receipt custody changed")
+    receipt = handoff.read_json(receipt_path)
+    app = root / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app"
+    require(receipt.get("status") == "ORIGINAL_HOSTED_TEST_BUILD_PASS"
+            and receipt.get("source_sha") == context["checkout_sha"]
+            and receipt.get("original_app_inputs") == app_inputs
+            and receipt.get("original_ui_xctestrun_unchanged") is True
+            and receipt.get("native_xctestrun") == evidence(native_run)
+            and receipt.get("main_jsbundle_sha256") == digest(app / "main.jsbundle")
+            and receipt.get("native_ui_acceptance") is False,
+            "The actual existing hosted bundle belongs to different app/build inputs")
+    bundle = app / "PlugIns" / (TARGET + ".xctest")
+    require(bundle.is_dir() and receipt.get("native_bundle_inputs") == handoff.inventory(root, [bundle]),
+            "The original compiled native test bundle changed or lacks its build-time inventory")
+    return {"original_hosted_result": evidence(result_path), "original_hosted_build": evidence(receipt_path),
+            "native_xctestrun": evidence(native_run), "native_tests_repeated": 0}
+
+
 class Producer:
-    def __init__(self, *, debug_admission=None):
+    def __init__(self, *, debug_admission=None, shared_settings=False):
         require(sys.platform == "darwin", "Execute only against actual Apple native products")
         require(not OUT.exists(), "Keep the previous hosted attempt and its raw results")
+        self.shared_settings_cases = shared_settings_selection(ROOT) if shared_settings else []
         OUT.mkdir(parents=True)
         self.controller = runtime27_interruption.InterruptController().install()
         self.report = {"status": "FAIL", "native_ui_acceptance": False, "full_release_acceptance": False}
@@ -187,6 +238,37 @@ class Producer:
             found.append(destination)
         return found
 
+    def test_shared_settings(self, original):
+        if not self.shared_settings_cases:
+            return
+        receipt = self.test(original, "shared-settings", self.shared_settings_cases)
+        observed = module("verify-hosted-native-xctest.py")["verify_receipt"](receipt)
+        require(observed["executed_total"] == len(SHARED_SETTINGS_CASES)
+                and set(observed["cases"]) == set(SHARED_SETTINGS_CASES)
+                and observed["required_hosted_cases"] == sorted(SHARED_SETTINGS_CASES),
+                "SharedSettings must execute exactly the eight original methods without substitution")
+        self.report.update(shared_settings_cases=list(SHARED_SETTINGS_CASES),
+                           shared_settings_verification=evidence(receipt))
+
+    def execute_shared_settings(self, context, debug, before, original_ui, ui_bytes):
+        require(debug is not None, "SharedSettings8 reuse requires explicit original Debug admission")
+        candidates = list(PRODUCTS.glob(TARGET + "_iphonesimulator*-arm64.xctestrun"))
+        require(len(candidates) == 1, "Require the existing actual Xcode-generated native test run")
+        self.report["original_bundle_reuse"] = admit_shared_settings_bundle(ROOT, context, before, candidates[0])
+        products_before = debug["product_fingerprint"](ROOT)
+        self.create_simulator(context)
+        self.install_production()
+        self.test_shared_settings(candidates[0])
+        self.report["sdk_after"] = debug["verify_debug_sdk"](
+            ROOT, self.debug_admission, OUT / "debug-sdk-after", after_ui=True,
+            before_verification=self.report["sdk_before"])[2]
+        require(debug["debug_context"](ROOT, self.debug_admission) == context,
+                "Actual Debug source/toolchain/runtime context changed during SharedSettings8")
+        require(immutable_app_inputs(APP) == before and original_ui.read_bytes() == ui_bytes
+                and debug["product_fingerprint"](ROOT) == products_before,
+                "Original app/UI/native test products changed during SharedSettings8")
+        self.report.update(status="ORIGINAL_HOSTED_SHARED_SETTINGS8_PASS", native_cases_executed=8)
+
     def execute(self):
         debug = module("runtime27-debug-consumer.py") if self.debug_admission is not None else None
         context = (debug["debug_context"](ROOT, self.debug_admission) if debug is not None else handoff.context(ROOT))
@@ -213,6 +295,9 @@ class Producer:
         original_ui = list(PRODUCTS.glob("Maktabah-iOS_iphonesimulator*-arm64.xctestrun"))
         require(len(original_ui) == 1, "Require the unchanged original native UI test-run file")
         ui_bytes = original_ui[0].read_bytes()
+        if self.shared_settings_cases:
+            self.execute_shared_settings(context, debug, before, original_ui[0], ui_bytes)
+            return
         self.before_project_sha256 = digest(ROOT / "Maktabah.xcodeproj/project.pbxproj")
         self.projected = True
         self.run([sys.executable, "Scripts/CI/original-editor-hosted-tests.py", "prepare", "--evidence",
@@ -237,8 +322,10 @@ class Producer:
         build_receipt = {"status": "ORIGINAL_HOSTED_TEST_BUILD_PASS", "source_sha": context["checkout_sha"],
             "original_app_inputs": before, "original_ui_xctestrun_unchanged": True,
             "native_xctestrun": evidence(candidates[0]), "native_ui_acceptance": False,
+            "native_bundle_inputs": handoff.inventory(ROOT, [APP / "PlugIns" / (TARGET + ".xctest")]),
             "main_jsbundle_sha256": digest(APP / "main.jsbundle")}
         handoff.write_json(OUT / "hosted-build-receipt.json", build_receipt)
+        self.report["hosted_build_receipt"] = evidence(OUT / "hosted-build-receipt.json")
         self.create_simulator(context)
         self.install_production()
         menu_receipt = self.test(candidates[0], "menus", MENU_CASES)
@@ -309,11 +396,23 @@ class Producer:
         self.controller.restore()
 
 
-def main():
+def arguments(argv=None):
     parser = argparse.ArgumentParser(__doc__)
     parser.add_argument("--debug-admission")
-    args = parser.parse_args()
-    producer = Producer(debug_admission=args.debug_admission)
+    parser.add_argument("--shared-settings", action="store_true",
+                        help="Reuse the original hosted test bundle and execute only SharedSettings8")
+    args = parser.parse_args(argv)
+    require(not args.shared_settings or args.debug_admission,
+            "SharedSettings8 reuse requires explicit original Debug admission")
+    return args
+
+
+def main():
+    global OUT
+    args = arguments()
+    if args.shared_settings:
+        OUT = ROOT / "build/artifacts/runtime27-shared-settings"
+    producer = Producer(debug_admission=args.debug_admission, shared_settings=args.shared_settings)
     try:
         producer.execute()
     except BaseException as error:
@@ -323,7 +422,8 @@ def main():
         producer.finish()
     print(json.dumps({key: producer.report[key] for key in
         ["status", "native_ui_acceptance", "full_release_acceptance", "owned_cleanup"]}, indent=2))
-    return 0 if producer.report["status"] == "ORIGINAL_HOSTED_MENUS_AND_SOURCE_INPUTS_PASS" else 1
+    expected = "ORIGINAL_HOSTED_SHARED_SETTINGS8_PASS" if args.shared_settings else "ORIGINAL_HOSTED_MENUS_AND_SOURCE_INPUTS_PASS"
+    return 0 if producer.report["status"] == expected else 1
 
 
 if __name__ == "__main__":
