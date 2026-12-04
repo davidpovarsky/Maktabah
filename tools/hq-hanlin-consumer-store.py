@@ -130,6 +130,10 @@ let package = Package(name: "OtzariaHanlinStoreProof",
             .product(name: "AISDKProvider", package: "swift-ai-sdk")])
     ], swiftLanguageModes: [.v6])
 """.replace("AGENT_PATH", swift_path(sdk / "Packages/HanlinAgentSDK")).replace("PLATFORM_PATH", swift_path(sdk / "Packages/HanlinPlatform"))
+    original_lock = (sdk / "Packages/HanlinAgentSDK/Package.resolved").read_bytes()
+    (package / "Package.resolved").write_bytes(original_lock)
+    inputs["OriginalAgentSDKLock"] = {"sha256": hashlib.sha256(original_lock).hexdigest(),
+        "bytes": len(original_lock), "pins": json.loads(original_lock)["pins"]}
     if args.legacy_consumer_stop:
         preimage = subprocess.check_output(["git", "show",
             "82cd0544d2dfea5cb26fb9ee3fd29effe6e7b9e8:Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift"], cwd=ROOT)
@@ -212,6 +216,8 @@ if args.only_testing and any(not re.fullmatch(re.escape(suite) + r"/test[A-Za-z0
     raise SystemExit("Exact declared component test methods required")
 command = [shutil.which("swift"), "test", "--scratch-path", str(args.scratch_path or ROOT / "build/hcs"),
            "-j", "1", "-Xswiftc", "-strict-concurrency=complete"]
+if args.turn_stop:
+    command += ["--disable-automatic-resolution"]
 if args.only_testing:
     command += ["--filter", suite + "/(" + "|".join(
         selection.split("/", 1)[1] for selection in selections) + ")"]
@@ -258,10 +264,13 @@ if args.turn_stop:
         for name, path in watched_original.items())
     consumer_source_unchanged = all(hashlib.sha256(row["path"].read_bytes()).hexdigest() == row["sha256"]
         for row in watched_consumer.values())
-    original_source_unchanged = original_source_unchanged and consumer_source_unchanged
+    resolved_path = package / "Package.resolved"
+    original_pins_preserved = resolved_path.is_file() and json.loads(resolved_path.read_bytes())["pins"] == inputs["OriginalAgentSDKLock"]["pins"]
+    original_source_unchanged = original_source_unchanged and consumer_source_unchanged and original_pins_preserved
     (out / "source-after.json").write_text(json.dumps({"membership_unchanged": after_members == sorted(source_members),
         "all_source_bytes_unchanged": original_source_unchanged, "original_file_count": len(source_members),
         "consumer_source_unchanged": consumer_source_unchanged,
+        "original_pins_preserved": original_pins_preserved,
         "consumer_inputs": {name: row["sha256"] for name, row in watched_consumer.items()}}, indent=2) + "\n")
     for name in ["Package.resolved", ".swiftpm/configuration/mirrors.json"]:
         if (package / name).is_file():
