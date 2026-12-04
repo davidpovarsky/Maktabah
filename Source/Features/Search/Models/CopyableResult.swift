@@ -22,6 +22,11 @@ protocol CopyableResult {
 
 extension CopyableResult {
     func formatForClipboard() -> String {
+        if let result = self as? SearchResultItem,
+           result.backendLocator != nil || result.archive == "Otzaria" || result.archive == "Sefaria",
+           let reference = result.locationDisplayText, !reference.isEmpty {
+            return result.formatForClipboard()
+        }
         let isArabic = bookTitle.range(of: "\\p{Arabic}", options: .regularExpression) != nil
         if isArabic {
             let pageArab = String(page).convertToArabicDigits()

@@ -1,0 +1,24 @@
+{
+  "product": {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "whole_scoped_tree": {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "scope": [
+    "Source/Features/Search/Models/CopyableResult.swift",
+    "Tests/HQ/search/CopyableResultDispatchTests.py",
+    "docs/hq-integration/20261204-copy-canonical-source/PAIR-QUALIFICATION.json",
+    "docs/hq-integration/20261204-copy-canonical-source/PRODUCT-QUALIFICATION.json",
+    "docs/hq-integration/20261204-copy-canonical-source/RAW-EVIDENCE.tar.gz",
+    "docs/hq-integration/20261204-copy-canonical-source/RAW-INDEX.json",
+    "docs/hq-integration/20261204-copy-canonical-source/README.md",
+    "docs/hq-integration/20261204-copy-canonical-source/RUNNER03-BOUNDARY-AND-CLOSURE.json",
+    "docs/hq-integration/20261204-copy-canonical-source/TARGET-AND-SCRIPT-CLOSURE.json"
+  ],
+  "tested_source_and_runner_preserved": true
+}
