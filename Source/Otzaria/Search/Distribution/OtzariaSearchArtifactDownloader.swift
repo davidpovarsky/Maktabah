@@ -32,9 +32,14 @@ actor OtzariaSearchArtifactDownloader {
                 throw OtzariaSearchArtifactError.missingPart(part.assetName)
             }
             let localURL = partURL(part, workspaceURL: workspaceURL)
+            let wasCountedAsComplete = fileSize(localURL) == part.packagedBytes
             if try verifyIfComplete(localURL, part: part) {
                 result[part.assetName] = localURL
                 continue
+            }
+            if wasCountedAsComplete {
+                // Rejected cached bytes must not also count toward their replacement.
+                completed -= part.packagedBytes
             }
             let baseCompleted = completed
             try await downloadPart(part, from: remoteURL, to: localURL) { received in
