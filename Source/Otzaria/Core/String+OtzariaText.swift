@@ -50,7 +50,15 @@ extension String {
 
     var otsariaLooksLikeHTMLHeading: Bool {
         let lowered = trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-        return lowered.hasPrefix("<h1") || lowered.hasPrefix("<h2") || lowered.hasPrefix("<h3") || lowered.hasPrefix("<h4")
+        guard lowered.hasPrefix("<h1") || lowered.hasPrefix("<h2")
+                || lowered.hasPrefix("<h3") || lowered.hasPrefix("<h4"),
+              let delimiter = lowered.utf8.dropFirst(3).first else { return false }
+        switch delimiter {
+        case 0x09, 0x0A, 0x0C, 0x0D, 0x20, 0x2F, 0x3E:
+            return true
+        default:
+            return false
+        }
     }
 
     var containsHebrewCharacters: Bool {
