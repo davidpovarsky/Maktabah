@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "boundary": "ORIGINAL_INSTALLATION_AND_PHYSICAL_SOURCE_INVENTORY_ONLY",
+  "originalSDK": {
+    "revision": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+    "tree": "71e86a7b46285a68045a16577964de19f507e1b4",
+    "publishedCatalogSHA256": "c43be9d4b0558cac48e460243a696d06edd60c26a6ba427188528ecaa2ea591b"
+  },
+  "frozenConsumer": {
+    "localCommit": "2a763f1e47605d2e13608a604e669fae9ca4cfa7",
+    "publicCommit": "cd9c7b081e3e4578f5726b0531071d639bfe9dbc",
+    "exactTree": "c7644c13790c7cd64e1012f49f36921da08757de",
+    "parent": "d7bf37267f4a26878146a45133292a5352f9ae3d"
+  },
+  "frozenEvidence": {
+    "localCommit": "0c80f3ac3f12bbd39a9fdc201e59f2f8ce86e453",
+    "publicCommit": "4014f00e0d5507fb7765665383dfff10a6d670ca",
+    "exactTree": "f6eb26dc728fef44c68427e98393e8b657f8faa7"
+  },
+  "currentProductBase": "5508aea8740db6a05f4e0b520a63a0b81d9646e8",
+  "currentConsumerContractAndGitlinkModified": false,
+  "originalConsumerAlignmentOwner": "Existing OTZ-PRO-03 writer; local80398c6ee628a1ff4e8b586dbe80fddd6c176409 must be independently joined before current product promotion",
+  "rawProof": {
+    "path": "SDK73ff-original-install-proof.zip",
+    "bytes": 1612812,
+    "sha256": "7c8d44978099d01141b54351401ec9a412f4af4a9640e89e1fab9b1ee65a1178",
+    "gitBlob": "4d5ebc513ab6dc1c8168c8f7e1a91c1283a1f7cd",
+    "originalApplicationReceiptSHA256": "1a574fc9332a7ee8c90c904838b70a9e44464a066118261c65651116f878f6ca"
+  },
+  "successorAudit": {
+    "path": "FD154-SOURCE-IMPACT.json",
+    "gitBlob": "a80c0b1ffcd3d862b7af2b8ec2d7b190adb99d07",
+    "sha256": "02e37cb4170703f575c28cc4a41d06551d3256f089502145accb3f54972d9079",
+    "action": "Separate original source/catalog/support/Kit qualification required; neither fd154 nor LocalTextProvider610 inherits these73ff installation results."
+  },
+  "acceptance": {
+    "originalInstalled": true,
+    "sourceVerified": true,
+    "wholeApp": false,
+    "unifiedRootCompilation": false,
+    "liveProvider": false,
+    "simulatorProduct": false,
+    "device": false,
+    "testFlight": false
+  }
+}
