@@ -1,0 +1,65 @@
+{
+  "base": "bbc02bed5f7349450ea3a97f7301714af2ad8f99",
+  "baseline": {
+    "host": "Mac2",
+    "phase": "baseline01",
+    "passed": 66,
+    "failed": 80,
+    "compileExit": 0,
+    "runtimeExit": 1,
+    "wrapperExit": 1,
+    "seconds": 6.130324840545654
+  },
+  "candidate": {
+    "host": "Mac1",
+    "phase": "candidate01",
+    "passed": 146,
+    "failed": 0,
+    "compileExit": 0,
+    "runtimeExit": 0,
+    "wrapperExit": 0,
+    "seconds": 6.10785698890686
+  },
+  "crossHost": true,
+  "toolchainFieldsIdentical": true,
+  "matchedCompilerBinarySHA256": "84b410d8143298f90ab0b721d488dab90e2fdbf23577ae6186162832a1155cb7",
+  "osFrameworkBinariesHashed": false,
+  "inputPaths": 18,
+  "unchangedInputPaths": 14,
+  "changedPaths": [
+    "Source/Features/Annotations/Models/AnnotationNode.swift",
+    "Source/Features/Annotations/ViewModel/AnnotationTreeFilter.swift",
+    "Source/Features/Annotations/Database/AnnotationTreeBuilder.swift",
+    "Source/Features/Annotations/ViewModel/AnnotationViewModel.swift"
+  ],
+  "identicalNamedChecks": 146,
+  "originalExtractedMembers": 13,
+  "changedExtracted": [
+    {
+      "path": "Source/Features/Annotations/Database/AnnotationTreeBuilder.swift",
+      "member": "private func populateBookTree(root:"
+    },
+    {
+      "path": "Source/Features/Annotations/Database/AnnotationTreeBuilder.swift",
+      "member": "private func findOrCreateBookNode("
+    },
+    {
+      "path": "Source/Features/Annotations/ViewModel/AnnotationViewModel.swift",
+      "member": "AnnotationSearchScope and SwiftUIAnnotationNode"
+    }
+  ],
+  "unchangedExtractedCount": 10,
+  "sameGeneratedSymbols": true,
+  "sameOriginalRemovingHarakat": true,
+  "allDiagnosticsEmpty": true,
+  "candidateMac2Attempt": "NOT_STARTED at20%free memory; no output directory/compile/runtime",
+  "metadataConflictBoundary": "Existing matching bookId takes precedence. Original legacy child fallback remains unchanged when no matching metadata is found; contradictory mixed-book groups are not produced by tested original creators and no universal repair/rejection is claimed.",
+  "receiptHashes": {
+    "baseline01/MANIFEST.json": "1157b654ea9aae14f5bc60298dbd5bef60dd18104158b2ccb889228ee46da6b1",
+    "baseline01/RESULT.json": "c567aa5eff9d52a8d90aa8551beddfbae91af0c52ea32367e59bb0cef8619090",
+    "baseline01/CASES.json": "02fe9f835e37fcde8c67cbeee30f4a504df3244c1d651f6d09d0d4da28763865",
+    "candidate01/MANIFEST.json": "f3869b45bdd8acf4b3883217b01158cd05261a7fba0995ae9655654f822e4a23",
+    "candidate01/RESULT.json": "ab87cb81cc9317e2aba6d532163e7f5f5fdf9b41ed3aa992839d964f937613b8",
+    "candidate01/CASES.json": "d07413863ad3203a8dbc9591d2c38122e120c42035450b7409c8d59884ab262d"
+  }
+}

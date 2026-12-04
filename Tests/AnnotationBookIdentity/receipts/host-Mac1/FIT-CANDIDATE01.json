@@ -1,0 +1,27 @@
+{
+  "at": "2026-12-04T08:20:49.618043+00:00",
+  "jobs": [
+    {
+      "pid": 34699,
+      "ppid": 34696,
+      "etime": "20:13:33",
+      "cpu": 0.0,
+      "rssKiB": 1200,
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test"
+    },
+    {
+      "pid": 35147,
+      "ppid": 34699,
+      "etime": "20:13:02",
+      "cpu": 0.1,
+      "rssKiB": 14816,
+      "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xctest"
+    }
+  ],
+  "aggregateCPUPercent": 0.1,
+  "aggregateRSSKiB": 16016,
+  "logicalCPUs": 10,
+  "memory": "System-wide memory free percentage: 54%",
+  "diskFreeBytes": 68775211008,
+  "guard": "own Foundation/Combine component only; nice10/j1; free>=30%; disk>=5GiB; aggregate listed CPU<=100*(cores-2)"
+}

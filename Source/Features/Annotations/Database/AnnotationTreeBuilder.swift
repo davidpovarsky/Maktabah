@@ -378,6 +378,7 @@ final class AnnotationTreeBuilder: @unchecked Sendable {
             let bookNode = AnnotationNode(
                 title: bookTitle,
                 kind: .book,
+                bookId: bkId,
                 bookTitle: bookTitle,
                 normalizedBookTitle: bookTitle.normalizeArabic(false)
             )
@@ -547,6 +548,9 @@ final class AnnotationTreeBuilder: @unchecked Sendable {
 
     private func findOrCreateBookNode(for bkId: Int, in root: AnnotationNode) -> AnnotationNode {
         if let existing = root.children.first(where: { node in
+            if node.kind == .book, let nodeBkId = node.bookId, nodeBkId == bkId {
+                return true
+            }
             guard let firstChild = node.children.first,
                   let annotation = firstChild.annotation else { return false }
             return annotation.bkId == bkId
@@ -555,7 +559,7 @@ final class AnnotationTreeBuilder: @unchecked Sendable {
         }
 
         guard let book = LibraryDataManager.shared.getBook([bkId]).first else {
-            let fallbackNode = AnnotationNode(title: "Unknown Book", kind: .book)
+            let fallbackNode = AnnotationNode(title: "Unknown Book", kind: .book, bookId: bkId)
             let idx = root.children.insertionIndex(for: fallbackNode, using: compareNodes)
             root.children.insert(fallbackNode, at: idx)
             return fallbackNode
@@ -564,6 +568,7 @@ final class AnnotationTreeBuilder: @unchecked Sendable {
         let bookNode = AnnotationNode(
             title: book.book,
             kind: .book,
+            bookId: bkId,
             bookTitle: book.book,
             normalizedBookTitle: book.normalizedBook
         )

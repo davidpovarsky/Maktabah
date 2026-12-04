@@ -1,0 +1,27 @@
+{
+  "at": "2026-12-04T08:19:00.649792+00:00",
+  "jobs": [
+    {
+      "pid": 82306,
+      "ppid": 82302,
+      "etime": "00:25",
+      "cpu": 0.9,
+      "rssKiB": 148576,
+      "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+    },
+    {
+      "pid": 82549,
+      "ppid": 82367,
+      "etime": "00:00",
+      "cpu": 20.8,
+      "rssKiB": 10928,
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend"
+    }
+  ],
+  "aggregateCPUPercent": 21.7,
+  "aggregateRSSKiB": 159504,
+  "logicalCPUs": 10,
+  "memory": "System-wide memory free percentage: 20%",
+  "diskFreeBytes": 93339312128,
+  "guard": "own Foundation/Combine component only; nice10/j1; free>=30%; disk>=5GiB; aggregate listed CPU<=100*(cores-2)"
+}

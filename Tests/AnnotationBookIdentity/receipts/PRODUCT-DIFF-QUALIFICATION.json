@@ -1,0 +1,51 @@
+{
+  "base": "bbc02bed5f7349450ea3a97f7301714af2ad8f99",
+  "allocatedPaths": [
+    "Source/Features/Annotations/Models/AnnotationNode.swift",
+    "Source/Features/Annotations/Database/AnnotationTreeBuilder.swift",
+    "Source/Features/Annotations/ViewModel/AnnotationTreeFilter.swift",
+    "Source/Features/Annotations/ViewModel/AnnotationViewModel.swift"
+  ],
+  "upstream": "4203de5fd77beb119e5826e039be1a61325f7be0",
+  "upstreamExact": [
+    "AnnotationNode class",
+    "populateBookTree",
+    "SwiftUIAnnotationNode.id",
+    "AnnotationTreeFilter entire file"
+  ],
+  "preserved": [
+    "DateBucket prefix",
+    "descending comparator",
+    "all TreeBuilder bytes outside populateBookTree/findOrCreateBookNode",
+    "current Unknown Book fallback title and metadata nil behavior",
+    "current book.normalizedBook"
+  ],
+  "files": [
+    {
+      "path": "Source/Features/Annotations/Models/AnnotationNode.swift",
+      "beforeSHA256": "b7bc1fa41e936e7d2264d102381012736401b8104dd3d97202b8e2f20478b4b6",
+      "afterSHA256": "c27ace715087039f77265ea395f04fe041ce80dd87a283282cd0ad5f898b124f",
+      "gitBlob": "68216fa61ff01cb6aff9a0ddf7216b21c7156b23"
+    },
+    {
+      "path": "Source/Features/Annotations/Database/AnnotationTreeBuilder.swift",
+      "beforeSHA256": "2f8d8af8174e739af5201a18412833a204f8bc2db24f5e1f79331ae1161d10a9",
+      "afterSHA256": "51c265aee29348976b4761e3c8a045132f34878715dee3a5f4f69975be610714",
+      "gitBlob": "9cbbf62d3ddf4c1047860b443935dc1e74c9bf9c"
+    },
+    {
+      "path": "Source/Features/Annotations/ViewModel/AnnotationTreeFilter.swift",
+      "beforeSHA256": "b85adf944409aa06570eab972f029c73034574462c41206f9cc6aeca917e8200",
+      "afterSHA256": "eff47178cbeb33e309be5f9f25767dddbc845e94d86339f77e7f8215f0b52c0d",
+      "gitBlob": "b76a76dce052ceacbd5bae30973ae38c75071df5"
+    },
+    {
+      "path": "Source/Features/Annotations/ViewModel/AnnotationViewModel.swift",
+      "beforeSHA256": "b6d403789ac4a27846e40f53b014813a0c37999d6228705d73ecbd99a718fdbe",
+      "afterSHA256": "d798201565959f6007e7b36085ed520ec1de9248a6b39d807dbcee0d9f1e7d72",
+      "gitBlob": "d872f253289346bce87079359ed1c7dece77ff8b"
+    }
+  ],
+  "outsideTreeSHA256": "9e4a5b8c30f7e6bea920a4510d9794cfba42bb3615d9d0f66622dceb3744f20b",
+  "datePrefixSHA256": "eb47abcfeb39e05f856d368bf32911339d18e6822637d7e69314517408d1e73e"
+}
