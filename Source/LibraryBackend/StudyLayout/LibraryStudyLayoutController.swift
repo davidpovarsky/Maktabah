@@ -45,16 +45,32 @@ final class LibraryStudyLayoutController {
         else { failure = "" }
         // Read observable publication/readiness values as well as the original
         // token. Equal-text editions still wake the host's existing task.
-        return "\(locator?.persistenceKey ?? String(reader.currentBook?.id ?? 0))|\(reader.currentContentId)|\(reader.currentReaderTextMode.rawValue)|\(reader.contentText.hashValue)|\(BackendCoordinator.shared.generation)|\(edition)|\(currentToken)|\(publishedToken)|\(reader.hasCurrentBackendContent)|\(failure)"
+        return "\(locator?.persistenceKey ?? String(reader.currentBook?.id ?? 0))|\(reader.currentContentId)|\(reader.currentReaderTextMode.rawValue)|\(sourceFingerprint(reader.contentText))|\(BackendCoordinator.shared.generation)|\(edition)|\(currentToken)|\(publishedToken)|\(reader.hasCurrentBackendContent)|\(failure)"
+    }
+
+    /// Task identity must distinguish the exact source representation: Swift
+    /// String hashing treats canonically equivalent text as equal, but its
+    /// original UTF-16 offsets can differ. Exact comparisons remain authoritative.
+    private static func sourceFingerprint(_ text: String) -> Int {
+        var hasher = Hasher()
+        let usedContiguousBytes = text.utf8.withContiguousStorageIfAvailable { bytes in
+            hasher.combine(bytes: UnsafeRawBufferPointer(bytes))
+            return true
+        } ?? false
+        if !usedContiguousBytes {
+            Data(text.utf8).withUnsafeBytes { hasher.combine(bytes: $0) }
+        }
+        return hasher.finalize()
     }
 
     func isCurrent(_ reader: ReaderViewModel) -> Bool {
-        requestKey == Self.key(for: reader) && sourceText == reader.contentText
+        requestKey == Self.key(for: reader) && LibraryStudyTextRanges.sameBytes(sourceText, reader.contentText)
     }
 
     func load(_ reader: ReaderViewModel) async {
         let key = Self.key(for: reader)
-        if requestKey == key, !blocks.isEmpty, graph != nil {
+        if requestKey == key, LibraryStudyTextRanges.sameBytes(sourceText, reader.contentText),
+           !blocks.isEmpty, graph != nil {
             // Re-entering from Book can reuse data while the real native
             // viewport moved. Consume its fresh snapshot before returning.
             var preferences = reader.studyLayoutPreferences
@@ -113,11 +129,12 @@ final class LibraryStudyLayoutController {
             }
             try Task.checkCancellation()
             guard requestKey == key, Self.key(for: reader) == key,
-                  generation == BackendCoordinator.shared.generation else { return }
+                  generation == BackendCoordinator.shared.generation,
+                  LibraryStudyTextRanges.sameBytes(originalText, reader.contentText) else { return }
             let nsSource = originalText as NSString
-            let verifiedNative = nativeUnit.flatMap { $0.plainText == originalText ? $0 : nil }
+            let verifiedNative = nativeUnit.flatMap { LibraryStudyTextRanges.sameBytes($0.plainText, originalText) ? $0 : nil }
             var ranges: [TextLocator: NSRange] = [:]
-            if let renderModel, renderModel.text == originalText {
+            if let renderModel, LibraryStudyTextRanges.sameBytes(renderModel.text, originalText) {
                 for segment in renderModel.renderedSegments { ranges[segment.locator] = segment.range }
             } else if let verifiedNative {
                 for anchor in verifiedNative.lineAnchors {
@@ -157,7 +174,8 @@ final class LibraryStudyLayoutController {
             isLoadingLinks = true
             do {
                 let result = try await repository.graph(for: section, sourceVersion: sourceVersion)
-                guard !Task.isCancelled, requestKey == key, Self.key(for: reader) == key else { return }
+                guard !Task.isCancelled, requestKey == key, Self.key(for: reader) == key,
+                      LibraryStudyTextRanges.sameBytes(originalText, reader.contentText) else { return }
                 presentationIndex = LibraryStudyPresentationIndex(graph: result, sourceLocators: blocks.map(\.locator))
                 graph = result
                 let grouped = Dictionary(grouping: result.links, by: \.groupID)
@@ -172,13 +190,15 @@ final class LibraryStudyLayoutController {
                 }
             } catch is CancellationError { return }
             catch {
-                guard requestKey == key, Self.key(for: reader) == key else { return }
+                guard requestKey == key, Self.key(for: reader) == key,
+                      LibraryStudyTextRanges.sameBytes(originalText, reader.contentText) else { return }
                 linksError = error.localizedDescription
             }
             isLoadingLinks = false
         } catch is CancellationError { return }
         catch {
-            guard requestKey == key, Self.key(for: reader) == key else { return }
+            guard requestKey == key, Self.key(for: reader) == key,
+                  LibraryStudyTextRanges.sameBytes(originalText, reader.contentText) else { return }
             self.error = error.localizedDescription
             isLoading = false; isLoadingLinks = false
         }
