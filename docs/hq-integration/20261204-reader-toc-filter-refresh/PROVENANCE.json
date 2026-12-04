@@ -1,0 +1,59 @@
+{
+  "base": "d4c7315653fb5b187c31e61616fa742146a156f1",
+  "branch": "otz/completion-reader-toc-filter-refresh-20261204",
+  "allocation_task": "1219848733895424",
+  "worker_claim": "1221168523783118",
+  "ownership": {
+    "roots": 219,
+    "physical_copies": 24,
+    "exceptions": 54,
+    "exception_interpretation": "All exceptions individually retained and reconciled; clean, missing, stale, stripped or unreadable observations were not treated as vacancy.",
+    "direct_hb_root_at": "2026-12-04T13:59:36Z",
+    "direct_hb_files": 974,
+    "direct_hb_matching_aliases": 229,
+    "direct_hb_errors": 0,
+    "direct_hb_sha256": "ef7e6996c6d0c1f9adc466d8ee0098a806e1f7a87765d867a6f2c425bbd79de5",
+    "exception_refresh_sha256": "fa9e0e99befaf9d7cb3c96deabfbd9273e4f9189e2896c15469af50cf26491b3",
+    "exception_refresh_executor": "root executed the reviewed worker script; this was not a completed child attempt",
+    "original_owner_reconciliation": "Original FINAL02 explicit stopped handoff; FINAL03 menu/navigation handed off with current inventory/OS/SDK scope protected; FINAL01 App/backend and PRO03 SDK scopes retained; sibling exact-path scope clear."
+  },
+  "preparation": {
+    "prepared_sha256": "1360c63bfa1496ca53ef99a3e1642915801e794f34389fb4efb80da6ca6e8550",
+    "executor": "root",
+    "failed_child_tool_attempts": "MCP internal errors; root verified target worktree/evidence absent and exact target cwd process list empty before executing reviewed preparation once.",
+    "validated_inputs": 25
+  },
+  "execution": {
+    "actual_host": "Mac2 b9c3396a-d75c-4700-870e-9cb7387c97ae",
+    "baseline_job": "job_235afe1aa114",
+    "candidate_job": "job_9419dada8aca",
+    "baseline_utc": "2026-12-04T14:10:13Z..2026-12-04T14:10:24Z",
+    "candidate_utc": "2026-12-04T14:13:45Z..2026-12-04T14:13:55Z",
+    "mac1_preflight": "Read-only fit failed before process spawn with Errno35/hreq_b3da3ed150e84ca3; no test on Mac1.",
+    "fit": "Immediate own-launcher actual pressure/headroom/process observation; nice10/j1 and isolated cache; protected foreign jobs unchanged.",
+    "all_own_jobs_terminal": true
+  },
+  "qualification": {
+    "same_behavior_checks": 85,
+    "separate_setup_predicates": 171,
+    "raw_files": 115,
+    "warning_count_per_phase": 9,
+    "no_warning_silencing": true,
+    "no_native_rerun": true
+  },
+  "upstream": {
+    "repository": "bismillah-100/Maktabah",
+    "commit": "4203de5fd77beb119e5826e039be1a61325f7be0",
+    "original_product_blob": "2190ed8e2dd342be75219b6aec9cbdc6bb48e401",
+    "product_preimage_exact": true
+  },
+  "original_caller_inventory": {
+    "sha256": "473a40498b94fc9f954f7b033babab50cdb0c0a794a200cfcc1c9be045a006b1",
+    "swift_files": 991,
+    "git_object_inputs": 395,
+    "physical_git_bound_inputs": 596,
+    "unread": 0,
+    "delta_to_base": "Only unrelated SettingsActions and Navigation changed after the inventory base; candidate callers unchanged."
+  },
+  "apple_reference": "https://developer.apple.com/documentation/appkit/nssearchfield/recentsautosavename-swift.property"
+}

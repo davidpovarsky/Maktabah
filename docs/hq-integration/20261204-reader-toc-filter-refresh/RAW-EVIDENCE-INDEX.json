@@ -1,0 +1,583 @@
+{
+  "at": 1796393773.1848097,
+  "native_root": "/Users/m1/validation/otz-completion-reader-toc-filter-refresh-29cba681",
+  "archive_sha256": "427bc2da004c87e7291a67a36006635e7787c6a92edcaae6d9588495d8285c3c",
+  "archive_bytes": 205705,
+  "files": [
+    {
+      "path": "OWNER.json",
+      "sha256": "bd2d0615e5d35ad3f6e7a1c56c4e403f0f748f8f166582256ccf8e34b8131018",
+      "bytes": 181
+    },
+    {
+      "path": "baseline01/CASES.json",
+      "sha256": "662b9659c4c7bd4c0534651040cfb9e71b205a76ba58d7a5e72b32947b8d9a81",
+      "bytes": 23530
+    },
+    {
+      "path": "baseline01/INPUTS.json",
+      "sha256": "ed9b33b6d0ccd53585e417b71f73d553c64b2772aa6eb94341a41874b5b722af",
+      "bytes": 10801
+    },
+    {
+      "path": "baseline01/RESULT.json",
+      "sha256": "42613af6753a6b8558edb9b2ff8d78cdc479b52c297e4cccead801def5beaae5",
+      "bytes": 23324
+    },
+    {
+      "path": "baseline01/SidebarControls.app/Contents/Info.plist",
+      "sha256": "2bb89895b001f012ce9ecb62045a68ba5f93f7053d8f51ca1ac76a57902f5bb3",
+      "bytes": 607
+    },
+    {
+      "path": "baseline01/SidebarControls.app/Contents/Resources/SidebarVC.nib",
+      "sha256": "9449a1086eacca0eb7a986ac367d40cbebea7caa507106342f624c18f8addece",
+      "bytes": 35609
+    },
+    {
+      "path": "baseline01/bundledArabicFont.swift",
+      "sha256": "3e3893a7f698a974d56b39e804fc65ae31adc6e0c491acbba334b39f8eafef3a",
+      "bytes": 197
+    },
+    {
+      "path": "baseline01/compile.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "baseline01/compile.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "baseline01/generated/AppLogger.swift",
+      "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436",
+      "bytes": 1513
+    },
+    {
+      "path": "baseline01/generated/BundledArabicTextField.swift",
+      "sha256": "ecef18a8c7c6b2e63814261d8192de250c5d87012e2aa57140ba4bafdf8a9ab6",
+      "bytes": 313
+    },
+    {
+      "path": "baseline01/generated/DSFSearchField.swift",
+      "sha256": "3b3eb0d9fd8278f2c2e48cb9f8e6e997418b488a55a03c9ca3f9bd3bf2abdad9",
+      "bytes": 9470
+    },
+    {
+      "path": "baseline01/generated/Driver.swift",
+      "sha256": "f1560ee2f82d421a61ea7f62f964f4a7b32fb9ca0d314ce76d6a8cafa2028af1",
+      "bytes": 19022
+    },
+    {
+      "path": "baseline01/generated/LibraryBackendModels.swift",
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "bytes": 32419
+    },
+    {
+      "path": "baseline01/generated/NotificationName.swift",
+      "sha256": "1d1bb7666ba61bc10c5f23aecb9cda559e4f0c1bf5a0cff5b2d15e688a79d9d0",
+      "bytes": 815
+    },
+    {
+      "path": "baseline01/generated/OriginalHelperMembers.swift",
+      "sha256": "c94437a07fe20e394cb0d3f1f736bdd7979c9e3e0c5e48233eb2d880ea4da3ff",
+      "bytes": 1410
+    },
+    {
+      "path": "baseline01/generated/RTLScrollView.swift",
+      "sha256": "65e69c2d4352072371b125bce258f9b5a0ce5f64a1b11f5818b9a4b4b4652a11",
+      "bytes": 1434
+    },
+    {
+      "path": "baseline01/generated/SidebarDelegate.swift",
+      "sha256": "74aaac9a70960990ba9db735894e10776269216c43bb1319422dd60cd067b985",
+      "bytes": 350
+    },
+    {
+      "path": "baseline01/generated/SidebarVC.swift",
+      "sha256": "bfd096fcd43ca43c8c93fa5f3bcfdc90e1a1783f88821f7f5ab2e33b89dc5906",
+      "bytes": 11220
+    },
+    {
+      "path": "baseline01/generated/String+ArabicDigits.swift",
+      "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363",
+      "bytes": 2395
+    },
+    {
+      "path": "baseline01/generated/TOC.swift",
+      "sha256": "7aaf1e8185e7d72c230c0689ef0666dd6096894977f1d7d7f308873c0726dc50",
+      "bytes": 519
+    },
+    {
+      "path": "baseline01/generated/TOCNode.swift",
+      "sha256": "42c28989766ad887946c01b69a2bebb0e46d0342de8ad63f78f67a1d795f8152",
+      "bytes": 1139
+    },
+    {
+      "path": "baseline01/generated/UnusedApplicationPorts.swift",
+      "sha256": "59f4e259fce25f622d8bce34640aee26d0232628e6c49592a92512e77b24e736",
+      "bytes": 546
+    },
+    {
+      "path": "baseline01/inputs/ReaderTOCFilterRefreshControls.py",
+      "sha256": "75724ace716ae3a07a54442c70adf1f67857f5d0e30627db52467932f3d5a1ea",
+      "bytes": 30535
+    },
+    {
+      "path": "baseline01/inputs/Source/Core/Configuration/AppLogger.swift",
+      "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436",
+      "bytes": 1513
+    },
+    {
+      "path": "baseline01/inputs/Source/Core/Configuration/ReusableFunc.swift",
+      "sha256": "3def2955693e56cd370ae3b84ec65a27bd7f720f695f7f9c15fd75ece382ef2f",
+      "bytes": 13366
+    },
+    {
+      "path": "baseline01/inputs/Source/Core/Models/NotificationName.swift",
+      "sha256": "1d1bb7666ba61bc10c5f23aecb9cda559e4f0c1bf5a0cff5b2d15e688a79d9d0",
+      "bytes": 815
+    },
+    {
+      "path": "baseline01/inputs/Source/Core/TextProcessing/String+ArabicDigits.swift",
+      "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363",
+      "bytes": 2395
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Library/macOS/LibraryVC.swift",
+      "sha256": "71aa3d7ce3180904cb52cf5e08f873d603b8b57de8d020cc7a83b55a92e41f9c",
+      "bytes": 8793
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Reader/Models/TOC.swift",
+      "sha256": "7aaf1e8185e7d72c230c0689ef0666dd6096894977f1d7d7f308873c0726dc50",
+      "bytes": 519
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Reader/Models/TOCNode.swift",
+      "sha256": "42c28989766ad887946c01b69a2bebb0e46d0342de8ad63f78f67a1d795f8152",
+      "bytes": 1139
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Reader/Protocols/SidebarDelegate.swift",
+      "sha256": "74aaac9a70960990ba9db735894e10776269216c43bb1319422dd60cd067b985",
+      "bytes": 350
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Reader/ViewModel/BookTOCViewModel.swift",
+      "sha256": "cd4db06eb4b27c05bdfd262650ea2210b7a510e46c102086e60793f39e744706",
+      "bytes": 14471
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift",
+      "sha256": "2030091772d9493172fbd97b45367217b07d8be6c37d2dbd99c5f5621867549a",
+      "bytes": 22382
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift",
+      "sha256": "18370ba16f7a0fda9615b3c17fd17e8ddc213bbfe6173d6722287151caabfa3c",
+      "bytes": 11932
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Reader/macOS/IbarotTextVC.swift",
+      "sha256": "47f74b3788f6c3230fb5104c87d902be357116b3a01c3d6b2b989be6f3301510",
+      "bytes": 30521
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Reader/macOS/SidebarVC.swift",
+      "sha256": "bfd096fcd43ca43c8c93fa5f3bcfdc90e1a1783f88821f7f5ab2e33b89dc5906",
+      "bytes": 11220
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Reader/macOS/ViewerSplitVC.swift",
+      "sha256": "70f449e87f56e0829292b6e116a89a7a2d27897a2dd63397ebce9ee98b70a5a0",
+      "bytes": 10796
+    },
+    {
+      "path": "baseline01/inputs/Source/LibraryBackend/LibraryBackendModels.swift",
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "bytes": 32419
+    },
+    {
+      "path": "baseline01/inputs/Source/UI/macOS/Add-On View/BundledArabicTextField.swift",
+      "sha256": "ecef18a8c7c6b2e63814261d8192de250c5d87012e2aa57140ba4bafdf8a9ab6",
+      "bytes": 313
+    },
+    {
+      "path": "baseline01/inputs/Source/UI/macOS/Add-On View/SearchField/DSFSearchField.swift",
+      "sha256": "3b3eb0d9fd8278f2c2e48cb9f8e6e997418b488a55a03c9ca3f9bd3bf2abdad9",
+      "bytes": 9470
+    },
+    {
+      "path": "baseline01/inputs/Source/UI/macOS/ScrollView/RTLScrollView.swift",
+      "sha256": "65e69c2d4352072371b125bce258f9b5a0ce5f64a1b11f5818b9a4b4b4652a11",
+      "bytes": 1434
+    },
+    {
+      "path": "baseline01/inputs/Source/UI/macOS/SplitView/SplitVC.swift",
+      "sha256": "ca70e523fb340ad08d4b05b3270675651c3c4bbc60c56640eb86fe8c09b3bdd7",
+      "bytes": 15868
+    },
+    {
+      "path": "baseline01/inputs/Source/UI/macOS/Window/MainWindow.swift",
+      "sha256": "24ab4f61b96136636aa16ddfd474b712e4eba1fb9c1fb25b6ae52cdba6ecadc2",
+      "bytes": 19297
+    },
+    {
+      "path": "baseline01/inputs/Source/UI/macOS/XIB/Base.lproj/SidebarVC.xib",
+      "sha256": "30da87646ccc8584e71cac8bf0620dd715caa52d1757db29221202b9e1b12fb3",
+      "bytes": 15224
+    },
+    {
+      "path": "baseline01/resource.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "baseline01/resource.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "baseline01/rtl.swift",
+      "sha256": "1e9737d7c51a996d630ab55deb23eac92346240b8b7076fa38df4e55a7ca73d4",
+      "bytes": 209
+    },
+    {
+      "path": "baseline01/runtime.stderr",
+      "sha256": "7ce020044379215bbb1f759f54efc5a34bcaa22b5ccfc1d57ef7bd5d951ebcd3",
+      "bytes": 1548
+    },
+    {
+      "path": "baseline01/runtime.stdout",
+      "sha256": "9cd2de9c4ed8233b8bd9b72e44fa00e24fad79a624bb54b5d0a3587740668b42",
+      "bytes": 24190
+    },
+    {
+      "path": "baseline01/setupSearchField.swift",
+      "sha256": "073569fc224dd114f313f63bddd9ad1837179b0a4f6559d77331dee05754bf57",
+      "bytes": 927
+    },
+    {
+      "path": "baseline01-AFTER.json",
+      "sha256": "41cf6338923259c5400ed086aec09b889eaa324e7ab7794b9cbb41610006f2a6",
+      "bytes": 9110
+    },
+    {
+      "path": "baseline01-FIT.json",
+      "sha256": "c175c7bad33009c7076d8687a17fb4f727575b0c38d4b572d65050f2d1f573be",
+      "bytes": 2665
+    },
+    {
+      "path": "baseline01-STAGED.json",
+      "sha256": "b8f70c666a2d7a8e36287a51c07278d275e55cecce4068ec70e8917fc5ed6fe0",
+      "bytes": 4242
+    },
+    {
+      "path": "baseline01-WRAPPER.json",
+      "sha256": "75b385c5c62d5a9dbb36d555cd9f893755204bb696f77b1e8103e3996dc3b483",
+      "bytes": 6383
+    },
+    {
+      "path": "baseline01-WRAPPER.stderr",
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e",
+      "bytes": 30
+    },
+    {
+      "path": "baseline01-WRAPPER.stdout",
+      "sha256": "631e2dbfb703d58a98a7a95bfba7dd809705a55e4b37e0785fcdc10872c347ee",
+      "bytes": 348
+    },
+    {
+      "path": "baseline01-launcher.py",
+      "sha256": "8918bfcb1eca0daf8e570076cd73ec75598332665a4422f2f33af12dd76e1a55",
+      "bytes": 3802
+    },
+    {
+      "path": "candidate01/CASES.json",
+      "sha256": "efb77089b3e4b6f15b8e00c611499bfe0698d450b78b9bc4d0501dce7ecdd335",
+      "bytes": 23522
+    },
+    {
+      "path": "candidate01/INPUTS.json",
+      "sha256": "0e7fd4409a1f85dda36099db558ff1fb7f83b5d8c3c1af881fc0daca572cac29",
+      "bytes": 10820
+    },
+    {
+      "path": "candidate01/RESULT.json",
+      "sha256": "25b63bbdeda80800863f66e1ed771a27e490362663349ad501c98847bc7296c7",
+      "bytes": 23315
+    },
+    {
+      "path": "candidate01/SidebarControls.app/Contents/Info.plist",
+      "sha256": "2bb89895b001f012ce9ecb62045a68ba5f93f7053d8f51ca1ac76a57902f5bb3",
+      "bytes": 607
+    },
+    {
+      "path": "candidate01/SidebarControls.app/Contents/Resources/SidebarVC.nib",
+      "sha256": "9449a1086eacca0eb7a986ac367d40cbebea7caa507106342f624c18f8addece",
+      "bytes": 35609
+    },
+    {
+      "path": "candidate01/bundledArabicFont.swift",
+      "sha256": "3e3893a7f698a974d56b39e804fc65ae31adc6e0c491acbba334b39f8eafef3a",
+      "bytes": 197
+    },
+    {
+      "path": "candidate01/compile.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "candidate01/compile.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "candidate01/generated/AppLogger.swift",
+      "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436",
+      "bytes": 1513
+    },
+    {
+      "path": "candidate01/generated/BundledArabicTextField.swift",
+      "sha256": "ecef18a8c7c6b2e63814261d8192de250c5d87012e2aa57140ba4bafdf8a9ab6",
+      "bytes": 313
+    },
+    {
+      "path": "candidate01/generated/DSFSearchField.swift",
+      "sha256": "3b3eb0d9fd8278f2c2e48cb9f8e6e997418b488a55a03c9ca3f9bd3bf2abdad9",
+      "bytes": 9470
+    },
+    {
+      "path": "candidate01/generated/Driver.swift",
+      "sha256": "f1560ee2f82d421a61ea7f62f964f4a7b32fb9ca0d314ce76d6a8cafa2028af1",
+      "bytes": 19022
+    },
+    {
+      "path": "candidate01/generated/LibraryBackendModels.swift",
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "bytes": 32419
+    },
+    {
+      "path": "candidate01/generated/NotificationName.swift",
+      "sha256": "1d1bb7666ba61bc10c5f23aecb9cda559e4f0c1bf5a0cff5b2d15e688a79d9d0",
+      "bytes": 815
+    },
+    {
+      "path": "candidate01/generated/OriginalHelperMembers.swift",
+      "sha256": "c94437a07fe20e394cb0d3f1f736bdd7979c9e3e0c5e48233eb2d880ea4da3ff",
+      "bytes": 1410
+    },
+    {
+      "path": "candidate01/generated/RTLScrollView.swift",
+      "sha256": "65e69c2d4352072371b125bce258f9b5a0ce5f64a1b11f5818b9a4b4b4652a11",
+      "bytes": 1434
+    },
+    {
+      "path": "candidate01/generated/SidebarDelegate.swift",
+      "sha256": "74aaac9a70960990ba9db735894e10776269216c43bb1319422dd60cd067b985",
+      "bytes": 350
+    },
+    {
+      "path": "candidate01/generated/SidebarVC.swift",
+      "sha256": "59f79dd84a68ac185334c13156d105808d12f21f395256394e1cc535ce79068b",
+      "bytes": 11314
+    },
+    {
+      "path": "candidate01/generated/String+ArabicDigits.swift",
+      "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363",
+      "bytes": 2395
+    },
+    {
+      "path": "candidate01/generated/TOC.swift",
+      "sha256": "7aaf1e8185e7d72c230c0689ef0666dd6096894977f1d7d7f308873c0726dc50",
+      "bytes": 519
+    },
+    {
+      "path": "candidate01/generated/TOCNode.swift",
+      "sha256": "42c28989766ad887946c01b69a2bebb0e46d0342de8ad63f78f67a1d795f8152",
+      "bytes": 1139
+    },
+    {
+      "path": "candidate01/generated/UnusedApplicationPorts.swift",
+      "sha256": "59f4e259fce25f622d8bce34640aee26d0232628e6c49592a92512e77b24e736",
+      "bytes": 546
+    },
+    {
+      "path": "candidate01/inputs/ReaderTOCFilterRefreshControls.py",
+      "sha256": "75724ace716ae3a07a54442c70adf1f67857f5d0e30627db52467932f3d5a1ea",
+      "bytes": 30535
+    },
+    {
+      "path": "candidate01/inputs/Source/Core/Configuration/AppLogger.swift",
+      "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436",
+      "bytes": 1513
+    },
+    {
+      "path": "candidate01/inputs/Source/Core/Configuration/ReusableFunc.swift",
+      "sha256": "3def2955693e56cd370ae3b84ec65a27bd7f720f695f7f9c15fd75ece382ef2f",
+      "bytes": 13366
+    },
+    {
+      "path": "candidate01/inputs/Source/Core/Models/NotificationName.swift",
+      "sha256": "1d1bb7666ba61bc10c5f23aecb9cda559e4f0c1bf5a0cff5b2d15e688a79d9d0",
+      "bytes": 815
+    },
+    {
+      "path": "candidate01/inputs/Source/Core/TextProcessing/String+ArabicDigits.swift",
+      "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363",
+      "bytes": 2395
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Library/macOS/LibraryVC.swift",
+      "sha256": "71aa3d7ce3180904cb52cf5e08f873d603b8b57de8d020cc7a83b55a92e41f9c",
+      "bytes": 8793
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Reader/Models/TOC.swift",
+      "sha256": "7aaf1e8185e7d72c230c0689ef0666dd6096894977f1d7d7f308873c0726dc50",
+      "bytes": 519
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Reader/Models/TOCNode.swift",
+      "sha256": "42c28989766ad887946c01b69a2bebb0e46d0342de8ad63f78f67a1d795f8152",
+      "bytes": 1139
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Reader/Protocols/SidebarDelegate.swift",
+      "sha256": "74aaac9a70960990ba9db735894e10776269216c43bb1319422dd60cd067b985",
+      "bytes": 350
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Reader/ViewModel/BookTOCViewModel.swift",
+      "sha256": "cd4db06eb4b27c05bdfd262650ea2210b7a510e46c102086e60793f39e744706",
+      "bytes": 14471
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift",
+      "sha256": "2030091772d9493172fbd97b45367217b07d8be6c37d2dbd99c5f5621867549a",
+      "bytes": 22382
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift",
+      "sha256": "18370ba16f7a0fda9615b3c17fd17e8ddc213bbfe6173d6722287151caabfa3c",
+      "bytes": 11932
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Reader/macOS/IbarotTextVC.swift",
+      "sha256": "47f74b3788f6c3230fb5104c87d902be357116b3a01c3d6b2b989be6f3301510",
+      "bytes": 30521
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Reader/macOS/SidebarVC.swift",
+      "sha256": "59f79dd84a68ac185334c13156d105808d12f21f395256394e1cc535ce79068b",
+      "bytes": 11314
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Reader/macOS/ViewerSplitVC.swift",
+      "sha256": "70f449e87f56e0829292b6e116a89a7a2d27897a2dd63397ebce9ee98b70a5a0",
+      "bytes": 10796
+    },
+    {
+      "path": "candidate01/inputs/Source/LibraryBackend/LibraryBackendModels.swift",
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "bytes": 32419
+    },
+    {
+      "path": "candidate01/inputs/Source/UI/macOS/Add-On View/BundledArabicTextField.swift",
+      "sha256": "ecef18a8c7c6b2e63814261d8192de250c5d87012e2aa57140ba4bafdf8a9ab6",
+      "bytes": 313
+    },
+    {
+      "path": "candidate01/inputs/Source/UI/macOS/Add-On View/SearchField/DSFSearchField.swift",
+      "sha256": "3b3eb0d9fd8278f2c2e48cb9f8e6e997418b488a55a03c9ca3f9bd3bf2abdad9",
+      "bytes": 9470
+    },
+    {
+      "path": "candidate01/inputs/Source/UI/macOS/ScrollView/RTLScrollView.swift",
+      "sha256": "65e69c2d4352072371b125bce258f9b5a0ce5f64a1b11f5818b9a4b4b4652a11",
+      "bytes": 1434
+    },
+    {
+      "path": "candidate01/inputs/Source/UI/macOS/SplitView/SplitVC.swift",
+      "sha256": "ca70e523fb340ad08d4b05b3270675651c3c4bbc60c56640eb86fe8c09b3bdd7",
+      "bytes": 15868
+    },
+    {
+      "path": "candidate01/inputs/Source/UI/macOS/Window/MainWindow.swift",
+      "sha256": "24ab4f61b96136636aa16ddfd474b712e4eba1fb9c1fb25b6ae52cdba6ecadc2",
+      "bytes": 19297
+    },
+    {
+      "path": "candidate01/inputs/Source/UI/macOS/XIB/Base.lproj/SidebarVC.xib",
+      "sha256": "30da87646ccc8584e71cac8bf0620dd715caa52d1757db29221202b9e1b12fb3",
+      "bytes": 15224
+    },
+    {
+      "path": "candidate01/resource.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "candidate01/resource.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "candidate01/rtl.swift",
+      "sha256": "1e9737d7c51a996d630ab55deb23eac92346240b8b7076fa38df4e55a7ca73d4",
+      "bytes": 209
+    },
+    {
+      "path": "candidate01/runtime.stderr",
+      "sha256": "958a6957bee99cf99d23112154c78ab2a259f3a32cca6b1c4331f026f4169169",
+      "bytes": 1548
+    },
+    {
+      "path": "candidate01/runtime.stdout",
+      "sha256": "9dfa939335fc3310c66542a0d41ad79fbd661f237d454203782b0d43fb69d08a",
+      "bytes": 24182
+    },
+    {
+      "path": "candidate01/setupSearchField.swift",
+      "sha256": "073569fc224dd114f313f63bddd9ad1837179b0a4f6559d77331dee05754bf57",
+      "bytes": 927
+    },
+    {
+      "path": "candidate01-AFTER.json",
+      "sha256": "554d7acd1f1799f57a96f6d53cb90f62ee341425fdec5dc9468db26bb0ba77b1",
+      "bytes": 1702
+    },
+    {
+      "path": "candidate01-FIT.json",
+      "sha256": "2f312ea7c7449b5e32ac03eb046646cd388f50e2b375c53cdd1180f72a7fa7f0",
+      "bytes": 1967
+    },
+    {
+      "path": "candidate01-STAGED.json",
+      "sha256": "2a6c9a25bad48deceed31e31d15852cbb900164fd358dfce17056fa98ac42b90",
+      "bytes": 4244
+    },
+    {
+      "path": "candidate01-WRAPPER.json",
+      "sha256": "404f5bd89b3c7fb567fa976000d654cf1b68e0f024be7ae73d02199f00703364",
+      "bytes": 993
+    },
+    {
+      "path": "candidate01-WRAPPER.stderr",
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e",
+      "bytes": 30
+    },
+    {
+      "path": "candidate01-WRAPPER.stdout",
+      "sha256": "018d2f811a98be592d9741e85107dcf63e1a8fb274b9b9b5335e3104f2b7185e",
+      "bytes": 348
+    },
+    {
+      "path": "candidate01-launcher.py",
+      "sha256": "6784268e888fc505024a3744966ce6582f4766b5350ba4598101aec8d5b85256",
+      "bytes": 3803
+    }
+  ]
+}
