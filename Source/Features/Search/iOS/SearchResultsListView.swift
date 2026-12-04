@@ -256,8 +256,8 @@ struct SearchResultRow: View {
             if item.page <= 0 && item.part <= 0 {
                 return ""
             }
-            return "ص: \(item.page)".convertToArabicDigits() +
-                " -" + "ج: \(item.part)".convertToArabicDigits()
+            return "\(String(localized: "Page")): \(item.page)".convertToArabicDigits() +
+                " -" + "\(String(localized: "Part")): \(item.part)".convertToArabicDigits()
         }
     }
 

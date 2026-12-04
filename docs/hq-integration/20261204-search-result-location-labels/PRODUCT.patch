@@ -1,0 +1,9 @@
+diff --git a/Source/Features/Search/iOS/SearchResultsListView.swift b/Source/Features/Search/iOS/SearchResultsListView.swift
+index da5690c..d4fa7b1 100644
+--- a/Source/Features/Search/iOS/SearchResultsListView.swift
++++ b/Source/Features/Search/iOS/SearchResultsListView.swift
+@@ -259,2 +259,2 @@ struct SearchResultRow: View {
+-            return "ص: \(item.page)".convertToArabicDigits() +
+-                " -" + "ج: \(item.part)".convertToArabicDigits()
++            return "\(String(localized: "Page")): \(item.page)".convertToArabicDigits() +
++                " -" + "\(String(localized: "Part")): \(item.part)".convertToArabicDigits()

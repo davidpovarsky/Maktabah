@@ -1,0 +1,213 @@
+{
+  "at": "2026-12-04T21:57:31.400382+00:00",
+  "status": "SOURCE_VERIFIED_ONLY",
+  "base": "716f5f3d506caba45b43863f62d8d4497205b6e6",
+  "shared_head_at_allocation": "7eefa1076a38641751dcd349edd8b2b66b661d72",
+  "branch": "otz/completion-search-result-location-labels-20261204",
+  "worktree": "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-search-result-location-labels-20261204",
+  "source": "Source/Features/Search/iOS/SearchResultsListView.swift",
+  "before": {
+    "bytes": 24721,
+    "sha256": "0b8df367f5883b7ae2d65456a7b2e7b5f827dc4734e4bb10cfbd1fac276e900f",
+    "blob": "da5690c76b3b1c3a7c3024ee52d1bc4ec4b8bd6c"
+  },
+  "after": {
+    "bytes": 24773,
+    "sha256": "21b5827d4b9983053329a01377bc1d2f4dff8c3d4fcc0b85118ffbc7ace0f195",
+    "blob": "d4fa7b1a930a02047cc6b94e9a522a863166e7dd"
+  },
+  "upstream": {
+    "repository": "bismillah-100/Maktabah",
+    "ref": "4203de5fd77beb119e5826e039be1a61325f7be0",
+    "blob": "1ae742e7c369a5797db7c08ed22c36d63bfbe4d5",
+    "sha256": "cd3e6f12a42afd5f2c93969276fa62a1d6175de60ea2127bdfd75a232bf82a09",
+    "bytes": 4576
+  },
+  "classification": "UPSTREAM_OWNED original row with pre-existing downstream integration; two necessary resource hooks only",
+  "upstream_full_current_file_equality": false,
+  "original_label_expressions_present_in_upstream": true,
+  "replacements": [
+    {
+      "before": "return \"ص: \\(item.page)\".convertToArabicDigits()",
+      "after": "return \"\\(String(localized: \"Page\")): \\(item.page)\".convertToArabicDigits()"
+    },
+    {
+      "before": "\" -\" + \"ج: \\(item.part)\".convertToArabicDigits()",
+      "after": "\" -\" + \"\\(String(localized: \"Part\")): \\(item.part)\".convertToArabicDigits()"
+    }
+  ],
+  "whole_file_inverse_exact": true,
+  "source_bindings": [
+    {
+      "path": "Source/Features/Search/iOS/SearchResultsListView.swift",
+      "ref": "716f5f3d506caba45b43863f62d8d4497205b6e6",
+      "bytes": 24721,
+      "sha256": "0b8df367f5883b7ae2d65456a7b2e7b5f827dc4734e4bb10cfbd1fac276e900f",
+      "blob": "da5690c76b3b1c3a7c3024ee52d1bc4ec4b8bd6c",
+      "tree": "100644 blob da5690c76b3b1c3a7c3024ee52d1bc4ec4b8bd6c\tSource/Features/Search/iOS/SearchResultsListView.swift\n"
+    },
+    {
+      "path": "Source/Features/Search/iOS/SearchModeView.swift",
+      "ref": "716f5f3d506caba45b43863f62d8d4497205b6e6",
+      "bytes": 14055,
+      "sha256": "45f2a9968b2d9ef5aafaf04d38afa84de780ad0787f4551c3cf58ae1397417fd",
+      "blob": "0c8653f393e249350ad4908b1626a2b20a14ae37",
+      "tree": "100644 blob 0c8653f393e249350ad4908b1626a2b20a14ae37\tSource/Features/Search/iOS/SearchModeView.swift\n"
+    },
+    {
+      "path": "Source/Features/Reader/iOS/Toolbar/iOSBookSearchView.swift",
+      "ref": "716f5f3d506caba45b43863f62d8d4497205b6e6",
+      "bytes": 6004,
+      "sha256": "580ee709da51687a8f8bf6bf44c25db594784985b3e2bb3a3eaeb7367982ab90",
+      "blob": "b1c1b4a1c0b7d5ad24cf3425142e4f76afcd1a56",
+      "tree": "100644 blob b1c1b4a1c0b7d5ad24cf3425142e4f76afcd1a56\tSource/Features/Reader/iOS/Toolbar/iOSBookSearchView.swift\n"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareView.swift",
+      "ref": "716f5f3d506caba45b43863f62d8d4497205b6e6",
+      "bytes": 12193,
+      "sha256": "f461256f2e372ab98ec7f2a2e8fe29f36d2dca01ba25340e7cb429392aeac014",
+      "blob": "7716dfe9a8f844fa4fb583d1c92d029d6e6e704f",
+      "tree": "100644 blob 7716dfe9a8f844fa4fb583d1c92d029d6e6e704f\tSource/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareView.swift\n"
+    },
+    {
+      "path": "Source/Otzaria/Search/OtzariaTextSearchView.swift",
+      "ref": "716f5f3d506caba45b43863f62d8d4497205b6e6",
+      "bytes": 12036,
+      "sha256": "0286f2802bdf7c11f09b0d0f4b7c763d97302f9f157af58f6a77626457827888",
+      "blob": "3886b7dd00b44d1954d6f801b80045c2737b14e3",
+      "tree": "100644 blob 3886b7dd00b44d1954d6f801b80045c2737b14e3\tSource/Otzaria/Search/OtzariaTextSearchView.swift\n"
+    },
+    {
+      "path": "Source/Features/Search/ViewModel/Extensions/Search+SavedResults.swift",
+      "ref": "716f5f3d506caba45b43863f62d8d4497205b6e6",
+      "bytes": 6082,
+      "sha256": "c20b6fdbc650c36a843f7ff890878d545be4f3aaa6f68f1c3c540c6a688ca6c4",
+      "blob": "58eee2d744b89ff083029e985e3a0d20e3c95af7",
+      "tree": "100644 blob 58eee2d744b89ff083029e985e3a0d20e3c95af7\tSource/Features/Search/ViewModel/Extensions/Search+SavedResults.swift\n"
+    },
+    {
+      "path": "Source/Features/Search/Models/SearchResultItem.swift",
+      "ref": "716f5f3d506caba45b43863f62d8d4497205b6e6",
+      "bytes": 6608,
+      "sha256": "e02caaa7753be730298eb16c9597cf6620ac4186fb5e454d68c225087627f544",
+      "blob": "2eed19f58dae86205bfd01b838db77a5ad1129ba",
+      "tree": "100644 blob 2eed19f58dae86205bfd01b838db77a5ad1129ba\tSource/Features/Search/Models/SearchResultItem.swift\n"
+    }
+  ],
+  "resource": {
+    "path": "Source/Localizable.xcstrings",
+    "ref": "716f5f3d506caba45b43863f62d8d4497205b6e6",
+    "blob": "3c1da6042c181c286e80c660ccedcaab1211aaf3",
+    "sourceLanguage": "en",
+    "tree": "100644 blob 3c1da6042c181c286e80c660ccedcaab1211aaf3\tSource/Localizable.xcstrings\n"
+  },
+  "resource_values": {
+    "Page": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الصفحة"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halaman"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עמוד"
+          }
+        }
+      }
+    },
+    "Part": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الجزء"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Juz"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חלק"
+          }
+        }
+      }
+    }
+  },
+  "english_policy": "Existing source-language English key fallback; no explicit en entry for Page/Part.",
+  "current_successor_input_join": {
+    "path": "/mnt/development/projects/evidence/otz-completion-result-writer-errors-29cba681/NEXT-SEARCH-LOCATION-INTAKE/CURRENT-SHARED-JOIN02.json",
+    "sha256": "d2beb221e47d17acfe7feef5d00eaacd4d9b2dd3139c0f7bb6aa8c4fc1535ac6",
+    "unchanged_input_paths": 8
+  },
+  "unchanged_bytes": "All other complete-file bytes exact by two-site inverse, including original digit conversion, punctuation, zero predicate, native/locator/override paths and all other row/list behavior.",
+  "product_diff": {
+    "command": [
+      "git",
+      "diff",
+      "--no-ext-diff",
+      "--unified=0",
+      "--",
+      "Source/Features/Search/iOS/SearchResultsListView.swift"
+    ],
+    "sha256": "db4b7e902bef906853586c87d5c111145d77259ff1f13e8de403e713b9c6bd13",
+    "additions": 2,
+    "deletions": 2
+  },
+  "product_diff_check": {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "syntax_parse": {
+    "argv": [
+      "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+      "-frontend",
+      "-parse",
+      "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-search-result-location-labels-20261204/Source/Features/Search/iOS/SearchResultsListView.swift"
+    ],
+    "cwd": "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-search-result-location-labels-20261204",
+    "pid": 3907814,
+    "pgid": 3907814,
+    "exit": 0,
+    "timeout": false,
+    "duration_seconds": 0.07237711799098179,
+    "stdout": "",
+    "stderr": "",
+    "signals": [],
+    "owned_group_after": []
+  },
+  "compiler": {
+    "invoked": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+    "resolved": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift-driver",
+    "binary_sha256": "af1677fded5375ea13562c192426a847958228870ba4a26648d7f79086da835e",
+    "version_exit": 0,
+    "version_stdout": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu\n",
+    "version_stderr": ""
+  },
+  "root_allocation_sha256": "dee477569a6da58ca8379370540e019745be7cc6ce4bc474291a4ecd6a6ec751",
+  "asana_execution_claim": "1221187166756289",
+  "proposal_sha256": "722533fb8a2f44d0bff161bc8b6f5a7b357152965978e7bfa24502a0d7c6a8a8",
+  "ownership_final_gate_sha256": "926c176a2f870dfa2690cd52f97277e60120f0dbc314728e2933c01f60b7dbdc",
+  "guidance_receipt_sha256": "6eb4af40c991f5db9a826265c701fda117b8346837385f4ede0abfb8a545f3af",
+  "fixture_test_suite": "NOT_RUN; no new mirror or native suite for the two-label resource hookup",
+  "native_ui_apple_sdk_typecheck_storage_app_build": "NOT_RUN",
+  "source_carry": "Historical native/component whole-file input identities remain historical; no current integrated runtime acceptance asserted.",
+  "free_bytes_after": 1231867904
+}
