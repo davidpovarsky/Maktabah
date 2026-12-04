@@ -112,7 +112,8 @@ public final class ReaderSelectionRangeMapper {
             }
 
             // P3-3: Prohibit silent identity mapping if display differs from source and no mapper is provided
-            if displayedText != sourceText && mappingProvider == nil {
+            // Canonical equality can hide different UTF-16 coordinates.
+            if mappingProvider == nil && !displayedText.utf16.elementsEqual(sourceText.utf16) {
                 return .failure(.mappingRequiredAcrossDifferentRenders)
             }
         }
