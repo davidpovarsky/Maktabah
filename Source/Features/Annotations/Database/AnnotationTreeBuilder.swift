@@ -793,7 +793,7 @@ final class AnnotationTreeBuilder: @unchecked Sendable {
         var removedEntries: [TagUpdateDiff.RemovedEntry] = []
         var updatedNodes: [AnnotationNode] = []
 
-        for tagNode in root.children {
+        for tagNode in root.children.reversed() {
             var indicesToRemove: [Int] = []
 
             for (idx, child) in tagNode.children.enumerated() {

@@ -1,0 +1,13 @@
+diff --git a/Source/Features/Annotations/Database/AnnotationTreeBuilder.swift b/Source/Features/Annotations/Database/AnnotationTreeBuilder.swift
+index ddbbcdf..c7db912 100644
+--- a/Source/Features/Annotations/Database/AnnotationTreeBuilder.swift
++++ b/Source/Features/Annotations/Database/AnnotationTreeBuilder.swift
+@@ -793,7 +793,7 @@ final class AnnotationTreeBuilder: @unchecked Sendable {
+         var removedEntries: [TagUpdateDiff.RemovedEntry] = []
+         var updatedNodes: [AnnotationNode] = []
+ 
+-        for tagNode in root.children {
++        for tagNode in root.children.reversed() {
+             var indicesToRemove: [Int] = []
+ 
+             for (idx, child) in tagNode.children.enumerated() {
