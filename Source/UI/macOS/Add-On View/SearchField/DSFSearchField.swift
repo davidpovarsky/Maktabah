@@ -88,7 +88,10 @@ import AppKit
             return
         }
 
-        guard cell.searchButtonRect(forBounds: bounds).contains(point) else { return }
+        guard cell.searchButtonRect(forBounds: bounds).contains(point) else {
+            super.mouseDown(with: event)
+            return
+        }
 
         // Jika klik di area text / search icon → tampilkan menu RTL
         let menu = buildRTLSearchMenu()

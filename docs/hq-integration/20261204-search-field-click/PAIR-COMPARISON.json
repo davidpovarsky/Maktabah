@@ -1,0 +1,201 @@
+{
+  "at": "2026-12-04T11:52:15.812318+00:00",
+  "qualified": true,
+  "base": "dbe965f7048db81ff3aea7448f3da0decdcd2439",
+  "sameHost": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "sameToolchain": {
+    "swiftc": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    "swiftcSHA256": "84b410d8143298f90ab0b721d488dab90e2fdbf23577ae6186162832a1155cb7",
+    "clang": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+    "clangSHA256": "5922f5f7843fee699497c45cc98134b6686e0a5e2fa8a5866ab74c5482fa87a5",
+    "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+    "target": "arm64-apple-macos15.0",
+    "jobs": 1
+  },
+  "counts": {
+    "baseline": [
+      63,
+      18
+    ],
+    "candidate": [
+      81,
+      0
+    ]
+  },
+  "sameCaseNamesAndExpectedValues": true,
+  "caseGroups": {
+    "text": 36,
+    "cancel": 12,
+    "fallback": 12,
+    "icon": 20,
+    "recorders": 1
+  },
+  "changedObservations": [
+    {
+      "name": "text.ltr.single.oneSuperclassDispatch",
+      "expected": "1",
+      "baseline": "0",
+      "candidate": "1"
+    },
+    {
+      "name": "text.ltr.single.sameReceiver",
+      "expected": "true",
+      "baseline": "false",
+      "candidate": "true"
+    },
+    {
+      "name": "text.ltr.single.sameEvent",
+      "expected": "true",
+      "baseline": "false",
+      "candidate": "true"
+    },
+    {
+      "name": "text.ltr.double.oneSuperclassDispatch",
+      "expected": "1",
+      "baseline": "0",
+      "candidate": "1"
+    },
+    {
+      "name": "text.ltr.double.sameReceiver",
+      "expected": "true",
+      "baseline": "false",
+      "candidate": "true"
+    },
+    {
+      "name": "text.ltr.double.sameEvent",
+      "expected": "true",
+      "baseline": "false",
+      "candidate": "true"
+    },
+    {
+      "name": "text.ltr.shift.oneSuperclassDispatch",
+      "expected": "1",
+      "baseline": "0",
+      "candidate": "1"
+    },
+    {
+      "name": "text.ltr.shift.sameReceiver",
+      "expected": "true",
+      "baseline": "false",
+      "candidate": "true"
+    },
+    {
+      "name": "text.ltr.shift.sameEvent",
+      "expected": "true",
+      "baseline": "false",
+      "candidate": "true"
+    },
+    {
+      "name": "text.rtl.single.oneSuperclassDispatch",
+      "expected": "1",
+      "baseline": "0",
+      "candidate": "1"
+    },
+    {
+      "name": "text.rtl.single.sameReceiver",
+      "expected": "true",
+      "baseline": "false",
+      "candidate": "true"
+    },
+    {
+      "name": "text.rtl.single.sameEvent",
+      "expected": "true",
+      "baseline": "false",
+      "candidate": "true"
+    },
+    {
+      "name": "text.rtl.double.oneSuperclassDispatch",
+      "expected": "1",
+      "baseline": "0",
+      "candidate": "1"
+    },
+    {
+      "name": "text.rtl.double.sameReceiver",
+      "expected": "true",
+      "baseline": "false",
+      "candidate": "true"
+    },
+    {
+      "name": "text.rtl.double.sameEvent",
+      "expected": "true",
+      "baseline": "false",
+      "candidate": "true"
+    },
+    {
+      "name": "text.rtl.shift.oneSuperclassDispatch",
+      "expected": "1",
+      "baseline": "0",
+      "candidate": "1"
+    },
+    {
+      "name": "text.rtl.shift.sameReceiver",
+      "expected": "true",
+      "baseline": "false",
+      "candidate": "true"
+    },
+    {
+      "name": "text.rtl.shift.sameEvent",
+      "expected": "true",
+      "baseline": "false",
+      "candidate": "true"
+    }
+  ],
+  "unchangedPassingObservations": 63,
+  "inputs": {
+    "count": 2,
+    "unchanged": 1,
+    "wholeOriginalFiles": 1,
+    "sourceExtractions": 0,
+    "productSubstitutions": 0,
+    "derivedFixtureCount": 3,
+    "derivedFixturesExactAndUnchanged": true
+  },
+  "onlyExactProductGuardChanged": true,
+  "actualNativeGeometryValidatedByFixture": true,
+  "recorderRestorationObservedBothPhases": true,
+  "compileAndRuntimeDiagnosticsEmpty": true,
+  "versionStderrClassification": "Both actual --version stderr files contain only swift-driver version: 1.168.6 ; metadata retained verbatim. No compile/runtime diagnostic waived.",
+  "normalizedCommandArgvExact": true,
+  "strictExits": {
+    "baseline": {
+      "recorderCompile": 0,
+      "originalCompile": 0,
+      "runtime": 1,
+      "wrapper": 1
+    },
+    "candidate": {
+      "recorderCompile": 0,
+      "originalCompile": 0,
+      "runtime": 0,
+      "wrapper": 0
+    }
+  },
+  "rawReceipts": {
+    "baselineRESULT": "62d4a57aedaa32a10779a48a7e49195ffecc877d30ec2e417b82a0ad7506ff6b",
+    "candidateRESULT": "51d20091d7c032bd3b81f030d3430eeb5401a7ab238cbcdbf0c27ec9f4f4ef4d",
+    "baselineINPUTS": "35cc1b9a83c5ac4afc3b4a9b93b8f04f04831c2c0bdd14cd1569f5881886910b",
+    "candidateINPUTS": "da19a235c2391080a2e7a5c7620d7fec11a77c2676c3d7e2be212daafb9aab83",
+    "baselineCASES": "5acad0d759db4acc7e405ba3b30b0fcca24d76f52eec523d005fe10d742119a6",
+    "candidateCASES": "f7f5352dc8f624067daac7f8e3fda321f53e459b83fd26326654d55ea6c4ab40"
+  },
+  "mirroredFiles": 56,
+  "mirrorManifestSHA256": "bdd808f74d03f1702d2f42155f2b30c7c9ff137ab97befc21bc4079acf716e0c",
+  "productSHA256": "3b3eb0d9fd8278f2c2e48cb9f8e6e997418b488a55a03c9ca3f9bd3bf2abdad9",
+  "runnerSHA256": "95ced513bf3ecc820d6bf3ed82dc8b9b05a9eda1e3e47c82cc73bc2aa2cb55ae",
+  "boundary": [
+    "MainWindow.rtl is an explicit test value port.",
+    "Process-local NSSearchField.mouseDown and NSMenu.popup recorders capture dispatch only.",
+    "Original native method implementations are restored before process exit.",
+    "Native field editing and popup display intentionally do not execute.",
+    "Actual NSEvent, NSSearchFieldCell geometry, NSMenu, NSView conversion and entire original DSF class execute.",
+    "No foreground window, event posting, HID or autosaved recents; fixture uses no application defaults API."
+  ],
+  "notClaimed": [
+    "field-editor focus",
+    "rendered UI",
+    "App/native gate",
+    "engine/database",
+    "persistence",
+    "performance"
+  ]
+}
