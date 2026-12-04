@@ -1,0 +1,360 @@
+{
+  "at": 1796388194.7862473,
+  "base": "f219511e324caaf2fa99ef06e3a409c01f1ca5e7",
+  "branch": "otz/completion-reader-citation-localization-20261204",
+  "product": "Source/Features/Reader/ViewModel/Extensions/Reader+Citation.swift",
+  "preimage_sha256": "a633fbcf08a692ce4edee24b4c1482788e875268c7c8626d872831f54c51109f",
+  "postimage_sha256": "6a296369db0a6d8d487f32df65cd2d7c9e69c591691a56c0cd1a682145373987",
+  "runner": "Tests/HQ/reader/ReaderCitationLocalizationControls.py",
+  "runner_sha256": "f18a0dcf9763530fa42398e92c46501572ce3b8637c2c6208ddc905040d13a47",
+  "native": {
+    "baseline01": {
+      "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+      "started_at": 1796387985.581315,
+      "finished_at": 1796388000.5824971,
+      "pressure_level": 1,
+      "available_estimate_bytes": 4259676160,
+      "disk_free_bytes": 87337676800,
+      "native_cpu": 0,
+      "native_rss_bytes": 0,
+      "own_native_after": [],
+      "wrapper_exit": 1
+    },
+    "candidate01": {
+      "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+      "started_at": 1796388061.869267,
+      "finished_at": 1796388074.844882,
+      "pressure_level": 1,
+      "available_estimate_bytes": 3587997696,
+      "disk_free_bytes": 87233736704,
+      "native_cpu": 0,
+      "native_rss_bytes": 0,
+      "own_native_after": [],
+      "wrapper_exit": 0
+    }
+  },
+  "compiled_complete_original_files": 17,
+  "partial_original_member": "String+TextCleaning.removingHarakat",
+  "raw_files_verified": 166,
+  "full_original_source_bindings": {
+    "baseline01": {
+      "Source/Features/Reader/ViewModel/BookTOCViewModel.swift": {
+        "sha256": "cd4db06eb4b27c05bdfd262650ea2210b7a510e46c102086e60793f39e744706",
+        "git_blob": "93b4327a1b8cf22c65e369aac866894ec4678d33"
+      },
+      "Source/Features/Reader/Models/TOCNode.swift": {
+        "sha256": "42c28989766ad887946c01b69a2bebb0e46d0342de8ad63f78f67a1d795f8152",
+        "git_blob": "668ad222bef31e2c6cad0a87e6b92260c5cd44f4"
+      },
+      "Source/Features/Reader/Models/TOC.swift": {
+        "sha256": "7aaf1e8185e7d72c230c0689ef0666dd6096894977f1d7d7f308873c0726dc50",
+        "git_blob": "142876f716f486643edb03e8c7cf46182bfe6a83"
+      },
+      "Source/LibraryBackend/LibraryBackendModels.swift": {
+        "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+        "git_blob": "99449ab86273bbf6e9f128bf0f5e64f4bafd0821"
+      },
+      "Source/LibraryBackend/LegacyIdentityRegistry.swift": {
+        "sha256": "a4f9904516b93b1f0135c458fd6c537e123f91b5bb3d589e56ce6604d1a31025",
+        "git_blob": "e10c5af8654ce64b7a382323e993f4b373fb46e6"
+      },
+      "Source/Sefaria/Domain/SefariaModels.swift": {
+        "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e",
+        "git_blob": "db3ec99fc81e6f6f1a7be24819d1d32ee06f045c"
+      },
+      "Source/ChavrusaText/Navigation/TOCReadingLocationTracker.swift": {
+        "sha256": "eb868d58ffa7752dee5eae82228c9ccffbc36bd02812ccfd8a0d01c054541982",
+        "git_blob": "8837f135106bce47d6120f60dd4911b51089f1e4"
+      },
+      "Source/Features/Library/Models/BooksData.swift": {
+        "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea",
+        "git_blob": "18cf80a3bc21acd96f3d3c9053389c37ffd1c7ec"
+      },
+      "Source/Core/TextProcessing/StringInterner.swift": {
+        "sha256": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935",
+        "git_blob": "b7f691eebaa1e5f6660f55cf1c4dee3a4e64bd29"
+      },
+      "Source/Core/TextProcessing/String+Arabic.swift": {
+        "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9",
+        "git_blob": "ba55408aea3d36c1b181d6de05cca449d924afc5"
+      },
+      "Source/Core/TextProcessing/String+ArabicDigits.swift": {
+        "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363",
+        "git_blob": "5c5330f4b64a55e29a8d05ad200e1945653706d6"
+      },
+      "Source/Core/TextProcessing/String+TextCleaning.swift": {
+        "sha256": "dcbe10e5674006c54848a3275a710a3f74a95d946cfb2b160ee6330c6b5f604d",
+        "git_blob": "850fd24b71185ae4c91f444ea274cbbe6fe1f16d"
+      },
+      "Source/Core/Configuration/AppLogger.swift": {
+        "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436",
+        "git_blob": "64a597b7d900c8f2c7c80eadf7850f1dcece685f"
+      },
+      "Source/ChavrusaText/SystemIntegration/Writes/Storage/LegacyIdentitySharedDatabase.swift": {
+        "sha256": "00351e697ef775ae3322d5d792298eba0a9e6adf7ef07f9a2dbbe47b30dfbc88",
+        "git_blob": "939a3c537bb30131120650beaf8c6ae60c9fd15a"
+      },
+      "Source/Core/Database/SQLiteDatabase.swift": {
+        "sha256": "f0b3cd80cebf6d0d8b48234732b21551e7422cb7c9c4b25046beb3a6e6f02171",
+        "git_blob": "7bd1fc49843361b0da4a925b4a09463440f48501"
+      },
+      "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataFileLease.swift": {
+        "sha256": "91d058b7d627c06f3a0aff9f2075c78c6e687598232f57df7072f82e902cbfe6",
+        "git_blob": "ee63c0fc68ad265429260da900f7a9f4117fcec4"
+      },
+      "Source/Features/Reader/ViewModel/Extensions/Reader+Citation.swift": {
+        "sha256": "a633fbcf08a692ce4edee24b4c1482788e875268c7c8626d872831f54c51109f",
+        "git_blob": "7be95f29d3c8388159d7ea2b625e37fa78c59e43"
+      },
+      "Source/LibraryBackend/LibraryPresentationPolicy+Display.swift": {
+        "sha256": "2c1fb6af7a1d28add6249bde17b52695ef138fd65860f320814ed6cc638b5384",
+        "git_blob": "59173d54ed1be62eb25e6f1100771d8b10fb7547"
+      },
+      "Source/UI/iOS/Wrappers/iOSIbarotTextView.swift": {
+        "sha256": "d2f51a51d04fef64bac9267905434acddcf5c47d95d55bdb436963827a065a96",
+        "git_blob": "69b164ab3e38863f8ff13b3002f1a9cf2651e1b6"
+      },
+      "Source/Features/Reader/macOS/IbarotTextVC.swift": {
+        "sha256": "47f74b3788f6c3230fb5104c87d902be357116b3a01c3d6b2b989be6f3301510",
+        "git_blob": "a04ed7c989f2696a7cd9feba4bae4ed9fc44744b"
+      },
+      "Source/Features/Reader/iOS/Toolbar/iOSReaderNavigationPopoverView.swift": {
+        "sha256": "59212349bc82314c6487248f9b7cbc051ea2f95a44482e665559bbf845f35441",
+        "git_blob": "e7fdeeada1226cf42552b3b4484234e44d478293"
+      },
+      "Source/Localizable.xcstrings": {
+        "sha256": "c2d60447237306440274314406c9299af5ff7ce7754f182804169d2ea3e42853",
+        "git_blob": "3c1da6042c181c286e80c660ccedcaab1211aaf3"
+      }
+    },
+    "candidate01": {
+      "Source/Features/Reader/ViewModel/BookTOCViewModel.swift": {
+        "sha256": "cd4db06eb4b27c05bdfd262650ea2210b7a510e46c102086e60793f39e744706",
+        "git_blob": "93b4327a1b8cf22c65e369aac866894ec4678d33"
+      },
+      "Source/Features/Reader/Models/TOCNode.swift": {
+        "sha256": "42c28989766ad887946c01b69a2bebb0e46d0342de8ad63f78f67a1d795f8152",
+        "git_blob": "668ad222bef31e2c6cad0a87e6b92260c5cd44f4"
+      },
+      "Source/Features/Reader/Models/TOC.swift": {
+        "sha256": "7aaf1e8185e7d72c230c0689ef0666dd6096894977f1d7d7f308873c0726dc50",
+        "git_blob": "142876f716f486643edb03e8c7cf46182bfe6a83"
+      },
+      "Source/LibraryBackend/LibraryBackendModels.swift": {
+        "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+        "git_blob": "99449ab86273bbf6e9f128bf0f5e64f4bafd0821"
+      },
+      "Source/LibraryBackend/LegacyIdentityRegistry.swift": {
+        "sha256": "a4f9904516b93b1f0135c458fd6c537e123f91b5bb3d589e56ce6604d1a31025",
+        "git_blob": "e10c5af8654ce64b7a382323e993f4b373fb46e6"
+      },
+      "Source/Sefaria/Domain/SefariaModels.swift": {
+        "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e",
+        "git_blob": "db3ec99fc81e6f6f1a7be24819d1d32ee06f045c"
+      },
+      "Source/ChavrusaText/Navigation/TOCReadingLocationTracker.swift": {
+        "sha256": "eb868d58ffa7752dee5eae82228c9ccffbc36bd02812ccfd8a0d01c054541982",
+        "git_blob": "8837f135106bce47d6120f60dd4911b51089f1e4"
+      },
+      "Source/Features/Library/Models/BooksData.swift": {
+        "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea",
+        "git_blob": "18cf80a3bc21acd96f3d3c9053389c37ffd1c7ec"
+      },
+      "Source/Core/TextProcessing/StringInterner.swift": {
+        "sha256": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935",
+        "git_blob": "b7f691eebaa1e5f6660f55cf1c4dee3a4e64bd29"
+      },
+      "Source/Core/TextProcessing/String+Arabic.swift": {
+        "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9",
+        "git_blob": "ba55408aea3d36c1b181d6de05cca449d924afc5"
+      },
+      "Source/Core/TextProcessing/String+ArabicDigits.swift": {
+        "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363",
+        "git_blob": "5c5330f4b64a55e29a8d05ad200e1945653706d6"
+      },
+      "Source/Core/TextProcessing/String+TextCleaning.swift": {
+        "sha256": "dcbe10e5674006c54848a3275a710a3f74a95d946cfb2b160ee6330c6b5f604d",
+        "git_blob": "850fd24b71185ae4c91f444ea274cbbe6fe1f16d"
+      },
+      "Source/Core/Configuration/AppLogger.swift": {
+        "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436",
+        "git_blob": "64a597b7d900c8f2c7c80eadf7850f1dcece685f"
+      },
+      "Source/ChavrusaText/SystemIntegration/Writes/Storage/LegacyIdentitySharedDatabase.swift": {
+        "sha256": "00351e697ef775ae3322d5d792298eba0a9e6adf7ef07f9a2dbbe47b30dfbc88",
+        "git_blob": "939a3c537bb30131120650beaf8c6ae60c9fd15a"
+      },
+      "Source/Core/Database/SQLiteDatabase.swift": {
+        "sha256": "f0b3cd80cebf6d0d8b48234732b21551e7422cb7c9c4b25046beb3a6e6f02171",
+        "git_blob": "7bd1fc49843361b0da4a925b4a09463440f48501"
+      },
+      "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataFileLease.swift": {
+        "sha256": "91d058b7d627c06f3a0aff9f2075c78c6e687598232f57df7072f82e902cbfe6",
+        "git_blob": "ee63c0fc68ad265429260da900f7a9f4117fcec4"
+      },
+      "Source/Features/Reader/ViewModel/Extensions/Reader+Citation.swift": {
+        "sha256": "6a296369db0a6d8d487f32df65cd2d7c9e69c591691a56c0cd1a682145373987",
+        "git_blob": "97c07e4a9bbef0dc174d488b0c1ef48dbeaa29fb"
+      },
+      "Source/LibraryBackend/LibraryPresentationPolicy+Display.swift": {
+        "sha256": "2c1fb6af7a1d28add6249bde17b52695ef138fd65860f320814ed6cc638b5384",
+        "git_blob": "59173d54ed1be62eb25e6f1100771d8b10fb7547"
+      },
+      "Source/UI/iOS/Wrappers/iOSIbarotTextView.swift": {
+        "sha256": "d2f51a51d04fef64bac9267905434acddcf5c47d95d55bdb436963827a065a96",
+        "git_blob": "69b164ab3e38863f8ff13b3002f1a9cf2651e1b6"
+      },
+      "Source/Features/Reader/macOS/IbarotTextVC.swift": {
+        "sha256": "47f74b3788f6c3230fb5104c87d902be357116b3a01c3d6b2b989be6f3301510",
+        "git_blob": "a04ed7c989f2696a7cd9feba4bae4ed9fc44744b"
+      },
+      "Source/Features/Reader/iOS/Toolbar/iOSReaderNavigationPopoverView.swift": {
+        "sha256": "59212349bc82314c6487248f9b7cbc051ea2f95a44482e665559bbf845f35441",
+        "git_blob": "e7fdeeada1226cf42552b3b4484234e44d478293"
+      },
+      "Source/Localizable.xcstrings": {
+        "sha256": "c2d60447237306440274314406c9299af5ff7ce7754f182804169d2ea3e42853",
+        "git_blob": "3c1da6042c181c286e80c660ccedcaab1211aaf3"
+      }
+    }
+  },
+  "generated_bindings": {
+    "baseline01": {
+      "00-BookTOCViewModel.swift": "cd4db06eb4b27c05bdfd262650ea2210b7a510e46c102086e60793f39e744706",
+      "01-TOCNode.swift": "42c28989766ad887946c01b69a2bebb0e46d0342de8ad63f78f67a1d795f8152",
+      "02-TOC.swift": "7aaf1e8185e7d72c230c0689ef0666dd6096894977f1d7d7f308873c0726dc50",
+      "03-LibraryBackendModels.swift": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "04-LegacyIdentityRegistry.swift": "8e4554832291362e2ca176d8f1fdfa3503759ff0f54903948d605cd5f6d497c8",
+      "05-SefariaModels.swift": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e",
+      "06-TOCReadingLocationTracker.swift": "eb868d58ffa7752dee5eae82228c9ccffbc36bd02812ccfd8a0d01c054541982",
+      "07-BooksData.swift": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea",
+      "08-StringInterner.swift": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935",
+      "09-String+Arabic.swift": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9",
+      "10-String+ArabicDigits.swift": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363",
+      "11-String+TextCleaning.swift": "756fb513bcf4421e82bc8482fd44fa44fd38d90cb8333e79affc5446c93733d4",
+      "12-AppLogger.swift": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436",
+      "13-LegacyIdentitySharedDatabase.swift": "00351e697ef775ae3322d5d792298eba0a9e6adf7ef07f9a2dbbe47b30dfbc88",
+      "14-SQLiteDatabase.swift": "f0b3cd80cebf6d0d8b48234732b21551e7422cb7c9c4b25046beb3a6e6f02171",
+      "15-MaktabahUserDataFileLease.swift": "91d058b7d627c06f3a0aff9f2075c78c6e687598232f57df7072f82e902cbfe6",
+      "16-Reader+Citation.swift": "a633fbcf08a692ce4edee24b4c1482788e875268c7c8626d872831f54c51109f",
+      "17-LibraryPresentationPolicy+Display.swift": "2c1fb6af7a1d28add6249bde17b52695ef138fd65860f320814ed6cc638b5384",
+      "Boundaries.swift": "17b1a54c55060325bad24965cc51dd525635c8a9f95ad0a1d461846355fabc30",
+      "Controls.swift": "ae78e71d54130e0431031acf40e147448a80e8776f645a7865c7abc3f5b06a45"
+    },
+    "candidate01": {
+      "00-BookTOCViewModel.swift": "cd4db06eb4b27c05bdfd262650ea2210b7a510e46c102086e60793f39e744706",
+      "01-TOCNode.swift": "42c28989766ad887946c01b69a2bebb0e46d0342de8ad63f78f67a1d795f8152",
+      "02-TOC.swift": "7aaf1e8185e7d72c230c0689ef0666dd6096894977f1d7d7f308873c0726dc50",
+      "03-LibraryBackendModels.swift": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "04-LegacyIdentityRegistry.swift": "8e4554832291362e2ca176d8f1fdfa3503759ff0f54903948d605cd5f6d497c8",
+      "05-SefariaModels.swift": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e",
+      "06-TOCReadingLocationTracker.swift": "eb868d58ffa7752dee5eae82228c9ccffbc36bd02812ccfd8a0d01c054541982",
+      "07-BooksData.swift": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea",
+      "08-StringInterner.swift": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935",
+      "09-String+Arabic.swift": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9",
+      "10-String+ArabicDigits.swift": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363",
+      "11-String+TextCleaning.swift": "756fb513bcf4421e82bc8482fd44fa44fd38d90cb8333e79affc5446c93733d4",
+      "12-AppLogger.swift": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436",
+      "13-LegacyIdentitySharedDatabase.swift": "00351e697ef775ae3322d5d792298eba0a9e6adf7ef07f9a2dbbe47b30dfbc88",
+      "14-SQLiteDatabase.swift": "f0b3cd80cebf6d0d8b48234732b21551e7422cb7c9c4b25046beb3a6e6f02171",
+      "15-MaktabahUserDataFileLease.swift": "91d058b7d627c06f3a0aff9f2075c78c6e687598232f57df7072f82e902cbfe6",
+      "16-Reader+Citation.swift": "6a296369db0a6d8d487f32df65cd2d7c9e69c591691a56c0cd1a682145373987",
+      "17-LibraryPresentationPolicy+Display.swift": "2c1fb6af7a1d28add6249bde17b52695ef138fd65860f320814ed6cc638b5384",
+      "Boundaries.swift": "17b1a54c55060325bad24965cc51dd525635c8a9f95ad0a1d461846355fabc30",
+      "Controls.swift": "ae78e71d54130e0431031acf40e147448a80e8776f645a7865c7abc3f5b06a45"
+    }
+  },
+  "same_ordered_checks": 64,
+  "original": {
+    "passed": 28,
+    "failed": 36
+  },
+  "candidate": {
+    "passed": 64,
+    "failed": 0
+  },
+  "unchanged_passing_rows": 28,
+  "changed_source_inputs": [
+    "Source/Features/Reader/ViewModel/Extensions/Reader+Citation.swift"
+  ],
+  "changed_generated_inputs": [
+    "16-Reader+Citation.swift"
+  ],
+  "unchanged_other_input_count": 22,
+  "same_compiler_sha256": "84b410d8143298f90ab0b721d488dab90e2fdbf23577ae6186162832a1155cb7",
+  "same_driver_sha256": "ae78e71d54130e0431031acf40e147448a80e8776f645a7865c7abc3f5b06a45",
+  "same_boundaries_sha256": "17b1a54c55060325bad24965cc51dd525635c8a9f95ad0a1d461846355fabc30",
+  "same_catalog_sha256": "c2d60447237306440274314406c9299af5ff7ce7754f182804169d2ea3e42853",
+  "same_actual_compiled_resource_files": [
+    {
+      "path": "ar.lproj/Localizable.strings",
+      "bytes": 44311,
+      "sha256": "0a389f9846135a4f4aa2ed37ee1fc063fed4ccfb423556abbd2b64b7bd06e31e"
+    },
+    {
+      "path": "ar.lproj/Localizable.stringsdict",
+      "bytes": 805,
+      "sha256": "9090a0d9c1b3d52998aa1653d9c8dfbaf06d9cc510b91e2bd8f08c33ee151321"
+    },
+    {
+      "path": "en.lproj/Localizable.strings",
+      "bytes": 52525,
+      "sha256": "bc87c70dabab966515d25a3f880d9ff5fb46448b4c92f6e2cd67300371e31252"
+    },
+    {
+      "path": "en.lproj/Localizable.stringsdict",
+      "bytes": 591,
+      "sha256": "cebcbfd66ed001ebf52278ca7a3766b15b68d0ca554fd3e2d86f71b07b71d75a"
+    },
+    {
+      "path": "he.lproj/Localizable.strings",
+      "bytes": 72475,
+      "sha256": "d8bc889b254612f81d78780f344b4726ac7cf1a08a53c68c84b7aa5b837eb474"
+    },
+    {
+      "path": "he.lproj/Localizable.stringsdict",
+      "bytes": 658,
+      "sha256": "4b6fe7b629e7e526b6a0870dea07b2f03e095a517ea97dcb83cb0ec5ae4b6741"
+    },
+    {
+      "path": "id.lproj/Localizable.strings",
+      "bytes": 37605,
+      "sha256": "d3ed1f6b01c8eafe993ccf3d29354cd55c550e9ee48aa121bf6f53039bf65a45"
+    },
+    {
+      "path": "id.lproj/Localizable.stringsdict",
+      "bytes": 540,
+      "sha256": "ef1d24e5865cc2811e786bcae6fb9897fa4d833cee1595540cca8ee38704fec1"
+    }
+  ],
+  "four_actual_locales": [
+    {
+      "language": "en",
+      "locale": "en_US"
+    },
+    {
+      "language": "he",
+      "locale": "he_IL"
+    },
+    {
+      "language": "ar",
+      "locale": "ar_IL"
+    },
+    {
+      "language": "id",
+      "locale": "id_ID"
+    }
+  ],
+  "registry": "All eight per-process drain/cleanup observations have mutation=0, persisted=0, scheduled=false, sharedStorageActive=false, with no owned values before or after cleanup.",
+  "product_inverse": "Exact reversal of only two append expressions equals the original complete file.",
+  "source_scope": "Complete original citation extension, TOC and display policy. Original setTOCData/deepestPath execute. Stored-property receiver and fail-fast unused provider/decompression ports are explicit. No database activated, mounted UI, pasteboard, share sheet, App lifecycle, package resolution, old native cohort or performance claim.",
+  "archive_sha256": "453595f7131aa8ee6f07ac82aa785db93e62bca948f4a190d5a20bdc79fd0140",
+  "result_hashes": {
+    "baseline01": "c647af790d4bd26554e82cd0d1a1ba03457242d41b1bc9c25e75933261fbc85c",
+    "candidate01": "18ff2c97c8794a8c1c1186b444cf945d1721ba3ee80b0171dae031ab7298d2ef"
+  },
+  "manifest_hashes": {
+    "baseline01": "300637bfec284389d435d16e562a741785e7c13389d1780627f03603fd2939c0",
+    "candidate01": "002ff12161b71ddd6d058c9e8b775581dc37a32b416844bf24409517d520a091"
+  }
+}

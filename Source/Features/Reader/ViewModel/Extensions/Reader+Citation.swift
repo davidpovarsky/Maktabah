@@ -46,10 +46,10 @@ extension ReaderViewModel {
     func getCopyPageInfo() -> String {
         var pageParts: [String] = []
         if let page = currentPage {
-            pageParts.append("ص \(page)".convertToArabicDigits())
+            pageParts.append("\(String(localized: "Page")) \(LibraryPresentationPolicy.localizedNumber(page))")
         }
         if let part = currentPart, part != -1 {
-            pageParts.append("ج \(part)".convertToArabicDigits())
+            pageParts.append("\(String(localized: "Part")) \(LibraryPresentationPolicy.localizedNumber(part))")
         }
         return pageParts.joined(separator: " - ")
     }
