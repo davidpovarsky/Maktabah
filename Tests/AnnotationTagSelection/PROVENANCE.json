@@ -1,0 +1,120 @@
+{
+  "base": "1a0a019ec92a2436a0a10f669061ffa4da81f25d",
+  "baseTree": "aef821c8c376f41c149a33c5eed7c10d432870a3",
+  "branch": "otz/completion-annotation-tag-selection-20261204",
+  "product": {
+    "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationTagVC.swift",
+    "classification": "UPSTREAM_OWNED",
+    "upstream": "bismillah-100/Maktabah",
+    "upstreamSHA": "4203de5fd77beb119e5826e039be1a61325f7be0",
+    "baselineBlob": "04a88bad464cdddf4a9342e09cac5c2c4e86abb1",
+    "candidateBlob": "cb2cf6d5e63f7817674d8288fdbddce11608cf45",
+    "candidateSHA256": "9fc3baef82e9215cfd9e255632e2efcfcac5362dad688527cfb399eff2479a16",
+    "onlyChange": "syncTokenFieldWithSelection reads all valid native selectedRowIndexes and keeps the existing deduplication/token/submit flow",
+    "outsideMethodExact": true
+  },
+  "tests": {
+    "path": "Tests/AnnotationTagSelection",
+    "classification": "DOWNSTREAM_OWNED",
+    "provisionalJob": "job_173d07dc8db0",
+    "baseline": [
+      80,
+      24
+    ],
+    "candidate": [
+      104,
+      0
+    ],
+    "scenarioCount": 12,
+    "scope": "Full original AppKit picker/control/nib behavior; explicit in-memory submit boundary; no DB, store, SDK, mounted-App or physical/UI automation acceptance",
+    "priorQualifiedBaselineJob": "job_5b5b2dc50917",
+    "priorCandidateJob": "job_5e1a06733c32",
+    "finalPair": {
+      "baseline": "baseline03",
+      "candidate": "candidate02",
+      "execution": "Direct SentinelX exec; raw tool results preserved in WRAPPER-EXITS.json",
+      "wrapperExits": [
+        1,
+        0
+      ],
+      "runnerSHA256": "8a822b4a4a474b34068572ac25075ebbc0c0a89aec982e9d727822424a0d7e94",
+      "baselineResultSHA256": "b75cb93461a133dfbdaf28ddb85bbacff2835316f1fad0d8791a87e24246b690",
+      "candidateResultSHA256": "ef1623a25ee114c9bd5f77a9232d6db9f71dfe05918e6135068abff61cc55fa8"
+    },
+    "wrapperReviewCorrection": "Initial wrapper did not propagate native runExit. Only test-runner exit handling changed; full production sources/Cases remained exact. All prior source/receipt checkpoints retained."
+  },
+  "ownership": {
+    "scanUTC": "2026-12-04T06:25:16.024919+00:00",
+    "actualRepos": 153,
+    "cleanPaths": 144,
+    "exceptions": [
+      {
+        "path": "/mnt/development/projects/agent-workspaces/Maktabah-final04-anytype-inspection-20261203",
+        "owner": "sentinelx",
+        "code": 128,
+        "status": "",
+        "error": "fatal: bad object HEAD"
+      },
+      {
+        "path": "/mnt/development/projects/agent-workspaces/Maktabah-otz-final02-integrated-2c47-20261203",
+        "owner": "root",
+        "code": 128,
+        "status": "",
+        "error": "fatal: bad object HEAD"
+      },
+      {
+        "path": "/mnt/development/projects/agent-workspaces/Maktabah-otz-final02-integration-20261203",
+        "owner": "sentinelx",
+        "code": 128,
+        "status": "",
+        "error": "fatal: bad object HEAD"
+      },
+      {
+        "path": "/mnt/development/projects/agent-workspaces/Maktabah-otz-final02-root-20261203",
+        "owner": "sentinelx",
+        "code": 128,
+        "status": "",
+        "error": "fatal: unable to read tree ec367827418914c9e08e6a58fbcd14e51bdcfc0a"
+      },
+      {
+        "path": "/mnt/development/projects/agent-workspaces/Maktabah-otz-pro03-hanlin-application99-20261203",
+        "owner": "sentinelx",
+        "code": 128,
+        "status": "",
+        "error": "fatal: bad object HEAD"
+      },
+      {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-final03-intents-extensions-20261203",
+        "owner": "sentinelx",
+        "code": 0,
+        "status": "D Source/Features/Annotations/macOS/OutlineView/AnnotationTagVC.swift",
+        "error": ""
+      },
+      {
+        "path": "/mnt/development/projects/worktrees/Maktabah-otz-final03-target-perf-verify-20261203",
+        "owner": "d_povarsky",
+        "code": 0,
+        "status": "D  Source/Features/Annotations/macOS/OutlineView/AnnotationTagVC.swift",
+        "error": ""
+      },
+      {
+        "path": "/mnt/development/projects/worktrees/Maktabah-pro02-producer-20261202",
+        "owner": "ubuntu",
+        "code": 128,
+        "status": "",
+        "error": "fatal: /mnt/development/projects/otzaria-portable-source-stage-20261201/Maktabah-portable.git/worktrees/Maktabah-pro02-producer-20261202/index: index file open failed: Permission denied"
+      },
+      {
+        "path": "/mnt/development/projects/worktrees/Maktabah-pro03-notebook-draft-consumer-20261201",
+        "owner": "ubuntu",
+        "code": 128,
+        "status": "",
+        "error": "fatal: /mnt/development/projects/otzaria-portable-source-stage-20261201/Maktabah-portable.git/worktrees/Maktabah-pro03-notebook-draft-consumer-20261201/index: index file open failed: Permission denied"
+      }
+    ],
+    "processes": [],
+    "asanaClaim": "1221157206786434",
+    "parentConversation": "conv-29cba681280745669204bb615df8dbb9"
+  },
+  "provenanceLimit": "Own checkout is shallow at exact immutable parent; no upstream merge/sync or merge-base ancestry claim. Original full affected file is byte-identical to actual pinned upstream."
+}

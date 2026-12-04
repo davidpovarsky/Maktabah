@@ -1,0 +1,11 @@
+{
+  "baseline01": "Provisional: genuine native selection reproduced24fail, but helper class shell omitted original @MainActor. Raw receipts/warning and exact runner retained. Not the qualified comparison baseline.",
+  "correction": "Compile complete original ReusableFunc+Alerts.swift (including actual @MainActor class); extract same original helper methods into its extension. No product/test expectation change.",
+  "oldRunnerSHA256": "6399d7dd5d05aca53ee978b4caa6846fe6b08bbc5b4f330d15a7917ad11efd9c",
+  "qualifiedRunnerSHA256": "723992bc9953b7d32725a379d6e1583107aa453ce96c54088412520484a62262",
+  "fullOriginalHelper": {
+    "path": "Source/Core/Configuration/ReusableFunc+Alerts.swift",
+    "sha256": "d1de2b91325e373239ef74be6f61ea731e92f8d8734b9433aa4eb2da4c2b1aa9",
+    "blob": "b14e63eff8865b03d44f56e55165dbc148f572be"
+  }
+}

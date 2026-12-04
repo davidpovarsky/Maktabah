@@ -1,0 +1,15 @@
+{
+  "baseline03": {
+    "ok": true,
+    "output": "{\"compileExit\": 0, \"runExit\": 1, \"passed\": 80, \"failed\": 24, \"scenarios\": 12, \"casesSHA256\": \"7f50191e9f4ab4bc431a7414f15482f68785e646853e926034bfcf8278968ff7\", \"manifestSHA256\": \"b4abbbfd345ccc18e2cd4a12ee697cd688c930cc1ca1a0c0393a1579bc4b4b4f\", \"phase\": \"baseline\", \"output\": \"/Users/m1/validation/otz-completion-annotation-tag-selection-29cba681/baseline03\"}\nswift-driver version: 1.168.6",
+    "duration": 7.75,
+    "returncode": 1
+  },
+  "candidate02": {
+    "ok": true,
+    "output": "{\"compileExit\": 0, \"runExit\": 0, \"passed\": 104, \"failed\": 0, \"scenarios\": 12, \"casesSHA256\": \"8c50481aae128dd9fbe1556b6bb72a026dc87d62aeb9eece0e737dc96a4a3c40\", \"manifestSHA256\": \"8e01b0343c37fb44414ab8d51aef837df2bbe9429691c09f6175d0432c4eb624\", \"phase\": \"candidate\", \"output\": \"/Users/m1/validation/otz-completion-annotation-tag-selection-29cba681/candidate02\"}\nswift-driver version: 1.168.6",
+    "duration": 5.99,
+    "returncode": 0,
+    "_notice": "You have 11 unread SentinelX notification(s) (job results and/or announcements). Call notifications_check to read them."
+  }
+}

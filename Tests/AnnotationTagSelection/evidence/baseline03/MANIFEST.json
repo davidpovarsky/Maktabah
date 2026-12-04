@@ -1,0 +1,240 @@
+{
+  "base": "1a0a019ec92a2436a0a10f669061ffa4da81f25d",
+  "phase": "baseline",
+  "qualification": {
+    "fullProductionFiles": [
+      "Source/Features/Annotations/macOS/OutlineView/AnnotationTagVC.swift",
+      "Source/Core/Configuration/AppLogger.swift",
+      "Source/Core/Configuration/ReusableFunc+Alerts.swift",
+      "Source/UI/macOS/Add-On View/TableCellViews/CellIViewIdentifier.swift",
+      "Source/UI/macOS/Add-On View/BundledArabicTextField.swift",
+      "Source/Extensions/PlatformColor+Hex.swift"
+    ],
+    "originalResources": [
+      "Source/UI/macOS/Add-On View/TableCellViews/OutlineView/Tag.xib",
+      "Source/Features/Annotations/Models/Annotation.xcstrings"
+    ],
+    "extractedUnrelatedHelpers": [
+      {
+        "source": "Source/Core/Configuration/ReusableFunc.swift",
+        "marker": "    static func bundledArabicFont(",
+        "bytes": 197,
+        "sha256": "3e3893a7f698a974d56b39e804fc65ae31adc6e0c491acbba334b39f8eafef3a"
+      },
+      {
+        "source": "Source/Core/Configuration/ReusableFunc.swift",
+        "marker": "    static func registerNib(",
+        "bytes": 451,
+        "sha256": "2d71f84e4f558cfe56c5cdad3f8ad2b3cea92e079f70546d2d57f471e5c6144a"
+      },
+      {
+        "source": "Source/Core/TextProcessing/StringExt.swift",
+        "marker": "    var localized: String {",
+        "bytes": 108,
+        "sha256": "cad4289f84910bb8434b3e4cbfc932174f153a74f9c6c9fb3561d4a189b208aa"
+      }
+    ],
+    "submitBoundary": "In-memory @MainActor recorder; no AnnotationStore or DB exists in the component.",
+    "resourceContainer": "Minimal own component bundle for original nib/catalog lookup; no original App target, SDK, SwiftPM, simulator or release build.",
+    "notClaimed": [
+      "mounted original application",
+      "pointer/keyboard UI automation",
+      "database persistence",
+      "full tagging acceptance"
+    ]
+  },
+  "inputs": [
+    {
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationTagVC.swift",
+      "bytes": 14449,
+      "sha256": "a9561e6585a1c17f25956d3850904e8d699447c7702aaf4589d4b70470179e72",
+      "gitBlob": "04a88bad464cdddf4a9342e09cac5c2c4e86abb1"
+    },
+    {
+      "path": "Source/Core/Configuration/AppLogger.swift",
+      "bytes": 1513,
+      "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436",
+      "gitBlob": "64a597b7d900c8f2c7c80eadf7850f1dcece685f"
+    },
+    {
+      "path": "Source/Core/Configuration/ReusableFunc+Alerts.swift",
+      "bytes": 1536,
+      "sha256": "d1de2b91325e373239ef74be6f61ea731e92f8d8734b9433aa4eb2da4c2b1aa9",
+      "gitBlob": "b14e63eff8865b03d44f56e55165dbc148f572be"
+    },
+    {
+      "path": "Source/UI/macOS/Add-On View/TableCellViews/CellIViewIdentifier.swift",
+      "bytes": 628,
+      "sha256": "32fa386176ec73895f5665675b945d342b98be888ae8b4707062f7666007d1be",
+      "gitBlob": "2f6850e23e3dc9af243768238a53345c3b6b9f31"
+    },
+    {
+      "path": "Source/UI/macOS/Add-On View/BundledArabicTextField.swift",
+      "bytes": 313,
+      "sha256": "ecef18a8c7c6b2e63814261d8192de250c5d87012e2aa57140ba4bafdf8a9ab6",
+      "gitBlob": "d7d960632c266a92fa1785d97a6cd2e1a4aaa54a"
+    },
+    {
+      "path": "Source/Extensions/PlatformColor+Hex.swift",
+      "bytes": 2543,
+      "sha256": "3ba047ea1d78e5293b3856f755b522bdacdfca90e7797e0644c06f5584b1dc06",
+      "gitBlob": "77d754e3630bf6799f3e924ff2ea39cf26aa6321"
+    },
+    {
+      "path": "Source/UI/macOS/Add-On View/TableCellViews/OutlineView/Tag.xib",
+      "bytes": 2371,
+      "sha256": "d4bf62ef935273ce6e0d321f3f4597a3fc37097cadd312ae57b1c81db19385e1",
+      "gitBlob": "89677a0f2a3dd8ef3934928973aa4cd41dc9a8f3"
+    },
+    {
+      "path": "Source/Features/Annotations/Models/Annotation.xcstrings",
+      "bytes": 17370,
+      "sha256": "1a5364d2a5f36c614f91933d1225547db1ed92614a9ac3615f3219d1445b88ba",
+      "gitBlob": "238e8bb2a3e2a676fb59e2af888a96e8c93553ff"
+    },
+    {
+      "path": "Source/Core/Configuration/ReusableFunc.swift",
+      "bytes": 13366,
+      "sha256": "3def2955693e56cd370ae3b84ec65a27bd7f720f695f7f9c15fd75ece382ef2f",
+      "gitBlob": "90e00238d741449411c28b840df71b9202eea5aa"
+    },
+    {
+      "path": "Source/Core/TextProcessing/StringExt.swift",
+      "bytes": 4296,
+      "sha256": "abe131690c68119906c7f8c51cac97d9d1d0ab1bd5dec635c19a86f37132a0d6",
+      "gitBlob": "b859125ebc4f805bebb2e0446933dfb44c7d2bc4"
+    },
+    {
+      "path": "Tests/AnnotationTagSelection/Cases.swift",
+      "bytes": 7157,
+      "sha256": "00d0f404bec745a9e1cad379e7256097a94496b0e4fb261e8f2573f6194adeda",
+      "gitBlob": "295e6b681baac236670f28fcb8d033d4bf27c004"
+    }
+  ],
+  "toolchain": {
+    "swiftc": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+    "swiftVersion": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+    "xcodeVersion": "Xcode 27.0\nBuild version 27A266a",
+    "host": "macOS-27.0-arm64-arm-64bit",
+    "machine": "arm64"
+  },
+  "commands": [
+    {
+      "name": "symbols",
+      "command": [
+        "xcrun",
+        "xcstringstool",
+        "generate-symbols",
+        "/Users/m1/validation/otz-completion-annotation-tag-selection-29cba681/baseline03/inputs/Source/Features/Annotations/Models/Annotation.xcstrings",
+        "--output-directory",
+        "/Users/m1/validation/otz-completion-annotation-tag-selection-29cba681/baseline03/generated",
+        "--language",
+        "swift"
+      ],
+      "exit": 0,
+      "started": 1796367108.863033,
+      "seconds": 0.0364
+    },
+    {
+      "name": "catalog",
+      "command": [
+        "xcrun",
+        "xcstringstool",
+        "compile",
+        "/Users/m1/validation/otz-completion-annotation-tag-selection-29cba681/baseline03/inputs/Source/Features/Annotations/Models/Annotation.xcstrings",
+        "--output-directory",
+        "/Users/m1/validation/otz-completion-annotation-tag-selection-29cba681/baseline03/TagSelectionComponent.app/Contents/Resources"
+      ],
+      "exit": 0,
+      "started": 1796367108.8994381,
+      "seconds": 0.022
+    },
+    {
+      "name": "nib",
+      "command": [
+        "xcrun",
+        "ibtool",
+        "--compile",
+        "/Users/m1/validation/otz-completion-annotation-tag-selection-29cba681/baseline03/TagSelectionComponent.app/Contents/Resources/Tag.nib",
+        "/Users/m1/validation/otz-completion-annotation-tag-selection-29cba681/baseline03/inputs/Source/UI/macOS/Add-On View/TableCellViews/OutlineView/Tag.xib"
+      ],
+      "exit": 0,
+      "started": 1796367108.9214442,
+      "seconds": 1.5141
+    },
+    {
+      "name": "compile",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-parse-as-library",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-module-name",
+        "Maktabah",
+        "-target",
+        "arm64-apple-macos15.0",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+        "-j",
+        "1",
+        "-module-cache-path",
+        "/Users/m1/validation/otz-completion-annotation-tag-selection-29cba681/baseline03/module-cache",
+        "/Users/m1/validation/otz-completion-annotation-tag-selection-29cba681/baseline03/inputs/Source/Features/Annotations/macOS/OutlineView/AnnotationTagVC.swift",
+        "/Users/m1/validation/otz-completion-annotation-tag-selection-29cba681/baseline03/inputs/Source/Core/Configuration/AppLogger.swift",
+        "/Users/m1/validation/otz-completion-annotation-tag-selection-29cba681/baseline03/inputs/Source/Core/Configuration/ReusableFunc+Alerts.swift",
+        "/Users/m1/validation/otz-completion-annotation-tag-selection-29cba681/baseline03/inputs/Source/UI/macOS/Add-On View/TableCellViews/CellIViewIdentifier.swift",
+        "/Users/m1/validation/otz-completion-annotation-tag-selection-29cba681/baseline03/inputs/Source/UI/macOS/Add-On View/BundledArabicTextField.swift",
+        "/Users/m1/validation/otz-completion-annotation-tag-selection-29cba681/baseline03/inputs/Source/Extensions/PlatformColor+Hex.swift",
+        "/Users/m1/validation/otz-completion-annotation-tag-selection-29cba681/baseline03/generated/GeneratedStringSymbols_Annotation.swift",
+        "/Users/m1/validation/otz-completion-annotation-tag-selection-29cba681/baseline03/generated/OriginalHelperMembers.swift",
+        "/Users/m1/validation/otz-completion-annotation-tag-selection-29cba681/baseline03/inputs/Tests/AnnotationTagSelection/Cases.swift",
+        "-o",
+        "/Users/m1/validation/otz-completion-annotation-tag-selection-29cba681/baseline03/TagSelectionComponent.app/Contents/MacOS/TagSelectionComponent"
+      ],
+      "exit": 0,
+      "started": 1796367110.435909,
+      "seconds": 5.4291
+    },
+    {
+      "name": "execute",
+      "command": [
+        "/Users/m1/validation/otz-completion-annotation-tag-selection-29cba681/baseline03/TagSelectionComponent.app/Contents/MacOS/TagSelectionComponent",
+        "/Users/m1/validation/otz-completion-annotation-tag-selection-29cba681/baseline03/CASES.json"
+      ],
+      "exit": 1,
+      "started": 1796367115.8650298,
+      "seconds": 0.4113
+    }
+  ],
+  "generatedSources": [
+    {
+      "path": "GeneratedStringSymbols_Annotation.swift",
+      "sha256": "596a7af3bb0020797b3a1dcf8b2ec478feeea74888df617371c45bdeb5d55d0b"
+    },
+    {
+      "path": "OriginalHelperMembers.swift",
+      "sha256": "860255af572f927b7622f4b6bcde342dec7abdc2e065923dc5bccb8e6c4cbea3"
+    }
+  ],
+  "resourceOutputs": [
+    {
+      "path": "Tag.nib",
+      "sha256": "6bc899711b1e1a6ae04274d6eea7e02ba637e2baf22e79c8e5f37a5d91a9a26d"
+    },
+    {
+      "path": "ar.lproj/Annotation.strings",
+      "sha256": "eb418ee8b20cd0db2acd3f9a3a1b60513c8c7a50b1604741c97892a136a4f88c"
+    },
+    {
+      "path": "en.lproj/Annotation.strings",
+      "sha256": "435a6e0678f900fec2a3a5c9f7f504b6aa8912362f365eb0833c8417a37716bf"
+    },
+    {
+      "path": "id.lproj/Annotation.strings",
+      "sha256": "a168a0387c8d40fc425062d1605367ba6e0d7c8ac9a09fddbf7b8308362dd32f"
+    }
+  ],
+  "runnerSHA256": "8a822b4a4a474b34068572ac25075ebbc0c0a89aec982e9d727822424a0d7e94"
+}
