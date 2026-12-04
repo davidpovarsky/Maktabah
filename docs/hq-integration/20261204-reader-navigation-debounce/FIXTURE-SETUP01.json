@@ -1,0 +1,11 @@
+{
+  "phase": "baseline01",
+  "qualified": false,
+  "resource_exit": 0,
+  "compile_exit": 1,
+  "executed_controls": 0,
+  "cause": "Nested test-only Axis AppKit methods were nonisolated",
+  "correction": "Six explicit @MainActor annotations on test-only UI accessor/dispatch methods",
+  "production_unchanged": true,
+  "all_raw_receipts_retained": true
+}

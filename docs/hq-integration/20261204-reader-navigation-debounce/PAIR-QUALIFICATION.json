@@ -1,0 +1,171 @@
+{
+  "at": 1796390435.364849,
+  "status": "QUALIFIED_COMPONENT_RED_GREEN",
+  "base": "a576da485e8fe9d2a2f8d7fb0572374611eff426",
+  "branch": "otz/completion-reader-navigation-debounce-20261204",
+  "product": "Source/Features/Reader/macOS/Navigation.swift",
+  "upstream": "bismillah-100/Maktabah@4203de5fd77beb119e5826e039be1a61325f7be0",
+  "original_blob": "9ba1136184f18daa008962f131cc9a52beea3255",
+  "candidate_blob": "b98d2b6ba04626c534c5f7b24108ddf2ff8a4bc0",
+  "original_sha256": "a9251fc8ccf112242e0b6430e4d8a845b7aae4aed85019f7b69ccf4463d16610",
+  "candidate_sha256": "b3ff28711a720e1c85c7ca3995c1513ac416fa4433e3e1ca69c5627ae8e8a202",
+  "source_delta": "Only two existing guards moved after their original label assignment and cancellation; exact full-file inverse verified.",
+  "runner_sha256": "c2b3b6d26902b8b0e2dc4c4701ee334acc259ea182e934a1445a6c9fcd8e7335",
+  "baseline": {
+    "phase": "baseline02",
+    "passed": 44,
+    "failed": 12,
+    "result_sha256": "f51343d8542e284044593d1a41ce821b209ad29766107e748bfc7704e7470c8c"
+  },
+  "candidate": {
+    "phase": "candidate01",
+    "passed": 56,
+    "failed": 0,
+    "result_sha256": "16f19a3baf40b9fb03e8cca2895c9d4db7d3a6c435f59a725a7ce2558344770f"
+  },
+  "same_ordered_controls_and_expectations": 56,
+  "same_groups": 10,
+  "setup_qualifications_per_group": 16,
+  "setup_qualifications_are_not_added_to_product_control_count": true,
+  "compiled_whole_original_files": [
+    "Source/Features/Reader/macOS/Navigation.swift"
+  ],
+  "original_resources": [
+    "Source/UI/macOS/XIB/Base.lproj/Navigation.xib"
+  ],
+  "read_only_references": [
+    "Source/Features/Reader/macOS/IbarotTextVC.swift",
+    "Source/Features/Reader/ViewModel/Extensions/Reader+Navigation.swift"
+  ],
+  "source_snapshot_bindings": [
+    {
+      "phase": "baseline01",
+      "path": "Source/Features/Reader/macOS/Navigation.swift",
+      "sha256": "a9251fc8ccf112242e0b6430e4d8a845b7aae4aed85019f7b69ccf4463d16610",
+      "blob": "9ba1136184f18daa008962f131cc9a52beea3255",
+      "binding": "a576da485e8fe9d2a2f8d7fb0572374611eff426"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/UI/macOS/XIB/Base.lproj/Navigation.xib",
+      "sha256": "158a049ff687bc5a32f692c55cac6c5f5fb66b23116ea30a3eb78e53cf57ae77",
+      "blob": "1c077b8b1bb6e98f80f287ca8f7f9777c43fbad8",
+      "binding": "a576da485e8fe9d2a2f8d7fb0572374611eff426"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Features/Reader/macOS/IbarotTextVC.swift",
+      "sha256": "47f74b3788f6c3230fb5104c87d902be357116b3a01c3d6b2b989be6f3301510",
+      "blob": "a04ed7c989f2696a7cd9feba4bae4ed9fc44744b",
+      "binding": "a576da485e8fe9d2a2f8d7fb0572374611eff426"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Navigation.swift",
+      "sha256": "5df1249a6f4adab791c54c06e9c02af1e0252650d77327dc5b7bb00f0ecfef6f",
+      "blob": "dff3cecf5510770a9cd0aff8c55b0040b69cf528",
+      "binding": "a576da485e8fe9d2a2f8d7fb0572374611eff426"
+    },
+    {
+      "phase": "baseline02",
+      "path": "Source/Features/Reader/macOS/Navigation.swift",
+      "sha256": "a9251fc8ccf112242e0b6430e4d8a845b7aae4aed85019f7b69ccf4463d16610",
+      "blob": "9ba1136184f18daa008962f131cc9a52beea3255",
+      "binding": "a576da485e8fe9d2a2f8d7fb0572374611eff426"
+    },
+    {
+      "phase": "baseline02",
+      "path": "Source/UI/macOS/XIB/Base.lproj/Navigation.xib",
+      "sha256": "158a049ff687bc5a32f692c55cac6c5f5fb66b23116ea30a3eb78e53cf57ae77",
+      "blob": "1c077b8b1bb6e98f80f287ca8f7f9777c43fbad8",
+      "binding": "a576da485e8fe9d2a2f8d7fb0572374611eff426"
+    },
+    {
+      "phase": "baseline02",
+      "path": "Source/Features/Reader/macOS/IbarotTextVC.swift",
+      "sha256": "47f74b3788f6c3230fb5104c87d902be357116b3a01c3d6b2b989be6f3301510",
+      "blob": "a04ed7c989f2696a7cd9feba4bae4ed9fc44744b",
+      "binding": "a576da485e8fe9d2a2f8d7fb0572374611eff426"
+    },
+    {
+      "phase": "baseline02",
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Navigation.swift",
+      "sha256": "5df1249a6f4adab791c54c06e9c02af1e0252650d77327dc5b7bb00f0ecfef6f",
+      "blob": "dff3cecf5510770a9cd0aff8c55b0040b69cf528",
+      "binding": "a576da485e8fe9d2a2f8d7fb0572374611eff426"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Reader/macOS/Navigation.swift",
+      "sha256": "b3ff28711a720e1c85c7ca3995c1513ac416fa4433e3e1ca69c5627ae8e8a202",
+      "blob": "b98d2b6ba04626c534c5f7b24108ddf2ff8a4bc0",
+      "binding": "candidate"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/UI/macOS/XIB/Base.lproj/Navigation.xib",
+      "sha256": "158a049ff687bc5a32f692c55cac6c5f5fb66b23116ea30a3eb78e53cf57ae77",
+      "blob": "1c077b8b1bb6e98f80f287ca8f7f9777c43fbad8",
+      "binding": "a576da485e8fe9d2a2f8d7fb0572374611eff426"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Reader/macOS/IbarotTextVC.swift",
+      "sha256": "47f74b3788f6c3230fb5104c87d902be357116b3a01c3d6b2b989be6f3301510",
+      "blob": "a04ed7c989f2696a7cd9feba4bae4ed9fc44744b",
+      "binding": "a576da485e8fe9d2a2f8d7fb0572374611eff426"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Navigation.swift",
+      "sha256": "5df1249a6f4adab791c54c06e9c02af1e0252650d77327dc5b7bb00f0ecfef6f",
+      "blob": "dff3cecf5510770a9cd0aff8c55b0040b69cf528",
+      "binding": "a576da485e8fe9d2a2f8d7fb0572374611eff426"
+    }
+  ],
+  "same_driver_sha256": "4d0b46c82b12f50565162899da8f724ca9b4401c30b56ee208cd7cb53a066bca",
+  "same_receiver_sha256": "14693df71929b98005861e9e30ab80c98d5acca49a9c09489743f9f202c866ae",
+  "same_inspection_sha256": "627cd923280b3735898e0662a2cbce651f62ef11bede63b6b2aee39b672a23c2",
+  "whole_original_plus_appendix_exact_reconstruction_all_phases": true,
+  "same_compiled_nib_bytes": {
+    "Navigation.nib": "7edc8acba2f9f1b33f357fd5333ddaac6b89c74d93f473946c55ccfe96174ffc"
+  },
+  "same_toolchain": {
+    "compiler_sha256": "84b410d8143298f90ab0b721d488dab90e2fdbf23577ae6186162832a1155cb7",
+    "ibtool_sha256": "53e8a797a9be19679bdc40daecba5dff7758b1a2a7dd05182a0a0e1ceb4b0b41",
+    "compiler_version": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+    "sdk_path": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+    "system": "macOS-27.0-arm64-arm-64bit",
+    "host": "109bcd84-6a7a-475f-9c53-0cf427912d04"
+  },
+  "strict_resource_compile_runtime_wrapper_exits": "0/0/1/1 -> 0/0/0/0",
+  "qualified_diagnostics_empty": true,
+  "all_raw_files": 75,
+  "archive_sha256": "c0ff6fff4bc983f1f41cfbf79c2ff5f177393dec89f340dd85cb14f3d92593cd",
+  "archive_bytes": 118930,
+  "app_state": {
+    "activationPolicy": 1,
+    "active": false,
+    "keyWindow": false,
+    "mainWindow": false,
+    "visibleWindows": 0
+  },
+  "all_controllers_unattached": true,
+  "owned_native_after": [],
+  "setup_failure": {
+    "phase": "baseline01",
+    "resource_exit": 0,
+    "compile_exit": 1,
+    "runtime_exit": null,
+    "executed_controls": 0,
+    "cause": "Six test-only nested Axis AppKit access/dispatch methods needed explicit MainActor annotations",
+    "exact_fixture_only_correction_verified": true,
+    "raw_retained": true
+  },
+  "boundary": "Actual original AppKit controller/nib/controls/actions/labels/DispatchWorkItem/main queue. Explicit stored reader properties and jump-request endpoint only; no book/database model, presented popover, foreground interaction, full App, timer lifecycle, iOS or original native acceptance.",
+  "limitations": [
+    "No mounted popover or HID gesture performed; NSControl actions dispatched through original nib connections.",
+    "Returned endpoint records prove emitted navigation requests, not database completion or rendered target page.",
+    "No performance or full App acceptance claim."
+  ]
+}

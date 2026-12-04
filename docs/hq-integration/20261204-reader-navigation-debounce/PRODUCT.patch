@@ -1,0 +1,28 @@
+diff --git a/Source/Features/Reader/macOS/Navigation.swift b/Source/Features/Reader/macOS/Navigation.swift
+index 9ba1136..b98d2b6 100644
+--- a/Source/Features/Reader/macOS/Navigation.swift
++++ b/Source/Features/Reader/macOS/Navigation.swift
+@@ -84,10 +84,10 @@ class Navigation: NSViewController {
+ 
+     @IBAction func pageSliderChanged(_ sender: NSSlider) {
+         let pageNumber = sender.integerValue
+-        guard pageNumber != viewModel.currentPage else { return }
+         pageCurrent.stringValue = "\(pageNumber)"
+ 
+         workItem?.cancel()
++        guard pageNumber != viewModel.currentPage else { return }
+         let work = DispatchWorkItem { [weak self] in
+             self?.viewModel.jumpToPage(pageNumber)
+         }
+@@ -97,10 +97,10 @@ class Navigation: NSViewController {
+ 
+     @IBAction func juzSliderChanged(_ sender: NSSlider) {
+         let juzNumber = sender.integerValue
+-        guard juzNumber != viewModel.currentPart else { return }
+         juzCurrent.stringValue = "\(juzNumber)"
+ 
+         juzWorkItem?.cancel()
++        guard juzNumber != viewModel.currentPart else { return }
+         let work = DispatchWorkItem { [weak self] in
+             self?.viewModel.jumpToPart(juzNumber)
+         }
