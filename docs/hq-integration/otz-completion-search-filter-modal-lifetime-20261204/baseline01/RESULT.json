@@ -1,0 +1,31 @@
+{
+  "scope": "verbatim original modal callback ownership and live-effect ordering",
+  "boundary": "explicit controller/host/session/coordinator receivers; Swift ARC only",
+  "noExecution": [
+    "UIKit",
+    "SwiftUI lifecycle",
+    "production session/model implementations",
+    "engine",
+    "storage"
+  ],
+  "originalDeclarations": {
+    "callbackProperty": {
+      "line": 9,
+      "sha256": "a0b1337cb0927c635b886c4c444688a61346156fc7f2597df2c27613b5595738",
+      "text": "    var onSelectionChanged: ((Set<Int>) -> Void)?"
+    },
+    "callbackAssignment": {
+      "line": 275,
+      "sha256": "782d95ceabcc66e96c694ef996e96494fdfb233048c68b2bf11f6b205ba7e8de",
+      "text": "        filterVC.onSelectionChanged = { ids in\n            session.selectedBookIds = ids\n            viewModel.setSelectedBooks(ids)\n            context.coordinator.updateToolbar(in: filterVC)\n        }"
+    }
+  },
+  "swiftVersionRC": 0,
+  "compileRC": 0,
+  "runRC": 1,
+  "passed": 22,
+  "failed": 21,
+  "inputHashesUnchanged": true,
+  "durationSeconds": 3.524106,
+  "harnessRC": 1
+}

@@ -1,0 +1,100 @@
+{
+  "createdAt": "2026-12-04T07:49:54.668426+00:00",
+  "base": "40c12c9aeee7283d6cbde1a2372af97851b589af",
+  "branch": "otz/completion-search-filter-modal-lifetime-20261204",
+  "product": "Source/Features/Search/iOS/iOSSearchFilterViewController.swift",
+  "test": "Tests/HQ/search/SearchFilterModalLifetimeTests.py",
+  "sourceBeforeSHA256": "e610d23f2870f96743375ca20d0cab04b75bd52dd37172facd7195bb171e695f",
+  "sourceAfterSHA256": "8f87f5f0b2a25fe212a0b1cee6d414dfb8929439e870b08e399af679bb99538f",
+  "testSHA256": "d7b39c067dcc3b13cc02171ae40fb0188f6635fe9547ff565ff234fd7807cde5",
+  "exactOutsideCallbackCaptureSHA256": "bed01d8fbe37f661eee65831701738ed89c66bd0bbe3c000ff28a4bd308f3e43",
+  "scope": "Only original modal selection callback weak filterVC capture and entry guard. Original model/coordinator captures, live session -> model -> toolbar order, and all other source bytes preserved.",
+  "proofBoundary": "Verbatim original callback assignment and stored property execute with explicit in-memory controller/host/session/coordinator receivers under Swift ARC. No UIKit object lifecycle or production session/model implementation is exercised.",
+  "noExecution": [
+    "UIKit",
+    "SwiftUI lifecycle",
+    "production session/model implementation",
+    "engine",
+    "storage",
+    "native producer"
+  ],
+  "cases": "Four live selections; legitimate host retention and final release; an additional legitimate owner; four detached callback cases with no stale session/model/toolbar effects.",
+  "baseline": {
+    "scope": "verbatim original modal callback ownership and live-effect ordering",
+    "boundary": "explicit controller/host/session/coordinator receivers; Swift ARC only",
+    "noExecution": [
+      "UIKit",
+      "SwiftUI lifecycle",
+      "production session/model implementations",
+      "engine",
+      "storage"
+    ],
+    "swiftVersionRC": 0,
+    "compileRC": 0,
+    "runRC": 1,
+    "passed": 22,
+    "failed": 21,
+    "inputHashesUnchanged": true,
+    "durationSeconds": 3.524106,
+    "harnessRC": 1
+  },
+  "candidate": {
+    "scope": "verbatim original modal callback ownership and live-effect ordering",
+    "boundary": "explicit controller/host/session/coordinator receivers; Swift ARC only",
+    "noExecution": [
+      "UIKit",
+      "SwiftUI lifecycle",
+      "production session/model implementations",
+      "engine",
+      "storage"
+    ],
+    "swiftVersionRC": 0,
+    "compileRC": 0,
+    "runRC": 0,
+    "passed": 43,
+    "failed": 0,
+    "inputHashesUnchanged": true,
+    "durationSeconds": 1.126806,
+    "harnessRC": 0
+  },
+  "inputParity": [
+    {
+      "phase": "baseline01",
+      "original": "/mnt/development/projects/worktrees/Maktabah-otz-completion-search-filter-modal-lifetime-20261204/Source/Features/Search/iOS/iOSSearchFilterViewController.swift",
+      "retained": "/mnt/development/projects/evidence/otz-completion-search-filter-modal-lifetime-20261204/baseline-input/Source/Features/Search/iOS/iOSSearchFilterViewController.swift",
+      "sha256": "e610d23f2870f96743375ca20d0cab04b75bd52dd37172facd7195bb171e695f"
+    },
+    {
+      "phase": "baseline01",
+      "original": "/mnt/development/projects/worktrees/Maktabah-otz-completion-search-filter-modal-lifetime-20261204/Tests/HQ/search/SearchFilterModalLifetimeTests.py",
+      "retained": "/mnt/development/projects/evidence/otz-completion-search-filter-modal-lifetime-20261204/baseline-input/Tests/HQ/search/SearchFilterModalLifetimeTests.py",
+      "sha256": "d7b39c067dcc3b13cc02171ae40fb0188f6635fe9547ff565ff234fd7807cde5"
+    },
+    {
+      "phase": "baseline01",
+      "original": "/mnt/development/projects/evidence/otz-completion-search-filter-modal-lifetime-20261204/linux/baseline01/SearchFilterModalLifetimeProbe.swift",
+      "retained": "/mnt/development/projects/evidence/otz-completion-search-filter-modal-lifetime-20261204/linux/baseline01/SearchFilterModalLifetimeProbe.swift",
+      "sha256": "60d107f94d188eec03892f8f8f910c79b429accc9aa156ee440dbd5d69e41a06"
+    },
+    {
+      "phase": "candidate01",
+      "original": "/mnt/development/projects/worktrees/Maktabah-otz-completion-search-filter-modal-lifetime-20261204/Source/Features/Search/iOS/iOSSearchFilterViewController.swift",
+      "retained": "/mnt/development/projects/worktrees/Maktabah-otz-completion-search-filter-modal-lifetime-20261204/Source/Features/Search/iOS/iOSSearchFilterViewController.swift",
+      "sha256": "8f87f5f0b2a25fe212a0b1cee6d414dfb8929439e870b08e399af679bb99538f"
+    },
+    {
+      "phase": "candidate01",
+      "original": "/mnt/development/projects/worktrees/Maktabah-otz-completion-search-filter-modal-lifetime-20261204/Tests/HQ/search/SearchFilterModalLifetimeTests.py",
+      "retained": "/mnt/development/projects/worktrees/Maktabah-otz-completion-search-filter-modal-lifetime-20261204/Tests/HQ/search/SearchFilterModalLifetimeTests.py",
+      "sha256": "d7b39c067dcc3b13cc02171ae40fb0188f6635fe9547ff565ff234fd7807cde5"
+    },
+    {
+      "phase": "candidate01",
+      "original": "/mnt/development/projects/evidence/otz-completion-search-filter-modal-lifetime-20261204/linux/candidate01/SearchFilterModalLifetimeProbe.swift",
+      "retained": "/mnt/development/projects/evidence/otz-completion-search-filter-modal-lifetime-20261204/linux/candidate01/SearchFilterModalLifetimeProbe.swift",
+      "sha256": "7a0186fb9f55050850f3d2f0fba31e1375aa1543244a7ffb1faeebe0a0e29bb0"
+    }
+  ],
+  "ownership": "Root allocated after fresh Asana/Heartbeat and172-tree owner-aware source review; incomplete metadata was not inferred vacant. Wider timed-out scan is NOT_EVIDENCE and its own process was confirmed terminal.",
+  "rollback": "Normal revert of this isolated source leaf; no persistent data migration."
+}
