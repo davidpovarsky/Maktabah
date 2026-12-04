@@ -1,0 +1,70 @@
+{
+  "schema": "otz-final05-saved-note-presentation-controls/1",
+  "sourceRef": "e16e579256a7d5c94bb6e19bbf54848762020a9a",
+  "startedAtUTC": "2026-12-04T04:32:36.713803+00:00",
+  "command": [
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+    "-swift-version",
+    "6",
+    "-strict-concurrency=complete",
+    "-warnings-as-errors",
+    "-I",
+    "/mnt/development/projects/agent-workspaces/otz-final05-saved-note-lifetime-20261204/green01/SQLite3",
+    "-module-cache-path",
+    "/mnt/development/projects/agent-workspaces/otz-final05-saved-note-lifetime-20261204/green01/module-cache",
+    "/mnt/development/projects/agent-workspaces/otz-final05-saved-note-lifetime-20261204/green01/OriginalLifetime.swift",
+    "/mnt/development/projects/agent-workspaces/otz-final05-saved-note-lifetime-20261204/green01/OriginalPlainWrite.swift",
+    "/mnt/development/projects/agent-workspaces/otz-final05-saved-note-lifetime-20261204/green01/OriginalSQLite.swift",
+    "/mnt/development/projects/agent-workspaces/otz-final05-saved-note-lifetime-20261204/green01/SQLiteSupport.swift",
+    "/mnt/development/projects/agent-workspaces/otz-final05-saved-note-lifetime-20261204/green01/SavedNoteChecks.swift",
+    "-o",
+    "/mnt/development/projects/agent-workspaces/otz-final05-saved-note-lifetime-20261204/green01/checks"
+  ],
+  "sourceInputs": {
+    "Source/ChavrusaText/MiniApps/OtzariaMiniAppsCoordinator.swift": {
+      "bytes": 43371,
+      "sha256": "bb05af91602fb24139f9ff167bbe86c842671bd3b8796c326375ed5b3acba922"
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorModels.swift": {
+      "bytes": 9791,
+      "sha256": "a23f2cacc1607ee8ffb7e76e6eab547536b3bd834d1bbbd4d4c7de871028a521"
+    },
+    "Source/Features/Annotations/Database/AnnotationRepository.swift": {
+      "bytes": 48666,
+      "sha256": "b742fb2ed7efae06fdc62c4e2a75ad7a0cca89f1c1f412bc369ec6f9b64a1d54"
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorStoragePolicy.swift": {
+      "bytes": 3107,
+      "sha256": "1a26a28de55292592c439b45b212766f6362e2dfeb2f5fda1c2216b57bcb9f6c"
+    },
+    "Source/Core/Database/SQLiteDatabase.swift": {
+      "bytes": 29903,
+      "sha256": "9db707eb4b41d187adcc668fe50f69f59d830eb9209bf9ad04b28a5b9813254c"
+    },
+    "Tests/HQ/miniapps/SQLiteTextOnlyTestSupport.swift": {
+      "bytes": 381,
+      "sha256": "df0cee3bfd06c77d66ba3826470ac38ade6a22d779bed9c1e0503c470999ce11"
+    }
+  },
+  "testSourceSHA256": "af5650e0f6404f2d25c5930fdf4dbdd86f682636399324baabb728f8b8ccf250",
+  "runnerSHA256": "71a2c02054dc60ccfa8a83bb0fba82186af6703fbf3d0bdc295912280d3679d8",
+  "extractedOriginalMethods": {
+    "    func captureLocalEditorConnection()": "1befbe21cfe0a4e990ea23fbfbbe51112f2c66cb7081cbc8938310b571897b1d",
+    "    func disconnect()": "3ec756e8dea15bc76c1005d51071de632851a846aa42ce30cb5fa24faa609e74",
+    "    func disconnect(database:": "20a15a541fbb8496df8798ddbf8444de30a4dcd33c639ba10cb1f6c29bdc17b0",
+    "    private struct QueuedPresentation": "66822c082c1f8526ecdc7954e2e9ae3c3ba3366b3eb22345034a422ce3ad49e7",
+    "    private func enqueuePresentation(": "9b40318999f3617738e7482ef4a172e82a1f689b43f6548cb866ac54255c95b5",
+    "    private func drainPresentations(": "2324e4249bc810d91ab22c93ea199cf127f3147fad46d115e7c9e5a0251b58a9",
+    "    private func showSavedNote(": "466a734a169e2f4caa7f4576d33672475f363cd9d8e20043f01a708b4be610be"
+  },
+  "originalCall": "try showSavedNote(commit.annotation, profile: document.profile, requestID: result.requestID, manager: manager, scene: scene)",
+  "scope": "Exact original queue/saved-note callbacks, repository capture/disconnect, lifetime, plain-write guard and full SQLiteDatabase. Explicit UIKit/navigation/store boundaries and temporary SQLite libraries; plain-write error localization is a boundary. No native UI, full original AnnotationStore, CloudKit, SDK or full App acceptance.",
+  "compilerVersion": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu\n",
+  "compileExit": 0,
+  "compileSeconds": 5.227172999002505,
+  "runExit": 0,
+  "runSeconds": 0.42049763700924814,
+  "passed": 15,
+  "failed": 0,
+  "finishedAtUTC": "2026-12-04T04:32:42.479174+00:00"
+}

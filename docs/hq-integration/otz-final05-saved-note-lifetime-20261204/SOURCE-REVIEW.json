@@ -1,0 +1,255 @@
+{
+  "schema": "otz-final05-saved-note-lifetime-review/1",
+  "reviewedAtUTC": "2026-12-04T04:34:53.132576+00:00",
+  "base": "1f5f2b4d12105c51911850ce0da1fdac5553878e",
+  "testCommit": "7d20c4774604f935a6119a37f2059fbc4d47db47",
+  "productCommit": "e16e579256a7d5c94bb6e19bbf54848762020a9a",
+  "productPath": "Source/ChavrusaText/MiniApps/OtzariaMiniAppsCoordinator.swift",
+  "productBefore": {
+    "bytes": 41715,
+    "sha256": "841ea35d0c83015ef791b8cbc5594bee7f8eeb0d299f7adf530e5c3e8a1a89a5"
+  },
+  "productAfter": {
+    "bytes": 43371,
+    "sha256": "bb05af91602fb24139f9ff167bbe86c842671bd3b8796c326375ed5b3acba922"
+  },
+  "behavior": [
+    "Bind the original saved annotation sheet to one captured original repository database and one-way lifetime before queue admission.",
+    "Compare the original document canonical profile by UTF-8 bytes, preserving original standardized/resolved path convention.",
+    "Reject retired or replaced connections before navigation and again after synchronous navigation, before editor presentation.",
+    "Save and Delete use the existing AnnotationStore callbacks under the captured SQLite serialization lock. Stale admission and original database errors propagate.",
+    "Queued rejection uses the existing original alert completion to release the original per-scene queue slot."
+  ],
+  "lockReview": [
+    "The actual main-app changeFolder path calls disconnectOriginalStores before setup; original AnnotationRepository.disconnect serializes against the captured DB lock, then state and lifetime retirement.",
+    "No lifetime lock is held while AnnotationStore reacquires repository state. Direct lifetime.withCurrent around Store would invert the original state/lifetime ordering.",
+    "Original Store cache mutations and events are retained; original CloudKit entry points schedule Task.detached and do not await network inside the caller.",
+    "No atomicity claim is made for arbitrary direct concurrent repository.setup/connect calls bypassing the original changeFolder/disconnect route.",
+    "No post-commit stale check converts an already committed original Store operation into a reported failure."
+  ],
+  "actualEvidence": {
+    "compiler": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+    "platform": "Google Linux x86_64; original Swift and SQLite; no Apple build",
+    "baseline": {
+      "source": "1f5f2b4d12105c51911850ce0da1fdac5553878e",
+      "compiled": true,
+      "passed": 5,
+      "failed": 10,
+      "runExit": 1
+    },
+    "candidate": {
+      "source": "e16e579256a7d5c94bb6e19bbf54848762020a9a",
+      "compiled": true,
+      "passed": 15,
+      "failed": 0,
+      "runExit": 0
+    },
+    "sameTestBytes": true,
+    "skipCount": 0,
+    "repeatOfEarlier57PersistenceTests": false,
+    "strictConcurrencyComplete": true,
+    "warningsAsErrors": true
+  },
+  "compiledOriginalScope": [
+    "Unchanged queued-presentation struct/enqueue/drain and source-version saved-note method/call.",
+    "Original repository captureLocalEditorConnection and both disconnect methods.",
+    "Original AnnotationLocalEditorLifetime and captured connection declarations; Linux conditional branch.",
+    "Original AnnotationLocalEditorStoragePolicy body and full SQLiteDatabase.",
+    "Two actual temporary SQLite databases with equal numeric ID and equal imported record ID; foreign row writes/deletes are directly observed."
+  ],
+  "explicitBoundaries": [
+    "UIKit presenter/sheet and reader navigation are explicit fixtures, not rendered native UI.",
+    "AnnotationStore is an explicit boundary using real SQLite and the unchanged original plain-write guard; the whole Store, cache, CloudKit and original rich-body SDK are not executed.",
+    "Rich-body schema/localization are boundary declarations; no rich-editor acceptance is claimed.",
+    "Direct callback errors are observed; the peer-owned duplicate low-form Delete control using try? still requires its separate original editor fix.",
+    "Full current App, native warm/cold presentation, Guide4, SharedSettings8, OpenUI live same-UUID and TestFlight remain separate original owner gates."
+  ],
+  "preservedPeerSource": {
+    "Source/Features/Annotations/Database/AnnotationStore.swift": {
+      "bytes": 16370,
+      "sha256": "ab7bf992319ce811e0b6729e8efa0982d63eab4f16eafb941430643d73afb292",
+      "gitBlob": "8f3445c38848c85d99d86428d0a4055ad01374d1",
+      "status": "read-only; not edited; not compiled by this focused cohort"
+    },
+    "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataBootstrap.swift": {
+      "bytes": 2765,
+      "sha256": "b2265ca7f93132ebb71ec856b698f30835cf37fadb182ae932403f4f78371847",
+      "gitBlob": "81ae998521b66d2d235c33ac53494027c918543c",
+      "status": "read-only; not edited; not compiled by this focused cohort"
+    },
+    "Source/Core/Database/CloudKitSyncManager.swift": {
+      "bytes": 42246,
+      "sha256": "55bfad0452d8c7a8b86cbb76abb46694790090802cf04a001a830281c5d891b1",
+      "gitBlob": "d82a88ca88915d484a3f4d8c2e5d3c3d42c627dc",
+      "status": "read-only; not edited; not compiled by this focused cohort"
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationCloudEnvelopeCloudKit.swift": {
+      "bytes": 26893,
+      "sha256": "afca0ca1670c924e208ed05353d020ec6dda5491dede732e0192b3aa44e57c74",
+      "gitBlob": "80ba945625f74adefdfac57e410d9eb18958d0da",
+      "status": "read-only; not edited; not compiled by this focused cohort"
+    },
+    "Source/Features/Reader/iOS/iOSAnnotationEditorSheet.swift": {
+      "bytes": 31919,
+      "sha256": "ac5886ca897539c6085b07c9d6ea59d9548c230dc5e35b870c78c1962807c250",
+      "gitBlob": "d5f91265d65783b369eb335619e288432e64d652",
+      "status": "read-only; not edited; not compiled by this focused cohort"
+    },
+    "Source/ChavrusaText/MiniApps/OtzariaMiniAppsPersistence.swift": {
+      "bytes": 15764,
+      "sha256": "4dfd0c6243e8ed665706fc8545d552387f2f629a8e34def99181a3399438585d",
+      "gitBlob": "e6d33067017b621112aaed49ac79970bef1c6a5b",
+      "status": "read-only; not edited; not compiled by this focused cohort"
+    },
+    "Source/ChavrusaText/MiniApps/OtzariaMiniAppsReceiptJournal.swift": {
+      "bytes": 2410,
+      "sha256": "28cd0244894ec1ececfa52c5e299ea5005bad137c4e46bab57aab8919363a09a",
+      "gitBlob": "8baa1e520cd4d2abc9f295b8cb52f328921cbe6b",
+      "status": "read-only; not edited; not compiled by this focused cohort"
+    }
+  },
+  "raw": {
+    "baseline01": {
+      "RESULT.json": {
+        "bytes": 4230,
+        "sha256": "b165302890e03b98fe4bac59335910207dd46d397967524418c61d3713e19b85",
+        "retainedPhysicalPath": "/mnt/development/projects/agent-workspaces/otz-final05-saved-note-lifetime-20261204/baseline01/RESULT.json",
+        "committed": true
+      },
+      "compile.stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "retainedPhysicalPath": "/mnt/development/projects/agent-workspaces/otz-final05-saved-note-lifetime-20261204/baseline01/compile.stdout",
+        "committed": true
+      },
+      "compile.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "retainedPhysicalPath": "/mnt/development/projects/agent-workspaces/otz-final05-saved-note-lifetime-20261204/baseline01/compile.stderr",
+        "committed": true
+      },
+      "run.stdout": {
+        "bytes": 919,
+        "sha256": "6312e34b46c8767f2761080ce380dd846c4e5c55d25f1a42505d3e4cb86e1141",
+        "retainedPhysicalPath": "/mnt/development/projects/agent-workspaces/otz-final05-saved-note-lifetime-20261204/baseline01/run.stdout",
+        "committed": true
+      },
+      "run.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "retainedPhysicalPath": "/mnt/development/projects/agent-workspaces/otz-final05-saved-note-lifetime-20261204/baseline01/run.stderr",
+        "committed": true
+      },
+      "OriginalLifetime.swift": {
+        "bytes": 6787,
+        "sha256": "34d387d7e42fc98cebe40c6d0a37f1744bfb7cb44c70ce7af601954226ea56fe",
+        "retainedPhysicalPath": "/mnt/development/projects/agent-workspaces/otz-final05-saved-note-lifetime-20261204/baseline01/OriginalLifetime.swift",
+        "committed": false
+      },
+      "OriginalPlainWrite.swift": {
+        "bytes": 2613,
+        "sha256": "7388191d11e27044e6c50be8eb22fdb26a59ed8180b437c6cf4ce99c033a8b9e",
+        "retainedPhysicalPath": "/mnt/development/projects/agent-workspaces/otz-final05-saved-note-lifetime-20261204/baseline01/OriginalPlainWrite.swift",
+        "committed": false
+      },
+      "OriginalSQLite.swift": {
+        "bytes": 29903,
+        "sha256": "9db707eb4b41d187adcc668fe50f69f59d830eb9209bf9ad04b28a5b9813254c",
+        "retainedPhysicalPath": "/mnt/development/projects/agent-workspaces/otz-final05-saved-note-lifetime-20261204/baseline01/OriginalSQLite.swift",
+        "committed": false
+      },
+      "SQLiteSupport.swift": {
+        "bytes": 381,
+        "sha256": "df0cee3bfd06c77d66ba3826470ac38ade6a22d779bed9c1e0503c470999ce11",
+        "retainedPhysicalPath": "/mnt/development/projects/agent-workspaces/otz-final05-saved-note-lifetime-20261204/baseline01/SQLiteSupport.swift",
+        "committed": false
+      },
+      "SavedNoteChecks.swift": {
+        "bytes": 21496,
+        "sha256": "fa86731990b9b270d7448bc4032165dc9e034e100b49c5565c142294a6722cab",
+        "retainedPhysicalPath": "/mnt/development/projects/agent-workspaces/otz-final05-saved-note-lifetime-20261204/baseline01/SavedNoteChecks.swift",
+        "committed": false
+      },
+      "checks": {
+        "bytes": 377136,
+        "sha256": "d87351e5052c91acc0f3fa84d117a6fb6583edb407b07bdb998d0b5f2f60f7e6",
+        "retainedPhysicalPath": "/mnt/development/projects/agent-workspaces/otz-final05-saved-note-lifetime-20261204/baseline01/checks",
+        "committed": false
+      }
+    },
+    "green01": {
+      "RESULT.json": {
+        "bytes": 4237,
+        "sha256": "d01fd4f98ecb987d65ca19ae2149a7d741b778fb06ad9bcacf141c07ae830f54",
+        "retainedPhysicalPath": "/mnt/development/projects/agent-workspaces/otz-final05-saved-note-lifetime-20261204/green01/RESULT.json",
+        "committed": true
+      },
+      "compile.stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "retainedPhysicalPath": "/mnt/development/projects/agent-workspaces/otz-final05-saved-note-lifetime-20261204/green01/compile.stdout",
+        "committed": true
+      },
+      "compile.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "retainedPhysicalPath": "/mnt/development/projects/agent-workspaces/otz-final05-saved-note-lifetime-20261204/green01/compile.stderr",
+        "committed": true
+      },
+      "run.stdout": {
+        "bytes": 919,
+        "sha256": "ef2b0ef6bb74f5c162d402039fef1717637bf5a3f6b8d184a89dbcdef76bf3bc",
+        "retainedPhysicalPath": "/mnt/development/projects/agent-workspaces/otz-final05-saved-note-lifetime-20261204/green01/run.stdout",
+        "committed": true
+      },
+      "run.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "retainedPhysicalPath": "/mnt/development/projects/agent-workspaces/otz-final05-saved-note-lifetime-20261204/green01/run.stderr",
+        "committed": true
+      },
+      "OriginalLifetime.swift": {
+        "bytes": 6787,
+        "sha256": "34d387d7e42fc98cebe40c6d0a37f1744bfb7cb44c70ce7af601954226ea56fe",
+        "retainedPhysicalPath": "/mnt/development/projects/agent-workspaces/otz-final05-saved-note-lifetime-20261204/green01/OriginalLifetime.swift",
+        "committed": false
+      },
+      "OriginalPlainWrite.swift": {
+        "bytes": 2613,
+        "sha256": "7388191d11e27044e6c50be8eb22fdb26a59ed8180b437c6cf4ce99c033a8b9e",
+        "retainedPhysicalPath": "/mnt/development/projects/agent-workspaces/otz-final05-saved-note-lifetime-20261204/green01/OriginalPlainWrite.swift",
+        "committed": false
+      },
+      "OriginalSQLite.swift": {
+        "bytes": 29903,
+        "sha256": "9db707eb4b41d187adcc668fe50f69f59d830eb9209bf9ad04b28a5b9813254c",
+        "retainedPhysicalPath": "/mnt/development/projects/agent-workspaces/otz-final05-saved-note-lifetime-20261204/green01/OriginalSQLite.swift",
+        "committed": false
+      },
+      "SQLiteSupport.swift": {
+        "bytes": 381,
+        "sha256": "df0cee3bfd06c77d66ba3826470ac38ade6a22d779bed9c1e0503c470999ce11",
+        "retainedPhysicalPath": "/mnt/development/projects/agent-workspaces/otz-final05-saved-note-lifetime-20261204/green01/SQLiteSupport.swift",
+        "committed": false
+      },
+      "SavedNoteChecks.swift": {
+        "bytes": 23152,
+        "sha256": "4644439cfee07ce799325e87159a67c6b659c8c2515e5789715d166eb2338cad",
+        "retainedPhysicalPath": "/mnt/development/projects/agent-workspaces/otz-final05-saved-note-lifetime-20261204/green01/SavedNoteChecks.swift",
+        "committed": false
+      },
+      "checks": {
+        "bytes": 384696,
+        "sha256": "0c2bb6ff5043276e06152fce65a5b29b7d631c9292848e7eda22dcad45e8290a",
+        "retainedPhysicalPath": "/mnt/development/projects/agent-workspaces/otz-final05-saved-note-lifetime-20261204/green01/checks",
+        "committed": false
+      }
+    }
+  },
+  "rawProductDiff": {
+    "path": "/mnt/development/projects/agent-workspaces/otz-final05-saved-note-lifetime-20261204/PRODUCT.diff",
+    "bytes": 5325,
+    "sha256": "1a3d25da0353f59c0a9cfec280be91a58f5ae4d760de413e7f8d0112a87c9bc2",
+    "note": "Original Git diff retained externally; product commit already preserves exact diff. Patch context whitespace is retained unchanged."
+  }
+}

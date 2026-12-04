@@ -338,7 +338,7 @@ final class OtzariaMiniAppsCoordinator {
             // Acknowledge only after the original annotation transaction and receipt committed.
             _ = try store.acknowledgeResult(id: result.requestID, sourceAppID: Self.sourceAppID)
             if let editor { editor.didCommit(commit.annotation) }
-            else { showSavedNote(commit.annotation, requestID: result.requestID, manager: manager, scene: scene) }
+            else { try showSavedNote(commit.annotation, profile: document.profile, requestID: result.requestID, manager: manager, scene: scene) }
         } catch {
             recordFailure(error, requestID: result.requestID, originalLibrary: originalLibrary)
             enqueuePresentation(requestID: result.requestID, scene: nil) { [weak self] finished in
@@ -590,24 +590,54 @@ final class OtzariaMiniAppsCoordinator {
         else { presentingScenes.remove(key) }
     }
 
-    private func showSavedNote(_ annotation: Annotation, requestID: UUID,
-                               manager: iOSNavigationManager, scene: UIWindowScene?) {
+    private func showSavedNote(_ annotation: Annotation, profile: String, requestID: UUID,
+                               manager: iOSNavigationManager, scene: UIWindowScene?) throws {
+        let connection = try AnnotationRepository.shared.captureLocalEditorConnection()
+        guard connection.databaseURL.standardizedFileURL.resolvingSymlinksInPath().path.utf8
+            .elementsEqual(profile.utf8) else { throw OtzariaMiniAppsError.differentLibrary }
+        func requireCurrentLibrary() throws {
+            try connection.lifetime.requireCurrent()
+            let current = try AnnotationRepository.shared.captureLocalEditorConnection()
+            guard current.database === connection.database,
+                  current.lifetime === connection.lifetime else {
+                throw OtzariaMiniAppsError.differentLibrary
+            }
+        }
+        func withCurrentLibrary(_ operation: () throws -> Void) throws {
+            // Folder changes disconnect under this same original DB lock.
+            // Do not hold the lifetime lock across Store callbacks: they reenter
+            // repository state and publish the original cache/sync notifications.
+            try connection.database.withSerializedAccess {
+                try requireCurrentLibrary()
+                try operation()
+            }
+        }
         enqueuePresentation(requestID: requestID, scene: scene) { [weak self] finished in
             guard let self, let presenter = self.presenter(in: scene) else { return false }
-            if let book = manager.openTabs.first(where: { $0.book.id == annotation.bkId })?.book
-                ?? LibraryDataManager.shared.getBook([annotation.bkId]).first {
-                manager.openBook(book, options: OpenBookOptions(contentId: annotation.contentId,
-                    annotationEvent: ReaderAnnotationEvent(annotation: annotation)))
+            do {
+                try requireCurrentLibrary()
+                if let book = manager.openTabs.first(where: { $0.book.id == annotation.bkId })?.book
+                    ?? LibraryDataManager.shared.getBook([annotation.bkId]).first {
+                    manager.openBook(book, options: OpenBookOptions(contentId: annotation.contentId,
+                        annotationEvent: ReaderAnnotationEvent(annotation: annotation)))
+                }
+                try requireCurrentLibrary()
+                let editor = iOSAnnotationEditorSheet(annotation: annotation,
+                    onSave: { edited in try withCurrentLibrary {
+                        try AnnotationStore.shared.updateAnnotation(edited)
+                    } },
+                    onDelete: { id in try withCurrentLibrary {
+                        try AnnotationStore.shared.deleteAnnotation(id: id)
+                    } })
+                let controller = OtzariaMiniAppsResultHost(rootView: editor)
+                controller.onDismiss = finished
+                controller.modalPresentationStyle = .pageSheet
+                controller.sheetPresentationController?.detents = [.medium(), .large()]
+                presenter.present(controller, animated: true)
+                return true
+            } catch {
+                return self.presentError(error, sourceView: presenter.view, onDismiss: finished)
             }
-            let editor = iOSAnnotationEditorSheet(annotation: annotation,
-                onSave: { try AnnotationStore.shared.updateAnnotation($0) },
-                onDelete: { try AnnotationStore.shared.deleteAnnotation(id: $0) })
-            let controller = OtzariaMiniAppsResultHost(rootView: editor)
-            controller.onDismiss = finished
-            controller.modalPresentationStyle = .pageSheet
-            controller.sheetPresentationController?.detents = [.medium(), .large()]
-            presenter.present(controller, animated: true)
-            return true
         }
     }
 
