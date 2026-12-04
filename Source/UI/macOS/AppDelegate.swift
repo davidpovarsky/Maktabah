@@ -364,7 +364,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             return
         }
 
-        lastSavedSession = session
+        // A returned migration may not be durable. The next save must acknowledge it,
+        // at the cost of one possible extra write after restoring a durable session.
+        lastSavedSession = nil
 
         var restoredWindows: [MainWindow] = []
         var previousWindow = firstWindow
