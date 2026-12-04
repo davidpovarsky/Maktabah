@@ -17,6 +17,21 @@ final class ZayitSearchSessionController: ObservableObject {
     private let repository: ZayitSearchRepository
     private var torahProviderPreparation: (generation: Int, stamp: String)?
 
+    /// This is a source description from actual validation, never a retained
+    /// grant. Each query below enters a new original Core callback.
+    private struct ManagedReadSource: Sendable {
+        let paths: ZayitSearchDataPaths
+        let corpus: TorahCorpusAccess
+        let snapshot: TorahCorpusSnapshot
+        let selection: OtzariaDatabaseAccessController.SelectionObservation
+        let sessionGeneration: Int
+        // Preserve the original optional input used by the host's observation.
+        // This is not permission to open it; Core admits the canonical paths.
+        let configurationDatabaseURL: URL?
+        let stamp: String
+    }
+    private var managedReadSource: ManagedReadSource?
+
     private let folderAccess: ZayitSearchFolderAccess
     private var configuredStamp: String?
     private var configuredPaths: ZayitSearchDataPaths?
@@ -80,6 +95,8 @@ final class ZayitSearchSessionController: ObservableObject {
     private func restore(existingSeforimDB: URL?, generation: Int, stamp: String,
                          allowsExternalFallback: Bool) async {
         let expectedSource = configurationStamp(existingSeforimDB: existingSeforimDB, includeConfiguredPaths: false)
+        torahProviderPreparation = nil
+        managedReadSource = nil
         await model.reset()
         guard operationGeneration == generation else { return }
 
@@ -101,12 +118,18 @@ final class ZayitSearchSessionController: ObservableObject {
                     let storage = try ZayitSearchArtifactStorage()
                     let paths = try ZayitSearchDataValidator.managedPaths(
                         seforimDB: database, lexicalDB: lexical, indexDirectory: storage.finalIndex)
+                    #if os(iOS)
+                    let effectivePaths = try await configureResolved(paths: paths,
+                        existingSeforimDB: existingSeforimDB, generation: generation)
+                    #else
                     try await model.configure(paths: paths)
+                    let effectivePaths = paths
+                    #endif
                     guard operationGeneration == generation else { return }
                     guard expectedSource == configurationStamp(existingSeforimDB: existingSeforimDB, includeConfiguredPaths: false) else {
                         throw ZayitSearchDistributionError.incompatible("database or index changed during configuration")
                     }
-                    configuredPaths = paths
+                    configuredPaths = effectivePaths
                     configuredStamp = configurationStamp(existingSeforimDB: existingSeforimDB)
                     state = .ready
                     return
@@ -138,6 +161,8 @@ final class ZayitSearchSessionController: ObservableObject {
             state = .ready
         } catch {
             guard operationGeneration == generation else { return }
+            torahProviderPreparation = nil
+            managedReadSource = nil
             await model.reset()
             guard operationGeneration == generation else { return }
             folderAccess.deactivate()
@@ -146,6 +171,252 @@ final class ZayitSearchSessionController: ObservableObject {
     }
 
 
+    #if os(iOS)
+    /// Classify the original resolved triple before a persistent engine can
+    /// open. A partial managed triple is never an external configuration.
+    private func configureResolved(paths: ZayitSearchDataPaths,
+                                   existingSeforimDB: URL?, generation: Int) async throws -> ZayitSearchDataPaths {
+        try Task.checkCancellation()
+        guard operationGeneration == generation else { throw TorahProviderError.staleSource }
+        let selection = OtzariaDatabaseAccessController.shared.selectionObservation()
+        let identity = OtzariaDataProfileRegistry.activeIdentity
+        let canonical: TorahCorpusPaths
+        do {
+            canonical = try TorahCorpusPaths.resolveAppGroup(profileID: identity.id,
+                                                            profileVersion: identity.version)
+        } catch {
+            // Failure to classify is not evidence that a source is external.
+            throw ZayitSearchDistributionError.incompatible(
+                "לא ניתן לזהות את נתיבי המאגר המנוהל; החיפוש לא הוגדר.")
+        }
+        let database = resolved(URL(fileURLWithPath: paths.seforimDb))
+        let lexical = resolved(URL(fileURLWithPath: paths.lexicalDb))
+        let index = resolved(URL(fileURLWithPath: paths.indexDir, isDirectory: true))
+        let canonicalDatabase = resolved(canonical.databaseURL)
+        let canonicalLexical = resolved(canonical.lexicalDatabaseURL)
+        let canonicalIndex = resolved(canonical.zayitIndexURL)
+        let selectedDatabase = selection.url.map(resolved)
+        let touchesManaged = database == canonicalDatabase || lexical == canonicalLexical
+            || index == canonicalIndex
+            || (selection.source == .managedInternal && selectedDatabase == database)
+        let effectivePaths: ZayitSearchDataPaths
+        if touchesManaged {
+            guard database == canonicalDatabase, lexical == canonicalLexical,
+                  index == canonicalIndex else {
+                throw ZayitSearchDistributionError.incompatible(
+                    "לא ניתן לשלב נתוני חיפוש מנוהלים עם מסד או אינדקס חיצוניים. יש לבחור מקור חיפוש מלא ותואם.")
+            }
+            guard selection.source == .managedInternal, let selectedDatabase,
+                  selectedDatabase == canonicalDatabase else {
+                throw ZayitSearchDistributionError.incompatible(
+                    "מקור החיפוש המנוהל אינו הבחירה הפעילה; יש לבחור אותו במפורש לפני החיפוש.")
+            }
+            // Open the admitted canonical paths, not aliases that can change
+            // their target after the classification above.
+            effectivePaths = .init(seforimDb: canonicalDatabase.path,
+                                   lexicalDb: canonicalLexical.path, indexDir: canonicalIndex.path)
+        } else {
+            effectivePaths = paths
+        }
+        let expectedSource = configurationStamp(existingSeforimDB: existingSeforimDB,
+            includeConfiguredPaths: false, additionalPaths: effectivePaths)
+        if touchesManaged {
+            try await configureManaged(paths: effectivePaths, canonical: canonical,
+                configurationDatabaseURL: existingSeforimDB, selection: selection,
+                generation: generation, expectedSource: expectedSource)
+        } else {
+            // The original wholly external route still owns its ordinary
+            // persistent configuration. No managed component enters it.
+            try await model.configure(paths: paths)
+        }
+        try Task.checkCancellation()
+        guard operationGeneration == generation,
+              selection == OtzariaDatabaseAccessController.shared.selectionObservation(),
+              expectedSource == configurationStamp(existingSeforimDB: existingSeforimDB,
+                includeConfiguredPaths: false, additionalPaths: effectivePaths) else {
+            throw TorahProviderError.staleSource
+        }
+        return effectivePaths
+    }
+
+    private func configureManaged(paths: ZayitSearchDataPaths, canonical: TorahCorpusPaths,
+                                  configurationDatabaseURL: URL?,
+                                  selection: OtzariaDatabaseAccessController.SelectionObservation,
+                                  generation: Int, expectedSource: String) async throws {
+        guard selection.source == .managedInternal,
+              selection.url.map(resolved) == resolved(canonical.databaseURL),
+              matches(paths, canonical) else { throw TorahProviderError.staleSource }
+        let corpus = MaktabahTorahCorpusAccess.access(paths: canonical)
+        let repository = repository
+        try await model.configure(scopedSearch: { [weak self] in
+            guard let self else { throw CancellationError() }
+            try Task.checkCancellation()
+            guard self.operationGeneration == generation,
+                  selection == OtzariaDatabaseAccessController.shared.selectionObservation(),
+                  expectedSource == self.configurationStamp(existingSeforimDB: configurationDatabaseURL,
+                    includeConfiguredPaths: false, additionalPaths: paths) else {
+                throw TorahProviderError.staleSource
+            }
+            let snapshot = try await corpus.withSnapshot { snapshot in
+                guard snapshot.paths == canonical else { throw TorahProviderError.staleSource }
+                // The SAME original repository opens/validates/closes its
+                // native index under Core SH before readiness is published.
+                try await repository.validateReadOnly(paths: paths)
+                return snapshot
+            }
+            try Task.checkCancellation()
+            guard self.operationGeneration == generation,
+                  selection == OtzariaDatabaseAccessController.shared.selectionObservation(),
+                  expectedSource == self.configurationStamp(existingSeforimDB: configurationDatabaseURL,
+                    includeConfiguredPaths: false, additionalPaths: paths) else {
+                throw TorahProviderError.staleSource
+            }
+            let source = ManagedReadSource(paths: paths, corpus: corpus, snapshot: snapshot,
+                selection: selection, sessionGeneration: generation,
+                configurationDatabaseURL: configurationDatabaseURL, stamp: expectedSource)
+            self.managedReadSource = source
+            return { [weak self] request in
+                guard let self else { throw CancellationError() }
+                return try await self.searchManagedPage(request, source: source)
+            }
+        })
+    }
+
+    private func resolved(_ url: URL) -> URL {
+        url.resolvingSymlinksInPath().standardizedFileURL
+    }
+
+    private func matches(_ original: ZayitSearchDataPaths, _ paths: TorahCorpusPaths) -> Bool {
+        resolved(URL(fileURLWithPath: original.seforimDb)) == resolved(paths.databaseURL)
+            && resolved(URL(fileURLWithPath: original.lexicalDb)) == resolved(paths.lexicalDatabaseURL)
+            && resolved(URL(fileURLWithPath: original.indexDir, isDirectory: true)) == resolved(paths.zayitIndexURL)
+    }
+
+    private func validateManagedReadSource(_ source: ManagedReadSource) throws {
+        try Task.checkCancellation()
+        guard state == .ready, restoreTask == nil,
+              operationGeneration == source.sessionGeneration,
+              configuredStamp == source.stamp,
+              managedReadSource?.snapshot.generation == source.snapshot.generation,
+              let paths = configuredPaths, matches(paths, source.snapshot.paths),
+              source.selection == OtzariaDatabaseAccessController.shared.selectionObservation(),
+              source.stamp == configurationStamp(existingSeforimDB: source.configurationDatabaseURL) else {
+            throw TorahProviderError.staleSource
+        }
+    }
+
+    private func searchManagedPage(_ request: ZayitSearchRequest,
+                                   source: ManagedReadSource) async throws -> ZayitSearchPage {
+        try validateManagedReadSource(source)
+        let repository = repository
+        let page = try await source.corpus.withSnapshot { snapshot in
+            guard snapshot.paths == source.snapshot.paths,
+                  snapshot.generation == source.snapshot.generation else { throw TorahProviderError.staleSource }
+            try await self.validateManagedReadSource(source)
+            let page = try await repository.searchReadOnly(paths: source.paths,
+                query: request.query, near: request.near, offset: request.offset,
+                limit: request.limit, filters: request.filters)
+            try await self.validateManagedReadSource(source)
+            return page
+        }
+        try validateManagedReadSource(source)
+        return page
+    }
+
+    /// Preparation stays outside any caller's Core SH. Original managed
+    /// configuration performs its own real scoped validation and closes the
+    /// same engine before returning; it never downloads or changes selection.
+    func prepareTorahProvider(databaseURL: URL, expected snapshot: TorahCorpusSnapshot) async throws {
+        try Task.checkCancellation()
+        let selection = OtzariaDatabaseAccessController.shared.selectionObservation()
+        guard selection.source == .managedInternal,
+              selection.url.map(resolved) == resolved(databaseURL) else {
+            throw TorahProviderError.unavailable("zayit")
+        }
+
+        // A provider request never supersedes a user's already-running folder
+        // choice/restore/forget. Only its successful, unchanged managed result
+        // can be used; failure or an external result is preserved as-is.
+        let waitedForExistingOperation: Bool
+        if let existingTask = restoreTask {
+            let existingGeneration = operationGeneration
+            await existingTask.value
+            try Task.checkCancellation()
+            guard operationGeneration == existingGeneration,
+                  selection == OtzariaDatabaseAccessController.shared.selectionObservation(),
+                  state == .ready, managedReadSource != nil else {
+                throw TorahProviderError.staleSource
+            }
+            waitedForExistingOperation = true
+        } else {
+            waitedForExistingOperation = false
+        }
+        guard state != .ready || managedReadSource != nil else {
+            throw TorahProviderError.unavailable("zayit")
+        }
+        let statusGeneration = operationGeneration
+        let package = await ZayitSearchArtifactService.shared.status(databaseURL: databaseURL)
+        try Task.checkCancellation()
+        guard operationGeneration == statusGeneration, restoreTask == nil,
+              selection == OtzariaDatabaseAccessController.shared.selectionObservation() else {
+            throw TorahProviderError.staleSource
+        }
+        guard case .ready = package else { throw TorahProviderError.unavailable("zayit") }
+        if let source = managedReadSource, source.snapshot.generation != snapshot.generation {
+            guard !waitedForExistingOperation else { throw TorahProviderError.staleSource }
+            // The expected snapshot is only a comparison value. Invalidating
+            // readiness forces the original live validation, never grants it.
+            invalidateSourceReadiness()
+        }
+        if state != .ready {
+            guard !waitedForExistingOperation else { throw TorahProviderError.staleSource }
+            let requestedGeneration = operationGeneration + 1
+            await restoreIfNeeded(existingSeforimDB: databaseURL, allowsExternalFallback: false)
+            try Task.checkCancellation()
+            guard operationGeneration == requestedGeneration else { throw TorahProviderError.staleSource }
+        }
+        // A ready managed UI keeps its original optional observation input and
+        // page ledger. A provider's spelling of the DB URL must not reset it.
+        guard selection == OtzariaDatabaseAccessController.shared.selectionObservation(),
+              state == .ready, let configuredStamp, let source = managedReadSource,
+              source.snapshot.paths == snapshot.paths,
+              source.snapshot.generation == snapshot.generation else { throw TorahProviderError.staleSource }
+        try validateManagedReadSource(source)
+        torahProviderPreparation = (operationGeneration, configuredStamp)
+    }
+
+    /// The original provider calls this only inside its matching LIVE Core
+    /// callback. The snapshot is a comparison value, not permission to read.
+    /// The synchronous actor method closes its native handle before returning.
+    func searchTorahProvider(query: String, offset: Int, limit: Int,
+                             snapshot: TorahCorpusSnapshot) async throws -> ZayitSearchPage {
+        try validateTorahProvider(snapshot: snapshot)
+        guard let source = managedReadSource else { throw TorahProviderError.staleSource }
+        let generation = operationGeneration
+        let stamp = configuredStamp
+        let page = try await repository.searchReadOnly(paths: source.paths,
+            query: query, near: ZayitSearchMatchMode.exact.nearValue,
+            offset: offset, limit: limit, filters: .init())
+        try Task.checkCancellation()
+        guard operationGeneration == generation, configuredStamp == stamp else {
+            throw TorahProviderError.staleSource
+        }
+        try validateTorahProvider(snapshot: snapshot)
+        return page
+    }
+
+    /// Observation only; the caller holds the matching original corpus lease.
+    /// Readiness comes from actual native validation in that generation.
+    func validateTorahProvider(snapshot: TorahCorpusSnapshot) throws {
+        try Task.checkCancellation()
+        guard let source = managedReadSource, let preparation = torahProviderPreparation,
+              preparation.generation == operationGeneration, preparation.stamp == configuredStamp,
+              source.snapshot.generation == snapshot.generation,
+              source.snapshot.paths == snapshot.paths else { throw TorahProviderError.staleSource }
+        try validateManagedReadSource(source)
+    }
+
+    #else
     /// Uses the same repository as the original visible search. Preparation is
     /// execution-only, outside the shared lease, and never downloads or selects
     /// a different database/folder.
@@ -198,7 +469,11 @@ final class ZayitSearchSessionController: ObservableObject {
         }
     }
 
+    #endif
+
     func chooseFolder(_ url: URL, existingSeforimDB: URL?) async {
+        torahProviderPreparation = nil
+        managedReadSource = nil
         configuredStamp = nil
         configuredPaths = nil
         pendingStamp = nil
@@ -223,6 +498,8 @@ final class ZayitSearchSessionController: ObservableObject {
     }
 
     func forget() async {
+        torahProviderPreparation = nil
+        managedReadSource = nil
         configuredStamp = nil
         configuredPaths = nil
         pendingStamp = nil
@@ -237,6 +514,8 @@ final class ZayitSearchSessionController: ObservableObject {
     /// Revoke the previous library's ready state synchronously. Queued
     /// restores may finish, but their older generation cannot publish it again.
     func invalidateSourceReadiness() {
+        torahProviderPreparation = nil
+        managedReadSource = nil
         operationGeneration += 1
         configuredStamp = nil
         configuredPaths = nil
@@ -245,6 +524,8 @@ final class ZayitSearchSessionController: ObservableObject {
     }
 
     func invalidate() async {
+        torahProviderPreparation = nil
+        managedReadSource = nil
         configuredStamp = nil
         configuredPaths = nil
         pendingStamp = nil
@@ -300,6 +581,13 @@ final class ZayitSearchSessionController: ObservableObject {
             in: folder,
             existingSeforimDB: existingSeforimDB
         )
+        #if os(iOS)
+        let generation = operationGeneration
+        let effectivePaths = try await configureResolved(paths: paths,
+            existingSeforimDB: existingSeforimDB, generation: generation)
+        guard operationGeneration == generation else { throw TorahProviderError.staleSource }
+        configuredPaths = effectivePaths
+        #else
         let expectedSource = configurationStamp(existingSeforimDB: existingSeforimDB,
             includeConfiguredPaths: false, additionalPaths: paths)
         try await model.configure(paths: paths)
@@ -309,5 +597,6 @@ final class ZayitSearchSessionController: ObservableObject {
             throw ZayitSearchDistributionError.incompatible("database or index changed during configuration")
         }
         configuredPaths = paths
+        #endif
     }
 }

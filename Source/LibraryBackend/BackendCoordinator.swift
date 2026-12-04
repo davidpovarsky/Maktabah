@@ -794,6 +794,21 @@ final class BackendCoordinator {
         return try await perform { try await provider.search(request) }
     }
 
+    #if os(iOS)
+    /// This is the already registered original Otzaria mapper. The supplied
+    /// prepared query is used only by the caller holding its live Core scope.
+    func searchPreparedOtzaria(
+        _ request: LibrarySearchRequest,
+        pageSearch: @escaping @Sendable (String, OtzariaSearchRequest) async throws -> OtzariaSearchPage
+    ) async throws -> LibrarySearchPage {
+        guard activeBackendID == .otzaria,
+              let provider = registrations[activeBackendID]?.search as? OtzariaGenericBackendAdapter else {
+            throw LibraryBackendError.capabilityUnavailable
+        }
+        return try await perform { try await provider.search(request, pageSearch: pageSearch) }
+    }
+    #endif
+
     func authors() async throws -> [LibraryAuthor] {
         guard let provider = registrations[activeBackendID]?.authors else {
             throw LibraryBackendError.capabilityUnavailable

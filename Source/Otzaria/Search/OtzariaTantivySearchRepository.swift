@@ -310,6 +310,135 @@ final class OtzariaTantivySearchRepository: @unchecked Sendable {
         throw OtzariaSearchError.invalidEngineResponse("Search readiness metadata is oversized")
     }
 
+    /// A captured original engine and its retirement operation, not a corpus
+    /// read grant. The caller must run search inside its live Core callback and
+    /// close this execution before that callback releases the shared lease.
+    /// The surrounding owner also closes it if Core admission itself fails.
+    struct PreparedPageSearchExecution: Sendable {
+        private let query: @Sendable (OtzariaSearchRequest) async throws -> OtzariaSearchPage
+        private let retire: @Sendable () -> Void
+
+        fileprivate init(
+            query: @escaping @Sendable (OtzariaSearchRequest) async throws -> OtzariaSearchPage,
+            retire: @escaping @Sendable () -> Void
+        ) {
+            self.query = query
+            self.retire = retire
+        }
+
+        func search(_ request: OtzariaSearchRequest) async throws -> OtzariaSearchPage {
+            try await query(request)
+        }
+
+        /// Synchronous and idempotent: the original engine drains its queue
+        /// and frees its native handle before returning.
+        func close() { retire() }
+    }
+
+    /// Invoke outside Core SH. Own the original ordinary engine admission
+    /// and capture together under the existing storage -> cache lock order,
+    /// so failure between preparation and capture cannot orphan a new handle.
+    /// Release those locks before the caller enters its live Core callback.
+    /// Only original engine() opens an existing compatible index here; this
+    /// wrapper does not install, recover, rebuild or duplicate that engine.
+    func withPreparedExistingPageSearch<Value: Sendable>(
+        databasePath: String,
+        expectedRevision: UInt64,
+        expectedFingerprint: Data,
+        deadlineUptimeNanoseconds: UInt64,
+        operation: @Sendable (PreparedPageSearchExecution) async throws -> Value
+    ) async throws -> Value {
+        try checkOccurrenceDeadline(deadlineUptimeNanoseconds)
+        let lease = try withSearchReadAccess(databasePath: databasePath) {
+            try checkOccurrenceDeadline(deadlineUptimeNanoseconds)
+            let observation = resourceObservation(databasePath: databasePath)
+            guard observation.revision == expectedRevision,
+                  observation.fingerprint == expectedFingerprint else {
+                throw OtzariaExactOccurrenceError.sourceMismatch
+            }
+            let preparedEngine = try engine(databasePath: databasePath)
+            guard let stamp = engineStamps[databasePath] else {
+                if engineCache[databasePath] === preparedEngine {
+                    engineCache.removeValue(forKey: databasePath)
+                }
+                preparedEngine.close()
+                throw OtzariaExactOccurrenceError.engineUnavailable
+            }
+            let captured = OccurrenceLease(engine: preparedEngine, stamp: stamp)
+            var admitted = false
+            defer {
+                if !admitted { retirePreparedPageSearch(databasePath: databasePath, lease: captured) }
+            }
+            // The recursive cache lock is already owned on this same thread.
+            // Reuse the original complete source/manifest/identity admission.
+            guard try tryOccurrenceLease(
+                databasePath: databasePath, expectedRevision: expectedRevision,
+                expectedFingerprint: expectedFingerprint, deadline: deadlineUptimeNanoseconds,
+                expectedEngine: preparedEngine, expectedStamp: stamp
+            ) != nil else { throw OtzariaExactOccurrenceError.sourceMismatch }
+            admitted = true
+            return captured
+        }
+
+        let execution = PreparedPageSearchExecution(
+            query: { [self] request in
+                try await searchPreparedExisting(
+                    databasePath: databasePath, request: request, lease: lease,
+                    expectedRevision: expectedRevision, expectedFingerprint: expectedFingerprint,
+                    deadline: deadlineUptimeNanoseconds
+                )
+            },
+            retire: { [self] in retirePreparedPageSearch(databasePath: databasePath, lease: lease) }
+        )
+        // The callback closes while it still owns Core SH. This outer cleanup
+        // additionally covers rejection before Core invokes that callback.
+        defer { execution.close() }
+        return try await operation(execution)
+    }
+
+    private func searchPreparedExisting(
+        databasePath: String, request: OtzariaSearchRequest, lease: OccurrenceLease,
+        expectedRevision: UInt64, expectedFingerprint: Data, deadline: UInt64
+    ) async throws -> OtzariaSearchPage {
+        // No repository/revision lock or storage EX spans an await or query.
+        // Revalidate the captured engine as well as the original disk stamp;
+        // acquiring a newer engine after preparation is not equivalent.
+        while true {
+            if try tryOccurrenceLease(
+                databasePath: databasePath, expectedRevision: expectedRevision,
+                expectedFingerprint: expectedFingerprint, deadline: deadline,
+                expectedEngine: lease.engine, expectedStamp: lease.stamp
+            ) != nil { break }
+            try await waitForOccurrenceCache(deadline: deadline)
+        }
+        try checkOccurrenceDeadline(deadline)
+        let page = try lease.engine.search(request)
+        while true {
+            if try tryOccurrenceLease(
+                databasePath: databasePath, expectedRevision: expectedRevision,
+                expectedFingerprint: expectedFingerprint, deadline: deadline,
+                expectedEngine: lease.engine, expectedStamp: lease.stamp
+            ) != nil { break }
+            try await waitForOccurrenceCache(deadline: deadline)
+        }
+        try checkOccurrenceDeadline(deadline)
+        return page
+    }
+
+    private func retirePreparedPageSearch(databasePath: String, lease: OccurrenceLease) {
+        lock.lock()
+        defer { lock.unlock() }
+        if engineCache[databasePath] === lease.engine, engineStamps[databasePath] == lease.stamp {
+            engineCache.removeValue(forKey: databasePath)
+            engineStamps.removeValue(forKey: databasePath)
+        }
+        // Never close a newer cache entry. The captured engine's close is
+        // idempotent even if an original invalidation already retired it.
+        // Physical cache retirement does not change corpus/source authority,
+        // just as original preparation does not advance publicationRevision.
+        lease.engine.close()
+    }
+
     /// Count only through an already-open original engine. This API cannot open,
     /// recover, install or rebuild an index. The caller supplies the exact live
     /// resource observation already bound to its managed-source proof.

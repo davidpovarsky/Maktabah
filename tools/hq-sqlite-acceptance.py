@@ -44,6 +44,10 @@ def main():
         raise RuntimeError("An existing Swift compiler is required; no toolchain installation is performed")
     command = [compiler, "-parse-as-library", "-swift-version", "6",
                "-Xfrontend", "-strict-concurrency=complete"]
+    control_sources = []
+    control_command = None
+    control_inputs = None
+    link_inputs = []
     if os.name == "nt":
         sdk_root = Path(os.environ.get("ProgramFiles(x86)", r"C:\Program Files (x86)")) / "Windows Kits/10"
         sdks = sorted((sdk_root / "Include").glob("*"), key=lambda p: p.name, reverse=True)
@@ -59,11 +63,30 @@ def main():
         command += ["-I", str(owned), "-L", str(sdk_root / "Lib" / sdk.name / "um/x64")]
     elif sys.platform == "darwin":
         sdk = subprocess.check_output(["xcrun", "--sdk", "macosx", "--show-sdk-path"], text=True).strip()
-        command += ["-sdk", sdk]
+        c_compiler = subprocess.check_output(["xcrun", "--find", "clang"], text=True).strip()
+        if Path(c_compiler).resolve().parent != Path(compiler).resolve().parent:
+            raise RuntimeError("The SQLite control requires the same installed Apple C and Swift toolchain")
+        control_header = ROOT / "Tests/HQ/sqlite/SQLiteMemoryStatusControl.h"
+        control_source = ROOT / "Tests/HQ/sqlite/SQLiteMemoryStatusControl.c"
+        control_object = owned / "SQLiteMemoryStatusControl.o"
+        control_sources = [control_source, control_header]
+        control_command = [c_compiler, "-std=c11", "-Wall", "-Wextra", "-Werror",
+                           "-isysroot", sdk, "-c", str(control_source), "-o", str(control_object)]
+        control_inputs = {
+            "compiler": str(Path(c_compiler).resolve()),
+            "compiler_sha256": digest(Path(c_compiler).resolve()),
+            "sdk": sdk,
+            "sqlite_header_sha256": digest(Path(sdk) / "usr/include/sqlite3.h"),
+            "sqlite_link_stub_sha256": digest(Path(sdk) / "usr/lib/libsqlite3.tbd"),
+            "command": control_command,
+            "purpose": "Test-only fixed-signature call to original sqlite3_config before initialization",
+        }
+        command += ["-sdk", sdk, "-import-objc-header", str(control_header)]
+        link_inputs = [str(control_object)]
     else:
         raise RuntimeError("This focused harness currently supports installed Windows or Apple toolchains")
     executable = owned / ("sqlite-acceptance.exe" if os.name == "nt" else "sqlite-acceptance")
-    command += [str(p) for p in sources] + ["-o", str(executable)]
+    command += [str(p) for p in sources] + link_inputs + ["-o", str(executable)]
     oracles = []
     for index, database in enumerate(args.source_db):
         database = database.resolve(strict=True)
@@ -76,18 +99,31 @@ def main():
     oracle_path = owned / "source-oracles.json"
     oracle_path.write_text(json.dumps(oracles, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     compiler_version = subprocess.check_output([compiler, "--version"], text=True, encoding="utf-8")
-    build = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", timeout=150)
-    (artifacts / "compile.log").write_text(build.stdout + build.stderr, encoding="utf-8")
     report = {
         "observed_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "host": platform.platform(), "swift": compiler_version.strip(),
         "source_sha": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
-        "source_files": {str(p.relative_to(ROOT)).replace("\\", "/"): digest(p) for p in sources},
-        "command": command, "compile_exit": build.returncode,
+        "source_files": {str(p.relative_to(ROOT)).replace("\\", "/"): digest(p) for p in sources + control_sources},
+        "command": command, "compile_exit": None,
         "owned_fixture": str(owned), "real_source_readonly_count": len(oracles),
         "native_ui_executed": 0, "physical_device_executed": 0,
         "sqlite_is_real": True, "zstd_boundary_is_unexecuted": True,
     }
+    if control_command is not None:
+        control_build = subprocess.run(control_command, cwd=ROOT, capture_output=True,
+                                       text=True, encoding="utf-8", timeout=30)
+        (artifacts / "control-compile.log").write_text(control_build.stdout + control_build.stderr, encoding="utf-8")
+        control_inputs["compile_exit"] = control_build.returncode
+        report["memory_status_control"] = control_inputs
+        if control_build.returncode != 0:
+            report["status"] = "FAILED_CONTROL_SETUP"
+            (artifacts / "RESULT.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            print(control_build.stderr[-6000:])
+            return control_build.returncode
+        control_inputs["object_sha256"] = digest(control_object)
+    build = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", timeout=150)
+    (artifacts / "compile.log").write_text(build.stdout + build.stderr, encoding="utf-8")
+    report["compile_exit"] = build.returncode
     result = build.returncode
     if build.returncode == 0:
         run = subprocess.run([str(executable), str(owned), str(oracle_path)], cwd=ROOT,

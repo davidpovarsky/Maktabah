@@ -176,12 +176,15 @@ if 'OTZARIA_COMPONENT_SHARED_ROOT' in os.environ:
     missing.append('Root SPM app ownership requires the original non-component package graph')
 elif not root_package.is_file() or root_package.is_symlink():
     missing.append('Root SPM ownership requires the original regular Package.swift')
-# Both reviewed manifests retain the exact four SPM-only owners: the
+# These reviewed manifests retain the exact four SPM-only owners: the
 # original 18-source Corpus and the 19-source Corpus with the canonical
 # identifier helper. That helper remains subject to the app-source scan.
+# The reviewed fc4 successor changes only the Inspector revision literal
+# from the 19-source manifest; its source ownership remains identical.
 elif hashlib.sha256(root_package.read_bytes()).hexdigest() not in (
     '8f9ca14cf03ad4790aef8de0d5f7e13bdce5e734e0977e2a7dbc9cbd947ccf69',
     '3602e7af22324addee21157dc5b8d3915e181aa946e093c9b11d0f68a0a21f24',
+    'bf1cddbc04fa4e1b803ab22c15be52fc4db805424f18910b29589ca303ab152b',
 ):
     missing.append('Root SPM ownership changed: re-review Package.swift and the exact source map')
 else:

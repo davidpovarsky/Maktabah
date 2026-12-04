@@ -16,7 +16,12 @@ final class ZayitSearchViewModel: ObservableObject {
     var nativePageObserver: ((ZayitSearchRequest, ZayitSearchPage, [ZayitSearchHit], Int) -> Void)?
     #endif
 
+    /// The original managed host pairs real scoped validation with the page
+    /// operation it admits. The model owns no lease or native engine.
+    typealias ScopedPageSearch = @MainActor @Sendable (ZayitSearchRequest) async throws -> ZayitSearchPage
+
     private let repository: ZayitSearchRepository
+    private var scopedPageSearch: ScopedPageSearch?
     private var generation = 0
     let originalPageLedger = OriginalSearchPageLedger()
     private var searchTask: Task<Void, Never>?
@@ -32,6 +37,8 @@ final class ZayitSearchViewModel: ObservableObject {
 
     func configure(paths: ZayitSearchDataPaths) async throws {
         cancelSearch()
+        scopedPageSearch = nil
+        configured = false
         let currentGeneration = generation
         do {
             try await repository.configure(paths: paths)
@@ -47,8 +54,33 @@ final class ZayitSearchViewModel: ObservableObject {
         }
     }
 
+    /// Publish readiness only after the original host's real validation has
+    /// returned its matching page operation. No independent route fallback is
+    /// installed on a failed, cancelled or superseded configuration.
+    func configure(scopedSearch prepare: @MainActor @Sendable () async throws -> ScopedPageSearch) async throws {
+        cancelSearch()
+        scopedPageSearch = nil
+        configured = false
+        let currentGeneration = generation
+        do {
+            let pageSearch = try await prepare()
+            try Task.checkCancellation()
+            guard generation == currentGeneration else { throw CancellationError() }
+            scopedPageSearch = pageSearch
+            configured = true
+            errorMessage = nil
+        } catch {
+            if generation == currentGeneration {
+                configured = false
+                errorMessage = error.localizedDescription
+            }
+            throw error
+        }
+    }
+
     func reset() async {
         cancelSearch()
+        scopedPageSearch = nil
         configured = false
         await repository.reset()
     }
@@ -102,11 +134,17 @@ final class ZayitSearchViewModel: ObservableObject {
         )
         if replacing { isLoading = true } else { isLoadingMore = true }
         errorMessage = nil
+        let pageSearch = scopedPageSearch
         searchTask = Task {
             do {
-                let page = try await repository.search(query: request.query, near: request.near,
+                let page: ZayitSearchPage
+                if let pageSearch {
+                    page = try await pageSearch(request)
+                } else {
+                    page = try await repository.search(query: request.query, near: request.near,
                                                        offset: request.offset, limit: request.limit,
                                                        filters: request.filters)
+                }
                 guard currentGeneration == generation, !Task.isCancelled else {
                     originalPageLedger.fail(attempt, cancelled: Task.isCancelled)
                     return

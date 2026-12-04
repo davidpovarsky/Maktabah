@@ -8,7 +8,14 @@ final class MaktabahTorahInspectorSession {
     private let otzaria: OtzariaMaktabahBridge
     private var resourceGeneration: UInt64
     private var cachedRepository: TorahInspectorRepository?
-    private var cachedProviderAdapter: MaktabahTorahProviderAdapter?
+    private var cachedSourceRegistry: TorahProviderRegistry?
+    private var cachedProviderAdapters: [BackendID: MaktabahTorahProviderAdapter] = [:]
+    private var fixedProviderSessions: [BackendID: MaktabahTorahInspectorSession] = [:]
+    private weak var providerZayit: ZayitSearchSessionController?
+    private var providerPreparation: Task<Void, Error>?
+    private var providerPreparationID: UUID?
+    private var providersReady = false
+    private var providerCorpusGenerationID: String?
     private let preferredMode: LibraryReaderTextMode
     private weak var readerViewModel: ReaderViewModel?
     private var locatorsByReference: [String: TextLocator] = [:]
@@ -32,7 +39,7 @@ final class MaktabahTorahInspectorSession {
               !coordinator.isTransitioning, resourceGeneration == coordinator.generation,
               preferredMode == reader.currentReaderTextMode else { return nil }
         return .init(generation: resourceGeneration, mode: preferredMode, repository: cachedRepository,
-                     providerRegistry: cachedProviderAdapter?.registry)
+                     providerRegistry: providerRegistry)
     }
 
     convenience init() {
@@ -58,16 +65,21 @@ final class MaktabahTorahInspectorSession {
         coordinator: BackendCoordinator,
         otzaria: OtzariaMaktabahBridge = .shared,
         preferredMode: LibraryReaderTextMode = UserDefaults.standard.libraryReaderTextMode,
-        viewModel: ReaderViewModel? = nil
+        viewModel: ReaderViewModel? = nil,
+        sourceRegistry: TorahProviderRegistry? = nil
     ) {
         self.coordinator = coordinator
         self.otzaria = otzaria
         self.resourceGeneration = coordinator.generation
         self.preferredMode = preferredMode
         self.readerViewModel = viewModel
+        self.cachedSourceRegistry = sourceRegistry
     }
 
-    isolated deinit { cachedProviderAdapter?.retire() }
+    isolated deinit {
+        providerPreparation?.cancel()
+        for adapter in cachedProviderAdapters.values { adapter.retire() }
+    }
 
     /// The workspace owns this session across Inspector host identities. A host
     /// remount must admit its current text mode even when no change is observed.
@@ -77,6 +89,7 @@ final class MaktabahTorahInspectorSession {
         viewModel: ReaderViewModel
     ) -> MaktabahTorahInspectorSession? {
         guard preferredMode != mode else { return nil }
+        retireProviderSources()
         return MaktabahTorahInspectorSession(
             coordinator: coordinator,
             otzaria: otzaria,
@@ -92,9 +105,10 @@ final class MaktabahTorahInspectorSession {
     func refreshForCurrentGeneration() -> Bool {
         guard resourceGeneration != coordinator.generation else { return false }
         resourceGeneration = coordinator.generation
-        cachedProviderAdapter?.retire()
-        cachedProviderAdapter = nil
+        retireProviderSources()
         cachedRepository = nil
+        cachedSourceRegistry = nil
+        providerCorpusGenerationID = nil
         locatorsByReference.removeAll()
         otzariaUnitsByReference.removeAll()
         otzariaUnitsLRU.removeAll()
@@ -107,18 +121,26 @@ final class MaktabahTorahInspectorSession {
         refreshForCurrentGeneration()
         if let cachedRepository { return cachedRepository }
         let generation = resourceGeneration
+        let sourceRegistry = cachedSourceRegistry ?? TorahProviderRegistry()
+        cachedSourceRegistry = sourceRegistry
         let repository = TorahInspectorRepository(
             textFetcher: { [weak self] reference, providerID in
                 guard let self else { throw TorahError.missingProvider }
-                return try await self.document(for: reference, providerID: providerID, generation: generation)
+                return try await self.withOriginalSource(providerID: providerID, generation: generation) { original in
+                    try await original.document(for: reference, providerID: providerID, generation: original.resourceGeneration)
+                }
             },
             linksFetcher: { [weak self] reference, providerID in
                 guard let self else { throw TorahError.missingProvider }
-                return try await self.links(for: reference, providerID: providerID, generation: generation)
+                return try await self.withOriginalSource(providerID: providerID, generation: generation) { original in
+                    try await original.links(for: reference, providerID: providerID, generation: original.resourceGeneration)
+                }
             },
             topicsFetcher: { [weak self] reference, providerID in
                 guard let self else { throw TorahError.missingProvider }
-                return try await self.topics(for: reference, providerID: providerID, generation: generation)
+                return try await self.withOriginalSource(providerID: providerID, generation: generation) { original in
+                    try await original.topics(for: reference, providerID: providerID, generation: original.resourceGeneration)
+                }
             },
             notesFetcher: { [weak self] selection in
                 guard let self else { throw TorahError.missingProvider }
@@ -126,8 +148,10 @@ final class MaktabahTorahInspectorSession {
             },
             snippetsFetcher: { [weak self] sources in
                 guard let self else { return [:] }
-                return try await self.fetchSnippets(for: sources, generation: generation)
-            }
+                return try await self.sourceSnippets(for: sources, generation: generation)
+            },
+            sourceRegistry: sourceRegistry,
+            allowNetwork: true
         )
         cachedRepository = repository
         return repository
@@ -136,26 +160,104 @@ final class MaktabahTorahInspectorSession {
 
     /// Exposes the registry already attached to this retained reader/session.
     /// The host's original Hanlin consent/tool registry remains the authority.
-    var providerRegistry: TorahProviderRegistry? { cachedProviderAdapter?.registry }
+    var providerRegistry: TorahProviderRegistry? { providersReady ? cachedSourceRegistry : nil }
 
     func prepareProviderRegistry(zayit: ZayitSearchSessionController) async {
-        refreshForCurrentGeneration()
-        if let adapter = cachedProviderAdapter, adapter.uses(zayit) {
-            do { try await adapter.install() }
-            catch {
-                adapter.retire()
-                if cachedProviderAdapter === adapter { cachedProviderAdapter = nil }
-            }
-            return
+        // Existing Hanlin callers use the optional ready registry as admission.
+        // Search/status uses the throwing path and displays the actual failure.
+        do { try await prepareSourceProviders(zayit: zayit) } catch { }
+    }
+
+    func corpusAvailability(zayit: ZayitSearchSessionController) async throws -> TorahCorpusAvailability {
+        try await prepareSourceProviders(zayit: zayit)
+        guard let registry = providerRegistry, let local = cachedProviderAdapters[.otzaria] else {
+            throw TorahProviderError.unavailable("otzaria")
         }
-        cachedProviderAdapter?.retire()
-        let adapter = MaktabahTorahProviderAdapter(session: self, repository: repository,
-            coordinator: coordinator, bridge: otzaria, zayit: zayit)
-        cachedProviderAdapter = adapter
-        do { try await adapter.install() }
-        catch {
-            adapter.retire()
-            if cachedProviderAdapter === adapter { cachedProviderAdapter = nil }
+        let availability = try await local.corpusAvailability()
+        guard providerRegistry === registry, cachedProviderAdapters[.otzaria] === local,
+              providerZayit === zayit else { throw TorahProviderError.staleProvider("otzaria") }
+        return availability
+    }
+
+    /// Revoke the existing adapters before this original reader/configuration
+    /// owner is replaced. Provider callbacks and their cursors cannot migrate.
+    func retireProviderSources() {
+        providersReady = false
+        providerPreparationID = nil
+        providerPreparation?.cancel()
+        providerPreparation = nil
+        for adapter in cachedProviderAdapters.values { adapter.retire() }
+        cachedProviderAdapters.removeAll()
+        fixedProviderSessions.removeAll()
+        providerZayit = nil
+    }
+
+    private func prepareSourceProviders(zayit: ZayitSearchSessionController) async throws {
+        refreshForCurrentGeneration()
+        let originalRepository = repository
+        guard let registry = cachedSourceRegistry else { throw TorahProviderError.unavailable("shared-torah") }
+        let generation = resourceGeneration
+        try validateProviderSource(repository: originalRepository, generation: generation)
+        if let providerZayit, providerZayit !== zayit {
+            // The native host replaces its original session when its actual
+            // search controller changes. Do not rebind a retained registry.
+            throw TorahProviderError.staleProvider("zayit")
+        }
+        if providerPreparation == nil {
+            providerZayit = zayit
+            let ownerValidator: @MainActor @Sendable () throws -> Void = { [weak self] in
+                guard let self, self.cachedSourceRegistry === registry, self.providerZayit === zayit else {
+                    throw TorahProviderError.staleProvider("shared-torah")
+                }
+                try self.validateProviderSource(repository: originalRepository, generation: generation)
+            }
+            var adapters: [MaktabahTorahProviderAdapter] = []
+            for backend in [BackendID.otzaria, .sefaria] {
+                let sourceSession: MaktabahTorahInspectorSession
+                let sourceCoordinator: BackendCoordinator
+                if coordinator.activeBackendID == backend {
+                    sourceSession = self
+                    sourceCoordinator = coordinator
+                } else {
+                    // The SAME original fixed-backend construction is used by
+                    // MaktabahBackgroundLibraryService. Registration reuses the
+                    // original singleton engines without selecting/persisting UI.
+                    sourceCoordinator = BackendCoordinator(initialBackend: backend)
+                    BackendComposition.registerAll(with: sourceCoordinator)
+                    sourceSession = MaktabahTorahInspectorSession(coordinator: sourceCoordinator,
+                        otzaria: otzaria, preferredMode: preferredMode, sourceRegistry: registry)
+                    fixedProviderSessions[backend] = sourceSession
+                }
+                let adapter = MaktabahTorahProviderAdapter(session: sourceSession,
+                    repository: sourceSession.repository, registry: registry, coordinator: sourceCoordinator,
+                    bridge: otzaria, zayit: zayit, validateOwner: ownerValidator)
+                cachedProviderAdapters[backend] = adapter
+                adapters.append(adapter)
+            }
+            let preparationID = UUID()
+            providerPreparationID = preparationID
+            providerPreparation = Task { @MainActor [weak self] in
+                do {
+                    for adapter in adapters {
+                        try ownerValidator()
+                        try await adapter.install()
+                    }
+                    try ownerValidator()
+                    guard let self, self.providerPreparationID == preparationID else {
+                        throw TorahProviderError.staleProvider("shared-torah")
+                    }
+                    self.providersReady = true
+                } catch {
+                    for adapter in adapters { adapter.retire() }
+                    throw error
+                }
+            }
+        }
+        guard let providerPreparation else { throw TorahProviderError.unavailable("shared-torah") }
+        try await providerPreparation.value
+        try validateProviderSource(repository: originalRepository, generation: generation)
+        guard providersReady, cachedSourceRegistry === registry, providerZayit === zayit else {
+            throw TorahProviderError.staleProvider("shared-torah")
         }
     }
 
@@ -165,6 +267,45 @@ final class MaktabahTorahInspectorSession {
               readerViewModel.map({ $0.currentReaderTextMode == preferredMode }) ?? true else {
             throw TorahProviderError.staleProvider(coordinator.activeBackendID.rawValue)
         }
+    }
+
+    func acceptProviderCorpusGeneration(_ id: String, repository: TorahInspectorRepository,
+                                        generation: UInt64) throws {
+        try validateProviderSource(repository: repository, generation: generation)
+        guard providerCorpusGenerationID?.utf8.elementsEqual(id.utf8) != true else { return }
+        providerCorpusGenerationID = id
+        locatorsByReference.removeAll()
+        otzariaUnitsByReference.removeAll()
+        otzariaUnitsLRU.removeAll()
+        otzariaUnitLinksByReference.removeAll()
+        otzariaUnitLinksLRU.removeAll()
+    }
+
+    /// Exact provider operations use these ORIGINAL mapper/query methods. The
+    /// separate legacy UI reference cache has no corpus-generation key and must
+    /// not supply bytes later labeled with a newly validated shared generation.
+    func providerDocument(for reference: String, providerID: String, repository: TorahInspectorRepository,
+                          generation: UInt64) async throws -> TorahTextDocument {
+        try validateProviderSource(repository: repository, generation: generation)
+        let value = try await document(for: reference, providerID: providerID, generation: generation)
+        try validateProviderSource(repository: repository, generation: generation)
+        return value
+    }
+
+    func providerLinks(for reference: String, providerID: String, repository: TorahInspectorRepository,
+                       generation: UInt64) async throws -> [TorahLinkedSource] {
+        try validateProviderSource(repository: repository, generation: generation)
+        let value = try await links(for: reference, providerID: providerID, generation: generation)
+        try validateProviderSource(repository: repository, generation: generation)
+        return value
+    }
+
+    func providerTopics(for reference: String, providerID: String, repository: TorahInspectorRepository,
+                        generation: UInt64) async throws -> [TorahLinkedTopic] {
+        try validateProviderSource(repository: repository, generation: generation)
+        let value = try await topics(for: reference, providerID: providerID, generation: generation)
+        try validateProviderSource(repository: repository, generation: generation)
+        return value
     }
 
     private func requireCurrentGeneration(_ generation: UInt64) throws {
@@ -258,6 +399,15 @@ final class MaktabahTorahInspectorSession {
 
     func locator(for selection: TorahInspectorSelection) -> TextLocator? {
         refreshForCurrentGeneration()
+        if let source = selection.expectedSource ?? selection.sourceContext,
+           source.providerID.utf8.elementsEqual(BackendID.sefaria.rawValue.utf8),
+           selection.providerID.utf8.elementsEqual(source.providerID.utf8),
+           (try? source.validate()) != nil {
+            // Exact registry provenance already contains the original index
+            // title. Do not recover an exact book by parsing its display ref.
+            return TextLocator(backend: .sefaria, workKey: source.stableBookID,
+                               position: .canonicalRef(selection.relationshipRef))
+        }
         return locator(
             for: selection.preferredSegmentRef ?? selection.canonicalRef,
             providerID: selection.providerID
@@ -344,6 +494,55 @@ final class MaktabahTorahInspectorSession {
                 scope: .section
             )
         }
+    }
+
+    private func originalSourceSession(providerID: String?, generation: UInt64) throws -> MaktabahTorahInspectorSession {
+        try requireCurrentGeneration(generation)
+        let backend: BackendID
+        if let providerID {
+            guard let value = BackendID(rawValue: providerID) else { throw TorahError.missingProvider }
+            backend = value
+        } else { backend = coordinator.activeBackendID }
+        if backend == coordinator.activeBackendID { return self }
+        guard providersReady, let original = fixedProviderSessions[backend] else {
+            throw TorahProviderError.capabilityUnavailable(backend.rawValue)
+        }
+        return original
+    }
+
+    private func withOriginalSource<Value: Sendable>(providerID: String?, generation: UInt64,
+        operation: @MainActor (MaktabahTorahInspectorSession) async throws -> Value) async throws -> Value {
+        let original = try originalSourceSession(providerID: providerID, generation: generation)
+        let value = try await operation(original)
+        guard try originalSourceSession(providerID: providerID, generation: generation) === original else {
+            throw TorahProviderError.staleProvider(providerID ?? coordinator.activeBackendID.rawValue)
+        }
+        return value
+    }
+
+    private func sourceSnippets(for sources: [TorahLinkedSource], generation: UInt64) async throws -> [TorahLinkedSource.ID: String] {
+        try requireCurrentGeneration(generation)
+        var result: [TorahLinkedSource.ID: String] = [:]
+        var pending: [BackendID: [TorahLinkedSource]] = [:]
+        for source in sources {
+            if let text = source.hebrewText ?? source.englishText, !text.isEmpty {
+                result[source.id] = text
+            } else if let backend = [BackendID.otzaria, .sefaria, .sefariaEmbedded].first(where: {
+                // Both original relationship mappers emit this exact structural
+                // provider/work key. It is not a display-title inference.
+                source.canonicalBookID.hasPrefix($0.rawValue + ":")
+            }) {
+                pending[backend, default: []].append(source)
+            }
+        }
+        for (backend, values) in pending {
+            let snippets = try await withOriginalSource(providerID: backend.rawValue, generation: generation) { original in
+                try await original.fetchSnippets(for: values, generation: original.resourceGeneration)
+            }
+            result.merge(snippets) { _, current in current }
+        }
+        try requireCurrentGeneration(generation)
+        return result
     }
 
     private func document(for reference: String, providerID: String?, generation: UInt64) async throws -> TorahTextDocument {
@@ -607,15 +806,107 @@ final class MaktabahTorahInspectorSession {
         }
     }
 
+    /// Native annotations belong to the current original reader/work. Exact
+    /// online editions are not represented by that legacy native owner.
+    @discardableResult
+    private func requireNativeAnnotationScope(_ selection: TorahInspectorSelection,
+                                               generation: UInt64) throws -> TextLocator {
+        try requireCurrentGeneration(generation)
+        guard !coordinator.isTransitioning, let reader = readerViewModel,
+              let book = reader.currentBook, let target = locator(for: selection),
+              target.backend == coordinator.activeBackendID else {
+            throw TorahProviderError.capabilityUnavailable(selection.providerID)
+        }
+        if target.backend == .otzaria {
+            guard Self.otzariaBookID(from: target.workKey) == book.id else {
+                throw TorahProviderError.capabilityUnavailable(selection.providerID)
+            }
+        } else {
+            guard let original = book.backendLocator ?? reader.backendSection?.locator,
+                  original.backend == target.backend,
+                  original.workKey.utf8.elementsEqual(target.workKey.utf8) else {
+                throw TorahProviderError.capabilityUnavailable(selection.providerID)
+            }
+        }
+        if let source = selection.expectedSource ?? selection.sourceContext {
+            guard target.backend == .otzaria,
+                  source.providerID.utf8.elementsEqual(BackendID.otzaria.rawValue.utf8),
+                  source.editionID.utf8.elementsEqual(OtzariaCorpusEdition.baseLineContent.rawValue.utf8) else {
+                throw TorahProviderError.capabilityUnavailable(selection.providerID)
+            }
+        }
+        return target
+    }
+
+    private func validateNativeAnnotationSelection(_ selection: TorahInspectorSelection,
+                                                   generation: UInt64) async throws {
+        _ = try requireNativeAnnotationScope(selection, generation: generation)
+        guard let reader = readerViewModel else { throw TorahProviderError.capabilityUnavailable(selection.providerID) }
+        let originalBookID = reader.currentBook?.id
+        let originalRepository = cachedRepository
+        if selection.expectedSource != nil || selection.sourceContext != nil {
+            guard let registry = cachedSourceRegistry else { throw TorahProviderError.unavailable(selection.providerID) }
+            let reference = selection.relationshipRef
+            let expected = selection.expectedSource.flatMap {
+                $0.canonicalRef.utf8.elementsEqual(reference.utf8) ? $0 : nil
+            }
+            let context = expected == nil ? (selection.expectedSource ?? selection.sourceContext) : selection.sourceContext
+            _ = try await registry.read(.init(reference: reference, expectedSource: expected,
+                textRequest: .init(fillInMissingSegments: false), sourceContext: context),
+                providerID: selection.providerID, allowNetwork: false)
+            guard cachedSourceRegistry === registry else { throw TorahProviderError.staleSource }
+        }
+        guard readerViewModel === reader, reader.currentBook?.id == originalBookID,
+              cachedRepository === originalRepository else { throw TorahProviderError.staleSource }
+        _ = try requireNativeAnnotationScope(selection, generation: generation)
+    }
+
+    private func isOriginalNativeSelection(_ requested: TorahInspectorSelection, reader: ReaderViewModel) -> Bool {
+        guard let current = selection(sefariaLocator: reader.selectedSegmentLocator,
+                                      otzariaLine: reader.otzariaSelectedLineAnchor),
+              current.scope == requested.scope,
+              current.providerID.utf8.elementsEqual(requested.providerID.utf8),
+              current.relationshipRef.utf8.elementsEqual(requested.relationshipRef.utf8) else { return false }
+        return locator(for: current) == locator(for: requested)
+    }
+
+    func validateNativeNoteAction(selection: TorahInspectorSelection, note: TorahInspectorNote? = nil,
+                                  requiresCurrentSelection: Bool) async throws {
+        let generation = resourceGeneration
+        guard let reader = readerViewModel else { throw TorahProviderError.capabilityUnavailable(selection.providerID) }
+        let originalContent = reader.currentContentId
+        let originalRange = reader.selectedSegmentRange
+        try await validateNativeAnnotationSelection(selection, generation: generation)
+        if requiresCurrentSelection, !isOriginalNativeSelection(selection, reader: reader) {
+            throw TorahProviderError.capabilityUnavailable(selection.providerID)
+        }
+        if let note {
+            guard Int64(note.id) != nil else { throw TorahProviderError.capabilityUnavailable(selection.providerID) }
+            let current = try await notes(for: selection, generation: generation)
+            guard current.contains(where: { $0.id.utf8.elementsEqual(note.id.utf8) }) else {
+                throw TorahProviderError.staleSource
+            }
+        }
+        try await validateNativeAnnotationSelection(selection, generation: generation)
+        guard readerViewModel === reader, reader.currentContentId == originalContent,
+              reader.selectedSegmentRange == originalRange,
+              !requiresCurrentSelection || isOriginalNativeSelection(selection, reader: reader) else {
+            throw TorahProviderError.staleSource
+        }
+    }
+
     private func notes(for selection: TorahInspectorSelection, generation: UInt64) async throws -> [TorahInspectorNote] {
         try requireCurrentGeneration(generation)
+        try await validateNativeAnnotationSelection(selection, generation: generation)
         guard let viewModel = readerViewModel,
               let selectedLocator = locator(for: selection),
-              selectedLocator.backend == coordinator.activeBackendID else { return [] }
+              selectedLocator.backend == coordinator.activeBackendID else {
+            throw TorahProviderError.capabilityUnavailable(selection.providerID)
+        }
         let initialGeneration = coordinator.generation
         let bookID = viewModel.currentBook?.id
         // Keep the range fallback tied to this request across selection changes.
-        let selectedRange = viewModel.selectedSegmentRange
+        let selectedRange = isOriginalNativeSelection(selection, reader: viewModel) ? viewModel.selectedSegmentRange : nil
         let persistedAnnotations: [Annotation]
         if let bookID {
             let backgroundTask = Task.detached(priority: .userInitiated) {
@@ -634,6 +925,7 @@ final class MaktabahTorahInspectorSession {
         guard !Task.isCancelled, coordinator.generation == initialGeneration,
               selectedLocator.backend == coordinator.activeBackendID,
               viewModel.currentBook?.id == bookID else { throw CancellationError() }
+        try await validateNativeAnnotationSelection(selection, generation: generation)
         var allByID: [Int64: Annotation] = [:]
         var unpersisted: [Annotation] = []
         for ann in viewModel.currentAnnotations {

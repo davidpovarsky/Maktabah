@@ -23,6 +23,7 @@ struct OtzariaReaderSourcesInspectorHost: View {
     let onAddNote: ((TorahInspectorSelection, @escaping TorahInspectorHostActions.NotesDidChange) -> Void)?
     let onOpenNote: ((TorahInspectorNote, TorahInspectorSelection, @escaping TorahInspectorHostActions.NotesDidChange) -> Void)?
     let onDeleteNote: ((TorahInspectorNote, TorahInspectorSelection, @escaping TorahInspectorHostActions.NotesDidChange) -> Void)?
+    var onNoteUnavailable: ((Error) -> Void)? = nil
     var nativeSheet: NativeStudySheetContent? = nil
     var nativeNavigation: MaktabahNativeInspectorWorkspace? = nil
     @ObservedObject private var backendCoordinator = BackendCoordinator.shared
@@ -50,7 +51,9 @@ struct OtzariaReaderSourcesInspectorHost: View {
             if selectedToolID != value.toolID { selectedToolID = value.toolID }
         }
         .onChange(of: nativeSheet?.isPeek) { _, peek in
-            if peek == true, selectedToolID == .ai { extensibleTool.wrappedValue = selectedTool.toolID }
+            if peek == true, selectedToolID == .ai || selectedToolID == .search {
+                extensibleTool.wrappedValue = selectedTool.toolID
+            }
         }
         .onChange(of: backendCoordinator.generation, initial: true) { previous, current in
             // This observer belongs to the host, including its hidden branch.
@@ -63,6 +66,14 @@ struct OtzariaReaderSourcesInspectorHost: View {
             if let replacement = inspectorSession.replacementForTextMode(mode, viewModel: viewModel) {
                 inspectorSession = replacement
             }
+        }
+        .onChange(of: ObjectIdentifier(navigationManager.unifiedSearchSession.zayitSession)) { _, _ in
+            // A new original engine/controller is a new source lifetime. Retire
+            // old registration callbacks before replacing the native session.
+            inspectorSession.retireProviderSources()
+            viewModel.closeReaderInspector()
+            inspectorSession = MaktabahTorahInspectorSession(viewModel: viewModel,
+                preferredMode: viewModel.currentReaderTextMode)
         }
     }
 
@@ -117,14 +128,12 @@ struct OtzariaReaderSourcesInspectorHost: View {
             contentID: contentID, expandOriginalPeek: nativeSheet.map { original in { original.expand() } })
         var actions = TorahInspectorHostActions(
             onClose: closeOriginalInspector,
-            onOpenInNewTab: { selection in
-                guard let locator = inspectorSession.locator(for: selection) else { return }
-                navigationManager.openTorahInspectorLocationInNewTab(locator)
-            },
-            onAddNote: onAddNote, onOpenNote: onOpenNote, onDeleteNote: onDeleteNote,
             showsCloseButton: showsCloseButton
         )
+        configureNativeOpenAction(&actions, selection: selection, session: originalSession, repository: repository)
+        configureNativeNoteActions(&actions, selection: selection, session: originalSession, repository: repository)
         actions.ai = aiCapability(selection: selection, session: originalSession, repository: repository)
+        actions.search = sourceSearchCapability(selection: selection, session: originalSession, repository: repository)
         return TorahInspectorUI.TorahInspectorView(
                 repository: repository,
                 selection: selection,
@@ -178,6 +187,169 @@ struct OtzariaReaderSourcesInspectorHost: View {
                 }
             }
             #endif
+    }
+
+
+    @MainActor
+    private struct CapturedSourceScope {
+        let ownerID: String
+        let registry: TorahProviderRegistry
+        let zayit: ZayitSearchSessionController
+        let validate: @MainActor @Sendable () throws -> Void
+    }
+
+    @MainActor
+    private func capturedSourceScope(selection: TorahInspectorSelection,
+                                     session: MaktabahTorahInspectorSession,
+                                     repository: TorahInspectorRepository) -> CapturedSourceScope? {
+        guard nativeSheet?.isPeek != true, let registry = repository.sourceRegistry else { return nil }
+        let reader = viewModel
+        let generation = backendCoordinator.generation
+        let backend = backendCoordinator.activeBackendID
+        let mode = reader.currentReaderTextMode
+        let section = reader.backendSection?.locator.persistenceKey
+        let selected = reader.selectedSegmentLocator?.persistenceKey
+        let lineID = reader.otzariaSelectedLineAnchor?.id
+        let tabs = navigationManager.openTabs.filter { $0.id == navigationManager.activeTabId && $0.viewModel === reader }
+        guard tabs.count == 1, let originalTab = tabs.first else { return nil }
+        let originalTabID = originalTab.id
+        let originalWork = originalTab.book.backendLocator
+        let originalPath = originalTab.book.backendSearchPath
+        let originalZayit = navigationManager.unifiedSearchSession.zayitSession
+        let identity: [String?] = [String(describing: ObjectIdentifier(reader)),
+            String(describing: ObjectIdentifier(session)), String(describing: ObjectIdentifier(repository)),
+            String(describing: ObjectIdentifier(registry)), contentID.uuidString,
+            String(generation), backend.rawValue, mode.rawValue, selection.id,
+            section, selected, lineID.map { String($0) }, String(describing: originalTabID),
+            originalWork?.persistenceKey, originalPath, String(describing: ObjectIdentifier(originalZayit))]
+        guard let encoded = try? JSONEncoder().encode(identity) else { return nil }
+        let validateSource: @MainActor @Sendable () throws -> Void = {
+            try Task.checkCancellation()
+            guard inspectorSession === session, viewModel === reader,
+                  reader.readerInspectorVisible, navigationManager.activeReaderViewModel === reader,
+                  navigationManager.activeTabId == originalTabID,
+                  backendCoordinator.generation == generation, backendCoordinator.activeBackendID == backend,
+                  reader.currentReaderTextMode == mode,
+                  (reader.backendSection?.locator.persistenceKey).map({ Data($0.utf8) }) == section.map({ Data($0.utf8) }),
+                  (reader.selectedSegmentLocator?.persistenceKey).map({ Data($0.utf8) }) == selected.map({ Data($0.utf8) }),
+                  reader.otzariaSelectedLineAnchor?.id == lineID,
+                  navigationManager.unifiedSearchSession.zayitSession === originalZayit else {
+                throw TorahProviderError.staleProvider("shared-torah")
+            }
+            let current = navigationManager.openTabs.filter { $0.id == originalTabID }
+            guard current.count == 1, current[0].viewModel === reader,
+                  current[0].book.backendLocator.map({ Data($0.persistenceKey.utf8) }) == originalWork.map({ Data($0.persistenceKey.utf8) }),
+                  current[0].book.backendSearchPath.map({ Data($0.utf8) }) == originalPath.map({ Data($0.utf8) }),
+                  session.nativeNavigationSource(for: reader)?.repository === repository,
+                  repository.sourceRegistry === registry else { throw TorahProviderError.staleSource }
+            try session.validateProviderSource(repository: repository, generation: generation)
+        }
+        return .init(ownerID: encoded.base64EncodedString(), registry: registry,
+                     zayit: originalZayit, validate: validateSource)
+    }
+
+    @MainActor
+    private func sourceSearchCapability(selection: TorahInspectorSelection,
+                                        session: MaktabahTorahInspectorSession,
+                                        repository: TorahInspectorRepository) -> TorahInspectorSearchCapability? {
+        guard let scope = capturedSourceScope(selection: selection, session: session, repository: repository) else { return nil }
+        let corpus = TorahInspectorCorpusCapability(availability: {
+            try scope.validate()
+            let value = try await session.corpusAvailability(zayit: scope.zayit)
+            try scope.validate()
+            return value
+        })
+        return TorahInspectorSearchCapability(registry: scope.registry, ownerID: scope.ownerID,
+            allowNetwork: true, corpus: corpus, theme: TorahInspectorConfiguration.legacy.theme,
+            validate: scope.validate)
+    }
+
+    @MainActor
+    private func configureNativeOpenAction(_ actions: inout TorahInspectorHostActions,
+                                           selection: TorahInspectorSelection,
+                                           session: MaktabahTorahInspectorSession,
+                                           repository: TorahInspectorRepository) {
+        guard let scope = capturedSourceScope(selection: selection, session: session, repository: repository) else { return }
+        actions.onOpenInNewTab = { requested in
+            Task { @MainActor in
+                do {
+                    try scope.validate()
+                    guard let locator = session.locator(for: requested),
+                          locator.backend == backendCoordinator.activeBackendID else {
+                        throw TorahProviderError.capabilityUnavailable(requested.providerID)
+                    }
+                    if requested.expectedSource != nil || requested.sourceContext != nil {
+                        // The original native Sefaria tab API accepts only a
+                        // locator, not a named-edition intent. Do not substitute
+                        // its default display projection for this exact source.
+                        guard locator.backend == .otzaria else {
+                            throw TorahProviderError.capabilityUnavailable(requested.providerID)
+                        }
+                        let reference = requested.relationshipRef
+                        let expected = requested.expectedSource.flatMap {
+                            $0.canonicalRef.utf8.elementsEqual(reference.utf8) ? $0 : nil
+                        }
+                        let context = expected == nil ? (requested.expectedSource ?? requested.sourceContext) : requested.sourceContext
+                        _ = try await scope.registry.read(.init(reference: reference, expectedSource: expected,
+                            textRequest: .init(fillInMissingSegments: false), sourceContext: context),
+                            providerID: requested.providerID, allowNetwork: false)
+                        try scope.validate()
+                    }
+                    try scope.validate()
+                    navigationManager.openTorahInspectorLocationInNewTab(locator)
+                } catch is CancellationError { }
+                catch {
+                    guard (try? scope.validate()) != nil else { return }
+                    navigationManager.alertMessage = .init(title: String(localized: "Error"), message: error.localizedDescription)
+                }
+            }
+        }
+    }
+
+    @MainActor
+    private func configureNativeNoteActions(_ actions: inout TorahInspectorHostActions,
+                                            selection: TorahInspectorSelection,
+                                            session: MaktabahTorahInspectorSession,
+                                            repository: TorahInspectorRepository) {
+        guard let scope = capturedSourceScope(selection: selection, session: session, repository: repository) else { return }
+        if let onAddNote {
+            actions.onAddNote = { requested, completion in
+                performNativeNoteAction(selection: requested, session: session, scope: scope,
+                    requiresCurrentSelection: true) { onAddNote(requested, completion) }
+            }
+        }
+        if let onOpenNote {
+            actions.onOpenNote = { note, requested, completion in
+                performNativeNoteAction(selection: requested, note: note, session: session, scope: scope,
+                    requiresCurrentSelection: false) { onOpenNote(note, requested, completion) }
+            }
+        }
+        if let onDeleteNote {
+            actions.onDeleteNote = { note, requested, completion in
+                performNativeNoteAction(selection: requested, note: note, session: session, scope: scope,
+                    requiresCurrentSelection: false) { onDeleteNote(note, requested, completion) }
+            }
+        }
+    }
+
+    @MainActor
+    private func performNativeNoteAction(selection: TorahInspectorSelection, note: TorahInspectorNote? = nil,
+                                          session: MaktabahTorahInspectorSession, scope: CapturedSourceScope,
+                                          requiresCurrentSelection: Bool,
+                                          action: @escaping @MainActor () -> Void) {
+        Task { @MainActor in
+            do {
+                try scope.validate()
+                try await session.validateNativeNoteAction(selection: selection, note: note,
+                    requiresCurrentSelection: requiresCurrentSelection)
+                try scope.validate()
+                action()
+            } catch is CancellationError { }
+            catch {
+                guard (try? scope.validate()) != nil else { return }
+                onNoteUnavailable?(error)
+            }
+        }
     }
 
 
