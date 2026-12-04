@@ -1,0 +1,92 @@
+{
+  "schema": "otz-final05-current-reader-proof-files/1",
+  "consumer_revision": "84892328e7044f6d0dcb0ba0a9be1e161a81866e",
+  "job_id": "job_0c61af02c336",
+  "files": [
+    {
+      "path": "reader2-native/result.json",
+      "bytes": 7437,
+      "sha256": "d6fcf683400fc9640ddcefed8362211dc138480939e9cacf3396f83fea49c382"
+    },
+    {
+      "path": "reader2-native/inputs.json",
+      "bytes": 318389,
+      "sha256": "c9907d9c4833c90db2957e9cb91fe6a69c6a7afce085a8ce79ccf36c0c025f49"
+    },
+    {
+      "path": "reader2-native/input-inventories.json",
+      "bytes": 73894,
+      "sha256": "86ccc1c97cfd2579ea3fa3dee19d05789ed343a8f9eae222d937e8cac6d216a4"
+    },
+    {
+      "path": "reader2-native/Package.resolved",
+      "bytes": 2029,
+      "sha256": "55954e2329560ed20f1f2250ff328b7ee3056d29a9c83adb714cb13cdd55cc73"
+    },
+    {
+      "path": "reader2-native/swift-test.log",
+      "bytes": 15656,
+      "sha256": "a5e1af421bc5426dfa2e19066599e9a4b428b040aa8adb5bf0251339ce57cb6f"
+    },
+    {
+      "path": "reader2-native/package-current-reader/Package.swift",
+      "bytes": 2042,
+      "sha256": "78910b9c02aa7d84bb0df1c00530fb78feb51ed7fb5ce9ead4df43d5520d2bf5"
+    },
+    {
+      "path": "launch-848923/PLAN.json",
+      "bytes": 920,
+      "sha256": "bc553275e7ecb023007b046e2af537fa78d2a6b13ae3135c6bedfa9511195b59"
+    },
+    {
+      "path": "launch-848923/CAPACITY.json",
+      "bytes": 701,
+      "sha256": "7fd2415ae7a8f15fbbf8192718d39aaf978d31a05b3d6e07a86147fa13ea0078"
+    },
+    {
+      "path": "launch-848923/CORE-INVENTORY-REFUSAL.json",
+      "bytes": 250,
+      "sha256": "07c720f4ee61ef41500c34a51745503dfb2e6df7ac3f461bba85280c75ad8c4b"
+    },
+    {
+      "path": "launch-848923/core-inventory-refusal.log",
+      "bytes": 420,
+      "sha256": "e94a7517e3bf58fd88f327ac36997b9934ceab0b286c13247ab3b919399f42a0"
+    },
+    {
+      "path": "launch-848923/LAUNCHED.json",
+      "bytes": 1306,
+      "sha256": "36ff2dea82829956b3a82192498a63bc8a549db51846bfe54c2ac983803bedb6"
+    },
+    {
+      "path": "launch-848923/TERMINAL.json",
+      "bytes": 2291,
+      "sha256": "e75388621a2ec0fe18235f276f5d50cf8df11b12ad817783cf9242129666cd8d"
+    },
+    {
+      "path": "launch-848923/CUSTODY.json",
+      "bytes": 11590,
+      "sha256": "2b06f8870ffa6396c8c4a0bd671decdaad8139155b53b606c262fcace5b3bfd6"
+    },
+    {
+      "path": "launch-848923/driver.stdout.log",
+      "bytes": 21436,
+      "sha256": "59886baf72f1a5aa6104db5a9a7e4fc1760f68773e72ccef66ac9673d030e9d0"
+    },
+    {
+      "path": "launch-848923/EXECUTABLE-IDENTITY.json",
+      "bytes": 9055,
+      "sha256": "d8eff2ca551512327ec0c6d9bad117ab7588234dcdf75db41a8ca890c3c53819"
+    },
+    {
+      "path": "source-staging/TERMINAL.json",
+      "bytes": 5862,
+      "sha256": "b1350902a369d41df0a75327f4f6dd9e223893e2aa38f42a5a7ccf784d672dd1"
+    },
+    {
+      "path": "consumer-staging/TERMINAL.json",
+      "bytes": 5276,
+      "sha256": "1670da16f81ed05d83fb38666c50eb466600f3b64d57cb6462f5227cf0cd7946"
+    }
+  ]
+}

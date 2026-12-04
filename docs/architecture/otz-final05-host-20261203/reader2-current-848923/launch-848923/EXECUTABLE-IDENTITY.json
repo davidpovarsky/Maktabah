@@ -1,0 +1,186 @@
+{
+  "observed_at": "2026-12-04T00:44:23.332276+00:00",
+  "bundle_path": "/Users/m1/builds/otz-final05-current-reader73ff-20261203/cache/reader2-swiftpm/out/Products/Debug/OtzariaHanlinHostAdapterTests.xctest",
+  "toolchain_developer_dir": "/Applications/Xcode_27.2.app/Contents/Developer",
+  "os": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0\nBuildVersion:\t\t26A428\n",
+  "arch": "arm64\n",
+  "layout_observation": "Actual SwiftBuild output was discovered under out/Products/Debug after the initial legacy */debug/*.xctest lookup returned no path. Custody lookup only; no build or test was repeated.",
+  "files": [
+    {
+      "relative": "Contents/Info.plist",
+      "bytes": 1244,
+      "sha256": "53fc18fa021238471ed34acb022a01aabb1d5b22385f9fe02a04c246de0d20bf"
+    },
+    {
+      "relative": "Contents/MacOS/OtzariaHanlinHostAdapterTests",
+      "bytes": 77303328,
+      "sha256": "779a948195dabb12791480b7d7e71d79cbb89d851f55d538be031eee401dfbab"
+    },
+    {
+      "relative": "Contents/Resources/HanlinAgentSDK_HanlinExactJSONSchema.bundle/Contents/Info.plist",
+      "bytes": 1166,
+      "sha256": "98fcfe46173b3bcbeb3e3b3d91eb586996520d9593a2fb4318058944a417995e"
+    },
+    {
+      "relative": "Contents/Resources/HanlinAgentSDK_HanlinExactJSONSchema.bundle/Contents/Resources/Draft2020-12/Provenance.json",
+      "bytes": 3029,
+      "sha256": "6ce1ca706dd99ebea2cf129fcb836ab08965a4caac970cb7d5fc427ea3e3ce7b"
+    },
+    {
+      "relative": "Contents/Resources/HanlinAgentSDK_HanlinExactJSONSchema.bundle/Contents/Resources/Draft2020-12/meta/applicator.json",
+      "bytes": 1659,
+      "sha256": "c4a6e4147b91fef7fea6dc058cb1bf93402f7414b76578a8b16aaf1dad6aacef"
+    },
+    {
+      "relative": "Contents/Resources/HanlinAgentSDK_HanlinExactJSONSchema.bundle/Contents/Resources/Draft2020-12/meta/content.json",
+      "bytes": 519,
+      "sha256": "08343747764e4a5814262793cf4d652057a7913863c5950d43297e8e1fdac5b6"
+    },
+    {
+      "relative": "Contents/Resources/HanlinAgentSDK_HanlinExactJSONSchema.bundle/Contents/Resources/Draft2020-12/meta/core.json",
+      "bytes": 1564,
+      "sha256": "c2d12a8e4dd11d336dfc83a3f663aa4c69f0b49b3beb094ffeb25b5316f4803d"
+    },
+    {
+      "relative": "Contents/Resources/HanlinAgentSDK_HanlinExactJSONSchema.bundle/Contents/Resources/Draft2020-12/meta/format-annotation.json",
+      "bytes": 448,
+      "sha256": "abc775adfefd89d22358170d9bf93f4ebd2349563bbbedd60f02bef7c812bcc0"
+    },
+    {
+      "relative": "Contents/Resources/HanlinAgentSDK_HanlinExactJSONSchema.bundle/Contents/Resources/Draft2020-12/meta/format-assertion.json",
+      "bytes": 445,
+      "sha256": "c52242b9a1bb786b26c3e82c7add428c31f9c96e575dce99e56ea5feaa6da20c"
+    },
+    {
+      "relative": "Contents/Resources/HanlinAgentSDK_HanlinExactJSONSchema.bundle/Contents/Resources/Draft2020-12/meta/meta-data.json",
+      "bytes": 892,
+      "sha256": "8f76d6e14f41b9b92ef933b708cdc5144c8b5268651ad11918485fb1754f1c76"
+    },
+    {
+      "relative": "Contents/Resources/HanlinAgentSDK_HanlinExactJSONSchema.bundle/Contents/Resources/Draft2020-12/meta/unevaluated.json",
+      "bytes": 506,
+      "sha256": "2dbfbcb73994b670b0976492adee1fffb46c21682784d2f5a4ca561f9e2d0cb4"
+    },
+    {
+      "relative": "Contents/Resources/HanlinAgentSDK_HanlinExactJSONSchema.bundle/Contents/Resources/Draft2020-12/meta/validation.json",
+      "bytes": 2834,
+      "sha256": "7010a31e541f32d2be721e2de348df75c9b36876a3ed304877fc0abda1d37a58"
+    },
+    {
+      "relative": "Contents/Resources/HanlinAgentSDK_HanlinExactJSONSchema.bundle/Contents/Resources/Draft2020-12/schema.json",
+      "bytes": 2452,
+      "sha256": "41da76f5afb7ce062d248f762463a92f7ca47e4e0f905b224ba6afeef91ded0f"
+    },
+    {
+      "relative": "Contents/Resources/HanlinAgentSDK_HanlinExactJSONSchema.bundle/Contents/_CodeSignature/CodeDirectory",
+      "bytes": 223,
+      "sha256": "942ca6e9e80cbab5245bc3f972f09438b9e750c3af3ed2e549cc2e89e35db0ed"
+    },
+    {
+      "relative": "Contents/Resources/HanlinAgentSDK_HanlinExactJSONSchema.bundle/Contents/_CodeSignature/CodeRequirements",
+      "bytes": 12,
+      "sha256": "987920904eab650e75788c054aa0b0524e6a80bfc71aa32df8d237a61743f986"
+    },
+    {
+      "relative": "Contents/Resources/HanlinAgentSDK_HanlinExactJSONSchema.bundle/Contents/_CodeSignature/CodeResources",
+      "bytes": 4916,
+      "sha256": "a785c2b6a092cb9f9e129ec739bd26d667815c00053d37224054719fff2e8677"
+    },
+    {
+      "relative": "Contents/Resources/HanlinAgentSDK_HanlinExactJSONSchema.bundle/Contents/_CodeSignature/CodeSignature",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative": "Contents/Resources/HanlinPlatform_HanlinPlatformContracts.bundle/Contents/Info.plist",
+      "bytes": 1170,
+      "sha256": "6f82370b441b127c4b4840d4841aec79fc7c209b4278b11b8a5c04f73a477da2"
+    },
+    {
+      "relative": "Contents/Resources/HanlinPlatform_HanlinPlatformContracts.bundle/Contents/Resources/HanlinAppManifest.schema.json",
+      "bytes": 26766,
+      "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01"
+    },
+    {
+      "relative": "Contents/Resources/HanlinPlatform_HanlinPlatformContracts.bundle/Contents/_CodeSignature/CodeDirectory",
+      "bytes": 225,
+      "sha256": "69593f34508e4a60f552f093dea6a33ffc4d15385cd4356dbadcf7ea2138f67d"
+    },
+    {
+      "relative": "Contents/Resources/HanlinPlatform_HanlinPlatformContracts.bundle/Contents/_CodeSignature/CodeRequirements",
+      "bytes": 12,
+      "sha256": "987920904eab650e75788c054aa0b0524e6a80bfc71aa32df8d237a61743f986"
+    },
+    {
+      "relative": "Contents/Resources/HanlinPlatform_HanlinPlatformContracts.bundle/Contents/_CodeSignature/CodeResources",
+      "bytes": 2480,
+      "sha256": "90f740e7f5ad1da7ac57b2c5f8bbe8ccb460e717031072ead71693d28a0cc2e6"
+    },
+    {
+      "relative": "Contents/Resources/HanlinPlatform_HanlinPlatformContracts.bundle/Contents/_CodeSignature/CodeSignature",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative": "Contents/Resources/OtzariaActionCore_OtzariaActionCore.bundle/Contents/Info.plist",
+      "bytes": 1154,
+      "sha256": "7d58ad3ffbb65b174572cdfce0c91363be6a60d77781531db11897a20dbf41c8"
+    },
+    {
+      "relative": "Contents/Resources/OtzariaActionCore_OtzariaActionCore.bundle/Contents/Resources/action-catalog.v1.json",
+      "bytes": 43332,
+      "sha256": "208a0f190a8791a5188fe30291cacd6720ef90220bebdde5d21e0db4bc7bf7c8"
+    },
+    {
+      "relative": "Contents/Resources/OtzariaActionCore_OtzariaActionCore.bundle/Contents/Resources/action-request.v1.schema.json",
+      "bytes": 1510,
+      "sha256": "28f6d3540dcab9128b62b75b7eb22bf99999508c6fb901ad9a277e2900c05fca"
+    },
+    {
+      "relative": "Contents/Resources/OtzariaActionCore_OtzariaActionCore.bundle/Contents/Resources/action-result.v1.schema.json",
+      "bytes": 3669,
+      "sha256": "e17de05facb862a69add6a8668018cad08ce9a183aababd472a0280ef904d462"
+    },
+    {
+      "relative": "Contents/Resources/OtzariaActionCore_OtzariaActionCore.bundle/Contents/Resources/backend-acceptance-cases.v1.json",
+      "bytes": 95749,
+      "sha256": "248a6e2c7d4b8490334487a569ca2b58521c43058b7849a25773f2dea45242d0"
+    },
+    {
+      "relative": "Contents/Resources/OtzariaActionCore_OtzariaActionCore.bundle/Contents/Resources/backend-capability-matrix.v1.json",
+      "bytes": 36033,
+      "sha256": "f41dd24bcacc639f213c7711d5f1750fa163e4b03ab49c85e5f4a9dc6f33dda7"
+    },
+    {
+      "relative": "Contents/Resources/OtzariaActionCore_OtzariaActionCore.bundle/Contents/Resources/examples.v1.json",
+      "bytes": 10140,
+      "sha256": "e49b28afd3481960425582cc8e1f045b41cdc5927c97cbff814f789b8dadffa1"
+    },
+    {
+      "relative": "Contents/Resources/OtzariaActionCore_OtzariaActionCore.bundle/Contents/_CodeSignature/CodeDirectory",
+      "bytes": 212,
+      "sha256": "d84b58628b452b6104e908c1506ce4bd72c99b1997e5670963aab97fa8083fca"
+    },
+    {
+      "relative": "Contents/Resources/OtzariaActionCore_OtzariaActionCore.bundle/Contents/_CodeSignature/CodeRequirements",
+      "bytes": 12,
+      "sha256": "987920904eab650e75788c054aa0b0524e6a80bfc71aa32df8d237a61743f986"
+    },
+    {
+      "relative": "Contents/Resources/OtzariaActionCore_OtzariaActionCore.bundle/Contents/_CodeSignature/CodeResources",
+      "bytes": 3772,
+      "sha256": "496d526b1e62ac9745ff8122785cb209633778d597d99dda564fd15c8d303712"
+    },
+    {
+      "relative": "Contents/Resources/OtzariaActionCore_OtzariaActionCore.bundle/Contents/_CodeSignature/CodeSignature",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "relative": "Contents/_CodeSignature/CodeResources",
+      "bytes": 14310,
+      "sha256": "26e2b0b410c2f981e547f57b23977c1175695b3a551850702887094f1f392c20"
+    }
+  ],
+  "scope": "Actual component XCTest bundle identity retained on Mac2; no app, signing, iOS ABI or Device acceptance."
+}

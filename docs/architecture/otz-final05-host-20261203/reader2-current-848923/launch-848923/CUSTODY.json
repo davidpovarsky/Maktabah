@@ -1,0 +1,166 @@
+{
+  "result_sha256": "d6fcf683400fc9640ddcefed8362211dc138480939e9cacf3396f83fea49c382",
+  "status": "PASS",
+  "inputs": 756,
+  "test_verification": {
+    "suites": [
+      {
+        "suite": "OtzariaHanlinHostAdapterTests",
+        "selection": "OtzariaHanlinHostAdapterTests/testCurrentWorkReaderExecutesAllSixOriginalCorePorts",
+        "expected": [
+          "testCurrentWorkReaderExecutesAllSixOriginalCorePorts"
+        ],
+        "passed": [
+          "testCurrentWorkReaderExecutesAllSixOriginalCorePorts"
+        ],
+        "failed": [],
+        "missing": [],
+        "status": "EXECUTED_PASS"
+      },
+      {
+        "suite": "OtzariaHanlinHostAdapterTests",
+        "selection": "OtzariaHanlinHostAdapterTests/testCurrentWorkReaderGrantPreservesRiskAndExactOriginalScope",
+        "expected": [
+          "testCurrentWorkReaderGrantPreservesRiskAndExactOriginalScope"
+        ],
+        "passed": [
+          "testCurrentWorkReaderGrantPreservesRiskAndExactOriginalScope"
+        ],
+        "failed": [],
+        "missing": [],
+        "status": "EXECUTED_PASS"
+      }
+    ],
+    "status": "EXECUTED_PASS"
+  },
+  "resolved_checkouts": [
+    {
+      "identity": "opentelemetry-swift-core",
+      "pinned_revision": "c6fcee77cfc21ba400366f12475217c7b6e1d605",
+      "path": "/Users/m1/builds/otz-final05-current-reader73ff-20261203/cache/reader2-swiftpm/checkouts/opentelemetry-swift-core",
+      "actual_revision": "c6fcee77cfc21ba400366f12475217c7b6e1d605",
+      "status": ""
+    },
+    {
+      "identity": "swift-ai-sdk",
+      "pinned_revision": "abf0921c6e89e6521cc2b510ff11016b45a0ef08",
+      "path": "/Users/m1/builds/otz-final05-current-reader73ff-20261203/cache/reader2-swiftpm/checkouts/swift-ai-sdk",
+      "actual_revision": "abf0921c6e89e6521cc2b510ff11016b45a0ef08",
+      "status": ""
+    },
+    {
+      "identity": "swift-argument-parser",
+      "pinned_revision": "6a52f3251125d74daf04fcbd5e6f08a75d074382",
+      "path": "/Users/m1/builds/otz-final05-current-reader73ff-20261203/cache/reader2-swiftpm/checkouts/swift-argument-parser",
+      "actual_revision": "6a52f3251125d74daf04fcbd5e6f08a75d074382",
+      "status": ""
+    },
+    {
+      "identity": "swift-atomics",
+      "pinned_revision": "0442cb5a3f98ab802acb777929fdb446bda11a34",
+      "path": "/Users/m1/builds/otz-final05-current-reader73ff-20261203/cache/reader2-swiftpm/checkouts/swift-atomics",
+      "actual_revision": "0442cb5a3f98ab802acb777929fdb446bda11a34",
+      "status": ""
+    },
+    {
+      "identity": "swiftyjson",
+      "pinned_revision": "b3dcd7dbd0d488e1a7077cb33b00f2083e382f07",
+      "path": "/Users/m1/builds/otz-final05-current-reader73ff-20261203/cache/reader2-swiftpm/checkouts/SwiftyJSON",
+      "actual_revision": "b3dcd7dbd0d488e1a7077cb33b00f2083e382f07",
+      "status": ""
+    },
+    {
+      "identity": "torahinspectorkit",
+      "pinned_revision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+      "path": "/Users/m1/builds/otz-final05-current-reader73ff-20261203/cache/reader2-swiftpm/checkouts/TorahInspectorKit",
+      "actual_revision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+      "status": ""
+    },
+    {
+      "identity": "zipfoundation",
+      "pinned_revision": "e7048f0569f0ba37df26f8357f560b9d25e9a284",
+      "path": "/Users/m1/builds/otz-final05-current-reader73ff-20261203/cache/reader2-swiftpm/checkouts/ZIPFoundation",
+      "actual_revision": "e7048f0569f0ba37df26f8357f560b9d25e9a284",
+      "status": ""
+    }
+  ],
+  "actual_test_lines": [
+    "Build complete! (154,69 secs)",
+    "Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testCurrentWorkReaderExecutesAllSixOriginalCorePorts]' started.",
+    "Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testCurrentWorkReaderExecutesAllSixOriginalCorePorts]' passed (0.071 seconds).",
+    "Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testCurrentWorkReaderGrantPreservesRiskAndExactOriginalScope]' started.",
+    "Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testCurrentWorkReaderGrantPreservesRiskAndExactOriginalScope]' passed (0.044 seconds).",
+    "\t Executed 2 tests, with 0 failures (0 unexpected) in 0.115 (0.116) seconds",
+    "\t Executed 2 tests, with 0 failures (0 unexpected) in 0.115 (0.116) seconds",
+    "\t Executed 2 tests, with 0 failures (0 unexpected) in 0.115 (0.117) seconds"
+  ],
+  "warning_occurrences": 8,
+  "distinct_warning_lines": [
+    "warning: 'opentelemetry-swift-core': /Package.swift:13:15: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]",
+    "   |               `- warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]",
+    "warning: 'opentelemetry-swift-core': /Users/m1/builds/otz-final05-current-reader73ff-20261203/cache/reader2-swiftpm/checkouts/opentelemetry-swift-core/Package.swift:13:15: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]",
+    "warning: 'hanlinagentsdk': failed to retrieve search paths with pkg-config; maybe pkg-config is not installed",
+    "warning: 'hanlinagentsdk': couldn't find pc file for sqlite3",
+    "/Users/m1/builds/otz-final05-current-reader73ff-20261203/SDK73ff/Packages/HanlinAgentSDK/Sources/HanlinAgentCore/Providers/HanlinLocalTextProvider.swift:174:98: \u001b[1;33mwarning: \u001b[1;39massuming you mean 'Optional<LanguageModelV3ToolChoice>.none'; did you mean 'LanguageModelV3ToolChoice.none' instead?\u001b[0;0m",
+    "    \u001b[0;36m|\u001b[0;0m                                                                                                 |`- \u001b[1;33mwarning: \u001b[1;39massuming you mean 'Optional<LanguageModelV3ToolChoice>.none'; did you mean 'LanguageModelV3ToolChoice.none' instead?\u001b[0;0m"
+  ],
+  "warning_contexts": [
+    {
+      "warning": "warning: 'opentelemetry-swift-core': /Package.swift:13:15: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]",
+      "context": "Computing version for https://github.com/open-telemetry/opentelemetry-swift-core.git\nwarning: 'opentelemetry-swift-core': /Package.swift:13:15: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]\n11 |     .iOS(.v12),\n12 |     .tvOS(.v12),\n13 |     .watchOS(.v4),"
+    },
+    {
+      "warning": "   |               `- warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]",
+      "context": "13 |     .watchOS(.v4),\n   |               `- warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]\n14 |     .visionOS(.v1),\n15 |   ],\n"
+    },
+    {
+      "warning": "warning: 'opentelemetry-swift-core': /Users/m1/builds/otz-final05-current-reader73ff-20261203/cache/reader2-swiftpm/checkouts/opentelemetry-swift-core/Package.swift:13:15: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]",
+      "context": "Working copy of https://github.com/open-telemetry/opentelemetry-swift-core.git resolved at 2.6.0\nwarning: 'opentelemetry-swift-core': /Users/m1/builds/otz-final05-current-reader73ff-20261203/cache/reader2-swiftpm/checkouts/opentelemetry-swift-core/Package.swift:13:15: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]\n11 |     .iOS(.v12),\n12 |     .tvOS(.v12),\n13 |     .watchOS(.v4),"
+    },
+    {
+      "warning": "warning: 'hanlinagentsdk': failed to retrieve search paths with pkg-config; maybe pkg-config is not installed",
+      "context": "[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>\nwarning: 'hanlinagentsdk': failed to retrieve search paths with pkg-config; maybe pkg-config is not installed\nwarning: 'hanlinagentsdk': couldn't find pc file for sqlite3\nBuilding for debugging...\n[Computing dependencies]"
+    },
+    {
+      "warning": "warning: 'hanlinagentsdk': couldn't find pc file for sqlite3",
+      "context": "warning: 'hanlinagentsdk': failed to retrieve search paths with pkg-config; maybe pkg-config is not installed\nwarning: 'hanlinagentsdk': couldn't find pc file for sqlite3\nBuilding for debugging...\n[Computing dependencies]\n[Provisioning 1\u2009/\u200945]"
+    },
+    {
+      "warning": "/Users/m1/builds/otz-final05-current-reader73ff-20261203/SDK73ff/Packages/HanlinAgentSDK/Sources/HanlinAgentCore/Providers/HanlinLocalTextProvider.swift:174:98: \u001b[1;33mwarning: \u001b[1;39massuming you mean 'Optional<LanguageModelV3ToolChoice>.none'; did you mean 'LanguageModelV3ToolChoice.none' instead?\u001b[0;0m",
+      "context": "[660\u2009/\u2009713] HanlinAgentCore\n/Users/m1/builds/otz-final05-current-reader73ff-20261203/SDK73ff/Packages/HanlinAgentSDK/Sources/HanlinAgentCore/Providers/HanlinLocalTextProvider.swift:174:98: \u001b[1;33mwarning: \u001b[1;39massuming you mean 'Optional<LanguageModelV3ToolChoice>.none'; did you mean 'LanguageModelV3ToolChoice.none' instead?\u001b[0;0m\n\u001b[0;36m172 |\u001b[0;0m     static func request(_ options: LanguageModelV3CallOptions) throws -> HanlinLocalTextRequest {\n\u001b[0;36m173 |\u001b[0;0m         guard (options.tools ?? []).isEmpty,\n\u001b[0;36m174 |\u001b[0;0m               options.toolChoice == nil || options.toolChoice == .auto || options.toolChoice == .none else {"
+    },
+    {
+      "warning": "    \u001b[0;36m|\u001b[0;0m                                                                                                 |`- \u001b[1;33mwarning: \u001b[1;39massuming you mean 'Optional<LanguageModelV3ToolChoice>.none'; did you mean 'LanguageModelV3ToolChoice.none' instead?\u001b[0;0m",
+      "context": "\u001b[0;36m174 |\u001b[0;0m               options.toolChoice == nil || options.toolChoice == .auto || options.toolChoice == .none else {\n    \u001b[0;36m|\u001b[0;0m                                                                                                 |`- \u001b[1;33mwarning: \u001b[1;39massuming you mean 'Optional<LanguageModelV3ToolChoice>.none'; did you mean 'LanguageModelV3ToolChoice.none' instead?\u001b[0;0m\n    \u001b[0;36m|\u001b[0;0m                                                                                                 |- \u001b[1;39mnote: \u001b[1;39mexplicitly specify 'Optional' to silence this warning\u001b[0;0m\n    \u001b[0;36m|\u001b[0;0m                                                                                                 `- \u001b[1;39mnote: \u001b[1;39muse 'LanguageModelV3ToolChoice.none' instead\u001b[0;0m\n\u001b[0;36m175 |\u001b[0;0m             throw HanlinHostError.unsupportedProviderCapability"
+    }
+  ],
+  "driver_pid_alive": false,
+  "owned_processes": [],
+  "files": [
+    {
+      "name": "swift-test.log",
+      "bytes": 15656,
+      "sha256": "a5e1af421bc5426dfa2e19066599e9a4b428b040aa8adb5bf0251339ce57cb6f"
+    },
+    {
+      "name": "result.json",
+      "bytes": 7437,
+      "sha256": "d6fcf683400fc9640ddcefed8362211dc138480939e9cacf3396f83fea49c382"
+    },
+    {
+      "name": "Package.resolved",
+      "bytes": 2029,
+      "sha256": "55954e2329560ed20f1f2250ff328b7ee3056d29a9c83adb714cb13cdd55cc73"
+    },
+    {
+      "name": "inputs.json",
+      "bytes": 318389,
+      "sha256": "c9907d9c4833c90db2957e9cb91fe6a69c6a7afce085a8ce79ccf36c0c025f49"
+    },
+    {
+      "name": "input-inventories.json",
+      "bytes": 73894,
+      "sha256": "86ccc1c97cfd2579ea3fa3dee19d05789ed343a8f9eae222d937e8cac6d216a4"
+    }
+  ]
+}

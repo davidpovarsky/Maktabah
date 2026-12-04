@@ -1,0 +1,21 @@
+{
+  "observed_at": "2026-12-04T00:35:42.508616+00:00",
+  "disk": {
+    "total": 494384795648,
+    "used": 340619153408,
+    "free": 153765642240
+  },
+  "load": [
+    2.69580078125,
+    3.3203125,
+    14.72265625
+  ],
+  "cpus": 10,
+  "memory_pressure": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 61%",
+  "xcode": "Xcode 27.2\nBuild version 27B52",
+  "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0",
+  "active_apple_processes": [],
+  "estimated_incremental_disk_bytes": 4294967296,
+  "estimated_compiler_memory_bytes": 4294967296,
+  "estimates_are_not_measured_peaks": true
+}
