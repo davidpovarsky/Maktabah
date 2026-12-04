@@ -1,0 +1,612 @@
+{
+  "createdUnix": 1796401123.4351537,
+  "base": "877845cfb528f0681daf3d2273968db26a2cf31f",
+  "product": "Source/ChavrusaText/Search/UI/GlobalSearchResultsHeader.swift",
+  "productSHA256": "5197130122c34523b886f19b1beb66b0e30ff4fa95e3ec023f660b8b90327a9e",
+  "productBlob": "7a18887fe11d9343046fa8062538850d06eaa35b",
+  "runner": "Tests/HQ/search/GlobalSearchFilterVisibilityTests.py",
+  "runnerSHA256": "f0696fd97cd66c99614dff72ea2db84d7ecf492564c8e6309a0bf12b39c01cd7",
+  "qualifiedPair": {
+    "baseline": "baseline03",
+    "candidate": "candidate01",
+    "baselineProduct": [
+      65,
+      22
+    ],
+    "candidateProduct": [
+      87,
+      0
+    ],
+    "qualificationEach": [
+      26,
+      0
+    ],
+    "exactOrderedProductNames": [
+      "manual.initial.field",
+      "manual.initial.label",
+      "manual.initial.local",
+      "manual.open.field",
+      "manual.open.label",
+      "manual.open.local",
+      "manual.open.trace",
+      "manual.open.text",
+      "manual.open.auto",
+      "manual.close.field",
+      "manual.close.label",
+      "manual.close.local",
+      "manual.close.trace",
+      "manual.close.auto",
+      "manual.close.preserved",
+      "retained.before.field",
+      "retained.before.local",
+      "retained.before.text",
+      "retained.remount.same-session",
+      "retained.remount.same-host",
+      "retained.remount.new-probe",
+      "retained.remount.creations",
+      "retained.remount.local",
+      "retained.remount.field",
+      "retained.remount.label",
+      "retained.remount.text",
+      "retained.close.field",
+      "retained.close.local",
+      "retained.close.label",
+      "retained.close.text",
+      "retained.close.trace",
+      "retained.close.auto",
+      "retained.close.preserved",
+      "retained.reopen.field",
+      "retained.reopen.label",
+      "retained.reopen.local",
+      "retained.reopen.trace",
+      "retained.reopen.text",
+      "retained.done.field",
+      "retained.done.trace",
+      "retained.done.local",
+      "retained.done.label",
+      "whitespace.initial.field",
+      "whitespace.initial.label",
+      "whitespace.initial.local",
+      "whitespace.initial.text",
+      "whitespace.close.field",
+      "whitespace.close.local",
+      "whitespace.close.label",
+      "whitespace.close.text",
+      "whitespace.close.trace",
+      "whitespace.close.auto",
+      "whitespace.close.preserved",
+      "unicode.initial.field",
+      "unicode.initial.label",
+      "unicode.initial.local",
+      "unicode.initial.text",
+      "unicode.close.field",
+      "unicode.close.local",
+      "unicode.close.label",
+      "unicode.close.text",
+      "unicode.close.trace",
+      "unicode.close.auto",
+      "unicode.close.preserved",
+      "submit-done.submit.trace",
+      "submit-done.submit.text",
+      "submit-done.submit.local",
+      "submit-done.submit.field",
+      "submit-done.submit.label",
+      "submit-done.submit.auto",
+      "submit-done.submit.preserved",
+      "submit-done.done.trace",
+      "submit-done.done.text",
+      "submit-done.done.local",
+      "submit-done.done.field",
+      "submit-done.done.label",
+      "submit-done.done.auto",
+      "submit-done.done.preserved",
+      "external-clear.initial.field",
+      "external-clear.initial.label",
+      "external-clear.initial.local",
+      "external-clear.initial.text",
+      "external-clear.close.field",
+      "external-clear.close.local",
+      "external-clear.close.label",
+      "external-clear.close.trace",
+      "external-clear.close.preserved"
+    ],
+    "exactOrderedQualificationNames": [
+      "runtime.bundle",
+      "runtime.policy",
+      "runtime.inactive",
+      "runtime.no-key",
+      "runtime.no-main",
+      "runtime.no-visible",
+      "observer.equal.auto",
+      "observer.equal.trace",
+      "observer.changed.auto",
+      "observer.changed.trace",
+      "host.initial.created",
+      "host.initial.local",
+      "host.initial.field",
+      "host.toggle-captured",
+      "host.open.mounted",
+      "host.open.local",
+      "host.open.trace",
+      "host.remount.current-receiver",
+      "host.remount.fresh-local-state",
+      "host.remount.current-actions",
+      "host.remount.current-field",
+      "runtime.after.policy",
+      "runtime.after.inactive",
+      "runtime.after.no-key",
+      "runtime.after.no-main",
+      "runtime.after.no-visible"
+    ],
+    "expectedValuesSame": true,
+    "changedActualChecks": [
+      "retained.remount.label",
+      "retained.close.field",
+      "retained.close.local",
+      "retained.close.label",
+      "retained.close.text",
+      "retained.close.trace",
+      "retained.reopen.field",
+      "retained.reopen.label",
+      "retained.reopen.local",
+      "retained.reopen.trace",
+      "whitespace.initial.label",
+      "whitespace.close.field",
+      "whitespace.close.local",
+      "whitespace.close.label",
+      "whitespace.close.text",
+      "whitespace.close.trace",
+      "unicode.initial.label",
+      "unicode.close.field",
+      "unicode.close.local",
+      "unicode.close.label",
+      "unicode.close.text",
+      "unicode.close.trace"
+    ],
+    "strictRuntimeRunnerWrapperExits": [
+      1,
+      0
+    ],
+    "compilerExits": [
+      0,
+      0
+    ],
+    "ownRemaining": [
+      [],
+      []
+    ]
+  },
+  "rawArchive": {
+    "path": "RAW-EVIDENCE01.tar.gz",
+    "bytes": 762627,
+    "sha256": "d8f641e39ffdfd29a6c0faa6a61341c4a006b19a8572d78fdf5d8aef297fd13f",
+    "files": 122,
+    "members": 123,
+    "indexSHA256": "0132d804df39a90b2759d68598d67cd67b6292ebd80242300693269f7f14c4e5"
+  },
+  "sourceBindings": [
+    {
+      "phase": "baseline01",
+      "path": "Source/ChavrusaText/Search/UI/GlobalSearchResultsHeader.swift",
+      "blob": "f344cd93d59db08421eaef6759d6cfb704eedf4c",
+      "sha256": "fc6cd46b1e4254ce085185b4fcd6dec26c3f8bee231935430ce1155012cbf3aa",
+      "binding": "original immutable base Git tree"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "blob": "e4b01799608ac986fc52320ce78f0179b1aa2a0c",
+      "sha256": "5510458c0ee1d932dadd960faaee915b66aa614b261b88c6d1179f8f8553f6c8",
+      "binding": "original immutable base Git tree"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Otzaria/Search/OtzariaSearchMode.swift",
+      "blob": "7fdf7740fd0e4bcddcabd529bc0589310d927ff3",
+      "sha256": "4d6b3340b0ae26b5a7367038eaab6675a40bac58b989cbe6b1e145e956ac8876",
+      "binding": "original immutable base Git tree"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "blob": "99449ab86273bbf6e9f128bf0f5e64f4bafd0821",
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "binding": "original immutable base Git tree"
+    },
+    {
+      "phase": "baseline02",
+      "path": "Source/ChavrusaText/Search/UI/GlobalSearchResultsHeader.swift",
+      "blob": "f344cd93d59db08421eaef6759d6cfb704eedf4c",
+      "sha256": "fc6cd46b1e4254ce085185b4fcd6dec26c3f8bee231935430ce1155012cbf3aa",
+      "binding": "original immutable base Git tree"
+    },
+    {
+      "phase": "baseline02",
+      "path": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "blob": "e4b01799608ac986fc52320ce78f0179b1aa2a0c",
+      "sha256": "5510458c0ee1d932dadd960faaee915b66aa614b261b88c6d1179f8f8553f6c8",
+      "binding": "original immutable base Git tree"
+    },
+    {
+      "phase": "baseline02",
+      "path": "Source/Otzaria/Search/OtzariaSearchMode.swift",
+      "blob": "7fdf7740fd0e4bcddcabd529bc0589310d927ff3",
+      "sha256": "4d6b3340b0ae26b5a7367038eaab6675a40bac58b989cbe6b1e145e956ac8876",
+      "binding": "original immutable base Git tree"
+    },
+    {
+      "phase": "baseline02",
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "blob": "99449ab86273bbf6e9f128bf0f5e64f4bafd0821",
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "binding": "original immutable base Git tree"
+    },
+    {
+      "phase": "baseline03",
+      "path": "Source/ChavrusaText/Search/UI/GlobalSearchResultsHeader.swift",
+      "blob": "f344cd93d59db08421eaef6759d6cfb704eedf4c",
+      "sha256": "fc6cd46b1e4254ce085185b4fcd6dec26c3f8bee231935430ce1155012cbf3aa",
+      "binding": "original immutable base Git tree"
+    },
+    {
+      "phase": "baseline03",
+      "path": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "blob": "e4b01799608ac986fc52320ce78f0179b1aa2a0c",
+      "sha256": "5510458c0ee1d932dadd960faaee915b66aa614b261b88c6d1179f8f8553f6c8",
+      "binding": "original immutable base Git tree"
+    },
+    {
+      "phase": "baseline03",
+      "path": "Source/Otzaria/Search/OtzariaSearchMode.swift",
+      "blob": "7fdf7740fd0e4bcddcabd529bc0589310d927ff3",
+      "sha256": "4d6b3340b0ae26b5a7367038eaab6675a40bac58b989cbe6b1e145e956ac8876",
+      "binding": "original immutable base Git tree"
+    },
+    {
+      "phase": "baseline03",
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "blob": "99449ab86273bbf6e9f128bf0f5e64f4bafd0821",
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "binding": "original immutable base Git tree"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/ChavrusaText/Search/UI/GlobalSearchResultsHeader.swift",
+      "blob": "7a18887fe11d9343046fa8062538850d06eaa35b",
+      "sha256": "5197130122c34523b886f19b1beb66b0e30ff4fa95e3ec023f660b8b90327a9e",
+      "binding": "candidate canonical postimage"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "blob": "e4b01799608ac986fc52320ce78f0179b1aa2a0c",
+      "sha256": "5510458c0ee1d932dadd960faaee915b66aa614b261b88c6d1179f8f8553f6c8",
+      "binding": "original immutable base Git tree"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Otzaria/Search/OtzariaSearchMode.swift",
+      "blob": "7fdf7740fd0e4bcddcabd529bc0589310d927ff3",
+      "sha256": "4d6b3340b0ae26b5a7367038eaab6675a40bac58b989cbe6b1e145e956ac8876",
+      "binding": "original immutable base Git tree"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "blob": "99449ab86273bbf6e9f128bf0f5e64f4bafd0821",
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "binding": "original immutable base Git tree"
+    }
+  ],
+  "bindingCounts": {
+    "baseGitBlobSnapshots": 15,
+    "candidateCanonicalPostimageSnapshots": 1,
+    "qualifiedRunnerSnapshots": 2
+  },
+  "originalFragments": [
+    {
+      "phase": "baseline03",
+      "source": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "start": 343,
+      "end": 417,
+      "sha256": "98ffeef1d2767580b610dfcb35847a8269d4150bf63be669dd447706b9d97c46"
+    },
+    {
+      "phase": "baseline03",
+      "source": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "start": 512,
+      "end": 598,
+      "sha256": "623f4576f1cf31a56501303c0404f3565b7f9b91aae5c227c273316526b09071"
+    },
+    {
+      "phase": "baseline03",
+      "source": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "start": 2261,
+      "end": 2362,
+      "sha256": "1e4ede8cced8eeb1f6d5ea3325da582973710811f4a5def98e3eabf12c71be61"
+    },
+    {
+      "phase": "baseline03",
+      "source": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "start": 4207,
+      "end": 4316,
+      "sha256": "3958210c9fa144df7e5e44bffcda87a9947932b1b4fdf7883b270b960c50f1ba"
+    },
+    {
+      "phase": "baseline03",
+      "source": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "start": 4317,
+      "end": 4405,
+      "sha256": "2a8b685b278eefb1afa2b51297fb459fb18e7bb74dd0ff432e5f51ce87399c42"
+    },
+    {
+      "phase": "baseline03",
+      "source": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "start": 1335,
+      "end": 1680,
+      "sha256": "82206de206825afe11b5a00813a64e6fd8ca8a772ba91405b7415cdda2f98c01"
+    },
+    {
+      "phase": "candidate01",
+      "source": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "start": 343,
+      "end": 417,
+      "sha256": "98ffeef1d2767580b610dfcb35847a8269d4150bf63be669dd447706b9d97c46"
+    },
+    {
+      "phase": "candidate01",
+      "source": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "start": 512,
+      "end": 598,
+      "sha256": "623f4576f1cf31a56501303c0404f3565b7f9b91aae5c227c273316526b09071"
+    },
+    {
+      "phase": "candidate01",
+      "source": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "start": 2261,
+      "end": 2362,
+      "sha256": "1e4ede8cced8eeb1f6d5ea3325da582973710811f4a5def98e3eabf12c71be61"
+    },
+    {
+      "phase": "candidate01",
+      "source": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "start": 4207,
+      "end": 4316,
+      "sha256": "3958210c9fa144df7e5e44bffcda87a9947932b1b4fdf7883b270b960c50f1ba"
+    },
+    {
+      "phase": "candidate01",
+      "source": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "start": 4317,
+      "end": 4405,
+      "sha256": "2a8b685b278eefb1afa2b51297fb459fb18e7bb74dd0ff432e5f51ce87399c42"
+    },
+    {
+      "phase": "candidate01",
+      "source": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "start": 1335,
+      "end": 1680,
+      "sha256": "82206de206825afe11b5a00813a64e6fd8ca8a772ba91405b7415cdda2f98c01"
+    }
+  ],
+  "generatedReconstructions": [
+    {
+      "phase": "baseline03",
+      "path": "GlobalSearchResultsHeader.swift",
+      "sha256": "e0b6d918235d4450d1c20af8aaf6c98b4d49ab85daf8f9bc890b8238e40301df"
+    },
+    {
+      "phase": "baseline03",
+      "path": "SessionBoundary.swift",
+      "sha256": "f77da406ae99aa37a449b65fdd28b5ad4a10a229ce4544fb6ee50b02bbdeab44"
+    },
+    {
+      "phase": "baseline03",
+      "path": "HeaderVisibilityControls.swift",
+      "sha256": "37c854669274fa9fa3434e2506bd963e438927b7935c32fa62e877336c2d9895"
+    },
+    {
+      "phase": "candidate01",
+      "path": "GlobalSearchResultsHeader.swift",
+      "sha256": "e566ae4383299d3a45a679636727f3464fe1de22a84e8083e1d39660449bc0e9"
+    },
+    {
+      "phase": "candidate01",
+      "path": "SessionBoundary.swift",
+      "sha256": "f77da406ae99aa37a449b65fdd28b5ad4a10a229ce4544fb6ee50b02bbdeab44"
+    },
+    {
+      "phase": "candidate01",
+      "path": "HeaderVisibilityControls.swift",
+      "sha256": "37c854669274fa9fa3434e2506bd963e438927b7935c32fa62e877336c2d9895"
+    }
+  ],
+  "actualCompileInputs": [
+    {
+      "phase": "baseline03",
+      "path": "inputs/Source/Otzaria/Search/OtzariaSearchMode.swift",
+      "sha256": "4d6b3340b0ae26b5a7367038eaab6675a40bac58b989cbe6b1e145e956ac8876"
+    },
+    {
+      "phase": "baseline03",
+      "path": "inputs/Source/LibraryBackend/LibraryBackendModels.swift",
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "phase": "baseline03",
+      "path": "generated/SessionBoundary.swift",
+      "sha256": "f77da406ae99aa37a449b65fdd28b5ad4a10a229ce4544fb6ee50b02bbdeab44"
+    },
+    {
+      "phase": "baseline03",
+      "path": "generated/GlobalSearchResultsHeader.swift",
+      "sha256": "e0b6d918235d4450d1c20af8aaf6c98b4d49ab85daf8f9bc890b8238e40301df"
+    },
+    {
+      "phase": "baseline03",
+      "path": "generated/HeaderVisibilityControls.swift",
+      "sha256": "37c854669274fa9fa3434e2506bd963e438927b7935c32fa62e877336c2d9895"
+    },
+    {
+      "phase": "candidate01",
+      "path": "inputs/Source/Otzaria/Search/OtzariaSearchMode.swift",
+      "sha256": "4d6b3340b0ae26b5a7367038eaab6675a40bac58b989cbe6b1e145e956ac8876"
+    },
+    {
+      "phase": "candidate01",
+      "path": "inputs/Source/LibraryBackend/LibraryBackendModels.swift",
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "phase": "candidate01",
+      "path": "generated/SessionBoundary.swift",
+      "sha256": "f77da406ae99aa37a449b65fdd28b5ad4a10a229ce4544fb6ee50b02bbdeab44"
+    },
+    {
+      "phase": "candidate01",
+      "path": "generated/GlobalSearchResultsHeader.swift",
+      "sha256": "e566ae4383299d3a45a679636727f3464fe1de22a84e8083e1d39660449bc0e9"
+    },
+    {
+      "phase": "candidate01",
+      "path": "generated/HeaderVisibilityControls.swift",
+      "sha256": "37c854669274fa9fa3434e2506bd963e438927b7935c32fa62e877336c2d9895"
+    }
+  ],
+  "onlyChangedOriginal": [
+    "Source/ChavrusaText/Search/UI/GlobalSearchResultsHeader.swift"
+  ],
+  "sameActualToolchain": {
+    "swiftc": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    "sha256": "84b410d8143298f90ab0b721d488dab90e2fdbf23577ae6186162832a1155cb7",
+    "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+    "versionStdout": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+    "versionStderr": "swift-driver version: 1.168.6 ",
+    "uname": {
+      "system": "Darwin",
+      "node": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+      "release": "27.0.0",
+      "version": "Darwin Kernel Version 27.0.0: Tue Aug 11 21:20:40 PDT 2026; root:xnu-13432.1.9~1/RELEASE_ARM64_T6020",
+      "machine": "arm64"
+    },
+    "swVers": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0\nBuildVersion:\t\t26A428\n",
+    "xcode": "Xcode 27.0\nBuild version 27A266a\n"
+  },
+  "productInverseExact": true,
+  "normalizedActualCommandsIdentical": [
+    {
+      "name": "swift-version",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "--version"
+      ]
+    },
+    {
+      "name": "compile",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-j",
+        "1",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-warnings-as-errors",
+        "-parse-as-library",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+        "-target",
+        "arm64-apple-macos26.0",
+        "-module-cache-path",
+        "<OWN_PHASE>/module-cache",
+        "-Xcc",
+        "-fmodules-cache-path=<OWN_PHASE>/clang-cache",
+        "<OWN_PHASE>/inputs/Source/Otzaria/Search/OtzariaSearchMode.swift",
+        "<OWN_PHASE>/inputs/Source/LibraryBackend/LibraryBackendModels.swift",
+        "<OWN_PHASE>/generated/SessionBoundary.swift",
+        "<OWN_PHASE>/generated/GlobalSearchResultsHeader.swift",
+        "<OWN_PHASE>/generated/HeaderVisibilityControls.swift",
+        "-o",
+        "<OWN_PHASE>/HeaderVisibilityProbe.app/Contents/MacOS/HeaderVisibilityProbe"
+      ]
+    },
+    {
+      "name": "runtime",
+      "command": [
+        "<OWN_PHASE>/HeaderVisibilityProbe.app/Contents/MacOS/HeaderVisibilityProbe",
+        "<OWN_PHASE>/CASES.json"
+      ]
+    }
+  ],
+  "retainedUnqualified": [
+    {
+      "phase": "baseline01",
+      "rawSummary": {
+        "productPassed": 0,
+        "productFailed": 0,
+        "qualificationPassed": 21,
+        "qualificationFailed": 1
+      },
+      "reason": "Setup expected only synchronous original callback but sampled after later same-value SwiftUI TextField binding echoes; zero product checks."
+    },
+    {
+      "phase": "baseline02",
+      "rawSummary": {
+        "productPassed": 63,
+        "productFailed": 24,
+        "qualificationPassed": 22,
+        "qualificationFailed": 0
+      },
+      "reason": "Retired witness overwrote the current snapshot; raw22 setup gates did not qualify remount identity, so this is not an accepted product pair."
+    }
+  ],
+  "fixtureRevisions": {
+    "runner01": "7df9c8e69c9dfb2a8f386aabdfffe621defd0292e8a38794382805bfa3ee7ce3",
+    "runner02": "efd04bd0769406f4568fd057016f153993cd4424b43dee3cc03edc2ca266e2e7",
+    "runner03": "f0696fd97cd66c99614dff72ea2db84d7ecf492564c8e6309a0bf12b39c01cd7",
+    "stableIdentity": "Test-only reversible @State UUID, never writing original state; latest actual native make selects passive snapshots, original-return-unchanged callbacks/labels and field sets. All retired updates and full trace chronology retained.",
+    "productExpectedValuesUnchanged": true
+  },
+  "runtimeDiagnostics": {
+    "baseline01": {
+      "bytes": 248,
+      "sha256": "da338b2ed14c1933e436a6f20bc67482f6a0659196f80cff21728cc0f29dd302",
+      "text": "2026-12-04 16:48:39.087 HeaderVisibilityProbe[2399:5498040] +[NSXPCSharedListener endpointForReply:withListenerName:replyErrorCode:]: an error occurred while attempting to obtain endpoint for listener 'ClientCallsAuxiliary': Connection interrupted\n",
+      "classification": "Retained observed native XPC warning; not empty diagnostics and not an App/provider acceptance claim"
+    },
+    "baseline02": {
+      "bytes": 248,
+      "sha256": "f5b9ea7fe620c51911a9a93c6cb42ab2aa3aac9acb06f05991d4bfdbe4687bdf",
+      "text": "2026-12-04 16:56:57.627 HeaderVisibilityProbe[5537:5527495] +[NSXPCSharedListener endpointForReply:withListenerName:replyErrorCode:]: an error occurred while attempting to obtain endpoint for listener 'ClientCallsAuxiliary': Connection interrupted\n",
+      "classification": "Retained observed native XPC warning; not empty diagnostics and not an App/provider acceptance claim"
+    },
+    "baseline03": {
+      "bytes": 249,
+      "sha256": "4c856a795b6e9b946d13084aa79fd398fb13496881e40227674b1bf17e89f456",
+      "text": "2026-12-04 17:06:47.347 HeaderVisibilityProbe[10556:5567747] +[NSXPCSharedListener endpointForReply:withListenerName:replyErrorCode:]: an error occurred while attempting to obtain endpoint for listener 'ClientCallsAuxiliary': Connection interrupted\n",
+      "classification": "Retained observed native XPC warning; not empty diagnostics and not an App/provider acceptance claim"
+    },
+    "candidate01": {
+      "bytes": 249,
+      "sha256": "67c615a51d3e1fc9165bb4d9a74b750b41624a8cb6a8b145ceb062587769ffb8",
+      "text": "2026-12-04 17:09:08.397 HeaderVisibilityProbe[11505:5577137] +[NSXPCSharedListener endpointForReply:withListenerName:replyErrorCode:]: an error occurred while attempting to obtain endpoint for listener 'ClientCallsAuxiliary': Connection interrupted\n",
+      "classification": "Retained observed native XPC warning; not empty diagnostics and not an App/provider acceptance claim"
+    }
+  },
+  "scope": [
+    "Complete original header with reversible passive instrumentation",
+    "Two whole original sort/backend models",
+    "Six exact original session fragments including resultKitabFilter observer and automatic-paging flag",
+    "Actual same-host SwiftUI NSHostingView in hidden nonkey/nonmain native windows",
+    "Immediate original clear-before-focus request trace, separately retained later binding echoes"
+  ],
+  "notRun": [
+    "Full App and real adaptive-layout journey",
+    "Provider/native continuation implementation or paging",
+    "Original search engines/corpus",
+    "Real focus behavior or rendered accessibility tree",
+    "UIKit or foreground/HID interaction"
+  ],
+  "publicationStatus": "Frozen local source and evidence; public commit binding follows",
+  "mechanicalQualificationOnly": true,
+  "noNativeRerun": true
+}

@@ -5,6 +5,10 @@ struct GlobalSearchResultsHeader: View {
     @State private var showsFilter = false
     @FocusState private var filterFocused: Bool
 
+    private var isFilterVisible: Bool {
+        showsFilter || !session.resultKitabFilter.isEmpty
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .center) {
@@ -18,13 +22,13 @@ struct GlobalSearchResultsHeader: View {
                 GlassEffectContainer {
                     HStack(spacing: 12) {
                         Button {
-                            showsFilter.toggle()
+                            showsFilter = !isFilterVisible
                             if !showsFilter { session.resultKitabFilter = "" }
                             filterFocused = showsFilter
                         } label: {
                             Image(systemName: "magnifyingglass").frame(minWidth: 44, minHeight: 44)
                         }
-                        .accessibilityLabel(showsFilter ? "סגור סינון תוצאות" : "סינון תוצאות לפי ספר")
+                        .accessibilityLabel(isFilterVisible ? "סגור סינון תוצאות" : "סינון תוצאות לפי ספר")
                         .accessibilityIdentifier("global-search-result-filter-toggle")
                         if session.supportsResultSorting {
                             Menu {
@@ -54,7 +58,7 @@ struct GlobalSearchResultsHeader: View {
                     .buttonBorderShape(.circle)
                 }
             }
-            if showsFilter || !session.resultKitabFilter.isEmpty {
+            if isFilterVisible {
                 HStack {
                     TextField("סינון תוצאות שנטענו לפי שם הספר…", text: $session.resultKitabFilter)
                         .textFieldStyle(.roundedBorder)

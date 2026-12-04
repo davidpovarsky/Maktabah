@@ -1,0 +1,47 @@
+{
+  "at": 1796400490.1866755,
+  "base": "877845cfb528f0681daf3d2273968db26a2cf31f",
+  "branch": "otz/completion-search-filter-visibility-20261204",
+  "product": "Source/ChavrusaText/Search/UI/GlobalSearchResultsHeader.swift",
+  "beforeSHA256": "fc6cd46b1e4254ce085185b4fcd6dec26c3f8bee231935430ce1155012cbf3aa",
+  "afterSHA256": "5197130122c34523b886f19b1beb66b0e30ff4fa95e3ec023f660b8b90327a9e",
+  "afterBlob": "7a18887fe11d9343046fa8062538850d06eaa35b",
+  "changes": [
+    {
+      "before": "    @FocusState private var filterFocused: Bool\n\n",
+      "after": "    @FocusState private var filterFocused: Bool\n\n    private var isFilterVisible: Bool {\n        showsFilter || !session.resultKitabFilter.isEmpty\n    }\n\n"
+    },
+    {
+      "before": "                            showsFilter.toggle()\n",
+      "after": "                            showsFilter = !isFilterVisible\n"
+    },
+    {
+      "before": ".accessibilityLabel(showsFilter ? \"סגור סינון תוצאות\" : \"סינון תוצאות לפי ספר\")",
+      "after": ".accessibilityLabel(isFilterVisible ? \"סגור סינון תוצאות\" : \"סינון תוצאות לפי ספר\")"
+    },
+    {
+      "before": "            if showsFilter || !session.resultKitabFilter.isEmpty {\n",
+      "after": "            if isFilterVisible {\n"
+    }
+  ],
+  "inverseExact": true,
+  "diffSHA256": "859724689c9dd6d3ce4603d47fe3fec451d467f86e8daa04ea58040ab1d4856d",
+  "diffCheck": {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "freshOwnCwdProcesses": [],
+  "baselineQualified": {
+    "phase": "baseline03",
+    "product": [
+      65,
+      22
+    ],
+    "qualification": [
+      26,
+      0
+    ],
+    "resultSHA256": "996f6c264bd44a7458850c3a069a75dc9ca10cd5e807e142ba48ab51cb2e91e3"
+  }
+}
