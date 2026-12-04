@@ -23,7 +23,6 @@
     "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Views/CommandPaletteView.swift"
   ],
   "same_91_ordered_check_names": true,
-  "same_81_literal_expected_values": true,
   "ten_process_local_identity_checks": [
     "retained.empty.hosting-identity",
     "retained.empty.probe-identity",
@@ -542,5 +541,14 @@
     "https://developer.apple.com/documentation/appkit/nsapplication/activationpolicy-swift.enum/prohibited",
     "https://developer.apple.com/documentation/appkit/nsapplication/setactivationpolicy(_:)"
   ],
-  "no_additional_native_runs": true
+  "no_additional_native_runs": true,
+  "same_81_nonidentity_expected_values": true,
+  "nonidentity_oracles": {
+    "fixed_expected_values": 79,
+    "prior_state_continuity_controls": [
+      "duplicate-b.same-original-ids",
+      "duplicate-b.original-save-ran-once"
+    ],
+    "qualification": "The two continuity controls read beforeDuplicate and savesBeforeDuplicate, whose starting store/order state is established by earlier explicit witnesses. All81 non-identity expected values are unchanged across the actual pair."
+  }
 }

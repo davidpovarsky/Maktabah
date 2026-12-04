@@ -32,7 +32,7 @@ The same Apple host and compiler executed the qualified baseline and candidate.
 | baseline02 | 0 | 1 / 1 | 71 PASS / 20 FAIL | Qualified original behavior |
 | candidate01 | 0 | 0 / 0 | 91 PASS / 0 FAIL | Qualified three-line correction |
 
-The qualified pair contains 91 identical ordered check names. Eighty-one literal expected values are identical across processes. Ten host/probe identity checks compare identities captured within each process; pointer values are not compared across processes.
+The qualified pair contains 91 identical ordered check names. Eighty-one non-identity expected values are unchanged across processes: 79 fixed values and two prior-state continuity controls (beforeDuplicate and savesBeforeDuplicate + 1), anchored by the preceding explicit store/order witnesses. Ten host/probe identity checks compare identities captured within each process; pointer values are not compared across processes.
 
 All nine complete original package Swift files are compiled with real Apple SwiftUI/AppKit. The only test instrumentation inside the copied original view is one passive `NSViewRepresentable` background receiving row values, selected row ID and query. Its removal recovers the original file exactly. It receives no Binding or recent-command store and cannot mutate product State. The original models, recents storage, result builder, selection logic, matcher, components and modifiers are used in full.
 
