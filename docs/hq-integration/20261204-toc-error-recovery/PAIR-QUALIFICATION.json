@@ -1,0 +1,481 @@
+{
+  "at": 1796385266.8519373,
+  "base": "dbe965f7048db81ff3aea7448f3da0decdcd2439",
+  "branch": "otz/completion-toc-error-recovery-20261204",
+  "product": "Source/Features/Reader/ViewModel/BookTOCViewModel.swift",
+  "product_before_sha256": "a917c2b5973562ede4a7499ef86f2b5f0c56abdf26a3386c7879f69cd41cf930",
+  "product_after_sha256": "cd4db06eb4b27c05bdfd262650ea2210b7a510e46c102086e60793f39e744706",
+  "product_exact_two_line_inverse": true,
+  "runner": "Tests/HQ/reader/TOCErrorRecoveryControls.py",
+  "runner_sha256": "e7b2291a4304df782947acaa7c01470f809e1edb427a9fa5b40a5bc18cbe88e4",
+  "raw_files_verified": 106,
+  "all_original_source_snapshots_git_bound": [
+    {
+      "phase": "baseline01",
+      "path": "Source/Features/Reader/ViewModel/BookTOCViewModel.swift",
+      "sha256": "a917c2b5973562ede4a7499ef86f2b5f0c56abdf26a3386c7879f69cd41cf930",
+      "blob": "06ded3529656a0ff88c827df811c106245e5de58"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Features/Reader/Models/TOCNode.swift",
+      "sha256": "42c28989766ad887946c01b69a2bebb0e46d0342de8ad63f78f67a1d795f8152",
+      "blob": "668ad222bef31e2c6cad0a87e6b92260c5cd44f4"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Features/Reader/Models/TOC.swift",
+      "sha256": "7aaf1e8185e7d72c230c0689ef0666dd6096894977f1d7d7f308873c0726dc50",
+      "blob": "142876f716f486643edb03e8c7cf46182bfe6a83"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "blob": "99449ab86273bbf6e9f128bf0f5e64f4bafd0821"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/LibraryBackend/LegacyIdentityRegistry.swift",
+      "sha256": "a4f9904516b93b1f0135c458fd6c537e123f91b5bb3d589e56ce6604d1a31025",
+      "blob": "e10c5af8654ce64b7a382323e993f4b373fb46e6"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Sefaria/Domain/SefariaModels.swift",
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e",
+      "blob": "db3ec99fc81e6f6f1a7be24819d1d32ee06f045c"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/ChavrusaText/Navigation/TOCReadingLocationTracker.swift",
+      "sha256": "eb868d58ffa7752dee5eae82228c9ccffbc36bd02812ccfd8a0d01c054541982",
+      "blob": "8837f135106bce47d6120f60dd4911b51089f1e4"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Features/Library/Models/BooksData.swift",
+      "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea",
+      "blob": "18cf80a3bc21acd96f3d3c9053389c37ffd1c7ec"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Core/TextProcessing/StringInterner.swift",
+      "sha256": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935",
+      "blob": "b7f691eebaa1e5f6660f55cf1c4dee3a4e64bd29"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Core/TextProcessing/String+Arabic.swift",
+      "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9",
+      "blob": "ba55408aea3d36c1b181d6de05cca449d924afc5"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Core/TextProcessing/String+ArabicDigits.swift",
+      "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363",
+      "blob": "5c5330f4b64a55e29a8d05ad200e1945653706d6"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Core/TextProcessing/String+TextCleaning.swift",
+      "sha256": "dcbe10e5674006c54848a3275a710a3f74a95d946cfb2b160ee6330c6b5f604d",
+      "blob": "850fd24b71185ae4c91f444ea274cbbe6fe1f16d"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Core/Configuration/AppLogger.swift",
+      "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436",
+      "blob": "64a597b7d900c8f2c7c80eadf7850f1dcece685f"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Storage/LegacyIdentitySharedDatabase.swift",
+      "sha256": "00351e697ef775ae3322d5d792298eba0a9e6adf7ef07f9a2dbbe47b30dfbc88",
+      "blob": "939a3c537bb30131120650beaf8c6ae60c9fd15a"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Core/Database/SQLiteDatabase.swift",
+      "sha256": "f0b3cd80cebf6d0d8b48234732b21551e7422cb7c9c4b25046beb3a6e6f02171",
+      "blob": "7bd1fc49843361b0da4a925b4a09463440f48501"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataFileLease.swift",
+      "sha256": "91d058b7d627c06f3a0aff9f2075c78c6e687598232f57df7072f82e902cbfe6",
+      "blob": "ee63c0fc68ad265429260da900f7a9f4117fcec4"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Features/Reader/iOS/Toolbar/iOSTOCView.swift",
+      "sha256": "7455e58aeb706d3a7b97b257c5b2a644c8e179c4aa35c2c7d467a9e139cc56f0",
+      "blob": "dbf15ba68287a4139a945ed9365c7772b78baea1"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuActions.swift",
+      "sha256": "c9abd098f962dfd7ec26d6dd3bc9bb3b0828ebbc6e22276a6b89d0780224514b",
+      "blob": "4159730aa0bbcfe9952da906596e3637b736f512"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Reader/ViewModel/BookTOCViewModel.swift",
+      "sha256": "cd4db06eb4b27c05bdfd262650ea2210b7a510e46c102086e60793f39e744706",
+      "blob": "93b4327a1b8cf22c65e369aac866894ec4678d33"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Reader/Models/TOCNode.swift",
+      "sha256": "42c28989766ad887946c01b69a2bebb0e46d0342de8ad63f78f67a1d795f8152",
+      "blob": "668ad222bef31e2c6cad0a87e6b92260c5cd44f4"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Reader/Models/TOC.swift",
+      "sha256": "7aaf1e8185e7d72c230c0689ef0666dd6096894977f1d7d7f308873c0726dc50",
+      "blob": "142876f716f486643edb03e8c7cf46182bfe6a83"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "blob": "99449ab86273bbf6e9f128bf0f5e64f4bafd0821"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/LibraryBackend/LegacyIdentityRegistry.swift",
+      "sha256": "a4f9904516b93b1f0135c458fd6c537e123f91b5bb3d589e56ce6604d1a31025",
+      "blob": "e10c5af8654ce64b7a382323e993f4b373fb46e6"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Sefaria/Domain/SefariaModels.swift",
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e",
+      "blob": "db3ec99fc81e6f6f1a7be24819d1d32ee06f045c"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/ChavrusaText/Navigation/TOCReadingLocationTracker.swift",
+      "sha256": "eb868d58ffa7752dee5eae82228c9ccffbc36bd02812ccfd8a0d01c054541982",
+      "blob": "8837f135106bce47d6120f60dd4911b51089f1e4"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Library/Models/BooksData.swift",
+      "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea",
+      "blob": "18cf80a3bc21acd96f3d3c9053389c37ffd1c7ec"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Core/TextProcessing/StringInterner.swift",
+      "sha256": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935",
+      "blob": "b7f691eebaa1e5f6660f55cf1c4dee3a4e64bd29"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Core/TextProcessing/String+Arabic.swift",
+      "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9",
+      "blob": "ba55408aea3d36c1b181d6de05cca449d924afc5"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Core/TextProcessing/String+ArabicDigits.swift",
+      "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363",
+      "blob": "5c5330f4b64a55e29a8d05ad200e1945653706d6"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Core/TextProcessing/String+TextCleaning.swift",
+      "sha256": "dcbe10e5674006c54848a3275a710a3f74a95d946cfb2b160ee6330c6b5f604d",
+      "blob": "850fd24b71185ae4c91f444ea274cbbe6fe1f16d"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Core/Configuration/AppLogger.swift",
+      "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436",
+      "blob": "64a597b7d900c8f2c7c80eadf7850f1dcece685f"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Storage/LegacyIdentitySharedDatabase.swift",
+      "sha256": "00351e697ef775ae3322d5d792298eba0a9e6adf7ef07f9a2dbbe47b30dfbc88",
+      "blob": "939a3c537bb30131120650beaf8c6ae60c9fd15a"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Core/Database/SQLiteDatabase.swift",
+      "sha256": "f0b3cd80cebf6d0d8b48234732b21551e7422cb7c9c4b25046beb3a6e6f02171",
+      "blob": "7bd1fc49843361b0da4a925b4a09463440f48501"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataFileLease.swift",
+      "sha256": "91d058b7d627c06f3a0aff9f2075c78c6e687598232f57df7072f82e902cbfe6",
+      "blob": "ee63c0fc68ad265429260da900f7a9f4117fcec4"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Reader/iOS/Toolbar/iOSTOCView.swift",
+      "sha256": "7455e58aeb706d3a7b97b257c5b2a644c8e179c4aa35c2c7d467a9e139cc56f0",
+      "blob": "dbf15ba68287a4139a945ed9365c7772b78baea1"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuActions.swift",
+      "sha256": "c9abd098f962dfd7ec26d6dd3bc9bb3b0828ebbc6e22276a6b89d0780224514b",
+      "blob": "4159730aa0bbcfe9952da906596e3637b736f512"
+    }
+  ],
+  "compiled_inputs": 16,
+  "complete_original_files": 15,
+  "partial_original_member": "String+TextCleaning.removingHarakat only",
+  "reference_only_files": 2,
+  "unchanged_original_compile_inputs": 15,
+  "same_named_checks": 125,
+  "phases": {
+    "baseline01": {
+      "result_sha256": "266eb034328296ad7770c016468505f93bcd70f8fa47ae7319db27cf2c435228",
+      "inputs_sha256": "5e02f213a143532d12a6fe634d5cf6868ea08b8c92f879c5476783fc8791217a",
+      "cases_sha256": "29820436722ccedc4b12a55acf99150fb4bf89508a344d5516cbd8b2764eaa24",
+      "passed": 104,
+      "failed": 21,
+      "groups": {
+        "otzaria.normal": {
+          "passed": 7,
+          "failed": 0
+        },
+        "otzaria.failure": {
+          "passed": 9,
+          "failed": 0
+        },
+        "otzaria.retry": {
+          "passed": 10,
+          "failed": 4
+        },
+        "otzaria.ordinary": {
+          "passed": 1,
+          "failed": 0
+        },
+        "otzaria.empty": {
+          "passed": 3,
+          "failed": 3
+        },
+        "otzaria.preservation": {
+          "passed": 2,
+          "failed": 0
+        },
+        "otzaria.cleanup": {
+          "passed": 1,
+          "failed": 0
+        },
+        "sefaria.normal": {
+          "passed": 7,
+          "failed": 0
+        },
+        "sefaria.failure": {
+          "passed": 9,
+          "failed": 0
+        },
+        "sefaria.retry": {
+          "passed": 10,
+          "failed": 4
+        },
+        "sefaria.ordinary": {
+          "passed": 1,
+          "failed": 0
+        },
+        "sefaria.empty": {
+          "passed": 3,
+          "failed": 3
+        },
+        "sefaria.preservation": {
+          "passed": 2,
+          "failed": 0
+        },
+        "sefaria.cleanup": {
+          "passed": 1,
+          "failed": 0
+        },
+        "sefariaEmbedded.normal": {
+          "passed": 7,
+          "failed": 0
+        },
+        "sefariaEmbedded.failure": {
+          "passed": 9,
+          "failed": 0
+        },
+        "sefariaEmbedded.retry": {
+          "passed": 10,
+          "failed": 4
+        },
+        "sefariaEmbedded.ordinary": {
+          "passed": 1,
+          "failed": 0
+        },
+        "sefariaEmbedded.empty": {
+          "passed": 3,
+          "failed": 3
+        },
+        "sefariaEmbedded.preservation": {
+          "passed": 2,
+          "failed": 0
+        },
+        "sefariaEmbedded.cleanup": {
+          "passed": 1,
+          "failed": 0
+        },
+        "fixture": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "checks": 125,
+      "compile_exit": 0,
+      "runtime_exit": 1,
+      "runner_exit": 1,
+      "elapsed_seconds": 10.533934917,
+      "registry": {
+        "mutation": 0,
+        "persisted": 0,
+        "scheduled": false,
+        "sharedStorageActive": true
+      },
+      "sqlite_version": "3.54.0"
+    },
+    "candidate01": {
+      "result_sha256": "de99358d764f4853dbc5b7b5d0d40824d4fcf51e1d93a5d915445e3c79f8cbc6",
+      "inputs_sha256": "bab514b5ff357072b672e08b42ae741434adbc668b6d1342100df4579d4c87db",
+      "cases_sha256": "cdf92826ebd2814b63e719b1dcbb3af9df782df9276d2e51195a52574d94f663",
+      "passed": 125,
+      "failed": 0,
+      "groups": {
+        "otzaria.normal": {
+          "passed": 7,
+          "failed": 0
+        },
+        "otzaria.failure": {
+          "passed": 9,
+          "failed": 0
+        },
+        "otzaria.retry": {
+          "passed": 14,
+          "failed": 0
+        },
+        "otzaria.ordinary": {
+          "passed": 1,
+          "failed": 0
+        },
+        "otzaria.empty": {
+          "passed": 6,
+          "failed": 0
+        },
+        "otzaria.preservation": {
+          "passed": 2,
+          "failed": 0
+        },
+        "otzaria.cleanup": {
+          "passed": 1,
+          "failed": 0
+        },
+        "sefaria.normal": {
+          "passed": 7,
+          "failed": 0
+        },
+        "sefaria.failure": {
+          "passed": 9,
+          "failed": 0
+        },
+        "sefaria.retry": {
+          "passed": 14,
+          "failed": 0
+        },
+        "sefaria.ordinary": {
+          "passed": 1,
+          "failed": 0
+        },
+        "sefaria.empty": {
+          "passed": 6,
+          "failed": 0
+        },
+        "sefaria.preservation": {
+          "passed": 2,
+          "failed": 0
+        },
+        "sefaria.cleanup": {
+          "passed": 1,
+          "failed": 0
+        },
+        "sefariaEmbedded.normal": {
+          "passed": 7,
+          "failed": 0
+        },
+        "sefariaEmbedded.failure": {
+          "passed": 9,
+          "failed": 0
+        },
+        "sefariaEmbedded.retry": {
+          "passed": 14,
+          "failed": 0
+        },
+        "sefariaEmbedded.ordinary": {
+          "passed": 1,
+          "failed": 0
+        },
+        "sefariaEmbedded.empty": {
+          "passed": 6,
+          "failed": 0
+        },
+        "sefariaEmbedded.preservation": {
+          "passed": 2,
+          "failed": 0
+        },
+        "sefariaEmbedded.cleanup": {
+          "passed": 1,
+          "failed": 0
+        },
+        "fixture": {
+          "passed": 5,
+          "failed": 0
+        }
+      },
+      "checks": 125,
+      "compile_exit": 0,
+      "runtime_exit": 0,
+      "runner_exit": 0,
+      "elapsed_seconds": 32.1714135,
+      "registry": {
+        "mutation": 0,
+        "persisted": 0,
+        "scheduled": false,
+        "sharedStorageActive": true
+      },
+      "sqlite_version": "3.54.0"
+    }
+  },
+  "compiler_sha256": "84b410d8143298f90ab0b721d488dab90e2fdbf23577ae6186162832a1155cb7",
+  "driver_sha256": "4662dbd9a5a60b23037b288f8cb5a7b7247f3532e2f6b666a4330ed87bb266bf",
+  "boundaries_sha256": "0a8562bdf6388e97be1527985e1fdb1067bc7e4917dfb268448ef0b40b4dc899",
+  "registry_inspection_sha256": "c4d16a75f182d7547fd4b92ec4c5e1235163edf6a83fd627e258efd641b020a1",
+  "same_compiler_runner_generated_helpers_and_declared_boundaries": true,
+  "actual_db_faults": [
+    {
+      "group": "otzaria.failure",
+      "message": "SQLite statement execution failed: no such table: qualified_identities",
+      "type": "main.SQLiteError"
+    },
+    {
+      "group": "sefaria.failure",
+      "message": "SQLite statement execution failed: no such table: qualified_identities",
+      "type": "main.SQLiteError"
+    },
+    {
+      "group": "sefariaEmbedded.failure",
+      "message": "SQLite statement execution failed: no such table: qualified_identities",
+      "type": "main.SQLiteError"
+    }
+  ],
+  "strict_wrapper_exit_gate_verified": true,
+  "no_remaining_owned_native_process": true,
+  "qualification": "Same-Mac1 functional component. Whole original model/registry/SQLite; temporary table rename and restore only in newly created identity DB; no synthetic error state. Provider/loader/decompression ports fail if called, registry singleton suite and observational drain explicitly qualified. Picker and system-menu visibility is source-derived only. No mounted UI/App/live transport/engine corpus/Native116/Study22/release/performance acceptance. Prior accepted suites not replayed."
+}
