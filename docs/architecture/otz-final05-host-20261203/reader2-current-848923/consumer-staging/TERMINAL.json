@@ -1,0 +1,176 @@
+{
+  "started_at": "2026-12-04T00:30:21.288893+00:00",
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/git",
+        "init",
+        "--quiet",
+        "/Users/m1/builds/otz-final05-current-reader73ff-20261203/Maktabah"
+      ],
+      "exit": 0,
+      "timeout": false,
+      "elapsed_seconds": 0.020149874999333406,
+      "log": "/Users/m1/builds/otz-final05-current-reader73ff-20261203/consumer-staging/command-00.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/otz-final05-current-reader73ff-20261203/Maktabah",
+        "remote",
+        "add",
+        "origin",
+        "https://github.com/davidpovarsky/Maktabah.git"
+      ],
+      "exit": 0,
+      "timeout": false,
+      "elapsed_seconds": 0.019285708000097657,
+      "log": "/Users/m1/builds/otz-final05-current-reader73ff-20261203/consumer-staging/command-01.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/otz-final05-current-reader73ff-20261203/Maktabah",
+        "-c",
+        "remote.origin.promisor=true",
+        "-c",
+        "remote.origin.partialclonefilter=blob:none",
+        "fetch",
+        "--quiet",
+        "--filter=blob:none",
+        "--depth",
+        "1",
+        "origin",
+        "9ff254bfe270199ebf6f6696aa400fb6c32ffdc0"
+      ],
+      "exit": 0,
+      "timeout": false,
+      "elapsed_seconds": 0.8322154169982241,
+      "log": "/Users/m1/builds/otz-final05-current-reader73ff-20261203/consumer-staging/command-02.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/otz-final05-current-reader73ff-20261203/Maktabah",
+        "config",
+        "--local",
+        "remote.origin.promisor",
+        "true"
+      ],
+      "exit": 0,
+      "timeout": false,
+      "elapsed_seconds": 0.02528212499964866,
+      "log": "/Users/m1/builds/otz-final05-current-reader73ff-20261203/consumer-staging/command-03.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/otz-final05-current-reader73ff-20261203/Maktabah",
+        "config",
+        "--local",
+        "remote.origin.partialclonefilter",
+        "blob:none"
+      ],
+      "exit": 0,
+      "timeout": false,
+      "elapsed_seconds": 0.010317916003259597,
+      "log": "/Users/m1/builds/otz-final05-current-reader73ff-20261203/consumer-staging/command-04.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/otz-final05-current-reader73ff-20261203/Maktabah",
+        "sparse-checkout",
+        "init",
+        "--cone"
+      ],
+      "exit": 0,
+      "timeout": false,
+      "elapsed_seconds": 0.010335834002034971,
+      "log": "/Users/m1/builds/otz-final05-current-reader73ff-20261203/consumer-staging/command-05.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/otz-final05-current-reader73ff-20261203/Maktabah",
+        "sparse-checkout",
+        "set",
+        ".github/workflows",
+        "tools",
+        "Scripts/CI",
+        "Source/Otzaria/Actions",
+        "Source/ChavrusaText/HanlinHostAdapter",
+        "Tests/HQ/hanlin-host"
+      ],
+      "exit": 0,
+      "timeout": false,
+      "elapsed_seconds": 0.010346666000259575,
+      "log": "/Users/m1/builds/otz-final05-current-reader73ff-20261203/consumer-staging/command-06.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/otz-final05-current-reader73ff-20261203/Maktabah",
+        "checkout",
+        "--detach",
+        "9ff254bfe270199ebf6f6696aa400fb6c32ffdc0"
+      ],
+      "exit": 0,
+      "timeout": false,
+      "elapsed_seconds": 1.6747852920016157,
+      "log": "/Users/m1/builds/otz-final05-current-reader73ff-20261203/consumer-staging/command-07.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/otz-final05-current-reader73ff-20261203/Maktabah",
+        "status",
+        "--porcelain",
+        "--untracked-files=no"
+      ],
+      "exit": 0,
+      "timeout": false,
+      "elapsed_seconds": 0.13706387499769335,
+      "log": "/Users/m1/builds/otz-final05-current-reader73ff-20261203/consumer-staging/command-08.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/otz-final05-current-reader73ff-20261203/Maktabah",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "timeout": false,
+      "elapsed_seconds": 0.02866458300195518,
+      "log": "/Users/m1/builds/otz-final05-current-reader73ff-20261203/consumer-staging/command-09.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/otz-final05-current-reader73ff-20261203/Maktabah",
+        "rev-parse",
+        "HEAD:Source/Otzaria/Actions/Sources/OtzariaActionCore"
+      ],
+      "exit": 0,
+      "timeout": false,
+      "elapsed_seconds": 0.028590417001396418,
+      "log": "/Users/m1/builds/otz-final05-current-reader73ff-20261203/consumer-staging/command-10.log"
+    }
+  ],
+  "compile_executed": false,
+  "status": "ORIGINAL_CONSUMER_SOURCE_STAGED",
+  "head": "9ff254bfe270199ebf6f6696aa400fb6c32ffdc0",
+  "core_tree": "eb902fc55fc7e5b7529716dda81897a4c7b9e7ec",
+  "completed_at": "2026-12-04T00:30:24.088046+00:00"
+}

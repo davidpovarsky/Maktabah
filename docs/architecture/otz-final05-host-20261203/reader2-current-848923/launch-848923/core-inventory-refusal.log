@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-final05-current-reader73ff-20261203/Maktabah/tools/hq-hanlin-host-contracts.py", line 173, in <module>
+    assert core_inventory == expected_core_inventory, "Actual Core source inventory differs from the original Git tree"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Actual Core source inventory differs from the original Git tree

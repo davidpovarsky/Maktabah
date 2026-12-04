@@ -1,0 +1,31 @@
+{
+  "consumer_revision": "84892328e7044f6d0dcb0ba0a9be1e161a81866e",
+  "sdk_revision": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+  "kit_revision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+  "started_at": "2026-12-04T00:35:40.306472+00:00",
+  "native_dispatched": true,
+  "command": [
+    "/opt/homebrew/opt/python@3.12/bin/python3.12",
+    "/Users/m1/builds/otz-final05-current-reader73ff-20261203/Maktabah/tools/hq-hanlin-host-contracts.py",
+    "--current-reader",
+    "--hanlin-repo",
+    "/Users/m1/builds/otz-final05-current-reader73ff-20261203/SDK73ff",
+    "--hanlin-sha",
+    "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+    "--artifacts-dir",
+    "/Users/m1/builds/otz-final05-current-reader73ff-20261203/reader2-native",
+    "--scratch-path",
+    "/Users/m1/builds/otz-final05-current-reader73ff-20261203/cache/reader2-swiftpm",
+    "--timeout-seconds",
+    "1200"
+  ],
+  "capacity_path": "/Users/m1/builds/otz-final05-current-reader73ff-20261203/launch-848923/CAPACITY.json",
+  "core_inventory_refusal": {
+    "exit_code": 1,
+    "expected_reason": "Actual Core source inventory differs from the original Git tree",
+    "reason_observed": true,
+    "swift_log_created": false,
+    "log_sha256": "e94a7517e3bf58fd88f327ac36997b9934ceab0b286c13247ab3b919399f42a0"
+  },
+  "driver_pid": 70574
+}

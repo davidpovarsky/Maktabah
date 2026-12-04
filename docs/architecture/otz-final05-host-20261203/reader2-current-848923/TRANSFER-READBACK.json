@@ -1,0 +1,68 @@
+{
+  "schema": "otz-final05-current-reader-proof-readback/1",
+  "observed_at": "2026-12-04T00:50:27.865083+00:00",
+  "archive_bytes": 96989,
+  "archive_sha256": "b904c0bc67a35c210022780835c1615a7f15fce70332f2b9ca8cff14a74c06c0",
+  "transport": "Authorized Sentinel read-only chunks, each checked by SHA-256, then whole ZIP and all 17 original proof members checked locally.",
+  "chunk_count": 11,
+  "chunks": [
+    {
+      "index": 0,
+      "bytes": 9000,
+      "sha256": "3987bf107f0af874a82b6095ae0bfa62de92bcfeb31522d9abfcc167ce4c775b"
+    },
+    {
+      "index": 1,
+      "bytes": 9000,
+      "sha256": "b6a4a3211b8a38a6ea17f7b951d3de22454af569a0e980575d09a55d9f0c9c77"
+    },
+    {
+      "index": 2,
+      "bytes": 9000,
+      "sha256": "82977eb6f34f4546c447ee88508ef7fe1cb48f12423bee70821ee7f1cbfbc890"
+    },
+    {
+      "index": 3,
+      "bytes": 9000,
+      "sha256": "83d86da91f6f68a0e3cdb7701c04860f3641de55c008b1e778551a0a9eef44c0"
+    },
+    {
+      "index": 4,
+      "bytes": 9000,
+      "sha256": "0c6f5c5a0c3e199b8997194f0497afddbdcbb98efed308ad56686b2aef8aed40"
+    },
+    {
+      "index": 5,
+      "bytes": 9000,
+      "sha256": "de783f1eb50f87aef0236ae8bb05e467bb6f937259e92f6f6dcb03166aed3809"
+    },
+    {
+      "index": 6,
+      "bytes": 9000,
+      "sha256": "3a4dde2d6dea076f66b4b08c6d92a07e4b892d14b204fbdc6680b6ae0039ba07"
+    },
+    {
+      "index": 7,
+      "bytes": 9000,
+      "sha256": "e401451e60d7ea7fed45ed4e55ca66fe848828c718eb7f049caa2a9df2dcaca2"
+    },
+    {
+      "index": 8,
+      "bytes": 9000,
+      "sha256": "26c027b79efb4e87cd7a10c7b479e4e394eb010d8631a8b3159ed5621f03aa86"
+    },
+    {
+      "index": 9,
+      "bytes": 9000,
+      "sha256": "be5996e9ebdd926108367e34374b6807e8781beb9306936c370056f18ede739e"
+    },
+    {
+      "index": 10,
+      "bytes": 6989,
+      "sha256": "8dee64ca8b377b7edf9a71d8084c3388ea24e84d5d92c953adb123bf762479d3"
+    }
+  ],
+  "manifest_sha256": "cbc93726c9f16cacfa20ca7b544da00e9a4d2e3cf7a2902a07b86bcf5fe0a253",
+  "verified_raw_files": 17,
+  "native_rerun": false
+}
