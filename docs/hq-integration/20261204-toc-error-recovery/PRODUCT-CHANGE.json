@@ -1,0 +1,11 @@
+{
+  "at": 1796385002.8829997,
+  "path": "Source/Features/Reader/ViewModel/BookTOCViewModel.swift",
+  "base": "dbe965f7048db81ff3aea7448f3da0decdcd2439",
+  "before_sha256": "a917c2b5973562ede4a7499ef86f2b5f0c56abdf26a3386c7879f69cd41cf930",
+  "after_sha256": "cd4db06eb4b27c05bdfd262650ea2210b7a510e46c102086e60793f39e744706",
+  "exact_inverse": true,
+  "diff": "diff --git a/Source/Features/Reader/ViewModel/BookTOCViewModel.swift b/Source/Features/Reader/ViewModel/BookTOCViewModel.swift\nindex 06ded35..93b4327 100644\n--- a/Source/Features/Reader/ViewModel/BookTOCViewModel.swift\n+++ b/Source/Features/Reader/ViewModel/BookTOCViewModel.swift\n@@ -215,6 +215,8 @@ class BookTOCViewModel {\n         tocRanges = allNodes.map { TOCRange(start: $0.id, end: $0.id, node: $0) }\n         nodeIdCache = Self.buildNodeIdCache(allNodes)\n         let items = flatNavigationItems(for: id)\n+        loadFailure = nil\n+        loadingStatus = .loaded\n         onStructureChanged?(items)\n     }\n \n",
+  "diff_check": "",
+  "status": " M Source/Features/Reader/ViewModel/BookTOCViewModel.swift\n?? Tests/HQ/reader/TOCErrorRecoveryControls.py\n"
+}

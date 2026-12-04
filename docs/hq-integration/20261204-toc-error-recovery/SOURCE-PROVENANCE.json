@@ -1,0 +1,38 @@
+{
+  "base": "dbe965f7048db81ff3aea7448f3da0decdcd2439",
+  "path": "Source/Features/Reader/ViewModel/BookTOCViewModel.swift",
+  "current_blob": "06ded3529656a0ff88c827df811c106245e5de58",
+  "current_sha256": "a917c2b5973562ede4a7499ef86f2b5f0c56abdf26a3386c7879f69cd41cf930",
+  "maintained_upstream": {
+    "repository": "bismillah-100/Maktabah",
+    "commit": "4203de5fd77beb119e5826e039be1a61325f7be0",
+    "blob": "79f8c25e3290fe3c593cbbfa8cb87bdffe84185b",
+    "selectStructure_present": false
+  },
+  "current_callers": [
+    {
+      "path": "Source/Features/Reader/iOS/Toolbar/iOSTOCView.swift",
+      "blob": "dbf15ba68287a4139a945ed9365c7772b78baea1",
+      "note": "Current picker stays above loadFailure branch; UI consequence source-derived only."
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuActions.swift",
+      "blob": "4159730aa0bbcfe9952da906596e3637b736f512",
+      "note": "Original focus/unique-structure guarded changeStructure calls same original method."
+    }
+  ],
+  "ownership": {
+    "physical_receipt_sha256": "abbe760ff4f7858ba2491da7deb1304f25c85631744928936a4211eb24978e4c",
+    "roots": 189,
+    "physical": 25,
+    "direct_sessions_sha256": "ed7528974a82b76dcd4d500ed8c11d8eebe9e80b8b7dffd362b74f5e591f1002",
+    "exceptions_sha256": "c8da0fbbf836852696f2f0f19924f1bf4fee0e0b43353a9e4c67762f5221a415",
+    "exception_count": 28,
+    "basis": "Explicit original FINAL02 stopped/search-TOC handback, FINAL03 menu-nav done, current owner scopes and parent fresh direct-session review; not age/absence/metadata errors."
+  },
+  "allocation": {
+    "task": "1219850068707719",
+    "comment": "1221164643326084"
+  },
+  "caller_inventory_limit": "945 original physical Swift files searched; current raw callers verified. Whole-current-tree git grep was incomplete due missing promisor objects and is not claimed exhaustive."
+}

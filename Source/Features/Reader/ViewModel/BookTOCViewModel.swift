@@ -215,6 +215,8 @@ class BookTOCViewModel {
         tocRanges = allNodes.map { TOCRange(start: $0.id, end: $0.id, node: $0) }
         nodeIdCache = Self.buildNodeIdCache(allNodes)
         let items = flatNavigationItems(for: id)
+        loadFailure = nil
+        loadingStatus = .loaded
         onStructureChanged?(items)
     }
 

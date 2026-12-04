@@ -1,0 +1,28 @@
+{
+  "archive": "/mnt/development/projects/evidence/otz-completion-toc-error-recovery-29cba681/DARWIN-RAW.tar.gz",
+  "archive_sha256": "448073eb3435c0b245f8e4b5012a9e06290a7617af8e801e9ee5d739abc34114",
+  "archive_bytes": 193683,
+  "raw_file_count": 106,
+  "all_raw_files_verified": true,
+  "destination": "/mnt/development/projects/evidence/otz-completion-toc-error-recovery-29cba681/darwin-receipts",
+  "collection": {
+    "at": 1796385151.55734,
+    "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "phases": {
+      "baseline01": {
+        "executable_sha256": "ecca95955dd49c156f22e83f65e4e9e11f8e8c4494e40cd949065d6361dc25ed",
+        "executable_bytes": 1811656,
+        "runner_sha256": "e7b2291a4304df782947acaa7c01470f809e1edb427a9fa5b40a5bc18cbe88e4",
+        "source_after_matches": true
+      },
+      "candidate01": {
+        "executable_sha256": "cb2087443444fed2d725ab27090581b16fd69668be552335031f33279327bc62",
+        "executable_bytes": 1811656,
+        "runner_sha256": "e7b2291a4304df782947acaa7c01470f809e1edb427a9fa5b40a5bc18cbe88e4",
+        "source_after_matches": true
+      }
+    },
+    "raw_file_count": 106
+  },
+  "stderr": ""
+}
