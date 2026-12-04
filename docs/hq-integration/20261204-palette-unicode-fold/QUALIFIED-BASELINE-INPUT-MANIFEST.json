@@ -1,0 +1,38 @@
+{
+  "base": "1637bf846161338fdc45763baccae101ffc10d1d",
+  "branch": "otz/completion-palette-unicode-fold-20261204",
+  "phase": "qualified-untouched-baseline",
+  "at": "2026-12-04T09:57:23.373571+00:00",
+  "files": [
+    {
+      "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Search/FuzzyMatcher.swift",
+      "bytes": 7231,
+      "sha256": "e1f0531cdc193206982dba04da92af4e9ce43274b3d9255084aa370f34a298cc"
+    },
+    {
+      "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Model/Command.swift",
+      "bytes": 3265,
+      "sha256": "6af64c0cb3b9a6899ad6f257beaa782b014ca28dc813036bb1d738ee93b1015b"
+    },
+    {
+      "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Model/CommandShortcut.swift",
+      "bytes": 8352,
+      "sha256": "4fdccf403c5b47f24cbe1ac236c4fa42a23ea935d9fcbceb54cde713002bd959"
+    },
+    {
+      "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Search/CommandPaletteResults.swift",
+      "bytes": 7427,
+      "sha256": "e6eed3a0e583f7fa44896345e184263be92837412f2c3c438dcffb7864aa7966"
+    },
+    {
+      "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Views/PaletteComponents.swift",
+      "bytes": 5595,
+      "sha256": "b24e9f6432ca62949a06171f7a7a52811f8555ba55832ed13fd36ec8ea0a154d"
+    },
+    {
+      "path": "Tests/HQ/search/CommandPaletteUnicodeFoldTests.py",
+      "bytes": 16316,
+      "sha256": "a4b58c17f1d468ad25d43b90deaef48a733089c926fb0d370d47a111f44526f2"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "checks": {
+    "all": {
+      "exit": 2,
+      "stdout": "docs/hq-integration/20261204-palette-unicode-fold/PRODUCT.patch:12: trailing whitespace.\n+ \ndocs/hq-integration/20261204-palette-unicode-fold/PRODUCT.patch:24: trailing whitespace.\n+ \ndocs/hq-integration/20261204-palette-unicode-fold/PRODUCT.patch:31: trailing whitespace.\n+ \ndocs/hq-integration/20261204-palette-unicode-fold/PRODUCT.patch:37: trailing whitespace.\n+ \ndocs/hq-integration/20261204-palette-unicode-fold/PRODUCT.patch:47: trailing whitespace.\n+ \ndocs/hq-integration/20261204-palette-unicode-fold/PRODUCT.patch:52: trailing whitespace.\n+ \ndocs/hq-integration/20261204-palette-unicode-fold/darwin-receipts/baseline01/version.stderr:1: trailing whitespace.\n+swift-driver version: 1.168.6 \ndocs/hq-integration/20261204-palette-unicode-fold/darwin-receipts/baseline03/version.stderr:1: trailing whitespace.\n+swift-driver version: 1.168.6 \ndocs/hq-integration/20261204-palette-unicode-fold/darwin-receipts/candidate02/version.stderr:1: trailing whitespace.\n+swift-driver version: 1.168.6 \n",
+      "stderr": ""
+    },
+    "product": {
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "test": {
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  },
+  "interpretation": "Product and new runner are whitespace-clean. Whole-tree warnings are only verbatim patch context lines and the original swift-driver version trailing space; retained raw artifacts are not normalized."
+}

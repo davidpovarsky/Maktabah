@@ -1,0 +1,21 @@
+{
+  "weights": {
+    "identical": true,
+    "sha256": "e73886b606ab68305a6285c5918567f8ad50e4601eb7d4ff57ed508257741f11",
+    "bytes": 996
+  },
+  "dp": {
+    "identical": true,
+    "sha256": "775f08605ecaa609ea284060102919ad6d637f09163c3f66e9dd9f1552a152a5",
+    "bytes": 2165
+  },
+  "helpers": {
+    "identical": true,
+    "sha256": "ddd35aa5280efe00171e9cb80306f5d872d7c8267093057d0527aa282c897cdc",
+    "bytes": 752
+  },
+  "subsequenceAndBoundarySuffix": {
+    "identical": true,
+    "sha256": "353fa1b2bbc14ab42a38c7c644748ef1cee11020a90171643c5d98228d125c0f"
+  }
+}

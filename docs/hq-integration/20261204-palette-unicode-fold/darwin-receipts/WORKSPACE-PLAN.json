@@ -1,0 +1,23 @@
+{
+  "utc": "2026-12-04T09:55:09.926368+00:00",
+  "workspace": "/Users/m1/builds/Maktabah-1637bf846161-palette-unicode-29cba681",
+  "source": "/Users/m1/builds/Maktabah-1637bf846161-palette-unicode-29cba681/baseline-source",
+  "movedOwnUntouchedSource": true,
+  "filesVerified": 6,
+  "plan": {
+    "argv": [
+      "/Users/m1/.local/bin/mac-storage",
+      "plan",
+      "--workspace",
+      "/Users/m1/builds/Maktabah-1637bf846161-palette-unicode-29cba681",
+      "--project",
+      "Maktabah",
+      "--profile",
+      "otz-completion-palette-unicode-swift"
+    ],
+    "exit": 0,
+    "stdout": "{\n  \"workspace\": \"/Users/m1/builds/Maktabah-1637bf846161-palette-unicode-29cba681\",\n  \"workspace_lock_key\": \"7b05e0f713ac5e2b630bc105.workspace.lock\",\n  \"project\": \"Maktabah\",\n  \"profile\": \"otz-completion-palette-unicode-swift\",\n  \"job_key\": \"0e2df0bf1ddf43f9645d1082\",\n  \"package_key\": \"8aab68f12f32ab22e282f3fd\",\n  \"derived\": \"/Users/m1/caches/managed/derived/0e2df0bf1ddf43f9645d1082\",\n  \"sources\": \"/Users/m1/caches/managed/sources/0e2df0bf1ddf43f9645d1082\",\n  \"packages\": \"/Users/m1/caches/managed/packages/8aab68f12f32ab22e282f3fd\"\n}\n",
+    "stderr": ""
+  },
+  "originalValidationPlanFailureRetained": "/Users/m1/validation/otz-completion-palette-unicode-fold-29cba681/BASELINE-PREPARE-FIT.json"
+}

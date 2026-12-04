@@ -57,16 +57,25 @@ public enum FuzzyMatcher {
     /// Matches `query` against `candidate`. Returns `nil` when the query's characters do not all
     /// appear in order. An empty query (or one of only spaces) matches everything with score 0.
     public static func match(_ query: String, in candidate: String) -> FuzzyMatch? {
-        let needle = query.filter { !$0.isWhitespace }.map(fold)
+        let needle = query.filter { !$0.isWhitespace }.flatMap(foldTokens)
         guard !needle.isEmpty else { return FuzzyMatch(score: 0, ranges: []) }
 
         let characters = Array(candidate)
-        let haystack = characters.map(fold)
+        var originalOffsets: [Int] = []
+        let haystack = characters.enumerated().flatMap { index, character in
+            let tokens = foldTokens(character)
+            originalOffsets.append(contentsOf: repeatElement(index, count: tokens.count))
+            return tokens
+        }
         let n = needle.count
         let m = haystack.count
         guard n <= m, isSubsequence(needle, of: haystack) else { return nil }
 
-        let bonuses = (0..<m).map { bonus(at: $0, in: characters) }
+        let bonuses = (0..<m).map { index in
+            // An expanded fold still starts only one original character/word.
+            guard index == 0 || originalOffsets[index] != originalOffsets[index - 1] else { return 0 }
+            return bonus(at: originalOffsets[index], in: characters)
+        }
 
         // scores[i][j]: the best score of matching needle[0...i] with needle[i] at haystack[j].
         // previous[i][j]: where needle[i - 1] sits in that best match.
@@ -124,7 +133,13 @@ public enum FuzzyMatcher {
             bestScore += Weight.prefix
         }
 
-        return FuzzyMatch(score: bestScore, ranges: ranges(from: indices))
+        // Several folded tokens can highlight the same original Character.
+        var originalMatches: [Int] = []
+        for index in indices {
+            let original = originalOffsets[index]
+            if originalMatches.last != original { originalMatches.append(original) }
+        }
+        return FuzzyMatch(score: bestScore, ranges: ranges(from: originalMatches))
     }
 
     /// Merges sorted character offsets into ranges: `[0, 1, 2, 5]` becomes `[0..<3, 5..<6]`.
@@ -143,6 +158,12 @@ public enum FuzzyMatcher {
     /// Case, diacritic and width folding of one character, so "É" matches "e".
     static func fold(_ character: Character) -> String {
         String(character).folding(options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive], locale: nil)
+    }
+
+    private static func foldTokens(_ character: Character) -> [String] {
+        let folded = fold(character)
+        // Preserve the existing empty-fold atom; expand only multi-character folds.
+        return folded.isEmpty ? [""] : folded.map(String.init)
     }
 
     private static func isSubsequence(_ needle: [String], of haystack: [String]) -> Bool {

@@ -1,0 +1,7 @@
+{
+  "utc": "2026-12-04T09:57:23.373571+00:00",
+  "oldRunnerSHA256": "484e9cadcb2655bb75d6ff453b68e8050d413346aa01ed81a9cf65313df4fbb4",
+  "newRunnerSHA256": "a4b58c17f1d468ad25d43b90deaef48a733089c926fb0d370d47a111f44526f2",
+  "originalBaseline": "baseline01 actual45PASS41FAIL retained; compile0/runtime1/wrapper1",
+  "reason": "One fixture expectation was wrong: Foundation diacriticInsensitive preserves Arabic vowel marks in this actual runtime. Correct the positive to identically marked query/title; add explicit unequal-mark negative and direct original fold witness.40 actual expansion/section failures remain expected. No product source changed."
+}

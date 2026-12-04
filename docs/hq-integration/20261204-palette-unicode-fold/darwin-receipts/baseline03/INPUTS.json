@@ -1,0 +1,53 @@
+{
+  "sourceRoot": "/Users/m1/builds/Maktabah-1637bf846161-palette-unicode-29cba681/baseline03-source",
+  "inputs": [
+    {
+      "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Search/FuzzyMatcher.swift",
+      "bytes": 7231,
+      "sha256": "e1f0531cdc193206982dba04da92af4e9ce43274b3d9255084aa370f34a298cc",
+      "gitBlob": "dc1f772c7a17529e0092d487bbf47e639631aed6",
+      "wholeOriginalFile": true
+    },
+    {
+      "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Model/Command.swift",
+      "bytes": 3265,
+      "sha256": "6af64c0cb3b9a6899ad6f257beaa782b014ca28dc813036bb1d738ee93b1015b",
+      "gitBlob": "279b328f812daf1f71e08cfaf162936327250cde",
+      "wholeOriginalFile": true
+    },
+    {
+      "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Model/CommandShortcut.swift",
+      "bytes": 8352,
+      "sha256": "4fdccf403c5b47f24cbe1ac236c4fa42a23ea935d9fcbceb54cde713002bd959",
+      "gitBlob": "ade1be5800ea74b5c090c3f5342083af80fe865b",
+      "wholeOriginalFile": true
+    },
+    {
+      "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Search/CommandPaletteResults.swift",
+      "bytes": 7427,
+      "sha256": "e6eed3a0e583f7fa44896345e184263be92837412f2c3c438dcffb7864aa7966",
+      "gitBlob": "40bf83540682d187f014561340ac8d2639c13010",
+      "wholeOriginalFile": true
+    },
+    {
+      "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Views/PaletteComponents.swift",
+      "bytes": 5595,
+      "sha256": "b24e9f6432ca62949a06171f7a7a52811f8555ba55832ed13fd36ec8ea0a154d",
+      "gitBlob": "7dcbed7f823c8a7995cc736aa2e25cf56c4809ea",
+      "wholeOriginalFile": true
+    },
+    {
+      "path": "generated/Probe.swift",
+      "bytes": 9928,
+      "sha256": "341579ddfe85005e96d2a0be7817148485d800ab4ed4b22ce29d3ed59d383a15"
+    },
+    {
+      "path": "Tests/HQ/search/CommandPaletteUnicodeFoldTests.py",
+      "bytes": 15723,
+      "sha256": "d94de3a060f455888cc69ef213737fe134bda7aed80137a9872fa709fb659833"
+    }
+  ],
+  "sourceCount": 5,
+  "extractions": [],
+  "substitutions": []
+}

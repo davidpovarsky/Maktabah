@@ -1,0 +1,8 @@
+{
+  "utc": "2026-12-04T10:00:14.486169+00:00",
+  "baseline02": "No compiler/runtime; Python source parser reported non-UTF-8 on line23, launcher1. Readback all6hashes exact, runner bytes validUTF8 and whole-byte compile()PASS. Cause not asserted. Original source/launch stderr retained.",
+  "change": "Represent same embedded Swift body as readable physical lines/raw triple literal; explicit UTF8 coding header. No Swift oracle/body or product changes.",
+  "oldRunnerSHA256": "a4b58c17f1d468ad25d43b90deaef48a733089c926fb0d370d47a111f44526f2",
+  "newRunnerSHA256": "d94de3a060f455888cc69ef213737fe134bda7aed80137a9872fa709fb659833",
+  "sameSwiftSHA256": "341579ddfe85005e96d2a0be7817148485d800ab4ed4b22ce29d3ed59d383a15"
+}
