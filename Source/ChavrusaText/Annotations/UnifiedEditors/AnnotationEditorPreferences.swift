@@ -14,6 +14,18 @@ struct AnnotationEditorPreferenceScope: Codable, Hashable, Sendable {
     let profileID: UUID
     let documentID: String
 
+    // Preference lookup/removal must retain the exact existing document ID,
+    // including when two opaque IDs are canonically equivalent Unicode.
+    static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.profileID == rhs.profileID
+            && lhs.documentID.utf8.elementsEqual(rhs.documentID.utf8)
+    }
+
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(profileID)
+        hasher.combine(Data(documentID.utf8))
+    }
+
     init(profileID: UUID, documentID: String) throws {
         guard !documentID.isEmpty, documentID.utf8.count <= 1_024,
               !documentID.unicodeScalars.contains(where: { CharacterSet.controlCharacters.contains($0) }) else {

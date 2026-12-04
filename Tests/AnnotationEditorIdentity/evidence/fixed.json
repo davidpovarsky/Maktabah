@@ -1,0 +1,17 @@
+{
+  "scope": "Portable production identity, preferences and asynchronous host handoff",
+  "head": "e6d694a25cddb5683cdca075777ff71071a580f5",
+  "toolchain": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "sources_sha256": {
+    "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPreferences.swift": "1a62a9d6fcbe6d38df88cc5af968ff88ba13e1dac62e469cda5c4a3938db2027",
+    "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorAvailability.swift": "5f616953f5fe68b8269c574648e2d3e6e0864174b45f95b1449c0dd3fd120916",
+    "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorDraftSwitch.swift": "adab32b87db20c45cff311c959c82298bf099d2a0aea4bc58249c4781bc9919b",
+    "Tests/AnnotationEditorIdentity/IdentityAcceptance.swift": "d5bb44eab5b7faa222204baa0532bb3e4bb527d30607be414cbcbe2b07f2f60b"
+  },
+  "limitations": [
+    "SDK sessions are test boundary objects; no SDK implementation is substituted in production.",
+    "This does not establish Apple app, original editor UI, three-app, signing or release acceptance."
+  ],
+  "compile_exit_code": 0,
+  "test_exit_code": 0
+}
