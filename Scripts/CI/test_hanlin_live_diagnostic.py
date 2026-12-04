@@ -9,6 +9,7 @@ import runpy
 import subprocess
 import tempfile
 import unittest
+import uuid
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -160,6 +161,189 @@ class RetainedBuildAdmission(unittest.TestCase):
                                      "OTZARIA_HANLIN_RETAINED_SOURCE_SHA256": ""}):
             with self.assertRaisesRegex(ValueError, "explicit immutable"):
                 BIND(self.current, {"checkout_sha": self.base})
+
+
+class OriginalContinuationAdmission(unittest.TestCase):
+    continuation = "HanlinLiveProviderAcceptanceTests/testOriginalLiveProviderContinuesOpenUIAndPreservesUnsentDraftCapabilities"
+    key = "constructed-private-control-key-not-a-credential"
+
+    def proof(self):
+        nonce = str(uuid.uuid4()).upper()
+        capability = "original.skill"
+        reference = "".join(str(len(part.encode("utf-8"))) + ":" + part
+                            for part in ["skill", "hanlin.skills", capability])
+        return nonce, {
+            "status": "NATIVE_ASSERTIONS_COMPLETED", "selector": self.continuation,
+            "nonce": nonce, "model": MODULE["MODEL"], "conversationID": str(uuid.uuid4()),
+            "sessionID": str(uuid.uuid4()), "runIDs": [str(uuid.uuid4()), str(uuid.uuid4())],
+            "renderTarget": "swiftui", "openUIContainer": "hanlin-openui-swiftui-0",
+            "followUpButtonLabel": "Continue " + nonce,
+            "followUpQuestion": "Explicit original continuation " + nonce,
+            "capabilityPickerIdentifier": "hanlin-capability-attach-" + reference,
+            "capabilityID": capability, "attachmentID": str(uuid.uuid4()),
+            "capabilityRevision": "a" * 64, "nativeFollowUpActivations": 1,
+            "completedOriginalRuns": 2, "unsentDraftPreserved": True,
+            "unsentCapabilityPreserved": True, "savedMessageCapabilityAttachmentsAbsent": True,
+            "providerWireBodyInspected": False, "credentialTypedOrExported": False,
+            "workspacePreserved": True,
+        }
+
+    def diagnostic(self):
+        stages = ["configurationCompleted", "openIssued"]
+        stages += ["streamOpening", "streamFinished", "sendSettled", "runCompletionObserved"] * 2
+        return packet([{"sequence": index, "stage": stage, "reason": "none",
+                        "flags": {"matchingSession": True, "completionSucceeded": True,
+                                  "completionCancelled": False, "completionFailed": False}
+                        if stage == "runCompletionObserved" else {}}
+                       for index, stage in enumerate(stages, 2)])
+
+    def test_explicit_original_continuation_option_is_admitted(self):
+        self.assertEqual(MODULE["invocation_options"]([]),
+                         {"key_from_stdin": False, "final_product_source": False})
+        selected = MODULE["invocation_options"](["--continuation", "--final-product-source"])
+        self.assertEqual(selected, {"key_from_stdin": False, "final_product_source": True,
+                                    "continuation": True})
+        for arguments in [["--continuation", "--continuation"], ["--selector", self.continuation]]:
+            with self.subTest(arguments=arguments), self.assertRaises(ValueError):
+                MODULE["invocation_options"](arguments)
+
+    def test_original_continuation_diagnostic_uses_real_session_stages(self):
+        source = (ROOT / "Maktabah-iOSUITests/HanlinConsumerAcceptanceTests.swift").read_text()
+        body = source[source.index("    func testOriginalLiveProviderContinuesOpenUIAndPreservesUnsentDraftCapabilities"):]
+        stages = set(re.findall(r'stages\("([^\"]+)"\)', body))
+        self.assertTrue(stages)
+        self.assertFalse(stages - MODULE["CONNECTION_DIAGNOSTIC_STAGES"])
+        self.assertIn("configurationCompleted", stages)
+        self.assertNotIn("configureCompleted", stages)
+
+    def test_private_input_remains_bound_to_one_explicit_native_selector(self):
+        for continuation in [False, True]:
+            live = MODULE["LiveAcceptance"](self.key, continuation=continuation)
+            selected = self.continuation if continuation else MODULE["SELECTOR"]
+            other = MODULE["SELECTOR"] if continuation else self.continuation
+            live.validate_selection(False, None, [selected])
+            for baseline, release, selections in [
+                (True, None, [selected]), (False, {}, [selected]),
+                (False, None, [other]), (False, None, [selected, other]), (False, None, []),
+            ]:
+                with self.subTest(continuation=continuation, selections=selections), self.assertRaises(ValueError):
+                    live.validate_selection(baseline, release, selections)
+        with self.assertRaises(ValueError):
+            MODULE["LiveAcceptance"](self.key, continuation="1")
+
+    def test_native_environment_contains_only_public_nonce_model_and_fixture_values(self):
+        for continuation in [False, True]:
+            live = MODULE["LiveAcceptance"](self.key, continuation=continuation)
+            actual = live.native_test_environment("query", "42")
+            expected = {"TEST_RUNNER_OTZARIA_HANLIN_LIVE_PROVIDER_CASE": "1",
+                        "TEST_RUNNER_OTZARIA_HANLIN_LIVE_NONCE": live.nonce,
+                        "TEST_RUNNER_OTZARIA_HANLIN_LIVE_MODEL": MODULE["MODEL"],
+                        "TEST_RUNNER_OTZARIA_HANLIN_LIVE_QUERY": "query",
+                        "TEST_RUNNER_OTZARIA_HANLIN_LIVE_SECTION": "42"}
+            if continuation:
+                expected["TEST_RUNNER_OTZARIA_HANLIN_LIVE_CONTINUATION_CASE"] = "1"
+            self.assertEqual(actual, expected)
+            self.assertNotIn(self.key, json.dumps(actual))
+
+    def test_continuation_admits_exact_original_witness_shape(self):
+        nonce, proof = self.proof()
+        MODULE["validate_native_witness"](proof, nonce=nonce, continuation=True)
+        for key in proof:
+            changed = copy.deepcopy(proof)
+            del changed[key]
+            with self.subTest(missing=key), self.assertRaises(ValueError):
+                MODULE["validate_native_witness"](changed, nonce=nonce, continuation=True)
+
+    def test_continuation_rejects_crossed_identity_scope_and_false_completion(self):
+        nonce, proof = self.proof()
+        for key, value in [
+            ("selector", MODULE["SELECTOR"]), ("nonce", str(uuid.uuid4())), ("model", "another-model"),
+            ("nativeFollowUpActivations", True), ("nativeFollowUpActivations", 2),
+            ("completedOriginalRuns", 1), ("runIDs", [proof["runIDs"][0]] * 2),
+            ("runIDs", ["unknown", proof["runIDs"][1]]), ("sessionID", "unknown"),
+            ("renderTarget", "html"), ("openUIContainer", "another-view"),
+            ("followUpButtonLabel", "Continue another-run"),
+            ("capabilityRevision", "not-an-original-revision"),
+            ("capabilityPickerIdentifier", "unrelated-control"),
+            ("unsentDraftPreserved", False), ("unsentCapabilityPreserved", False),
+            ("savedMessageCapabilityAttachmentsAbsent", False), ("workspacePreserved", False),
+            ("credentialTypedOrExported", True), ("providerWireBodyInspected", True),
+        ]:
+            changed = {**proof, key: value}
+            with self.subTest(field=key, value=value), self.assertRaises(ValueError):
+                MODULE["validate_native_witness"](changed, nonce=nonce, continuation=True)
+
+    def test_legacy_witness_still_requires_real_consent_revoke_and_reader_receipt(self):
+        nonce, continuation = self.proof()
+        proof = {"status": "NATIVE_ASSERTIONS_COMPLETED", "nonce": nonce, "model": MODULE["MODEL"],
+                 "nativeConsentGranted": True, "nativeConsentRevoked": True, "workspacePreserved": True,
+                 "credentialTypedOrExported": False, "nativeReaderReceipt": {"original": "receipt"}}
+        MODULE["validate_native_witness"](proof, nonce=nonce)
+        for key in ["nativeConsentGranted", "nativeConsentRevoked", "nativeReaderReceipt"]:
+            with self.subTest(field=key), self.assertRaises(ValueError):
+                MODULE["validate_native_witness"]({**proof, key: False}, nonce=nonce)
+        with self.assertRaises(ValueError):
+            MODULE["validate_native_witness"](continuation, nonce=nonce)
+        with self.assertRaises(ValueError):
+            MODULE["validate_native_witness"](proof, nonce=nonce, continuation=True)
+
+    def test_two_turn_journal_requires_each_actual_completion_and_no_failure(self):
+        raw = self.diagnostic()
+        MODULE["validate_continuation_diagnostic"](raw)
+        for change in ["overflow", "missing-turn", "failed-completion", "invalidated-session"]:
+            value = json.loads(raw)
+            if change == "overflow":
+                value["overflow"] = True
+            elif change == "missing-turn":
+                value["events"] = value["events"][:-4]
+            elif change == "failed-completion":
+                value["events"][-1]["flags"]["completionFailed"] = True
+            else:
+                value["events"].append({"sequence": len(value["events"]) + 1,
+                                        "stage": "sessionInvalidated", "reason": "none", "flags": {}})
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                MODULE["validate_continuation_diagnostic"](json.dumps(value).encode())
+
+    def capture_fixture(self, *, legacy_filename=False):
+        # Constructed files exercise only original collector wiring. The actual
+        # Mac container/corpus authority is explicitly doubled, never certified.
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            owned, work = base / "owned", base / "work"
+            documents = owned / "constructed-app-container" / "Documents"
+            documents.mkdir(parents=True)
+            work.mkdir()
+            nonce, proof = self.proof()
+            prefix = "otzaria-hanlin-live-" if legacy_filename else "otzaria-hanlin-live-continuation-"
+            witness = documents / (prefix + nonce + ".json")
+            witness.write_text(json.dumps(proof))
+            diagnostic = documents / (MODULE["CONNECTION_DIAGNOSTIC_PREFIX"] + nonce + ".json")
+            diagnostic.write_bytes(self.diagnostic())
+            diagnostic.chmod(0o600)
+            live = MODULE["LiveAcceptance"](self.key, continuation=True)
+            live.udid, live.nonce = "constructed-device", nonce
+            live.database_relative, live.database_sha256 = MODULE["FIXTURE_RELATIVE"], "b" * 64
+            namespace = live.capture.__func__.__globals__
+            with patch.dict(namespace, {"WORK": work}), \
+                    patch.dict(namespace, {"owned_application_root": lambda udid: owned}), \
+                    patch.dict(namespace, {"owned_fixture_database": lambda *args: (base / "fixture", base / "group")}):
+                if legacy_filename:
+                    with self.assertRaisesRegex(ValueError, "native live witness did not complete"):
+                        live.capture(live.udid, "11")
+                    self.assertIsNone(live.witness)
+                    self.assertFalse((work / "native-witness.json").exists())
+                else:
+                    live.capture(live.udid, "11")
+                    self.assertEqual(live.witness, proof)
+                    self.assertEqual((work / "native-witness.json").read_bytes(), witness.read_bytes())
+                    self.assertEqual((work / "connection-stages.json").read_bytes(), diagnostic.read_bytes())
+                    self.assertEqual(live.connection_diagnostic_status, "OBSERVED")
+
+    def test_capture_selects_original_continuation_receipt_and_two_turn_journal(self):
+        self.capture_fixture()
+
+    def test_capture_never_substitutes_the_legacy_witness_for_continuation(self):
+        self.capture_fixture(legacy_filename=True)
 
 
 if __name__ == "__main__":
