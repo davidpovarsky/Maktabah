@@ -1,0 +1,466 @@
+{
+  "at": "2026-12-04T21:40:21.262741+00:00",
+  "files": [
+    {
+      "path": "BINARY-WITNESSES.json",
+      "bytes": 803,
+      "sha256": "a7abaa82da72ac1e0fa773a9d16cc38ecae93e3393ec70dc9eb075c3415317d0"
+    },
+    {
+      "path": "CANDIDATE-STAGING01.json",
+      "bytes": 3452,
+      "sha256": "7d20a731b932f9fa459b20e4bde750c5dfae3a06f5d423e3feffdb65d57e133f"
+    },
+    {
+      "path": "OUTLINE-API-READ01.json",
+      "bytes": 680,
+      "sha256": "9e9ca246ab603f303131a06441fafd85005286b081ac26293ebf3cb879a2bb38"
+    },
+    {
+      "path": "PRE-NATIVE-FIT01.json",
+      "bytes": 697961,
+      "sha256": "7bd944bbe664cd91f59120f84a1dfd28bd5a21f2e2fccb27f6339f2321830eb7"
+    },
+    {
+      "path": "STAGING01.json",
+      "bytes": 3303,
+      "sha256": "5dc7b199f6a1c5c6d6d2ab86d2f8b2072f4baa9e61b4b8c708cccbe9a91f96d3"
+    },
+    {
+      "path": "baseline01/CASES.json",
+      "bytes": 20704,
+      "sha256": "58e9d4298bc2fdf4d4b62a29d64eb165df2797d01ec922c581861c30788942a5"
+    },
+    {
+      "path": "baseline01/COMMANDS.json",
+      "bytes": 4303,
+      "sha256": "fc6b35e3da6d1ac5a3b4071c9a7acfa37dfcd4edf819917d5e9756803a14aadb"
+    },
+    {
+      "path": "baseline01/Controls.swift",
+      "bytes": 19381,
+      "sha256": "32c7d1c5d7bdecf505eac471f2c62d55a4227e19e733778fb99688bcc5ab2ca2"
+    },
+    {
+      "path": "baseline01/EXPECTED-INVENTORY.json",
+      "bytes": 2110,
+      "sha256": "e1ad6b086a76c71b9dba8a77afcddfa80f53b404ab966b20e687b216124bc50d"
+    },
+    {
+      "path": "baseline01/INPUTS.json",
+      "bytes": 9783,
+      "sha256": "7fae07940bd8d37e75bc495accb0e5ece21d31d4d7159974fdb6b755e90f45a3"
+    },
+    {
+      "path": "baseline01/ORIGINAL-MEMBERS.json",
+      "bytes": 17601,
+      "sha256": "e506f11c548ad6e0b5fb71cd02d97266c5ea6a4e0c14433717cad9e0df107c30"
+    },
+    {
+      "path": "baseline01/OriginalComponent.swift",
+      "bytes": 14865,
+      "sha256": "2d457cac2c3bd54acba5b8f4a2f613b0fd655b4051093d69f856548a73055023"
+    },
+    {
+      "path": "baseline01/PROBE-INVERSE.json",
+      "bytes": 478,
+      "sha256": "7fe508114e844d44f8999f8a0069f6448fdc5120e1da5b1885d2bb73674524d0"
+    },
+    {
+      "path": "baseline01/RESULT.json",
+      "bytes": 845,
+      "sha256": "d2d506bbd5a421eb15188453b656c027de358e0f2e4f6a1976840cc474e389f3"
+    },
+    {
+      "path": "baseline01/SwipeRoutingComponent.app/Contents/Info.plist",
+      "bytes": 505,
+      "sha256": "471b8284590c1ac9bd27c6e9f17fa66bc9dcf96f34dfdbc2ed52e1d69a047556"
+    },
+    {
+      "path": "baseline01/SwipeRoutingComponent.app/Contents/Resources/ar.lproj/Annotation.strings",
+      "bytes": 3059,
+      "sha256": "eb418ee8b20cd0db2acd3f9a3a1b60513c8c7a50b1604741c97892a136a4f88c"
+    },
+    {
+      "path": "baseline01/SwipeRoutingComponent.app/Contents/Resources/en.lproj/Annotation.strings",
+      "bytes": 2548,
+      "sha256": "435a6e0678f900fec2a3a5c9f7f504b6aa8912362f365eb0833c8417a37716bf"
+    },
+    {
+      "path": "baseline01/SwipeRoutingComponent.app/Contents/Resources/he.lproj/Annotation.strings",
+      "bytes": 2764,
+      "sha256": "2506d584895138a25e359c6616ec4fc71b06bf89adaa3690c20e7c3445e81403"
+    },
+    {
+      "path": "baseline01/SwipeRoutingComponent.app/Contents/Resources/id.lproj/Annotation.strings",
+      "bytes": 2530,
+      "sha256": "a168a0387c8d40fc425062d1605367ba6e0d7c8ac9a09fddbf7b8308362dd32f"
+    },
+    {
+      "path": "baseline01/catalog.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline01/catalog.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline01/compile.stderr",
+      "bytes": 928,
+      "sha256": "b07e6298a890cc5b565d25577d63aa96936419e0e63415ed6a65191c088fdf41"
+    },
+    {
+      "path": "baseline01/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline01/inputs/Source/Core/Configuration/AppLogger.swift",
+      "bytes": 1513,
+      "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436"
+    },
+    {
+      "path": "baseline01/inputs/Source/Core/Configuration/ReusableFunc.swift",
+      "bytes": 13366,
+      "sha256": "3def2955693e56cd370ae3b84ec65a27bd7f720f695f7f9c15fd75ece382ef2f"
+    },
+    {
+      "path": "baseline01/inputs/Source/Core/TextProcessing/StringExt.swift",
+      "bytes": 4296,
+      "sha256": "abe131690c68119906c7f8c51cac97d9d1d0ab1bd5dec635c19a86f37132a0d6"
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Annotations/Database/AnnotationStore.swift",
+      "bytes": 16370,
+      "sha256": "ab7bf992319ce811e0b6729e8efa0982d63eab4f16eafb941430643d73afb292"
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Annotations/Models/Annotation.swift",
+      "bytes": 1580,
+      "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Annotations/Models/Annotation.xcstrings",
+      "bytes": 22965,
+      "sha256": "1dfe01236dca2623e014985336eb27bea9cacc2962fdb26c98218887ffd3a049"
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Annotations/Models/AnnotationNode.swift",
+      "bytes": 4515,
+      "sha256": "c27ace715087039f77265ea395f04fe041ce80dd87a283282cd0ad5f898b124f"
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Annotations/Models/AnnotationSortOption.swift",
+      "bytes": 405,
+      "sha256": "85a4ca3f8d64598d27e291302bae29c24e4f76b838625bdf1e272ca78355d453"
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Annotations/macOS/OutlineView/AnnotationMenu.swift",
+      "bytes": 12612,
+      "sha256": "e7b0097194135b02a24b0abfb4f91426c1cff12f15b57988e50f98e1b46deb6b"
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDataSource.swift",
+      "bytes": 13193,
+      "sha256": "6aadc7d1f2e5b097f2bfe7991e79bb6474682205f5546de0634c34a7ba3b55cc"
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDelegate.swift",
+      "bytes": 6768,
+      "sha256": "2037fd53d8cbc5ece5434b1f3fc19094b1231dd7910d3bb95fb65ba22cb632ec"
+    },
+    {
+      "path": "baseline01/inputs/Source/LibraryBackend/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "path": "baseline01/inputs/Tests/HQ/annotations/AnnotationSwipeDeleteRoutingControls.py",
+      "bytes": 42085,
+      "sha256": "61cb6248956c9b3b141b0273fc8602896450d811b2ea70b540d7082aa8165ec6"
+    },
+    {
+      "path": "baseline01/inputs/Tests/HQ/miniapps/run_saved_note_presentation_checks.py",
+      "bytes": 9057,
+      "sha256": "71a2c02054dc60ccfa8a83bb0fba82186af6703fbf3d0bdc295912280d3679d8"
+    },
+    {
+      "path": "baseline01/runtime.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline01/runtime.stdout",
+      "bytes": 21351,
+      "sha256": "055a7c6e7aa54daf971859b308941c584fe3be9c24e97879300e9b6aaddc44cb"
+    },
+    {
+      "path": "baseline01/symbols/GeneratedStringSymbols_Annotation.swift",
+      "bytes": 12025,
+      "sha256": "596a7af3bb0020797b3a1dcf8b2ec478feeea74888df617371c45bdeb5d55d0b"
+    },
+    {
+      "path": "baseline01/symbols.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline01/symbols.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline01-AFTER.json",
+      "bytes": 183,
+      "sha256": "ca4c83ee12902892a97d29037853ef252f9d41f09137068be3858fa6487fcaa3"
+    },
+    {
+      "path": "baseline01-FIT.json",
+      "bytes": 700724,
+      "sha256": "d7405d4d520a0e9bac6657cefed43e11771a06caf98cd6473c9568a6f5a23280"
+    },
+    {
+      "path": "baseline01-LAUNCH.json",
+      "bytes": 4312,
+      "sha256": "499bb0233238ff4c58bf028b8484cff481e31c6436a98824a9aa10873e4322f3"
+    },
+    {
+      "path": "baseline01-WRAPPER.json",
+      "bytes": 542,
+      "sha256": "a95dd3f51c0b3eec9118a8a2b23f3eb5319e81aa18fff6a8e53c9aea21497ef1"
+    },
+    {
+      "path": "baseline01-wrapper.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline01-wrapper.stdout",
+      "bytes": 805,
+      "sha256": "7a83c129727cddb2761db5ac3b214a12ab0768d7be070489b1875c76bb997d19"
+    },
+    {
+      "path": "candidate01/CASES.json",
+      "bytes": 20670,
+      "sha256": "726489cb1c0a6753217b2e1b744bd8a09bf0f206d8163ec696d1f7b93d8af6f2"
+    },
+    {
+      "path": "candidate01/COMMANDS.json",
+      "bytes": 4310,
+      "sha256": "139ee7b50df0f25ba38b6c6b5455fac7e8b50f7573ea902144a5820d8088b1c1"
+    },
+    {
+      "path": "candidate01/Controls.swift",
+      "bytes": 19381,
+      "sha256": "32c7d1c5d7bdecf505eac471f2c62d55a4227e19e733778fb99688bcc5ab2ca2"
+    },
+    {
+      "path": "candidate01/EXPECTED-INVENTORY.json",
+      "bytes": 2110,
+      "sha256": "e1ad6b086a76c71b9dba8a77afcddfa80f53b404ab966b20e687b216124bc50d"
+    },
+    {
+      "path": "candidate01/INPUTS.json",
+      "bytes": 9791,
+      "sha256": "9aec05aaa30a8b393c47feb574bc1f5c96672bc8e8226d731e6ace6838f8815d"
+    },
+    {
+      "path": "candidate01/ORIGINAL-MEMBERS.json",
+      "bytes": 17763,
+      "sha256": "ae9d7f222cd4dcfed5943099e980deb24927acdd3cc6a8d5d8b55806f64ac1b8"
+    },
+    {
+      "path": "candidate01/OriginalComponent.swift",
+      "bytes": 15025,
+      "sha256": "5e407d22c8db66972184ebfc8943fb7e8704f9c6c0253c563460118dfe4dc66c"
+    },
+    {
+      "path": "candidate01/PROBE-INVERSE.json",
+      "bytes": 478,
+      "sha256": "17e8196000ab654ac67f0cd35d6108acf5b21ab35455455b84739076200c5cbb"
+    },
+    {
+      "path": "candidate01/RESULT.json",
+      "bytes": 844,
+      "sha256": "791baca8230cc6c12c945eb3c5e8b818e3ff7b6479c52af95dfbdd0a1b9be1f5"
+    },
+    {
+      "path": "candidate01/SwipeRoutingComponent.app/Contents/Info.plist",
+      "bytes": 505,
+      "sha256": "471b8284590c1ac9bd27c6e9f17fa66bc9dcf96f34dfdbc2ed52e1d69a047556"
+    },
+    {
+      "path": "candidate01/SwipeRoutingComponent.app/Contents/Resources/ar.lproj/Annotation.strings",
+      "bytes": 3059,
+      "sha256": "eb418ee8b20cd0db2acd3f9a3a1b60513c8c7a50b1604741c97892a136a4f88c"
+    },
+    {
+      "path": "candidate01/SwipeRoutingComponent.app/Contents/Resources/en.lproj/Annotation.strings",
+      "bytes": 2548,
+      "sha256": "435a6e0678f900fec2a3a5c9f7f504b6aa8912362f365eb0833c8417a37716bf"
+    },
+    {
+      "path": "candidate01/SwipeRoutingComponent.app/Contents/Resources/he.lproj/Annotation.strings",
+      "bytes": 2764,
+      "sha256": "2506d584895138a25e359c6616ec4fc71b06bf89adaa3690c20e7c3445e81403"
+    },
+    {
+      "path": "candidate01/SwipeRoutingComponent.app/Contents/Resources/id.lproj/Annotation.strings",
+      "bytes": 2530,
+      "sha256": "a168a0387c8d40fc425062d1605367ba6e0d7c8ac9a09fddbf7b8308362dd32f"
+    },
+    {
+      "path": "candidate01/catalog.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate01/catalog.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate01/compile.stderr",
+      "bytes": 929,
+      "sha256": "7be09cf273356e6c0c095a61c6cd4a6c0721e903f8b73a066fba3298441c8e76"
+    },
+    {
+      "path": "candidate01/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate01/inputs/Source/Core/Configuration/AppLogger.swift",
+      "bytes": 1513,
+      "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436"
+    },
+    {
+      "path": "candidate01/inputs/Source/Core/Configuration/ReusableFunc.swift",
+      "bytes": 13366,
+      "sha256": "3def2955693e56cd370ae3b84ec65a27bd7f720f695f7f9c15fd75ece382ef2f"
+    },
+    {
+      "path": "candidate01/inputs/Source/Core/TextProcessing/StringExt.swift",
+      "bytes": 4296,
+      "sha256": "abe131690c68119906c7f8c51cac97d9d1d0ab1bd5dec635c19a86f37132a0d6"
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Annotations/Database/AnnotationStore.swift",
+      "bytes": 16370,
+      "sha256": "ab7bf992319ce811e0b6729e8efa0982d63eab4f16eafb941430643d73afb292"
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Annotations/Models/Annotation.swift",
+      "bytes": 1580,
+      "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Annotations/Models/Annotation.xcstrings",
+      "bytes": 22965,
+      "sha256": "1dfe01236dca2623e014985336eb27bea9cacc2962fdb26c98218887ffd3a049"
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Annotations/Models/AnnotationNode.swift",
+      "bytes": 4515,
+      "sha256": "c27ace715087039f77265ea395f04fe041ce80dd87a283282cd0ad5f898b124f"
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Annotations/Models/AnnotationSortOption.swift",
+      "bytes": 405,
+      "sha256": "85a4ca3f8d64598d27e291302bae29c24e4f76b838625bdf1e272ca78355d453"
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Annotations/macOS/OutlineView/AnnotationMenu.swift",
+      "bytes": 12612,
+      "sha256": "e7b0097194135b02a24b0abfb4f91426c1cff12f15b57988e50f98e1b46deb6b"
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDataSource.swift",
+      "bytes": 13193,
+      "sha256": "6aadc7d1f2e5b097f2bfe7991e79bb6474682205f5546de0634c34a7ba3b55cc"
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDelegate.swift",
+      "bytes": 6928,
+      "sha256": "cae7a843ca52db9b52f9c4e87352287e655c027254c89fc9a13db745feaee3b7"
+    },
+    {
+      "path": "candidate01/inputs/Source/LibraryBackend/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "path": "candidate01/inputs/Tests/HQ/annotations/AnnotationSwipeDeleteRoutingControls.py",
+      "bytes": 42085,
+      "sha256": "61cb6248956c9b3b141b0273fc8602896450d811b2ea70b540d7082aa8165ec6"
+    },
+    {
+      "path": "candidate01/inputs/Tests/HQ/miniapps/run_saved_note_presentation_checks.py",
+      "bytes": 9057,
+      "sha256": "71a2c02054dc60ccfa8a83bb0fba82186af6703fbf3d0bdc295912280d3679d8"
+    },
+    {
+      "path": "candidate01/runtime.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate01/runtime.stdout",
+      "bytes": 21317,
+      "sha256": "f7e89abc359cac94ec2afc9600dfc692374a3db7ce7e52416397cef1360efad7"
+    },
+    {
+      "path": "candidate01/symbols/GeneratedStringSymbols_Annotation.swift",
+      "bytes": 12025,
+      "sha256": "596a7af3bb0020797b3a1dcf8b2ec478feeea74888df617371c45bdeb5d55d0b"
+    },
+    {
+      "path": "candidate01/symbols.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate01/symbols.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate01-AFTER.json",
+      "bytes": 183,
+      "sha256": "cc5bbc0992d590e4e30bb2dc1e5a9feb19ee114171c80091b3c68051c2bdbbc9"
+    },
+    {
+      "path": "candidate01-FIT.json",
+      "bytes": 700906,
+      "sha256": "c926017f589b5e4aa33f8f030c89e2ba60309697e7443a0598ee34b207781d3b"
+    },
+    {
+      "path": "candidate01-LAUNCH.json",
+      "bytes": 4316,
+      "sha256": "bbf09615b872180c3d2a1db9b4f0a4f0e7166391562236b81be1b640e5a5df7d"
+    },
+    {
+      "path": "candidate01-WRAPPER.json",
+      "bytes": 537,
+      "sha256": "66bc58a0f3cf38305b1da1fa70a602a9add9719761f7126613d7244bdba6a37d"
+    },
+    {
+      "path": "candidate01-wrapper.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate01-wrapper.stdout",
+      "bytes": 804,
+      "sha256": "612eb4659e6728ba3853d1a0807ab9854c1cfd7b428a059069414e82765cd308"
+    },
+    {
+      "path": "launch_swipe_component.py",
+      "bytes": 16580,
+      "sha256": "05a12114dd76f8962d568e174dcf4dcf5b5a1741cf0173c212fee64cc48abcdb"
+    }
+  ],
+  "qualification": "Final actual original baseline01/candidate01 immutable raw pair; excludes executables and compiler caches, retains their binary witnesses."
+}

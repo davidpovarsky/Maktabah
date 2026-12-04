@@ -135,6 +135,8 @@ extension AnnotationOutlineDataSource: NSOutlineViewDelegate, NSTableViewDelegat
 
         let deleteAction = NSTableViewRowAction(style: .destructive, title: "Delete".localized) { [weak self] _, _ in
             guard let self else { return }
+            let previousRepresentedObject = deleteMenuItem.representedObject
+            defer { deleteMenuItem.representedObject = previousRepresentedObject }
             deleteMenuItem.representedObject = row
             deleteItem(deleteMenuItem)
         }

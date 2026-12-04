@@ -1,0 +1,129 @@
+{
+  "at": "2026-12-04T21:48:14.505220+00:00",
+  "base": "9d7aa7a6f11d75a425c47ccc6262e1dc4ba1b5c1",
+  "branch": "otz/completion-annotation-swipe-context-20261204",
+  "product": {
+    "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDelegate.swift",
+    "before_sha256": "2037fd53d8cbc5ece5434b1f3fc19094b1231dd7910d3bb95fb65ba22cb632ec",
+    "after_sha256": "cae7a843ca52db9b52f9c4e87352287e655c027254c89fc9a13db745feaee3b7",
+    "exact_two_line_inverse": true
+  },
+  "scope": "Two save/defer lines in the existing trailing swipe closure only",
+  "original_upstream": {
+    "commit": "4203de5fd77beb119e5826e039be1a61325f7be0",
+    "delegate_blob": "b6cb824c9f60ce418a6d8c74936c2fe6f82ccf9f",
+    "finding": "Same original unscoped representedObject assignment; this is a minimal local correction, not a claimed upstream backport"
+  },
+  "preserved_original_inputs": [
+    {
+      "path": "Source/Features/Annotations/Models/Annotation.swift",
+      "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7",
+      "blob": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+      "role": "whole-original-compiled"
+    },
+    {
+      "path": "Source/Features/Annotations/Models/AnnotationNode.swift",
+      "sha256": "c27ace715087039f77265ea395f04fe041ce80dd87a283282cd0ad5f898b124f",
+      "blob": "68216fa61ff01cb6aff9a0ddf7216b21c7156b23",
+      "role": "whole-original-compiled"
+    },
+    {
+      "path": "Source/Features/Annotations/Models/AnnotationSortOption.swift",
+      "sha256": "85a4ca3f8d64598d27e291302bae29c24e4f76b838625bdf1e272ca78355d453",
+      "blob": "376c4a751cfa537fb157596f01fab8ef67fb7d95",
+      "role": "whole-original-compiled"
+    },
+    {
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "blob": "99449ab86273bbf6e9f128bf0f5e64f4bafd0821",
+      "role": "whole-original-compiled"
+    },
+    {
+      "path": "Source/Core/Configuration/AppLogger.swift",
+      "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436",
+      "blob": "64a597b7d900c8f2c7c80eadf7850f1dcece685f",
+      "role": "whole-original-compiled"
+    },
+    {
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationMenu.swift",
+      "sha256": "e7b0097194135b02a24b0abfb4f91426c1cff12f15b57988e50f98e1b46deb6b",
+      "blob": "4789c210d9f22ee01ffcba61a99b3ff6c1bfc37c",
+      "role": "original-member-or-read-only-reference"
+    },
+    {
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDataSource.swift",
+      "sha256": "6aadc7d1f2e5b097f2bfe7991e79bb6474682205f5546de0634c34a7ba3b55cc",
+      "blob": "176cae492410d7ccff8e7f22e441456b3c1b3a4a",
+      "role": "original-member-or-read-only-reference"
+    },
+    {
+      "path": "Source/Core/Configuration/ReusableFunc.swift",
+      "sha256": "3def2955693e56cd370ae3b84ec65a27bd7f720f695f7f9c15fd75ece382ef2f",
+      "blob": "90e00238d741449411c28b840df71b9202eea5aa",
+      "role": "original-member-or-read-only-reference"
+    },
+    {
+      "path": "Source/Core/TextProcessing/StringExt.swift",
+      "sha256": "abe131690c68119906c7f8c51cac97d9d1d0ab1bd5dec635c19a86f37132a0d6",
+      "blob": "b859125ebc4f805bebb2e0446933dfb44c7d2bc4",
+      "role": "original-member-or-read-only-reference"
+    },
+    {
+      "path": "Source/Features/Annotations/Database/AnnotationStore.swift",
+      "sha256": "ab7bf992319ce811e0b6729e8efa0982d63eab4f16eafb941430643d73afb292",
+      "blob": "8f3445c38848c85d99d86428d0a4055ad01374d1",
+      "role": "original-member-or-read-only-reference"
+    },
+    {
+      "path": "Tests/HQ/miniapps/run_saved_note_presentation_checks.py",
+      "sha256": "71a2c02054dc60ccfa8a83bb0fba82186af6703fbf3d0bdc295912280d3679d8",
+      "blob": "ccc91824290837f710295dc500c70b7b88f71160",
+      "role": "original-member-or-read-only-reference"
+    },
+    {
+      "path": "Source/Features/Annotations/Models/Annotation.xcstrings",
+      "sha256": "1dfe01236dca2623e014985336eb27bea9cacc2962fdb26c98218887ffd3a049",
+      "blob": "cd0b43c1a0264b3692c09f10ec33e2c0a5611244",
+      "role": "catalog"
+    }
+  ],
+  "runner": {
+    "path": "Tests/HQ/annotations/AnnotationSwipeDeleteRoutingControls.py",
+    "sha256": "61cb6248956c9b3b141b0273fc8602896450d811b2ea70b540d7082aa8165ec6"
+  },
+  "controller_sha256": "05a12114dd76f8962d568e174dcf4dcf5b5a1741cf0173c212fee64cc48abcdb",
+  "pair_sha256": "95b3e854c3959b2e17f3254c925130fa4a6160644ec47156877ead699e96ed94",
+  "all_other_product_bytes_exact": true,
+  "source_change_additions": 2,
+  "source_change_deletions": 0,
+  "original_synchronous_contract": "Swipe sets temporary row context; original deleteItem synchronously captures target nodes and completes Store-boundary loop before returning. Restore exact prior Any? payload, never clear an unrelated prior object.",
+  "current_scope_ownership": "Exact original owner/Asana/direct-HB/physical/index/ref gates accepted by parent allocation925f4954; errors and119 protected identities retained without interpreting them as release.",
+  "native_acceptance_boundary": [
+    "Five whole original model/logger sources and 24 original members plus two declarations in an explicit class shell.",
+    "Only the test-copy row-action constructor name changes; exact inverse is retained, original handler executes on the main actor and returns a genuine native row action.",
+    "Real unmounted outline selection/rows and shared menu object; direct original handler and deleteItem invocation. No native gesture or NSApplication action dispatch claim.",
+    "Original Store is reference-only. Request/error endpoints and between-command tree refresh are explicitly memory-only; no DB, CloudKit, editor, rendered cells or full-App acceptance.",
+    "Native resources and symbols are generated from the unchanged original Annotation catalog. No new catalog or localization acceptance is claimed.",
+    "Actual host/compiler/SDK/environment are bound; Apple framework binaries are not separately hashed."
+  ],
+  "warnings_retained": {
+    "raw": [
+      {
+        "phase": "baseline01",
+        "bytes": 928,
+        "sha256": "b07e6298a890cc5b565d25577d63aa96936419e0e63415ed6a65191c088fdf41"
+      },
+      {
+        "phase": "candidate01",
+        "bytes": 929,
+        "sha256": "7be09cf273356e6c0c095a61c6cd4a6c0721e903f8b73a066fba3298441c8e76"
+      }
+    ],
+    "normalized_sha256": "b56d99bdf4fc95d4363ad816206eb0e1b963d21fb04f33af684e320f140bc0e2",
+    "only_phase_path_differs": true,
+    "runtime_stderr_empty_both": true,
+    "meaning": "Unchanged test-only weakOwner declaration warning; no fixture cleanup or rerun."
+  },
+  "no_additional_native_run": true
+}

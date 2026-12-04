@@ -1,0 +1,30 @@
+{
+  "at": "2026-12-04T21:49:24.717429+00:00",
+  "checks": {
+    "product_and_test": {
+      "argv": [
+        "diff",
+        "--cached",
+        "--check",
+        "--",
+        "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDelegate.swift",
+        "Tests/HQ/annotations/AnnotationSwipeDeleteRoutingControls.py"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "whole_staged_before_record": {
+      "argv": [
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "exit": 2,
+      "stdout": "docs/hq-integration/20261204-annotation-swipe-context/PRODUCT.patch:6: trailing whitespace.\n+ \n",
+      "stderr": ""
+    }
+  },
+  "qualification": "Actual product and frozen test are whitespace-clean. Whole staged diagnostics, if present, are retained verbatim raw PRODUCT.patch context; no raw evidence was reformatted.",
+  "native_replay": false
+}
