@@ -62,13 +62,26 @@ extension AnnotationsVC {
     }
 
     @IBAction func saveRTFToFile(_ sender: Any?) {
+        let selectedNodes = selectedOrEffectiveNodes()
+        let selectedNodeIDs = Set(selectedNodes.map { ObjectIdentifier($0) })
+        let nodes = selectedNodes.filter { node in
+            var parent = outlineView.parent(forItem: node) as? AnnotationNode
+            while let ancestor = parent {
+                if selectedNodeIDs.contains(ObjectIdentifier(ancestor)) {
+                    return false
+                }
+                parent = outlineView.parent(forItem: ancestor) as? AnnotationNode
+            }
+            return true
+        }
+        guard !nodes.isEmpty, let data = dataSource.exportToRTF(nodes: nodes) else { return }
+
         let savePanel = NSSavePanel()
         savePanel.allowedContentTypes = [.rtf]
         savePanel.nameFieldStringValue = "Exported_Annotations.rtf"
 
         savePanel.begin { [weak self] response in
-            guard let self, response == .OK, let url = savePanel.url else { return }
-            guard let data = dataSource.exportToRTF() else { return }
+            guard self != nil, response == .OK, let url = savePanel.url else { return }
             do {
                 try data.write(to: url)
                 Logger.annotations.debug("Berhasil ekspor ke: \(url.path, privacy: .public)")

@@ -1,0 +1,12 @@
+{
+  "base": "bf89cdb31924da02a2ccf4d1425bb77eb5252eee",
+  "path": "Source/Features/Annotations/macOS/AnVC+Share.swift",
+  "pre_sha256": "4c22f79d40d06e7ba0aa902541c47527eb6d93d0859a17d4bf0077495d320a01",
+  "post_sha256": "f890df2d9e015c41a960cc9c131f5345f7d842b01acb5203493d8cba9db6b64a",
+  "pre_action_sha256": "3c38beb06456ad016bcadc23b3f63521156769ad6eb14620a30e1a911d0d30d8",
+  "post_action_sha256": "99ca0c506f25fb7742bb5f1cf17132328db40e4cc389835702dee80c9354f56e",
+  "inverse_whole_file_exact": true,
+  "unchanged_selection_JSON_import_members": true,
+  "diff": "diff --git a/Source/Features/Annotations/macOS/AnVC+Share.swift b/Source/Features/Annotations/macOS/AnVC+Share.swift\nindex d4f6272..41a580b 100644\n--- a/Source/Features/Annotations/macOS/AnVC+Share.swift\n+++ b/Source/Features/Annotations/macOS/AnVC+Share.swift\n@@ -62,13 +62,26 @@ extension AnnotationsVC {\n     }\n \n     @IBAction func saveRTFToFile(_ sender: Any?) {\n+        let selectedNodes = selectedOrEffectiveNodes()\n+        let selectedNodeIDs = Set(selectedNodes.map { ObjectIdentifier($0) })\n+        let nodes = selectedNodes.filter { node in\n+            var parent = outlineView.parent(forItem: node) as? AnnotationNode\n+            while let ancestor = parent {\n+                if selectedNodeIDs.contains(ObjectIdentifier(ancestor)) {\n+                    return false\n+                }\n+                parent = outlineView.parent(forItem: ancestor) as? AnnotationNode\n+            }\n+            return true\n+        }\n+        guard !nodes.isEmpty, let data = dataSource.exportToRTF(nodes: nodes) else { return }\n+\n         let savePanel = NSSavePanel()\n         savePanel.allowedContentTypes = [.rtf]\n         savePanel.nameFieldStringValue = \"Exported_Annotations.rtf\"\n \n         savePanel.begin { [weak self] response in\n-            guard let self, response == .OK, let url = savePanel.url else { return }\n-            guard let data = dataSource.exportToRTF() else { return }\n+            guard self != nil, response == .OK, let url = savePanel.url else { return }\n             do {\n                 try data.write(to: url)\n                 Logger.annotations.debug(\"Berhasil ekspor ke: \\(url.path, privacy: .public)\")\n",
+  "status": " M Source/Features/Annotations/macOS/AnVC+Share.swift\n?? Tests/AnnotationRTFSelection/\n"
+}

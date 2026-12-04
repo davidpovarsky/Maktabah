@@ -1,0 +1,178 @@
+{
+  "at": "2026-12-04T09:21:10.322045+00:00",
+  "base": "bf89cdb31924da02a2ccf4d1425bb77eb5252eee",
+  "input_count": 16,
+  "changed": [
+    "Source/Features/Annotations/macOS/AnVC+Share.swift"
+  ],
+  "unchanged_input_count": 15,
+  "bindings": [
+    {
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationRTFExporter.swift",
+      "baseline_sha256": "19de11c2e4d3b6369af042969b88e4a6c0caf79adad16181927052a019ec4702",
+      "candidate_sha256": "19de11c2e4d3b6369af042969b88e4a6c0caf79adad16181927052a019ec4702",
+      "candidate_matches_worktree": true,
+      "baseline_matches_base_git": true
+    },
+    {
+      "path": "Source/Features/Annotations/Models/Annotation.swift",
+      "baseline_sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7",
+      "candidate_sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7",
+      "candidate_matches_worktree": true,
+      "baseline_matches_base_git": true
+    },
+    {
+      "path": "Source/Features/Annotations/Models/AnnotationNode.swift",
+      "baseline_sha256": "c27ace715087039f77265ea395f04fe041ce80dd87a283282cd0ad5f898b124f",
+      "candidate_sha256": "c27ace715087039f77265ea395f04fe041ce80dd87a283282cd0ad5f898b124f",
+      "candidate_matches_worktree": true,
+      "baseline_matches_base_git": true
+    },
+    {
+      "path": "Source/LibraryBackend/Annotations/Annotation+LibraryResolution.swift",
+      "baseline_sha256": "58f3be9e7e1d5b9291236bbda7dd51c6aaac47664816e7c9d784833830862f55",
+      "candidate_sha256": "58f3be9e7e1d5b9291236bbda7dd51c6aaac47664816e7c9d784833830862f55",
+      "candidate_matches_worktree": true,
+      "baseline_matches_base_git": true
+    },
+    {
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "baseline_sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "candidate_sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "candidate_matches_worktree": true,
+      "baseline_matches_base_git": true
+    },
+    {
+      "path": "Source/Extensions/Date+Formatting.swift",
+      "baseline_sha256": "d415bd98ff4e683c052b260a678616a1056360fb0950ea8602866bb58d9181c6",
+      "candidate_sha256": "d415bd98ff4e683c052b260a678616a1056360fb0950ea8602866bb58d9181c6",
+      "candidate_matches_worktree": true,
+      "baseline_matches_base_git": true
+    },
+    {
+      "path": "Source/Extensions/PlatformColor+Hex.swift",
+      "baseline_sha256": "3ba047ea1d78e5293b3856f755b522bdacdfca90e7797e0644c06f5584b1dc06",
+      "candidate_sha256": "3ba047ea1d78e5293b3856f755b522bdacdfca90e7797e0644c06f5584b1dc06",
+      "candidate_matches_worktree": true,
+      "baseline_matches_base_git": true
+    },
+    {
+      "path": "Source/Features/Annotations/macOS/AnVC+Share.swift",
+      "baseline_sha256": "4c22f79d40d06e7ba0aa902541c47527eb6d93d0859a17d4bf0077495d320a01",
+      "candidate_sha256": "f890df2d9e015c41a960cc9c131f5345f7d842b01acb5203493d8cba9db6b64a",
+      "candidate_matches_worktree": true,
+      "baseline_matches_base_git": true
+    },
+    {
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationMenu.swift",
+      "baseline_sha256": "e7b0097194135b02a24b0abfb4f91426c1cff12f15b57988e50f98e1b46deb6b",
+      "candidate_sha256": "e7b0097194135b02a24b0abfb4f91426c1cff12f15b57988e50f98e1b46deb6b",
+      "candidate_matches_worktree": true,
+      "baseline_matches_base_git": true
+    },
+    {
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDataSource.swift",
+      "baseline_sha256": "6aadc7d1f2e5b097f2bfe7991e79bb6474682205f5546de0634c34a7ba3b55cc",
+      "candidate_sha256": "6aadc7d1f2e5b097f2bfe7991e79bb6474682205f5546de0634c34a7ba3b55cc",
+      "candidate_matches_worktree": true,
+      "baseline_matches_base_git": true
+    },
+    {
+      "path": "Source/Features/Annotations/macOS/AnnotationsVC.swift",
+      "baseline_sha256": "3e9af65e057ef476d45bb09dbb846107387b62cf7369480703dd538b9a1000bb",
+      "candidate_sha256": "3e9af65e057ef476d45bb09dbb846107387b62cf7369480703dd538b9a1000bb",
+      "candidate_matches_worktree": true,
+      "baseline_matches_base_git": true
+    },
+    {
+      "path": "Source/Features/Annotations/Models/Annotation.xcstrings",
+      "baseline_sha256": "1dfe01236dca2623e014985336eb27bea9cacc2962fdb26c98218887ffd3a049",
+      "candidate_sha256": "1dfe01236dca2623e014985336eb27bea9cacc2962fdb26c98218887ffd3a049",
+      "candidate_matches_worktree": true,
+      "baseline_matches_base_git": true
+    },
+    {
+      "path": "Tests/AnnotationRTFSelection/ComponentBoundaries.swift",
+      "baseline_sha256": "9d0360c91230f31eaff827eeb0fbf6234fbb53af2aabbb8bb36ac377d8345674",
+      "candidate_sha256": "9d0360c91230f31eaff827eeb0fbf6234fbb53af2aabbb8bb36ac377d8345674",
+      "candidate_matches_worktree": true,
+      "baseline_matches_base_git": false
+    },
+    {
+      "path": "Tests/AnnotationRTFSelection/MetadataBoundaries.swift",
+      "baseline_sha256": "fbfefae6a66d16e588624f606a3eef4e56d57d8801defcb04fdcb39e6127b7cb",
+      "candidate_sha256": "fbfefae6a66d16e588624f606a3eef4e56d57d8801defcb04fdcb39e6127b7cb",
+      "candidate_matches_worktree": true,
+      "baseline_matches_base_git": false
+    },
+    {
+      "path": "Tests/AnnotationRTFSelection/Cases.swift",
+      "baseline_sha256": "4fa6a8336cd97f18ae44bdc3dbf5b5e7c2acdb7b57154ad0980ceca853a52943",
+      "candidate_sha256": "4fa6a8336cd97f18ae44bdc3dbf5b5e7c2acdb7b57154ad0980ceca853a52943",
+      "candidate_matches_worktree": true,
+      "baseline_matches_base_git": false
+    },
+    {
+      "path": "Tests/AnnotationRTFSelection/run.py",
+      "baseline_sha256": "f78c229c6e89e362816f3904658a3b28154d0c54dbffffaa68c7d749d9faa4b1",
+      "candidate_sha256": "f78c229c6e89e362816f3904658a3b28154d0c54dbffffaa68c7d749d9faa4b1",
+      "candidate_matches_worktree": true,
+      "baseline_matches_base_git": false
+    }
+  ],
+  "case_names_identical": true,
+  "case_count": 139,
+  "baseline_counts": {
+    "passed": 110,
+    "failed": 29
+  },
+  "candidate_counts": {
+    "passed": 139,
+    "failed": 0
+  },
+  "extraction_count": 6,
+  "changed_extractions": [
+    "    @IBAction func saveRTFToFile(_ sender: Any?) {"
+  ],
+  "toolchain": {
+    "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+    "xcode": "Xcode 27.0\nBuild version 27A266a",
+    "macOS": "27.0",
+    "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+    "target": "arm64-apple-macosx15.0",
+    "jobs": 1,
+    "swift_invocation": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    "swift_binary_sha256": "84b410d8143298f90ab0b721d488dab90e2fdbf23577ae6186162832a1155cb7"
+  },
+  "same_host": true,
+  "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "diagnostics": {
+    "symbols_and_runtime_empty": true,
+    "same_test_only_weak_var_warning": true,
+    "normalization": "Only the own baseline01/candidate01 path in diagnostic text was normalized for comparison. Raw bytes retained."
+  },
+  "receipts": {
+    "baseline01": {
+      "MANIFEST.json": "cab01b1bd397a2130122801d03f826a12b5143a189a1a4505eb89a91ffbb8d18",
+      "RESULT.json": "389a51991f391190fc04f4d44340801d7eb4939d4853ed8e5b3f97cfcbb46fa0",
+      "EXTRACTIONS.json": "a632d63dfde13fcb6bf7b7b0d0b1ff85ec045e430bf41aa54de54496683d381d",
+      "run.stdout": "bb192b9432e32a61b3e48e3ee188eb8fa117aace9af7a3e693b9459b6896bd76",
+      "compile.stderr": "e5a71d916c8c73a6ef6f830510860905d9808218ee1f539bcc283b284b230b21"
+    },
+    "candidate01": {
+      "MANIFEST.json": "e14d2226d8bae9e9bbb25a74bedf13d413bd6499b0604d155e95f83f4444b4bc",
+      "RESULT.json": "7522768b40c6787dfc037ce115b9784e21d85c41c551e552552cbca4569621a4",
+      "EXTRACTIONS.json": "14dee266641c9c3b1a8db753abde5deac31835940d09488dac7b74de86905753",
+      "run.stdout": "f042a082a6a7445cf6c0e1efd2c46772dfbec92d839b217e35030b83ea82f471",
+      "compile.stderr": "8c7736b462c7e6fc0c5c393ee2e8be1de46f84246567755223bbcb11c1bcdb5c"
+    }
+  },
+  "limits": [
+    "Seven complete original model/resolver/exporter files plus actual catalog-generated symbols.",
+    "Six byte-exact original selected action/export/outline data-source members in declared class shells.",
+    "Native NSOutlineView selection and parent identity, native RTF serialization/decode and real own temporary file writes.",
+    "The save dialog is unmounted and its completion is controlled; metadata is read-only fixture input.",
+    "No store/database/import, package resolution, SDK, App or OS-dialog journey. No previous32-case cohort rerun.",
+    "The warning belongs only to the fixture weak observation variable; both compilers exit0 and same139 rows execute."
+  ]
+}

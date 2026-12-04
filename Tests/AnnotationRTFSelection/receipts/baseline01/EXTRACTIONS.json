@@ -1,0 +1,44 @@
+[
+  {
+    "path": "Source/Features/Annotations/macOS/AnVC+Share.swift",
+    "marker": "    func selectedOrEffectiveNodes() -> [AnnotationNode] {",
+    "sha256": "74b19c46fee701231a71991dceb4dfa74957ff57b70d4fc3c6d90682e354202d",
+    "bytes": 467,
+    "source_sha256": "4c22f79d40d06e7ba0aa902541c47527eb6d93d0859a17d4bf0077495d320a01"
+  },
+  {
+    "path": "Source/Features/Annotations/macOS/AnVC+Share.swift",
+    "marker": "    @IBAction func saveRTFToFile(_ sender: Any?) {",
+    "sha256": "3c38beb06456ad016bcadc23b3f63521156769ad6eb14620a30e1a911d0d30d8",
+    "bytes": 704,
+    "source_sha256": "4c22f79d40d06e7ba0aa902541c47527eb6d93d0859a17d4bf0077495d320a01"
+  },
+  {
+    "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationMenu.swift",
+    "marker": "    func exportToRTF(nodes: [AnnotationNode]? = nil) -> Data? {",
+    "sha256": "28d5b01eaf6770c2f50f62f8fb6db0da018fbdfa1dc6558fc55745f290bfb191",
+    "bytes": 424,
+    "source_sha256": "e7b0097194135b02a24b0abfb4f91426c1cff12f15b57988e50f98e1b46deb6b"
+  },
+  {
+    "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDataSource.swift",
+    "marker": "    func outlineView(_ outlineView: NSOutlineView, numberOfChildrenOfItem item: Any?) -> Int {",
+    "sha256": "3a21134eab5a00a8db1646c5a15285f65eaf4a1dc94459c810fcd576b9ac9268",
+    "bytes": 298,
+    "source_sha256": "6aadc7d1f2e5b097f2bfe7991e79bb6474682205f5546de0634c34a7ba3b55cc"
+  },
+  {
+    "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDataSource.swift",
+    "marker": "    func outlineView(_ outlineView: NSOutlineView, isItemExpandable item: Any) -> Bool {",
+    "sha256": "9222fb0786d4125c49903a79f1d5da33caf41c61c85565b5a17429cf31c9785f",
+    "bytes": 215,
+    "source_sha256": "6aadc7d1f2e5b097f2bfe7991e79bb6474682205f5546de0634c34a7ba3b55cc"
+  },
+  {
+    "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDataSource.swift",
+    "marker": "    func outlineView(_ outlineView: NSOutlineView, child index: Int, ofItem item: Any?) -> Any {",
+    "sha256": "08e7cce079ac99441d51c410911ad7d6f43abef4fe3d768494f07e1e17a4ca67",
+    "bytes": 330,
+    "source_sha256": "6aadc7d1f2e5b097f2bfe7991e79bb6474682205f5546de0634c34a7ba3b55cc"
+  }
+]

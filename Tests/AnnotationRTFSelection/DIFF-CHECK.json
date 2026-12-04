@@ -1,0 +1,9 @@
+{
+  "whole_staged_command": "git diff --cached --check",
+  "whole_staged_exit": 2,
+  "whole_staged_stdout": "Tests/AnnotationRTFSelection/MetadataBoundaries.swift:41: new blank line at EOF.\nTests/AnnotationRTFSelection/receipts/baseline01/generated/GeneratedStringSymbols_Annotation.swift:1: trailing whitespace.\n+// \nTests/AnnotationRTFSelection/receipts/baseline01/generated/GeneratedStringSymbols_Annotation.swift:4: trailing whitespace.\n+// \nTests/AnnotationRTFSelection/receipts/baseline01/inputs/Tests/AnnotationRTFSelection/MetadataBoundaries.swift:41: new blank line at EOF.\nTests/AnnotationRTFSelection/receipts/candidate01/generated/GeneratedStringSymbols_Annotation.swift:1: trailing whitespace.\n+// \nTests/AnnotationRTFSelection/receipts/candidate01/generated/GeneratedStringSymbols_Annotation.swift:4: trailing whitespace.\n+// \nTests/AnnotationRTFSelection/receipts/candidate01/inputs/Tests/AnnotationRTFSelection/MetadataBoundaries.swift:41: new blank line at EOF.\nTests/AnnotationRTFSelection/receipts/launcher-baseline01.stderr:1: trailing whitespace.\n+swift-driver version: 1.168.6 \nTests/AnnotationRTFSelection/receipts/launcher-candidate01.stderr:1: trailing whitespace.\n+swift-driver version: 1.168.6 \n",
+  "whole_staged_stderr": "",
+  "product_command": "git diff --cached --check -- Source/Features/Annotations/macOS/AnVC+Share.swift",
+  "product_exit": 0,
+  "qualification": "Raw native generated symbols, compiler-driver output and the exact executed metadata fixture bytes remain verbatim. These formatting diagnostics are not represented as a clean whole-tree whitespace check. No test/source input was rewritten or rerun."
+}

@@ -1,0 +1,60 @@
+{
+  "label": "baseline01",
+  "symbols_exit": 0,
+  "manifest_sha256": "cab01b1bd397a2130122801d03f826a12b5143a189a1a4505eb89a91ffbb8d18",
+  "state": "EXECUTED_FAIL",
+  "compile_exit": 0,
+  "run_exit": 1,
+  "executable_sha256": "ac338f94f7796cdc6c8d24227f66d2577f32bd4f361ca629cd70ae2990d0831d",
+  "passed": 110,
+  "failed": 29,
+  "check_count": 139,
+  "failed_checks": [
+    "two-notes.context-0",
+    "two-notes.outline-order",
+    "two-books.context-0",
+    "two-books.context-1",
+    "two-books.HEADER-ALPHA",
+    "two-books.outline-order",
+    "ancestor-and-child.context-0",
+    "ancestor-and-child.context-1",
+    "ancestor-and-child.HEADER-ALPHA",
+    "ancestor-and-child.outline-order",
+    "select-all.context-0",
+    "select-all.context-1",
+    "select-all.context-2",
+    "select-all.HEADER-ALPHA",
+    "select-all.HEADER-BETA",
+    "select-all.outline-order",
+    "distinct-tag-groups.context-0",
+    "distinct-tag-groups.HEADER-TAG-ONE",
+    "distinct-tag-groups.outline-order",
+    "noncontiguous-order.context-1",
+    "noncontiguous-order.outline-order",
+    "deselected-after-command.file-written",
+    "deselected-after-command.actual-rtf-decode",
+    "deselected-after-command.context-0",
+    "deselected-after-command.context-1",
+    "deselected-after-command.outline-order",
+    "selection-changed-after-command.context-0",
+    "selection-changed-after-command.context-3",
+    "selection-changed-after-command.outline-order"
+  ],
+  "wrapper_exit": 1,
+  "seconds": 8.19,
+  "diagnostics": {
+    "run.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "symbols.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compile.stderr": {
+      "bytes": 884,
+      "sha256": "e5a71d916c8c73a6ef6f830510860905d9808218ee1f539bcc283b284b230b21"
+    }
+  },
+  "retained_inputs_unchanged": true
+}

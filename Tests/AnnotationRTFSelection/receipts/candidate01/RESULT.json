@@ -1,0 +1,30 @@
+{
+  "label": "candidate01",
+  "symbols_exit": 0,
+  "manifest_sha256": "e14d2226d8bae9e9bbb25a74bedf13d413bd6499b0604d155e95f83f4444b4bc",
+  "state": "EXECUTED_PASS",
+  "compile_exit": 0,
+  "run_exit": 0,
+  "executable_sha256": "fe23d3c964f5866b8b103aab48fb1d87ac7bf59f1d3d3a3399747713f875e462",
+  "passed": 139,
+  "failed": 0,
+  "check_count": 139,
+  "failed_checks": [],
+  "wrapper_exit": 0,
+  "seconds": 8.556,
+  "diagnostics": {
+    "run.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "symbols.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compile.stderr": {
+      "bytes": 885,
+      "sha256": "8c7736b462c7e6fc0c5c393ee2e8be1de46f84246567755223bbcb11c1bcdb5c"
+    }
+  },
+  "retained_inputs_unchanged": true
+}
