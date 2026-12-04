@@ -197,6 +197,42 @@ final class OtzariaHanlinConnectionRequest {
 }
 
 
+/// One reusable Stop of the original SDK run. Mark the request synchronously,
+/// then join the original producer and native workers before releasing its
+/// consumer. Cancelling that consumer first terminally invalidates the SDK
+/// Session, which is reserved for an actual presentation/account close.
+@MainActor
+final class OtzariaHanlinTurnStop {
+    private(set) var isRequested = false
+    private var originalDrain: Task<HanlinAgentRunCancellation?, any Error>?
+
+    @discardableResult
+    func request(agent: HanlinAgentSession, consumer: Task<Void, Never>,
+                 drainNativeWorkers: @escaping @MainActor @Sendable () async throws -> Void) -> Task<HanlinAgentRunCancellation?, any Error> {
+        if let originalDrain { return originalDrain }
+        isRequested = true
+        let drain = Task { @MainActor in
+            var failure: (any Error)?
+            var cancellation: HanlinAgentRunCancellation?
+            do {
+                let result = try await agent.cancelCurrentRun()
+                cancellation = result
+                try await drainNativeWorkers()
+                guard result?.requiresReconciliation != true else { throw HanlinHostError.unresolvedWrite }
+                guard !agent.isInvalidated, !agent.isRunning else { throw HanlinHostError.staleContext }
+            } catch { failure = error }
+            // The SDK has recorded its reusable cancellation before terminating
+            // delivery; its onTermination must never infer an account close.
+            consumer.cancel()
+            await consumer.value
+            if let failure { throw failure }
+            return cancellation
+        }
+        originalDrain = drain
+        return drain
+    }
+}
+
 /// A bounded acceptance journal of original control flow. Every value is a fixed
 /// enum or boolean; credentials, model/source text and session identities never
 /// enter this schema. It cannot grant access or alter an original outcome.
@@ -533,6 +569,8 @@ final class OtzariaHanlinChatSession: Identifiable {
     @ObservationIgnored private var composedHost: OtzariaHanlinComposedHost?
     @ObservationIgnored private var currentToolReferences: [HanlinSkillToolReference] = []
     @ObservationIgnored private var operation: Task<Void, Never>?
+    @ObservationIgnored private var turnStop: OtzariaHanlinTurnStop?
+    @ObservationIgnored private var stopOperation: Task<Void, Never>?
     @ObservationIgnored private var sourceNavigation: Task<Void, Error>?
     @ObservationIgnored private var revocationTask: Task<Void, Error>?
     @ObservationIgnored private var closed = false
@@ -645,7 +683,7 @@ final class OtzariaHanlinChatSession: Identifiable {
 
     private var canBeginTurn: Bool {
         isConfigured && !closed && !storageFailed && !isStreaming && !isConnecting && !isNavigating
-            && operation == nil && sourceNavigation == nil && messages.count <= 254
+            && operation == nil && stopOperation == nil && turnStop == nil && sourceNavigation == nil && messages.count <= 254
     }
 
     var canSend: Bool {
@@ -867,7 +905,8 @@ final class OtzariaHanlinChatSession: Identifiable {
                 let session = HanlinAgentSession(identity: self.identity, host: modelHost, engine: engine,
                     store: self.store, capabilities: modelHost, interactions: OtzariaHanlinConversationInteractionSource())
                 session.onProviderToolApproval = { [weak self] approval in
-                    guard let self, self.supportsModelTools, !self.closed, self.isStreaming, approval.session == self.identity,
+                    guard let self, self.supportsModelTools, !self.closed, self.isStreaming,
+                          self.turnStop?.isRequested != true, approval.session == self.identity,
                           (try? self.validateOwner()) != nil else { return false }
                     return await self.assistantConsent.request(approval)
                 }
@@ -880,7 +919,8 @@ final class OtzariaHanlinChatSession: Identifiable {
                         .referenceResult: event.call.logicalToolID.localToolID.rawValue == "catalog.resolve-reference",
                         .hostSucceeded: hostSucceeded,
                     ])
-                    guard let self, !self.closed, self.isStreaming, event.call.session == self.identity else { return }
+                    guard let self, !self.closed, self.isStreaming, self.turnStop?.isRequested != true,
+                          event.call.session == self.identity else { return }
                     let key = event.call.runID.uuidString + ":" + event.call.providerCallID
                     guard self.pendingHostResults.count < 256 else {
                         OtzariaHanlinConnectionDiagnostic.record(.hostResultLimitReached)
@@ -893,7 +933,7 @@ final class OtzariaHanlinChatSession: Identifiable {
                     OtzariaHanlinConnectionDiagnostic.observeRunCompletion(completion,
                         matchingSession: self.map { completion.session == $0.identity } ?? false)
                     guard let self, !self.closed, completion.session == self.identity else { return }
-                    if case .completed = completion.outcome {
+                    if case .completed = completion.outcome, self.turnStop?.isRequested != true {
                         self.completedSourceRuns.insert(completion.runID)
                     } else {
                         self.revokeSourceControls(runID: completion.runID)
@@ -1191,13 +1231,19 @@ final class OtzariaHanlinChatSession: Identifiable {
         pendingHostResults.removeAll()
         pendingSourceReceipts.removeAll()
         completedSourceRuns.removeAll()
+        let stop = OtzariaHanlinTurnStop()
+        turnStop = stop
         isStreaming = true
         errorMessage = nil
         operation = Task { @MainActor [weak self] in
             guard let self else { return }
             defer {
                 assistantHost.finishRequest()
-                self.isStreaming = false; self.operation = nil
+                // An interrupted consumer can finish before the original stop's
+                // worker/receipt drain. That same stop still owns Send admission.
+                if !stop.isRequested {
+                    self.isStreaming = false; self.operation = nil; self.turnStop = nil
+                }
                 OtzariaHanlinConnectionDiagnostic.record(.sendSettled, flags: [
                     .closed: self.closed, .hasSources: !self.sources.isEmpty, .hasActivities: !self.activities.isEmpty,
                     .hasAssistantText: self.messages.first(where: { $0.id == answerID })?.content.isEmpty == false,
@@ -1224,6 +1270,7 @@ final class OtzariaHanlinChatSession: Identifiable {
                     + " For a user-selected conversational follow-up, an original OpenUI Button may use {type: \"continue_conversation\", params: {message: \"the exact follow-up question shown to the user\"}}. This starts another conversation turn only after the user activates it."
                     + " The host resolves the destination; do not generate application URLs or emit tool, note, or write actions."
                 OtzariaHanlinConnectionDiagnostic.record(.streamOpening)
+                guard !stop.isRequested else { throw CancellationError() }
                 let stream: AsyncThrowingStream<HanlinAgentEvent, Error>
                 if let interaction {
                     stream = try await agent.continueInteraction(interaction, messages: history,
@@ -1239,6 +1286,9 @@ final class OtzariaHanlinChatSession: Identifiable {
                     try Task.checkCancellation()
                     try await self.requireCurrent()
                     guard event.session == self.identity else { throw HanlinHostError.staleContext }
+                    // Keep consuming the original cancellation/completion path,
+                    // but never admit late output after the user's Stop request.
+                    if stop.isRequested { continue }
                     if let sourceRunID {
                         guard sourceRunID == event.runID else { throw HanlinHostError.resultMismatch }
                     } else { sourceRunID = event.runID }
@@ -1247,6 +1297,7 @@ final class OtzariaHanlinChatSession: Identifiable {
                 }
                 try Task.checkCancellation()
                 try await self.requireCurrent()
+                guard !stop.isRequested else { throw CancellationError() }
                 guard let sourceRunID, self.completedSourceRuns.remove(sourceRunID) != nil else {
                     throw HanlinHostError.staleContext
                 }
@@ -1341,10 +1392,34 @@ final class OtzariaHanlinChatSession: Identifiable {
     }
 
     func stop() {
-        operation?.cancel()
         sourceNavigation?.cancel()
-        assistantHost?.finishRequest()
         assistantConsent.revoke()
+        guard stopOperation == nil else { return }
+        guard !closed, isStreaming, let operation, let agent, let stop = turnStop else {
+            operation?.cancel()
+            assistantHost?.finishRequest()
+            return
+        }
+        let host = host, identity = identity
+        let drain = stop.request(agent: agent, consumer: operation) {
+            try await host.waitForOriginalSessionWorkers(identity)
+        }
+        assistantHost?.finishRequest()
+        stopOperation = Task { @MainActor [weak self] in
+            do {
+                _ = try await drain.value
+                guard let self, !self.closed else { return }
+                try self.validateOwner()
+                self.errorMessage = String(localized: "The response was stopped.")
+                self.stopOperation = nil; self.turnStop = nil
+                self.operation = nil; self.isStreaming = false
+            } catch {
+                // A changed owner or unresolved original write cannot turn a
+                // failed Stop into permission to send another request.
+                guard let self, !self.closed else { return }
+                self.onClose()
+            }
+        }
     }
 
     private func admitSourceControls(messageID: UUID, runID: UUID, agent: HanlinAgentSession) throws {
@@ -1583,8 +1658,10 @@ final class OtzariaHanlinChatSession: Identifiable {
         if !storageFailed { try? checkpoint() }
         store.revoke()
         let pendingOperation = operation
+        let pendingStop = stopOperation
         let pendingNavigation = sourceNavigation
         pendingOperation?.cancel(); operation = nil
+        stopOperation = nil; turnStop = nil
         pendingNavigation?.cancel(); sourceNavigation = nil
         revokeSourceControls()
         revokeConversationControls()
@@ -1611,6 +1688,7 @@ final class OtzariaHanlinChatSession: Identifiable {
             do { try await prior?.invalidateAndDrain() }
             catch { drainFailure = error }
             await pendingOperation?.value
+            await pendingStop?.value
             _ = await pendingNavigation?.result
             // Original Core deadline races may return before a port actually
             // stops. Observe those same workers after SDK admission/execute
