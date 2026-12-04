@@ -1,0 +1,257 @@
+{
+  "checks" : [
+    {
+      "name" : "createdAt.ascending.strict-self",
+      "observed" : "before(a,a)=false",
+      "passed" : true
+    },
+    {
+      "name" : "createdAt.ascending.strict-equivalent",
+      "observed" : "before(a,b)=false; before(b,a)=false",
+      "passed" : true
+    },
+    {
+      "name" : "createdAt.ascending.actual-sort-keeps-equal-row-order",
+      "observed" : "actual IDs=[2, 1, 3, 4]",
+      "passed" : true
+    },
+    {
+      "name" : "createdAt.ascending.original-insertion-equal-boundary",
+      "observed" : "actual lower-bound index=0",
+      "passed" : true
+    },
+    {
+      "name" : "createdAt.descending.strict-self",
+      "observed" : "before(a,a)=false",
+      "passed" : true
+    },
+    {
+      "name" : "createdAt.descending.strict-equivalent",
+      "observed" : "before(a,b)=false; before(b,a)=false",
+      "passed" : true
+    },
+    {
+      "name" : "createdAt.descending.actual-sort-keeps-equal-row-order",
+      "observed" : "actual IDs=[2, 1, 3, 4]",
+      "passed" : true
+    },
+    {
+      "name" : "createdAt.descending.original-insertion-equal-boundary",
+      "observed" : "actual lower-bound index=0",
+      "passed" : true
+    },
+    {
+      "name" : "context.ascending.strict-self",
+      "observed" : "before(a,a)=false",
+      "passed" : true
+    },
+    {
+      "name" : "context.ascending.strict-equivalent",
+      "observed" : "before(a,b)=false; before(b,a)=false",
+      "passed" : true
+    },
+    {
+      "name" : "context.ascending.actual-sort-keeps-equal-row-order",
+      "observed" : "actual IDs=[2, 1, 3, 4]",
+      "passed" : true
+    },
+    {
+      "name" : "context.ascending.original-insertion-equal-boundary",
+      "observed" : "actual lower-bound index=0",
+      "passed" : true
+    },
+    {
+      "name" : "context.descending.strict-self",
+      "observed" : "before(a,a)=false",
+      "passed" : true
+    },
+    {
+      "name" : "context.descending.strict-equivalent",
+      "observed" : "before(a,b)=false; before(b,a)=false",
+      "passed" : true
+    },
+    {
+      "name" : "context.descending.actual-sort-keeps-equal-row-order",
+      "observed" : "actual IDs=[2, 1, 3, 4]",
+      "passed" : true
+    },
+    {
+      "name" : "context.descending.original-insertion-equal-boundary",
+      "observed" : "actual lower-bound index=0",
+      "passed" : true
+    },
+    {
+      "name" : "page.ascending.strict-self",
+      "observed" : "before(a,a)=false",
+      "passed" : true
+    },
+    {
+      "name" : "page.ascending.strict-equivalent",
+      "observed" : "before(a,b)=false; before(b,a)=false",
+      "passed" : true
+    },
+    {
+      "name" : "page.ascending.actual-sort-keeps-equal-row-order",
+      "observed" : "actual IDs=[2, 1, 3, 4]",
+      "passed" : true
+    },
+    {
+      "name" : "page.ascending.original-insertion-equal-boundary",
+      "observed" : "actual lower-bound index=0",
+      "passed" : true
+    },
+    {
+      "name" : "page.descending.strict-self",
+      "observed" : "before(a,a)=false",
+      "passed" : true
+    },
+    {
+      "name" : "page.descending.strict-equivalent",
+      "observed" : "before(a,b)=false; before(b,a)=false",
+      "passed" : true
+    },
+    {
+      "name" : "page.descending.actual-sort-keeps-equal-row-order",
+      "observed" : "actual IDs=[2, 1, 3, 4]",
+      "passed" : true
+    },
+    {
+      "name" : "page.descending.original-insertion-equal-boundary",
+      "observed" : "actual lower-bound index=0",
+      "passed" : true
+    },
+    {
+      "name" : "part.ascending.strict-self",
+      "observed" : "before(a,a)=false",
+      "passed" : true
+    },
+    {
+      "name" : "part.ascending.strict-equivalent",
+      "observed" : "before(a,b)=false; before(b,a)=false",
+      "passed" : true
+    },
+    {
+      "name" : "part.ascending.actual-sort-keeps-equal-row-order",
+      "observed" : "actual IDs=[2, 1, 3, 4]",
+      "passed" : true
+    },
+    {
+      "name" : "part.ascending.original-insertion-equal-boundary",
+      "observed" : "actual lower-bound index=0",
+      "passed" : true
+    },
+    {
+      "name" : "part.descending.strict-self",
+      "observed" : "before(a,a)=false",
+      "passed" : true
+    },
+    {
+      "name" : "part.descending.strict-equivalent",
+      "observed" : "before(a,b)=false; before(b,a)=false",
+      "passed" : true
+    },
+    {
+      "name" : "part.descending.actual-sort-keeps-equal-row-order",
+      "observed" : "actual IDs=[2, 1, 3, 4]",
+      "passed" : true
+    },
+    {
+      "name" : "part.descending.original-insertion-equal-boundary",
+      "observed" : "actual lower-bound index=0",
+      "passed" : true
+    },
+    {
+      "name" : "createdAt.primary.ascending",
+      "observed" : "before=true; reverse=false; sorted=[10, 20]; insertion=0",
+      "passed" : true
+    },
+    {
+      "name" : "createdAt.primary.descending",
+      "observed" : "before=false; reverse=true; sorted=[20, 10]; insertion=1",
+      "passed" : true
+    },
+    {
+      "name" : "createdAt.context-tie.ascending",
+      "observed" : "before=true; reverse=false; sorted=[10, 20]; insertion=0",
+      "passed" : true
+    },
+    {
+      "name" : "createdAt.context-tie.descending",
+      "observed" : "before=false; reverse=true; sorted=[20, 10]; insertion=1",
+      "passed" : true
+    },
+    {
+      "name" : "context.primary.ascending",
+      "observed" : "before=true; reverse=false; sorted=[10, 20]; insertion=0",
+      "passed" : true
+    },
+    {
+      "name" : "context.primary.descending",
+      "observed" : "before=false; reverse=true; sorted=[20, 10]; insertion=1",
+      "passed" : true
+    },
+    {
+      "name" : "context.createdAt-tie.ascending",
+      "observed" : "before=true; reverse=false; sorted=[10, 20]; insertion=0",
+      "passed" : true
+    },
+    {
+      "name" : "context.createdAt-tie.descending",
+      "observed" : "before=false; reverse=true; sorted=[20, 10]; insertion=1",
+      "passed" : true
+    },
+    {
+      "name" : "page.primary.ascending",
+      "observed" : "before=true; reverse=false; sorted=[10, 20]; insertion=0",
+      "passed" : true
+    },
+    {
+      "name" : "page.primary.descending",
+      "observed" : "before=false; reverse=true; sorted=[20, 10]; insertion=1",
+      "passed" : true
+    },
+    {
+      "name" : "page.createdAt-tie.ascending",
+      "observed" : "before=true; reverse=false; sorted=[10, 20]; insertion=0",
+      "passed" : true
+    },
+    {
+      "name" : "page.createdAt-tie.descending",
+      "observed" : "before=false; reverse=true; sorted=[20, 10]; insertion=1",
+      "passed" : true
+    },
+    {
+      "name" : "part.primary.ascending",
+      "observed" : "before=true; reverse=false; sorted=[10, 20]; insertion=0",
+      "passed" : true
+    },
+    {
+      "name" : "part.primary.descending",
+      "observed" : "before=false; reverse=true; sorted=[20, 10]; insertion=1",
+      "passed" : true
+    },
+    {
+      "name" : "part.page-tie.ascending",
+      "observed" : "before=true; reverse=false; sorted=[10, 20]; insertion=0",
+      "passed" : true
+    },
+    {
+      "name" : "part.page-tie.descending",
+      "observed" : "before=false; reverse=true; sorted=[20, 10]; insertion=1",
+      "passed" : true
+    },
+    {
+      "name" : "part.createdAt-tie.ascending",
+      "observed" : "before=true; reverse=false; sorted=[10, 20]; insertion=0",
+      "passed" : true
+    },
+    {
+      "name" : "part.createdAt-tie.descending",
+      "observed" : "before=false; reverse=true; sorted=[20, 10]; insertion=1",
+      "passed" : true
+    }
+  ],
+  "failed" : 0,
+  "passed" : 50,
+  "scope" : "Byte-exact original private comparator in declared sortOption class shell; four full original value/sort/insertion files; actual Swift sorting and original insertion. No database, tree store, UI or native execution."
+}
