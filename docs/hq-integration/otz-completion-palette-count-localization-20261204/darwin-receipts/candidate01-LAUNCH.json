@@ -1,0 +1,26 @@
+{
+  "pid": 44651,
+  "phase": "candidate01",
+  "command": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "/Users/m1/validation/otz-completion-core-search-29cba681/palette-count-localization/candidate-source/Tests/HQ/search/CommandPaletteCountLocalizationTests.py",
+    "--checkout",
+    "/Users/m1/validation/otz-completion-core-search-29cba681/palette-count-localization/candidate-source",
+    "--output",
+    "/Users/m1/validation/otz-completion-core-search-29cba681/palette-count-localization/candidate01",
+    "--phase",
+    "candidate01",
+    "--source-sha",
+    "f4ca6f6c44297ae1f196866eb952a071fb4897eb",
+    "--swiftc",
+    "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+  ],
+  "fit": {
+    "at": "2026-12-04T08:34:54.129520+00:00",
+    "memoryFreePercent": 48,
+    "diskFreeGiB": 59.94037628173828,
+    "compilers": []
+  },
+  "compilerSHA256": "84b410d8143298f90ab0b721d488dab90e2fdbf23577ae6186162832a1155cb7",
+  "all8StagedInputHashesMatch": true
+}

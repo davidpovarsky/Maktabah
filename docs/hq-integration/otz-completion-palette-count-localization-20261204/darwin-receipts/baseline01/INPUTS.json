@@ -1,0 +1,42 @@
+[
+  {
+    "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Model/Command.swift",
+    "bytes": 3265,
+    "sha256": "6af64c0cb3b9a6899ad6f257beaa782b014ca28dc813036bb1d738ee93b1015b"
+  },
+  {
+    "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Model/CommandShortcut.swift",
+    "bytes": 8352,
+    "sha256": "4fdccf403c5b47f24cbe1ac236c4fa42a23ea935d9fcbceb54cde713002bd959"
+  },
+  {
+    "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Search/CommandPaletteResults.swift",
+    "bytes": 7427,
+    "sha256": "e6eed3a0e583f7fa44896345e184263be92837412f2c3c438dcffb7864aa7966"
+  },
+  {
+    "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Search/CommandPaletteSelection.swift",
+    "bytes": 3809,
+    "sha256": "90aa8205d15691f97fcb34d8c6690589762d90c7ed27795902c41a1b09613010"
+  },
+  {
+    "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Search/FuzzyMatcher.swift",
+    "bytes": 7231,
+    "sha256": "e1f0531cdc193206982dba04da92af4e9ce43274b3d9255084aa370f34a298cc"
+  },
+  {
+    "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Views/CommandPaletteView.swift",
+    "bytes": 21598,
+    "sha256": "f8e5d4e680248c63a02874556be1bf03125fe2e71861454243f6fd19b74a801a"
+  },
+  {
+    "path": "Source/Localizable.xcstrings",
+    "bytes": 427077,
+    "sha256": "196076e7dd1982a6ca5095dd6e7addeabfbdc4496b584101871ae578115c9e19"
+  },
+  {
+    "path": "Tests/HQ/search/CommandPaletteCountLocalizationTests.py",
+    "bytes": 13636,
+    "sha256": "1003e31af80d74538d88146b29899eb68d59ce182490157cb3328114353af6d6"
+  }
+]

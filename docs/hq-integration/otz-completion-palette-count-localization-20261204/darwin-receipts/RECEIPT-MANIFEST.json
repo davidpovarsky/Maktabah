@@ -1,0 +1,227 @@
+[
+  {
+    "path": "baseline01/RESULT.json",
+    "bytes": 5537,
+    "sha256": "eea0d28f148c2adac7f2bd6ae56196e894eebc3570cfdf728c32d5920f6ca84a"
+  },
+  {
+    "path": "baseline01/INPUTS.json",
+    "bytes": 1687,
+    "sha256": "b7f5779138a87a9a3112f4a330793d2cdd4397f15fad5d23952944129cec14ab"
+  },
+  {
+    "path": "baseline01/RESOURCES.json",
+    "bytes": 619,
+    "sha256": "36f4f2d2b38b8baff59828b08394b12d6d361c9326d443808d781ce4d78c69e4"
+  },
+  {
+    "path": "baseline01/COMPILE-COMMAND.json",
+    "bytes": 1875,
+    "sha256": "faf129b1b6e189a4588ceaa2530e16261ebac58a57805935c4d677a33ac45021"
+  },
+  {
+    "path": "baseline01/PaletteCountProbe.swift",
+    "bytes": 4612,
+    "sha256": "5ed79db8919d7aa732c66ddf6a5555b32ddc2a0cdfab65ed80369cd38ad7a3d8"
+  },
+  {
+    "path": "baseline01/swift-version.stdout",
+    "bytes": 98,
+    "sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83"
+  },
+  {
+    "path": "baseline01/swift-version.stderr",
+    "bytes": 30,
+    "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+  },
+  {
+    "path": "baseline01/resources.stdout",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "baseline01/resources.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "baseline01/compile.stdout",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "baseline01/compile.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "baseline01/run-en.stdout",
+    "bytes": 1874,
+    "sha256": "fff9b9c8949d284b58beb67878e2e7eef21c738cd76f5e97284fec752e448f3a"
+  },
+  {
+    "path": "baseline01/run-en.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "baseline01/run-he.stdout",
+    "bytes": 1943,
+    "sha256": "2b823e05800aea2e5829695fa94d8825be7edd87b24348ce5c52f60245f74818"
+  },
+  {
+    "path": "baseline01/run-he.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "baseline01/PaletteCountProbe.app/Contents/Info.plist",
+    "bytes": 511,
+    "sha256": "0d3828df8375be25d30d0ea1f5bcc3f48c9b9952276c7b3f7693c9cf524f5228"
+  },
+  {
+    "path": "baseline01-WRAPPER.json",
+    "bytes": 757,
+    "sha256": "897c99ff4842cf52ea08e75e9c7e04c5fc1dd284c7ec08d4c383047046eb9bfd"
+  },
+  {
+    "path": "baseline01-FIT.json",
+    "bytes": 130,
+    "sha256": "9520cd0aadd8576a980c580e819f754da4bdd7e4a3a9d868a1e6db950937cbb5"
+  },
+  {
+    "path": "baseline01-LAUNCH.json",
+    "bytes": 991,
+    "sha256": "26e8278106754fe39b569d4a6d785be17377d6824e26bcd71c298aaf6ffd1029"
+  },
+  {
+    "path": "baseline01-outer.stdout",
+    "bytes": 1305,
+    "sha256": "1f39f7156e97815b8059371daa302374b6044f1db70615102b9e15d10c63fb95"
+  },
+  {
+    "path": "baseline01-outer.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "baseline01-launcher.py",
+    "bytes": 994,
+    "sha256": "a4c8bd58af968c1b2811d00174f41798e20d8a21dcf007fa1bab09027c2b3c9e"
+  },
+  {
+    "path": "candidate01/RESULT.json",
+    "bytes": 5392,
+    "sha256": "4ee448cf7f20aa9d10c6dcef76e54f22e3e96c038804b40405cd30b7032844f6"
+  },
+  {
+    "path": "candidate01/INPUTS.json",
+    "bytes": 1687,
+    "sha256": "e0b36b51a12f702e32cf43ff41a478b7d0bab98f9f901a55ee1acd13ed8484b0"
+  },
+  {
+    "path": "candidate01/RESOURCES.json",
+    "bytes": 931,
+    "sha256": "410d3506a45b24fabd34237b35922265eac6196ca41ff98397aa8d56b51de801"
+  },
+  {
+    "path": "candidate01/COMPILE-COMMAND.json",
+    "bytes": 1883,
+    "sha256": "6eb066c8556091a2ae771f37190c3c95d7f8950e34b30061d87901f01244fe76"
+  },
+  {
+    "path": "candidate01/PaletteCountProbe.swift",
+    "bytes": 4674,
+    "sha256": "87d6d1bc1d30d0d979308349a3984a8635ba1542afcde3f166032f5468f60f53"
+  },
+  {
+    "path": "candidate01/swift-version.stdout",
+    "bytes": 98,
+    "sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83"
+  },
+  {
+    "path": "candidate01/swift-version.stderr",
+    "bytes": 30,
+    "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+  },
+  {
+    "path": "candidate01/resources.stdout",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "candidate01/resources.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "candidate01/compile.stdout",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "candidate01/compile.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "candidate01/run-en.stdout",
+    "bytes": 1876,
+    "sha256": "1a336acbab0636e2ddd9a072bfd52eb8afc9b709ee2a3539cf32372c224d1c0f"
+  },
+  {
+    "path": "candidate01/run-en.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "candidate01/run-he.stdout",
+    "bytes": 1988,
+    "sha256": "8d49d7a3ff52c9398afea4f606145aebe19328c60c07ae5df435977c8faa6ba1"
+  },
+  {
+    "path": "candidate01/run-he.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "candidate01/PaletteCountProbe.app/Contents/Info.plist",
+    "bytes": 512,
+    "sha256": "4cded7420bc09d3f9298efcb8f4988f808afbc67eab9b15957142952ed5c8758"
+  },
+  {
+    "path": "candidate01-WRAPPER.json",
+    "bytes": 762,
+    "sha256": "aa00e7b48a147b6423166c0cdb9d45671ee6aad3b0210e580651c7ef02549808"
+  },
+  {
+    "path": "candidate01-FIT.json",
+    "bytes": 129,
+    "sha256": "24d285b1f2bbc7bd28c6ae76cebae3c9c45eaabd377a5e06c0f84fc3ac4b09bd"
+  },
+  {
+    "path": "candidate01-LAUNCH.json",
+    "bytes": 1033,
+    "sha256": "d0fdbd24c16f7254e04c0bff117043b8f585222e29a855512ff42d2d1d3cb6d3"
+  },
+  {
+    "path": "candidate01-outer.stdout",
+    "bytes": 1159,
+    "sha256": "1e2c350959e7eff4ae8cc9f4ce662e618afbd0585dd036d57c30ac841ebac4d3"
+  },
+  {
+    "path": "candidate01-outer.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "candidate01-launcher.py",
+    "bytes": 999,
+    "sha256": "c4b59cdb8843fd90749769601861b6c8b31846b0b1203a0a9083f3941d031777"
+  },
+  {
+    "path": "TOOLCHAIN-AFTER.json",
+    "bytes": 451,
+    "sha256": "411e3dcd12f90ae3f3876021965c054723fa57da5a991d435687162d15a368cb"
+  }
+]

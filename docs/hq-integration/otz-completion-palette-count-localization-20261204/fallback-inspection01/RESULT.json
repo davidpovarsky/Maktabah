@@ -1,0 +1,150 @@
+{
+  "at": "2026-12-04T08:45:03.453767+00:00",
+  "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 34%\n",
+  "diskFreeGiB": 56.434627532958984,
+  "qualification": "Four focused count.one observations from the already compiled original/candidate getter under actual ar/id resource selection. The existing en oracle intentionally makes bundle.preferred-language fail; full harness counts are retained, not presented as product acceptance. No compiler, product/test mutation, UI or engine run.",
+  "observations": [
+    {
+      "phase": "baseline01",
+      "resourceLocale": "ar",
+      "actualPreferredLocalizations": [
+        "ar"
+      ],
+      "EnglishFallbackOracleArgument": "en",
+      "singular": {
+        "actual": "1 command",
+        "expected": "1 command",
+        "name": "count.one",
+        "passed": true
+      },
+      "wholeHarnessExit": 1,
+      "wholeHarnessCounts": {
+        "passed": 9,
+        "failed": 1
+      },
+      "wholeHarnessFailedNames": [
+        "bundle.preferred-language"
+      ],
+      "command": [
+        "/Users/m1/validation/otz-completion-core-search-29cba681/palette-count-localization/baseline01/PaletteCountProbe.app/Contents/MacOS/PaletteCountProbe",
+        "--fixture-language",
+        "en",
+        "-AppleLanguages",
+        "(ar)",
+        "-AppleLocale",
+        "ar_IL"
+      ],
+      "binarySHA256": "4ebdcc14af88fb75bd3fec0c5e9f73d1499de9398f209b2dd4425ec54d4a9c74",
+      "stderr": ""
+    },
+    {
+      "phase": "baseline01",
+      "resourceLocale": "id",
+      "actualPreferredLocalizations": [
+        "id"
+      ],
+      "EnglishFallbackOracleArgument": "en",
+      "singular": {
+        "actual": "1 command",
+        "expected": "1 command",
+        "name": "count.one",
+        "passed": true
+      },
+      "wholeHarnessExit": 1,
+      "wholeHarnessCounts": {
+        "passed": 9,
+        "failed": 1
+      },
+      "wholeHarnessFailedNames": [
+        "bundle.preferred-language"
+      ],
+      "command": [
+        "/Users/m1/validation/otz-completion-core-search-29cba681/palette-count-localization/baseline01/PaletteCountProbe.app/Contents/MacOS/PaletteCountProbe",
+        "--fixture-language",
+        "en",
+        "-AppleLanguages",
+        "(id)",
+        "-AppleLocale",
+        "id_ID"
+      ],
+      "binarySHA256": "4ebdcc14af88fb75bd3fec0c5e9f73d1499de9398f209b2dd4425ec54d4a9c74",
+      "stderr": ""
+    },
+    {
+      "phase": "candidate01",
+      "resourceLocale": "ar",
+      "actualPreferredLocalizations": [
+        "ar"
+      ],
+      "EnglishFallbackOracleArgument": "en",
+      "singular": {
+        "actual": "١ commands",
+        "expected": "1 command",
+        "name": "count.one",
+        "passed": false
+      },
+      "wholeHarnessExit": 1,
+      "wholeHarnessCounts": {
+        "passed": 1,
+        "failed": 9
+      },
+      "wholeHarnessFailedNames": [
+        "bundle.preferred-language",
+        "count.empty",
+        "count.headers-only",
+        "count.one",
+        "count.two",
+        "count.many",
+        "count.duplicate-one",
+        "count.duplicate-two",
+        "count.unicode-and-headers"
+      ],
+      "command": [
+        "/Users/m1/validation/otz-completion-core-search-29cba681/palette-count-localization/candidate01/PaletteCountProbe.app/Contents/MacOS/PaletteCountProbe",
+        "--fixture-language",
+        "en",
+        "-AppleLanguages",
+        "(ar)",
+        "-AppleLocale",
+        "ar_IL"
+      ],
+      "binarySHA256": "a9b89db7a016003335c6ae9863527f2d2a9d38f1411a55ce6465b7852051e2f6",
+      "stderr": ""
+    },
+    {
+      "phase": "candidate01",
+      "resourceLocale": "id",
+      "actualPreferredLocalizations": [
+        "id"
+      ],
+      "EnglishFallbackOracleArgument": "en",
+      "singular": {
+        "actual": "1 commands",
+        "expected": "1 command",
+        "name": "count.one",
+        "passed": false
+      },
+      "wholeHarnessExit": 1,
+      "wholeHarnessCounts": {
+        "passed": 7,
+        "failed": 3
+      },
+      "wholeHarnessFailedNames": [
+        "bundle.preferred-language",
+        "count.one",
+        "count.duplicate-one"
+      ],
+      "command": [
+        "/Users/m1/validation/otz-completion-core-search-29cba681/palette-count-localization/candidate01/PaletteCountProbe.app/Contents/MacOS/PaletteCountProbe",
+        "--fixture-language",
+        "en",
+        "-AppleLanguages",
+        "(id)",
+        "-AppleLocale",
+        "id_ID"
+      ],
+      "binarySHA256": "a9b89db7a016003335c6ae9863527f2d2a9d38f1411a55ce6465b7852051e2f6",
+      "stderr": ""
+    }
+  ]
+}

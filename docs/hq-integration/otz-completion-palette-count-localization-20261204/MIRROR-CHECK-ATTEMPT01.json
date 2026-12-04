@@ -1,0 +1,6 @@
+{
+  "actualReturnCode": 1,
+  "actualError": "AssertionError at diagnosticsEmpty aggregation",
+  "cause": "Normal swiftc --version emits swift-driver version: 1.168.6 on stderr; compile/resource/runtime diagnostics are empty.",
+  "resolution": "Correct evidence aggregator excludes version-report stderr from compile/runtime diagnostics and records its exact text. No product, test or native rerun."
+}

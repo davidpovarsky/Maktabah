@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-04T08:35:53.358091+00:00",
+  "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "platform": "macOS-27.0-arm64-arm-64bit",
+  "machine": "arm64",
+  "swVers": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0\nBuildVersion:\t\t26A428\n",
+  "xcode": "Xcode 27.0\nBuild version 27A266a\n",
+  "originalEndurancePIDs": [
+    34699,
+    35147
+  ],
+  "ownWrapperPIDs": [
+    43427,
+    44651
+  ],
+  "ownProcessesAfter": "",
+  "psExit": 1
+}

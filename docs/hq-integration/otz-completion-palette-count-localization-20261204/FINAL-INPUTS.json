@@ -1,0 +1,61 @@
+{
+  "at": "2026-12-04T08:52:47.470110+00:00",
+  "parent": "b3240c5d698439f3f698dbb6ae79bbb1624b0e2e",
+  "manifest": [
+    {
+      "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Views/CommandPaletteView.swift",
+      "bytes": 21660,
+      "sha256": "ea50b43a349cc44e5f69331677a42ccc5cbd2361dc0061b8b0fe36e80b79a665"
+    },
+    {
+      "path": "Source/Localizable.xcstrings",
+      "bytes": 429774,
+      "sha256": "c2d60447237306440274314406c9299af5ff7ce7754f182804169d2ea3e42853"
+    },
+    {
+      "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Model/Command.swift",
+      "bytes": 3265,
+      "sha256": "6af64c0cb3b9a6899ad6f257beaa782b014ca28dc813036bb1d738ee93b1015b"
+    },
+    {
+      "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Model/CommandShortcut.swift",
+      "bytes": 8352,
+      "sha256": "4fdccf403c5b47f24cbe1ac236c4fa42a23ea935d9fcbceb54cde713002bd959"
+    },
+    {
+      "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Search/CommandPaletteResults.swift",
+      "bytes": 7427,
+      "sha256": "e6eed3a0e583f7fa44896345e184263be92837412f2c3c438dcffb7864aa7966"
+    },
+    {
+      "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Search/CommandPaletteSelection.swift",
+      "bytes": 3809,
+      "sha256": "90aa8205d15691f97fcb34d8c6690589762d90c7ed27795902c41a1b09613010"
+    },
+    {
+      "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Search/FuzzyMatcher.swift",
+      "bytes": 7231,
+      "sha256": "e1f0531cdc193206982dba04da92af4e9ce43274b3d9255084aa370f34a298cc"
+    },
+    {
+      "path": "Tests/HQ/search/CommandPaletteCountLocalizationTests.py",
+      "bytes": 13636,
+      "sha256": "1003e31af80d74538d88146b29899eb68d59ce182490157cb3328114353af6d6"
+    },
+    {
+      "path": "Tests/HQ/search/CommandPaletteCountSupportedLocaleTests.py",
+      "bytes": 15777,
+      "sha256": "e9d4242ea575d9b5d17dd1f341f20b44a0dd3764b27962befa36ebd928497b20"
+    }
+  ],
+  "newKey": "%lld commands",
+  "all818OldCatalogBytesPreserved": true,
+  "enHeEntryUnchanged": true,
+  "getterUnchangedSHA256": "ea50b43a349cc44e5f69331677a42ccc5cbd2361dc0061b8b0fe36e80b79a665",
+  "addedLocales": [
+    "ar",
+    "id"
+  ],
+  "packetSHA256": "4ff77d4d419a05f217933c3aaa24088b006351cdcd928064bc3c3d534c2639b9",
+  "packetBytes": 64197
+}
