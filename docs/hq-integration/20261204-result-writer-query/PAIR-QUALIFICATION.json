@@ -1,0 +1,1398 @@
+{
+  "schema": "otz-result-writer-query-pair/1",
+  "at": "2026-12-04T23:18:04.574780+00:00",
+  "base": "29b4205e105bec6a63832b4b59ed607902ff89b9",
+  "status": "QUALIFIED_COMPONENT_PAIR",
+  "product": "Source/Features/Bookmarks/macOS/ResultWriter.swift",
+  "before_sha256": "85c413c17032dd8b1175634623673a842d5ec728b375908858f15262bb0d426f",
+  "after_sha256": "4c48eae5e1d82f51884ed76fe867797aa83d5b9e9af716ffd6045b807351b93d",
+  "whole_file_inverse_exact": true,
+  "raw_files": 96,
+  "archive_members": 97,
+  "raw_index_sha256": "30d2160df3c267b8d21f016d2d7c17469f78d820bf235dbb3f8c2f3b2abbda3e",
+  "archive_sha256": "d24ddb370aa2e8ae91d2ffba081accf6731d93656333e71c7d759de1f4e20a8d",
+  "archive_bytes": 287061,
+  "source_snapshots": 40,
+  "whole_originals_per_phase": 12,
+  "compile_inputs_per_phase": 14,
+  "original_member_entries_per_phase": 9,
+  "generated_reconstructed": 4,
+  "git_bindings": [
+    {
+      "phase": "baseline02",
+      "path": "Source/Features/Bookmarks/macOS/ResultWriter.swift",
+      "kind": "immutable base Git tree",
+      "blob": "5b380caddddad2ef2dcf658472e7333b44214fd3"
+    },
+    {
+      "phase": "baseline02",
+      "path": "Source/Features/Search/Models/SearchResultItem.swift",
+      "kind": "immutable base Git tree",
+      "blob": "2eed19f58dae86205bfd01b838db77a5ad1129ba"
+    },
+    {
+      "phase": "baseline02",
+      "path": "Source/Features/Search/Models/CopyableResult.swift",
+      "kind": "immutable base Git tree",
+      "blob": "e8c98af739dc2ac30c3e94af1c5c78ff527e1658"
+    },
+    {
+      "phase": "baseline02",
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "kind": "immutable base Git tree",
+      "blob": "99449ab86273bbf6e9f128bf0f5e64f4bafd0821"
+    },
+    {
+      "phase": "baseline02",
+      "path": "Source/Features/Narrator/Models/TarjamahResult.swift",
+      "kind": "immutable base Git tree",
+      "blob": "3433b3813099af15a4943d576e40314604e16640"
+    },
+    {
+      "phase": "baseline02",
+      "path": "Source/Features/Narrator/Models/TarjamahMen.swift",
+      "kind": "immutable base Git tree",
+      "blob": "67a94ab481c104d4a7f8f1e04f9484fa6bf0628b"
+    },
+    {
+      "phase": "baseline02",
+      "path": "Source/Extensions/NSAttributedString+Archiving.swift",
+      "kind": "immutable base Git tree",
+      "blob": "79c987e8ce5238bfa6411f3a6293f319c86f70aa"
+    },
+    {
+      "phase": "baseline02",
+      "path": "Source/Core/TextProcessing/String+ArabicDigits.swift",
+      "kind": "immutable base Git tree",
+      "blob": "5c5330f4b64a55e29a8d05ad200e1945653706d6"
+    },
+    {
+      "phase": "baseline02",
+      "path": "Source/Features/Bookmarks/Models/GroupedResult.swift",
+      "kind": "immutable base Git tree",
+      "blob": "665e3d235a8fc86305b46e1bfc6c705404916af2"
+    },
+    {
+      "phase": "baseline02",
+      "path": "Source/Features/Bookmarks/Models/FolderNode.swift",
+      "kind": "immutable base Git tree",
+      "blob": "2a30fe083295c9668d977825f477f623732e338f"
+    },
+    {
+      "phase": "baseline02",
+      "path": "Source/Core/SearchEngine/SearchMode.swift",
+      "kind": "immutable base Git tree",
+      "blob": "60e757d67309fcee32f4818178a739b1c8630f3b"
+    },
+    {
+      "phase": "baseline02",
+      "path": "Source/Core/Configuration/AppLogger.swift",
+      "kind": "immutable base Git tree",
+      "blob": "64a597b7d900c8f2c7c80eadf7850f1dcece685f"
+    },
+    {
+      "phase": "baseline02",
+      "path": "Source/Features/Bookmarks/ViewModel/Extensions/Results+ResultOps.swift",
+      "kind": "immutable base Git tree",
+      "blob": "424840b0ed482b04483e8433af37cf744a59f7c7"
+    },
+    {
+      "phase": "baseline02",
+      "path": "Source/Features/Bookmarks/Database/ResultsHandler.swift",
+      "kind": "immutable base Git tree",
+      "blob": "f5a26b865c6fa1f9cb9ab9636d0ec908a74b6a6c"
+    },
+    {
+      "phase": "baseline02",
+      "path": "Source/Features/Bookmarks/macOS/ResultsViewManager.swift",
+      "kind": "immutable base Git tree",
+      "blob": "bbd9f02596d30e3cb40821ef830655f9ed14a698"
+    },
+    {
+      "phase": "baseline02",
+      "path": "Source/Features/Search/macOS/OptionSearchVC.swift",
+      "kind": "immutable base Git tree",
+      "blob": "aaf0f4561d2875f7eafcdbea888e2a944c7d74d2"
+    },
+    {
+      "phase": "baseline02",
+      "path": "Source/Features/Search/ViewModel/SearchViewModel.swift",
+      "kind": "immutable base Git tree",
+      "blob": "2c4283bd58af31cb17d081e7e549cef6b8ce22e1"
+    },
+    {
+      "phase": "baseline02",
+      "path": "Source/UI/macOS/XIB/Base.lproj/ResultWriter.xib",
+      "kind": "immutable base Git tree",
+      "blob": "d4425f9997fb5f391b9c3789cd12dd7367187c08"
+    },
+    {
+      "phase": "baseline02",
+      "path": "Tests/HQ/miniapps/run_saved_note_presentation_checks.py",
+      "kind": "immutable base Git tree",
+      "blob": "ccc91824290837f710295dc500c70b7b88f71160"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Bookmarks/macOS/ResultWriter.swift",
+      "kind": "actual allocated worktree",
+      "blob": "2382aa695a7fb4a293979d99a3a67f47cd32e756"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Search/Models/SearchResultItem.swift",
+      "kind": "immutable base Git tree",
+      "blob": "2eed19f58dae86205bfd01b838db77a5ad1129ba"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Search/Models/CopyableResult.swift",
+      "kind": "immutable base Git tree",
+      "blob": "e8c98af739dc2ac30c3e94af1c5c78ff527e1658"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "kind": "immutable base Git tree",
+      "blob": "99449ab86273bbf6e9f128bf0f5e64f4bafd0821"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Narrator/Models/TarjamahResult.swift",
+      "kind": "immutable base Git tree",
+      "blob": "3433b3813099af15a4943d576e40314604e16640"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Narrator/Models/TarjamahMen.swift",
+      "kind": "immutable base Git tree",
+      "blob": "67a94ab481c104d4a7f8f1e04f9484fa6bf0628b"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Extensions/NSAttributedString+Archiving.swift",
+      "kind": "immutable base Git tree",
+      "blob": "79c987e8ce5238bfa6411f3a6293f319c86f70aa"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Core/TextProcessing/String+ArabicDigits.swift",
+      "kind": "immutable base Git tree",
+      "blob": "5c5330f4b64a55e29a8d05ad200e1945653706d6"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Bookmarks/Models/GroupedResult.swift",
+      "kind": "immutable base Git tree",
+      "blob": "665e3d235a8fc86305b46e1bfc6c705404916af2"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Bookmarks/Models/FolderNode.swift",
+      "kind": "immutable base Git tree",
+      "blob": "2a30fe083295c9668d977825f477f623732e338f"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Core/SearchEngine/SearchMode.swift",
+      "kind": "immutable base Git tree",
+      "blob": "60e757d67309fcee32f4818178a739b1c8630f3b"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Core/Configuration/AppLogger.swift",
+      "kind": "immutable base Git tree",
+      "blob": "64a597b7d900c8f2c7c80eadf7850f1dcece685f"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Bookmarks/ViewModel/Extensions/Results+ResultOps.swift",
+      "kind": "immutable base Git tree",
+      "blob": "424840b0ed482b04483e8433af37cf744a59f7c7"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Bookmarks/Database/ResultsHandler.swift",
+      "kind": "immutable base Git tree",
+      "blob": "f5a26b865c6fa1f9cb9ab9636d0ec908a74b6a6c"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Bookmarks/macOS/ResultsViewManager.swift",
+      "kind": "immutable base Git tree",
+      "blob": "bbd9f02596d30e3cb40821ef830655f9ed14a698"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Search/macOS/OptionSearchVC.swift",
+      "kind": "immutable base Git tree",
+      "blob": "aaf0f4561d2875f7eafcdbea888e2a944c7d74d2"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Search/ViewModel/SearchViewModel.swift",
+      "kind": "immutable base Git tree",
+      "blob": "2c4283bd58af31cb17d081e7e549cef6b8ce22e1"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/UI/macOS/XIB/Base.lproj/ResultWriter.xib",
+      "kind": "immutable base Git tree",
+      "blob": "d4425f9997fb5f391b9c3789cd12dd7367187c08"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Tests/HQ/miniapps/run_saved_note_presentation_checks.py",
+      "kind": "immutable base Git tree",
+      "blob": "ccc91824290837f710295dc500c70b7b88f71160"
+    }
+  ],
+  "unchanged_inputs": 19,
+  "changed_inputs": [
+    "Source/Features/Bookmarks/macOS/ResultWriter.swift"
+  ],
+  "reports": {
+    "baseline02": {
+      "result": {
+        "schema": "otz-result-writer-query-result/1",
+        "started_at": "2026-12-04T23:07:13.765861+00:00",
+        "finished_at": "2026-12-04T23:07:25.197621+00:00",
+        "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+        "platform": "macOS-27.0-arm64-arm-64bit",
+        "prepare_only": false,
+        "source_ref": "29b4205e105bec6a63832b4b59ed607902ff89b9",
+        "qualified": true,
+        "errors": [],
+        "product_pass": 47,
+        "product_fail": 12,
+        "qualification_pass": 10,
+        "qualification_fail": 0,
+        "compile_exit": 0,
+        "runtime_exit": 1,
+        "runner_exit": 1,
+        "inputs_unchanged": true
+      },
+      "result_sha256": "f1736798ff696a7ecb10881190a1bf38dbb6528f1ce715d75facb8791bffbf36",
+      "failed_rows": [
+        {
+          "actual": {
+            "distance": 10,
+            "folder": null,
+            "groups": {
+              "2_31": {
+                "archive": 2,
+                "book": 31,
+                "ids": [
+                  "101",
+                  "102"
+                ]
+              },
+              "3_7": {
+                "archive": 3,
+                "book": 7,
+                "ids": [
+                  "201"
+                ]
+              }
+            },
+            "mode": 0,
+            "name": "Alpha saved",
+            "query": "beta elsewhere"
+          },
+          "expected": {
+            "distance": 10,
+            "folder": null,
+            "groups": {
+              "2_31": {
+                "archive": 2,
+                "book": 31,
+                "ids": [
+                  "101",
+                  "102"
+                ]
+              },
+              "3_7": {
+                "archive": 3,
+                "book": 7,
+                "ids": [
+                  "201"
+                ]
+              }
+            },
+            "mode": 0,
+            "name": "Alpha saved",
+            "query": "alpha captured"
+          },
+          "name": "captured.payload",
+          "passed": false
+        },
+        {
+          "actual": null,
+          "expected": {
+            "distance": 10,
+            "folder": null,
+            "groups": {
+              "2_31": {
+                "archive": 2,
+                "book": 31,
+                "ids": [
+                  "101",
+                  "102"
+                ]
+              },
+              "3_7": {
+                "archive": 3,
+                "book": 7,
+                "ids": [
+                  "201"
+                ]
+              }
+            },
+            "mode": 0,
+            "name": "Hebrew saved",
+            "query": "שאלה נשמרת"
+          },
+          "name": "cleared_global.payload",
+          "passed": false
+        },
+        {
+          "actual": 0,
+          "expected": 1,
+          "name": "cleared_global.dismiss",
+          "passed": false
+        },
+        {
+          "actual": 1,
+          "expected": 0,
+          "name": "empty_capture.requests",
+          "passed": false
+        },
+        {
+          "actual": 1,
+          "expected": 0,
+          "name": "empty_capture.dismiss",
+          "passed": false
+        },
+        {
+          "actual": {
+            "distance": 10,
+            "folder": null,
+            "groups": {
+              "2_31": {
+                "archive": 2,
+                "book": 31,
+                "ids": [
+                  "101",
+                  "102"
+                ]
+              },
+              "3_7": {
+                "archive": 3,
+                "book": 7,
+                "ids": [
+                  "201"
+                ]
+              }
+            },
+            "mode": 0,
+            "name": "First",
+            "query": "third global"
+          },
+          "expected": {
+            "distance": 10,
+            "folder": null,
+            "groups": {
+              "2_31": {
+                "archive": 2,
+                "book": 31,
+                "ids": [
+                  "101",
+                  "102"
+                ]
+              },
+              "3_7": {
+                "archive": 3,
+                "book": 7,
+                "ids": [
+                  "201"
+                ]
+              }
+            },
+            "mode": 0,
+            "name": "First",
+            "query": "first query"
+          },
+          "name": "two_writers.first_payload",
+          "passed": false
+        },
+        {
+          "actual": {
+            "distance": 27,
+            "folder": null,
+            "groups": {
+              "9_44": {
+                "archive": 9,
+                "book": 44,
+                "ids": [
+                  "901"
+                ]
+              }
+            },
+            "mode": 2,
+            "name": "Second",
+            "query": "third global"
+          },
+          "expected": {
+            "distance": 27,
+            "folder": null,
+            "groups": {
+              "9_44": {
+                "archive": 9,
+                "book": 44,
+                "ids": [
+                  "901"
+                ]
+              }
+            },
+            "mode": 2,
+            "name": "Second",
+            "query": "second query"
+          },
+          "name": "two_writers.second_payload",
+          "passed": false
+        },
+        {
+          "actual": {
+            "distance": 37,
+            "folder": 42,
+            "groups": {
+              "2_31": {
+                "archive": 2,
+                "book": 31,
+                "ids": [
+                  "101",
+                  "102"
+                ]
+              },
+              "3_7": {
+                "archive": 3,
+                "book": 7,
+                "ids": [
+                  "201"
+                ]
+              }
+            },
+            "mode": 3,
+            "name": "Named folder result",
+            "query": "wrong folder query"
+          },
+          "expected": {
+            "distance": 37,
+            "folder": 42,
+            "groups": {
+              "2_31": {
+                "archive": 2,
+                "book": 31,
+                "ids": [
+                  "101",
+                  "102"
+                ]
+              },
+              "3_7": {
+                "archive": 3,
+                "book": 7,
+                "ids": [
+                  "201"
+                ]
+              }
+            },
+            "mode": 3,
+            "name": "Named folder result",
+            "query": "near words"
+          },
+          "name": "folder.payload",
+          "passed": false
+        },
+        {
+          "actual": {
+            "distance": 51,
+            "folder": 71,
+            "groups": {
+              "2_31": {
+                "archive": 2,
+                "book": 31,
+                "ids": [
+                  "101",
+                  "102"
+                ]
+              },
+              "3_7": {
+                "archive": 3,
+                "book": 7,
+                "ids": [
+                  "201"
+                ]
+              }
+            },
+            "mode": 3,
+            "name": "Retry name",
+            "query": "foreign before failure"
+          },
+          "expected": {
+            "distance": 51,
+            "folder": 71,
+            "groups": {
+              "2_31": {
+                "archive": 2,
+                "book": 31,
+                "ids": [
+                  "101",
+                  "102"
+                ]
+              },
+              "3_7": {
+                "archive": 3,
+                "book": 7,
+                "ids": [
+                  "201"
+                ]
+              }
+            },
+            "mode": 3,
+            "name": "Retry name",
+            "query": "draft query"
+          },
+          "name": "error_retry.failed_payload",
+          "passed": false
+        },
+        {
+          "actual": {
+            "distance": 51,
+            "folder": 71,
+            "groups": {
+              "2_31": {
+                "archive": 2,
+                "book": 31,
+                "ids": [
+                  "101",
+                  "102"
+                ]
+              },
+              "3_7": {
+                "archive": 3,
+                "book": 7,
+                "ids": [
+                  "201"
+                ]
+              }
+            },
+            "mode": 3,
+            "name": "Retry name",
+            "query": "foreign before retry"
+          },
+          "expected": {
+            "distance": 51,
+            "folder": 71,
+            "groups": {
+              "2_31": {
+                "archive": 2,
+                "book": 31,
+                "ids": [
+                  "101",
+                  "102"
+                ]
+              },
+              "3_7": {
+                "archive": 3,
+                "book": 7,
+                "ids": [
+                  "201"
+                ]
+              }
+            },
+            "mode": 3,
+            "name": "Retry name",
+            "query": "draft query"
+          },
+          "name": "error_retry.retry_payload",
+          "passed": false
+        },
+        {
+          "actual": "foreign at entry",
+          "expected": "entry query",
+          "name": "reentry.payload_query",
+          "passed": false
+        },
+        {
+          "actual": {
+            "distance": 10,
+            "folder": null,
+            "groups": {
+              "9_44": {
+                "archive": 9,
+                "book": 44,
+                "ids": [
+                  "901"
+                ]
+              }
+            },
+            "mode": 0,
+            "name": "Entry",
+            "query": "foreign at entry"
+          },
+          "expected": {
+            "distance": 10,
+            "folder": null,
+            "groups": {
+              "9_44": {
+                "archive": 9,
+                "book": 44,
+                "ids": [
+                  "901"
+                ]
+              }
+            },
+            "mode": 0,
+            "name": "Entry",
+            "query": "entry query"
+          },
+          "name": "reentry.stored_snapshot",
+          "passed": false
+        }
+      ],
+      "wrapper": {
+        "phase": "baseline02",
+        "started": true,
+        "childExit": 1,
+        "exit": 1,
+        "qualifiedComponentCompletion": true,
+        "componentResultSHA256": "f1736798ff696a7ecb10881190a1bf38dbb6528f1ce715d75facb8791bffbf36",
+        "seconds": 11.633174166,
+        "outerTimedOut": false,
+        "orchestrationError": null,
+        "stdoutSHA256": "02069dcd12993488a87132a2571e885f778e042c3b6a805995975dc1d05e2508",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ownProcessGroup": [],
+        "cleanup": [],
+        "inputsUnchanged": true
+      },
+      "after": {
+        "at": "2026-12-04T23:07:25.351375+00:00",
+        "ownProcessGroup": [],
+        "cleanup": [],
+        "disk": {
+          "total": 494384795648,
+          "used": 443433848832,
+          "free": 50950946816
+        }
+      },
+      "binary": {
+        "at": "2026-12-04T23:08:30.284909+00:00",
+        "phase": "baseline02",
+        "path": "/Users/m1/builds/Maktabah-29b4205e-result-writer-query-29cba681/baseline02/ResultWriterQueryComponent.app/Contents/MacOS/controls",
+        "bytes": 1343032,
+        "sha256": "1cd78b9d9fd14c539a5061d15f36ecf5fd2c12c30f6caeeaec2db2464a38e988",
+        "qualification": "Direct native file rehash; executable retained on native host, not copied into raw source/control archive."
+      }
+    },
+    "candidate01": {
+      "result": {
+        "schema": "otz-result-writer-query-result/1",
+        "started_at": "2026-12-04T23:14:20.094128+00:00",
+        "finished_at": "2026-12-04T23:14:30.722305+00:00",
+        "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+        "platform": "macOS-27.0-arm64-arm-64bit",
+        "prepare_only": false,
+        "source_ref": "29b4205e105bec6a63832b4b59ed607902ff89b9",
+        "qualified": true,
+        "errors": [],
+        "product_pass": 59,
+        "product_fail": 0,
+        "qualification_pass": 10,
+        "qualification_fail": 0,
+        "compile_exit": 0,
+        "runtime_exit": 0,
+        "runner_exit": 0,
+        "inputs_unchanged": true
+      },
+      "result_sha256": "ac860fc1b8a13d142f10659c5c5d6d8a75e2bab8f846c49e727871e212a8c346",
+      "failed_rows": [],
+      "wrapper": {
+        "phase": "candidate01",
+        "started": true,
+        "childExit": 0,
+        "exit": 0,
+        "qualifiedComponentCompletion": true,
+        "componentResultSHA256": "ac860fc1b8a13d142f10659c5c5d6d8a75e2bab8f846c49e727871e212a8c346",
+        "seconds": 10.983780666000001,
+        "outerTimedOut": false,
+        "orchestrationError": null,
+        "stdoutSHA256": "7f6b0db6dba30d3bc0372087bcce637f20ddfac61a7fceaf86257b7f3713855c",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ownProcessGroup": [],
+        "cleanup": [],
+        "inputsUnchanged": true
+      },
+      "after": {
+        "at": "2026-12-04T23:14:31.031707+00:00",
+        "ownProcessGroup": [],
+        "cleanup": [],
+        "disk": {
+          "total": 494384795648,
+          "used": 445180497920,
+          "free": 49204297728
+        }
+      },
+      "binary": {
+        "at": "2026-12-04T23:15:02.746625+00:00",
+        "phase": "candidate01",
+        "path": "/Users/m1/builds/Maktabah-29b4205e-result-writer-query-29cba681/candidate01/ResultWriterQueryComponent.app/Contents/MacOS/controls",
+        "bytes": 1343032,
+        "sha256": "b9e51b7c7e8ff86f90316156eba5a0939b9cb96cd89d4eff0a12ea94145283ba",
+        "qualification": "Direct native file rehash; executable retained on native host, not copied into raw source/control archive."
+      }
+    }
+  },
+  "actual_changes": [
+    {
+      "name": "captured.payload",
+      "before": {
+        "distance": 10,
+        "folder": null,
+        "groups": {
+          "2_31": {
+            "archive": 2,
+            "book": 31,
+            "ids": [
+              "101",
+              "102"
+            ]
+          },
+          "3_7": {
+            "archive": 3,
+            "book": 7,
+            "ids": [
+              "201"
+            ]
+          }
+        },
+        "mode": 0,
+        "name": "Alpha saved",
+        "query": "beta elsewhere"
+      },
+      "after": {
+        "distance": 10,
+        "folder": null,
+        "groups": {
+          "2_31": {
+            "archive": 2,
+            "book": 31,
+            "ids": [
+              "101",
+              "102"
+            ]
+          },
+          "3_7": {
+            "archive": 3,
+            "book": 7,
+            "ids": [
+              "201"
+            ]
+          }
+        },
+        "mode": 0,
+        "name": "Alpha saved",
+        "query": "alpha captured"
+      },
+      "expected": {
+        "distance": 10,
+        "folder": null,
+        "groups": {
+          "2_31": {
+            "archive": 2,
+            "book": 31,
+            "ids": [
+              "101",
+              "102"
+            ]
+          },
+          "3_7": {
+            "archive": 3,
+            "book": 7,
+            "ids": [
+              "201"
+            ]
+          }
+        },
+        "mode": 0,
+        "name": "Alpha saved",
+        "query": "alpha captured"
+      }
+    },
+    {
+      "name": "cleared_global.payload",
+      "before": null,
+      "after": {
+        "distance": 10,
+        "folder": null,
+        "groups": {
+          "2_31": {
+            "archive": 2,
+            "book": 31,
+            "ids": [
+              "101",
+              "102"
+            ]
+          },
+          "3_7": {
+            "archive": 3,
+            "book": 7,
+            "ids": [
+              "201"
+            ]
+          }
+        },
+        "mode": 0,
+        "name": "Hebrew saved",
+        "query": "שאלה נשמרת"
+      },
+      "expected": {
+        "distance": 10,
+        "folder": null,
+        "groups": {
+          "2_31": {
+            "archive": 2,
+            "book": 31,
+            "ids": [
+              "101",
+              "102"
+            ]
+          },
+          "3_7": {
+            "archive": 3,
+            "book": 7,
+            "ids": [
+              "201"
+            ]
+          }
+        },
+        "mode": 0,
+        "name": "Hebrew saved",
+        "query": "שאלה נשמרת"
+      }
+    },
+    {
+      "name": "cleared_global.dismiss",
+      "before": 0,
+      "after": 1,
+      "expected": 1
+    },
+    {
+      "name": "empty_capture.requests",
+      "before": 1,
+      "after": 0,
+      "expected": 0
+    },
+    {
+      "name": "empty_capture.dismiss",
+      "before": 1,
+      "after": 0,
+      "expected": 0
+    },
+    {
+      "name": "two_writers.first_payload",
+      "before": {
+        "distance": 10,
+        "folder": null,
+        "groups": {
+          "2_31": {
+            "archive": 2,
+            "book": 31,
+            "ids": [
+              "101",
+              "102"
+            ]
+          },
+          "3_7": {
+            "archive": 3,
+            "book": 7,
+            "ids": [
+              "201"
+            ]
+          }
+        },
+        "mode": 0,
+        "name": "First",
+        "query": "third global"
+      },
+      "after": {
+        "distance": 10,
+        "folder": null,
+        "groups": {
+          "2_31": {
+            "archive": 2,
+            "book": 31,
+            "ids": [
+              "101",
+              "102"
+            ]
+          },
+          "3_7": {
+            "archive": 3,
+            "book": 7,
+            "ids": [
+              "201"
+            ]
+          }
+        },
+        "mode": 0,
+        "name": "First",
+        "query": "first query"
+      },
+      "expected": {
+        "distance": 10,
+        "folder": null,
+        "groups": {
+          "2_31": {
+            "archive": 2,
+            "book": 31,
+            "ids": [
+              "101",
+              "102"
+            ]
+          },
+          "3_7": {
+            "archive": 3,
+            "book": 7,
+            "ids": [
+              "201"
+            ]
+          }
+        },
+        "mode": 0,
+        "name": "First",
+        "query": "first query"
+      }
+    },
+    {
+      "name": "two_writers.second_payload",
+      "before": {
+        "distance": 27,
+        "folder": null,
+        "groups": {
+          "9_44": {
+            "archive": 9,
+            "book": 44,
+            "ids": [
+              "901"
+            ]
+          }
+        },
+        "mode": 2,
+        "name": "Second",
+        "query": "third global"
+      },
+      "after": {
+        "distance": 27,
+        "folder": null,
+        "groups": {
+          "9_44": {
+            "archive": 9,
+            "book": 44,
+            "ids": [
+              "901"
+            ]
+          }
+        },
+        "mode": 2,
+        "name": "Second",
+        "query": "second query"
+      },
+      "expected": {
+        "distance": 27,
+        "folder": null,
+        "groups": {
+          "9_44": {
+            "archive": 9,
+            "book": 44,
+            "ids": [
+              "901"
+            ]
+          }
+        },
+        "mode": 2,
+        "name": "Second",
+        "query": "second query"
+      }
+    },
+    {
+      "name": "folder.payload",
+      "before": {
+        "distance": 37,
+        "folder": 42,
+        "groups": {
+          "2_31": {
+            "archive": 2,
+            "book": 31,
+            "ids": [
+              "101",
+              "102"
+            ]
+          },
+          "3_7": {
+            "archive": 3,
+            "book": 7,
+            "ids": [
+              "201"
+            ]
+          }
+        },
+        "mode": 3,
+        "name": "Named folder result",
+        "query": "wrong folder query"
+      },
+      "after": {
+        "distance": 37,
+        "folder": 42,
+        "groups": {
+          "2_31": {
+            "archive": 2,
+            "book": 31,
+            "ids": [
+              "101",
+              "102"
+            ]
+          },
+          "3_7": {
+            "archive": 3,
+            "book": 7,
+            "ids": [
+              "201"
+            ]
+          }
+        },
+        "mode": 3,
+        "name": "Named folder result",
+        "query": "near words"
+      },
+      "expected": {
+        "distance": 37,
+        "folder": 42,
+        "groups": {
+          "2_31": {
+            "archive": 2,
+            "book": 31,
+            "ids": [
+              "101",
+              "102"
+            ]
+          },
+          "3_7": {
+            "archive": 3,
+            "book": 7,
+            "ids": [
+              "201"
+            ]
+          }
+        },
+        "mode": 3,
+        "name": "Named folder result",
+        "query": "near words"
+      }
+    },
+    {
+      "name": "error_retry.failed_payload",
+      "before": {
+        "distance": 51,
+        "folder": 71,
+        "groups": {
+          "2_31": {
+            "archive": 2,
+            "book": 31,
+            "ids": [
+              "101",
+              "102"
+            ]
+          },
+          "3_7": {
+            "archive": 3,
+            "book": 7,
+            "ids": [
+              "201"
+            ]
+          }
+        },
+        "mode": 3,
+        "name": "Retry name",
+        "query": "foreign before failure"
+      },
+      "after": {
+        "distance": 51,
+        "folder": 71,
+        "groups": {
+          "2_31": {
+            "archive": 2,
+            "book": 31,
+            "ids": [
+              "101",
+              "102"
+            ]
+          },
+          "3_7": {
+            "archive": 3,
+            "book": 7,
+            "ids": [
+              "201"
+            ]
+          }
+        },
+        "mode": 3,
+        "name": "Retry name",
+        "query": "draft query"
+      },
+      "expected": {
+        "distance": 51,
+        "folder": 71,
+        "groups": {
+          "2_31": {
+            "archive": 2,
+            "book": 31,
+            "ids": [
+              "101",
+              "102"
+            ]
+          },
+          "3_7": {
+            "archive": 3,
+            "book": 7,
+            "ids": [
+              "201"
+            ]
+          }
+        },
+        "mode": 3,
+        "name": "Retry name",
+        "query": "draft query"
+      }
+    },
+    {
+      "name": "error_retry.retry_payload",
+      "before": {
+        "distance": 51,
+        "folder": 71,
+        "groups": {
+          "2_31": {
+            "archive": 2,
+            "book": 31,
+            "ids": [
+              "101",
+              "102"
+            ]
+          },
+          "3_7": {
+            "archive": 3,
+            "book": 7,
+            "ids": [
+              "201"
+            ]
+          }
+        },
+        "mode": 3,
+        "name": "Retry name",
+        "query": "foreign before retry"
+      },
+      "after": {
+        "distance": 51,
+        "folder": 71,
+        "groups": {
+          "2_31": {
+            "archive": 2,
+            "book": 31,
+            "ids": [
+              "101",
+              "102"
+            ]
+          },
+          "3_7": {
+            "archive": 3,
+            "book": 7,
+            "ids": [
+              "201"
+            ]
+          }
+        },
+        "mode": 3,
+        "name": "Retry name",
+        "query": "draft query"
+      },
+      "expected": {
+        "distance": 51,
+        "folder": 71,
+        "groups": {
+          "2_31": {
+            "archive": 2,
+            "book": 31,
+            "ids": [
+              "101",
+              "102"
+            ]
+          },
+          "3_7": {
+            "archive": 3,
+            "book": 7,
+            "ids": [
+              "201"
+            ]
+          }
+        },
+        "mode": 3,
+        "name": "Retry name",
+        "query": "draft query"
+      }
+    },
+    {
+      "name": "reentry.payload_query",
+      "before": "foreign at entry",
+      "after": "entry query",
+      "expected": "entry query"
+    },
+    {
+      "name": "reentry.stored_snapshot",
+      "before": {
+        "distance": 10,
+        "folder": null,
+        "groups": {
+          "9_44": {
+            "archive": 9,
+            "book": 44,
+            "ids": [
+              "901"
+            ]
+          }
+        },
+        "mode": 0,
+        "name": "Entry",
+        "query": "foreign at entry"
+      },
+      "after": {
+        "distance": 10,
+        "folder": null,
+        "groups": {
+          "9_44": {
+            "archive": 9,
+            "book": 44,
+            "ids": [
+              "901"
+            ]
+          }
+        },
+        "mode": 0,
+        "name": "Entry",
+        "query": "entry query"
+      },
+      "expected": {
+        "distance": 10,
+        "folder": null,
+        "groups": {
+          "9_44": {
+            "archive": 9,
+            "book": 44,
+            "ids": [
+              "901"
+            ]
+          }
+        },
+        "mode": 0,
+        "name": "Entry",
+        "query": "entry query"
+      }
+    }
+  ],
+  "fixed_product_inventory": [
+    "captured.producer_query",
+    "captured.producer_results",
+    "captured.producer_model",
+    "captured.global_before",
+    "captured.payload",
+    "captured.dismiss",
+    "captured.order",
+    "captured.global_after",
+    "captured.draft",
+    "cleared_global.producer_query",
+    "cleared_global.payload",
+    "cleared_global.dismiss",
+    "cleared_global.global_after",
+    "cleared_global.alerts",
+    "empty_capture.requests",
+    "empty_capture.dismiss",
+    "empty_capture.alerts",
+    "empty_capture.draft",
+    "equal.payload",
+    "equal.dismiss",
+    "equal.global_after",
+    "two_writers.distinct",
+    "two_writers.queries",
+    "two_writers.first_payload",
+    "two_writers.second_payload",
+    "two_writers.dismissals",
+    "two_writers.global_after",
+    "invalid_name.requests",
+    "invalid_name.dismiss",
+    "invalid_name.alerts",
+    "invalid_name.draft",
+    "folder.selection",
+    "folder.payload",
+    "folder.draft",
+    "folder.global_after",
+    "folder.dismiss",
+    "deselected.selection",
+    "deselected.payload",
+    "deselected.dismiss",
+    "error_retry.failed_payload",
+    "error_retry.exact_error",
+    "error_retry.alerts",
+    "error_retry.failed_dismiss",
+    "error_retry.failed_state",
+    "error_retry.failed_order",
+    "error_retry.retry_payload",
+    "error_retry.request_count",
+    "error_retry.alert_count",
+    "error_retry.retry_dismiss",
+    "error_retry.final_order",
+    "error_retry.final_state",
+    "empty_results.payload",
+    "empty_results.dismiss",
+    "reentry.payload_query",
+    "reentry.writer_query",
+    "reentry.global_after",
+    "reentry.stored_snapshot",
+    "reentry.dismiss",
+    "reentry.draft"
+  ],
+  "fixed_qualification_inventory": [
+    "main_thread",
+    "original_nib_available",
+    "real_writer_factory",
+    "original_nib_outlets",
+    "native_action_delivery",
+    "native_outline_identity",
+    "all_views_unmounted",
+    "appearance_tasks_not_started",
+    "explicit_popover_boundary",
+    "no_window_or_activation"
+  ],
+  "literal_oracles_reconstructed": 59,
+  "setup_predicates_recomputed": true,
+  "same_compiler_sdk_and_effective_recorded_environment": true,
+  "normalized_commands_exact": true,
+  "first_attempt": "baseline01 NOT_STARTED exit75; historical PID9357 identity UNKNOWN; self-observer cwd behavior reproduced, neutral cwd resolved without controller/guard changes. Separate refusal archive retained.",
+  "boundary": [
+    "Whole original AppKit controller/nib/viewDidLoad/native button and outline selection exercised without a window.",
+    "Exact original producer members/serializer/options inside explicit receiver shells; only two reversible factory substitutions.",
+    "Display/edited-name inputs supplied by setup; viewDidAppear/detached folder Task and super.dismiss not executed.",
+    "Storage/presentation/alerts/dismissal terminate at explicit memory ports; no DB/cloud/engine/App/SDK or mounted-popover acceptance.",
+    "Mutable nearDistance unchanged; entry capture is the original local let, endpoint reentry only.",
+    "Executables remain on Mac; direct native hashes recorded; system frameworks not separately hashed."
+  ],
+  "qualifier_sha256": "d6ca9e21e1281dd6a767f6fdbaa3618bbf1aed118fb3d6b7e32df05e0f2390c1"
+}

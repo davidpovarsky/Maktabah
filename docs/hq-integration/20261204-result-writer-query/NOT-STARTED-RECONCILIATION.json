@@ -1,0 +1,106 @@
+{
+  "at": "2026-12-04T23:04:58.041973+00:00",
+  "status": "NOT_STARTED",
+  "phase": "baseline01",
+  "job_id": "job_aac2144ebd4e",
+  "exit": 75,
+  "started_at": "2026-12-04T23:00:35.943130+00:00",
+  "finished_at": "2026-12-04T23:00:37.644453+00:00",
+  "raw_archive_sha256": "9aaa629c7eea3159512b5fb92f59bcd6dd95b9ec8637ab92a02fc5d81ad4ab27",
+  "raw_index": {
+    "at": "2026-12-04T23:04:58.042934+00:00",
+    "phase": "baseline01",
+    "status": "NOT_STARTED",
+    "controller_exit": 75,
+    "files": [
+      {
+        "path": "baseline01-DISPATCH.json",
+        "bytes": 855,
+        "sha256": "b94b9fbc3772504904b6f6f73663fc7297e20bf74bd7c1722e09fd6edea2f168"
+      },
+      {
+        "path": "baseline01-controller.stdout",
+        "bytes": 130,
+        "sha256": "cd8afad3fe6b442c2630ae9a8c81c71f59c21678d7a234a29e2691a2a4dd900c"
+      },
+      {
+        "path": "baseline01-controller.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "baseline01-FIT.json",
+        "bytes": 723247,
+        "sha256": "5a01514f49d271bff15e8c863328412fa3bc16c53c94f6e5c913bca4e6c6be37"
+      },
+      {
+        "path": "baseline01-ADMISSION-RECONCILIATION01.json",
+        "bytes": 43326,
+        "sha256": "f3757720e48c5b1ee9fa0fe413d5ad3b26a6cd83509e58f5d62e271c1a785717"
+      },
+      {
+        "path": "baseline01-NEUTRAL-CWD-SCOPE01.json",
+        "bytes": 43276,
+        "sha256": "ce90d975759fb42a32cb043775f625e92b3c7d2a1e6bbf88ad43ae1159172f3b"
+      }
+    ]
+  },
+  "interpretation": {
+    "product_unchanged": true,
+    "compiler_or_runtime_started": false,
+    "phase_directory_exists": false,
+    "launch_receipt_exists": false,
+    "resource_fit": {
+      "free_disk_bytes": 52979077120,
+      "available_estimate_bytes": 3939696640
+    },
+    "sole_admission_obstacle": {
+      "pid": 9357,
+      "identity": null,
+      "cwd": "/Users/m1/builds/Maktabah-29b4205e-result-writer-query-29cba681"
+    },
+    "historical_pid_identity": "Unknown; pre-lsof identity inventory has no row; subsequent retained FIT ps has only9354 and9355, not9357.",
+    "launcher_cwd_provenance": "Actual executed Sentinel invocation source used subprocess.run(...,cwd=root); persisted DISPATCH did not itself record cwd.",
+    "observer_reproduction": "A separate read-only lsof Popen capturedPID10727 and returned exactly itself as sole root-cwd row; then exited normally.",
+    "neutral_probe": {
+      "cwd": "/Users/m1/builds",
+      "pid": 11149,
+      "root_matches": [],
+      "after_pids": [
+        9354,
+        9355,
+        9357,
+        11149
+      ],
+      "ps_exit": 1
+    },
+    "next_proposal": "Keep controller25a4/runneraf52/product85c4 exact; one distinct baseline02 only after root gate, invoke controller from neutral /Users/m1/builds; runner keeps original own ROOT cwd/session.",
+    "no_signals": true,
+    "no_retry": true,
+    "no_candidate_edit": true
+  },
+  "notification": {
+    "id": "job_aac2144ebd4e",
+    "type": "job_result",
+    "source": "script_run@host_a7a5c99a2800101b",
+    "severity": "warning",
+    "tool": "script_run",
+    "host": "host_a7a5c99a2800101b",
+    "status": "failed",
+    "exit_code": 75,
+    "created_at": 1796425235.8961139,
+    "started_at": "2026-12-04T23:00:35.943130+00:00",
+    "finished_at": "2026-12-04T23:00:37.644453+00:00",
+    "duration_s": 1.7,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 300,
+    "read": true,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"returncode\": 75, \"stdout\": \"{\\\"phase\\\": \\\"baseline01\\\", \\\"started\\\": false, \\\"reason\\\": \\\"actual incremental capacity or exact existing own scope prevents admission\\\"}\\n\", \"stderr\": \"\"}"
+  }
+}

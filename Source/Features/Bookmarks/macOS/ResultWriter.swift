@@ -111,7 +111,7 @@ class ResultWriter: NSViewController {
     }
 
     @IBAction func saveClicked(_ sender: Any) {
-        let query = OptionSearchVC.query
+        let query = self.query
         if query.isEmpty { return }
 
         let folderId: Int64?
