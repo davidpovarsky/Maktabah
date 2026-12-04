@@ -1,0 +1,41 @@
+{
+  "base": "d4c7315653fb5b187c31e61616fa742146a156f1",
+  "path": "Source/Features/Search/Models/CopyableResult.swift",
+  "original": {
+    "bytes": 2677,
+    "sha256": "569676fc0c4c78d08871b21bb61925d59ec70bc55aa70460b4aa704681795ff4",
+    "blob": "fcd8e53a09eb2a5c0bc9c51352576c8b7ef7b110"
+  },
+  "candidate": {
+    "bytes": 2964,
+    "sha256": "16d76f7ef7c4fea674cdd8c09d56857fbecb10a7307027c3a127fe704f059b36",
+    "blob": "e8c98af739dc2ac30c3e94af1c5c78ff527e1658"
+  },
+  "insertion": "        if let result = self as? SearchResultItem,\n           result.backendLocator != nil || result.archive == \"Otzaria\" || result.archive == \"Sefaria\",\n           let reference = result.locationDisplayText, !reference.isEmpty {\n            return result.formatForClipboard()\n        }\n",
+  "exact_inverse": true,
+  "numstat": "5\t0\tSource/Features/Search/Models/CopyableResult.swift",
+  "patch": "diff --git a/Source/Features/Search/Models/CopyableResult.swift b/Source/Features/Search/Models/CopyableResult.swift\nindex fcd8e53..e8c98af 100644\n--- a/Source/Features/Search/Models/CopyableResult.swift\n+++ b/Source/Features/Search/Models/CopyableResult.swift\n@@ -22,6 +22,11 @@ protocol CopyableResult {\n \n extension CopyableResult {\n     func formatForClipboard() -> String {\n+        if let result = self as? SearchResultItem,\n+           result.backendLocator != nil || result.archive == \"Otzaria\" || result.archive == \"Sefaria\",\n+           let reference = result.locationDisplayText, !reference.isEmpty {\n+            return result.formatForClipboard()\n+        }\n         let isArabic = bookTitle.range(of: \"\\\\p{Arabic}\", options: .regularExpression) != nil\n         if isArabic {\n             let pageArab = String(page).convertToArabicDigits()\n",
+  "runner_sha256": "c8d86ab4b3a8b59ddff32fd9b3a4b752bfda9aeae50b0b4a6c999769963a395f",
+  "pair_sha256": "0f6609f51876e74fc48027f1a4d3c8601cf24409a7072b4aa5d0782c8463dfbd",
+  "source_carry": {
+    "pbx_target_memberships": 7,
+    "existing_reader_compile_closure_sizes": [
+      21,
+      23,
+      23
+    ],
+    "old_receipts_are_current_integrated_acceptance": false,
+    "statement": "CopyableResult changes the complete input identity of these source closures; prior Reader/native receipts stay attributed to original immutable sources. Original runners and owners unchanged; no replay."
+  },
+  "ownership": {
+    "receipt": "OWNERSHIP-20261204T134306.json",
+    "sha256": "82a4f8ca1e5f86166dfe620372f9251a57c4e073c4fbe2e5c576385b7ff24f2f",
+    "contexts": 184,
+    "indexed_original": 179,
+    "physical_original": 31,
+    "metadata_exceptions_retained": 17,
+    "stripped_states_retained": 2,
+    "pre_edit_receipt_sha256": "e9ba458f37babd1cd436e8103890338beec4c1faf85502a658a6fe7f619740bd"
+  },
+  "scope": "Canonical nonempty reference delegation only; full localized fallback/protocol bytes preserved. Native clipboard/IPC/UI/App/engine/provider/database/codec NOT_RUN."
+}

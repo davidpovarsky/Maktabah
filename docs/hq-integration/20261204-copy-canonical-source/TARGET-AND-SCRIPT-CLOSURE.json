@@ -1,0 +1,464 @@
+{
+  "current": "d4c7315653fb5b187c31e61616fa742146a156f1",
+  "historicalReadBase": "f219511e324caaf2fa99ef06e3a409c01f1ca5e7",
+  "pbx": {
+    "publicRef": "d4c7315653fb5b187c31e61616fa742146a156f1",
+    "objectCount": 3986,
+    "tokenCount": 76613,
+    "fullParseConsumed": true,
+    "refs": {
+      "4BCCCB612F9C41310027EC18": {
+        "isa": "PBXFileReference",
+        "lastKnownFileType": "sourcecode.swift",
+        "path": "CopyableResult.swift",
+        "sourceTree": "<group>",
+        "resolved": [
+          "Source/Features/Search/Models/CopyableResult.swift"
+        ]
+      },
+      "FE5000010000000000000001": {
+        "isa": "PBXFileReference",
+        "fileEncoding": "4",
+        "lastKnownFileType": "sourcecode.swift",
+        "path": "SearchResultItem.swift",
+        "sourceTree": "<group>",
+        "resolved": [
+          "Source/Features/Search/Models/SearchResultItem.swift"
+        ]
+      },
+      "36CE6618FE9EC18F07BFBFCA": {
+        "isa": "PBXFileReference",
+        "lastKnownFileType": "sourcecode.swift",
+        "path": "Source/Features/Search/Models/CopyableResult.swift",
+        "sourceTree": "SOURCE_ROOT",
+        "resolved": [
+          "Source/Features/Search/Models/CopyableResult.swift"
+        ]
+      },
+      "3E4AAFDD9CB6B89D5BDD2017": {
+        "isa": "PBXFileReference",
+        "lastKnownFileType": "sourcecode.swift",
+        "path": "Source/Features/Search/Models/SearchResultItem.swift",
+        "sourceTree": "SOURCE_ROOT",
+        "resolved": [
+          "Source/Features/Search/Models/SearchResultItem.swift"
+        ]
+      }
+    },
+    "targets": [
+      {
+        "id": "F30578012FA46222005732C6",
+        "name": "Maktabah-iOSUITests",
+        "productType": "com.apple.product-type.bundle.ui-testing",
+        "pairs": [],
+        "copy": 0,
+        "result": 0
+      },
+      {
+        "id": "4B3202272EDAFE85003B95D1",
+        "name": "Maktabah",
+        "productType": "com.apple.product-type.application",
+        "pairs": [
+          {
+            "phase": "4B3202242EDAFE85003B95D1",
+            "buildFile": "FE5000020000000000000002",
+            "fileRef": "FE5000010000000000000001",
+            "resolved": [
+              "Source/Features/Search/Models/SearchResultItem.swift"
+            ]
+          },
+          {
+            "phase": "4B3202242EDAFE85003B95D1",
+            "buildFile": "4BCCCB622F9C41310027EC18",
+            "fileRef": "4BCCCB612F9C41310027EC18",
+            "resolved": [
+              "Source/Features/Search/Models/CopyableResult.swift"
+            ]
+          }
+        ],
+        "copy": 1,
+        "result": 1
+      },
+      {
+        "id": "4B7C90A02F83494200454BE1",
+        "name": "Maktabah-Direct",
+        "productType": "com.apple.product-type.application",
+        "pairs": [
+          {
+            "phase": "4B7C90A52F83494200454BE1",
+            "buildFile": "FE5000030000000000000003",
+            "fileRef": "FE5000010000000000000001",
+            "resolved": [
+              "Source/Features/Search/Models/SearchResultItem.swift"
+            ]
+          },
+          {
+            "phase": "4B7C90A52F83494200454BE1",
+            "buildFile": "4BCCCB632F9C41310027EC18",
+            "fileRef": "4BCCCB612F9C41310027EC18",
+            "resolved": [
+              "Source/Features/Search/Models/CopyableResult.swift"
+            ]
+          }
+        ],
+        "copy": 1,
+        "result": 1
+      },
+      {
+        "id": "4BD8A4E6307E521A00E04BCB",
+        "name": "MaktabahTests",
+        "productType": "com.apple.product-type.bundle.unit-test",
+        "pairs": [],
+        "copy": 0,
+        "result": 0
+      },
+      {
+        "id": "A4F8961C86444956FF410500",
+        "name": "MaktabahWidgetExtension",
+        "productType": "com.apple.product-type.app-extension",
+        "pairs": [],
+        "copy": 0,
+        "result": 0
+      },
+      {
+        "id": "F30576DD2FA46222005732C6",
+        "name": "Maktabah-iOS",
+        "productType": "com.apple.product-type.application",
+        "pairs": [
+          {
+            "phase": "F30576E22FA46222005732C6",
+            "buildFile": "FE5000040000000000000004",
+            "fileRef": "FE5000010000000000000001",
+            "resolved": [
+              "Source/Features/Search/Models/SearchResultItem.swift"
+            ]
+          },
+          {
+            "phase": "F30576E22FA46222005732C6",
+            "buildFile": "F305770C2FA46222005732C6",
+            "fileRef": "4BCCCB612F9C41310027EC18",
+            "resolved": [
+              "Source/Features/Search/Models/CopyableResult.swift"
+            ]
+          }
+        ],
+        "copy": 1,
+        "result": 1
+      },
+      {
+        "id": "9A7A8DF8CEC43F196DDCD80A",
+        "name": "Maktabah-iOSNativeTests",
+        "productType": "com.apple.product-type.bundle.unit-test",
+        "pairs": [],
+        "copy": 0,
+        "result": 0
+      },
+      {
+        "id": "2D2AA56E77D91C1C5D1DBB8D",
+        "name": "MaktabahSystemIntents",
+        "productType": "com.apple.product-type.extensionkit-extension",
+        "pairs": [
+          {
+            "phase": "23401D9AE2BDCF02CCBA07EE",
+            "buildFile": "558D54104BDB40344A143680",
+            "fileRef": "36CE6618FE9EC18F07BFBFCA",
+            "resolved": [
+              "Source/Features/Search/Models/CopyableResult.swift"
+            ]
+          },
+          {
+            "phase": "23401D9AE2BDCF02CCBA07EE",
+            "buildFile": "476B81EABE5BF6B3BCC709B4",
+            "fileRef": "3E4AAFDD9CB6B89D5BDD2017",
+            "resolved": [
+              "Source/Features/Search/Models/SearchResultItem.swift"
+            ]
+          }
+        ],
+        "copy": 1,
+        "result": 1
+      },
+      {
+        "id": "E7DB4E266EA0A730A28AF4DD",
+        "name": "MaktabahAction",
+        "productType": "com.apple.product-type.app-extension",
+        "pairs": [
+          {
+            "phase": "1784A3A104EF797F8BF241AC",
+            "buildFile": "5486497AB3F6347624B26E03",
+            "fileRef": "36CE6618FE9EC18F07BFBFCA",
+            "resolved": [
+              "Source/Features/Search/Models/CopyableResult.swift"
+            ]
+          },
+          {
+            "phase": "1784A3A104EF797F8BF241AC",
+            "buildFile": "04805073181CBD28BD646E53",
+            "fileRef": "3E4AAFDD9CB6B89D5BDD2017",
+            "resolved": [
+              "Source/Features/Search/Models/SearchResultItem.swift"
+            ]
+          }
+        ],
+        "copy": 1,
+        "result": 1
+      },
+      {
+        "id": "F6ECDC9818CEE264FFF08A88",
+        "name": "MaktabahSpotlightPreview",
+        "productType": "com.apple.product-type.app-extension",
+        "pairs": [
+          {
+            "phase": "624BFAACCDE4D95D178F803C",
+            "buildFile": "B02C3B869A7A92465705CBE1",
+            "fileRef": "36CE6618FE9EC18F07BFBFCA",
+            "resolved": [
+              "Source/Features/Search/Models/CopyableResult.swift"
+            ]
+          },
+          {
+            "phase": "624BFAACCDE4D95D178F803C",
+            "buildFile": "9C023ED85B3787D19C65A637",
+            "fileRef": "3E4AAFDD9CB6B89D5BDD2017",
+            "resolved": [
+              "Source/Features/Search/Models/SearchResultItem.swift"
+            ]
+          }
+        ],
+        "copy": 1,
+        "result": 1
+      },
+      {
+        "id": "FA8F239DCEBD598462DDE4FA",
+        "name": "MaktabahShare",
+        "productType": "com.apple.product-type.app-extension",
+        "pairs": [
+          {
+            "phase": "6816C5DE2E4A5D7D29B54E6E",
+            "buildFile": "3CA890AA3D2B37EFA85B5088",
+            "fileRef": "36CE6618FE9EC18F07BFBFCA",
+            "resolved": [
+              "Source/Features/Search/Models/CopyableResult.swift"
+            ]
+          },
+          {
+            "phase": "6816C5DE2E4A5D7D29B54E6E",
+            "buildFile": "8CA419D96512938A0F2A86CD",
+            "fileRef": "3E4AAFDD9CB6B89D5BDD2017",
+            "resolved": [
+              "Source/Features/Search/Models/SearchResultItem.swift"
+            ]
+          }
+        ],
+        "copy": 1,
+        "result": 1
+      }
+    ],
+    "filterConfigs": []
+  },
+  "drivers": [
+    {
+      "path": "Tests/HQ/reader-session/reader_session_migration_controls.py",
+      "bytes": 23671,
+      "sha256": "7b86fc348444f4dd7c3e8d9d7769865ae50bfb05910755eb3842d662a64becf4",
+      "blob": "09d24409f03b78d76f5014f0f24ee21593e6481b",
+      "source_count": 21,
+      "copy_count": 1,
+      "result_count": 1,
+      "source_list": "SOURCES = [\n    MANAGER,\n    \"Source/Core/AppCoordinator/AppMode.swift\",\n    \"Source/Features/Reader/Models/ReaderState.swift\",\n    \"Source/Core/ViewModels/Protocols/ViewModelProtocols.swift\",\n    \"Source/Core/Configuration/AppLogger.swift\",\n    \"Source/LibraryBackend/LibraryBackendModels.swift\",\n    \"Source/LibraryBackend/LibraryBackendProtocols.swift\",\n    \"Source/LibraryBackend/StudyLayout/LibraryStudyLayoutPreferences.swift\",\n    \"Source/Features/Library/Models/BooksData.swift\",\n    \"Source/Features/Narrator/Models/Rowi.swift\",\n    \"Source/Features/Narrator/Models/TarjamahResult.swift\",\n    \"Source/Features/Narrator/Models/TarjamahMen.swift\",\n    \"Source/Features/Narrator/Models/TabaqaGroup.swift\",\n    \"Source/Features/Search/Models/SearchResultItem.swift\",\n    \"Source/Features/Search/Models/CopyableResult.swift\",\n    \"Source/Core/TextProcessing/StringInterner.swift\",\n    \"Source/Core/TextProcessing/String+Arabic.swift\",\n    \"Source/Core/TextProcessing/String+ArabicDigits.swift\",\n    \"Source/Core/TextProcessing/String+TextCleaning.swift\",\n    \"Source/Core/Configuration/Typhography/ArabicFont.swift\",\n    \"Source/Extensions/NSAttributedString+Archiving.swift\",\n]",
+      "compile_loop": "for source in SOURCES:\n        path = args.output / \"original-source\" / source\n        path.parent.mkdir(parents=True, exist_ok=True)\n        path.write_bytes(isolated.encode() if source == MANAGER else (args.repo / source).read_bytes())\n        compiled.append(path)",
+      "compile_command_line": [
+        350,
+        "               \"-module-cache-path\", str(args.output / \"module-cache\"), *map(str, compiled), \"-o\", str(executable)]"
+      ],
+      "same_as_saved_f219_snapshot": true
+    },
+    {
+      "path": "Tests/HQ/reader/IOSEmptySessionControls.py",
+      "bytes": 22030,
+      "sha256": "c01652671b7886b16c411567d94e9da476bca409ae3c083346c3d148104dfb8f",
+      "blob": "4ba447c988f835dcc44d73cbc5cd45e8cf8f3c33",
+      "source_count": 23,
+      "copy_count": 1,
+      "result_count": 1,
+      "source_list": "SOURCES = [\n    MANAGER,\n    \"Source/ChavrusaText/Navigation/SerializedSessionWriter.swift\",\n    \"Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift\",\n    \"Source/Core/AppCoordinator/AppMode.swift\",\n    \"Source/Features/Reader/Models/ReaderState.swift\",\n    \"Source/Core/ViewModels/Protocols/ViewModelProtocols.swift\",\n    \"Source/Core/Configuration/AppLogger.swift\",\n    \"Source/LibraryBackend/LibraryBackendModels.swift\",\n    \"Source/LibraryBackend/LibraryBackendProtocols.swift\",\n    \"Source/LibraryBackend/StudyLayout/LibraryStudyLayoutPreferences.swift\",\n    \"Source/Features/Library/Models/BooksData.swift\",\n    \"Source/Features/Narrator/Models/Rowi.swift\",\n    \"Source/Features/Narrator/Models/TarjamahResult.swift\",\n    \"Source/Features/Narrator/Models/TarjamahMen.swift\",\n    \"Source/Features/Narrator/Models/TabaqaGroup.swift\",\n    \"Source/Features/Search/Models/SearchResultItem.swift\",\n    \"Source/Features/Search/Models/CopyableResult.swift\",\n    \"Source/Core/TextProcessing/StringInterner.swift\",\n    \"Source/Core/TextProcessing/String+Arabic.swift\",\n    \"Source/Core/TextProcessing/String+ArabicDigits.swift\",\n    \"Source/Core/TextProcessing/String+TextCleaning.swift\",\n    \"Source/Core/Configuration/Typhography/ArabicFont.swift\",\n    \"Source/Extensions/NSAttributedString+Archiving.swift\",\n]",
+      "compile_loop": "for source in SOURCES:\n        path = args.output / \"original-source\" / source\n        path.parent.mkdir(parents=True, exist_ok=True)\n        path.write_bytes(isolated.encode() if source == MANAGER else (args.repo / source).read_bytes())\n        compiled.append(path)",
+      "compile_command_line": [
+        332,
+        "               \"-module-cache-path\", str(args.output / \"module-cache\"), *map(str, compiled), \"-o\", str(executable)]"
+      ],
+      "same_as_saved_f219_snapshot": true
+    },
+    {
+      "path": "Tests/HQ/reader/IOSSessionSchemaControls.py",
+      "bytes": 27735,
+      "sha256": "9cbcf0450a752fedef9d4c67e1d1669a04724a63eb90e5ff7bb40e4633247d34",
+      "blob": "3980a5041f18eb9fa8f4d0b0a78d57760a11c33b",
+      "source_count": 23,
+      "copy_count": 1,
+      "result_count": 1,
+      "source_list": "SOURCES = [\n    MANAGER,\n    \"Source/ChavrusaText/Navigation/SerializedSessionWriter.swift\",\n    \"Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift\",\n    \"Source/Core/AppCoordinator/AppMode.swift\",\n    \"Source/Features/Reader/Models/ReaderState.swift\",\n    \"Source/Core/ViewModels/Protocols/ViewModelProtocols.swift\",\n    \"Source/Core/Configuration/AppLogger.swift\",\n    \"Source/LibraryBackend/LibraryBackendModels.swift\",\n    \"Source/LibraryBackend/LibraryBackendProtocols.swift\",\n    \"Source/LibraryBackend/StudyLayout/LibraryStudyLayoutPreferences.swift\",\n    \"Source/Features/Library/Models/BooksData.swift\",\n    \"Source/Features/Narrator/Models/Rowi.swift\",\n    \"Source/Features/Narrator/Models/TarjamahResult.swift\",\n    \"Source/Features/Narrator/Models/TarjamahMen.swift\",\n    \"Source/Features/Narrator/Models/TabaqaGroup.swift\",\n    \"Source/Features/Search/Models/SearchResultItem.swift\",\n    \"Source/Features/Search/Models/CopyableResult.swift\",\n    \"Source/Core/TextProcessing/StringInterner.swift\",\n    \"Source/Core/TextProcessing/String+Arabic.swift\",\n    \"Source/Core/TextProcessing/String+ArabicDigits.swift\",\n    \"Source/Core/TextProcessing/String+TextCleaning.swift\",\n    \"Source/Core/Configuration/Typhography/ArabicFont.swift\",\n    \"Source/Extensions/NSAttributedString+Archiving.swift\",\n]",
+      "compile_loop": "for source in SOURCES:\n        path = args.output / \"original-source\" / source\n        path.parent.mkdir(parents=True, exist_ok=True)\n        path.write_bytes(isolated.encode() if source == MANAGER else (args.repo / source).read_bytes())\n        compiled.append(path)",
+      "compile_command_line": [
+        409,
+        "               \"-module-cache-path\", str(args.output / \"module-cache\"), *map(str, compiled), \"-o\", str(executable)]"
+      ],
+      "same_as_saved_f219_snapshot": true
+    }
+  ],
+  "delta": [
+    {
+      "path": "Tests/FolderPickerSecurityScope/Cases.swift",
+      "blob": "ccd7ce513e4a1581d36a6fd9236212b51f93b49a",
+      "bytes": 20076,
+      "sha256": "99fe593b99b34ad09f6b2ab346985a5e5e477a0e0e3b7b11dbb3cbc88193fd74",
+      "copyable": false
+    },
+    {
+      "path": "Tests/FolderPickerSecurityScope/ComponentBoundaries.swift",
+      "blob": "00782289be9e9fb74addaea15f5661021ebb9ea4",
+      "bytes": 2484,
+      "sha256": "d15c01b7e77a4f336745251bc0994b2ca757ab2a32c05f8221201b054da5a4bf",
+      "copyable": false
+    },
+    {
+      "path": "Tests/FolderPickerSecurityScope/ScopeRecorder.h",
+      "blob": "5afed09f53c5051997f43b1dc04660ca92a3da6a",
+      "bytes": 294,
+      "sha256": "9f08d1ad9f202e7da44e1a1aac3e0d8e8cb5201a3b25d1cb6b2690753a289b76",
+      "copyable": false
+    },
+    {
+      "path": "Tests/FolderPickerSecurityScope/ScopeRecorder.m",
+      "blob": "f31a5c0cd5125223b3f4db00e6b06c144304eeae",
+      "bytes": 6196,
+      "sha256": "d84c771b281fefaeb4324ccc672186d286dea7d6a9db537bd4a9dfc7cd51c061",
+      "copyable": false
+    },
+    {
+      "path": "Tests/FolderPickerSecurityScope/run.py",
+      "blob": "a9db2cc182d42df6d412a319fad5bf62227412e0",
+      "bytes": 10754,
+      "sha256": "093c86ca30cd3a771c8424c25f97457f047a4298dab9d52f7f5bc7ee533d9f9c",
+      "copyable": false
+    },
+    {
+      "path": "Tests/HQ/reader/ReaderCitationLocalizationControls.py",
+      "blob": "44a16f4eb9e8cb5c9383f09c8b78800e089b3f22",
+      "bytes": 23910,
+      "sha256": "f18a0dcf9763530fa42398e92c46501572ce3b8637c2c6208ddc905040d13a47",
+      "copyable": false
+    },
+    {
+      "path": "Tests/HQ/reader/ReaderNavigationDebounceControls.py",
+      "blob": "c4c72f12b0d8c2a46b836df3a8ad07eee4888cc5",
+      "bytes": 20953,
+      "sha256": "c2b3b6d26902b8b0e2dc4c4701ee334acc259ea182e934a1445a6c9fcd8e7335",
+      "copyable": false
+    },
+    {
+      "path": "Tests/HQ/search/CommandPaletteRecentsRefreshTests.py",
+      "blob": "6426a532b0159c39c591c27546aef4bae9777765",
+      "bytes": 28814,
+      "sha256": "211ab1a4e31cb56b2aedc36d41300d2cc023914c41db06793934c33776afeb3e",
+      "copyable": false
+    }
+  ],
+  "unchangedRootEntries": [
+    {
+      "path": ".github",
+      "sha": "be64dde2d49a74850c9ffec81c51611581e16c50"
+    },
+    {
+      "path": "Maktabah.xcodeproj",
+      "sha": "9de26f7e2801c3c0a0a31ef9934e3d98408f6a28"
+    },
+    {
+      "path": "Package.swift",
+      "sha": "6fdae06607df4068c5629c592334dbf5ecd89dbe"
+    },
+    {
+      "path": "Scripts",
+      "sha": "b2df66416b8f05959416e81f9ffe9eb25b6299f2"
+    },
+    {
+      "path": "scripts",
+      "sha": "547c0943e5c4f8479f6977404ad3e892bc4ddf8e"
+    },
+    {
+      "path": "tools",
+      "sha": "97b6918767047ed0726f34936c6ecc02708e1c2a"
+    },
+    {
+      "path": "ci_scripts",
+      "sha": "d8272f500d6541ef97d05903c6bda0ad48623417"
+    },
+    {
+      "path": "Vendor",
+      "sha": "17683780a8357037bbeabe9eaf569a47d6796342"
+    }
+  ],
+  "limitations": "Static immutable source membership and compiler-recipe inspection only. No build/test/producer execution. Initial printed empty-AST-list result was not used; nonempty SOURCES assignments and actual compile loops are joined here.",
+  "sourceGrepReceipt": "SCRIPT-CLOSURE-READS.json",
+  "sourceGrepReceiptSHA256": "612c697527dd333b3705a0ac413732c12e3fd1ec84c4e6d03d8a1f1a7b195398",
+  "packages": [
+    {
+      "path": "Source/ChavrusaText/Dependencies/CommandPalette/Package.swift",
+      "bytes": 414,
+      "sha256": "7468d65b495d01e3c06e4c8b508e8999b0c42aba46e57eb27de8cd4f84bad3c6",
+      "blob": "29b39d3e69cb0197a099768a7a8dbff793aacfa7"
+    },
+    {
+      "path": "Source/ChavrusaText/StudyWorkspace/UI/DuckDuckGoTabsPort/Package.swift",
+      "bytes": 732,
+      "sha256": "111e70db76c89abb69250b97a206f2e3acda643bc40a5bc9a7ce6eaf0be97bef",
+      "blob": "bfdc15a8519a6a8d09f0a825c4b2103e0385a17e"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Package.swift",
+      "bytes": 733,
+      "sha256": "30810ec0842475583fc7271936e99dbe2ee86d07fe92a5882e1b925eeaad8438",
+      "blob": "839d2004c8cd2a966073ff1e5cf3745bd33c3b23"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Package.swift",
+      "bytes": 701,
+      "sha256": "f89a4943ec3b20027ff315e99e7e20296087f414d9cbcc81e27b47f18699b4b2",
+      "blob": "125ecf527f49830015b68e2ecb59c15a211df61b"
+    },
+    {
+      "path": "Source/Otzaria/Actions/Package.swift",
+      "bytes": 446,
+      "sha256": "f3c61079df27e8b27ad08675db230b478995218f3f781993488a622390799944",
+      "blob": "6e0f66e23a58df559e2eccdd62c5b894437aada8"
+    },
+    {
+      "path": "Source/Otzaria/UIRouting/Package.swift",
+      "bytes": 603,
+      "sha256": "8b9dcabb4f131d53675e560fb853b1a7038b9af17cc84d6adf3aafaca092bf09",
+      "blob": "1c7d5d67a69d7ec920575a19e00d0118d3611cc8"
+    },
+    {
+      "path": "Tests/HQ/occurrence-app/Package.swift",
+      "bytes": 1667,
+      "sha256": "50316a1660552987e9780c98183666260af6fa10dcdd9180a6e4b2d3da3b663f",
+      "blob": "b552c7592c318b68999659e6ed2d481798c189b5"
+    },
+    {
+      "path": "Tests/HQ/sefaria-exact/Package.swift",
+      "bytes": 587,
+      "sha256": "d8c12c6868e85c6063bc01cd530fe2abffa12e1f2a05afbcd07b22cfd6a7dc32",
+      "blob": "38f0990edd0cf92fff3bec3b5bf350823cfe6d4f"
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/Package.swift",
+      "bytes": 1374,
+      "sha256": "d9e183a71c06d9dbcec8388f4253746fade0f08a157fea64e494210988e1f325",
+      "blob": "2d5d0bfc1742d5d871d4fbca737f92080037226a"
+    }
+  ],
+  "package_decision": "Root Package.swift uses explicit component source whitelists containing neither file; the nine other tracked manifests use local package source subdirectories or explicit other-source lists. No package compiles this full generic helper alone.",
+  "grep_decision": "Three full-original Reader drivers compile both types. Other CopyableResult matches are explicit fixture protocol definitions, a prior runner extracting only the unchanged protocol declaration, or migration ledger text. Eight newly added source/runner files since the grep base contain no CopyableResult reference and match their immutable current Git blob hashes.",
+  "locale_proof": "The proposed new pair will compile complete original LibraryBackendModels.swift, including LibraryPresentationPolicy.prefersHebrew with default Locale.preferredLanguages.first, and qualify actual per-process locale. No policy bool port.",
+  "created_at": "2026-12-04T14:05:04.633429+00:00"
+}

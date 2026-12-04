@@ -1,0 +1,306 @@
+{
+  "at": "2026-12-04T14:42:03.196096+00:00",
+  "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "base": "d4c7315653fb5b187c31e61616fa742146a156f1",
+  "runner_sha256": "c8d86ab4b3a8b59ddff32fd9b3a4b752bfda9aeae50b0b4a6c999769963a395f",
+  "source_path": "Source/Features/Search/Models/CopyableResult.swift",
+  "baseline_product_sha256": "569676fc0c4c78d08871b21bb61925d59ec70bc55aa70460b4aa704681795ff4",
+  "candidate_product_sha256": "16d76f7ef7c4fea674cdd8c09d56857fbecb10a7307027c3a127fe704f059b36",
+  "product_delta": "five added lines, exact inverse; protocol and entire existing localized fallback preserved",
+  "source_inputs": 7,
+  "unchanged_original_sources": 6,
+  "changed_sources": [
+    "Source/Features/Search/Models/CopyableResult.swift"
+  ],
+  "test_only_endpoint": {
+    "from": "let pasteboard = NSPasteboard.general",
+    "to": "let pasteboard = ClipboardEndpoint.shared",
+    "occurrences": 1,
+    "exact_inverse_both_phases": true,
+    "formatter_prefix_exact_both_phases": true
+  },
+  "expected_ordered_control_names_per_locale": [
+    "qualified.process-language",
+    "qualified.actual-original-locale-policy",
+    "qualified.memory-endpoint-identity",
+    "qualified.memory-endpoint-getter",
+    "qualified.memory-endpoint-clear",
+    "qualified.memory-endpoint-roundtrip",
+    "generic.archive-otzaria",
+    "concrete-original.archive-otzaria",
+    "generic.archive-sefaria",
+    "concrete-original.archive-sefaria",
+    "generic.embedded-locator",
+    "concrete-original.embedded-locator",
+    "generic.zayit-locator",
+    "concrete-original.zayit-locator",
+    "generic.arabic-title-canonical",
+    "concrete-original.arabic-title-canonical",
+    "generic.unicode-source-and-body",
+    "concrete-original.unicode-source-and-body",
+    "generic.nonempty-space-reference",
+    "concrete-original.nonempty-space-reference",
+    "generic.unresolved-snippet",
+    "concrete-original.unresolved-snippet",
+    "generic.legacy-latin",
+    "generic.legacy-hebrew",
+    "generic.legacy-arabic",
+    "generic.legacy-page-only",
+    "generic.legacy-part-only",
+    "generic.legacy-arabic-missing-part",
+    "generic.canonical-nil-reference",
+    "generic.canonical-empty-reference",
+    "generic.locator-nil-reference",
+    "generic.stray-reference-without-backend",
+    "generic.archive-case-boundary",
+    "generic.legacy-zero-coordinates",
+    "generic.legacy-arabic-zero-coordinates",
+    "generic.legacy-no-coordinates",
+    "concrete-legacy-remains-arabic",
+    "canonical-nil-concrete-remains-hebrew",
+    "unresolved-snippet-remains-unresolved",
+    "array.sorted-indices.value",
+    "array.sorted-indices.endpoint-getter-once",
+    "array.duplicate-indices.value",
+    "array.duplicate-indices.endpoint-getter-once",
+    "array.out-of-range-skip.value",
+    "array.out-of-range-skip.endpoint-getter-once",
+    "array.empty-selection.value",
+    "array.empty-selection.endpoint-getter-once",
+    "tarjamah.generic-hebrew",
+    "tarjamah.generic-arabic",
+    "tarjamah.original-array.value",
+    "tarjamah.original-array.endpoint-getter-once",
+    "route.selected-only.value",
+    "route.selected-only.endpoint-getter-count",
+    "route.selected-only.alert-count",
+    "route.clicked-unselected.value",
+    "route.clicked-unselected.endpoint-getter-count",
+    "route.clicked-unselected.alert-count",
+    "route.clicked-selected.value",
+    "route.clicked-selected.endpoint-getter-count",
+    "route.clicked-selected.alert-count",
+    "route.clicked-only.value",
+    "route.clicked-only.endpoint-getter-count",
+    "route.clicked-only.alert-count",
+    "route.clicked-out-of-range.value",
+    "route.clicked-out-of-range.endpoint-getter-count",
+    "route.clicked-out-of-range.alert-count",
+    "route.selected-out-of-range.value",
+    "route.selected-out-of-range.endpoint-getter-count",
+    "route.selected-out-of-range.alert-count",
+    "route.no-selection.value",
+    "route.no-selection.endpoint-getter-count",
+    "route.no-selection.alert-count",
+    "route.alert-values-present",
+    "qualified.no-window-after-routes",
+    "qualified.inactive-after-routes"
+  ],
+  "per_locale_counts": {
+    "product": 67,
+    "qualification": 8,
+    "total": 75
+  },
+  "locales": [
+    "en",
+    "he"
+  ],
+  "results": {
+    "baseline03": {
+      "product": {
+        "passed": 108,
+        "failed": 26
+      },
+      "qualification": {
+        "passed": 16,
+        "failed": 0
+      }
+    },
+    "candidate03": {
+      "product": {
+        "passed": 134,
+        "failed": 0
+      },
+      "qualification": {
+        "passed": 16,
+        "failed": 0
+      }
+    }
+  },
+  "failed_controls": [
+    {
+      "phase": "baseline03",
+      "locale": "en",
+      "name": "generic.archive-otzaria"
+    },
+    {
+      "phase": "baseline03",
+      "locale": "en",
+      "name": "generic.archive-sefaria"
+    },
+    {
+      "phase": "baseline03",
+      "locale": "en",
+      "name": "generic.embedded-locator"
+    },
+    {
+      "phase": "baseline03",
+      "locale": "en",
+      "name": "generic.zayit-locator"
+    },
+    {
+      "phase": "baseline03",
+      "locale": "en",
+      "name": "generic.arabic-title-canonical"
+    },
+    {
+      "phase": "baseline03",
+      "locale": "en",
+      "name": "generic.unicode-source-and-body"
+    },
+    {
+      "phase": "baseline03",
+      "locale": "en",
+      "name": "generic.nonempty-space-reference"
+    },
+    {
+      "phase": "baseline03",
+      "locale": "en",
+      "name": "generic.unresolved-snippet"
+    },
+    {
+      "phase": "baseline03",
+      "locale": "en",
+      "name": "array.sorted-indices.value"
+    },
+    {
+      "phase": "baseline03",
+      "locale": "en",
+      "name": "array.duplicate-indices.value"
+    },
+    {
+      "phase": "baseline03",
+      "locale": "en",
+      "name": "route.selected-only.value"
+    },
+    {
+      "phase": "baseline03",
+      "locale": "en",
+      "name": "route.clicked-unselected.value"
+    },
+    {
+      "phase": "baseline03",
+      "locale": "en",
+      "name": "route.clicked-selected.value"
+    },
+    {
+      "phase": "baseline03",
+      "locale": "he",
+      "name": "generic.archive-otzaria"
+    },
+    {
+      "phase": "baseline03",
+      "locale": "he",
+      "name": "generic.archive-sefaria"
+    },
+    {
+      "phase": "baseline03",
+      "locale": "he",
+      "name": "generic.embedded-locator"
+    },
+    {
+      "phase": "baseline03",
+      "locale": "he",
+      "name": "generic.zayit-locator"
+    },
+    {
+      "phase": "baseline03",
+      "locale": "he",
+      "name": "generic.arabic-title-canonical"
+    },
+    {
+      "phase": "baseline03",
+      "locale": "he",
+      "name": "generic.unicode-source-and-body"
+    },
+    {
+      "phase": "baseline03",
+      "locale": "he",
+      "name": "generic.nonempty-space-reference"
+    },
+    {
+      "phase": "baseline03",
+      "locale": "he",
+      "name": "generic.unresolved-snippet"
+    },
+    {
+      "phase": "baseline03",
+      "locale": "he",
+      "name": "array.sorted-indices.value"
+    },
+    {
+      "phase": "baseline03",
+      "locale": "he",
+      "name": "array.duplicate-indices.value"
+    },
+    {
+      "phase": "baseline03",
+      "locale": "he",
+      "name": "route.selected-only.value"
+    },
+    {
+      "phase": "baseline03",
+      "locale": "he",
+      "name": "route.clicked-unselected.value"
+    },
+    {
+      "phase": "baseline03",
+      "locale": "he",
+      "name": "route.clicked-selected.value"
+    }
+  ],
+  "same_expected_values": true,
+  "unicode_scalar_exact_actual_expected_recomputed": true,
+  "compiler_sha256": "84b410d8143298f90ab0b721d488dab90e2fdbf23577ae6186162832a1155cb7",
+  "same_compiler_sdk_platform": true,
+  "compile_exits": [
+    0,
+    0
+  ],
+  "wrapper_exits": [
+    1,
+    0
+  ],
+  "runtime_exits": [
+    [
+      1,
+      1
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "diagnostics_empty": true,
+  "scope": "Original formatter/generic array/copyResults control flow, actual Foundation locale, explicitly declared memory clipboard and table/alert ports. Native clipboard IPC/UI/App/engine/provider/database/codec acceptance NOT_RUN.",
+  "retained_unqualified_setups": [
+    "baseline01 fixture access-control compile failure",
+    "baseline02 full original compile0; named-pasteboard boundary unavailable; no product checks"
+  ],
+  "receipt_hashes": {
+    "baseline03": {
+      "RESULT.json": "c471ae276971afab0516d2e2ec144910d2a412dc848f4f7872ba6a146e9808d4",
+      "INPUTS.json": "322e75746ad83485ce52d0caf63db42f8a87ace730519f0f3e0d0b465abbffa2",
+      "EXPECTED-CONTROLS.json": "1b75e0f930c63a3798d1a5cfc17c56e92b67c4ad24cd609f9caeda2cd7193e87",
+      "en.CASES.json": "801ad421492eba54c3a3377d5758d676f2715800e264e68312fac09cf255ea20",
+      "he.CASES.json": "2732cf118a58e00ac1d869c5ba5e44b82a53212723f6ed800a7b4134d85f51f2"
+    },
+    "candidate03": {
+      "RESULT.json": "43776a363d5b5214de13fd4cfe3f09d05c78e239fe6c7ad0da7070f9b15c0b56",
+      "INPUTS.json": "f9c10c870170e2877a6f800262bee7c00451ca1eb6e808a34bcf0f437be15913",
+      "EXPECTED-CONTROLS.json": "1b75e0f930c63a3798d1a5cfc17c56e92b67c4ad24cd609f9caeda2cd7193e87",
+      "en.CASES.json": "4447c13d9ed7e45872a0472dba7b820b92b52f7122df211ca7b1d932ff80405c",
+      "he.CASES.json": "708cf1f6382326ecaa5c52d5be435921deb2bc5d1ba77ea9a46eda7171e7817f"
+    }
+  }
+}
