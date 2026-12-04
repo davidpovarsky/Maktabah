@@ -1,0 +1,55 @@
+{
+  "at": "2026-12-04T13:05:01.590449+00:00",
+  "base": "f219511e324caaf2fa99ef06e3a409c01f1ca5e7",
+  "branch": "otz/completion-palette-recents-refresh-20261204",
+  "classification": "VENDORED_UPSTREAM with existing downstream adaptations; minimal missing observer correction",
+  "vendor_head": "9ed36f80b81783433d3e5cc5e75987f71d71bd53",
+  "application_upstream_head": "4203de5fd77beb119e5826e039be1a61325f7be0",
+  "sole_product": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Views/CommandPaletteView.swift",
+  "allocation": {
+    "task": "1220036884173010",
+    "root_story": "1221165817049461",
+    "worker_ack": "1221165817389065"
+  },
+  "retained_ownership_records": {
+    "PROPOSAL.json": {
+      "bytes": 17661,
+      "sha256": "ce4225fbc70eb03419b0366e919b64b664cf1e267334d8fa4f7dd3405b89c295"
+    },
+    "OWNERSHIP-20261204T122634.json": {
+      "bytes": 650829,
+      "sha256": "01dd6c65554d05f10219b785fcff0a6faa264ab53ea5e0b2f2f49c7b77864d6b"
+    },
+    "OWNERSHIP-REPOSITORY-JOIN02.json": {
+      "bytes": 517315,
+      "sha256": "e9728e80c9feda6d31d76347d33a2d9749b55961d643449c0c1a2d32385e1e47"
+    },
+    "HB-DIRECT-INTAKE.json": {
+      "bytes": 638475,
+      "sha256": "a291314415ce8991d7ea4c5e8ab51e8dd3ba9ace4be0a4d4aeb6b73938bc4531"
+    },
+    "CLONE-SETUP.json": {
+      "bytes": 8999,
+      "sha256": "d59330f1438a9ebefe8206d5f539eac1e1e195e54af50f0e57d2c75b5989aaaf"
+    }
+  },
+  "root_final_direct_HB_sha256": "f6fbf08522c261fbc8eb219609d0f41653f493183c03a8d6b9cc70e1bd65329a",
+  "actual_ownership_scan": {
+    "locations": 487,
+    "joined_Maktabah_contexts": 180,
+    "physical": 24,
+    "indexed": 174,
+    "metadata_exceptions": 17,
+    "stripped_FINAL03_states": 2,
+    "no_cwd_process": true,
+    "age_not_vacancy": true
+  },
+  "active_owner_scopes_preserved": [
+    "FINAL01 original engines/reader/search/corpus campaign",
+    "PRO02 native producer and protected paths",
+    "FINAL03 inventory/SDK and stripped states",
+    "FINAL05 SDK/native lanes",
+    "PRO03 bridge/G7/native runner/SDK"
+  ],
+  "qualification": "Whole original SwiftUI package retained-host component only; exact raw sources and actual setup history preserved. No installed App/iPad/native-campaign acceptance."
+}

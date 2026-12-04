@@ -1,0 +1,546 @@
+{
+  "at": "2026-12-04T13:02:22.504756+00:00",
+  "branch": "otz/completion-palette-recents-refresh-20261204",
+  "base": "f219511e324caaf2fa99ef06e3a409c01f1ca5e7",
+  "sole_product": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Views/CommandPaletteView.swift",
+  "product_delta": {
+    "source": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Views/CommandPaletteView.swift",
+    "preimage_sha256": "ea50b43a349cc44e5f69331677a42ccc5cbd2361dc0061b8b0fe36e80b79a665",
+    "postimage_sha256": "b7e73ce9ea0b2a73d409924b3f88a42f06acb382186f997e7c23026ee4ee23db",
+    "preimage_blob": "2a7d8ccf2a67b46d12c903129ef3fc0398521432",
+    "postimage_blob": "910fb7d3b86c4f07e5bfa4814e62485a7341da9c",
+    "inverse_exact": true,
+    "diff": "diff --git a/Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Views/CommandPaletteView.swift b/Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Views/CommandPaletteView.swift\nindex 2a7d8cc..910fb7d 100644\n--- a/Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Views/CommandPaletteView.swift\n+++ b/Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Views/CommandPaletteView.swift\n@@ -113,6 +113,9 @@ public struct CommandPaletteView: View {\n         .onChange(of: commands) { _, _ in\n             selection.update(rows: makeRows(), keepingSelection: true)\n         }\n+        .onChange(of: recents.ids) { _, _ in\n+            selection.update(rows: makeRows(), keepingSelection: true)\n+        }\n         #if os(macOS)\n         .onExitCommand { if isActive { onDismiss() } }\n         #endif\n"
+  },
+  "runner": "Tests/HQ/search/CommandPaletteRecentsRefreshTests.py",
+  "runner_sha256": "211ab1a4e31cb56b2aedc36d41300d2cc023914c41db06793934c33776afeb3e",
+  "raw_files": 101,
+  "archive_sha256": "e0e18ba6d9293e4b590b90546469ce0fe7b7aa613187f15934e9f148efa91db1",
+  "index_sha256": "3611ae7b2ce02e4e2c14f1b8f968e08cab4428cbe507d9097429f496e3db7cb9",
+  "whole_original_sources_per_phase": 9,
+  "baseline_git_bound_and_candidate_checkout_bound": true,
+  "changed_inputs": [
+    "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Views/CommandPaletteView.swift"
+  ],
+  "same_91_ordered_check_names": true,
+  "same_81_literal_expected_values": true,
+  "ten_process_local_identity_checks": [
+    "retained.empty.hosting-identity",
+    "retained.empty.probe-identity",
+    "retained.filtered.hosting-identity",
+    "retained.filtered.probe-identity",
+    "retained.first.hosting-identity",
+    "retained.first.probe-identity",
+    "retained.qualifier.hosting-identity",
+    "retained.qualifier.probe-identity",
+    "retained.second.hosting-identity",
+    "retained.second.probe-identity"
+  ],
+  "actual_pair": {
+    "baseline02": {
+      "summary": {
+        "failed": 20,
+        "passed": 71,
+        "total": 91
+      },
+      "compile_exit": 0,
+      "runtime_exit": 1,
+      "wrapper_exit": 1,
+      "result_sha256": "9837c36694a9479353600dd6ad14352a71a632a11e363e09feae31a86d305c30",
+      "cases_sha256": "6876691a8b611d7222ca94ef70bc2efdbbe78ea012eef57d3995083102c23249",
+      "inputs_sha256": "a4dafdb4f89f0d874c7bfa6b5cbc9276e68f28e95a9e630ea9921dcea63d1b4a",
+      "toolchain_sha256": "e2850d874043981912047b701b1cbe472d7fc58d1e65f0a2152ef54251714083",
+      "runner_sha256": "211ab1a4e31cb56b2aedc36d41300d2cc023914c41db06793934c33776afeb3e",
+      "compiler_sha256": "84b410d8143298f90ab0b721d488dab90e2fdbf23577ae6186162832a1155cb7",
+      "source_sha256": {
+        "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Model/Command.swift": "6af64c0cb3b9a6899ad6f257beaa782b014ca28dc813036bb1d738ee93b1015b",
+        "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Model/CommandShortcut.swift": "4fdccf403c5b47f24cbe1ac236c4fa42a23ea935d9fcbceb54cde713002bd959",
+        "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Recents/RecentCommands.swift": "8e8729efccafe3e4e9976d678273a1bcfc0b7f9442a4307115c13fbb793370ec",
+        "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Search/CommandPaletteResults.swift": "e6eed3a0e583f7fa44896345e184263be92837412f2c3c438dcffb7864aa7966",
+        "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Search/CommandPaletteSelection.swift": "90aa8205d15691f97fcb34d8c6690589762d90c7ed27795902c41a1b09613010",
+        "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Search/FuzzyMatcher.swift": "3fd65eeb1a5f3b8d2006467d30e520646884f56721a855407162fe592d959471",
+        "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Views/CommandPaletteModifier.swift": "61e9ccc1546897d91ecc8b1d21b2a9bef367ab6231bebcf6d9a0f93f70be6533",
+        "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Views/CommandPaletteView.swift": "ea50b43a349cc44e5f69331677a42ccc5cbd2361dc0061b8b0fe36e80b79a665",
+        "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Views/PaletteComponents.swift": "b24e9f6432ca62949a06171f7a7a52811f8555ba55832ed13fd36ec8ea0a154d"
+      },
+      "probe_sha256": "f802c0c8a9d0ec245e263abfba283545d909481aa9015a33b1ac0ffbb8f37030",
+      "original_probe_inverse_exact": true,
+      "native_states": [
+        {
+          "activationPolicy": 1,
+          "applicationActive": false,
+          "hasKeyWindow": false,
+          "hasMainWindow": false,
+          "stage": "before-policy",
+          "visibleWindowCount": 0,
+          "windowCount": 0
+        },
+        {
+          "activationPolicy": 1,
+          "applicationActive": false,
+          "hasKeyWindow": false,
+          "hasMainWindow": false,
+          "stage": "after-policy",
+          "visibleWindowCount": 0,
+          "windowCount": 0
+        },
+        {
+          "activationPolicy": 1,
+          "applicationActive": false,
+          "hasKeyWindow": false,
+          "hasMainWindow": false,
+          "stage": "after-host-creation",
+          "visibleWindowCount": 0,
+          "windowCount": 5
+        },
+        {
+          "activationPolicy": 1,
+          "applicationActive": false,
+          "hasKeyWindow": false,
+          "hasMainWindow": false,
+          "stage": "after-pump-3",
+          "visibleWindowCount": 0,
+          "windowCount": 5
+        },
+        {
+          "activationPolicy": 1,
+          "applicationActive": false,
+          "hasKeyWindow": false,
+          "hasMainWindow": false,
+          "stage": "after-pump-4",
+          "visibleWindowCount": 0,
+          "windowCount": 5
+        },
+        {
+          "activationPolicy": 1,
+          "applicationActive": false,
+          "hasKeyWindow": false,
+          "hasMainWindow": false,
+          "stage": "after-pump-5",
+          "visibleWindowCount": 0,
+          "windowCount": 5
+        },
+        {
+          "activationPolicy": 1,
+          "applicationActive": false,
+          "hasKeyWindow": false,
+          "hasMainWindow": false,
+          "stage": "after-pump-6",
+          "visibleWindowCount": 0,
+          "windowCount": 5
+        },
+        {
+          "activationPolicy": 1,
+          "applicationActive": false,
+          "hasKeyWindow": false,
+          "hasMainWindow": false,
+          "stage": "after-pump-7",
+          "visibleWindowCount": 0,
+          "windowCount": 5
+        },
+        {
+          "activationPolicy": 1,
+          "applicationActive": false,
+          "hasKeyWindow": false,
+          "hasMainWindow": false,
+          "stage": "after-pump-8",
+          "visibleWindowCount": 0,
+          "windowCount": 5
+        },
+        {
+          "activationPolicy": 1,
+          "applicationActive": false,
+          "hasKeyWindow": false,
+          "hasMainWindow": false,
+          "stage": "after-pump-9",
+          "visibleWindowCount": 0,
+          "windowCount": 5
+        },
+        {
+          "activationPolicy": 1,
+          "applicationActive": false,
+          "hasKeyWindow": false,
+          "hasMainWindow": false,
+          "stage": "after-pump-10",
+          "visibleWindowCount": 0,
+          "windowCount": 5
+        },
+        {
+          "activationPolicy": 1,
+          "applicationActive": false,
+          "hasKeyWindow": false,
+          "hasMainWindow": false,
+          "stage": "after-pump-11",
+          "visibleWindowCount": 0,
+          "windowCount": 5
+        },
+        {
+          "activationPolicy": 1,
+          "applicationActive": false,
+          "hasKeyWindow": false,
+          "hasMainWindow": false,
+          "stage": "after-pump-12",
+          "visibleWindowCount": 0,
+          "windowCount": 5
+        },
+        {
+          "activationPolicy": 1,
+          "applicationActive": false,
+          "hasKeyWindow": false,
+          "hasMainWindow": false,
+          "stage": "after-pump-13",
+          "visibleWindowCount": 0,
+          "windowCount": 5
+        },
+        {
+          "activationPolicy": 1,
+          "applicationActive": false,
+          "hasKeyWindow": false,
+          "hasMainWindow": false,
+          "stage": "after-pump-14",
+          "visibleWindowCount": 0,
+          "windowCount": 5
+        },
+        {
+          "activationPolicy": 1,
+          "applicationActive": false,
+          "hasKeyWindow": false,
+          "hasMainWindow": false,
+          "stage": "after-pump-15",
+          "visibleWindowCount": 0,
+          "windowCount": 5
+        },
+        {
+          "activationPolicy": 1,
+          "applicationActive": false,
+          "hasKeyWindow": false,
+          "hasMainWindow": false,
+          "stage": "after-controls",
+          "visibleWindowCount": 0,
+          "windowCount": 5
+        },
+        {
+          "activationPolicy": 1,
+          "applicationActive": false,
+          "hasKeyWindow": false,
+          "hasMainWindow": false,
+          "stage": "before-retire",
+          "visibleWindowCount": 0,
+          "windowCount": 5
+        },
+        {
+          "activationPolicy": 1,
+          "applicationActive": false,
+          "hasKeyWindow": false,
+          "hasMainWindow": false,
+          "stage": "after-retire",
+          "visibleWindowCount": 0,
+          "windowCount": 5
+        }
+      ],
+      "launch_info": {
+        "LSBackgroundOnly": "Optional(0)",
+        "LSUIElement": "Optional(1)"
+      },
+      "actual_policy_set_result": false,
+      "probe_creation_counts": {
+        "empty": 1,
+        "filtered": 1,
+        "first": 1,
+        "qualifier": 1,
+        "second": 1
+      },
+      "own_group_state": "ABSENT",
+      "foreign_native_after": [
+        {
+          "uid": 501,
+          "pid": 932,
+          "ppid": 918,
+          "pgid": 918,
+          "cpu": 1.0,
+          "rss_kb": 71472,
+          "comm": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+        }
+      ],
+      "fit_sha256": "f4835b82bd2702681bcdb4be2d36152fd2d5da1e60b1b1ee26b5ff6737e9db6a"
+    },
+    "candidate01": {
+      "summary": {
+        "failed": 0,
+        "passed": 91,
+        "total": 91
+      },
+      "compile_exit": 0,
+      "runtime_exit": 0,
+      "wrapper_exit": 0,
+      "result_sha256": "27f3745a949bfb7b499dcb346a759487acf5ca68379669eaa29ac70888f4f739",
+      "cases_sha256": "5d38837a9421250442ff213d8d267fe492740a9fe4224ab2432f038b425e061c",
+      "inputs_sha256": "c267063bd7446737a549526fc089b1adff52e38b858249a2f919b686811a52b6",
+      "toolchain_sha256": "e2850d874043981912047b701b1cbe472d7fc58d1e65f0a2152ef54251714083",
+      "runner_sha256": "211ab1a4e31cb56b2aedc36d41300d2cc023914c41db06793934c33776afeb3e",
+      "compiler_sha256": "84b410d8143298f90ab0b721d488dab90e2fdbf23577ae6186162832a1155cb7",
+      "source_sha256": {
+        "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Model/Command.swift": "6af64c0cb3b9a6899ad6f257beaa782b014ca28dc813036bb1d738ee93b1015b",
+        "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Model/CommandShortcut.swift": "4fdccf403c5b47f24cbe1ac236c4fa42a23ea935d9fcbceb54cde713002bd959",
+        "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Recents/RecentCommands.swift": "8e8729efccafe3e4e9976d678273a1bcfc0b7f9442a4307115c13fbb793370ec",
+        "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Search/CommandPaletteResults.swift": "e6eed3a0e583f7fa44896345e184263be92837412f2c3c438dcffb7864aa7966",
+        "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Search/CommandPaletteSelection.swift": "90aa8205d15691f97fcb34d8c6690589762d90c7ed27795902c41a1b09613010",
+        "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Search/FuzzyMatcher.swift": "3fd65eeb1a5f3b8d2006467d30e520646884f56721a855407162fe592d959471",
+        "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Views/CommandPaletteModifier.swift": "61e9ccc1546897d91ecc8b1d21b2a9bef367ab6231bebcf6d9a0f93f70be6533",
+        "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Views/CommandPaletteView.swift": "b7e73ce9ea0b2a73d409924b3f88a42f06acb382186f997e7c23026ee4ee23db",
+        "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Views/PaletteComponents.swift": "b24e9f6432ca62949a06171f7a7a52811f8555ba55832ed13fd36ec8ea0a154d"
+      },
+      "probe_sha256": "f802c0c8a9d0ec245e263abfba283545d909481aa9015a33b1ac0ffbb8f37030",
+      "original_probe_inverse_exact": true,
+      "native_states": [
+        {
+          "activationPolicy": 1,
+          "applicationActive": false,
+          "hasKeyWindow": false,
+          "hasMainWindow": false,
+          "stage": "before-policy",
+          "visibleWindowCount": 0,
+          "windowCount": 0
+        },
+        {
+          "activationPolicy": 1,
+          "applicationActive": false,
+          "hasKeyWindow": false,
+          "hasMainWindow": false,
+          "stage": "after-policy",
+          "visibleWindowCount": 0,
+          "windowCount": 0
+        },
+        {
+          "activationPolicy": 1,
+          "applicationActive": false,
+          "hasKeyWindow": false,
+          "hasMainWindow": false,
+          "stage": "after-host-creation",
+          "visibleWindowCount": 0,
+          "windowCount": 5
+        },
+        {
+          "activationPolicy": 1,
+          "applicationActive": false,
+          "hasKeyWindow": false,
+          "hasMainWindow": false,
+          "stage": "after-pump-3",
+          "visibleWindowCount": 0,
+          "windowCount": 5
+        },
+        {
+          "activationPolicy": 1,
+          "applicationActive": false,
+          "hasKeyWindow": false,
+          "hasMainWindow": false,
+          "stage": "after-pump-4",
+          "visibleWindowCount": 0,
+          "windowCount": 5
+        },
+        {
+          "activationPolicy": 1,
+          "applicationActive": false,
+          "hasKeyWindow": false,
+          "hasMainWindow": false,
+          "stage": "after-pump-5",
+          "visibleWindowCount": 0,
+          "windowCount": 5
+        },
+        {
+          "activationPolicy": 1,
+          "applicationActive": false,
+          "hasKeyWindow": false,
+          "hasMainWindow": false,
+          "stage": "after-pump-6",
+          "visibleWindowCount": 0,
+          "windowCount": 5
+        },
+        {
+          "activationPolicy": 1,
+          "applicationActive": false,
+          "hasKeyWindow": false,
+          "hasMainWindow": false,
+          "stage": "after-pump-7",
+          "visibleWindowCount": 0,
+          "windowCount": 5
+        },
+        {
+          "activationPolicy": 1,
+          "applicationActive": false,
+          "hasKeyWindow": false,
+          "hasMainWindow": false,
+          "stage": "after-pump-8",
+          "visibleWindowCount": 0,
+          "windowCount": 5
+        },
+        {
+          "activationPolicy": 1,
+          "applicationActive": false,
+          "hasKeyWindow": false,
+          "hasMainWindow": false,
+          "stage": "after-pump-9",
+          "visibleWindowCount": 0,
+          "windowCount": 5
+        },
+        {
+          "activationPolicy": 1,
+          "applicationActive": false,
+          "hasKeyWindow": false,
+          "hasMainWindow": false,
+          "stage": "after-pump-10",
+          "visibleWindowCount": 0,
+          "windowCount": 5
+        },
+        {
+          "activationPolicy": 1,
+          "applicationActive": false,
+          "hasKeyWindow": false,
+          "hasMainWindow": false,
+          "stage": "after-pump-11",
+          "visibleWindowCount": 0,
+          "windowCount": 5
+        },
+        {
+          "activationPolicy": 1,
+          "applicationActive": false,
+          "hasKeyWindow": false,
+          "hasMainWindow": false,
+          "stage": "after-pump-12",
+          "visibleWindowCount": 0,
+          "windowCount": 5
+        },
+        {
+          "activationPolicy": 1,
+          "applicationActive": false,
+          "hasKeyWindow": false,
+          "hasMainWindow": false,
+          "stage": "after-pump-13",
+          "visibleWindowCount": 0,
+          "windowCount": 5
+        },
+        {
+          "activationPolicy": 1,
+          "applicationActive": false,
+          "hasKeyWindow": false,
+          "hasMainWindow": false,
+          "stage": "after-pump-14",
+          "visibleWindowCount": 0,
+          "windowCount": 5
+        },
+        {
+          "activationPolicy": 1,
+          "applicationActive": false,
+          "hasKeyWindow": false,
+          "hasMainWindow": false,
+          "stage": "after-pump-15",
+          "visibleWindowCount": 0,
+          "windowCount": 5
+        },
+        {
+          "activationPolicy": 1,
+          "applicationActive": false,
+          "hasKeyWindow": false,
+          "hasMainWindow": false,
+          "stage": "after-controls",
+          "visibleWindowCount": 0,
+          "windowCount": 5
+        },
+        {
+          "activationPolicy": 1,
+          "applicationActive": false,
+          "hasKeyWindow": false,
+          "hasMainWindow": false,
+          "stage": "before-retire",
+          "visibleWindowCount": 0,
+          "windowCount": 5
+        },
+        {
+          "activationPolicy": 1,
+          "applicationActive": false,
+          "hasKeyWindow": false,
+          "hasMainWindow": false,
+          "stage": "after-retire",
+          "visibleWindowCount": 0,
+          "windowCount": 5
+        }
+      ],
+      "launch_info": {
+        "LSBackgroundOnly": "Optional(0)",
+        "LSUIElement": "Optional(1)"
+      },
+      "actual_policy_set_result": false,
+      "probe_creation_counts": {
+        "empty": 1,
+        "filtered": 1,
+        "first": 1,
+        "qualifier": 1,
+        "second": 1
+      },
+      "own_group_state": "ABSENT",
+      "foreign_native_after": [
+        {
+          "uid": 501,
+          "pid": 1591,
+          "ppid": 1585,
+          "pgid": 1591,
+          "cpu": 0.0,
+          "rss_kb": 319408,
+          "comm": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test"
+        },
+        {
+          "uid": 501,
+          "pid": 1978,
+          "ppid": 1591,
+          "pgid": 1978,
+          "cpu": 87.0,
+          "rss_kb": 571360,
+          "comm": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend"
+        },
+        {
+          "uid": 501,
+          "pid": 2018,
+          "ppid": 1591,
+          "pgid": 2018,
+          "cpu": 86.2,
+          "rss_kb": 385568,
+          "comm": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend"
+        }
+      ],
+      "fit_sha256": "3bed773cc3fddb998b48e91255d165b8a77e63efd14ccd0d6cad1a5cb368b0cb"
+    }
+  },
+  "failed_baseline_names": [
+    "record-b.first.rows",
+    "record-b.second.rows",
+    "record-c.first.rows",
+    "record-c.second.rows",
+    "reorder-b.first.rows",
+    "reorder-b.second.rows",
+    "duplicate-b.first.rows",
+    "duplicate-b.second.rows",
+    "remove-a.first.rows",
+    "remove-a.second.rows",
+    "remove-a.removed-recent-row-falls-back",
+    "unknown.first.rows",
+    "unknown.second.rows",
+    "clear.first.rows",
+    "clear.second.rows",
+    "clear.removed-recent-falls-back",
+    "unknown-only.first.rows",
+    "unknown-only.second.rows",
+    "unknown-only.no-recent-header",
+    "repopulate-a.existing-category-row-kept"
+  ],
+  "setup_history": {
+    "baseline01": "Preserved original whole-package compile0/runtime2 with zero checks: setup failure, not product RED. Actual policy before/after not recorded in that process.",
+    "policy01": "Separate no-window diagnostic observed unbundled policy2 before/after with false setter return, no info keys/windows/activation. Does not reconstruct baseline01 policy.",
+    "baseline02": "Frozen runner uses isolated LSUIElement bundle/accessory policy, actual before/after/pump/teardown state recorded. Setter false while actual policy1 is accepted; no activation/key/front/HID calls. Whole original query/commands observers positively qualified before product checks."
+  },
+  "qualification": "Actual complete original SwiftUI package retained in five hidden NSHostingView/NSWindow hosts, original in-memory recents. One passive value-only background instrument; exact inverse verified. No rootView replacement or direct product State/rows mutation. Source scene-route evidence only; no installed iPad/App scene lifecycle, visual/focus/HID, persistence, old action/matcher/native-engine suite or performance acceptance.",
+  "primary_setup_contracts": [
+    "https://developer.apple.com/documentation/appkit/nsapplication/activationpolicy-swift.enum/prohibited",
+    "https://developer.apple.com/documentation/appkit/nsapplication/setactivationpolicy(_:)"
+  ],
+  "no_additional_native_runs": true
+}

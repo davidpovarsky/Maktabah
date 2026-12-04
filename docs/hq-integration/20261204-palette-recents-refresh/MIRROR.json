@@ -1,0 +1,43 @@
+{
+  "at": "2026-12-04T13:00:37.260757+00:00",
+  "source_manifest": {
+    "at": "2026-12-04T12:59:02.708137+00:00",
+    "files": 101,
+    "archive": "/Users/m1/validation/otz-completion-palette-recents-refresh-29cba681/RAW-EVIDENCE.tar.gz",
+    "bytes": 125138,
+    "sha256": "e0e18ba6d9293e4b590b90546469ce0fe7b7aa613187f15934e9f148efa91db1",
+    "index_sha256": "3611ae7b2ce02e4e2c14f1b8f968e08cab4428cbe507d9097429f496e3db7cb9",
+    "excluded_binaries": [
+      {
+        "path": "baseline01/PaletteRecentsProbe",
+        "bytes": 1172384,
+        "sha256": "a3cc1b2022a0d32c0fec656fc367d3742feba23866b2a1902bf0a3ce64a0165b",
+        "qualification": "Retained binary hash observed after terminal phase, not an extra runtime."
+      },
+      {
+        "path": "baseline02/PaletteRecentsProbe.app/Contents/MacOS/PaletteRecentsProbe",
+        "bytes": 1222128,
+        "sha256": "c23e57bdc30587336a5c6a91ed9a225d05b25ff746900f25283e375c0c679f13",
+        "qualification": "Retained binary hash observed after terminal phase, not an extra runtime."
+      },
+      {
+        "path": "candidate01/PaletteRecentsProbe.app/Contents/MacOS/PaletteRecentsProbe",
+        "bytes": 1228736,
+        "sha256": "a8373a48bee74de13647777e6fe83cde3099c6d9c2458f2a52faa29822de0d57",
+        "qualification": "Retained binary hash observed after terminal phase, not an extra runtime."
+      },
+      {
+        "path": "policy01/PolicyProbe",
+        "bytes": 89704,
+        "sha256": "46b2122becae9f53b479c2b365ec10316e643abae16ef373327a6414f3b253f2",
+        "qualification": "Retained binary hash observed after terminal phase, not an extra runtime."
+      }
+    ],
+    "no_cache_or_shared_files": true
+  },
+  "mirrored_files": 101,
+  "all_raw_bytes_exact": true,
+  "index_sha256": "3611ae7b2ce02e4e2c14f1b8f968e08cab4428cbe507d9097429f496e3db7cb9",
+  "archive_sha256": "e0e18ba6d9293e4b590b90546469ce0fe7b7aa613187f15934e9f148efa91db1",
+  "destination": "/mnt/development/projects/evidence/otz-completion-palette-recents-refresh-20261204/darwin-receipts"
+}
