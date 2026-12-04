@@ -1,0 +1,699 @@
+{
+  "schema": "otz-buffer-cancellation-pair/1",
+  "at": "2026-12-04T19:12:30.896943+00:00",
+  "qualified": true,
+  "base": "b0bd0d4b260e9b7bb5333f0ce98fa5f1f7b68a43",
+  "branch": "otz/completion-search-buffer-cancellation-20261204",
+  "product": {
+    "path": "Source/Features/Search/Models/SearchResultBuffer.swift",
+    "before_sha256": "9e9863d24fb645561e955aa275e7355842d76ad051fb1562cdb8be8afb3799ec",
+    "after_sha256": "a03774efd73700c42ec967c6a6f7c83bf361199dfc2eae825290a1f78b67fa76",
+    "whole_inverse_exact": true,
+    "delta": "Only cancelled-sleep return, private timer-only drain cancellation check inside existing Mutex, and explicit public unconditional flush delegation."
+  },
+  "runner": {
+    "path": "Tests/HQ/search/SearchResultBufferCancellationTests.py",
+    "sha256": "4fc8100183111bfa92b6a54b9e76c82337e7d4ec108aba1776c62b4f5e62c989",
+    "frozen_predecessor": "734c88222baa3ff5610ff62baa6cb472ef3e5148eff96e08513a102b9cf1d405",
+    "predecessor_status": "Never executed; superseded by one qualification move after append602, no inventory/oracle change."
+  },
+  "controller_sha256": "cd8658716dad90b3fbeb7439f8995896a9277572bfdc61333bcb423e60a3bfd5",
+  "raw": {
+    "archive": "BUFFER-RAW-EVIDENCE.tar.gz",
+    "sha256": "cec47af9b59b6d5988f33e883bc85a5f074c80e9191b29abcc35397454450354",
+    "bytes": 280411,
+    "files": 62,
+    "tar_members": 63,
+    "index_sha256": "25288985ba51976d7643f196b1fe38eef230fe8b90b1f886921940b548035433",
+    "all_mirrored_bytes_exact": true,
+    "executables": "Retained on original Mac; exact hashes/sizes in raw index and RESULT; no binary/cache deletion."
+  },
+  "phases": {
+    "baseline01": {
+      "result_sha256": "00a29593c0997e87f371d31b71f276999938d27329e1f35836e5d07f9570b162",
+      "cases_sha256": "5cff0843b55efeb1491980eec129bcb47c5d527cf9a231983b7b574b71ae1c8e",
+      "inputs_sha256": "0b446d2aee011abcc98e448c64cf4581d38bf6bff7cbcf601781cd4c98d7a337",
+      "compile_exit": 0,
+      "runtime_exit": 1,
+      "wrapper_exit": 1,
+      "outer_exit": 1,
+      "product": {
+        "count": 51,
+        "passed": 43,
+        "failed": 8
+      },
+      "qualification": {
+        "count": 16,
+        "passed": 16,
+        "failed": 0
+      },
+      "actual_handles_joined": 14,
+      "task_identity_hashes_runtime_qualified": true,
+      "compiled_inputs": [
+        {
+          "path": "baseline01/compiled-source/Source/Features/Search/Models/SearchResultBuffer.swift",
+          "sha256": "756a4b64823a5b6eb1b49355719453aa5ce8bb51e570bc7e3e5729441b9062dd",
+          "bytes": 2949
+        },
+        {
+          "path": "baseline01/original-source/Source/Features/Search/Models/SearchResultItem.swift",
+          "sha256": "e02caaa7753be730298eb16c9597cf6620ac4186fb5e454d68c225087627f544",
+          "bytes": 6608
+        },
+        {
+          "path": "baseline01/original-source/Source/Features/Search/Models/CopyableResult.swift",
+          "sha256": "16d76f7ef7c4fea674cdd8c09d56857fbecb10a7307027c3a127fe704f059b36",
+          "bytes": 2964
+        },
+        {
+          "path": "baseline01/original-source/Source/LibraryBackend/LibraryBackendModels.swift",
+          "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+          "bytes": 32419
+        },
+        {
+          "path": "baseline01/original-source/Source/Core/TextProcessing/String+ArabicDigits.swift",
+          "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363",
+          "bytes": 2395
+        },
+        {
+          "path": "baseline01/original-source/Source/Extensions/NSAttributedString+Archiving.swift",
+          "sha256": "4d1f877c212fe7a559460c0f5fbeb5ed1e23c88d6b79aa0c84e2e1d8174161c8",
+          "bytes": 1769
+        },
+        {
+          "path": "baseline01/BufferControls.swift",
+          "sha256": "fb25d4178916c23b39aef0bca324ec1bef9f10c4908e9c922c4bc5bfa7b9d7d0",
+          "bytes": 25837
+        }
+      ],
+      "toolchain": {
+        "path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "resolved": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend",
+        "sha256": "84b410d8143298f90ab0b721d488dab90e2fdbf23577ae6186162832a1155cb7",
+        "resolvedSHA256": "84b410d8143298f90ab0b721d488dab90e2fdbf23577ae6186162832a1155cb7"
+      },
+      "sdk": {
+        "path": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+        "resolved": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+        "version": "27.0",
+        "settingsSHA256": "90a738dbf3fd88e7f6d35646e19d3a8a716923b9773ce1b67260466d9ceed370"
+      },
+      "python": {
+        "path": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "resolved": "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+        "sha256": "ffb1fbec4c6b040758a1a9ca66e8cd2eb9ea60865d4ac05a357694db7b458301",
+        "version": "3.9.6 (default, Aug 25 2026, 21:26:21) \n[Clang 21.0.0 (clang-2100.3.34.2)]"
+      },
+      "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+      "source_stable": true,
+      "own_group_terminal": true,
+      "cleanup_signals": 0,
+      "fit_sha256": "0e55907a8719c8642bcff306e5b7d8c93df9a060f1c40d78b66aa632e08d4cea",
+      "launch_sha256": "6c11c521cdcd499f0e937afb7dd63604bd8b30bbb6be8a7df947df09a9a271a1",
+      "after_sha256": "8e4b2e9c9942abd9fadb0d2486f8f6ae2d28c971f2e803903f4934c62ca6f3ae",
+      "normalized_compile_argv": "[\"nice\", \"-n\", \"10\", \"/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc\", \"-j\", \"1\", \"-swift-version\", \"6\", \"-strict-concurrency=complete\", \"-parse-as-library\", \"-sdk\", \"/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk\", \"-module-cache-path\", \"<PHASE>/module-cache\", \"<PHASE>/compiled-source/Source/Features/Search/Models/SearchResultBuffer.swift\", \"<PHASE>/original-source/Source/Features/Search/Models/SearchResultItem.swift\", \"<PHASE>/original-source/Source/Features/Search/Models/CopyableResult.swift\", \"<PHASE>/original-source/Source/LibraryBackend/LibraryBackendModels.swift\", \"<PHASE>/original-source/Source/Core/TextProcessing/String+ArabicDigits.swift\", \"<PHASE>/original-source/Source/Extensions/NSAttributedString+Archiving.swift\", \"<PHASE>/BufferControls.swift\", \"-framework\", \"AppKit\", \"-o\", \"<PHASE>/BufferControls\"]",
+      "normalized_effective_environment": "{\"ARCHS\": null, \"CLANG_MODULE_CACHE_PATH\": \"<PHASE>/module-cache\", \"DEVELOPER_DIR\": null, \"DYLD_FALLBACK_FRAMEWORK_PATH\": null, \"DYLD_FALLBACK_LIBRARY_PATH\": null, \"DYLD_FRAMEWORK_PATH\": null, \"DYLD_INSERT_LIBRARIES\": null, \"DYLD_LIBRARY_PATH\": null, \"MACOSX_DEPLOYMENT_TARGET\": null, \"MODULE_CACHE_DIR\": null, \"SDKROOT\": \"/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk\", \"SWIFT_DRIVER_SWIFT_FRONTEND_EXEC\": null, \"SWIFT_EXEC\": null, \"SWIFT_MODULE_CACHE_PATH\": \"<PHASE>/module-cache\", \"TMPDIR\": \"<PHASE>-tmp\", \"TOOLCHAINS\": null, \"XDG_CACHE_HOME\": null}",
+      "normalized_outer_argv": "[\"/usr/bin/nice\", \"-n\", \"10\", \"/Applications/Xcode.app/Contents/Developer/usr/bin/python3\", \"/Users/m1/builds/Maktabah-b0bd0d4b-search-buffer-cancellation-29cba681/source/Tests/HQ/search/SearchResultBufferCancellationTests.py\", \"--repo\", \"/Users/m1/builds/Maktabah-b0bd0d4b-search-buffer-cancellation-29cba681/source\", \"--output\", \"<PHASE>\", \"--swiftc\", \"/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc\"]"
+    },
+    "candidate01": {
+      "result_sha256": "bb3c785f0ebb45d75f7d8e13c943727d321111e01b114897f145080a77af3343",
+      "cases_sha256": "ef70010694fff866327affee9c01cb41671c43633cfafe8253585f47b4c6cd62",
+      "inputs_sha256": "409a620481328068468de1b8132ab07684ec162280b13c0f91b1bf4d29713539",
+      "compile_exit": 0,
+      "runtime_exit": 0,
+      "wrapper_exit": 0,
+      "outer_exit": 0,
+      "product": {
+        "count": 51,
+        "passed": 51,
+        "failed": 0
+      },
+      "qualification": {
+        "count": 16,
+        "passed": 16,
+        "failed": 0
+      },
+      "actual_handles_joined": 14,
+      "task_identity_hashes_runtime_qualified": true,
+      "compiled_inputs": [
+        {
+          "path": "candidate01/compiled-source/Source/Features/Search/Models/SearchResultBuffer.swift",
+          "sha256": "14591be2eafbe3da070899f6313da85e82761b4f152ca51c84b03183fd8f755d",
+          "bytes": 3254
+        },
+        {
+          "path": "candidate01/original-source/Source/Features/Search/Models/SearchResultItem.swift",
+          "sha256": "e02caaa7753be730298eb16c9597cf6620ac4186fb5e454d68c225087627f544",
+          "bytes": 6608
+        },
+        {
+          "path": "candidate01/original-source/Source/Features/Search/Models/CopyableResult.swift",
+          "sha256": "16d76f7ef7c4fea674cdd8c09d56857fbecb10a7307027c3a127fe704f059b36",
+          "bytes": 2964
+        },
+        {
+          "path": "candidate01/original-source/Source/LibraryBackend/LibraryBackendModels.swift",
+          "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+          "bytes": 32419
+        },
+        {
+          "path": "candidate01/original-source/Source/Core/TextProcessing/String+ArabicDigits.swift",
+          "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363",
+          "bytes": 2395
+        },
+        {
+          "path": "candidate01/original-source/Source/Extensions/NSAttributedString+Archiving.swift",
+          "sha256": "4d1f877c212fe7a559460c0f5fbeb5ed1e23c88d6b79aa0c84e2e1d8174161c8",
+          "bytes": 1769
+        },
+        {
+          "path": "candidate01/BufferControls.swift",
+          "sha256": "fb25d4178916c23b39aef0bca324ec1bef9f10c4908e9c922c4bc5bfa7b9d7d0",
+          "bytes": 25837
+        }
+      ],
+      "toolchain": {
+        "path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "resolved": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend",
+        "sha256": "84b410d8143298f90ab0b721d488dab90e2fdbf23577ae6186162832a1155cb7",
+        "resolvedSHA256": "84b410d8143298f90ab0b721d488dab90e2fdbf23577ae6186162832a1155cb7"
+      },
+      "sdk": {
+        "path": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+        "resolved": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+        "version": "27.0",
+        "settingsSHA256": "90a738dbf3fd88e7f6d35646e19d3a8a716923b9773ce1b67260466d9ceed370"
+      },
+      "python": {
+        "path": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "resolved": "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+        "sha256": "ffb1fbec4c6b040758a1a9ca66e8cd2eb9ea60865d4ac05a357694db7b458301",
+        "version": "3.9.6 (default, Aug 25 2026, 21:26:21) \n[Clang 21.0.0 (clang-2100.3.34.2)]"
+      },
+      "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+      "source_stable": true,
+      "own_group_terminal": true,
+      "cleanup_signals": 0,
+      "fit_sha256": "ac71729384d544b63b87ce914aaeee096a365c116dbdefcccbd34d8f3aa9bac1",
+      "launch_sha256": "bde50824fecf5bb4f17a922565f7a7e524859a9ab04e52470e6dbfc53cf24b86",
+      "after_sha256": "29c96adcdb4cc0c48a0204683c5c3a524858e5f2958872de3dab2bbe56a51d6d",
+      "normalized_compile_argv": "[\"nice\", \"-n\", \"10\", \"/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc\", \"-j\", \"1\", \"-swift-version\", \"6\", \"-strict-concurrency=complete\", \"-parse-as-library\", \"-sdk\", \"/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk\", \"-module-cache-path\", \"<PHASE>/module-cache\", \"<PHASE>/compiled-source/Source/Features/Search/Models/SearchResultBuffer.swift\", \"<PHASE>/original-source/Source/Features/Search/Models/SearchResultItem.swift\", \"<PHASE>/original-source/Source/Features/Search/Models/CopyableResult.swift\", \"<PHASE>/original-source/Source/LibraryBackend/LibraryBackendModels.swift\", \"<PHASE>/original-source/Source/Core/TextProcessing/String+ArabicDigits.swift\", \"<PHASE>/original-source/Source/Extensions/NSAttributedString+Archiving.swift\", \"<PHASE>/BufferControls.swift\", \"-framework\", \"AppKit\", \"-o\", \"<PHASE>/BufferControls\"]",
+      "normalized_effective_environment": "{\"ARCHS\": null, \"CLANG_MODULE_CACHE_PATH\": \"<PHASE>/module-cache\", \"DEVELOPER_DIR\": null, \"DYLD_FALLBACK_FRAMEWORK_PATH\": null, \"DYLD_FALLBACK_LIBRARY_PATH\": null, \"DYLD_FRAMEWORK_PATH\": null, \"DYLD_INSERT_LIBRARIES\": null, \"DYLD_LIBRARY_PATH\": null, \"MACOSX_DEPLOYMENT_TARGET\": null, \"MODULE_CACHE_DIR\": null, \"SDKROOT\": \"/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk\", \"SWIFT_DRIVER_SWIFT_FRONTEND_EXEC\": null, \"SWIFT_EXEC\": null, \"SWIFT_MODULE_CACHE_PATH\": \"<PHASE>/module-cache\", \"TMPDIR\": \"<PHASE>-tmp\", \"TOOLCHAINS\": null, \"XDG_CACHE_HOME\": null}",
+      "normalized_outer_argv": "[\"/usr/bin/nice\", \"-n\", \"10\", \"/Applications/Xcode.app/Contents/Developer/usr/bin/python3\", \"/Users/m1/builds/Maktabah-b0bd0d4b-search-buffer-cancellation-29cba681/source/Tests/HQ/search/SearchResultBufferCancellationTests.py\", \"--repo\", \"/Users/m1/builds/Maktabah-b0bd0d4b-search-buffer-cancellation-29cba681/source\", \"--output\", \"<PHASE>\", \"--swiftc\", \"/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc\"]"
+    }
+  },
+  "expected_ordered_controls": [
+    {
+      "name": "qualified.sleep.timer_started",
+      "expected": "true"
+    },
+    {
+      "name": "sleep.first_batch",
+      "expected": "[[101]]"
+    },
+    {
+      "name": "qualified.sleep.replacement_started",
+      "expected": "true"
+    },
+    {
+      "name": "qualified.sleep.original_task_cancelled",
+      "expected": "true"
+    },
+    {
+      "name": "sleep.after_old_batches",
+      "expected": "[[101]]"
+    },
+    {
+      "name": "sleep.after_old_pending",
+      "expected": "[102]"
+    },
+    {
+      "name": "sleep.replacement_uncancelled",
+      "expected": "true"
+    },
+    {
+      "name": "sleep.replacement_retained",
+      "expected": "true"
+    },
+    {
+      "name": "sleep.final_batches",
+      "expected": "[[101],[102]]"
+    },
+    {
+      "name": "sleep.final_pending",
+      "expected": "[]"
+    },
+    {
+      "name": "sleep.final_timer_nil",
+      "expected": "true"
+    },
+    {
+      "name": "qualified.sleep.identity_matches",
+      "expected": "true"
+    },
+    {
+      "name": "qualified.race.successful_sleep_reached_drain",
+      "expected": "true"
+    },
+    {
+      "name": "qualified.race.was_not_cancelled_at_gate",
+      "expected": "true"
+    },
+    {
+      "name": "race.first_batch",
+      "expected": "[[201]]"
+    },
+    {
+      "name": "qualified.race.original_task_cancelled",
+      "expected": "true"
+    },
+    {
+      "name": "qualified.race.replacement_started",
+      "expected": "true"
+    },
+    {
+      "name": "race.after_old_batches",
+      "expected": "[[201]]"
+    },
+    {
+      "name": "race.after_old_pending",
+      "expected": "[202]"
+    },
+    {
+      "name": "race.replacement_uncancelled",
+      "expected": "true"
+    },
+    {
+      "name": "race.replacement_retained",
+      "expected": "true"
+    },
+    {
+      "name": "race.final_batches",
+      "expected": "[[201],[202]]"
+    },
+    {
+      "name": "race.final_pending",
+      "expected": "[]"
+    },
+    {
+      "name": "race.final_timer_nil",
+      "expected": "true"
+    },
+    {
+      "name": "qualified.race.identity_matches",
+      "expected": "true"
+    },
+    {
+      "name": "qualified.manual.actual_caller_cancelled",
+      "expected": "true"
+    },
+    {
+      "name": "manual.cancelled_caller_batches",
+      "expected": "[[301]]"
+    },
+    {
+      "name": "manual.final_pending",
+      "expected": "[]"
+    },
+    {
+      "name": "manual.final_timer_nil",
+      "expected": "true"
+    },
+    {
+      "name": "manual.empty_flush_does_not_repeat",
+      "expected": "[[301]]"
+    },
+    {
+      "name": "timer.batch_count",
+      "expected": "1"
+    },
+    {
+      "name": "timer.input_order",
+      "expected": "[[401,402,403]]"
+    },
+    {
+      "name": "timer.pending",
+      "expected": "[]"
+    },
+    {
+      "name": "timer.timer_nil",
+      "expected": "true"
+    },
+    {
+      "name": "timer.task_self_cancelled",
+      "expected": "true"
+    },
+    {
+      "name": "timer.empty_flush_no_extra",
+      "expected": "[[401,402,403]]"
+    },
+    {
+      "name": "threshold.before_count",
+      "expected": "0"
+    },
+    {
+      "name": "threshold.same_task",
+      "expected": "true"
+    },
+    {
+      "name": "threshold.first_batch",
+      "expected": "[[501,502,503]]"
+    },
+    {
+      "name": "threshold.timer_nil",
+      "expected": "true"
+    },
+    {
+      "name": "threshold.after_old_batch",
+      "expected": "[[501,502,503]]"
+    },
+    {
+      "name": "threshold.next_explicit_batch",
+      "expected": "[[501,502,503],[504]]"
+    },
+    {
+      "name": "threshold.pending",
+      "expected": "[]"
+    },
+    {
+      "name": "qualified.minimum.actual_window",
+      "expected": "true"
+    },
+    {
+      "name": "minimum.immediate_batches",
+      "expected": "[]"
+    },
+    {
+      "name": "minimum.immediate_pending",
+      "expected": "[601,602]"
+    },
+    {
+      "name": "minimum.timer_retained",
+      "expected": "true"
+    },
+    {
+      "name": "minimum.timed_batch",
+      "expected": "[[601,602]]"
+    },
+    {
+      "name": "minimum.elapsed_meets_contract",
+      "expected": "true"
+    },
+    {
+      "name": "minimum.pending",
+      "expected": "[]"
+    },
+    {
+      "name": "minimum.timer_nil",
+      "expected": "true"
+    },
+    {
+      "name": "duplicates.batch",
+      "expected": "[[701,701,702]]"
+    },
+    {
+      "name": "duplicates.empty_no_repeat",
+      "expected": "[[701,701,702]]"
+    },
+    {
+      "name": "duplicates.pending",
+      "expected": "[]"
+    },
+    {
+      "name": "duplicates.timer_nil",
+      "expected": "true"
+    },
+    {
+      "name": "reentrant.batches",
+      "expected": "[[801],[802]]"
+    },
+    {
+      "name": "reentrant.count",
+      "expected": "2"
+    },
+    {
+      "name": "reentrant.pending",
+      "expected": "[]"
+    },
+    {
+      "name": "reentrant.timer_nil",
+      "expected": "true"
+    },
+    {
+      "name": "reentrant.payloads",
+      "expected": "[\"801:Book 801:Text 801\",\"802:Book 802:Text 802\"]"
+    },
+    {
+      "name": "qualified.lifetime.started",
+      "expected": "true"
+    },
+    {
+      "name": "lifetime.retained_by_started_timer",
+      "expected": "true"
+    },
+    {
+      "name": "lifetime.released_after_join",
+      "expected": "true"
+    },
+    {
+      "name": "qualified.no_gate_timeouts",
+      "expected": "true"
+    },
+    {
+      "name": "qualified.timer_handles_joined",
+      "expected": "14/14"
+    },
+    {
+      "name": "qualified.task_identities_distinct",
+      "expected": "true"
+    },
+    {
+      "name": "qualified.no_alerts",
+      "expected": "true"
+    }
+  ],
+  "control_counts": {
+    "product": 51,
+    "qualification": 16,
+    "total": 67
+  },
+  "changes": [
+    {
+      "name": "sleep.after_old_batches",
+      "before": "[[101],[102]]",
+      "after": "[[101]]",
+      "expected": "[[101]]"
+    },
+    {
+      "name": "sleep.after_old_pending",
+      "before": "[]",
+      "after": "[102]",
+      "expected": "[102]"
+    },
+    {
+      "name": "sleep.replacement_uncancelled",
+      "before": "false",
+      "after": "true",
+      "expected": "true"
+    },
+    {
+      "name": "sleep.replacement_retained",
+      "before": "false",
+      "after": "true",
+      "expected": "true"
+    },
+    {
+      "name": "race.after_old_batches",
+      "before": "[[201],[202]]",
+      "after": "[[201]]",
+      "expected": "[[201]]"
+    },
+    {
+      "name": "race.after_old_pending",
+      "before": "[]",
+      "after": "[202]",
+      "expected": "[202]"
+    },
+    {
+      "name": "race.replacement_uncancelled",
+      "before": "false",
+      "after": "true",
+      "expected": "true"
+    },
+    {
+      "name": "race.replacement_retained",
+      "before": "false",
+      "after": "true",
+      "expected": "true"
+    }
+  ],
+  "unchanged_control_observations": 59,
+  "source_snapshots": [
+    {
+      "phase": "baseline01",
+      "path": "Source/Features/Search/Models/SearchResultBuffer.swift",
+      "bytes": 2507,
+      "sha256": "9e9863d24fb645561e955aa275e7355842d76ad051fb1562cdb8be8afb3799ec",
+      "blob": "e764570d667d393b60b4427fce1663c0567a899e",
+      "base_blob": "e764570d667d393b60b4427fce1663c0567a899e"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Features/Search/Models/SearchResultItem.swift",
+      "bytes": 6608,
+      "sha256": "e02caaa7753be730298eb16c9597cf6620ac4186fb5e454d68c225087627f544",
+      "blob": "2eed19f58dae86205bfd01b838db77a5ad1129ba",
+      "base_blob": "2eed19f58dae86205bfd01b838db77a5ad1129ba"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Features/Search/Models/CopyableResult.swift",
+      "bytes": 2964,
+      "sha256": "16d76f7ef7c4fea674cdd8c09d56857fbecb10a7307027c3a127fe704f059b36",
+      "blob": "e8c98af739dc2ac30c3e94af1c5c78ff527e1658",
+      "base_blob": "e8c98af739dc2ac30c3e94af1c5c78ff527e1658"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "blob": "99449ab86273bbf6e9f128bf0f5e64f4bafd0821",
+      "base_blob": "99449ab86273bbf6e9f128bf0f5e64f4bafd0821"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Core/TextProcessing/String+ArabicDigits.swift",
+      "bytes": 2395,
+      "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363",
+      "blob": "5c5330f4b64a55e29a8d05ad200e1945653706d6",
+      "base_blob": "5c5330f4b64a55e29a8d05ad200e1945653706d6"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Extensions/NSAttributedString+Archiving.swift",
+      "bytes": 1769,
+      "sha256": "4d1f877c212fe7a559460c0f5fbeb5ed1e23c88d6b79aa0c84e2e1d8174161c8",
+      "blob": "79c987e8ce5238bfa6411f3a6293f319c86f70aa",
+      "base_blob": "79c987e8ce5238bfa6411f3a6293f319c86f70aa"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Search/Models/SearchResultBuffer.swift",
+      "bytes": 2812,
+      "sha256": "a03774efd73700c42ec967c6a6f7c83bf361199dfc2eae825290a1f78b67fa76",
+      "blob": "0e60443c34eb743ba265a513db2752c60263b029",
+      "base_blob": "e764570d667d393b60b4427fce1663c0567a899e"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Search/Models/SearchResultItem.swift",
+      "bytes": 6608,
+      "sha256": "e02caaa7753be730298eb16c9597cf6620ac4186fb5e454d68c225087627f544",
+      "blob": "2eed19f58dae86205bfd01b838db77a5ad1129ba",
+      "base_blob": "2eed19f58dae86205bfd01b838db77a5ad1129ba"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Search/Models/CopyableResult.swift",
+      "bytes": 2964,
+      "sha256": "16d76f7ef7c4fea674cdd8c09d56857fbecb10a7307027c3a127fe704f059b36",
+      "blob": "e8c98af739dc2ac30c3e94af1c5c78ff527e1658",
+      "base_blob": "e8c98af739dc2ac30c3e94af1c5c78ff527e1658"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "blob": "99449ab86273bbf6e9f128bf0f5e64f4bafd0821",
+      "base_blob": "99449ab86273bbf6e9f128bf0f5e64f4bafd0821"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Core/TextProcessing/String+ArabicDigits.swift",
+      "bytes": 2395,
+      "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363",
+      "blob": "5c5330f4b64a55e29a8d05ad200e1945653706d6",
+      "base_blob": "5c5330f4b64a55e29a8d05ad200e1945653706d6"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Extensions/NSAttributedString+Archiving.swift",
+      "bytes": 1769,
+      "sha256": "4d1f877c212fe7a559460c0f5fbeb5ed1e23c88d6b79aa0c84e2e1d8174161c8",
+      "blob": "79c987e8ce5238bfa6411f3a6293f319c86f70aa",
+      "base_blob": "79c987e8ce5238bfa6411f3a6293f319c86f70aa"
+    }
+  ],
+  "generated": [
+    {
+      "phase": "baseline01",
+      "path": "BufferControls.swift",
+      "sha256": "fb25d4178916c23b39aef0bca324ec1bef9f10c4908e9c922c4bc5bfa7b9d7d0"
+    },
+    {
+      "phase": "baseline01",
+      "path": "EXPECTED-CONTROLS.json",
+      "sha256": "85ccd182f3c1c1f88c10f6c13986768c8a0cf1ba74390b1bca9a3244ca792f5b"
+    },
+    {
+      "phase": "candidate01",
+      "path": "BufferControls.swift",
+      "sha256": "fb25d4178916c23b39aef0bca324ec1bef9f10c4908e9c922c4bc5bfa7b9d7d0"
+    },
+    {
+      "phase": "candidate01",
+      "path": "EXPECTED-CONTROLS.json",
+      "sha256": "85ccd182f3c1c1f88c10f6c13986768c8a0cf1ba74390b1bca9a3244ca792f5b"
+    }
+  ],
+  "transformations": [
+    {
+      "phase": "baseline01",
+      "original_sha256": "9e9863d24fb645561e955aa275e7355842d76ad051fb1562cdb8be8afb3799ec",
+      "compiled_sha256": "756a4b64823a5b6eb1b49355719453aa5ce8bb51e570bc7e3e5729441b9062dd",
+      "inverse_exact": true,
+      "extracted_members": 0
+    },
+    {
+      "phase": "candidate01",
+      "original_sha256": "a03774efd73700c42ec967c6a6f7c83bf361199dfc2eae825290a1f78b67fa76",
+      "compiled_sha256": "14591be2eafbe3da070899f6313da85e82761b4f152ca51c84b03183fd8f755d",
+      "inverse_exact": true,
+      "extracted_members": 0
+    }
+  ],
+  "compile_inputs_per_phase": 7,
+  "original_files_per_phase": 6,
+  "original_member_extractions": 0,
+  "diagnostics": {
+    "compile_stderr_bytes": [
+      0,
+      0
+    ],
+    "runtime_stderr_bytes": [
+      0,
+      0
+    ],
+    "compiler_version_stderr_bytes": [
+      30,
+      30
+    ],
+    "compiler_version_stderr": "swift-driver version: 1.168.6 ",
+    "outer_stderr_bytes": [
+      0,
+      0
+    ],
+    "timeout_or_gate_failures": 0
+  },
+  "behavioral_boundaries": [
+    "Cancellation before or while original sleep, and successful sleep followed by cancellation before the original drain lock, are distinct qualified controls. The pre-sleep witness does not prove suspension.",
+    "Real original Task.sleep, ContinuousClock, Mutex, models and callbacks execute. Process-local scheduling gates and read-only state accessors invert exactly to each whole original helper.",
+    "Only copied integer task hashes escape withUnsafeCurrentTask; retained real Task handles and runtime-qualified hash correspondence/uniqueness are checked, not assumed. All14 handles are joined in each phase.",
+    "Public flush still drains from an actually cancelled caller; original batching, minimum interval, callback outside lock, duplicates, item values/order and started-timer lifetime controls remain passing.",
+    "No App, UI, original search engine, database, clipboard, original corpus/native campaign or performance acceptance. Unused UI namespace is fail-fast ancillary compile boundary.",
+    "Changing the original helper changes its whole-source identity. Historical original/native/application receipts remain bound to their original source tuples and are not relabeled current integrated acceptance."
+  ],
+  "publication_status": "Source and raw pair frozen; public branch pending; parent owns PR/shared integration."
+}

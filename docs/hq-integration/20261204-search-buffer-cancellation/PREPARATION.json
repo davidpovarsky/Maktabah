@@ -1,0 +1,26 @@
+{
+  "at": "2026-12-04T18:44:59.520024+00:00",
+  "base": "b0bd0d4b260e9b7bb5333f0ce98fa5f1f7b68a43",
+  "runner": "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-search-buffer-cancellation-20261204/Tests/HQ/search/SearchResultBufferCancellationTests.py",
+  "runner_bytes": 38510,
+  "runner_sha256": "4fc8100183111bfa92b6a54b9e76c82337e7d4ec108aba1776c62b4f5e62c989",
+  "superseded_runner_sha256": "734c88222baa3ff5610ff62baa6cb472ef3e5148eff96e08513a102b9cf1d405",
+  "one_exact_change": "Move minimum.actual_window qualification after second original append; unchanged ordered name/oracle/count",
+  "exact_whole_runner_inverse": true,
+  "source_sha256": "9e9863d24fb645561e955aa275e7355842d76ad051fb1562cdb8be8afb3799ec",
+  "driver_sha256": "fb25d4178916c23b39aef0bca324ec1bef9f10c4908e9c922c4bc5bfa7b9d7d0",
+  "expected_sha256": "85ccd182f3c1c1f88c10f6c13986768c8a0cf1ba74390b1bca9a3244ca792f5b",
+  "original_probe_sha256": "756a4b64823a5b6eb1b49355719453aa5ce8bb51e570bc7e3e5729441b9062dd",
+  "product_count": 51,
+  "qualification_count": 16,
+  "native": "NOT_RUN",
+  "first_case_scope": "Cancellation before or while original Task.sleep; pre-sleep observation does not prove suspension",
+  "source_inputs": {
+    "Source/Features/Search/Models/SearchResultBuffer.swift": "9e9863d24fb645561e955aa275e7355842d76ad051fb1562cdb8be8afb3799ec",
+    "Source/Features/Search/Models/SearchResultItem.swift": "e02caaa7753be730298eb16c9597cf6620ac4186fb5e454d68c225087627f544",
+    "Source/Features/Search/Models/CopyableResult.swift": "16d76f7ef7c4fea674cdd8c09d56857fbecb10a7307027c3a127fe704f059b36",
+    "Source/LibraryBackend/LibraryBackendModels.swift": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+    "Source/Core/TextProcessing/String+ArabicDigits.swift": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363",
+    "Source/Extensions/NSAttributedString+Archiving.swift": "4d1f877c212fe7a559460c0f5fbeb5ed1e23c88d6b79aa0c84e2e1d8174161c8"
+  }
+}
