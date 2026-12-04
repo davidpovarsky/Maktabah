@@ -1,0 +1,7 @@
+{
+  "chunk_id": "77362e",
+  "wall_time_seconds": 0.046895813,
+  "exit_code": 0,
+  "original_token_count": 118,
+  "output": "test_capture_selects_original_continuation_receipt_and_two_turn_journal (__main__.OriginalContinuationAdmission.test_capture_selects_original_continuation_receipt_and_two_turn_journal) ... ok\ntest_capture_never_substitutes_the_legacy_witness_for_continuation (__main__.OriginalContinuationAdmission.test_capture_never_substitutes_the_legacy_witness_for_continuation) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.003s\n\nOK\n"
+}

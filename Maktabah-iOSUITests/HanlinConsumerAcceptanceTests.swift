@@ -1176,7 +1176,7 @@ final class HanlinLiveProviderAcceptanceTests: R27NativeUIBase {
         let events = try XCTUnwrap(diagnostic["events"] as? [[String: Any]])
         func stages(_ name: String) -> [[String: Any]] { events.filter { ($0["stage"] as? String) == name } }
         XCTAssertEqual(stages("inputConsumed").count, 1)
-        XCTAssertEqual(stages("configureCompleted").count, 1)
+        XCTAssertEqual(stages("configurationCompleted").count, 1)
         XCTAssertEqual(stages("openIssued").count, 1)
         XCTAssertEqual(stages("streamOpening").count, 2)
         XCTAssertEqual(stages("streamFinished").count, 2)
