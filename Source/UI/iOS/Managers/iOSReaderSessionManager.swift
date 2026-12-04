@@ -38,11 +38,41 @@ final class iOSReaderSessionManager: @unchecked Sendable {
 
     private init() {}
 
+    private struct SessionSchemaHeader: Decodable {
+        let schemaVersion: Int
+    }
+
+    private static func futureSchemaVersion(in data: Data) -> Int? {
+        guard let header = try? JSONDecoder().decode(SessionSchemaHeader.self, from: data),
+              header.schemaVersion > iOSReaderSession.currentSchemaVersion else {
+            return nil
+        }
+        return header.schemaVersion
+    }
+
+    /// Rechecks the exact destination when its original serial producer runs.
+    private static func validateWritableSession(at targetURL: URL) throws {
+        let data: Data
+        do {
+            data = try Data(contentsOf: targetURL)
+        } catch let error as CocoaError where error.code == .fileReadNoSuchFile {
+            return
+        }
+        guard let version = futureSchemaVersion(in: data) else { return }
+        throw NSError(
+            domain: "iOSReaderSessionManager",
+            code: 1,
+            userInfo: [NSLocalizedDescriptionKey: "Preserving iOS reader session with newer schema \(version)."]
+        )
+    }
+
     // MARK: - Save Operations
 
     /// Schedules a debounced session save (useful during typing, layout updates, or scrolling).
     func scheduleSaveSession(_ session: iOSReaderSession, debounceInterval: TimeInterval = 0.5) {
-        sessionWriter.scheduleSave(to: sessionFileURL, debounceInterval: debounceInterval) {
+        let targetURL = sessionFileURL
+        sessionWriter.scheduleSave(to: targetURL, debounceInterval: debounceInterval) {
+            try Self.validateWritableSession(at: targetURL)
             let encoder = JSONEncoder()
             encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
             return try encoder.encode(session)
@@ -52,7 +82,9 @@ final class iOSReaderSessionManager: @unchecked Sendable {
     /// Flushes session to disk immediately and synchronously (required when app is backgrounding or quitting).
     func saveSessionImmediately(_ session: iOSReaderSession) {
         do {
-            try sessionWriter.saveImmediately(to: sessionFileURL) {
+            let targetURL = sessionFileURL
+            try sessionWriter.saveImmediately(to: targetURL) {
+                try Self.validateWritableSession(at: targetURL)
                 let encoder = JSONEncoder()
                 encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
                 return try encoder.encode(session)
@@ -70,6 +102,10 @@ final class iOSReaderSessionManager: @unchecked Sendable {
         if fileManager.fileExists(atPath: sessionFileURL.path) {
             do {
                 let data = try Data(contentsOf: sessionFileURL)
+                if let version = Self.futureSchemaVersion(in: data) {
+                    Logger.reader.warning("Preserving iOS reader session with newer schema \(version).")
+                    return nil
+                }
                 let session = try JSONDecoder().decode(iOSReaderSession.self, from: data)
                 // A valid empty session preserves an intentional close-all.
                 Logger.reader.info("Loaded iOS reader session with \(session.tabs.count) tabs.")
