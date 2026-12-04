@@ -1,0 +1,144 @@
+{
+  "at": "2026-12-04T11:12:55.492598+00:00",
+  "base": "0a17860d7d27819bc0787024baf5d40d08a01c93",
+  "branch": "otz/completion-editor-preference-types-20261204",
+  "product": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPreferences.swift",
+  "scope": "Only initializer distinguishes absent key from present non-Data; all remaining source bytes inverse-identical.",
+  "phases": {
+    "baseline01": {
+      "result": {
+        "phase": "baseline01",
+        "compile_exit": 0,
+        "runtime_exit": 1,
+        "wrapper_exit": 1,
+        "passed": 73,
+        "failed": 49,
+        "expected_case_count": 122,
+        "validation_error": null,
+        "inputs_unchanged": true,
+        "manifest_sha256": "3ffdc50a9585a75e7a683022651762b8745506be4c84ad60aaa642eec0499caf",
+        "finished_at": "2026-12-04T11:09:45.154104+00:00"
+      },
+      "manifest_sha256": "3ffdc50a9585a75e7a683022651762b8745506be4c84ad60aaa642eec0499caf",
+      "result_sha256": "51bad3505ad6621854c115e9d3374f348497ecdeea8a6b9c34344c7686f3f146",
+      "cases_sha256": "e254241fed7fc30814e104aa2588e2f2390d2d46a06d177e3b1c9b4658e45b36",
+      "wrapper_sha256": "dcc94113e50f544b3054713562a8b8eb0e142d81cb72f47aa62523673293b2d6",
+      "inputs": [
+        {
+          "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPreferences.swift",
+          "bytes": 5377,
+          "sha256": "1a62a9d6fcbe6d38df88cc5af968ff88ba13e1dac62e469cda5c4a3938db2027",
+          "git_blob": "becfe0116f7b7c102101ce664e534bcfd8116917"
+        },
+        {
+          "path": "Tests/AnnotationEditorPreferenceTypes/Cases.swift",
+          "bytes": 15323,
+          "sha256": "274cfb38a8ae5c0e716e25e34d94fbc49c619581862d60efef2d53434598ab0f",
+          "git_blob": "53f912d18dc12223236db4bce0fd9ea3cf628758"
+        },
+        {
+          "path": "Tests/AnnotationEditorPreferenceTypes/run.py",
+          "bytes": 6345,
+          "sha256": "9a8a7655265de2e4c0940b70563b364689858db9dfdf2fc1712bb49cef59083d",
+          "git_blob": "a05d811ef6f1ac631c1f3cb6e23c13f5a9013d43"
+        }
+      ],
+      "toolchain": {
+        "swiftc": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "compiler_sha256": "84b410d8143298f90ab0b721d488dab90e2fdbf23577ae6186162832a1155cb7",
+        "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+        "swift_version_stderr": "swift-driver version: 1.168.6 ",
+        "swift_version_exit": 0,
+        "xcode": "Xcode 27.0\nBuild version 27A266a",
+        "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+        "host": "macOS-27.0-arm64-arm-64bit",
+        "target": "arm64-apple-macos15.0",
+        "jobs": 1
+      }
+    },
+    "candidate01": {
+      "result": {
+        "phase": "candidate01",
+        "compile_exit": 0,
+        "runtime_exit": 0,
+        "wrapper_exit": 0,
+        "passed": 122,
+        "failed": 0,
+        "expected_case_count": 122,
+        "validation_error": null,
+        "inputs_unchanged": true,
+        "manifest_sha256": "3f31343fe2d1074913608a94f4599c0d80222565cdadd464c07709f80f6ed99e",
+        "finished_at": "2026-12-04T11:11:09.058990+00:00"
+      },
+      "manifest_sha256": "3f31343fe2d1074913608a94f4599c0d80222565cdadd464c07709f80f6ed99e",
+      "result_sha256": "cbb5de35a42a1d0ffd7206e7e5c6244d452ddcfc68e39f33cde4a8fa0d4c68cc",
+      "cases_sha256": "0460e6aaa6218281a1bb99adceca0de3690ee3dad51997461c58e283dba89416",
+      "wrapper_sha256": "f554e95a8e663ec0c61e565074fdeeff139a90bb0a3fcc5338335548ad8ca080",
+      "inputs": [
+        {
+          "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPreferences.swift",
+          "bytes": 5424,
+          "sha256": "85b978b7ee67ca05146df33d4bd0e23c858dad69a66b4ec0b5d2e3c51a6fb062",
+          "git_blob": "9ddc5c1cf03627a325587048cadc067648b0efa7"
+        },
+        {
+          "path": "Tests/AnnotationEditorPreferenceTypes/Cases.swift",
+          "bytes": 15323,
+          "sha256": "274cfb38a8ae5c0e716e25e34d94fbc49c619581862d60efef2d53434598ab0f",
+          "git_blob": "53f912d18dc12223236db4bce0fd9ea3cf628758"
+        },
+        {
+          "path": "Tests/AnnotationEditorPreferenceTypes/run.py",
+          "bytes": 6345,
+          "sha256": "9a8a7655265de2e4c0940b70563b364689858db9dfdf2fc1712bb49cef59083d",
+          "git_blob": "a05d811ef6f1ac631c1f3cb6e23c13f5a9013d43"
+        }
+      ],
+      "toolchain": {
+        "swiftc": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "compiler_sha256": "84b410d8143298f90ab0b721d488dab90e2fdbf23577ae6186162832a1155cb7",
+        "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+        "swift_version_stderr": "swift-driver version: 1.168.6 ",
+        "swift_version_exit": 0,
+        "xcode": "Xcode 27.0\nBuild version 27A266a",
+        "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+        "host": "macOS-27.0-arm64-arm-64bit",
+        "target": "arm64-apple-macos15.0",
+        "jobs": 1
+      }
+    }
+  },
+  "archive_sha256": "a9f48fc75f54b9fe9c4b2e53ce3fd2258df8b00d9c4249f50ac034a9b5fa599b",
+  "archive_files_verified": 32,
+  "same_ordered_unique_case_names": 122,
+  "changed_input_paths": [
+    "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPreferences.swift"
+  ],
+  "unchanged_input_count": 2,
+  "whole_original_source_files": 1,
+  "source_extractions": 0,
+  "production_substitutions": 0,
+  "compile_source_count": 2,
+  "source_inverse_exact": true,
+  "same_host_and_toolchain_fields": true,
+  "os_framework_files_separately_hashed": false,
+  "failure_contract": "All 49 original failures are seven present non-Data families: unsupported state plus three original setter refusal/value-preservation pairs.",
+  "controls": "Malformed/incomplete/future Data refusal, absent defaults, valid Data, NSData bridge, scoped preference precedence and unknown editor fallback.",
+  "original_preference_introduction": "60287d6df0ae8fcceb65b3e4481d9d981e7285fc",
+  "current_exact_identity_correction_preserved": "56ee5e22e3d2811c474f7ad712937390f724f930",
+  "boundary": "Actual complete original Foundation/Observation class and actual UserDefaults in 14 unique disposable suites; Foundation typed property-list snapshots, not original CFPreferences file bytes. Same-process reopened instances only.",
+  "not_claimed": [
+    "standard preference domain",
+    "late/concurrent write refusal",
+    "cross-process durability/CAS",
+    "database",
+    "annotation import",
+    "UI/App",
+    "SDK",
+    "release"
+  ],
+  "preserved_capacity_failure": "Mac1 prefit spawn_failed Errno35; no preference command ran there.",
+  "host_admission": "Fresh actual pressure/pages/process-headroom/CPU/disk admission before each Mac2 phase; foreign xcodebuild/swift-test processes preserved.",
+  "compiler_runtime_diagnostics_empty": true,
+  "mac_root": "/Users/m1/validation/otz-completion-editor-preference-types-29cba681"
+}

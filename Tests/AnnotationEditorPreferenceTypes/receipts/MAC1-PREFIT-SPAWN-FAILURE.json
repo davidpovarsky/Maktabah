@@ -1,0 +1,19 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":false,\"error\":\"spawn_failed\",\"message\":\"The agent could not start the process ([Errno 35] Resource temporarily unavailable), so nothing ran. If the reason is 'Too many open files', the agent process is out of file descriptors: restart it from the host (it can't restart itself in that state).\",\"details\":{\"op\":\"exec\",\"reason\":\"[Errno 35] Resource temporarily unavailable\"},\"hub_request_id\":\"hreq_c81b39b046a144ea\"}"
+    }
+  ],
+  "structuredContent": {
+    "ok": false,
+    "error": "spawn_failed",
+    "message": "The agent could not start the process ([Errno 35] Resource temporarily unavailable), so nothing ran. If the reason is 'Too many open files', the agent process is out of file descriptors: restart it from the host (it can't restart itself in that state).",
+    "details": {
+      "op": "exec",
+      "reason": "[Errno 35] Resource temporarily unavailable"
+    },
+    "hub_request_id": "hreq_c81b39b046a144ea"
+  },
+  "isError": false
+}

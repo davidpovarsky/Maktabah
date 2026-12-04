@@ -1,0 +1,41 @@
+{
+  "base": "0a17860d7d27819bc0787024baf5d40d08a01c93",
+  "base_tree": "9eac735fc96998a14ce247b4b87fe6d26d77ee38",
+  "allocation_asana": "1221163595128758",
+  "baseline_asana": "1221164005968014",
+  "product": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPreferences.swift",
+  "preimage_blob": "becfe0116f7b7c102101ce664e534bcfd8116917",
+  "preimage_sha256": "1a62a9d6fcbe6d38df88cc5af968ff88ba13e1dac62e469cda5c4a3938db2027",
+  "postimage_blob": "9ddc5c1cf03627a325587048cadc067648b0efa7",
+  "postimage_sha256": "85b978b7ee67ca05146df33d4bd0e23c858dad69a66b4ec0b5d2e3c51a6fb062",
+  "original_introduction": {
+    "commit": "60287d6df0ae8fcceb65b3e4481d9d981e7285fc",
+    "blob": "1b589e39aec1ff0ba70bccfd076795e1af0cf446",
+    "initializer_matches_preimage": true
+  },
+  "settings_caller": {
+    "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorSettingsUI.swift",
+    "blob": "7d1d7d3eb4656efed4c260e0a9965d30d67fea03",
+    "relationship": "Original pickers call original setters and disable editing when storageIsSupported is false; caller unchanged."
+  },
+  "existing_acceptance": {
+    "path": "Tests/HQ/unified-editors/Acceptance.swift",
+    "blob": "8a6f4455533a507ef0c3b6df0143325503589d5a",
+    "relationship": "Existing original acceptance covers future-version Data refusal and durable precedence; inspected only, not rerun."
+  },
+  "upstream": {
+    "repo": "bismillah-100/Maktabah",
+    "ref": "4203de5fd77beb119e5826e039be1a61325f7be0",
+    "path_result": "404; project-specific preference source absent, not an upstream backport."
+  },
+  "fresh_ownership": {
+    "physical_index_head_receipt_sha256": "9849a21eca86b0eac13ecb66fae81e753aa551274d8f6f90b3e1f7f9a6f7dd78",
+    "roots": 186,
+    "clean_scopes": 177,
+    "known_exceptions_reviewed": 9,
+    "physical_copies": 15,
+    "cwd_processes": [],
+    "live_sessions_sha256": "f11914b4c7eed489a65ff147a3e1c956ad535e32154c0b303b9c8f05cfabbe0d",
+    "root_reviewed_before_allocation": true
+  }
+}
