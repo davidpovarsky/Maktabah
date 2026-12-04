@@ -118,7 +118,8 @@ def related_id(value: dict, relation: str, kind: str) -> str:
     return resource(relationship.get("data"), kind)["id"]
 
 
-def internal_group_status(client: Client, result: dict, group_id: str) -> None:
+def internal_group_status(client: Client, result: dict, group_id: str,
+                          *, require_group_build_relationship: bool = False) -> None:
     escaped_group = urllib.parse.quote(group_id, safe="")
     escaped_build = urllib.parse.quote(result["buildId"], safe="")
     query_string = urllib.parse.urlencode({
@@ -163,28 +164,36 @@ def internal_group_status(client: Client, result: dict, group_id: str) -> None:
             f"Internal build state is {state}")
 
     access = "ALL_BUILDS" if all_builds else "NOT_ASSIGNED"
-    if not all_builds:
+    build_listed = None
+    if not all_builds or require_group_build_relationship:
         ids = set()
         for response in pages(client, f"/v1/betaGroups/{escaped_group}/relationships/builds?limit=200"):
             for row in response["data"]:
                 build_id = resource(row, "builds")["id"]
                 require(build_id not in ids, "Duplicate build in internal group pagination")
                 ids.add(build_id)
-        if result["buildId"] in ids:
+        build_listed = result["buildId"] in ids
+        if build_listed and not all_builds:
             access = "EXPLICIT_BUILD"
     result["internalGroup"] = {
         "id": group["id"], "name": group_attributes.get("name"),
         "appId": result["appId"], "isInternalGroup": True,
         "hasAccessToAllBuilds": all_builds, "access": access,
     }
+    if build_listed is not None:
+        result["internalGroup"]["buildListed"] = build_listed
+    eligible = access != "NOT_ASSIGNED"
+    if require_group_build_relationship:
+        eligible = eligible and build_listed is True
     result["verificationState"] = (
-        "VERIFIED" if state == "IN_BETA_TESTING" and access != "NOT_ASSIGNED"
+        "VERIFIED" if state == "IN_BETA_TESTING" and eligible
         else "WAITING_FOR_INTERNAL_GROUP"
     )
 
 
 def query(client: Client, bundle_id: str, version: str, build_number: str,
-          *, internal_group_id: str | None = None) -> dict | None:
+          *, internal_group_id: str | None = None,
+          require_group_build_relationship: bool = False) -> dict | None:
     app_query = urllib.parse.urlencode({
         "filter[bundleId]": bundle_id, "fields[apps]": "name,bundleId", "limit": "200",
     })
@@ -264,7 +273,8 @@ def query(client: Client, bundle_id: str, version: str, build_number: str,
         require(result["expired"] is False, "Build is expired or its expiration flag is not false")
         result["verificationState"] = "VERIFIED"
         if internal_group_id:
-            internal_group_status(client, result, internal_group_id)
+            internal_group_status(client, result, internal_group_id,
+                              require_group_build_relationship=require_group_build_relationship)
     return result
 
 
@@ -302,6 +312,8 @@ def main() -> int:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--internal-group-id",
                         help="Also require access for this exact internal beta group; GET-only")
+    parser.add_argument("--require-group-build-relationship", action="store_true",
+                        help="Require the exact build in the group build list, including all-builds groups")
     parser.add_argument("--timeout-seconds", type=int, default=5400)
     parser.add_argument("--interval-seconds", type=int, default=30)
     args = parser.parse_args()
@@ -309,6 +321,8 @@ def main() -> int:
         parser.error("Timeout and interval must be nonnegative")
     if args.internal_group_id is not None and not args.internal_group_id.strip():
         parser.error("--internal-group-id must not be empty")
+    if args.require_group_build_relationship and args.internal_group_id is None:
+        parser.error("--require-group-build-relationship requires --internal-group-id")
     last_result = {
         "bundleId": args.bundle_id, "version": args.version, "buildNumber": args.build_number,
         "processingState": "AWAITING_APPEARANCE", "verificationState": "PENDING",
@@ -329,7 +343,8 @@ def main() -> int:
         try:
             observed = query(client, bundle_id=args.bundle_id, version=args.version,
                              build_number=args.build_number,
-                             internal_group_id=args.internal_group_id)
+                             internal_group_id=args.internal_group_id,
+                             require_group_build_relationship=args.require_group_build_relationship)
             if observed is not None:
                 last_result = observed
                 if args.internal_group_id:
