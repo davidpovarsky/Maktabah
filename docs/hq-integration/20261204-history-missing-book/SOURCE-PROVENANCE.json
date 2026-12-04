@@ -1,0 +1,132 @@
+{
+  "base": "0a17860d7d27819bc0787024baf5d40d08a01c93",
+  "base_tree": "9eac735fc96998a14ce247b4b87fe6d26d77ee38",
+  "sources": [
+    {
+      "path": "Source/Features/History/ViewModel/Extensions/History+Core.swift",
+      "base_blob": "c4efe95bd0992fada6036cc2f6d78955023df5f4",
+      "sha256": "506fe3b6df53924d83793988b4be4390a75eac40882fa252ae80f341ec14a161",
+      "compiled_whole": true,
+      "candidate_changed": true
+    },
+    {
+      "path": "Source/Features/History/Models/ReadingEntry.swift",
+      "base_blob": "59ce78b7657d77e917d0caa659e6bcf242cfeb54",
+      "sha256": "f50d516c245af69fe4218f1afe07f5b80963ccbcabe7a308b1273c07641e636f",
+      "compiled_whole": true,
+      "candidate_changed": false
+    },
+    {
+      "path": "Source/Features/Library/Models/BooksData.swift",
+      "base_blob": "18cf80a3bc21acd96f3d3c9053389c37ffd1c7ec",
+      "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea",
+      "compiled_whole": true,
+      "candidate_changed": false
+    },
+    {
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "base_blob": "99449ab86273bbf6e9f128bf0f5e64f4bafd0821",
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "compiled_whole": true,
+      "candidate_changed": false
+    },
+    {
+      "path": "Source/Core/TextProcessing/String+Arabic.swift",
+      "base_blob": "ba55408aea3d36c1b181d6de05cca449d924afc5",
+      "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9",
+      "compiled_whole": true,
+      "candidate_changed": false
+    },
+    {
+      "path": "Source/Core/TextProcessing/String+ArabicDigits.swift",
+      "base_blob": "5c5330f4b64a55e29a8d05ad200e1945653706d6",
+      "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363",
+      "compiled_whole": true,
+      "candidate_changed": false
+    },
+    {
+      "path": "Source/Core/TextProcessing/StringInterner.swift",
+      "base_blob": "b7f691eebaa1e5f6660f55cf1c4dee3a4e64bd29",
+      "sha256": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935",
+      "compiled_whole": true,
+      "candidate_changed": false
+    },
+    {
+      "path": "Source/Core/Configuration/AppLogger.swift",
+      "base_blob": "64a597b7d900c8f2c7c80eadf7850f1dcece685f",
+      "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436",
+      "compiled_whole": true,
+      "candidate_changed": false
+    },
+    {
+      "path": "Source/Core/TextProcessing/String+TextCleaning.swift",
+      "base_blob": "850fd24b71185ae4c91f444ea274cbbe6fe1f16d",
+      "sha256": "dcbe10e5674006c54848a3275a710a3f74a95d946cfb2b160ee6330c6b5f604d",
+      "compiled_whole": false,
+      "candidate_changed": false
+    },
+    {
+      "path": "Source/Features/History/ViewModel/HistoryViewModel.swift",
+      "base_blob": "5c0d31feaeff2f89427fcf0decddd767f693f854",
+      "sha256": "1c9c6427d22e6785c37b238d2ee9024290b37cc73b48d3f61da0319b03a107df",
+      "compiled_whole": false,
+      "candidate_changed": false
+    },
+    {
+      "path": "Source/Core/ViewModels/Base/ViewModelBase.swift",
+      "base_blob": "f77246917d9d1aac812ca64570eb3413f6bedb84",
+      "sha256": "e88982664867a2ad76674348ed57b454b648eed598d4c7d01c3a5513a9de61dd",
+      "compiled_whole": false,
+      "candidate_changed": false
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+      "base_blob": "f86231edd46cab8e210b31cf78af98559b13a572",
+      "sha256": "3dc1669b3e1c3380ab01c4c302ada16924fa58e9b3472043157d08b2ab3288ca",
+      "compiled_whole": false,
+      "candidate_changed": false
+    },
+    {
+      "path": "Source/Otzaria/Navigation/OtzariaNavigationAdapter.swift",
+      "base_blob": "7eee3fbcdf26d7d7dd56b715eef3e099a17b45d8",
+      "sha256": "75ada0e7f33ef7ada79a76d19b7b63c0b471def46775a7231703114708305855",
+      "compiled_whole": false,
+      "candidate_changed": false
+    },
+    {
+      "path": "Source/Core/Database/DatabaseManager.swift",
+      "base_blob": "562d010793e2335d01e1e8fad3e17c5ae66aa4f1",
+      "sha256": "b7c02ed88929454b2ac8625fb3a0e6dc726cd5e5092cd837d0cc7e9403bfd87f",
+      "compiled_whole": false,
+      "candidate_changed": false
+    },
+    {
+      "path": "Source/Otzaria/Compatibility/OtzariaDatabaseManagerAdapter.swift",
+      "base_blob": "4898dc8831d189684d6edd44d28ea4dbe5aa816c",
+      "sha256": "f97d3e8a542541cdf8f7ba03d2e72dee2c33c30b5448def0cce78024c92f0abb",
+      "compiled_whole": false,
+      "candidate_changed": false
+    },
+    {
+      "path": "Source/UI/iOS/Managers/iOSNavigationManager.swift",
+      "base_blob": "3a5be6b98b45fa8dd5c1a294a6c5b93729b2b648",
+      "sha256": "bb56d3e2b8e471e57d4951b58bccb27c82d0afc749568e84399cc25d16c83003",
+      "compiled_whole": false,
+      "candidate_changed": false
+    }
+  ],
+  "upstream": {
+    "repository": "bismillah-100/Maktabah",
+    "ref": "4203de5fd77beb119e5826e039be1a61325f7be0",
+    "history_core_blob": "5c7680317043bffd34341eee35c935df5a0f078d",
+    "read_only": "Same recursive branch remains; unrelated upstream changes were not adopted."
+  },
+  "actual_caller_sources": [
+    "Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+    "Source/Otzaria/Navigation/OtzariaNavigationAdapter.swift"
+  ],
+  "predicate_sources": [
+    "Source/Core/Database/DatabaseManager.swift",
+    "Source/Otzaria/Compatibility/OtzariaDatabaseManagerAdapter.swift"
+  ]
+}

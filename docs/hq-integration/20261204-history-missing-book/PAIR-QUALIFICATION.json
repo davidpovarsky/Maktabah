@@ -1,0 +1,160 @@
+{
+  "status": "QUALIFIED_COMPONENT_PAIR",
+  "at": 1796382009.2659097,
+  "base": "0a17860d7d27819bc0787024baf5d40d08a01c93",
+  "branch": "otz/completion-history-missing-book-20261204",
+  "product": "Source/Features/History/ViewModel/Extensions/History+Core.swift",
+  "pre_sha256": "10c4f6951433a53b0c3bdda5f08b9f980a8510d7bf361b7e941a368f0557ef22",
+  "post_sha256": "506fe3b6df53924d83793988b4be4390a75eac40882fa252ae80f341ec14a161",
+  "whole_file_inverse_outside_one_line": true,
+  "runner_sha256": "4afe8508ae4650113721c2478a7d478f8441367f144f45136e2d658146ca3fea",
+  "original_source_count": 8,
+  "retained_input_count": 11,
+  "unchanged_source_inputs": 10,
+  "same_compiler_runner_generated_closure": true,
+  "baseline": {
+    "passed": 114,
+    "failed": 6,
+    "executed_checks": 120,
+    "wrapper_exit": 1,
+    "result_sha256": "0103e89d253caf091715e3f00944ebaba1c95970d185139dd7b93ff138de96f2",
+    "missing_child_exit": 86,
+    "qualification": "Three test-only bounded catalog observation exits, not original crashes. Each has eight observed false lookups and only two failed assertions. Retry continuation is explicitly unexecuted."
+  },
+  "candidate": {
+    "passed": 141,
+    "failed": 0,
+    "executed_checks": 141,
+    "wrapper_exit": 0,
+    "result_sha256": "d854eaf87983113a9edf881e23fe283700ddcd5811cedadc3b228ba8ec765cc9",
+    "all_child_exits_zero": true
+  },
+  "shared_executed_checks": 120,
+  "newly_reachable_retry_checks": [
+    [
+      "missing_then_retry",
+      "retry-second-catalog-lookup"
+    ],
+    [
+      "missing_then_retry",
+      "retry-availability-trace"
+    ],
+    [
+      "missing_then_retry",
+      "retry-entry-created"
+    ],
+    [
+      "missing_then_retry",
+      "retry-content-set"
+    ],
+    [
+      "missing_then_retry",
+      "retry-position-date-set"
+    ],
+    [
+      "missing_then_retry",
+      "retry-position-and-updated-match"
+    ],
+    [
+      "missing_then_retry",
+      "retry-opened-date-set"
+    ],
+    [
+      "missing_then_retry",
+      "retry-dates-within-call"
+    ],
+    [
+      "missing_then_retry",
+      "retry-cloud-record-id"
+    ],
+    [
+      "missing_then_retry",
+      "retry-default-not-favorite"
+    ],
+    [
+      "missing_then_retry",
+      "retry-original-history-order"
+    ],
+    [
+      "missing_then_retry",
+      "retry-one-order-save"
+    ],
+    [
+      "missing_then_retry",
+      "retry-two-original-upserts"
+    ],
+    [
+      "missing_then_retry",
+      "retry-first-write-before-position"
+    ],
+    [
+      "missing_then_retry",
+      "retry-last-write-is-final-entry"
+    ],
+    [
+      "missing_then_retry",
+      "retry-two-original-uploads"
+    ],
+    [
+      "missing_then_retry",
+      "retry-track-pending-false"
+    ],
+    [
+      "missing_then_retry",
+      "retry-one-ui-reload"
+    ],
+    [
+      "missing_then_retry",
+      "retry-one-notification"
+    ],
+    [
+      "missing_then_retry",
+      "retry-original-request-sequence"
+    ],
+    [
+      "missing_then_retry",
+      "retry-neighbor-preserved"
+    ]
+  ],
+  "diagnostics": {
+    "baseline01": {
+      "compile_stdout_bytes": 0,
+      "compile_stderr_bytes": 0,
+      "case_stdout_bytes": 0,
+      "case_stderr_bytes": 0
+    },
+    "candidate01": {
+      "compile_stdout_bytes": 0,
+      "compile_stderr_bytes": 0,
+      "case_stdout_bytes": 0,
+      "case_stderr_bytes": 0
+    }
+  },
+  "source_sha256": {
+    "Source/Features/History/ViewModel/Extensions/History+Core.swift": "506fe3b6df53924d83793988b4be4390a75eac40882fa252ae80f341ec14a161",
+    "Source/Features/History/Models/ReadingEntry.swift": "f50d516c245af69fe4218f1afe07f5b80963ccbcabe7a308b1273c07641e636f",
+    "Source/Features/Library/Models/BooksData.swift": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea",
+    "Source/LibraryBackend/LibraryBackendModels.swift": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+    "Source/Core/TextProcessing/String+Arabic.swift": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9",
+    "Source/Core/TextProcessing/String+ArabicDigits.swift": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363",
+    "Source/Core/TextProcessing/StringInterner.swift": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935",
+    "Source/Core/Configuration/AppLogger.swift": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436",
+    "Source/Features/History/ViewModel/HistoryViewModel.swift": "1c9c6427d22e6785c37b238d2ee9024290b37cc73b48d3f61da0319b03a107df",
+    "Source/Core/ViewModels/Base/ViewModelBase.swift": "e88982664867a2ad76674348ed57b454b648eed598d4c7d01c3a5513a9de61dd",
+    "Source/Core/TextProcessing/String+TextCleaning.swift": "dcbe10e5674006c54848a3275a710a3f74a95d946cfb2b160ee6330c6b5f604d"
+  },
+  "generated_sha256": {
+    "HistoryReceiverPorts.swift": "f982e10e60f9876bcd7f70c98eaaad77c41f6887d79bf9785b7997688511894c",
+    "OriginalHarakatMember.swift": "8378437328db251b7ac9f6d5315abedf7298d480331556f4cb9c866cc87a2230",
+    "HistoryMissingBookControls.swift": "1aee93e45d565846bceadf8fbacd23ce519f1d3e4faa8184b9219a9032edcd1f"
+  },
+  "boundary": "Bounded original History+Core controls; no live database, CloudKit or UI.\n\nEight complete original production sources are compiled, including the complete\nHistory+Core extension and its original ReadingEntry/BooksData/locator models.\nThe original receiver's relevant property declarations and its inherited\nMainActor isolation are retained in an explicit receiver. Database/catalog,\nupload and UI ports record requests in memory. Never-called removal/qualified\nports fail fast. The original normalizer's one missing member is extracted\nverbatim. A catalog observation budget terminates only a declared child fixture\nafter eight rejected lookups; that exit is not a product crash or a completed\nretry scenario. No application, persistence, network or mounted-UI acceptance.\n",
+  "ownership": {
+    "asana_story": "1221163146387963",
+    "physical_receipt_sha256": "ceed47fec5d7f7e990deb41baa3da401874e8ff2ab9c686af136dbacbcee866f",
+    "live_session_join_sha256": "64ef957ca55949340bad1a1df9034004147fc4f8bb077911050c54449834e2ce",
+    "root_count": 185,
+    "physical_copies": 21,
+    "exceptions": "18 historical metadata/absent/stripped projection exceptions retained and explicitly reconciled by root; not used as evidence of vacancy."
+  }
+}
