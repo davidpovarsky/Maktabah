@@ -95,9 +95,19 @@ if args.turn_stop:
     inputs[source] = {"sha256": hashlib.sha256(addition).hexdigest(), "bytes": len(addition)}
     test_destination = package / "Tests/OtzariaHanlinConversationStoreTests/OtzariaHanlinTurnStopTests.swift"
     test_destination.parent.mkdir(parents=True, exist_ok=True)
-    test_destination.write_bytes(original_fixture + b"\n\n" + addition)
+    original_import = b"import HanlinSDKTestFixtures\n"
+    fixture_import = b"import OtzariaOriginalHanlinTestFixtures\n"
+    if original_fixture.count(original_import) != 1:
+        raise RuntimeError("Expected exactly one original test-fixture import")
+    adapted_fixture = original_fixture.replace(original_import, fixture_import)
+    if adapted_fixture.replace(fixture_import, original_import) != original_fixture:
+        raise RuntimeError("Test fixture import adaptation changed the original body")
+    test_destination.write_bytes(adapted_fixture + b"\n\n" + addition)
     inputs["CompiledStopTests"] = {"original_fixture": fixture,
         "original_fixture_sha256": hashlib.sha256(original_fixture).hexdigest(),
+        "fixture_import_adaptation": {"original": original_import.decode().strip(),
+            "consumer": fixture_import.decode().strip(), "original_body_unchanged": True},
+        "adapted_fixture_sha256": hashlib.sha256(adapted_fixture).hexdigest(),
         "compiled_file_sha256": hashlib.sha256(test_destination.read_bytes()).hexdigest()}
     # This is the original SDK's complete TEST fixture target, not a replacement
     # engine or SDK interface. Its production dependencies are genuine products.
@@ -118,10 +128,10 @@ let package = Package(name: "OtzariaHanlinStoreProof",
         .target(name: "OtzariaHanlinConsumerStore", dependencies: [
             .product(name: "HanlinAgentCore", package: "HanlinAgentSDK"),
             .product(name: "HanlinHostContracts", package: "HanlinAgentSDK")]),
-        .target(name: "HanlinSDKTestFixtures", dependencies: [
+        .target(name: "OtzariaOriginalHanlinTestFixtures", dependencies: [
             .product(name: "HanlinHostContracts", package: "HanlinAgentSDK")], path: "OriginalSDKFixtures"),
         .testTarget(name: "OtzariaHanlinConversationStoreTests", dependencies: [
-            "OtzariaHanlinConsumerStore", "HanlinSDKTestFixtures",
+            "OtzariaHanlinConsumerStore", "OtzariaOriginalHanlinTestFixtures",
             .product(name: "HanlinAgentCore", package: "HanlinAgentSDK"),
             .product(name: "HanlinHostContracts", package: "HanlinAgentSDK"),
             .product(name: "HanlinPersistenceAdapters", package: "HanlinAgentSDK"),
@@ -290,7 +300,9 @@ report = {
     "swift_process_exit_code": process_exit_code, "test_verification": verification,
     "xctest_verifier_sha256": hashlib.sha256(verifier_path.read_bytes()).hexdigest(),
     "swift_log_sha256": hashlib.sha256((out / "swift-test.log").read_bytes()).hexdigest(),
-    "native_ui_executed": 0, "physical_protection_verified": False, "provider_executed": args.turn_stop,
+    "native_ui_executed": 0, "physical_protection_verified": False,
+    "provider_executed": args.turn_stop and any(suite.get("passed") or suite.get("failed")
+        for suite in verification.get("suites", [])),
     "provider_scope": "Original SDK test provider fixtures only; no network/model service" if args.turn_stop else "None",
     "original_source_unchanged": original_source_unchanged, "legacy_stop_control": legacy_control,
     "boundary": ("Complete downstream reusable Stop declaration with full unchanged original AgentSDK/Platform packages and original provider/host/store fixtures. Actual cancellation, native-worker test barrier and canonical receipt behavior only. Legacy RED executes the exact prior consumer cancellation action, not the whole iOS owner. No UIKit, UI navigation, remote provider, unified SDK ABI or full-app typecheck proof."

@@ -1,5 +1,6 @@
-// The existing consumer runner appends this file to the COMPLETE, unchanged
-// original AgentSessionTests.swift. Its genuine provider/host/store fixtures
+// The existing consumer runner appends this file to the COMPLETE original
+// AgentSessionTests.swift body, adapting only its test-fixture module import.
+// Its genuine provider/host/store fixtures
 // remain in the same file; no copied SDK implementation or test double engine.
 import XCTest
 @testable import OtzariaHanlinConsumerStore
