@@ -1,0 +1,169 @@
+{
+  "schema": "otz-final05-normal-ios-workflow-contract-run/1",
+  "phase": "red",
+  "status": "FAIL_SOURCE_CONTRACT",
+  "started_at": "2026-12-04T01:05:43.484341+00:00",
+  "completed_at": "2026-12-04T01:05:44.666618+00:00",
+  "source_root": "/mnt/development/projects/worktrees/Maktabah-otz-final05-ios-workflow-contract-20261204",
+  "actual_git_head": "66bf937266b232869fa029af927882b66a649e28",
+  "actual_git_tree": "ee4a6ff7a064361579e9395eadd109aa2b0a5c35",
+  "public_pr36_base": "8b9fa36cfa24e657128a67ebd834e27558cf3e64",
+  "public_pr36_base_tree": "ee4a6ff7a064361579e9395eadd109aa2b0a5c35",
+  "original_local_base": "66bf937266b232869fa029af927882b66a649e28",
+  "original_local_base_tree": "ee4a6ff7a064361579e9395eadd109aa2b0a5c35",
+  "inputs_before": {
+    "Scripts/CI/test-normal-ios-toolchain.py": {
+      "bytes": 15337,
+      "sha256": "bced71f7dfb4bf96db462acfe0bf0dbbd40ed73b0e7f4cf7b1126ea18a42ca5d",
+      "git_blob": "25e5f147696901dd57417755a66c41e8d7791a4c"
+    },
+    ".github/workflows/ios-build.yml": {
+      "bytes": 49097,
+      "sha256": "be72d322ffaa70b05bdaed3fd71fd3c1f9d54f23c1b69304eef510ad01cf50c6",
+      "git_blob": "c01e6f12e31fe611e6b3259010357077e11085ff"
+    },
+    "Scripts/run-ipad-simulator-acceptance.sh": {
+      "bytes": 65746,
+      "sha256": "d263057ae4f586f0257329182e3d76edab978382ff0a74a906e13a931d46ab02",
+      "git_blob": "077fe37beb1a5651bb7f333552adb2654c546ec1"
+    },
+    "Scripts/CI/select-runtime27-toolchain.py": {
+      "bytes": 11373,
+      "sha256": "70971f7ffa7d9d8ff1e94e82c47e268cef0cd35352740abfc8ae69e4be86d7da",
+      "git_blob": "ec65ba54915aa05ac70ed5abd0d5123980e31cc4"
+    },
+    "docs/hq-integration/otz-final05-original-sdk-ci-20261203/SOURCE-REVIEW.json": {
+      "bytes": 2075,
+      "sha256": "2bc5d63a01084768b33f3bae18b3f81e346f55f00afbffb4ce968f0618b4cb1f",
+      "git_blob": "850f1327771e2ef5e104bc9aa1e926ee9a5c836d"
+    }
+  },
+  "inputs_after": {
+    "Scripts/CI/test-normal-ios-toolchain.py": {
+      "bytes": 15337,
+      "sha256": "bced71f7dfb4bf96db462acfe0bf0dbbd40ed73b0e7f4cf7b1126ea18a42ca5d",
+      "git_blob": "25e5f147696901dd57417755a66c41e8d7791a4c"
+    },
+    ".github/workflows/ios-build.yml": {
+      "bytes": 49097,
+      "sha256": "be72d322ffaa70b05bdaed3fd71fd3c1f9d54f23c1b69304eef510ad01cf50c6",
+      "git_blob": "c01e6f12e31fe611e6b3259010357077e11085ff"
+    },
+    "Scripts/run-ipad-simulator-acceptance.sh": {
+      "bytes": 65746,
+      "sha256": "d263057ae4f586f0257329182e3d76edab978382ff0a74a906e13a931d46ab02",
+      "git_blob": "077fe37beb1a5651bb7f333552adb2654c546ec1"
+    },
+    "Scripts/CI/select-runtime27-toolchain.py": {
+      "bytes": 11373,
+      "sha256": "70971f7ffa7d9d8ff1e94e82c47e268cef0cd35352740abfc8ae69e4be86d7da",
+      "git_blob": "ec65ba54915aa05ac70ed5abd0d5123980e31cc4"
+    },
+    "docs/hq-integration/otz-final05-original-sdk-ci-20261203/SOURCE-REVIEW.json": {
+      "bytes": 2075,
+      "sha256": "2bc5d63a01084768b33f3bae18b3f81e346f55f00afbffb4ce968f0618b4cb1f",
+      "git_blob": "850f1327771e2ef5e104bc9aa1e926ee9a5c836d"
+    }
+  },
+  "inputs_unchanged": true,
+  "actual_workflow_preimage_ref": "d7bf37267f4a26878146a45133292a5352f9ae3d",
+  "actual_workflow_preimage_sha256": "f6fec099024eaa4436ab493ddbd36ee298a20b350b75a78eba0815244560f792",
+  "original_source_review_blob": "850f1327771e2ef5e104bc9aa1e926ee9a5c836d",
+  "selected_methods": [
+    "normal_ios_workflow_contract.WorkflowContract.test_all_original_apple_jobs_use_reviewed_runner",
+    "normal_ios_workflow_contract.WorkflowContract.test_all_other_original_steps_conditions_and_timeouts_are_exact",
+    "normal_ios_workflow_contract.WorkflowContract.test_cache_identity_reads_next_step_published_environment",
+    "normal_ios_workflow_contract.WorkflowContract.test_each_job_selects_actual_installed_pair",
+    "normal_ios_workflow_contract.WorkflowContract.test_original_workflow_inputs_permissions_and_sdk_are_unchanged"
+  ],
+  "test_methods_run": 5,
+  "passed_methods": [
+    "normal_ios_workflow_contract.WorkflowContract.test_cache_identity_reads_next_step_published_environment",
+    "normal_ios_workflow_contract.WorkflowContract.test_each_job_selects_actual_installed_pair"
+  ],
+  "failures": [
+    {
+      "id": "normal_ios_workflow_contract.WorkflowContract.test_all_original_apple_jobs_use_reviewed_runner (job='otzaria-framework')",
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/development/projects/worktrees/Maktabah-otz-final05-ios-workflow-contract-20261204/Scripts/CI/test-normal-ios-toolchain.py\", line 210, in test_all_original_apple_jobs_use_reviewed_runner\n    self.assertEqual(self.current[\"jobs\"][name][\"runs-on\"], \"xcode-27\")\nAssertionError: ['self-hosted', 'macOS', 'ARM64', 'otzaria-final-20261124', 'xcode-27'] != 'xcode-27'\n"
+    },
+    {
+      "id": "normal_ios_workflow_contract.WorkflowContract.test_all_original_apple_jobs_use_reviewed_runner (job='zayit-framework')",
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/development/projects/worktrees/Maktabah-otz-final05-ios-workflow-contract-20261204/Scripts/CI/test-normal-ios-toolchain.py\", line 210, in test_all_original_apple_jobs_use_reviewed_runner\n    self.assertEqual(self.current[\"jobs\"][name][\"runs-on\"], \"xcode-27\")\nAssertionError: ['self-hosted', 'macOS', 'ARM64', 'otzaria-final-20261124', 'xcode-27'] != 'xcode-27'\n"
+    },
+    {
+      "id": "normal_ios_workflow_contract.WorkflowContract.test_all_original_apple_jobs_use_reviewed_runner (job='swiftpm')",
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/development/projects/worktrees/Maktabah-otz-final05-ios-workflow-contract-20261204/Scripts/CI/test-normal-ios-toolchain.py\", line 210, in test_all_original_apple_jobs_use_reviewed_runner\n    self.assertEqual(self.current[\"jobs\"][name][\"runs-on\"], \"xcode-27\")\nAssertionError: ['self-hosted', 'macOS', 'ARM64', 'otzaria-final-20261124', 'xcode-27'] != 'xcode-27'\n"
+    },
+    {
+      "id": "normal_ios_workflow_contract.WorkflowContract.test_all_original_apple_jobs_use_reviewed_runner (job='simulator-build')",
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/development/projects/worktrees/Maktabah-otz-final05-ios-workflow-contract-20261204/Scripts/CI/test-normal-ios-toolchain.py\", line 210, in test_all_original_apple_jobs_use_reviewed_runner\n    self.assertEqual(self.current[\"jobs\"][name][\"runs-on\"], \"xcode-27\")\nAssertionError: ['self-hosted', 'macOS', 'ARM64', 'otzaria-final-20261124', 'xcode-27'] != 'xcode-27'\n"
+    },
+    {
+      "id": "normal_ios_workflow_contract.WorkflowContract.test_all_original_apple_jobs_use_reviewed_runner (job='device-build')",
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/development/projects/worktrees/Maktabah-otz-final05-ios-workflow-contract-20261204/Scripts/CI/test-normal-ios-toolchain.py\", line 210, in test_all_original_apple_jobs_use_reviewed_runner\n    self.assertEqual(self.current[\"jobs\"][name][\"runs-on\"], \"xcode-27\")\nAssertionError: ['self-hosted', 'macOS', 'ARM64', 'otzaria-final-20261124', 'xcode-27'] != 'xcode-27'\n"
+    },
+    {
+      "id": "normal_ios_workflow_contract.WorkflowContract.test_all_original_apple_jobs_use_reviewed_runner (job='native-bootstrap-heavy')",
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/development/projects/worktrees/Maktabah-otz-final05-ios-workflow-contract-20261204/Scripts/CI/test-normal-ios-toolchain.py\", line 210, in test_all_original_apple_jobs_use_reviewed_runner\n    self.assertEqual(self.current[\"jobs\"][name][\"runs-on\"], \"xcode-27\")\nAssertionError: ['self-hosted', 'macOS', 'ARM64', 'otzaria-final-20261124', 'xcode-27'] != 'xcode-27'\n"
+    },
+    {
+      "id": "normal_ios_workflow_contract.WorkflowContract.test_all_other_original_steps_conditions_and_timeouts_are_exact (job='otzaria-framework')",
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/development/projects/worktrees/Maktabah-otz-final05-ios-workflow-contract-20261204/Scripts/CI/test-normal-ios-toolchain.py\", line 255, in test_all_other_original_steps_conditions_and_timeouts_are_exact\n    self.assertEqual(without_selection(current[\"steps\"]), without_selection(original[\"steps\"]))\nAssertionError: Lists differ: [{'na[616 chars]e': 'Require all 55 Sefaria transport cases on[6497 chars]ly'}] != [{'na[616 chars]e': 'Live Activity \u00b7 refresh', 'uses': 'davidp[6043 chars]ly'}]\n\nFirst differing element 3:\n{'name': 'Require all 55 Sefaria transport cases on[128 chars].py'}\n{'name': 'Live Activity \u00b7 refresh', 'uses': 'davidp[233 chars]}}'}}\n\nFirst list contains 2 additional elements.\nFirst extra element 25:\n{'name': 'Live Activity \u00b7 refresh', 'if': 'always()', 'uses': 'davidpovarsky/github-automation/live-refresh@main', 'continue-on-error': 'true', 'with': {'event': 'refresh', 'device_id': '${{ secrets.NOTIFY_DEVICE_ID }}', 'token': '${{ secrets.NOTIFY_DEVICE_TOKEN }}', 'github_token': '${{ github.token }}'}}\n\nDiff is 8662 characters long. Set self.maxDiff to None to see it.\n"
+    },
+    {
+      "id": "normal_ios_workflow_contract.WorkflowContract.test_all_other_original_steps_conditions_and_timeouts_are_exact (job='swiftpm')",
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/development/projects/worktrees/Maktabah-otz-final05-ios-workflow-contract-20261204/Scripts/CI/test-normal-ios-toolchain.py\", line 255, in test_all_other_original_steps_conditions_and_timeouts_are_exact\n    self.assertEqual(without_selection(current[\"steps\"]), without_selection(original[\"steps\"]))\nAssertionError: Lists differ: [{'na[501 chars]n  --mode application-v1 \\\\\\n  --application-c[2438 chars]r'}}] != [{'na[501 chars]n  --sha \"$HANLIN_SDK_SHA\" \\\\\\n  --output buil[2364 chars]r'}}]\n\nFirst differing element 2:\n{'nam[176 chars]n  --mode application-v1 \\\\\\n  --application-c[102 chars]n\\n'}\n{'nam[176 chars]n  --sha \"$HANLIN_SDK_SHA\" \\\\\\n  --output buil[28 chars]n\\n'}\n\nDiff is 3651 characters long. Set self.maxDiff to None to see it.\n"
+    },
+    {
+      "id": "normal_ios_workflow_contract.WorkflowContract.test_all_other_original_steps_conditions_and_timeouts_are_exact (job='simulator-build')",
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/development/projects/worktrees/Maktabah-otz-final05-ios-workflow-contract-20261204/Scripts/CI/test-normal-ios-toolchain.py\", line 255, in test_all_other_original_steps_conditions_and_timeouts_are_exact\n    self.assertEqual(without_selection(current[\"steps\"]), without_selection(original[\"steps\"]))\nAssertionError: Lists differ: [{'na[501 chars]n  --mode application-v1 \\\\\\n  --application-c[10918 chars]\\n'}] != [{'na[501 chars]n  --sha \"$HANLIN_SDK_SHA\" \\\\\\n  --output buil[9971 chars]\\n'}]\n\nFirst differing element 2:\n{'nam[176 chars]n  --mode application-v1 \\\\\\n  --application-c[102 chars]n\\n'}\n{'nam[176 chars]n  --sha \"$HANLIN_SDK_SHA\" \\\\\\n  --output buil[28 chars]n\\n'}\n\nFirst list contains 3 additional elements.\nFirst extra element 28:\n{'uses': 'actions/upload-artifact@v4', 'if': 'always()', 'with': {'name': 'simulator-build-logs', 'path': 'build/logs\\nbuild/normal-ios-embedded/*.json\\nbuild/normal-ios-embedded/*.log\\nbuild/normal-ios-embedded/*.diff\\nbuild/normal-ios-embedded/*Package.resolved\\nbuild/normal-ios-embedded/resolved-Podfile.lock\\nbuild/normal-ios-embedded/*.xcprivacy\\nbuild/normal-ios-embedded/privacy-dependency-inputs/*.xcprivacy\\nbuild/normal-ios-embedded/ExpoModulesProvider.swift\\n', 'compression-level': '0', 'if-no-files-found': 'warn'}}\n\nDiff is 14378 characters long. Set self.maxDiff to None to see it.\n"
+    },
+    {
+      "id": "normal_ios_workflow_contract.WorkflowContract.test_all_other_original_steps_conditions_and_timeouts_are_exact (job='device-build')",
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/development/projects/worktrees/Maktabah-otz-final05-ios-workflow-contract-20261204/Scripts/CI/test-normal-ios-toolchain.py\", line 255, in test_all_other_original_steps_conditions_and_timeouts_are_exact\n    self.assertEqual(without_selection(current[\"steps\"]), without_selection(original[\"steps\"]))\nAssertionError: Lists differ: [{'na[501 chars]n  --mode application-v1 \\\\\\n  --application-c[4852 chars]n'}}] != [{'na[501 chars]n  --sha \"$HANLIN_SDK_SHA\" \\\\\\n  --output buil[3898 chars]n'}}]\n\nFirst differing element 2:\n{'nam[176 chars]n  --mode application-v1 \\\\\\n  --application-c[102 chars]n\\n'}\n{'nam[176 chars]n  --sha \"$HANLIN_SDK_SHA\" \\\\\\n  --output buil[28 chars]n\\n'}\n\nFirst list contains 3 additional elements.\nFirst extra element 14:\n{'uses': 'actions/upload-artifact@v4', 'with': {'name': 'Maktabah-iOS-unsigned-ipa-not-installable', 'path': 'Maktabah-unsigned.ipa', 'compression-level': '0', 'if-no-files-found': 'error'}}\n\nDiff is 6984 characters long. Set self.maxDiff to None to see it.\n"
+    },
+    {
+      "id": "normal_ios_workflow_contract.WorkflowContract.test_all_other_original_steps_conditions_and_timeouts_are_exact (job='native-bootstrap-heavy')",
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/development/projects/worktrees/Maktabah-otz-final05-ios-workflow-contract-20261204/Scripts/CI/test-normal-ios-toolchain.py\", line 255, in test_all_other_original_steps_conditions_and_timeouts_are_exact\n    self.assertEqual(without_selection(current[\"steps\"]), without_selection(original[\"steps\"]))\nAssertionError: Lists differ: [{'na[2038 chars]': {'GH_TOKEN': '${{ github.token }}', 'OTZARI[2435 chars]r'}}] != [{'na[2038 chars]': {'OTZARIA_NATIVE_BOOTSTRAP_REPORT_DIR': '${[2827 chars]r'}}]\n\nFirst differing element 8:\n{'nam[56 chars]': {'GH_TOKEN': '${{ github.token }}', 'OTZARI[183 chars]pp\"'}\n{'nam[56 chars]': {'OTZARIA_NATIVE_BOOTSTRAP_REPORT_DIR': '${[148 chars]pp\"'}\n\nDiff is 6852 characters long. Set self.maxDiff to None to see it.\n"
+    },
+    {
+      "id": "normal_ios_workflow_contract.WorkflowContract.test_original_workflow_inputs_permissions_and_sdk_are_unchanged",
+      "detail": "Traceback (most recent call last):\n  File \"/mnt/development/projects/worktrees/Maktabah-otz-final05-ios-workflow-contract-20261204/Scripts/CI/test-normal-ios-toolchain.py\", line 238, in test_original_workflow_inputs_permissions_and_sdk_are_unchanged\n    self.assertEqual({k: v for k, v in self.current.items() if k != \"jobs\"},\nAssertionError: {'nam[958 chars] 'HANLIN_SDK_SHA': '73ff7415a09fa4884ac7dc7447e9a76a6b5c8548'}} != {'nam[958 chars] 'HANLIN_SDK_SHA': 'e00498e33f106cc43be0476ffa2e09329c8ca300'}}\nDiff is 4310 characters long. Set self.maxDiff to None to see it.\n"
+    }
+  ],
+  "errors": [],
+  "skipped": [],
+  "runtime_class_sha256": "db85919fe62f4f5dd4b9e8e7b0faa05a42b7aaef754dfdb39bf6235b5463f807",
+  "runtime_test_methods_declared": [
+    "test_original_27_app_sdk_runtime_pair_is_admitted",
+    "test_explicit_selected_runtime_is_preserved",
+    "test_inventory_order_cannot_select_old_runtime",
+    "test_selected_type_must_belong_to_selected_runtime",
+    "test_sdk26_is_denied",
+    "test_unreviewed_sdk28_is_denied",
+    "test_older_runtime_minor_is_denied",
+    "test_newer_runtime_minor_does_not_replace_sdk_pair",
+    "test_app_minimum_above_runtime_is_denied",
+    "test_app_minimum_patch_is_checked",
+    "test_matching_patch_runtime_can_run_app",
+    "test_missing_app_minimum_is_denied",
+    "test_malformed_app_minimum_is_denied",
+    "test_requested_missing_runtime_is_denied",
+    "test_requested_unavailable_runtime_is_denied",
+    "test_duplicate_requested_runtime_is_denied",
+    "test_no_available_runtime_is_denied",
+    "test_no_supported_13_inch_type_is_denied",
+    "test_no_supported_phone_is_denied_by_original_selector",
+    "test_no_supported_11_inch_type_is_denied_by_original_selector",
+    "test_supported_type_absent_from_installed_inventory_is_denied",
+    "test_runtime_identifier_cannot_break_shell_output",
+    "test_device_identifier_cannot_break_shell_output",
+    "test_receipt_reports_only_observed_selection_without_native_pass"
+  ],
+  "runtime_test_methods_executed": 0,
+  "native_executed": 0,
+  "apple_compiles": 0,
+  "workflow_dispatches": 0,
+  "scope": "Only the actual original WorkflowContract class, loaded with unchanged Result; real immutable Git baseline reads and parsed actual PR36 YAML. No RuntimeSelectionContract, selector execution, Xcode, simctl, installer, build, signing or upload.",
+  "raw_log_sha256": "c1fc1ba3a2a504a1253d65d704bd344091f32c647fe660e0a821e5e99bae599b"
+}

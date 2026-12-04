@@ -1,0 +1,95 @@
+test_all_original_apple_jobs_use_reviewed_runner (normal_ios_workflow_contract.WorkflowContract.test_all_original_apple_jobs_use_reviewed_runner) ... ERROR
+test_all_other_original_steps_conditions_and_timeouts_are_exact (normal_ios_workflow_contract.WorkflowContract.test_all_other_original_steps_conditions_and_timeouts_are_exact) ... ERROR
+test_cache_identity_reads_next_step_published_environment (normal_ios_workflow_contract.WorkflowContract.test_cache_identity_reads_next_step_published_environment) ... ERROR
+test_each_job_selects_actual_installed_pair (normal_ios_workflow_contract.WorkflowContract.test_each_job_selects_actual_installed_pair) ... ERROR
+test_original_workflow_inputs_permissions_and_sdk_are_unchanged (normal_ios_workflow_contract.WorkflowContract.test_original_workflow_inputs_permissions_and_sdk_are_unchanged) ... ERROR
+
+======================================================================
+ERROR: test_all_original_apple_jobs_use_reviewed_runner (normal_ios_workflow_contract.WorkflowContract.test_all_original_apple_jobs_use_reviewed_runner)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/Maktabah-otz-final05-ios-workflow-contract-20261204/Scripts/CI/test-normal-ios-toolchain.py", line 202, in setUp
+    self.before = yaml.load(git_text(BASELINE, WORKFLOW), Loader=yaml.BaseLoader)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/worktrees/Maktabah-otz-final05-ios-workflow-contract-20261204/Scripts/CI/test-normal-ios-toolchain.py", line 33, in git_text
+    return subprocess.check_output(["git", "show", ref + ":" + path],
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', '2f74d05b1cf75597b3a38fa64d0939b45caa44c2:.github/workflows/ios-build.yml']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_all_other_original_steps_conditions_and_timeouts_are_exact (normal_ios_workflow_contract.WorkflowContract.test_all_other_original_steps_conditions_and_timeouts_are_exact)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/Maktabah-otz-final05-ios-workflow-contract-20261204/Scripts/CI/test-normal-ios-toolchain.py", line 202, in setUp
+    self.before = yaml.load(git_text(BASELINE, WORKFLOW), Loader=yaml.BaseLoader)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/worktrees/Maktabah-otz-final05-ios-workflow-contract-20261204/Scripts/CI/test-normal-ios-toolchain.py", line 33, in git_text
+    return subprocess.check_output(["git", "show", ref + ":" + path],
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', '2f74d05b1cf75597b3a38fa64d0939b45caa44c2:.github/workflows/ios-build.yml']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_cache_identity_reads_next_step_published_environment (normal_ios_workflow_contract.WorkflowContract.test_cache_identity_reads_next_step_published_environment)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/Maktabah-otz-final05-ios-workflow-contract-20261204/Scripts/CI/test-normal-ios-toolchain.py", line 202, in setUp
+    self.before = yaml.load(git_text(BASELINE, WORKFLOW), Loader=yaml.BaseLoader)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/worktrees/Maktabah-otz-final05-ios-workflow-contract-20261204/Scripts/CI/test-normal-ios-toolchain.py", line 33, in git_text
+    return subprocess.check_output(["git", "show", ref + ":" + path],
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', '2f74d05b1cf75597b3a38fa64d0939b45caa44c2:.github/workflows/ios-build.yml']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_each_job_selects_actual_installed_pair (normal_ios_workflow_contract.WorkflowContract.test_each_job_selects_actual_installed_pair)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/Maktabah-otz-final05-ios-workflow-contract-20261204/Scripts/CI/test-normal-ios-toolchain.py", line 202, in setUp
+    self.before = yaml.load(git_text(BASELINE, WORKFLOW), Loader=yaml.BaseLoader)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/worktrees/Maktabah-otz-final05-ios-workflow-contract-20261204/Scripts/CI/test-normal-ios-toolchain.py", line 33, in git_text
+    return subprocess.check_output(["git", "show", ref + ":" + path],
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', '2f74d05b1cf75597b3a38fa64d0939b45caa44c2:.github/workflows/ios-build.yml']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_original_workflow_inputs_permissions_and_sdk_are_unchanged (normal_ios_workflow_contract.WorkflowContract.test_original_workflow_inputs_permissions_and_sdk_are_unchanged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/Maktabah-otz-final05-ios-workflow-contract-20261204/Scripts/CI/test-normal-ios-toolchain.py", line 202, in setUp
+    self.before = yaml.load(git_text(BASELINE, WORKFLOW), Loader=yaml.BaseLoader)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/worktrees/Maktabah-otz-final05-ios-workflow-contract-20261204/Scripts/CI/test-normal-ios-toolchain.py", line 33, in git_text
+    return subprocess.check_output(["git", "show", ref + ":" + path],
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', '2f74d05b1cf75597b3a38fa64d0939b45caa44c2:.github/workflows/ios-build.yml']' returned non-zero exit status 128.
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.082s
+
+FAILED (errors=5)

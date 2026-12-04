@@ -1,0 +1,183 @@
+{
+  "status": "OWNED_SOURCE_READY",
+  "path": "/mnt/development/projects/worktrees/Maktabah-otz-final05-ios-workflow-contract-20261204",
+  "head": "66bf937266b232869fa029af927882b66a649e28",
+  "tree": "ee4a6ff7a064361579e9395eadd109aa2b0a5c35",
+  "source_original_untouched": true,
+  "records": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/Maktabah-otz-final05-consumer-ci-20261203",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "66bf937266b232869fa029af927882b66a649e28\n",
+      "stderr": "",
+      "elapsed_seconds": 0.00764941202942282
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/Maktabah-otz-final05-consumer-ci-20261203",
+        "rev-parse",
+        "HEAD^{tree}"
+      ],
+      "exit_code": 0,
+      "stdout": "ee4a6ff7a064361579e9395eadd109aa2b0a5c35\n",
+      "stderr": "",
+      "elapsed_seconds": 0.007445049996022135
+    },
+    {
+      "argv": [
+        "git",
+        "clone",
+        "--quiet",
+        "--shared",
+        "--no-checkout",
+        "/mnt/development/projects/worktrees/Maktabah-otz-final05-consumer-ci-20261203",
+        "/mnt/development/projects/worktrees/Maktabah-otz-final05-ios-workflow-contract-20261204"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.06809836102183908
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/Maktabah-otz-final05-ios-workflow-contract-20261204",
+        "fetch",
+        "--no-tags",
+        "--depth=1",
+        "https://github.com/davidpovarsky/Maktabah.git",
+        "8b9fa36cfa24e657128a67ebd834e27558cf3e64"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "fatal: missing blob object '0ad05d6af4c336bbb4aa944e8519502e1d073b56'\nerror: remote did not send all necessary objects\n",
+      "elapsed_seconds": 1.0039099109708332
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/Maktabah-otz-final05-ios-workflow-contract-20261204",
+        "sparse-checkout",
+        "init",
+        "--no-cone"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.012302800023462623
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/Maktabah-otz-final05-ios-workflow-contract-20261204",
+        "sparse-checkout",
+        "set",
+        "--no-cone",
+        "/Scripts/CI/test-normal-ios-toolchain.py",
+        "/.github/workflows/ios-build.yml",
+        "/Scripts/run-ipad-simulator-acceptance.sh",
+        "/Scripts/CI/select-runtime27-toolchain.py",
+        "/docs/hq-integration/otz-final05-original-sdk-ci-20261203/SOURCE-REVIEW.json",
+        "/AGENTS.md",
+        "/PROJECT_AGENT_GUIDANCE.md"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.01359310100087896
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/Maktabah-otz-final05-ios-workflow-contract-20261204",
+        "checkout",
+        "-b",
+        "otz/final05-ios-workflow-contract-20261204",
+        "66bf937266b232869fa029af927882b66a649e28"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Switched to a new branch 'otz/final05-ios-workflow-contract-20261204'\n",
+      "elapsed_seconds": 0.16713816300034523
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/Maktabah-otz-final05-ios-workflow-contract-20261204",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "66bf937266b232869fa029af927882b66a649e28\n",
+      "stderr": "",
+      "elapsed_seconds": 0.0036207590019330382
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/Maktabah-otz-final05-ios-workflow-contract-20261204",
+        "rev-parse",
+        "HEAD^{tree}"
+      ],
+      "exit_code": 0,
+      "stdout": "ee4a6ff7a064361579e9395eadd109aa2b0a5c35\n",
+      "stderr": "",
+      "elapsed_seconds": 0.007377018977422267
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/Maktabah-otz-final05-ios-workflow-contract-20261204",
+        "cat-file",
+        "-t",
+        "d7bf37267f4a26878146a45133292a5352f9ae3d"
+      ],
+      "exit_code": 0,
+      "stdout": "commit\n",
+      "stderr": "",
+      "elapsed_seconds": 0.004779150011017919
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/Maktabah-otz-final05-ios-workflow-contract-20261204",
+        "cat-file",
+        "-t",
+        "2f74d05b1cf75597b3a38fa64d0939b45caa44c2"
+      ],
+      "exit_code": 0,
+      "stdout": "commit\n",
+      "stderr": "",
+      "elapsed_seconds": 0.004861351975705475
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/Maktabah-otz-final05-consumer-ci-20261203",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "66bf937266b232869fa029af927882b66a649e28\n",
+      "stderr": "",
+      "elapsed_seconds": 0.004070932045578957
+    }
+  ]
+}
