@@ -1,0 +1,24 @@
+--- baseline01 fixture
++++ nonisolated recorder fixture
+@@ -85,6 +85,12 @@
+         values.removeAll()
+         lock.unlock()
+     }
++    // Construct this subscriber in a nonisolated fixture context: the original
++    // builder publishes on its own serial queue, not the main actor.
++    func subscribe(to builder: AnnotationTreeBuilder) -> AnyCancellable {
++        builder.diffPublisher.sink { [self] value in record(value) }
++    }
++
+     func snapshot() -> [AnnotationTreeDiff?] {
+         lock.lock()
+         defer { lock.unlock() }
+@@ -205,7 +211,7 @@
+ 
+         let builder = AnnotationTreeBuilder.shared
+         let recorder = Recorder()
+-        let token = builder.diffPublisher.sink { recorder.record($0) }
++        let token = recorder.subscribe(to: builder)
+         defer { token.cancel() }
+         _ = builder.currentRootNode()
+         builder.updateGroupingMode(.tag)
