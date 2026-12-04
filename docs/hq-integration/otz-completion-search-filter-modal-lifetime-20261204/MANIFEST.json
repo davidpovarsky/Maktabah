@@ -1,0 +1,102 @@
+[
+  {
+    "path": "baseline01/RESULT.json",
+    "sha256": "8779f4467b31c32cc286886a3b1573944f7814156de220bb699e0339bf5041d7",
+    "bytes": 1072
+  },
+  {
+    "path": "baseline01/INPUTS.json",
+    "sha256": "95a493f3068acff2da76e9ac55eeb38631310439a18d2af970b7008b168a1c49",
+    "bytes": 769
+  },
+  {
+    "path": "baseline01/COMMAND.json",
+    "sha256": "b8c0fcb6d0d88b9bbdf63754637b65c4d634961d838db68629d7d6291256566c",
+    "bytes": 668
+  },
+  {
+    "path": "baseline01/swift-version.txt",
+    "sha256": "5795b7899972e970dc6ab30bfb7bcedffd3a947b80f839df0e5c4cf3e7bd1193",
+    "bytes": 75
+  },
+  {
+    "path": "baseline01/compile.stdout",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "baseline01/compile.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "baseline01/run.stdout",
+    "sha256": "305a5e46b3a08e7f0d85d0df55e4c0e72a8a2f4e91e3d3eba9b08ec5fbe6fd6a",
+    "bytes": 1692
+  },
+  {
+    "path": "baseline01/run.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "baseline01/SearchFilterModalLifetimeProbe.swift",
+    "sha256": "60d107f94d188eec03892f8f8f910c79b429accc9aa156ee440dbd5d69e41a06",
+    "bytes": 6240
+  },
+  {
+    "path": "candidate01/RESULT.json",
+    "sha256": "8c69c563d0bcc8a170456ec410a14c49fb3358851f840dafa316f127e99943b9",
+    "bytes": 1135
+  },
+  {
+    "path": "candidate01/INPUTS.json",
+    "sha256": "240a59eb20bf17c5e9a0c1a1cf69432c54194dc99fb4027d09c043476bd4f17c",
+    "bytes": 770
+  },
+  {
+    "path": "candidate01/COMMAND.json",
+    "sha256": "633e3e03198a03478b167aabcebd2c053342448ef768098e94a4baab7116d8ea",
+    "bytes": 670
+  },
+  {
+    "path": "candidate01/swift-version.txt",
+    "sha256": "5795b7899972e970dc6ab30bfb7bcedffd3a947b80f839df0e5c4cf3e7bd1193",
+    "bytes": 75
+  },
+  {
+    "path": "candidate01/compile.stdout",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "candidate01/compile.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "candidate01/run.stdout",
+    "sha256": "861bce4176c6435a2221364eb7ebd3819979211c8329cf9111a0c4378d82afa3",
+    "bytes": 1691
+  },
+  {
+    "path": "candidate01/run.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "candidate01/SearchFilterModalLifetimeProbe.swift",
+    "sha256": "7a0186fb9f55050850f3d2f0fba31e1375aa1543244a7ffb1faeebe0a0e29bb0",
+    "bytes": 6303
+  },
+  {
+    "path": "baseline01/source-iOSSearchFilterViewController.swift",
+    "sha256": "e610d23f2870f96743375ca20d0cab04b75bd52dd37172facd7195bb171e695f",
+    "bytes": 14727
+  },
+  {
+    "path": "PROOF.json",
+    "sha256": "2b275b47fb38ea98371abce03e68db961651c3194ddab17e1c2425e16e5f1d26",
+    "bytes": 5725
+  }
+]

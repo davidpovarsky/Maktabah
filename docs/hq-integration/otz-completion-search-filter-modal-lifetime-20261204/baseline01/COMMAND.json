@@ -1,0 +1,17 @@
+[
+  "/usr/bin/nice",
+  "-n",
+  "10",
+  "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+  "-j1",
+  "-parse-as-library",
+  "-swift-version",
+  "6",
+  "-strict-concurrency=complete",
+  "-warnings-as-errors",
+  "-module-cache-path",
+  "/mnt/development/projects/evidence/otz-completion-search-filter-modal-lifetime-20261204/linux/module-cache",
+  "/mnt/development/projects/evidence/otz-completion-search-filter-modal-lifetime-20261204/linux/baseline01/SearchFilterModalLifetimeProbe.swift",
+  "-o",
+  "/mnt/development/projects/evidence/otz-completion-search-filter-modal-lifetime-20261204/linux/baseline01/search-filter-modal-lifetime-checks"
+]

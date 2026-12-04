@@ -272,7 +272,8 @@ struct SearchFilterModalView: UIViewControllerRepresentable {
         let filterVC = iOSSearchFilterViewController()
         filterVC.title = "סינון לפי ספרים"
         filterVC.selectedBookIds = session.selectedBookIds
-        filterVC.onSelectionChanged = { ids in
+        filterVC.onSelectionChanged = { [weak filterVC] ids in
+            guard let filterVC else { return }
             session.selectedBookIds = ids
             viewModel.setSelectedBooks(ids)
             context.coordinator.updateToolbar(in: filterVC)
