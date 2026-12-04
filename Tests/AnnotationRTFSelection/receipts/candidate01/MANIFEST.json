@@ -1,0 +1,203 @@
+{
+  "label": "candidate01",
+  "at": "2026-12-04T09:16:32.807135+00:00",
+  "sources": [
+    {
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationRTFExporter.swift",
+      "sha256": "19de11c2e4d3b6369af042969b88e4a6c0caf79adad16181927052a019ec4702",
+      "bytes": 5173,
+      "kind": "whole-original-production-file"
+    },
+    {
+      "path": "Source/Features/Annotations/Models/Annotation.swift",
+      "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7",
+      "bytes": 1580,
+      "kind": "whole-original-production-file"
+    },
+    {
+      "path": "Source/Features/Annotations/Models/AnnotationNode.swift",
+      "sha256": "c27ace715087039f77265ea395f04fe041ce80dd87a283282cd0ad5f898b124f",
+      "bytes": 4515,
+      "kind": "whole-original-production-file"
+    },
+    {
+      "path": "Source/LibraryBackend/Annotations/Annotation+LibraryResolution.swift",
+      "sha256": "58f3be9e7e1d5b9291236bbda7dd51c6aaac47664816e7c9d784833830862f55",
+      "bytes": 4968,
+      "kind": "whole-original-production-file"
+    },
+    {
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "bytes": 32419,
+      "kind": "whole-original-production-file"
+    },
+    {
+      "path": "Source/Extensions/Date+Formatting.swift",
+      "sha256": "d415bd98ff4e683c052b260a678616a1056360fb0950ea8602866bb58d9181c6",
+      "bytes": 683,
+      "kind": "whole-original-production-file"
+    },
+    {
+      "path": "Source/Extensions/PlatformColor+Hex.swift",
+      "sha256": "3ba047ea1d78e5293b3856f755b522bdacdfca90e7797e0644c06f5584b1dc06",
+      "bytes": 2543,
+      "kind": "whole-original-production-file"
+    },
+    {
+      "path": "Source/Features/Annotations/macOS/AnVC+Share.swift",
+      "sha256": "f890df2d9e015c41a960cc9c131f5345f7d842b01acb5203493d8cba9db6b64a",
+      "bytes": 7774,
+      "kind": "original-member-extraction-input"
+    },
+    {
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationMenu.swift",
+      "sha256": "e7b0097194135b02a24b0abfb4f91426c1cff12f15b57988e50f98e1b46deb6b",
+      "bytes": 12612,
+      "kind": "original-member-extraction-input"
+    },
+    {
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDataSource.swift",
+      "sha256": "6aadc7d1f2e5b097f2bfe7991e79bb6474682205f5546de0634c34a7ba3b55cc",
+      "bytes": 13193,
+      "kind": "original-member-extraction-input"
+    },
+    {
+      "path": "Source/Features/Annotations/macOS/AnnotationsVC.swift",
+      "sha256": "3e9af65e057ef476d45bb09dbb846107387b62cf7369480703dd538b9a1000bb",
+      "bytes": 9992,
+      "kind": "original-mount-provenance-not-compiled"
+    },
+    {
+      "path": "Source/Features/Annotations/Models/Annotation.xcstrings",
+      "sha256": "1dfe01236dca2623e014985336eb27bea9cacc2962fdb26c98218887ffd3a049",
+      "bytes": 22965,
+      "kind": "whole-original-resource"
+    },
+    {
+      "path": "Tests/AnnotationRTFSelection/ComponentBoundaries.swift",
+      "sha256": "9d0360c91230f31eaff827eeb0fbf6234fbb53af2aabbb8bb36ac377d8345674",
+      "bytes": 2371,
+      "kind": "declared-harness"
+    },
+    {
+      "path": "Tests/AnnotationRTFSelection/MetadataBoundaries.swift",
+      "sha256": "fbfefae6a66d16e588624f606a3eef4e56d57d8801defcb04fdcb39e6127b7cb",
+      "bytes": 1767,
+      "kind": "declared-harness"
+    },
+    {
+      "path": "Tests/AnnotationRTFSelection/Cases.swift",
+      "sha256": "4fa6a8336cd97f18ae44bdc3dbf5b5e7c2acdb7b57154ad0980ceca853a52943",
+      "bytes": 12789,
+      "kind": "declared-harness"
+    },
+    {
+      "path": "Tests/AnnotationRTFSelection/run.py",
+      "sha256": "f78c229c6e89e362816f3904658a3b28154d0c54dbffffaa68c7d749d9faa4b1",
+      "bytes": 10787,
+      "kind": "declared-harness"
+    }
+  ],
+  "extractions": [
+    {
+      "path": "Source/Features/Annotations/macOS/AnVC+Share.swift",
+      "marker": "    func selectedOrEffectiveNodes() -> [AnnotationNode] {",
+      "sha256": "74b19c46fee701231a71991dceb4dfa74957ff57b70d4fc3c6d90682e354202d",
+      "bytes": 467,
+      "source_sha256": "f890df2d9e015c41a960cc9c131f5345f7d842b01acb5203493d8cba9db6b64a"
+    },
+    {
+      "path": "Source/Features/Annotations/macOS/AnVC+Share.swift",
+      "marker": "    @IBAction func saveRTFToFile(_ sender: Any?) {",
+      "sha256": "99ca0c506f25fb7742bb5f1cf17132328db40e4cc389835702dee80c9354f56e",
+      "bytes": 1291,
+      "source_sha256": "f890df2d9e015c41a960cc9c131f5345f7d842b01acb5203493d8cba9db6b64a"
+    },
+    {
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationMenu.swift",
+      "marker": "    func exportToRTF(nodes: [AnnotationNode]? = nil) -> Data? {",
+      "sha256": "28d5b01eaf6770c2f50f62f8fb6db0da018fbdfa1dc6558fc55745f290bfb191",
+      "bytes": 424,
+      "source_sha256": "e7b0097194135b02a24b0abfb4f91426c1cff12f15b57988e50f98e1b46deb6b"
+    },
+    {
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDataSource.swift",
+      "marker": "    func outlineView(_ outlineView: NSOutlineView, numberOfChildrenOfItem item: Any?) -> Int {",
+      "sha256": "3a21134eab5a00a8db1646c5a15285f65eaf4a1dc94459c810fcd576b9ac9268",
+      "bytes": 298,
+      "source_sha256": "6aadc7d1f2e5b097f2bfe7991e79bb6474682205f5546de0634c34a7ba3b55cc"
+    },
+    {
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDataSource.swift",
+      "marker": "    func outlineView(_ outlineView: NSOutlineView, isItemExpandable item: Any) -> Bool {",
+      "sha256": "9222fb0786d4125c49903a79f1d5da33caf41c61c85565b5a17429cf31c9785f",
+      "bytes": 215,
+      "source_sha256": "6aadc7d1f2e5b097f2bfe7991e79bb6474682205f5546de0634c34a7ba3b55cc"
+    },
+    {
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDataSource.swift",
+      "marker": "    func outlineView(_ outlineView: NSOutlineView, child index: Int, ofItem item: Any?) -> Any {",
+      "sha256": "08e7cce079ac99441d51c410911ad7d6f43abef4fe3d768494f07e1e17a4ca67",
+      "bytes": 330,
+      "source_sha256": "6aadc7d1f2e5b097f2bfe7991e79bb6474682205f5546de0634c34a7ba3b55cc"
+    }
+  ],
+  "generated": [
+    {
+      "path": "generated/GeneratedStringSymbols_Annotation.swift",
+      "sha256": "596a7af3bb0020797b3a1dcf8b2ec478feeea74888df617371c45bdeb5d55d0b"
+    },
+    {
+      "path": "generated/OriginalMembers.swift",
+      "sha256": "40f17d3c493c55f8bc28cbbb74b2d168f5220f7c144c36ae2854500cbcfa82c8"
+    }
+  ],
+  "swift_invocation": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+  "swift_binary_sha256": "84b410d8143298f90ab0b721d488dab90e2fdbf23577ae6186162832a1155cb7",
+  "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "xcode": "Xcode 27.0\nBuild version 27A266a",
+  "macOS": "27.0",
+  "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+  "target": "arm64-apple-macosx15.0",
+  "jobs": 1,
+  "symbols_command": [
+    "xcrun",
+    "xcstringstool",
+    "generate-symbols",
+    "/Users/m1/validation/otz-completion-annotation-rtf-selection-29cba681/candidate01/inputs/Source/Features/Annotations/Models/Annotation.xcstrings",
+    "--output-directory",
+    "/Users/m1/validation/otz-completion-annotation-rtf-selection-29cba681/candidate01/generated",
+    "--language",
+    "swift"
+  ],
+  "compile_command": [
+    "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    "-swift-version",
+    "6",
+    "-parse-as-library",
+    "-j",
+    "1",
+    "-sdk",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+    "-target",
+    "arm64-apple-macosx15.0",
+    "-module-cache-path",
+    "/Users/m1/validation/otz-completion-annotation-rtf-selection-29cba681/candidate01/module-cache",
+    "/Users/m1/validation/otz-completion-annotation-rtf-selection-29cba681/candidate01/inputs/Source/Features/Annotations/macOS/OutlineView/AnnotationRTFExporter.swift",
+    "/Users/m1/validation/otz-completion-annotation-rtf-selection-29cba681/candidate01/inputs/Source/Features/Annotations/Models/Annotation.swift",
+    "/Users/m1/validation/otz-completion-annotation-rtf-selection-29cba681/candidate01/inputs/Source/Features/Annotations/Models/AnnotationNode.swift",
+    "/Users/m1/validation/otz-completion-annotation-rtf-selection-29cba681/candidate01/inputs/Source/LibraryBackend/Annotations/Annotation+LibraryResolution.swift",
+    "/Users/m1/validation/otz-completion-annotation-rtf-selection-29cba681/candidate01/inputs/Source/LibraryBackend/LibraryBackendModels.swift",
+    "/Users/m1/validation/otz-completion-annotation-rtf-selection-29cba681/candidate01/inputs/Source/Extensions/Date+Formatting.swift",
+    "/Users/m1/validation/otz-completion-annotation-rtf-selection-29cba681/candidate01/inputs/Source/Extensions/PlatformColor+Hex.swift",
+    "/Users/m1/validation/otz-completion-annotation-rtf-selection-29cba681/candidate01/inputs/Tests/AnnotationRTFSelection/ComponentBoundaries.swift",
+    "/Users/m1/validation/otz-completion-annotation-rtf-selection-29cba681/candidate01/inputs/Tests/AnnotationRTFSelection/MetadataBoundaries.swift",
+    "/Users/m1/validation/otz-completion-annotation-rtf-selection-29cba681/candidate01/inputs/Tests/AnnotationRTFSelection/Cases.swift",
+    "/Users/m1/validation/otz-completion-annotation-rtf-selection-29cba681/candidate01/generated/GeneratedStringSymbols_Annotation.swift",
+    "/Users/m1/validation/otz-completion-annotation-rtf-selection-29cba681/candidate01/generated/OriginalMembers.swift",
+    "-o",
+    "/Users/m1/validation/otz-completion-annotation-rtf-selection-29cba681/candidate01/AnnotationRTFSelectionCases"
+  ],
+  "scope": "Seven whole original production files, actual original catalog symbols; six byte-exact original action/export/outline members. Native NSOutlineView and RTF. Explicit unmounted dialog, outline model shell/read-only metadata. Own export files only; no store/import/App/SDK/OS-dialog acceptance."
+}

@@ -1,0 +1,88 @@
+{
+  "base": "bf89cdb31924da02a2ccf4d1425bb77eb5252eee",
+  "files": [
+    {
+      "path": "Source/Features/Annotations/macOS/AnVC+Share.swift",
+      "bytes": 7774,
+      "sha256": "f890df2d9e015c41a960cc9c131f5345f7d842b01acb5203493d8cba9db6b64a"
+    },
+    {
+      "path": "Source/Features/Annotations/macOS/AnnotationsVC.swift",
+      "bytes": 9992,
+      "sha256": "3e9af65e057ef476d45bb09dbb846107387b62cf7369480703dd538b9a1000bb"
+    },
+    {
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDataSource.swift",
+      "bytes": 13193,
+      "sha256": "6aadc7d1f2e5b097f2bfe7991e79bb6474682205f5546de0634c34a7ba3b55cc"
+    },
+    {
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationMenu.swift",
+      "bytes": 12612,
+      "sha256": "e7b0097194135b02a24b0abfb4f91426c1cff12f15b57988e50f98e1b46deb6b"
+    },
+    {
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationRTFExporter.swift",
+      "bytes": 5173,
+      "sha256": "19de11c2e4d3b6369af042969b88e4a6c0caf79adad16181927052a019ec4702"
+    },
+    {
+      "path": "Source/Features/Annotations/Models/Annotation.swift",
+      "bytes": 1580,
+      "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+    },
+    {
+      "path": "Source/Features/Annotations/Models/AnnotationNode.swift",
+      "bytes": 4515,
+      "sha256": "c27ace715087039f77265ea395f04fe041ce80dd87a283282cd0ad5f898b124f"
+    },
+    {
+      "path": "Source/Features/Annotations/Models/Annotation.xcstrings",
+      "bytes": 22965,
+      "sha256": "1dfe01236dca2623e014985336eb27bea9cacc2962fdb26c98218887ffd3a049"
+    },
+    {
+      "path": "Source/LibraryBackend/Annotations/Annotation+LibraryResolution.swift",
+      "bytes": 4968,
+      "sha256": "58f3be9e7e1d5b9291236bbda7dd51c6aaac47664816e7c9d784833830862f55"
+    },
+    {
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "path": "Source/Extensions/Date+Formatting.swift",
+      "bytes": 683,
+      "sha256": "d415bd98ff4e683c052b260a678616a1056360fb0950ea8602866bb58d9181c6"
+    },
+    {
+      "path": "Source/Extensions/PlatformColor+Hex.swift",
+      "bytes": 2543,
+      "sha256": "3ba047ea1d78e5293b3856f755b522bdacdfca90e7797e0644c06f5584b1dc06"
+    },
+    {
+      "path": "Tests/AnnotationRTFSelection/run.py",
+      "bytes": 10787,
+      "sha256": "f78c229c6e89e362816f3904658a3b28154d0c54dbffffaa68c7d749d9faa4b1"
+    },
+    {
+      "path": "Tests/AnnotationRTFSelection/Cases.swift",
+      "bytes": 12789,
+      "sha256": "4fa6a8336cd97f18ae44bdc3dbf5b5e7c2acdb7b57154ad0980ceca853a52943"
+    },
+    {
+      "path": "Tests/AnnotationRTFSelection/ComponentBoundaries.swift",
+      "bytes": 2371,
+      "sha256": "9d0360c91230f31eaff827eeb0fbf6234fbb53af2aabbb8bb36ac377d8345674"
+    },
+    {
+      "path": "Tests/AnnotationRTFSelection/MetadataBoundaries.swift",
+      "bytes": 1767,
+      "sha256": "fbfefae6a66d16e588624f606a3eef4e56d57d8801defcb04fdcb39e6127b7cb"
+    }
+  ],
+  "changed": [
+    "Source/Features/Annotations/macOS/AnVC+Share.swift"
+  ]
+}

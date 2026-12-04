@@ -1,0 +1,702 @@
+{
+  "checks" : [
+    {
+      "name" : "no-foreground-window-before",
+      "observed" : "",
+      "passed" : true
+    },
+    {
+      "name" : "two-notes.native-selection",
+      "observed" : "2 indexes",
+      "passed" : true
+    },
+    {
+      "name" : "two-notes.dialog-requested",
+      "observed" : "",
+      "passed" : true
+    },
+    {
+      "name" : "two-notes.file-written",
+      "observed" : "",
+      "passed" : true
+    },
+    {
+      "name" : "two-notes.actual-rtf-decode",
+      "observed" : "",
+      "passed" : true
+    },
+    {
+      "name" : "two-notes.context-0",
+      "observed" : "observed 0, expected 1",
+      "passed" : false
+    },
+    {
+      "name" : "two-notes.context-1",
+      "observed" : "observed 1, expected 1",
+      "passed" : true
+    },
+    {
+      "name" : "two-notes.context-2",
+      "observed" : "observed 0, expected 0",
+      "passed" : true
+    },
+    {
+      "name" : "two-notes.context-3",
+      "observed" : "observed 0, expected 0",
+      "passed" : true
+    },
+    {
+      "name" : "two-notes.HEADER-ALPHA",
+      "observed" : "observed 0, expected 0",
+      "passed" : true
+    },
+    {
+      "name" : "two-notes.HEADER-BETA",
+      "observed" : "observed 0, expected 0",
+      "passed" : true
+    },
+    {
+      "name" : "two-notes.HEADER-TAG-ONE",
+      "observed" : "observed 0, expected 0",
+      "passed" : true
+    },
+    {
+      "name" : "two-notes.HEADER-TAG-TWO",
+      "observed" : "observed 0, expected 0",
+      "passed" : true
+    },
+    {
+      "name" : "two-notes.outline-order",
+      "observed" : "CONTEXT-B — דהו\n\"note-2\"\nספר א • الجزء: 1 • الصفحة: 2  -- fixture\nSep 13, 2020 at 12:26 PM\n\n\n\n",
+      "passed" : false
+    },
+    {
+      "name" : "two-notes.no-error-alert",
+      "observed" : "",
+      "passed" : true
+    },
+    {
+      "name" : "two-books.native-selection",
+      "observed" : "2 indexes",
+      "passed" : true
+    },
+    {
+      "name" : "two-books.file-written",
+      "observed" : "",
+      "passed" : true
+    },
+    {
+      "name" : "two-books.actual-rtf-decode",
+      "observed" : "",
+      "passed" : true
+    },
+    {
+      "name" : "two-books.context-0",
+      "observed" : "observed 0, expected 1",
+      "passed" : false
+    },
+    {
+      "name" : "two-books.context-1",
+      "observed" : "observed 0, expected 1",
+      "passed" : false
+    },
+    {
+      "name" : "two-books.context-2",
+      "observed" : "observed 1, expected 1",
+      "passed" : true
+    },
+    {
+      "name" : "two-books.context-3",
+      "observed" : "observed 1, expected 1",
+      "passed" : true
+    },
+    {
+      "name" : "two-books.HEADER-ALPHA",
+      "observed" : "observed 0, expected 1",
+      "passed" : false
+    },
+    {
+      "name" : "two-books.HEADER-BETA",
+      "observed" : "observed 1, expected 1",
+      "passed" : true
+    },
+    {
+      "name" : "two-books.HEADER-TAG-ONE",
+      "observed" : "observed 0, expected 0",
+      "passed" : true
+    },
+    {
+      "name" : "two-books.HEADER-TAG-TWO",
+      "observed" : "observed 0, expected 0",
+      "passed" : true
+    },
+    {
+      "name" : "two-books.outline-order",
+      "observed" : "HEADER-BETA\nCONTEXT-C — זחט\n\"note-3\"\nספר ב • الجزء: 1 • الصفحة: 3  -- fixture\nSep 13, 2020 at 12:26 PM\n\n\n\nCONTEXT-D — יכל\n\"note-4\"\nספר ב • الجزء: 1 • الصفحة: 4  -- fixture\nSep 13, 2020 at 12:26 PM\n\n\n\n",
+      "passed" : false
+    },
+    {
+      "name" : "two-books.no-error-alert",
+      "observed" : "",
+      "passed" : true
+    },
+    {
+      "name" : "ancestor-and-child.native-selection",
+      "observed" : "3 indexes",
+      "passed" : true
+    },
+    {
+      "name" : "ancestor-and-child.actual-parent",
+      "observed" : "",
+      "passed" : true
+    },
+    {
+      "name" : "ancestor-and-child.file-written",
+      "observed" : "",
+      "passed" : true
+    },
+    {
+      "name" : "ancestor-and-child.actual-rtf-decode",
+      "observed" : "",
+      "passed" : true
+    },
+    {
+      "name" : "ancestor-and-child.context-0",
+      "observed" : "observed 0, expected 1",
+      "passed" : false
+    },
+    {
+      "name" : "ancestor-and-child.context-1",
+      "observed" : "observed 0, expected 1",
+      "passed" : false
+    },
+    {
+      "name" : "ancestor-and-child.context-2",
+      "observed" : "observed 0, expected 0",
+      "passed" : true
+    },
+    {
+      "name" : "ancestor-and-child.context-3",
+      "observed" : "observed 1, expected 1",
+      "passed" : true
+    },
+    {
+      "name" : "ancestor-and-child.HEADER-ALPHA",
+      "observed" : "observed 0, expected 1",
+      "passed" : false
+    },
+    {
+      "name" : "ancestor-and-child.HEADER-BETA",
+      "observed" : "observed 0, expected 0",
+      "passed" : true
+    },
+    {
+      "name" : "ancestor-and-child.HEADER-TAG-ONE",
+      "observed" : "observed 0, expected 0",
+      "passed" : true
+    },
+    {
+      "name" : "ancestor-and-child.HEADER-TAG-TWO",
+      "observed" : "observed 0, expected 0",
+      "passed" : true
+    },
+    {
+      "name" : "ancestor-and-child.outline-order",
+      "observed" : "CONTEXT-D — יכל\n\"note-4\"\nספר ב • الجزء: 1 • الصفحة: 4  -- fixture\nSep 13, 2020 at 12:26 PM\n\n\n\n",
+      "passed" : false
+    },
+    {
+      "name" : "ancestor-and-child.no-error-alert",
+      "observed" : "",
+      "passed" : true
+    },
+    {
+      "name" : "select-all.native-selection",
+      "observed" : "6 indexes",
+      "passed" : true
+    },
+    {
+      "name" : "select-all.file-written",
+      "observed" : "",
+      "passed" : true
+    },
+    {
+      "name" : "select-all.actual-rtf-decode",
+      "observed" : "",
+      "passed" : true
+    },
+    {
+      "name" : "select-all.context-0",
+      "observed" : "observed 0, expected 1",
+      "passed" : false
+    },
+    {
+      "name" : "select-all.context-1",
+      "observed" : "observed 0, expected 1",
+      "passed" : false
+    },
+    {
+      "name" : "select-all.context-2",
+      "observed" : "observed 0, expected 1",
+      "passed" : false
+    },
+    {
+      "name" : "select-all.context-3",
+      "observed" : "observed 1, expected 1",
+      "passed" : true
+    },
+    {
+      "name" : "select-all.HEADER-ALPHA",
+      "observed" : "observed 0, expected 1",
+      "passed" : false
+    },
+    {
+      "name" : "select-all.HEADER-BETA",
+      "observed" : "observed 0, expected 1",
+      "passed" : false
+    },
+    {
+      "name" : "select-all.HEADER-TAG-ONE",
+      "observed" : "observed 0, expected 0",
+      "passed" : true
+    },
+    {
+      "name" : "select-all.HEADER-TAG-TWO",
+      "observed" : "observed 0, expected 0",
+      "passed" : true
+    },
+    {
+      "name" : "select-all.outline-order",
+      "observed" : "CONTEXT-D — יכל\n\"note-4\"\nספר ב • الجزء: 1 • الصفحة: 4  -- fixture\nSep 13, 2020 at 12:26 PM\n\n\n\n",
+      "passed" : false
+    },
+    {
+      "name" : "select-all.no-error-alert",
+      "observed" : "",
+      "passed" : true
+    },
+    {
+      "name" : "distinct-tag-groups.native-selection",
+      "observed" : "2 indexes",
+      "passed" : true
+    },
+    {
+      "name" : "distinct-tag-groups.file-written",
+      "observed" : "",
+      "passed" : true
+    },
+    {
+      "name" : "distinct-tag-groups.actual-rtf-decode",
+      "observed" : "",
+      "passed" : true
+    },
+    {
+      "name" : "distinct-tag-groups.context-0",
+      "observed" : "observed 1, expected 2",
+      "passed" : false
+    },
+    {
+      "name" : "distinct-tag-groups.context-1",
+      "observed" : "observed 0, expected 0",
+      "passed" : true
+    },
+    {
+      "name" : "distinct-tag-groups.context-2",
+      "observed" : "observed 0, expected 0",
+      "passed" : true
+    },
+    {
+      "name" : "distinct-tag-groups.context-3",
+      "observed" : "observed 0, expected 0",
+      "passed" : true
+    },
+    {
+      "name" : "distinct-tag-groups.HEADER-ALPHA",
+      "observed" : "observed 0, expected 0",
+      "passed" : true
+    },
+    {
+      "name" : "distinct-tag-groups.HEADER-BETA",
+      "observed" : "observed 0, expected 0",
+      "passed" : true
+    },
+    {
+      "name" : "distinct-tag-groups.HEADER-TAG-ONE",
+      "observed" : "observed 0, expected 1",
+      "passed" : false
+    },
+    {
+      "name" : "distinct-tag-groups.HEADER-TAG-TWO",
+      "observed" : "observed 1, expected 1",
+      "passed" : true
+    },
+    {
+      "name" : "distinct-tag-groups.outline-order",
+      "observed" : "HEADER-TAG-TWO\nCONTEXT-A — אבג 😀\n\"note-1\"\nספר א • الجزء: 1 • الصفحة: 1  -- fixture\nSep 13, 2020 at 12:26 PM\n\n\n\n",
+      "passed" : false
+    },
+    {
+      "name" : "distinct-tag-groups.no-error-alert",
+      "observed" : "",
+      "passed" : true
+    },
+    {
+      "name" : "noncontiguous-order.native-selection",
+      "observed" : "2 indexes",
+      "passed" : true
+    },
+    {
+      "name" : "noncontiguous-order.file-written",
+      "observed" : "",
+      "passed" : true
+    },
+    {
+      "name" : "noncontiguous-order.actual-rtf-decode",
+      "observed" : "",
+      "passed" : true
+    },
+    {
+      "name" : "noncontiguous-order.context-0",
+      "observed" : "observed 0, expected 0",
+      "passed" : true
+    },
+    {
+      "name" : "noncontiguous-order.context-1",
+      "observed" : "observed 0, expected 1",
+      "passed" : false
+    },
+    {
+      "name" : "noncontiguous-order.context-2",
+      "observed" : "observed 1, expected 1",
+      "passed" : true
+    },
+    {
+      "name" : "noncontiguous-order.context-3",
+      "observed" : "observed 0, expected 0",
+      "passed" : true
+    },
+    {
+      "name" : "noncontiguous-order.HEADER-ALPHA",
+      "observed" : "observed 0, expected 0",
+      "passed" : true
+    },
+    {
+      "name" : "noncontiguous-order.HEADER-BETA",
+      "observed" : "observed 0, expected 0",
+      "passed" : true
+    },
+    {
+      "name" : "noncontiguous-order.HEADER-TAG-ONE",
+      "observed" : "observed 0, expected 0",
+      "passed" : true
+    },
+    {
+      "name" : "noncontiguous-order.HEADER-TAG-TWO",
+      "observed" : "observed 0, expected 0",
+      "passed" : true
+    },
+    {
+      "name" : "noncontiguous-order.outline-order",
+      "observed" : "CONTEXT-C — זחט\n\"note-3\"\nספר ב • الجزء: 1 • الصفحة: 3  -- fixture\nSep 13, 2020 at 12:26 PM\n\n\n\n",
+      "passed" : false
+    },
+    {
+      "name" : "noncontiguous-order.no-error-alert",
+      "observed" : "",
+      "passed" : true
+    },
+    {
+      "name" : "deselected-after-command.native-selection",
+      "observed" : "2 indexes",
+      "passed" : true
+    },
+    {
+      "name" : "deselected-after-command.native-empty",
+      "observed" : "",
+      "passed" : true
+    },
+    {
+      "name" : "deselected-after-command.file-written",
+      "observed" : "",
+      "passed" : false
+    },
+    {
+      "name" : "deselected-after-command.actual-rtf-decode",
+      "observed" : "",
+      "passed" : false
+    },
+    {
+      "name" : "deselected-after-command.context-0",
+      "observed" : "observed 0, expected 1",
+      "passed" : false
+    },
+    {
+      "name" : "deselected-after-command.context-1",
+      "observed" : "observed 0, expected 1",
+      "passed" : false
+    },
+    {
+      "name" : "deselected-after-command.context-2",
+      "observed" : "observed 0, expected 0",
+      "passed" : true
+    },
+    {
+      "name" : "deselected-after-command.context-3",
+      "observed" : "observed 0, expected 0",
+      "passed" : true
+    },
+    {
+      "name" : "deselected-after-command.HEADER-ALPHA",
+      "observed" : "observed 0, expected 0",
+      "passed" : true
+    },
+    {
+      "name" : "deselected-after-command.HEADER-BETA",
+      "observed" : "observed 0, expected 0",
+      "passed" : true
+    },
+    {
+      "name" : "deselected-after-command.HEADER-TAG-ONE",
+      "observed" : "observed 0, expected 0",
+      "passed" : true
+    },
+    {
+      "name" : "deselected-after-command.HEADER-TAG-TWO",
+      "observed" : "observed 0, expected 0",
+      "passed" : true
+    },
+    {
+      "name" : "deselected-after-command.outline-order",
+      "observed" : "",
+      "passed" : false
+    },
+    {
+      "name" : "deselected-after-command.no-error-alert",
+      "observed" : "",
+      "passed" : true
+    },
+    {
+      "name" : "selection-changed-after-command.native-selection",
+      "observed" : "1 indexes",
+      "passed" : true
+    },
+    {
+      "name" : "selection-changed-after-command.file-written",
+      "observed" : "",
+      "passed" : true
+    },
+    {
+      "name" : "selection-changed-after-command.actual-rtf-decode",
+      "observed" : "",
+      "passed" : true
+    },
+    {
+      "name" : "selection-changed-after-command.context-0",
+      "observed" : "observed 0, expected 1",
+      "passed" : false
+    },
+    {
+      "name" : "selection-changed-after-command.context-1",
+      "observed" : "observed 0, expected 0",
+      "passed" : true
+    },
+    {
+      "name" : "selection-changed-after-command.context-2",
+      "observed" : "observed 0, expected 0",
+      "passed" : true
+    },
+    {
+      "name" : "selection-changed-after-command.context-3",
+      "observed" : "observed 1, expected 0",
+      "passed" : false
+    },
+    {
+      "name" : "selection-changed-after-command.HEADER-ALPHA",
+      "observed" : "observed 0, expected 0",
+      "passed" : true
+    },
+    {
+      "name" : "selection-changed-after-command.HEADER-BETA",
+      "observed" : "observed 0, expected 0",
+      "passed" : true
+    },
+    {
+      "name" : "selection-changed-after-command.HEADER-TAG-ONE",
+      "observed" : "observed 0, expected 0",
+      "passed" : true
+    },
+    {
+      "name" : "selection-changed-after-command.HEADER-TAG-TWO",
+      "observed" : "observed 0, expected 0",
+      "passed" : true
+    },
+    {
+      "name" : "selection-changed-after-command.outline-order",
+      "observed" : "CONTEXT-D — יכל\n\"note-4\"\nספר ב • الجزء: 1 • الصفحة: 4  -- fixture\nSep 13, 2020 at 12:26 PM\n\n\n\n",
+      "passed" : false
+    },
+    {
+      "name" : "selection-changed-after-command.no-error-alert",
+      "observed" : "",
+      "passed" : true
+    },
+    {
+      "name" : "single-note.native-selection",
+      "observed" : "1 indexes",
+      "passed" : true
+    },
+    {
+      "name" : "single-note.file-written",
+      "observed" : "",
+      "passed" : true
+    },
+    {
+      "name" : "single-note.actual-rtf-decode",
+      "observed" : "",
+      "passed" : true
+    },
+    {
+      "name" : "single-note.context-0",
+      "observed" : "observed 0, expected 0",
+      "passed" : true
+    },
+    {
+      "name" : "single-note.context-1",
+      "observed" : "observed 0, expected 0",
+      "passed" : true
+    },
+    {
+      "name" : "single-note.context-2",
+      "observed" : "observed 1, expected 1",
+      "passed" : true
+    },
+    {
+      "name" : "single-note.context-3",
+      "observed" : "observed 0, expected 0",
+      "passed" : true
+    },
+    {
+      "name" : "single-note.HEADER-ALPHA",
+      "observed" : "observed 0, expected 0",
+      "passed" : true
+    },
+    {
+      "name" : "single-note.HEADER-BETA",
+      "observed" : "observed 0, expected 0",
+      "passed" : true
+    },
+    {
+      "name" : "single-note.HEADER-TAG-ONE",
+      "observed" : "observed 0, expected 0",
+      "passed" : true
+    },
+    {
+      "name" : "single-note.HEADER-TAG-TWO",
+      "observed" : "observed 0, expected 0",
+      "passed" : true
+    },
+    {
+      "name" : "single-note.outline-order",
+      "observed" : "CONTEXT-C — זחט\n\"note-3\"\nספר ב • الجزء: 1 • الصفحة: 3  -- fixture\nSep 13, 2020 at 12:26 PM\n\n\n\n",
+      "passed" : true
+    },
+    {
+      "name" : "single-note.no-error-alert",
+      "observed" : "",
+      "passed" : true
+    },
+    {
+      "name" : "cancel.native-selection",
+      "observed" : "2 indexes",
+      "passed" : true
+    },
+    {
+      "name" : "cancel.no-file",
+      "observed" : "",
+      "passed" : true
+    },
+    {
+      "name" : "cancel.no-error-alert",
+      "observed" : "",
+      "passed" : true
+    },
+    {
+      "name" : "no-url.native-selection",
+      "observed" : "1 indexes",
+      "passed" : true
+    },
+    {
+      "name" : "no-url.no-file",
+      "observed" : "",
+      "passed" : true
+    },
+    {
+      "name" : "no-url.no-error-alert",
+      "observed" : "",
+      "passed" : true
+    },
+    {
+      "name" : "retired-owner.native-selection",
+      "observed" : "1 indexes",
+      "passed" : true
+    },
+    {
+      "name" : "retired-owner.released",
+      "observed" : "",
+      "passed" : true
+    },
+    {
+      "name" : "retired-owner.no-file",
+      "observed" : "",
+      "passed" : true
+    },
+    {
+      "name" : "retired-owner.no-error-alert",
+      "observed" : "",
+      "passed" : true
+    },
+    {
+      "name" : "no-selection.native-empty",
+      "observed" : "",
+      "passed" : true
+    },
+    {
+      "name" : "no-selection.no-file",
+      "observed" : "",
+      "passed" : true
+    },
+    {
+      "name" : "no-selection.no-error-alert",
+      "observed" : "",
+      "passed" : true
+    },
+    {
+      "name" : "write-failure.native-selection",
+      "observed" : "1 indexes",
+      "passed" : true
+    },
+    {
+      "name" : "write-failure.original-error-branch",
+      "observed" : "",
+      "passed" : true
+    },
+    {
+      "name" : "write-failure.directory-preserved",
+      "observed" : "",
+      "passed" : true
+    },
+    {
+      "name" : "no-pending-dialog",
+      "observed" : "",
+      "passed" : true
+    },
+    {
+      "name" : "no-foreground-window-after",
+      "observed" : "",
+      "passed" : true
+    }
+  ],
+  "failed" : 29,
+  "passed" : 110,
+  "scope" : "Actual NSOutlineView selection\/parents and AppKit RTF encode\/decode; exact original action\/export\/outline members; controlled unmounted dialog, read-only metadata; own output files only. No App, store, database, import, SDK or OS dialog journey."
+}

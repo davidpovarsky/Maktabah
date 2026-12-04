@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-04T09:16:32.712856+00:00",
+  "launcherPID": 64775,
+  "childPID": 64784,
+  "command": [
+    "nice",
+    "-n",
+    "10",
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "/Users/m1/validation/otz-completion-annotation-rtf-selection-29cba681/source-candidate01/Tests/AnnotationRTFSelection/run.py",
+    "--source-root",
+    "/Users/m1/validation/otz-completion-annotation-rtf-selection-29cba681/source-candidate01",
+    "--out",
+    "/Users/m1/validation/otz-completion-annotation-rtf-selection-29cba681/candidate01",
+    "--label",
+    "candidate01"
+  ]
+}
