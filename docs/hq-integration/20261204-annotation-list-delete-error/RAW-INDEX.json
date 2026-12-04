@@ -1,0 +1,358 @@
+{
+  "at": 1796405512.957294,
+  "phases": [
+    "baseline01",
+    "candidate01"
+  ],
+  "files": [
+    {
+      "path": "CANDIDATE-SOURCE.json",
+      "bytes": 1054,
+      "sha256": "686cf744be3264ce0933d42e973f4e2582a8d5a025c0e19ed36c7b3cbb508a3a"
+    },
+    {
+      "path": "SOURCE-MANIFEST.json",
+      "bytes": 2280,
+      "sha256": "2e0319c4ceb925c88685f193f4c637e83c99728bb2998be016269691f9b83dc2"
+    },
+    {
+      "path": "SOURCE.tar.gz",
+      "bytes": 33149,
+      "sha256": "79b70e4336f13d2f4b8ecfd2e3fcd5cc92f4dae6e8cd3e42c8ef1b61382bd954"
+    },
+    {
+      "path": "baseline01/Boundaries.swift",
+      "bytes": 3847,
+      "sha256": "30d503b9d8dc9767b61650ec802a8a9b707c6aed2c19725c3dc8d113d0e85493"
+    },
+    {
+      "path": "baseline01/CASES.json",
+      "bytes": 10081,
+      "sha256": "695a7c732a3fd53f6dd76547e8b46e7c52ba19d3b06fcd89c7e821bdd6bf5c5c"
+    },
+    {
+      "path": "baseline01/Driver.swift",
+      "bytes": 12742,
+      "sha256": "16995af1046885eaaa11436e03d545e54265b207d199c801da316f925c5367fa"
+    },
+    {
+      "path": "baseline01/MANIFEST.json",
+      "bytes": 9249,
+      "sha256": "d5040dc50f9ef8728b8b66857af7e308a19ad2e9af009eca4abf1b5b8a09b1e4"
+    },
+    {
+      "path": "baseline01/OriginalMembers.swift",
+      "bytes": 1736,
+      "sha256": "6119a7541e40599c966ff85f1429641e9ce480ae7acbb49356636ae66747dc0f"
+    },
+    {
+      "path": "baseline01/RESULT.json",
+      "bytes": 2572,
+      "sha256": "35be7c53a354ca1a94f1f40cc618f947e3d0143473fbaf1b841da1836d589471"
+    },
+    {
+      "path": "baseline01/compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline01/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline01/compiler-version.stderr",
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "path": "baseline01/compiler-version.stdout",
+      "bytes": 98,
+      "sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83"
+    },
+    {
+      "path": "baseline01/extracted/list_on_delete.txt",
+      "bytes": 175,
+      "sha256": "3cd3ffc5043ed611f3b90d3980d8698e4575b4df3f615877afaa5ff63564316c"
+    },
+    {
+      "path": "baseline01/extracted/sheet_alert_ok.txt",
+      "bytes": 90,
+      "sha256": "acdeb171d52024859a4170cb8a95ee8859f4b1655aacad7389bdc336f6e7e783"
+    },
+    {
+      "path": "baseline01/extracted/sheet_delete.txt",
+      "bytes": 679,
+      "sha256": "5eb1c02083e2be4547d9de79c43c6aeea2fa963e105886176021553500fbfdfc"
+    },
+    {
+      "path": "baseline01/extracted/vm_delete.txt",
+      "bytes": 266,
+      "sha256": "aa04b8d99d4b0cf0b4683d658b3160fd14b5da929f38a9edb35a0a0afc44d622"
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Annotations/Database/AnnotationStore.swift",
+      "bytes": 16370,
+      "sha256": "ab7bf992319ce811e0b6729e8efa0982d63eab4f16eafb941430643d73afb292"
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Annotations/Models/Annotation.swift",
+      "bytes": 1580,
+      "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Annotations/ViewModel/AnnotationViewModel.swift",
+      "bytes": 12197,
+      "sha256": "d798201565959f6007e7b36085ed520ec1de9248a6b39d807dbcee0d9f1e7d72"
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Annotations/iOS/AnnotationListView.swift",
+      "bytes": 17385,
+      "sha256": "cc234714d18265d9e950ccef11e265b4fd3c604298dedb385b5ef17f4314bd28"
+    },
+    {
+      "path": "baseline01/inputs/Source/Features/Reader/iOS/iOSAnnotationEditorSheet.swift",
+      "bytes": 31901,
+      "sha256": "cdd9c5740a5bb0798f5982dd0b86a3759ac1546c47e73436e7e19922cecb0803"
+    },
+    {
+      "path": "baseline01/inputs/Source/LibraryBackend/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "path": "baseline01/inputs/Tests/HQ/annotations/AnnotationListDeleteErrorControls.py",
+      "bytes": 29636,
+      "sha256": "bcdb836338e31fe94319f49120a6c6223c46a25915a25c2060e73b936f8b65fa"
+    },
+    {
+      "path": "baseline01/inputs/Tests/HQ/miniapps/run_saved_note_presentation_checks.py",
+      "bytes": 9057,
+      "sha256": "71a2c02054dc60ccfa8a83bb0fba82186af6703fbf3d0bdc295912280d3679d8"
+    },
+    {
+      "path": "baseline01/runtime.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline01/runtime.stdout",
+      "bytes": 45,
+      "sha256": "36716e18a7619d9f0860d2a1dc43a8173f83142412922c33a62787106540bb1d"
+    },
+    {
+      "path": "baseline01-ADMISSION.json",
+      "bytes": 710,
+      "sha256": "b269178b8f5a45740462b78cecaf6b34493e7916c364a3f5f5205404d01eaf30"
+    },
+    {
+      "path": "baseline01-AFTER.json",
+      "bytes": 2257,
+      "sha256": "a7832c6f4d794f61e03c519a6ef7587fd469fb9cdc3648690e6128cb21be82d7"
+    },
+    {
+      "path": "baseline01-FIT.json",
+      "bytes": 2257,
+      "sha256": "8adff4df2e88bfaa516f3278724b31d7bfbd0b7a4b333cb994bbd24447ffb648"
+    },
+    {
+      "path": "baseline01-START.json",
+      "bytes": 694,
+      "sha256": "3e5f012d3501db33eed49394cd7d84d7a0f7763005fb3e09d0ae896ec5a79945"
+    },
+    {
+      "path": "baseline01-TOOLCHAIN.json",
+      "bytes": 2246,
+      "sha256": "1a452476399d10b3cf65fbf0f6dbd9b69d6f9a05c954d0c934e6b0514df976e0"
+    },
+    {
+      "path": "baseline01-WRAPPER.json",
+      "bytes": 961,
+      "sha256": "9844807e176d382d98adeb36c1279ad25a5d2727986460ca0a5aafadbf565ba6"
+    },
+    {
+      "path": "baseline01-wrapper.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline01-wrapper.stdout",
+      "bytes": 223,
+      "sha256": "f6269005ac2d4bedee0cc27de295d36dfbd26cab48d97c93b731243fa9db5755"
+    },
+    {
+      "path": "candidate01/Boundaries.swift",
+      "bytes": 3847,
+      "sha256": "30d503b9d8dc9767b61650ec802a8a9b707c6aed2c19725c3dc8d113d0e85493"
+    },
+    {
+      "path": "candidate01/CASES.json",
+      "bytes": 9908,
+      "sha256": "d50cad0db0b38140762a98960773fd961d13db4172e932229da989e05f2ab1b2"
+    },
+    {
+      "path": "candidate01/Driver.swift",
+      "bytes": 12742,
+      "sha256": "16995af1046885eaaa11436e03d545e54265b207d199c801da316f925c5367fa"
+    },
+    {
+      "path": "candidate01/MANIFEST.json",
+      "bytes": 9273,
+      "sha256": "8985deab99ef0e32f73f981160be3229de2ea3129200877f2f715df2000a61b7"
+    },
+    {
+      "path": "candidate01/OriginalMembers.swift",
+      "bytes": 1753,
+      "sha256": "c11fa7e12f1c359b9b9588685f6972117bcd1aa09dc345055a7cd04ad50423e3"
+    },
+    {
+      "path": "candidate01/RESULT.json",
+      "bytes": 2591,
+      "sha256": "1c44adaac9c1742a5411726f502f62f07b8d59df2af5a47a6df298533e0b17fe"
+    },
+    {
+      "path": "candidate01/compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate01/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate01/compiler-version.stderr",
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "path": "candidate01/compiler-version.stdout",
+      "bytes": 98,
+      "sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83"
+    },
+    {
+      "path": "candidate01/extracted/list_on_delete.txt",
+      "bytes": 192,
+      "sha256": "539b9616946300f905155afea37c2c6cbcd00f8b2bcac860da421d6cbd4db7d3"
+    },
+    {
+      "path": "candidate01/extracted/sheet_alert_ok.txt",
+      "bytes": 90,
+      "sha256": "acdeb171d52024859a4170cb8a95ee8859f4b1655aacad7389bdc336f6e7e783"
+    },
+    {
+      "path": "candidate01/extracted/sheet_delete.txt",
+      "bytes": 679,
+      "sha256": "5eb1c02083e2be4547d9de79c43c6aeea2fa963e105886176021553500fbfdfc"
+    },
+    {
+      "path": "candidate01/extracted/vm_delete.txt",
+      "bytes": 266,
+      "sha256": "aa04b8d99d4b0cf0b4683d658b3160fd14b5da929f38a9edb35a0a0afc44d622"
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Annotations/Database/AnnotationStore.swift",
+      "bytes": 16370,
+      "sha256": "ab7bf992319ce811e0b6729e8efa0982d63eab4f16eafb941430643d73afb292"
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Annotations/Models/Annotation.swift",
+      "bytes": 1580,
+      "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Annotations/ViewModel/AnnotationViewModel.swift",
+      "bytes": 12197,
+      "sha256": "d798201565959f6007e7b36085ed520ec1de9248a6b39d807dbcee0d9f1e7d72"
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Annotations/iOS/AnnotationListView.swift",
+      "bytes": 17402,
+      "sha256": "72e02138a26222aa44297cf750341ad8b8e065b1ee3846f62161901f257b8067"
+    },
+    {
+      "path": "candidate01/inputs/Source/Features/Reader/iOS/iOSAnnotationEditorSheet.swift",
+      "bytes": 31901,
+      "sha256": "cdd9c5740a5bb0798f5982dd0b86a3759ac1546c47e73436e7e19922cecb0803"
+    },
+    {
+      "path": "candidate01/inputs/Source/LibraryBackend/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "path": "candidate01/inputs/Tests/HQ/annotations/AnnotationListDeleteErrorControls.py",
+      "bytes": 29636,
+      "sha256": "bcdb836338e31fe94319f49120a6c6223c46a25915a25c2060e73b936f8b65fa"
+    },
+    {
+      "path": "candidate01/inputs/Tests/HQ/miniapps/run_saved_note_presentation_checks.py",
+      "bytes": 9057,
+      "sha256": "71a2c02054dc60ccfa8a83bb0fba82186af6703fbf3d0bdc295912280d3679d8"
+    },
+    {
+      "path": "candidate01/runtime.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate01/runtime.stdout",
+      "bytes": 44,
+      "sha256": "60a1496072dba1fc6cc6f5660efe85df1dbfdf3b9540820a084d0966961393a8"
+    },
+    {
+      "path": "candidate01-ADMISSION.json",
+      "bytes": 728,
+      "sha256": "1632589597df371842026a1fe31c0f896501da86d54e67ce09408258ec8fb14a"
+    },
+    {
+      "path": "candidate01-AFTER.json",
+      "bytes": 23641,
+      "sha256": "25eb1be32866465e48f210dd07a623db64dc0ee44bed5f9d6896baf2d245d9e4"
+    },
+    {
+      "path": "candidate01-FIT.json",
+      "bytes": 23679,
+      "sha256": "f15707d8baa780c795bb6f85341528f770f4468c958cb7807365042f24efd4c3"
+    },
+    {
+      "path": "candidate01-START.json",
+      "bytes": 713,
+      "sha256": "6e075c471ba2fac07ee5c4c327aaad2e9c50a455447d30d70e7b2e153804739a"
+    },
+    {
+      "path": "candidate01-TOOLCHAIN.json",
+      "bytes": 2246,
+      "sha256": "c1aebb5351405bcb1d18a611f95331677c9f2c92a48fc0b4b64af15517c3d23f"
+    },
+    {
+      "path": "candidate01-WRAPPER.json",
+      "bytes": 979,
+      "sha256": "8d6a52be56d1ea9ae0878e7f1e68171bbaf6e56e37f92b1c2c1a72bb7ac58172"
+    },
+    {
+      "path": "candidate01-wrapper.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate01-wrapper.stdout",
+      "bytes": 222,
+      "sha256": "74842d43f2b527d6096cb4039b1138f5f7ffbc66a2c98b2792dab42961b1c72c"
+    },
+    {
+      "path": "launch_annotation_delete_component.py",
+      "bytes": 7865,
+      "sha256": "6d2136022ee2afa039d99d645a08eabac7ad617a6ed0201a398649d0b71f8ee4"
+    }
+  ],
+  "excluded": [
+    "source staging tree duplicated by input snapshots",
+    "compiler binaries (SHA retained in RESULT)",
+    "module-cache",
+    "__pycache__"
+  ],
+  "product_checks_per_phase": 49,
+  "setup_checks_per_phase": 2,
+  "native_jobs_terminal": true
+}
