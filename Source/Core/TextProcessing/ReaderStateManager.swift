@@ -133,7 +133,12 @@ class ReaderStateManager {
             )
             let session = WindowTabsSession(selectedTabIndex: 0, tabs: [migratedTab])
             if saveTabsSession(session) {
-                cleanupLegacyStateFiles()
+                let migratedModes: [AppMode?] = [
+                    viewer != nil ? .viewer : nil,
+                    search != nil ? .search : nil,
+                    author != nil ? .narrator : nil,
+                ]
+                cleanupLegacyStateFiles(for: migratedModes.compactMap { $0 })
             }
             return session
         }
@@ -141,8 +146,8 @@ class ReaderStateManager {
         return nil
     }
 
-    private static func cleanupLegacyStateFiles() {
-        for mode in [AppMode.viewer, AppMode.search, AppMode.narrator] {
+    private static func cleanupLegacyStateFiles(for modes: [AppMode]) {
+        for mode in modes {
             let fileURL = legacyStateFileURL(for: mode)
             try? fileManager.removeItem(at: fileURL)
         }
