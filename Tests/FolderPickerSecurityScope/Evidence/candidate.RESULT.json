@@ -1,0 +1,480 @@
+{
+  "case_count": 289,
+  "compile_objc": {
+    "command": [
+      "nice",
+      "-n",
+      "10",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+      "-fobjc-arc",
+      "-fmodules",
+      "-isysroot",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+      "-target",
+      "arm64-apple-macosx14.0",
+      "-fmodules-cache-path=/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/module-cache",
+      "-c",
+      "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/inputs/Tests/FolderPickerSecurityScope/ScopeRecorder.m",
+      "-o",
+      "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/ScopeRecorder.o"
+    ],
+    "elapsed_seconds": 1.031367,
+    "returncode": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "compile_swift": {
+    "command": [
+      "nice",
+      "-n",
+      "10",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-j",
+      "1",
+      "-swift-version",
+      "5",
+      "-parse-as-library",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+      "-target",
+      "arm64-apple-macosx14.0",
+      "-module-cache-path",
+      "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/module-cache",
+      "-import-objc-header",
+      "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/inputs/Tests/FolderPickerSecurityScope/ScopeRecorder.h",
+      "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/generated/OriginalComponents.swift",
+      "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/generated/Boundaries.swift",
+      "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/inputs/Source/Core/Configuration/StorageError.swift",
+      "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/inputs/Tests/FolderPickerSecurityScope/Cases.swift",
+      "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/ScopeRecorder.o",
+      "-framework",
+      "Foundation",
+      "-o",
+      "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/FolderPickerScopeControls"
+    ],
+    "elapsed_seconds": 2.468843,
+    "returncode": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "failed": 0,
+  "modes": [
+    {
+      "execution": {
+        "command": [
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/FolderPickerScopeControls",
+          "delegate-success",
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/modes/delegate-success/CASES.json",
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/modes/delegate-success/disposable-directories"
+        ],
+        "elapsed_seconds": 0.020202,
+        "returncode": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "b366de5afcf39c451feca19384011a20df733b5e32f55f2f30dc85ff118663c2"
+      },
+      "failed": 0,
+      "mode": "delegate-success",
+      "passed": 12
+    },
+    {
+      "execution": {
+        "command": [
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/FolderPickerScopeControls",
+          "delegate-multiple",
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/modes/delegate-multiple/CASES.json",
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/modes/delegate-multiple/disposable-directories"
+        ],
+        "elapsed_seconds": 0.015481,
+        "returncode": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "8933636f0e87c2ded58eeff2e00608958e0645ad599951304624e24de83a5caf"
+      },
+      "failed": 0,
+      "mode": "delegate-multiple",
+      "passed": 12
+    },
+    {
+      "execution": {
+        "command": [
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/FolderPickerScopeControls",
+          "delegate-repeated",
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/modes/delegate-repeated/CASES.json",
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/modes/delegate-repeated/disposable-directories"
+        ],
+        "elapsed_seconds": 0.012753,
+        "returncode": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "e2baf898fb14bdaff07fd7184493b68c6f9aff20b6b8d989bc43a2bd942bee20"
+      },
+      "failed": 0,
+      "mode": "delegate-repeated",
+      "passed": 12
+    },
+    {
+      "execution": {
+        "command": [
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/FolderPickerScopeControls",
+          "delegate-denied",
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/modes/delegate-denied/CASES.json",
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/modes/delegate-denied/disposable-directories"
+        ],
+        "elapsed_seconds": 0.010574,
+        "returncode": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "aaf6d29b78293baea82ad6442da36df305fabb69dafbfd12615e8e1a0f6f1024"
+      },
+      "failed": 0,
+      "mode": "delegate-denied",
+      "passed": 11
+    },
+    {
+      "execution": {
+        "command": [
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/FolderPickerScopeControls",
+          "delegate-empty",
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/modes/delegate-empty/CASES.json",
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/modes/delegate-empty/disposable-directories"
+        ],
+        "elapsed_seconds": 0.009211,
+        "returncode": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "f85175d39bd95961b033177e92647d48f76ee21b73a35d167c5d8e88c1a44794"
+      },
+      "failed": 0,
+      "mode": "delegate-empty",
+      "passed": 11
+    },
+    {
+      "execution": {
+        "command": [
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/FolderPickerScopeControls",
+          "delegate-cancel",
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/modes/delegate-cancel/CASES.json",
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/modes/delegate-cancel/disposable-directories"
+        ],
+        "elapsed_seconds": 0.009548,
+        "returncode": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "5ecfb139d453ff37c90cacbde860a24a941c8bac295a06fdfcc48f5753a4f07a"
+      },
+      "failed": 0,
+      "mode": "delegate-cancel",
+      "passed": 11
+    },
+    {
+      "execution": {
+        "command": [
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/FolderPickerScopeControls",
+          "reentrant-same",
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/modes/reentrant-same/CASES.json",
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/modes/reentrant-same/disposable-directories"
+        ],
+        "elapsed_seconds": 0.008343,
+        "returncode": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "9eeacfd4da21d4c74b0fd6712e5ef9d1380adf77f200374d21a84e423c07f0d9"
+      },
+      "failed": 0,
+      "mode": "reentrant-same",
+      "passed": 10
+    },
+    {
+      "execution": {
+        "command": [
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/FolderPickerScopeControls",
+          "reentrant-distinct",
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/modes/reentrant-distinct/CASES.json",
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/modes/reentrant-distinct/disposable-directories"
+        ],
+        "elapsed_seconds": 0.008486,
+        "returncode": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "c77a59703c0e52158ced40ead88bdf11eb9974ae500249f1031031bfa2ebd9ff"
+      },
+      "failed": 0,
+      "mode": "reentrant-distinct",
+      "passed": 10
+    },
+    {
+      "execution": {
+        "command": [
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/FolderPickerScopeControls",
+          "independent-owner",
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/modes/independent-owner/CASES.json",
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/modes/independent-owner/disposable-directories"
+        ],
+        "elapsed_seconds": 0.008455,
+        "returncode": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "8ff3653fc3a68e286b143d72ba6506d394cca5e87f4a0a1be0a3bd268362a6db"
+      },
+      "failed": 0,
+      "mode": "independent-owner",
+      "passed": 10
+    },
+    {
+      "execution": {
+        "command": [
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/FolderPickerScopeControls",
+          "callback-helper-success",
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/modes/callback-helper-success/CASES.json",
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/modes/callback-helper-success/disposable-directories"
+        ],
+        "elapsed_seconds": 0.008471,
+        "returncode": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "cfcda232545bab0ba845833a216d19b7eb4fbaf1b6520bcf007d0aba8bf718ad"
+      },
+      "failed": 0,
+      "mode": "callback-helper-success",
+      "passed": 11
+    },
+    {
+      "execution": {
+        "command": [
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/FolderPickerScopeControls",
+          "retained-keep",
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/modes/retained-keep/CASES.json",
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/modes/retained-keep/disposable-directories"
+        ],
+        "elapsed_seconds": 0.00873,
+        "returncode": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "d2a6a1bc1bbb9c493aea15148ba59e23a2d7d2a02351fda9767113c19d011cd1"
+      },
+      "failed": 0,
+      "mode": "retained-keep",
+      "passed": 15
+    },
+    {
+      "execution": {
+        "command": [
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/FolderPickerScopeControls",
+          "retained-overwrite",
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/modes/retained-overwrite/CASES.json",
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/modes/retained-overwrite/disposable-directories"
+        ],
+        "elapsed_seconds": 0.008638,
+        "returncode": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "4a1c3312b7ecd842a5b7d9b681ed538783f790e6df35a9edbe68b1c107e2d9a7"
+      },
+      "failed": 0,
+      "mode": "retained-overwrite",
+      "passed": 15
+    },
+    {
+      "execution": {
+        "command": [
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/FolderPickerScopeControls",
+          "chooser-cancel",
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/modes/chooser-cancel/CASES.json",
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/modes/chooser-cancel/disposable-directories"
+        ],
+        "elapsed_seconds": 0.008074,
+        "returncode": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "c53b7c037c65d8702f1a7545ac05abe2efd95d5cb70b71efda4f68e0a5a81341"
+      },
+      "failed": 0,
+      "mode": "chooser-cancel",
+      "passed": 8
+    },
+    {
+      "execution": {
+        "command": [
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/FolderPickerScopeControls",
+          "helper-success",
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/modes/helper-success/CASES.json",
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/modes/helper-success/disposable-directories"
+        ],
+        "elapsed_seconds": 0.008226,
+        "returncode": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "a970c0432b1932dd10669603313bc0545ab709abb9db77d664ef623756eef9a6"
+      },
+      "failed": 0,
+      "mode": "helper-success",
+      "passed": 15
+    },
+    {
+      "execution": {
+        "command": [
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/FolderPickerScopeControls",
+          "helper-denied",
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/modes/helper-denied/CASES.json",
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/modes/helper-denied/disposable-directories"
+        ],
+        "elapsed_seconds": 0.008053,
+        "returncode": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "aebeb2c2acafd2375f4a89581e22b8ad24f472af95ad2d15fc1957fe453bab56"
+      },
+      "failed": 0,
+      "mode": "helper-denied",
+      "passed": 15
+    },
+    {
+      "execution": {
+        "command": [
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/FolderPickerScopeControls",
+          "helper-invalid",
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/modes/helper-invalid/CASES.json",
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/modes/helper-invalid/disposable-directories"
+        ],
+        "elapsed_seconds": 0.008373,
+        "returncode": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "b48d45be735c9ad77d2e62bfdac66c8e0e56581f4702c0479376860ad9ce4d9a"
+      },
+      "failed": 0,
+      "mode": "helper-invalid",
+      "passed": 15
+    },
+    {
+      "execution": {
+        "command": [
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/FolderPickerScopeControls",
+          "helper-denied-invalid",
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/modes/helper-denied-invalid/CASES.json",
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/modes/helper-denied-invalid/disposable-directories"
+        ],
+        "elapsed_seconds": 0.008022,
+        "returncode": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "b5ef5271b06ec00f5693f1cc6d53fd95fcccf28257d13c413b199ca0e8f8e55b"
+      },
+      "failed": 0,
+      "mode": "helper-denied-invalid",
+      "passed": 15
+    },
+    {
+      "execution": {
+        "command": [
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/FolderPickerScopeControls",
+          "helper-file",
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/modes/helper-file/CASES.json",
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/modes/helper-file/disposable-directories"
+        ],
+        "elapsed_seconds": 0.008317,
+        "returncode": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "ab4c79a97985e8e131a5b0d1e72d3abcbcf77dbde2670416febd96460f1ad690"
+      },
+      "failed": 0,
+      "mode": "helper-file",
+      "passed": 15
+    },
+    {
+      "execution": {
+        "command": [
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/FolderPickerScopeControls",
+          "helper-bootstrap-failure",
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/modes/helper-bootstrap-failure/CASES.json",
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/modes/helper-bootstrap-failure/disposable-directories"
+        ],
+        "elapsed_seconds": 0.008078,
+        "returncode": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "6e6f7d5ac805671be1955754395a9be94caa11b04d278f5976d2f128fc13b1d8"
+      },
+      "failed": 0,
+      "mode": "helper-bootstrap-failure",
+      "passed": 15
+    },
+    {
+      "execution": {
+        "command": [
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/FolderPickerScopeControls",
+          "helper-same-folder",
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/modes/helper-same-folder/CASES.json",
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/modes/helper-same-folder/disposable-directories"
+        ],
+        "elapsed_seconds": 0.008179,
+        "returncode": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "b6ec743ba74c51dc851459e4ca215d791872c1819f2bc863a146c658e15db9b2"
+      },
+      "failed": 0,
+      "mode": "helper-same-folder",
+      "passed": 15
+    },
+    {
+      "execution": {
+        "command": [
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/FolderPickerScopeControls",
+          "helper-migration",
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/modes/helper-migration/CASES.json",
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/modes/helper-migration/disposable-directories"
+        ],
+        "elapsed_seconds": 0.008292,
+        "returncode": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "8d7ddc98c6e3d32d5eea17048047a0915156d0d117c4898db78a6f6c69754cd4"
+      },
+      "failed": 0,
+      "mode": "helper-migration",
+      "passed": 18
+    },
+    {
+      "execution": {
+        "command": [
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/FolderPickerScopeControls",
+          "helper-migration-failure",
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/modes/helper-migration-failure/CASES.json",
+          "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/modes/helper-migration-failure/disposable-directories"
+        ],
+        "elapsed_seconds": 0.008443,
+        "returncode": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "d5143bb34725925bb4a2135dc512d3896011a30c3d04dcc4358c9ebc55db84b5"
+      },
+      "failed": 0,
+      "mode": "helper-migration-failure",
+      "passed": 18
+    }
+  ],
+  "modes_expected": [
+    "delegate-success",
+    "delegate-multiple",
+    "delegate-repeated",
+    "delegate-denied",
+    "delegate-empty",
+    "delegate-cancel",
+    "reentrant-same",
+    "reentrant-distinct",
+    "independent-owner",
+    "callback-helper-success",
+    "retained-keep",
+    "retained-overwrite",
+    "chooser-cancel",
+    "helper-success",
+    "helper-denied",
+    "helper-invalid",
+    "helper-denied-invalid",
+    "helper-file",
+    "helper-bootstrap-failure",
+    "helper-same-folder",
+    "helper-migration",
+    "helper-migration-failure"
+  ],
+  "passed": 289,
+  "recorder_qualification": {
+    "execution": {
+      "command": [
+        "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/FolderPickerScopeControls",
+        "qualify",
+        "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/modes/qualify/CASES.json",
+        "/Users/m1/builds/Maktabah-f219511e-folder-picker-29cba681/receipts/candidate01/modes/qualify/disposable-directories"
+      ],
+      "elapsed_seconds": 0.243684,
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "a5404c8f811701a51b3a470dbbd406c0d32d07b9c8cb4c6b6dd117e2ca66977f"
+    },
+    "failed": 0,
+    "mode": "qualify",
+    "passed": 17
+  },
+  "wrapper_returncode": 0
+}

@@ -336,14 +336,14 @@ enum SettingsActions {
         let fm = FileManager.default
         let oldURL = AppConfig.folder(for: AppConfig.annotationsAndResultsFolder)
 
-        try validateNewDirectoryURL(newURL, fm: fm)
-
         guard newURL.startAccessingSecurityScopedResource() else {
             throw StorageError.cannotAccessSecurityScope
         }
         defer {
             newURL.stopAccessingSecurityScopedResource()
         }
+
+        try validateNewDirectoryURL(newURL, fm: fm)
 
         if let oldURL, oldURL.standardizedFileURL == newURL.standardizedFileURL { return }
         try MaktabahUserDataBootstrap.changeFolder(from: oldURL ?? newURL, to: newURL, validate: {
@@ -444,6 +444,7 @@ class DocumentPickerCoordinator: NSObject, UIDocumentPickerDelegate {
 
         // Start accessing the security-scoped resource
         if url.startAccessingSecurityScopedResource() {
+            defer { url.stopAccessingSecurityScopedResource() }
             onPick(url)
         } else {
             ReusableFunc.showAlert(title: "Access Denied", message: "Cannot access the selected folder.")

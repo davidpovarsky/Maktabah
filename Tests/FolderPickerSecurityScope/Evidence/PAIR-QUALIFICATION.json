@@ -1,0 +1,223 @@
+{
+  "actual_objc_recorder_inputs": 1,
+  "actual_swift_inputs": 4,
+  "all_compile_diagnostics_empty": true,
+  "archive_members": 306,
+  "base": "f219511e324caaf2fa99ef06e3a409c01f1ca5e7",
+  "exact_original_extractions_per_phase": 6,
+  "framework_hash_limit": "Same actual host/OS/compiler recorded; system Foundation images not independently hashed",
+  "generated_shells_per_phase": 3,
+  "inputs_per_phase": 9,
+  "only_changed_input": [
+    "Source/Core/Configuration/SettingsActions.swift"
+  ],
+  "original_whole_source": "StorageError.swift; complete original delegate class extracted unchanged apart from allocated candidate defer",
+  "owned_native_processes_terminal": true,
+  "phases": {
+    "baseline01": {
+      "after_utc": "2026-12-04T13:03:23.293765+00:00",
+      "cases": 289,
+      "cases_sha256": "4af707d30874b47259aa28508c87a682e99c714a1adff50ee35c626b44ae515c",
+      "compiler_diagnostics_bytes": 0,
+      "failed": 39,
+      "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+      "inputs_sha256": "0c97f7e8996d9e0d65b2873cc032e6babae26d9dc67c6602b8af9a98024d6d5c",
+      "modes": 22,
+      "own_after": [],
+      "passed": 250,
+      "recorder_qualification": {
+        "failed": 0,
+        "passed": 17
+      },
+      "result_sha256": "56ab85959c4e672ce7214575d95ee91b371bd3892b6146f4f2680603840c8a4e",
+      "wrapper_exit": 1
+    },
+    "candidate01": {
+      "after_utc": "2026-12-04T13:05:39.660216+00:00",
+      "cases": 289,
+      "cases_sha256": "07ee03a45198b327fb8f50d892f79de5b3044ce5dbff550dfb71668a2c1e3211",
+      "compiler_diagnostics_bytes": 0,
+      "failed": 0,
+      "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+      "inputs_sha256": "5df3dc7c8d49f3f08282d2396b070ff9afd9c5d9492d49c1a8e9512adefdbc19",
+      "modes": 22,
+      "own_after": [],
+      "passed": 289,
+      "recorder_qualification": {
+        "failed": 0,
+        "passed": 17
+      },
+      "result_sha256": "64cc23f8f60ee0455154d64ce8ad23f7a780b0b42c3463d0ea098a374e9cf6a6",
+      "wrapper_exit": 0
+    }
+  },
+  "product": "Source/Core/Configuration/SettingsActions.swift",
+  "product_baseline_sha256": "102868ab32919cada418bbf70870b06e71044358a50772352950c8c7e23489d1",
+  "product_candidate_sha256": "90c2c44f4dce958c7ead585dd0bb6a57d349a386ec0f16d3b399c2c2da1dd27c",
+  "qualification_boundary": [
+    "Actual Swift Foundation start/stop dispatch qualified by controlled public-method recorder Boolean outcomes; no real kernel grant claim",
+    "Actual original FileManager queries execute on fresh own directories, ordinary text file and missing path; recorder preserves the filesystem return",
+    "Original chooser/helper/validator execute with exact original resolution and database-name declarations; migration/bootstrap/bookmark/tree/configuration and unmounted UIKit declarations are explicit ports",
+    "Collision and migration failure are declared port outcomes, not database or actual migration proof",
+    "Baseline leaked grants are asserted before fixture drains; both retries then start with zero external destination ownership while a distinct URL owner remains active",
+    "Access denial intentionally wins before invalid-directory error when both are invalid",
+    "No migration/database/provider/UI presentation/App/entitlement or full native acceptance"
+  ],
+  "raw_archive_sha256": "518f45a17bffeea5ef3936fbc5f24abb6e01b684d49733569b82063f8599c47a",
+  "raw_archive_unpacked_exact": true,
+  "raw_indexed_files": 305,
+  "retry_trace_proof": {
+    "baseline01": {
+      "retained-keep": {
+        "actual_event_order": [
+          {
+            "active": 0,
+            "kind": "validate"
+          },
+          {
+            "active": 1,
+            "kind": "start"
+          },
+          {
+            "active": 1,
+            "kind": "bootstrap-port"
+          },
+          {
+            "active": 1,
+            "kind": "bookmark-port"
+          },
+          {
+            "active": 0,
+            "kind": "stop"
+          },
+          {
+            "active": 0,
+            "kind": "completion-success"
+          }
+        ],
+        "validation_active": [
+          0
+        ],
+        "zero_external_grants": true
+      },
+      "retained-overwrite": {
+        "actual_event_order": [
+          {
+            "active": 0,
+            "kind": "validate"
+          },
+          {
+            "active": 1,
+            "kind": "start"
+          },
+          {
+            "active": 1,
+            "kind": "bootstrap-port"
+          },
+          {
+            "active": 1,
+            "kind": "bookmark-port"
+          },
+          {
+            "active": 0,
+            "kind": "stop"
+          },
+          {
+            "active": 0,
+            "kind": "completion-success"
+          }
+        ],
+        "validation_active": [
+          0
+        ],
+        "zero_external_grants": true
+      }
+    },
+    "candidate01": {
+      "retained-keep": {
+        "actual_event_order": [
+          {
+            "active": 1,
+            "kind": "start"
+          },
+          {
+            "active": 1,
+            "kind": "validate"
+          },
+          {
+            "active": 1,
+            "kind": "bootstrap-port"
+          },
+          {
+            "active": 1,
+            "kind": "bookmark-port"
+          },
+          {
+            "active": 0,
+            "kind": "stop"
+          },
+          {
+            "active": 0,
+            "kind": "completion-success"
+          }
+        ],
+        "validation_active": [
+          1
+        ],
+        "zero_external_grants": true
+      },
+      "retained-overwrite": {
+        "actual_event_order": [
+          {
+            "active": 1,
+            "kind": "start"
+          },
+          {
+            "active": 1,
+            "kind": "validate"
+          },
+          {
+            "active": 1,
+            "kind": "bootstrap-port"
+          },
+          {
+            "active": 1,
+            "kind": "bookmark-port"
+          },
+          {
+            "active": 0,
+            "kind": "stop"
+          },
+          {
+            "active": 0,
+            "kind": "completion-success"
+          }
+        ],
+        "validation_active": [
+          1
+        ],
+        "zero_external_grants": true
+      }
+    }
+  },
+  "same_22_modes": true,
+  "same_ordered_289_names": true,
+  "source_reference_and_test_snapshots_verified": 18,
+  "test_source_and_runner_unchanged": true,
+  "toolchain_equal_fields": [
+    "swift_invocation",
+    "swift_realpath",
+    "swift_binary_sha256",
+    "clang_invocation",
+    "clang_realpath",
+    "clang_binary_sha256",
+    "sdk",
+    "target",
+    "swift_version",
+    "xcode_version",
+    "os"
+  ],
+  "two_site_inverse_exact": true,
+  "unchanged_inputs": 8,
+  "utc": "2026-12-04T13:09:55.871550+00:00"
+}
