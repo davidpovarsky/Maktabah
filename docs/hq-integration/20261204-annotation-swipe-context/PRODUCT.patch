@@ -1,0 +1,13 @@
+diff --git a/Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDelegate.swift b/Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDelegate.swift
+index 36e2179..654d65c 100644
+--- a/Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDelegate.swift
++++ b/Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDelegate.swift
+@@ -135,6 +135,8 @@ extension AnnotationOutlineDataSource: NSOutlineViewDelegate, NSTableViewDelegat
+ 
+         let deleteAction = NSTableViewRowAction(style: .destructive, title: "Delete".localized) { [weak self] _, _ in
+             guard let self else { return }
++            let previousRepresentedObject = deleteMenuItem.representedObject
++            defer { deleteMenuItem.representedObject = previousRepresentedObject }
+             deleteMenuItem.representedObject = row
+             deleteItem(deleteMenuItem)
+         }

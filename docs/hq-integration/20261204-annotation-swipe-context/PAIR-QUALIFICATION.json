@@ -1,0 +1,1168 @@
+{
+  "schema": "otz-annotation-swipe-pair/1",
+  "at": "2026-12-04T21:46:03.234906+00:00",
+  "qualified_pair": true,
+  "base": "9d7aa7a6f11d75a425c47ccc6262e1dc4ba1b5c1",
+  "product": {
+    "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDelegate.swift",
+    "before_sha256": "2037fd53d8cbc5ece5434b1f3fc19094b1231dd7910d3bb95fb65ba22cb632ec",
+    "after_sha256": "cae7a843ca52db9b52f9c4e87352287e655c027254c89fc9a13db745feaee3b7",
+    "exact_two_line_inverse": true
+  },
+  "runner": {
+    "path": "Tests/HQ/annotations/AnnotationSwipeDeleteRoutingControls.py",
+    "sha256": "61cb6248956c9b3b141b0273fc8602896450d811b2ea70b540d7082aa8165ec6"
+  },
+  "controller_sha256": "05a12114dd76f8962d568e174dcf4dcf5b5a1741cf0173c212fee64cc48abcdb",
+  "raw": {
+    "archive": "NATIVE-RAW-EVIDENCE.tar.gz",
+    "sha256": "9fc064dfca066b6480b0d4dc5e7094863eaecdf4bea1aeca046c1ddc5693068b",
+    "bytes": 320167,
+    "files": 92,
+    "tar_members": 93,
+    "index_sha256": "25c19194d21f513ee67930f9fddb9b8741ad2af25f51caa9f3d64ba0c3c70e3a",
+    "all_bytes_rehashed": true
+  },
+  "phases": {
+    "baseline01": {
+      "result_sha256": "d2d506bbd5a421eb15188453b656c027de358e0f2e4f6a1976840cc474e389f3",
+      "cases_sha256": "58e9d4298bc2fdf4d4b62a29d64eb165df2797d01ec922c581861c30788942a5",
+      "inputs_sha256": "7fae07940bd8d37e75bc495accb0e5ece21d31d4d7159974fdb6b755e90f45a3",
+      "product": {
+        "pass": 39,
+        "fail": 22,
+        "total": 61
+      },
+      "separate_qualification": {
+        "pass": 8,
+        "fail": 0
+      },
+      "compiler_exit": 0,
+      "runtime_exit": 1,
+      "wrapper_exit": 1,
+      "full_owned_group_terminal": true,
+      "cleanup_signals": 0,
+      "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+      "platform": "macOS-27.0-arm64-arm-64bit",
+      "compiler": {
+        "path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "resolved": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend",
+        "sha256": "84b410d8143298f90ab0b721d488dab90e2fdbf23577ae6186162832a1155cb7",
+        "resolvedSHA256": "84b410d8143298f90ab0b721d488dab90e2fdbf23577ae6186162832a1155cb7",
+        "version": {
+          "argv": [
+            "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+            "--version"
+          ],
+          "exit": 0,
+          "stdout": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+          "stderr": "swift-driver version: 1.168.6 "
+        }
+      },
+      "sdk": {
+        "path": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+        "resolved": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+        "version": "27.0",
+        "settingsSHA256": "90a738dbf3fd88e7f6d35646e19d3a8a716923b9773ce1b67260466d9ceed370"
+      },
+      "python": {
+        "path": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "resolved": "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+        "sha256": "ffb1fbec4c6b040758a1a9ca66e8cd2eb9ea60865d4ac05a357694db7b458301",
+        "version": "3.9.6 (default, Aug 25 2026, 21:26:21) \n[Clang 21.0.0 (clang-2100.3.34.2)]"
+      },
+      "effective_environment": "{\"ARCHS\": null, \"CFLAGS\": null, \"CLANG_MODULE_CACHE_PATH\": \"<PHASE>/module-cache\", \"CPATH\": \"/usr/local/include\", \"CXXFLAGS\": null, \"DEVELOPER_DIR\": null, \"DYLD_FALLBACK_FRAMEWORK_PATH\": null, \"DYLD_FALLBACK_LIBRARY_PATH\": null, \"DYLD_FRAMEWORK_PATH\": null, \"DYLD_INSERT_LIBRARIES\": null, \"DYLD_LIBRARY_PATH\": null, \"LIBRARY_PATH\": \"/usr/local/lib\", \"MACOSX_DEPLOYMENT_TARGET\": null, \"MODULE_CACHE_DIR\": null, \"PATH\": \"/opt/homebrew/bin:/opt/homebrew/sbin:/Users/m1/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin\", \"SDKROOT\": \"/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk\", \"SWIFTFLAGS\": null, \"SWIFT_DRIVER_SWIFT_FRONTEND_EXEC\": null, \"SWIFT_EXEC\": null, \"SWIFT_MODULE_CACHE_PATH\": \"<PHASE>/module-cache\", \"TMPDIR\": \"<PHASE>-tmp\", \"TOOLCHAINS\": null, \"XDG_CACHE_HOME\": null}",
+      "normalized_compile_command": "[\"/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc\", \"-j\", \"1\", \"-parse-as-library\", \"-swift-version\", \"6\", \"-strict-concurrency=complete\", \"-module-name\", \"Maktabah\", \"-sdk\", \"/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk\", \"-target\", \"arm64-apple-macos15.0\", \"-module-cache-path\", \"<PHASE>/module-cache\", \"<PHASE>/inputs/Source/Features/Annotations/Models/Annotation.swift\", \"<PHASE>/inputs/Source/Features/Annotations/Models/AnnotationNode.swift\", \"<PHASE>/inputs/Source/Features/Annotations/Models/AnnotationSortOption.swift\", \"<PHASE>/inputs/Source/LibraryBackend/LibraryBackendModels.swift\", \"<PHASE>/inputs/Source/Core/Configuration/AppLogger.swift\", \"<PHASE>/OriginalComponent.swift\", \"<PHASE>/Controls.swift\", \"<PHASE>/symbols/GeneratedStringSymbols_Annotation.swift\", \"-o\", \"<PHASE>/SwipeRoutingComponent.app/Contents/MacOS/controls\"]",
+      "commands": [
+        {
+          "kind": "symbols",
+          "exit": 0,
+          "seconds": 0.032329374999999994,
+          "stdout_bytes": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "catalog",
+          "exit": 0,
+          "seconds": 0.025973999999999997,
+          "stdout_bytes": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "compile",
+          "exit": 0,
+          "seconds": 6.436954625,
+          "stdout_bytes": 0,
+          "stderr_bytes": 928,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "b07e6298a890cc5b565d25577d63aa96936419e0e63415ed6a65191c088fdf41"
+        },
+        {
+          "kind": "runtime",
+          "exit": 1,
+          "seconds": 0.44203349999999997,
+          "stdout_bytes": 21351,
+          "stderr_bytes": 0,
+          "stdout_sha256": "055a7c6e7aa54daf971859b308941c584fe3be9c24e97879300e9b6aaddc44cb",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    "candidate01": {
+      "result_sha256": "791baca8230cc6c12c945eb3c5e8b818e3ff7b6479c52af95dfbdd0a1b9be1f5",
+      "cases_sha256": "726489cb1c0a6753217b2e1b744bd8a09bf0f206d8163ec696d1f7b93d8af6f2",
+      "inputs_sha256": "9aec05aaa30a8b393c47feb574bc1f5c96672bc8e8226d731e6ace6838f8815d",
+      "product": {
+        "pass": 61,
+        "fail": 0,
+        "total": 61
+      },
+      "separate_qualification": {
+        "pass": 8,
+        "fail": 0
+      },
+      "compiler_exit": 0,
+      "runtime_exit": 0,
+      "wrapper_exit": 0,
+      "full_owned_group_terminal": true,
+      "cleanup_signals": 0,
+      "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+      "platform": "macOS-27.0-arm64-arm-64bit",
+      "compiler": {
+        "path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "resolved": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend",
+        "sha256": "84b410d8143298f90ab0b721d488dab90e2fdbf23577ae6186162832a1155cb7",
+        "resolvedSHA256": "84b410d8143298f90ab0b721d488dab90e2fdbf23577ae6186162832a1155cb7",
+        "version": {
+          "argv": [
+            "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+            "--version"
+          ],
+          "exit": 0,
+          "stdout": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+          "stderr": "swift-driver version: 1.168.6 "
+        }
+      },
+      "sdk": {
+        "path": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+        "resolved": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+        "version": "27.0",
+        "settingsSHA256": "90a738dbf3fd88e7f6d35646e19d3a8a716923b9773ce1b67260466d9ceed370"
+      },
+      "python": {
+        "path": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "resolved": "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+        "sha256": "ffb1fbec4c6b040758a1a9ca66e8cd2eb9ea60865d4ac05a357694db7b458301",
+        "version": "3.9.6 (default, Aug 25 2026, 21:26:21) \n[Clang 21.0.0 (clang-2100.3.34.2)]"
+      },
+      "effective_environment": "{\"ARCHS\": null, \"CFLAGS\": null, \"CLANG_MODULE_CACHE_PATH\": \"<PHASE>/module-cache\", \"CPATH\": \"/usr/local/include\", \"CXXFLAGS\": null, \"DEVELOPER_DIR\": null, \"DYLD_FALLBACK_FRAMEWORK_PATH\": null, \"DYLD_FALLBACK_LIBRARY_PATH\": null, \"DYLD_FRAMEWORK_PATH\": null, \"DYLD_INSERT_LIBRARIES\": null, \"DYLD_LIBRARY_PATH\": null, \"LIBRARY_PATH\": \"/usr/local/lib\", \"MACOSX_DEPLOYMENT_TARGET\": null, \"MODULE_CACHE_DIR\": null, \"PATH\": \"/opt/homebrew/bin:/opt/homebrew/sbin:/Users/m1/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin\", \"SDKROOT\": \"/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk\", \"SWIFTFLAGS\": null, \"SWIFT_DRIVER_SWIFT_FRONTEND_EXEC\": null, \"SWIFT_EXEC\": null, \"SWIFT_MODULE_CACHE_PATH\": \"<PHASE>/module-cache\", \"TMPDIR\": \"<PHASE>-tmp\", \"TOOLCHAINS\": null, \"XDG_CACHE_HOME\": null}",
+      "normalized_compile_command": "[\"/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc\", \"-j\", \"1\", \"-parse-as-library\", \"-swift-version\", \"6\", \"-strict-concurrency=complete\", \"-module-name\", \"Maktabah\", \"-sdk\", \"/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk\", \"-target\", \"arm64-apple-macos15.0\", \"-module-cache-path\", \"<PHASE>/module-cache\", \"<PHASE>/inputs/Source/Features/Annotations/Models/Annotation.swift\", \"<PHASE>/inputs/Source/Features/Annotations/Models/AnnotationNode.swift\", \"<PHASE>/inputs/Source/Features/Annotations/Models/AnnotationSortOption.swift\", \"<PHASE>/inputs/Source/LibraryBackend/LibraryBackendModels.swift\", \"<PHASE>/inputs/Source/Core/Configuration/AppLogger.swift\", \"<PHASE>/OriginalComponent.swift\", \"<PHASE>/Controls.swift\", \"<PHASE>/symbols/GeneratedStringSymbols_Annotation.swift\", \"-o\", \"<PHASE>/SwipeRoutingComponent.app/Contents/MacOS/controls\"]",
+      "commands": [
+        {
+          "kind": "symbols",
+          "exit": 0,
+          "seconds": 0.064401,
+          "stdout_bytes": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "catalog",
+          "exit": 0,
+          "seconds": 0.02817095900000001,
+          "stdout_bytes": 0,
+          "stderr_bytes": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "kind": "compile",
+          "exit": 0,
+          "seconds": 6.890014375000001,
+          "stdout_bytes": 0,
+          "stderr_bytes": 929,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "7be09cf273356e6c0c095a61c6cd4a6c0721e903f8b73a066fba3298441c8e76"
+        },
+        {
+          "kind": "runtime",
+          "exit": 0,
+          "seconds": 0.4979636249999997,
+          "stdout_bytes": 21317,
+          "stderr_bytes": 0,
+          "stdout_sha256": "f7e89abc359cac94ec2afc9600dfc692374a3db7ce7e52416397cef1360efad7",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    }
+  },
+  "input_snapshots": [
+    {
+      "phase": "baseline01",
+      "path": "Source/Features/Annotations/Models/Annotation.swift",
+      "bytes": 1580,
+      "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7",
+      "blob": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+      "role": "whole-original-compiled"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Features/Annotations/Models/AnnotationNode.swift",
+      "bytes": 4515,
+      "sha256": "c27ace715087039f77265ea395f04fe041ce80dd87a283282cd0ad5f898b124f",
+      "blob": "68216fa61ff01cb6aff9a0ddf7216b21c7156b23",
+      "role": "whole-original-compiled"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Features/Annotations/Models/AnnotationSortOption.swift",
+      "bytes": 405,
+      "sha256": "85a4ca3f8d64598d27e291302bae29c24e4f76b838625bdf1e272ca78355d453",
+      "blob": "376c4a751cfa537fb157596f01fab8ef67fb7d95",
+      "role": "whole-original-compiled"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "blob": "99449ab86273bbf6e9f128bf0f5e64f4bafd0821",
+      "role": "whole-original-compiled"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Core/Configuration/AppLogger.swift",
+      "bytes": 1513,
+      "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436",
+      "blob": "64a597b7d900c8f2c7c80eadf7850f1dcece685f",
+      "role": "whole-original-compiled"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDelegate.swift",
+      "bytes": 6768,
+      "sha256": "2037fd53d8cbc5ece5434b1f3fc19094b1231dd7910d3bb95fb65ba22cb632ec",
+      "blob": "36e2179c2968d607104811a8145869443cb6c79c",
+      "role": "original-member-or-read-only-reference"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationMenu.swift",
+      "bytes": 12612,
+      "sha256": "e7b0097194135b02a24b0abfb4f91426c1cff12f15b57988e50f98e1b46deb6b",
+      "blob": "4789c210d9f22ee01ffcba61a99b3ff6c1bfc37c",
+      "role": "original-member-or-read-only-reference"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDataSource.swift",
+      "bytes": 13193,
+      "sha256": "6aadc7d1f2e5b097f2bfe7991e79bb6474682205f5546de0634c34a7ba3b55cc",
+      "blob": "176cae492410d7ccff8e7f22e441456b3c1b3a4a",
+      "role": "original-member-or-read-only-reference"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Core/Configuration/ReusableFunc.swift",
+      "bytes": 13366,
+      "sha256": "3def2955693e56cd370ae3b84ec65a27bd7f720f695f7f9c15fd75ece382ef2f",
+      "blob": "90e00238d741449411c28b840df71b9202eea5aa",
+      "role": "original-member-or-read-only-reference"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Core/TextProcessing/StringExt.swift",
+      "bytes": 4296,
+      "sha256": "abe131690c68119906c7f8c51cac97d9d1d0ab1bd5dec635c19a86f37132a0d6",
+      "blob": "b859125ebc4f805bebb2e0446933dfb44c7d2bc4",
+      "role": "original-member-or-read-only-reference"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Features/Annotations/Database/AnnotationStore.swift",
+      "bytes": 16370,
+      "sha256": "ab7bf992319ce811e0b6729e8efa0982d63eab4f16eafb941430643d73afb292",
+      "blob": "8f3445c38848c85d99d86428d0a4055ad01374d1",
+      "role": "original-member-or-read-only-reference"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Tests/HQ/miniapps/run_saved_note_presentation_checks.py",
+      "bytes": 9057,
+      "sha256": "71a2c02054dc60ccfa8a83bb0fba82186af6703fbf3d0bdc295912280d3679d8",
+      "blob": "ccc91824290837f710295dc500c70b7b88f71160",
+      "role": "original-member-or-read-only-reference"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Features/Annotations/Models/Annotation.xcstrings",
+      "bytes": 22965,
+      "sha256": "1dfe01236dca2623e014985336eb27bea9cacc2962fdb26c98218887ffd3a049",
+      "blob": "cd0b43c1a0264b3692c09f10ec33e2c0a5611244",
+      "role": "catalog"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Tests/HQ/annotations/AnnotationSwipeDeleteRoutingControls.py",
+      "bytes": 42085,
+      "sha256": "61cb6248956c9b3b141b0273fc8602896450d811b2ea70b540d7082aa8165ec6",
+      "blob": "724cf1b2789dc48839dd77f6af1b46dcddeed8b2",
+      "role": "frozen-runner"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Annotations/Models/Annotation.swift",
+      "bytes": 1580,
+      "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7",
+      "blob": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+      "role": "whole-original-compiled"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Annotations/Models/AnnotationNode.swift",
+      "bytes": 4515,
+      "sha256": "c27ace715087039f77265ea395f04fe041ce80dd87a283282cd0ad5f898b124f",
+      "blob": "68216fa61ff01cb6aff9a0ddf7216b21c7156b23",
+      "role": "whole-original-compiled"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Annotations/Models/AnnotationSortOption.swift",
+      "bytes": 405,
+      "sha256": "85a4ca3f8d64598d27e291302bae29c24e4f76b838625bdf1e272ca78355d453",
+      "blob": "376c4a751cfa537fb157596f01fab8ef67fb7d95",
+      "role": "whole-original-compiled"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "blob": "99449ab86273bbf6e9f128bf0f5e64f4bafd0821",
+      "role": "whole-original-compiled"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Core/Configuration/AppLogger.swift",
+      "bytes": 1513,
+      "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436",
+      "blob": "64a597b7d900c8f2c7c80eadf7850f1dcece685f",
+      "role": "whole-original-compiled"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDelegate.swift",
+      "bytes": 6928,
+      "sha256": "cae7a843ca52db9b52f9c4e87352287e655c027254c89fc9a13db745feaee3b7",
+      "blob": "654d65cf4b278faa203aba7ccda3469117f7c170",
+      "role": "original-member-or-read-only-reference"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationMenu.swift",
+      "bytes": 12612,
+      "sha256": "e7b0097194135b02a24b0abfb4f91426c1cff12f15b57988e50f98e1b46deb6b",
+      "blob": "4789c210d9f22ee01ffcba61a99b3ff6c1bfc37c",
+      "role": "original-member-or-read-only-reference"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDataSource.swift",
+      "bytes": 13193,
+      "sha256": "6aadc7d1f2e5b097f2bfe7991e79bb6474682205f5546de0634c34a7ba3b55cc",
+      "blob": "176cae492410d7ccff8e7f22e441456b3c1b3a4a",
+      "role": "original-member-or-read-only-reference"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Core/Configuration/ReusableFunc.swift",
+      "bytes": 13366,
+      "sha256": "3def2955693e56cd370ae3b84ec65a27bd7f720f695f7f9c15fd75ece382ef2f",
+      "blob": "90e00238d741449411c28b840df71b9202eea5aa",
+      "role": "original-member-or-read-only-reference"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Core/TextProcessing/StringExt.swift",
+      "bytes": 4296,
+      "sha256": "abe131690c68119906c7f8c51cac97d9d1d0ab1bd5dec635c19a86f37132a0d6",
+      "blob": "b859125ebc4f805bebb2e0446933dfb44c7d2bc4",
+      "role": "original-member-or-read-only-reference"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Annotations/Database/AnnotationStore.swift",
+      "bytes": 16370,
+      "sha256": "ab7bf992319ce811e0b6729e8efa0982d63eab4f16eafb941430643d73afb292",
+      "blob": "8f3445c38848c85d99d86428d0a4055ad01374d1",
+      "role": "original-member-or-read-only-reference"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Tests/HQ/miniapps/run_saved_note_presentation_checks.py",
+      "bytes": 9057,
+      "sha256": "71a2c02054dc60ccfa8a83bb0fba82186af6703fbf3d0bdc295912280d3679d8",
+      "blob": "ccc91824290837f710295dc500c70b7b88f71160",
+      "role": "original-member-or-read-only-reference"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Annotations/Models/Annotation.xcstrings",
+      "bytes": 22965,
+      "sha256": "1dfe01236dca2623e014985336eb27bea9cacc2962fdb26c98218887ffd3a049",
+      "blob": "cd0b43c1a0264b3692c09f10ec33e2c0a5611244",
+      "role": "catalog"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Tests/HQ/annotations/AnnotationSwipeDeleteRoutingControls.py",
+      "bytes": 42085,
+      "sha256": "61cb6248956c9b3b141b0273fc8602896450d811b2ea70b540d7082aa8165ec6",
+      "blob": "724cf1b2789dc48839dd77f6af1b46dcddeed8b2",
+      "role": "frozen-runner"
+    }
+  ],
+  "original_members": [
+    {
+      "phase": "baseline01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDataSource.swift",
+      "marker": "    let menu = NSMenu()",
+      "bytes": 23,
+      "sha256": "856d070e921416e7b733357f31cabffbdbf7862a19ba8040d43e84c1f4ac2395"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDataSource.swift",
+      "marker": "    private let threeDots = \"...\"",
+      "bytes": 33,
+      "sha256": "cf6f0d86721fb349c2905d83f9b89fb4f649ccd8144b1a13d70d2c7e56242090"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDataSource.swift",
+      "marker": "    var groupingMode: AnnotationGroupingMode",
+      "bytes": 83,
+      "sha256": "e4f2cea57c8e9b6941087a8d2f09936c7e4842cecc9c4265af7584e13fb5e753"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDataSource.swift",
+      "marker": "    lazy var editMenuItem: NSMenuItem",
+      "bytes": 273,
+      "sha256": "8c463636a1ba489f3d6d67f39c7e785773b24510fc6ff7e54db5e657af6ca700"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDataSource.swift",
+      "marker": "    lazy var deleteMenuItem: NSMenuItem",
+      "bytes": 257,
+      "sha256": "ef19dacda48ad518869de0b6af14b6b4b3475971503e3fe1f8931a6881c4473d"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDataSource.swift",
+      "marker": "    lazy var copyMenuItem: NSMenuItem",
+      "bytes": 252,
+      "sha256": "ecb93fcf00c537e7160ed50218c755be9b717a4d48e589f03cd9052f9a2ebb9b"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDataSource.swift",
+      "marker": "    lazy var addTagMenuItem: NSMenuItem",
+      "bytes": 259,
+      "sha256": "ffd6d88e0df6692162ae97c3c88aaea029cd6307dbb32a21057e67ff99aa38a5"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDataSource.swift",
+      "marker": "    lazy var removeTagMenuItem: NSMenuItem",
+      "bytes": 271,
+      "sha256": "d2d4615f37560de1cbc9b9061185f0a551e0e5071f51dc2111e25e77ac9247bb"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDataSource.swift",
+      "marker": "    lazy var renameTagMenuItem: NSMenuItem",
+      "bytes": 272,
+      "sha256": "542107e5719fa475ddb1d7c9af2eab48452ec6f7faa2b081a169661166023b56"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDataSource.swift",
+      "marker": "    func outlineView(_ outlineView: NSOutlineView, numberOfChildrenOfItem item:",
+      "bytes": 298,
+      "sha256": "3a21134eab5a00a8db1646c5a15285f65eaf4a1dc94459c810fcd576b9ac9268"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDataSource.swift",
+      "marker": "    func outlineView(_ outlineView: NSOutlineView, isItemExpandable item:",
+      "bytes": 215,
+      "sha256": "9222fb0786d4125c49903a79f1d5da33caf41c61c85565b5a17429cf31c9785f"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDataSource.swift",
+      "marker": "    func outlineView(_ outlineView: NSOutlineView, child index:",
+      "bytes": 330,
+      "sha256": "08e7cce079ac99441d51c410911ad7d6f43abef4fe3d768494f07e1e17a4ca67"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDelegate.swift",
+      "marker": "    func outlineView(_ outlineView: NSOutlineView, shouldSelectItem item:",
+      "bytes": 147,
+      "sha256": "8c4a6a351c79ab90d4cad0bc4b53afe917acf28b1f1cf8b149b864224df43aa1"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationMenu.swift",
+      "marker": "    func menuNeedsUpdate(",
+      "bytes": 1890,
+      "sha256": "5e86da6cea515b97c60fcc8304de3da3b2334e75e8b3704282874a3dfe366db5"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationMenu.swift",
+      "marker": "    private func updateDeleteMenuItemTitle(",
+      "bytes": 549,
+      "sha256": "cddbfd51e17e72f86a44d526394208be44d283c1a182c584c37b18bd56c6530e"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationMenu.swift",
+      "marker": "    private func hideMenuOnGroupRow(",
+      "bytes": 496,
+      "sha256": "5c5a218b8383b2ba5d1590bed1da84f764bf28a44db6c7a7fa2c3cb549da7e57"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationMenu.swift",
+      "marker": "    func setupOutlineMenu(",
+      "bytes": 503,
+      "sha256": "57f9fa023440ddab34b51afb790ebdd28607ede6dbc6cf0f7a3201b5ff0a1e53"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationMenu.swift",
+      "marker": "    @objc func deleteItem(",
+      "bytes": 1014,
+      "sha256": "97bc155d4eae5e34074e6e67a72be1715dc7eab6363a7af26df011d912c1cd1f"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationMenu.swift",
+      "marker": "    private func performDeleteTagRoots(",
+      "bytes": 393,
+      "sha256": "c822c372fa8be96f9be9ef3162113949ddc091bb339fad8401532be5fc8c48bb"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationMenu.swift",
+      "marker": "    private func performDeleteAnnotations(",
+      "bytes": 453,
+      "sha256": "e5ec149969b4b0a989256bac5ef9aad84b21efe6c00ad35fbd1ac136760c8ee5"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationMenu.swift",
+      "marker": "    private func performDeleteBookRoots(",
+      "bytes": 201,
+      "sha256": "a8638f38e0368bfb99fe0769aaae3f81c047ee1136e48e6f6860e0919985c552"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationMenu.swift",
+      "marker": "    func effectiveNodes(",
+      "bytes": 201,
+      "sha256": "d239a6b1cfbb993ccc64d8cf756549657c88f3b5483e2ab3d0a48ca2a802fee7"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationMenu.swift",
+      "marker": "    func prepareContextMenuSelection(",
+      "bytes": 289,
+      "sha256": "44a16d715a3c2431dd55347a09111c713e6c2dffa79d261e847cd657ff9423b0"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Core/Configuration/ReusableFunc.swift",
+      "marker": "    func effectiveRows()",
+      "bytes": 234,
+      "sha256": "7c3fad724855e54306d651e340cb8873fc437f6d2b56c4700ec01e4371dc3dac"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Core/TextProcessing/StringExt.swift",
+      "marker": "    var localized: String",
+      "bytes": 107,
+      "sha256": "73cf48d1803c9999218c9508b71ccef554b8b7f94010317a28496d3fd0780f03"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDelegate.swift",
+      "marker": "    func tableView(_ tableView: NSTableView, rowActionsForRow row: Int, edge:",
+      "bytes": 1089,
+      "sha256": "fc5669dd748dcd00100d4f2ceef3c96ff9449714712bb520ce4009e1e4e6477c"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDataSource.swift",
+      "marker": "    let menu = NSMenu()",
+      "bytes": 23,
+      "sha256": "856d070e921416e7b733357f31cabffbdbf7862a19ba8040d43e84c1f4ac2395"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDataSource.swift",
+      "marker": "    private let threeDots = \"...\"",
+      "bytes": 33,
+      "sha256": "cf6f0d86721fb349c2905d83f9b89fb4f649ccd8144b1a13d70d2c7e56242090"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDataSource.swift",
+      "marker": "    var groupingMode: AnnotationGroupingMode",
+      "bytes": 83,
+      "sha256": "e4f2cea57c8e9b6941087a8d2f09936c7e4842cecc9c4265af7584e13fb5e753"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDataSource.swift",
+      "marker": "    lazy var editMenuItem: NSMenuItem",
+      "bytes": 273,
+      "sha256": "8c463636a1ba489f3d6d67f39c7e785773b24510fc6ff7e54db5e657af6ca700"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDataSource.swift",
+      "marker": "    lazy var deleteMenuItem: NSMenuItem",
+      "bytes": 257,
+      "sha256": "ef19dacda48ad518869de0b6af14b6b4b3475971503e3fe1f8931a6881c4473d"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDataSource.swift",
+      "marker": "    lazy var copyMenuItem: NSMenuItem",
+      "bytes": 252,
+      "sha256": "ecb93fcf00c537e7160ed50218c755be9b717a4d48e589f03cd9052f9a2ebb9b"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDataSource.swift",
+      "marker": "    lazy var addTagMenuItem: NSMenuItem",
+      "bytes": 259,
+      "sha256": "ffd6d88e0df6692162ae97c3c88aaea029cd6307dbb32a21057e67ff99aa38a5"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDataSource.swift",
+      "marker": "    lazy var removeTagMenuItem: NSMenuItem",
+      "bytes": 271,
+      "sha256": "d2d4615f37560de1cbc9b9061185f0a551e0e5071f51dc2111e25e77ac9247bb"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDataSource.swift",
+      "marker": "    lazy var renameTagMenuItem: NSMenuItem",
+      "bytes": 272,
+      "sha256": "542107e5719fa475ddb1d7c9af2eab48452ec6f7faa2b081a169661166023b56"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDataSource.swift",
+      "marker": "    func outlineView(_ outlineView: NSOutlineView, numberOfChildrenOfItem item:",
+      "bytes": 298,
+      "sha256": "3a21134eab5a00a8db1646c5a15285f65eaf4a1dc94459c810fcd576b9ac9268"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDataSource.swift",
+      "marker": "    func outlineView(_ outlineView: NSOutlineView, isItemExpandable item:",
+      "bytes": 215,
+      "sha256": "9222fb0786d4125c49903a79f1d5da33caf41c61c85565b5a17429cf31c9785f"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDataSource.swift",
+      "marker": "    func outlineView(_ outlineView: NSOutlineView, child index:",
+      "bytes": 330,
+      "sha256": "08e7cce079ac99441d51c410911ad7d6f43abef4fe3d768494f07e1e17a4ca67"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDelegate.swift",
+      "marker": "    func outlineView(_ outlineView: NSOutlineView, shouldSelectItem item:",
+      "bytes": 147,
+      "sha256": "8c4a6a351c79ab90d4cad0bc4b53afe917acf28b1f1cf8b149b864224df43aa1"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationMenu.swift",
+      "marker": "    func menuNeedsUpdate(",
+      "bytes": 1890,
+      "sha256": "5e86da6cea515b97c60fcc8304de3da3b2334e75e8b3704282874a3dfe366db5"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationMenu.swift",
+      "marker": "    private func updateDeleteMenuItemTitle(",
+      "bytes": 549,
+      "sha256": "cddbfd51e17e72f86a44d526394208be44d283c1a182c584c37b18bd56c6530e"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationMenu.swift",
+      "marker": "    private func hideMenuOnGroupRow(",
+      "bytes": 496,
+      "sha256": "5c5a218b8383b2ba5d1590bed1da84f764bf28a44db6c7a7fa2c3cb549da7e57"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationMenu.swift",
+      "marker": "    func setupOutlineMenu(",
+      "bytes": 503,
+      "sha256": "57f9fa023440ddab34b51afb790ebdd28607ede6dbc6cf0f7a3201b5ff0a1e53"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationMenu.swift",
+      "marker": "    @objc func deleteItem(",
+      "bytes": 1014,
+      "sha256": "97bc155d4eae5e34074e6e67a72be1715dc7eab6363a7af26df011d912c1cd1f"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationMenu.swift",
+      "marker": "    private func performDeleteTagRoots(",
+      "bytes": 393,
+      "sha256": "c822c372fa8be96f9be9ef3162113949ddc091bb339fad8401532be5fc8c48bb"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationMenu.swift",
+      "marker": "    private func performDeleteAnnotations(",
+      "bytes": 453,
+      "sha256": "e5ec149969b4b0a989256bac5ef9aad84b21efe6c00ad35fbd1ac136760c8ee5"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationMenu.swift",
+      "marker": "    private func performDeleteBookRoots(",
+      "bytes": 201,
+      "sha256": "a8638f38e0368bfb99fe0769aaae3f81c047ee1136e48e6f6860e0919985c552"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationMenu.swift",
+      "marker": "    func effectiveNodes(",
+      "bytes": 201,
+      "sha256": "d239a6b1cfbb993ccc64d8cf756549657c88f3b5483e2ab3d0a48ca2a802fee7"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationMenu.swift",
+      "marker": "    func prepareContextMenuSelection(",
+      "bytes": 289,
+      "sha256": "44a16d715a3c2431dd55347a09111c713e6c2dffa79d261e847cd657ff9423b0"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Core/Configuration/ReusableFunc.swift",
+      "marker": "    func effectiveRows()",
+      "bytes": 234,
+      "sha256": "7c3fad724855e54306d651e340cb8873fc437f6d2b56c4700ec01e4371dc3dac"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Core/TextProcessing/StringExt.swift",
+      "marker": "    var localized: String",
+      "bytes": 107,
+      "sha256": "73cf48d1803c9999218c9508b71ccef554b8b7f94010317a28496d3fd0780f03"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDelegate.swift",
+      "marker": "    func tableView(_ tableView: NSTableView, rowActionsForRow row: Int, edge:",
+      "bytes": 1249,
+      "sha256": "83a5b097fea4091e4cdb53bfa96843eb50b4e25ebbdebc21d88abc5bb86de95b"
+    }
+  ],
+  "retained_compile_warning": {
+    "raw": [
+      {
+        "phase": "baseline01",
+        "bytes": 928,
+        "sha256": "b07e6298a890cc5b565d25577d63aa96936419e0e63415ed6a65191c088fdf41"
+      },
+      {
+        "phase": "candidate01",
+        "bytes": 929,
+        "sha256": "7be09cf273356e6c0c095a61c6cd4a6c0721e903f8b73a066fba3298441c8e76"
+      }
+    ],
+    "normalized_sha256": "b56d99bdf4fc95d4363ad816206eb0e1b963d21fb04f33af684e320f140bc0e2",
+    "only_phase_path_differs": true,
+    "runtime_stderr_empty_both": true,
+    "meaning": "Unchanged test-only weakOwner declaration warning; no fixture cleanup or rerun."
+  },
+  "binary_witnesses": {
+    "receipt_sha256": "a7abaa82da72ac1e0fa773a9d16cc38ecae93e3393ec70dc9eb075c3415317d0",
+    "records": [
+      {
+        "phase": "baseline01",
+        "path": "/Users/m1/builds/Maktabah-9d7aa7a6-annotation-swipe-context-29cba681/baseline01/SwipeRoutingComponent.app/Contents/MacOS/controls",
+        "bytes": 1277336,
+        "sha256": "cc3ff9ea9d1c2db0846b9194f7c0f9e6e920c691820baa2437addf51c3999f8f",
+        "magic_hex": "cffaedfe",
+        "archive_contains_binary": false
+      },
+      {
+        "phase": "candidate01",
+        "path": "/Users/m1/builds/Maktabah-9d7aa7a6-annotation-swipe-context-29cba681/candidate01/SwipeRoutingComponent.app/Contents/MacOS/controls",
+        "bytes": 1277512,
+        "sha256": "16e0e032755634190536fe72f97f9257c298547df42b1a05763fbbe44c6a7906",
+        "magic_hex": "cffaedfe",
+        "archive_contains_binary": false
+      }
+    ],
+    "binaries_archived": false,
+    "qualification": "Native-host hash witnesses retained; no second binary download claimed."
+  },
+  "generated_reconstructions": [
+    {
+      "phase": "baseline01",
+      "path": "OriginalComponent.swift",
+      "bytes": 14865,
+      "sha256": "2d457cac2c3bd54acba5b8f4a2f613b0fd655b4051093d69f856548a73055023",
+      "blob": "6dabbc4815bd98ee225a700b451412569c399298"
+    },
+    {
+      "phase": "baseline01",
+      "path": "Controls.swift",
+      "bytes": 19381,
+      "sha256": "32c7d1c5d7bdecf505eac471f2c62d55a4227e19e733778fb99688bcc5ab2ca2",
+      "blob": "2412b672347f2eb30f8480808f56dbcc35d8630a"
+    },
+    {
+      "phase": "baseline01",
+      "path": "symbols/GeneratedStringSymbols_Annotation.swift",
+      "bytes": 12025,
+      "sha256": "596a7af3bb0020797b3a1dcf8b2ec478feeea74888df617371c45bdeb5d55d0b",
+      "blob": "b12f8e8275b4991fb8ae81e35ebfd36c2f1c94f2"
+    },
+    {
+      "phase": "candidate01",
+      "path": "OriginalComponent.swift",
+      "bytes": 15025,
+      "sha256": "5e407d22c8db66972184ebfc8943fb7e8704f9c6c0253c563460118dfe4dc66c",
+      "blob": "6f89531c54f7ba80e0decaf4e2eb6fb8af58d80c"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Controls.swift",
+      "bytes": 19381,
+      "sha256": "32c7d1c5d7bdecf505eac471f2c62d55a4227e19e733778fb99688bcc5ab2ca2",
+      "blob": "2412b672347f2eb30f8480808f56dbcc35d8630a"
+    },
+    {
+      "phase": "candidate01",
+      "path": "symbols/GeneratedStringSymbols_Annotation.swift",
+      "bytes": 12025,
+      "sha256": "596a7af3bb0020797b3a1dcf8b2ec478feeea74888df617371c45bdeb5d55d0b",
+      "blob": "b12f8e8275b4991fb8ae81e35ebfd36c2f1c94f2"
+    }
+  ],
+  "identical_symbol_outputs": {
+    "symbols/GeneratedStringSymbols_Annotation.swift": "596a7af3bb0020797b3a1dcf8b2ec478feeea74888df617371c45bdeb5d55d0b"
+  },
+  "identical_catalog_resources": {
+    "ar.lproj/Annotation.strings": "eb418ee8b20cd0db2acd3f9a3a1b60513c8c7a50b1604741c97892a136a4f88c",
+    "en.lproj/Annotation.strings": "435a6e0678f900fec2a3a5c9f7f504b6aa8912362f365eb0833c8417a37716bf",
+    "he.lproj/Annotation.strings": "2506d584895138a25e359c6616ec4fc71b06bf89adaa3690c20e7c3445e81403",
+    "id.lproj/Annotation.strings": "a168a0387c8d40fc425062d1605367ba6e0d7c8ac9a09fddbf7b8308362dd32f"
+  },
+  "changed_product_observations": [
+    {
+      "name": "routing.first_payload_restored",
+      "before": "row:1",
+      "after": "nil",
+      "expected": "nil"
+    },
+    {
+      "name": "routing.context_payload",
+      "before": "row:1",
+      "after": "nil",
+      "expected": "nil"
+    },
+    {
+      "name": "routing.context_ids",
+      "before": [
+        101,
+        202
+      ],
+      "after": [
+        101,
+        303
+      ],
+      "expected": [
+        101,
+        303
+      ]
+    },
+    {
+      "name": "routing.remaining_ids",
+      "before": [
+        303
+      ],
+      "after": [
+        202
+      ],
+      "expected": [
+        202
+      ]
+    },
+    {
+      "name": "routing.final_payload",
+      "before": "row:1",
+      "after": "nil",
+      "expected": "nil"
+    },
+    {
+      "name": "routing.survivor_value",
+      "before": 303,
+      "after": 202,
+      "expected": 202
+    },
+    {
+      "name": "multi.context_ids",
+      "before": [
+        101,
+        202
+      ],
+      "after": [
+        101,
+        202,
+        404
+      ],
+      "expected": [
+        101,
+        202,
+        404
+      ]
+    },
+    {
+      "name": "multi.remaining_ids",
+      "before": [
+        303,
+        404
+      ],
+      "after": [
+        303
+      ],
+      "expected": [
+        303
+      ]
+    },
+    {
+      "name": "prior_int.restored",
+      "before": "row:1",
+      "after": "row:0",
+      "expected": "row:0"
+    },
+    {
+      "name": "prior_object.same_identity",
+      "before": "row:1",
+      "after": "marker",
+      "expected": "marker"
+    },
+    {
+      "name": "no_outline.same_prior_identity",
+      "before": "row:1",
+      "after": "marker",
+      "expected": "marker"
+    },
+    {
+      "name": "invalid_row.same_prior_identity",
+      "before": "row:99",
+      "after": "marker",
+      "expected": "marker"
+    },
+    {
+      "name": "nil_id.same_prior_identity",
+      "before": "row:1",
+      "after": "marker",
+      "expected": "marker"
+    },
+    {
+      "name": "failure.same_prior_identity",
+      "before": "row:1",
+      "after": "marker",
+      "expected": "marker"
+    },
+    {
+      "name": "nested.trace",
+      "before": [
+        "101:row:1",
+        "303:row:3",
+        "after-inner:row:3",
+        "after-outer:row:3"
+      ],
+      "after": [
+        "101:row:1",
+        "303:row:3",
+        "after-inner:row:1",
+        "after-outer:marker"
+      ],
+      "expected": [
+        "101:row:1",
+        "303:row:3",
+        "after-inner:row:1",
+        "after-outer:marker"
+      ]
+    },
+    {
+      "name": "nested.same_prior_identity",
+      "before": "row:3",
+      "after": "marker",
+      "expected": "marker"
+    },
+    {
+      "name": "nested_failure.trace",
+      "before": [
+        "101:row:1",
+        "303:row:3",
+        "after-inner:row:3",
+        "after-outer:row:3"
+      ],
+      "after": [
+        "101:row:1",
+        "303:row:3",
+        "after-inner:row:1",
+        "after-outer:nil"
+      ],
+      "expected": [
+        "101:row:1",
+        "303:row:3",
+        "after-inner:row:1",
+        "after-outer:nil"
+      ]
+    },
+    {
+      "name": "nested_failure.final_nil",
+      "before": "row:3",
+      "after": "nil",
+      "expected": "nil"
+    },
+    {
+      "name": "book_group.final_nil",
+      "before": "row:0",
+      "after": "nil",
+      "expected": "nil"
+    },
+    {
+      "name": "repeated.first_nil",
+      "before": "row:1",
+      "after": "nil",
+      "expected": "nil"
+    },
+    {
+      "name": "repeated.second_nil",
+      "before": "row:2",
+      "after": "nil",
+      "expected": "nil"
+    },
+    {
+      "name": "tag_leaf.final_nil",
+      "before": "row:2",
+      "after": "nil",
+      "expected": "nil"
+    }
+  ],
+  "fixed_product_names": [
+    "routing.swipe_ids",
+    "routing.first_payload_restored",
+    "routing.after_refresh_rows",
+    "routing.context_payload",
+    "routing.context_ids",
+    "routing.remaining_ids",
+    "routing.final_payload",
+    "routing.survivor_value",
+    "multi.swipe_ids",
+    "multi.current_selection",
+    "multi.context_ids",
+    "multi.remaining_ids",
+    "prior_int.during_dispatch",
+    "prior_int.request_ids",
+    "prior_int.restored",
+    "prior_object.during_dispatch",
+    "prior_object.request_ids",
+    "prior_object.same_identity",
+    "no_outline.no_requests",
+    "no_outline.same_prior_identity",
+    "invalid_row.fallback_ids",
+    "invalid_row.during_dispatch",
+    "invalid_row.same_prior_identity",
+    "nil_id.no_requests",
+    "nil_id.same_prior_identity",
+    "failure.request_ids",
+    "failure.exact_error",
+    "failure.no_success",
+    "failure.same_prior_identity",
+    "failure.handler_returned",
+    "nested.ids",
+    "nested.trace",
+    "nested.return_order",
+    "nested.same_prior_identity",
+    "nested_failure.ids",
+    "nested_failure.trace",
+    "nested_failure.return_order",
+    "nested_failure.exact_error",
+    "nested_failure.final_nil",
+    "retired.no_requests",
+    "retired.prior_identity_unchanged",
+    "retired.handler_returned",
+    "leading.no_actions",
+    "leading.no_factory_call",
+    "leading.no_requests",
+    "leading.prior_identity",
+    "tag_group.no_actions",
+    "tag_group.prior_identity",
+    "untagged_group.no_actions",
+    "untagged_group.prior_identity",
+    "date_group.no_actions",
+    "date_group.prior_identity",
+    "book_group.original_children_ids",
+    "book_group.final_nil",
+    "repeated.ids",
+    "repeated.first_nil",
+    "repeated.second_nil",
+    "repeated.remaining_ids",
+    "tag_leaf.ids",
+    "tag_leaf.final_nil",
+    "tag_leaf.no_tag_deletion"
+  ],
+  "separate_qualification_names": [
+    "main_thread",
+    "native_outline_setups",
+    "all_outlines_unmounted",
+    "native_row_action_factory",
+    "native_menu_selector_wiring",
+    "memory_ports_configured",
+    "weak_owner_released",
+    "native_menu_item_shared"
+  ],
+  "boundaries": [
+    "Five whole original model/logger sources and 24 original members plus two declarations in an explicit class shell.",
+    "Only the test-copy row-action constructor name changes; exact inverse is retained, original handler executes on the main actor and returns a genuine native row action.",
+    "Real unmounted outline selection/rows and shared menu object; direct original handler and deleteItem invocation. No native gesture or NSApplication action dispatch claim.",
+    "Original Store is reference-only. Request/error endpoints and between-command tree refresh are explicitly memory-only; no DB, CloudKit, editor, rendered cells or full-App acceptance.",
+    "Native resources and symbols are generated from the unchanged original Annotation catalog. No new catalog or localization acceptance is claimed.",
+    "Actual host/compiler/SDK/environment are bound; Apple framework binaries are not separately hashed."
+  ]
+}
