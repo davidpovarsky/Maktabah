@@ -1,0 +1,125 @@
+{
+  "acceptance": {
+    "PythonSyntaxParsed": true,
+    "SDK_ABI": false,
+    "exactSourceOwnershipReview": true,
+    "inverseOriginalVerifierExact": true,
+    "newFullProjectPreflight": false,
+    "newNativeTests": 0,
+    "productSourceOrSDKPinsModified": false,
+    "release": false,
+    "signing": false,
+    "wholeApp": false
+  },
+  "change": "Add one individually reviewed exact Package.swift identity to the existing original four-source SPM ownership predicate. Original predicates and all source scanning remain unchanged.",
+  "manifest": {
+    "afterRevision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+    "appScannedIdentifierHelper": "Source/Otzaria/Storage/ITorahAppGroupIdentifiers.swift",
+    "beforeRevision": "96c94e6d730516982fc51bbdaaf78a0a2ce46963",
+    "current": {
+      "blob": "52e2dc3c5acd70fc5a0b5c925ec19829d30fe3e4",
+      "bytes": 14210,
+      "sha256": "3602e7af22324addee21157dc5b8d3915e181aa946e093c9b11d0f68a0a21f24"
+    },
+    "exactSingleRevisionLiteral": true,
+    "native22ManifestEquality": "Already accepted original Native22 test manifest is exactlybf1; this review does not rerun those22 methods or extend their scope.",
+    "originalPR15": {
+      "blob": "6fdae06607df4068c5629c592334dbf5ecd89dbe",
+      "bytes": 14210,
+      "commit": "4494a5ce2649ae93cf1fb855eb317ccb3539a76e",
+      "sha256": "bf1cddbc04fa4e1b803ab22c15be52fc4db805424f18910b29589ca303ab152b"
+    },
+    "sameFourSPMOwners": {
+      "Source/Otzaria/SharedCorpus/OtzariaCorpusProvenance.swift": "OtzariaSharedCorpus",
+      "Source/Otzaria/SharedCorpus/OtzariaCorpusProvider.swift": "OtzariaSharedCorpus",
+      "Source/Otzaria/SharedCorpus/OtzariaCorpusReader.swift": "OtzariaSharedCorpus",
+      "Source/Otzaria/SharedZayit/OtzariaSharedZayitRuntime.swift": "OtzariaSharedZayit"
+    }
+  },
+  "next": "Existing FINAL03 may consume this exact leaf with the original accepted fc4 source/PBX candidate and run its current complete source preflight. Original current SDK/provider and native/fullApp gates remain required.",
+  "reviewedAtUTC": "2026-12-04T01:39:25.062280+00:00",
+  "schema": "otz-pro03-closed-inspector-manifest-admission-v1",
+  "sourceBase": {
+    "commit": "e78ce20372cbbb5564b96a3f4465d4bed10d5b99",
+    "tree": "b7722c44d84461c3333ec5d45d8fcf897b698af8"
+  },
+  "sourceForwardApplicability": {
+    "PBXProjectionOwner": "Original FINAL03 preserves current FirstSave, identifier helper, shared settings and four-extension registrations; no old PR15 PBX transplant.",
+    "cohort": [
+      {
+        "base_and_current_blob": "b0b9f7e9a5b2a085bba7fcbe9c33ce0749f11afd",
+        "original_PR15_blob": "4fa2f39c5fab7689e7ad9f5f20d0839913aadcd0",
+        "original_PR15_bytes": 33752,
+        "original_PR15_sha256": "5551a31c2c67ac32d578677ea62780461403a9a1b94dca6a74449380c29f8f6b",
+        "path": "Source/Otzaria/Reading/MaktabahTorahProviderAdapter.swift"
+      },
+      {
+        "base_and_current_blob": "02690fc3857d03a3b3097860316243b4c0190cb5",
+        "original_PR15_blob": "062aa9b7c8f59d0cb4d7d80358fd30c22c24ab93",
+        "original_PR15_bytes": 19922,
+        "original_PR15_sha256": "8c3e9d5b696009c7ea6d8ca7d2b34877bbf5b54dc5b60713f0f41cd6ddbac1bb",
+        "path": "Tests/OtzariaSharedCorpusTests/OtzariaSharedCorpusTests.swift"
+      },
+      {
+        "base_and_current_blob": "d37ba6b5d9b918e3fa6fc0ccec97a15346622851",
+        "original_PR15_blob": "c03dc993594b14ff7d6746c178440d60cc1d007a",
+        "original_PR15_bytes": 7156,
+        "original_PR15_sha256": "00a17f45649db1b8704fb1e442177796e740f707c3fa11fd8a8490a5e9f61ac5",
+        "path": "Source/Otzaria/SharedCorpus/OtzariaCorpusProvider.swift"
+      },
+      {
+        "base_and_current_blob": "30acf466560bc27f7934a20a2c0c194f046dedef",
+        "original_PR15_blob": "004d37ceaf9885eb7065bb14eac193ebe8aac275",
+        "original_PR15_bytes": 52589,
+        "original_PR15_sha256": "f606e0687c9d7a26d4d982bfc80be2ca4bb5801c821eab610283954682c5a6e2",
+        "path": "Source/Features/Reader/iOS/iOSReaderWorkspaceView.swift"
+      },
+      {
+        "base_and_current_blob": "db869d5b8bed2c87664f299b76c34965bd4e2b37",
+        "original_PR15_blob": "1c4117f16b2c02294e70661af12ab3b10df74ed2",
+        "original_PR15_bytes": 43601,
+        "original_PR15_sha256": "38eab97137de62e29354a168ff606e2a69d72bd8b4f8416075aaa98c7679edeb",
+        "path": "Source/Otzaria/Reading/OtzariaReaderSourcesInspectorHost.swift"
+      },
+      {
+        "base_and_current_blob": "53cf9d8d1d4781adebda280da57f20cafe4f2878",
+        "original_PR15_blob": "4ce213712cbb3af0f55ca82af7e1d60d18b281a7",
+        "original_PR15_bytes": 71592,
+        "original_PR15_sha256": "80db3f80ea6cea9b4c7469a0c20abef75b3aa0f36d4127d75a1601f24dae2a3f",
+        "path": "Source/Otzaria/Reading/MaktabahTorahInspectorAdapter.swift"
+      }
+    ],
+    "currentRootPackageAndLockOnlyNeedExactRevisionLiteral": true,
+    "productFilesModifiedByThisLeaf": [],
+    "seventhOriginalDocumentation": "docs/unified-ai-torah-20261202/SEARCH_STATUS_ADOPTION.md is absent at currente78; originalPR15 blob487e10c0e157e8668e86b9999a17315ce2c8cd18",
+    "sixCurrentFilesExactlyEqualPR15MergeBase": true
+  },
+  "sourceReviewReference": {
+    "bytes": 18351,
+    "canonical": "/mnt/development/projects/evidence/otz-pro03-pr15-sdk-coherence-20261204/attempt01/payload/REVIEW.json",
+    "exactOriginalBlobs": true,
+    "originalCohortCount": 7,
+    "sha256": "aee545f6c6f46bcbb81d2a6b7ec6dc8f4a84b00ba74f15ec97c3bc46f565102f"
+  },
+  "verifier": {
+    "full_project_preflight": "NOT_RUN_ON_FUTURE_COMPOSED_CANDIDATE",
+    "inverse_exact_original": true,
+    "new_bytes": 13669,
+    "new_git_blob": "1311867b6994a730a2f9eb9bd731198b1f6bfe35",
+    "new_sha256": "b897abd0709d1b1b5b9f07efe89a6c312a1ef6eae84f33f803309481d7c22ec0",
+    "patch": "--- a/Scripts/CI/verify-otzaria-xcode-project.py\n+++ b/Scripts/CI/verify-otzaria-xcode-project.py\n@@ -176,12 +176,15 @@\n     missing.append('Root SPM app ownership requires the original non-component package graph')\n elif not root_package.is_file() or root_package.is_symlink():\n     missing.append('Root SPM ownership requires the original regular Package.swift')\n-# Both reviewed manifests retain the exact four SPM-only owners: the\n+# These reviewed manifests retain the exact four SPM-only owners: the\n # original 18-source Corpus and the 19-source Corpus with the canonical\n # identifier helper. That helper remains subject to the app-source scan.\n+# The reviewed fc4 successor changes only the Inspector revision literal\n+# from the 19-source manifest; its source ownership remains identical.\n elif hashlib.sha256(root_package.read_bytes()).hexdigest() not in (\n     '8f9ca14cf03ad4790aef8de0d5f7e13bdce5e734e0977e2a7dbc9cbd947ccf69',\n     '3602e7af22324addee21157dc5b8d3915e181aa946e093c9b11d0f68a0a21f24',\n+    'bf1cddbc04fa4e1b803ab22c15be52fc4db805424f18910b29589ca303ab152b',\n ):\n     missing.append('Root SPM ownership changed: re-review Package.swift and the exact source map')\n else:\n",
+    "python_syntax": "PARSED"
+  },
+  "workflowAdmission": {
+    "allOriginalGitBlobBodiesVerified": true,
+    "branch": "otz/pro03-inspector-manifest-admission-20261204",
+    "changedPaths": [
+      "Scripts/CI/verify-otzaria-xcode-project.py",
+      "docs/hq-integration/otz-pro03-inspector-manifest-admission-20261204/REVIEW.json"
+    ],
+    "completeWorkflowCount": 43,
+    "matchingPushWorkflows": [],
+    "pullRequestWouldTrigger": "otzaria-search-gates.yml matches Scripts/CI/** and can enqueue5 self-hosted Mac jobs, including app-link. Branch publication is source-only; a new PR is deferred to the existing coordinated Mac queue. No workflow guard is changed.",
+    "source": "e78ce20372cbbb5564b96a3f4465d4bed10d5b99"
+  }
+}
