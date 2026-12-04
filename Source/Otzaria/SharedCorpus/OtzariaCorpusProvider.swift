@@ -53,7 +53,10 @@ public extension OtzariaCorpusReader {
     }
 
     private func providerRows(_ request: TorahReadRequest) async throws -> OtzariaCorpusRead {
-        guard request.textRequest == TorahTextRequest() else {
+        // This original reader returns only existing base rows. It has no
+        // missing-segment substitution path, so disabling fill preserves the
+        // same projection. Keep the original language admission unchanged.
+        guard request.textRequest.language == TorahTextRequest().language else {
             throw TorahProviderError.capabilityUnavailable(OtzariaCorpusIdentity.providerID)
         }
         let address = try OtzariaCorpusAddress(reference: request.reference)
