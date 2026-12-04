@@ -12,6 +12,9 @@ enum ZayitInstallCapacityPolicy {
         let remainingPart = max(0, largestPart - min(max(0, currentPartialBytes), largestPart))
         // The existing final installation is already reflected in available
         // capacity and promotion is a same-volume rename, not another copy.
-        return extractedBytes + remainingPart + reserveBytes
+        let (required, partOverflow) = extractedBytes.addingReportingOverflow(remainingPart)
+        guard !partOverflow else { return Int64.max }
+        let (withReserve, reserveOverflow) = required.addingReportingOverflow(reserveBytes)
+        return reserveOverflow ? Int64.max : withReserve
     }
 }
