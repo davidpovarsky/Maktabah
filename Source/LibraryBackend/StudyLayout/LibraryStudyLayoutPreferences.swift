@@ -171,6 +171,10 @@ final class LibraryStudyLayoutDefaults {
         var categories: [Record] = []
     }
 
+    private struct VersionEnvelope: Decodable {
+        let version: Int
+    }
+
     init(defaults: UserDefaults = .standard, storageKey: String = "libraryStudyLayout.defaults.v1") {
         self.defaults = defaults
         self.storageKey = storageKey
@@ -189,35 +193,39 @@ final class LibraryStudyLayoutDefaults {
         return (snapshot.global ?? .init()).normalized(for: work)
     }
 
-    func saveGlobal(_ preferences: LibraryStudyLayoutPreferences) {
+    @discardableResult
+    func saveGlobal(_ preferences: LibraryStudyLayoutPreferences) -> Bool {
         var snapshot = read()
         snapshot.global = preferences.preset(includingGroups: false)
-        write(snapshot)
+        return write(snapshot)
     }
 
-    func saveWork(_ preferences: LibraryStudyLayoutPreferences, work: TextLocator) {
+    @discardableResult
+    func saveWork(_ preferences: LibraryStudyLayoutPreferences, work: TextLocator) -> Bool {
         var snapshot = read()
         snapshot.works.removeAll { $0.key == Self.workKey(work) }
         snapshot.works.append(.init(key: Self.workKey(work),
             preferences: preferences.preset(includingGroups: true), updatedAt: Date()))
         snapshot.works = Array(snapshot.works.sorted { $0.updatedAt > $1.updatedAt }.prefix(128))
-        write(snapshot)
+        return write(snapshot)
     }
 
-    func saveCategory(_ preferences: LibraryStudyLayoutPreferences, backend: BackendID, categoryID: Int) {
+    @discardableResult
+    func saveCategory(_ preferences: LibraryStudyLayoutPreferences, backend: BackendID, categoryID: Int) -> Bool {
         var snapshot = read()
         let key = Self.categoryKey(backend, categoryID)
         snapshot.categories.removeAll { $0.key == key }
         snapshot.categories.append(.init(key: key,
             preferences: preferences.preset(includingGroups: false), updatedAt: Date()))
         snapshot.categories = Array(snapshot.categories.sorted { $0.updatedAt > $1.updatedAt }.prefix(64))
-        write(snapshot)
+        return write(snapshot)
     }
 
-    func removeWork(_ work: TextLocator) {
+    @discardableResult
+    func removeWork(_ work: TextLocator) -> Bool {
         var snapshot = read()
         snapshot.works.removeAll { $0.key == Self.workKey(work) }
-        write(snapshot)
+        return write(snapshot)
     }
 
     private static func workKey(_ work: TextLocator) -> String { "\(work.backend.rawValue)|\(work.workKey)" }
@@ -233,10 +241,17 @@ final class LibraryStudyLayoutDefaults {
         cachedSnapshot = value
         return value
     }
-    private func write(_ value: Snapshot) {
-        if let data = try? JSONEncoder().encode(value) {
-            defaults.set(data, forKey: storageKey)
-            cachedSnapshot = value
+    private func write(_ value: Snapshot) -> Bool {
+        // Recheck durable data even when read() returned a cached snapshot.
+        // A future payload may not decode as Snapshot and must survive intact.
+        if let stored = defaults.data(forKey: storageKey),
+           let envelope = try? JSONDecoder().decode(VersionEnvelope.self, from: stored),
+           envelope.version != 1 {
+            return false
         }
+        guard let data = try? JSONEncoder().encode(value) else { return false }
+        defaults.set(data, forKey: storageKey)
+        cachedSnapshot = value
+        return true
     }
 }

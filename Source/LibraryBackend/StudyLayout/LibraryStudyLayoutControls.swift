@@ -125,20 +125,26 @@ struct LibraryStudyLayoutOptions: View {
             Menu(text("Save Defaults", "שמירת ברירות מחדל")) {
                 if let work = viewModel.studyLayoutWorkIdentity {
                     Button(text("For This Book", "לספר הזה")) {
-                        LibraryStudyLayoutDefaults.shared.saveWork(viewModel.studyLayoutPreferences, work: work)
-                        savedMessage = text("Defaults saved for this book.", "ברירות המחדל נשמרו לספר הזה.")
+                        let saved = LibraryStudyLayoutDefaults.shared.saveWork(viewModel.studyLayoutPreferences, work: work)
+                        savedMessage = saved ? text("Defaults saved for this book.", "ברירות המחדל נשמרו לספר הזה.")
+                            : text("Layout defaults could not be saved. Existing preferences were preserved.",
+                                   "לא ניתן לשמור את ברירות המחדל. ההעדפות הקיימות נשמרו.")
                     }
                     if let category = viewModel.currentBook?.catId {
                         Button(text("Layout and Size for This Category", "פריסה וגודל לקטגוריה הזאת")) {
-                            LibraryStudyLayoutDefaults.shared.saveCategory(viewModel.studyLayoutPreferences,
+                            let saved = LibraryStudyLayoutDefaults.shared.saveCategory(viewModel.studyLayoutPreferences,
                                 backend: work.backend, categoryID: category)
-                            savedMessage = text("Layout defaults saved for this category.", "ברירות המחדל של הפריסה נשמרו לקטגוריה הזאת.")
+                            savedMessage = saved ? text("Layout defaults saved for this category.", "ברירות המחדל של הפריסה נשמרו לקטגוריה הזאת.")
+                                : text("Layout defaults could not be saved. Existing preferences were preserved.",
+                                       "לא ניתן לשמור את ברירות המחדל. ההעדפות הקיימות נשמרו.")
                         }
                     }
                 }
                 Button(text("Layout and Size for All Books", "פריסה וגודל לכל הספרים")) {
-                    LibraryStudyLayoutDefaults.shared.saveGlobal(viewModel.studyLayoutPreferences)
-                    savedMessage = text("General layout defaults saved.", "ברירות המחדל הכלליות של הפריסה נשמרו.")
+                    let saved = LibraryStudyLayoutDefaults.shared.saveGlobal(viewModel.studyLayoutPreferences)
+                    savedMessage = saved ? text("General layout defaults saved.", "ברירות המחדל הכלליות של הפריסה נשמרו.")
+                        : text("Layout defaults could not be saved. Existing preferences were preserved.",
+                               "לא ניתן לשמור את ברירות המחדל. ההעדפות הקיימות נשמרו.")
                 }
             }
             .accessibilityIdentifier("reader-study-save-defaults")
