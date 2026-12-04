@@ -1,0 +1,36 @@
+{
+  "allocation": "1221166952710034",
+  "worker_claim": "1221166863249591",
+  "task": "1219848733895424",
+  "project": "1219602719070493",
+  "branch": "otz/completion-reader-navigation-debounce-20261204",
+  "base": "a576da485e8fe9d2a2f8d7fb0572374611eff426",
+  "product": "Source/Features/Reader/macOS/Navigation.swift",
+  "classification": "UPSTREAM_OWNED",
+  "upstream_repository": "bismillah-100/Maktabah",
+  "upstream_ref": "4203de5fd77beb119e5826e039be1a61325f7be0",
+  "upstream_and_base_blob": "9ba1136184f18daa008962f131cc9a52beea3255",
+  "product_delta": "Only move the existing page and part equality guards after their respective existing label assignment and cancellation. Preserve every other original byte, nib, reader model/callers and queue semantics.",
+  "alternative_assessed": "The state and pending jobs are private in the original controller. Replacing the nib/controller or copying its debounce into a wrapper would duplicate original behavior. The two guard moves correct the original callback.",
+  "new_test": "Tests/HQ/reader/ReaderNavigationDebounceControls.py",
+  "ownership": {
+    "physical_root_scan": "217 roots / 24 physical copies, all target blob 9ba113; 166 readable HEAD and 185 index entries unchanged; no scoped process. These facts were joined with actual owner handoffs and current claims, not treated alone as vacancy.",
+    "physical_receipt": "slider-readonly-ownership01.json",
+    "physical_sha256": "2dbde0c72d532109bf4d5e5e78c85480f3c7deb26b55625bc2a49b3ecb41bccf",
+    "exceptions_receipt": "SLIDER-EXCEPTION-RECONCILIATION.json",
+    "exceptions_sha256": "07c17613f20703e415cbf2a3be7d839f60ec128a197d768f4ea9044f5ce8100d",
+    "exceptions": 54,
+    "root_fresh_direct_alias_HB": "2026-12-04 13:02:36 UTC",
+    "root_HB_sha256": "f9085cad77b56e367b33b3de07c3a04f46a91358c014caaf186f7a4b16855523",
+    "original_owner_status": "FINAL02 explicit stopped/PR12 handback; FINAL03 menu-nav handback with current OS/inventory retained; PRO03 SDK/G7 and dirty PRO02 original editor scopes retained. Both current siblings explicitly excluded these paths.",
+    "reconciliation_errors": "Object/metadata/target limits, unrelated repositories and measured stripped projections are retained, not vacancy. An initial read-only origin parser correction was qualified before allocation."
+  },
+  "not_changed": [
+    "Source/UI/macOS/XIB/Base.lproj/Navigation.xib",
+    "Source/Features/Reader/macOS/IbarotTextVC.swift",
+    "Source/Features/Reader/ViewModel/Extensions/Reader+Navigation.swift",
+    "Reader models, database, App lifecycle, shared native/build/release pipelines"
+  ],
+  "acceptance_boundary": "Original AppKit controller/nib/control/Dispatch component only; actual jump-request receiver is declared. No database completion, rendered page, foreground interaction, mounted popover, iOS, full App or old native acceptance.",
+  "rollback": "Revert the two guard moves as a normal source revert if needed; no schema, data or generated product changes."
+}
