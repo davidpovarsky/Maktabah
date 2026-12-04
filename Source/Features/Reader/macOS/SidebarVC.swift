@@ -169,6 +169,10 @@ class SidebarVC: NSViewController {
             traverse(node)
         }
         flatNodes = flat
+        if isFiltering {
+            searchContents(searchField)
+            return
+        }
 
         outlineView.reloadData()
         rebuildLookupCache()
