@@ -1,0 +1,72 @@
+{
+  "actualLocaleIdentifier" : "ar_IL",
+  "boundary" : "Original getter\/models and actual compiled Bundle.main resources only. No UI\/actions\/engines.",
+  "bundleIdentifier" : "org.otz.palettecount.supported.baseline",
+  "bundlePath" : "\/Users\/m1\/validation\/otz-completion-core-search-29cba681\/palette-count-localization\/supported-locales01\/baseline.app",
+  "checks" : [
+    {
+      "actual" : "ar",
+      "expected" : "ar",
+      "name" : "bundle.preferred-language",
+      "passed" : true
+    },
+    {
+      "actual" : "حذف",
+      "expected" : "حذف",
+      "name" : "bundle.existing-delete-key",
+      "passed" : true
+    },
+    {
+      "actual" : "٠ commands",
+      "expected" : "لا أوامر",
+      "name" : "count.0",
+      "passed" : false
+    },
+    {
+      "actual" : "١ commands",
+      "expected" : "أمر واحد",
+      "name" : "count.1",
+      "passed" : false
+    },
+    {
+      "actual" : "٢ commands",
+      "expected" : "أمران",
+      "name" : "count.2",
+      "passed" : false
+    },
+    {
+      "actual" : "٣ commands",
+      "expected" : "٣ أوامر",
+      "name" : "count.3",
+      "passed" : false
+    },
+    {
+      "actual" : "١٢ commands",
+      "expected" : "١٢ أمرًا",
+      "name" : "count.12",
+      "passed" : false
+    },
+    {
+      "actual" : "١٠٠ commands",
+      "expected" : "١٠٠ أمر",
+      "name" : "count.100",
+      "passed" : false
+    }
+  ],
+  "failed" : 6,
+  "language" : "ar",
+  "numberFormatterLocale" : "ar_IL",
+  "numeralOracle" : {
+    "0" : "٠",
+    "1" : "١",
+    "2" : "٢",
+    "3" : "٣",
+    "12" : "١٢",
+    "100" : "١٠٠"
+  },
+  "passed" : 2,
+  "preferredLocalizations" : [
+    "ar"
+  ],
+  "requestedRegion" : "ar_IL"
+}

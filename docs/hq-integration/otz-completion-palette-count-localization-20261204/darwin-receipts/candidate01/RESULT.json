@@ -1,0 +1,128 @@
+{
+  "phase": "candidate01",
+  "base": "f4ca6f6c44297ae1f196866eb952a071fb4897eb",
+  "qualification": "Original getter and actual compiled Bundle.main resources; no mounted UI/native producer.",
+  "startedAtUnix": 1796373294.1914492,
+  "languages": {
+    "en": {
+      "runtimeRC": 0,
+      "passed": 10,
+      "failed": 0,
+      "preferredLocalizations": [
+        "en"
+      ],
+      "bundlePath": "/Users/m1/validation/otz-completion-core-search-29cba681/palette-count-localization/candidate01/PaletteCountProbe.app",
+      "failedChecks": []
+    },
+    "he": {
+      "runtimeRC": 0,
+      "passed": 10,
+      "failed": 0,
+      "preferredLocalizations": [
+        "he"
+      ],
+      "bundlePath": "/Users/m1/validation/otz-completion-core-search-29cba681/palette-count-localization/candidate01/PaletteCountProbe.app",
+      "failedChecks": []
+    }
+  },
+  "commands": [
+    {
+      "name": "swift-version",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "--version"
+      ],
+      "exit": 0,
+      "seconds": 0.340384
+    },
+    {
+      "name": "resources",
+      "command": [
+        "xcrun",
+        "xcstringstool",
+        "compile",
+        "/Users/m1/validation/otz-completion-core-search-29cba681/palette-count-localization/candidate01/inputs/Source/Localizable.xcstrings",
+        "--output-directory",
+        "/Users/m1/validation/otz-completion-core-search-29cba681/palette-count-localization/candidate01/PaletteCountProbe.app/Contents/Resources"
+      ],
+      "exit": 0,
+      "seconds": 0.126424
+    },
+    {
+      "name": "compile",
+      "command": [
+        "/usr/bin/nice",
+        "-n",
+        "10",
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-parse-as-library",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-warnings-as-errors",
+        "-j",
+        "1",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+        "-target",
+        "arm64-apple-macos15.0",
+        "-module-cache-path",
+        "/Users/m1/validation/otz-completion-core-search-29cba681/palette-count-localization/candidate01/module-cache",
+        "/Users/m1/validation/otz-completion-core-search-29cba681/palette-count-localization/candidate01/inputs/Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Model/Command.swift",
+        "/Users/m1/validation/otz-completion-core-search-29cba681/palette-count-localization/candidate01/inputs/Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Model/CommandShortcut.swift",
+        "/Users/m1/validation/otz-completion-core-search-29cba681/palette-count-localization/candidate01/inputs/Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Search/CommandPaletteResults.swift",
+        "/Users/m1/validation/otz-completion-core-search-29cba681/palette-count-localization/candidate01/inputs/Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Search/CommandPaletteSelection.swift",
+        "/Users/m1/validation/otz-completion-core-search-29cba681/palette-count-localization/candidate01/inputs/Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Search/FuzzyMatcher.swift",
+        "/Users/m1/validation/otz-completion-core-search-29cba681/palette-count-localization/candidate01/PaletteCountProbe.swift",
+        "-o",
+        "/Users/m1/validation/otz-completion-core-search-29cba681/palette-count-localization/candidate01/PaletteCountProbe.app/Contents/MacOS/PaletteCountProbe"
+      ],
+      "exit": 0,
+      "seconds": 5.965521
+    },
+    {
+      "name": "run-en",
+      "command": [
+        "/Users/m1/validation/otz-completion-core-search-29cba681/palette-count-localization/candidate01/PaletteCountProbe.app/Contents/MacOS/PaletteCountProbe",
+        "--fixture-language",
+        "en",
+        "-AppleLanguages",
+        "(en)",
+        "-AppleLocale",
+        "en_US"
+      ],
+      "exit": 0,
+      "seconds": 0.23316
+    },
+    {
+      "name": "run-he",
+      "command": [
+        "/Users/m1/validation/otz-completion-core-search-29cba681/palette-count-localization/candidate01/PaletteCountProbe.app/Contents/MacOS/PaletteCountProbe",
+        "--fixture-language",
+        "he",
+        "-AppleLanguages",
+        "(he)",
+        "-AppleLocale",
+        "he_IL"
+      ],
+      "exit": 0,
+      "seconds": 0.017487
+    }
+  ],
+  "getter": {
+    "line": 263,
+    "text": "    private var countLabel: String {\n        let count = Set(selection.rows.compactMap { $0.item?.command.id }).count\n        return String(localized: \"\\(count) commands\", comment: \"Number of distinct commands shown in the command palette.\")\n    }",
+    "sha256": "2fe008e2d9e1a28b3c6e50d873678f42b663baf03cd25c9f910399ee50a99b9c"
+  },
+  "harnessSHA256": "87d6d1bc1d30d0d979308349a3984a8635ba1542afcde3f166032f5468f60f53",
+  "swiftVersionRC": 0,
+  "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+  "resourceCompileRC": 0,
+  "compileRC": 0,
+  "binarySHA256": "a9b89db7a016003335c6ae9863527f2d2a9d38f1411a55ce6465b7852051e2f6",
+  "passed": 20,
+  "failed": 0,
+  "inputHashesUnchanged": true,
+  "durationSeconds": 6.69545,
+  "harnessRC": 0
+}

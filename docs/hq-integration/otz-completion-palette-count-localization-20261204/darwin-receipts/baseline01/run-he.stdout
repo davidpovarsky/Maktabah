@@ -1,0 +1,79 @@
+{
+  "availableLocalizations" : [
+    "he",
+    "ar",
+    "en",
+    "id"
+  ],
+  "boundary" : "Original getter + original selection\/command values + real Bundle.main catalog. No mounted UI\/actions\/recents.",
+  "bundleIdentifier" : "org.otz.palettecount.baseline01",
+  "bundlePath" : "\/Users\/m1\/validation\/otz-completion-core-search-29cba681\/palette-count-localization\/baseline01\/PaletteCountProbe.app",
+  "checks" : [
+    {
+      "actual" : "he",
+      "expected" : "he",
+      "name" : "bundle.preferred-language",
+      "passed" : true
+    },
+    {
+      "actual" : "לוח הפקודות",
+      "expected" : "לוח הפקודות",
+      "name" : "bundle.existing-catalog-key",
+      "passed" : true
+    },
+    {
+      "actual" : "0 commands",
+      "expected" : "0 פקודות",
+      "name" : "count.empty",
+      "passed" : false
+    },
+    {
+      "actual" : "0 commands",
+      "expected" : "0 פקודות",
+      "name" : "count.headers-only",
+      "passed" : false
+    },
+    {
+      "actual" : "1 command",
+      "expected" : "פקודה אחת",
+      "name" : "count.one",
+      "passed" : false
+    },
+    {
+      "actual" : "2 commands",
+      "expected" : "שתי פקודות",
+      "name" : "count.two",
+      "passed" : false
+    },
+    {
+      "actual" : "12 commands",
+      "expected" : "12 פקודות",
+      "name" : "count.many",
+      "passed" : false
+    },
+    {
+      "actual" : "1 command",
+      "expected" : "פקודה אחת",
+      "name" : "count.duplicate-one",
+      "passed" : false
+    },
+    {
+      "actual" : "2 commands",
+      "expected" : "שתי פקודות",
+      "name" : "count.duplicate-two",
+      "passed" : false
+    },
+    {
+      "actual" : "3 commands",
+      "expected" : "3 פקודות",
+      "name" : "count.unicode-and-headers",
+      "passed" : false
+    }
+  ],
+  "failed" : 8,
+  "language" : "he",
+  "passed" : 2,
+  "preferredLocalizations" : [
+    "he"
+  ]
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Model/Command.swift",
+    "sha256": "6af64c0cb3b9a6899ad6f257beaa782b014ca28dc813036bb1d738ee93b1015b",
+    "bytes": 3265
+  },
+  {
+    "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Model/CommandShortcut.swift",
+    "sha256": "4fdccf403c5b47f24cbe1ac236c4fa42a23ea935d9fcbceb54cde713002bd959",
+    "bytes": 8352
+  },
+  {
+    "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Search/CommandPaletteResults.swift",
+    "sha256": "e6eed3a0e583f7fa44896345e184263be92837412f2c3c438dcffb7864aa7966",
+    "bytes": 7427
+  },
+  {
+    "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Search/CommandPaletteSelection.swift",
+    "sha256": "90aa8205d15691f97fcb34d8c6690589762d90c7ed27795902c41a1b09613010",
+    "bytes": 3809
+  },
+  {
+    "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Search/FuzzyMatcher.swift",
+    "sha256": "e1f0531cdc193206982dba04da92af4e9ce43274b3d9255084aa370f34a298cc",
+    "bytes": 7231
+  },
+  {
+    "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Views/CommandPaletteView.swift",
+    "sha256": "ea50b43a349cc44e5f69331677a42ccc5cbd2361dc0061b8b0fe36e80b79a665",
+    "bytes": 21660
+  },
+  {
+    "path": "Source/Localizable.xcstrings",
+    "sha256": "c2d60447237306440274314406c9299af5ff7ce7754f182804169d2ea3e42853",
+    "bytes": 429774
+  },
+  {
+    "path": "Tests/HQ/search/CommandPaletteCountLocalizationTests.py",
+    "sha256": "1003e31af80d74538d88146b29899eb68d59ce182490157cb3328114353af6d6",
+    "bytes": 13636
+  },
+  {
+    "path": "Tests/HQ/search/CommandPaletteCountSupportedLocaleTests.py",
+    "sha256": "e9d4242ea575d9b5d17dd1f341f20b44a0dd3764b27962befa36ebd928497b20",
+    "bytes": 15777
+  },
+  {
+    "path": "baseline/Localizable.xcstrings",
+    "sha256": "7e73631add3f50a8f5706421e0caeb342a67e845397e6829e1d4dfb0b72fb5e4",
+    "bytes": 428343
+  }
+]

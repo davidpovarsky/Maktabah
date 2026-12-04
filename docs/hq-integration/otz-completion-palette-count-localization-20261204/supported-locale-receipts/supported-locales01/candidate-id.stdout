@@ -1,0 +1,72 @@
+{
+  "actualLocaleIdentifier" : "id_ID",
+  "boundary" : "Original getter\/models and actual compiled Bundle.main resources only. No UI\/actions\/engines.",
+  "bundleIdentifier" : "org.otz.palettecount.supported.candidate",
+  "bundlePath" : "\/Users\/m1\/validation\/otz-completion-core-search-29cba681\/palette-count-localization\/supported-locales01\/candidate.app",
+  "checks" : [
+    {
+      "actual" : "id",
+      "expected" : "id",
+      "name" : "bundle.preferred-language",
+      "passed" : true
+    },
+    {
+      "actual" : "Hapus",
+      "expected" : "Hapus",
+      "name" : "bundle.existing-delete-key",
+      "passed" : true
+    },
+    {
+      "actual" : "0 perintah",
+      "expected" : "0 perintah",
+      "name" : "count.0",
+      "passed" : true
+    },
+    {
+      "actual" : "1 perintah",
+      "expected" : "1 perintah",
+      "name" : "count.1",
+      "passed" : true
+    },
+    {
+      "actual" : "2 perintah",
+      "expected" : "2 perintah",
+      "name" : "count.2",
+      "passed" : true
+    },
+    {
+      "actual" : "3 perintah",
+      "expected" : "3 perintah",
+      "name" : "count.3",
+      "passed" : true
+    },
+    {
+      "actual" : "12 perintah",
+      "expected" : "12 perintah",
+      "name" : "count.12",
+      "passed" : true
+    },
+    {
+      "actual" : "100 perintah",
+      "expected" : "100 perintah",
+      "name" : "count.100",
+      "passed" : true
+    }
+  ],
+  "failed" : 0,
+  "language" : "id",
+  "numberFormatterLocale" : "id_ID",
+  "numeralOracle" : {
+    "0" : "0",
+    "1" : "1",
+    "2" : "2",
+    "3" : "3",
+    "12" : "12",
+    "100" : "100"
+  },
+  "passed" : 8,
+  "preferredLocalizations" : [
+    "id"
+  ],
+  "requestedRegion" : "id_ID"
+}

@@ -1,0 +1,631 @@
+{
+  "base": "f4ca6f6c44297ae1f196866eb952a071fb4897eb",
+  "productPaths": [
+    "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Views/CommandPaletteView.swift",
+    "Source/Localizable.xcstrings"
+  ],
+  "testPaths": [
+    "Tests/HQ/search/CommandPaletteCountLocalizationTests.py",
+    "Tests/HQ/search/CommandPaletteCountSupportedLocaleTests.py"
+  ],
+  "files": [
+    {
+      "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Views/CommandPaletteView.swift",
+      "bytes": 21660,
+      "sha256": "ea50b43a349cc44e5f69331677a42ccc5cbd2361dc0061b8b0fe36e80b79a665",
+      "gitBlob": "2a7d8ccf2a67b46d12c903129ef3fc0398521432"
+    },
+    {
+      "path": "Source/Localizable.xcstrings",
+      "bytes": 429774,
+      "sha256": "c2d60447237306440274314406c9299af5ff7ce7754f182804169d2ea3e42853",
+      "gitBlob": "3c1da6042c181c286e80c660ccedcaab1211aaf3"
+    },
+    {
+      "path": "Tests/HQ/search/CommandPaletteCountLocalizationTests.py",
+      "bytes": 13636,
+      "sha256": "1003e31af80d74538d88146b29899eb68d59ce182490157cb3328114353af6d6",
+      "gitBlob": "f5e1d85b8ba2d10319408eb56effa10f4a369e37"
+    },
+    {
+      "path": "Tests/HQ/search/CommandPaletteCountSupportedLocaleTests.py",
+      "bytes": 15777,
+      "sha256": "e9d4242ea575d9b5d17dd1f341f20b44a0dd3764b27962befa36ebd928497b20",
+      "gitBlob": "1f1439eee78b63ddd55d27f8f1677cbbd504fc7e"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/FINAL-INPUTS.json",
+      "bytes": 2431,
+      "sha256": "c3b7b9ec5808db881d3b09886974e60d9559e2fce6edf12427cb7e8b5899a411",
+      "gitBlob": "8e7bd4495a544f7f68765a687f00e7fbafde7d00"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/FINAL-PROOF.md",
+      "bytes": 6298,
+      "sha256": "08ba0edd03ea93da10c36adfc9bd01f1e1c02f0d77214d8332aec9e06aac0ae8",
+      "gitBlob": "9b82ce234304d397ffc95068744fe867c28d9735"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/FINAL-QUALIFICATION.json",
+      "bytes": 3462,
+      "sha256": "2c9a508103baa2a9e88f3d71354c023b3cb007282d92481bb874519a941a44fd",
+      "gitBlob": "65839451379b1035fce6a84f23ed976761c2c656"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/INITIAL-CATALOG.patch",
+      "bytes": 1676,
+      "sha256": "24652c5535c8c06cc1e9f15c61375b2c0e4050235efe8feb3793f79d1dbaaf05",
+      "gitBlob": "2d62f1adf7313b5e2b921de5038bdd15a1c7521c"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/LOCALE-EXPANSION-CLAIM.json",
+      "bytes": 738,
+      "sha256": "76b22b12d2822418eb62a6b7bf38a7c5a243f6ff32d9866757bca096d127b17c",
+      "gitBlob": "47006520a8d6cc9c36a38107598e6bdbb850ebc7"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/MIRROR-CHECK-ATTEMPT01.json",
+      "bytes": 401,
+      "sha256": "62f8cf7419eebe0faabeff30e3f1dbccc952f7d214099f37924e264693a95165",
+      "gitBlob": "d2299343f0dd267d4423ddecdb5c9e833c0f3b0f"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/PAIR-COMPARISON.json",
+      "bytes": 6022,
+      "sha256": "1c30999b9332cb776e2be76154adce5468140f428e5a8e6d164f0670617df6c7",
+      "gitBlob": "050435f811f4c1ac681a8c4c26db09bfebce1490"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/PROOF.md",
+      "bytes": 5176,
+      "sha256": "102223154c971810ec04ccee99a688327ee4c7154a2162d0d13687a6ada0e0df",
+      "gitBlob": "0e30e188bf46b63d18886c01acba5fd13ead80f4"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/darwin-receipts/RECEIPT-MANIFEST.json",
+      "bytes": 6768,
+      "sha256": "5e327f486d87d01c3b877b21904e87b205884b31293d7cb7a84198c8b966ab47",
+      "gitBlob": "d09998d9b1a0ac786432ccdfde61004a3b1261a9"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/darwin-receipts/TOOLCHAIN-AFTER.json",
+      "bytes": 451,
+      "sha256": "411e3dcd12f90ae3f3876021965c054723fa57da5a991d435687162d15a368cb",
+      "gitBlob": "a2ca7a11fa94772039ba5ff8ee4ff186140f7375"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/darwin-receipts/baseline01/COMPILE-COMMAND.json",
+      "bytes": 1875,
+      "sha256": "faf129b1b6e189a4588ceaa2530e16261ebac58a57805935c4d677a33ac45021",
+      "gitBlob": "4d757f1dee5bea492c802647abb76f3930db1fb0"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/darwin-receipts/baseline01/INPUTS.json",
+      "bytes": 1687,
+      "sha256": "b7f5779138a87a9a3112f4a330793d2cdd4397f15fad5d23952944129cec14ab",
+      "gitBlob": "1361ff90fa2774e666d02cf5c0724c2f256e62a6"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/darwin-receipts/baseline01/PaletteCountProbe.app/Contents/Info.plist",
+      "bytes": 511,
+      "sha256": "0d3828df8375be25d30d0ea1f5bcc3f48c9b9952276c7b3f7693c9cf524f5228",
+      "gitBlob": "ae15d0121e549e13326304123ceaf31ebdefdc76"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/darwin-receipts/baseline01/PaletteCountProbe.swift",
+      "bytes": 4612,
+      "sha256": "5ed79db8919d7aa732c66ddf6a5555b32ddc2a0cdfab65ed80369cd38ad7a3d8",
+      "gitBlob": "32d23e8077384c922a780f7d840428f2a471e8de"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/darwin-receipts/baseline01/RESOURCES.json",
+      "bytes": 619,
+      "sha256": "36f4f2d2b38b8baff59828b08394b12d6d361c9326d443808d781ce4d78c69e4",
+      "gitBlob": "8eeb063241f86f10db453671d59400a18f967a69"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/darwin-receipts/baseline01/RESULT.json",
+      "bytes": 5537,
+      "sha256": "eea0d28f148c2adac7f2bd6ae56196e894eebc3570cfdf728c32d5920f6ca84a",
+      "gitBlob": "1fd56ca8527d8698f8523ea1c1d634c90d38d472"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/darwin-receipts/baseline01/compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/darwin-receipts/baseline01/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/darwin-receipts/baseline01/resources.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/darwin-receipts/baseline01/resources.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/darwin-receipts/baseline01/run-en.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/darwin-receipts/baseline01/run-en.stdout",
+      "bytes": 1874,
+      "sha256": "fff9b9c8949d284b58beb67878e2e7eef21c738cd76f5e97284fec752e448f3a",
+      "gitBlob": "ec3f919243234c5eac4c7bdccf84e1cef3cf02ef"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/darwin-receipts/baseline01/run-he.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/darwin-receipts/baseline01/run-he.stdout",
+      "bytes": 1943,
+      "sha256": "2b823e05800aea2e5829695fa94d8825be7edd87b24348ce5c52f60245f74818",
+      "gitBlob": "b42574e67c34415bc8efa64054c2359adeb5045b"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/darwin-receipts/baseline01/swift-version.stderr",
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e",
+      "gitBlob": "156c118032d5dbcad7097b0cc1bb24ee84a59d72"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/darwin-receipts/baseline01/swift-version.stdout",
+      "bytes": 98,
+      "sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83",
+      "gitBlob": "1b0f2ac9777e4f29e87fa4b3e03628285366b803"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/darwin-receipts/baseline01-FIT.json",
+      "bytes": 130,
+      "sha256": "9520cd0aadd8576a980c580e819f754da4bdd7e4a3a9d868a1e6db950937cbb5",
+      "gitBlob": "ba8f54eb233c3ccbcd1e16b5586943044351c9dd"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/darwin-receipts/baseline01-LAUNCH.json",
+      "bytes": 991,
+      "sha256": "26e8278106754fe39b569d4a6d785be17377d6824e26bcd71c298aaf6ffd1029",
+      "gitBlob": "c05b8e9160f511d539e03cf82a4ada63fff10a36"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/darwin-receipts/baseline01-WRAPPER.json",
+      "bytes": 757,
+      "sha256": "897c99ff4842cf52ea08e75e9c7e04c5fc1dd284c7ec08d4c383047046eb9bfd",
+      "gitBlob": "d53b23e7899c24558af1cca84bc459a3939ae20d"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/darwin-receipts/baseline01-launcher.py",
+      "bytes": 994,
+      "sha256": "a4c8bd58af968c1b2811d00174f41798e20d8a21dcf007fa1bab09027c2b3c9e",
+      "gitBlob": "098194edbec6c57565b7b2181abd9aba7d5ceda6"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/darwin-receipts/baseline01-outer.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/darwin-receipts/baseline01-outer.stdout",
+      "bytes": 1305,
+      "sha256": "1f39f7156e97815b8059371daa302374b6044f1db70615102b9e15d10c63fb95",
+      "gitBlob": "76931dce22ce8b42b8d089a7eb0575d0e91a7661"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/darwin-receipts/candidate01/COMPILE-COMMAND.json",
+      "bytes": 1883,
+      "sha256": "6eb066c8556091a2ae771f37190c3c95d7f8950e34b30061d87901f01244fe76",
+      "gitBlob": "76fc7f4b83c5836aa4ccbc4f3de6fd61f576a657"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/darwin-receipts/candidate01/INPUTS.json",
+      "bytes": 1687,
+      "sha256": "e0b36b51a12f702e32cf43ff41a478b7d0bab98f9f901a55ee1acd13ed8484b0",
+      "gitBlob": "d6675ca4ae5c1ed44cae526180ac86f161369640"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/darwin-receipts/candidate01/PaletteCountProbe.app/Contents/Info.plist",
+      "bytes": 512,
+      "sha256": "4cded7420bc09d3f9298efcb8f4988f808afbc67eab9b15957142952ed5c8758",
+      "gitBlob": "53dc8a12dfdae341f7b47a2de0a32def760ed7ce"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/darwin-receipts/candidate01/PaletteCountProbe.swift",
+      "bytes": 4674,
+      "sha256": "87d6d1bc1d30d0d979308349a3984a8635ba1542afcde3f166032f5468f60f53",
+      "gitBlob": "9e7c70d522b533cd4380d1a8869314175d094e93"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/darwin-receipts/candidate01/RESOURCES.json",
+      "bytes": 931,
+      "sha256": "410d3506a45b24fabd34237b35922265eac6196ca41ff98397aa8d56b51de801",
+      "gitBlob": "e0ee1f6eebb109885cc007f626aea57fec836dbb"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/darwin-receipts/candidate01/RESULT.json",
+      "bytes": 5392,
+      "sha256": "4ee448cf7f20aa9d10c6dcef76e54f22e3e96c038804b40405cd30b7032844f6",
+      "gitBlob": "609882a320e69f0923e8cc44f7e2035ae48a41fc"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/darwin-receipts/candidate01/compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/darwin-receipts/candidate01/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/darwin-receipts/candidate01/resources.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/darwin-receipts/candidate01/resources.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/darwin-receipts/candidate01/run-en.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/darwin-receipts/candidate01/run-en.stdout",
+      "bytes": 1876,
+      "sha256": "1a336acbab0636e2ddd9a072bfd52eb8afc9b709ee2a3539cf32372c224d1c0f",
+      "gitBlob": "7a4996117e4b9b67fbadb65d36905ab174d2d344"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/darwin-receipts/candidate01/run-he.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/darwin-receipts/candidate01/run-he.stdout",
+      "bytes": 1988,
+      "sha256": "8d49d7a3ff52c9398afea4f606145aebe19328c60c07ae5df435977c8faa6ba1",
+      "gitBlob": "4c1d59a792ed4749b91908ca997435c131bbb333"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/darwin-receipts/candidate01/swift-version.stderr",
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e",
+      "gitBlob": "156c118032d5dbcad7097b0cc1bb24ee84a59d72"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/darwin-receipts/candidate01/swift-version.stdout",
+      "bytes": 98,
+      "sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83",
+      "gitBlob": "1b0f2ac9777e4f29e87fa4b3e03628285366b803"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/darwin-receipts/candidate01-FIT.json",
+      "bytes": 129,
+      "sha256": "24d285b1f2bbc7bd28c6ae76cebae3c9c45eaabd377a5e06c0f84fc3ac4b09bd",
+      "gitBlob": "26460c95b3242ff264a76a480831555665718a1f"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/darwin-receipts/candidate01-LAUNCH.json",
+      "bytes": 1033,
+      "sha256": "d0fdbd24c16f7254e04c0bff117043b8f585222e29a855512ff42d2d1d3cb6d3",
+      "gitBlob": "4142f864665417f45e8af184e8ee11a897bd4aa5"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/darwin-receipts/candidate01-WRAPPER.json",
+      "bytes": 762,
+      "sha256": "aa00e7b48a147b6423166c0cdb9d45671ee6aad3b0210e580651c7ef02549808",
+      "gitBlob": "b289ef93ee5731147bdcf34f5594820b831896d1"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/darwin-receipts/candidate01-launcher.py",
+      "bytes": 999,
+      "sha256": "c4b59cdb8843fd90749769601861b6c8b31846b0b1203a0a9083f3941d031777",
+      "gitBlob": "19842ed58e95314bea646e761e98eb8eb96cacca"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/darwin-receipts/candidate01-outer.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/darwin-receipts/candidate01-outer.stdout",
+      "bytes": 1159,
+      "sha256": "1e2c350959e7eff4ae8cc9f4ce662e618afbd0585dd036d57c30ac841ebac4d3",
+      "gitBlob": "4968b2bca7ad5c59220de96d83f87cefd46d2ae3"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/fallback-inspection01/RESOURCE-ENTRIES.json",
+      "bytes": 3224,
+      "sha256": "8516702b0bcce74ff4606d16b416f4f699910c6db022b78578d277a49c4e9aa5",
+      "gitBlob": "48db1009fd63194ea170016f427e8ea694b297a8"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/fallback-inspection01/RESULT.json",
+      "bytes": 4614,
+      "sha256": "9acc4e49688e4203f3b6d8fc25c059736f20f867861b52ee9fba76da475874de",
+      "gitBlob": "fcb1fd54419e9a5466796d8f13ce6abbfc13659f"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/fallback-inspection01/baseline01-ar.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/fallback-inspection01/baseline01-ar.stdout",
+      "bytes": 1874,
+      "sha256": "7cc3229bb90ee9769371e1e608931d865d4d162e6e20a08bebb3543f64860540",
+      "gitBlob": "f9d7884b60fc370452a6e7832c0f737b1b593fc8"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/fallback-inspection01/baseline01-id.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/fallback-inspection01/baseline01-id.stdout",
+      "bytes": 1874,
+      "sha256": "b9e8245e07763ff6d7a08e03c7ee4075ce40facf548d2a8cfb141ef5e266b569",
+      "gitBlob": "09438b6ccf456c78de390745eebf3447f1cc8671"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/fallback-inspection01/candidate01-ar.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/fallback-inspection01/candidate01-ar.stdout",
+      "bytes": 1895,
+      "sha256": "6a4a2948a2309a4e7c3bf6a5bc8a42b5271fa203ea07d223acf2c5b0d2d29a93",
+      "gitBlob": "d0ac2e888385a84ba44cf3bf77e406f706f90ec9"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/fallback-inspection01/candidate01-id.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/fallback-inspection01/candidate01-id.stdout",
+      "bytes": 1880,
+      "sha256": "e0db544d3f3e4bd3785aace44134db0250bd763e8ad3231723c648df4035c99f",
+      "gitBlob": "5da9fa88f3f76d2239da13f9f429f90f9066c8a8"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/supported-locale-receipts/supported-locale-RECEIPT-MANIFEST.json",
+      "bytes": 5540,
+      "sha256": "a77e829aa676751564c745967d3a8b1e7c85a0f89961a28eabbbc981835a1a44",
+      "gitBlob": "5c202d42ed3380af1c991f97b8ae3b9e9e61ab47"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/supported-locale-receipts/supported-locales01/INPUTS.json",
+      "bytes": 2028,
+      "sha256": "262947fa5762aaa1822e73113683c9e2473f9a1513423c9ecb3ad4e7c2b344fd",
+      "gitBlob": "28b9b3f2a91d1ed4e1ef86046642f4f148200f8a"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/supported-locale-receipts/supported-locales01/RESULT.json",
+      "bytes": 9259,
+      "sha256": "4aa7aaa5c8df971c839d485e54a1d97bd3f1a63dc3f33a25200bee13be57e2b6",
+      "gitBlob": "a539eece329f7196182a839100d59a8e47bc1564"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/supported-locale-receipts/supported-locales01/SupportedLocaleProbe.swift",
+      "bytes": 4448,
+      "sha256": "c7691ffd04bb7392bbf3289c707b38f309681ffe69b8656456eaab37dc78e3c2",
+      "gitBlob": "69144d2504e25a16c650eb74f9cc32bda4ffa73b"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/supported-locale-receipts/supported-locales01/baseline-RESOURCES.json",
+      "bytes": 931,
+      "sha256": "410d3506a45b24fabd34237b35922265eac6196ca41ff98397aa8d56b51de801",
+      "gitBlob": "e0ee1f6eebb109885cc007f626aea57fec836dbb"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/supported-locale-receipts/supported-locales01/baseline-ar.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/supported-locale-receipts/supported-locales01/baseline-ar.stdout",
+      "bytes": 1737,
+      "sha256": "f3ede666e0ea5151437668446da64617424a3a77de81bde6c84493b45532faea",
+      "gitBlob": "e7edafefef1bd4e9b679a2bf836ea1ead63df89b"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/supported-locale-receipts/supported-locales01/baseline-id.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/supported-locale-receipts/supported-locales01/baseline-id.stdout",
+      "bytes": 1699,
+      "sha256": "bb729a2aeb9f057aeb1b4b7b71f95b0de69a06720bb7ac916aaf13f0727a54cc",
+      "gitBlob": "57adce5b1c5136bf0cd628eae8a6a8a56bcdf399"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/supported-locale-receipts/supported-locales01/baseline-resources.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/supported-locale-receipts/supported-locales01/baseline-resources.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/supported-locale-receipts/supported-locales01/baseline.app/Contents/Info.plist",
+      "bytes": 525,
+      "sha256": "49ba1ecd9f880e55576ff8727bbfe1b675ba6558c3cfdb3c75a4dfebbe80d913",
+      "gitBlob": "daa3657c6a108a28e599b4ce1a79d7fa742714b2"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/supported-locale-receipts/supported-locales01/candidate-RESOURCES.json",
+      "bytes": 1243,
+      "sha256": "c38b39b725a7fa25dd0aef2801e60930c8c5d442aea6811a2ad9634df24f243b",
+      "gitBlob": "b56d786c55cb7994e08224f5d427d1e5ef5287e0"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/supported-locale-receipts/supported-locales01/candidate-ar.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/supported-locale-receipts/supported-locales01/candidate-ar.stdout",
+      "bytes": 1742,
+      "sha256": "f0dec52ab516ed1e395c0f952a9ac6a2fa3aaab4fde4f0a086baa95998214077",
+      "gitBlob": "c9d671486c38e25d0aa39097ba69a54d82494856"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/supported-locale-receipts/supported-locales01/candidate-id.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/supported-locale-receipts/supported-locales01/candidate-id.stdout",
+      "bytes": 1695,
+      "sha256": "08345b615ad725e97711233959afa1125520d25eb9ca15c4fccdf16a602bafa5",
+      "gitBlob": "189fce6f9eba155a141d50df95a3ea992708d972"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/supported-locale-receipts/supported-locales01/candidate-resources.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/supported-locale-receipts/supported-locales01/candidate-resources.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/supported-locale-receipts/supported-locales01/candidate.app/Contents/Info.plist",
+      "bytes": 526,
+      "sha256": "4b62dcca4b5ded79653ba8b403577326493908d00cc7eff6b2750dfa502ff11d",
+      "gitBlob": "a4374dcd4a1e62300c09e8940887093b01f6ce3f"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/supported-locale-receipts/supported-locales01/compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/supported-locale-receipts/supported-locales01/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/supported-locale-receipts/supported-locales01/prior-proof/INPUTS.json",
+      "bytes": 1687,
+      "sha256": "e0b36b51a12f702e32cf43ff41a478b7d0bab98f9f901a55ee1acd13ed8484b0",
+      "gitBlob": "d6675ca4ae5c1ed44cae526180ac86f161369640"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/supported-locale-receipts/supported-locales01/prior-proof/LAUNCH.json",
+      "bytes": 1033,
+      "sha256": "d0fdbd24c16f7254e04c0bff117043b8f585222e29a855512ff42d2d1d3cb6d3",
+      "gitBlob": "4142f864665417f45e8af184e8ee11a897bd4aa5"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/supported-locale-receipts/supported-locales01/prior-proof/RESOURCES.json",
+      "bytes": 931,
+      "sha256": "410d3506a45b24fabd34237b35922265eac6196ca41ff98397aa8d56b51de801",
+      "gitBlob": "e0ee1f6eebb109885cc007f626aea57fec836dbb"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/supported-locale-receipts/supported-locales01/prior-proof/RESULT.json",
+      "bytes": 5392,
+      "sha256": "4ee448cf7f20aa9d10c6dcef76e54f22e3e96c038804b40405cd30b7032844f6",
+      "gitBlob": "609882a320e69f0923e8cc44f7e2035ae48a41fc"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/supported-locale-receipts/supported-locales01/swift-version.stderr",
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e",
+      "gitBlob": "156c118032d5dbcad7097b0cc1bb24ee84a59d72"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/supported-locale-receipts/supported-locales01/swift-version.stdout",
+      "bytes": 98,
+      "sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83",
+      "gitBlob": "1b0f2ac9777e4f29e87fa4b3e03628285366b803"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/supported-locale-receipts/supported-locales01-AFTER.json",
+      "bytes": 108,
+      "sha256": "c428f369080d48160a606f3cf5503b93532e968b7085f9a007f9cd3e08935e6b",
+      "gitBlob": "66213016ba21df92894bf46586d50c634da73b9a"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/supported-locale-receipts/supported-locales01-FIT.json",
+      "bytes": 1146,
+      "sha256": "f851337b75c1ce160e8f4591c9494e52c248b486da6196041e0803f221bbc7d8",
+      "gitBlob": "d09abb9cef9c676943dc1f060c0f5454fbba12c8"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/supported-locale-receipts/supported-locales01-LAUNCH.json",
+      "bytes": 2462,
+      "sha256": "cf5cdfc158535dc3fd04e1b758859469617dc4da8cfbbe99d4c7910ceab8ac5f",
+      "gitBlob": "ab64b286f1410e6dee646a3f6a4a90aab7b7ae16"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/supported-locale-receipts/supported-locales01-WRAPPER.json",
+      "bytes": 1157,
+      "sha256": "7d6dd9515a38f6e91dae6f553351d14aede9dc1d91e87085c82e89359211dfc2",
+      "gitBlob": "9ac10fc853f3632dee779450da5b4045886c0a82"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/supported-locale-receipts/supported-locales01-launcher.py",
+      "bytes": 1387,
+      "sha256": "33ce572e0acc58115842ef56b260f992d888a7f921be944e45ea8ead1f9072e2",
+      "gitBlob": "34f8f4c6b5510660324a4e36bd63d360115fd77b"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/supported-locale-receipts/supported-locales01-outer.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/hq-integration/otz-completion-palette-count-localization-20261204/supported-locale-receipts/supported-locales01-outer.stdout",
+      "bytes": 2940,
+      "sha256": "61b3d58460dd05e6c9f419ff152964c0d6ed2bad47b238fc812fb0c6fe7e220b",
+      "gitBlob": "7773587e74d6c76eb6044ae6409c3a31144a4928"
+    }
+  ]
+}

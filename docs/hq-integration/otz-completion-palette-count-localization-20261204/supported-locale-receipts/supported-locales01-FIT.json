@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-04T08:55:13.838761+00:00",
+  "memoryFreePercent": 37,
+  "diskFreeGiB": 52.819786071777344,
+  "activeCompilers": [],
+  "foreignProcessesPreserved": [
+    "35147 34699   0.0   8912    20:47:26 /Applications/Xcode.app/Contents/Developer/usr/bin/xctest",
+    "51184 47159   0.0   9520       07:00 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild",
+    "51207 47260   0.0  17120       06:57 /Users/m1/Library/Developer/CoreSimulator/Devices/A31B2A9E-14A5-47E3-9767-E519AA7D335B/data/Containers/Bundle/Application/4235165E-DB47-4916-A672-6F66FFD44FE1/LorvexMobileUITests-Runner.app/LorvexMobileUITests-Runner",
+    "51325 47260   0.0 200720       06:49 /Users/m1/Library/Developer/CoreSimulator/Devices/A31B2A9E-14A5-47E3-9767-E519AA7D335B/data/Containers/Bundle/Application/E544FC2F-28A6-4922-9631-5E85895412C8/LorvexMobileApp.app/LorvexMobileApp",
+    "51413 47260   0.0    192       06:45 /Users/m1/Library/Developer/CoreSimulator/Devices/A31B2A9E-14A5-47E3-9767-E519AA7D335B/data/Containers/Bundle/Application/E544FC2F-28A6-4922-9631-5E85895412C8/LorvexMobileApp.app/PlugIns/LorvexWidgets.appex/LorvexWidgets"
+  ]
+}

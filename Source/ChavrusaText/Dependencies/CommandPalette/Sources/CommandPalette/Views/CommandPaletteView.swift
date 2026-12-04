@@ -262,7 +262,7 @@ public struct CommandPaletteView: View {
 
     private var countLabel: String {
         let count = Set(selection.rows.compactMap { $0.item?.command.id }).count
-        return count == 1 ? "1 command" : "\(count) commands"
+        return String(localized: "\(count) commands", comment: "Number of distinct commands shown in the command palette.")
     }
 
     // MARK: - Actions

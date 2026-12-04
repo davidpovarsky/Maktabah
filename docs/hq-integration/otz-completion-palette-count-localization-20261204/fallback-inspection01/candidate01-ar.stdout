@@ -1,0 +1,79 @@
+{
+  "availableLocalizations" : [
+    "he",
+    "ar",
+    "en",
+    "id"
+  ],
+  "boundary" : "Original getter + original selection\/command values + real Bundle.main catalog. No mounted UI\/actions\/recents.",
+  "bundleIdentifier" : "org.otz.palettecount.candidate01",
+  "bundlePath" : "\/Users\/m1\/validation\/otz-completion-core-search-29cba681\/palette-count-localization\/candidate01\/PaletteCountProbe.app",
+  "checks" : [
+    {
+      "actual" : "ar",
+      "expected" : "en",
+      "name" : "bundle.preferred-language",
+      "passed" : false
+    },
+    {
+      "actual" : "Command palette",
+      "expected" : "Command palette",
+      "name" : "bundle.existing-catalog-key",
+      "passed" : true
+    },
+    {
+      "actual" : "٠ commands",
+      "expected" : "0 commands",
+      "name" : "count.empty",
+      "passed" : false
+    },
+    {
+      "actual" : "٠ commands",
+      "expected" : "0 commands",
+      "name" : "count.headers-only",
+      "passed" : false
+    },
+    {
+      "actual" : "١ commands",
+      "expected" : "1 command",
+      "name" : "count.one",
+      "passed" : false
+    },
+    {
+      "actual" : "٢ commands",
+      "expected" : "2 commands",
+      "name" : "count.two",
+      "passed" : false
+    },
+    {
+      "actual" : "١٢ commands",
+      "expected" : "12 commands",
+      "name" : "count.many",
+      "passed" : false
+    },
+    {
+      "actual" : "١ commands",
+      "expected" : "1 command",
+      "name" : "count.duplicate-one",
+      "passed" : false
+    },
+    {
+      "actual" : "٢ commands",
+      "expected" : "2 commands",
+      "name" : "count.duplicate-two",
+      "passed" : false
+    },
+    {
+      "actual" : "٣ commands",
+      "expected" : "3 commands",
+      "name" : "count.unicode-and-headers",
+      "passed" : false
+    }
+  ],
+  "failed" : 9,
+  "language" : "en",
+  "passed" : 1,
+  "preferredLocalizations" : [
+    "ar"
+  ]
+}

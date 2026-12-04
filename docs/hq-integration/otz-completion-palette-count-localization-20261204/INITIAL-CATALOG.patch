@@ -1,0 +1,59 @@
+diff --git a/Source/Localizable.xcstrings b/Source/Localizable.xcstrings
+index 0cb5960..ad249b5 100644
+--- a/Source/Localizable.xcstrings
++++ b/Source/Localizable.xcstrings
+@@ -75,6 +75,54 @@
+         }
+       }
+     },
++    "%lld commands": {
++      "comment": "Number of distinct commands shown in the command palette.",
++      "extractionState": "manual",
++      "localizations": {
++        "en": {
++          "variations": {
++            "plural": {
++              "one": {
++                "stringUnit": {
++                  "state": "translated",
++                  "value": "%lld command"
++                }
++              },
++              "other": {
++                "stringUnit": {
++                  "state": "translated",
++                  "value": "%lld commands"
++                }
++              }
++            }
++          }
++        },
++        "he": {
++          "variations": {
++            "plural": {
++              "one": {
++                "stringUnit": {
++                  "state": "translated",
++                  "value": "פקודה אחת"
++                }
++              },
++              "two": {
++                "stringUnit": {
++                  "state": "translated",
++                  "value": "שתי פקודות"
++                }
++              },
++              "other": {
++                "stringUnit": {
++                  "state": "translated",
++                  "value": "%lld פקודות"
++                }
++              }
++            }
++          }
++        }
++      }
++    },
+     "Shortcut %@": {
+       "comment": "Accessibility label used by the shared CommandPalette package.",
+       "extractionState": "manual",

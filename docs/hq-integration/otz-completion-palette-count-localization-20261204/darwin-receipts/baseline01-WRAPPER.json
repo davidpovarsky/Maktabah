@@ -1,0 +1,18 @@
+{
+  "exit": 1,
+  "seconds": 6.334007978439331,
+  "command": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "/Users/m1/validation/otz-completion-core-search-29cba681/palette-count-localization/baseline-source/Tests/HQ/search/CommandPaletteCountLocalizationTests.py",
+    "--checkout",
+    "/Users/m1/validation/otz-completion-core-search-29cba681/palette-count-localization/baseline-source",
+    "--output",
+    "/Users/m1/validation/otz-completion-core-search-29cba681/palette-count-localization/baseline01",
+    "--phase",
+    "baseline01",
+    "--source-sha",
+    "f4ca6f6c44297ae1f196866eb952a071fb4897eb",
+    "--swiftc",
+    "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "at": "2026-12-04T08:58:21.130773+00:00",
+  "base": "f4ca6f6c44297ae1f196866eb952a071fb4897eb",
+  "preReviewLocalCheckpoint": "b3240c5d698439f3f698dbb6ae79bbb1624b0e2e",
+  "finalCatalogSHA256": "c2d60447237306440274314406c9299af5ff7ce7754f182804169d2ea3e42853",
+  "getterSHA256": "2fe008e2d9e1a28b3c6e50d873678f42b663baf03cd25c9f910399ee50a99b9c",
+  "getterFileSHA256": "ea50b43a349cc44e5f69331677a42ccc5cbd2361dc0061b8b0fe36e80b79a665",
+  "supportedLocaleRunnerSHA256": "e9d4242ea575d9b5d17dd1f341f20b44a0dd3764b27962befa36ebd928497b20",
+  "old818CatalogBytesPreserved": true,
+  "onlyNewKey": "%lld commands",
+  "newKeyLocales": [
+    "en",
+    "he",
+    "ar",
+    "id"
+  ],
+  "arId": {
+    "baselinePassed": 4,
+    "baselineFailed": 12,
+    "candidatePassed": 16,
+    "candidateFailed": 0,
+    "matchedNamedChecks": 16,
+    "singleCompilerBinary": "84b410d8143298f90ab0b721d488dab90e2fdbf23577ae6186162832a1155cb7",
+    "identicalRuntimeBinary": "fa43cc8529137ae3922c106f524c0aa44bcd6f84670a49d1f56de17b6875a813",
+    "allInputsVerifiedAgainstCurrentSource": true
+  },
+  "enHe": {
+    "qualifiedPassed": 20,
+    "reusedNotRerun": true,
+    "sameVerbatimGetter": true,
+    "sameOriginalModelsAndRunner": [
+      "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Model/Command.swift",
+      "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Model/CommandShortcut.swift",
+      "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Search/CommandPaletteResults.swift",
+      "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Search/CommandPaletteSelection.swift",
+      "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Search/FuzzyMatcher.swift",
+      "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Views/CommandPaletteView.swift",
+      "Tests/HQ/search/CommandPaletteCountLocalizationTests.py"
+    ],
+    "sameFourCompiledResources": [
+      {
+        "path": "en.lproj/Localizable.strings",
+        "bytes": 52525,
+        "sha256": "bc87c70dabab966515d25a3f880d9ff5fb46448b4c92f6e2cd67300371e31252"
+      },
+      {
+        "path": "en.lproj/Localizable.stringsdict",
+        "bytes": 591,
+        "sha256": "cebcbfd66ed001ebf52278ca7a3766b15b68d0ca554fd3e2d86f71b07b71d75a"
+      },
+      {
+        "path": "he.lproj/Localizable.strings",
+        "bytes": 72475,
+        "sha256": "d8bc889b254612f81d78780f344b4726ac7cf1a08a53c68c84b7aa5b837eb474"
+      },
+      {
+        "path": "he.lproj/Localizable.stringsdict",
+        "bytes": 658,
+        "sha256": "4b6fe7b629e7e526b6a0870dea07b2f03e095a517ea97dcb83cb0ec5ae4b6741"
+      }
+    ]
+  },
+  "scope": "Original getter and compiled resources only; no mounted UI, action suite, engine, corpus, App/native producer or release acceptance.",
+  "primarySources": [
+    "https://www.unicode.org/cldr/charts/49/supplemental/language_plural_rules.html",
+    "https://developer.apple.com/documentation/xcode/localizing-and-varying-text-with-a-string-catalog"
+  ],
+  "rawResultSHA256": "4aa7aaa5c8df971c839d485e54a1d97bd3f1a63dc3f33a25200bee13be57e2b6",
+  "fallbackObservationSHA256": "9acc4e49688e4203f3b6d8fc25c059736f20f867861b52ee9fba76da475874de",
+  "initialEnHePairSHA256": "1c30999b9332cb776e2be76154adce5468140f428e5a8e6d164f0670617df6c7",
+  "after": {
+    "at": "2026-12-04T08:57:25.110664+00:00",
+    "ownPID": 54922,
+    "ownProcessesAfter": "",
+    "psExit": 1
+  }
+}

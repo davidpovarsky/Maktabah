@@ -1,0 +1,23 @@
+{
+  "scope": "Only ar/id of the existing new %lld commands key; same two product paths; getter stays unchanged; all 818 old entries/raw bytes preserved",
+  "rootApproved": true,
+  "primaryReferences": [
+    "https://www.unicode.org/cldr/charts/49/supplemental/language_plural_rules.html",
+    "https://developer.apple.com/documentation/xcode/localizing-and-varying-text-with-a-string-catalog"
+  ],
+  "categories": {
+    "ar": [
+      "zero",
+      "one",
+      "two",
+      "few",
+      "many",
+      "other"
+    ],
+    "id": [
+      "other"
+    ]
+  },
+  "proofPlan": "One identical binary for two compiled catalog bundles, ar/id 0/1/2/3/12/100; reuse original en/he 20 via exact resources/getter/models",
+  "asana": "1221160576503111"
+}
