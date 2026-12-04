@@ -236,6 +236,11 @@ enum OtzariaSearchArtifactPolicy {
         guard manifest.formatVersion == OtzariaSearchArtifactManifest.currentFormatVersion else {
             throw OtzariaSearchArtifactError.incompatible("manifest format \(manifest.formatVersion)")
         }
+        // The identity names one workspace directory; cleanup removes that directory.
+        guard validateSafeRelativePath(manifest.artifactIdentity),
+              !manifest.artifactIdentity.contains("/") else {
+            throw OtzariaSearchArtifactError.malformedManifest("invalid artifact identity")
+        }
         guard manifest.effectiveProfileID == database.effectiveProfileID,
               manifest.effectiveProfileVersion == database.effectiveProfileVersion,
               OtzariaDataProfileCompatibility.matchesActiveProfile(
