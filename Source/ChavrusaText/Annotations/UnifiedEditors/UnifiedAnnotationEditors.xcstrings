@@ -500,13 +500,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The save committed, but this editor no longer owns the note. Your draft remains open."
+            "value": "The note was saved, but this editor could not load the saved version. Your draft remains open."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "השמירה הושלמה, אך העורך הזה כבר אינו מורשה לגשת להערה. הטיוטה שלך נשארת פתוחה."
+            "value": "ההערה נשמרה, אך העורך לא הצליח לטעון את הגרסה השמורה. הטיוטה שלך נשארת פתוחה."
           }
         }
       }
