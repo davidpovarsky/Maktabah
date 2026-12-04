@@ -1,0 +1,40 @@
+{
+  "base": "b0bd0d4b260e9b7bb5333f0ce98fa5f1f7b68a43",
+  "maintained_upstream": {
+    "repository": "bismillah-100/Maktabah",
+    "observed_head": "4203de5fd77beb119e5826e039be1a61325f7be0",
+    "helper_preimage_sha256": "9e9863d24fb645561e955aa275e7355842d76ad051fb1562cdb8be8afb3799ec",
+    "helper_blob": "e764570d667d393b60b4427fce1663c0567a899e",
+    "last_original_helper_commit": "2a8a751b28625a81c515b523f8940b8d1af000e6",
+    "introduction": "e97fda9cbb0023f155336879cffddf3a37c5bf73",
+    "classification": "Original maintained helper, current application preimage byte-identical; minimal downstream cancellation correction."
+  },
+  "actual_caller": {
+    "path": "Source/Features/Library/Database/LibraryDataManager.swift",
+    "blob": "a13d4b87509430a878b20c85d062e784b2dcf870",
+    "sha256": "05653a3a9e7f86bd0825f65961afe39f8e34d54e5ff137317d14504b788dfa17",
+    "members": [
+      "performSearch",
+      "makeSearchEngineCallbacks"
+    ],
+    "contract": "Original legacy table scanner appends complete SearchResultItem and explicitly flushes on completion; original generic and Otzaria adapter routes return earlier; no caller edits or execution claim."
+  },
+  "allocation": {
+    "asana_project": "1219602719070493",
+    "global_search_task": "1220546245946205",
+    "story": "1221179485115522",
+    "root_allocation_sha256": "be54d7f28dd86eb62ec0dbf7f9b0178fd2f79ff7bb0543fb29cd9f297cb00a5f",
+    "root_baseline_go_sha256": "d29952260d24c26794afc4bbe20dc9914b563d75e4ce89b348c60f09d8a7b8e5",
+    "root_frozen_runner_review_sha256": "136aaa113aedf93396eabcea2982beef1d07e683db4d93fb4486526b12c901e6",
+    "independent_source_only_peer_sha256": "c35a6957ed1811490c0b591f825c8871e3560e2ae2965e74f2a851e59efdfc90"
+  },
+  "ownership": {
+    "proposal_sha256": "b84ebc9f747a1ff61a5e3ee71524a3d782d081fdc3437d6fdc0c9c37a0844d05",
+    "initial_805_context_scan_sha256": "67f35455b604957f5f7807a126e23eedf03f43d39488971cc4f9f4d4eb14c15c",
+    "final_39_root_delta_sha256": "ac676433f17f6017e8d039fe1b11b70c19747a34f71301e5830e0120e5482471",
+    "final_direct_hb_sha256": "b400737977b9e259bbbef0e92976ca21a3feebe44b3bdea20186b65595cece57",
+    "final_asana_public_ref_sha256": "6c949cc7333842e806be2bcb4621ea64c8db0732ba95efead2c0db631f15ea80",
+    "coverage": "Final scoped join included current806 context inventory,118 common refs,39 relevant original-owner/physical/stripped/new roots; nine stripped states and original active claims preserved, not treated as vacancy. Original engine/SQLite/SDK/native/corpus owners remain protected."
+  },
+  "native_scope": "Only the qualified original Task/Mutex buffer component described in PAIR; original application/native/engine campaigns not replayed."
+}

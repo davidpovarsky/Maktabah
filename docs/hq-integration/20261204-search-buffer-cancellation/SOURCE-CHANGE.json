@@ -1,0 +1,22 @@
+{
+  "at": "2026-12-04T19:04:08.652615+00:00",
+  "before_sha256": "9e9863d24fb645561e955aa275e7355842d76ad051fb1562cdb8be8afb3799ec",
+  "after_sha256": "a03774efd73700c42ec967c6a6f7c83bf361199dfc2eae825290a1f78b67fa76",
+  "whole_inverse_exact": true,
+  "product_only": "Source/Features/Search/Models/SearchResultBuffer.swift",
+  "runner_unchanged": "4fc8100183111bfa92b6a54b9e76c82337e7d4ec108aba1776c62b4f5e62c989",
+  "native_baseline": {
+    "product": [
+      43,
+      8
+    ],
+    "qualification": [
+      16,
+      0
+    ],
+    "result_sha256": "00a29593c0997e87f371d31b71f276999938d27329e1f35836e5d07f9570b162"
+  },
+  "scope": "Cancelled sleep returns; timer-only cancellation guard under existing Mutex; public manual flush bypasses cancellation gate; original drain/callback unchanged.",
+  "unified_diff": "--- a/Source/Features/Search/Models/SearchResultBuffer.swift\n+++ b/Source/Features/Search/Models/SearchResultBuffer.swift\n@@ -55,8 +55,12 @@\n                 let delay = elapsed < minFlushInterval ? (minFlushInterval - elapsed) : flushInterval\n                 s.flushTimer = Task { [weak self] in\n                     guard let self else { return }\n-                    try? await Task.sleep(for: delay)\n-                    flush()\n+                    do {\n+                        try await Task.sleep(for: delay)\n+                    } catch {\n+                        return\n+                    }\n+                    flush(checkCancellation: true)\n                 }\n             }\n         }\n@@ -67,10 +71,15 @@\n     }\n \n     func flush() {\n+        flush(checkCancellation: false)\n+    }\n+\n+    private func flush(checkCancellation: Bool) {\n         var toFlush: [SearchResultItem]?\n         let now = ContinuousClock.now\n \n         state.withLock { s in\n+            guard !checkCancellation || !Task.isCancelled else { return }\n             s.flushTimer?.cancel()\n             s.flushTimer = nil\n             if !s.items.isEmpty {\n",
+  "unified_diff_sha256": "209913398e4146830935cbc6965da154327cc49937db599d89f1c158c101e410"
+}

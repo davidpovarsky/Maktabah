@@ -55,8 +55,12 @@ final class SearchResultBuffer: Sendable {
                 let delay = elapsed < minFlushInterval ? (minFlushInterval - elapsed) : flushInterval
                 s.flushTimer = Task { [weak self] in
                     guard let self else { return }
-                    try? await Task.sleep(for: delay)
-                    flush()
+                    do {
+                        try await Task.sleep(for: delay)
+                    } catch {
+                        return
+                    }
+                    flush(checkCancellation: true)
                 }
             }
         }
@@ -67,10 +71,15 @@ final class SearchResultBuffer: Sendable {
     }
 
     func flush() {
+        flush(checkCancellation: false)
+    }
+
+    private func flush(checkCancellation: Bool) {
         var toFlush: [SearchResultItem]?
         let now = ContinuousClock.now
 
         state.withLock { s in
+            guard !checkCancellation || !Task.isCancelled else { return }
             s.flushTimer?.cancel()
             s.flushTimer = nil
             if !s.items.isEmpty {
