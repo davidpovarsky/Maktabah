@@ -1,0 +1,125 @@
+{
+  "base": "d7f79404e0294968d2ffaff3143177ca6c9562b0",
+  "branch": "otz/completion-snippet-entities-20261204",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "init",
+        "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-snippet-entities-20261204"
+      ],
+      "exit": 0,
+      "stdout": "Initialized empty Git repository in /mnt/development/projects/agent-workspaces/Maktabah-otz-completion-snippet-entities-20261204/.git/\n",
+      "stderr": "hint: Using 'master' as the name for the initial branch. This default branch name\nhint: is subject to change. To configure the initial branch name to use in all\nhint: of your new repositories, which will suppress this warning, call:\nhint: \nhint: \tgit config --global init.defaultBranch <name>\nhint: \nhint: Names commonly chosen instead of 'master' are 'main', 'trunk' and\nhint: 'development'. The just-created branch can be renamed via this command:\nhint: \nhint: \tgit branch -m <name>\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-snippet-entities-20261204",
+        "remote",
+        "add",
+        "origin",
+        "https://github.com/davidpovarsky/Maktabah.git"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-snippet-entities-20261204",
+        "config",
+        "remote.origin.promisor",
+        "true"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-snippet-entities-20261204",
+        "config",
+        "remote.origin.partialclonefilter",
+        "blob:none"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-snippet-entities-20261204",
+        "fetch",
+        "--depth",
+        "1",
+        "--filter=blob:none",
+        "--no-tags",
+        "origin",
+        "d7f79404e0294968d2ffaff3143177ca6c9562b0"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "From https://github.com/davidpovarsky/Maktabah\n * branch            d7f79404e0294968d2ffaff3143177ca6c9562b0 -> FETCH_HEAD\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-snippet-entities-20261204",
+        "config",
+        "core.sparseCheckout",
+        "true"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-snippet-entities-20261204",
+        "switch",
+        "-c",
+        "otz/completion-snippet-entities-20261204",
+        "d7f79404e0294968d2ffaff3143177ca6c9562b0"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Switched to a new branch 'otz/completion-snippet-entities-20261204'\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-snippet-entities-20261204",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "d7f79404e0294968d2ffaff3143177ca6c9562b0\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-snippet-entities-20261204",
+        "status",
+        "--porcelain=v2",
+        "--branch"
+      ],
+      "exit": 0,
+      "stdout": "# branch.oid d7f79404e0294968d2ffaff3143177ca6c9562b0\n# branch.head otz/completion-snippet-entities-20261204\n",
+      "stderr": ""
+    }
+  ]
+}

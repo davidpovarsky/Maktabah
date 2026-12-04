@@ -1,0 +1,506 @@
+{
+  "schema": 1,
+  "at": "2026-12-04T17:38:11.311504+00:00",
+  "base": "d7f79404e0294968d2ffaff3143177ca6c9562b0",
+  "branch": "otz/completion-snippet-entities-20261204",
+  "product": "Source/LibraryBackend/MaktabahSearchSnippetFormatter.swift",
+  "runner": "Tests/HQ/search/MaktabahSnippetEntityTests.py",
+  "runnerSHA256": "71cc19b4c83c5b66fa4433ab78d21faeca456cd3de3025caec3ef1db110dca85",
+  "rawArchiveSHA256": "c7599b5411f294e68fe270c474f4164b1637fcfc0c42ebd797ff44dd1f79484b",
+  "rawArchiveBytes": 173636,
+  "rawFiles": 58,
+  "archiveMembers": 59,
+  "rawIndexSHA256": "c9ebebb374d01d375c565807406caf55934b6fc17e725aedf6a24c8a84146507",
+  "allRawArchiveAndSourceBytesVerified": true,
+  "expectedInventory": {
+    "product": [
+      "decode.empty",
+      "decode.plain",
+      "decode.unicode-plain",
+      "decode.quot",
+      "decode.apos",
+      "decode.decimal-apostrophe",
+      "decode.less",
+      "decode.greater",
+      "decode.nbsp-original-space",
+      "decode.amp",
+      "decode.named-adjacent",
+      "decode.decimal-ascii",
+      "decode.decimal-leading-zero",
+      "decode.decimal-hebrew",
+      "decode.decimal-arabic",
+      "decode.decimal-nonbmp",
+      "decode.hex-ascii",
+      "decode.hex-lower-digits",
+      "decode.hex-upper-digits",
+      "decode.hex-leading-zero",
+      "decode.hex-nonbmp",
+      "decode.decimal-nul",
+      "decode.hex-nul",
+      "decode.control-original-policy",
+      "decode.noncharacter-original-policy",
+      "decode.maximum-scalar",
+      "decode.maximum-scalar-hex",
+      "decode.first-surrogate",
+      "decode.last-surrogate",
+      "decode.above-scalar",
+      "decode.above-scalar-hex",
+      "decode.uint32-max-invalid",
+      "decode.uint32-overflow",
+      "decode.hex-overflow",
+      "decode.negative",
+      "decode.plus",
+      "decode.empty-numeric",
+      "decode.non-ascii-digits",
+      "decode.uppercase-x",
+      "decode.uppercase-name",
+      "decode.unknown-name",
+      "decode.missing-semicolon",
+      "decode.invalid-hex",
+      "decode.embedded-space",
+      "decode.named-escaped-name",
+      "decode.named-escaped-amp",
+      "decode.named-escaped-decimal",
+      "decode.named-escaped-hex",
+      "decode.decimal-escaped-hex",
+      "decode.two-level-chain",
+      "decode.decimal-escaped-decimal",
+      "decode.hex-escaped-decimal",
+      "decode.hex-escaped-hex",
+      "decode.escaped-quote39",
+      "decode.escaped-newline",
+      "decode.escaped-nul",
+      "decode.escaped-invalid-scalar",
+      "decode.escaped-valid-neighbor",
+      "decode.mixed-decimal-hex",
+      "decode.utf16-prefix-and-suffix",
+      "decode.multiple-original-ranges",
+      "decode.literal-encoded-tags",
+      "decode.adjacent-amp",
+      "format.original-html-contract.text",
+      "format.original-html-contract.terms",
+      "format.original-html-contract.highlight-ranges",
+      "format.original-html-contract.bold-ranges",
+      "format.original-html-contract.italic-ranges",
+      "format.original-html-contract.red-ranges",
+      "format.original-html-contract.bold-font-ranges",
+      "format.encoded-tag-is-literal.text",
+      "format.encoded-tag-is-literal.terms",
+      "format.encoded-tag-is-literal.highlight-ranges",
+      "format.encoded-tag-is-literal.bold-ranges",
+      "format.encoded-tag-is-literal.italic-ranges",
+      "format.encoded-tag-is-literal.red-ranges",
+      "format.encoded-tag-is-literal.bold-font-ranges",
+      "format.bold-escaped-decimal.text",
+      "format.bold-escaped-decimal.terms",
+      "format.bold-escaped-decimal.highlight-ranges",
+      "format.bold-escaped-decimal.bold-ranges",
+      "format.bold-escaped-decimal.italic-ranges",
+      "format.bold-escaped-decimal.red-ranges",
+      "format.bold-escaped-decimal.bold-font-ranges",
+      "format.italic-decimal-escaped-hex.text",
+      "format.italic-decimal-escaped-hex.terms",
+      "format.italic-decimal-escaped-hex.highlight-ranges",
+      "format.italic-decimal-escaped-hex.bold-ranges",
+      "format.italic-decimal-escaped-hex.italic-ranges",
+      "format.italic-decimal-escaped-hex.red-ranges",
+      "format.italic-decimal-escaped-hex.bold-font-ranges",
+      "format.both-traits.text",
+      "format.both-traits.terms",
+      "format.both-traits.highlight-ranges",
+      "format.both-traits.bold-ranges",
+      "format.both-traits.italic-ranges",
+      "format.both-traits.red-ranges",
+      "format.both-traits.bold-font-ranges",
+      "format.combining-nonbmp-ranges.text",
+      "format.combining-nonbmp-ranges.terms",
+      "format.combining-nonbmp-ranges.highlight-ranges",
+      "format.combining-nonbmp-ranges.bold-ranges",
+      "format.combining-nonbmp-ranges.italic-ranges",
+      "format.combining-nonbmp-ranges.red-ranges",
+      "format.combining-nonbmp-ranges.bold-font-ranges",
+      "format.arabic-hex.text",
+      "format.arabic-hex.terms",
+      "format.arabic-hex.highlight-ranges",
+      "format.arabic-hex.bold-ranges",
+      "format.arabic-hex.italic-ranges",
+      "format.arabic-hex.red-ranges",
+      "format.arabic-hex.bold-font-ranges",
+      "format.tag-split-control.text",
+      "format.tag-split-control.terms",
+      "format.tag-split-control.highlight-ranges",
+      "format.tag-split-control.bold-ranges",
+      "format.tag-split-control.italic-ranges",
+      "format.tag-split-control.red-ranges",
+      "format.tag-split-control.bold-font-ranges",
+      "format.original-linebreak-tags.text",
+      "format.original-linebreak-tags.terms",
+      "format.original-linebreak-tags.highlight-ranges",
+      "format.original-linebreak-tags.bold-ranges",
+      "format.original-linebreak-tags.italic-ranges",
+      "format.original-linebreak-tags.red-ranges",
+      "format.original-linebreak-tags.bold-font-ranges",
+      "format.uppercase-tag-attributes.text",
+      "format.uppercase-tag-attributes.terms",
+      "format.uppercase-tag-attributes.highlight-ranges",
+      "format.uppercase-tag-attributes.bold-ranges",
+      "format.uppercase-tag-attributes.italic-ranges",
+      "format.uppercase-tag-attributes.red-ranges",
+      "format.uppercase-tag-attributes.bold-font-ranges",
+      "format.term-order-deduplication.text",
+      "format.term-order-deduplication.terms",
+      "format.term-order-deduplication.highlight-ranges",
+      "format.term-order-deduplication.bold-ranges",
+      "format.term-order-deduplication.italic-ranges",
+      "format.term-order-deduplication.red-ranges",
+      "format.term-order-deduplication.bold-font-ranges",
+      "format.malformed-stays-styled.text",
+      "format.malformed-stays-styled.terms",
+      "format.malformed-stays-styled.highlight-ranges",
+      "format.malformed-stays-styled.bold-ranges",
+      "format.malformed-stays-styled.italic-ranges",
+      "format.malformed-stays-styled.red-ranges",
+      "format.malformed-stays-styled.bold-font-ranges",
+      "format.unknown-tag-state.text",
+      "format.unknown-tag-state.terms",
+      "format.unknown-tag-state.highlight-ranges",
+      "format.unknown-tag-state.bold-ranges",
+      "format.unknown-tag-state.italic-ranges",
+      "format.unknown-tag-state.red-ranges",
+      "format.unknown-tag-state.bold-font-ranges",
+      "format.escaped-newline-offset.text",
+      "format.escaped-newline-offset.terms",
+      "format.escaped-newline-offset.highlight-ranges",
+      "format.escaped-newline-offset.bold-ranges",
+      "format.escaped-newline-offset.italic-ranges",
+      "format.escaped-newline-offset.red-ranges",
+      "format.escaped-newline-offset.bold-font-ranges"
+    ],
+    "qualification": [
+      "qualification.utf16",
+      "qualification.native-range",
+      "qualification.bold-font",
+      "qualification.red-color",
+      "qualification.punctuation"
+    ]
+  },
+  "expectedOracleSHA256": "0c9cbb9ded37ca77852767257bbee0495cd1b13e2417f16ebb2dfcdc3cea2b49",
+  "independentLiteralDecoderFixtures": 63,
+  "formattedSnippetFixtures": 14,
+  "productControls": 161,
+  "qualificationControls": 5,
+  "phases": [
+    {
+      "phase": "baseline01",
+      "productPassed": 107,
+      "productFailed": 54,
+      "qualificationPassed": 5,
+      "qualificationFailed": 0,
+      "compileExit": 0,
+      "runtimeExit": 1,
+      "innerWrapperExit": 1,
+      "outerWrapperExit": 1,
+      "resultSHA256": "8d1148178134793c8e539e167e958a59ad7b8a967c869a130eb426509860d124",
+      "inputsSHA256": "6305abb8bdc4a1ae5a0c6eed567d5af2b4eb31826396d1bce5fb7957e6548a90",
+      "casesSHA256": "bbbd2a3d481f733ed92288f81673668293754506330bf82ecd7a69f2574ac57b",
+      "sourceSHA256": "5451ab37151f881feef36996ac7fa052ee973d95d2e640843285cb8528ac1551",
+      "sourceGitBlob": "f6631839b2d3255e1e3b72f5acbbfca9a274195d",
+      "wholeSourceInputs": [
+        {
+          "path": "Source/LibraryBackend/MaktabahSearchSnippetFormatter.swift",
+          "bytes": 6543,
+          "sha256": "5451ab37151f881feef36996ac7fa052ee973d95d2e640843285cb8528ac1551",
+          "gitBlob": "f6631839b2d3255e1e3b72f5acbbfca9a274195d"
+        },
+        {
+          "path": "Tests/HQ/search/MaktabahSnippetEntityTests.py",
+          "bytes": 19277,
+          "sha256": "71cc19b4c83c5b66fa4433ab78d21faeca456cd3de3025caec3ef1db110dca85",
+          "gitBlob": "c468e3ffdf5946bf24ec9000a877a3074adcaa1e"
+        }
+      ],
+      "generated": [
+        {
+          "path": "Driver.swift",
+          "bytes": 5111,
+          "sha256": "2d695e3356d788975259dac9ce44288cbd9c70c13da3acae63bb84874131fbd4"
+        },
+        {
+          "path": "Fixtures.json",
+          "bytes": 10573,
+          "sha256": "f0b07884dfe42bd6ecc226e50d8c6f67b5335b35a34836f2385eede26a8a93e3"
+        },
+        {
+          "path": "EXPECTED-INVENTORY.json",
+          "bytes": 6653,
+          "sha256": "4cd37f0357a70738336a4121cbf555a648e26e22e74f663f23255899aecbe9f5"
+        }
+      ],
+      "ownProcessGroup": [],
+      "normalizedCommands": [
+        {
+          "name": "find-swiftc",
+          "argv": [
+            "xcrun",
+            "--find",
+            "swiftc"
+          ]
+        },
+        {
+          "name": "find-sdk",
+          "argv": [
+            "xcrun",
+            "--sdk",
+            "macosx",
+            "--show-sdk-path"
+          ]
+        },
+        {
+          "name": "swift-version",
+          "argv": [
+            "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+            "--version"
+          ]
+        },
+        {
+          "name": "xcode-version",
+          "argv": [
+            "xcodebuild",
+            "-version"
+          ]
+        },
+        {
+          "name": "compile-original",
+          "argv": [
+            "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+            "-swift-version",
+            "6",
+            "-strict-concurrency=complete",
+            "-warnings-as-errors",
+            "-parse-as-library",
+            "-j",
+            "1",
+            "-sdk",
+            "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+            "-target",
+            "arm64-apple-macos15.0",
+            "-module-cache-path",
+            "/Users/m1/builds/Maktabah-d7f79404-snippet-entities-29cba681/PHASE/module-cache",
+            "/Users/m1/builds/Maktabah-d7f79404-snippet-entities-29cba681/PHASE/inputs/Source/LibraryBackend/MaktabahSearchSnippetFormatter.swift",
+            "/Users/m1/builds/Maktabah-d7f79404-snippet-entities-29cba681/PHASE/Driver.swift",
+            "-framework",
+            "AppKit",
+            "-o",
+            "/Users/m1/builds/Maktabah-d7f79404-snippet-entities-29cba681/PHASE/SnippetEntityControls"
+          ]
+        },
+        {
+          "name": "runtime",
+          "argv": [
+            "/Users/m1/builds/Maktabah-d7f79404-snippet-entities-29cba681/PHASE/SnippetEntityControls",
+            "/Users/m1/builds/Maktabah-d7f79404-snippet-entities-29cba681/PHASE/Fixtures.json",
+            "/Users/m1/builds/Maktabah-d7f79404-snippet-entities-29cba681/PHASE/CASES.json"
+          ]
+        }
+      ],
+      "compileRuntimeStderrBytes": 0,
+      "versionStderrBytes": 30
+    },
+    {
+      "phase": "candidate01",
+      "productPassed": 161,
+      "productFailed": 0,
+      "qualificationPassed": 5,
+      "qualificationFailed": 0,
+      "compileExit": 0,
+      "runtimeExit": 0,
+      "innerWrapperExit": 0,
+      "outerWrapperExit": 0,
+      "resultSHA256": "3b39437707091976161bbd267fe07aceb9d88e5bcef6152c509c0f07b5287854",
+      "inputsSHA256": "13f297b95462cf2dd9e2d86ed4ca33968a5bb5a961fa8928b763217ebc5bf8d1",
+      "casesSHA256": "5fb6dffa6eac537e10ea4d3dcdef25e9f79f1c97f483f7db4a9b8dc98b76b95a",
+      "sourceSHA256": "c9f784c03cb64edc528a0e89c3a6fea8ef50a5612a55c6065802c49e01828679",
+      "sourceGitBlob": "536223f741c01cd49a5d5b27f68e5d70469f02f5",
+      "wholeSourceInputs": [
+        {
+          "path": "Source/LibraryBackend/MaktabahSearchSnippetFormatter.swift",
+          "bytes": 6619,
+          "sha256": "c9f784c03cb64edc528a0e89c3a6fea8ef50a5612a55c6065802c49e01828679",
+          "gitBlob": "536223f741c01cd49a5d5b27f68e5d70469f02f5"
+        },
+        {
+          "path": "Tests/HQ/search/MaktabahSnippetEntityTests.py",
+          "bytes": 19277,
+          "sha256": "71cc19b4c83c5b66fa4433ab78d21faeca456cd3de3025caec3ef1db110dca85",
+          "gitBlob": "c468e3ffdf5946bf24ec9000a877a3074adcaa1e"
+        }
+      ],
+      "generated": [
+        {
+          "path": "Driver.swift",
+          "bytes": 5111,
+          "sha256": "2d695e3356d788975259dac9ce44288cbd9c70c13da3acae63bb84874131fbd4"
+        },
+        {
+          "path": "Fixtures.json",
+          "bytes": 10573,
+          "sha256": "f0b07884dfe42bd6ecc226e50d8c6f67b5335b35a34836f2385eede26a8a93e3"
+        },
+        {
+          "path": "EXPECTED-INVENTORY.json",
+          "bytes": 6653,
+          "sha256": "4cd37f0357a70738336a4121cbf555a648e26e22e74f663f23255899aecbe9f5"
+        }
+      ],
+      "ownProcessGroup": [],
+      "normalizedCommands": [
+        {
+          "name": "find-swiftc",
+          "argv": [
+            "xcrun",
+            "--find",
+            "swiftc"
+          ]
+        },
+        {
+          "name": "find-sdk",
+          "argv": [
+            "xcrun",
+            "--sdk",
+            "macosx",
+            "--show-sdk-path"
+          ]
+        },
+        {
+          "name": "swift-version",
+          "argv": [
+            "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+            "--version"
+          ]
+        },
+        {
+          "name": "xcode-version",
+          "argv": [
+            "xcodebuild",
+            "-version"
+          ]
+        },
+        {
+          "name": "compile-original",
+          "argv": [
+            "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+            "-swift-version",
+            "6",
+            "-strict-concurrency=complete",
+            "-warnings-as-errors",
+            "-parse-as-library",
+            "-j",
+            "1",
+            "-sdk",
+            "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+            "-target",
+            "arm64-apple-macos15.0",
+            "-module-cache-path",
+            "/Users/m1/builds/Maktabah-d7f79404-snippet-entities-29cba681/PHASE/module-cache",
+            "/Users/m1/builds/Maktabah-d7f79404-snippet-entities-29cba681/PHASE/inputs/Source/LibraryBackend/MaktabahSearchSnippetFormatter.swift",
+            "/Users/m1/builds/Maktabah-d7f79404-snippet-entities-29cba681/PHASE/Driver.swift",
+            "-framework",
+            "AppKit",
+            "-o",
+            "/Users/m1/builds/Maktabah-d7f79404-snippet-entities-29cba681/PHASE/SnippetEntityControls"
+          ]
+        },
+        {
+          "name": "runtime",
+          "argv": [
+            "/Users/m1/builds/Maktabah-d7f79404-snippet-entities-29cba681/PHASE/SnippetEntityControls",
+            "/Users/m1/builds/Maktabah-d7f79404-snippet-entities-29cba681/PHASE/Fixtures.json",
+            "/Users/m1/builds/Maktabah-d7f79404-snippet-entities-29cba681/PHASE/CASES.json"
+          ]
+        }
+      ],
+      "compileRuntimeStderrBytes": 0,
+      "versionStderrBytes": 30
+    }
+  ],
+  "changedObservations": [
+    "decode.named-escaped-decimal",
+    "decode.named-escaped-hex",
+    "decode.decimal-escaped-hex",
+    "decode.two-level-chain",
+    "decode.escaped-quote39",
+    "decode.escaped-newline",
+    "decode.escaped-nul",
+    "decode.escaped-valid-neighbor",
+    "decode.mixed-decimal-hex",
+    "decode.utf16-prefix-and-suffix",
+    "decode.multiple-original-ranges",
+    "decode.adjacent-amp",
+    "format.bold-escaped-decimal.text",
+    "format.bold-escaped-decimal.terms",
+    "format.bold-escaped-decimal.highlight-ranges",
+    "format.bold-escaped-decimal.bold-ranges",
+    "format.bold-escaped-decimal.red-ranges",
+    "format.bold-escaped-decimal.bold-font-ranges",
+    "format.italic-decimal-escaped-hex.text",
+    "format.italic-decimal-escaped-hex.terms",
+    "format.italic-decimal-escaped-hex.highlight-ranges",
+    "format.italic-decimal-escaped-hex.italic-ranges",
+    "format.italic-decimal-escaped-hex.red-ranges",
+    "format.both-traits.text",
+    "format.both-traits.terms",
+    "format.both-traits.highlight-ranges",
+    "format.both-traits.bold-ranges",
+    "format.both-traits.italic-ranges",
+    "format.both-traits.red-ranges",
+    "format.both-traits.bold-font-ranges",
+    "format.combining-nonbmp-ranges.text",
+    "format.combining-nonbmp-ranges.terms",
+    "format.combining-nonbmp-ranges.highlight-ranges",
+    "format.combining-nonbmp-ranges.bold-ranges",
+    "format.combining-nonbmp-ranges.red-ranges",
+    "format.combining-nonbmp-ranges.bold-font-ranges",
+    "format.arabic-hex.text",
+    "format.arabic-hex.terms",
+    "format.arabic-hex.highlight-ranges",
+    "format.arabic-hex.italic-ranges",
+    "format.arabic-hex.red-ranges",
+    "format.term-order-deduplication.text",
+    "format.term-order-deduplication.terms",
+    "format.term-order-deduplication.highlight-ranges",
+    "format.term-order-deduplication.bold-ranges",
+    "format.term-order-deduplication.italic-ranges",
+    "format.term-order-deduplication.red-ranges",
+    "format.term-order-deduplication.bold-font-ranges",
+    "format.unknown-tag-state.text",
+    "format.escaped-newline-offset.text",
+    "format.escaped-newline-offset.highlight-ranges",
+    "format.escaped-newline-offset.bold-ranges",
+    "format.escaped-newline-offset.red-ranges",
+    "format.escaped-newline-offset.bold-font-ranges"
+  ],
+  "unchangedObservations": 107,
+  "hostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "platform": "macOS-27.0-arm64-arm-64bit",
+  "toolchain": {
+    "swiftc": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    "swiftcSHA256": "84b410d8143298f90ab0b721d488dab90e2fdbf23577ae6186162832a1155cb7",
+    "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+    "target": "arm64-apple-macos15.0",
+    "jobs": 1
+  },
+  "samePythonSHA256": "ffb1fbec4c6b040758a1a9ca66e8cd2eb9ea60865d4ac05a357694db7b458301",
+  "onlyProductInputChanged": true,
+  "wholeOriginalFormatter": true,
+  "sourceExtractions": 0,
+  "productSubstitutions": 0,
+  "outsideDecoderInverseExact": true,
+  "diagnostics": "Both compile/runtime/outer stderr are empty. Both swift --version stderr contain the same 30-byte driver-version banner, retained verbatim.",
+  "limits": [
+    "Functional headless Foundation/AppKit component only; no UIKit or rendered UI acceptance.",
+    "No real server payload, network, engine, database, corpus, installer, SDK, App, simulator or physical-device run.",
+    "The actual existing limited entity vocabulary, semicolon/case/scalar rules remain intentionally narrower than full HTML tokenization.",
+    "Prior whole-source/App receipts containing formatter f6631839 remain historical; this component does not relabel them as integrated acceptance.",
+    "Durations and process snapshots are operational evidence, not performance results. No process-count or CPU-idle admission gate was used."
+  ]
+}
