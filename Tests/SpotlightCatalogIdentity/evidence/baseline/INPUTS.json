@@ -1,0 +1,35 @@
+{
+  "base": "1f5f2b4d12105c51911850ce0da1fdac5553878e",
+  "files": [
+    {
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "gitBlob": "99449ab86273bbf6e9f128bf0f5e64f4bafd0821"
+    },
+    {
+      "path": "Source/LibraryBackend/LibraryPresentationPolicy+Display.swift",
+      "bytes": 2067,
+      "sha256": "2c1fb6af7a1d28add6249bde17b52695ef138fd65860f320814ed6cc638b5384",
+      "gitBlob": "59173d54ed1be62eb25e6f1100771d8b10fb7547"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightLibraryIdentity.swift",
+      "bytes": 3294,
+      "sha256": "e841911df7e04c37a949581c9e8d8fcc470f4fb42942840328f94519b4fb30a8",
+      "gitBlob": "106fd7ba7f59bbc05a20f8590d17341ac4ea61e1"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightCatalogProjection.swift",
+      "bytes": 7876,
+      "sha256": "59d54b58b5b25793a15bc8a17252227d0226af679fe8be0afcf8b489b816e909",
+      "gitBlob": "c3aa78d488d5ada95b32ed8098055c3881777b0f"
+    },
+    {
+      "path": "Tests/SpotlightCatalogIdentity/Cases.swift",
+      "bytes": 13817,
+      "sha256": "9e23cf1deacbd3c0f7601e5c155cf271155eb62cd20946e1e96f21edaa542986",
+      "gitBlob": "dfb068ce1d276f72ddbd0ae913cba45149d0eab1"
+    }
+  ]
+}

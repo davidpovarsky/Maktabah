@@ -1,0 +1,83 @@
+{
+  "checks" : [
+    {
+      "name" : "Unicode fixture and existing encoded system IDs remain byte distinct",
+      "status" : "PASS"
+    },
+    {
+      "name" : "original otzaria projection retains both opaque work IDs",
+      "status" : "PASS"
+    },
+    {
+      "name" : "original sefaria projection retains both opaque work IDs",
+      "status" : "PASS"
+    },
+    {
+      "name" : "original sefariaEmbedded projection retains both opaque work IDs",
+      "status" : "PASS"
+    },
+    {
+      "name" : "original category projection retains equivalent-spelling paths with identical metadata",
+      "status" : "PASS"
+    },
+    {
+      "name" : "distinct category IDs with different metadata do not reject the complete snapshot",
+      "status" : "PASS"
+    },
+    {
+      "name" : "original category preview counts and retains both opaque work children",
+      "status" : "PASS"
+    },
+    {
+      "name" : "original nested category preview retains byte-distinct sibling paths",
+      "status" : "PASS"
+    },
+    {
+      "name" : "same-byte work repeated across categories still deduplicates and combines paths",
+      "status" : "PASS"
+    },
+    {
+      "name" : "same-byte work repeated in one preview still has one child and one row",
+      "status" : "PASS"
+    },
+    {
+      "name" : "same-byte category path with identical contents still deduplicates",
+      "status" : "PASS"
+    },
+    {
+      "name" : "same-byte category path with conflicting metadata remains rejected",
+      "status" : "PASS"
+    },
+    {
+      "name" : "identity keeps backend and kind isolation while ignoring reading position",
+      "status" : "PASS"
+    },
+    {
+      "name" : "exact category component boundaries and order remain part of identity",
+      "status" : "PASS"
+    },
+    {
+      "name" : "all Codable fields including absent and present work keys participate in equality and hashing",
+      "status" : "PASS"
+    },
+    {
+      "name" : "unchanged wire encoding and malformed identity rejection",
+      "status" : "PASS"
+    }
+  ],
+  "failed" : 0,
+  "passed" : 16,
+  "scope" : "complete original Foundation\/CryptoKit catalog projection; no OS indexing or app execution",
+  "unchangedProjection" : [
+    {
+      "id" : "maktabah.library.v1.eyJiYWNrZW5kIjoic2VmYXJpYSIsImNhdGVnb3J5SURzIjpbInN0YWJsZS1jYXRlZ29yeSJdLCJraW5kIjoiY2F0ZWdvcnkifQ",
+      "payloadBase64" : "eyJjYXRlZ29yeVRpdGxlcyI6W1tdXSwiY2hpbGRDb3VudCI6MSwiY2hpbGRyZW4iOlt7ImlkZW50aXR5Ijp7ImJhY2tlbmQiOiJzZWZhcmlhIiwiY2F0ZWdvcnlJRHMiOltdLCJraW5kIjoid29yayIsIndvcmtLZXkiOiJzdGFibGUtd29yayJ9LCJ0aXRsZSI6Ik9yaWdpbmFsIn1dLCJpZGVudGl0eSI6eyJiYWNrZW5kIjoic2VmYXJpYSIsImNhdGVnb3J5SURzIjpbInN0YWJsZS1jYXRlZ29yeSJdLCJraW5kIjoiY2F0ZWdvcnkifSwia2V5d29yZHMiOlsiU2VmYXJpYSAoTGVnYWN5KSIsInNlZmFyaWEiLCLXodek16jXmdeQICjXmdep158pIiwiU3RhYmxlIl0sInNvdXJjZU5hbWUiOiJTZWZhcmlhIChMZWdhY3kpIiwidGl0bGUiOiJTdGFibGUifQ==",
+      "sha256" : "006f4500b1148dc8aef29e28f3953f952e461da280eda81b9580213abe381cec"
+    },
+    {
+      "id" : "maktabah.library.v1.eyJiYWNrZW5kIjoic2VmYXJpYSIsImNhdGVnb3J5SURzIjpbXSwia2luZCI6IndvcmsiLCJ3b3JrS2V5Ijoic3RhYmxlLXdvcmsifQ",
+      "payloadBase64" : "eyJjYXRlZ29yeVRpdGxlcyI6W1siU3RhYmxlIl1dLCJjaGlsZENvdW50IjowLCJjaGlsZHJlbiI6W10sImlkZW50aXR5Ijp7ImJhY2tlbmQiOiJzZWZhcmlhIiwiY2F0ZWdvcnlJRHMiOltdLCJraW5kIjoid29yayIsIndvcmtLZXkiOiJzdGFibGUtd29yayJ9LCJrZXl3b3JkcyI6WyJTZWZhcmlhIChMZWdhY3kpIiwic2VmYXJpYSIsIteh16TXqNeZ15AgKNeZ16nXnykiLCJPcmlnaW5hbCIsIlN0YWJsZSJdLCJsb2NhdG9yIjp7ImJhY2tlbmQiOiJzZWZhcmlhIiwicG9zaXRpb24iOnsia2luZCI6ImNhbm9uaWNhbFJlZiIsInN0cmluZyI6InNlY3Rpb246MSJ9LCJ3b3JrS2V5Ijoic3RhYmxlLXdvcmsifSwic291cmNlTmFtZSI6IlNlZmFyaWEgKExlZ2FjeSkiLCJzdW1tYXJ5IjoiT3JpZ2luYWwgJiBzb3VyY2UiLCJ0aXRsZSI6Ik9yaWdpbmFsIn0=",
+      "sha256" : "f1d3de097e5cfc6729dee816f0cffccc94e6cabe81d3b4ed9228c4ea22f43557"
+    }
+  ]
+}

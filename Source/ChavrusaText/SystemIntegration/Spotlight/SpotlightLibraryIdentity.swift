@@ -18,6 +18,23 @@ struct SpotlightLibraryIdentity: Codable, Hashable, Sendable {
         Self(kind: .category, backend: backend, workKey: nil, categoryIDs: path)
     }
 
+    // Source identifiers are opaque UTF-8. Swift String equality folds
+    // canonically equivalent spellings, but their encoded system IDs differ.
+    // Keep dictionary/set identity aligned with the bytes that Spotlight stores.
+    static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.kind == rhs.kind &&
+        lhs.backend == rhs.backend &&
+        lhs.workKey.map { Data($0.utf8) } == rhs.workKey.map { Data($0.utf8) } &&
+        lhs.categoryIDs.map { Data($0.utf8) } == rhs.categoryIDs.map { Data($0.utf8) }
+    }
+
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(kind)
+        hasher.combine(backend)
+        hasher.combine(workKey.map { Data($0.utf8) })
+        hasher.combine(categoryIDs.map { Data($0.utf8) })
+    }
+
     private static let prefix = "maktabah.library.v1."
 
     var searchableIdentifier: String {
