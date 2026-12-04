@@ -191,11 +191,19 @@ final class StudyWorkspaceStore {
         }
     }
 
+    /// Persisted orders can contain gaps after deletions; append without renumbering existing records.
+    private static func nextOrder(after orders: [Int]) throws -> Int {
+        guard let maximum = orders.max() else { return 0 }
+        guard maximum < Int.max else { throw StudyWorkspaceError.invalidMembership }
+        return maximum + 1
+    }
+
     @discardableResult
     func addProfile(name: String, symbol: String, color: StudyProfileColor? = nil) throws -> UUID {
         let id = UUID()
         try transaction { value in
-            value.profiles.append(.init(id: id, name: name, symbol: symbol, order: value.profiles.count, color: color))
+            let order = try Self.nextOrder(after: value.profiles.map(\.order))
+            value.profiles.append(.init(id: id, name: name, symbol: symbol, order: order, color: color))
             value.groups.append(.init(id: UUID(), profileID: id, name: "כל הכרטיסיות", order: 0, tabs: [], activeTabID: nil))
         }
         return id
@@ -206,9 +214,9 @@ final class StudyWorkspaceStore {
         let id = UUID()
         try transaction { value in
             guard value.profiles.contains(where: { $0.id == profileID }) else { throw StudyWorkspaceError.invalidMembership }
+            let order = try Self.nextOrder(after: value.groups.filter { $0.profileID == profileID }.map(\.order))
             value.groups.append(.init(id: id, profileID: profileID, name: name,
-                                      order: value.groups.filter { $0.profileID == profileID }.count,
-                                      tabs: tabs, activeTabID: activeID))
+                                      order: order, tabs: tabs, activeTabID: activeID))
         }
         return id
     }
@@ -243,8 +251,9 @@ final class StudyWorkspaceStore {
                   value.profiles.contains(where: { $0.id == profileID }) else { throw StudyWorkspaceError.invalidMembership }
             let oldProfileID = value.groups[index].profileID
             guard oldProfileID != profileID else { return }
+            let order = try Self.nextOrder(after: value.groups.filter { $0.profileID == profileID && $0.id != id }.map(\.order))
             value.groups[index].profileID = profileID
-            value.groups[index].order = value.groups.filter { $0.profileID == profileID && $0.id != id }.count
+            value.groups[index].order = order
             if !value.groups.contains(where: { $0.profileID == oldProfileID }) {
                 value.groups.append(.init(id: UUID(), profileID: oldProfileID, name: "כל הכרטיסיות", order: 0, tabs: [], activeTabID: nil))
             }
