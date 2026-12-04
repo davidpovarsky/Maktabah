@@ -1,0 +1,40 @@
+{
+  "changedInputs": [
+    "Source/Features/Annotations/macOS/OutlineView/AnnotationTagVC.swift"
+  ],
+  "sameInputPaths": true,
+  "sameRunner": true,
+  "sameToolchain": true,
+  "sameHelpers": true,
+  "sameGeneratedSources": true,
+  "sameResourceOutputs": true,
+  "baseline": {
+    "compileExit": 0,
+    "runExit": 1,
+    "passed": 80,
+    "failed": 24,
+    "scenarios": 12,
+    "casesSHA256": "7f50191e9f4ab4bc431a7414f15482f68785e646853e926034bfcf8278968ff7",
+    "manifestSHA256": "b4abbbfd345ccc18e2cd4a12ee697cd688c930cc1ca1a0c0393a1579bc4b4b4f",
+    "phase": "baseline",
+    "output": "/Users/m1/validation/otz-completion-annotation-tag-selection-29cba681/baseline03"
+  },
+  "candidate": {
+    "compileExit": 0,
+    "runExit": 0,
+    "passed": 104,
+    "failed": 0,
+    "scenarios": 12,
+    "casesSHA256": "8c50481aae128dd9fbe1556b6bb72a026dc87d62aeb9eece0e737dc96a4a3c40",
+    "manifestSHA256": "8e01b0343c37fb44414ab8d51aef837df2bbe9429691c09f6175d0432c4eb624",
+    "phase": "candidate",
+    "output": "/Users/m1/validation/otz-completion-annotation-tag-selection-29cba681/candidate02"
+  },
+  "wrapperExits": {
+    "baseline03": 1,
+    "candidate02": 0
+  },
+  "runnerSHA256": "8a822b4a4a474b34068572ac25075ebbc0c0a89aec982e9d727822424a0d7e94",
+  "baseline03DiagnosticsEmpty": true,
+  "candidate02DiagnosticsEmpty": true
+}

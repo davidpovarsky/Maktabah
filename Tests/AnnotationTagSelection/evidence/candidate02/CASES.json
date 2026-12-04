@@ -1,0 +1,1471 @@
+{
+  "bundleIdentifier" : "org.otzaria.validation.annotation-tag-selection.candidate",
+  "bundlePath" : "\/Users\/m1\/validation\/otz-completion-annotation-tag-selection-29cba681\/candidate02\/TagSelectionComponent.app",
+  "checks" : [
+    {
+      "actual" : true,
+      "expected" : true,
+      "name" : "add\/empty\/original-native-table",
+      "pass" : true
+    },
+    {
+      "actual" : 6,
+      "expected" : 6,
+      "name" : "add\/empty\/initial-rows",
+      "pass" : true
+    },
+    {
+      "actual" : "אחד",
+      "expected" : "אחד",
+      "name" : "add\/empty\/original-nib-cell",
+      "pass" : true
+    },
+    {
+      "actual" : [
+
+      ],
+      "expected" : [
+
+      ],
+      "name" : "add\/empty\/all-selected-tags-retained",
+      "pass" : true
+    },
+    {
+      "actual" : [
+        "אחד",
+        "שניים",
+        "ثلاثة",
+        "four",
+        "café",
+        "שבת🙂"
+      ],
+      "expected" : [
+        "אחד",
+        "שניים",
+        "ثلاثة",
+        "four",
+        "café",
+        "שבת🙂"
+      ],
+      "name" : "add\/empty\/remaining-visible-tags",
+      "pass" : true
+    },
+    {
+      "actual" : true,
+      "expected" : true,
+      "name" : "add\/empty\/original-apply-action",
+      "pass" : true
+    },
+    {
+      "actual" : 0,
+      "expected" : 0,
+      "name" : "add\/empty\/empty-selection-no-submit",
+      "pass" : true
+    },
+    {
+      "actual" : true,
+      "expected" : true,
+      "name" : "add\/single\/original-native-table",
+      "pass" : true
+    },
+    {
+      "actual" : 6,
+      "expected" : 6,
+      "name" : "add\/single\/initial-rows",
+      "pass" : true
+    },
+    {
+      "actual" : "אחד",
+      "expected" : "אחד",
+      "name" : "add\/single\/original-nib-cell",
+      "pass" : true
+    },
+    {
+      "actual" : [
+        "ثلاثة"
+      ],
+      "expected" : [
+        "ثلاثة"
+      ],
+      "name" : "add\/single\/all-selected-tags-retained",
+      "pass" : true
+    },
+    {
+      "actual" : [
+        "אחד",
+        "שניים",
+        "four",
+        "café",
+        "שבת🙂"
+      ],
+      "expected" : [
+        "אחד",
+        "שניים",
+        "four",
+        "café",
+        "שבת🙂"
+      ],
+      "name" : "add\/single\/remaining-visible-tags",
+      "pass" : true
+    },
+    {
+      "actual" : true,
+      "expected" : true,
+      "name" : "add\/single\/original-apply-action",
+      "pass" : true
+    },
+    {
+      "actual" : 1,
+      "expected" : 1,
+      "name" : "add\/single\/submit-once",
+      "pass" : true
+    },
+    {
+      "actual" : [
+        "ثلاثة"
+      ],
+      "expected" : [
+        "ثلاثة"
+      ],
+      "name" : "add\/single\/submit-exact-tags",
+      "pass" : true
+    },
+    {
+      "actual" : [
+        "add",
+        "31,44,92"
+      ],
+      "expected" : [
+        "add",
+        "31,44,92"
+      ],
+      "name" : "add\/single\/submit-original-mode-and-identities",
+      "pass" : true
+    },
+    {
+      "actual" : true,
+      "expected" : true,
+      "name" : "add\/discontiguous\/original-native-table",
+      "pass" : true
+    },
+    {
+      "actual" : 6,
+      "expected" : 6,
+      "name" : "add\/discontiguous\/initial-rows",
+      "pass" : true
+    },
+    {
+      "actual" : "אחד",
+      "expected" : "אחד",
+      "name" : "add\/discontiguous\/original-nib-cell",
+      "pass" : true
+    },
+    {
+      "actual" : [
+        "אחד",
+        "ثلاثة",
+        "café"
+      ],
+      "expected" : [
+        "אחד",
+        "ثلاثة",
+        "café"
+      ],
+      "name" : "add\/discontiguous\/all-selected-tags-retained",
+      "pass" : true
+    },
+    {
+      "actual" : [
+        "שניים",
+        "four",
+        "שבת🙂"
+      ],
+      "expected" : [
+        "שניים",
+        "four",
+        "שבת🙂"
+      ],
+      "name" : "add\/discontiguous\/remaining-visible-tags",
+      "pass" : true
+    },
+    {
+      "actual" : true,
+      "expected" : true,
+      "name" : "add\/discontiguous\/original-apply-action",
+      "pass" : true
+    },
+    {
+      "actual" : 1,
+      "expected" : 1,
+      "name" : "add\/discontiguous\/submit-once",
+      "pass" : true
+    },
+    {
+      "actual" : [
+        "אחד",
+        "ثلاثة",
+        "café"
+      ],
+      "expected" : [
+        "אחד",
+        "ثلاثة",
+        "café"
+      ],
+      "name" : "add\/discontiguous\/submit-exact-tags",
+      "pass" : true
+    },
+    {
+      "actual" : [
+        "add",
+        "31,44,92"
+      ],
+      "expected" : [
+        "add",
+        "31,44,92"
+      ],
+      "name" : "add\/discontiguous\/submit-original-mode-and-identities",
+      "pass" : true
+    },
+    {
+      "actual" : true,
+      "expected" : true,
+      "name" : "add\/range\/original-native-table",
+      "pass" : true
+    },
+    {
+      "actual" : 6,
+      "expected" : 6,
+      "name" : "add\/range\/initial-rows",
+      "pass" : true
+    },
+    {
+      "actual" : "אחד",
+      "expected" : "אחד",
+      "name" : "add\/range\/original-nib-cell",
+      "pass" : true
+    },
+    {
+      "actual" : [
+        "שניים",
+        "ثلاثة",
+        "four"
+      ],
+      "expected" : [
+        "שניים",
+        "ثلاثة",
+        "four"
+      ],
+      "name" : "add\/range\/all-selected-tags-retained",
+      "pass" : true
+    },
+    {
+      "actual" : [
+        "אחד",
+        "café",
+        "שבת🙂"
+      ],
+      "expected" : [
+        "אחד",
+        "café",
+        "שבת🙂"
+      ],
+      "name" : "add\/range\/remaining-visible-tags",
+      "pass" : true
+    },
+    {
+      "actual" : true,
+      "expected" : true,
+      "name" : "add\/range\/original-apply-action",
+      "pass" : true
+    },
+    {
+      "actual" : 1,
+      "expected" : 1,
+      "name" : "add\/range\/submit-once",
+      "pass" : true
+    },
+    {
+      "actual" : [
+        "שניים",
+        "ثلاثة",
+        "four"
+      ],
+      "expected" : [
+        "שניים",
+        "ثلاثة",
+        "four"
+      ],
+      "name" : "add\/range\/submit-exact-tags",
+      "pass" : true
+    },
+    {
+      "actual" : [
+        "add",
+        "31,44,92"
+      ],
+      "expected" : [
+        "add",
+        "31,44,92"
+      ],
+      "name" : "add\/range\/submit-original-mode-and-identities",
+      "pass" : true
+    },
+    {
+      "actual" : true,
+      "expected" : true,
+      "name" : "add\/all\/original-native-table",
+      "pass" : true
+    },
+    {
+      "actual" : 6,
+      "expected" : 6,
+      "name" : "add\/all\/initial-rows",
+      "pass" : true
+    },
+    {
+      "actual" : "אחד",
+      "expected" : "אחד",
+      "name" : "add\/all\/original-nib-cell",
+      "pass" : true
+    },
+    {
+      "actual" : [
+        "אחד",
+        "שניים",
+        "ثلاثة",
+        "four",
+        "café",
+        "שבת🙂"
+      ],
+      "expected" : [
+        "אחד",
+        "שניים",
+        "ثلاثة",
+        "four",
+        "café",
+        "שבת🙂"
+      ],
+      "name" : "add\/all\/all-selected-tags-retained",
+      "pass" : true
+    },
+    {
+      "actual" : [
+
+      ],
+      "expected" : [
+
+      ],
+      "name" : "add\/all\/remaining-visible-tags",
+      "pass" : true
+    },
+    {
+      "actual" : true,
+      "expected" : true,
+      "name" : "add\/all\/original-apply-action",
+      "pass" : true
+    },
+    {
+      "actual" : 1,
+      "expected" : 1,
+      "name" : "add\/all\/submit-once",
+      "pass" : true
+    },
+    {
+      "actual" : [
+        "אחד",
+        "שניים",
+        "ثلاثة",
+        "four",
+        "café",
+        "שבת🙂"
+      ],
+      "expected" : [
+        "אחד",
+        "שניים",
+        "ثلاثة",
+        "four",
+        "café",
+        "שבת🙂"
+      ],
+      "name" : "add\/all\/submit-exact-tags",
+      "pass" : true
+    },
+    {
+      "actual" : [
+        "add",
+        "31,44,92"
+      ],
+      "expected" : [
+        "add",
+        "31,44,92"
+      ],
+      "name" : "add\/all\/submit-original-mode-and-identities",
+      "pass" : true
+    },
+    {
+      "actual" : true,
+      "expected" : true,
+      "name" : "add\/existing-draft\/original-native-table",
+      "pass" : true
+    },
+    {
+      "actual" : 5,
+      "expected" : 5,
+      "name" : "add\/existing-draft\/initial-rows",
+      "pass" : true
+    },
+    {
+      "actual" : "אחד",
+      "expected" : "אחד",
+      "name" : "add\/existing-draft\/original-nib-cell",
+      "pass" : true
+    },
+    {
+      "actual" : [
+        "draft",
+        "שניים",
+        "אחד",
+        "four",
+        "שבת🙂"
+      ],
+      "expected" : [
+        "draft",
+        "שניים",
+        "אחד",
+        "four",
+        "שבת🙂"
+      ],
+      "name" : "add\/existing-draft\/all-selected-tags-retained",
+      "pass" : true
+    },
+    {
+      "actual" : [
+        "ثلاثة",
+        "café"
+      ],
+      "expected" : [
+        "ثلاثة",
+        "café"
+      ],
+      "name" : "add\/existing-draft\/remaining-visible-tags",
+      "pass" : true
+    },
+    {
+      "actual" : true,
+      "expected" : true,
+      "name" : "add\/existing-draft\/original-apply-action",
+      "pass" : true
+    },
+    {
+      "actual" : 1,
+      "expected" : 1,
+      "name" : "add\/existing-draft\/submit-once",
+      "pass" : true
+    },
+    {
+      "actual" : [
+        "draft",
+        "שניים",
+        "אחד",
+        "four",
+        "שבת🙂"
+      ],
+      "expected" : [
+        "draft",
+        "שניים",
+        "אחד",
+        "four",
+        "שבת🙂"
+      ],
+      "name" : "add\/existing-draft\/submit-exact-tags",
+      "pass" : true
+    },
+    {
+      "actual" : [
+        "add",
+        "31,44,92"
+      ],
+      "expected" : [
+        "add",
+        "31,44,92"
+      ],
+      "name" : "add\/existing-draft\/submit-original-mode-and-identities",
+      "pass" : true
+    },
+    {
+      "actual" : true,
+      "expected" : true,
+      "name" : "remove\/empty\/original-native-table",
+      "pass" : true
+    },
+    {
+      "actual" : 6,
+      "expected" : 6,
+      "name" : "remove\/empty\/initial-rows",
+      "pass" : true
+    },
+    {
+      "actual" : "אחד",
+      "expected" : "אחד",
+      "name" : "remove\/empty\/original-nib-cell",
+      "pass" : true
+    },
+    {
+      "actual" : [
+
+      ],
+      "expected" : [
+
+      ],
+      "name" : "remove\/empty\/all-selected-tags-retained",
+      "pass" : true
+    },
+    {
+      "actual" : [
+        "אחד",
+        "שניים",
+        "ثلاثة",
+        "four",
+        "café",
+        "שבת🙂"
+      ],
+      "expected" : [
+        "אחד",
+        "שניים",
+        "ثلاثة",
+        "four",
+        "café",
+        "שבת🙂"
+      ],
+      "name" : "remove\/empty\/remaining-visible-tags",
+      "pass" : true
+    },
+    {
+      "actual" : true,
+      "expected" : true,
+      "name" : "remove\/empty\/original-apply-action",
+      "pass" : true
+    },
+    {
+      "actual" : 0,
+      "expected" : 0,
+      "name" : "remove\/empty\/empty-selection-no-submit",
+      "pass" : true
+    },
+    {
+      "actual" : true,
+      "expected" : true,
+      "name" : "remove\/single\/original-native-table",
+      "pass" : true
+    },
+    {
+      "actual" : 6,
+      "expected" : 6,
+      "name" : "remove\/single\/initial-rows",
+      "pass" : true
+    },
+    {
+      "actual" : "אחד",
+      "expected" : "אחד",
+      "name" : "remove\/single\/original-nib-cell",
+      "pass" : true
+    },
+    {
+      "actual" : [
+        "ثلاثة"
+      ],
+      "expected" : [
+        "ثلاثة"
+      ],
+      "name" : "remove\/single\/all-selected-tags-retained",
+      "pass" : true
+    },
+    {
+      "actual" : [
+        "אחד",
+        "שניים",
+        "four",
+        "café",
+        "שבת🙂"
+      ],
+      "expected" : [
+        "אחד",
+        "שניים",
+        "four",
+        "café",
+        "שבת🙂"
+      ],
+      "name" : "remove\/single\/remaining-visible-tags",
+      "pass" : true
+    },
+    {
+      "actual" : true,
+      "expected" : true,
+      "name" : "remove\/single\/original-apply-action",
+      "pass" : true
+    },
+    {
+      "actual" : 1,
+      "expected" : 1,
+      "name" : "remove\/single\/submit-once",
+      "pass" : true
+    },
+    {
+      "actual" : [
+        "ثلاثة"
+      ],
+      "expected" : [
+        "ثلاثة"
+      ],
+      "name" : "remove\/single\/submit-exact-tags",
+      "pass" : true
+    },
+    {
+      "actual" : [
+        "remove",
+        "31,44,92"
+      ],
+      "expected" : [
+        "remove",
+        "31,44,92"
+      ],
+      "name" : "remove\/single\/submit-original-mode-and-identities",
+      "pass" : true
+    },
+    {
+      "actual" : true,
+      "expected" : true,
+      "name" : "remove\/discontiguous\/original-native-table",
+      "pass" : true
+    },
+    {
+      "actual" : 6,
+      "expected" : 6,
+      "name" : "remove\/discontiguous\/initial-rows",
+      "pass" : true
+    },
+    {
+      "actual" : "אחד",
+      "expected" : "אחד",
+      "name" : "remove\/discontiguous\/original-nib-cell",
+      "pass" : true
+    },
+    {
+      "actual" : [
+        "אחד",
+        "ثلاثة",
+        "café"
+      ],
+      "expected" : [
+        "אחד",
+        "ثلاثة",
+        "café"
+      ],
+      "name" : "remove\/discontiguous\/all-selected-tags-retained",
+      "pass" : true
+    },
+    {
+      "actual" : [
+        "שניים",
+        "four",
+        "שבת🙂"
+      ],
+      "expected" : [
+        "שניים",
+        "four",
+        "שבת🙂"
+      ],
+      "name" : "remove\/discontiguous\/remaining-visible-tags",
+      "pass" : true
+    },
+    {
+      "actual" : true,
+      "expected" : true,
+      "name" : "remove\/discontiguous\/original-apply-action",
+      "pass" : true
+    },
+    {
+      "actual" : 1,
+      "expected" : 1,
+      "name" : "remove\/discontiguous\/submit-once",
+      "pass" : true
+    },
+    {
+      "actual" : [
+        "אחד",
+        "ثلاثة",
+        "café"
+      ],
+      "expected" : [
+        "אחד",
+        "ثلاثة",
+        "café"
+      ],
+      "name" : "remove\/discontiguous\/submit-exact-tags",
+      "pass" : true
+    },
+    {
+      "actual" : [
+        "remove",
+        "31,44,92"
+      ],
+      "expected" : [
+        "remove",
+        "31,44,92"
+      ],
+      "name" : "remove\/discontiguous\/submit-original-mode-and-identities",
+      "pass" : true
+    },
+    {
+      "actual" : true,
+      "expected" : true,
+      "name" : "remove\/range\/original-native-table",
+      "pass" : true
+    },
+    {
+      "actual" : 6,
+      "expected" : 6,
+      "name" : "remove\/range\/initial-rows",
+      "pass" : true
+    },
+    {
+      "actual" : "אחד",
+      "expected" : "אחד",
+      "name" : "remove\/range\/original-nib-cell",
+      "pass" : true
+    },
+    {
+      "actual" : [
+        "שניים",
+        "ثلاثة",
+        "four"
+      ],
+      "expected" : [
+        "שניים",
+        "ثلاثة",
+        "four"
+      ],
+      "name" : "remove\/range\/all-selected-tags-retained",
+      "pass" : true
+    },
+    {
+      "actual" : [
+        "אחד",
+        "café",
+        "שבת🙂"
+      ],
+      "expected" : [
+        "אחד",
+        "café",
+        "שבת🙂"
+      ],
+      "name" : "remove\/range\/remaining-visible-tags",
+      "pass" : true
+    },
+    {
+      "actual" : true,
+      "expected" : true,
+      "name" : "remove\/range\/original-apply-action",
+      "pass" : true
+    },
+    {
+      "actual" : 1,
+      "expected" : 1,
+      "name" : "remove\/range\/submit-once",
+      "pass" : true
+    },
+    {
+      "actual" : [
+        "שניים",
+        "ثلاثة",
+        "four"
+      ],
+      "expected" : [
+        "שניים",
+        "ثلاثة",
+        "four"
+      ],
+      "name" : "remove\/range\/submit-exact-tags",
+      "pass" : true
+    },
+    {
+      "actual" : [
+        "remove",
+        "31,44,92"
+      ],
+      "expected" : [
+        "remove",
+        "31,44,92"
+      ],
+      "name" : "remove\/range\/submit-original-mode-and-identities",
+      "pass" : true
+    },
+    {
+      "actual" : true,
+      "expected" : true,
+      "name" : "remove\/all\/original-native-table",
+      "pass" : true
+    },
+    {
+      "actual" : 6,
+      "expected" : 6,
+      "name" : "remove\/all\/initial-rows",
+      "pass" : true
+    },
+    {
+      "actual" : "אחד",
+      "expected" : "אחד",
+      "name" : "remove\/all\/original-nib-cell",
+      "pass" : true
+    },
+    {
+      "actual" : [
+        "אחד",
+        "שניים",
+        "ثلاثة",
+        "four",
+        "café",
+        "שבת🙂"
+      ],
+      "expected" : [
+        "אחד",
+        "שניים",
+        "ثلاثة",
+        "four",
+        "café",
+        "שבת🙂"
+      ],
+      "name" : "remove\/all\/all-selected-tags-retained",
+      "pass" : true
+    },
+    {
+      "actual" : [
+
+      ],
+      "expected" : [
+
+      ],
+      "name" : "remove\/all\/remaining-visible-tags",
+      "pass" : true
+    },
+    {
+      "actual" : true,
+      "expected" : true,
+      "name" : "remove\/all\/original-apply-action",
+      "pass" : true
+    },
+    {
+      "actual" : 1,
+      "expected" : 1,
+      "name" : "remove\/all\/submit-once",
+      "pass" : true
+    },
+    {
+      "actual" : [
+        "אחד",
+        "שניים",
+        "ثلاثة",
+        "four",
+        "café",
+        "שבת🙂"
+      ],
+      "expected" : [
+        "אחד",
+        "שניים",
+        "ثلاثة",
+        "four",
+        "café",
+        "שבת🙂"
+      ],
+      "name" : "remove\/all\/submit-exact-tags",
+      "pass" : true
+    },
+    {
+      "actual" : [
+        "remove",
+        "31,44,92"
+      ],
+      "expected" : [
+        "remove",
+        "31,44,92"
+      ],
+      "name" : "remove\/all\/submit-original-mode-and-identities",
+      "pass" : true
+    },
+    {
+      "actual" : true,
+      "expected" : true,
+      "name" : "remove\/existing-draft\/original-native-table",
+      "pass" : true
+    },
+    {
+      "actual" : 5,
+      "expected" : 5,
+      "name" : "remove\/existing-draft\/initial-rows",
+      "pass" : true
+    },
+    {
+      "actual" : "אחד",
+      "expected" : "אחד",
+      "name" : "remove\/existing-draft\/original-nib-cell",
+      "pass" : true
+    },
+    {
+      "actual" : [
+        "draft",
+        "שניים",
+        "אחד",
+        "four",
+        "שבת🙂"
+      ],
+      "expected" : [
+        "draft",
+        "שניים",
+        "אחד",
+        "four",
+        "שבת🙂"
+      ],
+      "name" : "remove\/existing-draft\/all-selected-tags-retained",
+      "pass" : true
+    },
+    {
+      "actual" : [
+        "ثلاثة",
+        "café"
+      ],
+      "expected" : [
+        "ثلاثة",
+        "café"
+      ],
+      "name" : "remove\/existing-draft\/remaining-visible-tags",
+      "pass" : true
+    },
+    {
+      "actual" : true,
+      "expected" : true,
+      "name" : "remove\/existing-draft\/original-apply-action",
+      "pass" : true
+    },
+    {
+      "actual" : 1,
+      "expected" : 1,
+      "name" : "remove\/existing-draft\/submit-once",
+      "pass" : true
+    },
+    {
+      "actual" : [
+        "draft",
+        "שניים",
+        "אחד",
+        "four",
+        "שבת🙂"
+      ],
+      "expected" : [
+        "draft",
+        "שניים",
+        "אחד",
+        "four",
+        "שבת🙂"
+      ],
+      "name" : "remove\/existing-draft\/submit-exact-tags",
+      "pass" : true
+    },
+    {
+      "actual" : [
+        "remove",
+        "31,44,92"
+      ],
+      "expected" : [
+        "remove",
+        "31,44,92"
+      ],
+      "name" : "remove\/existing-draft\/submit-original-mode-and-identities",
+      "pass" : true
+    }
+  ],
+  "failed" : 0,
+  "observations" : [
+    {
+      "actualTokens" : [
+
+      ],
+      "existingTokens" : [
+
+      ],
+      "name" : "add\/empty",
+      "remainingVisibleTags" : [
+        "אחד",
+        "שניים",
+        "ثلاثة",
+        "four",
+        "café",
+        "שבת🙂"
+      ],
+      "requestedNativeIndices" : [
+
+      ],
+      "requestedTags" : [
+
+      ],
+      "submitted" : [
+
+      ]
+    },
+    {
+      "actualTokens" : [
+        "ثلاثة"
+      ],
+      "existingTokens" : [
+
+      ],
+      "name" : "add\/single",
+      "remainingVisibleTags" : [
+        "אחד",
+        "שניים",
+        "four",
+        "café",
+        "שבת🙂"
+      ],
+      "requestedNativeIndices" : [
+        2
+      ],
+      "requestedTags" : [
+        "ثلاثة"
+      ],
+      "submitted" : [
+        {
+          "ids" : [
+            31,
+            44,
+            92
+          ],
+          "mode" : "add",
+          "tags" : [
+            "ثلاثة"
+          ]
+        }
+      ]
+    },
+    {
+      "actualTokens" : [
+        "אחד",
+        "ثلاثة",
+        "café"
+      ],
+      "existingTokens" : [
+
+      ],
+      "name" : "add\/discontiguous",
+      "remainingVisibleTags" : [
+        "שניים",
+        "four",
+        "שבת🙂"
+      ],
+      "requestedNativeIndices" : [
+        0,
+        2,
+        4
+      ],
+      "requestedTags" : [
+        "אחד",
+        "ثلاثة",
+        "café"
+      ],
+      "submitted" : [
+        {
+          "ids" : [
+            31,
+            44,
+            92
+          ],
+          "mode" : "add",
+          "tags" : [
+            "אחד",
+            "ثلاثة",
+            "café"
+          ]
+        }
+      ]
+    },
+    {
+      "actualTokens" : [
+        "שניים",
+        "ثلاثة",
+        "four"
+      ],
+      "existingTokens" : [
+
+      ],
+      "name" : "add\/range",
+      "remainingVisibleTags" : [
+        "אחד",
+        "café",
+        "שבת🙂"
+      ],
+      "requestedNativeIndices" : [
+        1,
+        2,
+        3
+      ],
+      "requestedTags" : [
+        "שניים",
+        "ثلاثة",
+        "four"
+      ],
+      "submitted" : [
+        {
+          "ids" : [
+            31,
+            44,
+            92
+          ],
+          "mode" : "add",
+          "tags" : [
+            "שניים",
+            "ثلاثة",
+            "four"
+          ]
+        }
+      ]
+    },
+    {
+      "actualTokens" : [
+        "אחד",
+        "שניים",
+        "ثلاثة",
+        "four",
+        "café",
+        "שבת🙂"
+      ],
+      "existingTokens" : [
+
+      ],
+      "name" : "add\/all",
+      "remainingVisibleTags" : [
+
+      ],
+      "requestedNativeIndices" : [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "requestedTags" : [
+        "אחד",
+        "שניים",
+        "ثلاثة",
+        "four",
+        "café",
+        "שבת🙂"
+      ],
+      "submitted" : [
+        {
+          "ids" : [
+            31,
+            44,
+            92
+          ],
+          "mode" : "add",
+          "tags" : [
+            "אחד",
+            "שניים",
+            "ثلاثة",
+            "four",
+            "café",
+            "שבת🙂"
+          ]
+        }
+      ]
+    },
+    {
+      "actualTokens" : [
+        "draft",
+        "שניים",
+        "אחד",
+        "four",
+        "שבת🙂"
+      ],
+      "existingTokens" : [
+        "draft",
+        "שניים"
+      ],
+      "name" : "add\/existing-draft",
+      "remainingVisibleTags" : [
+        "ثلاثة",
+        "café"
+      ],
+      "requestedNativeIndices" : [
+        0,
+        2,
+        4
+      ],
+      "requestedTags" : [
+        "אחד",
+        "four",
+        "שבת🙂"
+      ],
+      "submitted" : [
+        {
+          "ids" : [
+            31,
+            44,
+            92
+          ],
+          "mode" : "add",
+          "tags" : [
+            "draft",
+            "שניים",
+            "אחד",
+            "four",
+            "שבת🙂"
+          ]
+        }
+      ]
+    },
+    {
+      "actualTokens" : [
+
+      ],
+      "existingTokens" : [
+
+      ],
+      "name" : "remove\/empty",
+      "remainingVisibleTags" : [
+        "אחד",
+        "שניים",
+        "ثلاثة",
+        "four",
+        "café",
+        "שבת🙂"
+      ],
+      "requestedNativeIndices" : [
+
+      ],
+      "requestedTags" : [
+
+      ],
+      "submitted" : [
+
+      ]
+    },
+    {
+      "actualTokens" : [
+        "ثلاثة"
+      ],
+      "existingTokens" : [
+
+      ],
+      "name" : "remove\/single",
+      "remainingVisibleTags" : [
+        "אחד",
+        "שניים",
+        "four",
+        "café",
+        "שבת🙂"
+      ],
+      "requestedNativeIndices" : [
+        2
+      ],
+      "requestedTags" : [
+        "ثلاثة"
+      ],
+      "submitted" : [
+        {
+          "ids" : [
+            31,
+            44,
+            92
+          ],
+          "mode" : "remove",
+          "tags" : [
+            "ثلاثة"
+          ]
+        }
+      ]
+    },
+    {
+      "actualTokens" : [
+        "אחד",
+        "ثلاثة",
+        "café"
+      ],
+      "existingTokens" : [
+
+      ],
+      "name" : "remove\/discontiguous",
+      "remainingVisibleTags" : [
+        "שניים",
+        "four",
+        "שבת🙂"
+      ],
+      "requestedNativeIndices" : [
+        0,
+        2,
+        4
+      ],
+      "requestedTags" : [
+        "אחד",
+        "ثلاثة",
+        "café"
+      ],
+      "submitted" : [
+        {
+          "ids" : [
+            31,
+            44,
+            92
+          ],
+          "mode" : "remove",
+          "tags" : [
+            "אחד",
+            "ثلاثة",
+            "café"
+          ]
+        }
+      ]
+    },
+    {
+      "actualTokens" : [
+        "שניים",
+        "ثلاثة",
+        "four"
+      ],
+      "existingTokens" : [
+
+      ],
+      "name" : "remove\/range",
+      "remainingVisibleTags" : [
+        "אחד",
+        "café",
+        "שבת🙂"
+      ],
+      "requestedNativeIndices" : [
+        1,
+        2,
+        3
+      ],
+      "requestedTags" : [
+        "שניים",
+        "ثلاثة",
+        "four"
+      ],
+      "submitted" : [
+        {
+          "ids" : [
+            31,
+            44,
+            92
+          ],
+          "mode" : "remove",
+          "tags" : [
+            "שניים",
+            "ثلاثة",
+            "four"
+          ]
+        }
+      ]
+    },
+    {
+      "actualTokens" : [
+        "אחד",
+        "שניים",
+        "ثلاثة",
+        "four",
+        "café",
+        "שבת🙂"
+      ],
+      "existingTokens" : [
+
+      ],
+      "name" : "remove\/all",
+      "remainingVisibleTags" : [
+
+      ],
+      "requestedNativeIndices" : [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "requestedTags" : [
+        "אחד",
+        "שניים",
+        "ثلاثة",
+        "four",
+        "café",
+        "שבת🙂"
+      ],
+      "submitted" : [
+        {
+          "ids" : [
+            31,
+            44,
+            92
+          ],
+          "mode" : "remove",
+          "tags" : [
+            "אחד",
+            "שניים",
+            "ثلاثة",
+            "four",
+            "café",
+            "שבת🙂"
+          ]
+        }
+      ]
+    },
+    {
+      "actualTokens" : [
+        "draft",
+        "שניים",
+        "אחד",
+        "four",
+        "שבת🙂"
+      ],
+      "existingTokens" : [
+        "draft",
+        "שניים"
+      ],
+      "name" : "remove\/existing-draft",
+      "remainingVisibleTags" : [
+        "ثلاثة",
+        "café"
+      ],
+      "requestedNativeIndices" : [
+        0,
+        2,
+        4
+      ],
+      "requestedTags" : [
+        "אחד",
+        "four",
+        "שבת🙂"
+      ],
+      "submitted" : [
+        {
+          "ids" : [
+            31,
+            44,
+            92
+          ],
+          "mode" : "remove",
+          "tags" : [
+            "draft",
+            "שניים",
+            "אחד",
+            "four",
+            "שבת🙂"
+          ]
+        }
+      ]
+    }
+  ],
+  "originalNib" : "\/Users\/m1\/validation\/otz-completion-annotation-tag-selection-29cba681\/candidate02\/TagSelectionComponent.app\/Contents\/Resources\/Tag.nib",
+  "passed" : 104,
+  "qualification" : "Full original AppKit controller, table, token field, native selection\/action and original nib. In-memory submit recorder only; no annotation store\/database, mounted application, pointer automation or full product acceptance.",
+  "scenarios" : 12
+}

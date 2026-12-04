@@ -298,14 +298,15 @@ class AnnotationTagVC: NSViewController {
     }
 
     private func syncTokenFieldWithSelection() {
-        let selectedRow = tableView.selectedRow
-        guard selectedRow >= 0, filteredTags.indices.contains(selectedRow) else { return }
+        let selectedTags = tableView.selectedRowIndexes.compactMap {
+            filteredTags.indices.contains($0) ? filteredTags[$0] : nil
+        }
+        guard !selectedTags.isEmpty else { return }
         
         var tokens = (tokenField.objectValue as? [String]) ?? []
-        let selectedTag = filteredTags[selectedRow]
-        
-        guard !tokens.contains(selectedTag) else { return }
-        tokens.append(selectedTag)
+        for selectedTag in selectedTags where !tokens.contains(selectedTag) {
+            tokens.append(selectedTag)
+        }
         tokenField.objectValue = tokens
     }
     

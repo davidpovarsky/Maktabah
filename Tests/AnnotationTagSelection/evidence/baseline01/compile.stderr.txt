@@ -1,0 +1,21 @@
+/Users/m1/validation/otz-completion-annotation-tag-selection-29cba681/baseline01/generated/OriginalHelperMembers.swift:11:23: warning: call to main actor-isolated instance method 'register(_:forIdentifier:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+ 7 |             ?? PlatformFont.systemFont(ofSize: size)
+ 8 |     }
+ 9 |     static func registerNib(tableView: NSTableView, nibName: CellIViewIdentifier, cellIdentifier: CellIViewIdentifier) {
+   |                 `- note: add '@MainActor' to make static method 'registerNib(tableView:nibName:cellIdentifier:)' part of global actor 'MainActor'
+10 |         if let folderNib = NSNib(nibNamed: nibName.rawValue, bundle: nil) {
+11 |             tableView.register(folderNib, forIdentifier: NSUserInterfaceItemIdentifier(rawValue: cellIdentifier.rawValue))
+   |                       `- warning: call to main actor-isolated instance method 'register(_:forIdentifier:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+12 |         } else {
+13 |             Logger.app.error("couldnt register Nib \(cellIdentifier.rawValue, privacy: .public)")
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSTableView.h:550:1: note: calls to instance method 'register(_:forIdentifier:)' from outside of its actor context are implicitly asynchronous
+548 | /* View Based TableView: Registers (or associates) the 'nib' with 'identifier' so the table can instantiate views from it when a view with 'identifier' is requested. Generally, this means one calls -makeViewWithIdentifier:'identifier' owner:, and there was no NIB created at design time for this particular table view that could be found. This allows dynamic loading of nibs that can be associated with the table. To remove a previously associated NIB for a given identifier, pass in 'nil' for the nib value.
+549 |  */
+550 | - (void)registerNib:(nullable NSNib *)nib forIdentifier:(NSUserInterfaceItemIdentifier)identifier API_AVAILABLE(macos(10.8));
+    | |- note: calls to instance method 'register(_:forIdentifier:)' from outside of its actor context are implicitly asynchronous
+    | `- note: main actor isolation inferred from inheritance from class 'NSControl'
+551 | 
+552 | /* View Based TableView: Returns a dictionary of all registered nibs. The keys are the identifier, and the value is the NSNib that is registered.
+
+[#ActorIsolatedCall]: <https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call>
