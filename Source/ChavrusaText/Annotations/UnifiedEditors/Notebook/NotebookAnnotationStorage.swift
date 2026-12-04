@@ -200,21 +200,32 @@ final class NotebookAnnotationStorage: NotebookAnnotationEditorStorage {
         switch outcome {
         case .committed(let committed):
             try validateReceipt(committed.receipt, operation: operation)
-            guard committed.snapshot.annotationUUID == operation.intent.snapshot.annotationUUID,
-                  committed.snapshot.revision == committed.receipt.revision,
-                  committed.snapshot.version?.mutationID == committed.receipt.mutationID,
-                  committed.snapshot.version?.payloadDigest == committed.receipt.payloadDigest else {
-                throw NotebookEditorError.invalidStorageResponse
-            }
-            do { try requireCurrent() }
-            catch {
+            do {
+                guard committed.snapshot.annotationUUID == operation.intent.snapshot.annotationUUID,
+                      committed.snapshot.revision == committed.receipt.revision,
+                      committed.snapshot.version?.mutationID == committed.receipt.mutationID,
+                      committed.snapshot.version?.payloadDigest == committed.receipt.payloadDigest else {
+                    throw NotebookEditorError.invalidStorageResponse
+                }
+                try requireCurrent()
+                // Read the acknowledged original snapshot, never an optimistic
+                // copy of the requested source or the secondary text preview.
+                saved = try NotebookAnnotationProjection.document(from: committed.snapshot, title: baseline.title)
+                guard Self.sameText(saved.documentID, baseline.documentID),
+                      Self.sameText(saved.projectionID, baseline.projectionID),
+                      saved.syntax == baseline.syntax,
+                      Self.sameText(saved.title, baseline.title),
+                      Self.sameText(saved.source, operation.changes.source ?? baseline.source) else {
+                    throw NotebookEditorError.invalidStorageResponse
+                }
+            } catch {
+                // The validated receipt proves this operation committed. Keep
+                // its draft/receipt and block redispatch, even if projection or
+                // response validation failed while the owner remained current.
+                // StorageError means no write to the original Notebook SDK.
                 committedWithoutDelivery = committed.receipt
                 throw NotebookAnnotationDeliveryError.committedWithoutOwnership
             }
-            // Read the acknowledged original snapshot, never an optimistic copy
-            // of the requested source. No post-COMMIT ownership failure can be
-            // translated into a claim that the transaction did not happen.
-            saved = try NotebookAnnotationProjection.document(from: committed.snapshot, title: baseline.title)
             receipt = committed.receipt
             committedSnapshot = committed.snapshot
         case .completedWithoutOwnership(let confirmedReceipt):
@@ -224,13 +235,6 @@ final class NotebookAnnotationStorage: NotebookAnnotationEditorStorage {
             // Do not synthesize a new document from requested source, a receipt
             // revision or old opaque bytes. Retain the SDK draft and operation.
             throw NotebookAnnotationDeliveryError.committedWithoutOwnership
-        }
-        guard Self.sameText(saved.documentID, baseline.documentID),
-              Self.sameText(saved.projectionID, baseline.projectionID),
-              saved.syntax == baseline.syntax,
-              Self.sameText(saved.title, baseline.title),
-              Self.sameText(saved.source, operation.changes.source ?? baseline.source) else {
-            throw NotebookEditorError.invalidStorageResponse
         }
         snapshot = committedSnapshot
         acknowledged = .init(changes: operation.changes, baseline: operation.baseline,
