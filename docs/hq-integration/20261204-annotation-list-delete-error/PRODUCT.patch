@@ -1,0 +1,13 @@
+diff --git a/Source/Features/Annotations/iOS/AnnotationListView.swift b/Source/Features/Annotations/iOS/AnnotationListView.swift
+index 7e236fa..aad927e 100644
+--- a/Source/Features/Annotations/iOS/AnnotationListView.swift
++++ b/Source/Features/Annotations/iOS/AnnotationListView.swift
+@@ -405,7 +405,7 @@ private extension View {
+                     }
+                 },
+                 onDelete: { id in
+-                    viewModel.deleteAnnotation(id: id)
++                    try AnnotationStore.shared.deleteAnnotation(id: id)
+                     UINotificationFeedbackGenerator().notificationOccurred(.warning)
+                 }, nativeSurface: nativeSurface,
+                 nativeControls: nativeControls.flatMap { controls in

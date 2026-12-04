@@ -1,0 +1,31 @@
+{
+  "currentBase": "d7f79404e0294968d2ffaff3143177ca6c9562b0",
+  "upstreamRepository": "bismillah-100/Maktabah",
+  "upstreamBranch": "main",
+  "upstreamSHA": "4203de5fd77beb119e5826e039be1a61325f7be0",
+  "mergeBase": "a0ed0df908a6cb38bc459d4baaeb400f447b2fc4",
+  "comparison": {
+    "status": "diverged",
+    "ahead": 3271,
+    "behind": 33
+  },
+  "matrix": [
+    {
+      "path": "Source/Features/Annotations/iOS/AnnotationListView.swift",
+      "classification": "UPSTREAM_OWNED with existing downstream integration outside the allocated statement",
+      "upstreamBlob": "5a208c8a41944e2b91d046a5afbc124c6007e6b9",
+      "currentBlob": "7e236fa815c8451f9ff6d9743b5ea2a8f777e884",
+      "originalUpstreamCallbackAlsoUsesNonthrowingVM": true,
+      "authorizedDelta": "One existing saved-editor onDelete call -> try original Store; warning remains after success",
+      "alternativeConsidered": "A new adapter would either repeat this caller wiring or retain the swallowing VM call; changing VM's API/all callers is broader. Existing adjacent onSave already uses the throwing original Store.",
+      "preservation": "No unrelated native routing, imports, UI layout, original sheet, optimistic list action, Store, VM or SDK mutation. Exact one-statement inverse required."
+    },
+    {
+      "path": "Tests/HQ/annotations/AnnotationListDeleteErrorControls.py",
+      "classification": "NEW_DOWNSTREAM_FOCUSED_PROOF",
+      "purpose": "Original callback/member behavior with explicitly declared ports, not replacement application logic."
+    }
+  ],
+  "qualification": "Read-only current upstream main/API comparison. This is a scoped bug fix, not upstream sync or whole-app parity acceptance. No native/component test has run yet.",
+  "observed_at": "2026-12-04T17:14:56.262800+00:00"
+}

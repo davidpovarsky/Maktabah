@@ -1,0 +1,304 @@
+{
+  "created_at": 1796405906.6286786,
+  "base": "d7f79404e0294968d2ffaff3143177ca6c9562b0",
+  "product_path": "Source/Features/Annotations/iOS/AnnotationListView.swift",
+  "product_before_sha256": "cc234714d18265d9e950ccef11e265b4fd3c604298dedb385b5ef17f4314bd28",
+  "product_after_sha256": "72e02138a26222aa44297cf750341ad8b8e065b1ee3846f62161901f257b8067",
+  "runner_sha256": "bcdb836338e31fe94319f49120a6c6223c46a25915a25c2060e73b936f8b65fa",
+  "exact_whole_file_one_call_inverse": true,
+  "qualified_pair": {
+    "baseline01": {
+      "passed": 28,
+      "failed": 21,
+      "setup_passed": 2,
+      "setup_failed": 0,
+      "compile_exit": 0,
+      "runtime_exit": 1,
+      "wrapper_exit": 1,
+      "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+      "owned_group_remaining": [],
+      "result_sha256": "35be7c53a354ca1a94f1f40cc618f947e3d0143473fbaf1b841da1836d589471",
+      "manifest_sha256": "d5040dc50f9ef8728b8b66857af7e308a19ad2e9af009eca4abf1b5b8a09b1e4",
+      "cases_sha256": "695a7c732a3fd53f6dd76547e8b46e7c52ba19d3b06fcd89c7e821bdd6bf5c5c",
+      "wrapper_sha256": "9844807e176d382d98adeb36c1279ad25a5d2727986460ca0a5aafadbf565ba6",
+      "toolchain_sha256": "1a452476399d10b3cf65fbf0f6dbd9b69d6f9a05c954d0c934e6b0514df976e0",
+      "compile_seconds": 3.5961257079999998,
+      "runtime_seconds": 0.19613770799999974,
+      "inputs": [
+        {
+          "path": "Source/Features/Annotations/iOS/AnnotationListView.swift",
+          "bytes": 17385,
+          "sha256": "cc234714d18265d9e950ccef11e265b4fd3c604298dedb385b5ef17f4314bd28",
+          "git_blob": "7e236fa815c8451f9ff6d9743b5ea2a8f777e884",
+          "role": "member_source"
+        },
+        {
+          "path": "Source/Features/Annotations/ViewModel/AnnotationViewModel.swift",
+          "bytes": 12197,
+          "sha256": "d798201565959f6007e7b36085ed520ec1de9248a6b39d807dbcee0d9f1e7d72",
+          "git_blob": "d872f253289346bce87079359ed1c7dece77ff8b",
+          "role": "member_source"
+        },
+        {
+          "path": "Source/Features/Reader/iOS/iOSAnnotationEditorSheet.swift",
+          "bytes": 31901,
+          "sha256": "cdd9c5740a5bb0798f5982dd0b86a3759ac1546c47e73436e7e19922cecb0803",
+          "git_blob": "b28126300a341e908b81cb850db54b034a735a23",
+          "role": "member_source"
+        },
+        {
+          "path": "Source/Features/Annotations/Database/AnnotationStore.swift",
+          "bytes": 16370,
+          "sha256": "ab7bf992319ce811e0b6729e8efa0982d63eab4f16eafb941430643d73afb292",
+          "git_blob": "8f3445c38848c85d99d86428d0a4055ad01374d1",
+          "role": "contract_reference_only"
+        },
+        {
+          "path": "Source/Features/Annotations/Models/Annotation.swift",
+          "bytes": 1580,
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7",
+          "git_blob": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+          "role": "whole_compiled_model"
+        },
+        {
+          "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+          "bytes": 32419,
+          "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+          "git_blob": "99449ab86273bbf6e9f128bf0f5e64f4bafd0821",
+          "role": "whole_compiled_model"
+        },
+        {
+          "path": "Tests/HQ/miniapps/run_saved_note_presentation_checks.py",
+          "bytes": 9057,
+          "sha256": "71a2c02054dc60ccfa8a83bb0fba82186af6703fbf3d0bdc295912280d3679d8",
+          "git_blob": "ccc91824290837f710295dc500c70b7b88f71160",
+          "role": "original_extractor"
+        },
+        {
+          "path": "Tests/HQ/annotations/AnnotationListDeleteErrorControls.py",
+          "bytes": 29636,
+          "sha256": "bcdb836338e31fe94319f49120a6c6223c46a25915a25c2060e73b936f8b65fa",
+          "git_blob": "f0954c4621c0b4c1822f1962e45f9300f6e8c661",
+          "role": "runner"
+        }
+      ]
+    },
+    "candidate01": {
+      "passed": 49,
+      "failed": 0,
+      "setup_passed": 2,
+      "setup_failed": 0,
+      "compile_exit": 0,
+      "runtime_exit": 0,
+      "wrapper_exit": 0,
+      "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+      "owned_group_remaining": [],
+      "result_sha256": "1c44adaac9c1742a5411726f502f62f07b8d59df2af5a47a6df298533e0b17fe",
+      "manifest_sha256": "8985deab99ef0e32f73f981160be3229de2ea3129200877f2f715df2000a61b7",
+      "cases_sha256": "d50cad0db0b38140762a98960773fd961d13db4172e932229da989e05f2ab1b2",
+      "wrapper_sha256": "8d6a52be56d1ea9ae0878e7f1e68171bbaf6e56e37f92b1c2c1a72bb7ac58172",
+      "toolchain_sha256": "c1aebb5351405bcb1d18a611f95331677c9f2c92a48fc0b4b64af15517c3d23f",
+      "compile_seconds": 3.301776708,
+      "runtime_seconds": 0.1730828329999996,
+      "inputs": [
+        {
+          "path": "Source/Features/Annotations/iOS/AnnotationListView.swift",
+          "bytes": 17402,
+          "sha256": "72e02138a26222aa44297cf750341ad8b8e065b1ee3846f62161901f257b8067",
+          "git_blob": "aad927e8c62af4226ef51fd0ea5fd99a5df0cc31",
+          "role": "member_source"
+        },
+        {
+          "path": "Source/Features/Annotations/ViewModel/AnnotationViewModel.swift",
+          "bytes": 12197,
+          "sha256": "d798201565959f6007e7b36085ed520ec1de9248a6b39d807dbcee0d9f1e7d72",
+          "git_blob": "d872f253289346bce87079359ed1c7dece77ff8b",
+          "role": "member_source"
+        },
+        {
+          "path": "Source/Features/Reader/iOS/iOSAnnotationEditorSheet.swift",
+          "bytes": 31901,
+          "sha256": "cdd9c5740a5bb0798f5982dd0b86a3759ac1546c47e73436e7e19922cecb0803",
+          "git_blob": "b28126300a341e908b81cb850db54b034a735a23",
+          "role": "member_source"
+        },
+        {
+          "path": "Source/Features/Annotations/Database/AnnotationStore.swift",
+          "bytes": 16370,
+          "sha256": "ab7bf992319ce811e0b6729e8efa0982d63eab4f16eafb941430643d73afb292",
+          "git_blob": "8f3445c38848c85d99d86428d0a4055ad01374d1",
+          "role": "contract_reference_only"
+        },
+        {
+          "path": "Source/Features/Annotations/Models/Annotation.swift",
+          "bytes": 1580,
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7",
+          "git_blob": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+          "role": "whole_compiled_model"
+        },
+        {
+          "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+          "bytes": 32419,
+          "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+          "git_blob": "99449ab86273bbf6e9f128bf0f5e64f4bafd0821",
+          "role": "whole_compiled_model"
+        },
+        {
+          "path": "Tests/HQ/miniapps/run_saved_note_presentation_checks.py",
+          "bytes": 9057,
+          "sha256": "71a2c02054dc60ccfa8a83bb0fba82186af6703fbf3d0bdc295912280d3679d8",
+          "git_blob": "ccc91824290837f710295dc500c70b7b88f71160",
+          "role": "original_extractor"
+        },
+        {
+          "path": "Tests/HQ/annotations/AnnotationListDeleteErrorControls.py",
+          "bytes": 29636,
+          "sha256": "bcdb836338e31fe94319f49120a6c6223c46a25915a25c2060e73b936f8b65fa",
+          "git_blob": "f0954c4621c0b4c1822f1962e45f9300f6e8c661",
+          "role": "runner"
+        }
+      ]
+    }
+  },
+  "identical_product_checks": 49,
+  "separate_setup_checks": 2,
+  "all_changed_actuals_are_baseline_failures": [
+    "direct_refusal.exact_error",
+    "direct_refusal.exact_message",
+    "direct_refusal.no_warning",
+    "direct_refusal.exact_order",
+    "sheet_refusal.no_dismiss",
+    "sheet_refusal.exact_message",
+    "sheet_refusal.no_warning",
+    "sheet_refusal.exact_order",
+    "retry.first_stays_open",
+    "retry.first_exact_message",
+    "retry.dismiss_once",
+    "retry.warn_once",
+    "retry.exact_order",
+    "repeated_refusal.second_message",
+    "repeated_refusal.no_dismiss",
+    "repeated_refusal.no_warning",
+    "repeated_refusal.exact_order",
+    "independent.first_error",
+    "independent.first_open",
+    "independent.one_warning",
+    "independent.exact_order"
+  ],
+  "same_toolchain_and_compile_environment": {
+    "swiftc_invocation": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    "swiftc_resolved": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend",
+    "swiftc_sha256": "84b410d8143298f90ab0b721d488dab90e2fdbf23577ae6186162832a1155cb7",
+    "swiftc_version": {
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+      "stderr": "swift-driver version: 1.168.6 "
+    },
+    "sdk_path": {
+      "command": [
+        "xcrun",
+        "--sdk",
+        "macosx",
+        "--show-sdk-path"
+      ],
+      "exit": 0,
+      "stdout": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk\n",
+      "stderr": ""
+    },
+    "sdk_version": {
+      "command": [
+        "xcrun",
+        "--sdk",
+        "macosx",
+        "--show-sdk-version"
+      ],
+      "exit": 0,
+      "stdout": "27.0\n",
+      "stderr": ""
+    },
+    "developer_path": {
+      "command": [
+        "xcode-select",
+        "-p"
+      ],
+      "exit": 0,
+      "stdout": "/Applications/Xcode.app/Contents/Developer\n",
+      "stderr": ""
+    },
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "uname": [
+      "Darwin",
+      "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+      "27.0.0",
+      "Darwin Kernel Version 27.0.0: Tue Aug 11 21:20:40 PDT 2026; root:xnu-13432.1.9~1/RELEASE_ARM64_T6020",
+      "arm64",
+      "arm"
+    ],
+    "relevant_environment": {
+      "SDKROOT": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+      "DEVELOPER_DIR": null,
+      "TOOLCHAINS": null,
+      "SWIFT_EXEC": null,
+      "MACOSX_DEPLOYMENT_TARGET": null,
+      "SWIFTFLAGS": null,
+      "CFLAGS": null,
+      "CXXFLAGS": null,
+      "CPATH": "/usr/local/include",
+      "LIBRARY_PATH": "/usr/local/lib",
+      "DYLD_LIBRARY_PATH": null,
+      "PATH": "/opt/homebrew/bin:/opt/homebrew/sbin:/Users/m1/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+    },
+    "runner_sdk_flag": "No explicit -sdk; retained actual SDKROOT/default Xcode metadata, frozen runner unchanged"
+  },
+  "normalized_compile_command": [
+    "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    "-j",
+    "1",
+    "-parse-as-library",
+    "-swift-version",
+    "6",
+    "-strict-concurrency=complete",
+    "-warnings-as-errors",
+    "-module-name",
+    "AnnotationListDeleteErrorComponent",
+    "-module-cache-path",
+    "/Users/m1/builds/Maktabah-d7f79404-annotation-list-delete-error-29cba681/<PHASE>/module-cache",
+    "/Users/m1/builds/Maktabah-d7f79404-annotation-list-delete-error-29cba681/<PHASE>/inputs/Source/Features/Annotations/Models/Annotation.swift",
+    "/Users/m1/builds/Maktabah-d7f79404-annotation-list-delete-error-29cba681/<PHASE>/inputs/Source/LibraryBackend/LibraryBackendModels.swift",
+    "/Users/m1/builds/Maktabah-d7f79404-annotation-list-delete-error-29cba681/<PHASE>/Boundaries.swift",
+    "/Users/m1/builds/Maktabah-d7f79404-annotation-list-delete-error-29cba681/<PHASE>/OriginalMembers.swift",
+    "/Users/m1/builds/Maktabah-d7f79404-annotation-list-delete-error-29cba681/<PHASE>/Driver.swift",
+    "-o",
+    "/Users/m1/builds/Maktabah-d7f79404-annotation-list-delete-error-29cba681/<PHASE>/checks"
+  ],
+  "raw_files_rehashed": 68,
+  "archive_members_rehashed": 69,
+  "raw_archive_sha256": "4618d67493d7fe20678ec7def1503a12740c51c7399d74f51a0c60ada2eb8bd0",
+  "raw_index_sha256": "e7117a1033ed681502ea95ce94f907dc9164405621a6262bf3c2725616e062e5",
+  "source_snapshots_bound": 16,
+  "original_git_sources_per_phase": 7,
+  "unchanged_input_files": 7,
+  "exact_original_members_reconstructed": 8,
+  "callback_declarations_bound": 2,
+  "generated_shells_reconstructed": 6,
+  "whole_original_models_compiled_each": 2,
+  "actual_compile_inputs_each": 5,
+  "old_pr60_suite_rerun": false,
+  "claim": "Original saved-editor callback propagates Store refusal to the unchanged Sheet catch; feedback and dismissal happen only after success, with draft and retry behavior preserved.",
+  "boundaries": [
+    "Store is an explicit configured in-memory throwing endpoint; original Store is source-contract reference only.",
+    "Exact List closure, original VM swallowing method, original Sheet delete action and alert-OK body are executed in declared actor/class shells.",
+    "Native invalidation, mutable draft state, feedback and dismiss are recording ports; no mounted SwiftUI/UIKit, live editor/observer, real haptic or dismissal claim.",
+    "No repository/SQLite/CloudKit/cache/event/store execution, App/SDK build, full device/native acceptance or import execution.",
+    "Actual same-host compiler/SHA/resolved path, SDKROOT, Xcode/SDK version and relevant environment captured; frozen runner has no explicit -sdk.",
+    "OS frameworks themselves are not independently byte-hashed; same observed host/toolchain/environment qualifies only this component.",
+    "The original optimistic list swipe/context actions, VM, Store and Sheet source remain unchanged."
+  ],
+  "retained_preparation_notes": [
+    "Pre-edit16-space context guard refused before any source write; exact20-space source was read and reverified before the allocated one-call edit."
+  ]
+}

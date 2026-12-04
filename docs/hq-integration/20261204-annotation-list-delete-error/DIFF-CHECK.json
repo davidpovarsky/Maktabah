@@ -1,0 +1,21 @@
+{
+  "at": 1796406178.817535,
+  "checks": {
+    "product": {
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "product_and_test": {
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "whole_staged_before_receipt": {
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  },
+  "scope": "Product/test and complete prepared proof; executed source and fixture bytes were not reformatted."
+}

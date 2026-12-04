@@ -405,7 +405,7 @@ private extension View {
                     }
                 },
                 onDelete: { id in
-                    viewModel.deleteAnnotation(id: id)
+                    try AnnotationStore.shared.deleteAnnotation(id: id)
                     UINotificationFeedbackGenerator().notificationOccurred(.warning)
                 }, nativeSurface: nativeSurface,
                 nativeControls: nativeControls.flatMap { controls in

@@ -1,0 +1,15 @@
+{
+  "at": 1796405376.4941607,
+  "base": "d7f79404e0294968d2ffaff3143177ca6c9562b0",
+  "branch": "otz/completion-annotation-list-delete-error-20261204",
+  "path": "Source/Features/Annotations/iOS/AnnotationListView.swift",
+  "before_sha256": "cc234714d18265d9e950ccef11e265b4fd3c604298dedb385b5ef17f4314bd28",
+  "after_sha256": "72e02138a26222aa44297cf750341ad8b8e065b1ee3846f62161901f257b8067",
+  "after_git_blob": "aad927e8c62af4226ef51fd0ea5fd99a5df0cc31",
+  "exact_inverse": true,
+  "sole_call_change": true,
+  "baseline": "baseline01 qualified original28PASS21FAIL+2setup",
+  "unchanged_runner_sha256": "bcdb836338e31fe94319f49120a6c6223c46a25915a25c2060e73b936f8b65fa",
+  "prior_edit_guard": "First 16-space context mismatch was caught before any write; exact20-space source then read and used. Original SHA reverified.",
+  "git_status": " M Source/Features/Annotations/iOS/AnnotationListView.swift\n?? Tests/HQ/annotations/AnnotationListDeleteErrorControls.py\n"
+}
