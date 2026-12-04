@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-04T19:29:39.330973+00:00",
+  "base": "b0bd0d4b260e9b7bb5333f0ce98fa5f1f7b68a43",
+  "branch": "otz/completion-annotation-normalized-range-20261204",
+  "scope": "Only normalizedRange(of:in:) and normalized(_:) in original resolver",
+  "before_sha256": "58f3be9e7e1d5b9291236bbda7dd51c6aaac47664816e7c9d784833830862f55",
+  "after_sha256": "54610a8f0acd0b8986343602f34fa7945a945bae69080128fe5037d1c621cbbd",
+  "bytes": 5893,
+  "inverse_units": 2,
+  "whole_other_bytes_exact": true,
+  "frozen_runner_sha256": "9e2f484e09e1037c1bc212ceac08d11d79dd8a4db76b35b1c7afbd048906fccc",
+  "baseline_gate_sha256": "e2d8c2b0da94672d0548c15e88685432726b2a98e962623338a7c029f9f7bc18",
+  "pre_status": "?? Tests/HQ/annotations/AnnotationNormalizedRangeControls.py\n",
+  "post_status": " M Source/LibraryBackend/Annotations/Annotation+LibraryResolution.swift\n?? Tests/HQ/annotations/AnnotationNormalizedRangeControls.py\n",
+  "product_diff_check": 0,
+  "candidate_native": "NOT_RUN"
+}

@@ -1,0 +1,4255 @@
+{
+  "schema": "otz-annotation-normalized-range-pair/1",
+  "at": "2026-12-04T19:40:25.435581+00:00",
+  "qualified_pair": true,
+  "base": "b0bd0d4b260e9b7bb5333f0ce98fa5f1f7b68a43",
+  "branch": "otz/completion-annotation-normalized-range-20261204",
+  "product": {
+    "path": "Source/LibraryBackend/Annotations/Annotation+LibraryResolution.swift",
+    "before_sha256": "58f3be9e7e1d5b9291236bbda7dd51c6aaac47664816e7c9d784833830862f55",
+    "after_sha256": "54610a8f0acd0b8986343602f34fa7945a945bae69080128fe5037d1c621cbbd",
+    "two_members": [
+      {
+        "signature": "static func normalizedRange(of needle:",
+        "before_sha256": "ebb7ba33f0c5841242437483b2d1bb3addaa7ce6a77e9d5657583c8806330221",
+        "after_sha256": "059ab7bd98fdd864ab808833f5252d5ff06fcfc0506b43f1d3e6ee0709412943"
+      },
+      {
+        "signature": "private static func normalized(_ value:",
+        "before_sha256": "f3c93130eafaffa7f6ccaef4817b2fed9b86298293bee62c5db1045275b4aa6a",
+        "after_sha256": "cc7591a4ef71b2fceb058cadaa7001a04b736e45c0ab860c86717e00f11b497d"
+      }
+    ],
+    "all_other_bytes_exact": true
+  },
+  "runner": {
+    "path": "Tests/HQ/annotations/AnnotationNormalizedRangeControls.py",
+    "sha256": "9e2f484e09e1037c1bc212ceac08d11d79dd8a4db76b35b1c7afbd048906fccc"
+  },
+  "controller_sha256": "8f31dfcbbadef499accbe7f0d3fff80326757f696f0ec0d9adffc281b01572de",
+  "raw": {
+    "archive": "NATIVE-RAW-EVIDENCE.tar.gz",
+    "sha256": "4ce3a9174f50252044a9c835c4ad3fbf498acae9b2399bd9089584e221368f04",
+    "bytes": 338695,
+    "index_sha256": "440e3ad0c57ac8e1177d3fbc7a9d4d5d20967697519fa3d6508404c1fb88feae",
+    "files": 92,
+    "tar_members": 93,
+    "all_mirrored_bytes_rehashed": true
+  },
+  "phases": {
+    "baseline02": {
+      "result_sha256": "34d02e7b353862e29d1b47b5c9e4db802fd537051f4cc9fad216e7683f5af619",
+      "cases_sha256": "b0e8611b6455f1009df7f61398dc2cf9d0c6ecced14beee1ee01a2a590dd5b3e",
+      "inputs_sha256": "89058c39733f9a3fa8c148885a4ae155a4c63a71819fbe5f274a68835a2976c0",
+      "compile_exit": 0,
+      "runtime_exit": 1,
+      "strict_wrapper_exit": 1,
+      "outer_exit": 1,
+      "product": {
+        "pass": 51,
+        "fail": 29,
+        "total": 80
+      },
+      "separate_qualification": {
+        "pass": 4,
+        "fail": 0
+      },
+      "whole_originals": 3,
+      "source_references_only": 3,
+      "compiler_inputs": 5,
+      "full_owned_group_terminal": true,
+      "cleanup_signals": 0,
+      "inputs_unchanged": true,
+      "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+      "platform": "macOS-27.0-arm64-arm-64bit",
+      "compiler": {
+        "path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "resolved": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend",
+        "sha256": "84b410d8143298f90ab0b721d488dab90e2fdbf23577ae6186162832a1155cb7",
+        "resolvedSHA256": "84b410d8143298f90ab0b721d488dab90e2fdbf23577ae6186162832a1155cb7",
+        "version": {
+          "argv": [
+            "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+            "--version"
+          ],
+          "exit": 0,
+          "stdout": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+          "stderr": "swift-driver version: 1.168.6 "
+        }
+      },
+      "sdk": {
+        "path": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+        "resolved": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+        "version": "27.0",
+        "settingsSHA256": "90a738dbf3fd88e7f6d35646e19d3a8a716923b9773ce1b67260466d9ceed370"
+      },
+      "python": {
+        "path": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "resolved": "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+        "sha256": "ffb1fbec4c6b040758a1a9ca66e8cd2eb9ea60865d4ac05a357694db7b458301",
+        "version": "3.9.6 (default, Aug 25 2026, 21:26:21) \n[Clang 21.0.0 (clang-2100.3.34.2)]"
+      },
+      "normalized_effective_environment": "{\"ARCHS\": null, \"CFLAGS\": null, \"CLANG_MODULE_CACHE_PATH\": \"<PHASE>/module-cache\", \"CPATH\": \"/usr/local/include\", \"CXXFLAGS\": null, \"DEVELOPER_DIR\": null, \"DYLD_FALLBACK_FRAMEWORK_PATH\": null, \"DYLD_FALLBACK_LIBRARY_PATH\": null, \"DYLD_FRAMEWORK_PATH\": null, \"DYLD_INSERT_LIBRARIES\": null, \"DYLD_LIBRARY_PATH\": null, \"LIBRARY_PATH\": \"/usr/local/lib\", \"MACOSX_DEPLOYMENT_TARGET\": null, \"MODULE_CACHE_DIR\": null, \"PATH\": \"/opt/homebrew/bin:/opt/homebrew/sbin:/Users/m1/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin\", \"SDKROOT\": \"/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk\", \"SWIFTFLAGS\": null, \"SWIFT_DRIVER_SWIFT_FRONTEND_EXEC\": null, \"SWIFT_EXEC\": null, \"SWIFT_MODULE_CACHE_PATH\": \"<PHASE>/module-cache\", \"TMPDIR\": \"<PHASE>-tmp\", \"TOOLCHAINS\": null, \"XDG_CACHE_HOME\": null}",
+      "normalized_compile_argv": "[\"/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc\", \"-j\", \"1\", \"-parse-as-library\", \"-swift-version\", \"6\", \"-module-name\", \"AnnotationNormalizedRangeControls\", \"-module-cache-path\", \"<PHASE>/module-cache\", \"<PHASE>/inputs/Source/LibraryBackend/Annotations/Annotation+LibraryResolution.swift\", \"<PHASE>/inputs/Source/Features/Annotations/Models/Annotation.swift\", \"<PHASE>/inputs/Source/LibraryBackend/LibraryBackendModels.swift\", \"<PHASE>/MemoryReadPorts.swift\", \"<PHASE>/Controls.swift\", \"-o\", \"<PHASE>/controls\"]",
+      "foundationReferences": {
+        "partial_expansion": [
+          9223372036854775807,
+          0
+        ],
+        "partial_expansion_non_bmp": [
+          9223372036854775807,
+          0
+        ]
+      },
+      "compile_seconds": 3.722294583,
+      "runtime_seconds": 0.22004520799999971,
+      "compile_stderr_bytes": 0,
+      "runtime_stderr_bytes": 0,
+      "version_stderr": "swift-driver version: 1.168.6 ",
+      "launch_sha256": "e68c91e3235bd17a4472369157513d12370049e5c7ea7040c6ff81454b577c37",
+      "after_sha256": "9683b3fbb838a1965f165b456dbe0628894cf466cc6bab667e134edb29f25759"
+    },
+    "candidate01": {
+      "result_sha256": "c0789f840ddbd42e4003710cd157eacfb26fc1f9a68dd03a60339ceed165724f",
+      "cases_sha256": "08e916be2be79a802c2788c3abbc5a76836614db51c8ce53768842bb3611fe5e",
+      "inputs_sha256": "879d16eed84071acd794eba677dd121f57ea1f978c10adc14a8f3e8000a5c3fa",
+      "compile_exit": 0,
+      "runtime_exit": 0,
+      "strict_wrapper_exit": 0,
+      "outer_exit": 0,
+      "product": {
+        "pass": 80,
+        "fail": 0,
+        "total": 80
+      },
+      "separate_qualification": {
+        "pass": 4,
+        "fail": 0
+      },
+      "whole_originals": 3,
+      "source_references_only": 3,
+      "compiler_inputs": 5,
+      "full_owned_group_terminal": true,
+      "cleanup_signals": 0,
+      "inputs_unchanged": true,
+      "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+      "platform": "macOS-27.0-arm64-arm-64bit",
+      "compiler": {
+        "path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "resolved": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend",
+        "sha256": "84b410d8143298f90ab0b721d488dab90e2fdbf23577ae6186162832a1155cb7",
+        "resolvedSHA256": "84b410d8143298f90ab0b721d488dab90e2fdbf23577ae6186162832a1155cb7",
+        "version": {
+          "argv": [
+            "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+            "--version"
+          ],
+          "exit": 0,
+          "stdout": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+          "stderr": "swift-driver version: 1.168.6 "
+        }
+      },
+      "sdk": {
+        "path": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+        "resolved": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+        "version": "27.0",
+        "settingsSHA256": "90a738dbf3fd88e7f6d35646e19d3a8a716923b9773ce1b67260466d9ceed370"
+      },
+      "python": {
+        "path": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "resolved": "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+        "sha256": "ffb1fbec4c6b040758a1a9ca66e8cd2eb9ea60865d4ac05a357694db7b458301",
+        "version": "3.9.6 (default, Aug 25 2026, 21:26:21) \n[Clang 21.0.0 (clang-2100.3.34.2)]"
+      },
+      "normalized_effective_environment": "{\"ARCHS\": null, \"CFLAGS\": null, \"CLANG_MODULE_CACHE_PATH\": \"<PHASE>/module-cache\", \"CPATH\": \"/usr/local/include\", \"CXXFLAGS\": null, \"DEVELOPER_DIR\": null, \"DYLD_FALLBACK_FRAMEWORK_PATH\": null, \"DYLD_FALLBACK_LIBRARY_PATH\": null, \"DYLD_FRAMEWORK_PATH\": null, \"DYLD_INSERT_LIBRARIES\": null, \"DYLD_LIBRARY_PATH\": null, \"LIBRARY_PATH\": \"/usr/local/lib\", \"MACOSX_DEPLOYMENT_TARGET\": null, \"MODULE_CACHE_DIR\": null, \"PATH\": \"/opt/homebrew/bin:/opt/homebrew/sbin:/Users/m1/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin\", \"SDKROOT\": \"/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk\", \"SWIFTFLAGS\": null, \"SWIFT_DRIVER_SWIFT_FRONTEND_EXEC\": null, \"SWIFT_EXEC\": null, \"SWIFT_MODULE_CACHE_PATH\": \"<PHASE>/module-cache\", \"TMPDIR\": \"<PHASE>-tmp\", \"TOOLCHAINS\": null, \"XDG_CACHE_HOME\": null}",
+      "normalized_compile_argv": "[\"/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc\", \"-j\", \"1\", \"-parse-as-library\", \"-swift-version\", \"6\", \"-module-name\", \"AnnotationNormalizedRangeControls\", \"-module-cache-path\", \"<PHASE>/module-cache\", \"<PHASE>/inputs/Source/LibraryBackend/Annotations/Annotation+LibraryResolution.swift\", \"<PHASE>/inputs/Source/Features/Annotations/Models/Annotation.swift\", \"<PHASE>/inputs/Source/LibraryBackend/LibraryBackendModels.swift\", \"<PHASE>/MemoryReadPorts.swift\", \"<PHASE>/Controls.swift\", \"-o\", \"<PHASE>/controls\"]",
+      "foundationReferences": {
+        "partial_expansion": [
+          9223372036854775807,
+          0
+        ],
+        "partial_expansion_non_bmp": [
+          9223372036854775807,
+          0
+        ]
+      },
+      "compile_seconds": 3.3852080420000004,
+      "runtime_seconds": 0.21322754199999983,
+      "compile_stderr_bytes": 0,
+      "runtime_stderr_bytes": 0,
+      "version_stderr": "swift-driver version: 1.168.6 ",
+      "launch_sha256": "94dfa6f27956e31a57f717817618b444691829c062fdbcbe8ee134e3a75763de",
+      "after_sha256": "b4c2e1d3d2d74521d73e2315c79731a7e5a872bb5eb35bad7bda6d086362260a"
+    }
+  },
+  "qualified_input_snapshots": [
+    {
+      "phase": "baseline02",
+      "path": "Source/LibraryBackend/Annotations/Annotation+LibraryResolution.swift",
+      "bytes": 4968,
+      "sha256": "58f3be9e7e1d5b9291236bbda7dd51c6aaac47664816e7c9d784833830862f55",
+      "blob": "537bac3ad5570284bc8a75d6c81871fb2484c75f",
+      "role": "whole-original-compiled"
+    },
+    {
+      "phase": "baseline02",
+      "path": "Source/Features/Annotations/Models/Annotation.swift",
+      "bytes": 1580,
+      "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7",
+      "blob": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+      "role": "whole-original-compiled"
+    },
+    {
+      "phase": "baseline02",
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "blob": "99449ab86273bbf6e9f128bf0f5e64f4bafd0821",
+      "role": "whole-original-compiled"
+    },
+    {
+      "phase": "baseline02",
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Annotation.swift",
+      "bytes": 5456,
+      "sha256": "9cb5c06596b751bff69fed774768700d86f6307a6e800ec0fde8f815f37ed62a",
+      "blob": "9dd3f6dfb18b2f2cf6de41918cc2808ae74d462d",
+      "role": "source-reference-only"
+    },
+    {
+      "phase": "baseline02",
+      "path": "Source/LibraryBackend/SharedTorahDataDiagnosticRunner.swift",
+      "bytes": 31553,
+      "sha256": "381778f91b175d5e39e5bd1f26ee37205ae473ccec2de5ded4ddf9365563881f",
+      "blob": "a8d7b8b89ca4384c1c76cdd8d4c3e51f88dfd152",
+      "role": "source-reference-only"
+    },
+    {
+      "phase": "baseline02",
+      "path": "Source/LibraryBackend/LegacyIdentityRegistry.swift",
+      "bytes": 12151,
+      "sha256": "a4f9904516b93b1f0135c458fd6c537e123f91b5bb3d589e56ce6604d1a31025",
+      "blob": "e10c5af8654ce64b7a382323e993f4b373fb46e6",
+      "role": "source-reference-only"
+    },
+    {
+      "phase": "baseline02",
+      "path": "Tests/HQ/annotations/AnnotationNormalizedRangeControls.py",
+      "bytes": 30277,
+      "sha256": "9e2f484e09e1037c1bc212ceac08d11d79dd8a4db76b35b1c7afbd048906fccc",
+      "blob": "9de6377fda7d13b63a686a0cab412c20dc1bd77d",
+      "role": "frozen-runner"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/LibraryBackend/Annotations/Annotation+LibraryResolution.swift",
+      "bytes": 5893,
+      "sha256": "54610a8f0acd0b8986343602f34fa7945a945bae69080128fe5037d1c621cbbd",
+      "blob": "1e71c380595f5f579d1f238ab65ae7c6f4c91e6e",
+      "role": "whole-original-compiled"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Annotations/Models/Annotation.swift",
+      "bytes": 1580,
+      "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7",
+      "blob": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+      "role": "whole-original-compiled"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "blob": "99449ab86273bbf6e9f128bf0f5e64f4bafd0821",
+      "role": "whole-original-compiled"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Annotation.swift",
+      "bytes": 5456,
+      "sha256": "9cb5c06596b751bff69fed774768700d86f6307a6e800ec0fde8f815f37ed62a",
+      "blob": "9dd3f6dfb18b2f2cf6de41918cc2808ae74d462d",
+      "role": "source-reference-only"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/LibraryBackend/SharedTorahDataDiagnosticRunner.swift",
+      "bytes": 31553,
+      "sha256": "381778f91b175d5e39e5bd1f26ee37205ae473ccec2de5ded4ddf9365563881f",
+      "blob": "a8d7b8b89ca4384c1c76cdd8d4c3e51f88dfd152",
+      "role": "source-reference-only"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Source/LibraryBackend/LegacyIdentityRegistry.swift",
+      "bytes": 12151,
+      "sha256": "a4f9904516b93b1f0135c458fd6c537e123f91b5bb3d589e56ce6604d1a31025",
+      "blob": "e10c5af8654ce64b7a382323e993f4b373fb46e6",
+      "role": "source-reference-only"
+    },
+    {
+      "phase": "candidate01",
+      "path": "Tests/HQ/annotations/AnnotationNormalizedRangeControls.py",
+      "bytes": 30277,
+      "sha256": "9e2f484e09e1037c1bc212ceac08d11d79dd8a4db76b35b1c7afbd048906fccc",
+      "blob": "9de6377fda7d13b63a686a0cab412c20dc1bd77d",
+      "role": "frozen-runner"
+    }
+  ],
+  "generated_reconstructions": [
+    {
+      "phase": "baseline02",
+      "path": "MemoryReadPorts.swift",
+      "sha256": "377463095078d8d99f4e923ade3662853f2c619023742b8f8f235f0c1c2cb518",
+      "bytes": 2348
+    },
+    {
+      "phase": "baseline02",
+      "path": "Controls.swift",
+      "sha256": "1ca20fb9bb55ac50fc79e64a91834f1f6432eee0a82e2ed00e0034b207777e54",
+      "bytes": 17803
+    },
+    {
+      "phase": "candidate01",
+      "path": "MemoryReadPorts.swift",
+      "sha256": "377463095078d8d99f4e923ade3662853f2c619023742b8f8f235f0c1c2cb518",
+      "bytes": 2348
+    },
+    {
+      "phase": "candidate01",
+      "path": "Controls.swift",
+      "sha256": "1ca20fb9bb55ac50fc79e64a91834f1f6432eee0a82e2ed00e0034b207777e54",
+      "bytes": 17803
+    }
+  ],
+  "expected_product_names": [
+    "range.ascii",
+    "range.ascii_case",
+    "range.ascii_word",
+    "range.first_occurrence",
+    "range.not_found",
+    "range.empty_needle",
+    "range.empty_text",
+    "range.removed_needle",
+    "range.removed_text",
+    "range.hebrew_phrase",
+    "range.hebrew_internal_mark",
+    "range.hebrew_leading_mark",
+    "range.hebrew_trailing_marks",
+    "range.arabic_marks",
+    "range.interior_and_trailing_marks",
+    "range.directional_leading_and_trailing",
+    "range.directional_internal_and_trailing",
+    "range.original_directional_set",
+    "range.lrm_in_original_span",
+    "range.joiner_in_original_span",
+    "range.expansion_before_tail",
+    "range.expansion_before_interior",
+    "range.expansion_whole_scalar",
+    "range.expansion_only_scalar",
+    "range.expansion_adjacent",
+    "range.two_expansions_before_match",
+    "range.two_expansions_in_match",
+    "range.expansion_after_match",
+    "range.expansion_inside_match",
+    "range.expansion_full_span",
+    "range.expansion_removed_mark_span",
+    "range.expansion_removed_control_span",
+    "range.expansion_leading_control",
+    "range.expansion_final_removed_span",
+    "range.expansion_first_occurrence",
+    "range.expansion_space",
+    "range.non_bmp_before_expansion",
+    "range.non_bmp_match_after_expansion",
+    "range.non_bmp_after_match",
+    "range.non_bmp_in_expanded_span",
+    "range.non_bmp_case",
+    "range.non_bmp_case_after_expansion",
+    "range.contextual_final_sigma",
+    "range.contextual_sigma_mismatch",
+    "range.contextual_nonfinal_sigma",
+    "range.contextual_sigma_after_expansion",
+    "range.contextual_sigma_before_expansion",
+    "range.contextual_sigma_removed_mark",
+    "range.contextual_sigma_expansion_and_mark",
+    "range.non_bmp_ordinary",
+    "range.precomposed_case",
+    "range.precomposed_mark_policy",
+    "range.partial_expansion",
+    "range.partial_expansion_non_bmp",
+    "nil_locator.exact_values",
+    "nil_locator.only_exact_read",
+    "nil_locator.no_identity_reads",
+    "empty_text.exact_values",
+    "empty_text.only_exact_read",
+    "empty_text.no_identity_reads",
+    "expanded.values_and_order",
+    "expanded.repository_reads",
+    "expanded.identity_reads",
+    "filters.values",
+    "filters.repository_reads",
+    "filters.identity_guard_order",
+    "exact_match.values",
+    "exact_match.repository_reads",
+    "exact_match.identity_reads",
+    "exact_read_error.values",
+    "exact_read_error.repository_reads",
+    "book_read_error.original_sorted_values",
+    "book_read_error.repository_reads",
+    "tied_ranges.values_and_id_order",
+    "tied_ranges.repository_reads",
+    "first_normalized_match.values",
+    "first_normalized_match.original_excerpt",
+    "first_normalized_match.repository_reads",
+    "default_repository.values",
+    "default_repository.reads"
+  ],
+  "separate_qualification_names": [
+    "foundation.expanded_lowercase",
+    "foundation.contextual_lowercase",
+    "foundation.partial_reference",
+    "foundation.partial_non_bmp_reference"
+  ],
+  "changed_product_observations": [
+    {
+      "name": "range.expansion_before_tail",
+      "before": {
+        "length": 0,
+        "location": 9223372036854775807,
+        "valid": true
+      },
+      "after": {
+        "length": 1,
+        "location": 2,
+        "selectedUTF16": [
+          88
+        ],
+        "valid": true
+      },
+      "expected": {
+        "length": 1,
+        "location": 2,
+        "selectedUTF16": [
+          88
+        ],
+        "valid": true
+      }
+    },
+    {
+      "name": "range.expansion_before_interior",
+      "before": {
+        "length": 1,
+        "location": 3,
+        "selectedUTF16": [
+          32
+        ],
+        "valid": true
+      },
+      "after": {
+        "length": 1,
+        "location": 2,
+        "selectedUTF16": [
+          97
+        ],
+        "valid": true
+      },
+      "expected": {
+        "length": 1,
+        "location": 2,
+        "selectedUTF16": [
+          97
+        ],
+        "valid": true
+      }
+    },
+    {
+      "name": "range.expansion_whole_scalar",
+      "before": {
+        "length": 2,
+        "location": 0,
+        "selectedUTF16": [
+          304,
+          32
+        ],
+        "valid": true
+      },
+      "after": {
+        "length": 1,
+        "location": 0,
+        "selectedUTF16": [
+          304
+        ],
+        "valid": true
+      },
+      "expected": {
+        "length": 1,
+        "location": 0,
+        "selectedUTF16": [
+          304
+        ],
+        "valid": true
+      }
+    },
+    {
+      "name": "range.expansion_only_scalar",
+      "before": {
+        "length": 0,
+        "location": 9223372036854775807,
+        "valid": true
+      },
+      "after": {
+        "length": 1,
+        "location": 0,
+        "selectedUTF16": [
+          304
+        ],
+        "valid": true
+      },
+      "expected": {
+        "length": 1,
+        "location": 0,
+        "selectedUTF16": [
+          304
+        ],
+        "valid": true
+      }
+    },
+    {
+      "name": "range.expansion_adjacent",
+      "before": {
+        "length": 0,
+        "location": 9223372036854775807,
+        "valid": true
+      },
+      "after": {
+        "length": 1,
+        "location": 1,
+        "selectedUTF16": [
+          88
+        ],
+        "valid": true
+      },
+      "expected": {
+        "length": 1,
+        "location": 1,
+        "selectedUTF16": [
+          88
+        ],
+        "valid": true
+      }
+    },
+    {
+      "name": "range.two_expansions_before_match",
+      "before": {
+        "length": 0,
+        "location": 9223372036854775807,
+        "valid": true
+      },
+      "after": {
+        "length": 1,
+        "location": 2,
+        "selectedUTF16": [
+          88
+        ],
+        "valid": true
+      },
+      "expected": {
+        "length": 1,
+        "location": 2,
+        "selectedUTF16": [
+          88
+        ],
+        "valid": true
+      }
+    },
+    {
+      "name": "range.two_expansions_in_match",
+      "before": {
+        "length": 0,
+        "location": 9223372036854775807,
+        "valid": true
+      },
+      "after": {
+        "length": 2,
+        "location": 0,
+        "selectedUTF16": [
+          304,
+          304
+        ],
+        "valid": true
+      },
+      "expected": {
+        "length": 2,
+        "location": 0,
+        "selectedUTF16": [
+          304,
+          304
+        ],
+        "valid": true
+      }
+    },
+    {
+      "name": "range.expansion_inside_match",
+      "before": {
+        "length": 4,
+        "location": 0,
+        "selectedUTF16": [
+          97,
+          32,
+          304,
+          32
+        ],
+        "valid": true
+      },
+      "after": {
+        "length": 3,
+        "location": 0,
+        "selectedUTF16": [
+          97,
+          32,
+          304
+        ],
+        "valid": true
+      },
+      "expected": {
+        "length": 3,
+        "location": 0,
+        "selectedUTF16": [
+          97,
+          32,
+          304
+        ],
+        "valid": true
+      }
+    },
+    {
+      "name": "range.expansion_full_span",
+      "before": {
+        "length": 0,
+        "location": 9223372036854775807,
+        "valid": true
+      },
+      "after": {
+        "length": 3,
+        "location": 0,
+        "selectedUTF16": [
+          304,
+          32,
+          88
+        ],
+        "valid": true
+      },
+      "expected": {
+        "length": 3,
+        "location": 0,
+        "selectedUTF16": [
+          304,
+          32,
+          88
+        ],
+        "valid": true
+      }
+    },
+    {
+      "name": "range.expansion_removed_mark_span",
+      "before": {
+        "length": 3,
+        "location": 0,
+        "selectedUTF16": [
+          304,
+          769,
+          32
+        ],
+        "valid": true
+      },
+      "after": {
+        "length": 2,
+        "location": 0,
+        "selectedUTF16": [
+          304,
+          769
+        ],
+        "valid": true
+      },
+      "expected": {
+        "length": 2,
+        "location": 0,
+        "selectedUTF16": [
+          304,
+          769
+        ],
+        "valid": true
+      }
+    },
+    {
+      "name": "range.expansion_removed_control_span",
+      "before": {
+        "length": 3,
+        "location": 0,
+        "selectedUTF16": [
+          304,
+          8297,
+          32
+        ],
+        "valid": true
+      },
+      "after": {
+        "length": 2,
+        "location": 0,
+        "selectedUTF16": [
+          304,
+          8297
+        ],
+        "valid": true
+      },
+      "expected": {
+        "length": 2,
+        "location": 0,
+        "selectedUTF16": [
+          304,
+          8297
+        ],
+        "valid": true
+      }
+    },
+    {
+      "name": "range.expansion_leading_control",
+      "before": {
+        "length": 0,
+        "location": 9223372036854775807,
+        "valid": true
+      },
+      "after": {
+        "length": 1,
+        "location": 3,
+        "selectedUTF16": [
+          88
+        ],
+        "valid": true
+      },
+      "expected": {
+        "length": 1,
+        "location": 3,
+        "selectedUTF16": [
+          88
+        ],
+        "valid": true
+      }
+    },
+    {
+      "name": "range.expansion_final_removed_span",
+      "before": {
+        "length": 0,
+        "location": 9223372036854775807,
+        "valid": true
+      },
+      "after": {
+        "length": 3,
+        "location": 2,
+        "selectedUTF16": [
+          88,
+          1456,
+          8236
+        ],
+        "valid": true
+      },
+      "expected": {
+        "length": 3,
+        "location": 2,
+        "selectedUTF16": [
+          88,
+          1456,
+          8236
+        ],
+        "valid": true
+      }
+    },
+    {
+      "name": "range.expansion_first_occurrence",
+      "before": {
+        "length": 1,
+        "location": 2,
+        "selectedUTF16": [
+          32
+        ],
+        "valid": true
+      },
+      "after": {
+        "length": 1,
+        "location": 1,
+        "selectedUTF16": [
+          120
+        ],
+        "valid": true
+      },
+      "expected": {
+        "length": 1,
+        "location": 1,
+        "selectedUTF16": [
+          120
+        ],
+        "valid": true
+      }
+    },
+    {
+      "name": "range.expansion_space",
+      "before": {
+        "length": 1,
+        "location": 2,
+        "selectedUTF16": [
+          120
+        ],
+        "valid": true
+      },
+      "after": {
+        "length": 1,
+        "location": 1,
+        "selectedUTF16": [
+          32
+        ],
+        "valid": true
+      },
+      "expected": {
+        "length": 1,
+        "location": 1,
+        "selectedUTF16": [
+          32
+        ],
+        "valid": true
+      }
+    },
+    {
+      "name": "range.non_bmp_before_expansion",
+      "before": {
+        "length": 0,
+        "location": 9223372036854775807,
+        "valid": true
+      },
+      "after": {
+        "length": 1,
+        "location": 4,
+        "selectedUTF16": [
+          88
+        ],
+        "valid": true
+      },
+      "expected": {
+        "length": 1,
+        "location": 4,
+        "selectedUTF16": [
+          88
+        ],
+        "valid": true
+      }
+    },
+    {
+      "name": "range.non_bmp_match_after_expansion",
+      "before": {
+        "length": 3,
+        "location": 2,
+        "selectedUTF16": [
+          55357,
+          56832,
+          32
+        ],
+        "valid": true
+      },
+      "after": {
+        "length": 2,
+        "location": 2,
+        "selectedUTF16": [
+          55357,
+          56832
+        ],
+        "valid": true
+      },
+      "expected": {
+        "length": 2,
+        "location": 2,
+        "selectedUTF16": [
+          55357,
+          56832
+        ],
+        "valid": true
+      }
+    },
+    {
+      "name": "range.non_bmp_after_match",
+      "before": {
+        "length": 0,
+        "location": 3,
+        "selectedUTF16": [],
+        "valid": true
+      },
+      "after": {
+        "length": 1,
+        "location": 2,
+        "selectedUTF16": [
+          88
+        ],
+        "valid": true
+      },
+      "expected": {
+        "length": 1,
+        "location": 2,
+        "selectedUTF16": [
+          88
+        ],
+        "valid": true
+      }
+    },
+    {
+      "name": "range.non_bmp_in_expanded_span",
+      "before": {
+        "length": 4,
+        "location": 0,
+        "selectedUTF16": [
+          304,
+          55357,
+          56832,
+          32
+        ],
+        "valid": true
+      },
+      "after": {
+        "length": 3,
+        "location": 0,
+        "selectedUTF16": [
+          304,
+          55357,
+          56832
+        ],
+        "valid": true
+      },
+      "expected": {
+        "length": 3,
+        "location": 0,
+        "selectedUTF16": [
+          304,
+          55357,
+          56832
+        ],
+        "valid": true
+      }
+    },
+    {
+      "name": "range.non_bmp_case_after_expansion",
+      "before": {
+        "length": 3,
+        "location": 1,
+        "selectedUTF16": [
+          55297,
+          56320,
+          32
+        ],
+        "valid": true
+      },
+      "after": {
+        "length": 2,
+        "location": 1,
+        "selectedUTF16": [
+          55297,
+          56320
+        ],
+        "valid": true
+      },
+      "expected": {
+        "length": 2,
+        "location": 1,
+        "selectedUTF16": [
+          55297,
+          56320
+        ],
+        "valid": true
+      }
+    },
+    {
+      "name": "range.contextual_sigma_after_expansion",
+      "before": {
+        "length": 0,
+        "location": 9223372036854775807,
+        "valid": true
+      },
+      "after": {
+        "length": 2,
+        "location": 2,
+        "selectedUTF16": [
+          927,
+          931
+        ],
+        "valid": true
+      },
+      "expected": {
+        "length": 2,
+        "location": 2,
+        "selectedUTF16": [
+          927,
+          931
+        ],
+        "valid": true
+      }
+    },
+    {
+      "name": "range.contextual_sigma_expansion_and_mark",
+      "before": {
+        "length": 0,
+        "location": 9223372036854775807,
+        "valid": true
+      },
+      "after": {
+        "length": 3,
+        "location": 2,
+        "selectedUTF16": [
+          927,
+          769,
+          931
+        ],
+        "valid": true
+      },
+      "expected": {
+        "length": 3,
+        "location": 2,
+        "selectedUTF16": [
+          927,
+          769,
+          931
+        ],
+        "valid": true
+      }
+    },
+    {
+      "name": "expanded.values_and_order",
+      "before": [
+        {
+          "book": 41,
+          "cloudID": [
+            115,
+            116,
+            97,
+            98,
+            108,
+            101,
+            45,
+            114,
+            101,
+            99,
+            111,
+            114,
+            100,
+            45,
+            53
+          ],
+          "color": [
+            35,
+            48,
+            53,
+            97,
+            99,
+            102,
+            102
+          ],
+          "content": 7,
+          "context": [
+            112,
+            114,
+            105,
+            111,
+            114,
+            32,
+            101,
+            120,
+            97,
+            99,
+            116,
+            32,
+            99,
+            111,
+            110,
+            116,
+            101,
+            120,
+            116
+          ],
+          "created": 1234,
+          "diacritics": [
+            50,
+            2
+          ],
+          "id": 5,
+          "locator": [
+            111,
+            116,
+            122,
+            97,
+            114,
+            105,
+            97,
+            124,
+            98,
+            111,
+            111,
+            107,
+            58,
+            49,
+            124,
+            108,
+            105,
+            110,
+            101,
+            58,
+            50
+          ],
+          "mode": 1,
+          "modified": 4567,
+          "note": [
+            114,
+            101,
+            116,
+            97,
+            105,
+            110,
+            101,
+            100,
+            32,
+            110,
+            111,
+            116,
+            101,
+            32,
+            47,
+            32,
+            1496,
+            1497,
+            1493,
+            1496,
+            1492,
+            32,
+            55357,
+            56541
+          ],
+          "page": 2,
+          "pageLabel": [
+            73,
+            73
+          ],
+          "part": 1,
+          "partLabel": [
+            73
+          ],
+          "range": [
+            1,
+            1
+          ],
+          "tags": [
+            [
+              107,
+              101,
+              112,
+              116
+            ],
+            [
+              1514,
+              1464,
+              1468,
+              1490
+            ]
+          ]
+        }
+      ],
+      "after": [
+        {
+          "book": 41,
+          "cloudID": [
+            115,
+            116,
+            97,
+            98,
+            108,
+            101,
+            45,
+            114,
+            101,
+            99,
+            111,
+            114,
+            100,
+            45,
+            50,
+            48
+          ],
+          "color": [
+            35,
+            48,
+            53,
+            97,
+            99,
+            102,
+            102
+          ],
+          "content": 7,
+          "context": [
+            304,
+            32,
+            120
+          ],
+          "created": 1234,
+          "diacritics": [
+            0,
+            3
+          ],
+          "id": 20,
+          "locator": [
+            115,
+            101,
+            102,
+            97,
+            114,
+            105,
+            97,
+            124,
+            71,
+            101,
+            110,
+            101,
+            115,
+            105,
+            115,
+            124,
+            114,
+            101,
+            102,
+            58,
+            71,
+            101,
+            110,
+            101,
+            115,
+            105,
+            115,
+            32,
+            49,
+            58,
+            49
+          ],
+          "mode": 1,
+          "modified": 4567,
+          "note": [
+            114,
+            101,
+            116,
+            97,
+            105,
+            110,
+            101,
+            100,
+            32,
+            110,
+            111,
+            116,
+            101,
+            32,
+            47,
+            32,
+            1496,
+            1497,
+            1493,
+            1496,
+            1492,
+            32,
+            55357,
+            56541
+          ],
+          "page": 2,
+          "pageLabel": [
+            73,
+            73
+          ],
+          "part": 1,
+          "partLabel": [
+            73
+          ],
+          "range": [
+            0,
+            3
+          ],
+          "tags": [
+            [
+              107,
+              101,
+              112,
+              116
+            ],
+            [
+              1514,
+              1464,
+              1468,
+              1490
+            ]
+          ]
+        },
+        {
+          "book": 41,
+          "cloudID": [
+            115,
+            116,
+            97,
+            98,
+            108,
+            101,
+            45,
+            114,
+            101,
+            99,
+            111,
+            114,
+            100,
+            45,
+            53
+          ],
+          "color": [
+            35,
+            48,
+            53,
+            97,
+            99,
+            102,
+            102
+          ],
+          "content": 7,
+          "context": [
+            112,
+            114,
+            105,
+            111,
+            114,
+            32,
+            101,
+            120,
+            97,
+            99,
+            116,
+            32,
+            99,
+            111,
+            110,
+            116,
+            101,
+            120,
+            116
+          ],
+          "created": 1234,
+          "diacritics": [
+            50,
+            2
+          ],
+          "id": 5,
+          "locator": [
+            111,
+            116,
+            122,
+            97,
+            114,
+            105,
+            97,
+            124,
+            98,
+            111,
+            111,
+            107,
+            58,
+            49,
+            124,
+            108,
+            105,
+            110,
+            101,
+            58,
+            50
+          ],
+          "mode": 1,
+          "modified": 4567,
+          "note": [
+            114,
+            101,
+            116,
+            97,
+            105,
+            110,
+            101,
+            100,
+            32,
+            110,
+            111,
+            116,
+            101,
+            32,
+            47,
+            32,
+            1496,
+            1497,
+            1493,
+            1496,
+            1492,
+            32,
+            55357,
+            56541
+          ],
+          "page": 2,
+          "pageLabel": [
+            73,
+            73
+          ],
+          "part": 1,
+          "partLabel": [
+            73
+          ],
+          "range": [
+            1,
+            1
+          ],
+          "tags": [
+            [
+              107,
+              101,
+              112,
+              116
+            ],
+            [
+              1514,
+              1464,
+              1468,
+              1490
+            ]
+          ]
+        },
+        {
+          "book": 41,
+          "cloudID": [
+            115,
+            116,
+            97,
+            98,
+            108,
+            101,
+            45,
+            114,
+            101,
+            99,
+            111,
+            114,
+            100,
+            45,
+            49,
+            48
+          ],
+          "color": [
+            35,
+            48,
+            53,
+            97,
+            99,
+            102,
+            102
+          ],
+          "content": 7,
+          "context": [
+            120
+          ],
+          "created": 1234,
+          "diacritics": [
+            2,
+            1
+          ],
+          "id": 10,
+          "locator": [
+            115,
+            101,
+            102,
+            97,
+            114,
+            105,
+            97,
+            124,
+            71,
+            101,
+            110,
+            101,
+            115,
+            105,
+            115,
+            124,
+            114,
+            101,
+            102,
+            58,
+            71,
+            101,
+            110,
+            101,
+            115,
+            105,
+            115,
+            32,
+            49,
+            58,
+            49
+          ],
+          "mode": 1,
+          "modified": 4567,
+          "note": [
+            114,
+            101,
+            116,
+            97,
+            105,
+            110,
+            101,
+            100,
+            32,
+            110,
+            111,
+            116,
+            101,
+            32,
+            47,
+            32,
+            1496,
+            1497,
+            1493,
+            1496,
+            1492,
+            32,
+            55357,
+            56541
+          ],
+          "page": 2,
+          "pageLabel": [
+            73,
+            73
+          ],
+          "part": 1,
+          "partLabel": [
+            73
+          ],
+          "range": [
+            2,
+            1
+          ],
+          "tags": [
+            [
+              107,
+              101,
+              112,
+              116
+            ],
+            [
+              1514,
+              1464,
+              1468,
+              1490
+            ]
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "book": 41,
+          "cloudID": [
+            115,
+            116,
+            97,
+            98,
+            108,
+            101,
+            45,
+            114,
+            101,
+            99,
+            111,
+            114,
+            100,
+            45,
+            50,
+            48
+          ],
+          "color": [
+            35,
+            48,
+            53,
+            97,
+            99,
+            102,
+            102
+          ],
+          "content": 7,
+          "context": [
+            304,
+            32,
+            120
+          ],
+          "created": 1234,
+          "diacritics": [
+            0,
+            3
+          ],
+          "id": 20,
+          "locator": [
+            115,
+            101,
+            102,
+            97,
+            114,
+            105,
+            97,
+            124,
+            71,
+            101,
+            110,
+            101,
+            115,
+            105,
+            115,
+            124,
+            114,
+            101,
+            102,
+            58,
+            71,
+            101,
+            110,
+            101,
+            115,
+            105,
+            115,
+            32,
+            49,
+            58,
+            49
+          ],
+          "mode": 1,
+          "modified": 4567,
+          "note": [
+            114,
+            101,
+            116,
+            97,
+            105,
+            110,
+            101,
+            100,
+            32,
+            110,
+            111,
+            116,
+            101,
+            32,
+            47,
+            32,
+            1496,
+            1497,
+            1493,
+            1496,
+            1492,
+            32,
+            55357,
+            56541
+          ],
+          "page": 2,
+          "pageLabel": [
+            73,
+            73
+          ],
+          "part": 1,
+          "partLabel": [
+            73
+          ],
+          "range": [
+            0,
+            3
+          ],
+          "tags": [
+            [
+              107,
+              101,
+              112,
+              116
+            ],
+            [
+              1514,
+              1464,
+              1468,
+              1490
+            ]
+          ]
+        },
+        {
+          "book": 41,
+          "cloudID": [
+            115,
+            116,
+            97,
+            98,
+            108,
+            101,
+            45,
+            114,
+            101,
+            99,
+            111,
+            114,
+            100,
+            45,
+            53
+          ],
+          "color": [
+            35,
+            48,
+            53,
+            97,
+            99,
+            102,
+            102
+          ],
+          "content": 7,
+          "context": [
+            112,
+            114,
+            105,
+            111,
+            114,
+            32,
+            101,
+            120,
+            97,
+            99,
+            116,
+            32,
+            99,
+            111,
+            110,
+            116,
+            101,
+            120,
+            116
+          ],
+          "created": 1234,
+          "diacritics": [
+            50,
+            2
+          ],
+          "id": 5,
+          "locator": [
+            111,
+            116,
+            122,
+            97,
+            114,
+            105,
+            97,
+            124,
+            98,
+            111,
+            111,
+            107,
+            58,
+            49,
+            124,
+            108,
+            105,
+            110,
+            101,
+            58,
+            50
+          ],
+          "mode": 1,
+          "modified": 4567,
+          "note": [
+            114,
+            101,
+            116,
+            97,
+            105,
+            110,
+            101,
+            100,
+            32,
+            110,
+            111,
+            116,
+            101,
+            32,
+            47,
+            32,
+            1496,
+            1497,
+            1493,
+            1496,
+            1492,
+            32,
+            55357,
+            56541
+          ],
+          "page": 2,
+          "pageLabel": [
+            73,
+            73
+          ],
+          "part": 1,
+          "partLabel": [
+            73
+          ],
+          "range": [
+            1,
+            1
+          ],
+          "tags": [
+            [
+              107,
+              101,
+              112,
+              116
+            ],
+            [
+              1514,
+              1464,
+              1468,
+              1490
+            ]
+          ]
+        },
+        {
+          "book": 41,
+          "cloudID": [
+            115,
+            116,
+            97,
+            98,
+            108,
+            101,
+            45,
+            114,
+            101,
+            99,
+            111,
+            114,
+            100,
+            45,
+            49,
+            48
+          ],
+          "color": [
+            35,
+            48,
+            53,
+            97,
+            99,
+            102,
+            102
+          ],
+          "content": 7,
+          "context": [
+            120
+          ],
+          "created": 1234,
+          "diacritics": [
+            2,
+            1
+          ],
+          "id": 10,
+          "locator": [
+            115,
+            101,
+            102,
+            97,
+            114,
+            105,
+            97,
+            124,
+            71,
+            101,
+            110,
+            101,
+            115,
+            105,
+            115,
+            124,
+            114,
+            101,
+            102,
+            58,
+            71,
+            101,
+            110,
+            101,
+            115,
+            105,
+            115,
+            32,
+            49,
+            58,
+            49
+          ],
+          "mode": 1,
+          "modified": 4567,
+          "note": [
+            114,
+            101,
+            116,
+            97,
+            105,
+            110,
+            101,
+            100,
+            32,
+            110,
+            111,
+            116,
+            101,
+            32,
+            47,
+            32,
+            1496,
+            1497,
+            1493,
+            1496,
+            1492,
+            32,
+            55357,
+            56541
+          ],
+          "page": 2,
+          "pageLabel": [
+            73,
+            73
+          ],
+          "part": 1,
+          "partLabel": [
+            73
+          ],
+          "range": [
+            2,
+            1
+          ],
+          "tags": [
+            [
+              107,
+              101,
+              112,
+              116
+            ],
+            [
+              1514,
+              1464,
+              1468,
+              1490
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "filters.values",
+      "before": [
+        {
+          "book": 41,
+          "cloudID": [
+            115,
+            116,
+            97,
+            98,
+            108,
+            101,
+            45,
+            114,
+            101,
+            99,
+            111,
+            114,
+            100,
+            45,
+            53
+          ],
+          "color": [
+            35,
+            48,
+            53,
+            97,
+            99,
+            102,
+            102
+          ],
+          "content": 7,
+          "context": [
+            112,
+            114,
+            105,
+            111,
+            114,
+            32,
+            101,
+            120,
+            97,
+            99,
+            116,
+            32,
+            99,
+            111,
+            110,
+            116,
+            101,
+            120,
+            116
+          ],
+          "created": 1234,
+          "diacritics": [
+            50,
+            2
+          ],
+          "id": 5,
+          "locator": [
+            111,
+            116,
+            122,
+            97,
+            114,
+            105,
+            97,
+            124,
+            98,
+            111,
+            111,
+            107,
+            58,
+            49,
+            124,
+            108,
+            105,
+            110,
+            101,
+            58,
+            50
+          ],
+          "mode": 1,
+          "modified": 4567,
+          "note": [
+            114,
+            101,
+            116,
+            97,
+            105,
+            110,
+            101,
+            100,
+            32,
+            110,
+            111,
+            116,
+            101,
+            32,
+            47,
+            32,
+            1496,
+            1497,
+            1493,
+            1496,
+            1492,
+            32,
+            55357,
+            56541
+          ],
+          "page": 2,
+          "pageLabel": [
+            73,
+            73
+          ],
+          "part": 1,
+          "partLabel": [
+            73
+          ],
+          "range": [
+            1,
+            1
+          ],
+          "tags": [
+            [
+              107,
+              101,
+              112,
+              116
+            ],
+            [
+              1514,
+              1464,
+              1468,
+              1490
+            ]
+          ]
+        }
+      ],
+      "after": [
+        {
+          "book": 41,
+          "cloudID": [
+            115,
+            116,
+            97,
+            98,
+            108,
+            101,
+            45,
+            114,
+            101,
+            99,
+            111,
+            114,
+            100,
+            45,
+            53
+          ],
+          "color": [
+            35,
+            48,
+            53,
+            97,
+            99,
+            102,
+            102
+          ],
+          "content": 7,
+          "context": [
+            112,
+            114,
+            105,
+            111,
+            114,
+            32,
+            101,
+            120,
+            97,
+            99,
+            116,
+            32,
+            99,
+            111,
+            110,
+            116,
+            101,
+            120,
+            116
+          ],
+          "created": 1234,
+          "diacritics": [
+            50,
+            2
+          ],
+          "id": 5,
+          "locator": [
+            111,
+            116,
+            122,
+            97,
+            114,
+            105,
+            97,
+            124,
+            98,
+            111,
+            111,
+            107,
+            58,
+            49,
+            124,
+            108,
+            105,
+            110,
+            101,
+            58,
+            50
+          ],
+          "mode": 1,
+          "modified": 4567,
+          "note": [
+            114,
+            101,
+            116,
+            97,
+            105,
+            110,
+            101,
+            100,
+            32,
+            110,
+            111,
+            116,
+            101,
+            32,
+            47,
+            32,
+            1496,
+            1497,
+            1493,
+            1496,
+            1492,
+            32,
+            55357,
+            56541
+          ],
+          "page": 2,
+          "pageLabel": [
+            73,
+            73
+          ],
+          "part": 1,
+          "partLabel": [
+            73
+          ],
+          "range": [
+            1,
+            1
+          ],
+          "tags": [
+            [
+              107,
+              101,
+              112,
+              116
+            ],
+            [
+              1514,
+              1464,
+              1468,
+              1490
+            ]
+          ]
+        },
+        {
+          "book": 41,
+          "cloudID": [
+            115,
+            116,
+            97,
+            98,
+            108,
+            101,
+            45,
+            114,
+            101,
+            99,
+            111,
+            114,
+            100,
+            45,
+            49,
+            48
+          ],
+          "color": [
+            35,
+            48,
+            53,
+            97,
+            99,
+            102,
+            102
+          ],
+          "content": 7,
+          "context": [
+            120
+          ],
+          "created": 1234,
+          "diacritics": [
+            2,
+            1
+          ],
+          "id": 10,
+          "locator": [
+            115,
+            101,
+            102,
+            97,
+            114,
+            105,
+            97,
+            124,
+            71,
+            101,
+            110,
+            101,
+            115,
+            105,
+            115,
+            124,
+            114,
+            101,
+            102,
+            58,
+            71,
+            101,
+            110,
+            101,
+            115,
+            105,
+            115,
+            32,
+            49,
+            58,
+            49
+          ],
+          "mode": 1,
+          "modified": 4567,
+          "note": [
+            114,
+            101,
+            116,
+            97,
+            105,
+            110,
+            101,
+            100,
+            32,
+            110,
+            111,
+            116,
+            101,
+            32,
+            47,
+            32,
+            1496,
+            1497,
+            1493,
+            1496,
+            1492,
+            32,
+            55357,
+            56541
+          ],
+          "page": 2,
+          "pageLabel": [
+            73,
+            73
+          ],
+          "part": 1,
+          "partLabel": [
+            73
+          ],
+          "range": [
+            2,
+            1
+          ],
+          "tags": [
+            [
+              107,
+              101,
+              112,
+              116
+            ],
+            [
+              1514,
+              1464,
+              1468,
+              1490
+            ]
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "book": 41,
+          "cloudID": [
+            115,
+            116,
+            97,
+            98,
+            108,
+            101,
+            45,
+            114,
+            101,
+            99,
+            111,
+            114,
+            100,
+            45,
+            53
+          ],
+          "color": [
+            35,
+            48,
+            53,
+            97,
+            99,
+            102,
+            102
+          ],
+          "content": 7,
+          "context": [
+            112,
+            114,
+            105,
+            111,
+            114,
+            32,
+            101,
+            120,
+            97,
+            99,
+            116,
+            32,
+            99,
+            111,
+            110,
+            116,
+            101,
+            120,
+            116
+          ],
+          "created": 1234,
+          "diacritics": [
+            50,
+            2
+          ],
+          "id": 5,
+          "locator": [
+            111,
+            116,
+            122,
+            97,
+            114,
+            105,
+            97,
+            124,
+            98,
+            111,
+            111,
+            107,
+            58,
+            49,
+            124,
+            108,
+            105,
+            110,
+            101,
+            58,
+            50
+          ],
+          "mode": 1,
+          "modified": 4567,
+          "note": [
+            114,
+            101,
+            116,
+            97,
+            105,
+            110,
+            101,
+            100,
+            32,
+            110,
+            111,
+            116,
+            101,
+            32,
+            47,
+            32,
+            1496,
+            1497,
+            1493,
+            1496,
+            1492,
+            32,
+            55357,
+            56541
+          ],
+          "page": 2,
+          "pageLabel": [
+            73,
+            73
+          ],
+          "part": 1,
+          "partLabel": [
+            73
+          ],
+          "range": [
+            1,
+            1
+          ],
+          "tags": [
+            [
+              107,
+              101,
+              112,
+              116
+            ],
+            [
+              1514,
+              1464,
+              1468,
+              1490
+            ]
+          ]
+        },
+        {
+          "book": 41,
+          "cloudID": [
+            115,
+            116,
+            97,
+            98,
+            108,
+            101,
+            45,
+            114,
+            101,
+            99,
+            111,
+            114,
+            100,
+            45,
+            49,
+            48
+          ],
+          "color": [
+            35,
+            48,
+            53,
+            97,
+            99,
+            102,
+            102
+          ],
+          "content": 7,
+          "context": [
+            120
+          ],
+          "created": 1234,
+          "diacritics": [
+            2,
+            1
+          ],
+          "id": 10,
+          "locator": [
+            115,
+            101,
+            102,
+            97,
+            114,
+            105,
+            97,
+            124,
+            71,
+            101,
+            110,
+            101,
+            115,
+            105,
+            115,
+            124,
+            114,
+            101,
+            102,
+            58,
+            71,
+            101,
+            110,
+            101,
+            115,
+            105,
+            115,
+            32,
+            49,
+            58,
+            49
+          ],
+          "mode": 1,
+          "modified": 4567,
+          "note": [
+            114,
+            101,
+            116,
+            97,
+            105,
+            110,
+            101,
+            100,
+            32,
+            110,
+            111,
+            116,
+            101,
+            32,
+            47,
+            32,
+            1496,
+            1497,
+            1493,
+            1496,
+            1492,
+            32,
+            55357,
+            56541
+          ],
+          "page": 2,
+          "pageLabel": [
+            73,
+            73
+          ],
+          "part": 1,
+          "partLabel": [
+            73
+          ],
+          "range": [
+            2,
+            1
+          ],
+          "tags": [
+            [
+              107,
+              101,
+              112,
+              116
+            ],
+            [
+              1514,
+              1464,
+              1468,
+              1490
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "exact_read_error.values",
+      "before": [],
+      "after": [
+        {
+          "book": 41,
+          "cloudID": [
+            115,
+            116,
+            97,
+            98,
+            108,
+            101,
+            45,
+            114,
+            101,
+            99,
+            111,
+            114,
+            100,
+            45,
+            49,
+            48
+          ],
+          "color": [
+            35,
+            48,
+            53,
+            97,
+            99,
+            102,
+            102
+          ],
+          "content": 7,
+          "context": [
+            120
+          ],
+          "created": 1234,
+          "diacritics": [
+            2,
+            1
+          ],
+          "id": 10,
+          "locator": [
+            115,
+            101,
+            102,
+            97,
+            114,
+            105,
+            97,
+            124,
+            71,
+            101,
+            110,
+            101,
+            115,
+            105,
+            115,
+            124,
+            114,
+            101,
+            102,
+            58,
+            71,
+            101,
+            110,
+            101,
+            115,
+            105,
+            115,
+            32,
+            49,
+            58,
+            49
+          ],
+          "mode": 1,
+          "modified": 4567,
+          "note": [
+            114,
+            101,
+            116,
+            97,
+            105,
+            110,
+            101,
+            100,
+            32,
+            110,
+            111,
+            116,
+            101,
+            32,
+            47,
+            32,
+            1496,
+            1497,
+            1493,
+            1496,
+            1492,
+            32,
+            55357,
+            56541
+          ],
+          "page": 2,
+          "pageLabel": [
+            73,
+            73
+          ],
+          "part": 1,
+          "partLabel": [
+            73
+          ],
+          "range": [
+            2,
+            1
+          ],
+          "tags": [
+            [
+              107,
+              101,
+              112,
+              116
+            ],
+            [
+              1514,
+              1464,
+              1468,
+              1490
+            ]
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "book": 41,
+          "cloudID": [
+            115,
+            116,
+            97,
+            98,
+            108,
+            101,
+            45,
+            114,
+            101,
+            99,
+            111,
+            114,
+            100,
+            45,
+            49,
+            48
+          ],
+          "color": [
+            35,
+            48,
+            53,
+            97,
+            99,
+            102,
+            102
+          ],
+          "content": 7,
+          "context": [
+            120
+          ],
+          "created": 1234,
+          "diacritics": [
+            2,
+            1
+          ],
+          "id": 10,
+          "locator": [
+            115,
+            101,
+            102,
+            97,
+            114,
+            105,
+            97,
+            124,
+            71,
+            101,
+            110,
+            101,
+            115,
+            105,
+            115,
+            124,
+            114,
+            101,
+            102,
+            58,
+            71,
+            101,
+            110,
+            101,
+            115,
+            105,
+            115,
+            32,
+            49,
+            58,
+            49
+          ],
+          "mode": 1,
+          "modified": 4567,
+          "note": [
+            114,
+            101,
+            116,
+            97,
+            105,
+            110,
+            101,
+            100,
+            32,
+            110,
+            111,
+            116,
+            101,
+            32,
+            47,
+            32,
+            1496,
+            1497,
+            1493,
+            1496,
+            1492,
+            32,
+            55357,
+            56541
+          ],
+          "page": 2,
+          "pageLabel": [
+            73,
+            73
+          ],
+          "part": 1,
+          "partLabel": [
+            73
+          ],
+          "range": [
+            2,
+            1
+          ],
+          "tags": [
+            [
+              107,
+              101,
+              112,
+              116
+            ],
+            [
+              1514,
+              1464,
+              1468,
+              1490
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tied_ranges.values_and_id_order",
+      "before": [
+        {
+          "book": 41,
+          "cloudID": [
+            115,
+            116,
+            97,
+            98,
+            108,
+            101,
+            45,
+            114,
+            101,
+            99,
+            111,
+            114,
+            100,
+            45,
+            51,
+            49
+          ],
+          "color": [
+            35,
+            48,
+            53,
+            97,
+            99,
+            102,
+            102
+          ],
+          "content": 7,
+          "context": [
+            88
+          ],
+          "created": 1234,
+          "diacritics": [
+            2,
+            1
+          ],
+          "id": 31,
+          "locator": [
+            115,
+            101,
+            102,
+            97,
+            114,
+            105,
+            97,
+            124,
+            71,
+            101,
+            110,
+            101,
+            115,
+            105,
+            115,
+            124,
+            114,
+            101,
+            102,
+            58,
+            71,
+            101,
+            110,
+            101,
+            115,
+            105,
+            115,
+            32,
+            49,
+            58,
+            49
+          ],
+          "mode": 1,
+          "modified": 4567,
+          "note": [
+            114,
+            101,
+            116,
+            97,
+            105,
+            110,
+            101,
+            100,
+            32,
+            110,
+            111,
+            116,
+            101,
+            32,
+            47,
+            32,
+            1496,
+            1497,
+            1493,
+            1496,
+            1492,
+            32,
+            55357,
+            56541
+          ],
+          "page": 2,
+          "pageLabel": [
+            73,
+            73
+          ],
+          "part": 1,
+          "partLabel": [
+            73
+          ],
+          "range": [
+            2,
+            1
+          ],
+          "tags": [
+            [
+              107,
+              101,
+              112,
+              116
+            ],
+            [
+              1514,
+              1464,
+              1468,
+              1490
+            ]
+          ]
+        }
+      ],
+      "after": [
+        {
+          "book": 41,
+          "cloudID": [
+            115,
+            116,
+            97,
+            98,
+            108,
+            101,
+            45,
+            114,
+            101,
+            99,
+            111,
+            114,
+            100,
+            45,
+            51,
+            49
+          ],
+          "color": [
+            35,
+            48,
+            53,
+            97,
+            99,
+            102,
+            102
+          ],
+          "content": 7,
+          "context": [
+            88
+          ],
+          "created": 1234,
+          "diacritics": [
+            2,
+            1
+          ],
+          "id": 31,
+          "locator": [
+            115,
+            101,
+            102,
+            97,
+            114,
+            105,
+            97,
+            124,
+            71,
+            101,
+            110,
+            101,
+            115,
+            105,
+            115,
+            124,
+            114,
+            101,
+            102,
+            58,
+            71,
+            101,
+            110,
+            101,
+            115,
+            105,
+            115,
+            32,
+            49,
+            58,
+            49
+          ],
+          "mode": 1,
+          "modified": 4567,
+          "note": [
+            114,
+            101,
+            116,
+            97,
+            105,
+            110,
+            101,
+            100,
+            32,
+            110,
+            111,
+            116,
+            101,
+            32,
+            47,
+            32,
+            1496,
+            1497,
+            1493,
+            1496,
+            1492,
+            32,
+            55357,
+            56541
+          ],
+          "page": 2,
+          "pageLabel": [
+            73,
+            73
+          ],
+          "part": 1,
+          "partLabel": [
+            73
+          ],
+          "range": [
+            2,
+            1
+          ],
+          "tags": [
+            [
+              107,
+              101,
+              112,
+              116
+            ],
+            [
+              1514,
+              1464,
+              1468,
+              1490
+            ]
+          ]
+        },
+        {
+          "book": 41,
+          "cloudID": [
+            115,
+            116,
+            97,
+            98,
+            108,
+            101,
+            45,
+            114,
+            101,
+            99,
+            111,
+            114,
+            100,
+            45,
+            51,
+            50
+          ],
+          "color": [
+            35,
+            48,
+            53,
+            97,
+            99,
+            102,
+            102
+          ],
+          "content": 7,
+          "context": [
+            120
+          ],
+          "created": 1234,
+          "diacritics": [
+            2,
+            1
+          ],
+          "id": 32,
+          "locator": [
+            115,
+            101,
+            102,
+            97,
+            114,
+            105,
+            97,
+            124,
+            71,
+            101,
+            110,
+            101,
+            115,
+            105,
+            115,
+            124,
+            114,
+            101,
+            102,
+            58,
+            71,
+            101,
+            110,
+            101,
+            115,
+            105,
+            115,
+            32,
+            49,
+            58,
+            49
+          ],
+          "mode": 1,
+          "modified": 4567,
+          "note": [
+            114,
+            101,
+            116,
+            97,
+            105,
+            110,
+            101,
+            100,
+            32,
+            110,
+            111,
+            116,
+            101,
+            32,
+            47,
+            32,
+            1496,
+            1497,
+            1493,
+            1496,
+            1492,
+            32,
+            55357,
+            56541
+          ],
+          "page": 2,
+          "pageLabel": [
+            73,
+            73
+          ],
+          "part": 1,
+          "partLabel": [
+            73
+          ],
+          "range": [
+            2,
+            1
+          ],
+          "tags": [
+            [
+              107,
+              101,
+              112,
+              116
+            ],
+            [
+              1514,
+              1464,
+              1468,
+              1490
+            ]
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "book": 41,
+          "cloudID": [
+            115,
+            116,
+            97,
+            98,
+            108,
+            101,
+            45,
+            114,
+            101,
+            99,
+            111,
+            114,
+            100,
+            45,
+            51,
+            49
+          ],
+          "color": [
+            35,
+            48,
+            53,
+            97,
+            99,
+            102,
+            102
+          ],
+          "content": 7,
+          "context": [
+            88
+          ],
+          "created": 1234,
+          "diacritics": [
+            2,
+            1
+          ],
+          "id": 31,
+          "locator": [
+            115,
+            101,
+            102,
+            97,
+            114,
+            105,
+            97,
+            124,
+            71,
+            101,
+            110,
+            101,
+            115,
+            105,
+            115,
+            124,
+            114,
+            101,
+            102,
+            58,
+            71,
+            101,
+            110,
+            101,
+            115,
+            105,
+            115,
+            32,
+            49,
+            58,
+            49
+          ],
+          "mode": 1,
+          "modified": 4567,
+          "note": [
+            114,
+            101,
+            116,
+            97,
+            105,
+            110,
+            101,
+            100,
+            32,
+            110,
+            111,
+            116,
+            101,
+            32,
+            47,
+            32,
+            1496,
+            1497,
+            1493,
+            1496,
+            1492,
+            32,
+            55357,
+            56541
+          ],
+          "page": 2,
+          "pageLabel": [
+            73,
+            73
+          ],
+          "part": 1,
+          "partLabel": [
+            73
+          ],
+          "range": [
+            2,
+            1
+          ],
+          "tags": [
+            [
+              107,
+              101,
+              112,
+              116
+            ],
+            [
+              1514,
+              1464,
+              1468,
+              1490
+            ]
+          ]
+        },
+        {
+          "book": 41,
+          "cloudID": [
+            115,
+            116,
+            97,
+            98,
+            108,
+            101,
+            45,
+            114,
+            101,
+            99,
+            111,
+            114,
+            100,
+            45,
+            51,
+            50
+          ],
+          "color": [
+            35,
+            48,
+            53,
+            97,
+            99,
+            102,
+            102
+          ],
+          "content": 7,
+          "context": [
+            120
+          ],
+          "created": 1234,
+          "diacritics": [
+            2,
+            1
+          ],
+          "id": 32,
+          "locator": [
+            115,
+            101,
+            102,
+            97,
+            114,
+            105,
+            97,
+            124,
+            71,
+            101,
+            110,
+            101,
+            115,
+            105,
+            115,
+            124,
+            114,
+            101,
+            102,
+            58,
+            71,
+            101,
+            110,
+            101,
+            115,
+            105,
+            115,
+            32,
+            49,
+            58,
+            49
+          ],
+          "mode": 1,
+          "modified": 4567,
+          "note": [
+            114,
+            101,
+            116,
+            97,
+            105,
+            110,
+            101,
+            100,
+            32,
+            110,
+            111,
+            116,
+            101,
+            32,
+            47,
+            32,
+            1496,
+            1497,
+            1493,
+            1496,
+            1492,
+            32,
+            55357,
+            56541
+          ],
+          "page": 2,
+          "pageLabel": [
+            73,
+            73
+          ],
+          "part": 1,
+          "partLabel": [
+            73
+          ],
+          "range": [
+            2,
+            1
+          ],
+          "tags": [
+            [
+              107,
+              101,
+              112,
+              116
+            ],
+            [
+              1514,
+              1464,
+              1468,
+              1490
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "first_normalized_match.values",
+      "before": [
+        {
+          "book": 41,
+          "cloudID": [
+            115,
+            116,
+            97,
+            98,
+            108,
+            101,
+            45,
+            114,
+            101,
+            99,
+            111,
+            114,
+            100,
+            45,
+            52,
+            48
+          ],
+          "color": [
+            35,
+            48,
+            53,
+            97,
+            99,
+            102,
+            102
+          ],
+          "content": 7,
+          "context": [
+            88
+          ],
+          "created": 1234,
+          "diacritics": [
+            2,
+            1
+          ],
+          "id": 40,
+          "locator": [
+            115,
+            101,
+            102,
+            97,
+            114,
+            105,
+            97,
+            124,
+            71,
+            101,
+            110,
+            101,
+            115,
+            105,
+            115,
+            124,
+            114,
+            101,
+            102,
+            58,
+            71,
+            101,
+            110,
+            101,
+            115,
+            105,
+            115,
+            32,
+            49,
+            58,
+            49
+          ],
+          "mode": 1,
+          "modified": 4567,
+          "note": [
+            114,
+            101,
+            116,
+            97,
+            105,
+            110,
+            101,
+            100,
+            32,
+            110,
+            111,
+            116,
+            101,
+            32,
+            47,
+            32,
+            1496,
+            1497,
+            1493,
+            1496,
+            1492,
+            32,
+            55357,
+            56541
+          ],
+          "page": 2,
+          "pageLabel": [
+            73,
+            73
+          ],
+          "part": 1,
+          "partLabel": [
+            73
+          ],
+          "range": [
+            2,
+            1
+          ],
+          "tags": [
+            [
+              107,
+              101,
+              112,
+              116
+            ],
+            [
+              1514,
+              1464,
+              1468,
+              1490
+            ]
+          ]
+        }
+      ],
+      "after": [
+        {
+          "book": 41,
+          "cloudID": [
+            115,
+            116,
+            97,
+            98,
+            108,
+            101,
+            45,
+            114,
+            101,
+            99,
+            111,
+            114,
+            100,
+            45,
+            52,
+            48
+          ],
+          "color": [
+            35,
+            48,
+            53,
+            97,
+            99,
+            102,
+            102
+          ],
+          "content": 7,
+          "context": [
+            88
+          ],
+          "created": 1234,
+          "diacritics": [
+            1,
+            1
+          ],
+          "id": 40,
+          "locator": [
+            115,
+            101,
+            102,
+            97,
+            114,
+            105,
+            97,
+            124,
+            71,
+            101,
+            110,
+            101,
+            115,
+            105,
+            115,
+            124,
+            114,
+            101,
+            102,
+            58,
+            71,
+            101,
+            110,
+            101,
+            115,
+            105,
+            115,
+            32,
+            49,
+            58,
+            49
+          ],
+          "mode": 1,
+          "modified": 4567,
+          "note": [
+            114,
+            101,
+            116,
+            97,
+            105,
+            110,
+            101,
+            100,
+            32,
+            110,
+            111,
+            116,
+            101,
+            32,
+            47,
+            32,
+            1496,
+            1497,
+            1493,
+            1496,
+            1492,
+            32,
+            55357,
+            56541
+          ],
+          "page": 2,
+          "pageLabel": [
+            73,
+            73
+          ],
+          "part": 1,
+          "partLabel": [
+            73
+          ],
+          "range": [
+            1,
+            1
+          ],
+          "tags": [
+            [
+              107,
+              101,
+              112,
+              116
+            ],
+            [
+              1514,
+              1464,
+              1468,
+              1490
+            ]
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "book": 41,
+          "cloudID": [
+            115,
+            116,
+            97,
+            98,
+            108,
+            101,
+            45,
+            114,
+            101,
+            99,
+            111,
+            114,
+            100,
+            45,
+            52,
+            48
+          ],
+          "color": [
+            35,
+            48,
+            53,
+            97,
+            99,
+            102,
+            102
+          ],
+          "content": 7,
+          "context": [
+            88
+          ],
+          "created": 1234,
+          "diacritics": [
+            1,
+            1
+          ],
+          "id": 40,
+          "locator": [
+            115,
+            101,
+            102,
+            97,
+            114,
+            105,
+            97,
+            124,
+            71,
+            101,
+            110,
+            101,
+            115,
+            105,
+            115,
+            124,
+            114,
+            101,
+            102,
+            58,
+            71,
+            101,
+            110,
+            101,
+            115,
+            105,
+            115,
+            32,
+            49,
+            58,
+            49
+          ],
+          "mode": 1,
+          "modified": 4567,
+          "note": [
+            114,
+            101,
+            116,
+            97,
+            105,
+            110,
+            101,
+            100,
+            32,
+            110,
+            111,
+            116,
+            101,
+            32,
+            47,
+            32,
+            1496,
+            1497,
+            1493,
+            1496,
+            1492,
+            32,
+            55357,
+            56541
+          ],
+          "page": 2,
+          "pageLabel": [
+            73,
+            73
+          ],
+          "part": 1,
+          "partLabel": [
+            73
+          ],
+          "range": [
+            1,
+            1
+          ],
+          "tags": [
+            [
+              107,
+              101,
+              112,
+              116
+            ],
+            [
+              1514,
+              1464,
+              1468,
+              1490
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "first_normalized_match.original_excerpt",
+      "before": {
+        "length": 1,
+        "location": 2,
+        "selectedUTF16": [
+          32
+        ],
+        "valid": true
+      },
+      "after": {
+        "length": 1,
+        "location": 1,
+        "selectedUTF16": [
+          120
+        ],
+        "valid": true
+      },
+      "expected": {
+        "length": 1,
+        "location": 1,
+        "selectedUTF16": [
+          120
+        ],
+        "valid": true
+      }
+    },
+    {
+      "name": "default_repository.values",
+      "before": [],
+      "after": [
+        {
+          "book": 41,
+          "cloudID": [
+            115,
+            116,
+            97,
+            98,
+            108,
+            101,
+            45,
+            114,
+            101,
+            99,
+            111,
+            114,
+            100,
+            45,
+            49,
+            48
+          ],
+          "color": [
+            35,
+            48,
+            53,
+            97,
+            99,
+            102,
+            102
+          ],
+          "content": 7,
+          "context": [
+            120
+          ],
+          "created": 1234,
+          "diacritics": [
+            2,
+            1
+          ],
+          "id": 10,
+          "locator": [
+            115,
+            101,
+            102,
+            97,
+            114,
+            105,
+            97,
+            124,
+            71,
+            101,
+            110,
+            101,
+            115,
+            105,
+            115,
+            124,
+            114,
+            101,
+            102,
+            58,
+            71,
+            101,
+            110,
+            101,
+            115,
+            105,
+            115,
+            32,
+            49,
+            58,
+            49
+          ],
+          "mode": 1,
+          "modified": 4567,
+          "note": [
+            114,
+            101,
+            116,
+            97,
+            105,
+            110,
+            101,
+            100,
+            32,
+            110,
+            111,
+            116,
+            101,
+            32,
+            47,
+            32,
+            1496,
+            1497,
+            1493,
+            1496,
+            1492,
+            32,
+            55357,
+            56541
+          ],
+          "page": 2,
+          "pageLabel": [
+            73,
+            73
+          ],
+          "part": 1,
+          "partLabel": [
+            73
+          ],
+          "range": [
+            2,
+            1
+          ],
+          "tags": [
+            [
+              107,
+              101,
+              112,
+              116
+            ],
+            [
+              1514,
+              1464,
+              1468,
+              1490
+            ]
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "book": 41,
+          "cloudID": [
+            115,
+            116,
+            97,
+            98,
+            108,
+            101,
+            45,
+            114,
+            101,
+            99,
+            111,
+            114,
+            100,
+            45,
+            49,
+            48
+          ],
+          "color": [
+            35,
+            48,
+            53,
+            97,
+            99,
+            102,
+            102
+          ],
+          "content": 7,
+          "context": [
+            120
+          ],
+          "created": 1234,
+          "diacritics": [
+            2,
+            1
+          ],
+          "id": 10,
+          "locator": [
+            115,
+            101,
+            102,
+            97,
+            114,
+            105,
+            97,
+            124,
+            71,
+            101,
+            110,
+            101,
+            115,
+            105,
+            115,
+            124,
+            114,
+            101,
+            102,
+            58,
+            71,
+            101,
+            110,
+            101,
+            115,
+            105,
+            115,
+            32,
+            49,
+            58,
+            49
+          ],
+          "mode": 1,
+          "modified": 4567,
+          "note": [
+            114,
+            101,
+            116,
+            97,
+            105,
+            110,
+            101,
+            100,
+            32,
+            110,
+            111,
+            116,
+            101,
+            32,
+            47,
+            32,
+            1496,
+            1497,
+            1493,
+            1496,
+            1492,
+            32,
+            55357,
+            56541
+          ],
+          "page": 2,
+          "pageLabel": [
+            73,
+            73
+          ],
+          "part": 1,
+          "partLabel": [
+            73
+          ],
+          "range": [
+            2,
+            1
+          ],
+          "tags": [
+            [
+              107,
+              101,
+              112,
+              116
+            ],
+            [
+              1514,
+              1464,
+              1468,
+              1490
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "unchanged_product_observations": 51,
+  "unqualified_predecessor": {
+    "phase": "baseline01",
+    "result": {
+      "schema": "otz-annotation-normalized-range-result/1",
+      "started_at": "2026-12-04T19:18:36.900565+00:00",
+      "finished_at": "2026-12-04T19:18:46.798549+00:00",
+      "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+      "platform": "macOS-27.0-arm64-arm-64bit",
+      "prepare_only": false,
+      "compile_exit": 0,
+      "runtime_exit": 2,
+      "strict_wrapper_exit": 1,
+      "qualified": false,
+      "product_pass": 47,
+      "product_fail": 33,
+      "qualification_pass": 3,
+      "qualification_fail": 1,
+      "product_expected": 80,
+      "qualification_expected": 4,
+      "inputs_unchanged": true,
+      "setup_errors": [],
+      "boundaries": "Three whole original files. No product instrumentation/extraction/substitution. Memory read/equivalence inputs; fail-fast unused title metadata; no DB/UI/App/SDK execution."
+    },
+    "reason": "Independent Swift String lowercase reference produced [959,963], not assumed [959,962].",
+    "status": "UNQUALIFIED_RETAINED; no product acceptance; seven-literal fixture correction before qualified baseline02."
+  },
+  "boundaries": [
+    "Three complete original Foundation files plus two explicit fixture files; no product instrumentation, extracted replacement or duplicated normalizer.",
+    "Memory repository read/equivalence ports; unused metadata ports fail fast. No database, identity persistence, editor, reader UI, App, SDK or original diagnostic execution.",
+    "Whole-string Swift lowercased output remains original. Current observed Greek profile uses non-final sigma; no claim of final-sigma contextual behavior on this runtime.",
+    "Both independent partial-prefix NSString reference searches returned NSNotFound. Their rejection controls pass; acceptance/projection of such a prefix was not demonstrated on this runtime.",
+    "Literal original UTF16 intervals/excerpts are independent; removed-mark/directional trailing-span policy, original exact-first resolution/filter/sort/metadata behavior are preserved.",
+    "Only baseline02/candidate01 is a matched acceptance pair. Earlier runner7098/PREPARE01 and runner3eff/unqualified baseline01 remain historical artifacts.",
+    "Recorded durations are component observations, not a performance benchmark. Framework binaries are not individually hashed; actual host/compiler/SDK settings/environment and full source snapshots are bound."
+  ],
+  "publication": "Pending immutable isolated-branch publication; current candidate bound to exact worktree bytes."
+}

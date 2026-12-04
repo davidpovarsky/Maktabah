@@ -1,0 +1,41 @@
+{
+  "at": "2026-12-04T19:47:33.804181+00:00",
+  "product_and_runner": {
+    "argv": [
+      "diff",
+      "--cached",
+      "--check",
+      "--",
+      "Source/LibraryBackend/Annotations/Annotation+LibraryResolution.swift",
+      "Tests/HQ/annotations/AnnotationNormalizedRangeControls.py"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "proof_code_and_readme": {
+    "argv": [
+      "diff",
+      "--cached",
+      "--check",
+      "--",
+      "docs/hq-integration/20261204-annotation-normalized-range/QUALIFY.py",
+      "docs/hq-integration/20261204-annotation-normalized-range/README.md"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "whole_staged": {
+    "argv": [
+      "diff",
+      "--cached",
+      "--check"
+    ],
+    "exit": 2,
+    "stdout": "docs/hq-integration/20261204-annotation-normalized-range/PRODUCT.patch:23: trailing whitespace.\n+ \n",
+    "stderr": ""
+  },
+  "qualification": "Product, frozen runner, qualifier and README whitespace checks pass. Whole-staged result includes unmodified historical PRODUCT.patch context whitespace; its exact raw bytes are preserved. No whole-tree PASS is inferred.",
+  "no_native_replay": true
+}
