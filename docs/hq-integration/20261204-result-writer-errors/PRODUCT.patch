@@ -1,0 +1,10 @@
+diff --git a/Source/Features/Bookmarks/iOS/iOSResultWriterView.swift b/Source/Features/Bookmarks/iOS/iOSResultWriterView.swift
+index 4d5f9f9..c8c8c1b 100644
+--- a/Source/Features/Bookmarks/iOS/iOSResultWriterView.swift
++++ b/Source/Features/Bookmarks/iOS/iOSResultWriterView.swift
+@@ -82 +82 @@ struct iOSResultWriterView: View {
+-            alertMessage = "Failed to create folder."
++            alertMessage = NSLocalizedString("errorCreateFolderTitle", comment: "")
+@@ -102 +102 @@ struct iOSResultWriterView: View {
+-            alertMessage = "Failed to save some results."
++            alertMessage = NSLocalizedString("errorSaveResultTitle", comment: "")

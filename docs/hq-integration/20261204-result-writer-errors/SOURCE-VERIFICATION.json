@@ -1,0 +1,188 @@
+{
+  "at": "2026-12-04T21:04:37.143742+00:00",
+  "status": "SOURCE_VERIFIED_ONLY",
+  "base": "a29da3080481e69fc6c7bb2890355d22f578e06c",
+  "branch": "otz/completion-result-writer-errors-20261204",
+  "worktree": "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-result-writer-errors-20261204",
+  "source": "Source/Features/Bookmarks/iOS/iOSResultWriterView.swift",
+  "before": {
+    "bytes": 3548,
+    "sha256": "d6f09685bbdaa06ac283ab72faef4dd6205caecf19280a0cd175bd6e4b421779",
+    "blob": "4d5f9f9821d85af239bcba6f5be32eda9da5fe1a"
+  },
+  "after": {
+    "bytes": 3602,
+    "sha256": "fef7e09834218c7ddd13cfd069911b944a047694784f86d5c1933e5cc4cf7ce5",
+    "blob": "c8c8c1b32d2301963d87f38fffece8e3e431caaf"
+  },
+  "upstream": {
+    "repository": "bismillah-100/Maktabah",
+    "ref": "4203de5fd77beb119e5826e039be1a61325f7be0",
+    "path": "Source/Features/Bookmarks/iOS/iOSResultWriterView.swift",
+    "blob": "4d5f9f9821d85af239bcba6f5be32eda9da5fe1a",
+    "sha256": "d6f09685bbdaa06ac283ab72faef4dd6205caecf19280a0cd175bd6e4b421779",
+    "bytes": 3548
+  },
+  "classification": "UPSTREAM_OWNED; two necessary existing resource hooks only",
+  "replacements": [
+    {
+      "before": "alertMessage = \"Failed to create folder.\"",
+      "after": "alertMessage = NSLocalizedString(\"errorCreateFolderTitle\", comment: \"\")"
+    },
+    {
+      "before": "alertMessage = \"Failed to save some results.\"",
+      "after": "alertMessage = NSLocalizedString(\"errorSaveResultTitle\", comment: \"\")"
+    }
+  ],
+  "whole_file_inverse_exact": true,
+  "resource": {
+    "path": "Source/Localizable.xcstrings",
+    "ref": "9d7aa7a6f11d75a425c47ccc6262e1dc4ba1b5c1",
+    "blob": "3c1da6042c181c286e80c660ccedcaab1211aaf3"
+  },
+  "resource_current_tree": "100644 blob 3c1da6042c181c286e80c660ccedcaab1211aaf3\tSource/Localizable.xcstrings\n",
+  "resource_values": {
+    "errorCreateFolderTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حدث خطأ عند إنشاء المجلد."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error when trying to create folder."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error ketika mencoba membuat folder."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שגיאה בעת ניסיון ליצור תיקייה."
+          }
+        }
+      }
+    },
+    "errorSaveResultTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حدث خطأ عند محاولة حفظ النتائج."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error when trying to save results."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error ketika mencoba menyimpan hasil pencarian."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שגיאה בעת ניסיון לשמור תוצאות."
+          }
+        }
+      }
+    }
+  },
+  "source_bindings": [
+    {
+      "path": "Source/Features/Bookmarks/iOS/iOSResultWriterView.swift",
+      "ref": "a29da3080481e69fc6c7bb2890355d22f578e06c",
+      "blob": "4d5f9f9821d85af239bcba6f5be32eda9da5fe1a",
+      "sha256": "d6f09685bbdaa06ac283ab72faef4dd6205caecf19280a0cd175bd6e4b421779",
+      "bytes": 3548
+    },
+    {
+      "path": "Source/Features/Search/iOS/SearchModeView.swift",
+      "ref": "9d7aa7a6f11d75a425c47ccc6262e1dc4ba1b5c1",
+      "blob": "0c8653f393e249350ad4908b1626a2b20a14ae37",
+      "sha256": "45f2a9968b2d9ef5aafaf04d38afa84de780ad0787f4551c3cf58ae1397417fd",
+      "bytes": 14055
+    },
+    {
+      "path": "Source/Features/Bookmarks/macOS/ResultsViewManager.swift",
+      "ref": "9d7aa7a6f11d75a425c47ccc6262e1dc4ba1b5c1",
+      "blob": "bbd9f02596d30e3cb40821ef830655f9ed14a698",
+      "sha256": "290e1328be1614fd7e19335ff569254a1b90e062da10014c2795348def0b14cb",
+      "bytes": 17431
+    },
+    {
+      "path": "Source/Features/Bookmarks/ViewModel/Extensions/Results+ResultOps.swift",
+      "ref": "9d7aa7a6f11d75a425c47ccc6262e1dc4ba1b5c1",
+      "blob": "424840b0ed482b04483e8433af37cf744a59f7c7",
+      "sha256": "94409b6859a0191b045ce2cbdd0e0bc98cb887e5c02249f309ae2f86307779f8",
+      "bytes": 5290
+    }
+  ],
+  "original_imports": "import SwiftUI; unchanged",
+  "original_control_flow_and_all_other_bytes": "EXACT_BY_TWO_SITE_INVERSE",
+  "product_diff": {
+    "command": [
+      "git",
+      "diff",
+      "--no-ext-diff",
+      "--unified=0",
+      "--",
+      "Source/Features/Bookmarks/iOS/iOSResultWriterView.swift"
+    ],
+    "sha256": "05ec1b8d566bc964d69d16e73d5fb6b59eb213b66f9aa61c1ee0a4d86d341ece",
+    "additions": 2,
+    "deletions": 2
+  },
+  "product_diff_check": {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "syntax_parse": {
+    "argv": [
+      "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+      "-frontend",
+      "-parse",
+      "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-result-writer-errors-20261204/Source/Features/Bookmarks/iOS/iOSResultWriterView.swift"
+    ],
+    "cwd": "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-result-writer-errors-20261204",
+    "pid": 3658430,
+    "pgid": 3658430,
+    "exit": 0,
+    "timeout": false,
+    "duration_seconds": 0.08768835797673091,
+    "stdout": "",
+    "stderr": "",
+    "signals": [],
+    "owned_group_after": []
+  },
+  "compiler": {
+    "invoked": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+    "resolved": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift-driver",
+    "binary_sha256": "af1677fded5375ea13562c192426a847958228870ba4a26648d7f79086da835e",
+    "version_exit": 0,
+    "version_stdout": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu\n",
+    "version_stderr": ""
+  },
+  "root_allocation_sha256": "d668aa7fc0c54c4af619d8c4ad558be95c495be2cd7308b1056cf955123b3a58",
+  "asana_claim": "1221186203403424",
+  "proposal_sha256": "b167daebe8b4b45f967ef949a9ca5a4ad03e52452f07413bf5fc2b258f809aa1",
+  "ownership_final_gate_sha256": "3475a6ec34fb387598017c2f3cd131ea2edf80777061fac69c65ee302c2fbf07",
+  "native_ui_sdk_typecheck_storage_app_build": "NOT_RUN",
+  "test_suite": "NOT_RUN; low-impact existing-resource hookup",
+  "source_carry": "Older native/full-source receipts are historical; no claim of current integrated runtime acceptance.",
+  "free_bytes_after": 176435200
+}
