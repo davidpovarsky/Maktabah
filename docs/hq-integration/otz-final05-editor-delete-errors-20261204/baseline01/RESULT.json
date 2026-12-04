@@ -1,0 +1,31 @@
+{
+  "schema": "otz-final05-original-editor-delete-controls/1",
+  "sourceRef": "d375aa646e2b82fbf79ec3004c3f30f5bafbff3b",
+  "sourcePath": "Source/Features/Reader/iOS/iOSAnnotationEditorSheet.swift",
+  "sourceBytes": 31919,
+  "sourceSHA256": "ac5886ca897539c6085b07c9d6ea59d9548c230dc5e35b870c78c1962807c250",
+  "sourceGitBlob": "d5f91265d65783b369eb335619e288432e64d652",
+  "originalActionSHA256": "4dcdd1ca1bfa569abb6275c15872065be4638361a523096de2a570ab05104a2c",
+  "originalDeleteMethodSHA256": "5eb1c02083e2be4547d9de79c43c6aeea2fa963e105886176021553500fbfdfc",
+  "runnerSHA256": "8a910607724422ca78635cf22e6c0cd8d52de111b3cab7998e0c438460fe1a74",
+  "extractorSHA256": "71a2c02054dc60ccfa8a83bb0fba82186af6703fbf3d0bdc295912280d3679d8",
+  "compiledSwiftSHA256": "778c5186fc03af166ad8074c3995e81cf2e00ee82a87231fabdaf57245990955",
+  "command": [
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+    "-swift-version",
+    "6",
+    "-strict-concurrency=complete",
+    "-warnings-as-errors",
+    "-module-cache-path",
+    "/mnt/development/projects/agent-workspaces/otz-final05-editor-delete-errors-20261204/baseline01/module-cache",
+    "/mnt/development/projects/agent-workspaces/otz-final05-editor-delete-errors-20261204/baseline01/OriginalDeleteChecks.swift",
+    "-o",
+    "/mnt/development/projects/agent-workspaces/otz-final05-editor-delete-errors-20261204/baseline01/checks"
+  ],
+  "scope": "Actual extracted original low-form Delete closure and unchanged deleteAnnotation method. Explicit SwiftUI dismissal, native observer, alert-OK and persistence boundaries. No UIKit/native App/SQLite/SDK acceptance.",
+  "startedAtUTC": "2026-12-04T04:52:42.323056+00:00",
+  "compilerVersion": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu\n",
+  "compileExit": 1,
+  "compileSeconds": 2.4964469959959388,
+  "finishedAtUTC": "2026-12-04T04:52:44.950287+00:00"
+}

@@ -1,0 +1,122 @@
+{
+  "schema": "otz-final05-original-editor-delete-review/1",
+  "atUTC": "2026-12-04T04:55:39.509571+00:00",
+  "base": "586f272962c4e45d73ac2afc17319bd1a3e34989",
+  "product": "3840e3c5f312db7f9693110216a6fb37501b7201",
+  "path": "Source/Features/Reader/iOS/iOSAnnotationEditorSheet.swift",
+  "preimage": "d5f91265d65783b369eb335619e288432e64d652",
+  "postimage": "b28126300a341e908b81cb850db54b034a735a23",
+  "beforeSHA256": "ac5886ca897539c6085b07c9d6ea59d9548c230dc5e35b870c78c1962807c250",
+  "afterSHA256": "cdd9c5740a5bb0798f5982dd0b86a3759ac1546c47e73436e7e19922cecb0803",
+  "minimalChange": "3 lines added / 3 removed: existing lower-form Delete delegates to the unchanged original deleteAnnotation method; nil-ID unsaved draft still invokes original dismissal.",
+  "wholeBodyReconstruction": "Replacing the new five-line action body with its original five-line body reproduces the complete original file exactly.",
+  "preserved": [
+    "original onDelete callback",
+    "nil-ID draft cancellation",
+    "disabled while saving",
+    "original nativeEditorStateWillChange notifications",
+    "existing operationErrorMessage alert and localization",
+    "async Save/Cancel and all primary/toolbar editor controls",
+    "SDK/PBX/storage/provider/engine source"
+  ],
+  "ownership": {
+    "task": "1221057624104943",
+    "announcementReadback": true,
+    "conversation": "conv-5f84f8aa44634b7081fe824f812b9e16",
+    "agent": "agent-a2ae65e5142d46a19bdcecd146cf7b12",
+    "final02": "Actual explicit stopped/done Heartbeat scope, not inferred from silence.",
+    "completion": "Fresh G4 story1221155751509192 and HB conv-29cba681280745669204bb615df8dbb9 reserve AnnotationRepository/ImportSafety, HTML and Study defaults, not this editor file.",
+    "sysR5": "Original async editor hook handoff already merged d034; retained unchanged.",
+    "worktrees": "17 same-common-repo paths checked as actual owners:16 clean. One known FINAL03 verification worktree has a physically verified empty Git index (0 rows), not an editor writer.",
+    "worktree": "/mnt/development/projects/worktrees/Maktabah-otz-final05-editor-delete-errors-20261204",
+    "actualUID": 999
+  },
+  "qualifiedPair": {
+    "baselineSource": "8ca57870831096f03cdfe7707e8ca6035ed19101",
+    "baseline": "2 PASS /2 FAIL, compile0/run1",
+    "candidateSource": "3840e3c5f312db7f9693110216a6fb37501b7201",
+    "candidate": "4 PASS /0 FAIL /0 SKIP, compile0/run0",
+    "sameRunnerSHA256": "27afa68cc3cc653c6a6077d529e8f64dcb2532fb87ad56f21503d0f2260bb7bb",
+    "sameExtractorSHA256": "71a2c02054dc60ccfa8a83bb0fba82186af6703fbf3d0bdc295912280d3679d8",
+    "originalDeleteMethodUnchangedSHA256": "5eb1c02083e2be4547d9de79c43c6aeea2fa963e105886176021553500fbfdfc",
+    "actualCompiler": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+    "cases": [
+      "successful deletion calls exact original row once then closes",
+      "throwing callback retains exact Hebrew error and does not close",
+      "retry after visible failure closes only on success",
+      "nil-ID draft cancels without any persistence callback"
+    ]
+  },
+  "unqualifiedFirstAttempt": {
+    "source": "d375aa646e2b82fbf79ec3004c3f30f5bafbff3b",
+    "compileExit": 1,
+    "testsExecuted": 0,
+    "cause": "Single-file @main fixture needed -parse-as-library. Compiler diagnosed this before execution.",
+    "retained": "baseline01 raw result/stdout/stderr. No RED or product failure credit. Baseline02 and GREEN use the same corrected command and test bytes."
+  },
+  "boundaries": [
+    "Actual original action closure and deleteAnnotation method executed. SwiftUI dismissal/native observer/alert OK/persistence are explicit boundary fixtures.",
+    "No native UIKit rendering, SQLite transaction, SDK or full App acceptance.",
+    "No repeat of the15 MiniApps lifetime checks or prior original R5/native suites."
+  ],
+  "raw": {
+    "baseline01": {
+      "RESULT.json": {
+        "bytes": 1916,
+        "sha256": "f39e106d845fcd89481aa2f2fc9aacb07c3d76ab731085348d8d758ef5ee0ef7"
+      },
+      "compile.stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compile.stderr": {
+        "bytes": 614,
+        "sha256": "194b3d8c6c10d92828849e988c0bc56d1f4d35719d305a0f8b1501a366fcf3f4"
+      }
+    },
+    "baseline02": {
+      "RESULT.json": {
+        "bytes": 2024,
+        "sha256": "665977c4294fdf0d65a9bc1e03c399d6d66e55630d2355b5d468a24990ebba98"
+      },
+      "compile.stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compile.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "run.stdout": {
+        "bytes": 293,
+        "sha256": "276d93dbc9251c80126de01c3586dd3722c5abff18384d26c15b38c082af8f4e"
+      },
+      "run.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "green01": {
+      "RESULT.json": {
+        "bytes": 2015,
+        "sha256": "8cc881100ef699d64832b2c406bbf698dc3cf778c0fa4e4127e3ff756b806b3d"
+      },
+      "compile.stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compile.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "run.stdout": {
+        "bytes": 293,
+        "sha256": "c073bd5d7d493e83946572167e6e67f5b30a9e98568d41a20fdd5986e49f8483"
+      },
+      "run.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  }
+}
