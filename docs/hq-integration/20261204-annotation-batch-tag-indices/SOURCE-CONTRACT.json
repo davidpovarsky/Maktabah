@@ -1,0 +1,130 @@
+{
+  "state": "implemented scoped correction; source-only caller contract",
+  "base": "877845cfb528f0681daf3d2273968db26a2cf31f",
+  "intake_excerpt_ref": "988dbc7aebc0135bb3bca0072fc474f9c4aba7e0",
+  "product_path": "Source/Features/Annotations/Database/AnnotationTreeBuilder.swift",
+  "preimage": {
+    "blob": "ddbbcdf4ae4fa91c054737d00d5e05c70459da66",
+    "sha256": "de5174027b0961dd0636bbee8c8c4c338706c61c1ac120cb7ea354bf7ac63bbd"
+  },
+  "actual_user_routes": [
+    "Original AnVC+TagPopover remove-mode onSubmit -> applyTags -> AnnotationStore.removeTags -> original Repository.mutateTags/saveAndQueueAnnotationChanges -> Store.applyBatchTagUpdates -> .batchUpdated.",
+    "Protected original AnnotationMenu editor onSave -> Store.updateAnnotation -> .updated. Repository normalizes saved tag values and returned Annotation. Menu/Store/Repository remain read-only; existing editor error-routing ownership untouched."
+  ],
+  "consumer_contract": "Execute exact original handleTagModeUpdate plus applyTagModeRemovals and applyTagModeAdditions. Preserve begin/end, updated node row reloads, grouped old IndexSets, final root/child insertion positions, expanded-parent insertion and collapsed-parent reload. Threshold/nil-diff fallback behavior remains original.",
+  "ordering_boundary": "Reverse traversal naturally reverses cross-root visitation of removed and retained-updated entries. Preserve node identities, payload membership and values, final root/child sort, per-parent inner reverse removals, additions and consumer phases; do not falsely promise the prior updatedNodes traversal sequence. Original consumer only reloads updated nodes individually; no ordering-dependent downstream use found in the read route.",
+  "upstream_comparison": "Maintained upstream4203 uses broader deferred root pruning, stable enumerated root indices and pruneTagChildrenAndRecord with single-entry whole-parent semantics. This proposal is a minimal correction to the current immediate-removal contract; it is not an exact upstream backport and does not import those broader batch semantics.",
+  "excerpt_qualification": "The exact immutable intake excerpts establish original source routes only. The executed current Builder/Store-reference/consumer/input bindings are separately recorded in PAIR-QUALIFICATION.json. Original Store/Repository/editor producers were not executed by this component.",
+  "excerpts": [
+    {
+      "path": "Source/Features/Annotations/Database/AnnotationTreeBuilder.swift",
+      "blob": "ddbbcdf4ae4fa91c054737d00d5e05c70459da66",
+      "marker": "func processBatchTagUpdates(",
+      "source": "    private func processBatchTagUpdates(\n        root: AnnotationNode,\n        updatedAnnsDict: [Int64: Annotation]\n    ) -> (removed: [TagUpdateDiff.RemovedEntry], updated: [AnnotationNode]) {\n        var removedEntries: [TagUpdateDiff.RemovedEntry] = []\n        var updatedNodes: [AnnotationNode] = []\n\n        for tagNode in root.children {\n            var indicesToRemove: [Int] = []\n\n            for (idx, child) in tagNode.children.enumerated() {\n                guard let id = child.annotation?.id, let updatedAnn = updatedAnnsDict[id] else { continue }\n\n                let newTags = Set(AnnotationRepository.shared.sanitizeTagNames(updatedAnn.tags))\n                let title = displayTitle(for: updatedAnn)\n                let shouldRemove = (tagNode.kind == .untagged) ? !newTags.isEmpty : !newTags.contains(tagNode.title)\n\n                if shouldRemove {\n                    indicesToRemove.append(idx)\n                } else {\n                    child.title = title\n                    child.annotation = updatedAnn\n                    updatedNodes.append(child)\n                }\n            }\n\n            for idx in indicesToRemove.reversed() {\n                if let entry = removeAnnotationFromTagNode(id: tagNode.children[idx].annotation?.id ?? -1, tagNode: tagNode, root: root) {\n                    removedEntries.append(entry)\n                }\n            }\n        }\n        return (removedEntries, updatedNodes)\n    }\n"
+    },
+    {
+      "path": "Source/Features/Annotations/Database/AnnotationTreeBuilder.swift",
+      "blob": "ddbbcdf4ae4fa91c054737d00d5e05c70459da66",
+      "marker": "func performBatchTagTreeUpdate(",
+      "source": "    private func performBatchTagTreeUpdate(_ annotations: [Annotation], root: AnnotationNode) -> TagUpdateDiff {\n        let updatedAnnsDict = Dictionary(uniqueKeysWithValues: annotations.compactMap { ann in ann.id.map { ($0, ann) } })\n        let (removedEntries, updatedNodes) = processBatchTagUpdates(root: root, updatedAnnsDict: updatedAnnsDict)\n\n        root.children.removeAll { tagNode in\n            tagNode.children.isEmpty && tagNode.kind != .root\n        }\n\n        let addedEntries = processBatchTagAdditions(root: root, annotations: annotations)\n\n        return TagUpdateDiff(removed: removedEntries, added: addedEntries, updated: updatedNodes)\n    }\n"
+    },
+    {
+      "path": "Source/Features/Annotations/Database/AnnotationTreeBuilder.swift",
+      "blob": "ddbbcdf4ae4fa91c054737d00d5e05c70459da66",
+      "marker": "func removeAnnotationFromTagNode(",
+      "source": "    private func removeAnnotationFromTagNode(\n        id: Int64,\n        tagNode: AnnotationNode,\n        root: AnnotationNode\n    ) -> TagUpdateDiff.RemovedEntry? {\n        guard let annIdx = tagNode.children.firstIndex(where: { $0.annotation?.id == id }) else {\n            return nil\n        }\n        let annNode = tagNode.children[annIdx]\n        let becomesEmpty = tagNode.children.count == 1\n        let oldIndex = becomesEmpty ? (root.children.firstIndex(where: { $0 === tagNode }) ?? -1) : annIdx\n\n        tagNode.children.remove(at: annIdx)\n        if becomesEmpty {\n            root.children.removeAll { $0 === tagNode }\n        }\n\n        return .init(\n            annotationNode: annNode,\n            tagNode: tagNode,\n            tagNodeBecomesEmpty: becomesEmpty,\n            oldIndex: oldIndex\n        )\n    }\n"
+    },
+    {
+      "path": "Source/Features/Annotations/Database/AnnotationTreeBuilder.swift",
+      "blob": "ddbbcdf4ae4fa91c054737d00d5e05c70459da66",
+      "marker": "func updateAnnotationInTagTree(",
+      "source": "    private func updateAnnotationInTagTree(_ annotation: Annotation, root: AnnotationNode) -> TagUpdateDiff {\n        guard annotation.id != nil else {\n            return TagUpdateDiff(removed: [], added: [], updated: [])\n        }\n\n        return performBatchTagTreeUpdate([annotation], root: root)\n    }\n"
+    },
+    {
+      "path": "Source/Features/Annotations/Database/AnnotationTreeBuilder.swift",
+      "blob": "ddbbcdf4ae4fa91c054737d00d5e05c70459da66",
+      "marker": "func handleBatchUpdate(",
+      "source": "    private func handleBatchUpdate(_ annotations: [Annotation]) {\n        guard let root = rootNode else {\n            rebuildTree()\n            diffPublisher.send(nil)\n            return\n        }\n\n        var effectiveAnnotations = annotations\n        if UserDefaults.standard.hideMissingBookAnnotations {\n            let uniqueBkIds = Array(Set(effectiveAnnotations.map(\\.bkId)))\n            let existingBkIds = Set(LibraryDataManager.shared.getBook(uniqueBkIds).map(\\.id))\n            effectiveAnnotations = effectiveAnnotations.filter { existingBkIds.contains($0.bkId) }\n        }\n        guard !effectiveAnnotations.isEmpty else { return }\n\n        switch groupingMode {\n        case .book, .timeline:\n            for annotation in effectiveAnnotations {\n                guard let id = annotation.id, let node = findAnnotationNode(by: id) else { continue }\n                node.update(with: annotation)\n            }\n            let repId: Int64? = effectiveAnnotations.count == 1 ? effectiveAnnotations.first?.id : nil\n            let diff = AnnotationTreeDiff(\n                changeType: .updated,\n                annotation: effectiveAnnotations.first,\n                annotationId: repId\n            )\n            diffPublisher.send(diff)\n        case .tag:\n            let tagDiff = performBatchTagTreeUpdate(effectiveAnnotations, root: root)\n            let repId: Int64? = effectiveAnnotations.count == 1 ? effectiveAnnotations.first?.id : nil\n            let diff = AnnotationTreeDiff(\n                changeType: .updated,\n                annotation: effectiveAnnotations.first,\n                annotationId: repId,\n                tagDiff: tagDiff\n            )\n            diffPublisher.send(diff)\n        }\n    }\n"
+    },
+    {
+      "path": "Source/Features/Annotations/Database/AnnotationTreeBuilder.swift",
+      "blob": "ddbbcdf4ae4fa91c054737d00d5e05c70459da66",
+      "marker": "func handleUpdate(",
+      "source": "    private func handleUpdate(_ annotation: Annotation) {\n        guard let root = rootNode, let annotationId = annotation.id else {\n            rebuildTree()\n            diffPublisher.send(nil)\n            return\n        }\n\n        if UserDefaults.standard.hideMissingBookAnnotations,\n           LibraryDataManager.shared.getBook([annotation.bkId]).isEmpty\n        {\n            return\n        }\n\n        switch groupingMode {\n        case .book, .timeline:\n            guard let node = findAnnotationNode(by: annotationId) else {\n                handleAdd(annotation)\n                return\n            }\n\n            node.update(with: annotation)\n            let diff = AnnotationTreeDiff(\n                changeType: .updated,\n                annotation: annotation,\n                annotationId: annotationId\n            )\n            diffPublisher.send(diff)\n        case .tag:\n            let tagDiff = updateAnnotationInTagTree(annotation, root: root)\n            let diff = AnnotationTreeDiff(\n                changeType: .updated,\n                annotation: annotation,\n                annotationId: annotationId,\n                tagDiff: tagDiff\n            )\n            diffPublisher.send(diff)\n        }\n    }\n"
+    },
+    {
+      "path": "Source/Features/Annotations/Database/AnnotationStore.swift",
+      "blob": "8f3445c38848c85d99d86428d0a4055ad01374d1",
+      "marker": "func updateAnnotation(",
+      "source": "    func updateAnnotation(_ annotation: Annotation) throws {\n        let updated = try repository.updateAnnotationRow(annotation)\n\n        updateCacheAfterUpdate(updated)\n        pushRecentColor(updated)\n\n        #if !MAKTABAH_EXTENSION\n        CloudKitSyncManager.shared.upload(annotations: [updated], trackPending: false)\n        #endif\n        emit(.updated(updated))\n    }\n"
+    },
+    {
+      "path": "Source/Features/Annotations/Database/AnnotationStore.swift",
+      "blob": "8f3445c38848c85d99d86428d0a4055ad01374d1",
+      "marker": "func removeTags(",
+      "source": "    func removeTags(_ tags: [String], fromAnnotationIDs: [Int64]) throws {\n        let updated = try repository.removeTags(tags, fromAnnotationIDs: fromAnnotationIDs)\n        applyBatchTagUpdates(updated)\n    }\n"
+    },
+    {
+      "path": "Source/Features/Annotations/Database/AnnotationStore.swift",
+      "blob": "8f3445c38848c85d99d86428d0a4055ad01374d1",
+      "marker": "func applyBatchTagUpdates(",
+      "source": "    private func applyBatchTagUpdates(_ annotations: [Annotation]) {\n        guard !annotations.isEmpty else { return }\n\n        cache.withLock { state in\n            state.cachedAllTagNames = nil\n            for annotation in annotations {\n                state.updateSingleAnnotationCache(annotation)\n            }\n        }\n\n        #if !MAKTABAH_EXTENSION\n        CloudKitSyncManager.shared.upload(annotations: annotations, trackPending: false)\n        #endif\n        emit(.batchUpdated(annotations))\n    }\n"
+    },
+    {
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDataSource.swift",
+      "blob": "176cae492410d7ccff8e7f22e441456b3c1b3a4a",
+      "marker": "func handleTagModeUpdate(",
+      "source": "    private func handleTagModeUpdate(diff: TagUpdateDiff?) {\n        guard let outlineView else { return }\n        guard let diff else {\n            outlineView.reloadData()\n            return\n        }\n\n        let totalChanges = diff.updated.count + diff.removed.count + diff.added.count\n        if totalChanges > 100 {\n            outlineView.reloadData()\n            return\n        }\n\n        outlineView.beginUpdates()\n        let columns = IndexSet(integersIn: 0 ..< outlineView.numberOfColumns)\n\n        for annNode in diff.updated {\n            let row = outlineView.row(forItem: annNode)\n            if row != -1 {\n                outlineView.reloadData(forRowIndexes: IndexSet(integer: row), columnIndexes: columns)\n            }\n        }\n\n        applyTagModeRemovals(entries: diff.removed, in: outlineView)\n        applyTagModeAdditions(entries: diff.added, in: outlineView)\n        outlineView.endUpdates()\n    }\n"
+    },
+    {
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDataSource.swift",
+      "blob": "176cae492410d7ccff8e7f22e441456b3c1b3a4a",
+      "marker": "func applyTagModeRemovals(",
+      "source": "    private func applyTagModeRemovals(entries: [TagUpdateDiff.RemovedEntry], in outlineView: NSOutlineView) {\n        var removalsByParent: [AnnotationNode?: [Int]] = [:]\n        for entry in entries {\n            let parent = entry.tagNodeBecomesEmpty ? nil : entry.tagNode\n            removalsByParent[parent, default: []].append(entry.oldIndex)\n        }\n\n        for (parent, indices) in removalsByParent {\n            let indexSet = IndexSet(indices.filter { $0 != -1 })\n            if !indexSet.isEmpty {\n                outlineView.removeItems(at: indexSet, inParent: parent, withAnimation: .slideUp)\n            }\n        }\n    }\n"
+    },
+    {
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDataSource.swift",
+      "blob": "176cae492410d7ccff8e7f22e441456b3c1b3a4a",
+      "marker": "func applyTagModeAdditions(",
+      "source": "    private func applyTagModeAdditions(entries: [TagUpdateDiff.AddedEntry], in outlineView: NSOutlineView) {\n        let root = treeBuilder.currentRootNode()\n        for entry in entries {\n            if entry.tagNodeIsNew {\n                if let rootIdx = root?.children.firstIndex(where: { $0 === entry.tagNode }) {\n                    outlineView.insertItems(at: IndexSet(integer: rootIdx), inParent: nil, withAnimation: .slideDown)\n                    if groupingMode == .timeline {\n                        outlineView.expandItem(entry.tagNode, expandChildren: true)\n                    }\n                }\n            } else if outlineView.isItemExpanded(entry.tagNode) {\n                if let annIdx = entry.tagNode.children.firstIndex(where: { $0 === entry.annotationNode }) {\n                    outlineView.insertItems(at: IndexSet(integer: annIdx), inParent: entry.tagNode, withAnimation: .slideDown)\n                }\n            } else {\n                outlineView.reloadItem(entry.tagNode, reloadChildren: false)\n            }\n        }\n    }\n"
+    },
+    {
+      "path": "Source/Features/Annotations/macOS/AnVC+TagPopover.swift",
+      "blob": "bef4b7b6cc007be662f7cf893d5f4c1b409fa079",
+      "marker": "complete original tag-popover caller",
+      "source": "//\n//  AnVC+TagPopover.swift\n//  Maktabah\n//\n\nimport Cocoa\n\nextension AnnotationsVC {\n    func createRootTitlebarStack() {\n        if !titlebarRootStack.arrangedSubviews.isEmpty {\n            return\n        }\n\n        titlebarRootStack.addArrangedSubview(headerStackView)\n\n        if #unavailable(macOS 26) {\n            let box = NSBox()\n            box.boxType = .separator\n            box.translatesAutoresizingMaskIntoConstraints = false\n            titlebarRootStack.addArrangedSubview(box)\n        }\n\n        let filterBar = createTagFilterBar()\n        titlebarRootStack.addArrangedSubview(filterBar)\n\n        dataSource.viewModel.onTagsChanged = { [weak self] tags in\n            self?.updateChips(allTags: tags)\n        }\n\n        updateChips(allTags: dataSource.viewModel.availableTags)\n    }\n\n    func presentTagPopover(\n        mode: AnnotationTagVC.Mode,\n        annotationIDs: [Int64],\n        anchorRect: NSRect\n    ) {\n        tagPopover?.performClose(nil)\n\n        let tagVC = AnnotationTagVC()\n        tagVC.mode = mode\n        tagVC.annotationIDs = annotationIDs\n        tagVC.availableTags = switch mode {\n        case .add: AnnotationStore.shared.allTagNames()\n        case .remove: commonTags(for: annotationIDs)\n        }\n        tagVC.onSubmit = { [weak self] mode, tags, annotationIDs in\n            self?.applyTags(tags, mode: mode, to: annotationIDs)\n        }\n        tagVC.onCancel = { [weak self] in\n            self?.tagPopover = nil\n        }\n\n        let popover = NSPopover()\n        popover.contentViewController = tagVC\n        popover.behavior = .transient\n        popover.show(relativeTo: anchorRect, of: outlineView, preferredEdge: .maxY)\n        tagPopover = popover\n    }\n\n    func applyTags(_ tags: [String], mode: AnnotationTagVC.Mode, to annotationIDs: [Int64]) {\n        guard !annotationIDs.isEmpty else { return }\n        do {\n            switch mode {\n            case .add:\n                try AnnotationStore.shared.addTags(tags, toAnnotationIDs: annotationIDs)\n            case .remove:\n                try AnnotationStore.shared.removeTags(tags, fromAnnotationIDs: annotationIDs)\n            }\n            tagPopover?.performClose(nil)\n            updateChips(allTags: dataSource.viewModel.availableTags)\n        } catch {\n            ReusableFunc.showAlert(title: \"Error\", message: error.localizedDescription)\n        }\n    }\n\n    func commonTags(for annotationIDs: [Int64]) -> [String] {\n        let annotations = AnnotationStore.shared.loadAnnotationsByIds(annotationIDs)\n        guard let firstAnnotation = annotations.first else { return [] }\n\n        let commonNormalized = annotations.dropFirst().reduce(\n            Set(firstAnnotation.tags.map(normalizedTagName))\n        ) { partialResult, annotation in\n            partialResult.intersection(Set(annotation.tags.map(normalizedTagName)))\n        }\n\n        return firstAnnotation.tags.filter { commonNormalized.contains(normalizedTagName($0)) }\n    }\n\n    func normalizedTagName(_ name: String) -> String {\n        name\n            .folding(options: [.caseInsensitive, .diacriticInsensitive], locale: .current)\n            .trimmingCharacters(in: .whitespacesAndNewlines)\n            .lowercased()\n    }\n}\n"
+    },
+    {
+      "path": "Source/Features/Annotations/Database/AnnotationRepository.swift",
+      "marker": "func mutateTags(",
+      "source": "    private func mutateTags(\n        forAnnotationIDs annotationIDs: [Int64],\n        tags inputTags: [String],\n        cleanupTags: Bool = false,\n        mutation: (inout [String], String, String) -> Bool\n    ) throws -> [Annotation] {\n        guard !annotationIDs.isEmpty else { return [] }\n        var seen = Set<String>()\n        let tagPairs: [(trimmed: String, normalized: String)] = inputTags.compactMap {\n            let trimmed = $0.trimmingCharacters(in: .whitespacesAndNewlines)\n            let normalized = normalizedTagName(trimmed)\n            guard !trimmed.isEmpty, seen.insert(normalized).inserted else { return nil }\n            return (trimmed, normalized)\n        }\n        guard !tagPairs.isEmpty else { return [] }\n\n        var updated: [Annotation] = []\n        let annotations = try loadAnnotationsByIds(annotationIDs)\n        let currentNow = now\n\n        try transaction {\n            for ann in annotations where ann.id != nil {\n                var tags = ann.tags\n                var changed = false\n                for pair in tagPairs where mutation(&tags, pair.trimmed, pair.normalized) {\n                    changed = true\n                }\n                if changed {\n                    let updatedAnn = try self.saveAndQueueAnnotationChanges(ann, updatedTags: tags, modifiedTimestamp: currentNow)\n                    updated.append(updatedAnn)\n                }\n            }\n            if cleanupTags && !updated.isEmpty {\n                try self.deleteUnusedTags()\n            }\n        }\n\n        return updated\n    }\n",
+      "read_only": "Repository source contract only; no DB execution"
+    },
+    {
+      "path": "Source/Features/Annotations/Database/AnnotationRepository.swift",
+      "marker": "func removeTags(",
+      "source": "    func removeTags(_ tags: [String], fromAnnotationIDs annotationIDs: [Int64]) throws -> [Annotation] {\n        try mutateTags(\n            forAnnotationIDs: annotationIDs,\n            tags: tags,\n            cleanupTags: true,\n            mutation: { tags, _, normalized in\n                if tags.contains(where: { self.normalizedTagName($0) == normalized }) {\n                    tags.removeAll { self.normalizedTagName($0) == normalized }\n                    return true\n                }\n                return false\n            }\n        )\n    }\n",
+      "read_only": "Repository source contract only; no DB execution"
+    },
+    {
+      "path": "Source/Features/Annotations/Database/AnnotationTreeBuilder.swift",
+      "repository": "bismillah-100/Maktabah",
+      "ref": "4203de5fd77beb119e5826e039be1a61325f7be0",
+      "marker": "func processBatchTagUpdates(",
+      "source": "    private func processBatchTagUpdates(\n        root: AnnotationNode,\n        updatedAnnsDict: [Int64: Annotation]\n    ) -> (removed: [TagUpdateDiff.RemovedEntry], updated: [AnnotationNode]) {\n        var removedEntries: [TagUpdateDiff.RemovedEntry] = []\n        var updatedNodes: [AnnotationNode] = []\n\n        for (rootIdx, tagNode) in root.children.enumerated() {\n            var indicesToRemove: [(node: AnnotationNode, index: Int)] = []\n\n            for (idx, child) in tagNode.children.enumerated() {\n                guard let id = child.annotation?.id, let updatedAnn = updatedAnnsDict[id] else { continue }\n\n                let newTags = Set(AnnotationRepository.shared.sanitizeTagNames(updatedAnn.tags))\n                let title = displayTitle(for: updatedAnn)\n                let shouldRemove = (tagNode.kind == .untagged) ? !newTags.isEmpty : !newTags.contains(tagNode.title)\n\n                if shouldRemove {\n                    indicesToRemove.append((node: child, index: idx))\n                } else {\n                    child.title = title\n                    child.annotation = updatedAnn\n                    updatedNodes.append(child)\n                }\n            }\n\n            removedEntries.append(contentsOf: pruneTagChildrenAndRecord(\n                from: tagNode,\n                rootIndex: rootIdx,\n                indicesToRemove: indicesToRemove,\n                singleEntryWhenEmpty: true\n            ))\n        }\n        return (removedEntries, updatedNodes)\n    }\n"
+    },
+    {
+      "path": "Source/Features/Annotations/Database/AnnotationTreeBuilder.swift",
+      "repository": "bismillah-100/Maktabah",
+      "ref": "4203de5fd77beb119e5826e039be1a61325f7be0",
+      "marker": "func pruneTagChildrenAndRecord(",
+      "source": "    private func pruneTagChildrenAndRecord(\n        from tagNode: AnnotationNode,\n        rootIndex: Int,\n        indicesToRemove: [(node: AnnotationNode, index: Int)],\n        singleEntryWhenEmpty: Bool = false\n    ) -> [TagUpdateDiff.RemovedEntry] {\n        guard !indicesToRemove.isEmpty else { return [] }\n\n        var entries: [TagUpdateDiff.RemovedEntry] = []\n        let becomesEmpty = indicesToRemove.count == tagNode.children.count\n\n        if becomesEmpty, singleEntryWhenEmpty {\n            if let first = indicesToRemove.first {\n                entries.append(.init(\n                    annotationNode: first.node,\n                    tagNode: tagNode,\n                    tagNodeBecomesEmpty: true,\n                    oldIndex: rootIndex\n                ))\n            }\n        } else {\n            for item in indicesToRemove {\n                entries.append(.init(\n                    annotationNode: item.node,\n                    tagNode: tagNode,\n                    tagNodeBecomesEmpty: becomesEmpty,\n                    oldIndex: becomesEmpty ? rootIndex : item.index\n                ))\n            }\n        }\n\n        for item in indicesToRemove.reversed() {\n            tagNode.children.remove(at: item.index)\n        }\n\n        return entries\n    }\n"
+    }
+  ],
+  "ownership_authority": {
+    "allocation_asana_story": "1221171806453467",
+    "root_allocation_sha256": "735a02e29bca22d5d13bf57fd8b87f0e0b39a23f18b7cd7378b391306ba905f6",
+    "all_known_roots_join": "259 relevant roots, original exceptions retained; precise scope approved after root current direct-session join",
+    "original_full_app_and_release": "MAIN_SESSION / G7; unchanged"
+  }
+}

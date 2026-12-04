@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-04T15:38:58.746117+00:00",
+  "original_phase": "baseline01",
+  "classification": "Unqualified fixture compile failure before runtime; original initializer is private",
+  "fixture_change": "Use original shared singleton, not private initializer",
+  "before_sha256": "5e4d1595d67c439fc65aa004cc465043a62e0ac415e8139bf90d8e0bc0f90968",
+  "after_sha256": "82018db34da6e3d9b57c999f354872ae53d3f052532426d1bbf6d6ccd6487d84",
+  "oracles_unchanged": true,
+  "product_unchanged": true,
+  "source_sha256": "de5174027b0961dd0636bbee8c8c4c338706c61c1ac120cb7ea354bf7ac63bbd"
+}

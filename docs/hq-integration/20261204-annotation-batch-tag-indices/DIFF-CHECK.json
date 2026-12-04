@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-04T15:48:26.249934+00:00",
+  "product_and_test_exit": 0,
+  "product_and_test_stdout": "",
+  "product_and_test_stderr": "",
+  "whole_staged_exit": 2,
+  "whole_staged_stdout": "docs/hq-integration/20261204-annotation-batch-tag-indices/PRODUCT.patch:8: trailing whitespace.\n+ \ndocs/hq-integration/20261204-annotation-batch-tag-indices/PRODUCT.patch:12: trailing whitespace.\n+ \n",
+  "whole_staged_stderr": "",
+  "raw_patch_preserved": true,
+  "interpretation": "Exact product and new test bytes are checked separately. Any authentic PRODUCT.patch context whitespace is retained as evidence, not rewritten."
+}
