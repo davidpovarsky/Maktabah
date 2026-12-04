@@ -1,0 +1,176 @@
+{
+  "kind": "STATIC_SOURCE_CATALOG_CALLER_QUALIFICATION",
+  "base": "6d5f7cd5bbe7bb406438a17af88c60caec6a9152",
+  "branch": "otz/completion-annotation-location-labels-20261204",
+  "allocation": {
+    "receipt": "ANNOTATION-LOCATION-LABELS-ROOT-ALLOCATION.json",
+    "sha256": "500918261c555ac008364ba9eb4ff8b864f5e1a5e5f3ffaa66308ae364a691ca",
+    "asana_ack": "1221184649875348"
+  },
+  "product": {
+    "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationRowHeightCalculator.swift",
+    "before": {
+      "bytes": 3509,
+      "sha256": "43d996eaf87957826b369cad11247c651133d97695ec2a1e32aba5e68347d3cc",
+      "blob": "68c5ff05dc7e5f983ea0bb2f843a1b73bbec5bfa"
+    },
+    "after": {
+      "bytes": 3543,
+      "sha256": "4e7bea050aab151b67ca03a4447482e7a15f193cc8cfc42244b5272249bf073a",
+      "blob": "b1dfb8cfb8a31f142b18dbc47aa402637c8b1a01"
+    },
+    "exact_inverse": true,
+    "changed_line": 85,
+    "unchanged_regions": "Every byte outside two label replacements on this line. Original values, punctuation, tags, title fallback, grouping and measurement/caller bodies are preserved."
+  },
+  "base_source_manifest": [
+    {
+      "path": "Source/Localizable.xcstrings",
+      "ref": "6d5f7cd5bbe7bb406438a17af88c60caec6a9152",
+      "bytes": 429774,
+      "sha256": "c2d60447237306440274314406c9299af5ff7ce7754f182804169d2ea3e42853",
+      "blob": "3c1da6042c181c286e80c660ccedcaab1211aaf3"
+    },
+    {
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationRowHeightCalculator.swift",
+      "ref": "6d5f7cd5bbe7bb406438a17af88c60caec6a9152",
+      "bytes": 3509,
+      "sha256": "43d996eaf87957826b369cad11247c651133d97695ec2a1e32aba5e68347d3cc",
+      "blob": "68c5ff05dc7e5f983ea0bb2f843a1b73bbec5bfa"
+    },
+    {
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDelegate.swift",
+      "ref": "6d5f7cd5bbe7bb406438a17af88c60caec6a9152",
+      "bytes": 6768,
+      "sha256": "2037fd53d8cbc5ece5434b1f3fc19094b1231dd7910d3bb95fb65ba22cb632ec",
+      "blob": "36e2179c2968d607104811a8145869443cb6c79c"
+    },
+    {
+      "path": "Source/Features/Annotations/macOS/AnnotationsVC.swift",
+      "ref": "6d5f7cd5bbe7bb406438a17af88c60caec6a9152",
+      "bytes": 9992,
+      "sha256": "3e9af65e057ef476d45bb09dbb846107387b62cf7369480703dd538b9a1000bb",
+      "blob": "2b5b22a6b6a6f8851464da1a9700bf67bae26a73"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Citation.swift",
+      "ref": "6d5f7cd5bbe7bb406438a17af88c60caec6a9152",
+      "bytes": 3048,
+      "sha256": "6a296369db0a6d8d487f32df65cd2d7c9e69c591691a56c0cd1a682145373987",
+      "blob": "97c07e4a9bbef0dc174d488b0c1ef48dbeaa29fb"
+    },
+    {
+      "path": "Source/Features/Annotations/macOS/CellViews/AnnotationCellView.swift",
+      "ref": "6d5f7cd5bbe7bb406438a17af88c60caec6a9152",
+      "bytes": 8453,
+      "sha256": "9d7ed667237e1ead533bced965997049b22bc495426d86f48504a07849628f9a",
+      "blob": "b6d7e94ef5b491640baa34b5e793b9359ac0092e"
+    }
+  ],
+  "catalog": {
+    "path": "Source/Localizable.xcstrings",
+    "sourceLanguage": "en",
+    "keys": 819,
+    "selected_entries": {
+      "Part": {
+        "extractionState": "manual",
+        "localizations": {
+          "ar": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "الجزء"
+            }
+          },
+          "id": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "Juz"
+            }
+          },
+          "he": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "חלק"
+            }
+          }
+        }
+      },
+      "Page": {
+        "extractionState": "manual",
+        "localizations": {
+          "ar": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "الصفحة"
+            }
+          },
+          "id": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "Halaman"
+            }
+          },
+          "he": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "עמוד"
+            }
+          }
+        }
+      }
+    },
+    "source_fallback": {
+      "Part": "Part",
+      "Page": "Page"
+    },
+    "arabic_values_exact_original_labels": true,
+    "no_placeholders_in_selected_values": true,
+    "catalog_changed": false
+  },
+  "caller_contract": [
+    "AnnotationsVC.reloadAnnotations assigns its original AnnotationOutlineDataSource as outline dataSource/delegate; viewDidAppear invokes reloadAnnotations(nil) through its original task.",
+    "AnnotationsOutlineDelegate extension configureAnnotationCell sets cell.pagePart.stringValue to buildPageAndTagsString, which calls this exact formatter.",
+    "The same extension heightOfRowByItem calls AnnotationRowHeightCalculator.height; height obtains pageAndTagsText before actual NSAttributedString measurement.",
+    "AnnotationCellView.pagePart is the original wrapping label.",
+    "Current Reader+Citation.getCopyPageInfo already uses String(localized: \"Page\") and String(localized: \"Part\") from this same catalog; that entire source remains read-only."
+  ],
+  "provenance": {
+    "classification": "UPSTREAM_OWNED shared display/measurement source with existing downstream title fallback retained",
+    "repository": "bismillah-100/Maktabah",
+    "branch": "main",
+    "current_commit": "4203de5fd77beb119e5826e039be1a61325f7be0",
+    "current_file_blob": "72f0777a5c84c40d5c7ff3136307059f2a2e2b98",
+    "current_file_sha256": "5af95f06e8f82fe3ba631546f1dde0a4d261f3ed5779a3bee9284d39291bb536",
+    "compare_merge_base": "a0ed0df908a6cb38bc459d4baaeb400f447b2fc4",
+    "compare_status": "diverged",
+    "affected_original_line_matches_current_upstream": true,
+    "necessary_hook": "Two existing Foundation localization lookups at the original shared formatter. An external formatter would require replacing the shared rendering/measurement seam; the small hook preserves its original consumers and values. No upstream sync or unrelated height/title change."
+  },
+  "verification": {
+    "all_six_base_bodies_rehashed_and_git_blob_bound": true,
+    "actual_worktree_postimage_matches_derived_minimal_postimage": true,
+    "whole_file_inverse_exact": true,
+    "source_diff_check_exit": 0,
+    "json_catalog_parsed": true,
+    "all_selected_locale_values_translated_and_no_placeholders": true,
+    "no_new_or_modified_tests": true,
+    "native_or_compiler_invocations": 0
+  },
+  "limits": [
+    "Source/catalog/caller checks only; no runtime locale or rendered AppKit assertion.",
+    "No new native, App, SDK, UI, database, or test-suite execution.",
+    "Existing accepted Reader citation/localization work is policy context only; its tests are not replayed or attributed to this source.",
+    "Full-product/native/physical-device gates remain with original owners and remain open."
+  ],
+  "ownership": {
+    "final_contexts": 827,
+    "refreshed_scope_contexts": 38,
+    "protected_inherited_contexts": 119,
+    "common_refspaces": 123,
+    "final_delta_sha256": "c765f6a4876c84723844a6ccdd21dee219b7497a870200b06de5069aa5dcd2df",
+    "project_aliases_joined": 240,
+    "supplemental_aliases_joined": 289,
+    "supplemental_join_sha256": "c688c324c028916521ad50fad9b1854f3377acf3c0b9678a5927a83432e2ec5a",
+    "no_exception_interpreted_as_released": true
+  }
+}

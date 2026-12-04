@@ -82,7 +82,7 @@ enum AnnotationRowHeightCalculator {
     }
 
     static func pageAndTagsText(for annotation: Annotation, groupingMode: AnnotationGroupingMode) -> String {
-        let page = "الجزء: \(annotation.partArb ?? "-") • الصفحة: \(annotation.pageArb ?? "-")"
+        let page = "\(String(localized: "Part")): \(annotation.partArb ?? "-") • \(String(localized: "Page")): \(annotation.pageArb ?? "-")"
         let tags = annotation.tags.map { " -- \($0)" }.joined(separator: " ")
         switch groupingMode {
         case .book:

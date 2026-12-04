@@ -1,0 +1,7 @@
+diff --git a/Source/Features/Annotations/macOS/OutlineView/AnnotationRowHeightCalculator.swift b/Source/Features/Annotations/macOS/OutlineView/AnnotationRowHeightCalculator.swift
+index 68c5ff0..b1dfb8c 100644
+--- a/Source/Features/Annotations/macOS/OutlineView/AnnotationRowHeightCalculator.swift
++++ b/Source/Features/Annotations/macOS/OutlineView/AnnotationRowHeightCalculator.swift
+@@ -85 +85 @@ enum AnnotationRowHeightCalculator {
+-        let page = "الجزء: \(annotation.partArb ?? "-") • الصفحة: \(annotation.pageArb ?? "-")"
++        let page = "\(String(localized: "Part")): \(annotation.partArb ?? "-") • \(String(localized: "Page")): \(annotation.pageArb ?? "-")"

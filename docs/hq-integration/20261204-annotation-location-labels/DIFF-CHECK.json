@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-04T20:20:04.094040+00:00",
+  "stage": "actual product plus README, SOURCE-QUALIFICATION and zero-context PRODUCT.patch staged before this receipt",
+  "command": [
+    "git",
+    "diff",
+    "--cached",
+    "--check"
+  ],
+  "exit": 0,
+  "stdout": "",
+  "stderr": "",
+  "qualification": "Whole final staged tree is checked again before commit; that command is retained in external PACKAGING01.json. No runtime test or native command."
+}
