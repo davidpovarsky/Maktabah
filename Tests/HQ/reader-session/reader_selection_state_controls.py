@@ -254,7 +254,7 @@ def main():
     result["finished_at"] = time.time()
     (args.output / "RESULT.json").write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
     print(json.dumps({key: result[key] for key in ["compile_returncode", "passed", "failed", "setup_errors", "finished_at"]}))
-    raise SystemExit(0 if build.returncode == 0 and result["failed"] == 0 and not result["setup_errors"] else 1)
+    raise SystemExit(0 if build.returncode == 0 and result["failed"] == 0 and not result["setup_errors"] and all(case["exit_code"] == 0 for case in result["cases"]) else 1)
 
 
 if __name__ == "__main__":
