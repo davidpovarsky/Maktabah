@@ -183,7 +183,9 @@ private extension OtzariaSearchArtifactDownloader {
         } catch OtzariaSearchArtifactError.cancelled {
             // Cancellation does not invalidate an already downloaded part.
             throw OtzariaSearchArtifactError.cancelled
-        } catch {
+        } catch OtzariaSearchArtifactError.sizeMismatch(_, _, _),
+                OtzariaSearchArtifactError.digestMismatch(_) {
+            // Discard cached bytes only after corruption was actually verified.
             try? FileManager.default.removeItem(at: url)
             return false
         }
