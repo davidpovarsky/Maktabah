@@ -85,6 +85,7 @@ struct OtzariaSearchArtifactReleaseClient: Sendable {
         build: OtzariaSearchEngineBuildInfo,
         manifestLoader: @escaping @Sendable (URL) async throws -> Data
     ) async throws -> OtzariaResolvedSearchArtifact {
+        try Task.checkCancellation()
         let releases: [Release]
         do {
             releases = try JSONDecoder().decode([Release].self, from: releasesData)
@@ -93,6 +94,7 @@ struct OtzariaSearchArtifactReleaseClient: Sendable {
         }
 
         for release in releases where !release.draft && release.tagName.hasPrefix(Self.tagPrefix) {
+            try Task.checkCancellation()
             guard let manifestAsset = release.assets.first(where: { $0.name == Self.manifestAssetName }) else {
                 continue
             }
@@ -102,6 +104,7 @@ struct OtzariaSearchArtifactReleaseClient: Sendable {
             )
             do {
                 let manifestData = try await manifestLoader(manifestAsset.browserDownloadURL)
+                try Task.checkCancellation()
                 let manifest = try JSONDecoder().decode(
                     OtzariaSearchArtifactManifest.self,
                     from: manifestData
@@ -134,6 +137,7 @@ struct OtzariaSearchArtifactReleaseClient: Sendable {
                     }
                     partURLs[part.assetName] = url
                 }
+                try Task.checkCancellation()
                 return OtzariaResolvedSearchArtifact(
                     releaseID: release.id,
                     releaseTag: release.tagName,
@@ -141,6 +145,8 @@ struct OtzariaSearchArtifactReleaseClient: Sendable {
                     partURLs: partURLs
                 )
             } catch let error as OtzariaSearchArtifactError {
+                try Task.checkCancellation()
+                if case .cancelled = error { throw error }
                 if case .incompatible = error { continue }
                 OtzariaIndexFileLogger.logError(
                     "search artifact manifest validation failed stage=production-policy " +
@@ -149,6 +155,11 @@ struct OtzariaSearchArtifactReleaseClient: Sendable {
                 )
                 continue
             } catch {
+                try Task.checkCancellation()
+                // Cancellation ends discovery; it is not a rejected release.
+                if error is CancellationError || (error as? URLError)?.code == .cancelled {
+                    throw error
+                }
                 OtzariaIndexFileLogger.logError(
                     "search artifact manifest decode failed stage=decode " +
                     "releaseTag=\(release.tagName) manifestAsset=\(manifestAsset.name)",
@@ -157,6 +168,7 @@ struct OtzariaSearchArtifactReleaseClient: Sendable {
                 continue
             }
         }
+        try Task.checkCancellation()
         throw OtzariaSearchArtifactError.unavailable
     }
 }
