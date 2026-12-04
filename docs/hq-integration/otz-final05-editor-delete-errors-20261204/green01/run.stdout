@@ -1,0 +1,5 @@
+PASS successful_original_callback_deletes_exact_id_once_then_closes
+PASS refused_original_callback_keeps_editor_open_with_exact_hebrew_error
+PASS retry_after_visible_failure_closes_only_after_success
+PASS unsaved_draft_delete_retains_original_cancel_without_persistence
+RESULT 4 PASS / 0 FAIL

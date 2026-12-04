@@ -1,0 +1,13 @@
+/mnt/development/projects/agent-workspaces/otz-final05-editor-delete-errors-20261204/baseline01/OriginalDeleteChecks.swift:52:1: error: 'main' attribute cannot be used in a module that contains top-level code
+  1 | 
+    | |- note: top-level code defined in this source file
+    | `- note: pass '-parse-as-library' to compiler invocation if this is intentional
+  2 | import Foundation
+  3 | 
+    :
+ 50 | }
+ 51 | 
+ 52 | @main @MainActor enum AnnotationDeleteChecks {
+    | `- error: 'main' attribute cannot be used in a module that contains top-level code
+ 53 |     static func main() {
+ 54 |         var passed = 0
