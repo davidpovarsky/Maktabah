@@ -2,7 +2,7 @@ import Foundation
 
 private enum OtzariaPlainTextPatterns {
     static let lineBreaks = try! NSRegularExpression(
-        pattern: #"<br(?: ?/)?>|</(?:p|h[1-4])>"#,
+        pattern: #"<br[\t\n\f\r ]*/?>|</(?:p|h[1-4])[\t\n\f\r ]*>"#,
         options: .caseInsensitive
     )
     static let tags = try! NSRegularExpression(pattern: #"<[^>]+>"#)
