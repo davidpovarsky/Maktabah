@@ -237,10 +237,10 @@ struct iOSAnnotationEditorSheet: View {
                 ThemeSection {
                     Button(role: .destructive, action: {
                         if let id = annotation.id {
-                            nativeEditorStateWillChange()
-                            try? onDelete(id)
+                            deleteAnnotation(id)
+                        } else {
+                            nativeEditorStateWillChange(); dismiss()
                         }
-                        nativeEditorStateWillChange(); dismiss()
                     }) {
                         HStack {
                             Spacer()
