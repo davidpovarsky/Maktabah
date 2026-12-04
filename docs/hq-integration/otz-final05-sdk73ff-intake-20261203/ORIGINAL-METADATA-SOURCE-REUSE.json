@@ -1,0 +1,60 @@
+{
+  "actualSourceInputComparison": {
+    "canonicalLedgerSHA256": "5dd622f820a46a3eecb0f41f816c31807f66e2c5c7230f61f65601763c65b3b1",
+    "count": 714,
+    "excludedGeneratedDefaultOutputs": [
+      "Package.swift",
+      "docs/agent-sdk/unified-package-manifest.json"
+    ],
+    "mismatches": [],
+    "reason": "The selected14 profile is an original generated install profile. Published upstream source deliberately retains the original full56-product default outputs; all714 actual nongenerated input blobs are identical to the qualified fc4 source."
+  },
+  "consumerGuardsChanged": false,
+  "consumerImportAcceptance": false,
+  "descriptionRelocationPerformed": false,
+  "distributionGeneration": {
+    "path": "docs/agent-sdk/otz-final05-native-distribution-20261203/DISTRIBUTION-GENERATION.json",
+    "sha256": "77532ea807f158907b6426e0a42c0b3669cc14bad1d6ea72d7b5b6ad2ca9f9dc"
+  },
+  "hostBase": "d7bf37267f4a26878146a45133292a5352f9ae3d",
+  "localEquivalentCommit": "e91cf3d72b7c40c3b662efff3cad1de6d645baab",
+  "maktabahAppAcceptance": false,
+  "nativeCatalog": {
+    "publicationAcceptanceSHA256": "8845f1333e8d51302fb503f32abbaa24ae6a2b7f590d67475465ade341adcdf5",
+    "releaseTag": "sdk-native-v1-daa3e80bc593c49502bf9a3bddce895e34b9a4abccb14d1182895f9b270c490d",
+    "sha256": "c43be9d4b0558cac48e460243a696d06edd60c26a6ba427188528ecaa2ea591b",
+    "sourceCommit": "e09babf7bf11aa4e4c3bd9e1ed92360628ff4059",
+    "state": "published"
+  },
+  "nativeInstallation": false,
+  "originalGeneratorRerun": false,
+  "originalInstallerChanged": false,
+  "originalQualification": {
+    "bytes": 202628,
+    "path": "docs/agent-sdk/otz-final05-kitfc4-20261203/GRAPH-QUALIFICATION.json",
+    "sha256": "5da8c12827832fb66eeb6c62495a24de4e706574e802cf6907f6d76a4873f0d0",
+    "sourceRevision": "a4a042d452de08dca1219f424e452fc8ed72a95b"
+  },
+  "profile": {
+    "binaryTargets": 23,
+    "generatedManifestSHA256": "e346e9c48faeb9bb063aa7c9d570dd7cfc3285dccef82257a00bc235cf78a363",
+    "generatedSHA256": {
+      "Package.swift": "f7ffb803085bb6633f04e9f68edea66d1444a49435f37b3ec0f2b380a2ed9dc5",
+      "docs/agent-sdk/unified-package-manifest.json": "e71cc62eeea0efe64917fd0e3d2ce30f61b8fc38b57fc7482a407bce1444347a"
+    },
+    "graphSHA256": "a96303d76c194a075adf75f6e18da67baa03518df6857d54d62570cfa9251c4a",
+    "nestedDescriptionCount": 4,
+    "products": 14,
+    "rawRootDescriptionSHA256": "5198c17290fd751c1b8d11510f656fc84de0e405550ea629e0de20d3c5351e1d",
+    "rootDescriptionSHA256": "fb748ffb5fd721c06ff576c954e98d02665e74107034e34171470b371a23575a",
+    "sourcePaths": 70,
+    "sourceRoot": "/mnt/development/projects/agent-workspaces/otz-final05-sdk-kitfc4-20261203/source",
+    "targets": 82
+  },
+  "recordedAtUTC": "2026-12-03T23:25:20.675881+00:00",
+  "schema": "otz-final05-sdk73ff-original-metadata-reuse-v1",
+  "simulatorAcceptance": false,
+  "sourceRevision": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+  "sourceTree": "71e86a7b46285a68045a16577964de19f507e1b4",
+  "testflightAcceptance": false
+}
