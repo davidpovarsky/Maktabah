@@ -1,0 +1,11 @@
+test_all_original_apple_jobs_use_reviewed_runner (normal_ios_workflow_contract.WorkflowContract.test_all_original_apple_jobs_use_reviewed_runner) ... ok
+test_all_other_original_steps_conditions_and_timeouts_are_exact (normal_ios_workflow_contract.WorkflowContract.test_all_other_original_steps_conditions_and_timeouts_are_exact) ... ok
+test_cache_identity_reads_next_step_published_environment (normal_ios_workflow_contract.WorkflowContract.test_cache_identity_reads_next_step_published_environment) ... ok
+test_each_job_selects_actual_installed_pair (normal_ios_workflow_contract.WorkflowContract.test_each_job_selects_actual_installed_pair) ... ok
+test_each_sdk_preparation_follows_checkout_and_published_toolchain (normal_ios_workflow_contract.WorkflowContract.test_each_sdk_preparation_follows_checkout_and_published_toolchain) ... ok
+test_original_workflow_inputs_permissions_and_sdk_migration_are_exact (normal_ios_workflow_contract.WorkflowContract.test_original_workflow_inputs_permissions_and_sdk_migration_are_exact) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.248s
+
+OK

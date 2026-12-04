@@ -1,0 +1,98 @@
+{
+  "schema": "otz-final05-normal-ios-workflow-contract-acceptance/1",
+  "status": "PASS_SOURCE_CONTRACT_ONLY",
+  "source": {
+    "schema": "otz-final05-workflow-test-exact-tree-publication/1",
+    "public_source": "659630128630626c3389de40906b09678d1d7675",
+    "public_parent": "8b9fa36cfa24e657128a67ebd834e27558cf3e64",
+    "tested_local_source": "00accdaf7e3bb946e467212084b1a3b41557f809",
+    "tested_local_parent": "66bf937266b232869fa029af927882b66a649e28",
+    "identical_source_tree": "d33429c66cc85cdecddcdc9f4a4ad8567c96d316",
+    "identical_base_tree": "ee4a6ff7a064361579e9395eadd109aa2b0a5c35",
+    "file_mode": "100644",
+    "test_git_blob": "35e1a55be1ec20d48afc49f693ecc5d93a7ed59c",
+    "test_sha256": "b04fc1db572b12b8f6659c2f26a6937fc35d54ef7ae4ecdd82a9cbc4532b6650",
+    "original_workflow_unchanged": true,
+    "only_product_path": "Scripts/CI/test-normal-ios-toolchain.py",
+    "pr36_ref_modified": false
+  },
+  "workflow_preimage": {
+    "revision": "d7bf37267f4a26878146a45133292a5352f9ae3d",
+    "git_blob": "5838b3814a6723c76593c3e3f84dbcd004278d62",
+    "sha256": "f6fec099024eaa4436ab493ddbd36ee298a20b350b75a78eba0815244560f792"
+  },
+  "workflow_current": {
+    "revision": "8b9fa36cfa24e657128a67ebd834e27558cf3e64",
+    "git_blob": "c01e6f12e31fe611e6b3259010357077e11085ff",
+    "sha256": "be72d322ffaa70b05bdaed3fd71fd3c1f9d54f23c1b69304eef510ad01cf50c6"
+  },
+  "original_source_review": {
+    "path": "docs/hq-integration/otz-final05-original-sdk-ci-20261203/SOURCE-REVIEW.json",
+    "git_blob": "850f1327771e2ef5e104bc9aa1e926ee9a5c836d",
+    "matched": true
+  },
+  "red": {
+    "methods_executed": 5,
+    "passed": 2,
+    "failing_methods": 3,
+    "failure_records": 12,
+    "errors": 0,
+    "sha256": "7c4ddab9c59257185caa54557cf47427afc6d857a3ef3a57dd433600e3640d80"
+  },
+  "green": {
+    "methods_executed": 6,
+    "passed": 6,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "sha256": "bdb67480bdf54b6be51c68cc846e962b449016e687f80cbefffd82d8945517ef"
+  },
+  "input_files_per_execution": 5,
+  "inputs_unchanged": true,
+  "preserved_original_definitions": {
+    "git_text": "48979e65bd896a91e9f2f4ccb9922a3fd770547f2edea0bda650557cab2ba908",
+    "device": "4eb3f8e7171d93b11f4f4b359bedec1c7e47a3951a0563b04818086b68a1952a",
+    "runtime": "74b672739511607f78a1979c138fb5e91f5072a7cee701f307649206a90dbd17",
+    "selection": "c72a552d635b95a7fbab63bc14f95c731ab9e19e8642cfefdf2cf7b275d2ac79",
+    "RuntimeSelectionContract": "db85919fe62f4f5dd4b9e8e7b0faa05a42b7aaef754dfdb39bf6235b5463f807",
+    "Result": "e6b8d369676d03aa197798ae40310551167cd4ae6aa8123fc260a3d9b53a9c7c",
+    "main": "ab9b294b4fbefee4e3334111a739572df3f2db79db4af192dd831bd0b1ee58fe"
+  },
+  "preserved_historical_baseline": "2f74d05b1cf75597b3a38fa64d0939b45caa44c2",
+  "runtime_selection_declared": 24,
+  "runtime_selection_executed": 0,
+  "reviewed_runner_labels": [
+    "self-hosted",
+    "macOS",
+    "ARM64",
+    "otzaria-final-20261124",
+    "xcode-27"
+  ],
+  "allowed_yaml_changes": [
+    "HANLIN_SDK_SHA e004 to exact73ff",
+    "Only application-v1 and package-graph-v1 flags at the three original SDK preparations",
+    "Move the same original selector before each preparation, after checkout"
+  ],
+  "whole_other_yaml_structure_exact": true,
+  "original_first_setup_failure": {
+    "path": "baseline-missing/",
+    "classification": "Five setup errors before assertions because historical99007 workflow blob was absent; preserved separately and never counted as regression RED. Exact immutable GitHub blob/OID restored only in owned clone before the actual RED."
+  },
+  "source_checkout": {
+    "actual_base": "66bf937266b232869fa029af927882b66a649e28",
+    "source_equivalent_public_base": "8b9fa36cfa24e657128a67ebd834e27558cf3e64",
+    "exact_tree": "ee4a6ff7a064361579e9395eadd109aa2b0a5c35",
+    "public_fetch_failure_preserved": "STAGING.json records missing unrelated blob0ad05d; no original repository config, refs or trust guard was changed. Tests used complete required genuine Git objects and exact full tree."
+  },
+  "native_executed": 0,
+  "apple_compiles": 0,
+  "installer_executed": 0,
+  "workflow_dispatches": 0,
+  "release_uploads": 0,
+  "not_claimed": [
+    "RuntimeSelection24 replay",
+    "current App or SDK ABI acceptance",
+    "native installation/signing/Device/TestFlight"
+  ],
+  "scope": "Only the original affected WorkflowContract class against real source and immutable Git baseline. Root retains PR36/workflow/SDK intake and release ownership."
+}

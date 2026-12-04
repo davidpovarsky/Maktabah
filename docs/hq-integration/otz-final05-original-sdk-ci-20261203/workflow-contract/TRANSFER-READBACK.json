@@ -1,0 +1,10 @@
+{
+  "schema": "otz-final05-workflow-contract-transfer-readback/1",
+  "observed_at": "2026-12-04T01:11:45.105644+00:00",
+  "archive_bytes": 22432,
+  "archive_sha256": "1f128acde449642cb5e3f2f9488ec595bb9d4d752acdffd7350f788a2b35955d",
+  "archive_entries": 15,
+  "verified_raw_files": 14,
+  "source": "Authorized Google Sentinel channel, three independently hashed chunks, whole archive and every manifest-bound member verified",
+  "native_rerun": false
+}

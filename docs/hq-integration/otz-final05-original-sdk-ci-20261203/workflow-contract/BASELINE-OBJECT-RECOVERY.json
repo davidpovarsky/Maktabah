@@ -1,0 +1,8 @@
+{
+  "status": "EXACT_ORIGINAL_MISSING_BLOB_MATERIALIZED",
+  "source": "https://github.com/davidpovarsky/Maktabah/blob/2f74d05b1cf75597b3a38fa64d0939b45caa44c2/.github/workflows/ios-build.yml",
+  "git_blob": "99007bb1f7fae7a0326ff4eec39696d4d72e5282",
+  "sha256": "4c2751fffd789723ecfa68eca88d263b6165f1098766d9d8a5b04101c0db8204",
+  "bytes": 44883,
+  "scope": "Original immutable blob only in owned clone Git object store; no source/ref/permission/guard change. Initial5 setup errors retained, not classified as regression RED."
+}

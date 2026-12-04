@@ -1,0 +1,160 @@
+test_all_original_apple_jobs_use_reviewed_runner (normal_ios_workflow_contract.WorkflowContract.test_all_original_apple_jobs_use_reviewed_runner) ... 
+  test_all_original_apple_jobs_use_reviewed_runner (normal_ios_workflow_contract.WorkflowContract.test_all_original_apple_jobs_use_reviewed_runner) (job='otzaria-framework') ... FAIL
+  test_all_original_apple_jobs_use_reviewed_runner (normal_ios_workflow_contract.WorkflowContract.test_all_original_apple_jobs_use_reviewed_runner) (job='zayit-framework') ... FAIL
+  test_all_original_apple_jobs_use_reviewed_runner (normal_ios_workflow_contract.WorkflowContract.test_all_original_apple_jobs_use_reviewed_runner) (job='swiftpm') ... FAIL
+  test_all_original_apple_jobs_use_reviewed_runner (normal_ios_workflow_contract.WorkflowContract.test_all_original_apple_jobs_use_reviewed_runner) (job='simulator-build') ... FAIL
+  test_all_original_apple_jobs_use_reviewed_runner (normal_ios_workflow_contract.WorkflowContract.test_all_original_apple_jobs_use_reviewed_runner) (job='device-build') ... FAIL
+  test_all_original_apple_jobs_use_reviewed_runner (normal_ios_workflow_contract.WorkflowContract.test_all_original_apple_jobs_use_reviewed_runner) (job='native-bootstrap-heavy') ... FAIL
+test_all_other_original_steps_conditions_and_timeouts_are_exact (normal_ios_workflow_contract.WorkflowContract.test_all_other_original_steps_conditions_and_timeouts_are_exact) ... 
+  test_all_other_original_steps_conditions_and_timeouts_are_exact (normal_ios_workflow_contract.WorkflowContract.test_all_other_original_steps_conditions_and_timeouts_are_exact) (job='otzaria-framework') ... FAIL
+  test_all_other_original_steps_conditions_and_timeouts_are_exact (normal_ios_workflow_contract.WorkflowContract.test_all_other_original_steps_conditions_and_timeouts_are_exact) (job='swiftpm') ... FAIL
+  test_all_other_original_steps_conditions_and_timeouts_are_exact (normal_ios_workflow_contract.WorkflowContract.test_all_other_original_steps_conditions_and_timeouts_are_exact) (job='simulator-build') ... FAIL
+  test_all_other_original_steps_conditions_and_timeouts_are_exact (normal_ios_workflow_contract.WorkflowContract.test_all_other_original_steps_conditions_and_timeouts_are_exact) (job='device-build') ... FAIL
+  test_all_other_original_steps_conditions_and_timeouts_are_exact (normal_ios_workflow_contract.WorkflowContract.test_all_other_original_steps_conditions_and_timeouts_are_exact) (job='native-bootstrap-heavy') ... FAIL
+test_cache_identity_reads_next_step_published_environment (normal_ios_workflow_contract.WorkflowContract.test_cache_identity_reads_next_step_published_environment) ... ok
+test_each_job_selects_actual_installed_pair (normal_ios_workflow_contract.WorkflowContract.test_each_job_selects_actual_installed_pair) ... ok
+test_original_workflow_inputs_permissions_and_sdk_are_unchanged (normal_ios_workflow_contract.WorkflowContract.test_original_workflow_inputs_permissions_and_sdk_are_unchanged) ... FAIL
+
+======================================================================
+FAIL: test_all_original_apple_jobs_use_reviewed_runner (normal_ios_workflow_contract.WorkflowContract.test_all_original_apple_jobs_use_reviewed_runner) (job='otzaria-framework')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/Maktabah-otz-final05-ios-workflow-contract-20261204/Scripts/CI/test-normal-ios-toolchain.py", line 210, in test_all_original_apple_jobs_use_reviewed_runner
+    self.assertEqual(self.current["jobs"][name]["runs-on"], "xcode-27")
+AssertionError: ['self-hosted', 'macOS', 'ARM64', 'otzaria-final-20261124', 'xcode-27'] != 'xcode-27'
+
+======================================================================
+FAIL: test_all_original_apple_jobs_use_reviewed_runner (normal_ios_workflow_contract.WorkflowContract.test_all_original_apple_jobs_use_reviewed_runner) (job='zayit-framework')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/Maktabah-otz-final05-ios-workflow-contract-20261204/Scripts/CI/test-normal-ios-toolchain.py", line 210, in test_all_original_apple_jobs_use_reviewed_runner
+    self.assertEqual(self.current["jobs"][name]["runs-on"], "xcode-27")
+AssertionError: ['self-hosted', 'macOS', 'ARM64', 'otzaria-final-20261124', 'xcode-27'] != 'xcode-27'
+
+======================================================================
+FAIL: test_all_original_apple_jobs_use_reviewed_runner (normal_ios_workflow_contract.WorkflowContract.test_all_original_apple_jobs_use_reviewed_runner) (job='swiftpm')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/Maktabah-otz-final05-ios-workflow-contract-20261204/Scripts/CI/test-normal-ios-toolchain.py", line 210, in test_all_original_apple_jobs_use_reviewed_runner
+    self.assertEqual(self.current["jobs"][name]["runs-on"], "xcode-27")
+AssertionError: ['self-hosted', 'macOS', 'ARM64', 'otzaria-final-20261124', 'xcode-27'] != 'xcode-27'
+
+======================================================================
+FAIL: test_all_original_apple_jobs_use_reviewed_runner (normal_ios_workflow_contract.WorkflowContract.test_all_original_apple_jobs_use_reviewed_runner) (job='simulator-build')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/Maktabah-otz-final05-ios-workflow-contract-20261204/Scripts/CI/test-normal-ios-toolchain.py", line 210, in test_all_original_apple_jobs_use_reviewed_runner
+    self.assertEqual(self.current["jobs"][name]["runs-on"], "xcode-27")
+AssertionError: ['self-hosted', 'macOS', 'ARM64', 'otzaria-final-20261124', 'xcode-27'] != 'xcode-27'
+
+======================================================================
+FAIL: test_all_original_apple_jobs_use_reviewed_runner (normal_ios_workflow_contract.WorkflowContract.test_all_original_apple_jobs_use_reviewed_runner) (job='device-build')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/Maktabah-otz-final05-ios-workflow-contract-20261204/Scripts/CI/test-normal-ios-toolchain.py", line 210, in test_all_original_apple_jobs_use_reviewed_runner
+    self.assertEqual(self.current["jobs"][name]["runs-on"], "xcode-27")
+AssertionError: ['self-hosted', 'macOS', 'ARM64', 'otzaria-final-20261124', 'xcode-27'] != 'xcode-27'
+
+======================================================================
+FAIL: test_all_original_apple_jobs_use_reviewed_runner (normal_ios_workflow_contract.WorkflowContract.test_all_original_apple_jobs_use_reviewed_runner) (job='native-bootstrap-heavy')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/Maktabah-otz-final05-ios-workflow-contract-20261204/Scripts/CI/test-normal-ios-toolchain.py", line 210, in test_all_original_apple_jobs_use_reviewed_runner
+    self.assertEqual(self.current["jobs"][name]["runs-on"], "xcode-27")
+AssertionError: ['self-hosted', 'macOS', 'ARM64', 'otzaria-final-20261124', 'xcode-27'] != 'xcode-27'
+
+======================================================================
+FAIL: test_all_other_original_steps_conditions_and_timeouts_are_exact (normal_ios_workflow_contract.WorkflowContract.test_all_other_original_steps_conditions_and_timeouts_are_exact) (job='otzaria-framework')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/Maktabah-otz-final05-ios-workflow-contract-20261204/Scripts/CI/test-normal-ios-toolchain.py", line 255, in test_all_other_original_steps_conditions_and_timeouts_are_exact
+    self.assertEqual(without_selection(current["steps"]), without_selection(original["steps"]))
+AssertionError: Lists differ: [{'na[616 chars]e': 'Require all 55 Sefaria transport cases on[6497 chars]ly'}] != [{'na[616 chars]e': 'Live Activity · refresh', 'uses': 'davidp[6043 chars]ly'}]
+
+First differing element 3:
+{'name': 'Require all 55 Sefaria transport cases on[128 chars].py'}
+{'name': 'Live Activity · refresh', 'uses': 'davidp[233 chars]}}'}}
+
+First list contains 2 additional elements.
+First extra element 25:
+{'name': 'Live Activity · refresh', 'if': 'always()', 'uses': 'davidpovarsky/github-automation/live-refresh@main', 'continue-on-error': 'true', 'with': {'event': 'refresh', 'device_id': '${{ secrets.NOTIFY_DEVICE_ID }}', 'token': '${{ secrets.NOTIFY_DEVICE_TOKEN }}', 'github_token': '${{ github.token }}'}}
+
+Diff is 8662 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_all_other_original_steps_conditions_and_timeouts_are_exact (normal_ios_workflow_contract.WorkflowContract.test_all_other_original_steps_conditions_and_timeouts_are_exact) (job='swiftpm')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/Maktabah-otz-final05-ios-workflow-contract-20261204/Scripts/CI/test-normal-ios-toolchain.py", line 255, in test_all_other_original_steps_conditions_and_timeouts_are_exact
+    self.assertEqual(without_selection(current["steps"]), without_selection(original["steps"]))
+AssertionError: Lists differ: [{'na[501 chars]n  --mode application-v1 \\\n  --application-c[2438 chars]r'}}] != [{'na[501 chars]n  --sha "$HANLIN_SDK_SHA" \\\n  --output buil[2364 chars]r'}}]
+
+First differing element 2:
+{'nam[176 chars]n  --mode application-v1 \\\n  --application-c[102 chars]n\n'}
+{'nam[176 chars]n  --sha "$HANLIN_SDK_SHA" \\\n  --output buil[28 chars]n\n'}
+
+Diff is 3651 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_all_other_original_steps_conditions_and_timeouts_are_exact (normal_ios_workflow_contract.WorkflowContract.test_all_other_original_steps_conditions_and_timeouts_are_exact) (job='simulator-build')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/Maktabah-otz-final05-ios-workflow-contract-20261204/Scripts/CI/test-normal-ios-toolchain.py", line 255, in test_all_other_original_steps_conditions_and_timeouts_are_exact
+    self.assertEqual(without_selection(current["steps"]), without_selection(original["steps"]))
+AssertionError: Lists differ: [{'na[501 chars]n  --mode application-v1 \\\n  --application-c[10918 chars]\n'}] != [{'na[501 chars]n  --sha "$HANLIN_SDK_SHA" \\\n  --output buil[9971 chars]\n'}]
+
+First differing element 2:
+{'nam[176 chars]n  --mode application-v1 \\\n  --application-c[102 chars]n\n'}
+{'nam[176 chars]n  --sha "$HANLIN_SDK_SHA" \\\n  --output buil[28 chars]n\n'}
+
+First list contains 3 additional elements.
+First extra element 28:
+{'uses': 'actions/upload-artifact@v4', 'if': 'always()', 'with': {'name': 'simulator-build-logs', 'path': 'build/logs\nbuild/normal-ios-embedded/*.json\nbuild/normal-ios-embedded/*.log\nbuild/normal-ios-embedded/*.diff\nbuild/normal-ios-embedded/*Package.resolved\nbuild/normal-ios-embedded/resolved-Podfile.lock\nbuild/normal-ios-embedded/*.xcprivacy\nbuild/normal-ios-embedded/privacy-dependency-inputs/*.xcprivacy\nbuild/normal-ios-embedded/ExpoModulesProvider.swift\n', 'compression-level': '0', 'if-no-files-found': 'warn'}}
+
+Diff is 14378 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_all_other_original_steps_conditions_and_timeouts_are_exact (normal_ios_workflow_contract.WorkflowContract.test_all_other_original_steps_conditions_and_timeouts_are_exact) (job='device-build')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/Maktabah-otz-final05-ios-workflow-contract-20261204/Scripts/CI/test-normal-ios-toolchain.py", line 255, in test_all_other_original_steps_conditions_and_timeouts_are_exact
+    self.assertEqual(without_selection(current["steps"]), without_selection(original["steps"]))
+AssertionError: Lists differ: [{'na[501 chars]n  --mode application-v1 \\\n  --application-c[4852 chars]n'}}] != [{'na[501 chars]n  --sha "$HANLIN_SDK_SHA" \\\n  --output buil[3898 chars]n'}}]
+
+First differing element 2:
+{'nam[176 chars]n  --mode application-v1 \\\n  --application-c[102 chars]n\n'}
+{'nam[176 chars]n  --sha "$HANLIN_SDK_SHA" \\\n  --output buil[28 chars]n\n'}
+
+First list contains 3 additional elements.
+First extra element 14:
+{'uses': 'actions/upload-artifact@v4', 'with': {'name': 'Maktabah-iOS-unsigned-ipa-not-installable', 'path': 'Maktabah-unsigned.ipa', 'compression-level': '0', 'if-no-files-found': 'error'}}
+
+Diff is 6984 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_all_other_original_steps_conditions_and_timeouts_are_exact (normal_ios_workflow_contract.WorkflowContract.test_all_other_original_steps_conditions_and_timeouts_are_exact) (job='native-bootstrap-heavy')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/Maktabah-otz-final05-ios-workflow-contract-20261204/Scripts/CI/test-normal-ios-toolchain.py", line 255, in test_all_other_original_steps_conditions_and_timeouts_are_exact
+    self.assertEqual(without_selection(current["steps"]), without_selection(original["steps"]))
+AssertionError: Lists differ: [{'na[2038 chars]': {'GH_TOKEN': '${{ github.token }}', 'OTZARI[2435 chars]r'}}] != [{'na[2038 chars]': {'OTZARIA_NATIVE_BOOTSTRAP_REPORT_DIR': '${[2827 chars]r'}}]
+
+First differing element 8:
+{'nam[56 chars]': {'GH_TOKEN': '${{ github.token }}', 'OTZARI[183 chars]pp"'}
+{'nam[56 chars]': {'OTZARIA_NATIVE_BOOTSTRAP_REPORT_DIR': '${[148 chars]pp"'}
+
+Diff is 6852 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_original_workflow_inputs_permissions_and_sdk_are_unchanged (normal_ios_workflow_contract.WorkflowContract.test_original_workflow_inputs_permissions_and_sdk_are_unchanged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/Maktabah-otz-final05-ios-workflow-contract-20261204/Scripts/CI/test-normal-ios-toolchain.py", line 238, in test_original_workflow_inputs_permissions_and_sdk_are_unchanged
+    self.assertEqual({k: v for k, v in self.current.items() if k != "jobs"},
+AssertionError: {'nam[958 chars] 'HANLIN_SDK_SHA': '73ff7415a09fa4884ac7dc7447e9a76a6b5c8548'}} != {'nam[958 chars] 'HANLIN_SDK_SHA': 'e00498e33f106cc43be0476ffa2e09329c8ca300'}}
+Diff is 4310 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.181s
+
+FAILED (failures=12)

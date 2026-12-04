@@ -1,0 +1,118 @@
+diff --git a/Scripts/CI/test-normal-ios-toolchain.py b/Scripts/CI/test-normal-ios-toolchain.py
+index 25e5f1476..35e1a55be 100644
+--- a/Scripts/CI/test-normal-ios-toolchain.py
++++ b/Scripts/CI/test-normal-ios-toolchain.py
+@@ -6,6 +6,7 @@ Xcode/simctl, install a runtime, or grant Native acceptance.
+ """
+ import argparse
+ import contextlib
++import copy
+ import hashlib
+ import io
+ import json
+@@ -23,6 +24,8 @@ import yaml
+ 
+ ROOT = Path(__file__).resolve().parents[2]
+ BASELINE = "2f74d05b1cf75597b3a38fa64d0939b45caa44c2"
++WORKFLOW_BASELINE = "d7bf37267f4a26878146a45133292a5352f9ae3d"
++APPLICATION_SDK_SHA = "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548"
+ SHELL = "Scripts/run-ipad-simulator-acceptance.sh"
+ WORKFLOW = ".github/workflows/ios-build.yml"
+ SELECTOR = "Scripts/CI/select-runtime27-toolchain.py"
+@@ -199,15 +202,17 @@ class RuntimeSelectionContract(unittest.TestCase):
+ 
+ class WorkflowContract(unittest.TestCase):
+     def setUp(self):
+-        self.before = yaml.load(git_text(BASELINE, WORKFLOW), Loader=yaml.BaseLoader)
++        self.before = yaml.load(git_text(WORKFLOW_BASELINE, WORKFLOW), Loader=yaml.BaseLoader)
+         self.current = yaml.load(WORKFLOW_TEXT, Loader=yaml.BaseLoader)
+         self.apple = ["otzaria-framework", "zayit-framework", "swiftpm",
+                       "simulator-build", "device-build", "native-bootstrap-heavy"]
++        self.sdk_jobs = ["swiftpm", "simulator-build", "device-build"]
+ 
+     def test_all_original_apple_jobs_use_reviewed_runner(self):
+         for name in self.apple:
+             with self.subTest(job=name):
+-                self.assertEqual(self.current["jobs"][name]["runs-on"], "xcode-27")
++                self.assertEqual(self.current["jobs"][name]["runs-on"],
++                                 ["self-hosted", "macOS", "ARM64", "otzaria-final-20261124", "xcode-27"])
+ 
+     def test_each_job_selects_actual_installed_pair(self):
+         for name in self.apple:
+@@ -234,25 +239,60 @@ class WorkflowContract(unittest.TestCase):
+                                "xcrun --sdk iphonesimulator --show-sdk-version"]:
+                     self.assertIn(actual, code)
+ 
+-    def test_original_workflow_inputs_permissions_and_sdk_are_unchanged(self):
+-        self.assertEqual({k: v for k, v in self.current.items() if k != "jobs"},
+-                         {k: v for k, v in self.before.items() if k != "jobs"})
+-        self.assertEqual(self.current["env"]["HANLIN_SDK_SHA"], "e00498e33f106cc43be0476ffa2e09329c8ca300")
++    def test_original_workflow_inputs_permissions_and_sdk_migration_are_exact(self):
++        expected = {key: copy.deepcopy(value) for key, value in self.before.items() if key != "jobs"}
++        self.assertEqual(expected["env"]["HANLIN_SDK_SHA"], "e00498e33f106cc43be0476ffa2e09329c8ca300")
++        expected["env"]["HANLIN_SDK_SHA"] = APPLICATION_SDK_SHA
++        self.assertEqual({key: value for key, value in self.current.items() if key != "jobs"}, expected)
++
++    def test_each_sdk_preparation_follows_checkout_and_published_toolchain(self):
++        preparations = {
++            name: [i for i, step in enumerate(job["steps"])
++                   if "prepare-hanlin-sdk.py" in step.get("run", "")]
++            for name, job in self.current["jobs"].items()
++        }
++        self.assertEqual({name for name, indexes in preparations.items() if indexes}, set(self.sdk_jobs))
++        for name in self.sdk_jobs:
++            with self.subTest(job=name):
++                steps = self.current["jobs"][name]["steps"]
++                selectors = [i for i, row in enumerate(steps) if SELECTOR in row.get("run", "")]
++                checkouts = [i for i, row in enumerate(steps) if row.get("uses") == "actions/checkout@v4"]
++                self.assertEqual(len(preparations[name]), 1)
++                self.assertEqual(len(selectors), 1)
++                self.assertEqual(len(checkouts), 1)
++                self.assertIn("--github-env", steps[selectors[0]]["run"])
++                self.assertLess(checkouts[0], selectors[0])
++                self.assertLess(selectors[0], preparations[name][0])
+ 
+     def test_all_other_original_steps_conditions_and_timeouts_are_exact(self):
+-        self.assertEqual(set(self.current["jobs"]), set(self.before["jobs"]))
+-        def without_selection(steps):
+-            return [row for row in steps if row.get("id") not in {"xcode", "cache-inputs"}
+-                    and "select-xcode-26.sh" not in row.get("run", "")
+-                    and "select-runtime27-toolchain.py" not in row.get("run", "")]
+-        for name, original in self.before["jobs"].items():
++        expected = copy.deepcopy(self.before["jobs"])
++        legacy_preparation = (
++            'test "$(git rev-parse HEAD:Vendor/HanlinSDK)" = "$HANLIN_SDK_SHA"\n'
++            'python3 Scripts/CI/prepare-hanlin-sdk.py \\\n'
++            '  --sha "$HANLIN_SDK_SHA" \\\n'
++            '  --output build/logs/hanlin-sdk-source.json\n'
++        )
++        application_preparation = (
++            'test "$(git rev-parse HEAD:Vendor/HanlinSDK)" = "$HANLIN_SDK_SHA"\n'
++            'python3 Scripts/CI/prepare-hanlin-sdk.py \\\n'
++            '  --mode application-v1 \\\n'
++            '  --application-contract package-graph-v1 \\\n'
++            '  --sha "$HANLIN_SDK_SHA" \\\n'
++            '  --output build/logs/hanlin-sdk-source.json\n'
++        )
++        for name in self.sdk_jobs:
+             with self.subTest(job=name):
+-                current = self.current["jobs"][name]
+-                self.assertEqual({k: v for k, v in current.items() if k not in {"steps", "runs-on"}},
+-                                 {k: v for k, v in original.items() if k not in {"steps", "runs-on"}})
+-                if name not in self.apple:
+-                    self.assertEqual(current["runs-on"], original["runs-on"])
+-                self.assertEqual(without_selection(current["steps"]), without_selection(original["steps"]))
++                steps = expected[name]["steps"]
++                preparations = [row for row in steps if "prepare-hanlin-sdk.py" in row.get("run", "")]
++                selectors = [row for row in steps if SELECTOR in row.get("run", "")]
++                self.assertEqual(len(preparations), 1)
++                self.assertEqual(len(selectors), 1)
++                preparation, selector = preparations[0], selectors[0]
++                self.assertEqual(preparation["run"], legacy_preparation)
++                preparation["run"] = application_preparation
++                steps.remove(selector)
++                steps.insert(steps.index(preparation), selector)
++        self.assertEqual(self.current["jobs"], expected)
+ 
+ class Result(unittest.TextTestResult):
+     def __init__(self, *args, **kwargs):

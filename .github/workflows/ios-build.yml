@@ -32,7 +32,7 @@ env:
   SCHEME: Maktabah-iOS
   PRODUCT_NAME: Maktabah
   CARGO_TERM_COLOR: always
-  HANLIN_SDK_SHA: e00498e33f106cc43be0476ffa2e09329c8ca300
+  HANLIN_SDK_SHA: 73ff7415a09fa4884ac7dc7447e9a76a6b5c8548
 
 jobs:
   otzaria-framework:
@@ -403,10 +403,14 @@ jobs:
           token: ${{ secrets.NOTIFY_DEVICE_TOKEN }}
           github_token: ${{ github.token }}
       - uses: actions/checkout@v4
+      - name: Select an installed SDK-matched Xcode 27 and runtime
+        run: python3 Scripts/CI/select-runtime27-toolchain.py --github-env --report build/logs/normal-ios-toolchain.json
       - name: Materialize and verify original pinned Hanlin SDK
         run: |
           test "$(git rev-parse HEAD:Vendor/HanlinSDK)" = "$HANLIN_SDK_SHA"
           python3 Scripts/CI/prepare-hanlin-sdk.py \
+            --mode application-v1 \
+            --application-contract package-graph-v1 \
             --sha "$HANLIN_SDK_SHA" \
             --output build/logs/hanlin-sdk-source.json
       - name: Live Activity · refresh
@@ -417,8 +421,6 @@ jobs:
           device_id: ${{ secrets.NOTIFY_DEVICE_ID }}
           token: ${{ secrets.NOTIFY_DEVICE_TOKEN }}
           github_token: ${{ github.token }}
-      - name: Select an installed SDK-matched Xcode 27 and runtime
-        run: python3 Scripts/CI/select-runtime27-toolchain.py --github-env --report build/logs/normal-ios-toolchain.json
       - name: Identify the selected Apple compiler, SDKs, and package graph
         id: cache-inputs
         run: |
@@ -505,10 +507,14 @@ jobs:
           token: ${{ secrets.NOTIFY_DEVICE_TOKEN }}
           github_token: ${{ github.token }}
       - uses: actions/checkout@v4
+      - name: Select an installed SDK-matched Xcode 27 and runtime
+        run: python3 Scripts/CI/select-runtime27-toolchain.py --github-env --report build/logs/normal-ios-toolchain.json
       - name: Materialize and verify original pinned Hanlin SDK
         run: |
           test "$(git rev-parse HEAD:Vendor/HanlinSDK)" = "$HANLIN_SDK_SHA"
           python3 Scripts/CI/prepare-hanlin-sdk.py \
+            --mode application-v1 \
+            --application-contract package-graph-v1 \
             --sha "$HANLIN_SDK_SHA" \
             --output build/logs/hanlin-sdk-source.json
       - name: Live Activity · refresh
@@ -519,8 +525,6 @@ jobs:
           device_id: ${{ secrets.NOTIFY_DEVICE_ID }}
           token: ${{ secrets.NOTIFY_DEVICE_TOKEN }}
           github_token: ${{ github.token }}
-      - name: Select an installed SDK-matched Xcode 27 and runtime
-        run: python3 Scripts/CI/select-runtime27-toolchain.py --github-env --report build/logs/normal-ios-toolchain.json
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -790,10 +794,14 @@ jobs:
           token: ${{ secrets.NOTIFY_DEVICE_TOKEN }}
           github_token: ${{ github.token }}
       - uses: actions/checkout@v4
+      - name: Select an installed SDK-matched Xcode 27 and runtime
+        run: python3 Scripts/CI/select-runtime27-toolchain.py --github-env --report build/logs/normal-ios-toolchain.json
       - name: Materialize and verify original pinned Hanlin SDK
         run: |
           test "$(git rev-parse HEAD:Vendor/HanlinSDK)" = "$HANLIN_SDK_SHA"
           python3 Scripts/CI/prepare-hanlin-sdk.py \
+            --mode application-v1 \
+            --application-contract package-graph-v1 \
             --sha "$HANLIN_SDK_SHA" \
             --output build/logs/hanlin-sdk-source.json
       - name: Live Activity · refresh
@@ -804,8 +812,6 @@ jobs:
           device_id: ${{ secrets.NOTIFY_DEVICE_ID }}
           token: ${{ secrets.NOTIFY_DEVICE_TOKEN }}
           github_token: ${{ github.token }}
-      - name: Select an installed SDK-matched Xcode 27 and runtime
-        run: python3 Scripts/CI/select-runtime27-toolchain.py --github-env --report build/logs/normal-ios-toolchain.json
       - uses: actions/setup-node@v4
         with:
           node-version: 22
