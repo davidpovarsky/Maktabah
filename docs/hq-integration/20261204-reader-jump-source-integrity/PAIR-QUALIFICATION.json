@@ -1,0 +1,54 @@
+{
+  "verdict": "CLEAR",
+  "base": "b0bd0d4b260e9b7bb5333f0ce98fa5f1f7b68a43",
+  "product": "Source/Features/Reader/ViewModel/Extensions/Reader+Navigation.swift",
+  "before_sha256": "493faa9900538d798bab1bc6ad88ce040a53784e078de8c36541ffe7d559b22a",
+  "after_sha256": "d605ecd8bda986e1b399366c3437a61dd95db101f2f12b50620ea7c3c6d776a9",
+  "runner_sha256": "0bca94ba7c5d5b96c0df82948f8c74e7352a0a7f070c260e443b45945402502a",
+  "raw_files": 388,
+  "archive_members": 389,
+  "archive_sha256": "1efd7af404fbe9f3b3b0bed19c32657142e47015b61bacc1e8e7c0131467e47f",
+  "source_snapshots": 88,
+  "original_git_inputs": 44,
+  "extractions_verified": 66,
+  "generated_verified": 66,
+  "product_inventory": 715,
+  "setup_inventory": 269,
+  "baseline": {
+    "passed": 401,
+    "failed": 314,
+    "setup_passed": 269
+  },
+  "candidate": {
+    "passed": 715,
+    "failed": 0,
+    "setup_passed": 269
+  },
+  "changed_actuals": 314,
+  "unchanged_other_inputs": 43,
+  "changed_generated": [
+    "OriginalReaderReceiver.swift"
+  ],
+  "same_compiler": {
+    "path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    "resolved": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend",
+    "sha256": "84b410d8143298f90ab0b721d488dab90e2fdbf23577ae6186162832a1155cb7",
+    "version": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+    "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+    "platform": "macOS-27.0-arm64-arm-64bit"
+  },
+  "same_dependency": {
+    "build_result_sha256": "6e17485d7587f8612d5734db577e9179b7c499944f7c9184210ef2f737a85b04",
+    "source_manifest_sha256": "8c04744f44692769db52d10e88622664e63e28f746eef2e71943ec7bab2198fe",
+    "archive_sha256": "3a40f92afbff0a767a4300e59cee3836e2ae891f27502f33297e90d990c7f790",
+    "archive": "/Users/m1/validation/otz-completion-reader-jump-source-integrity-29cba681/dependency-build01/libzstd-original-1.5.7.a",
+    "pin": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "builder_sha256": "d02231d5893f2db79da432108187529566a46b51a926218d20b82d81c9e1fc45",
+    "whole_source_files": 74
+  },
+  "dependency_original_files": 74,
+  "dependency_steps": 32,
+  "two_method_inverse_exact": true,
+  "native_replayed": false,
+  "limits": "Current-scope publication only; exact-source ABA and normal same-book arrivals allowed. Original reads/cache effects may precede rejection; snapshot sampling is not atomic. macOS disabled-adapter route only, no mounted UI/full App acceptance."
+}

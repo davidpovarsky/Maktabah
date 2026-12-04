@@ -1,0 +1,150 @@
+{
+  "files": [
+    {
+      "path": "BASELINE-MIRRORED01.json",
+      "bytes": 501,
+      "sha256": "fe054905eda6ab45e595a2311924e9f2bdafa625f8d7010bf7a06f834a3c05e1"
+    },
+    {
+      "path": "MIRRORED01.json",
+      "bytes": 529,
+      "sha256": "22ea4af4f9b194674cc742ce70d93a8b9540764fac9e9ef868e2519fa51705ad"
+    },
+    {
+      "path": "PREPARE-CANDIDATE01.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "PREPARE-CANDIDATE01.stdout",
+      "bytes": 297,
+      "sha256": "43899b463669a73b49a923a798bea47e9c333db7fc78f3940561eba98684cd11"
+    },
+    {
+      "path": "PREPARE-FAILED01.json",
+      "bytes": 26670,
+      "sha256": "6067a47a53d989b3444d959c7db391b8e49f89e19b1aae850a86c71114610242"
+    },
+    {
+      "path": "PREPARE-FAILED02.json",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "PREPARE-RECOVERY-DIAGNOSTICS.json",
+      "bytes": 745,
+      "sha256": "306f83ab88b6d768a93f2e177167f671c207a95e4e051904322efd84c7fc297c"
+    },
+    {
+      "path": "PREPARE-RUNNER02.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "PREPARE-RUNNER02.stdout",
+      "bytes": 297,
+      "sha256": "1e49cb499fc97de59d5590c9543407f23db5d5f21427e73d9fca66c9dd4c0973"
+    },
+    {
+      "path": "PREPARED02.json",
+      "bytes": 25368,
+      "sha256": "6c84940508c8e45a172fee30da2f00476a736a7827df67ae66879c88e455d91a"
+    },
+    {
+      "path": "PROOF-PREPARATION-RECOVERY01.json",
+      "bytes": 4082,
+      "sha256": "d80f5e073289c5bde4ea5c0adbdea89d7f5779092dcf163bdaa4d96e46c15d64"
+    },
+    {
+      "path": "QUALIFY01.json",
+      "bytes": 1307,
+      "sha256": "7732bee75b402e30ec7bbf5720b5b8f5cc539e9d545df49f2732096fa34c6e58"
+    },
+    {
+      "path": "QUALIFY01.stderr",
+      "bytes": 977,
+      "sha256": "b328e5e34e21b98cb514ba687886ab4fc3cbe305434e626e14c472b8e2b9524b"
+    },
+    {
+      "path": "QUALIFY01.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "QUALIFY02.json",
+      "bytes": 1482,
+      "sha256": "be03272432540c2b35a11fc8d60abbc9ba620988cdb6a2d546a5f13d0c12fd2a"
+    },
+    {
+      "path": "QUALIFY02.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "QUALIFY02.stdout",
+      "bytes": 176,
+      "sha256": "83fa46d2b1cccd2688782c9def6be91a933848ab293c060a6a5b673ba38ff5dd"
+    },
+    {
+      "path": "STAGE-LAUNCHER01.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "STAGE-LAUNCHER01.stdout",
+      "bytes": 228,
+      "sha256": "e486bc29fb1552015b2742d37728e7a73ad41799af867df2049ad6bec8387298"
+    },
+    {
+      "path": "STAGE-MAC01.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "STAGE-MAC01.stdout",
+      "bytes": 29173,
+      "sha256": "7781b14c4280e1f62db09d050d74ac01b8d80cd93e63406a0e288bf7e65af10e"
+    },
+    {
+      "path": "UPSTREAM-BEFORE-CANDIDATE.json",
+      "bytes": 86534,
+      "sha256": "088977899c4df3cfe3df524eec9d71dc866fc046904997843add7e1dd8277715"
+    },
+    {
+      "path": "final-proof-inputs01/STATIC-PREPARE-REVIEW01.json",
+      "bytes": 368,
+      "sha256": "805a1d4981c83e033dec9bd06ae603130dc75fc5cec907354a5abf0327b3e286"
+    },
+    {
+      "path": "final-proof-inputs01/prepare01/EXPECTED-INVENTORY.json",
+      "bytes": 124901,
+      "sha256": "eedc1e75d9b537643c6aaed9c3ea011b399458c27590aa9af6a9d1f59a5b3f2d"
+    },
+    {
+      "path": "final-proof-inputs01/prepare01/INPUTS.json",
+      "bytes": 30559,
+      "sha256": "7b8a12c1629a864a7e2ce58323129cf02743d259d681da65aeca3d9f2031c688"
+    },
+    {
+      "path": "final-proof-inputs01/prepare01/runner.py",
+      "bytes": 54443,
+      "sha256": "e57c79b8664afb711678de4fd8f470fad649151b6ee11439490fb247ec0e92ee"
+    },
+    {
+      "path": "final-proof-inputs01/prepare02/INPUTS.json",
+      "bytes": 30559,
+      "sha256": "283872a7f8c9cc20b45dc4dcf1b087289c6eec068b91ea55260deee16d3f85c0"
+    },
+    {
+      "path": "prepare-candidate01/INPUTS.json",
+      "bytes": 32011,
+      "sha256": "1674fc8ea05dd3ec1aa638b1b9fb510aee5652a76eb23659b774279a3c6b5cb1"
+    },
+    {
+      "path": "prepare02/INPUTS.json",
+      "bytes": 31681,
+      "sha256": "1b2107be297c4ef9247ef1723ccc987805deca64f38192d3a22ed6b24303e961"
+    }
+  ],
+  "qualification": "Preparation/transfer/report-only artifacts, including retained failed attempts. These are not additional native runs. Actual qualified native pair remains baseline01/candidate01 in RAW-EVIDENCE01.tar.gz."
+}
