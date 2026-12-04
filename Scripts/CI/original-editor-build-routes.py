@@ -37,10 +37,15 @@ def prepare_existing(evidence):
         report['native_context'] = {'gitlink': config['sefaria_gitlink'], 'npm_lock_sha256': routes.digest(npm_lock),
             'podfile_sha256': routes.digest(ROOT / 'Podfile'), 'node': capture('node', '--version'),
             'cocoapods': capture('pod', '--version'), 'ruby': capture('ruby', '--version')}
-        hanlin = evidence / 'hanlin-sdk-inputs.json'
-        hq['logged']([sys.executable, 'Scripts/CI/prepare-hanlin-sdk.py', '--sha', config['hanlin_gitlink'],
-                      '--verify-only', '--output', str(hanlin)], 'hanlin-sdk-inputs.log', report)
-        report['hanlin_sdk_source'] = json.loads(hanlin.read_bytes())
+        if config.get('hanlin_source_mode', 'packages-v1') == 'application-v1':
+            # The original initial application flow verifies the managed input
+            # against the preflight's exact contract selection and records proof.
+            hq['prepare_original_hanlin'](config, report)
+        else:
+            hanlin = evidence / 'hanlin-sdk-inputs.json'
+            hq['logged']([sys.executable, 'Scripts/CI/prepare-hanlin-sdk.py', '--sha', config['hanlin_gitlink'],
+                          '--verify-only', '--output', str(hanlin)], 'hanlin-sdk-inputs.log', report)
+            report['hanlin_sdk_source'] = json.loads(hanlin.read_bytes())
         # Reuse the real installed dependency inputs. No source archive, npm
         # checkout or compiler cache is restored over a prepared workspace.
         hq['install_real_pods'](report, original_editor=True)

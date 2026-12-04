@@ -1,0 +1,93 @@
+{
+  "schema": "otz-final05-editor-hanlin-preparation-controls/1",
+  "status": "PASS",
+  "observed_at": "2026-12-03T23:53:10.417216+00:00",
+  "consumer_base": "5ed87d0add155b22e1d8f34a5e8628638e90148c",
+  "local_parent": "08278b99531f931ea8adf9a479cc2054aee37f89",
+  "command": [
+    "python3",
+    "/mnt/development/projects/evidence/otz-final05-host-20261203/editor-hanlin-preparation/source-5ed87d0/Scripts/CI/test_original_editor_hanlin_preparation.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "seconds": 1.8971658709924668,
+  "source_before": {
+    "Scripts/CI/final_integration_source.py": "4970d384173f41c84e238605a1bbf5784a963bfd8058a935aa5103d19bf82b3b",
+    "Scripts/CI/hanlin-application-package-graph.inputs.json": "cc0156ad7b8f4f92b7b6b0d3e0b59abc23b9b7e7263d3dc97ea91c605bc8745a",
+    "Scripts/CI/hanlin-application-source.inputs.json": "70b9e94c108645bf8a647b8cf23099b46dc4bb544327c56ca93d84cd2c06d422",
+    "Scripts/CI/hanlin_application_source.py": "30eb88162d5d4880933c364ed0464467ec92f6bb55bc875c48b10ada1dfaaa0f",
+    "Scripts/CI/hq-stage2-focused-apple.py": "4e85ab10b41178ca9f1981f852abfd07c1501d352b9c1089146e3dd2610e2c39",
+    "Scripts/CI/original-editor-build-routes.py": "3c06d1fd27751f2f3b169e243db565a4d343ce9fe895702dc1b929ff60d9a40b",
+    "Scripts/CI/original_editor_sdk_routes.py": "f64dcf73ecd68e653086abaf65c083c297edfbb9be9e3f276083c104b1b85491",
+    "Scripts/CI/prepare-hanlin-sdk.py": "a8cabc134c0c30d00392fec5ce6f2932a43e0b92000815bbf8b281cd7a0f4153",
+    "Scripts/CI/reviewed-composed-hanlin99-vendor.inputs.json": "77039dc0a917dacf88fe11ed9dc30ce87376507033a693eef19188f62946f5a0",
+    "Scripts/CI/reviewed_composed_notebook_vendor.py": "85f7327b623d1bd4adce8de53f45db0ae2612720bf8d0de3b18c014f3f98ea1f",
+    "Scripts/CI/test-hq-hanlin-application-profile.py": "be8f6dd0ea16d7341c3fe5a755da8c0b41cab1c409411d29b7eb5719e92c8014",
+    "Scripts/CI/test_original_editor_hanlin_preparation.py": "0c855925e1ca34df2aa442cb5298708c2687a98bfd1a09811bed9cc66be19f35"
+  },
+  "source_after": {
+    "Scripts/CI/final_integration_source.py": "4970d384173f41c84e238605a1bbf5784a963bfd8058a935aa5103d19bf82b3b",
+    "Scripts/CI/hanlin-application-package-graph.inputs.json": "cc0156ad7b8f4f92b7b6b0d3e0b59abc23b9b7e7263d3dc97ea91c605bc8745a",
+    "Scripts/CI/hanlin-application-source.inputs.json": "70b9e94c108645bf8a647b8cf23099b46dc4bb544327c56ca93d84cd2c06d422",
+    "Scripts/CI/hanlin_application_source.py": "30eb88162d5d4880933c364ed0464467ec92f6bb55bc875c48b10ada1dfaaa0f",
+    "Scripts/CI/hq-stage2-focused-apple.py": "4e85ab10b41178ca9f1981f852abfd07c1501d352b9c1089146e3dd2610e2c39",
+    "Scripts/CI/original-editor-build-routes.py": "3c06d1fd27751f2f3b169e243db565a4d343ce9fe895702dc1b929ff60d9a40b",
+    "Scripts/CI/original_editor_sdk_routes.py": "f64dcf73ecd68e653086abaf65c083c297edfbb9be9e3f276083c104b1b85491",
+    "Scripts/CI/prepare-hanlin-sdk.py": "a8cabc134c0c30d00392fec5ce6f2932a43e0b92000815bbf8b281cd7a0f4153",
+    "Scripts/CI/reviewed-composed-hanlin99-vendor.inputs.json": "77039dc0a917dacf88fe11ed9dc30ce87376507033a693eef19188f62946f5a0",
+    "Scripts/CI/reviewed_composed_notebook_vendor.py": "85f7327b623d1bd4adce8de53f45db0ae2612720bf8d0de3b18c014f3f98ea1f",
+    "Scripts/CI/test-hq-hanlin-application-profile.py": "be8f6dd0ea16d7341c3fe5a755da8c0b41cab1c409411d29b7eb5719e92c8014",
+    "Scripts/CI/test_original_editor_hanlin_preparation.py": "0c855925e1ca34df2aa442cb5298708c2687a98bfd1a09811bed9cc66be19f35"
+  },
+  "original_git_blobs": {
+    "Scripts/CI/original-editor-build-routes.py": "f6de941dc6ebf1b8ed5845c7525aa056f06a1273",
+    "Scripts/CI/hq-stage2-focused-apple.py": "f9355c35f2fb792788e7f3592bfa7e8eb8548217",
+    "Scripts/CI/test-hq-hanlin-application-profile.py": "f29aaa2dc67d462b454088a62ce6fe979337e713",
+    "Scripts/CI/original_editor_sdk_routes.py": "3f878f2f0586ef44d6c7f2330c8f9a4e4797a9a2",
+    "Scripts/CI/hanlin-application-source.inputs.json": "9fd3fb4275405d47345c4e38eb1510d81339726c",
+    "Scripts/CI/hanlin-application-package-graph.inputs.json": "355226c84398824db9e21ba6deaa9dc960f3ce7f",
+    "Scripts/CI/hanlin_application_source.py": "2fd098fa72044c29439ddc294813362c7f8b25b6",
+    "Scripts/CI/final_integration_source.py": "aaab3cb82c2f69ccfd96f6da92e8c742cfc633d3",
+    "Scripts/CI/reviewed_composed_notebook_vendor.py": "c4898a652e93b2d69e27d3cf5cfbd2d191023c55",
+    "Scripts/CI/prepare-hanlin-sdk.py": "27a73347783b5d0f17026de08c845cc9b329ed13",
+    "Scripts/CI/reviewed-composed-hanlin99-vendor.inputs.json": "122af336d859df00e391405ec93534f4da2e0f0f"
+  },
+  "cases": [
+    {
+      "method": "test_authenticated_graph_reaches_original_graph_cli_without_legacy_fallback",
+      "status": "ok"
+    },
+    {
+      "method": "test_authenticated_preflight_receipt_mismatch_refuses_before_pods",
+      "status": "ok"
+    },
+    {
+      "method": "test_changed_managed_inventory_refuses_before_pods",
+      "status": "ok"
+    },
+    {
+      "method": "test_default_legacy_preserves_exact_original_verify_command",
+      "status": "ok"
+    },
+    {
+      "method": "test_explicit_packages_preserves_exact_original_verify_command",
+      "status": "ok"
+    },
+    {
+      "method": "test_missing_managed_marker_refuses_before_cli_or_pods",
+      "status": "ok"
+    },
+    {
+      "method": "test_source_application_initial_check_publishes_only_verified_managed_proof",
+      "status": "ok"
+    },
+    {
+      "method": "test_unknown_authenticated_selector_refuses_before_cli_or_pods",
+      "status": "ok"
+    }
+  ],
+  "log_sha256": "300d5c0b4a7e1a280e3370f9b1a59619e3665cac3aad64de8717adc85d867d19",
+  "native_apple_executed": false,
+  "physical_sdk_install_or_verify_executed": false,
+  "boundary": "Actual original editor caller delegates to unchanged HQ preparation and actual CLI/contract/marker receipt readers. Existing original HQ fixture doubles physical SDK inspection and positive producer proof; Mac preflight/tooling and later Pod/build leaves are explicit doubles. No installer, compiler, native or signing acceptance. All12 input files staged from exact public5ed Git blobs plus the two candidate files; own older branch graph contract was not substituted."
+}
