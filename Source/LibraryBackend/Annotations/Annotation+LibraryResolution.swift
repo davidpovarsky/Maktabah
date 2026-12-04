@@ -92,9 +92,16 @@ enum CrossBackendAnnotationResolver {
             return NSRange(location: NSNotFound, length: 0)
         }
         let start = haystack.offsets[match.location]
-        let end = NSMaxRange(match) == haystack.offsets.count
+        var endIndex = NSMaxRange(match)
+        if match.length > 0 {
+            let lastStart = haystack.offsets[endIndex - 1]
+            while endIndex < haystack.offsets.count, haystack.offsets[endIndex] == lastStart {
+                endIndex += 1
+            }
+        }
+        let end = endIndex == haystack.offsets.count
             ? (text as NSString).length
-            : haystack.offsets[NSMaxRange(match)]
+            : haystack.offsets[endIndex]
         return NSRange(location: start, length: max(0, end - start))
     }
 
@@ -112,7 +119,23 @@ enum CrossBackendAnnotationResolver {
             }
             originalOffset += length
         }
-        return (output.lowercased(), offsets)
+        let lowercased = output.lowercased()
+        if lowercased.utf16.elementsEqual(output.utf16) {
+            return (lowercased, offsets)
+        }
+
+        // Preserve whole-string casing; map each emitted unit to its original scalar.
+        var lowercasedOffsets: [Int] = []
+        lowercasedOffsets.reserveCapacity(lowercased.utf16.count)
+        var outputOffset = 0
+        for scalar in output.unicodeScalars {
+            let originalStart = offsets[outputOffset]
+            for _ in String(scalar).lowercased().utf16 {
+                lowercasedOffsets.append(originalStart)
+            }
+            outputOffset += scalar.utf16.count
+        }
+        return (lowercased, lowercasedOffsets)
     }
 }
 #endif
