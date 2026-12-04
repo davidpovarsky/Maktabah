@@ -28,7 +28,7 @@ enum OtzariaMiniAppsReceiptJournal {
                     ($0.string(at: 0) ?? "", $0.int64(at: 1), $0.string(at: 2) ?? "")
                 }.first
             if let prior {
-                guard prior.0.utf8.elementsEqual(resultJSON.utf8), prior.2 == documentID,
+                guard prior.0.utf8.elementsEqual(resultJSON.utf8), prior.2.utf8.elementsEqual(documentID.utf8),
                       let value = try read(prior.1) else { throw MiniAppBridgeError.conflictingResult }
                 try validate()
                 committed = .init(value: value, replayed: true)

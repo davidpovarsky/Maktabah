@@ -55,13 +55,13 @@ enum OtzariaMiniAppsPersistence {
             validate: { try connection.lifetime.requireCurrent() },
             read: { id in
                 guard let saved = try read(id: id, connection: connection),
-                      saved.ckRecordId == document.annotationUUID else { return nil }
+                      saved.ckRecordId?.utf8.elementsEqual(document.annotationUUID.utf8) == true else { return nil }
                 return saved
             }, apply: {
             var saved: Annotation
             if let id = document.annotationID {
                 guard var current = try read(id: id, connection: connection),
-                      current.ckRecordId == document.annotationUUID,
+                      current.ckRecordId?.utf8.elementsEqual(document.annotationUUID.utf8) == true,
                       current.bkId == document.bookID, current.contentId == document.contentID,
                       current.createdAt == document.createdAt, document.matchesSourceContext(current.context),
                       document.matchesOriginalNote(current.note) else {
@@ -132,10 +132,10 @@ enum OtzariaMiniAppsPersistence {
                 }.first
             guard let prior else { return }
             guard prior.0.utf8.elementsEqual(identity.utf8),
-                  prior.2 == document.annotationUUID,
+                  prior.2.utf8.elementsEqual(document.annotationUUID.utf8),
                   document.annotationID == nil || document.annotationID == prior.1,
                   let annotation = try read(id: prior.1, connection: connection),
-                  annotation.ckRecordId == document.annotationUUID else {
+                  annotation.ckRecordId?.utf8.elementsEqual(document.annotationUUID.utf8) == true else {
                 throw MiniAppBridgeError.conflictingResult
             }
             try connection.lifetime.requireCurrent()
@@ -159,7 +159,7 @@ enum OtzariaMiniAppsPersistence {
         try connection.database.transaction {
             try connection.lifetime.requireCurrent()
             guard let saved = try read(id: id, connection: connection),
-                  saved.ckRecordId == recordID else { throw OtzariaMiniAppsError.missingDocument }
+                  saved.ckRecordId?.utf8.elementsEqual(recordID.utf8) == true else { throw OtzariaMiniAppsError.missingDocument }
             let exists = try connection.database.fetch(query:
                 "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'miniapps_result_receipts';"
             ) { $0.int64(at: 0) }.first == 1
@@ -199,7 +199,7 @@ enum OtzariaMiniAppsPersistence {
             try connection.lifetime.requireCurrent()
             guard let id = document.annotationID,
                   let current = try read(id: id, connection: connection),
-                  current.ckRecordId == document.annotationUUID,
+                  current.ckRecordId?.utf8.elementsEqual(document.annotationUUID.utf8) == true,
                   current.bkId == document.bookID, current.contentId == document.contentID,
                   current.createdAt == document.createdAt, document.matchesSourceContext(current.context),
                   document.matchesOriginalNote(current.note) else {
