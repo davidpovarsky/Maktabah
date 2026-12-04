@@ -65,8 +65,9 @@ final class AnnotationEditorPreferences {
         self.defaults = defaults
         let empty = Record(version: 1, defaultEditor: AnnotationEditorKind.local.rawValue,
                            documentTypes: [:], documents: [])
-        if let data = defaults.data(forKey: Self.storageKey) {
-            if let decoded = try? JSONDecoder().decode(Record.self, from: data), decoded.version == 1 {
+        if let stored = defaults.object(forKey: Self.storageKey) {
+            if let data = stored as? Data,
+               let decoded = try? JSONDecoder().decode(Record.self, from: data), decoded.version == 1 {
                 record = decoded
             } else {
                 // Preserve unknown/corrupt preference bytes. No automatic reset,
