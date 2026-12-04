@@ -1,0 +1,104 @@
+{
+  "at": "2026-12-04T15:35:54.239171+00:00",
+  "base": "877845cfb528f0681daf3d2273968db26a2cf31f",
+  "qualified_phases": [
+    "baseline02",
+    "candidate02"
+  ],
+  "qualified_counts": {
+    "baseline02": {
+      "product_passed": 225,
+      "product_failed": 17,
+      "setup_passed": 16,
+      "setup_failed": 0
+    },
+    "candidate02": {
+      "product_passed": 242,
+      "product_failed": 0,
+      "setup_passed": 16,
+      "setup_failed": 0
+    }
+  },
+  "product": "Source/Features/Library/ViewModel/Extensions/PaginationLibrary.swift",
+  "product_sha256_before": "ccdd6cba56e4111d0b88d2925dd903937888246edf57837c2af26e485c7360ad",
+  "product_sha256_after": "8ac55be439c3a0a11e4a96926f8f092ee527db036859d32ec363129dc9c3686d",
+  "whole_file_inverse_exact": true,
+  "loadMoreAuthors_unchanged": true,
+  "runner_sha256": "d14352c06531f250da3a797c5d4b82cf7e4ed2be828686e1a2d9681040885c7e",
+  "driver_sha256": "05f7620f2c6f47ad2ab4e22b99d740ecae4f09712078708c12468320dc23429e",
+  "inventory_sha256": "63635e979a553106958cc22462c9364ce7e50a872e6289e247ad2ffac9b84bd6",
+  "fixed_ordered_product_checks": 242,
+  "fixed_ordered_setup_checks": 16,
+  "original_input_count_per_phase": 21,
+  "whole_original_compile_sources": 13,
+  "original_members_per_phase": 35,
+  "compile_inputs_per_phase": 20,
+  "git_bound_original_snapshots": 42,
+  "reconstructed_generated_sources": 38,
+  "unchanged_source_inputs": 20,
+  "changed_source_inputs": [
+    "Source/Features/Library/ViewModel/Extensions/PaginationLibrary.swift"
+  ],
+  "changed_generated_inputs": [
+    "00-PaginationLibrary.swift"
+  ],
+  "same_compiler": {
+    "path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    "sha256": "84b410d8143298f90ab0b721d488dab90e2fdbf23577ae6186162832a1155cb7",
+    "version": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+    "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk"
+  },
+  "same_host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "same_ordered_control_names_and_expected_values": true,
+  "same_setup_values": true,
+  "same_normalized_commands": true,
+  "same_catalog_symbols_and_actual_resource_bytes": true,
+  "compiler_and_runtime_diagnostics": "empty in qualified phases",
+  "qualified_wrappers": [
+    1,
+    0
+  ],
+  "owned_groups_remaining": [],
+  "raw_index_sha256": "43d3c21440f6acc883b245c503f2c1d31de9f6208741120a3196d0f4271b4a4a",
+  "raw_file_count": 277,
+  "archive_sha256": "24ede3a765068f401d3c30b48d6f6ae83d8e1359eac5dcde815c7a595366cf8c",
+  "archive_bytes": 445160,
+  "result_sha256": {
+    "baseline02": "9072c841279c150b5d6030a795a610106bdde25efa12d77e47e5a0d1bcfc998e",
+    "candidate02": "1633e6754058453e7762568d5cd5933fa7d431978ed5109a697e84342892563b"
+  },
+  "unqualified_attempts": {
+    "baseline01": {
+      "counts": [
+        223,
+        19
+      ],
+      "reason": "Two incorrect flat-transition fixture expected values; not a qualified product comparison. Original didSet refreshed260 before flat=true.",
+      "fixed_expected_values": [
+        {
+          "group": "retained-author-to-favorites",
+          "name": "prior-author-filter-retained",
+          "before": "230",
+          "after": "260"
+        },
+        {
+          "group": "retained-author-to-history",
+          "name": "prior-author-filter-retained",
+          "before": "230",
+          "after": "260"
+        }
+      ]
+    },
+    "candidate01": {
+      "counts": [
+        225,
+        17
+      ],
+      "reason": "Unique-ternary staging assertion refused before mutation, but orchestration erroneously dispatched unchanged original source. Not a candidate comparison; terminal and retained."
+    },
+    "Mac1": {
+      "reason": "Read-only capacity process could not spawn Errno35; no native job or namespace there."
+    }
+  },
+  "boundary": "Whole original Pagination/Filter plus11 dependencies;35 exact original state/filter/consumer fragments in declared receivers. Memory catalog/download/favorites/history metadata only, original SerialTaskQueue and Combine. Actual Foundation/catalog resources; no database, download, UIKit rendering, original App/native campaign or release acceptance."
+}

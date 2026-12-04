@@ -1,0 +1,14 @@
+--- a/Source/Features/Library/ViewModel/Extensions/PaginationLibrary.swift
++++ b/Source/Features/Library/ViewModel/Extensions/PaginationLibrary.swift
+@@ -9,9 +9,9 @@
+     // MARK: - Authors Pagination (Unified)
+ 
+     var hasMoreAuthors: Bool {
+-        let total = showOnlyDownloaded
++        let total = showOnlyDownloaded && isFlatMode
+             ? _cachedDisplayedCategories.count
+-            : (searchQuery.isEmpty ? _authorHierarchy.count : _allFilteredAuthors.count)
++            : totalAuthorCount
+         let displayed = searchQuery.isEmpty ? _displayedAuthorCount : _displayedFilteredCount
+         return viewMode == .author && displayed < total
+     }

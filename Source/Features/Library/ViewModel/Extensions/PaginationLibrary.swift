@@ -9,9 +9,9 @@ extension LibraryViewModel {
     // MARK: - Authors Pagination (Unified)
 
     var hasMoreAuthors: Bool {
-        let total = showOnlyDownloaded
+        let total = showOnlyDownloaded && isFlatMode
             ? _cachedDisplayedCategories.count
-            : (searchQuery.isEmpty ? _authorHierarchy.count : _allFilteredAuthors.count)
+            : totalAuthorCount
         let displayed = searchQuery.isEmpty ? _displayedAuthorCount : _displayedFilteredCount
         return viewMode == .author && displayed < total
     }

@@ -1,0 +1,487 @@
+{
+  "records": {
+    "PREPARED.json": {
+      "at": 1796397809.6406522,
+      "base": "877845cfb528f0681daf3d2273968db26a2cf31f",
+      "branch": "otz/completion-library-author-pagination-20261204",
+      "tree": "c3b141db9aa0c4fee3d835e2a6f1b59f7b8abd33",
+      "inputs": [
+        {
+          "path": "Source/Features/Library/ViewModel/Extensions/PaginationLibrary.swift",
+          "blob": "0b2056566effabfef572f4ae1a56b6db36a12343",
+          "sha256": "ccdd6cba56e4111d0b88d2925dd903937888246edf57837c2af26e485c7360ad",
+          "bytes": 1350
+        },
+        {
+          "path": "Source/Features/Library/ViewModel/Extensions/FilterLibrary.swift",
+          "blob": "9ff1b9b684bacdcfffa7eb6a89a2c1c476c75327",
+          "sha256": "f077a35358d498e1da8cbd659f6fdbba888073e6eb683160f795ac03144f1fea",
+          "bytes": 5048
+        },
+        {
+          "path": "Source/Features/Library/Models/CategoryData.swift",
+          "blob": "ccdac775144ea14ec7be1787e167de1a48515f3a",
+          "sha256": "7ad846a822fd869e49656b2ea072329c786fc36b6147e76e46a67b5003da53e0",
+          "bytes": 2947
+        },
+        {
+          "path": "Source/Features/Library/Models/BooksData.swift",
+          "blob": "18cf80a3bc21acd96f3d3c9053389c37ffd1c7ec",
+          "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea",
+          "bytes": 1899
+        },
+        {
+          "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+          "blob": "99449ab86273bbf6e9f128bf0f5e64f4bafd0821",
+          "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+          "bytes": 32419
+        },
+        {
+          "path": "Source/Core/AppCoordinator/AppMode.swift",
+          "blob": "94d33faeb56009411baed949035f1fa502d3c2d2",
+          "sha256": "d43c6980e3843aaa511513e1b7a4e8fe66fec791ce7e7d3cdef63c174abf9f9b",
+          "bytes": 304
+        },
+        {
+          "path": "Source/Features/Library/Models/LibraryFilterMode.swift",
+          "blob": "c631491a94fefc6e1e7fb36669f8f2abb1c4c107",
+          "sha256": "1969c75bdf93135faf8c74303672ebbd81319ac9a28257b756b5ea997ca77d20",
+          "bytes": 212
+        },
+        {
+          "path": "Source/Features/Library/Models/LibraryUpdate.swift",
+          "blob": "4c1e581e44629f05fe620cd0168a008c91688e9c",
+          "sha256": "d54721d32316802a86bbb5c9a66e63f5e9bbffd000b7fc6d3ec966daa80e81ff",
+          "bytes": 442
+        },
+        {
+          "path": "Source/Core/TextProcessing/StringInterner.swift",
+          "blob": "b7f691eebaa1e5f6660f55cf1c4dee3a4e64bd29",
+          "sha256": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935",
+          "bytes": 1386
+        },
+        {
+          "path": "Source/Core/TextProcessing/String+Arabic.swift",
+          "blob": "ba55408aea3d36c1b181d6de05cca449d924afc5",
+          "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9",
+          "bytes": 12083
+        },
+        {
+          "path": "Source/Core/TextProcessing/String+ArabicDigits.swift",
+          "blob": "5c5330f4b64a55e29a8d05ad200e1945653706d6",
+          "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363",
+          "bytes": 2395
+        },
+        {
+          "path": "Source/Extensions/RandomAccessCollection+Insertion.swift",
+          "blob": "fe4c53dffda6edbf3ef556405bda76807b5d04c4",
+          "sha256": "e5a73928963a786431498b3e4f3ac212b128480e19d5be1ce721cf85f701263b",
+          "bytes": 752
+        },
+        {
+          "path": "Source/Core/SearchEngine/SerialTaskQueue.swift",
+          "blob": "e5314cfea77e1f9b8a40bd2356144144a12a56af",
+          "sha256": "945e063442fcb2b38b075e32926b37979d2a29d788ec066d06abf2ebaed7e375",
+          "bytes": 945
+        },
+        {
+          "path": "Source/Features/Library/ViewModel/LibraryViewModel.swift",
+          "blob": "db9810c8b084f020be07fa042fb945f422e9752f",
+          "sha256": "70a31e00e7d9b6a37fb6fd64ed58f6588d4d4eed04834f9b465b06593e937560",
+          "bytes": 11914
+        },
+        {
+          "path": "Source/Features/Library/Database/LibraryDataManager.swift",
+          "blob": "a13d4b87509430a878b20c85d062e784b2dcf870",
+          "sha256": "05653a3a9e7f86bd0825f65961afe39f8e34d54e5ff137317d14504b788dfa17",
+          "bytes": 45333
+        },
+        {
+          "path": "Source/Core/TextProcessing/String+TextCleaning.swift",
+          "blob": "850fd24b71185ae4c91f444ea274cbbe6fe1f16d",
+          "sha256": "dcbe10e5674006c54848a3275a710a3f74a95d946cfb2b160ee6330c6b5f604d",
+          "bytes": 21065
+        },
+        {
+          "path": "Source/Features/Library/iOS/LibraryViewControllerWrapper.swift",
+          "blob": "98325f7c01a0130bac9f116890220bc12a33a24a",
+          "sha256": "d109277f600a10f8ee9ad761e971dd98b75a34791a35d4b4c757f2d5bba05699",
+          "bytes": 6253
+        },
+        {
+          "path": "Source/Features/Library/iOS/iOSLibraryViewController.swift",
+          "blob": "d9f8e6f22b142de7caa055cdf44c09a82776b943",
+          "sha256": "76c959dfa42060e08701c78f943e610257299add3a0684f06929578db04d16b8",
+          "bytes": 7658
+        },
+        {
+          "path": "Source/Features/Library/iOS/iOSLibraryView.swift",
+          "blob": "1cd6b105253a4b15126937a8f7db07ce02fd7df7",
+          "sha256": "10b783eae925bffd1cf289f2a9ec2997d7687343b908c2687545d251befb2367",
+          "bytes": 9222
+        },
+        {
+          "path": "Source/UI/iOS/Views/Common/iOSHierarchicalCollectionViewController.swift",
+          "blob": "807c719d796b5f6cbbae67bc0021e449bf539197",
+          "sha256": "e7b6c848b16ff3c9b2651a84ba7b2d4343a57f8bcb128992c60283dcb3a9f30d",
+          "bytes": 22907
+        },
+        {
+          "path": "Source/Features/Library/Models/Library.xcstrings",
+          "blob": "c842846f2e3086a6e5ca5b32f846c18dad594cc5",
+          "sha256": "a3c5ae511f7e2a4c0ee90a562ba94574a4f395210615d0ff6371ee325758a90e",
+          "bytes": 63857
+        },
+        {
+          "path": "AGENTS.md",
+          "blob": "03d462f7a9083b6bbf5b425521eb530864e6abdc",
+          "sha256": "ead4e63822204a76688fda9b32a352cbd41768c4f96ade1701a79d8eb60bc3c2",
+          "bytes": 13706
+        },
+        {
+          "path": "PROJECT_AGENT_GUIDANCE.md",
+          "blob": "77952126169991d431766f44b5d62ecd2567a189",
+          "sha256": "2c693a6e13a6c878c31bb249f40a01427e74dfc9e29d912a043f4c6dda6ed1c0",
+          "bytes": 6019
+        },
+        {
+          "path": "docs/architecture/UPSTREAM_INTEGRITY_POLICY.md",
+          "blob": "8999f5329b0045f56f280c903f40a91e500fd36b",
+          "sha256": "ce022884d2a28ae5e9186d2a5cddc3f2bf2f6be5a36076240b752c39742bcd63",
+          "bytes": 11503
+        },
+        {
+          "path": "PROJECT_BOARD.md",
+          "blob": "56bd8ff76f34919703531cf6e40f3b3719485ee2",
+          "sha256": "aec971580643fabdf4f25b520d4f2c9d53a79488377fbc8e52f9a996bc689f34",
+          "bytes": 63240
+        }
+      ],
+      "product_unchanged": true,
+      "steps": [
+        {
+          "args": [
+            "init"
+          ],
+          "exit": 0,
+          "stdout": "Initialized empty Git repository in /mnt/development/projects/agent-workspaces/Maktabah-otz-completion-library-author-pagination-20261204/.git/\n",
+          "stderr": "hint: Using 'master' as the name for the initial branch. This default branch name\nhint: is subject to change. To configure the initial branch name to use in all\nhint: of your new repositories, which will suppress this warning, call:\nhint: \nhint: \tgit config --global init.defaultBranch <name>\nhint: \nhint: Names commonly chosen instead of 'master' are 'main', 'trunk' and\nhint: 'development'. The just-created branch can be renamed via this command:\nhint: \nhint: \tgit branch -m <name>\n"
+        },
+        {
+          "args": [
+            "remote",
+            "add",
+            "origin",
+            "https://github.com/davidpovarsky/Maktabah.git"
+          ],
+          "exit": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "args": [
+            "fetch",
+            "--no-tags",
+            "--depth=1",
+            "--filter=blob:none",
+            "origin",
+            "877845cfb528f0681daf3d2273968db26a2cf31f"
+          ],
+          "exit": 0,
+          "stdout": "",
+          "stderr": "From https://github.com/davidpovarsky/Maktabah\n * branch            877845cfb528f0681daf3d2273968db26a2cf31f -> FETCH_HEAD\n"
+        },
+        {
+          "args": [
+            "sparse-checkout",
+            "init",
+            "--no-cone"
+          ],
+          "exit": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "args": [
+            "sparse-checkout",
+            "set",
+            "--no-cone",
+            "--stdin"
+          ],
+          "exit": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "args": [
+            "checkout",
+            "-b",
+            "otz/completion-library-author-pagination-20261204",
+            "877845cfb528f0681daf3d2273968db26a2cf31f"
+          ],
+          "exit": 0,
+          "stdout": "",
+          "stderr": "Switched to a new branch 'otz/completion-library-author-pagination-20261204'\n"
+        },
+        {
+          "args": [
+            "rev-parse",
+            "HEAD"
+          ],
+          "exit": 0,
+          "stdout": "877845cfb528f0681daf3d2273968db26a2cf31f\n",
+          "stderr": ""
+        },
+        {
+          "args": [
+            "status",
+            "--porcelain=v1",
+            "--untracked-files=normal"
+          ],
+          "exit": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "args": [
+            "rev-parse",
+            "HEAD^{tree}"
+          ],
+          "exit": 0,
+          "stdout": "c3b141db9aa0c4fee3d835e2a6f1b59f7b8abd33\n",
+          "stderr": ""
+        }
+      ]
+    },
+    "BASELINE-SOURCE-MANIFEST.json": {
+      "at": 1796397846.9157286,
+      "base": "877845cfb528f0681daf3d2273968db26a2cf31f",
+      "runner_sha256": "13ec06db145ed536a8042cec20af10cc10175a287b182d75da14df67a30c5f89",
+      "archive_sha256": "b6979f20a49968c0db560d87413adcda68219555686fe26f7d7ffe721ebce3b6",
+      "archive_bytes": 90990,
+      "inputs": [
+        {
+          "path": "Source/Features/Library/ViewModel/Extensions/PaginationLibrary.swift",
+          "bytes": 1350,
+          "sha256": "ccdd6cba56e4111d0b88d2925dd903937888246edf57837c2af26e485c7360ad"
+        },
+        {
+          "path": "Source/Features/Library/ViewModel/Extensions/FilterLibrary.swift",
+          "bytes": 5048,
+          "sha256": "f077a35358d498e1da8cbd659f6fdbba888073e6eb683160f795ac03144f1fea"
+        },
+        {
+          "path": "Source/Features/Library/Models/CategoryData.swift",
+          "bytes": 2947,
+          "sha256": "7ad846a822fd869e49656b2ea072329c786fc36b6147e76e46a67b5003da53e0"
+        },
+        {
+          "path": "Source/Features/Library/Models/BooksData.swift",
+          "bytes": 1899,
+          "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea"
+        },
+        {
+          "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+          "bytes": 32419,
+          "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+        },
+        {
+          "path": "Source/Core/AppCoordinator/AppMode.swift",
+          "bytes": 304,
+          "sha256": "d43c6980e3843aaa511513e1b7a4e8fe66fec791ce7e7d3cdef63c174abf9f9b"
+        },
+        {
+          "path": "Source/Features/Library/Models/LibraryFilterMode.swift",
+          "bytes": 212,
+          "sha256": "1969c75bdf93135faf8c74303672ebbd81319ac9a28257b756b5ea997ca77d20"
+        },
+        {
+          "path": "Source/Features/Library/Models/LibraryUpdate.swift",
+          "bytes": 442,
+          "sha256": "d54721d32316802a86bbb5c9a66e63f5e9bbffd000b7fc6d3ec966daa80e81ff"
+        },
+        {
+          "path": "Source/Core/TextProcessing/StringInterner.swift",
+          "bytes": 1386,
+          "sha256": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935"
+        },
+        {
+          "path": "Source/Core/TextProcessing/String+Arabic.swift",
+          "bytes": 12083,
+          "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9"
+        },
+        {
+          "path": "Source/Core/TextProcessing/String+ArabicDigits.swift",
+          "bytes": 2395,
+          "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363"
+        },
+        {
+          "path": "Source/Extensions/RandomAccessCollection+Insertion.swift",
+          "bytes": 752,
+          "sha256": "e5a73928963a786431498b3e4f3ac212b128480e19d5be1ce721cf85f701263b"
+        },
+        {
+          "path": "Source/Core/SearchEngine/SerialTaskQueue.swift",
+          "bytes": 945,
+          "sha256": "945e063442fcb2b38b075e32926b37979d2a29d788ec066d06abf2ebaed7e375"
+        },
+        {
+          "path": "Source/Features/Library/ViewModel/LibraryViewModel.swift",
+          "bytes": 11914,
+          "sha256": "70a31e00e7d9b6a37fb6fd64ed58f6588d4d4eed04834f9b465b06593e937560"
+        },
+        {
+          "path": "Source/Features/Library/Database/LibraryDataManager.swift",
+          "bytes": 45333,
+          "sha256": "05653a3a9e7f86bd0825f65961afe39f8e34d54e5ff137317d14504b788dfa17"
+        },
+        {
+          "path": "Source/Core/TextProcessing/String+TextCleaning.swift",
+          "bytes": 21065,
+          "sha256": "dcbe10e5674006c54848a3275a710a3f74a95d946cfb2b160ee6330c6b5f604d"
+        },
+        {
+          "path": "Source/Features/Library/iOS/LibraryViewControllerWrapper.swift",
+          "bytes": 6253,
+          "sha256": "d109277f600a10f8ee9ad761e971dd98b75a34791a35d4b4c757f2d5bba05699"
+        },
+        {
+          "path": "Source/Features/Library/iOS/iOSLibraryViewController.swift",
+          "bytes": 7658,
+          "sha256": "76c959dfa42060e08701c78f943e610257299add3a0684f06929578db04d16b8"
+        },
+        {
+          "path": "Source/Features/Library/iOS/iOSLibraryView.swift",
+          "bytes": 9222,
+          "sha256": "10b783eae925bffd1cf289f2a9ec2997d7687343b908c2687545d251befb2367"
+        },
+        {
+          "path": "Source/UI/iOS/Views/Common/iOSHierarchicalCollectionViewController.swift",
+          "bytes": 22907,
+          "sha256": "e7b6c848b16ff3c9b2651a84ba7b2d4343a57f8bcb128992c60283dcb3a9f30d"
+        },
+        {
+          "path": "Source/Features/Library/Models/Library.xcstrings",
+          "bytes": 63857,
+          "sha256": "a3c5ae511f7e2a4c0ee90a562ba94574a4f395210615d0ff6371ee325758a90e"
+        },
+        {
+          "path": "AGENTS.md",
+          "bytes": 13706,
+          "sha256": "ead4e63822204a76688fda9b32a352cbd41768c4f96ade1701a79d8eb60bc3c2"
+        },
+        {
+          "path": "PROJECT_AGENT_GUIDANCE.md",
+          "bytes": 6019,
+          "sha256": "2c693a6e13a6c878c31bb249f40a01427e74dfc9e29d912a043f4c6dda6ed1c0"
+        },
+        {
+          "path": "docs/architecture/UPSTREAM_INTEGRITY_POLICY.md",
+          "bytes": 11503,
+          "sha256": "ce022884d2a28ae5e9186d2a5cddc3f2bf2f6be5a36076240b752c39742bcd63"
+        },
+        {
+          "path": "PROJECT_BOARD.md",
+          "bytes": 63240,
+          "sha256": "aec971580643fabdf4f25b520d4f2c9d53a79488377fbc8e52f9a996bc689f34"
+        },
+        {
+          "path": "Tests/HQ/library/LibraryAuthorPaginationControls.py",
+          "bytes": 31540,
+          "sha256": "13ec06db145ed536a8042cec20af10cc10175a287b182d75da14df67a30c5f89"
+        }
+      ],
+      "product_unchanged": true
+    },
+    "MAC1-FIT-NOT-STARTED01.json": {
+      "phase": "read-only preflight",
+      "native_runs": 0,
+      "no_mac_namespace_created": true,
+      "result": {
+        "ok": false,
+        "error": "spawn_failed",
+        "message": "The agent could not start the process ([Errno 35] Resource temporarily unavailable), so nothing ran. If the reason is 'Too many open files', the agent process is out of file descriptors: restart it from the host (it can't restart itself in that state).",
+        "details": {
+          "op": "exec",
+          "reason": "[Errno 35] Resource temporarily unavailable"
+        },
+        "hub_request_id": "hreq_f831631e25ed4c27"
+      }
+    },
+    "MAC2-STAGED01.json": {
+      "at": 1796397911.7831318,
+      "exit_code": 0,
+      "stdout": "{\"root\": \"/Users/m1/validation/otz-completion-library-author-pagination-29cba681\", \"files\": 26, \"receipt_sha256\": \"ec74345fde13073ecf5b62eeedb33cf40ca41a3e7ba1dc6c6aaa971f8ce9a21f\"}\n",
+      "stderr": ""
+    },
+    "RUNNER-PREBASELINE-CORRECTION.json": {
+      "at": 1796398016.9865162,
+      "exit_code": 0,
+      "stdout": "{\"runner_sha256\": \"a324008eec8b1c664d6c007225228289bac9a62f27722ae5fb278b98fbde03de\", \"receipt_sha256\": \"b679863608bfee5e56b132e160f606dde28e9753311102ce176cfd82c4c1ed50\"}\n",
+      "stderr": "",
+      "old_sha256": "13ec06db145ed536a8042cec20af10cc10175a287b182d75da14df67a30c5f89",
+      "new_sha256": "a324008eec8b1c664d6c007225228289bac9a62f27722ae5fb278b98fbde03de"
+    },
+    "BASELINE01-ORACLE-CORRECTION.json": {
+      "exit_code": 0,
+      "stdout": "{\"at\": 1796398139.047182, \"old_sha256\": \"a324008eec8b1c664d6c007225228289bac9a62f27722ae5fb278b98fbde03de\", \"new_sha256\": \"d14352c06531f250da3a797c5d4b82cf7e4ed2be828686e1a2d9681040885c7e\", \"product_unchanged\": true, \"reason\": \"Two flat-transition expected counts corrected230to260: original applyFilter sets downloaded=false before flat=true, executing original didSet search over all260 authors. Baseline01 raw223/19 contains17 product failures plus2 fixture oracle errors; no product edit.\"}\n",
+      "stderr": ""
+    },
+    "MUTATION-ATTEMPT01-RECONCILIATION.json": {
+      "reason": "Pre-mutation uniqueness assertion refused a ternary that also exists in loadMoreAuthors. candidate01 was mistakenly dispatched despite failed staging and ran original source; retained as unqualified orchestration error. No product changed in failed attempt.",
+      "original_reconciliation": {
+        "ok": true,
+        "output": "{\"head\": {\"exit\": 0, \"out\": \"877845cfb528f0681daf3d2273968db26a2cf31f\\n\", \"err\": \"\"}, \"branch\": {\"exit\": 0, \"out\": \"otz/completion-library-author-pagination-20261204\\n\", \"err\": \"\"}, \"product\": {\"blob\": \"0b2056566effabfef572f4ae1a56b6db36a12343\", \"sha\": \"ccdd6cba56e4111d0b88d2925dd903937888246edf57837c2af26e485c7360ad\", \"text\": \"//\\n//  PaginationLibrary.swift\\n//  Maktabah\\n//\\n\\nimport Foundation\\n\\nextension LibraryViewModel {\\n    // MARK: - Authors Pagination (Unified)\\n\\n    var hasMoreAuthors: Bool {\\n        let total = showOnlyDownloaded\\n            ? _cachedDisplayedCategories.count\\n            : (searchQuery.isEmpty ? _authorHierarchy.count : _allFilteredAuthors.count)\\n        let displayed = searchQuery.isEmpty ? _displayedAuthorCount : _displayedFilteredCount\\n        return viewMode == .author && displayed < total\\n    }\\n\\n    var totalAuthorCount: Int {\\n        searchQuery.isEmpty\\n            ? (showOnlyDownloaded ? _cachedDisplayedCategories.count : _authorHierarchy.count)\\n            : _allFilteredAuthors.count\\n    }\\n\\n    func resetAuthorPagination() {\\n        _displayedAuthorCount = authorPageSize\\n        _displayedFilteredCount = authorPageSize\\n    }\\n\\n    func loadMoreAuthors() {\\n        let total = showOnlyDownloaded\\n            ? _cachedDisplayedCategories.count\\n            : (searchQuery.isEmpty ? _authorHierarchy.count : _allFilteredAuthors.count)\\n        if searchQuery.isEmpty {\\n            _displayedAuthorCount = min(_displayedAuthorCount + authorPageSize, total)\\n        } else {\\n            _displayedFilteredCount = min(_displayedFilteredCount + authorPageSize, _allFilteredAuthors.count)\\n        }\\n        updateDisplayedCategories()\\n    }\\n}\\n\"}, \"evidence_stage_exists\": false, \"status\": {\"exit\": 0, \"out\": \"?? Tests/HQ/library/LibraryAuthorPaginationControls.py\\n\", \"err\": \"\"}}",
+        "duration": 0.22,
+        "returncode": 0
+      }
+    },
+    "PRODUCT-CANDIDATE-STAGED02.json": {
+      "at": 1796398300.3525748,
+      "base": "877845cfb528f0681daf3d2273968db26a2cf31f",
+      "branch": "otz/completion-library-author-pagination-20261204",
+      "source_before_sha256": "ccdd6cba56e4111d0b88d2925dd903937888246edf57837c2af26e485c7360ad",
+      "source_after_sha256": "8ac55be439c3a0a11e4a96926f8f092ee527db036859d32ec363129dc9c3686d",
+      "inverse_exact": true,
+      "loadMoreAuthors_unchanged": true,
+      "transfer_exit": 0,
+      "stdout": "{\"at\": 1796398300.293161, \"product_sha256\": \"8ac55be439c3a0a11e4a96926f8f092ee527db036859d32ec363129dc9c3686d\", \"bytes\": 1306, \"baseline_result_sha256\": \"9072c841279c150b5d6030a795a610106bdde25efa12d77e47e5a0d1bcfc998e\", \"candidate01_qualification\": \"Unchanged original source after refused staging; orchestration error, not candidate proof\"}\n",
+      "stderr": "",
+      "patch": "--- a/Source/Features/Library/ViewModel/Extensions/PaginationLibrary.swift\n+++ b/Source/Features/Library/ViewModel/Extensions/PaginationLibrary.swift\n@@ -9,9 +9,9 @@\n     // MARK: - Authors Pagination (Unified)\n \n     var hasMoreAuthors: Bool {\n-        let total = showOnlyDownloaded\n+        let total = showOnlyDownloaded && isFlatMode\n             ? _cachedDisplayedCategories.count\n-            : (searchQuery.isEmpty ? _authorHierarchy.count : _allFilteredAuthors.count)\n+            : totalAuthorCount\n         let displayed = searchQuery.isEmpty ? _displayedAuthorCount : _displayedFilteredCount\n         return viewMode == .author && displayed < total\n     }\n"
+    },
+    "NATIVE-LAUNCHER-V2-STAGED.json": {
+      "exit_code": 0,
+      "stdout": "{\"path\": \"/Users/m1/validation/otz-completion-library-author-pagination-29cba681/native_launcher.py\", \"sha256\": \"5042bf01d3a8ccab5b6b9f5fa10b6337a2d109b52fa4070355f85bac7e37439d\"}\n",
+      "stderr": ""
+    },
+    "RAW-MIRROR.json": {
+      "at": 1796398454.0910287,
+      "archive_sha256": "24ede3a765068f401d3c30b48d6f6ae83d8e1359eac5dcde815c7a595366cf8c",
+      "archive_bytes": 445160,
+      "raw_files": 277,
+      "index_sha256": "43d3c21440f6acc883b245c503f2c1d31de9f6208741120a3196d0f4271b4a4a",
+      "all_files_verified": true,
+      "qualified_pair": [
+        "baseline02",
+        "candidate02"
+      ],
+      "unqualified": [
+        "baseline01 oracle errors",
+        "candidate01 unchanged-source orchestration failure"
+      ]
+    }
+  },
+  "record_sha256": {
+    "PREPARED.json": "b8122eaa17f53ce06199b999b2acbecc3b1798d7a57f475f51cb88cbe7ccf13e",
+    "BASELINE-SOURCE-MANIFEST.json": "d7142e78b11765f5ae63ffeddebb4df6ff14ec8df10b2c600a5988219a72fd75",
+    "MAC1-FIT-NOT-STARTED01.json": "bde351285085a53b8ab8b681d3cbcf4324fd826d5c55886c030639f0a02d6edc",
+    "MAC2-STAGED01.json": "22e47779ad0364444efef2e822dc8a29d00bf298e83b7210f4dd80add4abd3de",
+    "RUNNER-PREBASELINE-CORRECTION.json": "1317d3635ac2755e13e3789c61ebac613ddbfb005070842cdd4a5db94e61cdce",
+    "BASELINE01-ORACLE-CORRECTION.json": "d62e1e0ac7ef9ccc3335b41560c82354acba26345f43460781e16c928184aa85",
+    "MUTATION-ATTEMPT01-RECONCILIATION.json": "ed970179ddfae7a2f53aefef3b723270edfe4fa5f12081238f7dd477e77c8bc2",
+    "PRODUCT-CANDIDATE-STAGED02.json": "5bbc10095274ed6f9f3315790df195b2b6062270c3def5299da3fd77d131f2cc",
+    "NATIVE-LAUNCHER-V2-STAGED.json": "d405462b9aa5085d2d22ef81a93f5fae13bd08521d0f8f27005a23eed0ab464f",
+    "RAW-MIRROR.json": "882a31bd9982f994cb52b720464ec83cce6681d0e837332ff108924c6544d5c9"
+  },
+  "local_prepare_only": "The duplicate allRootCategories marker and trailing newline of copied catalog were corrected to original exact bytes before native compile; preliminary prepare01 and draft retained in own workspace. No product execution was claimed."
+}
