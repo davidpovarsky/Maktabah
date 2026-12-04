@@ -91,14 +91,17 @@ class ReaderStateManager {
 
     // MARK: - Multi-Tab Disk Persistence
 
-    static func saveTabsSession(_ session: WindowTabsSession) {
+    @discardableResult
+    static func saveTabsSession(_ session: WindowTabsSession) -> Bool {
         do {
             let encoder = JSONEncoder()
             encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
             let data = try encoder.encode(session)
             try data.write(to: tabsSessionFileURL, options: [.atomic])
+            return true
         } catch {
             Logger.reader.error("Failed to save tabs session: \(error.localizedDescription, privacy: .public)")
+            return false
         }
     }
 
@@ -129,8 +132,9 @@ class ReaderStateManager {
                 authorState: author ?? ReaderState()
             )
             let session = WindowTabsSession(selectedTabIndex: 0, tabs: [migratedTab])
-            saveTabsSession(session)
-            cleanupLegacyStateFiles()
+            if saveTabsSession(session) {
+                cleanupLegacyStateFiles()
+            }
             return session
         }
 
