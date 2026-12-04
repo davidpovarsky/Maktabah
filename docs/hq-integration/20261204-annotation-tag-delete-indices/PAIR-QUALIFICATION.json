@@ -1,0 +1,556 @@
+{
+  "at": "2026-12-04T14:21:31.270565+00:00",
+  "base_commit": "d4c7315653fb5b187c31e61616fa742146a156f1",
+  "product": {
+    "path": "Source/Features/Annotations/Database/AnnotationTreeBuilder.swift",
+    "before_sha256": "ae87d36954404b6ae84d19dcc8ea1f9114d5ff6c9451087f02e8805d8e00ae9d",
+    "after_sha256": "de5174027b0961dd0636bbee8c8c4c338706c61c1ac120cb7ea354bf7ac63bbd",
+    "only_change": "root.children.reversed() in removeAnnotationFromTagTree",
+    "whole_file_inverse_exact": true,
+    "product_diff_check_exit": 0
+  },
+  "raw": {
+    "verified_files": 89,
+    "archive_members": 90,
+    "archive_sha256": "3c681fffb4976411490cff897800bf5c91726ee2af551d24f77182007124976c",
+    "index_sha256": "c485bc6cd026f87421eafe01a5c5a44b9f66c82930758df689dce10daaecb310"
+  },
+  "phases": {
+    "baseline01": {
+      "result": {
+        "phase": "baseline01",
+        "symbols_exit": 0,
+        "compile_exit": 0,
+        "runtime_exit": 1,
+        "wrapper_exit": 1,
+        "passed": 279,
+        "failed": 27,
+        "expected_check_count": 306,
+        "setup_errors": [],
+        "inputs_unchanged": true,
+        "finished_at": "2026-12-04T14:14:39.218461+00:00",
+        "manifest_sha256": "f79a892e0352ea23ab172cdb6bc067a6a365df184f9b1cfdac58457080dbd0fe"
+      },
+      "result_sha256": "7322ffee221583b600447b2e80a83afb330e2f8dbfb4480970b546f9d67e5021",
+      "cases_sha256": "9ed202635ed329f9b7fdde77345cdc31d6e3faa5f09b8872d900c19aacc3bae0",
+      "manifest_sha256": "f79a892e0352ea23ab172cdb6bc067a6a365df184f9b1cfdac58457080dbd0fe",
+      "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+      "fit_at": "2026-12-04T14:14:29.954858+00:00",
+      "available_pages_bytes": 4463951872,
+      "pressure": {
+        "exit": 0,
+        "out": "1",
+        "err": ""
+      },
+      "wrapper_returncode": 1,
+      "own_after": [],
+      "inputs": [
+        {
+          "path": "Source/Features/Annotations/Database/AnnotationTreeBuilder.swift",
+          "sha256": "ae87d36954404b6ae84d19dcc8ea1f9114d5ff6c9451087f02e8805d8e00ae9d",
+          "bound_to": "d4c7315653fb5b187c31e61616fa742146a156f1"
+        },
+        {
+          "path": "Source/Features/Annotations/Models/AnnotationNode.swift",
+          "sha256": "c27ace715087039f77265ea395f04fe041ce80dd87a283282cd0ad5f898b124f",
+          "bound_to": "d4c7315653fb5b187c31e61616fa742146a156f1"
+        },
+        {
+          "path": "Source/Features/Annotations/Models/Annotation.swift",
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7",
+          "bound_to": "d4c7315653fb5b187c31e61616fa742146a156f1"
+        },
+        {
+          "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+          "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+          "bound_to": "d4c7315653fb5b187c31e61616fa742146a156f1"
+        },
+        {
+          "path": "Source/Features/Library/Models/BooksData.swift",
+          "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea",
+          "bound_to": "d4c7315653fb5b187c31e61616fa742146a156f1"
+        },
+        {
+          "path": "Source/Features/Annotations/Models/AnnotationSortOption.swift",
+          "sha256": "85a4ca3f8d64598d27e291302bae29c24e4f76b838625bdf1e272ca78355d453",
+          "bound_to": "d4c7315653fb5b187c31e61616fa742146a156f1"
+        },
+        {
+          "path": "Source/Features/Annotations/Models/AnnotationChangeTypes.swift",
+          "sha256": "50b4f7de8063055ba59ca8dbf1bb626916d013485186adadfdc67dde5a9fdb1b",
+          "bound_to": "d4c7315653fb5b187c31e61616fa742146a156f1"
+        },
+        {
+          "path": "Source/Features/Annotations/Models/AnnotationEvent.swift",
+          "sha256": "72fb388dc624aa7981c80a23cfc6e0201b28582a19cf7d809e1f4a57e9beeeaa",
+          "bound_to": "d4c7315653fb5b187c31e61616fa742146a156f1"
+        },
+        {
+          "path": "Source/Extensions/RandomAccessCollection+Insertion.swift",
+          "sha256": "e5a73928963a786431498b3e4f3ac212b128480e19d5be1ce721cf85f701263b",
+          "bound_to": "d4c7315653fb5b187c31e61616fa742146a156f1"
+        },
+        {
+          "path": "Source/Core/TextProcessing/String+Arabic.swift",
+          "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9",
+          "bound_to": "d4c7315653fb5b187c31e61616fa742146a156f1"
+        },
+        {
+          "path": "Source/Core/TextProcessing/String+ArabicDigits.swift",
+          "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363",
+          "bound_to": "d4c7315653fb5b187c31e61616fa742146a156f1"
+        },
+        {
+          "path": "Source/Core/TextProcessing/StringInterner.swift",
+          "sha256": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935",
+          "bound_to": "d4c7315653fb5b187c31e61616fa742146a156f1"
+        },
+        {
+          "path": "Source/Features/Annotations/Database/AnnotationRepository.swift",
+          "sha256": "b742fb2ed7efae06fdc62c4e2a75ad7a0cca89f1c1f412bc369ec6f9b64a1d54",
+          "bound_to": "d4c7315653fb5b187c31e61616fa742146a156f1"
+        },
+        {
+          "path": "Source/Core/Configuration/UserDefaults.swift",
+          "sha256": "309e7e43cc304cfa64f53d76f791056de447319d02bd45ceb7af66a10c509311",
+          "bound_to": "d4c7315653fb5b187c31e61616fa742146a156f1"
+        },
+        {
+          "path": "Source/Features/Annotations/ViewModel/AnnotationViewModel.swift",
+          "sha256": "d798201565959f6007e7b36085ed520ec1de9248a6b39d807dbcee0d9f1e7d72",
+          "bound_to": "d4c7315653fb5b187c31e61616fa742146a156f1"
+        },
+        {
+          "path": "Source/Core/TextProcessing/String+TextCleaning.swift",
+          "sha256": "dcbe10e5674006c54848a3275a710a3f74a95d946cfb2b160ee6330c6b5f604d",
+          "bound_to": "d4c7315653fb5b187c31e61616fa742146a156f1"
+        },
+        {
+          "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDataSource.swift",
+          "sha256": "6aadc7d1f2e5b097f2bfe7991e79bb6474682205f5546de0634c34a7ba3b55cc",
+          "bound_to": "d4c7315653fb5b187c31e61616fa742146a156f1"
+        },
+        {
+          "path": "Source/Features/Annotations/Models/Annotation.xcstrings",
+          "sha256": "1dfe01236dca2623e014985336eb27bea9cacc2962fdb26c98218887ffd3a049",
+          "bound_to": "d4c7315653fb5b187c31e61616fa742146a156f1"
+        },
+        {
+          "path": "Source/Features/Annotations/Database/AnnotationStore.swift",
+          "sha256": "ab7bf992319ce811e0b6729e8efa0982d63eab4f16eafb941430643d73afb292",
+          "bound_to": "d4c7315653fb5b187c31e61616fa742146a156f1"
+        },
+        {
+          "path": "Tests/AnnotationTagDeleteIndices/Cases.swift",
+          "sha256": "5e1a33700780db73090bfd4016c15c5ca9fa14759e2f8515cd9ea6a58cf1c0a5",
+          "bound_to": "same frozen fixture"
+        },
+        {
+          "path": "Tests/AnnotationTagDeleteIndices/MetadataBoundary.swift",
+          "sha256": "87d1b0eea2ce4ec160dda7965db372e65fdbb30fe446d7ce3cc61179a8653bf2",
+          "bound_to": "same frozen fixture"
+        },
+        {
+          "path": "Tests/AnnotationTagDeleteIndices/OutlineAPIBoundary.swift",
+          "sha256": "aec475d8a3cf71b73902ee7f56705033c4b61401fe7067ef9b88db6bb95f3f36",
+          "bound_to": "same frozen fixture"
+        },
+        {
+          "path": "Tests/AnnotationTagDeleteIndices/run.py",
+          "sha256": "73b91beff84ab90e89b3cd2a4e3824702576d302203087105fa051cf79b0c328",
+          "bound_to": "same frozen fixture"
+        }
+      ],
+      "exact_members": 9,
+      "generated_shells_reconstructed": [
+        "OriginalTagSanitizer.swift",
+        "OriginalDefaults.swift",
+        "OriginalRemovingHarakat.swift",
+        "OriginalRemovalConsumer.swift"
+      ],
+      "generated_files": [
+        {
+          "path": "OriginalDefaults.swift",
+          "sha256": "9245c7d389ea2f3902d4330bb251eb86ec9cd8bbe0cc58a4f9dfe3561ce058bd",
+          "bytes": 1508
+        },
+        {
+          "path": "OriginalRemovalConsumer.swift",
+          "sha256": "8d418dc8359206b1183eb83f307f74c3cbfe0595c32f6732fc0bb79a94827f3f",
+          "bytes": 934
+        },
+        {
+          "path": "OriginalRemovingHarakat.swift",
+          "sha256": "8378437328db251b7ac9f6d5315abedf7298d480331556f4cb9c866cc87a2230",
+          "bytes": 147
+        },
+        {
+          "path": "OriginalTagSanitizer.swift",
+          "sha256": "a064a4dd6ec3f5d6d45214fe59aebc00bfe5fd8602f7bc6c229fc708959b0151",
+          "bytes": 817
+        },
+        {
+          "path": "symbols/GeneratedStringSymbols_Annotation.swift",
+          "sha256": "596a7af3bb0020797b3a1dcf8b2ec478feeea74888df617371c45bdeb5d55d0b",
+          "bytes": 12025
+        }
+      ],
+      "actual_compile_input_count": 20,
+      "whole_original_compile_inputs": 12,
+      "diagnostics_empty": true
+    },
+    "candidate01": {
+      "result": {
+        "phase": "candidate01",
+        "symbols_exit": 0,
+        "compile_exit": 0,
+        "runtime_exit": 0,
+        "wrapper_exit": 0,
+        "passed": 306,
+        "failed": 0,
+        "expected_check_count": 306,
+        "setup_errors": [],
+        "inputs_unchanged": true,
+        "finished_at": "2026-12-04T14:16:49.722554+00:00",
+        "manifest_sha256": "f6b6843700d1ec8f30a01e0cba6c1d903a543fbbfb78dbd4e7083083cd703267"
+      },
+      "result_sha256": "abea5afcd965237aa3494f381b8f553401000299fc5a913bea56d6f41c233185",
+      "cases_sha256": "72191a3c45c1ecff8817b7590862b2cc17665e31965e1f41bb9e437bee13dde5",
+      "manifest_sha256": "f6b6843700d1ec8f30a01e0cba6c1d903a543fbbfb78dbd4e7083083cd703267",
+      "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+      "fit_at": "2026-12-04T14:16:40.922024+00:00",
+      "available_pages_bytes": 4265148416,
+      "pressure": {
+        "exit": 0,
+        "out": "1",
+        "err": ""
+      },
+      "wrapper_returncode": 0,
+      "own_after": [],
+      "inputs": [
+        {
+          "path": "Source/Features/Annotations/Database/AnnotationTreeBuilder.swift",
+          "sha256": "de5174027b0961dd0636bbee8c8c4c338706c61c1ac120cb7ea354bf7ac63bbd",
+          "bound_to": "exact candidate working source"
+        },
+        {
+          "path": "Source/Features/Annotations/Models/AnnotationNode.swift",
+          "sha256": "c27ace715087039f77265ea395f04fe041ce80dd87a283282cd0ad5f898b124f",
+          "bound_to": "exact candidate working source"
+        },
+        {
+          "path": "Source/Features/Annotations/Models/Annotation.swift",
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7",
+          "bound_to": "exact candidate working source"
+        },
+        {
+          "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+          "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+          "bound_to": "exact candidate working source"
+        },
+        {
+          "path": "Source/Features/Library/Models/BooksData.swift",
+          "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea",
+          "bound_to": "exact candidate working source"
+        },
+        {
+          "path": "Source/Features/Annotations/Models/AnnotationSortOption.swift",
+          "sha256": "85a4ca3f8d64598d27e291302bae29c24e4f76b838625bdf1e272ca78355d453",
+          "bound_to": "exact candidate working source"
+        },
+        {
+          "path": "Source/Features/Annotations/Models/AnnotationChangeTypes.swift",
+          "sha256": "50b4f7de8063055ba59ca8dbf1bb626916d013485186adadfdc67dde5a9fdb1b",
+          "bound_to": "exact candidate working source"
+        },
+        {
+          "path": "Source/Features/Annotations/Models/AnnotationEvent.swift",
+          "sha256": "72fb388dc624aa7981c80a23cfc6e0201b28582a19cf7d809e1f4a57e9beeeaa",
+          "bound_to": "exact candidate working source"
+        },
+        {
+          "path": "Source/Extensions/RandomAccessCollection+Insertion.swift",
+          "sha256": "e5a73928963a786431498b3e4f3ac212b128480e19d5be1ce721cf85f701263b",
+          "bound_to": "exact candidate working source"
+        },
+        {
+          "path": "Source/Core/TextProcessing/String+Arabic.swift",
+          "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9",
+          "bound_to": "exact candidate working source"
+        },
+        {
+          "path": "Source/Core/TextProcessing/String+ArabicDigits.swift",
+          "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363",
+          "bound_to": "exact candidate working source"
+        },
+        {
+          "path": "Source/Core/TextProcessing/StringInterner.swift",
+          "sha256": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935",
+          "bound_to": "exact candidate working source"
+        },
+        {
+          "path": "Source/Features/Annotations/Database/AnnotationRepository.swift",
+          "sha256": "b742fb2ed7efae06fdc62c4e2a75ad7a0cca89f1c1f412bc369ec6f9b64a1d54",
+          "bound_to": "exact candidate working source"
+        },
+        {
+          "path": "Source/Core/Configuration/UserDefaults.swift",
+          "sha256": "309e7e43cc304cfa64f53d76f791056de447319d02bd45ceb7af66a10c509311",
+          "bound_to": "exact candidate working source"
+        },
+        {
+          "path": "Source/Features/Annotations/ViewModel/AnnotationViewModel.swift",
+          "sha256": "d798201565959f6007e7b36085ed520ec1de9248a6b39d807dbcee0d9f1e7d72",
+          "bound_to": "exact candidate working source"
+        },
+        {
+          "path": "Source/Core/TextProcessing/String+TextCleaning.swift",
+          "sha256": "dcbe10e5674006c54848a3275a710a3f74a95d946cfb2b160ee6330c6b5f604d",
+          "bound_to": "exact candidate working source"
+        },
+        {
+          "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDataSource.swift",
+          "sha256": "6aadc7d1f2e5b097f2bfe7991e79bb6474682205f5546de0634c34a7ba3b55cc",
+          "bound_to": "exact candidate working source"
+        },
+        {
+          "path": "Source/Features/Annotations/Models/Annotation.xcstrings",
+          "sha256": "1dfe01236dca2623e014985336eb27bea9cacc2962fdb26c98218887ffd3a049",
+          "bound_to": "exact candidate working source"
+        },
+        {
+          "path": "Source/Features/Annotations/Database/AnnotationStore.swift",
+          "sha256": "ab7bf992319ce811e0b6729e8efa0982d63eab4f16eafb941430643d73afb292",
+          "bound_to": "exact candidate working source"
+        },
+        {
+          "path": "Tests/AnnotationTagDeleteIndices/Cases.swift",
+          "sha256": "5e1a33700780db73090bfd4016c15c5ca9fa14759e2f8515cd9ea6a58cf1c0a5",
+          "bound_to": "same frozen fixture"
+        },
+        {
+          "path": "Tests/AnnotationTagDeleteIndices/MetadataBoundary.swift",
+          "sha256": "87d1b0eea2ce4ec160dda7965db372e65fdbb30fe446d7ce3cc61179a8653bf2",
+          "bound_to": "same frozen fixture"
+        },
+        {
+          "path": "Tests/AnnotationTagDeleteIndices/OutlineAPIBoundary.swift",
+          "sha256": "aec475d8a3cf71b73902ee7f56705033c4b61401fe7067ef9b88db6bb95f3f36",
+          "bound_to": "same frozen fixture"
+        },
+        {
+          "path": "Tests/AnnotationTagDeleteIndices/run.py",
+          "sha256": "73b91beff84ab90e89b3cd2a4e3824702576d302203087105fa051cf79b0c328",
+          "bound_to": "same frozen fixture"
+        }
+      ],
+      "exact_members": 9,
+      "generated_shells_reconstructed": [
+        "OriginalTagSanitizer.swift",
+        "OriginalDefaults.swift",
+        "OriginalRemovingHarakat.swift",
+        "OriginalRemovalConsumer.swift"
+      ],
+      "generated_files": [
+        {
+          "path": "OriginalDefaults.swift",
+          "sha256": "9245c7d389ea2f3902d4330bb251eb86ec9cd8bbe0cc58a4f9dfe3561ce058bd",
+          "bytes": 1508
+        },
+        {
+          "path": "OriginalRemovalConsumer.swift",
+          "sha256": "8d418dc8359206b1183eb83f307f74c3cbfe0595c32f6732fc0bb79a94827f3f",
+          "bytes": 934
+        },
+        {
+          "path": "OriginalRemovingHarakat.swift",
+          "sha256": "8378437328db251b7ac9f6d5315abedf7298d480331556f4cb9c866cc87a2230",
+          "bytes": 147
+        },
+        {
+          "path": "OriginalTagSanitizer.swift",
+          "sha256": "a064a4dd6ec3f5d6d45214fe59aebc00bfe5fd8602f7bc6c229fc708959b0151",
+          "bytes": 817
+        },
+        {
+          "path": "symbols/GeneratedStringSymbols_Annotation.swift",
+          "sha256": "596a7af3bb0020797b3a1dcf8b2ec478feeea74888df617371c45bdeb5d55d0b",
+          "bytes": 12025
+        }
+      ],
+      "actual_compile_input_count": 20,
+      "whole_original_compile_inputs": 12,
+      "diagnostics_empty": true
+    }
+  },
+  "toolchain": {
+    "swiftc": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    "compiler_sha256": "84b410d8143298f90ab0b721d488dab90e2fdbf23577ae6186162832a1155cb7",
+    "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+    "xcode": "Xcode 27.0\nBuild version 27A266a",
+    "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+    "host": "macOS-27.0-arm64-arm-64bit",
+    "target": "arm64-apple-macos15.0",
+    "jobs": 1
+  },
+  "same_host": true,
+  "same_306_unique_component_assertions": true,
+  "setup_errors_separate": true,
+  "changed_inputs": [
+    "Source/Features/Annotations/Database/AnnotationTreeBuilder.swift"
+  ],
+  "unchanged_inputs": 22,
+  "same_generated_files": true,
+  "baseline_failed_checks": [
+    {
+      "detail": "received [0, 0], expected root [0, 1]",
+      "name": "adjacent two emptied roots: all removal indices use pre-delete positions",
+      "passed": false
+    },
+    {
+      "detail": "",
+      "name": "adjacent two emptied roots: consumer IndexSets equal original positions",
+      "passed": false
+    },
+    {
+      "detail": "",
+      "name": "adjacent two emptied roots: Foundation consumer projection matches remaining model",
+      "passed": false
+    },
+    {
+      "detail": "received [0, 0, 0], expected root [0, 1, 2]",
+      "name": "three emptied roots: all removal indices use pre-delete positions",
+      "passed": false
+    },
+    {
+      "detail": "",
+      "name": "three emptied roots: consumer IndexSets equal original positions",
+      "passed": false
+    },
+    {
+      "detail": "",
+      "name": "three emptied roots: Foundation consumer projection matches remaining model",
+      "passed": false
+    },
+    {
+      "detail": "received [0, 2, 2], expected root [0, 3, 4]",
+      "name": "nonadjacent emptied roots: all removal indices use pre-delete positions",
+      "passed": false
+    },
+    {
+      "detail": "",
+      "name": "nonadjacent emptied roots: consumer IndexSets equal original positions",
+      "passed": false
+    },
+    {
+      "detail": "",
+      "name": "nonadjacent emptied roots: Foundation consumer projection matches remaining model",
+      "passed": false
+    },
+    {
+      "detail": "received [0, 1, 1], expected root [0, 2]",
+      "name": "mixed root and child removals: all removal indices use pre-delete positions",
+      "passed": false
+    },
+    {
+      "detail": "",
+      "name": "mixed root and child removals: consumer IndexSets equal original positions",
+      "passed": false
+    },
+    {
+      "detail": "",
+      "name": "mixed root and child removals: Foundation consumer projection matches remaining model",
+      "passed": false
+    },
+    {
+      "detail": "received [0, 0], expected root [0, 1]",
+      "name": "original sanitizer deduplicates tags: all removal indices use pre-delete positions",
+      "passed": false
+    },
+    {
+      "detail": "",
+      "name": "original sanitizer deduplicates tags: consumer IndexSets equal original positions",
+      "passed": false
+    },
+    {
+      "detail": "",
+      "name": "original sanitizer deduplicates tags: Foundation consumer projection matches remaining model",
+      "passed": false
+    },
+    {
+      "detail": "received [0, 0], expected root [0, 1]",
+      "name": "deleted event without annotation payload: all removal indices use pre-delete positions",
+      "passed": false
+    },
+    {
+      "detail": "",
+      "name": "deleted event without annotation payload: consumer IndexSets equal original positions",
+      "passed": false
+    },
+    {
+      "detail": "",
+      "name": "deleted event without annotation payload: Foundation consumer projection matches remaining model",
+      "passed": false
+    },
+    {
+      "detail": "received [0, 0], expected root [0, 1]",
+      "name": "true tag named Untagged retained separately: all removal indices use pre-delete positions",
+      "passed": false
+    },
+    {
+      "detail": "",
+      "name": "true tag named Untagged retained separately: consumer IndexSets equal original positions",
+      "passed": false
+    },
+    {
+      "detail": "",
+      "name": "true tag named Untagged retained separately: Foundation consumer projection matches remaining model",
+      "passed": false
+    },
+    {
+      "detail": "received [0, 2, 2], expected root [0, 3, 4]",
+      "name": "descending root order: all removal indices use pre-delete positions",
+      "passed": false
+    },
+    {
+      "detail": "",
+      "name": "descending root order: consumer IndexSets equal original positions",
+      "passed": false
+    },
+    {
+      "detail": "",
+      "name": "descending root order: Foundation consumer projection matches remaining model",
+      "passed": false
+    },
+    {
+      "detail": "received [0, 2, 2], expected root [0, 3, 4]",
+      "name": "createdAt sorting keeps original indices: all removal indices use pre-delete positions",
+      "passed": false
+    },
+    {
+      "detail": "",
+      "name": "createdAt sorting keeps original indices: consumer IndexSets equal original positions",
+      "passed": false
+    },
+    {
+      "detail": "",
+      "name": "createdAt sorting keeps original indices: Foundation consumer projection matches remaining model",
+      "passed": false
+    }
+  ],
+  "boundary": {
+    "actual": "Whole original builder, queue, Combine event/diff and value/source closure; exact original removal consumer body invokes actual Foundation IndexSet and the AppKit override recorder. Independent pre-delete identity array removes IndexSet via real NSMutableArray.",
+    "ports": "Original Store event/read and library metadata are explicitly memory-only. NSOutlineView.removeItems records without super; no window, mounted UI, rendered transaction or HID. Pure sanitizer/defaults/normalizer members are extracted verbatim, no repository or database execution.",
+    "sorting_controls": "Descending/context/createdAt controls select existing original sort settings; existing tag-root title order is preserved, not asserted to reverse.",
+    "not_claimed": [
+      "DB/store persistence",
+      "annotation import",
+      "CloudKit",
+      "rendered UI",
+      "application",
+      "SDK",
+      "device/release acceptance"
+    ]
+  },
+  "native_rerun_for_qualification": false
+}

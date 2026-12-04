@@ -617,7 +617,7 @@ final class AnnotationTreeBuilder: @unchecked Sendable {
 
     private func removeAnnotationFromTagTree(id: Int64, root: AnnotationNode) -> TagUpdateDiff {
         var removedEntries: [TagUpdateDiff.RemovedEntry] = []
-        for tagNode in root.children {
+        for tagNode in root.children.reversed() {
             if let entry = removeAnnotationFromTagNode(id: id, tagNode: tagNode, root: root) {
                 removedEntries.append(entry)
             }
