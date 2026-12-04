@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-04T13:09:04.725883+00:00",
+  "whole_staged_diff_check": {
+    "exit": 2,
+    "stdout": "Tests/HQ/search/CommandPaletteRecentsRefreshTests.py:611: new blank line at EOF.\n",
+    "stderr": ""
+  },
+  "all_non_runner_paths_diff_check": {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "classification": "One trailing blank line at EOF in the new frozen Python runner. Product and all other publication paths are whitespace-clean. Preserve byte-identical tested runner and report diagnostic; no whole-tree PASS claim.",
+  "frozen_runner_sha256": "211ab1a4e31cb56b2aedc36d41300d2cc023914c41db06793934c33776afeb3e"
+}

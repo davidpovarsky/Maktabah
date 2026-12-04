@@ -113,6 +113,9 @@ public struct CommandPaletteView: View {
         .onChange(of: commands) { _, _ in
             selection.update(rows: makeRows(), keepingSelection: true)
         }
+        .onChange(of: recents.ids) { _, _ in
+            selection.update(rows: makeRows(), keepingSelection: true)
+        }
         #if os(macOS)
         .onExitCommand { if isActive { onDismiss() } }
         #endif
