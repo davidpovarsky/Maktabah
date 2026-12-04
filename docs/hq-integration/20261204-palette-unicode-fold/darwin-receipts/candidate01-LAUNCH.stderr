@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/Users/m1/builds/Maktabah-1637bf846161-palette-unicode-29cba681/candidate01-source/Tests/HQ/search/CommandPaletteUnicodeFoldTests.py", line 271, in <module>
+    sys.exit(main())
+  File "/Users/m1/builds/Maktabah-1637bf846161-palette-unicode-29cba681/candidate01-source/Tests/HQ/search/CommandPaletteUnicodeFoldTests.py", line 236, in main
+    commands["version"] = record_command(out, "version", [args.swiftc, "--version"], 20)
+  File "/Users/m1/builds/Maktabah-1637bf846161-palette-unicode-29cba681/candidate01-source/Tests/HQ/search/CommandPaletteUnicodeFoldTests.py", line 191, in record_command
+    p = subprocess.run(argv, capture_output=True, timeout=timeout)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 505, in run
+    with Popen(*popenargs, **kwargs) as process:
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 951, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1754, in _execute_child
+    self.pid = _posixsubprocess.fork_exec(
+BlockingIOError: [Errno 35] Resource temporarily unavailable

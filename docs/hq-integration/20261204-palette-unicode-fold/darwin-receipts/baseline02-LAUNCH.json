@@ -1,0 +1,19 @@
+{
+  "utc": "2026-12-04T09:58:01.418461+00:00",
+  "argv": [
+    "python3",
+    "/Users/m1/builds/Maktabah-1637bf846161-palette-unicode-29cba681/baseline02-source/Tests/HQ/search/CommandPaletteUnicodeFoldTests.py",
+    "--source-root",
+    "/Users/m1/builds/Maktabah-1637bf846161-palette-unicode-29cba681/baseline02-source",
+    "--output",
+    "/Users/m1/builds/Maktabah-1637bf846161-palette-unicode-29cba681/baseline02",
+    "--swiftc",
+    "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+  ],
+  "exit": 1,
+  "seconds": 0.159365042,
+  "stdout": "",
+  "stderr": "SyntaxError: Non-UTF-8 code starting with '\\xd7' in file /Users/m1/builds/Maktabah-1637bf846161-palette-unicode-29cba681/baseline02-source/Tests/HQ/search/CommandPaletteUnicodeFoldTests.py on line 23, but no encoding declared; see http://python.org/dev/peps/pep-0263/ for details\n",
+  "result": null,
+  "ownProcessesAfter": []
+}

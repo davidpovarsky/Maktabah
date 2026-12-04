@@ -1,0 +1,30 @@
+{
+  "kind": "PRECOMPILER_INFRASTRUCTURE_FAILURE",
+  "noCandidateValidationCredit": true,
+  "actualSourceSHA256": "3fd65eeb1a5f3b8d2006467d30e520646884f56721a855407162fe592d959471",
+  "rawOuterExec": {
+    "ok": true,
+    "output": "Traceback (most recent call last):\n  File \"<string>\", line 31, in <module>\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 424, in check_output\n    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 505, in run\n    with Popen(*popenargs, **kwargs) as process:\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 951, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 1754, in _execute_child\n    self.pid = _posixsubprocess.fork_exec(\nBlockingIOError: [Errno 35] Resource temporarily unavailable",
+    "duration": 26.78,
+    "returncode": 1
+  },
+  "readOnlyPythonRecovery": {
+    "ok": false,
+    "error": "spawn_failed",
+    "message": "The agent could not start the process ([Errno 35] Resource temporarily unavailable), so nothing ran. If the reason is 'Too many open files', the agent process is out of file descriptors: restart it from the host (it can't restart itself in that state).",
+    "details": {
+      "op": "exec",
+      "reason": "[Errno 35] Resource temporarily unavailable"
+    },
+    "hub_request_id": "hreq_cb412a8943c74231"
+  },
+  "resultRead": {
+    "ok": false,
+    "error": "not_found",
+    "message": "path does not exist: '/Users/m1/builds/Maktabah-1637bf846161-palette-unicode-29cba681/candidate01/RESULT.json'",
+    "details": {},
+    "hub_request_id": "hreq_1a1951e55f394233"
+  },
+  "fact": "Runner exited before spawning swiftc --version; subsequent wrapper ps also failed with Errno35. RESULT absent; no compile/runtime result.",
+  "processAfter": "UNKNOWN; no inferred clean process snapshot"
+}

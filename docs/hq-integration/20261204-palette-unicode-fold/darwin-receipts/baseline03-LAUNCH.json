@@ -1,0 +1,104 @@
+{
+  "utc": "2026-12-04T10:00:47.182095+00:00",
+  "argv": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "/Users/m1/builds/Maktabah-1637bf846161-palette-unicode-29cba681/baseline03-source/Tests/HQ/search/CommandPaletteUnicodeFoldTests.py",
+    "--source-root",
+    "/Users/m1/builds/Maktabah-1637bf846161-palette-unicode-29cba681/baseline03-source",
+    "--output",
+    "/Users/m1/builds/Maktabah-1637bf846161-palette-unicode-29cba681/baseline03",
+    "--swiftc",
+    "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+  ],
+  "exit": 1,
+  "seconds": 6.549069834,
+  "stdout": "{\"output\": \"/Users/m1/builds/Maktabah-1637bf846161-palette-unicode-29cba681/baseline03\", \"exit\": 1, \"passed\": 48, \"failed\": 40, \"inputsUnchanged\": true}\n",
+  "stderr": "",
+  "result": {
+    "utc": "2026-12-04T10:00:46.823291+00:00",
+    "commands": {
+      "version": {
+        "argv": [
+          "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+          "--version"
+        ],
+        "exitCode": 0,
+        "seconds": 0.2078515,
+        "stdoutBytes": 98,
+        "stderrBytes": 30,
+        "stdoutSHA256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83",
+        "stderrSHA256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+      },
+      "sdk": {
+        "argv": [
+          "xcrun",
+          "--sdk",
+          "macosx",
+          "--show-sdk-path"
+        ],
+        "exitCode": 0,
+        "seconds": 0.005700334000000001,
+        "stdoutBytes": 99,
+        "stderrBytes": 0,
+        "stdoutSHA256": "7da0fd6d11521838939c36a6c45bfaeb893ecd0f8db281f9093f2c93af465ed1",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compile": {
+        "argv": [
+          "/usr/bin/nice",
+          "-n",
+          "10",
+          "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+          "-j",
+          "1",
+          "-swift-version",
+          "6",
+          "-parse-as-library",
+          "-module-name",
+          "OTZPaletteUnicodeProbe",
+          "-target",
+          "arm64-apple-macos14.0",
+          "-sdk",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+          "-module-cache-path",
+          "/Users/m1/builds/Maktabah-1637bf846161-palette-unicode-29cba681/baseline03/module-cache",
+          "/Users/m1/builds/Maktabah-1637bf846161-palette-unicode-29cba681/baseline03/inputs/FuzzyMatcher.swift",
+          "/Users/m1/builds/Maktabah-1637bf846161-palette-unicode-29cba681/baseline03/inputs/Command.swift",
+          "/Users/m1/builds/Maktabah-1637bf846161-palette-unicode-29cba681/baseline03/inputs/CommandShortcut.swift",
+          "/Users/m1/builds/Maktabah-1637bf846161-palette-unicode-29cba681/baseline03/inputs/CommandPaletteResults.swift",
+          "/Users/m1/builds/Maktabah-1637bf846161-palette-unicode-29cba681/baseline03/inputs/PaletteComponents.swift",
+          "/Users/m1/builds/Maktabah-1637bf846161-palette-unicode-29cba681/baseline03/inputs/Probe.swift",
+          "-o",
+          "/Users/m1/builds/Maktabah-1637bf846161-palette-unicode-29cba681/baseline03/PaletteUnicodeProbe"
+        ],
+        "exitCode": 0,
+        "seconds": 5.717278875,
+        "stdoutBytes": 0,
+        "stderrBytes": 0,
+        "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "runtime": {
+        "argv": [
+          "/Users/m1/builds/Maktabah-1637bf846161-palette-unicode-29cba681/baseline03/PaletteUnicodeProbe",
+          "/Users/m1/builds/Maktabah-1637bf846161-palette-unicode-29cba681/baseline03/CASES.json"
+        ],
+        "exitCode": 1,
+        "seconds": 0.22248104200000007,
+        "stdoutBytes": 3593,
+        "stderrBytes": 0,
+        "stdoutSHA256": "f9ffdef2f4addbe725f8bae6c342b621926f8cef9c07f8a63509830972b05d93",
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "wrapperExitCode": 1,
+    "inputsUnchanged": true,
+    "swiftcPath": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    "swiftcSHA256": "84b410d8143298f90ab0b721d488dab90e2fdbf23577ae6186162832a1155cb7",
+    "sourceCount": 5,
+    "passed": 48,
+    "failed": 40,
+    "boundary": "No app, view lifecycle, UI window, engine, database, corpus or native producer execution."
+  },
+  "ownProcessesAfter": []
+}

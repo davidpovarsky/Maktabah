@@ -1,0 +1,57 @@
+{
+  "classification": "VENDORED_UPSTREAM",
+  "baselineCommit": "1637bf846161338fdc45763baccae101ffc10d1d",
+  "originalMatcherBlob": "dc1f772c7a17529e0092d487bbf47e639631aed6",
+  "originalMatcherSHA256": "e1f0531cdc193206982dba04da92af4e9ce43274b3d9255084aa370f34a298cc",
+  "candidateMatcherBlob": "44b4910585936b818796f07e55f4f9018944b684",
+  "candidateMatcherSHA256": "3fd65eeb1a5f3b8d2006467d30e520646884f56721a855407162fe592d959471",
+  "maintainedVendor": {
+    "repository": "halilozel1903/CommandPalette",
+    "ref": "9ed36f80b81783433d3e5cc5e75987f71d71bd53",
+    "path": "Sources/CommandPalette/Search/FuzzyMatcher.swift",
+    "byteIdenticalToBaseline": true
+  },
+  "downstreamIntroduction": "2a46d52c90ff983cf9112fdc9e799ad4aba1b67e",
+  "maintainedApplicationUpstream": {
+    "repository": "bismillah-100/Maktabah",
+    "ref": "4203de5fd77beb119e5826e039be1a61325f7be0",
+    "tree": "84297735aae2abc831755c3bac57987ff07668a3",
+    "completeRecursiveTreeEntries": 711,
+    "truncated": false,
+    "commandPalettePathPresent": false
+  },
+  "licenseAndNotice": {
+    "unchanged": true,
+    "blob": "6d61ecc6aa074c0766ee470d46d567619b5f8256",
+    "license": "MIT",
+    "copyright": "Halil Özel 2026"
+  },
+  "ownership": {
+    "rootAllocationAsana": "1221162353598122",
+    "workerClaimStory": "1221162299315837",
+    "claimTask": "1220036884173010",
+    "conversation": "conv-29cba681280745669204bb615df8dbb9",
+    "rawReceipt": "/mnt/development/projects/evidence/otz-completion-palette-unicode-fold-20261204/OWNERSHIP-20261204T093810.json",
+    "rawReceiptSHA256": "d8b0e8058506cf316b88b2a1137e4c4b6e3d1b7d9dcb0e2af5bc7f25f93fb5b5",
+    "rawBytes": 325797,
+    "locations": 214,
+    "absentLinkedLocations": 29,
+    "indexedMatcherCopies": 163,
+    "physicalMatcherCopies": 23,
+    "allObservedMatcherBlobs": "dc1f772c7a17529e0092d487bbf47e639631aed6",
+    "metadataExceptions": 18,
+    "exceptionsPolicy": "Explicit original-owner scopes and physical absence reconciled; incomplete metadata not classified as vacancy. Original FINAL01/PRO02/PRO03 lanes remain protected.",
+    "rootFreshnessJoinedAt": "2026-12-04T09:45Z",
+    "siblingNoOverlap": true,
+    "scanCompletion": "Same timed-out read-only scanner completed at09:38:10; complete artifact recovered and scanner absence verified09:39:07; no repeated scan inferred."
+  },
+  "unchangedContracts": [
+    "DP and Weight body",
+    "original fold and exact/prefix calculation",
+    "original range merger",
+    "original subsequence and word-boundary helpers",
+    "four original dependency files",
+    "existing licenses/notices and package metadata"
+  ],
+  "boundary": "Minimal original matcher fix; no engine/store/network/manifest/native producer takeover."
+}

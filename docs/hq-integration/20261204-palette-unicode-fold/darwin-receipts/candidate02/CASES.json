@@ -1,0 +1,2281 @@
+{
+  "checks" : [
+    {
+      "expected" : "ss",
+      "name" : "foundation_fold.sharp_s",
+      "observed" : "ss",
+      "passed" : true
+    },
+    {
+      "expected" : "ss",
+      "name" : "foundation_fold.capital_sharp_s",
+      "observed" : "ss",
+      "passed" : true
+    },
+    {
+      "expected" : "ffi",
+      "name" : "foundation_fold.ffi_ligature",
+      "observed" : "ffi",
+      "passed" : true
+    },
+    {
+      "expected" : "e",
+      "name" : "foundation_fold.accented_e",
+      "observed" : "e",
+      "passed" : true
+    },
+    {
+      "expected" : "كِ",
+      "name" : "foundation_fold.arabic_mark_retained",
+      "observed" : "كِ",
+      "passed" : true
+    },
+    {
+      "expected" : [
+        [
+          0,
+          1
+        ]
+      ],
+      "name" : "expansion.sharp_s_candidate.ranges",
+      "observed" : [
+        [
+          0,
+          1
+        ]
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        195,
+        159
+      ],
+      "name" : "expansion.sharp_s_candidate.original_utf8",
+      "observed" : [
+        195,
+        159
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        [
+          0,
+          1
+        ]
+      ],
+      "name" : "expansion.sharp_s_candidate.renderer_ranges",
+      "observed" : [
+        [
+          0,
+          1
+        ]
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        [
+          0,
+          2
+        ]
+      ],
+      "name" : "expansion.sharp_s_query.ranges",
+      "observed" : [
+        [
+          0,
+          2
+        ]
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        115,
+        115
+      ],
+      "name" : "expansion.sharp_s_query.original_utf8",
+      "observed" : [
+        115,
+        115
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        [
+          0,
+          2
+        ]
+      ],
+      "name" : "expansion.sharp_s_query.renderer_ranges",
+      "observed" : [
+        [
+          0,
+          2
+        ]
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        [
+          0,
+          6
+        ]
+      ],
+      "name" : "expansion.street_candidate.ranges",
+      "observed" : [
+        [
+          0,
+          6
+        ]
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        83,
+        116,
+        114,
+        97,
+        195,
+        159,
+        101
+      ],
+      "name" : "expansion.street_candidate.original_utf8",
+      "observed" : [
+        83,
+        116,
+        114,
+        97,
+        195,
+        159,
+        101
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        [
+          0,
+          6
+        ]
+      ],
+      "name" : "expansion.street_candidate.renderer_ranges",
+      "observed" : [
+        [
+          0,
+          6
+        ]
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        [
+          0,
+          7
+        ]
+      ],
+      "name" : "expansion.street_query.ranges",
+      "observed" : [
+        [
+          0,
+          7
+        ]
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        83,
+        84,
+        82,
+        65,
+        83,
+        83,
+        69
+      ],
+      "name" : "expansion.street_query.original_utf8",
+      "observed" : [
+        83,
+        84,
+        82,
+        65,
+        83,
+        83,
+        69
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        [
+          0,
+          7
+        ]
+      ],
+      "name" : "expansion.street_query.renderer_ranges",
+      "observed" : [
+        [
+          0,
+          7
+        ]
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        [
+          0,
+          4
+        ]
+      ],
+      "name" : "expansion.office_candidate.ranges",
+      "observed" : [
+        [
+          0,
+          4
+        ]
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        111,
+        239,
+        172,
+        131,
+        99,
+        101
+      ],
+      "name" : "expansion.office_candidate.original_utf8",
+      "observed" : [
+        111,
+        239,
+        172,
+        131,
+        99,
+        101
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        [
+          0,
+          4
+        ]
+      ],
+      "name" : "expansion.office_candidate.renderer_ranges",
+      "observed" : [
+        [
+          0,
+          4
+        ]
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        [
+          0,
+          6
+        ]
+      ],
+      "name" : "expansion.office_query.ranges",
+      "observed" : [
+        [
+          0,
+          6
+        ]
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        111,
+        102,
+        102,
+        105,
+        99,
+        101
+      ],
+      "name" : "expansion.office_query.original_utf8",
+      "observed" : [
+        111,
+        102,
+        102,
+        105,
+        99,
+        101
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        [
+          0,
+          6
+        ]
+      ],
+      "name" : "expansion.office_query.renderer_ranges",
+      "observed" : [
+        [
+          0,
+          6
+        ]
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        [
+          0,
+          1
+        ]
+      ],
+      "name" : "expansion.ffi_candidate.ranges",
+      "observed" : [
+        [
+          0,
+          1
+        ]
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        239,
+        172,
+        131
+      ],
+      "name" : "expansion.ffi_candidate.original_utf8",
+      "observed" : [
+        239,
+        172,
+        131
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        [
+          0,
+          1
+        ]
+      ],
+      "name" : "expansion.ffi_candidate.renderer_ranges",
+      "observed" : [
+        [
+          0,
+          1
+        ]
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        [
+          0,
+          3
+        ]
+      ],
+      "name" : "expansion.ffi_query.ranges",
+      "observed" : [
+        [
+          0,
+          3
+        ]
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        102,
+        102,
+        105
+      ],
+      "name" : "expansion.ffi_query.original_utf8",
+      "observed" : [
+        102,
+        102,
+        105
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        [
+          0,
+          3
+        ]
+      ],
+      "name" : "expansion.ffi_query.renderer_ranges",
+      "observed" : [
+        [
+          0,
+          3
+        ]
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "name" : "expansion.noncontiguous_original_offsets.ranges",
+      "observed" : [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        239,
+        172,
+        131,
+        32,
+        83,
+        116,
+        114,
+        97,
+        195,
+        159,
+        101
+      ],
+      "name" : "expansion.noncontiguous_original_offsets.original_utf8",
+      "observed" : [
+        239,
+        172,
+        131,
+        32,
+        83,
+        116,
+        114,
+        97,
+        195,
+        159,
+        101
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "name" : "expansion.noncontiguous_original_offsets.renderer_ranges",
+      "observed" : [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        [
+          1,
+          3
+        ]
+      ],
+      "name" : "expansion.adjacent_after_expansion.ranges",
+      "observed" : [
+        [
+          1,
+          3
+        ]
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        65,
+        195,
+        159,
+        66
+      ],
+      "name" : "expansion.adjacent_after_expansion.original_utf8",
+      "observed" : [
+        65,
+        195,
+        159,
+        66
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        [
+          1,
+          3
+        ]
+      ],
+      "name" : "expansion.adjacent_after_expansion.renderer_ranges",
+      "observed" : [
+        [
+          1,
+          3
+        ]
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        [
+          0,
+          2
+        ]
+      ],
+      "name" : "expansion.adjacent_before_expansion.ranges",
+      "observed" : [
+        [
+          0,
+          2
+        ]
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        65,
+        195,
+        159
+      ],
+      "name" : "expansion.adjacent_before_expansion.original_utf8",
+      "observed" : [
+        65,
+        195,
+        159
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        [
+          0,
+          2
+        ]
+      ],
+      "name" : "expansion.adjacent_before_expansion.renderer_ranges",
+      "observed" : [
+        [
+          0,
+          2
+        ]
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        [
+          1,
+          4
+        ]
+      ],
+      "name" : "expansion.query_expansion_in_context.ranges",
+      "observed" : [
+        [
+          1,
+          4
+        ]
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        65,
+        83,
+        83,
+        66
+      ],
+      "name" : "expansion.query_expansion_in_context.original_utf8",
+      "observed" : [
+        65,
+        83,
+        83,
+        66
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        [
+          1,
+          4
+        ]
+      ],
+      "name" : "expansion.query_expansion_in_context.renderer_ranges",
+      "observed" : [
+        [
+          1,
+          4
+        ]
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        [
+          6,
+          7
+        ]
+      ],
+      "name" : "expansion.emoji_prefix.ranges",
+      "observed" : [
+        [
+          6,
+          7
+        ]
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        240,
+        159,
+        147,
+        154,
+        32,
+        83,
+        116,
+        114,
+        97,
+        195,
+        159,
+        101
+      ],
+      "name" : "expansion.emoji_prefix.original_utf8",
+      "observed" : [
+        240,
+        159,
+        147,
+        154,
+        32,
+        83,
+        116,
+        114,
+        97,
+        195,
+        159,
+        101
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        [
+          6,
+          7
+        ]
+      ],
+      "name" : "expansion.emoji_prefix.renderer_ranges",
+      "observed" : [
+        [
+          6,
+          7
+        ]
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        [
+          3,
+          4
+        ]
+      ],
+      "name" : "expansion.emoji_grapheme_prefix.ranges",
+      "observed" : [
+        [
+          3,
+          4
+        ]
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        240,
+        159,
+        145,
+        169,
+        240,
+        159,
+        143,
+        189,
+        226,
+        128,
+        141,
+        240,
+        159,
+        146,
+        187,
+        32,
+        111,
+        239,
+        172,
+        131,
+        99,
+        101
+      ],
+      "name" : "expansion.emoji_grapheme_prefix.original_utf8",
+      "observed" : [
+        240,
+        159,
+        145,
+        169,
+        240,
+        159,
+        143,
+        189,
+        226,
+        128,
+        141,
+        240,
+        159,
+        146,
+        187,
+        32,
+        111,
+        239,
+        172,
+        131,
+        99,
+        101
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        [
+          3,
+          4
+        ]
+      ],
+      "name" : "expansion.emoji_grapheme_prefix.renderer_ranges",
+      "observed" : [
+        [
+          3,
+          4
+        ]
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        [
+          0,
+          2
+        ]
+      ],
+      "name" : "expansion.decomposed_prefix.ranges",
+      "observed" : [
+        [
+          0,
+          2
+        ]
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        101,
+        204,
+        129,
+        195,
+        159
+      ],
+      "name" : "expansion.decomposed_prefix.original_utf8",
+      "observed" : [
+        101,
+        204,
+        129,
+        195,
+        159
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        [
+          0,
+          2
+        ]
+      ],
+      "name" : "expansion.decomposed_prefix.renderer_ranges",
+      "observed" : [
+        [
+          0,
+          2
+        ]
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        [
+          11,
+          12
+        ]
+      ],
+      "name" : "expansion.hebrew_prefix.ranges",
+      "observed" : [
+        [
+          11,
+          12
+        ]
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        215,
+        145,
+        215,
+        168,
+        215,
+        144,
+        215,
+        169,
+        215,
+        153,
+        215,
+        170,
+        32,
+        83,
+        116,
+        114,
+        97,
+        195,
+        159,
+        101
+      ],
+      "name" : "expansion.hebrew_prefix.original_utf8",
+      "observed" : [
+        215,
+        145,
+        215,
+        168,
+        215,
+        144,
+        215,
+        169,
+        215,
+        153,
+        215,
+        170,
+        32,
+        83,
+        116,
+        114,
+        97,
+        195,
+        159,
+        101
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        [
+          11,
+          12
+        ]
+      ],
+      "name" : "expansion.hebrew_prefix.renderer_ranges",
+      "observed" : [
+        [
+          11,
+          12
+        ]
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        [
+          6,
+          7
+        ]
+      ],
+      "name" : "expansion.arabic_prefix.ranges",
+      "observed" : [
+        [
+          6,
+          7
+        ]
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        217,
+        131,
+        216,
+        170,
+        216,
+        167,
+        216,
+        168,
+        32,
+        111,
+        239,
+        172,
+        131,
+        99,
+        101
+      ],
+      "name" : "expansion.arabic_prefix.original_utf8",
+      "observed" : [
+        217,
+        131,
+        216,
+        170,
+        216,
+        167,
+        216,
+        168,
+        32,
+        111,
+        239,
+        172,
+        131,
+        99,
+        101
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        [
+          6,
+          7
+        ]
+      ],
+      "name" : "expansion.arabic_prefix.renderer_ranges",
+      "observed" : [
+        [
+          6,
+          7
+        ]
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        [
+          0,
+          2
+        ]
+      ],
+      "name" : "expansion.two_expansions.ranges",
+      "observed" : [
+        [
+          0,
+          2
+        ]
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        195,
+        159,
+        239,
+        172,
+        131
+      ],
+      "name" : "expansion.two_expansions.original_utf8",
+      "observed" : [
+        195,
+        159,
+        239,
+        172,
+        131
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        [
+          0,
+          2
+        ]
+      ],
+      "name" : "expansion.two_expansions.renderer_ranges",
+      "observed" : [
+        [
+          0,
+          2
+        ]
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : {
+        "ranges" : [
+
+        ],
+        "score" : 0,
+        "utf8" : [
+          65,
+          110,
+          121,
+          32,
+          98,
+          111,
+          111,
+          107
+        ]
+      },
+      "name" : "unchanged.empty_query",
+      "observed" : {
+        "ranges" : [
+
+        ],
+        "score" : 0,
+        "utf8" : [
+          65,
+          110,
+          121,
+          32,
+          98,
+          111,
+          111,
+          107
+        ]
+      },
+      "passed" : true
+    },
+    {
+      "expected" : {
+        "ranges" : [
+
+        ],
+        "score" : 0,
+        "utf8" : [
+          65,
+          110,
+          121,
+          32,
+          98,
+          111,
+          111,
+          107
+        ]
+      },
+      "name" : "unchanged.spaces_only",
+      "observed" : {
+        "ranges" : [
+
+        ],
+        "score" : 0,
+        "utf8" : [
+          65,
+          110,
+          121,
+          32,
+          98,
+          111,
+          111,
+          107
+        ]
+      },
+      "passed" : true
+    },
+    {
+      "expected" : {
+        "ranges" : [
+          [
+            0,
+            4
+          ]
+        ],
+        "score" : 305,
+        "utf8" : [
+          66,
+          111,
+          108,
+          100
+        ]
+      },
+      "name" : "unchanged.ascii_exact",
+      "observed" : {
+        "ranges" : [
+          [
+            0,
+            4
+          ]
+        ],
+        "score" : 305,
+        "utf8" : [
+          66,
+          111,
+          108,
+          100
+        ]
+      },
+      "passed" : true
+    },
+    {
+      "expected" : {
+        "ranges" : [
+          [
+            0,
+            4
+          ]
+        ],
+        "score" : 255,
+        "utf8" : [
+          66,
+          111,
+          108,
+          100,
+          32,
+          73,
+          116,
+          97,
+          108,
+          105,
+          99
+        ]
+      },
+      "name" : "unchanged.ascii_prefix",
+      "observed" : {
+        "ranges" : [
+          [
+            0,
+            4
+          ]
+        ],
+        "score" : 255,
+        "utf8" : [
+          66,
+          111,
+          108,
+          100,
+          32,
+          73,
+          116,
+          97,
+          108,
+          105,
+          99
+        ]
+      },
+      "passed" : true
+    },
+    {
+      "expected" : {
+        "ranges" : [
+          [
+            0,
+            1
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "score" : 98,
+        "utf8" : [
+          78,
+          101,
+          119,
+          32,
+          78,
+          111,
+          116,
+          101
+        ]
+      },
+      "name" : "unchanged.word_initials",
+      "observed" : {
+        "ranges" : [
+          [
+            0,
+            1
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "score" : 98,
+        "utf8" : [
+          78,
+          101,
+          119,
+          32,
+          78,
+          111,
+          116,
+          101
+        ]
+      },
+      "passed" : true
+    },
+    {
+      "expected" : {
+        "ranges" : [
+          [
+            7,
+            11
+          ]
+        ],
+        "score" : 183,
+        "utf8" : [
+          82,
+          101,
+          110,
+          97,
+          109,
+          101,
+          32,
+          78,
+          111,
+          116,
+          101
+        ]
+      },
+      "name" : "unchanged.later_word",
+      "observed" : {
+        "ranges" : [
+          [
+            7,
+            11
+          ]
+        ],
+        "score" : 183,
+        "utf8" : [
+          82,
+          101,
+          110,
+          97,
+          109,
+          101,
+          32,
+          78,
+          111,
+          116,
+          101
+        ]
+      },
+      "passed" : true
+    },
+    {
+      "expected" : {
+        "ranges" : [
+          [
+            0,
+            1
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "score" : 85,
+        "utf8" : [
+          116,
+          97,
+          98,
+          108,
+          101,
+          86,
+          105,
+          101,
+          119
+        ]
+      },
+      "name" : "unchanged.camel_case",
+      "observed" : {
+        "ranges" : [
+          [
+            0,
+            1
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "score" : 85,
+        "utf8" : [
+          116,
+          97,
+          98,
+          108,
+          101,
+          86,
+          105,
+          101,
+          119
+        ]
+      },
+      "passed" : true
+    },
+    {
+      "expected" : {
+        "ranges" : [
+          [
+            0,
+            4
+          ]
+        ],
+        "score" : 255,
+        "utf8" : [
+          67,
+          97,
+          102,
+          195,
+          169,
+          32,
+          82,
+          101,
+          99,
+          105,
+          112,
+          101,
+          115
+        ]
+      },
+      "name" : "unchanged.diacritic_prefix",
+      "observed" : {
+        "ranges" : [
+          [
+            0,
+            4
+          ]
+        ],
+        "score" : 255,
+        "utf8" : [
+          67,
+          97,
+          102,
+          195,
+          169,
+          32,
+          82,
+          101,
+          99,
+          105,
+          112,
+          101,
+          115
+        ]
+      },
+      "passed" : true
+    },
+    {
+      "expected" : {
+        "ranges" : [
+          [
+            0,
+            4
+          ]
+        ],
+        "score" : 305,
+        "utf8" : [
+          215,
+          170,
+          215,
+          149,
+          215,
+          168,
+          215,
+          148
+        ]
+      },
+      "name" : "unchanged.hebrew",
+      "observed" : {
+        "ranges" : [
+          [
+            0,
+            4
+          ]
+        ],
+        "score" : 305,
+        "utf8" : [
+          215,
+          170,
+          215,
+          149,
+          215,
+          168,
+          215,
+          148
+        ]
+      },
+      "passed" : true
+    },
+    {
+      "expected" : {
+        "ranges" : [
+          [
+            0,
+            4
+          ]
+        ],
+        "score" : 305,
+        "utf8" : [
+          217,
+          131,
+          217,
+          144,
+          216,
+          170,
+          217,
+          142,
+          216,
+          167,
+          216,
+          168
+        ]
+      },
+      "name" : "unchanged.arabic_marks",
+      "observed" : {
+        "ranges" : [
+          [
+            0,
+            4
+          ]
+        ],
+        "score" : 305,
+        "utf8" : [
+          217,
+          131,
+          217,
+          144,
+          216,
+          170,
+          217,
+          142,
+          216,
+          167,
+          216,
+          168
+        ]
+      },
+      "passed" : true
+    },
+    {
+      "expected" : {
+        "ranges" : [
+          [
+            0,
+            1
+          ]
+        ],
+        "score" : 161,
+        "utf8" : [
+          240,
+          159,
+          145,
+          169,
+          240,
+          159,
+          143,
+          189,
+          226,
+          128,
+          141,
+          240,
+          159,
+          146,
+          187
+        ]
+      },
+      "name" : "unchanged.emoji_grapheme",
+      "observed" : {
+        "ranges" : [
+          [
+            0,
+            1
+          ]
+        ],
+        "score" : 161,
+        "utf8" : [
+          240,
+          159,
+          145,
+          169,
+          240,
+          159,
+          143,
+          189,
+          226,
+          128,
+          141,
+          240,
+          159,
+          146,
+          187
+        ]
+      },
+      "passed" : true
+    },
+    {
+      "expected" : {
+        "ranges" : [
+          [
+            0,
+            4
+          ]
+        ],
+        "score" : 305,
+        "utf8" : [
+          239,
+          188,
+          163,
+          239,
+          189,
+          129,
+          239,
+          189,
+          134,
+          195,
+          169
+        ]
+      },
+      "name" : "unchanged.full_width",
+      "observed" : {
+        "ranges" : [
+          [
+            0,
+            4
+          ]
+        ],
+        "score" : 305,
+        "utf8" : [
+          239,
+          188,
+          163,
+          239,
+          189,
+          129,
+          239,
+          189,
+          134,
+          195,
+          169
+        ]
+      },
+      "passed" : true
+    },
+    {
+      "expected" : {
+        "ranges" : [
+          [
+            0,
+            4
+          ]
+        ],
+        "score" : 305,
+        "utf8" : [
+          99,
+          97,
+          102,
+          101,
+          204,
+          129
+        ]
+      },
+      "name" : "unchanged.canonical_combining",
+      "observed" : {
+        "ranges" : [
+          [
+            0,
+            4
+          ]
+        ],
+        "score" : 305,
+        "utf8" : [
+          99,
+          97,
+          102,
+          101,
+          204,
+          129
+        ]
+      },
+      "passed" : true
+    },
+    {
+      "expected" : {
+        "ranges" : [
+          [
+            0,
+            1
+          ]
+        ],
+        "score" : 161,
+        "utf8" : [
+          204,
+          129
+        ]
+      },
+      "name" : "unchanged.standalone_mark",
+      "observed" : {
+        "ranges" : [
+          [
+            0,
+            1
+          ]
+        ],
+        "score" : 161,
+        "utf8" : [
+          204,
+          129
+        ]
+      },
+      "passed" : true
+    },
+    {
+      "expected" : {
+        "ranges" : [
+          [
+            0,
+            2
+          ]
+        ],
+        "score" : 209,
+        "utf8" : [
+          115,
+          115
+        ]
+      },
+      "name" : "unchanged.ordinary_double_s",
+      "observed" : {
+        "ranges" : [
+          [
+            0,
+            2
+          ]
+        ],
+        "score" : 209,
+        "utf8" : [
+          115,
+          115
+        ]
+      },
+      "passed" : true
+    },
+    {
+      "expected" : {
+        "ranges" : [
+          [
+            0,
+            3
+          ]
+        ],
+        "score" : 257,
+        "utf8" : [
+          102,
+          102,
+          105
+        ]
+      },
+      "name" : "unchanged.ordinary_ffi",
+      "observed" : {
+        "ranges" : [
+          [
+            0,
+            3
+          ]
+        ],
+        "score" : 257,
+        "utf8" : [
+          102,
+          102,
+          105
+        ]
+      },
+      "passed" : true
+    },
+    {
+      "expected" : "no match",
+      "name" : "negative.cannot_reuse_expansion",
+      "observed" : "no match",
+      "passed" : true
+    },
+    {
+      "expected" : "no match",
+      "name" : "negative.out_of_order_expansion",
+      "observed" : "no match",
+      "passed" : true
+    },
+    {
+      "expected" : "no match",
+      "name" : "negative.absent_after_expansion",
+      "observed" : "no match",
+      "passed" : true
+    },
+    {
+      "expected" : "no match",
+      "name" : "negative.missing_original_letter",
+      "observed" : "no match",
+      "passed" : true
+    },
+    {
+      "expected" : "no match",
+      "name" : "negative.ordinary_missing_letter",
+      "observed" : "no match",
+      "passed" : true
+    },
+    {
+      "expected" : "no match",
+      "name" : "negative.standalone_mark_not_empty_query",
+      "observed" : "no match",
+      "passed" : true
+    },
+    {
+      "expected" : "no match",
+      "name" : "negative.different_emoji",
+      "observed" : "no match",
+      "passed" : true
+    },
+    {
+      "expected" : "no match",
+      "name" : "negative.hebrew_out_of_order",
+      "observed" : "no match",
+      "passed" : true
+    },
+    {
+      "expected" : "no match",
+      "name" : "negative.arabic_unequal_marks",
+      "observed" : "no match",
+      "passed" : true
+    },
+    {
+      "expected" : [
+        "book:street",
+        "book:keyword"
+      ],
+      "name" : "original_results.match_membership",
+      "observed" : [
+        "book:street",
+        "book:keyword"
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        "header:section:Books",
+        "section:Books\/book:street",
+        "section:Books\/book:keyword"
+      ],
+      "name" : "original_results.stable_row_ids",
+      "observed" : [
+        "header:section:Books",
+        "section:Books\/book:street",
+        "section:Books\/book:keyword"
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : [
+        [
+          0,
+          6
+        ]
+      ],
+      "name" : "original_results.title_highlight",
+      "observed" : [
+        [
+          0,
+          6
+        ]
+      ],
+      "passed" : true
+    },
+    {
+      "expected" : "same original keyword score \/ 2; no title highlight",
+      "name" : "original_results.keyword_half_score_no_highlight",
+      "observed" : {
+        "ranges" : [
+
+        ],
+        "score" : 199,
+        "sourceScore" : 399
+      },
+      "passed" : true
+    }
+  ],
+  "failed" : 0,
+  "foundationFolds" : [
+    {
+      "folded" : "ss",
+      "name" : "sharp_s",
+      "original" : "ß"
+    },
+    {
+      "folded" : "ss",
+      "name" : "capital_sharp_s",
+      "original" : "ẞ"
+    },
+    {
+      "folded" : "ffi",
+      "name" : "ffi_ligature",
+      "original" : "ﬃ"
+    },
+    {
+      "folded" : "e",
+      "name" : "accented_e",
+      "original" : "É"
+    },
+    {
+      "folded" : "كِ",
+      "name" : "arabic_mark_retained",
+      "original" : "كِ"
+    }
+  ],
+  "locale" : "en_FR",
+  "observations" : [
+    {
+      "candidate" : "ß",
+      "name" : "sharp_s_candidate",
+      "query" : "ss",
+      "ranges" : [
+        [
+          0,
+          1
+        ]
+      ],
+      "score" : 209
+    },
+    {
+      "candidate" : "ss",
+      "name" : "sharp_s_query",
+      "query" : "ß",
+      "ranges" : [
+        [
+          0,
+          2
+        ]
+      ],
+      "score" : 209
+    },
+    {
+      "candidate" : "Straße",
+      "name" : "street_candidate",
+      "query" : "STRASSE",
+      "ranges" : [
+        [
+          0,
+          6
+        ]
+      ],
+      "score" : 449
+    },
+    {
+      "candidate" : "STRASSE",
+      "name" : "street_query",
+      "query" : "Straße",
+      "ranges" : [
+        [
+          0,
+          7
+        ]
+      ],
+      "score" : 449
+    },
+    {
+      "candidate" : "oﬃce",
+      "name" : "office_candidate",
+      "query" : "office",
+      "ranges" : [
+        [
+          0,
+          4
+        ]
+      ],
+      "score" : 401
+    },
+    {
+      "candidate" : "office",
+      "name" : "office_query",
+      "query" : "oﬃce",
+      "ranges" : [
+        [
+          0,
+          6
+        ]
+      ],
+      "score" : 401
+    },
+    {
+      "candidate" : "ﬃ",
+      "name" : "ffi_candidate",
+      "query" : "ffi",
+      "ranges" : [
+        [
+          0,
+          1
+        ]
+      ],
+      "score" : 257
+    },
+    {
+      "candidate" : "ffi",
+      "name" : "ffi_query",
+      "query" : "ﬃ",
+      "ranges" : [
+        [
+          0,
+          3
+        ]
+      ],
+      "score" : 257
+    },
+    {
+      "candidate" : "ﬃ Straße",
+      "name" : "noncontiguous_original_offsets",
+      "query" : "ffis",
+      "ranges" : [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "score" : 200
+    },
+    {
+      "candidate" : "AßB",
+      "name" : "adjacent_after_expansion",
+      "query" : "ssb",
+      "ranges" : [
+        [
+          1,
+          3
+        ]
+      ],
+      "score" : 131
+    },
+    {
+      "candidate" : "Aß",
+      "name" : "adjacent_before_expansion",
+      "query" : "ass",
+      "ranges" : [
+        [
+          0,
+          2
+        ]
+      ],
+      "score" : 257
+    },
+    {
+      "candidate" : "ASSB",
+      "name" : "query_expansion_in_context",
+      "query" : "ßb",
+      "ranges" : [
+        [
+          1,
+          4
+        ]
+      ],
+      "score" : 111
+    },
+    {
+      "candidate" : "📚 Straße",
+      "name" : "emoji_prefix",
+      "query" : "ss",
+      "ranges" : [
+        [
+          6,
+          7
+        ]
+      ],
+      "score" : 58
+    },
+    {
+      "candidate" : "👩🏽‍💻 oﬃce",
+      "name" : "emoji_grapheme_prefix",
+      "query" : "ffi",
+      "ranges" : [
+        [
+          3,
+          4
+        ]
+      ],
+      "score" : 109
+    },
+    {
+      "candidate" : "éß",
+      "name" : "decomposed_prefix",
+      "query" : "ess",
+      "ranges" : [
+        [
+          0,
+          2
+        ]
+      ],
+      "score" : 257
+    },
+    {
+      "candidate" : "בראשית Straße",
+      "name" : "hebrew_prefix",
+      "query" : "ss",
+      "ranges" : [
+        [
+          11,
+          12
+        ]
+      ],
+      "score" : 54
+    },
+    {
+      "candidate" : "كتاب oﬃce",
+      "name" : "arabic_prefix",
+      "query" : "ffi",
+      "ranges" : [
+        [
+          6,
+          7
+        ]
+      ],
+      "score" : 106
+    },
+    {
+      "candidate" : "ßﬃ",
+      "name" : "two_expansions",
+      "query" : "ssffi",
+      "ranges" : [
+        [
+          0,
+          2
+        ]
+      ],
+      "score" : 353
+    },
+    {
+      "candidate" : "Any book",
+      "name" : "empty_query",
+      "query" : "",
+      "ranges" : [
+
+      ],
+      "score" : 0
+    },
+    {
+      "candidate" : "Any book",
+      "name" : "spaces_only",
+      "query" : "   ",
+      "ranges" : [
+
+      ],
+      "score" : 0
+    },
+    {
+      "candidate" : "Bold",
+      "name" : "ascii_exact",
+      "query" : "bold",
+      "ranges" : [
+        [
+          0,
+          4
+        ]
+      ],
+      "score" : 305
+    },
+    {
+      "candidate" : "Bold Italic",
+      "name" : "ascii_prefix",
+      "query" : "bold",
+      "ranges" : [
+        [
+          0,
+          4
+        ]
+      ],
+      "score" : 255
+    },
+    {
+      "candidate" : "New Note",
+      "name" : "word_initials",
+      "query" : "nn",
+      "ranges" : [
+        [
+          0,
+          1
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "score" : 98
+    },
+    {
+      "candidate" : "Rename Note",
+      "name" : "later_word",
+      "query" : "note",
+      "ranges" : [
+        [
+          7,
+          11
+        ]
+      ],
+      "score" : 183
+    },
+    {
+      "candidate" : "tableView",
+      "name" : "camel_case",
+      "query" : "tv",
+      "ranges" : [
+        [
+          0,
+          1
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "score" : 85
+    },
+    {
+      "candidate" : "Café Recipes",
+      "name" : "diacritic_prefix",
+      "query" : "cafe",
+      "ranges" : [
+        [
+          0,
+          4
+        ]
+      ],
+      "score" : 255
+    },
+    {
+      "candidate" : "תורה",
+      "name" : "hebrew",
+      "query" : "תורה",
+      "ranges" : [
+        [
+          0,
+          4
+        ]
+      ],
+      "score" : 305
+    },
+    {
+      "candidate" : "كِتَاب",
+      "name" : "arabic_marks",
+      "query" : "كِتَاب",
+      "ranges" : [
+        [
+          0,
+          4
+        ]
+      ],
+      "score" : 305
+    },
+    {
+      "candidate" : "👩🏽‍💻",
+      "name" : "emoji_grapheme",
+      "query" : "👩🏽‍💻",
+      "ranges" : [
+        [
+          0,
+          1
+        ]
+      ],
+      "score" : 161
+    },
+    {
+      "candidate" : "Ｃａｆé",
+      "name" : "full_width",
+      "query" : "cafe",
+      "ranges" : [
+        [
+          0,
+          4
+        ]
+      ],
+      "score" : 305
+    },
+    {
+      "candidate" : "café",
+      "name" : "canonical_combining",
+      "query" : "cafe",
+      "ranges" : [
+        [
+          0,
+          4
+        ]
+      ],
+      "score" : 305
+    },
+    {
+      "candidate" : "́",
+      "name" : "standalone_mark",
+      "query" : "́",
+      "ranges" : [
+        [
+          0,
+          1
+        ]
+      ],
+      "score" : 161
+    },
+    {
+      "candidate" : "ss",
+      "name" : "ordinary_double_s",
+      "query" : "ss",
+      "ranges" : [
+        [
+          0,
+          2
+        ]
+      ],
+      "score" : 209
+    },
+    {
+      "candidate" : "ffi",
+      "name" : "ordinary_ffi",
+      "query" : "ffi",
+      "ranges" : [
+        [
+          0,
+          3
+        ]
+      ],
+      "score" : 257
+    }
+  ],
+  "passed" : 88,
+  "scope" : "Five complete original source files. Headless matcher, original sections\/rows and attributed renderer only. No View lifecycle, UIKit\/AppKit window, app, engine, corpus, database, or native producer execution."
+}
