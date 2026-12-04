@@ -1,5 +1,8 @@
 import CryptoKit
 import Foundation
+import Dispatch
+import SQLite3
+import TorahInspectorCore
 import UIKit
 import XCTest
 @testable import Maktabah
@@ -190,6 +193,487 @@ final class SystemIntegrationRuntimeInputTests: XCTestCase {
             try retain(result, directory: directory)
             throw error
         }
+    }
+
+    /// These focused methods execute the actual App bridge and original Core
+    /// against the already selected production pair. They create no corpus,
+    /// installer, alternate reader or index, and never change source files.
+    func testCoreAdmittedOriginalBridgeReadAndPublicationFence() async throws {
+        let input = try await managedBridgeInput()
+        let bridge = OtzariaMaktabahBridge.shared
+        let legacy = ManagedBridgeBorrow()
+        try bridge.withDatabase { legacy.observed = $0 }
+        let generation = bridge.generationSnapshot()
+        let observed = ManagedBridgeBorrow()
+        let result = try await bridge.withManagedCorpusRead(access: input.access,
+            expected: input.snapshot, selection: input.selection, generation: generation) { _, _ in
+                let count = try bridge.withDatabase { database in
+                    XCTAssertNil(legacy.observed, "The legacy URL-only handle was not closed before Core read")
+                    XCTAssertEqual(sqlite3_db_readonly(database.dbPointer, "main"), 1)
+                    observed.observed = database
+                    return try XCTUnwrap(database.fetch(query: "SELECT COUNT(*) FROM book") {
+                        $0.int(at: 0)
+                    }.first)
+                }
+                XCTAssertGreaterThan(count, 0)
+                do {
+                    _ = try bridge.withManagedCorpusTransition(expected: input.selection) { _ in
+                        XCTFail("Publication entered while the original Core read was reserved")
+                    }
+                    XCTFail("The publication reservation was not refused")
+                } catch { XCTAssertTrue(error is CancellationError) }
+                do {
+                    try bridge.withClosedCorpusRecovery {
+                        XCTFail("Recovery entered while the original Core read was reserved")
+                    }
+                    XCTFail("The recovery reservation was not refused")
+                } catch { XCTAssertTrue(error is CancellationError) }
+                return count
+            }
+        XCTAssertGreaterThan(result.value, 0)
+        XCTAssertNil(observed.observed, "An admitted SQLite handle escaped the original Core callback")
+        XCTAssertEqual(input.selection, OtzariaDatabaseAccessController.shared.selectionObservation())
+    }
+
+    func testCoreAdmittedOriginalBridgeErrorDrainsBorrowedHandle() async throws {
+        try await checkManagedBridgeBorrowDrain(cancel: false)
+    }
+
+    func testCoreAdmittedOriginalBridgeCancellationDrainsBorrowedHandle() async throws {
+        try await checkManagedBridgeBorrowDrain(cancel: true)
+    }
+
+    func testCoreAdmittedOriginalBridgeResetDrainsBorrowedHandle() async throws {
+        try await checkManagedBridgeBorrowDrain(cancel: false, resetDuringDrain: true)
+    }
+
+    func testCoreAdmittedOriginalBridgeDrainsEarlierLegacyBorrow() async throws {
+        let input = try await managedBridgeInput()
+        let bridge = OtzariaMaktabahBridge.shared
+        let borrow = ManagedBridgeBorrow()
+        borrow.retained = try bridge.withDatabase { $0 }
+        borrow.observed = borrow.retained
+        // Exercise a borrower retired by an EARLIER reset, not only the
+        // currently cached connection at reservation time.
+        bridge.resetConnection()
+        _ = try bridge.openIfNeeded()
+        let generation = bridge.generationSnapshot()
+        let enteredEarly = expectation(description: "Core callback entered before legacy handle closed")
+        enteredEarly.isInverted = true
+        let pending = Task { @MainActor () -> Result<Int, Error> in
+            do {
+                let result = try await bridge.withManagedCorpusRead(access: input.access,
+                    expected: input.snapshot, selection: input.selection, generation: generation) { _, _ in
+                        if borrow.mustRemainPending { enteredEarly.fulfill() }
+                        XCTAssertNil(borrow.observed)
+                        return try bridge.withDatabase { database in
+                            try XCTUnwrap(database.fetch(query: "SELECT COUNT(*) FROM book") { $0.int(at: 0) }.first)
+                        }
+                    }
+                return .success(result.value)
+            } catch { return .failure(error) }
+        }
+        defer { borrow.retained = nil; pending.cancel() }
+        try await waitForBridgeRetirement(of: generation)
+        await fulfillment(of: [enteredEarly], timeout: 0.1)
+        XCTAssertNotNil(borrow.observed)
+        // No Core SH is acquired until the previous connection really closes.
+        XCTAssertEqual(try ITorahStorageLock.tryWithLock(
+            name: "database-mutation-\(input.snapshot.paths.profileID)") { true }, true)
+        borrow.mustRemainPending = false
+        borrow.retained = nil
+        switch await pending.value {
+        case .success(let count): XCTAssertGreaterThan(count, 0)
+        case .failure(let error): XCTFail("Original admitted read failed: \(error)")
+        }
+        XCTAssertNil(borrow.observed)
+        try await bridge.waitForManagedCorpusRead()
+        XCTAssertEqual(input.selection, OtzariaDatabaseAccessController.shared.selectionObservation())
+    }
+
+    func testCoreAdmittedOriginalBridgeCoreFailureReleasesReservation() async throws {
+        let input = try await managedBridgeInput()
+        let bridge = OtzariaMaktabahBridge.shared
+        let missingRoot = FileManager.default.temporaryDirectory
+            .appendingPathComponent("otzaria-core-missing-\(UUID().uuidString)", isDirectory: true)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: missingRoot.path))
+        let paths = try TorahCorpusPaths(rootURL: missingRoot,
+            profileID: input.snapshot.paths.profileID, profileVersion: input.snapshot.paths.profileVersion)
+        // The same original Core factory and file-lease implementation fail
+        // before callback admission. No fake lease or corpus is supplied.
+        let unavailable = MaktabahTorahCorpusAccess.access(paths: paths)
+        do {
+            _ = try await bridge.withManagedCorpusRead(access: unavailable,
+                expected: input.snapshot, selection: input.selection,
+                generation: bridge.generationSnapshot()) { _, _ in
+                    XCTFail("A missing original Core source reached the database callback")
+                    return 0
+                }
+            XCTFail("The original Core file-lease failure did not propagate")
+        } catch {
+            XCTAssertEqual(error as? TorahCorpusAccessError, .appGroupUnavailable)
+        }
+        try await bridge.waitForManagedCorpusRead()
+        XCTAssertTrue(try bridge.restoreDatabaseIfPossible())
+        XCTAssertFalse(FileManager.default.fileExists(atPath: missingRoot.path))
+        XCTAssertEqual(input.selection, OtzariaDatabaseAccessController.shared.selectionObservation())
+    }
+
+    func testCoreAdmittedOriginalEarlyRejectionRetiresBeforeLeaseRelease() async throws {
+        let input = try await managedBridgeInput()
+        let bridge = OtzariaMaktabahBridge.shared
+        let borrow = ManagedBridgeBorrow()
+        borrow.retained = try bridge.withDatabase { $0 }
+        borrow.observed = borrow.retained
+        let generation = bridge.generationSnapshot()
+        let retirement = ManagedBridgeRetirementProbe()
+        let body = ManagedBridgeRetirementProbe()
+        let pending = Task { @MainActor () -> Result<Int, Error> in
+            do {
+                let result = try await bridge.withManagedCorpusRead(access: input.access,
+                    expected: input.snapshot, selection: input.selection, generation: generation,
+                    retirePreparedResources: {
+                        // This hook can run only after ORIGINAL Core admits
+                        // its actual callback. The consumer body below must
+                        // not have run, and the original EX must still fail.
+                        XCTAssertEqual(body.calls, 0)
+                        do {
+                            XCTAssertNil(try ITorahStorageLock.tryWithLock(
+                                name: "database-mutation-\(input.snapshot.paths.profileID)") { true })
+                        } catch { XCTFail("Original EX probe failed: \(error)") }
+                        retirement.mark()
+                    }) { _, _ in
+                        body.mark()
+                        XCTFail("A reset reservation reached the consumer body")
+                        return 0
+                    }
+                return .success(result.value)
+            } catch { return .failure(error) }
+        }
+        defer { borrow.retained = nil; pending.cancel() }
+        // The genuine earlier loan holds the normal reservation before SH.
+        // Reset only the original process-local bridge while it is waiting;
+        // no file, manifest, selection or Core snapshot is fabricated/changed.
+        try await waitForBridgeRetirement(of: generation)
+        XCTAssertNotNil(borrow.observed)
+        XCTAssertEqual(retirement.calls, 0)
+        XCTAssertEqual(body.calls, 0)
+        XCTAssertEqual(try ITorahStorageLock.tryWithLock(
+            name: "database-mutation-\(input.snapshot.paths.profileID)") { true }, true)
+        bridge.resetConnection()
+        borrow.retained = nil
+        switch await pending.value {
+        case .success: XCTFail("The stale reserved generation was accepted")
+        case .failure(let error): XCTAssertTrue(error is CancellationError)
+        }
+        XCTAssertNil(borrow.observed)
+        XCTAssertEqual(body.calls, 0)
+        XCTAssertEqual(retirement.calls, 1, "Core callback retirement was skipped or repeated")
+        try await bridge.waitForManagedCorpusRead()
+        XCTAssertEqual(try ITorahStorageLock.tryWithLock(
+            name: "database-mutation-\(input.snapshot.paths.profileID)") { true }, true)
+        let after = try await input.access.withSnapshot { $0 }
+        XCTAssertEqual(after.paths, input.snapshot.paths)
+        XCTAssertEqual(after.generation, input.snapshot.generation)
+        XCTAssertEqual(input.selection, OtzariaDatabaseAccessController.shared.selectionObservation())
+    }
+
+    func testCoreScopedOriginalZayitProviderBetweenVisiblePages() async throws {
+        continueAfterFailure = false
+        let input = try await managedBridgeInput()
+        let sceneDeadline = ContinuousClock.now.advanced(by: .seconds(120))
+        while !originalSceneReady() && ContinuousClock.now < sceneDeadline {
+            try await Task.sleep(for: .milliseconds(50))
+        }
+        func currentMountedOwner() throws -> iOSNavigationManager {
+            let contexts = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+                .flatMap(\.windows).compactMap { MaktabahSystemMenuRegistry.context(in: $0) }
+                .filter { $0.source()?.owner() != nil }
+            try require(contexts.count == 1, "Require exactly one real mounted original search scene")
+            let context = try XCTUnwrap(contexts.first)
+            let source = try XCTUnwrap(context.source())
+            return try XCTUnwrap(source.owner())
+        }
+        let manager = try currentMountedOwner()
+        try require(BackendCoordinator.shared.activeBackendID == .otzaria,
+                    "Require the original selected Otzaria backend")
+        let search = manager.unifiedSearchSession
+        let zayit = search.zayitSession
+        let model = zayit.model
+        let query = ProcessInfo.processInfo.environment["SYSTEM_SURFACE_ZAYIT_QUERY"] ?? "ישראל"
+        try require(!query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+                    "Require a genuine production query with more than one page")
+        search.scope = .zayit
+        search.selectedBookIds = []
+        search.query = query
+        model.matchMode = .exact
+        search.runSearch()
+        defer { search.cancelSearch() }
+        try await waitForOriginalZayitVisiblePage(search, moreThan: 0)
+        XCTAssertTrue(try currentMountedOwner() === manager)
+        try require(search.hasMore && model.hasMore,
+                    "The actual production query must expose a genuine next page")
+        let firstVisible = search.results.map(\.id)
+        let firstOriginal = model.hits.map(\.id)
+        let originalQuery = model.query
+        let filterEncoder = JSONEncoder()
+        filterEncoder.outputFormatting = [.sortedKeys]
+        let originalFilters = try filterEncoder.encode(model.filters)
+        let originalTotal = model.totalHits
+        let submission = search.submissionRevision
+        let pagination = search.paginationRevision
+
+        // Use the SAME controller backing the actual visible first page.
+        // This is its original provider-facing method under a real Core
+        // callback, not a replacement registry/engine or a supplied response.
+        try await zayit.prepareTorahProvider(databaseURL: input.snapshot.paths.databaseURL,
+                                           expected: input.snapshot)
+        XCTAssertTrue(try currentMountedOwner() === manager)
+        let providerPage = try await input.access.withSnapshot { snapshot in
+            guard snapshot.paths == input.snapshot.paths,
+                  snapshot.generation == input.snapshot.generation else { throw CancellationError() }
+            let page = try await zayit.searchTorahProvider(query: query, offset: 0, limit: 3,
+                                                          snapshot: snapshot)
+            XCTAssertFalse(page.hits.isEmpty)
+            XCTAssertNil(try ITorahStorageLock.tryWithLock(
+                name: "database-mutation-\(snapshot.paths.profileID)") { true })
+            return page
+        }
+        XCTAssertFalse(providerPage.hits.isEmpty)
+        XCTAssertTrue(try currentMountedOwner() === manager)
+        XCTAssertTrue(manager.unifiedSearchSession === search && search.zayitSession === zayit)
+        XCTAssertEqual(search.results.map(\.id), firstVisible)
+        XCTAssertEqual(model.hits.map(\.id), firstOriginal)
+        XCTAssertEqual(model.query, originalQuery)
+        XCTAssertEqual(try filterEncoder.encode(model.filters), originalFilters)
+        XCTAssertEqual(model.totalHits, originalTotal)
+        XCTAssertEqual(search.query, query)
+        XCTAssertEqual(search.submissionRevision, submission)
+        XCTAssertEqual(search.paginationRevision, pagination)
+        XCTAssertTrue(model.configured && model.hasMore && search.hasMore)
+
+        // The ordinary visible continuation must still use its original
+        // cursor and mapper after the provider has closed the same engine.
+        search.loadNextPage()
+        try await waitForOriginalZayitVisiblePage(search, moreThan: firstVisible.count)
+        XCTAssertEqual(search.paginationRevision, pagination + 1)
+        XCTAssertEqual(search.submissionRevision, submission)
+        XCTAssertEqual(Array(search.results.prefix(firstVisible.count)).map(\.id), firstVisible)
+        XCTAssertEqual(Array(model.hits.prefix(firstOriginal.count)).map(\.id), firstOriginal)
+        XCTAssertGreaterThan(model.hits.count, firstOriginal.count)
+        XCTAssertNil(search.errorMessage)
+        XCTAssertNil(model.errorMessage)
+        XCTAssertTrue(try currentMountedOwner() === manager)
+        XCTAssertTrue(manager.unifiedSearchSession === search && search.zayitSession === zayit)
+        XCTAssertEqual(input.selection, OtzariaDatabaseAccessController.shared.selectionObservation())
+    }
+
+    private func waitForOriginalZayitVisiblePage(_ search: UnifiedSearchSessionController,
+                                               moreThan count: Int) async throws {
+        let deadline = ContinuousClock.now.advanced(by: .seconds(120))
+        while ContinuousClock.now < deadline {
+            try Task.checkCancellation()
+            if let message = search.errorMessage, !message.isEmpty { throw Failure.unavailable(message) }
+            if let message = search.zayitSession.model.errorMessage, !message.isEmpty {
+                throw Failure.unavailable(message)
+            }
+            if !search.isSearching && !search.isLoadingMore,
+               !search.zayitSession.model.isLoading && !search.zayitSession.model.isLoadingMore,
+               search.results.count > count { return }
+            try await Task.sleep(for: .milliseconds(20))
+        }
+        throw Failure.unavailable("The original visible Zayit page did not complete")
+    }
+
+    func testCoreAdmittedOriginalPreparedGlobalSearchRetiresEngine() async throws {
+        let input = try await managedBridgeInput()
+        let coordinator = BackendCoordinator.shared
+        let sceneDeadline = ContinuousClock.now.advanced(by: .seconds(120))
+        while !originalSceneReady() && ContinuousClock.now < sceneDeadline {
+            try await Task.sleep(for: .milliseconds(50))
+        }
+        try require(originalSceneReady() && coordinator.activeBackendID == .otzaria
+                    && !coordinator.isTransitioning, "Require the normal original Otzaria scene")
+        let bridge = OtzariaMaktabahBridge.shared
+        let repository = OtzariaTantivySearchRepository.shared
+        let path = input.snapshot.paths.databaseURL.path
+        let observation = repository.resourceObservation(databasePath: path)
+        let fingerprint = try XCTUnwrap(observation.fingerprint, "Require the real installed original Tantivy index")
+        let deadline = DispatchTime.now().uptimeNanoseconds + 30_000_000_000
+        let page = try await repository.withPreparedExistingPageSearch(
+            databasePath: path, expectedRevision: observation.revision,
+            expectedFingerprint: fingerprint, deadlineUptimeNanoseconds: deadline
+        ) { execution in
+            try await bridge.withManagedCorpusRead(access: input.access,
+                expected: input.snapshot, selection: input.selection,
+                generation: bridge.generationSnapshot(),
+                retirePreparedResources: { execution.close() }) { _, _ in
+                    let roots = try await coordinator.catalog()
+                    let book = try XCTUnwrap(bridge.fetchBook(byId: 1))
+                    let workKey = try XCTUnwrap(book.backendLocator?.workKey)
+                    let matches = self.uniqueWorks(roots).filter {
+                        $0.locator.backend == .otzaria && $0.locator.workKey == workKey
+                    }
+                    try self.require(matches.count == 1, "Original canonical source is absent or ambiguous")
+                    let work = try XCTUnwrap(matches.first)
+                    let navigation = try await coordinator.navigationItems(for: work)
+                    let first = try LibraryReadingUnitPolicy.resolve(work.locator, navigationItems: navigation)
+                    let section = try await coordinator.section(at: first)
+                    let segment = try self.selectSource(section.segments)
+                    let text = LibraryPresentationPolicy.text(source: segment.primaryText,
+                        translation: segment.translation, mode: .source)
+                    let query = try self.searchPhrase(text)
+                    var request = LibrarySearchRequest(query: query, offset: 0, limit: 25)
+                    request.options.searchMode = .phrase; request.options.matchMode = .exact
+                    request.options.wordDistance = 0
+                    let page = try await coordinator.searchPreparedOtzaria(request, pageSearch: { databasePath, query in
+                        guard databasePath.utf8.elementsEqual(path.utf8) else { throw CancellationError() }
+                        return try await execution.search(query)
+                    })
+                    XCTAssertFalse(page.hits.isEmpty, "The original canonical source query returned no hits")
+                    XCTAssertTrue(page.hits.allSatisfy { $0.locator.backend == .otzaria })
+                    execution.close()
+                    XCTAssertNil(repository.observedOpenIndexDocumentCount(databasePath: path),
+                                 "The same prepared native engine was not physically retired")
+                    let after = repository.resourceObservation(databasePath: path)
+                    XCTAssertEqual(after.revision, observation.revision)
+                    XCTAssertEqual(after.fingerprint, fingerprint)
+                    XCTAssertNil(try ITorahStorageLock.tryWithLock(
+                        name: "database-mutation-\(input.snapshot.paths.profileID)") { true })
+                    return page
+                }.value
+        }
+        XCTAssertFalse(page.hits.isEmpty)
+        XCTAssertNil(repository.observedOpenIndexDocumentCount(databasePath: path))
+        XCTAssertEqual(input.selection, OtzariaDatabaseAccessController.shared.selectionObservation())
+    }
+
+    private struct ManagedBridgeInput: Sendable {
+        let access: TorahCorpusAccess
+        let snapshot: TorahCorpusSnapshot
+        let selection: OtzariaDatabaseAccessController.SelectionObservation
+    }
+
+    private final class ManagedBridgeRetirementProbe: @unchecked Sendable {
+        private let lock = NSLock()
+        private var count = 0
+        func mark() { lock.withLock { count += 1 } }
+        var calls: Int { lock.withLock { count } }
+    }
+
+    @MainActor
+    private final class ManagedBridgeBorrow {
+        var retained: SQLiteDatabase?
+        weak var observed: SQLiteDatabase?
+        var mustRemainPending = true
+    }
+
+    private func managedBridgeInput() async throws -> ManagedBridgeInput {
+        executionTimeAllowance = 1_800
+        let environment = ProcessInfo.processInfo.environment
+        _ = try XCTUnwrap(environment["SYSTEM_SURFACE_INPUT_RUN_ID"].flatMap(UUID.init(uuidString:)))
+        let revision = try XCTUnwrap(environment["SYSTEM_SURFACE_SOURCE_REVISION"])
+        try require(revision.count == 40, "Require the exact built application revision")
+        let profile = OtzariaDataProfileRegistry.activeIdentity
+        try require(profile.id == "production", "Require the original selected production pair")
+        let bridge = OtzariaMaktabahBridge.shared
+        try await bridge.waitForManagedCorpusRead()
+        try require(try bridge.restoreDatabaseIfPossible(), "Original managed source is not available")
+        let selection = OtzariaDatabaseAccessController.shared.selectionObservation()
+        try require(selection.source == .managedInternal, "External selection is not corpus authority")
+        let paths = try TorahCorpusPaths.resolveAppGroup(profileID: profile.id, profileVersion: profile.version)
+        try require(selection.url?.resolvingSymlinksInPath().standardizedFileURL == paths.databaseURL,
+                    "The selected source is not the canonical installed App Group corpus")
+        // Reuse the App's original Core factory and verification cache. This
+        // snapshot is only an expected description; the tested method acquires
+        // another genuine live Core callback for its actual SQLite work.
+        let access = MaktabahTorahCorpusAccess.access(paths: paths)
+        let snapshot = try await access.withSnapshot { $0 }
+        try require(OtzariaDatabaseAccessController.shared.selectionObservation() == selection,
+                    "Selection changed before the admitted bridge test")
+        return .init(access: access, snapshot: snapshot, selection: selection)
+    }
+
+    private func waitForBridgeRetirement(of generation: UInt64) async throws {
+        let deadline = ContinuousClock.now.advanced(by: .seconds(30))
+        while ContinuousClock.now < deadline {
+            if let current = OtzariaMaktabahBridge.shared.tryGenerationSnapshot(), current != generation { return }
+            try await Task.sleep(for: .milliseconds(1))
+        }
+        throw Failure.unavailable("The original bridge did not reserve and retire its legacy connection")
+    }
+
+    private func checkManagedBridgeBorrowDrain(cancel: Bool, resetDuringDrain: Bool = false) async throws {
+        let input = try await managedBridgeInput()
+        let bridge = OtzariaMaktabahBridge.shared
+        let generation = bridge.generationSnapshot()
+        let borrow = ManagedBridgeBorrow()
+        let retirement = ManagedBridgeRetirementProbe()
+        let entered = expectation(description: "Actual original SQLite handle borrowed")
+        let returnedEarly = expectation(description: "Core returned before the borrowed handle closed")
+        returnedEarly.isInverted = true
+        let pending = Task { @MainActor () -> Result<Int, Error> in
+            let outcome: Result<Int, Error>
+            do {
+                let result = try await bridge.withManagedCorpusRead(access: input.access,
+                    expected: input.snapshot, selection: input.selection, generation: generation,
+                    retirePreparedResources: {
+                        // The release hook itself must still be within the
+                        // actual original Core lease, even on error/cancel/reset.
+                        do {
+                            XCTAssertNil(try ITorahStorageLock.tryWithLock(
+                                name: "database-mutation-\(input.snapshot.paths.profileID)") { true })
+                        } catch { XCTFail("Original EX probe failed: \(error)") }
+                        retirement.mark()
+                    }) { _, _ in
+                        let count = try bridge.withDatabase { database in
+                            borrow.retained = database
+                            borrow.observed = database
+                            return try XCTUnwrap(database.fetch(query: "SELECT COUNT(*) FROM book") {
+                                $0.int(at: 0)
+                            }.first)
+                        }
+                        entered.fulfill()
+                        if !cancel && !resetDuringDrain {
+                            throw Failure.unavailable("Owned callback failure for drain acceptance")
+                        }
+                        return count
+                    }
+                outcome = .success(result.value)
+            } catch { outcome = .failure(error) }
+            if borrow.mustRemainPending { returnedEarly.fulfill() }
+            return outcome
+        }
+        defer {
+            borrow.retained = nil
+            pending.cancel()
+        }
+        await fulfillment(of: [entered], timeout: 30)
+        if cancel { pending.cancel() }
+        if resetDuringDrain { bridge.resetConnection() }
+        // The callback has returned/thrown and the original handle is still
+        // deliberately borrowed. Cancellation must not skip the actual close.
+        await fulfillment(of: [returnedEarly], timeout: 0.1)
+        XCTAssertNotNil(borrow.observed)
+        // Use the ORIGINAL writer lock to prove that Core still owns SH
+        // while the admitted SQLite handle remains borrowed, including reset.
+        XCTAssertNil(try ITorahStorageLock.tryWithLock(
+            name: "database-mutation-\(input.snapshot.paths.profileID)") { true })
+        borrow.mustRemainPending = false
+        borrow.retained = nil
+        let outcome = await pending.value
+        XCTAssertNil(borrow.observed)
+        XCTAssertEqual(retirement.calls, 1, "The first Core callback did not retire exactly once")
+        switch outcome {
+        case .success: XCTFail("A cancelled/failed callback delivered a successful source value")
+        case .failure(let error):
+            if cancel || resetDuringDrain { XCTAssertTrue(error is CancellationError) }
+            else { XCTAssertTrue(error is Failure) }
+        }
+        try await bridge.waitForManagedCorpusRead()
+        XCTAssertEqual(try ITorahStorageLock.tryWithLock(
+            name: "database-mutation-\(input.snapshot.paths.profileID)") { true }, true)
+        XCTAssertEqual(input.selection, OtzariaDatabaseAccessController.shared.selectionObservation())
     }
 
     private func originalSceneReady() -> Bool {

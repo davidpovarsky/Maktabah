@@ -315,6 +315,22 @@ struct OtzariaGenericBackendAdapter: LibraryCatalogProviding, LibraryTextProvidi
 
     func search(_ request: LibrarySearchRequest) async throws -> LibrarySearchPage {
         #if os(iOS)
+        return try await search(request, pageSearch: { databasePath, query in
+            try OtzariaTantivySearchRepository.shared.search(databasePath: databasePath, request: query)
+        })
+        #else
+        throw LibraryBackendError.capabilityUnavailable
+        #endif
+    }
+
+    #if os(iOS)
+    /// The same original request, source-hit and pagination mapper. A live
+    /// Core caller supplies only its already prepared original page query;
+    /// ordinary callers above retain their original exclusive admission.
+    func search(
+        _ request: LibrarySearchRequest,
+        pageSearch: @escaping @Sendable (String, OtzariaSearchRequest) async throws -> OtzariaSearchPage
+    ) async throws -> LibrarySearchPage {
         let bridge = OtzariaMaktabahBridge.shared
         let generation = try bridge.withDatabase { _ in bridge.generationSnapshot() }
         let selectedBookIds: Set<Int>?
@@ -339,9 +355,9 @@ struct OtzariaGenericBackendAdapter: LibraryCatalogProviding, LibraryTextProvidi
                 let order: OtzariaSearchOrder = request.options.sortOrder == .canonical
                     ? .catalogue
                     : .relevance
-                let page = try OtzariaTantivySearchRepository.shared.search(
-                    databasePath: databasePath,
-                    request: OtzariaSearchRequest(
+                let page = try await pageSearch(
+                    databasePath,
+                    OtzariaSearchRequest(
                         query: request.query,
                         mode: mode,
                         facets: facets,
@@ -414,10 +430,8 @@ struct OtzariaGenericBackendAdapter: LibraryCatalogProviding, LibraryTextProvidi
             ? max(request.offset + results.count + 1, request.offset + hits.count + 1)
             : request.offset + results.count
         return .init(hits: hits, total: total, nextOffset: nextOffset)
-        #else
-        throw LibraryBackendError.capabilityUnavailable
-        #endif
     }
+    #endif
 
     func workMetadata(for workKey: String) async throws -> LibraryWorkMetadata? {
         #if os(iOS)

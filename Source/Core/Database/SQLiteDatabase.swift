@@ -116,6 +116,9 @@ class SQLiteDatabase: @unchecked Sendable {
             sqlite3_busy_timeout(dbPointer, 5000)
         } else {
             let errorMsg = db.flatMap { String(cString: sqlite3_errmsg($0)) } ?? "Unknown error"
+            if let db {
+                sqlite3_close(db)
+            }
             throw SQLiteError.connectionFailed(errorMsg)
         }
     }

@@ -114,6 +114,22 @@ private func checkCancelledContender(_ db: SQLiteDatabase, releaseAtCancellation
     try require(completedWhileHolderBlocked, "Cancelled contender waited for unrelated owner release")
     try require(mapped.failures.isEmpty, "Cancelled contender prepared/mapped content after acquisition")
 }
+// Observe SQLite's own outstanding allocations at the actual release of the
+// constructor's fileLifetime. No SQLite call or database handle is substituted.
+private final class FailedOpenLifetimeObservation: @unchecked Sendable {
+    private let lock = NSLock()
+    private var releasedMemory: [Int64] = []
+    func released() {
+        let bytes = sqlite3_memory_used()
+        lock.withLock { releasedMemory.append(bytes) }
+    }
+    var memoryAtRelease: [Int64] { lock.withLock { releasedMemory } }
+}
+private final class FailedOpenLifetime: Sendable {
+    let observation: FailedOpenLifetimeObservation
+    init(_ observation: FailedOpenLifetimeObservation) { self.observation = observation }
+    deinit { observation.released() }
+}
 private struct Result: Codable { let name: String; let passed: Bool; let error: String? }
 private final class Harness {
     var results: [Result] = []
@@ -146,6 +162,18 @@ private let sourceSQL = """
         let directory = URL(fileURLWithPath: CommandLine.arguments[1], isDirectory: true)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         let harness = Harness()
+        let selectedCase = ProcessInfo.processInfo.environment["OTZARIA_SQLITE_ACCEPTANCE_CASE"]
+        let failedOpenCase = "failed_open_releases_handle_before_file_lifetime"
+        if let selectedCase, selectedCase != failedOpenCase {
+            throw CheckFailure(message: "Unknown SQLite acceptance case: \(selectedCase)")
+        }
+        harness.check(failedOpenCase) {
+            try failedOpenClosesHandleBeforeLifetimeRelease(directory: directory)
+        }
+        if selectedCase != nil {
+            try writeReport(directory: directory, harness: harness)
+            return
+        }
         let db = try SQLiteDatabase(path: directory.appendingPathComponent("connection.sqlite").path)
         try db.execute(query: "CREATE TABLE numbers(value INTEGER PRIMARY KEY)")
         try db.transaction {
@@ -326,6 +354,9 @@ private let sourceSQL = """
                 try require(actual == oracle.expected && !actual.isEmpty, "Original source identity changed")
             }
         }
+        try writeReport(directory: directory, harness: harness)
+    }
+    private static func writeReport(directory: URL, harness: Harness) throws {
         struct Report: Codable {
             let sqliteVersion: String
             let cases: [Result]
@@ -342,6 +373,63 @@ private let sourceSQL = """
         let failures = harness.results.filter { !$0.passed }.count
         print("ACTUAL_SQLITE \(harness.results.count) cases; \(failures) failures; version \(report.sqliteVersion)")
         if failures != 0 { exit(1) }
+    }
+    private static func failedOpenClosesHandleBeforeLifetimeRelease(directory: URL) throws {
+        #if os(macOS)
+        // Swift cannot directly call C variadics. This test-only C entry point
+        // invokes the installed SQLite API before this process initializes it.
+        // A prior initialization or unavailable setting fails setup; no shutdown
+        // or replacement library is used to force the configuration through.
+        let configurationCode = otzaria_sqlite_acceptance_enable_memory_status()
+        print("FAILED_OPEN_MEMSTATUS config=\(configurationCode)")
+        try require(configurationCode == SQLITE_OK,
+                    "SQLite memory-status setup failed before initialization: \(configurationCode)")
+        #endif
+        let missingParent = directory.appendingPathComponent("missing-" + UUID().uuidString,
+                                                            isDirectory: true)
+        try require(!FileManager.default.fileExists(atPath: missingParent.path),
+                    "Failed-open fixture parent already exists")
+        let path = missingParent.appendingPathComponent("cannot-open.sqlite").path
+        let flags = SQLITE_OPEN_READONLY | SQLITE_OPEN_FULLMUTEX
+        try require(sqlite3_initialize() == SQLITE_OK, "Actual SQLite initialization failed")
+
+        // Calibrate the real library in this otherwise single-threaded process:
+        // CANTOPEN must return a nonnil handle with observable live allocations,
+        // and its ordinary close must retire them. Disabled memory accounting
+        // fails this control instead of silently accepting an unobserved close.
+        var raw: OpaquePointer?
+        let code = sqlite3_open_v2(path, &raw, flags, nil)
+        guard let raw else {
+            throw CheckFailure(message: "Failed-open control did not return an actual SQLite handle")
+        }
+        let expectedMessage = String(cString: sqlite3_errmsg(raw))
+        let rawLiveMemory = sqlite3_memory_used()
+        let closeCode = sqlite3_close(raw)
+        let closedMemory = sqlite3_memory_used()
+        print("FAILED_OPEN_CALIBRATION open=\(code) close=\(closeCode) " +
+              "raw_live=\(rawLiveMemory) closed=\(closedMemory)")
+        try require(code == SQLITE_CANTOPEN, "Fixture did not exercise actual SQLITE_CANTOPEN")
+        try require(closeCode == SQLITE_OK, "Control failed to close its original SQLite handle")
+        try require(rawLiveMemory > closedMemory, "SQLite failed-open allocation retirement is unobservable")
+
+        let observation = FailedOpenLifetimeObservation()
+        var actualMessage: String?
+        do {
+            _ = try SQLiteDatabase(path: path, flags: flags,
+                                   fileLifetime: FailedOpenLifetime(observation))
+        } catch SQLiteError.connectionFailed(let message) {
+            actualMessage = message
+        }
+        let releasedMemory = observation.memoryAtRelease
+        let returnedMemory = sqlite3_memory_used()
+        print("FAILED_OPEN_MEMORY raw_live=\(rawLiveMemory) closed=\(closedMemory) " +
+              "at_lifetime_release=\(releasedMemory) after_return=\(returnedMemory)")
+        try require(actualMessage == expectedMessage, "Original failed-open error message was not preserved")
+        try require(releasedMemory == [closedMemory],
+                    "Failed-open SQLite allocations survived the fileLifetime release")
+        try require(returnedMemory == closedMemory, "Failed-open SQLite handle allocations leaked")
+        try require(!FileManager.default.fileExists(atPath: missingParent.path),
+                    "Read-only failed open created a filesystem fixture")
     }
     private static func lockChecks(directory: URL, harness: Harness) throws {
         let path = directory.appendingPathComponent("locked-source.sqlite").path

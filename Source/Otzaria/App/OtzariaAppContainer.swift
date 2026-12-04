@@ -1,5 +1,8 @@
 import Foundation
 import SQLite3
+#if os(iOS)
+import TorahInspectorCore
+#endif
 
 struct OtzariaDatabaseToken: Hashable, Equatable, Sendable {
     let generation: UInt64
@@ -34,6 +37,7 @@ final class OtzariaAppContainer: ObservableObject {
 
     func restoreDatabaseIfPossible() async {
         do {
+            try await OtzariaMaktabahBridge.shared.waitForManagedCorpusRead()
             guard let url = try accessController.restoreIfNeeded() else {
                 if repositories != nil || databaseURL != nil {
                     resetConnection()
@@ -55,6 +59,13 @@ final class OtzariaAppContainer: ObservableObject {
         isOpeningDatabase = true
         databaseError = nil
         defer { isOpeningDatabase = false }
+
+        do {
+            try await OtzariaMaktabahBridge.shared.waitForManagedCorpusRead()
+        } catch {
+            databaseError = error.localizedDescription
+            return
+        }
 
         resetConnection()
         OtzariaMaktabahBridge.shared.resetConnection()
@@ -86,6 +97,13 @@ final class OtzariaAppContainer: ObservableObject {
         isOpeningDatabase = true
         databaseError = nil
         defer { isOpeningDatabase = false }
+
+        do {
+            try await OtzariaMaktabahBridge.shared.waitForManagedCorpusRead()
+        } catch {
+            databaseError = error.localizedDescription
+            return
+        }
 
         resetConnection()
         OtzariaMaktabahBridge.shared.resetConnection()
@@ -142,10 +160,255 @@ final class OtzariaMaktabahBridge: @unchecked Sendable {
         return dbGeneration
     }
     private var database: SQLiteDatabase?
+    private var databaseClosed: CompletionSignal?
+    // Retired legacy borrowers may outlive a reset. Keep only close signals,
+    // never the database/service itself, until SQLite has closed each handle.
+    private var retiredDatabaseCloses: [CompletionSignal] = []
     private var openedDatabaseURL: URL?
     private var readingUnitService: OtzariaReadingUnitService?
+    private var managedCorpusRead: ManagedCorpusRead?
+
+    private final class CompletionSignal: @unchecked Sendable {
+        private let lock = NSLock()
+        private var completed = false
+        private var waiters: [CheckedContinuation<Void, Never>] = []
+
+        var isComplete: Bool { lock.withLock { completed } }
+
+        func wait() async {
+            await withCheckedContinuation { continuation in
+                let ready = lock.withLock {
+                    if completed { return true }
+                    waiters.append(continuation)
+                    return false
+                }
+                if ready { continuation.resume() }
+            }
+        }
+
+        func complete() {
+            let pending = lock.withLock {
+                completed = true
+                let pending = waiters
+                waiters.removeAll()
+                return pending
+            }
+            pending.forEach { $0.resume() }
+        }
+    }
+
+    /// SQLiteDatabase's original fileLifetime is released AFTER its deinit
+    /// closes the real handle. Neither cancellation nor a local generation
+    /// counter can substitute for this completion.
+    private final class DatabaseLifetime: Sendable {
+        let closed: CompletionSignal
+        init(_ closed: CompletionSignal) { self.closed = closed }
+        deinit { closed.complete() }
+    }
+
+    private final class ManagedCorpusRead: @unchecked Sendable {
+        enum Phase: Equatable { case reserved, open, draining, drained }
+        let selection: OtzariaDatabaseAccessController.SelectionObservation
+        let databaseURL: URL
+        let initialGeneration: UInt64
+        let priorDatabaseCloses: [CompletionSignal]
+        let closed = CompletionSignal()
+        let finished = CompletionSignal()
+        // Mutable fields belong to the original bridge lock only.
+        var phase = Phase.reserved
+        var generation: UInt64
+        var retiredGeneration: UInt64?
+        var wasCurrentAtRetirement = false
+        var acceptingReads = false
+
+        init(selection: OtzariaDatabaseAccessController.SelectionObservation,
+             databaseURL: URL, generation: UInt64, priorDatabaseCloses: [CompletionSignal]) {
+            self.selection = selection
+            self.databaseURL = databaseURL
+            initialGeneration = generation
+            self.generation = generation
+            self.priorDatabaseCloses = priorDatabaseCloses
+        }
+    }
 
     private init() {}
+
+    /// UI restore/pick waits asynchronously rather than starting a legacy
+    /// migration while the same MainActor has a live Core read to finish.
+    @MainActor
+    func waitForManagedCorpusRead() async throws {
+        while let read = try pendingManagedCorpusRead() {
+            await read.finished.wait()
+            try Task.checkCancellation()
+        }
+    }
+
+    private func pendingManagedCorpusRead() throws -> ManagedCorpusRead? {
+        guard lock.try() else { throw CancellationError() }
+        defer { lock.unlock() }
+        return managedCorpusRead
+    }
+
+    #if os(iOS)
+    /// Reserve the existing bridge BEFORE acquiring Core SH. No thread lock
+    /// crosses an await. The original publisher still acquires bridge before
+    /// storage, and refuses this reservation before it can wait for EX.
+    /// Only the ORIGINAL live Core callback below opens/uses a fresh read-only
+    /// SQLite connection. It joins its actual destruction before returning.
+    @MainActor
+    func withManagedCorpusRead<Value: Sendable>(
+        access: TorahCorpusAccess, expected snapshot: TorahCorpusSnapshot,
+        selection: OtzariaDatabaseAccessController.SelectionObservation,
+        generation: UInt64,
+        retirePreparedResources: @escaping @Sendable () -> Void = {},
+        _ operation: @escaping @MainActor @Sendable (TorahCorpusSnapshot, UInt64) async throws -> Value
+    ) async throws -> (value: Value, generation: UInt64) {
+        let read = try reserveManagedCorpusRead(at: snapshot.paths.databaseURL,
+            expected: selection, generation: generation)
+        defer { releaseManagedCorpusRead(read) }
+        // The original bridge can lend a legacy connection/service outside
+        // its short lock. Drain those actual handles BEFORE acquiring Core SH;
+        // a generation change invalidates their output, but is not a close.
+        for closed in read.priorDatabaseCloses { await closed.wait() }
+        try Task.checkCancellation()
+        let value = try await access.withSnapshot { current in
+            // Install retirement at Core's FIRST consumer-callback entry, not
+            // in a later query body: path checks, SQLite open and validation
+            // can all throw before that body. Only synchronous release belongs
+            // here; preparation and exclusive storage acquisition stay outside.
+            defer { retirePreparedResources() }
+            guard current.paths == snapshot.paths, current.generation == snapshot.generation else {
+                throw CancellationError()
+            }
+            return try await self.withOpenManagedCorpusRead(read) { currentGeneration in
+                try await operation(current, currentGeneration)
+            }
+        }
+        try Task.checkCancellation()
+        let completedGeneration = try lock.withLock {
+            guard managedCorpusRead === read, read.phase == .drained,
+                  let completed = read.retiredGeneration, dbGeneration == completed,
+                  accessController.selectionObservation() == read.selection else {
+                throw CancellationError()
+            }
+            return completed
+        }
+        return (value, completedGeneration)
+    }
+    #endif
+
+    private func reserveManagedCorpusRead(
+        at databaseURL: URL,
+        expected selection: OtzariaDatabaseAccessController.SelectionObservation,
+        generation: UInt64
+    ) throws -> ManagedCorpusRead {
+        guard lock.try() else { throw CancellationError() }
+        defer { lock.unlock() }
+        try Task.checkCancellation()
+        guard managedCorpusRead == nil, dbGeneration == generation,
+              selection.source == .managedInternal,
+              selection == accessController.selectionObservation(),
+              selection.url?.resolvingSymlinksInPath().standardizedFileURL == databaseURL,
+              databaseURL == databaseURL.resolvingSymlinksInPath().standardizedFileURL else {
+            throw CancellationError()
+        }
+        resetConnection()
+        let read = ManagedCorpusRead(selection: selection, databaseURL: databaseURL,
+            generation: dbGeneration, priorDatabaseCloses: retiredDatabaseCloses)
+        managedCorpusRead = read
+        return read
+    }
+
+    @MainActor
+    private func withOpenManagedCorpusRead<Value: Sendable>(
+        _ read: ManagedCorpusRead,
+        _ operation: @MainActor @Sendable (UInt64) async throws -> Value
+    ) async throws -> Value {
+        let generation = try openManagedCorpusRead(read)
+        let result: Result<Value, Error>
+        do {
+            let value = try await operation(generation)
+            try Task.checkCancellation()
+            try validateManagedCorpusRead(read)
+            result = .success(value)
+        } catch {
+            result = .failure(error)
+        }
+
+        // No new borrowing after retirement. Existing detached/synchronous
+        // readers may still own the original DB or reading service. Keep Core
+        // SH alive until SQLite's original fileLifetime confirms their close.
+        retireManagedCorpusRead(read)
+        await read.closed.wait()
+        let isCurrent = markManagedCorpusReadDrained(read)
+        let value = try result.get()
+        try Task.checkCancellation()
+        guard isCurrent else { throw CancellationError() }
+        return value
+    }
+
+    private func openManagedCorpusRead(_ read: ManagedCorpusRead) throws -> UInt64 {
+        // Core owns SH now. Do not wait for a pre-existing bridge owner.
+        guard lock.try() else { throw CancellationError() }
+        defer { lock.unlock() }
+        try Task.checkCancellation()
+        guard managedCorpusRead === read, read.phase == .reserved,
+              dbGeneration == read.initialGeneration,
+              accessController.selectionObservation() == read.selection else {
+            throw CancellationError()
+        }
+        retiredDatabaseCloses.removeAll { $0.isComplete }
+        read.generation = dbGeneration
+        database = try SQLiteDatabase(path: read.databaseURL.path,
+            flags: SQLITE_OPEN_READONLY | SQLITE_OPEN_FULLMUTEX,
+            fileLifetime: DatabaseLifetime(read.closed))
+        databaseClosed = read.closed
+        openedDatabaseURL = read.databaseURL
+        read.phase = .open
+        read.acceptingReads = true
+        return read.generation
+    }
+
+    private func validateManagedCorpusRead(_ read: ManagedCorpusRead) throws {
+        try lock.withLock {
+            guard managedCorpusRead === read, read.phase == .open, read.acceptingReads,
+                  dbGeneration == read.generation,
+                  accessController.selectionObservation() == read.selection else {
+                throw CancellationError()
+            }
+        }
+    }
+
+    private func retireManagedCorpusRead(_ read: ManagedCorpusRead) {
+        lock.withLock {
+            precondition(managedCorpusRead === read && read.phase == .open)
+            read.wasCurrentAtRetirement = read.acceptingReads
+                && dbGeneration == read.generation
+                && accessController.selectionObservation() == read.selection
+            read.acceptingReads = false
+            read.phase = .draining
+            resetConnection()
+            read.retiredGeneration = dbGeneration
+        }
+    }
+
+    private func markManagedCorpusReadDrained(_ read: ManagedCorpusRead) -> Bool {
+        lock.withLock {
+            precondition(managedCorpusRead === read && read.phase == .draining)
+            read.phase = .drained
+            return read.wasCurrentAtRetirement && dbGeneration == read.retiredGeneration
+                && accessController.selectionObservation() == read.selection
+        }
+    }
+
+    private func releaseManagedCorpusRead(_ read: ManagedCorpusRead) {
+        lock.withLock {
+            precondition(managedCorpusRead === read)
+            precondition(read.phase == .reserved || read.phase == .drained)
+            managedCorpusRead = nil
+        }
+        read.finished.complete()
+    }
 
     var isEnabled: Bool { accessController.currentURL != nil }
 
@@ -154,6 +417,9 @@ final class OtzariaMaktabahBridge: @unchecked Sendable {
     var databaseURL: URL? { accessController.currentURL }
 
     func installDatabase(from sourceURL: URL) throws {
+        lock.lock()
+        defer { lock.unlock() }
+        guard managedCorpusRead == nil else { throw CancellationError() }
         resetConnection()
         _ = try accessController.selectExternalDatabase(sourceURL)
         _ = try openIfNeeded()
@@ -163,22 +429,24 @@ final class OtzariaMaktabahBridge: @unchecked Sendable {
         at url: URL, publication: ITorahSharedContainer.CorpusPublicationAdmission? = nil,
         selectionAdmission: OtzariaSecurityScopedBookmarkStore.ManagedSelectionAdmission? = nil
     ) throws {
+        lock.lock()
+        defer { lock.unlock() }
+        guard managedCorpusRead == nil else { throw CancellationError() }
         // Prove that the promoted file can be reopened before changing the
         // persisted selection or discarding an external bookmark.
+        let closed = CompletionSignal()
         let candidate = try SQLiteDatabase(
             path: url.path,
-            flags: SQLITE_OPEN_READONLY | SQLITE_OPEN_FULLMUTEX
+            flags: SQLITE_OPEN_READONLY | SQLITE_OPEN_FULLMUTEX,
+            fileLifetime: DatabaseLifetime(closed)
         )
         _ = try accessController.activateManagedDatabase(
             at: url, publication: publication, selectionAdmission: selectionAdmission
         )
-        lock.lock()
-        dbGeneration &+= 1
-        clearAllCaches()
+        resetConnection()
         database = candidate
+        databaseClosed = closed
         openedDatabaseURL = url
-        readingUnitService = nil
-        lock.unlock()
     }
 
     /// Native admission belongs to this same original bridge and exact selected
@@ -224,6 +492,9 @@ final class OtzariaMaktabahBridge: @unchecked Sendable {
     ) throws -> T {
         lock.lock()
         defer { lock.unlock() }
+        // A live Core read may be awaiting its original detached readers.
+        // Never acquire the storage/selection locks while that scope is open.
+        guard managedCorpusRead == nil else { throw CancellationError() }
         return try accessController.withManagedCorpusSelection(expected: expected) { selectionAdmission in
             let transition = ManagedCorpusTransition(
                 bridge: self, selection: expected, selectionAdmission: selectionAdmission
@@ -248,12 +519,16 @@ final class OtzariaMaktabahBridge: @unchecked Sendable {
     func withClosedCorpusRecovery(_ operation: () throws -> Void) throws {
         lock.lock()
         defer { lock.unlock() }
+        guard managedCorpusRead == nil else { throw CancellationError() }
         resetConnection()
         try operation()
     }
 
     @discardableResult
     func restoreDatabaseIfPossible() throws -> Bool {
+        lock.lock()
+        defer { lock.unlock() }
+        if managedCorpusRead != nil { return try openIfNeeded() }
         guard try accessController.restoreIfNeeded() != nil else { return false }
         return try openIfNeeded()
     }
@@ -276,11 +551,15 @@ final class OtzariaMaktabahBridge: @unchecked Sendable {
 
     func resetConnection() {
         lock.lock()
+        managedCorpusRead?.acceptingReads = false
         dbGeneration &+= 1
         clearAllCaches()
+        if let databaseClosed { retiredDatabaseCloses.append(databaseClosed) }
+        databaseClosed = nil
         database = nil
         openedDatabaseURL = nil
         readingUnitService = nil
+        retiredDatabaseCloses.removeAll { $0.isComplete }
         lock.unlock()
     }
 
@@ -289,15 +568,23 @@ final class OtzariaMaktabahBridge: @unchecked Sendable {
         lock.lock()
         defer { lock.unlock() }
 
+        if let read = managedCorpusRead {
+            try Task.checkCancellation()
+            guard read.acceptingReads, dbGeneration == read.generation,
+                  accessController.selectionObservation() == read.selection,
+                  database != nil, openedDatabaseURL == read.databaseURL else {
+                throw CancellationError()
+            }
+            return true
+        }
         guard let url = try accessController.restoreIfNeeded() else { return false }
         if database != nil, openedDatabaseURL == url { return true }
-        dbGeneration &+= 1
-        clearAllCaches()
-        database = nil
-        openedDatabaseURL = nil
-        database = try SQLiteDatabase(path: url.path, flags: SQLITE_OPEN_READONLY | SQLITE_OPEN_FULLMUTEX)
+        resetConnection()
+        let closed = CompletionSignal()
+        database = try SQLiteDatabase(path: url.path, flags: SQLITE_OPEN_READONLY | SQLITE_OPEN_FULLMUTEX,
+                                      fileLifetime: DatabaseLifetime(closed))
+        databaseClosed = closed
         openedDatabaseURL = url
-        readingUnitService = nil
         return true
     }
 
