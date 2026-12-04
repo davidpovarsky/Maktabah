@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "at": "2026-12-04T00:26:30.915587+00:00",
+  "status": "VERIFIED_COMPLETE_ORIGINAL_PROOF_TRANSPORT",
+  "sourceHost": "host_a7a5c99a2800101b",
+  "destinationHost": "host_d9371d7904a92eba",
+  "transport": "authorized Sentinel binary chunks after one-file POST403; no credentials or account retargeting",
+  "archive": {
+    "schema": 1,
+    "at": "2026-12-04T00:19:45.734850+00:00",
+    "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+    "status": "VERIFIED_OFFLOAD_OK",
+    "source": "/Users/m1/builds/otz-final05-e09-native-intake-20261203/consumer73ff-install-python312/SDK73ff-original-install-proof.zip",
+    "remote": "dev_archive_crypt:evidence/Maktabah-Otzaria/otz-final05-sdk73ff-2a763-20261204/SDK73ff-original-install-proof.zip",
+    "bytes": 1612812,
+    "sha256": "7c8d44978099d01141b54351401ec9a412f4af4a9640e89e1fab9b1ee65a1178",
+    "local_deleted": false
+  },
+  "zip": {
+    "path": "/mnt/development/projects/agent-workspaces/otz-final05-sdk73ff-consumer-20261203/received/SDK73ff-original-install-proof.zip",
+    "bytes": 1612812,
+    "sha256": "7c8d44978099d01141b54351401ec9a412f4af4a9640e89e1fab9b1ee65a1178"
+  },
+  "files": {
+    "ACCEPTANCE.json": {
+      "bytes": 6226,
+      "sha256": "1df6002b22e6220ec9817edd6c86d044fb6f4d2cfd85d11394c184ed28254be5"
+    },
+    "APPLICATION-INSTALLATION.json": {
+      "bytes": 7872648,
+      "sha256": "1a574fc9332a7ee8c90c904838b70a9e44464a066118261c65651116f878f6ca"
+    },
+    "EMPTY-GITLINK-DIRECTORY.json": {
+      "bytes": 176,
+      "sha256": "6fad275271372f34bf39152451fa7e2fcd426f7d2dded4b8c26bd9c0f5b1e8e0"
+    },
+    "LAUNCH.json": {
+      "bytes": 1478,
+      "sha256": "272326525254515a11b8e32052d697bd068f9eec8d64cbdb34881c857d8fb9cf"
+    },
+    "PYTHON-PREREQUISITE.json": {
+      "bytes": 340,
+      "sha256": "719f08843546ceb9824018dcfd1c68fd810de9dab5e37a81b09ba8297c03ab5b"
+    },
+    "SDK-installation.json": {
+      "bytes": 23989,
+      "sha256": "31b9ca5f50f57a69977d5ca63279daacb4a714c52fe66d55aa953f1463bb11aa"
+    },
+    "SDK-native-artifacts-installed.json": {
+      "bytes": 4604,
+      "sha256": "5163afa244a74309f437a3a385c08e71da324bfe8aa1a2e7cc262197750820cb"
+    },
+    "TERMINAL.json": {
+      "bytes": 2071,
+      "sha256": "165f16a6f908bc753a1e4e07faf8de8b0e5c5c0283b0b8103eecad0ba87948ca"
+    },
+    "first-Python39-TERMINAL.json": {
+      "bytes": 1571,
+      "sha256": "a11eec6fe404f4051ef5089b1ce66daeaabb2358502eb79d6f81609ef88ef953"
+    },
+    "first-Python39-wrapper.stderr": {
+      "bytes": 2699,
+      "sha256": "0909312065b82983e38a028ede1024eaff63c8e4abf7c6bc6aed157af62a5df4"
+    },
+    "native-artifacts.published.json": {
+      "bytes": 29918,
+      "sha256": "c43be9d4b0558cac48e460243a696d06edd60c26a6ba427188528ecaa2ea591b"
+    },
+    "source-hydration-COMMANDS.json": {
+      "bytes": 1496,
+      "sha256": "5f9a8ee161c93b998137e466d42464c9cff6683f68c21c5ab1236276b343ea15"
+    },
+    "source-hydration-EXPECTED.json": {
+      "bytes": 170337,
+      "sha256": "407d28f0e1b4e6b63a9c788e0070210bc469a762b2c997a73e0e02e1a39b8d09"
+    },
+    "source-hydration-RECEIPT.json": {
+      "bytes": 3358,
+      "sha256": "6f183fb995092306f2af0bad7c1da543a27935418b6e5ef669842975681f6c8b"
+    },
+    "source-hydration-VERIFIED-PACK.json": {
+      "bytes": 384,
+      "sha256": "95bd5b163131d23dd0ddda2d1eceff44a6c6fe11e1bb8c076ece8f6ceeafc2b9"
+    },
+    "source-hydration-verify-objects.stdout": {
+      "bytes": 210136,
+      "sha256": "e4906a8ef7de66b4ac9b111340f261e4ce984b2b5b0ab511c84ae8a2d94ed8a3"
+    },
+    "wrapper.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "wrapper.stdout": {
+      "bytes": 1989,
+      "sha256": "56597fbc075c82cc9fe4bf9b7fd8d58b2893495b7d6b478f538d7e191538f02a"
+    }
+  },
+  "nativeTestsRerun": false,
+  "installerRerun": false
+}
