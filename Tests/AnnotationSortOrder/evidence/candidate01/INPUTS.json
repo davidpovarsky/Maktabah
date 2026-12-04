@@ -1,0 +1,78 @@
+{
+  "label": "candidate",
+  "at": "2026-12-04T06:01:29.585271+00:00",
+  "compiler": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "compiler_sha256": "af1677fded5375ea13562c192426a847958228870ba4a26648d7f79086da835e",
+  "command": [
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+    "-swift-version",
+    "6",
+    "-strict-concurrency=complete",
+    "-parse-as-library",
+    "-j",
+    "1",
+    "-module-cache-path",
+    "/mnt/development/projects/evidence/otz-completion-annotation-sort-29cba681/candidate01/module-cache",
+    "/mnt/development/projects/evidence/otz-completion-annotation-sort-29cba681/candidate01/inputs/Source/Features/Annotations/Models/Annotation.swift",
+    "/mnt/development/projects/evidence/otz-completion-annotation-sort-29cba681/candidate01/inputs/Source/LibraryBackend/LibraryBackendModels.swift",
+    "/mnt/development/projects/evidence/otz-completion-annotation-sort-29cba681/candidate01/inputs/Source/Features/Annotations/Models/AnnotationSortOption.swift",
+    "/mnt/development/projects/evidence/otz-completion-annotation-sort-29cba681/candidate01/inputs/Source/Extensions/RandomAccessCollection+Insertion.swift",
+    "/mnt/development/projects/evidence/otz-completion-annotation-sort-29cba681/candidate01/inputs/OriginalAnnotationComparator.swift",
+    "/mnt/development/projects/evidence/otz-completion-annotation-sort-29cba681/candidate01/inputs/Cases.swift",
+    "-o",
+    "/mnt/development/projects/evidence/otz-completion-annotation-sort-29cba681/candidate01/AnnotationSortOrderCases"
+  ],
+  "source": {
+    "path": "Source/Features/Annotations/Database/AnnotationTreeBuilder.swift",
+    "sha256": "2f8d8af8174e739af5201a18412833a204f8bc2db24f5e1f79331ae1161d10a9",
+    "bytes": 36709
+  },
+  "extraction": {
+    "begin_marker": "    private func compareAnnotationProperties(",
+    "end_marker": "    private func maxCreatedAt(",
+    "method_sha256": "ca226087fabbc394633ba6f7a059f7e57212b238fe31ffa75ccdcf5f4ffa212d",
+    "method_bytes": 1285,
+    "full_source_start_line": 485,
+    "shell_sha256": "aa21d55d1cb2392efa9579c359fc23f6f4eabc48d55a6ca92b0bcef5881400c9"
+  },
+  "inputs": [
+    {
+      "path": "Source/Features/Annotations/Models/Annotation.swift",
+      "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7",
+      "bytes": 1580,
+      "kind": "complete-original-file"
+    },
+    {
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "bytes": 32419,
+      "kind": "complete-original-file"
+    },
+    {
+      "path": "Source/Features/Annotations/Models/AnnotationSortOption.swift",
+      "sha256": "85a4ca3f8d64598d27e291302bae29c24e4f76b838625bdf1e272ca78355d453",
+      "bytes": 405,
+      "kind": "complete-original-file"
+    },
+    {
+      "path": "Source/Extensions/RandomAccessCollection+Insertion.swift",
+      "sha256": "e5a73928963a786431498b3e4f3ac212b128480e19d5be1ce721cf85f701263b",
+      "bytes": 752,
+      "kind": "complete-original-file"
+    },
+    {
+      "path": "OriginalAnnotationComparator.swift",
+      "sha256": "350348cd66eb465c30bf0ed28070563d65ba6317cff5b952fe50454904ffc797",
+      "bytes": 1802,
+      "kind": "exact-original-method-in-declared-shell"
+    },
+    {
+      "path": "Tests/AnnotationSortOrder/Cases.swift",
+      "sha256": "86de15ff1229bda1c584ea99a53fd14df029fcc31bf8ee780e7e66b150a34aca",
+      "bytes": 6055,
+      "kind": "test-cases"
+    }
+  ],
+  "runner_sha256": "6cf4f5ed641d66591ee22c216116ea6d5d619f8686c3c35ce6bb1785fd3c1d02",
+  "scope": "Pure original comparator, original full value/sort/insertion files, real sorting/insertion; not full tree/store/Combine/UI/native acceptance."
+}

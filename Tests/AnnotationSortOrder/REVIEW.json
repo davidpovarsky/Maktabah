@@ -1,0 +1,178 @@
+{
+  "scope": "Original annotation descending strict ordering",
+  "base": "0b97393ad2d811304d54f3ba49497e0554eeafd2",
+  "base_tree": "1fdec9737d122306fe043193d81003f3a7929d2c",
+  "branch": "otz/completion-annotation-sort-20261204",
+  "product": {
+    "path": "Source/Features/Annotations/Database/AnnotationTreeBuilder.swift",
+    "baseline_blob": "6d40f617d58f70fda0028b6469ac5a8768f142a9",
+    "baseline_sha256": "a7d64c575cc7e1ec6c59e81dc2ad7e8aca7dd10e2c7c52aa587146cbefa3e14e",
+    "candidate_blob": "065385f82a9d905f35109912640d7402cbd626dd",
+    "candidate_sha256": "2f8d8af8174e739af5201a18412833a204f8bc2db24f5e1f79331ae1161d10a9",
+    "lines_added": 3,
+    "lines_removed": 2,
+    "all_bytes_outside_method_unchanged": true,
+    "field_logic_unchanged_sha256": "6d3449060e88be30ef69dce5e1926a94cec2a6ab9ed8e3a0496917f6ee24f83f"
+  },
+  "upstream": {
+    "repository": "bismillah-100/Maktabah",
+    "sha": "4203de5fd77beb119e5826e039be1a61325f7be0",
+    "full_file_blob": "31f5c790d16021169fa7b5e3a8d25750d1f2d810",
+    "exact_baseline_method_sha256": "c018fa02e75630d2107875ca2d2592392422453b138b1acde51fbcfe55630c23",
+    "classification": "UPSTREAM_OWNED original method; existing whole-file fork divergence retained"
+  },
+  "execution": {
+    "baseline_job": "job_7550e4c74190",
+    "candidate_job": "job_8c0a9fb2c02c",
+    "baseline": {
+      "label": "baseline",
+      "compile_exit": 0,
+      "inputs_sha256": "a49b4ec48ec88c4eec72c99d0d409e992af7e4fca1228428dab1efb506ecfab7",
+      "compile_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "run_exit": 1,
+      "run_sha256": "046f72a464fed64b6d9f1831834769992c5160be20272495d8f440b1737483e1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executable_sha256": "dd8b1ea346bb62891c2c0cb38b4dd348f5cda00a9e778f89d5183346dc350da7",
+      "passed": 34,
+      "failed": 16,
+      "failed_checks": [
+        "createdAt.descending.strict-self",
+        "createdAt.descending.strict-equivalent",
+        "createdAt.descending.actual-sort-keeps-equal-row-order",
+        "createdAt.descending.original-insertion-equal-boundary",
+        "context.descending.strict-self",
+        "context.descending.strict-equivalent",
+        "context.descending.actual-sort-keeps-equal-row-order",
+        "context.descending.original-insertion-equal-boundary",
+        "page.descending.strict-self",
+        "page.descending.strict-equivalent",
+        "page.descending.actual-sort-keeps-equal-row-order",
+        "page.descending.original-insertion-equal-boundary",
+        "part.descending.strict-self",
+        "part.descending.strict-equivalent",
+        "part.descending.actual-sort-keeps-equal-row-order",
+        "part.descending.original-insertion-equal-boundary"
+      ],
+      "test_state": "EXECUTED_FAIL"
+    },
+    "candidate": {
+      "label": "candidate",
+      "compile_exit": 0,
+      "inputs_sha256": "e6064276b8793d8b60d33a93589429f72eb0c381beabfed2748a564f548b308e",
+      "compile_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "run_exit": 0,
+      "run_sha256": "161e9e02b2777fb46db0667f130be714fa575f8b9e1a114572b14e1300271c80",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "executable_sha256": "e9aef523a36e29de147b19702151218145337146d4ed421f175297c25814abc4",
+      "passed": 50,
+      "failed": 0,
+      "failed_checks": [],
+      "test_state": "EXECUTED_PASS"
+    },
+    "compiler": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+    "compiler_sha256": "af1677fded5375ea13562c192426a847958228870ba4a26648d7f79086da835e",
+    "changed_compile_input": [
+      {
+        "path": "OriginalAnnotationComparator.swift",
+        "baseline": "a03db08abfdab5be236bd0f4512668b77b9b371eb62158b8b0a789b99fb683dd",
+        "candidate": "350348cd66eb465c30bf0ed28070563d65ba6317cff5b952fe50454904ffc797"
+      }
+    ],
+    "baseline_extraction": {
+      "begin_marker": "    private func compareAnnotationProperties(",
+      "end_marker": "    private func maxCreatedAt(",
+      "method_sha256": "c018fa02e75630d2107875ca2d2592392422453b138b1acde51fbcfe55630c23",
+      "method_bytes": 1256,
+      "full_source_start_line": 485,
+      "shell_sha256": "aa21d55d1cb2392efa9579c359fc23f6f4eabc48d55a6ca92b0bcef5881400c9"
+    },
+    "candidate_extraction": {
+      "begin_marker": "    private func compareAnnotationProperties(",
+      "end_marker": "    private func maxCreatedAt(",
+      "method_sha256": "ca226087fabbc394633ba6f7a059f7e57212b238fe31ffa75ccdcf5f4ffa212d",
+      "method_bytes": 1285,
+      "full_source_start_line": 485,
+      "shell_sha256": "aa21d55d1cb2392efa9579c359fc23f6f4eabc48d55a6ca92b0bcef5881400c9"
+    }
+  },
+  "evidence": [
+    {
+      "path": "baseline01/INPUTS.json",
+      "sha256": "a49b4ec48ec88c4eec72c99d0d409e992af7e4fca1228428dab1efb506ecfab7",
+      "bytes": 3769
+    },
+    {
+      "path": "baseline01/RESULT.json",
+      "sha256": "524385f074073ab6d2b337684b426bb61369600fee030aae0301ad99f4ebd1ca",
+      "bytes": 1387
+    },
+    {
+      "path": "baseline01/compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "baseline01/run.json",
+      "sha256": "046f72a464fed64b6d9f1831834769992c5160be20272495d8f440b1737483e1",
+      "bytes": 7760
+    },
+    {
+      "path": "baseline01/run.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "candidate01/INPUTS.json",
+      "sha256": "e6064276b8793d8b60d33a93589429f72eb0c381beabfed2748a564f548b308e",
+      "bytes": 3778
+    },
+    {
+      "path": "candidate01/RESULT.json",
+      "sha256": "10a4acaddce45b067cf2bb03a4082d7499d977d77f9804d050f1ed9a79e7f237",
+      "bytes": 593
+    },
+    {
+      "path": "candidate01/compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "candidate01/run.json",
+      "sha256": "161e9e02b2777fb46db0667f130be714fa575f8b9e1a114572b14e1300271c80",
+      "bytes": 7755
+    },
+    {
+      "path": "candidate01/run.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ],
+  "qualification": {
+    "complete_production_files": 4,
+    "method_boundary": "Byte-exact original private comparator in explicit minimal class shell holding original sortOption",
+    "real_algorithms": "Swift sorted and complete original insertionIndex",
+    "not_executed": [
+      "full AnnotationTreeBuilder",
+      "Combine event handling",
+      "annotation store",
+      "database",
+      "UserDefaults",
+      "UI",
+      "App",
+      "native",
+      "SDK",
+      "filtered AnnotationImportSafety"
+    ]
+  },
+  "coordination": {
+    "conversation_id": "conv-29cba681280745669204bb615df8dbb9",
+    "asana_claim": "1221156736565114",
+    "heartbeat_at": 1796363881,
+    "owner_scan_at": "2026-12-04T05:53:53.048375Z",
+    "worktrees": 128,
+    "clean": 117,
+    "old_read_failures": 9,
+    "known_bulk_absent_or_empty_index": 2,
+    "cwd_processes": 0
+  }
+}

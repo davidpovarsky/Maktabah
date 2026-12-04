@@ -482,7 +482,8 @@ final class AnnotationTreeBuilder: @unchecked Sendable {
         return lhs.title.localizedCaseInsensitiveCompare(rhs.title) == .orderedAscending
     }
 
-    private func compareAnnotationProperties(_ left: Annotation, _ right: Annotation) -> Bool {
+    private func compareAnnotationProperties(_ lhs: Annotation, _ rhs: Annotation) -> Bool {
+        let (left, right) = sortOption.isAscending ? (lhs, rhs) : (rhs, lhs)
         let orderedAscending: Bool
         switch sortOption.field {
         case .createdAt:
@@ -507,7 +508,7 @@ final class AnnotationTreeBuilder: @unchecked Sendable {
                 orderedAscending = left.part < right.part
             }
         }
-        return sortOption.isAscending ? orderedAscending : !orderedAscending
+        return orderedAscending
     }
 
     private func maxCreatedAt(for node: AnnotationNode, cache: inout [ObjectIdentifier: Int64]) -> Int64 {
