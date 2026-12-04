@@ -32,7 +32,7 @@ final class UserFontManager {
         
         var loadedNames: [String] = []
         for fileURL in files {
-            if fileURL.pathExtension == "ttf" || fileURL.pathExtension == "otf" {
+            if ["ttf", "otf"].contains(fileURL.pathExtension.lowercased()) {
                 if let fontName = registerFont(at: fileURL) {
                     loadedNames.append(fontName)
                 }
@@ -57,30 +57,117 @@ final class UserFontManager {
         // Start accessing security scoped resource if picked from DocumentPicker
         let _ = url.startAccessingSecurityScopedResource()
         defer { url.stopAccessingSecurityScopedResource() }
-        
-        let destinationURL = customFontsDirectory.appendingPathComponent(url.lastPathComponent)
-        
-        // Remove existing if any
-        if fileManager.fileExists(atPath: destinationURL.path) {
-            try fileManager.removeItem(at: destinationURL)
-        }
-        
-        try fileManager.copyItem(at: url, to: destinationURL)
-        
-        if let fontName = registerFont(at: destinationURL) {
-            DispatchQueue.main.async {
-                if !self.userFontNames.contains(fontName) {
-                    self.userFontNames.append(fontName)
-                }
-            }
+
+        let directory = customFontsDirectory
+        let destinationURL = directory.appendingPathComponent(url.lastPathComponent)
+        let registrationError = NSError(domain: "UserFontManager", code: 1, userInfo: [NSLocalizedDescriptionKey: "Gagal meregistrasi font."])
+
+        // Re-importing the durable file must never remove its own source.
+        if url.standardizedFileURL == destinationURL.standardizedFileURL {
+            guard let fontName = registerFont(at: destinationURL) else { throw registrationError }
+            publishImportedFont(fontName, replacing: [])
             return fontName
-        } else {
-            // Cleanup on failure
-            try? fileManager.removeItem(at: destinationURL)
-            throw NSError(domain: "UserFontManager", code: 1, userInfo: [NSLocalizedDescriptionKey: "Gagal meregistrasi font."])
+        }
+
+        // Validate an unregistered copy before changing the previous file or registration.
+        let stagingDirectory = directory.appendingPathComponent(".font-import-\(UUID().uuidString)", isDirectory: true)
+        try fileManager.createDirectory(at: stagingDirectory, withIntermediateDirectories: false)
+        var mayRemoveStaging = true
+        defer {
+            if mayRemoveStaging { try? fileManager.removeItem(at: stagingDirectory) }
+        }
+        let stagedURL = stagingDirectory.appendingPathComponent(url.lastPathComponent)
+        try fileManager.copyItem(at: url, to: stagedURL)
+        guard let provider = CGDataProvider(url: stagedURL as CFURL),
+              let font = CGFont(provider),
+              font.postScriptName != nil || font.fullName != nil else { throw registrationError }
+
+        let hadPreviousFile = fileManager.fileExists(atPath: destinationURL.path)
+        if hadPreviousFile && fileManager.contentsEqual(atPath: stagedURL.path, andPath: destinationURL.path) {
+            guard let fontName = registerFont(at: destinationURL) else { throw registrationError }
+            publishImportedFont(fontName, replacing: [])
+            return fontName
+        }
+        let previousData = hadPreviousFile ? try Data(contentsOf: destinationURL) : nil
+        let previousNames = fontURLs.filter { $0.value == destinationURL }.map(\.key)
+        let backupName = ".font-backup-\(UUID().uuidString)"
+        let backupURL = directory.appendingPathComponent(backupName)
+        var removedPreviousRegistration = false
+        if hadPreviousFile {
+            var error: Unmanaged<CFError>?
+            removedPreviousRegistration = CTFontManagerUnregisterFontsForURL(destinationURL as CFURL, .process, &error)
+            if !removedPreviousRegistration {
+                guard let nativeError = error?.takeRetainedValue() else { throw registrationError }
+                let nsError = nativeError as Error as NSError
+                guard nsError.domain == kCTFontManagerErrorDomain as String,
+                      nsError.code == CTFontManagerError.notRegistered.rawValue else { throw nsError }
+            }
+        }
+
+        var installedFile = false
+        do {
+            // CoreText registrations keep their URL: register only after the file is durable.
+            mayRemoveStaging = false
+            if hadPreviousFile {
+                _ = try fileManager.replaceItemAt(destinationURL, withItemAt: stagedURL, backupItemName: backupName, options: .withoutDeletingBackupItem)
+            } else {
+                try fileManager.moveItem(at: stagedURL, to: destinationURL)
+            }
+            installedFile = true
+            guard let fontName = registerFont(at: destinationURL) else { throw registrationError }
+            mayRemoveStaging = true
+            try? fileManager.removeItem(at: backupURL)
+            publishImportedFont(fontName, replacing: previousNames)
+            return fontName
+        } catch {
+            let importError = error
+            do {
+                if let previousData {
+                    // A failed replacement can relocate the original; keep every recovery copy
+                    // until the original bytes and registration are back at the durable URL.
+                    if (try? Data(contentsOf: destinationURL)) != previousData {
+                        let reportedOriginal = (importError as NSError).userInfo["NSFileOriginalItemLocationKey"] as? URL
+                        let candidates = [backupURL, reportedOriginal, stagedURL].compactMap { $0 }
+                        guard let recoveryURL = candidates.first(where: { (try? Data(contentsOf: $0)) == previousData }) else {
+                            throw registrationError
+                        }
+                        if fileManager.fileExists(atPath: destinationURL.path) {
+                            _ = try fileManager.replaceItemAt(destinationURL, withItemAt: recoveryURL, backupItemName: nil, options: .usingNewMetadataOnly)
+                        } else {
+                            try fileManager.moveItem(at: recoveryURL, to: destinationURL)
+                        }
+                    }
+                    if removedPreviousRegistration && registerFont(at: destinationURL) == nil {
+                        throw registrationError
+                    }
+                } else if installedFile {
+                    try fileManager.removeItem(at: destinationURL)
+                }
+                mayRemoveStaging = true
+            } catch {
+                // Do not clean up a possible recovery copy when rollback itself fails.
+                throw NSError(domain: "UserFontManager", code: 2, userInfo: [
+                    NSLocalizedDescriptionKey: "Gagal memulihkan font sebelumnya.",
+                    NSUnderlyingErrorKey: error,
+                    NSFilePathErrorKey: backupURL.path,
+                    "UserFontManagerImportError": importError
+                ])
+            }
+            throw importError
         }
     }
-    
+
+    private func publishImportedFont(_ fontName: String, replacing previousNames: [String]) {
+        let removedNames = previousNames.filter { $0 != fontName }
+        for name in removedNames { fontURLs.removeValue(forKey: name) }
+        DispatchQueue.main.async {
+            self.userFontNames.removeAll { removedNames.contains($0) }
+            if !self.userFontNames.contains(fontName) {
+                self.userFontNames.append(fontName)
+            }
+        }
+    }
+
     private func registerFont(at url: URL) -> String? {
         guard let fontDataProvider = CGDataProvider(url: url as CFURL),
               let font = CGFont(fontDataProvider) else {
@@ -91,19 +178,19 @@ final class UserFontManager {
         let fullName = font.fullName as String?
         
         var error: Unmanaged<CFError>?
+        guard let fontName = postScriptName ?? fullName else { return nil }
         if !CTFontManagerRegisterFontsForURL(url as CFURL, .process, &error) {
-            if let error = error?.takeRetainedValue() as Error? {
-                let nsError = error as NSError
-                // 305 = kCTFontManagerErrorAlreadyRegistered. We can ignore this and return the name
-                if nsError.code != 305 {
-                    Logger.app.error("Error registering custom font: \(error.localizedDescription, privacy: .public)")
-                    return nil
-                }
+            guard let nativeError = error?.takeRetainedValue() else { return nil }
+            let nsError = nativeError as Error as NSError
+            // A repeat registration of this URL is distinct from a duplicated font name.
+            guard nsError.domain == kCTFontManagerErrorDomain as String,
+                  nsError.code == CTFontManagerError.alreadyRegistered.rawValue else {
+                Logger.app.error("Error registering custom font: \(nsError.localizedDescription, privacy: .public)")
+                return nil
             }
         }
-        
-        
-        fontURLs[postScriptName ?? fullName ?? ""] = url
-        return postScriptName ?? fullName
+
+        fontURLs[fontName] = url
+        return fontName
     }
 }
