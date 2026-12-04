@@ -1,0 +1,39 @@
+{
+  "schema": "otz-final03-original-pr37-intake/1",
+  "base": "279e662bc414868c6a6deef3685decd69a579d40",
+  "incoming": "8a11b5a6509c1150ff943e498d2c333a33726fc8",
+  "at_utc": "2026-12-04T00:03:51.443050+00:00",
+  "source_tree_before_evidence": "f6bfaa9a37d6bc5af9b0f660857d370e34b30e88",
+  "conflicts": [
+    "Scripts/CI/verify-otzaria-xcode-project.py"
+  ],
+  "resolution": "Exact original owner verifier; independently proven only comments and original reviewed two-manifest predicate differ",
+  "old_verifier_sha256": "9d9c3cf9c98c9a1fd2b499f48b18ff2cb3fd94ff9c3df278ad1bd9ee16602ecb",
+  "new_verifier_sha256": "6cca25611e96360da85ecbd05b8b13058863dab939674aa3cb738e1158326e9c",
+  "package_sha256": "3602e7af22324addee21157dc5b8d3915e181aa946e093c9b11d0f68a0a21f24",
+  "pbx_sha256": "388f6c2a321fc9217f3197b19ba8071cdb0383d4e28198346c2575b2581e31e6",
+  "physically_bound_inputs": 334,
+  "otzaria_swift_inputs": 196,
+  "ui_routing_host_inputs": 131,
+  "materialized_missing_count": 332,
+  "original_owner_negative_control_receipt": {
+    "path": "/mnt/development/projects/evidence/otz-pro03-firstsave-membership-20261203/spm-d7-followup08/RESULT.json",
+    "bytes": 91511,
+    "sha256": "b866109d4f6ea1022fd5bf4b180735adec3e4bdf81b80ffa5edf518a239e413e",
+    "rerun": false
+  },
+  "actual_current_source_verifier": {
+    "argv": [
+      "/usr/bin/python3",
+      "/mnt/development/projects/worktrees/Maktabah-otz-final03-native-20261203/Scripts/CI/verify-otzaria-xcode-project.py"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 0.5524739400134422,
+    "stdout": "Verified Maktabah-iOS app/package source ownership for 196 Otzaria Swift files, Notebook first Save, both search frameworks, and required dictionaries\n",
+    "stderr": ""
+  },
+  "native_builds_tests_repeated": 0,
+  "mac_format_repeated": 0,
+  "generator_repeated": 0,
+  "paired_project_reuse_boundary": "Paired8a4/PBX288329 already passed unchanged9d9. The only updated predicate evaluates identically for actualPackage3602, and every other verifier byte is unchanged. No second paired verifier/native run is needed."
+}
