@@ -17,8 +17,26 @@ struct StudyWorkspacePersistence {
         }
     }
 
+    private struct VersionEnvelope: Decodable {
+        let version: Int
+    }
+
+    private func validateVersion(_ bytes: Data) throws {
+        // Inspect only the envelope first: a future model may not decode as v1.
+        // Missing/malformed envelopes remain eligible for corrupt-file recovery.
+        guard let envelope = try? JSONDecoder().decode(VersionEnvelope.self, from: bytes) else { return }
+        guard envelope.version == StudyWorkspaceSnapshot.currentVersion else {
+            throw StudyWorkspaceError.unsupportedVersion
+        }
+    }
+
     private func decode(_ source: URL) throws -> StudyWorkspaceSnapshot {
-        let value = try JSONDecoder().decode(StudyWorkspaceSnapshot.self, from: Data(contentsOf: source))
+        try decode(Data(contentsOf: source))
+    }
+
+    private func decode(_ bytes: Data) throws -> StudyWorkspaceSnapshot {
+        try validateVersion(bytes)
+        let value = try JSONDecoder().decode(StudyWorkspaceSnapshot.self, from: bytes)
         try value.validate()
         return value
     }
@@ -48,10 +66,21 @@ struct StudyWorkspacePersistence {
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
         let bytes = try encoder.encode(value)
+        // Refuse unsupported durable state before replacing either file, even
+        // when its future payload cannot be decoded by the current model.
+        var previousBytes: Data?
+        if fm.fileExists(atPath: url.path) {
+            let previous = try Data(contentsOf: url)
+            try validateVersion(previous)
+            previousBytes = previous
+        }
+        if fm.fileExists(atPath: backupURL.path) {
+            try validateVersion(Data(contentsOf: backupURL))
+        }
         try fm.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
         // Copy only a validated previous version into .bak; corrupt primary never poisons backup.
-        if fm.fileExists(atPath: url.path), (try? decode(url)) != nil {
-            try Data(contentsOf: url).write(to: backupURL, options: .atomic)
+        if let previousBytes, (try? decode(previousBytes)) != nil {
+            try previousBytes.write(to: backupURL, options: .atomic)
         }
         try bytes.write(to: url, options: .atomic)
     }
