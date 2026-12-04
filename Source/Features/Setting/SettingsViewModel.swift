@@ -44,7 +44,7 @@ final class SettingsViewModel {
     }
 
     enum PendingCollisionAction {
-        case moveFolder(url: URL)
+        case moveFolder(url: URL, onCompletion: ((Bool) -> Void)?)
     }
 
     private var pendingCollisionAction: PendingCollisionAction?
@@ -163,9 +163,8 @@ final class SettingsViewModel {
                     if let storageError = error as? StorageError,
                        case .collision(let url) = storageError, let safeUrl = url
                     {
-                        self.pendingCollisionAction = .moveFolder(url: safeUrl)
+                        self.pendingCollisionAction = .moveFolder(url: safeUrl, onCompletion: onCompletion)
                         self.showCollisionAlert = true
-                        onCompletion?(false)
                     } else {
                         ReusableFunc.showAlert(
                             title: String(localized: .Setting.errorFolderAnnotations),
@@ -270,28 +269,33 @@ final class SettingsViewModel {
 
     func resolveCollision(_ resolution: AppConfig.MigrationResolution) {
         guard let action = pendingCollisionAction else { return }
+        pendingCollisionAction = nil
 
         switch action {
-        case .moveFolder(let url):
+        case .moveFolder(let url, let onCompletion):
             if resolution == .ask {
-                pendingCollisionAction = nil
+                onCompletion?(false)
                 return
             }
 
             SettingsActions.chooseAnnotationsAndResultsFolder(resolution: resolution, retryURL: url) { [weak self] result in
                 DispatchQueue.main.async {
-                    guard let self = self else { return }
-                    self.pendingCollisionAction = nil
+                    guard let self = self else {
+                        onCompletion?(false)
+                        return
+                    }
                     switch result {
                     case .success:
                         self.refreshPaths()
+                        onCompletion?(true)
                     case .failure(let error):
                         ReusableFunc.showAlert(
                             title: String(localized: .Setting.errorFolderAnnotations),
                             message: error.localizedDescription
                         )
+                        onCompletion?(false)
                     case .none:
-                        break
+                        onCompletion?(false)
                     }
                 }
             }

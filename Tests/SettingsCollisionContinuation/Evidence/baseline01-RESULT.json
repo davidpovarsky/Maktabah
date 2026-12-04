@@ -1,0 +1,406 @@
+{
+  "compile": {
+    "command": [
+      "/usr/bin/nice",
+      "-n",
+      "10",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-swift-version",
+      "6",
+      "-j",
+      "1",
+      "-parse-as-library",
+      "-module-cache-path",
+      "/Users/m1/builds/Maktabah-dbe965f7-settings-collision-29cba681/module-cache",
+      "/Users/m1/builds/Maktabah-dbe965f7-settings-collision-29cba681/receipts/baseline01/inputs/Source/Features/Setting/SettingsViewModel.swift",
+      "/Users/m1/builds/Maktabah-dbe965f7-settings-collision-29cba681/receipts/baseline01/inputs/Source/Core/Configuration/StorageError.swift",
+      "/Users/m1/builds/Maktabah-dbe965f7-settings-collision-29cba681/receipts/baseline01/inputs/Source/Core/Configuration/AppLogger.swift",
+      "/Users/m1/builds/Maktabah-dbe965f7-settings-collision-29cba681/receipts/baseline01/ComponentBoundaries.swift",
+      "/Users/m1/builds/Maktabah-dbe965f7-settings-collision-29cba681/receipts/baseline01/inputs/Tests/SettingsCollisionContinuation/Cases.swift",
+      "-o",
+      "/Users/m1/builds/Maktabah-dbe965f7-settings-collision-29cba681/receipts/baseline01/SettingsCollisionContinuationControls"
+    ],
+    "exit": 0,
+    "elapsed_seconds": 5.198704,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_bytes": 0,
+    "stderr_bytes": 0
+  },
+  "runs": [
+    {
+      "command": [
+        "/Users/m1/builds/Maktabah-dbe965f7-settings-collision-29cba681/receipts/baseline01/SettingsCollisionContinuationControls",
+        "direct_success"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.215242,
+      "stdout_sha256": "a5da0f69d968ae21d82d32fda7101488db2284c6f02d8d90bc7714c2a492eebb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1267,
+      "stderr_bytes": 0,
+      "mode": "direct_success",
+      "cases": 17,
+      "passed": 17,
+      "failed": 0
+    },
+    {
+      "command": [
+        "/Users/m1/builds/Maktabah-dbe965f7-settings-collision-29cba681/receipts/baseline01/SettingsCollisionContinuationControls",
+        "direct_failure"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.013046,
+      "stdout_sha256": "6a8e9cc55c740e3cbd32e5b74a1aa72ba66a42890c3df5e4354e902203974cd4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1267,
+      "stderr_bytes": 0,
+      "mode": "direct_failure",
+      "cases": 17,
+      "passed": 17,
+      "failed": 0
+    },
+    {
+      "command": [
+        "/Users/m1/builds/Maktabah-dbe965f7-settings-collision-29cba681/receipts/baseline01/SettingsCollisionContinuationControls",
+        "direct_cancel"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.007684,
+      "stdout_sha256": "0ad1b9435317d3b00be455cb8675e4fbf03762c2e76e673cf8fee1b539102072",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1249,
+      "stderr_bytes": 0,
+      "mode": "direct_cancel",
+      "cases": 17,
+      "passed": 17,
+      "failed": 0
+    },
+    {
+      "command": [
+        "/Users/m1/builds/Maktabah-dbe965f7-settings-collision-29cba681/receipts/baseline01/SettingsCollisionContinuationControls",
+        "nil_collision"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.007596,
+      "stdout_sha256": "adcdb944dfd14274baadf1520b6e1b771219804820d5636c6dce887d658edf7a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1249,
+      "stderr_bytes": 0,
+      "mode": "nil_collision",
+      "cases": 17,
+      "passed": 17,
+      "failed": 0
+    },
+    {
+      "command": [
+        "/Users/m1/builds/Maktabah-dbe965f7-settings-collision-29cba681/receipts/baseline01/SettingsCollisionContinuationControls",
+        "keep_success"
+      ],
+      "exit": 1,
+      "elapsed_seconds": 0.007395,
+      "stdout_sha256": "163bee9c1aad285d806909ff252999245fc45a7f164cd280504e2b886cea72e5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1865,
+      "stderr_bytes": 0,
+      "mode": "keep_success",
+      "cases": 25,
+      "passed": 22,
+      "failed": 3
+    },
+    {
+      "command": [
+        "/Users/m1/builds/Maktabah-dbe965f7-settings-collision-29cba681/receipts/baseline01/SettingsCollisionContinuationControls",
+        "overwrite_success"
+      ],
+      "exit": 1,
+      "elapsed_seconds": 0.007307,
+      "stdout_sha256": "2630c1d55d8f4ab0dd305f79b7f53e60f6eaa76a32234818aa2dd5281f4997d2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1995,
+      "stderr_bytes": 0,
+      "mode": "overwrite_success",
+      "cases": 25,
+      "passed": 22,
+      "failed": 3
+    },
+    {
+      "command": [
+        "/Users/m1/builds/Maktabah-dbe965f7-settings-collision-29cba681/receipts/baseline01/SettingsCollisionContinuationControls",
+        "keep_failure"
+      ],
+      "exit": 1,
+      "elapsed_seconds": 0.007807,
+      "stdout_sha256": "26371952d3f820f5a8c73c3a575bc0553b6321d6953f7bca9b9f64e972ba1fe8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1864,
+      "stderr_bytes": 0,
+      "mode": "keep_failure",
+      "cases": 25,
+      "passed": 23,
+      "failed": 2
+    },
+    {
+      "command": [
+        "/Users/m1/builds/Maktabah-dbe965f7-settings-collision-29cba681/receipts/baseline01/SettingsCollisionContinuationControls",
+        "overwrite_failure"
+      ],
+      "exit": 1,
+      "elapsed_seconds": 0.007702,
+      "stdout_sha256": "84aeea4167d6068dbb016203a4b16dbf70e20aa3d17321dadf0b9fe2a3eed3cf",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1994,
+      "stderr_bytes": 0,
+      "mode": "overwrite_failure",
+      "cases": 25,
+      "passed": 23,
+      "failed": 2
+    },
+    {
+      "command": [
+        "/Users/m1/builds/Maktabah-dbe965f7-settings-collision-29cba681/receipts/baseline01/SettingsCollisionContinuationControls",
+        "retry_cancel"
+      ],
+      "exit": 1,
+      "elapsed_seconds": 0.00726,
+      "stdout_sha256": "142f34243195361889a22b373ebef6add0079b8f1037dc517a5f5a69149219a9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1864,
+      "stderr_bytes": 0,
+      "mode": "retry_cancel",
+      "cases": 25,
+      "passed": 23,
+      "failed": 2
+    },
+    {
+      "command": [
+        "/Users/m1/builds/Maktabah-dbe965f7-settings-collision-29cba681/receipts/baseline01/SettingsCollisionContinuationControls",
+        "alert_cancel"
+      ],
+      "exit": 1,
+      "elapsed_seconds": 0.007047,
+      "stdout_sha256": "06a3d76221dc6b0d74f44bb1174fbd51ddbeddff4b4dd7e57e15012cfdbe5cdd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1363,
+      "stderr_bytes": 0,
+      "mode": "alert_cancel",
+      "cases": 18,
+      "passed": 17,
+      "failed": 1
+    },
+    {
+      "command": [
+        "/Users/m1/builds/Maktabah-dbe965f7-settings-collision-29cba681/receipts/baseline01/SettingsCollisionContinuationControls",
+        "no_completion_keep"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.007281,
+      "stdout_sha256": "76812c1bc5340710fab83b15315805b3b310917f3d2d93ba7b51baa14bc0284a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 2018,
+      "stderr_bytes": 0,
+      "mode": "no_completion_keep",
+      "cases": 25,
+      "passed": 25,
+      "failed": 0
+    },
+    {
+      "command": [
+        "/Users/m1/builds/Maktabah-dbe965f7-settings-collision-29cba681/receipts/baseline01/SettingsCollisionContinuationControls",
+        "no_completion_cancel"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.007342,
+      "stdout_sha256": "1d2274e3cf86e59fde54f785991c2dd7b2617402b59ff5519737e3ce8ff09bf2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1514,
+      "stderr_bytes": 0,
+      "mode": "no_completion_cancel",
+      "cases": 18,
+      "passed": 18,
+      "failed": 0
+    },
+    {
+      "command": [
+        "/Users/m1/builds/Maktabah-dbe965f7-settings-collision-29cba681/receipts/baseline01/SettingsCollisionContinuationControls",
+        "repeated_resolution_pending"
+      ],
+      "exit": 1,
+      "elapsed_seconds": 0.007066,
+      "stdout_sha256": "49ffe7c2cb80799c3540e526dd0e5a2191424fc0b38f992b22343b1e226fd5d7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 2462,
+      "stderr_bytes": 0,
+      "mode": "repeated_resolution_pending",
+      "cases": 27,
+      "passed": 22,
+      "failed": 5
+    },
+    {
+      "command": [
+        "/Users/m1/builds/Maktabah-dbe965f7-settings-collision-29cba681/receipts/baseline01/SettingsCollisionContinuationControls",
+        "completion_reentry"
+      ],
+      "exit": 1,
+      "elapsed_seconds": 0.007207,
+      "stdout_sha256": "ec5647dfb7c80b10d391af72dda47bb1e1dbe9b69725d422a4f6d3f84c393896",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 2857,
+      "stderr_bytes": 0,
+      "mode": "completion_reentry",
+      "cases": 35,
+      "passed": 23,
+      "failed": 12
+    },
+    {
+      "command": [
+        "/Users/m1/builds/Maktabah-dbe965f7-settings-collision-29cba681/receipts/baseline01/SettingsCollisionContinuationControls",
+        "cancel_reentry"
+      ],
+      "exit": 1,
+      "elapsed_seconds": 0.007205,
+      "stdout_sha256": "5826faa5182bb9ff47e69c222ad25e538ef98d6e83f6d10b88da65c3c6580d8b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 2197,
+      "stderr_bytes": 0,
+      "mode": "cancel_reentry",
+      "cases": 28,
+      "passed": 18,
+      "failed": 10
+    },
+    {
+      "command": [
+        "/Users/m1/builds/Maktabah-dbe965f7-settings-collision-29cba681/receipts/baseline01/SettingsCollisionContinuationControls",
+        "disable_direct"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.007818,
+      "stdout_sha256": "ac4fd99e2163ddf6fc79300b3a3315744603887a01fd5b3d9d80a4ec2ac98e56",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1661,
+      "stderr_bytes": 0,
+      "mode": "disable_direct",
+      "cases": 22,
+      "passed": 22,
+      "failed": 0
+    },
+    {
+      "command": [
+        "/Users/m1/builds/Maktabah-dbe965f7-settings-collision-29cba681/receipts/baseline01/SettingsCollisionContinuationControls",
+        "disable_keep"
+      ],
+      "exit": 1,
+      "elapsed_seconds": 0.009102,
+      "stdout_sha256": "1bb982c5b86b9538a43341dc00f1f3c6fa918f35054d26d2ae25dc332d62a9b5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 2217,
+      "stderr_bytes": 0,
+      "mode": "disable_keep",
+      "cases": 30,
+      "passed": 21,
+      "failed": 9
+    },
+    {
+      "command": [
+        "/Users/m1/builds/Maktabah-dbe965f7-settings-collision-29cba681/receipts/baseline01/SettingsCollisionContinuationControls",
+        "disable_overwrite"
+      ],
+      "exit": 1,
+      "elapsed_seconds": 0.007718,
+      "stdout_sha256": "92a453699839bc4a75c8b2f6a8953ddba6044f7bfebb8904057109e4f53d310a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 2372,
+      "stderr_bytes": 0,
+      "mode": "disable_overwrite",
+      "cases": 30,
+      "passed": 21,
+      "failed": 9
+    },
+    {
+      "command": [
+        "/Users/m1/builds/Maktabah-dbe965f7-settings-collision-29cba681/receipts/baseline01/SettingsCollisionContinuationControls",
+        "disable_retry_failure"
+      ],
+      "exit": 1,
+      "elapsed_seconds": 0.007712,
+      "stdout_sha256": "1df64cfaa7a01ddbe021180ed735e1cfabb6735a4d008cce8d16cbe929342088",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 2002,
+      "stderr_bytes": 0,
+      "mode": "disable_retry_failure",
+      "cases": 24,
+      "passed": 23,
+      "failed": 1
+    },
+    {
+      "command": [
+        "/Users/m1/builds/Maktabah-dbe965f7-settings-collision-29cba681/receipts/baseline01/SettingsCollisionContinuationControls",
+        "disable_cancel"
+      ],
+      "exit": 1,
+      "elapsed_seconds": 0.007165,
+      "stdout_sha256": "fc7b5669a249f751fa7b5718025fdb982d2004be2253d5210ab3afb5d97e1edb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1529,
+      "stderr_bytes": 0,
+      "mode": "disable_cancel",
+      "cases": 20,
+      "passed": 19,
+      "failed": 1
+    },
+    {
+      "command": [
+        "/Users/m1/builds/Maktabah-dbe965f7-settings-collision-29cba681/receipts/baseline01/SettingsCollisionContinuationControls",
+        "disable_cloud_failure"
+      ],
+      "exit": 1,
+      "elapsed_seconds": 0.007231,
+      "stdout_sha256": "ffe3ba296c2f6dff756bc2e287ed7984dc00e007aea0f282b60a42ae51e4662a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 2496,
+      "stderr_bytes": 0,
+      "mode": "disable_cloud_failure",
+      "cases": 30,
+      "passed": 21,
+      "failed": 9
+    },
+    {
+      "command": [
+        "/Users/m1/builds/Maktabah-dbe965f7-settings-collision-29cba681/receipts/baseline01/SettingsCollisionContinuationControls",
+        "enable_success"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.007102,
+      "stdout_sha256": "d1d09ad0a465b708ce1646b7313a1ac3639fd7eada75707a3228d433350d903f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1123,
+      "stderr_bytes": 0,
+      "mode": "enable_success",
+      "cases": 15,
+      "passed": 15,
+      "failed": 0
+    },
+    {
+      "command": [
+        "/Users/m1/builds/Maktabah-dbe965f7-settings-collision-29cba681/receipts/baseline01/SettingsCollisionContinuationControls",
+        "enable_failure"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.007514,
+      "stdout_sha256": "879945231a851227f82b91201711ad5372c131f8e51e3da8ce649b2d62ec74b4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1123,
+      "stderr_bytes": 0,
+      "mode": "enable_failure",
+      "cases": 15,
+      "passed": 15,
+      "failed": 0
+    }
+  ],
+  "passed": 461,
+  "failed": 69,
+  "setup_errors": [],
+  "case_count": 530,
+  "inputs_unchanged": true,
+  "exit": 1
+}

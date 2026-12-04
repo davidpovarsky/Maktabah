@@ -1,0 +1,510 @@
+{
+  "schema": 1,
+  "recorded_at": "2026-12-04T11:58:29.109625+00:00",
+  "status": "QUALIFIED_COMPONENT_RED_GREEN",
+  "base": "dbe965f7048db81ff3aea7448f3da0decdcd2439",
+  "branch": "otz/completion-settings-collision-continuation-20261204",
+  "product": {
+    "path": "Source/Features/Setting/SettingsViewModel.swift",
+    "before_sha256": "d6b3e7fb07d68a8fadecd474c428ff4b24673ddfdb377d77ea6f94517bf0f500",
+    "after_sha256": "edaee06185ec277aa981be0f84505f2f7c9398bd1fc0be96b3a0b047af1b1ddc",
+    "before_blob": "a058564182673e70a7e885dedfd7510c0fbf5ccc",
+    "after_blob": "272d29869d5c64ad8a1077183b621354145d831c",
+    "changed_original_units": {
+      "    enum PendingCollisionAction {": {
+        "before_sha256": "20e6ca791b71dbf83c8394041f8f7aa63694acb326f472cdcf212a7c7387b3de",
+        "after_sha256": "334c3ccff497b0050abcd83715284ea6274ef2d2711c2c617df6024c79730d22"
+      },
+      "    func chooseAnnotationsFolder(": {
+        "before_sha256": "54f59bf9966573decb53d06ae1cb7398bc02070a195986168509b5b0afed743f",
+        "after_sha256": "9fb140e8c9f0bc987c9fa6c3cb1b7db49d2eea8c4d36338d61b2074eae9e4334"
+      },
+      "    func resolveCollision(": {
+        "before_sha256": "d08263c0def8e3f7d5f5071fc90265661e6842881e4872b09c1423f0e729d087",
+        "after_sha256": "a82cd43ac5a665467e3987490a76ea73b96bbddc71f3a990362925781f143d86"
+      }
+    },
+    "all_other_product_bytes_inverse_exact": true,
+    "original_setICloud_and_refreshPaths_exact": true,
+    "all_original_weak_captures_retained": true
+  },
+  "raw": {
+    "archive_sha256": "305f123033097076d44f3ff8fc5d4213633b9c0e51cc314857b24b456e260bcf",
+    "archive_bytes": 79814,
+    "indexed_files": 137,
+    "tar_entries": 138,
+    "index_sha256": "dd46d0b097256eae33a1218a79da9364fd54bb5420769381deeb9749f3564884",
+    "all_archive_and_mirrored_hashes_verified": true
+  },
+  "input_bindings": {
+    "baseline01": {
+      "Source/Features/Setting/SettingsViewModel.swift": {
+        "sha256": "d6b3e7fb07d68a8fadecd474c428ff4b24673ddfdb377d77ea6f94517bf0f500",
+        "bytes": 10834
+      },
+      "Source/Core/Configuration/StorageError.swift": {
+        "sha256": "0dc56f97c490a4b3bed8f585f6267fa22c37bb61fc9c4feefd801f62f7ee6f8c",
+        "bytes": 699
+      },
+      "Source/Core/Configuration/AppLogger.swift": {
+        "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436",
+        "bytes": 1513
+      },
+      "Source/Core/Configuration/AppConfig.swift": {
+        "sha256": "76eb7485cab2bea3d1e9e3888db7c6d5f0d17d4f3f5330d98cfb0026b8a40204",
+        "bytes": 26215
+      },
+      "Source/Core/Configuration/SettingsActions.swift": {
+        "sha256": "102868ab32919cada418bbf70870b06e71044358a50772352950c8c7e23489d1",
+        "bytes": 15187
+      },
+      "Source/Features/Setting/SettingsView.swift": {
+        "sha256": "34083a3deb9dab9e54a4979bc2a2933627e1ff83a522170f2e97a8dd959a48bd",
+        "bytes": 22494
+      },
+      "Tests/SettingsCollisionContinuation/Cases.swift": {
+        "sha256": "4178fa2e09670648328a368f29dabdf51117567d86660b4afb2ad0737cecc074",
+        "bytes": 14330
+      },
+      "Tests/SettingsCollisionContinuation/ComponentBoundaries.swift": {
+        "sha256": "1795c21079ec535e0c0489370ccb10b21a4adc9605192fea1fe1e9e5c1427844",
+        "bytes": 5894
+      },
+      "Tests/SettingsCollisionContinuation/run.py": {
+        "sha256": "4efbf3e833bba43fa817495ce660deb0429165e0a0b6877456274803b48be085",
+        "bytes": 9146
+      }
+    },
+    "candidate01": {
+      "Source/Features/Setting/SettingsViewModel.swift": {
+        "sha256": "edaee06185ec277aa981be0f84505f2f7c9398bd1fc0be96b3a0b047af1b1ddc",
+        "bytes": 11036
+      },
+      "Source/Core/Configuration/StorageError.swift": {
+        "sha256": "0dc56f97c490a4b3bed8f585f6267fa22c37bb61fc9c4feefd801f62f7ee6f8c",
+        "bytes": 699
+      },
+      "Source/Core/Configuration/AppLogger.swift": {
+        "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436",
+        "bytes": 1513
+      },
+      "Source/Core/Configuration/AppConfig.swift": {
+        "sha256": "76eb7485cab2bea3d1e9e3888db7c6d5f0d17d4f3f5330d98cfb0026b8a40204",
+        "bytes": 26215
+      },
+      "Source/Core/Configuration/SettingsActions.swift": {
+        "sha256": "102868ab32919cada418bbf70870b06e71044358a50772352950c8c7e23489d1",
+        "bytes": 15187
+      },
+      "Source/Features/Setting/SettingsView.swift": {
+        "sha256": "34083a3deb9dab9e54a4979bc2a2933627e1ff83a522170f2e97a8dd959a48bd",
+        "bytes": 22494
+      },
+      "Tests/SettingsCollisionContinuation/Cases.swift": {
+        "sha256": "4178fa2e09670648328a368f29dabdf51117567d86660b4afb2ad0737cecc074",
+        "bytes": 14330
+      },
+      "Tests/SettingsCollisionContinuation/ComponentBoundaries.swift": {
+        "sha256": "1795c21079ec535e0c0489370ccb10b21a4adc9605192fea1fe1e9e5c1427844",
+        "bytes": 5894
+      },
+      "Tests/SettingsCollisionContinuation/run.py": {
+        "sha256": "4efbf3e833bba43fa817495ce660deb0429165e0a0b6877456274803b48be085",
+        "bytes": 9146
+      }
+    }
+  },
+  "changed_inputs": [
+    "Source/Features/Setting/SettingsViewModel.swift"
+  ],
+  "unchanged_input_count": 8,
+  "compiled": {
+    "whole_original_sources": [
+      "Source/Features/Setting/SettingsViewModel.swift",
+      "Source/Core/Configuration/StorageError.swift",
+      "Source/Core/Configuration/AppLogger.swift"
+    ],
+    "verbatim_original_declaration": "AppConfig.MigrationResolution",
+    "explicit_test_sources": [
+      "ComponentBoundaries.swift",
+      "Cases.swift"
+    ],
+    "original_model_body_modified_by_fixture": false
+  },
+  "pair": {
+    "baseline": {
+      "passed": 461,
+      "failed": 69,
+      "count": 530,
+      "wrapper_exit": 1
+    },
+    "candidate": {
+      "passed": 530,
+      "failed": 0,
+      "count": 530,
+      "wrapper_exit": 0
+    },
+    "same_530_ordered_unique_names": true,
+    "fresh_process_modes": 23,
+    "compile_exits": [
+      0,
+      0
+    ],
+    "compiler_and_runtime_diagnostics_empty": true,
+    "same_host_and_toolchain": true,
+    "no_setup_errors": true,
+    "both_own_process_groups_reaped": true
+  },
+  "toolchain": {
+    "swift_invocation": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    "swift_binary": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend",
+    "swift_binary_sha256": "84b410d8143298f90ab0b721d488dab90e2fdbf23577ae6186162832a1155cb7",
+    "swift_version": "swift-driver version: 1.168.6 Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+    "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+    "xcode": "Xcode 27.0\nBuild version 27A266a",
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "hostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae"
+  },
+  "result_hashes": {
+    "baseline01": "cc7c0140778ee7c5836ed37bb98356a0c37805831bfa5d19d7812ea84f61804a",
+    "candidate01": "dabf1ca2e970fe212df2133f3a3dfd4728f072dd5e82826c294ccb50a05520a5"
+  },
+  "fit": {
+    "baseline01": {
+      "before": {
+        "utc": "2026-12-04T11:52:28.835687+00:00",
+        "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+        "uid": 501,
+        "os": "macOS-27.0-arm64-arm-64bit",
+        "df": {
+          "exit": 0,
+          "out": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk2s5   482797652 360893552  70679548    84% 5542363 706795480    1%   /System/Volumes/Data",
+          "err": ""
+        },
+        "pressure": {
+          "exit": 0,
+          "out": "1",
+          "err": ""
+        },
+        "swap": {
+          "exit": 0,
+          "out": "vm.swapusage: total = 8192.00M  used = 6974.94M  free = 1217.06M  (encrypted)",
+          "err": ""
+        },
+        "vm": {
+          "Pages free": 36509,
+          "Pages active": 198534,
+          "Pages inactive": 195410,
+          "Pages speculative": 2069,
+          "Pages throttled": 0,
+          "Pages wired down": 385509,
+          "Pages purgeable": 1540,
+          "\"Translation faults\"": 5392155860,
+          "Pages copy-on-write": 78503533,
+          "Pages zero filled": 3333065208,
+          "Pages reactivated": 389366552,
+          "Pages purged": 16284226,
+          "File-backed pages": 119724,
+          "Anonymous pages": 276289,
+          "Pages stored in compressor": 638084,
+          "Pages occupied by compressor": 197017,
+          "Decompressions": 395198991,
+          "Compressions": 500450534,
+          "Pageins": 167754014,
+          "Pageouts": 978178,
+          "Swapins": 11038509,
+          "Swapouts": 13333132
+        },
+        "page_size": 16384,
+        "available_pages_bytes": 3833659392,
+        "process_count": 2782,
+        "native": [
+          {
+            "pid": 6071,
+            "ppid": 6066,
+            "cpu": 0.0,
+            "rss_kib": 12272,
+            "comm": "/Users/m1/actions-runner-anytype/bin/Runner.Listener"
+          }
+        ],
+        "cores": {
+          "exit": 0,
+          "out": "10",
+          "err": ""
+        },
+        "swift": {
+          "exit": 0,
+          "out": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+          "err": "swift-driver version: 1.168.6"
+        },
+        "xcode": {
+          "exit": 0,
+          "out": "Xcode 27.0\nBuild version 27A266a",
+          "err": ""
+        }
+      },
+      "after": {
+        "utc": "2026-12-04T11:52:35.366935+00:00",
+        "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+        "uid": 501,
+        "os": "macOS-27.0-arm64-arm-64bit",
+        "df": {
+          "exit": 0,
+          "out": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk2s5   482797652 360962176  70610924    84% 5542557 706109240    1%   /System/Volumes/Data",
+          "err": ""
+        },
+        "pressure": {
+          "exit": 0,
+          "out": "1",
+          "err": ""
+        },
+        "swap": {
+          "exit": 0,
+          "out": "vm.swapusage: total = 8192.00M  used = 6974.94M  free = 1217.06M  (encrypted)",
+          "err": ""
+        },
+        "vm": {
+          "Pages free": 33596,
+          "Pages active": 194822,
+          "Pages inactive": 203699,
+          "Pages speculative": 954,
+          "Pages throttled": 0,
+          "Pages wired down": 385057,
+          "Pages purgeable": 320,
+          "\"Translation faults\"": 5392750762,
+          "Pages copy-on-write": 78517915,
+          "Pages zero filled": 3333426149,
+          "Pages reactivated": 389366818,
+          "Pages purged": 16285484,
+          "File-backed pages": 134460,
+          "Anonymous pages": 265015,
+          "Pages stored in compressor": 638790,
+          "Pages occupied by compressor": 196920,
+          "Decompressions": 395201318,
+          "Compressions": 500462776,
+          "Pageins": 167763418,
+          "Pageouts": 978178,
+          "Swapins": 11038517,
+          "Swapouts": 13333132
+        },
+        "page_size": 16384,
+        "available_pages_bytes": 3903471616,
+        "process_count": 2775,
+        "native": [
+          {
+            "pid": 6071,
+            "ppid": 6066,
+            "cpu": 0.0,
+            "rss_kib": 12272,
+            "comm": "/Users/m1/actions-runner-anytype/bin/Runner.Listener"
+          }
+        ],
+        "cores": {
+          "exit": 0,
+          "out": "10",
+          "err": ""
+        },
+        "swift": {
+          "exit": 0,
+          "out": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+          "err": "swift-driver version: 1.168.6"
+        },
+        "xcode": {
+          "exit": 0,
+          "out": "Xcode 27.0\nBuild version 27A266a",
+          "err": ""
+        },
+        "own_process_group": 68251,
+        "own_processes": []
+      },
+      "wrapper": {
+        "phase": "baseline01",
+        "wrapper_returncode": 1,
+        "elapsed_seconds": 6.177309,
+        "utc": "2026-12-04T11:52:35.213511+00:00"
+      }
+    },
+    "candidate01": {
+      "before": {
+        "utc": "2026-12-04T11:55:18.532958+00:00",
+        "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+        "uid": 501,
+        "os": "macOS-27.0-arm64-arm-64bit",
+        "df": {
+          "exit": 0,
+          "out": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk2s5   482797652 360967316  70605784    84% 5542838 706057840    1%   /System/Volumes/Data",
+          "err": ""
+        },
+        "pressure": {
+          "exit": 0,
+          "out": "1",
+          "err": ""
+        },
+        "swap": {
+          "exit": 0,
+          "out": "vm.swapusage: total = 8192.00M  used = 6974.94M  free = 1217.06M  (encrypted)",
+          "err": ""
+        },
+        "vm": {
+          "Pages free": 8655,
+          "Pages active": 214436,
+          "Pages inactive": 210291,
+          "Pages speculative": 3703,
+          "Pages throttled": 0,
+          "Pages wired down": 384796,
+          "Pages purgeable": 3665,
+          "\"Translation faults\"": 5402826025,
+          "Pages copy-on-write": 78645074,
+          "Pages zero filled": 3340693158,
+          "Pages reactivated": 389466965,
+          "Pages purged": 16300210,
+          "File-backed pages": 100784,
+          "Anonymous pages": 327646,
+          "Pages stored in compressor": 617320,
+          "Pages occupied by compressor": 193167,
+          "Decompressions": 395407682,
+          "Compressions": 500685922,
+          "Pageins": 167808848,
+          "Pageouts": 978217,
+          "Swapins": 11038753,
+          "Swapouts": 13333132
+        },
+        "page_size": 16384,
+        "available_pages_bytes": 3647881216,
+        "process_count": 2780,
+        "native": [
+          {
+            "pid": 6071,
+            "ppid": 6066,
+            "cpu": 0.0,
+            "rss_kib": 8112,
+            "comm": "/Users/m1/actions-runner-anytype/bin/Runner.Listener"
+          }
+        ],
+        "cores": {
+          "exit": 0,
+          "out": "10",
+          "err": ""
+        },
+        "swift": {
+          "exit": 0,
+          "out": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+          "err": "swift-driver version: 1.168.6"
+        },
+        "xcode": {
+          "exit": 0,
+          "out": "Xcode 27.0\nBuild version 27A266a",
+          "err": ""
+        }
+      },
+      "after": {
+        "utc": "2026-12-04T11:55:22.155376+00:00",
+        "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+        "uid": 501,
+        "os": "macOS-27.0-arm64-arm-64bit",
+        "df": {
+          "exit": 0,
+          "out": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk2s5   482797652 360968112  70604988    84% 5542936 706049880    1%   /System/Volumes/Data",
+          "err": ""
+        },
+        "pressure": {
+          "exit": 0,
+          "out": "1",
+          "err": ""
+        },
+        "swap": {
+          "exit": 0,
+          "out": "vm.swapusage: total = 8192.00M  used = 6974.94M  free = 1217.06M  (encrypted)",
+          "err": ""
+        },
+        "vm": {
+          "Pages free": 32088,
+          "Pages active": 200851,
+          "Pages inactive": 196284,
+          "Pages speculative": 3324,
+          "Pages throttled": 0,
+          "Pages wired down": 384660,
+          "Pages purgeable": 1346,
+          "\"Translation faults\"": 5403213645,
+          "Pages copy-on-write": 78656981,
+          "Pages zero filled": 3340906837,
+          "Pages reactivated": 389486915,
+          "Pages purged": 16301495,
+          "File-backed pages": 114237,
+          "Anonymous pages": 286222,
+          "Pages stored in compressor": 632892,
+          "Pages occupied by compressor": 197841,
+          "Decompressions": 395417154,
+          "Compressions": 500737259,
+          "Pageins": 167824320,
+          "Pageouts": 978218,
+          "Swapins": 11038753,
+          "Swapouts": 13333132
+        },
+        "page_size": 16384,
+        "available_pages_bytes": 3796107264,
+        "process_count": 2780,
+        "native": [
+          {
+            "pid": 6071,
+            "ppid": 6066,
+            "cpu": 0.0,
+            "rss_kib": 7968,
+            "comm": "/Users/m1/actions-runner-anytype/bin/Runner.Listener"
+          }
+        ],
+        "cores": {
+          "exit": 0,
+          "out": "10",
+          "err": ""
+        },
+        "swift": {
+          "exit": 0,
+          "out": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+          "err": "swift-driver version: 1.168.6"
+        },
+        "xcode": {
+          "exit": 0,
+          "out": "Xcode 27.0\nBuild version 27A266a",
+          "err": ""
+        },
+        "own_process_group": 69173,
+        "own_processes": []
+      },
+      "wrapper": {
+        "phase": "candidate01",
+        "wrapper_returncode": 0,
+        "elapsed_seconds": 3.053115,
+        "utc": "2026-12-04T11:55:21.990459+00:00"
+      }
+    }
+  },
+  "scope": [
+    "The original @Observable @MainActor class, its private singleton initialization, actual DispatchQueue.main completions, original setICloud/refreshPaths and original StorageError execute.",
+    "Chooser/migration/config/cloud completions, alert recorder and unrelated metadata are explicit memory-only ports. Three unused preference extensions and localization symbols are declared boundaries; the original theme Bool read remains unchanged.",
+    "Success, both keep/overwrite resolutions, error, cancel/nil, direct choice, no-completion callers, repeated resolution, completion reentry, delayed cloud completion and original rollback are exercised."
+  ],
+  "limits": [
+    "No folder dialog, filesystem migration, database query/write, CloudKit, mounted Settings UI, routing owner/native acceptance, App/SDK build or physical device execution.",
+    "The process uses the original strongly held SettingsViewModel.shared. The weak-owner nil branch is source-reviewed, not runtime-retirement tested.",
+    "One completion per original helper invocation is the established contract; overlapping new chooser requests or misbehaving helpers with repeated callbacks are not claimed.",
+    "No actual UserDefaults mutation or persistence/durability acceptance is claimed.",
+    "Apple framework binaries were not separately hashed; actual same-host OS/SDK/compiler identity and compiler binary SHA are retained."
+  ],
+  "upstream": {
+    "repo": "bismillah-100/Maktabah",
+    "ref": "4203de5fd77beb119e5826e039be1a61325f7be0",
+    "model_blob": "a058564182673e70a7e885dedfd7510c0fbf5ccc",
+    "classification": "UPSTREAM_OWNED",
+    "reason": "Narrow repair of original private pending-action callback lifetime; a separate wrapper cannot retain a continuation discarded inside the original private flow without replacing that flow.",
+    "unmodified": [
+      "SettingsView.swift",
+      "SettingsActions.swift",
+      "AppConfig.swift",
+      "routing/owner/intent/native selectors"
+    ]
+  },
+  "product_diff_check_exit": 0,
+  "input_snapshots_bound": 18,
+  "original_source_snapshots_bound": 12
+}

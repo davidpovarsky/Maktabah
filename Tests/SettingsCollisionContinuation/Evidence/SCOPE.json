@@ -1,0 +1,45 @@
+{
+  "kind": "EXACT_ALLOCATED_ORIGINAL_SETTINGS_CALLBACK_REPAIR",
+  "allocation_comment": "1221164643239035",
+  "task": "1221057322526987",
+  "conversation_id": "conv-29cba681280745669204bb615df8dbb9",
+  "owner": "/root/documents_native",
+  "branch": "otz/completion-settings-collision-continuation-20261204",
+  "base": "dbe965f7048db81ff3aea7448f3da0decdcd2439",
+  "product_paths": [
+    "Source/Features/Setting/SettingsViewModel.swift"
+  ],
+  "new_test_scope": "Tests/SettingsCollisionContinuation",
+  "physical_ownership": {
+    "at": "2026-12-04T11:29:40Z",
+    "roots": 190,
+    "physical_models": 22,
+    "sha256": "b36622d8d516a0b6765582a9585a2ad53603c16985821fca8af1d32f81eb1ca7",
+    "known_exceptions": 10,
+    "exceptions_not_treated_as_vacancy": true
+  },
+  "root_live_sessions": {
+    "at": "2026-12-04T11:40:52Z",
+    "aliases": 221,
+    "sha256": "07b9683a8ecc1b8d659df018281b983b40b522fb49d033ae6150d71f315fdf15"
+  },
+  "retained_active_wave3_owner": {
+    "run": "chat-7bce55a693354ad0a12357a167c093f1",
+    "state": "working",
+    "source_base": "b10032f32f83b83e61e5c68dc41d10f33fbe7e8e",
+    "readme": "docs/hq-ui-inventory/wave3-settings-20261127/README.md",
+    "readme_blob": "e344c466a7e6b3ceb327d3aafe540a75f0382104",
+    "manifest": "docs/hq-ui-inventory/wave3-settings-20261127/VALIDATION.json",
+    "manifest_blob": "01717cd779db40d5b9a0f7aeb665af65de1bd2e4",
+    "explicit_scope": "Eleven original UI/routing/owner/intent/test source paths, excluding SettingsViewModel. That owner was not declared stopped or released from timestamp/clean source.",
+    "protected": [
+      "Source/Features/Setting/SettingsView.swift",
+      "Source/Core/Configuration/SettingsActions.swift",
+      "Source/Core/Configuration/AppConfig.swift",
+      "routing/intent/native owners"
+    ]
+  },
+  "baseline_before_product_edit": true,
+  "paired_assertions_unchanged": true,
+  "source_only_limits": "Full app, actual migration/CloudKit/storage and UI ownership gates remain open."
+}
