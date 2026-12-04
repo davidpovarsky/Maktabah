@@ -127,11 +127,20 @@ struct ViewOptionsView: View {
 
                         if !fontToDelete.isEmpty {
                             Button(role: .destructive, action: {
-                                if state.fontName == fontToDelete {
+                                let previousFontName = state.fontName
+                                if previousFontName == fontToDelete {
                                     state.setFont(ArabicFont.kfgqpcUthmanTahaNaskh.rawValue)
                                 }
-                                userFontManager.deleteFont(named: fontToDelete)
-                                fontToDelete = ""
+                                switch userFontManager.deleteFont(named: fontToDelete) {
+                                case .success:
+                                    fontToDelete = ""
+                                case .failure(let error):
+                                    if previousFontName == fontToDelete {
+                                        state.setFont(previousFontName)
+                                    }
+                                    importErrorMessage = error.localizedDescription
+                                    showImportError = true
+                                }
                             }) {
                                 HStack {
                                     Image(systemName: "trash")

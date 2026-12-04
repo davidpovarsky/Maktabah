@@ -42,15 +42,41 @@ final class UserFontManager {
         userFontNames = loadedNames.sorted()
     }
     
-    func deleteFont(named fontName: String) {
-        guard let url = fontURLs[fontName] else { return }
+    @discardableResult
+    func deleteFont(named fontName: String) -> Result<Void, Error> {
+        guard let url = fontURLs[fontName] else {
+            return .failure(CocoaError(.fileNoSuchFile))
+        }
         var error: Unmanaged<CFError>?
-        CTFontManagerUnregisterFontsForURL(url as CFURL, .process, &error)
-        try? fileManager.removeItem(at: url)
+        let removedRegistration = CTFontManagerUnregisterFontsForURL(url as CFURL, .process, &error)
+        let nativeError = error?.takeRetainedValue()
+        if !removedRegistration {
+            guard let nativeError else { return .failure(CocoaError(.fileWriteUnknown)) }
+            let nsError = nativeError as Error as NSError
+            guard nsError.domain == kCTFontManagerErrorDomain as String,
+                  nsError.code == CTFontManagerError.notRegistered.rawValue else {
+                return .failure(nsError)
+            }
+        }
+
+        do {
+            try fileManager.removeItem(at: url)
+        } catch {
+            // Keep the original URL and list entry until deletion is durable.
+            if removedRegistration && registerFont(at: url) == nil {
+                return .failure(NSError(domain: "UserFontManager", code: 2, userInfo: [
+                    NSLocalizedDescriptionKey: "Gagal memulihkan font sebelumnya.",
+                    NSUnderlyingErrorKey: error,
+                    NSFilePathErrorKey: url.path
+                ]))
+            }
+            return .failure(error)
+        }
         fontURLs.removeValue(forKey: fontName)
         DispatchQueue.main.async {
             self.userFontNames.removeAll { $0 == fontName }
         }
+        return .success(())
     }
     
     func importFont(from url: URL) throws -> String {
