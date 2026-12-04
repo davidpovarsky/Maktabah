@@ -1,0 +1,22 @@
+{
+  "command": [
+    "nice",
+    "-n",
+    "10",
+    "python3",
+    "/Users/m1/validation/otz-completion-annotation-book-identity-29cba681/candidate-source/Tests/AnnotationBookIdentity/run.py",
+    "--source-root",
+    "/Users/m1/validation/otz-completion-annotation-book-identity-29cba681/candidate-source",
+    "--output-root",
+    "/Users/m1/validation/otz-completion-annotation-book-identity-29cba681/candidate01",
+    "--phase",
+    "candidate01",
+    "--source-sha",
+    "bbc02bed5f7349450ea3a97f7301714af2ad8f99"
+  ],
+  "started": 1796372449.618528,
+  "seconds": 6.10785698890686,
+  "returncode": 0,
+  "stdout": "{\"phase\": \"candidate01\", \"symbolExit\": 0, \"compileExit\": 0, \"runExit\": 0, \"wrapperExit\": 0, \"passed\": 146, \"failed\": 0, \"failedChecks\": [], \"manifestSHA256\": \"f3869b45bdd8acf4b3883217b01158cd05261a7fba0995ae9655654f822e4a23\", \"casesSHA256\": \"d07413863ad3203a8dbc9591d2c38122e120c42035450b7409c8d59884ab262d\"}\n",
+  "stderr": ""
+}

@@ -1,0 +1,9 @@
+{
+  "host": "Mac2",
+  "phase": "candidate01",
+  "outputDirectoryExists": false,
+  "fit": "FIT-CANDIDATE01.json",
+  "memoryFreePercent": 20,
+  "requiredMinimumPercent": 30,
+  "execution": "No compiler/runtime launched; no candidate failure result claimed."
+}

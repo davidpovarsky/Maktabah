@@ -1,0 +1,13 @@
+{
+  "bundleSHA256": "730d9d39777c631d8f52b2b5499283f7081cfb939ebf28725886bae803adab95",
+  "files": 18,
+  "fit": {
+    "at": "2026-12-04T08:13:12.203011+00:00",
+    "jobs": [
+      "79162 79127    00:40   0.0  16368 /opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python /Users/m1/.local/share/mac-storage/mac_storage.py build --workspace /Users/m1/builds/cherri-preview-controls-67096aab/source --project Cherri --profile supplementary-preview-controls-ios-debug --need-gib 2 --margin-gib 8 -- xcodebuild build-for-testing -project /Users/m1/builds/cherri-preview-controls-67096aab/source/ios/Cherri.xcodeproj -scheme CherriPreviewControlAcceptance -configuration Debug -destination platform=iOS Simulator,id=CC29AA54-64FB-4838-BCBD-AFDD95237D8D -parallel-testing-enabled NO -jobs 1 CODE_SIGNING_ALLOWED=NO",
+      "79164 79162    00:39   0.1 127600 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild build-for-testing -project /Users/m1/builds/cherri-preview-controls-67096aab/source/ios/Cherri.xcodeproj -scheme CherriPreviewControlAcceptance -configuration Debug -destination platform=iOS Simulator,id=CC29AA54-64FB-4838-BCBD-AFDD95237D8D -parallel-testing-enabled NO -jobs 1 CODE_SIGNING_ALLOWED=NO -derivedDataPath /Users/m1/caches/managed/derived/7515048b4afb5b31e7713ff7 -clonedSourcePackagesDirPath /Users/m1/caches/managed/sources/7515048b4afb5b31e7713ff7 -packageCachePath /Users/m1/caches/managed/packages/8efceeea3f2f95a96be68be9"
+    ],
+    "memory": "System-wide memory free percentage: 39%",
+    "disk": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk2s5   482797652 340891360  91730316    79% 5054742 917303160    1%   /System/Volumes/Data\n"
+  }
+}

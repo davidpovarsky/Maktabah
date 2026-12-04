@@ -1,0 +1,22 @@
+{
+  "command": [
+    "nice",
+    "-n",
+    "10",
+    "python3",
+    "/Users/m1/validation/otz-completion-annotation-book-identity-29cba681/baseline-source/Tests/AnnotationBookIdentity/run.py",
+    "--source-root",
+    "/Users/m1/validation/otz-completion-annotation-book-identity-29cba681/baseline-source",
+    "--output-root",
+    "/Users/m1/validation/otz-completion-annotation-book-identity-29cba681/baseline01",
+    "--phase",
+    "baseline01",
+    "--source-sha",
+    "bbc02bed5f7349450ea3a97f7301714af2ad8f99"
+  ],
+  "started": 1796372085.7897012,
+  "seconds": 6.130324840545654,
+  "returncode": 1,
+  "stdout": "{\"phase\": \"baseline01\", \"symbolExit\": 0, \"compileExit\": 0, \"runExit\": 1, \"wrapperExit\": 1, \"passed\": 66, \"failed\": 80, \"failedChecks\": [\"full.known.distinct-root-section-ids\", \"full.known.id.41\", \"full.known.value-projection.41\", \"full.known.title-independent.41\", \"full.known.child-order-independent.41\", \"full.known.empty-id.41\", \"full.known.empty-group-reused.41\", \"full.known.no-duplicate-empty-group.41\", \"full.known.id.42\", \"full.known.value-projection.42\", \"full.known.title-independent.42\", \"full.known.child-order-independent.42\", \"full.known.empty-id.42\", \"full.known.empty-group-reused.42\", \"full.known.no-duplicate-empty-group.42\", \"full.missing.id.-701\", \"full.missing.value-projection.-701\", \"full.missing.title-independent.-701\", \"full.missing.child-order-independent.-701\", \"full.missing.empty-id.-701\", \"full.missing.empty-group-reused.-701\", \"full.missing.no-duplicate-empty-group.-701\", \"full.missing.id.-702\", \"full.missing.value-projection.-702\", \"full.missing.title-independent.-702\", \"full.missing.child-order-independent.-702\", \"full.missing.empty-id.-702\", \"full.missing.empty-group-reused.-702\", \"full.missing.no-duplicate-empty-group.-702\", \"incremental.known.distinct-root-section-ids\", \"incremental.known.id.41\", \"incremental.known.value-projection.41\", \"incremental.known.title-independent.41\", \"incremental.known.child-order-independent.41\", \"incremental.known.empty-id.41\", \"incremental.known.empty-group-reused.41\", \"incremental.known.no-duplicate-empty-group.41\", \"incremental.known.id.42\", \"incremental.known.value-projection.42\", \"incremental.known.title-independent.42\", \"incremental.known.child-order-independent.42\", \"incremental.known.empty-id.42\", \"incremental.known.empty-group-reused.42\", \"incremental.known.no-duplicate-empty-group.42\", \"incremental.missing.distinct-root-section-ids\", \"incremental.missing.id.-701\", \"incremental.missing.value-projection.-701\", \"incremental.missing.title-independent.-701\", \"incremental.missing.child-order-independent.-701\", \"incremental.missing.empty-id.-701\", \"incremental.missing.empty-group-reused.-701\", \"incremental.missing.no-duplicate-empty-group.-701\", \"incremental.missing.id.-702\", \"incremental.missing.value-projection.-702\", \"incremental.missing.title-independent.-702\", \"incremental.missing.child-order-independent.-702\", \"incremental.missing.empty-id.-702\", \"incremental.missing.empty-group-reused.-702\", \"incremental.missing.no-duplicate-empty-group.-702\", \"incremental.original-child-prefix\", \"filter.tags.distinct-ids\", \"filter.tags.expected-identities\", \"filter.tags.identity-survives-empty-renamed-copy\", \"filter.query-self.distinct-ids\", \"filter.query-self.expected-identities\", \"filter.query-self.identity-survives-empty-renamed-copy\", \"filter.query-child.distinct-ids\", \"filter.query-child.expected-identities\", \"filter.query-child.identity-survives-empty-renamed-copy\", \"filter.combined.distinct-ids\", \"filter.combined.expected-identities\", \"filter.combined.identity-survives-empty-renamed-copy\", \"filter.query-empty-self.distinct-ids\", \"filter.query-empty-self.expected-identities\", \"filter.query-empty-self.identity-survives-empty-renamed-copy\", \"metadata.before-child-id-priority\", \"metadata.before-child-reuse-priority\", \"metadata.before-child-root-count\", \"legacy.child-fallback-identity\", \"controls.original-book-value-id\"], \"manifestSHA256\": \"1157b654ea9aae14f5bc60298dbd5bef60dd18104158b2ccb889228ee46da6b1\", \"casesSHA256\": \"02fe9f835e37fcde8c67cbeee30f4a504df3244c1d651f6d09d0d4da28763865\"}\n",
+  "stderr": ""
+}

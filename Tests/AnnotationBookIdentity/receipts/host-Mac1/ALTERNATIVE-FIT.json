@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-04T08:20:05.744098+00:00",
+  "jobs": [
+    {
+      "pid": 34699,
+      "ppid": 34696,
+      "etime": "20:12:49",
+      "cpu": 0,
+      "rssKiB": 1200,
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test"
+    },
+    {
+      "pid": 35147,
+      "ppid": 34699,
+      "etime": "20:12:18",
+      "cpu": 0,
+      "rssKiB": 14720,
+      "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xctest"
+    }
+  ],
+  "cpu": 0,
+  "rssKiB": 15920,
+  "logicalCPUs": 10,
+  "memory": "System-wide memory free percentage: 54%",
+  "diskFreeBytes": 68771749888,
+  "swiftcPath": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+  "swiftcSHA256": "84b410d8143298f90ab0b721d488dab90e2fdbf23577ae6186162832a1155cb7",
+  "swiftVersion": "swift-driver version: 1.168.6 Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+  "xcode": "Xcode 27.0\nBuild version 27A266a"
+}

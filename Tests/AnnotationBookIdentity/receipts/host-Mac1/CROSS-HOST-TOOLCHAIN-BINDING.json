@@ -1,0 +1,8 @@
+{
+  "baselineHost": "Mac2 b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "candidateHost": "Mac1 109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "matchedCompilerSHA256": "84b410d8143298f90ab0b721d488dab90e2fdbf23577ae6186162832a1155cb7",
+  "bundleSHA256": "cdcb7b1cf673f64259645905b59815d5e46559d38e471f31c68291a6f207e635",
+  "candidateFiles": 18,
+  "qualification": "Cross-host pair explicitly retained. Same actual compiler bytes, Swift/Xcode/SDK versions and arm64 target; no claim that OS framework binaries were hashed."
+}

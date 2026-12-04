@@ -60,6 +60,9 @@ struct SwiftUIAnnotationNode: Identifiable {
         if node.kind == .annotation, let ann = node.annotation, let annId = ann.id {
             return "ann-\(annId)"
         }
+        if node.kind == .book, let bkId = node.bookId ?? node.children.first?.annotation?.bkId {
+            return "group-book-\(bkId)"
+        }
         return "group-\(node.kind)-\(node.title)"
     }
 
