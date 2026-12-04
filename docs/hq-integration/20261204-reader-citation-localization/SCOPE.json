@@ -1,0 +1,33 @@
+{
+  "task": "1219848733895424",
+  "allocation": "1221165844104701",
+  "worker_claim": "1221166059837389",
+  "progress_comment": "1221166114354488",
+  "branch": "otz/completion-reader-citation-localization-20261204",
+  "base": "f219511e324caaf2fa99ef06e3a409c01f1ca5e7",
+  "sole_product": "Source/Features/Reader/ViewModel/Extensions/Reader+Citation.swift",
+  "original_blob": "7be95f29d3c8388159d7ea2b625e37fa78c59e43",
+  "original_sha256": "a633fbcf08a692ce4edee24b4c1482788e875268c7c8626d872831f54c51109f",
+  "upstream": "bismillah-100/Maktabah@4203de5fd77beb119e5826e039be1a61325f7be0",
+  "original_file_equal_upstream": true,
+  "allocation_time_utc": "2026-12-04 12:31:58",
+  "ownership": {
+    "accepted_by": "OTZ-COMPLETION-PRO root",
+    "scan_started_utc": "2026-12-04 12:19:43",
+    "scan_finished_utc": "2026-12-04 12:25:01",
+    "roots_considered": 206,
+    "physical_copies": 25,
+    "all_readable_target_blobs": "7be95f29d3c8388159d7ea2b625e37fa78c59e43",
+    "retained_exceptions": 44,
+    "no_exception_interpreted_as_vacancy": true,
+    "scan_sha256": "e31bad52869a82fc608bf153f1fcd5c3de00cc20368585e2fa8a3a6e7f7ae021",
+    "join_sha256": "1d0a32fcc987664260bcc44fc9fe693ca018a22155c24cbfff091a067d1f2b50",
+    "exception_reconciliation_sha256": "e923b61b7de718c1f67460b86927aa13d97cca357b7d1c2e3fb07f100e2c161f",
+    "parent_fresh_direct_sessions": {
+      "files": 952,
+      "aliases": 224
+    },
+    "interpretation": "Fresh exact source/caller/Asana/direct-session ownership joined to original explicit handbacks and sibling scopes. Stale/clean/no-CWD/metadata errors alone did not establish vacancy."
+  },
+  "scope": "Only two existing getCopyPageInfo append expressions. Original catalog/helper/callers and all active native/App/SDK owners remain untouched."
+}
