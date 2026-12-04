@@ -1,0 +1,95 @@
+{
+  "status": "PROVED_OBJECT_METHODS_AND_BOUNDED_PLAN",
+  "recordedUTC": "2026-12-03",
+  "commitRoundtrip": {
+    "status": "EXACT_EXISTING_COMMIT_SHA_PRESERVED",
+    "expectedSHA": "1642d47a25b9ea34d6743b71fad3f046654dcbc4",
+    "actualSHA": "1642d47a25b9ea34d6743b71fad3f046654dcbc4",
+    "tree": "2e14b7cfcfad9708eb04156ab8ef393732248c85",
+    "parentCount": 1,
+    "unsigned": true,
+    "refUpdated": false,
+    "freeBytes": 595861504
+  },
+  "treeBlobRoundtrip": {
+    "status": "TREE_AND_BLOB_SHA_PRESERVED",
+    "tree": "2e14b7cfcfad9708eb04156ab8ef393732248c85",
+    "treeEntries": 46,
+    "blob": "a16c1454153ceaee01dbdc7f62f1c72ada757137",
+    "refUpdated": false,
+    "freshCommit": {
+      "signedPayload": true,
+      "signature": true,
+      "parents": [
+        "3f3b6d45c2d4a5f2c4f11564b7cfd51597f81488",
+        "82c87d1123218cc9e6473cecab2854155457545c"
+      ],
+      "reason": "valid",
+      "sha": "4a431694f6a6725277a815ab90a97cc513d295d2"
+    },
+    "programs": [
+      {
+        "Name": "python",
+        "Source": ""
+      },
+      {
+        "Name": "python3.exe",
+        "Source": "C:\\Users\\DAVID\\AppData\\Local\\Microsoft\\WindowsApps\\python3.exe"
+      },
+      {
+        "Name": "node.exe",
+        "Source": "C:\\Program Files\\nodejs\\node.exe"
+      },
+      {
+        "Name": "git.exe",
+        "Source": "C:\\Program Files\\Git\\cmd\\git.exe"
+      },
+      {
+        "Name": "ssh.exe",
+        "Source": "C:\\WINDOWS\\System32\\OpenSSH\\ssh.exe"
+      },
+      {
+        "Name": "gh.exe",
+        "Source": "C:\\Program Files\\GitHub CLI\\gh.exe"
+      }
+    ]
+  },
+  "signedRawRecovery": {
+    "status": "EXACT_REMOTE_RAW_COMMIT_RECOVERED",
+    "head": "4a431694f6a6725277a815ab90a97cc513d295d2",
+    "bytes": 1582,
+    "rawSHA256": "f8b76f1165a179119c87ce2d2693ba93f9fbafb9706337475f7df74a0072f750",
+    "signed": true,
+    "sourceHost": "development-server",
+    "refUpdated": false
+  },
+  "exportDryRun": {
+    "status": "EXACT_OBJECT_PLAN_VALIDATED",
+    "meta": {
+      "kind": "meta",
+      "base": "1642d47a25b9ea34d6743b71fad3f046654dcbc4",
+      "head": "98b44ff6f3121c19f1f9b4bce2e1d743a4c09da5",
+      "headTree": "643cc98a96bb9fff1751a11701e5679f14941137",
+      "objects": 177,
+      "rawBytes": 950609,
+      "counts": {
+        "blob": 76,
+        "tree": 89,
+        "commit": 12
+      }
+    },
+    "inlineBlobs": 76,
+    "binaryBlobs": 0,
+    "apiPostsRequired": 101,
+    "planSHA256": "6d8d7c206be7fe239cb3d3efe36ec2562b8aab7b6c7cf2dcab5421e266f140aa",
+    "refUpdated": false,
+    "sourceHost": "development-server"
+  },
+  "active": {
+    "importHead": "4a431694f6a6725277a815ab90a97cc513d295d2",
+    "importWindowsPID": 1844,
+    "publishHead": "03cdb96d3c8d84e0bc32965b0483b2f94fd9a1d2",
+    "publishWindowsPID": 41660
+  },
+  "refUpdated": false
+}

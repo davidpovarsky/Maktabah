@@ -1,0 +1,147 @@
+{
+  "schema": "otz-final05-binding9-current-declaration-identity/1",
+  "observed_at": "2026-12-04T00:11:21.120761+00:00",
+  "status": "EXACT_COMPILED_INPUT_EQUIVALENCE_ONLY",
+  "candidate": "9081e974e4d9b01bef685f25c8f9c12546e68f00",
+  "candidate_tree": "357ce7fe576491a6acf7a7c55adc6b274c15b45a",
+  "actual_native_run": {
+    "run_id": 47222838864,
+    "job_id": 144669320480,
+    "consumer_revision": "9ec89ddf17ce42d95cb20e429d24ef128c3c6b3e",
+    "native_test_count": 9,
+    "rerun_for_this_receipt": false,
+    "result_path": "docs/architecture/otz-final05-host-20261203/binding9-ci/component/RESULT.json",
+    "result_sha256": "3c95e428b15311363e53fa120050125fad566b11241b4664434f55d28c53011a",
+    "compiler": {
+      "developer_directory": "/Applications/Xcode_27.2.app/Contents/Developer",
+      "xcode": "Xcode 27.2\nBuild version 27B52",
+      "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0",
+      "swift_path": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+      "os": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+      "architecture": "arm64"
+    },
+    "passed_methods": [
+      "testCancellationNeverReachesTheHostAndRevocationCannotResume",
+      "testDirectActivationUsesTheSameSessionAndIsSingleUse",
+      "testNativeValidationCannotSynchronouslyRevokeAndThenAuthorizeWork",
+      "testOriginalHandoffDeniesWorkUntilTheSameConversationHasANewSession",
+      "testOriginalHandoffRejectsForeignConversationAndNamespace",
+      "testPreparationRechecksTheActualCurrentHostCallback",
+      "testTextOnlyProjectionCancellationCannotReachTheOriginalOwner",
+      "testTextOnlyProjectionExposesNoToolsOrSkillInstructionsWithoutPreparingThem",
+      "testTextOnlyProjectionRejectsForeignIdentityAndOriginalOwnerRevocation"
+    ]
+  },
+  "declarations": {
+    "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift",
+    "source_url": "https://github.com/davidpovarsky/Maktabah/blob/9081e974e4d9b01bef685f25c8f9c12546e68f00/Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift",
+    "entire_file_equal": false,
+    "native_run_entire_file": {
+      "git_blob": "260dd713c962fc7d6d5b491f52560b55c33c881e",
+      "sha256": "7c90965ded78af492b24a6e34d74dee23a6d83b7a39f759a4df959cbc0931d6e",
+      "bytes": 87746
+    },
+    "current_entire_file": {
+      "git_blob": "1ecff092388d540e57d2d0fd809335f10b30775f",
+      "sha256": "aed666b0dc93737e880959841f8113b21a0b5a0c0f92604cf2eaa3f6360bde32",
+      "bytes": 89859
+    },
+    "declaration_names": [
+      "OtzariaHanlinCatalogHostBinding",
+      "OtzariaHanlinTextOnlyHost"
+    ],
+    "native_run_byte_range": [
+      2589,
+      7584
+    ],
+    "current_byte_range": [
+      2589,
+      7584
+    ],
+    "declaration_sha256": "80251a8d51b48821db47d3312861fb5bac7f0dda57db362b99373b80e4818868",
+    "compiled_file_sha256": "d3621b8c34082c843c210c00467f4635b57957e505ebb48277affad8a5c6940f",
+    "bytes_equal_to_actual_compiled_artifact": true,
+    "comparison": "The unchanged original harness marker/import recipe was applied as a read-only byte comparison; the resulting complete declaration file equals the retained native-run compilation input. No harness/test/compiler was executed."
+  },
+  "other_five_inputs": {
+    "tools/hq-hanlin-consumer-store.py": {
+      "git_blob": "fc7dc4a575c4d0859ffc0db65c91cbdd8c406fa8",
+      "source_url": "https://github.com/davidpovarsky/Maktabah/blob/9081e974e4d9b01bef685f25c8f9c12546e68f00/tools/hq-hanlin-consumer-store.py",
+      "native_run_git_blob": "fc7dc4a575c4d0859ffc0db65c91cbdd8c406fa8",
+      "same_complete_file": true,
+      "native_run_sha256": "eecd5ef0f295d658ee2ed9e1a6255ed2c3ad24a678aac33bbb07eb8aaa1c8549"
+    },
+    "Scripts/CI/verify-faithful-xctest.py": {
+      "git_blob": "0084b85d78c0c9cedd0fbcd12363cec5d39afda1",
+      "source_url": "https://github.com/davidpovarsky/Maktabah/blob/9081e974e4d9b01bef685f25c8f9c12546e68f00/Scripts/CI/verify-faithful-xctest.py",
+      "native_run_git_blob": "0084b85d78c0c9cedd0fbcd12363cec5d39afda1",
+      "same_complete_file": true,
+      "native_run_sha256": "6a955fea0df8bb0b98ec140dc09c209608497dee7a6d83a5cfacd74bfb8298b7"
+    },
+    "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinConversationStore.swift": {
+      "git_blob": "a4f3dea64888bc2b6007bf98a11f6f55879fef71",
+      "source_url": "https://github.com/davidpovarsky/Maktabah/blob/9081e974e4d9b01bef685f25c8f9c12546e68f00/Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinConversationStore.swift",
+      "native_run_git_blob": "a4f3dea64888bc2b6007bf98a11f6f55879fef71",
+      "same_complete_file": true,
+      "native_run_sha256": "212b8baced4f22c0167dcba3e0a53b6fe4a3352028ef82e19a67f0238692f52e"
+    },
+    "Tests/HQ/hanlin-consumer/OtzariaHanlinCatalogHostBindingTests.swift": {
+      "git_blob": "45c5d767577e4629e16944f584da8f1d0ced6a14",
+      "source_url": "https://github.com/davidpovarsky/Maktabah/blob/9081e974e4d9b01bef685f25c8f9c12546e68f00/Tests/HQ/hanlin-consumer/OtzariaHanlinCatalogHostBindingTests.swift",
+      "native_run_git_blob": "45c5d767577e4629e16944f584da8f1d0ced6a14",
+      "same_complete_file": true,
+      "native_run_sha256": "9fc58f2ed36bd6cac0dbd619cd1e0746198bb4657418019b02f5e9e33b00ef7a"
+    },
+    "Tests/HQ/hanlin-consumer/OtzariaHanlinConversationStoreTests.swift": {
+      "git_blob": "fe062b9c6bb172beecea81ed852234ea83de5f39",
+      "source_url": "https://github.com/davidpovarsky/Maktabah/blob/9081e974e4d9b01bef685f25c8f9c12546e68f00/Tests/HQ/hanlin-consumer/OtzariaHanlinConversationStoreTests.swift",
+      "native_run_git_blob": "fe062b9c6bb172beecea81ed852234ea83de5f39",
+      "same_complete_file": true,
+      "native_run_sha256": "9a5a4698aef7c5afb7a263a7b0ec8520febfa8bdd09fe534a6b4534c938749ee"
+    }
+  },
+  "sdk_input_equivalence": {
+    "tested_revision": "99cee455f07354153d12e5213e0be68b5bfc37ca",
+    "comparison_revision": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+    "comparison_tree": "71e86a7b46285a68045a16577964de19f507e1b4",
+    "complete_scoped_members": 62,
+    "same_source_members_and_bytes": true,
+    "prior_published_identity_path": "docs/architecture/otz-final05-host-20261203/binding9-ci/SDK73FF-INPUT-IDENTITY.json",
+    "prior_published_identity_git_blob": "2fe1ed340eac08854d8c3cf1fe0869c717b438b9",
+    "prior_published_identity_sha256": "2a805419d5acb0a5d1a6c307987f9602b6f5049db90a0a76f294092dbc01a4ed",
+    "verification_scope": "Reused the already verified complete 62-member source identity ledger and checked its exact bytes plus all entries against the real native9 input manifest; no duplicate SDK object scan or native compile.",
+    "physical_installation_admitted": false,
+    "new_revision_gitlink_adoption_claimed": false
+  },
+  "scope": "The native9 evidence remains applicable to the same compiled binding/projection and five unchanged helper/store/test inputs. The entire ChatSession changed for R6 and is not claimed identical or compiled by these nine tests.",
+  "not_proven": [
+    "Whole ChatSession or SwiftUI App typechecking",
+    "R6 background-consent runtime",
+    "SharedSettings or SwiftData/Keychain runtime",
+    "Original model/provider execution",
+    "Physical SDK installation or native artifact ABI",
+    "Device or TestFlight acceptance"
+  ],
+  "reader_source_followup": {
+    "action_core_source_tree": "eb902fc55fc7e5b7529716dda81897a4c7b9e7ec",
+    "files": {
+      "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinHostAdapter.swift": "c8e88d89711c326b557889eb917ca88c2395b7b8",
+      "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinTorahInstallation.swift": "c6fba0d5ba1c6a743464688b5d0be16276f9cc95",
+      "Tests/HQ/hanlin-host/OtzariaHanlinHostAdapterTests.swift": "0a0a61bacc8f85746e0f70ab017fca79c59d576c",
+      "Source/Otzaria/Actions/Package.swift": "6e0f66e23a58df559e2eccdd62c5b894437aada8"
+    },
+    "prior_audited_action_core_revision": "db4ca50916da4d2221e937d8a6221179898cb6ce",
+    "current_complete_core_tree_equals_prior_40_source_tree": true,
+    "historical_reader19_sdk": "99cee455f07354153d12e5213e0be68b5bfc37ca",
+    "historical_reader19_kit": "96c94e6d730516982fc51bbdaaf78a0a2ce46963",
+    "intended_new_kit": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+    "coherent_new_graph_compile_executed": false,
+    "historical_19_relabelled_as_current_pass": false,
+    "minimal_remaining_existing_methods": [
+      "testCurrentWorkReaderExecutesAllSixOriginalCorePorts",
+      "testCurrentWorkReaderGrantPreservesRiskAndExactOriginalScope"
+    ],
+    "reason": "Current ActionCore40 source tree and original package plus whole adapter/installation/test blobs equal the already audited FINAL03 postimage. Original generic reader execution is unchanged; the new write-scope declaration and Kitfc4 module changes still require a coherent current original-package compile. The original TorahTools13 native pass covers its genuine Kitfc4 nested graph, not the Otzaria reader host/Core closure.",
+    "harness_boundary": "Existing tools/hq-hanlin-host-contracts.py shared-Torah mode pins a different historical Kit and exactly three shared methods. A future current reader cohort must admit the exact Kitfc4 and these existing method names while preserving original SDK root products and complete ActionCore package. No such change or execution is made by this receipt."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "files": {
+    "REGISTRATION-REQUEST.json": {
+      "bytes": 2648,
+      "sha256": "8cb315c111a773df688af8f18dea59dd887166c60dc93f708b47c949fff1ce18"
+    },
+    "SOURCE-CHECK.json": {
+      "bytes": 1721,
+      "sha256": "cbcf70f0b2f824e533eb068d0d880bbc534f2910c1f05eb045ef991e5ab74736"
+    },
+    "SOURCE-INTAKE.json": {
+      "bytes": 5171,
+      "sha256": "9650386cea6e9304171dddcd0f3cdd80c2787c159be9735d15246658d37dc140"
+    }
+  },
+  "nativeTestsRun": 0,
+  "projectRegistration": "Existing FINAL03 owner; request is not completion receipt",
+  "publicProductCommit": "d2a8b7fd7429e1e116bdb0a12cb3b63d80a8c350",
+  "schema": "otz-final05-original-shared-settings-evidence/1",
+  "sourceScope": "Original PR6 consumer intake; current temporary/saved connection form; no session/engine/history replacement"
+}

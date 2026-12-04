@@ -1,0 +1,109 @@
+{
+  "consumer": {
+    "base": "d7bf37267f4a26878146a45133292a5352f9ae3d",
+    "changedPaths": [
+      "Scripts/CI/hanlin-application-package-graph.inputs.json",
+      "Vendor/HanlinSDK",
+      "docs/hq-integration/otz-final05-sdk73ff-intake-20261203/ORIGINAL-METADATA-SOURCE-REUSE.json",
+      "docs/hq-integration/otz-final05-sdk73ff-intake-20261203/ORIGINAL-PUBLISHED-WIDGET-BINDING.json"
+    ],
+    "commit": "2a763f1e47605d2e13608a604e669fae9ca4cfa7",
+    "tree": "c7644c13790c7cd64e1012f49f36921da08757de"
+  },
+  "decision": "NO_SEMANTIC_FAULT_FOUND_IN_BOUNDED_SOURCE_REUSE",
+  "independentlyCompared": {
+    "all714GitBlobReadsRepeated": false,
+    "generatedHashes": true,
+    "generatedManifest": true,
+    "manifestInputCount": 26,
+    "manifestInputMismatches": [],
+    "nestedDescriptions": [
+      {
+        "original_description_equal": true,
+        "path": "Packages/HanlinExpoNativeAPI/Sources"
+      },
+      {
+        "original_description_equal": true,
+        "path": "Packages/HanlinExpoNativeAPI/Artifacts"
+      },
+      {
+        "original_description_equal": true,
+        "path": "AI_HLY/Downstream/RuntimeCore/Node"
+      },
+      {
+        "original_description_equal": true,
+        "path": "Vendor/NodeMobile"
+      }
+    ],
+    "originalLedgerCountAfterOnlyTwoGeneratedDefaultExclusions": 714,
+    "rootDescription": true,
+    "selectedGraph": true,
+    "selectedProducts": true,
+    "sourceNamespace": true,
+    "sourcePatterns": true
+  },
+  "limitations": [
+    "The authentic prepared Widget receipt remains prepared/unpublished historically; the separate genuine published c43 catalog proves the same immutable archive identity.",
+    "The Google sparse worktree has an unmaterialized gitlink, not a committed deletion or an installed SDK.",
+    "Actual original install plus verify-source and complete physical inventory remain mandatory before promotion. Runtime, full App, ABI, Simulator/Device and release gates remain separate."
+  ],
+  "originalQualification": {
+    "actualSourceNamespace": "/mnt/development/projects/agent-workspaces/otz-final05-sdk-kitfc4-20261203/source",
+    "candidateReuseReceiptSHA256": "0176bff70ecba6c7c583ee279b40d729003a55f49fafdd6a0bf6db133a619284",
+    "path": "/mnt/development/projects/agent-workspaces/otz-final05-sdk-kitfc4-20261203/GRAPH-QUALIFICATION.json",
+    "sha256": "5da8c12827832fb66eeb6c62495a24de4e706574e802cf6907f6d76a4873f0d0"
+  },
+  "recordedAtUTC": "2026-12-03T23:49:50.582197+00:00",
+  "reviewer": "OTZ-FINAL-05-EXPERIENCES",
+  "schema": "otz-final05-sdk73ff-consumer-independent-source-review/1",
+  "scope": {
+    "abiAcceptance": false,
+    "consumerGuardOrHelperChanges": false,
+    "fullAppAcceptance": false,
+    "generatorRepeated": false,
+    "installerRunByReviewer": false,
+    "legacySourceV1Changes": false,
+    "nativeAcceptance": false,
+    "pbxOrSigningChanges": false,
+    "readGraphContractRepeated": false,
+    "sourceRelocation": false,
+    "testFlightAcceptance": false,
+    "testsRun": 0
+  },
+  "sdk": {
+    "nativeCatalogSHA256": "c43be9d4b0558cac48e460243a696d06edd60c26a6ba427188528ecaa2ea591b",
+    "revision": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+    "tree": "71e86a7b46285a68045a16577964de19f507e1b4"
+  },
+  "widget": {
+    "actualPublishedCatalogEntry": {
+      "archive": "HanlinExpoWidgetRuntimeSupport.zip",
+      "bytes": 40469,
+      "checksum": "38cb9a54ef21b4d488650072820a21a0ea8313fc7fdabcba0aa819b6573bdfa9",
+      "installPaths": [
+        "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle"
+      ],
+      "kind": "host-support",
+      "metadataTool": null,
+      "requiredBy": [
+        "ExpoUI",
+        "ExpoModulesCore",
+        "NodeMobile"
+      ],
+      "root": "HanlinExpoWidgetRuntimeSupport",
+      "target": "HanlinExpoWidgetRuntimeSupport",
+      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-daa3e80bc593c49502bf9a3bddce895e34b9a4abccb14d1182895f9b270c490d/HanlinExpoWidgetRuntimeSupport.zip"
+    },
+    "archiveBytes": 40469,
+    "archiveIdentityEqual": true,
+    "archiveSHA256": "38cb9a54ef21b4d488650072820a21a0ea8313fc7fdabcba0aa819b6573bdfa9",
+    "candidateBindingSHA256": "fd913b481a2ac23f620c7cf5a874bb9f0716a837b8e316c28fea6d1c1e6c1d4b",
+    "fiveActualFileHashesEqual": true,
+    "historicalOriginalReceiptState": {
+      "catalogState": "prepared",
+      "published": false
+    },
+    "originalPhysicalHelperReceiptSHA256": "59aa185c4dda388d13fe9fc9e2c3cf3e77007877a4787b7dd17eeb929cb743eb",
+    "publicationEvidenceSHA256": "8845f1333e8d51302fb503f32abbaa24ae6a2b7f590d67475465ade341adcdf5"
+  }
+}

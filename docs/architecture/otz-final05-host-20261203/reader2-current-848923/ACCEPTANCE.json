@@ -1,0 +1,229 @@
+{
+  "schema": "otz-final05-current-reader-acceptance/1",
+  "status": "EXECUTED_PASS",
+  "scope": "Two existing Reader integration and grant-scope XCTest methods, compiled against complete original nested SDK73ff packages, ActionCore40 and Kitfc4 on macOS arm64.",
+  "owner": {
+    "conversation_id": "conv-5f84f8aa44634b7081fe824f812b9e16",
+    "agent_id": "agent-0906a967f97a440bb20f2a75ea88c5e2",
+    "run_id": "chat-322e4c8f5dd4417c9a06ce7dc28550ba"
+  },
+  "source": {
+    "consumer_revision": "84892328e7044f6d0dcb0ba0a9be1e161a81866e",
+    "driver_path": "tools/hq-hanlin-host-contracts.py",
+    "driver_git_blob": "d84fbdf7c313c9b3f6003efaa4648b7efd636a98",
+    "driver_sha256": "609f9f054be6ae5f90ad64c4b10501376929b04a1bbf637c945168a0dadd3ef6",
+    "sdk_revision": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+    "sdk_tree": "71e86a7b46285a68045a16577964de19f507e1b4",
+    "kit_revision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+    "action_core_tree": "eb902fc55fc7e5b7529716dda81897a4c7b9e7ec",
+    "input_count": 756,
+    "input_groups": {
+      "original_nested_sdk": 709,
+      "original_action_core_package": 41,
+      "actual_host_installation_and_tests": 3,
+      "harness_driver_and_original_verifier": 3
+    },
+    "complete_nested_package_members": 709,
+    "action_core_source_members": 40,
+    "inputs_unchanged": true,
+    "changed_inputs": [],
+    "qualification_errors": [],
+    "membership_boundaries": "All 709 files of the three complete original nested package trees and 40 Core source members plus original Core Package.swift were admitted against Git membership and blob bytes. This is source inventory, not a claim that every package target/test was compiled or executed.",
+    "actual_host_test_binding": {
+      "Sources/OtzariaHanlinHostAdapter/OtzariaHanlinHostAdapter.swift": {
+        "sha256": "d8e4237e63c4a3914859c4119e2558abae3d2cd2bfc79ba98c122dd48c9779bf",
+        "bytes": 59939,
+        "source": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinHostAdapter.swift"
+      },
+      "Sources/OtzariaHanlinHostAdapter/OtzariaHanlinTorahInstallation.swift": {
+        "sha256": "289857c5df40cd5f89522cb0d16b067b1336f4e721a5d740fd55358259a6f8b5",
+        "bytes": 16631,
+        "source": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinTorahInstallation.swift"
+      },
+      "Tests/OtzariaHanlinHostAdapterTests/AdapterTests.swift": {
+        "sha256": "f152251be0fbd46a2eacb10f26ad7253dda384ff384fdc3f1be562f40cc9e2d3",
+        "bytes": 133442,
+        "source": "Tests/HQ/hanlin-host/OtzariaHanlinHostAdapterTests.swift"
+      },
+      "Harness/Package.swift": {
+        "sha256": "78910b9c02aa7d84bb0df1c00530fb78feb51ed7fb5ce9ead4df43d5520d2bf5",
+        "bytes": 2042,
+        "source": "Generated product-only harness manifest"
+      },
+      "Harness/driver.py": {
+        "sha256": "609f9f054be6ae5f90ad64c4b10501376929b04a1bbf637c945168a0dadd3ef6",
+        "bytes": 26929,
+        "source": "tools/hq-hanlin-host-contracts.py"
+      },
+      "Harness/verify-faithful-xctest.py": {
+        "sha256": "6a955fea0df8bb0b98ec140dc09c209608497dee7a6d83a5cfacd74bfb8298b7",
+        "bytes": 6009,
+        "source": "Original strict XCTest verifier"
+      }
+    },
+    "protected_installed_original_during_source_staging": true
+  },
+  "execution": {
+    "sentinel_job": "job_0c61af02c336",
+    "host": "scaleway-mac-2",
+    "host_id": "host_a7a5c99a2800101b",
+    "owned_root": "/Users/m1/builds/otz-final05-current-reader73ff-20261203",
+    "started_at": "2026-12-04T00:35:40.306472+00:00",
+    "completed_at": "2026-12-04T00:38:40.237772+00:00",
+    "driver_elapsed_seconds": 177.47566370799905,
+    "driver_exit_code": 0,
+    "driver_pid": 70574,
+    "driver_reaped": true,
+    "driver_pid_alive_at_custody": false,
+    "owned_processes_at_custody": [],
+    "compiler_slot": "Released to the original native owner; no additional native execution dispatched by this lane.",
+    "jobs": 1,
+    "swift_exit_code": 0,
+    "raw_build_line": "Build complete! (154,69 secs)",
+    "actual_test_lines": [
+      "Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testCurrentWorkReaderExecutesAllSixOriginalCorePorts]' started.",
+      "Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testCurrentWorkReaderExecutesAllSixOriginalCorePorts]' passed (0.071 seconds).",
+      "Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testCurrentWorkReaderGrantPreservesRiskAndExactOriginalScope]' started.",
+      "Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testCurrentWorkReaderGrantPreservesRiskAndExactOriginalScope]' passed (0.044 seconds).",
+      "\t Executed 2 tests, with 0 failures (0 unexpected) in 0.115 (0.116) seconds",
+      "\t Executed 2 tests, with 0 failures (0 unexpected) in 0.115 (0.116) seconds",
+      "\t Executed 2 tests, with 0 failures (0 unexpected) in 0.115 (0.117) seconds"
+    ],
+    "test_verification": {
+      "suites": [
+        {
+          "suite": "OtzariaHanlinHostAdapterTests",
+          "selection": "OtzariaHanlinHostAdapterTests/testCurrentWorkReaderExecutesAllSixOriginalCorePorts",
+          "expected": [
+            "testCurrentWorkReaderExecutesAllSixOriginalCorePorts"
+          ],
+          "passed": [
+            "testCurrentWorkReaderExecutesAllSixOriginalCorePorts"
+          ],
+          "failed": [],
+          "missing": [],
+          "status": "EXECUTED_PASS"
+        },
+        {
+          "suite": "OtzariaHanlinHostAdapterTests",
+          "selection": "OtzariaHanlinHostAdapterTests/testCurrentWorkReaderGrantPreservesRiskAndExactOriginalScope",
+          "expected": [
+            "testCurrentWorkReaderGrantPreservesRiskAndExactOriginalScope"
+          ],
+          "passed": [
+            "testCurrentWorkReaderGrantPreservesRiskAndExactOriginalScope"
+          ],
+          "failed": [],
+          "missing": [],
+          "status": "EXECUTED_PASS"
+        }
+      ],
+      "status": "EXECUTED_PASS"
+    },
+    "resolved_checkouts": [
+      {
+        "identity": "opentelemetry-swift-core",
+        "pinned_revision": "c6fcee77cfc21ba400366f12475217c7b6e1d605",
+        "path": "/Users/m1/builds/otz-final05-current-reader73ff-20261203/cache/reader2-swiftpm/checkouts/opentelemetry-swift-core",
+        "actual_revision": "c6fcee77cfc21ba400366f12475217c7b6e1d605",
+        "status": ""
+      },
+      {
+        "identity": "swift-ai-sdk",
+        "pinned_revision": "abf0921c6e89e6521cc2b510ff11016b45a0ef08",
+        "path": "/Users/m1/builds/otz-final05-current-reader73ff-20261203/cache/reader2-swiftpm/checkouts/swift-ai-sdk",
+        "actual_revision": "abf0921c6e89e6521cc2b510ff11016b45a0ef08",
+        "status": ""
+      },
+      {
+        "identity": "swift-argument-parser",
+        "pinned_revision": "6a52f3251125d74daf04fcbd5e6f08a75d074382",
+        "path": "/Users/m1/builds/otz-final05-current-reader73ff-20261203/cache/reader2-swiftpm/checkouts/swift-argument-parser",
+        "actual_revision": "6a52f3251125d74daf04fcbd5e6f08a75d074382",
+        "status": ""
+      },
+      {
+        "identity": "swift-atomics",
+        "pinned_revision": "0442cb5a3f98ab802acb777929fdb446bda11a34",
+        "path": "/Users/m1/builds/otz-final05-current-reader73ff-20261203/cache/reader2-swiftpm/checkouts/swift-atomics",
+        "actual_revision": "0442cb5a3f98ab802acb777929fdb446bda11a34",
+        "status": ""
+      },
+      {
+        "identity": "swiftyjson",
+        "pinned_revision": "b3dcd7dbd0d488e1a7077cb33b00f2083e382f07",
+        "path": "/Users/m1/builds/otz-final05-current-reader73ff-20261203/cache/reader2-swiftpm/checkouts/SwiftyJSON",
+        "actual_revision": "b3dcd7dbd0d488e1a7077cb33b00f2083e382f07",
+        "status": ""
+      },
+      {
+        "identity": "torahinspectorkit",
+        "pinned_revision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+        "path": "/Users/m1/builds/otz-final05-current-reader73ff-20261203/cache/reader2-swiftpm/checkouts/TorahInspectorKit",
+        "actual_revision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+        "status": ""
+      },
+      {
+        "identity": "zipfoundation",
+        "pinned_revision": "e7048f0569f0ba37df26f8357f560b9d25e9a284",
+        "path": "/Users/m1/builds/otz-final05-current-reader73ff-20261203/cache/reader2-swiftpm/checkouts/ZIPFoundation",
+        "actual_revision": "e7048f0569f0ba37df26f8357f560b9d25e9a284",
+        "status": ""
+      }
+    ],
+    "resolved_sha256": "55954e2329560ed20f1f2250ff328b7ee3056d29a9c83adb714cb13cdd55cc73",
+    "core_inventory_refusal": {
+      "exit_code": 1,
+      "expected_reason": "Actual Core source inventory differs from the original Git tree",
+      "reason_observed": true,
+      "swift_log_created": false,
+      "log_sha256": "e94a7517e3bf58fd88f327ac36997b9934ceab0b286c13247ab3b919399f42a0"
+    },
+    "source_control_boundary": "The final immutable driver refused one owned untracked Core source fixture before Swift dispatch. Three earlier CLI refusal controls used preliminary driver d3355befe31e10c0f135ec873d11c01dfd513804ae70e5a78b89f9527589d982 and are not counted as final-revision native acceptance."
+  },
+  "toolchain": {
+    "developer_dir": "/Applications/Xcode_27.2.app/Contents/Developer",
+    "xcode": "Xcode 27.2\nBuild version 27B52",
+    "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0",
+    "operating_system": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0\nBuildVersion:\t\t26A428\n",
+    "arch": "arm64",
+    "configuration": "Debug macOS XCTest component; strict-concurrency=complete",
+    "actual_bundle": "/Users/m1/builds/otz-final05-current-reader73ff-20261203/cache/reader2-swiftpm/out/Products/Debug/OtzariaHanlinHostAdapterTests.xctest",
+    "binary": {
+      "relative": "Contents/MacOS/OtzariaHanlinHostAdapterTests",
+      "bytes": 77303328,
+      "sha256": "779a948195dabb12791480b7d7e71d79cbb89d851f55d538be031eee401dfbab"
+    },
+    "layout_custody": "Actual SwiftBuild output was discovered under out/Products/Debug after the initial legacy */debug/*.xctest lookup returned no path. Custody lookup only; no build or test was repeated."
+  },
+  "warnings": {
+    "raw_warning_tokens": 10,
+    "rendered_warning_lines": 8,
+    "distinct_literal_lines": 7,
+    "semantic_groups": [
+      "Original opentelemetry-swift-core Package.swift watchOS v4 deployment deprecation, rendered during dependency resolution and compilation.",
+      "Original HanlinAgentSDK pkg-config/sqlite3 discovery notices; native compile and tests nevertheless completed successfully.",
+      "Original SDK73ff HanlinLocalTextProvider.swift:174 Optional.none versus LanguageModelV3ToolChoice.none warning. The separate original provider correction is owned and qualified in its own source cohort; it is not silently adopted here."
+    ],
+    "suppressed": false,
+    "raw_context": "launch-848923/CUSTODY.json"
+  },
+  "proof": {
+    "archive": "reader2-848923-proof.zip",
+    "archive_bytes": 96989,
+    "archive_sha256": "b904c0bc67a35c210022780835c1615a7f15fce70332f2b9ca8cff14a74c06c0",
+    "archive_entries": 18,
+    "raw_proof_files": 17,
+    "all_raw_file_hashes_verified_on_receipt": true,
+    "result_sha256": "d6fcf683400fc9640ddcefed8362211dc138480939e9cacf3396f83fea49c382",
+    "swift_log_sha256": "a5e1af421bc5426dfa2e19066599e9a4b428b040aa8adb5bf0251339ce57cb6f"
+  },
+  "not_claimed": [
+    "Historical SDK99/Kit96/ActionCore38 Reader19 wholesale reuse or a fresh run of all 19 methods",
+    "A repeat of already accepted binding9 or TorahTools13",
+    "Original unified-root SDK product ABI or binary distribution qualification",
+    "An original model/provider invocation or live installed corpus",
+    "Full Maktabah Debug/Release Simulator/Device build, native UI journeys, signing or TestFlight",
+    "Adoption of a future SDK revision or provider fix outside literal SDK73ff"
+  ]
+}

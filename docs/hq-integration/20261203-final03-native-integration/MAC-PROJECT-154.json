@@ -1,0 +1,103 @@
+{
+  "source": "abd91539380898d0fdd33044912d0d05a125edb3",
+  "scope": "REAL_MAC_PLUTIL_AND_ORIGINAL_TARGET_GRAPH_ONLY",
+  "native_compile": "NOT_RUN",
+  "signed_product_entitlements": "NOT_RUN",
+  "load": [
+    501.49609375,
+    565.23095703125,
+    305.1337890625
+  ],
+  "started_utc": "2026-12-03T22:05:12Z",
+  "http_status": 200,
+  "pbx_sha256": "01e0591be03b2d737f67cfe0d9bb66e0d69143d550cac1578990a22b76cc4faa",
+  "plutil": {
+    "returncode": 0,
+    "stdout": "/Users/m1/builds/otz-final03-native-20261203/project154-validation/project.pbxproj: OK\n",
+    "stderr": ""
+  },
+  "targets": [
+    {
+      "name": "MaktabahSystemIntents",
+      "source_count": 185,
+      "configurations": [
+        {
+          "name": "Debug",
+          "bundle_id": "com.davidpovarsky.chavrusatext.SystemIntents",
+          "profile": "$(MAKTABAH_INTENTS_PROFILE_SPECIFIER)",
+          "entitlements": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
+          "extension_api_only": "YES"
+        },
+        {
+          "name": "Release",
+          "bundle_id": "com.davidpovarsky.chavrusatext.SystemIntents",
+          "profile": "$(MAKTABAH_INTENTS_PROFILE_SPECIFIER)",
+          "entitlements": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
+          "extension_api_only": "YES"
+        }
+      ]
+    },
+    {
+      "name": "MaktabahAction",
+      "source_count": 182,
+      "configurations": [
+        {
+          "name": "Debug",
+          "bundle_id": "com.davidpovarsky.chavrusatext.Action",
+          "profile": "$(MAKTABAH_ACTION_PROFILE_SPECIFIER)",
+          "entitlements": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
+          "extension_api_only": "YES"
+        },
+        {
+          "name": "Release",
+          "bundle_id": "com.davidpovarsky.chavrusatext.Action",
+          "profile": "$(MAKTABAH_ACTION_PROFILE_SPECIFIER)",
+          "entitlements": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
+          "extension_api_only": "YES"
+        }
+      ]
+    },
+    {
+      "name": "MaktabahShare",
+      "source_count": 204,
+      "configurations": [
+        {
+          "name": "Debug",
+          "bundle_id": "com.davidpovarsky.chavrusatext.Share",
+          "profile": "$(MAKTABAH_SHARE_PROFILE_SPECIFIER)",
+          "entitlements": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
+          "extension_api_only": "YES"
+        },
+        {
+          "name": "Release",
+          "bundle_id": "com.davidpovarsky.chavrusatext.Share",
+          "profile": "$(MAKTABAH_SHARE_PROFILE_SPECIFIER)",
+          "entitlements": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
+          "extension_api_only": "YES"
+        }
+      ]
+    },
+    {
+      "name": "MaktabahSpotlightPreview",
+      "source_count": 167,
+      "configurations": [
+        {
+          "name": "Debug",
+          "bundle_id": "com.davidpovarsky.chavrusatext.SpotlightPreview",
+          "profile": "$(MAKTABAH_SPOTLIGHT_PREVIEW_PROFILE_SPECIFIER)",
+          "entitlements": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
+          "extension_api_only": "YES"
+        },
+        {
+          "name": "Release",
+          "bundle_id": "com.davidpovarsky.chavrusatext.SpotlightPreview",
+          "profile": "$(MAKTABAH_SPOTLIGHT_PREVIEW_PROFILE_SPECIFIER)",
+          "entitlements": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
+          "extension_api_only": "YES"
+        }
+      ]
+    }
+  ],
+  "passed": true,
+  "ended_utc": "2026-12-03T22:05:22Z"
+}

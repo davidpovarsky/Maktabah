@@ -20,9 +20,25 @@ def put(p, section, identifier, name, lines):
 def array(key, values):
     return [key + " = ("] + ["\t" + value + "," for value in values] + [");"]
 
+def target_phase(p, name, role):
+    # Only stable IDs are cached. Never retain PBX text or offsets: put/append
+    # still read the current object after every preceding mutation.
+    cache = p.__dict__.setdefault("_system_target_phases", {})
+    if name not in cache:
+        target_id, target = p.target(name)
+        phases = {}
+        for candidate in ("Sources", "Frameworks", "Resources"):
+            match = re.search(r"([A-F0-9]{24}) /\* " + candidate + r" \*/", target)
+            if match:
+                phases[candidate] = match.group(1)
+        cache[name] = (target_id, phases)
+    target_id, phases = cache[name]
+    if role not in phases:
+        raise ValueError("Native target phase not found: " + name + "." + role)
+    return target_id, phases[role]
+
 def member(p, root, name, relative, role):
-    target_id, target = p.target(name)
-    phase = re.search(r"([A-F0-9]{24}) /\* " + role + r" \*/", target).group(1)
+    target_id, phase = target_phase(p, name, role)
     path = Path(relative)
     if path.is_absolute() or ".." in path.parts:
         raise ValueError("Unsafe path: " + relative)
@@ -52,8 +68,7 @@ def retire_resource(p, name, relative):
     path = Path(relative)
     if path.is_absolute() or ".." in path.parts or path.suffix != ".xcstrings":
         raise ValueError("Unsafe retired catalog: " + relative)
-    target_id, target = p.target(name)
-    phase = re.search(r"([A-F0-9]{24}) /\* Resources \*/", target).group(1)
+    target_id, phase = target_phase(p, name, "Resources")
     ref = p.identifier("file:" + path.as_posix())
     build = p.identifier("build:" + target_id + ":" + path.as_posix())
     declared = [bool(re.search(r"(?m)^\t\t" + ident + r" /\*", p.text))
@@ -88,8 +103,7 @@ def retire_resource(p, name, relative):
         raise ValueError("Retired resource still has another owner: " + relative)
 
 def package(p,name,product_name,package_id):
-    target_id,target = p.target(name)
-    phase = re.search(r"([A-F0-9]{24}) /\* Frameworks \*/",target).group(1)
+    target_id, phase = target_phase(p, name, "Frameworks")
     product = p.identifier("package-product:" + target_id + ":" + product_name)
     build = p.identifier("package-build:" + target_id + ":" + product_name)
     put(p,"XCSwiftPackageProductDependency",product,product_name,
@@ -97,8 +111,46 @@ def package(p,name,product_name,package_id):
          "productName = " + q(product_name) + ";"])
     put(p,"PBXBuildFile",build,product_name + " in Frameworks",
         ["isa = PBXBuildFile;","productRef = " + product + " /* " + product_name + " */;"])
+    target = p.block(target_id)
+    if not re.search(r"\bpackageProductDependencies = \(", target.group()):
+        # Original synchronized native-test targets have no products until the
+        # first explicitly admitted package. Preserve the rest of their graph.
+        anchor = "\t\t\tproductName = "
+        if target.group().count(anchor) != 1:
+            raise ValueError("Package target has no unique product-name anchor: " + name)
+        value = target.group().replace(anchor,
+            "\t\t\tpackageProductDependencies = (\n\t\t\t);\n" + anchor, 1)
+        p.text = p.text[:target.start()] + value + p.text[target.end():]
     p.append(target_id,"packageProductDependencies",product + " /* " + product_name + " */,")
     p.append(phase,"files",build + " /* " + product_name + " in Frameworks */,")
+
+def host_remote_package(p, project_id, definition):
+    """Register an original revision-pinned package in the iOS host/test only."""
+    repository = definition["repositoryURL"]
+    revision = definition["revision"]
+    if (not re.fullmatch(r"https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\.git", repository)
+            or not re.fullmatch(r"[0-9a-f]{40}", revision)):
+        raise ValueError("Host package requires an exact original GitHub revision")
+    identifier = p.identifier("remote-package:" + repository)
+    existing = re.findall(r'(?ms)^\t\t([A-F0-9]{24}) /\* [^\n]* \*/ = \{\n'
+        r'\t\t\tisa = XCRemoteSwiftPackageReference;\n'
+        r'\t\t\trepositoryURL = "' + re.escape(repository) + r'";', p.text)
+    if any(candidate != identifier for candidate in existing):
+        raise ValueError("Original host package already has another project owner: " + repository)
+    name = repository.rsplit("/", 1)[1].removesuffix(".git")
+    put(p, "XCRemoteSwiftPackageReference", identifier, 'XCRemoteSwiftPackageReference "' + name + '"',
+        ["isa = XCRemoteSwiftPackageReference;", "repositoryURL = " + q(repository) + ";",
+         "requirement = {", "\tkind = revision;", "\trevision = " + revision + ";", "};"])
+    p.append(project_id, "packageReferences", identifier + ' /* ' + name + ' */,')
+    for product in definition["products"]:
+        name = product["name"]
+        if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", name):
+            raise ValueError("Invalid original host package product: " + name)
+        targets = product["targets"]
+        if not targets or not set(targets) <= {"Maktabah-iOS", "Maktabah-iOSNativeTests"}:
+            raise ValueError("Host package cannot enter an extension or another platform")
+        for target in targets:
+            package(p, target, name, identifier)
 
 def create(p,root,d,app_id,project_id,products):
     name,kind = d["name"],d["kind"]
@@ -158,6 +210,8 @@ def create(p,root,d,app_id,project_id,products):
         array("buildRules",[]) + array("dependencies",[]) + ["name = " + q(name) + ";"] +
         array("packageProductDependencies",[]) + ["productName = " + q(name) + ";",
         "productReference = " + product + ";","productType = " + q("com.apple.product-type." + kind) + ";"])
+    # create() is the only operation that replaces a target/phase graph.
+    p.__dict__.setdefault("_system_target_phases", {})[name] = (ident, phases)
     p.append(project_id,"targets",ident + " /* " + name + " */,")
     p.append(products,"children",product + " /* " + name + ".appex */,")
     proxy,dependency = [p.identifier(k + ":" + name) for k in ("proxy","dependency")]
@@ -226,8 +280,17 @@ def main():
     p.append(project_id,"packageReferences",background + " /* MaktabahBackgroundCore */,")
     packages={"MaktabahBackgroundCore":background,"OtzariaActionCore":"44E970B960139E9AA64F4E71",
               "TorahInspectorCore":"A10000000000000000000001","ZIPFoundation":"CEF000000000000000000001",
-              "libzstd":"F30576E12FA46222005732C6"}
+              "libzstd":"F30576E12FA46222005732C6",
+              "HanlinChatCore":"7ACD0375437AEDE1033DEFB5",
+              "HanlinScriptExtensions":"7ACD0375437AEDE1033DEFB5",
+              "HanlinScriptUI":"7ACD0375437AEDE1033DEFB5",
+              "HanlinHostContracts":"7ACD0375437AEDE1033DEFB5",
+              "HanlinChatUI":"7ACD0375437AEDE1033DEFB5",
+              "HanlinPresentationKit":"7ACD0375437AEDE1033DEFB5"}
     package(p,"Maktabah-iOS","MaktabahBackgroundCore",background)
+    for definition in manifest.get("hostRemotePackages", []):
+        host_remote_package(p, project_id, definition)
+    for name in manifest.get("appPackages", []): package(p,"Maktabah-iOS",name,packages[name])
     for relative in manifest["appSources"]: member(p,root,"Maktabah-iOS",relative,"Sources")
     retired_resources = manifest.get("retiredAppResources", [])
     if set(retired_resources) & set(manifest["appResources"]):

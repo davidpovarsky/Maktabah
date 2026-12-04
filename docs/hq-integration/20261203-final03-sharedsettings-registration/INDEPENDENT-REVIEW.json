@@ -1,0 +1,80 @@
+{
+  "schema": "otz-final03-sharedsettings-independent-source-review/1",
+  "reviewer": "OTZ-FINAL-03/reader35_review",
+  "commit": "78a0b0b6ae19ee15ad838f9a6834538540eae3be",
+  "tree": "b14e1a848519c1950b0d0551361e65887215cc12",
+  "parent": "55c006b544b2ee3eb92ad243f8bd12a322a38ab5",
+  "requiredPeer": "e2156941cc3e922b4066925be398066ffd086d6f",
+  "decision": "NO_SOURCE_INTEGRATION_BLOCKER_WITH_PR32",
+  "standaloneIntegrationAllowed": false,
+  "committedFiles": 5,
+  "pbx": {
+    "bytes": 1057857,
+    "sha256": "288329ff2f12306b80a318f29e836f599d26f496494827de24a5d546fe0db04b",
+    "addedLines": 79,
+    "addedObjects": 13,
+    "modifiedObjects": 8,
+    "removedObjects": 0,
+    "newDuplicateObjects": 0,
+    "inheritedIdenticalDuplicateObjects": 5
+  },
+  "package": {
+    "repository": "https://github.com/davidpovarsky/Settings-iOS.git",
+    "revision": "43824c32b71f11fa0f4052f57c745a78d3030baa",
+    "upstreamManifestIndependentlyRead": true,
+    "products": [
+      "SharedSettingsKit",
+      "ITorahSharedAccountAdapter"
+    ],
+    "targets": [
+      "Maktabah-iOS",
+      "Maktabah-iOSNativeTests"
+    ]
+  },
+  "ownership": {
+    "adapterAndCatalogTarget": "Maktabah-iOS",
+    "nativeTestMembership": "existing synchronized Maktabah-iOSNativeTests folder",
+    "newExplicitTestSourceMembership": false,
+    "catalogKeys": 19,
+    "authoredTestMethods": 8,
+    "fourExtensionTargetsAndPhasesUnchanged": true,
+    "macOSTargetsAndPhasesUnchanged": true,
+    "otherUnaffectedTargetsAndPhasesUnchanged": true,
+    "engineSources": 156,
+    "engineManifestUnchanged": true,
+    "existingPackageRefsUnchanged": true,
+    "rootPackageAndResolverLocksUnchanged": true,
+    "identifiersEntitlementsInfoPlistsUnchanged": true
+  },
+  "projectionInputs": [
+    {
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinSharedAccountConnection.swift",
+      "bytes": 10951,
+      "blob": "eb90068bdc2ecddfe5ebe773d95b4009e898ea8a",
+      "sha256": "766d31a39c7d44845d165a84ed97cd717ebeb0b55663dc358beb01dd139ef012",
+      "trackedInRegistrationCommit": false
+    },
+    {
+      "path": "Source/ChavrusaText/HanlinHostAdapter/ITorahSharedAccounts.xcstrings",
+      "bytes": 6702,
+      "blob": "2b198e8fe55de08751d84a76166e497b91233bcf",
+      "sha256": "e6dd76b9187dd7e8c984574037c57d024314e38cd340e4ad63646bbb513a6d3e",
+      "trackedInRegistrationCommit": false
+    },
+    {
+      "path": "Maktabah-iOSNativeTests/OtzariaHanlinSharedAccountConnectionTests.swift",
+      "bytes": 7990,
+      "blob": "70b5058d4a774c2115928528c1162c82e95211fe",
+      "sha256": "6fc89b4cc47d5721ef3722b964e08d48c353dd8228be9f0f6b6cd8ceb9b01954",
+      "trackedInRegistrationCommit": false
+    }
+  ],
+  "registrationReceiptSha256": "b4863648efe10d7672393793fd4be55a84187f0d8d48a0c081a7aff182c0384c",
+  "generatorIdempotency": "SOURCE_REVIEW_ONLY_NOT_RERUN",
+  "thisReview": {
+    "builds": 0,
+    "testsExecuted": 0,
+    "generatorRuns": 0,
+    "sourceIndexRefWrites": 0
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "otz-final05-binding9-evidence-files/1",
+  "files": {
+    "ACCEPTANCE.json": {
+      "bytes": 6476,
+      "sha256": "52d75ca87168fa4848d154857074ff109645c43d5f31312f7263e3bd375a1180",
+      "git_blob": "e66c3a2b3c6a9aaff3cbe0bc2ae090afe0285539"
+    },
+    "SDK73FF-INPUT-IDENTITY.json": {
+      "bytes": 13391,
+      "sha256": "2a805419d5acb0a5d1a6c307987f9602b6f5049db90a0a76f294092dbc01a4ed",
+      "git_blob": "2fe1ed340eac08854d8c3cf1fe0869c717b438b9"
+    },
+    "component/RESULT.json": {
+      "bytes": 22164,
+      "sha256": "3c95e428b15311363e53fa120050125fad566b11241b4664434f55d28c53011a",
+      "git_blob": "aa01f0bf2b94d8aceab4a7d16084246ea874970d"
+    },
+    "component/inputs.json": {
+      "bytes": 17246,
+      "sha256": "6d6bcdea30338997289b6b99cf9327f95db9bd22b3df703301929f0ae8867d4f",
+      "git_blob": "f4a412e53fab044ee80611055f045b7b31e07777"
+    },
+    "component/swift-test.log": {
+      "bytes": 6133,
+      "sha256": "9ad63f204c852584df886a2a3e441ceb1539a11b64bfede4cfa7abb00d2d5ec8",
+      "git_blob": "8d763e159674f0603133050d2c202efbca39cf19"
+    },
+    "source-after.json": {
+      "bytes": 3153,
+      "sha256": "ffd539cb32734a005d417e36d753aa9c87e471ef9e7c142473d55ac0949f7120",
+      "git_blob": "6493a993cf218e9d6c2c15cfd61225108b69298c"
+    },
+    "source-before.json": {
+      "bytes": 5187,
+      "sha256": "1fbcc0f3e43e6b008d8626b7c9e4949739f21a0008c724f21c6c64448479863e",
+      "git_blob": "ca4cfaf9a6cd8651b2833950cf91a238aa530293"
+    }
+  }
+}

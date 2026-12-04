@@ -1,0 +1,29 @@
+{
+  "status": "FAIL",
+  "command": "python3 Scripts/CI/test_runtime27_guided_selection.py",
+  "execution_count": 1,
+  "started_at_utc": "2026-12-03T22:12:25.550035+00:00",
+  "finished_at_utc": "2026-12-03T22:12:26.866155+00:00",
+  "exit_code": 1,
+  "base_sha": "f5059a820a19e48603d06e88dba5f138592a8318",
+  "original_admission_commit": "b81f143b300cf87a1647fdc81238e301665aea9d",
+  "product_fix_sha": "36fc7491e8933a8c6443c6345a72fc6bc162a6be",
+  "test_source_sha256": "5da14b8025e36e519eb1ff137a8068ef76bfafae93ca06c4316f19086ec20aeb",
+  "raw_log_sha256": "c7702b9416ecf7754f32cd232df1e8c608897e94e91e96cf114587b48c7df9e3",
+  "native_runtime": "NOT_RUN",
+  "mac_execution": false,
+  "guide6_native_gate": "NOT_RUN; focused original four-case debug admission preserved; broader Guide6 remains separately required",
+  "changed_paths": {
+    "Scripts/CI/runtime27-debug-consumer.py": "3ecea9401fe7d1c7fb829ad255bc247cad29eeb46119159843ce3cd8a7399dae",
+    "Scripts/CI/runtime27-debug-guide-phone.inputs.json": "e25efc32a4790758a88b88b28fb5f191081d417b5d9074cd487f1132f6783bab"
+  },
+  "preserved": {
+    "guide_cases": 4,
+    "original_test_cases": 8,
+    "test_source_changed": false,
+    "oracles_changed": false,
+    "native116_catalog_changed": false,
+    "release_catalog_changed": false,
+    "FAITHFUL_DIAGNOSTIC_CASES_changed": false
+  }
+}

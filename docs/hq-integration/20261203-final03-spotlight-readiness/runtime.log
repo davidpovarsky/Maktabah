@@ -1,0 +1,39 @@
+{
+  "cases" : [
+    {
+      "name" : "missing_database_does_not_create",
+      "status" : "PASS"
+    },
+    {
+      "name" : "pending_or_partial_rows_cannot_authorize_cold_termination",
+      "status" : "PASS"
+    },
+    {
+      "name" : "previous_payload_acknowledgement_is_not_current",
+      "status" : "PASS"
+    },
+    {
+      "name" : "different_backend_cannot_supply_requested_rows",
+      "status" : "PASS"
+    },
+    {
+      "name" : "acknowledged_corrupt_payload_is_rejected",
+      "status" : "PASS"
+    },
+    {
+      "name" : "unsupported_schema_is_rejected",
+      "status" : "PASS"
+    },
+    {
+      "name" : "two_exact_acknowledgements_read_without_database_changes",
+      "status" : "PASS"
+    },
+    {
+      "name" : "real_wal_publication_waits_for_original_committed_acknowledgement",
+      "status" : "PASS"
+    }
+  ],
+  "failed" : 0,
+  "passed" : 8,
+  "scope" : "Exact new test-only SQLite readiness witness; no app or system UI"
+}

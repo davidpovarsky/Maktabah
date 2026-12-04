@@ -1,0 +1,342 @@
+{
+  "sourceCommit": "f568b9b5de46c254c324cdceff540fc877e6d4b9",
+  "productCommit": "29216d35c3250130abbb9b0592cb4fadd40e0615",
+  "scope": "Exact original UI target46 Apple SDK typing and originalGuide6 declaration selection; native runtime NOT_RUN",
+  "files": [
+    {
+      "path": "ui-typecheck-01/UI-SOURCE-MANIFEST.json",
+      "bytes": 9118,
+      "sha256": "a36b59b9b079ce23a5dd20e043935738683e453ac0cf616e071282880883ffcb"
+    },
+    {
+      "path": "ui-typecheck-01/UI-SHARED-SOURCE-MANIFEST.json",
+      "bytes": 835,
+      "sha256": "8b1a05704d0767f155d8c9873cfbd80d3e92bef5a0cec445926f915062f306ec"
+    },
+    {
+      "path": "ui-typecheck-01/COMMAND.json",
+      "bytes": 6935,
+      "sha256": "cdfddf284b72ddd4de8e783d9e755d0bae662be4baffa90955a23f9cd26afd6e"
+    },
+    {
+      "path": "ui-typecheck-01/RESULT.json",
+      "bytes": 7095,
+      "sha256": "562b4d54daa584edf78ca8f20ec29f83ec63e352b2ffef2ca2f34743a9c36bac"
+    },
+    {
+      "path": "ui-typecheck-01/typecheck.log",
+      "bytes": 95435,
+      "sha256": "f2a416aa98dc9cd08399a2f035ab95442030e533f9e5d9a8a68e56b7762da08e"
+    },
+    {
+      "path": "ui-typecheck-01/attempt02/COMMAND.json",
+      "bytes": 7286,
+      "sha256": "3f32783ee336c2911e79f4bdc7a9ed96e1fa5867885218e4f692658e938fedfb"
+    },
+    {
+      "path": "ui-typecheck-01/attempt02/RESULT.json",
+      "bytes": 7446,
+      "sha256": "4c446a8c6a62c8d110c8a14da7b2cbfa4427f50e657535f968033f9bcb18f2d3"
+    },
+    {
+      "path": "ui-typecheck-01/attempt02/typecheck.log",
+      "bytes": 2481372,
+      "sha256": "96ec84c096915ed9e375ae4aea986e86d83cd012f744300687cc07d3e62e9d25"
+    },
+    {
+      "path": "ui-typecheck-01/attempt03/COMMAND.json",
+      "bytes": 6858,
+      "sha256": "aabf16e2bbe11a52d687837d57cdc2d8cf6af70f4744f5c93c72bbf544b67cff"
+    },
+    {
+      "path": "ui-typecheck-01/attempt03/RESULT.json",
+      "bytes": 7885,
+      "sha256": "02e3a3baa36f15b788ff8f7ad3b6ccebd1fe8f1c1ec99ef0478925b6f30ff3a9"
+    },
+    {
+      "path": "ui-typecheck-01/attempt03/typecheck.log",
+      "bytes": 2516760,
+      "sha256": "507518297e4e051ba9b31131e9500ca5d7081aead07caf79eaff48b22e4dc594"
+    },
+    {
+      "path": "ui-typecheck-01/Maktabah-iOSUITests/BackendTransitionAcceptanceTests.swift",
+      "bytes": 5997,
+      "sha256": "d01812c706ae6753e721b64081956bb0ef0f69b95a5ad13aef9779b47458a7fd"
+    },
+    {
+      "path": "ui-typecheck-01/Maktabah-iOSUITests/BookHistoryScopeAcceptanceTests.swift",
+      "bytes": 5480,
+      "sha256": "b74b6846391df20795290da565f8b4ed76deaed187875ebd20add6a11c6a59ce"
+    },
+    {
+      "path": "ui-typecheck-01/Maktabah-iOSUITests/Build8401SevenDefectsAcceptanceTests.swift",
+      "bytes": 142688,
+      "sha256": "ef11b311f8c2fbc612f9c1f9e68f0242412c14196a3fd3405dc945bc4aece3e5"
+    },
+    {
+      "path": "ui-typecheck-01/Maktabah-iOSUITests/Build8601ThreeRegressionsAcceptanceTests.swift",
+      "bytes": 5521,
+      "sha256": "52bdd5ab72f3405d5da91bd9f0678a7fc0f32a4ce791ceb2c14b59327aaced18"
+    },
+    {
+      "path": "ui-typecheck-01/Maktabah-iOSUITests/DeepLinkedCommentaryAcceptanceTests.swift",
+      "bytes": 67074,
+      "sha256": "f6e71bac9dfd6499585c5bb8b9a27043d3e767494ec61ebc865ff94ef51aff0b"
+    },
+    {
+      "path": "ui-typecheck-01/Maktabah-iOSUITests/FaithfulReaderUIAcceptanceTests.swift",
+      "bytes": 371699,
+      "sha256": "0cd1b1dd35ba522adc813e1e2d06cd2ee232a38afabed2869e98a06c81b343ec"
+    },
+    {
+      "path": "ui-typecheck-01/Maktabah-iOSUITests/GlobalSearchNativeAcceptanceTests.swift",
+      "bytes": 222322,
+      "sha256": "3d3fcba93f808176153994d5ec2a13f6d9a149b905aa329f190b8f9a1b409922"
+    },
+    {
+      "path": "ui-typecheck-01/Maktabah-iOSUITests/HanlinConsumerAcceptanceTests.swift",
+      "bytes": 77998,
+      "sha256": "f45b2ea7c03f6b3f55afb73b3f7d311adccadea159d0f32b86583ae9c709f31b"
+    },
+    {
+      "path": "ui-typecheck-01/Maktabah-iOSUITests/HighlightAnnotationAcceptanceTests.swift",
+      "bytes": 4123,
+      "sha256": "59fc8f100d87efcc3012b8b86f50b0d4e9a88ef60b9b99d7ee8ec4d4ce74f6dd"
+    },
+    {
+      "path": "ui-typecheck-01/Maktabah-iOSUITests/HistoryLocalizationAcceptanceTests.swift",
+      "bytes": 3648,
+      "sha256": "99d93b13bd0fbbd092d9320e618af55afd77647036a195637845aa95d2e3c50c"
+    },
+    {
+      "path": "ui-typecheck-01/Maktabah-iOSUITests/MaktabahUITestBase.swift",
+      "bytes": 9357,
+      "sha256": "7d92066ce4ec3f38b0ff0042ca43a736f5eae21ce7339666e418ed8df0827424"
+    },
+    {
+      "path": "ui-typecheck-01/Maktabah-iOSUITests/MiniAppsAnnotationAcceptanceTests.swift",
+      "bytes": 133350,
+      "sha256": "511c8ad3bcffa7522014782117113e2a1184882cf5149d260629126b98d8b184"
+    },
+    {
+      "path": "ui-typecheck-01/Maktabah-iOSUITests/NativeAnnotationSelectionAcceptanceTests.swift",
+      "bytes": 1669,
+      "sha256": "4fef5e674660d333aa43908c436b225a1404de219d6656280b89300684940968"
+    },
+    {
+      "path": "ui-typecheck-01/Maktabah-iOSUITests/NativeHiddenActivePhoneReaderTabAcceptanceTests.swift",
+      "bytes": 1511,
+      "sha256": "df2a74beaee99eadd112613a7eca19f75eb68280660d802bb58b24e25fb1871b"
+    },
+    {
+      "path": "ui-typecheck-01/Maktabah-iOSUITests/NativeHiddenActivePhoneWorkspaceSelectionAcceptanceTests.swift",
+      "bytes": 1636,
+      "sha256": "0eb7a591b11f940e6c04950e7e64c088aa5b3637d81d089ba94c3fa484afa464"
+    },
+    {
+      "path": "ui-typecheck-01/Maktabah-iOSUITests/NativeHistoryRecordAcceptanceTests.swift",
+      "bytes": 2840,
+      "sha256": "b68a56f5550c33a82414081467cc29dd95f41a7b05f4a750aaadf40c1f82b6b8"
+    },
+    {
+      "path": "ui-typecheck-01/Maktabah-iOSUITests/NativeLibraryTOCComponentAcceptanceTests.swift",
+      "bytes": 13565,
+      "sha256": "cbc2af8f7d48a74bcfb8e619d6bfb7be2efb7af811e2e3991acfc8c17ba41014"
+    },
+    {
+      "path": "ui-typecheck-01/Maktabah-iOSUITests/NativePublicSearchContinuationAcceptanceTests.swift",
+      "bytes": 1937,
+      "sha256": "822da13472beeed20ac2e02a234ea74e86d9586929316b12065b0b661707d35e"
+    },
+    {
+      "path": "ui-typecheck-01/Maktabah-iOSUITests/NativeReaderTabAcceptanceTests.swift",
+      "bytes": 1583,
+      "sha256": "2af6d183cdb25f2c1676dda1640f1fd92d3a06ae17b16be57d5d54f5c29decb1"
+    },
+    {
+      "path": "ui-typecheck-01/Maktabah-iOSUITests/NativeRoutingAcceptanceTests.swift",
+      "bytes": 425505,
+      "sha256": "3a47369672a11bf787057f98c75913d383b42d7133d5099baa7eea3cfc3d285c"
+    },
+    {
+      "path": "ui-typecheck-01/Maktabah-iOSUITests/NativeSavedResultsAcceptanceTests.swift",
+      "bytes": 1549,
+      "sha256": "c026ff096c068f3f20b5758a22f6f848f2c62e59d15839b4f469ef19d853faee"
+    },
+    {
+      "path": "ui-typecheck-01/Maktabah-iOSUITests/NativeSearchContinuationAcceptanceTests.swift",
+      "bytes": 1709,
+      "sha256": "3bac10707d8a675e55d03c612472b34070f8102417ad90082c3239c409936c55"
+    },
+    {
+      "path": "ui-typecheck-01/Maktabah-iOSUITests/NativeSearchEntryAcceptanceTests.swift",
+      "bytes": 1121,
+      "sha256": "78254ce06bce715793b9d4b2c974e6db940a80767b561af909fc97b01c322ce0"
+    },
+    {
+      "path": "ui-typecheck-01/Maktabah-iOSUITests/NativeSefariaSurfaceAcceptanceTests.swift",
+      "bytes": 10779,
+      "sha256": "a3eee637b85119073a474085755123c5aed2bc706d7bcbd99666faedc60dd687"
+    },
+    {
+      "path": "ui-typecheck-01/Maktabah-iOSUITests/NativeSiriAcceptanceTests.swift",
+      "bytes": 692,
+      "sha256": "abc3d1e80f7a0268fdb7097233ab62bac867ac30f2fbd59fb48b17cb1bed06ed"
+    },
+    {
+      "path": "ui-typecheck-01/Maktabah-iOSUITests/NativeStudySheetAcceptanceTests.swift",
+      "bytes": 33147,
+      "sha256": "963e90d9810b83e50e9763db5965396ab2d7bdabec41e58fefac29fde99a7628"
+    },
+    {
+      "path": "ui-typecheck-01/Maktabah-iOSUITests/NativeWorkspaceComponentAcceptanceTests.swift",
+      "bytes": 5758,
+      "sha256": "ed705060a498944f220efb23ed59e2be23819b9738a48e3b02f25f46e80fab88"
+    },
+    {
+      "path": "ui-typecheck-01/Maktabah-iOSUITests/NativeWorkspaceSelectionAcceptanceTests.swift",
+      "bytes": 2407,
+      "sha256": "e9e8b88188399e30c05471444cd75a59ca3ea4b84fa5acc37addffc2044ebc48"
+    },
+    {
+      "path": "ui-typecheck-01/Maktabah-iOSUITests/OriginalEditorAnnotationAcceptanceTests.swift",
+      "bytes": 22385,
+      "sha256": "d02dec78c501096c82d4cf07b57c94e1844db612abb86d127ff86d3cc41e0994"
+    },
+    {
+      "path": "ui-typecheck-01/Maktabah-iOSUITests/ProductionAnnotationEditorAcceptanceTests.swift",
+      "bytes": 135399,
+      "sha256": "7398d9379780ab93121978461523eafc216383e40465277cd435bec6edb7a13e"
+    },
+    {
+      "path": "ui-typecheck-01/Maktabah-iOSUITests/ProductionOtzariaAcceptanceTests.swift",
+      "bytes": 72871,
+      "sha256": "03f61db1bd4720f3e68fffbdec523b3b8d5a0493f5636ae144fad6626d97c377"
+    },
+    {
+      "path": "ui-typecheck-01/Maktabah-iOSUITests/PullNavigationAcceptanceTests.swift",
+      "bytes": 4954,
+      "sha256": "0bd7a4b833ef9d8036b077238d179053df6e6b0f1596382b7e59c2f55ceb41b5"
+    },
+    {
+      "path": "ui-typecheck-01/Maktabah-iOSUITests/R27NativeInteractionAcceptanceTests.swift",
+      "bytes": 36297,
+      "sha256": "7f1816d21f8933e675beab48df1d23a6115178fc685245417b0d19a448d7f786"
+    },
+    {
+      "path": "ui-typecheck-01/Maktabah-iOSUITests/SefariaEmbeddedAcceptanceTests.swift",
+      "bytes": 32332,
+      "sha256": "65145c30861efa74994edd9539c93d748d8b67dd4a77beb8332a4295960acba3"
+    },
+    {
+      "path": "ui-typecheck-01/Maktabah-iOSUITests/Sidebar11201AcceptanceTests.swift",
+      "bytes": 19775,
+      "sha256": "f34fcdda9abd7e8fded43d02c8105655298d201dc34a3d5bb7ce4e2007527be8"
+    },
+    {
+      "path": "ui-typecheck-01/Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift",
+      "bytes": 137427,
+      "sha256": "e817e5064f9d63962a195d717f14dca81ba1c07d73515f15d0dbf3c94933814c"
+    },
+    {
+      "path": "ui-typecheck-01/Maktabah-iOSUITests/SystemIntegrationIntentAcceptanceTests.swift",
+      "bytes": 13560,
+      "sha256": "e44455b0f89d7b4a3973bd4ccb85c97ba721e7d247d9891a38d5e08104b3d8d2"
+    },
+    {
+      "path": "ui-typecheck-01/Maktabah-iOSUITests/SystemIntegrationOriginalStore.swift",
+      "bytes": 10168,
+      "sha256": "7bb865d5308c127227d7e7e2282a8d1e6ecf1e3aa39938597af993b36f6302ea"
+    },
+    {
+      "path": "ui-typecheck-01/Maktabah-iOSUITests/SystemIntegrationRuntimeSupport.swift",
+      "bytes": 23572,
+      "sha256": "097de4735a7c32a6e50a66e1a50b8b45645510c2d750a574fcd1bcf8c09d672f"
+    },
+    {
+      "path": "ui-typecheck-01/Maktabah-iOSUITests/SystemIntegrationShareAcceptanceTests.swift",
+      "bytes": 11046,
+      "sha256": "01a63b31058d74dbf8892d6963f7c083850390b4e97679e174e7e3572415bbd3"
+    },
+    {
+      "path": "ui-typecheck-01/Maktabah-iOSUITests/SystemIntegrationSpotlightAcceptanceTests.swift",
+      "bytes": 5997,
+      "sha256": "716f0bbd82eb6c60ff7d1b60180acd41f668903548d26b9270df4b156f1179a9"
+    },
+    {
+      "path": "ui-typecheck-01/Maktabah-iOSUITests/SystemMenuBarAcceptanceTests.swift",
+      "bytes": 28792,
+      "sha256": "d8a0e01280a416772f155912491bf289430364c3e89952954c8a829df8ae708c"
+    },
+    {
+      "path": "ui-typecheck-01/Maktabah-iOSUITests/UnifiedAnnotationEditorPreferenceAcceptanceTests.swift",
+      "bytes": 10287,
+      "sha256": "3d7d181a14664c2620f4db3a69875cfdf00d2207af7b7cf585d7afcf07815552"
+    },
+    {
+      "path": "ui-typecheck-01/Maktabah-iOSUITests/iPadTabBarAcceptanceTests.swift",
+      "bytes": 3665,
+      "sha256": "1e3b18971be087a618d282d486c1a8826035a6f94a34fd247af0114538f6309f"
+    },
+    {
+      "path": "ui-typecheck-01/Source/LibraryBackend/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "path": "ui-typecheck-01/Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift",
+      "bytes": 4955,
+      "sha256": "9f868cd239d358d66905129738057433f761a16e3a097b7857e3d49803de0410"
+    },
+    {
+      "path": "ui-typecheck-01/APPLE-SDK-EVIDENCE-MANIFEST.json",
+      "bytes": 11481,
+      "sha256": "b6f65b2fda0edbf23846da1074aa57778cc9f2904d28a32611098c001a7d463b"
+    },
+    {
+      "path": "ui-typecheck-01/GUIDE-SELECTION-01.json",
+      "bytes": 2911,
+      "sha256": "69b45d2b2a5124fcb50b7f4390002b87d69deea4c757e5f911edb1bc5110719d"
+    },
+    {
+      "path": "ui-typecheck-01/verify-faithful-xctest.py",
+      "bytes": 6009,
+      "sha256": "6a955fea0df8bb0b98ec140dc09c209608497dee7a6d83a5cfacd74bfb8298b7"
+    },
+    {
+      "path": "PHONE-REGISTRATION-SOURCE.json",
+      "bytes": 417,
+      "sha256": "82e49bddf01b461cfd8f2f471cb0206a3b36d0878d83cff8ae3bdf6f0ea15789"
+    },
+    {
+      "path": "ARCHIVE-RECEIPT.json",
+      "bytes": 2651,
+      "sha256": "7272bfd1dce532921995e5cc30735f15796fbd8839705813aba2b87f77ce7300"
+    },
+    {
+      "path": "guide-phone-registration-02/COMMAND.json",
+      "bytes": 6870,
+      "sha256": "a625a6e2bc08048a7966e1f7c5a34ad742171d65a0b9fd4b8869ed9fc0372343"
+    },
+    {
+      "path": "guide-phone-registration-02/RESULT.json",
+      "bytes": 8184,
+      "sha256": "d26f3d28ce91a350cdcdda8005a7f1848d995f84d32ade07c68abe84abc93be2"
+    },
+    {
+      "path": "guide-phone-registration-02/typecheck.log",
+      "bytes": 2517060,
+      "sha256": "f6bdee0eebcb090a66d6a18f017bc21865d08caf4f178763e878fcc1ee0563b9"
+    },
+    {
+      "path": "guide-phone-registration-02/GUIDE-SELECTION-02.json",
+      "bytes": 3181,
+      "sha256": "c4614236b3ec5ec89e4d527ed08843c10bd42e3789d6e227e5636cef8c50d971"
+    },
+    {
+      "path": "guide-phone-registration-02/Maktabah-iOSUITests/NativeRoutingAcceptanceTests.swift",
+      "bytes": 425509,
+      "sha256": "38dfac8dd9967243bb30cd71acb96951f87b21cf23eb78b8a276bc5d077d8583"
+    }
+  ]
+}

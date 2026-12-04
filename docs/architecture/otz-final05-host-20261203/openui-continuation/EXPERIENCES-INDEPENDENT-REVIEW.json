@@ -1,0 +1,54 @@
+{
+  "schema": "otz-final05-independent-openui-continuation-review/1",
+  "reviewer": "OTZ-FINAL-05-EXPERIENCES",
+  "base": "9081e974e4d9b01bef685f25c8f9c12546e68f00",
+  "diff": {
+    "path": "/workspace/scratch/d80613c55cb2/live-continuation/original-continuation.diff",
+    "bytes": 29649,
+    "sha256": "fd229bd96494c9ab89bdbaa96ac8b2e77123cb57f8db1c54431133a2020e77ad"
+  },
+  "files": [
+    {
+      "path": "Scripts/CI/runtime27-hanlin-live.py",
+      "originalGitBlob": "91f99316521d8ff5aba65f0b8723772be16c55a5",
+      "candidateGitBlob": "023baf0eb5fe24d2ea87ca98dd3556e8f2050a92",
+      "candidateSHA256": "001ee11634caaeaca46f55b20acf0432586f5fb2fb415221e0908a5c7ffbcc9e"
+    },
+    {
+      "path": "Scripts/CI/test_hanlin_live_diagnostic.py",
+      "originalGitBlob": "768a7bc223fc9fec13bb1cb385043d7e360079d9",
+      "candidateGitBlob": "b51eb5c77f3fcceb73023577b9315de619d44b0d",
+      "candidateSHA256": "03e634d3d33bcedd894e5db50fb22d76c9022bce05291f3f4a6804d03b705a22"
+    },
+    {
+      "path": "Maktabah-iOSUITests/HanlinConsumerAcceptanceTests.swift",
+      "originalGitBlob": "5134fe9901ca93ef6efe61f263596a7bd7648ebd",
+      "candidateGitBlob": "92e70720a8cfbd1f9e791d0706e4a65a1650f7ca",
+      "candidateSHA256": "7c48d8b01601f7ffb821f061d407533bc392aa26b7962a7d084f3c0076dc5015"
+    }
+  ],
+  "originalPreimagesAuthenticatedThroughGitHub": true,
+  "actualSessionGitBlob": "1ecff092388d540e57d2d0fd809335f10b30775f",
+  "review": {
+    "finding": "NO_ISSUE_FOUND_IN_REVIEWED_SOURCE_DELTA",
+    "onlyUITestChange": "configureCompleted -> configurationCompleted (actual declared and emitted stage)",
+    "existingNativeOraclePreserved": true,
+    "originalTestMethodsUnchanged": 9,
+    "totalSourceControlMethods": 19,
+    "criticalAuthoritySourceCleanupAndScannerDefinitionsUnchanged": 16,
+    "explicitSingleSelectorRequired": true,
+    "legacyDefaultPreserved": true,
+    "separateContinuationWitnessAndTwoSuccessfulCompletionsRequired": true,
+    "realTwoTurnOriginalNativeTestReviewed": true,
+    "strictCurrentSourceAndOriginalImagesRequired": true,
+    "privateInputCleanupAndEvidenceAdmissionPreserved": true,
+    "temporaryFileControlsDoNotClaimNativeCorpusOrContainerAuthority": true
+  },
+  "executionByReviewer": {
+    "testsRerun": 0,
+    "nativeRuns": 0,
+    "networkProviderCalls": 0,
+    "liveCredentialUsed": false
+  },
+  "remainingGate": "Existing current full App/UI target with enabled original Skill and genuine provider must execute the explicit original selector. No A2UI exported-adapter, Native116, Release114, ABI or TestFlight credit."
+}

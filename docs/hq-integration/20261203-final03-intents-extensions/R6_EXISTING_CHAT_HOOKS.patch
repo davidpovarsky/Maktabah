@@ -1,0 +1,150 @@
+--- a/Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift
++++ b/Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift
+@@ -34,9 +34,11 @@
+ final class OtzariaHanlinConnectionRequest {
+     let id = UUID()
+     let configuration: HanlinChatModelConfiguration
+-    init(endpoint: String, modelID: String, credential: String) throws {
++    let allowsBackgroundUse: Bool
++    init(endpoint: String, modelID: String, credential: String, allowsBackgroundUse: Bool = false) throws {
+         configuration = try OtzariaHanlinChatSession.configuration(
+             endpoint: endpoint, modelID: modelID, credential: credential)
++        self.allowsBackgroundUse = allowsBackgroundUse
+     }
+ }
+ 
+@@ -513,7 +515,8 @@
+     /// Explicit native input only. Reading is OFF unless this exact connection
+     /// form action requests the displayed current work. That action only queues
+     /// a source-bound dismissal/reopen; it never sends a model message.
+-    func configure(endpoint: String, modelID: String, credential: String, allowCurrentWorkRead: Bool = false) {
++    func configure(endpoint: String, modelID: String, credential: String, allowCurrentWorkRead: Bool = false,
++                   allowBackgroundUse: Bool = false) {
+         OtzariaHanlinConnectionDiagnostic.record(.connectEntered, flags: [
+             .closed: closed, .storageFailed: storageFailed, .configured: isConfigured,
+             .connecting: isConnecting, .hasOperation: operation != nil,
+@@ -525,7 +528,8 @@
+             return
+         }
+         do {
+-            let request = try OtzariaHanlinConnectionRequest(endpoint: endpoint, modelID: modelID, credential: credential)
++            let request = try OtzariaHanlinConnectionRequest(endpoint: endpoint, modelID: modelID, credential: credential,
++                allowsBackgroundUse: allowBackgroundUse)
+             OtzariaHanlinConnectionDiagnostic.record(.requestValidated)
+             if allowCurrentWorkRead {
+                 guard currentWorkReadScope == nil, let offer = currentWorkReadOffer else { throw HanlinHostError.denied }
+@@ -622,6 +626,11 @@
+                     guard let self, !self.closed else { return }
+                     self.onClose()
+                 }
++                if request.allowsBackgroundUse {
++                    try self.validateOwner()
++                    try MaktabahHanlinConnections.enable(namespace: self.identity.context.namespace,
++                        title: self.backgroundConnectionTitle(), configuration: configuration)
++                }
+                 self.agent = session
+                 self.model = .init(provider: HanlinAISDKProviderFactory.descriptor(for: configuration).kind.rawValue,
+                                    modelID: configuration.baseModelID)
+@@ -812,6 +821,29 @@
+         }
+         return .init(modelID: model, company: "OPENAI", apiType: "OpenAI", endpoint: url,
+                      apiKey: credential, supportsToolUse: true)
++    }
++
++    func hasBackgroundConnection() -> Bool {
++        guard !closed, (try? validateOwner()) != nil,
++              let scope = try? MaktabahHanlinConnectionScope(namespace: identity.context.namespace) else { return false }
++        return (try? MaktabahHanlinConnections.load(scope)) != nil
++    }
++
++    func disableBackgroundConnection() throws {
++        guard !closed else { throw HanlinHostError.staleContext }
++        try validateOwner()
++        try MaktabahHanlinConnections.disable(namespace: identity.context.namespace)
++    }
++
++    private func backgroundConnectionTitle() throws -> String {
++        let namespace = identity.context.namespace
++        let snapshot = StudyWorkspaceStore.forCurrentProcess().snapshot
++        guard let profile = snapshot?.profiles.first(where: { $0.id.uuidString == namespace.account }),
++              let group = snapshot?.groups.first(where: {
++                  $0.id.uuidString == namespace.workspace && $0.profileID == profile.id
++              }), let backend = BackendID(rawValue: namespace.space) else { throw HanlinHostError.staleContext }
++        let library = LibraryPresentationPolicy.prefersHebrew() ? backend.displayName : backend.englishDisplayName
++        return [profile.name, group.name, library].joined(separator: " · ")
+     }
+ 
+     func send() {
+--- a/Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift
++++ b/Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift
+@@ -429,6 +429,9 @@
+     @State private var model = ""
+     @State private var credential = ""
+     @State private var allowCurrentWorkRead = false
++    @State private var allowBackgroundUse = false
++    @State private var hasBackgroundConnection = false
++    @State private var backgroundConnectionError: String?
+     var body: some View {
+         Form {
+             Section(String(localized: "Model connection")) {
+@@ -443,11 +446,41 @@
+                     .accessibilityIdentifier("otzaria-hanlin-api-key")
+                 Button(String(localized: "Connect")) {
+                     session.configure(endpoint: endpoint, modelID: model, credential: credential,
+-                        allowCurrentWorkRead: allowCurrentWorkRead)
++                        allowCurrentWorkRead: allowCurrentWorkRead, allowBackgroundUse: allowBackgroundUse)
+                     credential = ""
+                 }
+                 .disabled(session.isConnecting || session.currentWorkReadScope != nil)
+                 .accessibilityIdentifier("otzaria-hanlin-connect")
++            }
++            Section(String(localized: "Shortcuts and extensions", table: "SystemIntegration")) {
++                Toggle(String(localized: "Save this connection for Shortcuts and extensions", table: "SystemIntegration"),
++                    isOn: $allowBackgroundUse)
++                    .disabled(session.isConnecting)
++                    .accessibilityIdentifier("system-hanlin-allow-background")
++                Text(String(localized: "When enabled, your question and chosen passage can be sent to this model while the app is closed. The key is saved on this device for this study profile, group and library, and is available only while the device is unlocked.", table: "SystemIntegration"))
++                    .font(.footnote)
++                if hasBackgroundConnection {
++                    Button(String(localized: "Disable background use", table: "SystemIntegration"), role: .destructive) {
++                        do {
++                            try session.disableBackgroundConnection()
++                            hasBackgroundConnection = false
++                            allowBackgroundUse = false
++                            backgroundConnectionError = nil
++                        } catch { backgroundConnectionError = MaktabahHanlinFailure.message(error) }
++                    }
++                    .disabled(session.isConnecting)
++                    .accessibilityIdentifier("system-hanlin-disable-background")
++                    Text(String(localized: "Disabling prevents further background requests with this connection. The saved key remains protected on this device.", table: "SystemIntegration"))
++                        .font(.footnote)
++                }
++                if let backgroundConnectionError { Text(backgroundConnectionError).font(.footnote).foregroundStyle(.red) }
++                if let error = MaktabahHanlinConnectionLifecycle.shared.errorMessage {
++                    Text(error).font(.footnote).foregroundStyle(.red)
++                    Button(String(localized: "Retry updating saved connections", table: "SystemIntegration")) {
++                        MaktabahHanlinConnectionLifecycle.shared.retry()
++                    }
++                    .accessibilityIdentifier("system-hanlin-retry-connections")
++                }
+             }
+             if let scope = session.currentWorkReadOffer, session.currentWorkReadScope == nil {
+                 Section {
+@@ -472,11 +505,16 @@
+             }
+             Section {
+                 Text(String(localized: "This conversation uses your messages and permitted catalog metadata. Reading and searching are off unless you allow the displayed book. Book selections are not shared."))
+-                Text(String(localized: "Conversations are saved for this study profile, group and library. Your API key lasts only until you close this chat."))
++                if allowBackgroundUse || hasBackgroundConnection {
++                    Text(String(localized: "The chat stays in this study profile, group and library. Background access uses only the connection you explicitly save here.", table: "SystemIntegration"))
++                } else {
++                    Text(String(localized: "Conversations are saved for this study profile, group and library. Your API key lasts only until you close this chat."))
++                }
+             }
+         }
+         .accessibilityIdentifier("otzaria-hanlin-connection-form")
+         .onAppear {
++            hasBackgroundConnection = session.hasBackgroundConnection()
+ #if DEBUG && targetEnvironment(simulator)
+             prefillLiveAcceptanceConnectionIfRequested()
+ #endif

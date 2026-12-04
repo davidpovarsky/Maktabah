@@ -1,0 +1,30 @@
+{
+  "source": "e7ff013a4eb1dccb7f45c1853be3565d33473f0a",
+  "incoming": "1f969b83477f00941702e995ff82ffd66324a069",
+  "manifest_union_verified": true,
+  "preserved_four_original_targets": true,
+  "preserved_single_helper_and_uitest_membership": true,
+  "incoming_memberships": {
+    "Maktabah": [
+      "Source/ChavrusaText/Annotations/UnifiedDocuments/AnnotationExchangeUnifiedDocumentsModels.swift",
+      "Source/ChavrusaText/Annotations/UnifiedDocuments/AnnotationExchangeUnifiedDocumentsLedger.swift",
+      "Source/ChavrusaText/Annotations/UnifiedDocuments/OtzariaUnifiedAnnotationCarrierAuthority.swift"
+    ],
+    "Maktabah-Direct": [
+      "Source/ChavrusaText/Annotations/UnifiedDocuments/AnnotationExchangeUnifiedDocumentsModels.swift",
+      "Source/ChavrusaText/Annotations/UnifiedDocuments/AnnotationExchangeUnifiedDocumentsLedger.swift",
+      "Source/ChavrusaText/Annotations/UnifiedDocuments/OtzariaUnifiedAnnotationCarrierAuthority.swift"
+    ],
+    "Maktabah-iOS": [
+      "Source/ChavrusaText/Annotations/UnifiedDocuments/AnnotationExchangeUnifiedDocumentsModels.swift",
+      "Source/ChavrusaText/Annotations/UnifiedDocuments/AnnotationExchangeUnifiedDocumentsLedger.swift",
+      "Source/ChavrusaText/Annotations/UnifiedDocuments/OtzariaUnifiedAnnotationCarrierAuthority.swift"
+    ]
+  },
+  "generator_exit": 0,
+  "duration_seconds": 43.064,
+  "engine_sources": 155,
+  "pbx_sha256": "87f3809a2acbab1cfc40cf20c25167439e0428f8deee09b233a9445d79372dd3",
+  "native_compile": "NOT_RUN",
+  "main_catalog_815": "Exact incoming catalog preserved; current native resource generation and UI gate open; SystemIntegration184 proof is a separate catalog."
+}

@@ -1,5 +1,6 @@
 import SwiftUI
 
+#if !MAKTABAH_EXTENSION
 struct SearchResultGroup: Identifiable {
     let id: String
     var versions: [SearchResultItem]
@@ -190,6 +191,35 @@ struct SearchResultsListView: View {
     }
 }
 
+extension SearchResultSnippetProvider {
+    static var original: Self {
+        Self(
+            requestID: { item, keywords, mode, distance in
+                AnyHashable(SearchHitResolver.shared.requestID(
+                    for: item, keywords: keywords, mode: mode, nearDistance: distance))
+            },
+            cached: { item, keywords, mode, distance in
+                SearchHitResolver.shared.cachedSnippet(
+                    for: item, keywords: keywords, mode: mode, nearDistance: distance)
+            },
+            resolve: { item, keywords, mode, distance in
+                await SearchHitResolver.shared.resolveSnippet(
+                    for: item, keywords: keywords, mode: mode, nearDistance: distance)
+            }
+        )
+    }
+}
+#endif
+
+/// Original-engine snippet loading. The app retains its existing query-bound
+/// request identity and cache; resolved extension hits need no app singleton.
+@MainActor
+struct SearchResultSnippetProvider {
+    let requestID: (SearchResultItem, [String], SearchMode, Int) -> AnyHashable
+    let cached: (SearchResultItem, [String], SearchMode, Int) -> NSAttributedString?
+    let resolve: (SearchResultItem, [String], SearchMode, Int) async -> NSAttributedString?
+}
+
 // MARK: - SearchResultRow
 
 struct SearchResultRow: View {
@@ -202,8 +232,9 @@ struct SearchResultRow: View {
     var keywords: [String] = []
     var mode: SearchMode = .phrase
     var nearDistance: Int = 10
+    var snippetProvider: SearchResultSnippetProvider? = nil
     @State private var resolvedSnippet: NSAttributedString?
-    @State private var resolvedRequestID: SearchHitResolver.RequestID?
+    @State private var resolvedRequestID: AnyHashable?
 
     private var isHebrewBackend: Bool {
         item.archive == "Otzaria" || item.archive == "Sefaria" || item.archive == "Zayit" || item.backendLocator != nil
@@ -237,14 +268,18 @@ struct SearchResultRow: View {
     }
 
     var body: some View {
-        let resolver = SearchHitResolver.shared
-        let requestID = resolver.requestID(for: item, keywords: keywords, mode: mode, nearDistance: nearDistance)
+        #if MAKTABAH_EXTENSION
+        let resolver = snippetProvider
+        #else
+        let resolver = snippetProvider ?? .original
+        #endif
+        let requestID = resolver?.requestID(item, keywords, mode, nearDistance)
         let currentSnippet = resolvedRequestID == requestID ? resolvedSnippet : nil
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 6) {
                 if showsBookTitle {
                     Text(item.bookTitle)
-                        .font(isHebrewBackend ? .headline : ReaderViewModel.kfgqpcTitle)
+                        .font(isHebrewBackend ? .headline : Font.custom(ArabicFont.kfgqpcUthmanTahaNaskh.rawValue, size: 18))
                         .foregroundColor(Color.accentColor)
                 }
 
@@ -300,16 +335,16 @@ struct SearchResultRow: View {
                 }
             }
 
-            if let snippet = (item.hasResolvedSnippet ? item.attributedText : nil) ?? currentSnippet ?? resolver.cachedSnippet(for: item, keywords: keywords, mode: mode, nearDistance: nearDistance) {
+            if let snippet = (item.hasResolvedSnippet ? item.attributedText : nil) ?? currentSnippet ?? resolver?.cached(item, keywords, mode, nearDistance) {
                 if !isExpanded {
                     Text(AttributedString(snippet))
-                        .font(isHebrewBackend || !snippet.string.containsArabicCharacters ? .body : ReaderViewModel.kfgqpc)
+                        .font(isHebrewBackend || !snippet.string.containsArabicCharacters ? .body : Font.custom(ArabicFont.kfgqpcUthmanTahaNaskh.rawValue, size: 16))
                         .lineLimit(3)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
             } else {
                 Text("...")
-                    .font(isHebrewBackend ? .body : ReaderViewModel.kfgqpc)
+                    .font(isHebrewBackend ? .body : Font.custom(ArabicFont.kfgqpcUthmanTahaNaskh.rawValue, size: 16))
                     .foregroundColor(.secondary)
             }
         }
@@ -318,18 +353,16 @@ struct SearchResultRow: View {
         .task(id: requestID) {
             resolvedSnippet = nil
             resolvedRequestID = nil
-            guard !item.hasResolvedSnippet, !keywords.isEmpty else { return }
+            guard let resolver, let requestID, !item.hasResolvedSnippet, !keywords.isEmpty else { return }
             do {
                 try await Task.sleep(for: .seconds(0.05))
             } catch {
                 return
             }
             guard !Task.isCancelled else { return }
-            if let resolved = await resolver.resolveSnippet(
-                for: item, keywords: keywords, mode: mode, nearDistance: nearDistance
-            ) {
+            if let resolved = await resolver.resolve(item, keywords, mode, nearDistance) {
                 guard !Task.isCancelled,
-                      resolver.requestID(for: item, keywords: keywords, mode: mode, nearDistance: nearDistance) == requestID else { return }
+                      resolver.requestID(item, keywords, mode, nearDistance) == requestID else { return }
                 resolvedRequestID = requestID
                 resolvedSnippet = resolved
             }
@@ -338,6 +371,7 @@ struct SearchResultRow: View {
 }
 
 
+#if !MAKTABAH_EXTENSION
 struct SearchResultContextPreview: View {
     let item: SearchResultItem
     var onOpen: (() -> Void)? = nil
@@ -495,3 +529,4 @@ private struct SearchPreviewSegment: Identifiable {
     let primary: String
     let translation: String?
 }
+#endif

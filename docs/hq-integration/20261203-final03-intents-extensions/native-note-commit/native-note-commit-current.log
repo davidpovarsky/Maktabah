@@ -1,0 +1,9 @@
+PASS child process 64554
+PASS original default save uses captured original owner
+PASS atomic original note + source identity + queue + tags
+PASS replay, later edit/deletion preservation, request conflict
+PASS first/final synchronous authorization boundaries
+PASS original SQLite failure rollback
+PASS original connection retirement
+PASS actual separate-process original note replay
+PASS 10 original note commit groups; actual SQLite/repository/identity/pending queue and cold process

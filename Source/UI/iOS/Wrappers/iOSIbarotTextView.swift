@@ -467,6 +467,7 @@ class iOSCustomIbarotTextView: UITextView {
     }
 }
 
+#if !MAKTABAH_EXTENSION
 // MARK: - Pull Navigation Indicator
 
 enum PullDirection {
@@ -1602,3 +1603,4 @@ struct iOSIbarotTextView: UIViewRepresentable {
         }
     }
 }
+#endif

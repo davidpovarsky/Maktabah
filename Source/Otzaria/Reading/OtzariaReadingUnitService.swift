@@ -326,8 +326,14 @@ final class OtzariaReadingUnitService {
             return try paragraphSummaries(bookId: bookId)
         }
 
+        // Many source rows share the same leaf. Resolve its ancestry once for
+        // this immutable index, without retaining results across source changes.
+        var chapterEntryByLeafId: [Int: Int] = [:]
         let summaries = try tocSummaries(bookId: bookId, mode: .chapter, includeDescendants: true, index: index) { leafId in
-            chapterEntryId(forLeaf: leafId, index: index)
+            if let chapterId = chapterEntryByLeafId[leafId] { return chapterId }
+            let chapterId = chapterEntryId(forLeaf: leafId, index: index)
+            chapterEntryByLeafId[leafId] = chapterId
+            return chapterId
         }
         guard !summaries.isEmpty else {
             log("chapter fallback empty summaries bookId=\(bookId)")

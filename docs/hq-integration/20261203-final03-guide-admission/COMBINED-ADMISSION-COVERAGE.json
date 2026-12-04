@@ -1,0 +1,40 @@
+{
+  "status": "ALL_8_ORIGINAL_ADMISSION_CONTROLS_VERIFIED_ACROSS_DISJOINT_4_PLUS_4",
+  "single_clean_eight_test_run": false,
+  "product_fix_sha": "36fc7491e8933a8c6443c6345a72fc6bc162a6be",
+  "base_sha": "f5059a820a19e48603d06e88dba5f138592a8318",
+  "original_admission_commit": "b81f143b300cf87a1647fdc81238e301665aea9d",
+  "original_test_source_sha256": "5da14b8025e36e519eb1ff137a8068ef76bfafae93ca06c4316f19086ec20aeb",
+  "first_windows_passes": [
+    "test_changed_selection_bytes_refuse_before_original_catalog_or_products",
+    "test_ipad_guides_keep_original_safari_oracle_and_exact_declared_scope",
+    "test_original_hanlin_selection_keeps_existing_native116_cohort",
+    "test_phone_study_guide_uses_original_phone_cohort_without_invented_oracle"
+  ],
+  "corrected_environment_passes": [
+    "test_cross_device_guide_selection_is_refused",
+    "test_removed_original_method_fails_actual_swift_declaration_reader",
+    "test_separate_two_app_producer_cases_remain_refused",
+    "test_unselected_original_practice_method_is_not_implicitly_admitted"
+  ],
+  "passed_methods_repeated": false,
+  "windows_source_readback_count": 320,
+  "global_git_config_changed": false,
+  "process_scoped_recheck_environment": {
+    "PYTHONUTF8": "1",
+    "GIT_CONFIG_COUNT": "1",
+    "GIT_CONFIG_KEY_0": "core.autocrlf",
+    "GIT_CONFIG_VALUE_0": "false"
+  },
+  "prior_failures_retained": [
+    "Google missing swiftc",
+    "Windows pre-test missing original Python module closure",
+    "Windows default cp1252/CRLF negative-test environment"
+  ],
+  "focused_guide_debug_admission_case_count": 4,
+  "broader_guide6_native_gate": "NOT_RUN; practice and VoiceOver are not added to focused four-case input",
+  "native_system_menu_gate": "NOT_RUN",
+  "Apple_SDK_typecheck": "NOT_RUN",
+  "native116_release_counts_and_oracles": "unchanged",
+  "FAITHFUL_DIAGNOSTIC_CASES": "unchanged"
+}

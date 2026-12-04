@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "peer_source": "949ad5addedcffbe8f559be71644dc9ad77524d5",
+  "source_before_move": "39b4a1f033fa41127fb84cc8aea9e8ebbd016433",
+  "old_source": "Source/Core/TextProcessing/StringExt.swift",
+  "canonical_source": "Source/Core/TextProcessing/SourceTextIdentity.swift",
+  "old_string_file_restored_exact": true,
+  "enum_body_equal": true,
+  "enum_body_sha256": "111ed6922e47fa197859bbcdea5efae19a95185d5772737920ab50f11b23f079",
+  "new_file_sha256": "ae0806bded0f9f6ec44a697158a2744ed59ca25ae21394b502e11eeef91c47fb",
+  "engine_count": 155,
+  "generator_exit": 0,
+  "seconds": 47.816,
+  "pbx_sha256": "5c8098cc019d8a1919bffe43b2efe60116201804ed12c15c3b7abea2bf98d90d",
+  "membership": "Original StringExt target inheritance (including macOS where registered), app, all four extension engines, original UITest target",
+  "current_ui_target_typecheck": "NOT_RUN_AFTER_PEER_CONTEXT_CHANGE",
+  "prior_ui46": "Retained only for exact f568 cohort; peer StudyContext delegation plus this actual production dependency changes final closure",
+  "native_runtime": "NOT_RUN"
+}

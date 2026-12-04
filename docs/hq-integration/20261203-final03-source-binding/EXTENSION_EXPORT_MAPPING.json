@@ -1,0 +1,183 @@
+{
+  "actualWorkflowChain": [
+    "Existing ios-testflight.yml plan derives all shipping targets from original targets.json and explicit entitlements",
+    "prepare validates reused existing ASC App Store profiles against the existing imported certificate/team/App Groups and emits READY record plus signing argument file",
+    "The original preflight build, signing-settings check and archive consume SYSTEM_SIGNING_ARGUMENTS; each extension uses its manifest-derived MAKTABAH profile variable",
+    "Export starts with original main-app manual profile then calls original export-options adapter before xcodebuild -exportArchive",
+    "update_export_options requires READY exact extension coverage, manual signing, same certificate and intact main profile; replaces provisioningProfiles with main plus all four extension bundle UUIDs",
+    "Original verify-app checks exact embedded extension set, versions, CMS profile IDs, codesign identity and effective entitlements after preflight, archive and exported IPA"
+  ],
+  "auditedCommit": "882e6b3a44a39dd272357c30de3816d9f6f996fe",
+  "classification": "ALL_FOUR_ARCHIVE_VARIABLES_AND_EXPORT_PROFILE_MAPPINGS_PRESENT_IN_ORIGINAL_IOS_RELEASE_WORKFLOW",
+  "extensionMappings": [
+    {
+      "archiveBuildVariable": "MAKTABAH_INTENTS_PROFILE_SPECIFIER",
+      "bundleIdentifier": "com.davidpovarsky.chavrusatext.SystemIntents",
+      "mappingMethod": "Target profileKey -> make_plan.profileVariable -> signing_arguments validated record UUID; export map uses exact bundleIdentifier -> same record UUID",
+      "pbxProfileVariableOccurrences": 2,
+      "profileKey": "INTENTS",
+      "recordedExistingProfileSHA256": "f583f9cbf89553cf99a7f9bcb9e96470b032bd06d37048ae6dc7acec13879843",
+      "recordedExistingProfileUUID": "004aecc9-e4d7-4eb3-a95a-102fa94cd909",
+      "target": "MaktabahSystemIntents"
+    },
+    {
+      "archiveBuildVariable": "MAKTABAH_ACTION_PROFILE_SPECIFIER",
+      "bundleIdentifier": "com.davidpovarsky.chavrusatext.Action",
+      "mappingMethod": "Target profileKey -> make_plan.profileVariable -> signing_arguments validated record UUID; export map uses exact bundleIdentifier -> same record UUID",
+      "pbxProfileVariableOccurrences": 2,
+      "profileKey": "ACTION",
+      "recordedExistingProfileSHA256": "e7fbe9d56ee519d6ef839342bc22fe3e1eec1dbd94907d74ef4a58e614469c70",
+      "recordedExistingProfileUUID": "e21aa14f-0d07-4400-a2d3-4ab817ac1faf",
+      "target": "MaktabahAction"
+    },
+    {
+      "archiveBuildVariable": "MAKTABAH_SPOTLIGHT_PREVIEW_PROFILE_SPECIFIER",
+      "bundleIdentifier": "com.davidpovarsky.chavrusatext.SpotlightPreview",
+      "mappingMethod": "Target profileKey -> make_plan.profileVariable -> signing_arguments validated record UUID; export map uses exact bundleIdentifier -> same record UUID",
+      "pbxProfileVariableOccurrences": 2,
+      "profileKey": "SPOTLIGHT_PREVIEW",
+      "recordedExistingProfileSHA256": "d587d7081a752ab28859c1ecb37a142aca1322f8d9f64b5f58f1817b95e5dbc8",
+      "recordedExistingProfileUUID": "e6ae4a65-9f19-4411-8760-0bedae689df3",
+      "target": "MaktabahSpotlightPreview"
+    },
+    {
+      "archiveBuildVariable": "MAKTABAH_SHARE_PROFILE_SPECIFIER",
+      "bundleIdentifier": "com.davidpovarsky.chavrusatext.Share",
+      "mappingMethod": "Target profileKey -> make_plan.profileVariable -> signing_arguments validated record UUID; export map uses exact bundleIdentifier -> same record UUID",
+      "pbxProfileVariableOccurrences": 2,
+      "profileKey": "SHARE",
+      "recordedExistingProfileSHA256": "ac0f57593e65f9db6855269ea8665a7a3583955f601bec6fa705c18cee8a862c",
+      "recordedExistingProfileUUID": "87eac224-5fdd-4b7d-8b4d-8e44cd39fbcf",
+      "target": "MaktabahShare"
+    }
+  ],
+  "kind": "SOURCE_ONLY_NO_DISPATCH_BUILD_EXPORT_SECRET_READ_OR_PROFILE_MUTATION",
+  "limits": [
+    "This proves existing source wiring, not successful profile lookup/import, archive or export execution.",
+    "Recorded UUIDs are existing profile metadata from SIGNING.json, not hard-coded replacements in release scripts; actual selected READY record remains authoritative.",
+    "The prepare adapter first reuses valid existing profiles and retains its original create-profile fallback if none validate; no prepare call was executed by this audit.",
+    "SIGNING.json records CMS content-signature metadata with trust-chain revalidation false; this audit does not upgrade it.",
+    "Actual current signed bundle entitlements, all four embedded products and system runtime remain original release/native gates."
+  ],
+  "lineAnchors": {
+    ".github/workflows/ios-testflight.yml": {
+      "Plan profiles for the declared": [
+        780
+      ],
+      "SIGNING_MODE=Manual": [
+        936
+      ],
+      "done < \"$SYSTEM_SIGNING_ARGUMENTS\"": [
+        828,
+        983,
+        1060
+      ],
+      "manual_profile_args+=": [
+        827
+      ],
+      "system-extension-signing.py export-options": [
+        1174
+      ],
+      "system-extension-signing.py prepare": [
+        819
+      ],
+      "system-extension-signing.py verify-app": [
+        846,
+        1105,
+        1293
+      ],
+      "xcodebuild -exportArchive": [
+        1182
+      ],
+      "xcodebuild archive": [
+        1068
+      ]
+    },
+    "Scripts/CI/system-extension-signing.py": {
+      "def prepare": [
+        98
+      ],
+      "def verify_app": [
+        170
+      ],
+      "elif args.operation": [
+        268,
+        270,
+        272,
+        281
+      ],
+      "if args.operation == \"export-options\"": [
+        277
+      ]
+    },
+    "Scripts/CI/system_signing_policy.py": {
+      "\"profileVariable\":": [
+        67
+      ],
+      "def make_plan": [
+        41
+      ],
+      "def signing_arguments": [
+        134
+      ],
+      "def update_export_options": [
+        141
+      ],
+      "def validate_record": [
+        120
+      ],
+      "profiles = {plan[\"mainBundleIdentifier\"]": [
+        148
+      ]
+    }
+  },
+  "mainApp": {
+    "bundleIdentifier": "com.davidpovarsky.chavrusatext",
+    "certificateSHA1": "644940FCF25D1730DBD1BF7596AEBA7229E2B8FD",
+    "existingProfileUUID": "4e665d33-3317-4924-85d5-7e786f6bbd07",
+    "team": "NA6HPWARQ2"
+  },
+  "observedRootHead": "882e6b3a44a39dd272357c30de3816d9f6f996fe",
+  "observedUTC": "2026-12-03T22:03:50.639573+00:00",
+  "otherWorkflow": {
+    "path": ".github/workflows/release.yml",
+    "scope": "Separate existing macOS Developer ID Maktabah-Direct/widget release, not the current iOS TestFlight extension owner path; no change proposed"
+  },
+  "ownerFilesModified": [],
+  "patchNeeded": false,
+  "schema": "otz-final03-extension-export-source-audit-v1",
+  "sourceInputs": {
+    ".github/workflows/ios-testflight.yml": {
+      "sha256": "673c1f72de9c24d53143c36dd18291a7363ad8d91671f295551d7193f783225b",
+      "unchangedAtObservedHead": true
+    },
+    ".github/workflows/release.yml": {
+      "sha256": "43ba6f396bb6e637785fb01089ca2305a951ac5a3a0dc7e894969e73d61d40a4",
+      "unchangedAtObservedHead": true
+    },
+    "Maktabah.xcodeproj/project.pbxproj": {
+      "sha256": "01e0591be03b2d737f67cfe0d9bb66e0d69143d550cac1578990a22b76cc4faa",
+      "unchangedAtObservedHead": true
+    },
+    "Scripts/CI/existing_ios_signing.py": {
+      "sha256": "5ef0a4f8ab4711dadae51c499a27d3d169afda93494155b1d0a97c8d0d19aea2",
+      "unchangedAtObservedHead": true
+    },
+    "Scripts/CI/system-extension-signing.py": {
+      "sha256": "4a8517f6e8f5707095bc40343eea568900cb96083a0ca813993a3d9c1f068c14",
+      "unchangedAtObservedHead": true
+    },
+    "Scripts/CI/system_signing_policy.py": {
+      "sha256": "ab745f6ef207a0d062300c9a9c6bbaf3bc87fc8613bf8f49d8c60248cd0492c5",
+      "unchangedAtObservedHead": true
+    },
+    "Source/ChavrusaText/SystemIntegration/Targets/targets.json": {
+      "sha256": "0bf91634a0c2e1e1c1a71898100ff09787c6c9dc1e55ca6eeab9f7fa72d3d9b6",
+      "unchangedAtObservedHead": true
+    },
+    "docs/hq-integration/20261203-final03-native-integration/SIGNING.json": {
+      "sha256": "a9ded424eb9279e34184222c22ffe5eb936c28ae0d9e4a62469ce69a52669c32",
+      "unchangedAtObservedHead": true
+    }
+  }
+}

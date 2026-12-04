@@ -1,0 +1,22 @@
+PASS fixture has distinct UTF8 with Swift Unicode equivalence
+PASS same exact identity preserves equality and hash lookup
+PASS document account and space remain independent opaque identities
+PASS profile remains part of identity
+PASS preference Codable retains raw IDs and byte-exact hash semantics
+PASS preference scope retains independent profile identity
+PASS profile isolation applies through preference lookup
+PASS a distinct opaque note does not inherit an override
+PASS setting a second opaque note preserves first note
+PASS stored overrides preserve both raw IDs after reload
+PASS removing one override does not remove Unicode-equivalent peer
+PASS nil and present preference scopes keep existing fallback behavior
+PASS clearing a type override leaves the document and default preferences intact
+PASS draft transfer rejects byte-distinct document and preserves source
+PASS draft transfer rejects byte-distinct account and preserves source
+PASS draft transfer rejects byte-distinct space and preserves source
+PASS draft transfer rejects byte-distinct profile and preserves source
+PASS source checkpoint rejects byte-distinct document before importing
+PASS source checkpoint rejects byte-distinct account before importing
+PASS source checkpoint rejects byte-distinct space before importing
+PASS same exact draft identity completes original handoff
+RESULT passed=21 failed=0

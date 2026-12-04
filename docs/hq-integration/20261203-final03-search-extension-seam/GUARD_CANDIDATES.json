@@ -1,0 +1,1143 @@
+{
+  "closurePathCount": 228,
+  "guardedOriginalPaths": {
+    "1797f7d56183f23fe547af6aba5c331508c038e7": {
+      "Source/ChavrusaText/SystemIntegration/Background/Integration/MaktabahBackgroundLibraryService.swift": {
+        "current": [
+          {
+            "line": 262,
+            "text": "#if MAKTABAH_EXTENSION"
+          }
+        ],
+        "donor": [
+          {
+            "line": 262,
+            "text": "#if MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": true
+      },
+      "Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundShortcuts.swift": {
+        "current": [
+          {
+            "line": 1,
+            "text": "#if os(iOS) && !MAKTABAH_EXTENSION"
+          }
+        ],
+        "donor": [
+          {
+            "line": 1,
+            "text": "#if os(iOS) && !MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": true
+      },
+      "Source/ChavrusaText/SystemIntegration/Common/MaktabahSystemStartup.swift": {
+        "current": [
+          {
+            "line": 4,
+            "text": "#if !MAKTABAH_EXTENSION"
+          }
+        ],
+        "donor": [
+          {
+            "line": 4,
+            "text": "#if !MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": true
+      },
+      "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataBootstrap.swift": {
+        "current": [
+          {
+            "line": 3,
+            "text": "#if !MAKTABAH_EXTENSION"
+          }
+        ],
+        "donor": [
+          {
+            "line": 3,
+            "text": "#if !MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": true
+      },
+      "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataEnvironment.swift": {
+        "current": [
+          {
+            "line": 13,
+            "text": "#if MAKTABAH_EXTENSION"
+          }
+        ],
+        "donor": [
+          {
+            "line": 13,
+            "text": "#if MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": true
+      },
+      "Source/Core/Configuration/AppConfig.swift": {
+        "current": [
+          {
+            "line": 602,
+            "text": "#if !MAKTABAH_EXTENSION"
+          }
+        ],
+        "donor": [
+          {
+            "line": 602,
+            "text": "#if !MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": true
+      },
+      "Source/Features/Annotations/Database/AnnotationRepository.swift": {
+        "current": [
+          {
+            "line": 109,
+            "text": "#if MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 402,
+            "text": "#if MAKTABAH_EXTENSION"
+          }
+        ],
+        "donor": [
+          {
+            "line": 109,
+            "text": "#if MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": false
+      },
+      "Source/Features/Annotations/Models/Annotation.swift": {
+        "current": [],
+        "donor": [
+          {
+            "line": 65,
+            "text": "#if !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 110,
+            "text": "#if !MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": false
+      },
+      "Source/Features/Library/Models/CategoryData.swift": {
+        "current": [
+          {
+            "line": 7,
+            "text": "#if os(iOS) && !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 19,
+            "text": "#if os(iOS) && !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 24,
+            "text": "#if os(iOS) && !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 29,
+            "text": "#if os(iOS) && !MAKTABAH_EXTENSION"
+          }
+        ],
+        "donor": [
+          {
+            "line": 7,
+            "text": "#if os(iOS) && !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 19,
+            "text": "#if os(iOS) && !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 24,
+            "text": "#if os(iOS) && !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 29,
+            "text": "#if os(iOS) && !MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": true
+      },
+      "Source/Features/Reader/Models/ReaderState.swift": {
+        "current": [
+          {
+            "line": 10,
+            "text": "#if !MAKTABAH_EXTENSION"
+          }
+        ],
+        "donor": [
+          {
+            "line": 10,
+            "text": "#if !MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": true
+      },
+      "Source/Features/Search/iOS/SearchResultsListView.swift": {
+        "current": [],
+        "donor": [
+          {
+            "line": 3,
+            "text": "#if !MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": false
+      },
+      "Source/LibraryBackend/BackendCoordinator.swift": {
+        "current": [
+          {
+            "line": 306,
+            "text": "#if canImport(UIKit) && !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 474,
+            "text": "#if canImport(UIKit) && !MAKTABAH_EXTENSION"
+          }
+        ],
+        "donor": [
+          {
+            "line": 302,
+            "text": "#if canImport(UIKit) && !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 470,
+            "text": "#if canImport(UIKit) && !MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": true
+      },
+      "Source/LibraryBackend/LegacyIdentityRegistry.swift": {
+        "current": [
+          {
+            "line": 44,
+            "text": "#if MAKTABAH_EXTENSION"
+          }
+        ],
+        "donor": [
+          {
+            "line": 44,
+            "text": "#if MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": true
+      },
+      "Source/Otzaria/Core/OtzariaSecurityScopedBookmarkStore.swift": {
+        "current": [
+          {
+            "line": 108,
+            "text": "#if MAKTABAH_EXTENSION"
+          }
+        ],
+        "donor": [
+          {
+            "line": 65,
+            "text": "#if MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": true
+      },
+      "Source/Otzaria/Reading/OtzariaReadingUnit.swift": {
+        "current": [
+          {
+            "line": 87,
+            "text": "#if os(iOS) && !MAKTABAH_EXTENSION"
+          }
+        ],
+        "donor": [
+          {
+            "line": 87,
+            "text": "#if os(iOS) && !MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": true
+      },
+      "Source/Sefaria/Downloads/SefariaPackageManager.swift": {
+        "current": [
+          {
+            "line": 73,
+            "text": "#if !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 318,
+            "text": "#if !MAKTABAH_EXTENSION"
+          }
+        ],
+        "donor": [
+          {
+            "line": 73,
+            "text": "#if !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 318,
+            "text": "#if !MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": true
+      },
+      "Source/Sefaria/Offline/SefariaOfflinePaths.swift": {
+        "current": [
+          {
+            "line": 12,
+            "text": "#if MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 19,
+            "text": "#if MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 25,
+            "text": "#if MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 45,
+            "text": "#if MAKTABAH_EXTENSION"
+          }
+        ],
+        "donor": [
+          {
+            "line": 12,
+            "text": "#if MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 19,
+            "text": "#if MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 25,
+            "text": "#if MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 45,
+            "text": "#if MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": true
+      },
+      "Source/Sefaria/Offline/SefariaOfflineStore.swift": {
+        "current": [
+          {
+            "line": 9,
+            "text": "#if MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 86,
+            "text": "#if MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 103,
+            "text": "#if !MAKTABAH_EXTENSION"
+          }
+        ],
+        "donor": [
+          {
+            "line": 9,
+            "text": "#if MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 86,
+            "text": "#if MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 103,
+            "text": "#if !MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": true
+      },
+      "Source/SefariaEmbedded/Runtime/SefariaEmbeddedSharedStorage.swift": {
+        "current": [
+          {
+            "line": 21,
+            "text": "#if MAKTABAH_EXTENSION"
+          }
+        ],
+        "donor": [
+          {
+            "line": 21,
+            "text": "#if MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": true
+      },
+      "Source/SefariaEmbedded/Runtime/SefariaExpoLifecycleAdapter.swift": {
+        "current": [
+          {
+            "line": 12,
+            "text": "#if MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 66,
+            "text": "#if !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 133,
+            "text": "#if MAKTABAH_EXTENSION"
+          }
+        ],
+        "donor": [
+          {
+            "line": 12,
+            "text": "#if MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 66,
+            "text": "#if !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 133,
+            "text": "#if MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": true
+      },
+      "Source/UI/iOS/MaktabahApp.swift": {
+        "current": [
+          {
+            "line": 4,
+            "text": "#if !MAKTABAH_EXTENSION"
+          }
+        ],
+        "donor": [
+          {
+            "line": 4,
+            "text": "#if !MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": true
+      },
+      "Source/UI/iOS/Wrappers/iOSIbarotTextView.swift": {
+        "current": [
+          {
+            "line": 430,
+            "text": "#if !MAKTABAH_EXTENSION"
+          }
+        ],
+        "donor": [
+          {
+            "line": 4,
+            "text": "#if !MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": true
+      },
+      "Vendor/SefariaMobile/Integration/iOS/ChavrusaSefariaBridgeModule.swift": {
+        "current": [
+          {
+            "line": 148,
+            "text": "#if MAKTABAH_EXTENSION"
+          }
+        ],
+        "donor": [
+          {
+            "line": 148,
+            "text": "#if MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": true
+      }
+    },
+    "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2": {
+      "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorModels.swift": {
+        "current": [],
+        "donor": [
+          {
+            "line": 4,
+            "text": "#if os(iOS) && canImport(AnytypeOriginalEditor) && !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 22,
+            "text": "#if os(iOS) && canImport(AnytypeOriginalEditor) && !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 40,
+            "text": "#if os(iOS) && canImport(AnytypeOriginalEditor) && !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 80,
+            "text": "#if os(iOS) && canImport(AnytypeOriginalEditor) && !MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": false
+      },
+      "Source/ChavrusaText/SystemIntegration/Background/Integration/MaktabahBackgroundLibraryService.swift": {
+        "current": [
+          {
+            "line": 262,
+            "text": "#if MAKTABAH_EXTENSION"
+          }
+        ],
+        "donor": [
+          {
+            "line": 179,
+            "text": "#if MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": true
+      },
+      "Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundShortcuts.swift": {
+        "current": [
+          {
+            "line": 1,
+            "text": "#if os(iOS) && !MAKTABAH_EXTENSION"
+          }
+        ],
+        "donor": [
+          {
+            "line": 1,
+            "text": "#if os(iOS) && !MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": true
+      },
+      "Source/ChavrusaText/SystemIntegration/Common/MaktabahSystemStartup.swift": {
+        "current": [
+          {
+            "line": 4,
+            "text": "#if !MAKTABAH_EXTENSION"
+          }
+        ],
+        "donor": [
+          {
+            "line": 4,
+            "text": "#if !MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": true
+      },
+      "Source/ChavrusaText/SystemIntegration/Hanlin/Configuration/MaktabahHanlinConnectionLifecycle.swift": {
+        "current": [
+          {
+            "line": 1,
+            "text": "#if os(iOS) && !MAKTABAH_EXTENSION"
+          }
+        ],
+        "donor": [
+          {
+            "line": 1,
+            "text": "#if os(iOS) && !MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": true
+      },
+      "Source/ChavrusaText/SystemIntegration/Writes/Refresh/MaktabahSharedUserDataObserver.swift": {
+        "current": [
+          {
+            "line": 3,
+            "text": "#if os(iOS) && !MAKTABAH_EXTENSION"
+          }
+        ],
+        "donor": [
+          {
+            "line": 3,
+            "text": "#if os(iOS) && !MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": true
+      },
+      "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataBootstrap.swift": {
+        "current": [
+          {
+            "line": 3,
+            "text": "#if !MAKTABAH_EXTENSION"
+          }
+        ],
+        "donor": [
+          {
+            "line": 3,
+            "text": "#if !MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": true
+      },
+      "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataEnvironment.swift": {
+        "current": [
+          {
+            "line": 13,
+            "text": "#if MAKTABAH_EXTENSION"
+          }
+        ],
+        "donor": [
+          {
+            "line": 13,
+            "text": "#if MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": true
+      },
+      "Source/Core/Configuration/AppConfig.swift": {
+        "current": [
+          {
+            "line": 602,
+            "text": "#if !MAKTABAH_EXTENSION"
+          }
+        ],
+        "donor": [
+          {
+            "line": 602,
+            "text": "#if !MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": true
+      },
+      "Source/Features/Annotations/Database/AnnotationRepository.swift": {
+        "current": [
+          {
+            "line": 109,
+            "text": "#if MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 402,
+            "text": "#if MAKTABAH_EXTENSION"
+          }
+        ],
+        "donor": [
+          {
+            "line": 109,
+            "text": "#if MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": false
+      },
+      "Source/Features/Annotations/Database/AnnotationStore.swift": {
+        "current": [],
+        "donor": [
+          {
+            "line": 77,
+            "text": "#if !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 84,
+            "text": "#if !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 219,
+            "text": "#if !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 233,
+            "text": "#if !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 245,
+            "text": "#if !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 260,
+            "text": "#if !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 316,
+            "text": "#if !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 324,
+            "text": "#if !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 407,
+            "text": "#if !MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": false
+      },
+      "Source/Features/Annotations/Models/Annotation.swift": {
+        "current": [],
+        "donor": [
+          {
+            "line": 73,
+            "text": "#if !MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": false
+      },
+      "Source/Features/Library/Models/CategoryData.swift": {
+        "current": [
+          {
+            "line": 7,
+            "text": "#if os(iOS) && !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 19,
+            "text": "#if os(iOS) && !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 24,
+            "text": "#if os(iOS) && !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 29,
+            "text": "#if os(iOS) && !MAKTABAH_EXTENSION"
+          }
+        ],
+        "donor": [
+          {
+            "line": 7,
+            "text": "#if os(iOS) && !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 19,
+            "text": "#if os(iOS) && !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 24,
+            "text": "#if os(iOS) && !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 29,
+            "text": "#if os(iOS) && !MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": true
+      },
+      "Source/Features/Reader/Models/ReaderState.swift": {
+        "current": [
+          {
+            "line": 10,
+            "text": "#if !MAKTABAH_EXTENSION"
+          }
+        ],
+        "donor": [
+          {
+            "line": 10,
+            "text": "#if !MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": true
+      },
+      "Source/Features/Reader/iOS/iOSAnnotationEditorSheet.swift": {
+        "current": [
+          {
+            "line": 20,
+            "text": "#if !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 37,
+            "text": "#if os(iOS) && canImport(AnytypeOriginalEditor) && !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 43,
+            "text": "#if MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 51,
+            "text": "#if os(iOS) && canImport(AnytypeOriginalEditor) && !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 101,
+            "text": "#if !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 107,
+            "text": "#if DEBUG && os(iOS) && targetEnvironment(simulator) && !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 119,
+            "text": "#if os(iOS) && canImport(AnytypeOriginalEditor) && !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 174,
+            "text": "#if !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 226,
+            "text": "#if !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 236,
+            "text": "#if !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 256,
+            "text": "#if !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 269,
+            "text": "#if !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 327,
+            "text": "#if os(iOS) && canImport(AnytypeOriginalEditor) && !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 336,
+            "text": "#if !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 371,
+            "text": "#if !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 380,
+            "text": "#if !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 403,
+            "text": "#if os(iOS) && canImport(AnytypeOriginalEditor) && !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 410,
+            "text": "#if !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 415,
+            "text": "#if MAKTABAH_EXTENSION"
+          }
+        ],
+        "donor": [
+          {
+            "line": 20,
+            "text": "#if !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 37,
+            "text": "#if os(iOS) && canImport(AnytypeOriginalEditor) && !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 43,
+            "text": "#if os(iOS) && canImport(AnytypeOriginalEditor) && !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 93,
+            "text": "#if !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 99,
+            "text": "#if DEBUG && os(iOS) && targetEnvironment(simulator) && !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 111,
+            "text": "#if os(iOS) && canImport(AnytypeOriginalEditor) && !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 165,
+            "text": "#if !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 217,
+            "text": "#if !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 227,
+            "text": "#if !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 247,
+            "text": "#if !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 260,
+            "text": "#if !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 318,
+            "text": "#if os(iOS) && canImport(AnytypeOriginalEditor) && !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 327,
+            "text": "#if !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 362,
+            "text": "#if !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 371,
+            "text": "#if !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 394,
+            "text": "#if os(iOS) && canImport(AnytypeOriginalEditor) && !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 401,
+            "text": "#if !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 406,
+            "text": "#if MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": false
+      },
+      "Source/Features/Search/iOS/SearchResultsListView.swift": {
+        "current": [],
+        "donor": [
+          {
+            "line": 3,
+            "text": "#if !MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": false
+      },
+      "Source/LibraryBackend/BackendCoordinator.swift": {
+        "current": [
+          {
+            "line": 306,
+            "text": "#if canImport(UIKit) && !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 474,
+            "text": "#if canImport(UIKit) && !MAKTABAH_EXTENSION"
+          }
+        ],
+        "donor": [
+          {
+            "line": 302,
+            "text": "#if canImport(UIKit) && !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 470,
+            "text": "#if canImport(UIKit) && !MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": true
+      },
+      "Source/LibraryBackend/LegacyIdentityRegistry.swift": {
+        "current": [
+          {
+            "line": 44,
+            "text": "#if MAKTABAH_EXTENSION"
+          }
+        ],
+        "donor": [
+          {
+            "line": 44,
+            "text": "#if MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": true
+      },
+      "Source/Otzaria/Core/OtzariaSecurityScopedBookmarkStore.swift": {
+        "current": [
+          {
+            "line": 108,
+            "text": "#if MAKTABAH_EXTENSION"
+          }
+        ],
+        "donor": [
+          {
+            "line": 65,
+            "text": "#if MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": true
+      },
+      "Source/Otzaria/Reading/OtzariaReadingUnit.swift": {
+        "current": [
+          {
+            "line": 87,
+            "text": "#if os(iOS) && !MAKTABAH_EXTENSION"
+          }
+        ],
+        "donor": [
+          {
+            "line": 87,
+            "text": "#if os(iOS) && !MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": true
+      },
+      "Source/Sefaria/Downloads/SefariaPackageManager.swift": {
+        "current": [
+          {
+            "line": 73,
+            "text": "#if !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 318,
+            "text": "#if !MAKTABAH_EXTENSION"
+          }
+        ],
+        "donor": [
+          {
+            "line": 73,
+            "text": "#if !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 318,
+            "text": "#if !MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": true
+      },
+      "Source/Sefaria/Offline/SefariaOfflinePaths.swift": {
+        "current": [
+          {
+            "line": 12,
+            "text": "#if MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 19,
+            "text": "#if MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 25,
+            "text": "#if MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 45,
+            "text": "#if MAKTABAH_EXTENSION"
+          }
+        ],
+        "donor": [
+          {
+            "line": 12,
+            "text": "#if MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 19,
+            "text": "#if MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 25,
+            "text": "#if MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 45,
+            "text": "#if MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": true
+      },
+      "Source/Sefaria/Offline/SefariaOfflineStore.swift": {
+        "current": [
+          {
+            "line": 9,
+            "text": "#if MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 86,
+            "text": "#if MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 103,
+            "text": "#if !MAKTABAH_EXTENSION"
+          }
+        ],
+        "donor": [
+          {
+            "line": 9,
+            "text": "#if MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 86,
+            "text": "#if MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 103,
+            "text": "#if !MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": true
+      },
+      "Source/SefariaEmbedded/Runtime/SefariaEmbeddedSharedStorage.swift": {
+        "current": [
+          {
+            "line": 21,
+            "text": "#if MAKTABAH_EXTENSION"
+          }
+        ],
+        "donor": [
+          {
+            "line": 21,
+            "text": "#if MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": true
+      },
+      "Source/SefariaEmbedded/Runtime/SefariaExpoLifecycleAdapter.swift": {
+        "current": [
+          {
+            "line": 12,
+            "text": "#if MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 66,
+            "text": "#if !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 133,
+            "text": "#if MAKTABAH_EXTENSION"
+          }
+        ],
+        "donor": [
+          {
+            "line": 12,
+            "text": "#if MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 66,
+            "text": "#if !MAKTABAH_EXTENSION"
+          },
+          {
+            "line": 133,
+            "text": "#if MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": true
+      },
+      "Source/UI/iOS/MaktabahApp.swift": {
+        "current": [
+          {
+            "line": 4,
+            "text": "#if !MAKTABAH_EXTENSION"
+          }
+        ],
+        "donor": [
+          {
+            "line": 4,
+            "text": "#if !MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": true
+      },
+      "Source/UI/iOS/Wrappers/iOSIbarotTextView.swift": {
+        "current": [
+          {
+            "line": 430,
+            "text": "#if !MAKTABAH_EXTENSION"
+          }
+        ],
+        "donor": [
+          {
+            "line": 4,
+            "text": "#if !MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": true
+      },
+      "Vendor/SefariaMobile/Integration/iOS/ChavrusaSefariaBridgeModule.swift": {
+        "current": [
+          {
+            "line": 148,
+            "text": "#if MAKTABAH_EXTENSION"
+          }
+        ],
+        "donor": [
+          {
+            "line": 148,
+            "text": "#if MAKTABAH_EXTENSION"
+          }
+        ],
+        "exactConditionTextEqual": true
+      }
+    }
+  },
+  "ownerResolutions": {
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorModels.swift": "Root restored four original AnytypeOriginalEditor foreground clauses; root commit 03cdb96d3c8d84e0bc32965b0483b2f94fd9a1d2.",
+    "Source/Features/Annotations/Database/AnnotationRepository.swift": "Current additional extension policy guard is deliberate and owner-qualified.",
+    "Source/Features/Annotations/Database/AnnotationStore.swift": "Root restored only original CloudKit foreground boundaries, preserving current identity/session/persistence; root commit 03cdb96d3c8d84e0bc32965b0483b2f94fd9a1d2.",
+    "Source/Features/Annotations/Models/Annotation.swift": "False positive: original foreground CrossBackendAnnotationResolver/resolvedBookTitle implementation moved out of current shared model. Root verified; no restoration appropriate.",
+    "Source/Features/Reader/iOS/iOSAnnotationEditorSheet.swift": "Original owner already restored source-appropriate extension boundary; additional extension initializer remains intended.",
+    "Source/Features/Search/iOS/SearchResultsListView.swift": "Proven foreground resolver/ReaderViewModel dependency remained in shared row; original injection seam adapted while preserving current query-bound request identity and cancellation. See current source delta and native SDK qualification.",
+    "Source/UI/iOS/Wrappers/iOSIbarotTextView.swift": "Exact original semantic boundary restored for current reordered source in commit 130905dcf792a6ac01365488e0cdf28eab38a1a3; no bodies changed."
+  },
+  "scanKind": "Textual conditional candidates only; this is not compilation or a finding of a defect by itself.",
+  "sourceHead": "d3889466fc38ba2806592c2169553aa1681ceb45"
+}

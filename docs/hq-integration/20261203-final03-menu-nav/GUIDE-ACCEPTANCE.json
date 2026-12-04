@@ -1,0 +1,48 @@
+{
+  "sourceCommit": "f568b9b5de46c254c324cdceff540fc877e6d4b9",
+  "scope": "Separate original Guide6 native acceptance; not part of frozen Native116 or Release136+2",
+  "runner": "Scripts/CI/run-faithful-ipad-matrix.py",
+  "runnerSha256": "c805a28de4e238466f105b4979509b037c27c2aa9b8dcddc38e6fea2bc4885e6",
+  "environmentKey": "FAITHFUL_DIAGNOSTIC_CASES",
+  "selectors": [
+    "NativeRoutingAcceptanceTests/testGuidedPracticeRequiresOriginalNativeNavigationBeforeCoaching",
+    "NativeRoutingAcceptanceTests/testGuidedAutomaticJourneyCompletesExploresResumesAndReplays",
+    "NativeRoutingAcceptanceTests/testGuidedSearchJourneyUsesOriginalFocusedSearchControl",
+    "NativeRoutingAcceptanceTests/testGuidedVoiceOverFollowsInstructionsAndPreservesOriginalSearchKeyboardFocus",
+    "NativeRoutingAcceptanceTests/testGuidedStudyJourneyKeepsControlsInOriginalInspectorOnIPad",
+    "NativeRoutingPhoneAcceptanceTests/testGuidedStudyJourneyKeepsControlsInOriginalInspectorOnIPhone"
+  ],
+  "deviceGroups": [
+    {
+      "size": "11",
+      "selectors": [
+        "NativeRoutingAcceptanceTests/testGuidedPracticeRequiresOriginalNativeNavigationBeforeCoaching",
+        "NativeRoutingAcceptanceTests/testGuidedAutomaticJourneyCompletesExploresResumesAndReplays",
+        "NativeRoutingAcceptanceTests/testGuidedSearchJourneyUsesOriginalFocusedSearchControl",
+        "NativeRoutingAcceptanceTests/testGuidedVoiceOverFollowsInstructionsAndPreservesOriginalSearchKeyboardFocus",
+        "NativeRoutingAcceptanceTests/testGuidedStudyJourneyKeepsControlsInOriginalInspectorOnIPad"
+      ],
+      "expectedCaseCount": 5
+    },
+    {
+      "size": "phone",
+      "selectors": [
+        "NativeRoutingPhoneAcceptanceTests/testGuidedStudyJourneyKeepsControlsInOriginalInspectorOnIPhone"
+      ],
+      "expectedCaseCount": 1
+    }
+  ],
+  "newSelectors": [
+    "NativeRoutingAcceptanceTests/testGuidedVoiceOverFollowsInstructionsAndPreservesOriginalSearchKeyboardFocus"
+  ],
+  "changedExistingSelectors": [
+    "NativeRoutingAcceptanceTests/testGuidedStudyJourneyKeepsControlsInOriginalInspectorOnIPad",
+    "NativeRoutingPhoneAcceptanceTests/testGuidedStudyJourneyKeepsControlsInOriginalInspectorOnIPhone"
+  ],
+  "declarationGate": "DECLARATIONS_MATCH",
+  "nativeRuntime": "NOT_RUN",
+  "expectedTotal": 6,
+  "requiresZeroSkips": true,
+  "frozenNative116Changed": false,
+  "frozenRelease136Plus2Changed": false
+}

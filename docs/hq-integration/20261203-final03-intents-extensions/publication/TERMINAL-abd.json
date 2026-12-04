@@ -1,0 +1,18 @@
+{
+  "status": "EXACT_OBJECT_GRAPH_PUBLISHED_NO_REF",
+  "head": "abd91539380898d0fdd33044912d0d05a125edb3",
+  "tree": "52289e381df75d192760475f2de3e10ea0eaf83d",
+  "base": "03cdb96d3c8d84e0bc32965b0483b2f94fd9a1d2",
+  "excluded": [
+    "4b6f8f32d7b5d5364d7c3752c27e3268b3fef7af"
+  ],
+  "objects": 133,
+  "apiPosts": 89,
+  "planSHA256": "51b4826faa26f7e3477c4073175a5f1399178bc4aa8b13b05ea28c663ee6cd55",
+  "refUpdated": false,
+  "sourceHost": "development-server",
+  "windowsPID": 41296,
+  "exitCode": 0,
+  "durationSeconds": 145.39,
+  "scope": "Exact original unsigned source commit graph publication with unchanged signed remote ancestry excluded. No release upload, app signing, native runtime or ref change is claimed."
+}

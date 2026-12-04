@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "command": [
+    "python3",
+    "/mnt/development/projects/worktrees/Maktabah-otz-final03-native-20261203/Scripts/CI/system-integration-targets.py",
+    "--root",
+    "/mnt/development/projects/worktrees/Maktabah-otz-final03-native-20261203"
+  ],
+  "returncode": 0,
+  "duration_seconds": 48.041,
+  "input_root_head": "32a82fc84fee712e9e2687d10167f65fb962c9ea",
+  "engine_count": 154,
+  "sha256": {
+    "Scripts/CI/system-integration-targets.py": "264426b15f8fd025c5210ba4a857ecb829f7009f16522c159da2977f647bd488",
+    "Source/ChavrusaText/SystemIntegration/Targets/engine-sources.txt": "d1dac5498bd27d090614a579b21eaaa917df0ff7b07b4c97ffa70f956dfed72e",
+    "Source/ChavrusaText/SystemIntegration/Targets/targets.json": "0bf91634a0c2e1e1c1a71898100ff09787c6c9dc1e55ca6eeab9f7fa72d3d9b6",
+    "Maktabah.xcodeproj/project.pbxproj": "01e0591be03b2d737f67cfe0d9bb66e0d69143d550cac1578990a22b76cc4faa"
+  },
+  "nativeBuild": "NOT_RUN_BY_PROJECT_GENERATOR",
+  "capsule_sha256": "ef04f4f19eddea23ee36a1214374d034581d170584fa23a7cfcda28982e989a6",
+  "capsule_bytes": 192773
+}

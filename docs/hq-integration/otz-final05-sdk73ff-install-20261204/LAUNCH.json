@@ -1,0 +1,32 @@
+{
+  "state": "ORIGINAL_WRAPPER_RUNNING",
+  "startedAtUTC": "2026-12-03T23:52:20.958230+00:00",
+  "pid": 28548,
+  "pgid": 28548,
+  "argv": [
+    "/opt/homebrew/opt/python@3.12/bin/python3.12",
+    "/Users/m1/builds/otz-final05-e09-native-intake-20261203/Maktabah-d7bf-73ff-python312/Scripts/CI/prepare-hanlin-sdk.py",
+    "--mode",
+    "application-v1",
+    "--application-contract",
+    "package-graph-v1",
+    "--sha",
+    "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+    "--source-repository",
+    "/Users/m1/builds/otz-final05-e09-native-intake-20261203/SDK73ff-canonical-source",
+    "--native-cache",
+    "/Users/m1/builds/otz-final05-e09-native-intake-20261203/native-cache-ready",
+    "--output",
+    "/Users/m1/builds/otz-final05-e09-native-intake-20261203/consumer73ff-install-python312/APPLICATION-INSTALLATION.json"
+  ],
+  "DEVELOPER_DIR": "/Applications/Xcode_27.2.app/Contents/Developer",
+  "pythonVersion": "Python 3.12.16",
+  "hostHead": "2a763f1e47605d2e13608a604e669fae9ca4cfa7",
+  "hostTree": "c7644c13790c7cd64e1012f49f36921da08757de",
+  "sdkRevision": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+  "nativeCache": "/Users/m1/builds/otz-final05-e09-native-intake-20261203/native-cache-ready",
+  "sourceCacheOption": null,
+  "originalHelpersChanged": false,
+  "markerWrittenManually": false,
+  "recoveryReason": "First original generation stopped before native install because transitive original helper requires Python>=3.10; failed root retained unchanged."
+}

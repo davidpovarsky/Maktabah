@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_CONTROL_ACCEPTANCE_ONLY",
+  "owner": "OTZ-FINAL-05",
+  "baselineRevision": "9081e974e4d9b01bef685f25c8f9c12546e68f00",
+  "publicationBaseRevision": "9ff254bfe270199ebf6f6696aa400fb6c32ffdc0",
+  "changes": [
+    "Admit only the original explicit OpenUI continuation selector through --continuation; preserve default live consent selector",
+    "Collect the original continuation witness and require two actual successful original session completions, exact scoped capability control and preserved unsent draft",
+    "Correct original UI diagnostic stage to configurationCompleted, as emitted by the unchanged original Session"
+  ],
+  "files": [
+    {
+      "path": "Scripts/CI/runtime27-hanlin-live.py",
+      "bytes": 50765,
+      "sha256": "001ee11634caaeaca46f55b20acf0432586f5fb2fb415221e0908a5c7ffbcc9e",
+      "git_blob": "023baf0eb5fe24d2ea87ca98dd3556e8f2050a92",
+      "preimage_blob": "91f99316521d8ff5aba65f0b8723772be16c55a5"
+    },
+    {
+      "path": "Scripts/CI/test_hanlin_live_diagnostic.py",
+      "bytes": 20014,
+      "sha256": "03e634d3d33bcedd894e5db50fb22d76c9022bce05291f3f4a6804d03b705a22",
+      "git_blob": "b51eb5c77f3fcceb73023577b9315de619d44b0d",
+      "preimage_blob": "768a7bc223fc9fec13bb1cb385043d7e360079d9"
+    },
+    {
+      "path": "Maktabah-iOSUITests/HanlinConsumerAcceptanceTests.swift",
+      "bytes": 78002,
+      "sha256": "7c48d8b01601f7ffb821f061d407533bc392aa26b7962a7d084f3c0076dc5015",
+      "git_blob": "92e70720a8cfbd1f9e791d0706e4a65a1650f7ca",
+      "preimage_blob": "5134fe9901ca93ef6efe61f263596a7bd7648ebd"
+    }
+  ],
+  "actualControls": {
+    "totalDistinctPassed": 19,
+    "runs": [
+      {
+        "toolChunk": "6bf773",
+        "exitCode": 0,
+        "methods": 17,
+        "wallSeconds": 0.208484016,
+        "command": "python Scripts/CI/test_hanlin_live_diagnostic.py -v"
+      },
+      {
+        "toolChunk": "77362e",
+        "exitCode": 0,
+        "methods": 2,
+        "wallSeconds": 0.046895813,
+        "command": "python Scripts/CI/test_hanlin_live_diagnostic.py OriginalContinuationAdmission.test_capture_selects_original_continuation_receipt_and_two_turn_journal OriginalContinuationAdmission.test_capture_never_substitutes_the_legacy_witness_for_continuation -v"
+      }
+    ],
+    "note": "Seventeen controls passed before the last two collector cases were added. Only those two new cases were run afterward; the production driver and original UI test were unchanged. The suite was not repeated."
+  },
+  "baselineObserved": {
+    "toolChunk": "7ee636",
+    "exitCode": 1,
+    "methods": 2,
+    "status": "TWO_EXPECTED_FAILURES_OBSERVED_BEFORE_FIX",
+    "command": "python Scripts/CI/test_hanlin_live_diagnostic.py OriginalContinuationAdmission.test_explicit_original_continuation_option_is_admitted OriginalContinuationAdmission.test_original_continuation_diagnostic_uses_real_session_stages -v",
+    "observations": [
+      "Original runner rejected --continuation with ValueError: Unexpected live-runner arguments",
+      "Original UI stage configureCompleted was absent from the original Session stage enumeration"
+    ],
+    "custody": "This is an explicitly labeled summary of the actual prior tool observation; no raw baseline transcript is synthesized and no baseline test was repeated for logging."
+  },
+  "independentReview": {
+    "path": "EXPERIENCES-INDEPENDENT-REVIEW.json",
+    "sha256": "a3c64415483de8b7a0d8e2288f2eef9f2648c49ffb3271e9ed0e68d536979079",
+    "result": "NO_ISSUE",
+    "repeatedTests": 0
+  },
+  "boundaries": {
+    "pythonSourceControls": true,
+    "actualNativeExecution": false,
+    "liveProviderExecution": false,
+    "originalAppCompilation": false,
+    "abiAcceptance": false,
+    "appReleaseAcceptance": false,
+    "testFlight": false,
+    "collectorFixtures": "The two collector tests use actual temporary files and the original collector/parser with explicit doubles for owned simulator-container and corpus authority. They are source controls, not simulated native acceptance."
+  },
+  "nextGate": "Run the original live continuation selector against the accepted current native application, enabled original Skill and properly provided step-local live credential. Retain original source/build/image/single-selector/no-skip/private-input/cleanup admissions.",
+  "productCommit": "90aae5b7222dd13db234cb6e5901e74af1936f14",
+  "productTree": "2162d1ab1a14811be5a52804473bf44e828cfaac"
+}

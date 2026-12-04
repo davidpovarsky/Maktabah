@@ -1,0 +1,7 @@
+{
+  "exit_code": 1,
+  "expected_reason": "Actual Core source inventory differs from the original Git tree",
+  "reason_observed": true,
+  "swift_log_created": false,
+  "log_sha256": "e94a7517e3bf58fd88f327ac36997b9934ceab0b286c13247ab3b919399f42a0"
+}

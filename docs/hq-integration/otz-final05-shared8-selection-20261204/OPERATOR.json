@@ -1,0 +1,156 @@
+{
+  "schema": "otz-final05-original-shared8-guide4-operator/1",
+  "latestObservedSharedCandidate": "e78ce20372cbbb5564b96a3f4465d4bed10d5b99",
+  "ownership": {
+    "artifact": "Existing PRO03/G7 full App and four-extension owner; no build allocated by this packet",
+    "sharedSettings8": "FINAL05 explicit hosted8 on original owner artifact after coordinated handoff",
+    "guide4": "FINAL03 existing OS/Guide owner. Reuse matching actual receipts if these4 are already included in its Guide6; do not duplicate."
+  },
+  "sharedSettings": {
+    "scheme": "Maktabah-iOSNativeTests",
+    "testTarget": "Maktabah-iOSNativeTests",
+    "sourcePath": "Maktabah-iOSNativeTests/OtzariaHanlinSharedAccountConnectionTests.swift",
+    "sourceBlob": "70b5058d4a774c2115928528c1162c82e95211fe",
+    "sourceSHA256": "6fc89b4cc47d5721ef3722b964e08d48c353dd8228be9f0f6b6cd8ceb9b01954",
+    "settingsRevision": "43824c32b71f11fa0f4052f57c745a78d3030baa",
+    "command": [
+      "python3",
+      "Scripts/CI/runtime27-debug-consumer.py",
+      "hosted",
+      "--debug-admission",
+      "$ORIGINAL_EDITOR_HOSTED_ADMISSION",
+      "--shared-settings"
+    ],
+    "output": "build/artifacts/runtime27-debug-consumer/shared-settings/RESULT.json",
+    "rawOutput": "build/artifacts/runtime27-shared-settings/",
+    "expectedExecutedCases": 8,
+    "expectedFailures": 0,
+    "expectedSkips": 0,
+    "status": "NOT_RUN",
+    "nativeRunPattern": "build/DerivedData/Build/Products/Maktabah-iOSNativeTests_iphonesimulator*-arm64.xctestrun",
+    "runtime": "Original admitted iOS27 Simulator; existing hosted13-inch iPad profile",
+    "scope": "Original app-hosted account/endpoint/credential dispatch tests. The original in-memory credential backend does not qualify signed cross-app Keychain access or live provider networking.",
+    "caseIDs": [
+      "OtzariaHanlinSharedAccountConnectionTests/testSharedModeNeverSelectsTheSettingsDefaultOrInvokesHostAutomatically",
+      "OtzariaHanlinSharedAccountConnectionTests/testOnlyTheExplicitAccountEndpointModelAndKeyReachTheExistingHostCallback",
+      "OtzariaHanlinSharedAccountConnectionTests/testChangingProviderAndRefreshingRequireAnotherExplicitAccountChoice",
+      "OtzariaHanlinSharedAccountConnectionTests/testDeletedSelectedAccountNeverDispatchesOrFallsBackToDefault",
+      "OtzariaHanlinSharedAccountConnectionTests/testChangedApprovedOriginNeverDispatchesTheOldPickerSelection",
+      "OtzariaHanlinSharedAccountConnectionTests/testNativeGeminiEndpointIsNotSilentlyRewrittenForCompatibleTransport",
+      "OtzariaHanlinSharedAccountConnectionTests/testSameOriginEndpointChangeRequiresANewChoiceBeforeHostDispatch",
+      "OtzariaHanlinSharedAccountConnectionTests/testLegacyUnboundAccountIsNotSelectedOrMigrated"
+    ]
+  },
+  "guideStatus": "NOT_RUN",
+  "buildConditions": [
+    "Use the SAME ORIGINAL WORKSPACE and SAME ORIGINAL BUILD. This explicit mode reuses the actual original hosted XCTest bundle; it does not build-for-testing or run Menu/Embedded again.",
+    "Existing same-source Debug app build, exact toolchain/runtime, SDK admission/verify-source, app signature and original full-v40 hosted fixture gates remain.",
+    "ORIGINAL_EDITOR_HOSTED_ADMISSION must be bound to the exact current committed admission from the original build owner. No historical value is chosen by this packet.",
+    "Prior original hosted producer must have completed its actual build and cleanup. Its RESULT binds hosted-build-receipt.json with genuine build-time native_bundle_inputs. Do not synthesize these fields onto an old receipt.",
+    "An unrelated original Menu failure does not force replay for SharedSettings8; successful compiled-bundle custody and finished owner cleanup remain required. Native8 does not claim Menu/Embedded acceptance.",
+    "The imported-Debug hosted guard is unchanged: imported_debug_admission permits matrix/miniapps/miniapps-recovery only, and cannot select hosted SharedSettings8.",
+    "Guide uses existing same-source Debug iOS UI/miniTest10 build and installation, original source receipts, native HID and automatically appended original Safari/device oracles.",
+    "Retain each previous bounded matrix output through the existing owner retention process before another device cohort. Do not overwrite results or rerun matching accepted selectors.",
+    "The single coherent App candidate must include SharedSettings registration, Guide, original Inspector/Kitfc4 and the admitted original SDK/source graph."
+  ],
+  "latestReadiness": {
+    "PR15": {
+      "state": "OPEN_DRAFT",
+      "head": "4494a5ce2649ae93cf1fb855eb317ccb3539a76e",
+      "kit": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+      "merged": false
+    },
+    "G7": {
+      "task": "1221057340948111",
+      "modifiedAtUTC": "2026-12-04T00:48:25.513Z",
+      "latestReservationStory": "1221152659565338",
+      "observedFullAppRun": null,
+      "meaning": "No matching full App run/artifact was reported in the latest owner read; not a global absence claim."
+    },
+    "SDKCompileFailure": {
+      "sdk": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+      "consumer": "2a763f1e47605d2e13608a604e669fae9ca4cfa7",
+      "job": "job_eefa6fee5d90",
+      "timeUTC": "2026-12-04T00:49:11Z",
+      "toolchain": "27B52",
+      "terminal": "/Users/m1/builds/otz-final05-unified73ff-compile-20261204/TERMINAL.json",
+      "terminalSHA256": "107cbcd49f05b353d9252022a427ab975d8b00c26b503fd62412f16ac3794ac8",
+      "retainedFailureZIP_SHA256": "d0b65517a49dfdfc416acb29eb9552b2ce9b68b8f81c808137d1476028e8571d",
+      "gate": "Original archive omitted a signed resource manifest. Original owner is repairing exporter/source/archive custody. No0da compile or signature bypass is claimed."
+    }
+  },
+  "native116Changed": false,
+  "testflightAcceptance": false,
+  "nativeCasesExecutedByPreparation": 0,
+  "source": {
+    "sourceCommit": "49cbe560dfa8bad3e70ff9c1ecef20bb09789ecc",
+    "tree": "3fe6df43280a2db18f8a05a4410adffa305cd929",
+    "parent": "5508aea8740db6a05f4e0b520a63a0b81d9646e8",
+    "files": [
+      {
+        "path": "Scripts/CI/runtime27-debug-consumer.py",
+        "blob": "22fc9b51c8bef16871cc0d7bf853459abbaf43d6",
+        "sha256": "7a6c953852ad0819e6257fe80e836c4ac5d6166bc71d71c367337da36c8131e6"
+      },
+      {
+        "path": "Scripts/CI/runtime27-hosted-source-inputs.py",
+        "blob": "74db889f17690e7e29e4235ccb44065a4f7de98a",
+        "sha256": "fb81b6cb23415a9e45231e4fd9f9f08941303c39edfaee2997ac1ead0833c1ef"
+      },
+      {
+        "path": "Scripts/CI/test_runtime27_shared_settings_selection.py",
+        "blob": "7f40202fa53332cf982902aa16dc41455781d220",
+        "sha256": "34d13ddb5ca0711b8cace942708bc3cf4bf3202ccd1f7781ba9e860f10935b42"
+      }
+    ],
+    "publicSourceCommit": "70520c75280ee7490d79378ac8062f6e2d399179",
+    "publication": "GitHub connector reproduces exact Git tree; commit metadata differs."
+  },
+  "preparedAtUTC": "2026-12-04T01:16:49.250840+00:00",
+  "guide": [
+    {
+      "path": "Scripts/CI/runtime27-debug-guide-ipad.inputs.json",
+      "blob": "b24acf472a619c1cec7d9dc2e6450dccecf0a6a6",
+      "sha256": "7e98a46f8a401f7824beb77677a73762511aa2f350ac00b393f6f0e8c32aca91",
+      "schema": "otzaria.explicit-debug-selection/1",
+      "device": "ipad11",
+      "case_ids": [
+        "NativeRoutingAcceptanceTests/testGuidedAutomaticJourneyCompletesExploresResumesAndReplays",
+        "NativeRoutingAcceptanceTests/testGuidedSearchJourneyUsesOriginalFocusedSearchControl",
+        "NativeRoutingAcceptanceTests/testGuidedStudyJourneyKeepsControlsInOriginalInspectorOnIPad"
+      ],
+      "requiredOriginalOracleCases": [
+        "SafariPrototypeReferenceTests/testOriginalCompactAndExpandedToolbarOracle"
+      ],
+      "command": [
+        "python3",
+        "Scripts/CI/runtime27-debug-consumer.py",
+        "matrix",
+        "--debug-admission",
+        "$ORIGINAL_EDITOR_HOSTED_ADMISSION",
+        "--selection",
+        "Scripts/CI/runtime27-debug-guide-ipad.inputs.json"
+      ]
+    },
+    {
+      "path": "Scripts/CI/runtime27-debug-guide-phone.inputs.json",
+      "blob": "74e41856a6a096b2f9e7783f6fe5d180c8d753ed",
+      "sha256": "e25efc32a4790758a88b88b28fb5f191081d417b5d9074cd487f1132f6783bab",
+      "schema": "otzaria.explicit-debug-selection/1",
+      "device": "iphone",
+      "case_ids": [
+        "NativeRoutingPhoneAcceptanceTests/testGuidedStudyJourneyKeepsControlsInOriginalInspectorOnIPhone"
+      ],
+      "requiredOriginalOracleCases": [],
+      "command": [
+        "python3",
+        "Scripts/CI/runtime27-debug-consumer.py",
+        "matrix",
+        "--debug-admission",
+        "$ORIGINAL_EDITOR_HOSTED_ADMISSION",
+        "--selection",
+        "Scripts/CI/runtime27-debug-guide-phone.inputs.json"
+      ]
+    }
+  ]
+}

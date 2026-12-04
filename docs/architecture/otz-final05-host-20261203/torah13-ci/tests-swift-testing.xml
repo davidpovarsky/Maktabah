@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="TestResults" errors="0" tests="13" failures="0" skipped="0" time="14.191974958000001">
+    <testcase classname="HanlinTorahToolsTests.HanlinTorahToolsTests" name="uncertainNativeEffectUsesOriginalDispatcherReplayProtection()" time="12.282486041999999" />
+    <testcase classname="HanlinTorahToolsTests.HanlinTorahToolsTests" name="successWithoutAnOriginalReceiptIsNotReportedAsCommitted()" time="12.282349375" />
+    <testcase classname="HanlinTorahToolsTests.HanlinTorahToolsTests" name="dispatcherRetainsOriginalCommittedReceiptBeforeSuppressingStaleDelivery()" time="12.28230625" />
+    <testcase classname="HanlinTorahToolsTests.HanlinTorahToolsTests" name="revokingOriginalHostWhileReadSuspendsRejectsPublication()" time="12.289038917" />
+    <testcase classname="HanlinTorahToolsTests.HanlinTorahToolsTests" name="exactFreshCitationReachesOriginalAtomicCallbackWithItsReceipt()" time="12.282326457999998" />
+    <testcase classname="HanlinTorahToolsTests.HanlinTorahToolsTests" name="missingWriterOrExpectedRevisionNeverFetchesOrMutates()" time="12.282942583" />
+    <testcase classname="HanlinTorahToolsTests.HanlinTorahToolsTests" name="exactSchemaRejectsModelSuppliedQuoteTextAndLossyProjectionBeforeRead()" time="12.282801667000001" />
+    <testcase classname="HanlinTorahToolsTests.HanlinTorahToolsTests" name="staleSourceEditionCannotEnterOriginalEditor()" time="12.28230875" />
+    <testcase classname="HanlinTorahToolsTests.HanlinTorahToolsTests" name="originalAliasesAreUniqueAndWriteIsOmittedWithoutNativeAuthority()" time="12.282328125" />
+    <testcase classname="HanlinTorahToolsTests.HanlinTorahToolsTests" name="offlineSearchRetainsPartialFailuresAndDoesNotCallOnlineEngine()" time="14.113724457999998" />
+    <testcase classname="HanlinTorahToolsTests.HanlinTorahToolsTests" name="originalHostConsentDenialPreventsBothSourceReadAndMutation()" time="14.189288333" />
+    <testcase classname="HanlinTorahToolsTests.HanlinTorahToolsTests" name="dispatcherReadUsesOriginalRegistryAndExcludesRawProviderPayload()" time="12.2825515" />
+    <testcase classname="HanlinTorahToolsTests.HanlinTorahToolsTests" name="alreadyCancelledInvocationNeverReadsOrMutates()" time="12.288307750000001" />
+  </testsuite>
+</testsuites>

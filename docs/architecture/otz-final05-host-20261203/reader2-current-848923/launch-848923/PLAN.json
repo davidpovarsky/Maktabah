@@ -1,0 +1,18 @@
+{
+  "consumer_revision": "84892328e7044f6d0dcb0ba0a9be1e161a81866e",
+  "driver_sha256": "609f9f054be6ae5f90ad64c4b10501376929b04a1bbf637c945168a0dadd3ef6",
+  "sdk_revision": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+  "kit_revision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+  "action_core_tree": "eb902fc55fc7e5b7529716dda81897a4c7b9e7ec",
+  "run_methods": [
+    "testCurrentWorkReaderExecutesAllSixOriginalCorePorts",
+    "testCurrentWorkReaderGrantPreservesRiskAndExactOriginalScope"
+  ],
+  "reason": "Kit96-to-fc4 and ActionCore38-to40 invalidate a blanket historical current-graph claim; compile complete genuine original nested modules and execute these affected integration/scope methods.",
+  "not_rerun": [
+    "binding9",
+    "TorahTools13",
+    "all19 historical reader methods"
+  ],
+  "scope": "Original component only; no unified-root product ABI, App, provider, live corpus/UI, Device or TestFlight"
+}

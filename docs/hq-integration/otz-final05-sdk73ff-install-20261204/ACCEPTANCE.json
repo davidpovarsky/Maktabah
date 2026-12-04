@@ -1,0 +1,127 @@
+{
+  "boundary": "Original installation, source verification and complete physical inventory only. Host PBX Kit96 versus FINAL04 fc4 composition, actual compiler imports and current product/release gates remain independent.",
+  "consumerCommit": "2a763f1e47605d2e13608a604e669fae9ca4cfa7",
+  "consumerImportAcceptance": false,
+  "consumerTree": "c7644c13790c7cd64e1012f49f36921da08757de",
+  "contractSHA256": "78b89a7da9351c1a4b7e20d34d3d06e72c2c7573dddaa62a02a05b64bdc73d56",
+  "currentWidgetFiles": {
+    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/ExpoWidgets.bundle": "6ec4f91b442f8c387f2ea339f503b5a39082878811806cb58179236d06323aed",
+    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/ExpoWidgetsLayoutRegistry.json": "71c9d33ca106b100af05bbb627934736fc082bfcf2bb33c412ead9eb0c5840b5",
+    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/Info.plist": "06a9c2c6630712a6761042823033448a59a6242cf6e93ddd57edabad88ff724b",
+    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/README.txt": "ecab392c89bea2ecf2153f046c9107dec788736ed800907c2c51ab353a5d4a06",
+    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/original-runtime-receipt.json": "7d5519c036d4bf4e354cb7419f7f15fcece3610bd10acd1fa414201aa99c8b60"
+  },
+  "hostRoot": "/Users/m1/builds/otz-final05-e09-native-intake-20261203/Maktabah-d7bf-73ff-python312",
+  "installedSDKRoot": "/Users/m1/builds/otz-final05-e09-native-intake-20261203/Maktabah-d7bf-73ff-python312/Vendor/HanlinSDK",
+  "installerReplayedForHydration": false,
+  "maktabahAppAcceptance": false,
+  "manualMarker": false,
+  "originalCalls": [
+    "prepare-hanlin-sdk.py --mode application-v1 --application-contract package-graph-v1",
+    "original Scripts/SDK/install.py",
+    "original Scripts/SDK/native_artifacts.py install",
+    "original Scripts/SDK/install.py --check (includes native_artifacts.py verify-source)",
+    "unchanged consumer inspect_application and exclusive ownership-marker write/readback"
+  ],
+  "originalWrapper": {
+    "DEVELOPER_DIR": "/Applications/Xcode_27.2.app/Contents/Developer",
+    "argv": [
+      "/opt/homebrew/opt/python@3.12/bin/python3.12",
+      "/Users/m1/builds/otz-final05-e09-native-intake-20261203/Maktabah-d7bf-73ff-python312/Scripts/CI/prepare-hanlin-sdk.py",
+      "--mode",
+      "application-v1",
+      "--application-contract",
+      "package-graph-v1",
+      "--sha",
+      "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+      "--source-repository",
+      "/Users/m1/builds/otz-final05-e09-native-intake-20261203/SDK73ff-canonical-source",
+      "--native-cache",
+      "/Users/m1/builds/otz-final05-e09-native-intake-20261203/native-cache-ready",
+      "--output",
+      "/Users/m1/builds/otz-final05-e09-native-intake-20261203/consumer73ff-install-python312/APPLICATION-INSTALLATION.json"
+    ],
+    "elapsedSeconds": 1148.097844667,
+    "finishedAtUTC": "2026-12-04T00:11:29.056484+00:00",
+    "job": "job_ce824e93e017",
+    "pid": 28548,
+    "processesAbsent": [
+      28548,
+      28603,
+      29765,
+      30130
+    ],
+    "pythonVersion": "Python 3.12.16",
+    "returncode": 0,
+    "stderrEmpty": true,
+    "stdoutSHA256": "56597fbc075c82cc9fe4bf9b7fd8d58b2893495b7d6b478f538d7e191538f02a"
+  },
+  "physicalDeviceAcceptance": false,
+  "physicalInventory": {
+    "declaredFileBytes": 942146519,
+    "entries": 27522,
+    "kinds": {
+      "directory": 3092,
+      "file": 24427,
+      "symlink": 3
+    },
+    "originalSourceEntries": 3442
+  },
+  "profile": {
+    "binaryTargets": 23,
+    "managedNativeTargets": 15,
+    "moduleOwners": 87,
+    "products": 14,
+    "retainedPackages": 4,
+    "rootTargets": 82,
+    "sourcePaths": 70
+  },
+  "publishedCatalog": {
+    "exactNativeReceiptsCoverAllRecords": true,
+    "frameworkArchives": 15,
+    "installedPaths": 26,
+    "nativeSlices": 36,
+    "releaseTag": "sdk-native-v1-daa3e80bc593c49502bf9a3bddce895e34b9a4abccb14d1182895f9b270c490d",
+    "sha256": "c43be9d4b0558cac48e460243a696d06edd60c26a6ba427188528ecaa2ea591b",
+    "sourceCommit": "e09babf7bf11aa4e4c3bd9e1ed92360628ff4059",
+    "state": "published",
+    "supportArchives": 5
+  },
+  "receipts": {
+    "application": {
+      "bytes": 7872648,
+      "path": "/Users/m1/builds/otz-final05-e09-native-intake-20261203/consumer73ff-install-python312/APPLICATION-INSTALLATION.json",
+      "sha256": "1a574fc9332a7ee8c90c904838b70a9e44464a066118261c65651116f878f6ca"
+    },
+    "immutableCacheHydration": {
+      "path": "/Users/m1/builds/otz-final05-e09-native-intake-20261203/consumer73ff-install-python312/source-hydration/RECEIPT.json",
+      "sha256": "6f183fb995092306f2af0bad7c1da543a27935418b6e5ef669842975681f6c8b"
+    },
+    "marker": {
+      "byteIdenticalToApplicationReceipt": true,
+      "bytes": 7872648,
+      "path": "/Users/m1/builds/otz-final05-e09-native-intake-20261203/Maktabah-d7bf-73ff-python312/Vendor/HanlinSDK/.hanlin-sdk/maktabah-application-source.json",
+      "sha256": "1a574fc9332a7ee8c90c904838b70a9e44464a066118261c65651116f878f6ca",
+      "writtenByUnchangedOriginalConsumer": true
+    },
+    "nativeInstallation": {
+      "bytes": 4604,
+      "path": "/Users/m1/builds/otz-final05-e09-native-intake-20261203/Maktabah-d7bf-73ff-python312/Vendor/HanlinSDK/.hanlin-sdk/native-artifacts-installed.json",
+      "sha256": "5163afa244a74309f437a3a385c08e71da324bfe8aa1a2e7cc262197750820cb"
+    },
+    "originalInstallation": {
+      "bytes": 23989,
+      "path": "/Users/m1/builds/otz-final05-e09-native-intake-20261203/Maktabah-d7bf-73ff-python312/Vendor/HanlinSDK/.hanlin-sdk/installation.json",
+      "sha256": "31b9ca5f50f57a69977d5ca63279daacb4a714c52fe66d55aa953f1463bb11aa"
+    }
+  },
+  "recordedAtUTC": "2026-12-04T00:16:19.560563+00:00",
+  "schema": "otz-final05-sdk73ff-original-install-acceptance-v1",
+  "simulatorProductAcceptance": false,
+  "sourceOrGuardChanges": false,
+  "sourceRevision": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+  "sourceTree": "71e86a7b46285a68045a16577964de19f507e1b4",
+  "status": "EXECUTED_PASS_ORIGINAL_INSTALL_CHECK_VERIFY_SOURCE_PHYSICAL_INVENTORY",
+  "testflightAcceptance": false,
+  "wholeAppResolvedGraphAcceptance": false
+}

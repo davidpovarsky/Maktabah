@@ -1,0 +1,42 @@
+{
+  "schema": "otz-final03-original-target-projection/1",
+  "source_before_projection": "14dae8a269fc1d6c1907365126a1c79bedf2a67e",
+  "incoming_original_shared": "d7bf37267f4a26878146a45133292a5352f9ae3d",
+  "generator_exit": 0,
+  "generator_exit_evidence": "Retained GENERATOR-156-CONTROLLER.py checks completed generator returncode0 and target coverage before the retained later unmaterialized-View read failure. Final generator JSON log observed. Generator was not repeated after that post-generation failure.",
+  "generator_elapsed_seconds": "NOT_RETAINED",
+  "engine_source_count": 156,
+  "canonical_leaf_sha256": "22bbf13b90e8caa66ab628c3cb0ffa36697b27719bd1b1d916a372eca3063130",
+  "targets": {
+    "ITorahAppGroupIdentifiers.swift": [
+      "Maktabah",
+      "Maktabah-Direct",
+      "Maktabah-iOS",
+      "MaktabahAction",
+      "MaktabahShare",
+      "MaktabahSpotlightPreview",
+      "MaktabahSystemIntents"
+    ],
+    "SourceTextIdentity.swift": [
+      "Maktabah",
+      "Maktabah-Direct",
+      "Maktabah-iOS",
+      "Maktabah-iOSUITests",
+      "MaktabahAction",
+      "MaktabahShare",
+      "MaktabahSpotlightPreview",
+      "MaktabahSystemIntents"
+    ],
+    "AnnotationFirstSavePersistence.swift": [
+      "Maktabah-iOS"
+    ],
+    "AnnotationFirstSaveSession.swift": [
+      "Maktabah-iOS"
+    ]
+  },
+  "pbx_sha256": "388f6c2a321fc9217f3197b19ba8071cdb0383d4e28198346c2575b2581e31e6",
+  "native_build": "NOT_RUN",
+  "native_os_acceptance": "NOT_RUN",
+  "package_owned_four_added_to_app": false,
+  "original_component22_repeated": false
+}

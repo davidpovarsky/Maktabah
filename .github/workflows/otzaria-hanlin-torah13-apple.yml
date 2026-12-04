@@ -1,0 +1,83 @@
+name: Original TorahTools thirteen with coherent Kit
+
+"on":
+  pull_request:
+    branches: [otz/pro03-hanlin-application99-20261203]
+    types: [opened, synchronize, reopened]
+    paths:
+      - .github/workflows/otzaria-hanlin-torah13-apple.yml
+      - Scripts/CI/hanlin-torah13-apple.py
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hanlin-torah13-${{ github.head_ref }}
+  cancel-in-progress: false
+
+jobs:
+  torah13:
+    name: First original TorahTools thirteen with Kit fc4
+    if: github.repository == 'davidpovarsky/Maktabah' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'otz/final05-hanlin-torah13-ci-20261203'
+    runs-on: xcode-27
+    timeout-minutes: 35
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+      EXPECTED_CHECKOUT_SHA: ${{ github.event.pull_request.head.sha }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Check out the exact reviewed source admission and original test identities
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 1
+          submodules: false
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/otzaria-hanlin-torah13-apple.yml
+            /Scripts/CI/hanlin-torah13-apple.py
+            /docs/hq-integration/otz-final05-original-torahtools13-source-gate-20261203.json
+      - name: Check out the genuine published original SDK distribution
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: davidpovarsky/hanlin-ai
+          ref: 73ff7415a09fa4884ac7dc7447e9a76a6b5c8548
+          path: .original-hanlin-sdk
+          fetch-depth: 1
+          submodules: false
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Packages/HanlinTorahTools/
+            /Packages/HanlinAgentSDK/
+            /Packages/HanlinPlatform/
+      - name: Check out the genuine coherent Kit and its unchanged manifest
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: davidpovarsky/TorahInspectorKit
+          ref: fc4b0aca347e6ad9f9172231b3f06d0fba184fea
+          path: TorahInspectorKit
+          fetch-depth: 1
+          submodules: false
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Package.swift
+            /Sources/
+            /Tests/
+      - name: Run the original package without pruning or rewriting its manifests
+        timeout-minutes: 29
+        run: >-
+          python3 Scripts/CI/hanlin-torah13-apple.py
+          --sdk-repo .original-hanlin-sdk
+          --kit-repo TorahInspectorKit
+          --artifacts-dir build/hanlin-torah13-ci
+      - name: Preserve original XML, actual graph, locks and source evidence including failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hanlin-torah13-${{ github.event.pull_request.head.sha }}
+          path: build/hanlin-torah13-ci/
+          if-no-files-found: error
+          retention-days: 30

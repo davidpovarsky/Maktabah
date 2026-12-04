@@ -1,0 +1,31 @@
+{
+  "schema": "otz-final03-explicit-package-ownership-review/1",
+  "reviewers": [
+    "OTZ-FINAL-03 root",
+    "OTZ-FINAL-03 MENU-NAV independent full source review"
+  ],
+  "old_package_sha256": "8f9ca14cf03ad4790aef8de0d5f7e13bdce5e734e0977e2a7dbc9cbd947ccf69",
+  "admitted_package_sha256": "3602e7af22324addee21157dc5b8d3915e181aa946e093c9b11d0f68a0a21f24",
+  "original_verifier_commit": "1da3c237daba07f62e9e2f7e1cc4254fa7df6de9",
+  "whole_package_diff": "--- original/Package.swift\n+++ current/Package.swift\n@@ -38,10 +38,18 @@\n         \"ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorPersistence.swift\",\n         \"ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorCloudOwnership.swift\",\n         \"ChavrusaText/Annotations/LocalEditor/AnnotationCloudEnvelope.swift\",\n+        \"ChavrusaText/Annotations/LocalEditor/AnnotationCloudEnvelopeStore.swift\",\n         \"ChavrusaText/Annotations/UnifiedEditors/FirstSave/AnnotationFirstSavePersistence.swift\",\n         \"ChavrusaText/Annotations/UnifiedDocuments/AnnotationExchangeUnifiedDocumentsModels.swift\",\n         \"ChavrusaText/Annotations/UnifiedDocuments/AnnotationExchangeUnifiedDocumentsLedger.swift\",\n         \"ChavrusaText/Annotations/UnifiedDocuments/OtzariaUnifiedAnnotationCarrierAuthority.swift\",\n+        \"ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataEnvironment.swift\",\n+        \"ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataStorage.swift\",\n+        \"ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataFileLease.swift\",\n+        \"ChavrusaText/SystemIntegration/Writes/Storage/LegacyIdentitySharedDatabase.swift\",\n+        \"LibraryBackend/LegacyIdentityRegistry.swift\",\n+        \"LibraryBackend/QualifiedLocatorStore.swift\",\n+        \"Otzaria/Storage/ITorahAppGroupIdentifiers.swift\",\n     ]\n     let acceptanceSources = [\n         \"AnnotationFirstSaveAcceptanceTests.swift\",\n@@ -156,6 +164,7 @@\n         \"Otzaria/SharedCorpus/OtzariaCorpusReader.swift\",\n         \"Otzaria/SharedCorpus/OtzariaCorpusProvider.swift\",\n         \"Otzaria/SharedCorpus/OtzariaCorpusProvenance.swift\",\n+        \"Otzaria/Storage/ITorahAppGroupIdentifiers.swift\",\n     ]\n \n     // Exclude the app's unrelated files without changing their Xcode membership.\n",
+  "source_list_additions": [
+    "ChavrusaText/Annotations/LocalEditor/AnnotationCloudEnvelopeStore.swift",
+    "ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataEnvironment.swift",
+    "ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataStorage.swift",
+    "ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataFileLease.swift",
+    "ChavrusaText/SystemIntegration/Writes/Storage/LegacyIdentitySharedDatabase.swift",
+    "LibraryBackend/LegacyIdentityRegistry.swift",
+    "LibraryBackend/QualifiedLocatorStore.swift",
+    "Otzaria/Storage/ITorahAppGroupIdentifiers.swift",
+    "Otzaria/Storage/ITorahAppGroupIdentifiers.swift"
+  ],
+  "other_package_changes": false,
+  "four_facade_assignments_unchanged": true,
+  "default_pins_platforms_targets_defines_and_binary_admission_unchanged": true,
+  "automatic_hash_refresh": false,
+  "directory_exemption": false,
+  "native_pbx_preserved_from": "db4ca50916da4d2221e937d8a6221179898cb6ce",
+  "reason_pbx_preserved": "Incoming PR28 only adds two FirstSave registrations already supplied exactly once by the current original generator; adding its references again would duplicate native compilation. Original strict verifier validates the two exact paths in iOS only.",
+  "prior_native_plutil_reused_by_identical_pbx_hash": true,
+  "original_negative_controls": "Original owner four controls retained; verifier predicate code unchanged except this reviewed literal; controls not rerun."
+}

@@ -1,0 +1,355 @@
+Fetching https://github.com/davidpovarsky/TorahInspectorKit.git
+[1/1369] Fetching torahinspectorkit
+Fetched https://github.com/davidpovarsky/TorahInspectorKit.git (0.95s)
+Fetching https://github.com/davidpovarsky/swift-ai-sdk.git
+[1/13486] Fetching swift-ai-sdk
+Fetched https://github.com/davidpovarsky/swift-ai-sdk.git (0.90s)
+Fetching https://github.com/SwiftyJSON/SwiftyJSON.git
+Fetching https://github.com/open-telemetry/opentelemetry-swift-core.git
+Fetching https://github.com/apple/swift-argument-parser
+Fetching https://github.com/weichsel/ZIPFoundation.git
+[1/15241] Fetching opentelemetry-swift-core
+[12042/21561] Fetching opentelemetry-swift-core, swiftyjson
+[14808/29270] Fetching opentelemetry-swift-core, swiftyjson, zipfoundation
+[23490/48751] Fetching opentelemetry-swift-core, swiftyjson, zipfoundation, swift-argument-parser
+Fetched https://github.com/weichsel/ZIPFoundation.git (0.91s)
+Fetched https://github.com/open-telemetry/opentelemetry-swift-core.git (1.01s)
+Fetched https://github.com/apple/swift-argument-parser (1.01s)
+Fetched https://github.com/SwiftyJSON/SwiftyJSON.git (1.01s)
+Computing version for https://github.com/open-telemetry/opentelemetry-swift-core.git
+warning: 'opentelemetry-swift-core': /Package.swift:13:15: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+11 |     .iOS(.v12),
+12 |     .tvOS(.v12),
+13 |     .watchOS(.v4),
+   |               `- warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+14 |     .visionOS(.v1),
+15 |   ],
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+Computed https://github.com/open-telemetry/opentelemetry-swift-core.git at 2.6.0 (1.56s)
+Fetching https://github.com/apple/swift-atomics.git
+[1/1936] Fetching swift-atomics
+Fetched https://github.com/apple/swift-atomics.git (0.78s)
+Computing version for https://github.com/SwiftyJSON/SwiftyJSON.git
+Computed https://github.com/SwiftyJSON/SwiftyJSON.git at 5.0.1 (2.43s)
+Computing version for https://github.com/apple/swift-atomics.git
+Computed https://github.com/apple/swift-atomics.git at 1.3.1 (0.41s)
+Computing version for https://github.com/weichsel/ZIPFoundation.git
+Computed https://github.com/weichsel/ZIPFoundation.git at 0.9.21 (0.41s)
+Computing version for https://github.com/apple/swift-argument-parser
+Computed https://github.com/apple/swift-argument-parser at 1.8.2 (0.43s)
+Creating working copy for https://github.com/apple/swift-argument-parser
+Working copy of https://github.com/apple/swift-argument-parser resolved at 1.8.2
+Creating working copy for https://github.com/SwiftyJSON/SwiftyJSON.git
+Working copy of https://github.com/SwiftyJSON/SwiftyJSON.git resolved at 5.0.1
+Creating working copy for https://github.com/davidpovarsky/TorahInspectorKit.git
+Working copy of https://github.com/davidpovarsky/TorahInspectorKit.git resolved at fc4b0aca347e6ad9f9172231b3f06d0fba184fea
+Creating working copy for https://github.com/weichsel/ZIPFoundation.git
+Working copy of https://github.com/weichsel/ZIPFoundation.git resolved at 0.9.21
+Creating working copy for https://github.com/davidpovarsky/swift-ai-sdk.git
+Working copy of https://github.com/davidpovarsky/swift-ai-sdk.git resolved at abf0921c6e89e6521cc2b510ff11016b45a0ef08
+Creating working copy for https://github.com/apple/swift-atomics.git
+Working copy of https://github.com/apple/swift-atomics.git resolved at 1.3.1
+Creating working copy for https://github.com/open-telemetry/opentelemetry-swift-core.git
+Working copy of https://github.com/open-telemetry/opentelemetry-swift-core.git resolved at 2.6.0
+warning: 'opentelemetry-swift-core': /Users/m1/builds/otz-final05-current-reader73ff-20261203/cache/reader2-swiftpm/checkouts/opentelemetry-swift-core/Package.swift:13:15: warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+11 |     .iOS(.v12),
+12 |     .tvOS(.v12),
+13 |     .watchOS(.v4),
+   |               `- warning: 'v4' is deprecated: watchOS 9.0 is the oldest supported version [#DeprecatedDeclaration]
+14 |     .visionOS(.v1),
+15 |   ],
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+warning: 'hanlinagentsdk': failed to retrieve search paths with pkg-config; maybe pkg-config is not installed
+warning: 'hanlinagentsdk': couldn't find pc file for sqlite3
+Building for debugging...
+[Computing dependencies]
+[Provisioning 1 / 45]
+[Pre-planning 1 / 836]
+[Planning deferred tasks]
+[7 / 420]
+[187 / 421] TorahInspectorCore
+[191 / 471]
+[194 / 471]
+[198 / 471]
+[202 / 471]
+[203 / 471]
+[206 / 471]
+[209 / 471]
+[212 / 471]
+[216 / 471]
+[218 / 471] OtzariaActionCore_OtzariaActionCore
+[222 / 471] OtzariaActionCore_OtzariaActionCore
+[225 / 471]
+[227 / 471]
+[229 / 471]
+[231 / 471]
+[232 / 471]
+[234 / 471]
+[236 / 471]
+[238 / 471] TorahInspectorCore
+[239 / 471] TorahInspectorCore
+[241 / 471] TorahInspectorCore
+[247 / 471] TorahInspectorCore
+[248 / 471] TorahInspectorCore
+[249 / 471] TorahInspectorCore-product
+[250 / 471] TorahInspectorCore-product
+[251 / 471] TorahInspectorCore-product
+[252 / 471] TorahInspectorCore
+[253 / 471] TorahInspectorCore
+[256 / 471]
+[257 / 472]
+[258 / 484] OtzariaActionCore
+[259 / 484] OpenTelemetryApi
+[261 / 495] OtzariaActionCore
+[267 / 495] TorahInspectorCore
+[268 / 495] OtzariaActionCore
+[270 / 495] OtzariaActionCore
+[276 / 495] OtzariaActionCore
+[278 / 495] OtzariaActionCore
+[279 / 495] OtzariaActionCore
+[280 / 495] OtzariaActionCore
+[281 / 495] OtzariaActionCore
+[282 / 495] OtzariaActionCore
+[283 / 495] OpenTelemetryApi
+[285 / 495] OpenTelemetryApi
+[286 / 495] OpenTelemetrySdk
+[287 / 495] OpenTelemetryApi
+[288 / 495] OpenTelemetryApi-product
+[290 / 495] OpenTelemetryApi
+[291 / 495] OpenTelemetryApi
+[292 / 495] OpenTelemetryApi
+[293 / 495] OpenTelemetryApi
+[293 / 495]
+[295 / 499] JSON
+[297 / 510] JSON
+[298 / 510] HanlinPlatformContracts
+[300 / 521] EventSourceParser
+[307 / 525] EventSourceParser
+[321 / 525] OtzariaActionCore_OtzariaActionCore
+[322 / 537]
+[323 / 537] AISDKProvider
+[324 / 537] JSON
+[326 / 537] JSON
+[333 / 537] JSON
+[334 / 537] JSONRegexRuntime
+[335 / 537] JSONRegexRuntime
+[337 / 537] JSON
+[338 / 537] JSON
+[339 / 537] JSON
+[340 / 537] HanlinPlatformContracts
+[343 / 537] HanlinPlatformContracts
+[344 / 537] HanlinPlatformContracts
+[345 / 537] HanlinPlatformContracts
+[346 / 537] HanlinPlatformContracts-product
+[347 / 537] HanlinPlatformContracts
+[349 / 537] HanlinPlatformContracts
+[350 / 537] HanlinPlatformContracts
+[351 / 537] EventSourceParser
+[353 / 537] EventSourceParser
+[355 / 537] AISDKProvider
+[357 / 537] AISDKProvider
+[358 / 537] AISDKProvider
+[359 / 537] AISDKZodAdapter
+[360 / 537] AISDKZodAdapter
+[361 / 537] AISDKProvider
+[362 / 537] AISDKProvider
+[364 / 537] AISDKProvider
+[365 / 537] AISDKProvider
+[365 / 537]
+[376 / 537] TorahInspectorCore-product
+[377 / 538] OtzariaActionCore
+[378 / 549] OtzariaActionCore
+[379 / 549] OpenTelemetrySdk
+[381 / 549] OpenTelemetrySdk
+[388 / 549] OpenTelemetrySdk
+[389 / 549] OpenTelemetrySdk
+[390 / 549] OpenTelemetrySdk
+[391 / 549] OpenTelemetrySdk-product
+[392 / 549] OpenTelemetrySdk
+[394 / 549] OpenTelemetrySdk
+[394 / 549]
+[397 / 551] HanlinHostContracts
+[398 / 558] JSONRegexRuntime
+[399 / 569] HanlinHostContracts
+[413 / 569] JSONRegexRuntime
+[415 / 569] JSONRegexRuntime
+[416 / 569] JSONRegexRuntime
+[417 / 569] JSONRegexRuntime
+[418 / 569] HanlinHostContracts
+[421 / 569] HanlinHostContracts
+[422 / 569] HanlinHostContracts
+[423 / 569] HanlinHostContracts
+[424 / 569] HanlinHostContracts-product
+[425 / 569] HanlinHostContracts-product
+[426 / 569] HanlinHostContracts-product
+[428 / 569] HanlinHostContracts
+[431 / 570] OtzariaActionCore-product
+[432 / 581] AISDKZodAdapter
+[435 / 581] AISDKZodAdapter
+[443 / 581] AISDKZodAdapter
+[444 / 581] AISDKZodAdapter
+[446 / 581] AISDKZodAdapter
+[448 / 581] AISDKZodAdapter
+[449 / 581] AISDKZodAdapter
+[452 / 581] OpenTelemetryApi-product
+[457 / 582] HanlinPlatformContracts
+[459 / 593] HanlinPlatformContracts
+[460 / 593] HanlinExactJSONSchema
+[462 / 593] HanlinExactJSONSchema
+[468 / 593] HanlinExactJSONSchema
+[470 / 593] HanlinExactJSONSchema
+[471 / 593] HanlinExactJSONSchema
+[472 / 593] HanlinExactJSONSchema
+[473 / 593] HanlinExactJSONSchema
+[474 / 593] HanlinExactJSONSchema
+[475 / 593] HanlinExactJSONSchema
+[475 / 593]
+[480 / 594] AISDKZodAdapter
+[481 / 605] HanlinHostContracts
+[482 / 605] AISDKProviderUtils
+[484 / 605] AISDKProviderUtils
+[490 / 605] AISDKProviderUtils
+[491 / 605] AISDKProviderUtils
+[492 / 605] AISDKProviderUtils
+[493 / 605] AISDKProviderUtils-product
+[495 / 605] AISDKProviderUtils
+[496 / 605] AISDKProviderUtils
+[497 / 605] AISDKProviderUtils
+[497 / 605] AISDKJSONSchema
+[499 / 606]
+[501 / 618] OpenAICompatibleProvider
+[503 / 629] OpenAIProvider
+[510 / 629] OpenAIProvider
+[512 / 629] OpenAIProvider
+[518 / 629] OpenAIProvider
+[519 / 629] OpenAIProvider
+[520 / 629] OpenAIProvider-product
+[521 / 629] OpenAIProvider-product
+[523 / 629] OpenAIProvider
+[524 / 629] OpenAIProvider
+[525 / 629] OpenAICompatibleProvider
+[528 / 629] OpenAICompatibleProvider
+[530 / 629] OpenAICompatibleProvider
+[531 / 629] OpenAICompatibleProvider
+[532 / 629] OpenAICompatibleProvider-product
+[533 / 629] OpenAICompatibleProvider-product
+[534 / 629] OpenAICompatibleProvider
+[535 / 629] HanlinExactJSONSchema
+[538 / 632] GatewayProvider
+[539 / 643] GoogleProvider
+[540 / 654] GatewayProvider
+[541 / 654] GoogleProvider
+[553 / 654] HanlinHostContracts-product
+[555 / 665] AnthropicProvider
+[556 / 665] GoogleProvider
+[558 / 665] GoogleProvider
+[565 / 665] GoogleProvider
+[566 / 665] GoogleProvider
+[567 / 665] GoogleProvider-product
+[568 / 665] GoogleProvider-product
+[569 / 665] GoogleProvider-product
+[571 / 665] GatewayProvider
+[574 / 665] GatewayProvider
+[575 / 665] GatewayProvider
+[577 / 665] GatewayProvider
+[578 / 665] GatewayProvider
+[579 / 665] GatewayProvider
+[580 / 665] GatewayProvider
+[581 / 665] GatewayProvider
+[582 / 665] AnthropicProvider
+[584 / 665] AnthropicProvider
+[585 / 665] AnthropicProvider-product
+[586 / 665] AnthropicProvider-product
+[587 / 665] AnthropicProvider-product
+[589 / 665] AnthropicProvider
+[591 / 665] AnthropicProvider
+[592 / 665] AnthropicProvider
+[592 / 665]
+[594 / 666] AISDKProviderUtils
+[595 / 670] AISDKJSONSchema
+[598 / 670] AISDKJSONSchema
+[604 / 670] AISDKJSONSchema
+[605 / 670] SwiftAISDK
+[607 / 671] AISDKProviderUtils
+[609 / 682] SwiftAISDK
+[611 / 682] SwiftAISDK
+[618 / 682] SwiftAISDK
+[619 / 682] SwiftAISDK-product
+[620 / 682] SwiftAISDK-product
+[621 / 682] SwiftAISDK-product
+[623 / 682] SwiftAISDK
+[624 / 682] SwiftAISDK
+[624 / 682] HanlinChatCore
+[626 / 683] AISDKProviderUtils
+[628 / 695] OpenAIProvider
+[638 / 695] HanlinChatCore
+[639 / 695] HanlinChatCore
+[640 / 695] HanlinChatCore-product
+[641 / 695] HanlinChatCore-product
+[642 / 695] HanlinChatCore-product
+[644 / 695] HanlinChatCore
+[645 / 695] HanlinChatCore
+[646 / 695] HanlinChatCore
+[646 / 695] HanlinAgentCore
+[652 / 696]
+[654 / 713] GoogleProvider
+[656 / 713]
+[658 / 713]
+[660 / 713] HanlinAgentCore
+/Users/m1/builds/otz-final05-current-reader73ff-20261203/SDK73ff/Packages/HanlinAgentSDK/Sources/HanlinAgentCore/Providers/HanlinLocalTextProvider.swift:174:98: [1;33mwarning: [1;39massuming you mean 'Optional<LanguageModelV3ToolChoice>.none'; did you mean 'LanguageModelV3ToolChoice.none' instead?[0;0m
+[0;36m172 |[0;0m     static func request(_ options: LanguageModelV3CallOptions) throws -> HanlinLocalTextRequest {
+[0;36m173 |[0;0m         guard (options.tools ?? []).isEmpty,
+[0;36m174 |[0;0m               options.toolChoice == nil || options.toolChoice == .auto || options.toolChoice == .none else {
+    [0;36m|[0;0m                                                                                                 |`- [1;33mwarning: [1;39massuming you mean 'Optional<LanguageModelV3ToolChoice>.none'; did you mean 'LanguageModelV3ToolChoice.none' instead?[0;0m
+    [0;36m|[0;0m                                                                                                 |- [1;39mnote: [1;39mexplicitly specify 'Optional' to silence this warning[0;0m
+    [0;36m|[0;0m                                                                                                 `- [1;39mnote: [1;39muse 'LanguageModelV3ToolChoice.none' instead[0;0m
+[0;36m175 |[0;0m             throw HanlinHostError.unsupportedProviderCapability
+[0;36m176 |[0;0m         }
+[662 / 713] HanlinAgentCore
+[669 / 713] HanlinAgentCore
+[670 / 713] HanlinAgentCore-product
+[671 / 713] HanlinAgentCore-product
+[672 / 713] HanlinTorahTools
+[673 / 713] HanlinTorahTools
+[675 / 713] HanlinAgentCore
+[677 / 714] GoogleProvider-product
+[679 / 718] HanlinTorahTools
+[681 / 718] HanlinTorahTools
+[687 / 718] HanlinTorahTools
+[689 / 719] SwiftAISDK
+[690 / 722] OtzariaHanlinHostAdapter
+[693 / 722] OtzariaHanlinHostAdapter
+[699 / 722] OtzariaHanlinHostAdapter
+[709 / 723] OtzariaHanlinHostAdapterTests-product
+[713 / 747]
+[715 / 747]
+[716 / 747]
+[718 / 747]
+[720 / 747]
+[721 / 747]
+[723 / 747]
+[725 / 747]
+[728 / 747]
+[729 / 747]
+[731 / 747]
+[733 / 747]
+[735 / 747] OtzariaHanlinHostAdapterTests-product
+[737 / 747] OtzariaHanlinHostAdapterTests-product
+[743 / 747] AllIncludingTests
+[745 / 747] OtzariaHanlinHostAdapterTests-product
+Build complete! (154,69 secs)
+Test Suite 'Selected tests' started at 2026-12-04 01:38:38.902.
+Test Suite 'OtzariaHanlinHostAdapterTests.xctest' started at 2026-12-04 01:38:38.902.
+Test Suite 'OtzariaHanlinHostAdapterTests' started at 2026-12-04 01:38:38.902.
+Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testCurrentWorkReaderExecutesAllSixOriginalCorePorts]' started.
+Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testCurrentWorkReaderExecutesAllSixOriginalCorePorts]' passed (0.071 seconds).
+Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testCurrentWorkReaderGrantPreservesRiskAndExactOriginalScope]' started.
+Test Case '-[OtzariaHanlinHostAdapterTests.OtzariaHanlinHostAdapterTests testCurrentWorkReaderGrantPreservesRiskAndExactOriginalScope]' passed (0.044 seconds).
+Test Suite 'OtzariaHanlinHostAdapterTests' passed at 2026-12-04 01:38:39.018.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.115 (0.116) seconds
+Test Suite 'OtzariaHanlinHostAdapterTests.xctest' passed at 2026-12-04 01:38:39.018.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.115 (0.116) seconds
+Test Suite 'Selected tests' passed at 2026-12-04 01:38:39.018.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.115 (0.117) seconds

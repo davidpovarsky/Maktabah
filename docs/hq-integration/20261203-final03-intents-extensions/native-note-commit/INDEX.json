@@ -1,0 +1,28 @@
+{
+  "archiveSHA256": "d0cc1cbdba8985070af94d059a341f398c9580fa8737c9672482b790456956e9",
+  "files": {
+    "SOURCE.initial.json": "d4ce21ad4f4543adf842794aa5c6c3132b21ce4a89e7a93b1c437d10dc78863c",
+    "SOURCE.closure1.json": "ba853e7e3eb90ea9b0db64309d7bf45c59dbd30ac6bc1cf14e9f6ca0cb72138e",
+    "SOURCE.json": "50bee5a4fecb6ef6589aa04f13f86d1227b1f7e88e53e740b67d1484e3fdb5e2",
+    "PREFLIGHT.json": "dd12b21444621b9e29d0e5a9e6bd5b5c54decc532394e17631d75daf0afa125a",
+    "RESULT.json": "358446d5e93174d069e05ae8c3ecc3b296881a126669e0068c4e38eb0a2574f2",
+    "NATIVE-RESULT-closure1.json": "9ca6804de9f5e75903c94da26d9f492b30fb682c04b4181dbcd0f1fa1882b660",
+    "NATIVE-RESULT.json": "920bfa5673b084848cdb1dc44f963386db1a25ddb9c9ba65c6fe6def9857736e",
+    "core-user-mutation.log": "3d96b63e0ac507cfccdb2c468462f467885912e595a381f91e1db005c24ed808",
+    "core-user-mutation-resume.log": "92a890bd7f9e1c55fdfaa0f13d7fd5d11957b699b8dd6feffc229c4878ee8388",
+    "native-note-commit.log": "c4d690558a9c06a60cce0cb61b6935db307b5f55c5e2611c2d69a6ff92a4914c",
+    "native-note-commit-closure.log": "32edbcad008ae0411da61226516376f8f3b9c3ffcb475d0d3ebc824a05c66c22",
+    "native-note-commit-current.log": "b590639e9d10aaff2e7d21a084c1f619697a31011a34661b6cb5994bc35b1a1d"
+  },
+  "coreTests": {
+    "executed": 14,
+    "failed": 0,
+    "source": "2be4349e9a8a7e4b3db1363627afe34509fc4c00"
+  },
+  "nativeNoteGroups": {
+    "executed": 10,
+    "failed": 0,
+    "source": "11e1fa2cc7d7de61ddfdf63a994c770e6d3139ff"
+  },
+  "systemSurfaceAcceptance": "NOT_RUN"
+}

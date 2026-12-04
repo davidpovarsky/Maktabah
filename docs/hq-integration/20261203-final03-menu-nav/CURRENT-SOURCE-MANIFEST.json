@@ -1,0 +1,45 @@
+{
+  "sourceCommit": "f568b9b5de46c254c324cdceff540fc877e6d4b9",
+  "files": [
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingHost.swift",
+      "bytes": 29216,
+      "sha256": "cdb901279467e74dee056ad1e79fd073e8150dc3ea1272de318850f7e801b9fa"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "bytes": 331636,
+      "sha256": "17cff397e7b94c2f8d01c9536ed342baf24f58b3856fbe018736206be2049692"
+    },
+    {
+      "path": "Maktabah-iOSUITests/NativeRoutingAcceptanceTests.swift",
+      "bytes": 425509,
+      "sha256": "38dfac8dd9967243bb30cd71acb96951f87b21cf23eb78b8a276bc5d077d8583"
+    },
+    {
+      "path": "Source/Otzaria/UIRouting/Sources/OtzariaUIRouting/Guides/GuidedNavigation.swift",
+      "bytes": 12146,
+      "sha256": "8e02c43fe534d2f703be0539a6b910bb99759b140966c1ea560654fc41669ad4"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativePublicNavigationURLV2.swift",
+      "bytes": 4167,
+      "sha256": "6c6d461253cb3891eef0db63bdf9c09ae12ddde133f2dc2841c5ceab8e39eff5"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeRouteURL.swift",
+      "bytes": 3878,
+      "sha256": "d56a7291c8bc664ce3265f6046315f500f04267f24e685f58a8bf266aa91f84f"
+    },
+    {
+      "path": "Scripts/CI/run-faithful-ipad-matrix.py",
+      "bytes": 53127,
+      "sha256": "c805a28de4e238466f105b4979509b037c27c2aa9b8dcddc38e6fea2bc4885e6"
+    },
+    {
+      "path": "Scripts/CI/verify-faithful-xctest.py",
+      "bytes": 6009,
+      "sha256": "6a955fea0df8bb0b98ec140dc09c209608497dee7a6d83a5cfacd74bfb8298b7"
+    }
+  ]
+}
