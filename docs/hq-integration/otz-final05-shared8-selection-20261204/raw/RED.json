@@ -1,0 +1,15 @@
+{
+  "kind": "SOURCE_CONTROL_ONLY",
+  "command": [
+    "python3",
+    "/mnt/development/projects/worktrees/Maktabah-otz-final05-shared8-selection-20261204/Scripts/CI/test_runtime27_shared_settings_selection.py",
+    "SharedSettingsSelection.test_explicit_original_driver_selection_routes_shared_settings_only",
+    "-v"
+  ],
+  "exit_code": 1,
+  "duration_seconds": 0.32118638698011637,
+  "source": "5508aea8740db6a05f4e0b520a63a0b81d9646e8",
+  "test_sha256": "34d13ddb5ca0711b8cace942708bc3cf4bf3202ccd1f7781ba9e860f10935b42",
+  "log_sha256": "60d71f453cb57ea1f0db7f4f5a09f0517632eda072edd5b25207a9a03e35d5f7",
+  "native_cases_executed": 0
+}

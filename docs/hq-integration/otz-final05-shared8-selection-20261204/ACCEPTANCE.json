@@ -1,0 +1,73 @@
+{
+  "schema": "otz-final05-shared8-selection-acceptance/1",
+  "source": {
+    "sourceCommit": "49cbe560dfa8bad3e70ff9c1ecef20bb09789ecc",
+    "tree": "3fe6df43280a2db18f8a05a4410adffa305cd929",
+    "parent": "5508aea8740db6a05f4e0b520a63a0b81d9646e8",
+    "files": [
+      {
+        "path": "Scripts/CI/runtime27-debug-consumer.py",
+        "blob": "22fc9b51c8bef16871cc0d7bf853459abbaf43d6",
+        "sha256": "7a6c953852ad0819e6257fe80e836c4ac5d6166bc71d71c367337da36c8131e6"
+      },
+      {
+        "path": "Scripts/CI/runtime27-hosted-source-inputs.py",
+        "blob": "74db889f17690e7e29e4235ccb44065a4f7de98a",
+        "sha256": "fb81b6cb23415a9e45231e4fd9f9f08941303c39edfaee2997ac1ead0833c1ef"
+      },
+      {
+        "path": "Scripts/CI/test_runtime27_shared_settings_selection.py",
+        "blob": "7f40202fa53332cf982902aa16dc41455781d220",
+        "sha256": "34d13ddb5ca0711b8cace942708bc3cf4bf3202ccd1f7781ba9e860f10935b42"
+      }
+    ],
+    "publicSourceCommit": "70520c75280ee7490d79378ac8062f6e2d399179",
+    "publication": "GitHub connector reproduces exact Git tree; commit metadata differs."
+  },
+  "status": "ACTUAL_SOURCE_CONTROLS_PASS_NATIVE_NOT_RUN",
+  "red": {
+    "kind": "SOURCE_CONTROL_ONLY",
+    "command": [
+      "python3",
+      "/mnt/development/projects/worktrees/Maktabah-otz-final05-shared8-selection-20261204/Scripts/CI/test_runtime27_shared_settings_selection.py",
+      "SharedSettingsSelection.test_explicit_original_driver_selection_routes_shared_settings_only",
+      "-v"
+    ],
+    "exit_code": 1,
+    "duration_seconds": 0.32118638698011637,
+    "source": "5508aea8740db6a05f4e0b520a63a0b81d9646e8",
+    "test_sha256": "34d13ddb5ca0711b8cace942708bc3cf4bf3202ccd1f7781ba9e860f10935b42",
+    "log_sha256": "60d71f453cb57ea1f0db7f4f5a09f0517632eda072edd5b25207a9a03e35d5f7",
+    "native_cases_executed": 0
+  },
+  "green": {
+    "kind": "SOURCE_CONTROL_ONLY",
+    "command": [
+      "python3",
+      "Scripts/CI/test_runtime27_shared_settings_selection.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "duration_seconds": 2.085400670999661,
+    "log_sha256": "30be27ba6abace11fad4c13f78d0eae7b08df709aa3168204e72429cc9d01a4f",
+    "native_cases_executed": 0,
+    "inputs": {
+      "Scripts/CI/runtime27-debug-consumer.py": "7a6c953852ad0819e6257fe80e836c4ac5d6166bc71d71c367337da36c8131e6",
+      "Scripts/CI/runtime27-hosted-source-inputs.py": "fb81b6cb23415a9e45231e4fd9f9f08941303c39edfaee2997ac1ead0833c1ef",
+      "Scripts/CI/test_runtime27_shared_settings_selection.py": "34d13ddb5ca0711b8cace942708bc3cf4bf3202ccd1f7781ba9e860f10935b42"
+    }
+  },
+  "sourceControlCount": 9,
+  "nativeSharedSettingsExecuted": 0,
+  "nativeGuideExecuted": 0,
+  "rootReview": "ROOT independently read both drivers, full16340B source diff, all9 controls and original raw verifier; approved reuse-only route. Existing-receipt decoder inspection completed separately.",
+  "guideSourceTestsRepeated": 0,
+  "originalHostNativeTestsRepeated": 0,
+  "fullAppBuildsStarted": 0,
+  "historicalNative116": {
+    "cases": 9,
+    "supplementalCases": 107,
+    "changed": false,
+    "acceptanceStatusChanged": false
+  }
+}

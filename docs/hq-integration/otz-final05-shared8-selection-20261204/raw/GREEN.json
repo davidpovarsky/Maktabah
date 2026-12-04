@@ -1,0 +1,17 @@
+{
+  "kind": "SOURCE_CONTROL_ONLY",
+  "command": [
+    "python3",
+    "Scripts/CI/test_runtime27_shared_settings_selection.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 2.085400670999661,
+  "log_sha256": "30be27ba6abace11fad4c13f78d0eae7b08df709aa3168204e72429cc9d01a4f",
+  "native_cases_executed": 0,
+  "inputs": {
+    "Scripts/CI/runtime27-debug-consumer.py": "7a6c953852ad0819e6257fe80e836c4ac5d6166bc71d71c367337da36c8131e6",
+    "Scripts/CI/runtime27-hosted-source-inputs.py": "fb81b6cb23415a9e45231e4fd9f9f08941303c39edfaee2997ac1ead0833c1ef",
+    "Scripts/CI/test_runtime27_shared_settings_selection.py": "34d13ddb5ca0711b8cace942708bc3cf4bf3202ccd1f7781ba9e860f10935b42"
+  }
+}
