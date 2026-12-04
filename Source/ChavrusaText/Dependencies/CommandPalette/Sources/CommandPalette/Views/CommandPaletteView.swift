@@ -282,7 +282,8 @@ public struct CommandPaletteView: View {
     /// Remembers the command, closes the palette, then runs the command.
     private func run(_ item: CommandPaletteItem) {
         guard isActive else { return }
-        let command = item.command
+        // Metadata equality can retain a row whose action has since changed.
+        guard let command = commands.first(where: { $0.id == item.command.id }) else { return }
         recents.record(command)
         onDismiss()
         command.action()
