@@ -23,6 +23,22 @@ struct AnnotationEditorSessionKey: Hashable, Sendable {
     let accountID: String
     let spaceID: String
 
+    // These are opaque identifiers. Unicode-equivalent spellings must not
+    // cross a document or authorization boundary during an editor handoff.
+    static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.profileID == rhs.profileID
+            && lhs.documentID.utf8.elementsEqual(rhs.documentID.utf8)
+            && lhs.accountID.utf8.elementsEqual(rhs.accountID.utf8)
+            && lhs.spaceID.utf8.elementsEqual(rhs.spaceID.utf8)
+    }
+
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(profileID)
+        hasher.combine(Data(documentID.utf8))
+        hasher.combine(Data(accountID.utf8))
+        hasher.combine(Data(spaceID.utf8))
+    }
+
     init(profileID: UUID, documentID: String, accountID: String, spaceID: String) throws {
         _ = try AnnotationEditorPreferenceScope(profileID: profileID, documentID: documentID)
         guard [accountID, spaceID].allSatisfy({
