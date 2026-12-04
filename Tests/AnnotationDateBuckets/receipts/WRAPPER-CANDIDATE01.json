@@ -1,0 +1,22 @@
+{
+  "command": [
+    "nice",
+    "-n",
+    "10",
+    "python3",
+    "/Users/m1/validation/otz-completion-annotation-date-buckets-29cba681/candidate-source/Tests/AnnotationDateBuckets/run.py",
+    "--source-root",
+    "/Users/m1/validation/otz-completion-annotation-date-buckets-29cba681/candidate-source",
+    "--output-root",
+    "/Users/m1/validation/otz-completion-annotation-date-buckets-29cba681/candidate01",
+    "--phase",
+    "candidate01",
+    "--source-sha",
+    "2c56d5d9319b9a8b1102fbaee92e31e40f85be49"
+  ],
+  "started": 1796370059.055553,
+  "seconds": 5.525369167327881,
+  "returncode": 0,
+  "stdout": "{\"phase\": \"candidate01\", \"symbolExit\": 0, \"compileExit\": 0, \"runExit\": 0, \"wrapperExit\": 0, \"passed\": 53, \"failed\": 0, \"failedChecks\": [], \"manifestSHA256\": \"0f6621d8bdf1c9909a7509567daf5f5e23348d9a64de6ad7af43ef6ebf23fd7f\", \"casesSHA256\": \"11de7c391c0409f0d270362771028614ba74b713a82717ee2579f1224ba56287\"}\n",
+  "stderr": ""
+}

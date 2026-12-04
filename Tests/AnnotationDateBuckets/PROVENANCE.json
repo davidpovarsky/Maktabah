@@ -1,0 +1,113 @@
+{
+  "base": "2c56d5d9319b9a8b1102fbaee92e31e40f85be49",
+  "baseTree": "76d8e1bd65af774254b1494f6142392fce6e0806",
+  "branch": "otz/completion-annotation-date-buckets-20261204",
+  "productPath": "Source/Features/Annotations/Models/AnnotationNode.swift",
+  "preimageBlob": "aefdacf6d13ea0c13d6fde3ed0b160421006290a",
+  "postimageBlob": "fa43553ea871872429ba11ef0315f111381ae617",
+  "preimageSHA256": "1c73ff3edbc122af24050ecc088d7142c85d886547336167375bfd4d26e48392",
+  "postimageSHA256": "b7bc1fa41e936e7d2264d102381012736401b8104dd3d97202b8e2f20478b4b6",
+  "outsideMethodSHA256": "b63aae0746435b4c466ad3f7fc69a8685e43f7921f7b95287d7080aaa6aa5886",
+  "outsideMethodUnchanged": true,
+  "upstream": {
+    "repository": "bismillah-100/Maktabah",
+    "commit": "4203de5fd77beb119e5826e039be1a61325f7be0",
+    "fileBlob": "8a73444dcc02de6325c7c08b30051a7e99c8d60b",
+    "sameCompleteDateBucket": true,
+    "sameWholeFile": false,
+    "difference": "Unrelated upstream node bookId metadata is not integrated by this change."
+  },
+  "fullSourceFiles": [
+    "Source/Features/Annotations/Models/AnnotationNode.swift",
+    "Source/Features/Annotations/Models/Annotation.swift",
+    "Source/LibraryBackend/LibraryBackendModels.swift"
+  ],
+  "resource": "Source/Features/Annotations/Models/Annotation.xcstrings",
+  "extraction": null,
+  "asanaClaim": "1221158450342906",
+  "ownership": {
+    "at": "2026-12-04T07:29:24.256175+00:00",
+    "repositories": 159,
+    "clean": 150,
+    "physicallyPresent": 25,
+    "allPhysicalCopiesMatchOriginal": true,
+    "retainedExceptions": 9,
+    "cwdProcesses": 0,
+    "parentReviewed": true
+  },
+  "comparison": {
+    "sameInputPathSet": true,
+    "inputCount": 6,
+    "unchangedInputCount": 5,
+    "changedOnly": [
+      "Source/Features/Annotations/Models/AnnotationNode.swift"
+    ],
+    "sameToolchain": true,
+    "sameGeneratedSymbols": true,
+    "same53CheckNames": true,
+    "baseline": {
+      "phase": "baseline01",
+      "symbolExit": 0,
+      "compileExit": 0,
+      "runExit": 1,
+      "wrapperExit": 1,
+      "passed": 29,
+      "failed": 24,
+      "failedChecks": [
+        "past reference today",
+        "same reference day later instant",
+        "past reference yesterday",
+        "future reference today",
+        "future reference yesterday",
+        "yesterday across year boundary",
+        "today at year start",
+        "Monday week spans December January",
+        "start of cross-year Monday week",
+        "Sunday week spans December January",
+        "ISO calendar cross-year week",
+        "leap day yesterday",
+        "January final day yesterday",
+        "UTC day boundary",
+        "Jerusalem same local day",
+        "Los Angeles same local day",
+        "Tokyo different local days",
+        "UTC same instants one local day",
+        "New York 23-hour yesterday",
+        "New York 25-hour yesterday",
+        "New York late fall-back yesterday",
+        "Hebrew calendar reference today",
+        "Hebrew calendar reference yesterday",
+        "Hebrew calendar same week spans new year"
+      ],
+      "manifestSHA256": "7a0a2abec4f3baeeb329dc9948d3ae3f833441664f5e571a08d2caa4ffecfa85",
+      "casesSHA256": "254ad5e67172c8a5ac4ffaefd9e8d4bab5ff6f55b9436e62c757df0cc7ac7f0e"
+    },
+    "candidate": {
+      "phase": "candidate01",
+      "symbolExit": 0,
+      "compileExit": 0,
+      "runExit": 0,
+      "wrapperExit": 0,
+      "passed": 53,
+      "failed": 0,
+      "failedChecks": [],
+      "manifestSHA256": "0f6621d8bdf1c9909a7509567daf5f5e23348d9a64de6ad7af43ef6ebf23fd7f",
+      "casesSHA256": "11de7c391c0409f0d270362771028614ba74b713a82717ee2579f1224ba56287"
+    },
+    "wrapperExits": [
+      1,
+      0
+    ]
+  },
+  "receiptHashes": {
+    "baseline01/RESULT.json": "71b00c89fa5e591465a2910ed25de8a0415330b1e80f3dd1ef8f1acc3ecb9b69",
+    "candidate01/RESULT.json": "57e58013036bc915537efd3181a13e335acbd0ef4c5ffb30cd4f12ce4b2bea20",
+    "PAIR-COMPARISON.json": "8f30e1f2aec5f30af479265541579477514133295d607bb4b9f42d9efc689b92"
+  },
+  "scope": "Actual Foundation model and native generated symbol closure, no full tree/database/UI/SDK/App acceptance",
+  "nativeHosts": {
+    "notStarted": "Mac2; original Hanlin/Cherri active; no component process launched",
+    "executed": "Mac1; own -j1 component and cache, retained original Markdown endurance pair untouched"
+  },
+  "productDiff": "diff --git a/Source/Features/Annotations/Models/AnnotationNode.swift b/Source/Features/Annotations/Models/AnnotationNode.swift\nindex aefdacf..fa43553 100644\n--- a/Source/Features/Annotations/Models/AnnotationNode.swift\n+++ b/Source/Features/Annotations/Models/AnnotationNode.swift\n@@ -62,15 +62,14 @@ enum DateBucket: Hashable, Comparable {\n     ) -> DateBucket {\n         let date = Date(timeIntervalSince1970: TimeInterval(timestamp))\n \n-        if calendar.isDateInToday(date) {\n+        if calendar.isDate(date, inSameDayAs: now) {\n             return .today\n         }\n-        if calendar.isDateInYesterday(date) {\n+        if let yesterday = calendar.date(byAdding: .day, value: -1, to: now),\n+           calendar.isDate(date, inSameDayAs: yesterday) {\n             return .yesterday\n         }\n-        if calendar.isDate(date, equalTo: now, toGranularity: .year),\n-           calendar.isDate(date, equalTo: now, toGranularity: .weekOfYear)\n-        {\n+        if calendar.isDate(date, equalTo: now, toGranularity: .weekOfYear) {\n             return .thisWeek\n         }\n         if calendar.isDate(date, equalTo: now, toGranularity: .year),\n"
+}

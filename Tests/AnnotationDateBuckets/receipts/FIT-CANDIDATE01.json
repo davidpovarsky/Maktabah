@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-04T07:40:59.051627+00:00",
+  "blocking": [],
+  "retainedOriginalEndurance": [
+    "34699 34696    19:33:43   0.0   1200 /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test --skip-build --package-path /Users/m1/itorah-quality-lab/reports/conv-0d48488488a7441f8294a511fec3448d/sdk-markdown-macos-r1/package --scratch-path /Users/m1/itorah-quality-lab/reports/conv-0d48488488a7441f8294a511fec3448d/sdk-markdown-macos-r1/scratch --force-resolved-versions --filter QualityLabMarkdownEnduranceTests",
+    "35147 34699    19:33:12   0.0  14576 /Applications/Xcode.app/Contents/Developer/usr/bin/xctest -XCTest SwiftStreamingMarkdownTests.QualityLabMarkdownEnduranceTests/testResidentStreamingAndRelayout /Users/m1/itorah-quality-lab/reports/conv-0d48488488a7441f8294a511fec3448d/sdk-markdown-macos-r1/scratch/out/Products/Debug/SwiftStreamingMarkdownTests.xctest"
+  ],
+  "memory": "System-wide memory free percentage: 40%",
+  "disk": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk3s5   482797652 355738536  75833192    83% 4926561 758331920    1%   /System/Volumes/Data\n"
+}

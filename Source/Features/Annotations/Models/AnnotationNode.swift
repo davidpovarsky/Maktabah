@@ -62,15 +62,14 @@ enum DateBucket: Hashable, Comparable {
     ) -> DateBucket {
         let date = Date(timeIntervalSince1970: TimeInterval(timestamp))
 
-        if calendar.isDateInToday(date) {
+        if calendar.isDate(date, inSameDayAs: now) {
             return .today
         }
-        if calendar.isDateInYesterday(date) {
+        if let yesterday = calendar.date(byAdding: .day, value: -1, to: now),
+           calendar.isDate(date, inSameDayAs: yesterday) {
             return .yesterday
         }
-        if calendar.isDate(date, equalTo: now, toGranularity: .year),
-           calendar.isDate(date, equalTo: now, toGranularity: .weekOfYear)
-        {
+        if calendar.isDate(date, equalTo: now, toGranularity: .weekOfYear) {
             return .thisWeek
         }
         if calendar.isDate(date, equalTo: now, toGranularity: .year),
