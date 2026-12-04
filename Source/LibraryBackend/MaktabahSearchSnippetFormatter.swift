@@ -119,28 +119,29 @@ public enum MaktabahSearchSnippetFormatter {
             ("&nbsp;", " "),
             ("&amp;", "&")
         ]
-        for (ent, val) in entities {
-            res = res.replacingOccurrences(of: ent, with: val)
-        }
-        if let decRegex = try? NSRegularExpression(pattern: "&#([0-9]+);") {
-            let ns = res as NSString
-            let matches = decRegex.matches(in: res, range: NSRange(location: 0, length: ns.length)).reversed()
-            for m in matches {
-                let codeStr = ns.substring(with: m.range(at: 1))
-                if let code = UInt32(codeStr), let scalar = UnicodeScalar(code) {
-                    let charStr = String(Character(scalar))
-                    res = (res as NSString).replacingCharacters(in: m.range, with: charStr)
+        // Match the original input once so decoded ampersands stay literal.
+        let pattern = "&(?:quot|apos|lt|gt|nbsp|amp|#([0-9]+)|#x([0-9a-fA-F]+));"
+        if let regex = try? NSRegularExpression(pattern: pattern) {
+            let ns = text as NSString
+            let matches = regex.matches(in: text, range: NSRange(location: 0, length: ns.length)).reversed()
+            for match in matches {
+                let entity = ns.substring(with: match.range)
+                let replacement: String?
+                if let named = entities.first(where: { $0.0 == entity })?.1 {
+                    replacement = named
+                } else {
+                    let decimalRange = match.range(at: 1)
+                    let isDecimal = decimalRange.location != NSNotFound
+                    let codeRange = isDecimal ? decimalRange : match.range(at: 2)
+                    let codeStr = ns.substring(with: codeRange)
+                    if let code = UInt32(codeStr, radix: isDecimal ? 10 : 16), let scalar = UnicodeScalar(code) {
+                        replacement = String(Character(scalar))
+                    } else {
+                        replacement = nil
+                    }
                 }
-            }
-        }
-        if let hexRegex = try? NSRegularExpression(pattern: "&#x([0-9a-fA-F]+);") {
-            let ns = res as NSString
-            let matches = hexRegex.matches(in: res, range: NSRange(location: 0, length: ns.length)).reversed()
-            for m in matches {
-                let codeStr = ns.substring(with: m.range(at: 1))
-                if let code = UInt32(codeStr, radix: 16), let scalar = UnicodeScalar(code) {
-                    let charStr = String(Character(scalar))
-                    res = (res as NSString).replacingCharacters(in: m.range, with: charStr)
+                if let replacement {
+                    res = (res as NSString).replacingCharacters(in: match.range, with: replacement)
                 }
             }
         }

@@ -1,0 +1,35 @@
+{
+  "archiveSHA256": "c7599b5411f294e68fe270c474f4164b1637fcfc0c42ebd797ff44dd1f79484b",
+  "archiveBytes": 173636,
+  "rawFiles": 58,
+  "archiveMembers": 59,
+  "allRawBytesVerified": true,
+  "indexSHA256": "c9ebebb374d01d375c565807406caf55934b6fc17e725aedf6a24c8a84146507",
+  "topBySize": [
+    {
+      "path": "candidate01-FIT.json",
+      "bytes": 815176,
+      "sha256": "e3c63144e0e11ee4aaf5d20146387a3b84d184342b0d23089433b71f417e421e"
+    },
+    {
+      "path": "baseline01-FIT.json",
+      "bytes": 814494,
+      "sha256": "1d5cc08c55fefa1e4f247d231df222cb70d1da5c98d76e604a8726628b6f909a"
+    },
+    {
+      "path": "candidate01/CASES.json",
+      "bytes": 69936,
+      "sha256": "5fb6dffa6eac537e10ea4d3dcdef25e9f79f1c97f483f7db4a9b8dc98b76b95a"
+    },
+    {
+      "path": "baseline01/CASES.json",
+      "bytes": 68285,
+      "sha256": "bbbd2a3d481f733ed92288f81673668293754506330bf82ecd7a69f2574ac57b"
+    },
+    {
+      "path": "baseline01/inputs/Tests/HQ/search/MaktabahSnippetEntityTests.py",
+      "bytes": 19277,
+      "sha256": "71cc19b4c83c5b66fa4433ab78d21faeca456cd3de3025caec3ef1db110dca85"
+    }
+  ]
+}

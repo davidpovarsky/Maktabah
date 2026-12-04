@@ -1,0 +1,84 @@
+{
+  "at": "2026-12-04T17:00:06.354554+00:00",
+  "base": "d7f79404e0294968d2ffaff3143177ca6c9562b0",
+  "sources": [
+    {
+      "label": "current-formatter",
+      "path": "Source/LibraryBackend/MaktabahSearchSnippetFormatter.swift",
+      "ref": "d7f79404e0294968d2ffaff3143177ca6c9562b0",
+      "blob": "f6631839b2d3255e1e3b72f5acbbfca9a274195d",
+      "extent": "whole original file",
+      "snapshot": "/mnt/development/projects/evidence/otz-completion-snippet-entity-intake-20261204/source-snapshots/current-formatter.swift",
+      "bytes": 6543,
+      "sha256": "5451ab37151f881feef36996ac7fa052ee973d95d2e640843285cb8528ac1551",
+      "snapshot_blob": "f6631839b2d3255e1e3b72f5acbbfca9a274195d"
+    },
+    {
+      "label": "introduced-formatter",
+      "path": "Source/LibraryBackend/MaktabahSearchSnippetFormatter.swift",
+      "ref": "1af82b7b562962a42b0f2cf14c26cd7d789cefa6",
+      "blob": "bfb26b4cfbd22c747980855d595555e98c5cfd51",
+      "extent": "whole original file",
+      "snapshot": "/mnt/development/projects/evidence/otz-completion-snippet-entity-intake-20261204/source-snapshots/introduced-formatter.swift",
+      "bytes": 6269,
+      "sha256": "bf392b45f5e58fffadefa7521c2eb1430bcc373f9075d9002806273f317f9cf4",
+      "snapshot_blob": "bfb26b4cfbd22c747980855d595555e98c5cfd51"
+    },
+    {
+      "label": "current-adapter",
+      "path": "Source/LibraryBackend/MaktabahBackendAdapter.swift",
+      "ref": "d7f79404e0294968d2ffaff3143177ca6c9562b0",
+      "blob": "a9cfb46a318716dd67e225cb628f683a052b13b4",
+      "extent": "whole original file; read-only",
+      "snapshot": "/mnt/development/projects/evidence/otz-completion-snippet-entity-intake-20261204/source-snapshots/current-adapter.swift",
+      "bytes": 15008,
+      "sha256": "a28657a242218da814f5a1825f2c8ae60405ff088836fd4baefc380e0b095052",
+      "snapshot_blob": "a9cfb46a318716dd67e225cb628f683a052b13b4"
+    },
+    {
+      "label": "current-execution",
+      "path": "Source/Features/Search/ViewModel/Extensions/Search+Execution.swift",
+      "ref": "d7f79404e0294968d2ffaff3143177ca6c9562b0",
+      "blob": "1c6b30f04d90b3f883ffcfe6249de1d522d32d07",
+      "extent": "whole original file; read-only",
+      "snapshot": "/mnt/development/projects/evidence/otz-completion-snippet-entity-intake-20261204/source-snapshots/current-execution.swift",
+      "bytes": 13731,
+      "sha256": "170c63332d8c380660ba6ccf7bd5ff6e3864e1285f5bf00eedae88faafe6fa4e",
+      "snapshot_blob": "1c6b30f04d90b3f883ffcfe6249de1d522d32d07"
+    },
+    {
+      "label": "remote-hit-map",
+      "path": "Source/Sefaria/Network/SefariaRemoteStore.swift",
+      "ref": "d7f79404e0294968d2ffaff3143177ca6c9562b0",
+      "blob": "d195c398a78b20c7faa0a4d9b5bcc9fe8999831a",
+      "extent": "exact complete mapSearchHits method extracted from immutable lines550-730 response, not a full file snapshot",
+      "snapshot": "/mnt/development/projects/evidence/otz-completion-snippet-entity-intake-20261204/source-snapshots/remote-hit-map.swift",
+      "bytes": 1064,
+      "sha256": "ce6019f44ce5d38dba2477f5e8fdfb8740cf7a79e2a809285b0db8b77cba6f14",
+      "snapshot_blob": "8e4eb9dcf72f1ce09fc558519699dd1628781a66"
+    },
+    {
+      "label": "embedded-search",
+      "path": "Source/SefariaEmbedded/Adapters/SefariaEmbeddedSearchAdapter.swift",
+      "ref": "d7f79404e0294968d2ffaff3143177ca6c9562b0",
+      "blob": "40dc8879807cee72d2e0665e5330112433242a1f",
+      "extent": "whole original file; read-only",
+      "snapshot": "/mnt/development/projects/evidence/otz-completion-snippet-entity-intake-20261204/source-snapshots/embedded-search.swift",
+      "bytes": 3564,
+      "sha256": "def20c64e07ad28cc742c064039e2ce4f3552df70a348197272e1de28815031b",
+      "snapshot_blob": "40dc8879807cee72d2e0665e5330112433242a1f"
+    },
+    {
+      "label": "original-html-contract-test",
+      "path": "Vendor/SefariaNativeTests/UnifiedSearchArchitectureTests.swift",
+      "ref": "d7f79404e0294968d2ffaff3143177ca6c9562b0",
+      "blob": "f7f8910771ca9229af8b6c131e2e17191e5076f9",
+      "extent": "exact complete original testSefariaHTMLSnippetFormattingContract function; read-only, NOT executed",
+      "snapshot": "/mnt/development/projects/evidence/otz-completion-snippet-entity-intake-20261204/source-snapshots/original-html-contract-test.swift",
+      "bytes": 2457,
+      "sha256": "a08442709a6a3116ad5da7214ee0f2c1cefc710a74a6afc57a5dae97fdf54b3b",
+      "snapshot_blob": "8b86462df2f4bd726300df919b01c9afc9465000"
+    }
+  ],
+  "qualification": "Five whole files are independently blob-hashed to immutable GitHub objects; two exact original complete members have their own snapshot hashes and explicitly retain containing-file Git identity. No source or test executed."
+}
