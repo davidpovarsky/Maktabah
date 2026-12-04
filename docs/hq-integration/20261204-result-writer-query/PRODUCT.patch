@@ -1,0 +1,13 @@
+diff --git a/Source/Features/Bookmarks/macOS/ResultWriter.swift b/Source/Features/Bookmarks/macOS/ResultWriter.swift
+index 5b380ca..2382aa6 100644
+--- a/Source/Features/Bookmarks/macOS/ResultWriter.swift
++++ b/Source/Features/Bookmarks/macOS/ResultWriter.swift
+@@ -111,7 +111,7 @@ class ResultWriter: NSViewController {
+     }
+ 
+     @IBAction func saveClicked(_ sender: Any) {
+-        let query = OptionSearchVC.query
++        let query = self.query
+         if query.isEmpty { return }
+ 
+         let folderId: Int64?
