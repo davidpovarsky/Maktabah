@@ -50,7 +50,7 @@ extension UnifiedSearchSessionController {
     var filteredResults: [SearchResultItem] {
         let filter = resultKitabFilter.trimmingCharacters(in: .whitespacesAndNewlines).normalizeArabic(false)
         guard !filter.isEmpty else { return results }
-        return results.filter { $0.bookTitle.normalizeArabic(false).contains(filter) }
+        return results.filter { $0.bookTitle.normalizeArabic(false).range(of: filter, options: .caseInsensitive) != nil }
     }
 
     var loadedResultsSummary: String {
