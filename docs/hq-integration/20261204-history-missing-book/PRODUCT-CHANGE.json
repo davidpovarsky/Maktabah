@@ -1,0 +1,11 @@
+{
+  "at": 1796381850.6494534,
+  "base": "0a17860d7d27819bc0787024baf5d40d08a01c93",
+  "branch": "otz/completion-history-missing-book-20261204",
+  "path": "Source/Features/History/ViewModel/Extensions/History+Core.swift",
+  "pre_sha256": "10c4f6951433a53b0c3bdda5f08b9f980a8510d7bf361b7e941a368f0557ef22",
+  "post_sha256": "506fe3b6df53924d83793988b4be4390a75eac40882fa252ae80f341ec14a161",
+  "full_inverse": true,
+  "diff": "diff --git a/Source/Features/History/ViewModel/Extensions/History+Core.swift b/Source/Features/History/ViewModel/Extensions/History+Core.swift\nindex c4efe95..a617b13 100644\n--- a/Source/Features/History/ViewModel/Extensions/History+Core.swift\n+++ b/Source/Features/History/ViewModel/Extensions/History+Core.swift\n@@ -56,6 +56,7 @@ extension HistoryViewModel {\n             saveAndSync(entry: &entry, reloadUI: false)\n         } else {\n             addBookToHistory(bookId)\n+            guard entriesByBookId[bookId] != nil else { return }\n             updateLastContentId(contentId, for: bookId)\n         }\n     }\n",
+  "status": " M Source/Features/History/ViewModel/Extensions/History+Core.swift\n?? Tests/HQ/history/\n"
+}

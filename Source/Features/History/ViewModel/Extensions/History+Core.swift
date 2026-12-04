@@ -56,6 +56,7 @@ extension HistoryViewModel {
             saveAndSync(entry: &entry, reloadUI: false)
         } else {
             addBookToHistory(bookId)
+            guard entriesByBookId[bookId] != nil else { return }
             updateLastContentId(contentId, for: bookId)
         }
     }
