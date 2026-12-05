@@ -1,0 +1,160 @@
+{
+  "schema": "otzaria.evidence-files/1",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 5658,
+      "sha256": "ece85cb8a8d67aaad7d8335df6d9309d24c1228f9f1e3dc762707b8cd5cd8a5d"
+    },
+    {
+      "path": "STATUS.json",
+      "bytes": 3714,
+      "sha256": "aa81cb6028b77aa69776c040d22a6b00d6218f63204cf3a62df0ab2237d4ec95"
+    },
+    {
+      "path": "actual-zayit01/RESULT.json",
+      "bytes": 2243,
+      "sha256": "39d165c1663bab91327ecc1ec0b99e57d6955aae3fda931027be02bca48fd2fe"
+    },
+    {
+      "path": "actual-zayit01/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "actual-zayit01/stdout.log",
+      "bytes": 1513,
+      "sha256": "6ab8fa52d7d04e70c210649509e8defaddb2bee85ce5486e369935b109a46a78"
+    },
+    {
+      "path": "controls01/RESULT.json",
+      "bytes": 13170,
+      "sha256": "4616eaa5d41c41f6d37b862dfedebc484972288a278c76ad6c0668ceb5ba697b"
+    },
+    {
+      "path": "controls01/test-local-engine-artifacts.stderr",
+      "bytes": 2242,
+      "sha256": "071062e8ecfc6166637e27136684418bff290f33f2e1ba83613087909a457f8f"
+    },
+    {
+      "path": "controls01/test-local-engine-artifacts.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "controls01/test-runtime27-release-stages.stderr",
+      "bytes": 5274,
+      "sha256": "c9506ad350fed7c7edf148d8839b9a9d06075eafe6ddc0bf7e65d53550f271ae"
+    },
+    {
+      "path": "controls01/test-runtime27-release-stages.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "controls01/test-zayit-framework-source-closure.stderr",
+      "bytes": 3899,
+      "sha256": "053a2f4c8ea4bd5b213b752c38478f8124b574eed66dfba2127d249d42c1a92b"
+    },
+    {
+      "path": "controls01/test-zayit-framework-source-closure.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "controls01/test_hq_verified_input_cache.stderr",
+      "bytes": 111,
+      "sha256": "968452566ed3b355fc07b59189491e82f67c9e631235a4edbc87145504900dd8"
+    },
+    {
+      "path": "controls01/test_hq_verified_input_cache.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "controls02/RESULT.json",
+      "bytes": 6973,
+      "sha256": "9a306701c4e401f9eab6892c375cc7a1f8c172768cf4bf429f7360fce35ac311"
+    },
+    {
+      "path": "controls02/test-runtime27-release-stages.stderr",
+      "bytes": 4579,
+      "sha256": "5a3fbcccb91894670eaa38d94cdeb2ce57805f0364044ee9a5685b19fc1e2ef1"
+    },
+    {
+      "path": "controls02/test-runtime27-release-stages.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "controls02/test-zayit-framework-source-closure.stderr",
+      "bytes": 1248,
+      "sha256": "958416334be7cff75cce4017f8f6dcc14cbfa0b5a5e276aa49fb7d0cd51797dc"
+    },
+    {
+      "path": "controls02/test-zayit-framework-source-closure.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "producers/otz/ARCHIVE-MANIFEST.json",
+      "bytes": 314,
+      "sha256": "342cccddda0227631db8969cf8a082707c712b5042e952807c100d74ad91f69e"
+    },
+    {
+      "path": "producers/otz/FRAMEWORK.json",
+      "bytes": 1119,
+      "sha256": "49dcd33b62c5f5f74a0b9b97a0977d69144adf28764d5ca0b0306adb0d578d07"
+    },
+    {
+      "path": "producers/otz/INPUTS.json",
+      "bytes": 2658,
+      "sha256": "b0167caed76029a5fcd7f6d44a0e4717283a870da58666fa4b2175318f708eb3"
+    },
+    {
+      "path": "producers/otz/STATUS.json",
+      "bytes": 2137,
+      "sha256": "6676db03422a8e74c5dab3905e706e32286ea489173abba2a7d089ece2032381"
+    },
+    {
+      "path": "producers/otz/native-occurrence-tests.log",
+      "bytes": 15739,
+      "sha256": "d7d5f6250c51bc17b285806cccdd47d7ac015a132a65d37394713559cb7082fe"
+    },
+    {
+      "path": "producers/otz/original-framework-verify.log",
+      "bytes": 418,
+      "sha256": "2d99794eba4594692d3654e17f88ee0c4c8064b11d0dfa58f0669a03df1eb796"
+    },
+    {
+      "path": "producers/otz/original-xcframework.log",
+      "bytes": 22877,
+      "sha256": "c96799bc761724e7e5dfcd786ece4e8cb231fd15383a47149d2c1ac0239a3a6c"
+    },
+    {
+      "path": "producers/zayit/artifact-manifest.json",
+      "bytes": 15601,
+      "sha256": "b1d4ee93d3d908993f0c61f43a469a0baa9a5f0bea1d5fc2b942970cee0e7387"
+    },
+    {
+      "path": "producers/zayit/original-ios-xcframework-r3.log",
+      "bytes": 11966,
+      "sha256": "923aacca4d2014f0218ead0f230c4d825f565948cb96bfdba5b0a86fbf81c22f"
+    },
+    {
+      "path": "producers/zayit/original-swift-native-r2.log",
+      "bytes": 2117,
+      "sha256": "1f7449a43afe61f5a3701f401c6de9690fb0bab07e4d516d968c110f053e07f8"
+    },
+    {
+      "path": "producers/zayit/rust-component-tests.log",
+      "bytes": 5826,
+      "sha256": "403dd40357c8985b850182eb6b6a7b57a0006c96735627cbea8c4d8bb1dc4c36"
+    },
+    {
+      "path": "producers/zayit/verify-xcframework-r3.log",
+      "bytes": 398,
+      "sha256": "1b95a6045df1a0ef8f0b81a66d1a61b21b6d51b0591155488e2c3ef9584b5976"
+    }
+  ]
+}
