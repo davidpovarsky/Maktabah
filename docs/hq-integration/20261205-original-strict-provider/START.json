@@ -1,0 +1,22 @@
+{
+  "started_at": "2026-12-05T18:16:30.113968+00:00",
+  "pid": 14334,
+  "command": [
+    "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/otz-integration-binding-82e3b3e5",
+    "--scratch-path",
+    "/Users/m1/builds/otz-integration-binding-82e3b3e5/build/strict-provider-current-82e3b3e5/swift-scratch",
+    "--cache-path",
+    "/Users/m1/builds/otz-integration-binding-82e3b3e5/build/strict-provider-current-82e3b3e5/swiftpm-cache",
+    "--jobs",
+    "1",
+    "--triple",
+    "arm64-apple-macos26.0",
+    "--filter",
+    "strictNoFillPreservesOriginalProjectionAndIdentity",
+    "--xunit-output",
+    "/Users/m1/builds/otz-integration-binding-82e3b3e5/build/strict-provider-current-82e3b3e5/tests.xml"
+  ]
+}

@@ -1,0 +1,505 @@
+{
+  "schema": "otzaria.original-reader-source-reuse/1",
+  "source_commit": "a8671c22eeaa54d391b95893aefa41603a6e5d1b",
+  "product_freeze": "95c4e64ebbeefd2bf30fc6f3eb607d48cfb35f38",
+  "full_app_acceptance": false,
+  "entries": [
+    {
+      "component": "reader_book_annotation",
+      "original_input_receipt": "docs/hq-integration/20261205-reader-book-annotation-update/candidate01/INPUTS.json",
+      "receipt_sha256": "08b29b6b652b34d46d503490065d2ae22c603e4626e8d695c1d39681cecbf018",
+      "matched_inputs": 32,
+      "mismatches": [],
+      "replayed": false,
+      "scope": "Dedicated original saved-book annotation update component.\n\nNine complete original model/helper/coordinator files are compiled byte-exact.\nThe complete original BookAnnotationsViewModel and complete extracted Study\ncatalog retain their bodies; two reversible observations retain their original\nTask handles. Exact original parent, book-list edit/save/helper, Sheet save/\npolicy/alert/state-change, Reader update/validator, Study scope/cache/update/\nchanged/stale, errors and removingHarakat members execute in explicit receivers.\n\nThe Reader iOS conditional and Sheet iOS policy conditional are selected with\nexact inverses on macOS. This is execution of those captured original bodies,\nnot a claim that macOS activates the original compiled-out iOS branches.\n\nMemory boundaries: throwing Store and its real Combine publisher, read-only\ntree and projected-record providers, Reader reload endpoint, backend metadata,\nUIKit text/color/haptic and Sheet state/control/dismiss receivers. The private\nnotification-name endpoint uses real synchronous Foundation NotificationCenter.\nOriginal Store/Repository/plain-write guards are retained references only.\nSeven additive controls replace/remove a current memory Store row after\nthe original editor captures it, then drain the real original subscribers.\nThe original saved-record Study update helper executes verbatim; no atomic\ndatabase freshness, CloudKit operation or malformed-record projection is claimed.\nThere is no database, CloudKit, SDK editor, projection-engine, mounted UIKit/\nSwiftUI, renderer, navigation, App, or full original campaign acceptance.\n",
+      "inputs": [
+        {
+          "path": "Source/Features/Reader/iOS/iOSReaderView.swift",
+          "sha256": "21e82827702b9be37ef6d288b731b7b9aea209ed86bddff646e488703c4c2be4",
+          "git_blob": "fceee48da97172b13e4b822df41e17cdfb83fc4a",
+          "exact": true
+        },
+        {
+          "path": "Source/Features/Reader/iOS/Toolbar/iOSBookAnnotationsView.swift",
+          "sha256": "f0878d299b29ffe6590fa29e9160ae583bcf80d18a5a981250b484e6711434de",
+          "git_blob": "3f3398c3993e02b4f72d20295cac99e786460919",
+          "exact": true
+        },
+        {
+          "path": "Source/Features/Reader/ViewModel/BookAnnotationsViewModel.swift",
+          "sha256": "9e6028ee52ece87263b84b6ab86b5adcea7e6d1642573ca5f6b118ba94a1bd9b",
+          "git_blob": "ebf6d28f50a8349fc8ada1bc0e08ad3f99725e83",
+          "exact": true
+        },
+        {
+          "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Annotation.swift",
+          "sha256": "9cb5c06596b751bff69fed774768700d86f6307a6e800ec0fde8f815f37ed62a",
+          "git_blob": "9dd3f6dfb18b2f2cf6de41918cc2808ae74d462d",
+          "exact": true
+        },
+        {
+          "path": "Source/Features/Reader/iOS/iOSAnnotationEditorSheet.swift",
+          "sha256": "cdd9c5740a5bb0798f5982dd0b86a3759ac1546c47e73436e7e19922cecb0803",
+          "git_blob": "b28126300a341e908b81cb850db54b034a735a23",
+          "exact": true
+        },
+        {
+          "path": "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyAnnotationActions.swift",
+          "sha256": "f47ff98f90cf8ce59fa85074201a72a26fd79cf0cfa551e98a54573de2705ea5",
+          "git_blob": "1fa2545d9e87f9e75dcd3f13b291d69184532bb5",
+          "exact": true
+        },
+        {
+          "path": "Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeIdentity.swift",
+          "sha256": "32e9c8fcfd662c8562a1d5e0f64cbfd3bde1134651472a56d637ac4a8569760b",
+          "git_blob": "44941dc3df6d20f01da7d9392620b46c67b13605",
+          "exact": true
+        },
+        {
+          "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorModels.swift",
+          "sha256": "a23f2cacc1607ee8ffb7e76e6eab547536b3bd834d1bbbd4d4c7de871028a521",
+          "git_blob": "bdc9a85bd818725162361e13660dd1da99e3dfe2",
+          "exact": true
+        },
+        {
+          "path": "Source/Features/Annotations/Coordinator/AnnotationCoordinator.swift",
+          "sha256": "2bea43119da00e1eacae886634b9b9cb41f640874a9a210bb67339506b4791df",
+          "git_blob": "ebe6306bf2a4e4ed09f5b975a820f2972f93ee9d",
+          "exact": true
+        },
+        {
+          "path": "Source/Core/TextProcessing/String+TextCleaning.swift",
+          "sha256": "dcbe10e5674006c54848a3275a710a3f74a95d946cfb2b160ee6330c6b5f604d",
+          "git_blob": "850fd24b71185ae4c91f444ea274cbbe6fe1f16d",
+          "exact": true
+        },
+        {
+          "path": "Tests/HQ/miniapps/run_saved_note_presentation_checks.py",
+          "sha256": "71a2c02054dc60ccfa8a83bb0fba82186af6703fbf3d0bdc295912280d3679d8",
+          "git_blob": "ccc91824290837f710295dc500c70b7b88f71160",
+          "exact": true
+        },
+        {
+          "path": "Source/Features/Annotations/Models/Annotation.swift",
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7",
+          "git_blob": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+          "exact": true
+        },
+        {
+          "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+          "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+          "git_blob": "99449ab86273bbf6e9f128bf0f5e64f4bafd0821",
+          "exact": true
+        },
+        {
+          "path": "Source/Features/Library/Models/BooksData.swift",
+          "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea",
+          "git_blob": "18cf80a3bc21acd96f3d3c9053389c37ffd1c7ec",
+          "exact": true
+        },
+        {
+          "path": "Source/Core/TextProcessing/String+Arabic.swift",
+          "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9",
+          "git_blob": "ba55408aea3d36c1b181d6de05cca449d924afc5",
+          "exact": true
+        },
+        {
+          "path": "Source/Core/TextProcessing/String+ArabicDigits.swift",
+          "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363",
+          "git_blob": "5c5330f4b64a55e29a8d05ad200e1945653706d6",
+          "exact": true
+        },
+        {
+          "path": "Source/Core/TextProcessing/StringInterner.swift",
+          "sha256": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935",
+          "git_blob": "b7f691eebaa1e5f6660f55cf1c4dee3a4e64bd29",
+          "exact": true
+        },
+        {
+          "path": "Source/Core/TextProcessing/SourceTextIdentity.swift",
+          "sha256": "ae0806bded0f9f6ec44a697158a2744ed59ca25ae21394b502e11eeef91c47fb",
+          "git_blob": "1fdac52a6cf28878c6491591d63ea4a5268c0e7d",
+          "exact": true
+        },
+        {
+          "path": "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift",
+          "sha256": "735480077488a64d89e6bec8559e8dfc550a31a1769dccd0bb7a088418e27811",
+          "git_blob": "e243bf5955b3c3e0a520085100ab4429195d7917",
+          "exact": true
+        },
+        {
+          "path": "Source/ChavrusaText/Annotations/ReaderAnnotationRefreshCoordinator.swift",
+          "sha256": "4af1daa03c7ff1c5c573d205c12b800ea2dc37dcbdae9713fc4b494da7b86048",
+          "git_blob": "2177bd0565a6ab5d7d71d0786ae18af1c88955b7",
+          "exact": true
+        },
+        {
+          "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Observers.swift",
+          "sha256": "e16287ddf877493c51c39d8704111bf7e28feee6fc2b360b7a68d2bfa73217bb",
+          "git_blob": "81f3181892f432c29c391428cba3380a050854cc",
+          "exact": true
+        },
+        {
+          "path": "Source/Features/Annotations/iOS/AnnotationListView.swift",
+          "sha256": "72e02138a26222aa44297cf750341ad8b8e065b1ee3846f62161901f257b8067",
+          "git_blob": "aad927e8c62af4226ef51fd0ea5fd99a5df0cc31",
+          "exact": true
+        },
+        {
+          "path": "Source/Features/Annotations/Database/AnnotationRepository.swift",
+          "sha256": "b742fb2ed7efae06fdc62c4e2a75ad7a0cca89f1c1f412bc369ec6f9b64a1d54",
+          "git_blob": "a3362911b39972eeb08dc317df8f9361e200eb68",
+          "exact": true
+        },
+        {
+          "path": "Source/Features/Annotations/Database/AnnotationStore.swift",
+          "sha256": "ab7bf992319ce811e0b6729e8efa0982d63eab4f16eafb941430643d73afb292",
+          "git_blob": "8f3445c38848c85d99d86428d0a4055ad01374d1",
+          "exact": true
+        },
+        {
+          "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorPersistence.swift",
+          "sha256": "6292cbc042928e5d0accaa5bedcbfe441c32bf52ef8a68501af133e4a2fe1b96",
+          "git_blob": "28651b5a809fe35f9df2a6771c7fee82a996b320",
+          "exact": true
+        },
+        {
+          "path": "Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeLedger.swift",
+          "sha256": "1398b11b5d5f3793f07aa04592698e38624d1b6674473b67305ff64cfda54621",
+          "git_blob": "90a4be262ec3b9837cdbd8a0533715ca35208819",
+          "exact": true
+        },
+        {
+          "path": "Source/ChavrusaText/Annotations/Exchange/TorahAnnotationEnvelope.swift",
+          "sha256": "4907f35328791b0da7fa2dd85b75bc7b4162031e8c5067c461eef3b2e8260a29",
+          "git_blob": "30d65e436e53d7520953eba3dfa87129581a5e7c",
+          "exact": true
+        },
+        {
+          "path": "Source/Core/Database/SQLiteDatabase.swift",
+          "sha256": "f0b3cd80cebf6d0d8b48234732b21551e7422cb7c9c4b25046beb3a6e6f02171",
+          "git_blob": "7bd1fc49843361b0da4a925b4a09463440f48501",
+          "exact": true
+        },
+        {
+          "path": "PROJECT_AGENT_GUIDANCE.md",
+          "sha256": "2c693a6e13a6c878c31bb249f40a01427e74dfc9e29d912a043f4c6dda6ed1c0",
+          "git_blob": "77952126169991d431766f44b5d62ecd2567a189",
+          "exact": true
+        },
+        {
+          "path": ".gitattributes",
+          "sha256": "1f3b78f65de8389f546f2a7721ee2b7f87cad0c1fe9919405fef82b7ca8bfc6e",
+          "git_blob": "a16c1454153ceaee01dbdc7f62f1c72ada757137",
+          "exact": true
+        },
+        {
+          "path": "docs/architecture/UPSTREAM_INTEGRITY_POLICY.md",
+          "sha256": "ce022884d2a28ae5e9186d2a5cddc3f2bf2f6be5a36076240b752c39742bcd63",
+          "git_blob": "8999f5329b0045f56f280c903f40a91e500fd36b",
+          "exact": true
+        },
+        {
+          "path": "Tests/HQ/reader/ReaderBookAnnotationUpdateControls.py",
+          "sha256": "3cc5298650d27fcc590bfc9726386924e4df81434edb268fcabc490a6cf89c1b",
+          "git_blob": "e05341e9b9d85c1ffcf067788bb514e96d3c7bdc",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "component": "sefaria_exact_source",
+      "original_input_receipt": "docs/hq-integration/otz-final04-sefaria-20261203/inputs.json",
+      "receipt_sha256": "8c5d6bb6c37d9195a375493741932966da52166e9357102f061087b1de59ac5e",
+      "matched_inputs": 28,
+      "mismatches": [],
+      "replayed": false,
+      "scope": "Original Sefaria strict network-service/edition/search/cancellation methods with URLProtocol fixtures; not a mounted reader or Embedded database/UI.",
+      "inputs": [
+        {
+          "path": "Source/ChavrusaText/Localization/ChavrusaTextLocalizationResolver.swift",
+          "sha256": "929cbb3052f7ef57b9ef3d2d8827f2ef5fbb8e43c81449d4210a001cf2808a17",
+          "git_blob": "fe5593bf2c47ea70002c3debd2a36648ecc48c6b",
+          "exact": true
+        },
+        {
+          "path": "Source/ChavrusaText/Localization/TalmudHebrewAddressFormatter.swift",
+          "sha256": "8fbe763b1c4393c67c14a5b1887ac29b5531315940b5f8f6b619650647628ec2",
+          "git_blob": "da1faba53fa3f37cb85187313b53f2b0ed6af489",
+          "exact": true
+        },
+        {
+          "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+          "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+          "git_blob": "99449ab86273bbf6e9f128bf0f5e64f4bafd0821",
+          "exact": true
+        },
+        {
+          "path": "Source/LibraryBackend/LibraryBackendProtocols.swift",
+          "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d",
+          "git_blob": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+          "exact": true
+        },
+        {
+          "path": "Source/LibraryBackend/LibraryPresentationPolicy+Display.swift",
+          "sha256": "2c1fb6af7a1d28add6249bde17b52695ef138fd65860f320814ed6cc638b5384",
+          "git_blob": "59173d54ed1be62eb25e6f1100771d8b10fb7547",
+          "exact": true
+        },
+        {
+          "path": "Source/Sefaria/Cache/SefariaDiskCache.swift",
+          "sha256": "11aaa12a3b50e5121f62651408518ed5c10c826cbd1bb5ed34362df81bb3ebac",
+          "git_blob": "0b79e1e5890ae7514a7adbf956ae583246f4ad2c",
+          "exact": true
+        },
+        {
+          "path": "Source/Sefaria/Domain/SefariaModels.swift",
+          "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e",
+          "git_blob": "db3ec99fc81e6f6f1a7be24819d1d32ee06f045c",
+          "exact": true
+        },
+        {
+          "path": "Source/Sefaria/Domain/SefariaNavigationParser.swift",
+          "sha256": "c867b7384455f87e5bddec526f0f1c5bc9af4f7ec73707260df6de6c311e8a5f",
+          "git_blob": "c8bbd55bf027d0df363436a55c51142055edea84",
+          "exact": true
+        },
+        {
+          "path": "Source/Sefaria/Network/SefariaDTOs.swift",
+          "sha256": "56681f88a450d000adc56ed08db4a791e7d6efd898f277cd50c247e6885aa7f0",
+          "git_blob": "9086d75178a668702711b51e346718381a83a22b",
+          "exact": true
+        },
+        {
+          "path": "Source/Sefaria/Network/SefariaHTTPClient.swift",
+          "sha256": "7e064e33a19f032e2175c0d4658f97c23e0fd70d77bc1eabe9e535e7b3aabefd",
+          "git_blob": "0e2e6d99e014809bc4066f10da6a16f6d3a8537f",
+          "exact": true
+        },
+        {
+          "path": "Source/Sefaria/Network/SefariaNetworkConfiguration.swift",
+          "sha256": "649ee30d66557af5ee27126306bc7700e7f6f9166aabec41d6fc2960a4e11ee3",
+          "git_blob": "e275c2dba66fe7adb10920fa533b2adb349c915d",
+          "exact": true
+        },
+        {
+          "path": "Source/Sefaria/Network/SefariaRemoteStore.swift",
+          "sha256": "7c39f5f65f0addb4177799df6431153b6125500d2bed94c698ef78fc97b4558e",
+          "git_blob": "d195c398a78b20c7faa0a4d9b5bcc9fe8999831a",
+          "exact": true
+        },
+        {
+          "path": "Source/Sefaria/Offline/SefariaExportModels.swift",
+          "sha256": "2a1316aa7d0dc9a1f0bf1ee1b85d6bebe08f61ba5a867e1e8957c4adbaae2453",
+          "git_blob": "af1669b5b857b0ab28002d05f748d0e35eafdcba",
+          "exact": true
+        },
+        {
+          "path": "Tests/HQ/sefaria-exact/Package.swift",
+          "sha256": "d8c12c6868e85c6063bc01cd530fe2abffa12e1f2a05afbcd07b22cfd6a7dc32",
+          "git_blob": "38f0990edd0cf92fff3bec3b5bf350823cfe6d4f",
+          "exact": true
+        },
+        {
+          "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/ChavrusaTextLocalizationResolver.swift",
+          "sha256": "3eb5b43d464836389601ae39dd305b1c90a07acd6a698d705c8cdc6df2294f70",
+          "git_blob": "3637ac953f005448dcf91071dba1b55dcfa1fd32",
+          "exact": true
+        },
+        {
+          "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/LibraryBackendModels.swift",
+          "sha256": "9547ec0ecdcfdca7c8a124e10984b92cc49fa6e9c6ad1d1ac1806a3b8e0484ee",
+          "git_blob": "a0403dc0fca807c0a452a00d5eeaa97dd29e0d8f",
+          "exact": true
+        },
+        {
+          "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/LibraryBackendProtocols.swift",
+          "sha256": "51223fec0321e624a7064c94a444c7e7827b0337d3232237d59669624eed63ee",
+          "git_blob": "8200bbaf8713a833e0c07fa9e19f091cd843d505",
+          "exact": true
+        },
+        {
+          "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/LibraryPresentationPolicy+Display.swift",
+          "sha256": "222049c6395fb57fb8b712afd1722852308318e6e67800c78597ca7625793b6e",
+          "git_blob": "0ffaab97fc1fd16257a89f9db0788433c124b9f9",
+          "exact": true
+        },
+        {
+          "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/SefariaDTOs.swift",
+          "sha256": "edf317873b7a18daed81ef422561a4e753d17f4fa3d63164eca480a592a14de3",
+          "git_blob": "ec3c5ad37e47d675aeecae5e15c1bff3fd7fde91",
+          "exact": true
+        },
+        {
+          "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/SefariaDiskCache.swift",
+          "sha256": "01cd51faa09882a58e01abbc5ce2c014210a5ecc9630d2efa7b019149bac10ea",
+          "git_blob": "a756a2e0b477fedb2521df4e0adb5ecb83e55443",
+          "exact": true
+        },
+        {
+          "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/SefariaExportModels.swift",
+          "sha256": "e4d898157cc872334de3c01192cda2fe12a04cf38ce5d644e5b91b7c80064e78",
+          "git_blob": "c12fa436cf2464e7df2504a94b67f62e27464a0f",
+          "exact": true
+        },
+        {
+          "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/SefariaHTTPClient.swift",
+          "sha256": "a4253c9ae3e07c54b4b073c3bbe9bebdf06f6cfb3a5baf041e61b7497e5e0e8f",
+          "git_blob": "e6f4fbf7debcfd02bfb3bf8992de7a216dfc4a9c",
+          "exact": true
+        },
+        {
+          "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/SefariaModels.swift",
+          "sha256": "92314d45f33c16483fbe9316bcfe098c0d57c1d79e2771bca0cf2deb3f926617",
+          "git_blob": "09364aee873c17c8d48541b9d00d9a2be0614a59",
+          "exact": true
+        },
+        {
+          "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/SefariaNavigationParser.swift",
+          "sha256": "c67aff1b55ca2974b929c7f4d2ed3ee994ca6e0f3cee1fbc1b86cf11ee727203",
+          "git_blob": "db9b7e41c1e5a508f3007c3e1cd0980cc4a4de8b",
+          "exact": true
+        },
+        {
+          "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/SefariaNetworkConfiguration.swift",
+          "sha256": "b017b3438bc95b667aaab54589cbaa418814b194fece5f26ff05b2ffa6d26a09",
+          "git_blob": "3e4c55a732f1292912ab0d813fdbaf4c329c595b",
+          "exact": true
+        },
+        {
+          "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/SefariaRemoteStore.swift",
+          "sha256": "dbd2de4a0bb1febead8e2e71cf671ec11a0b0174036439c34430bba423587060",
+          "git_blob": "7d9962a37296537cd864430a0cbfed76d232c5fb",
+          "exact": true
+        },
+        {
+          "path": "Tests/HQ/sefaria-exact/Sources/OriginalSefariaEngine/TalmudHebrewAddressFormatter.swift",
+          "sha256": "efe283cc1b644845e9cb510f308d9b7cf776837c393a3644941e3a070e22be8f",
+          "git_blob": "24007334574baa150e291a0302558cf78ea54485",
+          "exact": true
+        },
+        {
+          "path": "Tests/HQ/sefaria-exact/Tests/OriginalSefariaEngineTests/SefariaExactSourceTests.swift",
+          "sha256": "02b31a85240e6cc0867f65e80bce8cf82877915d710fc192ed27826b14c60e35",
+          "git_blob": "43ad39135119542c807c891fbf85576a529491b1",
+          "exact": true
+        }
+      ]
+    }
+  ],
+  "strict_case_previous_to_current": {
+    "previous_commit": "a7ec5db73ae0af1233f6e02b38218c74d5ff3bf9",
+    "previous_receipt_sha256": "cf806f978e7143a6add01ee8a3653040e3e5ef4fa993bb719ded23c0c1b526f4",
+    "previous_result": {
+      "candidate_sha": "a7ec5db73ae0af1233f6e02b38218c74d5ff3bf9",
+      "candidate_tree": "4719c06a7d1c659640cf76ba437df3e1971ce86f",
+      "kit_sha": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+      "kit_tree": "b077537bdf3514e1c3a89165688e0b9006715d95",
+      "host": "scaleway-mac",
+      "scope": "Single original strict-no-fill provider/reader test; no installed corpus, native-iOS Zayit binary, UI, full app, signing or three-host acceptance",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+        "test",
+        "--package-path",
+        "/Users/m1/builds/otz-final04-inspector-a7ec5db7-20261203/Maktabah",
+        "--scratch-path",
+        "/Users/m1/builds/otz-final04-inspector-a7ec5db7-20261203/swift-scratch",
+        "--cache-path",
+        "/Users/m1/Library/Caches/org.swift.swiftpm",
+        "--jobs",
+        "1",
+        "--triple",
+        "arm64-apple-macos26.0",
+        "--filter",
+        "strictNoFillPreservesOriginalProjectionAndIdentity",
+        "--xunit-output",
+        "/Users/m1/builds/otz-final04-inspector-a7ec5db7-20261203/swift-r2-tests.xml"
+      ],
+      "source_count": 26,
+      "kit_input_count": 48,
+      "plan": {
+        "workspace": "/Users/m1/builds/otz-final04-inspector-a7ec5db7-20261203",
+        "workspace_lock_key": "b19d84011755699c9f60b6b0.workspace.lock",
+        "project": "Maktabah-Otzaria",
+        "profile": "swift-component",
+        "job_key": "fa577924cc11a925b96ec48f",
+        "package_key": "1f43ed61d21aac711502d940",
+        "derived": "/Users/m1/caches/managed/derived/fa577924cc11a925b96ec48f",
+        "sources": "/Users/m1/caches/managed/sources/fa577924cc11a925b96ec48f",
+        "packages": "/Users/m1/caches/managed/packages/1f43ed61d21aac711502d940"
+      },
+      "free_bytes_before": 13455400960,
+      "incremental_estimate_bytes": 1073741824,
+      "peer_growth_bytes": 2147483648,
+      "os_margin_bytes": 2147483648,
+      "started_utc": "2026-12-03T20:51:53.788373+00:00",
+      "retained_attempt1": "native-result.json / native.log: local package identity collision, zero methods executed; no source correction",
+      "exit_code": 0,
+      "duration_seconds": 35.979,
+      "closed_utc": "2026-12-03T20:52:29.768328+00:00",
+      "source_inputs_unchanged": true,
+      "kit_inputs_unchanged": true,
+      "free_bytes_after": 13465214976,
+      "tests": [
+        {
+          "name": "strictNoFillPreservesOriginalProjectionAndIdentity()",
+          "class": "OtzariaSharedCorpusTests.OtzariaSharedCorpusTests",
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ],
+      "artifacts": {
+        "workspace-plan.json": "b3cc7dfdd39b64cca84bd19df0e52aaed8c2043cecf29e95bdb6f26cb236f63c",
+        "native-r2.log": "3bb8a77a7523785916b32cad60ed8f930df9b4ae4ef509b687f2d52a92a3cbc5",
+        "staging-correction.json": "0f44de542bcc52cc0ecbfe8bfecf9be42f3ed4e394edcce8be34905968006552",
+        "native.log": "e128f7ece2152bde49fedde97f1ceef12290496088948f3dc484ed3387d3f47c",
+        "native-result.json": "5dc7c949fc803aeec2d6219d09d7424f542b04556f48881f51f9dfd514a942b2",
+        "swift-r2-tests-swift-testing.xml": "7ca4b8bbf9b7222d22fb29f77f718b91e7253c1819d4fe763046485e918f175f",
+        "STRICT-NO-FILL-INPUTS.json": "cf806f978e7143a6add01ee8a3653040e3e5ef4fa993bb719ded23c0c1b526f4"
+      },
+      "resolved": {
+        "originHash": "ffed527b46eae37d0313067af212429fc72bd322da388aab7ef36324f8e618ba",
+        "pins": [
+          {
+            "identity": "zstd",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/facebook/zstd.git",
+            "state": {
+              "revision": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+              "version": "1.5.7"
+            }
+          }
+        ],
+        "version": 3
+      },
+      "result": "PASS"
+    },
+    "changed_previous_inputs": [
+      {
+        "path": "Package.swift",
+        "previous": "ffed527b46eae37d0313067af212429fc72bd322da388aab7ef36324f8e618ba",
+        "current": "bf1cddbc04fa4e1b803ab22c15be52fc4db805424f18910b29589ca303ab152b"
+      },
+      {
+        "path": "Source/Otzaria/Core/OtzariaSQLiteStatement.swift",
+        "previous": "c7f9baa8540c0940e93cafc3e487b0427ea9740bd738d350c4e1590e0b455307",
+        "current": "20ba3b7900f3118f3986436d00b75b2a6d09b3439f6f0ef94f63638075d9746d"
+      },
+      {
+        "path": "Source/Otzaria/Core/String+OtzariaText.swift",
+        "previous": "f751ac5b16bac42d3a937ab8b40d7fc0b6876b55182934eaae6fbf146b00fda1",
+        "current": "47f4e35dedab7f2ac5e6a761fe40c3bb0aac8fcd07310c24fdb81ffa0f0bda0d"
+      },
+      {
+        "path": "Vendor/ZayitSearchPort/Swift/ZayitSearchRepository.swift",
+        "previous": "758c535ad2c1fe09807e6ebdbf701730036b02760118c306c881e014ecfc9dd0",
+        "current": "3d1906a6310a6cfd6316e471df36a1cfe2a350f4e7791b3d940284741c553e0c"
+      }
+    ],
+    "added_current_inputs": [
+      "Source/Otzaria/Storage/ITorahAppGroupIdentifiers.swift"
+    ],
+    "decision": "Execute unchanged original strictNoFill test once on actual current graph."
+  }
+}

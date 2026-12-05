@@ -1,0 +1,92 @@
+Fetching https://github.com/facebook/zstd.git
+[1/89603] Fetching zstd
+Fetched https://github.com/facebook/zstd.git (3.48s)
+Computing version for https://github.com/facebook/zstd.git
+Computed https://github.com/facebook/zstd.git at 1.5.7 (4.08s)
+Creating working copy for https://github.com/facebook/zstd.git
+Working copy of https://github.com/facebook/zstd.git resolved at 1.5.7
+Building for debugging...
+[Constructing description]
+[Planning deferred tasks]
+[12 / 171]
+[55 / 171] libzstd
+[61 / 182]
+[65 / 182]
+[70 / 182]
+[74 / 182] libzstd
+[76 / 182] libzstd
+[77 / 182] libzstd
+[78 / 182] libzstd
+[80 / 182] libzstd
+[82 / 182] libzstd
+[85 / 182] libzstd
+[90 / 182] libzstd
+[93 / 182] libzstd
+[99 / 182] libzstd
+[105 / 182] libzstd
+[112 / 182] libzstd
+[117 / 182] libzstd
+[121 / 182] libzstd
+[127 / 183] libzstd
+[130 / 233]
+[132 / 233]
+[135 / 233]
+[136 / 233]
+[137 / 233]
+[139 / 233]
+[143 / 233]
+[146 / 233]
+[147 / 233]
+[150 / 233]
+[151 / 233]
+[154 / 233]
+[157 / 233]
+[158 / 233]
+[160 / 233]
+[161 / 233] libzstd
+[162 / 233]
+[163 / 233] libzstd-product
+[166 / 233]
+[168 / 233] TorahInspectorCore
+[170 / 233] TorahInspectorCore
+[176 / 233] TorahInspectorCore
+[177 / 233] TorahInspectorCore-product
+[178 / 233] TorahInspectorCore-product
+[179 / 233] TorahInspectorCore-product
+[181 / 233] TorahInspectorCore
+[183 / 233] TorahInspectorCore
+[183 / 233] OtzariaSharedCorpus
+[186 / 234]
+[189 / 246] OtzariaSharedCorpus
+[197 / 246] OtzariaSharedCorpus
+[198 / 246] OtzariaSharedZayit
+[199 / 246] OtzariaSharedZayit
+[201 / 246] OtzariaSharedCorpus
+[202 / 246] OtzariaSharedCorpus
+[203 / 246] OtzariaSharedCorpus
+[204 / 246] OtzariaSharedCorpus
+[207 / 246] OtzariaSharedCorpusTests-product
+[209 / 247]
+[211 / 253] OtzariaSharedZayit
+[214 / 253] OtzariaSharedZayit
+[219 / 253] OtzariaSharedZayit
+[220 / 253] OtzariaSharedZayitTests-product
+[227 / 253]
+[229 / 254]
+[230 / 259]
+[233 / 259] OtzariaSharedCorpusTests-product
+[239 / 259] OtzariaSharedCorpusTests-product
+[241 / 259] OtzariaSharedCorpus-product
+[246 / 260] OtzariaSharedCorpusTests-product
+[248 / 263] OtzariaSharedZayitTests-product
+[250 / 263] OtzariaSharedZayitTests-product
+[256 / 263] AllIncludingTests
+Build complete! (22,26 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Original Otzaria reader export" started.
+◇ Test "Strict no-fill projection keeps original row bytes and exact source admission" started.
+✔ Test "Strict no-fill projection keeps original row bytes and exact source admission" passed after 0.083 seconds.
+✔ Suite "Original Otzaria reader export" passed after 0.084 seconds.
+✔ Test run with 1 test in 1 suite passed after 0.084 seconds.
