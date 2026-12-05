@@ -1,0 +1,20 @@
+Build complete! (164,53 secs)
+Test Suite 'Selected tests' started at 2026-12-05 18:14:21.140.
+Test Suite 'OtzariaHanlinConversationStoreTests.xctest' started at 2026-12-05 18:14:21.141.
+Test Suite 'OtzariaHanlinTurnStopTests' started at 2026-12-05 18:14:21.141.
+Test Case '-[OtzariaHanlinConversationStoreTests.OtzariaHanlinTurnStopTests testExplicitCloseDuringStopStillInvalidatesTheOriginalSession]' started.
+Test Case '-[OtzariaHanlinConversationStoreTests.OtzariaHanlinTurnStopTests testExplicitCloseDuringStopStillInvalidatesTheOriginalSession]' passed (0.016 seconds).
+Test Case '-[OtzariaHanlinConversationStoreTests.OtzariaHanlinTurnStopTests testStopJoinsOneOriginalWorkerAndRejectsEarlyNextTurn]' started.
+Test Case '-[OtzariaHanlinConversationStoreTests.OtzariaHanlinTurnStopTests testStopJoinsOneOriginalWorkerAndRejectsEarlyNextTurn]' passed (0.005 seconds).
+Test Case '-[OtzariaHanlinConversationStoreTests.OtzariaHanlinTurnStopTests testStopPreservesUUIDAndRejectsLateOldStream]' started.
+Test Case '-[OtzariaHanlinConversationStoreTests.OtzariaHanlinTurnStopTests testStopPreservesUUIDAndRejectsLateOldStream]' passed (0.009 seconds).
+Test Case '-[OtzariaHanlinConversationStoreTests.OtzariaHanlinTurnStopTests testStopRetainsAdmissionUntilTheOriginalHostJoinFinishes]' started.
+Test Case '-[OtzariaHanlinConversationStoreTests.OtzariaHanlinTurnStopTests testStopRetainsAdmissionUntilTheOriginalHostJoinFinishes]' passed (0.004 seconds).
+Test Case '-[OtzariaHanlinConversationStoreTests.OtzariaHanlinTurnStopTests testUncertainOriginalReceiptRetainsTheFailedStop]' started.
+Test Case '-[OtzariaHanlinConversationStoreTests.OtzariaHanlinTurnStopTests testUncertainOriginalReceiptRetainsTheFailedStop]' passed (0.005 seconds).
+Test Suite 'OtzariaHanlinTurnStopTests' passed at 2026-12-05 18:14:21.179.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.038 (0.039) seconds
+Test Suite 'OtzariaHanlinConversationStoreTests.xctest' passed at 2026-12-05 18:14:21.180.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.038 (0.039) seconds
+Test Suite 'Selected tests' passed at 2026-12-05 18:14:21.180.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.038 (0.040) seconds

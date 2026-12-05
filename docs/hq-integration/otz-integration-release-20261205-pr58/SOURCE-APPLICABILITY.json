@@ -1,0 +1,33 @@
+{
+  "schema": "otz-integration-pr58-original-stop5/1",
+  "recorded_at": "2026-12-05T17:15:34.180789+00:00",
+  "status": "PASS_ACTUAL_ORIGINAL_TURN_STOP",
+  "component_only": true,
+  "application_acceptance": false,
+  "source_sha": "23be8fa109855b2c65bdd5ac48f3f6752a284b95",
+  "sdk_sha": "3aeb0fd6fbe13fe101665626a38efb8191318c16",
+  "source_unchanged": true,
+  "input_rows": 709,
+  "passed": [
+    "testExplicitCloseDuringStopStillInvalidatesTheOriginalSession",
+    "testStopJoinsOneOriginalWorkerAndRejectsEarlyNextTurn",
+    "testStopPreservesUUIDAndRejectsLateOldStream",
+    "testStopRetainsAdmissionUntilTheOriginalHostJoinFinishes",
+    "testUncertainOriginalReceiptRetainsTheFailedStop"
+  ],
+  "swift_process_exit_code": 0,
+  "result_sha256": "e00456bed7a1d3a7c1ab0dfdfbd9bf1d0a8e713bc3d5d55932ea5d06a78fc2d9",
+  "green_log_sha256": "85101e3811120faa856de02f64c8844a3a06a2c51f46d7ad4d2641bbfcce1789",
+  "prior_red_log_sha256": "e50535803a15ad05be1d37420f2d5ba10a868e8eaf92467ca61cdf455dad9de0",
+  "prior_red_scope": "Raw executed1method2expectedfailedassertions; producer process exit unknown after prior launcher timeout; old wrapper misclassification preserved",
+  "warnings": {
+    "total": 2899,
+    "stale_path": 2881,
+    "other_unique_count": 17,
+    "runner_occurrence_count": 2901
+  },
+  "current_integration_head": "ec841dbebe77aecbe44b58a64f5522afae84c14b",
+  "current_pr_apply_check_exit": 0,
+  "current_pr_apply_check_stderr": "",
+  "boundary": "Complete downstream reusable Stop declaration with full unchanged original AgentSDK/Platform packages and original provider/host/store fixtures. Actual cancellation, native-worker test barrier and canonical receipt behavior only. Legacy RED executes the exact prior consumer cancellation action, not the whole iOS owner. No UIKit, UI navigation, remote provider, unified SDK ABI or full-app typecheck proof."
+}

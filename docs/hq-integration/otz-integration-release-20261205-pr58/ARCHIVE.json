@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "at": "2026-12-05T17:16:35.218908+00:00",
+  "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "status": "VERIFIED_OFFLOAD_OK",
+  "source": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/PR58-original-stop5-evidence-20261205.tar.gz",
+  "remote": "dev_archive_crypt:evidence/otz-integration-release-82e3b3e5/pr58-original-stop5-20261205.tar.gz/PR58-original-stop5-evidence-20261205.tar.gz",
+  "bytes": 307732,
+  "sha256": "9590c2f57caae9639f81403d04aeef67d1beca21825fe45055c7e374fa4692e3",
+  "local_deleted": false
+}
