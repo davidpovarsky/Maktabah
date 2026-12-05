@@ -1,0 +1,14 @@
+test_actual_original_swift_declarations_are_required (__main__.SharedSettingsSelection.test_actual_original_swift_declarations_are_required) ... ok
+test_changed_raw_native_receipt_is_rejected (__main__.SharedSettingsSelection.test_changed_raw_native_receipt_is_rejected) ... ok
+test_default_does_not_execute_any_supplement (__main__.SharedSettingsSelection.test_default_does_not_execute_any_supplement) ... ok
+test_explicit_original_driver_selection_routes_shared_settings_only (__main__.SharedSettingsSelection.test_explicit_original_driver_selection_routes_shared_settings_only) ... ok
+test_explicit_selection_uses_original_test_and_raw_zero_skip_verifier (__main__.SharedSettingsSelection.test_explicit_selection_uses_original_test_and_raw_zero_skip_verifier) ... ok
+test_missing_or_additional_executed_cases_are_rejected (__main__.SharedSettingsSelection.test_missing_or_additional_executed_cases_are_rejected) ... ok
+test_other_operations_cannot_borrow_shared_settings_selection (__main__.SharedSettingsSelection.test_other_operations_cannot_borrow_shared_settings_selection) ... ok
+test_same_compiled_bundle_reuse_is_bound_without_requiring_menu_replay (__main__.SharedSettingsSelection.test_same_compiled_bundle_reuse_is_bound_without_requiring_menu_replay) ... ok
+test_skipped_original_native_case_is_rejected (__main__.SharedSettingsSelection.test_skipped_original_native_case_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.731s
+
+OK

@@ -1,0 +1,64 @@
+{
+  "scope": "SOURCE PLAN ONLY; NO PROFILE GRANT",
+  "candidate": "93f21d647c6529fef0a1d8e67c1e2d1586eb11bd",
+  "plan": {
+    "mainBundleIdentifier": "com.davidpovarsky.chavrusatext",
+    "manifestSHA256": "0e98c691bff642e0b119cea95285bb3fa92d825275b2efc4efb80059344a5c72",
+    "schemaVersion": 1,
+    "sourceRoot": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer",
+    "targets": [
+      {
+        "bundleIdentifier": "com.davidpovarsky.chavrusatext.SystemIntents",
+        "entitlements": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
+        "entitlementsSHA256": "12e8abd8c0cd7b8412775f6c97e8b8324526a496cefdc9ff37904e719de8720f",
+        "groups": [
+          "group.com.davidpovarsky.chavrusatext",
+          "group.com.davidpovarsky.itorah",
+          "group.com.itorah.shared"
+        ],
+        "kind": "extensionkit-extension",
+        "name": "MaktabahSystemIntents",
+        "profileVariable": "MAKTABAH_INTENTS_PROFILE_SPECIFIER"
+      },
+      {
+        "bundleIdentifier": "com.davidpovarsky.chavrusatext.Action",
+        "entitlements": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
+        "entitlementsSHA256": "12e8abd8c0cd7b8412775f6c97e8b8324526a496cefdc9ff37904e719de8720f",
+        "groups": [
+          "group.com.davidpovarsky.chavrusatext",
+          "group.com.davidpovarsky.itorah",
+          "group.com.itorah.shared"
+        ],
+        "kind": "app-extension",
+        "name": "MaktabahAction",
+        "profileVariable": "MAKTABAH_ACTION_PROFILE_SPECIFIER"
+      },
+      {
+        "bundleIdentifier": "com.davidpovarsky.chavrusatext.SpotlightPreview",
+        "entitlements": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
+        "entitlementsSHA256": "12e8abd8c0cd7b8412775f6c97e8b8324526a496cefdc9ff37904e719de8720f",
+        "groups": [
+          "group.com.davidpovarsky.chavrusatext",
+          "group.com.davidpovarsky.itorah",
+          "group.com.itorah.shared"
+        ],
+        "kind": "app-extension",
+        "name": "MaktabahSpotlightPreview",
+        "profileVariable": "MAKTABAH_SPOTLIGHT_PREVIEW_PROFILE_SPECIFIER"
+      },
+      {
+        "bundleIdentifier": "com.davidpovarsky.chavrusatext.Share",
+        "entitlements": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
+        "entitlementsSHA256": "12e8abd8c0cd7b8412775f6c97e8b8324526a496cefdc9ff37904e719de8720f",
+        "groups": [
+          "group.com.davidpovarsky.chavrusatext",
+          "group.com.davidpovarsky.itorah",
+          "group.com.itorah.shared"
+        ],
+        "kind": "app-extension",
+        "name": "MaktabahShare",
+        "profileVariable": "MAKTABAH_SHARE_PROFILE_SPECIFIER"
+      }
+    ]
+  }
+}

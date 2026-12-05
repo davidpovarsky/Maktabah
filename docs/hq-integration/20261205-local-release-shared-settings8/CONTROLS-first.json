@@ -1,0 +1,20 @@
+[
+  {
+    "name": "test_runtime27_shared_settings_local_release.py",
+    "exitCode": 0,
+    "seconds": 0.973849541,
+    "logSHA256": "9e92ffcb6bc4c01ae52ea0d3e367aed6751ae598f7912e56dde33f2ee839bee5"
+  },
+  {
+    "name": "test_runtime27_shared_settings_selection.py",
+    "exitCode": 1,
+    "seconds": 0.7987925419999999,
+    "logSHA256": "8cb67eb6ebeb090d2bef4d87c424499e1637e58e903d942d552f37e2fe0127bc"
+  },
+  {
+    "name": "test-runtime27-local-release.py",
+    "exitCode": 1,
+    "seconds": 0.648867291,
+    "logSHA256": "b12ad1fc88fab946b599c1b2fe2adfd7fab3cfde5925776d82932247e13c458f"
+  }
+]

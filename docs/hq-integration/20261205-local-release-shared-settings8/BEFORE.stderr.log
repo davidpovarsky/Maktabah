@@ -1,0 +1,16 @@
+usage: Run the real app-hosted menu cases and original Embedded source capture.
+
+This fills the existing R27 input dependency before its exact-products handoff.
+The original UI cohorts retain every case and both separate UI oracles;
+the two new saved-position UI cases are additionally required by the manifest.
+
+       [-h] [--debug-admission DEBUG_ADMISSION] [--shared-settings]
+       [--build-hosted-only] [--core-bridge]
+       [--core-bridge-preparation CORE_BRIDGE_PREPARATION]
+       [--core-bridge-preparation-sha256 CORE_BRIDGE_PREPARATION_SHA256]
+Run the real app-hosted menu cases and original Embedded source capture.
+
+This fills the existing R27 input dependency before its exact-products handoff.
+The original UI cohorts retain every case and both separate UI oracles;
+the two new saved-position UI cases are additionally required by the manifest.
+: error: unrecognized arguments: --include-shared-settings
