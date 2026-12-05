@@ -1,0 +1,11 @@
+{
+  "application_contract": "package-graph-sdk15-v1",
+  "binding_status": "PENDING_ORIGINAL_PUBLISHED_NATIVE_COHORT",
+  "native_acceptance": "NOT_CLAIMED",
+  "native_qualified": false,
+  "prior_review": {
+    "manifest": "Scripts/CI/reviewed-integration-release-vendor.inputs.json",
+    "sha256": "1ae26528beb123a65f7874d11d254d24632ad656c250a15cc90707cfad922f6c"
+  },
+  "schema": "otzaria.reviewed-selected15-vendor-source/1"
+}

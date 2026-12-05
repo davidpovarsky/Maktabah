@@ -89,17 +89,16 @@ def application_selection(root, config, api):
     gate['verify_shape'](value)
     require(value['application_source_sha'] == config.get('application_source_sha'),
             'Original application selection has a different source binding')
-    composed = gate['composed_vendor_module']()
     reviewed = value.get('reviewed_vendor_source')
-    review = composed['load_application_review'](root, reviewed, gate)
-    application = review['application']
-    selection = composed['application_contract_selection'](application, gate)
+    selected_review = gate['application_review_selection'](root, reviewed)
+    application = selected_review['application']
+    selection = selected_review['selection']
     verifier = application['verifier']
     require(verifier['path'] == 'Scripts/CI/hanlin_application_source.py'
             and hashlib.sha256(before[verifier['path']]).hexdigest() == verifier['sha256'],
             'Original application verifier differs from its authenticated review')
     managed = runpy.run_path(str(root / verifier['path']))
-    path = managed['CONTRACT'] if selection == 'source-v1' else managed['GRAPH_CONTRACT']
+    path = managed[selected_review['contract_key']]
     contract, body = managed['selected_application_contract'](root, selection)
     require(application['contract']['path'] == path
             and hashlib.sha256(body).hexdigest() == application['contract']['sha256']

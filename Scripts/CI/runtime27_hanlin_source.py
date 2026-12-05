@@ -23,6 +23,7 @@ APPLICATION_IMPLEMENTATIONS = (
 APPLICATION_SCHEMAS = {
     "source-v1": "maktabah-hanlin-original-application-source-v1",
     "package-graph-v1": "maktabah-hanlin-original-application-package-graph-v1",
+    "package-graph-sdk15-v1": "maktabah-hanlin-original-application-package-graph-v1",
 }
 
 
@@ -95,23 +96,16 @@ def verify_application_source(root, config):
             and re.fullmatch(r"[a-f0-9]{40}", config["application_source_sha"])
             and vendor.get("application_source_sha") == config["application_source_sha"],
             "Missing authenticated application Vendor source admission")
-    composed = binding["composed_vendor_module"]()
-    if vendor.get("manifest") == "Scripts/CI/reviewed-integration-release-vendor.inputs.json":
-        successor = binding["integration_release_vendor_module"]()
-        review, _ = successor["load_review"](root, {
-            "manifest": vendor.get("manifest"),
-            "sha256": vendor.get("manifest_sha256")}, binding, composed)
-    else:
-        review = composed["load_application_review"](root, {
-            "manifest": vendor.get("manifest"), "sha256": vendor.get("manifest_sha256")}, binding)
-    application = review["application"]
-    selection = composed["application_contract_selection"](application, binding)
+    selected_review = binding["application_review_selection"](root, {
+        "manifest": vendor.get("manifest"), "sha256": vendor.get("manifest_sha256")})
+    application = selected_review["application"]
+    selection = selected_review["selection"]
     verifier = application["verifier"]
     require(verifier["path"] == "Scripts/CI/hanlin_application_source.py"
             and hashlib.sha256(before[verifier["path"]]).hexdigest() == verifier["sha256"],
             "Original application verifier differs from its reviewed binding")
     original = runpy.run_path(str(root / verifier["path"]))
-    contract_path = original["CONTRACT"] if selection == "source-v1" else original["GRAPH_CONTRACT"]
+    contract_path = original[selected_review["contract_key"]]
     require(application["contract"]["path"] == contract_path,
             "Application contract path differs from its reviewed selection")
     contract, raw = original["selected_application_contract"](root, selection)

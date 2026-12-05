@@ -335,18 +335,10 @@ def prepare_original_hanlin(config, report, *, verify_only=False, audit_context=
                     and vendor.get("application_source_sha") == config["application_source_sha"],
                     "HQ application review differs from its authenticated source preflight")
             binding = runpy.run_path(str(ROOT / "Scripts/CI/final_integration_source.py"))
-            composed = binding["composed_vendor_module"]()
-            if vendor.get("manifest") == "Scripts/CI/reviewed-integration-release-vendor.inputs.json":
-                successor = binding["integration_release_vendor_module"]()
-                review, _ = successor["load_review"](ROOT, {
-                    "manifest": vendor.get("manifest"),
-                    "sha256": vendor.get("manifest_sha256")}, binding, composed)
-            else:
-                review = composed["load_application_review"](ROOT, {
-                    "manifest": vendor.get("manifest"),
-                    "sha256": vendor.get("manifest_sha256")}, binding)
-            reviewed_application = review["application"]
-            selection = composed["application_contract_selection"](reviewed_application, binding)
+            selected_review = binding["application_review_selection"](ROOT, {
+                "manifest": vendor.get("manifest"), "sha256": vendor.get("manifest_sha256")})
+            reviewed_application = selected_review["application"]
+            selection = selected_review["selection"]
             verifier = reviewed_application["verifier"]
             require(verifier["path"] == "Scripts/CI/hanlin_application_source.py"
                     and hashlib.sha256(binding["committed_bytes"](
@@ -354,7 +346,7 @@ def prepare_original_hanlin(config, report, *, verify_only=False, audit_context=
                     "HQ original application verifier differs from its reviewed binding")
         application = runpy.run_path(str(ROOT / "Scripts/CI/hanlin_application_source.py"))
         if reviewed_application is not None:
-            selected_path = application["CONTRACT"] if selection == "source-v1" else application["GRAPH_CONTRACT"]
+            selected_path = application[selected_review["contract_key"]]
             require(reviewed_application["contract"]["path"] == selected_path,
                     "HQ application contract path differs from its reviewed selection")
         contract, contract_raw = application["selected_application_contract"](ROOT, selection)
