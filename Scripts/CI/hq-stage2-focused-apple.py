@@ -328,9 +328,15 @@ def prepare_original_hanlin(config, report, *, verify_only=False, audit_context=
                     "HQ application review differs from its authenticated source preflight")
             binding = runpy.run_path(str(ROOT / "Scripts/CI/final_integration_source.py"))
             composed = binding["composed_vendor_module"]()
-            review = composed["load_application_review"](ROOT, {
-                "manifest": vendor.get("manifest"),
-                "sha256": vendor.get("manifest_sha256")}, binding)
+            if vendor.get("manifest") == "Scripts/CI/reviewed-integration-release-vendor.inputs.json":
+                successor = binding["integration_release_vendor_module"]()
+                review, _ = successor["load_review"](ROOT, {
+                    "manifest": vendor.get("manifest"),
+                    "sha256": vendor.get("manifest_sha256")}, binding, composed)
+            else:
+                review = composed["load_application_review"](ROOT, {
+                    "manifest": vendor.get("manifest"),
+                    "sha256": vendor.get("manifest_sha256")}, binding)
             reviewed_application = review["application"]
             selection = composed["application_contract_selection"](reviewed_application, binding)
             verifier = reviewed_application["verifier"]
