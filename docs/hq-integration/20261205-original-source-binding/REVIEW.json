@@ -1,0 +1,3875 @@
+{
+  "application_source_sha": "4fe965df9d72bf5b0843084a26c47c7b6c2f6833",
+  "application_trees": {
+    "Maktabah-iOSUITests": "ccc38a5eb677a17f2f945ea2e24db48acc39428e",
+    "Maktabah.xcodeproj": "9de26f7e2801c3c0a0a31ef9934e3d98408f6a28",
+    "Source": "d5c00bd2d3facc7b89312532aa3298d320dee6b3",
+    "Vendor": "fa455e014acb93f6ce5b2b5ea52417a77bfa3c29"
+  },
+  "build_input_updates": {},
+  "native_test_tree": "bb8420e67326bad074ed81c3b68e58322a13f976",
+  "new_components": {
+    "integration_release_20261205_003ee502faf7": "003ee502faf70c894b0d151ec87c5c35a85d2f15",
+    "integration_release_20261205_03cdb96d3c8d": "03cdb96d3c8d84e0bc32965b0483b2f94fd9a1d2",
+    "integration_release_20261205_05a7e80f3e38": "05a7e80f3e386f15d063ed3e934b93186bbf4558",
+    "integration_release_20261205_080f1e5e0edc": "080f1e5e0edc677f6f86f66242744a6c254c7c64",
+    "integration_release_20261205_0961b57ebd1b": "0961b57ebd1b11814476fbe611b3274f8c3714a3",
+    "integration_release_20261205_0ad8867cf794": "0ad8867cf79416d2c8fcf84a55506adc03d296e3",
+    "integration_release_20261205_0c7e42102b02": "0c7e42102b0202b6930de8230c3baa366afaedc3",
+    "integration_release_20261205_0d30a4e1ce98": "0d30a4e1ce98bfa0775759386099f76c41240c04",
+    "integration_release_20261205_0df187b03e5f": "0df187b03e5ff68ff499122a6b9d0ba16943e67a",
+    "integration_release_20261205_0e953c1e1dbf": "0e953c1e1dbf27406d796cbdb2ef720366758bc1",
+    "integration_release_20261205_106320d73c36": "106320d73c368dc45bcc627172fc5cf0d21755a3",
+    "integration_release_20261205_12eb2896a842": "12eb2896a842da732d2d2450ce9a6facf3e12d04",
+    "integration_release_20261205_1c3a2138bdb1": "1c3a2138bdb17c92120e4bf05ad96cf146f4c54a",
+    "integration_release_20261205_1d564fa3ded6": "1d564fa3ded6b0f89e8d5791ef2d06bd1a05bb12",
+    "integration_release_20261205_21d0f4ff6f50": "21d0f4ff6f5067d1b29fc1e5945008d9ae266b03",
+    "integration_release_20261205_237b1f843a83": "237b1f843a836a203d775e1da5d33f6e04cd273d",
+    "integration_release_20261205_24b144740acd": "24b144740acd9f2a2ff394fcea950e9a14544d41",
+    "integration_release_20261205_24ec29ec41e2": "24ec29ec41e2c97be065d4fde0de93801042a1fc",
+    "integration_release_20261205_25286ed218e0": "25286ed218e0e1c2a03088589574bfbd5e583f53",
+    "integration_release_20261205_2c47dd751068": "2c47dd7510689abf16c5930830aecb2d99ffe369",
+    "integration_release_20261205_2ddcfc7b9ec3": "2ddcfc7b9ec35fd1f2b25fcfb241f60ef74c8254",
+    "integration_release_20261205_2ef84cd2c489": "2ef84cd2c489d43ee4654afe64b726a2fffa884c",
+    "integration_release_20261205_30393463cc7e": "30393463cc7e4a4391b18dfac74b1573cf957650",
+    "integration_release_20261205_338b328a06f2": "338b328a06f2caaa0b36c40ee88d305523bf634e",
+    "integration_release_20261205_3612f66ea008": "3612f66ea008ad3d501f3a5b4e528492b99a9913",
+    "integration_release_20261205_3d9a1747827f": "3d9a1747827f22e45ff375a06b17e37382d5a64d",
+    "integration_release_20261205_45ff12ef75d9": "45ff12ef75d9a0e0854e70e857ebc62fdcab9e38",
+    "integration_release_20261205_47c08eb33b83": "47c08eb33b83fa4c473cd2b662ab23e2943a8b05",
+    "integration_release_20261205_4a4523ada4e4": "4a4523ada4e4991149e535d5abf6a7eecbfd844f",
+    "integration_release_20261205_4b40fe0a8b6d": "4b40fe0a8b6d795bc501d2b0270b6ff4f3cba128",
+    "integration_release_20261205_4dc90ecdeae8": "4dc90ecdeae8a6556fa5e4575b41bd5a45eac398",
+    "integration_release_20261205_53323b050426": "53323b050426031c45645bd04a31b4fc88124e92",
+    "integration_release_20261205_54284b11babf": "54284b11babf625764b0dfd12805e3d0181813d9",
+    "integration_release_20261205_555b1aeb707c": "555b1aeb707c16a2f4422da6d18df44f0259c472",
+    "integration_release_20261205_56ee5e22e3d2": "56ee5e22e3d2811c474f7ad712937390f724f930",
+    "integration_release_20261205_5a64f636199f": "5a64f636199f61645871192dedfe6497425d8c9f",
+    "integration_release_20261205_5f5008767324": "5f50087673246284e933e7f212898888994ea0a1",
+    "integration_release_20261205_5fcb6aff9373": "5fcb6aff937327acc2538275b107d6c51ee18274",
+    "integration_release_20261205_6042034a4443": "6042034a4443e05d7f423dbecef5db9bc80b38ff",
+    "integration_release_20261205_606ee767b029": "606ee767b02970d7393731039a3b1e193ffa6526",
+    "integration_release_20261205_610487b13bf1": "610487b13bf1f84c4ba35c29b36e724acf039962",
+    "integration_release_20261205_629357d18b12": "629357d18b12aeb651359b1c82d5ea8133498123",
+    "integration_release_20261205_68b675dfa444": "68b675dfa44442359c161ce76d53c9c34f84a184",
+    "integration_release_20261205_6b7dbd172c19": "6b7dbd172c19ae09167de2b5f574da235ba0ff83",
+    "integration_release_20261205_70a7fb59517c": "70a7fb59517c8070c404a50db3162f2d7f48739e",
+    "integration_release_20261205_70c8f6b6414f": "70c8f6b6414f9a3dbfccaf130312d28516b6cdc4",
+    "integration_release_20261205_717af37d6008": "717af37d6008109ee02f573cab7f99e76842d9cf",
+    "integration_release_20261205_727d8308b9ae": "727d8308b9ae8d5847110981da01862b6f1cd431",
+    "integration_release_20261205_736192c8aa54": "736192c8aa54e0e7db2203e9f889b4e1359ed59b",
+    "integration_release_20261205_73b9c580f353": "73b9c580f353c5df31b4856cba57f7db7f86c331",
+    "integration_release_20261205_7481e7bf1f69": "7481e7bf1f69eafd42cf63c8bdcfcd37fe02ce76",
+    "integration_release_20261205_7613229863af": "7613229863afff7befd514aa47afcdc9a0f83fca",
+    "integration_release_20261205_78a0b0b6ae19": "78a0b0b6ae19ee15ad838f9a6834538540eae3be",
+    "integration_release_20261205_7b5fa07ebe3c": "7b5fa07ebe3c65622467afe583442dcc1f1cfa7f",
+    "integration_release_20261205_7cb56a1b6224": "7cb56a1b6224d8ca6f33e7b287491f43d869a664",
+    "integration_release_20261205_81dbb63dafda": "81dbb63dafda1f9176976dc1c457d9b6e3199c85",
+    "integration_release_20261205_83176c5b89c5": "83176c5b89c5084583c180fdfc0b743d6e01f0dd",
+    "integration_release_20261205_8446a57f6ebb": "8446a57f6ebb37370ece4d486cab720e4bac9641",
+    "integration_release_20261205_867526ad2108": "867526ad21089a8c671a4f0693d3fbe034e7fcf8",
+    "integration_release_20261205_8a05506fdbab": "8a05506fdbab7313ce14effd931dbb36623b34c5",
+    "integration_release_20261205_8b8453dac97e": "8b8453dac97e72a3082c11ddc7a47e362e9b6f88",
+    "integration_release_20261205_8e3660927a35": "8e3660927a35c45ccf1cccb0bb368bfeba038c50",
+    "integration_release_20261205_8e57561916da": "8e57561916dafdf56ccf3c54201d031c041a779f",
+    "integration_release_20261205_9006b96386b1": "9006b96386b10247cc96e47c5105749c07960024",
+    "integration_release_20261205_9073cf4eab51": "9073cf4eab51146e0b0b24297562198cc44146f5",
+    "integration_release_20261205_90aae5b7222d": "90aae5b7222dd13db234cb6e5901e74af1936f14",
+    "integration_release_20261205_9268ac91817d": "9268ac91817da20da93dd4b0ee0fb822e380b63c",
+    "integration_release_20261205_9290e1a22ead": "9290e1a22ead3b82951fc02eb4ad6ebeaf7776e0",
+    "integration_release_20261205_9531a6d37964": "9531a6d3796401af9104e42ae9d4cf209258f38f",
+    "integration_release_20261205_9a8006f61f2f": "9a8006f61f2f367b01a56bcba4c95f710b64a0b4",
+    "integration_release_20261205_9abdf30199d1": "9abdf30199d13198fc6ae4b2abeefffb4a8b7b8f",
+    "integration_release_20261205_9c6045b67455": "9c6045b67455788bacb994488fc95bf724868e92",
+    "integration_release_20261205_a10b78032723": "a10b780327232fb41c44ddcfee51e8d55d46f478",
+    "integration_release_20261205_aa4b3c8f4253": "aa4b3c8f4253728d023f755a53c28168edc7b79e",
+    "integration_release_20261205_ae7077013c6e": "ae7077013c6e3806a270c46d132cbf409027968f",
+    "integration_release_20261205_afe002cd3aa3": "afe002cd3aa3925ed8632f389c27c8dc5f287815",
+    "integration_release_20261205_b0b3b92e91ab": "b0b3b92e91ab32afd2ecbc928dcd9551628f89f6",
+    "integration_release_20261205_b1c3754e92ac": "b1c3754e92ac0c219730c9d916382f707e9d9113",
+    "integration_release_20261205_b4df2fae5dc4": "b4df2fae5dc42099fba45fb465da11e360cdd093",
+    "integration_release_20261205_b4dfff4b549c": "b4dfff4b549cb4639b06fd820dd75c0c103da9f5",
+    "integration_release_20261205_b877e225b37f": "b877e225b37f9f83234034e4e575fa81f88f3e2b",
+    "integration_release_20261205_bb960c94e2fa": "bb960c94e2fa62fed413e47a04230093f56ce5e3",
+    "integration_release_20261205_be1af1f4d5bf": "be1af1f4d5bfeab493305f144a61481575054575",
+    "integration_release_20261205_c058e8dad687": "c058e8dad687b067f66992d38de1fcd73084a2c7",
+    "integration_release_20261205_c6329ad5c6f0": "c6329ad5c6f0faade5f42dd0b7d8fa068e699eaf",
+    "integration_release_20261205_c6bd1973a674": "c6bd1973a6744b176fc3deee255aec679512bcc0",
+    "integration_release_20261205_c72b9cf6f9c8": "c72b9cf6f9c857c69e2e91941a59d3c2a377e062",
+    "integration_release_20261205_c8178a59c6b4": "c8178a59c6b43b2300aa75f7ef314e07c98ac4d8",
+    "integration_release_20261205_c9e082a953a5": "c9e082a953a5e09c3486ab37674f7d0f35df3eb1",
+    "integration_release_20261205_cae561e1e85b": "cae561e1e85b01f4ed27cd63befdcad959a77339",
+    "integration_release_20261205_cd17bd14acc4": "cd17bd14acc4eaff910e25ff17cf061a8c26dd72",
+    "integration_release_20261205_cd21858df36d": "cd21858df36d984462ab8da1b90f8da347f814c9",
+    "integration_release_20261205_d04d0e1caeb1": "d04d0e1caeb1423b6b99c141228352bacebbccdf",
+    "integration_release_20261205_d099ac908c06": "d099ac908c06b6413fa03acb18727456777f05c5",
+    "integration_release_20261205_d113a26b8343": "d113a26b834351d7f15df9508ce2114246b66443",
+    "integration_release_20261205_d2a8b7fd7429": "d2a8b7fd7429e1e116bdb0a12cb3b63d80a8c350",
+    "integration_release_20261205_d3889466fc38": "d3889466fc38ba2806592c2169553aa1681ceb45",
+    "integration_release_20261205_d865363850f9": "d865363850f9ed44bccb7b1f3a4a6e6e0b78751b",
+    "integration_release_20261205_db4ca50916da": "db4ca50916da4d2221e937d8a6221179898cb6ce",
+    "integration_release_20261205_de6b93c8de10": "de6b93c8de10b504f6a7f99af8a794ea472564b7",
+    "integration_release_20261205_e04458aaf9f4": "e04458aaf9f4688b8a45e3165f0e0a23d752895c",
+    "integration_release_20261205_e163a620a931": "e163a620a931d7972dd8cfefde06e398dd3874a7",
+    "integration_release_20261205_ebe3d4222b24": "ebe3d4222b247ef40303dce64b01c5dfe85d038d",
+    "integration_release_20261205_ecb5a368e69a": "ecb5a368e69ae7d94a01a84007997ca627b81144",
+    "integration_release_20261205_eeb0ac5c2a38": "eeb0ac5c2a380883dd324dacd9d483203e3b0c85",
+    "integration_release_20261205_ef7bd5c63e03": "ef7bd5c63e03a96c329b3080abf4b0e9eb49cba0",
+    "integration_release_20261205_f43f2ce06e51": "f43f2ce06e5194777a3ed15356049a8b6aa3c411",
+    "integration_release_20261205_f5059a820a19": "f5059a820a19e48603d06e88dba5f138592a8318",
+    "integration_release_20261205_f7b86d146703": "f7b86d14670302764dbead30b235a1b9ff0c2ca3"
+  },
+  "phase": "R5",
+  "previous_manifest_sha256": "f4617ac8ec209b0ab239bf73e50f1b33580540d4641993c7ca1f1ed9a79a33da",
+  "profile_input_additions": [
+    "Scripts/CI/final_integration_source.py",
+    "Scripts/CI/reviewed_system_vendor.py",
+    "Scripts/CI/reviewed-system-vendor.inputs.json",
+    "Scripts/CI/reviewed_integration_release_vendor.py",
+    "Scripts/CI/reviewed-integration-release-vendor.inputs.json",
+    "Scripts/CI/reviewed_composed_notebook_vendor.py",
+    "Scripts/CI/reviewed-composed-hanlin99-vendor.inputs.json",
+    "Scripts/CI/reviewed-composed-notebook-vendor.inputs.json",
+    "Scripts/CI/reviewed-notebook-editor.inputs.json",
+    "Scripts/CI/hanlin_application_source.py",
+    "Scripts/CI/hanlin-application-source.inputs.json",
+    ".gitignore",
+    "docs/hq-integration/notebook-sdk-intake-20261203/INTAKE.json"
+  ],
+  "project_review_scope": "Retain original four system-extension targets and current original source membership, existing SwiftUI reader/editor/SharedSettings consumers, exact package lock and App Groups. Project semantic comparison preserves all existing target build settings and adds original Action, Share and SpotlightPreview targets with explicit original source/resource membership. HanlinScriptExtensions remains an actual required original product. No SDK or framework tuple is inferred. Original engine-test exclusions remain intact. Native, signing and release acceptance are not claimed.",
+  "reviewed_native_test_delta": [
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 19964,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "88ed4a62eb7da23e221b8b897ca4b65ba6f59401",
+        "sha256": "81c05c83d08884a56e1371d2bc2df5c3ace543abc4b06e1ee23ccf8deadc478b"
+      },
+      "before": {
+        "bytes": 19466,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "299725176e7296661ae8a73febaf13f48fefdd17",
+        "sha256": "df816d07391a1300374956352d8753338f9118acabf65c977f2e09a5deb4f197"
+      },
+      "component": "integration_release_20261205_a10b78032723",
+      "path": "Maktabah-iOSNativeTests/AnnotationFirstSaveAcceptanceTests.swift",
+      "reason": "Retain the exact original component object from a10b780327232fb41c44ddcfee51e8d55d46f478: Adopt original first-save acceptance fixture without schema changes. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 7990,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "70b5058d4a774c2115928528c1162c82e95211fe",
+        "sha256": "6fc89b4cc47d5721ef3722b964e08d48c353dd8228be9f0f6b6cd8ceb9b01954"
+      },
+      "before": null,
+      "component": "integration_release_20261205_d2a8b7fd7429",
+      "path": "Maktabah-iOSNativeTests/OtzariaHanlinSharedAccountConnectionTests.swift",
+      "reason": "Retain the exact original component object from d2a8b7fd7429e1e116bdb0a12cb3b63d80a8c350: Integrate original shared-account picker into current Hanlin connection form. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 70558,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "ed65bad7f107eeef5b56f6869c8ec0ae8120a1be",
+        "sha256": "0d5e0b498d87361425d14459def6cfb3c04c5d8e272b58b1df6b93186ec4b760"
+      },
+      "before": {
+        "bytes": 23925,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "59912fc8a7d478be3cb965ff643d6a63c3f385d8",
+        "sha256": "226d7dc22ee591ca85440036bcedf807644b7c2fa0adb4806932d852c360e1cf"
+      },
+      "component": "integration_release_20261205_6b7dbd172c19",
+      "path": "Maktabah-iOSNativeTests/SystemIntegrationRuntimeInputTests.swift",
+      "reason": "Retain the exact original component object from 6b7dbd172c19ae09167de2b5f574da235ba0ff83: Keep managed bridge and search handles inside original Core reads. Source identity review only; no historical runtime credit is transferred."
+    }
+  ],
+  "reviewed_product_delta": [
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 78002,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "92e70720a8cfbd1f9e791d0706e4a65a1650f7ca",
+        "sha256": "7c48d8b01601f7ffb821f061d407533bc392aa26b7962a7d084f3c0076dc5015"
+      },
+      "before": {
+        "bytes": 77998,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "5134fe9901ca93ef6efe61f263596a7bd7648ebd",
+        "sha256": "f45b2ea7c03f6b3f55afb73b3f7d311adccadea159d0f32b86583ae9c709f31b"
+      },
+      "component": "integration_release_20261205_90aae5b7222d",
+      "path": "Maktabah-iOSUITests/HanlinConsumerAcceptanceTests.swift",
+      "reason": "Retain the exact original component object from 90aae5b7222dd13db234cb6e5901e74af1936f14: Admit the original Hanlin OpenUI continuation through its live runner. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 425509,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "d602e8c913825bbd317be9f479f3e64f38da28a4",
+        "sha256": "38dfac8dd9967243bb30cd71acb96951f87b21cf23eb78b8a276bc5d077d8583"
+      },
+      "before": {
+        "bytes": 416200,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "ad5daec774fe4213793dbfdaaa6241e1742f4561",
+        "sha256": "c30085c998aa46142ee9159266af61838327a2bcee55613bc927a54437453cbe"
+      },
+      "component": "integration_release_20261205_cd17bd14acc4",
+      "path": "Maktabah-iOSUITests/NativeRoutingAcceptanceTests.swift",
+      "reason": "Retain the exact original component object from cd17bd14acc4eaff910e25ff17cf061a8c26dd72: Register original guided-study iPhone test on the phone suite. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 23752,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "f38fd51892733c393cc07fe835d8ca6d796c101b",
+        "sha256": "fe93c43871c5bc51c81039c19b56b7d0c2ce5d82f1198b6c4ca1c03e356dcb32"
+      },
+      "before": {
+        "bytes": 23572,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "40e701e502621d334fb89e554531d7fea0f8cbec",
+        "sha256": "097de4735a7c32a6e50a66e1a50b8b45645510c2d750a574fcd1bcf8c09d672f"
+      },
+      "component": "integration_release_20261205_9073cf4eab51",
+      "path": "Maktabah-iOSUITests/SystemIntegrationRuntimeSupport.swift",
+      "reason": "Retain the exact original component object from 9073cf4eab51146e0b0b24297562198cc44146f5: test(spotlight): wait for original index acknowledgement before cold UI. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 14115,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "5e530d4c5aec2411f16f556fbcb608456ffd94e6",
+        "sha256": "e67e480ba213f4bbddedf14ec4073e4ed826cd1e0c65da3d635e05383fd1abd0"
+      },
+      "before": {
+        "bytes": 5997,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "6d679064a38bc765e673e67c3b2e5fb4aba71c84",
+        "sha256": "716f0bbd82eb6c60ff7d1b60180acd41f668903548d26b9270df4b156f1179a9"
+      },
+      "component": "integration_release_20261205_9073cf4eab51",
+      "path": "Maktabah-iOSUITests/SystemIntegrationSpotlightAcceptanceTests.swift",
+      "reason": "Retain the exact original component object from 9073cf4eab51146e0b0b24297562198cc44146f5: test(spotlight): wait for original index acknowledgement before cold UI. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 1057857,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "e3f6d34ee6aa9f4f2a39ef54bf42a3b8fcd27723",
+        "sha256": "7ab0767a5a351e6bcbfa3e03afd0d40ca5f0e49d11e291597b0b08675159694b"
+      },
+      "before": {
+        "bytes": 814775,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "b0ed7c8fbaa91b7ce0fdfacf0ab72e4895d3f2b5",
+        "sha256": "debb9ad8c3e3db0ef729fcc99e760dd1274caa1cb683c3a5f6b0b381a4b97972"
+      },
+      "component": "integration_release_20261205_9531a6d37964",
+      "path": "Maktabah.xcodeproj/project.pbxproj",
+      "reason": "Retain the exact original component object from 9531a6d3796401af9104e42ae9d4cf209258f38f: Integrate original Inspector cohort on current source. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 6786,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "9b7e05f911f11a8f0ddc906197fe3ec9b69346aa",
+        "sha256": "cadcaa0950380800a5309fdfaa2581ce0a503b3b6717246890cde6332e5e5e25"
+      },
+      "before": {
+        "bytes": 6786,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "c7cb0a9769c8d70ca224b3a7291e787a42b1e1e7",
+        "sha256": "377d0ce54708fb2187e8690a8f3689bc6df468217ec563641e9d726246fb3391"
+      },
+      "component": "integration_release_20261205_9531a6d37964",
+      "path": "Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "reason": "Retain the exact original component object from 9531a6d3796401af9104e42ae9d4cf209258f38f: Integrate original Inspector cohort on current source. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 744,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "5ebd921cd1a2d9ad539d3470d376024fc7ce0d86",
+        "sha256": "b7db3c5816b0cb50c2b219d421f770c72ee2f7b86a7921cfbb301729e4d41984"
+      },
+      "before": null,
+      "component": "integration_release_20261205_d3889466fc38",
+      "path": "Maktabah.xcodeproj/xcshareddata/xcschemes/MaktabahAction.xcscheme",
+      "reason": "Retain the exact original component object from d3889466fc38ba2806592c2169553aa1681ceb45: Generate original four extension targets against current source closure. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 742,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "9fc3bc815fa945aaaf7223860d49c6e05f3f0fe2",
+        "sha256": "6dd0d648bd7211c2dd4f9fd934937ba312f2ccf751ab445c062519c8406c654d"
+      },
+      "before": null,
+      "component": "integration_release_20261205_d3889466fc38",
+      "path": "Maktabah.xcodeproj/xcshareddata/xcschemes/MaktabahShare.xcscheme",
+      "reason": "Retain the exact original component object from d3889466fc38ba2806592c2169553aa1681ceb45: Generate original four extension targets against current source closure. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 764,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "8781f2a82f039a1e40ede8ba958cf5919007626b",
+        "sha256": "0d921e0911868ebf616f049f3a9e0abd2ce1558eac0a866cc7988553e821c8bf"
+      },
+      "before": null,
+      "component": "integration_release_20261205_d3889466fc38",
+      "path": "Maktabah.xcodeproj/xcshareddata/xcschemes/MaktabahSpotlightPreview.xcscheme",
+      "reason": "Retain the exact original component object from d3889466fc38ba2806592c2169553aa1681ceb45: Generate original four extension targets against current source closure. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 1309,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "7bce29cbc967cf86323dcfc2e2459d303dc03174",
+        "sha256": "1c2949b379d5e52eaa84121ecb4cf04bfbc6797e51147d4b68917085f84de166"
+      },
+      "before": {
+        "bytes": 1114,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "21f4b3d34d9425dc4e96e6631ec3e4453f55ae83",
+        "sha256": "44f805d3c0cd12b86a9045eba34e9bb641bb0806364530e1e17d52f2d5efea70"
+      },
+      "component": "integration_release_20261205_d2a8b7fd7429",
+      "path": "Source/ChavrusaText-iOS.entitlements",
+      "reason": "Retain the exact original component object from d2a8b7fd7429e1e116bdb0a12cb3b63d80a8c350: Integrate original shared-account picker into current Hanlin connection form. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 9791,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "bdc9a85bd818725162361e13660dd1da99e3dfe2",
+        "sha256": "a23f2cacc1607ee8ffb7e76e6eab547536b3bd834d1bbbd4d4c7de871028a521"
+      },
+      "before": {
+        "bytes": 9699,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "162b97b6383ad1d116d9f30f06964eec539e76cb",
+        "sha256": "59ccab3a7cb5004592e7c70889d57ce74a8679209ba7565069441ffb0d70c6dc"
+      },
+      "component": "integration_release_20261205_03cdb96d3c8d",
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorModels.swift",
+      "reason": "Retain the exact original component object from 03cdb96d3c8d84e0bc32965b0483b2f94fd9a1d2: Retain original annotation extension boundaries around app-only services. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 3107,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "432ff5e99eddcdb6572457c25323c6457b38de4f",
+        "sha256": "1a26a28de55292592c439b45b212766f6362e2dfeb2f5fda1c2216b57bcb9f6c"
+      },
+      "before": null,
+      "component": "integration_release_20261205_8e57561916da",
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorStoragePolicy.swift",
+      "reason": "Retain the exact original component object from 8e57561916dafdf56ccf3c54201d031c041a779f: Restore original extension-only annotation and model policy closure. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 28361,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "2472a9e43a500b81b3696f874827bc352a4f2ee7",
+        "sha256": "cb368de837af93048beb93eea7e739f3cb86c596d262a5e50fa4a3fbd184896e"
+      },
+      "before": {
+        "bytes": 25692,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "c92ece689fe2ab67f903ac6d9b1bfe1004a5a4fb",
+        "sha256": "b0d5569e408bc46d6459eb6d02f50c88c987a27c8cae3fec507c1eed4d2ed97a"
+      },
+      "component": "integration_release_20261205_47c08eb33b83",
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorImport.swift",
+      "reason": "Retain the exact original component object from 47c08eb33b83fa4c473cd2b662ab23e2943a8b05: fix: retry only retained local receipt write during explicit close retry. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 61066,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "a1a48da768d6cab93c117ac44b23f896f0fa8a04",
+        "sha256": "3d44dd210873b7d23f9699b4067ad9fee4ffe7adad9ce8c476dbb4b53728bf91"
+      },
+      "before": {
+        "bytes": 56824,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "27c1a16908a2a837f505c379c125f1efeae5d6c4",
+        "sha256": "89eccc0bc450d8ea3e704a268bced866c1611161ee3e0d33a661cbac2c966d85"
+      },
+      "component": "integration_release_20261205_afe002cd3aa3",
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift",
+      "reason": "Retain the exact original component object from afe002cd3aa3925ed8632f389c27c8dc5f287815: Keep the original unsaved Notebook choice free of the obsolete save-first hint. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 4177,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "61128b7a8c5d97b3d8b4dc6cd0ec223a547a682b",
+        "sha256": "0f4b8316515430b15ef901cef509fbb489163d45b0303e2922729a2bdf78f246"
+      },
+      "before": null,
+      "component": "integration_release_20261205_8e57561916da",
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalTagBodyProjection.swift",
+      "reason": "Retain the exact original component object from 8e57561916dafdf56ccf3c54201d031c041a779f: Restore original extension-only annotation and model policy closure. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 2116,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "d2f8868a789263c4c726b275b8e290eb60014899",
+        "sha256": "5f616953f5fe68b8269c574648e2d3e6e0864174b45f95b1449c0dd3fd120916"
+      },
+      "before": {
+        "bytes": 1447,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "36b303d3c437e6cd692d7b495ecf6abfb3ec5879",
+        "sha256": "791b53bc89b97c447443803b005e7f55d2650293d57acb039cf7207da04850f1"
+      },
+      "component": "integration_release_20261205_56ee5e22e3d2",
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorAvailability.swift",
+      "reason": "Retain the exact original component object from 56ee5e22e3d2811c474f7ad712937390f724f930: Preserve exact opaque identity across annotation editor handoffs. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 19732,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "e6d7aa81977f359667eb201ee49c4c44c78d5d12",
+        "sha256": "1836352b5398ff385f7add606af539e652963e0254cc1ad627f5269ebfc113e9"
+      },
+      "before": {
+        "bytes": 19485,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "d54b8d7b542ad1513afbb36ca430aee09ef2d9b3",
+        "sha256": "46eb3ff0965ada8956121190c71eb9e579710e27a198d74184bc2cd1969460db"
+      },
+      "component": "integration_release_20261205_c8178a59c6b4",
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift",
+      "reason": "Retain the exact original component object from c8178a59c6b43b2300aa75f7ef314e07c98ac4d8: Connect original Notebook draft to atomic first Save. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 5424,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "9ddc5c1cf03627a325587048cadc067648b0efa7",
+        "sha256": "85b978b7ee67ca05146df33d4bd0e23c858dad69a66b4ec0b5d2e3c51a6fb062"
+      },
+      "before": {
+        "bytes": 4929,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "1b589e39aec1ff0ba70bccfd076795e1af0cf446",
+        "sha256": "3cb9974e41985ce2a2ec3e131ff00923cac7fce753c9f2fcce3b926800ccafae"
+      },
+      "component": "integration_release_20261205_68b675dfa444",
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPreferences.swift",
+      "reason": "Retain the exact original component object from 68b675dfa44442359c161ce76d53c9c34f84a184: Preserve unsupported editor preference value types. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 7724,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "9d46bcf251000c913b3bdc6bf8b4e43d375d2134",
+        "sha256": "75043403df22613311ff7659286e6469b420ead217f5f06038efba95ea5fbd3e"
+      },
+      "before": {
+        "bytes": 7721,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "ae5eb8feb7e8bb5cd9c585d6a1e383c225ba69c5",
+        "sha256": "a5491a77fdae68e8741d93e3f0acb1c29ba299f9abb14055940135f99b11dd9b"
+      },
+      "component": "integration_release_20261205_c8178a59c6b4",
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/FirstSave/AnnotationFirstSaveSession.swift",
+      "reason": "Retain the exact original component object from c8178a59c6b43b2300aa75f7ef314e07c98ac4d8: Connect original Notebook draft to atomic first Save. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 14999,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "0de10499311e77e11eff7ccabc56bbc517081551",
+        "sha256": "ecb76cf2e851fcbb82d774fbed9b8ae2e6258c08168e64416d3ffcabd158bf44"
+      },
+      "before": {
+        "bytes": 11977,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "f3d538ceb8383d1e36b1d30c1d15e6042f651029",
+        "sha256": "74002a39abc109e3eb318ce47d244613e7fac9a6011e02666a085f83770c0f30"
+      },
+      "component": "integration_release_20261205_c8178a59c6b4",
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationEditorUI.swift",
+      "reason": "Retain the exact original component object from c8178a59c6b43b2300aa75f7ef314e07c98ac4d8: Connect original Notebook draft to atomic first Save. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 27011,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "b72db690f9b1c376b05e7a16c3aa4ccc22a750bf",
+        "sha256": "c44f1720b65426e48e4b4ef23c0207a0c7edd63677727fc6c3aad8d21203ce85"
+      },
+      "before": {
+        "bytes": 14475,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "2d09cee7fb1c1d10b1b8745d074b31ef50fc93ca",
+        "sha256": "2d9f508c50fbe1bea1d615ffe25a2aabcbb2fca418d93fff925dc17ab75276d1"
+      },
+      "component": "integration_release_20261205_1c3a2138bdb1",
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationStorage.swift",
+      "reason": "Retain the exact original component object from 1c3a2138bdb17c92120e4bf05ad96cf146f4c54a: Retain confirmed Notebook saves when response projection fails. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 19586,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "be8a2634ca492905f849f3af8aa744e08906e67f",
+        "sha256": "6d206a557cdea489a6482c3f2e2b51e496d628b67c0968fa54ff3ece4bb9e074"
+      },
+      "before": {
+        "bytes": 19579,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "492349584d54aeaf5f750e282bdf5323c092f0ce",
+        "sha256": "aae6fe35527127e72ed7b13a9f1b0a46fc73c473a3cde8be36252d74c12c9fc7"
+      },
+      "component": "integration_release_20261205_106320d73c36",
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/UnifiedAnnotationEditors.xcstrings",
+      "reason": "Retain the exact original component object from 106320d73c368dc45bcc627172fc5cf0d21755a3: Clarify Notebook confirmed-save delivery feedback. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 8290,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "44b4910585936b818796f07e55f4f9018944b684",
+        "sha256": "3fd65eeb1a5f3b8d2006467d30e520646884f56721a855407162fe592d959471"
+      },
+      "before": {
+        "bytes": 7231,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "dc1f772c7a17529e0092d487bbf47e639631aed6",
+        "sha256": "e1f0531cdc193206982dba04da92af4e9ce43274b3d9255084aa370f34a298cc"
+      },
+      "component": "integration_release_20261205_cd21858df36d",
+      "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Search/FuzzyMatcher.swift",
+      "reason": "Retain the exact original component object from cd21858df36d984462ab8da1b90f8da347f814c9: Fix Unicode fold expansion in original command palette matcher. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 21786,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "910fb7d3b86c4f07e5bfa4814e62485a7341da9c",
+        "sha256": "b7e73ce9ea0b2a73d409924b3f88a42f06acb382186f997e7c23026ee4ee23db"
+      },
+      "before": {
+        "bytes": 21459,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "db84e7f6344dfdf3d875b36926e8839080815de9",
+        "sha256": "ff9d0053799a914f7ab14cbe76c0f01d866739fa0d24529b8e9327331579ba5e"
+      },
+      "component": "integration_release_20261205_ecb5a368e69a",
+      "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Views/CommandPaletteView.swift",
+      "reason": "Retain the exact original component object from ecb5a368e69ae7d94a01a84007997ca627b81144: fix(palette): refresh retained rows when recent commands change. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 6702,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "2b198e8fe55de08751d84a76166e497b91233bcf",
+        "sha256": "e6dd76b9187dd7e8c984574037c57d024314e38cd340e4ad63646bbb513a6d3e"
+      },
+      "before": null,
+      "component": "integration_release_20261205_d2a8b7fd7429",
+      "path": "Source/ChavrusaText/HanlinHostAdapter/ITorahSharedAccounts.xcstrings",
+      "reason": "Retain the exact original component object from d2a8b7fd7429e1e116bdb0a12cb3b63d80a8c350: Integrate original shared-account picker into current Hanlin connection form. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 93838,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "97fee248232e58163934d3d2c98dcce5bd3ec064",
+        "sha256": "708a6218d81606dd0236ed47685f7934f5a50f03e22411ac7ad986c6d64bd6fd"
+      },
+      "before": {
+        "bytes": 72869,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "83b33876365e8f7b0029641eca9d94d71f7f089f",
+        "sha256": "251895932b978d99b6cd8135222d19e1b7f9be66826629368b33ec85d8bed047"
+      },
+      "component": "integration_release_20261205_736192c8aa54",
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift",
+      "reason": "Retain the exact original component object from 736192c8aa54e0e7db2203e9f889b4e1359ed59b: Fix original Hanlin Stop to retain the conversation through drain. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 47851,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "b5a996bf3e88ac5cbf9d750dfdb3281d0dd67441",
+        "sha256": "236389467fd10012541f794b3c93339f3078c9d7474aa9bc0886bc64a5734d18"
+      },
+      "before": {
+        "bytes": 33312,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "a610378c99698042514174e989c2748320c35c21",
+        "sha256": "77e0a286d7160318ce3076051f7c11156577a7794b5eb857882e1bd059b5a19c"
+      },
+      "component": "integration_release_20261205_5f5008767324",
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift",
+      "reason": "Retain the exact original component object from 5f50087673246284e933e7f212898888994ea0a1: fix(hanlin): preserve shared-account transience with R6 background consent. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 16702,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "a4f3dea64888bc2b6007bf98a11f6f55879fef71",
+        "sha256": "212b8baced4f22c0167dcba3e0a53b6fe4a3352028ef82e19a67f0238692f52e"
+      },
+      "before": {
+        "bytes": 16476,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "ad35c32b79476a1b4188dbfbd5113da5321c7dd1",
+        "sha256": "8da4d857867b73e424b799e6f15e5c70cae36fb3664e08d1537b591b1ceb0580"
+      },
+      "component": "integration_release_20261205_c9e082a953a5",
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinConversationStore.swift",
+      "reason": "Retain the exact original component object from c9e082a953a5e09c3486ab37674f7d0f35df3eb1: fix(hanlin): reject synchronous scoped-history revocation. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 59939,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "c8e88d89711c326b557889eb917ca88c2395b7b8",
+        "sha256": "d8e4237e63c4a3914859c4119e2558abae3d2cd2bfc79ba98c122dd48c9779bf"
+      },
+      "before": {
+        "bytes": 59759,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "c91a79d471a8112c0004439600e2a96cf9e62a50",
+        "sha256": "17f2a9d7a450cfe0ed8330cb8c02c99469b24a1927877b9d2c69a89acf129476"
+      },
+      "component": "integration_release_20261205_de6b93c8de10",
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinHostAdapter.swift",
+      "reason": "Retain the exact original component object from de6b93c8de10b504f6a7f99af8a794ea472564b7: feat(hanlin): route scoped related sources to original reader. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 1058,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "95caf2ad39e3b71407cd018ca181cbd20b8b0391",
+        "sha256": "832340098e31f74b87f89328ebe379b1ee4a20e54e87a35f21854aa9f99b1c1a"
+      },
+      "before": null,
+      "component": "integration_release_20261205_8e57561916da",
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinModelConnectionPolicy.swift",
+      "reason": "Retain the exact original component object from 8e57561916dafdf56ccf3c54201d031c041a779f: Restore original extension-only annotation and model policy closure. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 10951,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "eb90068bdc2ecddfe5ebe773d95b4009e898ea8a",
+        "sha256": "766d31a39c7d44845d165a84ed97cd717ebeb0b55663dc358beb01dd139ef012"
+      },
+      "before": null,
+      "component": "integration_release_20261205_d2a8b7fd7429",
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinSharedAccountConnection.swift",
+      "reason": "Retain the exact original component object from d2a8b7fd7429e1e116bdb0a12cb3b63d80a8c350: Integrate original shared-account picker into current Hanlin connection form. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 43371,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "44bd3e6780d24a1b3f5ebb93f07644d2e20bf493",
+        "sha256": "bb05af91602fb24139f9ff167bbe86c842671bd3b8796c326375ed5b3acba922"
+      },
+      "before": {
+        "bytes": 41677,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "ff69cc53d95a8b3d3d25bf11c728b5c82bc4d1d8",
+        "sha256": "ecdc0ff311eabcefd4383895bbea808418cd6908041edfddd31fdfc4563067a1"
+      },
+      "component": "integration_release_20261205_c72b9cf6f9c8",
+      "path": "Source/ChavrusaText/MiniApps/OtzariaMiniAppsCoordinator.swift",
+      "reason": "Retain the exact original component object from c72b9cf6f9c857c69e2e91941a59d3c2a377e062: fix(miniapps): bind saved-result sheets to original library lifetime. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 4275,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "695f6136cb6c965d83b079653d9972e23dc75490",
+        "sha256": "0d21c657e2106ce3907059f11e2e8d3d12f83d1e793d7efe9b615fee77b22e74"
+      },
+      "before": {
+        "bytes": 3596,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "9f19cba5385e8a93b9feec393113098c3832c381",
+        "sha256": "0611e2b028d9c0f44ec87a2fba0c95ac49d3fffdba173dc5e990b67207aff408"
+      },
+      "component": "integration_release_20261205_54284b11babf",
+      "path": "Source/ChavrusaText/MiniApps/OtzariaMiniAppsDocument.swift",
+      "reason": "Retain the exact original component object from 54284b11babf625764b0dfd12805e3d0181813d9: Preserve exact MiniApps result and note byte identity. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 15764,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "e6d33067017b621112aaed49ac79970bef1c6a5b",
+        "sha256": "4dfd0c6243e8ed665706fc8545d552387f2f629a8e34def99181a3399438585d"
+      },
+      "before": {
+        "bytes": 15603,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "1c5e540ef1f940c2d05d933f69cca1bedd38e4b5",
+        "sha256": "55ddf386c0cc145f65df57845391a804fe82f1428ea57d2987dbef55e12f6d53"
+      },
+      "component": "integration_release_20261205_8b8453dac97e",
+      "path": "Source/ChavrusaText/MiniApps/OtzariaMiniAppsPersistence.swift",
+      "reason": "Retain the exact original component object from 8b8453dac97e72a3082c11ddc7a47e362e9b6f88: Preserve original MiniApps receipt and saved document byte identity. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 2410,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "8baa1e520cd4d2abc9f295b8cb52f328921cbe6b",
+        "sha256": "28cd0244894ec1ececfa52c5e299ea5005bad137c4e46bab57aab8919363a09a"
+      },
+      "before": {
+        "bytes": 2366,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "7c541a8022d2ef7d892326479155908e2e5a40c8",
+        "sha256": "cf8860ecd986d674201b6c5fa648cb1596f5ef731169cf05c4e25c53b1275adf"
+      },
+      "component": "integration_release_20261205_8b8453dac97e",
+      "path": "Source/ChavrusaText/MiniApps/OtzariaMiniAppsReceiptJournal.swift",
+      "reason": "Retain the exact original component object from 8b8453dac97e72a3082c11ddc7a47e362e9b6f88: Preserve original MiniApps receipt and saved document byte identity. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 8193,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "7e2ed33404f4a96c1b3a752e2d5bf92c489fdcaf",
+        "sha256": "e37284cd6f08a4bb6d910af7732a1f870a1e3a263615dc2b7d5d9a7cde82f6f2"
+      },
+      "before": {
+        "bytes": 8095,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "5eb92b8cad2b405833dd33cadfbb65638ea5b588",
+        "sha256": "97f05de4dcb3ce774b3ac6f881ab352501695793f861bb0efdcb42f5b54cf8af"
+      },
+      "component": "integration_release_20261205_83176c5b89c5",
+      "path": "Source/ChavrusaText/ReaderRendering/ReaderSelectionRangeMapper.swift",
+      "reason": "Retain the exact original component object from 83176c5b89c5084583c180fdfc0b743d6e01f0dd: Fix reader selection identity for exact UTF16 coordinates. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 4250,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "7a18887fe11d9343046fa8062538850d06eaa35b",
+        "sha256": "5197130122c34523b886f19b1beb66b0e30ff4fa95e3ec023f660b8b90327a9e"
+      },
+      "before": {
+        "bytes": 4165,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "f344cd93d59db08421eaef6759d6cfb704eedf4c",
+        "sha256": "fc6cd46b1e4254ce085185b4fcd6dec26c3f8bee231935430ce1155012cbf3aa"
+      },
+      "component": "integration_release_20261205_c6329ad5c6f0",
+      "path": "Source/ChavrusaText/Search/UI/GlobalSearchResultsHeader.swift",
+      "reason": "Retain the exact original component object from c6329ad5c6f0faade5f42dd0b7d8fa068e699eaf: Fix retained search filter toggle visibility. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 4855,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "7e05909e1e9d36baeb38a2c2191b80ba9f155876",
+        "sha256": "d5a016f50fcce1091485d104b17a08bc2e6c4cbbaa662bd67f9e6d783f3339da"
+      },
+      "before": {
+        "bytes": 4820,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "7fd15c0c2a21ad905de6797c51d17475efea8a7a",
+        "sha256": "a9b35d00d83d065129644a5fb742e11f7b115419cdabc7d7eb2b11935954d246"
+      },
+      "component": "integration_release_20261205_3d9a1747827f",
+      "path": "Source/ChavrusaText/Search/UI/GlobalSearchSessionPresentation.swift",
+      "reason": "Retain the exact original component object from 3d9a1747827f22e45ff375a06b17e37382d5a64d: fix(search): ignore letter case in loaded book-title filters. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 85388,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "7877379d621b10ddb28a8af864cfc39f65e5b125",
+        "sha256": "3455d1357826f7c6cd46c6a29c2268c2ecddbd0fff02de6ff9251bb90877c731"
+      },
+      "before": {
+        "bytes": 84828,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "1aa79fec07e5b65d59c7eb9fa4413ca418e2bce0",
+        "sha256": "70865ea4e5fbce141a54a0af2d6ac9a738f0eb83007187a05713a15b65111a50"
+      },
+      "component": "integration_release_20261205_f5059a820a19",
+      "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift",
+      "reason": "Retain the exact original component object from f5059a820a19e48603d06e88dba5f138592a8318: Match workspace Hanlin registration to original iOS availability. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 4159,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "22fc68ebc8550a76455544aaeab7f07e1b1ffe40",
+        "sha256": "afbc5f229c48b3115aaddbad3e8e1280c2ea15b1e09ada0ffc318da3f62fbb76"
+      },
+      "before": {
+        "bytes": 2974,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "de3a6a7d8d16e9a81a6f5cfcdf6859c84efbcbdd",
+        "sha256": "5ec9e6e4ed1b61485318886d39cbeb04e1df0ee130efa147edb60579677e5c9b"
+      },
+      "component": "integration_release_20261205_81dbb63dafda",
+      "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspacePersistence.swift",
+      "reason": "Retain the exact original component object from 81dbb63dafda1f9176976dc1c457d9b6e3199c85: Preserve unsupported study workspace files before decode and save. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 15440,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "fd0cd5966962faa8b5c4d758aa418a2e9f80948d",
+        "sha256": "6b2c24e2662f734557a11e1dfc85e27b6e3a56dd8d937366653cf1a3cf110d58"
+      },
+      "before": {
+        "bytes": 14933,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "7eadb4b18400aca39ddc2cb468fe4ac0ca882d2b",
+        "sha256": "22d20126a623b7593080a8a1f17b59a1003c821ecf0c25426df2ffc476a20aea"
+      },
+      "component": "integration_release_20261205_0df187b03e5f",
+      "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceStore.swift",
+      "reason": "Retain the exact original component object from 0df187b03e5ff68ff499122a6b9d0ba16943e67a: Preserve workspace append order after profile and group deletions. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 4675,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "7d91adab3b80f803b913c36c2548c622ef1cb849",
+        "sha256": "2443688dd883496e8103e63aad1e12aea0f8a2c51ed84078a173d48e5d9eec3b"
+      },
+      "before": {
+        "bytes": 3855,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "ce5930b1a2e0267d38196ce3b1609b39f9622f30",
+        "sha256": "13b3ada73d2f8de8bdc318ccebf9d6e74449a0530c4d6f5fa38c663f1944c20a"
+      },
+      "component": "integration_release_20261205_d113a26b8343",
+      "path": "Source/ChavrusaText/StudyWorkspace/UI/DocumentTabsHost.swift",
+      "reason": "Retain the exact original component object from d113a26b834351d7f15df9508ce2114246b66443: fix(reader): preserve native tab identity, viewport and language. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 20411,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "3b456b29b0b25c3a1637b6974dd3ec0cb46bc337",
+        "sha256": "40e8dd084ac1ad52dac99f1a3b702354d695336073b2ff2281d3245caa0799b6"
+      },
+      "before": {
+        "bytes": 20177,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "a0a5ac04fb95f8abc1a45f1ce715cc4c176478dc",
+        "sha256": "0e70441a20ec8e2e6292756daa0013d99d8df7059fa06cf8dae54b4d8ca5087e"
+      },
+      "component": "integration_release_20261205_d113a26b8343",
+      "path": "Source/ChavrusaText/StudyWorkspace/UI/DuckDuckGoTabsPort/TabsBarCell.swift",
+      "reason": "Retain the exact original component object from d113a26b834351d7f15df9508ce2114246b66443: fix(reader): preserve native tab identity, viewport and language. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 35521,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "06c3a660c4d74caa3e1a43060eda5f81fa6df769",
+        "sha256": "7eed999ac28819b586d06e13b143d7192bc596fbe803217c04fdd75e50d136c6"
+      },
+      "before": {
+        "bytes": 34275,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "6c99ea0b60e92398a4edceeae5aa5f54add3d41c",
+        "sha256": "a1b0b8504f4404b4527a62a95fa9a328a156e6dd74e905316a03aef357122e7f"
+      },
+      "component": "integration_release_20261205_d113a26b8343",
+      "path": "Source/ChavrusaText/StudyWorkspace/UI/DuckDuckGoTabsPort/TabsBarViewController.swift",
+      "reason": "Retain the exact original component object from d113a26b834351d7f15df9508ce2114246b66443: fix(reader): preserve native tab identity, viewport and language. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 9399,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "7aedd61432abec6745e587b7128eed475c3cf443",
+        "sha256": "e4c70c5576bbadddd9aedc3979d34d07d3ee255793e2a7d738e3516d587f7a7e"
+      },
+      "before": {
+        "bytes": 5186,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "c96e111597361de84ba7076217494230cc7ae8de",
+        "sha256": "2da6461458c49ba01a504f331459e371f5c311685c7f8e054862f2ee2057b00e"
+      },
+      "component": "integration_release_20261205_d113a26b8343",
+      "path": "Source/ChavrusaText/StudyWorkspace/UI/DuckDuckGoTabsPort/Tests/TabsLifecycleTests.swift",
+      "reason": "Retain the exact original component object from d113a26b834351d7f15df9508ce2114246b66443: fix(reader): preserve native tab identity, viewport and language. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 7997,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "df74d2a912571e00af4c64943d73649fe340ee10",
+        "sha256": "0ebb454b2b68af4d105d55fdb41646ec73cf512e98b9c9f880228c3d2462df43"
+      },
+      "before": {
+        "bytes": 7636,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "ff4818fb1fceecb7a65c5a49f58822e240dd1aee",
+        "sha256": "178e05e81214357a58772088c24ea682fa7a88f281ceb11710a7ec7d00e43e78"
+      },
+      "component": "integration_release_20261205_555b1aeb707c",
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundEntities.swift",
+      "reason": "Retain the exact original component object from 555b1aeb707c16a2f4422da6d18df44f0259c472: Activate original Spotlight library integration. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 3008,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "5a5a5861d5fd70eac3fd6b088ca971aef88eb1bf",
+        "sha256": "c0c831041441bda32f50e1a0f20a96e013f43fc53cf0b36f0c6bb829c2b3ae60"
+      },
+      "before": {
+        "bytes": 2200,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "3f10d423d4eb853a84208e7e9bd65f4754827929",
+        "sha256": "8cb8df163ddb94eb1f4d5216aca4c3011e6508f9819ce652d495b34af95f8730"
+      },
+      "component": "integration_release_20261205_727d8308b9ae",
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundShortcuts.swift",
+      "reason": "Retain the exact original component object from 727d8308b9ae8d5847110981da01862b6f1cd431: Restore original Action Share write and interactive intent consumers. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 982,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "38934d17df6c8311e5ad79253286c7b89f322884",
+        "sha256": "db8c94f554ac44bf4b36441231dfa5a76c95526556f1534f3f1b34fd3b6f702c"
+      },
+      "before": null,
+      "component": "integration_release_20261205_727d8308b9ae",
+      "path": "Source/ChavrusaText/SystemIntegration/Common/MaktabahExtensionViewHost.swift",
+      "reason": "Retain the exact original component object from 727d8308b9ae8d5847110981da01862b6f1cd431: Restore original Action Share write and interactive intent consumers. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 145093,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "f1098ea918c1ede8b1fc203b474df76f969c56f8",
+        "sha256": "c5af0e3575ec37973fa8354cb97ed2b8d38694467ba766afc01fe1d167d50f3c"
+      },
+      "before": {
+        "bytes": 59623,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "3a75cc62a7fa89607915e8a12c66db6ff07b26af",
+        "sha256": "80edf25a2187bfe9a6e230805cab769c8ec45666d57cb26674eb67e1943be051"
+      },
+      "component": "integration_release_20261205_727d8308b9ae",
+      "path": "Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings",
+      "reason": "Retain the exact original component object from 727d8308b9ae8d5847110981da01862b6f1cd431: Restore original Action Share write and interactive intent consumers. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 6160,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "e543c1b678f8ecc89ab115764bf1e16c97c22015",
+        "sha256": "9e0acef83714066c3a803d8d2ff70eda352a46f7e6acf3999127f0004abd072f"
+      },
+      "before": null,
+      "component": "integration_release_20261205_727d8308b9ae",
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Configuration/MaktabahHanlinConnectionLifecycle.swift",
+      "reason": "Retain the exact original component object from 727d8308b9ae8d5847110981da01862b6f1cd431: Restore original Action Share write and interactive intent consumers. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 5022,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "d8240e28f84bb278121306cea958f0d626d096ff",
+        "sha256": "a4e2a8be64fb759a562851376949d0ccf1695b55a98879e9bee4915f81dc8342"
+      },
+      "before": null,
+      "component": "integration_release_20261205_727d8308b9ae",
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Configuration/MaktabahHanlinConnectionScope.swift",
+      "reason": "Retain the exact original component object from 727d8308b9ae8d5847110981da01862b6f1cd431: Restore original Action Share write and interactive intent consumers. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 8610,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "27a33e5a667cb84e67d5b76030d1e8abaaf62427",
+        "sha256": "e2d7f1b7d4e087c77c1709924132abecbe6ddf94ddf19eab084b45ca05a06be6"
+      },
+      "before": null,
+      "component": "integration_release_20261205_727d8308b9ae",
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Configuration/MaktabahHanlinConnections.swift",
+      "reason": "Retain the exact original component object from 727d8308b9ae8d5847110981da01862b6f1cd431: Restore original Action Share write and interactive intent consumers. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 4911,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "fe89b37d05132f66c9d53986fb2e75d79b17d440",
+        "sha256": "c7412297bcd547bdbd4497576b8ebded80bc649d3fec6b6d870c9d15e2e92dfc"
+      },
+      "before": null,
+      "component": "integration_release_20261205_727d8308b9ae",
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Core/MaktabahHanlinRequestPolicy.swift",
+      "reason": "Retain the exact original component object from 727d8308b9ae8d5847110981da01862b6f1cd431: Restore original Action Share write and interactive intent consumers. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 1428,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "761f01f4077f65a9a3c7ad4c2406a1c776fe3f3f",
+        "sha256": "978f5a885b54d0f12800af5c5c2e2b12b86ae51cee1949281c0628b42f71b89a"
+      },
+      "before": null,
+      "component": "integration_release_20261205_727d8308b9ae",
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Core/MaktabahHanlinRequestResult.swift",
+      "reason": "Retain the exact original component object from 727d8308b9ae8d5847110981da01862b6f1cd431: Restore original Action Share write and interactive intent consumers. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 3318,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "c0a83497b43522818b72717ff9f4fd558430a8b4",
+        "sha256": "3f0bfb5229be9cc78dbf6dbd2e28aa691767f394a17adfc09ba316c846163d24"
+      },
+      "before": null,
+      "component": "integration_release_20261205_727d8308b9ae",
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinPassageSelection.swift",
+      "reason": "Retain the exact original component object from 727d8308b9ae8d5847110981da01862b6f1cd431: Restore original Action Share write and interactive intent consumers. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 1502,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "45370f4ffb4ff4747fd72aad640130523db6adeb",
+        "sha256": "9157f1fb009574e2dccfb306440b1799f05745462c1d3b2db65492f2a248a19c"
+      },
+      "before": null,
+      "component": "integration_release_20261205_727d8308b9ae",
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinRequestControl.swift",
+      "reason": "Retain the exact original component object from 727d8308b9ae8d5847110981da01862b6f1cd431: Restore original Action Share write and interactive intent consumers. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 8145,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "95d76d3095e652d3d4fbbb1e84f6ba011fb21426",
+        "sha256": "1e146d0914e9bc877c62693c9cd5563b4f880f73dcfd08f0efc0d9a08dc65f05"
+      },
+      "before": null,
+      "component": "integration_release_20261205_727d8308b9ae",
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinResponder.swift",
+      "reason": "Retain the exact original component object from 727d8308b9ae8d5847110981da01862b6f1cd431: Restore original Action Share write and interactive intent consumers. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 2440,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "18622bf2344bf4cb38fa57d22608bffce85ff3cb",
+        "sha256": "e243f1b59d3da98551ea45d57ade21b6db5f61987a6cf327d9a4416cadf385d6"
+      },
+      "before": null,
+      "component": "integration_release_20261205_727d8308b9ae",
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinTransportAdmission.swift",
+      "reason": "Retain the exact original component object from 727d8308b9ae8d5847110981da01862b6f1cd431: Restore original Action Share write and interactive intent consumers. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 3633,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "d6888d55824646b8af1008e37f2f448e37eead31",
+        "sha256": "63a83c1101e06adc9622e1a335519996d05b033f6c9cea7281d86d7b77380e9d"
+      },
+      "before": null,
+      "component": "integration_release_20261205_727d8308b9ae",
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Intents/AskMaktabahPassageIntent.swift",
+      "reason": "Retain the exact original component object from 727d8308b9ae8d5847110981da01862b6f1cd431: Restore original Action Share write and interactive intent consumers. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 2192,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "dab3363165ee4faa98ad709e7e4c34c3aa84cc0c",
+        "sha256": "c08009d4f57be2d8ab8487f20702b1e44ba9a8f8d619e67ebda86dc80a586a8a"
+      },
+      "before": null,
+      "component": "integration_release_20261205_727d8308b9ae",
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Intents/MaktabahHanlinConnectionEntity.swift",
+      "reason": "Retain the exact original component object from 727d8308b9ae8d5847110981da01862b6f1cd431: Restore original Action Share write and interactive intent consumers. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 4037,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "e2b9467b57e0c43afd1e5c178030a804db2f9b98",
+        "sha256": "ef88ebc3b02b6ae082c977c825ade76a307a3e77770e28a7fc89003890ce3422"
+      },
+      "before": null,
+      "component": "integration_release_20261205_727d8308b9ae",
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Presentation/MaktabahCompactHanlinModel.swift",
+      "reason": "Retain the exact original component object from 727d8308b9ae8d5847110981da01862b6f1cd431: Restore original Action Share write and interactive intent consumers. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 6913,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "833a58903de05f50a20b471dd3f0b5501b8b790a",
+        "sha256": "dab5d4af69cd604c80c2d8501193118667e0bab74b9a2ffc8b3062209bb3bc01"
+      },
+      "before": null,
+      "component": "integration_release_20261205_727d8308b9ae",
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Presentation/MaktabahCompactHanlinView.swift",
+      "reason": "Retain the exact original component object from 727d8308b9ae8d5847110981da01862b6f1cd431: Restore original Action Share write and interactive intent consumers. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 2569,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "17bd4be4c14d69983e05fa76518f69e8531b7692",
+        "sha256": "b9815b7126cc31a812330d7500fab065b71a753dfa8118f380f207fd1bca3c0c"
+      },
+      "before": null,
+      "component": "integration_release_20261205_727d8308b9ae",
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Presentation/MaktabahHanlinSharePresentation.swift",
+      "reason": "Retain the exact original component object from 727d8308b9ae8d5847110981da01862b6f1cd431: Restore original Action Share write and interactive intent consumers. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 2409,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "2bb3f293a76b4030aedb453416378f1358a53ed8",
+        "sha256": "cb126c8ed00383018cc44b9178b6117c3b7243b555fa444bd339cc8dc248fc31"
+      },
+      "before": null,
+      "component": "integration_release_20261205_e04458aaf9f4",
+      "path": "Source/ChavrusaText/SystemIntegration/Presentation/LibraryCompactTextView.swift",
+      "reason": "Retain the exact original component object from e04458aaf9f4688b8a45e3165f0e0a23d752895c: Restore original compact reader shared by system extensions. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 1472,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "4095ad773300498c13fbc07ae1b352bbf5cf5c1a",
+        "sha256": "5b26442e9715b1979a73c4d4e494c827f88072bef4a88a99f50c6a26cb9545c6"
+      },
+      "before": null,
+      "component": "integration_release_20261205_727d8308b9ae",
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Configuration/Action-Info.plist",
+      "reason": "Retain the exact original component object from 727d8308b9ae8d5847110981da01862b6f1cd431: Restore original Action Share write and interactive intent consumers. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 1407,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "a0d8ac6a35db5695c6bcda4fca4f8ce571d67034",
+        "sha256": "5d420cc4e1a513dd536c3bb9c73f6e89c5edd22eea4961e6038bb3cb42686710"
+      },
+      "before": null,
+      "component": "integration_release_20261205_727d8308b9ae",
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Configuration/Share-Info.plist",
+      "reason": "Retain the exact original component object from 727d8308b9ae8d5847110981da01862b6f1cd431: Restore original Action Share write and interactive intent consumers. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 426,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "ceffc67b22878e9bab5bbd979b79795bba7a2f81",
+        "sha256": "12e8abd8c0cd7b8412775f6c97e8b8324526a496cefdc9ff37904e719de8720f"
+      },
+      "before": null,
+      "component": "integration_release_20261205_727d8308b9ae",
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Configuration/SystemExtension.entitlements",
+      "reason": "Retain the exact original component object from 727d8308b9ae8d5847110981da01862b6f1cd431: Restore original Action Share write and interactive intent consumers. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 3433,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "29a2a9b7b1d029ba67d776b86d63c9bb09337f3c",
+        "sha256": "eb67bc34af1816529cc562c94c392ccfcb12a6514f1d5dbba2966e4a32cc4c57"
+      },
+      "before": null,
+      "component": "integration_release_20261205_727d8308b9ae",
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Core/MaktabahSharedInput.swift",
+      "reason": "Retain the exact original component object from 727d8308b9ae8d5847110981da01862b6f1cd431: Restore original Action Share write and interactive intent consumers. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 5538,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "9be23bdfb768f81d0e12c368d5b349f43300f222",
+        "sha256": "dffa787c8afadd6ea4e3d40b6876e1e40bcbfb203b06821bb1bc111a091ca59c"
+      },
+      "before": null,
+      "component": "integration_release_20261205_727d8308b9ae",
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Integration/MaktabahExtensionInputLoader.swift",
+      "reason": "Retain the exact original component object from 727d8308b9ae8d5847110981da01862b6f1cd431: Restore original Action Share write and interactive intent consumers. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 2459,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "88862fe52f98fa8075c2542d0f783b182aa2f1a0",
+        "sha256": "167a5da20321a2843aede4e8da09038eca2af9449e3555aeaa87a9286632bac5"
+      },
+      "before": null,
+      "component": "integration_release_20261205_727d8308b9ae",
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Integration/MaktabahShareViewController.swift",
+      "reason": "Retain the exact original component object from 727d8308b9ae8d5847110981da01862b6f1cd431: Restore original Action Share write and interactive intent consumers. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 791,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "15b35a98191b2e91af02bdd5afd2dda746b46320",
+        "sha256": "e55c4177cffc2cfe642172d6e3a72d4b4294b6fa75a32d521c9a0e9fec4b8c92"
+      },
+      "before": null,
+      "component": "integration_release_20261205_727d8308b9ae",
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Resources/Action/InfoPlist.xcstrings",
+      "reason": "Retain the exact original component object from 727d8308b9ae8d5847110981da01862b6f1cd431: Restore original Action Share write and interactive intent consumers. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 752,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "fbb3c3e245e37059fa9bf0257a63209e63fa154a",
+        "sha256": "21782a25d65e50fbd0b4ade89ca6de42f3a7ade5887ea905f42885df351b7682"
+      },
+      "before": null,
+      "component": "integration_release_20261205_727d8308b9ae",
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Resources/Save/InfoPlist.xcstrings",
+      "reason": "Retain the exact original component object from 727d8308b9ae8d5847110981da01862b6f1cd431: Restore original Action Share write and interactive intent consumers. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 507,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "596a48adb4dc3ab4adb41fd57d6e00d92ec29e10",
+        "sha256": "7c38025f5c1534802c8e4e3d84d0fe4e8a393a94557b979221d765b399eac40d"
+      },
+      "before": null,
+      "component": "integration_release_20261205_727d8308b9ae",
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Resources/SharePreprocessing.js",
+      "reason": "Retain the exact original component object from 727d8308b9ae8d5847110981da01862b6f1cd431: Restore original Action Share write and interactive intent consumers. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 16859,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "5beaf07ad9b5152c8582283e0449479c1e033361",
+        "sha256": "8745b019b7085447ae5fc97ab657f7289e6b2923e7c37cccc9d5d82266ac1c27"
+      },
+      "before": null,
+      "component": "integration_release_20261205_727d8308b9ae",
+      "path": "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareModel.swift",
+      "reason": "Retain the exact original component object from 727d8308b9ae8d5847110981da01862b6f1cd431: Restore original Action Share write and interactive intent consumers. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 12193,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "7716dfe9a8f844fa4fb583d1c92d029d6e6e704f",
+        "sha256": "f461256f2e372ab98ec7f2a2e8fe29f36d2dca01ba25340e7cb429392aeac014"
+      },
+      "before": null,
+      "component": "integration_release_20261205_727d8308b9ae",
+      "path": "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareView.swift",
+      "reason": "Retain the exact original component object from 727d8308b9ae8d5847110981da01862b6f1cd431: Restore original Action Share write and interactive intent consumers. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 3148,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "912be0f60636e89d43dadb87a0016c65af86fda8",
+        "sha256": "a4115d66688e1be84107d5a4559985ca882ce824e29453c95a9e31f70b995451"
+      },
+      "before": null,
+      "component": "integration_release_20261205_727d8308b9ae",
+      "path": "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactSourceLinksView.swift",
+      "reason": "Retain the exact original component object from 727d8308b9ae8d5847110981da01862b6f1cd431: Restore original Action Share write and interactive intent consumers. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 3588,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "362fe67a3172577ea96279dd4f5ab6f02b7d3410",
+        "sha256": "c4addcf1fe28dc8a85abe66c85d022325ba22cb4e5ea599f1f86529b0a02ce2c"
+      },
+      "before": null,
+      "component": "integration_release_20261205_727d8308b9ae",
+      "path": "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahShareCopy.swift",
+      "reason": "Retain the exact original component object from 727d8308b9ae8d5847110981da01862b6f1cd431: Restore original Action Share write and interactive intent consumers. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 1573,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "4ce46690bed7cb5c9fa24164b06d8fb20a1b4a5a",
+        "sha256": "3672a7704f58961915a2b2cba6624a7287020624ab2e9da95c56fb9edaf094b5"
+      },
+      "before": null,
+      "component": "integration_release_20261205_727d8308b9ae",
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahSaveShareView.swift",
+      "reason": "Retain the exact original component object from 727d8308b9ae8d5847110981da01862b6f1cd431: Restore original Action Share write and interactive intent consumers. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 2887,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "884c27194d6fdba252581a1ad63354c9fcc88c75",
+        "sha256": "82aec5def4e08dde64fcf0acabd97190eed43bb80d15caf01120124d859d590c"
+      },
+      "before": null,
+      "component": "integration_release_20261205_727d8308b9ae",
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahSaveShareViewController.swift",
+      "reason": "Retain the exact original component object from 727d8308b9ae8d5847110981da01862b6f1cd431: Restore original Action Share write and interactive intent consumers. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 6712,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "1f9a4434a7af8115be602d940453ee298b48efe3",
+        "sha256": "063d99b130f4cb1cea0e20878490c8c58f5c3ec43d41d9249fda2eab0051c0fa"
+      },
+      "before": null,
+      "component": "integration_release_20261205_727d8308b9ae",
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahShareWriteSession.swift",
+      "reason": "Retain the exact original component object from 727d8308b9ae8d5847110981da01862b6f1cd431: Restore original Action Share write and interactive intent consumers. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 3788,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "82835ef32589115615d270bf977198ab46868daa",
+        "sha256": "4f4eaf6a7f0cbcba27b451cc99757185544626e5e6aab4d26e7d7fe26c40f073"
+      },
+      "before": null,
+      "component": "integration_release_20261205_727d8308b9ae",
+      "path": "Source/ChavrusaText/SystemIntegration/Snippets/MaktabahPassageAnswerSnippet.swift",
+      "reason": "Retain the exact original component object from 727d8308b9ae8d5847110981da01862b6f1cd431: Restore original Action Share write and interactive intent consumers. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 2542,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "09fadc8643f695a54685ca32146bd0e42acffe2f",
+        "sha256": "2b62356040e135f8e05f19bb1773ba661a3ffa298409163e0b44543c55ba4cbf"
+      },
+      "before": null,
+      "component": "integration_release_20261205_555b1aeb707c",
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/CoreSpotlightLibrarySink.swift",
+      "reason": "Retain the exact original component object from 555b1aeb707c16a2f4422da6d18df44f0259c472: Activate original Spotlight library integration. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 5847,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "80d64432676255d2effcad6507a8ea6c56bfaa3d",
+        "sha256": "cc1b7cbe33c51c227fe5ac8bae85925e3130f6cb385bbaa24e94dcca563654c7"
+      },
+      "before": null,
+      "component": "integration_release_20261205_555b1aeb707c",
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/MaktabahSpotlightCoordinator.swift",
+      "reason": "Retain the exact original component object from 555b1aeb707c16a2f4422da6d18df44f0259c472: Activate original Spotlight library integration. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 2843,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "adc76c12d75bdc7a482b9af3ecbeaa27650fc408",
+        "sha256": "83d60d6ec5c29e58ad1114e093d00187446c8f8f8897d56a507196a3da5d1838"
+      },
+      "before": null,
+      "component": "integration_release_20261205_555b1aeb707c",
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/MaktabahSpotlightLifecycle.swift",
+      "reason": "Retain the exact original component object from 555b1aeb707c16a2f4422da6d18df44f0259c472: Activate original Spotlight library integration. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 4016,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "bf398639f582ef8e0d24d3edffdab78861ff829f",
+        "sha256": "f1b345d34332beb90b87dbbf18b03006d48d149272b5314aecdca9d595ee7e89"
+      },
+      "before": null,
+      "component": "integration_release_20261205_7b5fa07ebe3c",
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/MaktabahSpotlightPreviewController.swift",
+      "reason": "Retain the exact original component object from 7b5fa07ebe3c65622467afe583442dcc1f1cfa7f: Restore original Spotlight Quick Look extension source. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 1246,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "893c431f345bf08a30f45a64e46d0466197e2c55",
+        "sha256": "faa181436bad8d0f136ed68c60d5c3af72f3e6659fe117d736688c2aa9309e2a"
+      },
+      "before": null,
+      "component": "integration_release_20261205_7b5fa07ebe3c",
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/Preview-Info.plist",
+      "reason": "Retain the exact original component object from 7b5fa07ebe3c65622467afe583442dcc1f1cfa7f: Restore original Spotlight Quick Look extension source. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 769,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "a71c050d7b6feacf45cf96586cecfabe4c983963",
+        "sha256": "dfbd13cc12605c550a225b80c48ebba914d08a52f63034710565b466b643ecd1"
+      },
+      "before": null,
+      "component": "integration_release_20261205_7b5fa07ebe3c",
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/Resources/InfoPlist.xcstrings",
+      "reason": "Retain the exact original component object from 7b5fa07ebe3c65622467afe583442dcc1f1cfa7f: Restore original Spotlight Quick Look extension source. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 14754,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "a7b1ca089781af4349e2eaaa41ffd2407e37fddd",
+        "sha256": "cee4c705f2b2e68e27eb22ee6be24a499b7a2437a46f82f063cb774159e3d320"
+      },
+      "before": null,
+      "component": "integration_release_20261205_555b1aeb707c",
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/Routing/MaktabahSpotlightRouter.swift",
+      "reason": "Retain the exact original component object from 555b1aeb707c16a2f4422da6d18df44f0259c472: Activate original Spotlight library integration. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 3167,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "b289ece14050ba49a1882dc8196dbabb53e633ee",
+        "sha256": "c25ebbe48e4757d466c169cf323b2b9141ddef733930cc6b52f241f070857f8d"
+      },
+      "before": null,
+      "component": "integration_release_20261205_b0b3b92e91ab",
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/Routing/SpotlightCatalogDestination.swift",
+      "reason": "Retain the exact original component object from b0b3b92e91ab32afd2ecbc928dcd9551628f89f6: Integrate original Spotlight supporting sources. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 2795,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "27a89bd1914dca7a3c0751deae0661227de8df82",
+        "sha256": "6568bacc12fa30c646d99a10afdbde399d0764519befd3218ecb763e05f00759"
+      },
+      "before": null,
+      "component": "integration_release_20261205_b0b3b92e91ab",
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/Routing/SpotlightNativeObservationWaiter.swift",
+      "reason": "Retain the exact original component object from b0b3b92e91ab32afd2ecbc928dcd9551628f89f6: Integrate original Spotlight supporting sources. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 3910,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "5da02b022ce0183377f48182341cdfb9e5cfacd3",
+        "sha256": "c259d73843caf0d1a8235fca63573b965506ab238acc36cc330efd8870e1f676"
+      },
+      "before": null,
+      "component": "integration_release_20261205_b0b3b92e91ab",
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightCatalogIndexer.swift",
+      "reason": "Retain the exact original component object from b0b3b92e91ab32afd2ecbc928dcd9551628f89f6: Integrate original Spotlight supporting sources. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 7876,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "c3aa78d488d5ada95b32ed8098055c3881777b0f",
+        "sha256": "59d54b58b5b25793a15bc8a17252227d0226af679fe8be0afcf8b489b816e909"
+      },
+      "before": null,
+      "component": "integration_release_20261205_b0b3b92e91ab",
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightCatalogProjection.swift",
+      "reason": "Retain the exact original component object from b0b3b92e91ab32afd2ecbc928dcd9551628f89f6: Integrate original Spotlight supporting sources. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 4047,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "3bd0bad5b773427cf51a48e4258d5cee34c1444c",
+        "sha256": "69ab05ed0afc2001c6832796a782cf702169154e584278dacc5dbe9a8db4e30e"
+      },
+      "before": null,
+      "component": "integration_release_20261205_24b144740acd",
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightLibraryIdentity.swift",
+      "reason": "Retain the exact original component object from 24b144740acd9f2a2ff394fcea950e9a14544d41: fix(spotlight): retain byte-distinct source catalog identities. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 636,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "280afed1bc364c0326bec1bf8a2df79df43c966e",
+        "sha256": "f23bdbe3a4f434e0eab4b57a3f696cb800f3195b5987d785812ab0ea5db5826a"
+      },
+      "before": null,
+      "component": "integration_release_20261205_b0b3b92e91ab",
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightLibraryStorage.swift",
+      "reason": "Retain the exact original component object from b0b3b92e91ab32afd2ecbc928dcd9551628f89f6: Integrate original Spotlight supporting sources. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 2754,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "71cda6b7882758272865e11a5c9feb5b309d0a26",
+        "sha256": "6713693e3b2a68efc27554c352c4f5fd7c0ec507a11cb7c98405a1a62c35abd2"
+      },
+      "before": null,
+      "component": "integration_release_20261205_7b5fa07ebe3c",
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightPreviewView.swift",
+      "reason": "Retain the exact original component object from 7b5fa07ebe3c65622467afe583442dcc1f1cfa7f: Restore original Spotlight Quick Look extension source. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 9030,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "50e9a10f6031158f04e636f714b83a1038f2b191",
+        "sha256": "6ab67e3370da26a49bbec73846eb0e5afd1c000479ba24795be6b1e98ea9d99a"
+      },
+      "before": null,
+      "component": "integration_release_20261205_b0b3b92e91ab",
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightProjectionStore.swift",
+      "reason": "Retain the exact original component object from b0b3b92e91ab32afd2ecbc928dcd9551628f89f6: Integrate original Spotlight supporting sources. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 8675,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "b6d5885018aabbb1ad8193ea49a51883d7ab2fac",
+        "sha256": "1479d7957156dd91245320210d0002bf744243101bc59f9ba01969abd93a5754"
+      },
+      "before": {
+        "bytes": 8340,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "deecff66d33c946c8945863e2956aa6399d81f6b",
+        "sha256": "6a088ede62a071135eba9324efabdcebbbfad77daac8c689bd0788886c4c02f8"
+      },
+      "component": "integration_release_20261205_db4ca50916da",
+      "path": "Source/ChavrusaText/SystemIntegration/Targets/engine-sources.txt",
+      "reason": "Retain the exact original component object from db4ca50916da4d2221e937d8a6221179898cb6ce: Project canonical storage identity into seven native consumers with qualified evidence. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 27140,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "86159861394f4eaf2205c20e5aafcc49ede077a3",
+        "sha256": "0e98c691bff642e0b119cea95285bb3fa92d825275b2efc4efb80059344a5c72"
+      },
+      "before": {
+        "bytes": 4948,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "7fd6de51ce28c69f8b00fa6b25702caf6821d444",
+        "sha256": "6eae53345a62faebaf774e005aacbcac4fe78da07bf089d649d15bb0f809bf07"
+      },
+      "component": "integration_release_20261205_78a0b0b6ae19",
+      "path": "Source/ChavrusaText/SystemIntegration/Targets/targets.json",
+      "reason": "Retain the exact original component object from 78a0b0b6ae19ee15ad838f9a6834538540eae3be: Register original SharedSettings products in iOS host and native tests. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 6629,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "27c7c8d436cb1c88913d02d358b838bb3e0715a8",
+        "sha256": "fe7064e1af88bf6c29eb2861dcc02e9b075d3d4ff3c00d77e9799dad4a4eea56"
+      },
+      "before": null,
+      "component": "integration_release_20261205_727d8308b9ae",
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahBackgroundNoteDraft.swift",
+      "reason": "Retain the exact original component object from 727d8308b9ae8d5847110981da01862b6f1cd431: Restore original Action Share write and interactive intent consumers. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 12519,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "a3b171bf36f5b19e11538413505e64fcc7941394",
+        "sha256": "84fd0f0935babda0c1fcd07d1c5a363114233feb5854eabd0920f9c34ceaeb40"
+      },
+      "before": null,
+      "component": "integration_release_20261205_727d8308b9ae",
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahBackgroundUserDataService.swift",
+      "reason": "Retain the exact original component object from 727d8308b9ae8d5847110981da01862b6f1cd431: Restore original Action Share write and interactive intent consumers. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 4755,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "ab63022034ea56a146431b66b2da54273318e729",
+        "sha256": "0b176fb9d2a598969427ab7aa3e44fd00d04dc1c7a561c76e321631a537feae6"
+      },
+      "before": null,
+      "component": "integration_release_20261205_727d8308b9ae",
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahOriginalNoteCommit.swift",
+      "reason": "Retain the exact original component object from 727d8308b9ae8d5847110981da01862b6f1cd431: Restore original Action Share write and interactive intent consumers. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 1143,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "6c2b0fc4f277dc061fba4d3908ab79d7a3e43551",
+        "sha256": "5e56d70d4ebb9c8ff766bd1f5cc9c644c5945518fb6ec75f38a899d2254680ff"
+      },
+      "before": null,
+      "component": "integration_release_20261205_727d8308b9ae",
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahUserDataWriteError.swift",
+      "reason": "Retain the exact original component object from 727d8308b9ae8d5847110981da01862b6f1cd431: Restore original Action Share write and interactive intent consumers. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 3879,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "ddc374eaa1dd927d5c211462e20fb748a4a15071",
+        "sha256": "5045129697e0738f7974098f41615caf9b859243df11c3aa16d17f0e16432e93"
+      },
+      "before": null,
+      "component": "integration_release_20261205_727d8308b9ae",
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Intents/MaktabahUserDataIntents.swift",
+      "reason": "Retain the exact original component object from 727d8308b9ae8d5847110981da01862b6f1cd431: Restore original Action Share write and interactive intent consumers. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 1389,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "5e92a7ac186f768b149942df5fb6b12631944de9",
+        "sha256": "f9056747285d2260362443565a19c3646125ba88153df3ff01164860adeac162"
+      },
+      "before": null,
+      "component": "integration_release_20261205_727d8308b9ae",
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Presentation/MaktabahCompactNoteEditor.swift",
+      "reason": "Retain the exact original component object from 727d8308b9ae8d5847110981da01862b6f1cd431: Restore original Action Share write and interactive intent consumers. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 1405,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "bfce0ef4bd5c63d9f40e0a21f73a4d63127fe1b5",
+        "sha256": "e9c066e013433d95a203c75c900653da779586c2079a7ed63ea2511ccc5e77af"
+      },
+      "before": null,
+      "component": "integration_release_20261205_727d8308b9ae",
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Refresh/MaktabahSharedUserDataObserver.swift",
+      "reason": "Retain the exact original component object from 727d8308b9ae8d5847110981da01862b6f1cd431: Restore original Action Share write and interactive intent consumers. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 2730,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "05b7d42feb3a93f4dad7c0e935d2b54e76db8d52",
+        "sha256": "eca369d6dff65da5af240bd951a6aaf31232d8bad1776e490dc0d93eb175828c"
+      },
+      "before": null,
+      "component": "integration_release_20261205_727d8308b9ae",
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Refresh/SharedUserDataChangeSignal.swift",
+      "reason": "Retain the exact original component object from 727d8308b9ae8d5847110981da01862b6f1cd431: Restore original Action Share write and interactive intent consumers. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 2387,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "3b574b1701c0a7199c2097c5166d03c039bb5cf6",
+        "sha256": "fa4a75ab61bcd75aaef2c5505ecba39d291292050b3f847967a847773b25841a"
+      },
+      "before": {
+        "bytes": 2383,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "085f87c2ec582a2cd65a888f7b16391b6b9f4fe8",
+        "sha256": "d8fa1639bd4b171e89f86161e266cd0536e744cf0032eda438f897027558bf70"
+      },
+      "component": "integration_release_20261205_0c7e42102b02",
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataEnvironment.swift",
+      "reason": "Retain the exact original component object from 0c7e42102b0202b6930de8230c3baa366afaedc3: Close original annotation storage dependencies with canonical App Group identifiers. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 11014,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "f3c93361b33dac96f25354b450c19ae31bf5d1ce",
+        "sha256": "608a88a8ebbd43575ce650d37e583a3279a4618de99f8059fb31a5c1b56d13f6"
+      },
+      "before": {
+        "bytes": 8597,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "65421391b369a89cb65e14472be3e8b7355de58d",
+        "sha256": "32942fccbfac5dcbb3798508f5d54f88318ea869b16b6f280168a077ac337f9c"
+      },
+      "component": "integration_release_20261205_727d8308b9ae",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/AppShortcuts.xcstrings",
+      "reason": "Retain the exact original component object from 727d8308b9ae8d5847110981da01862b6f1cd431: Restore original Action Share write and interactive intent consumers. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 38416,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "9e6fd53cb7bb1bda2f58e6976e346d9079d4ff71",
+        "sha256": "25a37ab9bee674cf9f6e141ada7c44d422b6bdb130a4430dfb56bbdceaee6e6d"
+      },
+      "before": {
+        "bytes": 33297,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "24591f497bd6b35a9d613bb702fda24143c03701",
+        "sha256": "ea3453a340599eed3a864a90ae453ea33ff42df0de244311eb0957e1d4646390"
+      },
+      "component": "integration_release_20261205_5fcb6aff9373",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeLibraryQueryBinding.swift",
+      "reason": "Retain the exact original component object from 5fcb6aff937327acc2538275b107d6c51ee18274: Integrate original canonical library category prerequisite. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 368933,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "37557f0f6b36755d89f52aaad2d047d98f9b99cf",
+        "sha256": "e6a22b6fd367c0040dc1d03780fa9bae9d8e586907cff9cc467960f6c682908e"
+      },
+      "before": {
+        "bytes": 368419,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "2770267331eae487c4164d4197691bf70652f7c0",
+        "sha256": "c5a21167d0193e8e992e3a34575621bb50956ced0aa413d57f7ce80d826f1dae"
+      },
+      "component": "integration_release_20261205_f43f2ce06e51",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
+      "reason": "Retain the exact original component object from f43f2ce06e5194777a3ed15356049a8b6aa3c411: Integrate original scene library query service. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 29216,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "e9851eee5403afd0904c4dcd84b16c36de0b0bd4",
+        "sha256": "cdb901279467e74dee056ad1e79fd073e8150dc3ea1272de318850f7e801b9fa"
+      },
+      "before": {
+        "bytes": 27657,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "e3d7faa4b5a75cb3e57e4006246049fbddcfbe65",
+        "sha256": "820ab6016fba4afcddd6e4a82b5e41736ab4cf9378b7e3320765903936aec654"
+      },
+      "component": "integration_release_20261205_30393463cc7e",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingHost.swift",
+      "reason": "Retain the exact original component object from 30393463cc7e4a4391b18dfac74b1573cf957650: Fix native guided-tour VoiceOver and Inspector ownership. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 331636,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "b5ab970d25d8260b169ef556e0df4c66cdd01c63",
+        "sha256": "17cff397e7b94c2f8d01c9536ed342baf24f58b3856fbe018736206be2049692"
+      },
+      "before": {
+        "bytes": 330948,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "ef27ef77c373a3787d194dd6bae3ddfdcb81db3a",
+        "sha256": "2988d54931ca75a92e9fb7553e23b850da92e3f31e648271b697d0282077d031"
+      },
+      "component": "integration_release_20261205_30393463cc7e",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "reason": "Retain the exact original component object from 30393463cc7e4a4391b18dfac74b1573cf957650: Fix native guided-tour VoiceOver and Inspector ownership. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 15251,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "48b6553575af5b6761a1a06a2716a6dc4aab17fd",
+        "sha256": "90c2c44f4dce958c7ead585dd0bb6a57d349a386ec0f16d3b399c2c2da1dd27c"
+      },
+      "before": {
+        "bytes": 15187,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "3ab957d5e76a9075693251318df51369057c37ac",
+        "sha256": "102868ab32919cada418bbf70870b06e71044358a50772352950c8c7e23489d1"
+      },
+      "component": "integration_release_20261205_9c6045b67455",
+      "path": "Source/Core/Configuration/SettingsActions.swift",
+      "reason": "Retain the exact original component object from 9c6045b67455788bacb994488fc95bf724868e92: fix: balance original folder picker access and scope retry validation. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 29975,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "7bd1fc49843361b0da4a925b4a09463440f48501",
+        "sha256": "f0b3cd80cebf6d0d8b48234732b21551e7422cb7c9c4b25046beb3a6e6f02171"
+      },
+      "before": {
+        "bytes": 29903,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "9b34db6fce7e047d06b3e6ecff7d5eb580594fee",
+        "sha256": "9db707eb4b41d187adcc668fe50f69f59d830eb9209bf9ad04b28a5b9813254c"
+      },
+      "component": "integration_release_20261205_6b7dbd172c19",
+      "path": "Source/Core/Database/SQLiteDatabase.swift",
+      "reason": "Retain the exact original component object from 6b7dbd172c19ae09167de2b5f574da235ba0ff83: Keep managed bridge and search handles inside original Core reads. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 22375,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "8f2f8cc6031666b307268ee7f41dc4506945a8f8",
+        "sha256": "081490bb73a937166d746e5bdf6ad4314f08427b696f285cd7abb5521474ed0f"
+      },
+      "before": {
+        "bytes": 22309,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "40412e8c32d30930a085b46e78f3575f7a1da693",
+        "sha256": "54d2ad22f970521df56553495d02c2c0a96c449e33e485c00969a49233caaf39"
+      },
+      "component": "integration_release_20261205_4dc90ecdeae8",
+      "path": "Source/Core/TextProcessing/ArabicTextRenderer.swift",
+      "reason": "Retain the exact original component object from 4dc90ecdeae8a6556fa5e4575b41bd5a45eac398: Bind both original rendering caches to fast exact source identity. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 7816,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "b064f6287028f95fff243ccb5d9017f5a1049bd9",
+        "sha256": "c31e730edf90f4390041905465245b19f1903cfe529656bac776cb0fdbba18d0"
+      },
+      "before": {
+        "bytes": 7479,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "435ea4d1764c0c43e38fbc9c6c74f8ba12ded50d",
+        "sha256": "9082321868b1e326c88268896b74fd39b0a6b427c9c73a7b8d4f853d1bf4746e"
+      },
+      "component": "integration_release_20261205_0e953c1e1dbf",
+      "path": "Source/Core/TextProcessing/ReaderStateManager.swift",
+      "reason": "Retain the exact original component object from 0e953c1e1dbf27406d796cbdb2ef720366758bc1: fix(reader): retain undecoded legacy state during migration. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 1110,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "1fdac52a6cf28878c6491591d63ea4a5268c0e7d",
+        "sha256": "ae0806bded0f9f6ec44a697158a2744ed59ca25ae21394b502e11eeef91c47fb"
+      },
+      "before": null,
+      "component": "integration_release_20261205_338b328a06f2",
+      "path": "Source/Core/TextProcessing/SourceTextIdentity.swift",
+      "reason": "Retain the exact original component object from 338b328a06f2caaa0b36c40ee88d305523bf634e: Share original source identity through one pure file across native targets. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 48666,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "a3362911b39972eeb08dc317df8f9361e200eb68",
+        "sha256": "b742fb2ed7efae06fdc62c4e2a75ad7a0cca89f1c1f412bc369ec6f9b64a1d54"
+      },
+      "before": {
+        "bytes": 47723,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "c203709f6e627d58b32ce0ee56bce12b68e6fd48",
+        "sha256": "5c0c7056b2ca1abc16111b65f528b1d280bd052af21970f63258827581b3e3c6"
+      },
+      "component": "integration_release_20261205_73b9c580f353",
+      "path": "Source/Features/Annotations/Database/AnnotationRepository.swift",
+      "reason": "Retain the exact original component object from 73b9c580f353c5df31b4856cba57f7db7f86c331: Restore original captured annotation connection for background writes. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 16370,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "8f3445c38848c85d99d86428d0a4055ad01374d1",
+        "sha256": "ab7bf992319ce811e0b6729e8efa0982d63eab4f16eafb941430643d73afb292"
+      },
+      "before": {
+        "bytes": 15914,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "53b8fdaa80ee6b5be21467fcdfe07fba1444a8a5",
+        "sha256": "28dd542786cd86b0e62a47b66e4e0d340f45893cfdf16db663ea5202958052eb"
+      },
+      "component": "integration_release_20261205_03cdb96d3c8d",
+      "path": "Source/Features/Annotations/Database/AnnotationStore.swift",
+      "reason": "Retain the exact original component object from 03cdb96d3c8d84e0bc32965b0483b2f94fd9a1d2: Retain original annotation extension boundaries around app-only services. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 35785,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "c7db9127d996d33afe65cb452169eb8f556e4c71",
+        "sha256": "d669cbad3c2bd336d1d376bdf5a27242f1b1b0f56d094d7132621a4c5d54dac6"
+      },
+      "before": {
+        "bytes": 36680,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "6d40f617d58f70fda0028b6469ac5a8768f142a9",
+        "sha256": "a7d64c575cc7e1ec6c59e81dc2ad7e8aca7dd10e2c7c52aa587146cbefa3e14e"
+      },
+      "component": "integration_release_20261205_9290e1a22ead",
+      "path": "Source/Features/Annotations/Database/AnnotationTreeBuilder.swift",
+      "reason": "Retain the exact original component object from 9290e1a22ead3b82951fc02eb4ad6ebeaf7776e0: Fix original indices when batch tag updates remove multiple groups. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 22965,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "cd0b43c1a0264b3692c09f10ec33e2c0a5611244",
+        "sha256": "1dfe01236dca2623e014985336eb27bea9cacc2962fdb26c98218887ffd3a049"
+      },
+      "before": {
+        "bytes": 17370,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "238e8bb2a3e2a676fb59e2af888a96e8c93553ff",
+        "sha256": "1a5364d2a5f36c614f91933d1225547db1ed92614a9ac3615f3219d1445b88ba"
+      },
+      "component": "integration_release_20261205_9006b96386b1",
+      "path": "Source/Features/Annotations/Models/Annotation.xcstrings",
+      "reason": "Retain the exact original component object from 9006b96386b10247cc96e47c5105749c07960024: Restore original Hebrew Annotation catalog entries. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 4515,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "68216fa61ff01cb6aff9a0ddf7216b21c7156b23",
+        "sha256": "c27ace715087039f77265ea395f04fe041ce80dd87a283282cd0ad5f898b124f"
+      },
+      "before": {
+        "bytes": 4413,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "aefdacf6d13ea0c13d6fde3ed0b160421006290a",
+        "sha256": "1c73ff3edbc122af24050ecc088d7142c85d886547336167375bfd4d26e48392"
+      },
+      "component": "integration_release_20261205_080f1e5e0edc",
+      "path": "Source/Features/Annotations/Models/AnnotationNode.swift",
+      "reason": "Retain the exact original component object from 080f1e5e0edc677f6f86f66242744a6c254c7c64: Preserve annotation book group identity through original producers and filters. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 7329,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "b76a76dce052ceacbd5bae30973ae38c75071df5",
+        "sha256": "eff47178cbeb33e309be5f9f25767dddbc845e94d86339f77e7f8215f0b52c0d"
+      },
+      "before": {
+        "bytes": 7202,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "c2df1198f416b41155f2b05895490be430d6e298",
+        "sha256": "b85adf944409aa06570eab972f029c73034574462c41206f9cc6aeca917e8200"
+      },
+      "component": "integration_release_20261205_080f1e5e0edc",
+      "path": "Source/Features/Annotations/ViewModel/AnnotationTreeFilter.swift",
+      "reason": "Retain the exact original component object from 080f1e5e0edc677f6f86f66242744a6c254c7c64: Preserve annotation book group identity through original producers and filters. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 12197,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "d872f253289346bce87079359ed1c7dece77ff8b",
+        "sha256": "d798201565959f6007e7b36085ed520ec1de9248a6b39d807dbcee0d9f1e7d72"
+      },
+      "before": {
+        "bytes": 12050,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "a003acaf45da207adb9bf51bbd7101b58cd5747b",
+        "sha256": "b6d403789ac4a27846e40f53b014813a0c37999d6228705d73ecbd99a718fdbe"
+      },
+      "component": "integration_release_20261205_080f1e5e0edc",
+      "path": "Source/Features/Annotations/ViewModel/AnnotationViewModel.swift",
+      "reason": "Retain the exact original component object from 080f1e5e0edc677f6f86f66242744a6c254c7c64: Preserve annotation book group identity through original producers and filters. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 17402,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "aad927e8c62af4226ef51fd0ea5fd99a5df0cc31",
+        "sha256": "72e02138a26222aa44297cf750341ad8b8e065b1ee3846f62161901f257b8067"
+      },
+      "before": {
+        "bytes": 17385,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "7e236fa815c8451f9ff6d9743b5ea2a8f777e884",
+        "sha256": "cc234714d18265d9e950ccef11e265b4fd3c604298dedb385b5ef17f4314bd28"
+      },
+      "component": "integration_release_20261205_b877e225b37f",
+      "path": "Source/Features/Annotations/iOS/AnnotationListView.swift",
+      "reason": "Retain the exact original component object from b877e225b37f9f83234034e4e575fa81f88f3e2b: fix(annotations): propagate saved-editor deletion errors. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 7774,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "41a580b69688da7f81e489cb1a4d474c92af2850",
+        "sha256": "f890df2d9e015c41a960cc9c131f5345f7d842b01acb5203493d8cba9db6b64a"
+      },
+      "before": {
+        "bytes": 7187,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "d4f627265b36e47506ffbfc58d654e16a5ff3ff4",
+        "sha256": "4c22f79d40d06e7ba0aa902541c47527eb6d93d0859a17d4bf0077495d320a01"
+      },
+      "component": "integration_release_20261205_8a05506fdbab",
+      "path": "Source/Features/Annotations/macOS/AnVC+Share.swift",
+      "reason": "Retain the exact original component object from 8a05506fdbab7313ce14effd931dbb36623b34c5: Preserve original annotation RTF selection across the save dialog. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 5173,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "073b5ba558af651b1929a3ffe17970284d520248",
+        "sha256": "19de11c2e4d3b6369af042969b88e4a6c0caf79adad16181927052a019ec4702"
+      },
+      "before": {
+        "bytes": 5223,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "a74c9ded9b86bc6c8c06cf0bbe49398acf545017",
+        "sha256": "96802c192a8416aed4c31b1c980bd5e0562c9f73d41362c10c36c001c2722531"
+      },
+      "component": "integration_release_20261205_606ee767b029",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationRTFExporter.swift",
+      "reason": "Retain the exact original component object from 606ee767b02970d7393731039a3b1e193ffa6526: Fix original annotation RTF export book titles. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 3543,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "b1dfb8cfb8a31f142b18dbc47aa402637c8b1a01",
+        "sha256": "4e7bea050aab151b67ca03a4447482e7a15f193cc8cfc42244b5272249bf073a"
+      },
+      "before": {
+        "bytes": 3509,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "68c5ff05dc7e5f983ea0bb2f843a1b73bbec5bfa",
+        "sha256": "43d996eaf87957826b369cad11247c651133d97695ec2a1e32aba5e68347d3cc"
+      },
+      "component": "integration_release_20261205_b1c3754e92ac",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationRowHeightCalculator.swift",
+      "reason": "Retain the exact original component object from b1c3754e92ac0c219730c9d916382f707e9d9113: Localize annotation source part and page labels. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 14483,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "cb2cf6d5e63f7817674d8288fdbddce11608cf45",
+        "sha256": "9fc3baef82e9215cfd9e255632e2efcfcac5362dad688527cfb399eff2479a16"
+      },
+      "before": {
+        "bytes": 14449,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "04a88bad464cdddf4a9342e09cac5c2c4e86abb1",
+        "sha256": "a9561e6585a1c17f25956d3850904e8d699447c7702aaf4589d4b70470179e72"
+      },
+      "component": "integration_release_20261205_610487b13bf1",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationTagVC.swift",
+      "reason": "Retain the exact original component object from 610487b13bf1f84c4ba35c29b36e724acf039962: Fix original annotation tag picker multi-selection. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 6928,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "654d65cf4b278faa203aba7ccda3469117f7c170",
+        "sha256": "cae7a843ca52db9b52f9c4e87352287e655c027254c89fc9a13db745feaee3b7"
+      },
+      "before": {
+        "bytes": 6758,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "d4fdbc54ecb6f9f7c5b286bdf3111f37399a033c",
+        "sha256": "1638fb0ad954525c8b8007f7765fc2158db97f229633101be4c4c069f56f5046"
+      },
+      "component": "integration_release_20261205_237b1f843a83",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDelegate.swift",
+      "reason": "Retain the exact original component object from 237b1f843a836a203d775e1da5d33f6e04cd273d: Fix annotation swipe deletion menu context. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 3602,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "c8c8c1b32d2301963d87f38fffece8e3e431caaf",
+        "sha256": "fef7e09834218c7ddd13cfd069911b944a047694784f86d5c1933e5cc4cf7ce5"
+      },
+      "before": {
+        "bytes": 3548,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "4d5f9f9821d85af239bcba6f5be32eda9da5fe1a",
+        "sha256": "d6f09685bbdaa06ac283ab72faef4dd6205caecf19280a0cd175bd6e4b421779"
+      },
+      "component": "integration_release_20261205_1d564fa3ded6",
+      "path": "Source/Features/Bookmarks/iOS/iOSResultWriterView.swift",
+      "reason": "Retain the exact original component object from 1d564fa3ded6b0f89e8d5791ef2d06bd1a05bb12: Localize saved-result error messages. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 4939,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "2382aa695a7fb4a293979d99a3a67f47cd32e756",
+        "sha256": "4c48eae5e1d82f51884ed76fe867797aa83d5b9e9af716ffd6045b807351b93d"
+      },
+      "before": {
+        "bytes": 4949,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "5b380caddddad2ef2dcf658472e7333b44214fd3",
+        "sha256": "85c413c17032dd8b1175634623673a842d5ec728b375908858f15262bb0d426f"
+      },
+      "component": "integration_release_20261205_b4df2fae5dc4",
+      "path": "Source/Features/Bookmarks/macOS/ResultWriter.swift",
+      "reason": "Retain the exact original component object from b4df2fae5dc42099fba45fb465da11e360cdd093: Fix saved search writer query snapshot. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 6920,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "a617b1334cfaebab087b43178874cf49597b6509",
+        "sha256": "506fe3b6df53924d83793988b4be4390a75eac40882fa252ae80f341ec14a161"
+      },
+      "before": {
+        "bytes": 6855,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "c4efe95bd0992fada6036cc2f6d78955023df5f4",
+        "sha256": "10c4f6951433a53b0c3bdda5f08b9f980a8510d7bf361b7e941a368f0557ef22"
+      },
+      "component": "integration_release_20261205_be1af1f4d5bf",
+      "path": "Source/Features/History/ViewModel/Extensions/History+Core.swift",
+      "reason": "Retain the exact original component object from be1af1f4d5bfeab493305f144a61481575054575: Fix missing-book history position retry. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 1306,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "398cec1fcd9a39f9268ddff22b0472270e4ae262",
+        "sha256": "8ac55be439c3a0a11e4a96926f8f092ee527db036859d32ec363129dc9c3686d"
+      },
+      "before": {
+        "bytes": 1350,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "0b2056566effabfef572f4ae1a56b6db36a12343",
+        "sha256": "ccdd6cba56e4111d0b88d2925dd903937888246edf57837c2af26e485c7360ad"
+      },
+      "component": "integration_release_20261205_7cb56a1b6224",
+      "path": "Source/Features/Library/ViewModel/Extensions/PaginationLibrary.swift",
+      "reason": "Retain the exact original component object from 7cb56a1b6224d8ca6f33e7b287491f43d869a664: Fix downloaded author search pagination while preserving flat lists. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 7528,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "28d9192f69ff75a9ef2219415d06066503d18f84",
+        "sha256": "e1a4bd511863093f54187fa83f78a2907ec495d208a9b4808b54ca6f77d63887"
+      },
+      "before": {
+        "bytes": 7474,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "fe975ab7c800265e637f0c12447ab2aa8a347874",
+        "sha256": "32e78875a4a88db9a0bc07d0032ef94156ba51bca9311e68b7c9d22c8691e6c8"
+      },
+      "component": "integration_release_20261205_717af37d6008",
+      "path": "Source/Features/Reader/Models/ReaderState.swift",
+      "reason": "Retain the exact original component object from 717af37d6008109ee02f573cab7f99e76842d9cf: Restore original selection equality in reader session snapshots. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 14471,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "93b4327a1b8cf22c65e369aac866894ec4678d33",
+        "sha256": "cd4db06eb4b27c05bdfd262650ea2210b7a510e46c102086e60793f39e744706"
+      },
+      "before": {
+        "bytes": 14413,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "06ded3529656a0ff88c827df811c106245e5de58",
+        "sha256": "a917c2b5973562ede4a7499ef86f2b5f0c56abdf26a3386c7879f69cd41cf930"
+      },
+      "component": "integration_release_20261205_8446a57f6ebb",
+      "path": "Source/Features/Reader/ViewModel/BookTOCViewModel.swift",
+      "reason": "Retain the exact original component object from 8446a57f6ebb37370ece4d486cab720e4bac9641: fix(reader): clear TOC failure after structure recovery. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 3048,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "97c07e4a9bbef0dc174d488b0c1ef48dbeaa29fb",
+        "sha256": "6a296369db0a6d8d487f32df65cd2d7c9e69c591691a56c0cd1a682145373987"
+      },
+      "before": {
+        "bytes": 2958,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "7be95f29d3c8388159d7ea2b625e37fa78c59e43",
+        "sha256": "a633fbcf08a692ce4edee24b4c1482788e875268c7c8626d872831f54c51109f"
+      },
+      "component": "integration_release_20261205_003ee502faf7",
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Citation.swift",
+      "reason": "Retain the exact original component object from 003ee502faf70c894b0d151ec87c5c35a85d2f15: fix(reader): localize original citation page and part labels. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 8433,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "a036a4bc9b64fab2a097b01e61d567536fc8450a",
+        "sha256": "d605ecd8bda986e1b399366c3437a61dd95db101f2f12b50620ea7c3c6d776a9"
+      },
+      "before": {
+        "bytes": 5378,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "dff3cecf5510770a9cd0aff8c55b0040b69cf528",
+        "sha256": "5df1249a6f4adab791c54c06e9c02af1e0252650d77327dc5b7bb00f0ecfef6f"
+      },
+      "component": "integration_release_20261205_f7b86d146703",
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Navigation.swift",
+      "reason": "Retain the exact original component object from f7b86d14670302764dbead30b235a1b9ff0c2ca3: Guard reader jump publication against source changes. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 3985,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "7a31128648b069bcdc0723fb4f34bfc253f34e73",
+        "sha256": "1b884808738ff14381997db9549e729665a2ba46330c44ce0f473a851c4e9ab8"
+      },
+      "before": {
+        "bytes": 3984,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "df2727371a0cf697dc65a4ced8f89fc75737adb9",
+        "sha256": "def9ddcb4206ed8a25ba5d7fa8413e6bd8ff0f3e7c72cad4f1180a8a8b99a024"
+      },
+      "component": "integration_release_20261205_2c47dd751068",
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+iOS.swift",
+      "reason": "Retain the exact original component object from 2c47dd7510689abf16c5930830aecb2d99ffe369: Fix reader search and table-of-contents focus dispatch. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 6601,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "3f3398c3993e02b4f72d20295cac99e786460919",
+        "sha256": "f0878d299b29ffe6590fa29e9160ae583bcf80d18a5a981250b484e6711434de"
+      },
+      "before": {
+        "bytes": 6201,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "6fa2cad8f09553a16293fa630c7346691cadab93",
+        "sha256": "4e0cc88490a2b25a03aa1dea6bc5ccbb0067b5b9238cf4d82780b0990ad45d60"
+      },
+      "component": "integration_release_20261205_629357d18b12",
+      "path": "Source/Features/Reader/iOS/Toolbar/iOSBookAnnotationsView.swift",
+      "reason": "Retain the exact original component object from 629357d18b12aeb651359b1c82d5ea8133498123: Fix book annotation editor deletion error propagation. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 15586,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "dbf15ba68287a4139a945ed9365c7772b78baea1",
+        "sha256": "7455e58aeb706d3a7b97b257c5b2a644c8e179c4aa35c2c7d467a9e139cc56f0"
+      },
+      "before": {
+        "bytes": 15405,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "5fec784c52e0e94ef42786c62ffc8e903bd0afcb",
+        "sha256": "8ccca6016a8e1562291792df70aac1cc576d0fd4bc6fb8f40dbfacbde0b141fa"
+      },
+      "component": "integration_release_20261205_cae561e1e85b",
+      "path": "Source/Features/Reader/iOS/Toolbar/iOSTOCView.swift",
+      "reason": "Retain the exact original component object from cae561e1e85b01f4ed27cd63befdcad959a77339: Refresh original TOC selection when structure nodes are rebuilt. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 8801,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "e401991c500a1986eb50b131f51fac73a91e8231",
+        "sha256": "3f6285bff69998a99f95c3cf059f25dca0077e30d53670230722649e09efa931"
+      },
+      "before": {
+        "bytes": 8250,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "8c2588b5e415e6e1540370ed0edc62fc2623a09f",
+        "sha256": "d202beb466c7c4c1b0a9e663881613dd78da5222203f732e024afb9fed4e155d"
+      },
+      "component": "integration_release_20261205_9a8006f61f2f",
+      "path": "Source/Features/Reader/iOS/ViewOptionsView.swift",
+      "reason": "Retain the exact original component object from 9a8006f61f2f367b01a56bcba4c95f710b64a0b4: Preserve custom fonts and reader choice when deletion fails. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 31901,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "b28126300a341e908b81cb850db54b034a735a23",
+        "sha256": "cdd9c5740a5bb0798f5982dd0b86a3759ac1546c47e73436e7e19922cecb0803"
+      },
+      "before": {
+        "bytes": 28677,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "f07e4a55cba3cde1af732daa96a090d1c562faf0",
+        "sha256": "08dcb0ff693a1682a1ebb68066ddc46e49f2d545a667487b847e6373cfa8b0c5"
+      },
+      "component": "integration_release_20261205_bb960c94e2fa",
+      "path": "Source/Features/Reader/iOS/iOSAnnotationEditorSheet.swift",
+      "reason": "Retain the exact original component object from bb960c94e2fa62fed413e47a04230093f56ce5e3: fix(editor): surface original lower-form deletion errors. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 14993,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "fceee48da97172b13e4b822df41e17cdfb83fc4a",
+        "sha256": "21e82827702b9be37ef6d288b731b7b9aea209ed86bddff646e488703c4c2be4"
+      },
+      "before": {
+        "bytes": 13409,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "5b83efc38d16b7aa4418a6c5bceec680887e4b1a",
+        "sha256": "5e4eb29c6369a03d04aeb8c01ced2103a45ca2699c191c66a1a78cd3e5a39e08"
+      },
+      "component": "integration_release_20261205_0961b57ebd1b",
+      "path": "Source/Features/Reader/iOS/iOSReaderView.swift",
+      "reason": "Retain the exact original component object from 0961b57ebd1b11814476fbe611b3274f8c3714a3: Fix saved-book annotation updates through original persistence paths. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 52589,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "004d37ceaf9885eb7065bb14eac193ebe8aac275",
+        "sha256": "f606e0687c9d7a26d4d982bfc80be2ca4bb5801c821eab610283954682c5a6e2"
+      },
+      "before": {
+        "bytes": 52508,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "30acf466560bc27f7934a20a2c0c194f046dedef",
+        "sha256": "ec947f59a88b028209138817c938587f3f98fa3e8484778df7bd22e3003800c5"
+      },
+      "component": "integration_release_20261205_9531a6d37964",
+      "path": "Source/Features/Reader/iOS/iOSReaderWorkspaceView.swift",
+      "reason": "Retain the exact original component object from 9531a6d3796401af9104e42ae9d4cf209258f38f: Integrate original Inspector cohort on current source. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 3431,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "b98d2b6ba04626c534c5f7b24108ddf2ff8a4bc0",
+        "sha256": "b3ff28711a720e1c85c7ca3995c1513ac416fa4433e3e1ca69c5627ae8e8a202"
+      },
+      "before": {
+        "bytes": 3431,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "9ba1136184f18daa008962f131cc9a52beea3255",
+        "sha256": "a9251fc8ccf112242e0b6430e4d8a845b7aae4aed85019f7b69ccf4463d16610"
+      },
+      "component": "integration_release_20261205_45ff12ef75d9",
+      "path": "Source/Features/Reader/macOS/Navigation.swift",
+      "reason": "Retain the exact original component object from 45ff12ef75d9a0e0854e70e857ebc62fdcab9e38: fix(reader): cancel abandoned navigation slider requests. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 11314,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "9763bb6c7b7803f52dd5221b469f3df32f8f3981",
+        "sha256": "59f79dd84a68ac185334c13156d105808d12f21f395256394e1cc535ce79068b"
+      },
+      "before": {
+        "bytes": 11220,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "2190ed8e2dd342be75219b6aec9cbdc6bb48e401",
+        "sha256": "bfd096fcd43ca43c8c93fa5f3bcfdc90e1a1783f88821f7f5ab2e33b89dc5906"
+      },
+      "component": "integration_release_20261205_70a7fb59517c",
+      "path": "Source/Features/Reader/macOS/SidebarVC.swift",
+      "reason": "Retain the exact original component object from 70a7fb59517c8070c404a50db3162f2d7f48739e: Fix active reader TOC filtering after source replacement. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 2964,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "e8c98af739dc2ac30c3e94af1c5c78ff527e1658",
+        "sha256": "16d76f7ef7c4fea674cdd8c09d56857fbecb10a7307027c3a127fe704f059b36"
+      },
+      "before": {
+        "bytes": 2677,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "fcd8e53a09eb2a5c0bc9c51352576c8b7ef7b110",
+        "sha256": "569676fc0c4c78d08871b21bb61925d59ec70bc55aa70460b4aa704681795ff4"
+      },
+      "component": "integration_release_20261205_9abdf30199d1",
+      "path": "Source/Features/Search/Models/CopyableResult.swift",
+      "reason": "Retain the exact original component object from 9abdf30199d13198fc6ae4b2abeefffb4a8b7b8f: Preserve canonical source references in generic result copying. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 2812,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "0e60443c34eb743ba265a513db2752c60263b029",
+        "sha256": "a03774efd73700c42ec967c6a6f7c83bf361199dfc2eae825290a1f78b67fa76"
+      },
+      "before": {
+        "bytes": 2507,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "e764570d667d393b60b4427fce1663c0567a899e",
+        "sha256": "9e9863d24fb645561e955aa275e7355842d76ad051fb1562cdb8be8afb3799ec"
+      },
+      "component": "integration_release_20261205_8e3660927a35",
+      "path": "Source/Features/Search/Models/SearchResultBuffer.swift",
+      "reason": "Retain the exact original component object from 8e3660927a35c45ccf1cccb0bb368bfeba038c50: Fix cancelled search buffer timers draining replacement batches. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 37388,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "3c0da17d1b09adac827b35859940fcfbdc575b77",
+        "sha256": "85620f580f9370645008a1d495c9bcd0cfe43a7f21070c0809f3420e47fc4a35"
+      },
+      "before": {
+        "bytes": 37364,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "505eb9ff52842307b8b800a0cd207e151e6416bf",
+        "sha256": "61abb04cafb4cd0daaa0aaa99724a93ffad7d5aa0e5f454ddfa5f7318fab2c8b"
+      },
+      "component": "integration_release_20261205_e163a620a931",
+      "path": "Source/Features/Search/iOS/SearchComponents.swift",
+      "reason": "Retain the exact original component object from e163a620a931d7972dd8cfefde06e398dd3874a7: fix(search): hide Save Results when no action is connected. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 24773,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "d4fa7b1a930a02047cc6b94e9a522a863166e7dd",
+        "sha256": "21b5827d4b9983053329a01377bc1d2f4dff8c3d4fcc0b85118ffbc7ace0f195"
+      },
+      "before": {
+        "bytes": 23463,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "ffafc7945e802eb44e22bb9606eb024637bbdb7c",
+        "sha256": "09b0b02fc45046854121489c9e078dbb206880c85076a66cc4cb7d8d41fd6671"
+      },
+      "component": "integration_release_20261205_12eb2896a842",
+      "path": "Source/Features/Search/iOS/SearchResultsListView.swift",
+      "reason": "Retain the exact original component object from 12eb2896a842da732d2d2450ce9a6facf3e12d04: Localize legacy search result location labels. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 14928,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "2c50511983cfc4661f18c1575b5221e4a00f4f84",
+        "sha256": "58f7b72a83212b8a5baa922f9012fcdba044586ae767078d7647d2c32cda5b9a"
+      },
+      "before": {
+        "bytes": 14727,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "88159e1ce914ed5b081e72223d3fe85b4896c11c",
+        "sha256": "e610d23f2870f96743375ca20d0cab04b75bd52dd37172facd7195bb171e695f"
+      },
+      "component": "integration_release_20261205_7613229863af",
+      "path": "Source/Features/Search/iOS/iOSSearchFilterViewController.swift",
+      "reason": "Retain the exact original component object from 7613229863afff7befd514aa47afcdc9a0f83fca: Fix search sidebar refresh after external selection changes. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 11036,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "272d29869d5c64ad8a1077183b621354145d831c",
+        "sha256": "edaee06185ec277aa981be0f84505f2f7c9398bd1fc0be96b3a0b047af1b1ddc"
+      },
+      "before": {
+        "bytes": 10834,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "a058564182673e70a7e885dedfd7510c0fbf5ccc",
+        "sha256": "d6b3e7fb07d68a8fadecd474c428ff4b24673ddfdb377d77ea6f94517bf0f500"
+      },
+      "component": "integration_release_20261205_5a64f636199f",
+      "path": "Source/Features/Setting/SettingsViewModel.swift",
+      "reason": "Retain the exact original component object from 5a64f636199f61645871192dedfe6497425d8c9f: Preserve Settings completion through annotation folder collision. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 5893,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "1e71c380595f5f579d1f238ab65ae7c6f4c91e6e",
+        "sha256": "54610a8f0acd0b8986343602f34fa7945a945bae69080128fe5037d1c621cbbd"
+      },
+      "before": {
+        "bytes": 4968,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "537bac3ad5570284bc8a75d6c81871fb2484c75f",
+        "sha256": "58f3be9e7e1d5b9291236bbda7dd51c6aaac47664816e7c9d784833830862f55"
+      },
+      "component": "integration_release_20261205_70c8f6b6414f",
+      "path": "Source/LibraryBackend/Annotations/Annotation+LibraryResolution.swift",
+      "reason": "Retain the exact original component object from 70c8f6b6414f9a3dbfccaf130312d28516b6cdc4: Fix annotation source ranges after lowercase expansion. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 39930,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "09b8eb95a7459acca7a71e619f0c1cf0e10e2198",
+        "sha256": "1edb32c791991cf8756a16bbc2876f01a96e6aa680bbef3d09d04bf3c4065250"
+      },
+      "before": {
+        "bytes": 39203,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "3a9ce90473b3489971cb83bdfccd8952efc19e4e",
+        "sha256": "1b32bd31bec9740a8a9322e6a904f525c19e0528b9ed101902eb796852d18a47"
+      },
+      "component": "integration_release_20261205_6b7dbd172c19",
+      "path": "Source/LibraryBackend/BackendCoordinator.swift",
+      "reason": "Retain the exact original component object from 6b7dbd172c19ae09167de2b5f574da235ba0ff83: Keep managed bridge and search handles inside original Core reads. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 1192,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "96cc0a805ab1c4837a43da252b110e0e89a33028",
+        "sha256": "cc5ffea64f9a798ddd2970ccbbc67bb69f36e8512161bfbe6d395a3b8b6ec1de"
+      },
+      "before": null,
+      "component": "integration_release_20261205_5fcb6aff9373",
+      "path": "Source/LibraryBackend/LibraryCatalogCategoryIdentity.swift",
+      "reason": "Retain the exact original component object from 5fcb6aff937327acc2538275b107d6c51ee18274: Integrate original canonical library category prerequisite. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 6619,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "536223f741c01cd49a5d5b27f68e5d70469f02f5",
+        "sha256": "c9f784c03cb64edc528a0e89c3a6fea8ef50a5612a55c6065802c49e01828679"
+      },
+      "before": {
+        "bytes": 6543,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "f6631839b2d3255e1e3b72f5acbbfca9a274195d",
+        "sha256": "5451ab37151f881feef36996ac7fa052ee973d95d2e640843285cb8528ac1551"
+      },
+      "component": "integration_release_20261205_53323b050426",
+      "path": "Source/LibraryBackend/MaktabahSearchSnippetFormatter.swift",
+      "reason": "Retain the exact original component object from 53323b050426031c45645bd04a31b4fc88124e92: Preserve a single decoding level in search snippets. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 5935,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "e243bf5955b3c3e0a520085100ab4429195d7917",
+        "sha256": "735480077488a64d89e6bec8559e8dfc550a31a1769dccd0bb7a088418e27811"
+      },
+      "before": {
+        "bytes": 4955,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "b913b645b8a9492409e9c6c66cc1a14b7d1b559e",
+        "sha256": "9f868cd239d358d66905129738057433f761a16e3a097b7857e3d49803de0410"
+      },
+      "component": "integration_release_20261205_eeb0ac5c2a38",
+      "path": "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift",
+      "reason": "Retain the exact original component object from eeb0ac5c2a380883dd324dacd9d483203e3b0c85: fix(study): retire commentary contexts on exact source changes. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 5853,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "90afd873d5497c05669ae48c549dde0ef0ef7dc9",
+        "sha256": "1d95470c98119e021d9bac1d5db4bf5fa58ac3e0f4f029dfd812c17a40efd57f"
+      },
+      "before": {
+        "bytes": 5840,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "42be16115cb543d1149764a6034ca20797731a66",
+        "sha256": "abb95d45c7f9a7d9ffc0a97d9fc97787e3b9aa4696ad5430a2f1a1ede8b7ecf1"
+      },
+      "component": "integration_release_20261205_ef7bd5c63e03",
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyCommentaryPane.swift",
+      "reason": "Retain the exact original component object from ef7bd5c63e03a96c329b3080abf4b0e9eb49cba0: Keep Study commentary picker selection within available groups. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 13244,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "0fb94bff8cf5075aaf7aa2638b486e78135cc0e1",
+        "sha256": "4d1d0b45f3e1edc8bc4887eb46ccd8940f74759a869eca62b316cb8d9bb61108"
+      },
+      "before": {
+        "bytes": 12021,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "5b72786782fa7c17933603a0359ad307ddf6f635",
+        "sha256": "c8d798653f109affa7ac1d316228a8b61db55a106aad928346415fe9e2faa93c"
+      },
+      "component": "integration_release_20261205_d865363850f9",
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift",
+      "reason": "Retain the exact original component object from d865363850f9ed44bccb7b1f3a4a6e6e0b78751b: fix(study): bind original reader ranges to exact source bytes. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 9161,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "a6fe707c1bff264dfd62291172f28e0e267fc462",
+        "sha256": "19f5f1d641b265d81e314515295726f466590a7725849676e18e1e4e8074ef1e"
+      },
+      "before": {
+        "bytes": 8363,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "97b4719ecd1ac182ed2be4b9ac758869c49f82a1",
+        "sha256": "2dd908b2bfcac29cfda7d9f606c51f21f84f6cf9cf9c760eef19e1781c62cb85"
+      },
+      "component": "integration_release_20261205_aa4b3c8f4253",
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutControls.swift",
+      "reason": "Retain the exact original component object from aa4b3c8f4253728d023f755a53c28168edc7b79e: Preserve future study defaults and report save refusal truthfully. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 11604,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "02390145d1c8c29b23a2dde9ff1c4cd4013b937c",
+        "sha256": "fda7814f5743128c0cbe8efe803f7398272b0e489f96378ae2a13987982ff894"
+      },
+      "before": {
+        "bytes": 10964,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "22ecfc21645bc9a242b5db99a7140888d1bd416a",
+        "sha256": "9b9e41a72da6a911b266aeeee0d4050dfeb209434810210d08ab3b84556f1fcd"
+      },
+      "component": "integration_release_20261205_aa4b3c8f4253",
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutPreferences.swift",
+      "reason": "Retain the exact original component object from aa4b3c8f4253728d023f755a53c28168edc7b79e: Preserve future study defaults and report save refusal truthfully. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 11729,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "9bed146b664942d428c8f178f9e854d95b096dc4",
+        "sha256": "235520d7d9d2e9926055f1bb550e87f21a68237c2fdaf28c19cd5cc2f9487d1a"
+      },
+      "before": {
+        "bytes": 11402,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "8b61de38436e4a74597ae40e52804a2a9974628d",
+        "sha256": "aff24b66ba2183e446290cfbedcdf39de894f622b116c6a33379343351105df8"
+      },
+      "component": "integration_release_20261205_0d30a4e1ce98",
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift",
+      "reason": "Retain the exact original component object from 0d30a4e1ce98bfa0775759386099f76c41240c04: Fix study reference ranges for descendant segments. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 21224,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "53ec7a5687f2efd3f4d4965c9c466d83cd467e20",
+        "sha256": "64a0c506bc8ce0e5b82787b20407bcf4bf937c74da46927d33f692425d4f1407"
+      },
+      "before": {
+        "bytes": 20710,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "0877e2f4ac2810086bf9fe7c47683e027be7e401",
+        "sha256": "97cfded34af7770f867aee160b321c8feb53ab7990524f0b59328afa7754b4aa"
+      },
+      "component": "integration_release_20261205_6042034a4443",
+      "path": "Source/LibraryBackend/StudyLayout/Rendering/LibraryStudyTextBlock.swift",
+      "reason": "Retain the exact original component object from 6042034a4443e05d7f423dbecef5db9bc80b38ff: Reuse fast exact source identity across Study text actions. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 429774,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "3c1da6042c181c286e80c660ccedcaab1211aaf3",
+        "sha256": "c2d60447237306440274314406c9299af5ff7ce7754f182804169d2ea3e42853"
+      },
+      "before": {
+        "bytes": 421988,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "db4c980546fbb25111a7240bb1174d73386aa416",
+        "sha256": "55344fdeebc011ee59fdf89b3b019c7b52255fb2c236d97b8bf23afca3a37465"
+      },
+      "component": "integration_release_20261205_3612f66ea008",
+      "path": "Source/Localizable.xcstrings",
+      "reason": "Retain the exact original component object from 3612f66ea008ad3d501f3a5b4e528492b99a9913: fix(command-palette): localize command counts in all supported languages. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 2571,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "ab3b5d6ef84be001df8f3836362b5d533f01446a",
+        "sha256": "bde6df4dbc5e53e857857bd980b4170096fc7586768328834ce9b8007543a402"
+      },
+      "before": null,
+      "component": "integration_release_20261205_867526ad2108",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionUserDataMutation.swift",
+      "reason": "Retain the exact original component object from 867526ad21089a8c671a4f0693d3fbe034e7fcf8: Restore original native user-data mutation entry on current ActionCore. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 81558,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "5a36f730c27ee8615b58b646423c3127b9d71bab",
+        "sha256": "b54733ce70e28e9326d7e5073a04c8830c47bb4ed100a73aa72565bc2dccdaaf"
+      },
+      "before": {
+        "bytes": 79863,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "ad8312cb32ce049d3474f50364f38675e1b87ec9",
+        "sha256": "6ea67f639b923df9c7fb605dea944ab0168c59dd1f36f67cdb48f346d5a95a00"
+      },
+      "component": "integration_release_20261205_867526ad2108",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionExecutor.swift",
+      "reason": "Retain the exact original component object from 867526ad21089a8c671a4f0693d3fbe034e7fcf8: Restore original native user-data mutation entry on current ActionCore. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 5676,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "c90ed098f80832113a490b08289f1d50391902e2",
+        "sha256": "8eaf3f0e1ad395fcae0b1c02f4214a063e5813530433a1d3a080abc91c9358ef"
+      },
+      "before": null,
+      "component": "integration_release_20261205_867526ad2108",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionUserDataMutationRunner.swift",
+      "reason": "Retain the exact original component object from 867526ad21089a8c671a4f0693d3fbe034e7fcf8: Restore original native user-data mutation entry on current ActionCore. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 1688,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "fdbd8537598f9df5d144e998f5aa4e4db1979fa3",
+        "sha256": "db6e08a5e436bf38db37af732755beab236e5b52bfa4b1d166501fd50536e06c"
+      },
+      "before": {
+        "bytes": 1673,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "e307ff135859121d7f5720b52277bc2387796eb9",
+        "sha256": "aac053ac7dea75abe5eadac90f29e1605118ab20a886c9d1065f5b58d46342b9"
+      },
+      "component": "integration_release_20261205_867526ad2108",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Policy/ActionExecutionContext.swift",
+      "reason": "Retain the exact original component object from 867526ad21089a8c671a4f0693d3fbe034e7fcf8: Restore original native user-data mutation entry on current ActionCore. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 14797,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "925c0a8834cc38c9503523b9cd1a2fe0d0688b12",
+        "sha256": "4c487195185c3e1db8be67af818567704be256e11ce8c842ad1e140d3adc3109"
+      },
+      "before": null,
+      "component": "integration_release_20261205_867526ad2108",
+      "path": "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/UserDataMutationTests.swift",
+      "reason": "Retain the exact original component object from 867526ad21089a8c671a4f0693d3fbe034e7fcf8: Restore original native user-data mutation entry on current ActionCore. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 51946,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "593448c565430f402d52fe110c42f74ee9939483",
+        "sha256": "e3d154fa6f62f20639b7f9cb06418212404cd0962c55c1049daecba9db171e3b"
+      },
+      "before": {
+        "bytes": 39373,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "20055c4a39b3b7f7a49707a2cf2428cf6c9c9c52",
+        "sha256": "06176aaa7998b6a827c1ed0881671d6a940dcb244f817b7e81326084ff4b7300"
+      },
+      "component": "integration_release_20261205_6b7dbd172c19",
+      "path": "Source/Otzaria/App/OtzariaAppContainer.swift",
+      "reason": "Retain the exact original component object from 6b7dbd172c19ae09167de2b5f574da235ba0ff83: Keep managed bridge and search handles inside original Core reads. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 23906,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "166c88f5b995393f2efd8fab33900ebb2baecc18",
+        "sha256": "53a9650d793f94b04e3e5d50c25a329dbbf607957107280879e084f6916c3c87"
+      },
+      "before": {
+        "bytes": 23298,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "798ea96eca64a6d403b9857dd0f302bb2240df59",
+        "sha256": "567efe8a5379ed313a0c263222cd76d7f6f89810cc0573d0b577271a1033901c"
+      },
+      "component": "integration_release_20261205_6b7dbd172c19",
+      "path": "Source/Otzaria/Compatibility/OtzariaGenericBackendAdapter.swift",
+      "reason": "Retain the exact original component object from 6b7dbd172c19ae09167de2b5f574da235ba0ff83: Keep managed bridge and search handles inside original Core reads. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 3082,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "bae17dde1ffdac67a705c56edd53ced7b4cca0f2",
+        "sha256": "20ba3b7900f3118f3986436d00b75b2a6d09b3439f6f0ef94f63638075d9746d"
+      },
+      "before": {
+        "bytes": 2487,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "fdf96bf2363cd3f5c3bdf2dbb8ec773f8ad52641",
+        "sha256": "c7f9baa8540c0940e93cafc3e487b0427ea9740bd738d350c4e1590e0b455307"
+      },
+      "component": "integration_release_20261205_0ad8867cf794",
+      "path": "Source/Otzaria/Core/OtzariaSQLiteStatement.swift",
+      "reason": "Retain the exact original component object from 0ad8867cf79416d2c8fcf84a55506adc03d296e3: fix(sqlite): preserve embedded NUL text and empty blobs. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 5538,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "1fb36e5e374d610e294869125b1fb83b49d445e5",
+        "sha256": "47f4e35dedab7f2ac5e6a761fe40c3bb0aac8fcd07310c24fdb81ffa0f0bda0d"
+      },
+      "before": {
+        "bytes": 5243,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "2306860208660129d6e03337d03e60910a5110ee",
+        "sha256": "f751ac5b16bac42d3a937ab8b40d7fc0b6876b55182934eaae6fbf146b00fda1"
+      },
+      "component": "integration_release_20261205_25286ed218e0",
+      "path": "Source/Otzaria/Core/String+OtzariaText.swift",
+      "reason": "Retain the exact original component object from 25286ed218e0e1c2a03088589574bfbd5e583f53: Recognize original heading names only at an HTML delimiter. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 71592,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "4ce213712cbb3af0f55ca82af7e1d60d18b281a7",
+        "sha256": "80db3f80ea6cea9b4c7469a0c20abef75b3aa0f36d4127d75a1601f24dae2a3f"
+      },
+      "before": {
+        "bytes": 54437,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "53cf9d8d1d4781adebda280da57f20cafe4f2878",
+        "sha256": "d76ad957fc0f133f447b4df8802ba56cd3fabd3934d8f91ff9d0f00b5c342ba0"
+      },
+      "component": "integration_release_20261205_9531a6d37964",
+      "path": "Source/Otzaria/Reading/MaktabahTorahInspectorAdapter.swift",
+      "reason": "Retain the exact original component object from 9531a6d3796401af9104e42ae9d4cf209258f38f: Integrate original Inspector cohort on current source. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 44278,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "e0d3adca7315bf31f5e6835a1eadb9814fd7a920",
+        "sha256": "6dccb278b066d9ae764a68c3f547495762f49d0e553a197171cce65b030d66b9"
+      },
+      "before": {
+        "bytes": 25941,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "b0b9f7e9a5b2a085bba7fcbe9c33ce0749f11afd",
+        "sha256": "6dc176072ae2e3e6df905b05c80a7e6a5731349d895fe1c3b617432fd7c4e265"
+      },
+      "component": "integration_release_20261205_6b7dbd172c19",
+      "path": "Source/Otzaria/Reading/MaktabahTorahProviderAdapter.swift",
+      "reason": "Retain the exact original component object from 6b7dbd172c19ae09167de2b5f574da235ba0ff83: Keep managed bridge and search handles inside original Core reads. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 43601,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "1c4117f16b2c02294e70661af12ab3b10df74ed2",
+        "sha256": "38eab97137de62e29354a168ff606e2a69d72bd8b4f8416075aaa98c7679edeb"
+      },
+      "before": {
+        "bytes": 33113,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "db869d5b8bed2c87664f299b76c34965bd4e2b37",
+        "sha256": "f35e345420da06bc87eff2c421592c8e005e94f0df3ea56d5376f715e84dd095"
+      },
+      "component": "integration_release_20261205_9531a6d37964",
+      "path": "Source/Otzaria/Reading/OtzariaReaderSourcesInspectorHost.swift",
+      "reason": "Retain the exact original component object from 9531a6d3796401af9104e42ae9d4cf209258f38f: Integrate original Inspector cohort on current source. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 32023,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "ae4053bdb18a42d53fa7f9d42d4f6ce1f33a9adb",
+        "sha256": "473567bd704b9fe1683f93c2be355623e80821fd4dc139725f93e1f817b423fe"
+      },
+      "before": {
+        "bytes": 31632,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "202f5d48a9f5f5dbce68657f56a827e803bbf3aa",
+        "sha256": "867665cb0a4c10b51b688eb73ef880b1e32d65ccaf33a0aadd21e6114ad35902"
+      },
+      "component": "integration_release_20261205_4b40fe0a8b6d",
+      "path": "Source/Otzaria/Reading/OtzariaReadingUnitService.swift",
+      "reason": "Retain the exact original component object from 4b40fe0a8b6d795bc501d2b0270b6ff4f3cba128: perf(reader): adopt original native-tested chapter ancestry cache. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 14671,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "8c51610d3a7e5f718a00b9c8b364396d203ecc55",
+        "sha256": "574f7caf0733106b548513d11dd25637aef1afb2f0877139e3f181c5d7cf7b97"
+      },
+      "before": {
+        "bytes": 14026,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "8309a88341db622e17be159fb03182a7a46eb6d3",
+        "sha256": "d7b4871ea1715d427a89e7ecb6b6b9c1eb210bdf2324b7e9ad47524bba95aac2"
+      },
+      "component": "integration_release_20261205_d04d0e1caeb1",
+      "path": "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactDownloader.swift",
+      "reason": "Retain the exact original component object from d04d0e1caeb1423b6b99c141228352bacebbccdf: Preserve downloaded parts when cached bytes cannot be read. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 17085,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "1253e9407164181093bb20489427621085b3d669",
+        "sha256": "f2f8a4b752c79a08a178ca1783247537f4561fe7e2615a9b1873fe192f252c9d"
+      },
+      "before": {
+        "bytes": 16767,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "409f509520987905f228991a5fd405945396e6d6",
+        "sha256": "4aa3f23b6d620005e35168e6f6e8914012246fed455d80eeb265346b695d22f9"
+      },
+      "component": "integration_release_20261205_7481e7bf1f69",
+      "path": "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactPolicy.swift",
+      "reason": "Retain the exact original component object from 7481e7bf1f69eafd42cf63c8bdcfcd37fe02ce76: fix(search): confine artifact identities to one workspace directory. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 9192,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "5b19711c97ba5df4c7e4d37d692fa9af01a3161c",
+        "sha256": "7a2e631b3e09404d52a0f0b6e0931ce63f0ebcc7557ed22213b52613afca0683"
+      },
+      "before": {
+        "bytes": 8618,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "b073f3c17c145aa597923ccb34c96c29800b49e1",
+        "sha256": "a8e68a5c848ed11011aa9e98849fb45a5ef2e461cb477e0ec190793ff286ed42"
+      },
+      "component": "integration_release_20261205_9268ac91817d",
+      "path": "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactReleaseClient.swift",
+      "reason": "Retain the exact original component object from 9268ac91817da20da93dd4b0ee0fb822e380b63c: Honor cancellation during search artifact discovery. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 1044,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "c064e5fe4c4ea327dddc95b04a06f697d0191cf9",
+        "sha256": "473641fb026acff4374778ea106b0b384bf5f49cf62ff9be424defa000f5d075"
+      },
+      "before": {
+        "bytes": 977,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "af5eacbd314306e836e9aa153cbd2cb55c2dd5e9",
+        "sha256": "72076785cbad55847681725bcef3ca038d0e714911026fbe16d70b365cc3ac6d"
+      },
+      "component": "integration_release_20261205_c6bd1973a674",
+      "path": "Source/Otzaria/Search/OtzariaSearchSnippetRenderer.swift",
+      "reason": "Retain the exact original component object from c6bd1973a6744b176fc3deee255aec679512bcc0: Preserve escaped literal text in original search snippets. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 38043,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "fff34e3fcd591f9b13c2dd6e827873e32393c739",
+        "sha256": "fd47449a9c62a2395991d95817bb6bf2cf47b8d17f552347143774209a0e897d"
+      },
+      "before": {
+        "bytes": 31533,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "fa0d5964d3462ae1cbaf2dc4014a7d1e04062965",
+        "sha256": "be4e560a8f2482bbf98f59540c40b7ff76872ec7c3adca135fcd3ef68c354d83"
+      },
+      "component": "integration_release_20261205_6b7dbd172c19",
+      "path": "Source/Otzaria/Search/OtzariaTantivySearchRepository.swift",
+      "reason": "Retain the exact original component object from 6b7dbd172c19ae09167de2b5f574da235ba0ff83: Keep managed bridge and search handles inside original Core reads. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 7156,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "c03dc993594b14ff7d6746c178440d60cc1d007a",
+        "sha256": "00a17f45649db1b8704fb1e442177796e740f707c3fa11fd8a8490a5e9f61ac5"
+      },
+      "before": {
+        "bytes": 6909,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "d37ba6b5d9b918e3fa6fc0ccec97a15346622851",
+        "sha256": "9b6ec287670e150f3adb5eff68ad405a3b7ac5dbe7a72c80c837200392f64291"
+      },
+      "component": "integration_release_20261205_9531a6d37964",
+      "path": "Source/Otzaria/SharedCorpus/OtzariaCorpusProvider.swift",
+      "reason": "Retain the exact original component object from 9531a6d3796401af9104e42ae9d4cf209258f38f: Integrate original Inspector cohort on current source. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 422,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "8f142a29f2b958238421d6776b4830f42cfd53cd",
+        "sha256": "22bbf13b90e8caa66ab628c3cb0ffa36697b27719bd1b1d916a372eca3063130"
+      },
+      "before": null,
+      "component": "integration_release_20261205_0c7e42102b02",
+      "path": "Source/Otzaria/Storage/ITorahAppGroupIdentifiers.swift",
+      "reason": "Retain the exact original component object from 0c7e42102b0202b6930de8230c3baa366afaedc3: Close original annotation storage dependencies with canonical App Group identifiers. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 114324,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "882536d42befec8bf85974be42a66ac11b59e719",
+        "sha256": "d337c4da68078dacf0ca155fd0ab89925694d9e43fdb363ff1e5e31e44be3aa7"
+      },
+      "before": {
+        "bytes": 114294,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "db39c0fa2d5435d3b923d18ac65aabcd90c2a531",
+        "sha256": "93f5f24a7e3da04ed20cd01476f281dc5cab451e67774b28ed92e2339a009efd"
+      },
+      "component": "integration_release_20261205_0c7e42102b02",
+      "path": "Source/Otzaria/Storage/ITorahSharedContainer.swift",
+      "reason": "Retain the exact original component object from 0c7e42102b0202b6930de8230c3baa366afaedc3: Close original annotation storage dependencies with canonical App Group identifiers. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 13001,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "6f7ff810be7be45b5382a53ad2cc72cee5792cce",
+        "sha256": "5569929e58514347364d7fd234fbf176ad5c4f7a1276eae56468c4865bdd595b"
+      },
+      "before": {
+        "bytes": 12146,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "f389b5e64a391b818731aa6918b95b8d7fbc9e4e",
+        "sha256": "8e02c43fe534d2f703be0539a6b910bb99759b140966c1ea560654fc41669ad4"
+      },
+      "component": "integration_release_20261205_ebe3d4222b24",
+      "path": "Source/Otzaria/UIRouting/Sources/OtzariaUIRouting/Guides/GuidedNavigation.swift",
+      "reason": "Retain the exact original component object from ebe3d4222b247ef40303dce64b01c5dfe85d038d: Keep guided tours usable while bounding active navigation. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 16100,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "364504271d115757553f70b985d949d66bb2566a",
+        "sha256": "22d73852b9fd2fdcc567c9b92f1baeb52ac2e05ed4c4e53af0dfed5baa00e65c"
+      },
+      "before": {
+        "bytes": 9572,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "2ffd9909989e07e634de083be8d6f65ffe05fd3a",
+        "sha256": "3630cffaf740ba45da009daf8f6de456666f4a3d1894f6a7db9462559621ed54"
+      },
+      "component": "integration_release_20261205_ebe3d4222b24",
+      "path": "Source/Otzaria/UIRouting/Tests/OtzariaUIRoutingTests/Guides/GuidedNavigationTests.swift",
+      "reason": "Retain the exact original component object from ebe3d4222b247ef40303dce64b01c5dfe85d038d: Keep guided tours usable while bounding active navigation. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 15510,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "db3ec99fc81e6f6f1a7be24819d1d32ee06f045c",
+        "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e"
+      },
+      "before": {
+        "bytes": 12572,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "91acd0ee14b93d3ba661d262b267e522b1e44956",
+        "sha256": "9db878b285dc69a0c86f4b7a97eab923860bd9d6aa07b2b3d6f572a0dce8ac81"
+      },
+      "component": "integration_release_20261205_21d0f4ff6f50",
+      "path": "Source/Sefaria/Domain/SefariaModels.swift",
+      "reason": "Retain the exact original component object from 21d0f4ff6f5067d1b29fc1e5945008d9ae266b03: Integrate original strict Sefaria source and edition handling. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 28563,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "9086d75178a668702711b51e346718381a83a22b",
+        "sha256": "56681f88a450d000adc56ed08db4a791e7d6efd898f277cd50c247e6885aa7f0"
+      },
+      "before": {
+        "bytes": 22303,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "b11caf953f373918d3e17e5741a8e94e343eeeb5",
+        "sha256": "26ead1f0adfc7d5e0acf920a5dda3937140ca8aab7f5b72a46465f2352c4be71"
+      },
+      "component": "integration_release_20261205_21d0f4ff6f50",
+      "path": "Source/Sefaria/Network/SefariaDTOs.swift",
+      "reason": "Retain the exact original component object from 21d0f4ff6f5067d1b29fc1e5945008d9ae266b03: Integrate original strict Sefaria source and edition handling. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 63054,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "d195c398a78b20c7faa0a4d9b5bcc9fe8999831a",
+        "sha256": "7c39f5f65f0addb4177799df6431153b6125500d2bed94c698ef78fc97b4558e"
+      },
+      "before": {
+        "bytes": 42923,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "736244c3242b1f483f38b2d606408d45a19bca1f",
+        "sha256": "b5f574b845861c68aa80bb38befa8703217b9628be199fc4132f6a9d5d184395"
+      },
+      "component": "integration_release_20261205_21d0f4ff6f50",
+      "path": "Source/Sefaria/Network/SefariaRemoteStore.swift",
+      "reason": "Retain the exact original component object from 21d0f4ff6f5067d1b29fc1e5945008d9ae266b03: Integrate original strict Sefaria source and edition handling. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 17782,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "111bdf70a298cc2f4b0ee264f2581a21aa4ba536",
+        "sha256": "42a725687972dcbc08ab7eba22ae6fea681b3abdd13405776d879124871220e5"
+      },
+      "before": {
+        "bytes": 17455,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "cb7c27c0e454aa9a45d3ea92bca427512fffb431",
+        "sha256": "b78f33183a30d86d1a6017f4c669937824426d564e1ebb52a883d1e0fe1f5854"
+      },
+      "component": "integration_release_20261205_d099ac908c06",
+      "path": "Source/UI/iOS/MaktabahApp.swift",
+      "reason": "Retain the exact original component object from d099ac908c06b6413fa03acb18727456777f05c5: Restore original four-extension target graph on current shared engines. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 10500,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "33ec3fdf43edd0d0ef89c0ab3e853dd582f2f26f",
+        "sha256": "93ed765fa21e029268f51ce348a059b7e579c6c2bf1b12bca9194b58f300a095"
+      },
+      "before": {
+        "bytes": 4009,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "5caad31a8720681a60165ce1fbc86599de6e0056",
+        "sha256": "cb400416cedcc56595755f5ce2a54a34597326f212ad12b831bada35bd55d999"
+      },
+      "component": "integration_release_20261205_9a8006f61f2f",
+      "path": "Source/UI/iOS/Managers/UserFontManager.swift",
+      "reason": "Retain the exact original component object from 9a8006f61f2f367b01a56bcba4c95f710b64a0b4: Preserve custom fonts and reader choice when deletion fails. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 7276,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "bbde100cf271260421a8641caf6c32b7690e92a3",
+        "sha256": "146a3238aadf26e506353be14e841cf577f25053be327395850bbdfa83c11123"
+      },
+      "before": {
+        "bytes": 5791,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "08d95eeebf110dc9cc046d0c0425c4e8f454d039",
+        "sha256": "1940d6314ff98fb7ff652ed5497dfbf59583dc651e2dea1b55f4005bfe8ec56b"
+      },
+      "component": "integration_release_20261205_c058e8dad687",
+      "path": "Source/UI/iOS/Managers/iOSReaderSessionManager.swift",
+      "reason": "Retain the exact original component object from c058e8dad687b067f66992d38de1fcd73084a2c7: Preserve newer iOS reader sessions before load and serial writes. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 35540,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "643e5db68386846cd3ac208f4534f98dbeffa45f",
+        "sha256": "21a5e56a8633f3bde9560fafb9992403222e85e3de018f08db5f5444aba3f224"
+      },
+      "before": {
+        "bytes": 35172,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "97c6b4c35949dc80c79e28ca2f0792c19fa4a9ed",
+        "sha256": "c84e402ba0d1c6f3181ef22d7ece7be1264b425d32c94f573ec1402e55c854fb"
+      },
+      "component": "integration_release_20261205_555b1aeb707c",
+      "path": "Source/UI/iOS/Views/iOSMainView.swift",
+      "reason": "Retain the exact original component object from 555b1aeb707c16a2f4422da6d18df44f0259c472: Activate original Spotlight library integration. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 68477,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "69b164ab3e38863f8ff13b3002f1a9cf2651e1b6",
+        "sha256": "d2f51a51d04fef64bac9267905434acddcf5c47d95d55bdb436963827a065a96"
+      },
+      "before": {
+        "bytes": 61208,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "273d47c792eef5150c64a9342ef6d18786f36741",
+        "sha256": "72fca68f6a677ddc4aab3d09f87a222c2b49467dbcfa9d824581d47b552606f9"
+      },
+      "component": "integration_release_20261205_05a7e80f3e38",
+      "path": "Source/UI/iOS/Wrappers/iOSIbarotTextView.swift",
+      "reason": "Retain the exact original component object from 05a7e80f3e386f15d063ed3e934b93186bbf4558: Merge current Reader Study corrections and original Guide Debug admission. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 9470,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "59317683e15359c5e65dad215c8fc5e238998b46",
+        "sha256": "3b3eb0d9fd8278f2c2e48cb9f8e6e997418b488a55a03c9ca3f9bd3bf2abdad9"
+      },
+      "before": {
+        "bytes": 9409,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "144b81dfda92fabbdec7798f4e25294940b7e5f9",
+        "sha256": "356fad937d38a19df99052fa27e540fcad9bbd9d644e5701842fa951646e2553"
+      },
+      "component": "integration_release_20261205_ae7077013c6e",
+      "path": "Source/UI/macOS/Add-On View/SearchField/DSFSearchField.swift",
+      "reason": "Retain the exact original component object from ae7077013c6e3806a270c46d132cbf409027968f: fix(search): forward ordinary macOS search-field mouse events. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 31553,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "09937add1fca60a0c16e3cb9f16a267a4051d06e",
+        "sha256": "fa7d9fcc47e8a441b60daa41cb853bc174e93716b764d4797ef752dd33409e63"
+      },
+      "before": {
+        "bytes": 31365,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "eb4f546d5f4f34641750eb988c55d55475f85327",
+        "sha256": "4ee58e286f1e8ef99a2b79034d91093db261b423f8a04746c5817e967ada8c85"
+      },
+      "component": "integration_release_20261205_24ec29ec41e2",
+      "path": "Source/UI/macOS/AppDelegate.swift",
+      "reason": "Retain the exact original component object from 24ec29ec41e2c97be065d4fde0de93801042a1fc: Keep restored reader sessions eligible for a durable save retry. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 868,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "5c673e4e1b7514dbd0335e313ae5e6605428b361",
+        "sha256": "535fb599fe27b2b39520b27f26f277be42b17ccba3bc7a7ade41f5cdb321f469"
+      },
+      "before": {
+        "bytes": 633,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "ef1ca55ae2f080ebb10b529f67ed524902335775",
+        "sha256": "05c0aceaf896097a057bcecd9f80e8fefd516b1b3ad0dc6c7de3e482bf725668"
+      },
+      "component": "integration_release_20261205_2ef84cd2c489",
+      "path": "Source/ZayitSearch/ZayitInstallCapacityPolicy.swift",
+      "reason": "Retain the exact original component object from 2ef84cd2c489d43ee4654afe64b726a2fffa884c: Saturate Zayit install capacity instead of trapping on overflow. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 31799,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "b5c3dc5066dee51ff064ea473aee9b1e73896356",
+        "sha256": "c4f3893b01282c77cfa259f6107de57c9db23bbdeceee96d88d36b36e6665ff3"
+      },
+      "before": {
+        "bytes": 15590,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "e98c378de389680f9733990d3ae713d2a4270b0e",
+        "sha256": "6074c461da3ef0ff28948dda7a3b0ec39fa7d2b230e865347d8a9c4c736a5709"
+      },
+      "component": "integration_release_20261205_6b7dbd172c19",
+      "path": "Source/ZayitSearch/ZayitSearchSessionController.swift",
+      "reason": "Retain the exact original component object from 6b7dbd172c19ae09167de2b5f574da235ba0ff83: Keep managed bridge and search handles inside original Core reads. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 1619,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "613f9583bea91a0db48dfd449b09a2d94b455d5d",
+        "sha256": "060aa17f552f77d1893aeb7f1c5e6b04c08b748debb283a7416c8f57f43a5d9c"
+      },
+      "before": {
+        "bytes": 1176,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "2f8df58bafd1f291e3f8301f6ca88110fe70c5fd",
+        "sha256": "f49a2c0048e8f3cc5d4af05f3c572475cd9865c688ebb73479e10cb82008bb70"
+      },
+      "component": "integration_release_20261205_d2a8b7fd7429",
+      "path": "Source/iOS-Info.plist",
+      "reason": "Retain the exact original component object from d2a8b7fd7429e1e116bdb0a12cb3b63d80a8c350: Integrate original shared-account picker into current Hanlin connection form. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "kind": "commit",
+        "mode": "160000",
+        "object": "99cee455f07354153d12e5213e0be68b5bfc37ca"
+      },
+      "before": {
+        "kind": "commit",
+        "mode": "160000",
+        "object": "9bcdecfc829d446a773a78b249e894e204b1bcaa"
+      },
+      "component": "integration_release_20261205_4a4523ada4e4",
+      "path": "Vendor/HanlinSDK",
+      "reason": "Retain the exact original component object from 4a4523ada4e4991149e535d5abf6a7eecbfd844f: build(hanlin): select original full application source in isolated consumer. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "kind": "commit",
+        "mode": "160000",
+        "object": "7162a75e0c8d5783959aac69b7e049fea2c61165"
+      },
+      "before": {
+        "kind": "commit",
+        "mode": "160000",
+        "object": "718d21f2127c0b2e561f807f2ffed81f202e3ca8"
+      },
+      "component": "integration_release_20261205_2ddcfc7b9ec3",
+      "path": "Vendor/NotebookEditorSDK",
+      "reason": "Retain the exact original component object from 2ddcfc7b9ec35fd1f2b25fcfb241f60ef74c8254: Intake original Notebook draft SDK and source identity fixes. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 2318,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "ab52c4b10fa93a3a839de7241312acc88c6bd7cf",
+        "sha256": "3d1906a6310a6cfd6316e471df36a1cfe2a350f4e7791b3d940284741c553e0c"
+      },
+      "before": {
+        "bytes": 1676,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "2b20d7f321e5a4eee1551c6bc62a7f50d19356d9",
+        "sha256": "758c535ad2c1fe09807e6ebdbf701730036b02760118c306c881e014ecfc9dd0"
+      },
+      "component": "integration_release_20261205_b4dfff4b549c",
+      "path": "Vendor/ZayitSearchPort/Swift/ZayitSearchRepository.swift",
+      "reason": "Retain the exact original component object from b4dfff4b549cb4639b06fd820dd75c0c103da9f5: fix(search): restore Zayit state and cancellation safeguards. Source identity review only; no historical runtime credit is transferred."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 7529,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "ca232bb3270c27d5ef8dd8413a1b919f4501eaa5",
+        "sha256": "c28a56c68c096c1f28d220f9d80b6f46b2bfc200ef73e3ce21f454fb5e7885c9"
+      },
+      "before": {
+        "bytes": 5942,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "3c09ba0da39ac8e32f59b24c20133d12bf80efea",
+        "sha256": "cee94b30c92030d17077325245ddf4a0ca85b01b076e54496882ad4c020568df"
+      },
+      "component": "integration_release_20261205_6b7dbd172c19",
+      "path": "Vendor/ZayitSearchPort/Swift/ZayitSearchViewModel.swift",
+      "reason": "Retain the exact original component object from 6b7dbd172c19ae09167de2b5f574da235ba0ff83: Keep managed bridge and search handles inside original Core reads. Source identity review only; no historical runtime credit is transferred."
+    }
+  ],
+  "reviewed_vendor_source": {
+    "manifest": "Scripts/CI/reviewed-integration-release-vendor.inputs.json",
+    "sha256": "1ae26528beb123a65f7874d11d254d24632ad656c250a15cc90707cfad922f6c"
+  },
+  "schema": "otzaria.system-phase-source-review/1"
+}

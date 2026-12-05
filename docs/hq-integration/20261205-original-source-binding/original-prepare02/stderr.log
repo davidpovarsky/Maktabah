@@ -1,0 +1,25 @@
+fatal: bad object f932748706100a23e1646b457e29e83fe74dcb50:Vendor/SefariaMobile/Integration/JS/chavrusaRPCFacade.js
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-binding-82e3b3e5/Scripts/CI/prepare-system-phase-source.py", line 293, in <module>
+    main()
+  File "/Users/m1/builds/otz-integration-binding-82e3b3e5/Scripts/CI/prepare-system-phase-source.py", line 289, in main
+    Preparation(args.root, args.review, args.review_sha256).prepare()
+  File "/Users/m1/builds/otz-integration-binding-82e3b3e5/Scripts/CI/prepare-system-phase-source.py", line 79, in __init__
+    self.application_vendor = self.binding["verify_reviewed_vendor"](
+  File "/Users/m1/builds/otz-integration-binding-82e3b3e5/Scripts/CI/final_integration_source.py", line 221, in verify_reviewed_vendor
+    return successor["verify_vendor"](root, source, reference, globals(), composed, system)
+  File "/Users/m1/builds/otz-integration-binding-82e3b3e5/Scripts/CI/reviewed_integration_release_vendor.py", line 229, in verify_vendor
+    predecessor = composed["replay_original_system"](root, gate, system)
+  File "/Users/m1/builds/otz-integration-binding-82e3b3e5/Scripts/CI/reviewed_composed_notebook_vendor.py", line 210, in replay_original_system
+    result = system["verify_system_vendor"](snapshot, source, system["REFERENCE"], gate)
+  File "/Users/m1/builds/otz-integration-binding-82e3b3e5/Scripts/CI/reviewed_system_vendor.py", line 219, in verify_system_vendor
+    and gate["source_object"](root, step["source"], path) == step["after"]
+  File "/Users/m1/builds/otz-integration-binding-82e3b3e5/Scripts/CI/final_integration_source.py", line 83, in source_object
+    raw = git(root, "show", revision + ":" + path)
+  File "/Users/m1/builds/otz-integration-binding-82e3b3e5/Scripts/CI/final_integration_source.py", line 49, in git
+    return subprocess.check_output(["git", *args], cwd=root, timeout=90)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 424, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 528, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'f932748706100a23e1646b457e29e83fe74dcb50:Vendor/SefariaMobile/Integration/JS/chavrusaRPCFacade.js']' returned non-zero exit status 128.

@@ -1,0 +1,2301 @@
+{
+  "entries": [
+    {
+      "commit": "90aae5b7222dd13db234cb6e5901e74af1936f14",
+      "component": "integration_release_20261205_90aae5b7222d",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 983,
+        "sha256": "853e9612482ade060fe7dfe87f18aa775e7b2869a114995df5bdcd82845248ae"
+      },
+      "path": "Maktabah-iOSUITests/HanlinConsumerAcceptanceTests.swift",
+      "subject": "Admit the original Hanlin OpenUI continuation through its live runner"
+    },
+    {
+      "commit": "cd17bd14acc4eaff910e25ff17cf061a8c26dd72",
+      "component": "integration_release_20261205_cd17bd14acc4",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 11678,
+        "sha256": "16cacfa23e06d60f0d1a25dceeb3c9f6fefb3e72cf0644046340c30daa239045"
+      },
+      "path": "Maktabah-iOSUITests/NativeRoutingAcceptanceTests.swift",
+      "subject": "Register original guided-study iPhone test on the phone suite"
+    },
+    {
+      "commit": "9073cf4eab51146e0b0b24297562198cc44146f5",
+      "component": "integration_release_20261205_9073cf4eab51",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1806,
+        "sha256": "83e8426c29decf80f36bc47571c19d14165981ac2ae2f209938b7f63c54e4978"
+      },
+      "path": "Maktabah-iOSUITests/SystemIntegrationRuntimeSupport.swift",
+      "subject": "test(spotlight): wait for original index acknowledgement before cold UI"
+    },
+    {
+      "commit": "9073cf4eab51146e0b0b24297562198cc44146f5",
+      "component": "integration_release_20261205_9073cf4eab51",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 10495,
+        "sha256": "bf8d3fa7b4571f467430fbc35d4547df9daed2752f236237a7a0ac13f12483b8"
+      },
+      "path": "Maktabah-iOSUITests/SystemIntegrationSpotlightAcceptanceTests.swift",
+      "subject": "test(spotlight): wait for original index acknowledgement before cold UI"
+    },
+    {
+      "commit": "9531a6d3796401af9104e42ae9d4cf209258f38f",
+      "component": "integration_release_20261205_9531a6d37964",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 414875,
+        "sha256": "d88c51cf7e5b8d999883d3548fa95278bc959a13c4c0bb153da5301f60a7854d"
+      },
+      "path": "Maktabah.xcodeproj/project.pbxproj",
+      "subject": "Integrate original Inspector cohort on current source"
+    },
+    {
+      "commit": "9531a6d3796401af9104e42ae9d4cf209258f38f",
+      "component": "integration_release_20261205_9531a6d37964",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 736,
+        "sha256": "15d018b89a1feb7a631f649bca46ee3871da0d879f5b2a293e366f3d95a12bcb"
+      },
+      "path": "Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "subject": "Integrate original Inspector cohort on current source"
+    },
+    {
+      "commit": "d3889466fc38ba2806592c2169553aa1681ceb45",
+      "component": "integration_release_20261205_d3889466fc38",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1114,
+        "sha256": "b3443a4acdd6d41ab9815c6be5725734f4efdc9d633c7962161cbf51c580205a"
+      },
+      "path": "Maktabah.xcodeproj/xcshareddata/xcschemes/MaktabahAction.xcscheme",
+      "subject": "Generate original four extension targets against current source closure"
+    },
+    {
+      "commit": "d3889466fc38ba2806592c2169553aa1681ceb45",
+      "component": "integration_release_20261205_d3889466fc38",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1109,
+        "sha256": "b5eeebe829264eaaf7bc4a9ba39e67b3bad2210c670bf89611fa7853cf1b38ac"
+      },
+      "path": "Maktabah.xcodeproj/xcshareddata/xcschemes/MaktabahShare.xcscheme",
+      "subject": "Generate original four extension targets against current source closure"
+    },
+    {
+      "commit": "d3889466fc38ba2806592c2169553aa1681ceb45",
+      "component": "integration_release_20261205_d3889466fc38",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1164,
+        "sha256": "e0aed4181df14a423774c3a47f08715f7283056fc9495c8eac4240e703528be5"
+      },
+      "path": "Maktabah.xcodeproj/xcshareddata/xcschemes/MaktabahSpotlightPreview.xcscheme",
+      "subject": "Generate original four extension targets against current source closure"
+    },
+    {
+      "commit": "d2a8b7fd7429e1e116bdb0a12cb3b63d80a8c350",
+      "component": "integration_release_20261205_d2a8b7fd7429",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 615,
+        "sha256": "711fa86959a872b17076ef1813d7fbc3bf5ea0569bc1fd35e290c47e8d819d2c"
+      },
+      "path": "Source/ChavrusaText-iOS.entitlements",
+      "subject": "Integrate original shared-account picker into current Hanlin connection form"
+    },
+    {
+      "commit": "03cdb96d3c8d84e0bc32965b0483b2f94fd9a1d2",
+      "component": "integration_release_20261205_03cdb96d3c8d",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 2067,
+        "sha256": "4d747bd5aa7cd9f4d4dd8cb27699cf13dad4ccdcbc4036b7d1697fa95fd1b24f"
+      },
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorModels.swift",
+      "subject": "Retain original annotation extension boundaries around app-only services"
+    },
+    {
+      "commit": "8e57561916dafdf56ccf3c54201d031c041a779f",
+      "component": "integration_release_20261205_8e57561916da",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 3588,
+        "sha256": "404fb9c948bcbceb1643ee24c64f3a14804884da584d88a5c96a333a1b23bcbb"
+      },
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorStoragePolicy.swift",
+      "subject": "Restore original extension-only annotation and model policy closure"
+    },
+    {
+      "commit": "47c08eb33b83fa4c473cd2b662ab23e2943a8b05",
+      "component": "integration_release_20261205_47c08eb33b83",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 6096,
+        "sha256": "3f08f1782e67c6f457933238d963672871ddafe710632326a94b9af64f2b4d5f"
+      },
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorImport.swift",
+      "subject": "fix: retry only retained local receipt write during explicit close retry"
+    },
+    {
+      "commit": "afe002cd3aa3925ed8632f389c27c8dc5f287815",
+      "component": "integration_release_20261205_afe002cd3aa3",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 16133,
+        "sha256": "ef67d720130dadd0a7d731b5fae3bb7b62832da2d30ccba0c0ecd544ff82cc97"
+      },
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift",
+      "subject": "Keep the original unsaved Notebook choice free of the obsolete save-first hint"
+    },
+    {
+      "commit": "8e57561916dafdf56ccf3c54201d031c041a779f",
+      "component": "integration_release_20261205_8e57561916da",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 4667,
+        "sha256": "eadf1ac4bedea1b80a8a481354e60e7af3c1c9e3c6eece03fee59ce3b58e8eaa"
+      },
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalTagBodyProjection.swift",
+      "subject": "Restore original extension-only annotation and model policy closure"
+    },
+    {
+      "commit": "56ee5e22e3d2811c474f7ad712937390f724f930",
+      "component": "integration_release_20261205_56ee5e22e3d2",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1501,
+        "sha256": "f797298da220fa3a7219406eaad17c14784171d15e845100c2323ebfd6b23309"
+      },
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorAvailability.swift",
+      "subject": "Preserve exact opaque identity across annotation editor handoffs"
+    },
+    {
+      "commit": "c8178a59c6b43b2300aa75f7ef314e07c98ac4d8",
+      "component": "integration_release_20261205_c8178a59c6b4",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 2252,
+        "sha256": "f294a4767efd643f0f47cc5882e6c7ae10ea8064131813a8b38b21ff156b8704"
+      },
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift",
+      "subject": "Connect original Notebook draft to atomic first Save"
+    },
+    {
+      "commit": "68b675dfa44442359c161ce76d53c9c34f84a184",
+      "component": "integration_release_20261205_68b675dfa444",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 2063,
+        "sha256": "887f55de28f823a0907da62a4399eeb763e759cb52c31d2cda8b527da671434d"
+      },
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPreferences.swift",
+      "subject": "Preserve unsupported editor preference value types"
+    },
+    {
+      "commit": "c8178a59c6b43b2300aa75f7ef314e07c98ac4d8",
+      "component": "integration_release_20261205_c8178a59c6b4",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1769,
+        "sha256": "d74dd31330a50cf922e1e824fe17c5bbf3db9ffa6254518bc309768311a55dbb"
+      },
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/FirstSave/AnnotationFirstSaveSession.swift",
+      "subject": "Connect original Notebook draft to atomic first Save"
+    },
+    {
+      "commit": "c8178a59c6b43b2300aa75f7ef314e07c98ac4d8",
+      "component": "integration_release_20261205_c8178a59c6b4",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 9360,
+        "sha256": "e0fb200a43b83e6c12271ca2615a3bd84230ae52d47e1d8f604354cdb533ecd3"
+      },
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationEditorUI.swift",
+      "subject": "Connect original Notebook draft to atomic first Save"
+    },
+    {
+      "commit": "1c3a2138bdb17c92120e4bf05ad96cf146f4c54a",
+      "component": "integration_release_20261205_1c3a2138bdb1",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 18045,
+        "sha256": "8eabc186e3335d0899d0312f80f057baa3042c10296ea134593667ea28d5fdb7"
+      },
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationStorage.swift",
+      "subject": "Retain confirmed Notebook saves when response projection fails"
+    },
+    {
+      "commit": "106320d73c368dc45bcc627172fc5cf0d21755a3",
+      "component": "integration_release_20261205_106320d73c36",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1248,
+        "sha256": "f155ae3588dd900ad5a285c57f05f312c54b5609351ed328a783793248804bfc"
+      },
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/UnifiedAnnotationEditors.xcstrings",
+      "subject": "Clarify Notebook confirmed-save delivery feedback"
+    },
+    {
+      "commit": "cd21858df36d984462ab8da1b90f8da347f814c9",
+      "component": "integration_release_20261205_cd21858df36d",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 3464,
+        "sha256": "a7119d4bc3f4f330f2cbf64aaf5f6df15fdb51fcfa52914e4bf7e0b4fe49407f"
+      },
+      "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Search/FuzzyMatcher.swift",
+      "subject": "Fix Unicode fold expansion in original command palette matcher"
+    },
+    {
+      "commit": "ecb5a368e69ae7d94a01a84007997ca627b81144",
+      "component": "integration_release_20261205_ecb5a368e69a",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1866,
+        "sha256": "5d7b4d32bcb69ec1bfb4a9ce381a86b7cd0015f48c41381a5abf6a6ceb6b6852"
+      },
+      "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Views/CommandPaletteView.swift",
+      "subject": "fix(palette): refresh retained rows when recent commands change"
+    },
+    {
+      "commit": "d2a8b7fd7429e1e116bdb0a12cb3b63d80a8c350",
+      "component": "integration_release_20261205_d2a8b7fd7429",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 7287,
+        "sha256": "89165e88cdf3eaf68f58a9824d81110a15b5eb7f2a4d4f30ca22e5093c5e6832"
+      },
+      "path": "Source/ChavrusaText/HanlinHostAdapter/ITorahSharedAccounts.xcstrings",
+      "subject": "Integrate original shared-account picker into current Hanlin connection form"
+    },
+    {
+      "commit": "736192c8aa54e0e7db2203e9f889b4e1359ed59b",
+      "component": "integration_release_20261205_736192c8aa54",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 39955,
+        "sha256": "3d6a56550672007277c01a58db9c4e40beff98ae45f326b15b72d8fd1ee2921f"
+      },
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift",
+      "subject": "Fix original Hanlin Stop to retain the conversation through drain"
+    },
+    {
+      "commit": "5f50087673246284e933e7f212898888994ea0a1",
+      "component": "integration_release_20261205_5f5008767324",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 21574,
+        "sha256": "326a8005315aafc7411e2d14d28f33e36605158747eec86819cad4ddad1fb930"
+      },
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift",
+      "subject": "fix(hanlin): preserve shared-account transience with R6 background consent"
+    },
+    {
+      "commit": "c9e082a953a5e09c3486ab37674f7d0f35df3eb1",
+      "component": "integration_release_20261205_c9e082a953a5",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 996,
+        "sha256": "5e8ff75352580ab82e4b666bb78c801ce68995840d2ef08b75453daccea8502f"
+      },
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinConversationStore.swift",
+      "subject": "fix(hanlin): reject synchronous scoped-history revocation"
+    },
+    {
+      "commit": "de6b93c8de10b504f6a7f99af8a794ea472564b7",
+      "component": "integration_release_20261205_de6b93c8de10",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 2496,
+        "sha256": "c19da9784988c27e42a6b822a1120c8c480a2b7dde79f95c334d44fe88828e23"
+      },
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinHostAdapter.swift",
+      "subject": "feat(hanlin): route scoped related sources to original reader"
+    },
+    {
+      "commit": "8e57561916dafdf56ccf3c54201d031c041a779f",
+      "component": "integration_release_20261205_8e57561916da",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1478,
+        "sha256": "5b41662f7e30b4c85c01b731e8961b1a8013cfd8fadf84664305aa51bcbe9e03"
+      },
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinModelConnectionPolicy.swift",
+      "subject": "Restore original extension-only annotation and model policy closure"
+    },
+    {
+      "commit": "d2a8b7fd7429e1e116bdb0a12cb3b63d80a8c350",
+      "component": "integration_release_20261205_d2a8b7fd7429",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 11579,
+        "sha256": "ab4ac36d675bc18e8ae9a852214ab532f06eee018f73eb889e4bbb178a9218c8"
+      },
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinSharedAccountConnection.swift",
+      "subject": "Integrate original shared-account picker into current Hanlin connection form"
+    },
+    {
+      "commit": "c72b9cf6f9c857c69e2e91941a59d3c2a377e062",
+      "component": "integration_release_20261205_c72b9cf6f9c8",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 6554,
+        "sha256": "c51c9d816557308c86b2f6a24705fb30fde0d0a89870696b941e239f3a6398a2"
+      },
+      "path": "Source/ChavrusaText/MiniApps/OtzariaMiniAppsCoordinator.swift",
+      "subject": "fix(miniapps): bind saved-result sheets to original library lifetime"
+    },
+    {
+      "commit": "54284b11babf625764b0dfd12805e3d0181813d9",
+      "component": "integration_release_20261205_54284b11babf",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1461,
+        "sha256": "1b801ae6ec233a81caac66a14418f2763bbf9717339e46b3902ec582047bac27"
+      },
+      "path": "Source/ChavrusaText/MiniApps/OtzariaMiniAppsDocument.swift",
+      "subject": "Preserve exact MiniApps result and note byte identity"
+    },
+    {
+      "commit": "8b8453dac97e72a3082c11ddc7a47e362e9b6f88",
+      "component": "integration_release_20261205_8b8453dac97e",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 4294,
+        "sha256": "a3930e25b6e649e7ddcc08519e7245b4c31fd7c585014105d30dbfa93aa7ce09"
+      },
+      "path": "Source/ChavrusaText/MiniApps/OtzariaMiniAppsPersistence.swift",
+      "subject": "Preserve original MiniApps receipt and saved document byte identity"
+    },
+    {
+      "commit": "8b8453dac97e72a3082c11ddc7a47e362e9b6f88",
+      "component": "integration_release_20261205_8b8453dac97e",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 962,
+        "sha256": "65a6f305e92a970ecb74994446b908d4776edd704dc6f1ec4547cdea0500685b"
+      },
+      "path": "Source/ChavrusaText/MiniApps/OtzariaMiniAppsReceiptJournal.swift",
+      "subject": "Preserve original MiniApps receipt and saved document byte identity"
+    },
+    {
+      "commit": "83176c5b89c5084583c180fdfc0b743d6e01f0dd",
+      "component": "integration_release_20261205_83176c5b89c5",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 938,
+        "sha256": "00b2e495fb46d3480c590213d0f7e5c0aa70a69907fd04498ddc5abc3e1b3685"
+      },
+      "path": "Source/ChavrusaText/ReaderRendering/ReaderSelectionRangeMapper.swift",
+      "subject": "Fix reader selection identity for exact UTF16 coordinates"
+    },
+    {
+      "commit": "c6329ad5c6f0faade5f42dd0b7d8fa068e699eaf",
+      "component": "integration_release_20261205_c6329ad5c6f0",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 2260,
+        "sha256": "b1f6d7a28eef805cf4be664f5e613b10e959846dc3c0a69d561e16b69b80c062"
+      },
+      "path": "Source/ChavrusaText/Search/UI/GlobalSearchResultsHeader.swift",
+      "subject": "Fix retained search filter toggle visibility"
+    },
+    {
+      "commit": "3d9a1747827f22e45ff375a06b17e37382d5a64d",
+      "component": "integration_release_20261205_3d9a1747827f",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 929,
+        "sha256": "38e94242dbb476dc4d92a1cbb89260372745f79a79f82e3d5c8f1c049bd5f5cd"
+      },
+      "path": "Source/ChavrusaText/Search/UI/GlobalSearchSessionPresentation.swift",
+      "subject": "fix(search): ignore letter case in loaded book-title filters"
+    },
+    {
+      "commit": "f5059a820a19e48603d06e88dba5f138592a8318",
+      "component": "integration_release_20261205_f5059a820a19",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1437,
+        "sha256": "c6038f1a1953ac84452a4add1fae1a5119c5168be4ff8e78afb2d774072aae09"
+      },
+      "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift",
+      "subject": "Match workspace Hanlin registration to original iOS availability"
+    },
+    {
+      "commit": "81dbb63dafda1f9176976dc1c457d9b6e3199c85",
+      "component": "integration_release_20261205_81dbb63dafda",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 2808,
+        "sha256": "e6602d40566bc70d832524e075a317b74530ac08352ec37bfe3ac16990093ccd"
+      },
+      "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspacePersistence.swift",
+      "subject": "Preserve unsupported study workspace files before decode and save"
+    },
+    {
+      "commit": "0df187b03e5ff68ff499122a6b9d0ba16943e67a",
+      "component": "integration_release_20261205_0df187b03e5f",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 3103,
+        "sha256": "174300b0716a52489ba990c5e8e8322b7215759afb7ab6563a6c91bb05cd5dcb"
+      },
+      "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceStore.swift",
+      "subject": "Preserve workspace append order after profile and group deletions"
+    },
+    {
+      "commit": "d113a26b834351d7f15df9508ce2114246b66443",
+      "component": "integration_release_20261205_d113a26b8343",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 2947,
+        "sha256": "94d87d010cb5aba415677d93e0a8d8abeec52a34d62d666250d1c77b649942af"
+      },
+      "path": "Source/ChavrusaText/StudyWorkspace/UI/DocumentTabsHost.swift",
+      "subject": "fix(reader): preserve native tab identity, viewport and language"
+    },
+    {
+      "commit": "d113a26b834351d7f15df9508ce2114246b66443",
+      "component": "integration_release_20261205_d113a26b8343",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1298,
+        "sha256": "d12926dad351a0260845bd0ba23fb2dbe5a01a287df4fdee3d06c5a7393918cd"
+      },
+      "path": "Source/ChavrusaText/StudyWorkspace/UI/DuckDuckGoTabsPort/TabsBarCell.swift",
+      "subject": "fix(reader): preserve native tab identity, viewport and language"
+    },
+    {
+      "commit": "d113a26b834351d7f15df9508ce2114246b66443",
+      "component": "integration_release_20261205_d113a26b8343",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 7671,
+        "sha256": "0eeafdc6f55f544f17c01790e8fd84211cbf83c0c596ef4bdf037a12d71d0706"
+      },
+      "path": "Source/ChavrusaText/StudyWorkspace/UI/DuckDuckGoTabsPort/TabsBarViewController.swift",
+      "subject": "fix(reader): preserve native tab identity, viewport and language"
+    },
+    {
+      "commit": "d113a26b834351d7f15df9508ce2114246b66443",
+      "component": "integration_release_20261205_d113a26b8343",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 5954,
+        "sha256": "c8ab1c3d0fc4be4ee927f73ac9e926029bd276d2c4a7a971b84de3285e113c63"
+      },
+      "path": "Source/ChavrusaText/StudyWorkspace/UI/DuckDuckGoTabsPort/Tests/TabsLifecycleTests.swift",
+      "subject": "fix(reader): preserve native tab identity, viewport and language"
+    },
+    {
+      "commit": "555b1aeb707c16a2f4422da6d18df44f0259c472",
+      "component": "integration_release_20261205_555b1aeb707c",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1980,
+        "sha256": "c40888435ed0acb74320a9ee827b9c982ea3323e2730c092a711c19f5fd1c217"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundEntities.swift",
+      "subject": "Activate original Spotlight library integration"
+    },
+    {
+      "commit": "727d8308b9ae8d5847110981da01862b6f1cd431",
+      "component": "integration_release_20261205_727d8308b9ae",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1608,
+        "sha256": "4cdfa1ac334d0dafcb6c6c416bf8b55d038c98e666af9cafadc994f3e0a53a7f"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundShortcuts.swift",
+      "subject": "Restore original Action Share write and interactive intent consumers"
+    },
+    {
+      "commit": "727d8308b9ae8d5847110981da01862b6f1cd431",
+      "component": "integration_release_20261205_727d8308b9ae",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1398,
+        "sha256": "4acbc90986ffc8bd9e273ca924183e3bb7f1631407e47ef2045101ad92f3d627"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Common/MaktabahExtensionViewHost.swift",
+      "subject": "Restore original Action Share write and interactive intent consumers"
+    },
+    {
+      "commit": "727d8308b9ae8d5847110981da01862b6f1cd431",
+      "component": "integration_release_20261205_727d8308b9ae",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 89166,
+        "sha256": "1ae90d1c6ae84979c1ec2070adefab955070d16447c0380f08ee06b29fb9b897"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings",
+      "subject": "Restore original Action Share write and interactive intent consumers"
+    },
+    {
+      "commit": "727d8308b9ae8d5847110981da01862b6f1cd431",
+      "component": "integration_release_20261205_727d8308b9ae",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 6752,
+        "sha256": "e5b21cd393403a6e43ddb22f3640b1d77368f03598633589c5c52efffc24b7c0"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Configuration/MaktabahHanlinConnectionLifecycle.swift",
+      "subject": "Restore original Action Share write and interactive intent consumers"
+    },
+    {
+      "commit": "727d8308b9ae8d5847110981da01862b6f1cd431",
+      "component": "integration_release_20261205_727d8308b9ae",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 5583,
+        "sha256": "c545b22e877b58d55b45f152b59bec07c500742ec03e5864e846f5088b69e0bc"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Configuration/MaktabahHanlinConnectionScope.swift",
+      "subject": "Restore original Action Share write and interactive intent consumers"
+    },
+    {
+      "commit": "727d8308b9ae8d5847110981da01862b6f1cd431",
+      "component": "integration_release_20261205_727d8308b9ae",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 9201,
+        "sha256": "d7cf8d521ad01969e897267a018bdfd2b83ac1cdb11c30f7f47a5f8c2aa6d7c6"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Configuration/MaktabahHanlinConnections.swift",
+      "subject": "Restore original Action Share write and interactive intent consumers"
+    },
+    {
+      "commit": "727d8308b9ae8d5847110981da01862b6f1cd431",
+      "component": "integration_release_20261205_727d8308b9ae",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 5426,
+        "sha256": "04feb679ca86f6011eca1e56754415923f16f5c59f4bc5d64711c6c40c006f3f"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Core/MaktabahHanlinRequestPolicy.swift",
+      "subject": "Restore original Action Share write and interactive intent consumers"
+    },
+    {
+      "commit": "727d8308b9ae8d5847110981da01862b6f1cd431",
+      "component": "integration_release_20261205_727d8308b9ae",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1884,
+        "sha256": "8c25e1dca1c2a8a3e906fd05a4fa0e295bb8debe776971bbae641cad1ee4d5ab"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Core/MaktabahHanlinRequestResult.swift",
+      "subject": "Restore original Action Share write and interactive intent consumers"
+    },
+    {
+      "commit": "727d8308b9ae8d5847110981da01862b6f1cd431",
+      "component": "integration_release_20261205_727d8308b9ae",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 3830,
+        "sha256": "df34c110bfc4afb1a56522bfada94f8e45280984acbd8f59a2d4aa70ff1aacc8"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinPassageSelection.swift",
+      "subject": "Restore original Action Share write and interactive intent consumers"
+    },
+    {
+      "commit": "727d8308b9ae8d5847110981da01862b6f1cd431",
+      "component": "integration_release_20261205_727d8308b9ae",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1989,
+        "sha256": "c2b29929131b77b78036867c5a24cf5d1d1145c4b43e10daa02246713a809bcb"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinRequestControl.swift",
+      "subject": "Restore original Action Share write and interactive intent consumers"
+    },
+    {
+      "commit": "727d8308b9ae8d5847110981da01862b6f1cd431",
+      "component": "integration_release_20261205_727d8308b9ae",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 8737,
+        "sha256": "00fcdfcc700cc523535da8c1e5259acbb56549612e5446e1b1271b092f69e24a"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinResponder.swift",
+      "subject": "Restore original Action Share write and interactive intent consumers"
+    },
+    {
+      "commit": "727d8308b9ae8d5847110981da01862b6f1cd431",
+      "component": "integration_release_20261205_727d8308b9ae",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 2963,
+        "sha256": "8bce729f6a5f6809cacea5baa3ed6b659782d3a621478ee6dc8d87c12d6ec0bc"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Integration/MaktabahHanlinTransportAdmission.swift",
+      "subject": "Restore original Action Share write and interactive intent consumers"
+    },
+    {
+      "commit": "727d8308b9ae8d5847110981da01862b6f1cd431",
+      "component": "integration_release_20261205_727d8308b9ae",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 4106,
+        "sha256": "3a6bb9cc93949a6f3d2016ebd8cf7dee7f594c0c19c9ccfa61fba38fb2c089e8"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Intents/AskMaktabahPassageIntent.swift",
+      "subject": "Restore original Action Share write and interactive intent consumers"
+    },
+    {
+      "commit": "727d8308b9ae8d5847110981da01862b6f1cd431",
+      "component": "integration_release_20261205_727d8308b9ae",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 2674,
+        "sha256": "289dc18ae5bd5232f427dfdccd3999e662721ea07b917d0c973c2cd19967d70f"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Intents/MaktabahHanlinConnectionEntity.swift",
+      "subject": "Restore original Action Share write and interactive intent consumers"
+    },
+    {
+      "commit": "727d8308b9ae8d5847110981da01862b6f1cd431",
+      "component": "integration_release_20261205_727d8308b9ae",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 4567,
+        "sha256": "8ce6c1b07b8d347db8b2804a858c0370a93b93c142345361c5afb90fad8a8d03"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Presentation/MaktabahCompactHanlinModel.swift",
+      "subject": "Restore original Action Share write and interactive intent consumers"
+    },
+    {
+      "commit": "727d8308b9ae8d5847110981da01862b6f1cd431",
+      "component": "integration_release_20261205_727d8308b9ae",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 7469,
+        "sha256": "4b85646a1e763f8be50454a6eac5dd3f7477254a342c0570fed044dad333e84f"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Presentation/MaktabahCompactHanlinView.swift",
+      "subject": "Restore original Action Share write and interactive intent consumers"
+    },
+    {
+      "commit": "727d8308b9ae8d5847110981da01862b6f1cd431",
+      "component": "integration_release_20261205_727d8308b9ae",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 3066,
+        "sha256": "f5d2f666b85121878bf7c9b3ec8284af5ba1f45452ac3136ab3851aa32e02b98"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Hanlin/Presentation/MaktabahHanlinSharePresentation.swift",
+      "subject": "Restore original Action Share write and interactive intent consumers"
+    },
+    {
+      "commit": "e04458aaf9f4688b8a45e3165f0e0a23d752895c",
+      "component": "integration_release_20261205_e04458aaf9f4",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 2861,
+        "sha256": "52de221e31a24afc0fba80dac9aad24a7c72b32cf065c7915c73e365e8316667"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Presentation/LibraryCompactTextView.swift",
+      "subject": "Restore original compact reader shared by system extensions"
+    },
+    {
+      "commit": "727d8308b9ae8d5847110981da01862b6f1cd431",
+      "component": "integration_release_20261205_727d8308b9ae",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1886,
+        "sha256": "dbf5524d15313e68a77901df7ed99f4874a5a852f32f672df2e1eeb4b711498c"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Configuration/Action-Info.plist",
+      "subject": "Restore original Action Share write and interactive intent consumers"
+    },
+    {
+      "commit": "727d8308b9ae8d5847110981da01862b6f1cd431",
+      "component": "integration_release_20261205_727d8308b9ae",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1837,
+        "sha256": "0ffdaacad144920f813e7bcfdd4560e515b4320ed15b2a2adc7322a9f203b557"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Configuration/Share-Info.plist",
+      "subject": "Restore original Action Share write and interactive intent consumers"
+    },
+    {
+      "commit": "727d8308b9ae8d5847110981da01862b6f1cd431",
+      "component": "integration_release_20261205_727d8308b9ae",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 857,
+        "sha256": "c4de8fbb4e43dbd269ce9d06208611a9a36c8e96a10dbde8c182fc883531b8c6"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Configuration/SystemExtension.entitlements",
+      "subject": "Restore original Action Share write and interactive intent consumers"
+    },
+    {
+      "commit": "727d8308b9ae8d5847110981da01862b6f1cd431",
+      "component": "integration_release_20261205_727d8308b9ae",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 3915,
+        "sha256": "885c7bef404db69e74744aefbaf60a45f84b6060e6bbaac612481d14c933ab7e"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Core/MaktabahSharedInput.swift",
+      "subject": "Restore original Action Share write and interactive intent consumers"
+    },
+    {
+      "commit": "727d8308b9ae8d5847110981da01862b6f1cd431",
+      "component": "integration_release_20261205_727d8308b9ae",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 6076,
+        "sha256": "3760535585220c74fa7aa53b6e5e564e991f9c69143af8dfadd7960b689a0eb6"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Integration/MaktabahExtensionInputLoader.swift",
+      "subject": "Restore original Action Share write and interactive intent consumers"
+    },
+    {
+      "commit": "727d8308b9ae8d5847110981da01862b6f1cd431",
+      "component": "integration_release_20261205_727d8308b9ae",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 2960,
+        "sha256": "8fdace249933ac9ccce55b8e5196033114532c2bbde55ceea1d8a71dc5550eb3"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Integration/MaktabahShareViewController.swift",
+      "subject": "Restore original Action Share write and interactive intent consumers"
+    },
+    {
+      "commit": "727d8308b9ae8d5847110981da01862b6f1cd431",
+      "component": "integration_release_20261205_727d8308b9ae",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1231,
+        "sha256": "c8bc45fd3442dfde0b50539e96d5e22ecc0d11ff353970ac88ecaf7bce7df8f9"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Resources/Action/InfoPlist.xcstrings",
+      "subject": "Restore original Action Share write and interactive intent consumers"
+    },
+    {
+      "commit": "727d8308b9ae8d5847110981da01862b6f1cd431",
+      "component": "integration_release_20261205_727d8308b9ae",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1186,
+        "sha256": "51ca1f9a5b56ad15703af46790d0de4ce4de5abf9108c6bdea09cc0b2d5f8156"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Resources/Save/InfoPlist.xcstrings",
+      "subject": "Restore original Action Share write and interactive intent consumers"
+    },
+    {
+      "commit": "727d8308b9ae8d5847110981da01862b6f1cd431",
+      "component": "integration_release_20261205_727d8308b9ae",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 910,
+        "sha256": "adb0f1db844500b8c0746b92b8efc2f1f6b188d852b449e0044a9feeeed61dd3"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Resources/SharePreprocessing.js",
+      "subject": "Restore original Action Share write and interactive intent consumers"
+    },
+    {
+      "commit": "727d8308b9ae8d5847110981da01862b6f1cd431",
+      "component": "integration_release_20261205_727d8308b9ae",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 17679,
+        "sha256": "1be3639faeff25476339ebde7611f26917b3b5e028c5691de06f3560fa102088"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareModel.swift",
+      "subject": "Restore original Action Share write and interactive intent consumers"
+    },
+    {
+      "commit": "727d8308b9ae8d5847110981da01862b6f1cd431",
+      "component": "integration_release_20261205_727d8308b9ae",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 12861,
+        "sha256": "a76a529f23c76bb8666224250235fbbcca2a747ee74c414e0c935f4c32b5af27"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareView.swift",
+      "subject": "Restore original Action Share write and interactive intent consumers"
+    },
+    {
+      "commit": "727d8308b9ae8d5847110981da01862b6f1cd431",
+      "component": "integration_release_20261205_727d8308b9ae",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 3626,
+        "sha256": "bdea88219fa87c94d0104717c0f2adce8c051915c416c8a51a42d5d2470af3cb"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactSourceLinksView.swift",
+      "subject": "Restore original Action Share write and interactive intent consumers"
+    },
+    {
+      "commit": "727d8308b9ae8d5847110981da01862b6f1cd431",
+      "component": "integration_release_20261205_727d8308b9ae",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 4009,
+        "sha256": "2428c228d19c5a2410cf7578a5025a7d30d3607b3e2d2e40ba046673a0df4986"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahShareCopy.swift",
+      "subject": "Restore original Action Share write and interactive intent consumers"
+    },
+    {
+      "commit": "727d8308b9ae8d5847110981da01862b6f1cd431",
+      "component": "integration_release_20261205_727d8308b9ae",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 2008,
+        "sha256": "55ed67e205c7c553d45aad75f76eb83627765990a84287bb18cbd902b22fbcfd"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahSaveShareView.swift",
+      "subject": "Restore original Action Share write and interactive intent consumers"
+    },
+    {
+      "commit": "727d8308b9ae8d5847110981da01862b6f1cd431",
+      "component": "integration_release_20261205_727d8308b9ae",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 3393,
+        "sha256": "e0829783967d2d2bbd76154bbd48a1c64d085b6e0f707a772b54bb988a347fab"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahSaveShareViewController.swift",
+      "subject": "Restore original Action Share write and interactive intent consumers"
+    },
+    {
+      "commit": "727d8308b9ae8d5847110981da01862b6f1cd431",
+      "component": "integration_release_20261205_727d8308b9ae",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 7273,
+        "sha256": "7bb98ee85df58aeed6c82fc4c5e0c3df90db4f2fd0e5bc825678d5efdb1dcc63"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahShareWriteSession.swift",
+      "subject": "Restore original Action Share write and interactive intent consumers"
+    },
+    {
+      "commit": "727d8308b9ae8d5847110981da01862b6f1cd431",
+      "component": "integration_release_20261205_727d8308b9ae",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 4265,
+        "sha256": "2616a1a30c1d427aaf2ab3242339e6c7c6e4993b69d45cf987411f5fb166b170"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Snippets/MaktabahPassageAnswerSnippet.swift",
+      "subject": "Restore original Action Share write and interactive intent consumers"
+    },
+    {
+      "commit": "555b1aeb707c16a2f4422da6d18df44f0259c472",
+      "component": "integration_release_20261205_555b1aeb707c",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 2994,
+        "sha256": "a9e42502c75fc18d3bb79a5eddd9556aa6396c35c093c1ed32fe33da84ee57dc"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/CoreSpotlightLibrarySink.swift",
+      "subject": "Activate original Spotlight library integration"
+    },
+    {
+      "commit": "555b1aeb707c16a2f4422da6d18df44f0259c472",
+      "component": "integration_release_20261205_555b1aeb707c",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 6378,
+        "sha256": "0e11933d052ae0a9bfb96d3f284f288250161cabc98f1e9118cbd0035a1bb8e0"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/MaktabahSpotlightCoordinator.swift",
+      "subject": "Activate original Spotlight library integration"
+    },
+    {
+      "commit": "555b1aeb707c16a2f4422da6d18df44f0259c472",
+      "component": "integration_release_20261205_555b1aeb707c",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 3326,
+        "sha256": "7abd0e6f750759b5e1b1b72f2e39519a1bedcbaf232a8284c8b108f6e19adbda"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/MaktabahSpotlightLifecycle.swift",
+      "subject": "Activate original Spotlight library integration"
+    },
+    {
+      "commit": "7b5fa07ebe3c65622467afe583442dcc1f1cfa7f",
+      "component": "integration_release_20261205_7b5fa07ebe3c",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 4526,
+        "sha256": "9f579e7fb401069b85690929fa1e41f54b02e9cf4c2ff981f971e00ce7bb05a7"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/MaktabahSpotlightPreviewController.swift",
+      "subject": "Restore original Spotlight Quick Look extension source"
+    },
+    {
+      "commit": "7b5fa07ebe3c65622467afe583442dcc1f1cfa7f",
+      "component": "integration_release_20261205_7b5fa07ebe3c",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1649,
+        "sha256": "82403572e09decc2d8eae517f7e60bb6ff5cd83abe0b41039a61edd8c09c4ab4"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/Preview-Info.plist",
+      "subject": "Restore original Spotlight Quick Look extension source"
+    },
+    {
+      "commit": "7b5fa07ebe3c65622467afe583442dcc1f1cfa7f",
+      "component": "integration_release_20261205_7b5fa07ebe3c",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1200,
+        "sha256": "db6aceee010fdca5217af39cb45e6fea07252fa8638da031614338221233cd8f"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/Resources/InfoPlist.xcstrings",
+      "subject": "Restore original Spotlight Quick Look extension source"
+    },
+    {
+      "commit": "555b1aeb707c16a2f4422da6d18df44f0259c472",
+      "component": "integration_release_20261205_555b1aeb707c",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 15427,
+        "sha256": "a94e5d3c7f321afbe87913ad51dbf56d3d42d061eb575f1c2afb82e342eaa72e"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/Routing/MaktabahSpotlightRouter.swift",
+      "subject": "Activate original Spotlight library integration"
+    },
+    {
+      "commit": "b0b3b92e91ab32afd2ecbc928dcd9551628f89f6",
+      "component": "integration_release_20261205_b0b3b92e91ab",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 3657,
+        "sha256": "7c5b658575e122464ce0d6581a21fd67fd4fb02a21edc26ac515cafe52f380d0"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/Routing/SpotlightCatalogDestination.swift",
+      "subject": "Integrate original Spotlight supporting sources"
+    },
+    {
+      "commit": "b0b3b92e91ab32afd2ecbc928dcd9551628f89f6",
+      "component": "integration_release_20261205_b0b3b92e91ab",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 3313,
+        "sha256": "c3cc36854fa44beb77c03d7abdbb1a76ef53a24c48a6114139b21faa30feceec"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/Routing/SpotlightNativeObservationWaiter.swift",
+      "subject": "Integrate original Spotlight supporting sources"
+    },
+    {
+      "commit": "b0b3b92e91ab32afd2ecbc928dcd9551628f89f6",
+      "component": "integration_release_20261205_b0b3b92e91ab",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 4394,
+        "sha256": "9fa0001ce5711ea3bfd4ad03e11640c7dbd4cd8707ed879ae08cf5766e35b404"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightCatalogIndexer.swift",
+      "subject": "Integrate original Spotlight supporting sources"
+    },
+    {
+      "commit": "b0b3b92e91ab32afd2ecbc928dcd9551628f89f6",
+      "component": "integration_release_20261205_b0b3b92e91ab",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 8432,
+        "sha256": "00d5f5db34bbe99697de0a019287ab008abb6a465f27d011d0b0515e54116ee1"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightCatalogProjection.swift",
+      "subject": "Integrate original Spotlight supporting sources"
+    },
+    {
+      "commit": "24b144740acd9f2a2ff394fcea950e9a14544d41",
+      "component": "integration_release_20261205_24b144740acd",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 4539,
+        "sha256": "de3f1c4df00da6cde9c634f839455025b0b506fc9299166bee9e5549b5848333"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightLibraryIdentity.swift",
+      "subject": "fix(spotlight): retain byte-distinct source catalog identities"
+    },
+    {
+      "commit": "b0b3b92e91ab32afd2ecbc928dcd9551628f89f6",
+      "component": "integration_release_20261205_b0b3b92e91ab",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1045,
+        "sha256": "b9a5904f253e62b19c7bde996db9a7634bc9a2e38c86529b2317837a5afb9d61"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightLibraryStorage.swift",
+      "subject": "Integrate original Spotlight supporting sources"
+    },
+    {
+      "commit": "7b5fa07ebe3c65622467afe583442dcc1f1cfa7f",
+      "component": "integration_release_20261205_7b5fa07ebe3c",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 3199,
+        "sha256": "c287a97074a61f756e8e7dc7a4a79947b97511ddf59102e0f65d508993abf356"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightPreviewView.swift",
+      "subject": "Restore original Spotlight Quick Look extension source"
+    },
+    {
+      "commit": "b0b3b92e91ab32afd2ecbc928dcd9551628f89f6",
+      "component": "integration_release_20261205_b0b3b92e91ab",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 9609,
+        "sha256": "632135d58a4c227228073ffc145bfdf7b860f3ab9341632756cf5b9725ebfd65"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightProjectionStore.swift",
+      "subject": "Integrate original Spotlight supporting sources"
+    },
+    {
+      "commit": "db4ca50916da4d2221e937d8a6221179898cb6ce",
+      "component": "integration_release_20261205_db4ca50916da",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1507,
+        "sha256": "0516804f6ed9cfa88d555a46979629ef15769fbf9f6c62d3582ecc746aeb38b4"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Targets/engine-sources.txt",
+      "subject": "Project canonical storage identity into seven native consumers with qualified evidence"
+    },
+    {
+      "commit": "78a0b0b6ae19ee15ad838f9a6834538540eae3be",
+      "component": "integration_release_20261205_78a0b0b6ae19",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 25084,
+        "sha256": "1189fb1428177080277856d3f95d32fee67a2fe071aa51a1a6ab4d5020e3092b"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Targets/targets.json",
+      "subject": "Register original SharedSettings products in iOS host and native tests"
+    },
+    {
+      "commit": "727d8308b9ae8d5847110981da01862b6f1cd431",
+      "component": "integration_release_20261205_727d8308b9ae",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 7186,
+        "sha256": "df12fddc2658dfbdca2993058ac67fab0da4c7074b1f751c2d18998cc86e107e"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahBackgroundNoteDraft.swift",
+      "subject": "Restore original Action Share write and interactive intent consumers"
+    },
+    {
+      "commit": "727d8308b9ae8d5847110981da01862b6f1cd431",
+      "component": "integration_release_20261205_727d8308b9ae",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 13188,
+        "sha256": "4c7ee3d0e09e65971426b02b9dcc3d28a3786d74c734202055cc13502c06b78a"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahBackgroundUserDataService.swift",
+      "subject": "Restore original Action Share write and interactive intent consumers"
+    },
+    {
+      "commit": "727d8308b9ae8d5847110981da01862b6f1cd431",
+      "component": "integration_release_20261205_727d8308b9ae",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 5276,
+        "sha256": "f71601343af156db857ef688a20c1eab2dfd6936bfa3755bbc4537af543f14cf"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahOriginalNoteCommit.swift",
+      "subject": "Restore original Action Share write and interactive intent consumers"
+    },
+    {
+      "commit": "727d8308b9ae8d5847110981da01862b6f1cd431",
+      "component": "integration_release_20261205_727d8308b9ae",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1597,
+        "sha256": "f69577de2160cadb726f701e4951ba3a77fc3ecb783f6d5ebf700a567670bec9"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahUserDataWriteError.swift",
+      "subject": "Restore original Action Share write and interactive intent consumers"
+    },
+    {
+      "commit": "727d8308b9ae8d5847110981da01862b6f1cd431",
+      "component": "integration_release_20261205_727d8308b9ae",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 4348,
+        "sha256": "8327a1319541f33ca50a51038e67d1755eb0f7008697d2f6aeabecb30885ae1f"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Intents/MaktabahUserDataIntents.swift",
+      "subject": "Restore original Action Share write and interactive intent consumers"
+    },
+    {
+      "commit": "727d8308b9ae8d5847110981da01862b6f1cd431",
+      "component": "integration_release_20261205_727d8308b9ae",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1855,
+        "sha256": "90a0757198739216763b6d4ab6cda8dd530ac59a82d2eef86313ec09235799a3"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Presentation/MaktabahCompactNoteEditor.swift",
+      "subject": "Restore original Action Share write and interactive intent consumers"
+    },
+    {
+      "commit": "727d8308b9ae8d5847110981da01862b6f1cd431",
+      "component": "integration_release_20261205_727d8308b9ae",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1869,
+        "sha256": "055a60e00640339389cb082ed4d6680f02748db3dd8931572b76f477845de08d"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Refresh/MaktabahSharedUserDataObserver.swift",
+      "subject": "Restore original Action Share write and interactive intent consumers"
+    },
+    {
+      "commit": "727d8308b9ae8d5847110981da01862b6f1cd431",
+      "component": "integration_release_20261205_727d8308b9ae",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 3220,
+        "sha256": "fde741fa064106ed3237b55593556986181c2623a6be4973b56c8ca867de359a"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Refresh/SharedUserDataChangeSignal.swift",
+      "subject": "Restore original Action Share write and interactive intent consumers"
+    },
+    {
+      "commit": "0c7e42102b0202b6930de8230c3baa366afaedc3",
+      "component": "integration_release_20261205_0c7e42102b02",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1039,
+        "sha256": "0b12ff24f24a9795de556edf17c2cce278c677ca456ecbe19647beab6f3502da"
+      },
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataEnvironment.swift",
+      "subject": "Close original annotation storage dependencies with canonical App Group identifiers"
+    },
+    {
+      "commit": "727d8308b9ae8d5847110981da01862b6f1cd431",
+      "component": "integration_release_20261205_727d8308b9ae",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 2990,
+        "sha256": "3a70c17a7504ecab23cd59a04a438db20c91496a4c2664fc54e757178fdd8855"
+      },
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/AppShortcuts.xcstrings",
+      "subject": "Restore original Action Share write and interactive intent consumers"
+    },
+    {
+      "commit": "5fcb6aff937327acc2538275b107d6c51ee18274",
+      "component": "integration_release_20261205_5fcb6aff9373",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 8877,
+        "sha256": "0028f3b1c9760ff80ead7f7f5dcf51872211f672c3baa0e531bfb76f6c8a5566"
+      },
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeLibraryQueryBinding.swift",
+      "subject": "Integrate original canonical library category prerequisite"
+    },
+    {
+      "commit": "f43f2ce06e5194777a3ed15356049a8b6aa3c411",
+      "component": "integration_release_20261205_f43f2ce06e51",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 4172,
+        "sha256": "639aeece1cce2add8a2f093de8c7be6db1085015e65b4870dbd42ff4d17a6b03"
+      },
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
+      "subject": "Integrate original scene library query service"
+    },
+    {
+      "commit": "30393463cc7e4a4391b18dfac74b1573cf957650",
+      "component": "integration_release_20261205_30393463cc7e",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 4699,
+        "sha256": "f741eadc9cec13af9b58676ec29537969182fffdc8e0691621b76be03d86ccc6"
+      },
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingHost.swift",
+      "subject": "Fix native guided-tour VoiceOver and Inspector ownership"
+    },
+    {
+      "commit": "30393463cc7e4a4391b18dfac74b1573cf957650",
+      "component": "integration_release_20261205_30393463cc7e",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1698,
+        "sha256": "5f3ffc61442085388c052fdb9d0841178f7bffc10458479ce38ac89c9e38287a"
+      },
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+      "subject": "Fix native guided-tour VoiceOver and Inspector ownership"
+    },
+    {
+      "commit": "9c6045b67455788bacb994488fc95bf724868e92",
+      "component": "integration_release_20261205_9c6045b67455",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1504,
+        "sha256": "0f64ab57d3a1bd2ae34b8bf3bf86562a3212aa1ca3a028c95c64d41d5bf26e2f"
+      },
+      "path": "Source/Core/Configuration/SettingsActions.swift",
+      "subject": "fix: balance original folder picker access and scope retry validation"
+    },
+    {
+      "commit": "6b7dbd172c19ae09167de2b5f574da235ba0ff83",
+      "component": "integration_release_20261205_6b7dbd172c19",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 673,
+        "sha256": "09105d8208a8ec2ce0c0fe049a443ec3f5735eb5b69d4f96e4762a5e0617fb50"
+      },
+      "path": "Source/Core/Database/SQLiteDatabase.swift",
+      "subject": "Keep managed bridge and search handles inside original Core reads"
+    },
+    {
+      "commit": "4dc90ecdeae8a6556fa5e4575b41bd5a45eac398",
+      "component": "integration_release_20261205_4dc90ecdeae8",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 902,
+        "sha256": "f9515549d65fc8672a83068777bc0ac6373c685637ab1c3d692b5a8bd8557d73"
+      },
+      "path": "Source/Core/TextProcessing/ArabicTextRenderer.swift",
+      "subject": "Bind both original rendering caches to fast exact source identity"
+    },
+    {
+      "commit": "0e953c1e1dbf27406d796cbdb2ef720366758bc1",
+      "component": "integration_release_20261205_0e953c1e1dbf",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 2107,
+        "sha256": "730a75aab213b5d2ec7f7b3ff5c2cafea49e6e3202b8b502c25ff4c71c1e3a2c"
+      },
+      "path": "Source/Core/TextProcessing/ReaderStateManager.swift",
+      "subject": "fix(reader): retain undecoded legacy state during migration"
+    },
+    {
+      "commit": "338b328a06f2caaa0b36c40ee88d305523bf634e",
+      "component": "integration_release_20261205_338b328a06f2",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1454,
+        "sha256": "8048e6c421c34ecaa25c18ed56d39182411be9cbb8e6105c8cf004d5836c5b5d"
+      },
+      "path": "Source/Core/TextProcessing/SourceTextIdentity.swift",
+      "subject": "Share original source identity through one pure file across native targets"
+    },
+    {
+      "commit": "73b9c580f353c5df31b4856cba57f7db7f86c331",
+      "component": "integration_release_20261205_73b9c580f353",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 3388,
+        "sha256": "f3c23919a83891f8f006e2cfeb49d839fcde99fb42e90ffcf49c6f37d90066c6"
+      },
+      "path": "Source/Features/Annotations/Database/AnnotationRepository.swift",
+      "subject": "Restore original captured annotation connection for background writes"
+    },
+    {
+      "commit": "03cdb96d3c8d84e0bc32965b0483b2f94fd9a1d2",
+      "component": "integration_release_20261205_03cdb96d3c8d",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 3273,
+        "sha256": "b1fd338b20ce0f4bc796cd0bbbc07aaef2f8fba02f087663e253219d3cd4119a"
+      },
+      "path": "Source/Features/Annotations/Database/AnnotationStore.swift",
+      "subject": "Retain original annotation extension boundaries around app-only services"
+    },
+    {
+      "commit": "9290e1a22ead3b82951fc02eb4ad6ebeaf7776e0",
+      "component": "integration_release_20261205_9290e1a22ead",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 5528,
+        "sha256": "809a4e60bc7579540fd3277164e8c98423c1a6407352c4bff8d3a3657a66bb19"
+      },
+      "path": "Source/Features/Annotations/Database/AnnotationTreeBuilder.swift",
+      "subject": "Fix original indices when batch tag updates remove multiple groups"
+    },
+    {
+      "commit": "9006b96386b10247cc96e47c5105749c07960024",
+      "component": "integration_release_20261205_9006b96386b1",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 12801,
+        "sha256": "dd5e606d0e724e306d7486442d1cfbc2fc2b82fac2f0f6929009efe8a62f2db8"
+      },
+      "path": "Source/Features/Annotations/Models/Annotation.xcstrings",
+      "subject": "Restore original Hebrew Annotation catalog entries"
+    },
+    {
+      "commit": "080f1e5e0edc677f6f86f66242744a6c254c7c64",
+      "component": "integration_release_20261205_080f1e5e0edc",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 2095,
+        "sha256": "816cb9388099edc2c9adf92d84e3ad858599cc2dc706490c57bb5ad219658791"
+      },
+      "path": "Source/Features/Annotations/Models/AnnotationNode.swift",
+      "subject": "Preserve annotation book group identity through original producers and filters"
+    },
+    {
+      "commit": "080f1e5e0edc677f6f86f66242744a6c254c7c64",
+      "component": "integration_release_20261205_080f1e5e0edc",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1450,
+        "sha256": "9473ab02a97d78fe69e46e0684cdcb5af6400c265c6203edab8909be35df235a"
+      },
+      "path": "Source/Features/Annotations/ViewModel/AnnotationTreeFilter.swift",
+      "subject": "Preserve annotation book group identity through original producers and filters"
+    },
+    {
+      "commit": "080f1e5e0edc677f6f86f66242744a6c254c7c64",
+      "component": "integration_release_20261205_080f1e5e0edc",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 784,
+        "sha256": "9bdd34b2bc36b851dce5dec19f01fa1bdc2ff23dd843fd57c16730fb4f77c3c0"
+      },
+      "path": "Source/Features/Annotations/ViewModel/AnnotationViewModel.swift",
+      "subject": "Preserve annotation book group identity through original producers and filters"
+    },
+    {
+      "commit": "b877e225b37f9f83234034e4e575fa81f88f3e2b",
+      "component": "integration_release_20261205_b877e225b37f",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 809,
+        "sha256": "af4067067d76986996754a27d4b584f8f156820955ed92810c0638d791d37631"
+      },
+      "path": "Source/Features/Annotations/iOS/AnnotationListView.swift",
+      "subject": "fix(annotations): propagate saved-editor deletion errors"
+    },
+    {
+      "commit": "8a05506fdbab7313ce14effd931dbb36623b34c5",
+      "component": "integration_release_20261205_8a05506fdbab",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1711,
+        "sha256": "7a5f52fd23c480349a03b70cb032e5e222c5728754a273dc8a685d068f816dd0"
+      },
+      "path": "Source/Features/Annotations/macOS/AnVC+Share.swift",
+      "subject": "Preserve original annotation RTF selection across the save dialog"
+    },
+    {
+      "commit": "606ee767b02970d7393731039a3b1e193ffa6526",
+      "component": "integration_release_20261205_606ee767b029",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1039,
+        "sha256": "84428b3f7995b8f4e45fdc91018732c6adf66d89a499c823cce2f9f6f22ce27b"
+      },
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationRTFExporter.swift",
+      "subject": "Fix original annotation RTF export book titles"
+    },
+    {
+      "commit": "b1c3754e92ac0c219730c9d916382f707e9d9113",
+      "component": "integration_release_20261205_b1c3754e92ac",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1011,
+        "sha256": "2a5ccce21e4f471193045d013a45bab080533e9c6f54737f07cb4a033e34810e"
+      },
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationRowHeightCalculator.swift",
+      "subject": "Localize annotation source part and page labels"
+    },
+    {
+      "commit": "610487b13bf1f84c4ba35c29b36e724acf039962",
+      "component": "integration_release_20261205_610487b13bf1",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1285,
+        "sha256": "6a8570ddd2e7155b04e54611093e1458cb02fb07d6c97b75f832ec568d828207"
+      },
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationTagVC.swift",
+      "subject": "Fix original annotation tag picker multi-selection"
+    },
+    {
+      "commit": "237b1f843a836a203d775e1da5d33f6e04cd273d",
+      "component": "integration_release_20261205_237b1f843a83",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1266,
+        "sha256": "cf16ad4c725d1b5318817d17d660454e44b020f9b311fe61ccd5fe21110339f1"
+      },
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDelegate.swift",
+      "subject": "Fix annotation swipe deletion menu context"
+    },
+    {
+      "commit": "1d564fa3ded6b0f89e8d5791ef2d06bd1a05bb12",
+      "component": "integration_release_20261205_1d564fa3ded6",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 954,
+        "sha256": "566c25c0c6e7d303571e114637bdeab5ec3e6d8a08f31e8566e21416cbbee5ca"
+      },
+      "path": "Source/Features/Bookmarks/iOS/iOSResultWriterView.swift",
+      "subject": "Localize saved-result error messages"
+    },
+    {
+      "commit": "b4df2fae5dc42099fba45fb465da11e360cdd093",
+      "component": "integration_release_20261205_b4df2fae5dc4",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 587,
+        "sha256": "49a58df23f3a541039e7580fec532ce501702132f556ee951d57c4a961b5a20d"
+      },
+      "path": "Source/Features/Bookmarks/macOS/ResultWriter.swift",
+      "subject": "Fix saved search writer query snapshot"
+    },
+    {
+      "commit": "be1af1f4d5bfeab493305f144a61481575054575",
+      "component": "integration_release_20261205_be1af1f4d5bf",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 680,
+        "sha256": "f246ef4c12df50ef7ddbfc1bcd0e4d1d4cc2f419a6a27cb4dd22e5e6cbb1504e"
+      },
+      "path": "Source/Features/History/ViewModel/Extensions/History+Core.swift",
+      "subject": "Fix missing-book history position retry"
+    },
+    {
+      "commit": "7cb56a1b6224d8ca6f33e7b287491f43d869a664",
+      "component": "integration_release_20261205_7cb56a1b6224",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 946,
+        "sha256": "e47d955e91968db1a93e581c510c4af4098df84b5892bff67b13d995732841fa"
+      },
+      "path": "Source/Features/Library/ViewModel/Extensions/PaginationLibrary.swift",
+      "subject": "Fix downloaded author search pagination while preserving flat lists"
+    },
+    {
+      "commit": "717af37d6008109ee02f573cab7f99e76842d9cf",
+      "component": "integration_release_20261205_717af37d6008",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 739,
+        "sha256": "f75fa0ea6157f1eb53fc0a916f716eb1a7d0d784fc23140e58352e90174971f8"
+      },
+      "path": "Source/Features/Reader/Models/ReaderState.swift",
+      "subject": "Restore original selection equality in reader session snapshots"
+    },
+    {
+      "commit": "8446a57f6ebb37370ece4d486cab720e4bac9641",
+      "component": "integration_release_20261205_8446a57f6ebb",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 685,
+        "sha256": "ce43ec5cdf2f88f647cecb5b5326f4b35393acc4fddf12bc10aa52b0c79557a4"
+      },
+      "path": "Source/Features/Reader/ViewModel/BookTOCViewModel.swift",
+      "subject": "fix(reader): clear TOC failure after structure recovery"
+    },
+    {
+      "commit": "003ee502faf70c894b0d151ec87c5c35a85d2f15",
+      "component": "integration_release_20261205_003ee502faf7",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1041,
+        "sha256": "cfebdbd62fdaeebf719ebe1116e6884bb56f93c4f57ddfe0d250e8c0ea1012a6"
+      },
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Citation.swift",
+      "subject": "fix(reader): localize original citation page and part labels"
+    },
+    {
+      "commit": "f7b86d14670302764dbead30b235a1b9ff0c2ca3",
+      "component": "integration_release_20261205_f7b86d146703",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 6366,
+        "sha256": "b25c32786d6e7b9f76d5c84d9dd5ef1cb33f6ba60a39522657712ae425151c25"
+      },
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Navigation.swift",
+      "subject": "Guard reader jump publication against source changes"
+    },
+    {
+      "commit": "2c47dd7510689abf16c5930830aecb2d99ffe369",
+      "component": "integration_release_20261205_2c47dd751068",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 940,
+        "sha256": "a32ace82a659f1d671374d96c810f7b0e4fd6001fad024fda6120fe564155616"
+      },
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+iOS.swift",
+      "subject": "Fix reader search and table-of-contents focus dispatch"
+    },
+    {
+      "commit": "629357d18b12aeb651359b1c82d5ea8133498123",
+      "component": "integration_release_20261205_629357d18b12",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1167,
+        "sha256": "b26dd9b32cc5a7a05a55da80a3b4b4c1d9231eadb7cefc20dbdf0ef51a17d105"
+      },
+      "path": "Source/Features/Reader/iOS/Toolbar/iOSBookAnnotationsView.swift",
+      "subject": "Fix book annotation editor deletion error propagation"
+    },
+    {
+      "commit": "cae561e1e85b01f4ed27cd63befdcad959a77339",
+      "component": "integration_release_20261205_cae561e1e85b",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 871,
+        "sha256": "d39a0eb8f342e04fc426f1a81d5ad68aea9493b791ee3a37e503f51c7f0ba0ef"
+      },
+      "path": "Source/Features/Reader/iOS/Toolbar/iOSTOCView.swift",
+      "subject": "Refresh original TOC selection when structure nodes are rebuilt"
+    },
+    {
+      "commit": "9a8006f61f2f367b01a56bcba4c95f710b64a0b4",
+      "component": "integration_release_20261205_9a8006f61f2f",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 2219,
+        "sha256": "bc2ec3e4b63bfb824ca179116ece73b763f7bbce9612626fff6a2ceb9cea212c"
+      },
+      "path": "Source/Features/Reader/iOS/ViewOptionsView.swift",
+      "subject": "Preserve custom fonts and reader choice when deletion fails"
+    },
+    {
+      "commit": "bb960c94e2fa62fed413e47a04230093f56ce5e3",
+      "component": "integration_release_20261205_bb960c94e2fa",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 16891,
+        "sha256": "73a97c8e237ea5b582eec57335e4231521d39d8a6065c8941e496ead12a096d4"
+      },
+      "path": "Source/Features/Reader/iOS/iOSAnnotationEditorSheet.swift",
+      "subject": "fix(editor): surface original lower-form deletion errors"
+    },
+    {
+      "commit": "0961b57ebd1b11814476fbe611b3274f8c3714a3",
+      "component": "integration_release_20261205_0961b57ebd1b",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 2332,
+        "sha256": "e7e377d12a283dae0de8541409b65781322753aaaf4f0f14633c5771ed8412ba"
+      },
+      "path": "Source/Features/Reader/iOS/iOSReaderView.swift",
+      "subject": "Fix saved-book annotation updates through original persistence paths"
+    },
+    {
+      "commit": "9531a6d3796401af9104e42ae9d4cf209258f38f",
+      "component": "integration_release_20261205_9531a6d37964",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 792,
+        "sha256": "ce48bec6bd5e0edc77f84de2ee322421a9bd8dcc7bcd69ad66e8daf3b182eb39"
+      },
+      "path": "Source/Features/Reader/iOS/iOSReaderWorkspaceView.swift",
+      "subject": "Integrate original Inspector cohort on current source"
+    },
+    {
+      "commit": "45ff12ef75d9a0e0854e70e857ebc62fdcab9e38",
+      "component": "integration_release_20261205_45ff12ef75d9",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1297,
+        "sha256": "3c84d6de8c351ef73bf396cf216cc671ca0c87a10205953b8eee53ee2cd0d3da"
+      },
+      "path": "Source/Features/Reader/macOS/Navigation.swift",
+      "subject": "fix(reader): cancel abandoned navigation slider requests"
+    },
+    {
+      "commit": "70a7fb59517c8070c404a50db3162f2d7f48739e",
+      "component": "integration_release_20261205_70a7fb59517c",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 589,
+        "sha256": "aab8424bb7c59a8c18ee20a13cea4849698f7be549db460610a0be210bc831f5"
+      },
+      "path": "Source/Features/Reader/macOS/SidebarVC.swift",
+      "subject": "Fix active reader TOC filtering after source replacement"
+    },
+    {
+      "commit": "9abdf30199d13198fc6ae4b2abeefffb4a8b7b8f",
+      "component": "integration_release_20261205_9abdf30199d1",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 920,
+        "sha256": "f9dde3f3d18732368dafab6edd4bd50de9f41845637edd5a55a68ebed77fa32a"
+      },
+      "path": "Source/Features/Search/Models/CopyableResult.swift",
+      "subject": "Preserve canonical source references in generic result copying"
+    },
+    {
+      "commit": "8e3660927a35c45ccf1cccb0bb368bfeba038c50",
+      "component": "integration_release_20261205_8e3660927a35",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1450,
+        "sha256": "69c54b9e1e9c2728541ba1463f4f68c69e39be23d4ed548b7e4d4c3d729e1537"
+      },
+      "path": "Source/Features/Search/Models/SearchResultBuffer.swift",
+      "subject": "Fix cancelled search buffer timers draining replacement batches"
+    },
+    {
+      "commit": "e163a620a931d7972dd8cfefde06e398dd3874a7",
+      "component": "integration_release_20261205_e163a620a931",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 742,
+        "sha256": "b94466f465b32fcff7a22055c004dc870e0c851bfe86e24ddf07e4cca4c36e4b"
+      },
+      "path": "Source/Features/Search/iOS/SearchComponents.swift",
+      "subject": "fix(search): hide Save Results when no action is connected"
+    },
+    {
+      "commit": "12eb2896a842da732d2d2450ce9a6facf3e12d04",
+      "component": "integration_release_20261205_12eb2896a842",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 7467,
+        "sha256": "0c16e232df38f1dfdb7c74e53e6a28ec4cadfd0e1af1ddeb4aee24ac7a597143"
+      },
+      "path": "Source/Features/Search/iOS/SearchResultsListView.swift",
+      "subject": "Localize legacy search result location labels"
+    },
+    {
+      "commit": "7613229863afff7befd514aa47afcdc9a0f83fca",
+      "component": "integration_release_20261205_7613229863af",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1405,
+        "sha256": "d423d4772b19b7eb26c9756fd1fad20ce9f7bf4274bcd760d70dd1deeb03c003"
+      },
+      "path": "Source/Features/Search/iOS/iOSSearchFilterViewController.swift",
+      "subject": "Fix search sidebar refresh after external selection changes"
+    },
+    {
+      "commit": "5a64f636199f61645871192dedfe6497425d8c9f",
+      "component": "integration_release_20261205_5a64f636199f",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 2871,
+        "sha256": "21b18f83358a36c1c89ef763a12096197d0983d746518b8c8db4ba31a258b70d"
+      },
+      "path": "Source/Features/Setting/SettingsViewModel.swift",
+      "subject": "Preserve Settings completion through annotation folder collision"
+    },
+    {
+      "commit": "70c8f6b6414f9a3dbfccaf130312d28516b6cdc4",
+      "component": "integration_release_20261205_70c8f6b6414f",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 2113,
+        "sha256": "e9f69670ac7305f1855aeab64d19c16f68f5502884692d924ad76f5d4f4080d7"
+      },
+      "path": "Source/LibraryBackend/Annotations/Annotation+LibraryResolution.swift",
+      "subject": "Fix annotation source ranges after lowercase expansion"
+    },
+    {
+      "commit": "6b7dbd172c19ae09167de2b5f574da235ba0ff83",
+      "component": "integration_release_20261205_6b7dbd172c19",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1381,
+        "sha256": "2d6122f1a6f7faf6745d0122dc1559221b29b5b1e62ab7bf1f93e1751b786c2c"
+      },
+      "path": "Source/LibraryBackend/BackendCoordinator.swift",
+      "subject": "Keep managed bridge and search handles inside original Core reads"
+    },
+    {
+      "commit": "5fcb6aff937327acc2538275b107d6c51ee18274",
+      "component": "integration_release_20261205_5fcb6aff9373",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1557,
+        "sha256": "297a10cef6342cd848cded2dff8d4ce3c17b009f6eea7c44877936f207ec577f"
+      },
+      "path": "Source/LibraryBackend/LibraryCatalogCategoryIdentity.swift",
+      "subject": "Integrate original canonical library category prerequisite"
+    },
+    {
+      "commit": "53323b050426031c45645bd04a31b4fc88124e92",
+      "component": "integration_release_20261205_53323b050426",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 3202,
+        "sha256": "b389a0b986646f96512aa4419f64c302f3a7aa402a4d3c7ed08a42857fe0002a"
+      },
+      "path": "Source/LibraryBackend/MaktabahSearchSnippetFormatter.swift",
+      "subject": "Preserve a single decoding level in search snippets"
+    },
+    {
+      "commit": "eeb0ac5c2a380883dd324dacd9d483203e3b0c85",
+      "component": "integration_release_20261205_eeb0ac5c2a38",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 2159,
+        "sha256": "6ea99a9321bd1edcd5ec78d8545a388c5ea7bf38817da935119505c0db70f3bf"
+      },
+      "path": "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift",
+      "subject": "fix(study): retire commentary contexts on exact source changes"
+    },
+    {
+      "commit": "ef7bd5c63e03a96c329b3080abf4b0e9eb49cba0",
+      "component": "integration_release_20261205_ef7bd5c63e03",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 890,
+        "sha256": "aa3d3e6cb290cbfcdb4c02dfa3e9b99070c26870a72e7eb5299d260799f4dd97"
+      },
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyCommentaryPane.swift",
+      "subject": "Keep Study commentary picker selection within available groups"
+    },
+    {
+      "commit": "d865363850f9ed44bccb7b1f3a4a6e6e0b78751b",
+      "component": "integration_release_20261205_d865363850f9",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 5652,
+        "sha256": "5e91abd8d0041cc90aa1069b981feaf64f9fa9907fddce7029e6590f8ba23aea"
+      },
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift",
+      "subject": "fix(study): bind original reader ranges to exact source bytes"
+    },
+    {
+      "commit": "aa4b3c8f4253728d023f755a53c28168edc7b79e",
+      "component": "integration_release_20261205_aa4b3c8f4253",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 3616,
+        "sha256": "3d8b636ef9b725e08cc288f040586c3c3918cfe3e057739da00178cf29d38e3b"
+      },
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutControls.swift",
+      "subject": "Preserve future study defaults and report save refusal truthfully"
+    },
+    {
+      "commit": "aa4b3c8f4253728d023f755a53c28168edc7b79e",
+      "component": "integration_release_20261205_aa4b3c8f4253",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 3912,
+        "sha256": "95b6e9955285f2a395412a96387b1d1bf6244febda07c7f7b0613d25a00d542e"
+      },
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutPreferences.swift",
+      "subject": "Preserve future study defaults and report save refusal truthfully"
+    },
+    {
+      "commit": "0d30a4e1ce98bfa0775759386099f76c41240c04",
+      "component": "integration_release_20261205_0d30a4e1ce98",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1598,
+        "sha256": "ed22bc06d405c93cf91be182a8d314164cca767971388e1bcdd3447c03168816"
+      },
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift",
+      "subject": "Fix study reference ranges for descendant segments"
+    },
+    {
+      "commit": "6042034a4443e05d7f423dbecef5db9bc80b38ff",
+      "component": "integration_release_20261205_6042034a4443",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 4024,
+        "sha256": "e661540f7f34d0ce3844433c5ce57bf446547ca2c3b0e6cb92b2d7679a2bcb0a"
+      },
+      "path": "Source/LibraryBackend/StudyLayout/Rendering/LibraryStudyTextBlock.swift",
+      "subject": "Reuse fast exact source identity across Study text actions"
+    },
+    {
+      "commit": "3612f66ea008ad3d501f3a5b4e528492b99a9913",
+      "component": "integration_release_20261205_3612f66ea008",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 9440,
+        "sha256": "bbe7ff1a3b9dbd46e6771c2541ed5336ff8f8e57c6441673d1eab4c3024c5248"
+      },
+      "path": "Source/Localizable.xcstrings",
+      "subject": "fix(command-palette): localize command counts in all supported languages"
+    },
+    {
+      "commit": "867526ad21089a8c671a4f0693d3fbe034e7fcf8",
+      "component": "integration_release_20261205_867526ad2108",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 3050,
+        "sha256": "71c3d0619d6849e3c68964d5b74626d4722ce4b6eabbadcaf65a0b537959a992"
+      },
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionUserDataMutation.swift",
+      "subject": "Restore original native user-data mutation entry on current ActionCore"
+    },
+    {
+      "commit": "867526ad21089a8c671a4f0693d3fbe034e7fcf8",
+      "component": "integration_release_20261205_867526ad2108",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 2534,
+        "sha256": "714fd1b46cbdc42de342dadb47409eba569100c20c1ba830cb41b7af81f684c6"
+      },
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionExecutor.swift",
+      "subject": "Restore original native user-data mutation entry on current ActionCore"
+    },
+    {
+      "commit": "867526ad21089a8c671a4f0693d3fbe034e7fcf8",
+      "component": "integration_release_20261205_867526ad2108",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 6205,
+        "sha256": "ca5d3e61124d9bf5790a81e4a03ad5d161fa3f1b970c9b7ee827394d6088220c"
+      },
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionUserDataMutationRunner.swift",
+      "subject": "Restore original native user-data mutation entry on current ActionCore"
+    },
+    {
+      "commit": "867526ad21089a8c671a4f0693d3fbe034e7fcf8",
+      "component": "integration_release_20261205_867526ad2108",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 954,
+        "sha256": "009490b3f51ef477ce85b19d55154a59550b55c511caba3c8c83f50355e28b09"
+      },
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Policy/ActionExecutionContext.swift",
+      "subject": "Restore original native user-data mutation entry on current ActionCore"
+    },
+    {
+      "commit": "867526ad21089a8c671a4f0693d3fbe034e7fcf8",
+      "component": "integration_release_20261205_867526ad2108",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 15480,
+        "sha256": "a50aae56673f6dd59e840d004bf18bbf62c305d4dea40da5063feb14c280b9d6"
+      },
+      "path": "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/UserDataMutationTests.swift",
+      "subject": "Restore original native user-data mutation entry on current ActionCore"
+    },
+    {
+      "commit": "6b7dbd172c19ae09167de2b5f574da235ba0ff83",
+      "component": "integration_release_20261205_6b7dbd172c19",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 18147,
+        "sha256": "d4369b3c75d45277bbc73796ac7ec104691e7e0188cc218b68277df7dd697980"
+      },
+      "path": "Source/Otzaria/App/OtzariaAppContainer.swift",
+      "subject": "Keep managed bridge and search handles inside original Core reads"
+    },
+    {
+      "commit": "6b7dbd172c19ae09167de2b5f574da235ba0ff83",
+      "component": "integration_release_20261205_6b7dbd172c19",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 2728,
+        "sha256": "a1cad209725b7c02a9e21dc5edcc6a4d23b558cf8220f084c6f4fe8c4b2fddbe"
+      },
+      "path": "Source/Otzaria/Compatibility/OtzariaGenericBackendAdapter.swift",
+      "subject": "Keep managed bridge and search handles inside original Core reads"
+    },
+    {
+      "commit": "0ad8867cf79416d2c8fcf84a55506adc03d296e3",
+      "component": "integration_release_20261205_0ad8867cf794",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 2247,
+        "sha256": "6316c40108a676d692ab060e21e918e9d3fb6b0866e3b0b92992c4c1a5cdf377"
+      },
+      "path": "Source/Otzaria/Core/OtzariaSQLiteStatement.swift",
+      "subject": "fix(sqlite): preserve embedded NUL text and empty blobs"
+    },
+    {
+      "commit": "25286ed218e0e1c2a03088589574bfbd5e583f53",
+      "component": "integration_release_20261205_25286ed218e0",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1776,
+        "sha256": "8eac06d4fe050e89a843dded38759f3d6717c0c09c1a5552662870344f104e4c"
+      },
+      "path": "Source/Otzaria/Core/String+OtzariaText.swift",
+      "subject": "Recognize original heading names only at an HTML delimiter"
+    },
+    {
+      "commit": "9531a6d3796401af9104e42ae9d4cf209258f38f",
+      "component": "integration_release_20261205_9531a6d37964",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 26948,
+        "sha256": "6a69b43fdc9b2d6e20bc476736467bcb77ce601df0fd98984eea07b835e6027d"
+      },
+      "path": "Source/Otzaria/Reading/MaktabahTorahInspectorAdapter.swift",
+      "subject": "Integrate original Inspector cohort on current source"
+    },
+    {
+      "commit": "6b7dbd172c19ae09167de2b5f574da235ba0ff83",
+      "component": "integration_release_20261205_6b7dbd172c19",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 34786,
+        "sha256": "08ff5ed57281f8c270aba868f09c3e4b29a26bea1773e42c87a44931be398b98"
+      },
+      "path": "Source/Otzaria/Reading/MaktabahTorahProviderAdapter.swift",
+      "subject": "Keep managed bridge and search handles inside original Core reads"
+    },
+    {
+      "commit": "9531a6d3796401af9104e42ae9d4cf209258f38f",
+      "component": "integration_release_20261205_9531a6d37964",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 13905,
+        "sha256": "24e24827c46b901960ab5f4d9c789ab59248191c4add9feba30af428e61f5f1f"
+      },
+      "path": "Source/Otzaria/Reading/OtzariaReaderSourcesInspectorHost.swift",
+      "subject": "Integrate original Inspector cohort on current source"
+    },
+    {
+      "commit": "4b40fe0a8b6d795bc501d2b0270b6ff4f3cba128",
+      "component": "integration_release_20261205_4b40fe0a8b6d",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1239,
+        "sha256": "bebfc0b6492128e1fddb03722b01323d08b39ea48a44f7b6e3cf824dbb49b5a6"
+      },
+      "path": "Source/Otzaria/Reading/OtzariaReadingUnitService.swift",
+      "subject": "perf(reader): adopt original native-tested chapter ancestry cache"
+    },
+    {
+      "commit": "d04d0e1caeb1423b6b99c141228352bacebbccdf",
+      "component": "integration_release_20261205_d04d0e1caeb1",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1921,
+        "sha256": "1e66b79adc686603fa5e06904017f9ac74312cf7509f8107c11af18ad9f55450"
+      },
+      "path": "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactDownloader.swift",
+      "subject": "Preserve downloaded parts when cached bytes cannot be read"
+    },
+    {
+      "commit": "7481e7bf1f69eafd42cf63c8bdcfcd37fe02ce76",
+      "component": "integration_release_20261205_7481e7bf1f69",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1221,
+        "sha256": "b7a014095ad5831c1a2cdbdeb48f228efc559d02d045a5b805f2c0374964c02c"
+      },
+      "path": "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactPolicy.swift",
+      "subject": "fix(search): confine artifact identities to one workspace directory"
+    },
+    {
+      "commit": "9268ac91817da20da93dd4b0ee0fb822e380b63c",
+      "component": "integration_release_20261205_9268ac91817d",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 3354,
+        "sha256": "1703a725e3ab8f107fe0a54136e712f8899d277f3d52f69fcf08b841995ffbd1"
+      },
+      "path": "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactReleaseClient.swift",
+      "subject": "Honor cancellation during search artifact discovery"
+    },
+    {
+      "commit": "c6bd1973a6744b176fc3deee255aec679512bcc0",
+      "component": "integration_release_20261205_c6bd1973a674",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1536,
+        "sha256": "c711816e3a449779ea10dc2c018da7ff1cd250799f5d554d57ac6c81907529af"
+      },
+      "path": "Source/Otzaria/Search/OtzariaSearchSnippetRenderer.swift",
+      "subject": "Preserve escaped literal text in original search snippets"
+    },
+    {
+      "commit": "6b7dbd172c19ae09167de2b5f574da235ba0ff83",
+      "component": "integration_release_20261205_6b7dbd172c19",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 7431,
+        "sha256": "dc026132e4ef2afd35c2a7ac8f60b3a7edb54a303aa1960e15ffd160d4041433"
+      },
+      "path": "Source/Otzaria/Search/OtzariaTantivySearchRepository.swift",
+      "subject": "Keep managed bridge and search handles inside original Core reads"
+    },
+    {
+      "commit": "9531a6d3796401af9104e42ae9d4cf209258f38f",
+      "component": "integration_release_20261205_9531a6d37964",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1071,
+        "sha256": "ce8da588889da0073997fe85011300bbcee34d5e236f295e9295aa7637e99b38"
+      },
+      "path": "Source/Otzaria/SharedCorpus/OtzariaCorpusProvider.swift",
+      "subject": "Integrate original Inspector cohort on current source"
+    },
+    {
+      "commit": "0c7e42102b0202b6930de8230c3baa366afaedc3",
+      "component": "integration_release_20261205_0c7e42102b02",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 755,
+        "sha256": "ba52f32a3b31e7d7db1fbd451cc6061c309abb0c9a53bf1c15ea7bff8a023274"
+      },
+      "path": "Source/Otzaria/Storage/ITorahAppGroupIdentifiers.swift",
+      "subject": "Close original annotation storage dependencies with canonical App Group identifiers"
+    },
+    {
+      "commit": "0c7e42102b0202b6930de8230c3baa366afaedc3",
+      "component": "integration_release_20261205_0c7e42102b02",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1145,
+        "sha256": "b449e45eecd70b636b4dbfcc064c24711b351b1d943721c7d02a0c5ae3fc9439"
+      },
+      "path": "Source/Otzaria/Storage/ITorahSharedContainer.swift",
+      "subject": "Close original annotation storage dependencies with canonical App Group identifiers"
+    },
+    {
+      "commit": "ebe3d4222b247ef40303dce64b01c5dfe85d038d",
+      "component": "integration_release_20261205_ebe3d4222b24",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 4839,
+        "sha256": "ea74604c46e6096fe91fe42108df1b031f48ad44396d786d7c0f596a68e15e4d"
+      },
+      "path": "Source/Otzaria/UIRouting/Sources/OtzariaUIRouting/Guides/GuidedNavigation.swift",
+      "subject": "Keep guided tours usable while bounding active navigation"
+    },
+    {
+      "commit": "ebe3d4222b247ef40303dce64b01c5dfe85d038d",
+      "component": "integration_release_20261205_ebe3d4222b24",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 9484,
+        "sha256": "5bee974b698c1a347c6b81797159cb5a9e66c93d0c1d0ea6dc8089bf7f6e5fcc"
+      },
+      "path": "Source/Otzaria/UIRouting/Tests/OtzariaUIRoutingTests/Guides/GuidedNavigationTests.swift",
+      "subject": "Keep guided tours usable while bounding active navigation"
+    },
+    {
+      "commit": "21d0f4ff6f5067d1b29fc1e5945008d9ae266b03",
+      "component": "integration_release_20261205_21d0f4ff6f50",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 3479,
+        "sha256": "a4520a4bc820efda6bf145429d10a63d2012e3aa48750a22162bbdb43a967631"
+      },
+      "path": "Source/Sefaria/Domain/SefariaModels.swift",
+      "subject": "Integrate original strict Sefaria source and edition handling"
+    },
+    {
+      "commit": "21d0f4ff6f5067d1b29fc1e5945008d9ae266b03",
+      "component": "integration_release_20261205_21d0f4ff6f50",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 6834,
+        "sha256": "36004fcaa93efee7eac08657f974fe871ad4327a6f8409c83bc5381cbe39368d"
+      },
+      "path": "Source/Sefaria/Network/SefariaDTOs.swift",
+      "subject": "Integrate original strict Sefaria source and edition handling"
+    },
+    {
+      "commit": "21d0f4ff6f5067d1b29fc1e5945008d9ae266b03",
+      "component": "integration_release_20261205_21d0f4ff6f50",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 22159,
+        "sha256": "bae9475a29f09e2256b41b67bbf2f930741c4459b0a7040ddfe4b5c4a70ea352"
+      },
+      "path": "Source/Sefaria/Network/SefariaRemoteStore.swift",
+      "subject": "Integrate original strict Sefaria source and edition handling"
+    },
+    {
+      "commit": "d099ac908c06b6413fa03acb18727456777f05c5",
+      "component": "integration_release_20261205_d099ac908c06",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1950,
+        "sha256": "ccad3e00583d45aaedc352935b97a0aa76513a9ea613cf3b0a11cce9e7e93fa4"
+      },
+      "path": "Source/UI/iOS/MaktabahApp.swift",
+      "subject": "Restore original four-extension target graph on current shared engines"
+    },
+    {
+      "commit": "9a8006f61f2f367b01a56bcba4c95f710b64a0b4",
+      "component": "integration_release_20261205_9a8006f61f2f",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 11702,
+        "sha256": "adcc8413b76590bb4cbb766053bf9712d04bc6eb75578a25b96bbcefff44f56f"
+      },
+      "path": "Source/UI/iOS/Managers/UserFontManager.swift",
+      "subject": "Preserve custom fonts and reader choice when deletion fails"
+    },
+    {
+      "commit": "c058e8dad687b067f66992d38de1fcd73084a2c7",
+      "component": "integration_release_20261205_c058e8dad687",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 4073,
+        "sha256": "6620ed56fd0e89aec36d518dd322f64a98ab12f370efbb0795fe1c7900d0f256"
+      },
+      "path": "Source/UI/iOS/Managers/iOSReaderSessionManager.swift",
+      "subject": "Preserve newer iOS reader sessions before load and serial writes"
+    },
+    {
+      "commit": "555b1aeb707c16a2f4422da6d18df44f0259c472",
+      "component": "integration_release_20261205_555b1aeb707c",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1792,
+        "sha256": "66d6572c0ffca7abe7c9684660d84e5c5ad6df96b52a2e4002f9d6c6fc90b52e"
+      },
+      "path": "Source/UI/iOS/Views/iOSMainView.swift",
+      "subject": "Activate original Spotlight library integration"
+    },
+    {
+      "commit": "05a7e80f3e386f15d063ed3e934b93186bbf4558",
+      "component": "integration_release_20261205_05a7e80f3e38",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 14517,
+        "sha256": "f44ed988cc56bd4df0b40d2872685d40ab675ada2cff8ba9147ed02d3e074d56"
+      },
+      "path": "Source/UI/iOS/Wrappers/iOSIbarotTextView.swift",
+      "subject": "Merge current Reader Study corrections and original Guide Debug admission"
+    },
+    {
+      "commit": "ae7077013c6e3806a270c46d132cbf409027968f",
+      "component": "integration_release_20261205_ae7077013c6e",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 790,
+        "sha256": "7ee90b78fa02d395330d140e361ef869955d8196d56968c4b6b845a016ce93d1"
+      },
+      "path": "Source/UI/macOS/Add-On View/SearchField/DSFSearchField.swift",
+      "subject": "fix(search): forward ordinary macOS search-field mouse events"
+    },
+    {
+      "commit": "24ec29ec41e2c97be065d4fde0de93801042a1fc",
+      "component": "integration_release_20261205_24ec29ec41e2",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1087,
+        "sha256": "562b2c832f3eb7866a216bed63694d58b0d85a73d84799ad3c8e0c10c5fe5625"
+      },
+      "path": "Source/UI/macOS/AppDelegate.swift",
+      "subject": "Keep restored reader sessions eligible for a durable save retry"
+    },
+    {
+      "commit": "2ef84cd2c489d43ee4654afe64b726a2fffa884c",
+      "component": "integration_release_20261205_2ef84cd2c489",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1008,
+        "sha256": "c61723d151a0432d4b442104e9bda0f97818ae4b231e3467ac4fa46f5f902a99"
+      },
+      "path": "Source/ZayitSearch/ZayitInstallCapacityPolicy.swift",
+      "subject": "Saturate Zayit install capacity instead of trapping on overflow"
+    },
+    {
+      "commit": "6b7dbd172c19ae09167de2b5f574da235ba0ff83",
+      "component": "integration_release_20261205_6b7dbd172c19",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 20944,
+        "sha256": "9037b148cb00ef3c5d3864f092440c069d35002459175e884f6f7cf670e7cb75"
+      },
+      "path": "Source/ZayitSearch/ZayitSearchSessionController.swift",
+      "subject": "Keep managed bridge and search handles inside original Core reads"
+    },
+    {
+      "commit": "d2a8b7fd7429e1e116bdb0a12cb3b63d80a8c350",
+      "component": "integration_release_20261205_d2a8b7fd7429",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1033,
+        "sha256": "d049860a844ed3312395677d0a101521a0aef7958d918b49c1a7c0a8ac88425c"
+      },
+      "path": "Source/iOS-Info.plist",
+      "subject": "Integrate original shared-account picker into current Hanlin connection form"
+    },
+    {
+      "commit": "4a4523ada4e4991149e535d5abf6a7eecbfd844f",
+      "component": "integration_release_20261205_4a4523ada4e4",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 323,
+        "sha256": "d4174082768f0cc25aa2a80b73fbdde4db8508860c31adee5510cfbfc9c063d9"
+      },
+      "path": "Vendor/HanlinSDK",
+      "subject": "build(hanlin): select original full application source in isolated consumer"
+    },
+    {
+      "commit": "2ddcfc7b9ec35fd1f2b25fcfb241f60ef74c8254",
+      "component": "integration_release_20261205_2ddcfc7b9ec3",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 355,
+        "sha256": "64a898b755e66eadf1cfd52368ca5b5145d3388cd2acd9499c57b0a740aaf6c0"
+      },
+      "path": "Vendor/NotebookEditorSDK",
+      "subject": "Intake original Notebook draft SDK and source identity fixes"
+    },
+    {
+      "commit": "b4dfff4b549cb4639b06fd820dd75c0c103da9f5",
+      "component": "integration_release_20261205_b4dfff4b549c",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1693,
+        "sha256": "0cf02c50b41f35c2dd02d794e700506c226fc7c84365d0aa1e7f38e3551029d2"
+      },
+      "path": "Vendor/ZayitSearchPort/Swift/ZayitSearchRepository.swift",
+      "subject": "fix(search): restore Zayit state and cancellation safeguards"
+    },
+    {
+      "commit": "6b7dbd172c19ae09167de2b5f574da235ba0ff83",
+      "component": "integration_release_20261205_6b7dbd172c19",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 3641,
+        "sha256": "5d50ed114cb8a9ae6fd7bdb5304854a363096716a579f154f7112bc0c9f75ee6"
+      },
+      "path": "Vendor/ZayitSearchPort/Swift/ZayitSearchViewModel.swift",
+      "subject": "Keep managed bridge and search handles inside original Core reads"
+    },
+    {
+      "commit": "a10b780327232fb41c44ddcfee51e8d55d46f478",
+      "component": "integration_release_20261205_a10b78032723",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 5835,
+        "sha256": "c26aac721d5703b389ee21a79fbaa8dd3389adf4efb864230d94e21acbc05e6f"
+      },
+      "path": "Maktabah-iOSNativeTests/AnnotationFirstSaveAcceptanceTests.swift",
+      "subject": "Adopt original first-save acceptance fixture without schema changes"
+    },
+    {
+      "commit": "d2a8b7fd7429e1e116bdb0a12cb3b63d80a8c350",
+      "component": "integration_release_20261205_d2a8b7fd7429",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 8523,
+        "sha256": "0a1790a260dcfdd00988c7825602ae9fe3b7607de86c10bddb1cdfadee593ec3"
+      },
+      "path": "Maktabah-iOSNativeTests/OtzariaHanlinSharedAccountConnectionTests.swift",
+      "subject": "Integrate original shared-account picker into current Hanlin connection form"
+    },
+    {
+      "commit": "6b7dbd172c19ae09167de2b5f574da235ba0ff83",
+      "component": "integration_release_20261205_6b7dbd172c19",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 53116,
+        "sha256": "6a141039c78ed44604ce03df7b55b53c98d65a8c59d81920050b7c648c92ca2a"
+      },
+      "path": "Maktabah-iOSNativeTests/SystemIntegrationRuntimeInputTests.swift",
+      "subject": "Keep managed bridge and search handles inside original Core reads"
+    }
+  ],
+  "environment": {
+    "GIT_ATTR_NOSYSTEM": "1"
+  },
+  "native_count": 3,
+  "new_component_count": 109,
+  "previous_source": "8b60682ca9ad568484c77c59470c82bd3fec372a",
+  "product_count": 205,
+  "product_source": "95c4e64ebbeefd2bf30fc6f3eb607d48cfb35f38",
+  "source": "4fe965df9d72bf5b0843084a26c47c7b6c2f6833"
+}

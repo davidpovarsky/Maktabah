@@ -1,0 +1,24 @@
+.....E..
+======================================================================
+ERROR: test_original_pending_graph_refuses_before_installed_check (__main__.HanlinConsumerRoutingControls.test_original_pending_graph_refuses_before_installed_check)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-binding-82e3b3e5/build/source-binding-intake-82e3b3e5/adapter-baseline01/source/Scripts/CI/test-runtime27-hanlin-source.py", line 174, in test_original_pending_graph_refuses_before_installed_check
+    gate["candidate_dependency_requirements"]()
+  File "/Users/m1/builds/otz-integration-binding-82e3b3e5/build/source-binding-intake-82e3b3e5/adapter-baseline01/source/Scripts/CI/verify-runtime27-release-gate.py", line 236, in candidate_dependency_requirements
+    result.update(HANLIN_SOURCE["verify_application_source"](ROOT, config))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-binding-82e3b3e5/build/source-binding-intake-82e3b3e5/adapter-baseline01/source/Scripts/CI/runtime27_hanlin_source.py", line 92, in verify_application_source
+    vendor = binding["reviewed_vendor_source_plan"](root, config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-binding-82e3b3e5/build/source-binding-intake-82e3b3e5/adapter-baseline01/source/Scripts/CI/test-runtime27-hanlin-source.py", line 84, in observed_plan
+    observed, marker_sha = composed["original_application_observation"](
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/hq-hanlin-consumer-4ys6owyf/Scripts/CI/reviewed_composed_notebook_vendor.py", line 446, in original_application_observation
+  File "/private/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/hq-hanlin-consumer-4ys6owyf/Scripts/CI/final_integration_source.py", line 37, in require
+RuntimeError: Original application selected profile differs from the transition
+
+----------------------------------------------------------------------
+Ran 8 tests in 6.532s
+
+FAILED (errors=1)

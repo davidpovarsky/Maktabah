@@ -1,0 +1,17 @@
+..............E...
+======================================================================
+ERROR: test_reviewed_pending_graph_uses_original_refusal_before_cli (__main__.HQApplicationProfile.test_reviewed_pending_graph_uses_original_refusal_before_cli)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-binding-82e3b3e5/Scripts/CI/test-hq-hanlin-application-profile.py", line 439, in test_reviewed_pending_graph_uses_original_refusal_before_cli
+    HQ.prepare_original_hanlin(self.config, self.report)
+  File "/Users/m1/builds/otz-integration-binding-82e3b3e5/Scripts/CI/hq-stage2-focused-apple.py", line 357, in prepare_original_hanlin
+    require(config["hanlin_gitlink"] == contract["revision"],
+  File "/Users/m1/builds/otz-integration-binding-82e3b3e5/Scripts/CI/hq-stage2-focused-apple.py", line 47, in require
+    raise RuntimeError(message)
+RuntimeError: HQ Hanlin pin differs from the committed application contract
+
+----------------------------------------------------------------------
+Ran 18 tests in 5.309s
+
+FAILED (errors=1)

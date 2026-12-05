@@ -1,0 +1,73 @@
+test_actual_unreviewed_vendor_commit_is_rejected (__main__.SuccessorSourceControls) ... error: invalid object 100644 c719a9821dd6acc4f83d068ab856cd195968c3bb for '.swiftformat'
+fatal: git-write-tree: error building trees
+ERROR
+test_altered_reference_digest_is_rejected (__main__.SuccessorSourceControls) ... ok
+test_changed_accepted_producer_tree_is_rejected (__main__.SuccessorSourceControls) ... FAIL
+test_changed_component_object_is_rejected (__main__.SuccessorSourceControls) ... ok
+test_changed_native_producer_is_rejected (__main__.SuccessorSourceControls) ... ok
+test_changed_patch_is_rejected (__main__.SuccessorSourceControls) ... ok
+test_changed_preserved_inventory_is_rejected (__main__.SuccessorSourceControls) ... ok
+test_changed_sefaria_scope_is_rejected (__main__.SuccessorSourceControls) ... ok
+test_committed_contract_and_original_hanlin_selection (__main__.SuccessorSourceControls) ... ok
+test_current_checkout_cannot_downgrade_to_prior_review (__main__.SuccessorSourceControls) ... ok
+test_extra_vendor_leaf_is_rejected (__main__.SuccessorSourceControls) ... ok
+test_historical_validator_predicates_are_unchanged (__main__.SuccessorSourceControls) ... ok
+test_native_acceptance_claim_is_rejected (__main__.SuccessorSourceControls) ... ok
+test_notebook_checkout_is_mandatory (__main__.SuccessorSourceControls) ... ok
+test_notebook_original_resource_producer_is_preserved (__main__.SuccessorSourceControls) ... ok
+test_old_source_cannot_be_relabelled_as_current (__main__.SuccessorSourceControls) ... ok
+test_original_application_public_gate_still_rejects_successor_tree (__main__.SuccessorSourceControls) ... ok
+test_package_graph_selection_cannot_be_inferred (__main__.SuccessorSourceControls) ... ok
+test_real_forward_notebook_source_inventory (__main__.SuccessorSourceControls) ... ok
+test_real_git_source_closure_preserves_all_other_vendor_leaves (__main__.SuccessorSourceControls) ... ERROR
+test_substituted_component_is_rejected (__main__.SuccessorSourceControls) ... ok
+test_unqualified_hanlin_cohort_substitution_is_rejected (__main__.SuccessorSourceControls) ... ok
+
+======================================================================
+ERROR: test_actual_unreviewed_vendor_commit_is_rejected (__main__.SuccessorSourceControls)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-binding-82e3b3e5/tools/test-integration-release-vendor.py", line 163, in test_actual_unreviewed_vendor_commit_is_rejected
+    tree = git("write-tree").decode().strip()
+  File "/Users/m1/builds/otz-integration-binding-82e3b3e5/tools/test-integration-release-vendor.py", line 156, in git
+    return subprocess.check_output(["git", *args], cwd=root, input=input)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 424, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 528, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'write-tree']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_real_git_source_closure_preserves_all_other_vendor_leaves (__main__.SuccessorSourceControls)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-binding-82e3b3e5/tools/test-integration-release-vendor.py", line 36, in test_real_git_source_closure_preserves_all_other_vendor_leaves
+    actual = prove(REVIEW)
+  File "/Users/m1/builds/otz-integration-binding-82e3b3e5/tools/test-integration-release-vendor.py", line 24, in prove
+    return N["verify_source_objects"](ROOT, N["SOURCE"], value, PRIOR, G, C, S)
+  File "/Users/m1/builds/otz-integration-binding-82e3b3e5/Scripts/CI/reviewed_integration_release_vendor.py", line 166, in verify_source_objects
+    verified_scopes = {
+  File "/Users/m1/builds/otz-integration-binding-82e3b3e5/Scripts/CI/reviewed_integration_release_vendor.py", line 167, in <dictcomp>
+    name: gate["verify_vendor_scope"](root, source, scope)
+  File "/Users/m1/builds/otz-integration-binding-82e3b3e5/Scripts/CI/final_integration_source.py", line 206, in verify_vendor_scope
+    require(source_object(root, scope["producer"], row["path"]) == row["before"]
+  File "/Users/m1/builds/otz-integration-binding-82e3b3e5/Scripts/CI/final_integration_source.py", line 37, in require
+    raise RuntimeError(message)
+RuntimeError: Exact producer source patch changed: Vendor/SefariaMobile/Integration/iOS/ChavrusaSefariaBridgeModule.m
+
+======================================================================
+FAIL: test_changed_accepted_producer_tree_is_rejected (__main__.SuccessorSourceControls)
+----------------------------------------------------------------------
+RuntimeError: Exact producer source patch changed: Vendor/SefariaMobile/Integration/iOS/ChavrusaSefariaBridgeModule.m
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-binding-82e3b3e5/tools/test-integration-release-vendor.py", line 115, in test_changed_accepted_producer_tree_is_rejected
+    prove(changed)
+AssertionError: "accepted source tree" does not match "Exact producer source patch changed: Vendor/SefariaMobile/Integration/iOS/ChavrusaSefariaBridgeModule.m"
+
+----------------------------------------------------------------------
+Ran 22 tests in 8.829s
+
+FAILED (failures=1, errors=2)
