@@ -1,0 +1,150 @@
+{
+  "status": "FAIL",
+  "compileExit": 0,
+  "PASS": 7,
+  "FAIL": 3,
+  "NOT_RUN": 0,
+  "SKIP": 0,
+  "cases": [
+    {
+      "case": "second_scene_cannot_enter_live_recovery",
+      "error": "Second scene entered recovery before its owner finished",
+      "events": [
+        "corpus.recover",
+        "corpus.recover",
+        "database.recover",
+        "bridge.restore",
+        "database.recover",
+        "bridge.restore"
+      ],
+      "status": "FAIL",
+      "exit": 1
+    },
+    {
+      "case": "external_import_rejected_during_recovery",
+      "error": "External source import entered while recovery owned the previous selection",
+      "events": [
+        "corpus.recover",
+        "bridge.external-import",
+        "database.recover",
+        "bridge.restore"
+      ],
+      "status": "FAIL",
+      "exit": 1
+    },
+    {
+      "case": "managed_install_rejected_before_preparation_during_recovery",
+      "error": "Managed download reached original preparation boundary while recovery was active",
+      "events": [
+        "corpus.recover",
+        "corpus.recover",
+        "service.prepare",
+        "database.recover",
+        "bridge.restore"
+      ],
+      "status": "FAIL",
+      "exit": 1
+    },
+    {
+      "case": "normal_disabled_restore_releases_owner",
+      "events": [
+        "corpus.recover",
+        "database.recover",
+        "bridge.restore",
+        "bridge.external-import"
+      ],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "case": "normal_enabled_restore_releases_owner",
+      "events": [
+        "corpus.recover",
+        "database.recover",
+        "bridge.restore",
+        "database.complete",
+        "bridge.external-import"
+      ],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "case": "recovery_error_releases_owner",
+      "events": [
+        "corpus.recover",
+        "bridge.external-import"
+      ],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "case": "cancelled_restore_finishes_original_recovery_and_releases_owner",
+      "events": [
+        "corpus.recover",
+        "database.recover",
+        "bridge.restore",
+        "bridge.external-import"
+      ],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "case": "interrupted_promotion_success_releases_owner",
+      "events": [
+        "corpus.recover",
+        "database.recover",
+        "bridge.activate",
+        "database.complete",
+        "bridge.external-import"
+      ],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "case": "failed_activation_retains_original_rollback_route_and_releases_owner",
+      "events": [
+        "corpus.recover",
+        "database.recover",
+        "bridge.activate",
+        "bridge.reset",
+        "search.close",
+        "database.rollback",
+        "bridge.restore",
+        "bridge.external-import"
+      ],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "case": "running_installation_still_excludes_scene_recovery",
+      "events": [
+        "corpus.recover",
+        "service.prepare",
+        "bridge.external-import"
+      ],
+      "status": "PASS",
+      "exit": 0
+    }
+  ],
+  "elapsedSeconds": 3.036904084001435,
+  "sourceInputs": [
+    {
+      "path": "/Users/m1/builds/otz-integration-library-recovery-owner-82e3b3e5/source-remote/Source/Otzaria/Bootstrap/OtzariaBootstrapAdapter.swift",
+      "bytes": 12870,
+      "sha256": "e0230dad1b2346ab1b172794a1f729ac6a6a1f6ff732f478739948e7dae088e4"
+    },
+    {
+      "path": "/Users/m1/builds/otz-integration-library-recovery-owner-82e3b3e5/source-remote/Tests/HQ/updates/BootstrapRestoreOwnershipFixtures.swift",
+      "bytes": 9638,
+      "sha256": "84d0e8d7c8485b3fd80117a0c1ba00cb019310e8578dc9eb471d3a27200c5afb"
+    },
+    {
+      "path": "/Users/m1/builds/otz-integration-library-recovery-owner-82e3b3e5/source-remote/Tests/HQ/updates/BootstrapRestoreOwnershipControls.swift",
+      "bytes": 9997,
+      "sha256": "322aa5b92c4527a109217dd2dd0f9248def846e09e03d8f7a8ebdeaf09d364c8"
+    }
+  ],
+  "compiler": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "binarySHA256": "aa4fb87c001bfbf9b6119f548e3a7edaf880ebec6ec44302e4c6f856efdd8301",
+  "scope": "Entire original adapter and actual Swift MainActor/Task scheduling; explicit recovery/service/bridge boundaries. No SQL/installer/network/UI/application acceptance."
+}

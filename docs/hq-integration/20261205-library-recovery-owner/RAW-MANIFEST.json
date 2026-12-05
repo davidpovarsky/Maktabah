@@ -1,0 +1,545 @@
+{
+  "files": [
+    {
+      "path": "baseline/BootstrapRestoreOwnershipControls",
+      "bytes": 394896,
+      "sha256": "aa4fb87c001bfbf9b6119f548e3a7edaf880ebec6ec44302e4c6f856efdd8301"
+    },
+    {
+      "path": "baseline/COMMANDS.json",
+      "bytes": 7591,
+      "sha256": "921778d485b85561bbf40d5339bd070cdce47f643dabcac4d46e3a6ecd88900c"
+    },
+    {
+      "path": "baseline/RESULT.json",
+      "bytes": 4360,
+      "sha256": "35e587b3c7ea6857fc502ef1b5da3fc45b0208983dcf8a30dec2ba7986f523d2"
+    },
+    {
+      "path": "baseline/SOURCE-INPUTS.json",
+      "bytes": 782,
+      "sha256": "5335d68f7b1b995a6f8277404d655da9c3d6098d5a90898b60625a53a420cf64"
+    },
+    {
+      "path": "baseline/SWIFT-VERSION.txt",
+      "bytes": 98,
+      "sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83"
+    },
+    {
+      "path": "baseline/cancelled_restore_finishes_original_recovery_and_releases_owner.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline/cancelled_restore_finishes_original_recovery_and_releases_owner.stdout",
+      "bytes": 180,
+      "sha256": "f1047febe131830aa15b22de2c3a9297ebaf81d69054921937800233d234b288"
+    },
+    {
+      "path": "baseline/cases/failed_activation_retains_original_rollback_route_and_releases_owner/seforim-installation.json.installing",
+      "bytes": 27,
+      "sha256": "7c9ba9ac342593b4d4dd1aa71e47022da0e84f00a585e7cccf5e04f08f92bc02"
+    },
+    {
+      "path": "baseline/cases/failed_activation_retains_original_rollback_route_and_releases_owner/seforim.db",
+      "bytes": 24,
+      "sha256": "16e62cc9038f1947f46b5859ededfd9e943c0fe732025625889b9462e84045e2"
+    },
+    {
+      "path": "baseline/cases/failed_activation_retains_original_rollback_route_and_releases_owner/seforim.db.previous",
+      "bytes": 24,
+      "sha256": "4ae978b9aaf07e0555aa389eec7a5dde0c9dadf7ffe0d6d2613e27911f744092"
+    },
+    {
+      "path": "baseline/cases/interrupted_promotion_success_releases_owner/seforim-installation.json.installing",
+      "bytes": 27,
+      "sha256": "7c9ba9ac342593b4d4dd1aa71e47022da0e84f00a585e7cccf5e04f08f92bc02"
+    },
+    {
+      "path": "baseline/cases/interrupted_promotion_success_releases_owner/seforim.db",
+      "bytes": 24,
+      "sha256": "16e62cc9038f1947f46b5859ededfd9e943c0fe732025625889b9462e84045e2"
+    },
+    {
+      "path": "baseline/cases/interrupted_promotion_success_releases_owner/seforim.db.previous",
+      "bytes": 24,
+      "sha256": "4ae978b9aaf07e0555aa389eec7a5dde0c9dadf7ffe0d6d2613e27911f744092"
+    },
+    {
+      "path": "baseline/compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline/external_import_rejected_during_recovery.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline/external_import_rejected_during_recovery.stdout",
+      "bytes": 242,
+      "sha256": "ccb98d5ab24494a9a529db24078e005d58874eeea173d9642c789c801e63cc91"
+    },
+    {
+      "path": "baseline/failed_activation_retains_original_rollback_route_and_releases_owner.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline/failed_activation_retains_original_rollback_route_and_releases_owner.stdout",
+      "bytes": 253,
+      "sha256": "fbe28ebfbb583986826c49bb995bd7cbb75a401caebeeb6783aa0397f11cb12c"
+    },
+    {
+      "path": "baseline/interrupted_promotion_success_releases_owner.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline/interrupted_promotion_success_releases_owner.stdout",
+      "bytes": 182,
+      "sha256": "b5656b004fb30bd2996af53450ee8d6b5d5dfef22dceddcb97defb54d66faff7"
+    },
+    {
+      "path": "baseline/managed_install_rejected_before_preparation_during_recovery.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline/managed_install_rejected_before_preparation_during_recovery.stdout",
+      "bytes": 277,
+      "sha256": "a82228c968ce9e482aa52015a3a31662987d4a4c85527b382c2e2c5420d6b168"
+    },
+    {
+      "path": "baseline/normal_disabled_restore_releases_owner.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline/normal_disabled_restore_releases_owner.stdout",
+      "bytes": 155,
+      "sha256": "fdcde2e3b4c4248c7e73cbd5db1c7975938d55b5d412d8a6d9007ab18b9ff341"
+    },
+    {
+      "path": "baseline/normal_enabled_restore_releases_owner.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline/normal_enabled_restore_releases_owner.stdout",
+      "bytes": 174,
+      "sha256": "552834cda9bcef2734630a6bb853a7ad7b9435e38a85c1610f547e30c42df1b4"
+    },
+    {
+      "path": "baseline/recovery_error_releases_owner.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline/recovery_error_releases_owner.stdout",
+      "bytes": 110,
+      "sha256": "62ee0bfc29f9df1bc5075a95f80119c3e01f984970082a9e1f145b5ce58f3a05"
+    },
+    {
+      "path": "baseline/running_installation_still_excludes_scene_recovery.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline/running_installation_still_excludes_scene_recovery.stdout",
+      "bytes": 149,
+      "sha256": "6c7250d8be413113c85e72425aacec8bf8b2c73718460cb21748bb3e518117a4"
+    },
+    {
+      "path": "baseline/second_scene_cannot_enter_live_recovery.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline/second_scene_cannot_enter_live_recovery.stdout",
+      "bytes": 250,
+      "sha256": "8cf992b901259dcc58ad8078fe614738ddc4bf48b984005aadb7ebf23fda7189"
+    },
+    {
+      "path": "baseline-supervisor/ADMISSION.json",
+      "bytes": 796,
+      "sha256": "7af051ca0dc296a157002cff2bf12950eecaa491d4d5c834f6a01113d94e514a"
+    },
+    {
+      "path": "baseline-supervisor/CLOSED-LEASE.json",
+      "bytes": 905,
+      "sha256": "8f7a54dde10e8bd2d722c91add59d9b3dcc017868b1b491d36a3e54d624e6482"
+    },
+    {
+      "path": "baseline-supervisor/COMMAND.json",
+      "bytes": 590,
+      "sha256": "2c6e5426228f2be34551b130add8ed3056881daef18b53259971e21bbd32b3d8"
+    },
+    {
+      "path": "baseline-supervisor/RESULT.json",
+      "bytes": 4901,
+      "sha256": "d264d3344a288f531fba30aeef38ab878bb828edfc5d46cd6fc869aff1dd0fed"
+    },
+    {
+      "path": "baseline-supervisor/stderr",
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "path": "baseline-supervisor/stdout",
+      "bytes": 3436,
+      "sha256": "0c6b7802c84480de02166d5dfb5a6b87bb15ffeef48b916850159a6ef7d84ba3"
+    },
+    {
+      "path": "candidate/BootstrapRestoreOwnershipControls",
+      "bytes": 395024,
+      "sha256": "6e837364c98f56fe76304347f191ec23971733dbe208d84485dfe3c14c0c367c"
+    },
+    {
+      "path": "candidate/COMMANDS.json",
+      "bytes": 7613,
+      "sha256": "f4e6859caa9fb24ec0a7475dc07401ccc656295faf857a606b0f0f49328eeccf"
+    },
+    {
+      "path": "candidate/RESULT.json",
+      "bytes": 3929,
+      "sha256": "a4897b31be202fd484b02887ceb7735166db94890a5a36b73e15396ccceaf9b7"
+    },
+    {
+      "path": "candidate/SOURCE-INPUTS.json",
+      "bytes": 782,
+      "sha256": "9b8c9d81827d4ce59912b04085a61bf98af9db677b7e8c22dfdaa7e093b15cd1"
+    },
+    {
+      "path": "candidate/SWIFT-VERSION.txt",
+      "bytes": 98,
+      "sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83"
+    },
+    {
+      "path": "candidate/cancelled_restore_finishes_original_recovery_and_releases_owner.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate/cancelled_restore_finishes_original_recovery_and_releases_owner.stdout",
+      "bytes": 180,
+      "sha256": "f1047febe131830aa15b22de2c3a9297ebaf81d69054921937800233d234b288"
+    },
+    {
+      "path": "candidate/cases/failed_activation_retains_original_rollback_route_and_releases_owner/seforim-installation.json.installing",
+      "bytes": 27,
+      "sha256": "7c9ba9ac342593b4d4dd1aa71e47022da0e84f00a585e7cccf5e04f08f92bc02"
+    },
+    {
+      "path": "candidate/cases/failed_activation_retains_original_rollback_route_and_releases_owner/seforim.db",
+      "bytes": 24,
+      "sha256": "16e62cc9038f1947f46b5859ededfd9e943c0fe732025625889b9462e84045e2"
+    },
+    {
+      "path": "candidate/cases/failed_activation_retains_original_rollback_route_and_releases_owner/seforim.db.previous",
+      "bytes": 24,
+      "sha256": "4ae978b9aaf07e0555aa389eec7a5dde0c9dadf7ffe0d6d2613e27911f744092"
+    },
+    {
+      "path": "candidate/cases/interrupted_promotion_success_releases_owner/seforim-installation.json.installing",
+      "bytes": 27,
+      "sha256": "7c9ba9ac342593b4d4dd1aa71e47022da0e84f00a585e7cccf5e04f08f92bc02"
+    },
+    {
+      "path": "candidate/cases/interrupted_promotion_success_releases_owner/seforim.db",
+      "bytes": 24,
+      "sha256": "16e62cc9038f1947f46b5859ededfd9e943c0fe732025625889b9462e84045e2"
+    },
+    {
+      "path": "candidate/cases/interrupted_promotion_success_releases_owner/seforim.db.previous",
+      "bytes": 24,
+      "sha256": "4ae978b9aaf07e0555aa389eec7a5dde0c9dadf7ffe0d6d2613e27911f744092"
+    },
+    {
+      "path": "candidate/compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate/external_import_rejected_during_recovery.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate/external_import_rejected_during_recovery.stdout",
+      "bytes": 132,
+      "sha256": "91af5b2552110735ebe6e621e8f9eb241c662c9f8bc5be7cdfaf7322d9746e8b"
+    },
+    {
+      "path": "candidate/failed_activation_retains_original_rollback_route_and_releases_owner.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate/failed_activation_retains_original_rollback_route_and_releases_owner.stdout",
+      "bytes": 253,
+      "sha256": "fbe28ebfbb583986826c49bb995bd7cbb75a401caebeeb6783aa0397f11cb12c"
+    },
+    {
+      "path": "candidate/interrupted_promotion_success_releases_owner.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate/interrupted_promotion_success_releases_owner.stdout",
+      "bytes": 182,
+      "sha256": "b5656b004fb30bd2996af53450ee8d6b5d5dfef22dceddcb97defb54d66faff7"
+    },
+    {
+      "path": "candidate/managed_install_rejected_before_preparation_during_recovery.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate/managed_install_rejected_before_preparation_during_recovery.stdout",
+      "bytes": 151,
+      "sha256": "4e86abc08532c7c3ed7fae7d4405668ae07b4299f3d2e5a39cd6dd81b134208a"
+    },
+    {
+      "path": "candidate/normal_disabled_restore_releases_owner.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate/normal_disabled_restore_releases_owner.stdout",
+      "bytes": 155,
+      "sha256": "fdcde2e3b4c4248c7e73cbd5db1c7975938d55b5d412d8a6d9007ab18b9ff341"
+    },
+    {
+      "path": "candidate/normal_enabled_restore_releases_owner.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate/normal_enabled_restore_releases_owner.stdout",
+      "bytes": 174,
+      "sha256": "552834cda9bcef2734630a6bb853a7ad7b9435e38a85c1610f547e30c42df1b4"
+    },
+    {
+      "path": "candidate/recovery_error_releases_owner.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate/recovery_error_releases_owner.stdout",
+      "bytes": 110,
+      "sha256": "62ee0bfc29f9df1bc5075a95f80119c3e01f984970082a9e1f145b5ce58f3a05"
+    },
+    {
+      "path": "candidate/running_installation_still_excludes_scene_recovery.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate/running_installation_still_excludes_scene_recovery.stdout",
+      "bytes": 149,
+      "sha256": "6c7250d8be413113c85e72425aacec8bf8b2c73718460cb21748bb3e518117a4"
+    },
+    {
+      "path": "candidate/second_scene_cannot_enter_live_recovery.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate/second_scene_cannot_enter_live_recovery.stdout",
+      "bytes": 131,
+      "sha256": "54b6a74cb4da3059504ba5dae21fce3d3b05704865df9453d4ecdf05496b8202"
+    },
+    {
+      "path": "candidate-supervisor/ADMISSION.json",
+      "bytes": 1903,
+      "sha256": "aa5350dcf46c4873928dd6d85848a08aac5741200e2613b77e0245e69372e121"
+    },
+    {
+      "path": "candidate-supervisor/CLOSED-LEASE.json",
+      "bytes": 906,
+      "sha256": "453e7971a2b3316da164030acde623ef8d1a1444fb34ba084fe0427ca3873742"
+    },
+    {
+      "path": "candidate-supervisor/COMMAND.json",
+      "bytes": 591,
+      "sha256": "880e50762b716aa897ac5ca4015279db9111c71fc0abb4786206eddec3f74a14"
+    },
+    {
+      "path": "candidate-supervisor/RESULT.json",
+      "bytes": 4454,
+      "sha256": "2a96138066c3f284def83b12540f2d61d6ad6274b7dcf087cc7d0acf5b30c1e8"
+    },
+    {
+      "path": "candidate-supervisor/stderr",
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "path": "candidate-supervisor/stdout",
+      "bytes": 3071,
+      "sha256": "c69cf5b260596423df5e0712473c4d131dee0e380501f5ee6d52459a54016011"
+    },
+    {
+      "path": "inputs/Tests/HQ/updates/BootstrapRestoreOwnershipControls.swift",
+      "bytes": 9997,
+      "sha256": "322aa5b92c4527a109217dd2dd0f9248def846e09e03d8f7a8ebdeaf09d364c8"
+    },
+    {
+      "path": "inputs/Tests/HQ/updates/BootstrapRestoreOwnershipFixtures.swift",
+      "bytes": 9638,
+      "sha256": "84d0e8d7c8485b3fd80117a0c1ba00cb019310e8578dc9eb471d3a27200c5afb"
+    },
+    {
+      "path": "inputs/Tests/HQ/updates/run_bootstrap_restore_ownership.py",
+      "bytes": 4811,
+      "sha256": "d40dd897f5aa5b7bfdb4f7c2f7f0ddad44cc96e91c9c694cb529e2a3f23b23f1"
+    },
+    {
+      "path": "preparation/ADMISSION.json",
+      "bytes": 1565,
+      "sha256": "76ac7f1fd36b2b4a0e12df593be6ed564bc8ce2a9fc4da7d3c5c7151cc32600b"
+    },
+    {
+      "path": "preparation/CLOSED-LEASE.json",
+      "bytes": 871,
+      "sha256": "f8a8f1a2e00b1436df3302bb365b59bcf75a58b148665e4dab14c3053148f379"
+    },
+    {
+      "path": "preparation/clone.stderr",
+      "bytes": 560,
+      "sha256": "89a203e2dcecd0c7b71e49fa1ccf4dd8ecc101e3b3230afaffaea71dda2e0eca"
+    },
+    {
+      "path": "preparation/clone.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "preparation-attempt02/ADMISSION.json",
+      "bytes": 1567,
+      "sha256": "87a48ff08677886e31b795f5b80058d8ea0c2d192b1da44eb930e89f1452de81"
+    },
+    {
+      "path": "preparation-attempt02/CLOSED-LEASE.json",
+      "bytes": 873,
+      "sha256": "3b468185096de8499510d2437f697d596bdd6444ffb427ce6ca2d4b0b40c00ca"
+    },
+    {
+      "path": "preparation-attempt02/RESULT.json",
+      "bytes": 2030,
+      "sha256": "1954154de1e1cef934e0da8169dd9aab64a0c27084a8428b342f79d2a58de62a"
+    },
+    {
+      "path": "preparation-attempt02/checkout.stderr",
+      "bytes": 75,
+      "sha256": "a463348e8279b9023330024e314cb5a83d327333a0b900e31f9f12bd06f68938"
+    },
+    {
+      "path": "preparation-attempt02/checkout.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "preparation-attempt02/clone.stderr",
+      "bytes": 97,
+      "sha256": "870a78e8b9f4c03d4e23c2abc63408fa472bf938969a3f849c3f5383d4775412"
+    },
+    {
+      "path": "preparation-attempt02/clone.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "preparation-attempt02/origin.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "preparation-attempt02/origin.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "preparation-attempt02/sparse-init.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "preparation-attempt02/sparse-init.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "preparation-attempt02/sparse-set.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "preparation-attempt02/sparse-set.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "review/OtzariaAppContainer.original.swift",
+      "bytes": 51946,
+      "sha256": "e3d154fa6f62f20639b7f9cb06418212404cd0962c55c1049daecba9db171e3b"
+    },
+    {
+      "path": "source-change/OtzariaBootstrapAdapter.after.swift",
+      "bytes": 13034,
+      "sha256": "423a59d047c224cb7b3c0aa1335d919bb6b5d976a660400500c82918591dc72d"
+    },
+    {
+      "path": "source-change/OtzariaBootstrapAdapter.before.swift",
+      "bytes": 12870,
+      "sha256": "e0230dad1b2346ab1b172794a1f729ac6a6a1f6ff732f478739948e7dae088e4"
+    },
+    {
+      "path": "source-change/RESULT.json",
+      "bytes": 552,
+      "sha256": "2c74211ee1a56f5ee2902a67576b056ce99350d95f8c21ea6f2ec24347fa143a"
+    },
+    {
+      "path": "source-change/product.patch",
+      "bytes": 905,
+      "sha256": "0ea1c3aa211994fd9efb8363fb589c1b8edb784eb191576a7914b78698a51afe"
+    },
+    {
+      "path": "supervisors/baseline.py",
+      "bytes": 2725,
+      "sha256": "9521c6cfb0fcdaf7092b3fb8bc9eefdee377cac1cd01a215c8eac1791b6047f0"
+    },
+    {
+      "path": "supervisors/candidate.py",
+      "bytes": 2726,
+      "sha256": "232feaed44b38daaca5db8100d2321511439de234c65f40dd35a4007b91e4174"
+    },
+    {
+      "path": "supervisors/prepare-attempt01.py",
+      "bytes": 57664,
+      "sha256": "c51d3faa27c922f28f1060ce1b3aafe3dff769fc3bfbd24cae82e953db20698e"
+    },
+    {
+      "path": "supervisors/prepare-attempt02.py",
+      "bytes": 57366,
+      "sha256": "7a3a888008535d02db89e38cb58fd745a6856f428add5250b87b22d148a12119"
+    },
+    {
+      "path": "transport/MAC1-PRE-SPAWN-FAILURE.json",
+      "bytes": 152,
+      "sha256": "a70a15c8d45077d069b2d7da44c1ec71111bca4d0517d44531c8f65dfb673fda"
+    }
+  ],
+  "moduleCachesExcluded": true
+}
