@@ -1,0 +1,20 @@
+{
+  "base": "cc0ee73f6163735a2be2ccdb22c277a6ba80145f",
+  "sourceBefore": {
+    "Source/Otzaria/Search/OtzariaSearchMode.swift": "4d6b3340b0ae26b5a7367038eaab6675a40bac58b989cbe6b1e145e956ac8876",
+    "Source/Otzaria/Search/OtzariaSearchModels.swift": "e75225c23668dc0470b8d350cf50c9231a999e606a25db283f4e002055b151c9",
+    "Source/Otzaria/Search/OtzariaSearchEngineBridge.swift": "51ba13a30cf33d7a3c274531a44f2a3eb8098c42614e7ffd5a306e714b805c5e",
+    "Source/Otzaria/Search/OtzariaExactOccurrenceOperation.swift": "6b3ada4ad48a7f0b93d274e673bb94c95e0ea51cf9f4321edec297851cd6001c",
+    "Source/Otzaria/Search/OtzariaExactOccurrenceModels.swift": "8ec1e4a4f834b84e12001e600109fd660e4a38bdcb4a48c3a584da14c2a3fc78"
+  },
+  "originalFixturePath": "Vendor/OtzariaSearchEngine/Tests/OccurrenceSwift/OccurrenceSwiftFixtures.swift",
+  "originalFixtureSHA256": "13d6f15c1d7cb39501c653c09679033b22a458c4a43b2561a7006a2a19ec10d8",
+  "newFocusedGateSHA256": "5cbc35039048f4561dd0571a0804f4476aa1d000042b727b6a87468e5fc7ed65",
+  "staticLibrarySHA256": "72e01529ee4a65bdf772baee4d438d7a42ed0591b03d5e77f50eebdcd6623311",
+  "staticLibraryBytes": 338793736,
+  "originalStaticEvidence": "99d7e0868f2ccdad7db73a327836e09bd6128a8f",
+  "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "developerDirectory": "/Applications/Xcode.app/Contents/Developer",
+  "rustRebuilt": false,
+  "sourceMutationOnlyAfterBaseline": true
+}

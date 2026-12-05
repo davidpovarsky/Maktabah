@@ -1,0 +1,75 @@
+{
+  "appQualification" : false,
+  "engine" : {
+    "adapterVersion" : "0.1.0",
+    "defaultGenerationOrder" : 5,
+    "engineVersion" : "0.1.0",
+    "indexSchemaVersion" : 4,
+    "resourceHashes" : {
+      "Vendor\/OtzariaSearchEngine\/Resources\/Acronyms.json" : "cb101c9feb87394b133098bf569bd9af167babce0f83ab3b151e2599c665389f",
+      "Vendor\/OtzariaSearchEngine\/Resources\/dictionary.json" : "cc3d02655bd3f5a8f7581cf71623cf60b3cd6ee821686cebf149f755272e9a69"
+    },
+    "semanticEnabled" : false,
+    "semanticSidecarRevision" : "e836ea6cac05e695efdb03ef227e78cd1a624149",
+    "syncedAt" : "2026-11-20T01:36:23Z",
+    "upstreamBranch" : "codex\/otzaria-exact-occurrences-20261120",
+    "upstreamCommit" : "d5d59d1269bdf87fb0a6901cf31941726a0c699b",
+    "upstreamRepository" : "davidpovarsky\/otzaria_search_engine"
+  },
+  "fixture" : "\/var\/folders\/1f\/wqsrnvhj13bgqwn0l2m11lcr0000gn\/T\/otzaria-occurrence-swift-906D61F2-188C-4759-BAAC-BE5EF27E4E7B",
+  "fixtureImplementation" : "unchanged original OccurrenceSwiftFixtures.swift",
+  "fullV40" : false,
+  "nativeEngineSubstituted" : false,
+  "passed" : 4,
+  "records" : [
+    {
+      "category" : "cancellation",
+      "detail" : "Already-cancelled original search must throw CancellationError",
+      "name" : "original_pre_cancelled_task",
+      "passed" : false,
+      "seconds" : 0.001849055290222168
+    },
+    {
+      "category" : "isolation",
+      "name" : "live_task_after_cancelled_search",
+      "passed" : true,
+      "seconds" : 0.0019260644912719727
+    },
+    {
+      "category" : "cancellation",
+      "detail" : "Pre-cancelled search entered or waited behind the busy native queue",
+      "name" : "pre_cancelled_search_does_not_wait_for_busy_engine",
+      "passed" : false,
+      "seconds" : 2.1352109909057617
+    },
+    {
+      "category" : "mutation-boundary",
+      "name" : "original_write_contract_not_reclassified_as_cancelled",
+      "passed" : true,
+      "seconds" : 0.063989996910095215
+    },
+    {
+      "category" : "caller-boundary",
+      "name" : "non_task_synchronous_caller",
+      "passed" : true,
+      "seconds" : 0.002140045166015625
+    },
+    {
+      "category" : "lifecycle",
+      "name" : "closed_engine_keeps_original_error",
+      "passed" : true,
+      "seconds" : 7.7009201049804688e-05
+    },
+    {
+      "category" : "cancellation",
+      "detail" : "Cancelled search entered a closed engine",
+      "name" : "pre_cancelled_closed_engine_rejected_before_native",
+      "passed" : false,
+      "seconds" : 5.6028366088867188e-05
+    }
+  ],
+  "scope" : "Cooperative Swift search boundaries; Rust execution is not interrupted. In-flight timing is not inferred from these deterministic pre-cancellation controls.",
+  "status" : "ORIGINAL_NATIVE_CANCELLATION_REGRESSION_FAIL",
+  "testQueueHook" : "unchanged original OTZARIA_OCCURRENCE_TESTING scheduling hook only",
+  "total" : 7
+}

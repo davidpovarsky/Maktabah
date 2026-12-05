@@ -1,0 +1,22 @@
+{
+  "status": "INDEPENDENT_NATIVE_OCCURRENCES_AND_SQL_LOCATORS_PASS_BRIDGE_CANCELLATION_FAILED",
+  "startedUTC": "2026-12-05T21:27:28.725689+00:00",
+  "completedUTC": "2026-12-05T21:27:30.749233+00:00",
+  "seconds": 2.021971417008899,
+  "failures": [],
+  "originalBridgeChecks": {
+    "passed": 32,
+    "total": 33,
+    "failed": [
+      "cancelled_search_throws_cancellation"
+    ]
+  },
+  "originalInputsUnchanged": true,
+  "originalBinaryUnchanged": true,
+  "indexRetained": "/Users/m1/validation/otz-final01-otzaria-integration-82e3b3e5/index-owned",
+  "originalBridgeSHA256": "2ab3b2cec6996a76521221e7f2a1daae7ae68a373a0b60fc20794a2cb2d14140",
+  "fullNativeQualification": false,
+  "appQualification": false,
+  "outputBytes": 135385,
+  "freeBytes": 71638085632
+}
