@@ -1,0 +1,29 @@
+{
+  "arguments": [
+    "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer",
+    "Scripts/CI/final-integration-source.inputs.json",
+    "d9dd5a295a54afda03ae6a7039b3f761592a78f3ce7ab805739e07bf75e9953b"
+  ],
+  "checkout_sha": "772c532abbfae2538a994670dca1f2bd732f02c1",
+  "cwd": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer",
+  "elapsed_seconds": 279.663,
+  "exit": 0,
+  "finished": "2026-12-05T20:15:42.077060+00:00",
+  "function": "verify",
+  "module": "Scripts/CI/final_integration_source.py",
+  "module_sha256": "12f2d49c45b03ee29574c829c4030c0e77b02860697ad49a5770579720be3bf8",
+  "native_build_executed": false,
+  "output_bytes": 8880787,
+  "output_sha256": "b6a648b473e88ed1a6ca9770e6f87b32da850e97027a6d9b617feb70ec15477a",
+  "schema": "otzaria.original-final-source-verifier-execution/1",
+  "started": "2026-12-05T20:11:02.410420+00:00",
+  "status": "ORIGINAL_SOURCE_VERIFIER_RETURNED",
+  "status_after": " M Vendor/HanlinSDK\n",
+  "summary": {
+    "additional_product_objects_verified": 634,
+    "native_stageb_qualified": false,
+    "new_native_build_required": true,
+    "new_runtime_acceptance_required": true
+  },
+  "testflight_uploaded": false
+}
