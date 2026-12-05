@@ -1,0 +1,13 @@
+{
+  "reviewer": "/root/reader_system",
+  "mode": "SOURCE_REVIEW_ONLY_NO_TEST_EXECUTION",
+  "productSHA256": "a6e0a9e47e9de098292b4bb6ec172c75204f2fea942424746a602667eb686edc",
+  "status": "SOURCE_CLEAR",
+  "scope": "Read the actual diff and original promote/install/installStreaming/recover source.",
+  "finding": "Previous cleanup now runs after activation's catch, so partial cleanup failure cannot reach deletion of final and restoration of previous. Both locks, source identity guard, pre-replacement invalidation, move/engine open/documentCount/close and activation rollback remain. Final repository invalidation still runs after successful activation even when cleanup fails. Recovery restores previous only if final is absent.",
+  "exclusions": [
+    "No execution of the 11 controls by reviewer",
+    "No additional filesystem acceptance",
+    "No Rust/native-index acceptance"
+  ]
+}

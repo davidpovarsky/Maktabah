@@ -1,0 +1,381 @@
+{
+  "status": "PASS",
+  "compileExit": 0,
+  "PASS": 11,
+  "FAIL": 0,
+  "NOT_RUN": 0,
+  "SKIP": 0,
+  "cases": [
+    {
+      "case": "successful_replace",
+      "error": null,
+      "events": [
+        "lock.enter:database-mutation-production",
+        "lock.enter:otzaria-search-mutation-production",
+        "repository.invalidate",
+        "engine.open:managed-library",
+        "engine.count",
+        "engine.close",
+        "repository.invalidate",
+        "lock.leave:otzaria-search-mutation-production",
+        "lock.leave:database-mutation-production"
+      ],
+      "facts": {
+        "currentGeneration": "NEW",
+        "currentMembers": [
+          "generation",
+          "segment"
+        ],
+        "previousGeneration": null,
+        "previousMembers": [],
+        "stagingMembers": []
+      },
+      "flagRestoration": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "case": "successful_initial",
+      "error": null,
+      "events": [
+        "lock.enter:database-mutation-production",
+        "lock.enter:otzaria-search-mutation-production",
+        "repository.invalidate",
+        "engine.open:managed-library",
+        "engine.count",
+        "engine.close",
+        "repository.invalidate",
+        "lock.leave:otzaria-search-mutation-production",
+        "lock.leave:database-mutation-production"
+      ],
+      "facts": {
+        "currentGeneration": "NEW",
+        "currentMembers": [
+          "generation",
+          "segment"
+        ],
+        "previousGeneration": null,
+        "previousMembers": [],
+        "stagingMembers": []
+      },
+      "flagRestoration": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "case": "activation_open_failure_retains_old",
+      "error": null,
+      "events": [
+        "lock.enter:database-mutation-production",
+        "lock.enter:otzaria-search-mutation-production",
+        "repository.invalidate",
+        "engine.open:managed-library",
+        "lock.leave:otzaria-search-mutation-production",
+        "lock.leave:database-mutation-production"
+      ],
+      "facts": {
+        "currentGeneration": "OLD",
+        "currentMembers": [
+          "generation",
+          "segment"
+        ],
+        "previousGeneration": null,
+        "previousMembers": [],
+        "stagingMembers": []
+      },
+      "flagRestoration": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "case": "activation_count_failure_retains_old",
+      "error": null,
+      "events": [
+        "lock.enter:database-mutation-production",
+        "lock.enter:otzaria-search-mutation-production",
+        "repository.invalidate",
+        "engine.open:managed-library",
+        "engine.count",
+        "engine.close",
+        "lock.leave:otzaria-search-mutation-production",
+        "lock.leave:database-mutation-production"
+      ],
+      "facts": {
+        "currentGeneration": "OLD",
+        "currentMembers": [
+          "generation",
+          "segment"
+        ],
+        "previousGeneration": null,
+        "previousMembers": [],
+        "stagingMembers": []
+      },
+      "flagRestoration": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "case": "initial_activation_failure_removes_invalid_final",
+      "error": null,
+      "events": [
+        "lock.enter:database-mutation-production",
+        "lock.enter:otzaria-search-mutation-production",
+        "repository.invalidate",
+        "engine.open:managed-library",
+        "engine.count",
+        "engine.close",
+        "lock.leave:otzaria-search-mutation-production",
+        "lock.leave:database-mutation-production"
+      ],
+      "facts": {
+        "currentGeneration": null,
+        "currentMembers": [],
+        "previousGeneration": null,
+        "previousMembers": [],
+        "stagingMembers": []
+      },
+      "flagRestoration": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "case": "missing_staging_retains_old",
+      "error": null,
+      "events": [
+        "lock.enter:database-mutation-production",
+        "lock.enter:otzaria-search-mutation-production",
+        "repository.invalidate",
+        "lock.leave:otzaria-search-mutation-production",
+        "lock.leave:database-mutation-production"
+      ],
+      "facts": {
+        "currentGeneration": "OLD",
+        "currentMembers": [
+          "generation",
+          "segment"
+        ],
+        "previousGeneration": null,
+        "previousMembers": [],
+        "stagingMembers": []
+      },
+      "flagRestoration": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "case": "cancel_before_commit_retains_old",
+      "error": null,
+      "events": [],
+      "facts": {
+        "currentGeneration": "OLD",
+        "currentMembers": [
+          "generation",
+          "segment"
+        ],
+        "previousGeneration": null,
+        "previousMembers": [],
+        "stagingMembers": [
+          "generation",
+          "segment"
+        ]
+      },
+      "flagRestoration": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "case": "cleanup_failure_retains_new",
+      "error": null,
+      "events": [
+        "lock.enter:database-mutation-production",
+        "lock.enter:otzaria-search-mutation-production",
+        "repository.invalidate",
+        "engine.open:managed-library",
+        "engine.count",
+        "engine.close",
+        "error:[Installer] Previous index cleanup failed after activation; current index retained:\u201cmanaged-library.previous\u201d couldn\u2019t be removed because you don\u2019t have permission to access it.",
+        "repository.invalidate",
+        "lock.leave:otzaria-search-mutation-production",
+        "lock.leave:database-mutation-production"
+      ],
+      "facts": {
+        "afterPublicationCurrent": [
+          "generation",
+          "segment"
+        ],
+        "afterPublicationPrevious": [
+          "generation",
+          "immutable.marker"
+        ],
+        "currentGeneration": "NEW",
+        "currentMembers": [
+          "generation",
+          "segment"
+        ],
+        "previousGeneration": "OLD",
+        "previousMembers": [
+          "generation",
+          "immutable.marker"
+        ],
+        "publicationError": null,
+        "stagingMembers": []
+      },
+      "flagRestoration": [
+        {
+          "chflagsExit": 0,
+          "lstatExit": 0,
+          "path": "/Users/m1/builds/otz-integration-search-cleanup-82e3b3e5/candidate/cases/cleanup_failure_retains_new/managed-library.previous/immutable.marker",
+          "remainingFlags": 0
+        }
+      ],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "case": "cleanup_failure_recovery_retains_new",
+      "error": null,
+      "events": [
+        "lock.enter:database-mutation-production",
+        "lock.enter:otzaria-search-mutation-production",
+        "repository.invalidate",
+        "engine.open:managed-library",
+        "engine.count",
+        "engine.close",
+        "error:[Installer] Previous index cleanup failed after activation; current index retained:\u201cmanaged-library.previous\u201d couldn\u2019t be removed because you don\u2019t have permission to access it.",
+        "repository.invalidate",
+        "lock.leave:otzaria-search-mutation-production",
+        "lock.leave:database-mutation-production",
+        "lock.enter:database-mutation-production",
+        "lock.enter:otzaria-search-mutation-production",
+        "lock.leave:otzaria-search-mutation-production",
+        "lock.leave:database-mutation-production"
+      ],
+      "facts": {
+        "afterPublicationCurrent": [
+          "generation",
+          "segment"
+        ],
+        "afterPublicationPrevious": [
+          "generation",
+          "immutable.marker"
+        ],
+        "currentGeneration": "NEW",
+        "currentMembers": [
+          "generation",
+          "segment"
+        ],
+        "previousGeneration": "OLD",
+        "previousMembers": [
+          "generation",
+          "immutable.marker"
+        ],
+        "publicationError": null,
+        "stagingMembers": []
+      },
+      "flagRestoration": [
+        {
+          "chflagsExit": 0,
+          "lstatExit": 0,
+          "path": "/Users/m1/builds/otz-integration-search-cleanup-82e3b3e5/candidate/cases/cleanup_failure_recovery_retains_new/managed-library.previous/immutable.marker",
+          "remainingFlags": 0
+        }
+      ],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "case": "previous_cleanup_blocked_next_update_retains_new",
+      "error": null,
+      "events": [
+        "lock.enter:database-mutation-production",
+        "lock.enter:otzaria-search-mutation-production",
+        "repository.invalidate",
+        "lock.leave:otzaria-search-mutation-production",
+        "lock.leave:database-mutation-production",
+        "lock.enter:database-mutation-production",
+        "lock.enter:otzaria-search-mutation-production",
+        "lock.leave:otzaria-search-mutation-production",
+        "lock.leave:database-mutation-production"
+      ],
+      "facts": {
+        "currentGeneration": "NEW",
+        "currentMembers": [
+          "generation",
+          "segment"
+        ],
+        "previousGeneration": null,
+        "previousMembers": [
+          "immutable.marker"
+        ],
+        "publicationError": "Error Domain=NSCocoaErrorDomain Code=513 \"\u201cmanaged-library.previous\u201d couldn\u2019t be removed because you don\u2019t have permission to access it.\" UserInfo={NSUserStringVariant=(\n    Remove\n), NSFilePath=/Users/m1/builds/otz-integration-search-cleanup-82e3b3e5/candidate/cases/previous_cleanup_blocked_next_update_retains_new/managed-library.previous, NSURL=file:///Users/m1/builds/otz-integration-search-cleanup-82e3b3e5/candidate/cases/previous_cleanup_blocked_next_update_retains_new/managed-library.previous, NSUnderlyingError=0x1007fea50 {Error Domain=NSPOSIXErrorDomain Code=1 \"Operation not permitted\"}}",
+        "stagingMembers": []
+      },
+      "flagRestoration": [
+        {
+          "chflagsExit": 0,
+          "lstatExit": 0,
+          "path": "/Users/m1/builds/otz-integration-search-cleanup-82e3b3e5/candidate/cases/previous_cleanup_blocked_next_update_retains_new/managed-library.previous/immutable.marker",
+          "remainingFlags": 0
+        }
+      ],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "case": "previous_cleanup_unblocked_next_update_succeeds",
+      "error": null,
+      "events": [
+        "lock.enter:database-mutation-production",
+        "lock.enter:otzaria-search-mutation-production",
+        "repository.invalidate",
+        "engine.open:managed-library",
+        "engine.count",
+        "engine.close",
+        "repository.invalidate",
+        "lock.leave:otzaria-search-mutation-production",
+        "lock.leave:database-mutation-production"
+      ],
+      "facts": {
+        "currentGeneration": "NEXT",
+        "currentMembers": [
+          "generation",
+          "segment"
+        ],
+        "previousGeneration": null,
+        "previousMembers": [],
+        "stagingMembers": []
+      },
+      "flagRestoration": [],
+      "status": "PASS",
+      "exit": 0
+    }
+  ],
+  "elapsedSeconds": 111.11909458399168,
+  "sourceInputs": [
+    {
+      "path": "/Users/m1/builds/otz-integration-search-cleanup-82e3b3e5/source/Source/Otzaria/Search/Distribution/OtzariaSearchArtifactInstaller.swift",
+      "bytes": 20874,
+      "sha256": "a6e0a9e47e9de098292b4bb6ec172c75204f2fea942424746a602667eb686edc"
+    },
+    {
+      "path": "/Users/m1/builds/otz-integration-search-cleanup-82e3b3e5/source/Tests/HQ/search/ArtifactCleanupFixtures.swift",
+      "bytes": 5360,
+      "sha256": "a769721815385fc8e177f377a558410fe03b3a8b46d4b2b6c4e4469401fd90a0"
+    },
+    {
+      "path": "/Users/m1/builds/otz-integration-search-cleanup-82e3b3e5/source/Tests/HQ/search/ArtifactCleanupControls.swift",
+      "bytes": 11721,
+      "sha256": "f5273b29179fb9ee9bf05076ee2cc8918000702bd5c5c30e263ffbeefb48f803"
+    },
+    {
+      "path": "/Users/m1/builds/otz-integration-search-cleanup-82e3b3e5/source/Tests/HQ/search/run_artifact_cleanup_controls.py",
+      "bytes": 7059,
+      "sha256": "bd47bd922b66162c61c0696cffe9208d8e6df886344dc6271a1912599ee92e0a"
+    }
+  ],
+  "compiler": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "combinedInputSHA256": "08595bccc91b445380991c1f7d9b479c9ec84dd4d4c3bab8507886f008af5371",
+  "wholeOriginalPrefixBytes": 20874,
+  "binarySHA256": "6897fb7c0547b68cac4ef6c7c5faa6de07b9ab50892726086c0ca813588b010f",
+  "scope": "Complete original installer; real Apple FileManager/APFS publication, rollback and cleanup faults. Explicit engine/extraction/locking boundaries. No Rust, compressed-part, corpus, cross-process lock, UI or application acceptance."
+}
