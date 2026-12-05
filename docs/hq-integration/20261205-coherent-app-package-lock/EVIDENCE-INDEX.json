@@ -1,0 +1,22 @@
+{
+  "shared-settings-lock-01/original-FAILED-resolve-packages.log.gz": {
+    "originalSHA256": "98e0fd79e5b123e41c9b015e9d54f87725cae511fad0d451170d7c41cf34c17c",
+    "originalBytes": 5626,
+    "gzipSHA256": "31139df09395157903525445f762d6c5a0eeac52f8259e77cbb92c17ee221e03"
+  },
+  "shared-settings-lock-01/strict-resolver.log.gz": {
+    "originalSHA256": "cf4f95901ef1b6f3c0c2973fc42b417c5a1971a6d2152fe22cef6dbac8cd06d2",
+    "originalBytes": 1723,
+    "gzipSHA256": "f2a39f9be0b704ee2f91ad65aab3f27672afec55ce7832aa197af62578948b7e"
+  },
+  "shared-settings-lock-02/source-lock-generation.log.gz": {
+    "originalSHA256": "77a709d0296505fa0fafdbfc7c7088041997cb776122ee56819d11473b1b238e",
+    "originalBytes": 12446,
+    "gzipSHA256": "a36bb6a33c7d1a1f8a3f35734d74992e453f7ad695bf4de92f45ac8856842c21"
+  },
+  "shared-settings-lock-03/strict-resolver.log.gz": {
+    "originalSHA256": "92c01d33d70c50ddf0c2f5b42384b4d7aa912235dacc04c85ce57c780277455e",
+    "originalBytes": 6666,
+    "gzipSHA256": "22cbeb1e12fa72f0e6aadb9ac90dae35db477ea38609291222b9378a4ff9a168"
+  }
+}

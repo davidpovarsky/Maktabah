@@ -1,0 +1,40 @@
+{
+  "workspace": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer",
+  "workspace_lock_key": "eda1ccc650b6b0d341cafcaf.workspace.lock",
+  "project": "Maktabah / Otzaria",
+  "profile": "otz-original-inputs-only-02-82e3b3e5",
+  "job_key": "464b4550d245fe003d52ebc1",
+  "package_key": "3050b5e03e852da6ab90e072",
+  "derived": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/hq-stage2/DerivedData",
+  "sources": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/SourcePackages",
+  "packages": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/SourcePackages",
+  "state": "running",
+  "pid": 40823,
+  "started": "2026-12-05T21:12:03.878813+00:00",
+  "command_kind": "original-inputs-only-no-app-build",
+  "estimate_incremental_bytes": 3221225472,
+  "before_bytes": 96817414144,
+  "required_bytes": 27380416512,
+  "foreign": [
+    {
+      "job": "f1cc324314259c561bd9b5d0",
+      "workspace": "/Users/m1/builds/gsd-calendar-next-a81ecac4/source",
+      "bytes": 10737418240
+    }
+  ],
+  "additionalDeclaredPeerAllowanceBytes": 9126805504,
+  "expectedSHA": "cc0ee73f6163735a2be2ccdb22c277a6ba80145f",
+  "argv": [
+    "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+    "Scripts/CI/hq-stage2-focused-apple.py",
+    "--build-for-testing",
+    "--prepare-inputs-only",
+    "--preparation-evidence-dir",
+    "build/initial-original-input-preparation-02",
+    "--local-engine-artifacts",
+    "/Users/m1/builds/otz-integration-release-82e3b3e5/local-engine-artifacts"
+  ],
+  "ephemeral": false,
+  "noNativeAcceptance": true,
+  "testflightUploaded": false
+}

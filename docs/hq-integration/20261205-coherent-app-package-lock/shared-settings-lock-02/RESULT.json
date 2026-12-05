@@ -1,0 +1,274 @@
+{
+  "workspace": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer",
+  "workspace_lock_key": "eda1ccc650b6b0d341cafcaf.workspace.lock",
+  "project": "Maktabah / Otzaria",
+  "profile": "otz-original-dependency-graph-generation-02-82e3b3e5",
+  "job_key": "69e5e2b4532d7c9469672afb",
+  "package_key": "b90abce8b7932e2dbad85012",
+  "derived": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/hq-stage2/DerivedData",
+  "sources": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/SourcePackages",
+  "packages": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/SourcePackages",
+  "state": "finished",
+  "pid": 72346,
+  "started": "2026-12-05T21:29:25.429915+00:00",
+  "command_kind": "original-source-lock-generation-no-native-compiler",
+  "estimate_incremental_bytes": 2147483648,
+  "before_bytes": 69929598976,
+  "required_bytes": 26843545600,
+  "foreign": [
+    {
+      "job": "90b41f2454038356325f696d",
+      "workspace": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source",
+      "bytes": 8589934592
+    },
+    {
+      "job": "e3550f5715301b02eaed04de",
+      "workspace": "/Users/m1/builds/hanlin-integration-release-7d404929/source",
+      "bytes": 3221225472
+    }
+  ],
+  "additionalDeclaredPeerAllowanceBytes": 8589934592,
+  "argv": [
+    "/Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild",
+    "-resolvePackageDependencies",
+    "-workspace",
+    "Maktabah.xcworkspace",
+    "-scheme",
+    "Maktabah-iOS",
+    "-clonedSourcePackagesDirPath",
+    "build/SourcePackages"
+  ],
+  "oldPins": 27,
+  "strictRuntimeGuardUnchanged": true,
+  "strictVerificationStillRequired": true,
+  "noNativeAcceptance": true,
+  "testflightUploaded": false,
+  "child_pid": 72353,
+  "actualPins": 50,
+  "added": {
+    "bitbytedata": {
+      "identity": "bitbytedata",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/tsolomko/BitByteData",
+      "state": {
+        "revision": "e1a5443be67daf0833cbb5f4fa3a06a265ca3105",
+        "version": "2.1.0"
+      }
+    },
+    "corexlsx": {
+      "identity": "corexlsx",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/CoreOffice/CoreXLSX",
+      "state": {
+        "revision": "1391f3832ea2eeee5186ea8abb81ea49ed0609cc"
+      }
+    },
+    "eventsource": {
+      "identity": "eventsource",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/mattt/eventsource.git",
+      "state": {
+        "revision": "c3c9534a38895f13a6fd929ea18619c97f889631",
+        "version": "1.6.1"
+      }
+    },
+    "ios-spm": {
+      "identity": "ios-spm",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/NativeScript/ios-spm.git",
+      "state": {
+        "revision": "33605a91197dc86bd9f15fecaad6e897223caa8a",
+        "version": "9.1.1"
+      }
+    },
+    "latexswiftui": {
+      "identity": "latexswiftui",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/colinc86/LaTeXSwiftUI",
+      "state": {
+        "revision": "c45e0fd45f64923c49c5904a9f9626bc8939f05f"
+      }
+    },
+    "llm.swift": {
+      "identity": "llm.swift",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/eastriverlee/LLM.swift/",
+      "state": {
+        "revision": "4b2517839f24498bea0695bae8967b359b9a35c4"
+      }
+    },
+    "lrucache": {
+      "identity": "lrucache",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/nicklockwood/LRUCache.git",
+      "state": {
+        "revision": "f0570e943ea4445d258113ba73f50cb2b7e564ac",
+        "version": "1.3.0"
+      }
+    },
+    "markdownui": {
+      "identity": "markdownui",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/gonzalezreal/MarkdownUI.git",
+      "state": {
+        "revision": "5f613358148239d0292c0cef674a3c2314737f9e"
+      }
+    },
+    "mathjaxswift": {
+      "identity": "mathjaxswift",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/colinc86/MathJaxSwift",
+      "state": {
+        "revision": "00e9c3df6b1c82031c7fe3785028f3d21c0d73ba",
+        "version": "3.5.0"
+      }
+    },
+    "networkimage": {
+      "identity": "networkimage",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/gonzalezreal/NetworkImage",
+      "state": {
+        "revision": "2849f5323265386e200484b0d0f896e73c3411b9",
+        "version": "6.0.1"
+      }
+    },
+    "richtextkit": {
+      "identity": "richtextkit",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/danielsaidi/RichTextKit.git",
+      "state": {
+        "revision": "8aa44cfa645404ad84e52e3ab7723ecf4b82f92b"
+      }
+    },
+    "swcompression": {
+      "identity": "swcompression",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/tsolomko/SWCompression.git",
+      "state": {
+        "revision": "c729f0baa49e91bafef3921fea663db2b75acc46"
+      }
+    },
+    "swift-html-entities": {
+      "identity": "swift-html-entities",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/Kitura/swift-html-entities",
+      "state": {
+        "revision": "d8ca73197f59ce260c71bd6d7f6eb8bbdccf508b",
+        "version": "4.0.1"
+      }
+    },
+    "swift-log": {
+      "identity": "swift-log",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/apple/swift-log.git",
+      "state": {
+        "revision": "96a2f8a0fa41e9e09af4585e2724c4e825410b91"
+      }
+    },
+    "swift-nio": {
+      "identity": "swift-nio",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/apple/swift-nio.git",
+      "state": {
+        "revision": "7b21dca05cdb80b9806b3000ccc375d3306544e5",
+        "version": "2.105.3"
+      }
+    },
+    "swift-sdk": {
+      "identity": "swift-sdk",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/modelcontextprotocol/swift-sdk.git",
+      "state": {
+        "revision": "a0ae212ebf6eab5f754c3129608bc5557637e605"
+      }
+    },
+    "swift-system": {
+      "identity": "swift-system",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/apple/swift-system.git",
+      "state": {
+        "revision": "640e5755b5826f4437eaeedd366fd776737db62c",
+        "version": "1.9.0"
+      }
+    },
+    "swift-tree-sitter": {
+      "identity": "swift-tree-sitter",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/tree-sitter/swift-tree-sitter",
+      "state": {
+        "revision": "08ef81eb8620617b55b08868126707ad72bf754f"
+      }
+    },
+    "swiftdraw": {
+      "identity": "swiftdraw",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/swhitty/SwiftDraw",
+      "state": {
+        "revision": "9bbffd243ebefb45c943468150375564e4e203a5",
+        "version": "0.31.0"
+      }
+    },
+    "tree-sitter": {
+      "identity": "tree-sitter",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/tree-sitter/tree-sitter",
+      "state": {
+        "revision": "da6fe9beb4f7f67beb75914ca8e0d48ae48d6406"
+      }
+    },
+    "tree-sitter-bash": {
+      "identity": "tree-sitter-bash",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/tree-sitter/tree-sitter-bash",
+      "state": {
+        "revision": "a06c2e4415e9bc0346c6b86d401879ffb44058f7"
+      }
+    },
+    "xmlcoder": {
+      "identity": "xmlcoder",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/maxdesiatov/XMLCoder.git",
+      "state": {
+        "revision": "ca932442d7481700f5434a7b138c47dd42d9902b",
+        "version": "0.14.0"
+      }
+    },
+    "yams": {
+      "identity": "yams",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/jpsim/Yams.git",
+      "state": {
+        "revision": "a27b21e0c81c5bf42049b897a62aaf387e80f279",
+        "version": "6.2.2"
+      }
+    }
+  },
+  "removed": {},
+  "changed": {
+    "hanlin-streaming-markdown": {
+      "before": {
+        "identity": "hanlin-streaming-markdown",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/davidpovarsky/hanlin-streaming-markdown",
+        "state": {
+          "revision": "5cbb4b6c950051f98f02a0b0ae56756f5174a9b8"
+        }
+      },
+      "after": {
+        "identity": "hanlin-streaming-markdown",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/davidpovarsky/hanlin-streaming-markdown",
+        "state": {
+          "revision": "3ab0999269666f68b0721a90fe2a7996a359dd8f"
+        }
+      }
+    }
+  },
+  "actualLockSHA256": "6cc2056bcdceeca5068ce966d505671f5b92bcc73cf74113657c9392a2592eb6",
+  "status": "ACTUAL_SOURCE_LOCK_GENERATED_REVIEW_REQUIRED",
+  "finished": "2026-12-05T21:32:40.797565+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 195.366,
+  "after_bytes": 68878868480,
+  "childStillAlive": false
+}
