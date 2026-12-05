@@ -234,7 +234,11 @@ final class OtzariaSearchEngineBridge: @unchecked Sendable {
     #endif
 
     func search(_ request: OtzariaSearchRequest) throws -> OtzariaSearchPage {
-        try callJSON(operation: "search", payload: request, c_search)
+        try Task.checkCancellation()
+        let page: OtzariaSearchPage = try callJSON(operation: "search", payload: request, c_search)
+        // Native search is synchronous; do not publish a page cancelled while it ran.
+        try Task.checkCancellation()
+        return page
     }
 
     func bookCounts(_ request: OtzariaSearchRequest) throws -> OtzariaBookCounts {

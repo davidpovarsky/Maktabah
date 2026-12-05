@@ -1,0 +1,47 @@
+{
+  "status": "FAILED_OR_PAUSED_ORIGINAL_NATIVE_V40",
+  "at": "2026-12-05T21:19:43.963713+00:00",
+  "errorType": "AssertionError",
+  "error": "('original native phase failed', 'bridge', 1)",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/m1/builds/otz-integration-otzaria-production-82e3b3e5/run-original-native-v40.py\", line 108, in <module>\n    phase('bridge',[str(work/'bin/OtzariaBridgeNativeTests'),str(index),'full',str(run/'BRIDGE.json')],600)\n  File \"/Users/m1/builds/otz-integration-otzaria-production-82e3b3e5/run-original-native-v40.py\", line 98, in phase\n    assert exitcode==0,('original native phase failed',name,exitcode)\n           ^^^^^^^^^^^\nAssertionError: ('original native phase failed', 'bridge', 1)\n",
+  "phase": "bridge",
+  "stages": [
+    {
+      "phase": "prepare",
+      "command": [
+        "/Users/m1/builds/otz-integration-otzaria-production-82e3b3e5/bin/OtzariaNativeProductionPrepare",
+        "/Users/m1/validation/otz-final01-corpus-v40-20261203/otzaria-search-manifest.json",
+        "/Users/m1/validation/otz-final01-library-integration-82e3b3e5/managed-corpus/Otzaria/seforim-installation.json",
+        "/Users/m1/validation/otz-final01-library-integration-82e3b3e5/managed-corpus/Otzaria/seforim.db",
+        "/Users/m1/validation/otz-final01-corpus-v40-20261203/otzaria-parts",
+        "/Users/m1/validation/otz-final01-otzaria-integration-82e3b3e5/index-owned",
+        "/Users/m1/builds/otz-integration-otzaria-production-82e3b3e5/run/PREPARE.json"
+      ],
+      "startedUTC": "2026-12-05T21:13:37.304775+00:00",
+      "finishedUTC": "2026-12-05T21:19:36.845702+00:00",
+      "seconds": 359.5435989999969,
+      "exit": 0,
+      "stdoutSHA256": "9304c9f073d6b418cb5d990bdaec7fbe06c9b2b40c2ed94fa6b01236e2d12012",
+      "stderrSHA256": "44cd03a12d8eb2e967db67a040ed3ea55c395b6ca6dcd582205c5c6e0ecc3a6c"
+    },
+    {
+      "phase": "bridge",
+      "command": [
+        "/Users/m1/builds/otz-integration-otzaria-production-82e3b3e5/bin/OtzariaBridgeNativeTests",
+        "/Users/m1/validation/otz-final01-otzaria-integration-82e3b3e5/index-owned",
+        "full",
+        "/Users/m1/builds/otz-integration-otzaria-production-82e3b3e5/run/BRIDGE.json"
+      ],
+      "startedUTC": "2026-12-05T21:19:36.948450+00:00",
+      "finishedUTC": "2026-12-05T21:19:43.962582+00:00",
+      "seconds": 7.014183666993631,
+      "exit": 1,
+      "stdoutSHA256": "985d34a13ec0fa7870f9332bcd00c786c5821d7b3b4ca68fcac2498ef2473fe4",
+      "stderrSHA256": "22bd222735c9adbf2e96118086c24554cf2552efe5bc561b5f161b5640fffa39"
+    }
+  ],
+  "indexExists": true,
+  "indexPreserved": true,
+  "sourceAndFailuresPreserved": true,
+  "freeBytes": 81278365696
+}

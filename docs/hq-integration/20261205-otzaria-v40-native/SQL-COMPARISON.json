@@ -1,0 +1,76 @@
+{
+  "status": "NATIVE_V40_OCCURRENCE_SQL_COMPARISON_PASS",
+  "databaseSHA256": "8389709c1702753af6f0719ef1c98c09854450e48ebb05fe1f95486b26348b01",
+  "sqlResultSHA256": "65eb5ae96ed98119afa886dc9eaf640e14d9a5450ceda80e0bf5e7b59d68a2a3",
+  "nativeResultSHA256": "e438e2bebe323cd3675c72c54ead19550f54a8f77a5e51d61d7d462df6597480",
+  "manifestSHA256": "c10824ac3cc38514b64cb59e0c588c8b56d5d86ac3213bcd56bd75048cfb2b8b",
+  "producerCommit": "d5d59d1269bdf87fb0a6901cf31941726a0c699b",
+  "queries": [
+    {
+      "query": "בראשית",
+      "nativeOccurrences": 148854,
+      "sqlOccurrences": 148854,
+      "nativeMatchingLiveDocuments": 107914,
+      "sqlMatchingLiveDocuments": 107914,
+      "equal": true,
+      "nativeProof": {
+        "analyzedToken": "בראשית",
+        "countKind": "distinctTokenPositions",
+        "engineBranch": "codex/otzaria-exact-occurrences-20261120",
+        "engineCommit": "d5d59d1269bdf87fb0a6901cf31941726a0c699b",
+        "enginePackageVersion": "0.1.0",
+        "engineRepository": "davidpovarsky/otzaria_search_engine",
+        "exact": true,
+        "indexSchemaVersion": 4,
+        "liveIndexDocuments": 7925185,
+        "originalUpstreamBase": "265a14ea54f959a3e266d6e8acfa3a3b98101d68",
+        "requestedFacets": [
+          "/"
+        ],
+        "requestToken": 1,
+        "searcherGeneration": {
+          "generationId": 1,
+          "segments": [
+            {
+              "segmentId": "334035800b4e47d1b3640990bff95f50"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "query": "אברהם",
+      "nativeOccurrences": 182166,
+      "sqlOccurrences": 182166,
+      "nativeMatchingLiveDocuments": 117583,
+      "sqlMatchingLiveDocuments": 117583,
+      "equal": true,
+      "nativeProof": {
+        "analyzedToken": "אברהם",
+        "countKind": "distinctTokenPositions",
+        "engineBranch": "codex/otzaria-exact-occurrences-20261120",
+        "engineCommit": "d5d59d1269bdf87fb0a6901cf31941726a0c699b",
+        "enginePackageVersion": "0.1.0",
+        "engineRepository": "davidpovarsky/otzaria_search_engine",
+        "exact": true,
+        "indexSchemaVersion": 4,
+        "liveIndexDocuments": 7925185,
+        "originalUpstreamBase": "265a14ea54f959a3e266d6e8acfa3a3b98101d68",
+        "requestedFacets": [
+          "/"
+        ],
+        "requestToken": 2,
+        "searcherGeneration": {
+          "generationId": 1,
+          "segments": [
+            {
+              "segmentId": "334035800b4e47d1b3640990bff95f50"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "originalNativeProbeUnchanged": true,
+  "scope": "Independent native/SQL relation only; original native probe retains its compiled SQL_NOT_RUN scope note; bridge cancellation remains failed."
+}
