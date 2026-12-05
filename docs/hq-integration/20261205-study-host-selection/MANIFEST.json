@@ -1,0 +1,195 @@
+{
+  "files": [
+    {
+      "bytes": 226,
+      "path": "ADMISSION-source.json",
+      "sha256": "8bfdba260074edfe84cfb6f712f973d3aa38a8d3fb59f6bc2769bb5f5bd1f62f"
+    },
+    {
+      "bytes": 422,
+      "path": "FIXTURE-CORRECTION.json",
+      "sha256": "2fd1810a50251da217742d15de18d8384db1f37e93778dbb990a03ff38bd22b2"
+    },
+    {
+      "bytes": 6055,
+      "path": "HANDOFF.md",
+      "sha256": "22a3e207dda4d25e70ea785e4bdc6694b14909dfa0400992e5ae58fa60039ef9"
+    },
+    {
+      "bytes": 686,
+      "path": "INDEPENDENT-REVIEW.json",
+      "sha256": "ae5a772c573dd538043e5c43f8505c69e7b1c096c9177973f44045299fff9241"
+    },
+    {
+      "bytes": 1075,
+      "path": "LOG-PRESERVATION.json",
+      "sha256": "ee444e43f34132cdeea4d6e3576b60da6061b3f88a7f1d2469fbbd230539f411"
+    },
+    {
+      "bytes": 1083,
+      "path": "PRODUCT.diff",
+      "sha256": "47255309273964cecb6ce45f80785ef349a31f5ab9944e6a254a12da5e2fa426"
+    },
+    {
+      "bytes": 404,
+      "path": "Package.swift",
+      "sha256": "f644f12b92bf0de9afcfd8312f6d9bf058a8cee976c59448c27790ce08bdb3a0"
+    },
+    {
+      "bytes": 385,
+      "path": "SOURCE-DELTA.json",
+      "sha256": "b98396d79dbe08f134dc6ba83162f15aac22c9610c5081578314845ffd655e37"
+    },
+    {
+      "bytes": 549,
+      "path": "SOURCE-PREP.json",
+      "sha256": "e0440077e03852253b62b08c7cd4468d22948c3cd48a180e087a3d33d0ae1abf"
+    },
+    {
+      "bytes": 4589,
+      "path": "VALIDATION.json",
+      "sha256": "bcf7f996149b997f1ab25bc40cc7eb182b9df356b84530a77caf1a1b0d3fd0f6"
+    },
+    {
+      "bytes": 409,
+      "path": "baseline01/ADMISSION.json",
+      "sha256": "314f0e32c4a58980f25e38409bd7da789a37c12a80a40803921a41178cf442c6"
+    },
+    {
+      "bytes": 706,
+      "path": "baseline01/COMMAND.json",
+      "sha256": "932afad1aded6087d046b90dcebfa280321897b2f5e4b52cf205dcec290b39c7"
+    },
+    {
+      "bytes": 555,
+      "path": "baseline01/FAILURE.json",
+      "sha256": "a990a29d446bc05e56e6f0d6005b46398909ea09c10740b6acaa9619e126afdc"
+    },
+    {
+      "bytes": 557,
+      "path": "baseline01/RESULT.json",
+      "sha256": "84cb80e811a693c20e7392e72a55fd9b6db2919edfe74e16378c0c8331c0f307"
+    },
+    {
+      "bytes": 1454,
+      "path": "baseline01/StudyHostSelectionBindingTests.json",
+      "sha256": "43eaaccb987230af9908df00f67e6a1081aa88221b36021d254e4fe03253fd3e"
+    },
+    {
+      "bytes": 8491,
+      "path": "baseline01/StudyHostSelectionBindingTests.swift",
+      "sha256": "264527269116c7a7fc0aa4847ab8441e3c0c1e2bbf18dbdc0c770b9905be67d8"
+    },
+    {
+      "bytes": 123,
+      "path": "baseline01/compiler.log.gz",
+      "sha256": "d1f7c89587e4d568a6787e2cae28a566b40a66bfd2e88c020f85744973688e8e"
+    },
+    {
+      "bytes": 11712,
+      "path": "baseline01/exporter-before.py",
+      "sha256": "0f031b536f143e3602a10ab8ba7f9b0290e08790d5099c0214a6b25811664ed9"
+    },
+    {
+      "bytes": 2319,
+      "path": "baseline01/raw.log.gz",
+      "sha256": "5a4a9c3a8191c909754926dc8efacdf87683c69e2c0adf681e22a9822dca2d02"
+    },
+    {
+      "bytes": 734,
+      "path": "baseline02/ADMISSION.json",
+      "sha256": "b27e2e0fb2ffd40b631504b4dae4d5d543af901d7e9d302eec3a7bc547994a74"
+    },
+    {
+      "bytes": 706,
+      "path": "baseline02/COMMAND.json",
+      "sha256": "932afad1aded6087d046b90dcebfa280321897b2f5e4b52cf205dcec290b39c7"
+    },
+    {
+      "bytes": 1382,
+      "path": "baseline02/RESULT.json",
+      "sha256": "d1047364556df96c035a0880fdfc0ca56c1de494e703476e9b75eb1fa9a8f32f"
+    },
+    {
+      "bytes": 1454,
+      "path": "baseline02/StudyHostSelectionBindingTests.json",
+      "sha256": "dea46f303447111ae45763da2f3c94a0911b89c44a45a985e494616f1b8308d5"
+    },
+    {
+      "bytes": 8486,
+      "path": "baseline02/StudyHostSelectionBindingTests.swift",
+      "sha256": "c5b7521472251c20a1094f5ad9d3392b9c6e3d03248204c75136df676e71ab67"
+    },
+    {
+      "bytes": 123,
+      "path": "baseline02/compiler.log.gz",
+      "sha256": "d1f7c89587e4d568a6787e2cae28a566b40a66bfd2e88c020f85744973688e8e"
+    },
+    {
+      "bytes": 1404,
+      "path": "baseline02/export.log",
+      "sha256": "88c873612c97e3226ecf21711a7ef50e51541b831d88a7e1549645ef5b236ed5"
+    },
+    {
+      "bytes": 1190,
+      "path": "baseline02/raw.log.gz",
+      "sha256": "3eb747f78295e03b2be21a83971631c9895151f606288f93215007703d496504"
+    },
+    {
+      "bytes": 734,
+      "path": "candidate/ADMISSION.json",
+      "sha256": "18dd5839e2e0e2be7d2ed8d84941ad1e514945357a28fc76504065fc2d26f2b4"
+    },
+    {
+      "bytes": 706,
+      "path": "candidate/COMMAND.json",
+      "sha256": "932afad1aded6087d046b90dcebfa280321897b2f5e4b52cf205dcec290b39c7"
+    },
+    {
+      "bytes": 1382,
+      "path": "candidate/RESULT.json",
+      "sha256": "13f297c65f3859ce6d235b98fe963cf7000166202000387f652bea15e8fe342f"
+    },
+    {
+      "bytes": 1454,
+      "path": "candidate/StudyHostSelectionBindingTests.json",
+      "sha256": "78c4f0b211227c1c1ce7bd67b1f1fc30bfa8ecb5a134ec381482bd74eb43182a"
+    },
+    {
+      "bytes": 8704,
+      "path": "candidate/StudyHostSelectionBindingTests.swift",
+      "sha256": "1f04ca12ea3a1343fc22ae7f3c55a3227a4bf1666a1b7ff45506d19dfadd74fd"
+    },
+    {
+      "bytes": 123,
+      "path": "candidate/compiler.log.gz",
+      "sha256": "d1f7c89587e4d568a6787e2cae28a566b40a66bfd2e88c020f85744973688e8e"
+    },
+    {
+      "bytes": 1404,
+      "path": "candidate/export.log",
+      "sha256": "1f4b48371f8f1acdd98a3b12cfa2dc451a716f1cbc712f1be2ab61a07d8f5874"
+    },
+    {
+      "bytes": 725,
+      "path": "candidate/raw.log.gz",
+      "sha256": "ac27c1c85302ebd6f9e5c435c33d351564beef2b49c190a3880a19e3714fc18a"
+    },
+    {
+      "bytes": 4978,
+      "path": "supervisors/baseline01-supervisor.py",
+      "sha256": "221a3270cc88f0b3571929904a9cf0640f0d3f2b9c822835889b32b8975e970e"
+    },
+    {
+      "bytes": 6232,
+      "path": "supervisors/baseline02-supervisor.py",
+      "sha256": "3fca1c0e5bbd9c715ec6b4fdadc51b52249e2746096dbca04c7c5e0a676129ac"
+    },
+    {
+      "bytes": 8050,
+      "path": "supervisors/candidate-supervisor.py",
+      "sha256": "f9780286b866a92a35d81092b073b28d17e7d940f1ed0dc6846116b0bf8b95e4"
+    }
+  ],
+  "scope": "NATIVE_SWIFTUI_BINDING_COMPONENT_ONLY"
+}

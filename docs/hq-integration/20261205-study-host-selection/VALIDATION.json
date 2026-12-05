@@ -1,0 +1,144 @@
+{
+  "base": "d4595a7ed552ac662747860b52c726134eee2c48",
+  "baseline": {
+    "cases": [
+      [
+        "testChangedSourceReadinessOrBytesRejectBothCallbacks",
+        "failed"
+      ],
+      [
+        "testChangedSourceRequestRejectsBothRetainedCallbacks",
+        "failed"
+      ],
+      [
+        "testCurrentDisablePersistsAnIntentionalEmptySelection",
+        "passed"
+      ],
+      [
+        "testCurrentEnableAppendsUsingTheOriginalOrder",
+        "passed"
+      ],
+      [
+        "testCurrentEnablePreservesTheOriginalDeduplicationAndReordering",
+        "passed"
+      ],
+      [
+        "testDefaultSelectionRetainsTheOriginalFirstThreeCommentaries",
+        "passed"
+      ],
+      [
+        "testFreshBindingAfterSourceChangeCanSelectTheCurrentGroup",
+        "passed"
+      ],
+      [
+        "testGetterTracksCurrentSelectionWithoutWriting",
+        "passed"
+      ],
+      [
+        "testOtherCurrentSelectionsDoNotInvalidateARetainedBinding",
+        "passed"
+      ],
+      [
+        "testRemovedGroupCannotBeRestoredByAnOldMenuCallback",
+        "failed"
+      ],
+      [
+        "testRetainedCurrentBindingCanToggleRepeatedly",
+        "passed"
+      ],
+      [
+        "testUnknownGroupNeverWritesTheCurrentPreferences",
+        "failed"
+      ]
+    ],
+    "compiler": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+    "controller_sha256": "4d1d0b45f3e1edc8bc4887eb46ccd8940f74759a869eca62b316cb8d9bb61108",
+    "elapsed_seconds": 44.679101749999994,
+    "failed": 4,
+    "full_application_acceptance": false,
+    "passed": 8,
+    "peak_child_rss_bytes": 274235392,
+    "raw_sha256": "4fd064b9488ebd60b436432d5968b931da9927b7861911b03853d8b66c5ae5c5",
+    "rendered_menu": false,
+    "returncode": 1,
+    "source_sha256": "224cd286e4617367e4d3a12ff5bbcc699ff365007fd84763869b4f56eb0f049c"
+  },
+  "branch": "otz/integration-study-menu-82e3b3e5",
+  "candidate": {
+    "cases": [
+      [
+        "testChangedSourceReadinessOrBytesRejectBothCallbacks",
+        "passed"
+      ],
+      [
+        "testChangedSourceRequestRejectsBothRetainedCallbacks",
+        "passed"
+      ],
+      [
+        "testCurrentDisablePersistsAnIntentionalEmptySelection",
+        "passed"
+      ],
+      [
+        "testCurrentEnableAppendsUsingTheOriginalOrder",
+        "passed"
+      ],
+      [
+        "testCurrentEnablePreservesTheOriginalDeduplicationAndReordering",
+        "passed"
+      ],
+      [
+        "testDefaultSelectionRetainsTheOriginalFirstThreeCommentaries",
+        "passed"
+      ],
+      [
+        "testFreshBindingAfterSourceChangeCanSelectTheCurrentGroup",
+        "passed"
+      ],
+      [
+        "testGetterTracksCurrentSelectionWithoutWriting",
+        "passed"
+      ],
+      [
+        "testOtherCurrentSelectionsDoNotInvalidateARetainedBinding",
+        "passed"
+      ],
+      [
+        "testRemovedGroupCannotBeRestoredByAnOldMenuCallback",
+        "passed"
+      ],
+      [
+        "testRetainedCurrentBindingCanToggleRepeatedly",
+        "passed"
+      ],
+      [
+        "testUnknownGroupNeverWritesTheCurrentPreferences",
+        "passed"
+      ]
+    ],
+    "compiler": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+    "controller_sha256": "4d1d0b45f3e1edc8bc4887eb46ccd8940f74759a869eca62b316cb8d9bb61108",
+    "elapsed_seconds": 7.885641583000001,
+    "failed": 0,
+    "full_application_acceptance": false,
+    "passed": 12,
+    "peak_child_rss_bytes": 308854784,
+    "raw_sha256": "617047e407b6896274f2bb4deac545029c1d76e3ccf485c2d43d2e19f09f5575",
+    "rendered_menu": false,
+    "returncode": 0,
+    "source_sha256": "8862e3f57c36bf645a4c65348837f25117005ec47da908b80ab40a423df3f589"
+  },
+  "exporter_sha256": "9ad840441a9e265adb58a66c9db68cc6ba2242695bbe2ec7a606c1ddf4788f71",
+  "full_application_acceptance": false,
+  "independent_source_review": "SOURCE_REVIEW_CLEAR",
+  "rendered_menu_acceptance": false,
+  "same_ordered_methods": true,
+  "same_original_inputs": {
+    "case_count": 12,
+    "controller_sha256": "4d1d0b45f3e1edc8bc4887eb46ccd8940f74759a869eca62b316cb8d9bb61108",
+    "original_group_sha256": "e951af9e2117f0ce781d75a36e143a720b35f71e15f42052ad6e7bbaed90ac82",
+    "original_host_properties_sha256": "1e7f394b052c57b8d9a9e654815e3a04d693b72ae0d66b662562cce7f2b2f30b",
+    "original_selected_method_sha256": "8f553032d912181295299136d0c946d7a68d81f4ad59b2757db85745d83decbf",
+    "tests_sha256": "0c68d09218a9dcb12e73288d266dbbb8cd108e2973fbee85542425214c5d6ff5"
+  },
+  "scope": "NATIVE_SWIFTUI_BINDING_COMPONENT_ONLY"
+}
