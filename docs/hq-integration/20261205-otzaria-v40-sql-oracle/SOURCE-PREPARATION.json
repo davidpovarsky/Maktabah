@@ -2,8 +2,8 @@
   "status": "SOURCE_PREPARED_NOT_EXECUTED",
   "base": "2251fa9af33be3d688d0ce489606dd217ffbf153",
   "originalPartitionSHA256": "3416b43bc5bf0afea64c54f90b335b12176a9eb61d103a4037f01e55ab66c4e4",
-  "newDriverSHA256": "9e896667a5537ba548fb5fbc9c3c2c0f430d32d5cfb196913edf570436982cdb",
-  "rawDeltaSHA256": "b1cf2753f682636689f65c97010d338a25b2aac01aeedc019a2fe4672af932d2",
+  "newDriverSHA256": "91960e171ccfd830331eb90b7abf6fdac9c6b673150b4ba6ef8cb71bd2d75004",
+  "rawDeltaSHA256": "7ea554410729dfc9491dec678be9698e99dc3ef53969a39d6a526bfda0473bb1",
   "astIdenticalOriginalFunctions": [
     "sha",
     "sources",
@@ -27,5 +27,7 @@
   },
   "runtimeControls": "NOT_RUN",
   "fullV40SQLScan": "NOT_RUN",
-  "scope": "QA only; original algorithms and coverage, exact v40 inputs; no engine/index/app"
+  "scope": "QA only; original algorithms and coverage, exact v40 inputs; no engine/index/app",
+  "previousDriverSHA256": "9e896667a5537ba548fb5fbc9c3c2c0f430d32d5cfb196913edf570436982cdb",
+  "privateOriginalZstdSHA256": "f07bd1a16d06bc648ba2111516487cb6156abacbcc14f995228fcd82fc5dc2d1"
 }

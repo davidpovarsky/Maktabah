@@ -31,7 +31,7 @@ ORIGINAL_VALIDATION_SHA = "c74d173ab2dc64658ae595c6b1fbeea93e78aecaf24d1ee67d9b8
 ORIGINAL_VALIDATION = ROOT / "docs/hq-integration/index-read-qualification-20261120/raw/full-sql-global-oracle/REGEX_FULL_MINI_AND_CR_PARITY.json.gz"
 original.DATABASE = Path("/Users/m1/validation/otz-final01-corpus-v40-20261203/seforim.db")
 original.DATABASE_SHA = "8389709c1702753af6f0719ef1c98c09854450e48ebb05fe1f95486b26348b01"
-original.DLL = Path("/opt/homebrew/opt/zstd/lib/libzstd.1.dylib")
+original.DLL = Path("/Users/m1/validation/otz-final01-otzaria-integration-82e3b3e5/sql-oracle-inputs/dependencies/libzstd.1.5.7.dylib")
 original.BUILD = Path("/Users/m1/validation/otz-final01-otzaria-integration-82e3b3e5/sql-oracle")
 MAX_OUTPUT_BYTES = 256 * 1024 * 1024
 
@@ -129,9 +129,35 @@ def validate(upstream_checkout):
         else:
             raise AssertionError("LF document-boundary gate was weakened")
 
+    assert sha(original.DLL) == "f07bd1a16d06bc648ba2111516487cb6156abacbcc14f995228fcd82fc5dc2d1"
     library = ctypes.CDLL(str(original.DLL))
     library.ZSTD_versionNumber.restype = ctypes.c_uint
     assert library.ZSTD_versionNumber() == 10507
+    # Qualify the exact original C decoder on actual canonical v40 dictionaries
+    # before admitting the full scan; these 32 controls are reported separately.
+    assert original.DATABASE.stat().st_size == 4355063808
+    assert sha(original.DATABASE) == original.DATABASE_SHA
+    con = sqlite3.connect(original.DATABASE.as_uri() + "?mode=ro&immutable=1", uri=True)
+    decoder = None
+    decoder_rows = 0
+    decoded_digest = hashlib.sha256()
+    try:
+        con.execute("PRAGMA query_only=ON")
+        assert con.execute("PRAGMA query_only").fetchone() == (1,)
+        decoder = original.OriginalZstd(con, original.DLL)
+        for line_id, compressed in con.execute("SELECT l.id,lc.content FROM line l JOIN line_content lc ON lc.id=l.id WHERE typeof(lc.content)='blob' ORDER BY l.id LIMIT 32"):
+            raw = decoder.decode(compressed)
+            decoded_digest.update(f"{line_id}\0".encode())
+            decoded_digest.update(raw.encode())
+            decoded_digest.update(b"\0")
+            decoder_rows += 1
+        assert decoder_rows == decoder.reference_checks == 32
+        decoder_controls = decoder.reference_checks
+    finally:
+        if decoder is not None:
+            decoder.close()
+        con.close()
+
     report = dict(
         passed=True, status="FOCUSED_ORIGINAL_SCANNER_CONTROLS_PASS_NOT_CORPUS_ACCEPTANCE",
         freshControls=old_controls + len(cr_controls) + 2,
@@ -148,7 +174,9 @@ def validate(upstream_checkout):
         pythonVersion=platform.python_version(), unicodeDataVersion=unicodedata.unidata_version,
         zstdLibrary=str(original.DLL.resolve(strict=True)), zstdLibrarySHA256=sha(original.DLL),
         sqliteVersion=sqlite3.sqlite_version, seconds=round(time.monotonic()-start,3),
-        engineLoaded=False, indexRead=False, databaseOpened=False, databaseMutated=False,
+        decoderPreflightControls=decoder_controls, decoderPreflightRows=decoder_rows,
+        decodedSampleSHA256=decoded_digest.hexdigest(), databaseSHA256=original.DATABASE_SHA,
+        engineLoaded=False, indexRead=False, databaseOpened=True, databaseMutated=False,
         **sources())
     VALIDATION.parent.mkdir(parents=True, exist_ok=True)
     save_new(VALIDATION, report)
@@ -285,6 +313,7 @@ def main():
                 reusedRegexGrammarControls=validation["reusedRegexGrammarControls"],
                 reusedOriginalMiniSQLRows=validation["reusedOriginalMiniSQLRows"],
                 freshPlatformControls=validation["freshControls"],
+                freshDecoderPreflightControls=validation["decoderPreflightControls"],
                 producerCommit=validation["producerCommit"],producerSourceSHA256=validation["producerSourceSHA256"],
                 partitionCount=len(parts),partitionSHA256={p.name:sha(p) for p in sorted(out.glob("partition-*.json"))},
                 allOriginalRowIDsVerifiedExactlyOnce=True,sqliteVersion=sqlite3.sqlite_version,

@@ -1,7 +1,7 @@
 {
   "status": "SOURCE_REVIEW_PASS_RUNTIME_NOT_RUN",
   "base": "2251fa9af33be3d688d0ce489606dd217ffbf153",
-  "driverSHA256": "9e896667a5537ba548fb5fbc9c3c2c0f430d32d5cfb196913edf570436982cdb",
+  "driverSHA256": "91960e171ccfd830331eb90b7abf6fdac9c6b673150b4ba6ef8cb71bd2d75004",
   "originalProducer": "265a14ea54f959a3e266d6e8acfa3a3b98101d68",
   "currentProducer": "d5d59d1269bdf87fb0a6901cf31941726a0c699b",
   "producerFiles": {
@@ -37,5 +37,8 @@
   },
   "freshFocusedControls": "31 planned; NOT_RUN",
   "oneWorker": true,
-  "newDiskBudgetBytes": 268435456
+  "newDiskBudgetBytes": 268435456,
+  "previousDriverSHA256": "9e896667a5537ba548fb5fbc9c3c2c0f430d32d5cfb196913edf570436982cdb",
+  "privateOriginalZstdSHA256": "f07bd1a16d06bc648ba2111516487cb6156abacbcc14f995228fcd82fc5dc2d1",
+  "freshDecoderPreflightControls": "32 actual v40 dictionary controls planned; NOT_RUN"
 }

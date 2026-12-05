@@ -1,0 +1,15 @@
+{
+  "ok": false,
+  "interpreter": "python3",
+  "sudo": false,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "python3",
+    "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_ba245f2da83f41d8bbdfaba7c640aef0/script.py"
+  ],
+  "output": "{\"setup\": {\"status\": \"SOURCE_PACKET_VERIFIED\", \"source\": \"009cc683d995fb89301d6ad6dd629a33d324cb79\", \"freeBefore\": 13313634304, \"uid\": 501, \"databaseBytes\": 4355063808, \"upstreamCheckout\": \"/Users/m1/builds/otz-integration-release-82e3b3e5/source/Vendor/OtzariaSearchEngine/Checkout/otzaria_search_engine\", \"createdUTC\": \"2026-12-05T20:33:42.097233+00:00\", \"packetSHA256\": \"60fa0c77e4cf62f5468fac149ec3c539e988224acd8ef4e15dd50c64369bb023\", \"newOutputBudgetBytes\": 268435456, \"parallelCompilerStarted\": false}, \"execution\": {\"command\": [\"/opt/homebrew/bin/python3.12\", \"/Users/m1/validation/otz-final01-otzaria-integration-82e3b3e5/sql-oracle-inputs/source/Tests/HQ/search/OtzariaFullV40SQLOracle.py\", \"--upstream-checkout\", \"/Users/m1/builds/otz-integration-release-82e3b3e5/source/Vendor/OtzariaSearchEngine/Checkout/otzaria_search_engine\", \"--validate-only\"], \"exit\": 1, \"seconds\": 0.10830508299999997, \"databaseOpened\": false, \"source\": \"009cc683d995fb89301d6ad6dd629a33d324cb79\"}, \"stdout\": \"\", \"stderr\": \"Traceback (most recent call last):\\n  File \\\"/Users/m1/validation/otz-final01-otzaria-integration-82e3b3e5/sql-oracle-inputs/source/Tests/HQ/search/OtzariaFullV40SQLOracle.py\\\", line 299, in <module>\\n    main()\\n  File \\\"/Users/m1/validation/otz-final01-otzaria-integration-82e3b3e5/sql-oracle-inputs/source/Tests/HQ/search/OtzariaFullV40SQLOracle.py\\\", line 173, in main\\n    return validate(args.upstream_checkout)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/Users/m1/validation/otz-final01-otzaria-integration-82e3b3e5/sql-oracle-inputs/source/Tests/HQ/search/OtzariaFullV40SQLOracle.py\\\", line 134, in validate\\n    assert library.ZSTD_versionNumber() == 10507\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nAssertionError\\n\"}\nTraceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_ba245f2da83f41d8bbdfaba7c640aef0/script.py\", line 41, in <module>\n    assert q.returncode==0\nAssertionError",
+  "duration": 0.92,
+  "returncode": 1,
+  "hub_request_id": "hreq_6bea20def6ce4a92"
+}

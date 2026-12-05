@@ -2,7 +2,7 @@
 
 This is a separate QA driver for the canonical full-v40 database. It uses the three authenticated original SQL qualification sources, keeps the original 100,000-row checkpoints and coverage checks, and reads the existing database in SQLite read-only/immutable mode. It does not load a search engine or read an index.
 
-At this source commit the focused macOS controls and full scan are **NOT_RUN**. A later terminal receipt must report their actual outcomes. Neither these preparations nor a future standalone SQL count constitute native search, UI or TestFlight acceptance.
+The first source candidate 009cc683 stopped its focused controls before opening the DB: Mac2 has zstd 1.6.0, while the admitted original Mac1 host dependency is 1.5.7. That actual failure is retained. This successor binds a private copy of the exact original 1.5.7 dylib by SHA and retains the original version gate. Its corrected focused controls and full scan are **NOT_RUN**. A later terminal receipt must report their actual outcomes. Neither these preparations nor a future standalone SQL count constitute native search, UI or TestFlight acceptance.
 
 ## Source and input closure
 
@@ -16,7 +16,7 @@ The base is `2251fa9af33be3d688d0ce489606dd217ffbf153`. The new driver is `Tests
 
 These are exactly the hashes in the accepted original v32 partitioned receipt. The first name search missed the `partitions` filename; a complete bounded tools inventory recovered it. Both the old failed attempts and the successful original v32 results remain unchanged.
 
-The historical validation JSON is authenticated at raw SHA-256 `c74d173ab2dc64658ae595c6b1fbeea93e78aecaf24d1ee67d9b886da630da8a`. Its 5,000 grammar controls and 18,879 miniTest10 SQL rows are explicitly reported as reused evidence. They are not rerun or counted as fresh v40 tests. The new platform performs the original 18 scanner controls, 11 CR controls and two LF rejection controls before scanning. The actual new v40 scan retains the decoder's first 32 dictionary byte-parity checks and all original sampled scalar checks.
+The historical validation JSON is authenticated at raw SHA-256 `c74d173ab2dc64658ae595c6b1fbeea93e78aecaf24d1ee67d9b886da630da8a`. Its 5,000 grammar controls and 18,879 miniTest10 SQL rows are explicitly reported as reused evidence. They are not rerun or counted as fresh v40 tests. The new platform performs the original 18 scanner controls, 11 CR controls and two LF rejection controls before scanning. Before the full scan, 32 actual canonical v40 compressed rows qualify the private original decoder by comparing its original DDict and dictionary-byte APIs. These are reported separately from the 31 scanner controls. The full scan also retains its own original first-32 decoder check and every sampled scalar check; the two phases are not summed into a larger unique-test count.
 
 The original d5 producer is `d5d59d1269bdf87fb0a6901cf31941726a0c699b`, base `265a14ea54f959a3e266d6e8acfa3a3b98101d68`. Its whole Hebrew normalizer is byte-identical to the qualified base; the only change in search_engine.rs is the original 42-line exact-occurrence API insertion. The ingestion code still splits documents on LF and treats CR as ordinary whitespace. Actual Git/source hashes and the reviewed delta are in SOURCE-REVIEW.json.
 
@@ -44,3 +44,7 @@ python3.12 Tests/HQ/search/OtzariaFullV40SQLOracle.py --upstream-checkout <same-
 ```
 
 If the original deadline or an explicitly requested pause ends the process, completed partitions remain internal checkpoints. Resume requires the same source/validation/database identity and the original `--resume` flag. Partial results are never a publishable oracle. App/editor work retains resource priority.
+
+## Private original dependency correction
+
+Mac2’s global library resolves to zstd 1.6.0 (815,456 bytes; SHA-256 91b46027de259efcb7c77c3fd1c482304912d501edf360d1364c9f346bc80ad7). It is left untouched. The QA driver instead binds the actual Mac1 host dependency, libzstd.1.5.7.dylib (635,280 bytes; SHA-256 f07bd1a16d06bc648ba2111516487cb6156abacbcc14f995228fcd82fc5dc2d1), at an owned private input path. Both exact bytes and version 10507 must pass. No version gate is removed or generalized. PRIVATE-ZSTD-INPUT.json records the source Mach-O identity and dependencies. The initial error logs are retained in FAILED-CONTROLS-ATTEMPT01.json; no database was opened and no count was produced.

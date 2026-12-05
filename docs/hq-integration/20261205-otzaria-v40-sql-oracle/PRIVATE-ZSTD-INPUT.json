@@ -1,0 +1,14 @@
+{
+  "chosenOriginalLibrary": "/opt/homebrew/Cellar/zstd/1.5.7_1/lib/libzstd.1.5.7.dylib",
+  "bytes": 635280,
+  "sha256": "f07bd1a16d06bc648ba2111516487cb6156abacbcc14f995228fcd82fc5dc2d1",
+  "file": "/opt/homebrew/Cellar/zstd/1.5.7_1/lib/libzstd.1.5.7.dylib: Mach-O 64-bit dynamically linked shared library arm64\n",
+  "linkedLibraries": "/opt/homebrew/Cellar/zstd/1.5.7_1/lib/libzstd.1.5.7.dylib:\n\t/opt/homebrew/opt/zstd/lib/libzstd.1.dylib (compatibility version 1.0.0, current version 1.5.7)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.0.0)\n",
+  "build": "/opt/homebrew/Cellar/zstd/1.5.7_1/lib/libzstd.1.5.7.dylib:\nLoad command 10\n      cmd LC_BUILD_VERSION\n  cmdsize 32\n platform MACOS\n    minos 27.0\n      sdk 27.0\n   ntools 1\n     tool LD\n  version 27037.1\n",
+  "privateDestination": "/Users/m1/validation/otz-final01-otzaria-integration-82e3b3e5/sql-oracle-inputs/dependencies/libzstd.1.5.7.dylib",
+  "globalLibraryModified": false,
+  "firstCandidate": "009cc683d995fb89301d6ad6dd629a33d324cb79",
+  "firstControlsExit": 1,
+  "databaseOpened": false,
+  "nextDriverSHA256": "91960e171ccfd830331eb90b7abf6fdac9c6b673150b4ba6ef8cb71bd2d75004"
+}
