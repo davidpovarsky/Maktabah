@@ -146,6 +146,7 @@
     "original_catalog_authors": "0b670d7df96b1cff82d4aa84ee8fcd64fdbf06a9",
     "original_explicit_save": "5010787a974b9fc825f2746ae1fa1bfbc6f3f132",
     "original_file_workshop_receipt": "f2e3fecbd3e6f36d8a8b7edd7c95e6015acb48fb",
+    "original_generated_react_inputs_f5d2f21269b4": "f5d2f21269b4d53f363cc095bcf901352045d834",
     "original_license_texts": "c952ca3ebcdcf8a1fecdb900850d8ab6f9cbe5fe",
     "original_lifecycle_and_native_batch": "bd5df8089314fde5491cef10997d0d446cb6ca26",
     "original_phone_picker_acceptance": "30ea8b67f833ea40550311b38f152882ebac296e",
@@ -247,7 +248,7 @@
     "wave3_retained_user_integration_29a": "29a731e273f9a757c743c49e182fece0e8047d46",
     "wave3_system_intent_localization": "9090271b6ccd132e0e3a39951c48e758e58a57cc"
   },
-  "application_source_sha": "13831d9751a5b48d2b203a9e8f7819bd63b5744b",
+  "application_source_sha": "f5d2f21269b4d53f363cc095bcf901352045d834",
   "application_trees": {
     "Maktabah-iOSUITests": "ccc38a5eb677a17f2f945ea2e24db48acc39428e",
     "Maktabah.xcodeproj": "9de26f7e2801c3c0a0a31ef9934e3d98408f6a28",
@@ -266,18 +267,18 @@
     "docs/hq-integration/mac-execution-20261124/SHARED_SOURCE.json": "ca09fffa74dfe026d36a424acc83f0287e12ee3f2697c4a5b2b67537f707d1ea"
   },
   "previous_source_binding": {
-    "application_source_sha": "8b60682ca9ad568484c77c59470c82bd3fec372a",
+    "application_source_sha": "13831d9751a5b48d2b203a9e8f7819bd63b5744b",
     "manifest": "Scripts/CI/final-integration-source.inputs.json",
     "manifest_object": {
-      "bytes": 1035869,
+      "bytes": 845621,
       "kind": "blob",
       "mode": "100644",
-      "object": "1e032b0e3c4cda67fbd7a73df81291f55247464c",
-      "sha256": "f4617ac8ec209b0ab239bf73e50f1b33580540d4641993c7ca1f1ed9a79a33da"
+      "object": "ed1b1c68ec4fc56debebc5218a7c6b3767e6f911",
+      "sha256": "d9dd5a295a54afda03ae6a7039b3f761592a78f3ce7ab805739e07bf75e9953b"
     },
-    "manifest_source": "13831d9751a5b48d2b203a9e8f7819bd63b5744b",
+    "manifest_source": "f5d2f21269b4d53f363cc095bcf901352045d834",
     "purpose": "Retain the complete preceding source review; no historical runtime credit.",
-    "sha256": "f4617ac8ec209b0ab239bf73e50f1b33580540d4641993c7ca1f1ed9a79a33da"
+    "sha256": "d9dd5a295a54afda03ae6a7039b3f761592a78f3ce7ab805739e07bf75e9953b"
   },
   "product_delta": [
     {
@@ -2366,6 +2367,13 @@
           "mode": "100644",
           "object": "6707ce8c6c6907698ade66192d2edd82ea57b7e7",
           "sha256": "cae0446fcac749d9cab5fef3e627c0b5a59e54953cace627e01eeaa9972d5a69"
+        },
+        "original_generated_react_inputs_f5d2f21269b4": {
+          "bytes": 21971,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+          "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
         },
         "original_license_texts": {
           "bytes": 21873,
@@ -8802,6 +8810,13 @@
           "object": "e88cffe612ba294d9b818fbb09fc05d5b86a3991",
           "sha256": "6065e6a842016a982aec22cbf8f35600e2493ed2e1df09e379a3294ba6fe345d"
         },
+        "original_generated_react_inputs_f5d2f21269b4": {
+          "bytes": 1580,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+        },
         "original_license_texts": {
           "bytes": 6351,
           "kind": "blob",
@@ -11271,6 +11286,13 @@
           "object": "2f1002c6d131211c72185796042c9e5e7f401cba",
           "sha256": "b4c06e5bd76fb43de4d539d2fcd6bda53c9c3aeda4d5d40ea2d16d3d2ff082ca"
         },
+        "original_generated_react_inputs_f5d2f21269b4": {
+          "bytes": 22382,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "02200f3d9a20bfb880509dafecf8e5d83b3427c9",
+          "sha256": "2030091772d9493172fbd97b45367217b07d8be6c37d2dbd99c5f5621867549a"
+        },
         "original_license_texts": {
           "bytes": 11292,
           "kind": "blob",
@@ -13734,6 +13756,13 @@
           "object": "50b61805c18e574fa7d1339a01ee93e7d17cea40",
           "sha256": "de28cf7350e82b3766b6a5404e2f7e9271c48723a124d752e02e244f6de4e674"
         },
+        "original_generated_react_inputs_f5d2f21269b4": {
+          "bytes": 9146,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+          "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+        },
         "original_license_texts": {
           "bytes": 6741,
           "kind": "blob",
@@ -15506,6 +15535,13 @@
           "mode": "100644",
           "object": "1c7b291b7de5e4acb6235811f340aad88a7bac59",
           "sha256": "1447bbfedb8b40cc416e4651e0c0c30360e36174c29f0167ffd6206b1f9798f7"
+        },
+        "original_generated_react_inputs_f5d2f21269b4": {
+          "bytes": 15008,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "a9cfb46a318716dd67e225cb628f683a052b13b4",
+          "sha256": "a28657a242218da814f5a1825f2c8ae60405ff088836fd4baefc380e0b095052"
         },
         "original_license_texts": {
           "bytes": 14834,
@@ -19710,6 +19746,13 @@
           "mode": "100644",
           "object": "8e62133937df4349a7d9a3c6ed1d9e17deb0e337",
           "sha256": "26222438075d476c96c34d1b3416a11dbd0630c1664a97c679d509e555850937"
+        },
+        "original_generated_react_inputs_f5d2f21269b4": {
+          "bytes": 38838,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "e4b01799608ac986fc52320ce78f0179b1aa2a0c",
+          "sha256": "5510458c0ee1d932dadd960faaee915b66aa614b261b88c6d1179f8f8553f6c8"
         },
         "original_license_texts": {
           "bytes": 34057,
