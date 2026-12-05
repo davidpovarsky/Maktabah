@@ -1,0 +1,58 @@
+{
+  "observedAtUTC": "2026-12-05T19:48:51.383126+00:00",
+  "source": "2251fa9af33be3d688d0ce489606dd217ffbf153",
+  "files": {
+    "Source/Otzaria/Bootstrap/OtzariaDatabaseStorage.swift": {
+      "bytes": 6348,
+      "sha256": "b0ce6520b11dbf6efe7fcec0451001adafb17e52f310ca2d8544c90164ce541f"
+    },
+    "Source/Otzaria/Bootstrap/OtzariaDatabaseDownloader.swift": {
+      "bytes": 31738,
+      "sha256": "33411f699c3131be5a027a81d4c3a2ec7c6b83d36bcd78dd3389014d5cc2aeda"
+    },
+    "Source/Otzaria/Bootstrap/OtzariaDatabaseDownloadModels.swift": {
+      "bytes": 17491,
+      "sha256": "bce1f3d267684384b1235a3d23b05cdcddad2ac9ea0029d55f536f9063192d9f"
+    },
+    "Source/Otzaria/Bootstrap/OtzariaDownloadPolicy.swift": {
+      "bytes": 2423,
+      "sha256": "d51c4bfbd4e5ba85c0bb645cafe4eeb17cf3147cdc2dee35e39da776751e3b72"
+    },
+    "Source/Otzaria/Bootstrap/OtzariaLibraryReleaseClient.swift": {
+      "bytes": 14275,
+      "sha256": "7619190c383e5042fd55ea1cf5ff5c19016b55a4ad34191f8c0d7699a25b12c7"
+    },
+    "Source/Otzaria/Bootstrap/OtzariaDatabaseBootstrapService.swift": {
+      "bytes": 11600,
+      "sha256": "1a5e4afbb177c51d8653294c80cf2c405ae31207acb446d225fc344215e26167"
+    },
+    "Source/Otzaria/Bootstrap/OtzariaBootstrapAdapter.swift": {
+      "bytes": 12870,
+      "sha256": "e0230dad1b2346ab1b172794a1f729ac6a6a1f6ff732f478739948e7dae088e4"
+    },
+    "Source/Otzaria/Bootstrap/OtzariaNativeBootstrapAcceptanceRunner.swift": {
+      "bytes": 26088,
+      "sha256": "636beef525e91ee53d0cfdbd6ca11bf768bcbb5ed2eee2284c473f86d110a929"
+    },
+    "Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift": {
+      "bytes": 1897,
+      "sha256": "115fe42f62dab2da50b649307a260a0f93fd34187d8fabdc2b6531c57a22ce53"
+    },
+    "Source/Otzaria/Storage/ITorahSharedContainer.swift": {
+      "bytes": 114324,
+      "sha256": "d337c4da68078dacf0ca155fd0ab89925694d9e43fdb363ff1e5e31e44be3aa7"
+    },
+    "Scripts/CI/prepare-faithful-ipad-fixtures.py": {
+      "bytes": 4384,
+      "sha256": "19c79cbcd58669ec0a2605fff33e4778367c9fe1bec1a7eea4cf888d9485072d"
+    },
+    "Scripts/CI/runtime27-hosted-source-inputs.py": {
+      "bytes": 45027,
+      "sha256": "6d6841b8d4a173bf83e778a64cc96b0368705bef7a3df65f9b0f33c2d593e10a"
+    },
+    "Scripts/CI/runtime27_hosted_inputs.py": {
+      "bytes": 15630,
+      "sha256": "00c96ce1fe997b709e2c29000e890cb718fe03985123f9cbce4f8174a6664ead"
+    }
+  }
+}

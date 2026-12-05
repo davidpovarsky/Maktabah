@@ -1,0 +1,114 @@
+{
+  "status": "SCOPED_ORIGINAL_DEBUG_AND_UNUSED_COW_CACHE_RETIREMENT_PASS",
+  "startedUTC": "2026-12-05T20:02:25.386372+00:00",
+  "inspectionSHA256": "d33d8894baba36560065aa0249eea3fdb1dfff320ea05a59b4b29575ea3e05f9",
+  "deletedPaths": [
+    "/Users/m1/builds/otz-integration-otzaria-native-82e3b3e5/source/Vendor/OtzariaSearchEngine/ios_bridge/target/debug",
+    "/Users/m1/builds/otz-integration-release-82e3b3e5/source/Vendor/OtzariaSearchEngine/ios_bridge/target/debug",
+    "/Users/m1/builds/otz-integration-otzaria-native-82e3b3e5/cargo",
+    "/Users/m1/builds/otz-integration-otzaria-native-82e3b3e5/rustup"
+  ],
+  "operations": [
+    {
+      "path": "/Users/m1/builds/otz-integration-otzaria-native-82e3b3e5/source/Vendor/OtzariaSearchEngine/ios_bridge/target/debug",
+      "kind": "original-cargo-clean-profile-dev",
+      "command": [
+        "/Users/m1/builds/otz-integration-release-82e3b3e5/otzaria-native/cargo/bin/cargo",
+        "clean",
+        "--profile",
+        "dev",
+        "--frozen",
+        "--target-dir",
+        "/Users/m1/builds/otz-integration-otzaria-native-82e3b3e5/source/Vendor/OtzariaSearchEngine/ios_bridge/target"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "     Removed 6356 files, 2.0GiB total\n",
+      "seconds": 0.672970500017982,
+      "freeBefore": 17069633536,
+      "freeAfter": 17060651008
+    },
+    {
+      "path": "/Users/m1/builds/otz-integration-release-82e3b3e5/source/Vendor/OtzariaSearchEngine/ios_bridge/target/debug",
+      "kind": "original-cargo-clean-profile-dev",
+      "command": [
+        "/Users/m1/builds/otz-integration-release-82e3b3e5/otzaria-native/cargo/bin/cargo",
+        "clean",
+        "--profile",
+        "dev",
+        "--frozen",
+        "--target-dir",
+        "/Users/m1/builds/otz-integration-release-82e3b3e5/source/Vendor/OtzariaSearchEngine/ios_bridge/target"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "     Removed 6356 files, 2.0GiB total\n",
+      "seconds": 0.7955674160039052,
+      "freeBefore": 17047756800,
+      "freeAfter": 18648649728
+    },
+    {
+      "path": "/Users/m1/builds/otz-integration-otzaria-native-82e3b3e5/cargo",
+      "kind": "owner-closed-unused-COW-cache-original-guards",
+      "seconds": 0.8009349160129204,
+      "freeBefore": 18631573504,
+      "freeAfter": 18633170944
+    },
+    {
+      "path": "/Users/m1/builds/otz-integration-otzaria-native-82e3b3e5/rustup",
+      "kind": "owner-closed-unused-COW-cache-original-guards",
+      "seconds": 0.02744266699301079,
+      "freeBefore": 18629402624,
+      "freeAfter": 18632560640
+    }
+  ],
+  "sourceDeleted": false,
+  "policyChanged": false,
+  "guardBypass": false,
+  "acceptanceBackfilled": false,
+  "workspaceLocks": [
+    {
+      "workspace": "/Users/m1/builds/otz-integration-otzaria-native-82e3b3e5/source",
+      "path": "/Users/m1/.local/state/mac-storage/locks/f893f8ef9e2feeb842d6c681.workspace.lock"
+    },
+    {
+      "workspace": "/Users/m1/builds/otz-integration-release-82e3b3e5/source",
+      "path": "/Users/m1/.local/state/mac-storage/locks/996b7236c8d87502c874d1f5.workspace.lock"
+    }
+  ],
+  "priorCargoProtectionRetained": "2da642ff6be903407361f76b34d763e6ccad1f89e923497dddcde464ca5c45b7",
+  "retainedOriginal22Executable": {
+    "path": "/Users/m1/builds/otz-integration-release-82e3b3e5/otzaria-native/retained-host-tests/otzaria_search_engine_ios-084cc18ef8eed52c",
+    "bytes": 40660648,
+    "sha256": "3f389610ac0aa3a8b2adffbc9e7a29f4266598ad0dbf89ba7c3951f433dc4701",
+    "inode": 14690307,
+    "method": "hardlink before original Cargo clean"
+  },
+  "originalCacheMetadataCopy": {
+    "command": [
+      "/bin/cp",
+      "-c",
+      "/Users/m1/builds/otz-integration-release-82e3b3e5/source/Vendor/OtzariaSearchEngine/ios_bridge/target/CACHEDIR.TAG",
+      "/Users/m1/builds/otz-integration-otzaria-native-82e3b3e5/source/Vendor/OtzariaSearchEngine/ios_bridge/target/CACHEDIR.TAG"
+    ],
+    "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/source/Vendor/OtzariaSearchEngine/ios_bridge/target/CACHEDIR.TAG",
+    "destination": "/Users/m1/builds/otz-integration-otzaria-native-82e3b3e5/source/Vendor/OtzariaSearchEngine/ios_bridge/target/CACHEDIR.TAG",
+    "bytes": 177,
+    "sha256": "6d9d1d216e0f83abc5e5662ca62c92b4f23009466b54fa27321a69acdb778bb2",
+    "verbatim": "Signature: 8a477f597d28d172789f06886806bc55\n# This file is a cache directory tag created by cargo.\n# For information about cache directory tags see https://bford.info/cachedir/\n",
+    "meaning": "Completes genuine copied cache metadata only; not an acceptance or permission marker",
+    "fullDebugCloneIdentity": "c91c5553f9878b8193ecfbf80629799f48a89f3762c46008033b0ee56a248640"
+  },
+  "originalCargoVersion": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "freeBefore": 17086660608,
+  "all18SourceInputsUnchanged": true,
+  "frameworkAndArchiveUnchanged": true,
+  "nonDebugTargetOutputsUnchanged": true,
+  "cloneSourceAndCapacityFailureReceiptsPreserved": true,
+  "rootCargoAndRustupRetained": true,
+  "retainedTestExecutableLinkCount": 1,
+  "freeAfter": 18630537216,
+  "measuredVolumeFreeDelta": 1543876608,
+  "measurementCaveat": "Whole-volume before/after during other fleet work; APFS shared blocks are counted only by actual free change.",
+  "endedUTC": "2026-12-05T20:02:41.086428+00:00"
+}
