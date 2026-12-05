@@ -1,0 +1,31 @@
+{
+  "schema": "otz-reader-book-update-candidate-gate/1",
+  "phase": "candidate01",
+  "authorization": "Apply only frozen parent callback revision03, stage only that product into input02, and execute one matched candidate after every exact-stage/live admission prerequisite succeeds.",
+  "product": "Source/Features/Reader/iOS/iOSReaderView.swift",
+  "worktree": "/mnt/development/projects/agent-workspaces/Maktabah-otz-completion-reader-book-annotation-update-20261204",
+  "mac_root": "/Users/m1/builds/Maktabah-f1f916fb-book-annotation-update-29cba681",
+  "baseline_phase": "baseline02",
+  "baseline_result_sha256": "48a9796036b9dbd8f948f9d93a6c2fb258c4e13921473b283f13a19a747c5885",
+  "baseline_wrapper_sha256": "2ec93c834315204d709689e6a5fa58709690961b083751ce38002f089cc5cefa",
+  "baseline_after_sha256": "34951a0acdf04a56f394bf609ebedcfc1f11d99019643d4bd350ebb728f99a54",
+  "original_sha256": "5e4eb29c6369a03d04aeb8c01ced2103a45ca2699c191c66a1a78cd3e5a39e08",
+  "candidate_sha256": "21e82827702b9be37ef6d288b731b7b9aea209ed86bddff646e488703c4c2be4",
+  "candidate_bytes": 14993,
+  "proposal_sha256": "56151c8b5cb726f4825c25544a6ccf59faf9d0088f0cf801ba815ef2c8fbfc7c",
+  "runner_sha256": "3cc5298650d27fcc590bfc9726386924e4df81434edb268fcabc490a6cf89c1b",
+  "controller_sha256": "3fdb77fd4669ffbdfcf61e8e0cc28c86adb3365ba77c47457e8b142c31691b2e",
+  "original_staged02_sha256": "6d1eab91b1d0dd5de74dbb7fb10d276d120761cde3d307bd2aefc81014e906f7",
+  "fixed_product_controls": 322,
+  "fixed_setup_controls": 11,
+  "prerequisites": [
+    "Before edit rehash exact original5e4e in own WT and nativeinput02; replace only exact callback, assert whole file21e82827/inverse.",
+    "Retain source delta and exact CANDIDATE-STAGED02 with baseline02 actual result hash and full before/after callback; verify every other31 input bytes unchanged.",
+    "Use frozen3fdb controller from neutral /Users/m1/builds; actual child privateROOT; live-fit/own-scope and source identity checks unchanged.",
+    "Preserve original2445/input01/baseline01 and all augmentedbaseline02 results unchanged; no changing322 literal oracles/11setup after seeing candidate.",
+    "One candidate01 only, no duplicate if transport uncertain. Compiler150/runtime40/outer270; own group handling only, no foreign signals.",
+    "Return complete candidate raw inputs/generated/member/control/streams/fit/launch/terminal receipts and exact branch delta. No publication or additional native until qualifiedpair reviewed."
+  ],
+  "scope": "Same bounded original-body macOS component. No mounted UIKit/App/nativeengine/DB/CloudKit or original owner campaign acceptance.",
+  "root_baseline_review_sha256": "2a2a3a028b9cb67901d84795b6f6dbc4902c901cd8e5ec476b670b79a5cfd71f"
+}
