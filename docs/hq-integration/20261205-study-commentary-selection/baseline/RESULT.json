@@ -1,0 +1,27 @@
+{
+  "command": [
+    "/usr/bin/xcrun",
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/otz-integration-study-wave2-82e3b3e5/build/study-selection/baseline",
+    "--scratch-path",
+    "/Users/m1/builds/otz-integration-study-wave2-82e3b3e5/build/study-selection/baseline/.build",
+    "--jobs",
+    "1",
+    "--filter",
+    "StudyPaneBindingTests"
+  ],
+  "developer_dir": "/Applications/Xcode.app/Contents/Developer",
+  "elapsed_seconds": 16.552677869796753,
+  "fixture_sha256": "aa545b151f8609af1f53b4cec958789d55a97e9e8a6273e024e52c29db000cd2",
+  "full_application_acceptance": false,
+  "log_sha256": "3b2e282aee323e8fb7b7eb651285d351f213099a7db25383a1ea3967e5cf1a79",
+  "max_rss_bytes": 627048448,
+  "phase": "BASELINE",
+  "rendered_picker": false,
+  "returncode": 1,
+  "scope": "ACTUAL_APPLE_SWIFTUI_BINDING_WITH_EXPLICIT_MODEL_BOUNDARIES",
+  "simulator_execution": false,
+  "source_sha256": "1d95470c98119e021d9bac1d5db4bf5fa58ac3e0f4f029dfd812c17a40efd57f"
+}

@@ -1,0 +1,74 @@
+{
+  "A2UI-HANDOFF.json": {
+    "bytes": 482,
+    "sha256": "32d32b6f5537cb6fb7d49929dfe4e49be52f2d58a65cac316adb3f5371c31f69"
+  },
+  "ADMISSION.json": {
+    "bytes": 302,
+    "sha256": "4bc51faa3eab5797695bd79112a263d73d7a54d2d4edc6b16d908de2fb40d14d"
+  },
+  "ATTEMPT01-PLAN-TIMEOUT.json": {
+    "bytes": 2349,
+    "sha256": "772691c53f93bdd396aa8e341d21f81d410562c356e3c01b2f75a53bf61816db"
+  },
+  "EXACT-DELTA.patch.gz": {
+    "bytes": 1885,
+    "sha256": "adbfdb16ab89f462c14d2e958dd7f5a6d6a1c24175fc4fa5155a382690445d2e"
+  },
+  "GIT-SOURCE-CONTINUITY.json": {
+    "bytes": 1229,
+    "sha256": "e28c891e63783dd806df07a68bec488c4af108d17f5849ce5e9527483158d689"
+  },
+  "HANDOFF.md": {
+    "bytes": 6575,
+    "sha256": "4787d962f63e9ddf1b34c07e9ec88f5e66929acad822b69693e478461b23ad91"
+  },
+  "PEER-SOURCE-REVIEW.json": {
+    "bytes": 698,
+    "sha256": "5708079b4c2fa47f1c8ee493bf7e4e32dd04da0ba16927cc33720ffbd210685e"
+  },
+  "Package.swift": {
+    "bytes": 316,
+    "sha256": "fc5bce03c3a08a7f7c8fd6e4ff2a0d025ec9b0275034d9f8aa83a685cfa33006"
+  },
+  "SOURCE.json": {
+    "bytes": 548,
+    "sha256": "209fb2c6c44440b9e897882cdb065ed6fc8a1b46d4d750f84cee97b6b867f693"
+  },
+  "UPSTREAM-READBACK.json": {
+    "bytes": 712,
+    "sha256": "e2f97edbf4c7676214caa78e4f14959388ce16c2df13cb731e77eb68d5c97dac"
+  },
+  "VALIDATION.json": {
+    "bytes": 5129,
+    "sha256": "0d168422bb0fdbb4c1afd0d36886b5c4d3c3edcf8bca9cd8bcadda4fd7c9ea43"
+  },
+  "baseline/RESULT.json": {
+    "bytes": 983,
+    "sha256": "640937abe3b8d04d2cbc70426f9c587e8d1e804fb84c04da6649c7614851fd22"
+  },
+  "baseline/StudyPaneBindingTests.json": {
+    "bytes": 796,
+    "sha256": "a2ce378ab0dbea1d52e3b5cd58cafb89c01e88eae487cdac6cc25af34644baa0"
+  },
+  "baseline/swift-test.log": {
+    "bytes": 34804,
+    "sha256": "3b2e282aee323e8fb7b7eb651285d351f213099a7db25383a1ea3967e5cf1a79"
+  },
+  "candidate/RESULT.json": {
+    "bytes": 1076,
+    "sha256": "783807016138bc5142ea7363cfc9f4835b0fe58e489ebcfeb1ac3f4294a64d5a"
+  },
+  "candidate/StudyPaneBindingTests.json": {
+    "bytes": 811,
+    "sha256": "f615bebc1374efb341c6f09b214ba2fde053ca5bad805c05fcac6f2065d2c1b0"
+  },
+  "candidate/swift-test.log": {
+    "bytes": 5724,
+    "sha256": "7872199cc6abcac03c2dee7b13276d328816c28a203b40a329037ec6cc5742c9"
+  },
+  "source-preparation.log": {
+    "bytes": 2423,
+    "sha256": "f8c84c01cafd49cc6e336fcf082299d1571a8d164ab411ef8ca4fa5d204ca8ea"
+  }
+}

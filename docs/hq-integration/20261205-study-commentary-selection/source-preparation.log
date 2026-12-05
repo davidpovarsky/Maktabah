@@ -1,0 +1,22 @@
+{"argv": ["/usr/bin/xcrun", "swift", "--version"], "cwd": null, "returncode": 0}
+Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)
+Target: arm64-apple-macosx27.0.0
+swift-driver version: 1.168.6 {"argv": ["/usr/bin/xcodebuild", "-version"], "cwd": null, "returncode": 0}
+Xcode 27.0
+Build version 27A266a
+{"argv": ["git", "-C", "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer", "cat-file", "-e", "483885b1b40b3df03bec6737dc675bf810025520^{commit}"], "cwd": null, "returncode": 0}
+{"argv": ["git", "-C", "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer", "remote", "get-url", "origin"], "cwd": null, "returncode": 0}
+https://github.com/davidpovarsky/Maktabah.git
+{"argv": ["git", "clone", "--shared", "--no-checkout", "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer", "/Users/m1/builds/otz-integration-study-wave2-82e3b3e5-mac2/source"], "cwd": null, "returncode": 0}
+Cloning into '/Users/m1/builds/otz-integration-study-wave2-82e3b3e5-mac2/source'...
+done.
+{"argv": ["git", "remote", "set-url", "origin", "https://github.com/davidpovarsky/Maktabah.git"], "cwd": "/Users/m1/builds/otz-integration-study-wave2-82e3b3e5-mac2/source", "returncode": 0}
+{"argv": ["git", "sparse-checkout", "init", "--no-cone"], "cwd": "/Users/m1/builds/otz-integration-study-wave2-82e3b3e5-mac2/source", "returncode": 0}
+{"argv": ["git", "sparse-checkout", "set", "--no-cone", "--stdin"], "cwd": "/Users/m1/builds/otz-integration-study-wave2-82e3b3e5-mac2/source", "returncode": 0}
+{"argv": ["git", "checkout", "-b", "otz/integration-study-selection-wave2-82e3b3e5", "483885b1b40b3df03bec6737dc675bf810025520"], "cwd": "/Users/m1/builds/otz-integration-study-wave2-82e3b3e5-mac2/source", "returncode": 0}
+error: invalid object 100644 40dc57f69e92cd4f9906243f2b4c4cd14d2080c8 for 'Source/Otzaria/Search/OtzariaSearchEngineBridge.swift'
+error: invalid object 100644 40dc57f69e92cd4f9906243f2b4c4cd14d2080c8 for 'Source/Otzaria/Search/OtzariaSearchEngineBridge.swift'
+Switched to a new branch 'otz/integration-study-selection-wave2-82e3b3e5'
+{"argv": ["git", "status", "--porcelain"], "cwd": "/Users/m1/builds/otz-integration-study-wave2-82e3b3e5-mac2/source", "returncode": 0}
+{"argv": ["git", "branch", "--show-current"], "cwd": "/Users/m1/builds/otz-integration-study-wave2-82e3b3e5-mac2/source", "returncode": 0}
+otz/integration-study-selection-wave2-82e3b3e5

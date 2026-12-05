@@ -1,0 +1,16 @@
+{
+  "source": "/Users/m1/builds/otz-integration-study-wave2-82e3b3e5/build/study-selection/LibraryStudyCommentaryPane.baseline.swift",
+  "source_sha256": "1d95470c98119e021d9bac1d5db4bf5fa58ac3e0f4f029dfd812c17a40efd57f",
+  "group_properties_sha256": "3ced0400d2137a56f7f8cc21b80821e785e94177f3d95432f2047cdaad0c8d96",
+  "binding_property_sha256": "3ef1bcf4402d72455ba09bebd96d23f38e1daad6cd6c7bff57c9d21e1cf64bcb",
+  "generated_sha256": "aa545b151f8609af1f53b4cec958789d55a97e9e8a6273e024e52c29db000cd2",
+  "native_framework": "SwiftUI.Binding",
+  "boundary_doubles": [
+    "reader preferences",
+    "pane target lookup",
+    "original source readiness and current group selection"
+  ],
+  "native_execution": false,
+  "rendered_picker_execution": false,
+  "full_application_acceptance": false
+}
