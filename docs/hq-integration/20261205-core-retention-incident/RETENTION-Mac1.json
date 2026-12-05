@@ -1,0 +1,70 @@
+{
+  "at": "2026-12-05T22:59:35.590390+00:00",
+  "host": "Mac1",
+  "operations": "O_EXCL original markers only; no source/artifact mutation, heavy hash, cleanup or service action",
+  "results": [
+    {
+      "path": "/Users/m1/builds/otz-integration-search-82e3b3e5",
+      "beforePinned": false,
+      "afterPinned": true,
+      "markers": [
+        {
+          "path": "/Users/m1/builds/otz-integration-search-82e3b3e5/.storage-pin",
+          "state": "CREATED_EXCLUSIVE",
+          "bytes": 888,
+          "sha256": "67378c026d8f0ff8b35e6fbfccfef13711e5f4b63fd7e48c8dfc4a0052dcd855",
+          "mtime_ns": 1796511575588287700
+        },
+        {
+          "path": "/Users/m1/builds/otz-integration-search-82e3b3e5/.fleet-preserve",
+          "state": "CREATED_EXCLUSIVE",
+          "bytes": 888,
+          "sha256": "67378c026d8f0ff8b35e6fbfccfef13711e5f4b63fd7e48c8dfc4a0052dcd855",
+          "mtime_ns": 1796511575588528400
+        }
+      ]
+    },
+    {
+      "path": "/Users/m1/builds/otz-integration-owner-review-82e3b3e5",
+      "beforePinned": false,
+      "afterPinned": true,
+      "markers": [
+        {
+          "path": "/Users/m1/builds/otz-integration-owner-review-82e3b3e5/.storage-pin",
+          "state": "CREATED_EXCLUSIVE",
+          "bytes": 901,
+          "sha256": "45266676a78bb634eb6b21a54fbcfd66c801e2c61df072c18a96b82df49ce7cc",
+          "mtime_ns": 1796511575589158700
+        },
+        {
+          "path": "/Users/m1/builds/otz-integration-owner-review-82e3b3e5/.fleet-preserve",
+          "state": "CREATED_EXCLUSIVE",
+          "bytes": 901,
+          "sha256": "45266676a78bb634eb6b21a54fbcfd66c801e2c61df072c18a96b82df49ce7cc",
+          "mtime_ns": 1796511575589304300
+        }
+      ]
+    },
+    {
+      "path": "/Users/m1/builds/otz-integration-otzaria-host-mac1-82e3b3e5",
+      "beforePinned": false,
+      "afterPinned": true,
+      "markers": [
+        {
+          "path": "/Users/m1/builds/otz-integration-otzaria-host-mac1-82e3b3e5/.storage-pin",
+          "state": "CREATED_EXCLUSIVE",
+          "bytes": 956,
+          "sha256": "8d82cefa7168650f8b852471704d940c84d14653807a5e859be030655cdf0ac3",
+          "mtime_ns": 1796511575589944000
+        },
+        {
+          "path": "/Users/m1/builds/otz-integration-otzaria-host-mac1-82e3b3e5/.fleet-preserve",
+          "state": "CREATED_EXCLUSIVE",
+          "bytes": 956,
+          "sha256": "8d82cefa7168650f8b852471704d940c84d14653807a5e859be030655cdf0ac3",
+          "mtime_ns": 1796511575590136600
+        }
+      ]
+    }
+  ]
+}

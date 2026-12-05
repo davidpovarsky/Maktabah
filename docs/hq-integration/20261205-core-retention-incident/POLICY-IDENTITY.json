@@ -1,0 +1,65 @@
+{
+  "at": "2026-12-05T22:48:35.663445+00:00",
+  "uid": 501,
+  "files": [
+    {
+      "path": "/Users/m1/.local/share/mac-storage/mac_storage.py",
+      "sha256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+      "bytes": 33379,
+      "resolved": "/Users/m1/.local/share/mac-storage/mac_storage.py"
+    },
+    {
+      "path": "/Users/m1/.local/share/mac-storage/storage_pressure_v4.py",
+      "sha256": "565313b2f060b9babb3b12528442630b5a887da15b1304d6a50d13617fb1ca1c",
+      "bytes": 12061,
+      "resolved": "/Users/m1/.local/share/mac-storage/storage_pressure_v4.py"
+    },
+    {
+      "path": "/Users/m1/.local/share/mac-storage/storage_retire_v4.py",
+      "sha256": "7119ab0db1026d2537d855b16d807d01a6b8705549080dd605ef530ec33eb15a",
+      "bytes": 13112,
+      "resolved": "/Users/m1/.local/share/mac-storage/storage_retire_v4.py"
+    },
+    {
+      "path": "/Users/m1/.local/bin/mac-storage",
+      "sha256": "7c44295da9f650a6cebbc9fa155c2583592bf8b5da4aaf6a76301e47c4af8530",
+      "bytes": 120,
+      "resolved": "/Users/m1/.local/bin/mac-storage",
+      "wrapper": "#!/bin/sh\nexec /opt/homebrew/opt/python@3.12/libexec/bin/python3 /Users/m1/.local/share/mac-storage/mac_storage.py \"$@\"\n"
+    },
+    {
+      "path": "/opt/fleet-maintenance-26h/fleet26h-20261204T1425Z/worker.py",
+      "sha256": "0542c506307cf7a3c8f6d01267dc9d70dc09d7a59784ac9668240e492b96f08f",
+      "bytes": 30664,
+      "resolved": "/opt/fleet-maintenance-26h/fleet26h-20261204T1425Z/worker.py"
+    }
+  ],
+  "fleetConfiguration": {
+    "run_id": "fleet26h-20261204T1425Z",
+    "expected_hostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+    "start_epoch": 1796394300,
+    "end_epoch": 1796487900,
+    "state_dir": "/var/lib/fleet-maintenance-26h/fleet26h-20261204T1425Z",
+    "protected_paths": [
+      "/Users/m1/builds",
+      "/Users/m1/development",
+      "/Users/m1/caches",
+      "/Users/m1/validation",
+      "/Users/m1/Library",
+      "/Users/m1/.ssh",
+      "/Applications"
+    ],
+    "retirement_roots": [
+      "/Users/m1/archives",
+      "/Users/m1/fleet-retirement"
+    ],
+    "coordination_paths": [
+      "/Users/m1/caches/.scaleway-cache-maintenance.lock",
+      "/Users/m1/caches/hanlin-two-wave-native-app.lock",
+      "/Users/m1/caches/hanlin-two-wave-release.lock"
+    ],
+    "start_epoch_utc": "2026-12-04T14:25:00+00:00",
+    "end_epoch_utc": "2026-12-05T16:25:00+00:00",
+    "deadlinePassed": true
+  }
+}

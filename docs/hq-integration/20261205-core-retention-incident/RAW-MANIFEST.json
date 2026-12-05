@@ -1,0 +1,85 @@
+{
+  "files": [
+    {
+      "path": "CORE-MAC1-ARTIFACTS.json",
+      "bytes": 5026,
+      "sha256": "ade540c9068bf5e7e54651db176792ddf20948393a13dfa6d28f8e159b9d4ff3"
+    },
+    {
+      "path": "CORE-MAC1-INITIAL-PROBE-FAILED.json",
+      "bytes": 1852,
+      "sha256": "3b66824aae216d79b6c0ddb14f9b2099d3463d6b6d46e21327b38d38a90bf2fc"
+    },
+    {
+      "path": "CORE-MAC1-METADATA-RESOLVED.json",
+      "bytes": 9757,
+      "sha256": "6188d25cc374e7728c74ab3bcd51b45bbcc21b7f3042ad7f1720eed7a13b5261"
+    },
+    {
+      "path": "CORE-MAC2-ARTIFACTS.json",
+      "bytes": 6801,
+      "sha256": "54413c53e6a88a4216392ec93ec9eb05392f7fd411d04ff2f73b4ae0da1547ed"
+    },
+    {
+      "path": "CORE-MAC2-METADATA-INITIAL.json",
+      "bytes": 14522,
+      "sha256": "b8255c4f5a6d09fab43ffcafe552f8091d05c69cd1cf9215001f4164a2535f80"
+    },
+    {
+      "path": "CORE-MAC2-METADATA-RESOLVED.json",
+      "bytes": 42445,
+      "sha256": "38cec4cb326edb711d444a23443a28def95b01232b5616aac8be6b1e7e18f270"
+    },
+    {
+      "path": "LAUNCH-SERVICES.json",
+      "bytes": 2973,
+      "sha256": "9dfb1b725d602f016b29a79ebf9680916727386f6a04cc791e9d58d97c262ccb"
+    },
+    {
+      "path": "POLICY-IDENTITY.json",
+      "bytes": 2438,
+      "sha256": "ee9876272a0a97b26fffc2203849ca371e044a29887fd206fcdabd8968916bf9"
+    },
+    {
+      "path": "RETENTION-Mac1.json",
+      "bytes": 2531,
+      "sha256": "ac4e5d45c1ae147da9d0e7533ce77029f5fc8aef11562d280a696ecfdf5a9cba"
+    },
+    {
+      "path": "RETENTION-Mac2.json",
+      "bytes": 5778,
+      "sha256": "cd56ffc6e540a24dcf2122a62742ca283829ba138b2a57dff4b080e5ac2f98e7"
+    },
+    {
+      "path": "policy/fleet-worker.py",
+      "bytes": 30664,
+      "sha256": "0542c506307cf7a3c8f6d01267dc9d70dc09d7a59784ac9668240e492b96f08f"
+    },
+    {
+      "path": "policy/mac_storage.py",
+      "bytes": 33379,
+      "sha256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9"
+    },
+    {
+      "path": "policy/storage_pressure_v4.py",
+      "bytes": 12061,
+      "sha256": "565313b2f060b9babb3b12528442630b5a887da15b1304d6a50d13617fb1ca1c"
+    },
+    {
+      "path": "policy/storage_retire_v4.py",
+      "bytes": 13112,
+      "sha256": "7119ab0db1026d2537d855b16d807d01a6b8705549080dd605ef530ec33eb15a"
+    },
+    {
+      "path": "record-retention-Mac1.py",
+      "bytes": 3700,
+      "sha256": "2d5ffc82d86e5511e8246db44129091a1e2fe7d1ce580f1844eda3e1b01ac5b4"
+    },
+    {
+      "path": "record-retention-Mac2.py",
+      "bytes": 4574,
+      "sha256": "b83c09e0658a7a306129229286123e13bff1b11e3ac0c05671dc171e2f8705c2"
+    }
+  ],
+  "scope": "Original policy, observed metadata, actual marker operation; no payload hashes recomputed"
+}
