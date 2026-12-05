@@ -1,0 +1,199 @@
+{
+  "archive_sha256": "66952766b0df5d4b6e7248f9a5db58ad2ff7e8918fe2c41b9904d9b17223fda0",
+  "editor_ui_accepted": false,
+  "equivalent_source_scopes": {
+    "Anytype/Resources": "0827010674c089cfe9846e592e1d801e9d3f7a9b",
+    "Dependencies/Middleware": "51056df48862d078eee331f8d63f9e6e02422021",
+    "Modules/ProtobufMessages": "cdc402b382f4fe184f4594d7aa53177692f6ad41",
+    "OriginalEditorFramework": "b06d88ecd6486e852d8fd4b2938d5858b767521a",
+    "Tools/OriginalEditor/ABIPinnedWrapper": "98999aad6447645c0228f832c7aaf2b0b658c88e",
+    "Tools/OriginalEditor/build_current_import_abi.py": "80e98712dd7a181d318ba7d81dfd42122c73c97a",
+    "Tools/OriginalEditor/fresh_swift_input.py": "1b5268308a62ae94a33b4bc274e72f117939d703",
+    "Tools/OriginalEditor/import_abi_input.py": "fd1bcb39b68b8135afc100ef85776d26ab051ab4",
+    "Tools/OriginalEditor/reused_abi_history.py": "bba4e0949566c7d17ed60d670fbdfabfb46d4f3e",
+    "Tools/PinkhaNativeDerived": "991432c82a345f389fe3a5628d243dca7c1055e1"
+  },
+  "full_sdk_accepted": false,
+  "generated_files_verified": 733,
+  "generated_files_written": 0,
+  "historical_receipts_modified": false,
+  "index_sha256": "10d9520cd332b0b5bed993327e8713227bdf5f715ea77ffc25fe71965a94b76c",
+  "lib_files": [
+    {
+      "bytes": 1160,
+      "path": "Dependencies/Middleware/Lib.xcframework/Info.plist",
+      "sha256": "5ad14bd4223f14953bbfd07fa4cb13c78585a7da21642d9e2d730becf2a158c3"
+    },
+    {
+      "bytes": 34408,
+      "path": "Dependencies/Middleware/Lib.xcframework/ios-arm64/Lib.framework/Headers/Core.objc.h",
+      "sha256": "bf82471bd0c10caf3206ee36cbb63381fd47f6c7bb307058b156ad0b9a786da6"
+    },
+    {
+      "bytes": 361,
+      "path": "Dependencies/Middleware/Lib.xcframework/ios-arm64/Lib.framework/Headers/Lib.h",
+      "sha256": "bf06768efa8ab33cbb6825732e0d4b213371c57a1424ba7a8d7983a22972e70d"
+    },
+    {
+      "bytes": 147084,
+      "path": "Dependencies/Middleware/Lib.xcframework/ios-arm64/Lib.framework/Headers/Service.objc.h",
+      "sha256": "e65fdb3c83cf304afa82df1c98506313fa4baf330a3f6341d4f8d0c9d955b742"
+    },
+    {
+      "bytes": 563,
+      "path": "Dependencies/Middleware/Lib.xcframework/ios-arm64/Lib.framework/Headers/Universe.objc.h",
+      "sha256": "61b1a0cd75801d2d8d1d82ef2accda4477966c691795473d696e45de05fcbc7b"
+    },
+    {
+      "bytes": 1163,
+      "path": "Dependencies/Middleware/Lib.xcframework/ios-arm64/Lib.framework/Headers/ref.h",
+      "sha256": "d76b969941e61d61551ae1e6b7ddc674ac898d422f28cb5dbf8d640ba2ae8df6"
+    },
+    {
+      "bytes": 547,
+      "path": "Dependencies/Middleware/Lib.xcframework/ios-arm64/Lib.framework/Info.plist",
+      "sha256": "9e17953b73dbca70ddf001cbaee733538d6d51bd1333000ff68c527fcc815cf9"
+    },
+    {
+      "bytes": 318318288,
+      "path": "Dependencies/Middleware/Lib.xcframework/ios-arm64/Lib.framework/Lib",
+      "sha256": "d94f68202a9ec8dea126980a339aaca8f7bbc156383a51653e73b8ce5d59cafa"
+    },
+    {
+      "bytes": 157,
+      "path": "Dependencies/Middleware/Lib.xcframework/ios-arm64/Lib.framework/Modules/module.modulemap",
+      "sha256": "9a9e1ac007abdade36908daaef1ec9973766ee98fb372259f2702326a1d92a22"
+    },
+    {
+      "bytes": 34408,
+      "path": "Dependencies/Middleware/Lib.xcframework/ios-arm64_x86_64-simulator/Lib.framework/Headers/Core.objc.h",
+      "sha256": "bf82471bd0c10caf3206ee36cbb63381fd47f6c7bb307058b156ad0b9a786da6"
+    },
+    {
+      "bytes": 361,
+      "path": "Dependencies/Middleware/Lib.xcframework/ios-arm64_x86_64-simulator/Lib.framework/Headers/Lib.h",
+      "sha256": "bf06768efa8ab33cbb6825732e0d4b213371c57a1424ba7a8d7983a22972e70d"
+    },
+    {
+      "bytes": 147084,
+      "path": "Dependencies/Middleware/Lib.xcframework/ios-arm64_x86_64-simulator/Lib.framework/Headers/Service.objc.h",
+      "sha256": "e65fdb3c83cf304afa82df1c98506313fa4baf330a3f6341d4f8d0c9d955b742"
+    },
+    {
+      "bytes": 563,
+      "path": "Dependencies/Middleware/Lib.xcframework/ios-arm64_x86_64-simulator/Lib.framework/Headers/Universe.objc.h",
+      "sha256": "61b1a0cd75801d2d8d1d82ef2accda4477966c691795473d696e45de05fcbc7b"
+    },
+    {
+      "bytes": 1163,
+      "path": "Dependencies/Middleware/Lib.xcframework/ios-arm64_x86_64-simulator/Lib.framework/Headers/ref.h",
+      "sha256": "d76b969941e61d61551ae1e6b7ddc674ac898d422f28cb5dbf8d640ba2ae8df6"
+    },
+    {
+      "bytes": 547,
+      "path": "Dependencies/Middleware/Lib.xcframework/ios-arm64_x86_64-simulator/Lib.framework/Info.plist",
+      "sha256": "29f455a84653bac3ca5891566059046d0bc7ef7d470040aed7df08dd5ea8dfd4"
+    },
+    {
+      "bytes": 627882688,
+      "path": "Dependencies/Middleware/Lib.xcframework/ios-arm64_x86_64-simulator/Lib.framework/Lib",
+      "sha256": "0eee12edabd683f544335c2bf5d2814daf8e08a1a068091b73a27b43e530d7ff"
+    },
+    {
+      "bytes": 157,
+      "path": "Dependencies/Middleware/Lib.xcframework/ios-arm64_x86_64-simulator/Lib.framework/Modules/module.modulemap",
+      "sha256": "9a9e1ac007abdade36908daaef1ec9973766ee98fb372259f2702326a1d92a22"
+    }
+  ],
+  "native_builds_replayed": 0,
+  "native_manifest_sha256": "85bbb796a7b6800fffddfa531e617bfbf10e5f7735b0317a6d974e91d383e5d0",
+  "native_qualification": {
+    "counts": {
+      "bounded_native_metadata": {
+        "failures": 0,
+        "not_run": 0,
+        "passes": 12,
+        "skipped": 0
+      },
+      "bundled_semantic": {
+        "failures": 0,
+        "not_run": 0,
+        "passes": 6,
+        "skipped": 0
+      },
+      "cancel_panic": {
+        "failures": 0,
+        "not_run": 0,
+        "passes": 1,
+        "skipped": 0
+      },
+      "imported_creation_date": {
+        "failures": 0,
+        "not_run": 0,
+        "passes": 6,
+        "skipped": 0
+      },
+      "native9": {
+        "failures": 0,
+        "not_run": 0,
+        "passes": 9,
+        "skipped": 0
+      },
+      "relation_target_closure": {
+        "failures": 0,
+        "not_run": 0,
+        "passes": 12,
+        "skipped": 0
+      },
+      "rpc9": {
+        "failures": 0,
+        "not_run": 0,
+        "passes": 9,
+        "skipped": 0
+      },
+      "schema_closure": {
+        "failures": 0,
+        "not_run": 0,
+        "passes": 11,
+        "skipped": 0
+      }
+    },
+    "editor_ui_accepted": false,
+    "execution_manifest_sha256": "7476119ba42ea287046ee976eb6a85b1e8d59b10e707dd99ea0805afcf24586b",
+    "execution_origin": "local-mac",
+    "full_sdk_accepted": false,
+    "github_run_id": null,
+    "historical_missing_receipts_replaced": false,
+    "native_source_commit": "b18e6733605deb4086ee95aa4cf755404746cf51",
+    "native_source_tree": "94805c1b5ac644d3ef4e12f554b9326d54286aeb",
+    "original_control_source": "b10eee2845859c03c534eed41e8682ad8cd5bff6",
+    "owned_command_groups_drained": true,
+    "raw_commands_sha256": "7d323b71ea804548aaad5349cecd79a079b6c282dc7b40d765aa2697e29954bf",
+    "raw_evidence_root": "/Users/m1/builds/otzaria-shared-agent1-20261126/anytype-formal-original-swift-abi-b10eee28/native-regression-3ed-exact-evidence",
+    "raw_result_sha256": "076148b108ffff7dcb5d6d13341a4b1c7e3bf63b2c23b0943b92806c3ab5f68d",
+    "schema": "otzaria.fresh-native-rpc-union-qualification/1",
+    "source_module_link_stability": "PASS",
+    "source_sha": "b10eee2845859c03c534eed41e8682ad8cd5bff6",
+    "status": "PASS",
+    "verified_original_commands": 18
+  },
+  "native_receipt_sha256": "fcc37474d1c8d1d6a5d8b6f1b42f41af325f30eb3adbf79e5018d856c65eba60",
+  "native_run_id": "46259857756",
+  "native_source": "04e0ab2c916542597a40f3a84669cee7fc44d529",
+  "original_generation_and_fresh_swift_verifiers_replayed": true,
+  "original_live_wrapper_verifier_replayed": false,
+  "original_live_wrapper_verifier_reuse": "IMMUTABLE_ORIGINAL_RETENTION_ORIGINAL_VERIFIER_PASS",
+  "original_native_producer_identity": {
+    "job": "native-abi",
+    "producer_kind": "github-actions",
+    "repository": "davidpovarsky/anytype-swift",
+    "run_attempt": "1",
+    "run_id": "46259857756",
+    "runner_arch": "ARM64",
+    "runner_os": "macOS",
+    "source_sha": "04e0ab2c916542597a40f3a84669cee7fc44d529",
+    "workflow_ref": "davidpovarsky/anytype-swift/.github/workflows/otzaria-current-native-abi.yml@refs/heads/codex/otzaria-wave1-hosted-abi-retention-20261129"
+  },
+  "original_wrapper_references_verified": 75,
+  "status": "PASS_ORIGINAL_ARCHIVED_NATIVE_COMPONENT_ONLY"
+}
