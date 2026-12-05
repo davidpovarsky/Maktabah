@@ -58,7 +58,9 @@ LOCAL_RELEASE_INPUTS = [
     "Scripts/CI/run-faithful-ipad-matrix.py",
     "Scripts/CI/run-faithful-production-release.py",
     "Scripts/CI/verify-hosted-native-xctest.py",
-    "Scripts/CI/test-runtime27-local-release.py"
+    "Scripts/CI/test-runtime27-local-release.py",
+    "Scripts/CI/original-editor-hanlin-application-source-release-simulator.inputs.json",
+    "Scripts/CI/original-editor-hanlin-application-source-release-device.inputs.json"
 ]
 
 

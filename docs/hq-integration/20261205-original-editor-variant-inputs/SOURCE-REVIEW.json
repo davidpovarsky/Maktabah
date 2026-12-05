@@ -1,0 +1,69 @@
+{
+  "schema": "otzaria.original-editor-variant-input-closure/1",
+  "baseCommit": "db1c878e636cdacfafaf0effab220344241258c2",
+  "collectorPath": "Scripts/CI/reviewed_selected15_vendor.py",
+  "beforeSHA256": "65fbcc79e1e4d1e75577a8ac2d6b0ac7a1286a4ed4518a6eef30becfa0bb1894",
+  "afterSHA256": "f9c51fa78e9caa7ea72798d162976fb94efb4c2ee1db27e6908cf36dc13645fc",
+  "previousInputs": [
+    "Scripts/CI/runtime27.py",
+    "Scripts/CI/runtime27-release.py",
+    "Scripts/CI/runtime27-release-manifest.json",
+    "Scripts/CI/runtime27_release_handoff.py",
+    "Scripts/CI/verify-runtime27-release-gate.py",
+    "Scripts/CI/runtime27-hosted-source-inputs.py",
+    "Scripts/CI/run-faithful-ipad-matrix.py",
+    "Scripts/CI/run-faithful-production-release.py",
+    "Scripts/CI/verify-hosted-native-xctest.py",
+    "Scripts/CI/test-runtime27-local-release.py"
+  ],
+  "addedInputs": [
+    "Scripts/CI/original-editor-hanlin-application-source-release-simulator.inputs.json",
+    "Scripts/CI/original-editor-hanlin-application-source-release-device.inputs.json"
+  ],
+  "unchangedFunctionASTs": [
+    "required",
+    "validate_review",
+    "load_review",
+    "application_transition",
+    "verify_source_objects",
+    "original_application_observation",
+    "verify_vendor",
+    "verify_host_status",
+    "predecessor",
+    "consumer_paths",
+    "additional_consumer_paths",
+    "verify_build_inputs"
+  ],
+  "originalPreparerSHA256": "a3c915da3018aff281fb30c1cd3df3737f0ffdcdd0ba49de326c681af340c821",
+  "originalPreparerChanged": false,
+  "missingContractReadback": [
+    {
+      "path": "Scripts/CI/original-editor-hanlin-application-source-release-simulator.inputs.json",
+      "physicalFilePresent": false,
+      "originalRawGitExit": 128,
+      "rejected": true
+    },
+    {
+      "path": "Scripts/CI/original-editor-hanlin-application-source-release-device.inputs.json",
+      "physicalFilePresent": false,
+      "originalRawGitExit": 128,
+      "rejected": true
+    }
+  ],
+  "profiles": {
+    "reader-full-v32-ui-observation.inputs.json": {
+      "currentInputs": 146,
+      "afterOnlyThisDelta": 148,
+      "profileChanged": false
+    },
+    "reader-full-v40-ui-observation.inputs.json": {
+      "currentInputs": 168,
+      "afterOnlyThisDelta": 170,
+      "profileChanged": false
+    }
+  },
+  "fullPreparerExecuted": false,
+  "sourceAdmission": false,
+  "nativeAcceptance": false,
+  "integrationRequirement": "Merge with both genuine original Release contracts, then run the complete original source preparer on the frozen cohort."
+}
