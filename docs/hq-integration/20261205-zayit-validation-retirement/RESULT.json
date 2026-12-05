@@ -1,0 +1,46 @@
+{
+  "status": "COMPLETED_SCOPED_RECREATABLE_INDEX_RETIREMENT",
+  "started": 1796498483.116276,
+  "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "precheckSHA256": "a3cb8b5bc5d599c821d464fb703722a93359c4b27fff501faab3ae03d2a4b3da",
+  "targets": [
+    "/Users/m1/validation/otz-final01-library-integration-82e3b3e5/managed-corpus/Otzaria/Zayit/zayit-search-index",
+    "/Users/m1/validation/otz-final01-search-integration-82e3b3e5/index-owned"
+  ],
+  "removed": [
+    {
+      "path": "/Users/m1/validation/otz-final01-search-integration-82e3b3e5/index-owned",
+      "logicalBytes": 4108856448,
+      "files": 75,
+      "seconds": 0.0051538944244384766,
+      "freeBefore": 11378745344,
+      "freeAfter": 11378618368
+    },
+    {
+      "path": "/Users/m1/validation/otz-final01-library-integration-82e3b3e5/managed-corpus/Otzaria/Zayit/zayit-search-index",
+      "logicalBytes": 4108856448,
+      "files": 74,
+      "seconds": 0.20881199836730957,
+      "freeBefore": 11378618368,
+      "freeAfter": 15488032768
+    }
+  ],
+  "preservedCanonical": "/Users/m1/validation/otz-final01-corpus-v40-20261203",
+  "preservedManagedDatabase": "/Users/m1/validation/otz-final01-library-integration-82e3b3e5/managed-corpus/Otzaria/seforim.db",
+  "newExtraction": false,
+  "historicalAcceptanceChanged": false,
+  "freeBefore": 11378745344,
+  "dfBefore": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk2s5   482797652 422558196  11112056    98% 6144169 111120560    5%   /System/Volumes/Data",
+  "finished": 1796498484.203151,
+  "freeAfter": 15488028672,
+  "preservedCanonicalMetadataUnchanged": true,
+  "preservedManagedFilesMetadataUnchanged": true,
+  "compressedPartsRetained": 74,
+  "logicalBytesRemoved": 8217712896,
+  "validationZayitIndexesCurrentlyPresent": false,
+  "futureZayitUseRequiresOriginalRestore": true,
+  "sourceAcceptanceBackfilled": false,
+  "measuredVolumeFreeDelta": 4109283328,
+  "measurementCaveat": "Whole-volume before/after observation during concurrent fleet activity; two APFS COW trees do not imply two physical allocations.",
+  "dfAfter": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk2s5   482797652 418545224  15125028    97% 6144018 151250280    4%   /System/Volumes/Data"
+}

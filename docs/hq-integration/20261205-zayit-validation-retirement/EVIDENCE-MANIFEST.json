@@ -1,0 +1,46 @@
+{
+  "PRECHECK-ATTEMPT01.json": {
+    "bytes": 200,
+    "sha256": "9b01fc42f7b811c4aa1adda93ba9bbd47dca64a9c10fb9c3e81c74a71c089eb6"
+  },
+  "PRECHECK.json": {
+    "bytes": 104705,
+    "sha256": "a3cb8b5bc5d599c821d464fb703722a93359c4b27fff501faab3ae03d2a4b3da"
+  },
+  "RESULT.json": {
+    "bytes": 2303,
+    "sha256": "000ac3c37463dd9aedc73b031c898ccacefb016cbedda34ce95f1d045f7d1ce7"
+  },
+  "apply-zayit-retirement.py": {
+    "bytes": 4720,
+    "sha256": "9f7b9aaba3c6965d38be6ccedafe4ad91c4c5ef5f8d0c34f03cf675c5a0e58ff"
+  },
+  "inspect-zayit-retirement.py": {
+    "bytes": 5583,
+    "sha256": "6b7f0232d01dafe3ab9345ef602f0f445a572dd1fbd94fade111b0c9d7bcee24"
+  },
+  "original-storage-plan.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "original-storage-plan.stdout": {
+    "bytes": 529,
+    "sha256": "87a9432c4583ad2fc89d4a59184e9e2c238d1d6e6314e7fb168acd68d26b7390"
+  },
+  "precheck.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "precheck.stdout": {
+    "bytes": 1084,
+    "sha256": "3eb24ce88db759d2e52dfb05d723ee84909a32307ee53123b89ca16ab6d34bab"
+  },
+  "retirement.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "retirement.stdout": {
+    "bytes": 2145,
+    "sha256": "bd2ce203c0fdee90aac883a1ceb3dee351afb01d6f46bcab32962bfc65994fd7"
+  }
+}

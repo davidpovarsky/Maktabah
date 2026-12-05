@@ -1,0 +1,3675 @@
+{
+  "status": "PRECHECK_PASS_NO_DELETION",
+  "at": 1796498428.11743,
+  "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "uid": 501,
+  "targets": [
+    {
+      "path": "/Users/m1/validation/otz-final01-library-integration-82e3b3e5/managed-corpus/Otzaria/Zayit/zayit-search-index",
+      "parentOwner": "/Users/m1/validation/otz-final01-library-integration-82e3b3e5",
+      "logicalBytes": 4108856448,
+      "fileCount": 74,
+      "extraFiles": [],
+      "originalInventory": [
+        4109008896,
+        1796493929724453386,
+        75,
+        "163f90b899cdeb8d7244040e11d35fa20b7da3f7562df539d0e18f751f5f4049"
+      ],
+      "files": {
+        "4fc1e74562a2451da95457b760d5f6da.idx": {
+          "bytes": 214867893,
+          "inode": 15021988,
+          "mtimeNS": 1796493904470018315,
+          "ctimeNS": 1796493904470018315,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "4fc1e74562a2451da95457b760d5f6da.fieldnorm": {
+          "bytes": 15360193,
+          "inode": 15021984,
+          "mtimeNS": 1796493901273808665,
+          "ctimeNS": 1796493901273808665,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "4fc1e74562a2451da95457b760d5f6da.store": {
+          "bytes": 19065387,
+          "inode": 15022006,
+          "mtimeNS": 1796493907212871717,
+          "ctimeNS": 1796493907212871717,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "f68ccceda02942d4a8f114e7237f9b70.fieldnorm": {
+          "bytes": 240193,
+          "inode": 15022115,
+          "mtimeNS": 1796493929603977163,
+          "ctimeNS": 1796493929603977163,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "2662ff535e584797b5b8e5f7ea3b8f48.fieldnorm": {
+          "bytes": 15360192,
+          "inode": 15021961,
+          "mtimeNS": 1796493895457154244,
+          "ctimeNS": 1796493895457154244,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "b8932c336de44d69aba389040576eb34.pos": {
+          "bytes": 672928,
+          "inode": 15022069,
+          "mtimeNS": 1796493920564764773,
+          "ctimeNS": 1796493920564764773,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "zayit-index-metadata.json": {
+          "bytes": 977,
+          "inode": 15022127,
+          "mtimeNS": 1796493929724453386,
+          "ctimeNS": 1796493929724453386,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "b8932c336de44d69aba389040576eb34.term": {
+          "bytes": 484588,
+          "inode": 15022071,
+          "mtimeNS": 1796493920571354540,
+          "ctimeNS": 1796493920571354540,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "23581d1dbd494b6484165ae601befa7d.store": {
+          "bytes": 2409528,
+          "inode": 15021958,
+          "mtimeNS": 1796493895419303092,
+          "ctimeNS": 1796493895419303092,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "f68ccceda02942d4a8f114e7237f9b70.pos": {
+          "bytes": 1587771,
+          "inode": 15022117,
+          "mtimeNS": 1796493929637524373,
+          "ctimeNS": 1796493929637524373,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "b8932c336de44d69aba389040576eb34.store": {
+          "bytes": 145922,
+          "inode": 15022070,
+          "mtimeNS": 1796493920567010181,
+          "ctimeNS": 1796493920567010181,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "fa371c2dbbbc4c17847c6f7b5e8f058f.store": {
+          "bytes": 274125,
+          "inode": 15022124,
+          "mtimeNS": 1796493929706992409,
+          "ctimeNS": 1796493929706992409,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "2662ff535e584797b5b8e5f7ea3b8f48.pos": {
+          "bytes": 343351647,
+          "inode": 15021979,
+          "mtimeNS": 1796493899122921958,
+          "ctimeNS": 1796493899122921958,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "23581d1dbd494b6484165ae601befa7d.fieldnorm": {
+          "bytes": 1920193,
+          "inode": 15021955,
+          "mtimeNS": 1796493895127340625,
+          "ctimeNS": 1796493895127340625,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "f68ccceda02942d4a8f114e7237f9b70.term": {
+          "bytes": 834373,
+          "inode": 15022119,
+          "mtimeNS": 1796493929647535378,
+          "ctimeNS": 1796493929647535378,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "23581d1dbd494b6484165ae601befa7d.pos": {
+          "bytes": 37246543,
+          "inode": 15021957,
+          "mtimeNS": 1796493895413653654,
+          "ctimeNS": 1796493895413653654,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "223352e3689a4a24b5f6a7e36b97158f.idx": {
+          "bytes": 252316375,
+          "inode": 15021950,
+          "mtimeNS": 1796493893727833986,
+          "ctimeNS": 1796493893727833986,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "f68ccceda02942d4a8f114e7237f9b70.fast": {
+          "bytes": 113900,
+          "inode": 15022114,
+          "mtimeNS": 1796493929491147787,
+          "ctimeNS": 1796493929491147787,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "5b36dbbc38a945bf84e4c5a695a6d0d4.store": {
+          "bytes": 277208,
+          "inode": 15022012,
+          "mtimeNS": 1796493907293450754,
+          "ctimeNS": 1796493907293450754,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "ae0a2b1ffdbd4542851d9b1b223c95dd.pos": {
+          "bytes": 247249602,
+          "inode": 15022025,
+          "mtimeNS": 1796493919963987735,
+          "ctimeNS": 1796493919963987735,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "f68ccceda02942d4a8f114e7237f9b70.store": {
+          "bytes": 275619,
+          "inode": 15022118,
+          "mtimeNS": 1796493929639742281,
+          "ctimeNS": 1796493929639742281,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "b8932c336de44d69aba389040576eb34.fast": {
+          "bytes": 68614,
+          "inode": 15022065,
+          "mtimeNS": 1796493920541420650,
+          "ctimeNS": 1796493920541420650,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "c320db8ff16049a8a3d144602eac97f6.idx": {
+          "bytes": 311668553,
+          "inode": 15022080,
+          "mtimeNS": 1796493923092878008,
+          "ctimeNS": 1796493923092878008,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "223352e3689a4a24b5f6a7e36b97158f.fieldnorm": {
+          "bytes": 15360193,
+          "inode": 15021949,
+          "mtimeNS": 1796493892979197450,
+          "ctimeNS": 1796493892979197450,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "18a72915de4b454daf49652839062ea8.term": {
+          "bytes": 1042254,
+          "inode": 15021947,
+          "mtimeNS": 1796493892943029916,
+          "ctimeNS": 1796493892943029916,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "0cd8bcbb2d444ae6878da56407cff626.pos": {
+          "bytes": 479770374,
+          "inode": 15021938,
+          "mtimeNS": 1796493892852048376,
+          "ctimeNS": 1796493892852048376,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "223352e3689a4a24b5f6a7e36b97158f.term": {
+          "bytes": 11978496,
+          "inode": 15021953,
+          "mtimeNS": 1796493895119594445,
+          "ctimeNS": 1796493895119594445,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "ae0a2b1ffdbd4542851d9b1b223c95dd.fast": {
+          "bytes": 9479176,
+          "inode": 15022014,
+          "mtimeNS": 1796493907507894340,
+          "ctimeNS": 1796493907507894340,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "c320db8ff16049a8a3d144602eac97f6.store": {
+          "bytes": 18650988,
+          "inode": 15022101,
+          "mtimeNS": 1796493929298352371,
+          "ctimeNS": 1796493929298352371,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "fa371c2dbbbc4c17847c6f7b5e8f058f.pos": {
+          "bytes": 5727518,
+          "inode": 15022123,
+          "mtimeNS": 1796493929690920968,
+          "ctimeNS": 1796493929690920968,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "23581d1dbd494b6484165ae601befa7d.term": {
+          "bytes": 3470583,
+          "inode": 15021959,
+          "mtimeNS": 1796493895429182847,
+          "ctimeNS": 1796493895429182847,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "5b36dbbc38a945bf84e4c5a695a6d0d4.idx": {
+          "bytes": 4448004,
+          "inode": 15022010,
+          "mtimeNS": 1796493907260651833,
+          "ctimeNS": 1796493907260651833,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "18a72915de4b454daf49652839062ea8.pos": {
+          "bytes": 3565067,
+          "inode": 15021945,
+          "mtimeNS": 1796493892925382565,
+          "ctimeNS": 1796493892925382565,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "ae0a2b1ffdbd4542851d9b1b223c95dd.store": {
+          "bytes": 18717611,
+          "inode": 15022053,
+          "mtimeNS": 1796493920017722412,
+          "ctimeNS": 1796493920017722412,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "5b36dbbc38a945bf84e4c5a695a6d0d4.fieldnorm": {
+          "bytes": 240193,
+          "inode": 15022009,
+          "mtimeNS": 1796493907243995895,
+          "ctimeNS": 1796493907243995895,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "23581d1dbd494b6484165ae601befa7d.fast": {
+          "bytes": 1381267,
+          "inode": 15021954,
+          "mtimeNS": 1796493895123893596,
+          "ctimeNS": 1796493895123893596,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "ae0a2b1ffdbd4542851d9b1b223c95dd.fieldnorm": {
+          "bytes": 15360193,
+          "inode": 15022015,
+          "mtimeNS": 1796493907520308669,
+          "ctimeNS": 1796493907520308669,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "18a72915de4b454daf49652839062ea8.fast": {
+          "bytes": 121907,
+          "inode": 15021942,
+          "mtimeNS": 1796493892906952674,
+          "ctimeNS": 1796493892906952674,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "223352e3689a4a24b5f6a7e36b97158f.store": {
+          "bytes": 19741763,
+          "inode": 15021952,
+          "mtimeNS": 1796493895081675502,
+          "ctimeNS": 1796493895081675502,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "223352e3689a4a24b5f6a7e36b97158f.fast": {
+          "bytes": 13967235,
+          "inode": 15021948,
+          "mtimeNS": 1796493892966279789,
+          "ctimeNS": 1796493892966279789,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "ae0a2b1ffdbd4542851d9b1b223c95dd.term": {
+          "bytes": 11378946,
+          "inode": 15022054,
+          "mtimeNS": 1796493920502195420,
+          "ctimeNS": 1796493920502195420,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "f68ccceda02942d4a8f114e7237f9b70.idx": {
+          "bytes": 2105368,
+          "inode": 15022116,
+          "mtimeNS": 1796493929626043498,
+          "ctimeNS": 1796493929626043498,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "b8932c336de44d69aba389040576eb34.idx": {
+          "bytes": 1004102,
+          "inode": 15022068,
+          "mtimeNS": 1796493920560773496,
+          "ctimeNS": 1796493920560773496,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "c320db8ff16049a8a3d144602eac97f6.fieldnorm": {
+          "bytes": 15360193,
+          "inode": 15022073,
+          "mtimeNS": 1796493921089514174,
+          "ctimeNS": 1796493921089514174,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "fa371c2dbbbc4c17847c6f7b5e8f058f.fieldnorm": {
+          "bytes": 240193,
+          "inode": 15022121,
+          "mtimeNS": 1796493929652733108,
+          "ctimeNS": 1796493929652733108,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "4fc1e74562a2451da95457b760d5f6da.pos": {
+          "bytes": 191802243,
+          "inode": 15021993,
+          "mtimeNS": 1796493907180280837,
+          "ctimeNS": 1796493907180280837,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "0cd8bcbb2d444ae6878da56407cff626.fast": {
+          "bytes": 11754165,
+          "inode": 15021177,
+          "mtimeNS": 1796493890290763639,
+          "ctimeNS": 1796493890290763639,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "5b36dbbc38a945bf84e4c5a695a6d0d4.term": {
+          "bytes": 1203751,
+          "inode": 15022013,
+          "mtimeNS": 1796493907482200434,
+          "ctimeNS": 1796493907482200434,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "4fc1e74562a2451da95457b760d5f6da.term": {
+          "bytes": 12087807,
+          "inode": 15022007,
+          "mtimeNS": 1796493907239095829,
+          "ctimeNS": 1796493907239095829,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "2662ff535e584797b5b8e5f7ea3b8f48.idx": {
+          "bytes": 330006498,
+          "inode": 15021968,
+          "mtimeNS": 1796493897658783598,
+          "ctimeNS": 1796493897658783598,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "2662ff535e584797b5b8e5f7ea3b8f48.store": {
+          "bytes": 18504763,
+          "inode": 15021980,
+          "mtimeNS": 1796493899203541744,
+          "ctimeNS": 1796493899203541744,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "ae0a2b1ffdbd4542851d9b1b223c95dd.idx": {
+          "bytes": 265877293,
+          "inode": 15022016,
+          "mtimeNS": 1796493912763143285,
+          "ctimeNS": 1796493912763143285,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "0cd8bcbb2d444ae6878da56407cff626.term": {
+          "bytes": 14040981,
+          "inode": 15021941,
+          "mtimeNS": 1796493892904457850,
+          "ctimeNS": 1796493892904457850,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "5b36dbbc38a945bf84e4c5a695a6d0d4.fast": {
+          "bytes": 125288,
+          "inode": 15022008,
+          "mtimeNS": 1796493907242349234,
+          "ctimeNS": 1796493907242349234,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "0cd8bcbb2d444ae6878da56407cff626.fieldnorm": {
+          "bytes": 15360193,
+          "inode": 15021178,
+          "mtimeNS": 1796493890308415282,
+          "ctimeNS": 1796493890308415282,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "b8932c336de44d69aba389040576eb34.fieldnorm": {
+          "bytes": 123613,
+          "inode": 15022067,
+          "mtimeNS": 1796493920546324632,
+          "ctimeNS": 1796493920546324632,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "23581d1dbd494b6484165ae601befa7d.idx": {
+          "bytes": 36917787,
+          "inode": 15021956,
+          "mtimeNS": 1796493895309665996,
+          "ctimeNS": 1796493895309665996,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "223352e3689a4a24b5f6a7e36b97158f.pos": {
+          "bytes": 259013804,
+          "inode": 15021951,
+          "mtimeNS": 1796493895010484764,
+          "ctimeNS": 1796493895010484764,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "4fc1e74562a2451da95457b760d5f6da.fast": {
+          "bytes": 13228463,
+          "inode": 15021982,
+          "mtimeNS": 1796493899257991002,
+          "ctimeNS": 1796493899257991002,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "c320db8ff16049a8a3d144602eac97f6.pos": {
+          "bytes": 336072522,
+          "inode": 15022088,
+          "mtimeNS": 1796493928944124050,
+          "ctimeNS": 1796493928944124050,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "fa371c2dbbbc4c17847c6f7b5e8f058f.term": {
+          "bytes": 1237118,
+          "inode": 15022125,
+          "mtimeNS": 1796493929710412105,
+          "ctimeNS": 1796493929710412105,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "0cd8bcbb2d444ae6878da56407cff626.idx": {
+          "bytes": 399782081,
+          "inode": 15021179,
+          "mtimeNS": 1796493891450640327,
+          "ctimeNS": 1796493891450640327,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "fa371c2dbbbc4c17847c6f7b5e8f058f.idx": {
+          "bytes": 4922983,
+          "inode": 15022122,
+          "mtimeNS": 1796493929667618054,
+          "ctimeNS": 1796493929667618054,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "c320db8ff16049a8a3d144602eac97f6.fast": {
+          "bytes": 11595088,
+          "inode": 15022072,
+          "mtimeNS": 1796493920597488777,
+          "ctimeNS": 1796493920597488777,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "2662ff535e584797b5b8e5f7ea3b8f48.fast": {
+          "bytes": 9142599,
+          "inode": 15021960,
+          "mtimeNS": 1796493895443583169,
+          "ctimeNS": 1796493895443583169,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "18a72915de4b454daf49652839062ea8.fieldnorm": {
+          "bytes": 240193,
+          "inode": 15021943,
+          "mtimeNS": 1796493892908333419,
+          "ctimeNS": 1796493892908333419,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "c320db8ff16049a8a3d144602eac97f6.term": {
+          "bytes": 14822745,
+          "inode": 15022110,
+          "mtimeNS": 1796493929357267696,
+          "ctimeNS": 1796493929357267696,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "18a72915de4b454daf49652839062ea8.store": {
+          "bytes": 275824,
+          "inode": 15021946,
+          "mtimeNS": 1796493892940247260,
+          "ctimeNS": 1796493892940247260,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "0cd8bcbb2d444ae6878da56407cff626.store": {
+          "bytes": 18683639,
+          "inode": 15021940,
+          "mtimeNS": 1796493892876283037,
+          "ctimeNS": 1796493892876283037,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "18a72915de4b454daf49652839062ea8.idx": {
+          "bytes": 3557238,
+          "inode": 15021944,
+          "mtimeNS": 1796493892916510056,
+          "ctimeNS": 1796493892916510056,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "2662ff535e584797b5b8e5f7ea3b8f48.term": {
+          "bytes": 14001196,
+          "inode": 15021981,
+          "mtimeNS": 1796493899230920685,
+          "ctimeNS": 1796493899230920685,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "5b36dbbc38a945bf84e4c5a695a6d0d4.pos": {
+          "bytes": 5454129,
+          "inode": 15022011,
+          "mtimeNS": 1796493907279518014,
+          "ctimeNS": 1796493907279518014,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "fa371c2dbbbc4c17847c6f7b5e8f058f.fast": {
+          "bytes": 114148,
+          "inode": 15022120,
+          "mtimeNS": 1796493929649974202,
+          "ctimeNS": 1796493929649974202,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "meta.json": {
+          "bytes": 4348,
+          "inode": 15022126,
+          "mtimeNS": 1796493929717853994,
+          "ctimeNS": 1796493929717853994,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        }
+      }
+    },
+    {
+      "path": "/Users/m1/validation/otz-final01-search-integration-82e3b3e5/index-owned",
+      "parentOwner": "/Users/m1/validation/otz-final01-search-integration-82e3b3e5",
+      "logicalBytes": 4108856448,
+      "fileCount": 75,
+      "extraFiles": [
+        ".tantivy-meta.lock"
+      ],
+      "originalInventory": [
+        4109008896,
+        1796494732006114949,
+        76,
+        "1df69d93b88c8e427c24f9103ea0b343fa5eae344f5d09408965c7d04e565001"
+      ],
+      "files": {
+        "4fc1e74562a2451da95457b760d5f6da.idx": {
+          "bytes": 214867893,
+          "inode": 15037619,
+          "mtimeNS": 1796493904470018315,
+          "ctimeNS": 1796494679036587782,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "4fc1e74562a2451da95457b760d5f6da.fieldnorm": {
+          "bytes": 15360193,
+          "inode": 15037620,
+          "mtimeNS": 1796493901273808665,
+          "ctimeNS": 1796494679036731198,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "4fc1e74562a2451da95457b760d5f6da.store": {
+          "bytes": 19065387,
+          "inode": 15037621,
+          "mtimeNS": 1796493907212871717,
+          "ctimeNS": 1796494679036871364,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "f68ccceda02942d4a8f114e7237f9b70.fieldnorm": {
+          "bytes": 240193,
+          "inode": 15037622,
+          "mtimeNS": 1796493929603977163,
+          "ctimeNS": 1796494679037003280,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "2662ff535e584797b5b8e5f7ea3b8f48.fieldnorm": {
+          "bytes": 15360192,
+          "inode": 15037623,
+          "mtimeNS": 1796493895457154244,
+          "ctimeNS": 1796494679037685653,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "b8932c336de44d69aba389040576eb34.pos": {
+          "bytes": 672928,
+          "inode": 15037624,
+          "mtimeNS": 1796493920564764773,
+          "ctimeNS": 1796494679038002568,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "zayit-index-metadata.json": {
+          "bytes": 977,
+          "inode": 15037625,
+          "mtimeNS": 1796493929724453386,
+          "ctimeNS": 1796494679039840061,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "b8932c336de44d69aba389040576eb34.term": {
+          "bytes": 484588,
+          "inode": 15037626,
+          "mtimeNS": 1796493920571354540,
+          "ctimeNS": 1796494679047481367,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "23581d1dbd494b6484165ae601befa7d.store": {
+          "bytes": 2409528,
+          "inode": 15037627,
+          "mtimeNS": 1796493895419303092,
+          "ctimeNS": 1796494679051970058,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "f68ccceda02942d4a8f114e7237f9b70.pos": {
+          "bytes": 1587771,
+          "inode": 15037628,
+          "mtimeNS": 1796493929637524373,
+          "ctimeNS": 1796494679052475390,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "b8932c336de44d69aba389040576eb34.store": {
+          "bytes": 145922,
+          "inode": 15037629,
+          "mtimeNS": 1796493920567010181,
+          "ctimeNS": 1796494679054087551,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "fa371c2dbbbc4c17847c6f7b5e8f058f.store": {
+          "bytes": 274125,
+          "inode": 15037630,
+          "mtimeNS": 1796493929706992409,
+          "ctimeNS": 1796494679055340338,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "2662ff535e584797b5b8e5f7ea3b8f48.pos": {
+          "bytes": 343351647,
+          "inode": 15037631,
+          "mtimeNS": 1796493899122921958,
+          "ctimeNS": 1796494679059311865,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "23581d1dbd494b6484165ae601befa7d.fieldnorm": {
+          "bytes": 1920193,
+          "inode": 15037665,
+          "mtimeNS": 1796493895127340625,
+          "ctimeNS": 1796494679144624384,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "f68ccceda02942d4a8f114e7237f9b70.term": {
+          "bytes": 834373,
+          "inode": 15037666,
+          "mtimeNS": 1796493929647535378,
+          "ctimeNS": 1796494679145163590,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "23581d1dbd494b6484165ae601befa7d.pos": {
+          "bytes": 37246543,
+          "inode": 15037667,
+          "mtimeNS": 1796493895413653654,
+          "ctimeNS": 1796494679145469506,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "223352e3689a4a24b5f6a7e36b97158f.idx": {
+          "bytes": 252316375,
+          "inode": 15037738,
+          "mtimeNS": 1796493893727833986,
+          "ctimeNS": 1796494679302899343,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "f68ccceda02942d4a8f114e7237f9b70.fast": {
+          "bytes": 113900,
+          "inode": 15037739,
+          "mtimeNS": 1796493929491147787,
+          "ctimeNS": 1796494679303289592,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "5b36dbbc38a945bf84e4c5a695a6d0d4.store": {
+          "bytes": 277208,
+          "inode": 15037740,
+          "mtimeNS": 1796493907293450754,
+          "ctimeNS": 1796494679303568341,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "ae0a2b1ffdbd4542851d9b1b223c95dd.pos": {
+          "bytes": 247249602,
+          "inode": 15037741,
+          "mtimeNS": 1796493919963987735,
+          "ctimeNS": 1796494679303979422,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        ".tantivy-meta.lock": {
+          "bytes": 0,
+          "inode": 15051877,
+          "mtimeNS": 1796494732006101949,
+          "ctimeNS": 1796494732006101949,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "f68ccceda02942d4a8f114e7237f9b70.store": {
+          "bytes": 275619,
+          "inode": 15037742,
+          "mtimeNS": 1796493929639742281,
+          "ctimeNS": 1796494679304167297,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "b8932c336de44d69aba389040576eb34.fast": {
+          "bytes": 68614,
+          "inode": 15037743,
+          "mtimeNS": 1796493920541420650,
+          "ctimeNS": 1796494679304336504,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "c320db8ff16049a8a3d144602eac97f6.idx": {
+          "bytes": 311668553,
+          "inode": 15037744,
+          "mtimeNS": 1796493923092878008,
+          "ctimeNS": 1796494679355467774,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "223352e3689a4a24b5f6a7e36b97158f.fieldnorm": {
+          "bytes": 15360193,
+          "inode": 15037754,
+          "mtimeNS": 1796493892979197450,
+          "ctimeNS": 1796494679374360205,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "18a72915de4b454daf49652839062ea8.term": {
+          "bytes": 1042254,
+          "inode": 15037755,
+          "mtimeNS": 1796493892943029916,
+          "ctimeNS": 1796494679375045036,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "0cd8bcbb2d444ae6878da56407cff626.pos": {
+          "bytes": 479770374,
+          "inode": 15037756,
+          "mtimeNS": 1796493892852048376,
+          "ctimeNS": 1796494679375398826,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "223352e3689a4a24b5f6a7e36b97158f.term": {
+          "bytes": 11978496,
+          "inode": 15037757,
+          "mtimeNS": 1796493895119594445,
+          "ctimeNS": 1796494679376392239,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "ae0a2b1ffdbd4542851d9b1b223c95dd.fast": {
+          "bytes": 9479176,
+          "inode": 15037758,
+          "mtimeNS": 1796493907507894340,
+          "ctimeNS": 1796494679377607026,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "c320db8ff16049a8a3d144602eac97f6.store": {
+          "bytes": 18650988,
+          "inode": 15037759,
+          "mtimeNS": 1796493929298352371,
+          "ctimeNS": 1796494679378519481,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "fa371c2dbbbc4c17847c6f7b5e8f058f.pos": {
+          "bytes": 5727518,
+          "inode": 15037760,
+          "mtimeNS": 1796493929690920968,
+          "ctimeNS": 1796494679379032146,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "23581d1dbd494b6484165ae601befa7d.term": {
+          "bytes": 3470583,
+          "inode": 15037761,
+          "mtimeNS": 1796493895429182847,
+          "ctimeNS": 1796494679379381061,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "5b36dbbc38a945bf84e4c5a695a6d0d4.idx": {
+          "bytes": 4448004,
+          "inode": 15037762,
+          "mtimeNS": 1796493907260651833,
+          "ctimeNS": 1796494679379677852,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "18a72915de4b454daf49652839062ea8.pos": {
+          "bytes": 3565067,
+          "inode": 15037763,
+          "mtimeNS": 1796493892925382565,
+          "ctimeNS": 1796494679379994393,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "ae0a2b1ffdbd4542851d9b1b223c95dd.store": {
+          "bytes": 18717611,
+          "inode": 15037764,
+          "mtimeNS": 1796493920017722412,
+          "ctimeNS": 1796494679380348391,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "5b36dbbc38a945bf84e4c5a695a6d0d4.fieldnorm": {
+          "bytes": 240193,
+          "inode": 15037765,
+          "mtimeNS": 1796493907243995895,
+          "ctimeNS": 1796494679381200721,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "23581d1dbd494b6484165ae601befa7d.fast": {
+          "bytes": 1381267,
+          "inode": 15037766,
+          "mtimeNS": 1796493895123893596,
+          "ctimeNS": 1796494679383312714,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "ae0a2b1ffdbd4542851d9b1b223c95dd.fieldnorm": {
+          "bytes": 15360193,
+          "inode": 15037767,
+          "mtimeNS": 1796493907520308669,
+          "ctimeNS": 1796494679402823767,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "18a72915de4b454daf49652839062ea8.fast": {
+          "bytes": 121907,
+          "inode": 15037768,
+          "mtimeNS": 1796493892906952674,
+          "ctimeNS": 1796494679403710763,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "223352e3689a4a24b5f6a7e36b97158f.store": {
+          "bytes": 19741763,
+          "inode": 15037769,
+          "mtimeNS": 1796493895081675502,
+          "ctimeNS": 1796494679404265428,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "223352e3689a4a24b5f6a7e36b97158f.fast": {
+          "bytes": 13967235,
+          "inode": 15037770,
+          "mtimeNS": 1796493892966279789,
+          "ctimeNS": 1796494679406143463,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "ae0a2b1ffdbd4542851d9b1b223c95dd.term": {
+          "bytes": 11378946,
+          "inode": 15037771,
+          "mtimeNS": 1796493920502195420,
+          "ctimeNS": 1796494679406901752,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "f68ccceda02942d4a8f114e7237f9b70.idx": {
+          "bytes": 2105368,
+          "inode": 15037774,
+          "mtimeNS": 1796493929626043498,
+          "ctimeNS": 1796494679414881139,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "b8932c336de44d69aba389040576eb34.idx": {
+          "bytes": 1004102,
+          "inode": 15037776,
+          "mtimeNS": 1796493920560773496,
+          "ctimeNS": 1796494679416081635,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "c320db8ff16049a8a3d144602eac97f6.fieldnorm": {
+          "bytes": 15360193,
+          "inode": 15037778,
+          "mtimeNS": 1796493921089514174,
+          "ctimeNS": 1796494679416710799,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "fa371c2dbbbc4c17847c6f7b5e8f058f.fieldnorm": {
+          "bytes": 240193,
+          "inode": 15037780,
+          "mtimeNS": 1796493929652733108,
+          "ctimeNS": 1796494679418671667,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "4fc1e74562a2451da95457b760d5f6da.pos": {
+          "bytes": 191802243,
+          "inode": 15037783,
+          "mtimeNS": 1796493907180280837,
+          "ctimeNS": 1796494679420415285,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "0cd8bcbb2d444ae6878da56407cff626.fast": {
+          "bytes": 11754165,
+          "inode": 15037784,
+          "mtimeNS": 1796493890290763639,
+          "ctimeNS": 1796494679420767409,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "5b36dbbc38a945bf84e4c5a695a6d0d4.term": {
+          "bytes": 1203751,
+          "inode": 15037785,
+          "mtimeNS": 1796493907482200434,
+          "ctimeNS": 1796494679421275991,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "4fc1e74562a2451da95457b760d5f6da.term": {
+          "bytes": 12087807,
+          "inode": 15037786,
+          "mtimeNS": 1796493907239095829,
+          "ctimeNS": 1796494679421584739,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "2662ff535e584797b5b8e5f7ea3b8f48.idx": {
+          "bytes": 330006498,
+          "inode": 15037787,
+          "mtimeNS": 1796493897658783598,
+          "ctimeNS": 1796494679421952696,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "2662ff535e584797b5b8e5f7ea3b8f48.store": {
+          "bytes": 18504763,
+          "inode": 15037788,
+          "mtimeNS": 1796493899203541744,
+          "ctimeNS": 1796494679422082487,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "ae0a2b1ffdbd4542851d9b1b223c95dd.idx": {
+          "bytes": 265877293,
+          "inode": 15037789,
+          "mtimeNS": 1796493912763143285,
+          "ctimeNS": 1796494679422556569,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "0cd8bcbb2d444ae6878da56407cff626.term": {
+          "bytes": 14040981,
+          "inode": 15037790,
+          "mtimeNS": 1796493892904457850,
+          "ctimeNS": 1796494679422685860,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "5b36dbbc38a945bf84e4c5a695a6d0d4.fast": {
+          "bytes": 125288,
+          "inode": 15037791,
+          "mtimeNS": 1796493907242349234,
+          "ctimeNS": 1796494679423109692,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "0cd8bcbb2d444ae6878da56407cff626.fieldnorm": {
+          "bytes": 15360193,
+          "inode": 15037792,
+          "mtimeNS": 1796493890308415282,
+          "ctimeNS": 1796494679423571065,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "b8932c336de44d69aba389040576eb34.fieldnorm": {
+          "bytes": 123613,
+          "inode": 15037793,
+          "mtimeNS": 1796493920546324632,
+          "ctimeNS": 1796494679425031560,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "23581d1dbd494b6484165ae601befa7d.idx": {
+          "bytes": 36917787,
+          "inode": 15037794,
+          "mtimeNS": 1796493895309665996,
+          "ctimeNS": 1796494679425173310,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "223352e3689a4a24b5f6a7e36b97158f.pos": {
+          "bytes": 259013804,
+          "inode": 15037795,
+          "mtimeNS": 1796493895010484764,
+          "ctimeNS": 1796494679425302976,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "4fc1e74562a2451da95457b760d5f6da.fast": {
+          "bytes": 13228463,
+          "inode": 15037796,
+          "mtimeNS": 1796493899257991002,
+          "ctimeNS": 1796494679426144889,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "c320db8ff16049a8a3d144602eac97f6.pos": {
+          "bytes": 336072522,
+          "inode": 15037797,
+          "mtimeNS": 1796493928944124050,
+          "ctimeNS": 1796494679426385847,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "fa371c2dbbbc4c17847c6f7b5e8f058f.term": {
+          "bytes": 1237118,
+          "inode": 15037798,
+          "mtimeNS": 1796493929710412105,
+          "ctimeNS": 1796494679426611762,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "0cd8bcbb2d444ae6878da56407cff626.idx": {
+          "bytes": 399782081,
+          "inode": 15037799,
+          "mtimeNS": 1796493891450640327,
+          "ctimeNS": 1796494679426846970,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "fa371c2dbbbc4c17847c6f7b5e8f058f.idx": {
+          "bytes": 4922983,
+          "inode": 15037800,
+          "mtimeNS": 1796493929667618054,
+          "ctimeNS": 1796494679427007386,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "c320db8ff16049a8a3d144602eac97f6.fast": {
+          "bytes": 11595088,
+          "inode": 15037801,
+          "mtimeNS": 1796493920597488777,
+          "ctimeNS": 1796494679427675675,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "2662ff535e584797b5b8e5f7ea3b8f48.fast": {
+          "bytes": 9142599,
+          "inode": 15037802,
+          "mtimeNS": 1796493895443583169,
+          "ctimeNS": 1796494679428247381,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "18a72915de4b454daf49652839062ea8.fieldnorm": {
+          "bytes": 240193,
+          "inode": 15037803,
+          "mtimeNS": 1796493892908333419,
+          "ctimeNS": 1796494679428650755,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "c320db8ff16049a8a3d144602eac97f6.term": {
+          "bytes": 14822745,
+          "inode": 15037804,
+          "mtimeNS": 1796493929357267696,
+          "ctimeNS": 1796494679429175586,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "18a72915de4b454daf49652839062ea8.store": {
+          "bytes": 275824,
+          "inode": 15037805,
+          "mtimeNS": 1796493892940247260,
+          "ctimeNS": 1796494679429575918,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "0cd8bcbb2d444ae6878da56407cff626.store": {
+          "bytes": 18683639,
+          "inode": 15037806,
+          "mtimeNS": 1796493892876283037,
+          "ctimeNS": 1796494679429945459,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "18a72915de4b454daf49652839062ea8.idx": {
+          "bytes": 3557238,
+          "inode": 15037807,
+          "mtimeNS": 1796493892916510056,
+          "ctimeNS": 1796494679430321957,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "2662ff535e584797b5b8e5f7ea3b8f48.term": {
+          "bytes": 14001196,
+          "inode": 15037808,
+          "mtimeNS": 1796493899230920685,
+          "ctimeNS": 1796494679430454582,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "5b36dbbc38a945bf84e4c5a695a6d0d4.pos": {
+          "bytes": 5454129,
+          "inode": 15037809,
+          "mtimeNS": 1796493907279518014,
+          "ctimeNS": 1796494679430766497,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "fa371c2dbbbc4c17847c6f7b5e8f058f.fast": {
+          "bytes": 114148,
+          "inode": 15037810,
+          "mtimeNS": 1796493929649974202,
+          "ctimeNS": 1796494679431170662,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        },
+        "meta.json": {
+          "bytes": 4348,
+          "inode": 15037811,
+          "mtimeNS": 1796493929717853994,
+          "ctimeNS": 1796494679431866910,
+          "nlink": 1,
+          "uid": 501,
+          "mode": 33188
+        }
+      }
+    }
+  ],
+  "restoration": {
+    "artifactIdentity": "17cabb80e86ac8c2d1a3ce16a4e1457d4351709798f2b91a84120d4dd0c6c480",
+    "partCount": 74,
+    "compressedBytes": 3159917458,
+    "freshPartHashSeconds": 1.9004178047180176,
+    "parts": [
+      {
+        "name": "zayit-index-0000.zst",
+        "bytes": 3104199,
+        "sha256": "632dcfc940cb8df513afab164561aed39279ba44f9a27a1d906c4b2d7675fc21"
+      },
+      {
+        "name": "zayit-index-0001.zst",
+        "bytes": 1814435,
+        "sha256": "b57dab3baa3e3c846e1c4c12ec1c2681276e6f9525bce868d153884a5776ce40"
+      },
+      {
+        "name": "zayit-index-0002.zst",
+        "bytes": 294292080,
+        "sha256": "59b523d76f63e8d93bba56612db3ce01e306f5b56ac90546bc8be118a61c5087"
+      },
+      {
+        "name": "zayit-index-0003.zst",
+        "bytes": 436703806,
+        "sha256": "2bd184ee8ea167cb1e2df08eac7ca0aa0b843ccd8333f7a437a26d552fe1303e"
+      },
+      {
+        "name": "zayit-index-0004.zst",
+        "bytes": 1975402,
+        "sha256": "64eeb25b9db1ac472a37763721f42265a8070cf519e5f2eba6b77d6088fb3d2d"
+      },
+      {
+        "name": "zayit-index-0005.zst",
+        "bytes": 7124693,
+        "sha256": "4800ed00605ee336fcb88b1f9c9bcac8a92278baa9cddc559bcaf39d5c577777"
+      },
+      {
+        "name": "zayit-index-0006.zst",
+        "bytes": 12497,
+        "sha256": "db0ca83835e6efbd803d73b2cef218887fec240fcae6de14239957241d30b84f"
+      },
+      {
+        "name": "zayit-index-0007.zst",
+        "bytes": 21223,
+        "sha256": "3665c8936d92dbb3706aff5bf6b6fdc6ca01316f6a58655835f1e1f19755e9ca"
+      },
+      {
+        "name": "zayit-index-0008.zst",
+        "bytes": 2426471,
+        "sha256": "2146fe8e457e3f8b71772e3a0a40a6a1b37f33502f4228038c3e0e10f9acdca9"
+      },
+      {
+        "name": "zayit-index-0009.zst",
+        "bytes": 3255107,
+        "sha256": "bd71e27312ddf6ef688a79519579808b995b12d60f44a201a45dfe01b1934798"
+      },
+      {
+        "name": "zayit-index-0010.zst",
+        "bytes": 13357,
+        "sha256": "d9a8272478ea8d357988756caf5df9fffb71c9932bf390516e5ccd59b5f4bd55"
+      },
+      {
+        "name": "zayit-index-0011.zst",
+        "bytes": 672504,
+        "sha256": "2029c2cb0eb1826253579bc28adf91ad0f870961b1043a25db683f4f8a058bde"
+      },
+      {
+        "name": "zayit-index-0012.zst",
+        "bytes": 4885681,
+        "sha256": "9648d53a8ee62dde4978ca71482b77c7077bf38737b3ffad153ef717f60ab831"
+      },
+      {
+        "name": "zayit-index-0013.zst",
+        "bytes": 1806770,
+        "sha256": "a70583d050cdc46b277372e2b3cca46f85dcc90e6f61ab8bb61a988f7e2c3afa"
+      },
+      {
+        "name": "zayit-index-0014.zst",
+        "bytes": 182939927,
+        "sha256": "1bc188cb586472ce80f6a0c2ee4aecf638ddac4f2cc92fd74522dc694d628a4a"
+      },
+      {
+        "name": "zayit-index-0015.zst",
+        "bytes": 231196004,
+        "sha256": "41f2b1c0f8f4463dabd41a6c1e26e5a9b6ba5dd1434eda8b43d51aa87329a834"
+      },
+      {
+        "name": "zayit-index-0016.zst",
+        "bytes": 4086300,
+        "sha256": "24b9ad7f5b1bf0b907f7151b0b8b0cca7fe287c1f3c782ee3b091a3e2491fbb0"
+      },
+      {
+        "name": "zayit-index-0017.zst",
+        "bytes": 5840753,
+        "sha256": "3bf173240e99485ba4386a7ca7c5757bc5ec0531ec08c3e1dcd9570a5f785405"
+      },
+      {
+        "name": "zayit-index-0018.zst",
+        "bytes": 485920,
+        "sha256": "2bf926110407acc7529458a58664689e88da85c8aec80980cd93d1b20a84e004"
+      },
+      {
+        "name": "zayit-index-0019.zst",
+        "bytes": 237096,
+        "sha256": "93cdaf5010c1e3e6438b2f2f68e88a051638ceebe7eb52feff174d23eb602da5"
+      },
+      {
+        "name": "zayit-index-0020.zst",
+        "bytes": 27042004,
+        "sha256": "a3a45b8dbf9f46f2e7dab12783fd92f7c3a34b3e94b2ab1e82371e85c31330f2"
+      },
+      {
+        "name": "zayit-index-0021.zst",
+        "bytes": 33817410,
+        "sha256": "1057f01dfc52f26a57204ae7e6a226eb68be330d75e5984c7d9f4720b712e60d"
+      },
+      {
+        "name": "zayit-index-0022.zst",
+        "bytes": 349720,
+        "sha256": "071a1be9eed79a73e89ff5d5097ee0cb510edb4834dba61d94909647647b1cef"
+      },
+      {
+        "name": "zayit-index-0023.zst",
+        "bytes": 2164755,
+        "sha256": "81399a9a0ab119296adfa847776abde8dda64d4dfc2a24365be28431f84fc688"
+      },
+      {
+        "name": "zayit-index-0024.zst",
+        "bytes": 1854638,
+        "sha256": "00b8aed6b146f0a2d3691a5fbcbd3b24e4f498fd8caa1a64ed67599a3d4d532b"
+      },
+      {
+        "name": "zayit-index-0025.zst",
+        "bytes": 1728596,
+        "sha256": "990ee6e1ea2e21d5763afa3cf403fff76e8cfb01127aa2eaa7c6acccf81c3225"
+      },
+      {
+        "name": "zayit-index-0026.zst",
+        "bytes": 242747938,
+        "sha256": "32e5df454e900c81ce7e4f6c01fb628a06f7b9e41a0bbd0f90d9a48a121bde9e"
+      },
+      {
+        "name": "zayit-index-0027.zst",
+        "bytes": 313448696,
+        "sha256": "f3b410fe571b72b0e296967c8c69eaa75ecb5eab731dc1359e5217b8fe0e7fcd"
+      },
+      {
+        "name": "zayit-index-0028.zst",
+        "bytes": 1786892,
+        "sha256": "c90ffa0be00be6f0bdf669f4d1cbf48c4cea07fb8e2c6eb45b0b028830bd89e1"
+      },
+      {
+        "name": "zayit-index-0029.zst",
+        "bytes": 7156333,
+        "sha256": "28b5d41f473dd90d65872cd7f2bc27150f5b4c92f338728fc680e7cb412e9063"
+      },
+      {
+        "name": "zayit-index-0030.zst",
+        "bytes": 3979006,
+        "sha256": "0e6823e471ea9a605239b7d156e6134b3387e0d907d27e53943bfa2cdcacfd86"
+      },
+      {
+        "name": "zayit-index-0031.zst",
+        "bytes": 1756858,
+        "sha256": "82def2094efd769841c7c6d672554fa1f71a462d479c1b43fca31ce7105d3c84"
+      },
+      {
+        "name": "zayit-index-0032.zst",
+        "bytes": 158447529,
+        "sha256": "c4357a09615e8cc1b2dde1d5b5e071f367d59a49df662c16b4e5bf261bbc67b6"
+      },
+      {
+        "name": "zayit-index-0033.zst",
+        "bytes": 171125805,
+        "sha256": "dd43b0362919908c3ca7864a6d4f5dfb5131ae353627476f98835fa2a2e76bb3"
+      },
+      {
+        "name": "zayit-index-0034.zst",
+        "bytes": 3276478,
+        "sha256": "78d2edcf0c4028fc089748ff06596bfd73d04f58a6418cf9bd5aeed4be53efbb"
+      },
+      {
+        "name": "zayit-index-0035.zst",
+        "bytes": 5907150,
+        "sha256": "d7d713a5fafb9d310ec14556c507e3057d3cea45fb30f3db1e57bc26de68a683"
+      },
+      {
+        "name": "zayit-index-0036.zst",
+        "bytes": 3134,
+        "sha256": "8ad029a21d907df4b6dbd795ad4a81cdaed8ef1fcb46e6a216d492758e28f914"
+      },
+      {
+        "name": "zayit-index-0037.zst",
+        "bytes": 20387,
+        "sha256": "db21519f51793dab979c23ee33ff60f816409e938ed31f4ae1f624d1e3a44af1"
+      },
+      {
+        "name": "zayit-index-0038.zst",
+        "bytes": 3085086,
+        "sha256": "a9e7b877d17aa2abda20b4fa0c6d36cffc2d85b49e9a6a99faabae76ddf88773"
+      },
+      {
+        "name": "zayit-index-0039.zst",
+        "bytes": 4987090,
+        "sha256": "a5c4785ffcfcc98526b6be76e0c86c9d1316f90c633d2ec584a5f7f91ea9af2b"
+      },
+      {
+        "name": "zayit-index-0040.zst",
+        "bytes": 12071,
+        "sha256": "974040bccfdb7ce765de563f6bff0feb350cbdd007c402a4dd3f1f923b5c5c01"
+      },
+      {
+        "name": "zayit-index-0041.zst",
+        "bytes": 790503,
+        "sha256": "2e3163eb3a4e4a57b359e0b94e020c60902821c9c63d0c565e654d6d049219b3"
+      },
+      {
+        "name": "zayit-index-0042.zst",
+        "bytes": 2047135,
+        "sha256": "945d23b5a092594cb7a69608848b053f61d756569c24a4814f9f85f02f1d48d1"
+      },
+      {
+        "name": "zayit-index-0043.zst",
+        "bytes": 1886739,
+        "sha256": "0a12e1b7a47e3dda7c62f0c343d1902d6cda3dcf42cf69f1616bdfaeea87a9f8"
+      },
+      {
+        "name": "zayit-index-0044.zst",
+        "bytes": 190337179,
+        "sha256": "dea50d9d6760ac12ad3b3e778061630568995904b5380219f7ab6d37ddcff99c"
+      },
+      {
+        "name": "zayit-index-0045.zst",
+        "bytes": 226064075,
+        "sha256": "9627b5774946f2fcfbdda55a77095d271c43815bf36055fb39709f1edb7311f7"
+      },
+      {
+        "name": "zayit-index-0046.zst",
+        "bytes": 1464965,
+        "sha256": "0754ab51a213d8352c60b8e7dfbfe827b308eccfba454ad501d0fbac3d7c36ed"
+      },
+      {
+        "name": "zayit-index-0047.zst",
+        "bytes": 5949904,
+        "sha256": "5c90cea1fbea59908176cbca6659f6fc3ef45cec49d97f4e125769aa81df5fd2"
+      },
+      {
+        "name": "zayit-index-0048.zst",
+        "bytes": 12094,
+        "sha256": "35e94949b38fababd0a75d1b1663d46fa7b64c7679ed0bcfde7b1a98cf39dc46"
+      },
+      {
+        "name": "zayit-index-0049.zst",
+        "bytes": 10656,
+        "sha256": "01f8b988efcea648433c5beb8a6f973173ac081d3fe1bd806a0e135d5733de2e"
+      },
+      {
+        "name": "zayit-index-0050.zst",
+        "bytes": 603597,
+        "sha256": "ad122fc92b1dcb2787a31150c70850074ec85c12dd6c0f7ae71f8301e83cdc5f"
+      },
+      {
+        "name": "zayit-index-0051.zst",
+        "bytes": 596978,
+        "sha256": "e468424d34143edd64bfe8c9397ae0f1e470a28ec8418513b5b31ce036e33030"
+      },
+      {
+        "name": "zayit-index-0052.zst",
+        "bytes": 11413,
+        "sha256": "c1e3f4666187819bdf5adb644afe7986ba8e73c4eba9fc07fcc200a941622e7c"
+      },
+      {
+        "name": "zayit-index-0053.zst",
+        "bytes": 313631,
+        "sha256": "05d9b65347b874ed3dd252e51bf29546d71268018defbb4f78fdd4be4acded21"
+      },
+      {
+        "name": "zayit-index-0054.zst",
+        "bytes": 3203236,
+        "sha256": "808169ccbf88da66ff9528cdced488d3d2297a5d34d07d49c2a416ef60f0d224"
+      },
+      {
+        "name": "zayit-index-0055.zst",
+        "bytes": 1864702,
+        "sha256": "c03e2a8b8b44c977c1f78d90c8b2e1ecb93b426946168c55cffdf33615aaaa71"
+      },
+      {
+        "name": "zayit-index-0056.zst",
+        "bytes": 227510972,
+        "sha256": "b04607b998d978405ec704d0e4306d5fc8bdd25eee368868f2a92be1dad91a57"
+      },
+      {
+        "name": "zayit-index-0057.zst",
+        "bytes": 307727623,
+        "sha256": "f9e6fd16983bd576ae7023c97ddbc44bffa70056d502e31ecb275d16f8fe9286"
+      },
+      {
+        "name": "zayit-index-0058.zst",
+        "bytes": 2386095,
+        "sha256": "b13c913fc461066f136303f7767b0ce5c059eabdcfbedafd9094602d9e14265d"
+      },
+      {
+        "name": "zayit-index-0059.zst",
+        "bytes": 6588139,
+        "sha256": "6edba781c0b37bc509a4a8b1fa911c1ab8319bdbda4b3f68130165b81ec6d048"
+      },
+      {
+        "name": "zayit-index-0060.zst",
+        "bytes": 27831,
+        "sha256": "fe198be024ff4c0d14bba3373195d146cbf24b316219910ab031e3d3df209de0"
+      },
+      {
+        "name": "zayit-index-0061.zst",
+        "bytes": 20828,
+        "sha256": "f5d490f578ad6ece5fea2a48a9568cd00043481d142fc110db8618817bdaaa8a"
+      },
+      {
+        "name": "zayit-index-0062.zst",
+        "bytes": 1401028,
+        "sha256": "d76f35d9ad13fd032af1b119d63c4a3a751ef749a26498c128601a52325fff60"
+      },
+      {
+        "name": "zayit-index-0063.zst",
+        "bytes": 1419078,
+        "sha256": "646f5a9f1657246428e72974466660eed2002960b0b7682a9a9a29136767ba70"
+      },
+      {
+        "name": "zayit-index-0064.zst",
+        "bytes": 23184,
+        "sha256": "de607f46737d6d683e389c45b0434f842d9953cf772de366338cac7b6d20b70c"
+      },
+      {
+        "name": "zayit-index-0065.zst",
+        "bytes": 513269,
+        "sha256": "df101e5286c2c190f33f7f080a6cabd35b3eab2ffec8c7c2fc06af04b4329719"
+      },
+      {
+        "name": "zayit-index-0066.zst",
+        "bytes": 20560,
+        "sha256": "509d2679c7678d9f99ca11a24258c107d06c77b699cc2f9faccd9bd2f85f5f51"
+      },
+      {
+        "name": "zayit-index-0067.zst",
+        "bytes": 20804,
+        "sha256": "4507f82a9f60b30d0f5084f11f49f2fcdffef1eeb2c063b92c6aea4f9c3b6716"
+      },
+      {
+        "name": "zayit-index-0068.zst",
+        "bytes": 3424503,
+        "sha256": "32b5f0e8b97801e46fae4878063d23b6b90fe10bdeff63af9f29ead52b1c6e88"
+      },
+      {
+        "name": "zayit-index-0069.zst",
+        "bytes": 5256985,
+        "sha256": "95d70d26b41e1998c0c8fdcdc891aaa02b562a1b8c0640b3b4846fafe24a93ec"
+      },
+      {
+        "name": "zayit-index-0070.zst",
+        "bytes": 21114,
+        "sha256": "1c0c7e0b5dace771c604552470140d351f2aba5ef3eef4577d7ae8daa9b25a98"
+      },
+      {
+        "name": "zayit-index-0071.zst",
+        "bytes": 805537,
+        "sha256": "173f7eaa929c21ab31961d37ce674aa3d1715d622aaa01c46ab8e1d5b53a8437"
+      },
+      {
+        "name": "zayit-index-0072.zst",
+        "bytes": 747,
+        "sha256": "18cf42c73a9465260defe46939f81740fa629ede886329274b34194935f167af"
+      },
+      {
+        "name": "zayit-index-0073.zst",
+        "bytes": 553,
+        "sha256": "f292c8f05541473abbbf64b7c11c887f3016b2f3ac2247253e0df96554ab2bb7"
+      }
+    ],
+    "manifestSHA256": "577176375f735af240d8a1e84f0a1ad23bf18018ae4c0f716e8acb142d8d8691",
+    "originalRestorationSHA256": "d5e41047a7d79a8ac6173aa836bc765ab7972f181050d22f73be9650373885f0",
+    "actualOriginalServicePublicationSHA256": "f195908e21aa6d2019e6c4c5d0e68ea47205cd3900ca61342423d5c961af7d6a",
+    "newExtractionPerformed": false
+  },
+  "preservedCanonicalFiles": {
+    "seforim-schema7.db.zst.part-001.download.json": {
+      "bytes": 61,
+      "inode": 4208095,
+      "mtimeNS": 1796330350647366431,
+      "ctimeNS": 1796330350647366431,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "ZAYIT-RESTORE-PROGRESS.json": {
+      "bytes": 11891,
+      "inode": 4211382,
+      "mtimeNS": 1796330476495742650,
+      "ctimeNS": 1796330476495742650,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "lexical.db": {
+      "bytes": 57122816,
+      "inode": 4237514,
+      "mtimeNS": 1796330538853726736,
+      "ctimeNS": 1796330542158391034,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "corpus-manifest.json": {
+      "bytes": 589,
+      "inode": 4191542,
+      "mtimeNS": 1796330241359724827,
+      "ctimeNS": 1796330241418094380,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "restore-original-v40.py": {
+      "bytes": 4042,
+      "inode": 4207717,
+      "mtimeNS": 1796330337260670096,
+      "ctimeNS": 1796330337260670096,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "restore-original-otzaria-parts.py": {
+      "bytes": 3490,
+      "inode": 4524424,
+      "mtimeNS": 1796331319242091624,
+      "ctimeNS": 1796331319242091624,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "seforim.db": {
+      "bytes": 4355063808,
+      "inode": 4212854,
+      "mtimeNS": 1796330448886124263,
+      "ctimeNS": 1796330453727971079,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-search-manifest.json": {
+      "bytes": 25766,
+      "inode": 4207848,
+      "mtimeNS": 1796330339697097452,
+      "ctimeNS": 1796330339723215655,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "restore-original-zayit-parts.py": {
+      "bytes": 3591,
+      "inode": 4211305,
+      "mtimeNS": 1796330401876491556,
+      "ctimeNS": 1796330401876491556,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "seforim-schema7.db.zst.part-000": {
+      "bytes": 1992294400,
+      "inode": 4207861,
+      "mtimeNS": 1796330411195421127,
+      "ctimeNS": 1796330433661931300,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "ZAYIT-PARTS-RESTORE.json": {
+      "bytes": 12079,
+      "inode": 4271319,
+      "mtimeNS": 1796330549894476076,
+      "ctimeNS": 1796330549894476076,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "decompress.stderr": {
+      "bytes": 0,
+      "inode": 4212855,
+      "mtimeNS": 1796330436740610195,
+      "ctimeNS": 1796330436740610195,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "seforim-schema7.db.zst.part-001": {
+      "bytes": 137608236,
+      "inode": 4207845,
+      "mtimeNS": 1796330350471531149,
+      "ctimeNS": 1796330351019568507,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "FULLV40-RESTORE.json": {
+      "bytes": 842,
+      "inode": 4415044,
+      "mtimeNS": 1796331006965463512,
+      "ctimeNS": 1796331006965463512,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "OTZARIA-RESTORE-PROGRESS.json": {
+      "bytes": 2691,
+      "inode": 4552878,
+      "mtimeNS": 1796331680585115572,
+      "ctimeNS": 1796331680585115572,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "OTZARIA-PARTS-RESTORE-FAILURE.json": {
+      "bytes": 328,
+      "inode": 4524466,
+      "mtimeNS": 1796331319382240817,
+      "ctimeNS": 1796331319382240817,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "seforim-schema7.db.zst.part-000.download.json": {
+      "bytes": 74,
+      "inode": 4212325,
+      "mtimeNS": 1796330411206189674,
+      "ctimeNS": 1796330411206189674,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "restore-original-otzaria-parts-r2.py": {
+      "bytes": 3594,
+      "inode": 4551994,
+      "mtimeNS": 1796331407641339268,
+      "ctimeNS": 1796331407641339268,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "CORPUS-RESTORE-PROGRESS.json": {
+      "bytes": 483,
+      "inode": 4212853,
+      "mtimeNS": 1796330436729459233,
+      "ctimeNS": 1796330436729459233,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "OTZARIA-PARTS-RESTORE.json": {
+      "bytes": 2791,
+      "inode": 4597433,
+      "mtimeNS": 1796331680585901111,
+      "ctimeNS": 1796331680585901111,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "otzaria-search-manifest.json": {
+      "bytes": 7413,
+      "inode": 4524326,
+      "mtimeNS": 1796331318992543842,
+      "ctimeNS": 1796331319110002528,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "otzaria-parts/otzaria-lexical-0007.zst": {
+      "bytes": 392762100,
+      "inode": 4567094,
+      "mtimeNS": 1796331611871914008,
+      "ctimeNS": 1796331614458590721,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "otzaria-parts/otzaria-lexical-0013.zst": {
+      "bytes": 29496006,
+      "inode": 4597393,
+      "mtimeNS": 1796331677670586687,
+      "ctimeNS": 1796331677743508432,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "otzaria-parts/otzaria-lexical-0002.zst.download.json": {
+      "bytes": 23,
+      "inode": 4566005,
+      "mtimeNS": 1796331545627838066,
+      "ctimeNS": 1796331545627838066,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "otzaria-parts/otzaria-lexical-0012.zst": {
+      "bytes": 123834554,
+      "inode": 4596198,
+      "mtimeNS": 1796331675627848127,
+      "ctimeNS": 1796331675845951531,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "otzaria-parts/otzaria-lexical-0006.zst": {
+      "bytes": 394277572,
+      "inode": 4566275,
+      "mtimeNS": 1796331581392981851,
+      "ctimeNS": 1796331584344110547,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "otzaria-parts/otzaria-lexical-0010.zst": {
+      "bytes": 393362987,
+      "inode": 4586275,
+      "mtimeNS": 1796331674106589201,
+      "ctimeNS": 1796331675177104288,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "otzaria-parts/otzaria-lexical-0004.zst": {
+      "bytes": 478203591,
+      "inode": 4553003,
+      "mtimeNS": 1796331562787626857,
+      "ctimeNS": 1796331563896880524,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "otzaria-parts/otzaria-lexical-0007.zst.download.json": {
+      "bytes": 23,
+      "inode": 4585310,
+      "mtimeNS": 1796331612030307283,
+      "ctimeNS": 1796331612030307283,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "otzaria-parts/otzaria-lexical-0005.zst": {
+      "bytes": 342562300,
+      "inode": 4566025,
+      "mtimeNS": 1796331574532670326,
+      "ctimeNS": 1796331578568560881,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "otzaria-parts/otzaria-lexical-0011.zst": {
+      "bytes": 394053768,
+      "inode": 4596168,
+      "mtimeNS": 1796331679380205247,
+      "ctimeNS": 1796331680197756386,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "otzaria-parts/otzaria-lexical-0001.zst": {
+      "bytes": 5822300,
+      "inode": 4552102,
+      "mtimeNS": 1796331411870714944,
+      "ctimeNS": 1796331412075047545,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "otzaria-parts/otzaria-lexical-0003.zst.download.json": {
+      "bytes": 23,
+      "inode": 4564808,
+      "mtimeNS": 1796331523218596893,
+      "ctimeNS": 1796331523218596893,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "otzaria-parts/otzaria-lexical-0000.zst": {
+      "bytes": 77008992,
+      "inode": 4552101,
+      "mtimeNS": 1796331437397063074,
+      "ctimeNS": 1796331438643041617,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "otzaria-parts/otzaria-lexical-0014.zst": {
+      "bytes": 491,
+      "inode": 4597396,
+      "mtimeNS": 1796331676482216513,
+      "ctimeNS": 1796331676500398574,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "otzaria-parts/otzaria-lexical-0002.zst": {
+      "bytes": 395954977,
+      "inode": 4552104,
+      "mtimeNS": 1796331545326265724,
+      "ctimeNS": 1796331549188823958,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "otzaria-parts/otzaria-lexical-0006.zst.download.json": {
+      "bytes": 23,
+      "inode": 4584597,
+      "mtimeNS": 1796331581434865863,
+      "ctimeNS": 1796331581434865863,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "otzaria-parts/otzaria-lexical-0003.zst": {
+      "bytes": 337646553,
+      "inode": 4552214,
+      "mtimeNS": 1796331522693207490,
+      "ctimeNS": 1796331533601046495,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "otzaria-parts/otzaria-lexical-0000.zst.download.json": {
+      "bytes": 23,
+      "inode": 4552867,
+      "mtimeNS": 1796331437870490559,
+      "ctimeNS": 1796331437870490559,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "otzaria-parts/otzaria-lexical-0005.zst.download.json": {
+      "bytes": 23,
+      "inode": 4582146,
+      "mtimeNS": 1796331575320267405,
+      "ctimeNS": 1796331575320267405,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "otzaria-parts/otzaria-lexical-0001.zst.download.json": {
+      "bytes": 23,
+      "inode": 4552109,
+      "mtimeNS": 1796331412059274807,
+      "ctimeNS": 1796331412059274807,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "otzaria-parts/otzaria-lexical-0004.zst.download.json": {
+      "bytes": 23,
+      "inode": 4566644,
+      "mtimeNS": 1796331562822553253,
+      "ctimeNS": 1796331562822553253,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "otzaria-parts/otzaria-lexical-0011.zst.download.json": {
+      "bytes": 23,
+      "inode": 4597427,
+      "mtimeNS": 1796331679384693189,
+      "ctimeNS": 1796331679384693189,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "otzaria-parts/otzaria-lexical-0014.zst.download.json": {
+      "bytes": 23,
+      "inode": 4597407,
+      "mtimeNS": 1796331676500052283,
+      "ctimeNS": 1796331676500052283,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "otzaria-parts/otzaria-lexical-0008.zst.download.json": {
+      "bytes": 23,
+      "inode": 4594373,
+      "mtimeNS": 1796331654646381262,
+      "ctimeNS": 1796331654646381262,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "otzaria-parts/otzaria-lexical-0010.zst.download.json": {
+      "bytes": 23,
+      "inode": 4597378,
+      "mtimeNS": 1796331674212607955,
+      "ctimeNS": 1796331674212607955,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "otzaria-parts/otzaria-lexical-0009.zst.download.json": {
+      "bytes": 23,
+      "inode": 4596189,
+      "mtimeNS": 1796331661040996171,
+      "ctimeNS": 1796331661040996171,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "otzaria-parts/otzaria-lexical-0013.zst.download.json": {
+      "bytes": 23,
+      "inode": 4597424,
+      "mtimeNS": 1796331677677957287,
+      "ctimeNS": 1796331677677957287,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "otzaria-parts/otzaria-lexical-0012.zst.download.json": {
+      "bytes": 23,
+      "inode": 4597383,
+      "mtimeNS": 1796331675635368184,
+      "ctimeNS": 1796331675635368184,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "otzaria-parts/otzaria-lexical-0008.zst": {
+      "bytes": 392408474,
+      "inode": 4584382,
+      "mtimeNS": 1796331654586696305,
+      "ctimeNS": 1796331655840184458,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "otzaria-parts/otzaria-lexical-0009.zst": {
+      "bytes": 392930681,
+      "inode": 4584804,
+      "mtimeNS": 1796331660991502344,
+      "ctimeNS": 1796331661966034392,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0024.zst.download.json": {
+      "bytes": 23,
+      "inode": 4212935,
+      "mtimeNS": 1796330438151508680,
+      "ctimeNS": 1796330438151508680,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0045.zst": {
+      "bytes": 226064075,
+      "inode": 4213322,
+      "mtimeNS": 1796330459931984753,
+      "ctimeNS": 1796330460634540589,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0051.zst": {
+      "bytes": 596978,
+      "inode": 4213385,
+      "mtimeNS": 1796330452431437999,
+      "ctimeNS": 1796330452465085802,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0042.zst.download.json": {
+      "bytes": 23,
+      "inode": 4213294,
+      "mtimeNS": 1796330450518886165,
+      "ctimeNS": 1796330450518886165,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0010.zst.download.json": {
+      "bytes": 23,
+      "inode": 4211657,
+      "mtimeNS": 1796330406184614299,
+      "ctimeNS": 1796330406184614299,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0050.zst": {
+      "bytes": 603597,
+      "inode": 4213348,
+      "mtimeNS": 1796330451923722755,
+      "ctimeNS": 1796330451927156285,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0038.zst.download.json": {
+      "bytes": 23,
+      "inode": 4213277,
+      "mtimeNS": 1796330449784541188,
+      "ctimeNS": 1796330449784541188,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0044.zst": {
+      "bytes": 190337179,
+      "inode": 4213302,
+      "mtimeNS": 1796330456357250741,
+      "ctimeNS": 1796330456643314401,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0052.zst": {
+      "bytes": 11413,
+      "inode": 4213386,
+      "mtimeNS": 1796330452378323261,
+      "ctimeNS": 1796330452422623612,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0046.zst": {
+      "bytes": 1464965,
+      "inode": 4213304,
+      "mtimeNS": 1796330450965089868,
+      "ctimeNS": 1796330450969748893,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0021.zst.download.json": {
+      "bytes": 23,
+      "inode": 4213110,
+      "mtimeNS": 1796330439081975247,
+      "ctimeNS": 1796330439081975247,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0009.zst.download.json": {
+      "bytes": 23,
+      "inode": 4211638,
+      "mtimeNS": 1796330405954700450,
+      "ctimeNS": 1796330405954700450,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0047.zst.download.json": {
+      "bytes": 23,
+      "inode": 4213325,
+      "mtimeNS": 1796330451377011184,
+      "ctimeNS": 1796330451377011184,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0015.zst.download.json": {
+      "bytes": 23,
+      "inode": 4212802,
+      "mtimeNS": 1796330435676121874,
+      "ctimeNS": 1796330435676121874,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0073.zst.download.json": {
+      "bytes": 23,
+      "inode": 4231248,
+      "mtimeNS": 1796330475986057205,
+      "ctimeNS": 1796330475986057205,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0047.zst": {
+      "bytes": 5949904,
+      "inode": 4213312,
+      "mtimeNS": 1796330451370037916,
+      "ctimeNS": 1796330451380534298,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0053.zst": {
+      "bytes": 313631,
+      "inode": 4213399,
+      "mtimeNS": 1796330452968496560,
+      "ctimeNS": 1796330452970833469,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0025.zst.download.json": {
+      "bytes": 23,
+      "inode": 4213128,
+      "mtimeNS": 1796330439145419574,
+      "ctimeNS": 1796330439145419574,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0057.zst": {
+      "bytes": 307727623,
+      "inode": 4213422,
+      "mtimeNS": 1796330476124494446,
+      "ctimeNS": 1796330476325138810,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0043.zst": {
+      "bytes": 1886739,
+      "inode": 4213299,
+      "mtimeNS": 1796330450659579150,
+      "ctimeNS": 1796330450663043096,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0043.zst.download.json": {
+      "bytes": 23,
+      "inode": 4213300,
+      "mtimeNS": 1796330450661537351,
+      "ctimeNS": 1796330450661537351,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0011.zst.download.json": {
+      "bytes": 23,
+      "inode": 4211677,
+      "mtimeNS": 1796330406576405768,
+      "ctimeNS": 1796330406576405768,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0039.zst.download.json": {
+      "bytes": 23,
+      "inode": 4213281,
+      "mtimeNS": 1796330450012036753,
+      "ctimeNS": 1796330450012036753,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0042.zst": {
+      "bytes": 2047135,
+      "inode": 4213293,
+      "mtimeNS": 1796330450516339716,
+      "ctimeNS": 1796330450520760451,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0056.zst": {
+      "bytes": 227510972,
+      "inode": 4213417,
+      "mtimeNS": 1796330462195340735,
+      "ctimeNS": 1796330462473590836,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0040.zst": {
+      "bytes": 12071,
+      "inode": 4213286,
+      "mtimeNS": 1796330450193313015,
+      "ctimeNS": 1796330450200134200,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0054.zst": {
+      "bytes": 3203236,
+      "inode": 4213405,
+      "mtimeNS": 1796330453616816205,
+      "ctimeNS": 1796330453622654268,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0068.zst": {
+      "bytes": 3424503,
+      "inode": 4213723,
+      "mtimeNS": 1796330464244069983,
+      "ctimeNS": 1796330464268940774,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0020.zst.download.json": {
+      "bytes": 23,
+      "inode": 4212931,
+      "mtimeNS": 1796330438087184939,
+      "ctimeNS": 1796330438087184939,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0046.zst.download.json": {
+      "bytes": 23,
+      "inode": 4213305,
+      "mtimeNS": 1796330450968617939,
+      "ctimeNS": 1796330450968617939,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0008.zst.download.json": {
+      "bytes": 23,
+      "inode": 4211608,
+      "mtimeNS": 1796330405633907576,
+      "ctimeNS": 1796330405633907576,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0014.zst.download.json": {
+      "bytes": 23,
+      "inode": 4212751,
+      "mtimeNS": 1796330432590242794,
+      "ctimeNS": 1796330432590242794,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0072.zst.download.json": {
+      "bytes": 23,
+      "inode": 4230863,
+      "mtimeNS": 1796330475927655194,
+      "ctimeNS": 1796330475927655194,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0069.zst": {
+      "bytes": 5256985,
+      "inode": 4213727,
+      "mtimeNS": 1796330464638758859,
+      "ctimeNS": 1796330464662304112,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0055.zst": {
+      "bytes": 1864702,
+      "inode": 4213409,
+      "mtimeNS": 1796330453595027237,
+      "ctimeNS": 1796330453600578135,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0041.zst": {
+      "bytes": 790503,
+      "inode": 4213288,
+      "mtimeNS": 1796330450280237638,
+      "ctimeNS": 1796330450284438874,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0068.zst.download.json": {
+      "bytes": 23,
+      "inode": 4213726,
+      "mtimeNS": 1796330464248396260,
+      "ctimeNS": 1796330464248396260,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0026.zst.download.json": {
+      "bytes": 23,
+      "inode": 4213257,
+      "mtimeNS": 1796330449049855127,
+      "ctimeNS": 1796330449049855127,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0026.zst": {
+      "bytes": 242747938,
+      "inode": 4213150,
+      "mtimeNS": 1796330449045774016,
+      "ctimeNS": 1796330449574687313,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0032.zst": {
+      "bytes": 158447529,
+      "inode": 4213197,
+      "mtimeNS": 1796330447751140221,
+      "ctimeNS": 1796330447958845020,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0040.zst.download.json": {
+      "bytes": 23,
+      "inode": 4213287,
+      "mtimeNS": 1796330450199501286,
+      "ctimeNS": 1796330450199501286,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0012.zst.download.json": {
+      "bytes": 23,
+      "inode": 4211718,
+      "mtimeNS": 1796330407085352757,
+      "ctimeNS": 1796330407085352757,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0033.zst": {
+      "bytes": 171125805,
+      "inode": 4213198,
+      "mtimeNS": 1796330447954012119,
+      "ctimeNS": 1796330448142587441,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0027.zst": {
+      "bytes": 313448696,
+      "inode": 4213149,
+      "mtimeNS": 1796330449851804877,
+      "ctimeNS": 1796330450222972873,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0019.zst": {
+      "bytes": 237096,
+      "inode": 4212817,
+      "mtimeNS": 1796330436631161107,
+      "ctimeNS": 1796330436741262318,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0031.zst": {
+      "bytes": 1756858,
+      "inode": 4213172,
+      "mtimeNS": 1796330440573254253,
+      "ctimeNS": 1796330440578415277,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0025.zst": {
+      "bytes": 1728596,
+      "inode": 4213127,
+      "mtimeNS": 1796330439142347751,
+      "ctimeNS": 1796330439148375439,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0023.zst.download.json": {
+      "bytes": 23,
+      "inode": 4212934,
+      "mtimeNS": 1796330438157775326,
+      "ctimeNS": 1796330438157775326,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0045.zst.download.json": {
+      "bytes": 23,
+      "inode": 4213644,
+      "mtimeNS": 1796330459935657741,
+      "ctimeNS": 1796330459935657741,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0059.zst.download.json": {
+      "bytes": 23,
+      "inode": 4213651,
+      "mtimeNS": 1796330460613397869,
+      "ctimeNS": 1796330460613397869,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0017.zst.download.json": {
+      "bytes": 23,
+      "inode": 4212792,
+      "mtimeNS": 1796330435291958462,
+      "ctimeNS": 1796330435291958462,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0071.zst.download.json": {
+      "bytes": 23,
+      "inode": 4213756,
+      "mtimeNS": 1796330466687472024,
+      "ctimeNS": 1796330466687472024,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0024.zst": {
+      "bytes": 1854638,
+      "inode": 4212930,
+      "mtimeNS": 1796330438146499239,
+      "ctimeNS": 1796330438155289334,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0030.zst": {
+      "bytes": 3979006,
+      "inode": 4213174,
+      "mtimeNS": 1796330440830100802,
+      "ctimeNS": 1796330440835843866,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0018.zst": {
+      "bytes": 485920,
+      "inode": 4212807,
+      "mtimeNS": 1796330435918316972,
+      "ctimeNS": 1796330435997062164,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0034.zst": {
+      "bytes": 3276478,
+      "inode": 4213249,
+      "mtimeNS": 1796330448629723629,
+      "ctimeNS": 1796330448650480726,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0020.zst": {
+      "bytes": 27042004,
+      "inode": 4212908,
+      "mtimeNS": 1796330438076901141,
+      "ctimeNS": 1796330438153021509,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0027.zst.download.json": {
+      "bytes": 23,
+      "inode": 4213278,
+      "mtimeNS": 1796330449857515400,
+      "ctimeNS": 1796330449857515400,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0008.zst": {
+      "bytes": 2426471,
+      "inode": 4211588,
+      "mtimeNS": 1796330405631444959,
+      "ctimeNS": 1796330405636290276,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0069.zst.download.json": {
+      "bytes": 23,
+      "inode": 4213728,
+      "mtimeNS": 1796330464657087005,
+      "ctimeNS": 1796330464657087005,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0041.zst.download.json": {
+      "bytes": 23,
+      "inode": 4213289,
+      "mtimeNS": 1796330450283071462,
+      "ctimeNS": 1796330450283071462,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0013.zst.download.json": {
+      "bytes": 23,
+      "inode": 4211760,
+      "mtimeNS": 1796330407674267477,
+      "ctimeNS": 1796330407674267477,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0009.zst": {
+      "bytes": 3255107,
+      "inode": 4211617,
+      "mtimeNS": 1796330405950867588,
+      "ctimeNS": 1796330405957560899,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0021.zst": {
+      "bytes": 33817410,
+      "inode": 4212909,
+      "mtimeNS": 1796330438971031580,
+      "ctimeNS": 1796330439131117956,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0035.zst": {
+      "bytes": 5907150,
+      "inode": 4213255,
+      "mtimeNS": 1796330448941253035,
+      "ctimeNS": 1796330448959872014,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0023.zst": {
+      "bytes": 2164755,
+      "inode": 4212929,
+      "mtimeNS": 1796330438123059568,
+      "ctimeNS": 1796330438163839097,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0037.zst": {
+      "bytes": 20387,
+      "inode": 4213271,
+      "mtimeNS": 1796330449425706316,
+      "ctimeNS": 1796330449431117297,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0022.zst.download.json": {
+      "bytes": 23,
+      "inode": 4212915,
+      "mtimeNS": 1796330437408044107,
+      "ctimeNS": 1796330437408044107,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0044.zst.download.json": {
+      "bytes": 23,
+      "inode": 4213502,
+      "mtimeNS": 1796330456362600265,
+      "ctimeNS": 1796330456362600265,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0016.zst.download.json": {
+      "bytes": 74,
+      "inode": 4212803,
+      "mtimeNS": 1796330435683407932,
+      "ctimeNS": 1796330435683407932,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0058.zst.download.json": {
+      "bytes": 23,
+      "inode": 4213641,
+      "mtimeNS": 1796330459259951647,
+      "ctimeNS": 1796330459259951647,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0070.zst.download.json": {
+      "bytes": 23,
+      "inode": 4213747,
+      "mtimeNS": 1796330466514104067,
+      "ctimeNS": 1796330466514104067,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0036.zst": {
+      "bytes": 3134,
+      "inode": 4213267,
+      "mtimeNS": 1796330449075950497,
+      "ctimeNS": 1796330449079223861,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0022.zst": {
+      "bytes": 349720,
+      "inode": 4212910,
+      "mtimeNS": 1796330437399686344,
+      "ctimeNS": 1796330437415763540,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0003.zst.download.json": {
+      "bytes": 23,
+      "inode": 4212810,
+      "mtimeNS": 1796330436038684065,
+      "ctimeNS": 1796330436038684065,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0007.zst": {
+      "bytes": 21223,
+      "inode": 4211575,
+      "mtimeNS": 1796330405156636479,
+      "ctimeNS": 1796330405162246543,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0013.zst": {
+      "bytes": 1806770,
+      "inode": 4211737,
+      "mtimeNS": 1796330407671672527,
+      "ctimeNS": 1796330407676276804,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0065.zst.download.json": {
+      "bytes": 23,
+      "inode": 4213718,
+      "mtimeNS": 1796330462811761487,
+      "ctimeNS": 1796330462811761487,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0037.zst.download.json": {
+      "bytes": 23,
+      "inode": 4213272,
+      "mtimeNS": 1796330449430800007,
+      "ctimeNS": 1796330449430800007,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0012.zst": {
+      "bytes": 4885681,
+      "inode": 4211691,
+      "mtimeNS": 1796330407082207684,
+      "ctimeNS": 1796330407089670867,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0006.zst": {
+      "bytes": 12497,
+      "inode": 4211473,
+      "mtimeNS": 1796330403804476629,
+      "ctimeNS": 1796330403847342775,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0051.zst.download.json": {
+      "bytes": 23,
+      "inode": 4213390,
+      "mtimeNS": 1796330452463966972,
+      "ctimeNS": 1796330452463966972,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0038.zst": {
+      "bytes": 3085086,
+      "inode": 4213276,
+      "mtimeNS": 1796330449781513573,
+      "ctimeNS": 1796330449787987218,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0010.zst": {
+      "bytes": 13357,
+      "inode": 4211656,
+      "mtimeNS": 1796330406180021481,
+      "ctimeNS": 1796330406185506462,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0004.zst": {
+      "bytes": 1975402,
+      "inode": 4211421,
+      "mtimeNS": 1796330403058861813,
+      "ctimeNS": 1796330403062622133,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0048.zst.download.json": {
+      "bytes": 23,
+      "inode": 4213327,
+      "mtimeNS": 1796330451418435003,
+      "ctimeNS": 1796330451418435003,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0006.zst.download.json": {
+      "bytes": 23,
+      "inode": 4211476,
+      "mtimeNS": 1796330403846840027,
+      "ctimeNS": 1796330403846840027,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0060.zst.download.json": {
+      "bytes": 23,
+      "inode": 4213654,
+      "mtimeNS": 1796330461088341890,
+      "ctimeNS": 1796330461088341890,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0032.zst.download.json": {
+      "bytes": 23,
+      "inode": 4213231,
+      "mtimeNS": 1796330447760789314,
+      "ctimeNS": 1796330447760789314,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0054.zst.download.json": {
+      "bytes": 23,
+      "inode": 4213412,
+      "mtimeNS": 1796330453619742362,
+      "ctimeNS": 1796330453619742362,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0005.zst": {
+      "bytes": 7124693,
+      "inode": 4211449,
+      "mtimeNS": 1796330404034022436,
+      "ctimeNS": 1796330404117005989,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0011.zst": {
+      "bytes": 672504,
+      "inode": 4211674,
+      "mtimeNS": 1796330406549199692,
+      "ctimeNS": 1796330406578127179,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0039.zst": {
+      "bytes": 4987090,
+      "inode": 4213279,
+      "mtimeNS": 1796330450005375858,
+      "ctimeNS": 1796330450016086322,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0002.zst.download.json": {
+      "bytes": 23,
+      "inode": 4212775,
+      "mtimeNS": 1796330433442755373,
+      "ctimeNS": 1796330433442755373,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0015.zst": {
+      "bytes": 231196004,
+      "inode": 4212020,
+      "mtimeNS": 1796330435665491826,
+      "ctimeNS": 1796330436757829012,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0001.zst": {
+      "bytes": 1814435,
+      "inode": 4211331,
+      "mtimeNS": 1796330402448491624,
+      "ctimeNS": 1796330402453740439,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0029.zst": {
+      "bytes": 7156333,
+      "inode": 4213157,
+      "mtimeNS": 1796330439971125911,
+      "ctimeNS": 1796330439993290752,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0064.zst.download.json": {
+      "bytes": 23,
+      "inode": 4213701,
+      "mtimeNS": 1796330461981899956,
+      "ctimeNS": 1796330461981899956,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0036.zst.download.json": {
+      "bytes": 23,
+      "inode": 4213268,
+      "mtimeNS": 1796330449078692988,
+      "ctimeNS": 1796330449078692988,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0028.zst": {
+      "bytes": 1786892,
+      "inode": 4213152,
+      "mtimeNS": 1796330439744483051,
+      "ctimeNS": 1796330439763414237,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0050.zst.download.json": {
+      "bytes": 23,
+      "inode": 4213353,
+      "mtimeNS": 1796330451926145705,
+      "ctimeNS": 1796330451926145705,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0000.zst": {
+      "bytes": 3104199,
+      "inode": 4211336,
+      "mtimeNS": 1796330402764406516,
+      "ctimeNS": 1796330402768546669,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0014.zst": {
+      "bytes": 182939927,
+      "inode": 4211757,
+      "mtimeNS": 1796330432544828364,
+      "ctimeNS": 1796330433114674315,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0002.zst": {
+      "bytes": 294292080,
+      "inode": 4211332,
+      "mtimeNS": 1796330433416105797,
+      "ctimeNS": 1796330434181711045,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0016.zst": {
+      "bytes": 4086300,
+      "inode": 4212796,
+      "mtimeNS": 1796330435674276838,
+      "ctimeNS": 1796330435705030401,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0007.zst.download.json": {
+      "bytes": 23,
+      "inode": 4211576,
+      "mtimeNS": 1796330405161561587,
+      "ctimeNS": 1796330405161561587,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0049.zst.download.json": {
+      "bytes": 23,
+      "inode": 4213355,
+      "mtimeNS": 1796330451931030356,
+      "ctimeNS": 1796330451931030356,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0061.zst.download.json": {
+      "bytes": 23,
+      "inode": 4213663,
+      "mtimeNS": 1796330461417190154,
+      "ctimeNS": 1796330461417190154,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0033.zst.download.json": {
+      "bytes": 23,
+      "inode": 4213241,
+      "mtimeNS": 1796330447956010904,
+      "ctimeNS": 1796330447956010904,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0055.zst.download.json": {
+      "bytes": 23,
+      "inode": 4213411,
+      "mtimeNS": 1796330453597668894,
+      "ctimeNS": 1796330453597668894,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0017.zst": {
+      "bytes": 5840753,
+      "inode": 4212789,
+      "mtimeNS": 1796330435283284449,
+      "ctimeNS": 1796330435297716276,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0003.zst": {
+      "bytes": 436703806,
+      "inode": 4211334,
+      "mtimeNS": 1796330436035441660,
+      "ctimeNS": 1796330437054582718,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0058.zst": {
+      "bytes": 2386095,
+      "inode": 4213630,
+      "mtimeNS": 1796330459033824869,
+      "ctimeNS": 1796330459269209574,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0064.zst": {
+      "bytes": 23184,
+      "inode": 4213698,
+      "mtimeNS": 1796330461977430887,
+      "ctimeNS": 1796330461982053663,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0001.zst.download.json": {
+      "bytes": 23,
+      "inode": 4211333,
+      "mtimeNS": 1796330402452271027,
+      "ctimeNS": 1796330402452271027,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0070.zst": {
+      "bytes": 21114,
+      "inode": 4213729,
+      "mtimeNS": 1796330465546344626,
+      "ctimeNS": 1796330466514465274,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0029.zst.download.json": {
+      "bytes": 23,
+      "inode": 4213158,
+      "mtimeNS": 1796330439974716149,
+      "ctimeNS": 1796330439974716149,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0067.zst.download.json": {
+      "bytes": 23,
+      "inode": 4213724,
+      "mtimeNS": 1796330463384198345,
+      "ctimeNS": 1796330463384198345,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0035.zst.download.json": {
+      "bytes": 23,
+      "inode": 4213256,
+      "mtimeNS": 1796330448950202588,
+      "ctimeNS": 1796330448950202588,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0071.zst": {
+      "bytes": 805537,
+      "inode": 4213730,
+      "mtimeNS": 1796330466587296320,
+      "ctimeNS": 1796330467370709507,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0065.zst": {
+      "bytes": 513269,
+      "inode": 4213710,
+      "mtimeNS": 1796330462807346627,
+      "ctimeNS": 1796330462886340360,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0059.zst": {
+      "bytes": 6588139,
+      "inode": 4213647,
+      "mtimeNS": 1796330460604948648,
+      "ctimeNS": 1796330460624160416,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0053.zst.download.json": {
+      "bytes": 23,
+      "inode": 4213404,
+      "mtimeNS": 1796330452970366596,
+      "ctimeNS": 1796330452970366596,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0073.zst": {
+      "bytes": 553,
+      "inode": 4231225,
+      "mtimeNS": 1796330475984082379,
+      "ctimeNS": 1796330475986300621,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0067.zst": {
+      "bytes": 20804,
+      "inode": 4213722,
+      "mtimeNS": 1796330463267579489,
+      "ctimeNS": 1796330463385435132,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0004.zst.download.json": {
+      "bytes": 23,
+      "inode": 4211432,
+      "mtimeNS": 1796330403060741515,
+      "ctimeNS": 1796330403060741515,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0062.zst.download.json": {
+      "bytes": 23,
+      "inode": 4213679,
+      "mtimeNS": 1796330461570925469,
+      "ctimeNS": 1796330461570925469,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0030.zst.download.json": {
+      "bytes": 23,
+      "inode": 4213196,
+      "mtimeNS": 1796330440832694335,
+      "ctimeNS": 1796330440832694335,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0018.zst.download.json": {
+      "bytes": 23,
+      "inode": 4212809,
+      "mtimeNS": 1796330435995124171,
+      "ctimeNS": 1796330435995124171,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0056.zst.download.json": {
+      "bytes": 23,
+      "inode": 4213708,
+      "mtimeNS": 1796330462197482894,
+      "ctimeNS": 1796330462197482894,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0066.zst": {
+      "bytes": 20560,
+      "inode": 4213712,
+      "mtimeNS": 1796330462635822873,
+      "ctimeNS": 1796330462645211008,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0072.zst": {
+      "bytes": 747,
+      "inode": 4230837,
+      "mtimeNS": 1796330475924085831,
+      "ctimeNS": 1796330475928918565,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0000.zst.download.json": {
+      "bytes": 23,
+      "inode": 4211381,
+      "mtimeNS": 1796330402766428967,
+      "ctimeNS": 1796330402766428967,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0062.zst": {
+      "bytes": 1401028,
+      "inode": 4213678,
+      "mtimeNS": 1796330461568693351,
+      "ctimeNS": 1796330461573341627,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0066.zst.download.json": {
+      "bytes": 23,
+      "inode": 4213714,
+      "mtimeNS": 1796330462644651676,
+      "ctimeNS": 1796330462644651676,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0028.zst.download.json": {
+      "bytes": 23,
+      "inode": 4213155,
+      "mtimeNS": 1796330439756778343,
+      "ctimeNS": 1796330439756778343,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0034.zst.download.json": {
+      "bytes": 23,
+      "inode": 4213250,
+      "mtimeNS": 1796330448632026413,
+      "ctimeNS": 1796330448632026413,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0063.zst": {
+      "bytes": 1419078,
+      "inode": 4213696,
+      "mtimeNS": 1796330461969618372,
+      "ctimeNS": 1796330461981183833,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0052.zst.download.json": {
+      "bytes": 23,
+      "inode": 4213389,
+      "mtimeNS": 1796330452422437862,
+      "ctimeNS": 1796330452422437862,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0061.zst": {
+      "bytes": 20828,
+      "inode": 4213662,
+      "mtimeNS": 1796330461414053414,
+      "ctimeNS": 1796330461417837818,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0049.zst": {
+      "bytes": 10656,
+      "inode": 4213354,
+      "mtimeNS": 1796330451928922529,
+      "ctimeNS": 1796330451931208313,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0005.zst.download.json": {
+      "bytes": 23,
+      "inode": 4211490,
+      "mtimeNS": 1796330404089876289,
+      "ctimeNS": 1796330404089876289,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0063.zst.download.json": {
+      "bytes": 23,
+      "inode": 4213699,
+      "mtimeNS": 1796330461975589685,
+      "ctimeNS": 1796330461975589685,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0031.zst.download.json": {
+      "bytes": 23,
+      "inode": 4213173,
+      "mtimeNS": 1796330440576325701,
+      "ctimeNS": 1796330440576325701,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0057.zst.download.json": {
+      "bytes": 23,
+      "inode": 4232114,
+      "mtimeNS": 1796330476141065765,
+      "ctimeNS": 1796330476141065765,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0019.zst.download.json": {
+      "bytes": 23,
+      "inode": 4212852,
+      "mtimeNS": 1796330436713038330,
+      "ctimeNS": 1796330436713038330,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0048.zst": {
+      "bytes": 12094,
+      "inode": 4213326,
+      "mtimeNS": 1796330451415290639,
+      "ctimeNS": 1796330451418672419,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "zayit-parts/zayit-index-0060.zst": {
+      "bytes": 27831,
+      "inode": 4213653,
+      "mtimeNS": 1796330461084643444,
+      "ctimeNS": 1796330461088697930,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    }
+  },
+  "preservedManagedFiles": {
+    "Otzaria/seforim.db": {
+      "bytes": 4355063808,
+      "inode": 15021162,
+      "mtimeNS": 1796330448886124263,
+      "ctimeNS": 1796493930771186699,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "Otzaria/seforim-installation.json": {
+      "bytes": 1719,
+      "inode": 15022137,
+      "mtimeNS": 1796493929856925315,
+      "ctimeNS": 1796493930771110158,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "Otzaria/Zayit/zayit-installation.json": {
+      "bytes": 25766,
+      "inode": 15022136,
+      "mtimeNS": 1796493929856258734,
+      "ctimeNS": 1796493930770133870,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "Otzaria/SearchResources/lexical.db": {
+      "bytes": 57122816,
+      "inode": 15021175,
+      "mtimeNS": 1796330538853726736,
+      "ctimeNS": 1796493890213754005,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "Otzaria/.locks/otzaria-search-mutation-production.lock": {
+      "bytes": 0,
+      "inode": 15022321,
+      "mtimeNS": 1796493931609550738,
+      "ctimeNS": 1796493931609550738,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "Otzaria/.locks/otzaria-external-selection-v1.lock": {
+      "bytes": 0,
+      "inode": 15022316,
+      "mtimeNS": 1796493931593281881,
+      "ctimeNS": 1796493931593281881,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "Otzaria/.locks/database-mutation-production.lock": {
+      "bytes": 0,
+      "inode": 15022130,
+      "mtimeNS": 1796493929836583015,
+      "ctimeNS": 1796493929836583015,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "Otzaria/.locks/migration-production.lock": {
+      "bytes": 0,
+      "inode": 15022129,
+      "mtimeNS": 1796493929836499432,
+      "ctimeNS": 1796493929836499432,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "Otzaria/.locks/zayit-search-mutation-production.lock": {
+      "bytes": 0,
+      "inode": 15022131,
+      "mtimeNS": 1796493929836646848,
+      "ctimeNS": 1796493929836646848,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "Otzaria/.locks/lexical-db-mutation.lock": {
+      "bytes": 0,
+      "inode": 15022132,
+      "mtimeNS": 1796493929836708306,
+      "ctimeNS": 1796493929836708306,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    },
+    "ChavrusaTextState/Otzaria/external-database-selection-v1.json": {
+      "bytes": 63,
+      "inode": 15022320,
+      "mtimeNS": 1796493931599388984,
+      "ctimeNS": 1796493931599532233,
+      "nlink": 1,
+      "uid": 501,
+      "mode": 33188
+    }
+  },
+  "originalSafeguards": {
+    "macStorageSHA256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+    "pressureModuleSHA256": "565313b2f060b9babb3b12528442630b5a887da15b1304d6a50d13617fb1ca1c",
+    "pins": false,
+    "activeTargets": false,
+    "activeLeaseCount": 1,
+    "processInventorySHA256": "b24bbf5a8beace2faaecfd16be91b1151fb09b6683bf3ed0abf52d43ba532023",
+    "openFileInventorySHA256": "2418565714fd869926e2eec84b1535178e36dba07f61eef61253f7ef3881eb30",
+    "noFollowInventory": true
+  },
+  "retirementAuthority": "Explicit release-owner instruction for only two completed owned recreatable Zayit validation indexes; preserve source/DB/lexical/parts/evidence",
+  "ownerLock": "/Users/m1/builds/otz-integration-retirement-82e3b3e5/validation-retirement-owner.lock",
+  "ownerLockMechanism": "Nonblocking OS flock for explicitly authorized manual non-queue validation retirement",
+  "automaticQueueApplicable": false,
+  "retentionHoldObserved": false,
+  "symlinkSafeRemovalAvailable": true,
+  "deletedPaths": [],
+  "freeBytes": 11393249280
+}
