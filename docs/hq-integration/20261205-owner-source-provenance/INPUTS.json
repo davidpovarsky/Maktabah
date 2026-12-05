@@ -1,0 +1,24 @@
+{
+  "source": "4a0db382b456a682131f24ac9856e3ea68dafa9e",
+  "reviewInputs": {
+    "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json": {
+      "bytes": 100543,
+      "sha256": "08359e31e0b30bc3b8a4d23e0717c452160c56ef48f7b78f6f780bbc7d25b436"
+    },
+    "docs/hq-integration/20261205-original-source-binding/PROJECT-REVIEW.json": {
+      "bytes": 99790,
+      "sha256": "3b6997cd999739afb7c8ed495980c645cbc159369b935c11293fbe91814badfb"
+    },
+    "docs/hq-integration/20261205-original-source-binding/REVIEW.json": {
+      "bytes": 193902,
+      "sha256": "26804da29ef3bdd325cdb90e2d0830c0db1e177e15351d52a8a4c6f3f5ab3fa6"
+    },
+    "docs/hq-integration/20261205-original-source-binding/STATUS.json": {
+      "bytes": 2416,
+      "sha256": "dbe7f01dc37ffd8105d3492eeb6cd7276caa624a75793cc1e086e12344c6193f"
+    }
+  },
+  "originalGuardSHA256": "9733798a242382f59da99cb999a169e2c69c59010b336742e9a8fa151e837676",
+  "publicIdentityFingerprint": "b0f0fa39ad1b59595699cd7eaef340a17567c9ff8dbe1408c2372c2a5866818b",
+  "sourceHistoryNote": "Current checkout is shallow at older integration boundary; inherited origins were traversed from independent immutable8b source ancestry and each observed commit blob was checked. Current upstream identity is observed ls-remote then exact fetched commit."
+}

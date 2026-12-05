@@ -1,0 +1,86 @@
+{
+  "sourceCommit": "5a207a7daabf9fe69b1fa9fc657f30819540d450",
+  "status": "FULL_V40_ORIGINAL_SERVICE_PASS",
+  "files": {
+    "RESULT.json": {
+      "bytes": 44477,
+      "sha256": "0112f84a838fe287b67386e4a486d467aac95d401023489e48eef909c0a645d0"
+    },
+    "COMPILE-RESULT.json": {
+      "bytes": 29658,
+      "sha256": "4a60b733d291959b517d2f00c28452cc53c02e6616f9193cc230a9df93690e01"
+    },
+    "PUBLICATION.json": {
+      "bytes": 2250,
+      "sha256": "f195908e21aa6d2019e6c4c5d0e68ea47205cd3900ca61342423d5c961af7d6a"
+    },
+    "FRESH-PROCESS.json": {
+      "bytes": 321,
+      "sha256": "29bc8b67484c0bdd559ff388d1fde5dac4576d69cd783e38900c3c66a978b604"
+    },
+    "MANAGED-PATHS.json": {
+      "bytes": 875,
+      "sha256": "dd1341516f6ecc1d957adaa99e088657edee959c404df17b1d563a76672a7e3e"
+    },
+    "INPUTS.json": {
+      "bytes": 7908,
+      "sha256": "0e13d43ae3d80006cc47c104d833d9020edb9ce519440d0020a99d81f7f34432"
+    },
+    "SOURCE-CLOSURE.json": {
+      "bytes": 2628,
+      "sha256": "c11f9f54afebe53a4976077fc6beebab5989529c1d3e1be716a5b11a30ed0357"
+    },
+    "TRANSFER.json": {
+      "bytes": 491,
+      "sha256": "b00c086f6a587a1a3b86375fa9032185fde8527f51a7f1d038941a346edfc597"
+    },
+    "RUNTIME-ADMISSION.json": {
+      "bytes": 1636,
+      "sha256": "1b087e341674049233d15965568d4d3e6dfb066e2ac40a0101c04ed92f7aed2e"
+    },
+    "CAPACITY-PROBE.json": {
+      "bytes": 1565,
+      "sha256": "0f1f13b3550891298117051f21b678ca1d784e3c511c1168462037eedd1f55c5"
+    },
+    "RETENTION.json": {
+      "bytes": 13627,
+      "sha256": "5a5df06ad78c888ca0da372fc6143ae8aa16ed00e0c1879a21cf5e5b9c9fc04c"
+    },
+    "SUPERVISOR.json": {
+      "bytes": 320,
+      "sha256": "90a17e2f04f903d3a37126ef722c904eaecf652a5fe5901054df7e994fc7a85e"
+    },
+    "REUSED-BACKGROUND.json": {
+      "bytes": 14632,
+      "sha256": "a916b4f0c38a70edd550a391099e478e0c2797b2d9bef9e0051d5ad9506a5c40"
+    },
+    "full-publication.log": {
+      "bytes": 1382,
+      "sha256": "e9eb93f04744716362b33c43ef7501d2a57d231f1bdecdd931cf5ed4f6ec86de"
+    },
+    "offline-fresh-process.log": {
+      "bytes": 267,
+      "sha256": "2ac65e24cbc2fd5cee8a4375e4237566f85beb3a111f45be679baf97d99bbf7c"
+    },
+    "runtime-supervisor.log": {
+      "bytes": 182,
+      "sha256": "8dcd25cc8f451435d7c3039bf4267dd95a9dcdbf31a1d103ec06decc3885977e"
+    },
+    "compile-services.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "toolchain.log": {
+      "bytes": 128,
+      "sha256": "30bb0d72a580e8e936ab32e24cab2876f82fa6b06d66fef876fe21a47e828acc"
+    },
+    "capacity-probe.log": {
+      "bytes": 231,
+      "sha256": "95b9c555b8f8dd662feb0a31e4ea99633af3a51ebdc8a4658150ee7e82f499cb"
+    }
+  },
+  "runnerSHA256": "1ceac6a80794d52f538cd6b38dd1cb3cfa1421232143bde130c645a3b2e7aff5",
+  "gateSHA256": "9fb92b6a9f77ee4a9a96e896fb8a32958b1212d5b8c52eb1dc594e4f75a373c7",
+  "runtimeRoot": "/Users/m1/validation/otz-final01-library-integration-82e3b3e5",
+  "canonicalCorpus": "/Users/m1/validation/otz-final01-corpus-v40-20261203"
+}

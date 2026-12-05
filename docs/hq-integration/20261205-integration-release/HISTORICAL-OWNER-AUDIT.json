@@ -1,0 +1,549 @@
+{
+  "at": "2026-12-05T18:50:49.256674+00:00",
+  "candidate": "4a0db382b456a682131f24ac9856e3ea68dafa9e",
+  "gateExit": 1,
+  "status": "FAILED",
+  "error": "ApprovalError: Pinned verifier did not return exit 0 and PASS",
+  "protectedPathCount": 120,
+  "violationCount": 76,
+  "warningCount": 44,
+  "violationTypes": {
+    "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION": 35,
+    "PROTECTED_NAMESPACE_POLLUTION": 4,
+    "UNAUTHORIZED_UPSTREAM_MODIFICATION": 37
+  },
+  "violations": [
+    {
+      "type": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+      "path": ".gitignore",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Modified upstream file differs from approved exception blob (actual 19cd970ee96145a5e6edf952864e823cff7b363a != expected 13e0283e18450fefd77f87532412f30be5a3124b): .gitignore"
+    },
+    {
+      "type": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+      "path": "Maktabah.xcodeproj/project.pbxproj",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Modified upstream file differs from approved exception blob (actual e3f6d34ee6aa9f4f2a39ef54bf42a3b8fcd27723 != expected 6b2aec7fd37f6614ae373e588c6e0ad928a41d42): Maktabah.xcodeproj/project.pbxproj"
+    },
+    {
+      "type": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+      "path": "Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Modified upstream file differs from approved exception blob (actual 9b7e05f911f11a8f0ddc906197fe3ec9b69346aa != expected 634774a154d4dc0e6bc75f20b09e31d4273fa001): Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+    },
+    {
+      "type": "PROTECTED_NAMESPACE_POLLUTION",
+      "path": "Source/Core/Collections/Array+Chunked.swift",
+      "status": "A",
+      "provenance": "COMMITTED",
+      "message": "New file created inside protected namespace without fork prefix (COMMITTED): Source/Core/Collections/Array+Chunked.swift. Use Source/ChavrusaText/ instead."
+    },
+    {
+      "type": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+      "path": "Source/Core/Configuration/AppConfig.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Protected upstream-owned file modified without owner approval (COMMITTED): Source/Core/Configuration/AppConfig.swift"
+    },
+    {
+      "type": "PROTECTED_NAMESPACE_POLLUTION",
+      "path": "Source/Core/Configuration/ReusableFunc+Alerts.swift",
+      "status": "A",
+      "provenance": "COMMITTED",
+      "message": "New file created inside protected namespace without fork prefix (COMMITTED): Source/Core/Configuration/ReusableFunc+Alerts.swift. Use Source/ChavrusaText/ instead."
+    },
+    {
+      "type": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+      "path": "Source/Core/Configuration/ReusableFunc.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Protected upstream-owned file modified without owner approval (COMMITTED): Source/Core/Configuration/ReusableFunc.swift"
+    },
+    {
+      "type": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+      "path": "Source/Core/Configuration/SettingsActions.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Protected upstream-owned file modified without owner approval (COMMITTED): Source/Core/Configuration/SettingsActions.swift"
+    },
+    {
+      "type": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+      "path": "Source/Core/Database/SQLiteDatabase.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Modified upstream file differs from approved exception blob (actual 7bd1fc49843361b0da4a925b4a09463440f48501 != expected 78b84bd9f41177a4a4139cd7f7ff3d46269b548c): Source/Core/Database/SQLiteDatabase.swift"
+    },
+    {
+      "type": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+      "path": "Source/Core/TextProcessing/ArabicTextRenderer.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Protected upstream-owned file modified without owner approval (COMMITTED): Source/Core/TextProcessing/ArabicTextRenderer.swift"
+    },
+    {
+      "type": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+      "path": "Source/Core/TextProcessing/ReaderStateManager.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Protected upstream-owned file modified without owner approval (COMMITTED): Source/Core/TextProcessing/ReaderStateManager.swift"
+    },
+    {
+      "type": "PROTECTED_NAMESPACE_POLLUTION",
+      "path": "Source/Core/TextProcessing/SourceTextIdentity.swift",
+      "status": "A",
+      "provenance": "COMMITTED",
+      "message": "New file created inside protected namespace without fork prefix (COMMITTED): Source/Core/TextProcessing/SourceTextIdentity.swift. Use Source/ChavrusaText/ instead."
+    },
+    {
+      "type": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+      "path": "Source/Core/TextProcessing/String+Arabic.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Protected upstream-owned file modified without owner approval (COMMITTED): Source/Core/TextProcessing/String+Arabic.swift"
+    },
+    {
+      "type": "PROTECTED_NAMESPACE_POLLUTION",
+      "path": "Source/Core/TextProcessing/String+ArabicDigits.swift",
+      "status": "A",
+      "provenance": "COMMITTED",
+      "message": "New file created inside protected namespace without fork prefix (COMMITTED): Source/Core/TextProcessing/String+ArabicDigits.swift. Use Source/ChavrusaText/ instead."
+    },
+    {
+      "type": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+      "path": "Source/Core/TextProcessing/TextViewState.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Protected upstream-owned file modified without owner approval (COMMITTED): Source/Core/TextProcessing/TextViewState.swift"
+    },
+    {
+      "type": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+      "path": "Source/Features/Annotations/Database/AnnotationRepository.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Modified upstream file differs from approved exception blob (actual a3362911b39972eeb08dc317df8f9361e200eb68 != expected bc315c39c35c6ff834a8e1abf550f72a343484c6): Source/Features/Annotations/Database/AnnotationRepository.swift"
+    },
+    {
+      "type": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+      "path": "Source/Features/Annotations/Database/AnnotationStore.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Modified upstream file differs from approved exception blob (actual 8f3445c38848c85d99d86428d0a4055ad01374d1 != expected aed9c2ab87eaa5360a19f76693b66172a34c8a86): Source/Features/Annotations/Database/AnnotationStore.swift"
+    },
+    {
+      "type": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+      "path": "Source/Features/Annotations/Database/AnnotationTreeBuilder.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Modified upstream file differs from approved exception blob (actual c7db9127d996d33afe65cb452169eb8f556e4c71 != expected 6d40f617d58f70fda0028b6469ac5a8768f142a9): Source/Features/Annotations/Database/AnnotationTreeBuilder.swift"
+    },
+    {
+      "type": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+      "path": "Source/Features/Annotations/Models/Annotation.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Protected upstream-owned file modified without owner approval (COMMITTED): Source/Features/Annotations/Models/Annotation.swift"
+    },
+    {
+      "type": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+      "path": "Source/Features/Annotations/Models/Annotation.xcstrings",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Protected upstream-owned file modified without owner approval (COMMITTED): Source/Features/Annotations/Models/Annotation.xcstrings"
+    },
+    {
+      "type": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+      "path": "Source/Features/Annotations/Models/AnnotationNode.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Protected upstream-owned file modified without owner approval (COMMITTED): Source/Features/Annotations/Models/AnnotationNode.swift"
+    },
+    {
+      "type": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+      "path": "Source/Features/Annotations/ViewModel/AnnotationTreeFilter.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Protected upstream-owned file modified without owner approval (COMMITTED): Source/Features/Annotations/ViewModel/AnnotationTreeFilter.swift"
+    },
+    {
+      "type": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+      "path": "Source/Features/Annotations/ViewModel/AnnotationViewModel.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Modified upstream file differs from approved exception blob (actual d872f253289346bce87079359ed1c7dece77ff8b != expected a003acaf45da207adb9bf51bbd7101b58cd5747b): Source/Features/Annotations/ViewModel/AnnotationViewModel.swift"
+    },
+    {
+      "type": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+      "path": "Source/Features/Annotations/iOS/AnnotationListView.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Modified upstream file differs from approved exception blob (actual aad927e8c62af4226ef51fd0ea5fd99a5df0cc31 != expected 7e236fa815c8451f9ff6d9743b5ea2a8f777e884): Source/Features/Annotations/iOS/AnnotationListView.swift"
+    },
+    {
+      "type": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+      "path": "Source/Features/Annotations/macOS/AnVC+Share.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Protected upstream-owned file modified without owner approval (COMMITTED): Source/Features/Annotations/macOS/AnVC+Share.swift"
+    },
+    {
+      "type": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationRTFExporter.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Protected upstream-owned file modified without owner approval (COMMITTED): Source/Features/Annotations/macOS/OutlineView/AnnotationRTFExporter.swift"
+    },
+    {
+      "type": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationRowHeightCalculator.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Protected upstream-owned file modified without owner approval (COMMITTED): Source/Features/Annotations/macOS/OutlineView/AnnotationRowHeightCalculator.swift"
+    },
+    {
+      "type": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationTagVC.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Protected upstream-owned file modified without owner approval (COMMITTED): Source/Features/Annotations/macOS/OutlineView/AnnotationTagVC.swift"
+    },
+    {
+      "type": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDelegate.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Protected upstream-owned file modified without owner approval (COMMITTED): Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDelegate.swift"
+    },
+    {
+      "type": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+      "path": "Source/Features/Bookmarks/Database/ResultsHandler.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Protected upstream-owned file modified without owner approval (COMMITTED): Source/Features/Bookmarks/Database/ResultsHandler.swift"
+    },
+    {
+      "type": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+      "path": "Source/Features/Bookmarks/iOS/iOSResultWriterView.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Protected upstream-owned file modified without owner approval (COMMITTED): Source/Features/Bookmarks/iOS/iOSResultWriterView.swift"
+    },
+    {
+      "type": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+      "path": "Source/Features/Bookmarks/macOS/ResultWriter.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Protected upstream-owned file modified without owner approval (COMMITTED): Source/Features/Bookmarks/macOS/ResultWriter.swift"
+    },
+    {
+      "type": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+      "path": "Source/Features/History/Database/HistoryDatabaseManager.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Protected upstream-owned file modified without owner approval (COMMITTED): Source/Features/History/Database/HistoryDatabaseManager.swift"
+    },
+    {
+      "type": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+      "path": "Source/Features/History/ViewModel/Extensions/History+Core.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Protected upstream-owned file modified without owner approval (COMMITTED): Source/Features/History/ViewModel/Extensions/History+Core.swift"
+    },
+    {
+      "type": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+      "path": "Source/Features/Library/Models/CategoryData.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Modified upstream file differs from approved exception blob (actual ccdac775144ea14ec7be1787e167de1a48515f3a != expected 8d279dd7dec755cbc28016d2a141f70840b1613b): Source/Features/Library/Models/CategoryData.swift"
+    },
+    {
+      "type": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+      "path": "Source/Features/Library/ViewModel/Extensions/PaginationLibrary.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Protected upstream-owned file modified without owner approval (COMMITTED): Source/Features/Library/ViewModel/Extensions/PaginationLibrary.swift"
+    },
+    {
+      "type": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+      "path": "Source/Features/Reader/Models/OpenBookOptions.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Protected upstream-owned file modified without owner approval (COMMITTED): Source/Features/Reader/Models/OpenBookOptions.swift"
+    },
+    {
+      "type": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+      "path": "Source/Features/Reader/Models/ReaderState.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Modified upstream file differs from approved exception blob (actual 28d9192f69ff75a9ef2219415d06066503d18f84 != expected df8ac7f92f7a4cd79bf33b9196c302dc89f71c3f): Source/Features/Reader/Models/ReaderState.swift"
+    },
+    {
+      "type": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+      "path": "Source/Features/Reader/ViewModel/BookTOCViewModel.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Modified upstream file differs from approved exception blob (actual 93b4327a1b8cf22c65e369aac866894ec4678d33 != expected cefdba7518894946196c7678a8f108e9e3bc19ae): Source/Features/Reader/ViewModel/BookTOCViewModel.swift"
+    },
+    {
+      "type": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Citation.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Protected upstream-owned file modified without owner approval (COMMITTED): Source/Features/Reader/ViewModel/Extensions/Reader+Citation.swift"
+    },
+    {
+      "type": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Modified upstream file differs from approved exception blob (actual 02200f3d9a20bfb880509dafecf8e5d83b3427c9 != expected c9d99c5aadbe263cfe2ca0b14073fe8a3bcd8d14): Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift"
+    },
+    {
+      "type": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Navigation.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Modified upstream file differs from approved exception blob (actual a036a4bc9b64fab2a097b01e61d567536fc8450a != expected dff3cecf5510770a9cd0aff8c55b0040b69cf528): Source/Features/Reader/ViewModel/Extensions/Reader+Navigation.swift"
+    },
+    {
+      "type": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+iOS.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Modified upstream file differs from approved exception blob (actual 7a31128648b069bcdc0723fb4f34bfc253f34e73 != expected 1b1d4b0520eae69000ed5af4fec24b552f33ca04): Source/Features/Reader/ViewModel/Extensions/Reader+iOS.swift"
+    },
+    {
+      "type": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Protected upstream-owned file modified without owner approval (COMMITTED): Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift"
+    },
+    {
+      "type": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+      "path": "Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Modified upstream file differs from approved exception blob (actual f86231edd46cab8e210b31cf78af98559b13a572 != expected 1d7a9d8ca2c4a835ad4af684c7e2eb133450a891): Source/Features/Reader/ViewModel/ReaderViewModel.swift"
+    },
+    {
+      "type": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+      "path": "Source/Features/Reader/iOS/Toolbar/iOSBookAnnotationsView.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Modified upstream file differs from approved exception blob (actual 3f3398c3993e02b4f72d20295cac99e786460919 != expected 1c01ba601e16b4d4a05198b6d6f1fdb40dc15b28): Source/Features/Reader/iOS/Toolbar/iOSBookAnnotationsView.swift"
+    },
+    {
+      "type": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+      "path": "Source/Features/Reader/iOS/Toolbar/iOSTOCView.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Modified upstream file differs from approved exception blob (actual dbf15ba68287a4139a945ed9365c7772b78baea1 != expected 5fec784c52e0e94ef42786c62ffc8e903bd0afcb): Source/Features/Reader/iOS/Toolbar/iOSTOCView.swift"
+    },
+    {
+      "type": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+      "path": "Source/Features/Reader/iOS/ViewOptionsView.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Modified upstream file differs from approved exception blob (actual e401991c500a1986eb50b131f51fac73a91e8231 != expected 8c2588b5e415e6e1540370ed0edc62fc2623a09f): Source/Features/Reader/iOS/ViewOptionsView.swift"
+    },
+    {
+      "type": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+      "path": "Source/Features/Reader/iOS/iOSAnnotationEditorSheet.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Modified upstream file differs from approved exception blob (actual b28126300a341e908b81cb850db54b034a735a23 != expected 17253985fea692d4fcd6ea217cb2377b458de3e3): Source/Features/Reader/iOS/iOSAnnotationEditorSheet.swift"
+    },
+    {
+      "type": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+      "path": "Source/Features/Reader/iOS/iOSReaderView.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Modified upstream file differs from approved exception blob (actual fceee48da97172b13e4b822df41e17cdfb83fc4a != expected 5b83efc38d16b7aa4418a6c5bceec680887e4b1a): Source/Features/Reader/iOS/iOSReaderView.swift"
+    },
+    {
+      "type": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+      "path": "Source/Features/Reader/iOS/iOSReaderWorkspaceView.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Modified upstream file differs from approved exception blob (actual 004d37ceaf9885eb7065bb14eac193ebe8aac275 != expected 9ca7b13c718fbcaa38e4ee448ecde4460d29496e): Source/Features/Reader/iOS/iOSReaderWorkspaceView.swift"
+    },
+    {
+      "type": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+      "path": "Source/Features/Reader/macOS/IbarotTextVC.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Protected upstream-owned file modified without owner approval (COMMITTED): Source/Features/Reader/macOS/IbarotTextVC.swift"
+    },
+    {
+      "type": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+      "path": "Source/Features/Reader/macOS/Navigation.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Protected upstream-owned file modified without owner approval (COMMITTED): Source/Features/Reader/macOS/Navigation.swift"
+    },
+    {
+      "type": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+      "path": "Source/Features/Reader/macOS/SidebarVC.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Protected upstream-owned file modified without owner approval (COMMITTED): Source/Features/Reader/macOS/SidebarVC.swift"
+    },
+    {
+      "type": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+      "path": "Source/Features/Search/Models/CopyableResult.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Protected upstream-owned file modified without owner approval (COMMITTED): Source/Features/Search/Models/CopyableResult.swift"
+    },
+    {
+      "type": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+      "path": "Source/Features/Search/Models/SearchResultBuffer.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Protected upstream-owned file modified without owner approval (COMMITTED): Source/Features/Search/Models/SearchResultBuffer.swift"
+    },
+    {
+      "type": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+      "path": "Source/Features/Search/ViewModel/Extensions/Search+Execution.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Modified upstream file differs from approved exception blob (actual 1c6b30f04d90b3f883ffcfe6249de1d522d32d07 != expected e73621623ecf79e2166a9020677e2cef64ef15db): Source/Features/Search/ViewModel/Extensions/Search+Execution.swift"
+    },
+    {
+      "type": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+      "path": "Source/Features/Search/ViewModel/SearchHitResolver.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Protected upstream-owned file modified without owner approval (COMMITTED): Source/Features/Search/ViewModel/SearchHitResolver.swift"
+    },
+    {
+      "type": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+      "path": "Source/Features/Search/iOS/SearchComponents.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Modified upstream file differs from approved exception blob (actual 3c0da17d1b09adac827b35859940fcfbdc575b77 != expected 505eb9ff52842307b8b800a0cd207e151e6416bf): Source/Features/Search/iOS/SearchComponents.swift"
+    },
+    {
+      "type": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+      "path": "Source/Features/Search/iOS/SearchResultsListView.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Modified upstream file differs from approved exception blob (actual d4fa7b1a930a02047cc6b94e9a522a863166e7dd != expected f1ae6a7839ee8915b78757f8b0fe1637612b86eb): Source/Features/Search/iOS/SearchResultsListView.swift"
+    },
+    {
+      "type": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+      "path": "Source/Features/Search/iOS/iOSSearchFilterViewController.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Modified upstream file differs from approved exception blob (actual 2c50511983cfc4661f18c1575b5221e4a00f4f84 != expected 88159e1ce914ed5b081e72223d3fe85b4896c11c): Source/Features/Search/iOS/iOSSearchFilterViewController.swift"
+    },
+    {
+      "type": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+      "path": "Source/Features/Search/macOS/OptionSearchPopover.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Protected upstream-owned file modified without owner approval (COMMITTED): Source/Features/Search/macOS/OptionSearchPopover.swift"
+    },
+    {
+      "type": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+      "path": "Source/Features/Search/macOS/OptionSearchVC.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Protected upstream-owned file modified without owner approval (COMMITTED): Source/Features/Search/macOS/OptionSearchVC.swift"
+    },
+    {
+      "type": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+      "path": "Source/Features/Setting/SettingsView.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Modified upstream file differs from approved exception blob (actual 46e66a4bb39aec5c3ba8b63a0680c6ec5aab6a00 != expected 6de6dc461eb148525e001c7e2ddcf9ba3581b14c): Source/Features/Setting/SettingsView.swift"
+    },
+    {
+      "type": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+      "path": "Source/Features/Setting/SettingsViewModel.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Protected upstream-owned file modified without owner approval (COMMITTED): Source/Features/Setting/SettingsViewModel.swift"
+    },
+    {
+      "type": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+      "path": "Source/Localizable.xcstrings",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Modified upstream file differs from approved exception blob (actual 3c1da6042c181c286e80c660ccedcaab1211aaf3 != expected 61fe4e5f53a2c019dca6050e46f442399d241048): Source/Localizable.xcstrings"
+    },
+    {
+      "type": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+      "path": "Source/UI/iOS/MaktabahApp.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Modified upstream file differs from approved exception blob (actual 111bdf70a298cc2f4b0ee264f2581a21aa4ba536 != expected e31beffea5b2f693eada17c631c3223c70fccef7): Source/UI/iOS/MaktabahApp.swift"
+    },
+    {
+      "type": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+      "path": "Source/UI/iOS/Managers/UserFontManager.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Protected upstream-owned file modified without owner approval (COMMITTED): Source/UI/iOS/Managers/UserFontManager.swift"
+    },
+    {
+      "type": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+      "path": "Source/UI/iOS/Managers/iOSNavigationManager.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Modified upstream file differs from approved exception blob (actual 3a5be6b98b45fa8dd5c1a294a6c5b93729b2b648 != expected 120516355b2de96c2ba36a533bc566405db44b44): Source/UI/iOS/Managers/iOSNavigationManager.swift"
+    },
+    {
+      "type": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+      "path": "Source/UI/iOS/Managers/iOSReaderSessionManager.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Modified upstream file differs from approved exception blob (actual bbde100cf271260421a8641caf6c32b7690e92a3 != expected 4f4bd2003ec8237995198eba6bf4eb078af9d21c): Source/UI/iOS/Managers/iOSReaderSessionManager.swift"
+    },
+    {
+      "type": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+      "path": "Source/UI/iOS/Views/iOSMainView.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Modified upstream file differs from approved exception blob (actual 643e5db68386846cd3ac208f4534f98dbeffa45f != expected 752835667b8e5a7e534e9181412c39c263d0fa36): Source/UI/iOS/Views/iOSMainView.swift"
+    },
+    {
+      "type": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+      "path": "Source/UI/iOS/Wrappers/iOSIbarotTextView.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Modified upstream file differs from approved exception blob (actual 69b164ab3e38863f8ff13b3002f1a9cf2651e1b6 != expected 273d47c792eef5150c64a9342ef6d18786f36741): Source/UI/iOS/Wrappers/iOSIbarotTextView.swift"
+    },
+    {
+      "type": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+      "path": "Source/UI/macOS/Add-On View/SearchField/DSFSearchField.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Protected upstream-owned file modified without owner approval (COMMITTED): Source/UI/macOS/Add-On View/SearchField/DSFSearchField.swift"
+    },
+    {
+      "type": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+      "path": "Source/UI/macOS/AppDelegate.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Protected upstream-owned file modified without owner approval (COMMITTED): Source/UI/macOS/AppDelegate.swift"
+    },
+    {
+      "type": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+      "path": "Source/UI/macOS/TextView/IbarotTextView.swift",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Modified upstream file differs from approved exception blob (actual fd1184f06d075654c4bfb1ab0eda6bdbf71b0a1e != expected e3b24ec57d2dac598aa794fd63f22c28dd57bb82): Source/UI/macOS/TextView/IbarotTextView.swift"
+    },
+    {
+      "type": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+      "path": "Source/iOS-Info.plist",
+      "status": "M",
+      "provenance": "COMMITTED",
+      "message": "Modified upstream file differs from approved exception blob (actual 613f9583bea91a0db48dfd449b09a2d94b455d5d != expected 9fb969d36d812ccca1bf905d46cbe6b849c60792): Source/iOS-Info.plist"
+    }
+  ]
+}

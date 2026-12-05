@@ -1,0 +1,68 @@
+{
+  "status": "PASS",
+  "started": 1796496431.187181,
+  "command": [
+    "/usr/bin/sandbox-exec",
+    "-p",
+    "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation/otz-final01-library-integration-82e3b3e5/managed-corpus\") (subpath \"/Users/m1/validation/otz-final01-corpus-v40-20261203\"))",
+    "/Users/m1/validation/otz-final01-search-integration-82e3b3e5/query-filter-completion/zayit-production-queries",
+    "/Users/m1/validation/otz-final01-library-integration-82e3b3e5/managed-corpus/Otzaria/seforim.db",
+    "/Users/m1/validation/otz-final01-library-integration-82e3b3e5/managed-corpus/Otzaria/SearchResources/lexical.db",
+    "/Users/m1/validation/otz-final01-search-integration-82e3b3e5/index-owned",
+    "/Users/m1/validation/otz-final01-search-integration-82e3b3e5/query-filter-completion/attempt02/queries.json"
+  ],
+  "sourceProduct": "5a207a7daabf9fe69b1fa9fc657f30819540d450",
+  "nativeLibrarySHA256": "8d1327b63d026cd3653bc5fe448f741cc081afb1b2f9dbf4b4a3e71c2f6cd511",
+  "binary": {
+    "bytes": 45447064,
+    "sha256": "8cb1cb66242e66b1d5b5e4c424b3f3cfbc562cfa9e537e0aabcd5cfa6665e282"
+  },
+  "priorFirstTermEvidence": "93987c3ef18be0e924a6c1a14cbef93349183a82",
+  "networkDenied": true,
+  "sourceWritesDenied": true,
+  "rustRebuilt": false,
+  "indexRebuilt": false,
+  "scope": "Four-call completion of three known Hebrew terms with/without source-book filter; native component only",
+  "firstAttempt": "../VERIFIER-FAILURE.json",
+  "nativePID": 93762,
+  "runtimeExitCode": 0,
+  "sourceProjection": {
+    "stableKey": "'book:'||b.id",
+    "reference": "COALESCE(l.heRef,'')"
+  },
+  "cases": [
+    {
+      "query": "משה",
+      "mode": "unfiltered",
+      "hits": 50,
+      "total": 253590,
+      "selectedBook": 3692
+    },
+    {
+      "query": "משה",
+      "mode": "book-filtered",
+      "hits": 50,
+      "total": 157,
+      "selectedBook": 3692
+    },
+    {
+      "query": "שלום",
+      "mode": "unfiltered",
+      "hits": 50,
+      "total": 107255,
+      "selectedBook": 5990
+    },
+    {
+      "query": "שלום",
+      "mode": "book-filtered",
+      "hits": 50,
+      "total": 1276,
+      "selectedBook": 5990
+    }
+  ],
+  "caseCount": 4,
+  "sourceSQLiteLocatorsAndReferencesVerified": 200,
+  "sourceMetadataUnchanged": true,
+  "seconds": 1.3319330215454102,
+  "finished": 1796496432.519115
+}

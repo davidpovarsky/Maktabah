@@ -1,0 +1,38 @@
+{
+  "VERIFIER-FAILURE.json": {
+    "bytes": 714,
+    "sha256": "c906d3cf7594069cd49d0e1553cfa69a2316a0d4e7f32d63aeb32bc0dd5d4f48"
+  },
+  "queries.json": {
+    "bytes": 358898,
+    "sha256": "d6cea8ed3000743ea106f870b25e3776c8d1b369e24d81f6bc3bb23d17228b59"
+  },
+  "runtime.log": {
+    "bytes": 42,
+    "sha256": "3481d581fb28339eaf5179b02599855ed480ae4d7de6f89ceebaaee4fd144cd0"
+  },
+  "COMPILE.json": {
+    "bytes": 2034,
+    "sha256": "d111978ddc751eeaaa7c5433013cde84455974951d7bbc8b05594e3551248553"
+  },
+  "compile.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "ZayitProductionQueryAcceptance.swift": {
+    "bytes": 2726,
+    "sha256": "92411d63b01f6a5b2ca77a35865488dfa6bc9eeb0f398f35e063799ac0ad1024"
+  },
+  "attempt02/RESULT.json": {
+    "bytes": 2372,
+    "sha256": "8fe740e1a3f43070791a70e09ec89c8e4c070bd6a8a4460820bea1f4b7d5787f"
+  },
+  "attempt02/queries.json": {
+    "bytes": 358898,
+    "sha256": "d6cea8ed3000743ea106f870b25e3776c8d1b369e24d81f6bc3bb23d17228b59"
+  },
+  "attempt02/runtime.log": {
+    "bytes": 42,
+    "sha256": "3481d581fb28339eaf5179b02599855ed480ae4d7de6f89ceebaaee4fd144cd0"
+  }
+}

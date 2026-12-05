@@ -1,0 +1,114 @@
+{
+  "app_acceptance": false,
+  "app_build_required": true,
+  "artifacts": {
+    "ios-build-otzaria-xcframework": {
+      "architectures": {
+        "ios-arm64": [
+          "arm64"
+        ],
+        "ios-arm64_x86_64-simulator": [
+          "arm64",
+          "x86_64"
+        ]
+      },
+      "archive": "/Users/m1/builds/otz-integration-release-82e3b3e5/local-engine-artifacts/OtzariaSearchEngine.xcframework.tar",
+      "bytes": 201912320,
+      "framework_files": {
+        "Info.plist": {
+          "bytes": 1328,
+          "sha256": "5f6e991af75d377ca3c9319c7813de32f8ce9129b04ae51118bf2b1ab763b50d"
+        },
+        "ios-arm64/Headers/otzaria_search_engine.h": {
+          "bytes": 4474,
+          "sha256": "e18b589a0dbd616edb8908ed68c8fbcbb847b6501c8a879ecddcde0b6d2871de"
+        },
+        "ios-arm64/libotzaria_search_engine_ios.a": {
+          "bytes": 67836776,
+          "sha256": "eb0e0b0d526a3f6c1e75162ba559feb942b9f70ac3624500890b9546370c5eff"
+        },
+        "ios-arm64_x86_64-simulator/Headers/otzaria_search_engine.h": {
+          "bytes": 4474,
+          "sha256": "e18b589a0dbd616edb8908ed68c8fbcbb847b6501c8a879ecddcde0b6d2871de"
+        },
+        "ios-arm64_x86_64-simulator/libotzaria_search_engine_ios.a": {
+          "bytes": 134043992,
+          "sha256": "91d73acd91a7241b68ced797e90c08a12db6a0f4d8b3de17f48f7ab1f5a80542"
+        }
+      },
+      "sha256": "70f6c6d17018d70549d3bcb0b2024f14a0651de273129eafa6c0245cd2739ab5"
+    },
+    "ios-build-zayit-xcframework": {
+      "architectures": {
+        "ios-arm64": [
+          "arm64"
+        ],
+        "ios-arm64_x86_64-simulator": [
+          "arm64",
+          "x86_64"
+        ]
+      },
+      "archive": "/Users/m1/builds/otz-integration-release-82e3b3e5/local-engine-artifacts/MaktabahZayitSearch.xcframework.tar",
+      "bytes": 123811840,
+      "framework_files": {
+        "Info.plist": {
+          "bytes": 1312,
+          "sha256": "7ba1ef00316a26af92c556e8319fda3d4f5a4c58694da30da8c23e48ad7f661e"
+        },
+        "ios-arm64/Headers/maktabah_zayit_search.h": {
+          "bytes": 423,
+          "sha256": "e2708de44e7f6cb43d656b1fe7824a6febf6729a19e6a0789311930b528acbba"
+        },
+        "ios-arm64/Headers/module.modulemap": {
+          "bytes": 76,
+          "sha256": "9252228d2eb2c9da13c844c6be454ace057648d096af763d72913c7ce77d06ac"
+        },
+        "ios-arm64/libmaktabah_zayit_search.a": {
+          "bytes": 41494136,
+          "sha256": "369c58fc6fc49b484884e6fee6ae475201b5159ccd8f9605de10c87022bb64af"
+        },
+        "ios-arm64_x86_64-simulator/Headers/maktabah_zayit_search.h": {
+          "bytes": 423,
+          "sha256": "e2708de44e7f6cb43d656b1fe7824a6febf6729a19e6a0789311930b528acbba"
+        },
+        "ios-arm64_x86_64-simulator/Headers/module.modulemap": {
+          "bytes": 76,
+          "sha256": "9252228d2eb2c9da13c844c6be454ace057648d096af763d72913c7ce77d06ac"
+        },
+        "ios-arm64_x86_64-simulator/libmaktabah_zayit_search.a": {
+          "bytes": 82292400,
+          "sha256": "1bdee206184c7eb31fb0c6cf59901b22cafee0664d73717972307854943018ee"
+        }
+      },
+      "sha256": "5eaba3c468e7b14a779bc1501119da858312ca4e82264436861bec5bcc9a23b8"
+    }
+  },
+  "directory": "/Users/m1/builds/otz-integration-release-82e3b3e5/local-engine-artifacts",
+  "engine_rebuild_skipped": true,
+  "prior_app_receipt": null,
+  "review": "Scripts/CI/reviewed-local-engine-artifacts.inputs.json",
+  "review_sha256": "d9a63ce9c1be1c6a11ca88ec72eebf307cd045a95fe71331f4d117f10f409801",
+  "scope": "EXACT_ORIGINAL_MAC_ENGINE_ARTIFACTS_ONLY_NO_APP_ACCEPTANCE",
+  "source": {
+    "app_acceptance": false,
+    "current_checkout": "a8671c22eeaa54d391b95893aefa41603a6e5d1b",
+    "native_acceptance": false,
+    "original_engine_producer": "99f7927e4da72f2463417f5c2de2c4d20c6aa168",
+    "otzaria_exact_test_additions": 78,
+    "otzaria_preserved_entries": 43,
+    "physical_inputs_verified": 39,
+    "qualified_source": "95c4e64ebbeefd2bf30fc6f3eb607d48cfb35f38",
+    "zayit_original_packaged_modulemap": {
+      "identity": {
+        "blob": "d94fa286c22015ccda383be0015364073aef61ea",
+        "bytes": 76,
+        "kind": "blob",
+        "mode": "100644",
+        "sha256": "9252228d2eb2c9da13c844c6be454ace057648d096af763d72913c7ce77d06ac"
+      },
+      "path": "Vendor/ZayitSearchPort/Rust/include/module.modulemap",
+      "source": "8f52d792be1ee86bea003ccdb7e9593b7f54fb2b"
+    },
+    "zayit_preserved_entries": 18
+  }
+}

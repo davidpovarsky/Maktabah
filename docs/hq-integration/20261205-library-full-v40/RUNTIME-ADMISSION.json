@@ -1,0 +1,53 @@
+{
+  "startedAt": 1796493886.792908,
+  "freeBytes": 32741060608,
+  "sdkReservedBytes": 21474836480,
+  "expectedNewPhysicalGrowthBytes": 4702850176,
+  "logicalPeakBytes": 16984963328,
+  "copyEvidence": "CAPACITY-PROBE.json",
+  "budgetReason": "Original FileManager.copyItem of the actual 4.355GB DB and directory observed APFS copy-on-write; original extraction writes 4.109GB. Peer SDK has 20GiB reservation including Apple download/runtime and compilation.",
+  "sourceCommit": "5a207a7daabf9fe69b1fa9fc657f30819540d450",
+  "rootProductEquivalence": "Parent confirmed current363ecb9 Source/Vendor/project match95c4e64/5a207a7",
+  "corpusFiles": {
+    "seforim.db": {
+      "bytes": 4355063808,
+      "inode": 4212854,
+      "mtimeNS": 1796330448886124263,
+      "nlink": 1
+    },
+    "lexical.db": {
+      "bytes": 57122816,
+      "inode": 4237514,
+      "mtimeNS": 1796330538853726736,
+      "nlink": 1
+    },
+    "corpus-manifest.json": {
+      "bytes": 589,
+      "inode": 4191542,
+      "mtimeNS": 1796330241359724827,
+      "nlink": 1
+    },
+    "zayit-search-manifest.json": {
+      "bytes": 25766,
+      "inode": 4207848,
+      "mtimeNS": 1796330339697097452,
+      "nlink": 1
+    },
+    "FULLV40-RESTORE.json": {
+      "bytes": 842,
+      "inode": 4415044,
+      "mtimeNS": 1796331006965463512,
+      "nlink": 1
+    },
+    "ZAYIT-PARTS-RESTORE.json": {
+      "bytes": 12079,
+      "inode": 4271319,
+      "mtimeNS": 1796330549894476076,
+      "nlink": 1
+    }
+  },
+  "runtimeZstd": {
+    "path": "/opt/homebrew/opt/zstd/lib/libzstd.1.dylib",
+    "sha256": "91b46027de259efcb7c77c3fd1c482304912d501edf360d1364c9f346bc80ad7"
+  }
+}

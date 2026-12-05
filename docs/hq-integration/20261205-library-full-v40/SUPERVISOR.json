@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "started": 1796493886.830562,
+  "command": [
+    "python3",
+    "/Users/m1/validation/otz-final01-library-integration-82e3b3e5/run-full-v40.py",
+    "--run-only"
+  ],
+  "runnerPID": 66572,
+  "exit": 0,
+  "seconds": 48.14439392089844,
+  "finished": 1796493934.974957,
+  "freeBytes": 19745452032
+}

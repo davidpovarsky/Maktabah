@@ -1,0 +1,21 @@
+{
+  "startedAt": "2026-12-05T18:39:24.231785+00:00",
+  "endedAt": "2026-12-05T18:39:46.622199+00:00",
+  "attempt": 2,
+  "command": [
+    "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+    "/Users/m1/.local/bin/archive-object.py",
+    "put",
+    "--category",
+    "builds",
+    "--subpath",
+    "Maktabah/95c4e64-20261205-otzaria-original",
+    "--source",
+    "/Users/m1/builds/otz-integration-release-82e3b3e5/otzaria-native/OtzariaSearchEngine.xcframework.tar"
+  ],
+  "returncode": 0,
+  "stdout": "{\"schema\": 1, \"at\": \"2026-12-05T18:39:46.616827+00:00\", \"host\": \"b9c3396a-d75c-4700-870e-9cb7387c97ae\", \"status\": \"VERIFIED_OFFLOAD_OK\", \"source\": \"/Users/m1/builds/otz-integration-release-82e3b3e5/otzaria-native/OtzariaSearchEngine.xcframework.tar\", \"remote\": \"dev_archive_crypt:builds/Maktabah/95c4e64-20261205-otzaria-original/OtzariaSearchEngine.xcframework.tar\", \"bytes\": 201912320, \"sha256\": \"70f6c6d17018d70549d3bcb0b2024f14a0651de273129eafa6c0245cd2739ab5\", \"local_deleted\": false}\n",
+  "stderr": "2026/12/05 19:39:24 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n2026/12/05 19:39:26 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n2026/12/05 19:39:37 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n",
+  "sha256": "70f6c6d17018d70549d3bcb0b2024f14a0651de273129eafa6c0245cd2739ab5",
+  "sourceRetained": true
+}

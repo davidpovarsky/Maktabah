@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "started": 1796494730.0874612,
+  "command": [
+    "/usr/bin/sandbox-exec",
+    "-p",
+    "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation/otz-final01-library-integration-82e3b3e5/managed-corpus\") (subpath \"/Users/m1/validation/otz-final01-corpus-v40-20261203\"))",
+    "/Users/m1/validation/otz-final01-search-integration-82e3b3e5/zayit-service-native",
+    "/Users/m1/validation/otz-final01-library-integration-82e3b3e5/managed-corpus/Otzaria/seforim.db",
+    "/Users/m1/validation/otz-final01-library-integration-82e3b3e5/managed-corpus/Otzaria/SearchResources/lexical.db",
+    "/Users/m1/validation/otz-final01-search-integration-82e3b3e5/index-owned",
+    "corpus",
+    "/Users/m1/validation/otz-final01-search-integration-82e3b3e5/service.json"
+  ],
+  "scope": "original native Swift repository/C ABI/Rust on full productionv40; not application UI",
+  "networkDenied": true,
+  "sourceCorpusWritesDenied": true,
+  "nativeRebuilt": false,
+  "sourceQualificationSHA256": "b844031c23fc9060b909ba65ce6ae7ea1b4b0abbe5766181aaabf9baa935f49d",
+  "sourceSQLiteIdentitiesVerified": 150,
+  "sourceSQLiteReferencesVerified": 150,
+  "nativePID": 75979,
+  "runtimeExitCode": 0,
+  "checks": {
+    "book_filter": true,
+    "cancelled_configure_preserves_live_handle": true,
+    "cancelled_configure_throws_cancellation": true,
+    "cancelled_search_throws_cancellation": true,
+    "concurrent_callers_stable_ids": true,
+    "configured_after_open": true,
+    "failed_open_clears_configured": true,
+    "failed_open_has_no_handle": true,
+    "invalid_open_throws": true,
+    "page_0_count": true,
+    "page_0_metadata": true,
+    "page_0_unique": true,
+    "page_50_count": true,
+    "page_50_metadata": true,
+    "page_50_unique": true,
+    "page_100_count": true,
+    "page_100_metadata": true,
+    "page_100_unique": true,
+    "pagination_over_50": true,
+    "readonly_failure_closes_handle": true,
+    "readonly_failure_throws": true,
+    "readonly_search_closes_handle": true,
+    "readonly_search_preserves_ids": true,
+    "readonly_validate_closes_handle": true,
+    "recovery_preserves_ids": true,
+    "unicode_niqqud": true
+  },
+  "reportedPassed": true,
+  "pageTotals": [
+    {
+      "offset": 0,
+      "hits": 50,
+      "total": 111380
+    },
+    {
+      "offset": 50,
+      "hits": 50,
+      "total": 111380
+    },
+    {
+      "offset": 100,
+      "hits": 50,
+      "total": 111380
+    }
+  ],
+  "uniqueSourceIDs": 150,
+  "sourceManagedMetadataUnchanged": true,
+  "ownedIndexNewFiles": [
+    ".tantivy-meta.lock"
+  ],
+  "seconds": 24.767204761505127,
+  "finished": 1796494754.8546681,
+  "freeBytes": 20147851264
+}
