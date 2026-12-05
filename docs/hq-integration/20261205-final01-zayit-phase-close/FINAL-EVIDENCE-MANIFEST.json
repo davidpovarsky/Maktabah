@@ -1,0 +1,86 @@
+{
+  "ARCHIVE-CUSTODY-ATTEMPT02.json": {
+    "bytes": 1162,
+    "sha256": "efd66814f986edcfc8542b197f004951fe5f72c13b17c0540176e07aca08b89d"
+  },
+  "PRECHECK.json": {
+    "bytes": 66249,
+    "sha256": "a3d2daa81dfccd716cdee761b4c34c7a31ab1ddaf6bcf74e83ebfff59e858fdb"
+  },
+  "ORIGINAL-RESULT.json": {
+    "bytes": 42801,
+    "sha256": "6ab50df2016325490800ce2766f230f8ae5225b75d4e605c88afd6a632e62f76"
+  },
+  "ORIGINAL-ZAYIT-INDEX-METADATA.json": {
+    "bytes": 977,
+    "sha256": "1f8e3a4fff75ea2ffeca79b8e19cea6aafdc10ba9f666a9b6c45515d675d927e"
+  },
+  "RESULT.json": {
+    "bytes": 1872,
+    "sha256": "e7c07ac6b82340ae7b04ab8a502bad475b13fe4d198f76ae8496d2ed5c4235e3"
+  },
+  "PACKET.json": {
+    "bytes": 440,
+    "sha256": "48932446202602aa1698736087ad2a293ecef774e810a138cad5ba9f5cfb19b5"
+  },
+  "archive-put.stdout.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "ORIGINAL-ZAYIT-INSTALLATION.json": {
+    "bytes": 25766,
+    "sha256": "577176375f735af240d8a1e84f0a1ad23bf18018ae4c0f716e8acb142d8d8691"
+  },
+  "archive-put-attempt02.stderr.log": {
+    "bytes": 2162,
+    "sha256": "5922ec6a1f1c5c7cf492bb8ac24b436f50a5b2bb861df68e2ed801c4b65c629e"
+  },
+  "apply-final01-index-retirement.py": {
+    "bytes": 5939,
+    "sha256": "51678be83d91aab07c616007c46cc3c4afd180e24dd7f45d57c1a1e49b6bb600"
+  },
+  "inspect-old-final01-index.py": {
+    "bytes": 5376,
+    "sha256": "3337cd5c2c5da71dd8625f39f88a50e54dac09d3064ccd49877758e571dcadf9"
+  },
+  "APPLY-ADMISSION.json": {
+    "bytes": 1534,
+    "sha256": "cc19bb8b5afa0828d22e4f72a8986e95adca9675fe363d596e2a8f0998a50cce"
+  },
+  "archive-put.stderr.log": {
+    "bytes": 2268,
+    "sha256": "15ca49164cc8490b9eed1cf92a0361d5741a824482038d08beb01c53917ccaf3"
+  },
+  "OWNER-TRANSFER.json": {
+    "bytes": 1321,
+    "sha256": "75c6ef96712993f3f593782c47d5479ece8cbda6872f356a3405d4489838bf90"
+  },
+  "archive-put-attempt02.stdout.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "ARCHIVE-CUSTODY.json": {
+    "bytes": 894,
+    "sha256": "ddbbeed0b01bbca87ffc2a385a8fd6ecb4db8bdbb8fb6239a36611cb0a978d50"
+  },
+  "CUSTODY-MANIFEST.json": {
+    "bytes": 977,
+    "sha256": "3daa566ffb36fd1bb38457ccc403d586ae6a859d2f35df06909838f78419e7d7"
+  },
+  "PRESERVED-OLD-WORKSPACE-FILES.json": {
+    "bytes": 32089,
+    "sha256": "03d6deebdcb69e1c85a57e9d446f979d00b93945f58e5415ac42e3a1219c54c9"
+  },
+  "mac1-verified-custody/archive-put.stdout.log": {
+    "bytes": 516,
+    "sha256": "c6eaf71e6fdb8876094663e9616f0a98da084a21eac630c2b65baeae06329cbf"
+  },
+  "mac1-verified-custody/archive-put.stderr.log": {
+    "bytes": 526,
+    "sha256": "48f3d4fb4685300972d9b2caf2484333b1db4ea767a482e56a2947755472f28f"
+  },
+  "mac1-verified-custody/ARCHIVE-CUSTODY.json": {
+    "bytes": 1153,
+    "sha256": "066c612757624e52790be90506cde58bc1cbccc62b8432a5f4044508688f6969"
+  }
+}

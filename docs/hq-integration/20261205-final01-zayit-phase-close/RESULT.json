@@ -1,0 +1,31 @@
+{
+  "status": "COMPLETED_EXACT_FINAL01_RECREATABLE_INDEX_PHASE_CLOSE",
+  "startedUTC": "2026-12-05T20:56:14.098770+00:00",
+  "finishedUTC": "2026-12-05T20:56:14.251598+00:00",
+  "removedPaths": [
+    "/Users/m1/validation/otz-final01-library-20261203/managed-corpus/Otzaria/Zayit/zayit-search-index"
+  ],
+  "logicalBytes": 4108856448,
+  "fileCount": 74,
+  "removalSeconds": 0.12156762499944307,
+  "freeBytesBefore": 9140609024,
+  "freeBytesAfter": 13250056192,
+  "measuredVolumeFreeDelta": 4109447168,
+  "dfBefore": "Filesystem   1024-blocks      Used Available Capacity iused    ifree %iused  Mounted on\n/dev/disk2s5   482797652 423695268   8926372    98% 6366326 89263720    7%   /System/Volumes/Data\n",
+  "dfAfter": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk2s5   482797652 419682132  12939508    98% 6366254 129395080    5%   /System/Volumes/Data\n",
+  "measurementScope": "Observed whole-volume delta during concurrent fleet work, not guaranteed isolated block accounting",
+  "originalTerminalSHA256": "6ab50df2016325490800ce2766f230f8ae5225b75d4e605c88afd6a632e62f76",
+  "ownerTransferSHA256": "75c6ef96712993f3f593782c47d5479ece8cbda6872f356a3405d4489838bf90",
+  "encryptedCustodySHA256": "ec6456dda0d0a484030497ae83a67547a543f744cf896acf50f69e19f956e5da",
+  "encryptedRemote": "dev_archive_crypt:evidence/Maktabah/20261205-final01-zayit-phase-close/Otzaria-final01-old-zayit-phase-close-custody.tar.gz",
+  "encryptedReadbackStatus": "VERIFIED_OFFLOAD_OK",
+  "preservedCanonicalFilesUnchanged": true,
+  "preservedOldWorkspaceFilesUnchanged": true,
+  "preservedOldWorkspaceFiles": 143,
+  "canonicalFiles": 199,
+  "compressedZayitPartsRetained": 74,
+  "newExtraction": false,
+  "historicalAcceptanceBackfilled": false,
+  "actualCurrentIndexPresent": false,
+  "futureZayitUseRequiresOriginalRestore": true
+}

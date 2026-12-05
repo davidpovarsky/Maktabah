@@ -1,0 +1,30 @@
+{
+  "startedUTC": "2026-12-05T20:56:14.098770+00:00",
+  "target": "/Users/m1/validation/otz-final01-library-20261203/managed-corpus/Otzaria/Zayit/zayit-search-index",
+  "ownerTransferSHA256": "75c6ef96712993f3f593782c47d5479ece8cbda6872f356a3405d4489838bf90",
+  "precheckSHA256": "a3d2daa81dfccd716cdee761b4c34c7a31ab1ddaf6bcf74e83ebfff59e858fdb",
+  "archiveReadback": {
+    "schema": 1,
+    "at": "2026-12-05T20:54:35.314778+00:00",
+    "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "status": "VERIFIED_OFFLOAD_OK",
+    "source": "/Users/m1/builds/otz-integration-final01-custody-82e3b3e5/Otzaria-final01-old-zayit-phase-close-custody.tar.gz",
+    "remote": "dev_archive_crypt:evidence/Maktabah/20261205-final01-zayit-phase-close/Otzaria-final01-old-zayit-phase-close-custody.tar.gz",
+    "bytes": 30553,
+    "sha256": "ec6456dda0d0a484030497ae83a67547a543f744cf896acf50f69e19f956e5da",
+    "local_deleted": false
+  },
+  "freshOriginalGuards": "PASS",
+  "actualOwnerLock": "/Users/m1/builds/otz-integration-retirement-82e3b3e5/validation-retirement-owner.lock",
+  "inventory": [
+    4109008896,
+    1796332299828146281,
+    75,
+    "c85f63283699b4a24b10d64bd565e109c33891f761da30ada3a5b028031f814f"
+  ],
+  "freeBytesBefore": 9140609024,
+  "dfBefore": "Filesystem   1024-blocks      Used Available Capacity iused    ifree %iused  Mounted on\n/dev/disk2s5   482797652 423695268   8926372    98% 6366326 89263720    7%   /System/Volumes/Data\n",
+  "preservedOldFiles": 143,
+  "canonicalFiles": 199,
+  "symlinkSafeRemoval": true
+}
