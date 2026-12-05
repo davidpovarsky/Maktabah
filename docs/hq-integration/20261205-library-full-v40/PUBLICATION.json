@@ -1,0 +1,33 @@
+{
+  "application_ui" : false,
+  "archive_sha256" : "39a2b52129323ea53ac3629835c4721e25acff010a8fc971bf076a666a3b9587",
+  "boundary" : "Unchanged original service files; unused application\/UI entry points fail if called",
+  "database_bytes" : 4355063808,
+  "database_preparation" : "Reuse verified original canonical payload; no redundant decompression",
+  "database_sha256" : "8389709c1702753af6f0719ef1c98c09854450e48ebb05fe1f95486b26348b01",
+  "expired_admission_rejected" : true,
+  "extraction_seconds" : 40.726228952407837,
+  "full_pair_activation_failure_rollback" : true,
+  "index_artifact_identity" : "17cabb80e86ac8c2d1a3ce16a4e1457d4351709798f2b91a84120d4dd0c6c480",
+  "index_extracted_bytes" : 4108856448,
+  "index_manifest_sha256" : "577176375f735af240d8a1e84f0a1ad23bf18018ae4c0f716e8acb142d8d8691",
+  "index_parts" : 74,
+  "native_engine_open" : false,
+  "original_grouped_publication" : true,
+  "paths" : {
+    "database_manifest" : "\/Users\/m1\/validation\/otz-final01-library-integration-82e3b3e5\/managed-corpus\/Otzaria\/seforim-installation.json",
+    "index_dir" : "\/Users\/m1\/validation\/otz-final01-library-integration-82e3b3e5\/managed-corpus\/Otzaria\/Zayit\/zayit-search-index",
+    "index_manifest" : "\/Users\/m1\/validation\/otz-final01-library-integration-82e3b3e5\/managed-corpus\/Otzaria\/Zayit\/zayit-installation.json",
+    "lexical_db" : "\/Users\/m1\/validation\/otz-final01-library-integration-82e3b3e5\/managed-corpus\/Otzaria\/SearchResources\/lexical.db",
+    "seforim_db" : "\/Users\/m1\/validation\/otz-final01-library-integration-82e3b3e5\/managed-corpus\/Otzaria\/seforim.db",
+    "shared_root" : "\/Users\/m1\/validation\/otz-final01-library-integration-82e3b3e5\/managed-corpus",
+    "source_root" : "\/Users\/m1\/validation\/otz-final01-corpus-v40-20261203"
+  },
+  "previous_inodes_and_sidecars_restored" : true,
+  "quick_check" : "Reuse root restoration receipt; no duplicate full integrity scan",
+  "scope" : "full-v40 original storage\/extractor\/publication service",
+  "separate_process_pending_read_rejected" : true,
+  "signed_app_group" : false,
+  "source_manifest_sha256" : "ab51577bad2f457e24ab5f28082ba830597951ab5738a39652dec821e1dff2e3",
+  "status" : "ORIGINAL_SERVICE_PUBLICATION_PASS"
+}
