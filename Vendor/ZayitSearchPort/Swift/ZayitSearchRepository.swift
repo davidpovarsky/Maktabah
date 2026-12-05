@@ -6,8 +6,18 @@ actor ZayitSearchRepository {
     private(set) var configured = false
 
     func configure(paths: ZayitSearchDataPaths) throws {
-        try engine.open(paths: paths)
-        configured = true
+        // A cancelled replacement must not close the currently usable engine.
+        try Task.checkCancellation()
+        // The bridge closes the previous native handle before opening its replacement.
+        configured = false
+        do {
+            try engine.open(paths: paths)
+            try Task.checkCancellation()
+            configured = true
+        } catch {
+            reset()
+            throw error
+        }
     }
 
     /// Shared consumers enter only after Core acquired the original read lease.
@@ -43,9 +53,14 @@ actor ZayitSearchRepository {
         limit: Int,
         filters: ZayitSearchFilters
     ) throws -> ZayitSearchPage {
-        try engine.search(
+        try Task.checkCancellation()
+        let page = try engine.search(
             .init(query: query, near: near, limit: limit, offset: offset, filters: filters)
         )
+        // The native call is synchronous; discard its result if cancellation arrived
+        // while it was running, and avoid entering it for already-cancelled callers.
+        try Task.checkCancellation()
+        return page
     }
 }
 
