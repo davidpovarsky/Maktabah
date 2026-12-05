@@ -347,13 +347,20 @@ private extension OtzariaSearchArtifactInstaller {
                     do { _ = try engine.documentCount() }
                     catch { engine.close(); throw error }
                     engine.close()
-                    if fileManager.fileExists(atPath: previous.path) { try fileManager.removeItem(at: previous) }
-                    OtzariaTantivySearchRepository.shared.invalidate(databasePath: databasePath)
                 } catch {
                     if fileManager.fileExists(atPath: final.path) { try? fileManager.removeItem(at: final) }
                     if fileManager.fileExists(atPath: previous.path) { try? fileManager.moveItem(at: previous, to: final) }
                     throw OtzariaSearchArtifactError.activationFailed(error.localizedDescription)
                 }
+                // Activation is committed. Cleanup may remove only part of the
+                // old directory before failing; never roll back to that remainder.
+                if fileManager.fileExists(atPath: previous.path) {
+                    do { try fileManager.removeItem(at: previous) }
+                    catch {
+                        OtzariaIndexFileLogger.logError("[Installer] Previous index cleanup failed after activation; current index retained", error: error)
+                    }
+                }
+                OtzariaTantivySearchRepository.shared.invalidate(databasePath: databasePath)
             }
         }
     }

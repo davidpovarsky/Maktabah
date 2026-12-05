@@ -1,0 +1,21 @@
+{
+  "status": "SOURCE_BOUND_ORIGINAL_FILE_PUBLICATION_REGRESSION_PASS",
+  "before": {
+    "PASS": 9,
+    "FAIL": 2
+  },
+  "after": {
+    "PASS": 11,
+    "FAIL": 0
+  },
+  "productSHA256": "a6e0a9e47e9de098292b4bb6ec172c75204f2fea942424746a602667eb686edc",
+  "handoffSHA256": "6ff8dfcdba3ded74d44b8b49738419628dc8a110e86455916bc2523e6343022e",
+  "archiveBytes": 413699,
+  "archiveSHA256": "1adc9ce5a622aa4d0544cc0250a35f0ab7e550b3cbf57f74fc0d97e394963f05",
+  "rawMembers": 247,
+  "readback": "PASS",
+  "independentSourceReview": "SOURCE_CLEAR",
+  "fullAppAcceptance": false,
+  "originalNativeEngineRebuilt": false,
+  "at": "2026-12-05T23:42:44.310130+00:00"
+}

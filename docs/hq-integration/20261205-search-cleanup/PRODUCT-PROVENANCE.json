@@ -1,0 +1,73 @@
+{
+  "at": "2026-12-05T23:33:50.662290+00:00",
+  "productPath": "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactInstaller.swift",
+  "classification": "DOWNSTREAM_OWNED",
+  "upstreamRepository": "bismillah-100/Maktabah",
+  "upstreamRefs": "ref: refs/heads/main\tHEAD\n4203de5fd77beb119e5826e039be1a61325f7be0\tHEAD\n",
+  "upstreamSHA": "4203de5fd77beb119e5826e039be1a61325f7be0",
+  "upstreamSourceMatches": [],
+  "treeTruncated": false,
+  "forkHistory": [
+    {
+      "sha": "e307ddec1dca0f4cceb0dc19c56895bd9b8f09ff",
+      "message": "Integrate original checked library and search publication\n\nAdopt the original PRO-02 checked writer and Zayit publication journal\nfrom d520/e245 with the published 655b two-call Apple flock correction.\nRetain the exact original storage and source-profile contracts.\n\nOriginal native source-bound evidence: three constructed publication\ncontrols passed at 655b on Apple Swift 6.4. No test rerun, whole-App,\nproduction corpus, two-reader or device acceptance is inferred.\nCurrent 2dc App carrier and SDK pins remain unchanged.",
+      "committed": "2026-12-02T07:26:01Z",
+      "url": "https://github.com/davidpovarsky/Maktabah/commit/e307ddec1dca0f4cceb0dc19c56895bd9b8f09ff"
+    },
+    {
+      "sha": "a826e66ab2710f1d3c05342da5b39b79e8c30c44",
+      "message": "Validate explicit cold-search acquisition against exact original Core\n\nAdd execution-only optional preparation after original authorization, followed by original snapshot and readiness reassessment. Keep discovery passive and preserve the nil-hook old path. Cooperatively acquire an existing authenticated managed index through original storage owners, cache and unchanged native engine, with source/deadline checks before publication.\n\nPreserve all original 174 Core test sources byte-for-byte; add independently materialized 20 controls with explicit provider/UI doubles. Bounded read-only Apple workflow on one exact owned ref requires original-Executor baseline 11 passed/9 failed leaves with exit1, followed by candidate194 passed, no skips or missing/duplicate cases. No timeout/compiler failure/crash qualifies as baseline RED.\n\nSource-reviewed only until actual Apple evidence arrives. Original Windows job remains UNKNOWN, source equivalence unverified. App integration, real Darwin locking, d5 cold open and Native remain distinct gates. Include both local Python validation attempts and independent source reviews.",
+      "committed": "2026-11-20T15:22:04Z",
+      "url": "https://github.com/davidpovarsky/Maktabah/commit/a826e66ab2710f1d3c05342da5b39b79e8c30c44"
+    },
+    {
+      "sha": "2ba5b080aac4a3f496848693bb7f70d5d2e921c3",
+      "message": "Preserve index producers and keep exact read compatibility unqualified",
+      "committed": "2026-11-20T02:23:39Z",
+      "url": "https://github.com/davidpovarsky/Maktabah/commit/2ba5b080aac4a3f496848693bb7f70d5d2e921c3"
+    },
+    {
+      "sha": "a50b0b2bc420aba2dd9d2845edce0ef64b57ca30",
+      "message": "fix(search): preserve installer ownership and cancel active downloads [skip ci]",
+      "committed": "2026-11-18T21:28:20Z",
+      "url": "https://github.com/davidpovarsky/Maktabah/commit/a50b0b2bc420aba2dd9d2845edce0ef64b57ca30"
+    },
+    {
+      "sha": "5164772ec532f790b7b3b052c28a65be34e1ea9f",
+      "message": "fix(ci): wire new component test sources in CI and fix artifact manifest property in installer\n\n- OtzariaSearchArtifactInstaller: use artifact.manifest.artifactIdentity instead of non-existent .id\n- maktabah-batch-b-validation.yml: include BackendSessionIntegrityRepair.swift, OtzariaSearchMode.swift, and OtzariaSearchModels.swift in swiftc compilation for component tests",
+      "committed": "2026-10-27T17:25:03Z",
+      "url": "https://github.com/davidpovarsky/Maktabah/commit/5164772ec532f790b7b3b052c28a65be34e1ea9f"
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "ls-remote",
+        "--symref",
+        "https://github.com/bismillah-100/Maktabah.git",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/gh",
+        "api",
+        "repos/bismillah-100/Maktabah/git/trees/4203de5fd77beb119e5826e039be1a61325f7be0?recursive=1"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/gh",
+        "api",
+        "repos/davidpovarsky/Maktabah/commits?sha=d4595a7ed552ac662747860b52c726134eee2c48&path=Source/Otzaria/Search/Distribution/OtzariaSearchArtifactInstaller.swift&per_page=5"
+      ],
+      "exit": 0,
+      "stderr": ""
+    }
+  ]
+}
