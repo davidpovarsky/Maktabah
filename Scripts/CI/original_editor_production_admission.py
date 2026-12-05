@@ -8,7 +8,8 @@ import original_editor_saved_body_abi as saved_body_abi
 from original_editor_local_admission import (FILES_MINIAPPS_CONTRACT, restore_archive,
                                              validate_abi_adapter, validate_public_contract,
                                              ARCHIVED_APPLICATION_SCHEMA, ARCHIVED_APPLICATION_ROLES,
-                                             validate_archived_application_abi)
+                                             validate_archived_application_abi,
+                                             validate_release_debug_control_binding)
 
 INPUT_SCHEMA = 'otzaria.original-editor.production-input/1'
 ADMISSION_SCHEMA = 'otzaria.original-editor.production-admission/1'
@@ -166,12 +167,14 @@ def validate_provenance(root, config, qualification, api):
     else:
         require(observations == [] and qualification.get('device_runtime') == 'NOT_RUN',
                 'A device compiler result cannot claim physical-device execution')
+    debug_control_proof = validate_release_debug_control_binding(config, qualification, abi_before)
     return {'producer_kind': 'local-mac', 'local_execution_sha256': config['local_execution_sha256'],
             'local_receipts': config['local_receipts'], 'control_sha': config['control_sha'],
             'native_source_tree': config['native_source_tree'], 'configuration': 'Release',
             'platform': config['platform'], 'architectures': ['arm64'],
             'qualification_sha256': config['qualification_sha256'],
             'signing_team_id': config.get('signing_team_id'), 'native_stageb_qualified': False,
+            **({'debug_controller_provenance': debug_control_proof} if debug_control_proof else {}),
             **({'saved_body_abi_provenance': saved_body_proof} if saved_body_proof else {}),
             **({'archived_native_component_provenance': archived_proof} if archived_proof else {}),
             **({'public_host_contract_sha256': contract} if contract else {})}

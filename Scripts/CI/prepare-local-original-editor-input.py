@@ -230,6 +230,48 @@ def local_execution_receipt(producer_root, evidence, identity, *, donor=False):
     return path
 
 
+
+def collect_external_debug_control(producer_root, source_before, qualification, execution):
+    fields = {'control_sha', 'execution_control'}
+    config = {name: qualification[name] for name in fields if name in qualification}
+    config.update(source_sha=source_before['head_sha'], configuration='Debug',
+                  platform='iphonesimulator', abi_provenance=qualification.get('heart', {}).get('schema'))
+    proof = LOCAL['validate_debug_control_binding'](config, qualification, source_before)
+    if proof is None:
+        return {}
+    observation = config['execution_control']
+    require(execution.get('control_sha') == config['control_sha']
+            and execution.get('execution_control') == observation
+            and execution.get('execution_identity') == qualification.get('execution_identity'),
+            'Actual Debug execution and packaged qualification use different controllers or identities')
+    control_root = Path(observation['controller']['root'])
+    require(control_root.resolve() == control_root and control_root != producer_root,
+            'External Debug controller must be its separate real source checkout')
+
+    def verify_files():
+        for name, row in observation['controller']['files'].items():
+            path = exact_producer_path(control_root, name)
+            require(path.stat().st_size == row['bytes'] and digest(path) == row['sha256'],
+                    'Published external Debug controller source changed: ' + name)
+
+    verify_files()
+    script = """import json,sys
+from pathlib import Path
+control,producer=map(Path,sys.argv[1:])
+sys.path[:0]=[str(control/'Tools/OriginalEditor/ApplicationRelease'),
+             str(producer/'Tools/OriginalEditor'),str(producer/'Tools/OriginalEditor/SharedRuntime'),
+             str(producer/'Tools/Hanlin'),str(producer/'Tools/OriginalEditor/DeviceRelease')]
+from application_debug_cache import observe_control
+print(json.dumps(observe_control(control),sort_keys=True))
+"""
+    result = subprocess.run([sys.executable, '-B', '-c', script, str(control_root), str(producer_root)],
+                            capture_output=True, text=True, timeout=60)
+    require(result.returncode == 0 and json.loads(result.stdout) == observation,
+            'Original live Debug controller observation differs from the qualified execution')
+    verify_files()
+    return {'control_sha': config['control_sha'], 'execution_control': observation}
+
+
 def prepare(producer_root, evidence, abi_path, destination):
     producer_root, evidence, abi_path = map(lambda value: Path(value).resolve(),
                                            (producer_root, evidence, abi_path))
@@ -283,6 +325,7 @@ def prepare(producer_root, evidence, abi_path, destination):
     require(not (archived_paths and (donor_paths or fresh_paths)),
             'Archived original component cannot combine with fresh or donor ABI routes')
     local_execution_path = local_execution_receipt(producer_root, evidence, identity, donor=bool(donor_paths))
+    controller_fields = collect_external_debug_control(producer_root, source_before, qualification, execution)
     destination.mkdir(parents=True)
 
     def copy(source, name):
@@ -345,6 +388,7 @@ def prepare(producer_root, evidence, abi_path, destination):
         'status': 'QUALIFIED_LOCAL_SDK_SIMULATOR_INPUT_REQUIRES_COMMITTED_ADMISSION',
         'native_stageb_qualified': False, 'device_framework_qualified': False,
     }
+    config.update(controller_fields)
     if donor_paths:
         config['abi_provenance'] = LOCAL['DONOR_SCHEMA']
         donor_source = read_json(donor_paths['abi_donor_policy'])['source_sha']

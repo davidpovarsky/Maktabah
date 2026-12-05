@@ -1,0 +1,19 @@
+{
+  "conclusions": [
+    "Archived application requires the controller even if fields are absent on both sides.",
+    "Packer compares actual execution with qualification and all39 source files before and after the original observer.",
+    "Final provenance verification prevents fallback through a mislabelled heart.",
+    "Release preserves the original Debug ABI/source owner and separate Release UUID/digest.",
+    "Original COMPLETE, en/he and device NOT_RUN requirements remain intact."
+  ],
+  "controller_source_reaudited": false,
+  "controls_rerun": false,
+  "files": {
+    "Scripts/CI/original_editor_local_admission.py": "468c3aa74a95e693380b28410dc6cc87e409c0677c3d5f49d226a91a999c92b3",
+    "Scripts/CI/original_editor_production_admission.py": "94a7a035f6cd5a4bbd5f6d6ac5bc8486e10a7ed49d68e5f527688a5345b09c16",
+    "Scripts/CI/prepare-local-original-editor-input.py": "98f94ae58d076821f965cfb69fa78fd6258aa0a3b7f2e4edf7dd5782cd28be58"
+  },
+  "native_tests": 0,
+  "reviewer": "/root/core_search",
+  "status": "SOURCE_CLEAR"
+}

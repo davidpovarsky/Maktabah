@@ -1,0 +1,38 @@
+{
+  "all_original_archived_test_methods_byte_identical": 21,
+  "application_compiler_invocations": 0,
+  "archived_application_source": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507",
+  "live_consumer_modified": false,
+  "native_component_rebuilt": false,
+  "native_component_source": "04e0ab2c916542597a40f3a84669cee7fc44d529",
+  "original_abi_verifier_count": 22,
+  "same_six_baseline_test_method_bodies": 6,
+  "unchanged_original_functions": {
+    "original_editor_local_admission.py": [
+      "donor_policy_scope",
+      "validate_fresh_abi",
+      "validate_archived_application_abi",
+      "require",
+      "read_receipts",
+      "validate_abi_adapter",
+      "validate_public_contract",
+      "validate_donor_abi",
+      "restore_archive",
+      "restore"
+    ],
+    "original_editor_production_admission.py": [
+      "require",
+      "validate_configuration",
+      "read_receipts",
+      "restore"
+    ],
+    "prepare-local-original-editor-input.py": [
+      "exact_producer_path",
+      "collect_donor_receipts",
+      "collect_fresh_receipts",
+      "collect_archived_application_receipts",
+      "local_execution_receipt"
+    ]
+  },
+  "variant_contract_json_changed": false
+}

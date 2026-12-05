@@ -55,6 +55,12 @@ class ArchivedComponentControls(unittest.TestCase):
                 },
             },
         }
+        control_path = ROOT / 'Tests/HQ/original-editor-external-debug-control-9e26543.json'
+        control = json.loads(control_path.read_bytes())
+        original = control['original_source_runner']
+        self.before['source_inputs'][original['path']] = {'sha256': original['sha256']}
+        self.config.update(control_sha=control['controller']['sha'], execution_control=copy.deepcopy(control))
+        self.qualification.update(control_sha=control['controller']['sha'], execution_control=copy.deepcopy(control))
         self.component = json.loads(COMPONENT.read_bytes())
         self.assertEqual(hashlib.sha256(COMPONENT.read_bytes()).hexdigest(),
                          local.ARCHIVED_COMPONENT_SHA256)
@@ -315,6 +321,13 @@ class ArchivedComponentControls(unittest.TestCase):
         if platform == 'iphoneos':
             self.qualification['device_runtime'] = 'NOT_RUN'
             self.config['signing_team_id'] = 'ABCDEFGHIJ'
+        debug_control = {key: debug_identity[key] for key in (
+            'source_sha', 'run_id', 'run_attempt', 'local_execution_sha256')}
+        debug_control['observation'] = self.config.pop('execution_control')
+        self.config['debug_execution_control'] = copy.deepcopy(debug_control)
+        self.qualification.pop('execution_control')
+        self.qualification.update(control_sha=self.config['control_sha'],
+                                  debug_execution_control=copy.deepcopy(debug_control))
         return debug_identity
 
     def validate_release(self):

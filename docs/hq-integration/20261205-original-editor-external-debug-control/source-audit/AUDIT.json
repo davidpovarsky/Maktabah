@@ -1,0 +1,52 @@
+{
+  "actual_test_count": 85,
+  "actual_test_elapsed_seconds": 0.995,
+  "claims": {
+    "cwd_or_pythonpath_ancestor_symlink_found": false,
+    "exporter_deletes_or_defaults_to_real_producer": false,
+    "filesystem_controls": 70,
+    "fixture_root": "Original RealFilesystemExportControls.setUp creates a new tempfile.TemporaryDirectory. Explicit producer/products/exported paths are descendants of it.",
+    "import_time_mutation_or_process_found": false,
+    "pure_dictionary_controls": 15,
+    "runner_invoked_by_test_command": false,
+    "runner_rename": "Only after successful export/consumer preparation: derived.rename(work / producer-derived-preserved), receipt deleted=false.",
+    "top_level_project_import_modules": 20,
+    "workflow_write_found_in_reviewed_call_path": false
+  },
+  "command": {
+    "argv": [
+      "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "test_application_lib_duplicates",
+      "test_application_node_duplicates",
+      "test_application_debug_cache"
+    ],
+    "native_apple_tests": 0,
+    "producer_source": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507",
+    "returncode": 0,
+    "source_control": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-release-control/Tools/OriginalEditor/ApplicationRelease"
+  },
+  "command_sha256": "aaf939afab4512835be40e7b54eb5b6d6f247d43963a083888d277fda89991de",
+  "controls_rerun_by_reviewer": false,
+  "limits": {
+    "SDK_reported_parent_mtime_UTC": "2026-12-05T22:34:50Z",
+    "SDK_reported_test_start_UTC": "2026-12-05T22:35:33Z",
+    "actual_TMPDIR_recorded": false,
+    "deletion_actor_identified": false,
+    "operating_system_actor_audit_performed": false,
+    "runner_preservation": "Full file SHA was measured; only inspected excerpts and write/call index are preserved here. No reconstructed full runner is claimed.",
+    "runtime_temporary_directory_names_recorded": false,
+    "timing_is_attributed_to_SDK_report_not_independent_actor_proof": true
+  },
+  "observed_runner_sha256": "c62207270af97d1ef8b9065b99ce0f3061bfd5654e8d32f6613b792570f80ed9",
+  "read_only_review": true,
+  "reviewed_controller_head": "7a05506fc6ed65a2fc1cb4576ab68b9e8e6f3ab1 plus observed unpublished ApplicationRelease changes",
+  "reviewed_job": "job_de7d7d4da261",
+  "reviewed_repository_files_written_by_reviewer": false,
+  "reviewer": "OTZ reader_system",
+  "schema": "otzaria.sdk-controller-filesystem-source-audit/1",
+  "status": "SOURCE_AND_RECORDED_COMMAND_REVIEW_COMPLETE_NOT_SYSTEM_ACTOR_AUDIT",
+  "stderr_sha256": "529830018464b705f66d69e9497908b2044ffd664c9732f3bdfb2d22913a8596"
+}
