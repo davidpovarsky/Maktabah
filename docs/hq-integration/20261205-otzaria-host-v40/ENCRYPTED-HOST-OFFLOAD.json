@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/opt/homebrew/bin/python3.12",
+    "/Users/m1/.local/bin/archive-object.py",
+    "put",
+    "--category",
+    "builds",
+    "--subpath",
+    "Maktabah/95c4e64-20261205-otzaria-host-v40",
+    "--source",
+    "/Users/m1/builds/otz-integration-otzaria-host-mac1-82e3b3e5/Otzaria-original-host-and-production-gates.tar.gz"
+  ],
+  "exit": 0,
+  "seconds": 13.737314375001006,
+  "stdout": "{\"schema\": 1, \"at\": \"2026-12-05T20:06:49.592565+00:00\", \"host\": \"109bcd84-6a7a-475f-9c53-0cf427912d04\", \"status\": \"VERIFIED_OFFLOAD_OK\", \"source\": \"/Users/m1/builds/otz-integration-otzaria-host-mac1-82e3b3e5/Otzaria-original-host-and-production-gates.tar.gz\", \"remote\": \"dev_archive_crypt:builds/Maktabah/95c4e64-20261205-otzaria-host-v40/Otzaria-original-host-and-production-gates.tar.gz\", \"bytes\": 120674826, \"sha256\": \"063de820569d7a3c9b8883cc6af7711b061f138a03892dfd5745f6a4f67e38cd\", \"local_deleted\": false}\n",
+  "stderr": "2026/12/05 21:06:36 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n2026/12/05 21:06:44 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n"
+}

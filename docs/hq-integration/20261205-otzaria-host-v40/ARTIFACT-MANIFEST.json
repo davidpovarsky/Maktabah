@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "createdUTC": "2026-12-05T20:06:23.208050+00:00",
+  "status": "ORIGINAL_NATIVE_HOST_BUILT_AND_GATES_LINKED_RUNTIME_NOT_RUN",
+  "productSource": "95c4e64ebbeefd2bf30fc6f3eb607d48cfb35f38",
+  "sourceCheckedAgainst": "2251fa9af33be3d688d0ce489606dd217ffbf153",
+  "upstream": "d5d59d1269bdf87fb0a6901cf31941726a0c699b",
+  "files": {
+    "runtime/libotzaria_search_engine_ios.a": {
+      "bytes": 338793736,
+      "sha256": "72e01529ee4a65bdf772baee4d438d7a42ed0591b03d5e77f50eebdcd6623311"
+    },
+    "runtime/OtzariaBridgeNativeTests": {
+      "bytes": 79570376,
+      "sha256": "7be55e9bbc740eb84d8df697108a5d1fc2a25d195f78870202bfd8b909097665"
+    },
+    "runtime/OtzariaProductionOccurrenceAcceptance": {
+      "bytes": 79720680,
+      "sha256": "da5dc69a1fc005cba0933050d41d15a9ad682c834f080dc73a4b2468bc6040d7"
+    },
+    "runtime/OtzariaNativeProductionPrepare": {
+      "bytes": 82509136,
+      "sha256": "f026048f83b0b503f967511fbdc38c816639e2b8fb61d3e35e6ce1e647d5b4c2"
+    },
+    "receipts/host-build/RESULT.json": {
+      "bytes": 7245,
+      "sha256": "fb3c4af1e8202f1a5985597ad52c624d3ce0220943eec7bfd47cbb0854e18410"
+    },
+    "receipts/host-build/cargo.stdout.jsonl": {
+      "bytes": 292471,
+      "sha256": "fdc7138f06bc7562e54cc377c49e6866c240c1b5e78fa3fed406475e7aa2b1d8"
+    },
+    "receipts/host-build/cargo.stderr.log": {
+      "bytes": 7572,
+      "sha256": "d59ea314ac2f32e2853110a0424b3809f2c7f851fc86f2fac2deee2f8961e415"
+    },
+    "receipts/native-binaries/LINK-RESULT.json": {
+      "bytes": 2933,
+      "sha256": "c0ccb5e8b11529f69cf8354f33f3ecd2caa1bbfcea836b8863c1bbc9d77b04c0"
+    },
+    "receipts/native-binaries/OtzariaBridgeNativeTests.stderr": {
+      "bytes": 488,
+      "sha256": "a9055ec61b519d34779bbe227e033bf97a147fe2f267df84dc03eef9cc3771a3"
+    },
+    "receipts/native-binaries-attempt02/LINK-RESULT.json": {
+      "bytes": 17010,
+      "sha256": "462e2fac208ace38fb467168d14ec4558d2982dd3a3ec8d887c8699631151778"
+    },
+    "receipts/PREPARATION.json": {
+      "bytes": 2751,
+      "sha256": "bec2e568aed2916910eb38af5d9d90e79b40151214c4d4042899e1eb74141db0"
+    },
+    "receipts/QUALIFIED-PARENT-INPUTS.json": {
+      "bytes": 2658,
+      "sha256": "b0167caed76029a5fcd7f6d44a0e4717283a870da58666fa4b2175318f708eb3"
+    },
+    "receipts/ORIGINAL-SOURCE-PREPARE.stdout": {
+      "bytes": 258,
+      "sha256": "58fb0112ac9bb4bd70e44fe0d50c04cb65a204311fd27a8747c44eccae36a50a"
+    },
+    "receipts/ORIGINAL-SOURCE-PREPARE.stderr": {
+      "bytes": 143,
+      "sha256": "dc142e530ae9cc17cbeb9256613b8cb9704ebf4f1cc1bf7171eebe406341d876"
+    },
+    "receipts/build-original-host.py": {
+      "bytes": 5598,
+      "sha256": "7afc999605ff930b590b5274c07bedacde5a0034b2b591c108436daae8184972"
+    },
+    "receipts/link-original-production.py": {
+      "bytes": 3752,
+      "sha256": "66a712c2d95e0f21ee946f50dd55cda3fbe4e42ffa117b87d06e78be3575b9cf"
+    },
+    "receipts/native-binaries-attempt02/OtzariaBridgeNativeTests.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "receipts/native-binaries-attempt02/OtzariaBridgeNativeTests.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "receipts/native-binaries-attempt02/OtzariaProductionOccurrenceAcceptance.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "receipts/native-binaries-attempt02/OtzariaProductionOccurrenceAcceptance.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "receipts/native-binaries-attempt02/OtzariaNativeProductionPrepare.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "receipts/native-binaries-attempt02/OtzariaNativeProductionPrepare.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "inputs/Otzaria-original-production-inputs.tar.gz": {
+      "bytes": 155089,
+      "sha256": "38ff89393da1858c7c1b4042d245c9567ba39ecb48f58798dcf28b857cd104eb"
+    }
+  },
+  "dynamicLibraries": {
+    "OtzariaBridgeNativeTests": "/Users/m1/builds/otz-integration-otzaria-host-mac1-82e3b3e5/native-binaries-attempt02/OtzariaBridgeNativeTests:\n\t/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 2200.27.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.0.0)\n\t/System/Library/Frameworks/CryptoKit.framework/Versions/A/CryptoKit (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 5027.0.69)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n\t/usr/lib/swift/libswiftCore.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftCoreFoundation.dylib (compatibility version 1.0.0, current version 120.100.0, weak)\n\t/usr/lib/swift/libswiftDispatch.dylib (compatibility version 1.0.0, current version 1605.0.2)\n\t/usr/lib/swift/libswiftIOKit.dylib (compatibility version 1.0.0, current version 1.0.0, weak)\n\t/usr/lib/swift/libswiftObjectiveC.dylib (compatibility version 1.0.0, current version 973.1.0, weak)\n\t/usr/lib/swift/libswiftXPC.dylib (compatibility version 1.0.0, current version 167.0.2, weak)\n\t/usr/lib/swift/libswift_Builtin_float.dylib (compatibility version 0.0.0, current version 0.0.0, weak)\n\t/usr/lib/swift/libswift_Concurrency.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftos.dylib (compatibility version 1.0.0, current version 1090.0.0, weak)\n",
+    "OtzariaProductionOccurrenceAcceptance": "/Users/m1/builds/otz-integration-otzaria-host-mac1-82e3b3e5/native-binaries-attempt02/OtzariaProductionOccurrenceAcceptance:\n\t/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 2200.27.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.0.0)\n\t/System/Library/Frameworks/CryptoKit.framework/Versions/A/CryptoKit (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 5027.0.69)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n\t/usr/lib/swift/libswiftCore.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftCoreFoundation.dylib (compatibility version 1.0.0, current version 120.100.0, weak)\n\t/usr/lib/swift/libswiftDispatch.dylib (compatibility version 1.0.0, current version 1605.0.2)\n\t/usr/lib/swift/libswiftIOKit.dylib (compatibility version 1.0.0, current version 1.0.0, weak)\n\t/usr/lib/swift/libswiftObjectiveC.dylib (compatibility version 1.0.0, current version 973.1.0, weak)\n\t/usr/lib/swift/libswiftXPC.dylib (compatibility version 1.0.0, current version 167.0.2, weak)\n\t/usr/lib/swift/libswift_Builtin_float.dylib (compatibility version 0.0.0, current version 0.0.0, weak)\n\t/usr/lib/swift/libswift_Concurrency.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftos.dylib (compatibility version 1.0.0, current version 1090.0.0, weak)\n",
+    "OtzariaNativeProductionPrepare": "/Users/m1/builds/otz-integration-otzaria-host-mac1-82e3b3e5/native-binaries-attempt02/OtzariaNativeProductionPrepare:\n\t/opt/homebrew/opt/zstd/lib/libzstd.1.dylib (compatibility version 1.0.0, current version 1.5.7)\n\t/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 2200.27.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.0.0)\n\t/System/Library/Frameworks/CFNetwork.framework/Versions/A/CFNetwork (compatibility version 1.0.0, current version 3896.100.1)\n\t/System/Library/Frameworks/Combine.framework/Versions/A/Combine (compatibility version 1.0.0, current version 3023.0.0)\n\t/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 5027.0.69)\n\t/System/Library/Frameworks/CryptoKit.framework/Versions/A/CryptoKit (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 5027.0.69)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n\t/usr/lib/swift/libswiftCore.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftCoreFoundation.dylib (compatibility version 1.0.0, current version 120.100.0, weak)\n\t/usr/lib/swift/libswiftDarwin.dylib (compatibility version 1.0.0, current version 428.0.10)\n\t/usr/lib/swift/libswiftDispatch.dylib (compatibility version 1.0.0, current version 1605.0.2)\n\t/usr/lib/swift/libswiftIOKit.dylib (compatibility version 1.0.0, current version 1.0.0, weak)\n\t/usr/lib/swift/libswiftOSLog.dylib (compatibility version 1.0.0, current version 10.0.0, weak)\n\t/usr/lib/swift/libswiftObjectiveC.dylib (compatibility version 1.0.0, current version 973.1.0)\n\t/usr/lib/swift/libswiftXPC.dylib (compatibility version 1.0.0, current version 167.0.2, weak)\n\t/usr/lib/swift/libswift_Builtin_float.dylib (compatibility version 0.0.0, current version 0.0.0, weak)\n\t/usr/lib/swift/libswift_Concurrency.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswift_DarwinFoundation1.dylib (compatibility version 1.0.0, current version 428.0.10)\n\t/usr/lib/swift/libswift_DarwinFoundation2.dylib (compatibility version 1.0.0, current version 428.0.10)\n\t/usr/lib/swift/libswiftos.dylib (compatibility version 1.0.0, current version 1090.0.0)\n"
+  },
+  "swVers": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0\nBuildVersion:\t\t26A428\n",
+  "runtimeAcceptance": "NOT_RUN",
+  "fullProductionIndexExtraction": "QUEUED_CAPACITY",
+  "externalZstd": {
+    "path": "/opt/homebrew/opt/zstd/lib/libzstd.1.dylib",
+    "resolved": "/opt/homebrew/Cellar/zstd/1.5.7_1/lib/libzstd.1.5.7.dylib",
+    "bytes": 635280,
+    "sha256": "f07bd1a16d06bc648ba2111516487cb6156abacbcc14f995228fcd82fc5dc2d1"
+  }
+}

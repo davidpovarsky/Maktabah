@@ -1,0 +1,99 @@
+{
+  "status": "ORIGINAL_HOST_STATIC_LIBRARY_BUILD_PASS",
+  "startedUTC": "2026-12-05T19:48:01.142418+00:00",
+  "pid": 56831,
+  "owner": "/root/core_search",
+  "scope": "Original no-default-features macOS arm64 host library only; no iOS build, tests or corpus extraction",
+  "parentProductSource": "95c4e64ebbeefd2bf30fc6f3eb607d48cfb35f38",
+  "sourceBefore": {
+    "files": {
+      "Vendor/OtzariaSearchEngine/PARITY.md": "16c9cba4a123fa2a50a92671bc70e6128baf45908d7108059b547cfa7c067a92",
+      "Vendor/OtzariaSearchEngine/README.md": "efda57b4bfb143af8ba9e79661d8e742c50e1ebe9826473acb0aa1456c43cbf4",
+      "Vendor/OtzariaSearchEngine/Resources/Acronyms.json": "cb101c9feb87394b133098bf569bd9af167babce0f83ab3b151e2599c665389f",
+      "Vendor/OtzariaSearchEngine/Resources/dictionary.json": "cc3d02655bd3f5a8f7581cf71623cf60b3cd6ee821686cebf149f755272e9a69",
+      "Vendor/OtzariaSearchEngine/Scripts/sync-otzaria-search-upstream.py": "45174ada63a64ff0f3fa4860723fc7b7565eb44059a050a262952037db8e68a2",
+      "Vendor/OtzariaSearchEngine/Scripts/verify-api-parity.py": "d46814135a3247c6c5b62c57e8a94105a4930fb38f015f6c72b41e0e379b58e8",
+      "Vendor/OtzariaSearchEngine/Upstream/RESOURCE_MANIFEST.json": "535ceeedb3f53594a70487cbe7b4f33482944ee15d9b1a0c8ba25789b256c211",
+      "Vendor/OtzariaSearchEngine/Upstream/UPSTREAM_COMMIT": "ca64ffd058af617cc5fd904f14faf7d57a2cc6783700e29a7d7512b1f708ac06",
+      "Vendor/OtzariaSearchEngine/Upstream/UPSTREAM_MANIFEST.json": "673e95031a60b8dbca09441fc53b80ea81d38dfc0ad0f1c611bd57c6fcf07cac",
+      "Vendor/OtzariaSearchEngine/build_xcframework.sh": "0b9e9063c6c5b8cb3cb04906c5f99f49474ce2b093bb965a163709659bc8421f",
+      "Vendor/OtzariaSearchEngine/include/otzaria_search_engine.h": "e18b589a0dbd616edb8908ed68c8fbcbb847b6501c8a879ecddcde0b6d2871de",
+      "Vendor/OtzariaSearchEngine/ios_bridge/Cargo.lock": "34115989b7df644333d2978ca15a1bdd612e8859e4ed62f7ee43c9c3508261eb",
+      "Vendor/OtzariaSearchEngine/ios_bridge/Cargo.toml": "4650975df7f3e6338d57d20a2224ac551a55989fe666fe02068b48f3248868b8",
+      "Vendor/OtzariaSearchEngine/ios_bridge/build.rs": "17332fc216aafe65d96672306ee7c5f3e9089c491c80015feae45f0220fee9c2",
+      "Vendor/OtzariaSearchEngine/ios_bridge/src/exact_occurrences.rs": "b409a9e5c062464e03b2115032e7482216b41dbe9b0fec1173b217eee8603282",
+      "Vendor/OtzariaSearchEngine/ios_bridge/src/exact_occurrences/tests.rs": "1bd87eaef8f6ab364eaa48931574594f4481e720651c393b72eaf51365ec68d0",
+      "Vendor/OtzariaSearchEngine/ios_bridge/src/lib.rs": "598d57347b3772ae2aa2fef421e65eb81e447cfc1d8418596b8c80176cdbfe80",
+      "Vendor/OtzariaSearchEngine/module.modulemap": "2a4ca1c06d70bff3f671b106a9bda0fc8c6189d4cd4eb3e7b2e7375711edb7a2"
+    },
+    "upstream": "d5d59d1269bdf87fb0a6901cf31941726a0c699b"
+  },
+  "originalStoragePlan": {
+    "workspace": "/Users/m1/builds/otz-integration-otzaria-host-mac1-82e3b3e5/source",
+    "workspace_lock_key": "feb049361a57e867d1986f3b.workspace.lock",
+    "project": "Maktabah",
+    "profile": "otzaria-original-host-v40-mac1",
+    "job_key": "398770f5bf3666db89d33e64",
+    "package_key": "af0e2f8a621e174baf7f670f",
+    "derived": "/Users/m1/caches/managed/derived/398770f5bf3666db89d33e64",
+    "sources": "/Users/m1/caches/managed/sources/398770f5bf3666db89d33e64",
+    "packages": "/Users/m1/caches/managed/packages/af0e2f8a621e174baf7f670f"
+  },
+  "exclusiveWorkspaceLock": "/Users/m1/.local/state/mac-storage/locks/feb049361a57e867d1986f3b.workspace.lock",
+  "freeBefore": 10303864832,
+  "additionalBudget": {
+    "ownGrowthGiB": 3.5,
+    "ownMarginGiB": 1.5,
+    "otherLanesGiB": 4,
+    "totalRequiredFreeBytes": 9663676416
+  },
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: aarch64-apple-darwin\nrelease: 1.100.1\nLLVM version: 23.1.5\n",
+  "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "inheritedCargoBuildJobs": null,
+  "command": [
+    "/Users/m1/builds/otz-integration-otzaria-host-mac1-82e3b3e5/cargo/bin/cargo",
+    "build",
+    "--locked",
+    "--no-default-features",
+    "--lib",
+    "--message-format=json-render-diagnostics"
+  ],
+  "registryNetwork": "Cargo original checksum-pinned dependency fetch allowed; no source or lock modification",
+  "cargoExit": 0,
+  "seconds": 31.94928670907393,
+  "sourceAfter": {
+    "files": {
+      "Vendor/OtzariaSearchEngine/PARITY.md": "16c9cba4a123fa2a50a92671bc70e6128baf45908d7108059b547cfa7c067a92",
+      "Vendor/OtzariaSearchEngine/README.md": "efda57b4bfb143af8ba9e79661d8e742c50e1ebe9826473acb0aa1456c43cbf4",
+      "Vendor/OtzariaSearchEngine/Resources/Acronyms.json": "cb101c9feb87394b133098bf569bd9af167babce0f83ab3b151e2599c665389f",
+      "Vendor/OtzariaSearchEngine/Resources/dictionary.json": "cc3d02655bd3f5a8f7581cf71623cf60b3cd6ee821686cebf149f755272e9a69",
+      "Vendor/OtzariaSearchEngine/Scripts/sync-otzaria-search-upstream.py": "45174ada63a64ff0f3fa4860723fc7b7565eb44059a050a262952037db8e68a2",
+      "Vendor/OtzariaSearchEngine/Scripts/verify-api-parity.py": "d46814135a3247c6c5b62c57e8a94105a4930fb38f015f6c72b41e0e379b58e8",
+      "Vendor/OtzariaSearchEngine/Upstream/RESOURCE_MANIFEST.json": "535ceeedb3f53594a70487cbe7b4f33482944ee15d9b1a0c8ba25789b256c211",
+      "Vendor/OtzariaSearchEngine/Upstream/UPSTREAM_COMMIT": "ca64ffd058af617cc5fd904f14faf7d57a2cc6783700e29a7d7512b1f708ac06",
+      "Vendor/OtzariaSearchEngine/Upstream/UPSTREAM_MANIFEST.json": "673e95031a60b8dbca09441fc53b80ea81d38dfc0ad0f1c611bd57c6fcf07cac",
+      "Vendor/OtzariaSearchEngine/build_xcframework.sh": "0b9e9063c6c5b8cb3cb04906c5f99f49474ce2b093bb965a163709659bc8421f",
+      "Vendor/OtzariaSearchEngine/include/otzaria_search_engine.h": "e18b589a0dbd616edb8908ed68c8fbcbb847b6501c8a879ecddcde0b6d2871de",
+      "Vendor/OtzariaSearchEngine/ios_bridge/Cargo.lock": "34115989b7df644333d2978ca15a1bdd612e8859e4ed62f7ee43c9c3508261eb",
+      "Vendor/OtzariaSearchEngine/ios_bridge/Cargo.toml": "4650975df7f3e6338d57d20a2224ac551a55989fe666fe02068b48f3248868b8",
+      "Vendor/OtzariaSearchEngine/ios_bridge/build.rs": "17332fc216aafe65d96672306ee7c5f3e9089c491c80015feae45f0220fee9c2",
+      "Vendor/OtzariaSearchEngine/ios_bridge/src/exact_occurrences.rs": "b409a9e5c062464e03b2115032e7482216b41dbe9b0fec1173b217eee8603282",
+      "Vendor/OtzariaSearchEngine/ios_bridge/src/exact_occurrences/tests.rs": "1bd87eaef8f6ab364eaa48931574594f4481e720651c393b72eaf51365ec68d0",
+      "Vendor/OtzariaSearchEngine/ios_bridge/src/lib.rs": "598d57347b3772ae2aa2fef421e65eb81e447cfc1d8418596b8c80176cdbfe80",
+      "Vendor/OtzariaSearchEngine/module.modulemap": "2a4ca1c06d70bff3f671b106a9bda0fc8c6189d4cd4eb3e7b2e7375711edb7a2"
+    },
+    "upstream": "d5d59d1269bdf87fb0a6901cf31941726a0c699b"
+  },
+  "sourceUnchanged": true,
+  "artifacts": [
+    {
+      "path": "/Users/m1/builds/otz-integration-otzaria-host-mac1-82e3b3e5/source/Vendor/OtzariaSearchEngine/ios_bridge/target/debug/libotzaria_search_engine_ios.a",
+      "bytes": 338793736,
+      "sha256": "72e01529ee4a65bdf772baee4d438d7a42ed0591b03d5e77f50eebdcd6623311"
+    }
+  ],
+  "cargoFreshArtifacts": 0,
+  "cargoRebuiltArtifacts": 255,
+  "freeAfter": 8364683264,
+  "endedUTC": "2026-12-05T19:48:37.761045+00:00"
+}
