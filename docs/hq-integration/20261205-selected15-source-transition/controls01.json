@@ -1,0 +1,11 @@
+{
+  "command": [
+    "/opt/homebrew/bin/python3.12",
+    "tools/test-selected15-vendor.py"
+  ],
+  "exit": 0,
+  "duration_seconds": 1.441,
+  "source": "049c1088600f2a57e7cb40e54e3e9abe4a03fdcf",
+  "log_sha256": "eb5cf62cfcb51f1e8b816792b83e508b143f436047c3fc85db9876b2d8da0ac5",
+  "scope": "Closed source/consumer controls; no installed SDK/native/application acceptance"
+}

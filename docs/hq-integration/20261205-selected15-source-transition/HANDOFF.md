@@ -9,3 +9,9 @@ HQ, the runtime source adapter and original-editor selection now share one authe
 The independent original engine admission module, review and all 12 producer receipts are added to the future source-preparation execution-input closure. No prepared-input app result or native acceptance is fabricated.
 
 Controls and activation evidence will be recorded separately. Positive routing metadata/proof fixtures, if used, are explicitly component controls and do not count as an SDK installation. Root owns all SDK pins, application source freeze and distribution. The SDK worker owns original native25 completion, publication and exact final SDK metadata.
+
+## Executed controls
+
+At source049c108, **34 focused controls passed on Mac1**: 19 new closed-source/selection controls, 12 unchanged original HQ format/receipt controls and 3 unchanged original runtime format/receipt controls. No failures or skips. Real committed pending metadata and a real isolated Git descendant prove refusal and downgrade protection. The current99 checkout cannot be relabelled as the prepared15 cohort. Original selected15 pending refusal executes before any installer CLI. Existing99/e09 review bytes and historical validator predicates are unchanged.
+
+Positive format/installation fixtures remain explicitly labelled doubles. They establish only routing/receipt rules and confer no SDK or native acceptance. Full positive selected15 source admission remains deliberately unexecuted until the original cohort is published and installed. Raw logs, commands, source hashes and pending gates are in this directory.
