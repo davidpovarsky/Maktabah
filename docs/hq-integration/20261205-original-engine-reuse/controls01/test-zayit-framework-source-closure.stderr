@@ -1,0 +1,39 @@
+test_build_script_change_is_not_implicitly_approved (__main__.SourceClosureTests.test_build_script_change_is_not_implicitly_approved) ... ok
+test_changed_runtime_cannot_use_the_old_binary (__main__.SourceClosureTests.test_changed_runtime_cannot_use_the_old_binary) ... ok
+test_exact_reviewed_runtime_change_selects_rebuild (__main__.SourceClosureTests.test_exact_reviewed_runtime_change_selects_rebuild) ... ok
+test_failed_build_preserves_baseline_and_has_no_success (__main__.SourceClosureTests.test_failed_build_preserves_baseline_and_has_no_success) ... ERROR
+test_only_new_output_is_fingerprinted_and_later_tampering_fails (__main__.SourceClosureTests.test_only_new_output_is_fingerprinted_and_later_tampering_fails) ... ERROR
+test_prebuilt_allows_only_uncompiled_test_changes (__main__.SourceClosureTests.test_prebuilt_allows_only_uncompiled_test_changes) ... ok
+test_rebuild_is_not_a_truthy_string_or_an_empty_overlay (__main__.SourceClosureTests.test_rebuild_is_not_a_truthy_string_or_an_empty_overlay) ... ok
+test_unreviewed_runtime_or_dependency_change_fails (__main__.SourceClosureTests.test_unreviewed_runtime_or_dependency_change_fails) ... ok
+
+======================================================================
+ERROR: test_failed_build_preserves_baseline_and_has_no_success (__main__.SourceClosureTests.test_failed_build_preserves_baseline_and_has_no_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-binding-82e3b3e5/Scripts/CI/test-zayit-framework-source-closure.py", line 75, in test_failed_build_preserves_baseline_and_has_no_success
+    LOADED['rebuild_matching_zayit_framework'](report)
+  File "/Users/m1/builds/otz-integration-binding-82e3b3e5/Scripts/CI/hq-stage2-focused-apple.py", line 599, in rebuild_matching_zayit_framework
+    plan["preserved_baseline"] = str(baseline.relative_to(ROOT))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 682, in relative_to
+    raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")
+ValueError: '/private/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/zayit-source-closure-gdis7ogk/build/hq-stage2/zayit-prebuilt-baseline' is not in the subpath of '/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/zayit-source-closure-gdis7ogk'
+
+======================================================================
+ERROR: test_only_new_output_is_fingerprinted_and_later_tampering_fails (__main__.SourceClosureTests.test_only_new_output_is_fingerprinted_and_later_tampering_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-binding-82e3b3e5/Scripts/CI/test-zayit-framework-source-closure.py", line 93, in test_only_new_output_is_fingerprinted_and_later_tampering_fails
+    LOADED['rebuild_matching_zayit_framework'](report)
+  File "/Users/m1/builds/otz-integration-binding-82e3b3e5/Scripts/CI/hq-stage2-focused-apple.py", line 599, in rebuild_matching_zayit_framework
+    plan["preserved_baseline"] = str(baseline.relative_to(ROOT))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 682, in relative_to
+    raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")
+ValueError: '/private/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/zayit-source-closure-tjfe16w8/build/hq-stage2/zayit-prebuilt-baseline' is not in the subpath of '/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/zayit-source-closure-tjfe16w8'
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.008s
+
+FAILED (errors=2)

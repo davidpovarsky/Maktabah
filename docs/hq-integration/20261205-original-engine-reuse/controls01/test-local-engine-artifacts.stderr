@@ -1,0 +1,20 @@
+test_duplicate_member_is_rejected (__main__.ArtifactBoundaryControls.test_duplicate_member_is_rejected) ... ok
+test_exact_archive_member_inventory_only (__main__.ArtifactBoundaryControls.test_exact_archive_member_inventory_only) ... ok
+test_exact_installed_inventory_and_architecture_fixture (__main__.ArtifactBoundaryControls.test_exact_installed_inventory_and_architecture_fixture) ... ok
+test_installed_symbolic_alias_is_rejected (__main__.ArtifactBoundaryControls.test_installed_symbolic_alias_is_rejected) ... ok
+test_missing_framework_member_is_rejected (__main__.ArtifactBoundaryControls.test_missing_framework_member_is_rejected) ... ok
+test_parent_escape_or_unreviewed_member_is_rejected (__main__.ArtifactBoundaryControls.test_parent_escape_or_unreviewed_member_is_rejected) ... ok
+test_stale_installed_binary_is_rejected_before_architecture (__main__.ArtifactBoundaryControls.test_stale_installed_binary_is_rejected_before_architecture) ... ok
+test_stale_platform_declaration_is_rejected (__main__.ArtifactBoundaryControls.test_stale_platform_declaration_is_rejected) ... ok
+test_substituted_archive_is_rejected_before_member_use (__main__.ArtifactBoundaryControls.test_substituted_archive_is_rejected_before_member_use) ... ok
+test_symbolic_and_hard_link_members_are_rejected (__main__.ArtifactBoundaryControls.test_symbolic_and_hard_link_members_are_rejected) ... ok
+test_wrong_actual_architecture_is_rejected (__main__.ArtifactBoundaryControls.test_wrong_actual_architecture_is_rejected) ... ok
+test_actual_source_matches_exact_original_engine_producer (__main__.OriginalSourceControls.test_actual_source_matches_exact_original_engine_producer) ... ok
+test_changed_compiled_source_lock_and_builder_are_rejected (__main__.OriginalSourceControls.test_changed_compiled_source_lock_and_builder_are_rejected) ... ok
+test_old_zayit_route_still_rejects_original_packaging_delta (__main__.OriginalSourceControls.test_old_zayit_route_still_rejects_original_packaging_delta) ... ok
+test_unreviewed_producer_or_rebuild_selection_is_rejected (__main__.OriginalSourceControls.test_unreviewed_producer_or_rebuild_selection_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 7.526s
+
+OK
