@@ -1,0 +1,17 @@
+{
+  "schema": "otzaria.source-peer-review/1",
+  "reviewer": "/root/reader_system",
+  "reviewedCommit": "d6fe80677d852a59cb0801de1442b7b192987d1e",
+  "path": "Source/Otzaria/Bootstrap/OtzariaBootstrapAdapter.swift",
+  "sha256": "423a59d047c224cb7b3c0aa1335d919bb6b5d976a660400500c82918591dc72d",
+  "result": "SOURCE_CLEAR",
+  "observations": [
+    "Acquisition runs on MainActor before the first throw or await.",
+    "The defer covers storage creation, detached recovery, activation, rollback and every return.",
+    "A second call exits at the original guard before registering a defer; it cannot release the first call's ownership.",
+    "Awaiting the detached task retains ownership until that task completes.",
+    "The original cancellation and rollback bodies are unchanged."
+  ],
+  "scope": "Read-only review of the adapter delta. No tests run by reviewer; original helper no-self-reentry source evidence remains the Core author's separate review.",
+  "recordedUTC": "2026-12-05T23:22:33.779310+00:00"
+}
