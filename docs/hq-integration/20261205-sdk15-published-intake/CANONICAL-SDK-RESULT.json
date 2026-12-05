@@ -1,0 +1,44 @@
+{
+  "atUTC": "2026-12-05T19:21:02.096533+00:00",
+  "status": "CANONICAL_ORIGINAL_DISTRIBUTION_PUBLISHED",
+  "source": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/canonical-sdk/source",
+  "branch": "otz/sdk3aeb-native20-canonical-20261205-82e3b3e5",
+  "head": "50b69740252c519d46a46ec0e766b17cf25c8064",
+  "tree": "7d0e745996965a4adb1e2a0cab49ab79d3b7f820",
+  "parent": "306d1970e77b19778716bca3b2c06ac1f368d6f9",
+  "catalogSHA256": "0c0f9d6b9c20f173b9256dfe7fd1c70333d54ff50c52bb22a3248a29edceaea4",
+  "sourceGitClean": true,
+  "defaultManifestCheck": {
+    "atUTC": "2026-12-05T19:20:58.364759+00:00",
+    "argv": [
+      "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+      "/Users/m1/builds/otz-integration-sdk-82e3b3e5/canonical-sdk/source/Scripts/SDK/generate_manifest.py",
+      "--check"
+    ],
+    "exit": 0,
+    "PackageSHA256": "28d3e57a4f938c2bdbff0a5a1fdf2958fef044a29740e4651e0be4759f66183d",
+    "manifestSHA256": "641144caa91842ad799c797709fa52eb536dbd0e6abe3de81e37eba4ea6155fa",
+    "generatorSHA256": "edf657f0ddf9db379a3a1ce82f8e19076a44d6c347bb4cd02da895cb7c4a4bd3",
+    "scope": "Original default all-products generator check, not selected override."
+  },
+  "canonicalRefReadback": "50b69740252c519d46a46ec0e766b17cf25c8064",
+  "changedGitPaths": [
+    "docs/agent-sdk/otz-native20-component-20261205/APPLE-CHECK-ADDENDUM.json",
+    "docs/agent-sdk/otz-native20-component-20261205/COMPONENT-PUBLICATION-DECISION.json",
+    "docs/agent-sdk/otz-native20-component-20261205/DEFAULT-MANIFEST-CHECK.json",
+    "docs/agent-sdk/otz-native20-component-20261205/NATIVE25-FAILED-01.json",
+    "docs/agent-sdk/otz-native20-component-20261205/NATIVE25-FAILED-02.json",
+    "docs/agent-sdk/otz-native20-component-20261205/NATIVE25-FAILED-04.json",
+    "docs/agent-sdk/otz-native20-component-20261205/OLD-NEW-NATIVE-IDENTITIES.json",
+    "docs/agent-sdk/otz-native20-component-20261205/PREPARED-NODE-FULL-SOURCE-QUALIFICATION.json",
+    "docs/agent-sdk/otz-native20-component-20261205/PREPARED-VERIFY-RESULT.json",
+    "docs/agent-sdk/otz-native20-component-20261205/PUBLISH-RESULT.json",
+    "docs/agent-sdk/otz-native20-component-20261205/PUBLISH-START.json",
+    "docs/agent-sdk/otz-native20-component-20261205/README.md",
+    "docs/agent-sdk/otz-native20-component-20261205/RELEASE-READBACK.json",
+    "docs/agent-sdk/otz-native20-component-20261205/SELECTED15-DEPENDENCY-MEMBERSHIP.json",
+    "docs/agent-sdk/otz-native20-component-20261205/SELECTED15-MISSING-TYPE-MEMBERSHIP.json",
+    "docs/native-artifacts.json"
+  ],
+  "freeBytes": 11378688000
+}
