@@ -1,0 +1,13 @@
+{
+  "actual_abi_receipt_sha256": "51de8053cd3ae2e0376a4a9f33f7c271e12a9e5f6ae5f1edd4cca2dbdb8dd45f",
+  "baseline_abi_adapter": "REJECTED",
+  "donor_collector": {},
+  "fresh_collector": [
+    {},
+    null
+  ],
+  "new_runtime_credit": false,
+  "reason": "Unsupported original Import ABI schema",
+  "schema": "otzaria.original-archived-native-application-input/1",
+  "source": "503e2ce63974c38f94b3159f1d34ceb32b106305"
+}

@@ -163,6 +163,59 @@ def collect_fresh_receipts(producer_root, abi_path, source_before, qualification
     }
 
 
+def collect_archived_application_receipts(producer_root, abi_path, source_before, qualification):
+    """Reverify original retained native bytes; never regenerate or relabel the ABI."""
+    abi = read_json(abi_path)
+    if abi.get('schema') != LOCAL['ARCHIVED_APPLICATION_SCHEMA']:
+        return {}, None
+    before = read_json(source_before)
+    source_sha = LOCAL['ARCHIVED_APPLICATION_SOURCE']
+    git = ['git', '--no-replace-objects', '-C', str(producer_root)]
+    require(qualification.get('source_sha') == before.get('head_sha') == source_sha
+            and subprocess.check_output(git + ['rev-parse', 'HEAD'], text=True).strip() == source_sha
+            and not subprocess.check_output(git + ['diff', '--name-only', 'HEAD']),
+            'Archived native verification requires its exact reviewed current producer')
+    original_abi_sha, original_source_sha = digest(abi_path), digest(source_before)
+    for name, expected in LOCAL['ARCHIVED_APPLICATION_VERIFIERS'].items():
+        path = exact_producer_path(producer_root, name)
+        require(digest(path) == expected
+                and before.get('source_inputs', {}).get(name, {}).get('sha256') == expected,
+                'Current archived native verifier source differs: ' + name)
+    component_path = exact_producer_path(producer_root, LOCAL['ARCHIVED_COMPONENT_PATH'])
+    committed = subprocess.check_output(git + ['show', source_sha + ':' + LOCAL['ARCHIVED_COMPONENT_PATH']])
+    require(digest(component_path) == hashlib.sha256(committed).hexdigest()
+                == LOCAL['ARCHIVED_COMPONENT_SHA256']
+            and read_json(component_path) == abi.get('native_component'),
+            'Original archived native component record differs from its reviewed publication')
+    verify_code = (
+        "import json,sys;from pathlib import Path;"
+        "root=Path(sys.argv[1]);sys.path.insert(0,str(root/'Tools/OriginalEditor'));"
+        "from application_native_sdk_input import verify;"
+        "source=json.loads(Path(sys.argv[3]).read_text());"
+        "print(json.dumps(verify(root,Path(sys.argv[2]),sys.argv[4],source)))"
+    )
+    observed = json.loads(subprocess.check_output(
+        [sys.executable, '-I', '-B', '-c', verify_code, str(producer_root), str(abi_path),
+         str(source_before), original_abi_sha], text=True, timeout=600))
+    require(observed == qualification.get('heart')
+            and subprocess.check_output(git + ['rev-parse', 'HEAD'], text=True).strip() == source_sha
+            and not subprocess.check_output(git + ['diff', '--name-only', 'HEAD'])
+            and digest(abi_path) == original_abi_sha and digest(source_before) == original_source_sha
+            and digest(component_path) == LOCAL['ARCHIVED_COMPONENT_SHA256']
+            and all(digest(exact_producer_path(producer_root, name)) == expected
+                    for name, expected in LOCAL['ARCHIVED_APPLICATION_VERIFIERS'].items()),
+            'Original archived native verification or producer source changed')
+    return {'abi_archived_component': component_path}, {
+        'schema': 'otzaria.archived-native-application-verification/1',
+        'status': 'CURRENT_ORIGINAL_ARCHIVED_NATIVE_VERIFIER_PASS', 'returncode': 0,
+        'producer_source_sha': source_sha, 'source_observation_sha256': original_source_sha,
+        'abi_sha256': original_abi_sha, 'component_sha256': LOCAL['ARCHIVED_COMPONENT_SHA256'],
+        'verifier_sources': LOCAL['ARCHIVED_APPLICATION_VERIFIERS'],
+        'observed_heart': observed, 'source_unchanged': True,
+        'new_native_tests': 0, 'new_sdk_or_ui_credit': False,
+    }
+
+
 def local_execution_receipt(producer_root, evidence, identity, *, donor=False):
     path = evidence / 'local-execution.json'
     if not path.exists() and donor:
@@ -225,6 +278,10 @@ def prepare(producer_root, evidence, abi_path, destination):
     fresh_paths, fresh_verification = collect_fresh_receipts(
         producer_root, abi_path, evidence / 'source-before.json', qualification)
     require(not (donor_paths and fresh_paths), 'Fresh ABI and historical donor routes cannot be combined')
+    archived_paths, archived_verification = collect_archived_application_receipts(
+        producer_root, abi_path, evidence / 'source-before.json', qualification)
+    require(not (archived_paths and (donor_paths or fresh_paths)),
+            'Archived original component cannot combine with fresh or donor ABI routes')
     local_execution_path = local_execution_receipt(producer_root, evidence, identity, donor=bool(donor_paths))
     destination.mkdir(parents=True)
 
@@ -243,10 +300,12 @@ def prepare(producer_root, evidence, abi_path, destination):
         'source_after': copy(evidence / 'source-after.json', 'source-after.json'),
         'abi': copy(abi_path, 'qualified-import-abi.json'),
     }
-    receipts.update({role: copy(path, role + '.json') for role, path in {**donor_paths, **fresh_paths}.items()})
+    receipts.update({role: copy(path, role + '.json') for role, path in {**donor_paths, **fresh_paths, **archived_paths}.items()})
     observations = dict(donor_observations)
     if fresh_verification is not None:
         observations['abi_fresh_verification'] = fresh_verification
+    if archived_verification is not None:
+        observations['abi_archived_verification'] = archived_verification
     for role, observation in observations.items():
         target = destination / (role + '.json')
         API['write'](target, observation)
@@ -293,6 +352,8 @@ def prepare(producer_root, evidence, abi_path, destination):
             config['abi_donor_source_sha'] = donor_source
     if fresh_verification is not None:
         config['abi_provenance'] = LOCAL['FRESH_SCHEMA']
+    if archived_verification is not None:
+        config['abi_provenance'] = LOCAL['ARCHIVED_APPLICATION_SCHEMA']
     if receipts['abi']['sha256'] == LOCAL['saved_body_abi'].ABI_SHA256:
         config['abi_provenance'] = LOCAL['saved_body_abi'].SCHEMA
     if contract:
