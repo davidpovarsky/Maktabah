@@ -1,0 +1,27 @@
+test_actual_unreviewed_vendor_commit_is_rejected (__main__.SuccessorSourceControls) ... ok
+test_altered_reference_digest_is_rejected (__main__.SuccessorSourceControls) ... ok
+test_changed_accepted_producer_tree_is_rejected (__main__.SuccessorSourceControls) ... ok
+test_changed_component_object_is_rejected (__main__.SuccessorSourceControls) ... ok
+test_changed_native_producer_is_rejected (__main__.SuccessorSourceControls) ... ok
+test_changed_patch_is_rejected (__main__.SuccessorSourceControls) ... ok
+test_changed_preserved_inventory_is_rejected (__main__.SuccessorSourceControls) ... ok
+test_changed_sefaria_scope_is_rejected (__main__.SuccessorSourceControls) ... ok
+test_committed_contract_and_original_hanlin_selection (__main__.SuccessorSourceControls) ... ok
+test_current_checkout_cannot_downgrade_to_prior_review (__main__.SuccessorSourceControls) ... ok
+test_extra_vendor_leaf_is_rejected (__main__.SuccessorSourceControls) ... ok
+test_historical_validator_predicates_are_unchanged (__main__.SuccessorSourceControls) ... ok
+test_native_acceptance_claim_is_rejected (__main__.SuccessorSourceControls) ... ok
+test_notebook_checkout_is_mandatory (__main__.SuccessorSourceControls) ... ok
+test_notebook_original_resource_producer_is_preserved (__main__.SuccessorSourceControls) ... ok
+test_old_source_cannot_be_relabelled_as_current (__main__.SuccessorSourceControls) ... ok
+test_original_application_public_gate_still_rejects_successor_tree (__main__.SuccessorSourceControls) ... ok
+test_package_graph_selection_cannot_be_inferred (__main__.SuccessorSourceControls) ... ok
+test_real_forward_notebook_source_inventory (__main__.SuccessorSourceControls) ... ok
+test_real_git_source_closure_preserves_all_other_vendor_leaves (__main__.SuccessorSourceControls) ... ok
+test_substituted_component_is_rejected (__main__.SuccessorSourceControls) ... ok
+test_unqualified_hanlin_cohort_substitution_is_rejected (__main__.SuccessorSourceControls) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 9.512s
+
+OK

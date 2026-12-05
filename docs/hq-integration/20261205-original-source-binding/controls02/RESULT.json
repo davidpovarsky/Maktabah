@@ -1,0 +1,12 @@
+{
+  "source": "4fe965df9d72bf5b0843084a26c47c7b6c2f6833",
+  "started_at": "2026-12-05T17:30:13.447553+00:00",
+  "elapsed_seconds": 9.598716249999999,
+  "exit": 0,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "97283e87a3cf37925f138f6835498cef60dfc77b2341082b225fcb5e2086ca78",
+  "environment": {
+    "GIT_ATTR_NOSYSTEM": "1"
+  },
+  "native_execution": false
+}
