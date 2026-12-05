@@ -31,6 +31,14 @@ PENDING = CI / 'fixtures/shared-editor-unbound-original.inputs.json'
 UNBOUND_SHA256 = '6ee662a02a5bd8d09151e1353217bf6d9a1e478840e4bdd65b9a240faa0a9002'
 REVISION, TREE = 'a' * 40, 'b' * 40
 PRODUCER, PRODUCER_TREE = 'c' * 40, 'd' * 40
+TEST_VARIANTS = {
+    'debug-simulator': (3, 'Debug', 'iphonesimulator',
+        'Scripts/CI/original-editor-hanlin-application-source.inputs.json'),
+    'release-simulator': ('otzaria.original-editor.production-input/1', 'Release', 'iphonesimulator',
+        'Scripts/CI/original-editor-hanlin-application-source-release-simulator.inputs.json'),
+    'release-device': ('otzaria.original-editor.production-input/1', 'Release', 'iphoneos',
+        'Scripts/CI/original-editor-hanlin-application-source-release-device.inputs.json'),
+}
 
 
 def digest(raw):
@@ -63,8 +71,10 @@ def function_namespace(path, names, values):
 
 class Fixture:
     """Clearly synthetic owner/installation; exact consumer code and physical files."""
-    def __init__(self, test):
+    def __init__(self, test, variant='debug-simulator', selector='source-v1'):
         self.test = test
+        self.variant = variant
+        schema, configuration, platform, self.contract_path = TEST_VARIANTS[variant]
         self.temporary = tempfile.TemporaryDirectory(prefix='shared-application-consumer-')
         test.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name).resolve()
@@ -92,6 +102,10 @@ class Fixture:
                 'clang_roots': {'module_maps': ['synthetic.modulemap'],
                                 'header_search_paths': ['synthetic/include']}}
         }
+        self.config.update(schema=schema, configuration=configuration, platform=platform,
+            run_id='SYNTHETIC-' + variant,
+            archive_sha256=digest(('SYNTHETIC-ARCHIVE-' + variant).encode()),
+            distribution_manifest_sha256=digest(('SYNTHETIC-DISTRIBUTION-' + variant).encode()))
         self.files = {}
         self.inventory = {}
         for name, raw in {
@@ -112,6 +126,8 @@ class Fixture:
             'revision': REVISION, 'tree': TREE,
             'profileQualificationSHA256': self.reader.canonical_sha256(self.profile),
             'vendorReview': {'manifest': 'Scripts/CI/SYNTHETIC-APPLICATION-REVIEW.json', 'sha256': '8' * 64}}
+        self.selection['selector'] = selector
+        self.selection['schema'] = self.api['APPLICATION_SCHEMAS'][selector]
         self.proof = {
             'schema': self.selection['schema'], 'mode': 'application-v1',
             'repository': 'davidpovarsky/hanlin-ai', 'revision': REVISION, 'tree': TREE,
@@ -124,7 +140,7 @@ class Fixture:
             'nativeAcceptance': False, 'originalAppAdmission': False,
             'fixtureScope': 'INSTALLATION_AND_NATIVE_METADATA_DOUBLE_ONLY'}
         self.owner = {
-            'producer': {'source_sha': PRODUCER, 'run_id': '123', 'run_attempt': '1'},
+            'producer': {'source_sha': PRODUCER, 'run_id': str(self.config['run_id']), 'run_attempt': '1'},
             'hanlin_source_revision': REVISION, 'hanlin_package_files': copy.deepcopy(self.files),
             'shared_module_declarations': {'SyntheticShared': {'declaration': 'c' * 64}},
             'binary_identity': {'SyntheticShared': {'sha256': 'd' * 64}},
@@ -154,8 +170,8 @@ class Fixture:
     def bind(self, review):
         self.review = copy.deepcopy(review)
         raw = self.encoded(review)
-        self.put(self.reader.CONTRACT, raw)
-        self.config['shared_runtime'][self.reader.FIELD] = {'path': self.reader.CONTRACT, 'sha256': digest(raw)}
+        self.put(self.contract_path, raw)
+        self.config['shared_runtime'][self.reader.FIELD] = {'path': self.contract_path, 'sha256': digest(raw)}
         self.admission_path = 'Scripts/CI/SYNTHETIC-ORIGINAL-PRODUCER.inputs.json'
         self.put(self.admission_path, self.encoded(self.config))
 
@@ -183,7 +199,7 @@ class Fixture:
                     'producer_identity': copy.deepcopy(self.owner['producer'])}}
 
     def report(self):
-        return {'hanlin_source_mode': 'application-v1', 'hanlin_application_contract': 'source-v1',
+        return {'hanlin_source_mode': 'application-v1', 'hanlin_application_contract': self.selection['selector'],
                 'hanlin_sdk_source': copy.deepcopy(self.proof)}
 
     @contextmanager
@@ -535,6 +551,157 @@ class CommittedApplicationAPIControls(unittest.TestCase):
         config['shared_runtime'].pop(self.reader.FIELD, None)
         with self.assertRaisesRegex(RuntimeError, 'source modes differ'):
             self.reader.preflight(SOURCE, config)
+
+
+class VariantApplicationContractControls(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        sys.dont_write_bytecode = True
+        sys.path.insert(0, str(CI))
+        cls.reader = module_at(CI / READER_NAME)
+
+    def fixture(self, variant):
+        return Fixture(self, variant, 'package-graph-sdk15-v1')
+
+    def test_each_original_variant_binds_its_complete_independent_proof(self):
+        paths = set()
+        for variant, (_, configuration, platform, expected_path) in TEST_VARIANTS.items():
+            with self.subTest(variant=variant):
+                f = self.fixture(variant)
+                with f.installed_observation_double():
+                    pinned = self.reader.preflight(f.root, f.config)
+                    regular, proof = self.reader.verify_application_sources(f.root, f.admitted(), f.report())
+                self.assertEqual(pinned['pin']['path'], expected_path)
+                self.assertEqual(pinned['review']['producer']['configuration'], configuration)
+                self.assertEqual(pinned['review']['producer']['platform'], platform)
+                self.assertEqual(regular, f.inventory)
+                self.assertEqual(proof['hanlin_application_contract'], 'package-graph-sdk15-v1')
+                self.assertFalse(proof['new_sdk_or_native_acceptance'])
+                paths.add(expected_path)
+        self.assertEqual(len(paths), 3)
+        self.assertEqual(TEST_VARIANTS['debug-simulator'][3], self.reader.CONTRACT)
+
+    def test_release_selector_regression(self):
+        f = self.fixture('release-simulator')
+        with f.qualified_metadata_double():
+            result = self.reader.preflight(f.root, f.config)
+        self.assertEqual(result['pin']['path'], TEST_VARIANTS['release-simulator'][3])
+
+    def test_contract_paths_cannot_be_interchanged(self):
+        for variant in TEST_VARIANTS:
+            for other, values in TEST_VARIANTS.items():
+                if variant == other: continue
+                with self.subTest(variant=variant, other=other):
+                    f = self.fixture(variant)
+                    pin = f.config['shared_runtime'][self.reader.FIELD]
+                    f.put(values[3], f.commit[f.contract_path])
+                    pin['path'] = values[3]
+                    with f.qualified_metadata_double(), self.assertRaisesRegex(RuntimeError, 'exact shared application source contract selector'):
+                        self.reader.preflight(f.root, f.config)
+                    self.assertEqual(f.calls, [])
+
+    def test_missing_selected_file_never_uses_another_variant(self):
+        for variant in TEST_VARIANTS:
+            with self.subTest(variant=variant):
+                f = self.fixture(variant)
+                other = next(values[3] for name, values in TEST_VARIANTS.items() if name != variant)
+                f.put(other, f.commit[f.contract_path])
+                (f.root / f.contract_path).unlink()
+                with f.qualified_metadata_double(), self.assertRaisesRegex(RuntimeError, 'review bytes differ'):
+                    self.reader.preflight(f.root, f.config)
+                self.assertEqual(f.calls, [])
+
+    def test_other_variant_body_cannot_be_copied_to_the_selected_path(self):
+        for variant in TEST_VARIANTS:
+            for other in TEST_VARIANTS:
+                if variant == other: continue
+                with self.subTest(variant=variant, other=other):
+                    f, donor = self.fixture(variant), self.fixture(other)
+                    f.bind(donor.review)
+                    with f.qualified_metadata_double(), self.assertRaisesRegex(RuntimeError, 'actual selected source or producer'):
+                        self.reader.preflight(f.root, f.config)
+                    self.assertEqual(f.calls, [])
+
+    def test_archive_distribution_and_run_identity_interchange_refuse(self):
+        for field in ('archive_sha256', 'distribution_manifest_sha256', 'run_id'):
+            for variant in TEST_VARIANTS:
+                other = next(name for name in TEST_VARIANTS if name != variant)
+                with self.subTest(field=field, variant=variant):
+                    f, donor = self.fixture(variant), self.fixture(other)
+                    f.config[field] = donor.config[field]
+                    with f.qualified_metadata_double(), self.assertRaisesRegex(RuntimeError, 'actual selected source or producer'):
+                        self.reader.preflight(f.root, f.config)
+
+    def test_same_archive_and_run_ids_do_not_erase_variant_identity(self):
+        f = self.fixture('debug-simulator')
+        donor = copy.deepcopy(f.config)
+        donor.update(schema=TEST_VARIANTS['release-device'][0], configuration='Release', platform='iphoneos')
+        review = copy.deepcopy(f.review)
+        review['producer'] = self.reader.producer_binding(donor)
+        f.bind(review)
+        with f.qualified_metadata_double(), self.assertRaisesRegex(RuntimeError, 'actual selected source or producer'):
+            self.reader.preflight(f.root, f.config)
+
+    def test_other_variant_ownership_is_not_an_original_provider(self):
+        for variant in TEST_VARIANTS:
+            other = next(name for name in TEST_VARIANTS if name != variant)
+            with self.subTest(variant=variant):
+                f, donor = self.fixture(variant), self.fixture(other)
+                qualification = {'shared_runtime_ownership': copy.deepcopy(donor.owner)}
+                with f.qualified_metadata_double(), self.assertRaisesRegex(RuntimeError, 'full membership, ownership or lock'):
+                    self.reader.validate_provider(f.root, f.config, qualification, f.admitted())
+
+    def test_missing_unknown_and_inconsistent_variants_refuse(self):
+        for case in ('missing-configuration', 'missing-platform', 'unknown-platform',
+                     'debug-device', 'schema-platform-mismatch', 'label-mismatch'):
+            with self.subTest(case=case):
+                f = self.fixture('debug-simulator')
+                if case == 'missing-configuration': f.config.pop('configuration')
+                if case == 'missing-platform': f.config.pop('platform')
+                if case == 'unknown-platform': f.config['platform'] = 'watchos'
+                if case == 'debug-device': f.config['platform'] = 'iphoneos'
+                if case == 'schema-platform-mismatch': f.config['schema'] = TEST_VARIANTS['release-device'][0]
+                if case == 'label-mismatch': f.config['variant'] = 'release-device'
+                with f.qualified_metadata_double(), self.assertRaisesRegex(RuntimeError, 'original editor application variant'):
+                    self.reader.preflight(f.root, f.config)
+
+    def test_duplicate_variant_selectors_or_paths_refuse(self):
+        for case in ('selector', 'path'):
+            with self.subTest(case=case):
+                f = self.fixture('debug-simulator')
+                rows = copy.deepcopy(self.reader.VARIANT_CONTRACTS)
+                if case == 'selector': rows = (*rows, rows[0])
+                if case == 'path': rows[1]['path'] = rows[0]['path']
+                with patch.object(self.reader, 'VARIANT_CONTRACTS', rows), f.qualified_metadata_double():
+                    with self.assertRaisesRegex(RuntimeError, 'Duplicate or incomplete original editor application variants'):
+                        self.reader.preflight(f.root, f.config)
+
+    def test_duplicate_contract_json_keys_refuse(self):
+        for case in ('root-producer', 'nested-run-id'):
+            with self.subTest(case=case):
+                f = self.fixture('release-device')
+                raw = f.encoded(f.review)
+                if case == 'root-producer': raw = raw.replace(b'{\n', b'{\n  "producer": null,\n', 1)
+                else:
+                    key = ('"run_id": ' + json.dumps(f.review['producer']['run_id'])).encode()
+                    self.assertEqual(raw.count(key), 1)
+                    raw = raw.replace(key, key + b',\n    ' + key, 1)
+                f.put(f.contract_path, raw)
+                f.config['shared_runtime'][self.reader.FIELD]['sha256'] = digest(raw)
+                with f.qualified_metadata_double(), self.assertRaisesRegex(RuntimeError, 'Duplicate original shared application contract key'):
+                    self.reader.preflight(f.root, f.config)
+                self.assertEqual(f.calls, [])
+
+    def test_each_variant_remains_blocked_by_the_original_unbound_fixture(self):
+        raw = PENDING.read_bytes()
+        for variant in TEST_VARIANTS:
+            with self.subTest(variant=variant):
+                f = self.fixture(variant)
+                f.put(f.contract_path, raw)
+                f.config['shared_runtime'][self.reader.FIELD]['sha256'] = digest(raw)
+                with f.qualified_metadata_double(), self.assertRaisesRegex(RuntimeError, 'producer contract is unbound'):
+                    self.reader.preflight(f.root, f.config)
+                self.assertEqual(f.calls, [])
 
 
 if __name__ == '__main__':

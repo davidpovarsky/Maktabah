@@ -15,6 +15,18 @@ import runpy
 from original_editor_hanlin_source_composition import original, original_is_committed
 
 CONTRACT = 'Scripts/CI/original-editor-hanlin-application-source.inputs.json'
+# These are the three original producer variants. A contract is selected from
+# its actual producer configuration; no JSON is retargeted during a build.
+VARIANT_CONTRACTS = (
+    {'name': 'debug-simulator', 'schema': 3, 'configuration': 'Debug',
+     'platform': 'iphonesimulator', 'path': CONTRACT},
+    {'name': 'release-simulator', 'schema': 'otzaria.original-editor.production-input/1',
+     'configuration': 'Release', 'platform': 'iphonesimulator',
+     'path': 'Scripts/CI/original-editor-hanlin-application-source-release-simulator.inputs.json'},
+    {'name': 'release-device', 'schema': 'otzaria.original-editor.production-input/1',
+     'configuration': 'Release', 'platform': 'iphoneos',
+     'path': 'Scripts/CI/original-editor-hanlin-application-source-release-device.inputs.json'},
+)
 SCHEMA = 'otzaria.shared-editor-hanlin-application-source/1'
 BOUND = 'BOUND_ORIGINAL_SHARED_APPLICATION_SOURCE'
 SCOPE = 'EXACT_COMPLETE_APPLICATION_PROOF_AND_ORIGINAL_SHARED_COMPILED_SOURCE'
@@ -115,7 +127,46 @@ def application_selection(root, config, api):
             'vendorReview': copy.deepcopy(reviewed)}
 
 
+def application_variant(config):
+    """Select one complete original variant before any producer restoration."""
+    rows = VARIANT_CONTRACTS
+    keys = {'name', 'schema', 'configuration', 'platform', 'path'}
+    require(isinstance(rows, (tuple, list)) and len(rows) == 3
+            and all(isinstance(row, dict) and set(row) == keys for row in rows),
+            'Duplicate or incomplete original editor application variants')
+    require({row['name'] for row in rows}
+                == {'debug-simulator', 'release-simulator', 'release-device'}
+            and len({row['path'] for row in rows}) == 3
+            and len({(row['schema'], row['configuration'], row['platform'])
+                     for row in rows}) == 3,
+            'Duplicate or incomplete original editor application variants')
+    matches = [row for row in rows
+               if type(config.get('schema')) is type(row['schema'])
+               and all(config.get(key) == row[key]
+                       for key in ('schema', 'configuration', 'platform'))]
+    require(len(matches) == 1
+            and ('variant' not in config or config['variant'] == matches[0]['name']),
+            'Missing, unknown or inconsistent original editor application variant')
+    return dict(matches[0])
+
+
+def read_application_contract(root, pin):
+    """Retain the original committed-file checks and reject duplicate JSON keys."""
+    reviewed = original.read_committed_review(root, pin)
+    def unique_pairs(pairs):
+        result = {}
+        for key, value in pairs:
+            require(key not in result, 'Duplicate original shared application contract key: ' + key)
+            result[key] = value
+        return result
+    raw = original.git(root, 'show', 'HEAD:' + pin['path'])
+    value = json.loads(raw, object_pairs_hook=unique_pairs)
+    require(value == reviewed, 'Original shared application contract changed during its review')
+    return value
+
+
 def producer_binding(config):
+    variant = application_variant(config)
     result = {key: config.get(key) for key in PRODUCER_FIELDS}
     require(result['repository'] == 'davidpovarsky/anytype-swift'
             and isinstance(result['producer_kind'], str) and result['producer_kind']
@@ -132,7 +183,8 @@ def producer_binding(config):
             and hex_value(shared.get('swift_ai_revision'), 40)
             and hex_value(shared.get('clang_manifest_sha256')),
             'Original shared producer source, lock or Clang identity is incomplete')
-    result.update(hanlin_revision=shared['hanlin_revision'],
+    result.update(configuration=variant['configuration'], platform=variant['platform'],
+                  hanlin_revision=shared['hanlin_revision'],
                   swift_ai_revision=shared['swift_ai_revision'],
                   clang_manifest_sha256=shared['clang_manifest_sha256'])
     return result
@@ -151,11 +203,12 @@ def preflight(root, config):
         return None
     require(config.get('schema') in (3, 'otzaria.original-editor.production-input/1'),
             'Application proof requires the original shared producer admission')
+    variant = application_variant(config)
     pin = shared.get(FIELD)
     require(isinstance(pin, dict) and set(pin) == {'path', 'sha256'}
-            and pin['path'] == CONTRACT and hex_value(pin['sha256']),
+            and pin['path'] == variant['path'] and hex_value(pin['sha256']),
             'Missing exact shared application source contract selector')
-    review = original.read_committed_review(root, pin)
+    review = read_application_contract(root, pin)
     require(review.get('schema') == SCHEMA and review.get('bindingStatus') == BOUND,
             'Shared application producer contract is unbound; original owner handoff required')
     require(set(review) == {'schema', 'bindingStatus', 'scope', 'mode', 'consumerAPI',
