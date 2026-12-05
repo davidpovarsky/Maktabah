@@ -1,0 +1,30 @@
+{
+  "base": "2251fa9af33be3d688d0ce489606dd217ffbf153",
+  "paths": {
+    "run-faithful-production-release.py": {
+      "sha256": "1d669a0287e06010f93b5bcb821ce973b4db868f93dc900b50ed4240e37fc738",
+      "bytes": 13620
+    },
+    "runtime27-hosted-source-inputs.py": {
+      "sha256": "6d6841b8d4a173bf83e778a64cc96b0368705bef7a3df65f9b0f33c2d593e10a",
+      "bytes": 45027
+    },
+    "runtime27_hosted_inputs.py": {
+      "sha256": "00c96ce1fe997b709e2c29000e890cb718fe03985123f9cbce4f8174a6664ead",
+      "bytes": 15630
+    },
+    "prepare-faithful-ipad-fixtures.py": {
+      "sha256": "19c79cbcd58669ec0a2605fff33e4778367c9fe1bec1a7eea4cf888d9485072d",
+      "bytes": 4384
+    },
+    "original_editor_device_signature.py": {
+      "sha256": "22fbb613ab621abdcc34139efeebea685dc0666733331c7e78614c8cc64fd757",
+      "bytes": 36951
+    }
+  },
+  "changedSource": {
+    "path": "Scripts/CI/run-faithful-production-release.py",
+    "beforeSHA256": "614db5f0f46d3644c1f6657657f726a74b5c92b407f3bc89fd38f776d0993d30",
+    "afterSHA256": "1d669a0287e06010f93b5bcb821ce973b4db868f93dc900b50ed4240e37fc738"
+  }
+}
