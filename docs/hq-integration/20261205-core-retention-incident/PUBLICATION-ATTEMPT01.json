@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_6c139b5e5245",
+    "type": "job_result",
+    "source": "script_run@host_a7a5c99a2800101b",
+    "severity": "warning",
+    "tool": "script_run",
+    "host": "host_a7a5c99a2800101b",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": 1796511693.3585067,
+    "started_at": "2026-12-05T23:01:33.461237+00:00",
+    "finished_at": "2026-12-05T23:01:33.905512+00:00",
+    "duration_s": 0.44,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 300,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_2084cdcd83e245e9bbd967412bf324bf/script.py\", line 62, in <module>\n    git('add',['add','docs/hq-integration/20261205-core-retention-incident'])\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_2084cdcd83e245e9bbd967412bf324bf/script.py\", line 25, in git\n    assert r.returncode==0,(label,r.stderr.decode(errors='replace')[-2000:])\nAssertionError: ('add', 'The following paths and/or pathspecs matched paths that exist\\noutside of your sparse-checkout definition, so will not be\\nupdated in the index:\\ndocs/hq-integration/20261205-core-retention-incident/EVIDENCE-PACKET.json\\ndocs/hq-integration/20261205-core-retention-incident/HANDOFF.md\\ndocs/hq-integration/20261205-core-retention-incident/POLICY-IDENTITY.json\\ndocs/hq-integration/20261205-core-retention-incident/RAW-EVIDENCE.tar.gz\\ndocs/hq-integration/20261205-core-retention-incident/RAW-MANIFEST.json\\ndocs/hq-integration/20261205-core-retention-incident/RETENTION-Mac1.json\\ndocs/hq-integration/20261205-core-retention-incident/RETENTION-Mac2.json\\nhint: If you intend to update such entries, try one of the following:\\nhint: * Use the --sparse option.\\nhint: * Disable or modify the sparsity rules.\\nhint: Disable this message with \"git config set advice.updateSparsePath false\"\\n')"
+  }
+}
