@@ -1,0 +1,202 @@
+{
+  "atUTC": "2026-12-05T19:34:39.221837+00:00",
+  "newManifestSHA256": "01a4eef1e2cbf572716e1e8dfaa9fb683013caeb0d99453c22e81e08f113f020",
+  "originalVerifierSHA256": "c575f418c05bbf2f5f6b05110274045441cab1548eb9931406b907d31164c650",
+  "rawResultBytes": 32493685,
+  "rawResultSHA256": "95f6e254df78245aba36cbb75a17b1c5007a2525453000bef078de0bf9f33f10",
+  "rawRoot": "/Users/m1/builds/otz-sdk-native-compare-82e3b3e5",
+  "rows": [
+    {
+      "nested": [],
+      "outerAdded": [
+        "ReactNativeHeaders.xcframework/.artifact-manifest.json"
+      ],
+      "outerContentChanged": [
+        "ReactNativeHeaders.xcframework/_CodeSignature/CodeDirectory",
+        "ReactNativeHeaders.xcframework/_CodeSignature/CodeResources"
+      ],
+      "outerRemoved": [],
+      "target": "ReactNativeHeaders"
+    },
+    {
+      "nested": [],
+      "outerAdded": [
+        "React.xcframework/.artifact-manifest.json"
+      ],
+      "outerContentChanged": [
+        "React.xcframework/_CodeSignature/CodeDirectory",
+        "React.xcframework/_CodeSignature/CodeResources"
+      ],
+      "outerRemoved": [],
+      "target": "React"
+    },
+    {
+      "nested": [],
+      "outerAdded": [
+        "ReactNativeDependencies.xcframework/.artifact-manifest.json"
+      ],
+      "outerContentChanged": [
+        "ReactNativeDependencies.xcframework/_CodeSignature/CodeDirectory",
+        "ReactNativeDependencies.xcframework/_CodeSignature/CodeResources"
+      ],
+      "outerRemoved": [],
+      "target": "ReactNativeDependencies"
+    },
+    {
+      "nested": [],
+      "outerAdded": [
+        "hermesvm.xcframework/.artifact-manifest.json"
+      ],
+      "outerContentChanged": [
+        "hermesvm.xcframework/_CodeSignature/CodeDirectory",
+        "hermesvm.xcframework/_CodeSignature/CodeResources"
+      ],
+      "outerRemoved": [],
+      "target": "hermesvm"
+    },
+    {
+      "nested": [],
+      "outerAdded": [
+        "ExpoModulesJSI.xcframework/.artifact-manifest.json"
+      ],
+      "outerContentChanged": [],
+      "outerRemoved": [],
+      "target": "ExpoModulesJSI"
+    },
+    {
+      "nested": [],
+      "outerAdded": [
+        "ExpoModulesCore.xcframework/.artifact-manifest.json"
+      ],
+      "outerContentChanged": [
+        "ExpoModulesCore.xcframework/_CodeSignature/CodeDirectory",
+        "ExpoModulesCore.xcframework/_CodeSignature/CodeResources"
+      ],
+      "outerRemoved": [],
+      "target": "ExpoModulesCore"
+    },
+    {
+      "nested": [],
+      "outerAdded": [
+        "ExpoModulesWorklets.xcframework/.artifact-manifest.json"
+      ],
+      "outerContentChanged": [
+        "ExpoModulesWorklets.xcframework/_CodeSignature/CodeDirectory",
+        "ExpoModulesWorklets.xcframework/_CodeSignature/CodeResources"
+      ],
+      "outerRemoved": [],
+      "target": "ExpoModulesWorklets"
+    },
+    {
+      "nested": [],
+      "outerAdded": [
+        "ExpoUI.xcframework/.artifact-manifest.json"
+      ],
+      "outerContentChanged": [
+        "ExpoUI.xcframework/.source-build-receipt.json",
+        "ExpoUI.xcframework/Info.plist",
+        "ExpoUI.xcframework/_CodeSignature/CodeDirectory",
+        "ExpoUI.xcframework/_CodeSignature/CodeResources",
+        "ExpoUI.xcframework/ios-arm64/ExpoUI.framework/Modules/ExpoUI.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo",
+        "ExpoUI.xcframework/ios-arm64/ExpoUI.framework/_CodeSignature/CodeDirectory",
+        "ExpoUI.xcframework/ios-arm64/ExpoUI.framework/_CodeSignature/CodeResources",
+        "ExpoUI.xcframework/ios-arm64_x86_64-simulator/ExpoUI.framework/Modules/ExpoUI.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+        "ExpoUI.xcframework/ios-arm64_x86_64-simulator/ExpoUI.framework/Modules/ExpoUI.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo",
+        "ExpoUI.xcframework/ios-arm64_x86_64-simulator/ExpoUI.framework/_CodeSignature/CodeDirectory",
+        "ExpoUI.xcframework/ios-arm64_x86_64-simulator/ExpoUI.framework/_CodeSignature/CodeResources"
+      ],
+      "outerRemoved": [],
+      "target": "ExpoUI"
+    },
+    {
+      "nested": [],
+      "outerAdded": [
+        "ExpoAsset.xcframework/.artifact-manifest.json"
+      ],
+      "outerContentChanged": [
+        "ExpoAsset.xcframework/.source-build-receipt.json",
+        "ExpoAsset.xcframework/Info.plist",
+        "ExpoAsset.xcframework/_CodeSignature/CodeDirectory",
+        "ExpoAsset.xcframework/_CodeSignature/CodeResources",
+        "ExpoAsset.xcframework/ios-arm64/ExpoAsset.framework/Modules/ExpoAsset.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo",
+        "ExpoAsset.xcframework/ios-arm64/ExpoAsset.framework/_CodeSignature/CodeDirectory",
+        "ExpoAsset.xcframework/ios-arm64/ExpoAsset.framework/_CodeSignature/CodeResources",
+        "ExpoAsset.xcframework/ios-arm64_x86_64-simulator/ExpoAsset.framework/Modules/ExpoAsset.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+        "ExpoAsset.xcframework/ios-arm64_x86_64-simulator/ExpoAsset.framework/Modules/ExpoAsset.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo",
+        "ExpoAsset.xcframework/ios-arm64_x86_64-simulator/ExpoAsset.framework/_CodeSignature/CodeDirectory",
+        "ExpoAsset.xcframework/ios-arm64_x86_64-simulator/ExpoAsset.framework/_CodeSignature/CodeResources"
+      ],
+      "outerRemoved": [],
+      "target": "ExpoAsset"
+    },
+    {
+      "nested": [],
+      "outerAdded": [
+        "ExpoBrownfield.xcframework/.artifact-manifest.json"
+      ],
+      "outerContentChanged": [
+        "ExpoBrownfield.xcframework/_CodeSignature/CodeDirectory",
+        "ExpoBrownfield.xcframework/_CodeSignature/CodeResources"
+      ],
+      "outerRemoved": [],
+      "target": "ExpoBrownfield"
+    },
+    {
+      "nested": [
+        {
+          "added": 0,
+          "contentChanged": [
+            {
+              "newBytes": 219235,
+              "newSHA256": "1019ac5379ca53db794ebfdd40a5dc9a26f3b8d680fda4e574b058caf5159097",
+              "oldBytes": 219235,
+              "oldSHA256": "ef92013d6d41bd0b58b382014e1c0ef08ecfd9e2584c2b87b6c110bd489367ee",
+              "path": "MiniAppSDK/docs/miniapp-sdk/extension-reachability.json"
+            },
+            {
+              "newBytes": 41015,
+              "newSHA256": "cd84f0244608f42a091fe112f58b62b9ee5cdac9d3f682a08c515fd2a0d1e9f8",
+              "oldBytes": 41015,
+              "oldSHA256": "edb049842ff1d5a1cf6d30319761405bdd1fbcf85e92cf829184f8c4f45593ac",
+              "path": "MiniAppSDK/docs/miniapp-sdk/extension-reachability.md"
+            },
+            {
+              "newBytes": 590223,
+              "newSHA256": "7761a59b9b745f0d99e62fcb30cea1d60c5550e0eee7d25d0eedc29eec01b644",
+              "oldBytes": 590223,
+              "oldSHA256": "fb9b7a9296490310d4f3c238253c59ecd4666b7c19ecea62b47600a9d93de23f",
+              "path": "MiniAppSDK/docs/miniapp-sdk/source-inventory.json"
+            },
+            {
+              "newBytes": 5268748,
+              "newSHA256": "589cb95cf82f8275e857cdf0b4b8d8c0660fd8bf5e5d6d5534eaaf3415b41657",
+              "oldBytes": 5268718,
+              "oldSHA256": "79aa08b28d3ec72afbc0198834350d60cfc65a99355c41d7ad21397e56ab2885",
+              "path": "MiniAppSDK/miniapp-sdk.json"
+            },
+            {
+              "newBytes": 21160,
+              "newSHA256": "a934caa95793a2411f7504c38663b08ae3f92b6588c39dc97f95fdbbcb19a03d",
+              "oldBytes": 21065,
+              "oldSHA256": "3d5e3158b0d940d5c4a4b873b8e21c62191ea8be8a8e770c4eade88f2314ff79",
+              "path": "MiniAppSDK/scriptwidget/original-api.d.ts"
+            }
+          ],
+          "entriesCompared": 28810,
+          "metadataOnlyChanged": 28805,
+          "name": "HanlinNodeHostSupport/AI_HLY/RuntimeHostResources.zip",
+          "removed": 0
+        }
+      ],
+      "outerAdded": [],
+      "outerContentChanged": [
+        "HanlinNodeHostSupport/AI_HLY/RuntimeHostResources.zip"
+      ],
+      "outerRemoved": [],
+      "target": "HanlinNodeHostSupport"
+    }
+  ],
+  "schema": "otz-native-entry-comparison-summary-v1",
+  "scope": "Every original public ZIP SHA/size checked using original downloader and all payload entries compared; component-only, no new native execution or full-App acceptance.",
+  "status": "ALL11_CHANGED_ARCHIVES_COMPARED"
+}

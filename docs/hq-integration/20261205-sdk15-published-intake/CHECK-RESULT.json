@@ -1,0 +1,28 @@
+{
+  "byteIdentical": true,
+  "checkInventorySHA256": "a189e3cd9ce64f865b8fdee2fdd425cbecf2e95caa2d6e0acdb8bcedeacdb239",
+  "installInventorySHA256": "a189e3cd9ce64f865b8fdee2fdd425cbecf2e95caa2d6e0acdb8bcedeacdb239",
+  "originalReadOnlyCheck": {
+    "argv": [
+      "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+      "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Scripts/CI/prepare-hanlin-sdk.py",
+      "--sha",
+      "50b69740252c519d46a46ec0e766b17cf25c8064",
+      "--mode",
+      "application-v1",
+      "--application-contract",
+      "package-graph-sdk15-v1",
+      "--source-repository",
+      "/Users/m1/builds/otz-integration-sdk-82e3b3e5/canonical-sdk/source",
+      "--verify-only",
+      "--output",
+      "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-consumer-custody/CHECK-INVENTORY.json"
+    ],
+    "endUTC": "2026-12-05T19:33:13.809076+00:00",
+    "exit": 0,
+    "name": "check",
+    "startUTC": "2026-12-05T19:33:04.668191+00:00"
+  },
+  "rawCheckPath": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-consumer-custody/CHECK-INVENTORY.json",
+  "status": "PASS"
+}

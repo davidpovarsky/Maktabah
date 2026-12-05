@@ -1,0 +1,31 @@
+{
+  "contractSHA256": "982407501c642641a5cba81903634694d1f31854dd586821ff944af3d39d0e01",
+  "manifestInputCount": 26,
+  "materializationExecuted": false,
+  "mode": "application-v1",
+  "nativeAcceptance": false,
+  "originalAppAdmission": false,
+  "products": [
+    "HanlinAgentCore",
+    "HanlinApplication",
+    "HanlinChatCore",
+    "HanlinChatUI",
+    "HanlinExternalBridge",
+    "HanlinExternalBridgeUI",
+    "HanlinHostContracts",
+    "HanlinMiniAppsBridge",
+    "HanlinMiniAppsPicker",
+    "HanlinPlatformContracts",
+    "HanlinPresentationKit",
+    "HanlinRichUI",
+    "HanlinScriptExtensions",
+    "HanlinScriptUI",
+    "HanlinTorahTools"
+  ],
+  "profileStatus": "QUALIFIED_ORIGINAL_GENERATOR",
+  "revision": "50b69740252c519d46a46ec0e766b17cf25c8064",
+  "schema": "maktabah-hanlin-original-application-package-graph-v1",
+  "status": "SOURCE_CONTRACT_VERIFIED",
+  "tree": "7d0e745996965a4adb1e2a0cab49ab79d3b7f820",
+  "verifiedSourceFiles": 38
+}
