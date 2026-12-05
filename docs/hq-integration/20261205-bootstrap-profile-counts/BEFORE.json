@@ -1,0 +1,301 @@
+{
+  "checks": [
+    {
+      "case": "original-49-search-assertions",
+      "evidence": {},
+      "passed": true
+    },
+    {
+      "case": "miniTest10-original-install-predicate",
+      "evidence": {
+        "actualDocuments": 18879,
+        "canonicalDocuments": 18879
+      },
+      "passed": true
+    },
+    {
+      "case": "miniTest10-records-original-artifact-witness",
+      "evidence": {},
+      "passed": false
+    },
+    {
+      "case": "miniTest10-original-restore-predicate",
+      "evidence": {},
+      "passed": true
+    },
+    {
+      "case": "production-original-install-predicate",
+      "evidence": {
+        "actualDocuments": 7925185,
+        "canonicalDocuments": 7925185
+      },
+      "passed": false
+    },
+    {
+      "case": "production-records-original-artifact-witness",
+      "evidence": {},
+      "passed": false
+    },
+    {
+      "case": "production-original-restore-predicate",
+      "evidence": {},
+      "passed": false
+    },
+    {
+      "case": "missing-original-manifest",
+      "evidence": {
+        "closes": 1,
+        "countCalls": 1,
+        "rejected": false,
+        "searchCalls": 1,
+        "zayitRequests": 6
+      },
+      "passed": false
+    },
+    {
+      "case": "original-source-admission-failure",
+      "evidence": {
+        "closes": 1,
+        "countCalls": 1,
+        "rejected": false,
+        "searchCalls": 1,
+        "zayitRequests": 6
+      },
+      "passed": false
+    },
+    {
+      "case": "active-profile-changed",
+      "evidence": {
+        "closes": 1,
+        "countCalls": 1,
+        "rejected": false,
+        "searchCalls": 1,
+        "zayitRequests": 6
+      },
+      "passed": false
+    },
+    {
+      "case": "active-profile-version-changed",
+      "evidence": {
+        "closes": 1,
+        "countCalls": 1,
+        "rejected": false,
+        "searchCalls": 1,
+        "zayitRequests": 6
+      },
+      "passed": false
+    },
+    {
+      "case": "manifest-profile-mismatch",
+      "evidence": {
+        "closes": 1,
+        "countCalls": 1,
+        "rejected": false,
+        "searchCalls": 1,
+        "zayitRequests": 6
+      },
+      "passed": false
+    },
+    {
+      "case": "manifest-version-mismatch",
+      "evidence": {
+        "closes": 1,
+        "countCalls": 1,
+        "rejected": false,
+        "searchCalls": 1,
+        "zayitRequests": 6
+      },
+      "passed": false
+    },
+    {
+      "case": "database-digest-mismatch",
+      "evidence": {
+        "closes": 1,
+        "countCalls": 1,
+        "rejected": false,
+        "searchCalls": 1,
+        "zayitRequests": 6
+      },
+      "passed": false
+    },
+    {
+      "case": "database-book-count-mismatch",
+      "evidence": {
+        "closes": 1,
+        "countCalls": 1,
+        "rejected": false,
+        "searchCalls": 1,
+        "zayitRequests": 6
+      },
+      "passed": false
+    },
+    {
+      "case": "source-document-count-mismatch",
+      "evidence": {
+        "closes": 1,
+        "countCalls": 1,
+        "rejected": false,
+        "searchCalls": 1,
+        "zayitRequests": 6
+      },
+      "passed": false
+    },
+    {
+      "case": "lexical-document-count-mismatch",
+      "evidence": {
+        "closes": 1,
+        "countCalls": 1,
+        "rejected": false,
+        "searchCalls": 1,
+        "zayitRequests": 6
+      },
+      "passed": false
+    },
+    {
+      "case": "missing-artifact-identity",
+      "evidence": {
+        "closes": 1,
+        "countCalls": 1,
+        "rejected": false,
+        "searchCalls": 1,
+        "zayitRequests": 6
+      },
+      "passed": false
+    },
+    {
+      "case": "missing-observed-database-digest",
+      "evidence": {
+        "closes": 1,
+        "countCalls": 1,
+        "rejected": false,
+        "searchCalls": 1,
+        "zayitRequests": 6
+      },
+      "passed": false
+    },
+    {
+      "case": "zero-observed-books",
+      "evidence": {
+        "closes": 1,
+        "countCalls": 1,
+        "rejected": false,
+        "searchCalls": 1,
+        "zayitRequests": 6
+      },
+      "passed": false
+    },
+    {
+      "case": "zero-observed-lines",
+      "evidence": {
+        "closes": 1,
+        "countCalls": 1,
+        "rejected": false,
+        "searchCalls": 1,
+        "zayitRequests": 6
+      },
+      "passed": false
+    },
+    {
+      "case": "negative-observed-lines",
+      "evidence": {
+        "closes": 1,
+        "countCalls": 1,
+        "rejected": false,
+        "searchCalls": 1,
+        "zayitRequests": 6
+      },
+      "passed": false
+    },
+    {
+      "case": "engine-document-count-mismatch",
+      "evidence": {
+        "closes": 1,
+        "countCalls": 1,
+        "rejected": false,
+        "searchCalls": 1,
+        "zayitRequests": 6
+      },
+      "passed": false
+    },
+    {
+      "case": "empty-engine-index",
+      "evidence": {
+        "closes": 1,
+        "countCalls": 1,
+        "rejected": false,
+        "searchCalls": 1,
+        "zayitRequests": 6
+      },
+      "passed": false
+    },
+    {
+      "case": "mini-v6-contract-cannot-be-relaxed",
+      "evidence": {
+        "closes": 1,
+        "countCalls": 1,
+        "rejected": false,
+        "searchCalls": 1,
+        "zayitRequests": 6
+      },
+      "passed": false
+    },
+    {
+      "case": "uses-original-storage-read-lock-order-and-source-admission",
+      "evidence": {},
+      "passed": false
+    },
+    {
+      "case": "old-report-decodes-and-restores-through-fresh-admission",
+      "evidence": {},
+      "passed": true
+    },
+    {
+      "case": "install-cannot-pass-without-current-artifact-count-witness",
+      "evidence": {},
+      "passed": false
+    },
+    {
+      "case": "restore-cannot-pass-without-current-artifact-count-witness",
+      "evidence": {},
+      "passed": false
+    },
+    {
+      "case": "production-database-only-install-keeps-original-path",
+      "evidence": {},
+      "passed": true
+    },
+    {
+      "case": "production-database-only-restore-keeps-original-path",
+      "evidence": {},
+      "passed": true
+    },
+    {
+      "case": "existing-install-digest-fence-remains-required",
+      "evidence": {},
+      "passed": true
+    },
+    {
+      "case": "existing-dictionary-fence-remains-required",
+      "evidence": {},
+      "passed": true
+    },
+    {
+      "case": "existing-prior-failure-remains-failed-on-restore",
+      "evidence": {},
+      "passed": true
+    },
+    {
+      "case": "existing-unsuccessful-restore-remains-failed",
+      "evidence": {},
+      "passed": true
+    }
+  ],
+  "legacyAssertions": 49,
+  "passed": 10,
+  "schema": "otzaria.bootstrap-profile-count-fixture/1",
+  "scope": "unchanged production method/report/install+restore predicates and manifest DTO with explicit engine, database, installed-source and lock boundaries; not native installer or application acceptance",
+  "status": "FAIL",
+  "total": 35,
+  "compileExit": 0,
+  "runExit": 1
+}

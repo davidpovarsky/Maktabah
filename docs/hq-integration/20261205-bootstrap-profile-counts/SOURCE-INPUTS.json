@@ -1,0 +1,49 @@
+{
+  "parent": "c57eaa0b03e09336bb905251cb41851640ade40a",
+  "branch": "otz/integration-bootstrap-profile-counts-82e3b3e5",
+  "productBefore": {
+    "bytes": 26088,
+    "sha256": "636beef525e91ee53d0cfdbd6ca11bf768bcbb5ed2eee2284c473f86d110a929",
+    "origin": "exact-product-commit:c57eaa0b03e09336bb905251cb41851640ade40a"
+  },
+  "productAfter": {
+    "bytes": 29019,
+    "sha256": "c7a6cd7ff1aec712b3a98bdadcecb5bd1e7ab5aa6b157318c59150110c14d058",
+    "origin": "working-tree"
+  },
+  "onlyProductPath": "Source/Otzaria/Bootstrap/OtzariaNativeBootstrapAcceptanceRunner.swift",
+  "originalAPIs": {
+    "Source/Otzaria/Search/OtzariaSearchIndexManager.swift": {
+      "sha256": "42d133b5c922fcc286dc1a40a3050d8fbd9641f8f37ca411398c9f540958277f",
+      "bytes": 31993,
+      "scope": "read-only original API provenance; boundary is not compiled by this fixture"
+    },
+    "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactPolicy.swift": {
+      "sha256": "f2f8a4b752c79a08a178ca1783247537f4561fe7e2615a9b1873fe192f252c9d",
+      "bytes": 17085,
+      "scope": "read-only original API provenance; boundary is not compiled by this fixture"
+    },
+    "Source/Otzaria/Storage/ITorahSharedContainer.swift": {
+      "sha256": "d337c4da68078dacf0ca155fd0ab89925694d9e43fdb363ff1e5e31e44be3aa7",
+      "bytes": 114324,
+      "scope": "read-only original API provenance; boundary is not compiled by this fixture"
+    },
+    "Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift": {
+      "sha256": "b2dcb938d724eb01619e95d14a915f55de069da4b09ac007c15da92ecdd6d84d",
+      "bytes": 2720,
+      "scope": "read-only original API provenance; boundary is not compiled by this fixture"
+    }
+  },
+  "original49AssertionBodyUnchanged": true,
+  "identicalCaseNames": true,
+  "identicalDriverAndFixtureInputs": true,
+  "swiftVersion": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "canonicalProductionManifest": "/Users/m1/validation/otz-final01-corpus-v40-20261203/otzaria-search-manifest.json",
+  "canonicalUntouched": true,
+  "testScope": "unchanged production method/report/install+restore predicates and manifest DTO with explicit engine, database, installed-source and lock boundaries; not native installer or application acceptance",
+  "toolJobs": [
+    "job_1809c995e9cc",
+    "job_f9cb563540a9",
+    "job_b245f960edb8"
+  ]
+}

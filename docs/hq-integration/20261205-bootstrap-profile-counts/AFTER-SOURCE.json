@@ -1,0 +1,59 @@
+{
+  "inputs": {
+    "Source/Otzaria/Bootstrap/OtzariaNativeBootstrapAcceptanceRunner.swift": {
+      "bytes": 29019,
+      "sha256": "c7a6cd7ff1aec712b3a98bdadcecb5bd1e7ab5aa6b157318c59150110c14d058",
+      "origin": "working-tree"
+    },
+    "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactManifest.swift": {
+      "bytes": 8049,
+      "sha256": "bd0615f1375b4d5be8b25ce35259a3d35b454638737f91c870c24e0134a48062",
+      "origin": "exact-HEAD-blob"
+    },
+    "Tests/HQ/search/BootstrapSearchAcceptanceFixtures.swift": {
+      "bytes": 9415,
+      "sha256": "6900147ec3dbb2d007ae312f6de1a63a7afcea10affaca02be60f8b24e4354bd",
+      "origin": "working-tree"
+    },
+    "Vendor/ZayitSearchPort/Swift/ZayitSearchModels.swift": {
+      "bytes": 5361,
+      "sha256": "91c9d4893ab6a5292e604e222db597cf7876b2932887e5e543b55c1a9a8296d9",
+      "origin": "exact-HEAD-blob"
+    },
+    "Tests/HQ/search/Fixtures/otzaria-miniTest10-v6-manifest.json": {
+      "bytes": 4467,
+      "sha256": "ae3bd170dc4650806a9fdda1beefe682eeefb5abde886363d6feac999603f8d4",
+      "origin": "working-tree"
+    },
+    "Tests/HQ/search/Fixtures/otzaria-v40-manifest.json": {
+      "bytes": 7413,
+      "sha256": "c10824ac3cc38514b64cb59e0c588c8b56d5d86ac3213bcd56bd75048cfb2b8b",
+      "origin": "working-tree"
+    }
+  },
+  "extractions": {
+    "Report": {
+      "sha256": "4e73b4eb2e8a51a55a208e96fbd88ff3375e1f657f9c035660c9eabed56f596a",
+      "adaptation": "remove only enclosing private access modifier"
+    },
+    "populateSearchState": {
+      "sha256": "1ca483d29537f0e35b195eeaeafba9b6e2a46fffd94d966742be429867a5f903",
+      "adaptation": "none"
+    },
+    "installAcceptance": {
+      "sha256": "e79edfa431acab10da7603a27fa7241cff86cd5767267dd26bae0c469367af57",
+      "adaptation": "none"
+    },
+    "restoreAcceptance": {
+      "sha256": "e693e689be534613cf7adeb116817f6d25dbcff910ae5d2e6eff7bca28759204",
+      "adaptation": "none"
+    },
+    "OtzariaSearchArtifactManifest": {
+      "sha256": "d631e78f5c1919a7636b34d5a8710e30e354d362dadde0689a45e0773030a1e9",
+      "adaptation": "none"
+    }
+  },
+  "driverSHA256": "7ef24e493085372b043df7a438e92bd5d83c9a4da4d367338dd286d10c54d0c0",
+  "testCaseSHA256": "acab738c04dac7063ba290fee4806aaba8ab32eeb0679b4207ee59a8d4987f0d",
+  "scope": "source-bound acceptance predicates and original decoding, explicit engine/DB/source-admission/lock boundaries; no native installer/application validity"
+}
