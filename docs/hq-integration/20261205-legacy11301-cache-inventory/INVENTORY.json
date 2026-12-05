@@ -1,0 +1,659 @@
+{
+  "schema": "otzaria.legacy11301-cache-readonly-inventory/1",
+  "releaseRoot": "/Users/m1/builds/otz-release-20261203",
+  "noWritesToLegacyRoot": true,
+  "noDeletion": true,
+  "status": "RETAINED_NO_RETIREMENT_NEEDED_AFTER_CAPACITY_RECOVERED",
+  "atUTC": "2026-12-05T21:04:36.251647+00:00",
+  "scope": "ONLY_LEGACY11301_CACHE_ROOTS_NO_WRITES",
+  "rows": [
+    {
+      "path": "/Users/m1/builds/otz-release-20261203/source/Vendor/OtzariaSearchEngine/ios_bridge/target",
+      "files": 10827,
+      "directories": 4527,
+      "logicalBytes": 2930334490,
+      "allocatedBytes": 2962198528,
+      "uidSet": [
+        501
+      ],
+      "latestChangeUTC": "2026-12-03T20:22:24.708776+00:00",
+      "symlinks": [],
+      "specialFiles": [],
+      "multipleLinkFiles": 2,
+      "idleSeconds": 175326,
+      "lsof": {
+        "exitCode": 1,
+        "output": "",
+        "error": "",
+        "empty": true
+      }
+    },
+    {
+      "path": "/Users/m1/builds/otz-release-20261203/source/Vendor/ZayitSearchPort/Rust/target",
+      "files": 3733,
+      "directories": 1879,
+      "logicalBytes": 1178636366,
+      "allocatedBytes": 1190309888,
+      "uidSet": [
+        501
+      ],
+      "latestChangeUTC": "2026-12-03T20:13:17.012656+00:00",
+      "symlinks": [],
+      "specialFiles": [],
+      "multipleLinkFiles": 0,
+      "idleSeconds": 175872,
+      "lsof": {
+        "exitCode": 1,
+        "output": "",
+        "error": "",
+        "empty": true
+      }
+    },
+    {
+      "path": "/Users/m1/builds/otz-release-20261203/source/build/SourcePackages",
+      "files": 2125,
+      "directories": 712,
+      "logicalBytes": 230634526,
+      "allocatedBytes": 236232704,
+      "uidSet": [
+        501
+      ],
+      "latestChangeUTC": "2026-12-04T23:34:31.562723+00:00",
+      "symlinks": [
+        {
+          "path": "artifacts/sparkle/Sparkle/Sparkle.xcframework/macos-arm64_x86_64/Sparkle.framework/PrivateHeaders",
+          "target": "Versions/Current/PrivateHeaders",
+          "resolvesInsideLegacyRoot": true
+        },
+        {
+          "path": "artifacts/sparkle/Sparkle/Sparkle.xcframework/macos-arm64_x86_64/Sparkle.framework/Resources",
+          "target": "Versions/Current/Resources",
+          "resolvesInsideLegacyRoot": true
+        },
+        {
+          "path": "artifacts/sparkle/Sparkle/Sparkle.xcframework/macos-arm64_x86_64/Sparkle.framework/Updater.app",
+          "target": "Versions/Current/Updater.app",
+          "resolvesInsideLegacyRoot": true
+        },
+        {
+          "path": "artifacts/sparkle/Sparkle/Sparkle.xcframework/macos-arm64_x86_64/Sparkle.framework/Headers",
+          "target": "Versions/Current/Headers",
+          "resolvesInsideLegacyRoot": true
+        },
+        {
+          "path": "artifacts/sparkle/Sparkle/Sparkle.xcframework/macos-arm64_x86_64/Sparkle.framework/XPCServices",
+          "target": "Versions/Current/XPCServices",
+          "resolvesInsideLegacyRoot": true
+        },
+        {
+          "path": "artifacts/sparkle/Sparkle/Sparkle.xcframework/macos-arm64_x86_64/Sparkle.framework/Modules",
+          "target": "Versions/Current/Modules",
+          "resolvesInsideLegacyRoot": true
+        }
+      ],
+      "specialFiles": [],
+      "multipleLinkFiles": 0,
+      "symlinkCount": 13,
+      "idleSeconds": 77397,
+      "lsof": {
+        "exitCode": 1,
+        "output": "",
+        "error": "",
+        "empty": true
+      }
+    },
+    {
+      "path": "/Users/m1/builds/otz-release-20261203/source/Pods",
+      "files": 4235,
+      "directories": 1691,
+      "logicalBytes": 230620401,
+      "allocatedBytes": 239931392,
+      "uidSet": [
+        501
+      ],
+      "latestChangeUTC": "2026-12-03T20:36:36.703944+00:00",
+      "symlinks": [
+        {
+          "path": "Headers/Public/React-microtasksnativemodule/react/nativemodule/microtasks/NativeMicrotasks.h",
+          "target": "../../../../../../../Vendor/SefariaMobile/Upstream/node_modules/react-native/ReactCommon/react/nativemodule/microtasks/NativeMicrotasks.h",
+          "resolvesInsideLegacyRoot": true
+        },
+        {
+          "path": "Headers/Public/ExpoAsset/ExpoAsset-umbrella.h",
+          "target": "../../../Target Support Files/ExpoAsset/ExpoAsset-umbrella.h",
+          "resolvesInsideLegacyRoot": true
+        },
+        {
+          "path": "Headers/Public/ExpoAsset/ExpoAsset.modulemap",
+          "target": "../../../Target Support Files/ExpoAsset/ExpoAsset.modulemap",
+          "resolvesInsideLegacyRoot": true
+        },
+        {
+          "path": "Headers/Public/React-RCTAppDelegate/RCTRootViewFactory.h",
+          "target": "../../../../Vendor/SefariaMobile/Upstream/node_modules/react-native/Libraries/AppDelegate/RCTRootViewFactory.h",
+          "resolvesInsideLegacyRoot": true
+        },
+        {
+          "path": "Headers/Public/React-RCTAppDelegate/RCTUIConfiguratorProtocol.h",
+          "target": "../../../../Vendor/SefariaMobile/Upstream/node_modules/react-native/Libraries/AppDelegate/RCTUIConfiguratorProtocol.h",
+          "resolvesInsideLegacyRoot": true
+        },
+        {
+          "path": "Headers/Public/React-RCTAppDelegate/RCTArchConfiguratorProtocol.h",
+          "target": "../../../../Vendor/SefariaMobile/Upstream/node_modules/react-native/Libraries/AppDelegate/RCTArchConfiguratorProtocol.h",
+          "resolvesInsideLegacyRoot": true
+        }
+      ],
+      "specialFiles": [],
+      "multipleLinkFiles": 0,
+      "symlinkCount": 7122,
+      "idleSeconds": 174473,
+      "lsof": {
+        "exitCode": 1,
+        "output": "",
+        "error": "",
+        "empty": true
+      }
+    },
+    {
+      "path": "/Users/m1/builds/otz-release-20261203/source/Vendor/SefariaMobile/Upstream/node_modules",
+      "files": 66087,
+      "directories": 11844,
+      "logicalBytes": 576619810,
+      "allocatedBytes": 764731392,
+      "uidSet": [
+        501
+      ],
+      "latestChangeUTC": "2026-12-03T20:23:15.239970+00:00",
+      "symlinks": [
+        {
+          "path": ".bin/is-docker",
+          "target": "../is-docker/cli.js",
+          "resolvesInsideLegacyRoot": true
+        },
+        {
+          "path": ".bin/babylon",
+          "target": "../babylon/bin/babylon.js",
+          "resolvesInsideLegacyRoot": true
+        },
+        {
+          "path": ".bin/jetifier-standalone",
+          "target": "../jetifier/bin/jetifier-standalone",
+          "resolvesInsideLegacyRoot": true
+        },
+        {
+          "path": ".bin/jsesc",
+          "target": "../jsesc/bin/jsesc",
+          "resolvesInsideLegacyRoot": true
+        },
+        {
+          "path": ".bin/browserslist",
+          "target": "../browserslist/cli.js",
+          "resolvesInsideLegacyRoot": true
+        },
+        {
+          "path": ".bin/import-local-fixture",
+          "target": "../import-local/fixtures/cli.js",
+          "resolvesInsideLegacyRoot": true
+        }
+      ],
+      "specialFiles": [],
+      "multipleLinkFiles": 0,
+      "symlinkCount": 116,
+      "idleSeconds": 175279,
+      "lsof": {
+        "exitCode": 1,
+        "output": "",
+        "error": "",
+        "empty": true
+      }
+    },
+    {
+      "path": "/Users/m1/builds/otz-release-20261203/cargo/registry",
+      "files": 14681,
+      "directories": 2671,
+      "logicalBytes": 258808702,
+      "allocatedBytes": 295190528,
+      "uidSet": [
+        501
+      ],
+      "latestChangeUTC": "2026-12-03T20:54:38.619564+00:00",
+      "symlinks": [],
+      "specialFiles": [],
+      "multipleLinkFiles": 0,
+      "idleSeconds": 173393,
+      "lsof": {
+        "exitCode": 1,
+        "output": "",
+        "error": "",
+        "empty": true
+      }
+    },
+    {
+      "path": "/Users/m1/builds/otz-release-20261203/cargo/git",
+      "files": 128,
+      "directories": 53,
+      "logicalBytes": 4608907,
+      "allocatedBytes": 4915200,
+      "uidSet": [
+        501
+      ],
+      "latestChangeUTC": "2026-12-04T23:34:31.515817+00:00",
+      "symlinks": [],
+      "specialFiles": [],
+      "multipleLinkFiles": 2,
+      "idleSeconds": 77400,
+      "lsof": {
+        "exitCode": 1,
+        "output": "",
+        "error": "",
+        "empty": true
+      }
+    },
+    {
+      "path": "/Users/m1/builds/otz-release-20261203/rustup/toolchains",
+      "files": 329,
+      "directories": 28,
+      "logicalBytes": 912415752,
+      "allocatedBytes": 913117184,
+      "uidSet": [
+        501
+      ],
+      "latestChangeUTC": "2026-12-03T19:58:03.204489+00:00",
+      "symlinks": [],
+      "specialFiles": [],
+      "multipleLinkFiles": 0,
+      "idleSeconds": 176789,
+      "lsof": {
+        "exitCode": 1,
+        "output": "",
+        "error": "",
+        "empty": true
+      }
+    }
+  ],
+  "originalGuardRows": [
+    {
+      "path": "/Users/m1/builds/otz-release-20261203/source/Vendor/OtzariaSearchEngine/ios_bridge/target",
+      "pinned": false,
+      "protected": false,
+      "busy": false,
+      "blockedByOriginalPolicy": false,
+      "originalAllocatedBytes": 2964029440,
+      "originalEntryCount": 15356,
+      "originalLatestChangeUTC": "2026-12-03T20:22:24.708776+00:00"
+    },
+    {
+      "path": "/Users/m1/builds/otz-release-20261203/source/Vendor/ZayitSearchPort/Rust/target",
+      "pinned": false,
+      "protected": false,
+      "busy": false,
+      "blockedByOriginalPolicy": false,
+      "originalAllocatedBytes": 1190309888,
+      "originalEntryCount": 5612,
+      "originalLatestChangeUTC": "2026-12-03T20:13:17.012656+00:00"
+    },
+    {
+      "path": "/Users/m1/builds/otz-release-20261203/source/build/SourcePackages",
+      "pinned": false,
+      "protected": false,
+      "busy": false,
+      "blockedByOriginalPolicy": false,
+      "treeGuardError": {
+        "type": "ValueError",
+        "reason": "directory symlink"
+      }
+    },
+    {
+      "path": "/Users/m1/builds/otz-release-20261203/source/Pods",
+      "pinned": false,
+      "protected": false,
+      "busy": false,
+      "blockedByOriginalPolicy": false,
+      "treeGuardError": {
+        "type": "ValueError",
+        "reason": "directory symlink"
+      }
+    },
+    {
+      "path": "/Users/m1/builds/otz-release-20261203/source/Vendor/SefariaMobile/Upstream/node_modules",
+      "pinned": false,
+      "protected": false,
+      "busy": false,
+      "blockedByOriginalPolicy": false,
+      "originalAllocatedBytes": 764731392,
+      "originalEntryCount": 78047,
+      "originalLatestChangeUTC": "2026-12-03T20:23:15.239970+00:00"
+    },
+    {
+      "path": "/Users/m1/builds/otz-release-20261203/cargo/registry",
+      "pinned": false,
+      "protected": false,
+      "busy": false,
+      "blockedByOriginalPolicy": false,
+      "originalAllocatedBytes": 295190528,
+      "originalEntryCount": 17352,
+      "originalLatestChangeUTC": "2026-12-03T20:54:38.619564+00:00"
+    },
+    {
+      "path": "/Users/m1/builds/otz-release-20261203/cargo/git",
+      "pinned": false,
+      "protected": false,
+      "busy": false,
+      "blockedByOriginalPolicy": false,
+      "originalAllocatedBytes": 6307840,
+      "originalEntryCount": 183,
+      "originalLatestChangeUTC": "2026-12-04T23:34:31.515817+00:00"
+    },
+    {
+      "path": "/Users/m1/builds/otz-release-20261203/rustup/toolchains",
+      "pinned": false,
+      "protected": false,
+      "busy": false,
+      "blockedByOriginalPolicy": false,
+      "originalAllocatedBytes": 913117184,
+      "originalEntryCount": 357,
+      "originalLatestChangeUTC": "2026-12-03T19:58:03.204489+00:00"
+    }
+  ],
+  "preservedRustInputs": [
+    {
+      "path": "Vendor/OtzariaSearchEngine/Upstream/UPSTREAM_COMMIT",
+      "bytes": 41,
+      "sha256": "f13a0ec0183b79a9c3c2917928c21c7890ca40245c3dd635436681a56f9e917f",
+      "blob": "1b67ffd793976cc309b3317d80fe79274e921b75",
+      "savedBlob": "1b67ffd793976cc309b3317d80fe79274e921b75",
+      "matchesSavedTree": true
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/Upstream/UPSTREAM_MANIFEST.json",
+      "bytes": 408,
+      "sha256": "daadf7be3423cc3d200a378295c188f7d564cade0aef8f972b0bc833effe932a",
+      "blob": "6f5011f35d37ca004b1acbe18826e3152cc5cefe",
+      "savedBlob": "6f5011f35d37ca004b1acbe18826e3152cc5cefe",
+      "matchesSavedTree": true
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/build_xcframework.sh",
+      "bytes": 2333,
+      "sha256": "e3db942670a9e029bbe31e65a64d8c97f4bb415e48282303ff0280917fe2dd05",
+      "blob": "a69852fca6f74283500c2414ac753a9eabbdfb35",
+      "savedBlob": "a69852fca6f74283500c2414ac753a9eabbdfb35",
+      "matchesSavedTree": true
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/ios_bridge/Cargo.lock",
+      "bytes": 62882,
+      "sha256": "2814bd2f77f565929baebd9a0ab2e6662d2bd96916cb3f3558fbd1e581ca532a",
+      "blob": "7d46ed4d5ab46baba712c8777b096833d7df3aca",
+      "savedBlob": "7d46ed4d5ab46baba712c8777b096833d7df3aca",
+      "matchesSavedTree": true
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/ios_bridge/Cargo.toml",
+      "bytes": 772,
+      "sha256": "236b373d8bde2f16285f6c7a37d254ae1100be7d62f14380487daf00b3920fa5",
+      "blob": "5d39c59de19493307d9b248965e807c9d6a52e7b",
+      "savedBlob": "5d39c59de19493307d9b248965e807c9d6a52e7b",
+      "matchesSavedTree": true
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/ios_bridge/build.rs",
+      "bytes": 2741,
+      "sha256": "59a7e25545808807009cd06442fce84d858b0f9d3f3ab86bf4d5f08fae0c6d9c",
+      "blob": "dcfb079fb08ed4b3b4360535b0e8ac322adf9a5e",
+      "savedBlob": "dcfb079fb08ed4b3b4360535b0e8ac322adf9a5e",
+      "matchesSavedTree": true
+    },
+    {
+      "path": "Vendor/OtzariaSearchEngine/ios_bridge/src/lib.rs",
+      "bytes": 61024,
+      "sha256": "ba4f74b123bc18f771ebb21a44aafe8d5f4724d56bfd94010835d5f823010235",
+      "blob": "3dc029df79007d961db0f539edd18b018c892f2a",
+      "savedBlob": "3dc029df79007d961db0f539edd18b018c892f2a",
+      "matchesSavedTree": true
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/Cargo.lock",
+      "bytes": 38493,
+      "sha256": "c33122307109c6d8db89eeb3043d8bb76eb61c8caa9b89655d334bc037709388",
+      "blob": "91cb30d92ea0f04a3875f7e2fac0f5e47ad904e4",
+      "savedBlob": "91cb30d92ea0f04a3875f7e2fac0f5e47ad904e4",
+      "matchesSavedTree": true
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/Cargo.toml",
+      "bytes": 611,
+      "sha256": "e0443591c8b1530e3a093e79af0baff23f976dc24329f37c7e59d139e3c98cf0",
+      "blob": "3de04e337f060cecdb8316010be39102d408276e",
+      "savedBlob": "3de04e337f060cecdb8316010be39102d408276e",
+      "matchesSavedTree": true
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/include/maktabah_zayit_search.h",
+      "bytes": 423,
+      "sha256": "e2708de44e7f6cb43d656b1fe7824a6febf6729a19e6a0789311930b528acbba",
+      "blob": "b4f5f8607d67f1fdda9ef0d6af0603ea0e666a2a",
+      "savedBlob": "b4f5f8607d67f1fdda9ef0d6af0603ea0e666a2a",
+      "matchesSavedTree": true
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/src/bin/zayit_index_builder.rs",
+      "bytes": 21445,
+      "sha256": "2e27346fad31b6920a258c6228b798e5bd7a4ae78fdf303115bb764a070a010c",
+      "blob": "7dbc4b852e17ad3884187590a6985599efd5472e",
+      "savedBlob": "7dbc4b852e17ad3884187590a6985599efd5472e",
+      "matchesSavedTree": true
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/src/bin/zayit_query.rs",
+      "bytes": 1142,
+      "sha256": "a8bd76bae685a455e4b99bf7e3dbb078e2b1967ee0f6b21e0ab3dddd712c1d41",
+      "blob": "bc165c02b6fbd98f8c0fd84a8bf851dbde904dd5",
+      "savedBlob": "bc165c02b6fbd98f8c0fd84a8bf851dbde904dd5",
+      "matchesSavedTree": true
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/src/engine.rs",
+      "bytes": 12963,
+      "sha256": "fcb853cf1de98a5ed9d97abe9aa42c0fe44570d1a1633c23c2cdeec6bce48dee",
+      "blob": "a0f9ac0575e1bf03ceca8f95c748144f35f8695d",
+      "savedBlob": "a0f9ac0575e1bf03ceca8f95c748144f35f8695d",
+      "matchesSavedTree": true
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/src/ffi.rs",
+      "bytes": 2487,
+      "sha256": "3de2ce452c58194f4071b5e8eb02ec1736fdf42bf715dbb186ed33168cdd64b9",
+      "blob": "caf42e8a45887e3f5cf95a2387eaedf422669a86",
+      "savedBlob": "caf42e8a45887e3f5cf95a2387eaedf422669a86",
+      "matchesSavedTree": true
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/src/hebrew_text_utils.rs",
+      "bytes": 2199,
+      "sha256": "39bb3ac2062bfdaad1826331159a29269135f048d3ce7eb445fc4aecdeda8461",
+      "blob": "23b8c633575ad696fea4f8746130cf10502290b2",
+      "savedBlob": "23b8c633575ad696fea4f8746130cf10502290b2",
+      "matchesSavedTree": true
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/src/index_schema.rs",
+      "bytes": 1559,
+      "sha256": "a9ac1ad4242dc13b535c3249234d8143e4b87f33df1b8ae8888fb5a4d45adee9",
+      "blob": "d13d8dac9359e6c080a882dd342413892b86eb06",
+      "savedBlob": "d13d8dac9359e6c080a882dd342413892b86eb06",
+      "matchesSavedTree": true
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/src/lib.rs",
+      "bytes": 280,
+      "sha256": "5d13b205de888ea0e90f85133d93b0c1d2c9935152760aba56411a460c82d8b6",
+      "blob": "664cea24161fa10e968a5e045eb2e8a6f7c1411b",
+      "savedBlob": "664cea24161fa10e968a5e045eb2e8a6f7c1411b",
+      "matchesSavedTree": true
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/src/line_decoder.rs",
+      "bytes": 5809,
+      "sha256": "250e3646ba55f75a71f4696e65961ef8c90c80a1811edc04df7d08b8928dc8e6",
+      "blob": "9cd078f285c899d313a58288ecbf214fd42ceea4",
+      "savedBlob": "9cd078f285c899d313a58288ecbf214fd42ceea4",
+      "matchesSavedTree": true
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/src/magic_dictionary_index.rs",
+      "bytes": 5754,
+      "sha256": "19df9db5d03134e0b32f83001482c704b22d5f0c6c77682a939b77a112ebc0b4",
+      "blob": "7297d1376516ed90573ab0550f78eeffba767b36",
+      "savedBlob": "7297d1376516ed90573ab0550f78eeffba767b36",
+      "matchesSavedTree": true
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/src/models.rs",
+      "bytes": 1440,
+      "sha256": "ddac2129bfdac1f060cf1893bfc6d99bdc753c9acf2e692512b1ed7ff524bd2c",
+      "blob": "5552ac60de77909d9c696a21294ca2ec287a8cd4",
+      "savedBlob": "5552ac60de77909d9c696a21294ca2ec287a8cd4",
+      "matchesSavedTree": true
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/src/query_builder.rs",
+      "bytes": 2354,
+      "sha256": "a313626a7c834f0b6f6d8b4bfa2cd1879bae73ce6c282060baf3fdcc0cec9e9d",
+      "blob": "073034d29f953a60f9a7cf8beb71adad713dfb03",
+      "savedBlob": "073034d29f953a60f9a7cf8beb71adad713dfb03",
+      "matchesSavedTree": true
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/src/search_query_parser.rs",
+      "bytes": 2132,
+      "sha256": "16531aa3e98c6d1ff1651e82b04f6cb7b0e81db332da8de5798a1852198c9a8b",
+      "blob": "b0b7075ce35f1ff0414e949ff315a2694bc5db66",
+      "savedBlob": "b0b7075ce35f1ff0414e949ff315a2694bc5db66",
+      "matchesSavedTree": true
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/src/snippet_builder.rs",
+      "bytes": 5381,
+      "sha256": "981297025200a0342ae34bc5eb3b7a86549074d9aa7b195f89544139c884f1c4",
+      "blob": "e104bedc9106499a4a4903c62afb541384fe1280",
+      "savedBlob": "e104bedc9106499a4a4903c62afb541384fe1280",
+      "matchesSavedTree": true
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/tests/fixture_index_search.rs",
+      "bytes": 5955,
+      "sha256": "e4024efcb41d50befe04c0f7a726c6548baea3330bfa83afe481f5dd6f171633",
+      "blob": "8070abcad8dc18c633ffc276e33e7eec99c104a8",
+      "savedBlob": "8070abcad8dc18c633ffc276e33e7eec99c104a8",
+      "matchesSavedTree": true
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Rust/tests/line_decoder_tests.rs",
+      "bytes": 4898,
+      "sha256": "982b2a35b89b04261467bd8d187acd48ae201f037a3a9861d7399bad65fdb06c",
+      "blob": "4c07d51c46cf2806ba55ef84a1eb445d68bff0e7",
+      "savedBlob": "4c07d51c46cf2806ba55ef84a1eb445d68bff0e7",
+      "matchesSavedTree": true
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Scripts/build-ios-xcframework.sh",
+      "bytes": 1057,
+      "sha256": "fd36b637c38582a1aa322553bc252cfa6f72f5c3f486410ac12e15d7cbacc1d0",
+      "blob": "a4f123b144b236fc1ec691060cf144e3e9da2cf9",
+      "savedBlob": "a4f123b144b236fc1ec691060cf144e3e9da2cf9",
+      "matchesSavedTree": true
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Scripts/build-prebuilt-index.ps1",
+      "bytes": 735,
+      "sha256": "1335e01c80e7b784874ef09712addcce052690ba273fe943f72cba79bb817ed7",
+      "blob": "63df0290e3ab217fe0eb51b081022919769766fd",
+      "savedBlob": "63df0290e3ab217fe0eb51b081022919769766fd",
+      "matchesSavedTree": true
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Scripts/build-prebuilt-index.sh",
+      "bytes": 285,
+      "sha256": "955ce1789a2839dc0062ac9d7b66cd129c7c3eab1ea96072ce17e3cc50df8223",
+      "blob": "473adb0ce848e6d20e5d2e2d694f24b4c6ca6e67",
+      "savedBlob": "473adb0ce848e6d20e5d2e2d694f24b4c6ca6e67",
+      "matchesSavedTree": true
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Scripts/configure-xcode.rb",
+      "bytes": 1368,
+      "sha256": "e5bf728dfa9c5dbf08dc63dc980e62f631066936508fbf955fd5ef7edb527923",
+      "blob": "26c4372064b0253b3a4b5195eb815de0cf5efcb6",
+      "savedBlob": "26c4372064b0253b3a4b5195eb815de0cf5efcb6",
+      "matchesSavedTree": true
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Scripts/sync-zayit-upstream.py",
+      "bytes": 1064,
+      "sha256": "8bea0b15d5a1a73fe4443720711b96f0cc7e0270427ddd84f66bf3b550edc278",
+      "blob": "f9d1161e3ad19631a014d443c947cfeed441a3ad",
+      "savedBlob": "f9d1161e3ad19631a014d443c947cfeed441a3ad",
+      "matchesSavedTree": true
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Upstream/UPSTREAM_COMMIT",
+      "bytes": 41,
+      "sha256": "a8ebd0e292c7a1f6ff8033605b1cb1a53c449c9ed1a3cbe5ffe202e2f404bf2c",
+      "blob": "a0a83d5afe099aa68e8208942d5041a6c4c8621c",
+      "savedBlob": "a0a83d5afe099aa68e8208942d5041a6c4c8621c",
+      "matchesSavedTree": true
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Upstream/UPSTREAM_MANIFEST.json",
+      "bytes": 1394,
+      "sha256": "25dfdc207d2fded441638fc07a6636239cfdbcd0ec7d87a8248e0fd2c7e14d57",
+      "blob": "31479321e472913ec65a27b6110667f0829c88fa",
+      "savedBlob": "31479321e472913ec65a27b6110667f0829c88fa",
+      "matchesSavedTree": true
+    }
+  ],
+  "allPreservedInputsMatchSavedTree": true,
+  "retainedOtzariaUpstream": "265a14ea54f959a3e266d6e8acfa3a3b98101d68",
+  "retainedZayitUpstream": "c53ea7b1a034c206f6c96c86188941c64b69ad2a",
+  "sourceExportHasGit": false,
+  "retainedBuildToolchainFromOriginalLog": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "rustHardlinksInternal": true,
+  "originalStoragePolicySHA256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+  "rustCandidateAllocatedBytesDeduplicated": 4152508416,
+  "freedBytes": 0,
+  "freeSpaceObservations": [
+    {
+      "owner": "reader_system",
+      "atUTC": "2026-12-05T21:02:27Z",
+      "freeBytes": 34360197120,
+      "method": "shutil.disk_usage"
+    },
+    {
+      "owner": "sdk_documents via root",
+      "atUTC": "2026-12-05T21:07:00Z",
+      "freeBytes": 104188395520,
+      "method": "Reported statvfs; not independently remeasured in this inventory"
+    }
+  ],
+  "holdPaths": [
+    {
+      "path": "product/DerivedData/Build/Intermediates.noindex",
+      "reason": "Previously HOLD for directory symlink; neither inspected recursively nor touched here"
+    },
+    {
+      "path": "source/build/SourcePackages",
+      "reason": "Original directory-symlink tree guard and age under24h"
+    },
+    {
+      "path": "source/Pods",
+      "reason": "Original directory-symlink tree guard; historical symbol uploader completion unproven"
+    },
+    {
+      "path": "cargo/git",
+      "reason": "Age under original24h; retain exact pinned source cache"
+    }
+  ],
+  "nativeAcceptance": false
+}
