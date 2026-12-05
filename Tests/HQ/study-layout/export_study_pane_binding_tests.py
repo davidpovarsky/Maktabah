@@ -25,6 +25,11 @@ private struct PaneBoundaryPreferences: Equatable {
 }
 
 @MainActor private final class PaneBoundaryModel {
+    var requestKey = "fixture-source-1"
+    var isCurrentSource = true
+    var availableGroups: [String] = []
+    func isCurrent(_ reader: PaneBoundaryReader) -> Bool { isCurrentSource }
+    func selectedGroupIDs(_ preferences: PaneBoundaryPreferences) -> [String] { availableGroups }
     private(set) var followedGroups: [String] = []
     private(set) var followedSource: String?
     func paneTarget(for source: String?, groups: [String]) -> String? {
@@ -63,6 +68,7 @@ private struct PaneBoundaryPreferences: Equatable {
     init(_ side: Side, groups: [String], left: String? = nil, right: String? = nil) {
         self.side = side
         selectedGroups = groups
+        model.availableGroups = groups
         reader.studyLayoutPreferences.leftGroupID = left
         reader.studyLayoutPreferences.rightGroupID = right
     }
@@ -70,6 +76,7 @@ private struct PaneBoundaryPreferences: Equatable {
 '''
 
 EPILOGUE = r'''
+    func currentBinding() -> Binding<String> { selection }
     var value: String { selection.wrappedValue }
     var displayedGroups: [String] { groupIDs }
     func choose(_ value: String) { selection.wrappedValue = value }
@@ -165,6 +172,78 @@ EPILOGUE = r'''
             XCTAssertEqual(pane.model.followedGroups, side == .left ? ["ramban"] : ["rashi", "ramban"])
         }
     }
+
+    func testOldMenuCannotWriteAfterTheSourceRequestChanges() {
+        for side in [PaneSelectionProbe.Side.left, .right, .all] {
+            for choice in ["ramban", ""] {
+                let pane = PaneSelectionProbe(side, groups: ["rashi", "ramban"], left: "rashi", right: "rashi")
+                let binding = pane.currentBinding()
+                let saved = pane.reader.studyLayoutPreferences
+                pane.model.requestKey = "fixture-source-2"
+                binding.wrappedValue = choice
+                XCTAssertEqual(pane.reader.studyLayoutPreferences, saved)
+                XCTAssertFalse(pane.followsSource)
+                XCTAssertNil(pane.visibleSourceID)
+                XCTAssertEqual(pane.model.followedGroups, [])
+            }
+        }
+    }
+
+    func testCurrentMenuCannotWriteWhileTheOriginalSourceIsNotCurrent() {
+        for side in [PaneSelectionProbe.Side.left, .right, .all] {
+            let pane = PaneSelectionProbe(side, groups: ["rashi", "ramban"], left: "rashi", right: "rashi")
+            let saved = pane.reader.studyLayoutPreferences
+            pane.model.isCurrentSource = false
+            pane.choose("ramban")
+            XCTAssertEqual(pane.reader.studyLayoutPreferences, saved)
+            XCTAssertFalse(pane.followsSource)
+            XCTAssertNil(pane.visibleSourceID)
+            XCTAssertEqual(pane.model.followedGroups, [])
+        }
+    }
+
+    func testOldGroupMenuCannotWriteAfterAvailableSelectionChanges() {
+        for side in [PaneSelectionProbe.Side.left, .right, .all] {
+            for groups in [[], ["rashi"], ["ramban", "rashi"]] {
+                let pane = PaneSelectionProbe(side, groups: ["rashi", "ramban"], left: "rashi", right: "rashi")
+                let binding = pane.currentBinding()
+                let saved = pane.reader.studyLayoutPreferences
+                pane.model.availableGroups = groups
+                binding.wrappedValue = "ramban"
+                XCTAssertEqual(pane.reader.studyLayoutPreferences, saved)
+                XCTAssertFalse(pane.followsSource)
+                XCTAssertNil(pane.visibleSourceID)
+                XCTAssertEqual(pane.model.followedGroups, [])
+            }
+        }
+    }
+
+    func testUnavailableCallbackCannotReplaceTheSavedCommentary() {
+        for side in [PaneSelectionProbe.Side.left, .right, .all] {
+            let pane = PaneSelectionProbe(side, groups: ["rashi", "ramban"], left: "rashi", right: "rashi")
+            let saved = pane.reader.studyLayoutPreferences
+            pane.choose("foreign-commentary")
+            XCTAssertEqual(pane.reader.studyLayoutPreferences, saved)
+            XCTAssertFalse(pane.followsSource)
+            XCTAssertNil(pane.visibleSourceID)
+            XCTAssertEqual(pane.model.followedGroups, [])
+        }
+    }
+
+    func testFreshMenuAfterSourceChangeRetainsValidSelectionSemantics() {
+        for side in [PaneSelectionProbe.Side.left, .right, .all] {
+            let pane = PaneSelectionProbe(side, groups: ["rashi", "ramban"], left: "rashi", right: "rashi")
+            pane.model.requestKey = "fixture-source-2"
+            pane.choose("ramban")
+            XCTAssertEqual(pane.value, "ramban")
+            XCTAssertEqual(pane.displayedGroups, ["ramban"])
+            XCTAssertEqual(pane.reader.studyLayoutPreferences.leftGroupID, side == .right ? "rashi" : "ramban")
+            XCTAssertEqual(pane.reader.studyLayoutPreferences.rightGroupID, side == .right ? "ramban" : "rashi")
+            XCTAssertTrue(pane.followsSource)
+            XCTAssertEqual(pane.visibleSourceID, "source-anchor")
+            XCTAssertEqual(pane.model.followedGroups, ["ramban"])
+        }
+    }
 }
 '''
 
@@ -192,7 +271,8 @@ def main():
         "binding_property_sha256": hashlib.sha256(binding.encode()).hexdigest(),
         "generated_sha256": hashlib.sha256(generated.encode()).hexdigest(),
         "native_framework": "SwiftUI.Binding",
-        "boundary_doubles": ["reader preferences", "pane target lookup"],
+        "boundary_doubles": ["reader preferences", "pane target lookup",
+                             "original source readiness and current group selection"],
         "native_execution": False, "rendered_picker_execution": False,
         "full_application_acceptance": False,
     }

@@ -1,0 +1,103 @@
+{
+  "schema": "otzaria.study-commentary-source-selection-regression/1",
+  "source_base": "483885b1b40b3df03bec6737dc675bf810025520",
+  "branch": "otz/integration-study-selection-wave2-82e3b3e5",
+  "scope": "NATIVE_SWIFTUI_BINDING_COMPONENT_WITH_EXPLICIT_MODEL_BOUNDARIES",
+  "product": {
+    "path": "Source/LibraryBackend/StudyLayout/LibraryStudyCommentaryPane.swift",
+    "before_sha256": "1d95470c98119e021d9bac1d5db4bf5fa58ac3e0f4f029dfd812c17a40efd57f",
+    "after_sha256": "ae078d4c989e7c474167f5a3ca343884a1c305fa92670fbf43ec271a6a03aebe",
+    "complete_inverse_exact": true
+  },
+  "test_exporter": {
+    "path": "Tests/HQ/study-layout/export_study_pane_binding_tests.py",
+    "before_sha256": "00b01be08eec1f0b7075829c62a4b0af4b82d50cdb3c1a8c5779323582cc49cf",
+    "after_sha256": "6fb700d9334464ac4fc4d7a95b78369d6c609eccd2f83d499ef213fc69f81a66",
+    "original_methods_byte_identical": [
+      "testChoosingAutomaticPersistsTheUsersExplicitReset",
+      "testChoosingCommentaryUpdatesOnlyItsOwnSideAndFollowsTheRealAnchor",
+      "testDeselectionAndReappearanceKeepTheTabChoice",
+      "testMissingLeftSelectionUsesAutomaticWithoutErasingSavedPreference",
+      "testMissingParallelSelectionUsesAllSelectedWithoutErasingSavedPreference",
+      "testNoAvailableGroupsUsesExistingEmptyTagAndPreservesTheChoice",
+      "testRightPaneRetainsItsAvailableFallbackAndExplicitChoice",
+      "testValidExplicitAndDefaultValuesRetainTheirExistingSemantics"
+    ],
+    "added_methods": [
+      "testCurrentMenuCannotWriteWhileTheOriginalSourceIsNotCurrent",
+      "testFreshMenuAfterSourceChangeRetainsValidSelectionSemantics",
+      "testOldGroupMenuCannotWriteAfterAvailableSelectionChanges",
+      "testOldMenuCannotWriteAfterTheSourceRequestChanges",
+      "testUnavailableCallbackCannotReplaceTheSavedCommentary"
+    ]
+  },
+  "baseline": {
+    "host": "Scaleway Mac1",
+    "passed_methods": 9,
+    "failed_methods": 4,
+    "failed_assertions": 84,
+    "methods": {
+      "testChoosingAutomaticPersistsTheUsersExplicitReset": "passed",
+      "testChoosingCommentaryUpdatesOnlyItsOwnSideAndFollowsTheRealAnchor": "passed",
+      "testCurrentMenuCannotWriteWhileTheOriginalSourceIsNotCurrent": "failed",
+      "testDeselectionAndReappearanceKeepTheTabChoice": "passed",
+      "testFreshMenuAfterSourceChangeRetainsValidSelectionSemantics": "passed",
+      "testMissingLeftSelectionUsesAutomaticWithoutErasingSavedPreference": "passed",
+      "testMissingParallelSelectionUsesAllSelectedWithoutErasingSavedPreference": "passed",
+      "testNoAvailableGroupsUsesExistingEmptyTagAndPreservesTheChoice": "passed",
+      "testOldGroupMenuCannotWriteAfterAvailableSelectionChanges": "failed",
+      "testOldMenuCannotWriteAfterTheSourceRequestChanges": "failed",
+      "testRightPaneRetainsItsAvailableFallbackAndExplicitChoice": "passed",
+      "testUnavailableCallbackCannotReplaceTheSavedCommentary": "failed",
+      "testValidExplicitAndDefaultValuesRetainTheirExistingSemantics": "passed"
+    }
+  },
+  "candidate": {
+    "host": "Scaleway Mac2",
+    "passed_methods": 13,
+    "failed_methods": 0,
+    "methods": {
+      "testChoosingAutomaticPersistsTheUsersExplicitReset": "passed",
+      "testChoosingCommentaryUpdatesOnlyItsOwnSideAndFollowsTheRealAnchor": "passed",
+      "testCurrentMenuCannotWriteWhileTheOriginalSourceIsNotCurrent": "passed",
+      "testDeselectionAndReappearanceKeepTheTabChoice": "passed",
+      "testFreshMenuAfterSourceChangeRetainsValidSelectionSemantics": "passed",
+      "testMissingLeftSelectionUsesAutomaticWithoutErasingSavedPreference": "passed",
+      "testMissingParallelSelectionUsesAllSelectedWithoutErasingSavedPreference": "passed",
+      "testNoAvailableGroupsUsesExistingEmptyTagAndPreservesTheChoice": "passed",
+      "testOldGroupMenuCannotWriteAfterAvailableSelectionChanges": "passed",
+      "testOldMenuCannotWriteAfterTheSourceRequestChanges": "passed",
+      "testRightPaneRetainsItsAvailableFallbackAndExplicitChoice": "passed",
+      "testUnavailableCallbackCannotReplaceTheSavedCommentary": "passed",
+      "testValidExplicitAndDefaultValuesRetainTheirExistingSemantics": "passed"
+    }
+  },
+  "dependencies": {
+    "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift": {
+      "sha256": "4d1d0b45f3e1edc8bc4887eb46ccd8940f74759a869eca62b316cb8d9bb61108",
+      "git_blob": "0fb94bff8cf5075aaf7aa2638b486e78135cc0e1",
+      "unchanged": true
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyReaderHost.swift": {
+      "sha256": "224cd286e4617367e4d3a12ff5bbcc699ff365007fd84763869b4f56eb0f049c",
+      "git_blob": "e9dfc2cc5ce35879836ffc84cd790d8e1f8873d2",
+      "unchanged": true
+    }
+  },
+  "toolchain": {
+    "xcode": "27.0",
+    "build": "27A266a",
+    "swift": "6.4 (swiftlang-6.4.0.34.1)",
+    "native_framework": "SwiftUI.Binding"
+  },
+  "boundary_doubles": [
+    "reader preferences",
+    "pane target lookup",
+    "original source readiness and current group selection"
+  ],
+  "rendered_picker_execution": false,
+  "simulator_execution": false,
+  "full_application_acceptance": false,
+  "study09_complete": false,
+  "testflight": false
+}

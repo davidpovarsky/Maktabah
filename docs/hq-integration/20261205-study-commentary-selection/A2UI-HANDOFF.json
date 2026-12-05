@@ -1,0 +1,10 @@
+{
+  "task": "1221071215513385",
+  "comment": "1221196209840446",
+  "created_at": "2026-12-05T22:12:50.702Z",
+  "sdk": "50b69740252c519d46a46ec0e766b17cf25c8064",
+  "adapter_path": "AI_HLY/Downstream/ChatPresentation/AgentSDK/HanlinA2UIAgentPresentationAdapter.swift",
+  "finding": "Original adapter remains internal under HANLIN_A2UI_POC",
+  "request": "Canonical original public export/API and source/native handoff; no duplicate implementation",
+  "w5_task": "1221078484608088"
+}
