@@ -1,0 +1,17 @@
+{
+  "schema": "otzaria.original-editor-variant-controls/1",
+  "scope": "FOCUSED_CONSUMER_API_AND_VARIANT_CONTROLS_ONLY",
+  "command": [
+    "/opt/homebrew/bin/python3.12",
+    "Scripts/CI/test_shared_editor_hanlin_application_source.py"
+  ],
+  "testMethods": 27,
+  "exitCode": 0,
+  "durationSeconds": 1.292,
+  "helperSHA256": "5f3d98e93ed3378d733cffa0c823c57cf029be8ae3e9a9ed18927e7eb3a9e242",
+  "testSHA256": "7d823409141324de9dd1a3d6172579240adcab383fad1c7aedfdfb863b73160f",
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSHA256": "ab1faec582a108db242b846689b52fe4fdb5f9dc18a9108db86636a2c5e3efa2",
+  "nativeAcceptance": false,
+  "producerEvidence": "EXPLICIT_SYNTHETIC_FIXTURES_ONLY"
+}

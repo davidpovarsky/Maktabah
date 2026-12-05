@@ -1,0 +1,19 @@
+test_release_selector_regression (__main__.VariantApplicationContractControls.test_release_selector_regression) ... ERROR
+
+======================================================================
+ERROR: test_release_selector_regression (__main__.VariantApplicationContractControls.test_release_selector_regression)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Scripts/CI/test_shared_editor_hanlin_application_source.py", line 587, in test_release_selector_regression
+    result = self.reader.preflight(f.root, f.config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Scripts/CI/original_editor_hanlin_application_source.py", line 155, in preflight
+    require(isinstance(pin, dict) and set(pin) == {'path', 'sha256'}
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Scripts/CI/original_editor_hanlin_application_source.py", line 34, in require
+    raise RuntimeError(reason)
+RuntimeError: Missing exact shared application source contract selector
+
+----------------------------------------------------------------------
+Ran 1 test in 0.015s
+
+FAILED (errors=1)

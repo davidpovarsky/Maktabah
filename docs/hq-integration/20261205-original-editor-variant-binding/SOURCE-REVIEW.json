@@ -1,0 +1,48 @@
+{
+  "schema": "otzaria.original-editor-variant-consumer-review/1",
+  "baseCommit": "f3e0937e6988b76cc7fc0768dc448865cc113253",
+  "helperPath": "Scripts/CI/original_editor_hanlin_application_source.py",
+  "beforeSHA256": "f502a1ec47cf95cfa11e4a83ae7ece9ef7a8f3a304d4b786116db57dafa594cb",
+  "afterSHA256": "5f3d98e93ed3378d733cffa0c823c57cf029be8ae3e9a9ed18927e7eb3a9e242",
+  "unchangedFunctions": [
+    "require",
+    "canonical_sha256",
+    "hex_value",
+    "source_mode",
+    "original_api",
+    "application_selection",
+    "producer_shared_configuration",
+    "inventory_identity",
+    "validate_provider",
+    "verify_application_sources",
+    "enrichment"
+  ],
+  "changedFunctions": [
+    "producer_binding",
+    "preflight"
+  ],
+  "newFunctions": [
+    "application_variant",
+    "read_application_contract"
+  ],
+  "requirePredicates": {
+    "producer_binding": {
+      "oldRequires": 3,
+      "unchangedRequires": 3,
+      "newRequires": 3
+    },
+    "preflight": {
+      "oldRequires": 7,
+      "unchangedRequires": 6,
+      "newRequires": 7
+    }
+  },
+  "sourceAndProviderFunctionsUnchanged": true,
+  "productionContractSHA256": "6ee662a02a5bd8d09151e1353217bf6d9a1e478840e4bdd65b9a240faa0a9002",
+  "releaseContractsPresent": [
+    false,
+    false
+  ],
+  "productionProducerAccepted": false,
+  "nativeAcceptance": false
+}
