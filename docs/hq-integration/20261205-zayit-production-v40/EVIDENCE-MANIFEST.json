@@ -1,0 +1,38 @@
+{
+  "RESULT.json": {
+    "bytes": 2685,
+    "sha256": "7ae6935213600e4b0b6296f0d009503bfc913aa60280db828899590dbb7bc08f"
+  },
+  "service.json": {
+    "bytes": 156254,
+    "sha256": "e056183c1ade033813eafc9bfe72c791b16725dbf22474ec36614bf28138f21c"
+  },
+  "runtime.log": {
+    "bytes": 120,
+    "sha256": "4e0616a4ff0c2e26e74698cb918e027c03dbcf12f81164fb2bfd345f925692d0"
+  },
+  "SOURCE-QUALIFICATION.json": {
+    "bytes": 1745,
+    "sha256": "b844031c23fc9060b909ba65ce6ae7ea1b4b0abbe5766181aaabf9baa935f49d"
+  },
+  "ADMISSION.json": {
+    "bytes": 32955,
+    "sha256": "06853fe18ecdd218b7621de4effbe3c6f22d1761a6000db9c5c5ab62b3d70910"
+  },
+  "PATHS.json": {
+    "bytes": 340,
+    "sha256": "b6fb967e98c8872a9b8356a9cf1518a927b729cb1665c67adac74f35b78fdf1c"
+  },
+  "run-production-original.py": {
+    "bytes": 4426,
+    "sha256": "47f5a357de75de295ebbf77070db0ef8c150b8a20bb15ff5ce1fff0857b7ef57"
+  },
+  "original-native-artifact-manifest.json": {
+    "bytes": 15601,
+    "sha256": "b1d4ee93d3d908993f0c61f43a469a0baa9a5f0bea1d5fc2b942970cee0e7387"
+  },
+  "original-fixture-summary.json": {
+    "bytes": 2285,
+    "sha256": "13dfbb493600183b471497bd247b12db2ad1fc52f8a5ed5f7b99040a7777e5f1"
+  }
+}
