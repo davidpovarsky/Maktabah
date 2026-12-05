@@ -11,6 +11,9 @@ import subprocess
 import tempfile
 import unittest
 
+# Match the original producer patch environment across Apple/GNU Git.
+os.environ["GIT_ATTR_NOSYSTEM"] = "1"
+
 ROOT = Path(__file__).resolve().parents[1]
 G = runpy.run_path(str(ROOT / "Scripts/CI/final_integration_source.py"))
 C = G["composed_vendor_module"]()
@@ -157,7 +160,9 @@ class SuccessorSourceControls(unittest.TestCase):
             git("init", "-q")
             objects = G["text"](ROOT, "rev-parse", "--path-format=absolute", "--git-path", "objects")
             (root / ".git/objects/info/alternates").write_text(objects + "\n")
-            git("read-tree", G["text"](ROOT, "rev-parse", "HEAD"))
+            # Materialize the actual Vendor tree only; unrelated promisor blobs
+            # are outside this deliberate Vendor-identity rejection control.
+            git("read-tree", "--prefix=Vendor/", G["text"](ROOT, "rev-parse", "HEAD") + ":Vendor")
             blob = git("hash-object", "-w", "--stdin", input=b"unreviewed\n").decode().strip()
             git("update-index", "--add", "--cacheinfo", "100644," + blob + ",Vendor/unreviewed.txt")
             tree = git("write-tree").decode().strip()
