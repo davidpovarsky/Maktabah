@@ -1,0 +1,13 @@
+{
+  "kit_source_extra_paths": [],
+  "kit_source_missing_paths": [],
+  "kit_symlinks": [],
+  "zstd_revision": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+  "zstd_tree": "1a3cb277e9b9b37b01811a3c65f6c25d46a8f241",
+  "zstd_status_exit": 0,
+  "zstd_status": "",
+  "xcode": "Xcode 27.0\nBuild version 27A266a\n",
+  "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "disk_after": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk3s5   482797652 416372392  15198700    97% 5758228 151987000    4%   /System/Volumes/Data\n",
+  "scratch_kib": "271240\t/Users/m1/builds/otz-integration-binding-82e3b3e5/build/strict-provider-current-82e3b3e5\n"
+}
