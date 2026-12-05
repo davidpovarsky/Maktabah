@@ -1,0 +1,14 @@
+{
+  "phase": "baseline02",
+  "started": true,
+  "childExit": 1,
+  "exit": 1,
+  "seconds": 6.52259325,
+  "outerTimedOut": false,
+  "orchestrationError": null,
+  "stdoutSHA256": "2e9d5db58d649e47e2241f12903fd73ab1a7f6c28629bee71f9a0535e48b0566",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "ownProcessGroup": [],
+  "cleanup": [],
+  "inputsUnchanged": true
+}

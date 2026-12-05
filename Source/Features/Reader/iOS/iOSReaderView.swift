@@ -215,7 +215,30 @@ struct iOSReaderView: View {
                         showingBookAnnotations = false
                     },
                     onUpdate: { updated in
-                        try viewModel.updateAnnotation(updated)
+                        if LibraryStudyAnnotationScope.isStudyRecord(updated.ckRecordId) {
+                            guard let id = updated.id,
+                                  let original = viewModel.annotationStore.loadAnnotationById(id),
+                                  original.id == updated.id,
+                                  original.bkId == updated.bkId,
+                                  original.contentId == updated.contentId,
+                                  original.backendLocator == updated.backendLocator,
+                                  original.ckRecordId.map({ Array($0.utf8) }) == updated.ckRecordId.map({ Array($0.utf8) }),
+                                  original.range == updated.range,
+                                  original.rangeDiacritics == updated.rangeDiacritics else {
+                                throw LibraryStudyAnnotationActions.stale()
+                            }
+                            var merged = original
+                            merged.note = updated.note
+                            merged.tags = updated.tags
+                            merged.colorHex = updated.colorHex
+                            merged.type = updated.type
+                            try LibraryStudyAnnotationActions.update(merged, original: original)
+                            viewModel.loadAnnotations()
+                        } else {
+                            try viewModel.annotationStore.updateAnnotation(updated)
+                            viewModel.loadAnnotations()
+                            ReaderAnnotationRefreshCoordinator.shared.notifyAnnotationMutated()
+                        }
                     },
                     onDelete: { ann in
                         if let id = ann.id {
