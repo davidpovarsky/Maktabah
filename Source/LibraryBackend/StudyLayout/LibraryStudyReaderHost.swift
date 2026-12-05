@@ -133,7 +133,9 @@ struct LibraryStudyReaderHost<Original: View>: View {
         HStack(spacing: 12) {
             Menu {
                 ForEach(model.groups) { group in
-                    Toggle(isOn: Binding(get: { selected.contains(group.id) }, set: { enabled in
+                    Toggle(isOn: Binding(get: { selected.contains(group.id) }, set: { [sourceKey = model.requestKey] enabled in
+                        guard model.requestKey == sourceKey, model.isCurrent(viewModel),
+                              model.groups.contains(where: { $0.id == group.id }) else { return }
                         var next = preferences
                         var ids = selected.filter { $0 != group.id }
                         if enabled { ids.append(group.id) }
