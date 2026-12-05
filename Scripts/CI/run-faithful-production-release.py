@@ -59,8 +59,10 @@ sdk_routes["admitted_route"](root, sdk_route_path, sdk_route_sha256, "Release", 
 
 # Build an actual Release binary/test runner. Reuse verified dependencies and
 # production Metro resources from the already-built Debug validation checkout.
+# Preserve the Simulator app destination and let SwiftPM macro tools use the host SDK.
+report["sdk_selection"] = "PER_TARGET_FROM_ORIGINAL_SIMULATOR_DESTINATION"
 run(["xcodebuild", "build-for-testing", "-workspace", "Maktabah.xcworkspace", "-scheme", "Maktabah-iOS",
-     "-configuration", "Release", "-sdk", "iphonesimulator", "-destination", "generic/platform=iOS Simulator",
+     "-configuration", "Release", "-destination", "generic/platform=iOS Simulator",
      "-derivedDataPath", "build/ReleaseDerivedData", "-clonedSourcePackagesDirPath", "build/SourcePackages",
      "-disableAutomaticPackageResolution", "-onlyUsePackageVersionsFromResolvedFile", "-jobs", "8", "CODE_SIGN_IDENTITY=-", "CODE_SIGNING_REQUIRED=YES",
      "CODE_SIGNING_ALLOWED=YES", "COMPILER_INDEX_STORE_ENABLE=NO", "ONLY_ACTIVE_ARCH=YES", "ARCHS=arm64",
