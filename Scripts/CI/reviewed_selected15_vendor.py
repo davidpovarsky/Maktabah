@@ -46,6 +46,22 @@ ENGINE_INPUTS = [
 ]
 
 
+# Bind the actual complete local Release execution, in addition to the existing
+# Reader/System source profiles. This is input identity, never runtime credit.
+LOCAL_RELEASE_INPUTS = [
+    "Scripts/CI/runtime27.py",
+    "Scripts/CI/runtime27-release.py",
+    "Scripts/CI/runtime27-release-manifest.json",
+    "Scripts/CI/runtime27_release_handoff.py",
+    "Scripts/CI/verify-runtime27-release-gate.py",
+    "Scripts/CI/runtime27-hosted-source-inputs.py",
+    "Scripts/CI/run-faithful-ipad-matrix.py",
+    "Scripts/CI/run-faithful-production-release.py",
+    "Scripts/CI/verify-hosted-native-xctest.py",
+    "Scripts/CI/test-runtime27-local-release.py"
+]
+
+
 def required(root, source, gate, previous):
     """A changed live SDK gitlink cannot silently downgrade to a prior review."""
     head = gate["text"](root, "rev-parse", "HEAD")
@@ -123,7 +139,8 @@ def application_transition(root, source, reference, gate, composed, previous):
     paths = [*base["profile_input_paths"], MODULE_PATH, REVIEW_PATH, CONTRACT_PATH,
              "Scripts/CI/runtime27_hanlin_source.py",
              "Scripts/CI/original_editor_hanlin_application_source.py",
-             *ENGINE_INPUTS, *(row["path"] for row in review["qualification_inputs"])]
+             *ENGINE_INPUTS, *LOCAL_RELEASE_INPUTS,
+             *(row["path"] for row in review["qualification_inputs"])]
     return {"reference": dict(REFERENCE), "hanlin_source": review["application"]["revision"],
             "hanlin_source_mode": "application-v1",
             "profile_input_paths": list(dict.fromkeys(paths))}
