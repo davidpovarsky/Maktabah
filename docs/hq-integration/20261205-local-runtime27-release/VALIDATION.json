@@ -1,0 +1,93 @@
+{
+  "status": "MAC_LOCAL_RELEASE_GUARD_CONTROLS_PASS",
+  "codeCommit": "b328cb865c9cbd4293b7cd6b63de51502099525f",
+  "executionHost": "Scaleway Mac1",
+  "nativeAcceptance": "NOT_RUN",
+  "fullApplicationAcceptance": "NOT_RUN",
+  "distributionStarted": false,
+  "sourceCohortBinding": "PENDING_ORIGINAL_PUBLISHED_NATIVE_COHORT",
+  "localControls": {
+    "executed": 30,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "originalHandoffControls": {
+    "executed": 34,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "realCLIRefusals": 3,
+  "requiredActualScope": {
+    "nativeUI": 136,
+    "separateOracles": 2,
+    "additionalR5UI": 29,
+    "originalProviderExports": 3
+  },
+  "originalSystemBudget": {
+    "phase": "R5",
+    "caseCount": 29,
+    "uiSeconds": 38640,
+    "hostedInputSeconds": 7200,
+    "setupCleanupSeconds": 1800,
+    "additionalSeconds": 47640,
+    "scope": "Summed existing native bounds plus shared setup/cleanup; original Release budget is separate"
+  },
+  "productionDriverBudgetSeconds": 54840,
+  "artifacts": [
+    {
+      "path": "local-controls.log",
+      "bytes": 4660,
+      "sha256": "639966ae1f1de412176c96f1f12b08e2e31f2d3af764c3e09ee59a339c691b96"
+    },
+    {
+      "path": "original-handoff-controls.log",
+      "bytes": 5073,
+      "sha256": "8db1bef2141ec7ad4e16ed90d416b3f3793deddef3d3072ce0610f4ea4fa309d"
+    },
+    {
+      "path": "missing-original-receipt.log",
+      "bytes": 271,
+      "sha256": "a210359dbaac5ed9922b97957b6b303058617ac4e9d79746dedec22d3d9da8ff"
+    },
+    {
+      "path": "no-mixed-github-local.log",
+      "bytes": 189,
+      "sha256": "c88b380d4806a8f4ea8bc004dbd4ff43b0f15efc12499f4b847c06e79296093c"
+    },
+    {
+      "path": "no-sealed-output.log",
+      "bytes": 542,
+      "sha256": "ecac7be3f233081880548169e35b751cee67a4d60963e7d0c33b37f58d655504"
+    },
+    {
+      "path": "CLI-CONTROLS.json",
+      "bytes": 591,
+      "sha256": "581d44bf17e1cfed7c399ee9edbe786b85170e4be6cd13bdf82cbadbf0443f66"
+    },
+    {
+      "path": "older-main-only-fixture-errors.log",
+      "bytes": 20385,
+      "sha256": "2b6406a3d470e8e090a7d33a8c4842fccd9e519413f4d9bdf8ddc2b3ad1546a9"
+    },
+    {
+      "path": "older-producer-missing-fixture.log",
+      "bytes": 606,
+      "sha256": "c211b2d2473c4699b311bd3530b8855246885e87874f06e06790947865ebd0be"
+    }
+  ],
+  "notCountedAsPassing": [
+    {
+      "entry": "Scripts/CI/test-runtime27-release-gate.py",
+      "reason": "Original main-only fixtures lack current R5 evidence in six cases",
+      "executed": 31,
+      "errors": 6
+    },
+    {
+      "entry": "Scripts/CI/test-runtime27-release-producer.py",
+      "reason": "Existing import references absent test_hanlin_runtime.py",
+      "executed": 0
+    }
+  ]
+}

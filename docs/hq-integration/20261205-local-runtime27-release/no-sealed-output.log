@@ -1,0 +1,7 @@
+usage: verify-runtime27-release-gate.py [-h] [--run RUN]
+                                        [--local-provenance LOCAL_PROVENANCE]
+                                        [--local-provenance-sha256 LOCAL_PROVENANCE_SHA256]
+                                        [--expected-sha EXPECTED_SHA]
+                                        [--check-prepared-inputs CHECK_PREPARED_INPUTS]
+                                        --out OUT
+verify-runtime27-release-gate.py: error: Keep gate outputs outside the sealed acceptance evidence/products
