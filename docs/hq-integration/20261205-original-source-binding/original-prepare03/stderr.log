@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-binding-82e3b3e5/Scripts/CI/prepare-system-phase-source.py", line 293, in <module>
+    main()
+  File "/Users/m1/builds/otz-integration-binding-82e3b3e5/Scripts/CI/prepare-system-phase-source.py", line 289, in main
+    Preparation(args.root, args.review, args.review_sha256).prepare()
+  File "/Users/m1/builds/otz-integration-binding-82e3b3e5/Scripts/CI/prepare-system-phase-source.py", line 79, in __init__
+    self.application_vendor = self.binding["verify_reviewed_vendor"](
+  File "/Users/m1/builds/otz-integration-binding-82e3b3e5/Scripts/CI/final_integration_source.py", line 221, in verify_reviewed_vendor
+    return successor["verify_vendor"](root, source, reference, globals(), composed, system)
+  File "/Users/m1/builds/otz-integration-binding-82e3b3e5/Scripts/CI/reviewed_integration_release_vendor.py", line 231, in verify_vendor
+    observed, marker_sha256 = composed["original_application_observation"](root, prior, gate)
+  File "/Users/m1/builds/otz-integration-binding-82e3b3e5/Scripts/CI/reviewed_composed_notebook_vendor.py", line 459, in original_application_observation
+    marker_raw = original["regular_bytes"](marker)
+  File "/Users/m1/builds/otz-integration-binding-82e3b3e5/Scripts/CI/hanlin_application_source.py", line 160, in regular_bytes
+    before = identity(path)
+  File "/Users/m1/builds/otz-integration-binding-82e3b3e5/Scripts/CI/hanlin_application_source.py", line 154, in identity
+    value = path.lstat()
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1360, in lstat
+    return self._accessor.lstat(self)
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-integration-binding-82e3b3e5/Vendor/HanlinSDK/.hanlin-sdk/maktabah-application-source.json'

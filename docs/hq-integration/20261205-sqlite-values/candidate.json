@@ -1,0 +1,105 @@
+{
+  "phase": "candidate",
+  "base": "2a2193d3d0d004499e6385fd795b111ae68e867a",
+  "inputs": {
+    "Source/Otzaria/Core/OtzariaSQLiteStatement.swift": "20ba3b7900f3118f3986436d00b75b2a6d09b3439f6f0ef94f63638075d9746d",
+    "Source/Otzaria/Core/OtzariaSQLiteError.swift": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad",
+    "Tests/HQ/sqlite/OtzariaSQLiteStatementValueAcceptance.swift": "7857fbc4603b58b36f211eed0140c3de30b30afe7b97c8eac58a97a843c52810"
+  },
+  "compile_command": [
+    "xcrun",
+    "swiftc",
+    "-swift-version",
+    "6",
+    "-strict-concurrency=complete",
+    "-warnings-as-errors",
+    "-parse-as-library",
+    "-module-cache-path",
+    "/Users/m1/builds/otz-integration-core-82e3b3e5/build/sqlite-values/ModuleCache",
+    "/Users/m1/builds/otz-integration-core-82e3b3e5/Source/Otzaria/Core/OtzariaSQLiteStatement.swift",
+    "/Users/m1/builds/otz-integration-core-82e3b3e5/Source/Otzaria/Core/OtzariaSQLiteError.swift",
+    "/Users/m1/builds/otz-integration-core-82e3b3e5/Tests/HQ/sqlite/OtzariaSQLiteStatementValueAcceptance.swift",
+    "-o",
+    "/Users/m1/builds/otz-integration-core-82e3b3e5/build/sqlite-values/candidate/statement-values",
+    "-lsqlite3"
+  ],
+  "compile_exit": 0,
+  "compile_seconds": 1.467400791,
+  "run_exit": 0,
+  "results": {
+    "cases": [
+      {
+        "name": "bind_empty_text",
+        "passed": true
+      },
+      {
+        "name": "bind_ascii_text",
+        "passed": true
+      },
+      {
+        "name": "bind_unicode_text",
+        "passed": true
+      },
+      {
+        "name": "bind_leading_nul",
+        "passed": true
+      },
+      {
+        "name": "bind_middle_nul",
+        "passed": true
+      },
+      {
+        "name": "bind_trailing_nul",
+        "passed": true
+      },
+      {
+        "name": "bind_multiple_nuls",
+        "passed": true
+      },
+      {
+        "name": "read_text_with_embedded_nul",
+        "passed": true
+      },
+      {
+        "name": "read_blob_as_text_with_embedded_nul",
+        "passed": true
+      },
+      {
+        "name": "empty_text_is_not_null",
+        "passed": true
+      },
+      {
+        "name": "null_text_remains_nil",
+        "passed": true
+      },
+      {
+        "name": "empty_blob_is_not_null",
+        "passed": true
+      },
+      {
+        "name": "null_blob_remains_nil",
+        "passed": true
+      },
+      {
+        "name": "binary_blob_preserves_all_bytes",
+        "passed": true
+      },
+      {
+        "name": "invalid_utf8_keeps_replacement_semantics",
+        "passed": true
+      },
+      {
+        "name": "integer_and_boolean_reading_unchanged",
+        "passed": true
+      },
+      {
+        "name": "text_bind_error_remains_typed",
+        "passed": true
+      }
+    ],
+    "failed": 0,
+    "passed": 17,
+    "sqliteVersion": "3.54.0"
+  },
+  "binary_sha256": "6ec405097040d63b05c08ca7960ed456498277c97242df5bff87216ce94e494f"
+}

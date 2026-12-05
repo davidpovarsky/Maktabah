@@ -1,0 +1,293 @@
+{
+  "schema": "otz-reader-book-annotation-source-equivalence/1",
+  "verification": "content_equivalence_for_reuse_of_original_native_component_result",
+  "verified_at": "2026-12-05T17:11:04.880427+00:00",
+  "integration_conversation": "conv-82e3b3e5c46a40c0b1fb8f431a3bba27",
+  "original_conversation": "conv-29cba681280745669204bb615df8dbb9",
+  "base": "2a2193d3d0d004499e6385fd795b111ae68e867a",
+  "branch": "otz/integration-reader-update-82e3b3e5",
+  "worktree": "/Users/m1/builds/otz-integration-reader-82e3b3e5",
+  "product": {
+    "path": "Source/Features/Reader/iOS/iOSReaderView.swift",
+    "baseline_sha256": "5e4eb29c6369a03d04aeb8c01ced2103a45ca2699c191c66a1a78cd3e5a39e08",
+    "candidate_sha256": "21e82827702b9be37ef6d288b731b7b9aea209ed86bddff646e488703c4c2be4",
+    "candidate_git_blob": "fceee48da97172b13e4b822df41e17cdfb83fc4a",
+    "candidate_bytes": 14993,
+    "inverse_hunk_restores_entire_baseline": true
+  },
+  "runner": {
+    "path": "Tests/HQ/reader/ReaderBookAnnotationUpdateControls.py",
+    "sha256": "3cc5298650d27fcc590bfc9726386924e4df81434edb268fcabc490a6cf89c1b",
+    "git_blob": "e05341e9b9d85c1ffcf067788bb514e96d3c7bdc",
+    "bytes": 69114,
+    "unchanged_from_tested_candidate": true
+  },
+  "other_inputs": [
+    {
+      "path": "Source/Features/Reader/iOS/Toolbar/iOSBookAnnotationsView.swift",
+      "role": "original_member_source",
+      "expected_git_blob": "3f3398c3993e02b4f72d20295cac99e786460919",
+      "actual_git_blob": "3f3398c3993e02b4f72d20295cac99e786460919",
+      "equal": true
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/BookAnnotationsViewModel.swift",
+      "role": "complete_original_with_passive_task_observation",
+      "expected_git_blob": "ebf6d28f50a8349fc8ada1bc0e08ad3f99725e83",
+      "actual_git_blob": "ebf6d28f50a8349fc8ada1bc0e08ad3f99725e83",
+      "equal": true
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Annotation.swift",
+      "role": "original_member_source",
+      "expected_git_blob": "9dd3f6dfb18b2f2cf6de41918cc2808ae74d462d",
+      "actual_git_blob": "9dd3f6dfb18b2f2cf6de41918cc2808ae74d462d",
+      "equal": true
+    },
+    {
+      "path": "Source/Features/Reader/iOS/iOSAnnotationEditorSheet.swift",
+      "role": "original_member_source",
+      "expected_git_blob": "b28126300a341e908b81cb850db54b034a735a23",
+      "actual_git_blob": "b28126300a341e908b81cb850db54b034a735a23",
+      "equal": true
+    },
+    {
+      "path": "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyAnnotationActions.swift",
+      "role": "original_member_source",
+      "expected_git_blob": "1fa2545d9e87f9e75dcd3f13b291d69184532bb5",
+      "actual_git_blob": "1fa2545d9e87f9e75dcd3f13b291d69184532bb5",
+      "equal": true
+    },
+    {
+      "path": "Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeIdentity.swift",
+      "role": "original_member_source",
+      "expected_git_blob": "44941dc3df6d20f01da7d9392620b46c67b13605",
+      "actual_git_blob": "44941dc3df6d20f01da7d9392620b46c67b13605",
+      "equal": true
+    },
+    {
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorModels.swift",
+      "role": "original_member_source",
+      "expected_git_blob": "bdc9a85bd818725162361e13660dd1da99e3dfe2",
+      "actual_git_blob": "bdc9a85bd818725162361e13660dd1da99e3dfe2",
+      "equal": true
+    },
+    {
+      "path": "Source/Features/Annotations/Coordinator/AnnotationCoordinator.swift",
+      "role": "original_member_source",
+      "expected_git_blob": "ebe6306bf2a4e4ed09f5b975a820f2972f93ee9d",
+      "actual_git_blob": "ebe6306bf2a4e4ed09f5b975a820f2972f93ee9d",
+      "equal": true
+    },
+    {
+      "path": "Source/Core/TextProcessing/String+TextCleaning.swift",
+      "role": "original_member_source",
+      "expected_git_blob": "850fd24b71185ae4c91f444ea274cbbe6fe1f16d",
+      "actual_git_blob": "850fd24b71185ae4c91f444ea274cbbe6fe1f16d",
+      "equal": true
+    },
+    {
+      "path": "Tests/HQ/miniapps/run_saved_note_presentation_checks.py",
+      "role": "original_extractor",
+      "expected_git_blob": "ccc91824290837f710295dc500c70b7b88f71160",
+      "actual_git_blob": "ccc91824290837f710295dc500c70b7b88f71160",
+      "equal": true
+    },
+    {
+      "path": "Source/Features/Annotations/Models/Annotation.swift",
+      "role": "whole_compiled_original",
+      "expected_git_blob": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+      "actual_git_blob": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+      "equal": true
+    },
+    {
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "role": "whole_compiled_original",
+      "expected_git_blob": "99449ab86273bbf6e9f128bf0f5e64f4bafd0821",
+      "actual_git_blob": "99449ab86273bbf6e9f128bf0f5e64f4bafd0821",
+      "equal": true
+    },
+    {
+      "path": "Source/Features/Library/Models/BooksData.swift",
+      "role": "whole_compiled_original",
+      "expected_git_blob": "18cf80a3bc21acd96f3d3c9053389c37ffd1c7ec",
+      "actual_git_blob": "18cf80a3bc21acd96f3d3c9053389c37ffd1c7ec",
+      "equal": true
+    },
+    {
+      "path": "Source/Core/TextProcessing/String+Arabic.swift",
+      "role": "whole_compiled_original",
+      "expected_git_blob": "ba55408aea3d36c1b181d6de05cca449d924afc5",
+      "actual_git_blob": "ba55408aea3d36c1b181d6de05cca449d924afc5",
+      "equal": true
+    },
+    {
+      "path": "Source/Core/TextProcessing/String+ArabicDigits.swift",
+      "role": "whole_compiled_original",
+      "expected_git_blob": "5c5330f4b64a55e29a8d05ad200e1945653706d6",
+      "actual_git_blob": "5c5330f4b64a55e29a8d05ad200e1945653706d6",
+      "equal": true
+    },
+    {
+      "path": "Source/Core/TextProcessing/StringInterner.swift",
+      "role": "whole_compiled_original",
+      "expected_git_blob": "b7f691eebaa1e5f6660f55cf1c4dee3a4e64bd29",
+      "actual_git_blob": "b7f691eebaa1e5f6660f55cf1c4dee3a4e64bd29",
+      "equal": true
+    },
+    {
+      "path": "Source/Core/TextProcessing/SourceTextIdentity.swift",
+      "role": "whole_compiled_original",
+      "expected_git_blob": "1fdac52a6cf28878c6491591d63ea4a5268c0e7d",
+      "actual_git_blob": "1fdac52a6cf28878c6491591d63ea4a5268c0e7d",
+      "equal": true
+    },
+    {
+      "path": "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift",
+      "role": "whole_compiled_original",
+      "expected_git_blob": "e243bf5955b3c3e0a520085100ab4429195d7917",
+      "actual_git_blob": "e243bf5955b3c3e0a520085100ab4429195d7917",
+      "equal": true
+    },
+    {
+      "path": "Source/ChavrusaText/Annotations/ReaderAnnotationRefreshCoordinator.swift",
+      "role": "whole_compiled_original",
+      "expected_git_blob": "2177bd0565a6ab5d7d71d0786ae18af1c88955b7",
+      "actual_git_blob": "2177bd0565a6ab5d7d71d0786ae18af1c88955b7",
+      "equal": true
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Observers.swift",
+      "role": "contract_reference_only",
+      "expected_git_blob": "81f3181892f432c29c391428cba3380a050854cc",
+      "actual_git_blob": "81f3181892f432c29c391428cba3380a050854cc",
+      "equal": true
+    },
+    {
+      "path": "Source/Features/Annotations/iOS/AnnotationListView.swift",
+      "role": "contract_reference_only",
+      "expected_git_blob": "aad927e8c62af4226ef51fd0ea5fd99a5df0cc31",
+      "actual_git_blob": "aad927e8c62af4226ef51fd0ea5fd99a5df0cc31",
+      "equal": true
+    },
+    {
+      "path": "Source/Features/Annotations/Database/AnnotationRepository.swift",
+      "role": "contract_reference_only",
+      "expected_git_blob": "a3362911b39972eeb08dc317df8f9361e200eb68",
+      "actual_git_blob": "a3362911b39972eeb08dc317df8f9361e200eb68",
+      "equal": true
+    },
+    {
+      "path": "Source/Features/Annotations/Database/AnnotationStore.swift",
+      "role": "contract_reference_only",
+      "expected_git_blob": "8f3445c38848c85d99d86428d0a4055ad01374d1",
+      "actual_git_blob": "8f3445c38848c85d99d86428d0a4055ad01374d1",
+      "equal": true
+    },
+    {
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorPersistence.swift",
+      "role": "contract_reference_only",
+      "expected_git_blob": "28651b5a809fe35f9df2a6771c7fee82a996b320",
+      "actual_git_blob": "28651b5a809fe35f9df2a6771c7fee82a996b320",
+      "equal": true
+    },
+    {
+      "path": "Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeLedger.swift",
+      "role": "contract_reference_only",
+      "expected_git_blob": "90a4be262ec3b9837cdbd8a0533715ca35208819",
+      "actual_git_blob": "90a4be262ec3b9837cdbd8a0533715ca35208819",
+      "equal": true
+    },
+    {
+      "path": "Source/ChavrusaText/Annotations/Exchange/TorahAnnotationEnvelope.swift",
+      "role": "contract_reference_only",
+      "expected_git_blob": "30d65e436e53d7520953eba3dfa87129581a5e7c",
+      "actual_git_blob": "30d65e436e53d7520953eba3dfa87129581a5e7c",
+      "equal": true
+    },
+    {
+      "path": "Source/Core/Database/SQLiteDatabase.swift",
+      "role": "contract_reference_only",
+      "expected_git_blob": "7bd1fc49843361b0da4a925b4a09463440f48501",
+      "actual_git_blob": "7bd1fc49843361b0da4a925b4a09463440f48501",
+      "equal": true
+    },
+    {
+      "path": "PROJECT_AGENT_GUIDANCE.md",
+      "role": "contract_reference_only",
+      "expected_git_blob": "77952126169991d431766f44b5d62ecd2567a189",
+      "actual_git_blob": "77952126169991d431766f44b5d62ecd2567a189",
+      "equal": true
+    },
+    {
+      "path": ".gitattributes",
+      "role": "contract_reference_only",
+      "expected_git_blob": "a16c1454153ceaee01dbdc7f62f1c72ada757137",
+      "actual_git_blob": "a16c1454153ceaee01dbdc7f62f1c72ada757137",
+      "equal": true
+    },
+    {
+      "path": "docs/architecture/UPSTREAM_INTEGRITY_POLICY.md",
+      "role": "contract_reference_only",
+      "expected_git_blob": "8999f5329b0045f56f280c903f40a91e500fd36b",
+      "actual_git_blob": "8999f5329b0045f56f280c903f40a91e500fd36b",
+      "equal": true
+    }
+  ],
+  "matched_other_inputs": 30,
+  "total_candidate_inputs": 32,
+  "copied_original_evidence": {
+    "candidate01/RESULT.json": {
+      "bytes": 9325,
+      "sha256": "8bfcbad82f2d7265d39ff6f74077b7b9cca450706d45520c8d27785c0d538cdb",
+      "copied_without_modification": true
+    },
+    "candidate01/INPUTS.json": {
+      "bytes": 47743,
+      "sha256": "08b29b6b652b34d46d503490065d2ae22c603e4626e8d695c1d39681cecbf018",
+      "copied_without_modification": true
+    },
+    "baseline02/RESULT.json": {
+      "bytes": 8858,
+      "sha256": "48a9796036b9dbd8f948f9d93a6c2fb258c4e13921473b283f13a19a747c5885",
+      "copied_without_modification": true
+    },
+    "PAIR-QUALIFICATION.json": {
+      "bytes": 9720,
+      "sha256": "ac27b16b7443fc962fd5e60374ec5c0b64afe919043c3592e920c8acb95fc005",
+      "copied_without_modification": true
+    },
+    "ROOT-CANDIDATE-GATE01.json": {
+      "bytes": 2731,
+      "sha256": "311392724fb377ab458f8ae4d011106c93dde2bcffc2b4d5012195c9df9ed41b",
+      "copied_without_modification": true
+    },
+    "candidate01-WRAPPER.json": {
+      "bytes": 402,
+      "sha256": "1c367696cb10738a4e74da0b0dc6cba3f6ac635deeeabdbc806a6f8b50c19b92",
+      "copied_without_modification": true
+    },
+    "baseline02-WRAPPER.json": {
+      "bytes": 400,
+      "sha256": "2ec93c834315204d709689e6a5fa58709690961b083751ce38002f089cc5cefa",
+      "copied_without_modification": true
+    }
+  },
+  "native_execution": {
+    "new_native_run": false,
+    "reused_candidate_result": "candidate01/RESULT.json",
+    "reused_pair_qualification": "PAIR-QUALIFICATION.json",
+    "baseline_product_passed": 247,
+    "baseline_product_failed": 75,
+    "candidate_product_passed": 322,
+    "candidate_product_failed": 0,
+    "qualification_passed": 11,
+    "qualification_failed": 0
+  },
+  "current_verification": {
+    "git_diff_check_exit": 0,
+    "upstream_head": "4203de5fd77beb119e5826e039be1a61325f7be0",
+    "upstream_merge_base": "a0ed0df908a6cb38bc459d4baaeb400f447b2fc4"
+  },
+  "acceptance_limit": "Original saved-book annotation component only; no full-app, mounted-UI, database, CloudKit, SDK editor or atomic freshness acceptance."
+}

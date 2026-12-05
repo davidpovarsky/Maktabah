@@ -1,0 +1,78 @@
+{
+  "state": "completed",
+  "source": "95c4e64ebbeefd2bf30fc6f3eb607d48cfb35f38",
+  "started": "2026-12-05T17:29:04.990346+00:00",
+  "stage": "native-occurrence-tests",
+  "steps": [
+    {
+      "name": "cow-cargo",
+      "command": [
+        "/bin/cp",
+        "-cR",
+        "/Users/m1/builds/otz-release-20261203/cargo",
+        "/Users/m1/builds/otz-integration-release-82e3b3e5/otzaria-native/cargo"
+      ],
+      "exit": 0,
+      "seconds": 2.7
+    },
+    {
+      "name": "cow-rustup",
+      "command": [
+        "/bin/cp",
+        "-cR",
+        "/Users/m1/builds/otz-release-20261203/rustup",
+        "/Users/m1/builds/otz-integration-release-82e3b3e5/otzaria-native/rustup"
+      ],
+      "exit": 0,
+      "seconds": 0.08
+    },
+    {
+      "name": "cow-target",
+      "command": [
+        "/bin/cp",
+        "-cR",
+        "/Users/m1/builds/otz-release-20261203/source/Vendor/OtzariaSearchEngine/ios_bridge/target",
+        "/Users/m1/builds/otz-integration-release-82e3b3e5/source/Vendor/OtzariaSearchEngine/ios_bridge/target"
+      ],
+      "exit": 0,
+      "seconds": 2.93
+    },
+    {
+      "name": "cow-otzaria_search_engine",
+      "command": [
+        "/bin/cp",
+        "-cR",
+        "/Users/m1/builds/otz-release-20261203/source/Vendor/OtzariaSearchEngine/Checkout/otzaria_search_engine",
+        "/Users/m1/builds/otz-integration-release-82e3b3e5/source/Vendor/OtzariaSearchEngine/Checkout/otzaria_search_engine"
+      ],
+      "exit": 0,
+      "seconds": 0.06
+    },
+    {
+      "name": "original-xcframework",
+      "command": [
+        "/bin/bash",
+        "/Users/m1/builds/otz-integration-release-82e3b3e5/source/Vendor/OtzariaSearchEngine/build_xcframework.sh"
+      ],
+      "exit": 0,
+      "seconds": 308.76
+    },
+    {
+      "name": "native-occurrence-tests",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--no-default-features",
+        "--lib",
+        "exact_occurrences::tests",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit": 0,
+      "seconds": 34.73
+    }
+  ],
+  "finished": "2026-12-05T17:34:54.538273+00:00",
+  "free_bytes_after": 45570224128
+}

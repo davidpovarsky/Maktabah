@@ -1,0 +1,365 @@
+{
+  "schema": "otzaria.referenced-historical-object-hydration/1",
+  "contracts": [
+    "reviewed-vendor-source.inputs.json",
+    "reviewed-vendor-semantics.inputs.json",
+    "reviewed-hanlin-consumer.inputs.json",
+    "reviewed-notebook-editor.inputs.json",
+    "reviewed-system-vendor.inputs.json",
+    "reviewed-composed-notebook-vendor.inputs.json",
+    "reviewed-composed-hanlin99-vendor.inputs.json"
+  ],
+  "sources": [
+    "05b79ccb2faee46faab63ccea8a37d815f923863",
+    "081b7aa813bce81275ffadbb1960f0822d9cb1dd",
+    "08f50a5646b7669d15f8c53cb13c84ac504a02bd",
+    "13d112557ee3ec14adbb859cb2a33749ab5d08a9",
+    "24cd9291dbc87d799c22a41f0bc73a82c6415bfa",
+    "29a731e273f9a757c743c49e182fece0e8047d46",
+    "33f8fdfec4e1a61d828b674881d83f3b7ca16739",
+    "35af00c69372c42a40e976c8cdac7d8f1314264e",
+    "3d7b147388be3d95a01ef23995ebc813dcff4490",
+    "3f54b2378757a669e8db9e2739c0335a5d7993ae",
+    "49a28bcc8d900169a81289f88a0491b02db597c9",
+    "4a4523ada4e4991149e535d5abf6a7eecbfd844f",
+    "57f2adb6323992c14fb56fa9b149eca4cac3d548",
+    "5880049c0e454e886f072370eaac0fae8bd0543e",
+    "5abf96f6ea7c9961bfe807d140cafffdfd9b1eb4",
+    "64c1e74a5888f807e127e43611c3aab8fa702755",
+    "6d874a5e08590d32753ab3e1ae434ea8d0cc534d",
+    "6f7a7915a5795d15df4895913ea10af27a310cd3",
+    "705e4f0a43bd69f419267a4cb606a21b2121b18f",
+    "70810eec46ad1fec6f30d983bf31e5f922dacb61",
+    "791f88f2d2ba643ec39718a5f8b06106ef4af08b",
+    "798bb579677c14ee1d6f9301d5635566f2eab7d6",
+    "7a83f3d8c82d909979b9a36dd538077acc0f79ea",
+    "7d5510dd29af2b66d740de136352916868c341ed",
+    "8ccc5337993e607216d99c910bbfdf3d8b080709",
+    "918fb34d8ff31722ae1d3ac1c8e341f99b327bde",
+    "95a8e41c69da9add6e260d6b5afb20fe316fcfe4",
+    "99f7927e4da72f2463417f5c2de2c4d20c6aa168",
+    "a0e3b05df9d914cc886b843524915c509f70a852",
+    "a23a45e8bf74323b8e7c48824976d65f08faeae5",
+    "af2f9e7a38183e14f71ae3b69cf5c2ff4bc2b310",
+    "bd6b7906ac718d6aed8d93d4e0cf137cfc8b80e4",
+    "c19b672d0b33d1f52ea459e303bb1fa5b83dd323",
+    "c6b309edd8ad3bd3ce3c238007bc7ef9a3ad43fd",
+    "d3da55417a30e9a06b0255e2d0b561955034b260",
+    "d6e8cd55b485672324f6655a6e5f874a7d072855",
+    "db764d51080102504ee296d43aebe261793b8163",
+    "dd17c23a3679b23b0bf54dadcfffe9517d1437c6",
+    "e0a6d2f7212164cabb0f12d0e58bbe47f7fd8109",
+    "e1daed119ca904d0f43808901552c2857b94f7a3",
+    "ed46fc1fc1312fa13b61183d05f7e78ec17e9aea",
+    "f14bc210f2dd72b86f9714e74f8f3f9913cd1027",
+    "f8c5452b27433aa2d2f050d768a0e816e13f32e2",
+    "f932748706100a23e1646b457e29e83fe74dcb50",
+    "fcaae55fd886c10c1b30a3f5d6cc5ae2ffb05ab4",
+    "fd4612d890619474ee684ebda69e7591f0a411bb"
+  ],
+  "required_blobs": 277,
+  "original_object_recoveries": [
+    {
+      "source": "fd4612d890619474ee684ebda69e7591f0a411bb",
+      "path": "Scripts/CI/hq-stage2-focused-apple.inputs.json",
+      "object": "019691c557f4cb1995e9cd279cf49b0e5e9e7aff",
+      "bytes": 5171
+    },
+    {
+      "source": "7a83f3d8c82d909979b9a36dd538077acc0f79ea",
+      "path": "Vendor/SefariaMobile/Integration/Patches/native-extension-compatibility-v1.json",
+      "object": "0f3704267d3c655e8e2d6c231713ba25f712d18f",
+      "bytes": 1358
+    },
+    {
+      "source": "70810eec46ad1fec6f30d983bf31e5f922dacb61",
+      "path": "Vendor/OtzariaSearchEngine/Upstream/UPSTREAM_COMMIT",
+      "object": "1b67ffd793976cc309b3317d80fe79274e921b75",
+      "bytes": 41
+    },
+    {
+      "source": "99f7927e4da72f2463417f5c2de2c4d20c6aa168",
+      "path": "Scripts/CI/hq-stage2-focused-apple.inputs.json",
+      "object": "1f178bdee067c3a28315471ad47c23440ca1b8a8",
+      "bytes": 3190
+    },
+    {
+      "source": "fd4612d890619474ee684ebda69e7591f0a411bb",
+      "path": "Vendor/SefariaMobile/Integration/Patches/NATIVE_AUTH_OWNERSHIP.md",
+      "object": "20f2da1b251bf796399257a5a03be23d14c99f24",
+      "bytes": 3921
+    },
+    {
+      "source": "08f50a5646b7669d15f8c53cb13c84ac504a02bd",
+      "path": "Scripts/CI/hq-stage2-focused-apple.inputs.json",
+      "object": "2154a948970255ec32ae8906b6eb5c6ded323799",
+      "bytes": 4708
+    },
+    {
+      "source": "fd4612d890619474ee684ebda69e7591f0a411bb",
+      "path": "docs/hq-integration/wave2-20261127/library/search-page-ledger/README.md",
+      "object": "22f36de4451adeb572b41051b06233fb3c2b6454",
+      "bytes": 10001
+    },
+    {
+      "source": "fd4612d890619474ee684ebda69e7591f0a411bb",
+      "path": "Vendor/SefariaMobile/Integration/JS/chavrusaRPCFacade.js",
+      "object": "2ee15ed4a1b65a2a47976aae6e40b89d02d00343",
+      "bytes": 24626
+    },
+    {
+      "source": "fd4612d890619474ee684ebda69e7591f0a411bb",
+      "path": "Vendor/SefariaMobile/Integration/Patches/original-native-auth-extension-v1.patch",
+      "object": "2ee4ba894d61065f9bf33a988f7506335e0a384f",
+      "bytes": 3187
+    },
+    {
+      "source": "f14bc210f2dd72b86f9714e74f8f3f9913cd1027",
+      "path": "Scripts/CI/hq-stage2-focused-apple.inputs.json",
+      "object": "2fc0867852bfc230bca6be892851a2554cb0579f",
+      "bytes": 5317
+    },
+    {
+      "source": "7a83f3d8c82d909979b9a36dd538077acc0f79ea",
+      "path": "Vendor/SefariaMobile/Integration/Patches/NATIVE_EXTENSION_COMPATIBILITY.md",
+      "object": "323928d03321c06994560d5c9bc44b6997d1a745",
+      "bytes": 2645
+    },
+    {
+      "source": "fd4612d890619474ee684ebda69e7591f0a411bb",
+      "path": "docs/hq-integration/wave2-20261127/library/search-page-ledger/PRODUCT_SOURCES.json",
+      "object": "3cf9d1a6fca5b4462465f38eaf95a48b16e4f645",
+      "bytes": 2324
+    },
+    {
+      "source": "70810eec46ad1fec6f30d983bf31e5f922dacb61",
+      "path": "Vendor/OtzariaSearchEngine/ios_bridge/src/lib.rs",
+      "object": "3dc029df79007d961db0f539edd18b018c892f2a",
+      "bytes": 61024
+    },
+    {
+      "source": "fd4612d890619474ee684ebda69e7591f0a411bb",
+      "path": "docs/hq-integration/release-completion-20261129/HANLIN_CONSUMER_SOURCE_ADOPTION.json",
+      "object": "465b48a3baae79847ba795b7872233f1836568ea",
+      "bytes": 1980
+    },
+    {
+      "source": "fd4612d890619474ee684ebda69e7591f0a411bb",
+      "path": "docs/ui-routing/wave3-sefaria-native-surface-20261127/README.md",
+      "object": "4e065b6ca0d8ba966df0ef4f99c9bbcd5715365a",
+      "bytes": 13954
+    },
+    {
+      "source": "29a731e273f9a757c743c49e182fece0e8047d46",
+      "path": "Scripts/CI/hq-stage2-focused-apple.inputs.json",
+      "object": "595e0fd7b9ba38c6dc236aabf349dcd8d68592a8",
+      "bytes": 4889
+    },
+    {
+      "source": "70810eec46ad1fec6f30d983bf31e5f922dacb61",
+      "path": "Vendor/StabilizationTests/StabilizationTests.swift",
+      "object": "5a9d22372963276d26254b1261059d2bee04900e",
+      "bytes": 30790
+    },
+    {
+      "source": "70810eec46ad1fec6f30d983bf31e5f922dacb61",
+      "path": "Vendor/OtzariaSearchEngine/ios_bridge/Cargo.toml",
+      "object": "5d39c59de19493307d9b248965e807c9d6a52e7b",
+      "bytes": 772
+    },
+    {
+      "source": "d3da55417a30e9a06b0255e2d0b561955034b260",
+      "path": "Scripts/CI/hq-stage2-focused-apple.inputs.json",
+      "object": "66c9ab73ce9bc8cf018016c57111465220570433",
+      "bytes": 4708
+    },
+    {
+      "source": "99f7927e4da72f2463417f5c2de2c4d20c6aa168",
+      "path": "Vendor/SefariaNativeTests/SefariaNativeTestMain.swift",
+      "object": "671cd51d83fe8e15dd4383c59ed46f3dfbe90858",
+      "bytes": 762
+    },
+    {
+      "source": "70810eec46ad1fec6f30d983bf31e5f922dacb61",
+      "path": "Vendor/OtzariaSearchEngine/Upstream/UPSTREAM_MANIFEST.json",
+      "object": "6f5011f35d37ca004b1acbe18826e3152cc5cefe",
+      "bytes": 408
+    },
+    {
+      "source": "fd4612d890619474ee684ebda69e7591f0a411bb",
+      "path": "Vendor/SefariaMobile/Integration/iOS/ChavrusaSefariaBridgeModule.swift",
+      "object": "70cb45c0ca9cee64039a4b81dd3809f577071ce7",
+      "bytes": 8846
+    },
+    {
+      "source": "70810eec46ad1fec6f30d983bf31e5f922dacb61",
+      "path": "Vendor/ZayitSearchPort/Rust/src/magic_dictionary_index.rs",
+      "object": "7297d1376516ed90573ab0550f78eeffba767b36",
+      "bytes": 5754
+    },
+    {
+      "source": "f14bc210f2dd72b86f9714e74f8f3f9913cd1027",
+      "path": "Scripts/CI/hanlin_application_source.py",
+      "object": "760cecebff860257f216afebeb8f70fea8f3c323",
+      "bytes": 33926
+    },
+    {
+      "source": "6f7a7915a5795d15df4895913ea10af27a310cd3",
+      "path": "Scripts/CI/hq-stage2-focused-apple.inputs.json",
+      "object": "778491f29fdcc3e87921b4d9b94b2dcc72a3b57c",
+      "bytes": 5171
+    },
+    {
+      "source": "99f7927e4da72f2463417f5c2de2c4d20c6aa168",
+      "path": "Vendor/SefariaNativeTests/NavigationAndPackageTests.swift",
+      "object": "7cc48c0b49d8e2ac0c3841ec525be385a7b1d22f",
+      "bytes": 27475
+    },
+    {
+      "source": "70810eec46ad1fec6f30d983bf31e5f922dacb61",
+      "path": "Vendor/OtzariaSearchEngine/ios_bridge/Cargo.lock",
+      "object": "7d46ed4d5ab46baba712c8777b096833d7df3aca",
+      "bytes": 62882
+    },
+    {
+      "source": "6d874a5e08590d32753ab3e1ae434ea8d0cc534d",
+      "path": "Vendor/SefariaMobile/Integration/Patches/NATIVE_AUTH_OWNERSHIP.md",
+      "object": "7ebd5ad3bdc8b073d01616800406783887de3e27",
+      "bytes": 3976
+    },
+    {
+      "source": "70810eec46ad1fec6f30d983bf31e5f922dacb61",
+      "path": "Vendor/ZayitSearchPort/Rust/tests/fixture_index_search.rs",
+      "object": "8070abcad8dc18c633ffc276e33e7eec99c104a8",
+      "bytes": 5955
+    },
+    {
+      "source": "70810eec46ad1fec6f30d983bf31e5f922dacb61",
+      "path": "Vendor/OtzariaSearchEngine/include/otzaria_search_engine.h",
+      "object": "81b9820b3b4a23ce1071db82110d2fdbdaa16167",
+      "bytes": 2298
+    },
+    {
+      "source": "57f2adb6323992c14fb56fa9b149eca4cac3d548",
+      "path": "Scripts/CI/hq-stage2-focused-apple.inputs.json",
+      "object": "89459617a06fd8b15c823b255e3287c87c49344a",
+      "bytes": 5171
+    },
+    {
+      "source": "4a4523ada4e4991149e535d5abf6a7eecbfd844f",
+      "path": "Scripts/CI/hanlin_application_source.py",
+      "object": "8b6359db3bd3cf5c3bf94486d87ac6809123b826",
+      "bytes": 34996
+    },
+    {
+      "source": "f932748706100a23e1646b457e29e83fe74dcb50",
+      "path": "Vendor/SefariaMobile/Integration/metro.config.embedded.js",
+      "object": "8c656335238598ccdc154df42979b995b0b7b5f3",
+      "bytes": 2066
+    },
+    {
+      "source": "3d7b147388be3d95a01ef23995ebc813dcff4490",
+      "path": "Vendor/SefariaMobile/Integration/Patches/NATIVE_AUTH_OWNERSHIP.md",
+      "object": "8d134827f1bc7f63c196e3781209b0f889b0847c",
+      "bytes": 3677
+    },
+    {
+      "source": "64c1e74a5888f807e127e43611c3aab8fa702755",
+      "path": "Scripts/CI/hq-stage2-focused-apple.inputs.json",
+      "object": "9b246c72ac680c266d539a701af9a1afbfecf1f4",
+      "bytes": 4889
+    },
+    {
+      "source": "7d5510dd29af2b66d740de136352916868c341ed",
+      "path": "Scripts/CI/hq-stage2-focused-apple.inputs.json",
+      "object": "9ca8dd8cd14b5ad1b0f073c5a9757d264220fa01",
+      "bytes": 4333
+    },
+    {
+      "source": "fd4612d890619474ee684ebda69e7591f0a411bb",
+      "path": "docs/hq-integration/wave2-20261127/library/search-page-ledger/provenance/PATH_PROVENANCE.json",
+      "object": "9f05babe4e663c74d3582bb096c0128d12ed486f",
+      "bytes": 5949
+    },
+    {
+      "source": "a23a45e8bf74323b8e7c48824976d65f08faeae5",
+      "path": "Scripts/CI/hq-stage2-focused-apple.inputs.json",
+      "object": "a3a5fe111f7c97e1acc16db784119690233e7f60",
+      "bytes": 5171
+    },
+    {
+      "source": "70810eec46ad1fec6f30d983bf31e5f922dacb61",
+      "path": "Vendor/OtzariaSearchEngine/Scripts/sync-otzaria-search-upstream.py",
+      "object": "a5e96c827a550dcc6940d22ec10309d9ea63f8f2",
+      "bytes": 11511
+    },
+    {
+      "source": "70810eec46ad1fec6f30d983bf31e5f922dacb61",
+      "path": "Vendor/OtzariaSearchEngine/build_xcframework.sh",
+      "object": "a69852fca6f74283500c2414ac753a9eabbdfb35",
+      "bytes": 2333
+    },
+    {
+      "source": "f932748706100a23e1646b457e29e83fe74dcb50",
+      "path": "Vendor/SefariaMobile/Integration/iOS/ChavrusaSefariaBridgeModule.swift",
+      "object": "a6d8d0d159ac74cb0948ce12ad1cc14e4169710c",
+      "bytes": 8588
+    },
+    {
+      "source": "99f7927e4da72f2463417f5c2de2c4d20c6aa168",
+      "path": "Vendor/SefariaNativeTests/DecodingTests.swift",
+      "object": "a72bf425ea1d6e875f842ee0c9c824cd105f2608",
+      "bytes": 43971
+    },
+    {
+      "source": "70810eec46ad1fec6f30d983bf31e5f922dacb61",
+      "path": "Vendor/ZayitSearchPort/Swift/ZayitSearchViewModel.swift",
+      "object": "aa738e966223badd5223018aea7df10246063034",
+      "bytes": 2235
+    },
+    {
+      "source": "fd4612d890619474ee684ebda69e7591f0a411bb",
+      "path": "docs/hq-integration/mac-execution-20261124/SHARED_SOURCE.json",
+      "object": "af33d35d77c75faee3ebaa2f813ada59933f443b",
+      "bytes": 1426
+    },
+    {
+      "source": "7a83f3d8c82d909979b9a36dd538077acc0f79ea",
+      "path": "Vendor/SefariaMobile/Integration/Patches/react-native-0.81.6-extension-helper.patch",
+      "object": "b0d1a37d1f2128cb3cc2a85598ab47b6f969b52f",
+      "bytes": 650
+    },
+    {
+      "source": "705e4f0a43bd69f419267a4cb606a21b2121b18f",
+      "path": "Vendor/SefariaMobile/Integration/Patches/native-extension-compatibility-v2.json",
+      "object": "b6de9e4bb08ee512bf75dd07aa02ea33822e0e99",
+      "bytes": 11623
+    },
+    {
+      "source": "fd4612d890619474ee684ebda69e7591f0a411bb",
+      "path": "docs/ui-routing/wave3-sefaria-native-surface-20261127/SOURCE_PROVENANCE.json",
+      "object": "c2f6588fbb98cb935d6f10cb6b8e0dd8bfa6680f",
+      "bytes": 10583
+    },
+    {
+      "source": "70810eec46ad1fec6f30d983bf31e5f922dacb61",
+      "path": "Vendor/OtzariaSearchEngine/ios_bridge/build.rs",
+      "object": "dcfb079fb08ed4b3b4360535b0e8ac322adf9a5e",
+      "bytes": 2741
+    },
+    {
+      "source": "95a8e41c69da9add6e260d6b5afb20fe316fcfe4",
+      "path": "Vendor/SefariaMobile/Integration/JS/chavrusaRPCFacade.js",
+      "object": "f925caa6e80e715678d1a99e755f1fb316bc49c1",
+      "bytes": 21034
+    },
+    {
+      "source": "fd4612d890619474ee684ebda69e7591f0a411bb",
+      "path": "Vendor/SefariaMobile/Integration/Patches/native-extension-auth-v1.json",
+      "object": "ffd9399a9528c64173727f6bfc20b7e7f2a731f9",
+      "bytes": 5528
+    }
+  ],
+  "all_fetched_git_identities_verified": true,
+  "source_files_modified": false
+}

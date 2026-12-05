@@ -1,0 +1,112 @@
+{
+  "phase": "baseline",
+  "base": "2a2193d3d0d004499e6385fd795b111ae68e867a",
+  "inputs": {
+    "Source/Otzaria/Core/OtzariaSQLiteStatement.swift": "c7f9baa8540c0940e93cafc3e487b0427ea9740bd738d350c4e1590e0b455307",
+    "Source/Otzaria/Core/OtzariaSQLiteError.swift": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad",
+    "Tests/HQ/sqlite/OtzariaSQLiteStatementValueAcceptance.swift": "7857fbc4603b58b36f211eed0140c3de30b30afe7b97c8eac58a97a843c52810"
+  },
+  "compile_command": [
+    "xcrun",
+    "swiftc",
+    "-swift-version",
+    "6",
+    "-strict-concurrency=complete",
+    "-warnings-as-errors",
+    "-parse-as-library",
+    "-module-cache-path",
+    "/Users/m1/builds/otz-integration-core-82e3b3e5/build/sqlite-values/ModuleCache",
+    "/Users/m1/builds/otz-integration-core-82e3b3e5/Source/Otzaria/Core/OtzariaSQLiteStatement.swift",
+    "/Users/m1/builds/otz-integration-core-82e3b3e5/Source/Otzaria/Core/OtzariaSQLiteError.swift",
+    "/Users/m1/builds/otz-integration-core-82e3b3e5/Tests/HQ/sqlite/OtzariaSQLiteStatementValueAcceptance.swift",
+    "-o",
+    "/Users/m1/builds/otz-integration-core-82e3b3e5/build/sqlite-values/baseline/statement-values",
+    "-lsqlite3"
+  ],
+  "compile_exit": 0,
+  "compile_seconds": 4.208591084,
+  "run_exit": 1,
+  "results": {
+    "cases": [
+      {
+        "name": "bind_empty_text",
+        "passed": true
+      },
+      {
+        "name": "bind_ascii_text",
+        "passed": true
+      },
+      {
+        "name": "bind_unicode_text",
+        "passed": true
+      },
+      {
+        "error": "Failure(message: \"Bound UTF-8 bytes changed\")",
+        "name": "bind_leading_nul",
+        "passed": false
+      },
+      {
+        "error": "Failure(message: \"Bound UTF-8 bytes changed\")",
+        "name": "bind_middle_nul",
+        "passed": false
+      },
+      {
+        "error": "Failure(message: \"Bound UTF-8 bytes changed\")",
+        "name": "bind_trailing_nul",
+        "passed": false
+      },
+      {
+        "error": "Failure(message: \"Bound UTF-8 bytes changed\")",
+        "name": "bind_multiple_nuls",
+        "passed": false
+      },
+      {
+        "error": "Failure(message: \"Stored text was truncated at NUL\")",
+        "name": "read_text_with_embedded_nul",
+        "passed": false
+      },
+      {
+        "error": "Failure(message: \"BLOB-to-text conversion lost bytes\")",
+        "name": "read_blob_as_text_with_embedded_nul",
+        "passed": false
+      },
+      {
+        "name": "empty_text_is_not_null",
+        "passed": true
+      },
+      {
+        "name": "null_text_remains_nil",
+        "passed": true
+      },
+      {
+        "error": "Failure(message: \"Zero-length BLOB became nil\")",
+        "name": "empty_blob_is_not_null",
+        "passed": false
+      },
+      {
+        "name": "null_blob_remains_nil",
+        "passed": true
+      },
+      {
+        "name": "binary_blob_preserves_all_bytes",
+        "passed": true
+      },
+      {
+        "name": "invalid_utf8_keeps_replacement_semantics",
+        "passed": true
+      },
+      {
+        "name": "integer_and_boolean_reading_unchanged",
+        "passed": true
+      },
+      {
+        "name": "text_bind_error_remains_typed",
+        "passed": true
+      }
+    ],
+    "failed": 7,
+    "passed": 10,
+    "sqliteVersion": "3.54.0"
+  },
+  "binary_sha256": "6afd24498108b608c31b1f5662ac30de2cfdea33933e42828773f12e5132e5fc"
+}

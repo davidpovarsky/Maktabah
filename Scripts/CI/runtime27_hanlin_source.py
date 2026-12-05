@@ -96,8 +96,14 @@ def verify_application_source(root, config):
             and vendor.get("application_source_sha") == config["application_source_sha"],
             "Missing authenticated application Vendor source admission")
     composed = binding["composed_vendor_module"]()
-    review = composed["load_application_review"](root, {
-        "manifest": vendor.get("manifest"), "sha256": vendor.get("manifest_sha256")}, binding)
+    if vendor.get("manifest") == "Scripts/CI/reviewed-integration-release-vendor.inputs.json":
+        successor = binding["integration_release_vendor_module"]()
+        review, _ = successor["load_review"](root, {
+            "manifest": vendor.get("manifest"),
+            "sha256": vendor.get("manifest_sha256")}, binding, composed)
+    else:
+        review = composed["load_application_review"](root, {
+            "manifest": vendor.get("manifest"), "sha256": vendor.get("manifest_sha256")}, binding)
     application = review["application"]
     selection = composed["application_contract_selection"](application, binding)
     verifier = application["verifier"]

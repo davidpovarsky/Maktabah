@@ -1,0 +1,620 @@
+From https://github.com/Otzaria/otzaria_search_engine
+ * branch            d5d59d1269bdf87fb0a6901cf31941726a0c699b -> FETCH_HEAD
+Previous HEAD position was 265a14e chore: release 0.7.4 — הצמדת flutter_rust_bridge ותגי שבירה כרווח
+HEAD is now at d5d59d1 test(search): isolate real-index diagnostics behind owned fixtures
+info: component rust-std for target aarch64-apple-ios is up to date
+info: component rust-std for target aarch64-apple-ios-sim is up to date
+info: component rust-std for target x86_64-apple-ios is up to date
+   Compiling libc v0.2.189
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.24
+   Compiling quote v1.0.47
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.11
+   Compiling memchr v2.8.3
+   Compiling version_check v0.9.5
+   Compiling pkg-config v0.3.34
+   Compiling cfg-if v1.0.4
+   Compiling serde_core v1.0.229
+   Compiling once_cell v1.21.4
+   Compiling prettyplease v0.2.37
+   Compiling generic-array v0.14.7
+   Compiling serde v1.0.229
+   Compiling glob v0.3.4
+   Compiling zmij v1.0.23
+   Compiling pin-project-lite v0.2.17
+   Compiling allocator-api2 v0.2.21
+   Compiling equivalent v1.0.2
+   Compiling clang-sys v1.9.1
+   Compiling zstd-safe v7.2.4
+   Compiling regex-syntax v0.8.11
+   Compiling zerocopy v0.8.56
+   Compiling serde_json v1.0.151
+   Compiling minimal-lexical v0.2.1
+   Compiling jobserver v0.1.35
+   Compiling ahash v0.8.12
+   Compiling nom v7.1.3
+   Compiling libloading v0.8.9
+   Compiling cc v1.4.3
+   Compiling crossbeam-utils v0.8.22
+   Compiling smallvec v1.15.2
+   Compiling syn v3.0.3
+   Compiling syn v2.0.119
+   Compiling futures-sink v0.3.34
+   Compiling futures-core v0.3.34
+   Compiling regex-automata v0.4.18
+   Compiling either v1.17.0
+   Compiling foldhash v0.2.0
+   Compiling bindgen v0.72.1
+   Compiling itertools v0.13.0
+   Compiling hashbrown v0.16.1
+   Compiling cexpr v0.6.0
+   Compiling futures-channel v0.3.34
+   Compiling zstd-sys v2.0.16+zstd.1.5.7
+   Compiling regex v1.13.1
+   Compiling log v0.4.33
+   Compiling bitflags v2.13.1
+   Compiling crc32fast v1.5.0
+   Compiling crunchy v0.2.4
+   Compiling futures-io v0.3.34
+   Compiling typenum v1.20.1
+   Compiling same-file v1.0.6
+   Compiling shlex v1.3.0
+   Compiling byteorder v1.5.0
+   Compiling slab v0.4.12
+   Compiling futures-task v0.3.34
+   Compiling serde_derive v1.0.229
+   Compiling futures-macro v0.3.34
+   Compiling rustc-hash v2.1.3
+   Compiling futures-util v0.3.34
+   Compiling walkdir v2.5.0
+   Compiling deranged v0.5.8
+   Compiling cmake v0.1.58
+   Compiling find_cuda_helper v0.2.0
+   Compiling aho-corasick v1.1.5
+   Compiling no_std_io2 v0.9.4
+   Compiling powerfmt v0.2.0
+   Compiling stable_deref_trait v1.2.1
+   Compiling ident_case v1.0.1
+   Compiling num-conv v0.2.2
+   Compiling rle-decode-fast v1.0.3
+   Compiling rustversion v1.0.23
+   Compiling crossbeam-epoch v0.9.20
+   Compiling time-core v0.1.9
+   Compiling autocfg v1.5.1
+   Compiling strsim v0.11.1
+   Compiling darling_core v0.23.0
+   Compiling time v0.3.55
+   Compiling num-traits v0.2.19
+   Compiling libflate_lz77 v2.3.0
+   Compiling ownedbytes v0.9.0
+   Compiling hashbrown v0.14.5
+   Compiling async-trait v0.1.92
+   Compiling object v0.37.3
+   Compiling crossbeam-deque v0.8.7
+   Compiling typeid v1.0.3
+   Compiling siphasher v1.0.3
+   Compiling rustix v1.1.4
+   Compiling parking_lot_core v0.9.12
+   Compiling llama-cpp-sys-2 v0.1.153
+   Compiling getrandom v0.4.3
+   Compiling thiserror v2.0.20
+   Compiling dary_heap v0.3.9
+   Compiling adler32 v1.2.0
+   Compiling tantivy-common v0.11.0
+   Compiling libflate v2.3.1
+   Compiling darling_macro v0.23.0
+   Compiling phf_shared v0.13.1
+   Compiling bitpacking v0.9.3
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling thiserror-impl v2.0.20
+   Compiling proc-macro-error-attr3 v3.1.0
+   Compiling errno v0.3.14
+   Compiling scopeguard v1.2.0
+   Compiling gimli v0.32.3
+   Compiling adler2 v2.0.1
+   Compiling vcpkg v0.2.15
+   Compiling anyhow v1.0.104
+   Compiling rayon-core v1.13.0
+   Compiling fastrand v2.5.0
+   Compiling erased-serde v0.4.10
+   Compiling itoa v1.0.18
+   Compiling utf8-ranges v1.0.5
+   Compiling phf_generator v0.13.1
+   Compiling tantivy-fst v0.5.0 (/Users/m1/builds/otz-integration-release-82e3b3e5/source/Vendor/OtzariaSearchEngine/Checkout/otzaria_search_engine/rust/vendor/tantivy-fst)
+   Compiling libsqlite3-sys v0.30.1
+   Compiling miniz_oxide v0.8.9
+   Compiling addr2line v0.25.1
+   Compiling proc-macro-error3 v3.1.0
+   Compiling lock_api v0.4.14
+   Compiling digest v0.10.7
+   Compiling darling v0.23.0
+   Compiling itertools v0.14.0
+   Compiling enumflags2_derive v0.7.12
+   Compiling tracing-attributes v0.1.31
+   Compiling oslog v0.2.0
+   Compiling dart-sys v4.1.5
+   Compiling tracing-core v0.1.36
+   Compiling typetag v0.2.23
+   Compiling llama-cpp-2 v0.1.153 (https://github.com/Otzaria/otzaria-semantic-search?rev=e836ea6cac05e695efdb03ef227e78cd1a624149#e836ea6c)
+   Compiling murmurhash32 v0.3.1
+   Compiling rustc-demangle v0.1.28
+   Compiling build-target v0.4.0
+   Compiling portable-atomic v1.15.0
+   Compiling utf8parse v0.2.2
+   Compiling flutter_rust_bridge v2.12.0
+   Compiling anstyle-parse v1.0.0
+   Compiling backtrace v0.3.76
+   Compiling tantivy-stacker v0.7.0
+   Compiling tracing v0.1.44
+   Compiling tantivy-bitpacker v0.10.0
+   Compiling enumflags2 v0.7.12
+   Compiling bon-macros v3.9.3
+   Compiling ordered-float v5.3.0
+   Compiling dashmap v5.5.3
+   Compiling zstd v0.13.3
+   Compiling include-flate-compress v0.3.4
+   Compiling include-flate-codegen v0.3.4
+   Compiling md-5 v0.10.6
+   Compiling phf_codegen v0.13.1
+   Compiling futures-executor v0.3.34
+   Compiling typetag-impl v0.2.23
+   Compiling cpufeatures v0.2.17
+   Compiling num_cpus v1.17.0
+   Compiling encoding_rs v0.8.35
+   Compiling anstyle-query v1.1.5
+   Compiling fnv v1.0.7
+   Compiling inventory v0.3.24
+   Compiling jiff-core v0.1.0
+   Compiling fastdivide v0.4.2
+   Compiling atomic v0.5.3
+   Compiling is_terminal_polyfill v1.70.2
+   Compiling downcast-rs v2.0.2
+   Compiling hex v0.4.3
+   Compiling foldhash v0.1.5
+   Compiling colorchoice v1.0.5
+   Compiling anstyle v1.0.14
+   Compiling hashbrown v0.15.5
+   Compiling anstream v1.0.0
+   Compiling jiff v0.2.35
+   Compiling flutter_rust_bridge_macros v2.12.0
+   Compiling allo-isolate v0.1.27
+   Compiling tantivy-query-grammar v0.26.0
+   Compiling bon v3.9.3
+   Compiling tempfile v3.27.0
+   Compiling sha2 v0.10.9
+   Compiling threadpool v1.8.1
+   Compiling futures v0.3.34
+   Compiling jieba-macros v0.10.3
+   Compiling rayon v1.12.0
+   Compiling phf v0.13.1
+   Compiling uuid v1.24.1
+   Compiling fs4 v0.13.1
+   Compiling arc-swap v1.9.2
+   Compiling env_filter v2.0.0
+   Compiling hashlink v0.9.1
+   Compiling rust-stemmers v1.2.0
+   Compiling tantivy-tokenizer-api v0.7.0
+   Compiling sketches-ddsketch v0.4.1
+   Compiling crossbeam-channel v0.5.16
+   Compiling delegate-attr v0.3.1
+   Compiling measure_time v0.9.0
+   Compiling lru v0.16.4
+   Compiling cedarwood v0.5.0
+   Compiling memmap2 v0.9.11
+   Compiling tokio v1.53.1
+   Compiling base64 v0.22.1
+   Compiling lz4_flex v0.13.1
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling oneshot v0.1.13
+   Compiling census v0.4.2
+   Compiling bytecount v0.6.9
+   Compiling fallible-iterator v0.3.0
+   Compiling lazy_static v1.5.0
+   Compiling htmlescape v0.3.1
+   Compiling datasketches v0.2.0
+   Compiling levenshtein_automata v0.2.1
+   Compiling env_logger v0.11.11
+   Compiling otzaria_search_engine_ios v0.1.0 (/Users/m1/builds/otz-integration-release-82e3b3e5/source/Vendor/OtzariaSearchEngine/ios_bridge)
+   Compiling lru v0.12.5
+   Compiling unicode-segmentation v1.13.3
+   Compiling tantivy-sstable v0.7.0
+   Compiling include-flate v0.3.4
+   Compiling tantivy-columnar v0.7.0
+   Compiling jieba-rs v0.10.3
+   Compiling tantivy v0.26.1
+   Compiling rusqlite v0.32.1
+   Compiling otzaria-semantic-search v0.1.0 (https://github.com/Otzaria/otzaria-semantic-search?rev=e836ea6cac05e695efdb03ef227e78cd1a624149#e836ea6c)
+   Compiling search_engine v0.1.0 (/Users/m1/builds/otz-integration-release-82e3b3e5/source/Vendor/OtzariaSearchEngine/Checkout/otzaria_search_engine/rust)
+warning: use of deprecated method `std::sync::atomic::Atomic::<usize>::fetch_update`: renamed to `try_update` for consistency
+   --> src/exact_occurrences.rs:106:14
+    |
+106 |             .fetch_update(Ordering::AcqRel, Ordering::Acquire, |count| {
+    |              ^^^^^^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+help: replace the use of the deprecated method
+    |
+106 -             .fetch_update(Ordering::AcqRel, Ordering::Acquire, |count| {
+106 +             .try_update(Ordering::AcqRel, Ordering::Acquire, |count| {
+    |
+
+warning: `otzaria_search_engine_ios` (lib) generated 1 warning (run `cargo fix --lib -p otzaria_search_engine_ios` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 1m 22s
+   Compiling memchr v2.8.3
+   Compiling cfg-if v1.0.4
+   Compiling libc v0.2.189
+   Compiling serde_core v1.0.229
+   Compiling once_cell v1.21.4
+   Compiling serde v1.0.229
+   Compiling pin-project-lite v0.2.17
+   Compiling zstd-sys v2.0.16+zstd.1.5.7
+   Compiling equivalent v1.0.2
+   Compiling allocator-api2 v0.2.21
+   Compiling regex-syntax v0.8.11
+   Compiling zerocopy v0.8.56
+   Compiling foldhash v0.2.0
+   Compiling smallvec v1.15.2
+   Compiling futures-sink v0.3.34
+   Compiling futures-core v0.3.34
+   Compiling crossbeam-utils v0.8.22
+   Compiling futures-channel v0.3.34
+   Compiling hashbrown v0.16.1
+   Compiling ahash v0.8.12
+   Compiling byteorder v1.5.0
+   Compiling slab v0.4.12
+   Compiling futures-task v0.3.34
+   Compiling log v0.4.33
+   Compiling futures-io v0.3.34
+   Compiling futures-util v0.3.34
+   Compiling crunchy v0.2.4
+   Compiling crc32fast v1.5.0
+   Compiling aho-corasick v1.1.5
+   Compiling generic-array v0.14.7
+   Compiling time-core v0.1.9
+   Compiling typenum v1.20.1
+   Compiling powerfmt v0.2.0
+   Compiling stable_deref_trait v1.2.1
+   Compiling num-conv v0.2.2
+   Compiling ownedbytes v0.9.0
+   Compiling crossbeam-epoch v0.9.20
+   Compiling no_std_io2 v0.9.4
+   Compiling zmij v1.0.23
+   Compiling bitflags v2.13.1
+   Compiling rle-decode-fast v1.0.3
+   Compiling either v1.17.0
+   Compiling regex-automata v0.4.18
+   Compiling libflate_lz77 v2.3.0
+   Compiling deranged v0.5.8
+   Compiling typeid v1.0.3
+   Compiling object v0.37.3
+   Compiling crossbeam-deque v0.8.7
+   Compiling thiserror v2.0.20
+   Compiling getrandom v0.4.3
+   Compiling parking_lot_core v0.9.12
+   Compiling rustix v1.1.4
+   Compiling bitpacking v0.9.3
+   Compiling llama-cpp-sys-2 v0.1.153
+   Compiling time v0.3.55
+   Compiling num-traits v0.2.19
+   Compiling errno v0.3.14
+   Compiling serde_json v1.0.151
+   Compiling adler32 v1.2.0
+   Compiling adler2 v2.0.1
+   Compiling itoa v1.0.18
+   Compiling utf8-ranges v1.0.5
+   Compiling scopeguard v1.2.0
+   Compiling gimli v0.32.3
+   Compiling dary_heap v0.3.9
+   Compiling hashbrown v0.14.5
+   Compiling libflate v2.3.1
+   Compiling lock_api v0.4.14
+   Compiling tantivy-fst v0.5.0 (/Users/m1/builds/otz-integration-release-82e3b3e5/source/Vendor/OtzariaSearchEngine/Checkout/otzaria_search_engine/rust/vendor/tantivy-fst)
+   Compiling regex v1.13.1
+   Compiling tantivy-common v0.11.0
+   Compiling addr2line v0.25.1
+   Compiling erased-serde v0.4.10
+   Compiling rayon-core v1.13.0
+   Compiling anyhow v1.0.104
+   Compiling miniz_oxide v0.8.9
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling itertools v0.14.0
+   Compiling tracing-core v0.1.36
+   Compiling utf8parse v0.2.2
+   Compiling murmurhash32 v0.3.1
+   Compiling siphasher v1.0.3
+   Compiling rustc-demangle v0.1.28
+   Compiling minimal-lexical v0.2.1
+   Compiling nom v7.1.3
+   Compiling phf_shared v0.13.1
+   Compiling tantivy-stacker v0.7.0
+   Compiling typetag v0.2.23
+   Compiling anstyle-parse v1.0.0
+   Compiling tracing v0.1.44
+   Compiling portable-atomic v1.15.0
+   Compiling oslog v0.2.0
+   Compiling dart-sys v4.1.5
+   Compiling enumflags2 v0.7.12
+   Compiling digest v0.10.7
+   Compiling ordered-float v5.3.0
+   Compiling dashmap v5.5.3
+   Compiling libsqlite3-sys v0.30.1
+   Compiling futures-executor v0.3.34
+   Compiling backtrace v0.3.76
+   Compiling cpufeatures v0.2.17
+   Compiling num_cpus v1.17.0
+   Compiling encoding_rs v0.8.35
+   Compiling fastdivide v0.4.2
+   Compiling rustc-hash v2.1.3
+   Compiling atomic v0.5.3
+   Compiling is_terminal_polyfill v1.70.2
+   Compiling downcast-rs v2.0.2
+   Compiling foldhash v0.1.5
+   Compiling colorchoice v1.0.5
+   Compiling anstyle v1.0.14
+   Compiling fastrand v2.5.0
+   Compiling anstyle-query v1.1.5
+   Compiling fnv v1.0.7
+   Compiling inventory v0.3.24
+   Compiling jiff-core v0.1.0
+   Compiling tantivy-query-grammar v0.26.0
+   Compiling tantivy-bitpacker v0.10.0
+   Compiling anstream v1.0.0
+   Compiling jiff v0.2.35
+   Compiling tempfile v3.27.0
+   Compiling hashbrown v0.15.5
+   Compiling allo-isolate v0.1.27
+   Compiling threadpool v1.8.1
+   Compiling sha2 v0.10.9
+   Compiling futures v0.3.34
+   Compiling rayon v1.12.0
+   Compiling bon v3.9.3
+   Compiling flutter_rust_bridge v2.12.0
+   Compiling phf v0.13.1
+   Compiling fs4 v0.13.1
+   Compiling uuid v1.24.1
+   Compiling env_filter v2.0.0
+   Compiling hashlink v0.9.1
+   Compiling arc-swap v1.9.2
+   Compiling sketches-ddsketch v0.4.1
+   Compiling rust-stemmers v1.2.0
+   Compiling tantivy-tokenizer-api v0.7.0
+   Compiling crossbeam-channel v0.5.16
+   Compiling lru v0.16.4
+   Compiling measure_time v0.9.0
+   Compiling memmap2 v0.9.11
+   Compiling cedarwood v0.5.0
+   Compiling tokio v1.53.1
+   Compiling fallible-iterator v0.3.0
+   Compiling census v0.4.2
+   Compiling bytecount v0.6.9
+   Compiling lazy_static v1.5.0
+   Compiling htmlescape v0.3.1
+   Compiling datasketches v0.2.0
+   Compiling levenshtein_automata v0.2.1
+   Compiling base64 v0.22.1
+   Compiling lz4_flex v0.13.1
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling oneshot v0.1.13
+   Compiling env_logger v0.11.11
+   Compiling lru v0.12.5
+   Compiling unicode-segmentation v1.13.3
+   Compiling otzaria_search_engine_ios v0.1.0 (/Users/m1/builds/otz-integration-release-82e3b3e5/source/Vendor/OtzariaSearchEngine/ios_bridge)
+   Compiling zstd-safe v7.2.4
+   Compiling zstd v0.13.3
+   Compiling include-flate-compress v0.3.4
+   Compiling tantivy-sstable v0.7.0
+   Compiling include-flate v0.3.4
+   Compiling jieba-rs v0.10.3
+   Compiling tantivy-columnar v0.7.0
+   Compiling tantivy v0.26.1
+   Compiling rusqlite v0.32.1
+   Compiling llama-cpp-2 v0.1.153 (https://github.com/Otzaria/otzaria-semantic-search?rev=e836ea6cac05e695efdb03ef227e78cd1a624149#e836ea6c)
+   Compiling otzaria-semantic-search v0.1.0 (https://github.com/Otzaria/otzaria-semantic-search?rev=e836ea6cac05e695efdb03ef227e78cd1a624149#e836ea6c)
+   Compiling search_engine v0.1.0 (/Users/m1/builds/otz-integration-release-82e3b3e5/source/Vendor/OtzariaSearchEngine/Checkout/otzaria_search_engine/rust)
+warning: use of deprecated method `std::sync::atomic::Atomic::<usize>::fetch_update`: renamed to `try_update` for consistency
+   --> src/exact_occurrences.rs:106:14
+    |
+106 |             .fetch_update(Ordering::AcqRel, Ordering::Acquire, |count| {
+    |              ^^^^^^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+help: replace the use of the deprecated method
+    |
+106 -             .fetch_update(Ordering::AcqRel, Ordering::Acquire, |count| {
+106 +             .try_update(Ordering::AcqRel, Ordering::Acquire, |count| {
+    |
+
+warning: `otzaria_search_engine_ios` (lib) generated 1 warning (run `cargo fix --lib -p otzaria_search_engine_ios` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 1m 15s
+   Compiling memchr v2.8.3
+   Compiling cfg-if v1.0.4
+   Compiling libc v0.2.189
+   Compiling serde_core v1.0.229
+   Compiling once_cell v1.21.4
+   Compiling serde v1.0.229
+   Compiling pin-project-lite v0.2.17
+   Compiling zstd-sys v2.0.16+zstd.1.5.7
+   Compiling equivalent v1.0.2
+   Compiling allocator-api2 v0.2.21
+   Compiling regex-syntax v0.8.11
+   Compiling zerocopy v0.8.56
+   Compiling smallvec v1.15.2
+   Compiling futures-sink v0.3.34
+   Compiling futures-core v0.3.34
+   Compiling foldhash v0.2.0
+   Compiling futures-channel v0.3.34
+   Compiling crossbeam-utils v0.8.22
+   Compiling hashbrown v0.16.1
+   Compiling ahash v0.8.12
+   Compiling log v0.4.33
+   Compiling futures-io v0.3.34
+   Compiling byteorder v1.5.0
+   Compiling slab v0.4.12
+   Compiling futures-task v0.3.34
+   Compiling crunchy v0.2.4
+   Compiling crc32fast v1.5.0
+   Compiling aho-corasick v1.1.5
+   Compiling futures-util v0.3.34
+   Compiling generic-array v0.14.7
+   Compiling time-core v0.1.9
+   Compiling powerfmt v0.2.0
+   Compiling stable_deref_trait v1.2.1
+   Compiling typenum v1.20.1
+   Compiling num-conv v0.2.2
+   Compiling crossbeam-epoch v0.9.20
+   Compiling ownedbytes v0.9.0
+   Compiling no_std_io2 v0.9.4
+   Compiling zmij v1.0.23
+   Compiling bitflags v2.13.1
+   Compiling rle-decode-fast v1.0.3
+   Compiling either v1.17.0
+   Compiling rustix v1.1.4
+   Compiling parking_lot_core v0.9.12
+   Compiling libflate_lz77 v2.3.0
+   Compiling typeid v1.0.3
+   Compiling crossbeam-deque v0.8.7
+   Compiling object v0.37.3
+   Compiling thiserror v2.0.20
+   Compiling getrandom v0.4.3
+   Compiling bitpacking v0.9.3
+   Compiling llama-cpp-sys-2 v0.1.153
+   Compiling regex-automata v0.4.18
+   Compiling num-traits v0.2.19
+   Compiling deranged v0.5.8
+   Compiling errno v0.3.14
+   Compiling serde_json v1.0.151
+   Compiling itoa v1.0.18
+   Compiling utf8-ranges v1.0.5
+   Compiling scopeguard v1.2.0
+   Compiling gimli v0.32.3
+   Compiling dary_heap v0.3.9
+   Compiling adler32 v1.2.0
+   Compiling adler2 v2.0.1
+   Compiling time v0.3.55
+   Compiling anyhow v1.0.104
+   Compiling miniz_oxide v0.8.9
+   Compiling regex v1.13.1
+   Compiling hashbrown v0.14.5
+   Compiling libflate v2.3.1
+   Compiling addr2line v0.25.1
+   Compiling tantivy-common v0.11.0
+   Compiling lock_api v0.4.14
+   Compiling tantivy-fst v0.5.0 (/Users/m1/builds/otz-integration-release-82e3b3e5/source/Vendor/OtzariaSearchEngine/Checkout/otzaria_search_engine/rust/vendor/tantivy-fst)
+   Compiling erased-serde v0.4.10
+   Compiling rayon-core v1.13.0
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling itertools v0.14.0
+   Compiling tracing-core v0.1.36
+   Compiling murmurhash32 v0.3.1
+   Compiling rustc-demangle v0.1.28
+   Compiling siphasher v1.0.3
+   Compiling minimal-lexical v0.2.1
+   Compiling utf8parse v0.2.2
+   Compiling anstyle-parse v1.0.0
+   Compiling portable-atomic v1.15.0
+   Compiling nom v7.1.3
+   Compiling phf_shared v0.13.1
+   Compiling tantivy-stacker v0.7.0
+   Compiling tracing v0.1.44
+   Compiling typetag v0.2.23
+   Compiling dart-sys v4.1.5
+   Compiling oslog v0.2.0
+   Compiling enumflags2 v0.7.12
+   Compiling ordered-float v5.3.0
+   Compiling dashmap v5.5.3
+   Compiling digest v0.10.7
+   Compiling libsqlite3-sys v0.30.1
+   Compiling futures-executor v0.3.34
+   Compiling num_cpus v1.17.0
+   Compiling encoding_rs v0.8.35
+   Compiling foldhash v0.1.5
+   Compiling colorchoice v1.0.5
+   Compiling anstyle v1.0.14
+   Compiling fastrand v2.5.0
+   Compiling anstyle-query v1.1.5
+   Compiling fnv v1.0.7
+   Compiling inventory v0.3.24
+   Compiling jiff-core v0.1.0
+   Compiling fastdivide v0.4.2
+   Compiling atomic v0.5.3
+   Compiling rustc-hash v2.1.3
+   Compiling is_terminal_polyfill v1.70.2
+   Compiling cpufeatures v0.2.17
+   Compiling downcast-rs v2.0.2
+   Compiling sha2 v0.10.9
+   Compiling anstream v1.0.0
+   Compiling jiff v0.2.35
+   Compiling backtrace v0.3.76
+   Compiling tantivy-query-grammar v0.26.0
+   Compiling tantivy-bitpacker v0.10.0
+   Compiling allo-isolate v0.1.27
+   Compiling tempfile v3.27.0
+   Compiling rayon v1.12.0
+   Compiling hashbrown v0.15.5
+   Compiling threadpool v1.8.1
+   Compiling futures v0.3.34
+   Compiling bon v3.9.3
+   Compiling phf v0.13.1
+   Compiling flutter_rust_bridge v2.12.0
+   Compiling fs4 v0.13.1
+   Compiling uuid v1.24.1
+   Compiling hashlink v0.9.1
+   Compiling env_filter v2.0.0
+   Compiling sketches-ddsketch v0.4.1
+   Compiling rust-stemmers v1.2.0
+   Compiling tantivy-tokenizer-api v0.7.0
+   Compiling arc-swap v1.9.2
+   Compiling lru v0.16.4
+   Compiling crossbeam-channel v0.5.16
+   Compiling measure_time v0.9.0
+   Compiling memmap2 v0.9.11
+   Compiling cedarwood v0.5.0
+   Compiling tokio v1.53.1
+   Compiling htmlescape v0.3.1
+   Compiling datasketches v0.2.0
+   Compiling base64 v0.22.1
+   Compiling levenshtein_automata v0.2.1
+   Compiling lz4_flex v0.13.1
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling oneshot v0.1.13
+   Compiling census v0.4.2
+   Compiling bytecount v0.6.9
+   Compiling fallible-iterator v0.3.0
+   Compiling lazy_static v1.5.0
+   Compiling env_logger v0.11.11
+   Compiling lru v0.12.5
+   Compiling unicode-segmentation v1.13.3
+   Compiling otzaria_search_engine_ios v0.1.0 (/Users/m1/builds/otz-integration-release-82e3b3e5/source/Vendor/OtzariaSearchEngine/ios_bridge)
+   Compiling zstd-safe v7.2.4
+   Compiling zstd v0.13.3
+   Compiling include-flate-compress v0.3.4
+   Compiling tantivy-sstable v0.7.0
+   Compiling include-flate v0.3.4
+   Compiling jieba-rs v0.10.3
+   Compiling tantivy-columnar v0.7.0
+   Compiling tantivy v0.26.1
+   Compiling rusqlite v0.32.1
+   Compiling llama-cpp-2 v0.1.153 (https://github.com/Otzaria/otzaria-semantic-search?rev=e836ea6cac05e695efdb03ef227e78cd1a624149#e836ea6c)
+   Compiling otzaria-semantic-search v0.1.0 (https://github.com/Otzaria/otzaria-semantic-search?rev=e836ea6cac05e695efdb03ef227e78cd1a624149#e836ea6c)
+   Compiling search_engine v0.1.0 (/Users/m1/builds/otz-integration-release-82e3b3e5/source/Vendor/OtzariaSearchEngine/Checkout/otzaria_search_engine/rust)
+warning: use of deprecated method `std::sync::atomic::Atomic::<usize>::fetch_update`: renamed to `try_update` for consistency
+   --> src/exact_occurrences.rs:106:14
+    |
+106 |             .fetch_update(Ordering::AcqRel, Ordering::Acquire, |count| {
+    |              ^^^^^^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+help: replace the use of the deprecated method
+    |
+106 -             .fetch_update(Ordering::AcqRel, Ordering::Acquire, |count| {
+106 +             .try_update(Ordering::AcqRel, Ordering::Acquire, |count| {
+    |
+
+warning: `otzaria_search_engine_ios` (lib) generated 1 warning (run `cargo fix --lib -p otzaria_search_engine_ios` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 2m 27s
+xcframework successfully written out to: /Users/m1/builds/otz-integration-release-82e3b3e5/source/Vendor/OtzariaSearchEngine/OtzariaSearchEngine.xcframework
+Created /Users/m1/builds/otz-integration-release-82e3b3e5/source/Vendor/OtzariaSearchEngine/OtzariaSearchEngine.xcframework from d5d59d1269bdf87fb0a6901cf31941726a0c699b; upstream checkout remains pristine

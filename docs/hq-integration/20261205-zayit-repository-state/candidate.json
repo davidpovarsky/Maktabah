@@ -1,0 +1,115 @@
+{
+  "label": "candidate",
+  "baselineRef": null,
+  "startedAt": "2026-12-05T17:16:27.377120+00:00",
+  "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "machine": "arm64",
+  "compiler": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "sources": {
+    "Vendor/ZayitSearchPort/Swift/ZayitSearchModels.swift": "91c9d4893ab6a5292e604e222db597cf7876b2932887e5e543b55c1a9a8296d9",
+    "Vendor/ZayitSearchPort/Swift/ZayitSearchEngineBridge.swift": "47d644af4d52e28aaa51995bbe72245a3a01c9cd4711abdf0738b63261891c1f",
+    "Vendor/ZayitSearchPort/Swift/ZayitSearchRepository.swift": "3d1906a6310a6cfd6316e471df36a1cfe2a350f4e7791b3d940284741c553e0c",
+    "Tests/HQ/search/ZayitRepositoryStateAcceptance.swift": "2d02b70fb1313b25c492a2e775dffd427a7515b2f7dcf74ddfa2afae27607306",
+    "Tests/HQ/search/ZayitRepositoryStateABI.c": "bb78f0150f8b292f38f52dbe5f0a69e3796adcb4efc66dde8350ca88f56a85b9"
+  },
+  "stages": [
+    {
+      "name": "compile-c",
+      "command": [
+        "xcrun",
+        "--sdk",
+        "macosx",
+        "clang",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-c",
+        "/Users/m1/builds/otz-integration-search-82e3b3e5/Tests/HQ/search/ZayitRepositoryStateABI.c",
+        "-o",
+        "/Users/m1/builds/otz-integration-search-82e3b3e5/build/zayit-state/candidate/fixture.o"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 0.038,
+      "log": "/Users/m1/builds/otz-integration-search-82e3b3e5/build/zayit-state/candidate/compile-c.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "compile-swift",
+      "command": [
+        "xcrun",
+        "--sdk",
+        "macosx",
+        "swiftc",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-warnings-as-errors",
+        "/Users/m1/builds/otz-integration-search-82e3b3e5/Vendor/ZayitSearchPort/Swift/ZayitSearchModels.swift",
+        "/Users/m1/builds/otz-integration-search-82e3b3e5/Vendor/ZayitSearchPort/Swift/ZayitSearchEngineBridge.swift",
+        "/Users/m1/builds/otz-integration-search-82e3b3e5/Vendor/ZayitSearchPort/Swift/ZayitSearchRepository.swift",
+        "/Users/m1/builds/otz-integration-search-82e3b3e5/Tests/HQ/search/ZayitRepositoryStateAcceptance.swift",
+        "/Users/m1/builds/otz-integration-search-82e3b3e5/build/zayit-state/candidate/fixture.o",
+        "-o",
+        "/Users/m1/builds/otz-integration-search-82e3b3e5/build/zayit-state/candidate/acceptance"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 1.131,
+      "log": "/Users/m1/builds/otz-integration-search-82e3b3e5/build/zayit-state/candidate/compile-swift.log",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "runtime",
+      "command": [
+        "/Users/m1/builds/otz-integration-search-82e3b3e5/build/zayit-state/candidate/acceptance",
+        "/Users/m1/builds/otz-integration-search-82e3b3e5/build/zayit-state/candidate/report.json"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 0.166,
+      "log": "/Users/m1/builds/otz-integration-search-82e3b3e5/build/zayit-state/candidate/runtime.log",
+      "logSHA256": "d3c654b6418a921b2158e3fb988f5b3867cf1feceecdf29e71bcc9727bf4ca86"
+    }
+  ],
+  "binarySHA256": "d8ca0e7cd860572a2c0073a38bf18984b635610c811f12a65702ce7b92919b42",
+  "result": {
+    "cancellationScope": "cooperative before and after synchronous native calls",
+    "checks": {
+      "all_responses_freed_without_gate_timeout": true,
+      "cancellation_during_open_discards_new_handle": true,
+      "cancellation_during_search_discards_page": true,
+      "cancelled_search_keeps_live_engine": true,
+      "failed_replacement_clears_state": true,
+      "failed_replacement_prevents_native_search": true,
+      "failed_replacement_throws_engine_error": true,
+      "opens_and_exposes_configured": true,
+      "precancelled_configure_preserves_live_engine": true,
+      "precancelled_search_does_not_enter_native": true,
+      "readonly_failure_clears_state": true,
+      "readonly_search_decodes_then_closes": true,
+      "readonly_validate_closes_handle": true,
+      "recovers_after_failed_replacement": true,
+      "repeated_reset_is_safe": true,
+      "search_decodes_original_models": true
+    },
+    "counters": {
+      "creates": 10,
+      "destroys": 8,
+      "duplicateDestroys": 0,
+      "gateTimeouts": 0,
+      "liveHandles": 0,
+      "responsesAllocated": 16,
+      "responsesFreed": 16,
+      "searches": 6
+    },
+    "failed": 0,
+    "notValidated": [
+      "Rust/Tantivy execution",
+      "real corpus",
+      "v40",
+      "full application"
+    ],
+    "passed": 16,
+    "scope": "Original Swift repository, bridge and models with a test-only C ABI fixture"
+  },
+  "exitCode": 0
+}

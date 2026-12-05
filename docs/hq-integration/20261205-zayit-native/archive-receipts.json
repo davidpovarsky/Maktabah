@@ -1,0 +1,30 @@
+{
+  "framework": {
+    "schema": 1,
+    "at": "2026-12-05T17:35:59.063864+00:00",
+    "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "status": "VERIFIED_OFFLOAD_OK",
+    "source": "/Users/m1/builds/otz-integration-search-82e3b3e5/build/zayit-native/MaktabahZayitSearch.xcframework.tar",
+    "remote": "dev_archive_crypt:builds/Maktabah/b4dfff4-20261205-zayit-original/MaktabahZayitSearch.xcframework.tar",
+    "bytes": 123811840,
+    "sha256": "5eaba3c468e7b14a779bc1501119da858312ca4e82264436861bec5bcc9a23b8",
+    "local_deleted": false
+  },
+  "evidence": {
+    "status": "PENDING_RETRY_SHARED_DRIVE_QUERY_QUOTA_403",
+    "remote": "dev_archive_crypt:evidence/Maktabah/b4dfff4-20261205-zayit-original/Zayit-native-evidence.tar.gz",
+    "bytes": 34569,
+    "sha256": "30f195a048c142413d59601f46de9522148bcce95d253f99fde7ad23052a7501",
+    "localSource": "/Users/m1/builds/otz-integration-search-82e3b3e5/build/zayit-native/Zayit-native-evidence.tar.gz",
+    "attempts": [
+      {
+        "log": "archive-evidence.log",
+        "sha256": "e7e36c4199cb521849c3cc7dd660875058cc8dc1a713068edd3c535aca67d0d1"
+      },
+      {
+        "log": "archive-evidence-retry.log",
+        "sha256": "47b0a5262a859723744ad3fdcad322ea5317e0b48161f54e8fdf253e033b925c"
+      }
+    ]
+  }
+}
