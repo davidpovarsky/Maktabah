@@ -1,0 +1,32 @@
+{
+  "origin": "Original Xcode27.0 scheme resolution during attempt01; no manual lock editing",
+  "beforeSHA256": "d8788fc53d7c1c2b59561c63685bdd005aa2b3e23932042c3275978402220529",
+  "afterSHA256": "e7ebe8d4f0162b860b277adbcff765076f926cc979a57e822b611683c9c019ec",
+  "beforePins": 42,
+  "afterPins": 42,
+  "changed": [
+    {
+      "identity": "torahinspectorkit",
+      "before": {
+        "identity": "torahinspectorkit",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/davidpovarsky/TorahInspectorKit.git",
+        "state": {
+          "revision": "96c94e6d730516982fc51bbdaaf78a0a2ce46963"
+        }
+      },
+      "after": {
+        "identity": "torahinspectorkit",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/davidpovarsky/TorahInspectorKit.git",
+        "state": {
+          "revision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea"
+        }
+      }
+    }
+  ],
+  "added": [],
+  "removed": [],
+  "beforeOriginHash": "dabc84019399abf47a8db408b9d8025c7e486b3ff49ec1301ddc0ec81565251d",
+  "afterOriginHash": "41d36fd76fc7db87b0ba2a6b974eb9679cf349147a8f3575760639bdc1b3580b"
+}

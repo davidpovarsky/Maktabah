@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-05T18:26:04.366737+00:00",
+  "originalHandoffSHA256": "dfd3c9d997a31ef3eb446d2c84083e5bb59a19cd58b60b17e4b295041545af0e",
+  "scope": "Canonical publication commit and source/evidence branches must not spawn unintended off-Mac or duplicate native jobs",
+  "requiredCommitMessageSuffix": "[skip ci]",
+  "ownBranchActionsInspection": "../own-branch-actions/OWN-ONLY-CANCEL-RECEIPT.json",
+  "ownBranchesHadWorkflowRuns": 0,
+  "suggestedCanonicalCommitMessage": "Publish original qualified3aeb native20 catalog and resolved Kit lock [skip ci]",
+  "producerOwnership": "No publication yet; root coordinates one bounded immutable tag publisher separately from active Hanlin4fe source producer"
+}

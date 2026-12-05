@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-05T18:18:34.145047+00:00",
+  "readOnly": true,
+  "command": [
+    "/opt/homebrew/bin/gh",
+    "api",
+    "repos/davidpovarsky/hanlin-ai/releases/tags/sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9"
+  ],
+  "exit": 1,
+  "tag": "sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9",
+  "releaseExists": false,
+  "rawSHA256": "010563d2cfb8f1e87f700936ce59ee3a33364da46e3db41b0049227918ece74d",
+  "stderr": "gh: Not Found (HTTP 404)\n"
+}

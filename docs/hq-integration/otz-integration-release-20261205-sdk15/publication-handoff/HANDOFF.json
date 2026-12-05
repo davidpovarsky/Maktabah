@@ -1,0 +1,326 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-05T18:22:00.552764+00:00",
+  "owner": "/root/sdk_documents; root conv-82e3b3e5c46a40c0b1fb8f431a3bba27 coordinates the single publisher",
+  "state": "PREPARED_HANDOFF_NOT_PUBLISHED_NATIVE25_RUNNING_OWNER_TRANSFER_PENDING",
+  "repository": "davidpovarsky/hanlin-ai",
+  "producerSourceCommit": "3aeb0fd6fbe13fe101665626a38efb8191318c16",
+  "producerSourceTree": "291cac54235cbf4bd54efa231f1f2978935f917a",
+  "historicalProducerRun": 47264940363,
+  "historicalProducerRunConclusion": "failure; unchanged",
+  "originalPreparedArtifact": 15812850452,
+  "artifactSHA256": "6aff68e3fa1e52af930487bdd2eeb9ea64d4d84d30a2fdb9d5b9b538e6b2fdbb",
+  "preparedCatalogSHA256": "76e3621b8e15bb50a9c4266306a374b8d0fd536dabd848f6773486ebbc95ce02",
+  "copiedCatalogSHA256": "76e3621b8e15bb50a9c4266306a374b8d0fd536dabd848f6773486ebbc95ce02",
+  "originalVerifierSHA256": "c575f418c05bbf2f5f6b05110274045441cab1548eb9931406b907d31164c650",
+  "originalNativeRunnerSHA256": "f2988fc3e79e05798d8747cd552d97d567de43f57535d2e28c1515f9e1e9b79c",
+  "scope": "full",
+  "releaseTag": "sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9",
+  "contentSHA256": "25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9",
+  "plannedReleaseURL": "https://github.com/davidpovarsky/hanlin-ai/releases/tag/sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9",
+  "plannedPublicCatalogURL": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9/native-artifacts.json",
+  "publicURLsState": "PLANNED_NOT_PUBLISHED; release and tag independently404",
+  "remoteStateReceipt": "READONLY-PUBLICATION-STATE.json",
+  "tagStateReceipt": "TAG-READONLY-STATE.json",
+  "sourceInputs": {
+    "RuntimeDependencies.lock.json": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d",
+    "Scripts/Expo/babel.config.cjs": "62581fd5caf7b97cb36290093b7bbf7103e1c1b1300e0e11a1b3eaaf96c998ba",
+    "Scripts/Expo/build-original-expo-source.mjs": "855a9a79f1c27a2ba2f3796cf784ebb66a4a48df928b2ea8f6ca1ffd9e886c03",
+    "Scripts/Expo/build-original-widget-runtime.mjs": "5928bb12ed2fd2f6b2ecfeb6d8fc309d46e5837c58dcc4272d73af13434eb549",
+    "Scripts/Expo/dependency-lock.json": "b9e3ad6d863e3e5136ad93924ce4edcb37da87578b113523640110af347eec65",
+    "Scripts/Expo/package-lock.json": "1f9d4c6446a2b532987b373320a0bfb929980d88d216797f0f0a19e9177beb56",
+    "Scripts/Expo/prepare-ios-dependencies.mjs": "97069b0e1ec619d906f4b6d196e38e6527790c3661f798abcca6258dacf18163",
+    "Scripts/ExpoNativeAPI/dependency-lock.json": "08657d657c1f4efa36149075b632cfc75685fc1ca9af0397fc1168fe9253b768",
+    "Scripts/ExpoNativeAPI/multiscene-patch.mjs": "cafa8348a764155789169c411eb59555c6c7a2d3ef363b870e36f8d6b52c7cbd",
+    "Scripts/ExpoNativeAPI/prepare-ios-dependencies.mjs": "ffbe4a4b3cf3a146832b64b28c3b25d2003cb3a08ae6eda9326bbe3a920057b1",
+    "Scripts/NativeScript/build-metadata-tool.py": "f4318f38b1c6a9c56ba54edb0d270a6374178fa5a8e024ebfddb9790f7ae3cf5",
+    "Scripts/NativeScript/build-step-metadata-generator-wrapper.py": "1d54c7dd119225e9fa12e631e3d137b81406aa6f5c62256347bc7e7927beba3c",
+    "Scripts/NativeScript/dependency-lock.json": "8499976a4ea0a069ed654b09b597d8fabede4bbbfb62227451a68707b851e8e5",
+    "Scripts/NativeScript/package-lock.json": "5a7823188c8ede7853f27dc30b86b34526d42d31cb7c8e1228cae19cc1c8c173",
+    "Scripts/NativeScript/prepare-ios-dependencies.mjs": "d8b92b178857001d13d32359444a5301b32a1dd7a553341d1f0b7f7fbb27ff75",
+    "Scripts/Runtime/prepare-runtime-core.sh": "1ff99fabcbf8f40d515f3f1b944299286c1094a19520f9892a97f99cf8b64540"
+  },
+  "assetCount": 20,
+  "assetBytes": 289128263,
+  "assets": [
+    {
+      "target": "ReactNativeHeaders",
+      "archive": "ReactNativeHeaders.xcframework.zip",
+      "kind": "xcframework",
+      "bytes": 2220185,
+      "checksum": "07308f1396b99af3869dfddae0ab0b5e516e003b1139e99712d7df579fa4dbbb",
+      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9/ReactNativeHeaders.xcframework.zip"
+    },
+    {
+      "target": "React",
+      "archive": "React.xcframework.zip",
+      "kind": "xcframework",
+      "bytes": 21788220,
+      "checksum": "49f1c6e2afaf34d96199b292da71b4d17368e38843ff4e2e4f332fa72e728a6a",
+      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9/React.xcframework.zip"
+    },
+    {
+      "target": "ReactNativeDependencies",
+      "archive": "ReactNativeDependencies.xcframework.zip",
+      "kind": "xcframework",
+      "bytes": 4839521,
+      "checksum": "504cc21eafccbc670002ae099cc0eca6d9dac04e576fe2e1446ea3df6e0a43e3",
+      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9/ReactNativeDependencies.xcframework.zip"
+    },
+    {
+      "target": "hermesvm",
+      "archive": "hermesvm.xcframework.zip",
+      "kind": "xcframework",
+      "bytes": 5311162,
+      "checksum": "12568d390897d770570c10abfff9a6502c14912457742d6aafe2eb52bfadd841",
+      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9/hermesvm.xcframework.zip"
+    },
+    {
+      "target": "ExpoModulesJSI",
+      "archive": "ExpoModulesJSI.xcframework.zip",
+      "kind": "xcframework",
+      "bytes": 7973546,
+      "checksum": "1a033aceb040823f53b663f90911a046eef13119cb82cb4335edcdcbe68b2f62",
+      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9/ExpoModulesJSI.xcframework.zip"
+    },
+    {
+      "target": "ExpoModulesCore",
+      "archive": "ExpoModulesCore.xcframework.zip",
+      "kind": "xcframework",
+      "bytes": 14697438,
+      "checksum": "acf96f9b56acd1e379a71afd07296b5cd8e580cc783538d932c1a75519eb5b8a",
+      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9/ExpoModulesCore.xcframework.zip"
+    },
+    {
+      "target": "ExpoModulesWorklets",
+      "archive": "ExpoModulesWorklets.xcframework.zip",
+      "kind": "xcframework",
+      "bytes": 1061338,
+      "checksum": "582112403a03c294edb1ec280c6efb650da3a82372789a81cf32a1cd6b76ac54",
+      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9/ExpoModulesWorklets.xcframework.zip"
+    },
+    {
+      "target": "ExpoUI",
+      "archive": "ExpoUI.xcframework.zip",
+      "kind": "xcframework",
+      "bytes": 20072687,
+      "checksum": "aa68e83fd39ff406d06d1a4053b39526a08b0caaf491dda989433e7218e5fc28",
+      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9/ExpoUI.xcframework.zip"
+    },
+    {
+      "target": "ExpoAsset",
+      "archive": "ExpoAsset.xcframework.zip",
+      "kind": "xcframework",
+      "bytes": 236279,
+      "checksum": "05188704c6e50707c901e6d6f771741d4e3f36f0c5c190f5be238eeb7e0818b8",
+      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9/ExpoAsset.xcframework.zip"
+    },
+    {
+      "target": "ExpoBrownfield",
+      "archive": "ExpoBrownfield.xcframework.zip",
+      "kind": "xcframework",
+      "bytes": 1177660,
+      "checksum": "caaf34abf0d81eb8f490f0b575cb0c1a9ff003e7049396d9af0032fd5d21d5d8",
+      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9/ExpoBrownfield.xcframework.zip"
+    },
+    {
+      "target": "Libffi",
+      "archive": "Libffi.xcframework.zip",
+      "kind": "xcframework",
+      "bytes": 52120,
+      "checksum": "6a50e1bc7fb52c15372278b54e721e4f22887a50ba7bdd9bf93bb6c3507795cf",
+      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9/Libffi.xcframework.zip"
+    },
+    {
+      "target": "TNSWidgets",
+      "archive": "TNSWidgets.xcframework.zip",
+      "kind": "xcframework",
+      "bytes": 5898178,
+      "checksum": "861178adca25cb37cbc9372566da3ab7bbb09ee81a552a667c78025b257f214e",
+      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9/TNSWidgets.xcframework.zip"
+    },
+    {
+      "target": "NSCWinterTC",
+      "archive": "NSCWinterTC.xcframework.zip",
+      "kind": "xcframework",
+      "bytes": 2843711,
+      "checksum": "2399fcd150e44cf6fff99beb2d3ddc483c6c527830d176293852f44378e83190",
+      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9/NSCWinterTC.xcframework.zip"
+    },
+    {
+      "target": "NodeMobile",
+      "archive": "NodeMobile.xcframework.zip",
+      "kind": "xcframework",
+      "bytes": 62632862,
+      "checksum": "4961d30c9f061d04f6ba7ab02e16505b4e6100a4aedc43a3f27d57fb29ff5597",
+      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9/NodeMobile.xcframework.zip"
+    },
+    {
+      "target": "Python",
+      "archive": "Python.xcframework.zip",
+      "kind": "xcframework",
+      "bytes": 38395469,
+      "checksum": "cd0978e95d2b68ac234cf2bad7d8ac83e4ed3afd6266bee402141e3ed9eb2d13",
+      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9/Python.xcframework.zip"
+    },
+    {
+      "target": "HanlinExpoHeaderSupport",
+      "archive": "HanlinExpoHeaderSupport.zip",
+      "kind": "host-support",
+      "bytes": 10675681,
+      "checksum": "90b3af259a3347adffb021f56e66ff82e926ea1e8668d5774b1d384650394c45",
+      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9/HanlinExpoHeaderSupport.zip"
+    },
+    {
+      "target": "HanlinExpoWidgetRuntimeSupport",
+      "archive": "HanlinExpoWidgetRuntimeSupport.zip",
+      "kind": "host-support",
+      "bytes": 40469,
+      "checksum": "38cb9a54ef21b4d488650072820a21a0ea8313fc7fdabcba0aa819b6573bdfa9",
+      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9/HanlinExpoWidgetRuntimeSupport.zip"
+    },
+    {
+      "target": "HanlinNativeScriptHostSupport",
+      "archive": "HanlinNativeScriptHostSupport.zip",
+      "kind": "host-support",
+      "bytes": 12838209,
+      "checksum": "2d9914f46f58016e2277dcf00621c188761e1978ec535b5563f39fe36ed5d2e9",
+      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9/HanlinNativeScriptHostSupport.zip"
+    },
+    {
+      "target": "HanlinNodeHostSupport",
+      "archive": "HanlinNodeHostSupport.zip",
+      "kind": "host-support",
+      "bytes": 76373168,
+      "checksum": "34098d58c105bc92f9500fa0ddd8f9f8e085548fa2034e00f096e2a83c812735",
+      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9/HanlinNodeHostSupport.zip"
+    },
+    {
+      "target": "HanlinPythonHostSupport",
+      "archive": "HanlinPythonHostSupport.zip",
+      "kind": "host-support",
+      "bytes": 360,
+      "checksum": "9a69b3ab8a633dfa68df54bc94a780593372eec8305ca6df6962d4ff0aae89a8",
+      "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9/HanlinPythonHostSupport.zip"
+    }
+  ],
+  "publicationCommand": [
+    "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+    "/Users/m1/builds/otz-integration-sdk-82e3b3e5/native25/source/Scripts/SDK/native_artifacts.py",
+    "publish",
+    "--catalog",
+    "/Users/m1/builds/otz-integration-sdk-82e3b3e5/publisher-handoff/publish/native-artifacts.json",
+    "--assets",
+    "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk3aeb-prepared-intake/assets"
+  ],
+  "verificationCommand": [
+    "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+    "/Users/m1/builds/otz-integration-sdk-82e3b3e5/native25/source/Scripts/SDK/native_artifacts.py",
+    "verify",
+    "--catalog",
+    "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk3aeb-prepared-intake/assets/native-artifacts.json",
+    "--assets",
+    "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk3aeb-prepared-intake/assets"
+  ],
+  "originalLocalPublicationDocumentation": {
+    "path": "docs/agent-sdk/NATIVE_ARTIFACT_DISTRIBUTION.md",
+    "source": "3aeb0fd6fbe13fe101665626a38efb8191318c16",
+    "heading": "Publish the verified original output",
+    "policy": "After the original producer and its relevant gates succeed; local original CLI is documented separately from successful-GitHub-run workflow."
+  },
+  "nativeAttempt02": {
+    "sentinelJob": "job_187e649bdc34",
+    "processReceipt": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/native25/NATIVE25-272-PROCESS.json",
+    "evidence": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/native25/execution02",
+    "result": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/native25/NATIVE25-272-RESULT.json",
+    "expectedState": "EXECUTED_PASS",
+    "expectedTests": 25,
+    "expectedFailures": 0,
+    "expectedSkipped": 0,
+    "requiredAdditionalState": [
+      "build EXECUTED_PASS",
+      "ui EXECUTED_PASS",
+      "producer_export EXECUTED_PASS",
+      "original selected-test verification and actual runtime result verifiers pass"
+    ],
+    "actualStatus": "RUNNING"
+  },
+  "publicationPreconditions": [
+    "One explicit original publisher claim or transfer; preserve active Hanlin4fe producer branch/workspace",
+    "Original local production_runtimes acceptance and final producer export terminal PASS with all25 actual tests",
+    "Revalidate exact source16 inputs and unchanged original verifier, all20artifact bytes, no scope omissions",
+    "Re-read remote tag/release immediately before original publish; existing asset conflicts reject, never overwrite"
+  ],
+  "canonicalSourceCommitRecipe": {
+    "workspace": "Fresh isolated original Hanlin3aeb descendant, never active Hanlin producer or OTZ root checkout",
+    "branchSuggestion": "otz/sdk3aeb-native20-publication-20261205-82e3b3e5",
+    "base": "3aeb0fd6fbe13fe101665626a38efb8191318c16",
+    "files": [
+      "docs/native-artifacts.json",
+      "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "scoped publication/provenance receipt documentation"
+    ],
+    "catalogRule": "Copy exact independently public-readback published catalog from original publish output; preserve producer sourceCommit3aeb and original input hashes",
+    "lockRule": "Use actual original resolved42pin lock from native25 source; only TorahInspectorKit96c94e6->fc4b0aca plus originHash, as declared by original Package.swift85/HanlinTorahTools12",
+    "lockSHA256": "e7ebe8d4f0162b860b277adbcff765076f926cc979a57e822b611683c9c019ec",
+    "defaultGeneratorCommand": [
+      "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+      "Scripts/SDK/generate_manifest.py",
+      "--check"
+    ],
+    "generatorRule": "Catalog is not an input to unchanged generator; generated default Package.swift and provenance should remain unchanged. Retain actual check output; do not inject selected15 as canonical default.",
+    "nativeSourceRule": "Do not commit restored prepared native binaries or installed-source markers. Generated Widget receipt remains original installer-owned output.",
+    "finalSHA": "UNASSIGNED_UNTIL_ACTUAL_PUBLISHED_CATALOG_COMMIT"
+  },
+  "consumerAfterPublication": {
+    "api": "package-graph-sdk15-v1",
+    "products": [
+      "HanlinAgentCore",
+      "HanlinApplication",
+      "HanlinChatCore",
+      "HanlinChatUI",
+      "HanlinExternalBridge",
+      "HanlinExternalBridgeUI",
+      "HanlinHostContracts",
+      "HanlinMiniAppsBridge",
+      "HanlinMiniAppsPicker",
+      "HanlinPlatformContracts",
+      "HanlinPresentationKit",
+      "HanlinRichUI",
+      "HanlinScriptExtensions",
+      "HanlinScriptUI",
+      "HanlinTorahTools"
+    ],
+    "selectionBranch": "otz/integration-sdk15-intake-20261205-82e3b3e5",
+    "selectionCommit": "4d0a808607dd2aa433f80bb96d8d70fb0661e1be",
+    "state": "PENDING_ORIGINAL_PUBLISHED_NATIVE_COHORT",
+    "steps": [
+      "Regenerate original selected15 profile and graph against actual final canonical SDK commit, retaining matching original source implementation tree and measured metadata",
+      "Update only explicit selected15 contract with actual source/tree/catalog identities after full review; old99 and e09 guards remain immutable",
+      "Run original Scripts/SDK/install.py into isolated host from exact final lock and source cache, then original --check and native verify-source with no fabricated receipts",
+      "Reader owner creates explicitly selected successor source review; root binds exact SDK gitlink and app lock in single coherent app cohort",
+      "Root performs full Otzaria build/integration/extension/signing/TestFlight gates; SDK25 alone is not full application acceptance"
+    ]
+  },
+  "installerTemplate": [
+    "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+    "FINAL_SDK_SOURCE/Scripts/SDK/install.py",
+    "--host-root",
+    "OWNED_SELECTED15_HOST",
+    "--lock",
+    "OWNED_SELECTED15_HOST/HanlinSDK.lock.json",
+    "--destination",
+    "Vendor/HanlinSDK",
+    "--cache",
+    "OWNED_NATIVE_CACHE",
+    "--source-cache",
+    "FINAL_SDK_SOURCE"
+  ],
+  "remainingAfter25": [
+    "Single original publication ownership confirmation",
+    "Actual original publisher all20 public URL readback and exact public catalog byte readback",
+    "Canonical catalog+resolved-lock commit and exact SHA/tree publication",
+    "Authentic selected15 original installer/check + new explicit source review",
+    "Full Otzaria application integration/build/signature/release acceptance"
+  ]
+}
