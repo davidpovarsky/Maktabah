@@ -1,0 +1,43 @@
+{
+  "command": [
+    "xcrun",
+    "swiftc",
+    "-parse-as-library",
+    "-module-cache-path",
+    "/Users/m1/builds/otz-integration-search-82e3b3e5/build/zayit-production-queries-v40/modules",
+    "/Users/m1/builds/otz-integration-search-82e3b3e5/Vendor/ZayitSearchPort/Swift/ZayitSearchModels.swift",
+    "/Users/m1/builds/otz-integration-search-82e3b3e5/Vendor/ZayitSearchPort/Swift/ZayitSearchEngineBridge.swift",
+    "/Users/m1/builds/otz-integration-search-82e3b3e5/Vendor/ZayitSearchPort/Swift/ZayitSearchRepository.swift",
+    "/Users/m1/builds/otz-integration-search-82e3b3e5/Tests/HQ/search/ZayitProductionQueryAcceptance.swift",
+    "/Users/m1/builds/otz-integration-search-82e3b3e5/Vendor/ZayitSearchPort/Rust/target/debug/libmaktabah_zayit_search.a",
+    "-o",
+    "/Users/m1/builds/otz-integration-search-82e3b3e5/build/zayit-production-queries-v40/zayit-production-queries"
+  ],
+  "exit": 0,
+  "seconds": 3.862085625,
+  "sourceProduct": "5a207a7daabf9fe69b1fa9fc657f30819540d450",
+  "nativeLibrarySHA256": "8d1327b63d026cd3653bc5fe448f741cc081afb1b2f9dbf4b4a3e71c2f6cd511",
+  "sources": {
+    "Vendor/ZayitSearchPort/Swift/ZayitSearchModels.swift": {
+      "bytes": 5361,
+      "sha256": "91c9d4893ab6a5292e604e222db597cf7876b2932887e5e543b55c1a9a8296d9"
+    },
+    "Vendor/ZayitSearchPort/Swift/ZayitSearchEngineBridge.swift": {
+      "bytes": 3028,
+      "sha256": "47d644af4d52e28aaa51995bbe72245a3a01c9cd4711abdf0738b63261891c1f"
+    },
+    "Vendor/ZayitSearchPort/Swift/ZayitSearchRepository.swift": {
+      "bytes": 2318,
+      "sha256": "3d1906a6310a6cfd6316e471df36a1cfe2a350f4e7791b3d940284741c553e0c"
+    },
+    "Tests/HQ/search/ZayitProductionQueryAcceptance.swift": {
+      "bytes": 2726,
+      "sha256": "92411d63b01f6a5b2ca77a35865488dfa6bc9eeb0f398f35e063799ac0ad1024"
+    }
+  },
+  "scope": "Bounded remaining original three-query/filter requirement; no accepted26-check replay",
+  "binary": {
+    "bytes": 45447064,
+    "sha256": "8cb1cb66242e66b1d5b5e4c424b3f3cfbc562cfa9e537e0aabcd5cfa6665e282"
+  }
+}
