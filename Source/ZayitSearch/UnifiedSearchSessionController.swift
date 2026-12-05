@@ -659,7 +659,18 @@ final class UnifiedSearchSessionController {
             return
         }
 
+        // A deferred library lookup belongs to the selection's original search/source.
+        let selectedGeneration = searchGeneration
+        let selectedConfiguration = requestConfiguration
+        let selectedProfileID = OtzariaDataProfileRegistry.activeProfileID
+        let selectedQuery = query
+        let selectedMode = searchModeForReader
+        let selectedDistance = nearDistanceForReader
         Task {
+            guard self.searchGeneration == selectedGeneration,
+                  self.requestConfiguration == selectedConfiguration,
+                  OtzariaDataProfileRegistry.activeProfileID == selectedProfileID,
+                  !self.resultsAreDirty, !self.wasCancelled else { return }
             let table: String
             let contentId: Int
             if item.tableName.hasPrefix("otzaria:") {
@@ -676,12 +687,16 @@ final class UnifiedSearchSessionController {
             if let tableInt = Int(table), let bookData = LibraryDataManager.shared.getBook([tableInt]).first {
                 let shouldRecord = UserDefaults.standard.recordSearchHistory
                 await MainActor.run {
+                    guard self.searchGeneration == selectedGeneration,
+                          self.requestConfiguration == selectedConfiguration,
+                          OtzariaDataProfileRegistry.activeProfileID == selectedProfileID,
+                          !self.resultsAreDirty, !self.wasCancelled else { return }
                     manager.openBook(
                         bookData,
                         initialContentId: contentId,
-                        searchText: self.query,
-                        searchMode: self.searchModeForReader,
-                        nearDistance: self.nearDistanceForReader,
+                        searchText: selectedQuery,
+                        searchMode: selectedMode,
+                        nearDistance: selectedDistance,
                         recordHistory: shouldRecord,
                         highlightTerms: item.highlightTerms,
                         textVersionIntent: textVersionIntent
