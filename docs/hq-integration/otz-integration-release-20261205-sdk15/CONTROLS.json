@@ -1,0 +1,15 @@
+{
+  "started": "2026-12-05T18:01:22.088004+00:00",
+  "finished": "2026-12-05T18:01:23.795938+00:00",
+  "command": [
+    "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+    "/Users/m1/builds/otz-integration-sdk-82e3b3e5/publication/Scripts/CI/test_hanlin_application_source.py",
+    "ApplicationContractSelectionTests",
+    "LegacyEntrypointTests"
+  ],
+  "exit": 0,
+  "scope": "14 focused old/default/new explicit routing and pending-publication admission controls; original SDK source-only identity check. No installer, app build or native acceptance.",
+  "guardSHA256": "b69f3515e4ef47e9e83294d9e83f571cb9e1f60b9d9f69d83298f0a05c29f0a0",
+  "stdoutSHA256": "adc8c17e57e62811b0075409bc8f97666fb99d0b5fca7eedeffec7aa7f86cb11",
+  "stderrSHA256": "f1dc545d24e2db9d73e07f09f27848654be671a4c00bebbac7a62ba83fe55f54"
+}

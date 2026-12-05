@@ -24,6 +24,7 @@ SCHEMA = "maktabah-hanlin-original-application-source-v1"
 CONTRACT = "Scripts/CI/hanlin-application-source.inputs.json"
 GRAPH_SCHEMA = "maktabah-hanlin-original-application-package-graph-v1"
 GRAPH_CONTRACT = "Scripts/CI/hanlin-application-package-graph.inputs.json"
+SDK15_GRAPH_CONTRACT = "Scripts/CI/hanlin-application-sdk15.inputs.json"
 GRAPH_INPUTS = frozenset((
     "AI_HLY/Downstream/RuntimeCore/Node/Package.swift",
     "Packages/HanlinAgentSDK/Package.swift",
@@ -86,6 +87,7 @@ PRODUCTS = (
     "HanlinMiniAppsBridge", "HanlinMiniAppsPicker", "HanlinPlatformContracts",
     "HanlinPresentationKit", "HanlinRichUI", "HanlinScriptUI", "HanlinTorahTools",
 )
+SDK15_PRODUCTS = tuple(sorted((*PRODUCTS, "HanlinScriptExtensions")))
 API_PATHS = (
     "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinAgentSession.swift",
     "AI_HLY/Downstream/SDK/HanlinApplicationHostModel.swift",
@@ -559,9 +561,11 @@ def inspect_package_graph(checkout, contract, profile, original):
     return graph, patterns
 
 
-def read_graph_contract(root):
-    raw = regular_bytes(owned_path(root, GRAPH_CONTRACT))
-    require(raw == git(root, "show", "HEAD:" + GRAPH_CONTRACT),
+def read_graph_contract(root, *, sdk15=False):
+    contract_path = SDK15_GRAPH_CONTRACT if sdk15 else GRAPH_CONTRACT
+    products = SDK15_PRODUCTS if sdk15 else PRODUCTS
+    raw = regular_bytes(owned_path(root, contract_path))
+    require(raw == git(root, "show", "HEAD:" + contract_path),
             "Package graph contract is not its committed host input")
     value = json_value(raw)
     require(value.get("schema") == GRAPH_SCHEMA
@@ -571,7 +575,7 @@ def read_graph_contract(root):
             and value.get("packageName") == "HanlinSDK" and value.get("destination") == DESTINATION
             and value.get("runtimeAcceptance") is False
             and hex_value(value.get("revision"), 40) and hex_value(value.get("tree"), 40)
-            and value.get("products") == list(PRODUCTS),
+            and value.get("products") == list(products),
             "Unexpected current package graph source or acceptance scope")
     require(set(value.get("bootstrap", {})) == set(BOOTSTRAP)
             and set(value.get("requiredOriginalSource", {})) == set(API_PATHS),
@@ -594,8 +598,10 @@ def read_graph_contract(root):
 def selected_application_contract(root, selection):
     if selection == "source-v1":
         return read_contract(root)
-    require(selection == "package-graph-v1", "Unknown explicit application contract")
-    return read_graph_contract(root)
+    if selection == "package-graph-v1":
+        return read_graph_contract(root)
+    require(selection == "package-graph-sdk15-v1", "Unknown explicit application contract")
+    return read_graph_contract(root, sdk15=True)
 
 
 def verify_source(source, contract):
@@ -924,7 +930,8 @@ def inspect_application(root, contract, raw, installer, lock, original, native):
 
 def prepare_application(root, pin, *, source=None, cache=None, check=False, contract_only=False,
                         source_cache=None, application_contract="source-v1"):
-    require(application_contract != "package-graph-v1" or not (check and contract_only),
+    require(application_contract not in ("package-graph-v1", "package-graph-sdk15-v1")
+            or not (check and contract_only),
             "Current graph contract-only and installed verification are mutually exclusive")
     require(source_cache is None or not (check or contract_only),
             "An explicit source cache is only used for new application installation")

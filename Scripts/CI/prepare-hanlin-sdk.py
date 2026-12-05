@@ -73,7 +73,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--verify-only", action="store_true")
     parser.add_argument("--mode", choices=("packages-v1", "application-v1"), default="packages-v1")
-    parser.add_argument("--application-contract", choices=("source-v1", "package-graph-v1"),
+    parser.add_argument("--application-contract", choices=("source-v1", "package-graph-v1", "package-graph-sdk15-v1"),
                         help="Explicit application contract; source-v1 is the unchanged default")
     parser.add_argument("--source-repository", type=Path)
     parser.add_argument("--native-cache", type=Path)
