@@ -1,0 +1,103 @@
+{
+  "schema": "otzaria.local-release-resource-review/1",
+  "reviewedCommit": "269973915a59155fb6b55394a4bfbe68aa5e83c4",
+  "mode": "READ_ONLY_SOURCE_ASSESSMENT_NO_NATIVE_EXECUTION",
+  "sources": {
+    "Scripts/CI/runtime27.py": "af8c20a986826f7e602626d6afd3b658141d3d9c303041f13f7c07af0746332f",
+    "Scripts/CI/runtime27-release.py": "19bc0772c07ba2d3702b0e9eddbc21968f16eacda0f5d20f8618cae150c35d2a",
+    "Scripts/CI/runtime27-release-manifest.json": "0a7876e35f8363c55a1ed22ad1ed04dc7981033a251a0afd72c4440873876f66",
+    "Scripts/CI/runtime27-hosted-source-inputs.py": "6d6841b8d4a173bf83e778a64cc96b0368705bef7a3df65f9b0f33c2d593e10a",
+    "Scripts/CI/run-faithful-ipad-matrix.py": "c805a28de4e238466f105b4979509b037c27c2aa9b8dcddc38e6fea2bc4885e6",
+    "Scripts/CI/run-faithful-production-release.py": "692c5b3ce536663835fcaf73a94cf2a2927b08d94a13bd0ed3c7dc2831108a36",
+    "Scripts/CI/prepare-faithful-ipad-fixtures.py": "19c79cbcd58669ec0a2605fff33e4778367c9fe1bec1a7eea4cf888d9485072d",
+    "Scripts/CI/verify-runtime27-release-gate.py": "f02645ad9393a96aaa3feb11822f7e8aaea16b19a2fc914f4cfee8131112a353",
+    "Scripts/CI/runtime27_release_handoff.py": "907b7604574103b0f3c09169634d2121407c57662eaf56a749b87562806e6509",
+    "Scripts/CI/hq-stage2-focused-apple.py": "4bb62056b1cc680e1ed5098b818f2f33611c9be72725f7e3eb7288297e485e2c",
+    "Scripts/CI/compiler_phase_capacity.py": "7b15081c0128a31212f48bd62f16c7bec1595b0457bc82acb6a09deb5b9b692e",
+    "Tests/HQ/system-integration/runtime/runtime_policy.py": "e92b68a429fc25d88fee4963c72c603b51656c392b3c674614e7c5b2e1808185",
+    "Tests/HQ/system-integration/runtime/selected-methods.json": "c0a05449ef0f71aacad58b0c6ef3563e084e0b9e22d9a6d36692c911ebb9fbf6",
+    "Source/Otzaria/Bootstrap/OtzariaDatabaseStorage.swift": "b0ce6520b11dbf6efe7fcec0451001adafb17e52f310ca2d8544c90164ce541f",
+    "Source/ChavrusaText/SystemIntegration/Targets/targets.json": "0e98c691bff642e0b119cea95285bb3fa92d825275b2efc4efb80059344a5c72"
+  },
+  "physicalCapacityObservation": {
+    "owner": "root",
+    "observedAtUTC": "2026-12-05T20:56:14Z",
+    "freeBytes": 13250056192,
+    "externalHanlinFutureGrowthBytes": 3221225472,
+    "osMarginBytes": 4294967296,
+    "rootSourcePreparationBytes": 67108864,
+    "coreSQLBytes": 268435456,
+    "sdkCompilerReservationAtObservation": null,
+    "sdkCompilerReservationNote": "No current reservation; upcoming three producer variants need a separately measured reservation."
+  },
+  "originalProductionInstaller": {
+    "officialRelease": 455390662,
+    "compressedBytes": 2129902636,
+    "requiredColdBytes": 18112962912,
+    "requiredCompleteCacheBytes": 15983060276,
+    "fullV40DatabaseBytes": 4355063808,
+    "fullV40DatabaseSHA256": "8389709c1702753af6f0719ef1c98c09854450e48ebb05fe1f95486b26348b01",
+    "freshProductionInstallations": 2,
+    "simultaneousFreshProductionInstallationsOnSuccess": 1,
+    "nativeCacheImportCLI": false,
+    "coreSourceMapCommit": "147a114cc42157d9bbc46d6dc7b65558b0a869b7"
+  },
+  "capacityConclusion": {
+    "coldPlusCurrentReservationsBytes": 25964700000,
+    "coldDeficitAtObservationBytes": 12714643808,
+    "afterSourceAndSQLCloseRequiredBytes": 25629155680,
+    "afterSourceAndSQLCloseDeficitBytes": 12379099488,
+    "compilerPodProductXCResultFutureGrowthIncluded": false
+  },
+  "originalBudgetsSeconds": {
+    "paletteCompile": 180,
+    "sidebarCompile": 180,
+    "optionalHIDPrepare": 360,
+    "HQBuildDriver": 4200,
+    "hostedSourceDriver": 7200,
+    "prototypeBuild": 900,
+    "nativeMatrixDriver": 12600,
+    "R5UI": 38640,
+    "R5HostedExports": 7200,
+    "R5SetupCleanup": 1800,
+    "R5Additional": 47640,
+    "productionDriverIncludingR5": 54840
+  },
+  "matrix": [
+    {
+      "id": "ipad11-native",
+      "ui": 82,
+      "oracles": 1
+    },
+    {
+      "id": "ipad13-native",
+      "ui": 34,
+      "oracles": 1
+    },
+    {
+      "id": "ipad13-largest-text",
+      "ui": 1,
+      "oracles": 0
+    },
+    {
+      "id": "iphone-native",
+      "ui": 18,
+      "oracles": 0
+    },
+    {
+      "id": "ipad13-production-release",
+      "ui": 1,
+      "oracles": 0
+    }
+  ],
+  "requiredUI": 136,
+  "requiredSeparateOracles": 2,
+  "requiredR5UI": 29,
+  "requiredR5HostedExports": 3,
+  "hostedPredecessorMenus": 6,
+  "hostedPredecessorEmbeddedOracle": 1,
+  "simulatorsCreatedOnSuccessfulCompleteRun": 5,
+  "simultaneousOwnedSimulatorsOnSuccess": 1,
+  "midRunCompilerPhaseCloseHook": false,
+  "nativeAcceptance": false
+}
