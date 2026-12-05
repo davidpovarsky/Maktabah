@@ -1,0 +1,36 @@
+{
+  "preparedAt": 1796494483.1840398,
+  "currentProductSource": "5a207a7daabf9fe69b1fa9fc657f30819540d450",
+  "originalNativeSource": "b4dfff4b549cb4639b06fd820dd75c0c103da9f5",
+  "currentRustTree": "5a031677b37d05f6777942f9f5b4bcd8322ac047",
+  "compiledRustTree": "5a031677b37d05f6777942f9f5b4bcd8322ac047",
+  "rustDifference": [],
+  "sourceInputs": {
+    "Vendor/ZayitSearchPort/Swift/ZayitSearchModels.swift": {
+      "bytes": 5361,
+      "sha256": "91c9d4893ab6a5292e604e222db597cf7876b2932887e5e543b55c1a9a8296d9"
+    },
+    "Vendor/ZayitSearchPort/Swift/ZayitSearchEngineBridge.swift": {
+      "bytes": 3028,
+      "sha256": "47d644af4d52e28aaa51995bbe72245a3a01c9cd4711abdf0738b63261891c1f"
+    },
+    "Vendor/ZayitSearchPort/Swift/ZayitSearchRepository.swift": {
+      "bytes": 2318,
+      "sha256": "3d1906a6310a6cfd6316e471df36a1cfe2a350f4e7791b3d940284741c553e0c"
+    },
+    "Tests/HQ/search/ZayitRepositoryNativeTests.swift": {
+      "bytes": 7008,
+      "sha256": "5dd08954ce25c8221040ab70108108cba7ef5432de3772ad8c194859d3fa1dea"
+    }
+  },
+  "nativeLibrarySHA256": "8d1327b63d026cd3653bc5fe448f741cc081afb1b2f9dbf4b4a3e71c2f6cd511",
+  "binary": {
+    "bytes": 45486680,
+    "sha256": "08e13d6790f2ca592484a0541c167804b547efa0d01cdd95c5ca97950dfa25ba"
+  },
+  "originalFixtureAcceptanceCommit": "1b8a814672e84c76afc72a2b77d6e332af3db1c2",
+  "scope": "Same original compiled Swift/Rust code, now original corpus mode on existing productionv40 pair. No recompile or index build.",
+  "plannedRuntimeRoot": "/Users/m1/validation/otz-final01-search-integration-82e3b3e5",
+  "corpusAcceptanceCommit": "81d186eb7c18049437d81f4cb8c80d8d4830a77f",
+  "corpus": "/Users/m1/validation/otz-final01-library-integration-82e3b3e5/managed-corpus"
+}
