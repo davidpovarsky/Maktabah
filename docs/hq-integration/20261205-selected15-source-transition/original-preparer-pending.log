@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-binding-82e3b3e5/Scripts/CI/prepare-system-phase-source.py", line 293, in <module>
+    main()
+  File "/Users/m1/builds/otz-integration-binding-82e3b3e5/Scripts/CI/prepare-system-phase-source.py", line 289, in main
+    Preparation(args.root, args.review, args.review_sha256).prepare()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-binding-82e3b3e5/Scripts/CI/prepare-system-phase-source.py", line 70, in __init__
+    self.application_transition = self.binding["application_vendor_transition"](
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-binding-82e3b3e5/Scripts/CI/final_integration_source.py", line 1157, in application_vendor_transition
+    return selected["application_transition"](root, source, reference, globals(), composed, successor)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-binding-82e3b3e5/Scripts/CI/reviewed_selected15_vendor.py", line 120, in application_transition
+    review, prior = load_review(root, reference, gate, composed, previous)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-binding-82e3b3e5/Scripts/CI/reviewed_selected15_vendor.py", line 115, in load_review
+    validate_review(value, prior, gate, previous)
+  File "/Users/m1/builds/otz-integration-binding-82e3b3e5/Scripts/CI/reviewed_selected15_vendor.py", line 59, in validate_review
+    require(value.get("binding_status") == BOUND,
+  File "/Users/m1/builds/otz-integration-binding-82e3b3e5/Scripts/CI/final_integration_source.py", line 37, in require
+    raise RuntimeError(message)
+RuntimeError: Original published selected15 cohort is not bound

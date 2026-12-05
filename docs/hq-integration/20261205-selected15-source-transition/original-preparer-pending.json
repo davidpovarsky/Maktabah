@@ -1,0 +1,39 @@
+{
+  "source": "39dec68a2fae511d02c3f31d861636ae722f3cbc",
+  "command": [
+    "/opt/homebrew/bin/python3.12",
+    "Scripts/CI/prepare-system-phase-source.py",
+    "--root",
+    "/Users/m1/builds/otz-integration-binding-82e3b3e5",
+    "--review",
+    "/Users/m1/builds/otz-integration-binding-82e3b3e5/build/selected15-source-controls/original-preparer-pending-review.json",
+    "--review-sha256",
+    "dff7e88d654839c15ffbe88ec49cc027f70485a3fefae30798fccb23ffbed30c"
+  ],
+  "exit": 1,
+  "duration_seconds": 0.22,
+  "status": "EXPECTED_ORIGINAL_PENDING_COHORT_REFUSAL",
+  "review_sha256": "dff7e88d654839c15ffbe88ec49cc027f70485a3fefae30798fccb23ffbed30c",
+  "log_sha256": "9836cd181a0239ae7923acdccc311af6ce6d4b218ed32b9e8501365e25d74eb4",
+  "original_preparer_sha256": "a3c915da3018aff281fb30c1cd3df3737f0ffdcdd0ba49de326c681af340c821",
+  "outputs_before": {
+    "Scripts/CI/final-integration-source.inputs.json": "f4617ac8ec209b0ab239bf73e50f1b33580540d4641993c7ca1f1ed9a79a33da",
+    "Scripts/CI/hq-stage2-focused-apple.inputs.json": "a05fa5b2b7688ffa2b407e37e0b4bdc04754c669ba9523fdd4f7a8c5424d136f",
+    "Scripts/CI/hq-stage2-otzaria-test-additions.json": "7df67f03fb0b863bae02fd9eda31d9d556bd6740d6e4fd77f342dc17c80958de",
+    "Scripts/CI/reader-full-v32-ui-observation.inputs.json": "da570721568456cce9cb82ef39332e3f368d1cc3a6f43ad561ddfdeb5c50647b",
+    "Scripts/CI/reader-full-v40-ui-observation.inputs.json": "78c87e7207717134ff2721b6fe980f6676060f74f3250cb2bfd269986b131d1b",
+    "Tests/HQ/system-integration/release/phase-source/r2-prepared.json": null
+  },
+  "outputs_after": {
+    "Scripts/CI/final-integration-source.inputs.json": "f4617ac8ec209b0ab239bf73e50f1b33580540d4641993c7ca1f1ed9a79a33da",
+    "Scripts/CI/hq-stage2-focused-apple.inputs.json": "a05fa5b2b7688ffa2b407e37e0b4bdc04754c669ba9523fdd4f7a8c5424d136f",
+    "Scripts/CI/hq-stage2-otzaria-test-additions.json": "7df67f03fb0b863bae02fd9eda31d9d556bd6740d6e4fd77f342dc17c80958de",
+    "Scripts/CI/reader-full-v32-ui-observation.inputs.json": "da570721568456cce9cb82ef39332e3f368d1cc3a6f43ad561ddfdeb5c50647b",
+    "Scripts/CI/reader-full-v40-ui-observation.inputs.json": "78c87e7207717134ff2721b6fe980f6676060f74f3250cb2bfd269986b131d1b",
+    "Tests/HQ/system-integration/release/phase-source/r2-prepared.json": null
+  },
+  "metadata_emitted": false,
+  "source_acceptance": false,
+  "native_acceptance": false,
+  "scope": "Original preparer dispatch reaches closed selected15 review and emits no metadata. No later source-delta or SDK installation check is credited."
+}

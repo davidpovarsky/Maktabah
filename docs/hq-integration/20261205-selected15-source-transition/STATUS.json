@@ -95,5 +95,11 @@
     "Root-owned SDK gitlink source freeze and exact completed qualification handoff.",
     "Bound new review followed by the original complete installer/source gate and unchanged source preparer.",
     "Actual application/native/reader UI/build/signing/release gates."
-  ]
+  ],
+  "original_preparer_probe": {
+    "source": "39dec68a2fae511d02c3f31d861636ae722f3cbc",
+    "status": "EXPECTED_ORIGINAL_PENDING_COHORT_REFUSAL",
+    "metadata_emitted": false,
+    "input_review_sha256": "dff7e88d654839c15ffbe88ec49cc027f70485a3fefae30798fccb23ffbed30c"
+  }
 }
