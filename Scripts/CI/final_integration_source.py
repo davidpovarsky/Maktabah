@@ -115,6 +115,10 @@ def composed_vendor_module():
     return runpy.run_path(str(Path(__file__).with_name("reviewed_composed_notebook_vendor.py")))
 
 
+def integration_release_vendor_module():
+    return runpy.run_path(str(Path(__file__).with_name("reviewed_integration_release_vendor.py")))
+
+
 def system_vendor_module():
     """Load the separate current intake; historical predicate bodies stay intact."""
     return runpy.run_path(str(Path(__file__).with_name("reviewed_system_vendor.py")))
@@ -212,6 +216,9 @@ def verify_reviewed_vendor(root, source, reference):
     root = Path(root).resolve(strict=True)
     system = system_vendor_module()
     composed = composed_vendor_module()
+    successor = integration_release_vendor_module()
+    if successor["required"](root, source, globals()) or reference == successor["REFERENCE"]:
+        return successor["verify_vendor"](root, source, reference, globals(), composed, system)
     if (composed["requires_application_vendor"](root, source, globals())
             or reference == composed["APPLICATION_REFERENCE"]):
         return composed["verify_application_vendor"](root, source, reference, globals(), system)
@@ -290,6 +297,9 @@ def verify_reviewed_vendor(root, source, reference):
 def verify_reviewed_build_inputs(before, after, review):
     system = system_vendor_module()
     composed = composed_vendor_module()
+    successor = integration_release_vendor_module()
+    if review.get("manifest") == successor["REVIEW_PATH"]:
+        return successor["verify_build_inputs"](before, after, review, globals(), system)
     if review.get("manifest") == composed["APPLICATION_REVIEW_PATH"]:
         return composed["verify_application_build_inputs"](before, after, review, globals(), system)
     if review.get("manifest") == composed["REVIEW_PATH"]:
@@ -348,7 +358,10 @@ def reviewed_vendor_source_plan(root, config):
     js_paths, native_paths = reviewed_vendor_consumer_paths(review)
     system = system_vendor_module()
     composed = composed_vendor_module()
-    if review["manifest"] == composed["APPLICATION_REVIEW_PATH"]:
+    successor = integration_release_vendor_module()
+    if review["manifest"] == successor["REVIEW_PATH"]:
+        additional = successor["additional_consumer_paths"](review, globals(), system)
+    elif review["manifest"] == composed["APPLICATION_REVIEW_PATH"]:
         additional = composed["application_additional_consumer_paths"](review, globals(), system)
     elif review["manifest"] == composed["REVIEW_PATH"]:
         additional = composed["additional_consumer_paths"](review, globals(), system)
@@ -436,7 +449,13 @@ def verify_build_binding(before, after, value, manifest_path, expected_sha256, a
     additional_fields = {"final_product_source"}
     if vendor_review is not None:
         composed = composed_vendor_module()
-        if (vendor_review.get("manifest") == composed["APPLICATION_REVIEW_PATH"]
+        successor = integration_release_vendor_module()
+        if (vendor_review.get("manifest") == successor["REVIEW_PATH"]
+                and vendor_review.get("manifest_sha256") == successor["REVIEW_SHA256"]):
+            require(after.get("hanlin_source_mode") == "application-v1",
+                    "Original successor application build mode differs")
+            additional_fields.add("hanlin_source_mode")
+        elif (vendor_review.get("manifest") == composed["APPLICATION_REVIEW_PATH"]
                 and vendor_review.get("manifest_sha256") == composed["APPLICATION_REVIEW_SHA256"]):
             require(after.get("hanlin_source_mode") == "application-v1",
                     "Managed original application build mode differs")
@@ -736,6 +755,9 @@ def _verify_semantic_build_inputs(before, after, review):
 def reviewed_vendor_consumer_paths(review):
     system = system_vendor_module()
     composed = composed_vendor_module()
+    successor = integration_release_vendor_module()
+    if review.get("manifest") == successor["REVIEW_PATH"]:
+        return successor["consumer_paths"](review, globals(), system)
     if review.get("manifest") == composed["APPLICATION_REVIEW_PATH"]:
         return composed["application_consumer_paths"](review, globals(), system)
     if review.get("manifest") == composed["REVIEW_PATH"]:
@@ -1088,10 +1110,16 @@ def application_vendor_transition(root, source, reference):
     """Authenticated new route discriminator; no installation acceptance alone."""
     root = Path(root).resolve(strict=True)
     composed = composed_vendor_module()
+    successor = integration_release_vendor_module()
+    if successor["required"](root, source, globals()) or reference == successor["REFERENCE"]:
+        return successor["application_transition"](root, source, reference, globals(), composed)
     return composed["application_transition"](root, source, reference, globals())
 
 
 def verify_application_vendor_host_status(root, previous_review):
     """Fresh full original SDK inspection and comparison to its prior observation."""
     composed = composed_vendor_module()
+    successor = integration_release_vendor_module()
+    if previous_review.get("manifest") == successor["REVIEW_PATH"]:
+        return successor["verify_host_status"](root, previous_review, globals(), composed)
     return composed["verify_application_host_status"](root, previous_review, globals())
