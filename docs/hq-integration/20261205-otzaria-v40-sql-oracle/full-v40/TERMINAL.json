@@ -1,0 +1,30 @@
+{
+  "status": "TERMINAL",
+  "source": "554df25f83b5fa70bd0aaa6d905a07231a55d483",
+  "startedUTC": "2026-12-05T20:46:09.721969+00:00",
+  "finishedUTC": "2026-12-05T21:01:29.369286+00:00",
+  "seconds": 919.6533351669786,
+  "exit": 0,
+  "outerTimeout": false,
+  "command": [
+    "/opt/homebrew/bin/python3.12",
+    "-u",
+    "/Users/m1/validation/otz-final01-otzaria-integration-82e3b3e5/sql-oracle-inputs/source-attempt02/Tests/HQ/search/OtzariaFullV40SQLOracle.py",
+    "--upstream-checkout",
+    "/Users/m1/builds/otz-integration-release-82e3b3e5/source/Vendor/OtzariaSearchEngine/Checkout/otzaria_search_engine",
+    "--attempt",
+    "v40-initial",
+    "--deadline-seconds",
+    "3300"
+  ],
+  "driverResultExists": true,
+  "driverPassed": null,
+  "databaseStatUnchanged": true,
+  "workerMaxRSSBytes": 728170496,
+  "childUserSeconds": 826.14789,
+  "childSystemSeconds": 8.173328,
+  "freeBytesAfter": 12185845760,
+  "outputBytes": 10005259,
+  "stdoutSHA256": "dddcc9967bed3af2e35e1859085cca337f52e5448ea7513943a8849da23d1fd9",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

@@ -1,3 +1,7 @@
+# Current status: complete independent v40 SQL oracle
+
+The actual run completed at **2026-12-05 21:01:29 UTC** with all7,925,185 row IDs and8,259 books verified. See [the full result and scope](full-v40/HANDOFF.md), including80 checkpoints and the unchanged original DB hash. Native engine/app qualification remains separate. The earlier source-stage and controls-stage notes below are preserved chronologically.
+
 # Full-v40 independent SQL oracle: source preparation
 
 This is a separate QA driver for the canonical full-v40 database. It uses the three authenticated original SQL qualification sources, keeps the original 100,000-row checkpoints and coverage checks, and reads the existing database in SQLite read-only/immutable mode. It does not load a search engine or read an index.
