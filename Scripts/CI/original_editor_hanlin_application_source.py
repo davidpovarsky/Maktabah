@@ -20,7 +20,7 @@ BOUND = 'BOUND_ORIGINAL_SHARED_APPLICATION_SOURCE'
 SCOPE = 'EXACT_COMPLETE_APPLICATION_PROOF_AND_ORIGINAL_SHARED_COMPILED_SOURCE'
 FIELD = 'host_application_source_contract'
 API_PATH = 'Scripts/CI/runtime27_hanlin_source.py'
-API_SHA256 = '5902235cdd0ec04e3df8afd27057878b29ffdc05b2717ed1e4956c5d36212829'
+API_SHA256 = 'b22cda992ade6530853397efff097d3de2360c04e04d49ef951c70b26c11068e'
 PRODUCER_FIELDS = (
     'repository', 'producer_kind', 'source_sha', 'source_tree',
     'archive_sha256', 'distribution_manifest_sha256', 'qualification_sha256',

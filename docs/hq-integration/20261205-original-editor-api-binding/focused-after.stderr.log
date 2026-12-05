@@ -1,0 +1,20 @@
+test_actual_committed_api_retains_editor_contract (__main__.CommittedApplicationAPIControls.test_actual_committed_api_retains_editor_contract) ... ok
+test_legacy_producer_mode_cannot_enter_actual_application_host (__main__.CommittedApplicationAPIControls.test_legacy_producer_mode_cannot_enter_actual_application_host) ... ok
+test_other_committed_adapter_bytes_are_rejected (__main__.CommittedApplicationAPIControls.test_other_committed_adapter_bytes_are_rejected) ... ok
+test_reviewed_adapter_alias_is_rejected (__main__.CommittedApplicationAPIControls.test_reviewed_adapter_alias_is_rejected) ... ok
+test_reviewed_disk_bytes_must_also_equal_git_head (__main__.CommittedApplicationAPIControls.test_reviewed_disk_bytes_must_also_equal_git_head) ... ok
+test_complete_owner_membership_and_physical_shared_bytes_refuse_drift (__main__.SharedApplicationSourceControls.test_complete_owner_membership_and_physical_shared_bytes_refuse_drift) ... ok
+test_complete_selection_and_producer_bindings_cannot_drift (__main__.SharedApplicationSourceControls.test_complete_selection_and_producer_bindings_cannot_drift) ... ok
+test_full_application_proof_changes_refuse_without_rewriting_report (__main__.SharedApplicationSourceControls.test_full_application_proof_changes_refuse_without_rewriting_report) ... ok
+test_legacy_enrichment_and_owner_comparison_remain_value_identical (__main__.SharedApplicationSourceControls.test_legacy_enrichment_and_owner_comparison_remain_value_identical) ... ok
+test_owner_provider_and_consumer_annotation_scope_stay_exact (__main__.SharedApplicationSourceControls.test_owner_provider_and_consumer_annotation_scope_stay_exact) ... ok
+test_pending_original_contract_refuses_before_any_transfer (__main__.SharedApplicationSourceControls.test_pending_original_contract_refuses_before_any_transfer) ... ok
+test_producer_and_compiled_source_bindings_remain_required (__main__.SharedApplicationSourceControls.test_producer_and_compiled_source_bindings_remain_required) ... ok
+test_shared_revision_cannot_drift_with_matching_producer_fields (__main__.SharedApplicationSourceControls.test_shared_revision_cannot_drift_with_matching_producer_fields) ... ok
+test_unknown_mixed_missing_and_downgraded_selection_refuse_early (__main__.SharedApplicationSourceControls.test_unknown_mixed_missing_and_downgraded_selection_refuse_early) ... ok
+test_whole_proof_complete_compiled_map_and_same_typed_builder (__main__.SharedApplicationSourceControls.test_whole_proof_complete_compiled_map_and_same_typed_builder) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.550s
+
+OK

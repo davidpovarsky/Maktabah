@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Focused consumer controls; all positive installation/producer evidence is doubled.
+"""Focused editor API and source controls; no SDK or native acceptance.
 
-The pending contract is the actual committed candidate JSON. Git committed-byte
-reads, the original installed proof and producer receipts use explicit doubles.
-Small owned source files are real files. No installer, compiler, fetch, mirror,
-product restoration, signing or native acceptance is exercised by these controls.
+CommittedApplicationAPIControls uses real local Git and exact committed adapter
+bytes. The UNBOUND control retains the exact original contract as a fixture, so
+a later genuine producer handoff can bind the production contract independently.
+Installation and producer evidence in SharedApplicationSourceControls is explicitly
+doubled. No installer, compiler, fetch, mirror, restoration or signing is exercised.
 """
 import ast
 from contextlib import contextmanager, ExitStack
@@ -26,7 +27,8 @@ from unittest.mock import patch
 SOURCE = Path(os.environ.get('SHARED_EDITOR_SOURCE_ROOT', Path(__file__).resolve().parents[2])).resolve()
 CI = SOURCE / 'Scripts/CI'
 READER_NAME = 'original_editor_hanlin_application_source.py'
-PENDING = CI / 'original-editor-hanlin-application-source.inputs.json'
+PENDING = CI / 'fixtures/shared-editor-unbound-original.inputs.json'
+UNBOUND_SHA256 = '6ee662a02a5bd8d09151e1353217bf6d9a1e478840e4bdd65b9a240faa0a9002'
 REVISION, TREE = 'a' * 40, 'b' * 40
 PRODUCER, PRODUCER_TREE = 'c' * 40, 'd' * 40
 
@@ -129,6 +131,7 @@ class Fixture:
             'retained_owner_field': {'no_projection': True}}
         self.review = json.loads(PENDING.read_bytes())
         self.review.update(bindingStatus=self.reader.BOUND, remainingBindings=[],
+            consumerAPI={'path': self.reader.API_PATH, 'sha256': self.reader.API_SHA256},
             application=copy.deepcopy(self.selection),
             applicationProofSHA256=self.reader.canonical_sha256(self.proof),
             producer=self.reader.producer_binding(self.config),
@@ -253,6 +256,7 @@ class SharedApplicationSourceControls(unittest.TestCase):
     def test_pending_original_contract_refuses_before_any_transfer(self):
         f = self.fixture()
         pending_bytes = PENDING.read_bytes()
+        self.assertEqual(digest(pending_bytes), UNBOUND_SHA256)
         f.bind(json.loads(pending_bytes))
         # Preserve the actual pending JSON bytes, not a generated equivalent.
         f.put(self.reader.CONTRACT, pending_bytes)
@@ -271,7 +275,14 @@ class SharedApplicationSourceControls(unittest.TestCase):
         self.assertEqual((mirror, transfer, f.calls), ([], [], []))
 
     def test_unknown_mixed_missing_and_downgraded_selection_refuse_early(self):
-        for case in ('unknown', 'mixed', 'missing-contract', 'host-downgrade', 'both-mode-keys-removed'):
+        expected = {
+            'unknown': 'Unknown shared Hanlin source mode',
+            'mixed': 'cannot mix historical equivalence or composition',
+            'missing-contract': 'Missing exact shared application source contract selector',
+            'host-downgrade': 'source modes differ',
+            'both-mode-keys-removed': 'Application contract cannot use the legacy shared source mode',
+        }
+        for case, message in expected.items():
             with self.subTest(case=case):
                 f = self.fixture()
                 shared = f.config['shared_runtime']
@@ -285,7 +296,7 @@ class SharedApplicationSourceControls(unittest.TestCase):
                 f.put(f.api['INPUTS'], f.encoded(f.host))
                 with f.committed_reads(), patch.object(self.reader, 'application_selection',
                         side_effect=AssertionError('Selection must refuse before graph or installed observation')):
-                    with self.assertRaises((RuntimeError, ValueError)):
+                    with self.assertRaisesRegex(RuntimeError, message):
                         self.reader.preflight(f.root, f.config)
                 self.assertEqual(f.calls, [])
 
@@ -298,6 +309,32 @@ class SharedApplicationSourceControls(unittest.TestCase):
                 if role == 'selection': f.selection[field] = 'different-authenticated-observation-double'
                 else: f.config[field] = 2 if field == 'run_attempt' else 'f' * len(str(f.config[field]))
                 with f.qualified_metadata_double(), self.assertRaisesRegex(RuntimeError, 'selected source or producer'):
+                    self.reader.preflight(f.root, f.config)
+                self.assertEqual(f.calls, [])
+
+    def test_shared_revision_cannot_drift_with_matching_producer_fields(self):
+        f = self.fixture()
+        f.config['shared_runtime']['hanlin_revision'] = 'f' * 40
+        review = copy.deepcopy(f.review)
+        review['producer'] = self.reader.producer_binding(f.config)
+        f.bind(review)
+        with f.qualified_metadata_double(), self.assertRaisesRegex(RuntimeError, 'actual selected source or producer'):
+            self.reader.preflight(f.root, f.config)
+        self.assertEqual(f.calls, [])
+
+    def test_producer_and_compiled_source_bindings_remain_required(self):
+        expected = {'null-producer': 'actual selected source or producer',
+                    'missing-source': 'producer source or artifact identities are incomplete',
+                    'empty-compiled-map': 'compiled-source and ownership bindings are missing'}
+        for case, message in expected.items():
+            with self.subTest(case=case):
+                f = self.fixture()
+                review = copy.deepcopy(f.review)
+                if case == 'null-producer': review['producer'] = None
+                if case == 'missing-source': f.config.pop('source_sha')
+                if case == 'empty-compiled-map': review['compiledSourceInventory']['files'] = 0
+                f.bind(review)
+                with f.qualified_metadata_double(), self.assertRaisesRegex(RuntimeError, message):
                     self.reader.preflight(f.root, f.config)
                 self.assertEqual(f.calls, [])
 
@@ -420,6 +457,84 @@ class SharedApplicationSourceControls(unittest.TestCase):
         f.config['shared_runtime']['host_source_equivalence'] = None
         with f.committed_reads(), self.assertRaisesRegex(RuntimeError, 'cannot mix historical'):
             self.reader.producer_shared_configuration(f.root, f.config)
+
+
+class CommittedApplicationAPIControls(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        sys.dont_write_bytecode = True
+        sys.path.insert(0, str(CI))
+        cls.reader = module_at(CI / READER_NAME)
+
+    def repository(self, adapter):
+        temporary = tempfile.TemporaryDirectory(prefix='editor-api-committed-control-')
+        self.addCleanup(temporary.cleanup)
+        root = Path(temporary.name).resolve()
+        for name, raw in {
+            'Scripts/CI/original_editor_hanlin_equivalence.py':
+                (CI / 'original_editor_hanlin_equivalence.py').read_bytes(),
+            self.reader.API_PATH: adapter,
+        }.items():
+            path = root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(raw)
+        def git(*args):
+            return subprocess.check_output(['git', *args], cwd=root,
+                                           stderr=subprocess.PIPE, timeout=20)
+        git('init', '--quiet')
+        git('add', '--', 'Scripts/CI')
+        git('-c', 'user.name=Original editor API controls',
+            '-c', 'user.email=editor-api-control@example.invalid',
+            'commit', '--quiet', '-m', 'Exact source guard fixture; no native acceptance')
+        return root
+
+    def test_actual_committed_api_retains_editor_contract(self):
+        api = self.reader.original_api(SOURCE)
+        for name in ('committed_bytes', 'read_config', 'source_mode', 'proof_pin',
+                     'verify_application_source'):
+            self.assertTrue(callable(api[name]), name)
+        self.assertEqual(api['source_mode']({}), 'packages-v1')
+        config = api['read_config'](SOURCE)
+        self.assertEqual(api['source_mode'](config), 'application-v1')
+        self.assertEqual(api['proof_pin']({'hanlin_sdk_source': {'sha': REVISION}}), REVISION)
+        for selection, schema in api['APPLICATION_SCHEMAS'].items():
+            with self.subTest(selection=selection):
+                # Schema/pin validation only; no installed SDK proof is supplied.
+                proof = {'hanlin_source_mode': 'application-v1',
+                         'hanlin_application_contract': selection,
+                         'hanlin_sdk_source': {'schema': schema, 'mode': 'application-v1',
+                             'revision': REVISION, 'nativeAcceptance': False,
+                             'originalAppAdmission': False}}
+                self.assertEqual(api['proof_pin'](proof), REVISION)
+
+    def test_other_committed_adapter_bytes_are_rejected(self):
+        raw = (CI / 'runtime27_hanlin_source.py').read_bytes() + b'\n# Non-reviewed adapter source.\n'
+        root = self.repository(raw)
+        with self.assertRaisesRegex(RuntimeError, 'reviewed committed bytes'):
+            self.reader.original_api(root)
+
+    def test_reviewed_disk_bytes_must_also_equal_git_head(self):
+        raw = (CI / 'runtime27_hanlin_source.py').read_bytes()
+        root = self.repository(raw + b'\n# Different committed source.\n')
+        (root / self.reader.API_PATH).write_bytes(raw)
+        with self.assertRaisesRegex(RuntimeError, 'reviewed committed bytes'):
+            self.reader.original_api(root)
+
+    def test_reviewed_adapter_alias_is_rejected(self):
+        root = self.repository((CI / 'runtime27_hanlin_source.py').read_bytes())
+        path = root / self.reader.API_PATH
+        target = path.with_suffix('.retained')
+        path.rename(target)
+        path.symlink_to(target.name)
+        with self.assertRaisesRegex(RuntimeError, 'missing or aliased'):
+            self.reader.original_api(root)
+
+    def test_legacy_producer_mode_cannot_enter_actual_application_host(self):
+        config = json.loads((CI / 'original-editor-debug-saved-body-75a98ba.inputs.json').read_bytes())
+        config['shared_runtime']['hanlin_source_mode'] = 'packages-v1'
+        config['shared_runtime'].pop(self.reader.FIELD, None)
+        with self.assertRaisesRegex(RuntimeError, 'source modes differ'):
+            self.reader.preflight(SOURCE, config)
 
 
 if __name__ == '__main__':
