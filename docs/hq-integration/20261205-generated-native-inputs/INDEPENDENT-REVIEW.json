@@ -1,0 +1,10 @@
+{
+  "atUTC": "2026-12-05T20:48:50.495374+00:00",
+  "reviewer": "OTZ Core/Search delegated independent source review",
+  "scope": "READ_ONLY_ORIGINAL_PREPARER_AND_TWO_STATUS_FUNCTIONS",
+  "helperSHA256": "c3bbf57f667844b87ddee2d743241d808458c647c6c6989d40c7d0c8a529c1de",
+  "finding": "No concrete source-identity or alias defect found in the added route. Exact grouped outputs, committed source bytes, absolute and resolved targets, original gitlink, staged/unknown rejection and original marker/head recheck were reviewed.",
+  "limitation": "This accepts physical prepared input identity only. It does not replace npm ci or native producer/application acceptance.",
+  "consumerModified": false,
+  "duplicateControlsRun": false
+}

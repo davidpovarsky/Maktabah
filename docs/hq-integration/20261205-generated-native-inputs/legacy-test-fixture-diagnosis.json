@@ -1,0 +1,6 @@
+{
+  "test_before_sha256": "be8f6dd0ea16d7341c3fe5a755da8c0b41cab1c409411d29b7eb5719e92c8014",
+  "failure": "Constructed legacy99 review kept its historical verifier hash while the fixture copied the current original helper. Production source verifier correctly refused that mismatch.",
+  "production_hq_changed": false,
+  "production_hanlin_helper_changed": false
+}

@@ -284,7 +284,7 @@ class HQApplicationProfile(unittest.TestCase):
 
     @contextmanager
     def reviewed_routing_fixture(self, selection="source-v1", *, omitted=False,
-                                 graph_protocol=False, wrong_path=False,
+                                 graph_protocol=False, pending_graph=False, wrong_path=False,
                                  wrong_hash=False, wrong_schema=False,
                                  marker_drift=False, preflight_drift=False):
         """Original loaders/CLI with an explicitly constructed admission record.
@@ -308,6 +308,10 @@ class HQApplicationProfile(unittest.TestCase):
             self.write("Scripts/CI/" + name, (HERE / name).read_bytes())
         review_path = "Scripts/CI/reviewed-composed-hanlin99-vendor.inputs.json"
         review = json.loads((HERE / Path(review_path).name).read_bytes())
+        # The constructed routing fixture uses this checkout's helper bytes.
+        # Keep the production verifier check exact after SDK helper upgrades.
+        review["application"]["verifier"]["sha256"] = checksum(
+            (self.root / HELPER_PATH).read_bytes())
         if omitted:
             review["application"].pop("application_contract", None)
         else:
@@ -318,6 +322,12 @@ class HQApplicationProfile(unittest.TestCase):
         graph_raw = (json.dumps(graph_contract, sort_keys=True) + "\n").encode()
         if not graph_protocol:
             graph_raw = (HERE / Path(original.GRAPH_CONTRACT).name).read_bytes()
+        if pending_graph:
+            # The real production graph is now bound; this negative fixture
+            # must explicitly construct an unbound committed contract.
+            pending = json.loads(graph_raw)
+            pending["bindingStatus"] = "UNBOUND_ORIGINAL_GRAPH_REQUIRED"
+            graph_raw = (json.dumps(pending, sort_keys=True) + "\n").encode()
         self.write(original.GRAPH_CONTRACT, graph_raw)
         if selected == "package-graph-v1":
             review["application"]["contract"] = {
@@ -433,7 +443,7 @@ class HQApplicationProfile(unittest.TestCase):
         # The baseline ignores this authenticated selector and succeeds through
         # the real legacy reader plus constructed installed-check output. The
         # candidate must instead reach the unchanged original pending reader.
-        with self.reviewed_routing_fixture("package-graph-v1") as values:
+        with self.reviewed_routing_fixture("package-graph-v1", pending_graph=True) as values:
             _, inspect, legacy, graph = values
             with self.assertRaisesRegex(ValueError, "contract is unbound"):
                 HQ.prepare_original_hanlin(self.config, self.report)

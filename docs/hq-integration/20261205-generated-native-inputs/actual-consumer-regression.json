@@ -1,0 +1,19 @@
+{
+  "atUTC": "2026-12-05T20:42:16.456502+00:00",
+  "scope": "ACTUAL_PREPARED_CONSUMER_STATUS_ONLY_NOT_NATIVE_ACCEPTANCE",
+  "sourceSHA": "6f8f7c482159f3996cd26760a85e87cbac80e5b2",
+  "beforeHelperSHA256": "85f7327b623d1bd4adce8de53f45db0ae2612720bf8d0de3b18c014f3f98ea1f",
+  "afterHelperSHA256": "c3bbf57f667844b87ddee2d743241d808458c647c6c6989d40c7d0c8a529c1de",
+  "rawStatus": " M Vendor/HanlinSDK\u0000?? GoogleService-Info.plist\u0000?? app.json\u0000?? babel.config.js\u0000?? metro.config.js\u0000?? node_modules\u0000?? package.json\u0000",
+  "originalResult": {
+    "status": "EXPECTED_FAIL",
+    "error": "Only the original managed Hanlin worktree indication is allowed"
+  },
+  "correctedResult": {
+    "status": "PASS",
+    "sourceStatus": " M Vendor/HanlinSDK\u0000",
+    "actualSixGeneratedInputsVerified": true,
+    "consumerUnmodified": true
+  },
+  "preparationFailurePreserved": "/Users/m1/builds/otz-integration-release-82e3b3e5/initial-original-input-preparation-01/RESULT.json"
+}
