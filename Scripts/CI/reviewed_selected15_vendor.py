@@ -9,7 +9,7 @@ import re
 import runpy
 
 REVIEW_PATH = "Scripts/CI/reviewed-selected15-vendor.inputs.json"
-REVIEW_SHA256 = "de3fbffbbed2d7e4768990f44ac0af61fbe11e7fafae9b31e5113a0691c68b4d"
+REVIEW_SHA256 = "6a723e2b8a57935b9311268c67b666f8a728ab820c80b0fe614ea73706a37bf0"
 REFERENCE = {"manifest": REVIEW_PATH, "sha256": REVIEW_SHA256}
 MODULE_PATH = "Scripts/CI/reviewed_selected15_vendor.py"
 SCHEMA = "otzaria.reviewed-selected15-vendor-source/1"

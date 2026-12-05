@@ -1,11 +1,456 @@
 {
-  "application_contract": "package-graph-sdk15-v1",
-  "binding_status": "PENDING_ORIGINAL_PUBLISHED_NATIVE_COHORT",
+  "application": {
+    "acceptance": "ORIGINAL_INSTALLATION_AND_PHYSICAL_SOURCE_INVENTORY_ONLY",
+    "application_contract": "package-graph-sdk15-v1",
+    "contract": {
+      "path": "Scripts/CI/hanlin-application-sdk15.inputs.json",
+      "sha256": "982407501c642641a5cba81903634694d1f31854dd586821ff944af3d39d0e01"
+    },
+    "generated_sha256": {
+      "Package.swift": "edd64f685959e30f862a200011814cf45858c196c0e8c9ac2fe7f0146f6cb939",
+      "docs/agent-sdk/unified-package-manifest.json": "92c16f5da155183a5cae9ab2ab6ec88528763fa708d5669092427b7dbc12e0ff"
+    },
+    "mode": "application-v1",
+    "native_acceptance": false,
+    "native_prepared_binding_sha256": "d0faa98b744c96c318eacc6522e242fa9d1c2eed961f538e5ccb2d577928b8c4",
+    "native_prepared_source_sha256": {
+      "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/ExpoWidgets.bundle": "6ec4f91b442f8c387f2ea339f503b5a39082878811806cb58179236d06323aed",
+      "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/ExpoWidgetsLayoutRegistry.json": "71c9d33ca106b100af05bbb627934736fc082bfcf2bb33c412ead9eb0c5840b5",
+      "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/Info.plist": "06a9c2c6630712a6761042823033448a59a6242cf6e93ddd57edabad88ff724b",
+      "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/README.txt": "ecab392c89bea2ecf2153f046c9107dec788736ed800907c2c51ab353a5d4a06",
+      "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/original-runtime-receipt.json": "7d5519c036d4bf4e354cb7419f7f15fcece3610bd10acd1fa414201aa99c8b60"
+    },
+    "original_app_admission": false,
+    "products": [
+      "HanlinAgentCore",
+      "HanlinApplication",
+      "HanlinChatCore",
+      "HanlinChatUI",
+      "HanlinExternalBridge",
+      "HanlinExternalBridgeUI",
+      "HanlinHostContracts",
+      "HanlinMiniAppsBridge",
+      "HanlinMiniAppsPicker",
+      "HanlinPlatformContracts",
+      "HanlinPresentationKit",
+      "HanlinRichUI",
+      "HanlinScriptExtensions",
+      "HanlinScriptUI",
+      "HanlinTorahTools"
+    ],
+    "revision": "50b69740252c519d46a46ec0e766b17cf25c8064",
+    "tree": "7d0e745996965a4adb1e2a0cab49ab79d3b7f820",
+    "verifier": {
+      "path": "Scripts/CI/hanlin_application_source.py",
+      "sha256": "b69f3515e4ef47e9e83294d9e83f571cb9e1f60b9d9f69d83298f0a05c29f0a0"
+    }
+  },
+  "base_source": "95c4e64ebbeefd2bf30fc6f3eb607d48cfb35f38",
+  "base_vendor_tree": "fa455e014acb93f6ce5b2b5ea52417a77bfa3c29",
+  "binding_status": "BOUND_ORIGINAL_PUBLISHED_NATIVE_COHORT",
+  "compiled_producer_admission": "PENDING_CURRENT_SOURCE_MATCHING_NATIVE_ACCEPTANCE",
+  "gitlink_transition": {
+    "after": {
+      "kind": "commit",
+      "mode": "160000",
+      "object": "50b69740252c519d46a46ec0e766b17cf25c8064"
+    },
+    "before": {
+      "kind": "commit",
+      "mode": "160000",
+      "object": "99cee455f07354153d12e5213e0be68b5bfc37ca"
+    },
+    "component": "26e05a0b1919f033d4c620aec26a0cb29098fe26",
+    "patch": {
+      "bytes": 323,
+      "sha256": "ce178e85d32b45f488e08382d0715bfdae8872e116b112274e36a6a859f93a40"
+    },
+    "path": "Vendor/HanlinSDK"
+  },
   "native_acceptance": "NOT_CLAIMED",
   "native_qualified": false,
+  "preserved_inventory": {
+    "entries": 217,
+    "sha256": "487c9848ad14610f4e07c6603d135547af8a35ba8a8beae90987c85543fd59ed"
+  },
   "prior_review": {
     "manifest": "Scripts/CI/reviewed-integration-release-vendor.inputs.json",
     "sha256": "1ae26528beb123a65f7874d11d254d24632ad656c250a15cc90707cfad922f6c"
   },
-  "schema": "otzaria.reviewed-selected15-vendor-source/1"
+  "qualification_inputs": [
+    {
+      "object": {
+        "bytes": 591,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "975536938b5a7b511aa288e0681d1b38c9b98bdd",
+        "sha256": "581d44bf17e1cfed7c399ee9edbe786b85170e4be6cd13bdf82cbadbf0443f66"
+      },
+      "path": "docs/hq-integration/20261205-local-runtime27-release/CLI-CONTROLS.json"
+    },
+    {
+      "object": {
+        "bytes": 12544,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "8d68f86e5e83c5592b383c114d63bf782d385628",
+        "sha256": "e140ed53d36293c709a9c1b3bbd35fc4043dfd4924d288f5193c1011e74054ae"
+      },
+      "path": "docs/hq-integration/20261205-local-runtime27-release/HANDOFF.md"
+    },
+    {
+      "object": {
+        "bytes": 1132,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "aef687805bed76d8e1d88057a8bd6b0d770a4e15",
+        "sha256": "0f6a755a55e112f3d22e9ff392444b0bd6926d29d7e873b6c2267fc32e1a262a"
+      },
+      "path": "docs/hq-integration/20261205-local-runtime27-release/SOURCE-INPUTS.json"
+    },
+    {
+      "object": {
+        "bytes": 2742,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "d758d69ce872b06e992842f2e74512bd157ddd99",
+        "sha256": "9455e74d910b18257aee8339c0327875b948d156bca02e6b6dda2906e604fdc8"
+      },
+      "path": "docs/hq-integration/20261205-local-runtime27-release/VALIDATION.json"
+    },
+    {
+      "object": {
+        "bytes": 4660,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "0a117727dd6e618a0280b9c77a8161c9d8763626",
+        "sha256": "639966ae1f1de412176c96f1f12b08e2e31f2d3af764c3e09ee59a339c691b96"
+      },
+      "path": "docs/hq-integration/20261205-local-runtime27-release/local-controls.log"
+    },
+    {
+      "object": {
+        "bytes": 5073,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "bf1b5447fb3fa40d6bfbf783578731d9dcf5a2b5",
+        "sha256": "8db1bef2141ec7ad4e16ed90d416b3f3793deddef3d3072ce0610f4ea4fa309d"
+      },
+      "path": "docs/hq-integration/20261205-local-runtime27-release/original-handoff-controls.log"
+    },
+    {
+      "object": {
+        "bytes": 5154,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "5f6556486b14708cea5228f2141f3454a7dd0380",
+        "sha256": "e3e046be24cb4efed583984a9003954bf93e31472c7a8ed14f2ec599c8a04287"
+      },
+      "path": "docs/hq-integration/20261205-owner-source-provenance/ADDED-PATH-ORIGINS.json"
+    },
+    {
+      "object": {
+        "bytes": 19683,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "956502c70dcd057bd445dd236810635ff29fa989",
+        "sha256": "802f24a6695b14a26ae788f2aeb237de02cb40569cb58c7a343952083cd6d369"
+      },
+      "path": "docs/hq-integration/20261205-owner-source-provenance/EVIDENCE-MANIFEST.json"
+    },
+    {
+      "object": {
+        "bytes": 5525,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "49c708f5fd31b9781026bd55d816f17e3c5137e3",
+        "sha256": "c0e68b7ca54690fd5a89d5e31066dc884aaf1085c4b150b6ec67ec731a84bc41"
+      },
+      "path": "docs/hq-integration/20261205-owner-source-provenance/HANDOFF.md"
+    },
+    {
+      "object": {
+        "bytes": 1321,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "2ece49ea67fb787c1b95aadcadcf320ca71f1ec1",
+        "sha256": "1688bde9fac0a0031f3ca5711950136bdc8a434743c2503a045ed5a4a462dbe2"
+      },
+      "path": "docs/hq-integration/20261205-owner-source-provenance/INPUTS.json"
+    },
+    {
+      "object": {
+        "bytes": 367,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "5355890557b55741558b2ae692e04ca3ff08dd3f",
+        "sha256": "c75a74071779f96a18abfb3b4291de4ac7db8b838c82b09e382f46d72d6e78f5"
+      },
+      "path": "docs/hq-integration/20261205-owner-source-provenance/PACKET.json"
+    },
+    {
+      "object": {
+        "bytes": 163053,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "9d629299344b574250317a5d87f4bea5f8214d8c",
+        "sha256": "1ea4b7ed9b6f186c30a92cf0e097c104fcdb186243c3d67fbb67de21436122fc"
+      },
+      "path": "docs/hq-integration/20261205-owner-source-provenance/PROTECTED-SCOPE-LEDGER.json"
+    },
+    {
+      "object": {
+        "bytes": 441555,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "1f35d89f15707e3de1499f3da5b1dd97700007ff",
+        "sha256": "5823961b25d45f0c16388f0ea1ab7a18726ed32d10ed126a49b18cdddc10d087"
+      },
+      "path": "docs/hq-integration/20261205-owner-source-provenance/RAW-EVIDENCE.tar.gz"
+    },
+    {
+      "object": {
+        "bytes": 13324,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "30471b5220d4e691f335f9e7b604b14c8607d9f3",
+        "sha256": "af5278434e2eac39d76807c1138668564258e872b0eadde3780338923b691949"
+      },
+      "path": "docs/hq-integration/20261205-owner-source-provenance/SCOPE.md"
+    },
+    {
+      "object": {
+        "bytes": 2176,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "1ddd10e3040b42c9f01f773c60a796ef09fb1a27",
+        "sha256": "277433d65e8c535ed66515ea745e2a6f810690f5efbf818869a918a1ad5becb7"
+      },
+      "path": "docs/hq-integration/20261205-owner-source-provenance/STATUS.json"
+    },
+    {
+      "object": {
+        "bytes": 704,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "ff3d6c06e98e71bc21ae4ae6ab7ca0abe9077e18",
+        "sha256": "23e748bdd9bdc29088429c98ef5dab6d38d0fcbb07a352e622129099109618f4"
+      },
+      "path": "docs/hq-integration/20261205-r5-host-sdk/EXACT-DELTA.patch.gz"
+    },
+    {
+      "object": {
+        "bytes": 2745,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "9a80cd8a4ad693516e6ed76eab2796b34830c4b3",
+        "sha256": "9909264a1da534f33d86b674c5d9d7b6bb71d4d942f46bdfad7b9df7f4a028de"
+      },
+      "path": "docs/hq-integration/20261205-r5-host-sdk/HANDOFF.md"
+    },
+    {
+      "object": {
+        "bytes": 778,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "5d695e7bfa2fe731100f123ae647a01ad94a1546",
+        "sha256": "1dd3cace97152996c74ba62396cdb0139e9b5bdfb3308af7099896c04e93f91f"
+      },
+      "path": "docs/hq-integration/20261205-r5-host-sdk/ORIGINAL-PRECEDENT.patch.gz"
+    },
+    {
+      "object": {
+        "bytes": 4032,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "fa2ed44add56bd6184ae0c66418cb4efc72aa225",
+        "sha256": "01fd006a3d1216a229d82dea1a24d6c7d43cd3ed1bda7aa7bb50fd87fe2ba4fe"
+      },
+      "path": "docs/hq-integration/20261205-r5-host-sdk/VALIDATION.json"
+    },
+    {
+      "object": {
+        "bytes": 1333,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "79e04ac8256a5bd11651af0dac6911a567d8d831",
+        "sha256": "170aee22f5eba5c487ed2ffdbed5fc4c234c6265ed3f6dd72db30725387eb6a7"
+      },
+      "path": "docs/hq-integration/20261205-r5-v40-release/EXACT-DELTA.patch"
+    },
+    {
+      "object": {
+        "bytes": 3463,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "c4ae0f4907a8f96a79a7bc6d794f19f848b76b77",
+        "sha256": "ad39d48c741231401e8df7d4b41227ae228a5e72413647cc6b956f2598a5b228"
+      },
+      "path": "docs/hq-integration/20261205-r5-v40-release/HANDOFF.md"
+    },
+    {
+      "object": {
+        "bytes": 2720,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "41c441f09df610d8caeaa0ad28a1a13e36170769",
+        "sha256": "4746399c9f6b0fd664a08a1b3495fb20cf6057762282de62dd21b9ebc0798de3"
+      },
+      "path": "docs/hq-integration/20261205-r5-v40-release/OFFICIAL-RELEASES.json"
+    },
+    {
+      "object": {
+        "bytes": 1105,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "0129f98c9c5f1d398408c8a7ad30bfa5065013d7",
+        "sha256": "928f037010263566c9841d1d21c585591b9f709c02a4e097a46f32875765e725"
+      },
+      "path": "docs/hq-integration/20261205-r5-v40-release/SOURCE-INPUTS.json"
+    },
+    {
+      "object": {
+        "bytes": 1588,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "907239bb316c4b6cc74e30ef08bfea7117afccbc",
+        "sha256": "b9dede95ad2538f156922d6b7c9e403c6eada31243c98b0054630cffbd8ad420"
+      },
+      "path": "docs/hq-integration/20261205-r5-v40-release/VALIDATION.json"
+    },
+    {
+      "object": {
+        "bytes": 8251,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "1bc1f86e612d9f55ba70ccd1c234fb4b9423a769",
+        "sha256": "e342ecdeba57231a13f5e7e70c9b47c0c8d1035ab61f25891a527a8db62fa91a"
+      },
+      "path": "docs/hq-integration/20261205-sdk15-published-intake/ARCHIVE-ENTRY-COMPARISON.json"
+    },
+    {
+      "object": {
+        "bytes": 1088,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "fbf1094aba3e7e2d6fba71a326c5ea7d976c86eb",
+        "sha256": "8b8665b01a9bb97baafa31051aaccd87ad8339c19e47151de2df68a6cc16b310"
+      },
+      "path": "docs/hq-integration/20261205-sdk15-published-intake/ARCHIVE-SEMANTIC-ADDENDUM.json"
+    },
+    {
+      "object": {
+        "bytes": 2571,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "792738cfd303cbb1c6a718e2b47a56fcecc4a4ad",
+        "sha256": "8094d138bd9c8e685a7c10d272ba576932cab9df4d0fc4c16e74fd6aa17b0abd"
+      },
+      "path": "docs/hq-integration/20261205-sdk15-published-intake/CANONICAL-SDK-RESULT.json"
+    },
+    {
+      "object": {
+        "bytes": 1126,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "0c4a46c523beba99c9d186a4083b4e7884171cd1",
+        "sha256": "fdf7babe50703cd9f83b841373eca42d9748c172e7e8ee6a6d128a3c9140dab1"
+      },
+      "path": "docs/hq-integration/20261205-sdk15-published-intake/CHECK-RESULT.json"
+    },
+    {
+      "object": {
+        "bytes": 1583,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "95695d5f77722594309eb03e1f374016a45d9529",
+        "sha256": "e0c1c2ab25d4714918c8428eaa58742fbb4c58e0ff696d9dac3b84bfb1f63dcc"
+      },
+      "path": "docs/hq-integration/20261205-sdk15-published-intake/GENERATOR-RESULT.json"
+    },
+    {
+      "object": {
+        "bytes": 57193,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "98b806be628f76b589bee60a16d73ae66d67c28b",
+        "sha256": "7f711ea2160fdb512ccf73a22605fd30f918c6a0f25905d18844bf7fec689fa8"
+      },
+      "path": "docs/hq-integration/20261205-sdk15-published-intake/GRAPH-RESULT.json"
+    },
+    {
+      "object": {
+        "bytes": 7874659,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "79c8058ced69b7e1eb49068e27030f22e826c061",
+        "sha256": "a189e3cd9ce64f865b8fdee2fdd425cbecf2e95caa2d6e0acdb8bcedeacdb239"
+      },
+      "path": "docs/hq-integration/20261205-sdk15-published-intake/INSTALL-INVENTORY.json"
+    },
+    {
+      "object": {
+        "bytes": 4292,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "f731e490e2a119324b5ca2550a86fab8e878deb0",
+        "sha256": "796a88e08b7be31728645285a0d44b70f7851118eee9393b33c2052ab59d9c83"
+      },
+      "path": "docs/hq-integration/20261205-sdk15-published-intake/INSTALL-RESULT.json"
+    },
+    {
+      "object": {
+        "bytes": 1389,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "9b9856efc5dba71207c8dcd250c19cffd9175ac1",
+        "sha256": "2c53fc21952aa3b048e57884fa15afc4cefd658a3faa1d05bc57839cf612c03a"
+      },
+      "path": "docs/hq-integration/20261205-sdk15-published-intake/ORIGINAL-VENDOR-MATERIALIZATION.json"
+    },
+    {
+      "object": {
+        "bytes": 1294,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "234bc787d167a730a56c505c58951f79fcac3f23",
+        "sha256": "db990faebcd7f7f17ac915ad43685dd4b7bd1298e3f025174eaf20700ba33245"
+      },
+      "path": "docs/hq-integration/20261205-sdk15-published-intake/PUBLISH-RESULT.json"
+    },
+    {
+      "object": {
+        "bytes": 885,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "bd78d5f5c6f55e71363714662abbf334c9fd1bd4",
+        "sha256": "3d3b9f20e525a7d694398343669ca6f5cd7a979c4bc414e28cdc5e49a92e2d13"
+      },
+      "path": "docs/hq-integration/20261205-sdk15-published-intake/README.md"
+    },
+    {
+      "object": {
+        "bytes": 953,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "4c4747548f5ddf3386eabef9fc50afaf53019c34",
+        "sha256": "2b02c78b13de27ad95a24e2b131787bd2cf405c6ead368239ce46b9287cd9b7f"
+      },
+      "path": "docs/hq-integration/20261205-sdk15-published-intake/SOURCE-CONTRACT.json"
+    },
+    {
+      "object": {
+        "bytes": 1748,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "1c39b47980c1027b6601449e4443200b50e9a729",
+        "sha256": "d0faa98b744c96c318eacc6522e242fa9d1c2eed961f538e5ccb2d577928b8c4"
+      },
+      "path": "docs/hq-integration/20261205-sdk15-published-intake/WIDGET-SUPPORT-QUALIFICATION.json"
+    }
+  ],
+  "schema": "otzaria.reviewed-selected15-vendor-source/1",
+  "scope": "EXACT_PUBLISHED_ORIGINAL_SELECTED15_COHORT_TRANSITION_ONLY",
+  "source": "447ee13d2da965f6fb1ccd253a014b60ca24d580",
+  "vendor_tree": "f28381a0ce1cd7bd84b78c675ce56c1b48ba2e53"
 }
