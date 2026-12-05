@@ -157,12 +157,90 @@ def admit_shared_settings_bundle(root, context, app_inputs, native_run, *, origi
             "native_xctestrun": evidence(native_run), "native_tests_repeated": 0}
 
 
+def local_shared_settings_binding(root, context, build_receipt, native_run):
+    """Bind this supplement to the original current local hosted build."""
+    root = Path(root).resolve()
+    products = root / "build/DerivedData/Build/Products"
+    originals = list(products.glob(TARGET + "_iphonesimulator*-arm64.xctestrun"))
+    native_run = Path(native_run)
+    require(context.get("kind") == "LOCAL_MAC_EXECUTION"
+            and context.get("checkout_path") == str(root)
+            and re.fullmatch("[a-f0-9]{40}", context.get("checkout_sha", "")),
+            "SharedSettings supplement requires the actual complete local Release context")
+    require(len(originals) == 1 and native_run == originals[0]
+            and native_run.resolve() == native_run and native_run.is_file(),
+            "SharedSettings supplement requires the one original same-build native xctestrun")
+    app = products / "Debug-iphonesimulator/Maktabah.app"
+    bundle = app / "PlugIns" / (TARGET + ".xctest")
+    receipt_path = root / "build/artifacts/runtime27-hosted/hosted-build-receipt.json"
+    require(handoff.read_json(receipt_path) == build_receipt
+            and build_receipt.get("status") == "ORIGINAL_HOSTED_TEST_BUILD_PASS"
+            and build_receipt.get("source_sha") == context["checkout_sha"]
+            and build_receipt.get("native_ui_acceptance") is False
+            and build_receipt.get("original_ui_xctestrun_unchanged") is True
+            and build_receipt.get("native_xctestrun") == evidence(native_run)
+            and build_receipt.get("main_jsbundle_sha256") == digest(app / "main.jsbundle")
+            and build_receipt.get("original_app_inputs") == immutable_app_inputs(app)
+            and bundle.is_dir() and not bundle.is_symlink()
+            and build_receipt.get("native_bundle_inputs") == handoff.inventory(root, [bundle]),
+            "SharedSettings supplement source/app/native bundle differs from the original hosted build")
+    return {"source_sha": context["checkout_sha"], "hosted_build_receipt": evidence(receipt_path),
+            "native_xctestrun": evidence(native_run)}
+
+
+def verify_local_release_shared_settings(root, context):
+    """Recheck retained original raw XCTest evidence; never grant UI/keychain credit."""
+    root = Path(root).resolve()
+    output = root / "build/artifacts/runtime27-hosted"
+    result = handoff.read_json(output / "RESULT.json")
+    require(result.get("status") == "ORIGINAL_HOSTED_MENUS_AND_SOURCE_INPUTS_PASS"
+            and result.get("context") == context and result.get("owned_cleanup") == "PASS",
+            "SharedSettings supplement requires the completed same-context hosted owner")
+    cases = shared_settings_selection(root)
+    products = root / "build/DerivedData/Build/Products"
+    originals = list(products.glob(TARGET + "_iphonesimulator*-arm64.xctestrun"))
+    require(len(originals) == 1, "Missing/ambiguous original SharedSettings native xctestrun")
+    build_receipt = handoff.read_json(output / "hosted-build-receipt.json")
+    binding = local_shared_settings_binding(root, context, build_receipt, originals[0])
+    app = products / "Debug-iphonesimulator/Maktabah.app"
+    reuse = admit_shared_settings_bundle(root, context, immutable_app_inputs(app), originals[0])
+    device = result.get("device", {}).get("udid")
+    require(isinstance(device, str) and bool(re.fullmatch(
+        "[A-F0-9]{8}-[A-F0-9]{4}-[A-F0-9]{4}-[A-F0-9]{4}-[A-F0-9]{12}", device)),
+        "Missing actual original hosted device")
+    expected = {"status": "ORIGINAL_HOSTED_SHARED_SETTINGS8_PASS", "binding": binding,
+                "device_udid": device, "executed_total": len(SHARED_SETTINGS_CASES)}
+    require(result.get("local_release_shared_settings") == expected
+            and result.get("shared_settings_cases") == cases,
+            "The complete local Release omitted or substituted its SharedSettings8 supplement")
+    verify = module("verify-hosted-native-xctest.py")["verify_receipt"]
+    for label, required, key in (
+        ("menus", MENU_CASES, "menu_verification"),
+        ("embedded-oracle", [ORACLE_CASE], "oracle_verification"),
+        ("shared-settings", cases, "shared_settings_verification"),
+    ):
+        receipt_path = output / (label + "-verification.json")
+        require(result.get(key) == evidence(receipt_path), "Original hosted receipt custody changed: " + label)
+        observed = verify(receipt_path)
+        require(observed["expected_device"] == device
+                and observed["executed_total"] == len(required)
+                and set(observed["cases"]) == set(required)
+                and observed["required_hosted_cases"] == sorted(required),
+                "Original hosted supplement changed device or exact cases: " + label)
+    return {"executed_total": len(cases), "device_udid": device,
+            "source_sha": context["checkout_sha"], "original_bundle_reuse": reuse,
+            "verification": evidence(output / "shared-settings-verification.json"),
+            "native_ui_acceptance": False, "signed_keychain_acceptance": False}
+
+
 class Producer:
     def __init__(self, *, debug_admission=None, shared_settings=False, build_hosted_only=False,
+                 include_shared_settings=False,
                  core_bridge_preparation=None, core_bridge_preparation_sha256=None):
         require(sys.platform == "darwin", "Execute only against actual Apple native products")
         require(not OUT.exists(), "Keep the previous hosted attempt and its raw results")
-        self.shared_settings_cases = shared_settings_selection(ROOT) if shared_settings else []
+        self.include_shared_settings = include_shared_settings
+        self.shared_settings_cases = shared_settings_selection(ROOT) if shared_settings or include_shared_settings else []
         self.core_bridge_cases = core_bridge_selection(ROOT) if core_bridge_preparation else []
         self.core_bridge_preparation = core_bridge_preparation
         self.core_bridge_preparation_sha256 = core_bridge_preparation_sha256
@@ -170,9 +248,11 @@ class Producer:
         # No interruption may turn the supplied G7 UDID into our cleanup target.
         self.owns_simulator = not bool(core_bridge_preparation)
         self.build_hosted_only = build_hosted_only
-        require(sum((bool(core_bridge_preparation), shared_settings, build_hosted_only)) <= 1,
+        require(sum((bool(core_bridge_preparation), shared_settings, build_hosted_only, include_shared_settings)) <= 1,
                 "Select one original hosted scope")
         require(not build_hosted_only or debug_admission, "Build-only requires explicit original Debug admission")
+        require(not include_shared_settings or debug_admission is None,
+                "The local Release supplement cannot borrow a Debug admission")
         OUT.mkdir(parents=True)
         self.controller = runtime27_interruption.InterruptController().install()
         self.report = {"status": "FAIL", "native_ui_acceptance": False, "full_release_acceptance": False}
@@ -343,6 +423,23 @@ class Producer:
         self.report.update(shared_settings_cases=list(SHARED_SETTINGS_CASES),
                            shared_settings_verification=evidence(receipt))
 
+    def test_local_shared_settings(self, original, context, build_receipt):
+        require(self.include_shared_settings and self.debug_admission is None,
+                "Select the explicit local Release SharedSettings supplement")
+        require(handoff.context(ROOT) == context and self.report.get("context") == context
+                and self.report.get("device", {}).get("udid") == self.udid,
+                "Local source/context/device changed before SharedSettings8")
+        before = local_shared_settings_binding(ROOT, context, build_receipt, original)
+        self.test_shared_settings(original)
+        observed = handoff.read_json(OUT / "shared-settings-verification.json")
+        require(observed.get("expected_device") == self.udid
+                and handoff.context(ROOT) == context
+                and local_shared_settings_binding(ROOT, context, build_receipt, original) == before,
+                "Local source/context/device/bundle changed during SharedSettings8")
+        self.report["local_release_shared_settings"] = {
+            "status": "ORIGINAL_HOSTED_SHARED_SETTINGS8_PASS", "binding": before,
+            "device_udid": self.udid, "executed_total": len(SHARED_SETTINGS_CASES)}
+
     def execute_shared_settings(self, context, debug, before, original_ui, ui_bytes):
         require(debug is not None, "SharedSettings8 reuse requires explicit original Debug admission")
         candidates = list(PRODUCTS.glob(TARGET + "_iphonesimulator*-arm64.xctestrun"))
@@ -491,6 +588,8 @@ class Producer:
         debug = module("runtime27-debug-consumer.py") if self.debug_admission is not None else None
         context = (debug["debug_context"](ROOT, self.debug_admission) if debug is not None else handoff.context(ROOT))
         self.report["context"] = context
+        require(not self.include_shared_settings or context.get("kind") == "LOCAL_MAC_EXECUTION",
+                "The SharedSettings supplement requires genuine local Release provenance")
         build = handoff.read_json(ROOT / "build/hq-stage2/result.json")
         require(build.get("status") == "SIMULATOR_BUILD_FOR_REAL_UI_PASS"
                 and build.get("checkout_sha") == context["checkout_sha"], "Require the original successful same-source UI build")
@@ -518,7 +617,7 @@ class Producer:
         if self.core_bridge_cases:
             self.execute_core_bridge(context, debug, before, original_ui[0], ui_bytes)
             return
-        if self.shared_settings_cases:
+        if self.shared_settings_cases and not self.include_shared_settings:
             self.execute_shared_settings(context, debug, before, original_ui[0], ui_bytes)
             return
         self.before_project_sha256 = digest(ROOT / "Maktabah.xcodeproj/project.pbxproj")
@@ -583,6 +682,8 @@ class Producer:
             "hosted_build_receipt": evidence(OUT / "hosted-build-receipt.json")}
         context_path = OUT / "embedded-capture-context.json"
         handoff.write_json(context_path, captured_context)
+        if self.include_shared_settings:
+            self.test_local_shared_settings(candidates[0], context, build_receipt)
         self.report["oracle"] = module("study-layout-source-oracle.py")["seal"](
             PARTIAL, captures[0], context_path, ROOT / "build/study-layout-source-oracle", ROOT)
         if debug is not None:
@@ -641,6 +742,8 @@ def arguments(argv=None):
     parser.add_argument("--debug-admission")
     parser.add_argument("--shared-settings", action="store_true",
                         help="Reuse the original hosted test bundle and execute only SharedSettings8")
+    parser.add_argument("--include-shared-settings", action="store_true",
+                        help="Complete local Release only: append SharedSettings8 to this same hosted bundle/device")
     parser.add_argument("--build-hosted-only", action="store_true",
                         help="G7-owned original native-bundle build only; no device, corpus or test execution")
     parser.add_argument("--core-bridge", action="store_true", help="Only the reviewed nine App-host methods; no preparation")
@@ -648,7 +751,7 @@ def arguments(argv=None):
     parser.add_argument("--core-bridge-preparation-sha256")
     args = parser.parse_args(argv)
     require(bool(args.core_bridge_preparation) == bool(args.core_bridge_preparation_sha256) == args.core_bridge
-            and sum((args.core_bridge, args.shared_settings, args.build_hosted_only)) <= 1,
+            and sum((args.core_bridge, args.shared_settings, args.build_hosted_only, args.include_shared_settings)) <= 1,
             "Core bridge requires only its explicit closed cohort and exact G7 preparation pair")
     require(not args.core_bridge or (args.debug_admission
             and re.fullmatch("[a-f0-9]{64}", args.core_bridge_preparation_sha256)),
@@ -657,6 +760,12 @@ def arguments(argv=None):
             "Build-only requires explicit original Debug admission")
     require(not args.shared_settings or args.debug_admission,
             "SharedSettings8 reuse requires explicit original Debug admission")
+    require(not args.include_shared_settings or (
+        args.debug_admission is None and os.environ.get("RUNTIME27_MODE") == "release"
+        and not os.environ.get("RUNTIME27_RELEASE_STAGE")
+        and os.environ.get("OTZARIA_LOCAL_RELEASE_CONTEXT")
+        and re.fullmatch("[a-f0-9]{64}", os.environ.get("OTZARIA_LOCAL_RELEASE_CONTEXT_SHA256", ""))),
+        "The SharedSettings supplement requires the original complete local Release context")
     return args
 
 
@@ -670,7 +779,7 @@ def main():
     if args.build_hosted_only:
         OUT = ROOT / "build/artifacts/runtime27-hosted-build-only"
     producer = Producer(debug_admission=args.debug_admission, shared_settings=args.shared_settings,
-                        build_hosted_only=args.build_hosted_only,
+                        build_hosted_only=args.build_hosted_only, include_shared_settings=args.include_shared_settings,
                         core_bridge_preparation=args.core_bridge_preparation,
                         core_bridge_preparation_sha256=args.core_bridge_preparation_sha256)
     try:

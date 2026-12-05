@@ -218,6 +218,13 @@ def original_build_command(local_engine_artifacts=None):
     return command
 
 
+def original_hosted_command(local_release=False):
+    command = [sys.executable, "Scripts/CI/runtime27-hosted-source-inputs.py"]
+    if local_release:
+        command.append("--include-shared-settings")
+    return command
+
+
 def main():
     args = runtime_arguments()
     OUT.mkdir(parents=True, exist_ok=True)
@@ -369,8 +376,11 @@ def main():
         if report["mode"] == "release":
             # Finish the genuine hosted plug-in/signature before freezing the
             # original executable fingerprints and exact-products handoff.
-            if run_logged([sys.executable, "Scripts/CI/runtime27-hosted-source-inputs.py"],
-                          "original-hosted-source-inputs.log", 7200, interrupt_controller=controller):
+            # The same hosted build/device executes eight existing account tests.
+            # Keep their original 600s test + 300s verification bounds separate.
+            if run_logged(original_hosted_command(args.local_release),
+                          "original-hosted-source-inputs.log", 8100 if args.local_release else 7200,
+                          interrupt_controller=controller):
                 raise RuntimeError("Original hosted menus/source capture failed; UI matrix NOT_RUN")
         products = ROOT / "build/DerivedData/Build/Products/Debug-iphonesimulator"
         binaries = {}

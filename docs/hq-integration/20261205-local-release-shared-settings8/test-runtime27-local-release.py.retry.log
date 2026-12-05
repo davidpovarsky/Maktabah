@@ -1,0 +1,518 @@
+test_forward_engine_directory_only_to_original_authenticated_hq (__main__.DispatchAndLegacyControls.test_forward_engine_directory_only_to_original_authenticated_hq) ... ok
+test_github_environment_is_not_accepted_as_local_identity (__main__.DispatchAndLegacyControls.test_github_environment_is_not_accepted_as_local_identity) ... ok
+test_local_option_rejects_probe_ui_and_partial_release (__main__.DispatchAndLegacyControls.test_local_option_rejects_probe_ui_and_partial_release) ... ok
+test_malformed_local_context_never_falls_back_to_github (__main__.DispatchAndLegacyControls.test_malformed_local_context_never_falls_back_to_github) ... ok
+test_original_gate_and_manual_context_functions_remain_byte_identical (__main__.DispatchAndLegacyControls.test_original_gate_and_manual_context_functions_remain_byte_identical) ... ok
+test_original_hq_command_is_unchanged_without_explicit_option (__main__.DispatchAndLegacyControls.test_original_hq_command_is_unchanged_without_explicit_option) ... ok
+test_original_r5_budget_preserves_all_case_deadlines (__main__.DispatchAndLegacyControls.test_original_r5_budget_preserves_all_case_deadlines) ... ok
+test_actual_binary_differs_from_report_never_seals (__main__.LocalCompleteReleaseControls.test_actual_binary_differs_from_report_never_seals) ... ERROR
+test_complete_fixture_reaches_unchanged_136_plus_2_and_r5_guards (__main__.LocalCompleteReleaseControls.test_complete_fixture_reaches_unchanged_136_plus_2_and_r5_guards) ... ERROR
+test_context_substitution_and_foreign_source_refuse (__main__.LocalCompleteReleaseControls.test_context_substitution_and_foreign_source_refuse) ... ERROR
+test_dependency_lock_drift_still_refused (__main__.LocalCompleteReleaseControls.test_dependency_lock_drift_still_refused) ... ERROR
+test_exact_candidate_required_even_for_documentation_descendant (__main__.LocalCompleteReleaseControls.test_exact_candidate_required_even_for_documentation_descendant) ... ERROR
+test_failed_or_interrupted_full_report_never_seals (__main__.LocalCompleteReleaseControls.test_failed_or_interrupted_full_report_never_seals) ... ERROR
+test_hosted_predecessor_cannot_change_execution (__main__.LocalCompleteReleaseControls.test_hosted_predecessor_cannot_change_execution) ... ERROR
+test_missing_current_system_surfaces_never_borrows_136_pass (__main__.LocalCompleteReleaseControls.test_missing_current_system_surfaces_never_borrows_136_pass) ... ERROR
+test_missing_one_r5_backend_case_never_seals (__main__.LocalCompleteReleaseControls.test_missing_one_r5_backend_case_never_seals) ... ERROR
+test_missing_separate_oracle_never_seals (__main__.LocalCompleteReleaseControls.test_missing_separate_oracle_never_seals) ... ERROR
+test_no_external_envelope_import_or_unpinned_digest (__main__.LocalCompleteReleaseControls.test_no_external_envelope_import_or_unpinned_digest) ... ERROR
+test_original_prepared_source_auditor_failure_remains_blocking (__main__.LocalCompleteReleaseControls.test_original_prepared_source_auditor_failure_remains_blocking) ... ERROR
+test_partial_five_configuration_matrix_never_seals (__main__.LocalCompleteReleaseControls.test_partial_five_configuration_matrix_never_seals) ... ERROR
+test_preserve_previous_sealed_execution (__main__.LocalCompleteReleaseControls.test_preserve_previous_sealed_execution) ... ERROR
+test_previous_native_raw_results_cannot_be_relabelled (__main__.LocalCompleteReleaseControls.test_previous_native_raw_results_cannot_be_relabelled) ... ERROR
+test_production_miniature_database_never_seals (__main__.LocalCompleteReleaseControls.test_production_miniature_database_never_seals) ... ERROR
+test_raw_evidence_alias_refused_even_with_matching_bytes (__main__.LocalCompleteReleaseControls.test_raw_evidence_alias_refused_even_with_matching_bytes) ... ERROR
+test_sdk_source_drift_still_refused_by_original_guard (__main__.LocalCompleteReleaseControls.test_sdk_source_drift_still_refused_by_original_guard) ... ERROR
+test_sealed_binary_and_raw_artifact_tampering_refuse (__main__.LocalCompleteReleaseControls.test_sealed_binary_and_raw_artifact_tampering_refuse) ... ERROR
+test_skipped_original_case_never_seals (__main__.LocalCompleteReleaseControls.test_skipped_original_case_never_seals) ... ERROR
+test_stale_and_future_completed_receipts_refuse (__main__.LocalCompleteReleaseControls.test_stale_and_future_completed_receipts_refuse) ... ERROR
+test_unknown_binary_configuration_never_seals (__main__.LocalCompleteReleaseControls.test_unknown_binary_configuration_never_seals) ... ERROR
+test_wrong_original_os_and_device_never_seals (__main__.LocalCompleteReleaseControls.test_wrong_original_os_and_device_never_seals) ... ERROR
+
+======================================================================
+ERROR: test_actual_binary_differs_from_report_never_seals (__main__.LocalCompleteReleaseControls.test_actual_binary_differs_from_report_never_seals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Scripts/CI/test-runtime27-local-release.py", line 86, in setUp
+    control.result = control.fixture()
+                     ^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 84, in fixture
+    for index, (name, contract) in enumerate(policy.required_catalogs(self.repo).items()):
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Tests/HQ/system-integration/runtime/runtime_policy.py", line 182, in required_catalogs
+    strings = json.loads(source.read_bytes())["strings"]
+                         ^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings'
+
+======================================================================
+ERROR: test_complete_fixture_reaches_unchanged_136_plus_2_and_r5_guards (__main__.LocalCompleteReleaseControls.test_complete_fixture_reaches_unchanged_136_plus_2_and_r5_guards)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Scripts/CI/test-runtime27-local-release.py", line 86, in setUp
+    control.result = control.fixture()
+                     ^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 84, in fixture
+    for index, (name, contract) in enumerate(policy.required_catalogs(self.repo).items()):
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Tests/HQ/system-integration/runtime/runtime_policy.py", line 182, in required_catalogs
+    strings = json.loads(source.read_bytes())["strings"]
+                         ^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings'
+
+======================================================================
+ERROR: test_context_substitution_and_foreign_source_refuse (__main__.LocalCompleteReleaseControls.test_context_substitution_and_foreign_source_refuse)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Scripts/CI/test-runtime27-local-release.py", line 86, in setUp
+    control.result = control.fixture()
+                     ^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 84, in fixture
+    for index, (name, contract) in enumerate(policy.required_catalogs(self.repo).items()):
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Tests/HQ/system-integration/runtime/runtime_policy.py", line 182, in required_catalogs
+    strings = json.loads(source.read_bytes())["strings"]
+                         ^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings'
+
+======================================================================
+ERROR: test_dependency_lock_drift_still_refused (__main__.LocalCompleteReleaseControls.test_dependency_lock_drift_still_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Scripts/CI/test-runtime27-local-release.py", line 86, in setUp
+    control.result = control.fixture()
+                     ^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 84, in fixture
+    for index, (name, contract) in enumerate(policy.required_catalogs(self.repo).items()):
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Tests/HQ/system-integration/runtime/runtime_policy.py", line 182, in required_catalogs
+    strings = json.loads(source.read_bytes())["strings"]
+                         ^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings'
+
+======================================================================
+ERROR: test_exact_candidate_required_even_for_documentation_descendant (__main__.LocalCompleteReleaseControls.test_exact_candidate_required_even_for_documentation_descendant)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Scripts/CI/test-runtime27-local-release.py", line 86, in setUp
+    control.result = control.fixture()
+                     ^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 84, in fixture
+    for index, (name, contract) in enumerate(policy.required_catalogs(self.repo).items()):
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Tests/HQ/system-integration/runtime/runtime_policy.py", line 182, in required_catalogs
+    strings = json.loads(source.read_bytes())["strings"]
+                         ^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings'
+
+======================================================================
+ERROR: test_failed_or_interrupted_full_report_never_seals (__main__.LocalCompleteReleaseControls.test_failed_or_interrupted_full_report_never_seals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Scripts/CI/test-runtime27-local-release.py", line 86, in setUp
+    control.result = control.fixture()
+                     ^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 84, in fixture
+    for index, (name, contract) in enumerate(policy.required_catalogs(self.repo).items()):
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Tests/HQ/system-integration/runtime/runtime_policy.py", line 182, in required_catalogs
+    strings = json.loads(source.read_bytes())["strings"]
+                         ^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings'
+
+======================================================================
+ERROR: test_hosted_predecessor_cannot_change_execution (__main__.LocalCompleteReleaseControls.test_hosted_predecessor_cannot_change_execution)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Scripts/CI/test-runtime27-local-release.py", line 86, in setUp
+    control.result = control.fixture()
+                     ^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 84, in fixture
+    for index, (name, contract) in enumerate(policy.required_catalogs(self.repo).items()):
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Tests/HQ/system-integration/runtime/runtime_policy.py", line 182, in required_catalogs
+    strings = json.loads(source.read_bytes())["strings"]
+                         ^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings'
+
+======================================================================
+ERROR: test_missing_current_system_surfaces_never_borrows_136_pass (__main__.LocalCompleteReleaseControls.test_missing_current_system_surfaces_never_borrows_136_pass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Scripts/CI/test-runtime27-local-release.py", line 86, in setUp
+    control.result = control.fixture()
+                     ^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 84, in fixture
+    for index, (name, contract) in enumerate(policy.required_catalogs(self.repo).items()):
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Tests/HQ/system-integration/runtime/runtime_policy.py", line 182, in required_catalogs
+    strings = json.loads(source.read_bytes())["strings"]
+                         ^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings'
+
+======================================================================
+ERROR: test_missing_one_r5_backend_case_never_seals (__main__.LocalCompleteReleaseControls.test_missing_one_r5_backend_case_never_seals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Scripts/CI/test-runtime27-local-release.py", line 86, in setUp
+    control.result = control.fixture()
+                     ^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 84, in fixture
+    for index, (name, contract) in enumerate(policy.required_catalogs(self.repo).items()):
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Tests/HQ/system-integration/runtime/runtime_policy.py", line 182, in required_catalogs
+    strings = json.loads(source.read_bytes())["strings"]
+                         ^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings'
+
+======================================================================
+ERROR: test_missing_separate_oracle_never_seals (__main__.LocalCompleteReleaseControls.test_missing_separate_oracle_never_seals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Scripts/CI/test-runtime27-local-release.py", line 86, in setUp
+    control.result = control.fixture()
+                     ^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 84, in fixture
+    for index, (name, contract) in enumerate(policy.required_catalogs(self.repo).items()):
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Tests/HQ/system-integration/runtime/runtime_policy.py", line 182, in required_catalogs
+    strings = json.loads(source.read_bytes())["strings"]
+                         ^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings'
+
+======================================================================
+ERROR: test_no_external_envelope_import_or_unpinned_digest (__main__.LocalCompleteReleaseControls.test_no_external_envelope_import_or_unpinned_digest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Scripts/CI/test-runtime27-local-release.py", line 86, in setUp
+    control.result = control.fixture()
+                     ^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 84, in fixture
+    for index, (name, contract) in enumerate(policy.required_catalogs(self.repo).items()):
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Tests/HQ/system-integration/runtime/runtime_policy.py", line 182, in required_catalogs
+    strings = json.loads(source.read_bytes())["strings"]
+                         ^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings'
+
+======================================================================
+ERROR: test_original_prepared_source_auditor_failure_remains_blocking (__main__.LocalCompleteReleaseControls.test_original_prepared_source_auditor_failure_remains_blocking)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Scripts/CI/test-runtime27-local-release.py", line 86, in setUp
+    control.result = control.fixture()
+                     ^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 84, in fixture
+    for index, (name, contract) in enumerate(policy.required_catalogs(self.repo).items()):
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Tests/HQ/system-integration/runtime/runtime_policy.py", line 182, in required_catalogs
+    strings = json.loads(source.read_bytes())["strings"]
+                         ^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings'
+
+======================================================================
+ERROR: test_partial_five_configuration_matrix_never_seals (__main__.LocalCompleteReleaseControls.test_partial_five_configuration_matrix_never_seals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Scripts/CI/test-runtime27-local-release.py", line 86, in setUp
+    control.result = control.fixture()
+                     ^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 84, in fixture
+    for index, (name, contract) in enumerate(policy.required_catalogs(self.repo).items()):
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Tests/HQ/system-integration/runtime/runtime_policy.py", line 182, in required_catalogs
+    strings = json.loads(source.read_bytes())["strings"]
+                         ^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings'
+
+======================================================================
+ERROR: test_preserve_previous_sealed_execution (__main__.LocalCompleteReleaseControls.test_preserve_previous_sealed_execution)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Scripts/CI/test-runtime27-local-release.py", line 86, in setUp
+    control.result = control.fixture()
+                     ^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 84, in fixture
+    for index, (name, contract) in enumerate(policy.required_catalogs(self.repo).items()):
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Tests/HQ/system-integration/runtime/runtime_policy.py", line 182, in required_catalogs
+    strings = json.loads(source.read_bytes())["strings"]
+                         ^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings'
+
+======================================================================
+ERROR: test_previous_native_raw_results_cannot_be_relabelled (__main__.LocalCompleteReleaseControls.test_previous_native_raw_results_cannot_be_relabelled)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Scripts/CI/test-runtime27-local-release.py", line 86, in setUp
+    control.result = control.fixture()
+                     ^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 84, in fixture
+    for index, (name, contract) in enumerate(policy.required_catalogs(self.repo).items()):
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Tests/HQ/system-integration/runtime/runtime_policy.py", line 182, in required_catalogs
+    strings = json.loads(source.read_bytes())["strings"]
+                         ^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings'
+
+======================================================================
+ERROR: test_production_miniature_database_never_seals (__main__.LocalCompleteReleaseControls.test_production_miniature_database_never_seals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Scripts/CI/test-runtime27-local-release.py", line 86, in setUp
+    control.result = control.fixture()
+                     ^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 84, in fixture
+    for index, (name, contract) in enumerate(policy.required_catalogs(self.repo).items()):
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Tests/HQ/system-integration/runtime/runtime_policy.py", line 182, in required_catalogs
+    strings = json.loads(source.read_bytes())["strings"]
+                         ^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings'
+
+======================================================================
+ERROR: test_raw_evidence_alias_refused_even_with_matching_bytes (__main__.LocalCompleteReleaseControls.test_raw_evidence_alias_refused_even_with_matching_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Scripts/CI/test-runtime27-local-release.py", line 86, in setUp
+    control.result = control.fixture()
+                     ^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 84, in fixture
+    for index, (name, contract) in enumerate(policy.required_catalogs(self.repo).items()):
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Tests/HQ/system-integration/runtime/runtime_policy.py", line 182, in required_catalogs
+    strings = json.loads(source.read_bytes())["strings"]
+                         ^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings'
+
+======================================================================
+ERROR: test_sdk_source_drift_still_refused_by_original_guard (__main__.LocalCompleteReleaseControls.test_sdk_source_drift_still_refused_by_original_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Scripts/CI/test-runtime27-local-release.py", line 86, in setUp
+    control.result = control.fixture()
+                     ^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 84, in fixture
+    for index, (name, contract) in enumerate(policy.required_catalogs(self.repo).items()):
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Tests/HQ/system-integration/runtime/runtime_policy.py", line 182, in required_catalogs
+    strings = json.loads(source.read_bytes())["strings"]
+                         ^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings'
+
+======================================================================
+ERROR: test_sealed_binary_and_raw_artifact_tampering_refuse (__main__.LocalCompleteReleaseControls.test_sealed_binary_and_raw_artifact_tampering_refuse)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Scripts/CI/test-runtime27-local-release.py", line 86, in setUp
+    control.result = control.fixture()
+                     ^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 84, in fixture
+    for index, (name, contract) in enumerate(policy.required_catalogs(self.repo).items()):
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Tests/HQ/system-integration/runtime/runtime_policy.py", line 182, in required_catalogs
+    strings = json.loads(source.read_bytes())["strings"]
+                         ^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings'
+
+======================================================================
+ERROR: test_skipped_original_case_never_seals (__main__.LocalCompleteReleaseControls.test_skipped_original_case_never_seals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Scripts/CI/test-runtime27-local-release.py", line 86, in setUp
+    control.result = control.fixture()
+                     ^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 84, in fixture
+    for index, (name, contract) in enumerate(policy.required_catalogs(self.repo).items()):
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Tests/HQ/system-integration/runtime/runtime_policy.py", line 182, in required_catalogs
+    strings = json.loads(source.read_bytes())["strings"]
+                         ^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings'
+
+======================================================================
+ERROR: test_stale_and_future_completed_receipts_refuse (__main__.LocalCompleteReleaseControls.test_stale_and_future_completed_receipts_refuse)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Scripts/CI/test-runtime27-local-release.py", line 86, in setUp
+    control.result = control.fixture()
+                     ^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 84, in fixture
+    for index, (name, contract) in enumerate(policy.required_catalogs(self.repo).items()):
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Tests/HQ/system-integration/runtime/runtime_policy.py", line 182, in required_catalogs
+    strings = json.loads(source.read_bytes())["strings"]
+                         ^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings'
+
+======================================================================
+ERROR: test_unknown_binary_configuration_never_seals (__main__.LocalCompleteReleaseControls.test_unknown_binary_configuration_never_seals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Scripts/CI/test-runtime27-local-release.py", line 86, in setUp
+    control.result = control.fixture()
+                     ^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 84, in fixture
+    for index, (name, contract) in enumerate(policy.required_catalogs(self.repo).items()):
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Tests/HQ/system-integration/runtime/runtime_policy.py", line 182, in required_catalogs
+    strings = json.loads(source.read_bytes())["strings"]
+                         ^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings'
+
+======================================================================
+ERROR: test_wrong_original_os_and_device_never_seals (__main__.LocalCompleteReleaseControls.test_wrong_original_os_and_device_never_seals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Scripts/CI/test-runtime27-local-release.py", line 86, in setUp
+    control.result = control.fixture()
+                     ^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Tests/HQ/system-integration/runtime/test_runtime_policy.py", line 84, in fixture
+    for index, (name, contract) in enumerate(policy.required_catalogs(self.repo).items()):
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Tests/HQ/system-integration/runtime/runtime_policy.py", line 182, in required_catalogs
+    strings = json.loads(source.read_bytes())["strings"]
+                         ^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings'
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.453s
+
+FAILED (errors=23)

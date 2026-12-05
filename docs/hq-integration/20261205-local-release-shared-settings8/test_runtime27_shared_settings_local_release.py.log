@@ -1,0 +1,15 @@
+test_bundle_or_context_change_during_real_execution_boundary_refuses (__main__.LocalSharedSettingsControls.test_bundle_or_context_change_during_real_execution_boundary_refuses) ... ok
+test_context_source_native_bundle_and_xctestrun_mismatch_refuse (__main__.LocalSharedSettingsControls.test_context_source_native_bundle_and_xctestrun_mismatch_refuse) ... ok
+test_exact8_zero_skip_raw_results_and_same_device_are_mandatory (__main__.LocalSharedSettingsControls.test_exact8_zero_skip_raw_results_and_same_device_are_mandatory) ... ok
+test_full_fixture_keeps_shared8_separate_from_ui_and_signed_keychain (__main__.LocalSharedSettingsControls.test_full_fixture_keeps_shared8_separate_from_ui_and_signed_keychain) ... ok
+test_local_flag_is_explicit_and_preserves_old_standalone_requirements (__main__.LocalSharedSettingsControls.test_local_flag_is_explicit_and_preserves_old_standalone_requirements) ... ok
+test_missing_flag_receipt_or_current_bundle_cannot_qualify (__main__.LocalSharedSettingsControls.test_missing_flag_receipt_or_current_bundle_cannot_qualify) ... ok
+test_only_local_driver_selects_supplement (__main__.LocalSharedSettingsControls.test_only_local_driver_selects_supplement) ... ok
+test_original_menu_or_oracle_cannot_belong_to_another_device (__main__.LocalSharedSettingsControls.test_original_menu_or_oracle_cannot_belong_to_another_device) ... ok
+test_success_looking_receipt_cannot_mask_changed_raw_log (__main__.LocalSharedSettingsControls.test_success_looking_receipt_cannot_mask_changed_raw_log) ... ok
+test_supplement_calls_original_test_without_build_or_second_device (__main__.LocalSharedSettingsControls.test_supplement_calls_original_test_without_build_or_second_device) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.815s
+
+OK

@@ -1,0 +1,268 @@
+{
+  "candidate": "93f21d647c6529fef0a1d8e67c1e2d1586eb11bd",
+  "comparisons": {
+    "sharedSettingsIntake": [
+      {
+        "currentSHA256": "236389467fd10012541f794b3c93339f3078c9d7474aa9bc0886bc64a5734d18",
+        "exact": false,
+        "expectedSHA256": "c8e55f23912ff90112786611ad37595299e76e4b97005ed1daa121e493742b62",
+        "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift"
+      },
+      {
+        "currentSHA256": "766d31a39c7d44845d165a84ed97cd717ebeb0b55663dc358beb01dd139ef012",
+        "exact": true,
+        "expectedSHA256": "766d31a39c7d44845d165a84ed97cd717ebeb0b55663dc358beb01dd139ef012",
+        "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinSharedAccountConnection.swift"
+      },
+      {
+        "currentSHA256": "e6dd76b9187dd7e8c984574037c57d024314e38cd340e4ad63646bbb513a6d3e",
+        "exact": true,
+        "expectedSHA256": "e6dd76b9187dd7e8c984574037c57d024314e38cd340e4ad63646bbb513a6d3e",
+        "path": "Source/ChavrusaText/HanlinHostAdapter/ITorahSharedAccounts.xcstrings"
+      },
+      {
+        "currentSHA256": "6fc89b4cc47d5721ef3722b964e08d48c353dd8228be9f0f6b6cd8ceb9b01954",
+        "exact": true,
+        "expectedSHA256": "6fc89b4cc47d5721ef3722b964e08d48c353dd8228be9f0f6b6cd8ceb9b01954",
+        "path": "Maktabah-iOSNativeTests/OtzariaHanlinSharedAccountConnectionTests.swift"
+      },
+      {
+        "currentSHA256": "1c2949b379d5e52eaa84121ecb4cf04bfbc6797e51147d4b68917085f84de166",
+        "exact": true,
+        "expectedSHA256": "1c2949b379d5e52eaa84121ecb4cf04bfbc6797e51147d4b68917085f84de166",
+        "path": "Source/ChavrusaText-iOS.entitlements"
+      },
+      {
+        "currentSHA256": "060aa17f552f77d1893aeb7f1c5e6b04c08b748debb283a7416c8f57f43a5d9c",
+        "exact": true,
+        "expectedSHA256": "060aa17f552f77d1893aeb7f1c5e6b04c08b748debb283a7416c8f57f43a5d9c",
+        "path": "Source/iOS-Info.plist"
+      }
+    ],
+    "signing18": [
+      {
+        "currentSHA256": "46406765fa018b0c9c0e22d083a00d8363b0e1bf9bc744274339a275a41b6036",
+        "exact": false,
+        "expectedSHA256": "19fee761d4bd5cf69497057a69583f02ed6b130e34c075c8dcd306c2fede9651",
+        "path": ".github/workflows/ios-testflight.yml"
+      },
+      {
+        "currentSHA256": "df9cf4d21d049b4f129d65913bd774c43d7d31a7d3dd29cb9d5fd40b8dda067f",
+        "exact": true,
+        "expectedSHA256": "df9cf4d21d049b4f129d65913bd774c43d7d31a7d3dd29cb9d5fd40b8dda067f",
+        "path": "Scripts/CI/app-store-connect-provisioning.py"
+      },
+      {
+        "currentSHA256": "4a8517f6e8f5707095bc40343eea568900cb96083a0ca813993a3d9c1f068c14",
+        "exact": true,
+        "expectedSHA256": "4a8517f6e8f5707095bc40343eea568900cb96083a0ca813993a3d9c1f068c14",
+        "path": "Scripts/CI/system-extension-signing.py"
+      },
+      {
+        "currentSHA256": "ab745f6ef207a0d062300c9a9c6bbaf3bc87fc8613bf8f49d8c60248cd0492c5",
+        "exact": true,
+        "expectedSHA256": "ab745f6ef207a0d062300c9a9c6bbaf3bc87fc8613bf8f49d8c60248cd0492c5",
+        "path": "Scripts/CI/system_signing_policy.py"
+      },
+      {
+        "currentSHA256": "2353fd62472ebd26227442418fbde4721724e33e1b51f74128726dee13a5b8a0",
+        "exact": true,
+        "expectedSHA256": "2353fd62472ebd26227442418fbde4721724e33e1b51f74128726dee13a5b8a0",
+        "path": "Tests/HQ/system-integration/signing/OWNERSHIP-AND-VALIDATION.md"
+      },
+      {
+        "currentSHA256": "3137aa08d9e6f425639989df3868812e3e85d75d17ebfb43f99acb1b4c852880",
+        "exact": true,
+        "expectedSHA256": "3137aa08d9e6f425639989df3868812e3e85d75d17ebfb43f99acb1b4c852880",
+        "path": "Tests/HQ/system-integration/signing/README.md"
+      },
+      {
+        "currentSHA256": "630e541d4e63f4b0dccc92528821f543faf1aeb9f30f3199be1b75703eba6a9c",
+        "exact": true,
+        "expectedSHA256": "630e541d4e63f4b0dccc92528821f543faf1aeb9f30f3199be1b75703eba6a9c",
+        "path": "Tests/HQ/system-integration/signing/test_signing_policy.py"
+      },
+      {
+        "currentSHA256": "0e98c691bff642e0b119cea95285bb3fa92d825275b2efc4efb80059344a5c72",
+        "exact": false,
+        "expectedSHA256": "78db84830841b5248e6aa28eb46aee7cb727dbe8c021c6559652d15919792cf2",
+        "path": "Source/ChavrusaText/SystemIntegration/Targets/targets.json"
+      },
+      {
+        "currentSHA256": "12e8abd8c0cd7b8412775f6c97e8b8324526a496cefdc9ff37904e719de8720f",
+        "exact": true,
+        "expectedSHA256": "12e8abd8c0cd7b8412775f6c97e8b8324526a496cefdc9ff37904e719de8720f",
+        "path": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements"
+      },
+      {
+        "currentSHA256": "d1a0698cbf8eaba8f69d994f130274f5f07ecccab4415d8266f225492dcbe25a",
+        "exact": true,
+        "expectedSHA256": "d1a0698cbf8eaba8f69d994f130274f5f07ecccab4415d8266f225492dcbe25a",
+        "path": "Scripts/CI/verify-ios-signing-entitlements.py"
+      }
+    ],
+    "system25SDK": [
+      {
+        "currentSHA256": "7d92066ce4ec3f38b0ff0042ca43a736f5eae21ce7339666e418ed8df0827424",
+        "exact": true,
+        "expectedSHA256": "7d92066ce4ec3f38b0ff0042ca43a736f5eae21ce7339666e418ed8df0827424",
+        "path": "Maktabah-iOSUITests/MaktabahUITestBase.swift"
+      },
+      {
+        "currentSHA256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+        "exact": true,
+        "expectedSHA256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+        "path": "Source/LibraryBackend/LibraryBackendModels.swift"
+      },
+      {
+        "currentSHA256": "735480077488a64d89e6bec8559e8dfc550a31a1769dccd0bb7a088418e27811",
+        "exact": false,
+        "expectedSHA256": "9f868cd239d358d66905129738057433f761a16e3a097b7857e3d49803de0410",
+        "path": "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift"
+      },
+      {
+        "currentSHA256": "e44455b0f89d7b4a3973bd4ccb85c97ba721e7d247d9891a38d5e08104b3d8d2",
+        "exact": false,
+        "expectedSHA256": "aa83f68b047c46752545fb89e2f1846f87f12ce0f6f5951a89bae83f1a2c583a",
+        "path": "Maktabah-iOSUITests/SystemIntegrationIntentAcceptanceTests.swift"
+      },
+      {
+        "currentSHA256": "7bb865d5308c127227d7e7e2282a8d1e6ecf1e3aa39938597af993b36f6302ea",
+        "exact": true,
+        "expectedSHA256": "7bb865d5308c127227d7e7e2282a8d1e6ecf1e3aa39938597af993b36f6302ea",
+        "path": "Maktabah-iOSUITests/SystemIntegrationOriginalStore.swift"
+      },
+      {
+        "currentSHA256": "fe93c43871c5bc51c81039c19b56b7d0c2ce5d82f1198b6c4ca1c03e356dcb32",
+        "exact": false,
+        "expectedSHA256": "3bae73a93321d19fcdc58ba6f30d448bbf21c8cee6e6614f563c724e39ece818",
+        "path": "Maktabah-iOSUITests/SystemIntegrationRuntimeSupport.swift"
+      },
+      {
+        "currentSHA256": "01a63b31058d74dbf8892d6963f7c083850390b4e97679e174e7e3572415bbd3",
+        "exact": true,
+        "expectedSHA256": "01a63b31058d74dbf8892d6963f7c083850390b4e97679e174e7e3572415bbd3",
+        "path": "Maktabah-iOSUITests/SystemIntegrationShareAcceptanceTests.swift"
+      },
+      {
+        "currentSHA256": "e67e480ba213f4bbddedf14ec4073e4ed826cd1e0c65da3d635e05383fd1abd0",
+        "exact": false,
+        "expectedSHA256": "716f0bbd82eb6c60ff7d1b60180acd41f668903548d26b9270df4b156f1179a9",
+        "path": "Maktabah-iOSUITests/SystemIntegrationSpotlightAcceptanceTests.swift"
+      },
+      {
+        "currentSHA256": "0d5e0b498d87361425d14459def6cfb3c04c5d8e272b58b1df6b93186ec4b760",
+        "exact": false,
+        "expectedSHA256": "226d7dc22ee591ca85440036bcedf807644b7c2fa0adb4806932d852c360e1cf",
+        "path": "Maktabah-iOSNativeTests/SystemIntegrationRuntimeInputTests.swift"
+      }
+    ],
+    "system25Source": [
+      {
+        "currentSHA256": "0d5e0b498d87361425d14459def6cfb3c04c5d8e272b58b1df6b93186ec4b760",
+        "exact": false,
+        "expectedSHA256": "226d7dc22ee591ca85440036bcedf807644b7c2fa0adb4806932d852c360e1cf",
+        "path": "Maktabah-iOSNativeTests/SystemIntegrationRuntimeInputTests.swift"
+      },
+      {
+        "currentSHA256": "e44455b0f89d7b4a3973bd4ccb85c97ba721e7d247d9891a38d5e08104b3d8d2",
+        "exact": false,
+        "expectedSHA256": "aa83f68b047c46752545fb89e2f1846f87f12ce0f6f5951a89bae83f1a2c583a",
+        "path": "Maktabah-iOSUITests/SystemIntegrationIntentAcceptanceTests.swift"
+      },
+      {
+        "currentSHA256": "fe93c43871c5bc51c81039c19b56b7d0c2ce5d82f1198b6c4ca1c03e356dcb32",
+        "exact": false,
+        "expectedSHA256": "3bae73a93321d19fcdc58ba6f30d448bbf21c8cee6e6614f563c724e39ece818",
+        "path": "Maktabah-iOSUITests/SystemIntegrationRuntimeSupport.swift"
+      },
+      {
+        "currentSHA256": "01a63b31058d74dbf8892d6963f7c083850390b4e97679e174e7e3572415bbd3",
+        "exact": true,
+        "expectedSHA256": "01a63b31058d74dbf8892d6963f7c083850390b4e97679e174e7e3572415bbd3",
+        "path": "Maktabah-iOSUITests/SystemIntegrationShareAcceptanceTests.swift"
+      },
+      {
+        "currentSHA256": "e67e480ba213f4bbddedf14ec4073e4ed826cd1e0c65da3d635e05383fd1abd0",
+        "exact": false,
+        "expectedSHA256": "716f0bbd82eb6c60ff7d1b60180acd41f668903548d26b9270df4b156f1179a9",
+        "path": "Maktabah-iOSUITests/SystemIntegrationSpotlightAcceptanceTests.swift"
+      },
+      {
+        "currentSHA256": "e92b68a429fc25d88fee4963c72c603b51656c392b3c674614e7c5b2e1808185",
+        "exact": true,
+        "expectedSHA256": "e92b68a429fc25d88fee4963c72c603b51656c392b3c674614e7c5b2e1808185",
+        "path": "Tests/HQ/system-integration/runtime/runtime_policy.py"
+      },
+      {
+        "currentSHA256": "10a2b2bfea1885747464cb907975cdcb74680b3abe44a81611a1039697512589",
+        "exact": true,
+        "expectedSHA256": "10a2b2bfea1885747464cb907975cdcb74680b3abe44a81611a1039697512589",
+        "path": "Tests/HQ/system-integration/runtime/run_phase.py"
+      },
+      {
+        "currentSHA256": "c4d836e45baf18dff3eda049e982a34610d6aed0a709e138942e651fb722ce27",
+        "exact": true,
+        "expectedSHA256": "c4d836e45baf18dff3eda049e982a34610d6aed0a709e138942e651fb722ce27",
+        "path": "Tests/HQ/system-integration/runtime/test_runtime_policy.py"
+      },
+      {
+        "currentSHA256": "2666d76ab7eca2a69a2e716f50baf3601a2f1083416fc62f71d8a3dc49220b75",
+        "exact": false,
+        "expectedSHA256": "2184b4e371864743aa45a8ccf184d44fc027ccd75abc752ae0482f673f4a8f9f",
+        "path": "Tests/HQ/system-integration/runtime/foreign_host.py"
+      },
+      {
+        "currentSHA256": "607d0110a996f376637b6cdfeda302451c237ab3a07d53e58a3f2b7957c57672",
+        "exact": true,
+        "expectedSHA256": "607d0110a996f376637b6cdfeda302451c237ab3a07d53e58a3f2b7957c57672",
+        "path": "Tests/HQ/system-integration/runtime/prepare_runtime_input.py"
+      },
+      {
+        "currentSHA256": "c0a05449ef0f71aacad58b0c6ef3563e084e0b9e22d9a6d36692c911ebb9fbf6",
+        "exact": true,
+        "expectedSHA256": "c0a05449ef0f71aacad58b0c6ef3563e084e0b9e22d9a6d36692c911ebb9fbf6",
+        "path": "Tests/HQ/system-integration/runtime/selected-methods.json"
+      },
+      {
+        "currentSHA256": "62940ded85bd6d2d99df8fb47873a1a480e1e08ff34d5143dec31a7cdcf114bc",
+        "exact": true,
+        "expectedSHA256": "62940ded85bd6d2d99df8fb47873a1a480e1e08ff34d5143dec31a7cdcf114bc",
+        "path": "Tests/HQ/system-integration/runtime/README.md"
+      },
+      {
+        "currentSHA256": "f8f405b277520a1e94f0060755172d08f250b3dac2af1fceed56b94c6b51f33a",
+        "exact": true,
+        "expectedSHA256": "f8f405b277520a1e94f0060755172d08f250b3dac2af1fceed56b94c6b51f33a",
+        "path": "Tests/HQ/system-integration/runtime/WORK_LOG.md"
+      },
+      {
+        "currentSHA256": "e2e174d0e36e7b244b462445b2618a4129d4aa3052b9732b90afa182fff6901f",
+        "exact": true,
+        "expectedSHA256": "e2e174d0e36e7b244b462445b2618a4129d4aa3052b9732b90afa182fff6901f",
+        "path": "Tests/HQ/system-integration/runtime/PHASE_GATE_OWNERSHIP.md"
+      },
+      {
+        "currentSHA256": "692c5b3ce536663835fcaf73a94cf2a2927b08d94a13bd0ed3c7dc2831108a36",
+        "exact": false,
+        "expectedSHA256": "614db5f0f46d3644c1f6657657f726a74b5c92b407f3bc89fd38f776d0993d30",
+        "path": "Scripts/CI/run-faithful-production-release.py"
+      },
+      {
+        "currentSHA256": "f02645ad9393a96aaa3feb11822f7e8aaea16b19a2fc914f4cfee8131112a353",
+        "exact": false,
+        "expectedSHA256": "ac6b2176aee07c2b1ba0713e9bc590deeb8536c5fb5dbb8e77253912a485008e",
+        "path": "Scripts/CI/verify-runtime27-release-gate.py"
+      },
+      {
+        "currentSHA256": "2d7e7bd0ea0cab00dc1c943d1d3830f555201572c9f8748ad2656228e6ebc59f",
+        "exact": false,
+        "expectedSHA256": "f383022851eeb56d9ca79b473dd0543cd7c7f37f336476649c030c9c85c30110",
+        "path": "Scripts/CI/runtime27-release-stages.py"
+      }
+    ]
+  },
+  "readOnlyGitObjects": true,
+  "scope": "IMMUTABLE SOURCE AUDIT; NO NATIVE OR SIGNING ACCEPTANCE",
+  "reviewedAt": "2026-12-05T21:31:00.776139+00:00"
+}

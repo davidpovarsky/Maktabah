@@ -517,6 +517,13 @@ def local_checked_inputs(root, context):
                                           "local_context": local_record(root, LOCAL_CONTEXT_PATH)}
             and hosted.get("native_ui_acceptance") is False and hosted.get("full_release_acceptance") is False,
             "The original hosted predecessor did not complete in this exact local execution")
+    shared_settings = local_module(root, "runtime27-hosted-source-inputs.py")["verify_local_release_shared_settings"](
+        root, hosted["context"])
+    require(shared_settings.get("executed_total") == 8
+            and shared_settings.get("source_sha") == identity["checkout_sha"]
+            and shared_settings.get("native_ui_acceptance") is False
+            and shared_settings.get("signed_keychain_acceptance") is False,
+            "The local Release must execute its separate original SharedSettings8")
     manifest_path = local_file(root, "Scripts/CI/runtime27-release-manifest.json")
     manifest = json.loads(manifest_path.read_text())
     dependencies = candidate_dependency_requirements()
@@ -527,7 +534,7 @@ def local_checked_inputs(root, context):
             and checked["separate_oracle_executed"] == sum(len(row.get("required_oracle_cases", []))
                                                          for row in manifest["configurations"]),
             "Local Release must execute every original UI case and separate oracle")
-    return result, manifest, dependencies, checked
+    return result, manifest, dependencies, {**checked, "shared_settings": shared_settings}
 
 
 def local_actual_source_check(root, context):

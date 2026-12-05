@@ -88,7 +88,16 @@ class LocalCompleteReleaseControls(unittest.TestCase):
         self.globals = gate["seal_local_release"].__globals__
         native_boundary = patch.dict(self.globals, {
             "local_identity": lambda *args: copy.deepcopy(self.identity),
-            "local_module": lambda root, name: runpy.run_path(str(ROOT / "Scripts/CI" / name)),
+            # The dedicated SharedSettings source/custody tests exercise its
+            # real verifier. This existing synthetic 136+2/R5 fixture keeps its
+            # explicit native boundary double; it grants no native acceptance.
+            "local_module": lambda root, name: (
+                {"verify_local_release_shared_settings": lambda root, context: {
+                    "executed_total": 8, "source_sha": context["checkout_sha"],
+                    "native_ui_acceptance": False, "signed_keychain_acceptance": False,
+                    "fixture_scope": SCOPE}}
+                if name == "runtime27-hosted-source-inputs.py" else
+                runpy.run_path(str(ROOT / "Scripts/CI" / name))),
             "candidate_dependency_requirements": lambda: copy.deepcopy(self.dependencies),
             "verify_prepared_inputs": lambda path: {"status": "RELEASE_UI_INPUTS_PASS", "fixture_scope": SCOPE},
         })
@@ -179,6 +188,8 @@ class LocalCompleteReleaseControls(unittest.TestCase):
         self.assertEqual(checked["separate_oracle_executed"], 2)
         self.assertEqual(checked["system_surfaces"]["additional_ui_executed"], 29)
         self.assertEqual(checked["provenance_kind"], "LOCAL_MAC_COMPLETE_RELEASE")
+        self.assertEqual(checked["shared_settings"]["executed_total"], 8)
+        self.assertFalse(checked["shared_settings"]["signed_keychain_acceptance"])
 
     def test_partial_five_configuration_matrix_never_seals(self):
         self.alter("build/artifacts/runtime27/result.json", lambda d: d["configurations"].pop())
