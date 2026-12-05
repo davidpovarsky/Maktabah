@@ -1,0 +1,19 @@
+test_application_selector_cannot_be_silently_ignored_in_legacy_mode (__main__.ApplicationContractSelectionTests.test_application_selector_cannot_be_silently_ignored_in_legacy_mode) ... ok
+test_committed_graph_contract_bytes_are_mandatory (__main__.ApplicationContractSelectionTests.test_committed_graph_contract_bytes_are_mandatory) ... ok
+test_conflicting_graph_operations_refuse_before_contract_or_execution (__main__.ApplicationContractSelectionTests.test_conflicting_graph_operations_refuse_before_contract_or_execution) ... ok
+test_default_contract_reader_preserves_actual_original_22_input_contract (__main__.ApplicationContractSelectionTests.test_default_contract_reader_preserves_actual_original_22_input_contract) ... ok
+test_explicit_selector_is_forwarded_only_in_application_mode (__main__.ApplicationContractSelectionTests.test_explicit_selector_is_forwarded_only_in_application_mode) ... ok
+test_legacy_contract_cannot_be_relabelled_as_a_current_graph (__main__.ApplicationContractSelectionTests.test_legacy_contract_cannot_be_relabelled_as_a_current_graph) ... ok
+test_sdk15_committed_bytes_and_exclusive_operations_remain_mandatory (__main__.ApplicationContractSelectionTests.test_sdk15_committed_bytes_and_exclusive_operations_remain_mandatory) ... ok
+test_sdk15_does_not_relabel_old_fourteen_product_contract (__main__.ApplicationContractSelectionTests.test_sdk15_does_not_relabel_old_fourteen_product_contract) ... ok
+test_sdk15_genuine_metadata_preserves_strict_graph_and_original_source (__main__.ApplicationContractSelectionTests.test_sdk15_genuine_metadata_preserves_strict_graph_and_original_source) ... ok
+test_sdk15_pending_native_publication_blocks_every_admission_mode (__main__.ApplicationContractSelectionTests.test_sdk15_pending_native_publication_blocks_every_admission_mode) ... ok
+test_unbound_graph_contract_cannot_fall_back_or_reach_original (__main__.ApplicationContractSelectionTests.test_unbound_graph_contract_cannot_fall_back_or_reach_original) ... ok
+test_unknown_api_contract_is_rejected_without_fallback (__main__.ApplicationContractSelectionTests.test_unknown_api_contract_is_rejected_without_fallback) ... ok
+test_explicit_source_cache_cli_is_only_an_application_install_option (__main__.LegacyEntrypointTests.test_explicit_source_cache_cli_is_only_an_application_install_option) ... ok
+test_legacy_verify_and_initialize_callables_stay_on_original_route (__main__.LegacyEntrypointTests.test_legacy_verify_and_initialize_callables_stay_on_original_route) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.489s
+
+OK

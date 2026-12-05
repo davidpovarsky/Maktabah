@@ -724,7 +724,7 @@ class ApplicationContractSelectionTests(unittest.TestCase):
     def test_explicit_selector_is_forwarded_only_in_application_mode(self):
         preparer = self.preparer()
         root = self.host()
-        for selection in ("source-v1", "package-graph-v1"):
+        for selection in ("source-v1", "package-graph-v1", "package-graph-sdk15-v1"):
             for option in ("--verify-only", "--contract-only"):
                 with self.subTest(selection=selection, option=option):
                     output = root / (selection + option + ".json")
@@ -746,7 +746,7 @@ class ApplicationContractSelectionTests(unittest.TestCase):
     def test_application_selector_cannot_be_silently_ignored_in_legacy_mode(self):
         preparer = self.preparer()
         root = self.host()
-        for selection in ("source-v1", "package-graph-v1"):
+        for selection in ("source-v1", "package-graph-v1", "package-graph-sdk15-v1"):
             for mode in ([], ["--mode", "packages-v1"]):
                 with self.subTest(selection=selection, mode=mode):
                     output = root / ("refused-" + selection + str(len(mode)) + ".json")
@@ -762,6 +762,72 @@ class ApplicationContractSelectionTests(unittest.TestCase):
                     initialize.assert_not_called()
                     verify.assert_not_called()
                     self.assertFalse(output.exists())
+
+    def test_sdk15_pending_native_publication_blocks_every_admission_mode(self):
+        root = self.host()
+        body = (HERE / "hanlin-application-sdk15.inputs.json").read_bytes()
+        value = json.loads(body)
+        self.assertEqual(value["bindingStatus"], "PENDING_ORIGINAL_PUBLISHED_NATIVE_COHORT")
+        write(root, app.SDK15_GRAPH_CONTRACT, body)
+        command(root, "add", ".")
+        commit(root)
+        for options in ({"check": True}, {"contract_only": True}, {}):
+            with self.subTest(options=options), \
+                    patch.object(app, "read_contract", side_effect=AssertionError("no old source fallback")), \
+                    patch.object(app, "verify_source", side_effect=AssertionError("publication still pending")), \
+                    patch.object(app, "invoke_original", side_effect=AssertionError("no install before binding")):
+                with self.assertRaisesRegex(ValueError, "unbound"):
+                    app.prepare_application(root, value["revision"],
+                        application_contract="package-graph-sdk15-v1", **options)
+
+    def test_sdk15_committed_bytes_and_exclusive_operations_remain_mandatory(self):
+        root = self.host()
+        body = (HERE / "hanlin-application-sdk15.inputs.json").read_bytes()
+        path = write(root, app.SDK15_GRAPH_CONTRACT, body)
+        command(root, "add", ".")
+        commit(root)
+        path.write_bytes(body + b"\n")
+        with self.assertRaisesRegex(ValueError, "committed host input"):
+            app.selected_application_contract(root, "package-graph-sdk15-v1")
+        with patch.object(app, "selected_application_contract",
+                          side_effect=AssertionError("no downgraded contract-only check")):
+            with self.assertRaisesRegex(ValueError, "mutually exclusive"):
+                app.prepare_application(root, "a" * 40, check=True, contract_only=True,
+                    application_contract="package-graph-sdk15-v1")
+
+    def test_sdk15_does_not_relabel_old_fourteen_product_contract(self):
+        root = self.host()
+        body = (HERE / "hanlin-application-package-graph.inputs.json").read_bytes()
+        write(root, app.SDK15_GRAPH_CONTRACT, body)
+        command(root, "add", ".")
+        commit(root)
+        with self.assertRaisesRegex(ValueError, "source or acceptance scope"):
+            app.selected_application_contract(root, "package-graph-sdk15-v1")
+
+    def test_sdk15_genuine_metadata_preserves_strict_graph_and_original_source(self):
+        # Constructed binding flag only: metadata admission is exercised here.
+        # The shipped candidate remains pending and no native install is claimed.
+        root = self.host()
+        value = json.loads((HERE / "hanlin-application-sdk15.inputs.json").read_bytes())
+        value["bindingStatus"] = "BOUND_ORIGINAL_GRAPH"
+        write(root, app.SDK15_GRAPH_CONTRACT, json.dumps(value))
+        command(root, "add", ".")
+        commit(root)
+        with patch.object(app, "invoke_original", side_effect=AssertionError("metadata only")):
+            qualified, _ = app.selected_application_contract(root, "package-graph-sdk15-v1")
+            proof = app.verify_source(Path(os.environ["HANLIN_SDK15_TEST_SOURCE"]), qualified)
+        self.assertEqual(proof["revision"], value["revision"])
+        self.assertEqual(qualified["products"], list(app.SDK15_PRODUCTS))
+        self.assertEqual(len(qualified["products"]), 15)
+        self.assertIn("HanlinScriptExtensions", qualified["products"])
+        graph = qualified["profileQualification"]["packageGraphQualification"]["graph"]
+        self.assertEqual(len(graph["targetOwners"]), 87)
+        self.assertEqual(len(graph["binaryTargets"]), 23)
+        self.assertEqual(len(graph["filesystemPackages"]), 4)
+        self.assertEqual(qualified["applicationSourceCount"], 643)
+        self.assertEqual(qualified["profileQualification"]["targetCount"], 82)
+        self.assertFalse(qualified["runtimeAcceptance"])
+
 
 
 class PackageGraphSourceTests(unittest.TestCase):

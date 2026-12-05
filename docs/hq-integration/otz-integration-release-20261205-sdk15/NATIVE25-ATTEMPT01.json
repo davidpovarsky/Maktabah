@@ -1,0 +1,45 @@
+{
+  "started": "2026-12-05T17:52:46.866060+00:00",
+  "scope": "Original production_runtimes25 on actual Xcode27.0/iOS27.0; PREPARED producer restoration, no published consumer installation.",
+  "sourceRevision": "3aeb0fd6fbe13fe101665626a38efb8191318c16",
+  "status": "ORIGINAL_RUNNER_TERMINAL",
+  "originalRunnerSHA256": "f2988fc3e79e05798d8747cd552d97d567de43f57535d2e28c1515f9e1e9b79c",
+  "resourceWrapperSHA256": "64b6d832300fb653e516b52d481c614faa3cc345fb456ab51891f6b7dd2c38bc",
+  "restorationReceiptSHA256": "12f22d865ed4b89ee22663b8a8dfdba023e75795769bc21ed296fb32146b112a",
+  "actualSDK": "27.0",
+  "actualRuntime": {
+    "identifier": "com.apple.CoreSimulator.SimRuntime.iOS-27-0",
+    "version": "27.0",
+    "buildversion": "24A434",
+    "supportedArchitectures": [
+      "arm64"
+    ]
+  },
+  "exit": 1,
+  "originalAcceptance": {
+    "status": "BUILD_FAILED",
+    "ui": "NOT_RUN",
+    "storage_boundary": "NOT_RUN",
+    "test_scope": "production_runtimes",
+    "selectors": [
+      "HanlinMiniAppsTests/CrossAppInvocationTests",
+      "HanlinMiniAppsUITests/MiniAppsCrossAppPreferencesUITests",
+      "HanlinMiniAppsUITests/MiniAppsPreferencesInteractionUITests/testNativeFavoriteDragRemovalAndVisibilityPersistAfterColdRelaunch",
+      "HanlinMiniAppsUITests/MiniAppsExternalModalLifetimeUITests",
+      "HanlinMiniAppsTests/NativeScriptWindowOwnershipTests",
+      "HanlinMiniAppsTests/NativeScriptHostServicesLifetimeTests",
+      "HanlinMiniAppsUITests/MiniAppsNativeScriptWindowUITests",
+      "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneNativeScriptUsesRealRuntimesAndSurvivesRelaunch",
+      "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoRendersNativeControlsAndRunsReactEvents",
+      "HanlinMiniAppsUITests/MiniAppsNativeScriptPackageWindowUITests"
+    ],
+    "simulator": "3881A338-FF6A-4C49-826B-11F48B2832E7",
+    "architecture": "arm64",
+    "error": "xcodebuild exit 65; see build.log",
+    "duration_seconds": 454.7517192363739
+  },
+  "finished": "2026-12-05T18:00:35.037538+00:00",
+  "rawReceiptSHA256": "61024cad77ab952a33a11327d737f298da4a6a30b922e169484abe16cb01ed64",
+  "buildLogSHA256": "77399f0e13998953307cead581fd30704a727a9ebfb8000ca8e421d2c66aaf2f",
+  "diagnosis": "Actual ExpoAsset/ExpoUI Swift binary modules reject Xcode27.0 SDK; SDK mismatch. Native25 cases NOT_RUN; no publisher result or full application acceptance."
+}

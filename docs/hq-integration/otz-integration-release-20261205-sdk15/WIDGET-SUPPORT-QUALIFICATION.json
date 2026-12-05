@@ -1,0 +1,18 @@
+{
+  "archiveBytes": 40469,
+  "archiveSHA256": "38cb9a54ef21b4d488650072820a21a0ea8313fc7fdabcba0aa819b6573bdfa9",
+  "filesSHA256": {
+    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/ExpoWidgets.bundle": "6ec4f91b442f8c387f2ea339f503b5a39082878811806cb58179236d06323aed",
+    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/ExpoWidgetsLayoutRegistry.json": "71c9d33ca106b100af05bbb627934736fc082bfcf2bb33c412ead9eb0c5840b5",
+    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/Info.plist": "06a9c2c6630712a6761042823033448a59a6242cf6e93ddd57edabad88ff724b",
+    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/README.txt": "ecab392c89bea2ecf2153f046c9107dec788736ed800907c2c51ab353a5d4a06",
+    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/original-runtime-receipt.json": "7d5519c036d4bf4e354cb7419f7f15fcece3610bd10acd1fa414201aa99c8b60"
+  },
+  "provenance": "Original published widget record in source3aeb c43 catalog is byte-identical in authenticated artifact15812850452. The five payload hashes were freshly read from that checksum-verified archive. This is one support record, not publication of changed prepared20.",
+  "publishedArchiveURL": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-daa3e80bc593c49502bf9a3bddce895e34b9a4abccb14d1182895f9b270c490d/HanlinExpoWidgetRuntimeSupport.zip",
+  "publishedCatalogSHA256": "c43be9d4b0558cac48e460243a696d06edd60c26a6ba427188528ecaa2ea591b",
+  "sourceRevision": "3aeb0fd6fbe13fe101665626a38efb8191318c16",
+  "sourceTree": "291cac54235cbf4bd54efa231f1f2978935f917a",
+  "status": "QUALIFIED_ORIGINAL_PUBLISHED_SUPPORT",
+  "target": "HanlinExpoWidgetRuntimeSupport"
+}
