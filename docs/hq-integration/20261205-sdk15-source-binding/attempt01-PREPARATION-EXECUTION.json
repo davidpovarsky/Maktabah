@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "/opt/homebrew/bin/python3.12",
+    "Scripts/CI/prepare-system-phase-source.py",
+    "--root",
+    "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer",
+    "--review",
+    "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/selected15-source-binding/REVIEW.json",
+    "--review-sha256",
+    "0c1c730de8c81c124b3832547d53520b6c612cee21a8465fd5c7104f0295f1bd"
+  ],
+  "cwd": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer",
+  "elapsed_seconds": 15.965,
+  "exit": 1,
+  "finished": "2026-12-05T19:59:05.879531+00:00",
+  "log_bytes": 3355,
+  "log_sha256": "e232ffbf2d9e24254b9d6e7d640531f6f844414dd92066bbc119a1af9159aa9b",
+  "native_ui_executed": 0,
+  "review_sha256": "0c1c730de8c81c124b3832547d53520b6c612cee21a8465fd5c7104f0295f1bd",
+  "schema": "otzaria.selected15-original-source-preparation-execution/1",
+  "source": "13831d9751a5b48d2b203a9e8f7819bd63b5744b",
+  "started": "2026-12-05T19:58:49.914758+00:00",
+  "status": " M Vendor/HanlinSDK\n",
+  "testflight_uploaded": false
+}

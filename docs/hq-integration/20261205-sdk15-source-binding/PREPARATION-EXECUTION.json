@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "/opt/homebrew/bin/python3.12",
+    "Scripts/CI/prepare-system-phase-source.py",
+    "--root",
+    "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer",
+    "--review",
+    "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/selected15-source-binding/REVIEW.json",
+    "--review-sha256",
+    "0c1c730de8c81c124b3832547d53520b6c612cee21a8465fd5c7104f0295f1bd"
+  ],
+  "attempt": 2,
+  "cwd": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer",
+  "elapsed_seconds": 302.568,
+  "exit": 0,
+  "finished": "2026-12-05T20:05:28.154949+00:00",
+  "log_bytes": 224,
+  "log_sha256": "42b13303256878bef8a14b7eff9f98b6bc4d0927cb972787b93d2570753abaa2",
+  "native_ui_executed": 0,
+  "review_sha256": "0c1c730de8c81c124b3832547d53520b6c612cee21a8465fd5c7104f0295f1bd",
+  "schema": "otzaria.selected15-original-source-preparation-execution/1",
+  "source": "13831d9751a5b48d2b203a9e8f7819bd63b5744b",
+  "started": "2026-12-05T20:00:25.587646+00:00",
+  "status": " M Scripts/CI/final-integration-source.inputs.json\n M Scripts/CI/hq-stage2-focused-apple.inputs.json\n M Scripts/CI/hq-stage2-otzaria-test-additions.json\n M Scripts/CI/reader-full-v32-ui-observation.inputs.json\n M Scripts/CI/reader-full-v40-ui-observation.inputs.json\n M Vendor/HanlinSDK\n?? Tests/HQ/system-integration/release/phase-source/r5-prepared.json\n",
+  "testflight_uploaded": false
+}
