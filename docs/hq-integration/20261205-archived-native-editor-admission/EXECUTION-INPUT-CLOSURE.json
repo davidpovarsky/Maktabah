@@ -1,0 +1,39 @@
+{
+  "added_once": {
+    "Scripts/CI/original_editor_local_admission.py": "8303bbefd4dd720ad173b97a006c7e5043c4ee16b90faa46e7e482041bd3f912",
+    "Scripts/CI/original_editor_production_admission.py": "55e580a47e31485ac530b36ad97b5750b5b2184c76ce452a5abff0a5166b9701",
+    "Scripts/CI/prepare-local-original-editor-input.py": "5ca7036ebaf6b3479f68c20479da0cb915dff76e8e064f8f5b7c68942f9c9c3c"
+  },
+  "collector_sha256": "693d8dbaa790c132f0bd4c58d49440e87b5928e92a0d9dfd5d6e98263d8b5e44",
+  "count": 15,
+  "first_control": "Original reader rejected the missing input with CalledProcessError; control wrapper expected RuntimeError. Only the wrapper catch was corrected. No original guard changed.",
+  "full_source_preparation": "NOT_RUN_PENDING_GENUINE_THREE_VARIANT_CONTRACTS",
+  "missing_input": {
+    "exception": "CalledProcessError",
+    "path": "Scripts/CI/original-editor-hanlin-application-source-release-simulator.inputs.json",
+    "reason": "Command '['git', '-c', 'gc.auto=0', '-C', '/Users/m1/builds/otz-integration-editor-archived-input-82e3b3e5', 'show', '33ab2e21c6c713ab900ce36844e4cea1d06738b0:Scripts/CI/original-editor-hanlin-application-source-release-simulator.inputs.json']' returned non-zero exit status 128.",
+    "returncode": 128,
+    "status": "REJECTED_BY_UNCHANGED_ORIGINAL_COMMITTED_INPUT_READER"
+  },
+  "native_acceptance": false,
+  "preparer_unchanged_sha256": "a3c915da3018aff281fb30c1cd3df3737f0ffdcdd0ba49de326c681af340c821",
+  "preserved_original_functions": [
+    "additional_consumer_paths",
+    "application_transition",
+    "consumer_paths",
+    "load_review",
+    "original_application_observation",
+    "predecessor",
+    "required",
+    "validate_review",
+    "verify_build_inputs",
+    "verify_host_status",
+    "verify_source_objects",
+    "verify_vendor"
+  ],
+  "previous_count": 12,
+  "schema": "otzaria.archived-editor-execution-input-closure/1",
+  "scope": "ORIGINAL_COMMITTED_INPUT_READER_ONLY_NO_FULL_PREPARATION",
+  "source": "33ab2e21c6c713ab900ce36844e4cea1d06738b0",
+  "status": "EXPLICIT_PATHS_AND_ORIGINAL_MISSING_INPUT_REJECTION_PASS"
+}

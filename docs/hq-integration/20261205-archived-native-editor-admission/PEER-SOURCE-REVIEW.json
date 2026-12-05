@@ -1,0 +1,26 @@
+{
+  "base": "503e2ce63974c38f94b3159f1d34ceb32b106305",
+  "mode": "SOURCE_ONLY_NO_TEST_OR_SDK_EXECUTION",
+  "new_native_acceptance": false,
+  "preserved": [
+    "explicit archived schema",
+    "f34 source and fixed public contract",
+    "04e0/run46259857756 component SHA",
+    "22 original verifier hashes and actual verifier call",
+    "before/after source and ABI identities",
+    "Debug iphonesimulator",
+    "Release separate UUID/hash",
+    "Release COMPLETE original/external builds",
+    "ReleaseSimulator en/he",
+    "ReleaseDevice runtime NOT_RUN",
+    "legacy routes"
+  ],
+  "reviewed_files": {
+    "Scripts/CI/original_editor_local_admission.py": "8303bbefd4dd720ad173b97a006c7e5043c4ee16b90faa46e7e482041bd3f912",
+    "Scripts/CI/original_editor_production_admission.py": "55e580a47e31485ac530b36ad97b5750b5b2184c76ce452a5abff0a5166b9701",
+    "Scripts/CI/prepare-local-original-editor-input.py": "5ca7036ebaf6b3479f68c20479da0cb915dff76e8e064f8f5b7c68942f9c9c3c"
+  },
+  "reviewer": "/root/core_search",
+  "source": "33ab2e21c6c713ab900ce36844e4cea1d06738b0",
+  "status": "NO_NEW_GAP_IDENTIFIED"
+}
