@@ -1,0 +1,75 @@
+{
+  "at": "2026-12-05T18:45:25.937597+00:00",
+  "status": "OWNED_IOS_COMPILER_CACHE_RETIRED",
+  "beforeFreeBytes": 13173088256,
+  "afterFreeBytes": 15001186304,
+  "rows": [
+    {
+      "target": "/Users/m1/builds/otz-integration-release-82e3b3e5/source/Vendor/OtzariaSearchEngine/ios_bridge/target/aarch64-apple-ios",
+      "command": [
+        "/Users/m1/builds/otz-integration-release-82e3b3e5/otzaria-native/cargo/bin/cargo",
+        "clean",
+        "--frozen",
+        "--release",
+        "--target-dir",
+        "/Users/m1/builds/otz-integration-release-82e3b3e5/source/Vendor/OtzariaSearchEngine/ios_bridge/target/aarch64-apple-ios"
+      ],
+      "returncode": 0,
+      "allocatedBytesBefore": 947544064,
+      "retainedProduct": "/Users/m1/builds/otz-integration-release-82e3b3e5/otzaria-native/retained-target-products/aarch64-apple-ios/libotzaria_search_engine_ios.a",
+      "sha256": "eb0e0b0d526a3f6c1e75162ba559feb942b9f70ac3624500890b9546370c5eff",
+      "stderr": "     Removed 2216 files, 897.3MiB total\n"
+    },
+    {
+      "target": "/Users/m1/builds/otz-integration-release-82e3b3e5/source/Vendor/OtzariaSearchEngine/ios_bridge/target/x86_64-apple-ios",
+      "command": [
+        "/Users/m1/builds/otz-integration-release-82e3b3e5/otzaria-native/cargo/bin/cargo",
+        "clean",
+        "--frozen",
+        "--release",
+        "--target-dir",
+        "/Users/m1/builds/otz-integration-release-82e3b3e5/source/Vendor/OtzariaSearchEngine/ios_bridge/target/x86_64-apple-ios"
+      ],
+      "returncode": 0,
+      "allocatedBytesBefore": 944545792,
+      "retainedProduct": "/Users/m1/builds/otz-integration-release-82e3b3e5/otzaria-native/retained-target-products/x86_64-apple-ios/libotzaria_search_engine_ios.a",
+      "sha256": "940d0780d0220c3e3b98887ccad30254e3d3ee32e636eb061e24dace4525a18d",
+      "stderr": "     Removed 2216 files, 894.3MiB total\n"
+    },
+    {
+      "target": "/Users/m1/builds/otz-integration-release-82e3b3e5/source/Vendor/OtzariaSearchEngine/ios_bridge/target/aarch64-apple-ios-sim",
+      "command": [
+        "/Users/m1/builds/otz-integration-release-82e3b3e5/otzaria-native/cargo/bin/cargo",
+        "clean",
+        "--frozen",
+        "--release",
+        "--target-dir",
+        "/Users/m1/builds/otz-integration-release-82e3b3e5/source/Vendor/OtzariaSearchEngine/ios_bridge/target/aarch64-apple-ios-sim"
+      ],
+      "returncode": 0,
+      "allocatedBytesBefore": 951111680,
+      "retainedProduct": "/Users/m1/builds/otz-integration-release-82e3b3e5/otzaria-native/retained-target-products/aarch64-apple-ios-sim/libotzaria_search_engine_ios.a",
+      "sha256": "16ba89a0ee2139e883fade0fe8b651347679b584090ae8bf6f0c4e59824d73dc",
+      "stderr": "     Removed 2216 files, 900.6MiB total\n"
+    }
+  ],
+  "archiveVerified": {
+    "schema": 1,
+    "at": "2026-12-05T18:39:46.616827+00:00",
+    "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+    "status": "VERIFIED_OFFLOAD_OK",
+    "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/otzaria-native/OtzariaSearchEngine.xcframework.tar",
+    "remote": "dev_archive_crypt:builds/Maktabah/95c4e64-20261205-otzaria-original/OtzariaSearchEngine.xcframework.tar",
+    "bytes": 201912320,
+    "sha256": "70f6c6d17018d70549d3bcb0b2024f14a0651de273129eafa6c0245cd2739ab5",
+    "local_deleted": false
+  },
+  "debugCacheRetained": true,
+  "hostReleaseRetained": true,
+  "gitStatus": "",
+  "scope": "Only generated iOS triple release caches removed by original cargo; final libraries/source/debug/frameworks/tar/logs/toolchains retained.",
+  "priorHolds": [
+    "Attempt01 own open lock under workspace; no cleanup. Execution lock now under original state locks. Unchanged busy/pin/lease guards pass.",
+    "Attempt02 intentionally preserving final library by hardlink changed ctime; no cleanup. Stable source snapshot is now taken after the completed retention link operation."
+  ]
+}
