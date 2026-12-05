@@ -64,6 +64,8 @@ enum OtzariaNativeBootstrapAcceptanceRunner {
         var dictionaryConfigured = false
         var searchArtifactsRequested = false
         var lexicalReady = false
+        var expectedOtzariaIndexDocuments: UInt64?
+        var otzariaArtifactIdentity: String?
         var otzariaIndexDocuments: UInt64 = 0
         var otzariaSearchResults: UInt64 = 0
         var zayitArtifactIdentity: String?
@@ -285,7 +287,8 @@ private extension OtzariaNativeBootstrapAcceptanceRunner {
                 report.dictionaryConfigured &&
                 (!report.searchArtifactsRequested || (
                     report.lexicalReady &&
-                    report.otzariaIndexDocuments == 18_879 &&
+                    report.otzariaIndexDocuments > 0 &&
+                    report.otzariaIndexDocuments == report.expectedOtzariaIndexDocuments &&
                     report.otzariaSearchResults > 0 &&
                     report.zayitArtifactIdentity != nil &&
                     report.zayitSearchResults > 0
@@ -339,7 +342,8 @@ private extension OtzariaNativeBootstrapAcceptanceRunner {
                 report.bookCount > 0 &&
                 report.lineCount > 0 &&
                 (!report.searchArtifactsRequested || (
-                    report.otzariaIndexDocuments == 18_879 &&
+                    report.otzariaIndexDocuments > 0 &&
+                    report.otzariaIndexDocuments == report.expectedOtzariaIndexDocuments &&
                     report.otzariaSearchResults > 0 &&
                     report.zayitArtifactIdentity != nil &&
                     report.zayitSearchResults > 0
@@ -367,20 +371,55 @@ private extension OtzariaNativeBootstrapAcceptanceRunner {
         databaseURL: URL,
         lexicalURL: URL
     ) async throws {
-        let otzaria = try OtzariaSearchEngineBridge(
-            indexURL: OtzariaSearchIndexManager.shared.indexURL(for: databaseURL.path)
-        )
-        defer { otzaria.close() }
-        report.otzariaIndexDocuments = try otzaria.documentCount()
-        let otzariaPage = try otzaria.search(OtzariaSearchRequest(
-            query: "בראשית",
-            mode: .advanced,
-            facets: ["/"],
-            limit: 25,
-            order: .relevance,
-            wordMatchMode: .all
-        ))
-        report.otzariaSearchResults = UInt64(otzariaPage.totalCount)
+        let profile = OtzariaDataProfileRegistry.activeIdentity
+        guard report.profileID == profile.id, report.profileVersion == profile.version,
+              let lineCount = UInt64(exactly: report.lineCount), lineCount > 0,
+              report.bookCount > 0 else {
+            throw OtzariaSearchError.invalidEngineResponse("bootstrap search profile or database counts changed")
+        }
+        let observed = try ITorahStorageLock.withLock(name: "migration-\(profile.id)") {
+            try ITorahStorageLock.withLock(name: "database-mutation-\(profile.id)") {
+                try ITorahStorageLock.withLock(name: "otzaria-search-mutation-\(profile.id)") {
+                    let manager = OtzariaSearchIndexManager.shared
+                    guard let manifest = try manager.validateCurrentIndexSource(databasePath: databaseURL.path),
+                          manifest.effectiveProfileID == profile.id,
+                          manifest.effectiveProfileVersion == profile.version,
+                          manifest.sourceDatabase.databaseSHA256 == report.actualSHA256,
+                          manifest.sourceDatabase.bookCount == report.bookCount,
+                          manifest.sourceDatabase.documentCount == lineCount,
+                          manifest.lexicalArtifact.documentCount == lineCount,
+                          !manifest.artifactIdentity.isEmpty else {
+                        throw OtzariaSearchError.invalidEngineResponse("bootstrap search lost its original installed manifest")
+                    }
+                    // Keep the bundled miniTest10-v6 acceptance contract exact.
+                    if profile.id == OtzariaDataProfileRegistry.miniTest10ID, profile.version == 6 {
+                        guard manifest.lexicalArtifact.documentCount == 18_879 else {
+                            throw OtzariaSearchError.invalidEngineResponse("miniTest10-v6 document count changed")
+                        }
+                    }
+                    let otzaria = try OtzariaSearchEngineBridge(indexURL: manager.indexURL(for: databaseURL.path))
+                    defer { otzaria.close() }
+                    let count = try otzaria.documentCount()
+                    guard count == manifest.lexicalArtifact.documentCount else {
+                        throw OtzariaSearchError.invalidEngineResponse("bootstrap index document count differs from its manifest")
+                    }
+                    let page = try otzaria.search(OtzariaSearchRequest(
+                        query: "בראשית",
+                        mode: .advanced,
+                        facets: ["/"],
+                        limit: 25,
+                        order: .relevance,
+                        wordMatchMode: .all
+                    ))
+                    return (count: count, results: UInt64(page.totalCount),
+                            expected: manifest.lexicalArtifact.documentCount, identity: manifest.artifactIdentity)
+                }
+            }
+        }
+        report.otzariaIndexDocuments = observed.count
+        report.otzariaSearchResults = observed.results
+        report.expectedOtzariaIndexDocuments = observed.expected
+        report.otzariaArtifactIdentity = observed.identity
 
         let zayitStorage = try ZayitSearchArtifactStorage()
         guard case .ready(let manifest) = await ZayitSearchArtifactService.shared.status(
