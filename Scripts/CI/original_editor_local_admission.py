@@ -4,6 +4,7 @@ This is the local producer variant of the complete shared-runtime contract.
 The original binary, API, English/Hebrew, resource and ownership gates remain in
 hq-original-editor-distribution.py. No GitHub run/artifact ID is manufactured.
 """
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -302,10 +303,121 @@ def require(value, reason):
         raise RuntimeError(reason)
 
 
+
+# This external Debug controller is separately reviewed from application f34 and
+# the historical 04e0 native component. It never replaces either identity.
+EXTERNAL_DEBUG_CONTROL_SCHEMA = 'otzaria.original-editor.application-debug-control/1'
+EXTERNAL_DEBUG_CONTROL = {
+    'sha': '9e26543d5fc567e84508e2897d367bffc1e4ff05',
+    'tree': '4249b50f5e20761b5e9066cbb3ce9b84589618f6',
+    'files_sha256': 'fe7885078636198f1941204239dd0c80263271140599ae49655bacb2ae0dbe3a',
+}
+EXTERNAL_DEBUG_RUNNER = 'Tools/OriginalEditor/ApplicationRelease/run_application_debug_requalification.py'
+ORIGINAL_APPLICATION_RUNNER = {
+    'path': 'Tools/OriginalEditor/run_application_framework_acceptance.py',
+    'sha256': '20c0d3cce6045ec45d665b07e5bff670d151fccaf4b3f59233c0b6d6c3dd2342',
+}
+
+
+def validate_external_debug_control(observation, control_sha, before):
+    keys = {'schema', 'source_sha', 'controller', 'actual_runner', 'original_source_runner',
+            'original_local_descriptor_runner_is_source_guard', 'actual_runtime_assertions_removed',
+            'native_abi_verifiers_changed', 'retained_cache_grants_acceptance'}
+    require(type(observation) is dict and set(observation) == keys
+            and observation['schema'] == EXTERNAL_DEBUG_CONTROL_SCHEMA
+            and observation['source_sha'] == ARCHIVED_APPLICATION_SOURCE
+            and observation['original_local_descriptor_runner_is_source_guard'] is True
+            and observation['actual_runtime_assertions_removed'] is False
+            and observation['native_abi_verifiers_changed'] is False
+            and observation['retained_cache_grants_acceptance'] is False,
+            'External Debug control is incomplete or claims changed acceptance')
+    controller = observation['controller']
+    require(type(controller) is dict
+            and set(controller) == {'repository', 'sha', 'tree', 'root', 'files'}
+            and controller['repository'] == REPOSITORY
+            and controller['sha'] == control_sha == EXTERNAL_DEBUG_CONTROL['sha']
+            and controller['tree'] == EXTERNAL_DEBUG_CONTROL['tree']
+            and isinstance(controller['root'], str) and Path(controller['root']).is_absolute()
+            and '..' not in Path(controller['root']).parts
+            and str(Path(controller['root'])) == controller['root'],
+            'External Debug controller differs from the explicitly reviewed Git identity')
+    files = controller['files']
+    require(type(files) is dict and files, 'External Debug controller file closure is absent')
+    for name, row in files.items():
+        require(isinstance(name, str) and name.startswith('Tools/OriginalEditor/ApplicationRelease/')
+                and str(Path(name)) == name and '..' not in Path(name).parts
+                and type(row) is dict and set(row) == {'bytes', 'sha256'}
+                and type(row['bytes']) is int and row['bytes'] > 0
+                and isinstance(row['sha256'], str) and re.fullmatch(r'[a-f0-9]{64}', row['sha256']),
+                'Malformed external Debug controller source member')
+    closure = hashlib.sha256(json.dumps(files, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+    require(closure == EXTERNAL_DEBUG_CONTROL['files_sha256']
+            and EXTERNAL_DEBUG_RUNNER in files
+            and observation['actual_runner'] == {
+                'path': EXTERNAL_DEBUG_RUNNER, 'sha256': files[EXTERNAL_DEBUG_RUNNER]['sha256']}
+            and observation['original_source_runner'] == ORIGINAL_APPLICATION_RUNNER
+            and before.get('head_sha') == ARCHIVED_APPLICATION_SOURCE
+            and before.get('source_inputs', {}).get(ORIGINAL_APPLICATION_RUNNER['path'], {}).get('sha256')
+                == ORIGINAL_APPLICATION_RUNNER['sha256'],
+            'External Debug runner/source closure cannot replace the original application guard')
+    return {'control_sha': control_sha, 'control_tree': controller['tree'],
+            'file_map_sha256': closure, 'files': len(files),
+            'actual_runner': observation['actual_runner'],
+            'original_source_runner': observation['original_source_runner'],
+            'scope': 'EXACT_EXTERNAL_DEBUG_CONTROLLER_PROVENANCE_ONLY',
+            'native_stageb_qualified': False}
+
+
+def validate_debug_control_binding(config, qualification, before):
+    require('debug_execution_control' not in config and 'debug_execution_control' not in qualification,
+            'Release Debug-owner transport cannot replace the direct Debug controller binding')
+    fields = {'control_sha', 'execution_control'}
+    if not (fields & set(config) or fields & set(qualification)) and config.get('abi_provenance') != ARCHIVED_APPLICATION_SCHEMA:
+        return None
+    require(fields <= set(config) and fields <= set(qualification)
+            and config.get('abi_provenance') == ARCHIVED_APPLICATION_SCHEMA
+            and config.get('source_sha') == ARCHIVED_APPLICATION_SOURCE
+            and config.get('configuration') == 'Debug' and config.get('platform') == 'iphonesimulator'
+            and config['control_sha'] == qualification['control_sha']
+            and config['execution_control'] == qualification['execution_control'],
+            'Debug qualification and explicit external controller binding differ')
+    return validate_external_debug_control(config['execution_control'], config['control_sha'], before)
+
+
+def validate_release_debug_control_binding(config, qualification, before):
+    require('execution_control' not in config,
+            'Direct Debug control cannot be used as the Release controller')
+    name = 'debug_execution_control'
+    if name not in config and name not in qualification and config.get('abi_provenance') != ARCHIVED_APPLICATION_SCHEMA:
+        return None
+    require(name in config and name in qualification
+            and config.get('abi_provenance') == ARCHIVED_APPLICATION_SCHEMA
+            and config.get('source_sha') == ARCHIVED_APPLICATION_SOURCE
+            and config[name] == qualification[name]
+            and config.get('control_sha') == qualification.get('control_sha'),
+            'Release lost the original Debug controller observation')
+    value, identity = config[name], before.get('execution_identity', {})
+    require(type(value) is dict and set(value) == {
+                'source_sha', 'run_id', 'run_attempt', 'local_execution_sha256', 'observation'}
+            and value['source_sha'] == ARCHIVED_APPLICATION_SOURCE == before.get('head_sha')
+            and value['run_id'] == identity.get('run_id')
+            and value['run_attempt'] == identity.get('run_attempt') == '1'
+            and value['local_execution_sha256'] == identity.get('local_execution_sha256')
+            and config['run_id'] != value['run_id']
+            and config['local_execution_sha256'] != value['local_execution_sha256'],
+            'Release cannot replace the actual Debug source or execution owner')
+    observation = value['observation']
+    proof = validate_external_debug_control(observation, EXTERNAL_DEBUG_CONTROL['sha'], before)
+    return {**proof, 'debug_execution_id': value['run_id'],
+            'debug_local_execution_sha256': value['local_execution_sha256']}
+
+
 def validate_configuration(config):
     require(config.get('schema') == 3 and config.get('producer_kind') == 'local-mac'
             and config.get('repository') == REPOSITORY,
             'Local SDK requires the complete shared-runtime contract')
+    require('debug_execution_control' not in config,
+            'Release Debug-owner transport is not a Debug configuration')
     execution = config.get('run_id', '')
     require(isinstance(execution, str) and execution.startswith('local-')
             and str(uuid.UUID(execution[6:])) == execution[6:]
@@ -341,6 +453,13 @@ def validate_configuration(config):
                 'Malformed local source/ABI receipt: ' + role)
     require(rows['execution']['sha256'] == config['local_execution_sha256'],
             'Local execution descriptor aliases disagree')
+    fields = {'control_sha', 'execution_control'}
+    if fields & set(config):
+        require(fields <= set(config)
+                and config.get('abi_provenance') == ARCHIVED_APPLICATION_SCHEMA
+                and config.get('source_sha') == ARCHIVED_APPLICATION_SOURCE
+                and config.get('control_sha') == EXTERNAL_DEBUG_CONTROL['sha'],
+                'Incomplete or unreviewed explicit Debug controller configuration')
 
 
 def read_receipts(root, config, api):
@@ -666,9 +785,11 @@ def validate_provenance(root, config, qualification, api):
             and qualification.get('external_consumer_build') == 'PASS'
             and qualification.get('native_editor_ui_tests') == 0,
             'Local transport cannot qualify an unfinished framework or award editor UI credit')
+    control_proof = validate_debug_control_binding(config, qualification, before)
     return {'producer_kind': 'local-mac', 'local_execution_sha256': config['local_execution_sha256'],
             'local_receipts': config['local_receipts'], 'native_stageb_qualified': False,
             'scope': 'EXACT_LOCAL_PRODUCER_SOURCE_AND_ABI_PROVENANCE_ONLY',
+            **({'external_debug_controller_provenance': control_proof} if control_proof else {}),
             **({'abi_reuse': donor_proof} if donor_proof else {}),
             **({'fresh_abi_provenance': fresh_proof} if fresh_proof else {}),
             **({'saved_body_abi_provenance': saved_body_proof} if saved_body_proof else {}),
