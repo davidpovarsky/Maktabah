@@ -1,0 +1,38 @@
+{
+  "CONTROLS-EXECUTION-ATTEMPT02.json": {
+    "bytes": 653,
+    "sha256": "643c07d4a64e22afe52df3e270ff6619dd47371574a1da5c2bdc8baebb15c833"
+  },
+  "controls-attempt02.stdout.log": {
+    "bytes": 2109,
+    "sha256": "6f53c4b7307fef141ebadbe980a3b5b8f788e310482be1e1517fa4d46133c58e"
+  },
+  "controls-attempt02.stderr.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "ORIGINAL_V40_INPUT_VALIDATION.json": {
+    "bytes": 2201,
+    "sha256": "bf8a9ba0b0160c88329236b403aed7cea98cb038a96e50d50f0d270c7e0f507f"
+  },
+  "FAILED-CONTROLS-EXECUTION-ATTEMPT01.json": {
+    "bytes": 497,
+    "sha256": "73247cbe89c9b92a4910f14313b78ad4920854abaabc76ed460b22cecdca8e2c"
+  },
+  "failed-controls-attempt01.stdout.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "failed-controls-attempt01.stderr.log": {
+    "bytes": 729,
+    "sha256": "6fc74480a1f1c00c77804f9f0861dd5735b692e2ae778f6dd231166be38f35ca"
+  },
+  "FULL-SCAN-ADMISSION.json": {
+    "bytes": 1823,
+    "sha256": "930463f0bedfeb4c845344982222b2ca4407acdde32adb80dfd26e575147e075"
+  },
+  "FULL-SCAN-RESERVATION-CORRECTION.json": {
+    "bytes": 512,
+    "sha256": "594d1dd7a82b4521ea5d844d27e67db770e9589942495a7ba0640cfc8adf9035"
+  }
+}

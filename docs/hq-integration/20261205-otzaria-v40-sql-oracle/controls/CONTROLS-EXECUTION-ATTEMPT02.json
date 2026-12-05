@@ -1,0 +1,15 @@
+{
+  "source": "554df25f83b5fa70bd0aaa6d905a07231a55d483",
+  "command": [
+    "/opt/homebrew/bin/python3.12",
+    "/Users/m1/validation/otz-final01-otzaria-integration-82e3b3e5/sql-oracle-inputs/source-attempt02/Tests/HQ/search/OtzariaFullV40SQLOracle.py",
+    "--upstream-checkout",
+    "/Users/m1/builds/otz-integration-release-82e3b3e5/source/Vendor/OtzariaSearchEngine/Checkout/otzaria_search_engine",
+    "--validate-only"
+  ],
+  "exit": 0,
+  "seconds": 55.195433209,
+  "startedUTC": "2026-12-05T20:38:47.833407+00:00",
+  "globalZstdUnchanged": true,
+  "privateDependencySHA256": "f07bd1a16d06bc648ba2111516487cb6156abacbcc14f995228fcd82fc5dc2d1"
+}

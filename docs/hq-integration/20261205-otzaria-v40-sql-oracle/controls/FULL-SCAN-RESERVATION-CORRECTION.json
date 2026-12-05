@@ -1,0 +1,13 @@
+{
+  "checkedUTC": "2026-12-05T20:46:37.988965+00:00",
+  "correction": "Root input preparation ended20:31:44. Live3GiB belongs to foreign Hanlin release. Shared policy margin4GiB, replacing mistaken1GiB in original admission record; original retained.",
+  "freeBytes": 10387193856,
+  "reservationBytes": {
+    "foreignHanlinReleaseBytes": 3221225472,
+    "sdkIntakeBytes": 1073741824,
+    "ownMaximumOutputBytes": 268435456,
+    "sharedOriginalMarginBytes": 4294967296
+  },
+  "fits": true,
+  "workerPID": 96153
+}

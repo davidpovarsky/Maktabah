@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "status": "FOCUSED_ORIGINAL_SCANNER_CONTROLS_PASS_NOT_CORPUS_ACCEPTANCE",
+  "freshControls": 31,
+  "independentScannerControls": 18,
+  "regexGrammarControls": 0,
+  "newCRControls": 11,
+  "retainedLFRejectionControls": 2,
+  "reusedRegexGrammarControls": 5000,
+  "reusedOriginalMiniSQLRows": 18879,
+  "reusedValidationSHA256": "c74d173ab2dc64658ae595c6b1fbeea93e78aecaf24d1ee67d9b886da630da8a",
+  "originalSources": {
+    "tools/hq-otzaria-full-sql-occurrence-partitions.py": "3416b43bc5bf0afea64c54f90b335b12176a9eb61d103a4037f01e55ab66c4e4",
+    "tools/hq-otzaria-full-sql-occurrence-oracle.py": "492fff2382d5061fabae15ea39dae75af49800a062cb44e46c444c682faa7dcb",
+    "tools/otzaria_original_sql_oracle.py": "9b1fd4d1db7433d0a60a0fa7c05d5861aca1142bd76ecb71d51b9d51fee31c9d"
+  },
+  "upstreamCheckout": "/Users/m1/builds/otz-integration-release-82e3b3e5/source/Vendor/OtzariaSearchEngine/Checkout/otzaria_search_engine",
+  "producerCommit": "d5d59d1269bdf87fb0a6901cf31941726a0c699b",
+  "producerSourceSHA256": {
+    "rust/src/api/search_engine.rs": "59a6ae51a038780d8a78d19952087b735e096373394347affc02160765973f75",
+    "rust/src/hebrew_query.rs": "b35c99632818e9d6ff3e9ceec066d624380e399d9a8b845a27f7240ba58e068b"
+  },
+  "pythonVersion": "3.12.16",
+  "unicodeDataVersion": "15.0.0",
+  "zstdLibrary": "/Users/m1/validation/otz-final01-otzaria-integration-82e3b3e5/sql-oracle-inputs/dependencies/libzstd.1.5.7.dylib",
+  "zstdLibrarySHA256": "f07bd1a16d06bc648ba2111516487cb6156abacbcc14f995228fcd82fc5dc2d1",
+  "sqliteVersion": "3.54.1",
+  "seconds": 51.448,
+  "decoderPreflightControls": 32,
+  "decoderPreflightRows": 32,
+  "decodedSampleSHA256": "3f2a466738dd9be161de728247cc3788c154a3433b3b307e3c60943e6b1713b9",
+  "databaseSHA256": "8389709c1702753af6f0719ef1c98c09854450e48ebb05fe1f95486b26348b01",
+  "engineLoaded": false,
+  "indexRead": false,
+  "databaseOpened": true,
+  "databaseMutated": false,
+  "sourceSHA256": "91960e171ccfd830331eb90b7abf6fdac9c6b673150b4ba6ef8cb71bd2d75004",
+  "originalOracleModuleSHA256": "492fff2382d5061fabae15ea39dae75af49800a062cb44e46c444c682faa7dcb",
+  "scannerSHA256": "9b1fd4d1db7433d0a60a0fa7c05d5861aca1142bd76ecb71d51b9d51fee31c9d"
+}

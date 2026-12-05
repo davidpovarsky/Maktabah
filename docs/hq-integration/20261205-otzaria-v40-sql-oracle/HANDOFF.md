@@ -48,3 +48,13 @@ If the original deadline or an explicitly requested pause ends the process, comp
 ## Private original dependency correction
 
 Mac2’s global library resolves to zstd 1.6.0 (815,456 bytes; SHA-256 91b46027de259efcb7c77c3fd1c482304912d501edf360d1364c9f346bc80ad7). It is left untouched. The QA driver instead binds the actual Mac1 host dependency, libzstd.1.5.7.dylib (635,280 bytes; SHA-256 f07bd1a16d06bc648ba2111516487cb6156abacbcc14f995228fcd82fc5dc2d1), at an owned private input path. Both exact bytes and version 10507 must pass. No version gate is removed or generalized. PRIVATE-ZSTD-INPUT.json records the source Mach-O identity and dependencies. The initial error logs are retained in FAILED-CONTROLS-ATTEMPT01.json; no database was opened and no count was produced.
+
+## Actual native controls, 2026-12-05 20:38:47 UTC
+
+The corrected original dependency run on Scaleway Mac2 passed **31 focused original scanner controls and 32 original dictionary decoder controls on real v40 rows**. It exited0 in55.195433209 seconds (Sentinel job2198790c21ee). The current candidate source is554df25f83b5fa70bd0aaa6d905a07231a55d483; the unchanged driver SHA is91960e171ccfd830331eb90b7abf6fdac9c6b673150b4ba6ef8cb71bd2d75004. The private libzstd1.5.7 has SHA f07bd1a16d06bc648ba2111516487cb6156abacbcc14f995228fcd82fc5dc2d1 and preserves the original10507 version assertion. Global Homebrew1.6.0 was not changed.
+
+The canonical DB SHA8389709c1702753af6f0719ef1c98c09854450e48ebb05fe1f95486b26348b01 was freshly verified. The decoder sample digest is3f2a466738dd9be161de728247cc3788c154a3433b3b307e3c60943e6b1713b9. Python3.12.16, Unicode15.0.0 and SQLite3.54.1 were observed. The original broader5000 grammar/18879 mini rows remain explicitly reused historical controls, not new run counts. The first failed controls attempt is preserved in controls/ alongside the passing command, raw stdout/stderr, validation and exact hash manifest.
+
+A single full-v40 readonly SQL scan was subsequently started with --attempt v40-initial --deadline-seconds3300, one Python worker and original100000-row checkpoints. **It is RUNNING; no full-v40 SQL acceptance is claimed by this controls-only handoff.** Neither search engine nor an index was loaded. The preserved admission initially mislabeled the live3GiB owner and used a1GiB margin; the explicit correction records the true foreign Hanlin3GiB + SDK1GiB + shared4GiB margin + QA256MiB, which fit the fresh capacity before traversal progressed.
+
+The10-file direct Mac2→Mac1 packet is3331 bytes, SHA4cd2c577e56fb552738c210b888f764f8cfbbc80aa81168d0bccb5930586c97b. All9 payload records were verified after transfer. No product source, original engine, ABI, installer or original broad test was changed or replayed.

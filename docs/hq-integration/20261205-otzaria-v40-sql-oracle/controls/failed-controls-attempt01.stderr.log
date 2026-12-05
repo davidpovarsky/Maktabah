@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/m1/validation/otz-final01-otzaria-integration-82e3b3e5/sql-oracle-inputs/source/Tests/HQ/search/OtzariaFullV40SQLOracle.py", line 299, in <module>
+    main()
+  File "/Users/m1/validation/otz-final01-otzaria-integration-82e3b3e5/sql-oracle-inputs/source/Tests/HQ/search/OtzariaFullV40SQLOracle.py", line 173, in main
+    return validate(args.upstream_checkout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/validation/otz-final01-otzaria-integration-82e3b3e5/sql-oracle-inputs/source/Tests/HQ/search/OtzariaFullV40SQLOracle.py", line 134, in validate
+    assert library.ZSTD_versionNumber() == 10507
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
