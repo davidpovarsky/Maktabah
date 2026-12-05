@@ -1,0 +1,59 @@
+{
+  "command": [
+    "/usr/bin/xcrun",
+    "swift",
+    "-module-cache-path",
+    "/Users/m1/validation/otz-final01-library-integration-82e3b3e5/capacity-modules",
+    "/Users/m1/validation/otz-final01-library-integration-82e3b3e5/FoundationCopyCapacityProbe.swift",
+    "/Users/m1/validation/otz-final01-library-integration-82e3b3e5",
+    "/Users/m1/validation/otz-final01-corpus-v40-20261203/seforim.db"
+  ],
+  "started": 1796493827.165814,
+  "exit": 0,
+  "seconds": 2.4751501083374023,
+  "sourceBefore": {
+    "inode": 4212854,
+    "bytes": 4355063808,
+    "mtimeNS": 1796330448886124263,
+    "nlink": 1
+  },
+  "sourceAfter": {
+    "inode": 4212854,
+    "bytes": 4355063808,
+    "mtimeNS": 1796330448886124263,
+    "nlink": 1
+  },
+  "copies": [
+    {
+      "inode": 15019757,
+      "bytes": 4355063808,
+      "mtimeNS": 1796330448886124263,
+      "nlink": 1
+    },
+    {
+      "inode": 15019759,
+      "bytes": 4355063808,
+      "mtimeNS": 1796330448886124263,
+      "nlink": 1
+    }
+  ],
+  "observations": [
+    {
+      "freeAfter": 32414273536,
+      "freeBefore": 32414277632,
+      "seconds": 0.0008879899978637695,
+      "stage": "original-file-copy"
+    },
+    {
+      "freeAfter": 32414273536,
+      "freeBefore": 32414273536,
+      "seconds": 0.00037407875061035156,
+      "stage": "original-directory-copy"
+    }
+  ],
+  "freeBeforeCleanup": 32414269440,
+  "purpose": "Capacity only; original Foundation copy API, not application acceptance",
+  "sdkReservedBytes": 13958643712,
+  "ownedRegenerableProbeRemoved": true,
+  "freeAfterCleanup": 32414248960
+}

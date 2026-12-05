@@ -1,0 +1,474 @@
+{
+  "checkedAt": 1796494009.1400151,
+  "sourceCorpusMetadataUnchanged": true,
+  "sourceCorpusAfter": {
+    "seforim.db": {
+      "bytes": 4355063808,
+      "inode": 4212854,
+      "mtimeNS": 1796330448886124263,
+      "nlink": 1
+    },
+    "lexical.db": {
+      "bytes": 57122816,
+      "inode": 4237514,
+      "mtimeNS": 1796330538853726736,
+      "nlink": 1
+    },
+    "corpus-manifest.json": {
+      "bytes": 589,
+      "inode": 4191542,
+      "mtimeNS": 1796330241359724827,
+      "nlink": 1
+    },
+    "zayit-search-manifest.json": {
+      "bytes": 25766,
+      "inode": 4207848,
+      "mtimeNS": 1796330339697097452,
+      "nlink": 1
+    },
+    "FULLV40-RESTORE.json": {
+      "bytes": 842,
+      "inode": 4415044,
+      "mtimeNS": 1796331006965463512,
+      "nlink": 1
+    },
+    "ZAYIT-PARTS-RESTORE.json": {
+      "bytes": 12079,
+      "inode": 4271319,
+      "mtimeNS": 1796330549894476076,
+      "nlink": 1
+    }
+  },
+  "managedLogicalBytes": 8521070620,
+  "managedFiles": 85,
+  "logicalDoesNotEqualUniqueAPFSBytes": true,
+  "physicalBasis": "CAPACITY-PROBE.json measured DB and directory COW; extracted index writes4108856448B; concurrent SDK activity prevents attributing whole-volume free-space change",
+  "managedFilesManifest": [
+    {
+      "path": "Otzaria/seforim.db",
+      "bytes": 4355063808,
+      "inode": 15021162
+    },
+    {
+      "path": "Otzaria/seforim-installation.json",
+      "bytes": 1719,
+      "inode": 15022137
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-installation.json",
+      "bytes": 25766,
+      "inode": 15022136
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/4fc1e74562a2451da95457b760d5f6da.idx",
+      "bytes": 214867893,
+      "inode": 15021988
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/4fc1e74562a2451da95457b760d5f6da.fieldnorm",
+      "bytes": 15360193,
+      "inode": 15021984
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/4fc1e74562a2451da95457b760d5f6da.store",
+      "bytes": 19065387,
+      "inode": 15022006
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/f68ccceda02942d4a8f114e7237f9b70.fieldnorm",
+      "bytes": 240193,
+      "inode": 15022115
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/2662ff535e584797b5b8e5f7ea3b8f48.fieldnorm",
+      "bytes": 15360192,
+      "inode": 15021961
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/b8932c336de44d69aba389040576eb34.pos",
+      "bytes": 672928,
+      "inode": 15022069
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/zayit-index-metadata.json",
+      "bytes": 977,
+      "inode": 15022127
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/b8932c336de44d69aba389040576eb34.term",
+      "bytes": 484588,
+      "inode": 15022071
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/23581d1dbd494b6484165ae601befa7d.store",
+      "bytes": 2409528,
+      "inode": 15021958
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/f68ccceda02942d4a8f114e7237f9b70.pos",
+      "bytes": 1587771,
+      "inode": 15022117
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/b8932c336de44d69aba389040576eb34.store",
+      "bytes": 145922,
+      "inode": 15022070
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/fa371c2dbbbc4c17847c6f7b5e8f058f.store",
+      "bytes": 274125,
+      "inode": 15022124
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/2662ff535e584797b5b8e5f7ea3b8f48.pos",
+      "bytes": 343351647,
+      "inode": 15021979
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/23581d1dbd494b6484165ae601befa7d.fieldnorm",
+      "bytes": 1920193,
+      "inode": 15021955
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/f68ccceda02942d4a8f114e7237f9b70.term",
+      "bytes": 834373,
+      "inode": 15022119
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/23581d1dbd494b6484165ae601befa7d.pos",
+      "bytes": 37246543,
+      "inode": 15021957
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/223352e3689a4a24b5f6a7e36b97158f.idx",
+      "bytes": 252316375,
+      "inode": 15021950
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/f68ccceda02942d4a8f114e7237f9b70.fast",
+      "bytes": 113900,
+      "inode": 15022114
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/5b36dbbc38a945bf84e4c5a695a6d0d4.store",
+      "bytes": 277208,
+      "inode": 15022012
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/ae0a2b1ffdbd4542851d9b1b223c95dd.pos",
+      "bytes": 247249602,
+      "inode": 15022025
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/f68ccceda02942d4a8f114e7237f9b70.store",
+      "bytes": 275619,
+      "inode": 15022118
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/b8932c336de44d69aba389040576eb34.fast",
+      "bytes": 68614,
+      "inode": 15022065
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/c320db8ff16049a8a3d144602eac97f6.idx",
+      "bytes": 311668553,
+      "inode": 15022080
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/223352e3689a4a24b5f6a7e36b97158f.fieldnorm",
+      "bytes": 15360193,
+      "inode": 15021949
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/18a72915de4b454daf49652839062ea8.term",
+      "bytes": 1042254,
+      "inode": 15021947
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/0cd8bcbb2d444ae6878da56407cff626.pos",
+      "bytes": 479770374,
+      "inode": 15021938
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/223352e3689a4a24b5f6a7e36b97158f.term",
+      "bytes": 11978496,
+      "inode": 15021953
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/ae0a2b1ffdbd4542851d9b1b223c95dd.fast",
+      "bytes": 9479176,
+      "inode": 15022014
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/c320db8ff16049a8a3d144602eac97f6.store",
+      "bytes": 18650988,
+      "inode": 15022101
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/fa371c2dbbbc4c17847c6f7b5e8f058f.pos",
+      "bytes": 5727518,
+      "inode": 15022123
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/23581d1dbd494b6484165ae601befa7d.term",
+      "bytes": 3470583,
+      "inode": 15021959
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/5b36dbbc38a945bf84e4c5a695a6d0d4.idx",
+      "bytes": 4448004,
+      "inode": 15022010
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/18a72915de4b454daf49652839062ea8.pos",
+      "bytes": 3565067,
+      "inode": 15021945
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/ae0a2b1ffdbd4542851d9b1b223c95dd.store",
+      "bytes": 18717611,
+      "inode": 15022053
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/5b36dbbc38a945bf84e4c5a695a6d0d4.fieldnorm",
+      "bytes": 240193,
+      "inode": 15022009
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/23581d1dbd494b6484165ae601befa7d.fast",
+      "bytes": 1381267,
+      "inode": 15021954
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/ae0a2b1ffdbd4542851d9b1b223c95dd.fieldnorm",
+      "bytes": 15360193,
+      "inode": 15022015
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/18a72915de4b454daf49652839062ea8.fast",
+      "bytes": 121907,
+      "inode": 15021942
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/223352e3689a4a24b5f6a7e36b97158f.store",
+      "bytes": 19741763,
+      "inode": 15021952
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/223352e3689a4a24b5f6a7e36b97158f.fast",
+      "bytes": 13967235,
+      "inode": 15021948
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/ae0a2b1ffdbd4542851d9b1b223c95dd.term",
+      "bytes": 11378946,
+      "inode": 15022054
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/f68ccceda02942d4a8f114e7237f9b70.idx",
+      "bytes": 2105368,
+      "inode": 15022116
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/b8932c336de44d69aba389040576eb34.idx",
+      "bytes": 1004102,
+      "inode": 15022068
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/c320db8ff16049a8a3d144602eac97f6.fieldnorm",
+      "bytes": 15360193,
+      "inode": 15022073
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/fa371c2dbbbc4c17847c6f7b5e8f058f.fieldnorm",
+      "bytes": 240193,
+      "inode": 15022121
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/4fc1e74562a2451da95457b760d5f6da.pos",
+      "bytes": 191802243,
+      "inode": 15021993
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/0cd8bcbb2d444ae6878da56407cff626.fast",
+      "bytes": 11754165,
+      "inode": 15021177
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/5b36dbbc38a945bf84e4c5a695a6d0d4.term",
+      "bytes": 1203751,
+      "inode": 15022013
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/4fc1e74562a2451da95457b760d5f6da.term",
+      "bytes": 12087807,
+      "inode": 15022007
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/2662ff535e584797b5b8e5f7ea3b8f48.idx",
+      "bytes": 330006498,
+      "inode": 15021968
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/2662ff535e584797b5b8e5f7ea3b8f48.store",
+      "bytes": 18504763,
+      "inode": 15021980
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/ae0a2b1ffdbd4542851d9b1b223c95dd.idx",
+      "bytes": 265877293,
+      "inode": 15022016
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/0cd8bcbb2d444ae6878da56407cff626.term",
+      "bytes": 14040981,
+      "inode": 15021941
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/5b36dbbc38a945bf84e4c5a695a6d0d4.fast",
+      "bytes": 125288,
+      "inode": 15022008
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/0cd8bcbb2d444ae6878da56407cff626.fieldnorm",
+      "bytes": 15360193,
+      "inode": 15021178
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/b8932c336de44d69aba389040576eb34.fieldnorm",
+      "bytes": 123613,
+      "inode": 15022067
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/23581d1dbd494b6484165ae601befa7d.idx",
+      "bytes": 36917787,
+      "inode": 15021956
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/223352e3689a4a24b5f6a7e36b97158f.pos",
+      "bytes": 259013804,
+      "inode": 15021951
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/4fc1e74562a2451da95457b760d5f6da.fast",
+      "bytes": 13228463,
+      "inode": 15021982
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/c320db8ff16049a8a3d144602eac97f6.pos",
+      "bytes": 336072522,
+      "inode": 15022088
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/fa371c2dbbbc4c17847c6f7b5e8f058f.term",
+      "bytes": 1237118,
+      "inode": 15022125
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/0cd8bcbb2d444ae6878da56407cff626.idx",
+      "bytes": 399782081,
+      "inode": 15021179
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/fa371c2dbbbc4c17847c6f7b5e8f058f.idx",
+      "bytes": 4922983,
+      "inode": 15022122
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/c320db8ff16049a8a3d144602eac97f6.fast",
+      "bytes": 11595088,
+      "inode": 15022072
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/2662ff535e584797b5b8e5f7ea3b8f48.fast",
+      "bytes": 9142599,
+      "inode": 15021960
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/18a72915de4b454daf49652839062ea8.fieldnorm",
+      "bytes": 240193,
+      "inode": 15021943
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/c320db8ff16049a8a3d144602eac97f6.term",
+      "bytes": 14822745,
+      "inode": 15022110
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/18a72915de4b454daf49652839062ea8.store",
+      "bytes": 275824,
+      "inode": 15021946
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/0cd8bcbb2d444ae6878da56407cff626.store",
+      "bytes": 18683639,
+      "inode": 15021940
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/18a72915de4b454daf49652839062ea8.idx",
+      "bytes": 3557238,
+      "inode": 15021944
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/2662ff535e584797b5b8e5f7ea3b8f48.term",
+      "bytes": 14001196,
+      "inode": 15021981
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/5b36dbbc38a945bf84e4c5a695a6d0d4.pos",
+      "bytes": 5454129,
+      "inode": 15022011
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/fa371c2dbbbc4c17847c6f7b5e8f058f.fast",
+      "bytes": 114148,
+      "inode": 15022120
+    },
+    {
+      "path": "Otzaria/Zayit/zayit-search-index/meta.json",
+      "bytes": 4348,
+      "inode": 15022126
+    },
+    {
+      "path": "Otzaria/SearchResources/lexical.db",
+      "bytes": 57122816,
+      "inode": 15021175
+    },
+    {
+      "path": "Otzaria/.locks/otzaria-search-mutation-production.lock",
+      "bytes": 0,
+      "inode": 15022321
+    },
+    {
+      "path": "Otzaria/.locks/otzaria-external-selection-v1.lock",
+      "bytes": 0,
+      "inode": 15022316
+    },
+    {
+      "path": "Otzaria/.locks/database-mutation-production.lock",
+      "bytes": 0,
+      "inode": 15022130
+    },
+    {
+      "path": "Otzaria/.locks/migration-production.lock",
+      "bytes": 0,
+      "inode": 15022129
+    },
+    {
+      "path": "Otzaria/.locks/zayit-search-mutation-production.lock",
+      "bytes": 0,
+      "inode": 15022131
+    },
+    {
+      "path": "Otzaria/.locks/lexical-db-mutation.lock",
+      "bytes": 0,
+      "inode": 15022132
+    },
+    {
+      "path": "ChavrusaTextState/Otzaria/external-database-selection-v1.json",
+      "bytes": 63,
+      "inode": 15022320
+    }
+  ],
+  "freeBytes": 19348242432
+}
