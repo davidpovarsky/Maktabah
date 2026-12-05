@@ -15,6 +15,8 @@ import subprocess
 import sys
 import uuid
 
+from runtime27_hosted_inputs import V40_RELEASE
+
 root = Path.cwd()
 artifacts = root / "build/artifacts"
 artifacts.mkdir(parents=True, exist_ok=True)
@@ -57,8 +59,10 @@ sdk_routes["admitted_route"](root, sdk_route_path, sdk_route_sha256, "Release", 
 
 # Build an actual Release binary/test runner. Reuse verified dependencies and
 # production Metro resources from the already-built Debug validation checkout.
+# Preserve the Simulator app destination and let SwiftPM macro tools use the host SDK.
+report["sdk_selection"] = "PER_TARGET_FROM_ORIGINAL_SIMULATOR_DESTINATION"
 run(["xcodebuild", "build-for-testing", "-workspace", "Maktabah.xcworkspace", "-scheme", "Maktabah-iOS",
-     "-configuration", "Release", "-sdk", "iphonesimulator", "-destination", "generic/platform=iOS Simulator",
+     "-configuration", "Release", "-destination", "generic/platform=iOS Simulator",
      "-derivedDataPath", "build/ReleaseDerivedData", "-clonedSourcePackagesDirPath", "build/SourcePackages",
      "-disableAutomaticPackageResolution", "-onlyUsePackageVersionsFromResolvedFile", "-jobs", "8", "CODE_SIGN_IDENTITY=-", "CODE_SIGNING_REQUIRED=YES",
      "CODE_SIGNING_ALLOWED=YES", "COMPILER_INDEX_STORE_ENABLE=NO", "ONLY_ACTIVE_ARCH=YES", "ARCHS=arm64",
@@ -118,7 +122,8 @@ try:
     # The existing native installer validates digest/schema/quick_check and
     # installs into the ordinary managed app container. Its DEBUG entry point
     # is used only to provision data, then the Release app replaces the binary.
-    run([sys.executable, "Scripts/CI/prepare-faithful-ipad-fixtures.py", "--profile", "production"], timeout=3900)
+    run([sys.executable, "Scripts/CI/prepare-faithful-ipad-fixtures.py", "--profile", "production",
+         "--release-id", str(V40_RELEASE)], timeout=3900)
     install = json.loads((artifacts / "production-native-fixture-install.json").read_text())
     report["nativeInstallation"] = {key: install.get(key) for key in ["passed", "profileID", "shaMatched", "bookCount", "lineCount", "extractedBytes", "searchArtifactsRequested"]}
     if install.get("extractedBytes", 0) < 1_500_000_000:
