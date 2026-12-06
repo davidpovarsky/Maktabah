@@ -70,7 +70,7 @@ final class OtzariaLibraryUpdateController {
         canCancel = true
         errorMessage = nil
         progress = nil
-        installTask = Task {
+        installTask = Task { [self] in
             var acquiredResourceOwner = false
             defer {
                 isInstalling = false
