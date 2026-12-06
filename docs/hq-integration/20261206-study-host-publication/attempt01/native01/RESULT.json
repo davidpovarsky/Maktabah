@@ -1,0 +1,561 @@
+{
+  "baseline": {
+    "bytes": 11186,
+    "sha256": "47b1a0d665b34363092c1f1c5bc6b73807462b77a70def45072ed6008674c500"
+  },
+  "candidate": {
+    "bytes": 12454,
+    "sha256": "9cdd4020a5a55f28687aeec86640a89409ea2e2e5dc1e755d7d5f56aedb78122"
+  },
+  "environment": {
+    "at": "2026-12-06T18:49:44.911169+00:00",
+    "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "scope": {
+      "hostExports": "Exact loadKey, preferences, selection, predicates, bindings, retry/move/open helpers and captured actions.",
+      "navigationBoundary": "Original open method calls a recording navigation owner, without presenting UI.",
+      "notAccepted": [
+        "native UI",
+        "real providers",
+        "SDK",
+        "whole app",
+        "Study22",
+        "Release114",
+        "TestFlight"
+      ],
+      "providerBoundary": "Controlled section/relationship delivery enters the original controller and actual LibraryStudyRepository.",
+      "readerBoundary": "Controlled reader publication fields; original availability/work-identity/set-mode accessors are copied verbatim.",
+      "stateBoundary": "Real SwiftUI.View conformance; retry uses shared reference storage and nonmutating setters matching original State value semantics.",
+      "viewBoundary": "Host View-builder branch conditions projected to scalar observations; this does not instantiate or inspect rendered UI.",
+      "wholeProductionController": "Only its outer iOS conditional is removed; all declarations and bodies unchanged."
+    },
+    "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+    "xcode": "Xcode 27.0\nBuild version 27A266a\n"
+  },
+  "error": "FileNotFoundError(2, 'No such file or directory')",
+  "expectedBaselineFailures": [
+    "otzaria/before-task/bytes/error/stale text metadata error hidden synchronously",
+    "otzaria/before-task/bytes/text/stale text metadata error hidden synchronously",
+    "otzaria/before-task/edition/error/stale text metadata error hidden synchronously",
+    "otzaria/before-task/edition/text/stale text metadata error hidden synchronously",
+    "otzaria/before-task/error/error/stale text metadata error hidden synchronously",
+    "otzaria/before-task/error/text/stale text metadata error hidden synchronously",
+    "otzaria/before-task/generation/error/stale text metadata error hidden synchronously",
+    "otzaria/before-task/generation/text/stale text metadata error hidden synchronously",
+    "otzaria/before-task/mode/error/stale text metadata error hidden synchronously",
+    "otzaria/before-task/mode/text/stale text metadata error hidden synchronously",
+    "otzaria/before-task/publication-token/error/stale text metadata error hidden synchronously",
+    "otzaria/before-task/publication-token/text/stale text metadata error hidden synchronously",
+    "otzaria/before-task/readiness/error/stale text metadata error hidden synchronously",
+    "otzaria/before-task/readiness/text/stale text metadata error hidden synchronously",
+    "otzaria/before-task/request-token/error/stale text metadata error hidden synchronously",
+    "otzaria/before-task/request-token/text/stale text metadata error hidden synchronously",
+    "otzaria/before-task/unit/error/stale text metadata error hidden synchronously",
+    "otzaria/before-task/unit/text/stale text metadata error hidden synchronously",
+    "otzaria/before-task/work/error/stale text metadata error hidden synchronously",
+    "otzaria/before-task/work/text/stale text metadata error hidden synchronously",
+    "otzaria/inactive/backend-transition/clear/retained action cannot mutate inactive Study",
+    "otzaria/inactive/backend-transition/commentaryOpen/retained action cannot mutate inactive Study",
+    "otzaria/inactive/backend-transition/defaults/retained action cannot mutate inactive Study",
+    "otzaria/inactive/backend-transition/divider/retained action cannot mutate inactive Study",
+    "otzaria/inactive/backend-transition/earlier/retained action cannot mutate inactive Study",
+    "otzaria/inactive/backend-transition/later/retained action cannot mutate inactive Study",
+    "otzaria/inactive/backend-transition/retryError/retained action cannot mutate inactive Study",
+    "otzaria/inactive/backend-transition/retryLinks/retained action cannot mutate inactive Study",
+    "otzaria/inactive/backend-transition/returnBook/retained action cannot mutate inactive Study",
+    "otzaria/inactive/backend-transition/sourceOpen/retained action cannot mutate inactive Study",
+    "otzaria/inactive/backend-transition/toggle/retained action cannot mutate inactive Study",
+    "otzaria/inactive/book/clear/retained action cannot mutate inactive Study",
+    "otzaria/inactive/book/commentaryOpen/retained action cannot mutate inactive Study",
+    "otzaria/inactive/book/defaults/retained action cannot mutate inactive Study",
+    "otzaria/inactive/book/divider/retained action cannot mutate inactive Study",
+    "otzaria/inactive/book/earlier/retained action cannot mutate inactive Study",
+    "otzaria/inactive/book/later/retained action cannot mutate inactive Study",
+    "otzaria/inactive/book/retryError/retained action cannot mutate inactive Study",
+    "otzaria/inactive/book/retryLinks/retained action cannot mutate inactive Study",
+    "otzaria/inactive/book/sourceOpen/retained action cannot mutate inactive Study",
+    "otzaria/inactive/book/toggle/retained action cannot mutate inactive Study",
+    "otzaria/inactive/capabilities/clear/retained action cannot mutate inactive Study",
+    "otzaria/inactive/capabilities/commentaryOpen/retained action cannot mutate inactive Study",
+    "otzaria/inactive/capabilities/defaults/retained action cannot mutate inactive Study",
+    "otzaria/inactive/capabilities/divider/retained action cannot mutate inactive Study",
+    "otzaria/inactive/capabilities/earlier/retained action cannot mutate inactive Study",
+    "otzaria/inactive/capabilities/later/retained action cannot mutate inactive Study",
+    "otzaria/inactive/capabilities/retryError/retained action cannot mutate inactive Study",
+    "otzaria/inactive/capabilities/retryLinks/retained action cannot mutate inactive Study",
+    "otzaria/inactive/capabilities/returnBook/retained action cannot mutate inactive Study",
+    "otzaria/inactive/capabilities/sourceOpen/retained action cannot mutate inactive Study",
+    "otzaria/inactive/capabilities/toggle/retained action cannot mutate inactive Study",
+    "otzaria/retained/commentaryOpen/after source publication",
+    "otzaria/retained/commentaryOpen/before source publication",
+    "otzaria/retained/divider/after source publication",
+    "otzaria/retained/divider/before source publication",
+    "otzaria/retained/retryError/after source publication",
+    "otzaria/retained/retryError/before source publication",
+    "otzaria/retained/retryLinks/after source publication",
+    "otzaria/retained/retryLinks/before source publication",
+    "otzaria/retained/returnBook/after source publication",
+    "otzaria/retained/returnBook/before source publication",
+    "otzaria/retained/sourceOpen/after source publication",
+    "otzaria/retained/sourceOpen/before source publication",
+    "otzaria/retry/clear/old callback cannot regain new request authority",
+    "otzaria/retry/commentaryOpen/old callback cannot regain new request authority",
+    "otzaria/retry/defaults/old callback cannot regain new request authority",
+    "otzaria/retry/divider/old callback cannot regain new request authority",
+    "otzaria/retry/earlier/old callback cannot regain new request authority",
+    "otzaria/retry/later/old callback cannot regain new request authority",
+    "otzaria/retry/retryError/old callback cannot regain new request authority",
+    "otzaria/retry/retryLinks/old callback cannot regain new request authority",
+    "otzaria/retry/returnBook/old callback cannot regain new request authority",
+    "otzaria/retry/sourceOpen/old callback cannot regain new request authority",
+    "otzaria/retry/toggle/old callback cannot regain new request authority",
+    "otzaria/states/retry hides retained prior error before task",
+    "sefaria/before-task/bytes/error/stale text metadata error hidden synchronously",
+    "sefaria/before-task/bytes/text/stale text metadata error hidden synchronously",
+    "sefaria/before-task/edition/error/stale text metadata error hidden synchronously",
+    "sefaria/before-task/edition/text/stale text metadata error hidden synchronously",
+    "sefaria/before-task/error/error/stale text metadata error hidden synchronously",
+    "sefaria/before-task/error/text/stale text metadata error hidden synchronously",
+    "sefaria/before-task/generation/error/stale text metadata error hidden synchronously",
+    "sefaria/before-task/generation/text/stale text metadata error hidden synchronously",
+    "sefaria/before-task/mode/error/stale text metadata error hidden synchronously",
+    "sefaria/before-task/mode/text/stale text metadata error hidden synchronously",
+    "sefaria/before-task/publication-token/error/stale text metadata error hidden synchronously",
+    "sefaria/before-task/publication-token/text/stale text metadata error hidden synchronously",
+    "sefaria/before-task/readiness/error/stale text metadata error hidden synchronously",
+    "sefaria/before-task/readiness/text/stale text metadata error hidden synchronously",
+    "sefaria/before-task/request-token/error/stale text metadata error hidden synchronously",
+    "sefaria/before-task/request-token/text/stale text metadata error hidden synchronously",
+    "sefaria/before-task/unit/error/stale text metadata error hidden synchronously",
+    "sefaria/before-task/unit/text/stale text metadata error hidden synchronously",
+    "sefaria/before-task/work/error/stale text metadata error hidden synchronously",
+    "sefaria/before-task/work/text/stale text metadata error hidden synchronously",
+    "sefaria/inactive/backend-transition/clear/retained action cannot mutate inactive Study",
+    "sefaria/inactive/backend-transition/commentaryOpen/retained action cannot mutate inactive Study",
+    "sefaria/inactive/backend-transition/defaults/retained action cannot mutate inactive Study",
+    "sefaria/inactive/backend-transition/divider/retained action cannot mutate inactive Study",
+    "sefaria/inactive/backend-transition/earlier/retained action cannot mutate inactive Study",
+    "sefaria/inactive/backend-transition/later/retained action cannot mutate inactive Study",
+    "sefaria/inactive/backend-transition/retryError/retained action cannot mutate inactive Study",
+    "sefaria/inactive/backend-transition/retryLinks/retained action cannot mutate inactive Study",
+    "sefaria/inactive/backend-transition/returnBook/retained action cannot mutate inactive Study",
+    "sefaria/inactive/backend-transition/sourceOpen/retained action cannot mutate inactive Study",
+    "sefaria/inactive/backend-transition/toggle/retained action cannot mutate inactive Study",
+    "sefaria/inactive/book/clear/retained action cannot mutate inactive Study",
+    "sefaria/inactive/book/commentaryOpen/retained action cannot mutate inactive Study",
+    "sefaria/inactive/book/defaults/retained action cannot mutate inactive Study",
+    "sefaria/inactive/book/divider/retained action cannot mutate inactive Study",
+    "sefaria/inactive/book/earlier/retained action cannot mutate inactive Study",
+    "sefaria/inactive/book/later/retained action cannot mutate inactive Study",
+    "sefaria/inactive/book/retryError/retained action cannot mutate inactive Study",
+    "sefaria/inactive/book/retryLinks/retained action cannot mutate inactive Study",
+    "sefaria/inactive/book/sourceOpen/retained action cannot mutate inactive Study",
+    "sefaria/inactive/book/toggle/retained action cannot mutate inactive Study",
+    "sefaria/inactive/capabilities/clear/retained action cannot mutate inactive Study",
+    "sefaria/inactive/capabilities/commentaryOpen/retained action cannot mutate inactive Study",
+    "sefaria/inactive/capabilities/defaults/retained action cannot mutate inactive Study",
+    "sefaria/inactive/capabilities/divider/retained action cannot mutate inactive Study",
+    "sefaria/inactive/capabilities/earlier/retained action cannot mutate inactive Study",
+    "sefaria/inactive/capabilities/later/retained action cannot mutate inactive Study",
+    "sefaria/inactive/capabilities/retryError/retained action cannot mutate inactive Study",
+    "sefaria/inactive/capabilities/retryLinks/retained action cannot mutate inactive Study",
+    "sefaria/inactive/capabilities/returnBook/retained action cannot mutate inactive Study",
+    "sefaria/inactive/capabilities/sourceOpen/retained action cannot mutate inactive Study",
+    "sefaria/inactive/capabilities/toggle/retained action cannot mutate inactive Study",
+    "sefaria/retained/commentaryOpen/after source publication",
+    "sefaria/retained/commentaryOpen/before source publication",
+    "sefaria/retained/divider/after source publication",
+    "sefaria/retained/divider/before source publication",
+    "sefaria/retained/retryError/after source publication",
+    "sefaria/retained/retryError/before source publication",
+    "sefaria/retained/retryLinks/after source publication",
+    "sefaria/retained/retryLinks/before source publication",
+    "sefaria/retained/returnBook/after source publication",
+    "sefaria/retained/returnBook/before source publication",
+    "sefaria/retained/sourceOpen/after source publication",
+    "sefaria/retained/sourceOpen/before source publication",
+    "sefaria/retry/clear/old callback cannot regain new request authority",
+    "sefaria/retry/commentaryOpen/old callback cannot regain new request authority",
+    "sefaria/retry/defaults/old callback cannot regain new request authority",
+    "sefaria/retry/divider/old callback cannot regain new request authority",
+    "sefaria/retry/earlier/old callback cannot regain new request authority",
+    "sefaria/retry/later/old callback cannot regain new request authority",
+    "sefaria/retry/retryError/old callback cannot regain new request authority",
+    "sefaria/retry/retryLinks/old callback cannot regain new request authority",
+    "sefaria/retry/returnBook/old callback cannot regain new request authority",
+    "sefaria/retry/sourceOpen/old callback cannot regain new request authority",
+    "sefaria/retry/toggle/old callback cannot regain new request authority",
+    "sefaria/states/retry hides retained prior error before task",
+    "sefariaEmbedded/before-task/bytes/error/stale text metadata error hidden synchronously",
+    "sefariaEmbedded/before-task/bytes/text/stale text metadata error hidden synchronously",
+    "sefariaEmbedded/before-task/edition/error/stale text metadata error hidden synchronously",
+    "sefariaEmbedded/before-task/edition/text/stale text metadata error hidden synchronously",
+    "sefariaEmbedded/before-task/error/error/stale text metadata error hidden synchronously",
+    "sefariaEmbedded/before-task/error/text/stale text metadata error hidden synchronously",
+    "sefariaEmbedded/before-task/generation/error/stale text metadata error hidden synchronously",
+    "sefariaEmbedded/before-task/generation/text/stale text metadata error hidden synchronously",
+    "sefariaEmbedded/before-task/mode/error/stale text metadata error hidden synchronously",
+    "sefariaEmbedded/before-task/mode/text/stale text metadata error hidden synchronously",
+    "sefariaEmbedded/before-task/publication-token/error/stale text metadata error hidden synchronously",
+    "sefariaEmbedded/before-task/publication-token/text/stale text metadata error hidden synchronously",
+    "sefariaEmbedded/before-task/readiness/error/stale text metadata error hidden synchronously",
+    "sefariaEmbedded/before-task/readiness/text/stale text metadata error hidden synchronously",
+    "sefariaEmbedded/before-task/request-token/error/stale text metadata error hidden synchronously",
+    "sefariaEmbedded/before-task/request-token/text/stale text metadata error hidden synchronously",
+    "sefariaEmbedded/before-task/unit/error/stale text metadata error hidden synchronously",
+    "sefariaEmbedded/before-task/unit/text/stale text metadata error hidden synchronously",
+    "sefariaEmbedded/before-task/work/error/stale text metadata error hidden synchronously",
+    "sefariaEmbedded/before-task/work/text/stale text metadata error hidden synchronously",
+    "sefariaEmbedded/inactive/backend-transition/clear/retained action cannot mutate inactive Study",
+    "sefariaEmbedded/inactive/backend-transition/commentaryOpen/retained action cannot mutate inactive Study",
+    "sefariaEmbedded/inactive/backend-transition/defaults/retained action cannot mutate inactive Study",
+    "sefariaEmbedded/inactive/backend-transition/divider/retained action cannot mutate inactive Study",
+    "sefariaEmbedded/inactive/backend-transition/earlier/retained action cannot mutate inactive Study",
+    "sefariaEmbedded/inactive/backend-transition/later/retained action cannot mutate inactive Study",
+    "sefariaEmbedded/inactive/backend-transition/retryError/retained action cannot mutate inactive Study",
+    "sefariaEmbedded/inactive/backend-transition/retryLinks/retained action cannot mutate inactive Study",
+    "sefariaEmbedded/inactive/backend-transition/returnBook/retained action cannot mutate inactive Study",
+    "sefariaEmbedded/inactive/backend-transition/sourceOpen/retained action cannot mutate inactive Study",
+    "sefariaEmbedded/inactive/backend-transition/toggle/retained action cannot mutate inactive Study",
+    "sefariaEmbedded/inactive/book/clear/retained action cannot mutate inactive Study",
+    "sefariaEmbedded/inactive/book/commentaryOpen/retained action cannot mutate inactive Study",
+    "sefariaEmbedded/inactive/book/defaults/retained action cannot mutate inactive Study",
+    "sefariaEmbedded/inactive/book/divider/retained action cannot mutate inactive Study",
+    "sefariaEmbedded/inactive/book/earlier/retained action cannot mutate inactive Study",
+    "sefariaEmbedded/inactive/book/later/retained action cannot mutate inactive Study",
+    "sefariaEmbedded/inactive/book/retryError/retained action cannot mutate inactive Study",
+    "sefariaEmbedded/inactive/book/retryLinks/retained action cannot mutate inactive Study",
+    "sefariaEmbedded/inactive/book/sourceOpen/retained action cannot mutate inactive Study",
+    "sefariaEmbedded/inactive/book/toggle/retained action cannot mutate inactive Study",
+    "sefariaEmbedded/inactive/capabilities/clear/retained action cannot mutate inactive Study",
+    "sefariaEmbedded/inactive/capabilities/commentaryOpen/retained action cannot mutate inactive Study",
+    "sefariaEmbedded/inactive/capabilities/defaults/retained action cannot mutate inactive Study",
+    "sefariaEmbedded/inactive/capabilities/divider/retained action cannot mutate inactive Study",
+    "sefariaEmbedded/inactive/capabilities/earlier/retained action cannot mutate inactive Study",
+    "sefariaEmbedded/inactive/capabilities/later/retained action cannot mutate inactive Study",
+    "sefariaEmbedded/inactive/capabilities/retryError/retained action cannot mutate inactive Study",
+    "sefariaEmbedded/inactive/capabilities/retryLinks/retained action cannot mutate inactive Study",
+    "sefariaEmbedded/inactive/capabilities/returnBook/retained action cannot mutate inactive Study",
+    "sefariaEmbedded/inactive/capabilities/sourceOpen/retained action cannot mutate inactive Study",
+    "sefariaEmbedded/inactive/capabilities/toggle/retained action cannot mutate inactive Study",
+    "sefariaEmbedded/retained/commentaryOpen/after source publication",
+    "sefariaEmbedded/retained/commentaryOpen/before source publication",
+    "sefariaEmbedded/retained/divider/after source publication",
+    "sefariaEmbedded/retained/divider/before source publication",
+    "sefariaEmbedded/retained/retryError/after source publication",
+    "sefariaEmbedded/retained/retryError/before source publication",
+    "sefariaEmbedded/retained/retryLinks/after source publication",
+    "sefariaEmbedded/retained/retryLinks/before source publication",
+    "sefariaEmbedded/retained/returnBook/after source publication",
+    "sefariaEmbedded/retained/returnBook/before source publication",
+    "sefariaEmbedded/retained/sourceOpen/after source publication",
+    "sefariaEmbedded/retained/sourceOpen/before source publication",
+    "sefariaEmbedded/retry/clear/old callback cannot regain new request authority",
+    "sefariaEmbedded/retry/commentaryOpen/old callback cannot regain new request authority",
+    "sefariaEmbedded/retry/defaults/old callback cannot regain new request authority",
+    "sefariaEmbedded/retry/divider/old callback cannot regain new request authority",
+    "sefariaEmbedded/retry/earlier/old callback cannot regain new request authority",
+    "sefariaEmbedded/retry/later/old callback cannot regain new request authority",
+    "sefariaEmbedded/retry/retryError/old callback cannot regain new request authority",
+    "sefariaEmbedded/retry/retryLinks/old callback cannot regain new request authority",
+    "sefariaEmbedded/retry/returnBook/old callback cannot regain new request authority",
+    "sefariaEmbedded/retry/sourceOpen/old callback cannot regain new request authority",
+    "sefariaEmbedded/retry/toggle/old callback cannot regain new request authority",
+    "sefariaEmbedded/states/retry hides retained prior error before task"
+  ],
+  "finishedAt": "2026-12-06T18:50:17.752724+00:00",
+  "fixture": {
+    "bytes": 21436,
+    "sha256": "68bf3a12ef61f5b10520b508735ccd367254841464996f42ca99885c73e29022"
+  },
+  "nativeUIExecuted": false,
+  "originalMenuControls": {
+    "actions": {
+      "compile": {
+        "argv": [
+          "/usr/bin/xcrun",
+          "swiftc",
+          "-swift-version",
+          "6",
+          "-strict-concurrency=complete",
+          "-warnings-as-errors",
+          "-parse-as-library",
+          "/Users/m1/builds/otz-study-host-publication-native01-e4c21e0a/packet/inputs/original-menu/actions.swift",
+          "-o",
+          "/Users/m1/builds/otz-study-host-publication-native01-e4c21e0a/native01/original-menu/actions"
+        ],
+        "cwd": "/Users/m1/builds/otz-study-host-publication-native01-e4c21e0a/native01/original-menu",
+        "exitCode": 0,
+        "seconds": 0.883473,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "run": {
+        "argv": [
+          "/Users/m1/builds/otz-study-host-publication-native01-e4c21e0a/native01/original-menu/actions",
+          "/Users/m1/builds/otz-study-host-publication-native01-e4c21e0a/native01/original-menu/actions-result.json"
+        ],
+        "cwd": "/Users/m1/builds/otz-study-host-publication-native01-e4c21e0a/native01/original-menu",
+        "exitCode": 0,
+        "seconds": 0.145203,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 1337,
+          "sha256": "5547587e273365cac497fdf5e99cee401abf3002d5ff3e8ed3b2449b616b85dc"
+        }
+      }
+    }
+  },
+  "originalProviderExecuted": false,
+  "preparationSHA256": "e58d4f06c1a78b1fdfcfc1c65848cd8e08d3041d50ac0be8a3dd3568a3b002eb",
+  "productionInputs": {
+    "Source/Core/TextProcessing/SourceTextIdentity.swift": {
+      "bytes": 1110,
+      "gitBlob": "1fdac52a6cf28878c6491591d63ea4a5268c0e7d",
+      "sha256": "ae0806bded0f9f6ec44a697158a2744ed59ca25ae21394b502e11eeef91c47fb"
+    },
+    "Source/Features/Reader/ViewModel/ReaderViewModel.swift": {
+      "bytes": 19073,
+      "gitBlob": "f86231edd46cab8e210b31cf78af98559b13a572",
+      "sha256": "3dc1669b3e1c3380ab01c4c302ada16924fa58e9b3472043157d08b2ab3288ca"
+    },
+    "Source/LibraryBackend/LibraryBackendModels.swift": {
+      "bytes": 32419,
+      "gitBlob": "99449ab86273bbf6e9f128bf0f5e64f4bafd0821",
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    "Source/LibraryBackend/LibraryBackendProtocols.swift": {
+      "bytes": 9146,
+      "gitBlob": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+    },
+    "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift": {
+      "bytes": 5935,
+      "gitBlob": "e243bf5955b3c3e0a520085100ab4429195d7917",
+      "sha256": "735480077488a64d89e6bec8559e8dfc550a31a1769dccd0bb7a088418e27811"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyColumnPlan.swift": {
+      "bytes": 3795,
+      "gitBlob": "b7723d4c81e0f699dc5bb0c2b2dc4b69ee25d59b",
+      "sha256": "dd13870ae4fa1ef4e64db2a509878948b3fc6e582eb940a4b148cf7f58317eb8"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift": {
+      "bytes": 13244,
+      "gitBlob": "0fb94bff8cf5075aaf7aa2638b486e78135cc0e1",
+      "sha256": "4d1d0b45f3e1edc8bc4887eb46ccd8940f74759a869eca62b316cb8d9bb61108"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutControls.swift": {
+      "bytes": 9689,
+      "gitBlob": "e86216d4dd44eb9029eb0bc6961c9ae3e284840f",
+      "sha256": "31e5179bc45ddfd4fd329885485b89629f16c92a52366a2fea617dc51eb5e354"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutPreferences.swift": {
+      "bytes": 11604,
+      "gitBlob": "02390145d1c8c29b23a2dde9ff1c4cd4013b937c",
+      "sha256": "fda7814f5743128c0cbe8efe803f7398272b0e489f96378ae2a13987982ff894"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift": {
+      "bytes": 12633,
+      "gitBlob": "f5fdfa518dccf0edaa0ef0903067cf28076354c7",
+      "sha256": "b72f7bcf444c84c8db9ea83df141ea6ea59bc0b71d65974834d9596c521b6dc0"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift": {
+      "bytes": 12693,
+      "gitBlob": "b8a36919908d6b6ae636b17d44001f6aa81bfd3a",
+      "sha256": "800c9b6acd26eeb07b602b62d009ec48355da0725c7fb5b153e0900bbbbc3848"
+    },
+    "Source/Sefaria/Domain/SefariaModels.swift": {
+      "bytes": 15510,
+      "gitBlob": "db3ec99fc81e6f6f1a7be24819d1d32ee06f045c",
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e"
+    },
+    "Tests/HQ/study-layout/StudyHostPublicationChecks.swift": {
+      "bytes": 21436,
+      "gitBlob": "46b6dc776a154cfbeaf784a1288ae663e25de6cd",
+      "sha256": "68bf3a12ef61f5b10520b508735ccd367254841464996f42ca99885c73e29022"
+    },
+    "Tests/HQ/study-layout/export_study_host_action_tests.py": {
+      "bytes": 15606,
+      "gitBlob": "2b074616a0dfe47a9eb0d7c69ddc0c6080c62cfa",
+      "sha256": "e25b66dbe4ed93f5770736bc9f511a27ffa48622d20983467446ccf1b23e3c4b"
+    },
+    "Tests/HQ/study-layout/export_study_host_selection_tests.py": {
+      "bytes": 13057,
+      "gitBlob": "766252097717e2c1364dc7ce9ef8d40183e52d4d",
+      "sha256": "846ec78e2dd4db7c12facf55a92136ef15c3ab8b191a45081872b0a4f9f4f953"
+    },
+    "Tests/HQ/study-layout/study_host_publication_checks.py": {
+      "bytes": 27216,
+      "gitBlob": "2ccbe4f2bb838a3bbfcabc16dfa94642b989b332",
+      "sha256": "c3aeb362777d4ccb138273aefdea12fce076676707b7bf1cef2dc9b33190c69e"
+    }
+  },
+  "scope": {
+    "hostExports": "Exact loadKey, preferences, selection, predicates, bindings, retry/move/open helpers and captured actions.",
+    "navigationBoundary": "Original open method calls a recording navigation owner, without presenting UI.",
+    "notAccepted": [
+      "native UI",
+      "real providers",
+      "SDK",
+      "whole app",
+      "Study22",
+      "Release114",
+      "TestFlight"
+    ],
+    "providerBoundary": "Controlled section/relationship delivery enters the original controller and actual LibraryStudyRepository.",
+    "readerBoundary": "Controlled reader publication fields; original availability/work-identity/set-mode accessors are copied verbatim.",
+    "stateBoundary": "Real SwiftUI.View conformance; retry uses shared reference storage and nonmutating setters matching original State value semantics.",
+    "viewBoundary": "Host View-builder branch conditions projected to scalar observations; this does not instantiate or inspect rendered UI.",
+    "wholeProductionController": "Only its outer iOS conditional is removed; all declarations and bodies unchanged."
+  },
+  "startedAt": "2026-12-06T18:49:45.362546+00:00",
+  "status": "FAIL",
+  "variants": {
+    "baseline": {
+      "binary": {
+        "bytes": 2079992,
+        "sha256": "4cbed3608083d4c1d2311ee16ca63a4f7f2eef7d279d622d9272e94a10d32d80"
+      },
+      "checks": {
+        "failed": 228,
+        "passed": 405,
+        "pendingProviderCallbacks": 0,
+        "total": 633
+      },
+      "compile": {
+        "argv": [
+          "/usr/bin/xcrun",
+          "swiftc",
+          "-swift-version",
+          "6",
+          "-strict-concurrency=complete",
+          "-warnings-as-errors",
+          "-parse-as-library",
+          "/Users/m1/builds/otz-study-host-publication-native01-e4c21e0a/packet/inputs/Source/LibraryBackend/LibraryBackendModels.swift",
+          "/Users/m1/builds/otz-study-host-publication-native01-e4c21e0a/packet/inputs/Source/LibraryBackend/LibraryBackendProtocols.swift",
+          "/Users/m1/builds/otz-study-host-publication-native01-e4c21e0a/packet/inputs/Source/Sefaria/Domain/SefariaModels.swift",
+          "/Users/m1/builds/otz-study-host-publication-native01-e4c21e0a/packet/inputs/Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift",
+          "/Users/m1/builds/otz-study-host-publication-native01-e4c21e0a/packet/inputs/Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift",
+          "/Users/m1/builds/otz-study-host-publication-native01-e4c21e0a/packet/inputs/Source/LibraryBackend/StudyLayout/LibraryStudyColumnPlan.swift",
+          "/Users/m1/builds/otz-study-host-publication-native01-e4c21e0a/packet/inputs/Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift",
+          "/Users/m1/builds/otz-study-host-publication-native01-e4c21e0a/packet/inputs/Source/Core/TextProcessing/SourceTextIdentity.swift",
+          "/Users/m1/builds/otz-study-host-publication-native01-e4c21e0a/packet/inputs/Source/LibraryBackend/StudyLayout/LibraryStudyLayoutPreferences.swift",
+          "/Users/m1/builds/otz-study-host-publication-native01-e4c21e0a/packet/inputs/OriginalController.swift",
+          "/Users/m1/builds/otz-study-host-publication-native01-e4c21e0a/packet/inputs/OriginalHostChecks.swift",
+          "/Users/m1/builds/otz-study-host-publication-native01-e4c21e0a/packet/inputs/baseline/OriginalHostBoundary.swift",
+          "-o",
+          "/Users/m1/builds/otz-study-host-publication-native01-e4c21e0a/native01/baseline/host-publication-checks"
+        ],
+        "cwd": "/Users/m1/builds/otz-study-host-publication-native01-e4c21e0a/native01/baseline",
+        "exitCode": 0,
+        "seconds": 19.550684,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "observation": {
+        "bytes": 109350,
+        "sha256": "b9509f08282560471203ca63850824e6e756b118b7b95db57e70895b17900649"
+      },
+      "run": {
+        "argv": [
+          "/Users/m1/builds/otz-study-host-publication-native01-e4c21e0a/native01/baseline/host-publication-checks",
+          "/Users/m1/builds/otz-study-host-publication-native01-e4c21e0a/native01/baseline/OBSERVATION.json"
+        ],
+        "cwd": "/Users/m1/builds/otz-study-host-publication-native01-e4c21e0a/native01/baseline",
+        "exitCode": 0,
+        "seconds": 0.326359,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 50405,
+          "sha256": "640c007fc18a3ab93fe06597ce0c8f00cf71971b5b40c6971a346b8dab79f040"
+        }
+      }
+    },
+    "candidate": {
+      "binary": {
+        "bytes": 2079832,
+        "sha256": "5e1e881f76887a5ea8d1e12668bdccdab3480a771a179559f76c87c19350b958"
+      },
+      "checks": {
+        "failed": 0,
+        "passed": 633,
+        "pendingProviderCallbacks": 0,
+        "total": 633
+      },
+      "compile": {
+        "argv": [
+          "/usr/bin/xcrun",
+          "swiftc",
+          "-swift-version",
+          "6",
+          "-strict-concurrency=complete",
+          "-warnings-as-errors",
+          "-parse-as-library",
+          "/Users/m1/builds/otz-study-host-publication-native01-e4c21e0a/packet/inputs/Source/LibraryBackend/LibraryBackendModels.swift",
+          "/Users/m1/builds/otz-study-host-publication-native01-e4c21e0a/packet/inputs/Source/LibraryBackend/LibraryBackendProtocols.swift",
+          "/Users/m1/builds/otz-study-host-publication-native01-e4c21e0a/packet/inputs/Source/Sefaria/Domain/SefariaModels.swift",
+          "/Users/m1/builds/otz-study-host-publication-native01-e4c21e0a/packet/inputs/Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift",
+          "/Users/m1/builds/otz-study-host-publication-native01-e4c21e0a/packet/inputs/Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift",
+          "/Users/m1/builds/otz-study-host-publication-native01-e4c21e0a/packet/inputs/Source/LibraryBackend/StudyLayout/LibraryStudyColumnPlan.swift",
+          "/Users/m1/builds/otz-study-host-publication-native01-e4c21e0a/packet/inputs/Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift",
+          "/Users/m1/builds/otz-study-host-publication-native01-e4c21e0a/packet/inputs/Source/Core/TextProcessing/SourceTextIdentity.swift",
+          "/Users/m1/builds/otz-study-host-publication-native01-e4c21e0a/packet/inputs/Source/LibraryBackend/StudyLayout/LibraryStudyLayoutPreferences.swift",
+          "/Users/m1/builds/otz-study-host-publication-native01-e4c21e0a/packet/inputs/OriginalController.swift",
+          "/Users/m1/builds/otz-study-host-publication-native01-e4c21e0a/packet/inputs/OriginalHostChecks.swift",
+          "/Users/m1/builds/otz-study-host-publication-native01-e4c21e0a/packet/inputs/candidate/OriginalHostBoundary.swift",
+          "-o",
+          "/Users/m1/builds/otz-study-host-publication-native01-e4c21e0a/native01/candidate/host-publication-checks"
+        ],
+        "cwd": "/Users/m1/builds/otz-study-host-publication-native01-e4c21e0a/native01/candidate",
+        "exitCode": 0,
+        "seconds": 11.238405,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "observation": {
+        "bytes": 109120,
+        "sha256": "c48582fbebcf8260a2aea200c1496ffb2314a0df2842da68730481a210874395"
+      },
+      "run": {
+        "argv": [
+          "/Users/m1/builds/otz-study-host-publication-native01-e4c21e0a/native01/candidate/host-publication-checks",
+          "/Users/m1/builds/otz-study-host-publication-native01-e4c21e0a/native01/candidate/OBSERVATION.json"
+        ],
+        "cwd": "/Users/m1/builds/otz-study-host-publication-native01-e4c21e0a/native01/candidate",
+        "exitCode": 0,
+        "seconds": 0.23808,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 50405,
+          "sha256": "ef42d4f28ea58d394e1fd099a552add2445e239f28618a7a7ebed5f7cd6cd5cf"
+        }
+      }
+    }
+  }
+}

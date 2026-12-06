@@ -14,7 +14,9 @@ import json
 PRELUDE = r'''import XCTest
 import SwiftUI
 
+private enum LibraryStudyLayoutMode { case book, integrated }
 private struct LibraryStudyLayoutPreferences: Equatable {
+    var mode = LibraryStudyLayoutMode.integrated
     var selectedGroupIDs: [String]?
     var leftGroupID: String? = "saved-left"
     var rightGroupID: String? = "saved-right"
@@ -27,6 +29,8 @@ private struct LibraryStudyLayoutPreferences: Equatable {
         didSet { writes += 1 }
     }
     var writes = 0
+    var studyLayoutAvailable = true
+    var sourceRequestKey: () -> String = { "source-1" }
 }
 
 __ORIGINAL_GROUP__
@@ -36,11 +40,14 @@ __ORIGINAL_GROUP__
     var isCurrentSource = true
     var groups: [LibraryStudyCommentaryGroup] = []
     func isCurrent(_ reader: MenuBoundaryReader) -> Bool { isCurrentSource }
+    static func key(for reader: MenuBoundaryReader) -> String { reader.sourceRequestKey() }
 
 __ORIGINAL_SELECTED__
 }
 
+private typealias LibraryStudyLayoutController = MenuBoundaryModel
 @MainActor private struct MenuSelectionProbe {
+    private let retry = 0
     let viewModel = MenuBoundaryReader()
     let model = MenuBoundaryModel()
 
@@ -49,6 +56,8 @@ __ORIGINAL_BINDING__
 
     init(selected: [String]? = nil, available: [String] = ["a", "b", "c", "d"]) {
         model.groups = available.map { Self.group($0) }
+        let originalModel = model
+        viewModel.sourceRequestKey = { originalModel.requestKey }
         viewModel.studyLayoutPreferences.selectedGroupIDs = selected
         viewModel.writes = 0
     }
@@ -191,6 +200,21 @@ TESTS = r'''
 }
 '''
 
+def declaration(source, marker):
+    start = source.index(marker) if source.count(marker) == 1 else -1
+    if start < 0:
+        raise ValueError("Expected one original declaration: " + marker)
+    brace = source.index("{", start)
+    depth = 0
+    for end in range(brace, len(source)):
+        if source[end] == "{":
+            depth += 1
+        elif source[end] == "}":
+            depth -= 1
+            if depth == 0:
+                return source[start:end + 1]
+    raise ValueError("Unterminated original declaration")
+
 def only(source, marker):
     if source.count(marker) != 1:
         raise ValueError(f"Expected one exact original marker: {marker}")
@@ -214,6 +238,9 @@ def export(source_path, controller_path, output):
     for marker in prop_markers:
         only(source, marker)
     properties = "\n".join(prop_markers)
+    if "    private func isCurrent(sourceKey:" in source:
+        properties += "\n" + declaration(source, "    private var loadKey:")
+        properties += "\n" + declaration(source, "    private func isCurrent(sourceKey:")
     helper = "    private func commentarySelection(for group: LibraryStudyCommentaryGroup) -> Binding<Bool> {"
     if helper in source:
         start = only(source, helper)
@@ -242,7 +269,7 @@ def export(source_path, controller_path, output):
         "original_host_properties_sha256": digest(properties.encode()),
         "tests_sha256": digest(TESTS.encode()), "generated_sha256": digest(generated.encode()),
         "case_count": 12, "native_framework": "SwiftUI.Binding",
-        "boundary_doubles": ["Reader preference storage and write count", "original source readiness predicate"],
+        "boundary_doubles": ["Reader preference storage and write count", "original source readiness predicate", "tracked reader key follows the explicit model-key boundary; original loadKey/helper exported when present"],
         "execution_at_export": "NOT_RUN", "rendered_menu_acceptance": False,
         "provider_acceptance": False, "full_application_acceptance": False
     }

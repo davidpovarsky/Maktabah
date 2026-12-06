@@ -33,18 +33,27 @@ struct LibraryStudyReaderHost<Original: View>: View {
             } else {
                 GeometryReader { geometry in
                     let effective = effectiveMode(width: geometry.size.width)
+                    let sourceIsCurrent = model.isCurrent(viewModel)
                     VStack(spacing: 0) {
-                        contextBar(effective: effective)
-                        Divider()
-                        if model.isLoading && model.blocks.isEmpty {
+                        if sourceIsCurrent {
+                            contextBar(effective: effective)
+                            Divider()
+                        }
+                        if !sourceIsCurrent || (model.isLoading && model.blocks.isEmpty) {
                             ProgressView(text("Loading text…", "טעינת הטקסט…"))
                                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                         } else if let error = model.error {
                             ContentUnavailableView {
                                 Label(text("Text unavailable", "הטקסט אינו זמין"), systemImage: "book.closed")
                             } description: { Text(error) } actions: {
-                                Button(text("Retry", "ניסיון נוסף")) { reload() }
-                                Button(text("Return to Book", "חזרה לספר")) { viewModel.setStudyLayoutMode(.book) }
+                                Button(text("Retry", "ניסיון נוסף")) { [sourceKey = loadKey] in
+                                    guard isCurrent(sourceKey: sourceKey) else { return }
+                                    reload()
+                                }
+                                Button(text("Return to Book", "חזרה לספר")) { [sourceKey = loadKey] in
+                                    guard isCurrent(sourceKey: sourceKey) else { return }
+                                    viewModel.setStudyLayoutMode(.book)
+                                }
                             }
                         } else {
                             layout(effective, width: geometry.size.width)
@@ -115,16 +124,22 @@ struct LibraryStudyReaderHost<Original: View>: View {
 
     private func sourcePane(integrated: Bool, width: CGFloat, groups: [String]? = nil) -> some View {
         LibraryStudySourcePane(model: model, reader: viewModel, integrated: integrated,
-            width: width, selectedGroups: groups ?? selected, onOpen: open)
+            width: width, selectedGroups: groups ?? selected, onOpen: { [sourceKey = loadKey] locator in
+                open(locator, sourceKey: sourceKey)
+            })
     }
 
     private func commentaryPane(side: LibraryStudyCommentaryPane.Side, width: CGFloat) -> some View {
         LibraryStudyCommentaryPane(model: model, reader: viewModel, side: side,
-            selectedGroups: selected, onOpen: open)
+            selectedGroups: selected, onOpen: { [sourceKey = loadKey] locator in
+                open(locator, sourceKey: sourceKey)
+            })
     }
 
     private var sideFraction: Binding<Double> {
-        Binding(get: { preferences.sideFraction }, set: { value in
+        let sourceKey = loadKey
+        return Binding(get: { preferences.sideFraction }, set: { value in
+            guard isCurrent(sourceKey: sourceKey) else { return }
             var next = preferences; next.sideFraction = value; viewModel.studyLayoutPreferences = next
         })
     }
@@ -133,8 +148,8 @@ struct LibraryStudyReaderHost<Original: View>: View {
         HStack(spacing: 12) {
             Menu {
                 ForEach(model.groups) { group in
-                    Toggle(isOn: Binding(get: { selected.contains(group.id) }, set: { [sourceKey = model.requestKey] enabled in
-                        guard model.requestKey == sourceKey, model.isCurrent(viewModel),
+                    Toggle(isOn: Binding(get: { selected.contains(group.id) }, set: { [sourceKey = loadKey] enabled in
+                        guard isCurrent(sourceKey: sourceKey),
                               model.groups.contains(where: { $0.id == group.id }) else { return }
                         var next = preferences
                         var ids = selected.filter { $0 != group.id }
@@ -152,20 +167,20 @@ struct LibraryStudyReaderHost<Original: View>: View {
                         Menu(text("Commentary Order", "סדר המפרשים")) {
                             ForEach(Array(selected.enumerated()), id: \.element) { index, id in
                                 Menu(model.groups.first(where: { $0.id == id })?.title ?? id) {
-                                    Button(text("Move Earlier", "הקדמה בסדר")) { [sourceKey = model.requestKey] in moveGroup(id, by: -1, sourceKey: sourceKey) }
+                                    Button(text("Move Earlier", "הקדמה בסדר")) { [sourceKey = loadKey] in moveGroup(id, by: -1, sourceKey: sourceKey) }
                                         .disabled(index == 0)
-                                    Button(text("Move Later", "דחייה בסדר")) { [sourceKey = model.requestKey] in moveGroup(id, by: 1, sourceKey: sourceKey) }
+                                    Button(text("Move Later", "דחייה בסדר")) { [sourceKey = loadKey] in moveGroup(id, by: 1, sourceKey: sourceKey) }
                                         .disabled(index == selected.count - 1)
                                 }
                             }
                         }
                     }
-                    Button(text("Default Commentaries", "מפרשי ברירת המחדל")) { [sourceKey = model.requestKey] in
-                        guard model.requestKey == sourceKey, model.isCurrent(viewModel) else { return }
+                    Button(text("Default Commentaries", "מפרשי ברירת המחדל")) { [sourceKey = loadKey] in
+                        guard isCurrent(sourceKey: sourceKey) else { return }
                         var next = preferences; next.selectedGroupIDs = nil; viewModel.studyLayoutPreferences = next
                     }
-                    Button(text("Clear Selection", "ניקוי הבחירה")) { [sourceKey = model.requestKey] in
-                        guard model.requestKey == sourceKey, model.isCurrent(viewModel) else { return }
+                    Button(text("Clear Selection", "ניקוי הבחירה")) { [sourceKey = loadKey] in
+                        guard isCurrent(sourceKey: sourceKey) else { return }
                         var next = preferences; next.selectedGroupIDs = []; viewModel.studyLayoutPreferences = next
                     }
                 }
@@ -181,7 +196,10 @@ struct LibraryStudyReaderHost<Original: View>: View {
                     .font(.caption).foregroundStyle(.secondary)
             }
             if model.linksError != nil {
-                Button { reload() } label: { Label(text("Retry", "ניסיון נוסף"), systemImage: "arrow.clockwise") }
+                Button { [sourceKey = loadKey] in
+                    guard isCurrent(sourceKey: sourceKey) else { return }
+                    reload()
+                } label: { Label(text("Retry", "ניסיון נוסף"), systemImage: "arrow.clockwise") }
             }
         }
         .font(.callout)
@@ -190,12 +208,21 @@ struct LibraryStudyReaderHost<Original: View>: View {
 
     private func reload() { model.retry(); retry += 1 }
     private func moveGroup(_ id: String, by delta: Int, sourceKey: String) {
-        guard model.requestKey == sourceKey, model.isCurrent(viewModel) else { return }
+        guard isCurrent(sourceKey: sourceKey) else { return }
         var groups = selected
         guard let index = groups.firstIndex(of: id), groups.indices.contains(index + delta) else { return }
         groups.swapAt(index, index + delta)
         var next = preferences; next.selectedGroupIDs = groups; viewModel.studyLayoutPreferences = next
     }
-    private func open(_ locator: TextLocator) { navigation.openTorahInspectorLocationInNewTab(locator) }
+    /// Retained controls belong to the same task identity as their source.
+    /// Retry changes that identity even when the canonical reader source is equal.
+    private func isCurrent(sourceKey: String) -> Bool {
+        sourceKey == loadKey && preferences.mode != .book
+            && viewModel.studyLayoutAvailable && model.isCurrent(viewModel)
+    }
+    private func open(_ locator: TextLocator, sourceKey: String) {
+        guard isCurrent(sourceKey: sourceKey) else { return }
+        navigation.openTorahInspectorLocationInNewTab(locator)
+    }
 }
 #endif

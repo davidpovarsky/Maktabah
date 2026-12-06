@@ -13,7 +13,9 @@ import json
 PRELUDE = r'''import Foundation
 import Darwin
 
+private enum LibraryStudyLayoutMode { case book, integrated }
 private struct LibraryStudyLayoutPreferences: Equatable {
+    var mode = LibraryStudyLayoutMode.integrated
     var selectedGroupIDs: [String]?
     var leftGroupID: String? = "saved-left"
     var rightGroupID: String? = "saved-right"
@@ -25,6 +27,8 @@ private struct LibraryStudyLayoutPreferences: Equatable {
         didSet { writes += 1 }
     }
     var writes = 0
+    var studyLayoutAvailable = true
+    var sourceRequestKey: () -> String = { "source-1" }
 }
 __GROUP__
 @MainActor private final class MenuBoundaryModel {
@@ -32,9 +36,12 @@ __GROUP__
     var isCurrentSource = true
     var groups: [LibraryStudyCommentaryGroup] = []
     func isCurrent(_ reader: MenuBoundaryReader) -> Bool { isCurrentSource }
+    static func key(for reader: MenuBoundaryReader) -> String { reader.sourceRequestKey() }
 __SELECTED__
 }
+private typealias LibraryStudyLayoutController = MenuBoundaryModel
 @MainActor private struct MenuActionsProbe {
+    private let retry = 0
     let viewModel = MenuBoundaryReader()
     let model = MenuBoundaryModel()
 __PROPERTIES__
@@ -44,6 +51,8 @@ __MOVE__
         model.groups = available.map {
             LibraryStudyCommentaryGroup(id: $0, title: $0, category: "fixture", isCommentary: true, count: 1)
         }
+        let originalModel = model
+        viewModel.sourceRequestKey = { originalModel.requestKey }
         viewModel.studyLayoutPreferences.selectedGroupIDs = selected
         viewModel.writes = 0
     }
@@ -248,6 +257,21 @@ CASES = r'''
 }
 '''
 
+def declaration(source, marker):
+    start = source.index(marker) if source.count(marker) == 1 else -1
+    if start < 0:
+        raise ValueError("Expected one original declaration: " + marker)
+    brace = source.index("{", start)
+    depth = 0
+    for end in range(brace, len(source)):
+        if source[end] == "{":
+            depth += 1
+        elif source[end] == "}":
+            depth -= 1
+            if depth == 0:
+                return source[start:end + 1]
+    raise ValueError("Unterminated original declaration")
+
 def one(source, marker):
     if source.count(marker) != 1:
         raise ValueError(f"Expected one original marker: {marker}")
@@ -284,6 +308,8 @@ def main():
     ]
     for p in props:
         one(source, p)
+    if "    private var loadKey:" in source and "    private func isCurrent(sourceKey:" in source:
+        props.append(declaration(source, "    private var loadKey:"))
     fragments = {
         "__GROUP__": group, "__SELECTED__": selected, "__PROPERTIES__": "\n".join(props),
         "__MOVE__": source[one(source, "    private func moveGroup("):one(source, "    private func open(")].rstrip(),
@@ -303,7 +329,7 @@ def main():
         "fragment_sha256": {k: sha(v.encode()) for k, v in fragments.items()},
         "case_bodies_sha256": sha(CASES.encode()), "generated_sha256": sha(generated.encode()),
         "case_count": 12, "original_actions_copied_verbatim": 4,
-        "boundary_doubles": ["Reader preference state/write counting", "original current-source predicate"],
+        "boundary_doubles": ["Reader preference state/write counting", "original current-source predicate", "tracked reader key follows the explicit model-key boundary; original loadKey/helper exported when present"],
         "scope": "NATIVE_ORIGINAL_SWIFT_CALLBACK_COMPONENT_ONLY",
         "execution_at_export": "NOT_RUN", "rendered_menu": False, "full_application_acceptance": False
     }

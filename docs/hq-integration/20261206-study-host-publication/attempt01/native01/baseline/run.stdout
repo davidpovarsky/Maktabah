@@ -1,0 +1,633 @@
+PASS otzaria/current/sourceOpen retains original effect
+PASS otzaria/current/commentaryOpen retains original effect
+PASS otzaria/current/retryError retains original effect
+PASS otzaria/current/retryLinks retains original effect
+PASS otzaria/current/returnBook retains original effect
+PASS otzaria/current/divider retains original effect
+PASS otzaria/current/toggle retains original effect
+PASS otzaria/current/earlier retains original effect
+PASS otzaria/current/later retains original effect
+PASS otzaria/current/defaults retains original effect
+PASS otzaria/current/clear retains original effect
+PASS otzaria/current/layout typography changes keep source authority
+PASS otzaria/before-task/edition/text/existing task identity observes exact source transition
+PASS otzaria/before-task/edition/text/original identity retired while study remains available
+PASS otzaria/before-task/edition/text/no task or clearing was executed
+FAIL otzaria/before-task/edition/text/stale text metadata error hidden synchronously
+PASS otzaria/before-task/edition/error/existing task identity observes exact source transition
+PASS otzaria/before-task/edition/error/original identity retired while study remains available
+PASS otzaria/before-task/edition/error/no task or clearing was executed
+FAIL otzaria/before-task/edition/error/stale text metadata error hidden synchronously
+PASS otzaria/before-task/mode/text/existing task identity observes exact source transition
+PASS otzaria/before-task/mode/text/original identity retired while study remains available
+PASS otzaria/before-task/mode/text/no task or clearing was executed
+FAIL otzaria/before-task/mode/text/stale text metadata error hidden synchronously
+PASS otzaria/before-task/mode/error/existing task identity observes exact source transition
+PASS otzaria/before-task/mode/error/original identity retired while study remains available
+PASS otzaria/before-task/mode/error/no task or clearing was executed
+FAIL otzaria/before-task/mode/error/stale text metadata error hidden synchronously
+PASS otzaria/before-task/bytes/text/existing task identity observes exact source transition
+PASS otzaria/before-task/bytes/text/original identity retired while study remains available
+PASS otzaria/before-task/bytes/text/no task or clearing was executed
+FAIL otzaria/before-task/bytes/text/stale text metadata error hidden synchronously
+PASS otzaria/before-task/bytes/error/existing task identity observes exact source transition
+PASS otzaria/before-task/bytes/error/original identity retired while study remains available
+PASS otzaria/before-task/bytes/error/no task or clearing was executed
+FAIL otzaria/before-task/bytes/error/stale text metadata error hidden synchronously
+PASS otzaria/before-task/work/text/existing task identity observes exact source transition
+PASS otzaria/before-task/work/text/original identity retired while study remains available
+PASS otzaria/before-task/work/text/no task or clearing was executed
+FAIL otzaria/before-task/work/text/stale text metadata error hidden synchronously
+PASS otzaria/before-task/work/error/existing task identity observes exact source transition
+PASS otzaria/before-task/work/error/original identity retired while study remains available
+PASS otzaria/before-task/work/error/no task or clearing was executed
+FAIL otzaria/before-task/work/error/stale text metadata error hidden synchronously
+PASS otzaria/before-task/unit/text/existing task identity observes exact source transition
+PASS otzaria/before-task/unit/text/original identity retired while study remains available
+PASS otzaria/before-task/unit/text/no task or clearing was executed
+FAIL otzaria/before-task/unit/text/stale text metadata error hidden synchronously
+PASS otzaria/before-task/unit/error/existing task identity observes exact source transition
+PASS otzaria/before-task/unit/error/original identity retired while study remains available
+PASS otzaria/before-task/unit/error/no task or clearing was executed
+FAIL otzaria/before-task/unit/error/stale text metadata error hidden synchronously
+PASS otzaria/before-task/request-token/text/existing task identity observes exact source transition
+PASS otzaria/before-task/request-token/text/original identity retired while study remains available
+PASS otzaria/before-task/request-token/text/no task or clearing was executed
+FAIL otzaria/before-task/request-token/text/stale text metadata error hidden synchronously
+PASS otzaria/before-task/request-token/error/existing task identity observes exact source transition
+PASS otzaria/before-task/request-token/error/original identity retired while study remains available
+PASS otzaria/before-task/request-token/error/no task or clearing was executed
+FAIL otzaria/before-task/request-token/error/stale text metadata error hidden synchronously
+PASS otzaria/before-task/publication-token/text/existing task identity observes exact source transition
+PASS otzaria/before-task/publication-token/text/original identity retired while study remains available
+PASS otzaria/before-task/publication-token/text/no task or clearing was executed
+FAIL otzaria/before-task/publication-token/text/stale text metadata error hidden synchronously
+PASS otzaria/before-task/publication-token/error/existing task identity observes exact source transition
+PASS otzaria/before-task/publication-token/error/original identity retired while study remains available
+PASS otzaria/before-task/publication-token/error/no task or clearing was executed
+FAIL otzaria/before-task/publication-token/error/stale text metadata error hidden synchronously
+PASS otzaria/before-task/generation/text/existing task identity observes exact source transition
+PASS otzaria/before-task/generation/text/original identity retired while study remains available
+PASS otzaria/before-task/generation/text/no task or clearing was executed
+FAIL otzaria/before-task/generation/text/stale text metadata error hidden synchronously
+PASS otzaria/before-task/generation/error/existing task identity observes exact source transition
+PASS otzaria/before-task/generation/error/original identity retired while study remains available
+PASS otzaria/before-task/generation/error/no task or clearing was executed
+FAIL otzaria/before-task/generation/error/stale text metadata error hidden synchronously
+PASS otzaria/before-task/readiness/text/existing task identity observes exact source transition
+PASS otzaria/before-task/readiness/text/original identity retired while study remains available
+PASS otzaria/before-task/readiness/text/no task or clearing was executed
+FAIL otzaria/before-task/readiness/text/stale text metadata error hidden synchronously
+PASS otzaria/before-task/readiness/error/existing task identity observes exact source transition
+PASS otzaria/before-task/readiness/error/original identity retired while study remains available
+PASS otzaria/before-task/readiness/error/no task or clearing was executed
+FAIL otzaria/before-task/readiness/error/stale text metadata error hidden synchronously
+PASS otzaria/before-task/error/text/existing task identity observes exact source transition
+PASS otzaria/before-task/error/text/original identity retired while study remains available
+PASS otzaria/before-task/error/text/no task or clearing was executed
+FAIL otzaria/before-task/error/text/stale text metadata error hidden synchronously
+PASS otzaria/before-task/error/error/existing task identity observes exact source transition
+PASS otzaria/before-task/error/error/original identity retired while study remains available
+PASS otzaria/before-task/error/error/no task or clearing was executed
+FAIL otzaria/before-task/error/error/stale text metadata error hidden synchronously
+FAIL otzaria/retained/sourceOpen/before source publication
+FAIL otzaria/retained/sourceOpen/after source publication
+FAIL otzaria/retained/commentaryOpen/before source publication
+FAIL otzaria/retained/commentaryOpen/after source publication
+FAIL otzaria/retained/retryError/before source publication
+FAIL otzaria/retained/retryError/after source publication
+FAIL otzaria/retained/retryLinks/before source publication
+FAIL otzaria/retained/retryLinks/after source publication
+FAIL otzaria/retained/returnBook/before source publication
+FAIL otzaria/retained/returnBook/after source publication
+FAIL otzaria/retained/divider/before source publication
+FAIL otzaria/retained/divider/after source publication
+PASS otzaria/retained/toggle/before source publication
+PASS otzaria/retained/toggle/after source publication
+PASS otzaria/retained/earlier/before source publication
+PASS otzaria/retained/earlier/after source publication
+PASS otzaria/retained/later/before source publication
+PASS otzaria/retained/later/after source publication
+PASS otzaria/retained/defaults/before source publication
+PASS otzaria/retained/defaults/after source publication
+PASS otzaria/retained/clear/before source publication
+PASS otzaria/retained/clear/after source publication
+PASS otzaria/retry/sourceOpen/same original source identity restored
+FAIL otzaria/retry/sourceOpen/old callback cannot regain new request authority
+PASS otzaria/retry/commentaryOpen/same original source identity restored
+FAIL otzaria/retry/commentaryOpen/old callback cannot regain new request authority
+PASS otzaria/retry/retryError/same original source identity restored
+FAIL otzaria/retry/retryError/old callback cannot regain new request authority
+PASS otzaria/retry/retryLinks/same original source identity restored
+FAIL otzaria/retry/retryLinks/old callback cannot regain new request authority
+PASS otzaria/retry/returnBook/same original source identity restored
+FAIL otzaria/retry/returnBook/old callback cannot regain new request authority
+PASS otzaria/retry/divider/same original source identity restored
+FAIL otzaria/retry/divider/old callback cannot regain new request authority
+PASS otzaria/retry/toggle/same original source identity restored
+FAIL otzaria/retry/toggle/old callback cannot regain new request authority
+PASS otzaria/retry/earlier/same original source identity restored
+FAIL otzaria/retry/earlier/old callback cannot regain new request authority
+PASS otzaria/retry/later/same original source identity restored
+FAIL otzaria/retry/later/old callback cannot regain new request authority
+PASS otzaria/retry/defaults/same original source identity restored
+FAIL otzaria/retry/defaults/old callback cannot regain new request authority
+PASS otzaria/retry/clear/same original source identity restored
+FAIL otzaria/retry/clear/old callback cannot regain new request authority
+PASS otzaria/states/source failure is current
+PASS otzaria/states/current failure and retry remain visible
+FAIL otzaria/states/retry hides retained prior error before task
+PASS otzaria/states/current retry-in-progress remains visible
+PASS otzaria/states/retry completion restores current source
+PASS otzaria/states/current backend readiness error remains visible
+PASS otzaria/states/current empty section remains layout
+PASS otzaria/states/current relationship failure retains text and retry
+PASS otzaria/states/no controlled provider callback leaked
+PASS otzaria/inactive/book/sourceOpen/original reader retained
+FAIL otzaria/inactive/book/sourceOpen/retained action cannot mutate inactive Study
+PASS otzaria/inactive/book/commentaryOpen/original reader retained
+FAIL otzaria/inactive/book/commentaryOpen/retained action cannot mutate inactive Study
+PASS otzaria/inactive/book/retryError/original reader retained
+FAIL otzaria/inactive/book/retryError/retained action cannot mutate inactive Study
+PASS otzaria/inactive/book/retryLinks/original reader retained
+FAIL otzaria/inactive/book/retryLinks/retained action cannot mutate inactive Study
+PASS otzaria/inactive/book/returnBook/original reader retained
+PASS otzaria/inactive/book/returnBook/retained action cannot mutate inactive Study
+PASS otzaria/inactive/book/divider/original reader retained
+FAIL otzaria/inactive/book/divider/retained action cannot mutate inactive Study
+PASS otzaria/inactive/book/toggle/original reader retained
+FAIL otzaria/inactive/book/toggle/retained action cannot mutate inactive Study
+PASS otzaria/inactive/book/earlier/original reader retained
+FAIL otzaria/inactive/book/earlier/retained action cannot mutate inactive Study
+PASS otzaria/inactive/book/later/original reader retained
+FAIL otzaria/inactive/book/later/retained action cannot mutate inactive Study
+PASS otzaria/inactive/book/defaults/original reader retained
+FAIL otzaria/inactive/book/defaults/retained action cannot mutate inactive Study
+PASS otzaria/inactive/book/clear/original reader retained
+FAIL otzaria/inactive/book/clear/retained action cannot mutate inactive Study
+PASS otzaria/inactive/capabilities/sourceOpen/original reader retained
+FAIL otzaria/inactive/capabilities/sourceOpen/retained action cannot mutate inactive Study
+PASS otzaria/inactive/capabilities/commentaryOpen/original reader retained
+FAIL otzaria/inactive/capabilities/commentaryOpen/retained action cannot mutate inactive Study
+PASS otzaria/inactive/capabilities/retryError/original reader retained
+FAIL otzaria/inactive/capabilities/retryError/retained action cannot mutate inactive Study
+PASS otzaria/inactive/capabilities/retryLinks/original reader retained
+FAIL otzaria/inactive/capabilities/retryLinks/retained action cannot mutate inactive Study
+PASS otzaria/inactive/capabilities/returnBook/original reader retained
+FAIL otzaria/inactive/capabilities/returnBook/retained action cannot mutate inactive Study
+PASS otzaria/inactive/capabilities/divider/original reader retained
+FAIL otzaria/inactive/capabilities/divider/retained action cannot mutate inactive Study
+PASS otzaria/inactive/capabilities/toggle/original reader retained
+FAIL otzaria/inactive/capabilities/toggle/retained action cannot mutate inactive Study
+PASS otzaria/inactive/capabilities/earlier/original reader retained
+FAIL otzaria/inactive/capabilities/earlier/retained action cannot mutate inactive Study
+PASS otzaria/inactive/capabilities/later/original reader retained
+FAIL otzaria/inactive/capabilities/later/retained action cannot mutate inactive Study
+PASS otzaria/inactive/capabilities/defaults/original reader retained
+FAIL otzaria/inactive/capabilities/defaults/retained action cannot mutate inactive Study
+PASS otzaria/inactive/capabilities/clear/original reader retained
+FAIL otzaria/inactive/capabilities/clear/retained action cannot mutate inactive Study
+PASS otzaria/inactive/backend-transition/sourceOpen/original reader retained
+FAIL otzaria/inactive/backend-transition/sourceOpen/retained action cannot mutate inactive Study
+PASS otzaria/inactive/backend-transition/commentaryOpen/original reader retained
+FAIL otzaria/inactive/backend-transition/commentaryOpen/retained action cannot mutate inactive Study
+PASS otzaria/inactive/backend-transition/retryError/original reader retained
+FAIL otzaria/inactive/backend-transition/retryError/retained action cannot mutate inactive Study
+PASS otzaria/inactive/backend-transition/retryLinks/original reader retained
+FAIL otzaria/inactive/backend-transition/retryLinks/retained action cannot mutate inactive Study
+PASS otzaria/inactive/backend-transition/returnBook/original reader retained
+FAIL otzaria/inactive/backend-transition/returnBook/retained action cannot mutate inactive Study
+PASS otzaria/inactive/backend-transition/divider/original reader retained
+FAIL otzaria/inactive/backend-transition/divider/retained action cannot mutate inactive Study
+PASS otzaria/inactive/backend-transition/toggle/original reader retained
+FAIL otzaria/inactive/backend-transition/toggle/retained action cannot mutate inactive Study
+PASS otzaria/inactive/backend-transition/earlier/original reader retained
+FAIL otzaria/inactive/backend-transition/earlier/retained action cannot mutate inactive Study
+PASS otzaria/inactive/backend-transition/later/original reader retained
+FAIL otzaria/inactive/backend-transition/later/retained action cannot mutate inactive Study
+PASS otzaria/inactive/backend-transition/defaults/original reader retained
+FAIL otzaria/inactive/backend-transition/defaults/retained action cannot mutate inactive Study
+PASS otzaria/inactive/backend-transition/clear/original reader retained
+FAIL otzaria/inactive/backend-transition/clear/retained action cannot mutate inactive Study
+PASS sefaria/current/sourceOpen retains original effect
+PASS sefaria/current/commentaryOpen retains original effect
+PASS sefaria/current/retryError retains original effect
+PASS sefaria/current/retryLinks retains original effect
+PASS sefaria/current/returnBook retains original effect
+PASS sefaria/current/divider retains original effect
+PASS sefaria/current/toggle retains original effect
+PASS sefaria/current/earlier retains original effect
+PASS sefaria/current/later retains original effect
+PASS sefaria/current/defaults retains original effect
+PASS sefaria/current/clear retains original effect
+PASS sefaria/current/layout typography changes keep source authority
+PASS sefaria/before-task/edition/text/existing task identity observes exact source transition
+PASS sefaria/before-task/edition/text/original identity retired while study remains available
+PASS sefaria/before-task/edition/text/no task or clearing was executed
+FAIL sefaria/before-task/edition/text/stale text metadata error hidden synchronously
+PASS sefaria/before-task/edition/error/existing task identity observes exact source transition
+PASS sefaria/before-task/edition/error/original identity retired while study remains available
+PASS sefaria/before-task/edition/error/no task or clearing was executed
+FAIL sefaria/before-task/edition/error/stale text metadata error hidden synchronously
+PASS sefaria/before-task/mode/text/existing task identity observes exact source transition
+PASS sefaria/before-task/mode/text/original identity retired while study remains available
+PASS sefaria/before-task/mode/text/no task or clearing was executed
+FAIL sefaria/before-task/mode/text/stale text metadata error hidden synchronously
+PASS sefaria/before-task/mode/error/existing task identity observes exact source transition
+PASS sefaria/before-task/mode/error/original identity retired while study remains available
+PASS sefaria/before-task/mode/error/no task or clearing was executed
+FAIL sefaria/before-task/mode/error/stale text metadata error hidden synchronously
+PASS sefaria/before-task/bytes/text/existing task identity observes exact source transition
+PASS sefaria/before-task/bytes/text/original identity retired while study remains available
+PASS sefaria/before-task/bytes/text/no task or clearing was executed
+FAIL sefaria/before-task/bytes/text/stale text metadata error hidden synchronously
+PASS sefaria/before-task/bytes/error/existing task identity observes exact source transition
+PASS sefaria/before-task/bytes/error/original identity retired while study remains available
+PASS sefaria/before-task/bytes/error/no task or clearing was executed
+FAIL sefaria/before-task/bytes/error/stale text metadata error hidden synchronously
+PASS sefaria/before-task/work/text/existing task identity observes exact source transition
+PASS sefaria/before-task/work/text/original identity retired while study remains available
+PASS sefaria/before-task/work/text/no task or clearing was executed
+FAIL sefaria/before-task/work/text/stale text metadata error hidden synchronously
+PASS sefaria/before-task/work/error/existing task identity observes exact source transition
+PASS sefaria/before-task/work/error/original identity retired while study remains available
+PASS sefaria/before-task/work/error/no task or clearing was executed
+FAIL sefaria/before-task/work/error/stale text metadata error hidden synchronously
+PASS sefaria/before-task/unit/text/existing task identity observes exact source transition
+PASS sefaria/before-task/unit/text/original identity retired while study remains available
+PASS sefaria/before-task/unit/text/no task or clearing was executed
+FAIL sefaria/before-task/unit/text/stale text metadata error hidden synchronously
+PASS sefaria/before-task/unit/error/existing task identity observes exact source transition
+PASS sefaria/before-task/unit/error/original identity retired while study remains available
+PASS sefaria/before-task/unit/error/no task or clearing was executed
+FAIL sefaria/before-task/unit/error/stale text metadata error hidden synchronously
+PASS sefaria/before-task/request-token/text/existing task identity observes exact source transition
+PASS sefaria/before-task/request-token/text/original identity retired while study remains available
+PASS sefaria/before-task/request-token/text/no task or clearing was executed
+FAIL sefaria/before-task/request-token/text/stale text metadata error hidden synchronously
+PASS sefaria/before-task/request-token/error/existing task identity observes exact source transition
+PASS sefaria/before-task/request-token/error/original identity retired while study remains available
+PASS sefaria/before-task/request-token/error/no task or clearing was executed
+FAIL sefaria/before-task/request-token/error/stale text metadata error hidden synchronously
+PASS sefaria/before-task/publication-token/text/existing task identity observes exact source transition
+PASS sefaria/before-task/publication-token/text/original identity retired while study remains available
+PASS sefaria/before-task/publication-token/text/no task or clearing was executed
+FAIL sefaria/before-task/publication-token/text/stale text metadata error hidden synchronously
+PASS sefaria/before-task/publication-token/error/existing task identity observes exact source transition
+PASS sefaria/before-task/publication-token/error/original identity retired while study remains available
+PASS sefaria/before-task/publication-token/error/no task or clearing was executed
+FAIL sefaria/before-task/publication-token/error/stale text metadata error hidden synchronously
+PASS sefaria/before-task/generation/text/existing task identity observes exact source transition
+PASS sefaria/before-task/generation/text/original identity retired while study remains available
+PASS sefaria/before-task/generation/text/no task or clearing was executed
+FAIL sefaria/before-task/generation/text/stale text metadata error hidden synchronously
+PASS sefaria/before-task/generation/error/existing task identity observes exact source transition
+PASS sefaria/before-task/generation/error/original identity retired while study remains available
+PASS sefaria/before-task/generation/error/no task or clearing was executed
+FAIL sefaria/before-task/generation/error/stale text metadata error hidden synchronously
+PASS sefaria/before-task/readiness/text/existing task identity observes exact source transition
+PASS sefaria/before-task/readiness/text/original identity retired while study remains available
+PASS sefaria/before-task/readiness/text/no task or clearing was executed
+FAIL sefaria/before-task/readiness/text/stale text metadata error hidden synchronously
+PASS sefaria/before-task/readiness/error/existing task identity observes exact source transition
+PASS sefaria/before-task/readiness/error/original identity retired while study remains available
+PASS sefaria/before-task/readiness/error/no task or clearing was executed
+FAIL sefaria/before-task/readiness/error/stale text metadata error hidden synchronously
+PASS sefaria/before-task/error/text/existing task identity observes exact source transition
+PASS sefaria/before-task/error/text/original identity retired while study remains available
+PASS sefaria/before-task/error/text/no task or clearing was executed
+FAIL sefaria/before-task/error/text/stale text metadata error hidden synchronously
+PASS sefaria/before-task/error/error/existing task identity observes exact source transition
+PASS sefaria/before-task/error/error/original identity retired while study remains available
+PASS sefaria/before-task/error/error/no task or clearing was executed
+FAIL sefaria/before-task/error/error/stale text metadata error hidden synchronously
+FAIL sefaria/retained/sourceOpen/before source publication
+FAIL sefaria/retained/sourceOpen/after source publication
+FAIL sefaria/retained/commentaryOpen/before source publication
+FAIL sefaria/retained/commentaryOpen/after source publication
+FAIL sefaria/retained/retryError/before source publication
+FAIL sefaria/retained/retryError/after source publication
+FAIL sefaria/retained/retryLinks/before source publication
+FAIL sefaria/retained/retryLinks/after source publication
+FAIL sefaria/retained/returnBook/before source publication
+FAIL sefaria/retained/returnBook/after source publication
+FAIL sefaria/retained/divider/before source publication
+FAIL sefaria/retained/divider/after source publication
+PASS sefaria/retained/toggle/before source publication
+PASS sefaria/retained/toggle/after source publication
+PASS sefaria/retained/earlier/before source publication
+PASS sefaria/retained/earlier/after source publication
+PASS sefaria/retained/later/before source publication
+PASS sefaria/retained/later/after source publication
+PASS sefaria/retained/defaults/before source publication
+PASS sefaria/retained/defaults/after source publication
+PASS sefaria/retained/clear/before source publication
+PASS sefaria/retained/clear/after source publication
+PASS sefaria/retry/sourceOpen/same original source identity restored
+FAIL sefaria/retry/sourceOpen/old callback cannot regain new request authority
+PASS sefaria/retry/commentaryOpen/same original source identity restored
+FAIL sefaria/retry/commentaryOpen/old callback cannot regain new request authority
+PASS sefaria/retry/retryError/same original source identity restored
+FAIL sefaria/retry/retryError/old callback cannot regain new request authority
+PASS sefaria/retry/retryLinks/same original source identity restored
+FAIL sefaria/retry/retryLinks/old callback cannot regain new request authority
+PASS sefaria/retry/returnBook/same original source identity restored
+FAIL sefaria/retry/returnBook/old callback cannot regain new request authority
+PASS sefaria/retry/divider/same original source identity restored
+FAIL sefaria/retry/divider/old callback cannot regain new request authority
+PASS sefaria/retry/toggle/same original source identity restored
+FAIL sefaria/retry/toggle/old callback cannot regain new request authority
+PASS sefaria/retry/earlier/same original source identity restored
+FAIL sefaria/retry/earlier/old callback cannot regain new request authority
+PASS sefaria/retry/later/same original source identity restored
+FAIL sefaria/retry/later/old callback cannot regain new request authority
+PASS sefaria/retry/defaults/same original source identity restored
+FAIL sefaria/retry/defaults/old callback cannot regain new request authority
+PASS sefaria/retry/clear/same original source identity restored
+FAIL sefaria/retry/clear/old callback cannot regain new request authority
+PASS sefaria/states/source failure is current
+PASS sefaria/states/current failure and retry remain visible
+FAIL sefaria/states/retry hides retained prior error before task
+PASS sefaria/states/current retry-in-progress remains visible
+PASS sefaria/states/retry completion restores current source
+PASS sefaria/states/current backend readiness error remains visible
+PASS sefaria/states/current empty section remains layout
+PASS sefaria/states/current relationship failure retains text and retry
+PASS sefaria/states/no controlled provider callback leaked
+PASS sefaria/inactive/book/sourceOpen/original reader retained
+FAIL sefaria/inactive/book/sourceOpen/retained action cannot mutate inactive Study
+PASS sefaria/inactive/book/commentaryOpen/original reader retained
+FAIL sefaria/inactive/book/commentaryOpen/retained action cannot mutate inactive Study
+PASS sefaria/inactive/book/retryError/original reader retained
+FAIL sefaria/inactive/book/retryError/retained action cannot mutate inactive Study
+PASS sefaria/inactive/book/retryLinks/original reader retained
+FAIL sefaria/inactive/book/retryLinks/retained action cannot mutate inactive Study
+PASS sefaria/inactive/book/returnBook/original reader retained
+PASS sefaria/inactive/book/returnBook/retained action cannot mutate inactive Study
+PASS sefaria/inactive/book/divider/original reader retained
+FAIL sefaria/inactive/book/divider/retained action cannot mutate inactive Study
+PASS sefaria/inactive/book/toggle/original reader retained
+FAIL sefaria/inactive/book/toggle/retained action cannot mutate inactive Study
+PASS sefaria/inactive/book/earlier/original reader retained
+FAIL sefaria/inactive/book/earlier/retained action cannot mutate inactive Study
+PASS sefaria/inactive/book/later/original reader retained
+FAIL sefaria/inactive/book/later/retained action cannot mutate inactive Study
+PASS sefaria/inactive/book/defaults/original reader retained
+FAIL sefaria/inactive/book/defaults/retained action cannot mutate inactive Study
+PASS sefaria/inactive/book/clear/original reader retained
+FAIL sefaria/inactive/book/clear/retained action cannot mutate inactive Study
+PASS sefaria/inactive/capabilities/sourceOpen/original reader retained
+FAIL sefaria/inactive/capabilities/sourceOpen/retained action cannot mutate inactive Study
+PASS sefaria/inactive/capabilities/commentaryOpen/original reader retained
+FAIL sefaria/inactive/capabilities/commentaryOpen/retained action cannot mutate inactive Study
+PASS sefaria/inactive/capabilities/retryError/original reader retained
+FAIL sefaria/inactive/capabilities/retryError/retained action cannot mutate inactive Study
+PASS sefaria/inactive/capabilities/retryLinks/original reader retained
+FAIL sefaria/inactive/capabilities/retryLinks/retained action cannot mutate inactive Study
+PASS sefaria/inactive/capabilities/returnBook/original reader retained
+FAIL sefaria/inactive/capabilities/returnBook/retained action cannot mutate inactive Study
+PASS sefaria/inactive/capabilities/divider/original reader retained
+FAIL sefaria/inactive/capabilities/divider/retained action cannot mutate inactive Study
+PASS sefaria/inactive/capabilities/toggle/original reader retained
+FAIL sefaria/inactive/capabilities/toggle/retained action cannot mutate inactive Study
+PASS sefaria/inactive/capabilities/earlier/original reader retained
+FAIL sefaria/inactive/capabilities/earlier/retained action cannot mutate inactive Study
+PASS sefaria/inactive/capabilities/later/original reader retained
+FAIL sefaria/inactive/capabilities/later/retained action cannot mutate inactive Study
+PASS sefaria/inactive/capabilities/defaults/original reader retained
+FAIL sefaria/inactive/capabilities/defaults/retained action cannot mutate inactive Study
+PASS sefaria/inactive/capabilities/clear/original reader retained
+FAIL sefaria/inactive/capabilities/clear/retained action cannot mutate inactive Study
+PASS sefaria/inactive/backend-transition/sourceOpen/original reader retained
+FAIL sefaria/inactive/backend-transition/sourceOpen/retained action cannot mutate inactive Study
+PASS sefaria/inactive/backend-transition/commentaryOpen/original reader retained
+FAIL sefaria/inactive/backend-transition/commentaryOpen/retained action cannot mutate inactive Study
+PASS sefaria/inactive/backend-transition/retryError/original reader retained
+FAIL sefaria/inactive/backend-transition/retryError/retained action cannot mutate inactive Study
+PASS sefaria/inactive/backend-transition/retryLinks/original reader retained
+FAIL sefaria/inactive/backend-transition/retryLinks/retained action cannot mutate inactive Study
+PASS sefaria/inactive/backend-transition/returnBook/original reader retained
+FAIL sefaria/inactive/backend-transition/returnBook/retained action cannot mutate inactive Study
+PASS sefaria/inactive/backend-transition/divider/original reader retained
+FAIL sefaria/inactive/backend-transition/divider/retained action cannot mutate inactive Study
+PASS sefaria/inactive/backend-transition/toggle/original reader retained
+FAIL sefaria/inactive/backend-transition/toggle/retained action cannot mutate inactive Study
+PASS sefaria/inactive/backend-transition/earlier/original reader retained
+FAIL sefaria/inactive/backend-transition/earlier/retained action cannot mutate inactive Study
+PASS sefaria/inactive/backend-transition/later/original reader retained
+FAIL sefaria/inactive/backend-transition/later/retained action cannot mutate inactive Study
+PASS sefaria/inactive/backend-transition/defaults/original reader retained
+FAIL sefaria/inactive/backend-transition/defaults/retained action cannot mutate inactive Study
+PASS sefaria/inactive/backend-transition/clear/original reader retained
+FAIL sefaria/inactive/backend-transition/clear/retained action cannot mutate inactive Study
+PASS sefariaEmbedded/current/sourceOpen retains original effect
+PASS sefariaEmbedded/current/commentaryOpen retains original effect
+PASS sefariaEmbedded/current/retryError retains original effect
+PASS sefariaEmbedded/current/retryLinks retains original effect
+PASS sefariaEmbedded/current/returnBook retains original effect
+PASS sefariaEmbedded/current/divider retains original effect
+PASS sefariaEmbedded/current/toggle retains original effect
+PASS sefariaEmbedded/current/earlier retains original effect
+PASS sefariaEmbedded/current/later retains original effect
+PASS sefariaEmbedded/current/defaults retains original effect
+PASS sefariaEmbedded/current/clear retains original effect
+PASS sefariaEmbedded/current/layout typography changes keep source authority
+PASS sefariaEmbedded/before-task/edition/text/existing task identity observes exact source transition
+PASS sefariaEmbedded/before-task/edition/text/original identity retired while study remains available
+PASS sefariaEmbedded/before-task/edition/text/no task or clearing was executed
+FAIL sefariaEmbedded/before-task/edition/text/stale text metadata error hidden synchronously
+PASS sefariaEmbedded/before-task/edition/error/existing task identity observes exact source transition
+PASS sefariaEmbedded/before-task/edition/error/original identity retired while study remains available
+PASS sefariaEmbedded/before-task/edition/error/no task or clearing was executed
+FAIL sefariaEmbedded/before-task/edition/error/stale text metadata error hidden synchronously
+PASS sefariaEmbedded/before-task/mode/text/existing task identity observes exact source transition
+PASS sefariaEmbedded/before-task/mode/text/original identity retired while study remains available
+PASS sefariaEmbedded/before-task/mode/text/no task or clearing was executed
+FAIL sefariaEmbedded/before-task/mode/text/stale text metadata error hidden synchronously
+PASS sefariaEmbedded/before-task/mode/error/existing task identity observes exact source transition
+PASS sefariaEmbedded/before-task/mode/error/original identity retired while study remains available
+PASS sefariaEmbedded/before-task/mode/error/no task or clearing was executed
+FAIL sefariaEmbedded/before-task/mode/error/stale text metadata error hidden synchronously
+PASS sefariaEmbedded/before-task/bytes/text/existing task identity observes exact source transition
+PASS sefariaEmbedded/before-task/bytes/text/original identity retired while study remains available
+PASS sefariaEmbedded/before-task/bytes/text/no task or clearing was executed
+FAIL sefariaEmbedded/before-task/bytes/text/stale text metadata error hidden synchronously
+PASS sefariaEmbedded/before-task/bytes/error/existing task identity observes exact source transition
+PASS sefariaEmbedded/before-task/bytes/error/original identity retired while study remains available
+PASS sefariaEmbedded/before-task/bytes/error/no task or clearing was executed
+FAIL sefariaEmbedded/before-task/bytes/error/stale text metadata error hidden synchronously
+PASS sefariaEmbedded/before-task/work/text/existing task identity observes exact source transition
+PASS sefariaEmbedded/before-task/work/text/original identity retired while study remains available
+PASS sefariaEmbedded/before-task/work/text/no task or clearing was executed
+FAIL sefariaEmbedded/before-task/work/text/stale text metadata error hidden synchronously
+PASS sefariaEmbedded/before-task/work/error/existing task identity observes exact source transition
+PASS sefariaEmbedded/before-task/work/error/original identity retired while study remains available
+PASS sefariaEmbedded/before-task/work/error/no task or clearing was executed
+FAIL sefariaEmbedded/before-task/work/error/stale text metadata error hidden synchronously
+PASS sefariaEmbedded/before-task/unit/text/existing task identity observes exact source transition
+PASS sefariaEmbedded/before-task/unit/text/original identity retired while study remains available
+PASS sefariaEmbedded/before-task/unit/text/no task or clearing was executed
+FAIL sefariaEmbedded/before-task/unit/text/stale text metadata error hidden synchronously
+PASS sefariaEmbedded/before-task/unit/error/existing task identity observes exact source transition
+PASS sefariaEmbedded/before-task/unit/error/original identity retired while study remains available
+PASS sefariaEmbedded/before-task/unit/error/no task or clearing was executed
+FAIL sefariaEmbedded/before-task/unit/error/stale text metadata error hidden synchronously
+PASS sefariaEmbedded/before-task/request-token/text/existing task identity observes exact source transition
+PASS sefariaEmbedded/before-task/request-token/text/original identity retired while study remains available
+PASS sefariaEmbedded/before-task/request-token/text/no task or clearing was executed
+FAIL sefariaEmbedded/before-task/request-token/text/stale text metadata error hidden synchronously
+PASS sefariaEmbedded/before-task/request-token/error/existing task identity observes exact source transition
+PASS sefariaEmbedded/before-task/request-token/error/original identity retired while study remains available
+PASS sefariaEmbedded/before-task/request-token/error/no task or clearing was executed
+FAIL sefariaEmbedded/before-task/request-token/error/stale text metadata error hidden synchronously
+PASS sefariaEmbedded/before-task/publication-token/text/existing task identity observes exact source transition
+PASS sefariaEmbedded/before-task/publication-token/text/original identity retired while study remains available
+PASS sefariaEmbedded/before-task/publication-token/text/no task or clearing was executed
+FAIL sefariaEmbedded/before-task/publication-token/text/stale text metadata error hidden synchronously
+PASS sefariaEmbedded/before-task/publication-token/error/existing task identity observes exact source transition
+PASS sefariaEmbedded/before-task/publication-token/error/original identity retired while study remains available
+PASS sefariaEmbedded/before-task/publication-token/error/no task or clearing was executed
+FAIL sefariaEmbedded/before-task/publication-token/error/stale text metadata error hidden synchronously
+PASS sefariaEmbedded/before-task/generation/text/existing task identity observes exact source transition
+PASS sefariaEmbedded/before-task/generation/text/original identity retired while study remains available
+PASS sefariaEmbedded/before-task/generation/text/no task or clearing was executed
+FAIL sefariaEmbedded/before-task/generation/text/stale text metadata error hidden synchronously
+PASS sefariaEmbedded/before-task/generation/error/existing task identity observes exact source transition
+PASS sefariaEmbedded/before-task/generation/error/original identity retired while study remains available
+PASS sefariaEmbedded/before-task/generation/error/no task or clearing was executed
+FAIL sefariaEmbedded/before-task/generation/error/stale text metadata error hidden synchronously
+PASS sefariaEmbedded/before-task/readiness/text/existing task identity observes exact source transition
+PASS sefariaEmbedded/before-task/readiness/text/original identity retired while study remains available
+PASS sefariaEmbedded/before-task/readiness/text/no task or clearing was executed
+FAIL sefariaEmbedded/before-task/readiness/text/stale text metadata error hidden synchronously
+PASS sefariaEmbedded/before-task/readiness/error/existing task identity observes exact source transition
+PASS sefariaEmbedded/before-task/readiness/error/original identity retired while study remains available
+PASS sefariaEmbedded/before-task/readiness/error/no task or clearing was executed
+FAIL sefariaEmbedded/before-task/readiness/error/stale text metadata error hidden synchronously
+PASS sefariaEmbedded/before-task/error/text/existing task identity observes exact source transition
+PASS sefariaEmbedded/before-task/error/text/original identity retired while study remains available
+PASS sefariaEmbedded/before-task/error/text/no task or clearing was executed
+FAIL sefariaEmbedded/before-task/error/text/stale text metadata error hidden synchronously
+PASS sefariaEmbedded/before-task/error/error/existing task identity observes exact source transition
+PASS sefariaEmbedded/before-task/error/error/original identity retired while study remains available
+PASS sefariaEmbedded/before-task/error/error/no task or clearing was executed
+FAIL sefariaEmbedded/before-task/error/error/stale text metadata error hidden synchronously
+FAIL sefariaEmbedded/retained/sourceOpen/before source publication
+FAIL sefariaEmbedded/retained/sourceOpen/after source publication
+FAIL sefariaEmbedded/retained/commentaryOpen/before source publication
+FAIL sefariaEmbedded/retained/commentaryOpen/after source publication
+FAIL sefariaEmbedded/retained/retryError/before source publication
+FAIL sefariaEmbedded/retained/retryError/after source publication
+FAIL sefariaEmbedded/retained/retryLinks/before source publication
+FAIL sefariaEmbedded/retained/retryLinks/after source publication
+FAIL sefariaEmbedded/retained/returnBook/before source publication
+FAIL sefariaEmbedded/retained/returnBook/after source publication
+FAIL sefariaEmbedded/retained/divider/before source publication
+FAIL sefariaEmbedded/retained/divider/after source publication
+PASS sefariaEmbedded/retained/toggle/before source publication
+PASS sefariaEmbedded/retained/toggle/after source publication
+PASS sefariaEmbedded/retained/earlier/before source publication
+PASS sefariaEmbedded/retained/earlier/after source publication
+PASS sefariaEmbedded/retained/later/before source publication
+PASS sefariaEmbedded/retained/later/after source publication
+PASS sefariaEmbedded/retained/defaults/before source publication
+PASS sefariaEmbedded/retained/defaults/after source publication
+PASS sefariaEmbedded/retained/clear/before source publication
+PASS sefariaEmbedded/retained/clear/after source publication
+PASS sefariaEmbedded/retry/sourceOpen/same original source identity restored
+FAIL sefariaEmbedded/retry/sourceOpen/old callback cannot regain new request authority
+PASS sefariaEmbedded/retry/commentaryOpen/same original source identity restored
+FAIL sefariaEmbedded/retry/commentaryOpen/old callback cannot regain new request authority
+PASS sefariaEmbedded/retry/retryError/same original source identity restored
+FAIL sefariaEmbedded/retry/retryError/old callback cannot regain new request authority
+PASS sefariaEmbedded/retry/retryLinks/same original source identity restored
+FAIL sefariaEmbedded/retry/retryLinks/old callback cannot regain new request authority
+PASS sefariaEmbedded/retry/returnBook/same original source identity restored
+FAIL sefariaEmbedded/retry/returnBook/old callback cannot regain new request authority
+PASS sefariaEmbedded/retry/divider/same original source identity restored
+FAIL sefariaEmbedded/retry/divider/old callback cannot regain new request authority
+PASS sefariaEmbedded/retry/toggle/same original source identity restored
+FAIL sefariaEmbedded/retry/toggle/old callback cannot regain new request authority
+PASS sefariaEmbedded/retry/earlier/same original source identity restored
+FAIL sefariaEmbedded/retry/earlier/old callback cannot regain new request authority
+PASS sefariaEmbedded/retry/later/same original source identity restored
+FAIL sefariaEmbedded/retry/later/old callback cannot regain new request authority
+PASS sefariaEmbedded/retry/defaults/same original source identity restored
+FAIL sefariaEmbedded/retry/defaults/old callback cannot regain new request authority
+PASS sefariaEmbedded/retry/clear/same original source identity restored
+FAIL sefariaEmbedded/retry/clear/old callback cannot regain new request authority
+PASS sefariaEmbedded/states/source failure is current
+PASS sefariaEmbedded/states/current failure and retry remain visible
+FAIL sefariaEmbedded/states/retry hides retained prior error before task
+PASS sefariaEmbedded/states/current retry-in-progress remains visible
+PASS sefariaEmbedded/states/retry completion restores current source
+PASS sefariaEmbedded/states/current backend readiness error remains visible
+PASS sefariaEmbedded/states/current empty section remains layout
+PASS sefariaEmbedded/states/current relationship failure retains text and retry
+PASS sefariaEmbedded/states/no controlled provider callback leaked
+PASS sefariaEmbedded/inactive/book/sourceOpen/original reader retained
+FAIL sefariaEmbedded/inactive/book/sourceOpen/retained action cannot mutate inactive Study
+PASS sefariaEmbedded/inactive/book/commentaryOpen/original reader retained
+FAIL sefariaEmbedded/inactive/book/commentaryOpen/retained action cannot mutate inactive Study
+PASS sefariaEmbedded/inactive/book/retryError/original reader retained
+FAIL sefariaEmbedded/inactive/book/retryError/retained action cannot mutate inactive Study
+PASS sefariaEmbedded/inactive/book/retryLinks/original reader retained
+FAIL sefariaEmbedded/inactive/book/retryLinks/retained action cannot mutate inactive Study
+PASS sefariaEmbedded/inactive/book/returnBook/original reader retained
+PASS sefariaEmbedded/inactive/book/returnBook/retained action cannot mutate inactive Study
+PASS sefariaEmbedded/inactive/book/divider/original reader retained
+FAIL sefariaEmbedded/inactive/book/divider/retained action cannot mutate inactive Study
+PASS sefariaEmbedded/inactive/book/toggle/original reader retained
+FAIL sefariaEmbedded/inactive/book/toggle/retained action cannot mutate inactive Study
+PASS sefariaEmbedded/inactive/book/earlier/original reader retained
+FAIL sefariaEmbedded/inactive/book/earlier/retained action cannot mutate inactive Study
+PASS sefariaEmbedded/inactive/book/later/original reader retained
+FAIL sefariaEmbedded/inactive/book/later/retained action cannot mutate inactive Study
+PASS sefariaEmbedded/inactive/book/defaults/original reader retained
+FAIL sefariaEmbedded/inactive/book/defaults/retained action cannot mutate inactive Study
+PASS sefariaEmbedded/inactive/book/clear/original reader retained
+FAIL sefariaEmbedded/inactive/book/clear/retained action cannot mutate inactive Study
+PASS sefariaEmbedded/inactive/capabilities/sourceOpen/original reader retained
+FAIL sefariaEmbedded/inactive/capabilities/sourceOpen/retained action cannot mutate inactive Study
+PASS sefariaEmbedded/inactive/capabilities/commentaryOpen/original reader retained
+FAIL sefariaEmbedded/inactive/capabilities/commentaryOpen/retained action cannot mutate inactive Study
+PASS sefariaEmbedded/inactive/capabilities/retryError/original reader retained
+FAIL sefariaEmbedded/inactive/capabilities/retryError/retained action cannot mutate inactive Study
+PASS sefariaEmbedded/inactive/capabilities/retryLinks/original reader retained
+FAIL sefariaEmbedded/inactive/capabilities/retryLinks/retained action cannot mutate inactive Study
+PASS sefariaEmbedded/inactive/capabilities/returnBook/original reader retained
+FAIL sefariaEmbedded/inactive/capabilities/returnBook/retained action cannot mutate inactive Study
+PASS sefariaEmbedded/inactive/capabilities/divider/original reader retained
+FAIL sefariaEmbedded/inactive/capabilities/divider/retained action cannot mutate inactive Study
+PASS sefariaEmbedded/inactive/capabilities/toggle/original reader retained
+FAIL sefariaEmbedded/inactive/capabilities/toggle/retained action cannot mutate inactive Study
+PASS sefariaEmbedded/inactive/capabilities/earlier/original reader retained
+FAIL sefariaEmbedded/inactive/capabilities/earlier/retained action cannot mutate inactive Study
+PASS sefariaEmbedded/inactive/capabilities/later/original reader retained
+FAIL sefariaEmbedded/inactive/capabilities/later/retained action cannot mutate inactive Study
+PASS sefariaEmbedded/inactive/capabilities/defaults/original reader retained
+FAIL sefariaEmbedded/inactive/capabilities/defaults/retained action cannot mutate inactive Study
+PASS sefariaEmbedded/inactive/capabilities/clear/original reader retained
+FAIL sefariaEmbedded/inactive/capabilities/clear/retained action cannot mutate inactive Study
+PASS sefariaEmbedded/inactive/backend-transition/sourceOpen/original reader retained
+FAIL sefariaEmbedded/inactive/backend-transition/sourceOpen/retained action cannot mutate inactive Study
+PASS sefariaEmbedded/inactive/backend-transition/commentaryOpen/original reader retained
+FAIL sefariaEmbedded/inactive/backend-transition/commentaryOpen/retained action cannot mutate inactive Study
+PASS sefariaEmbedded/inactive/backend-transition/retryError/original reader retained
+FAIL sefariaEmbedded/inactive/backend-transition/retryError/retained action cannot mutate inactive Study
+PASS sefariaEmbedded/inactive/backend-transition/retryLinks/original reader retained
+FAIL sefariaEmbedded/inactive/backend-transition/retryLinks/retained action cannot mutate inactive Study
+PASS sefariaEmbedded/inactive/backend-transition/returnBook/original reader retained
+FAIL sefariaEmbedded/inactive/backend-transition/returnBook/retained action cannot mutate inactive Study
+PASS sefariaEmbedded/inactive/backend-transition/divider/original reader retained
+FAIL sefariaEmbedded/inactive/backend-transition/divider/retained action cannot mutate inactive Study
+PASS sefariaEmbedded/inactive/backend-transition/toggle/original reader retained
+FAIL sefariaEmbedded/inactive/backend-transition/toggle/retained action cannot mutate inactive Study
+PASS sefariaEmbedded/inactive/backend-transition/earlier/original reader retained
+FAIL sefariaEmbedded/inactive/backend-transition/earlier/retained action cannot mutate inactive Study
+PASS sefariaEmbedded/inactive/backend-transition/later/original reader retained
+FAIL sefariaEmbedded/inactive/backend-transition/later/retained action cannot mutate inactive Study
+PASS sefariaEmbedded/inactive/backend-transition/defaults/original reader retained
+FAIL sefariaEmbedded/inactive/backend-transition/defaults/retained action cannot mutate inactive Study
+PASS sefariaEmbedded/inactive/backend-transition/clear/original reader retained
+FAIL sefariaEmbedded/inactive/backend-transition/clear/retained action cannot mutate inactive Study

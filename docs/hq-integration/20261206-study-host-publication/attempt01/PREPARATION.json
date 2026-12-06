@@ -1,0 +1,528 @@
+{
+  "baseline": {
+    "bytes": 11186,
+    "sha256": "47b1a0d665b34363092c1f1c5bc6b73807462b77a70def45072ed6008674c500"
+  },
+  "baselineCommit": "5526b2aa08a31c628f108bec62f61b40f0ada3ed",
+  "candidate": {
+    "bytes": 12454,
+    "sha256": "9cdd4020a5a55f28687aeec86640a89409ea2e2e5dc1e755d7d5f56aedb78122"
+  },
+  "fixture": {
+    "bytes": 21436,
+    "sha256": "68bf3a12ef61f5b10520b508735ccd367254841464996f42ca99885c73e29022"
+  },
+  "generatedFixture": {
+    "bytes": 22814,
+    "sha256": "ba700b1ab425f6fee47ca467b78dade640cb8eb3845b273ad5d4c48f12d417bf"
+  },
+  "hostExports": {
+    "baseline": {
+      "generated": {
+        "bytes": 4890,
+        "sha256": "3b53e47196204f98e22d2030ef2a4e2da172199cbdf9e1d81225f7a5e7f3fb55"
+      },
+      "source": {
+        "bytes": 11186,
+        "sha256": "47b1a0d665b34363092c1f1c5bc6b73807462b77a70def45072ed6008674c500"
+      },
+      "verbatimRanges": [
+        {
+          "byteOffset": 732,
+          "bytes": 95,
+          "label": "    private var preferences:",
+          "sha256": "56ed59f754a678b008020e42d779ef9355298129b7d02fd3bba8b90e0e89e37a"
+        },
+        {
+          "byteOffset": 828,
+          "bytes": 74,
+          "label": "    private var selected:",
+          "sha256": "8e417ec4ad257ca0af954d74d2b9334ec9012a6a095dfe60afadec6b99bfc760"
+        },
+        {
+          "byteOffset": 1266,
+          "bytes": 139,
+          "label": "    private var loadKey:",
+          "sha256": "ed404bc90ee7d7e136275e1dc8e20e6acd28fb74df2f61133f559f432e282605"
+        },
+        {
+          "byteOffset": 10559,
+          "bytes": 55,
+          "label": "    private func reload(",
+          "sha256": "858e3b26e44d146e38f769a42144744bd9c44e280bc4085d705426534bdefc98"
+        },
+        {
+          "byteOffset": 10615,
+          "bytes": 456,
+          "label": "    private func moveGroup(",
+          "sha256": "9bd3cb589e20a282e10ab12cc95da887231700f572b6a2781751341f9e4c34e1"
+        },
+        {
+          "byteOffset": 11072,
+          "bytes": 104,
+          "label": "    private func open(",
+          "sha256": "70afd95337b15b28343501c4e8d2412f5fc0bc8849d097fc12513e50e2c8d4ef"
+        },
+        {
+          "byteOffset": 6719,
+          "bytes": 234,
+          "label": "    private var sideFraction:",
+          "sha256": "a1f4c7175dc77e880d32a18df85ddc3b9def7ba46f2afb8e9405eddbe27f9cec"
+        },
+        {
+          "byteOffset": 2461,
+          "bytes": 12,
+          "label": "action:retryError",
+          "sha256": "ac201254e3b233a321e9895b3cd5391615fc56afc768ef69446eb5b39b70e862"
+        },
+        {
+          "byteOffset": 2558,
+          "bytes": 39,
+          "label": "action:returnBook",
+          "sha256": "eb729cf4aaa55667ae9b7391a92afd39706f3eeb5f77dc26b35577cd804156e5"
+        },
+        {
+          "byteOffset": 8431,
+          "bytes": 81,
+          "label": "action:earlier",
+          "sha256": "11eb70942a301440ce270f8c3bf55e5ad5b46893b6399f3c793e2167f2557e2e"
+        },
+        {
+          "byteOffset": 8661,
+          "bytes": 80,
+          "label": "action:later",
+          "sha256": "07abd11ac6b764ead0b434fdabe559cf4516f29326e6f19c240e51df698de5a5"
+        },
+        {
+          "byteOffset": 9026,
+          "bytes": 278,
+          "label": "action:defaults",
+          "sha256": "ea61e60c71318010927b8bb35580c00f3918b642c47f879b30cd01dff2c79261"
+        },
+        {
+          "byteOffset": 9384,
+          "bytes": 277,
+          "label": "action:clear",
+          "sha256": "7e71c9c5563bcb0ba76079c172285ebcce1bf1a2ec516791b0af4eb2d3be47df"
+        },
+        {
+          "byteOffset": 10346,
+          "bytes": 12,
+          "label": "action:retryLinks",
+          "sha256": "ac201254e3b233a321e9895b3cd5391615fc56afc768ef69446eb5b39b70e862"
+        },
+        {
+          "byteOffset": 7215,
+          "bytes": 544,
+          "label": "action:toggle",
+          "sha256": "87cae3567f157f3034846d293f2fe8384e9d5b05138683eab9294f30eb7bd78e"
+        },
+        {
+          "byteOffset": 6205,
+          "bytes": 271,
+          "label": "action-reference:sourceOpen",
+          "sha256": "44067e198af010df4093e56d8f6070c33e88d31ac116e8462c8ded7f4acb3b33"
+        },
+        {
+          "byteOffset": 6478,
+          "bytes": 239,
+          "label": "action-reference:commentaryOpen",
+          "sha256": "9e9557f1bc7a3c689cc097ceed55f65d4ba2aa66e056f6b352f0ec8d4cb304d5"
+        },
+        {
+          "byteOffset": 1461,
+          "bytes": 65,
+          "label": "presentation:outer",
+          "sha256": "b6980e03912538152ebba660cfce986adcaf0b39336c07eecf2e3324039cfdf5"
+        },
+        {
+          "byteOffset": 1854,
+          "bytes": 44,
+          "label": "presentation:loading",
+          "sha256": "447582b07e1e95404125dbf182bd586c9f22a442959be23f45bf9a908e70f86e"
+        },
+        {
+          "byteOffset": 2099,
+          "bytes": 35,
+          "label": "presentation:error",
+          "sha256": "853af0f5451c466ecfc9d76f7df49186f1e329fd32bb257dc906d683602cb2df"
+        }
+      ]
+    },
+    "candidate": {
+      "generated": {
+        "bytes": 5910,
+        "sha256": "a1d87ba03f955a89ae039f574fd4b942aaf1bc8eeee1da41313165c4984d700c"
+      },
+      "source": {
+        "bytes": 12454,
+        "sha256": "9cdd4020a5a55f28687aeec86640a89409ea2e2e5dc1e755d7d5f56aedb78122"
+      },
+      "verbatimRanges": [
+        {
+          "byteOffset": 732,
+          "bytes": 95,
+          "label": "    private var preferences:",
+          "sha256": "56ed59f754a678b008020e42d779ef9355298129b7d02fd3bba8b90e0e89e37a"
+        },
+        {
+          "byteOffset": 828,
+          "bytes": 74,
+          "label": "    private var selected:",
+          "sha256": "8e417ec4ad257ca0af954d74d2b9334ec9012a6a095dfe60afadec6b99bfc760"
+        },
+        {
+          "byteOffset": 1266,
+          "bytes": 139,
+          "label": "    private var loadKey:",
+          "sha256": "ed404bc90ee7d7e136275e1dc8e20e6acd28fb74df2f61133f559f432e282605"
+        },
+        {
+          "byteOffset": 11404,
+          "bytes": 55,
+          "label": "    private func reload(",
+          "sha256": "858e3b26e44d146e38f769a42144744bd9c44e280bc4085d705426534bdefc98"
+        },
+        {
+          "byteOffset": 11460,
+          "bytes": 430,
+          "label": "    private func moveGroup(",
+          "sha256": "f41c33c2ffcdaa0cfc82c2b92ebde7603239c1895bef45fdc0c944c906ae5675"
+        },
+        {
+          "byteOffset": 12247,
+          "bytes": 197,
+          "label": "    private func open(",
+          "sha256": "5b29eb565dccca5c881fe3ba1d67ddcbcbf1e293599ff0efd3c75e1becbeffaf"
+        },
+        {
+          "byteOffset": 12051,
+          "bytes": 195,
+          "label": "    private func isCurrent(sourceKey:",
+          "sha256": "7c5c15a4c3eff3f38a9ca65b30b74cdb8d0b7123e01b6610c596274d5a501df1"
+        },
+        {
+          "byteOffset": 7447,
+          "bytes": 339,
+          "label": "    private var sideFraction:",
+          "sha256": "c244ac9d4002a77b021a6666a93d7f8472c1b78bdbd7dfdb508d3ba7a100390c"
+        },
+        {
+          "byteOffset": 2631,
+          "bytes": 195,
+          "label": "action:retryError",
+          "sha256": "3650896517ab3785f19605e65c96ca2feada5f49c96adb1d21d2ef66b49ad4ca"
+        },
+        {
+          "byteOffset": 2911,
+          "bytes": 222,
+          "label": "action:returnBook",
+          "sha256": "e5ef2fbac50d2dad3e7aeb1f8e309d4461f5fe9018bfe2bc2cdcdb1cf1ea2a3a"
+        },
+        {
+          "byteOffset": 9229,
+          "bytes": 72,
+          "label": "action:earlier",
+          "sha256": "e17d498fca647e49b47bcd9d8ad26ed796d51fb1e2265de0eb466b529ef9005e"
+        },
+        {
+          "byteOffset": 9450,
+          "bytes": 71,
+          "label": "action:later",
+          "sha256": "97331b03aa06041af13c89984cac3e35000dbcd72b03cd7418f877800ef27754"
+        },
+        {
+          "byteOffset": 9806,
+          "bytes": 243,
+          "label": "action:defaults",
+          "sha256": "91f2849de753e05b4869b9324cbae0b1b3af534bbe20ba2c173b8fbd088256df"
+        },
+        {
+          "byteOffset": 10129,
+          "bytes": 242,
+          "label": "action:clear",
+          "sha256": "9d4fea6990f4532fb13e8dc9744ce78907c969413e469563a3da24de5ccb164d"
+        },
+        {
+          "byteOffset": 11056,
+          "bytes": 147,
+          "label": "action:retryLinks",
+          "sha256": "70df2709804787df4a687656a53f5aba09b66c5f27c010329bb7a679f529be9b"
+        },
+        {
+          "byteOffset": 8048,
+          "bytes": 509,
+          "label": "action:toggle",
+          "sha256": "9d10c7c3de4998f2072e0d4bb803d99caef5168b3e01041f50b730f6e21062d8"
+        },
+        {
+          "byteOffset": 7001,
+          "bytes": 100,
+          "label": "action:sourceOpen",
+          "sha256": "a5fbf2aaf770600582f7c588ff05b534a46beeebcbaa69ab14c27ec952d0eb57"
+        },
+        {
+          "byteOffset": 7338,
+          "bytes": 100,
+          "label": "action:commentaryOpen",
+          "sha256": "a5fbf2aaf770600582f7c588ff05b534a46beeebcbaa69ab14c27ec952d0eb57"
+        },
+        {
+          "byteOffset": 1698,
+          "bytes": 68,
+          "label": "presentation:identity",
+          "sha256": "0ab8958dc6aaf76d42fed460b5d0c16c9faa59face7eb59e2664caf7c4728956"
+        },
+        {
+          "byteOffset": 1461,
+          "bytes": 65,
+          "label": "presentation:outer",
+          "sha256": "b6980e03912538152ebba660cfce986adcaf0b39336c07eecf2e3324039cfdf5"
+        },
+        {
+          "byteOffset": 2002,
+          "bytes": 66,
+          "label": "presentation:loading",
+          "sha256": "315581f564f8a32e5d62fb16674df0ea698ef4001fd4d03ba3f12ad30421eb9a"
+        },
+        {
+          "byteOffset": 2269,
+          "bytes": 35,
+          "label": "presentation:error",
+          "sha256": "853af0f5451c466ecfc9d76f7df49186f1e329fd32bb257dc906d683602cb2df"
+        }
+      ]
+    }
+  },
+  "nativeExecuted": false,
+  "originalMenuControls": {
+    "actions": {
+      "exporter": {
+        "bytes": 15606,
+        "gitBlob": "2b074616a0dfe47a9eb0d7c69ddc0c6080c62cfa",
+        "sha256": "e25b66dbe4ed93f5770736bc9f511a27ffa48622d20983467446ccf1b23e3c4b"
+      },
+      "generated": {
+        "bytes": 13299,
+        "sha256": "42ab59c9215f697d39097a3075ab577e43ce8c646c4e044378e605dafe44d6be"
+      },
+      "receipt": {
+        "boundary_doubles": [
+          "Reader preference state/write counting",
+          "original current-source predicate",
+          "tracked reader key follows the explicit model-key boundary; original loadKey/helper exported when present"
+        ],
+        "case_bodies_sha256": "e10ec252df4954062172633235a905e1bfeefb0ad3d37794b86288ce2049a5b4",
+        "case_count": 12,
+        "controller": "/Users/m1/builds/otz-reader-study-host-e4c21e0a/prepare01/inputs/Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift",
+        "controller_sha256": "4d1d0b45f3e1edc8bc4887eb46ccd8940f74759a869eca62b316cb8d9bb61108",
+        "execution_at_export": "NOT_RUN",
+        "fragment_sha256": {
+          "__CLEAR__": "9d4fea6990f4532fb13e8dc9744ce78907c969413e469563a3da24de5ccb164d",
+          "__DEFAULT__": "91f2849de753e05b4869b9324cbae0b1b3af534bbe20ba2c173b8fbd088256df",
+          "__EARLIER__": "e17d498fca647e49b47bcd9d8ad26ed796d51fb1e2265de0eb466b529ef9005e",
+          "__GROUP__": "e951af9e2117f0ce781d75a36e143a720b35f71e15f42052ad6e7bbaed90ac82",
+          "__LATER__": "97331b03aa06041af13c89984cac3e35000dbcd72b03cd7418f877800ef27754",
+          "__MOVE__": "37faae343b93a61b19e8491597e52db455972196e9f9ec568e5c65faa8c621d9",
+          "__PROPERTIES__": "8a98a54ed093b4be5a1b22188adabdaef1d8186ca7dd003ba2e3f2a795c05d4e",
+          "__SELECTED__": "8f553032d912181295299136d0c946d7a68d81f4ad59b2757db85745d83decbf"
+        },
+        "full_application_acceptance": false,
+        "generated_sha256": "42ab59c9215f697d39097a3075ab577e43ce8c646c4e044378e605dafe44d6be",
+        "original_actions_copied_verbatim": 4,
+        "rendered_menu": false,
+        "scope": "NATIVE_ORIGINAL_SWIFT_CALLBACK_COMPONENT_ONLY",
+        "source": "/Users/m1/builds/otz-reader-study-host-e4c21e0a/prepare01/inputs/candidate/Source/LibraryBackend/StudyLayout/LibraryStudyReaderHost.swift",
+        "source_sha256": "9cdd4020a5a55f28687aeec86640a89409ea2e2e5dc1e755d7d5f56aedb78122"
+      }
+    },
+    "selection": {
+      "exporter": {
+        "bytes": 13057,
+        "gitBlob": "766252097717e2c1364dc7ce9ef8d40183e52d4d",
+        "sha256": "846ec78e2dd4db7c12facf55a92136ef15c3ab8b191a45081872b0a4f9f4f953"
+      },
+      "generated": {
+        "bytes": 9493,
+        "sha256": "f05997d94ded094b89e8262d9aa31ff89d2afab0e64adc76fd39853c40d0b2f0"
+      },
+      "receipt": {
+        "binding_sha256": "12fcec9d83ecc14a02822c3d9315441029eb9b0f6ca7acadc3391a03709df978",
+        "boundary_doubles": [
+          "Reader preference storage and write count",
+          "original source readiness predicate",
+          "tracked reader key follows the explicit model-key boundary; original loadKey/helper exported when present"
+        ],
+        "case_count": 12,
+        "controller": "/Users/m1/builds/otz-reader-study-host-e4c21e0a/prepare01/inputs/Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift",
+        "controller_sha256": "4d1d0b45f3e1edc8bc4887eb46ccd8940f74759a869eca62b316cb8d9bb61108",
+        "execution_at_export": "NOT_RUN",
+        "extraction_shape": "verbatim-original-inline-binding-with-test-only-function-signature",
+        "full_application_acceptance": false,
+        "generated_sha256": "f05997d94ded094b89e8262d9aa31ff89d2afab0e64adc76fd39853c40d0b2f0",
+        "native_framework": "SwiftUI.Binding",
+        "original_group_sha256": "e951af9e2117f0ce781d75a36e143a720b35f71e15f42052ad6e7bbaed90ac82",
+        "original_host_properties_sha256": "77786eb089fe79747c1cdb97615b453b193041d6469a244a0287b759bde6615e",
+        "original_selected_method_sha256": "8f553032d912181295299136d0c946d7a68d81f4ad59b2757db85745d83decbf",
+        "provider_acceptance": false,
+        "rendered_menu_acceptance": false,
+        "source": "/Users/m1/builds/otz-reader-study-host-e4c21e0a/prepare01/inputs/candidate/Source/LibraryBackend/StudyLayout/LibraryStudyReaderHost.swift",
+        "source_sha256": "9cdd4020a5a55f28687aeec86640a89409ea2e2e5dc1e755d7d5f56aedb78122",
+        "tests_sha256": "0c68d09218a9dcb12e73288d266dbbb8cd108e2973fbee85542425214c5d6ff5"
+      }
+    }
+  },
+  "portableController": {
+    "bytes": 13225,
+    "sha256": "d8ff85fcc60de8800f08a8b21730e1d7c4ac9dd0bd02811a32214c3734bc5c1d"
+  },
+  "preparedAt": "2026-12-06T18:49:15.260074+00:00",
+  "productionInputs": {
+    "Source/Core/TextProcessing/SourceTextIdentity.swift": {
+      "bytes": 1110,
+      "gitBlob": "1fdac52a6cf28878c6491591d63ea4a5268c0e7d",
+      "sha256": "ae0806bded0f9f6ec44a697158a2744ed59ca25ae21394b502e11eeef91c47fb"
+    },
+    "Source/Features/Reader/ViewModel/ReaderViewModel.swift": {
+      "bytes": 19073,
+      "gitBlob": "f86231edd46cab8e210b31cf78af98559b13a572",
+      "sha256": "3dc1669b3e1c3380ab01c4c302ada16924fa58e9b3472043157d08b2ab3288ca"
+    },
+    "Source/LibraryBackend/LibraryBackendModels.swift": {
+      "bytes": 32419,
+      "gitBlob": "99449ab86273bbf6e9f128bf0f5e64f4bafd0821",
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    "Source/LibraryBackend/LibraryBackendProtocols.swift": {
+      "bytes": 9146,
+      "gitBlob": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+    },
+    "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift": {
+      "bytes": 5935,
+      "gitBlob": "e243bf5955b3c3e0a520085100ab4429195d7917",
+      "sha256": "735480077488a64d89e6bec8559e8dfc550a31a1769dccd0bb7a088418e27811"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyColumnPlan.swift": {
+      "bytes": 3795,
+      "gitBlob": "b7723d4c81e0f699dc5bb0c2b2dc4b69ee25d59b",
+      "sha256": "dd13870ae4fa1ef4e64db2a509878948b3fc6e582eb940a4b148cf7f58317eb8"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift": {
+      "bytes": 13244,
+      "gitBlob": "0fb94bff8cf5075aaf7aa2638b486e78135cc0e1",
+      "sha256": "4d1d0b45f3e1edc8bc4887eb46ccd8940f74759a869eca62b316cb8d9bb61108"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutControls.swift": {
+      "bytes": 9689,
+      "gitBlob": "e86216d4dd44eb9029eb0bc6961c9ae3e284840f",
+      "sha256": "31e5179bc45ddfd4fd329885485b89629f16c92a52366a2fea617dc51eb5e354"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutPreferences.swift": {
+      "bytes": 11604,
+      "gitBlob": "02390145d1c8c29b23a2dde9ff1c4cd4013b937c",
+      "sha256": "fda7814f5743128c0cbe8efe803f7398272b0e489f96378ae2a13987982ff894"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift": {
+      "bytes": 12633,
+      "gitBlob": "f5fdfa518dccf0edaa0ef0903067cf28076354c7",
+      "sha256": "b72f7bcf444c84c8db9ea83df141ea6ea59bc0b71d65974834d9596c521b6dc0"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift": {
+      "bytes": 12693,
+      "gitBlob": "b8a36919908d6b6ae636b17d44001f6aa81bfd3a",
+      "sha256": "800c9b6acd26eeb07b602b62d009ec48355da0725c7fb5b153e0900bbbbc3848"
+    },
+    "Source/Sefaria/Domain/SefariaModels.swift": {
+      "bytes": 15510,
+      "gitBlob": "db3ec99fc81e6f6f1a7be24819d1d32ee06f045c",
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e"
+    },
+    "Tests/HQ/study-layout/StudyHostPublicationChecks.swift": {
+      "bytes": 21436,
+      "gitBlob": "46b6dc776a154cfbeaf784a1288ae663e25de6cd",
+      "sha256": "68bf3a12ef61f5b10520b508735ccd367254841464996f42ca99885c73e29022"
+    },
+    "Tests/HQ/study-layout/export_study_host_action_tests.py": {
+      "bytes": 15606,
+      "gitBlob": "2b074616a0dfe47a9eb0d7c69ddc0c6080c62cfa",
+      "sha256": "e25b66dbe4ed93f5770736bc9f511a27ffa48622d20983467446ccf1b23e3c4b"
+    },
+    "Tests/HQ/study-layout/export_study_host_selection_tests.py": {
+      "bytes": 13057,
+      "gitBlob": "766252097717e2c1364dc7ce9ef8d40183e52d4d",
+      "sha256": "846ec78e2dd4db7c12facf55a92136ef15c3ab8b191a45081872b0a4f9f4f953"
+    },
+    "Tests/HQ/study-layout/study_host_publication_checks.py": {
+      "bytes": 27216,
+      "gitBlob": "2ccbe4f2bb838a3bbfcabc16dfa94642b989b332",
+      "sha256": "c3aeb362777d4ccb138273aefdea12fce076676707b7bf1cef2dc9b33190c69e"
+    }
+  },
+  "readerExports": [
+    {
+      "byteOffset": 1028,
+      "bytes": 370,
+      "label": "    var studyLayoutAvailable:",
+      "sha256": "e8fb26d0412d755a2b7c646fcd186c8fc7654def9b794e05cd5535cd21e3b35b"
+    },
+    {
+      "byteOffset": 1400,
+      "bytes": 558,
+      "label": "    var studyLayoutWorkIdentity:",
+      "sha256": "60c4ed64840ec7ff1cffee018f5e1ccc55beafe36254cb4ee4a8da1db44f51bd"
+    },
+    {
+      "byteOffset": 1960,
+      "bytes": 475,
+      "label": "    func setStudyLayoutMode(",
+      "sha256": "5d352e1c542b04a00b02adc40a3c67c9509a0ee184641cd6577a1b868e84f095"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": {
+    "hostExports": "Exact loadKey, preferences, selection, predicates, bindings, retry/move/open helpers and captured actions.",
+    "navigationBoundary": "Original open method calls a recording navigation owner, without presenting UI.",
+    "notAccepted": [
+      "native UI",
+      "real providers",
+      "SDK",
+      "whole app",
+      "Study22",
+      "Release114",
+      "TestFlight"
+    ],
+    "providerBoundary": "Controlled section/relationship delivery enters the original controller and actual LibraryStudyRepository.",
+    "readerBoundary": "Controlled reader publication fields; original availability/work-identity/set-mode accessors are copied verbatim.",
+    "stateBoundary": "Real SwiftUI.View conformance; retry uses shared reference storage and nonmutating setters matching original State value semantics.",
+    "viewBoundary": "Host View-builder branch conditions projected to scalar observations; this does not instantiate or inspect rendered UI.",
+    "wholeProductionController": "Only its outer iOS conditional is removed; all declarations and bodies unchanged."
+  },
+  "sourceHead": "18b1bab37bb2139b60663682d365a752b503e687",
+  "unchangedLayoutAndScheduling": {
+    "    private func effectiveMode(": {
+      "bytes": 432,
+      "sha256": "d73a9506a899dc1e011a93fd80bddf18dc17f007ca66193cbff43111a4bb2544"
+    },
+    "    private func layout(": {
+      "bytes": 2212,
+      "sha256": "07f185bcfc698d840f51c62bcd9f7c6b33f69af4d4b2d5ba4d214a661d4e0877"
+    },
+    ".onChange(of: preferences.mode) {": {
+      "bytes": 140,
+      "sha256": "760eb325aa5a922bed07d981ed0bac9e028211e4d56c58a7daa9afd2db37f9a5"
+    },
+    ".onReceive(NotificationCenter.default.publisher(for: .activeLibraryBackendDidChange)) {": {
+      "bytes": 103,
+      "sha256": "ffaa4ce266262fc377396f0f302b443b90b61a45a2fb5811a06eba4006e9ba0a"
+    },
+    ".onReceive(NotificationCenter.default.publisher(for: .libraryBackendDataDidReload)) {": {
+      "bytes": 101,
+      "sha256": "e819758210d6656594677d61e78ac1d1e928eead55581d738b51dd18d77b5c3b"
+    },
+    ".task(id: loadKey) {": {
+      "bytes": 162,
+      "sha256": "a90defe9517f04479da3747012e5daaea563a5fa14b4ae0b9448146e917337a0"
+    }
+  }
+}

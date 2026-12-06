@@ -1,0 +1,33 @@
+Test Suite 'Selected tests' started at 2026-12-06 19:53:31.602.
+Test Suite 'OriginalStudySelectionTests.xctest' started at 2026-12-06 19:53:31.603.
+Test Suite 'StudyHostSelectionBindingTests' started at 2026-12-06 19:53:31.603.
+Test Case '-[OriginalStudySelectionTests.StudyHostSelectionBindingTests testChangedSourceReadinessOrBytesRejectBothCallbacks]' started.
+Test Case '-[OriginalStudySelectionTests.StudyHostSelectionBindingTests testChangedSourceReadinessOrBytesRejectBothCallbacks]' passed (0.003 seconds).
+Test Case '-[OriginalStudySelectionTests.StudyHostSelectionBindingTests testChangedSourceRequestRejectsBothRetainedCallbacks]' started.
+Test Case '-[OriginalStudySelectionTests.StudyHostSelectionBindingTests testChangedSourceRequestRejectsBothRetainedCallbacks]' passed (0.000 seconds).
+Test Case '-[OriginalStudySelectionTests.StudyHostSelectionBindingTests testCurrentDisablePersistsAnIntentionalEmptySelection]' started.
+Test Case '-[OriginalStudySelectionTests.StudyHostSelectionBindingTests testCurrentDisablePersistsAnIntentionalEmptySelection]' passed (0.000 seconds).
+Test Case '-[OriginalStudySelectionTests.StudyHostSelectionBindingTests testCurrentEnableAppendsUsingTheOriginalOrder]' started.
+Test Case '-[OriginalStudySelectionTests.StudyHostSelectionBindingTests testCurrentEnableAppendsUsingTheOriginalOrder]' passed (0.000 seconds).
+Test Case '-[OriginalStudySelectionTests.StudyHostSelectionBindingTests testCurrentEnablePreservesTheOriginalDeduplicationAndReordering]' started.
+Test Case '-[OriginalStudySelectionTests.StudyHostSelectionBindingTests testCurrentEnablePreservesTheOriginalDeduplicationAndReordering]' passed (0.000 seconds).
+Test Case '-[OriginalStudySelectionTests.StudyHostSelectionBindingTests testDefaultSelectionRetainsTheOriginalFirstThreeCommentaries]' started.
+Test Case '-[OriginalStudySelectionTests.StudyHostSelectionBindingTests testDefaultSelectionRetainsTheOriginalFirstThreeCommentaries]' passed (0.000 seconds).
+Test Case '-[OriginalStudySelectionTests.StudyHostSelectionBindingTests testFreshBindingAfterSourceChangeCanSelectTheCurrentGroup]' started.
+Test Case '-[OriginalStudySelectionTests.StudyHostSelectionBindingTests testFreshBindingAfterSourceChangeCanSelectTheCurrentGroup]' passed (0.000 seconds).
+Test Case '-[OriginalStudySelectionTests.StudyHostSelectionBindingTests testGetterTracksCurrentSelectionWithoutWriting]' started.
+Test Case '-[OriginalStudySelectionTests.StudyHostSelectionBindingTests testGetterTracksCurrentSelectionWithoutWriting]' passed (0.000 seconds).
+Test Case '-[OriginalStudySelectionTests.StudyHostSelectionBindingTests testOtherCurrentSelectionsDoNotInvalidateARetainedBinding]' started.
+Test Case '-[OriginalStudySelectionTests.StudyHostSelectionBindingTests testOtherCurrentSelectionsDoNotInvalidateARetainedBinding]' passed (0.000 seconds).
+Test Case '-[OriginalStudySelectionTests.StudyHostSelectionBindingTests testRemovedGroupCannotBeRestoredByAnOldMenuCallback]' started.
+Test Case '-[OriginalStudySelectionTests.StudyHostSelectionBindingTests testRemovedGroupCannotBeRestoredByAnOldMenuCallback]' passed (0.000 seconds).
+Test Case '-[OriginalStudySelectionTests.StudyHostSelectionBindingTests testRetainedCurrentBindingCanToggleRepeatedly]' started.
+Test Case '-[OriginalStudySelectionTests.StudyHostSelectionBindingTests testRetainedCurrentBindingCanToggleRepeatedly]' passed (0.000 seconds).
+Test Case '-[OriginalStudySelectionTests.StudyHostSelectionBindingTests testUnknownGroupNeverWritesTheCurrentPreferences]' started.
+Test Case '-[OriginalStudySelectionTests.StudyHostSelectionBindingTests testUnknownGroupNeverWritesTheCurrentPreferences]' passed (0.000 seconds).
+Test Suite 'StudyHostSelectionBindingTests' passed at 2026-12-06 19:53:31.608.
+	 Executed 12 tests, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
+Test Suite 'OriginalStudySelectionTests.xctest' passed at 2026-12-06 19:53:31.608.
+	 Executed 12 tests, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
+Test Suite 'Selected tests' passed at 2026-12-06 19:53:31.608.
+	 Executed 12 tests, with 0 failures (0 unexpected) in 0.004 (0.006) seconds

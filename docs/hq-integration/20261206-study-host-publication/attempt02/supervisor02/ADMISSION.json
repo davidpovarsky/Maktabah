@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-06T18:53:15.792013+00:00",
+  "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "free_bytes": 25697304576,
+  "required_bytes": 22011707392,
+  "own_incremental_bytes": 536870912,
+  "future_xcode_copy_bytes": 6442450944,
+  "future_app_compiler_bytes": 10737418240,
+  "reclaimable_ram_bytes": 4011868160,
+  "required_reclaimable_ram_bytes": 1073741824,
+  "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    10808.\nPages active:                                 235011.\nPages inactive:                               229074.\nPages speculative:                              4983.\nPages throttled:                                   0.\nPages wired down:                             288653.\nPages purgeable:                                3084.\n\"Translation faults\":                    50285429650.\nPages copy-on-write:                      1400905241.\nPages zero filled:                       21425691653.\nPages reactivated:                        3089232065.\nPages purged:                              172768261.\nFile-backed pages:                            237244.\nAnonymous pages:                              231824.\nPages stored in compressor:                   830381.\nPages occupied by compressor:                 246519.\nDecompressions:                           2824635426.\nCompressions:                             4109578938.\nPageins:                                  2412087868.\nPageouts:                                   10539489.\nSwapins:                                    42140540.\nSwapouts:                                   50829547.\n",
+  "peers": [],
+  "native_before": [
+    "44886 44764 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild",
+    "46089 44559 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+  ],
+  "compiler_before": [],
+  "authorization": "Root bounded Mac1 host publication component; core G5 pair and guard continuation closed; no foreign process or simulator changes; app/full native UI owner remains build_release",
+  "sourceCommit": "f94187abd7e1343f61b8c1c9fa06aabdb0dfa275"
+}

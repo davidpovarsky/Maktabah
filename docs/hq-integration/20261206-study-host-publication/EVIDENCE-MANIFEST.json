@@ -1,0 +1,216 @@
+{
+  "archivePath": "/Users/m1/builds/otz-study-host-publication-native02-e4c21e0a/EVIDENCE.tgz",
+  "archiveBytes": 125917,
+  "archiveSHA256": "ee112abc36de3220ec5d8f474f78d91d540fdb319e85d0a26ea9654923cc0abf",
+  "manifest": {
+    "attempt01/supervisor01/ADMISSION.json": {
+      "bytes": 2061,
+      "sha256": "4403b901933f345af9d730fd7475fb243d581a2c025be83dd4e17fc88db16448"
+    },
+    "attempt01/supervisor01/COMMAND.json": {
+      "bytes": 920,
+      "sha256": "8f95fd59b8d9731f7c5b71ac2316c8f243ed9a258e2a07b7059b8621c83a9912"
+    },
+    "attempt01/supervisor01/LEASE-CLOSED.json": {
+      "bytes": 862,
+      "sha256": "7337c4136b6107658f1a834c232958426eb2609311a67ba6b494e7487317fd91"
+    },
+    "attempt01/supervisor01/RESULT.json": {
+      "bytes": 615,
+      "sha256": "985ca770b7549db49c0541e7b2a72a276c7e7e5354cb9b301588474a8268f419"
+    },
+    "attempt01/supervisor01/stderr.log": {
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    "attempt01/supervisor01/stdout.log": {
+      "bytes": 368,
+      "sha256": "61aaf5462295f6b2476f3500b7eb04348868e4f6252bd0d67968c6ee1cd2ee7f"
+    },
+    "attempt01/native01/ENVIRONMENT.json": {
+      "bytes": 1366,
+      "sha256": "1a9ad17116ff857fe9d9ce8a180968975a0c76fac31552cec0296425d3ed1c97"
+    },
+    "attempt01/native01/PREPARATION.json": {
+      "bytes": 21299,
+      "sha256": "e58d4f06c1a78b1fdfcfc1c65848cd8e08d3041d50ac0be8a3dd3568a3b002eb"
+    },
+    "attempt01/native01/RESULT.json": {
+      "bytes": 35790,
+      "sha256": "d1954a862c74cf4c98f0fe363c3b37166abeeee95a6e4c71b3398fc9958e2793"
+    },
+    "attempt01/native01/baseline/OBSERVATION.json": {
+      "bytes": 109350,
+      "sha256": "b9509f08282560471203ca63850824e6e756b118b7b95db57e70895b17900649"
+    },
+    "attempt01/native01/baseline/compile.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "attempt01/native01/baseline/compile.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "attempt01/native01/baseline/run.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "attempt01/native01/baseline/run.stdout": {
+      "bytes": 50405,
+      "sha256": "640c007fc18a3ab93fe06597ce0c8f00cf71971b5b40c6971a346b8dab79f040"
+    },
+    "attempt01/native01/candidate/OBSERVATION.json": {
+      "bytes": 109120,
+      "sha256": "c48582fbebcf8260a2aea200c1496ffb2314a0df2842da68730481a210874395"
+    },
+    "attempt01/native01/candidate/compile.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "attempt01/native01/candidate/compile.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "attempt01/native01/candidate/run.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "attempt01/native01/candidate/run.stdout": {
+      "bytes": 50405,
+      "sha256": "ef42d4f28ea58d394e1fd099a552add2445e239f28618a7a7ebed5f7cd6cd5cf"
+    },
+    "attempt01/native01/original-menu/actions-compile.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "attempt01/native01/original-menu/actions-compile.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "attempt01/native01/original-menu/actions-run.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "attempt01/native01/original-menu/actions-run.stdout": {
+      "bytes": 1337,
+      "sha256": "5547587e273365cac497fdf5e99cee401abf3002d5ff3e8ed3b2449b616b85dc"
+    },
+    "attempt01/SOURCE-PACKET.tgz": {
+      "bytes": 75002,
+      "sha256": "77e53c4bef8d35d4cfa07fe75bde7e752021ba5a208f529788dc4a5f5a406960"
+    },
+    "attempt02/supervisor02/ADMISSION.json": {
+      "bytes": 2147,
+      "sha256": "4ad5d05a0c39b4b3a63beef03d914af5661ceec0a70c5be56af63aac394e11fb"
+    },
+    "attempt02/supervisor02/COMMAND.json": {
+      "bytes": 997,
+      "sha256": "f017e39af1c65e875c3cbf0c9c1673f9f202548b4ac060260b28a10ab5afb7fd"
+    },
+    "attempt02/supervisor02/LEASE-CLOSED.json": {
+      "bytes": 862,
+      "sha256": "d165813ff8834af69ec31e05c5b8baac262619302cbf2f578215f86a5522ebe3"
+    },
+    "attempt02/supervisor02/RESULT.json": {
+      "bytes": 470,
+      "sha256": "3947aabe437a0740d9c4cad3ed9aaa848e968340af689609f868d27179037786"
+    },
+    "attempt02/supervisor02/stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "attempt02/supervisor02/stdout.log": {
+      "bytes": 277,
+      "sha256": "867de2150df8f22687f36b5e70a9db3c27e97296a66c2090b841dbe66a446c51"
+    },
+    "attempt02/native02/RESULT.json": {
+      "bytes": 18319,
+      "sha256": "764a8ba4abaab81a75d33d852775e2dd69d50203e96f77484bc3c9d617602e6f"
+    },
+    "attempt02/native02/selection-package/Package.swift": {
+      "bytes": 211,
+      "sha256": "ac243682b9d393fccca0196b229a3ba2ab2ff4c566552849e6b4bbdebe5d38ad"
+    },
+    "attempt02/native02/selection-package/Tests/OriginalStudySelectionTests.swift": {
+      "bytes": 9493,
+      "sha256": "f05997d94ded094b89e8262d9aa31ff89d2afab0e64adc76fd39853c40d0b2f0"
+    },
+    "attempt02/native02/selection-tests.stderr": {
+      "bytes": 653,
+      "sha256": "4809f9b9adb783b5beee807a18d069bdf1f97bfc3f458e629b93cba14270b5c5"
+    },
+    "attempt02/native02/selection-tests.stdout": {
+      "bytes": 4138,
+      "sha256": "9775dfbc29ebdcaa4ca6130dbafdfa5ec3f29aec999ba5c4997bec7c34d9b4b2"
+    },
+    "attempt02/source/Tests/HQ/study-layout/study_host_publication_checks.py": {
+      "bytes": 27477,
+      "sha256": "91a542551ac767eba432f78780148253c5dba62fb7231632677bfc83bb8178c4"
+    },
+    "attempt02/source/Tests/HQ/study-layout/study_host_publication_continue.py": {
+      "bytes": 6930,
+      "sha256": "bfdd70548a7bb0bdfbd47d470865b5d9e3451eecccc0e6be9b4b450259b8ed07"
+    },
+    "attempt02/SOURCE-COMMIT.json": {
+      "bytes": 429,
+      "sha256": "ad09ee0f6206ef222302b3001058cd4b23aabb0a5794cdeec5e2ad398f6ce9cc"
+    },
+    "attempt01/PREPARATION.json": {
+      "bytes": 21299,
+      "sha256": "e58d4f06c1a78b1fdfcfc1c65848cd8e08d3041d50ac0be8a3dd3568a3b002eb"
+    },
+    "attempt01/SOURCE-COMMIT.json": {
+      "bytes": 75,
+      "sha256": "8c89a01ea618bd2fb9b13af82ba1137357c36ab8ad0d1b7c04b282f0bcbea575"
+    }
+  },
+  "result01SHA256": "d1954a862c74cf4c98f0fe363c3b37166abeeee95a6e4c71b3398fc9958e2793",
+  "result02SHA256": "764a8ba4abaab81a75d33d852775e2dd69d50203e96f77484bc3c9d617602e6f",
+  "admission02": {
+    "at": "2026-12-06T18:53:15.792013+00:00",
+    "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "free_bytes": 25697304576,
+    "required_bytes": 22011707392,
+    "own_incremental_bytes": 536870912,
+    "future_xcode_copy_bytes": 6442450944,
+    "future_app_compiler_bytes": 10737418240,
+    "reclaimable_ram_bytes": 4011868160,
+    "required_reclaimable_ram_bytes": 1073741824,
+    "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    10808.\nPages active:                                 235011.\nPages inactive:                               229074.\nPages speculative:                              4983.\nPages throttled:                                   0.\nPages wired down:                             288653.\nPages purgeable:                                3084.\n\"Translation faults\":                    50285429650.\nPages copy-on-write:                      1400905241.\nPages zero filled:                       21425691653.\nPages reactivated:                        3089232065.\nPages purged:                              172768261.\nFile-backed pages:                            237244.\nAnonymous pages:                              231824.\nPages stored in compressor:                   830381.\nPages occupied by compressor:                 246519.\nDecompressions:                           2824635426.\nCompressions:                             4109578938.\nPageins:                                  2412087868.\nPageouts:                                   10539489.\nSwapins:                                    42140540.\nSwapouts:                                   50829547.\n",
+    "peers": [],
+    "native_before": [
+      "44886 44764 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild",
+      "46089 44559 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+    ],
+    "compiler_before": [],
+    "authorization": "Root bounded Mac1 host publication component; core G5 pair and guard continuation closed; no foreign process or simulator changes; app/full native UI owner remains build_release",
+    "sourceCommit": "f94187abd7e1343f61b8c1c9fa06aabdb0dfa275"
+  },
+  "lease02": {
+    "workspace": "/Users/m1/builds/otz-study-host-publication-native02-e4c21e0a",
+    "workspace_lock_key": "90b7d7aa8a62ebd0c6a5e482.workspace.lock",
+    "project": "Maktabah / Otzaria",
+    "profile": "study-host-publication-native02",
+    "job_key": "25ef3b807c34e509a66111c4",
+    "package_key": "aa3253da8202baae75b9de21",
+    "derived": "/Users/m1/caches/managed/derived/25ef3b807c34e509a66111c4",
+    "sources": "/Users/m1/caches/managed/sources/25ef3b807c34e509a66111c4",
+    "packages": "/Users/m1/caches/managed/packages/aa3253da8202baae75b9de21",
+    "state": "finished",
+    "pid": 48765,
+    "child_pid": null,
+    "started": "2026-12-06T18:53:15.796653+00:00",
+    "estimate_incremental_bytes": 0,
+    "before_bytes": 25697304576,
+    "command_kind": "focused-swift-regression",
+    "finished": "2026-12-06T18:53:31.779731+00:00",
+    "exit_code": 0,
+    "after_bytes": 25431576576
+  },
+  "ownersAbsent": [
+    47323,
+    47341,
+    48765,
+    48777
+  ]
+}
