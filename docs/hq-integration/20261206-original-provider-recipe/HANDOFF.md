@@ -37,3 +37,11 @@ Before any new source binding, audit the final source's actual reading-unit boun
 ## Ownership and open gates
 
 This branch owns only its new preparation/evidence paths. It changes no application, original UI, dependency, project, signing, release, source-contract or workflow file. Root owns combined integration and the final source freeze; build_release owns app preparation, SDK, actual hosted/observer/UI execution and distribution. No native or UI acceptance is added by this packet.
+
+## Execution wrapper prepared for root review
+
+The new run_original_provider_derivation.py is a serial wrapper around the three exact originals. It accepts an exact frozen source checkout, starts in a previously absent owned workspace, copies only the 42 authenticated raw inputs, and requires all historical intermediate/final digests. Each original runs in its own Python process with assertions enabled and a byte-bound ROOT-only AST transformation. The paired handoff copies only the freshly generated output into a previously absent path.
+
+The wrapper preserves raw script bytes, original assertions, stdout/stderr, child context, read-only SQLite/Zstd behavior, source identities before/after, every raw input before/after and the final original sealer audit. A failed stage stops the chain and writes a retained failure result. It executes no application provider or native UI. Resource admission and its closed lease remain separate original mac-storage evidence, supplied by the owning supervisor before this wrapper is invoked.
+
+The AST-only review on Mac1 at 2026-12-06T21:56:04Z checked the original 15 extended, 11 paired and 52 sealer assertion nodes. No producer or SQL statement ran. Its report SHA256 is 6432631f552be33e288fa0c57fb7836e97defb42c96414be8a11a8789590dada, retained under /Users/m1/builds/otz-study-original-provider-recipe-review-e4c21e0a-01/RECIPE-REVIEW.json. Source-only publication attempt job_df5ee6d1bb27 failed at Python parsing before any mutation; the payload encoding was corrected without modifying any original recipe byte, and job_f51d5ee8f332 published dcfd206 cleanly.
