@@ -1,0 +1,44 @@
+{
+  "status": "CLOSED",
+  "missingTrackedSnapshots": [
+    {
+      "path": "Tests/HQ/unified-editors/plain-draft-handoff/source-inputs-03/original-source/sdk/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorSession.swift.gz",
+      "bytes": 8516,
+      "sha256": "78548e35f477b70ec21b142fe7744cbdb7145dae00b7e6e41e1f60ff1c0fc3ee",
+      "originalIgnoreRule": ".gitignore:26:Packages/\tTests/HQ/unified-editors/plain-draft-handoff/source-inputs-03/original-source/sdk/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorSession.swift.gz"
+    },
+    {
+      "path": "Tests/HQ/unified-editors/plain-draft-handoff/source-inputs-03/original-source/sdk/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorStorage.swift.gz",
+      "bytes": 1825,
+      "sha256": "9ccdaa2a679a1a4038aef55a0e7f5037816128732734157d5fdc36cb9f2fb015",
+      "originalIgnoreRule": ".gitignore:26:Packages/\tTests/HQ/unified-editors/plain-draft-handoff/source-inputs-03/original-source/sdk/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorStorage.swift.gz"
+    },
+    {
+      "path": "Tests/HQ/unified-editors/plain-draft-handoff/source-inputs-03/original-source/sdk/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorDraft.swift.gz",
+      "bytes": 1401,
+      "sha256": "1ccc1077248395cf6c2783d3d00aa63c5e7c7c578064a60639efb526f348b71f",
+      "originalIgnoreRule": ".gitignore:26:Packages/\tTests/HQ/unified-editors/plain-draft-handoff/source-inputs-03/original-source/sdk/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorDraft.swift.gz"
+    },
+    {
+      "path": "Tests/HQ/unified-editors/plain-draft-handoff/source-inputs-03/original-source/sdk/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/EditorController+Embedding.swift.gz",
+      "bytes": 351,
+      "sha256": "c5df4e9cd222fab91411e3269b83a7dc213a4f4deaccd793a9f08205bee909f9",
+      "originalIgnoreRule": ".gitignore:26:Packages/\tTests/HQ/unified-editors/plain-draft-handoff/source-inputs-03/original-source/sdk/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/EditorController+Embedding.swift.gz"
+    },
+    {
+      "path": "Tests/HQ/unified-editors/plain-draft-handoff/source-inputs-03/original-source/sdk/Packages/NotebookKit/Sources/NotebookKit/Markdown/NoteSyntax.swift.gz",
+      "bytes": 1246,
+      "sha256": "2cafc755489187ed34d69653df3e48bfde8dc8f660d76c6043c8431f71080a15",
+      "originalIgnoreRule": ".gitignore:26:Packages/\tTests/HQ/unified-editors/plain-draft-handoff/source-inputs-03/original-source/sdk/Packages/NotebookKit/Sources/NotebookKit/Markdown/NoteSyntax.swift.gz"
+    },
+    {
+      "path": "Tests/HQ/unified-editors/plain-draft-handoff/source-inputs-03/original-source/sdk/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorView.swift.gz",
+      "bytes": 1685,
+      "sha256": "5e2cfd6a667a5188ab57177651418545651b3b6cbe4d60fcb52e78afb296bd19",
+      "originalIgnoreRule": ".gitignore:26:Packages/\tTests/HQ/unified-editors/plain-draft-handoff/source-inputs-03/original-source/sdk/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorView.swift.gz"
+    }
+  ],
+  "scope": "Only exact manifest-listed fixture originals; SDK source/producer/consumer and ignore rules unchanged",
+  "originalManifestSHA256": "ea155542d06ea4e0fa311d14225ca864c1570290100a2a86ced8f55e2aadc2cd",
+  "runtimeReplayed": false
+}

@@ -1,0 +1,29 @@
+{
+  "report": {
+    "ADMITTED01.json": {
+      "source": "c66c037f2580eee586c30ad44b2f26e74a3dbfb2",
+      "ownerPID": 89921,
+      "childPID": 89934,
+      "lease": "/Users/m1/.local/state/mac-storage/leases/d943cc0c385bfb2e7d240a63.json",
+      "started": "2026-12-06T23:46:43.614920+00:00",
+      "admission": "/Users/m1/builds/otz-editor-plain-draft-native01-e4c21e0a/evidence/ADMISSION01.json"
+    },
+    "NATIVE-CONTROLLER01.json": {
+      "source": "c66c037f2580eee586c30ad44b2f26e74a3dbfb2",
+      "returncode": 1,
+      "lease": "/Users/m1/.local/state/mac-storage/leases/d943cc0c385bfb2e7d240a63.json",
+      "actual_host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+      "owner_pid": 89921,
+      "result_path": "/Users/m1/builds/otz-editor-plain-draft-native01-e4c21e0a/evidence/native-attempt01/RESULT.json",
+      "finished": "2026-12-06T23:46:43.664523+00:00"
+    }
+  },
+  "trace": {
+    "native-controller01.stdout": "",
+    "native-controller01.stderr": "Traceback (most recent call last):\n  File \"/Users/m1/builds/otz-editor-plain-draft-native01-e4c21e0a/source/Tests/HQ/unified-editors/plain-draft-handoff/run.py\", line 101, in <module>\n    if __name__==\"__main__\":sys.exit(main())\n                                     ^^^^^^\n  File \"/Users/m1/builds/otz-editor-plain-draft-native01-e4c21e0a/source/Tests/HQ/unified-editors/plain-draft-handoff/run.py\", line 25, in main\n    verify(True)\n  File \"/Users/m1/builds/otz-editor-plain-draft-native01-e4c21e0a/source/Tests/HQ/unified-editors/plain-draft-handoff/run.py\", line 17, in verify\n    compressed=(packetRoot/stored).read_bytes()\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py\", line 1019, in read_bytes\n    with self.open(mode='rb') as f:\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py\", line 1013, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-editor-plain-draft-native01-e4c21e0a/source/Tests/HQ/unified-editors/plain-draft-handoff/source-inputs-03/original-source/sdk/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorSession.swift.gz'\n"
+  },
+  "actualSwiftInvocations": 0,
+  "actualRuntimeCases": 0,
+  "notRun": 68,
+  "sourceAndAssertionsChanged": false
+}
