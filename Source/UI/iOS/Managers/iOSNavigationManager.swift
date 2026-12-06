@@ -1054,7 +1054,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
                 } else {
                     viewModel.loadInitialContent(initialContentId: nil)
                 }
-                viewModel.loadTOC(book: book, restoring: viewModel.selectedTOCStructure)
+                viewModel.loadTOC(book: book)
 
                 restoredTabs.append(ReaderTab(
                     id: staged.id,
@@ -1230,7 +1230,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
             } else {
                 viewModel.loadInitialContent(initialContentId: nil)
             }
-            viewModel.loadTOC(book: validBook, restoring: viewModel.selectedTOCStructure)
+            viewModel.loadTOC(book: validBook)
 
             let tab = ReaderTab(
                 id: tabSession.id,

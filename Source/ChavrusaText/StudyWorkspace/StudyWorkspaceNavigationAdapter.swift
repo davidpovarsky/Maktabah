@@ -990,7 +990,7 @@ final class StudyWorkspaceNavigationAdapter {
             } else {
                 tab.viewModel.loadInitialContent(initialContentId: document.session.contentId, continuing: initialRequest)
             }
-            tab.viewModel.loadTOC(book: tab.book, restoring: tab.viewModel.selectedTOCStructure)
+            tab.viewModel.loadTOC(book: tab.book)
             if let reservation = owner {
                 do { try reservation.didLoadOriginal(tab: tab); try validateNativeGroupSelection(reservation) }
                 catch { reservation.recordPublicationFailure(error); invalidateNativeGroupSelection(reservation); return }

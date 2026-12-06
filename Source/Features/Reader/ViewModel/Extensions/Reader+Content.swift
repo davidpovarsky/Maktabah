@@ -69,7 +69,7 @@ extension ReaderViewModel {
                             continuing initialRequest: ReaderInitialContentRequest? = nil) {
         guard let book = currentBook,
               let request = claimContentRequest(initialRequest, input: .initial(initialContentId), book: book) else { return }
-        tocViewModel.ensureTOC(book: book, restoring: selectedTOCStructure)
+        tocViewModel.ensureTOC(book: book)
         guard contentRequestIsCurrent(request, book: book) else { return }
         if let locator = book.backendLocator {
             loadBackendInitialContent(book: book, locator: locator, initialContentId: initialContentId, request: request)
@@ -230,7 +230,7 @@ extension ReaderViewModel {
                             continuing initialRequest: ReaderInitialContentRequest? = nil) {
         guard let book = currentBook,
               let request = claimContentRequest(initialRequest, input: .locator(locator), book: book) else { return }
-        tocViewModel.ensureTOC(book: book, restoring: selectedTOCStructure)
+        tocViewModel.ensureTOC(book: book)
         guard contentRequestIsCurrent(request, book: book) else { return }
         let focus = currentDestination?.sectionLocator == locator ? currentDestination?.focusLocator : nil
         guard contentLoadCoordinator.beginInitialContentHandoff(request,
@@ -240,7 +240,7 @@ extension ReaderViewModel {
 
     private func loadBackendContentInternal(locator: TextLocator, focusLocator: TextLocator?,
                                             request: ReaderInitialContentRequest, book: BooksData) {
-        tocViewModel.ensureTOC(book: book, restoring: selectedTOCStructure)
+        tocViewModel.ensureTOC(book: book)
         guard contentRequestIsCurrent(request, book: book) else { return }
         let resolved = ReaderDestinationResolver.resolve(locator: locator)
         let effectiveSection = resolved.sectionLocator
@@ -352,8 +352,8 @@ extension ReaderViewModel {
         }
     }
 
-    func loadTOC(book: BooksData, restoring selection: ReaderTOCStructureSelection? = nil) {
-        tocViewModel.loadTOC(book: book, restoring: selection)
+    func loadTOC(book: BooksData) {
+        tocViewModel.loadTOC(book: book)
     }
 
     func getContent(bkId: Int, contentId: Int) -> BookContent? {

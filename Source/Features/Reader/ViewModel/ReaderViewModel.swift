@@ -83,6 +83,13 @@ class ReaderViewModel: ViewModelBase {
     /// Install the saved preference before any initial content/TOC task starts.
     /// Actual structure availability is resolved by the original TOC owner.
     func restoreTOCStructureSelection(_ selection: ReaderTOCStructureSelection?) {
+        setTOCStructureSelection(selection)
+        if let book = currentBook {
+            tocViewModel.prepareRestoredStructureSelection(selectedTOCStructure, for: book)
+        }
+    }
+
+    private func setTOCStructureSelection(_ selection: ReaderTOCStructureSelection?) {
         selectedTOCStructure = selection?.normalized(for: currentBook?.backendLocator)
         #if os(iOS)
         readerState.selectedTOCStructure = selectedTOCStructure
@@ -296,7 +303,7 @@ class ReaderViewModel: ViewModelBase {
             _ = self.contentLoadCoordinator.beginNavigationItemsRequest(for: locator.workKey)
             self.navigationItems = items
             guard self.currentBook === book, model.hasCurrentNavigationStructure(for: book) else { return }
-            self.restoreTOCStructureSelection(.init(backend: locator.backend, workKey: locator.workKey,
+            self.setTOCStructureSelection(.init(backend: locator.backend, workKey: locator.workKey,
                 structureID: model.selectedStructureID))
         }
         return model

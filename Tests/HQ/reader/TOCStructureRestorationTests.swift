@@ -28,7 +28,9 @@ import Synchronization
     static var backend: BackendCoordinator { .shared }
     static let workspace = StudyWorkspaceRestorationBoundary()
     static func check(_ group: String, _ name: String, _ value: Bool, red: Bool = false) {
-        checks.append(.init(group: group, name: name, passed: value, expectedBaselineFailure: red))
+        // Historical sourceChanges predicates are verbatim from accepted6a36;
+        // its old red marker targets52bc, while this pair's baseline is7fb.
+        checks.append(.init(group: group, name: name, passed: value, expectedBaselineFailure: red && !group.hasSuffix(".source")))
     }
     static func settle() async {
         for _ in 0..<25 { await Task.yield() }
@@ -196,10 +198,14 @@ import Synchronization
         let source = activate(id)
         let tab = try sessionTab(id)
         let document = ReaderDocumentTab(backend: id, session: tab)
+        // Original group hydration happens before the target backend commit.
+        backend.activeBackendID = id == .otzaria ? .sefaria : .otzaria
+        backend.generation &+= 1
         let hydrated = try workspace.fixtureHydrate(document)
         check(g, "original hydrate carries pending preference before deferred load", has(captured(hydrated.viewModel, id: id), id, "alternate"), red: true)
         check(g, "original hydrate still defers all content and TOC requests",
               hydrated.viewModel.contentText.isEmpty && hydrated.viewModel.tocViewModel.loadingStatus == .idle)
+        backend.activeBackendID = id; backend.generation &+= 1
         workspace.fixtureLoad(hydrated, document: document)
         try await loaded(hydrated.viewModel)
         let documents = workspace.fixtureCapture([hydrated], backend: id)
@@ -376,6 +382,77 @@ import Synchronization
         check(g, "migration did not overwrite its legacy source bytes", try Data(contentsOf: legacy) == legacyBytes)
     }
 
+    static func sourceChanges(_ id: BackendID) async throws {
+        let g = id.rawValue + ".source"
+        let reader = fresh(id)
+        reader.loadInitialContent(); try await loaded(reader)
+        reader.tocViewModel.selectStructure(id: "alternate")
+        let originalBook = reader.currentBook!
+        let originalRoots = roots(reader.tocViewModel)
+        let key = BackendCoordinator.key(locator(id, 1))
+        let count = backend.structuresCount(key)
+        reader.currentBook = book(id)
+        check(g, "replacement owner is a distinct actual book", reader.currentBook !== originalBook && reader.currentBook?.id == originalBook.id)
+        reader.loadBackendContent(locator(id, 2)); try await loaded(reader)
+        check(g, "equal-value new book reloads the original TOC", backend.structuresCount(key) == count + 1 && roots(reader.tocViewModel) != originalRoots)
+        check(g, "new book uses its first structure", reader.tocViewModel.selectedStructureID == "primary")
+
+        reader.tocViewModel.selectStructure(id: "alternate")
+        let generationRoots = roots(reader.tocViewModel)
+        let generationCount = backend.structuresCount(key)
+        backend.generation &+= 1
+        reader.loadBackendContent(locator(id, 1)); try await loaded(reader)
+        check(g, "new provider generation reloads", backend.structuresCount(key) == generationCount + 1 && roots(reader.tocViewModel) != generationRoots)
+        check(g, "new generation does not retain old alternate", reader.tocViewModel.selectedStructureID == "primary")
+
+        reader.tocViewModel.selectStructure(id: "alternate")
+        let retainedCallback = reader.tocViewModel.onStructureChanged
+        let savedItems = reader.navigationItems
+        reader.currentBook = book(id, other: true)
+        retainedCallback?([])
+        check(g, "old callback cannot clear another actual book", reader.navigationItems == savedItems)
+        configure(id, other: true)
+        reader.loadBackendContent(locator(id, 1, other: true)); try await loaded(reader)
+        check(g, "changed work publishes original destination", reader.currentDestination?.sectionLocator == locator(id, 1, other: true))
+        check(g, "changed work publishes its own navigation", reader.navigationItems == items(id, other: true), red: true)
+        let cleanCount = backend.structuresCount(BackendCoordinator.key(locator(id, 1, other: true)))
+        reader.tocViewModel.cleanUp()
+        reader.loadBackendContent(locator(id, 2, other: true)); try await loaded(reader)
+        check(g, "cleanup retires TOC reuse", backend.structuresCount(BackendCoordinator.key(locator(id, 1, other: true))) == cleanCount + 1)
+    }
+    static func roots(_ model: BookTOCViewModel) -> [ObjectIdentifier] {
+        model.tocNodes.map(ObjectIdentifier.init)
+    }
+
+    static func fresh(_ id: BackendID, root: Bool = false, other: Bool = false) -> ReaderViewModel {
+        precondition(!root)
+        let source = activate(id, other: other)
+        return ReaderViewModel(book: source)
+    }
+
+    static func pendingSourceChanges(_ id: BackendID) async throws {
+        for kind in ["book-owner", "locator", "cleanup"] {
+            let g = id.rawValue + ".pending-" + kind
+            _ = activate(id)
+            let document = ReaderDocumentTab(backend: id, session: try sessionTab(id))
+            let tab = try workspace.fixtureHydrate(document)
+            let reader = tab.viewModel
+            if kind == "book-owner" { reader.currentBook = book(id) }
+            if kind == "locator" {
+                configure(id, other: true)
+                reader.currentBook!.backendLocator = locator(id, other: true)
+            }
+            if kind == "cleanup" { reader.tocViewModel.cleanUp() }
+            reader.loadInitialContent()
+            try await loaded(reader)
+            check(g, "retired pending owner cannot choose an old alternate", reader.tocViewModel.selectedStructureID == "primary")
+            check(g, "current provider still publishes its actual available structure",
+                  reader.tocViewModel.hasCurrentNavigationStructure(for: reader.currentBook!))
+            check(g, "fresh captured preference follows the accepted owner",
+                  has(captured(reader, id: id), id, "primary", other: kind == "locator"), red: true)
+        }
+    }
+
     static func main() async {
         let output = URL(fileURLWithPath: CommandLine.arguments[1])
         root = URL(fileURLWithPath: CommandLine.arguments[2])
@@ -397,6 +474,8 @@ import Synchronization
                 }
                 try await stale(id)
                 try await migration(id)
+                try await pendingSourceChanges(id)
+                try await sourceChanges(id)
             }
             registry = LegacyIdentityRegistry.shared.fixtureDrainAndObservePersistence()
             check("health", "original SQLite identity writer is quiescent",

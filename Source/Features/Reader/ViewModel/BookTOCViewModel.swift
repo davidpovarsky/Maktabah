@@ -66,15 +66,35 @@ class BookTOCViewModel {
     }
     @ObservationIgnored private weak var sourceBook: BooksData?
     private var backendSource: BackendSource?
-    private var pendingRestoredStructure: ReaderTOCStructureSelection?
+
+    private struct RestoredStructureSelection {
+        let id = UUID()
+        let locator: TextLocator
+        let selection: ReaderTOCStructureSelection
+    }
+    @ObservationIgnored private weak var restorationBook: BooksData?
+    private var pendingRestoration: RestoredStructureSelection?
+
+    /// Seed only an explicit durable restore, before its first automatic load.
+    /// Group hydration may precede the target backend's commit; the existing
+    /// load generation and provider response still authorize publication.
+    func prepareRestoredStructureSelection(_ selection: ReaderTOCStructureSelection?, for book: BooksData) {
+        guard let locator = book.backendLocator, let selection = selection?.normalized(for: locator) else {
+            restorationBook = nil
+            pendingRestoration = nil
+            return
+        }
+        restorationBook = book
+        pendingRestoration = .init(locator: locator, selection: selection)
+    }
 
     /// Ordinary section navigation keeps this owner's selected structure and
     /// original node identities. Retry/reload still uses loadTOC directly.
-    func ensureTOC(book: BooksData, restoring selection: ReaderTOCStructureSelection? = nil) {
+    func ensureTOC(book: BooksData) {
         if isCurrentBackendTOC(for: book) {
             if loadingStatus == .loaded || (loadingStatus == .loading && isLoading) { return }
         }
-        loadTOC(book: book, restoring: selection)
+        loadTOC(book: book)
     }
 
     private func isCurrentBackendSource(for book: BooksData) -> Bool {
@@ -98,13 +118,15 @@ class BookTOCViewModel {
         tocLoader = TOCLoaderRefCount(connFactory: connFactory)
     }
 
-    func loadTOC(book: BooksData, restoring selection: ReaderTOCStructureSelection? = nil) {
-        // A retry of this unfinished restore retains its preference. A loaded
-        // explicit reload keeps the original first-structure behavior.
-        let retained = isCurrentBackendSource(for: book) && loadingStatus != .loaded
-            ? pendingRestoredStructure : nil
-        pendingRestoredStructure = (selection ?? retained)?.normalized(for: book.backendLocator)
-        let restoredStructure = pendingRestoredStructure
+    func loadTOC(book: BooksData) {
+        let restoredStructure: RestoredStructureSelection?
+        if restorationBook === book, pendingRestoration?.locator == book.backendLocator {
+            restoredStructure = pendingRestoration
+        } else {
+            restoredStructure = nil
+            restorationBook = nil
+            pendingRestoration = nil
+        }
         loadingTask?.cancel()
         loadGeneration &+= 1
         let generation = loadGeneration
@@ -141,7 +163,7 @@ class BookTOCViewModel {
                     guard self.loadGeneration == generation,
                           self.isCurrentBackendSource(for: book) else { return }
                     self.navigationStructures = structures
-                    let activeStructure = structures.first { $0.id == restoredStructure?.structureID } ?? structures.first
+                    let activeStructure = structures.first { $0.id == restoredStructure?.selection.structureID } ?? structures.first
                     self.selectedStructureID = activeStructure?.id ?? ""
                     let nodes: [LibraryTOCNode]
                     if let activeNodes = activeStructure?.nodes {
@@ -160,8 +182,11 @@ class BookTOCViewModel {
                         return node
                     }
                     let tree = try nodes.map { try convert($0, level: 1) }
+                    if let restoredStructure, self.pendingRestoration?.id == restoredStructure.id {
+                        self.restorationBook = nil
+                        self.pendingRestoration = nil
+                    }
                     self.tocNodes = tree
-                    self.pendingRestoredStructure = nil
                     self.loadingStatus = .loaded
                     let allNodes = Self.flattenNodes(tree)
                     self.tocRanges = allNodes.map { TOCRange(start: $0.id, end: $0.id, node: $0) }
@@ -414,7 +439,8 @@ class BookTOCViewModel {
     func cleanUp() {
         sourceBook = nil
         backendSource = nil
-        pendingRestoredStructure = nil
+        restorationBook = nil
+        pendingRestoration = nil
         loadGeneration &+= 1
         loadingTask?.cancel()
         loadingTask = nil

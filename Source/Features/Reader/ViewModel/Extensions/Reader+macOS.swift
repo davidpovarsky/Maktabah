@@ -183,7 +183,7 @@ extension ReaderViewModel {
             }
 
             restoreTOCStructureSelection(state.selectedTOCStructure)
-            loadTOC(book: book, restoring: selectedTOCStructure)
+            loadTOC(book: book)
 
             if let id = state.currentID,
                let content = bookConnection.getContent(bkid: String(book.id), contentId: id)
