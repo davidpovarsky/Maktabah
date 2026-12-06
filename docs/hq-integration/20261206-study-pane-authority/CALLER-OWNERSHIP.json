@@ -1,0 +1,61 @@
+{
+  "original": {
+    "actualCallerCheckoutHead": "08452d5555c32108d2fe3a38910d0d52f61931d7",
+    "physicalSwiftFilesRead": 991,
+    "missingTrackedSwiftFiles": [],
+    "constructorMatches": [
+      {
+        "path": "Source/LibraryBackend/StudyLayout/LibraryStudyReaderHost.swift",
+        "sha256": "47b1a0d665b34363092c1f1c5bc6b73807462b77a70def45072ed6008674c500",
+        "matches": [
+          {
+            "line": 117,
+            "text": "        LibraryStudySourcePane(model: model, reader: viewModel, integrated: integrated,"
+          },
+          {
+            "line": 122,
+            "text": "        LibraryStudyCommentaryPane(model: model, reader: viewModel, side: side,"
+          }
+        ]
+      }
+    ],
+    "foreignProductStatus": "",
+    "ownHead": "20ad470a24e50d522dc579a2a0a6f518915cefe3",
+    "ownStatus": "",
+    "ownWorktrees": "worktree /Users/m1/builds/otz-reader-study-v40-e4c21e0a/source\nHEAD 3580b6842a4a3caa6fa7e6e6e2b7b208507246ee\nbranch refs/heads/otz/reader-study-display-state-e4c21e0a\n\nworktree /Users/m1/builds/otz-reader-study-host-e4c21e0a/source\nHEAD 20ad470a24e50d522dc579a2a0a6f518915cefe3\nbranch refs/heads/otz/reader-study-host-publication-e4c21e0a\n\nworktree /Users/m1/builds/otz-reader-study-publication-e4c21e0a/source\nHEAD 5526b2aa08a31c628f108bec62f61b40f0ada3ed\nbranch refs/heads/otz/reader-study-display-publication-e4c21e0a\n\nworktree /Users/m1/builds/otz-reader-study-sendable-e4c21e0a/source\nHEAD 8e4b660cdf7af4ed3b4b0bcd03e83244f974f2d6\nbranch refs/heads/otz/reader-study-sendable-compiler-e4c21e0a\n\nworktree /Users/m1/builds/otz-reader-study-taskgroup-e4c21e0a/source\nHEAD 2c73521f671035294549f47f63d43639b6bd304a\nbranch refs/heads/otz/reader-study-taskgroup-compiler-e4c21e0a"
+  },
+  "changed": {
+    "changedSourcesSince084": [
+      "Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift",
+      "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift",
+      "Source/LibraryBackend/StudyLayout/LibraryStudyReaderHost.swift",
+      "Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift",
+      "Source/Otzaria/Reading/OtzariaLineSourcesService.swift"
+    ],
+    "additionalCurrentConstructorMatches": [
+      {
+        "path": "Source/LibraryBackend/StudyLayout/LibraryStudyReaderHost.swift",
+        "matches": [
+          "        LibraryStudySourcePane(model: model, reader: viewModel, integrated: integrated,",
+          "        LibraryStudyCommentaryPane(model: model, reader: viewModel, side: side,"
+        ],
+        "sha256": "9cdd4020a5a55f28687aeec86640a89409ea2e2e5dc1e755d7d5f56aedb78122"
+      }
+    ]
+  },
+  "pull": {
+    "scope": "991 tracked original Source Swift files; changed five previous sources and current four product paths already bound in source packet",
+    "solePullCaller": [
+      {
+        "path": "Source/LibraryBackend/StudyLayout/LibraryStudySourcePane.swift",
+        "matches": [
+          {
+            "line": 61,
+            "text": "        .modifier(LibraryStudyPullNavigation(reader: reader))"
+          }
+        ]
+      }
+    ],
+    "missing": []
+  }
+}

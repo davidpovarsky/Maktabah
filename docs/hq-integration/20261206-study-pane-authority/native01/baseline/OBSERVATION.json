@@ -1,0 +1,2246 @@
+{
+  "checks" : [
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/current\/sourceCollapse preserves original action",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/sourceCollapse\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/before-task\/sourceCollapse\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/after-publication\/sourceCollapse\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/after-publication\/sourceCollapse\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/same-source-retry\/sourceCollapse\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/same-source-retry\/sourceCollapse\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/book\/sourceCollapse\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/book\/sourceCollapse\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/current\/sourceTap preserves original action",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/sourceTap\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/sourceTap\/retained child has no effect",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/after-publication\/sourceTap\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/after-publication\/sourceTap\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/same-source-retry\/sourceTap\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/same-source-retry\/sourceTap\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/book\/sourceTap\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/book\/sourceTap\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/current\/sourceManual preserves original action",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/sourceManual\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/sourceManual\/retained child has no effect",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/after-publication\/sourceManual\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/after-publication\/sourceManual\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/same-source-retry\/sourceManual\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/same-source-retry\/sourceManual\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/book\/sourceManual\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/book\/sourceManual\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/current\/sourceVisible preserves original action",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/sourceVisible\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/sourceVisible\/retained child has no effect",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/after-publication\/sourceVisible\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/after-publication\/sourceVisible\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/same-source-retry\/sourceVisible\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/same-source-retry\/sourceVisible\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/book\/sourceVisible\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/book\/sourceVisible\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/current\/sourceFocus preserves original action",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/sourceFocus\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/before-task\/sourceFocus\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/after-publication\/sourceFocus\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/after-publication\/sourceFocus\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/same-source-retry\/sourceFocus\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/same-source-retry\/sourceFocus\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/book\/sourceFocus\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/book\/sourceFocus\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/current\/sourceActive preserves original action",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/sourceActive\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/before-task\/sourceActive\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/after-publication\/sourceActive\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/after-publication\/sourceActive\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/same-source-retry\/sourceActive\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/same-source-retry\/sourceActive\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/book\/sourceActive\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/book\/sourceActive\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/current\/sourceAnnotation preserves original action",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/sourceAnnotation\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/before-task\/sourceAnnotation\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/after-publication\/sourceAnnotation\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/after-publication\/sourceAnnotation\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/same-source-retry\/sourceAnnotation\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/same-source-retry\/sourceAnnotation\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/book\/sourceAnnotation\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/book\/sourceAnnotation\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/current\/sourceAppear preserves original action",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/sourceAppear\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/before-task\/sourceAppear\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/after-publication\/sourceAppear\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/after-publication\/sourceAppear\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/same-source-retry\/sourceAppear\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/same-source-retry\/sourceAppear\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/book\/sourceAppear\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/book\/sourceAppear\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/current\/sourceRequest preserves original action",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/sourceRequest\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/before-task\/sourceRequest\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/after-publication\/sourceRequest\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/after-publication\/sourceRequest\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/same-source-retry\/sourceRequest\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/same-source-retry\/sourceRequest\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/book\/sourceRequest\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/book\/sourceRequest\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/current\/commentaryPick preserves original action",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/commentaryPick\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/commentaryPick\/retained child has no effect",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/after-publication\/commentaryPick\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/after-publication\/commentaryPick\/retained child has no effect",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/same-source-retry\/commentaryPick\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/same-source-retry\/commentaryPick\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/book\/commentaryPick\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/book\/commentaryPick\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/current\/commentaryResume preserves original action",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/commentaryResume\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/before-task\/commentaryResume\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/after-publication\/commentaryResume\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/after-publication\/commentaryResume\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/same-source-retry\/commentaryResume\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/same-source-retry\/commentaryResume\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/book\/commentaryResume\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/book\/commentaryResume\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/current\/commentaryManual preserves original action",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/commentaryManual\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/before-task\/commentaryManual\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/after-publication\/commentaryManual\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/after-publication\/commentaryManual\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/same-source-retry\/commentaryManual\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/same-source-retry\/commentaryManual\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/book\/commentaryManual\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/book\/commentaryManual\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/current\/commentaryFollow preserves original action",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/commentaryFollow\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/before-task\/commentaryFollow\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/after-publication\/commentaryFollow\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/after-publication\/commentaryFollow\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/same-source-retry\/commentaryFollow\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/same-source-retry\/commentaryFollow\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/book\/commentaryFollow\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/book\/commentaryFollow\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/current\/commentarySync preserves original action",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/commentarySync\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/before-task\/commentarySync\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/after-publication\/commentarySync\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/after-publication\/commentarySync\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/same-source-retry\/commentarySync\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/same-source-retry\/commentarySync\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/book\/commentarySync\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/book\/commentarySync\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/pull\/current\/-140.0\/exact original threshold and single release",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/pull\/current\/-110.0\/exact original threshold and single release",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/pull\/current\/-109.0\/exact original threshold and single release",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/pull\/current\/0.0\/exact original threshold and single release",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/pull\/current\/109.0\/exact original threshold and single release",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/pull\/current\/110.0\/exact original threshold and single release",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/pull\/current\/140.0\/exact original threshold and single release",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/pull\/current\/cancelled pull returned within edge",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/pull\/current\/noninteracting geometry cannot navigate",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/pull\/current\/new closure for same publication retains gesture",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/pull\/before-task\/old-callback\/old gesture cannot navigate current source",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/pull\/after-publication\/old-callback\/old gesture cannot navigate current source",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/pull\/after-publication\/new-release\/old gesture cannot navigate current source",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/pull\/after-publication\/new-release\/fresh gesture remains usable",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/pull\/after-publication\/new-geometry\/old gesture cannot navigate current source",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/pull\/after-publication\/new-geometry\/fresh gesture remains usable",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/pull\/same-source-retry\/old-callback\/old gesture cannot navigate current source",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/pull\/same-source-retry\/new-release\/old gesture cannot navigate current source",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/pull\/same-source-retry\/new-release\/fresh gesture remains usable",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/pull\/same-source-retry\/new-geometry\/old gesture cannot navigate current source",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/pull\/same-source-retry\/new-geometry\/fresh gesture remains usable",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/pull\/book\/old-callback\/old gesture cannot navigate current source",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/pull\/disappear retires only local gesture state",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/current\/sourceCollapse preserves original action",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/sourceCollapse\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/before-task\/sourceCollapse\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/after-publication\/sourceCollapse\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/after-publication\/sourceCollapse\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/same-source-retry\/sourceCollapse\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/same-source-retry\/sourceCollapse\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/book\/sourceCollapse\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/book\/sourceCollapse\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/current\/sourceTap preserves original action",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/sourceTap\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/sourceTap\/retained child has no effect",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/after-publication\/sourceTap\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/after-publication\/sourceTap\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/same-source-retry\/sourceTap\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/same-source-retry\/sourceTap\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/book\/sourceTap\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/book\/sourceTap\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/current\/sourceManual preserves original action",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/sourceManual\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/sourceManual\/retained child has no effect",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/after-publication\/sourceManual\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/after-publication\/sourceManual\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/same-source-retry\/sourceManual\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/same-source-retry\/sourceManual\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/book\/sourceManual\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/book\/sourceManual\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/current\/sourceVisible preserves original action",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/sourceVisible\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/sourceVisible\/retained child has no effect",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/after-publication\/sourceVisible\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/after-publication\/sourceVisible\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/same-source-retry\/sourceVisible\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/same-source-retry\/sourceVisible\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/book\/sourceVisible\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/book\/sourceVisible\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/current\/sourceFocus preserves original action",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/sourceFocus\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/before-task\/sourceFocus\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/after-publication\/sourceFocus\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/after-publication\/sourceFocus\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/same-source-retry\/sourceFocus\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/same-source-retry\/sourceFocus\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/book\/sourceFocus\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/book\/sourceFocus\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/current\/sourceActive preserves original action",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/sourceActive\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/before-task\/sourceActive\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/after-publication\/sourceActive\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/after-publication\/sourceActive\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/same-source-retry\/sourceActive\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/same-source-retry\/sourceActive\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/book\/sourceActive\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/book\/sourceActive\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/current\/sourceAnnotation preserves original action",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/sourceAnnotation\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/before-task\/sourceAnnotation\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/after-publication\/sourceAnnotation\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/after-publication\/sourceAnnotation\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/same-source-retry\/sourceAnnotation\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/same-source-retry\/sourceAnnotation\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/book\/sourceAnnotation\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/book\/sourceAnnotation\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/current\/sourceAppear preserves original action",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/sourceAppear\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/before-task\/sourceAppear\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/after-publication\/sourceAppear\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/after-publication\/sourceAppear\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/same-source-retry\/sourceAppear\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/same-source-retry\/sourceAppear\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/book\/sourceAppear\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/book\/sourceAppear\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/current\/sourceRequest preserves original action",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/sourceRequest\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/before-task\/sourceRequest\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/after-publication\/sourceRequest\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/after-publication\/sourceRequest\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/same-source-retry\/sourceRequest\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/same-source-retry\/sourceRequest\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/book\/sourceRequest\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/book\/sourceRequest\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/current\/commentaryPick preserves original action",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/commentaryPick\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/commentaryPick\/retained child has no effect",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/after-publication\/commentaryPick\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/after-publication\/commentaryPick\/retained child has no effect",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/same-source-retry\/commentaryPick\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/same-source-retry\/commentaryPick\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/book\/commentaryPick\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/book\/commentaryPick\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/current\/commentaryResume preserves original action",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/commentaryResume\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/before-task\/commentaryResume\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/after-publication\/commentaryResume\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/after-publication\/commentaryResume\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/same-source-retry\/commentaryResume\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/same-source-retry\/commentaryResume\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/book\/commentaryResume\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/book\/commentaryResume\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/current\/commentaryManual preserves original action",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/commentaryManual\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/before-task\/commentaryManual\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/after-publication\/commentaryManual\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/after-publication\/commentaryManual\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/same-source-retry\/commentaryManual\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/same-source-retry\/commentaryManual\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/book\/commentaryManual\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/book\/commentaryManual\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/current\/commentaryFollow preserves original action",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/commentaryFollow\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/before-task\/commentaryFollow\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/after-publication\/commentaryFollow\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/after-publication\/commentaryFollow\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/same-source-retry\/commentaryFollow\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/same-source-retry\/commentaryFollow\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/book\/commentaryFollow\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/book\/commentaryFollow\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/current\/commentarySync preserves original action",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/commentarySync\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/before-task\/commentarySync\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/after-publication\/commentarySync\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/after-publication\/commentarySync\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/same-source-retry\/commentarySync\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/same-source-retry\/commentarySync\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/book\/commentarySync\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/book\/commentarySync\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/pull\/current\/-140.0\/exact original threshold and single release",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/pull\/current\/-110.0\/exact original threshold and single release",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/pull\/current\/-109.0\/exact original threshold and single release",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/pull\/current\/0.0\/exact original threshold and single release",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/pull\/current\/109.0\/exact original threshold and single release",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/pull\/current\/110.0\/exact original threshold and single release",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/pull\/current\/140.0\/exact original threshold and single release",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/pull\/current\/cancelled pull returned within edge",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/pull\/current\/noninteracting geometry cannot navigate",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/pull\/current\/new closure for same publication retains gesture",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/pull\/before-task\/old-callback\/old gesture cannot navigate current source",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/pull\/after-publication\/old-callback\/old gesture cannot navigate current source",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/pull\/after-publication\/new-release\/old gesture cannot navigate current source",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/pull\/after-publication\/new-release\/fresh gesture remains usable",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/pull\/after-publication\/new-geometry\/old gesture cannot navigate current source",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/pull\/after-publication\/new-geometry\/fresh gesture remains usable",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/pull\/same-source-retry\/old-callback\/old gesture cannot navigate current source",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/pull\/same-source-retry\/new-release\/old gesture cannot navigate current source",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/pull\/same-source-retry\/new-release\/fresh gesture remains usable",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/pull\/same-source-retry\/new-geometry\/old gesture cannot navigate current source",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/pull\/same-source-retry\/new-geometry\/fresh gesture remains usable",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/pull\/book\/old-callback\/old gesture cannot navigate current source",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/pull\/disappear retires only local gesture state",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/current\/sourceCollapse preserves original action",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/sourceCollapse\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/before-task\/sourceCollapse\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/after-publication\/sourceCollapse\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/after-publication\/sourceCollapse\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/same-source-retry\/sourceCollapse\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/same-source-retry\/sourceCollapse\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/book\/sourceCollapse\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/book\/sourceCollapse\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/current\/sourceTap preserves original action",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/sourceTap\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/sourceTap\/retained child has no effect",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/after-publication\/sourceTap\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/after-publication\/sourceTap\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/same-source-retry\/sourceTap\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/same-source-retry\/sourceTap\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/book\/sourceTap\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/book\/sourceTap\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/current\/sourceManual preserves original action",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/sourceManual\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/sourceManual\/retained child has no effect",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/after-publication\/sourceManual\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/after-publication\/sourceManual\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/same-source-retry\/sourceManual\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/same-source-retry\/sourceManual\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/book\/sourceManual\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/book\/sourceManual\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/current\/sourceVisible preserves original action",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/sourceVisible\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/sourceVisible\/retained child has no effect",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/after-publication\/sourceVisible\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/after-publication\/sourceVisible\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/same-source-retry\/sourceVisible\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/same-source-retry\/sourceVisible\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/book\/sourceVisible\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/book\/sourceVisible\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/current\/sourceFocus preserves original action",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/sourceFocus\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/before-task\/sourceFocus\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/after-publication\/sourceFocus\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/after-publication\/sourceFocus\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/same-source-retry\/sourceFocus\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/same-source-retry\/sourceFocus\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/book\/sourceFocus\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/book\/sourceFocus\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/current\/sourceActive preserves original action",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/sourceActive\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/before-task\/sourceActive\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/after-publication\/sourceActive\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/after-publication\/sourceActive\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/same-source-retry\/sourceActive\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/same-source-retry\/sourceActive\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/book\/sourceActive\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/book\/sourceActive\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/current\/sourceAnnotation preserves original action",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/sourceAnnotation\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/before-task\/sourceAnnotation\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/after-publication\/sourceAnnotation\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/after-publication\/sourceAnnotation\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/same-source-retry\/sourceAnnotation\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/same-source-retry\/sourceAnnotation\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/book\/sourceAnnotation\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/book\/sourceAnnotation\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/current\/sourceAppear preserves original action",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/sourceAppear\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/before-task\/sourceAppear\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/after-publication\/sourceAppear\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/after-publication\/sourceAppear\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/same-source-retry\/sourceAppear\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/same-source-retry\/sourceAppear\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/book\/sourceAppear\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/book\/sourceAppear\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/current\/sourceRequest preserves original action",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/sourceRequest\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/before-task\/sourceRequest\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/after-publication\/sourceRequest\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/after-publication\/sourceRequest\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/same-source-retry\/sourceRequest\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/same-source-retry\/sourceRequest\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/book\/sourceRequest\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/book\/sourceRequest\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/current\/commentaryPick preserves original action",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/commentaryPick\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/commentaryPick\/retained child has no effect",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/after-publication\/commentaryPick\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/after-publication\/commentaryPick\/retained child has no effect",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/same-source-retry\/commentaryPick\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/same-source-retry\/commentaryPick\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/book\/commentaryPick\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/book\/commentaryPick\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/current\/commentaryResume preserves original action",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/commentaryResume\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/before-task\/commentaryResume\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/after-publication\/commentaryResume\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/after-publication\/commentaryResume\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/same-source-retry\/commentaryResume\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/same-source-retry\/commentaryResume\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/book\/commentaryResume\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/book\/commentaryResume\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/current\/commentaryManual preserves original action",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/commentaryManual\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/before-task\/commentaryManual\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/after-publication\/commentaryManual\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/after-publication\/commentaryManual\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/same-source-retry\/commentaryManual\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/same-source-retry\/commentaryManual\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/book\/commentaryManual\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/book\/commentaryManual\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/current\/commentaryFollow preserves original action",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/commentaryFollow\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/before-task\/commentaryFollow\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/after-publication\/commentaryFollow\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/after-publication\/commentaryFollow\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/same-source-retry\/commentaryFollow\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/same-source-retry\/commentaryFollow\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/book\/commentaryFollow\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/book\/commentaryFollow\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/current\/commentarySync preserves original action",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/commentarySync\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/before-task\/commentarySync\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/after-publication\/commentarySync\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/after-publication\/commentarySync\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/same-source-retry\/commentarySync\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/same-source-retry\/commentarySync\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/book\/commentarySync\/original host identity is retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/book\/commentarySync\/retained child has no effect",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/pull\/current\/-140.0\/exact original threshold and single release",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/pull\/current\/-110.0\/exact original threshold and single release",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/pull\/current\/-109.0\/exact original threshold and single release",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/pull\/current\/0.0\/exact original threshold and single release",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/pull\/current\/109.0\/exact original threshold and single release",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/pull\/current\/110.0\/exact original threshold and single release",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/pull\/current\/140.0\/exact original threshold and single release",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/pull\/current\/cancelled pull returned within edge",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/pull\/current\/noninteracting geometry cannot navigate",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/pull\/current\/new closure for same publication retains gesture",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/pull\/before-task\/old-callback\/old gesture cannot navigate current source",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/pull\/after-publication\/old-callback\/old gesture cannot navigate current source",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/pull\/after-publication\/new-release\/old gesture cannot navigate current source",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/pull\/after-publication\/new-release\/fresh gesture remains usable",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/pull\/after-publication\/new-geometry\/old gesture cannot navigate current source",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/pull\/after-publication\/new-geometry\/fresh gesture remains usable",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/pull\/same-source-retry\/old-callback\/old gesture cannot navigate current source",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/pull\/same-source-retry\/new-release\/old gesture cannot navigate current source",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/pull\/same-source-retry\/new-release\/fresh gesture remains usable",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/pull\/same-source-retry\/new-geometry\/old gesture cannot navigate current source",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/pull\/same-source-retry\/new-geometry\/fresh gesture remains usable",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/pull\/book\/old-callback\/old gesture cannot navigate current source",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/pull\/disappear retires only local gesture state",
+      "passed" : false
+    }
+  ],
+  "failed" : 180,
+  "nativeUIExecuted" : false,
+  "originalProviderExecuted" : false,
+  "passed" : 267,
+  "pendingProviderCallbacks" : 0,
+  "scope" : "EXACT_ORIGINAL_PANE_ACTIONS_AND_PULL_PHASE_COMPONENT",
+  "total" : 447
+}
