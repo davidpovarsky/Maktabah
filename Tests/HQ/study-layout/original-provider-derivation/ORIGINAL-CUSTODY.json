@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "recoveredArchive": {
+    "bytes": 4433119550,
+    "sha256": "0f32327615302fa46d357205a4df246a2c2fdd344851ac9035dcf06c48ced156",
+    "originalPath": "archives/cleanup-20261201-x20/phase2/development-server/c4895877438253d72939aa1d.archive"
+  },
+  "recoveryResult": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/RESULT.json",
+  "historicalRoot": "/Users/m1/builds/otzaria-unified-study-release-20261129/provider-oracle",
+  "scripts": {
+    "source-inputs/extended-original/derive_original_extended_oracle.py": {
+      "bytes": 17226,
+      "sha256": "d0510c18818e6f2208937b00dac7c132f337979ce1f76851b31f69acb36396e7",
+      "originalPath": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/extended-original/derive_original_extended_oracle.py"
+    },
+    "source-inputs/extended-original/paired-mode/derive_original_paired_mode_oracle.py": {
+      "bytes": 6539,
+      "sha256": "a21d9366731c2c4dc216a405d476b93466648cd54fc88ddb1e5dee734dcdf873",
+      "originalPath": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/extended-original/paired-mode/derive_original_paired_mode_oracle.py"
+    },
+    "source-inputs/extended-final-flat-46ff0188/seal_final_original_provider_pack.py": {
+      "bytes": 12485,
+      "sha256": "a080b0b244d3efb1ad40543a68245fbdfc6fd6bfd3553794805de1ee2d8f09eb",
+      "originalPath": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/extended-final-flat-46ff0188/seal_final_original_provider_pack.py"
+    }
+  },
+  "nativeExecuted": false,
+  "currentSourceQualified": false
+}
