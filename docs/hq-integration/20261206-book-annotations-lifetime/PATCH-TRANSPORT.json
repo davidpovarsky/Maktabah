@@ -1,0 +1,8 @@
+{
+  "original_sha256": "5e0b28eb4061867ea202cf23afed80f4770624ede2b4ed6c1727b8b909906dbc",
+  "transport_sha256": "36b49e8816e04b94e5dc3bd5fd90e093557cd9f81cb6eba624a0c23e62f6fcda",
+  "transport": "PRODUCT.patch.gz",
+  "round_trip_byte_identical": true,
+  "reason": "Exact unified-diff blank-context lines trigger whitespace lint when transported as an added text file; original bytes are preserved compressed.",
+  "product_changed": false
+}
