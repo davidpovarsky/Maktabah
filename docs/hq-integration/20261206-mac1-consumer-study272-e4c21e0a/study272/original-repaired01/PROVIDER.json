@@ -1,0 +1,25 @@
+{
+  "commit": "b56ba26f5c84f505f14f577667ebf3de3e129bca",
+  "files": {
+    "COMPILER-REPAIRED-ORIGINAL.swift": {
+      "bytes": 5641,
+      "sha256": "e4a3cef59973aef2962b5521d06de4204f3b941540534b317d06d5356da78834"
+    },
+    "FILES.json": {
+      "bytes": 2192,
+      "sha256": "f0b0cd3387419cd90725dea1f37d4ec363f2061ae07535eb24b9398233e3f23f"
+    },
+    "SOURCE-PACKET.tgz": {
+      "bytes": 43741,
+      "sha256": "2f2c78bd4a3fe32f105a867eb64f27ecfc2be2737d28387c7d34a8d206ebe650"
+    },
+    "full-view-compile03/UICompileBoundary.swift": {
+      "bytes": 2597,
+      "sha256": "5bd34c9413efbb37538a4651940fb94899607f3ac3baa359729a645762a83acf"
+    },
+    "full-view-compile03/baseline/COMMAND.json": {
+      "bytes": 1990,
+      "sha256": "c5a8cc8374a4e9b22e010b66de6f94f9eb157b7ae13c1fd9dbb3ebe30f9d4576"
+    }
+  }
+}

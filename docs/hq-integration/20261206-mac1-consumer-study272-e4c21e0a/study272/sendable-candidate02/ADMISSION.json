@@ -1,0 +1,13 @@
+{
+  "actual_native_processes": [
+    " 1160  1158 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+  ],
+  "at": "2026-12-06T18:08:51.442765+00:00",
+  "free_bytes": 5815615488,
+  "margin_bytes": 4294967296,
+  "minimum_ram_bytes": 1073741824,
+  "own_incremental_bytes": 536870912,
+  "peers": [],
+  "reclaimable_ram_bytes": 4104339456,
+  "required_bytes": 4831838208
+}

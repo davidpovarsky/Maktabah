@@ -1,0 +1,33 @@
+{
+  "already_staged_sdk_zip_excluded_bytes": 641559125,
+  "completed_and_cold_cache_bytes": 11412815687,
+  "completed_component_bytes": 9805045760,
+  "hosted_corpus_installation_included": false,
+  "largest_original_native_archive_bytes": 76373168,
+  "measurement": "du allocated KiB on actual completed HQ05 original preparation, not observed peak",
+  "native_acceptance": false,
+  "observed_component_kib": {
+    "cocoapods_cache": 217416,
+    "jsbundle": 4264,
+    "managed_hanlin_source_native_including_git": 1304736,
+    "original_engine_archives": 318100,
+    "original_package_transport": 449348,
+    "original_source_packages": 4154868,
+    "pods": 266744,
+    "private_qualified_sdk_distribution": 2112908,
+    "real_react_node_modules": 746784,
+    "system_native_auth_pods": 72
+  },
+  "observed_host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "observed_interval": "2026-12-06T18:05Z/2026-12-06T18:10Z",
+  "observed_npm_cache_bytes": 225062912,
+  "observed_swiftpm_artifact_cache_bytes": 1093578752,
+  "original_native_catalog_compressed_bytes": 289128263,
+  "os_margin_bytes": 4294967296,
+  "remaining_preparation_forecast_bytes": 12884901888,
+  "runtime_installation_included": false,
+  "schema": "otzaria.original-host-preparation-forecast/1",
+  "separate_compiler_forecast_bytes": 10737418240,
+  "sequential_staging_and_transient_allowance_bytes": 1472086201,
+  "unverified_mac1_cache_reuse_subtracted_bytes": 0
+}

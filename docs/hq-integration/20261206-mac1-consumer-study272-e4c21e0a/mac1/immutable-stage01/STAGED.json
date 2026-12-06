@@ -1,0 +1,32 @@
+{
+  "branch": "otz/app-mac1-e4c21e0a",
+  "consumer_host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "files": [
+    {
+      "allocated_bytes": 641560576,
+      "bytes": 641559125,
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/framework.zip",
+      "sha256": "2aa4fc08a95fe10522dd743b285566f6f647fb06884728d486d9175106069be0"
+    },
+    {
+      "allocated_bytes": 2990080,
+      "bytes": 2988210,
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/framework-distribution.json",
+      "sha256": "be437bef540a960f2a9e0081808126627fc557acf7b178afb89b9fa55de31667"
+    }
+  ],
+  "native_build_or_test": false,
+  "original_installer_executed": false,
+  "original_pods_executed": false,
+  "original_sdk_host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "sdk_native_host_credit_transferred": false,
+  "source_sha": "7972b2499ced3dc80b8339a8dba8ab280a6776a2",
+  "status": "IMMUTABLE_SOURCE_AND_ORIGINAL_ARCHIVE_STAGED_ONLY",
+  "toolchain_installed": "Xcode27.0 build27A266a",
+  "toolchain_required": {
+    "sdk_version": "27.2",
+    "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0",
+    "xcode": "Xcode 27.2\nBuild version 27B52"
+  },
+  "workspace": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer"
+}

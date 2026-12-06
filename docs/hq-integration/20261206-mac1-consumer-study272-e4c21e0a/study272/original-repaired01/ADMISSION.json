@@ -1,0 +1,18 @@
+{
+  "actual_native_processes": [],
+  "at": "2026-12-06T18:04:03.964764+00:00",
+  "free_bytes": 5851328512,
+  "load_averages": [
+    10.9775390625,
+    53.5361328125,
+    37.626953125
+  ],
+  "margin_bytes": 4294967296,
+  "own_incremental_bytes": 536870912,
+  "peers": [],
+  "reclaimable_ram_bytes": 3941728256,
+  "required_bytes": 4831838208,
+  "required_reclaimable_ram_bytes": 1073741824,
+  "scope": "EXACT_ORIGINAL_IOS_WHOLE_FILE_COMPILER_COMPARISON_ONLY",
+  "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    83053.\nPages active:                                 277028.\nPages inactive:                               148480.\nPages speculative:                              9051.\nPages throttled:                                   0.\nPages wired down:                             337577.\nPages purgeable:                                7983.\n\"Translation faults\":                    20106261592.\nPages copy-on-write:                       384594062.\nPages zero filled:                       13133950544.\nPages reactivated:                         737551943.\nPages purged:                               43160784.\nFile-backed pages:                            120952.\nAnonymous pages:                              313607.\nPages stored in compressor:                   519924.\nPages occupied by compressor:                 159859.\nDecompressions:                            789327336.\nCompressions:                             1087086976.\nPageins:                                   486109594.\nPageouts:                                    2052159.\nSwapins:                                    17106603.\nSwapouts:                                   20717696.\n"
+}

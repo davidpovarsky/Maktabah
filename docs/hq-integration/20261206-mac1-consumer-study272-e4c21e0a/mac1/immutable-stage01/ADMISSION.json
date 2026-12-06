@@ -1,0 +1,37 @@
+{
+  "at": "2026-12-06T17:58:54.628701+00:00",
+  "free_bytes": 35387461632,
+  "future_compiler_reserve_bytes": 10737418240,
+  "incremental_bytes": 2147483648,
+  "load_averages": [
+    107.27978515625,
+    220.69287109375,
+    348.30810546875
+  ],
+  "margin_bytes": 4294967296,
+  "minimum_ram_bytes": 1073741824,
+  "native_allowed": false,
+  "peers": [
+    {
+      "before_bytes": 35390734336,
+      "child_pid": 14244,
+      "command_kind": "focused-swift-regression",
+      "derived": "/Users/m1/caches/managed/derived/bf6f0b7db74deebe259c7be1",
+      "estimate_incremental_bytes": 536870912,
+      "job_key": "bf6f0b7db74deebe259c7be1",
+      "package_key": "4dca0414a92bed14bfcae7a6",
+      "packages": "/Users/m1/caches/managed/packages/4dca0414a92bed14bfcae7a6",
+      "pid": 14201,
+      "profile": "study-display-snapshot-native04",
+      "project": "Maktabah / Otzaria",
+      "sources": "/Users/m1/caches/managed/sources/bf6f0b7db74deebe259c7be1",
+      "started": "2026-12-06T17:58:44.846924+00:00",
+      "state": "running",
+      "workspace": "/Users/m1/builds/otz-study-display-state-verified04-e4c21e0a",
+      "workspace_lock_key": "e14bc4338adcf6bfa546ad42.workspace.lock"
+    }
+  ],
+  "reclaimable_ram_bytes": 1934786560,
+  "required_bytes": 17716740096,
+  "scope": "IMMUTABLE_GIT_AND_PUBLIC_RECEIPTS_ONLY"
+}

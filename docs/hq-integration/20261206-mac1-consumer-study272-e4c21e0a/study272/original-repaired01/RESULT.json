@@ -1,0 +1,86 @@
+{
+  "app_acceptance": false,
+  "boundary_sha256": "5bd34c9413efbb37538a4651940fb94899607f3ac3baa359729a645762a83acf",
+  "developer_dir": "/Applications/Xcode_27.2.app/Contents/Developer",
+  "finished": "2026-12-06T18:04:13.473276+00:00",
+  "native_ui_acceptance": false,
+  "productionInputs": {
+    "Source/Core/TextProcessing/SourceTextIdentity.swift": {
+      "bytes": 1110,
+      "gitBlob": "1fdac52a6cf28878c6491591d63ea4a5268c0e7d",
+      "sha256": "ae0806bded0f9f6ec44a697158a2744ed59ca25ae21394b502e11eeef91c47fb"
+    },
+    "Source/LibraryBackend/LibraryBackendModels.swift": {
+      "bytes": 32419,
+      "gitBlob": "99449ab86273bbf6e9f128bf0f5e64f4bafd0821",
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    "Source/LibraryBackend/LibraryBackendProtocols.swift": {
+      "bytes": 9146,
+      "gitBlob": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+    },
+    "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift": {
+      "bytes": 5935,
+      "gitBlob": "e243bf5955b3c3e0a520085100ab4429195d7917",
+      "sha256": "735480077488a64d89e6bec8559e8dfc550a31a1769dccd0bb7a088418e27811"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyColumnPlan.swift": {
+      "bytes": 3795,
+      "gitBlob": "b7723d4c81e0f699dc5bb0c2b2dc4b69ee25d59b",
+      "sha256": "dd13870ae4fa1ef4e64db2a509878948b3fc6e582eb940a4b148cf7f58317eb8"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift": {
+      "bytes": 13244,
+      "gitBlob": "0fb94bff8cf5075aaf7aa2638b486e78135cc0e1",
+      "sha256": "4d1d0b45f3e1edc8bc4887eb46ccd8940f74759a869eca62b316cb8d9bb61108"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift": {
+      "bytes": 12633,
+      "gitBlob": "f5fdfa518dccf0edaa0ef0903067cf28076354c7",
+      "sha256": "b72f7bcf444c84c8db9ea83df141ea6ea59bc0b71d65974834d9596c521b6dc0"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift": {
+      "bytes": 12693,
+      "gitBlob": "b8a36919908d6b6ae636b17d44001f6aa81bfd3a",
+      "sha256": "800c9b6acd26eeb07b602b62d009ec48355da0725c7fb5b153e0900bbbbc3848"
+    },
+    "Source/Sefaria/Domain/SefariaModels.swift": {
+      "bytes": 15510,
+      "gitBlob": "db3ec99fc81e6f6f1a7be24819d1d32ee06f045c",
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e"
+    }
+  },
+  "provider_commit": "b56ba26f5c84f505f14f577667ebf3de3e129bca",
+  "runtime_executed": false,
+  "sdk_acceptance": false,
+  "sdk_path": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk",
+  "sdk_version": "27.2",
+  "started": "2026-12-06T18:04:04.813375+00:00",
+  "status": "COMPILER_DIAGNOSTIC_ONLY",
+  "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0",
+  "target": "arm64-apple-ios27.0-simulator",
+  "variants": {
+    "explicit_inout_trial": {
+      "exit_code": 1,
+      "free_after": 5848940544,
+      "seconds": 3.7122235420392826,
+      "source_sha256": "e4a3cef59973aef2962b5521d06de4204f3b941540534b317d06d5356da78834",
+      "stderr": "/Users/m1/builds/otz-study-xcode272-e4c21e0a/original-repaired01/explicit-inout-trial/Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift:105:23: error: pattern that the region-based isolation checker does not understand how to check. Please file a bug\n103 |             var iterator = links.makeIterator()\n104 |             func submit(_ link: LibraryStudyLink, into group: inout TaskGroup<Hydration>) {\n105 |                 group.addTask { @MainActor in\n    |                       `- error: pattern that the region-based isolation checker does not understand how to check. Please file a bug\n106 |                     do { return .loaded(link.id, try await repository.text(for: link)) }\n107 |                     catch is CancellationError { return .cancelled }\n\n/Users/m1/builds/otz-study-xcode272-e4c21e0a/original-repaired01/explicit-inout-trial/Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift:105:23: error: pattern that the region-based isolation checker does not understand how to check. Please file a bug\n103 |             var iterator = links.makeIterator()\n104 |             func submit(_ link: LibraryStudyLink, into group: inout TaskGroup<Hydration>) {\n105 |                 group.addTask { @MainActor in\n    |                       `- error: pattern that the region-based isolation checker does not understand how to check. Please file a bug\n106 |                     do { return .loaded(link.id, try await repository.text(for: link)) }\n107 |                     catch is CancellationError { return .cancelled }\n",
+      "stderr_sha256": "e28066ef763bba51f288f50a4a07f2f7b15036e34b67750695b9c551b1d12bf2",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "whole_file_unchanged": true
+    },
+    "original": {
+      "exit_code": 1,
+      "free_after": 5852065792,
+      "seconds": 4.915705833001994,
+      "source_sha256": "4a7332a5c5a1a2c465667fd4d8a3abb0a6fa9705811885666cc53f1f0c7118f5",
+      "stderr": "/Users/m1/builds/otz-study-xcode272-e4c21e0a/original-repaired01/packet/inputs/baseline/Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift:105:23: error: pattern that the region-based isolation checker does not understand how to check. Please file a bug\n103 |             var iterator = links.makeIterator()\n104 |             func submit(_ link: LibraryStudyLink) {\n105 |                 group.addTask { @MainActor in\n    |                       `- error: pattern that the region-based isolation checker does not understand how to check. Please file a bug\n106 |                     do { return .loaded(link.id, try await repository.text(for: link)) }\n107 |                     catch is CancellationError { return .cancelled }\n\n/Users/m1/builds/otz-study-xcode272-e4c21e0a/original-repaired01/packet/inputs/baseline/Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift:105:23: error: pattern that the region-based isolation checker does not understand how to check. Please file a bug\n103 |             var iterator = links.makeIterator()\n104 |             func submit(_ link: LibraryStudyLink) {\n105 |                 group.addTask { @MainActor in\n    |                       `- error: pattern that the region-based isolation checker does not understand how to check. Please file a bug\n106 |                     do { return .loaded(link.id, try await repository.text(for: link)) }\n107 |                     catch is CancellationError { return .cancelled }\n",
+      "stderr_sha256": "75e1db6706636a7d2ea9d9b0481c8841a631e948ece80379b8cd02e9e8cc952a",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "whole_file_unchanged": true
+    }
+  },
+  "xcode": "Xcode 27.2\nBuild version 27B52"
+}
