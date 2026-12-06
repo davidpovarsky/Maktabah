@@ -1,0 +1,21 @@
+{
+  "workspace": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5",
+  "workspace_lock_key": "ec0c4e22e382a8532146bbf6.workspace.lock",
+  "project": "Maktabah / Otzaria",
+  "profile": "otzaria-remove-owner-candidate03-82e3b3e5",
+  "job_key": "1b16e9d91521b8b5baf6db53",
+  "package_key": "93707ddefb7ac01d0496f084",
+  "derived": "/Users/m1/caches/managed/derived/1b16e9d91521b8b5baf6db53",
+  "sources": "/Users/m1/caches/managed/sources/1b16e9d91521b8b5baf6db53",
+  "packages": "/Users/m1/caches/managed/packages/93707ddefb7ac01d0496f084",
+  "state": "finished",
+  "pid": 21833,
+  "started": "2026-12-06T04:18:57.394019+00:00",
+  "estimate_incremental_bytes": 0,
+  "command_kind": "swift-original-removal-owner-candidate-repaired-async-fixture",
+  "before_bytes": 14863790080,
+  "child_pid": 22048,
+  "ended": "2026-12-06T04:19:12.013447+00:00",
+  "exit_code": 0,
+  "after_bytes": 14714425344
+}

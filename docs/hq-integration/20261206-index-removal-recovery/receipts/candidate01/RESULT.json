@@ -1,0 +1,14 @@
+{
+  "scope": "Original removal and managed-install owner, real NSLock/flock/FileManager on private files; install/engine/bookmark boundaries explicit.",
+  "sourceHEAD": "b6d7e15e6e594a9502c04f3cb76c198fc0949249",
+  "baseline": "b6d7e15e6e594a9502c04f3cb76c198fc0949249",
+  "compileExit": 1,
+  "productSHA256": "e7f64f2be16a152e909a855cd3e4afe1d6e60446b58bb1f9361822fa3a1e0332",
+  "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "PASS": 0,
+  "FAIL": 0,
+  "SKIP": 0,
+  "NOT_RUN": 9,
+  "elapsedSeconds": 1.217128958000103,
+  "exitCode": 1
+}

@@ -1,0 +1,13 @@
+{
+  "reason": "The supplemental probe inherited MainActor through its enclosing enum; mark signal methods nonisolated and capture the service before detached contender. No product or nine-case assertion changes.",
+  "beforeSHA256": "f7d8164362211f68b5f0d7ac77653717b54460b207bee8f89de68bcfc48951de",
+  "afterSHA256": "5a321734a004db4fd8cac8848c60c0e28e963b21c13353229f8010203d3fc91f",
+  "originalNineCasesAnd132AssertionsByteIdentical": true,
+  "productSourceUnchanged": {
+    "Source/Otzaria/Search/OtzariaTextSearchViewModel.swift": "e7f64f2be16a152e909a855cd3e4afe1d6e60446b58bb1f9361822fa3a1e0332",
+    "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactService.swift": "ffdecc32e3fefae4e9bee5bd8d078160b0e7475851d8171f7dc815cfaa8fd0e8",
+    "Source/ZayitSearch/UnifiedSearchWorkspaceView.swift": "5bc2cb48e1f3cca5ac1a99d36860ffe6cd623d2e2fe5d8ce4a2e96f3799009c0"
+  },
+  "priorCompileFailurePreserved": "../candidate01/compile.stderr",
+  "priorSupplementalTimeoutPreserved": "../candidate02/run.stderr"
+}

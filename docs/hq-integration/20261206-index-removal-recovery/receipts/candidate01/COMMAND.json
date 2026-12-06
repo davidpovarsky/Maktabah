@@ -1,0 +1,16 @@
+[
+  "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+  "-swift-version",
+  "6",
+  "-strict-concurrency=complete",
+  "-warnings-as-errors",
+  "-parse-as-library",
+  "-module-cache-path",
+  "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/module-cache",
+  "-D",
+  "REMOVAL_OWNER_CANDIDATE",
+  "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/candidate01/sources/OriginalRemovalWithRealStorageLock.swift",
+  "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/candidate01/sources/OtzariaRemoveOwnerControls.swift",
+  "-o",
+  "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/candidate01/controls"
+]

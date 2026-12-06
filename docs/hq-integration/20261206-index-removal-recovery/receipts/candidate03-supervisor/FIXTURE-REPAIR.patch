@@ -1,0 +1,58 @@
+--- candidate02-controls
++++ candidate03-controls
+@@ -220,11 +220,11 @@
+             entered = pair.stream
+             entry = pair.continuation
+         }
+-        func waitForEntry() async -> Bool {
++        nonisolated func waitForEntry() async -> Bool {
+             var iterator = entered.makeAsyncIterator()
+             return await iterator.next() != nil
+         }
+-        func signalEntry() {
++        nonisolated func signalEntry() {
+             entry.yield(())
+             entry.finish()
+         }
+@@ -334,6 +334,7 @@
+         repository.fixtureReset()
+         let probe = HeldRemovalProbe()
+         let protectedFiles = seeded
++        let originalService = service
+         let contender = Task.detached {
+             var observations: [String: String] = [:]
+             guard await probe.waitForEntry() else {
+@@ -341,26 +342,28 @@
+                 return ["fixture": "Original MainActor validation was not entered"]
+             }
+             defer { probe.release.signal() }
+-            observations["removalOwnerActive"] = String(await service.fixtureRemovalOwnershipActive())
++            FileHandle.standardError.write(Data("Additional contender entered original actor reservation\n".utf8))
++            observations["removalOwnerActive"] = String(await originalService.fixtureRemovalOwnershipActive())
+             do {
+-                _ = try await service.install(databasePath: path.path, progress: { _ in })
++                _ = try await originalService.install(databasePath: path.path, progress: { _ in })
+                 observations["install"] = "unexpected success"
+             } catch OtzariaSearchArtifactError.operationInProgress {
+                 observations["install"] = "operationInProgress"
+             } catch { observations["install"] = String(reflecting: error) }
+             do {
+-                try await service.recoverInterruptedInstallation(databasePath: path.path, profileID: profile)
++                try await originalService.recoverInterruptedInstallation(databasePath: path.path, profileID: profile)
+                 observations["recovery"] = "unexpected success"
+             } catch OtzariaSearchArtifactError.operationInProgress {
+                 observations["recovery"] = "operationInProgress"
+             } catch { observations["recovery"] = String(reflecting: error) }
+             do {
+-                try await service.removeManagedIndex(databasePath: path.path, validateContext: {})
++                try await originalService.removeManagedIndex(databasePath: path.path, validateContext: {})
+                 observations["secondRemoval"] = "unexpected success"
+             } catch OtzariaSearchArtifactError.operationInProgress {
+                 observations["secondRemoval"] = "operationInProgress"
+             } catch { observations["secondRemoval"] = String(reflecting: error) }
+-            observations["removalOwnerStillActive"] = String(await service.fixtureRemovalOwnershipActive())
++            observations["removalOwnerStillActive"] = String(await originalService.fixtureRemovalOwnershipActive())
++            FileHandle.standardError.write(Data("Additional contender completed original install/recovery/removal rejection\n".utf8))
+             return observations
+         }
+         var failures: [String] = []

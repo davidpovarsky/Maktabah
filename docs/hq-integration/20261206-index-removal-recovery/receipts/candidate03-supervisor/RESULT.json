@@ -1,0 +1,96 @@
+{
+  "compileExit": 0,
+  "runExit": 0,
+  "PASS": 9,
+  "FAIL": 0,
+  "NOT_RUN": 0,
+  "elapsedSeconds": 10.148975249991054,
+  "exitCode": 0,
+  "childExit": 0,
+  "assertions": 132,
+  "additional": {
+    "cases": [
+      {
+        "assertions": 12,
+        "case": "held_removal_excludes_install_recovery_and_second_remove",
+        "failures": [],
+        "observations": {
+          "install": "operationInProgress",
+          "recovery": "operationInProgress",
+          "removalOwnerActive": "true",
+          "removalOwnerStillActive": "true",
+          "secondRemoval": "operationInProgress"
+        },
+        "scope": "New actor reservation only; no physical install/recovery/engine acceptance",
+        "status": "PASS"
+      },
+      {
+        "assertions": 9,
+        "case": "click_selection_retired_before_async_entry_preserves_both_sources",
+        "failures": [],
+        "files": [
+          {
+            "actualBase64": "c291cmNlLUEuZmluZ2VycHJpbnQtUFJJVkFURS1DTElDSy1NQVJLRVItMA==",
+            "exists": true,
+            "expectedBase64": "c291cmNlLUEuZmluZ2VycHJpbnQtUFJJVkFURS1DTElDSy1NQVJLRVItMA==",
+            "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/candidate03/owned-storage-inputs/click_selection_retired_before_async_entry_preserves_both_sources/Otzaria/TantivySearchIndex/managed-library/owned-marker.bin",
+            "unchanged": true
+          },
+          {
+            "actualBase64": "c291cmNlLUEuZmluZ2VycHJpbnQtUFJJVkFURS1DTElDSy1NQVJLRVItMQ==",
+            "exists": true,
+            "expectedBase64": "c291cmNlLUEuZmluZ2VycHJpbnQtUFJJVkFURS1DTElDSy1NQVJLRVItMQ==",
+            "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/candidate03/owned-storage-inputs/click_selection_retired_before_async_entry_preserves_both_sources/Otzaria/TantivySearchIndex/managed-library.building/owned-marker.bin",
+            "unchanged": true
+          },
+          {
+            "actualBase64": "c291cmNlLUEuZmluZ2VycHJpbnQtUFJJVkFURS1DTElDSy1NQVJLRVItMg==",
+            "exists": true,
+            "expectedBase64": "c291cmNlLUEuZmluZ2VycHJpbnQtUFJJVkFURS1DTElDSy1NQVJLRVItMg==",
+            "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/candidate03/owned-storage-inputs/click_selection_retired_before_async_entry_preserves_both_sources/Otzaria/TantivySearchIndex/managed-library.previous/owned-marker.bin",
+            "unchanged": true
+          },
+          {
+            "actualBase64": "c291cmNlLUEuZmluZ2VycHJpbnQtUFJJVkFURS1DTElDSy1TRU5USU5FTA==",
+            "exists": true,
+            "expectedBase64": "c291cmNlLUEuZmluZ2VycHJpbnQtUFJJVkFURS1DTElDSy1TRU5USU5FTA==",
+            "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/candidate03/owned-storage-inputs/click_selection_retired_before_async_entry_preserves_both_sources/Otzaria/TantivySearchIndex/.otzaria_index_building.461f8dbd65e71ea0",
+            "unchanged": true
+          },
+          {
+            "actualBase64": "c291cmNlLUIuZmluZ2VycHJpbnQtUFJJVkFURS1DTElDSy1NQVJLRVItMA==",
+            "exists": true,
+            "expectedBase64": "c291cmNlLUIuZmluZ2VycHJpbnQtUFJJVkFURS1DTElDSy1NQVJLRVItMA==",
+            "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/candidate03/owned-storage-inputs/click_selection_retired_before_async_entry_preserves_both_sources/Otzaria/TantivySearchIndex/b22b3459df2ae0a5/owned-marker.bin",
+            "unchanged": true
+          },
+          {
+            "actualBase64": "c291cmNlLUIuZmluZ2VycHJpbnQtUFJJVkFURS1DTElDSy1NQVJLRVItMQ==",
+            "exists": true,
+            "expectedBase64": "c291cmNlLUIuZmluZ2VycHJpbnQtUFJJVkFURS1DTElDSy1NQVJLRVItMQ==",
+            "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/candidate03/owned-storage-inputs/click_selection_retired_before_async_entry_preserves_both_sources/Otzaria/TantivySearchIndex/b22b3459df2ae0a5.building/owned-marker.bin",
+            "unchanged": true
+          },
+          {
+            "actualBase64": "c291cmNlLUIuZmluZ2VycHJpbnQtUFJJVkFURS1DTElDSy1NQVJLRVItMg==",
+            "exists": true,
+            "expectedBase64": "c291cmNlLUIuZmluZ2VycHJpbnQtUFJJVkFURS1DTElDSy1NQVJLRVItMg==",
+            "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/candidate03/owned-storage-inputs/click_selection_retired_before_async_entry_preserves_both_sources/Otzaria/TantivySearchIndex/b22b3459df2ae0a5.previous/owned-marker.bin",
+            "unchanged": true
+          },
+          {
+            "actualBase64": "c291cmNlLUIuZmluZ2VycHJpbnQtUFJJVkFURS1DTElDSy1TRU5USU5FTA==",
+            "exists": true,
+            "expectedBase64": "c291cmNlLUIuZmluZ2VycHJpbnQtUFJJVkFURS1DTElDSy1TRU5USU5FTA==",
+            "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/candidate03/owned-storage-inputs/click_selection_retired_before_async_entry_preserves_both_sources/Otzaria/TantivySearchIndex/.otzaria_index_building.b22b3459df2ae0a5",
+            "unchanged": true
+          }
+        ],
+        "scope": "Actual original selection token and new async entry boundary; UI/bookmark admission not executed",
+        "status": "PASS"
+      }
+    ],
+    "FAIL": 0,
+    "PASS": 2
+  }
+}
