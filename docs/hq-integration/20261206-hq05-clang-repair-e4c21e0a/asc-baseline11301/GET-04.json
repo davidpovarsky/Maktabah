@@ -1,0 +1,25 @@
+{
+  "data": {
+    "attributes": {
+      "internalBuildState": "IN_BETA_TESTING"
+    },
+    "id": "1b6d6d0f-e994-45cb-9b8c-f1fe2ea0658e",
+    "links": {
+      "self": "https://api.appstoreconnect.apple.com/v1/buildBetaDetails/1b6d6d0f-e994-45cb-9b8c-f1fe2ea0658e"
+    },
+    "relationships": {
+      "build": {
+        "data": null,
+        "links": {
+          "related": "https://api.appstoreconnect.apple.com/v1/buildBetaDetails/1b6d6d0f-e994-45cb-9b8c-f1fe2ea0658e/build",
+          "self": "https://api.appstoreconnect.apple.com/v1/buildBetaDetails/1b6d6d0f-e994-45cb-9b8c-f1fe2ea0658e/relationships/build"
+        }
+      }
+    },
+    "type": "buildBetaDetails"
+  },
+  "included": [],
+  "links": {
+    "self": "https://api.appstoreconnect.apple.com/v1/builds/1b6d6d0f-e994-45cb-9b8c-f1fe2ea0658e/buildBetaDetail?fields%5BbuildBetaDetails%5D=build%2CinternalBuildState&fields%5Bbuilds%5D=version&include=build"
+  }
+}

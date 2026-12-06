@@ -1,0 +1,24 @@
+{
+  "data": [
+    {
+      "attributes": {
+        "bundleId": "com.davidpovarsky.chavrusatext",
+        "name": "ChavrusaText"
+      },
+      "id": "6809559414",
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/apps/6809559414"
+      },
+      "type": "apps"
+    }
+  ],
+  "links": {
+    "self": "https://api.appstoreconnect.apple.com/v1/apps?fields%5Bapps%5D=name%2CbundleId&filter%5BbundleId%5D=com.davidpovarsky.chavrusatext&limit=200"
+  },
+  "meta": {
+    "paging": {
+      "limit": 200,
+      "total": 1
+    }
+  }
+}

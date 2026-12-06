@@ -1,0 +1,140 @@
+{
+  "actual_app_automatic_map_arguments": {
+    "CQuickJS": [
+      "-fmodule-map-file=/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/DerivedData/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/CQuickJS.modulemap"
+    ],
+    "IOSSystemStreamBridge": [
+      "-fmodule-map-file=/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/DerivedData/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/IOSSystemStreamBridge.modulemap"
+    ],
+    "TreeSitter": [
+      "-fmodule-map-file=/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/DerivedData/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/TreeSitter.modulemap"
+    ],
+    "TreeSitterBash": [
+      "-fmodule-map-file=/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/DerivedData/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/TreeSitterBash.modulemap"
+    ]
+  },
+  "all_four_dependency_paths": true,
+  "all_four_maps_in_actual_app_compiler": true,
+  "all_generated_before_app_swift_driver": true,
+  "app_swift_driver": {
+    "byte_offset": 39976067,
+    "line": 244749,
+    "text": "SwiftDriver Maktabah-iOS normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Maktabah-iOS' from project 'Maktabah')"
+  },
+  "dependency_paths": {
+    "CQuickJS": [
+      {
+        "project": "Maktabah",
+        "target": "Maktabah-iOS"
+      },
+      {
+        "project": "HanlinSDK",
+        "target": "HanlinApplication-product"
+      },
+      {
+        "project": "HanlinSDK",
+        "target": "CQuickJS"
+      }
+    ],
+    "IOSSystemStreamBridge": [
+      {
+        "project": "Maktabah",
+        "target": "Maktabah-iOS"
+      },
+      {
+        "project": "HanlinSDK",
+        "target": "HanlinApplication-product"
+      },
+      {
+        "project": "HanlinSDK",
+        "target": "IOSSystemStreamBridge"
+      }
+    ],
+    "TreeSitter": [
+      {
+        "project": "Maktabah",
+        "target": "Maktabah-iOS"
+      },
+      {
+        "project": "HanlinSDK",
+        "target": "HanlinApplication-product"
+      },
+      {
+        "project": "TreeSitter",
+        "target": "TreeSitter-product"
+      },
+      {
+        "project": "TreeSitter",
+        "target": "TreeSitter"
+      }
+    ],
+    "TreeSitterBash": [
+      {
+        "project": "Maktabah",
+        "target": "Maktabah-iOS"
+      },
+      {
+        "project": "HanlinSDK",
+        "target": "HanlinApplication-product"
+      },
+      {
+        "project": "TreeSitterBash",
+        "target": "TreeSitterBash-product"
+      },
+      {
+        "project": "TreeSitterBash",
+        "target": "TreeSitterBash"
+      }
+    ]
+  },
+  "generated_copies": {
+    "CQuickJS": {
+      "byte_offset": 1490118,
+      "line": 9893,
+      "text": "Copy /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/DerivedData/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/CQuickJS.modulemap /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/DerivedData/Build/Intermediates.noindex/HanlinSDK.build/Debug-iphonesimulator/CQuickJS-t.build/CQuickJS.modulemap (in target 'CQuickJS' from project 'HanlinSDK')"
+    },
+    "IOSSystemStreamBridge": {
+      "byte_offset": 1601207,
+      "line": 10503,
+      "text": "Copy /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/DerivedData/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/IOSSystemStreamBridge.modulemap /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/DerivedData/Build/Intermediates.noindex/HanlinSDK.build/Debug-iphonesimulator/IOSSystemStreamBridge-t.build/IOSSystemStreamBridge.modulemap (in target 'IOSSystemStreamBridge' from project 'HanlinSDK')"
+    },
+    "TreeSitter": {
+      "byte_offset": 523040,
+      "line": 5259,
+      "text": "Copy /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/DerivedData/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/TreeSitter.modulemap /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/DerivedData/Build/Intermediates.noindex/TreeSitter.build/Debug-iphonesimulator/TreeSitter-t.build/TreeSitter.modulemap (in target 'TreeSitter' from project 'TreeSitter')"
+    },
+    "TreeSitterBash": {
+      "byte_offset": 517054,
+      "line": 5234,
+      "text": "Copy /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/DerivedData/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/TreeSitterBash.modulemap /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/DerivedData/Build/Intermediates.noindex/TreeSitterBash.build/Debug-iphonesimulator/TreeSitterBash-t.build/TreeSitterBash.modulemap (in target 'TreeSitterBash' from project 'TreeSitterBash')"
+    }
+  },
+  "generated_writes": {
+    "CQuickJS": {
+      "byte_offset": 1488358,
+      "line": 9881,
+      "text": "WriteAuxiliaryFile /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/DerivedData/Build/Intermediates.noindex/HanlinSDK.build/Debug-iphonesimulator/CQuickJS-t.build/CQuickJS.modulemap (in target 'CQuickJS' from project 'HanlinSDK')"
+    },
+    "IOSSystemStreamBridge": {
+      "byte_offset": 1599252,
+      "line": 10491,
+      "text": "WriteAuxiliaryFile /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/DerivedData/Build/Intermediates.noindex/HanlinSDK.build/Debug-iphonesimulator/IOSSystemStreamBridge-t.build/IOSSystemStreamBridge.modulemap (in target 'IOSSystemStreamBridge' from project 'HanlinSDK')"
+    },
+    "TreeSitter": {
+      "byte_offset": 518104,
+      "line": 5238,
+      "text": "WriteAuxiliaryFile /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/DerivedData/Build/Intermediates.noindex/TreeSitter.build/Debug-iphonesimulator/TreeSitter-t.build/TreeSitter.modulemap (in target 'TreeSitter' from project 'TreeSitter')"
+    },
+    "TreeSitterBash": {
+      "byte_offset": 511969,
+      "line": 5213,
+      "text": "WriteAuxiliaryFile /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/DerivedData/Build/Intermediates.noindex/TreeSitterBash.build/Debug-iphonesimulator/TreeSitterBash-t.build/TreeSitterBash.modulemap (in target 'TreeSitterBash' from project 'TreeSitterBash')"
+    }
+  },
+  "graph_nodes": 427,
+  "observed_utc": "2026-12-06T17:24:30.107482+00:00",
+  "parser_correction": "Xcode writes each target-local map, then copies it into GeneratedModuleMaps; original extraction only looked for WriteAuxiliaryFile at the destination.",
+  "raw_log_sha256": "56f7e27dc30b118c990efbf81855f1a5c1922b26eea65db16b4cdca28842c2b8",
+  "scope": "EXISTING_ACTUAL_XCODE_GRAPH_AND_COMMAND_ORDER_ONLY_NO_BUILD_PASS",
+  "source": "04ec272b5d80e7edd294b232560a0532311feaaf"
+}

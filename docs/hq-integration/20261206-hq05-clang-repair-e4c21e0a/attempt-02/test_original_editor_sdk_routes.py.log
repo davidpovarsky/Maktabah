@@ -1,0 +1,34 @@
+..EE..........
+======================================================================
+ERROR: test_changed_cache_bytes_and_changed_existing_input_are_rejected (__main__.ExactTransportControls.test_changed_cache_bytes_and_changed_existing_input_are_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/Scripts/CI/test_original_editor_sdk_routes.py", line 134, in test_changed_cache_bytes_and_changed_existing_input_are_rejected
+    self.stage()
+  File "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/Scripts/CI/test_original_editor_sdk_routes.py", line 126, in stage
+    return routes.stage(self.root, self.route, cache_root=self.cache)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/Scripts/CI/original_editor_sdk_routes.py", line 175, in stage
+    destination = owned(root, config['distribution_root'], 'build/')
+                              ~~~~~~^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'distribution_root'
+
+======================================================================
+ERROR: test_fresh_transport_and_exact_reuse_preserve_owner_bytes (__main__.ExactTransportControls.test_fresh_transport_and_exact_reuse_preserve_owner_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/Scripts/CI/test_original_editor_sdk_routes.py", line 129, in test_fresh_transport_and_exact_reuse_preserve_owner_bytes
+    self.assertFalse(self.stage()['native_build_or_runtime_qualified'])
+                     ^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/Scripts/CI/test_original_editor_sdk_routes.py", line 126, in stage
+    return routes.stage(self.root, self.route, cache_root=self.cache)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/Scripts/CI/original_editor_sdk_routes.py", line 175, in stage
+    destination = owned(root, config['distribution_root'], 'build/')
+                              ~~~~~~^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'distribution_root'
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.074s
+
+FAILED (errors=2)

@@ -1,0 +1,9 @@
+{
+  "all_actual_peer_reservations_preserved": true,
+  "fixture_policy": "Temporary fixture lifecycle per test; existing inspected tests use small synthetic files and original Git metadata only. All retained context/results/logs are bounded text. Original source/SDK read-only.",
+  "full_consumer_swift_probe_included": false,
+  "incremental_bytes": 67108864,
+  "os_margin_bytes": 4294967296,
+  "previous_512MiB_phase_not_executed": true,
+  "scope": "Targeted Python/Ruby source controls and two Clang syntax invocations over one small C header only. No Swift compiler, full app, SDK, simulator, copying corpus or framework."
+}

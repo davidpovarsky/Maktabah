@@ -1,0 +1,95 @@
+test_additional_module_in_native_script_map_is_rejected (__main__.ApplicationClangControls.test_additional_module_in_native_script_map_is_rejected) ... ok
+test_changed_complete_hanlin_source_cannot_project (__main__.ApplicationClangControls.test_changed_complete_hanlin_source_cannot_project) ... ok
+test_changed_generated_umbrella_is_rejected (__main__.ApplicationClangControls.test_changed_generated_umbrella_is_rejected) ... FAIL
+test_changed_header_after_projection_is_rejected (__main__.ApplicationClangControls.test_changed_header_after_projection_is_rejected) ... FAIL
+test_escaping_header_is_rejected (__main__.ApplicationClangControls.test_escaping_header_is_rejected) ... ok
+test_exact_generated_files_are_observed_without_acceptance (__main__.ApplicationClangControls.test_exact_generated_files_are_observed_without_acceptance) ... ERROR
+test_exact_projection_preserves_all_maps_roots_pods_and_no_acceptance (__main__.ApplicationClangControls.test_exact_projection_preserves_all_maps_roots_pods_and_no_acceptance) ... ok
+test_existing_pod_projection_cannot_be_overwritten (__main__.ApplicationClangControls.test_existing_pod_projection_cannot_be_overwritten) ... ok
+test_generated_directory_cannot_escape_owned_build (__main__.ApplicationClangControls.test_generated_directory_cannot_escape_owned_build) ... ok
+test_generated_map_setting_cannot_be_redirected (__main__.ApplicationClangControls.test_generated_map_setting_cannot_be_redirected) ... FAIL
+test_generated_umbrella_relocation_must_be_unique (__main__.ApplicationClangControls.test_generated_umbrella_relocation_must_be_unique) ... ok
+test_header_without_original_git_object_is_rejected (__main__.ApplicationClangControls.test_header_without_original_git_object_is_rejected) ... ok
+test_matching_names_with_changed_header_are_rejected (__main__.ApplicationClangControls.test_matching_names_with_changed_header_are_rejected) ... ok
+test_missing_map_cannot_shrink_closure (__main__.ApplicationClangControls.test_missing_map_cannot_shrink_closure) ... ok
+test_missing_original_source_proof_cannot_project (__main__.ApplicationClangControls.test_missing_original_source_proof_cannot_project) ... ok
+test_observation_requires_real_generated_files (__main__.ApplicationClangControls.test_observation_requires_real_generated_files) ... ERROR
+test_real_clang_rejects_both_owners_and_accepts_exact_canonical_map (__main__.ApplicationClangControls.test_real_clang_rejects_both_owners_and_accepts_exact_canonical_map) ... ok
+test_same_header_bytes_cannot_override_different_host_lock (__main__.ApplicationClangControls.test_same_header_bytes_cannot_override_different_host_lock) ... ok
+test_same_lock_cannot_override_actual_checkout (__main__.ApplicationClangControls.test_same_lock_cannot_override_actual_checkout) ... ok
+test_shared_policy_must_admit_original_revision (__main__.ApplicationClangControls.test_shared_policy_must_admit_original_revision) ... ok
+
+======================================================================
+ERROR: test_exact_generated_files_are_observed_without_acceptance (__main__.ApplicationClangControls.test_exact_generated_files_are_observed_without_acceptance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/Scripts/CI/test_original_editor_application_clang_context.py", line 204, in test_exact_generated_files_are_observed_without_acceptance
+    observed = self.observe(value)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/Scripts/CI/test_original_editor_application_clang_context.py", line 114, in observe
+    return host.observe_application_maps(self.root, value, self.obj, "iphonesimulator")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/Scripts/CI/original_editor_host_clang_context.py", line 320, in observe_application_maps
+    require(object_root.is_absolute() and object_root.is_dir()
+  File "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/Scripts/CI/original_editor_host_clang_context.py", line 24, in require
+    raise RuntimeError(message)
+RuntimeError: Xcode Application object root is missing, aliased or outside its build
+
+======================================================================
+ERROR: test_observation_requires_real_generated_files (__main__.ApplicationClangControls.test_observation_requires_real_generated_files)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/Scripts/CI/test_original_editor_application_clang_context.py", line 199, in test_observation_requires_real_generated_files
+    self.observe(self.project())
+  File "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/Scripts/CI/test_original_editor_application_clang_context.py", line 114, in observe
+    return host.observe_application_maps(self.root, value, self.obj, "iphonesimulator")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/Scripts/CI/original_editor_host_clang_context.py", line 320, in observe_application_maps
+    require(object_root.is_absolute() and object_root.is_dir()
+  File "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/Scripts/CI/original_editor_host_clang_context.py", line 24, in require
+    raise RuntimeError(message)
+RuntimeError: Xcode Application object root is missing, aliased or outside its build
+
+======================================================================
+FAIL: test_changed_generated_umbrella_is_rejected (__main__.ApplicationClangControls.test_changed_generated_umbrella_is_rejected)
+----------------------------------------------------------------------
+RuntimeError: Xcode Application object root is missing, aliased or outside its build
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/Scripts/CI/test_original_editor_application_clang_context.py", line 215, in test_changed_generated_umbrella_is_rejected
+    with self.assertRaisesRegex(RuntimeError, "generated map differs"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "generated map differs" does not match "Xcode Application object root is missing, aliased or outside its build"
+
+======================================================================
+FAIL: test_changed_header_after_projection_is_rejected (__main__.ApplicationClangControls.test_changed_header_after_projection_is_rejected)
+----------------------------------------------------------------------
+RuntimeError: Xcode Application object root is missing, aliased or outside its build
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/Scripts/CI/test_original_editor_application_clang_context.py", line 223, in test_changed_header_after_projection_is_rejected
+    with self.assertRaisesRegex(RuntimeError, "changed before native"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "changed before native" does not match "Xcode Application object root is missing, aliased or outside its build"
+
+======================================================================
+FAIL: test_generated_map_setting_cannot_be_redirected (__main__.ApplicationClangControls.test_generated_map_setting_cannot_be_redirected)
+----------------------------------------------------------------------
+RuntimeError: Xcode Application object root is missing, aliased or outside its build
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/Scripts/CI/test_original_editor_application_clang_context.py", line 236, in test_generated_map_setting_cannot_be_redirected
+    with self.assertRaisesRegex(RuntimeError, "setting changed"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "setting changed" does not match "Xcode Application object root is missing, aliased or outside its build"
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.917s
+
+FAILED (failures=3, errors=2)

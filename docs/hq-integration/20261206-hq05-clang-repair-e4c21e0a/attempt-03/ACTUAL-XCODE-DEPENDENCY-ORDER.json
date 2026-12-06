@@ -1,0 +1,80 @@
+{
+  "all_four_dependency_paths": true,
+  "all_generated_before_app_swift_driver": false,
+  "app_swift_driver": {
+    "byte_offset": 39976067,
+    "line": 244749,
+    "text": "SwiftDriver Maktabah-iOS normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Maktabah-iOS' from project 'Maktabah')"
+  },
+  "dependency_paths": {
+    "CQuickJS": [
+      {
+        "project": "Maktabah",
+        "target": "Maktabah-iOS"
+      },
+      {
+        "project": "HanlinSDK",
+        "target": "HanlinApplication-product"
+      },
+      {
+        "project": "HanlinSDK",
+        "target": "CQuickJS"
+      }
+    ],
+    "IOSSystemStreamBridge": [
+      {
+        "project": "Maktabah",
+        "target": "Maktabah-iOS"
+      },
+      {
+        "project": "HanlinSDK",
+        "target": "HanlinApplication-product"
+      },
+      {
+        "project": "HanlinSDK",
+        "target": "IOSSystemStreamBridge"
+      }
+    ],
+    "TreeSitter": [
+      {
+        "project": "Maktabah",
+        "target": "Maktabah-iOS"
+      },
+      {
+        "project": "HanlinSDK",
+        "target": "HanlinApplication-product"
+      },
+      {
+        "project": "TreeSitter",
+        "target": "TreeSitter-product"
+      },
+      {
+        "project": "TreeSitter",
+        "target": "TreeSitter"
+      }
+    ],
+    "TreeSitterBash": [
+      {
+        "project": "Maktabah",
+        "target": "Maktabah-iOS"
+      },
+      {
+        "project": "HanlinSDK",
+        "target": "HanlinApplication-product"
+      },
+      {
+        "project": "TreeSitterBash",
+        "target": "TreeSitterBash-product"
+      },
+      {
+        "project": "TreeSitterBash",
+        "target": "TreeSitterBash"
+      }
+    ]
+  },
+  "generated_writes": {},
+  "graph_nodes": 427,
+  "raw_log_sha256": "56f7e27dc30b118c990efbf81855f1a5c1922b26eea65db16b4cdca28842c2b8",
+  "scope": "EXISTING_ACTUAL_XCODE_GRAPH_AND_COMMAND_ORDER_ONLY_NO_BUILD_PASS",
+  "source": "04ec272b5d80e7edd294b232560a0532311feaaf"
+}

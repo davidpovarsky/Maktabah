@@ -1,0 +1,281 @@
+{
+  "app_failed_source": "04ec272b5d80e7edd294b232560a0532311feaaf",
+  "files": {
+    "CLANG-OWNERSHIP-TABLE.json": {
+      "bytes": 35155,
+      "sha256": "d5b5f179b05ed4a095d22270a319711a1e6d92954d72d0e4ee768880401b918e"
+    },
+    "COMPILER-FAILURE-DIAGNOSTICS.json.gz": {
+      "bytes": 3476227,
+      "sha256": "9779316fbeb79d9189549b714f5ba5988b9c249114ea08c5791bf722180ddd40"
+    },
+    "COMPILER-FAILURE-SUMMARY.json": {
+      "bytes": 17648,
+      "sha256": "52ccb7f2816d9c5f50b1daf6bd53275b8b302e8fefa2a53addbaf1ae993ecd95"
+    },
+    "DIAGNOSTIC-COMPRESSION.json": {
+      "bytes": 780,
+      "sha256": "73bab3067c0ccefa6ca178fd54fd0246a4f0d2d2d444c7c200b529aa0adf129d"
+    },
+    "FAILED-ORIGINAL-RETENTION.json": {
+      "bytes": 1294,
+      "sha256": "63642fdf439cb7fea20a40b77b305ae3090ee7349e94c08516132668ee3d01e4"
+    },
+    "MAC1-PORTABLE-CONTROLS-REFERENCE.json": {
+      "bytes": 924,
+      "sha256": "cf744654069fbc58568dd58967b586150a21c032287bb05e88e3e0fb4e733bd0"
+    },
+    "MANAGED-DD-OWNER-BINDINGS.json": {
+      "bytes": 6200,
+      "sha256": "d432214d29ab971d567b3d279a7ae1b6c967a696b348708a0317e2770c190c91"
+    },
+    "PRODUCER-DISTRIBUTION-FINAL-REFERENCE-CHECK.json": {
+      "bytes": 1195,
+      "sha256": "bc91092cfb3beaa9c91708f545a89d9c181920ac5b96dbfb34c3fe32e345a20d"
+    },
+    "README.md": {
+      "bytes": 8543,
+      "sha256": "f3cb5a6416eeaa4cd0e059837d825b439ddf66f7d0493348f2370e61ff00237a"
+    },
+    "SUPERVISOR-RESULT.json": {
+      "bytes": 2847,
+      "sha256": "c41b381d9bea52db239776c31255b76341c6fd8913632468884eddf0436efad6"
+    },
+    "asc-baseline11301/CAPACITY.json": {
+      "bytes": 858,
+      "sha256": "9f1b51679cc63c944b26ab5ac563903f4024e1870516febbf781e5eb10a21030"
+    },
+    "asc-baseline11301/GET-01.json": {
+      "bytes": 545,
+      "sha256": "0b1836cb1c3e24fc7caab495930ac7b6910e221b3e04be7abac600da53b61fae"
+    },
+    "asc-baseline11301/GET-02.json": {
+      "bytes": 3191,
+      "sha256": "8f3e895dc033e3519a5e0cae92c6245883a88e4ea5efa01eeaef24eaf994ffb5"
+    },
+    "asc-baseline11301/GET-03.json": {
+      "bytes": 1254,
+      "sha256": "1f5a6119bc9720fbcafe875e6ad3f31d85b2a74ceebfbf3fbeb1560c00fcabe0"
+    },
+    "asc-baseline11301/GET-04.json": {
+      "bytes": 921,
+      "sha256": "4b3ebe256822227cedfe02e7dcb39f972a379b763877d7e945334d651751143a"
+    },
+    "asc-baseline11301/GET-05.json": {
+      "bytes": 4938,
+      "sha256": "6f6fe0c87d0ec368fe0c9e199e04b6eb8d3b1afb02bfb3555da4b1aabde92b6d"
+    },
+    "asc-baseline11301/GET-INDEX.json": {
+      "bytes": 2596,
+      "sha256": "f84f5be2b4a5772947662ab1c51fbac0bf42f1e62b88b055c7ee522d4685c4f5"
+    },
+    "asc-baseline11301/ORIGINAL-VERIFIER-RESULT.json": {
+      "bytes": 906,
+      "sha256": "625b4cd500fa3472f76db4e335065a9bd9496d99b4b9c49885afcf2bdc04924b"
+    },
+    "asc-baseline11301/RESULT.json": {
+      "bytes": 893,
+      "sha256": "ca58bac15ef7c90b1777c9e054e44bc1833d84d665e2f1cb4edebae794358b70"
+    },
+    "asc-baseline11301/SUPERVISOR-RESULT.json": {
+      "bytes": 957,
+      "sha256": "ae441c0aecb527f22257bea33c7978cdf2bc13f90a9b9ddb9c7f6ed0a48c9782"
+    },
+    "asc-baseline11301/run-original-asc-baseline.py": {
+      "bytes": 2932,
+      "sha256": "7489cc3a8fccf8c816b7ab550a971767347258d9ae87bc6d3fbc61982c116419"
+    },
+    "asc-baseline11301/tooling-requirements.txt": {
+      "bytes": 63,
+      "sha256": "4e092010700fc6961b29f70ceafa46af0d837c3a59d2849bd8da9385d8f3e02e"
+    },
+    "attempt-01/CAPACITY.json": {
+      "bytes": 1644,
+      "sha256": "02690f7c1ea7ebe645c73b310e81d2f5c8358f5cbc7ee9ea9420ef95b8acebbd"
+    },
+    "attempt-01/IMPLEMENTATION.patch": {
+      "bytes": 26028,
+      "sha256": "aaf31320494f27f102bf5dc284370d61680943b1fbf9a559fbcae7c66b2872ec"
+    },
+    "attempt-01/SUPERVISOR-RESULT.json": {
+      "bytes": 1021,
+      "sha256": "a1f620f73594a1d9283cdbdc51831bffc1db435f9c2840bd155d378c13fc2aeb"
+    },
+    "attempt-01/supervisor.log": {
+      "bytes": 1305,
+      "sha256": "8b9cc4580b058bd1a48939b4bbe59ec8b9ed549c01e28be6b0750a2eb4197137"
+    },
+    "attempt-01/supervisor.py": {
+      "bytes": 2256,
+      "sha256": "01964d995bacccf59dfd2ddc453f4bae6abb2b92e5ff485530af9e842f0b9963"
+    },
+    "attempt-01/worker.py": {
+      "bytes": 2863,
+      "sha256": "f096af31f4aeb8cb94bbe0897ae6f77f341a52286d041f68c654c38c5491d38c"
+    },
+    "attempt-02/ACTUAL-GENERATED-MAPS.json": {
+      "bytes": 6109,
+      "sha256": "83772ce882f9caa92c3e8c4fb5bd5989c9b6af81d24664f3f1f2cb956a2760ea"
+    },
+    "attempt-02/ACTUAL-PROJECTED-CONTEXT.json": {
+      "bytes": 52947,
+      "sha256": "06c189c1fc26495de28fcf6db8d6bfb807043dbead97c3911cef312a50aa65f6"
+    },
+    "attempt-02/CAPACITY.json": {
+      "bytes": 1643,
+      "sha256": "76820ad1dc787d3bb9ab430c731f29c927c9bde367a3492b835adc5432106a31"
+    },
+    "attempt-02/PHASE-FORECAST.json": {
+      "bytes": 627,
+      "sha256": "ccab013d83b059e947fcfa239cea020c42fc0db6dd9d63ef40cafa824e714546"
+    },
+    "attempt-02/RESULT.json": {
+      "bytes": 7690,
+      "sha256": "5841971d006bb64574347908db0e25fb93901e04585c0b6d57ca2bd903adfec7"
+    },
+    "attempt-02/SUPERVISOR-RESULT.json": {
+      "bytes": 940,
+      "sha256": "863f696d76f24dac64ccb733f1c419d4aaeca63bc0e1d8bc84c7e945f4b81844"
+    },
+    "attempt-02/ruby-syntax.log": {
+      "bytes": 10,
+      "sha256": "bbafef10c22b9323fa5589564990f57fbf57f9a632381d5e765dc5a3b25b4a1b"
+    },
+    "attempt-02/stdout.log": {
+      "bytes": 801,
+      "sha256": "870808e2a96b3d9ce754d9ef100c949e4e5363c2cf39664b2f18f7afecb1e7cd"
+    },
+    "attempt-02/supervisor.log": {
+      "bytes": 896,
+      "sha256": "f012c4d74a77863a5cf5d64eba638a29b5263b1fdb0ed56d3df6c28f5a5ac020"
+    },
+    "attempt-02/supervisor.py": {
+      "bytes": 2255,
+      "sha256": "2ec06b21f7cdbcce4f9cf31fc00301bdd6b5ed66a5b0b0aae8fdae21f210233f"
+    },
+    "attempt-02/test_original_editor_application_clang_context.py.log": {
+      "bytes": 8637,
+      "sha256": "0e24629fab8f304ad88cf01e68c80e468a31d3bad3d633d45940d6e76c694446"
+    },
+    "attempt-02/test_original_editor_device_signature.py.log": {
+      "bytes": 3333,
+      "sha256": "ea993374021b0b101df254ca917bb91ed81088bb626a678ce2b4d0816637cee9"
+    },
+    "attempt-02/test_original_editor_hosted_device_signature.py.log": {
+      "bytes": 10186,
+      "sha256": "ecaca2acccf3a22a24903547d8af8154d3d1392147770fb61dccf7053632ac99"
+    },
+    "attempt-02/test_original_editor_sdk_routes.py.log": {
+      "bytes": 2470,
+      "sha256": "ce4f2f805aba46e77659e1e9f3456b6864ff6ffa0c5bad4dffbe58272264d156"
+    },
+    "attempt-02/test_shared_host_product_scope.py.log": {
+      "bytes": 336,
+      "sha256": "1d40422f6a96938b9a48646fc5a039d6b29c8f2a9b0386ee7a184e4af8578de4"
+    },
+    "attempt-02/worker.py": {
+      "bytes": 2863,
+      "sha256": "f096af31f4aeb8cb94bbe0897ae6f77f341a52286d041f68c654c38c5491d38c"
+    },
+    "attempt-03/ACTUAL-GENERATED-MAPS.json": {
+      "bytes": 6109,
+      "sha256": "83772ce882f9caa92c3e8c4fb5bd5989c9b6af81d24664f3f1f2cb956a2760ea"
+    },
+    "attempt-03/ACTUAL-PROJECTED-CONTEXT.json": {
+      "bytes": 52947,
+      "sha256": "06c189c1fc26495de28fcf6db8d6bfb807043dbead97c3911cef312a50aa65f6"
+    },
+    "attempt-03/ACTUAL-XCODE-DEPENDENCY-ORDER.json": {
+      "bytes": 1953,
+      "sha256": "5df0dd9cd09c35b0f1c4ec50d5c4cf0bd49847381b7f1b9cebd2dfeba15f981e"
+    },
+    "attempt-03/CAPACITY.json": {
+      "bytes": 840,
+      "sha256": "47cbc3dd474d92cf2399ec6a9c52e1c7b81d46d2bc89940fcc5b6f99b453b308"
+    },
+    "attempt-03/PHASE-FORECAST.json": {
+      "bytes": 627,
+      "sha256": "ccab013d83b059e947fcfa239cea020c42fc0db6dd9d63ef40cafa824e714546"
+    },
+    "attempt-03/RESULT.json": {
+      "bytes": 7749,
+      "sha256": "ab2c13ed0f8c69e54b8a7da247371e5edfd79f737e8d9be13d9ea3c1228dcd49"
+    },
+    "attempt-03/SUPERVISOR-RESULT.json": {
+      "bytes": 940,
+      "sha256": "12d40afc0d753d1a7691ef8028a23d45742c3f92279d260f7f46a4672749242f"
+    },
+    "attempt-03/stdout.log": {
+      "bytes": 739,
+      "sha256": "4c72a904810d579365fae97caf42a4aeed54bac07acd9ee19b92f4bde7d28b7c"
+    },
+    "attempt-03/supervisor.log": {
+      "bytes": 896,
+      "sha256": "0490d3da0712742d135ee782ea0fa23a13626c6a70251e70a82173de8a446997"
+    },
+    "attempt-03/supervisor.py": {
+      "bytes": 2255,
+      "sha256": "d51b0c6755c4c23d37529805f5944f574967530fb187f05449afc79c0d1be919"
+    },
+    "attempt-03/test_original_editor_application_clang_context.py.log": {
+      "bytes": 3289,
+      "sha256": "4e4ab38918c1be437e9c6f749e9fa3716195830bba6d177c2b97cd5bccc70b1a"
+    },
+    "attempt-03/test_original_editor_hosted_device_signature.py.log": {
+      "bytes": 2368,
+      "sha256": "41a4a077b85490660503ba86125e818b1822f2bc8e76853772bdf1d5fdd29dc6"
+    },
+    "attempt-03/test_original_editor_sdk_routes.py.log": {
+      "bytes": 113,
+      "sha256": "82430634fc6c4fd8ddbe290d9a159882f24a52f6c6389b69c574e28f8d127d2c"
+    },
+    "attempt-03/worker.py": {
+      "bytes": 3112,
+      "sha256": "ba7dcd00a9e331c25d9e8061a082413a00d3ff41d0ecc5be434be0a5c5b8973f"
+    },
+    "attempt-04/ACTUAL-XCODE-DEPENDENCY-ORDER.json": {
+      "bytes": 6877,
+      "sha256": "cc112fdd2026bc7625827e5c1cb8fc458091eb2efe10f5c42940ac5cd9f75e49"
+    },
+    "attempt-04/CAPACITY.json": {
+      "bytes": 840,
+      "sha256": "c8cc9afaf6149998001cd46a81727b81d6a2d8c5bc0e2ef7fb83b26af4ad5d76"
+    },
+    "attempt-04/ORIGINAL-APP-SWIFT-DRIVER.txt": {
+      "bytes": 55020,
+      "sha256": "4e87b58d4cf43d0be67a04a6d7267d22d3103ca07aa590a88f5d64347afea713"
+    },
+    "attempt-04/PHASE-FORECAST.json": {
+      "bytes": 627,
+      "sha256": "ccab013d83b059e947fcfa239cea020c42fc0db6dd9d63ef40cafa824e714546"
+    },
+    "attempt-04/SUPERVISOR-RESULT.json": {
+      "bytes": 1021,
+      "sha256": "0c5556499cd6041b3c9628757969e11e5b9c9fe8cea3411183176e76d59bdb8f"
+    },
+    "attempt-04/supervisor.log": {
+      "bytes": 1305,
+      "sha256": "04d999d6ed16e0d411720a536084e78786c4ef2069d6d8c6f49aabbea3ff4b6d"
+    },
+    "attempt-04/supervisor.py": {
+      "bytes": 2255,
+      "sha256": "ec591407e29d5f86e9ba6280506f3efe3e57b688b7992ed02bc58b6d2c4b22cb"
+    },
+    "attempt-04/worker.py": {
+      "bytes": 3104,
+      "sha256": "dda0be597378d1c6262b4a5e813e31f1048513fff69e1cd2c1584cc256a64973"
+    },
+    "failed-result.json.gz": {
+      "bytes": 8766422,
+      "sha256": "654659409687465ee0d2a4d165ecdc64d42bbd3a22171962e77a8d7284b53e47"
+    },
+    "simulator-build-for-testing.log.gz": {
+      "bytes": 3490718,
+      "sha256": "4e6fddf2ba886adbe14e48fda553e38002a02a5a610bdc0303b2e17de0b12cdd"
+    }
+  },
+  "new_full_app_acceptance": false,
+  "new_testflight_build": false,
+  "observed_utc": "2026-12-06T17:34:28.256060+00:00",
+  "repair_source": "e1154ab20c717fd6cc435880330c45c0fb6deb4d"
+}

@@ -1,0 +1,22 @@
+{
+  "app_source": "04ec272b5d80e7edd294b232560a0532311feaaf",
+  "consumer_device": 16777231,
+  "consumer_inode": 20922914,
+  "consumer_is_distinct_physical_directory": true,
+  "consumer_path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/distribution",
+  "current_lsof_references": [],
+  "current_process_argv_references": [],
+  "finished_utc": "2026-12-06T17:32:14.341103+00:00",
+  "focused_clang_inputs": "Only consumer distribution, consumer SourcePackages, consumer Vendor/HanlinSDK and consumer DerivedData",
+  "free_bytes": 1488216064,
+  "lsof_exit_code": 0,
+  "lsof_stderr_bytes": 0,
+  "mutation_performed": false,
+  "producer_device": 16777231,
+  "producer_inode": 20545324,
+  "producer_path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/distribution",
+  "repair_source": "e1154ab20c717fd6cc435880330c45c0fb6deb4d",
+  "scan_scope": "All m1-user open file names via lsof -nP -u m1 -Fpcfn; no recursive filesystem walk.",
+  "scope": "POINT_IN_TIME_REFERENCE_OBSERVATION_NOT_RETIREMENT_AUTHORIZATION",
+  "started_utc": "2026-12-06T17:32:13.646933+00:00"
+}

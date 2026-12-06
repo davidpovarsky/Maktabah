@@ -1,0 +1,18 @@
+{
+  "evidence_git_commit": "239377b362dd8bfa2947c950485ba8acbd18b69e",
+  "evidence_git_path": "docs/hq-integration/20261206-host-clang26-portable-mac1/HANDOFF.md",
+  "exit_code": 0,
+  "finished_utc": "2026-12-06T17:31:35Z",
+  "host": "Mac1",
+  "job": "job_b08f104a38a0",
+  "lease": "70cbfed9610932c5e9fd1066",
+  "lease_closed_sha256": "f1531f36f3dafac57397e7034bb44bfd2aeb2a877d4be67e65d5bb7bb6cc5f08",
+  "native_archive_locator": "GitHub Maktabah immutable evidence-only commit239377b362dd8bfa2947c950485ba8acbd18b69e",
+  "reported_by": "/root/reader_study",
+  "result_path": "/Users/m1/builds/otz-study-clang-delta-e4c21e0a/native01/RESULT.json",
+  "result_sha256": "c7aeb38e8ceb39dae522123f923ea40d19c21e77f04041358decbbba643a473e",
+  "scope": "PORTABLE_HOST_FIXTURES_ONLY_NO_MAC2_SDK_APP_OR_UI_ACCEPTANCE",
+  "source": "e1154ab20c717fd6cc435880330c45c0fb6deb4d",
+  "started_utc": "2026-12-06T17:31:33Z",
+  "tests": 26
+}

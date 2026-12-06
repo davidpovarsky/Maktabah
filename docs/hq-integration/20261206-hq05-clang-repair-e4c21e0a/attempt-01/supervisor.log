@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-release-82e3b3e5/clang-ownership-e4c21e0a-01/supervisor.py", line 17, in <module>
+    assert free>=required,'Focused phase does not fit actual free+peer+margin'
+           ^^^^^^^^^^^^^^
+AssertionError: Focused phase does not fit actual free+peer+margin
+{"workspace": "/Users/m1/builds/otz-integration-release-82e3b3e5/clang-ownership-e4c21e0a-01", "workspace_lock_key": "7d88694ff1e4b123cde06e3f.workspace.lock", "project": "Maktabah / Otzaria", "profile": "otz-clang-ownership-regression-e4c21e0a-01", "job_key": "d2c712be2e57b947bc13fa8e", "package_key": "58a3e64dd796134affde6d4b", "derived": "/Users/m1/caches/managed/derived/d2c712be2e57b947bc13fa8e", "sources": "/Users/m1/caches/managed/sources/d2c712be2e57b947bc13fa8e", "packages": "/Users/m1/caches/managed/packages/58a3e64dd796134affde6d4b", "owner": "/root/build_release", "pid": 72985, "state": "finished", "started": "2026-12-06T17:14:33.911819+00:00", "estimate_incremental_bytes": 0, "free_bytes": 7640645632, "required_bytes": 8053063680, "margin_bytes": 4294967296, "error": "AssertionError: Focused phase does not fit actual free+peer+margin", "finished": "2026-12-06T17:14:33.915250+00:00", "exit_code": 1, "child_pid": null, "free_bytes_after": 7640637440}

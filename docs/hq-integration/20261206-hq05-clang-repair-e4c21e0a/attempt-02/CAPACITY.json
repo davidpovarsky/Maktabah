@@ -1,0 +1,39 @@
+{
+  "derived": "/Users/m1/caches/managed/derived/3b4956591f947c403e10c1a2",
+  "estimate_incremental_bytes": 67108864,
+  "free_bytes": 7635136512,
+  "job_key": "3b4956591f947c403e10c1a2",
+  "margin_bytes": 4294967296,
+  "owner": "/root/build_release",
+  "package_key": "d7b449af066603e19a9fcdd1",
+  "packages": "/Users/m1/caches/managed/packages/d7b449af066603e19a9fcdd1",
+  "peers": [
+    {
+      "before_bytes": 7666397184,
+      "child_pid": 72141,
+      "derived": "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de",
+      "ephemeral": false,
+      "estimate_incremental_bytes": 3221225472,
+      "job_key": "e3550f5715301b02eaed04de",
+      "package_key": "d01f5ec1f95b0485c973c839",
+      "packages": "/Users/m1/caches/managed/packages/d01f5ec1f95b0485c973c839",
+      "pid": 72139,
+      "profile": "hanlin-integrated-ios27",
+      "project": "HanlinAI",
+      "sources": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de",
+      "started": "2026-12-06T17:12:06.735897+00:00",
+      "state": "running",
+      "workspace": "/Users/m1/builds/hanlin-integration-release-7d404929/source",
+      "workspace_lock_key": "288acbbea94b2ee2a3e6bd71.workspace.lock"
+    }
+  ],
+  "pid": 73484,
+  "profile": "otz-clang-ownership-regression-e4c21e0a-02",
+  "project": "Maktabah / Otzaria",
+  "required_bytes": 7583301632,
+  "sources": "/Users/m1/caches/managed/sources/3b4956591f947c403e10c1a2",
+  "started": "2026-12-06T17:16:16.895074+00:00",
+  "state": "preparing",
+  "workspace": "/Users/m1/builds/otz-integration-release-82e3b3e5/clang-ownership-e4c21e0a-02",
+  "workspace_lock_key": "c04284e5dd039483145a1be4.workspace.lock"
+}

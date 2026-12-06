@@ -1,0 +1,6 @@
+{"test": "test_original_editor_application_clang_context.py", "exit_code": 1}
+{"test": "test_shared_host_product_scope.py", "exit_code": 2}
+{"test": "test_original_editor_sdk_routes.py", "exit_code": 1}
+{"test": "test_original_editor_device_signature.py", "exit_code": 0}
+{"test": "test_original_editor_hosted_device_signature.py", "exit_code": 1}
+{"status": "TARGETED_CONTROL_FAILURE", "tests": [{"test": "test_original_editor_application_clang_context.py", "exit_code": 1}, {"test": "test_shared_host_product_scope.py", "exit_code": 2}, {"test": "test_original_editor_sdk_routes.py", "exit_code": 1}, {"test": "test_original_editor_device_signature.py", "exit_code": 0}, {"test": "test_original_editor_hosted_device_signature.py", "exit_code": 1}, {"test": "original-ruby-syntax", "exit_code": 0}]}

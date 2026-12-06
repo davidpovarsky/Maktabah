@@ -1,0 +1,95 @@
+test_committed_admission_cannot_be_replaced_by_working_bytes (__main__.HostedDeviceSignatureBindingControls.test_committed_admission_cannot_be_replaced_by_working_bytes) ... ERROR
+test_hosted_device_context_uses_exact_proof_without_native_credit (__main__.HostedDeviceSignatureBindingControls.test_hosted_device_context_uses_exact_proof_without_native_credit) ... ERROR
+test_hosted_observation_must_still_be_the_committed_git_object (__main__.HostedDeviceSignatureBindingControls.test_hosted_observation_must_still_be_the_committed_git_object) ... ok
+test_hosted_receipt_cannot_borrow_local_or_actions_artifact_identity (__main__.HostedDeviceSignatureBindingControls.test_hosted_receipt_cannot_borrow_local_or_actions_artifact_identity) ... ok
+test_local_owner_still_uses_the_original_binding (__main__.HostedDeviceSignatureBindingControls.test_local_owner_still_uses_the_original_binding) ... ok
+test_original_distribution_inventory_gate_still_runs_after_binding (__main__.HostedDeviceSignatureBindingControls.test_original_distribution_inventory_gate_still_runs_after_binding) ... ERROR
+test_partial_hosted_markers_cannot_fall_back_to_local_identity (__main__.HostedDeviceSignatureBindingControls.test_partial_hosted_markers_cannot_fall_back_to_local_identity) ... ok
+test_prerequisite_proof_cannot_be_promoted_to_native_acceptance (__main__.HostedDeviceSignatureBindingControls.test_prerequisite_proof_cannot_be_promoted_to_native_acceptance) ... ok
+test_receipt_source_qualification_and_team_remain_exact (__main__.HostedDeviceSignatureBindingControls.test_receipt_source_qualification_and_team_remain_exact) ... ok
+test_release_simulator_cannot_use_the_device_binder (__main__.HostedDeviceSignatureBindingControls.test_release_simulator_cannot_use_the_device_binder) ... ok
+test_retained_job_and_private_mirror_proofs_cannot_be_rebound (__main__.HostedDeviceSignatureBindingControls.test_retained_job_and_private_mirror_proofs_cannot_be_rebound) ... ok
+test_run_ids_cannot_coerce_strings_or_booleans (__main__.HostedDeviceSignatureBindingControls.test_run_ids_cannot_coerce_strings_or_booleans) ... ok
+test_source_sidecar_is_revalidated_at_the_device_boundary (__main__.HostedDeviceSignatureBindingControls.test_source_sidecar_is_revalidated_at_the_device_boundary) ... ERROR
+
+======================================================================
+ERROR: test_committed_admission_cannot_be_replaced_by_working_bytes (__main__.HostedDeviceSignatureBindingControls.test_committed_admission_cannot_be_replaced_by_working_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/Scripts/CI/test_original_editor_hosted_device_signature.py", line 162, in test_committed_admission_cannot_be_replaced_by_working_bytes
+    self.context(changed)
+  File "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/Scripts/CI/test_original_editor_hosted_device_signature.py", line 49, in context
+    return M['context'](self.f.root, self.receipt, SDK['digest'](self.receipt),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/Scripts/CI/original_editor_device_signature.py", line 283, in context
+    admission_receipt, evidence = owned(admission_receipt), owned(evidence)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/Scripts/CI/original_editor_device_signature.py", line 281, in owned
+    relative = path.relative_to(root).as_posix() if path.is_absolute() else path.as_posix()
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 682, in relative_to
+    raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")
+ValueError: '/var/folders/1f/wqsrnvhj13bgqwn0l2m11lcr0000gn/T/otzaria-hosted-device-binding-kaiueyaq/build/synthetic-device-admission.json' is not in the subpath of '/private/var/folders/1f/wqsrnvhj13bgqwn0l2m11lcr0000gn/T/otzaria-hosted-device-binding-kaiueyaq'
+
+======================================================================
+ERROR: test_hosted_device_context_uses_exact_proof_without_native_credit (__main__.HostedDeviceSignatureBindingControls.test_hosted_device_context_uses_exact_proof_without_native_credit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/Scripts/CI/test_original_editor_hosted_device_signature.py", line 62, in test_hosted_device_context_uses_exact_proof_without_native_credit
+    result = self.context()
+             ^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/Scripts/CI/test_original_editor_hosted_device_signature.py", line 49, in context
+    return M['context'](self.f.root, self.receipt, SDK['digest'](self.receipt),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/Scripts/CI/original_editor_device_signature.py", line 283, in context
+    admission_receipt, evidence = owned(admission_receipt), owned(evidence)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/Scripts/CI/original_editor_device_signature.py", line 281, in owned
+    relative = path.relative_to(root).as_posix() if path.is_absolute() else path.as_posix()
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 682, in relative_to
+    raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")
+ValueError: '/var/folders/1f/wqsrnvhj13bgqwn0l2m11lcr0000gn/T/otzaria-hosted-device-binding-8hqin8gp/build/synthetic-device-admission.json' is not in the subpath of '/private/var/folders/1f/wqsrnvhj13bgqwn0l2m11lcr0000gn/T/otzaria-hosted-device-binding-8hqin8gp'
+
+======================================================================
+ERROR: test_original_distribution_inventory_gate_still_runs_after_binding (__main__.HostedDeviceSignatureBindingControls.test_original_distribution_inventory_gate_still_runs_after_binding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/Scripts/CI/test_original_editor_hosted_device_signature.py", line 168, in test_original_distribution_inventory_gate_still_runs_after_binding
+    self.context()
+  File "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/Scripts/CI/test_original_editor_hosted_device_signature.py", line 49, in context
+    return M['context'](self.f.root, self.receipt, SDK['digest'](self.receipt),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/Scripts/CI/original_editor_device_signature.py", line 283, in context
+    admission_receipt, evidence = owned(admission_receipt), owned(evidence)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/Scripts/CI/original_editor_device_signature.py", line 281, in owned
+    relative = path.relative_to(root).as_posix() if path.is_absolute() else path.as_posix()
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 682, in relative_to
+    raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")
+ValueError: '/var/folders/1f/wqsrnvhj13bgqwn0l2m11lcr0000gn/T/otzaria-hosted-device-binding-nftbnhal/build/synthetic-device-admission.json' is not in the subpath of '/private/var/folders/1f/wqsrnvhj13bgqwn0l2m11lcr0000gn/T/otzaria-hosted-device-binding-nftbnhal'
+
+======================================================================
+ERROR: test_source_sidecar_is_revalidated_at_the_device_boundary (__main__.HostedDeviceSignatureBindingControls.test_source_sidecar_is_revalidated_at_the_device_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/Scripts/CI/test_original_editor_hosted_device_signature.py", line 146, in test_source_sidecar_is_revalidated_at_the_device_boundary
+    self.context()
+  File "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/Scripts/CI/test_original_editor_hosted_device_signature.py", line 49, in context
+    return M['context'](self.f.root, self.receipt, SDK['digest'](self.receipt),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/Scripts/CI/original_editor_device_signature.py", line 283, in context
+    admission_receipt, evidence = owned(admission_receipt), owned(evidence)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/Scripts/CI/original_editor_device_signature.py", line 281, in owned
+    relative = path.relative_to(root).as_posix() if path.is_absolute() else path.as_posix()
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 682, in relative_to
+    raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")
+ValueError: '/var/folders/1f/wqsrnvhj13bgqwn0l2m11lcr0000gn/T/otzaria-hosted-device-binding-wjpihlw6/build/synthetic-device-admission.json' is not in the subpath of '/private/var/folders/1f/wqsrnvhj13bgqwn0l2m11lcr0000gn/T/otzaria-hosted-device-binding-wjpihlw6'
+
+----------------------------------------------------------------------
+Ran 13 tests in 2.508s
+
+FAILED (errors=4)

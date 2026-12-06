@@ -1,0 +1,28 @@
+test_actual_target_configuration_and_checkout_cannot_be_rebound (__main__.DeviceBuildProductControls.test_actual_target_configuration_and_checkout_cannot_be_rebound) ... ok
+test_archive_alias_cannot_leave_owned_build (__main__.DeviceBuildProductControls.test_archive_alias_cannot_leave_owned_build) ... ok
+test_library_byte_tamper_and_new_ambiguous_archive_are_refused (__main__.DeviceBuildProductControls.test_library_byte_tamper_and_new_ambiguous_archive_are_refused) ... ok
+test_observed_products_remain_bound_after_app_moves_to_archive (__main__.DeviceBuildProductControls.test_observed_products_remain_bound_after_app_moves_to_archive) ... ok
+test_owned_archive_file_alias_is_recorded_and_must_not_be_retargeted (__main__.DeviceBuildProductControls.test_owned_archive_file_alias_is_recorded_and_must_not_be_retargeted) ... ok
+test_parent_segments_cannot_hide_an_intermediate_escaping_alias (__main__.DeviceBuildProductControls.test_parent_segments_cannot_hide_an_intermediate_escaping_alias) ... ok
+test_code_file_permissions_are_also_preserved (__main__.DeviceSignatureControls.test_code_file_permissions_are_also_preserved) ... ok
+test_command_extent_is_bounded (__main__.DeviceSignatureControls.test_command_extent_is_bounded) ... ok
+test_fat_and_wrong_cpu_are_rejected (__main__.DeviceSignatureControls.test_fat_and_wrong_cpu_are_rejected) ... ok
+test_multiple_architectures_are_rejected (__main__.DeviceSignatureControls.test_multiple_architectures_are_rejected) ... ok
+test_non_signature_resources_and_permissions_are_kept (__main__.DeviceSignatureControls.test_non_signature_resources_and_permissions_are_kept) ... ok
+test_one_changed_code_byte_is_not_a_resign (__main__.DeviceSignatureControls.test_one_changed_code_byte_is_not_a_resign) ... ok
+test_only_signature_and_linkedit_lengths_may_change (__main__.DeviceSignatureControls.test_only_signature_and_linkedit_lengths_may_change) ... ok
+test_real_signing_context_required (__main__.DeviceSignatureControls.test_real_signing_context_required) ... ok
+test_receipt_cannot_be_attached_to_another_committed_producer (__main__.DeviceSignatureControls.test_receipt_cannot_be_attached_to_another_committed_producer) ... ok
+test_signature_cannot_overlap_load_commands (__main__.DeviceSignatureControls.test_signature_cannot_overlap_load_commands) ... ok
+test_signature_directory_cannot_hide_an_extra_payload (__main__.DeviceSignatureControls.test_signature_directory_cannot_hide_an_extra_payload) ... ok
+test_simulator_is_not_device_code (__main__.DeviceSignatureControls.test_simulator_is_not_device_code) ... ok
+test_single_arm64_fat_wrapper_remains_bound_across_signing (__main__.DeviceSignatureControls.test_single_arm64_fat_wrapper_remains_bound_across_signing) ... ok
+test_trailing_unsigned_bytes_are_rejected (__main__.DeviceSignatureControls.test_trailing_unsigned_bytes_are_rejected) ... ok
+test_unchanged_signature_cannot_hide_changed_resources (__main__.DeviceSignatureControls.test_unchanged_signature_cannot_hide_changed_resources) ... ok
+test_uuid_is_bound (__main__.DeviceSignatureControls.test_uuid_is_bound) ... ok
+test_wrapper_cannot_hide_payload_or_redirect_slice (__main__.DeviceSignatureControls.test_wrapper_cannot_hide_payload_or_redirect_slice) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.037s
+
+OK

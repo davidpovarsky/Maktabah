@@ -1,0 +1,18 @@
+test_committed_admission_cannot_be_replaced_by_working_bytes (__main__.HostedDeviceSignatureBindingControls.test_committed_admission_cannot_be_replaced_by_working_bytes) ... ok
+test_hosted_device_context_uses_exact_proof_without_native_credit (__main__.HostedDeviceSignatureBindingControls.test_hosted_device_context_uses_exact_proof_without_native_credit) ... ok
+test_hosted_observation_must_still_be_the_committed_git_object (__main__.HostedDeviceSignatureBindingControls.test_hosted_observation_must_still_be_the_committed_git_object) ... ok
+test_hosted_receipt_cannot_borrow_local_or_actions_artifact_identity (__main__.HostedDeviceSignatureBindingControls.test_hosted_receipt_cannot_borrow_local_or_actions_artifact_identity) ... ok
+test_local_owner_still_uses_the_original_binding (__main__.HostedDeviceSignatureBindingControls.test_local_owner_still_uses_the_original_binding) ... ok
+test_original_distribution_inventory_gate_still_runs_after_binding (__main__.HostedDeviceSignatureBindingControls.test_original_distribution_inventory_gate_still_runs_after_binding) ... ok
+test_partial_hosted_markers_cannot_fall_back_to_local_identity (__main__.HostedDeviceSignatureBindingControls.test_partial_hosted_markers_cannot_fall_back_to_local_identity) ... ok
+test_prerequisite_proof_cannot_be_promoted_to_native_acceptance (__main__.HostedDeviceSignatureBindingControls.test_prerequisite_proof_cannot_be_promoted_to_native_acceptance) ... ok
+test_receipt_source_qualification_and_team_remain_exact (__main__.HostedDeviceSignatureBindingControls.test_receipt_source_qualification_and_team_remain_exact) ... ok
+test_release_simulator_cannot_use_the_device_binder (__main__.HostedDeviceSignatureBindingControls.test_release_simulator_cannot_use_the_device_binder) ... ok
+test_retained_job_and_private_mirror_proofs_cannot_be_rebound (__main__.HostedDeviceSignatureBindingControls.test_retained_job_and_private_mirror_proofs_cannot_be_rebound) ... ok
+test_run_ids_cannot_coerce_strings_or_booleans (__main__.HostedDeviceSignatureBindingControls.test_run_ids_cannot_coerce_strings_or_booleans) ... ok
+test_source_sidecar_is_revalidated_at_the_device_boundary (__main__.HostedDeviceSignatureBindingControls.test_source_sidecar_is_revalidated_at_the_device_boundary) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 2.551s
+
+OK

@@ -1,0 +1,4 @@
+usage: test_shared_host_product_scope.py [-h] --source-root SOURCE_ROOT
+                                         --actual-observation
+                                         ACTUAL_OBSERVATION --output OUTPUT
+test_shared_host_product_scope.py: error: the following arguments are required: --source-root, --actual-observation, --output
