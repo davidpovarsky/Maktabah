@@ -94,16 +94,16 @@ final class DirectoryGuards {
             let second = try JSONDecoder().decode(AnnotationOriginalEditorRevisionFile.Witness.self,
                 from: JSONSerialization.data(withJSONObject: record, options: [.sortedKeys]))
             let first = f.witness, database = f.root.appendingPathComponent("owned.sqlite")
-            let start = DispatchSemaphore(value: 0)
+            let start = Signal()
             let a = Task.detached {
-                start.wait()
+                await start.wait()
                 return try AnnotationOriginalEditorRevisionFile.persistWitness(first, capturedDatabaseURL: database)
             }
             let b = Task.detached {
-                start.wait()
+                await start.wait()
                 return try AnnotationOriginalEditorRevisionFile.persistWitness(second, capturedDatabaseURL: database)
             }
-            start.signal(); start.signal()
+            await start.fire()
             let one = try await a.value, two = try await b.value
             try require(one != two, "two original attempts shared one request path")
             try require(one.deletingLastPathComponent().lastPathComponent == first.source.attemptID.uuidString,
