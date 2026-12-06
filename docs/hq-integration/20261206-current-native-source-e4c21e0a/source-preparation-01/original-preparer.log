@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Scripts/CI/prepare-system-phase-source.py", line 293, in <module>
+    main()
+  File "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Scripts/CI/prepare-system-phase-source.py", line 289, in main
+    Preparation(args.root, args.review, args.review_sha256).prepare()
+  File "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Scripts/CI/prepare-system-phase-source.py", line 134, in prepare
+    changed = self.check_delta(previous["application_source_sha"], roots,
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Scripts/CI/prepare-system-phase-source.py", line 115, in check_delta
+    require(row["before"] == self.object(previous, path)
+  File "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Scripts/CI/prepare-system-phase-source.py", line 39, in require
+    raise ValueError(message)
+ValueError: A reviewed source object changed: Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift

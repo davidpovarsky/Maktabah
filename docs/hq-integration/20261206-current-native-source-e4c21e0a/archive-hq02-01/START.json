@@ -1,0 +1,20 @@
+{
+  "before_bytes": 20634988544,
+  "conversation_id": "conv-e4c21e0a8b8f441a9f5fa58bd29d4ce3",
+  "derived": "/Users/m1/caches/managed/derived/95164b9a5cddc90e280c3380",
+  "estimate_incremental_bytes": 805306368,
+  "job_key": "95164b9a5cddc90e280c3380",
+  "owner": "/root/build_release",
+  "package_key": "de3a62b4e6d41ea8d8dc5f66",
+  "packages": "/Users/m1/caches/managed/packages/de3a62b4e6d41ea8d8dc5f66",
+  "pid": 67354,
+  "profile": "otz-hq02-custody-archive-e4c21e0a-01",
+  "project": "Maktabah / Otzaria",
+  "required_bytes": 5167382528,
+  "source_deleted": false,
+  "sources": "/Users/m1/caches/managed/sources/95164b9a5cddc90e280c3380",
+  "started": "2026-12-06T15:39:46.256142+00:00",
+  "state": "running",
+  "workspace": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/archive-hq02-01",
+  "workspace_lock_key": "054687dac3d3376485321616.workspace.lock"
+}

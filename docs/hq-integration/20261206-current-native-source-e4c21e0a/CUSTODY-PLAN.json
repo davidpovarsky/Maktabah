@@ -1,0 +1,1160 @@
+{
+  "atUTC": "2026-12-06T15:25:45.326369+00:00",
+  "failed_hq": [
+    {
+      "bytes": 1246,
+      "path": "ExpoModulesProvider-Maktabah-iOSNativeTests.swift",
+      "sha256": "c6ec625de1af66d390d35bfb43e4d69508597cfa246f3c939428c77295b017e1"
+    },
+    {
+      "bytes": 1246,
+      "path": "ExpoModulesProvider-MaktabahAction.swift",
+      "sha256": "c6ec625de1af66d390d35bfb43e4d69508597cfa246f3c939428c77295b017e1"
+    },
+    {
+      "bytes": 1246,
+      "path": "ExpoModulesProvider-MaktabahShare.swift",
+      "sha256": "c6ec625de1af66d390d35bfb43e4d69508597cfa246f3c939428c77295b017e1"
+    },
+    {
+      "bytes": 1246,
+      "path": "ExpoModulesProvider-MaktabahSpotlightPreview.swift",
+      "sha256": "c6ec625de1af66d390d35bfb43e4d69508597cfa246f3c939428c77295b017e1"
+    },
+    {
+      "bytes": 1246,
+      "path": "ExpoModulesProvider-MaktabahSystemIntents.swift",
+      "sha256": "c6ec625de1af66d390d35bfb43e4d69508597cfa246f3c939428c77295b017e1"
+    },
+    {
+      "bytes": 1246,
+      "path": "ExpoModulesProvider.swift",
+      "sha256": "c6ec625de1af66d390d35bfb43e4d69508597cfa246f3c939428c77295b017e1"
+    },
+    {
+      "bytes": 159384,
+      "path": "actual-source-inputs.json",
+      "sha256": "8411d502d4af11ad055665afa3dc1260cc3602e5a90e033b0385847b810b340f"
+    },
+    {
+      "bytes": 1094404,
+      "path": "generated-Maktabah-project.pbxproj",
+      "sha256": "1aec49068c1d618bf8b9d0f223f318dcdb1d52e26c3d35c92513fd6c87755648"
+    },
+    {
+      "bytes": 6819,
+      "path": "generated-expo-provider-membership.json",
+      "sha256": "214a36b1cd6423cee0655f6d66c44ca18ff49186733ffcdc14bc280b10aa25c8"
+    },
+    {
+      "bytes": 1796313,
+      "path": "generated-pods-project.diff",
+      "sha256": "02c0b003207c98791f9a1d8118b384fde3ec416809275e0a4fe5f06708bbb97c"
+    },
+    {
+      "bytes": 2620,
+      "path": "generated-privacy.diff",
+      "sha256": "c1c9c794bb739fdb97b7c7f922375845f500fdc3c248c981e07f7c702172c306"
+    },
+    {
+      "bytes": 7874659,
+      "path": "hanlin-sdk-inputs.json",
+      "sha256": "a189e3cd9ce64f865b8fdee2fdd425cbecf2e95caa2d6e0acdb8bcedeacdb239"
+    },
+    {
+      "bytes": 2015,
+      "path": "hanlin-sdk.log",
+      "sha256": "3f02d73156f5846f3245523237622b1b4483a7b787861d75c0cfbd7d1a9e1df4"
+    },
+    {
+      "bytes": 229319830,
+      "path": "inputs/12763481138.zip",
+      "sha256": "9c0eb8afe950b93d40ed78507da45a7050babc39945f7fa3ae47d29db1686fdd"
+    },
+    {
+      "bytes": 1484533,
+      "path": "inputs/13658066283.zip",
+      "sha256": "12cc781436c0459acb05060211ef5f3e109791e7f5297d8bf61e1b38c74f8cda"
+    },
+    {
+      "bytes": 229319680,
+      "path": "inputs/SourcePackages.tar",
+      "sha256": "9326dcb5cd80169971c77abc6b063a3729927d235509bab47f4c22c5276bc8b4"
+    },
+    {
+      "bytes": 300,
+      "path": "maktabah_zayit_search.h.log",
+      "sha256": "aafc3d5929ac52d3ab25e2110233379ab44f0f1f8db89cb0f9f52df9fb045690"
+    },
+    {
+      "bytes": 741,
+      "path": "matching-embedded-bundle.log",
+      "sha256": "29e34f5a221dbe07dfb7ef9fb331dda2800bf2d7e16ee02b9031012ff5922482"
+    },
+    {
+      "bytes": 0,
+      "path": "native-script-permissions.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 3332,
+      "path": "npm-ci.log",
+      "sha256": "3eb4c302597e48eabd2280ef2052f4b38ff94c58f3ab208f9581e4dfe1693a9f"
+    },
+    {
+      "bytes": 12016964,
+      "path": "original-editor/distribution-admission.json",
+      "sha256": "d76bb4c6ac37e1e51a10a922d908cbff2f2177cd82049447727ac51103e23ed0"
+    },
+    {
+      "bytes": 90326,
+      "path": "original-editor/pod-ruby-context.json",
+      "sha256": "e09d1f7b346842a9ec41867add2ea1bfcde638255e705454fd7f4f16c65e151b"
+    },
+    {
+      "bytes": 945,
+      "path": "original-editor/pod-ruby-request.json",
+      "sha256": "6ae8d93077d55946fa3c1c2215d6553143b7f17e27282a6d86b6051980fa2c2e"
+    },
+    {
+      "bytes": 298,
+      "path": "original-editor/sdk-architecture-0.json",
+      "sha256": "f6444ff1ee02c767f5f6b1a81390d05a212e2cf5a2107e9149bc3a968c9a9394"
+    },
+    {
+      "bytes": 357,
+      "path": "original-editor/sdk-architecture-1.json",
+      "sha256": "cfa62d7ca9089f0e041bb46de8e7d48522cca181795ce07031b1200dc9186b8c"
+    },
+    {
+      "bytes": 300,
+      "path": "original-editor/sdk-architecture-10.json",
+      "sha256": "291137c34a6342d1f08fccd498a140016233ddb8486162c388fb55146f114ca5"
+    },
+    {
+      "bytes": 310,
+      "path": "original-editor/sdk-architecture-11.json",
+      "sha256": "b563900222d63644291997975b3f6f7d2e670729bc02db8cac2894e37260b194"
+    },
+    {
+      "bytes": 343,
+      "path": "original-editor/sdk-architecture-13.json",
+      "sha256": "6ba8f52afd8bd3934268e5e43e374e5d2cf9eec3565fb8fdd2bc7c70ac38ca58"
+    },
+    {
+      "bytes": 305,
+      "path": "original-editor/sdk-architecture-14.json",
+      "sha256": "8c4b7cb9ceab4d3c83315fb14673187ee04eb613fac8210376296e878bc2f1f1"
+    },
+    {
+      "bytes": 297,
+      "path": "original-editor/sdk-architecture-15.json",
+      "sha256": "1b3bf12a078a171045e3cea8f112a06788d7d57f8aacee5a9000c25d3eda9204"
+    },
+    {
+      "bytes": 277,
+      "path": "original-editor/sdk-architecture-17.json",
+      "sha256": "1b4d2ad284499a16c50d1ce45a7a153ecd67dbe859daf292e63f43d25627d791"
+    },
+    {
+      "bytes": 343,
+      "path": "original-editor/sdk-architecture-18.json",
+      "sha256": "705dad89d89140b2eb5b372dc63723d5b5e86e13a817af1638dab6e555cd2897"
+    },
+    {
+      "bytes": 294,
+      "path": "original-editor/sdk-architecture-19.json",
+      "sha256": "61a14345cd77d45e33db5b64e407dff699da99ded3810efac68ba4604fd86cf7"
+    },
+    {
+      "bytes": 287,
+      "path": "original-editor/sdk-architecture-2.json",
+      "sha256": "e361af75eb7610ef49432da6bd34d79400997c30f7395af14069bcbcf32649c5"
+    },
+    {
+      "bytes": 296,
+      "path": "original-editor/sdk-architecture-20.json",
+      "sha256": "a798064543aec098a886a427516be44b8e98ea27448b922661605bb717f07a0e"
+    },
+    {
+      "bytes": 285,
+      "path": "original-editor/sdk-architecture-21.json",
+      "sha256": "13ed19815ebdaa0f5edba542f1b1f3f6afd0ced29a497ae194429cd016a826f2"
+    },
+    {
+      "bytes": 361,
+      "path": "original-editor/sdk-architecture-22.json",
+      "sha256": "ab4b41d44f0a4f37a29a87134dc8754f78b9d131fa8df075f279b5a853663aa7"
+    },
+    {
+      "bytes": 321,
+      "path": "original-editor/sdk-architecture-23.json",
+      "sha256": "db726a57b36e4fc9d7ab35bb9eb5c185fceefe3b6f9c0a3a3819059e521ab3da"
+    },
+    {
+      "bytes": 297,
+      "path": "original-editor/sdk-architecture-24.json",
+      "sha256": "d1843ee8da4452b2a718bc32ca5431c61daa29527572070b1cc2b7564800c713"
+    },
+    {
+      "bytes": 284,
+      "path": "original-editor/sdk-architecture-25.json",
+      "sha256": "07325bf983397652d625e5eafa317fbb117e3aaec58315ca875ba84796b6e117"
+    },
+    {
+      "bytes": 282,
+      "path": "original-editor/sdk-architecture-26.json",
+      "sha256": "689688968e6e6a9cad2611f1d15c34daad3e410800d06e994750ecbbe3566edc"
+    },
+    {
+      "bytes": 318,
+      "path": "original-editor/sdk-architecture-27.json",
+      "sha256": "7c2a1e2fbca1331a3ce6803ce256aeddc97bc3486c491d97d96468ca992b578c"
+    },
+    {
+      "bytes": 291,
+      "path": "original-editor/sdk-architecture-28.json",
+      "sha256": "bbebf5439182c584560771fcad61a582087880d5c8b4812beef456847b5ef1b8"
+    },
+    {
+      "bytes": 307,
+      "path": "original-editor/sdk-architecture-3.json",
+      "sha256": "8f069e3910c4d917793a5c1242aa6ad4c64e5c07f3c29c71d1d855996c7fa84f"
+    },
+    {
+      "bytes": 281,
+      "path": "original-editor/sdk-architecture-30.json",
+      "sha256": "476b348b4c56fb374f69ac8c807c93804a54f81413e4707f347c4c7fceb2e83d"
+    },
+    {
+      "bytes": 305,
+      "path": "original-editor/sdk-architecture-31.json",
+      "sha256": "6395b9d12e14a2ef1f61035bf03c966e4df2dcab58e8317a29014b89c294a16c"
+    },
+    {
+      "bytes": 355,
+      "path": "original-editor/sdk-architecture-32.json",
+      "sha256": "89b8dde026dc92958c1351a1316b35c27bd2cffb4ab028b38495ec808b139445"
+    },
+    {
+      "bytes": 292,
+      "path": "original-editor/sdk-architecture-33.json",
+      "sha256": "3ceba00447f8bc055c69bcda561b9df69a788a2887573132c4817c509941cc00"
+    },
+    {
+      "bytes": 292,
+      "path": "original-editor/sdk-architecture-34.json",
+      "sha256": "63498a71fc780fc00fd34aae82403a2fb2e7803361fdea6c84e9a9b9d0dfee2b"
+    },
+    {
+      "bytes": 278,
+      "path": "original-editor/sdk-architecture-35.json",
+      "sha256": "e3710c781e67f5b914396843de4d10cccd7e7afc73a42af9cccaf108b2cd5180"
+    },
+    {
+      "bytes": 288,
+      "path": "original-editor/sdk-architecture-36.json",
+      "sha256": "5b49c408801a9ad14aa3375d9efbe2c0b84e8e175bb6056e086413e8b4ad31d0"
+    },
+    {
+      "bytes": 282,
+      "path": "original-editor/sdk-architecture-37.json",
+      "sha256": "1917b763de3545652f5d39e48e355c4d95a7c703fb17e396d655b2dfe26af489"
+    },
+    {
+      "bytes": 288,
+      "path": "original-editor/sdk-architecture-38.json",
+      "sha256": "dd378af86e836211abe036270226a150796c58f7fe3619d8e230bd6b789d501a"
+    },
+    {
+      "bytes": 292,
+      "path": "original-editor/sdk-architecture-39.json",
+      "sha256": "6da3f98a6ee4f7c031ed879b0fbaabcf9e9de9ce5e02f7994952dc4aa876d852"
+    },
+    {
+      "bytes": 345,
+      "path": "original-editor/sdk-architecture-4.json",
+      "sha256": "8d3b7472be559cbf70bc33c6d60063f7d5bb5c5c1fd066a2175d2fd6b94a2ee8"
+    },
+    {
+      "bytes": 286,
+      "path": "original-editor/sdk-architecture-40.json",
+      "sha256": "5dfb436944bcd370921ab562493a679c3f4380e49827927bb9ae7243892f6ca3"
+    },
+    {
+      "bytes": 282,
+      "path": "original-editor/sdk-architecture-41.json",
+      "sha256": "4967edcd7c87c21d10fe6bea94a8668905cbd1a07cbf3c479414c9e620c42d55"
+    },
+    {
+      "bytes": 286,
+      "path": "original-editor/sdk-architecture-42.json",
+      "sha256": "54a6809845f3ad8c75495322ac0ec7ad303212f9018f131d034d2c283bdce179"
+    },
+    {
+      "bytes": 278,
+      "path": "original-editor/sdk-architecture-43.json",
+      "sha256": "179d9feb49d8e28702ab7c5f1ceb7287e1150b861a2cbb42a220a5313b3806f2"
+    },
+    {
+      "bytes": 280,
+      "path": "original-editor/sdk-architecture-44.json",
+      "sha256": "de8af826cec032015f6c90e7dbab13a650fe3f7be7304ce705c42ba808f2be32"
+    },
+    {
+      "bytes": 337,
+      "path": "original-editor/sdk-architecture-5.json",
+      "sha256": "477ca64ab05d6e2039d721b4dfa758428f2c6def56281886bd1c2a3012092301"
+    },
+    {
+      "bytes": 337,
+      "path": "original-editor/sdk-architecture-6.json",
+      "sha256": "3e02933ad98fc3dfde3b79b8c8bd1fe701a9af86306ef7be83113e263e9c4eaa"
+    },
+    {
+      "bytes": 300,
+      "path": "original-editor/sdk-architecture-8.json",
+      "sha256": "703390e37ef3eaa93cb6fa0f8acefb14b0e57bedd76ac1e1029287c72cd3e53f"
+    },
+    {
+      "bytes": 302,
+      "path": "original-editor/sdk-architecture-9.json",
+      "sha256": "165b39e5637faa4d5433ad62a060e03bfc392b89bf3e438c11c9e3906bb150aa"
+    },
+    {
+      "bytes": 1133,
+      "path": "original-editor/sdk-header-0.json",
+      "sha256": "04223e3952d7733954733b2ec6c964d5dfc20ca6cd5f2ae1f3cc2a19ae74172f"
+    },
+    {
+      "bytes": 818,
+      "path": "original-editor/sdk-header-1.json",
+      "sha256": "87ff31d22205f164b4f72cab5d8f117a9af3a879099a56f852d2cfcb5dc169af"
+    },
+    {
+      "bytes": 1211,
+      "path": "original-editor/sdk-header-10.json",
+      "sha256": "f996b98b499c2e429a9317d2942acb1541f78acb9b90f1cbc12e3de32484d7fd"
+    },
+    {
+      "bytes": 1141,
+      "path": "original-editor/sdk-header-11.json",
+      "sha256": "9aa395d055ee2bfeae053e46a96fdc61927292a313469ca6e96506cdc6515288"
+    },
+    {
+      "bytes": 127875,
+      "path": "original-editor/sdk-header-12.json",
+      "sha256": "6ac02370002da3bbaad0677f36274eee862bf61a9a9e510e6dc01e8181238175"
+    },
+    {
+      "bytes": 790,
+      "path": "original-editor/sdk-header-13.json",
+      "sha256": "06d7dd2540d88702eb33a2932696a2dfd606aaee9f69c41fcc8dfe8e9fe2773b"
+    },
+    {
+      "bytes": 750,
+      "path": "original-editor/sdk-header-14.json",
+      "sha256": "c1bc95dc56aa570c0d3b9a18019186fde17b8d1698199df1082afd1b554fc47a"
+    },
+    {
+      "bytes": 684,
+      "path": "original-editor/sdk-header-15.json",
+      "sha256": "97aac02a7fb658ffa8821b1aec3b30480ff6c28c2f380a0b01af049957e1eb21"
+    },
+    {
+      "bytes": 784955,
+      "path": "original-editor/sdk-header-16.json",
+      "sha256": "79f8490b3ac2544a2897966974971cc56ab9c68d65434ad96467624133735237"
+    },
+    {
+      "bytes": 658,
+      "path": "original-editor/sdk-header-17.json",
+      "sha256": "3bc0bf636b71549b133af6f125d032d17cb7a22c543cb25c6084921b41e67439"
+    },
+    {
+      "bytes": 790,
+      "path": "original-editor/sdk-header-18.json",
+      "sha256": "6b74a823748813f1d24c4fc0a13eb1f95bc016cff3f64e2685f84ff4b531a117"
+    },
+    {
+      "bytes": 1093,
+      "path": "original-editor/sdk-header-19.json",
+      "sha256": "4c73a280282df19eb99eb0f030cdb48a58e0aa49e1f8e2bbe3099f8287784b25"
+    },
+    {
+      "bytes": 664,
+      "path": "original-editor/sdk-header-2.json",
+      "sha256": "c416c967e42ab4c6a1a7638934cb77b2340c659f2e8c8b7032d5948cc9fb15fa"
+    },
+    {
+      "bytes": 1199,
+      "path": "original-editor/sdk-header-20.json",
+      "sha256": "90ed1c2d8edf16db1d86ba5fdcaa20b368bafb2bb9eb8abccc0494792377f778"
+    },
+    {
+      "bytes": 716,
+      "path": "original-editor/sdk-header-21.json",
+      "sha256": "39b4d86a918542402c3d6a830f06d07d2b3fdfa0cfb5066a96f087ef122a7572"
+    },
+    {
+      "bytes": 812,
+      "path": "original-editor/sdk-header-22.json",
+      "sha256": "04bbefe364ae5c308e264e67e381c0bb71c502c40ab0f25b00d86e35afd11976"
+    },
+    {
+      "bytes": 746,
+      "path": "original-editor/sdk-header-23.json",
+      "sha256": "6bb5f9253763591846a6f1ac114dd1934cc3636b2fc857c000e2baf505b68cff"
+    },
+    {
+      "bytes": 734,
+      "path": "original-editor/sdk-header-24.json",
+      "sha256": "62bfed09080348f69e284299325815979da3569a043fd953a6e96557d5af9a59"
+    },
+    {
+      "bytes": 1109,
+      "path": "original-editor/sdk-header-25.json",
+      "sha256": "d093f9c91b4c80011591a3bdc20d8f4b48067934650ee2ae000c3bd73f806190"
+    },
+    {
+      "bytes": 1157,
+      "path": "original-editor/sdk-header-26.json",
+      "sha256": "363cf004d8a7e5947da739e439bc2919784d4130c16ca1311c4b1d1b0476b608"
+    },
+    {
+      "bytes": 1265,
+      "path": "original-editor/sdk-header-27.json",
+      "sha256": "2e02388b5732437056b1a76d4b032946cb0d907d13755c6705aec81247986f71"
+    },
+    {
+      "bytes": 672,
+      "path": "original-editor/sdk-header-28.json",
+      "sha256": "c2eab5825f239a04122a9080e69a0e14e3faf7b49ac0aba71027bed15f5bd475"
+    },
+    {
+      "bytes": 325127,
+      "path": "original-editor/sdk-header-29.json",
+      "sha256": "8447ce6b41b0760c88daf555aecedb05ce09edc957a46447206e20c8f33b0f89"
+    },
+    {
+      "bytes": 750,
+      "path": "original-editor/sdk-header-3.json",
+      "sha256": "3e2e3c72aff6fb4f4dd61f37830815d9c85f06142d9658973ee4ea4d8cca30f7"
+    },
+    {
+      "bytes": 652,
+      "path": "original-editor/sdk-header-30.json",
+      "sha256": "e1121ddc75d910df534378d8bd6f25f6cda265b9960be693f93e33a71b8d3c94"
+    },
+    {
+      "bytes": 700,
+      "path": "original-editor/sdk-header-31.json",
+      "sha256": "60c842ecee5941b45ee54024f71d3bb642ca5daabac8bcf016b1807212f87af7"
+    },
+    {
+      "bytes": 814,
+      "path": "original-editor/sdk-header-32.json",
+      "sha256": "fcf0a8560026b57a10c6d5a285ea0ed8c911ee75bb79eb9ba10e63be04b5fcaa"
+    },
+    {
+      "bytes": 1115,
+      "path": "original-editor/sdk-header-33.json",
+      "sha256": "7883593b1accff3d01ce4ed77501cc1624bc6666ef809c4647a5368208319c1b"
+    },
+    {
+      "bytes": 1087,
+      "path": "original-editor/sdk-header-34.json",
+      "sha256": "4c4b45852a204bc5900558f5fadfca0b075c7122f6726e230877a22d96887825"
+    },
+    {
+      "bytes": 1091,
+      "path": "original-editor/sdk-header-35.json",
+      "sha256": "b46244cb111164c132e82280be20f77010e0701ed1f0399b1322ee31112e10b3"
+    },
+    {
+      "bytes": 1121,
+      "path": "original-editor/sdk-header-36.json",
+      "sha256": "80a28f40a878ead5020046a2057b35f4b4442e66bba40dd2accbcdaa542c48ab"
+    },
+    {
+      "bytes": 1103,
+      "path": "original-editor/sdk-header-37.json",
+      "sha256": "9370310856db16145c7778d524f2c757c4d9e787bb35f8f4fb19aefba99b9cd6"
+    },
+    {
+      "bytes": 1175,
+      "path": "original-editor/sdk-header-38.json",
+      "sha256": "91c4219aef35f0c007d90d09072f4c9f990b390d2cb652181ced0d0e55e9ed75"
+    },
+    {
+      "bytes": 1133,
+      "path": "original-editor/sdk-header-39.json",
+      "sha256": "67f5b7be50a67d2c369d2668cb0bb070c0bca583fa35556eb19a0552306c3787"
+    },
+    {
+      "bytes": 780,
+      "path": "original-editor/sdk-header-4.json",
+      "sha256": "fd215c557b99d9c11d1f14042d215b398599bd2c055328c986500801f986d5e0"
+    },
+    {
+      "bytes": 1107,
+      "path": "original-editor/sdk-header-40.json",
+      "sha256": "3eb609491757df7a8cb696a9b84e6452a914283aa08760d1c9632a0aa63e33aa"
+    },
+    {
+      "bytes": 1111,
+      "path": "original-editor/sdk-header-41.json",
+      "sha256": "56f74cac905c6e4ba7d25731316238011c6df6b592018e6f3e90134649b8131f"
+    },
+    {
+      "bytes": 1107,
+      "path": "original-editor/sdk-header-42.json",
+      "sha256": "8d6c18ce8799763d6ffa96604ef89636cd8812683a26b629e707cbd8876a0869"
+    },
+    {
+      "bytes": 1091,
+      "path": "original-editor/sdk-header-43.json",
+      "sha256": "273abe323ff534324341207ee9221466efc2fe1233ef6d787fb5358f967ddef3"
+    },
+    {
+      "bytes": 1097,
+      "path": "original-editor/sdk-header-44.json",
+      "sha256": "d459ef493bf43de71412d2d47508413b9e39335171d649958cdf79b5032d4c16"
+    },
+    {
+      "bytes": 778,
+      "path": "original-editor/sdk-header-5.json",
+      "sha256": "394554dfeb07e424bfbbb3bf14bac004547724a4f9fb5dae7d334b14b763b410"
+    },
+    {
+      "bytes": 778,
+      "path": "original-editor/sdk-header-6.json",
+      "sha256": "b4ec4a29bb87dcd2b1154541d85be3f22799a99c739402f980127ea343f607ab"
+    },
+    {
+      "bytes": 3048,
+      "path": "original-editor/sdk-header-7.json",
+      "sha256": "d43ee7a96709cbfb4ea5cae01661973755f930e2fc5f324ddc0fa1643f0518f9"
+    },
+    {
+      "bytes": 1111,
+      "path": "original-editor/sdk-header-8.json",
+      "sha256": "906fbc06c8fa3bb54bf6a18dfda0fe1234b5253f630a6ec41828d886bd670c06"
+    },
+    {
+      "bytes": 1171,
+      "path": "original-editor/sdk-header-9.json",
+      "sha256": "7c1905fe9bb563ef0f9891a1d37ab4e791f52b947161236bc1f69d1d83c0d62f"
+    },
+    {
+      "bytes": 964,
+      "path": "original-editor/sdk-platform-0.json",
+      "sha256": "1f33c4a2058dd853822a4dc3d4c6fe282e2b16fd243859f163d71b23d90b6ca1"
+    },
+    {
+      "bytes": 776,
+      "path": "original-editor/sdk-platform-1.json",
+      "sha256": "1ba5b4ce0cbd34bc514864ec3146081d6e31631e38ad9deceac4644027984bb6"
+    },
+    {
+      "bytes": 1032,
+      "path": "original-editor/sdk-platform-10.json",
+      "sha256": "5cab5edb9f4ac13803928b78955ec0722355575eff5d3a5b71566f6f4abb191a"
+    },
+    {
+      "bytes": 1062,
+      "path": "original-editor/sdk-platform-11.json",
+      "sha256": "2a435f3923209b854a65e1527e1f62797653b453864529d034de382c7d555f09"
+    },
+    {
+      "bytes": 748,
+      "path": "original-editor/sdk-platform-13.json",
+      "sha256": "441f501f44563ceb193a7563270ae67faed493b157962edbeed7c907e4ad1fd0"
+    },
+    {
+      "bytes": 671,
+      "path": "original-editor/sdk-platform-14.json",
+      "sha256": "96534d1013742b122681109d96d3f421796fa934c5051a98291fb1c183ed3105"
+    },
+    {
+      "bytes": 656,
+      "path": "original-editor/sdk-platform-15.json",
+      "sha256": "ba20f00887f854414cc6d3dc4356633c7d67b96abbe8873aa0ecf300eb7d46f4"
+    },
+    {
+      "bytes": 616,
+      "path": "original-editor/sdk-platform-17.json",
+      "sha256": "6f5dbe5d69582291094a1b19b63846f9051413db52c26e83f9b7f8ab03a58065"
+    },
+    {
+      "bytes": 748,
+      "path": "original-editor/sdk-platform-18.json",
+      "sha256": "ee94c83e65b1f0a6cda9c53ea546b29e55942a3928a12c934c7add8cce263a77"
+    },
+    {
+      "bytes": 1016,
+      "path": "original-editor/sdk-platform-19.json",
+      "sha256": "7fd46f9b13f10332db3201d408258db6958a0cd4c812a89d174774cb718097af"
+    },
+    {
+      "bytes": 636,
+      "path": "original-editor/sdk-platform-2.json",
+      "sha256": "ba3905f3b58c97b795c2cee574e67553bf6a89a63579edb67df7f99f9a26d9ad"
+    },
+    {
+      "bytes": 1080,
+      "path": "original-editor/sdk-platform-20.json",
+      "sha256": "eb3a3fd6be5b02e1566dcdac334eaf5ea9a09d384dd1de9c6bee79004f7144c4"
+    },
+    {
+      "bytes": 630,
+      "path": "original-editor/sdk-platform-21.json",
+      "sha256": "b7018d84bd873dcc52ac27657aae677d2567c6117980d656fd84812f4b218a0a"
+    },
+    {
+      "bytes": 784,
+      "path": "original-editor/sdk-platform-22.json",
+      "sha256": "3dbaedb7a66cefc14606538b5efbf4b8abc2b31355f6b0420b5cddec7b9912e5"
+    },
+    {
+      "bytes": 704,
+      "path": "original-editor/sdk-platform-23.json",
+      "sha256": "9003a5d580ace2ec549c614fed985fd9cdc87a452ee43a49340e7f4dfa3736a8"
+    },
+    {
+      "bytes": 656,
+      "path": "original-editor/sdk-platform-24.json",
+      "sha256": "be162c9da9291ab36857de9500824297a079c70d5992afcbebed4fdf19303c7f"
+    },
+    {
+      "bytes": 982,
+      "path": "original-editor/sdk-platform-25.json",
+      "sha256": "8ab32c285953dab82a5eb8f0463103711510e508cc2ca5daa8a7d8c7f0ecfe69"
+    },
+    {
+      "bytes": 978,
+      "path": "original-editor/sdk-platform-26.json",
+      "sha256": "56d66389f7609ee00161502e081471297826441de814948998c0b979555ec68a"
+    },
+    {
+      "bytes": 1084,
+      "path": "original-editor/sdk-platform-27.json",
+      "sha256": "8b2199a9825ecdf7d60170b73be4e2a0ffa26270ac4e0b6fe9b1024f92039a76"
+    },
+    {
+      "bytes": 644,
+      "path": "original-editor/sdk-platform-28.json",
+      "sha256": "ecc4e9d48803a1a8d13c8ec7d3f09801d65e70ee26b6cb1e6c7b913c52355ac0"
+    },
+    {
+      "bytes": 675,
+      "path": "original-editor/sdk-platform-3.json",
+      "sha256": "bd39daf42e51cd1f65cd1f3cdd9ca09ac95ef71cfb832f204ae53a3a6d52eb94"
+    },
+    {
+      "bytes": 624,
+      "path": "original-editor/sdk-platform-30.json",
+      "sha256": "2ac63412fe4d35e497a3742905aeb79a4cbc5687502c24e4d420ea5781269e50"
+    },
+    {
+      "bytes": 672,
+      "path": "original-editor/sdk-platform-31.json",
+      "sha256": "f7876b4ff55208bbce940535da8189cd0748b3dafb2e25e8c26ebbc027392ce4"
+    },
+    {
+      "bytes": 772,
+      "path": "original-editor/sdk-platform-32.json",
+      "sha256": "9caca18c8ee4c43c55641669f28a75d29ed4e9354e997b9fad0921af29110df3"
+    },
+    {
+      "bytes": 1006,
+      "path": "original-editor/sdk-platform-33.json",
+      "sha256": "0abeea1dd3b5a6b4950582dba581b4cee2f9dfe81058e167a27979343e525707"
+    },
+    {
+      "bytes": 1006,
+      "path": "original-editor/sdk-platform-34.json",
+      "sha256": "edfe20b012e306273d1a1fc98f1aa1e2843bf295f6934885b6686a6dad97319e"
+    },
+    {
+      "bytes": 964,
+      "path": "original-editor/sdk-platform-35.json",
+      "sha256": "79713267e9dbefaa055e9a566d57b617c09fdf0c715541c5f2ab4a6bba91fe76"
+    },
+    {
+      "bytes": 994,
+      "path": "original-editor/sdk-platform-36.json",
+      "sha256": "e01550d6974fbe3f959dc13aea85c5b864f2b71ca799ea4a5c0c81436629a3ad"
+    },
+    {
+      "bytes": 976,
+      "path": "original-editor/sdk-platform-37.json",
+      "sha256": "2c167d6ba43eb45dcabcafa54874072597af6dabb79f967c36f6fb07eccce835"
+    },
+    {
+      "bytes": 994,
+      "path": "original-editor/sdk-platform-38.json",
+      "sha256": "1956801916361d8a2921a5abfe63c69f5b59e7fe1a729588fb2251c844e26664"
+    },
+    {
+      "bytes": 1006,
+      "path": "original-editor/sdk-platform-39.json",
+      "sha256": "1efcf49e158f1df25d1beb4e5700046131e826fc8bbebde3be0f075c8fb3ac31"
+    },
+    {
+      "bytes": 752,
+      "path": "original-editor/sdk-platform-4.json",
+      "sha256": "796ebe2efd1e00c00155a0eb3c59c7d25ad454047788a036e4b252b2d3359a46"
+    },
+    {
+      "bytes": 988,
+      "path": "original-editor/sdk-platform-40.json",
+      "sha256": "d7dc55c9a6a9dbbc6ec293be5491c9a1fbfb2baa4ed65ebdf6ef73ed58c5ecbd"
+    },
+    {
+      "bytes": 980,
+      "path": "original-editor/sdk-platform-41.json",
+      "sha256": "b023342b3657b6a0093f91366c5e115964118b97cca9a52133cba465431ae349"
+    },
+    {
+      "bytes": 988,
+      "path": "original-editor/sdk-platform-42.json",
+      "sha256": "03223efd3a905311159d5472e4ce14a4ea95550cb09e44703efa954384cae41f"
+    },
+    {
+      "bytes": 964,
+      "path": "original-editor/sdk-platform-43.json",
+      "sha256": "0bf6d95d2d506c944d71fc5b9a5256c6a3d2eda58746d42c6aae39be1e628d6e"
+    },
+    {
+      "bytes": 970,
+      "path": "original-editor/sdk-platform-44.json",
+      "sha256": "3e41bab2bbf203d8f7c219c8d390ee7a870bd9631d03b94327a466784c89bf35"
+    },
+    {
+      "bytes": 736,
+      "path": "original-editor/sdk-platform-5.json",
+      "sha256": "afb40307ae7ef0044742789132eca59fe9bf2c57121aac93877e4b194bfa11ff"
+    },
+    {
+      "bytes": 736,
+      "path": "original-editor/sdk-platform-6.json",
+      "sha256": "4a7efb64f8e11f75913016f7ea18af37eca652ec09415cfde41c6feb2a0dfd2a"
+    },
+    {
+      "bytes": 1032,
+      "path": "original-editor/sdk-platform-8.json",
+      "sha256": "569ca1d11eb994035ed10ce0f14df5172bbf5d9f92ef72cc384ef10d9f912fb6"
+    },
+    {
+      "bytes": 1038,
+      "path": "original-editor/sdk-platform-9.json",
+      "sha256": "e19abade01148d279fbd30961e5993792912ffc12277c0972e4fbc499f6bbd93"
+    },
+    {
+      "bytes": 292,
+      "path": "original-editor/sdk-signature-0.json",
+      "sha256": "b7c9bd987c3247b84e1698ebae1df4b082a68c1d678287c33a63a64b3b2072d3"
+    },
+    {
+      "bytes": 325,
+      "path": "original-editor/sdk-signature-1.json",
+      "sha256": "d1eff9396521d77c0b150ee403cdbe1a547907a92893360a1da40809a1489477"
+    },
+    {
+      "bytes": 293,
+      "path": "original-editor/sdk-signature-10.json",
+      "sha256": "a0854873c23e7a7696ec07ecddb16d921c26e307082ca2e4bcbd6bcd97f7bb0c"
+    },
+    {
+      "bytes": 298,
+      "path": "original-editor/sdk-signature-11.json",
+      "sha256": "f6aa2a34f44a9b6a529f09c8167f4e8d51d69d2b631c0eaef2e848eb2a6c719f"
+    },
+    {
+      "bytes": 318,
+      "path": "original-editor/sdk-signature-13.json",
+      "sha256": "84e9ff714c2f1f998c0f846815fe1d2cde241ed3a60a77a85d8146e80d928f4c"
+    },
+    {
+      "bytes": 299,
+      "path": "original-editor/sdk-signature-14.json",
+      "sha256": "7bb8a8cb77fb94b119db8632f5a53be22f7c55bba94ad5cfa233ca709840596b"
+    },
+    {
+      "bytes": 295,
+      "path": "original-editor/sdk-signature-15.json",
+      "sha256": "1e1c72a8d9a89cc2044bea295e81c7e7f41c29ebebc62dcd2e7492ef72ae2f3f"
+    },
+    {
+      "bytes": 285,
+      "path": "original-editor/sdk-signature-17.json",
+      "sha256": "078f8713b18141a3e916e122bb27c3c02c28967dca49bc2f20b1658afb930782"
+    },
+    {
+      "bytes": 318,
+      "path": "original-editor/sdk-signature-18.json",
+      "sha256": "d902377d1a8ba5007eb58e1b1c4a4591b433f6bf041993443e2cbc701470d033"
+    },
+    {
+      "bytes": 290,
+      "path": "original-editor/sdk-signature-19.json",
+      "sha256": "4b436861e42a5ebb9634bf9ff5c7613d222936328f8c680fdc1ec90e5430c9a2"
+    },
+    {
+      "bytes": 290,
+      "path": "original-editor/sdk-signature-2.json",
+      "sha256": "8557a649a577e7388c3616f7b64d6201841c0fc233a97b0f1f4e7d96639c75d7"
+    },
+    {
+      "bytes": 291,
+      "path": "original-editor/sdk-signature-20.json",
+      "sha256": "f782a60b773ead1edeb9daa86da41d2034f7b232350056661d485770aac76b0e"
+    },
+    {
+      "bytes": 289,
+      "path": "original-editor/sdk-signature-21.json",
+      "sha256": "d405bb0e849b0f775aa6f8f1b16c4ad5e2660f635e54a70b2195d65888ddbfd7"
+    },
+    {
+      "bytes": 327,
+      "path": "original-editor/sdk-signature-22.json",
+      "sha256": "259cb36962acbbc1e49c6753656586cc6e60b0c8fa73a34560c290a7a76df2a0"
+    },
+    {
+      "bytes": 307,
+      "path": "original-editor/sdk-signature-23.json",
+      "sha256": "3666af4631132bbc900118a967f9b3c4b89cad77f14c4f6cbba5299eec0d1ec5"
+    },
+    {
+      "bytes": 295,
+      "path": "original-editor/sdk-signature-24.json",
+      "sha256": "4d58305ae8f5d61a0c9b578771d233c5baabb01393631e62ebbc322fff320e5d"
+    },
+    {
+      "bytes": 285,
+      "path": "original-editor/sdk-signature-25.json",
+      "sha256": "073d8d1ee0487a8959c05c387ff19768a1d97ebfbaa653922f46263fe511bfad"
+    },
+    {
+      "bytes": 284,
+      "path": "original-editor/sdk-signature-26.json",
+      "sha256": "966be7908f8fba8f736004954012d3cfea8506951a1e1c82a9da029fe779c38a"
+    },
+    {
+      "bytes": 302,
+      "path": "original-editor/sdk-signature-27.json",
+      "sha256": "ddfb652b39a20bdb1b7620cbb2a182fc9e4c00f4f4f7026447cebbd95665691e"
+    },
+    {
+      "bytes": 292,
+      "path": "original-editor/sdk-signature-28.json",
+      "sha256": "30b99b5b38d4427f126c6b2fafb1bf60beeb309ded53ef0259effc0a9dbe6188"
+    },
+    {
+      "bytes": 300,
+      "path": "original-editor/sdk-signature-3.json",
+      "sha256": "5261e90105e091cd9de973caef95261639fe4c9966bd175724dbbee88ea682f9"
+    },
+    {
+      "bytes": 287,
+      "path": "original-editor/sdk-signature-30.json",
+      "sha256": "2c7fe406c81447d5fa38b5758266d0a8ff4c93f0f99c7e755903433821cf813b"
+    },
+    {
+      "bytes": 299,
+      "path": "original-editor/sdk-signature-31.json",
+      "sha256": "e281422b0ecc31ff0d96b95b5c4fd2dc1f239e63d3626382787bbf4763e0ca65"
+    },
+    {
+      "bytes": 324,
+      "path": "original-editor/sdk-signature-32.json",
+      "sha256": "efbab9e65fa138d3be611fb88a6acc250e4367f3f291704688ebf1a84b934fcd"
+    },
+    {
+      "bytes": 289,
+      "path": "original-editor/sdk-signature-33.json",
+      "sha256": "f2d111009004b7a5f16d2d13cceff4f4bbde995d83ac408c5b46a038b2d0f183"
+    },
+    {
+      "bytes": 289,
+      "path": "original-editor/sdk-signature-34.json",
+      "sha256": "2a1491585ee6feb382c81e03320d5910e9b8fc7453a46f1f96824228acfae2a3"
+    },
+    {
+      "bytes": 282,
+      "path": "original-editor/sdk-signature-35.json",
+      "sha256": "f61e46cae219994c22afedc493e5202769a4ed8b32272b5aea8fcb1e7c739dff"
+    },
+    {
+      "bytes": 287,
+      "path": "original-editor/sdk-signature-36.json",
+      "sha256": "ea92458aab4f5febeb3b1112d2d0d42daee73ec680bff725583dac1f38e0b8ae"
+    },
+    {
+      "bytes": 284,
+      "path": "original-editor/sdk-signature-37.json",
+      "sha256": "ec084cd1de2166bd7fd87256a798e1c9f0262597f8fbb03a99492573299485ac"
+    },
+    {
+      "bytes": 287,
+      "path": "original-editor/sdk-signature-38.json",
+      "sha256": "cfe02454b19d1edbe25eb88ad5f1a6e4000c3f8f041d55d4fd6f41372d51c025"
+    },
+    {
+      "bytes": 289,
+      "path": "original-editor/sdk-signature-39.json",
+      "sha256": "277d94b04c328b187d32397b667f09463901406d7a598bf5c350bbf017cee0c3"
+    },
+    {
+      "bytes": 319,
+      "path": "original-editor/sdk-signature-4.json",
+      "sha256": "befe4592a34de95eea8661ba6e38e6b2dbdcab298b6636bfbcbe21a91dab86ab"
+    },
+    {
+      "bytes": 286,
+      "path": "original-editor/sdk-signature-40.json",
+      "sha256": "924adeef590106661a2e817109399076a37393ce9f36256c771f6606718d8fbb"
+    },
+    {
+      "bytes": 284,
+      "path": "original-editor/sdk-signature-41.json",
+      "sha256": "cb016c7e0ddbe5ec6197d9cab5149d843ea40f0a04cd391df562eb6d16b431c3"
+    },
+    {
+      "bytes": 286,
+      "path": "original-editor/sdk-signature-42.json",
+      "sha256": "6184b472726d817620bdac8b679b6ba3f18720182fa3b13a7f988a0880ea1cc1"
+    },
+    {
+      "bytes": 282,
+      "path": "original-editor/sdk-signature-43.json",
+      "sha256": "b670e5d1d21a6d83f916bc7dd7a9175643277be0da0d94242da34d9a5d7262ab"
+    },
+    {
+      "bytes": 283,
+      "path": "original-editor/sdk-signature-44.json",
+      "sha256": "7de618f09d6d4948a4840209ca6c073a078f4e7f76713fa9712b5458899bd86c"
+    },
+    {
+      "bytes": 315,
+      "path": "original-editor/sdk-signature-5.json",
+      "sha256": "25e22a369f3e5e9a430e26bc8828a940df6b69c4836c44542472cdd666a13a13"
+    },
+    {
+      "bytes": 315,
+      "path": "original-editor/sdk-signature-6.json",
+      "sha256": "9b08851c8f62d7022f8b6fe4514473b7cad9feae41fab9e1e1d1713c244556bc"
+    },
+    {
+      "bytes": 293,
+      "path": "original-editor/sdk-signature-8.json",
+      "sha256": "1d9f1fa2958dde4cc1c9630c03fa635079ab348938f74d3005f17d4285e2f74e"
+    },
+    {
+      "bytes": 294,
+      "path": "original-editor/sdk-signature-9.json",
+      "sha256": "8232a129589b3beb756aeb1d0bd83cb37eef2a64bdf0a26cf1f8bebcfef7c6d8"
+    },
+    {
+      "bytes": 304,
+      "path": "otzaria_search_engine.h.log",
+      "sha256": "38f21cda4a8ae9b858d97ee4012b931061ef627a60acfd2674a816b8548959df"
+    },
+    {
+      "bytes": 97314,
+      "path": "package-alternates-relocation.json",
+      "sha256": "02dcdbf622f94f0594da8b4c4c4bcad4de763f52bcf2c971bbb72edd65189548"
+    },
+    {
+      "bytes": 989,
+      "path": "pinned-sharp-inputs.log",
+      "sha256": "ade61e9d674b32bc2deb305a1e85e545763f68f44f726558dfe2708a64eaf3ad"
+    },
+    {
+      "bytes": 32473,
+      "path": "pod-install.log",
+      "sha256": "b45327dbb5ac05d14e32e4c7ec933600c7d44d08fdce3901f20bd8c9e7360dbc"
+    },
+    {
+      "bytes": 877,
+      "path": "privacy-dependency-inputs/33b0e074f273f588a64ba5632909c6a8cf1f16db8e4cd84c6978bd222dfd65bd.xcprivacy",
+      "sha256": "33b0e074f273f588a64ba5632909c6a8cf1f16db8e4cd84c6978bd222dfd65bd"
+    },
+    {
+      "bytes": 855,
+      "path": "privacy-dependency-inputs/5b7fe979423dede3e08afc29a42f00f6086275dc548a84c29774235863eed3ef.xcprivacy",
+      "sha256": "5b7fe979423dede3e08afc29a42f00f6086275dc548a84c29774235863eed3ef"
+    },
+    {
+      "bytes": 1482,
+      "path": "privacy-dependency-inputs/b9c360b5bb58ddb18eab5282ea4c8145e1f7ad0de14563916ab9a5a420fe4f38.xcprivacy",
+      "sha256": "b9c360b5bb58ddb18eab5282ea4c8145e1f7ad0de14563916ab9a5a420fe4f38"
+    },
+    {
+      "bytes": 776,
+      "path": "privacy-dependency-inputs/d3559c988dff940d4f758f37a0ba1863208304e33ab0b97c0e3dd5d3762f5f1d.xcprivacy",
+      "sha256": "d3559c988dff940d4f758f37a0ba1863208304e33ab0b97c0e3dd5d3762f5f1d"
+    },
+    {
+      "bytes": 1233,
+      "path": "privacy-dependency-inputs/f81b5cf8f043662712eca9e9785767264cf190025fe7bdb49777296c068de53c.xcprivacy",
+      "sha256": "f81b5cf8f043662712eca9e9785767264cf190025fe7bdb49777296c068de53c"
+    },
+    {
+      "bytes": 1386,
+      "path": "privacy-generated.xcprivacy",
+      "sha256": "e6946e8876416f5a802dcad79e6c629416788175e0fa078d46accfdc73752fc5"
+    },
+    {
+      "bytes": 1132,
+      "path": "privacy-original.xcprivacy",
+      "sha256": "39380ce07cfe093fee32ef7d99c7d1cf86d3565b8fe860ecb0f8497c23c585a1"
+    },
+    {
+      "bytes": 0,
+      "path": "react-source-checkout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 11917,
+      "path": "resolve-packages.log",
+      "sha256": "2c24dedd9a8f0679d11722c55fd405fe6884355b8c0694fe4387faff86e12e51"
+    },
+    {
+      "bytes": 12856,
+      "path": "resolved-Package.resolved",
+      "sha256": "4e8de5a5d0b45093904d0062cffbba6d72319caf61f37720e5bd2a235c7d2cd3"
+    },
+    {
+      "bytes": 102488,
+      "path": "resolved-Podfile.lock",
+      "sha256": "cb3e5fb1553a2f80eb62d5be5826c2fd2b7e450cb6f649e68c0a67312870e12f"
+    },
+    {
+      "bytes": 17216548,
+      "path": "result.json",
+      "sha256": "ed91d35b929c54a40a261eba2d00d248efc3c3aef5be8bb41b0dd848cd19ff9c"
+    },
+    {
+      "bytes": 151,
+      "path": "target-membership.log",
+      "sha256": "8ae988ed59ab85194f69749b8ac079f2254ea613c4f6df7624865d6379c771c8"
+    },
+    {
+      "bytes": 12856,
+      "path": "workspace-Package.resolved",
+      "sha256": "4e8de5a5d0b45093904d0062cffbba6d72319caf61f37720e5bd2a235c7d2cd3"
+    }
+  ],
+  "failed_hq_original_path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/hq-stage2",
+  "failed_hq_retained_path": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/failed-original-hq02",
+  "generated_inputs": [
+    {
+      "bytes": 1094404,
+      "path": "Maktabah.xcodeproj/project.pbxproj",
+      "retained_path": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/generated-inputs/Maktabah.xcodeproj/project.pbxproj",
+      "sha256": "1aec49068c1d618bf8b9d0f223f318dcdb1d52e26c3d35c92513fd6c87755648",
+      "symlink": null,
+      "tracked": true
+    },
+    {
+      "bytes": 1386,
+      "path": "Source/PrivacyInfo.xcprivacy",
+      "retained_path": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/generated-inputs/Source/PrivacyInfo.xcprivacy",
+      "sha256": "e6946e8876416f5a802dcad79e6c629416788175e0fa078d46accfdc73752fc5",
+      "symlink": null,
+      "tracked": true
+    },
+    {
+      "bytes": 38,
+      "path": ".xcode.env",
+      "retained_path": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/generated-inputs/.xcode.env",
+      "sha256": "d443202aa7349816e4d827d25a8c749e4ce610784f26a5c08002531f24ca5dbb",
+      "symlink": null,
+      "tracked": false
+    },
+    {
+      "bytes": 67,
+      "path": ".xcode.env.local",
+      "retained_path": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/generated-inputs/.xcode.env.local",
+      "sha256": "26fd23788fe945f37e21735e827bf6150b3b90eb7de47deae9cf2beea5889dec",
+      "symlink": null,
+      "tracked": false
+    },
+    {
+      "bytes": 862,
+      "path": "GoogleService-Info.plist",
+      "retained_path": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/generated-inputs/GoogleService-Info.plist",
+      "sha256": "98dd977e4800839e64ded633dd03f310ee48ce1f3332df2d3fb13e0cbd4f6924",
+      "symlink": null,
+      "tracked": false
+    },
+    {
+      "bytes": 226,
+      "path": "Maktabah.xcworkspace/contents.xcworkspacedata",
+      "retained_path": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/generated-inputs/Maktabah.xcworkspace/contents.xcworkspacedata",
+      "sha256": "d27bfdb7fb6d0dc873c287f7c4b84c161de200fec99b9a0fb11eec850896eb3f",
+      "symlink": null,
+      "tracked": false
+    },
+    {
+      "bytes": 12856,
+      "path": "Maktabah.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "retained_path": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/generated-inputs/Maktabah.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "sha256": "4e8de5a5d0b45093904d0062cffbba6d72319caf61f37720e5bd2a235c7d2cd3",
+      "symlink": null,
+      "tracked": false
+    },
+    {
+      "bytes": 102488,
+      "path": "Podfile.lock",
+      "retained_path": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/generated-inputs/Podfile.lock",
+      "sha256": "cb3e5fb1553a2f80eb62d5be5826c2fd2b7e450cb6f649e68c0a67312870e12f",
+      "symlink": null,
+      "tracked": false
+    },
+    {
+      "bytes": 109,
+      "path": "app.json",
+      "retained_path": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/generated-inputs/app.json",
+      "sha256": null,
+      "symlink": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/SefariaMobile/Upstream/app.json",
+      "tracked": false
+    },
+    {
+      "bytes": 116,
+      "path": "babel.config.js",
+      "retained_path": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/generated-inputs/babel.config.js",
+      "sha256": null,
+      "symlink": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/SefariaMobile/Upstream/babel.config.js",
+      "tracked": false
+    },
+    {
+      "bytes": 116,
+      "path": "metro.config.js",
+      "retained_path": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/generated-inputs/metro.config.js",
+      "sha256": null,
+      "symlink": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/SefariaMobile/Upstream/metro.config.js",
+      "tracked": false
+    },
+    {
+      "bytes": 113,
+      "path": "node_modules",
+      "retained_path": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/generated-inputs/node_modules",
+      "sha256": null,
+      "symlink": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/SefariaMobile/Upstream/node_modules",
+      "tracked": false
+    },
+    {
+      "bytes": 113,
+      "path": "package.json",
+      "retained_path": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/generated-inputs/package.json",
+      "sha256": null,
+      "symlink": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/SefariaMobile/Upstream/package.json",
+      "tracked": false
+    }
+  ],
+  "head": "68023ff89f642094c0a8f0391b28a67bb99564f8",
+  "no_deletion": true
+}

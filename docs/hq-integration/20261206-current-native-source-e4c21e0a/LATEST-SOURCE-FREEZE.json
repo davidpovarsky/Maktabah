@@ -1,0 +1,11 @@
+{
+  "base": "ee5287224ab17190c5821ae968d287ca3f5d8283",
+  "native_runtime_acceptance": false,
+  "product_delta": [
+    "Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift"
+  ],
+  "root_authorized_merge": true,
+  "source": "2c6baa7f7fb20444ff4ebc9b6383f6f30e6b6445",
+  "study_component": "ca9d177751bc1f40b4b3cdd1c83a7cce92939df0",
+  "study_file_sha256": "800c9b6acd26eeb07b602b62d009ec48355da0725c7fb5b153e0900bbbbc3848"
+}

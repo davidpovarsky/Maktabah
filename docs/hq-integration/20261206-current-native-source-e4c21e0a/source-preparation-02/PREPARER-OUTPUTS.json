@@ -1,0 +1,46 @@
+{
+  "files": [
+    {
+      "bytes": 813972,
+      "path": "Scripts/CI/final-integration-source.inputs.json",
+      "sha256": "77a8c7ae9302e9dfecbd48e9d3df485082ec753fc56c84b9f088ea7ae74766d3"
+    },
+    {
+      "bytes": 5359,
+      "path": "Scripts/CI/hq-stage2-focused-apple.inputs.json",
+      "sha256": "5c73eb852e87e36d265a98639187681f46cfdb7e6108e4d8acd242d10e5a7c07"
+    },
+    {
+      "bytes": 44461,
+      "path": "Scripts/CI/hq-stage2-otzaria-test-additions.json",
+      "sha256": "b6f5044658904089d9ec8dc8bf0c1b9ba7ca56d3516d6f3f496ba4e7d1b51bac"
+    },
+    {
+      "bytes": 34516,
+      "path": "Scripts/CI/reader-full-v32-ui-observation.inputs.json",
+      "sha256": "5958c55b551ea3b71996a0a2e5860b9d92ccff150e160548434dc9e2413a8950"
+    },
+    {
+      "bytes": 38962,
+      "path": "Scripts/CI/reader-full-v40-ui-observation.inputs.json",
+      "sha256": "490d6b73f1002b407c3cb29b061a15786ca61af7e0ad4c475a75c44d0d3f8fbe"
+    },
+    {
+      "bytes": 18860,
+      "path": "Tests/HQ/system-integration/release/phase-source/r5-prepared.json",
+      "sha256": "1cbb225d84b1aa01be38342b66d9b36930b2f3b83320f33d9d4a38b094046340"
+    }
+  ],
+  "native_build": false,
+  "review_sha256": "8a4cc88b75fc39c8fe313248df37d683188a2c12bb22ab1ebea2f73047b2035c",
+  "source": "2c6baa7f7fb20444ff4ebc9b6383f6f30e6b6445",
+  "status": [
+    " M Scripts/CI/final-integration-source.inputs.json",
+    " M Scripts/CI/hq-stage2-focused-apple.inputs.json",
+    " M Scripts/CI/hq-stage2-otzaria-test-additions.json",
+    " M Scripts/CI/reader-full-v32-ui-observation.inputs.json",
+    " M Scripts/CI/reader-full-v40-ui-observation.inputs.json",
+    " M Tests/HQ/system-integration/release/phase-source/r5-prepared.json",
+    " M Vendor/HanlinSDK"
+  ]
+}

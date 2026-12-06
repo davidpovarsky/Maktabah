@@ -1,0 +1,11 @@
+{
+  "status": "FAILED",
+  "scope": "SIMULATOR_BUILD_FOR_REAL_UI",
+  "device": "NOT_RUN",
+  "runtime": "NOT_RUN",
+  "no_fixture_or_app_model_mocks": true,
+  "signing": "SIMULATOR_AD_HOC_ONLY",
+  "archive": false,
+  "distribution": false,
+  "error": "Installed local framework is stale or substituted"
+}

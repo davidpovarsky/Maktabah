@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/source-preparation-01/prepare-current-source.py", line 70, in <module>
+    require(exit_code==0,'Original source preparer failed; see retained log')
+  File "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/source-preparation-01/prepare-current-source.py", line 10, in require
+    if not v:raise RuntimeError(msg)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Original source preparer failed; see retained log

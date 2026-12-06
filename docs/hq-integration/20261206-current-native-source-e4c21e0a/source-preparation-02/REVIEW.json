@@ -1,0 +1,324 @@
+{
+  "application_source_sha": "2c6baa7f7fb20444ff4ebc9b6383f6f30e6b6445",
+  "application_trees": {
+    "Maktabah-iOSUITests": "ccc38a5eb677a17f2f945ea2e24db48acc39428e",
+    "Maktabah.xcodeproj": "5c2b8aaf884b1b4baa4285e1f8bf76e5fe0ad415",
+    "Source": "255cc283040c371d919348710730645ffbd40504",
+    "Vendor": "f28381a0ce1cd7bd84b78c675ce56c1b48ba2e53"
+  },
+  "build_input_updates": {},
+  "native_test_tree": "bb8420e67326bad074ed81c3b68e58322a13f976",
+  "new_components": {
+    "resume_20261206_04eb8a7d1799": "04eb8a7d1799236ccd5e3316e537c4c7cc4f32af",
+    "resume_20261206_3e01b81cf8d5": "3e01b81cf8d5af979d1b6999ec43753304788c68",
+    "resume_20261206_482aa198780c": "482aa198780c4c98e5e9c7eb228cb84391c6b6c0",
+    "resume_20261206_58ef0c935245": "58ef0c935245e096c6476231b2ac18944f72eb0f",
+    "resume_20261206_7d89b2c26e49": "7d89b2c26e499dcd6cb498fee10607de85826aed",
+    "resume_20261206_968a7b987929": "968a7b987929b76a876df5b0ed5c59f2737de557",
+    "resume_20261206_b6d7e15e6e59": "b6d7e15e6e594a9502c04f3cb76c198fc0949249",
+    "resume_20261206_b87628ddbfac": "b87628ddbfacf89e2efa38df3621a5105b460e39",
+    "resume_20261206_b8e7daf60dbf": "b8e7daf60dbf54bc620ca948316f1d64b7c05531",
+    "resume_20261206_ca9d177751bc": "ca9d177751bc1f40b4b3cdd1c83a7cce92939df0",
+    "resume_20261206_cad204c273a0": "cad204c273a0b52f948efac8ac9145da8308d830",
+    "resume_20261206_daa5d4cba5ef": "daa5d4cba5ef993d005b572252cb6f053c22c259"
+  },
+  "phase": "R5",
+  "previous_manifest_sha256": "3dfa0261f76e679815ba373a762c9b9807e1a90145c2aa5faf69c2db2be84fab",
+  "profile_input_additions": [
+    "Scripts/CI/final_integration_source.py",
+    "Scripts/CI/reviewed_system_vendor.py",
+    "Scripts/CI/reviewed-system-vendor.inputs.json",
+    "Scripts/CI/reviewed_integration_release_vendor.py",
+    "Scripts/CI/reviewed-integration-release-vendor.inputs.json",
+    "Scripts/CI/reviewed_composed_notebook_vendor.py",
+    "Scripts/CI/reviewed-composed-hanlin99-vendor.inputs.json",
+    "Scripts/CI/reviewed-composed-notebook-vendor.inputs.json",
+    "Scripts/CI/reviewed-notebook-editor.inputs.json",
+    "Scripts/CI/hanlin_application_source.py",
+    "Scripts/CI/hanlin-application-source.inputs.json",
+    ".gitignore",
+    "docs/hq-integration/notebook-sdk-intake-20261203/INTAKE.json",
+    "Scripts/CI/reviewed_selected15_vendor.py",
+    "Scripts/CI/reviewed-selected15-vendor.inputs.json",
+    "Scripts/CI/hanlin-application-sdk15.inputs.json",
+    "Scripts/CI/runtime27_hanlin_source.py",
+    "Scripts/CI/original_editor_hanlin_application_source.py",
+    "Scripts/CI/local_engine_artifacts.py",
+    "Scripts/CI/reviewed-local-engine-artifacts.inputs.json",
+    "docs/hq-integration/20261205-original-engine-reuse/producers/otz/ARCHIVE-MANIFEST.json",
+    "docs/hq-integration/20261205-original-engine-reuse/producers/otz/FRAMEWORK.json",
+    "docs/hq-integration/20261205-original-engine-reuse/producers/otz/INPUTS.json",
+    "docs/hq-integration/20261205-original-engine-reuse/producers/otz/STATUS.json",
+    "docs/hq-integration/20261205-original-engine-reuse/producers/otz/native-occurrence-tests.log",
+    "docs/hq-integration/20261205-original-engine-reuse/producers/otz/original-framework-verify.log",
+    "docs/hq-integration/20261205-original-engine-reuse/producers/otz/original-xcframework.log",
+    "docs/hq-integration/20261205-original-engine-reuse/producers/zayit/artifact-manifest.json",
+    "docs/hq-integration/20261205-original-engine-reuse/producers/zayit/original-ios-xcframework-r3.log",
+    "docs/hq-integration/20261205-original-engine-reuse/producers/zayit/original-swift-native-r2.log",
+    "docs/hq-integration/20261205-original-engine-reuse/producers/zayit/rust-component-tests.log",
+    "docs/hq-integration/20261205-original-engine-reuse/producers/zayit/verify-xcframework-r3.log",
+    "Scripts/CI/runtime27.py",
+    "Scripts/CI/runtime27-release.py",
+    "Scripts/CI/runtime27-release-manifest.json",
+    "Scripts/CI/runtime27_release_handoff.py",
+    "Scripts/CI/verify-runtime27-release-gate.py",
+    "Scripts/CI/runtime27-hosted-source-inputs.py",
+    "Scripts/CI/run-faithful-ipad-matrix.py",
+    "Scripts/CI/run-faithful-production-release.py",
+    "Scripts/CI/verify-hosted-native-xctest.py",
+    "Scripts/CI/test-runtime27-local-release.py",
+    "Scripts/CI/prepare-local-original-editor-input.py",
+    "Scripts/CI/original_editor_local_admission.py",
+    "Scripts/CI/original_editor_production_admission.py",
+    "Scripts/CI/original-editor-application50b-debug03.inputs.json",
+    "Scripts/CI/original_editor_application_ownership.py",
+    "Scripts/CI/local-application-sdk-ownership-review-f34d0ffe.json",
+    "Scripts/CI/prepared_native_host_source.py",
+    "docs/hq-integration/20261205-local-runtime27-release/CLI-CONTROLS.json",
+    "docs/hq-integration/20261205-local-runtime27-release/HANDOFF.md",
+    "docs/hq-integration/20261205-local-runtime27-release/SOURCE-INPUTS.json",
+    "docs/hq-integration/20261205-local-runtime27-release/VALIDATION.json",
+    "docs/hq-integration/20261205-local-runtime27-release/local-controls.log",
+    "docs/hq-integration/20261205-local-runtime27-release/original-handoff-controls.log",
+    "docs/hq-integration/20261205-owner-source-provenance/ADDED-PATH-ORIGINS.json",
+    "docs/hq-integration/20261205-owner-source-provenance/EVIDENCE-MANIFEST.json",
+    "docs/hq-integration/20261205-owner-source-provenance/HANDOFF.md",
+    "docs/hq-integration/20261205-owner-source-provenance/INPUTS.json",
+    "docs/hq-integration/20261205-owner-source-provenance/PACKET.json",
+    "docs/hq-integration/20261205-owner-source-provenance/PROTECTED-SCOPE-LEDGER.json",
+    "docs/hq-integration/20261205-owner-source-provenance/RAW-EVIDENCE.tar.gz",
+    "docs/hq-integration/20261205-owner-source-provenance/SCOPE.md",
+    "docs/hq-integration/20261205-owner-source-provenance/STATUS.json",
+    "docs/hq-integration/20261205-r5-host-sdk/EXACT-DELTA.patch.gz",
+    "docs/hq-integration/20261205-r5-host-sdk/HANDOFF.md",
+    "docs/hq-integration/20261205-r5-host-sdk/ORIGINAL-PRECEDENT.patch.gz",
+    "docs/hq-integration/20261205-r5-host-sdk/VALIDATION.json",
+    "docs/hq-integration/20261205-r5-v40-release/EXACT-DELTA.patch",
+    "docs/hq-integration/20261205-r5-v40-release/HANDOFF.md",
+    "docs/hq-integration/20261205-r5-v40-release/OFFICIAL-RELEASES.json",
+    "docs/hq-integration/20261205-r5-v40-release/SOURCE-INPUTS.json",
+    "docs/hq-integration/20261205-r5-v40-release/VALIDATION.json",
+    "docs/hq-integration/20261205-sdk15-published-intake/ARCHIVE-ENTRY-COMPARISON.json",
+    "docs/hq-integration/20261205-sdk15-published-intake/ARCHIVE-SEMANTIC-ADDENDUM.json",
+    "docs/hq-integration/20261205-sdk15-published-intake/CANONICAL-SDK-RESULT.json",
+    "docs/hq-integration/20261205-sdk15-published-intake/CHECK-RESULT.json",
+    "docs/hq-integration/20261205-sdk15-published-intake/GENERATOR-RESULT.json",
+    "docs/hq-integration/20261205-sdk15-published-intake/GRAPH-RESULT.json",
+    "docs/hq-integration/20261205-sdk15-published-intake/INSTALL-INVENTORY.json",
+    "docs/hq-integration/20261205-sdk15-published-intake/INSTALL-RESULT.json",
+    "docs/hq-integration/20261205-sdk15-published-intake/ORIGINAL-VENDOR-MATERIALIZATION.json",
+    "docs/hq-integration/20261205-sdk15-published-intake/PUBLISH-RESULT.json",
+    "docs/hq-integration/20261205-sdk15-published-intake/README.md",
+    "docs/hq-integration/20261205-sdk15-published-intake/SOURCE-CONTRACT.json",
+    "docs/hq-integration/20261205-sdk15-published-intake/WIDGET-SUPPORT-QUALIFICATION.json"
+  ],
+  "project_review_scope": "Frozen2c6baa includes the nine previously accepted product fixes from08452, the original58ef index-removal ownership fix and ca9d bounded shared Study hydration, adopted as exact original component objects on ten product paths. All historical attributions are retained, including the native-library publication and managed-installation components folded into current file objects. Canonical Xcode project, Vendor, UI/native test trees, original SDK/engine/corpus contracts and test selectors are unchanged. cad204 adds explicit authenticated original generated-host preparation proof, preserving clean-source validation and every original build/native/runtime/release gate. Source-only control evidence is in the committed prepared-host handoff; no app/native/TestFlight acceptance is inferred. The new prepared-source helper is added at its exact original provenance position.",
+  "reviewed_native_test_delta": [],
+  "reviewed_product_delta": [
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 20418,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "56293b709b5ffe6809b89f8e745cbab4d64da7df",
+        "sha256": "f9290216942fc13af788294174d48fb9b68ebe5f2d6e484df5353a1fa3ef5270"
+      },
+      "before": {
+        "bytes": 19732,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "e6d7aa81977f359667eb201ee49c4c44c78d5d12",
+        "sha256": "1836352b5398ff385f7add606af539e652963e0254cc1ad627f5269ebfc113e9"
+      },
+      "component": "resume_20261206_b87628ddbfac",
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift",
+      "reason": "Use the preferred original Notebook owner for unsaved first drafts."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 48042,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "adf0e7a123081b9158e4068f5f62b703251a60b2",
+        "sha256": "9881fd3c009e728259f88fa0f841ac24748f9592a197daafaa809fe61d9975b4"
+      },
+      "before": {
+        "bytes": 45333,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "a13d4b87509430a878b20c85d062e784b2dcf870",
+        "sha256": "05653a3a9e7f86bd0825f65961afe39f8e34d54e5ff137317d14504b788dfa17"
+      },
+      "component": "resume_20261206_482aa198780c",
+      "path": "Source/Features/Library/Database/LibraryDataManager.swift",
+      "reason": "Keep native source/load epoch and generic catalog validation/publication in their original actor turn."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 3841,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "d552c7b27b95966c2c80dddce63f3058924faea4",
+        "sha256": "2f3656998359feea728c7fc6085df4d56d1874349c2cea2ada234b938865d40a"
+      },
+      "before": {
+        "bytes": 2762,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "ebf6d28f50a8349fc8ada1bc0e08ad3f99725e83",
+        "sha256": "9e6028ee52ece87263b84b6ab86b5adcea7e6d1642573ca5f6b118ba94a1bd9b"
+      },
+      "component": "resume_20261206_7d89b2c26e49",
+      "path": "Source/Features/Reader/ViewModel/BookAnnotationsViewModel.swift",
+      "reason": "Keep annotation reads with their original book and connection; reject cancelled or superseded completions."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 14628,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "7ad26d8aa4b3620bb98f9a949658a3a8a9baef81",
+        "sha256": "a7d1b977d226fcc776e5bc01d0187d3b30a69eef997841245f56d7298aa439df"
+      },
+      "before": {
+        "bytes": 13731,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "1c6b30f04d90b3f883ffcfe6249de1d522d32d07",
+        "sha256": "170c63332d8c380660ba6ccf7bd5ff6e3864e1285f5bf00eedae88faafe6fa4e"
+      },
+      "component": "resume_20261206_b8e7daf60dbf",
+      "path": "Source/Features/Search/ViewModel/Extensions/Search+Execution.swift",
+      "reason": "Retire superseded search starters before actor prechecks can dispatch original engine work."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 4065,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "ddec43a9834a6ee27c45054a71cae36c46d50f99",
+        "sha256": "2033085393d3f3482d9f74707ff237f19dcedcba316033b1bba1ff1aa15c07d6"
+      },
+      "before": {
+        "bytes": 3448,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "1c73ffaa1c35147bae60924c0811447f12f932b2",
+        "sha256": "a72820e02a483addaf982009824603661b5abb3a680a927fb448506fa1f4f8f0"
+      },
+      "component": "resume_20261206_04eb8a7d1799",
+      "path": "Source/LibraryBackend/LibraryOfflineAvailabilityController.swift",
+      "reason": "Retain offline refresh and cleanup request ownership across asynchronous work."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 9689,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "e86216d4dd44eb9029eb0bc6961c9ae3e284840f",
+        "sha256": "31e5179bc45ddfd4fd329885485b89629f16c92a52366a2fea617dc51eb5e354"
+      },
+      "before": {
+        "bytes": 9161,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "a6fe707c1bff264dfd62291172f28e0e267fc462",
+        "sha256": "19f5f1d641b265d81e314515295726f466590a7725849676e18e1e4e8074ef1e"
+      },
+      "component": "resume_20261206_968a7b987929",
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutControls.swift",
+      "reason": "Keep default saving with its original study work and category."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 12693,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "b8a36919908d6b6ae636b17d44001f6aa81bfd3a",
+        "sha256": "800c9b6acd26eeb07b602b62d009ec48355da0725c7fb5b153e0900bbbbc3848"
+      },
+      "before": {
+        "bytes": 6197,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "d6fc8dec48e5f0376e8bd135a9a583f7532b950b",
+        "sha256": "353bf67b012fa201ee6b3ad4172dbe4aaa5b88e14a3f4e0c1c2d3b27fdad283c"
+      },
+      "component": "resume_20261206_ca9d177751bc",
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift",
+      "reason": "Share bounded original Study resource hydration across requests while preserving original resource validation and cancellation ownership."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 10238,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "19e72eba75e24287d04eab0a8a66fbda52c15aa9",
+        "sha256": "ffdecc32e3fefae4e9bee5bd8d078160b0e7475851d8171f7dc815cfaa8fd0e8"
+      },
+      "before": {
+        "bytes": 9476,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "505a7e594c96672431424190c583bf73c0bdbd7b",
+        "sha256": "8870b5a1b5dd756e94bb43b6fe649409829804127eb02bc93af1f112da621d14"
+      },
+      "component": "resume_20261206_58ef0c935245",
+      "path": "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactService.swift",
+      "reason": "Preserve original installation ownership and retain index removal ownership across selection awaits."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 35358,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "0ec211b9ddd000e89e0d1d650aa4e7f60a2d758e",
+        "sha256": "e7f64f2be16a152e909a855cd3e4afe1d6e60446b58bb1f9361822fa3a1e0332"
+      },
+      "before": {
+        "bytes": 33234,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "c529dad2ae3df52da9d39255cf0169c4604fd61f",
+        "sha256": "96d58901102745b00ef364bf49d94b701542a0120100625ceecf928c38f9ea8d"
+      },
+      "component": "resume_20261206_58ef0c935245",
+      "path": "Source/Otzaria/Search/OtzariaTextSearchViewModel.swift",
+      "reason": "Keep index removal lifecycle bound to the admitted source and selection."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 39425,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "58d3ba870df6ebd2133a3d2d90ef3b624675faf6",
+        "sha256": "5bc2cb48e1f3cca5ac1a99d36860ffe6cd623d2e2fe5d8ce4a2e96f3799009c0"
+      },
+      "before": {
+        "bytes": 39256,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "7dde3a6c74f0689b1d7d3e3139255625a81d4745",
+        "sha256": "0f2542b10c1f4226f7d9b6a523650c7b6bd1294c39d73e56a1ed241606857e4f"
+      },
+      "component": "resume_20261206_58ef0c935245",
+      "path": "Source/ZayitSearch/UnifiedSearchWorkspaceView.swift",
+      "reason": "Dispatch original index removal using the captured source owner and prevent cross-selection completion."
+    }
+  ],
+  "reviewed_vendor_source": {
+    "manifest": "Scripts/CI/reviewed-selected15-vendor.inputs.json",
+    "sha256": "6a723e2b8a57935b9311268c67b666f8a728ab820c80b0fe614ea73706a37bf0"
+  },
+  "schema": "otzaria.system-phase-source-review/1"
+}
