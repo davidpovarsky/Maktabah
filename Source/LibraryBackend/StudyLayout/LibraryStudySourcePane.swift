@@ -7,6 +7,7 @@ struct LibraryStudySourcePane: View {
     let integrated: Bool
     let width: CGFloat
     let selectedGroups: [String]
+    let sourceIsCurrent: () -> Bool
     let onOpen: (TextLocator) -> Void
     @Environment(\.dynamicTypeSize) private var dynamicType
     @Environment(\.locale) private var locale
@@ -34,8 +35,8 @@ struct LibraryStudySourcePane: View {
                             readerRange: block.readerRange), reader: reader,
                             selected: reader.selectedSegmentLocator == block.locator,
                             highlightTerms: highlightTerms,
-                            sourceIsCurrent: { model.isCurrent(reader) }, onTap: { index in
-                                guard model.isCurrent(reader) else { return }
+                            sourceIsCurrent: { sourceIsCurrent() && model.isCurrent(reader) }, onTap: { index in
+                                guard sourceIsCurrent(), model.isCurrent(reader) else { return }
                                 if let range = block.readerRange { reader.didTapReaderText(at: range.location + index) }
                                 else { reader.selectedSegmentLocator = block.locator; reader.readerInspectorVisible = true }
                             })
@@ -58,9 +59,9 @@ struct LibraryStudySourcePane: View {
             .scrollTargetLayout()
         }
         .scrollPosition(id: $visibleSourceID, anchor: .top)
-        .modifier(LibraryStudyPullNavigation(reader: reader))
+        .modifier(LibraryStudyPullNavigation(reader: reader, sourceIsCurrent: sourceIsCurrent))
         .onScrollPhaseChange { _, phase in
-            guard phase == .interacting, model.isCurrent(reader) else { return }
+            guard phase == .interacting, sourceIsCurrent(), model.isCurrent(reader) else { return }
             // Match the original reader's intentional manual-scroll semantics.
             // A recreated Book text view must not replay a stale navigation event
             // over the canonical position the user has reached in this layout.
@@ -68,13 +69,21 @@ struct LibraryStudySourcePane: View {
             reader.targetAnnotation = nil
             reader.annotationEvent = nil
         }
-        .onAppear { visibleSourceID = preferences.activeSourceLocator?.persistenceKey ?? model.blocks.first?.id }
-        .onChange(of: model.requestKey) { _, _ in visibleSourceID = preferences.activeSourceLocator?.persistenceKey }
+        .onAppear {
+            guard sourceIsCurrent() else { return }
+            visibleSourceID = preferences.activeSourceLocator?.persistenceKey ?? model.blocks.first?.id
+        }
+        .onChange(of: model.requestKey) { _, _ in
+            guard sourceIsCurrent() else { return }
+            visibleSourceID = preferences.activeSourceLocator?.persistenceKey
+        }
         .onChange(of: visibleSourceID) { old, new in
-            guard new != old, let block = model.blocks.first(where: { $0.id == new }), model.isCurrent(reader) else { return }
+            guard new != old, sourceIsCurrent(),
+                  let block = model.blocks.first(where: { $0.id == new }), model.isCurrent(reader) else { return }
             var next = preferences; next.activeSourceLocator = block.locator; reader.studyLayoutPreferences = next
         }
         .onChange(of: preferences.activeSourceLocator) { _, value in
+            guard sourceIsCurrent() else { return }
             if let value, model.blocks.contains(where: { $0.locator == value }), visibleSourceID != value.persistenceKey {
                 visibleSourceID = value.persistenceKey
             }
@@ -82,7 +91,7 @@ struct LibraryStudySourcePane: View {
         .onChange(of: reader.searchHighlightFocusLocator) { _, locator in focus(locator) }
         .onChange(of: reader.selectedSegmentLocator) { _, locator in focus(locator) }
         .onChange(of: reader.targetAnnotation) { _, annotation in
-            guard let annotation, annotation.contentId == reader.currentContentId else { return }
+            guard sourceIsCurrent(), let annotation, annotation.contentId == reader.currentContentId else { return }
             let range = annotation.rangeDiacritics
             if let block = model.blocks.first(where: { $0.readerRange.map { NSIntersectionRange($0, range).length > 0 } ?? false }) {
                 focus(block.locator)
@@ -97,6 +106,7 @@ struct LibraryStudySourcePane: View {
             Spacer(minLength: 0)
             if integrated, !model.displayedLinks(for: block.locator, groups: selectedGroups).isEmpty {
                 Button {
+                    guard sourceIsCurrent(), model.isCurrent(reader) else { return }
                     var next = preferences
                     if next.collapsedSourceIDs.contains(block.id) { next.collapsedSourceIDs.remove(block.id) }
                     else { next.collapsedSourceIDs.insert(block.id) }
@@ -134,7 +144,7 @@ struct LibraryStudySourcePane: View {
     }
 
     private func focus(_ locator: TextLocator?) {
-        guard let locator, model.blocks.contains(where: { $0.locator == locator }) else { return }
+        guard sourceIsCurrent(), let locator, model.blocks.contains(where: { $0.locator == locator }) else { return }
         visibleSourceID = locator.persistenceKey
     }
 }

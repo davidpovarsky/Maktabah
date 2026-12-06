@@ -124,14 +124,18 @@ struct LibraryStudyReaderHost<Original: View>: View {
 
     private func sourcePane(integrated: Bool, width: CGFloat, groups: [String]? = nil) -> some View {
         LibraryStudySourcePane(model: model, reader: viewModel, integrated: integrated,
-            width: width, selectedGroups: groups ?? selected, onOpen: { [sourceKey = loadKey] locator in
+            width: width, selectedGroups: groups ?? selected,
+            sourceIsCurrent: { [sourceKey = loadKey] in isCurrent(sourceKey: sourceKey) },
+            onOpen: { [sourceKey = loadKey] locator in
                 open(locator, sourceKey: sourceKey)
             })
     }
 
     private func commentaryPane(side: LibraryStudyCommentaryPane.Side, width: CGFloat) -> some View {
         LibraryStudyCommentaryPane(model: model, reader: viewModel, side: side,
-            selectedGroups: selected, onOpen: { [sourceKey = loadKey] locator in
+            selectedGroups: selected,
+            sourceIsCurrent: { [sourceKey = loadKey] in isCurrent(sourceKey: sourceKey) },
+            onOpen: { [sourceKey = loadKey] locator in
                 open(locator, sourceKey: sourceKey)
             })
     }

@@ -86,8 +86,10 @@ struct LibraryStudyPaneDivider: View {
 /// cancelled pull that returns within its edge does not navigate.
 struct LibraryStudyPullNavigation: ViewModifier {
     let reader: ReaderViewModel
+    let sourceIsCurrent: () -> Bool
     @State private var overscroll: CGFloat = 0
     @State private var interacting = false
+    @State private var interactionIsCurrent: (() -> Bool)?
 
     func body(content: Content) -> some View {
         content
@@ -97,17 +99,32 @@ struct LibraryStudyPullNavigation: ViewModifier {
                     viewportHeight: Double(geometry.containerSize.height), topInset: Double(geometry.contentInsets.top),
                     bottomInset: Double(geometry.contentInsets.bottom)))
             } action: { _, value in
-                if interacting { overscroll = value }
+                guard sourceIsCurrent() else { resetInteraction(); return }
+                if interacting {
+                    guard interactionIsCurrent?() == true else { resetInteraction(); return }
+                    overscroll = value
+                }
             }
             .onScrollPhaseChange { old, new in
-                if new == .interacting { interacting = true; overscroll = 0 }
+                guard sourceIsCurrent() else { resetInteraction(); return }
+                if new == .interacting {
+                    interacting = true; overscroll = 0
+                    interactionIsCurrent = sourceIsCurrent
+                }
                 if old == .interacting, new != .interacting {
-                    interacting = false
-                    let released = overscroll; overscroll = 0
+                    let released = overscroll
+                    let releaseIsCurrent = interactionIsCurrent?() == true
+                    resetInteraction()
+                    guard releaseIsCurrent else { return }
                     if released < -110 { reader.goToPrevPage() }
                     else if released > 110 { reader.goToNextPage() }
                 }
             }
+            .onDisappear { resetInteraction() }
+    }
+
+    private func resetInteraction() {
+        interacting = false; overscroll = 0; interactionIsCurrent = nil
     }
 }
 #endif
