@@ -1,0 +1,374 @@
+{
+  "startedAt": "2026-12-06T23:28:55.533478+00:00",
+  "status": "PASS_PORTABLE_EXACT_SOURCE_VISIBLE_HYDRATION",
+  "preparationSHA256": "461940d221403d88db7fce112c3b213da617e2fd99944cc9d2172f53cd6409af",
+  "environment": {
+    "at": "2026-12-06T23:28:55.403443+00:00",
+    "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "developerDir": "/Applications/Xcode_27.2.app/Contents/Developer",
+    "swiftVersion": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n",
+    "uname": "Darwin 109bcd84-6a7a-475f-9c53-0cf427912d04 27.0.0 Darwin Kernel Version 27.0.0: Tue Aug 11 21:20:40 PDT 2026; root:xnu-13432.1.9~1/RELEASE_ARM64_T6020 arm64",
+    "scope": {
+      "scope": "native component: exact LinkedTexts visibility/publication methods and complete original repository",
+      "verbatim": [
+        "eight complete original production Foundation files",
+        "original controller key, sourceFingerprint, isCurrent and retry",
+        "Request, Snapshot, currentSnapshot/isCurrent, Fragment and fragments",
+        "original baseline hydrate or candidate beginPublication/setVisibility/isVisible/hydrate/retire",
+        "original body rendering predicates and captured annotation sourceIsCurrent"
+      ],
+      "explicitBoundaries": [
+        "SwiftUI View value and nonmutating State setters use the prior shared-storage boundary",
+        "native visibility and SwiftUI task creation/cancellation are injected events, not live UI observations",
+        "candidate per-link tasks call the exact product hydrate method; baseline begins its unchanged whole-list TaskGroup",
+        "provider completions use the complete original repository's supported injected callbacks",
+        "test-only reflection waits for actual repository consumer counts; no source instrumentation",
+        "the complete changed file is compiled and linked against the actual iOS27.2 SDK using retained UI dependency boundaries"
+      ],
+      "notAccepted": [
+        "rendered native visibility",
+        "app/SDK acceptance",
+        "Study22",
+        "live providers",
+        "physical scroll/performance",
+        "TestFlight"
+      ]
+    }
+  },
+  "productionInputs": {
+    "Source/LibraryBackend/LibraryBackendModels.swift": {
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "gitBlob": "99449ab86273bbf6e9f128bf0f5e64f4bafd0821"
+    },
+    "Source/LibraryBackend/LibraryBackendProtocols.swift": {
+      "bytes": 9146,
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d",
+      "gitBlob": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503"
+    },
+    "Source/Sefaria/Domain/SefariaModels.swift": {
+      "bytes": 15510,
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e",
+      "gitBlob": "db3ec99fc81e6f6f1a7be24819d1d32ee06f045c"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift": {
+      "bytes": 12633,
+      "sha256": "b72f7bcf444c84c8db9ea83df141ea6ea59bc0b71d65974834d9596c521b6dc0",
+      "gitBlob": "f5fdfa518dccf0edaa0ef0903067cf28076354c7"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift": {
+      "bytes": 12693,
+      "sha256": "800c9b6acd26eeb07b602b62d009ec48355da0725c7fb5b153e0900bbbbc3848",
+      "gitBlob": "b8a36919908d6b6ae636b17d44001f6aa81bfd3a"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyColumnPlan.swift": {
+      "bytes": 3795,
+      "sha256": "dd13870ae4fa1ef4e64db2a509878948b3fc6e582eb940a4b148cf7f58317eb8",
+      "gitBlob": "b7723d4c81e0f699dc5bb0c2b2dc4b69ee25d59b"
+    },
+    "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift": {
+      "bytes": 5935,
+      "sha256": "735480077488a64d89e6bec8559e8dfc550a31a1769dccd0bb7a088418e27811",
+      "gitBlob": "e243bf5955b3c3e0a520085100ab4429195d7917"
+    },
+    "Source/Core/TextProcessing/SourceTextIdentity.swift": {
+      "bytes": 1110,
+      "sha256": "ae0806bded0f9f6ec44a697158a2744ed59ca25ae21394b502e11eeef91c47fb",
+      "gitBlob": "1fdac52a6cf28878c6491591d63ea4a5268c0e7d"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift": {
+      "bytes": 13244,
+      "sha256": "4d1d0b45f3e1edc8bc4887eb46ccd8940f74759a869eca62b316cb8d9bb61108",
+      "gitBlob": "0fb94bff8cf5075aaf7aa2638b486e78135cc0e1"
+    },
+    "docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/original-repaired01/UICompileBoundary.swift": {
+      "bytes": 2597,
+      "sha256": "5bd34c9413efbb37538a4651940fb94899607f3ac3baa359729a645762a83acf",
+      "gitBlob": "7e368c8cfbe93263a0156174576be3afcb420c3e"
+    }
+  },
+  "baseline": {
+    "bytes": 6560,
+    "sha256": "d30fdf3c6aaa0ecc3fa9ef9cd1e9a42c0681deefc43abf93a088002801683325"
+  },
+  "candidate": {
+    "bytes": 8216,
+    "sha256": "872cad51b75241fd1aa2bd12c883206a772b72bf7b87bc0d7821226ef7aa1d22"
+  },
+  "fixture": {
+    "bytes": 27683,
+    "sha256": "8e9340c927881eb04ff57a21e33ee37d52924592ba51d9ce8f3917d61765f3f0"
+  },
+  "nativeUIExecuted": false,
+  "originalProviderExecuted": false,
+  "variants": {
+    "baseline": {
+      "compile": {
+        "argv": [
+          "/usr/bin/xcrun",
+          "swiftc",
+          "-swift-version",
+          "6",
+          "-parse-as-library",
+          "-target",
+          "arm64-apple-macosx15.0",
+          "-sdk",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+          "-Xfrontend",
+          "-strict-concurrency=complete",
+          "/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/packet01/inputs/Source/LibraryBackend/LibraryBackendModels.swift",
+          "/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/packet01/inputs/Source/LibraryBackend/LibraryBackendProtocols.swift",
+          "/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/packet01/inputs/Source/Sefaria/Domain/SefariaModels.swift",
+          "/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/packet01/inputs/Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift",
+          "/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/packet01/inputs/Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift",
+          "/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/packet01/inputs/Source/LibraryBackend/StudyLayout/LibraryStudyColumnPlan.swift",
+          "/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/packet01/inputs/Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift",
+          "/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/packet01/inputs/Source/Core/TextProcessing/SourceTextIdentity.swift",
+          "/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/packet01/inputs/baseline/OriginalControllerIdentity.swift",
+          "/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/packet01/inputs/baseline/OriginalLinkedTextsBoundary.swift",
+          "/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/packet01/inputs/Tests/HQ/study-layout/StudyLinkedTextVisibilityChecks.swift",
+          "-o",
+          "/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/native02/baseline/study-linked-text-visibility"
+        ],
+        "cwd": "/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/native02/baseline",
+        "exitCode": 0,
+        "seconds": 7.770545917097479,
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "binary": {
+        "bytes": 1895936,
+        "sha256": "345f8eb92c4edcc37842c00e5665331fcf935a66685c859d2049e2e310644017"
+      },
+      "run": {
+        "argv": [
+          "/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/native02/baseline/study-linked-text-visibility",
+          "/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/native02/baseline/OBSERVATION.json",
+          "baseline"
+        ],
+        "cwd": "/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/native02/baseline",
+        "exitCode": 0,
+        "seconds": 0.17091420805081725,
+        "stdout": {
+          "bytes": 3572,
+          "sha256": "3f0b40ac8cbb6bc7465189e0796b0db2ea901ccbfbc804b96192d476804b4230"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "observation": {
+        "bytes": 10935,
+        "sha256": "369c92b0c48a74cb5e4c18fcd18d1de4258b75659de102763f87fd106e224954"
+      },
+      "checks": {
+        "total": 58,
+        "passed": 40,
+        "failed": 18,
+        "loaderCalls": 48,
+        "pending": 0,
+        "completedCases": [
+          "paired/otzaria/no-visible",
+          "paired/otzaria/visible-subset",
+          "paired/sefaria/no-visible",
+          "paired/sefaria/visible-subset",
+          "paired/sefariaEmbedded/no-visible",
+          "paired/sefariaEmbedded/visible-subset"
+        ]
+      }
+    },
+    "candidate": {
+      "compile": {
+        "argv": [
+          "/usr/bin/xcrun",
+          "swiftc",
+          "-swift-version",
+          "6",
+          "-parse-as-library",
+          "-target",
+          "arm64-apple-macosx15.0",
+          "-sdk",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+          "-Xfrontend",
+          "-strict-concurrency=complete",
+          "/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/packet01/inputs/Source/LibraryBackend/LibraryBackendModels.swift",
+          "/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/packet01/inputs/Source/LibraryBackend/LibraryBackendProtocols.swift",
+          "/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/packet01/inputs/Source/Sefaria/Domain/SefariaModels.swift",
+          "/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/packet01/inputs/Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift",
+          "/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/packet01/inputs/Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift",
+          "/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/packet01/inputs/Source/LibraryBackend/StudyLayout/LibraryStudyColumnPlan.swift",
+          "/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/packet01/inputs/Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift",
+          "/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/packet01/inputs/Source/Core/TextProcessing/SourceTextIdentity.swift",
+          "/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/packet01/inputs/candidate/OriginalControllerIdentity.swift",
+          "/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/packet01/inputs/candidate/OriginalLinkedTextsBoundary.swift",
+          "/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/packet01/inputs/Tests/HQ/study-layout/StudyLinkedTextVisibilityChecks.swift",
+          "-o",
+          "/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/native02/candidate/study-linked-text-visibility"
+        ],
+        "cwd": "/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/native02/candidate",
+        "exitCode": 0,
+        "seconds": 4.1020080000162125,
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "binary": {
+        "bytes": 1891296,
+        "sha256": "537dea6f951ab9b442e450fc954c51015b23d23b0433a5aca2d3a675b4444a9b"
+      },
+      "run": {
+        "argv": [
+          "/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/native02/candidate/study-linked-text-visibility",
+          "/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/native02/candidate/OBSERVATION.json",
+          "candidate"
+        ],
+        "cwd": "/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/native02/candidate",
+        "exitCode": 0,
+        "seconds": 0.20362912514247,
+        "stdout": {
+          "bytes": 25979,
+          "sha256": "2d56b8d6168a98ec9405ab4de6e7fa0c5ffb21b8efe6ef0d4f9cf3c6f7651fe4"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "observation": {
+        "bytes": 65854,
+        "sha256": "1d2e272eb79c73652e527b82046e74750625ba4a962628be57a4b304f07adec6"
+      },
+      "checks": {
+        "total": 328,
+        "passed": 328,
+        "failed": 0,
+        "loaderCalls": 42,
+        "pending": 0,
+        "completedCases": [
+          "paired/otzaria/no-visible",
+          "paired/otzaria/visible-subset",
+          "candidate/otzaria/loaded-error-retention",
+          "candidate/otzaria/hidden-cancellation",
+          "candidate/otzaria/shared-target",
+          "candidate/otzaria/cancelled-slot-budget",
+          "candidate/otzaria/equal-request-replacement",
+          "candidate/otzaria/whole-row-retirement",
+          "candidate/otzaria/stale-visibility-provider",
+          "candidate/otzaria/stale-visibility-unit",
+          "candidate/otzaria/stale-visibility-edition",
+          "candidate/otzaria/stale-visibility-mode",
+          "candidate/otzaria/stale-visibility-exact-source-bytes",
+          "candidate/otzaria/stale-visibility-generation",
+          "paired/sefaria/no-visible",
+          "paired/sefaria/visible-subset",
+          "candidate/sefaria/loaded-error-retention",
+          "candidate/sefaria/hidden-cancellation",
+          "candidate/sefaria/shared-target",
+          "candidate/sefaria/cancelled-slot-budget",
+          "candidate/sefaria/equal-request-replacement",
+          "candidate/sefaria/whole-row-retirement",
+          "candidate/sefaria/stale-visibility-provider",
+          "candidate/sefaria/stale-visibility-unit",
+          "candidate/sefaria/stale-visibility-edition",
+          "candidate/sefaria/stale-visibility-mode",
+          "candidate/sefaria/stale-visibility-exact-source-bytes",
+          "candidate/sefaria/stale-visibility-generation",
+          "paired/sefariaEmbedded/no-visible",
+          "paired/sefariaEmbedded/visible-subset",
+          "candidate/sefariaEmbedded/loaded-error-retention",
+          "candidate/sefariaEmbedded/hidden-cancellation",
+          "candidate/sefariaEmbedded/shared-target",
+          "candidate/sefariaEmbedded/cancelled-slot-budget",
+          "candidate/sefariaEmbedded/equal-request-replacement",
+          "candidate/sefariaEmbedded/whole-row-retirement",
+          "candidate/sefariaEmbedded/stale-visibility-provider",
+          "candidate/sefariaEmbedded/stale-visibility-unit",
+          "candidate/sefariaEmbedded/stale-visibility-edition",
+          "candidate/sefariaEmbedded/stale-visibility-mode",
+          "candidate/sefariaEmbedded/stale-visibility-exact-source-bytes",
+          "candidate/sefariaEmbedded/stale-visibility-generation"
+        ]
+      }
+    }
+  },
+  "wholeFileIOS27_2": {
+    "argv": [
+      "/usr/bin/xcrun",
+      "--sdk",
+      "iphonesimulator",
+      "swiftc",
+      "-swift-version",
+      "6",
+      "-parse-as-library",
+      "-emit-library",
+      "-target",
+      "arm64-apple-ios27.0-simulator",
+      "-sdk",
+      "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk",
+      "/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/packet01/inputs/Source/LibraryBackend/LibraryBackendModels.swift",
+      "/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/packet01/inputs/Source/LibraryBackend/LibraryBackendProtocols.swift",
+      "/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/packet01/inputs/Source/Sefaria/Domain/SefariaModels.swift",
+      "/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/packet01/inputs/Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift",
+      "/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/packet01/inputs/Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift",
+      "/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/packet01/inputs/Source/LibraryBackend/StudyLayout/LibraryStudyColumnPlan.swift",
+      "/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/packet01/inputs/Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift",
+      "/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/packet01/inputs/Source/Core/TextProcessing/SourceTextIdentity.swift",
+      "/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/packet01/inputs/candidate/OriginalControllerIdentity.swift",
+      "/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/packet01/inputs/docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/original-repaired01/UICompileBoundary.swift",
+      "/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/packet01/inputs/candidate/Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift",
+      "-o",
+      "/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/native02/ios-candidate/libOriginalStudyView.dylib"
+    ],
+    "cwd": "/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/native02/ios-candidate",
+    "exitCode": 0,
+    "seconds": 13.113830792019144,
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "binary": {
+      "bytes": 1933672,
+      "sha256": "0d3f2da5e87fe2ffe9638e7260c229e50cddecfdd04433b5e4713e65a55b5555"
+    },
+    "machoBuild": "/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/native02/ios-candidate/libOriginalStudyView.dylib:\nLoad command 10\n      cmd LC_BUILD_VERSION\n  cmdsize 32\n platform IOSSIMULATOR\n    minos 27.0\n      sdk 27.2\n   ntools 1\n     tool LD\n  version 27106.1\n",
+    "SDKROOT": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk"
+  },
+  "expectedBaselineFailures": [
+    "paired/otzaria/no-visible/no-hidden-body-publication",
+    "paired/otzaria/no-visible/original-placeholders",
+    "paired/otzaria/no-visible/zero-body-requests",
+    "paired/otzaria/visible-subset/exact-visible-targets",
+    "paired/otzaria/visible-subset/only-visible-bodies",
+    "paired/otzaria/visible-subset/only-visible-requests",
+    "paired/sefaria/no-visible/no-hidden-body-publication",
+    "paired/sefaria/no-visible/original-placeholders",
+    "paired/sefaria/no-visible/zero-body-requests",
+    "paired/sefaria/visible-subset/exact-visible-targets",
+    "paired/sefaria/visible-subset/only-visible-bodies",
+    "paired/sefaria/visible-subset/only-visible-requests",
+    "paired/sefariaEmbedded/no-visible/no-hidden-body-publication",
+    "paired/sefariaEmbedded/no-visible/original-placeholders",
+    "paired/sefariaEmbedded/no-visible/zero-body-requests",
+    "paired/sefariaEmbedded/visible-subset/exact-visible-targets",
+    "paired/sefariaEmbedded/visible-subset/only-visible-bodies",
+    "paired/sefariaEmbedded/visible-subset/only-visible-requests"
+  ],
+  "productionInputsUnchangedAfter": true,
+  "finishedAt": "2026-12-06T23:29:21.516844+00:00"
+}
