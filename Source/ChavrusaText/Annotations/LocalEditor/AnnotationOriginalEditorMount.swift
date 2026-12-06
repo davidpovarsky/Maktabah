@@ -1,3 +1,107 @@
+import Foundation
+import SQLite3
+
+/// Owns one complete, original prepared save while the same host remains alive.
+/// Retrying never prepares a second intent, recaptures a native editor, changes
+/// a mutation ID or treats a thrown call as a durable acknowledgement.
+@MainActor
+final class AnnotationOriginalEditorSaveAttempt<Intent: Sendable, Outcome: Sendable> {
+    private(set) var retainedIntent: Intent?
+    private(set) var completedOutcome: Outcome?
+    private(set) var hasStarted = false
+    private(set) var isBusy = false
+    private var retired = false
+    private var retryableFailure = false
+
+    var canRetry: Bool {
+        !retired && !isBusy && retryableFailure && retainedIntent != nil && completedOutcome == nil
+    }
+
+    func perform(
+        preparing: () async throws -> Intent,
+        committing: (Intent) async throws -> Outcome
+    ) async throws -> Outcome {
+        guard !retired, !hasStarted else { throw AnnotationOriginalEditorSaveAttemptError.unavailable }
+        hasStarted = true
+        isBusy = true
+        defer { isBusy = false }
+        do {
+            try Task.checkCancellation()
+            let intent = try await preparing()
+            // Retain exact opaque body and source/revision/operation identity
+            // before any canonical storage attempt can suspend or throw.
+            retainedIntent = intent
+            try Task.checkCancellation()
+            guard !retired else { throw AnnotationOriginalEditorSaveAttemptError.unavailable }
+            let outcome = try await committing(intent)
+            // A real receipt remains a commit even after cancellation/retirement.
+            // There must be no throwing currentness check after this await.
+            completedOutcome = outcome
+            retryableFailure = false
+            return outcome
+        } catch {
+            recordFailure(error)
+            throw error
+        }
+    }
+
+    func retry(
+        validatingOwner: () throws -> Void,
+        committing: (Intent) async throws -> Outcome
+    ) async throws -> Outcome {
+        guard canRetry, let intent = retainedIntent else {
+            throw AnnotationOriginalEditorSaveAttemptError.unavailable
+        }
+        isBusy = true
+        retryableFailure = false
+        defer { isBusy = false }
+        do {
+            try Task.checkCancellation()
+            try validatingOwner()
+            try Task.checkCancellation()
+            guard !retired else { throw AnnotationOriginalEditorSaveAttemptError.unavailable }
+            let outcome = try await committing(intent)
+            completedOutcome = outcome
+            return outcome
+        } catch {
+            recordFailure(error)
+            throw error
+        }
+    }
+
+    /// Retirement fences future attempts without clearing captured bytes or
+    /// suppressing a receipt from an already admitted commit.
+    func retire() { retired = true }
+
+    private func recordFailure(_ error: any Error) {
+        retryableFailure = retainedIntent != nil && !retired && !Task.isCancelled
+            && AnnotationOriginalEditorSaveFailure.isRetryable(error)
+    }
+}
+
+enum AnnotationOriginalEditorSaveAttemptError: Error, Sendable, Equatable {
+    case unavailable
+}
+
+enum AnnotationOriginalEditorSaveFailure {
+    /// The original driver exposes SQLite error messages, not result codes.
+    /// Admit only exact canonical SQLite transient/storage-failure messages.
+    /// Ownership, CAS, schema, binding, corruption and unknown failures stay
+    /// terminal; an arbitrary localized error cannot enable a repeated write.
+    static func isRetryable(_ error: any Error) -> Bool {
+        guard let error = error as? SQLiteError else { return false }
+        let message: String
+        switch error {
+        case .prepareFailed(let value), .executionFailed(let value): message = value
+        case .connectionFailed, .notFound, .bindFailed: return false
+        }
+        return [SQLITE_BUSY, SQLITE_LOCKED, SQLITE_IOERR, SQLITE_FULL].contains { code in
+            guard let description = sqlite3_errstr(code) else { return false }
+            return message.utf8.elementsEqual(String(cString: description).utf8)
+        }
+    }
+}
+
 #if os(iOS) && canImport(AnytypeOriginalEditor)
 import Foundation
 import UIKit
@@ -20,9 +124,15 @@ final class AnnotationOriginalEditorMount {
     private let source: AnnotationOriginalEditorSourceObservation
     private let nativeOwner: NativeOwner
     private var saveAttempted = false
+    private let saveAttempt = AnnotationOriginalEditorSaveAttempt<AnnotationLocalEditorIntent, AnnotationLocalEditorOutcome>()
     private(set) var retainedCapture: AnytypeOriginalEditorSnapshotCapture?
     private(set) var retainedFailureDirectory: URL?
     private(set) var committedOutcome: AnnotationLocalEditorOutcome?
+
+    var hasUnconfirmedSave: Bool { saveAttempted && committedOutcome == nil }
+    var canRetrySave: Bool {
+        committedOutcome == nil && saveAttempt.canRetry && source.isCurrent && local.isCurrent
+    }
 
     static var supportedFormats: Set<AnnotationLocalEditorBodyFormat> {
         get throws {
@@ -146,57 +256,88 @@ final class AnnotationOriginalEditorMount {
         }
     }
 
-    /// One concrete save attempt. No automatic recapture/retry can silently
-    /// adopt a newer row or pretend an uncertain earlier write was rolled back.
+    /// Capture once, then keep the exact prepared save across eligible storage
+    /// failures. Native export is terminal; Retry never mounts or recaptures it.
     func save(textPreview: String? = nil) async throws -> AnnotationLocalEditorOutcome {
         guard !saveAttempted else { throw AnnotationLocalEditorError.busy }
         saveAttempted = true
         do {
-            try source.requireCurrent()
-            guard local.isCurrent else { throw AnnotationLocalEditorError.retired }
-            viewController.view.isUserInteractionEnabled = false
-            viewController.view.endEditing(true)
-            // The SDK's actual registered-write/RPC barrier is mandatory here;
-            // endEditing itself and optimistic UI text are not a flush receipt.
-            let (capture, originalPreview) = try await nativeOwner.capture(
-                maximumBodyBytes: TorahAnnotationPayloadLimits.maximumBodyBytes,
-                qualificationPreview: textPreview
-            )
-            // Preserve the original archive before any later source/CAS check.
-            retainedCapture = capture
-            guard capture.snapshot.provenance.matchesCaptureBinding(binding) else {
-                throw AnnotationLocalEditorError.wrongOwner
-            }
-            try source.requireCurrent()
-            try Self.assertUnchanged(snapshot, try await local.read())
-            try source.requireCurrent()
-            let body = TorahAnnotationEnvelope.RichBody(
-                format: AnytypeOriginalEditorSnapshot.format,
-                formatVersion: AnytypeOriginalEditorSnapshot.formatVersion,
-                bytes: capture.snapshot.bodyBytes
-            )
-            let intent = try local.prepareSave(
-                snapshot: snapshot, mutationID: UUID(), body: body,
-                textPreview: originalPreview, editorRevision: capture.snapshot.nativeArchiveSHA256
-            )
-            // The local SDK capture has already terminally retired its native
-            // editor. Keep its source token alive through the canonical CAS.
-            // The existing qualification host retains its original retirement.
-            if case .existing(let host) = nativeOwner { host.retire() }
-            let outcome = try await local.save(intent)
-            // A committedWithoutOwnership receipt is still an actual commit.
-            // Never throw cancellation/retirement after receiving that receipt.
-            committedOutcome = outcome
-            nativeOwner.retire()
-            source.retire()
-            local.retire()
+            let outcome = try await saveAttempt.perform(preparing: {
+                try source.requireCurrent()
+                guard local.isCurrent else { throw AnnotationLocalEditorError.retired }
+                viewController.view.isUserInteractionEnabled = false
+                viewController.view.endEditing(true)
+                // Only the SDK's registered-write/RPC barrier proves a flush.
+                let (capture, originalPreview) = try await nativeOwner.capture(
+                    maximumBodyBytes: TorahAnnotationPayloadLimits.maximumBodyBytes,
+                    qualificationPreview: textPreview
+                )
+                retainedCapture = capture
+                guard capture.snapshot.provenance.matchesCaptureBinding(binding) else {
+                    throw AnnotationLocalEditorError.wrongOwner
+                }
+                try source.requireCurrent()
+                try Self.assertUnchanged(snapshot, try await local.read())
+                try source.requireCurrent()
+                let body = TorahAnnotationEnvelope.RichBody(
+                    format: AnytypeOriginalEditorSnapshot.format,
+                    formatVersion: AnytypeOriginalEditorSnapshot.formatVersion,
+                    bytes: capture.snapshot.bodyBytes
+                )
+                return try local.prepareSave(
+                    snapshot: snapshot, mutationID: UUID(), body: body,
+                    textPreview: originalPreview, editorRevision: capture.snapshot.nativeArchiveSHA256
+                )
+            }, committing: { intent in
+                // Preserve the original qualification host's retirement. The
+                // local SDK's captured source remains alive through host CAS.
+                if case .existing(let host) = nativeOwner { host.retire() }
+                return try await local.save(intent)
+            })
+            finishSave(outcome)
             return outcome
         } catch {
-            if let captureFailure = error as? AnytypeOriginalEditorSnapshotCaptureFailure {
-                retainedFailureDirectory = captureFailure.retainedDirectoryURL
-            }
-            retire()
+            retainFailedSave(error)
             throw error
+        }
+    }
+
+    /// Uses the original transaction owner and prepared mutation ID. Its own
+    /// ledger distinguishes exact durable replay from stale source/revision;
+    /// reading a new snapshot here would incorrectly replace that authority.
+    func retrySave() async throws -> AnnotationLocalEditorOutcome {
+        guard canRetrySave else { throw AnnotationLocalEditorError.retired }
+        do {
+            let outcome = try await saveAttempt.retry(validatingOwner: {
+                try source.requireCurrent()
+                guard local.isCurrent else { throw AnnotationLocalEditorError.retired }
+            }, committing: { intent in
+                try await local.save(intent)
+            })
+            finishSave(outcome)
+            return outcome
+        } catch {
+            retainFailedSave(error)
+            throw error
+        }
+    }
+
+    private func finishSave(_ outcome: AnnotationLocalEditorOutcome) {
+        // Both outcome cases acknowledge a real durable commit. No late
+        // cancellation/currentness check may convert this receipt to failure.
+        committedOutcome = outcome
+        retire()
+    }
+
+    private func retainFailedSave(_ error: any Error) {
+        if let failure = error as? AnytypeOriginalEditorSnapshotCaptureFailure {
+            retainedFailureDirectory = failure.retainedDirectoryURL
+        }
+        // A capture/validation failure has no prepared write to retry.
+        // Keep source authority only for an eligible storage error after a
+        // complete capture, under this SAME still-live original host owner.
+        if Task.isCancelled || !saveAttempt.canRetry || !source.isCurrent || !local.isCurrent {
+            retire()
         }
     }
 
@@ -373,6 +514,7 @@ final class AnnotationOriginalEditorMount {
 
 
     func retire() {
+        saveAttempt.retire()
         nativeOwner.retire()
         source.retire()
         local.retire()

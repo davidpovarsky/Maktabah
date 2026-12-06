@@ -582,7 +582,12 @@ final class AnnotationOriginalEditorProductionPresentation: Identifiable {
     }
 
     var canSave: Bool { stage == .editing && !closed }
-    var canClose: Bool { stage != .saving }
+    var canClose: Bool { stage != .saving && !closed }
+    var hasUnconfirmedSave: Bool { mount?.hasUnconfirmedSave == true }
+    var canRetrySave: Bool { stage == .failed && !closed && mount?.canRetrySave == true }
+    var requiresDiscardConfirmation: Bool {
+        !closed && (stage == .editing || hasUnconfirmedSave)
+    }
 
     #if !MAKTABAH_EXTENSION
     /// Presentation preference only, bound to this live original source owner.
@@ -673,13 +678,19 @@ final class AnnotationOriginalEditorProductionPresentation: Identifiable {
         stage = .editing
     }
 
-    func save() {
-        guard canSave, operation == nil, let mount else { return }
+    func save() { startSave(retrying: false) }
+
+    func retrySave() { startSave(retrying: true) }
+
+    private func startSave(retrying: Bool) {
+        guard operation == nil, let mount, retrying ? canRetrySave : canSave else { return }
         stage = .saving
         operation = Task { [self] in
             defer { operation = nil }
             do {
-                let outcome = try await mount.save()
+                let outcome: AnnotationLocalEditorOutcome
+                if retrying { outcome = try await mount.retrySave() }
+                else { outcome = try await mount.save() }
                 switch outcome {
                 case .committed, .completedWithoutOwnership:
                     if !closed { stage = .saved }
@@ -770,9 +781,11 @@ final class AnnotationOriginalEditorProductionPresentation: Identifiable {
         }
     }
 
-    func close() {
-        guard canClose else { return }
+    @discardableResult
+    func close(discardingChanges: Bool = false) -> Bool {
+        guard canClose, !requiresDiscardConfirmation || discardingChanges else { return false }
         retire()
+        return true
     }
 
     func retire() {
@@ -841,8 +854,24 @@ struct AnnotationOriginalEditorProductionView: View {
                             Text("The editor could not finish", tableName: "OriginalAnnotationEditor")
                         } icon: { Image(systemName: "exclamationmark.triangle") }
                     } description: {
-                        Text("Close the editor and reopen the note to check the saved version.",
-                             tableName: "OriginalAnnotationEditor")
+                        if model.canRetrySave {
+                            Text("The save could not be confirmed. Your captured changes remain available while this editor stays open.",
+                                 tableName: "OriginalAnnotationEditor")
+                        } else if model.hasUnconfirmedSave {
+                            Text("This editor can no longer save this draft. Saving has not been confirmed.",
+                                 tableName: "OriginalAnnotationEditor")
+                        } else {
+                            Text("Close the editor and reopen the note to check the saved version.",
+                                 tableName: "OriginalAnnotationEditor")
+                        }
+                    } actions: {
+                        if model.canRetrySave {
+                            Button { model.retrySave() } label: {
+                                Text("Retry Save", tableName: "OriginalAnnotationEditor")
+                            }
+                            .buttonStyle(.borderedProminent)
+                            .accessibilityIdentifier("annotation-expanded-editor-retry-save")
+                        }
                     }
                 case .closed:
                     EmptyView()
@@ -905,7 +934,7 @@ struct AnnotationOriginalEditorProductionView: View {
                 }
                 ToolbarItem(placement: .cancellationAction) {
                     Button {
-                        if model.canSave { showDiscardConfirmation = true }
+                        if model.requiresDiscardConfirmation { showDiscardConfirmation = true }
                         else { closeOriginalEditor() }
                     } label: {
                         Text("Close", tableName: "OriginalAnnotationEditor")
@@ -929,16 +958,26 @@ struct AnnotationOriginalEditorProductionView: View {
                 Text("Discard this draft?", tableName: "OriginalAnnotationEditor"),
                 isPresented: $showDiscardConfirmation, titleVisibility: .visible
             ) {
-                Button(role: .destructive) { closeOriginalEditor() } label: {
+                Button(role: .destructive) { closeOriginalEditor(discardingChanges: true) } label: {
                     Text("Discard draft", tableName: "OriginalAnnotationEditor")
                 }
                 Button(role: .cancel) {} label: {
-                    Text("Continue editing", tableName: "OriginalAnnotationEditor")
+                    if model.hasUnconfirmedSave {
+                        Text("Keep draft open", tableName: "OriginalAnnotationEditor")
+                    } else {
+                        Text("Continue editing", tableName: "OriginalAnnotationEditor")
+                    }
                 }
             } message: {
-                Text("The saved note will stay unchanged.", tableName: "OriginalAnnotationEditor")
+                if model.hasUnconfirmedSave {
+                    Text("Saving has not been confirmed. Closing discards this draft; an earlier save may already have updated the saved note.",
+                         tableName: "OriginalAnnotationEditor")
+                } else {
+                    Text("The saved note will stay unchanged.", tableName: "OriginalAnnotationEditor")
+                }
             }
         }
+        .interactiveDismissDisabled(model.requiresDiscardConfirmation || !model.canClose)
         .task {
             if !retainsModelWhenHidden { await model.begin() }
         }
@@ -947,9 +986,8 @@ struct AnnotationOriginalEditorProductionView: View {
         }
     }
 
-    private func closeOriginalEditor() {
-        guard model.canClose else { return }
-        model.close()
+    private func closeOriginalEditor(discardingChanges: Bool = false) {
+        guard model.close(discardingChanges: discardingChanges) else { return }
         #if !MAKTABAH_EXTENSION
         if let closeRetainedPresentation { closeRetainedPresentation(); return }
         #endif
