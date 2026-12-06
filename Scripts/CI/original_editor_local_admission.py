@@ -382,6 +382,25 @@ POSTBUILD_CONTROL = {
     'anchor_sha256': 'f8652e90b6102cf44c3c47c68121075b9c9c9dc587cc24be6b9d660ff3a43999',
     'anchor_body_sha256': 'ac571803dc226843ceb6a17954d99f71650b6dc86fcad43be2cb64caf3885075',
 }
+# This successor preserves the failed 45c2 continuation as an additional
+# immutable input. It carries no framework build or runtime acceptance.
+POSTBUILD_SIGNING_EXECUTION = 'local-87cbfb06-d6fc-4157-9d8d-197f74a6874c'
+POSTBUILD_PREDECESSOR_EXECUTION = 'local-412f612d-feca-49f3-9c06-018317a6efb9'
+POSTBUILD_SIGNING_CONTROL = {
+    'sha': 'f457074bee12f15ea805306ba04a7a4909ca7f1b',
+    'tree': '084d8f78a45b1f5dac1f44e7c871e6b423c9b470',
+    'files_sha256': '9742d0174488e7211069f491c4cb6a04a69a9ad95b2f75ab814cd720184bfd61',
+    'predecessor_sha256': '943705caa7adc4003e35ff19588fcba0e377b7b4d38dc9aab1cd45d6577f94c2',
+    'predecessor_body_sha256': '34c29b184770efaa2d23172a4a3bb112dd82b872b07805b0a8b4ec9d09d6e1bb',
+}
+# These four published review logs are genuinely empty. The entire 75-file
+# map remains hash-bound; no empty source member or legacy relaxation is allowed.
+POSTBUILD_SIGNING_EMPTY_LOGS = {
+    'Tools/OriginalEditor/ApplicationRelease/SIGNING_SOURCE_REVIEW/actual-predecessor.stderr.log',
+    'Tools/OriginalEditor/ApplicationRelease/SIGNING_SOURCE_REVIEW/actual-source.stderr.log',
+    'Tools/OriginalEditor/ApplicationRelease/SIGNING_SOURCE_REVIEW/focused.stdout.log',
+    'Tools/OriginalEditor/ApplicationRelease/SIGNING_SOURCE_REVIEW/inverse.stderr.log',
+}
 POSTBUILD_RUNNER = 'Tools/OriginalEditor/ApplicationRelease/run_application_debug_postbuild.py'
 POSTBUILD_REEXPORT = {
     'status': 'EXACT_ORIGINAL_NATIVE02_EXPORT_BYTES',
@@ -410,12 +429,66 @@ def postbuild_time(value):
     return result
 
 
+def validate_postbuild_predecessor(value):
+    previous = value['predecessor']
+    name = 'Tools/OriginalEditor/ApplicationRelease/postbuild01-closed-inputs.json'
+    require(type(previous) is dict
+            and postbuild_json_digest(previous) == POSTBUILD_SIGNING_CONTROL['predecessor_body_sha256']
+            and value['controller']['files'].get(name, {}).get('sha256')
+                == POSTBUILD_SIGNING_CONTROL['predecessor_sha256'],
+            'Post-build predecessor raw source or complete evidence body changed')
+    require(previous['schema'] == 'otzaria.original-editor.closed-postbuild-predecessor/1'
+            and previous['source_sha'] == value['source_sha']
+            and previous['compiled_owner'] == value['compiled_owner']
+            and previous['compiled_control'] == value['compiled_control']
+            and previous['original_inputs_sha256'] == value['anchor_sha256']
+            and previous['controller']['sha'] == POSTBUILD_CONTROL['sha']
+            and previous['controller']['tree'] == POSTBUILD_CONTROL['tree']
+            and postbuild_json_digest(previous['controller']['files']) == POSTBUILD_CONTROL['files_sha256']
+            and previous['controller']['root'] != value['controller']['root']
+            and previous['execution_id'] == POSTBUILD_PREDECESSOR_EXECUTION
+            and previous['execution_id'] != value['execution_id']
+            and previous['status'] == 'FAIL'
+            and previous['phase'] == 'CONTINUATION_ORIGINAL_COMPILED_OUTPUTS'
+            and previous['error'] == 'Aliased native source input'
+            and previous['external_consumer_build'] == 'NOT_RUN'
+            and previous['verified_runtime_observations'] == []
+            and type(previous['new_framework_builds']) is int and previous['new_framework_builds'] == 0
+            and previous['acceptance'] == 'PROVENANCE_ONLY_NOT_ACCEPTANCE',
+            'Post-build predecessor changed its original owner, controller or failed outcome')
+    prior = postbuild_path(previous['evidence_root'], 'predecessor evidence')
+    require(previous['root'] == value['root'] and previous['work_root'] == value['work_root']
+            and prior.parent == Path(value['root']) / 'build'
+            and str(prior) not in (value['evidence_root'], value['work_root'],
+                                   value['original_inputs']['original_evidence'])
+            and previous['source_before_sha256'] == previous['source_after_sha256']
+                == 'cf0e241d0721cf5c8ff1820729277834411dbb841f22c6a48302c802e5b94863'
+            and len(previous['original_files']) == 2925
+            and len(previous['partial_export_files']) == 9475,
+            'Post-build predecessor source, raw evidence or preserved partial export changed')
+    delta = postbuild_time(value['started_at']) - datetime.fromisoformat('1970-01-01T00:00:00+00:00')
+    started_ns = (delta.days * 86400 + delta.seconds) * 1000000000 + delta.microseconds * 1000
+    require(started_ns >= previous['original_files'][str(prior / 'execution.json')]['mtime_ns'],
+            'Post-build successor predates the closed predecessor execution')
+    return {'execution_id': previous['execution_id'], 'controller_sha': previous['controller']['sha'],
+            'raw_sha256': POSTBUILD_SIGNING_CONTROL['predecessor_sha256'],
+            'body_sha256': POSTBUILD_SIGNING_CONTROL['predecessor_body_sha256'],
+            'status': 'FAIL', 'original_failure_preserved': True,
+            'new_framework_builds': 0, 'native_stageb_qualified': False}
+
+
 def validate_postbuild_execution(value, before, compiled):
     keys = {'schema', 'execution_id', 'source_sha', 'source_tree', 'compiled_owner',
             'compiled_control', 'controller', 'anchor_sha256', 'original_inputs',
             'root', 'evidence_root', 'work_root', 'host', 'argv', 'started_at',
             'acceptance', 'new_framework_builds', 'original_failed_execution_preserved'}
-    require(type(value) is dict and set(value) == keys and value['schema'] == POSTBUILD_SCHEMA
+    require(type(value) is dict and type(value.get('controller')) is dict,
+            'Post-build provenance lacks its explicit controller')
+    signing = value['controller'].get('sha') == POSTBUILD_SIGNING_CONTROL['sha']
+    control = POSTBUILD_SIGNING_CONTROL if signing else POSTBUILD_CONTROL
+    if signing:
+        keys.add('predecessor')
+    require(set(value) == keys and value['schema'] == POSTBUILD_SCHEMA
             and value['source_sha'] == before.get('head_sha') == ARCHIVED_APPLICATION_SOURCE
             and value['acceptance'] == 'PROVENANCE_ONLY_NOT_ACCEPTANCE'
             and type(value['new_framework_builds']) is int and value['new_framework_builds'] == 0
@@ -439,24 +512,30 @@ def validate_postbuild_execution(value, before, compiled):
     require(isinstance(execution, str)
             and re.fullmatch(r'local-[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}', execution)
             and str(uuid.UUID(execution[6:])) == execution[6:]
-            and execution != identity['run_id'],
+            and execution != identity['run_id']
+            and ((signing and execution == POSTBUILD_SIGNING_EXECUTION)
+                 or (not signing and execution != POSTBUILD_SIGNING_EXECUTION)),
             'Post-build continuation must have its own canonical execution UUID')
     controller = value['controller']
     require(type(controller) is dict and set(controller) == {'sha', 'tree', 'root', 'files'}
-            and controller['sha'] == POSTBUILD_CONTROL['sha']
-            and controller['tree'] == POSTBUILD_CONTROL['tree'],
+            and controller['sha'] == control['sha']
+            and controller['tree'] == control['tree'],
             'Unreviewed post-build controller Git identity')
     control_root = postbuild_path(controller['root'], 'controller')
     files = controller['files']
-    require(type(files) is dict and len(files) == 56, 'Incomplete post-build controller file map')
+    require(type(files) is dict and len(files) == (75 if signing else 56),
+            'Incomplete post-build controller file map')
     for name, row in files.items():
         require(isinstance(name, str) and name.startswith('Tools/OriginalEditor/ApplicationRelease/')
                 and str(Path(name)) == name and '..' not in Path(name).parts
                 and type(row) is dict and set(row) == {'bytes', 'sha256'}
-                and type(row['bytes']) is int and row['bytes'] > 0
+                and type(row['bytes']) is int
+                and (row['bytes'] > 0 or (signing and name in POSTBUILD_SIGNING_EMPTY_LOGS
+                    and row['bytes'] == 0
+                    and row['sha256'] == 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'))
                 and isinstance(row['sha256'], str) and re.fullmatch(r'[a-f0-9]{64}', row['sha256']),
                 'Malformed post-build controller source member')
-    require(postbuild_json_digest(files) == POSTBUILD_CONTROL['files_sha256']
+    require(postbuild_json_digest(files) == control['files_sha256']
             and POSTBUILD_RUNNER in files, 'Post-build controller source closure changed')
     anchor = value['original_inputs']
     require(type(anchor) is dict and value['anchor_sha256'] == POSTBUILD_CONTROL['anchor_sha256']
@@ -492,13 +571,17 @@ def validate_postbuild_execution(value, before, compiled):
                 '--import-abi-sha256': anchor['original_files'][str(origin / 'original-native-adoption.json')]['sha256']}
     require(dict(zip(names, argv[4::2])) == expected,
             'Post-build invocation changed its original source, ABI or execution inputs')
-    return {'controller_sha': controller['sha'], 'controller_tree': controller['tree'],
-            'file_map_sha256': POSTBUILD_CONTROL['files_sha256'], 'files': len(files),
+    predecessor = validate_postbuild_predecessor(value) if signing else None
+    proof = {'controller_sha': controller['sha'], 'controller_tree': controller['tree'],
+            'file_map_sha256': control['files_sha256'], 'files': len(files),
             'execution_id': execution, 'compiled_execution_id': identity['run_id'],
             'compiled_control_sha': EXTERNAL_DEBUG_CONTROL['sha'],
             'anchor_sha256': value['anchor_sha256'], 'original_failure_preserved': True,
             'new_framework_builds': 0, 'native_stageb_qualified': False,
             'scope': 'EXACT_POSTBUILD_EXECUTION_PROVENANCE_ONLY'}
+    if predecessor is not None:
+        proof['predecessor_provenance'] = predecessor
+    return proof
 
 
 def validate_debug_control_binding(config, qualification, before):
@@ -569,7 +652,10 @@ def validate_release_debug_control_binding(config, qualification, before):
     proof = validate_external_debug_control(observation, EXTERNAL_DEBUG_CONTROL['sha'], before)
     if post in value:
         continuation = validate_postbuild_execution(value[post], before, observation)
-        require(config['run_id'] != value[post]['execution_id'],
+        owners = {value[post]['execution_id']}
+        if 'predecessor_provenance' in continuation:
+            owners.add(continuation['predecessor_provenance']['execution_id'])
+        require(config['run_id'] not in owners,
                 'Release compiler cannot borrow the post-build continuation UUID')
         proof = {**proof, 'postbuild_provenance': continuation}
     return {**proof, 'debug_execution_id': value['run_id'],
