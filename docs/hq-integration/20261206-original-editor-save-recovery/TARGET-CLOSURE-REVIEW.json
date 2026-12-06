@@ -1,0 +1,183 @@
+{
+  "actual_native_runs": 0,
+  "claims_full_app_acceptance": false,
+  "manifest_sha256": "0e98c691bff642e0b119cea95285bb3fa92d825275b2efc4efb80059344a5c72",
+  "pbx_blob": "e3f6d34ee6aa9f4f2a39ef54bf42a3b8fcd27723",
+  "pbx_sha256": "7ab0767a5a351e6bcbfa3e03afd0d40ca5f0e49d11e291597b0b08675159694b",
+  "root_review_source": "7972b2499ced3dc80b8339a8dba8ab280a6776a2",
+  "source": "bdc1d4d8ded2157bc4c8ad0f2676c0330f7188be",
+  "synchronized_groups": {
+    "4BD8A4E8307E521A00E04BCB": {
+      "isa": "PBXFileSystemSynchronizedRootGroup",
+      "path": "MaktabahTests",
+      "sourceTree": "<group>"
+    },
+    "DB44B80150B4C113F2D62723": {
+      "isa": "PBXFileSystemSynchronizedRootGroup",
+      "path": "Maktabah-iOSNativeTests",
+      "sourceTree": "<group>"
+    },
+    "F30578032FA46222005732C6": {
+      "isa": "PBXFileSystemSynchronizedRootGroup",
+      "path": "Maktabah-iOSUITests",
+      "sourceTree": "<group>"
+    }
+  },
+  "targets": [
+    {
+      "id": "F30578012FA46222005732C6",
+      "name": "Maktabah-iOSUITests",
+      "productType": "com.apple.product-type.bundle.ui-testing",
+      "selected": [],
+      "source_count": 3,
+      "sync_groups": [
+        "F30578032FA46222005732C6"
+      ]
+    },
+    {
+      "id": "4BD8A4E6307E521A00E04BCB",
+      "name": "MaktabahTests",
+      "productType": "com.apple.product-type.bundle.unit-test",
+      "selected": [],
+      "source_count": 0,
+      "sync_groups": [
+        "4BD8A4E8307E521A00E04BCB"
+      ]
+    },
+    {
+      "id": "9A7A8DF8CEC43F196DDCD80A",
+      "name": "Maktabah-iOSNativeTests",
+      "productType": "com.apple.product-type.bundle.unit-test",
+      "selected": [],
+      "source_count": 0,
+      "sync_groups": [
+        "DB44B80150B4C113F2D62723"
+      ]
+    },
+    {
+      "id": "E7DB4E266EA0A730A28AF4DD",
+      "name": "MaktabahAction",
+      "productType": "com.apple.product-type.app-extension",
+      "selected": [
+        {
+          "build": "53E18D942FC6A070316E5C09",
+          "name": "Source/Core/Database/SQLiteDatabase.swift",
+          "path": "Source/Core/Database/SQLiteDatabase.swift",
+          "ref": "7DD44032A6D7C1D3F19BEB40"
+        }
+      ],
+      "source_count": 184,
+      "sync_groups": []
+    },
+    {
+      "id": "4B3202272EDAFE85003B95D1",
+      "name": "Maktabah",
+      "productType": "com.apple.product-type.application",
+      "selected": [
+        {
+          "build": "F321672E2FBB2C0D00601DB3",
+          "name": "SQLiteDatabase.swift",
+          "path": "Source/Core/Database/SQLiteDatabase.swift",
+          "ref": "F321672C2FBB2C0D00601DB3"
+        }
+      ],
+      "source_count": 393,
+      "sync_groups": []
+    },
+    {
+      "id": "FA8F239DCEBD598462DDE4FA",
+      "name": "MaktabahShare",
+      "productType": "com.apple.product-type.app-extension",
+      "selected": [
+        {
+          "build": "C28BC9E712DBB4F1EF18C1D2",
+          "name": "Source/Core/Database/SQLiteDatabase.swift",
+          "path": "Source/Core/Database/SQLiteDatabase.swift",
+          "ref": "7DD44032A6D7C1D3F19BEB40"
+        }
+      ],
+      "source_count": 206,
+      "sync_groups": []
+    },
+    {
+      "id": "F6ECDC9818CEE264FFF08A88",
+      "name": "MaktabahSpotlightPreview",
+      "productType": "com.apple.product-type.app-extension",
+      "selected": [
+        {
+          "build": "2A8B0085E9EDD0F953629447",
+          "name": "Source/Core/Database/SQLiteDatabase.swift",
+          "path": "Source/Core/Database/SQLiteDatabase.swift",
+          "ref": "7DD44032A6D7C1D3F19BEB40"
+        }
+      ],
+      "source_count": 169,
+      "sync_groups": []
+    },
+    {
+      "id": "2D2AA56E77D91C1C5D1DBB8D",
+      "name": "MaktabahSystemIntents",
+      "productType": "com.apple.product-type.extensionkit-extension",
+      "selected": [
+        {
+          "build": "731BDE59E6F46EE218CE18D0",
+          "name": "Source/Core/Database/SQLiteDatabase.swift",
+          "path": "Source/Core/Database/SQLiteDatabase.swift",
+          "ref": "7DD44032A6D7C1D3F19BEB40"
+        }
+      ],
+      "source_count": 187,
+      "sync_groups": []
+    },
+    {
+      "id": "A4F8961C86444956FF410500",
+      "name": "MaktabahWidgetExtension",
+      "productType": "com.apple.product-type.app-extension",
+      "selected": [],
+      "source_count": 20,
+      "sync_groups": []
+    },
+    {
+      "id": "F30576DD2FA46222005732C6",
+      "name": "Maktabah-iOS",
+      "productType": "com.apple.product-type.application",
+      "selected": [
+        {
+          "build": "0A5B8A034B694C2818E41C8A",
+          "name": "Annotations/LocalEditor/AnnotationOriginalEditorMount.swift",
+          "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorMount.swift",
+          "ref": "7582DC05D9E1950BEEE7D085"
+        },
+        {
+          "build": "A23C88CD6F7976C532E4814B",
+          "name": "Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift",
+          "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift",
+          "ref": "2321608E49BB0C5B98FCDC23"
+        },
+        {
+          "build": "F321672D2FBB2C0D00601DB3",
+          "name": "SQLiteDatabase.swift",
+          "path": "Source/Core/Database/SQLiteDatabase.swift",
+          "ref": "F321672C2FBB2C0D00601DB3"
+        }
+      ],
+      "source_count": 732,
+      "sync_groups": []
+    },
+    {
+      "id": "4B7C90A02F83494200454BE1",
+      "name": "Maktabah-Direct",
+      "productType": "com.apple.product-type.application",
+      "selected": [
+        {
+          "build": "F321672F2FBB2C0D00601DB3",
+          "name": "SQLiteDatabase.swift",
+          "path": "Source/Core/Database/SQLiteDatabase.swift",
+          "ref": "F321672C2FBB2C0D00601DB3"
+        }
+      ],
+      "source_count": 393,
+      "sync_groups": []
+    }
+  ]
+}

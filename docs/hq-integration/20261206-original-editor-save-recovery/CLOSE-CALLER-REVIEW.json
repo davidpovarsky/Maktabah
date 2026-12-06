@@ -1,0 +1,62 @@
+{
+  "candidate_close_method": "private func closeOriginalEditor(discardingChanges: Bool = false) {\n        guard model.close(discardingChanges: discardingChanges) else { return }\n        #if !MAKTABAH_EXTENSION\n        if let closeRetainedPresentation { closeRetainedPresentation(); return }\n        #endif\n        dismiss()\n    }",
+  "candidate_files": {
+    "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift": {
+      "bytes": 20418,
+      "sha256": "f9290216942fc13af788294174d48fb9b68ebe5f2d6e484df5353a1fa3ef5270"
+    },
+    "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPresentationHost.swift": {
+      "bytes": 15782,
+      "sha256": "3ff81da5cc00e8700bbc11b7ead28e5a5a8b2be372b02384cf60e6110d06b750"
+    },
+    "Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationEditorUI.swift": {
+      "bytes": 14999,
+      "sha256": "ecb76cf2e851fcbb82d774fbed9b8ae2e6258c08168e64416d3ffcabd158bf44"
+    },
+    "Source/ChavrusaText/MiniApps/OtzariaMiniAppsCoordinator.swift": {
+      "bytes": 43371,
+      "sha256": "bb05af91602fb24139f9ff167bbe86c842671bd3b8796c326375ed5b3acba922"
+    }
+  },
+  "coverage": {
+    "missing_source_code_files": [],
+    "pbx_blob": "e3f6d34ee6aa9f4f2a39ef54bf42a3b8fcd27723",
+    "source": "7972b2499ced3dc80b8339a8dba8ab280a6776a2",
+    "source_code_files": 991,
+    "source_scope_worktree_changes": ""
+  },
+  "files": {
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift": {
+      "bytes": 61066,
+      "sha256": "3d44dd210873b7d23f9699b4067ad9fee4ffe7adad9ce8c476dbb4b53728bf91",
+      "stable_during_read": true
+    },
+    "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift": {
+      "bytes": 20418,
+      "sha256": "f9290216942fc13af788294174d48fb9b68ebe5f2d6e484df5353a1fa3ef5270",
+      "stable_during_read": true
+    },
+    "Source/ChavrusaText/MiniApps/OtzariaMiniAppsCoordinator.swift": {
+      "bytes": 43371,
+      "sha256": "bb05af91602fb24139f9ff167bbe86c842671bd3b8796c326375ed5b3acba922",
+      "stable_during_read": true
+    }
+  },
+  "observed_at": "2026-12-06T18:04:28.987540+00:00",
+  "retained_host_files": {
+    "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPresentationHost.swift": {
+      "bytes": 15782,
+      "sha256": "3ff81da5cc00e8700bbc11b7ead28e5a5a8b2be372b02384cf60e6110d06b750"
+    },
+    "Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationEditorUI.swift": {
+      "bytes": 14999,
+      "sha256": "ecb76cf2e851fcbb82d774fbed9b8ae2e6258c08168e64416d3ffcabd158bf44"
+    }
+  },
+  "search": {
+    "code": 0,
+    "err": "",
+    "out": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift\nSource/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift\nSource/ChavrusaText/MiniApps/OtzariaMiniAppsCoordinator.swift\n"
+  },
+  "source": "7972b2499ced3dc80b8339a8dba8ab280a6776a2"
+}
