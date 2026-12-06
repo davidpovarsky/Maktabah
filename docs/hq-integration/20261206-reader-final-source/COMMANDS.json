@@ -1,0 +1,130 @@
+[
+  {
+    "args": [
+      "status",
+      "--porcelain=v1"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "branch",
+      "--show-current"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "fetch",
+      "--no-tags",
+      "origin",
+      "1ae37ee59fdc7066c547034856e599a79f2e41ad",
+      "6a36ed34fe665b0f36287e3d60982cd9142c8fd1",
+      "29e7b8e9db56813b448cfa14fb4679d9ba58ca9a"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "diff",
+      "--name-only",
+      "72a11731c222f971bcaab29d75892924459401a9",
+      "1ae37ee59fdc7066c547034856e599a79f2e41ad"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "diff",
+      "--name-only",
+      "52bc1cb3217b0bf8bc231be38c4237257cc6980f",
+      "6a36ed34fe665b0f36287e3d60982cd9142c8fd1"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "diff",
+      "--name-only",
+      "ef56aa2107fa8c240929a89f9aa036d3f4750b14",
+      "29e7b8e9db56813b448cfa14fb4679d9ba58ca9a"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "merge",
+      "--no-ff",
+      "--no-edit",
+      "29e7b8e9db56813b448cfa14fb4679d9ba58ca9a",
+      "-m",
+      "Declare original Expo target generator in exact release-input provenance"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "merge",
+      "--no-ff",
+      "--no-edit",
+      "1ae37ee59fdc7066c547034856e599a79f2e41ad",
+      "-m",
+      "Integrate original Reader menu retained-source and database lifetime authority"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "merge",
+      "--no-ff",
+      "--no-edit",
+      "6a36ed34fe665b0f36287e3d60982cd9142c8fd1",
+      "-m",
+      "Preserve original Reader TOC structure and navigation continuity"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "diff",
+      "--name-only",
+      "ef56aa2107fa8c240929a89f9aa036d3f4750b14",
+      "HEAD"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "diff",
+      "--check",
+      "ef56aa2107fa8c240929a89f9aa036d3f4750b14",
+      "HEAD",
+      "--",
+      "Source",
+      "Scripts",
+      "Tests"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "status",
+      "--porcelain=v1"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0
+  }
+]

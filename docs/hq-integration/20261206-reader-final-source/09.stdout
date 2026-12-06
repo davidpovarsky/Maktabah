@@ -1,0 +1,246 @@
+Merge made by the 'ort' strategy.
+ .../ViewModel/Extensions/Reader+Annotation.swift   |  130 +
+ Source/UI/iOS/Wrappers/iOSIbarotTextView.swift     |  140 +-
+ Tests/HQ/reader-annotation-menu/CASE-ORACLE.json   |   92 +
+ Tests/HQ/reader-annotation-menu/MenuControls.swift |  364 ++
+ Tests/HQ/reader-annotation-menu/MenuPorts.swift    |  202 +
+ Tests/HQ/reader-annotation-menu/README.md          |   11 +
+ Tests/HQ/reader-annotation-menu/run_native.py      |  207 +
+ .../reader-annotation-menu/scoped_environment.py   |   62 +
+ Tests/HQ/reader-annotation-menu/source_shell.py    |  155 +
+ .../ARCHIVE-MANIFEST.json                          | 3980 ++++++++++++++++++++
+ .../20261206-reader-menu-source/CUSTODY.json       |   45 +
+ .../EXTENSION-GUARD-NOTE.md                        |    5 +
+ .../20261206-reader-menu-source/MAC2-READBACK.json |    8 +
+ .../NATIVE-CONTEXT01.md                            |    5 +
+ .../NATIVE-CONTEXT02.md                            |    5 +
+ .../20261206-reader-menu-source/NATIVE-HANDOFF.md  |   52 +
+ .../OBSERVABLE-SOURCE-FIELDS.json                  |   14 +
+ .../OWNERSHIP-ADMISSION.json                       |  606 +++
+ .../PACKAGING-CUSTODY.json                         |   56 +
+ .../PRODUCT-AND-NATIVE-BINDINGS.json               |   16 +
+ .../PRODUCT-SOURCE-BINDINGS.json                   |   16 +
+ .../20261206-reader-menu-source/PRODUCT.diff.json  |    9 +
+ .../20261206-reader-menu-source/README.md          |    3 +
+ .../SOURCE-PREPARATION-README.md                   |   31 +
+ .../TARGET-MEMBERSHIP.json                         |   80 +
+ .../UPSTREAM-COMPARE-METADATA.json                 |   20 +
+ .../UPSTREAM-OWNERSHIP.json                        |   26 +
+ .../raw/ADMISSION01.json                           |   21 +
+ .../raw/ADMISSION02.json                           |   30 +
+ .../raw/ADMISSION03.json                           |   21 +
+ .../raw/NATIVE-COMMAND01.json                      |    7 +
+ .../raw/NATIVE-COMMAND02.json                      |    7 +
+ .../raw/NATIVE-COMMAND03.json                      |    7 +
+ .../raw/NATIVE-CONTROLLER01.json                   |   14 +
+ .../raw/NATIVE-CONTROLLER02.json                   |   14 +
+ .../raw/NATIVE-CONTROLLER03.json                   |   27 +
+ .../raw/SOURCE-UPDATE02.json                       |   24 +
+ .../raw/SOURCE-UPDATE03.json                       |   25 +
+ .../raw/STAGING-COMMANDS.json                      |   52 +
+ .../20261206-reader-menu-source/raw/STAGING.json   |  253 ++
+ .../raw/clone-owned.stderr                         |    2 +
+ .../raw/clone-owned.stdout                         |    0
+ .../raw/context02-checkout.stderr                  |   11 +
+ .../raw/context02-checkout.stdout                  |    0
+ .../raw/context02-clean.stderr                     |    0
+ .../raw/context02-clean.stdout                     |    0
+ .../raw/context02-fetch.stderr                     |    2 +
+ .../raw/context02-fetch.stdout                     |    0
+ .../raw/context02-old-head.stderr                  |    0
+ .../raw/context02-old-head.stdout                  |    1 +
+ .../raw/context03-checkout.stderr                  |   11 +
+ .../raw/context03-checkout.stdout                  |    0
+ .../raw/context03-clean.stderr                     |    0
+ .../raw/context03-clean.stdout                     |    0
+ .../raw/context03-fetch.stderr                     |    2 +
+ .../raw/context03-fetch.stdout                     |    0
+ .../raw/context03-old-head.stderr                  |    0
+ .../raw/context03-old-head.stdout                  |    1 +
+ .../raw/donor-head.stderr                          |    0
+ .../raw/donor-head.stdout                          |    1 +
+ .../raw/exact-checkout.stderr                      |    1 +
+ .../raw/exact-checkout.stdout                      |    0
+ .../20261206-reader-menu-source/raw/head.stderr    |    0
+ .../20261206-reader-menu-source/raw/head.stdout    |    1 +
+ .../raw/immutable-fetch.stderr                     |    2 +
+ .../raw/immutable-fetch.stdout                     |    0
+ .../raw/input-driver.stderr                        |    0
+ .../raw/input-driver.stdout                        |  203 +
+ .../raw/native-attempt01/COMMANDS.json             |   18 +
+ .../FIXTURE-ENVIRONMENT-BINDING.json               |   12 +
+ .../raw/native-attempt01/OWNER-BINDINGS.json       |   25 +
+ .../raw/native-attempt01/RESULT.json               | 1464 +++++++
+ .../raw/native-attempt01/SOURCE-INPUTS.json        |  614 +++
+ .../raw/native-attempt01/baseline-BINDING.json     |   52 +
+ .../baseline-iOSIbarotTextView.swift               | 1606 ++++++++
+ .../raw/native-attempt01/candidate-BINDING.json    |  101 +
+ .../candidate-iOSIbarotTextView.swift              | 1708 +++++++++
+ .../raw/native-attempt01/compile.log.json          |    9 +
+ .../original-MaktabahUserDataEnvironment.swift     |   56 +
+ .../raw/native-attempt02/COMMANDS.json             |   24 +
+ .../FIXTURE-ENVIRONMENT-BINDING.json               |   12 +
+ .../raw/native-attempt02/OWNER-BINDINGS.json       |   25 +
+ .../raw/native-attempt02/RESULT.json               | 1472 ++++++++
+ .../raw/native-attempt02/SOURCE-INPUTS.json        |  614 +++
+ .../raw/native-attempt02/baseline-BINDING.json     |   52 +
+ .../baseline-iOSIbarotTextView.swift               | 1606 ++++++++
+ .../raw/native-attempt02/candidate-BINDING.json    |  101 +
+ .../candidate-iOSIbarotTextView.swift              | 1708 +++++++++
+ .../raw/native-attempt02/compile.log.json          |    9 +
+ .../original-MaktabahUserDataEnvironment.swift     |   56 +
+ .../raw/native-attempt03/COMMANDS.json             |   57 +
+ .../FIXTURE-ENVIRONMENT-BINDING.json               |   12 +
+ .../raw/native-attempt03/OWNER-BINDINGS.json       |   25 +
+ .../raw/native-attempt03/RESULT.json               | 2034 ++++++++++
+ .../raw/native-attempt03/SOURCE-INPUTS.json        |  614 +++
+ .../raw/native-attempt03/baseline-BINDING.json     |   52 +
+ .../baseline-iOSIbarotTextView.swift               | 1606 ++++++++
+ .../raw/native-attempt03/binary-path.log           |    1 +
+ .../raw/native-attempt03/candidate-BINDING.json    |  101 +
+ .../candidate-iOSIbarotTextView.swift              | 1708 +++++++++
+ .../raw/native-attempt03/compile.log.json          |    9 +
+ .../raw/native-attempt03/menu-cases.log            |   14 +
+ .../original-MaktabahUserDataEnvironment.swift     |   56 +
+ .../raw/native-attempt03/owned-fixtures/CASES.json |  514 +++
+ .../native-attempt03/owned-fixtures/SUMMARY.json   |   14 +
+ .../raw/native-controller01.stderr.json            |    9 +
+ .../raw/native-controller01.stdout                 |    1 +
+ .../raw/native-controller02.stderr.json            |    9 +
+ .../raw/native-controller02.stdout                 |    1 +
+ .../raw/native-controller03.stderr.json            |    9 +
+ .../raw/native-controller03.stdout                 |    1 +
+ .../raw/origin-config.stderr                       |    0
+ .../raw/origin-config.stdout                       |    0
+ .../raw/publication01/LEASE01.json                 |   25 +
+ .../raw/publication01/LEASE02.json                 |   25 +
+ .../raw/publication01/LEASE03.json                 |   25 +
+ .../raw/sparse-enable.stderr                       |    0
+ .../raw/sparse-enable.stdout                       |    0
+ .../raw/sparse-mode.stderr                         |    0
+ .../raw/sparse-mode.stdout                         |    0
+ .../20261206-reader-menu-source/raw/status.stderr  |    0
+ .../20261206-reader-menu-source/raw/status.stdout  |    0
+ .../reader-menu-native-evidence.tar.gz             |  Bin 0 -> 6108262 bytes
+ 123 files changed, 25327 insertions(+), 19 deletions(-)
+ create mode 100644 Tests/HQ/reader-annotation-menu/CASE-ORACLE.json
+ create mode 100644 Tests/HQ/reader-annotation-menu/MenuControls.swift
+ create mode 100644 Tests/HQ/reader-annotation-menu/MenuPorts.swift
+ create mode 100644 Tests/HQ/reader-annotation-menu/README.md
+ create mode 100644 Tests/HQ/reader-annotation-menu/run_native.py
+ create mode 100644 Tests/HQ/reader-annotation-menu/scoped_environment.py
+ create mode 100644 Tests/HQ/reader-annotation-menu/source_shell.py
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/ARCHIVE-MANIFEST.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/CUSTODY.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/EXTENSION-GUARD-NOTE.md
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/MAC2-READBACK.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/NATIVE-CONTEXT01.md
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/NATIVE-CONTEXT02.md
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/NATIVE-HANDOFF.md
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/OBSERVABLE-SOURCE-FIELDS.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/OWNERSHIP-ADMISSION.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/PACKAGING-CUSTODY.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/PRODUCT-AND-NATIVE-BINDINGS.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/PRODUCT-SOURCE-BINDINGS.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/PRODUCT.diff.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/README.md
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/SOURCE-PREPARATION-README.md
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/TARGET-MEMBERSHIP.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/UPSTREAM-COMPARE-METADATA.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/UPSTREAM-OWNERSHIP.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/ADMISSION01.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/ADMISSION02.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/ADMISSION03.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/NATIVE-COMMAND01.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/NATIVE-COMMAND02.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/NATIVE-COMMAND03.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/NATIVE-CONTROLLER01.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/NATIVE-CONTROLLER02.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/NATIVE-CONTROLLER03.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/SOURCE-UPDATE02.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/SOURCE-UPDATE03.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/STAGING-COMMANDS.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/STAGING.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/clone-owned.stderr
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/clone-owned.stdout
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/context02-checkout.stderr
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/context02-checkout.stdout
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/context02-clean.stderr
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/context02-clean.stdout
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/context02-fetch.stderr
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/context02-fetch.stdout
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/context02-old-head.stderr
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/context02-old-head.stdout
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/context03-checkout.stderr
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/context03-checkout.stdout
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/context03-clean.stderr
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/context03-clean.stdout
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/context03-fetch.stderr
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/context03-fetch.stdout
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/context03-old-head.stderr
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/context03-old-head.stdout
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/donor-head.stderr
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/donor-head.stdout
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/exact-checkout.stderr
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/exact-checkout.stdout
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/head.stderr
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/head.stdout
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/immutable-fetch.stderr
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/immutable-fetch.stdout
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/input-driver.stderr
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/input-driver.stdout
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/native-attempt01/COMMANDS.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/native-attempt01/FIXTURE-ENVIRONMENT-BINDING.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/native-attempt01/OWNER-BINDINGS.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/native-attempt01/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/native-attempt01/SOURCE-INPUTS.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/native-attempt01/baseline-BINDING.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/native-attempt01/baseline-iOSIbarotTextView.swift
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/native-attempt01/candidate-BINDING.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/native-attempt01/candidate-iOSIbarotTextView.swift
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/native-attempt01/compile.log.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/native-attempt01/original-MaktabahUserDataEnvironment.swift
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/native-attempt02/COMMANDS.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/native-attempt02/FIXTURE-ENVIRONMENT-BINDING.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/native-attempt02/OWNER-BINDINGS.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/native-attempt02/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/native-attempt02/SOURCE-INPUTS.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/native-attempt02/baseline-BINDING.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/native-attempt02/baseline-iOSIbarotTextView.swift
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/native-attempt02/candidate-BINDING.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/native-attempt02/candidate-iOSIbarotTextView.swift
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/native-attempt02/compile.log.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/native-attempt02/original-MaktabahUserDataEnvironment.swift
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/native-attempt03/COMMANDS.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/native-attempt03/FIXTURE-ENVIRONMENT-BINDING.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/native-attempt03/OWNER-BINDINGS.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/native-attempt03/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/native-attempt03/SOURCE-INPUTS.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/native-attempt03/baseline-BINDING.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/native-attempt03/baseline-iOSIbarotTextView.swift
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/native-attempt03/binary-path.log
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/native-attempt03/candidate-BINDING.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/native-attempt03/candidate-iOSIbarotTextView.swift
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/native-attempt03/compile.log.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/native-attempt03/menu-cases.log
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/native-attempt03/original-MaktabahUserDataEnvironment.swift
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/native-attempt03/owned-fixtures/CASES.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/native-attempt03/owned-fixtures/SUMMARY.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/native-controller01.stderr.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/native-controller01.stdout
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/native-controller02.stderr.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/native-controller02.stdout
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/native-controller03.stderr.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/native-controller03.stdout
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/origin-config.stderr
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/origin-config.stdout
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/publication01/LEASE01.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/publication01/LEASE02.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/publication01/LEASE03.json
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/sparse-enable.stderr
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/sparse-enable.stdout
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/sparse-mode.stderr
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/sparse-mode.stdout
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/status.stderr
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/raw/status.stdout
+ create mode 100644 docs/hq-integration/20261206-reader-menu-source/reader-menu-native-evidence.tar.gz

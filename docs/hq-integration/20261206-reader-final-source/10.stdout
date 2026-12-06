@@ -1,0 +1,135 @@
+Merge made by the 'ort' strategy.
+ .../Reader/ViewModel/BookTOCViewModel.swift        |   53 +-
+ .../ViewModel/Extensions/Reader+Content.swift      |   17 +-
+ .../Reader/ViewModel/ReaderViewModel.swift         |   20 +-
+ .../reader/TOCNavigationContinuityBoundary.swift   |  219 +++
+ Tests/HQ/reader/TOCNavigationContinuityControls.py |  360 ++++
+ Tests/HQ/reader/TOCNavigationContinuityTests.swift |  319 +++
+ .../EVIDENCE-MANIFEST.json                         |  254 +++
+ .../20261206-reader-toc-navigation/HANDOFF.md      |   85 +
+ .../20261206-reader-toc-navigation/OWNERSHIP.json  |   34 +
+ .../20261206-reader-toc-navigation/PRODUCT.diff    |  201 ++
+ .../RAW-EVIDENCE.tgz                               |  Bin 0 -> 3032110 bytes
+ .../RAW-MANIFEST.json                              |  350 ++++
+ .../REQUIREMENTS.json                              |  172 ++
+ .../SOURCE-COMMIT.json                             |    7 +
+ .../SOURCE-INTAKE.json                             |   58 +
+ .../raw/native01/NATIVE-SUPERVISOR.py              |   42 +
+ .../raw/native01/PACKET.json                       |    7 +
+ .../raw/native01/native01/PREPARATION.json         | 1274 ++++++++++++
+ .../raw/native01/native01/RESULT.json              |   75 +
+ .../raw/native01/native01/baseline/compile.stderr  |   62 +
+ .../raw/native01/native01/baseline/compile.stdout  |    0
+ .../raw/native01/supervisor01/ADMISSION.json       |   32 +
+ .../raw/native01/supervisor01/COMMAND.json         |   21 +
+ .../raw/native01/supervisor01/LEASE-CLOSED.json    |   21 +
+ .../raw/native01/supervisor01/RESULT.json          |    8 +
+ .../raw/native01/supervisor01/stderr.log           |    1 +
+ .../raw/native01/supervisor01/stdout.log           |    1 +
+ .../raw/native02/NATIVE-SUPERVISOR.py              |   42 +
+ .../raw/native02/PACKET.json                       |    8 +
+ .../raw/native02/native02/PREPARATION.json         | 1274 ++++++++++++
+ .../raw/native02/native02/RESULT.json              |  106 +
+ .../native02/native02/baseline/OBSERVATION.json    | 2021 ++++++++++++++++++++
+ .../raw/native02/native02/baseline/compile.stderr  |    0
+ .../raw/native02/native02/baseline/compile.stdout  |    0
+ .../raw/native02/native02/baseline/runtime.stderr  |    0
+ .../raw/native02/native02/baseline/runtime.stdout  |  103 +
+ .../raw/native02/supervisor01/ADMISSION.json       |   15 +
+ .../raw/native02/supervisor01/COMMAND.json         |   21 +
+ .../raw/native02/supervisor01/LEASE-CLOSED.json    |   21 +
+ .../raw/native02/supervisor01/RESULT.json          |    8 +
+ .../raw/native02/supervisor01/stderr.log           |    1 +
+ .../raw/native02/supervisor01/stdout.log           |    1 +
+ .../raw/native03/NATIVE-SUPERVISOR.py              |   43 +
+ .../raw/native03/PACKET.json                       |    8 +
+ .../raw/native03/native03/PREPARATION.json         | 1274 ++++++++++++
+ .../raw/native03/native03/RESULT.json              | 1569 +++++++++++++++
+ .../raw/native03/native03/REUSED-BASELINE.json     |  918 +++++++++
+ .../native03/baseline/COMBINED-BASELINE.json       | 1322 +++++++++++++
+ .../native03/native03/baseline/OBSERVATION.json    |  275 +++
+ .../raw/native03/native03/baseline/compile.stderr  |    0
+ .../raw/native03/native03/baseline/compile.stdout  |    0
+ .../raw/native03/native03/baseline/runtime.stderr  |    0
+ .../raw/native03/native03/baseline/runtime.stdout  |    1 +
+ .../native03/native03/candidate/OBSERVATION.json   | 1964 +++++++++++++++++++
+ .../raw/native03/native03/candidate/compile.stderr |    0
+ .../raw/native03/native03/candidate/compile.stdout |    0
+ .../raw/native03/native03/candidate/runtime.stderr |    0
+ .../raw/native03/native03/candidate/runtime.stdout |    1 +
+ .../raw/native03/native03/lifecycle/compile.stderr |    0
+ .../raw/native03/native03/lifecycle/compile.stdout |    0
+ .../raw/native03/native03/lifecycle/runtime.stderr |    0
+ .../raw/native03/native03/lifecycle/runtime.stdout |    1 +
+ .../raw/native03/supervisor01/ADMISSION.json       |   15 +
+ .../raw/native03/supervisor01/COMMAND.json         |   23 +
+ .../raw/native03/supervisor01/LEASE-CLOSED.json    |   21 +
+ .../raw/native03/supervisor01/RESULT.json          |    8 +
+ .../raw/native03/supervisor01/stderr.log           |    1 +
+ .../raw/native03/supervisor01/stdout.log           |    1 +
+ 68 files changed, 14745 insertions(+), 14 deletions(-)
+ create mode 100644 Tests/HQ/reader/TOCNavigationContinuityBoundary.swift
+ create mode 100644 Tests/HQ/reader/TOCNavigationContinuityControls.py
+ create mode 100644 Tests/HQ/reader/TOCNavigationContinuityTests.swift
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/EVIDENCE-MANIFEST.json
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/HANDOFF.md
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/OWNERSHIP.json
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/PRODUCT.diff
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/RAW-EVIDENCE.tgz
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/RAW-MANIFEST.json
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/REQUIREMENTS.json
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/SOURCE-COMMIT.json
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/SOURCE-INTAKE.json
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native01/NATIVE-SUPERVISOR.py
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native01/PACKET.json
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native01/native01/PREPARATION.json
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native01/native01/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native01/native01/baseline/compile.stderr
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native01/native01/baseline/compile.stdout
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native01/supervisor01/ADMISSION.json
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native01/supervisor01/COMMAND.json
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native01/supervisor01/LEASE-CLOSED.json
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native01/supervisor01/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native01/supervisor01/stderr.log
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native01/supervisor01/stdout.log
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native02/NATIVE-SUPERVISOR.py
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native02/PACKET.json
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native02/native02/PREPARATION.json
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native02/native02/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native02/native02/baseline/OBSERVATION.json
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native02/native02/baseline/compile.stderr
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native02/native02/baseline/compile.stdout
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native02/native02/baseline/runtime.stderr
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native02/native02/baseline/runtime.stdout
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native02/supervisor01/ADMISSION.json
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native02/supervisor01/COMMAND.json
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native02/supervisor01/LEASE-CLOSED.json
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native02/supervisor01/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native02/supervisor01/stderr.log
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native02/supervisor01/stdout.log
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native03/NATIVE-SUPERVISOR.py
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native03/PACKET.json
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native03/native03/PREPARATION.json
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native03/native03/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native03/native03/REUSED-BASELINE.json
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native03/native03/baseline/COMBINED-BASELINE.json
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native03/native03/baseline/OBSERVATION.json
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native03/native03/baseline/compile.stderr
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native03/native03/baseline/compile.stdout
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native03/native03/baseline/runtime.stderr
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native03/native03/baseline/runtime.stdout
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native03/native03/candidate/OBSERVATION.json
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native03/native03/candidate/compile.stderr
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native03/native03/candidate/compile.stdout
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native03/native03/candidate/runtime.stderr
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native03/native03/candidate/runtime.stdout
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native03/native03/lifecycle/compile.stderr
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native03/native03/lifecycle/compile.stdout
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native03/native03/lifecycle/runtime.stderr
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native03/native03/lifecycle/runtime.stdout
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native03/supervisor01/ADMISSION.json
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native03/supervisor01/COMMAND.json
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native03/supervisor01/LEASE-CLOSED.json
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native03/supervisor01/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native03/supervisor01/stderr.log
+ create mode 100644 docs/hq-integration/20261206-reader-toc-navigation/raw/native03/supervisor01/stdout.log

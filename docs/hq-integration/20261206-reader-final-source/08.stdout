@@ -1,0 +1,37 @@
+Merge made by the 'ort' strategy.
+ Scripts/CI/reviewed_selected15_vendor.py           |   3 +-
+ .../ADMISSION.json                                 |  31 ++
+ .../CUSTODY-PLAN.json                              | 186 +++++++++++
+ .../CUSTODY-READY.json                             |  14 +
+ .../EXACT-DECLARATION.patch                        |  14 +
+ .../20261206-expo-provenance-closure/FAILURE.json  |   5 +
+ .../20261206-expo-provenance-closure/FILES.json    |  66 ++++
+ .../20261206-expo-provenance-closure/HANDOFF.md    |  11 +
+ .../HISTORICAL-AUTHENTICATION-STATE.json           |   9 +
+ .../ORIGINAL-AUTHENTICATION-FAILURE.log            |  15 +
+ .../20261206-expo-provenance-closure/RESULT.json   |  27 ++
+ .../REVIEW-ef56.json                               | 362 +++++++++++++++++++++
+ .../20261206-expo-provenance-closure/START.json    |  22 ++
+ .../fetch-final-frozen-source.log                  |   2 +
+ .../original-source-preparation-supervisor.py      | 106 ++++++
+ .../original-source-preparer.log                   |  10 +
+ .../source-preparation-supervisor.log              |   8 +
+ .../switch-final-frozen-source.log                 |   2 +
+ 18 files changed, 892 insertions(+), 1 deletion(-)
+ create mode 100644 docs/hq-integration/20261206-expo-provenance-closure/ADMISSION.json
+ create mode 100644 docs/hq-integration/20261206-expo-provenance-closure/CUSTODY-PLAN.json
+ create mode 100644 docs/hq-integration/20261206-expo-provenance-closure/CUSTODY-READY.json
+ create mode 100644 docs/hq-integration/20261206-expo-provenance-closure/EXACT-DECLARATION.patch
+ create mode 100644 docs/hq-integration/20261206-expo-provenance-closure/FAILURE.json
+ create mode 100644 docs/hq-integration/20261206-expo-provenance-closure/FILES.json
+ create mode 100644 docs/hq-integration/20261206-expo-provenance-closure/HANDOFF.md
+ create mode 100644 docs/hq-integration/20261206-expo-provenance-closure/HISTORICAL-AUTHENTICATION-STATE.json
+ create mode 100644 docs/hq-integration/20261206-expo-provenance-closure/ORIGINAL-AUTHENTICATION-FAILURE.log
+ create mode 100644 docs/hq-integration/20261206-expo-provenance-closure/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-expo-provenance-closure/REVIEW-ef56.json
+ create mode 100644 docs/hq-integration/20261206-expo-provenance-closure/START.json
+ create mode 100644 docs/hq-integration/20261206-expo-provenance-closure/fetch-final-frozen-source.log
+ create mode 100644 docs/hq-integration/20261206-expo-provenance-closure/original-source-preparation-supervisor.py
+ create mode 100644 docs/hq-integration/20261206-expo-provenance-closure/original-source-preparer.log
+ create mode 100644 docs/hq-integration/20261206-expo-provenance-closure/source-preparation-supervisor.log
+ create mode 100644 docs/hq-integration/20261206-expo-provenance-closure/switch-final-frozen-source.log

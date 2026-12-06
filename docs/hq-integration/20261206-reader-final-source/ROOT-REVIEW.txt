@@ -1,0 +1,1389 @@
+## menuRootProductReview
+{"path": "/Users/m1/builds/otz-reader-menu-source-e4c21e0a/source/docs/hq-integration/20261206-reader-menu-source/PRODUCT.diff", "bytes": 19831, "sha256": "2eb0ddf314cbb0042c6413e8de5e16d401376c883a2a4b28079d638b8e618d71"}
+diff --git a/Source/Features/Reader/ViewModel/Extensions/Reader+Annotation.swift b/Source/Features/Reader/ViewModel/Extensions/Reader+Annotation.swift
+index 9dd3f6dfb..a799a1b09 100644
+--- a/Source/Features/Reader/ViewModel/Extensions/Reader+Annotation.swift
++++ b/Source/Features/Reader/ViewModel/Extensions/Reader+Annotation.swift
+@@ -5,6 +5,136 @@
+ 
+ import Foundation
+ 
++
++#if os(iOS)
++import Combine
++
++/// A native menu retains the original Reader and annotation connection. It may
++/// dispatch one original action, never whichever callback a later redraw owns.
++@MainActor
++final class ReaderAnnotationMenuSource {
++    private let reader: ReaderViewModel
++    private let store: AnnotationStore
++    private let connection: AnnotationLocalEditorConnection
++    private let sourceText: String
++    private let original: Annotation?
++    private let observation: MaktabahNativeComponentSourceObservation
++    private let lifetime: AnnotationLocalEditorLifetime
++    private let storeChanges: AnyCancellable
++    private let validatePresentation: () throws -> Void
++    private var retirementSubscriptions: [AnyCancellable] = []
++    private var consumed = false
++
++    init(reader: ReaderViewModel, sourceText: String, existing: Annotation?,
++         validatePresentation: @escaping () throws -> Void) throws {
++        let store = reader.annotationStore
++        let lifetime = AnnotationLocalEditorLifetime()
++        // Subscribe before reading the original row. A -> B -> A publications
++        // cannot restore a retained menu, even when the final values compare equal.
++        let storeChanges = store.events.sink { _ in lifetime.retire() }
++        let observation = MaktabahNativeComponentSourceObservation {
++            _ = reader.currentBook; _ = reader.currentContentId; _ = reader.contentText
++            _ = reader.currentPage; _ = reader.currentPart; _ = reader.currentDestination
++            _ = reader.currentLocator; _ = reader.selectedTextVersion; _ = reader.backendSection
++            _ = reader.backendRenderModel; _ = reader.currentAnnotations; _ = reader.state
++            _ = TextViewState.shared.showHarakat; _ = TextViewState.shared.readerTextMode
++        }
++        let connection = try store.repository.captureLocalEditorConnection()
++        let original: Annotation? = try connection.database.withSerializedAccess {
++            try connection.lifetime.requireCurrent()
++            guard let existing else { return nil }
++            guard let id = existing.id,
++                  let stored = try store.repository.loadAnnotationById(id) else { throw Self.stale() }
++            // The original Reader may display a coordinate-only projection of a
++            // Study annotation. Its durable record and all other bytes stay intact.
++            var visible = existing
++            visible.range = stored.range
++            visible.rangeDiacritics = stored.rangeDiacritics
++            guard Self.sameRecord(visible, stored) else { throw Self.stale() }
++            return stored
++        }
++        self.reader = reader; self.store = store; self.connection = connection
++        self.sourceText = sourceText; self.original = original
++        self.observation = observation; self.lifetime = lifetime
++        self.storeChanges = storeChanges; self.validatePresentation = validatePresentation
++        try requireCurrent()
++    }
++
++    func retire() {
++        lifetime.retire()
++        observation.invalidate()
++    }
++
++    func retire(on name: Notification.Name, object: AnyObject) {
++        let lifetime = lifetime
++        retirementSubscriptions.append(
++            NotificationCenter.default.publisher(for: name, object: object).sink { _ in lifetime.retire() }
++        )
++    }
++
++    func perform(_ originalAction: () throws -> Void) throws {
++        guard !consumed else { retire(); throw Self.stale() }
++        consumed = true
++        do {
++            try requireCurrent()
++            try connection.database.withSerializedAccess {
++                // Profile disconnect uses this SAME original SQLite lock. Do
++                // not hold lifetime.withCurrent across Store/observer callbacks.
++                try requireCurrent()
++                try originalAction()
++            }
++            // The original write may publish its own retirement after COMMIT.
++            // Do not turn that completed original effect into a synthetic failure.
++        } catch {
++            retire()
++            throw error
++        }
++    }
++
++    private func requireCurrent() throws {
++        try lifetime.requireCurrent()
++        try observation.validate()
++        try connection.lifetime.requireCurrent()
++        guard reader.annotationStore === store,
++              SourceTextIdentity.sameBytes(reader.contentText, sourceText) else { throw Self.stale() }
++        try validatePresentation()
++        let actual = try store.repository.captureLocalEditorConnection()
++        guard actual.database === connection.database, actual.lifetime === connection.lifetime,
++              actual.databaseURL == connection.databaseURL else { throw Self.stale() }
++        if let original {
++            guard let id = original.id, let current = try store.repository.loadAnnotationById(id),
++                  Self.sameRecord(current, original) else { throw Self.stale() }
++        }
++        // Getters may reenter the original owners. Recheck the one-way witnesses
++        // after all reads; neither a callback nor an equal final value rearms them.
++        try connection.lifetime.requireCurrent()
++        try observation.validate()
++        try lifetime.requireCurrent()
++    }
++
++    private static func sameRecord(_ lhs: Annotation, _ rhs: Annotation) -> Bool {
++        func same(_ left: String?, _ right: String?) -> Bool {
++            switch (left, right) {
++            case (nil, nil): return true
++            case let (.some(left), .some(right)): return SourceTextIdentity.sameBytes(left, right)
++            default: return false
++            }
++        }
++        return lhs == rhs
++            && same(lhs.context, rhs.context) && same(lhs.note, rhs.note)
++            && same(lhs.ckRecordId, rhs.ckRecordId) && same(lhs.colorHex, rhs.colorHex)
++            && same(lhs.pageArb, rhs.pageArb) && same(lhs.partArb, rhs.partArb)
++            && same(lhs.backendLocator?.persistenceKey, rhs.backendLocator?.persistenceKey)
++            && lhs.tags.count == rhs.tags.count
++            && zip(lhs.tags, rhs.tags).allSatisfy { SourceTextIdentity.sameBytes($0.0, $0.1) }
++    }
++
++    static func stale() -> AnnotationCreationError {
++        .invalidRange(location: 0, length: 0, sourceLength: 0)
++    }
++}
++#endif
++
+ extension ReaderViewModel {
+     // MARK: - Shared: Annotations
+ 
+diff --git a/Source/UI/iOS/Wrappers/iOSIbarotTextView.swift b/Source/UI/iOS/Wrappers/iOSIbarotTextView.swift
+index 69b164ab3..57770e273 100644
+--- a/Source/UI/iOS/Wrappers/iOSIbarotTextView.swift
++++ b/Source/UI/iOS/Wrappers/iOSIbarotTextView.swift
+@@ -7,6 +7,12 @@ class iOSCustomIbarotTextView: UITextView {
+     var onUnderline: ((NSRange, String) -> Void)?
+ 
+     var currentRenderResult: ArabicRenderResult?
++    var invalidateAnnotationMenu: (() -> Void)?
++
++    override func didMoveToWindow() {
++        super.didMoveToWindow()
++        invalidateAnnotationMenu?()
++    }
+ 
+     private struct ViewportAnchor {
+         let sourceCharacterIndex: Int
+@@ -693,6 +699,9 @@ struct iOSIbarotTextView: UIViewRepresentable {
+         textView.accessibilityIdentifier = "reader-text"
+         textView.translatesAutoresizingMaskIntoConstraints = false
+         textView.delegate = context.coordinator
++        textView.invalidateAnnotationMenu = { [weak coordinator = context.coordinator] in
++            coordinator?.retireAnnotationMenu()
++        }
+         textView.alwaysBounceVertical = true
+         let tapRecognizer = UITapGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.handleTextTap(_:)))
+         tapRecognizer.cancelsTouchesInView = false
+@@ -743,6 +752,11 @@ struct iOSIbarotTextView: UIViewRepresentable {
+         return container
+     }
+ 
++    static func dismantleUIView(_ uiView: UIView, coordinator: Coordinator) {
++        coordinator.retireAnnotationMenu()
++        (uiView.subviews.first as? iOSCustomIbarotTextView)?.invalidateAnnotationMenu = nil
++    }
++
+     func updateUIView(_ uiView: UIView, context: Context) {
+         guard let textView = uiView.subviews.first as? iOSCustomIbarotTextView else { return }
+ 
+@@ -1182,7 +1196,11 @@ struct iOSIbarotTextView: UIViewRepresentable {
+     }
+ 
+     class Coordinator: NSObject, UITextViewDelegate, UIGestureRecognizerDelegate {
+-        var parent: iOSIbarotTextView
++        var parent: iOSIbarotTextView {
++            willSet {
++                if newValue.viewModel !== parent.viewModel { retireAnnotationMenu() }
++            }
++        }
+         var currentRenderResult: ArabicRenderResult?
+         var restoredBookId: Int?
+         var restoredContentId: Int?
+@@ -1195,7 +1213,11 @@ struct iOSIbarotTextView: UIViewRepresentable {
+         var lastRenderedContent: RenderedAttributedContent?
+         var lastBackgroundColorIndex: Int?
+         var animationTask: Task<Void, Never>?
+-        var renderGeneration: Int = 0
++        var renderGeneration: Int = 0 {
++            willSet { if newValue != renderGeneration { retireAnnotationMenu() } }
++        }
++        private var annotationMenuSource: ReaderAnnotationMenuSource?
++        private var annotationMenuSelection: NSRange?
+         private var lastSelectionChangeDate: Date?
+         private var manualDragStartOffset: CGFloat?
+         private var didClearSearchForCurrentDrag = false
+@@ -1264,6 +1286,9 @@ struct iOSIbarotTextView: UIViewRepresentable {
+         }
+ 
+         func textViewDidChangeSelection(_ textView: UITextView) {
++            if let selection = annotationMenuSelection, selection != textView.selectedRange {
++                retireAnnotationMenu()
++            }
+             if textView.selectedRange.length > 0 {
+                 lastSelectionChangeDate = Date()
+             }
+@@ -1401,6 +1426,7 @@ struct iOSIbarotTextView: UIViewRepresentable {
+             primaryActionFor textItem: UITextItem,
+             defaultAction: UIAction
+         ) -> UIAction? {
++            let originalParent = parent
+             // 1. Check if the item is a link
+             if case let .link(url) = textItem.content {
+                 // 2. Extract your custom logic
+@@ -1408,9 +1434,14 @@ struct iOSIbarotTextView: UIViewRepresentable {
+                    let idString = url.host,
+                    let annId = Int64(idString)
+                 {
+-                    // 3. Return an action that performs your logic
+-                    return UIAction { [weak self] _ in
+-                        self?.parent.onTapAnnotation?(annId)
++                    let matches = originalParent.viewModel.currentAnnotations.filter { $0.id == annId }
++                    guard matches.count == 1, let existing = matches.first,
++                          let originalTap = originalParent.onTapAnnotation,
++                          let text = currentRenderResult?.sourceText,
++                          let source = try? captureAnnotationMenu(textView: textView, sourceText: text,
++                            existing: existing, reader: originalParent.viewModel) else { return nil }
++                    return UIAction { _ in
++                        Coordinator.performAnnotationMenuAction(source) { originalTap(annId) }
+                     }
+                 }
+             }
+@@ -1425,6 +1456,7 @@ struct iOSIbarotTextView: UIViewRepresentable {
+             suggestedActions: [UIMenuElement]
+         ) -> UIMenu? {
+             guard range.length > 0 else { return nil }
++            let originalParent = parent
+ 
+             let mapper = ReaderSelectionRangeMapper()
+             let rawSourceText = currentRenderResult?.sourceText ?? textView.text ?? ""
+@@ -1449,10 +1481,18 @@ struct iOSIbarotTextView: UIViewRepresentable {
+                 return nil
+             }
+ 
+-            let menuChildren: [UIMenuElement] = if let existing = parent.viewModel.findBestAnnotation(for: sourceRange) {
+-                buildExistingAnnotationMenuChildren(for: existing)
++            let existing = originalParent.viewModel.findBestAnnotation(for: sourceRange)
++            let source = try? captureAnnotationMenu(textView: textView, sourceText: sourceText,
++                existing: existing, reader: originalParent.viewModel)
++            let menuChildren: [UIMenuElement]
++            if let source, let existing {
++                menuChildren = buildExistingAnnotationMenuChildren(for: existing, source: source,
++                    originalTap: originalParent.onTapAnnotation, reader: originalParent.viewModel)
++            } else if let source {
++                menuChildren = buildNewAnnotationMenuChildren(sourceRange: sourceRange, sourceText: sourceText,
++                    source: source, originalAdd: originalParent.onAddAnnotation)
+             } else {
+-                buildNewAnnotationMenuChildren(sourceRange: sourceRange, sourceText: sourceText)
++                menuChildren = []
+             }
+ 
+             var actions = suggestedActions
+@@ -1482,17 +1522,72 @@ struct iOSIbarotTextView: UIViewRepresentable {
+                 image: UIImage(systemName: "highlighter"),
+                 children: menuChildren
+             )
+-            actions.insert(customMenu, at: 1)
++            if !menuChildren.isEmpty { actions.insert(customMenu, at: 1) }
+             return UIMenu(children: actions)
+         }
+ 
+-        private func buildExistingAnnotationMenuChildren(for existing: Annotation) -> [UIMenuElement] {
++
++        fileprivate func retireAnnotationMenu() {
++            annotationMenuSource?.retire()
++            annotationMenuSource = nil
++            annotationMenuSelection = nil
++        }
++
++        private func captureAnnotationMenu(
++            textView: UITextView, sourceText: String, existing: Annotation?, reader: ReaderViewModel
++        ) throws -> ReaderAnnotationMenuSource {
++            retireAnnotationMenu()
++            guard let window = textView.window, let scene = window.windowScene else {
++                throw ReaderAnnotationMenuSource.stale()
++            }
++            let generation = renderGeneration
++            let requestID = reader.contentLoadCoordinator.currentRequestToken()?.id
++            let selection = textView.selectedRange
++            let source = try ReaderAnnotationMenuSource(reader: reader, sourceText: sourceText,
++                existing: existing, validatePresentation: { [weak self, weak reader, weak textView, weak window] in
++                    guard let self, let reader, let textView, let window,
++                          self.parent.viewModel === reader, self.renderGeneration == generation,
++                          reader.contentLoadCoordinator.currentRequestToken()?.id == requestID,
++                          textView.window === window, textView.selectedRange == selection,
++                          let rendered = self.currentRenderResult,
++                          let displayed = (textView as? iOSCustomIbarotTextView)?.currentRenderResult,
++                          SourceTextIdentity.sameBytes(rendered.sourceText, sourceText),
++                          SourceTextIdentity.sameBytes(displayed.sourceText, sourceText),
++                          !textView.isDragging, !textView.isTracking, !textView.isDecelerating else {
++                        throw ReaderAnnotationMenuSource.stale()
++                    }
++                    let geometry = MaktabahNativeSavedResultsGeometry.evidence(textView)
++                    guard geometry.foreground, !geometry.hidden, !geometry.transitioning,
++                          geometry.alpha >= 0.95, geometry.visible.width > 1, geometry.visible.height > 1 else {
++                        throw ReaderAnnotationMenuSource.stale()
++                    }
++                })
++            source.retire(on: UIScene.willDeactivateNotification, object: scene)
++            source.retire(on: UIScene.didDisconnectNotification, object: scene)
++            source.retire(on: UIWindow.didResignKeyNotification, object: window)
++            source.retire(on: UIWindow.didBecomeHiddenNotification, object: window)
++            annotationMenuSource = source
++            annotationMenuSelection = selection
++            return source
++        }
++
++        private static func performAnnotationMenuAction(
++            _ source: ReaderAnnotationMenuSource, _ action: () throws -> Void
++        ) {
++            do { try source.perform(action) }
++            catch { ReaderAnnotationRefreshCoordinator.shared.recordError(error) }
++        }
++
++        private func buildExistingAnnotationMenuChildren(
++            for existing: Annotation, source: ReaderAnnotationMenuSource,
++            originalTap: ((Int64) -> Void)?, reader: ReaderViewModel
++        ) -> [UIMenuElement] {
+             let editAction = UIAction(
+                 title: String(localized: .Annotation.editNote),
+                 image: UIImage(systemName: "square.and.pencil")
+-            ) { [weak self] _ in
++            ) { _ in
+                 if let id = existing.id {
+-                    self?.parent.onTapAnnotation?(id)
++                    Coordinator.performAnnotationMenuAction(source) { originalTap?(id) }
+                 }
+             }
+ 
+@@ -1501,23 +1596,28 @@ struct iOSIbarotTextView: UIViewRepresentable {
+                 title: deleteTitle,
+                 image: UIImage(systemName: "trash"),
+                 attributes: .destructive
+-            ) { [weak self] _ in
++            ) { _ in
+                 if let id = existing.id {
+-                    try? self?.parent.viewModel.deleteAnnotation(id: id)
++                    Coordinator.performAnnotationMenuAction(source) { try reader.deleteAnnotation(id: id) }
+                 }
+             }
+ 
+             return [editAction, deleteAction]
+         }
+ 
+-        private func buildNewAnnotationMenuChildren(sourceRange: NSRange, sourceText: String) -> [UIMenuElement] {
++        private func buildNewAnnotationMenuChildren(
++            sourceRange: NSRange, sourceText: String, source: ReaderAnnotationMenuSource,
++            originalAdd: ((NSRange, AnnotationMode, String, UIColor) -> Void)?
++        ) -> [UIMenuElement] {
+             let colors = Array(UserDefaults.standard.recentHighlightColors.prefix(UserDefaults.maxRecentColors))
+             let highlightActions = colors.map { color in
+                 UIAction(
+                     title: color.accessibilityName.capitalized,
+                     image: UIImage(systemName: "circle.fill")?.withTintColor(color, renderingMode: .alwaysOriginal)
+-                ) { [weak self] _ in
+-                    self?.parent.onAddAnnotation?(sourceRange, .highlight, sourceText, color)
++                ) { _ in
++                    Coordinator.performAnnotationMenuAction(source) {
++                        originalAdd?(sourceRange, .highlight, sourceText, color)
++                    }
+                 }
+             }
+ 
+@@ -1533,8 +1633,10 @@ struct iOSIbarotTextView: UIViewRepresentable {
+             let underlineAction = UIAction(
+                 title: String(localized: "Underline"),
+                 image: underlineImage
+-            ) { [weak self] _ in
+-                self?.parent.onAddAnnotation?(sourceRange, .underline, sourceText, underlineColor)
++            ) { _ in
++                Coordinator.performAnnotationMenuAction(source) {
++                    originalAdd?(sourceRange, .underline, sourceText, underlineColor)
++                }
+             }
+ 
+             return [highlightMenu, underlineAction]
+
+## menuRootPhysicalOriginalReview
+{"base_exists": true}
+{"path": "Source/Core/Database/SQLiteDatabase.swift", "sha256": "f0b3cd80cebf6d0d8b48234732b21551e7422cb7c9c4b25046beb3a6e6f02171"}
+65:     func rawBlob(at index: Int32) -> UnsafeRawBufferPointer? {
+66:         stmt.columnRawBlob(index)
+67:     }
+68: 
+69:     func isNull(at index: Int32) -> Bool {
+70:         sqlite3_column_type(stmt, index) == SQLITE_NULL
+71:     }
+72: 
+73:     func type(at index: Int32) -> Int32 {
+74:         sqlite3_column_type(stmt, index)
+75:     }
+76: }
+77: 
+78: class SQLiteDatabase: @unchecked Sendable {
+79:     let dbPointer: OpaquePointer
+80:     // Retain a shared-folder lease through the actual handle lifetime, including captured connections.
+81:     private let fileLifetime: (any Sendable)?
+82:     private let lock = NSRecursiveLock()
+83:     private var savepointCounter: Int = 0
+84:     private var statementCache: [String: OpaquePointer] = [:]
+85:     private var cacheKeys: [String] = [] // Untuk LRU eviction
+86:     private let maxCacheSize = 100
+87:     #if DEBUG
+88:     private let fetchWaitObservationConnection: SQLiteFetchWaitObservation.Connection?
+89:     #endif
+90: 
+91:     init(
+92:         path: String,
+93:         flags: Int32 = SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE | SQLITE_OPEN_FULLMUTEX,
+94:         queryOnly: Bool = false,
+95:         fileLifetime: (any Sendable)? = nil
+96:     ) throws {
+97:         self.fileLifetime = fileLifetime
+98: 
+99:         if flags & SQLITE_OPEN_READWRITE != 0 {
+100:             let fm = FileManager.default
+101:             let attrs: [FileAttributeKey: Any] = [.posixPermissions: 0o644]
+102:             try? fm.setAttributes(attrs, ofItemAtPath: path)
+103:             try? fm.setAttributes(attrs, ofItemAtPath: path + "-wal")
+104:             try? fm.setAttributes(attrs, ofItemAtPath: path + "-shm")
+105:         }
+106: 
+107:         var db: OpaquePointer?
+108:         if sqlite3_open_v2(path, &db, flags, nil) == SQLITE_OK {
+109:             dbPointer = db!
+110:             #if DEBUG
+111:             fetchWaitObservationConnection = SQLiteFetchWaitObservation.openedConnection(dbPointer)
+112:             #endif
+113:             if queryOnly {
+114:                 try execute(query: "PRAGMA query_only = ON;")
+115:             }
+116:             sqlite3_busy_timeout(dbPointer, 5000)
+117:         } else {
+118:             let errorMsg = db.flatMap { String(cString: sqlite3_errmsg($0)) } ?? "Unknown error"
+119:             if let db {
+120:                 sqlite3_close(db)
+121:             }
+122:             throw SQLiteError.connectionFailed(errorMsg)
+123:         }
+124:     }
+125: 
+126:     deinit {
+127:         for stmt in statementCache.values {
+128:             sqlite3_finalize(stmt)
+129:         }
+130:         statementCache.removeAll()
+131:         sqlite3_close(dbPointer)
+132:     }
+133: 
+134:     private func _resetAllCachedStatements() {
+135:         for stmt in statementCache.values {
+136:             sqlite3_reset(stmt)
+137:             sqlite3_clear_bindings(stmt)
+138:         }
+139:     }
+140: 
+141:     /// Executes synchronous work under this connection's existing serialization
+142:     /// lock. The owned annotation completion uses this to retain the same lock
+143:     /// across its lifetime admission and the original transaction's COMMIT.
+144:     /// Never await or invoke a transport; callers must obey their reviewed lock
+145:     /// order. Owned annotation completion never acquires repository state.
+146:     func withSerializedAccess<Value>(_ body: () throws -> Value) rethrows -> Value {
+147:         lock.lock()
+148:         defer { lock.unlock() }
+149:         return try body()
+150:     }
+151: 
+152:     func transaction(_ block: () throws -> Void) throws {
+153:         try transaction(commitGuard: nil, block)
+154:     }
+155: 
+156:     /// Optional synchronous admission around the actual outer COMMIT. The guard
+157:     /// may hold existing owner lifetimes, but must not await or reenter them.
+158:     /// A nested SAVEPOINT cannot provide this guarantee and is refused.
+159:     func transaction(commitGuard: ((() throws -> Void) throws -> Void)?,
+160:                      _ block: () throws -> Void) throws {
+161:         lock.lock()
+162:         defer { lock.unlock() }
+163: 
+164:         // Cek apakah sudah dalam transaksi aktif untuk mendukung nested transaction.
+165:         // SQLite tidak mendukung nested BEGIN TRANSACTION — gunakan SAVEPOINT sebagai gantinya.
+{"path": "Source/Features/Annotations/Database/AnnotationRepository.swift", "sha256": "b742fb2ed7efae06fdc62c4e2a75ad7a0cca89f1c1f412bc369ec6f9b64a1d54"}
+110:             Logger.annotations.error("Failed to open annotations database: \(error.localizedDescription, privacy: .public)")
+111:             #else
+112:             ReusableFunc.showAlert(title: "Error", message: "Failed to open annotations database: \(error.localizedDescription)")
+113:             #endif
+114:         }
+115:     }
+116: 
+117:     /// Extension callers need a real failure, never an apparently connected
+118:     /// empty store after an alert-only legacy connection failure.
+119:     func connectThrowing() throws {
+120:         guard let dbURL else { throw AnnotationLocalEditorError.noConnection }
+121:         let lifetime = try MaktabahUserDataEnvironment.connectionLifetime(for: dbURL)
+122:         let db = try SQLiteDatabase(path: dbURL.path, fileLifetime: lifetime)
+123:         db.enableWALMode()
+124:         let store = SyncPendingStore(database: db)
+125:         state.withLock { s in
+126:             s.localEditorLifetime.retire()
+127:             s.localEditorLifetime = AnnotationLocalEditorLifetime()
+128:             s.db = db
+129:             s.syncPendingStore = store
+130:         }
+131:     }
+132: 
+133:     func disconnect() {
+134:         // Capture once, then release state before waiting for this database.
+135:         // An existing transaction may need repository state to finish its
+136:         // original writes; holding state while checkpoint waits would deadlock.
+137:         let captured = state.withLock { (database: $0.db, lifetime: $0.localEditorLifetime) }
+138:         guard let database = captured.database else {
+139:             state.withLock { s in
+140:                 guard s.db == nil, s.localEditorLifetime === captured.lifetime else { return }
+141:                 s.localEditorLifetime.retire()
+142:                 s.syncPendingStore = nil
+143:             }
+144:             return
+145:         }
+146:         disconnect(database: database, lifetime: captured.lifetime)
+147:     }
+148: 
+149:     // Retire only the captured generation. If another connection replaces it
+150:     // while this call waits, that new connection is not this teardown's owner.
+151:     // The original no-argument path always enters through this implementation.
+152:     func disconnect(database: SQLiteDatabase, lifetime: AnnotationLocalEditorLifetime) {
+153:         database.withSerializedAccess {
+154:             state.withLock { s in
+155:                 guard s.db === database, s.localEditorLifetime === lifetime else { return }
+156:                 lifetime.retire()
+157:                 database.checkpoint()
+158:                 s.db = nil
+159:                 s.syncPendingStore = nil
+160:             }
+161:         }
+162:     }
+163: 
+164:     func checkpoint() {
+165:         _db?.checkpoint()
+166:     }
+167: 
+168:     // Captures an existing handle only; no setup, UUID backfill, or migration.
+169:     func captureLocalEditorConnection() throws -> AnnotationLocalEditorConnection {
+170:         try state.withLock { s in
+171:             guard let db = s.db, let pending = s.syncPendingStore, let url = s.dbURL else {
+172:                 throw AnnotationLocalEditorError.noConnection
+173:             }
+174:             try s.localEditorLifetime.requireCurrent()
+175:             return .init(database: db, syncPending: pending, databaseURL: url,
+176:                          lifetime: s.localEditorLifetime,
+177:                          mapRow: { [self] row, tags in makeAnnotation(from: row, tags: tags) })
+178:         }
+179:     }
+180: 
+181:     // MARK: - Schema
+182: 
+183:     private func createAnnotationsTableAndSchemaIfNeeded() throws {
+184:         try exec("""
+185:         CREATE TABLE IF NOT EXISTS \(annotationsTable) (
+186:             \(colAnnId) INTEGER PRIMARY KEY AUTOINCREMENT,
+187:             \(colAnnBkId) INTEGER,
+188:             \(colAnnContentId) INTEGER,
+189:             \(colAnnStart) INTEGER,
+190:             \(colAnnLength) INTEGER,
+191:             \(colAnnStartDiac) INTEGER,
+192:             \(colAnnLengthDiac) INTEGER,
+193:             \(colAnnColor) TEXT,
+194:             \(colAnnType) INTEGER,
+195:             \(colAnnNote) TEXT,
+196:             \(colAnnCreatedAt) INTEGER,
+197:             \(colAnnContext) TEXT,
+198:             \(colAnnPart) INTEGER,
+199:             \(colAnnPage) INTEGER
+200:         );
+201:         """)
+202: 
+203:         let columns = try listTableColumns(tableName: annotationsTable)
+204:         if !columns.contains(colAnnCkRecordId) {
+205:             try exec("ALTER TABLE \(annotationsTable) ADD COLUMN \(colAnnCkRecordId) TEXT;")
+206:         }
+207:         if !columns.contains(colAnnLastModified) {
+208:             try exec("ALTER TABLE \(annotationsTable) ADD COLUMN \(colAnnLastModified) INTEGER;")
+209:         }
+210:         if !columns.contains(colAnnBackendLocator) {
+{"path": "Source/Features/Annotations/Models/Annotation.swift", "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"}
+1: //
+2: //  Annotation.swift
+3: //  Maktabah
+4: //
+5: 
+6: import Foundation
+7: 
+8: struct Annotation: Sendable, Equatable, Identifiable {
+9:     var id: Int64? // nil sebelum disimpan
+10:     let bkId: Int // book id
+11:     let contentId: Int // BookContent.id
+12:     var range: NSRange // NSRange berbasis UTF-16 (NSString)
+13:     var rangeDiacritics: NSRange
+14:     var colorHex: String // "#RRGGBB"
+15:     var type: AnnotationMode // "highlight" atau "underline"
+16:     var note: String? // catatan opsional
+17:     let createdAt: Int64 // timestamp
+18:     let context: String // Konteks yang dianotasi
+19:     let page: Int
+20:     let part: Int
+21:     var pageArb: String?
+22:     var partArb: String?
+23:     var tags: [String] = []
+24: 
+25:     // CloudKit Sync Support
+26:     var ckRecordId: String?
+27:     var lastModified: Int64?
+28:     var backendLocator: TextLocator? = nil
+29: }
+30: 
+31: enum AnnotationMode: Int, Sendable, Equatable {
+32:     case highlight
+33:     case underline
+34: 
+35:     static func from(int: Int) -> AnnotationMode {
+36:         switch int {
+37:         case 0: highlight
+38:         case 1: underline
+39:         default: highlight
+40:         }
+41:     }
+42: }
+43: 
+44: struct ContentKey: Hashable, Sendable {
+45:     let bkId: Int
+46:     let contentId: Int
+47: }
+48: 
+49: extension Annotation {
+50:     var stableId: Int64 {
+51:         id ?? 0
+52:     }
+53: 
+54:     var displayTitle: String {
+55:         if let note, !note.isEmpty {
+56:             return note
+57:         }
+58:         return context
+59:     }
+60: }
+61: 
+62: extension Annotation {
+63:     static func extractOtzariaBookId(from workKey: String) -> Int? {
+64:         if workKey.hasPrefix("book:") {
+65:             return Int(workKey.dropFirst("book:".count))
+66:         }
+67:         return Int(workKey)
+68:     }
+69: }
+{"path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeComponentBinding.swift", "definition": 15}
+11: 
+12: /// Application lifetime bridge for the actual backend publisher and original
+13: /// @Observable feature fields. The portable one-shot latch never changes a
+14: /// coordinator, feature value, canonical route, grant or source generation.
+15: @MainActor final class MaktabahNativeComponentSourceObservation {
+16:     nonisolated private let observation: NativeComponentSourceObservation
+17:     private let coordinator: BackendCoordinator
+18:     private let backend: BackendID
+19:     private let generation: UInt64
+20:     private let backendChanges: AnyCancellable
+21: 
+22:     init(publications: [NativeComponentSourcePublication] = [], read: @MainActor () -> Void) {
+23:         let coordinator = BackendCoordinator.shared
+24:         let observation = NativeComponentSourceObservation(publications: publications, read: read)
+25:         self.coordinator = coordinator
+26:         self.observation = observation
+27:         backend = coordinator.activeBackendID
+28:         generation = coordinator.generation
+29:         backendChanges = coordinator.objectWillChange.sink { _ in
+30:             observation.invalidate()
+31:         }
+32:     }
+33: 
+34:     func validate() throws {
+35:         try observation.validate()
+36:         guard BackendCoordinator.shared === coordinator, !coordinator.isTransitioning,
+37:               coordinator.activeBackendID == backend, coordinator.generation == generation else {
+38:             throw UIRouteError(.staleState, "native_component_backend_changed")
+39:         }
+40:     }
+41: 
+42:     /// The exact pre-await latch, including its ORIGINAL backend publisher.
+43:     /// Returning it neither captures a new source nor grants an operation.
+44:     nonisolated var retainedClaimObservation: NativeComponentSourceObservation { observation }
+45:     nonisolated func invalidate() { observation.invalidate() }
+46: }
+47: 
+48: /// A passive view inside the real original control. UIKit computes clipping in
+49: /// EVERY ancestor, key-window ownership, foreground, alpha, and modal coverage.
+50: /// This marker is neither interactive nor an accessibility element.
+51: struct MaktabahNativeComponentWitness: UIViewRepresentable {
+52:     typealias Evidence = NativeComponentEvidence
+53:     let anchor: UIDestinationID
+54:     let owner: MaktabahNativeComponentOwner
+55: 
+56:     func makeUIView(context: Context) -> Marker { Marker(anchor: anchor, owner: owner) }
+57:     func updateUIView(_ view: Marker, context: Context) { view.register(); view.setNeedsLayout() }
+58:     static func dismantleUIView(_ view: Marker, coordinator: ()) {
+59:         view.owner?.remove(anchor: view.anchor, token: view.token)
+60:     }
+61: 
+62:     final class Marker: UIView {
+63:         let anchor: UIDestinationID
+64:         let token = UUID()
+65:         weak var owner: MaktabahNativeComponentOwner?
+66:         private var previous: Evidence?
+67:         init(anchor: UIDestinationID, owner: MaktabahNativeComponentOwner) {
+68:             self.anchor = anchor; self.owner = owner
+69:             super.init(frame: .zero)
+70:             isUserInteractionEnabled = false; isAccessibilityElement = false; backgroundColor = .clear
+71:         }
+72:         required init?(coder: NSCoder) { fatalError("init(coder:) is unavailable") }
+73:         func register() {
+74:             owner?.observe(anchor: anchor, token: token) { [weak self] in self?.evidence() }
+75:         }
+76:         override func didMoveToWindow() { super.didMoveToWindow(); register(); publish() }
+77:         override func layoutSubviews() { super.layoutSubviews(); publish() }
+78:         private func publish() {
+79:             let actual = evidence()
+80:             guard actual != previous else { return }
+81:             previous = actual; owner?.geometryChanged()
+82:         }
+83:         func evidence() -> Evidence? {
+84:             guard let window, let scene = window.windowScene,
+85:                   let sceneID = UIStableID(rawValue: scene.session.persistentIdentifier) else { return nil }
+86:             let rect = convert(bounds, to: window)
+87:             let area = rect.width * rect.height
+88:             var visibleRect = rect.intersection(window.bounds)
+89:             var alpha: CGFloat = 1
+90:             var visible = window.isKeyWindow && !window.isHidden
+91:                 && scene.activationState == .foregroundActive
+92:                 && !rect.isEmpty && area.isFinite && area > 0
+93:             var ancestor: UIView? = self
+94:             while let view = ancestor {
+95:                 visible = visible && !view.isHidden
+96:                 alpha *= view.alpha
+97:                 if view.clipsToBounds {
+98:                     visibleRect = visibleRect.intersection(view.convert(view.bounds, to: window))
+99:                 }
+100:                 if let scroll = view as? UIScrollView {
+101:                     // Respect adjusted safe-area/keyboard content insets as well
+102:                     // as clipping; a row below that viewport is not revealed.
+103:                     let viewport = scroll.bounds.inset(by: scroll.adjustedContentInset)
+104:                     visibleRect = visibleRect.intersection(scroll.convert(viewport, to: window))
+105:                     if scroll.isDragging || scroll.isDecelerating { visible = false }
+106:                 }
+107:                 ancestor = view.superview
+108:             }
+109:             visible = visible && alpha >= 0.95 && !visibleRect.isNull
+110:                 && visibleRect.width * visibleRect.height >= area * 0.98
+111:             var top = window.rootViewController
+112:             while let presented = top?.presentedViewController { top = presented }
+113:             if let top, top !== window.rootViewController, !isDescendant(of: top.view) { visible = false }
+114:             if let top, top.isBeingPresented || top.isBeingDismissed || top.transitionCoordinator != nil { visible = false }
+{"path": "Tests/HQ/reader-annotation-menu/MenuPorts.swift", "definition": 171}
+167:     let transitioning: Bool
+168:     let alpha: Double
+169:     let visible: CGRect
+170: }
+171: @MainActor enum MaktabahNativeSavedResultsGeometry {
+172:     static var onNextRead: (() -> Void)?
+173:     static func evidence(_ view: UITextView) -> MenuGeometry {
+174:         let hook = onNextRead; onNextRead = nil; hook?()
+175:         return .init(foreground: view.window?.windowScene?.foreground == true,
+176:                      hidden: view.hidden, transitioning: view.transitioning,
+177:                      alpha: view.alpha, visible: view.visible)
+178:     }
+179: }
+180: @MainActor final class OtzariaMiniAppsCoordinator {
+181:     static let shared = OtzariaMiniAppsCoordinator()
+182:     var calls = 0
+183:     func showReader(sourceText: String, range: NSRange, reader: ReaderViewModel, textView: UITextView) {
+184:         calls += 1
+185:     }
+186: }
+187: @MainActor protocol MenuHarness: AnyObject {
+188:     var reader: ReaderViewModel { get }
+189:     var textView: UITextView { get }
+190:     func menu() -> UIMenu?
+191:     func link(id: Int64) -> UIAction?
+192:     func normalLink() -> Bool
+193:     func replace(reader: ReaderViewModel, add: ((NSRange, AnnotationMode, String, UIColor) -> Void)?,
+194:                  tap: ((Int64) -> Void)?)
+195:     func selectionChanged(_ range: NSRange)
+196:     func changeRenderGeneration()
+197:     func detachAndReattach()
+198: }
+199: @MainActor func flattened(_ element: UIMenuElement) -> [UIAction] {
+200:     if let action = element as? UIAction { return [action] }
+201:     return (element as? UIMenu)?.children.flatMap(flattened) ?? []
+202: }
+
+## menuRootActualGeometryReview
+{"paths": ["Source/ChavrusaText/Bookmarks/OriginalSavedResultsLoadLifetime.swift", "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSavedResultsBinding.swift", "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSavedResultsSource.swift", "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSavedResultsViews.swift", "Source/Features/Bookmarks/Models/SavedResultsItem.swift", "Source/Features/Bookmarks/iOS/iOSSavedResultsView.swift", "Source/Features/Bookmarks/macOS/SavedResults.swift", "Source/Features/Search/ViewModel/Extensions/Search+SavedResults.swift", "Source/UI/macOS/XIB/Base.lproj/SavedResults.xib", "Source/UI/macOS/XIB/mul.lproj/SavedResults.xcstrings"]}
+{"path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSavedResultsViews.swift", "line": 175}
+172:     }
+173: }
+174: 
+175: @MainActor enum MaktabahNativeSavedResultsGeometry {
+176:     struct Evidence: Equatable {
+177:         let window: ObjectIdentifier?
+178:         let frame: CGRect
+179:         let visible: CGRect
+180:         let alpha: CGFloat
+181:         let hidden: Bool
+182:         let transitioning: Bool
+183:         let foreground: Bool
+184:     }
+185:     static func evidence(_ view: UIView) -> Evidence {
+186:         let window = view.window
+187:         let rect = window.map { view.convert(view.bounds, to: $0) } ?? .null
+188:         var visible = window.map { rect.intersection($0.bounds) } ?? .null
+189:         var alpha: CGFloat = 1, hidden = false
+190:         var current: UIView? = view
+191:         while let node = current {
+192:             hidden = hidden || node.isHidden; alpha *= node.alpha
+193:             if let window, node.clipsToBounds { visible = visible.intersection(node.convert(node.bounds, to: window)) }
+194:             if let scroll = node as? UIScrollView, let window {
+195:                 hidden = hidden || scroll.isDragging || scroll.isDecelerating
+196:                 visible = visible.intersection(scroll.convert(scroll.bounds.inset(by: scroll.adjustedContentInset), to: window))
+197:             }
+198:             current = node.superview
+199:         }
+200:         return Evidence(window: window.map(ObjectIdentifier.init), frame: rect, visible: visible,
+201:             alpha: alpha, hidden: hidden, transitioning: transitionCoordinator(view) != nil,
+202:             foreground: window?.isKeyWindow == true && window?.isHidden == false
+203:                 && window?.windowScene?.activationState == .foregroundActive)
+204:     }
+205:     static func transitionCoordinator(_ view: UIView) -> UIViewControllerTransitionCoordinator? {
+206:         var responder: UIResponder? = view
+207:         while let current = responder {
+208:             if let controller = current as? UIViewController, let transition = controller.transitionCoordinator { return transition }
+209:             responder = current.next
+210:         }
+211:         return nil
+212:     }
+213:     static func isVisible(_ view: UIView, in sheet: UIView, window: UIWindow, sceneID: UIStableID) -> Bool {
+214:         guard view.window === window, sheet.window === window,
+215:               window.windowScene?.session.persistentIdentifier == sceneID.rawValue,
+216:               let root = window.rootViewController, root.viewIfLoaded?.window === window else { return false }
+217:         let value = evidence(view)
+218:         guard value.foreground, !value.hidden, !value.transitioning, value.alpha >= 0.95,
+219:               value.frame.origin.x.isFinite, value.frame.origin.y.isFinite,
+220:               value.frame.width.isFinite, value.frame.height.isFinite,
+221:               value.frame.width > 1, value.frame.height > 1, !value.visible.isNull,
+222:               value.visible.width * value.visible.height >= value.frame.width * value.frame.height * 0.98 else { return false }
+223:         var controllers = [root], visited: Set<ObjectIdentifier> = [], originalSheetFound = false
+224:         while let controller = controllers.popLast() {
+225:             guard visited.insert(ObjectIdentifier(controller)).inserted else { continue }
+226:             guard !controller.isBeingPresented, !controller.isBeingDismissed,
+227:                   controller.transitionCoordinator == nil else { return false }
+228:             if let presented = controller.presentedViewController {
+229:                 guard let presentedView = presented.viewIfLoaded,
+230:                       sheet.isDescendant(of: presentedView), view.isDescendant(of: presentedView) else { return false }
+231:                 originalSheetFound = true; controllers.append(presented)
+232:             }
+233:             controllers.append(contentsOf: controller.children)
+234:         }
+235:         return originalSheetFound
+236:     }
+237: }
+238: #endif
+
+## tocRootProductReview
+{"path": "/Users/m1/builds/otz-reader-toc-navigation-e4c21e0a/PRODUCT.diff", "bytes": 11095}
+diff --git a/Source/Features/Reader/ViewModel/BookTOCViewModel.swift b/Source/Features/Reader/ViewModel/BookTOCViewModel.swift
+index 93b4327a1..f805f9783 100644
+--- a/Source/Features/Reader/ViewModel/BookTOCViewModel.swift
++++ b/Source/Features/Reader/ViewModel/BookTOCViewModel.swift
+@@ -59,6 +59,40 @@ class BookTOCViewModel {
+     private var loadingTask: Task<Void, Never>?
+     private var loadGeneration: UInt64 = 0
+ 
++    private struct BackendSource: Equatable {
++        let locator: TextLocator
++        let activeBackend: BackendID
++        let generation: UInt64
++    }
++    @ObservationIgnored private weak var sourceBook: BooksData?
++    private var backendSource: BackendSource?
++
++    /// Ordinary section navigation keeps this owner's selected structure and
++    /// original node identities. Retry/reload still uses loadTOC directly.
++    func ensureTOC(book: BooksData) {
++        if isCurrentBackendTOC(for: book) {
++            if loadingStatus == .loaded || (loadingStatus == .loading && isLoading) { return }
++        }
++        loadTOC(book: book)
++    }
++
++    private func isCurrentBackendSource(for book: BooksData) -> Bool {
++        guard sourceBook === book, let locator = book.backendLocator else { return false }
++        return backendSource == BackendSource(locator: locator,
++            activeBackend: BackendCoordinator.shared.activeBackendID,
++            generation: BackendCoordinator.shared.generation)
++    }
++
++    func isCurrentBackendTOC(for book: BooksData) -> Bool {
++        book.backendLocator?.backend == BackendCoordinator.shared.activeBackendID
++            && isCurrentBackendSource(for: book)
++    }
++
++    func hasCurrentNavigationStructure(for book: BooksData) -> Bool {
++        isCurrentBackendTOC(for: book) && loadingStatus == .loaded
++            && navigationStructures.contains { $0.id == selectedStructureID }
++    }
++
+     init(connFactory: @escaping @Sendable () -> BookConnection) {
+         tocLoader = TOCLoaderRefCount(connFactory: connFactory)
+     }
+@@ -67,6 +101,11 @@ class BookTOCViewModel {
+         loadingTask?.cancel()
+         loadGeneration &+= 1
+         let generation = loadGeneration
++        sourceBook = book
++        backendSource = book.backendLocator.map {
++            BackendSource(locator: $0, activeBackend: BackendCoordinator.shared.activeBackendID,
++                generation: BackendCoordinator.shared.generation)
++        }
+         loadFailure = nil
+         isLoading = true
+         loadingStatus = .loading
+@@ -81,6 +120,7 @@ class BookTOCViewModel {
+                 guard let self, !Task.isCancelled, self.loadGeneration == generation else { return }
+                 self.onTOCLoadingStateChanged?(true)
+                 defer { self.finishLoading(generation: generation) }
++                guard self.isCurrentBackendSource(for: book) else { return }
+                 do {
+                     let work = LibraryWork(
+                         locator: locator,
+@@ -91,7 +131,8 @@ class BookTOCViewModel {
+                     )
+                     let structures = try await BackendCoordinator.shared.navigationStructures(for: work)
+                     try Task.checkCancellation()
+-                    guard self.loadGeneration == generation else { return }
++                    guard self.loadGeneration == generation,
++                          self.isCurrentBackendSource(for: book) else { return }
+                     self.navigationStructures = structures
+                     let activeStructure = structures.first
+                     self.selectedStructureID = activeStructure?.id ?? ""
+@@ -102,7 +143,8 @@ class BookTOCViewModel {
+                         nodes = try await BackendCoordinator.shared.tableOfContents(for: work)
+                     }
+                     try Task.checkCancellation()
+-                    guard self.loadGeneration == generation else { return }
++                    guard self.loadGeneration == generation,
++                          self.isCurrentBackendSource(for: book) else { return }
+                     func convert(_ item: LibraryTOCNode, level: Int) throws -> TOCNode {
+                         let id = try LegacyIdentityRegistry.shared.id(for: item.locator)
+                         let node = TOCNode(backendTitle: item.title, level: level, sub: 0, id: id)
+@@ -117,14 +159,15 @@ class BookTOCViewModel {
+                     self.tocRanges = allNodes.map { TOCRange(start: $0.id, end: $0.id, node: $0) }
+                     self.nodeIdCache = Self.buildNodeIdCache(allNodes)
+                     let items = self.flatNavigationItems(for: self.selectedStructureID)
+-                    if !items.isEmpty {
++                    if activeStructure != nil {
+                         self.onStructureChanged?(items)
+                     }
+                     self.onTOCLoaded?(tree)
+                 } catch is CancellationError {
+                     return
+                 } catch {
+-                    guard !Task.isCancelled, self.loadGeneration == generation else { return }
++                    guard !Task.isCancelled, self.loadGeneration == generation,
++                          self.isCurrentBackendSource(for: book) else { return }
+                     let failure: LoadFailure
+                     if case LibraryBackendError.unavailableOffline = error {
+                         failure = .unavailableOffline
+@@ -361,6 +404,8 @@ class BookTOCViewModel {
+     }
+ 
+     func cleanUp() {
++        sourceBook = nil
++        backendSource = nil
+         loadGeneration &+= 1
+         loadingTask?.cancel()
+         loadingTask = nil
+diff --git a/Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift b/Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift
+index 02200f3d9..550c2b72b 100644
+--- a/Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift
++++ b/Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift
+@@ -69,7 +69,7 @@ extension ReaderViewModel {
+                             continuing initialRequest: ReaderInitialContentRequest? = nil) {
+         guard let book = currentBook,
+               let request = claimContentRequest(initialRequest, input: .initial(initialContentId), book: book) else { return }
+-        loadTOC(book: book)
++        tocViewModel.ensureTOC(book: book)
+         guard contentRequestIsCurrent(request, book: book) else { return }
+         if let locator = book.backendLocator {
+             loadBackendInitialContent(book: book, locator: locator, initialContentId: initialContentId, request: request)
+@@ -170,10 +170,14 @@ extension ReaderViewModel {
+                     description: nil
+                 )
+                 do {
++                    let navGen = self.contentLoadCoordinator.beginNavigationItemsRequest(for: locator.workKey)
+                     let items = try await BackendCoordinator.shared.navigationItems(for: work)
+                     guard !Task.isCancelled, self.contentRequestIsCurrent(request, book: book) else { return }
+-                    self.navigationItems = items
+-                    guard self.contentRequestIsCurrent(request, book: book) else { return }
++                    if self.contentLoadCoordinator.isNavigationItemsRequestActive(generation: navGen, workKey: locator.workKey),
++                       !self.tocViewModel.hasCurrentNavigationStructure(for: book) {
++                        self.navigationItems = items
++                        guard self.contentRequestIsCurrent(request, book: book) else { return }
++                    }
+                     target = try LibraryReadingUnitPolicy.resolve(target, navigationItems: items)
+                 } catch is CancellationError {
+                     request.invalidate()
+@@ -226,7 +230,7 @@ extension ReaderViewModel {
+                             continuing initialRequest: ReaderInitialContentRequest? = nil) {
+         guard let book = currentBook,
+               let request = claimContentRequest(initialRequest, input: .locator(locator), book: book) else { return }
+-        loadTOC(book: book)
++        tocViewModel.ensureTOC(book: book)
+         guard contentRequestIsCurrent(request, book: book) else { return }
+         let focus = currentDestination?.sectionLocator == locator ? currentDestination?.focusLocator : nil
+         guard contentLoadCoordinator.beginInitialContentHandoff(request,
+@@ -236,7 +240,7 @@ extension ReaderViewModel {
+ 
+     private func loadBackendContentInternal(locator: TextLocator, focusLocator: TextLocator?,
+                                             request: ReaderInitialContentRequest, book: BooksData) {
+-        loadTOC(book: book)
++        tocViewModel.ensureTOC(book: book)
+         guard contentRequestIsCurrent(request, book: book) else { return }
+         let resolved = ReaderDestinationResolver.resolve(locator: locator)
+         let effectiveSection = resolved.sectionLocator
+@@ -299,7 +303,8 @@ extension ReaderViewModel {
+                 guard self.contentRequestIsCurrent(request, book: book) else { return }
+                 self.state = .loaded
+                 guard self.contentRequestIsCurrent(request, book: book) else { return }
+-                if let workLocator = self.currentBook?.backendLocator, self.navigationItems.isEmpty {
++                if let workLocator = self.currentBook?.backendLocator, self.navigationItems.isEmpty,
++                   !self.tocViewModel.hasCurrentNavigationStructure(for: book) {
+                     let work = LibraryWork(
+                         locator: workLocator,
+                         title: workLocator.workKey,
+diff --git a/Source/Features/Reader/ViewModel/ReaderViewModel.swift b/Source/Features/Reader/ViewModel/ReaderViewModel.swift
+index f86231edd..6470f490b 100644
+--- a/Source/Features/Reader/ViewModel/ReaderViewModel.swift
++++ b/Source/Features/Reader/ViewModel/ReaderViewModel.swift
+@@ -272,10 +272,22 @@ class ReaderViewModel: ViewModelBase {
+     // MARK: - Computed Properties
+ 
+     @ObservationIgnored
+-    lazy var tocViewModel: BookTOCViewModel = .init(connFactory: { [weak self] in
+-        guard let self else { return BookConnection() }
+-        return bookConnectionMutex.withLock { $0 }
+-    })
++    lazy var tocViewModel: BookTOCViewModel = {
++        let model = BookTOCViewModel(connFactory: { [weak self] in
++            guard let self else { return BookConnection() }
++            return bookConnectionMutex.withLock { $0 }
++        })
++        model.onStructureChanged = { [weak self, weak model] items in
++            guard let self, let model, let book = self.currentBook,
++                  let locator = book.backendLocator,
++                  model.hasCurrentNavigationStructure(for: book) else { return }
++            // A retained default-navigation response cannot replace the
++            // structure the original TOC owner has just selected.
++            _ = self.contentLoadCoordinator.beginNavigationItemsRequest(for: locator.workKey)
++            self.navigationItems = items
++        }
++        return model
++    }()
+ 
+     @ObservationIgnored
+     var bookConnection: BookConnection {
+
+## tocRootLoadingOrderReview
+{"path": "Source/Features/Reader/ViewModel/BookTOCViewModel.swift", "range": [100, 220]}
+100:     func loadTOC(book: BooksData) {
+101:         loadingTask?.cancel()
+102:         loadGeneration &+= 1
+103:         let generation = loadGeneration
+104:         sourceBook = book
+105:         backendSource = book.backendLocator.map {
+106:             BackendSource(locator: $0, activeBackend: BackendCoordinator.shared.activeBackendID,
+107:                 generation: BackendCoordinator.shared.generation)
+108:         }
+109:         loadFailure = nil
+110:         isLoading = true
+111:         loadingStatus = .loading
+112:         tocNodes = []
+113:         tocRanges = []
+114:         nodeIdCache = [:]
+115:         navigationStructures = []
+116:         selectedStructureID = ""
+117: 
+118:         if let locator = book.backendLocator {
+119:             loadingTask = Task { @MainActor [weak self] in
+120:                 guard let self, !Task.isCancelled, self.loadGeneration == generation else { return }
+121:                 self.onTOCLoadingStateChanged?(true)
+122:                 defer { self.finishLoading(generation: generation) }
+123:                 guard self.isCurrentBackendSource(for: book) else { return }
+124:                 do {
+125:                     let work = LibraryWork(
+126:                         locator: locator,
+127:                         title: locator.workKey,
+128:                         heTitle: book.book,
+129:                         categories: [],
+130:                         description: nil
+131:                     )
+132:                     let structures = try await BackendCoordinator.shared.navigationStructures(for: work)
+133:                     try Task.checkCancellation()
+134:                     guard self.loadGeneration == generation,
+135:                           self.isCurrentBackendSource(for: book) else { return }
+136:                     self.navigationStructures = structures
+137:                     let activeStructure = structures.first
+138:                     self.selectedStructureID = activeStructure?.id ?? ""
+139:                     let nodes: [LibraryTOCNode]
+140:                     if let activeNodes = activeStructure?.nodes {
+141:                         nodes = activeNodes
+142:                     } else {
+143:                         nodes = try await BackendCoordinator.shared.tableOfContents(for: work)
+144:                     }
+145:                     try Task.checkCancellation()
+146:                     guard self.loadGeneration == generation,
+147:                           self.isCurrentBackendSource(for: book) else { return }
+148:                     func convert(_ item: LibraryTOCNode, level: Int) throws -> TOCNode {
+149:                         let id = try LegacyIdentityRegistry.shared.id(for: item.locator)
+150:                         let node = TOCNode(backendTitle: item.title, level: level, sub: 0, id: id)
+151:                         node.backendLocator = item.locator
+152:                         node.children = try item.children.map { try convert($0, level: level + 1) }
+153:                         return node
+154:                     }
+155:                     let tree = try nodes.map { try convert($0, level: 1) }
+156:                     self.tocNodes = tree
+157:                     self.loadingStatus = .loaded
+158:                     let allNodes = Self.flattenNodes(tree)
+159:                     self.tocRanges = allNodes.map { TOCRange(start: $0.id, end: $0.id, node: $0) }
+160:                     self.nodeIdCache = Self.buildNodeIdCache(allNodes)
+161:                     let items = self.flatNavigationItems(for: self.selectedStructureID)
+162:                     if activeStructure != nil {
+163:                         self.onStructureChanged?(items)
+164:                     }
+165:                     self.onTOCLoaded?(tree)
+166:                 } catch is CancellationError {
+167:                     return
+168:                 } catch {
+169:                     guard !Task.isCancelled, self.loadGeneration == generation,
+170:                           self.isCurrentBackendSource(for: book) else { return }
+171:                     let failure: LoadFailure
+172:                     if case LibraryBackendError.unavailableOffline = error {
+173:                         failure = .unavailableOffline
+174:                     } else if case LibraryBackendError.corruptData(_) = error {
+175:                         failure = .corruptData
+176:                     } else {
+177:                         failure = .backend
+178:                     }
+179:                     self.loadFailure = failure
+180:                     self.loadingStatus = .failed(failure)
+181:                     Logger.reader.error("Failed to load backend TOC: \(error.localizedDescription, privacy: .public)")
+182:                 }
+183:             }
+184:             return
+185:         }
+186: 
+187:         loadingTask = Task { [weak self] in
+188:             guard let self, !Task.isCancelled, self.loadGeneration == generation else { return }
+189:             self.onTOCLoadingStateChanged?(true)
+190: 
+191:             let loader = self.tocLoader
+192:             let taskHandle = await loader.acquire(book: book)
+193:             defer {
+194:                 self.finishLoading(generation: generation)
+195:                 Task { await loader.release(bookId: book.id) }
+196:             }
+197: 
+198:             do {
+199:                 let tree = try await taskHandle.value
+200:                 guard !Task.isCancelled, self.loadGeneration == generation else { return }
+201: 
+202:                 // Heavy calculation in background detached task
+203:                 let (ranges, cache) = await Task.detached {
+204:                     let allNodes = Self.flattenNodes(tree)
+205:                     Self.computeEndIDs(for: allNodes)
+206:                     let ranges = Self.buildRanges(from: allNodes)
+207:                     let cache = Self.buildNodeIdCache(allNodes)
+208:                     return (ranges, cache)
+209:                 }.value
+210: 
+211:                 guard !Task.isCancelled, self.loadGeneration == generation else { return }
+212: 
+213:                 // Update UI back on MainActor
+214:                 self.tocNodes = tree
+215:                 self.tocRanges = ranges
+216:                 self.nodeIdCache = cache
+217:                 self.loadingStatus = .loaded
+218:                 self.onTOCLoaded?(tree)
+219:             } catch is CancellationError {
+220:                 return
+{"path": "Source/Features/Reader/ViewModel/BookTOCViewModel.swift", "range": [255, 340]}
+255:         selectedStructureID = id
+256:         tocNodes = tree
+257:         let allNodes = Self.flattenNodes(tree)
+258:         tocRanges = allNodes.map { TOCRange(start: $0.id, end: $0.id, node: $0) }
+259:         nodeIdCache = Self.buildNodeIdCache(allNodes)
+260:         let items = flatNavigationItems(for: id)
+261:         loadFailure = nil
+262:         loadingStatus = .loaded
+263:         onStructureChanged?(items)
+264:     }
+265: 
+266:     func flatNavigationItems(for structureID: String) -> [LibraryNavigationItem] {
+267:         guard let structure = navigationStructures.first(where: { $0.id == structureID }) else { return [] }
+268:         var items: [LibraryNavigationItem] = []
+269:         func collectLeaves(_ nodes: [LibraryTOCNode]) {
+270:             for node in nodes {
+271:                 if node.children.isEmpty {
+272:                     items.append(LibraryNavigationItem(
+273:                         locator: node.locator,
+274:                         title: node.title,
+275:                         index: items.count
+276:                     ))
+277:                 } else {
+278:                     collectLeaves(node.children)
+279:                 }
+280:             }
+281:         }
+282:         collectLeaves(structure.nodes)
+283:         return items
+284:     }
+285: 
+286:     nonisolated private static func flattenNodes(_ roots: [TOCNode]) -> [TOCNode] {
+287:         var result: [TOCNode] = []
+288:         func traverse(_ node: TOCNode) {
+289:             result.append(node)
+290:             for child in node.children {
+291:                 traverse(child)
+292:             }
+293:         }
+294:         for r in roots {
+295:             traverse(r)
+296:         }
+297:         return result
+298:     }
+299: 
+300:     nonisolated private static func computeEndIDs(for allNodes: [TOCNode]) {
+301:         for (i, node) in allNodes.enumerated() {
+302:             if let nextDiffNode = allNodes[(i + 1)...].first(where: { $0.id > node.id }) {
+303:                 node.endID = nextDiffNode.id - 1
+304:             } else {
+305:                 node.endID = Int.max
+306:             }
+307:         }
+308:     }
+309: 
+310:     nonisolated private static func buildRanges(from nodes: [TOCNode]) -> [TOCRange] {
+311:         nodes.map { node in
+312:             TOCRange(start: node.id, end: node.endID, node: node)
+313:         }
+314:     }
+315: 
+316:     // MARK: - Search / Find Path
+317: 
+318:     func findNode(forContentId contentId: Int) -> TOCNode? {
+319:         let matches = tocRanges.filter { contentId >= $0.start && contentId <= $0.end }
+320:         return matches.min(by: {
+321:             let r0 = $0.end - $0.start
+322:             let r1 = $1.end - $1.start
+323:             if r0 != r1 {
+324:                 return r0 < r1
+325:             }
+326:             return $0.node.level > $1.node.level
+327:         })?.node
+328:     }
+329: 
+330:     func findNodeById(_ id: Int) -> TOCNode? {
+331:         nodeIdCache[id]
+332:     }
+333: 
+334:     func findNode(for locator: TextLocator) -> TOCNode? {
+335:         let allNodes = Self.flattenNodes(tocNodes)
+336:         return allNodes.first { $0.backendLocator == locator }
+337:     }
+338: 
+339:     func findMatchingNode(for locator: TextLocator) -> TOCNode? {
+340:         let allNodes = Self.flattenNodes(tocNodes)
+{"path": "Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift", "range": [295, 365]}
+295:                 guard self.retainBackendContent(content, version: version, token: token) else { return }
+296:                 guard self.contentRequestIsCurrent(request, book: book) else { return }
+297:                 // The original publisher checks this same retained source
+298:                 // between its existing fields/callbacks. A replacement cannot
+299:                 // let the outer publication continue or clear its new Task.
+300:                 self.updateContentState(with: content, validating: { self.contentRequestIsCurrent(request, book: book) })
+301:                 guard self.contentRequestIsCurrent(request, book: book) else { return }
+302:                 self.selectedSegmentLocator = self.currentDestination?.focusLocator
+303:                 guard self.contentRequestIsCurrent(request, book: book) else { return }
+304:                 self.state = .loaded
+305:                 guard self.contentRequestIsCurrent(request, book: book) else { return }
+306:                 if let workLocator = self.currentBook?.backendLocator, self.navigationItems.isEmpty,
+307:                    !self.tocViewModel.hasCurrentNavigationStructure(for: book) {
+308:                     let work = LibraryWork(
+309:                         locator: workLocator,
+310:                         title: workLocator.workKey,
+311:                         heTitle: self.currentBook?.book,
+312:                         categories: [],
+313:                         description: nil
+314:                     )
+315:                     let navGen = self.contentLoadCoordinator.beginNavigationItemsRequest(for: workLocator.workKey)
+316:                     Task { [weak self] in
+317:                         guard let self else { return }
+318:                         if let items = try? await BackendCoordinator.shared.navigationItems(for: work) {
+319:                             await MainActor.run {
+320:                                 guard self.contentRequestIsCurrent(request, book: book),
+321:                                       self.contentLoadCoordinator.isNavigationItemsRequestActive(generation: navGen, workKey: workLocator.workKey) else { return }
+322:                                 self.navigationItems = items
+323:                             }
+324:                         }
+325:                     }
+326:                 }
+327:             } catch is CancellationError {
+328:                 request.invalidate()
+329:                 return
+330:             } catch LibraryBackendError.staleRequest {
+331:                 request.invalidate()
+332:                 return
+333:             } catch {
+334:                 guard !Task.isCancelled, self.contentRequestIsCurrent(request, book: book),
+335:                       self.contentLoadCoordinator.isTokenActive(token) else { return }
+336:                 self.contentText = error.localizedDescription
+337:                 guard self.contentRequestIsCurrent(request, book: book) else { return }
+338:                 self.state = .error(error.localizedDescription)
+339:                 #if os(macOS)
+340:                 guard !Task.isCancelled, self.contentRequestIsCurrent(request, book: book) else { return }
+341:                 self.onError?(error)
+342:                 guard !Task.isCancelled, self.contentRequestIsCurrent(request, book: book) else { return }
+343:                 #endif
+344:                 if self.contentRequestIsCurrent(request, book: book) { self.backendLoadTask = nil }
+345:                 request.invalidate()
+346:                 return
+347:             }
+348:             if self.contentRequestIsCurrent(request, book: book), self.contentLoadCoordinator.isTokenActive(token) {
+349:                 self.backendLoadTask = nil
+350:                 if self.contentRequestIsCurrent(request, book: book) { self.contentLoadCoordinator.finishInitialContentRequest(request) }
+351:             }
+352:         }
+353:     }
+354: 
+355:     func loadTOC(book: BooksData) {
+356:         tocViewModel.loadTOC(book: book)
+357:     }
+358: 
+359:     func getContent(bkId: Int, contentId: Int) -> BookContent? {
+360:         bookConnection.getContent(bkid: String(bkId), contentId: contentId)
+361:     }
+362: 
+363:     func loadFromHistory(for book: BooksData, validating isCurrent: (() -> Bool)? = nil) {
+364:         guard isCurrent?() ?? true else { return }
+365:         // Try to restore from history first
+
+## expoDeclarationRootReview
+diff --git a/Scripts/CI/reviewed_selected15_vendor.py b/Scripts/CI/reviewed_selected15_vendor.py
+index 2b9bf61cb..d0586792d 100644
+--- a/Scripts/CI/reviewed_selected15_vendor.py
++++ b/Scripts/CI/reviewed_selected15_vendor.py
+@@ -65,7 +65,8 @@ LOCAL_RELEASE_INPUTS = [
+     "Scripts/CI/original-editor-application50b-debug03.inputs.json",
+     "Scripts/CI/original_editor_application_ownership.py",
+     "Scripts/CI/local-application-sdk-ownership-review-f34d0ffe.json",
+-    "Scripts/CI/prepared_native_host_source.py"
++    "Scripts/CI/prepared_native_host_source.py",
++    "Scripts/CI/original_expo_provider_generation.py"
+ ]
