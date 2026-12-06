@@ -49,6 +49,11 @@ SOURCES = [
     "Source/ChavrusaText/Annotations/AnnotationCloudImportIdentity.swift",
     "Source/Features/Annotations/Database/AnnotationStore.swift",
     "Source/Core/Database/SQLiteDatabase.swift",
+    "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataEnvironment.swift",
+    "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataStorage.swift",
+    "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataFileLease.swift",
+    "Source/Otzaria/Storage/ITorahAppGroupIdentifiers.swift",
+    "Tests/HQ/original-editor-save-recovery/UnusedIdentityActivationBoundary.swift",
     "Source/Core/CloudKit/SyncPendingStore.swift",
     "Source/ChavrusaText/Annotations/Exchange/TorahAnnotationEnvelope.swift",
     "Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeLedger.swift",
@@ -113,7 +118,11 @@ def run(command, cwd, out, label, report, timeout=300, allowed=(0,)):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--reuse-close-receipt", type=Path)
+    parser.add_argument("--reuse-close-receipt-sha256")
     args = parser.parse_args()
+    if bool(args.reuse_close_receipt) != bool(args.reuse_close_receipt_sha256):
+        raise RuntimeError("Close receipt path and immutable hash must be supplied together")
     out = args.output.resolve()
     if out.exists():
         raise RuntimeError("Preserve previous result: output must not exist")
@@ -183,22 +192,70 @@ def main():
         candidate_ui = out / "candidate-ProductionUI.swift"
         candidate_ui.write_bytes(captured[UI])
         report["close_shells"] = {}
+        prior = None
+        prior_path = None
+        if args.reuse_close_receipt:
+            prior_path = args.reuse_close_receipt.resolve(strict=True)
+            if not str(prior_path).startswith("/Users/m1/builds/otz-g4-save-recovery"):
+                raise RuntimeError("Only the owned original close receipt may be reused")
+            prior_bytes = prior_path.read_bytes()
+            if sha(prior_bytes) != args.reuse_close_receipt_sha256:
+                raise RuntimeError("Original close receipt changed")
+            prior = json.loads(prior_bytes)
+            if prior.get("scope") != report["scope"] or not prior.get("source_unchanged"):
+                raise RuntimeError("Original close receipt has no unchanged source custody")
+            if prior.get("host") != report["host"] or prior.get("swift") != report["swift"] or prior.get("sdk") != sdk:
+                raise RuntimeError("Close receipt host/toolchain differs")
+            for path in (UI, "Tests/HQ/original-editor-save-recovery/close_shell.py"):
+                if prior["source_inputs"].get(path) != report["source_inputs"][path]:
+                    raise RuntimeError("Accepted close source changed: " + path)
+            previous_commands = {row["label"]: row for row in prior["commands"]}
+            for label in ("baseline", "candidate"):
+                if previous_commands[label + "-close-compile"].get("returncode") != 0:
+                    raise RuntimeError("Original close compile did not pass")
+                expected_exit = 1 if label == "baseline" else 0
+                if previous_commands[label + "-close-run"].get("returncode") != expected_exit:
+                    raise RuntimeError("Original close execution result differs")
+            report["close_control_receipt"] = {
+                "path": str(prior_path), "sha256": sha(prior_bytes),
+                "source_commit": prior["source_commit"], "freshPass": False,
+                "native_close_controls_replayed": 0,
+                "scope": "exact unchanged close declarations and generated Foundation shell only"}
         for label, source in [("baseline", baseline_ui), ("candidate", candidate_ui)]:
             source_path = out / (label + "-close.swift")
             binding_path = out / (label + "-close-binding.json")
             binding = shell.make_shell(source, source_path, binding_path)
             binary = out / (label + "-close")
-            run([swiftc, "-parse-as-library", "-swift-version", "6", "-strict-concurrency=complete",
-                 "-sdk", sdk, "-target", "arm64-apple-macos15.0", str(source_path), "-o", str(binary)],
-                ROOT, out, label + "-close-compile", report, timeout=90)
-            result_file = out / (label + "-close-cases.json")
-            run([str(binary), str(result_file)], ROOT, out, label + "-close-run", report,
-                timeout=30, allowed=(0, 1) if label == "baseline" else (0,))
-            rows = json.loads(result_file.read_text())
-            report["close_shells"][label] = {"cases": rows,
-                "passed": sum(row["status"] == "PASS" for row in rows),
-                "failed": sum(row["status"] != "PASS" for row in rows),
-                "binding": binding, "binary_sha256": sha(binary.read_bytes())}
+            if prior is not None:
+                old = prior["close_shells"][label]
+                old_root = prior_path.parent
+                old_binding = json.loads((old_root / (label + "-close-binding.json")).read_text())
+                rows = json.loads((old_root / (label + "-close-cases.json")).read_text())
+                if binding != old["binding"] or old_binding != binding:
+                    raise RuntimeError("Exact close method binding changed")
+                if sha((old_root / (label + "-close.swift")).read_bytes()) != binding["shell_sha256"]:
+                    raise RuntimeError("Original compiled close source changed")
+                if sha((old_root / (label + "-close")).read_bytes()) != old["binary_sha256"]:
+                    raise RuntimeError("Original executed close binary changed")
+                if rows != old["cases"]:
+                    raise RuntimeError("Original close execution rows changed")
+                report["close_shells"][label] = dict(old, freshPass=False,
+                    reused_from=str(prior_path), source_revalidated=True)
+            else:
+                run([swiftc, "-parse-as-library", "-swift-version", "6", "-strict-concurrency=complete",
+                     "-sdk", sdk, "-target", "arm64-apple-macos15.0", str(source_path), "-o", str(binary)],
+                    ROOT, out, label + "-close-compile", report, timeout=90)
+                result_file = out / (label + "-close-cases.json")
+                run([str(binary), str(result_file)], ROOT, out, label + "-close-run", report,
+                    timeout=30, allowed=(0, 1) if label == "baseline" else (0,))
+                rows = json.loads(result_file.read_text())
+                report["close_shells"][label] = {"cases": rows,
+                    "passed": sum(row["status"] == "PASS" for row in rows),
+                    "failed": sum(row["status"] != "PASS" for row in rows),
+                    "binding": binding, "binary_sha256": sha(binary.read_bytes()), "freshPass": True}
+        if prior is not None:
+            dump(out / "CLOSE-REUSE.json", {"receipt": report["close_control_receipt"],
+                                           "close_shells": report["close_shells"]})
         expected_red = {"failed_save_programmatic_close_requires_explicit_discard",
                         "editing_programmatic_close_requires_explicit_discard",
                         "retained_window_callback_is_not_released_without_discard"}

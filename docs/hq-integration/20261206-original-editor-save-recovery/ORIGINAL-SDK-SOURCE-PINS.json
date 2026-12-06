@@ -1,0 +1,34 @@
+[
+  {
+    "repository": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer",
+    "source": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507",
+    "files": {
+      "OriginalEditorFramework/AnytypeOriginalEditorLocalAnnotation.swift": {
+        "bytes": 53939,
+        "sha256": "fc9a6bb869bb2c7929a3242cb8d62a3a83704d31027e2e1f7b3f93a4c5027e3c"
+      },
+      "OriginalEditorFramework/AnytypeOriginalEditorSnapshot.swift": {
+        "bytes": 21596,
+        "sha256": "c27021fb0ea1d1d3e757d39867ba69cc78a085c435f43dac4e281e50e5d760b5"
+      },
+      "OriginalEditorFramework/OriginalEditorLocalAnnotationRuntime.swift": {
+        "bytes": 41019,
+        "sha256": "b1ab01ce3d62c7ff7a474998593349c123b9e48a18e4225448c719b80cf81ac7"
+      }
+    }
+  },
+  {
+    "repository": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/NotebookEditorSDK",
+    "source": "7162a75e0c8d5783959aac69b7e049fea2c61165",
+    "files": {
+      "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorDraft.swift": {
+        "bytes": 4404,
+        "sha256": "a8312624d130d0509305e845db9a45e199c7b32645ba2fbc65bd23e5ddc3b466"
+      },
+      "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorSession.swift": {
+        "bytes": 42424,
+        "sha256": "c25aab5b32d1b4a3adca3ac315a22155ca3b30f5c5efebfb1d006a3705a9c1d7"
+      }
+    }
+  }
+]

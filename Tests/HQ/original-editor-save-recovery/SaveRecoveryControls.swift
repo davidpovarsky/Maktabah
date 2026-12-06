@@ -427,6 +427,11 @@ struct OriginalEditorSaveRecoveryMain {
     @MainActor
     static func main() async throws {
         guard CommandLine.arguments.count == 2 else { fatalError("owned fixture directory required") }
+        // This unsigned standalone executable must never connect to real app-group data.
+        // Keep the original environment/lease implementation whole; refuse before any fixture.
+        guard MaktabahUserDataEnvironment.storage == nil else {
+            throw LocalCheckFailure("G4 component unexpectedly resolved real shared user data")
+        }
         let root = URL(fileURLWithPath: CommandLine.arguments[1], isDirectory: true)
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: false)
         let cases = SaveRecoveryCases(root: root)
