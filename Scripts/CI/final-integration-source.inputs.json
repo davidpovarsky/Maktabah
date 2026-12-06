@@ -139,6 +139,8 @@
     "integration_sdk15_20261205_26e05a0b1919": "26e05a0b1919f033d4c620aec26a0cb29098fe26",
     "library": "74ae9510d90b50343e961967616e5630d1682295",
     "library_install_cancel_rollback": "7212133b9a7366021382d2e80932c692b780b3f3",
+    "local_application_ownership_20261206_a801296eb945": "a801296eb945983a8ccdc695023ccbf7c066e299",
+    "local_application_ownership_inputs_20261206_7e13ef67cbb2": "7e13ef67cbb276b29f52d460a73c5a7539172def",
     "managed_database_identity": "295ea341e5a549a3de201c665378535e1f483ffa",
     "miniapps": "8cdc0c0833154e71af5047983c47115db0005e35",
     "miniapps_compact_note_presentation": "82135b34b863041f906c302b7d45b12fef439c36",
@@ -257,7 +259,7 @@
     "wave3_retained_user_integration_29a": "29a731e273f9a757c743c49e182fece0e8047d46",
     "wave3_system_intent_localization": "9090271b6ccd132e0e3a39951c48e758e58a57cc"
   },
-  "application_source_sha": "22c3c43439daacfe809480ebeca74d19ac3fa6e6",
+  "application_source_sha": "7e13ef67cbb276b29f52d460a73c5a7539172def",
   "application_trees": {
     "Maktabah-iOSUITests": "ccc38a5eb677a17f2f945ea2e24db48acc39428e",
     "Maktabah.xcodeproj": "5c2b8aaf884b1b4baa4285e1f8bf76e5fe0ad415",
@@ -276,18 +278,18 @@
     "docs/hq-integration/mac-execution-20261124/SHARED_SOURCE.json": "ca09fffa74dfe026d36a424acc83f0287e12ee3f2697c4a5b2b67537f707d1ea"
   },
   "previous_source_binding": {
-    "application_source_sha": "f5d2f21269b4d53f363cc095bcf901352045d834",
+    "application_source_sha": "22c3c43439daacfe809480ebeca74d19ac3fa6e6",
     "manifest": "Scripts/CI/final-integration-source.inputs.json",
     "manifest_object": {
-      "bytes": 847514,
+      "bytes": 790771,
       "kind": "blob",
       "mode": "100644",
-      "object": "227f93e6d6490ae7c46cbf4f10bd8a681c68d41f",
-      "sha256": "a4f192ac6cc3ca847f9c13630c0db6e22f75b2b273f218c9b844ba9c386eb6b5"
+      "object": "4edd9aacbae3d6325bf5848c356d7ff18f0a7546",
+      "sha256": "fb5ff6bb5677eecc6a4636e46ea3b42f893cda4353c26759c8c004c0d74f2e27"
     },
-    "manifest_source": "22c3c43439daacfe809480ebeca74d19ac3fa6e6",
+    "manifest_source": "7e13ef67cbb276b29f52d460a73c5a7539172def",
     "purpose": "Retain the complete preceding source review; no historical runtime credit.",
-    "sha256": "a4f192ac6cc3ca847f9c13630c0db6e22f75b2b273f218c9b844ba9c386eb6b5"
+    "sha256": "fb5ff6bb5677eecc6a4636e46ea3b42f893cda4353c26759c8c004c0d74f2e27"
   },
   "product_delta": [
     {
@@ -2327,6 +2329,20 @@
           "mode": "100644",
           "object": "f3958b83b551c6c05b6c34efbf5dc0ddf4b18f85",
           "sha256": "ce8ca34400da1458e51a1356e1f9c3591baef161333131280a51f2c66940bd9f"
+        },
+        "local_application_ownership_20261206_a801296eb945": {
+          "bytes": 21971,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+          "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+        },
+        "local_application_ownership_inputs_20261206_7e13ef67cbb2": {
+          "bytes": 21971,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+          "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
         },
         "managed_database_identity": {
           "bytes": 21097,
@@ -8833,6 +8849,20 @@
           "object": "e88cffe612ba294d9b818fbb09fc05d5b86a3991",
           "sha256": "6065e6a842016a982aec22cbf8f35600e2493ed2e1df09e379a3294ba6fe345d"
         },
+        "local_application_ownership_20261206_a801296eb945": {
+          "bytes": 1580,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+        },
+        "local_application_ownership_inputs_20261206_7e13ef67cbb2": {
+          "bytes": 1580,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+        },
         "managed_database_identity": {
           "bytes": 6351,
           "kind": "blob",
@@ -11372,6 +11402,20 @@
           "object": "2f1002c6d131211c72185796042c9e5e7f401cba",
           "sha256": "b4c06e5bd76fb43de4d539d2fcd6bda53c9c3aeda4d5d40ea2d16d3d2ff082ca"
         },
+        "local_application_ownership_20261206_a801296eb945": {
+          "bytes": 22382,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "02200f3d9a20bfb880509dafecf8e5d83b3427c9",
+          "sha256": "2030091772d9493172fbd97b45367217b07d8be6c37d2dbd99c5f5621867549a"
+        },
+        "local_application_ownership_inputs_20261206_7e13ef67cbb2": {
+          "bytes": 22382,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "02200f3d9a20bfb880509dafecf8e5d83b3427c9",
+          "sha256": "2030091772d9493172fbd97b45367217b07d8be6c37d2dbd99c5f5621867549a"
+        },
         "managed_database_identity": {
           "bytes": 11292,
           "kind": "blob",
@@ -13905,6 +13949,20 @@
           "object": "50b61805c18e574fa7d1339a01ee93e7d17cea40",
           "sha256": "de28cf7350e82b3766b6a5404e2f7e9271c48723a124d752e02e244f6de4e674"
         },
+        "local_application_ownership_20261206_a801296eb945": {
+          "bytes": 9146,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+          "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+        },
+        "local_application_ownership_inputs_20261206_7e13ef67cbb2": {
+          "bytes": 9146,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+          "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+        },
         "managed_database_identity": {
           "bytes": 6741,
           "kind": "blob",
@@ -15747,6 +15805,20 @@
           "mode": "100644",
           "object": "1c7b291b7de5e4acb6235811f340aad88a7bac59",
           "sha256": "1447bbfedb8b40cc416e4651e0c0c30360e36174c29f0167ffd6206b1f9798f7"
+        },
+        "local_application_ownership_20261206_a801296eb945": {
+          "bytes": 15008,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "a9cfb46a318716dd67e225cb628f683a052b13b4",
+          "sha256": "a28657a242218da814f5a1825f2c8ae60405ff088836fd4baefc380e0b095052"
+        },
+        "local_application_ownership_inputs_20261206_7e13ef67cbb2": {
+          "bytes": 15008,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "a9cfb46a318716dd67e225cb628f683a052b13b4",
+          "sha256": "a28657a242218da814f5a1825f2c8ae60405ff088836fd4baefc380e0b095052"
         },
         "managed_database_identity": {
           "bytes": 14834,

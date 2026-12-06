@@ -1,5 +1,5 @@
 {
-  "application_source_sha": "22c3c43439daacfe809480ebeca74d19ac3fa6e6",
+  "application_source_sha": "7e13ef67cbb276b29f52d460a73c5a7539172def",
   "application_trees": {
     "Maktabah-iOSUITests": "ccc38a5eb677a17f2f945ea2e24db48acc39428e",
     "Maktabah.xcodeproj": "5c2b8aaf884b1b4baa4285e1f8bf76e5fe0ad415",
@@ -7,36 +7,32 @@
     "Vendor": "f28381a0ce1cd7bd84b78c675ce56c1b48ba2e53"
   },
   "complete_product_delta_count": 636,
-  "manifest_sha256": "fb5ff6bb5677eecc6a4636e46ea3b42f893cda4353c26759c8c004c0d74f2e27",
+  "manifest_sha256": "3dfa0261f76e679815ba373a762c9b9807e1a90145c2aa5faf69c2db2be84fab",
   "native_test_tree": "bb8420e67326bad074ed81c3b68e58322a13f976",
   "native_ui_executed": 0,
   "phase": "R5",
   "profiles": {
     "Scripts/CI/reader-full-v32-ui-observation.inputs.json": {
       "added_provenance_inputs": [
-        "Scripts/CI/prepare-local-original-editor-input.py",
-        "Scripts/CI/original_editor_local_admission.py",
-        "Scripts/CI/original_editor_production_admission.py",
-        "Scripts/CI/original-editor-application50b-debug03.inputs.json"
+        "Scripts/CI/original_editor_application_ownership.py",
+        "Scripts/CI/local-application-sdk-ownership-review-f34d0ffe.json"
       ],
-      "bytes": 33954,
-      "execution_input_count": 150,
-      "sha256": "1dfdac5de4cdfb2864677d7518fd431e4fcfd6d5c2ec1f1b5b91485cc34774b8"
+      "bytes": 34350,
+      "execution_input_count": 152,
+      "sha256": "ed43146ef3d0dd637478cf9e70be7722ae5c6c04e0fe06051a6353f4cdd08d9a"
     },
     "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
       "added_provenance_inputs": [
-        "Scripts/CI/prepare-local-original-editor-input.py",
-        "Scripts/CI/original_editor_local_admission.py",
-        "Scripts/CI/original_editor_production_admission.py",
-        "Scripts/CI/original-editor-application50b-debug03.inputs.json"
+        "Scripts/CI/original_editor_application_ownership.py",
+        "Scripts/CI/local-application-sdk-ownership-review-f34d0ffe.json"
       ],
-      "bytes": 38400,
-      "execution_input_count": 172,
-      "sha256": "cccbc66852688ae9d20872efa611cf01afe10a023133669eb60354eaefe6703a"
+      "bytes": 38796,
+      "execution_input_count": 174,
+      "sha256": "d84774cf41f7f0edf43f82a89fac620a8f2b948ad2e20658e6e4bf612af170e4"
     }
   },
   "review": {
-    "application_source_sha": "22c3c43439daacfe809480ebeca74d19ac3fa6e6",
+    "application_source_sha": "7e13ef67cbb276b29f52d460a73c5a7539172def",
     "application_trees": {
       "Maktabah-iOSUITests": "ccc38a5eb677a17f2f945ea2e24db48acc39428e",
       "Maktabah.xcodeproj": "5c2b8aaf884b1b4baa4285e1f8bf76e5fe0ad415",
@@ -46,18 +42,11 @@
     "build_input_updates": {},
     "native_test_tree": "bb8420e67326bad074ed81c3b68e58322a13f976",
     "new_components": {
-      "integration_release_review_20261206_0c610183666d": "0c610183666d03bcad57acffd90123da9cbf04de",
-      "integration_release_review_20261206_13432a3950fb": "13432a3950fb9bad443e6c74df068cef938d2bcf",
-      "integration_release_review_20261206_158d808bf78f": "158d808bf78ffdf3f4f0203457fce1f49bbdcb58",
-      "integration_release_review_20261206_196249bde20f": "196249bde20f61c8f570686937b7d178883420bc",
-      "integration_release_review_20261206_3c948a5e35c9": "3c948a5e35c9f4f1f3567a36093dc487b6c9a18b",
-      "integration_release_review_20261206_4164e16320d9": "4164e16320d9f244875f19dc7652a43c97d86309",
-      "integration_release_review_20261206_6be5c87f502a": "6be5c87f502a281db208c244492b1310fe5772a4",
-      "integration_release_review_20261206_c3e7d7d7759f": "c3e7d7d7759f0d90fe10206412077777612b66ce",
-      "integration_release_review_20261206_d6fe80677d85": "d6fe80677d852a59cb0801de1442b7b192987d1e"
+      "local_application_ownership_20261206_a801296eb945": "a801296eb945983a8ccdc695023ccbf7c066e299",
+      "local_application_ownership_inputs_20261206_7e13ef67cbb2": "7e13ef67cbb276b29f52d460a73c5a7539172def"
     },
     "phase": "R5",
-    "previous_manifest_sha256": "a4f192ac6cc3ca847f9c13630c0db6e22f75b2b273f218c9b844ba9c386eb6b5",
+    "previous_manifest_sha256": "fb5ff6bb5677eecc6a4636e46ea3b42f893cda4353c26759c8c004c0d74f2e27",
     "profile_input_additions": [
       "Scripts/CI/final_integration_source.py",
       "Scripts/CI/reviewed_system_vendor.py",
@@ -105,6 +94,8 @@
       "Scripts/CI/original_editor_local_admission.py",
       "Scripts/CI/original_editor_production_admission.py",
       "Scripts/CI/original-editor-application50b-debug03.inputs.json",
+      "Scripts/CI/original_editor_application_ownership.py",
+      "Scripts/CI/local-application-sdk-ownership-review-f34d0ffe.json",
       "docs/hq-integration/20261205-local-runtime27-release/CLI-CONTROLS.json",
       "docs/hq-integration/20261205-local-runtime27-release/HANDOFF.md",
       "docs/hq-integration/20261205-local-runtime27-release/SOURCE-INPUTS.json",
@@ -143,190 +134,9 @@
       "docs/hq-integration/20261205-sdk15-published-intake/SOURCE-CONTRACT.json",
       "docs/hq-integration/20261205-sdk15-published-intake/WIDGET-SUPPORT-QUALIFICATION.json"
     ],
-    "project_review_scope": "Retain original four system-extension targets and current original source membership, existing SwiftUI reader/editor/SharedSettings consumers, exact package lock and App Groups. Project semantic comparison preserves all existing target build settings and adds original Action, Share and SpotlightPreview targets with explicit original source/resource membership. HanlinScriptExtensions remains an actual required original product. No SDK or framework tuple is inferred. Original engine-test exclusions remain intact. Native, signing and release acceptance are not claimed. Current candidate preserves the95c4e64 source, native tests, UI tests, original four extensions, project membership and lock bytes. The sole current product-tree transition is the original published SDK50b697 gitlink with actual selected15 installation, including the required original HanlinScriptExtensions export. Full76-path source provenance and all37 explicit qualification inputs remain hash-bound. Local complete Release execution inputs are frozen, including actual Mac provenance and the source-authenticated two-engine artifact route; all136 UI cases,2 independent oracles,29 R5 cases and3 hosted provider exports remain mandatory. Original R5 corpus selection explicitly uses canonical v40 release455390662 and Xcode chooses host/target SDK per the original simulator destination, preserving every macro/plugin gate and all remaining build arguments. These are source and execution-input reviews only, with no native full-app, signing, archive, or TestFlight acceptance. Interim source-only correction f5d2f212 recognizes only the six exact outputs of original prepare_react_sources after original gitlink, committed bytes, npm lock and exact symlink/copy validation. All source/project/Vendor/native-test trees are byte-identical to the preceding accepted source. Forty-seven focused controls and a read-only real-consumer RED/GREEN observation passed. No original editor producer or native/app/release acceptance is inferred; all original full gates remain required.\nCurrent22c3c434 Debug source review: all nine changed product paths since f5d2f212 match their published, reviewed original component objects exactly. The completed Study actions, guarded Zayit installation/publication and searchInBook changes are included. Vendor, native tests, UI tests and canonical PBX source are unchanged since f5d. The original strict50-pin lock is preserved. The original genuine Debug packet dff946 and its original Hanlin source binding are now included; all83 required provenance paths are in the exact original collector order. Actual Debug component qualification does not confer full application acceptance. Original full source verification, actual app/UI-runner build and runtime gates remain required. The two Release variants and final three-variant binding remain separately required before release. New async startSearch work b8e7 remains outside this candidate. No signing, Archive, IPA or TestFlight credit is claimed.",
+    "project_review_scope": "Current7e13ef67 source review: zero new product/native-test changes since22c3; all existing nine reviewed product changes and historical attributions are preserved. Original local Application ownership source a801296 and its exact helper/policy input closure are added. Original hosted helper, SDK source/distribution, engines, all50 app pins, product Source/Vendor/canonical project and UI/native test trees remain unchanged. Original full admission passed on unchanged physical SDK inputs, with46 source controls; no app/native/runtime/release acceptance is inferred. Both new execution inputs are included in the exact original85-path provenance order. The prior failed HQ and all generated/archive-covered predecessors are preserved; no successful prepared-input receipt is manufactured. Genuine Release/device ownership cohorts remain separately required.",
     "reviewed_native_test_delta": [],
-    "reviewed_product_delta": [
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 12856,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "dcdac98959337f4d487ab1eed9298b5c637e43c7",
-          "sha256": "4e8de5a5d0b45093904d0062cffbba6d72319caf61f37720e5bd2a235c7d2cd3"
-        },
-        "before": {
-          "bytes": 6786,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "9b7e05f911f11a8f0ddc906197fe3ec9b69346aa",
-          "sha256": "cadcaa0950380800a5309fdfaa2581ce0a503b3b6717246890cde6332e5e5e25"
-        },
-        "component": "integration_release_review_20261206_158d808bf78f",
-        "path": "Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
-        "reason": "Exact original 50-pin application cohort, including 42 shared runtime revisions matching the original editor 79-pin lock. Prior strict resolver observation applies only to dependency resolution; native ABI/link/runtime remain required."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 6232,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "fcc39fdf177a11d98fdd0cf4962ed670291a07d5",
-          "sha256": "ae078d4c989e7c474167f5a3ca343884a1c305fa92670fbf43ec271a6a03aebe"
-        },
-        "before": {
-          "bytes": 5853,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "90afd873d5497c05669ae48c549dde0ef0ef7dc9",
-          "sha256": "1d95470c98119e021d9bac1d5db4bf5fa58ac3e0f4f029dfd812c17a40efd57f"
-        },
-        "component": "integration_release_review_20261206_c3e7d7d7759f",
-        "path": "Source/LibraryBackend/StudyLayout/LibraryStudyCommentaryPane.swift",
-        "reason": "Fence retained commentary picker writes to the source request, active reader and exact selected groups. Original 13-case control changed from9/13 to13/13; component-only."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 11186,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "c7558c05fbda326de55587ac983c52b4374a602a",
-          "sha256": "47b1a0d665b34363092c1f1c5bc6b73807462b77a70def45072ed6008674c500"
-        },
-        "before": {
-          "bytes": 10481,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "e9dfc2cc5ce35879836ffc84cd790d8e1f8873d2",
-          "sha256": "224cd286e4617367e4d3a12ff5bbcc699ff365007fd84763869b4f56eb0f049c"
-        },
-        "component": "integration_release_review_20261206_13432a3950fb",
-        "path": "Source/LibraryBackend/StudyLayout/LibraryStudyReaderHost.swift",
-        "reason": "Retain original commentary Toggle and fence retained MoveEarlier, MoveLater, Default and Clear actions to the current semantic source and exact current group. Original focused controls5/12 to12/12; source object unchanged from the reviewed component."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 13034,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "879f6eceddd59c687d80e24629e2d750ca191ada",
-          "sha256": "423a59d047c224cb7b3c0aa1335d919bb6b5d976a660400500c82918591dc72d"
-        },
-        "before": {
-          "bytes": 12870,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "5509276d90d76f1e297f35977b522a2e94c862b8",
-          "sha256": "e0230dad1b2346ab1b172794a1f729ac6a6a1f6ff732f478739948e7dae088e4"
-        },
-        "component": "integration_release_review_20261206_d6fe80677d85",
-        "path": "Source/Otzaria/Bootstrap/OtzariaBootstrapAdapter.swift",
-        "reason": "Keep the original installation/recovery owner across awaited recovery and activation so a second scene cannot recover another live commit. Existing original v40 safety proof retained without conferring app acceptance."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 29019,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "eab17613e59effde784a24a5b8f2b183eaf800b1",
-          "sha256": "c7a6cd7ff1aec712b3a98bdadcecb5bd1e7ab5aa6b157318c59150110c14d058"
-        },
-        "before": {
-          "bytes": 26088,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "cb71b12f4d68be045402f25e02eca14bb35a3cd1",
-          "sha256": "636beef525e91ee53d0cfdbd6ca11bf768bcbb5ed2eee2284c473f86d110a929"
-        },
-        "component": "integration_release_review_20261206_0c610183666d",
-        "path": "Source/Otzaria/Bootstrap/OtzariaNativeBootstrapAcceptanceRunner.swift",
-        "reason": "Bind actual index counts to the admitted current profile/database/lexical manifest under original migration, database and index locks. Preserve exact miniTest10-v6 count18879; full-v40 must match its own manifest."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 20874,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "ff902a57b2bdb5236019cde4a0b7c8164787df7a",
-          "sha256": "a6e0a9e47e9de098292b4bb6ec172c75204f2fea942424746a602667eb686edc"
-        },
-        "before": {
-          "bytes": 20469,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "27bd2969293ce4eaf9b363aa80576fc0b8bf4be2",
-          "sha256": "147f10ec773f5160d1e8c437a7bf631d714bc92a7e4f004a21b1f07d8cebd8df"
-        },
-        "component": "integration_release_review_20261206_196249bde20f",
-        "path": "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactInstaller.swift",
-        "reason": "Keep the validated activated index when cleanup of the previous index fails after partial deletion. Preserve rollback only before activation commits; original repository invalidation follows successful activation."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 26709,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "40dc57f69e92cd4f9906243f2b4c4cd14d2080c8",
-          "sha256": "eeb647f4568672862a1f6c3cd803ce409ca6a9fb4a23e8be2d137d0618a4be03"
-        },
-        "before": {
-          "bytes": 26498,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "4b21b39abc9628b8f007c49d9cebaa21d22a212d",
-          "sha256": "51ba13a30cf33d7a3c274531a44f2a3eb8098c42614e7ffd5a306e714b805c5e"
-        },
-        "component": "integration_release_review_20261206_3c948a5e35c9",
-        "path": "Source/Otzaria/Search/OtzariaSearchEngineBridge.swift",
-        "reason": "Check cancellation before and after the synchronous original native search to suppress publication after in-flight cancellation. Original engine and C boundary unchanged."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 40008,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "2fd72ad1036d888902ac7f350940981d2f86c0e0",
-          "sha256": "410cccf80635ab1f04436d8b033c68bf98ca95c86c88cec9cff885f02620665f"
-        },
-        "before": {
-          "bytes": 38838,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "e4b01799608ac986fc52320ce78f0179b1aa2a0c",
-          "sha256": "5510458c0ee1d932dadd960faaee915b66aa614b261b88c6d1179f8f8553f6c8"
-        },
-        "component": "integration_release_review_20261206_6be5c87f502a",
-        "path": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
-        "reason": "Retain original navigation and refresh cancellation guards; searchInBook resolves the exact original loaded catalog book for Legacy and Embedded identifiers, requires current original backend/work key, rejects stale or unknown state without dispatch. Same focused original-controller controls10/24 to24/24 with catalog/provider-dispatch fixtures; no real provider or app acceptance."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 50553,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "b91e64ba2aa419bec29a02e6aa0162b2f364de6a",
-          "sha256": "0cc66c318da715ee78ce06ee1659d9c446e697ce61a76e99b77cc4e58c826367"
-        },
-        "before": {
-          "bytes": 48214,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "5f9410bcd463657e7b48108b82b2fa1da2500c94",
-          "sha256": "37c74b909d72a3f1f152535fbddfa48f8bcb3859e233b197aa8777f596f1f777"
-        },
-        "component": "integration_release_review_20261206_4164e16320d9",
-        "path": "Source/ZayitSearch/ZayitSearchDistribution.swift",
-        "reason": "Publish installation progress/errors only for the current profile, database and source-selection generation. Retain the successful original repository mutation and revision refresh. Same19-case controlled-TaskLocal native driver10/19 to19/19,124 assertions; component scope only."
-      }
-    ],
+    "reviewed_product_delta": [],
     "reviewed_vendor_source": {
       "manifest": "Scripts/CI/reviewed-selected15-vendor.inputs.json",
       "sha256": "6a723e2b8a57935b9311268c67b666f8a728ab820c80b0fe614ea73706a37bf0"
@@ -334,7 +144,7 @@
     "schema": "otzaria.system-phase-source-review/1"
   },
   "schema": "otzaria.system-phase-source-preparation/1",
-  "separate_review_sha256": "266ade37e53238c142dc4c54e8895f52ea165be23f16f52ab4a2303b1ac0aa9b",
+  "separate_review_sha256": "098e904791c0afb864e22cc18431bdeebb614ba508e2b7c4bc43286cae93920a",
   "status": "SOURCE_BOUND_NATIVE_NOT_RUN",
   "testflight_uploaded": false
 }
