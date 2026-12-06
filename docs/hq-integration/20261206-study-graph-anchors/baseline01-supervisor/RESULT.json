@@ -1,0 +1,20 @@
+{
+  "exit_code": 0,
+  "finished": "2026-12-06T15:39:23.561372+00:00",
+  "job_key": "a595650e2234a1222c076929",
+  "stdout": "{\"status\": \"PASS\", \"compile\": {\"argv\": [\"xcrun\", \"--sdk\", \"macosx\", \"swiftc\", \"-swift-version\", \"6\", \"-parse-as-library\", \"-O\", \"-Xfrontend\", \"-strict-concurrency=complete\", \"-module-cache-path\", \"/Users/m1/builds/otz-reader-study-graph-e4c21e0a/baseline01/module-cache\", \"/Users/m1/builds/otz-reader-study-graph-e4c21e0a/baseline01/inputs/LibraryBackendModels.swift\", \"/Users/m1/builds/otz-reader-study-graph-e4c21e0a/baseline01/inputs/LibraryBackendProtocols.swift\", \"/Users/m1/builds/otz-reader-study-graph-e4c21e0a/baseline01/inputs/SefariaModels.swift\", \"/Users/m1/builds/otz-reader-study-graph-e4c21e0a/baseline01/inputs/SefariaDTOs.swift\", \"/Users/m1/builds/otz-reader-study-graph-e4c21e0a/baseline01/inputs/LibraryStudyModels.swift\", \"/Users/m1/builds/otz-reader-study-graph-e4c21e0a/baseline01/inputs/StudyGraphAnchorChecks.swift\", \"-o\", \"/Users/m1/builds/otz-reader-study-graph-e4c21e0a/baseline01/graph-checks\"], \"exit\": 0, \"seconds\": 13.336824166006409}, \"observation\": {\"app_runtime_executed\": false, \"checks\": [{\"name\": \"source segment order wins over expanded anchor order\", \"pass\": true}, {\"name\": \"overlapping and repeated anchors emit each source position once\", \"pass\": true}, {\"name\": \"duplicate visible source positions are retained in original order\", \"pass\": true}, {\"name\": \"original relationship deduplication retains first complete metadata\", \"pass\": true}, {\"name\": \"unanchored sources remain section context and foreign provider is excluded\", \"pass\": true}, {\"name\": \"accepted hierarchical range coverage is retained\", \"pass\": true}, {\"name\": \"matching follows exact original section locator identity\", \"pass\": true}, {\"name\": \"missing anchors never acquire an invented verse\", \"pass\": true}, {\"name\": \"invalid reversed ranges remain unanchored\", \"pass\": true}, {\"name\": \"provider relationship order and target identity are unchanged\", \"pass\": true}, {\"name\": \"foreign segment provider is excluded before matching\", \"pass\": true}, {\"name\": \"complete original response decodes without dropped provider records\", \"pass\": true}, {\"name\": \"original text produces all31 real segments\", \"pass\": true}, {\"name\": \"full original anchored and unanchored counts match retained independent audit\", \"pass\": true}, {\"name\": \"original selectable work count matches retained independent audit\", \"pass\": true}], \"corpus\": \"complete retained Sefaria Genesis1 related/text response, original DTO and graph mapper\", \"graph_bytes\": 9451639, \"graph_links\": 10990, \"live_provider_executed\": false, \"median_seconds\": 2.527104333, \"selectable_works\": 757, \"source_records\": 11022, \"source_segments\": 31, \"status\": \"PASS\", \"timing_seconds\": [2.527104333, 2.32882325, 2.596724959], \"unanchored_sources\": 32}, \"comparison\": null, \"inputs_unchanged_after\": true}\n",
+  "stderr": "swift-driver version: 1.168.6 ",
+  "admission": {
+    "at": "2026-12-06T15:39:01.390786+00:00",
+    "free_bytes": 20694450176,
+    "required_bytes": 4630511616,
+    "own_bytes": 268435456,
+    "peers": [
+      {
+        "workspace": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer",
+        "job_key": "baa9ba77b2472105dba9ceac",
+        "estimate_incremental_bytes": 67108864
+      }
+    ]
+  }
+}

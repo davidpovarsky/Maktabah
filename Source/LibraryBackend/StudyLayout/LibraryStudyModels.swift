@@ -207,15 +207,32 @@ enum LibraryStudyGraphMapper {
         var links: [LibraryStudyLink] = []
         var unanchored: [LibraryRelatedSource] = []
         var seen = Set<String>()
+        let candidates: [(offset: Int, reference: String)] = section.segments.enumerated().compactMap { offset, segment in
+            guard segment.locator.backend == section.locator.backend,
+                  segment.locator.workKey == section.locator.workKey,
+                  case .canonicalRef(let ref) = segment.locator.position else { return nil }
+            return (offset, ref)
+        }
+        // Many provider relationships repeat the same expanded source anchors.
+        // Resolve each exact reference once within this graph, using the original
+        // coverage rule. Offsets preserve source order and repeated locators.
+        var offsetsByReference: [String: [Int]] = [:]
         for source in sources where seen.insert(source.id).inserted {
             guard source.locator.backend == section.locator.backend else { continue }
-            let anchors = section.segments.compactMap { segment -> TextLocator? in
-                guard segment.locator.backend == section.locator.backend,
-                      segment.locator.workKey == section.locator.workKey,
-                      case .canonicalRef(let ref) = segment.locator.position,
-                      source.anchorRefs.contains(where: { LibraryStudyReferenceCoverage.contains($0, segment: ref) }) else { return nil }
-                return segment.locator
+            var matchedOffsets = Set<Int>()
+            for reference in source.anchorRefs {
+                let offsets: [Int]
+                if let cached = offsetsByReference[reference] { offsets = cached }
+                else {
+                    offsets = candidates.compactMap { candidate in
+                        LibraryStudyReferenceCoverage.contains(reference, segment: candidate.reference)
+                            ? candidate.offset : nil
+                    }
+                    offsetsByReference[reference] = offsets
+                }
+                matchedOffsets.formUnion(offsets)
             }
+            let anchors = matchedOffsets.sorted().map { section.segments[$0].locator }
             guard !anchors.isEmpty else { unanchored.append(source); continue }
             links.append(LibraryStudyLink(id: source.id, sourceLocators: anchors,
                                           targetLocators: [source.locator], source: source))
