@@ -1,0 +1,8 @@
+{
+  "reviewer": "/root/core_search",
+  "scope": "Source delta only; no test replay or native/provider/UI acceptance",
+  "status": "SOURCE_REVIEW_CLEAR",
+  "before_sha256": "353bf67b012fa201ee6b3ad4172dbe4aaa5b88e14a3f4e0c1c2d3b27fdad283c",
+  "after_sha256": "34be0763f96b9886d7e45283e80ccffbe6f57b5b1d267e0247a4bc89a6683b9a",
+  "finding": "Only validate changes: existing pre-await cancellation remains; resourceGeneration is awaited into a local; cancellation is checked after await before the original generation/epoch guard. Both graph/text cache-hit and cold insertion routes already use validate. Keys/costs/loaders/cancellable/invalidate unchanged."
+}
