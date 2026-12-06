@@ -1,0 +1,684 @@
+{
+  "scope": "Native original Search in this book boundary regression; no engine/app acceptance.",
+  "compileExit": 0,
+  "controllerSHA256": "410cccf80635ab1f04436d8b033c68bf98ca95c86c88cec9cff885f02620665f",
+  "sourceHEAD": "4164e16320d9f244875f19dc7652a43c97d86309",
+  "baseline": "4164e16320d9f244875f19dc7652a43c97d86309",
+  "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "PASS": 24,
+  "FAIL": 0,
+  "SKIP": 0,
+  "NOT_RUN": 0,
+  "runExit": 0,
+  "binarySHA256": "c8a54f50f511cee48ac975d212e6683e584a8bc32840edb25670976cb6109dbe",
+  "runtime": {
+    "cases": [
+      {
+        "actualUserDefaults": true,
+        "case": "original_private_registry_negative_stability_and_reverse",
+        "embeddedID": -2,
+        "legacyID": -1,
+        "sharedSQLiteExecuted": false,
+        "status": "PASS"
+      },
+      {
+        "backend": "sefaria",
+        "canonicalPositiveBookID": false,
+        "case": "legacy_warm_negative_work_is_scoped",
+        "currentBackend": "sefaria",
+        "dispatchCount": 1,
+        "exactScopeObserved": true,
+        "expected": "scoped",
+        "filters": [
+          [
+            "Tanakh/Torah/Genesis"
+          ]
+        ],
+        "lookups": [
+          [
+            -3
+          ]
+        ],
+        "nativeBookIDs": [],
+        "refusalPreservedSelection": false,
+        "resolvedBookID": -3,
+        "resultContentID": -4,
+        "resultTable": "qualified:-3",
+        "scopeWorkKeys": [
+          [
+            "Genesis"
+          ]
+        ],
+        "selectedIDs": [
+          -3
+        ],
+        "selectedLocatorBackend": "sefaria",
+        "status": "PASS",
+        "submissionRevision": 1,
+        "warmCatalog": true
+      },
+      {
+        "backend": "sefariaEmbedded",
+        "canonicalPositiveBookID": false,
+        "case": "embedded_warm_negative_work_is_scoped",
+        "currentBackend": "sefariaEmbedded",
+        "dispatchCount": 1,
+        "exactScopeObserved": true,
+        "expected": "scoped",
+        "filters": [
+          [
+            "Tanakh/Torah/Genesis"
+          ]
+        ],
+        "lookups": [
+          [
+            -5
+          ]
+        ],
+        "nativeBookIDs": [],
+        "refusalPreservedSelection": false,
+        "resolvedBookID": -5,
+        "resultContentID": -6,
+        "resultTable": "qualified:-5",
+        "scopeWorkKeys": [
+          [
+            "Genesis"
+          ]
+        ],
+        "selectedIDs": [
+          -5
+        ],
+        "selectedLocatorBackend": "sefariaEmbedded",
+        "status": "PASS",
+        "submissionRevision": 1,
+        "warmCatalog": true
+      },
+      {
+        "backend": "sefaria",
+        "canonicalPositiveBookID": false,
+        "case": "legacy_cold_negative_never_broadens",
+        "currentBackend": "sefaria",
+        "dispatchCount": 0,
+        "exactScopeObserved": false,
+        "expected": "scopedOrRefuse",
+        "filters": [],
+        "lookups": [
+          [
+            -3
+          ]
+        ],
+        "nativeBookIDs": [],
+        "refusalPreservedSelection": true,
+        "resolvedBookID": -3,
+        "resultContentID": -4,
+        "resultTable": "qualified:-3",
+        "scopeWorkKeys": [],
+        "selectedIDs": [
+          999001
+        ],
+        "selectedLocatorBackend": "sefaria",
+        "status": "PASS",
+        "submissionRevision": 0,
+        "warmCatalog": false
+      },
+      {
+        "backend": "sefariaEmbedded",
+        "canonicalPositiveBookID": false,
+        "case": "embedded_cold_negative_never_broadens",
+        "currentBackend": "sefariaEmbedded",
+        "dispatchCount": 0,
+        "exactScopeObserved": false,
+        "expected": "scopedOrRefuse",
+        "filters": [],
+        "lookups": [
+          [
+            -5
+          ]
+        ],
+        "nativeBookIDs": [],
+        "refusalPreservedSelection": true,
+        "resolvedBookID": -5,
+        "resultContentID": -6,
+        "resultTable": "qualified:-5",
+        "scopeWorkKeys": [],
+        "selectedIDs": [
+          999001
+        ],
+        "selectedLocatorBackend": "sefariaEmbedded",
+        "status": "PASS",
+        "submissionRevision": 0,
+        "warmCatalog": false
+      },
+      {
+        "backend": "sefaria",
+        "canonicalPositiveBookID": true,
+        "case": "legacy_warm_canonical_positive_keeps_scope",
+        "currentBackend": "sefaria",
+        "dispatchCount": 1,
+        "exactScopeObserved": true,
+        "expected": "scoped",
+        "filters": [
+          [
+            "Tanakh/Torah/Genesis"
+          ]
+        ],
+        "lookups": [
+          [
+            701
+          ]
+        ],
+        "nativeBookIDs": [],
+        "refusalPreservedSelection": false,
+        "resolvedBookID": 701,
+        "resultContentID": -4,
+        "resultTable": "qualified:701",
+        "scopeWorkKeys": [
+          [
+            "Genesis"
+          ]
+        ],
+        "selectedIDs": [
+          701
+        ],
+        "selectedLocatorBackend": "sefaria",
+        "status": "PASS",
+        "submissionRevision": 1,
+        "warmCatalog": true
+      },
+      {
+        "backend": "sefariaEmbedded",
+        "canonicalPositiveBookID": true,
+        "case": "embedded_warm_canonical_positive_keeps_scope",
+        "currentBackend": "sefariaEmbedded",
+        "dispatchCount": 1,
+        "exactScopeObserved": true,
+        "expected": "scoped",
+        "filters": [
+          [
+            "Tanakh/Torah/Genesis"
+          ]
+        ],
+        "lookups": [
+          [
+            701
+          ]
+        ],
+        "nativeBookIDs": [],
+        "refusalPreservedSelection": false,
+        "resolvedBookID": 701,
+        "resultContentID": -6,
+        "resultTable": "qualified:701",
+        "scopeWorkKeys": [
+          [
+            "Genesis"
+          ]
+        ],
+        "selectedIDs": [
+          701
+        ],
+        "selectedLocatorBackend": "sefariaEmbedded",
+        "status": "PASS",
+        "submissionRevision": 1,
+        "warmCatalog": true
+      },
+      {
+        "backend": "sefaria",
+        "canonicalPositiveBookID": true,
+        "case": "legacy_cold_canonical_positive_never_broadens",
+        "currentBackend": "sefaria",
+        "dispatchCount": 0,
+        "exactScopeObserved": false,
+        "expected": "scopedOrRefuse",
+        "filters": [],
+        "lookups": [
+          [
+            701
+          ]
+        ],
+        "nativeBookIDs": [],
+        "refusalPreservedSelection": true,
+        "resolvedBookID": 701,
+        "resultContentID": -4,
+        "resultTable": "qualified:701",
+        "scopeWorkKeys": [],
+        "selectedIDs": [
+          999001
+        ],
+        "selectedLocatorBackend": "sefaria",
+        "status": "PASS",
+        "submissionRevision": 0,
+        "warmCatalog": false
+      },
+      {
+        "backend": "sefariaEmbedded",
+        "canonicalPositiveBookID": true,
+        "case": "embedded_cold_canonical_positive_never_broadens",
+        "currentBackend": "sefariaEmbedded",
+        "dispatchCount": 0,
+        "exactScopeObserved": false,
+        "expected": "scopedOrRefuse",
+        "filters": [],
+        "lookups": [
+          [
+            701
+          ]
+        ],
+        "nativeBookIDs": [],
+        "refusalPreservedSelection": true,
+        "resolvedBookID": 701,
+        "resultContentID": -6,
+        "resultTable": "qualified:701",
+        "scopeWorkKeys": [],
+        "selectedIDs": [
+          999001
+        ],
+        "selectedLocatorBackend": "sefariaEmbedded",
+        "status": "PASS",
+        "submissionRevision": 0,
+        "warmCatalog": false
+      },
+      {
+        "backend": "otzaria",
+        "canonicalPositiveBookID": false,
+        "case": "otzaria_current_qualified_positive_keeps_scope",
+        "currentBackend": "otzaria",
+        "dispatchCount": 1,
+        "exactScopeObserved": true,
+        "expected": "scoped",
+        "filters": [],
+        "lookups": [],
+        "nativeBookIDs": [
+          [
+            701
+          ]
+        ],
+        "refusalPreservedSelection": false,
+        "resolvedBookID": 701,
+        "resultContentID": -7,
+        "resultTable": "qualified:701",
+        "scopeWorkKeys": [],
+        "selectedIDs": [
+          701
+        ],
+        "selectedLocatorBackend": "otzaria",
+        "status": "PASS",
+        "submissionRevision": 1,
+        "warmCatalog": true
+      },
+      {
+        "backend": "otzaria",
+        "canonicalPositiveBookID": false,
+        "case": "otzaria_current_native_table_keeps_book_not_content_id",
+        "currentBackend": "otzaria",
+        "dispatchCount": 1,
+        "exactScopeObserved": true,
+        "expected": "scoped",
+        "filters": [],
+        "lookups": [
+          [
+            701
+          ]
+        ],
+        "nativeBookIDs": [
+          [
+            701
+          ]
+        ],
+        "refusalPreservedSelection": false,
+        "resolvedBookID": 701,
+        "resultContentID": 9301,
+        "resultTable": "otzaria:701",
+        "scopeWorkKeys": [],
+        "selectedIDs": [
+          701
+        ],
+        "selectedLocatorBackend": "otzaria",
+        "status": "PASS",
+        "submissionRevision": 1,
+        "warmCatalog": true
+      },
+      {
+        "backend": "otzaria",
+        "canonicalPositiveBookID": false,
+        "case": "otzaria_current_legacy_table_keeps_scope",
+        "currentBackend": "otzaria",
+        "dispatchCount": 1,
+        "exactScopeObserved": true,
+        "expected": "scoped",
+        "filters": [],
+        "lookups": [
+          [
+            701
+          ]
+        ],
+        "nativeBookIDs": [
+          [
+            701
+          ]
+        ],
+        "refusalPreservedSelection": false,
+        "resolvedBookID": 701,
+        "resultContentID": 9301,
+        "resultTable": "b701",
+        "scopeWorkKeys": [],
+        "selectedIDs": [
+          701
+        ],
+        "selectedLocatorBackend": "otzaria",
+        "status": "PASS",
+        "submissionRevision": 1,
+        "warmCatalog": true
+      },
+      {
+        "backend": "otzaria",
+        "canonicalPositiveBookID": false,
+        "case": "otzaria_missing_book_must_not_select_content_id",
+        "currentBackend": "otzaria",
+        "dispatchCount": 0,
+        "exactScopeObserved": false,
+        "expected": "refuse",
+        "filters": [],
+        "lookups": [
+          [
+            701
+          ]
+        ],
+        "nativeBookIDs": [],
+        "refusalPreservedSelection": true,
+        "resolvedBookID": 701,
+        "resultContentID": 9301,
+        "resultTable": "otzaria:701",
+        "scopeWorkKeys": [],
+        "selectedIDs": [
+          999001
+        ],
+        "selectedLocatorBackend": "otzaria",
+        "status": "PASS",
+        "submissionRevision": 0,
+        "warmCatalog": false
+      },
+      {
+        "backend": "sefaria",
+        "canonicalPositiveBookID": false,
+        "case": "foreign_unknown_negative_id_is_refused",
+        "currentBackend": "sefaria",
+        "dispatchCount": 0,
+        "exactScopeObserved": false,
+        "expected": "refuse",
+        "filters": [],
+        "lookups": [],
+        "nativeBookIDs": [],
+        "refusalPreservedSelection": true,
+        "resolvedBookID": 701,
+        "resultContentID": -999999,
+        "resultTable": "qualified:-999999",
+        "scopeWorkKeys": [],
+        "selectedIDs": [
+          999001
+        ],
+        "selectedLocatorBackend": "sefaria",
+        "status": "PASS",
+        "submissionRevision": 0,
+        "warmCatalog": false
+      },
+      {
+        "backend": "otzaria",
+        "canonicalPositiveBookID": false,
+        "case": "foreign_unresolvable_positive_content_id_is_refused",
+        "currentBackend": "otzaria",
+        "dispatchCount": 0,
+        "exactScopeObserved": false,
+        "expected": "refuse",
+        "filters": [],
+        "lookups": [],
+        "nativeBookIDs": [],
+        "refusalPreservedSelection": true,
+        "resolvedBookID": 701,
+        "resultContentID": 9301,
+        "resultTable": "not-a-book",
+        "scopeWorkKeys": [],
+        "selectedIDs": [
+          999001
+        ],
+        "selectedLocatorBackend": "otzaria",
+        "status": "PASS",
+        "submissionRevision": 0,
+        "warmCatalog": false
+      },
+      {
+        "backend": "sefariaEmbedded",
+        "canonicalPositiveBookID": true,
+        "case": "legacy_result_cannot_dispatch_on_embedded",
+        "currentBackend": "sefariaEmbedded",
+        "dispatchCount": 0,
+        "exactScopeObserved": false,
+        "expected": "refuse",
+        "filters": [],
+        "lookups": [],
+        "nativeBookIDs": [],
+        "refusalPreservedSelection": true,
+        "resolvedBookID": 701,
+        "resultContentID": -4,
+        "resultTable": "qualified:701",
+        "scopeWorkKeys": [],
+        "selectedIDs": [
+          999001
+        ],
+        "selectedLocatorBackend": "sefaria",
+        "status": "PASS",
+        "submissionRevision": 0,
+        "warmCatalog": true
+      },
+      {
+        "backend": "otzaria",
+        "canonicalPositiveBookID": true,
+        "case": "legacy_result_cannot_dispatch_on_otzaria",
+        "currentBackend": "otzaria",
+        "dispatchCount": 0,
+        "exactScopeObserved": false,
+        "expected": "refuse",
+        "filters": [],
+        "lookups": [],
+        "nativeBookIDs": [],
+        "refusalPreservedSelection": true,
+        "resolvedBookID": 701,
+        "resultContentID": -4,
+        "resultTable": "qualified:701",
+        "scopeWorkKeys": [],
+        "selectedIDs": [
+          999001
+        ],
+        "selectedLocatorBackend": "sefaria",
+        "status": "PASS",
+        "submissionRevision": 0,
+        "warmCatalog": true
+      },
+      {
+        "backend": "sefaria",
+        "canonicalPositiveBookID": false,
+        "case": "otzaria_result_cannot_dispatch_on_legacy",
+        "currentBackend": "sefaria",
+        "dispatchCount": 0,
+        "exactScopeObserved": false,
+        "expected": "refuse",
+        "filters": [],
+        "lookups": [],
+        "nativeBookIDs": [],
+        "refusalPreservedSelection": true,
+        "resolvedBookID": 701,
+        "resultContentID": -7,
+        "resultTable": "qualified:701",
+        "scopeWorkKeys": [],
+        "selectedIDs": [
+          999001
+        ],
+        "selectedLocatorBackend": "otzaria",
+        "status": "PASS",
+        "submissionRevision": 0,
+        "warmCatalog": true
+      },
+      {
+        "backend": "otzaria",
+        "canonicalPositiveBookID": false,
+        "case": "changed_backend_generation_before_action_is_refused",
+        "currentBackend": "otzaria",
+        "dispatchCount": 0,
+        "exactScopeObserved": false,
+        "expected": "refuse",
+        "filters": [],
+        "lookups": [],
+        "nativeBookIDs": [],
+        "refusalPreservedSelection": true,
+        "resolvedBookID": 701,
+        "resultContentID": 9301,
+        "resultTable": "otzaria:701",
+        "scopeWorkKeys": [],
+        "selectedIDs": [
+          999001
+        ],
+        "selectedLocatorBackend": "otzaria",
+        "status": "PASS",
+        "submissionRevision": 0,
+        "warmCatalog": true
+      },
+      {
+        "backend": "otzaria",
+        "canonicalPositiveBookID": false,
+        "case": "changed_source_before_action_is_refused",
+        "currentBackend": "sefaria",
+        "dispatchCount": 0,
+        "exactScopeObserved": false,
+        "expected": "refuse",
+        "filters": [],
+        "lookups": [],
+        "nativeBookIDs": [],
+        "refusalPreservedSelection": true,
+        "resolvedBookID": 701,
+        "resultContentID": 9301,
+        "resultTable": "otzaria:701",
+        "scopeWorkKeys": [],
+        "selectedIDs": [
+          999001
+        ],
+        "selectedLocatorBackend": "otzaria",
+        "status": "PASS",
+        "submissionRevision": 0,
+        "warmCatalog": true
+      },
+      {
+        "backend": "otzaria",
+        "canonicalPositiveBookID": false,
+        "case": "changed_query_before_action_is_refused",
+        "currentBackend": "otzaria",
+        "dispatchCount": 0,
+        "exactScopeObserved": false,
+        "expected": "refuse",
+        "filters": [],
+        "lookups": [],
+        "nativeBookIDs": [],
+        "refusalPreservedSelection": true,
+        "resolvedBookID": 701,
+        "resultContentID": 9301,
+        "resultTable": "otzaria:701",
+        "scopeWorkKeys": [],
+        "selectedIDs": [
+          999001
+        ],
+        "selectedLocatorBackend": "otzaria",
+        "status": "PASS",
+        "submissionRevision": 0,
+        "warmCatalog": true
+      },
+      {
+        "backend": "otzaria",
+        "canonicalPositiveBookID": false,
+        "case": "cancelled_results_before_action_are_refused",
+        "currentBackend": "otzaria",
+        "dispatchCount": 0,
+        "exactScopeObserved": false,
+        "expected": "refuse",
+        "filters": [],
+        "lookups": [],
+        "nativeBookIDs": [],
+        "refusalPreservedSelection": true,
+        "resolvedBookID": 701,
+        "resultContentID": 9301,
+        "resultTable": "otzaria:701",
+        "scopeWorkKeys": [],
+        "selectedIDs": [
+          999001
+        ],
+        "selectedLocatorBackend": "otzaria",
+        "status": "PASS",
+        "submissionRevision": 0,
+        "warmCatalog": true
+      },
+      {
+        "backend": "otzaria",
+        "canonicalPositiveBookID": false,
+        "case": "invalidated_results_before_action_are_refused",
+        "currentBackend": "otzaria",
+        "dispatchCount": 0,
+        "exactScopeObserved": false,
+        "expected": "refuse",
+        "filters": [],
+        "lookups": [],
+        "nativeBookIDs": [],
+        "refusalPreservedSelection": true,
+        "resolvedBookID": 701,
+        "resultContentID": 9301,
+        "resultTable": "otzaria:701",
+        "scopeWorkKeys": [],
+        "selectedIDs": [
+          999001
+        ],
+        "selectedLocatorBackend": "otzaria",
+        "status": "PASS",
+        "submissionRevision": 0,
+        "warmCatalog": true
+      },
+      {
+        "backend": "otzaria",
+        "canonicalPositiveBookID": false,
+        "case": "presentation_only_filter_does_not_retire_selection",
+        "currentBackend": "otzaria",
+        "dispatchCount": 1,
+        "exactScopeObserved": true,
+        "expected": "scoped",
+        "filters": [],
+        "lookups": [
+          [
+            701
+          ]
+        ],
+        "nativeBookIDs": [
+          [
+            701
+          ]
+        ],
+        "refusalPreservedSelection": false,
+        "resolvedBookID": 701,
+        "resultContentID": 9301,
+        "resultTable": "otzaria:701",
+        "scopeWorkKeys": [],
+        "selectedIDs": [
+          701
+        ],
+        "selectedLocatorBackend": "otzaria",
+        "status": "PASS",
+        "submissionRevision": 1,
+        "warmCatalog": true
+      }
+    ],
+    "catalogEngineNetworkSQLiteUIAcceptance": false,
+    "FAIL": 0,
+    "NOT_RUN": 0,
+    "originalRegistryMethodsExecuted": true,
+    "PASS": 24,
+    "privateUserDefaultsSuite": "org.otzaria.owned-search-book-scope.E51BE77A-FFF4-475E-AB94-11B19354A6CF",
+    "scope": "Original book-scope controller, adapter, private UserDefaults registry and verbatim request mapping; explicit in-memory catalog/dispatch boundaries",
+    "SKIP": 0
+  },
+  "elapsedSeconds": 18.36835804101429,
+  "exitCode": 0
+}

@@ -1,0 +1,19 @@
+{
+  "reviewer": "/root/reader_system",
+  "scope": "Source-only read of the actual candidate delta and original isSefaria/resolveBook context",
+  "status": "SOURCE_REVIEW_CLEAR",
+  "sourceSHA256": "410cccf80635ab1f04436d8b033c68bf98ca95c86c88cec9cff885f02620665f",
+  "findings": [
+    "All mutations and runSearch remain after original freshness/backend and genuine resolver guards.",
+    "Generic route requires a loaded catalog locator matching backend and workKey; synthetic cold books cannot issue unscoped searches.",
+    "Native route retains positive book ID after resolution; guesses from raw content ID/table fallback are removed.",
+    "No await occurs between validation and the selection mutations."
+  ],
+  "notRunByReviewer": [
+    "24 controls",
+    "engine",
+    "SQLite",
+    "UI"
+  ],
+  "limitation": "Cold catalog is a safe refusal, not full cold-book search support."
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "id": "job_6cfdf9c24a10",
+    "status": "succeeded",
+    "exit_code": 0,
+    "started_at": "2026-12-06T01:20:54.809566+00:00",
+    "finished_at": "2026-12-06T01:20:57.212362+00:00",
+    "duration_s": 2.4,
+    "error": null
+  },
+  {
+    "id": "job_ed0ef74fbd21",
+    "status": "failed",
+    "exit_code": 1,
+    "started_at": "2026-12-06T01:25:33.958026+00:00",
+    "finished_at": "2026-12-06T01:25:41.749687+00:00",
+    "duration_s": 7.79,
+    "error": null
+  },
+  {
+    "id": "job_6ea18c6a82f0",
+    "status": "succeeded",
+    "exit_code": 0,
+    "started_at": "2026-12-06T01:27:55.797206+00:00",
+    "finished_at": "2026-12-06T01:28:27.054419+00:00",
+    "duration_s": 31.26,
+    "error": null
+  }
+]

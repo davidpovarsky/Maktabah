@@ -1,0 +1,53 @@
+{
+  "status": "PRESERVED_EVIDENCE_TRANSPORT_FAILURE_BEFORE_COMMIT_OR_PUSH",
+  "job": "job_0984a3f4f12c",
+  "startedUTC": "2026-12-06T01:33:58.755520+00:00",
+  "finishedUTC": "2026-12-06T01:34:04.598623+00:00",
+  "guard": "git diff --cached --check",
+  "exit": 2,
+  "reason": "Actual swift-driver version output has an original trailing space in both retained logs",
+  "productOrTestFailure": false,
+  "nativeRetestRequired": false,
+  "files": [
+    {
+      "original": "/Users/m1/builds/otz-integration-search-book-scope-82e3b3e5/publication/diff-check.stdout",
+      "encodedFile": "publication01-diff-check.stdout.gz",
+      "originalSHA256": "6ae3a276797dc4d5379813926dc344ae19f03ff6f881847ddb9b259a1c1843ad",
+      "originalBytes": 265,
+      "gzipSHA256": "0928e2aa9f8327e9401b157bbecc6cdc848bf96f0e118a734869c03cac3051b6",
+      "exactReadback": true
+    },
+    {
+      "original": "/Users/m1/builds/otz-integration-search-book-scope-82e3b3e5/publication/diff-check.stderr",
+      "encodedFile": "publication01-diff-check.stderr.gz",
+      "originalSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalBytes": 0,
+      "gzipSHA256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+      "exactReadback": true
+    },
+    {
+      "original": "/Users/m1/builds/otz-integration-search-book-scope-82e3b3e5/publication/supervisor.py",
+      "encodedFile": "publication01-supervisor.py.gz",
+      "originalSHA256": "3c736b1ae32d3c509518a9510f57f72d9c3f5fc00fa0515b615fd53d8a339e9c",
+      "originalBytes": 4909,
+      "gzipSHA256": "e62f5a92e27e2a27b0bba74da2bda15db8e3942579c82ac5f35d259b29144ac0",
+      "exactReadback": true
+    },
+    {
+      "original": "/Users/m1/builds/otz-integration-search-book-scope-82e3b3e5/publication/COMMANDS.json",
+      "encodedFile": "publication01-COMMANDS.json.gz",
+      "originalSHA256": "fe6d2944ab0eae357e8697ab2377540d51e45da6a93c863bfd927da33e7acab1",
+      "originalBytes": 1289,
+      "gzipSHA256": "f7ce2a4096b33e5c8d08c43a56fe5f98a6f4fb7637e0e62994a5228704ea5ba3",
+      "exactReadback": true
+    },
+    {
+      "original": "/Users/m1/builds/otz-integration-search-book-scope-82e3b3e5/publication/CLOSED-LEASE.json",
+      "encodedFile": "publication01-CLOSED-LEASE.json.gz",
+      "originalSHA256": "e55e31108caa8b04442c19513e798fc4a4b57426b8d0763fc5f7c08460323481",
+      "originalBytes": 865,
+      "gzipSHA256": "2b054b2807650d7a81f5313fb12d3fef698a8b769c8adc48665723e17149490b",
+      "exactReadback": true
+    }
+  ]
+}
