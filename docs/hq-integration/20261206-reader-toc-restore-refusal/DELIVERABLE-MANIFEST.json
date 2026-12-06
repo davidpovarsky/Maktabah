@@ -1,0 +1,105 @@
+{
+  "source": "158866492d2fc9776edbb36b8c6d48fdeffb8160",
+  "files": [
+    {
+      "path": "ADMISSION.json",
+      "bytes": 1958,
+      "sha256": "3512ee3c243ec36faf31e46f40d782975347c4b6793f80affa314b0e2b3c7e48"
+    },
+    {
+      "path": "ARCHIVE-MANIFEST.json",
+      "bytes": 24704,
+      "sha256": "647acb717b46042834ab9cd62e3ace108619e5e04ee6cb26031fd6a461cc9e64"
+    },
+    {
+      "path": "ARCHIVE-TRANSPORT.json",
+      "bytes": 839,
+      "sha256": "edb33f05791c797bafa5ea3e71e65bccc5bcc0a1cb935129a84981ba66d8e7d9"
+    },
+    {
+      "path": "CLOSURE-WITNESS.json",
+      "bytes": 1019,
+      "sha256": "741f049f0328e73547d89562c0ccde21a8fb7e913c13040a435ceb08f8ad8478"
+    },
+    {
+      "path": "COMMAND.json",
+      "bytes": 938,
+      "sha256": "828452886af3f76849a9da8f15f3771b7a8af9f46313c1ffd74f37b8d4a132c1"
+    },
+    {
+      "path": "HANDOFF.md",
+      "bytes": 6611,
+      "sha256": "66f3f3b4d5340e1c05808eecaa4af62574723112b0c03b434c8c740489745a79"
+    },
+    {
+      "path": "LEASE-CLOSED.json",
+      "bytes": 867,
+      "sha256": "e5d566990d9f24c1d18e60047ac02ed4d4676a0857a273cfa3da57f9f03bf562"
+    },
+    {
+      "path": "OBSERVATION-baseline.json",
+      "bytes": 20969,
+      "sha256": "eb16878ce47bf7d617585ede57160f1be1a0e87febfa8dadaf3463ab050773b3"
+    },
+    {
+      "path": "OBSERVATION-candidate.json",
+      "bytes": 20933,
+      "sha256": "2cea2947751404c217d4e7f626645dfd89f39d14e4599ff580851661bda013d8"
+    },
+    {
+      "path": "PREPARATION.json",
+      "bytes": 41464,
+      "sha256": "d7c229543a1b7a127e6b9ec26b100b13fcdcac5d5b71686fe07aefed52b28276"
+    },
+    {
+      "path": "PRIOR-VALID-EVIDENCE-REUSE.json",
+      "bytes": 1012,
+      "sha256": "af3f44af484903b6ea547bf813d484d5cf177cc62e8b352e4d3d959fde223e3e"
+    },
+    {
+      "path": "PRODUCT-SOURCE.json",
+      "bytes": 2756,
+      "sha256": "eb8cdd16dcee19b1b8be411380cf9be3ed55a470de3c3037b808173f80d07edc"
+    },
+    {
+      "path": "PRODUCT.diff.gz",
+      "bytes": 4442,
+      "sha256": "77fc0790304231b218a9ac7095bccafcc7672b298ff08b4d2840d6ae8c8cc67e"
+    },
+    {
+      "path": "PRODUCT.diff.json",
+      "bytes": 20654,
+      "sha256": "8245ad8bd6e917a85df62f7324291dbfd8d8ac1d50e0d6968c80091c8ddafac3"
+    },
+    {
+      "path": "RAW-REFUSAL-EVIDENCE.tgz",
+      "bytes": 2775328,
+      "sha256": "7b329974fb780d17ab1004f79418dcaebf27f3a7e6beb0ad437da58a3745ac32"
+    },
+    {
+      "path": "REFUSAL-DELTA.diff.gz",
+      "bytes": 438,
+      "sha256": "9b6cea88c71a7fe322cb568d3a6f135e1ef18dc80e018715d0dcb9aec6989f5d"
+    },
+    {
+      "path": "REFUSAL-DELTA.diff.json",
+      "bytes": 1224,
+      "sha256": "c282452fde53a26398a4bea769800f620e4eb7cd9f06bb4670d716056fc90306"
+    },
+    {
+      "path": "RESULT.json",
+      "bytes": 22385,
+      "sha256": "8308a6a1208228111f3464031af0cf93a9c7b4d1549ecbc077ec226fe2dcf97d"
+    },
+    {
+      "path": "SENTINEL-NATIVE04.json",
+      "bytes": 1570,
+      "sha256": "3b3ba95b1ff5cacd5633f69ac6d4cdedfedbaa1e53b49cf3d8de20c9ea57f4e8"
+    },
+    {
+      "path": "UNCHANGED-ORIGINAL-METHODS.json",
+      "bytes": 526,
+      "sha256": "86d8b559fe25897c63be64aca14b8ad5c5c2b49600b39040a2b7d0ce58dcf272"
+    }
+  ]
+}

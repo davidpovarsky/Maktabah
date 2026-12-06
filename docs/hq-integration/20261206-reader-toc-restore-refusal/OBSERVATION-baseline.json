@@ -1,0 +1,597 @@
+{
+  "checks" : [
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "otzaria.refusal-live-no-backend",
+      "name" : "original pre-adoption content predicate rejects the restore",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "otzaria.refusal-live-no-backend",
+      "name" : "rejection preserves the actual live book and content authority",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "group" : "otzaria.refusal-live-no-backend",
+      "name" : "rejection preserves the complete exported live selection and state",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "otzaria.refusal-live-no-backend",
+      "name" : "rejection neither republishes TOC nor schedules provider work",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "group" : "otzaria.refusal-live-no-backend",
+      "name" : "the prior current or pending owner still resolves and exports its alternate",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "otzaria.refusal-live-wrong-backend",
+      "name" : "original pre-adoption content predicate rejects the restore",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "otzaria.refusal-live-wrong-backend",
+      "name" : "rejection preserves the actual live book and content authority",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "group" : "otzaria.refusal-live-wrong-backend",
+      "name" : "rejection preserves the complete exported live selection and state",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "otzaria.refusal-live-wrong-backend",
+      "name" : "rejection neither republishes TOC nor schedules provider work",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "group" : "otzaria.refusal-live-wrong-backend",
+      "name" : "the prior current or pending owner still resolves and exports its alternate",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "otzaria.refusal-live-wrong-work",
+      "name" : "original pre-adoption content predicate rejects the restore",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "otzaria.refusal-live-wrong-work",
+      "name" : "rejection preserves the actual live book and content authority",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "group" : "otzaria.refusal-live-wrong-work",
+      "name" : "rejection preserves the complete exported live selection and state",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "otzaria.refusal-live-wrong-work",
+      "name" : "rejection neither republishes TOC nor schedules provider work",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "group" : "otzaria.refusal-live-wrong-work",
+      "name" : "the prior current or pending owner still resolves and exports its alternate",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "otzaria.refusal-pending-no-backend",
+      "name" : "original pre-adoption content predicate rejects the restore",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "otzaria.refusal-pending-no-backend",
+      "name" : "rejection preserves the actual live book and content authority",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "group" : "otzaria.refusal-pending-no-backend",
+      "name" : "rejection preserves the complete exported live selection and state",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "otzaria.refusal-pending-no-backend",
+      "name" : "rejection neither republishes TOC nor schedules provider work",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "group" : "otzaria.refusal-pending-no-backend",
+      "name" : "the prior current or pending owner still resolves and exports its alternate",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "otzaria.refusal-pending-wrong-backend",
+      "name" : "original pre-adoption content predicate rejects the restore",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "otzaria.refusal-pending-wrong-backend",
+      "name" : "rejection preserves the actual live book and content authority",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "group" : "otzaria.refusal-pending-wrong-backend",
+      "name" : "rejection preserves the complete exported live selection and state",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "otzaria.refusal-pending-wrong-backend",
+      "name" : "rejection neither republishes TOC nor schedules provider work",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "group" : "otzaria.refusal-pending-wrong-backend",
+      "name" : "the prior current or pending owner still resolves and exports its alternate",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "otzaria.refusal-pending-wrong-work",
+      "name" : "original pre-adoption content predicate rejects the restore",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "otzaria.refusal-pending-wrong-work",
+      "name" : "rejection preserves the actual live book and content authority",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "group" : "otzaria.refusal-pending-wrong-work",
+      "name" : "rejection preserves the complete exported live selection and state",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "otzaria.refusal-pending-wrong-work",
+      "name" : "rejection neither republishes TOC nor schedules provider work",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "group" : "otzaria.refusal-pending-wrong-work",
+      "name" : "the prior current or pending owner still resolves and exports its alternate",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefaria.refusal-live-no-backend",
+      "name" : "original pre-adoption content predicate rejects the restore",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefaria.refusal-live-no-backend",
+      "name" : "rejection preserves the actual live book and content authority",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "group" : "sefaria.refusal-live-no-backend",
+      "name" : "rejection preserves the complete exported live selection and state",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefaria.refusal-live-no-backend",
+      "name" : "rejection neither republishes TOC nor schedules provider work",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "group" : "sefaria.refusal-live-no-backend",
+      "name" : "the prior current or pending owner still resolves and exports its alternate",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefaria.refusal-live-wrong-backend",
+      "name" : "original pre-adoption content predicate rejects the restore",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefaria.refusal-live-wrong-backend",
+      "name" : "rejection preserves the actual live book and content authority",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "group" : "sefaria.refusal-live-wrong-backend",
+      "name" : "rejection preserves the complete exported live selection and state",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefaria.refusal-live-wrong-backend",
+      "name" : "rejection neither republishes TOC nor schedules provider work",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "group" : "sefaria.refusal-live-wrong-backend",
+      "name" : "the prior current or pending owner still resolves and exports its alternate",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefaria.refusal-live-wrong-work",
+      "name" : "original pre-adoption content predicate rejects the restore",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefaria.refusal-live-wrong-work",
+      "name" : "rejection preserves the actual live book and content authority",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "group" : "sefaria.refusal-live-wrong-work",
+      "name" : "rejection preserves the complete exported live selection and state",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefaria.refusal-live-wrong-work",
+      "name" : "rejection neither republishes TOC nor schedules provider work",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "group" : "sefaria.refusal-live-wrong-work",
+      "name" : "the prior current or pending owner still resolves and exports its alternate",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefaria.refusal-pending-no-backend",
+      "name" : "original pre-adoption content predicate rejects the restore",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefaria.refusal-pending-no-backend",
+      "name" : "rejection preserves the actual live book and content authority",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "group" : "sefaria.refusal-pending-no-backend",
+      "name" : "rejection preserves the complete exported live selection and state",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefaria.refusal-pending-no-backend",
+      "name" : "rejection neither republishes TOC nor schedules provider work",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "group" : "sefaria.refusal-pending-no-backend",
+      "name" : "the prior current or pending owner still resolves and exports its alternate",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefaria.refusal-pending-wrong-backend",
+      "name" : "original pre-adoption content predicate rejects the restore",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefaria.refusal-pending-wrong-backend",
+      "name" : "rejection preserves the actual live book and content authority",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "group" : "sefaria.refusal-pending-wrong-backend",
+      "name" : "rejection preserves the complete exported live selection and state",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefaria.refusal-pending-wrong-backend",
+      "name" : "rejection neither republishes TOC nor schedules provider work",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "group" : "sefaria.refusal-pending-wrong-backend",
+      "name" : "the prior current or pending owner still resolves and exports its alternate",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefaria.refusal-pending-wrong-work",
+      "name" : "original pre-adoption content predicate rejects the restore",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefaria.refusal-pending-wrong-work",
+      "name" : "rejection preserves the actual live book and content authority",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "group" : "sefaria.refusal-pending-wrong-work",
+      "name" : "rejection preserves the complete exported live selection and state",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefaria.refusal-pending-wrong-work",
+      "name" : "rejection neither republishes TOC nor schedules provider work",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "group" : "sefaria.refusal-pending-wrong-work",
+      "name" : "the prior current or pending owner still resolves and exports its alternate",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefariaEmbedded.refusal-live-no-backend",
+      "name" : "original pre-adoption content predicate rejects the restore",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefariaEmbedded.refusal-live-no-backend",
+      "name" : "rejection preserves the actual live book and content authority",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "group" : "sefariaEmbedded.refusal-live-no-backend",
+      "name" : "rejection preserves the complete exported live selection and state",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefariaEmbedded.refusal-live-no-backend",
+      "name" : "rejection neither republishes TOC nor schedules provider work",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "group" : "sefariaEmbedded.refusal-live-no-backend",
+      "name" : "the prior current or pending owner still resolves and exports its alternate",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefariaEmbedded.refusal-live-wrong-backend",
+      "name" : "original pre-adoption content predicate rejects the restore",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefariaEmbedded.refusal-live-wrong-backend",
+      "name" : "rejection preserves the actual live book and content authority",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "group" : "sefariaEmbedded.refusal-live-wrong-backend",
+      "name" : "rejection preserves the complete exported live selection and state",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefariaEmbedded.refusal-live-wrong-backend",
+      "name" : "rejection neither republishes TOC nor schedules provider work",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "group" : "sefariaEmbedded.refusal-live-wrong-backend",
+      "name" : "the prior current or pending owner still resolves and exports its alternate",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefariaEmbedded.refusal-live-wrong-work",
+      "name" : "original pre-adoption content predicate rejects the restore",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefariaEmbedded.refusal-live-wrong-work",
+      "name" : "rejection preserves the actual live book and content authority",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "group" : "sefariaEmbedded.refusal-live-wrong-work",
+      "name" : "rejection preserves the complete exported live selection and state",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefariaEmbedded.refusal-live-wrong-work",
+      "name" : "rejection neither republishes TOC nor schedules provider work",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "group" : "sefariaEmbedded.refusal-live-wrong-work",
+      "name" : "the prior current or pending owner still resolves and exports its alternate",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefariaEmbedded.refusal-pending-no-backend",
+      "name" : "original pre-adoption content predicate rejects the restore",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefariaEmbedded.refusal-pending-no-backend",
+      "name" : "rejection preserves the actual live book and content authority",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "group" : "sefariaEmbedded.refusal-pending-no-backend",
+      "name" : "rejection preserves the complete exported live selection and state",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefariaEmbedded.refusal-pending-no-backend",
+      "name" : "rejection neither republishes TOC nor schedules provider work",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "group" : "sefariaEmbedded.refusal-pending-no-backend",
+      "name" : "the prior current or pending owner still resolves and exports its alternate",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefariaEmbedded.refusal-pending-wrong-backend",
+      "name" : "original pre-adoption content predicate rejects the restore",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefariaEmbedded.refusal-pending-wrong-backend",
+      "name" : "rejection preserves the actual live book and content authority",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "group" : "sefariaEmbedded.refusal-pending-wrong-backend",
+      "name" : "rejection preserves the complete exported live selection and state",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefariaEmbedded.refusal-pending-wrong-backend",
+      "name" : "rejection neither republishes TOC nor schedules provider work",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "group" : "sefariaEmbedded.refusal-pending-wrong-backend",
+      "name" : "the prior current or pending owner still resolves and exports its alternate",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefariaEmbedded.refusal-pending-wrong-work",
+      "name" : "original pre-adoption content predicate rejects the restore",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefariaEmbedded.refusal-pending-wrong-work",
+      "name" : "rejection preserves the actual live book and content authority",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "group" : "sefariaEmbedded.refusal-pending-wrong-work",
+      "name" : "rejection preserves the complete exported live selection and state",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefariaEmbedded.refusal-pending-wrong-work",
+      "name" : "rejection neither republishes TOC nor schedules provider work",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "group" : "sefariaEmbedded.refusal-pending-wrong-work",
+      "name" : "the prior current or pending owner still resolves and exports its alternate",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "health",
+      "name" : "original SQLite identity writer is quiescent",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "health",
+      "name" : "all controlled provider continuations retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "health",
+      "name" : "real identity store did not fall back to defaults",
+      "passed" : true
+    }
+  ],
+  "navigationRequests" : [
+
+  ],
+  "pendingNavigation" : 0,
+  "pendingStructures" : 0,
+  "qualification" : "Actual original TOC\/content\/codec\/session-writer\/Store\/persistence and source-bound original restoration declarations. Controlled transport\/catalog\/UI carrier and selected iOS setter arm. No app, mounted UI, live providers, native cold-launch or release acceptance.",
+  "registry" : {
+    "mutation" : 0,
+    "persisted" : 0,
+    "scheduled" : false,
+    "sharedStorageActive" : true
+  },
+  "setupErrors" : [
+
+  ],
+  "structureRequests" : [
+    "otzaria|book:701",
+    "otzaria|book:701",
+    "otzaria|book:701",
+    "otzaria|book:701",
+    "otzaria|book:701",
+    "otzaria|book:701",
+    "sefaria|Genesis",
+    "sefaria|Genesis",
+    "sefaria|Genesis",
+    "sefaria|Genesis",
+    "sefaria|Genesis",
+    "sefaria|Genesis",
+    "sefariaEmbedded|Genesis",
+    "sefariaEmbedded|Genesis",
+    "sefariaEmbedded|Genesis",
+    "sefariaEmbedded|Genesis",
+    "sefariaEmbedded|Genesis",
+    "sefariaEmbedded|Genesis"
+  ]
+}

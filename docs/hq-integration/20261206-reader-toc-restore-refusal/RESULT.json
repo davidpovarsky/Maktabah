@@ -1,0 +1,392 @@
+{
+  "baseline": "f751b9ad09e3ad338f26aca6f5515fe3ff91c980",
+  "expectedBaselineFailures": [
+    [
+      "otzaria.refusal-live-no-backend",
+      "rejection preserves the complete exported live selection and state"
+    ],
+    [
+      "otzaria.refusal-live-no-backend",
+      "the prior current or pending owner still resolves and exports its alternate"
+    ],
+    [
+      "otzaria.refusal-live-wrong-backend",
+      "rejection preserves the complete exported live selection and state"
+    ],
+    [
+      "otzaria.refusal-live-wrong-backend",
+      "the prior current or pending owner still resolves and exports its alternate"
+    ],
+    [
+      "otzaria.refusal-live-wrong-work",
+      "rejection preserves the complete exported live selection and state"
+    ],
+    [
+      "otzaria.refusal-live-wrong-work",
+      "the prior current or pending owner still resolves and exports its alternate"
+    ],
+    [
+      "otzaria.refusal-pending-no-backend",
+      "rejection preserves the complete exported live selection and state"
+    ],
+    [
+      "otzaria.refusal-pending-no-backend",
+      "the prior current or pending owner still resolves and exports its alternate"
+    ],
+    [
+      "otzaria.refusal-pending-wrong-backend",
+      "rejection preserves the complete exported live selection and state"
+    ],
+    [
+      "otzaria.refusal-pending-wrong-backend",
+      "the prior current or pending owner still resolves and exports its alternate"
+    ],
+    [
+      "otzaria.refusal-pending-wrong-work",
+      "rejection preserves the complete exported live selection and state"
+    ],
+    [
+      "otzaria.refusal-pending-wrong-work",
+      "the prior current or pending owner still resolves and exports its alternate"
+    ],
+    [
+      "sefaria.refusal-live-no-backend",
+      "rejection preserves the complete exported live selection and state"
+    ],
+    [
+      "sefaria.refusal-live-no-backend",
+      "the prior current or pending owner still resolves and exports its alternate"
+    ],
+    [
+      "sefaria.refusal-live-wrong-backend",
+      "rejection preserves the complete exported live selection and state"
+    ],
+    [
+      "sefaria.refusal-live-wrong-backend",
+      "the prior current or pending owner still resolves and exports its alternate"
+    ],
+    [
+      "sefaria.refusal-live-wrong-work",
+      "rejection preserves the complete exported live selection and state"
+    ],
+    [
+      "sefaria.refusal-live-wrong-work",
+      "the prior current or pending owner still resolves and exports its alternate"
+    ],
+    [
+      "sefaria.refusal-pending-no-backend",
+      "rejection preserves the complete exported live selection and state"
+    ],
+    [
+      "sefaria.refusal-pending-no-backend",
+      "the prior current or pending owner still resolves and exports its alternate"
+    ],
+    [
+      "sefaria.refusal-pending-wrong-backend",
+      "rejection preserves the complete exported live selection and state"
+    ],
+    [
+      "sefaria.refusal-pending-wrong-backend",
+      "the prior current or pending owner still resolves and exports its alternate"
+    ],
+    [
+      "sefaria.refusal-pending-wrong-work",
+      "rejection preserves the complete exported live selection and state"
+    ],
+    [
+      "sefaria.refusal-pending-wrong-work",
+      "the prior current or pending owner still resolves and exports its alternate"
+    ],
+    [
+      "sefariaEmbedded.refusal-live-no-backend",
+      "rejection preserves the complete exported live selection and state"
+    ],
+    [
+      "sefariaEmbedded.refusal-live-no-backend",
+      "the prior current or pending owner still resolves and exports its alternate"
+    ],
+    [
+      "sefariaEmbedded.refusal-live-wrong-backend",
+      "rejection preserves the complete exported live selection and state"
+    ],
+    [
+      "sefariaEmbedded.refusal-live-wrong-backend",
+      "the prior current or pending owner still resolves and exports its alternate"
+    ],
+    [
+      "sefariaEmbedded.refusal-live-wrong-work",
+      "rejection preserves the complete exported live selection and state"
+    ],
+    [
+      "sefariaEmbedded.refusal-live-wrong-work",
+      "the prior current or pending owner still resolves and exports its alternate"
+    ],
+    [
+      "sefariaEmbedded.refusal-pending-no-backend",
+      "rejection preserves the complete exported live selection and state"
+    ],
+    [
+      "sefariaEmbedded.refusal-pending-no-backend",
+      "the prior current or pending owner still resolves and exports its alternate"
+    ],
+    [
+      "sefariaEmbedded.refusal-pending-wrong-backend",
+      "rejection preserves the complete exported live selection and state"
+    ],
+    [
+      "sefariaEmbedded.refusal-pending-wrong-backend",
+      "the prior current or pending owner still resolves and exports its alternate"
+    ],
+    [
+      "sefariaEmbedded.refusal-pending-wrong-work",
+      "rejection preserves the complete exported live selection and state"
+    ],
+    [
+      "sefariaEmbedded.refusal-pending-wrong-work",
+      "the prior current or pending owner still resolves and exports its alternate"
+    ]
+  ],
+  "finishedAt": "2026-12-06T21:35:25.905083+00:00",
+  "nativeUIExecuted": false,
+  "preparationSHA256": "d7c229543a1b7a127e6b9ec26b100b13fcdcac5d5b71686fe07aefed52b28276",
+  "priorValidEvidence": {
+    "noSingle384FreshRunClaimed": true,
+    "originalArchiveSHA256": "94f307fd387f398361d3af150f8c6e27697f50c9d76af6781f2df2eabe862a7a",
+    "originalFailed02RemainsFailed": true,
+    "originalResultSHA256": "2f2337068b539eae63e3c1585b81a82492bc894499fce982ddfd2e58638d53a9",
+    "originalSource": "6a7349b4e671995c228b528a79a1e642ca6752c5",
+    "originalValidFixture": {
+      "bytes": 34444,
+      "sha256": "8c01f60b16003bba218f250e804684c220a806af9426d80e83d3d8a00c0f52c5"
+    },
+    "sourceDelta": {
+      "bytes": 175,
+      "sha256": "b8f9258b73e8c6948977bf74e27b7740c6b729b293a20fdb308446a2d5007f80"
+    },
+    "sourceQualification": "Only the exact existing pre-adoption nil-backend/optional-locator predicate moves ahead of seeding in restore; all original valid-route inputs already satisfy that same predicate. Original content entry, legacy restore, provider/state/TOC implementations and prior predicates are byte-identical.",
+    "unaffected270RetainedWithoutReplay": true,
+    "validRouteFresh21RetainedWithoutReplay": true
+  },
+  "scope": "New original macOS restore-refusal host component only; original43-unit closure, controlled UI/provider boundaries; no mounted UI/app/Study22.",
+  "sourceHead": "158866492d2fc9776edbb36b8c6d48fdeffb8160",
+  "startedAt": "2026-12-06T21:34:56.215467+00:00",
+  "status": "PASS",
+  "toolchain": {
+    "DEVELOPER_DIR": "/Applications/Xcode_27.2.app/Contents/Developer",
+    "SDKROOT": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+    "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n",
+    "xcode": "Xcode 27.2\nBuild version 27B52\n"
+  },
+  "variants": {
+    "baseline": {
+      "binary": {
+        "bytes": 3817168,
+        "sha256": "8d59528131bee428a578f8fdb707ab2df9079ea7546ee60c2d1ffc2c3722abeb"
+      },
+      "checks": {
+        "failed": 36,
+        "passed": 57,
+        "total": 93
+      },
+      "compile": {
+        "argv": [
+          "/usr/bin/xcrun",
+          "swiftc",
+          "-j",
+          "1",
+          "-swift-version",
+          "6",
+          "-strict-concurrency=complete",
+          "-warnings-as-errors",
+          "-parse-as-library",
+          "-D",
+          "OTZ_IOS_RESTORE_PROJECTION",
+          "-module-cache-path",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/native04/module-cache",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/baseline/00-BookTOCViewModel.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/baseline/01-TOCNode.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/baseline/02-TOC.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/baseline/03-LibraryBackendModels.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/baseline/04-LegacyIdentityRegistry.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/baseline/05-SefariaModels.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/baseline/06-TOCReadingLocationTracker.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/baseline/07-BooksData.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/baseline/08-StringInterner.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/baseline/09-String+Arabic.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/baseline/10-String+ArabicDigits.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/baseline/11-String+TextCleaning.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/baseline/12-AppLogger.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/baseline/13-LegacyIdentitySharedDatabase.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/baseline/14-SQLiteDatabase.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/baseline/15-MaktabahUserDataFileLease.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/baseline/16-LibraryBackendProtocols.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/baseline/17-LibraryStudyLayoutPreferences.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/baseline/18-ReaderInitialContentRequest.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/baseline/19-ReaderContentLoadCoordinator.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/baseline/20-ReaderDestinationResolver.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/baseline/21-ReaderBackendPagingCoordinator.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/baseline/22-ReaderSessionRestoreCoordinator.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/baseline/23-SerializedSessionWriter.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/baseline/24-BookContent.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/baseline/25-AppMode.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/baseline/26-SearchMode.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/baseline/27-StudyWorkspacePersistence.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/baseline/28-StudyWorkspaceMappingOwnership.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/baseline/29-StudyWorkspaceStore.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/baseline/30-ReaderState.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/baseline/31-BackendSessionIntegrityRepair.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/baseline/32-iOSReaderSessionManager.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/baseline/33-StudyWorkspaceModels.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/baseline/34-Reader+Content.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/baseline/Controls.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/baseline/OriginalMacLoad.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/baseline/OriginalNavigation.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/baseline/OriginalPreparedTransition.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/baseline/OriginalTOCSelection.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/baseline/OriginalTargetIdentity.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/baseline/OriginalViewModelState.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/baseline/ReaderRestorationBoundary.swift",
+          "-o",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/native04/baseline/toc-restore-refusal-controls"
+        ],
+        "exitCode": 0,
+        "seconds": 15.358464625198394,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "observation": {
+        "bytes": 20969,
+        "sha256": "eb16878ce47bf7d617585ede57160f1be1a0e87febfa8dadaf3463ab050773b3"
+      },
+      "registrySuite": "org.otzaria.component.toc.restore.d9d15d74e43143adaba0d11c8217c118",
+      "run": {
+        "argv": [
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/native04/baseline/toc-restore-refusal-controls",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/native04/baseline/OBSERVATION.json",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/native04/baseline/fixture"
+        ],
+        "exitCode": 1,
+        "seconds": 1.0698869170155376,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 4162,
+          "sha256": "86395aaee53cce0ff16e7e88e95d49113315c48c160baec01605f151fd4e4f85"
+        }
+      }
+    },
+    "candidate": {
+      "binary": {
+        "bytes": 3817424,
+        "sha256": "cc6702b5f744af4d4cf2361834814d2e78b06d8db6dc1d4ef08ef253be9b37b6"
+      },
+      "checks": {
+        "failed": 0,
+        "passed": 93,
+        "total": 93
+      },
+      "compile": {
+        "argv": [
+          "/usr/bin/xcrun",
+          "swiftc",
+          "-j",
+          "1",
+          "-swift-version",
+          "6",
+          "-strict-concurrency=complete",
+          "-warnings-as-errors",
+          "-parse-as-library",
+          "-D",
+          "OTZ_IOS_RESTORE_PROJECTION",
+          "-module-cache-path",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/native04/module-cache",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/candidate/00-BookTOCViewModel.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/candidate/01-TOCNode.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/candidate/02-TOC.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/candidate/03-LibraryBackendModels.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/candidate/04-LegacyIdentityRegistry.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/candidate/05-SefariaModels.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/candidate/06-TOCReadingLocationTracker.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/candidate/07-BooksData.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/candidate/08-StringInterner.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/candidate/09-String+Arabic.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/candidate/10-String+ArabicDigits.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/candidate/11-String+TextCleaning.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/candidate/12-AppLogger.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/candidate/13-LegacyIdentitySharedDatabase.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/candidate/14-SQLiteDatabase.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/candidate/15-MaktabahUserDataFileLease.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/candidate/16-LibraryBackendProtocols.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/candidate/17-LibraryStudyLayoutPreferences.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/candidate/18-ReaderInitialContentRequest.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/candidate/19-ReaderContentLoadCoordinator.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/candidate/20-ReaderDestinationResolver.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/candidate/21-ReaderBackendPagingCoordinator.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/candidate/22-ReaderSessionRestoreCoordinator.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/candidate/23-SerializedSessionWriter.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/candidate/24-BookContent.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/candidate/25-AppMode.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/candidate/26-SearchMode.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/candidate/27-StudyWorkspacePersistence.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/candidate/28-StudyWorkspaceMappingOwnership.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/candidate/29-StudyWorkspaceStore.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/candidate/30-ReaderState.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/candidate/31-BackendSessionIntegrityRepair.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/candidate/32-iOSReaderSessionManager.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/candidate/33-StudyWorkspaceModels.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/candidate/34-Reader+Content.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/candidate/Controls.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/candidate/OriginalMacLoad.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/candidate/OriginalNavigation.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/candidate/OriginalPreparedTransition.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/candidate/OriginalTOCSelection.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/candidate/OriginalTargetIdentity.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/candidate/OriginalViewModelState.swift",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/inputs/candidate/ReaderRestorationBoundary.swift",
+          "-o",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/native04/candidate/toc-restore-refusal-controls"
+        ],
+        "exitCode": 0,
+        "seconds": 12.269452708074823,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "observation": {
+        "bytes": 20933,
+        "sha256": "2cea2947751404c217d4e7f626645dfd89f39d14e4599ff580851661bda013d8"
+      },
+      "registrySuite": "org.otzaria.component.toc.restore.ca1b3de8204840c5bd4db88166cd3602",
+      "run": {
+        "argv": [
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/native04/candidate/toc-restore-refusal-controls",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/native04/candidate/OBSERVATION.json",
+          "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/native04/candidate/fixture"
+        ],
+        "exitCode": 0,
+        "seconds": 0.9813789578620344,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 33,
+          "sha256": "f8dbf46047389cc78e502c7d930a59533b1f63324d4247728cdd5aa534c075a1"
+        }
+      }
+    }
+  }
+}
