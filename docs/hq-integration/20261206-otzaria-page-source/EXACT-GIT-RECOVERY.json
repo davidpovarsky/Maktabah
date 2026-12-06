@@ -1,0 +1,35 @@
+[
+  {
+    "args": [
+      "config",
+      "remote.origin.promisor",
+      "true"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "config",
+      "remote.origin.partialclonefilter",
+      "blob:none"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "fetch",
+      "--depth=1",
+      "--filter=blob:none",
+      "--no-tags",
+      "origin",
+      "ef56aa2107fa8c240929a89f9aa036d3f4750b14"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "error: Could not read 0a41a8504d3fb2a1bd30a8e7c4bae18f1a482036\nFrom https://github.com/davidpovarsky/Maktabah\n * branch                ef56aa2107fa8c240929a89f9aa036d3f4750b14 -> FETCH_HEAD\n"
+  }
+]

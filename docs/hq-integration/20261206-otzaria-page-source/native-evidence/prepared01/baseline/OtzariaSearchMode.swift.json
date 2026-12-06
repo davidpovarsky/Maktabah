@@ -1,0 +1,7 @@
+{
+  "originalPath": "prepared01/baseline/OtzariaSearchMode.swift",
+  "encoding": "UTF-8",
+  "bytes": 738,
+  "sha256": "4d6b3340b0ae26b5a7367038eaab6675a40bac58b989cbe6b1e145e956ac8876",
+  "text": "import Foundation\n\nenum OtzariaSearchMode: String, CaseIterable, Identifiable, Codable, Sendable {\n    case exact\n    case advanced\n    case fuzzy\n\n    var id: String { rawValue }\n\n    var title: String {\n        switch self {\n        case .exact: return \"מדויק\"\n        case .advanced: return \"מתקדם\"\n        case .fuzzy: return \"מקורב\"\n        }\n    }\n\n    var engineValue: String { rawValue }\n}\n\nenum OtzariaSearchOrder: String, CaseIterable, Identifiable, Codable, Sendable {\n    case catalogue\n    case relevance\n\n    var id: String { rawValue }\n\n    var label: String {\n        switch self {\n        case .catalogue: return \"סדר קטלוגי\"\n        case .relevance: return \"רלוונטיות\"\n        }\n    }\n}\n"
+}

@@ -1,0 +1,18 @@
+{
+  "archiveOnly": [
+    {
+      "path": "native-attempt01/baseline/controls",
+      "bytes": 2578120,
+      "sha256": "31c8c3dfab60c4a6599d14e248c6d3fdc80630891a51f6d4d8e41ec35254a667",
+      "mode": 493
+    },
+    {
+      "path": "native-attempt01/candidate/controls",
+      "bytes": 2579848,
+      "sha256": "f7cd63938fee1b6593fa15c898a14417fab156959e0b4549866ccb357be8b64c",
+      "mode": 493
+    }
+  ],
+  "archiveSHA256": "9caacdb174610baf047cc959afd43157bbf78da9e4345bea84e6873f7262cbc9",
+  "reason": "Native binaries remain in byte-verified immutable evidence packs on both Macs; no generated executable added to app source"
+}

@@ -1,0 +1,927 @@
+{
+  "Mac1": {
+    "host": "Mac1",
+    "utc": "2026-12-06T20:06:15.685366+00:00",
+    "target": "Source/Otzaria/Search/OtzariaTextSearchViewModel.swift",
+    "rows": [
+      {
+        "root": "/Users/m1/builds/Maktabah-otz-pro03-debug-import-2a7ff567-20261202",
+        "target_exists": true,
+        "head": "2a7ff567ef6425065455798a7513d0ef9366047c",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": ""
+      },
+      {
+        "root": "/Users/m1/builds/Maktabah-otz-pro03-debug-mirror-3384369d-20261201",
+        "target_exists": true,
+        "head": "2dc567bf57e4824f8b63e6cccf942330c1719548",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": ""
+      },
+      {
+        "root": "/Users/m1/builds/otz-final04-native-20261203/consumer-git",
+        "target_exists": false,
+        "head": "a7f000545982e5b371e25094add6c4e5d122c4ca",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "warning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      },
+      {
+        "root": "/Users/m1/builds/otz-final05-local-text-none-20261203/source",
+        "target_exists": false,
+        "head": "9583cf8d7583af46573f79cd4a544eebc0674f7a",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": ""
+      },
+      {
+        "root": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/source",
+        "target_exists": false,
+        "head": "c245893e091dd6bc8432008ee1ff988195a61248",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "warning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      },
+      {
+        "root": "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/source",
+        "target_exists": false,
+        "head": "96b886b07bf6ae6176c0037c7538b116f5f6f98b",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "warning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      },
+      {
+        "root": "/Users/m1/builds/otz-integration-binding-82e3b3e5",
+        "target_exists": false,
+        "head": "ab940b7f859be9acfd5e1b3d7669321e068f3b9e",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "warning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      },
+      {
+        "root": "/Users/m1/builds/otz-integration-bootstrap-profile-counts-82e3b3e5/source",
+        "target_exists": false,
+        "head": "c57eaa0b03e09336bb905251cb41851640ade40a",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "warning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      },
+      {
+        "root": "/Users/m1/builds/otz-integration-core-82e3b3e5",
+        "target_exists": false,
+        "head": "0ad8867cf79416d2c8fcf84a55506adc03d296e3",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "warning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      },
+      {
+        "root": "/Users/m1/builds/otz-integration-editor-api-82e3b3e5",
+        "target_exists": false,
+        "head": "503e2ce63974c38f94b3159f1d34ceb32b106305",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "warning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      },
+      {
+        "root": "/Users/m1/builds/otz-integration-editor-archived-input-82e3b3e5",
+        "target_exists": false,
+        "head": "07a2969051c013e34b15c2e8834d581ad14550ad",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": ""
+      },
+      {
+        "root": "/Users/m1/builds/otz-integration-library-82e3b3e5",
+        "target_exists": false,
+        "head": "81d186eb7c18049437d81f4cb8c80d8d4830a77f",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": ""
+      },
+      {
+        "root": "/Users/m1/builds/otz-integration-otzaria-cancellation-82e3b3e5/source",
+        "target_exists": true,
+        "head": "cc0ee73f6163735a2be2ccdb22c277a6ba80145f",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": ""
+      },
+      {
+        "root": "/Users/m1/builds/otz-integration-otzaria-host-mac1-82e3b3e5/source",
+        "target_exists": false,
+        "head": "2251fa9af33be3d688d0ce489606dd217ffbf153",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": ""
+      },
+      {
+        "root": "/Users/m1/builds/otz-integration-owner-review-82e3b3e5/source",
+        "target_exists": false,
+        "head": "2c02ccb2a18a79aa2003b6185c9763c3a1713940",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": ""
+      },
+      {
+        "root": "/Users/m1/builds/otz-integration-r5-v40-82e3b3e5/source",
+        "target_exists": false,
+        "head": "0886191f8cab8817a8fda7665c8e5800a7d84247",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": ""
+      },
+      {
+        "root": "/Users/m1/builds/otz-integration-reader-82e3b3e5",
+        "target_exists": false,
+        "head": "0961b57ebd1b11814476fbe611b3274f8c3714a3",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "warning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      },
+      {
+        "root": "/Users/m1/builds/otz-integration-release-git-82e3b3e5/source",
+        "target_exists": true,
+        "head": "bb51c3fd9f1afa92c26be5067c98c33aab1163e7",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": ""
+      },
+      {
+        "root": "/Users/m1/builds/otz-integration-search-82e3b3e5",
+        "target_exists": false,
+        "head": "d34277f4f144cc822a4ba2107e795ed07b5f8542",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": ""
+      },
+      {
+        "root": "/Users/m1/builds/otz-integration-search-wave2-82e3b3e5/source",
+        "target_exists": false,
+        "head": "c57eaa0b03e09336bb905251cb41851640ade40a",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "warning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      },
+      {
+        "root": "/Users/m1/builds/otz-integration-sql-v40-82e3b3e5/source",
+        "target_exists": false,
+        "head": "3abb7a7d66e331f81b6e4a601384b5216b3478b0",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": ""
+      },
+      {
+        "root": "/Users/m1/builds/otz-integration-study-wave2-82e3b3e5",
+        "target_exists": false,
+        "head": "483885b1b40b3df03bec6737dc675bf810025520",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "warning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      },
+      {
+        "root": "/Users/m1/builds/otz-pro03-preparation-2a7ff567-20261202/Maktabah",
+        "target_exists": true,
+        "head": "b80356a6efc65e5238313f4e476ea4c23d85b516",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": ""
+      },
+      {
+        "root": "/Users/m1/builds/otz-pro03-sqlite-darwin-754fce57-20261202/Maktabah",
+        "target_exists": false,
+        "head": "754fce576cdce61eded444928c978c9bd76ef058",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "warning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      },
+      {
+        "root": "/Users/m1/builds/otz-pro03-sqlite-darwin-96998dae-20261202/Maktabah",
+        "target_exists": false,
+        "head": "96998dae8ac2335962bfef920e146ddbd1bc8191",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "warning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      },
+      {
+        "root": "/Users/m1/builds/otz-pro03-sqlite-darwin-969b787e-20261202/Maktabah",
+        "target_exists": false,
+        "head": "969b787eaf8f1f4b16095e97f0eba1f61d26683f",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "warning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      },
+      {
+        "root": "/Users/m1/builds/otz-pro03-sqlite-failed-open-9531-20261204/source",
+        "target_exists": false,
+        "head": "9531a6d3796401af9104e42ae9d4cf209258f38f",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "warning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      },
+      {
+        "root": "/Users/m1/builds/otz-reader-menu-source-native-e4c21e0a/source",
+        "target_exists": false,
+        "head": "d5d2a213e3f03e40309e27e6227468452c439bea",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "warning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      },
+      {
+        "root": "/Users/m1/builds/otz-reader-study-e4c21e0a/source",
+        "target_exists": false,
+        "head": "ca9d177751bc1f40b4b3cdd1c83a7cce92939df0",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "warning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      },
+      {
+        "root": "/Users/m1/builds/otz-resume-integration-e4c21e0a",
+        "target_exists": true,
+        "head": "ef56aa2107fa8c240929a89f9aa036d3f4750b14",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": ""
+      },
+      {
+        "root": "/Users/m1/builds/otzaria-fresh-current-abi-20261128/source",
+        "target_exists": false,
+        "head": "52a62b04817d279ed560396fa5f57a1662372ace",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "error: unable to normalize alternate object path: /Users/m1/builds/otzaria-wave1-sdk-20261127/source/.git/objects\n"
+      },
+      {
+        "root": "/Users/m1/builds/otzaria-pro03-unified-documents-20261201/Maktabah",
+        "target_exists": true,
+        "head": "7576f667a27a16525bd2bc793df121beeed76d0b",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": ""
+      },
+      {
+        "root": "/Users/m1/builds/otzaria-root-actions-acceptance-20261126.wjQnLNJl/actual-paired-production-release.Hguhbz1S/Maktabah",
+        "target_exists": true,
+        "head": "a649725022392a4212811d973827dbb0234869f2",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": ""
+      },
+      {
+        "root": "/Users/m1/builds/otzaria-root-actions-acceptance-20261126.wjQnLNJl/compact-reader-preview-worktree.5hRb5SYt/Maktabah",
+        "target_exists": true,
+        "head": "6935f7fdd0f5e982a8deb44fc438bcfecb2cb8a6",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": ""
+      },
+      {
+        "root": "/Users/m1/builds/otzaria-root-actions-acceptance-20261126.wjQnLNJl/original-native116-prebuilt-evidence.X0L7wYFd/Maktabah",
+        "target_exists": true,
+        "head": "ec14460748dc79818b1a7a3f269a54e3a1ddfaa9",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": ""
+      },
+      {
+        "root": "/Users/m1/builds/otzaria-root-actions-acceptance-20261126.wjQnLNJl/reviewed-new-original-simulator-sdk-host-admission.nw59FCm9/Maktabah",
+        "target_exists": false,
+        "head": "c7e1c8d1924166a2de9069e8ce4319204152b3bb",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": ""
+      },
+      {
+        "root": "/Users/m1/builds/otzaria-sdk-composed-source-20261128/source",
+        "target_exists": false,
+        "head": "92d5ce7b295465f1f2670e94f9f764a589586e7e",
+        "head_exit": 0,
+        "status": "",
+        "exit": 128,
+        "error": "error: unable to normalize alternate object path: /Users/m1/builds/otzaria-wave1-sdk-20261127/source/.git/objects\nfatal: unable to read tree (ecd1791dc1ab08103aa33e892b94d815dd53bf74)\n"
+      },
+      {
+        "root": "/Users/m1/builds/otzaria-shared-agent1-20261126/anytype-original-sqlite-migration-native-runtime27-91fd07b5/fixture-workspace",
+        "target_exists": false,
+        "head": "f4a0f81805d25a8627b8db63389d0dc0e540050b",
+        "head_exit": 0,
+        "status": "",
+        "exit": 128,
+        "error": "error: unable to normalize alternate object path: /Users/m1/builds/otzaria-shared-agent1-20261126/live-original-9565-8e71775f/isolated-live-run-460dcc39/source/.git/objects\nfatal: bad object HEAD\n"
+      },
+      {
+        "root": "/Users/m1/builds/otzaria-shared-agent1-20261126/anytype-original-sqlite-migration-native-runtime27-c2ffc4dc/fixture-workspace",
+        "target_exists": false,
+        "head": "f4a0f81805d25a8627b8db63389d0dc0e540050b",
+        "head_exit": 0,
+        "status": "",
+        "exit": 128,
+        "error": "error: unable to normalize alternate object path: /Users/m1/builds/otzaria-shared-agent1-20261126/live-original-9565-8e71775f/isolated-live-run-460dcc39/source/.git/objects\nfatal: bad object HEAD\n"
+      },
+      {
+        "root": "/Users/m1/builds/otzaria-shared-agent1-20261126/anytype-original-sqlite-migration-native-runtime27-dfe4739b/fixture-workspace",
+        "target_exists": false,
+        "head": "f4a0f81805d25a8627b8db63389d0dc0e540050b",
+        "head_exit": 0,
+        "status": "",
+        "exit": 128,
+        "error": "error: unable to normalize alternate object path: /Users/m1/builds/otzaria-shared-agent1-20261126/live-original-9565-8e71775f/isolated-live-run-460dcc39/source/.git/objects\nfatal: bad object HEAD\n"
+      },
+      {
+        "root": "/Users/m1/builds/otzaria-shared-agent1-20261126/anytype-original-sqlite-migration-native-runtime27-existing-local-profile-91fd07b5/fixture-workspace",
+        "target_exists": false,
+        "head": "f4a0f81805d25a8627b8db63389d0dc0e540050b",
+        "head_exit": 0,
+        "status": "",
+        "exit": 128,
+        "error": "error: unable to normalize alternate object path: /Users/m1/builds/otzaria-shared-agent1-20261126/live-original-9565-8e71775f/isolated-live-run-460dcc39/source/.git/objects\nfatal: bad object HEAD\n"
+      },
+      {
+        "root": "/Users/m1/builds/otzaria-shared-agent1-20261126/anytype-original-sqlite-migration-native-runtime27-f3009c4c/fixture-workspace",
+        "target_exists": false,
+        "head": "f4a0f81805d25a8627b8db63389d0dc0e540050b",
+        "head_exit": 0,
+        "status": "",
+        "exit": 128,
+        "error": "error: unable to normalize alternate object path: /Users/m1/builds/otzaria-shared-agent1-20261126/live-original-9565-8e71775f/isolated-live-run-460dcc39/source/.git/objects\nfatal: bad object HEAD\n"
+      },
+      {
+        "root": "/Users/m1/builds/otzaria-shared-agent1-20261126/anytype-original-sqlite-migration-native-runtime27-local-profile-91fd07b5/fixture-workspace",
+        "target_exists": false,
+        "head": "f4a0f81805d25a8627b8db63389d0dc0e540050b",
+        "head_exit": 0,
+        "status": "",
+        "exit": 128,
+        "error": "error: unable to normalize alternate object path: /Users/m1/builds/otzaria-shared-agent1-20261126/live-original-9565-8e71775f/isolated-live-run-460dcc39/source/.git/objects\nfatal: bad object HEAD\n"
+      },
+      {
+        "root": "/Users/m1/builds/otzaria-shared-agent1-20261126/anytype-original-sqlite-migration-native-runtime27-retry-dfe4739b/fixture-workspace",
+        "target_exists": false,
+        "head": "f4a0f81805d25a8627b8db63389d0dc0e540050b",
+        "head_exit": 0,
+        "status": "",
+        "exit": 128,
+        "error": "error: unable to normalize alternate object path: /Users/m1/builds/otzaria-shared-agent1-20261126/live-original-9565-8e71775f/isolated-live-run-460dcc39/source/.git/objects\nfatal: bad object HEAD\n"
+      },
+      {
+        "root": "/Users/m1/builds/otzaria-shared-agent1-20261126/anytype-original-sqlite-migration-uitest-runner-dfe4739b/fixture-workspace",
+        "target_exists": false,
+        "head": "f4a0f81805d25a8627b8db63389d0dc0e540050b",
+        "head_exit": 0,
+        "status": "",
+        "exit": 128,
+        "error": "error: unable to normalize alternate object path: /Users/m1/builds/otzaria-shared-agent1-20261126/live-original-9565-8e71775f/isolated-live-run-460dcc39/source/.git/objects\nfatal: bad object HEAD\n"
+      },
+      {
+        "root": "/Users/m1/builds/otzaria-system-integration-20261130/native-r6-6b1a7b943132",
+        "target_exists": true,
+        "head": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": ""
+      },
+      {
+        "root": "/Users/m1/builds/otzaria-system-integration-20261130/text-cancellation-81b5a1d63",
+        "target_exists": false,
+        "head": "81b5a1d632452c4565c74a8dbe907499252ed7bc",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "error: unable to normalize alternate object path: /Users/m1/builds/otzaria-system-integration-20261130/native-r2/.git/objects\nwarning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      },
+      {
+        "root": "/Users/m1/builds/otzaria-system-integration-20261130/text-cancellation-d6e8cd55b",
+        "target_exists": false,
+        "head": "d6e8cd55b485672324f6655a6e5f874a7d072855",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "error: unable to normalize alternate object path: /Users/m1/builds/otzaria-system-integration-20261130/native-r2/.git/objects\nwarning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      },
+      {
+        "root": "/Users/m1/builds/otzaria-wave1-hanlin-capability-host-20261127/review-source",
+        "target_exists": false,
+        "head": "06cb29d07f5c7da936daa3b90aed52ec907441e8",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "warning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      }
+    ],
+    "active_leases": []
+  },
+  "Mac2": {
+    "host": "Mac2",
+    "utc": "2026-12-06T20:06:13.080554+00:00",
+    "target": "Source/Otzaria/Search/OtzariaTextSearchViewModel.swift",
+    "rows": [
+      {
+        "root": "/Users/m1/builds/otz-final05-csqlite-clang-20261204/source",
+        "target_exists": false,
+        "head": "fb12e53f9308c00c6b38ccf77aaaaaa7b4420822",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": ""
+      },
+      {
+        "root": "/Users/m1/builds/otz-final05-current-reader73ff-20261203/Maktabah",
+        "target_exists": false,
+        "head": "84892328e7044f6d0dcb0ba0a9be1e161a81866e",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "warning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      },
+      {
+        "root": "/Users/m1/builds/otz-final05-current-reader73ff-20261203/SDK73ff",
+        "target_exists": false,
+        "head": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": ""
+      },
+      {
+        "root": "/Users/m1/builds/otz-final05-e09-native-intake-20261203/Maktabah-d7bf-73ff",
+        "target_exists": true,
+        "head": "2a763f1e47605d2e13608a604e669fae9ca4cfa7",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": ""
+      },
+      {
+        "root": "/Users/m1/builds/otz-final05-e09-native-intake-20261203/Maktabah-d7bf-73ff-python312",
+        "target_exists": true,
+        "head": "2a763f1e47605d2e13608a604e669fae9ca4cfa7",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": ""
+      },
+      {
+        "root": "/Users/m1/builds/otz-final05-expo-signature-recovery-20261204/source",
+        "target_exists": false,
+        "head": "0d17f4c2a3b11bc0338e28a2a1bae96fe128418a",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": ""
+      },
+      {
+        "root": "/Users/m1/builds/otz-final05-host-stop-20261204/source",
+        "target_exists": false,
+        "head": "23be8fa109855b2c65bdd5ac48f3f6752a284b95",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "warning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      },
+      {
+        "root": "/Users/m1/builds/otz-full-v40-reader-recovery-e4c21e0a/source",
+        "target_exists": false,
+        "head": "8261090d525d36c2a1776ca82ae2ba5a2fcd943d",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "warning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      },
+      {
+        "root": "/Users/m1/builds/otz-g4-save-recovery-e4c21e0a/source",
+        "target_exists": false,
+        "head": "102a619aa4a9ff3e86c4b1f53850ab9af4e55e1e",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "warning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      },
+      {
+        "root": "/Users/m1/builds/otz-g5-revision-close-recovery-e4c21e0a/source",
+        "target_exists": false,
+        "head": "c40a081ccfcf0790d0adf3fa6d65a7189495447e",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "warning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      },
+      {
+        "root": "/Users/m1/builds/otz-g5-revision-directory-e4c21e0a",
+        "target_exists": false,
+        "head": "eacd5ad3d10c21c8b8ad6d53dd322f19c2a073cd",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "warning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      },
+      {
+        "root": "/Users/m1/builds/otz-integration-book-annotations-lifetime-82e3b3e5/source",
+        "target_exists": false,
+        "head": "7d89b2c26e499dcd6cb498fee10607de85826aed",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "warning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      },
+      {
+        "root": "/Users/m1/builds/otz-integration-bootstrap-profile-counts-82e3b3e5/source",
+        "target_exists": false,
+        "head": "e468313908d4f7ef9178fdd7afef1bbed2a07b08",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "warning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      },
+      {
+        "root": "/Users/m1/builds/otz-integration-core-cache-closure-82e3b3e5/source",
+        "target_exists": false,
+        "head": "95aa7805537f51da9d9aabaa692ca01d40d10f36",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": ""
+      },
+      {
+        "root": "/Users/m1/builds/otz-integration-editor-application-ownership-82e3b3e5/source",
+        "target_exists": false,
+        "head": "a801296eb945983a8ccdc695023ccbf7c066e299",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": ""
+      },
+      {
+        "root": "/Users/m1/builds/otz-integration-editor-archived-input-82e3b3e5",
+        "target_exists": false,
+        "head": "503e2ce63974c38f94b3159f1d34ceb32b106305",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": ""
+      },
+      {
+        "root": "/Users/m1/builds/otz-integration-editor-debug-control-82e3b3e5/source",
+        "target_exists": false,
+        "head": "b3087211b5a83be9373cc4a94880f02b5c147aa3",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": ""
+      },
+      {
+        "root": "/Users/m1/builds/otz-integration-editor-postbuild-82e3b3e5/source",
+        "target_exists": false,
+        "head": "09ae6253a5ec79622c5fb8561b7ce927b62073d0",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": ""
+      },
+      {
+        "root": "/Users/m1/builds/otz-integration-library-catalog-lifetime-82e3b3e5/source",
+        "target_exists": false,
+        "head": "daa5d4cba5ef993d005b572252cb6f053c22c259",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "warning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      },
+      {
+        "root": "/Users/m1/builds/otz-integration-library-generic-lifetime-82e3b3e5/source",
+        "target_exists": false,
+        "head": "482aa198780c4c98e5e9c7eb228cb84391c6b6c0",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "warning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      },
+      {
+        "root": "/Users/m1/builds/otz-integration-library-recovery-owner-82e3b3e5/source-remote",
+        "target_exists": false,
+        "head": "1dcae379b4c79f2e385a570968bea8855519f1b8",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "warning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      },
+      {
+        "root": "/Users/m1/builds/otz-integration-offline-availability-lifetime-82e3b3e5/source",
+        "target_exists": false,
+        "head": "04eb8a7d1799236ccd5e3316e537c4c7cc4f32af",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "warning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      },
+      {
+        "root": "/Users/m1/builds/otz-integration-otzaria-cancellation-82e3b3e5/source",
+        "target_exists": true,
+        "head": "3c948a5e35c9f4f1f3567a36093dc487b6c9a18b",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": ""
+      },
+      {
+        "root": "/Users/m1/builds/otz-integration-otzaria-install-owner-82e3b3e5/source",
+        "target_exists": true,
+        "head": "b6d7e15e6e594a9502c04f3cb76c198fc0949249",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": ""
+      },
+      {
+        "root": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/source",
+        "target_exists": true,
+        "head": "58ef0c935245e096c6476231b2ac18944f72eb0f",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": ""
+      },
+      {
+        "root": "/Users/m1/builds/otz-integration-preferred-first-draft-82e3b3e5/source",
+        "target_exists": false,
+        "head": "b87628ddbfacf89e2efa38df3621a5105b460e39",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "warning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      },
+      {
+        "root": "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source",
+        "target_exists": false,
+        "head": "331346378989aed25a982c8a64b91199811ba7c4",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": ""
+      },
+      {
+        "root": "/Users/m1/builds/otz-integration-release-82e3b3e5/source",
+        "target_exists": true,
+        "head": "08452d5555c32108d2fe3a38910d0d52f61931d7",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": ""
+      },
+      {
+        "root": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-packet-host",
+        "target_exists": false,
+        "head": "dff946eaa807e1d2eca11c746e0d8991e0f9115d",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": ""
+      },
+      {
+        "root": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/publication",
+        "target_exists": false,
+        "head": "dd7d32ca01fca6a131810d26d4a81eba0fbf4331",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": ""
+      },
+      {
+        "root": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer",
+        "target_exists": true,
+        "head": "ef56aa2107fa8c240929a89f9aa036d3f4750b14",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": ""
+      },
+      {
+        "root": "/Users/m1/builds/otz-integration-search-book-scope-82e3b3e5/source",
+        "target_exists": false,
+        "head": "6be5c87f502a281db208c244492b1310fe5772a4",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": ""
+      },
+      {
+        "root": "/Users/m1/builds/otz-integration-search-cleanup-82e3b3e5/source",
+        "target_exists": false,
+        "head": "196249bde20f61c8f570686937b7d178883420bc",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": ""
+      },
+      {
+        "root": "/Users/m1/builds/otz-integration-search-start-lifetime-82e3b3e5/source",
+        "target_exists": false,
+        "head": "b8e7daf60dbf54bc620ca948316f1d64b7c05531",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": ""
+      },
+      {
+        "root": "/Users/m1/builds/otz-integration-study-actions-wave3-82e3b3e5/source",
+        "target_exists": false,
+        "head": "ebef7a48871d6f327d3cbf00896e8e9aefd03120",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "warning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      },
+      {
+        "root": "/Users/m1/builds/otz-integration-study-defaults-owner-82e3b3e5/source",
+        "target_exists": false,
+        "head": "968a7b987929b76a876df5b0ed5c59f2737de557",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "warning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      },
+      {
+        "root": "/Users/m1/builds/otz-integration-study-menu-82e3b3e5/source",
+        "target_exists": false,
+        "head": "553319ca861c80ffcfe51bdfa971e33fe76f43b7",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "warning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      },
+      {
+        "root": "/Users/m1/builds/otz-integration-study-repository-cancel-82e3b3e5/source",
+        "target_exists": false,
+        "head": "3e01b81cf8d5af979d1b6999ec43753304788c68",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "warning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      },
+      {
+        "root": "/Users/m1/builds/otz-integration-study-wave2-82e3b3e5-mac2/source",
+        "target_exists": false,
+        "head": "c3e7d7d7759f0d90fe10206412077777612b66ce",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "warning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      },
+      {
+        "root": "/Users/m1/builds/otz-integration-zayit-cancel-82e3b3e5/source",
+        "target_exists": false,
+        "head": "f8e4b95d5ddf70392795aed9952f45bbbe94808d",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "warning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      },
+      {
+        "root": "/Users/m1/builds/otz-integration-zayit-mutation-82e3b3e5/source",
+        "target_exists": false,
+        "head": "4164e16320d9f244875f19dc7652a43c97d86309",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "warning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      },
+      {
+        "root": "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/source",
+        "target_exists": false,
+        "head": "e24d00f298d2f0e9968ee868307a6e5d0b3fc3ad",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "warning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      },
+      {
+        "root": "/Users/m1/builds/otz-reader-menu-source-e4c21e0a/source",
+        "target_exists": false,
+        "head": "1ae37ee59fdc7066c547034856e599a79f2e41ad",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "warning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      },
+      {
+        "root": "/Users/m1/builds/otz-reader-study-graph-e4c21e0a/source",
+        "target_exists": false,
+        "head": "540c3fa4cf52f0a4b0964032f8f1c0a3dce618b8",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "warning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      },
+      {
+        "root": "/Users/m1/builds/otz-reader-study-host-e4c21e0a/source",
+        "target_exists": false,
+        "head": "20ad470a24e50d522dc579a2a0a6f518915cefe3",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "warning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      },
+      {
+        "root": "/Users/m1/builds/otz-reader-study-pane-authority-e4c21e0a/source",
+        "target_exists": false,
+        "head": "52bc1cb3217b0bf8bc231be38c4237257cc6980f",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "warning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      },
+      {
+        "root": "/Users/m1/builds/otz-reader-study-publication-e4c21e0a/source",
+        "target_exists": false,
+        "head": "5526b2aa08a31c628f108bec62f61b40f0ada3ed",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "warning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      },
+      {
+        "root": "/Users/m1/builds/otz-reader-study-sendable-e4c21e0a/source",
+        "target_exists": false,
+        "head": "8e4b660cdf7af4ed3b4b0bcd03e83244f974f2d6",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "warning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      },
+      {
+        "root": "/Users/m1/builds/otz-reader-study-taskgroup-e4c21e0a/source",
+        "target_exists": false,
+        "head": "2c73521f671035294549f47f63d43639b6bd304a",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "warning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      },
+      {
+        "root": "/Users/m1/builds/otz-reader-study-v40-e4c21e0a/source",
+        "target_exists": false,
+        "head": "3580b6842a4a3caa6fa7e6e6e2b7b208507246ee",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "warning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      },
+      {
+        "root": "/Users/m1/builds/otz-reader-toc-navigation-e4c21e0a/source",
+        "target_exists": false,
+        "head": "46474e06f683ba1f99b77bf1d350d540ee29581c",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": "warning: could not open directory 'Source/Otzaria/Search/': No such file or directory\n"
+      },
+      {
+        "root": "/Users/m1/builds/otz-sdk-release-supervisor-e4c21e0a",
+        "target_exists": false,
+        "head": "b474116f4cb515190f7323c480e15d1b0ceb12cb",
+        "head_exit": 0,
+        "status": "",
+        "exit": 0,
+        "error": ""
+      }
+    ],
+    "active_leases": []
+  }
+}

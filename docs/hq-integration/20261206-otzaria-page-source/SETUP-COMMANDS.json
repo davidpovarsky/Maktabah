@@ -1,0 +1,87 @@
+[
+  {
+    "argv": [
+      "git",
+      "clone",
+      "--shared",
+      "--no-checkout",
+      "/Users/m1/builds/otz-reader-menu-source-e4c21e0a/source",
+      "/Users/m1/builds/otz-search-page-source-e4c21e0a/source"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "Cloning into '/Users/m1/builds/otz-search-page-source-e4c21e0a/source'...\ndone.\n"
+  },
+  {
+    "argv": [
+      "git",
+      "remote",
+      "set-url",
+      "origin",
+      "https://github.com/davidpovarsky/Maktabah.git"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "sparse-checkout",
+      "init",
+      "--no-cone"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "sparse-checkout",
+      "set",
+      "--no-cone",
+      "--stdin"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "checkout",
+      "-b",
+      "otz/search-page-source-e4c21e0a",
+      "ef56aa2107fa8c240929a89f9aa036d3f4750b14"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "error: invalid object 100644 96b28b460e495afad74ff233aff1e1161ce4494a for '.agents/agents/dana.md'\nerror: invalid object 100644 96b28b460e495afad74ff233aff1e1161ce4494a for '.agents/agents/dana.md'\nSwitched to a new branch 'otz/search-page-source-e4c21e0a'\n"
+  },
+  {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "log",
+      "--all",
+      "--follow",
+      "--format=%H %s",
+      "--diff-filter=A",
+      "--",
+      "Source/Otzaria/Search/OtzariaTextSearchViewModel.swift"
+    ],
+    "exit": 128,
+    "stdout": "",
+    "stderr": "error: Could not read 0a41a8504d3fb2a1bd30a8e7c4bae18f1a482036\nfatal: Failed to traverse parents of commit 72a11731c222f971bcaab29d75892924459401a9\n"
+  }
+]

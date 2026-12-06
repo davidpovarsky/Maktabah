@@ -1,0 +1,22 @@
+{
+  "before_bytes": 14025072640,
+  "incremental_bytes": 536870912,
+  "os_margin_bytes": 4294967296,
+  "required_with_live_peers": 4831838208,
+  "peers": [],
+  "load": [
+    27.4345703125,
+    20.0185546875,
+    12.9345703125
+  ],
+  "source": "c1f9b4d8a1b9dd408515f594c007a461c9cda6a0",
+  "actual_host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "original_storage_module_sha256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+  "route": "Original plan/lock/lease/audit functions for non-Xcode Swift component; no tool modification",
+  "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    14443.\nPages active:                                 293461.\nPages inactive:                               291288.\nPages speculative:                               498.\nPages throttled:                                   0.\nPages wired down:                             226201.\nPages purgeable:                                 294.\n\"Translation faults\":                    50449408410.\nPages copy-on-write:                      1407256512.\nPages zero filled:                       21494144978.\nPages reactivated:                        3092775834.\nPages purged:                              173044310.\nFile-backed pages:                            221548.\nAnonymous pages:                              363699.\nPages stored in compressor:                   688100.\nPages occupied by compressor:                 189157.\nDecompressions:                           2827593553.\nCompressions:                             4114454845.\nPageins:                                  2419173710.\nPageouts:                                   10544926.\nSwapins:                                    42200509.\nSwapouts:                                   50844709.\n",
+  "memory_pressure": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 58%\n",
+  "observed_free_inactive_speculative_bytes": 5017255936,
+  "component_ram_forecast_bytes": 1073741824,
+  "native_peer_processes": "  PID  PPID  %CPU    RSS COMM\n92813 88478  58.7 389424 /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend\n92817 88478  78.6 406160 /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend\n92818 88478  88.5 392288 /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend\n92819 88478  89.4 618848 /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend\n92820 88478  89.7 345904 /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend\n92826 88478  62.9 306192 /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend\n92828 88478  88.1 461392 /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend\n92837 88478  72.9 335168 /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend\n92839 88478  41.1 241376 /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend\n92853 88478  22.2 127616 /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend\n",
+  "active_compiler_pids": ""
+}
