@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_043033568e634fa88d4d3d956f16ff17/script.py", line 14, in <module>
+    replace('               validateSavedDraft: validateSavedDraft, captureFirstSaveDraft: captureFirstSaveDraft)','               validateSavedDraft: validateSavedDraft, captureFirstSaveDraft: captureFirstSaveDraft,\n               savedPlainDraft: savedPlainDraft)')
+  File "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_043033568e634fa88d4d3d956f16ff17/script.py", line 9, in replace
+    assert s.count(a)==1,(a,s.count(a));s=s.replace(a,b)
+AssertionError: ('               validateSavedDraft: validateSavedDraft, captureFirstSaveDraft: captureFirstSaveDraft)', 0)

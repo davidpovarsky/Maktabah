@@ -1,0 +1,9 @@
+{
+  "at": "2026-12-06T23:12:41.707974+00:00",
+  "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift",
+  "beforeSha256": "341564fdff16c655b15ec3cfe2e4ffdfa10f463650b2cfcda61e13c47b8805fb",
+  "afterSha256": "aaad11314ded191627a153e9f1a76ab9a7d79229651eea1bbcd90c2437a0d1fb",
+  "bytes": 69783,
+  "inspection": "retain exact read-only local session on successful inspection; existing refresh/disappear retire it; no target cleanup owns it",
+  "nativeRun": false
+}

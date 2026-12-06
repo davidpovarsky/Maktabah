@@ -1,0 +1,42 @@
+@MainActor final class FixtureModalAdmission {
+    var editorIsVisible = true
+    var allowsPlainEditing = true
+    var isSaving = false
+    var operationErrorMessage: String?
+    let editorTextView: UITextView?
+    let plainDraftControl: AnnotationOriginalEditorPlainDraftControl
+    var ignoreRegistration = false
+    private var stored: AnnotationOriginalEditorModal?
+    private(set) var retainedID: UUID?
+    var originalEditorModal: AnnotationOriginalEditorModal? {
+        get { stored }
+        set {
+            if !ignoreRegistration { stored = newValue; retainedID = newValue?.id }
+        }
+    }
+    init(control: AnnotationOriginalEditorPlainDraftControl, view: UITextView) {
+        plainDraftControl = control; editorTextView = view
+    }
+    func nativeEditorStateWillChange() { plainDraftControl.sourceWillChange() }
+    func admit(_ modal: AnnotationOriginalEditorModal) throws {
+        /* ORIGINAL_MODAL_ADMISSION */
+    }
+}
+@MainActor struct FixtureChooserCancellation {
+    @FixtureState var draftSwitchTask: Task<Void, Never>? = nil
+    @FixtureState var draftSwitchCoordinator: AnnotationEditorDraftSwitch? = nil
+    @FixtureState var draftSwitchID: UUID? = nil
+    func install(_ coordinator: AnnotationEditorDraftSwitch, task: Task<Void, Error>) -> UUID {
+        let operation = UUID()
+        draftSwitchID = operation; draftSwitchCoordinator = coordinator
+        draftSwitchTask = Task { @MainActor in
+            await withTaskCancellationHandler(operation: { _ = await task.result }, onCancel: { task.cancel() })
+        }
+        return operation
+    }
+    func cancel() { cancelDraftSwitch() }
+    func completed(_ operation: UUID) {
+        /* ORIGINAL_OPERATION_CLEANUP */
+    }
+    /* ORIGINAL_CANCEL */
+}

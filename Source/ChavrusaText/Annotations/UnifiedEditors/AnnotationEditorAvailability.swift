@@ -15,28 +15,29 @@ enum AnnotationEditorAvailability: Equatable, Sendable {
     case sourceUnavailable
 }
 
-/// Host-only key. It carries an existing document identity and authorization
-/// scope through asynchronous UI handoff; it neither creates nor grants access.
+/// Host-only key. Native account/space identity and a captured local editor
+/// session are distinct scopes. A local handoff never invents remote identity.
 struct AnnotationEditorSessionKey: Hashable, Sendable {
+    enum Origin: Hashable, Sendable {
+        case native(accountID: Data, spaceID: Data)
+        case local(sessionID: UUID)
+    }
+
     let profileID: UUID
     let documentID: String
-    let accountID: String
-    let spaceID: String
+    let origin: Origin
 
-    // These are opaque identifiers. Unicode-equivalent spellings must not
-    // cross a document or authorization boundary during an editor handoff.
+    // Opaque document identifiers remain exact UTF-8 across both source kinds.
     static func == (lhs: Self, rhs: Self) -> Bool {
         lhs.profileID == rhs.profileID
             && lhs.documentID.utf8.elementsEqual(rhs.documentID.utf8)
-            && lhs.accountID.utf8.elementsEqual(rhs.accountID.utf8)
-            && lhs.spaceID.utf8.elementsEqual(rhs.spaceID.utf8)
+            && lhs.origin == rhs.origin
     }
 
     func hash(into hasher: inout Hasher) {
         hasher.combine(profileID)
         hasher.combine(Data(documentID.utf8))
-        hasher.combine(Data(accountID.utf8))
-        hasher.combine(Data(spaceID.utf8))
+        hasher.combine(origin)
     }
 
     init(profileID: UUID, documentID: String, accountID: String, spaceID: String) throws {
@@ -47,7 +48,15 @@ struct AnnotationEditorSessionKey: Hashable, Sendable {
         }) else { throw AnnotationEditorSwitchError.wrongIdentity }
         self.profileID = profileID
         self.documentID = documentID
-        self.accountID = accountID
-        self.spaceID = spaceID
+        origin = .native(accountID: Data(accountID.utf8), spaceID: Data(spaceID.utf8))
+    }
+
+    /// The caller supplies an actual original AnnotationLocalEditorSession.id.
+    /// This read-owner key is temporary; documentID remains the saved note UUID.
+    init(profileID: UUID, documentID: String, localSessionID: UUID) throws {
+        _ = try AnnotationEditorPreferenceScope(profileID: profileID, documentID: documentID)
+        self.profileID = profileID
+        self.documentID = documentID
+        origin = .local(sessionID: localSessionID)
     }
 }

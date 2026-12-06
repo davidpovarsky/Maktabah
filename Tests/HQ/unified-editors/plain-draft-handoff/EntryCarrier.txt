@@ -1,0 +1,31 @@
+@MainActor struct FixtureOriginalEntry {
+    let annotation: Annotation
+    let draft: @MainActor () -> AnnotationOriginalEditorEntryDraft
+    @FixtureState var availability = AnnotationOriginalEditorAvailability.checking
+    @FixtureState var inspected: AnnotationLocalEditorSnapshot? = nil
+    @FixtureState var inspection: AnnotationLocalEditorSession? = nil
+    @FixtureState var inspectionGeneration: UInt64 = 0
+    @FixtureState var entryMessage: String? = nil
+    @FixtureState var linkedState: AnnotationLocalEditorLinkedState? = nil
+    @FixtureState var childPresented = false
+    @FixtureState var automaticAttempt: UUID? = nil
+    @FixtureState var scenePhase = ScenePhase.active
+    #if CANDIDATE
+    @FixtureState var plainDraftControl: AnnotationOriginalEditorPlainDraftControl? = nil
+    #endif
+    init(annotation: Annotation, draft: @escaping @MainActor () -> AnnotationOriginalEditorEntryDraft) {
+        self.annotation = annotation; self.draft = draft
+    }
+    func inspect() async { await inspectSavedNote() }
+    func openLinkedSync() {}
+    func disappear() {
+        inspectionGeneration &+= 1
+        inspection?.retire()
+        inspection = nil
+    }
+    #if CANDIDATE
+    var input: AnnotationEditorSavedPlainDraftInput? { savedPlainDraftInput }
+    #endif
+    /* ORIGINAL_INPUT */
+    /* ORIGINAL_INSPECTION */
+}

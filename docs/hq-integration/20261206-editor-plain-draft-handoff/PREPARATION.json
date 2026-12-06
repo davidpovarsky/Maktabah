@@ -1,0 +1,121 @@
+{
+  "at": "2026-12-06T22:55:10.234747+00:00",
+  "base": "a1b9b5a8632704e0109f241360d74de777168c9b",
+  "branch": "otz/editor-plain-draft-handoff-e4c21e0a",
+  "acceptedSources": [
+    "8e7f12845a3880c773a8245988d43c6ad681f9c8",
+    "7d6d90b05233501fc383d131d8948ead92b0c02d"
+  ],
+  "freshUpstreamSHA": "4203de5fd77beb119e5826e039be1a61325f7be0",
+  "mergeBaseObservation": {
+    "exit": 1,
+    "sha": null,
+    "reason": "No merge base returned in this retained local graph; no history rewriting or upstream sync performed."
+  },
+  "shallow": {
+    "args": [
+      "git",
+      "-C",
+      "/Users/m1/builds/otz-editor-plain-draft-handoff-e4c21e0a/source",
+      "rev-parse",
+      "--is-shallow-repository"
+    ],
+    "exit": 0,
+    "stdout": "true\n",
+    "stderr": ""
+  },
+  "originalPreparationFailure": "Sparse no-checkout lacked selected test directory; those missing own baseline files were restored exactly. Source unchanged.",
+  "secondPreparationFailure": "Read-only merge-base returned1 after both accepted source merges had succeeded; retained raw command log and failure. No product edit preceded this boundary.",
+  "currentFreeze": "7e9909992589ce51a06dc3937a110fb9235f3a84",
+  "freezeFetch": {
+    "args": [
+      "git",
+      "-C",
+      "/Users/m1/builds/otz-editor-plain-draft-handoff-e4c21e0a/source",
+      "fetch",
+      "--no-tags",
+      "origin",
+      "7e9909992589ce51a06dc3937a110fb9235f3a84"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "From https://github.com/davidpovarsky/Maktabah\n * branch                7e9909992589ce51a06dc3937a110fb9235f3a84 -> FETCH_HEAD\n"
+  },
+  "sixSourceFilesEqualCurrentFreeze": {
+    "args": [
+      "git",
+      "-C",
+      "/Users/m1/builds/otz-editor-plain-draft-handoff-e4c21e0a/source",
+      "diff",
+      "--name-only",
+      "a1b9b5a8632704e0109f241360d74de777168c9b",
+      "7e9909992589ce51a06dc3937a110fb9235f3a84",
+      "--",
+      "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorDraftSwitch.swift",
+      "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorAvailability.swift",
+      "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift",
+      "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift",
+      "Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationEditorUI.swift",
+      "Source/Features/Reader/iOS/iOSAnnotationEditorSheet.swift"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "ownershipMatrix": [
+    {
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorDraftSwitch.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "upstreamSHA": "4203de5fd77beb119e5826e039be1a61325f7be0",
+      "upstreamBlob": null,
+      "plannedChange": "Original local-to-Notebook nonterminal plain draft handoff adapter/identity/coordinator wiring.",
+      "task": "1221057624104943",
+      "permission": "Root assigned exact six-file scope; standing user authorization applies. No original SDK, provider, project or canonical storage changes."
+    },
+    {
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorAvailability.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "upstreamSHA": "4203de5fd77beb119e5826e039be1a61325f7be0",
+      "upstreamBlob": null,
+      "plannedChange": "Original local-to-Notebook nonterminal plain draft handoff adapter/identity/coordinator wiring.",
+      "task": "1221057624104943",
+      "permission": "Root assigned exact six-file scope; standing user authorization applies. No original SDK, provider, project or canonical storage changes."
+    },
+    {
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "upstreamSHA": "4203de5fd77beb119e5826e039be1a61325f7be0",
+      "upstreamBlob": null,
+      "plannedChange": "Original local-to-Notebook nonterminal plain draft handoff adapter/identity/coordinator wiring.",
+      "task": "1221057624104943",
+      "permission": "Root assigned exact six-file scope; standing user authorization applies. No original SDK, provider, project or canonical storage changes."
+    },
+    {
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "upstreamSHA": "4203de5fd77beb119e5826e039be1a61325f7be0",
+      "upstreamBlob": null,
+      "plannedChange": "Original local-to-Notebook nonterminal plain draft handoff adapter/identity/coordinator wiring.",
+      "task": "1221057624104943",
+      "permission": "Root assigned exact six-file scope; standing user authorization applies. No original SDK, provider, project or canonical storage changes."
+    },
+    {
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationEditorUI.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "upstreamSHA": "4203de5fd77beb119e5826e039be1a61325f7be0",
+      "upstreamBlob": null,
+      "plannedChange": "Original local-to-Notebook nonterminal plain draft handoff adapter/identity/coordinator wiring.",
+      "task": "1221057624104943",
+      "permission": "Root assigned exact six-file scope; standing user authorization applies. No original SDK, provider, project or canonical storage changes."
+    },
+    {
+      "path": "Source/Features/Reader/iOS/iOSAnnotationEditorSheet.swift",
+      "classification": "UPSTREAM_OWNED",
+      "upstreamSHA": "4203de5fd77beb119e5826e039be1a61325f7be0",
+      "upstreamBlob": "c58c004eabbaa62b8abab636377b00eaec398b32",
+      "plannedChange": "Narrow original view/control lifecycle and input-lock injection; all checkpoint/transfer logic stays in downstream adapters.",
+      "task": "1221057624104943",
+      "permission": "Root assigned exact six-file scope; standing user authorization applies. No original SDK, provider, project or canonical storage changes."
+    }
+  ]
+}

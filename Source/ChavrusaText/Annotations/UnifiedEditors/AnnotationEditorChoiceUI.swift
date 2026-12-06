@@ -2,6 +2,32 @@
 import SwiftUI
 import Observation
 
+/// Exact original read-owner and mounted quick-editor access. The input does
+/// not carry fabricated remote account/space identifiers or a saved revision.
+@MainActor
+struct AnnotationEditorSavedPlainDraftInput {
+    let localSessionID: UUID
+    let validate: @MainActor () throws -> Void
+    let makeAccess: @MainActor () throws -> AnnotationEditorPlainDraftAccess
+}
+
+@MainActor
+struct AnnotationEditorPreparedDraftSwitch {
+    let source: any AnnotationEditorDraftSession
+    let factory: any AnnotationEditorDraftFactory
+}
+
+@MainActor
+protocol AnnotationEditorSavedPlainDraftViewFactory {
+    func prepareSavedPlainDraftHandoff(for request: AnnotationEditorViewRequest) throws
+        -> AnnotationEditorPreparedDraftSwitch
+}
+
+@MainActor
+protocol AnnotationEditorDraftPresentationSession: AnnotationEditorDraftSession {
+    var presentation: AnnotationEditorHostedPresentation { get }
+}
+
 /// Concrete host request. The same original saved Annotation and scene owner
 /// are handed to an SDK factory; no storage/account is inferred by the picker.
 @MainActor
@@ -14,6 +40,7 @@ struct AnnotationEditorViewRequest {
     let mode: AnnotationEditorPresentationMode
     let validateSavedDraft: @MainActor () throws -> Void
     var captureFirstSaveDraft: (@MainActor () throws -> Annotation)? = nil
+    var savedPlainDraft: AnnotationEditorSavedPlainDraftInput? = nil
 
     /// The sheet captures its real scene/profile once. A callback from that
     /// sheet cannot retarget itself to whichever account became current later.
@@ -137,7 +164,9 @@ struct AnnotationEditorChoiceRow: View {
     let allowsOriginalPlain: Bool
     let validateSavedDraft: @MainActor () throws -> Void
     var captureFirstSaveDraft: (@MainActor () throws -> Annotation)? = nil
+    var savedPlainDraft: AnnotationEditorSavedPlainDraftInput? = nil
     let present: @MainActor (AnyView) -> Void
+    var admitSavedPlainDraft: (@MainActor (AnyView) throws -> Void)? = nil
 
     @State private var preferences = AnnotationEditorPreferences.shared
     @State private var registry = AnnotationEditorViewRegistry.shared
@@ -146,6 +175,9 @@ struct AnnotationEditorChoiceRow: View {
     @State private var automaticAttempt: String?
     @State private var expectedOwner: StudyWorkspaceMappingObservation?
     @State private var didCaptureOwner = false
+    @State private var draftSwitchID: UUID?
+    @State private var draftSwitchTask: Task<Void, Never>?
+    @State private var draftSwitchCoordinator: AnnotationEditorDraftSwitch?
 
     private var profileID: UUID? {
         workspace?.mappingOwnershipObservation()?.projection.profileID
@@ -169,7 +201,8 @@ struct AnnotationEditorChoiceRow: View {
     private var request: AnnotationEditorViewRequest {
         .init(annotation: annotation, workspace: workspace, owner: expectedOwner,
               inspected: inspected, isReady: isReady, mode: presentationMode,
-              validateSavedDraft: validateSavedDraft, captureFirstSaveDraft: captureFirstSaveDraft)
+              validateSavedDraft: validateSavedDraft, captureFirstSaveDraft: captureFirstSaveDraft,
+               savedPlainDraft: savedPlainDraft)
     }
 
     var body: some View {
@@ -185,6 +218,7 @@ struct AnnotationEditorChoiceRow: View {
                 Text("Open editor in", tableName: "UnifiedAnnotationEditors")
             }
             .accessibilityIdentifier("annotation-editor-presentation")
+            .disabled(draftSwitchID != nil)
 
             Menu {
                 ForEach(AnnotationEditorKind.allCases) { editor in
@@ -223,6 +257,18 @@ struct AnnotationEditorChoiceRow: View {
                 }
             }
             .accessibilityIdentifier("annotation-editor-choice")
+            .disabled(draftSwitchID != nil)
+
+            if draftSwitchID != nil {
+                HStack {
+                    ProgressView()
+                    Text("Opening the saved note…", tableName: "OriginalAnnotationEditor")
+                    Spacer()
+                    Button("Cancel", action: cancelDraftSwitch)
+                }
+                .accessibilityIdentifier("annotation-editor-draft-transfer")
+            }
+
 
             if let message {
                 Text(message).font(.footnote).foregroundStyle(.secondary)
@@ -236,10 +282,11 @@ struct AnnotationEditorChoiceRow: View {
                                 available: canChoose(preferred))) {
             openPreferredSavedEditorIfReady()
         }
+        .onDisappear { cancelDraftSwitch() }
     }
 
     private func canChoose(_ editor: AnnotationEditorKind) -> Bool {
-        guard preferences.storageIsSupported,
+        guard draftSwitchID == nil, preferences.storageIsSupported,
               (try? request.requireCurrentOwner()) != nil else { return false }
         if editor == .local { return allowsOriginalPlain }
         if presentationMode != .fullScreen && presenter?.canPresent != true { return false }
@@ -269,6 +316,7 @@ struct AnnotationEditorChoiceRow: View {
     }
 
     private func choose(_ editor: AnnotationEditorKind, rememberForNote: Bool) {
+        guard draftSwitchID == nil else { return }
         do { try request.requireCurrentOwner() }
         catch {
             message = String(localized: "This editor is unavailable for the current note.",
@@ -293,9 +341,20 @@ struct AnnotationEditorChoiceRow: View {
             return
         }
         do {
-            // The original dirty-draft guard is deliberately preserved. A
-            // preference change never saves a note merely to pass this check.
-            if annotation.id != nil || editor != .notebook { try validateSavedDraft() }
+            // Only the explicitly supported saved plain-source adapter can
+            // transfer a dirty draft. Other original editor guards stay intact.
+            if annotation.id != nil || editor != .notebook {
+                do { try validateSavedDraft() }
+                catch {
+                    guard annotation.id != nil, editor == .notebook,
+                          let draftFactory = factory as? any AnnotationEditorSavedPlainDraftViewFactory else {
+                        throw error
+                    }
+                    try beginSavedPlainDraftSwitch(factory: draftFactory, editor: editor,
+                                                   rememberForNote: rememberForNote)
+                    return
+                }
+            }
             let presentation = try factory.makePresentation(for: request)
             var delivered = false
             defer { if !delivered { presentation.abandonBeforePresentation() } }
@@ -325,6 +384,88 @@ struct AnnotationEditorChoiceRow: View {
         } catch {
             message = String(localized: "Keep editing here, or save your changes before opening this editor.",
                              table: "UnifiedAnnotationEditors")
+        }
+    }
+
+
+    /// The old quick editor remains mounted and locked until the actual
+    /// Notebook session has restored and validated its full unsaved source.
+    private func beginSavedPlainDraftSwitch(
+        factory: any AnnotationEditorSavedPlainDraftViewFactory,
+        editor: AnnotationEditorKind, rememberForNote: Bool
+    ) throws {
+        guard draftSwitchID == nil else { throw AnnotationEditorSwitchError.busy }
+        let capturedRequest = request
+        guard capturedRequest.mode != .fullScreen || admitSavedPlainDraft != nil else {
+            throw AnnotationEditorSwitchError.unavailable
+        }
+        let capturedScope = scope
+        let prepared = try factory.prepareSavedPlainDraftHandoff(for: capturedRequest)
+        let coordinator = AnnotationEditorDraftSwitch(current: prepared.source)
+        let operation = UUID()
+        automaticAttempt = attemptID(for: editor, scope: capturedScope)
+        draftSwitchID = operation
+        draftSwitchCoordinator = coordinator
+        message = nil
+        draftSwitchTask = Task { @MainActor in
+            defer {
+                if draftSwitchID == operation {
+                    draftSwitchTask = nil
+                    draftSwitchCoordinator = nil
+                    draftSwitchID = nil
+                }
+            }
+            do {
+                try await coordinator.switchEditor(using: prepared.factory) { candidate in
+                    guard draftSwitchID == operation,
+                          let restored = candidate as? any AnnotationEditorDraftPresentationSession else {
+                        throw AnnotationEditorSwitchError.cancelled
+                    }
+                    try capturedRequest.requireCurrentOwner()
+                    let presentation = restored.presentation
+                    if presentation.mode != .fullScreen && presenter?.canPresent != true {
+                        throw AnnotationEditorSwitchError.unavailable
+                    }
+                    if rememberForNote, let capturedScope {
+                        try preferences.setEditor(editor, for: capturedScope)
+                    }
+                    // Everything that can reject the handoff precedes native
+                    // admission. There is no suspension after this point.
+                    if presentation.mode == .fullScreen {
+                        guard let admitSavedPlainDraft else { throw AnnotationEditorSwitchError.unavailable }
+                        try admitSavedPlainDraft(presentation.content)
+                    } else {
+                        guard let presenter else { throw AnnotationEditorSwitchError.unavailable }
+                        try presenter.present(presentation)
+                        if presentation.mode == .window {
+                            openWindow(id: AnnotationEditorDetachedWindow.sceneID, value: presentation.id)
+                        }
+                        if let returnToReader { returnToReader() }
+                        else { dismiss() }
+                    }
+                }
+            } catch is CancellationError {
+                // The captured original input has already been unlocked by its
+                // coordinator; cancellation is not a save or a discarded draft.
+            } catch {
+                if draftSwitchID == operation {
+                    message = String(localized: "Keep editing here, or save your changes before opening this editor.",
+                                     table: "UnifiedAnnotationEditors")
+                }
+            }
+        }
+    }
+
+    private func cancelDraftSwitch() {
+        draftSwitchTask?.cancel()
+        draftSwitchCoordinator?.cancelSwitch()
+        // A cancelled provider read may drain later. Free this chooser now;
+        // the old operation ID and exact input-lock token fence its completion.
+        // Synchronous native admission keeps isSwitching true until it returns.
+        if draftSwitchCoordinator?.isSwitching != true {
+            draftSwitchTask = nil
+            draftSwitchCoordinator = nil
+            draftSwitchID = nil
         }
     }
 
