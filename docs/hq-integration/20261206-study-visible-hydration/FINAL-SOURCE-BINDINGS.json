@@ -1,0 +1,80 @@
+{
+  "source": "e03a3b904e79cc16413e48083c5f75016db8768d",
+  "base": "7e9909992589ce51a06dc3937a110fb9235f3a84",
+  "files": {
+    "Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift": {
+      "bytes": 8216,
+      "sha256": "872cad51b75241fd1aa2bd12c883206a772b72bf7b87bc0d7821226ef7aa1d22",
+      "gitBlob": "97848ff540a8ed7945fa43786b78324f35d9f879"
+    },
+    "Tests/HQ/study-layout/StudyLinkedTextVisibilityChecks.swift": {
+      "bytes": 27683,
+      "sha256": "8e9340c927881eb04ff57a21e33ee37d52924592ba51d9ce8f3917d61765f3f0",
+      "gitBlob": "301a638044c1318949b8cedfc9a7d583a141a318"
+    },
+    "Tests/HQ/study-layout/study_linked_text_visibility_checks.py": {
+      "bytes": 26990,
+      "sha256": "4881b55bb9972aa7b632a3af240fc93c69a4502c5eadba0eca38a075708d6011",
+      "gitBlob": "f006569293a89d3a044b48cf780ce3dd601df5ea"
+    }
+  },
+  "originalInputs": {
+    "Source/LibraryBackend/LibraryBackendModels.swift": {
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "gitBlob": "99449ab86273bbf6e9f128bf0f5e64f4bafd0821"
+    },
+    "Source/LibraryBackend/LibraryBackendProtocols.swift": {
+      "bytes": 9146,
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d",
+      "gitBlob": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503"
+    },
+    "Source/Sefaria/Domain/SefariaModels.swift": {
+      "bytes": 15510,
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e",
+      "gitBlob": "db3ec99fc81e6f6f1a7be24819d1d32ee06f045c"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift": {
+      "bytes": 12633,
+      "sha256": "b72f7bcf444c84c8db9ea83df141ea6ea59bc0b71d65974834d9596c521b6dc0",
+      "gitBlob": "f5fdfa518dccf0edaa0ef0903067cf28076354c7"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift": {
+      "bytes": 12693,
+      "sha256": "800c9b6acd26eeb07b602b62d009ec48355da0725c7fb5b153e0900bbbbc3848",
+      "gitBlob": "b8a36919908d6b6ae636b17d44001f6aa81bfd3a"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyColumnPlan.swift": {
+      "bytes": 3795,
+      "sha256": "dd13870ae4fa1ef4e64db2a509878948b3fc6e582eb940a4b148cf7f58317eb8",
+      "gitBlob": "b7723d4c81e0f699dc5bb0c2b2dc4b69ee25d59b"
+    },
+    "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift": {
+      "bytes": 5935,
+      "sha256": "735480077488a64d89e6bec8559e8dfc550a31a1769dccd0bb7a088418e27811",
+      "gitBlob": "e243bf5955b3c3e0a520085100ab4429195d7917"
+    },
+    "Source/Core/TextProcessing/SourceTextIdentity.swift": {
+      "bytes": 1110,
+      "sha256": "ae0806bded0f9f6ec44a697158a2744ed59ca25ae21394b502e11eeef91c47fb",
+      "gitBlob": "1fdac52a6cf28878c6491591d63ea4a5268c0e7d"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift": {
+      "bytes": 13244,
+      "sha256": "4d1d0b45f3e1edc8bc4887eb46ccd8940f74759a869eca62b316cb8d9bb61108",
+      "gitBlob": "0fb94bff8cf5075aaf7aa2638b486e78135cc0e1"
+    },
+    "docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/original-repaired01/UICompileBoundary.swift": {
+      "bytes": 2597,
+      "sha256": "5bd34c9413efbb37538a4651940fb94899607f3ac3baa359729a645762a83acf",
+      "gitBlob": "7e368c8cfbe93263a0156174576be3afcb420c3e"
+    }
+  },
+  "preparationSHA256": "461940d221403d88db7fce112c3b213da617e2fd99944cc9d2172f53cd6409af",
+  "resultSHA256": "1c0013ab9a2a108a5c2dea073135d4a79478e5da477875ee29e9ddc5e8ac2ccd",
+  "archive": {
+    "path": "VISIBILITY-RAW.tgz",
+    "bytes": 1803672,
+    "sha256": "33ee79ce11370d31389cfdb24fd24deea4f968198f1a4c0a4345d876cb1892fc"
+  }
+}
