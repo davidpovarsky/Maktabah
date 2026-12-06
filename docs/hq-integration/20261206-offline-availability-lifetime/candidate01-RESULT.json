@@ -1,0 +1,732 @@
+{
+  "scope": "Whole original offline availability controller with controlled provider returns; no provider/DB/UI/app acceptance.",
+  "sourceHEAD": "482aa198780c4c98e5e9c7eb228cb84391c6b6c0",
+  "baseline": "482aa198780c4c98e5e9c7eb228cb84391c6b6c0",
+  "compileExit": 0,
+  "productSHA256": "2033085393d3f3482d9f74707ff237f19dcedcba316033b1bba1ff1aa15c07d6",
+  "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "PASS": 17,
+  "FAIL": 0,
+  "SKIP": 0,
+  "NOT_RUN": 0,
+  "binarySHA256": "7ec651bf7ffde9fa4d10a51728409af48a2dffec26305766f400fcab68695b80",
+  "runExit": 0,
+  "runtime": {
+    "assertions": 183,
+    "cases": [
+      {
+        "assertions": 10,
+        "case": "current_embedded_installed_snapshot",
+        "coordinatorBackend": "sefariaEmbedded",
+        "coordinatorGeneration": 101,
+        "events": [
+          "sefariaEmbedded"
+        ],
+        "expectedBackend": "sefariaEmbedded",
+        "expectedEvents": 1,
+        "expectedKeys": [
+          "A"
+        ],
+        "failures": [],
+        "otherProvider": {
+          "calls": 0,
+          "held": 0,
+          "returnedCancellation": {}
+        },
+        "provider": {
+          "calls": 1,
+          "held": 0,
+          "returnedCancellation": {
+            "0": false
+          }
+        },
+        "state": {
+          "backend": "sefariaEmbedded",
+          "installedA": true,
+          "installedB": false,
+          "installedC": false,
+          "keys": [
+            "A"
+          ],
+          "supports": true
+        },
+        "status": "PASS"
+      },
+      {
+        "assertions": 10,
+        "case": "current_legacy_installed_snapshot",
+        "coordinatorBackend": "sefaria",
+        "coordinatorGeneration": 102,
+        "events": [
+          "sefaria"
+        ],
+        "expectedBackend": "sefaria",
+        "expectedEvents": 1,
+        "expectedKeys": [
+          "A"
+        ],
+        "failures": [],
+        "otherProvider": {
+          "calls": 0,
+          "held": 0,
+          "returnedCancellation": {}
+        },
+        "provider": {
+          "calls": 1,
+          "held": 0,
+          "returnedCancellation": {
+            "0": false
+          }
+        },
+        "state": {
+          "backend": "sefaria",
+          "installedA": true,
+          "installedB": false,
+          "installedC": false,
+          "keys": [
+            "A"
+          ],
+          "supports": true
+        },
+        "status": "PASS"
+      },
+      {
+        "assertions": 10,
+        "case": "unsupported_native_provider_remains_explicit",
+        "coordinatorBackend": "otzaria",
+        "coordinatorGeneration": 103,
+        "events": [
+          "otzaria"
+        ],
+        "expectedBackend": "otzaria",
+        "expectedEvents": 1,
+        "expectedKeys": [],
+        "failures": [],
+        "otherProvider": {
+          "calls": 0,
+          "held": 0,
+          "returnedCancellation": {}
+        },
+        "provider": {
+          "calls": 0,
+          "held": 0,
+          "returnedCancellation": {}
+        },
+        "state": {
+          "backend": "otzaria",
+          "installedA": false,
+          "installedB": false,
+          "installedC": false,
+          "keys": [],
+          "supports": false
+        },
+        "status": "PASS"
+      },
+      {
+        "acceptedNewer": {
+          "backend": "sefariaEmbedded",
+          "installedA": false,
+          "installedB": true,
+          "installedC": false,
+          "keys": [
+            "B"
+          ],
+          "supports": true
+        },
+        "assertions": 11,
+        "case": "newer_direct_embedded_refresh_survives_old_reply",
+        "coordinatorBackend": "sefariaEmbedded",
+        "coordinatorGeneration": 104,
+        "events": [
+          "sefariaEmbedded"
+        ],
+        "expectedBackend": "sefariaEmbedded",
+        "expectedEvents": 1,
+        "expectedKeys": [
+          "B"
+        ],
+        "failures": [],
+        "otherProvider": {
+          "calls": 0,
+          "held": 0,
+          "returnedCancellation": {}
+        },
+        "provider": {
+          "calls": 2,
+          "held": 0,
+          "returnedCancellation": {
+            "0": false,
+            "1": false
+          }
+        },
+        "state": {
+          "backend": "sefariaEmbedded",
+          "installedA": false,
+          "installedB": true,
+          "installedC": false,
+          "keys": [
+            "B"
+          ],
+          "supports": true
+        },
+        "status": "PASS"
+      },
+      {
+        "acceptedNewer": {
+          "backend": "sefaria",
+          "installedA": false,
+          "installedB": true,
+          "installedC": false,
+          "keys": [
+            "B"
+          ],
+          "supports": true
+        },
+        "assertions": 11,
+        "case": "newer_direct_legacy_refresh_survives_old_reply",
+        "coordinatorBackend": "sefaria",
+        "coordinatorGeneration": 105,
+        "events": [
+          "sefaria"
+        ],
+        "expectedBackend": "sefaria",
+        "expectedEvents": 1,
+        "expectedKeys": [
+          "B"
+        ],
+        "failures": [],
+        "otherProvider": {
+          "calls": 0,
+          "held": 0,
+          "returnedCancellation": {}
+        },
+        "provider": {
+          "calls": 2,
+          "held": 0,
+          "returnedCancellation": {
+            "0": false,
+            "1": false
+          }
+        },
+        "state": {
+          "backend": "sefaria",
+          "installedA": false,
+          "installedB": true,
+          "installedC": false,
+          "keys": [
+            "B"
+          ],
+          "supports": true
+        },
+        "status": "PASS"
+      },
+      {
+        "acceptedNewer": {
+          "backend": "sefariaEmbedded",
+          "installedA": false,
+          "installedB": true,
+          "installedC": false,
+          "keys": [
+            "B"
+          ],
+          "supports": true
+        },
+        "assertions": 11,
+        "case": "scheduled_refresh_survives_unowned_direct_reply",
+        "coordinatorBackend": "sefariaEmbedded",
+        "coordinatorGeneration": 106,
+        "events": [
+          "sefariaEmbedded"
+        ],
+        "expectedBackend": "sefariaEmbedded",
+        "expectedEvents": 1,
+        "expectedKeys": [
+          "B"
+        ],
+        "failures": [],
+        "otherProvider": {
+          "calls": 0,
+          "held": 0,
+          "returnedCancellation": {}
+        },
+        "provider": {
+          "calls": 2,
+          "held": 0,
+          "returnedCancellation": {
+            "0": false,
+            "1": false
+          }
+        },
+        "state": {
+          "backend": "sefariaEmbedded",
+          "installedA": false,
+          "installedB": true,
+          "installedC": false,
+          "keys": [
+            "B"
+          ],
+          "supports": true
+        },
+        "status": "PASS"
+      },
+      {
+        "acceptedNewer": {
+          "backend": "sefariaEmbedded",
+          "installedA": false,
+          "installedB": true,
+          "installedC": false,
+          "keys": [
+            "B"
+          ],
+          "supports": true
+        },
+        "assertions": 12,
+        "case": "direct_refresh_cancels_scheduled_predecessor",
+        "coordinatorBackend": "sefariaEmbedded",
+        "coordinatorGeneration": 107,
+        "events": [
+          "sefariaEmbedded"
+        ],
+        "expectedBackend": "sefariaEmbedded",
+        "expectedEvents": 1,
+        "expectedKeys": [
+          "B"
+        ],
+        "failures": [],
+        "otherProvider": {
+          "calls": 0,
+          "held": 0,
+          "returnedCancellation": {}
+        },
+        "provider": {
+          "calls": 2,
+          "held": 0,
+          "returnedCancellation": {
+            "0": true,
+            "1": false
+          }
+        },
+        "state": {
+          "backend": "sefariaEmbedded",
+          "installedA": false,
+          "installedB": true,
+          "installedC": false,
+          "keys": [
+            "B"
+          ],
+          "supports": true
+        },
+        "status": "PASS"
+      },
+      {
+        "acceptedNewer": {
+          "backend": "sefariaEmbedded",
+          "installedA": false,
+          "installedB": false,
+          "installedC": true,
+          "keys": [
+            "C"
+          ],
+          "supports": true
+        },
+        "assertions": 13,
+        "case": "retired_cleanup_preserves_live_successor_and_next_cancellation",
+        "coordinatorBackend": "sefariaEmbedded",
+        "coordinatorGeneration": 108,
+        "events": [
+          "sefariaEmbedded"
+        ],
+        "expectedBackend": "sefariaEmbedded",
+        "expectedEvents": 1,
+        "expectedKeys": [
+          "C"
+        ],
+        "failures": [],
+        "middleTaskCancelled": true,
+        "otherProvider": {
+          "calls": 0,
+          "held": 0,
+          "returnedCancellation": {}
+        },
+        "ownerRetainedAfterOldCompletion": true,
+        "provider": {
+          "calls": 3,
+          "held": 0,
+          "returnedCancellation": {
+            "0": true,
+            "1": true,
+            "2": false
+          }
+        },
+        "state": {
+          "backend": "sefariaEmbedded",
+          "installedA": false,
+          "installedB": false,
+          "installedC": true,
+          "keys": [
+            "C"
+          ],
+          "supports": true
+        },
+        "status": "PASS"
+      },
+      {
+        "assertions": 10,
+        "case": "cancelled_direct_request_does_not_publish",
+        "coordinatorBackend": "sefariaEmbedded",
+        "coordinatorGeneration": 109,
+        "events": [],
+        "expectedBackend": "nil",
+        "expectedEvents": 0,
+        "expectedKeys": [],
+        "failures": [],
+        "otherProvider": {
+          "calls": 0,
+          "held": 0,
+          "returnedCancellation": {}
+        },
+        "provider": {
+          "calls": 1,
+          "held": 0,
+          "returnedCancellation": {
+            "0": true
+          }
+        },
+        "state": {
+          "installedA": false,
+          "installedB": false,
+          "installedC": false,
+          "keys": [],
+          "supports": false
+        },
+        "status": "PASS"
+      },
+      {
+        "assertions": 10,
+        "case": "different_backend_reply_is_refused",
+        "coordinatorBackend": "sefaria",
+        "coordinatorGeneration": 111,
+        "events": [],
+        "expectedBackend": "nil",
+        "expectedEvents": 0,
+        "expectedKeys": [],
+        "failures": [],
+        "otherProvider": {
+          "calls": 0,
+          "held": 0,
+          "returnedCancellation": {}
+        },
+        "provider": {
+          "calls": 1,
+          "held": 0,
+          "returnedCancellation": {
+            "0": false
+          }
+        },
+        "state": {
+          "installedA": false,
+          "installedB": false,
+          "installedC": false,
+          "keys": [],
+          "supports": false
+        },
+        "status": "PASS"
+      },
+      {
+        "assertions": 10,
+        "case": "same_backend_new_resource_generation_refuses_old_reply",
+        "coordinatorBackend": "sefariaEmbedded",
+        "coordinatorGeneration": 113,
+        "events": [],
+        "expectedBackend": "nil",
+        "expectedEvents": 0,
+        "expectedKeys": [],
+        "failures": [],
+        "otherProvider": {
+          "calls": 0,
+          "held": 0,
+          "returnedCancellation": {}
+        },
+        "provider": {
+          "calls": 1,
+          "held": 0,
+          "returnedCancellation": {
+            "0": false
+          }
+        },
+        "state": {
+          "installedA": false,
+          "installedB": false,
+          "installedC": false,
+          "keys": [],
+          "supports": false
+        },
+        "status": "PASS"
+      },
+      {
+        "assertions": 10,
+        "case": "backend_aba_refuses_old_generation_reply",
+        "coordinatorBackend": "sefariaEmbedded",
+        "coordinatorGeneration": 117,
+        "events": [],
+        "expectedBackend": "nil",
+        "expectedEvents": 0,
+        "expectedKeys": [],
+        "failures": [],
+        "otherProvider": {
+          "calls": 0,
+          "held": 0,
+          "returnedCancellation": {}
+        },
+        "provider": {
+          "calls": 1,
+          "held": 0,
+          "returnedCancellation": {
+            "0": false
+          }
+        },
+        "state": {
+          "installedA": false,
+          "installedB": false,
+          "installedC": false,
+          "keys": [],
+          "supports": false
+        },
+        "status": "PASS"
+      },
+      {
+        "acceptedNewer": {
+          "backend": "sefaria",
+          "installedA": false,
+          "installedB": true,
+          "installedC": false,
+          "keys": [
+            "B"
+          ],
+          "supports": true
+        },
+        "assertions": 11,
+        "case": "backend_reset_keeps_new_backend_snapshot",
+        "coordinatorBackend": "sefaria",
+        "coordinatorGeneration": 119,
+        "events": [
+          "sefaria"
+        ],
+        "expectedBackend": "sefaria",
+        "expectedEvents": 1,
+        "expectedKeys": [
+          "B"
+        ],
+        "failures": [],
+        "otherProvider": {
+          "calls": 1,
+          "held": 0,
+          "returnedCancellation": {
+            "0": false
+          }
+        },
+        "provider": {
+          "calls": 1,
+          "held": 0,
+          "returnedCancellation": {
+            "0": false
+          }
+        },
+        "state": {
+          "backend": "sefaria",
+          "installedA": false,
+          "installedB": true,
+          "installedC": false,
+          "keys": [
+            "B"
+          ],
+          "supports": true
+        },
+        "status": "PASS"
+      },
+      {
+        "acceptedNewer": {
+          "backend": "sefariaEmbedded",
+          "installedA": false,
+          "installedB": false,
+          "installedC": true,
+          "keys": [
+            "C"
+          ],
+          "supports": true
+        },
+        "assertions": 11,
+        "case": "backend_reset_aba_keeps_latest_snapshot",
+        "coordinatorBackend": "sefariaEmbedded",
+        "coordinatorGeneration": 122,
+        "events": [
+          "sefaria",
+          "sefariaEmbedded"
+        ],
+        "expectedBackend": "sefariaEmbedded",
+        "expectedEvents": 2,
+        "expectedKeys": [
+          "C"
+        ],
+        "failures": [],
+        "otherProvider": {
+          "calls": 1,
+          "held": 0,
+          "returnedCancellation": {
+            "0": false
+          }
+        },
+        "provider": {
+          "calls": 2,
+          "held": 0,
+          "returnedCancellation": {
+            "0": false,
+            "1": false
+          }
+        },
+        "state": {
+          "backend": "sefariaEmbedded",
+          "installedA": false,
+          "installedB": false,
+          "installedC": true,
+          "keys": [
+            "C"
+          ],
+          "supports": true
+        },
+        "status": "PASS"
+      },
+      {
+        "assertions": 11,
+        "case": "valid_empty_refresh_clears_previous_keys",
+        "coordinatorBackend": "sefariaEmbedded",
+        "coordinatorGeneration": 123,
+        "events": [
+          "sefariaEmbedded",
+          "sefariaEmbedded"
+        ],
+        "expectedBackend": "sefariaEmbedded",
+        "expectedEvents": 2,
+        "expectedKeys": [],
+        "failures": [],
+        "otherProvider": {
+          "calls": 0,
+          "held": 0,
+          "returnedCancellation": {}
+        },
+        "provider": {
+          "calls": 2,
+          "held": 0,
+          "returnedCancellation": {
+            "0": false,
+            "1": false
+          }
+        },
+        "state": {
+          "backend": "sefariaEmbedded",
+          "installedA": false,
+          "installedB": false,
+          "installedC": false,
+          "keys": [],
+          "supports": true
+        },
+        "status": "PASS"
+      },
+      {
+        "assertions": 10,
+        "case": "current_scheduled_refresh_releases_owner",
+        "coordinatorBackend": "sefariaEmbedded",
+        "coordinatorGeneration": 124,
+        "events": [
+          "sefariaEmbedded"
+        ],
+        "expectedBackend": "sefariaEmbedded",
+        "expectedEvents": 1,
+        "expectedKeys": [
+          "A"
+        ],
+        "failures": [],
+        "otherProvider": {
+          "calls": 0,
+          "held": 0,
+          "returnedCancellation": {}
+        },
+        "provider": {
+          "calls": 1,
+          "held": 0,
+          "returnedCancellation": {
+            "0": false
+          }
+        },
+        "state": {
+          "backend": "sefariaEmbedded",
+          "installedA": true,
+          "installedB": false,
+          "installedC": false,
+          "keys": [
+            "A"
+          ],
+          "supports": true
+        },
+        "status": "PASS"
+      },
+      {
+        "acceptedNewer": {
+          "backend": "sefariaEmbedded",
+          "installedA": false,
+          "installedB": true,
+          "installedC": false,
+          "keys": [
+            "B"
+          ],
+          "supports": true
+        },
+        "assertions": 12,
+        "case": "newer_scheduled_refresh_survives_cancelled_predecessor",
+        "coordinatorBackend": "sefariaEmbedded",
+        "coordinatorGeneration": 125,
+        "events": [
+          "sefariaEmbedded"
+        ],
+        "expectedBackend": "sefariaEmbedded",
+        "expectedEvents": 1,
+        "expectedKeys": [
+          "B"
+        ],
+        "failures": [],
+        "otherProvider": {
+          "calls": 0,
+          "held": 0,
+          "returnedCancellation": {}
+        },
+        "provider": {
+          "calls": 2,
+          "held": 0,
+          "returnedCancellation": {
+            "0": true,
+            "1": false
+          }
+        },
+        "state": {
+          "backend": "sefariaEmbedded",
+          "installedA": false,
+          "installedB": true,
+          "installedC": false,
+          "keys": [
+            "B"
+          ],
+          "supports": true
+        },
+        "status": "PASS"
+      }
+    ],
+    "FAIL": 0,
+    "NOT_RUN": 0,
+    "PASS": 17,
+    "ProviderDatabaseUIOrAppAcceptance": false,
+    "scope": "Whole original offline availability controller, NSLock snapshot and NotificationCenter with controlled original-protocol await returns",
+    "SKIP": 0
+  },
+  "elapsedSeconds": 3.076303084002575,
+  "exitCode": 0
+}

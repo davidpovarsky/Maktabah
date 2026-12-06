@@ -1,0 +1,635 @@
+{
+  "path": "RAW.tar.gz",
+  "bytes": 761769,
+  "sha256": "5e076ca155dd3bfa5ea6b70b40c7d7ed0323189cae51bdba627b286136ecd91a",
+  "members": 125,
+  "exactReadback": true,
+  "files": [
+    {
+      "name": "preparation/ADMISSION.json",
+      "bytes": 767,
+      "sha256": "3627daf2f2855d64b0180b229b9a5e43baca88583d3d39407fa9ced5cd80683d"
+    },
+    {
+      "name": "preparation/CLOSED-LEASE.json",
+      "bytes": 890,
+      "sha256": "05d71f05a57c31de42e443db40b3b28f1412d7aea9c307b7dd95e66363c44e2f"
+    },
+    {
+      "name": "preparation/COMMANDS.json",
+      "bytes": 1412,
+      "sha256": "c28111ef1a584bb89130e1bf355e93448661ca5958b4098246662ef2c85651c2"
+    },
+    {
+      "name": "preparation/RESULT.json",
+      "bytes": 4289,
+      "sha256": "c090608b70779fffdad0a0bf2d224d9d4d67b05a1a1a725972e8b093139ba563"
+    },
+    {
+      "name": "preparation/checkout.stderr",
+      "bytes": 82,
+      "sha256": "dc1dfa7dbf8035c797ba4fe554a75548ec8af21450499dea9008d76f60d3e757"
+    },
+    {
+      "name": "preparation/checkout.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/fetch.stderr",
+      "bytes": 123,
+      "sha256": "ff90ccb591b1a25a08eed61929e278c918f92991c9077f779dc79b7dabe8d7c8"
+    },
+    {
+      "name": "preparation/fetch.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/filter.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/filter.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/head.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/head.stdout",
+      "bytes": 41,
+      "sha256": "f3fd7d790e88cdf7ecdde5ac7bd00b442c6ff0d97eb0ca14ed690845d925a901"
+    },
+    {
+      "name": "preparation/init.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/init.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/origin.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/origin.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/promisor.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/promisor.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/sparse-init.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/sparse-init.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/sparse-set.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/sparse-set.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/status.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/status.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/supervisor.py",
+      "bytes": 4842,
+      "sha256": "2adf73f5e22b6610acfc2610284fd2e4d42a1f480819c576f1f554ee4821476a"
+    },
+    {
+      "name": "baseline01/COMMAND.json",
+      "bytes": 977,
+      "sha256": "8d31020ed14dae9411b6c124c95bca49fa2b83bceb5ca940d1c0319b03db5e57"
+    },
+    {
+      "name": "baseline01/INPUTS.json",
+      "bytes": 6952,
+      "sha256": "3a23a44238f8cbfe2491d4c649ba269d742e1633ea23da84240ff846ecd3c651"
+    },
+    {
+      "name": "baseline01/RESULT.json",
+      "bytes": 587,
+      "sha256": "141c393c910314435e4842f9d766f4f9eb029ac34c72fff050e84a2f9e4a3186"
+    },
+    {
+      "name": "baseline01/compile.stderr",
+      "bytes": 1233,
+      "sha256": "322c8f7bf415a85c337d84ec5946a4d72e281b4499f13312d6a851249445c3fa"
+    },
+    {
+      "name": "baseline01/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "baseline01/driver.py",
+      "bytes": 10505,
+      "sha256": "0c164f5d3c1dbcc0409acc0fbe406f4875b0b2b735760604584f12f8de21549a"
+    },
+    {
+      "name": "baseline01/original-inputs/BackendCoordinator.swift",
+      "bytes": 39930,
+      "sha256": "1edb32c791991cf8756a16bbc2876f01a96e6aa680bbef3d09d04bf3c4065250"
+    },
+    {
+      "name": "baseline01/original-inputs/BulkActionLibrary.swift",
+      "bytes": 8147,
+      "sha256": "64fe6cb31e6868efd42d86efb29c71affbe72e4442c83cabec3e66f934c8f952"
+    },
+    {
+      "name": "baseline01/original-inputs/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "name": "baseline01/original-inputs/LibraryBackendProtocols.swift",
+      "bytes": 9146,
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+    },
+    {
+      "name": "baseline01/original-inputs/LibraryOfflineAvailabilityController.swift",
+      "bytes": 3448,
+      "sha256": "a72820e02a483addaf982009824603661b5abb3a680a927fb448506fa1f4f8f0"
+    },
+    {
+      "name": "baseline01/original-inputs/LibraryViewModel.swift",
+      "bytes": 11914,
+      "sha256": "70a31e00e7d9b6a37fb6fd64ed58f6588d4d4eed04834f9b465b06593e937560"
+    },
+    {
+      "name": "baseline01/original-inputs/ObserversLibrary.swift",
+      "bytes": 3614,
+      "sha256": "ae79ca191e498df036717dc318b1dc62a168c9edc1abac78957d75446dc60b2c"
+    },
+    {
+      "name": "baseline01/original-inputs/OfflineLibraryManagementView.swift",
+      "bytes": 6121,
+      "sha256": "4f3263f18091b82f2be1b261fe6a8b6750c1e19d4e303f6452ddf91516f91cea"
+    },
+    {
+      "name": "baseline01/original-inputs/SefariaEmbeddedDownloadAdapter.swift",
+      "bytes": 10672,
+      "sha256": "65f4cde45819405e5e69644ac40c2d4772894d6a3784875f504c0ac17d6f484e"
+    },
+    {
+      "name": "baseline01/original-inputs/SefariaPackageManager.swift",
+      "bytes": 18271,
+      "sha256": "4a38e9a674add3e9f56735cbe6d8477a801246a4fcf3faa22276ff7f0b0f74e5"
+    },
+    {
+      "name": "baseline01/sources/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "name": "baseline01/sources/LibraryOfflineAvailabilityLifetimeControls.swift",
+      "bytes": 12268,
+      "sha256": "9df8771832e345ee2268a4ea3ea764c6cf2b74f4107e7ef51797c02d2c490e41"
+    },
+    {
+      "name": "baseline01/sources/OfflineAvailabilityBoundaries.swift",
+      "bytes": 5258,
+      "sha256": "83d379bdad11ce0c1f9a591b3307e18e46f4bb7232053c598416df65838fa9e6"
+    },
+    {
+      "name": "baseline01/sources/OriginalLibraryOfflineAvailabilityController.swift",
+      "bytes": 4478,
+      "sha256": "425982e7add9d5fc598f7041dfc159646546528047e1e07838f565bb875acbbd"
+    },
+    {
+      "name": "baseline01/swift-version.txt",
+      "bytes": 128,
+      "sha256": "1b207d5b85484205225f907ee34c5c63fcf5ba15260fad7ceb129191841e9908"
+    },
+    {
+      "name": "baseline01-supervisor/ADMISSION.json",
+      "bytes": 1576,
+      "sha256": "beb39d6fc2f153523388ba6b4b2786cfc0e93658f2bea5ea81592d562bba5f7c"
+    },
+    {
+      "name": "baseline01-supervisor/CLOSED-LEASE.json",
+      "bytes": 917,
+      "sha256": "71f1cc21496a21427d7bc44c660df899f61de630a6e82e3e93e7c809f9ecf1eb"
+    },
+    {
+      "name": "baseline01-supervisor/COMMAND.json",
+      "bytes": 607,
+      "sha256": "8ffafe110f55353740bf3c70d2c721d90662dbbb65824166763f581352f9d616"
+    },
+    {
+      "name": "baseline01-supervisor/RESULT.json",
+      "bytes": 874,
+      "sha256": "a87216e1bf646a6d0f4f824bcf5cab08236089193f0911d180aa92d0406f55c1"
+    },
+    {
+      "name": "baseline01-supervisor/TEST-PREPARATION-STATUS.txt",
+      "bytes": 201,
+      "sha256": "226350c2b8244cc9e446f2622f80f275e8cd8adbb341ceef2fae19bb2a68a18a"
+    },
+    {
+      "name": "baseline01-supervisor/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "baseline01-supervisor/stdout",
+      "bytes": 109,
+      "sha256": "efff2e91716994ad6cb7a012f3bb17f331cb9e93f6810c586210d881a9538607"
+    },
+    {
+      "name": "baseline01-supervisor/supervisor.py",
+      "bytes": 32727,
+      "sha256": "2368dfa7e44ea47772ac4fb99897a4903485ca14706ddbb33c33d1a13c1c9a9a"
+    },
+    {
+      "name": "baseline02/COMMAND.json",
+      "bytes": 977,
+      "sha256": "eab38dadce3fc13066143955cb3753ca1d5b4081132d94a381925c467d995587"
+    },
+    {
+      "name": "baseline02/INPUTS.json",
+      "bytes": 7236,
+      "sha256": "b9af663391a602ab58dd7f4132ba16b680a576f77398b2a1706e2bb94826a967"
+    },
+    {
+      "name": "baseline02/RESULT.json",
+      "bytes": 21235,
+      "sha256": "5d76e934cc2f30fd7275da86acad7dbddd9a09ddabd15c2098aa96f8305f4625"
+    },
+    {
+      "name": "baseline02/compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "baseline02/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "baseline02/controls",
+      "bytes": 1143224,
+      "sha256": "8beb884f533836dde4e88e19a9ac9fcd9522d1b5a37652458fab5f9f3ee97094"
+    },
+    {
+      "name": "baseline02/driver.py",
+      "bytes": 10817,
+      "sha256": "1496cb07c66653b4b418afbdfae3f46ab0024aff1956ec6ffdc8fa29685cf143"
+    },
+    {
+      "name": "baseline02/original-inputs/BackendCoordinator.swift",
+      "bytes": 39930,
+      "sha256": "1edb32c791991cf8756a16bbc2876f01a96e6aa680bbef3d09d04bf3c4065250"
+    },
+    {
+      "name": "baseline02/original-inputs/BulkActionLibrary.swift",
+      "bytes": 8147,
+      "sha256": "64fe6cb31e6868efd42d86efb29c71affbe72e4442c83cabec3e66f934c8f952"
+    },
+    {
+      "name": "baseline02/original-inputs/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "name": "baseline02/original-inputs/LibraryBackendProtocols.swift",
+      "bytes": 9146,
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+    },
+    {
+      "name": "baseline02/original-inputs/LibraryOfflineAvailabilityController.swift",
+      "bytes": 3448,
+      "sha256": "a72820e02a483addaf982009824603661b5abb3a680a927fb448506fa1f4f8f0"
+    },
+    {
+      "name": "baseline02/original-inputs/LibraryViewModel.swift",
+      "bytes": 11914,
+      "sha256": "70a31e00e7d9b6a37fb6fd64ed58f6588d4d4eed04834f9b465b06593e937560"
+    },
+    {
+      "name": "baseline02/original-inputs/ObserversLibrary.swift",
+      "bytes": 3614,
+      "sha256": "ae79ca191e498df036717dc318b1dc62a168c9edc1abac78957d75446dc60b2c"
+    },
+    {
+      "name": "baseline02/original-inputs/OfflineLibraryManagementView.swift",
+      "bytes": 6121,
+      "sha256": "4f3263f18091b82f2be1b261fe6a8b6750c1e19d4e303f6452ddf91516f91cea"
+    },
+    {
+      "name": "baseline02/original-inputs/SefariaEmbeddedDownloadAdapter.swift",
+      "bytes": 10672,
+      "sha256": "65f4cde45819405e5e69644ac40c2d4772894d6a3784875f504c0ac17d6f484e"
+    },
+    {
+      "name": "baseline02/original-inputs/SefariaPackageManager.swift",
+      "bytes": 18271,
+      "sha256": "4a38e9a674add3e9f56735cbe6d8477a801246a4fcf3faa22276ff7f0b0f74e5"
+    },
+    {
+      "name": "baseline02/run.stderr",
+      "bytes": 928,
+      "sha256": "4cdb4bf8548cfb965ab675f8502699b3035a5611c4013ac0074c0eab1033f32f"
+    },
+    {
+      "name": "baseline02/run.stdout",
+      "bytes": 12259,
+      "sha256": "d61cacdf3d312555bb8ce0962de6770a26b26da39a40b0ffa6a5d8fc70a105a2"
+    },
+    {
+      "name": "baseline02/sources/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "name": "baseline02/sources/LibraryOfflineAvailabilityLifetimeControls.swift",
+      "bytes": 12268,
+      "sha256": "9df8771832e345ee2268a4ea3ea764c6cf2b74f4107e7ef51797c02d2c490e41"
+    },
+    {
+      "name": "baseline02/sources/OfflineAvailabilityBoundaries.swift",
+      "bytes": 5506,
+      "sha256": "f51c4ac2e8d91efd7818e151d131d63084fac1539c957a2434a08ce00d39aec8"
+    },
+    {
+      "name": "baseline02/sources/OriginalLibraryOfflineAvailabilityController.swift",
+      "bytes": 4478,
+      "sha256": "425982e7add9d5fc598f7041dfc159646546528047e1e07838f565bb875acbbd"
+    },
+    {
+      "name": "baseline02/swift-version.txt",
+      "bytes": 128,
+      "sha256": "1b207d5b85484205225f907ee34c5c63fcf5ba15260fad7ceb129191841e9908"
+    },
+    {
+      "name": "baseline02-supervisor/ADMISSION.json",
+      "bytes": 1576,
+      "sha256": "5ac93eb575586bab3bc1520e6b367979a5ae2394b3395ebfe44d904b45844be0"
+    },
+    {
+      "name": "baseline02-supervisor/CLOSED-LEASE.json",
+      "bytes": 917,
+      "sha256": "b02e0acf5c17e4d56e0db28cd51db17c53f86c122d5ac6fe179e22233d6d79c7"
+    },
+    {
+      "name": "baseline02-supervisor/COMMAND.json",
+      "bytes": 607,
+      "sha256": "42442ffae814b92e8c09978279d81f54199b4fd8558fc3f446e8a23f0fcfa171"
+    },
+    {
+      "name": "baseline02-supervisor/FIXTURE-CORRECTION.json",
+      "bytes": 392,
+      "sha256": "59de6fc03e3bf5a196779b9160ab38fc0603b7cc1a29f0a104edf7b3847a842b"
+    },
+    {
+      "name": "baseline02-supervisor/RESULT.json",
+      "bytes": 23076,
+      "sha256": "8f30f1896ac0a0abc41e82de513ca49a3ef9452d5c9639709106bf321ddf6e1a"
+    },
+    {
+      "name": "baseline02-supervisor/TEST-PREPARATION-STATUS.txt",
+      "bytes": 201,
+      "sha256": "226350c2b8244cc9e446f2622f80f275e8cd8adbb341ceef2fae19bb2a68a18a"
+    },
+    {
+      "name": "baseline02-supervisor/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "baseline02-supervisor/stdout",
+      "bytes": 107,
+      "sha256": "53cdb76b644b3f11d3c2b4bd833a6fd0b8f079c7ceee47ddf17bd9e06ef45c10"
+    },
+    {
+      "name": "baseline02-supervisor/supervisor.py",
+      "bytes": 35994,
+      "sha256": "72250fa38fbb6834d1400a4534b29a79e7a2d75dcde53ad6a4f56557c534e750"
+    },
+    {
+      "name": "candidate01/COMMAND.json",
+      "bytes": 982,
+      "sha256": "f1c1bfaaad0e66d3d4759557f4cde46b9f6c42cfc0a261dff2f6c91210d7836a"
+    },
+    {
+      "name": "candidate01/INPUTS.json",
+      "bytes": 7237,
+      "sha256": "995bb7a23b0f68e91d6629efa9082a1c2def782fde3cab1401ae8527039b485c"
+    },
+    {
+      "name": "candidate01/RESULT.json",
+      "bytes": 18386,
+      "sha256": "6f7fce0a1731bb61cc3363636688d55e6b161d984844572605381aac318098c9"
+    },
+    {
+      "name": "candidate01/compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "candidate01/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "candidate01/controls",
+      "bytes": 1143912,
+      "sha256": "7ec651bf7ffde9fa4d10a51728409af48a2dffec26305766f400fcab68695b80"
+    },
+    {
+      "name": "candidate01/driver.py",
+      "bytes": 10817,
+      "sha256": "1496cb07c66653b4b418afbdfae3f46ab0024aff1956ec6ffdc8fa29685cf143"
+    },
+    {
+      "name": "candidate01/original-inputs/BackendCoordinator.swift",
+      "bytes": 39930,
+      "sha256": "1edb32c791991cf8756a16bbc2876f01a96e6aa680bbef3d09d04bf3c4065250"
+    },
+    {
+      "name": "candidate01/original-inputs/BulkActionLibrary.swift",
+      "bytes": 8147,
+      "sha256": "64fe6cb31e6868efd42d86efb29c71affbe72e4442c83cabec3e66f934c8f952"
+    },
+    {
+      "name": "candidate01/original-inputs/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "name": "candidate01/original-inputs/LibraryBackendProtocols.swift",
+      "bytes": 9146,
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+    },
+    {
+      "name": "candidate01/original-inputs/LibraryOfflineAvailabilityController.swift",
+      "bytes": 4065,
+      "sha256": "2033085393d3f3482d9f74707ff237f19dcedcba316033b1bba1ff1aa15c07d6"
+    },
+    {
+      "name": "candidate01/original-inputs/LibraryViewModel.swift",
+      "bytes": 11914,
+      "sha256": "70a31e00e7d9b6a37fb6fd64ed58f6588d4d4eed04834f9b465b06593e937560"
+    },
+    {
+      "name": "candidate01/original-inputs/ObserversLibrary.swift",
+      "bytes": 3614,
+      "sha256": "ae79ca191e498df036717dc318b1dc62a168c9edc1abac78957d75446dc60b2c"
+    },
+    {
+      "name": "candidate01/original-inputs/OfflineLibraryManagementView.swift",
+      "bytes": 6121,
+      "sha256": "4f3263f18091b82f2be1b261fe6a8b6750c1e19d4e303f6452ddf91516f91cea"
+    },
+    {
+      "name": "candidate01/original-inputs/SefariaEmbeddedDownloadAdapter.swift",
+      "bytes": 10672,
+      "sha256": "65f4cde45819405e5e69644ac40c2d4772894d6a3784875f504c0ac17d6f484e"
+    },
+    {
+      "name": "candidate01/original-inputs/SefariaPackageManager.swift",
+      "bytes": 18271,
+      "sha256": "4a38e9a674add3e9f56735cbe6d8477a801246a4fcf3faa22276ff7f0b0f74e5"
+    },
+    {
+      "name": "candidate01/run.stderr",
+      "bytes": 928,
+      "sha256": "4cdb4bf8548cfb965ab675f8502699b3035a5611c4013ac0074c0eab1033f32f"
+    },
+    {
+      "name": "candidate01/run.stdout",
+      "bytes": 10039,
+      "sha256": "df57b6bf5d8154bee5e59fd6fe104886f71b4b72435b4454887402ee75376437"
+    },
+    {
+      "name": "candidate01/sources/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "name": "candidate01/sources/LibraryOfflineAvailabilityLifetimeControls.swift",
+      "bytes": 12268,
+      "sha256": "9df8771832e345ee2268a4ea3ea764c6cf2b74f4107e7ef51797c02d2c490e41"
+    },
+    {
+      "name": "candidate01/sources/OfflineAvailabilityBoundaries.swift",
+      "bytes": 5506,
+      "sha256": "f51c4ac2e8d91efd7818e151d131d63084fac1539c957a2434a08ce00d39aec8"
+    },
+    {
+      "name": "candidate01/sources/OriginalLibraryOfflineAvailabilityController.swift",
+      "bytes": 5095,
+      "sha256": "8ce403716d187e5b78a2f5b16b3478a089c1d4708423db30f5a32ba79d5544fa"
+    },
+    {
+      "name": "candidate01/swift-version.txt",
+      "bytes": 128,
+      "sha256": "1b207d5b85484205225f907ee34c5c63fcf5ba15260fad7ceb129191841e9908"
+    },
+    {
+      "name": "candidate01-supervisor/ADMISSION.json",
+      "bytes": 1577,
+      "sha256": "091f7f156aed976c22b6c717ad1ef4b7c5e5be97c542a4da837f0ce0bddb31a9"
+    },
+    {
+      "name": "candidate01-supervisor/CLOSED-LEASE.json",
+      "bytes": 919,
+      "sha256": "19f1216d7d1b74b4a65fa3141570a496e6fc9f9ae4b5e7357b3c18b5f800e5a0"
+    },
+    {
+      "name": "candidate01-supervisor/COMMAND.json",
+      "bytes": 608,
+      "sha256": "2b64aa593d35a520458ac77380d2acc7dc34d231bc2850951b605136c6ed9c18"
+    },
+    {
+      "name": "candidate01-supervisor/RESULT.json",
+      "bytes": 20111,
+      "sha256": "ed8082409f153dfdc3e7dea57c4bcf4a1b0da0b84570eb67a7c55dbcfd0928f7"
+    },
+    {
+      "name": "candidate01-supervisor/TEST-PREPARATION-STATUS.txt",
+      "bytes": 269,
+      "sha256": "6163993643545ce5fdb5ec746186fb8c56ba3af295dada21783497ddd38d0889"
+    },
+    {
+      "name": "candidate01-supervisor/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "candidate01-supervisor/stdout",
+      "bytes": 108,
+      "sha256": "36f59903dff4d03cf2cbdb55c3715c9cdd3ab5c728f29c1fd56cbf465515e4c9"
+    },
+    {
+      "name": "candidate01-supervisor/supervisor.py",
+      "bytes": 14197,
+      "sha256": "fb8bd610a903e95662b1002769637b1684e45fdbebcf3532fe44b4a4e34bde63"
+    },
+    {
+      "name": "test-source/LibraryOfflineAvailabilityLifetimeFixtures.swift",
+      "bytes": 3714,
+      "sha256": "773e9161e9bd7f669a0bd87b067039b395a879232e52fb455a7ac51db7bdc995"
+    },
+    {
+      "name": "test-source/LibraryOfflineAvailabilityLifetimeControls.swift",
+      "bytes": 12268,
+      "sha256": "9df8771832e345ee2268a4ea3ea764c6cf2b74f4107e7ef51797c02d2c490e41"
+    },
+    {
+      "name": "test-source/LibraryOfflineAvailabilityLifetimeTests.py",
+      "bytes": 10817,
+      "sha256": "1496cb07c66653b4b418afbdfae3f46ab0024aff1956ec6ffdc8fa29685cf143"
+    },
+    {
+      "name": "candidate-source-delta/PRODUCT-INVERSE.json",
+      "bytes": 2402,
+      "sha256": "4031d6c5c7c29473349cd9d08395f47a849b7b425d667e07f4b6fe9dc375e19f"
+    },
+    {
+      "name": "candidate-source-delta/PRODUCT.patch.gz",
+      "bytes": 744,
+      "sha256": "32dbd247d98a3e131178ec0d20355c14c8778f3a0793423e1f6ad783aaff81f6"
+    },
+    {
+      "name": "candidate-source-delta/LOSSLESS-ENCODING.json",
+      "bytes": 1427,
+      "sha256": "4439ebc101f782ecebb96424bfe9ddf2d30a9fab5c25404f802afeeb19268f36"
+    }
+  ],
+  "excluded": "Owned module-cache and publication command receipts remain pinned on Mac; all qualification sources, binaries and receipts are included"
+}

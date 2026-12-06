@@ -1,0 +1,32 @@
+{
+  "at": "2026-12-06T02:52:19.086168+00:00",
+  "beforeBytes": 3448,
+  "beforeSHA256": "a72820e02a483addaf982009824603661b5abb3a680a927fb448506fa1f4f8f0",
+  "afterBytes": 4065,
+  "afterSHA256": "2033085393d3f3482d9f74707ff237f19dcedcba316033b1bba1ff1aa15c07d6",
+  "wholeFileInverse": true,
+  "edits": [
+    [
+      "    private var refreshTask: Task<Void, Never>?\n",
+      "    private var refreshTask: Task<Void, Never>?\n    private var refreshGeneration: UInt64 = 0\n"
+    ],
+    [
+      "    func refresh() async {\n        refreshTask?.cancel()\n        refreshTask = nil\n        await performRefresh()\n    }",
+      "    func refresh() async {\n        refreshGeneration &+= 1\n        let generation = refreshGeneration\n        refreshTask?.cancel()\n        refreshTask = nil\n        await performRefresh(generation: generation)\n    }"
+    ],
+    [
+      "    private func performRefresh() async {\n        let expectedBackend = BackendCoordinator.shared.activeBackendID\n",
+      "    private func performRefresh(generation: UInt64) async {\n        guard !Task.isCancelled, refreshGeneration == generation else { return }\n        let expectedBackend = BackendCoordinator.shared.activeBackendID\n        let expectedBackendGeneration = BackendCoordinator.shared.generation\n"
+    ],
+    [
+      "        guard !Task.isCancelled, expectedBackend == BackendCoordinator.shared.activeBackendID else { return }\n",
+      "        guard !Task.isCancelled, refreshGeneration == generation,\n              expectedBackend == BackendCoordinator.shared.activeBackendID,\n              expectedBackendGeneration == BackendCoordinator.shared.generation else { return }\n"
+    ],
+    [
+      "    func scheduleRefresh() {\n        refreshTask?.cancel()\n        refreshTask = Task { [weak self] in\n            await self?.performRefresh()\n            self?.refreshTask = nil\n        }\n    }",
+      "    func scheduleRefresh() {\n        refreshGeneration &+= 1\n        let generation = refreshGeneration\n        refreshTask?.cancel()\n        refreshTask = Task { [weak self] in\n            await self?.performRefresh(generation: generation)\n            if self?.refreshGeneration == generation {\n                self?.refreshTask = nil\n            }\n        }\n    }"
+    ]
+  ],
+  "testFilesUnchanged": true,
+  "scope": "Original controller only; provider/installer/SQL/UI unchanged"
+}
