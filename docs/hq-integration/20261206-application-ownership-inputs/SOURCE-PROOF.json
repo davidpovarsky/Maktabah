@@ -1,0 +1,26 @@
+{
+  "actual_original_admission_sha256": "d76bb4c6ac37e1e51a10a922d908cbff2f2177cd82049447727ac51103e23ed0",
+  "added": {
+    "Scripts/CI/local-application-sdk-ownership-review-f34d0ffe.json": "7edf829b41c7de98abca9a87bc951927efb121a8dfe41f08f431a8ca542b8266",
+    "Scripts/CI/original_editor_application_ownership.py": "1d13bb169b600b8cbfc96b6f649c252efc8624ef3fdbe738e5f19bb2d1ecfac8"
+  },
+  "after_count": 16,
+  "app_acceptance": false,
+  "before_count": 14,
+  "before_source": "590935cb1b42ef2710b1c74f4108d1e691c2ff11",
+  "collector_after_sha256": "39dee8a10c51eb2c3f42cdf140173f1520c3cbc3ba03d7eb2fd53afb71076577",
+  "collector_before_sha256": "c1c2ca176466f41ef5a558d7d11149bef488db895633cea811630facb7af42d5",
+  "collector_guards_and_functions_unchanged": true,
+  "component_controls": 46,
+  "full_collector_inverse_exact": true,
+  "hosted_helper_unchanged": true,
+  "merge": "7c5c072371b110dca0df69b8f6310ccb190d8824",
+  "native_replays": 0,
+  "schema": "otzaria.local-application-ownership-execution-closure/1",
+  "shared_runtime_sha256": "2c938cb035fb240bd437396c428194b3d5363e7f04c4b5fbd3d5dde658afc523",
+  "source_reviews": [
+    "root",
+    "core_search"
+  ],
+  "worker": "a801296eb945983a8ccdc695023ccbf7c066e299"
+}
