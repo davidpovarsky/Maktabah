@@ -507,8 +507,15 @@ enum AnnotationOriginalEditorRevisionFile {
         let note = root.appendingPathComponent(annotation.uuidString, isDirectory: true)
         let attempt = note.appendingPathComponent(attempt.uuidString, isDirectory: true)
         for url in [root, note, attempt] {
-            try FileManager.default.createDirectory(at: url, withIntermediateDirectories: false,
-                attributes: [.protectionKey: FileProtectionType.completeUntilFirstUserAuthentication])
+            do {
+                try FileManager.default.createDirectory(at: url, withIntermediateDirectories: false,
+                    attributes: [.protectionKey: FileProtectionType.completeUntilFirstUserAuthentication])
+            } catch {
+                // The witness and the drained result share these directories.
+                // A concurrent original writer may also create one first.
+                guard let failure = error as? CocoaError,
+                      failure.code == .fileWriteFileExists else { throw error }
+            }
             try requireDirectory(url)
         }
         return attempt
