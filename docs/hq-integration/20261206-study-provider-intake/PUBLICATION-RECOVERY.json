@@ -1,0 +1,13 @@
+{
+  "candidateHEAD": "7fb6edf920506a163f27e6a94e6b95f9ef9f3c1f",
+  "initialIndexStatus": {
+    "bytes": 2429630,
+    "path": "/Users/m1/builds/otz-study-provider-intake-e4c21e0a/evidence/publish-attempt01/initial-index-status.txt",
+    "sha256": "046936e6f6add0d1be7d0d1ed8ce473b2921fef42bc7acc890997e791d701bd7"
+  },
+  "nativeExecuted": false,
+  "reason": "New --no-checkout worktree had an uninitialized index. Exact staged-path assertion rejected25851 baseline deletions and3 intended additions.",
+  "repair": "Initialize only this new worktree index from its exact HEAD, reapply its existing sparse patterns, verify intended doc bytes unchanged, then stage only the exact owned documentation set.",
+  "sourceOrTestsChanged": false,
+  "status": "FIRST_PUBLICATION_HELD_BEFORE_COMMIT"
+}

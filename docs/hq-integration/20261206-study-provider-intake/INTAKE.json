@@ -1,0 +1,1007 @@
+{
+  "acceptedEvidenceReplayed": false,
+  "archiveStatus": {
+    "authOrConfigChanges": 0,
+    "boundedFailures": [
+      "first Mac2 listing timed out at20s",
+      "project-level lists returned Drive403RATE_LIMIT_EXCEEDED",
+      "default GCP archive helper/rclone paths absent; no authenticated GCP archive route established",
+      "Personal Context unavailable",
+      "Sentinel exact saved-context searches returned0"
+    ],
+    "deletions": 0,
+    "oldMacRootPresent": {
+      "mac1": false,
+      "mac2": false
+    },
+    "rawHistoricalSealerRecovered": false,
+    "sourceDraftRecovered": false,
+    "successfulMetadataRoots": [
+      "evidence project directory names",
+      "evidence/Maktabah-Otzaria"
+    ],
+    "transfers": 0
+  },
+  "asana": {
+    "sourceOrderingStories": [
+      "1221165236985944",
+      "1221167194963589",
+      "1221168117336988"
+    ],
+    "study03": "1220996275793778",
+    "study04": "1220997612378852",
+    "study12": "1220992695303228",
+    "study13": "1220994933148545",
+    "study14": "1220976317117239",
+    "studyMaster": "1220992695126280"
+  },
+  "auditedSource": "7fb6edf920506a163f27e6a94e6b95f9ef9f3c1f",
+  "ciChanged": false,
+  "localContext": {
+    "bytes": 28187,
+    "definitions": [
+      {
+        "end": 39,
+        "line": 37,
+        "name": "require"
+      },
+      {
+        "end": 44,
+        "line": 42,
+        "name": "digest"
+      },
+      {
+        "end": 52,
+        "line": 47,
+        "name": "write_json"
+      },
+      {
+        "end": 56,
+        "line": 55,
+        "name": "read_json"
+      },
+      {
+        "end": 60,
+        "line": 59,
+        "name": "capture"
+      },
+      {
+        "end": 64,
+        "line": 63,
+        "name": "positive_integer"
+      },
+      {
+        "end": 74,
+        "line": 67,
+        "name": "safe_relative"
+      },
+      {
+        "end": 96,
+        "line": 77,
+        "name": "member_record"
+      },
+      {
+        "end": 108,
+        "line": 99,
+        "name": "inventory"
+      },
+      {
+        "end": 112,
+        "line": 111,
+        "name": "product_inventory"
+      },
+      {
+        "end": 141,
+        "line": 115,
+        "name": "reviewed_driver_inputs"
+      },
+      {
+        "end": 177,
+        "line": 144,
+        "name": "_manual_context"
+      },
+      {
+        "end": 189,
+        "line": 180,
+        "name": "context"
+      },
+      {
+        "end": 213,
+        "line": 192,
+        "name": "resolve_carried_link"
+      },
+      {
+        "end": 254,
+        "line": 216,
+        "name": "validate_receipt"
+      },
+      {
+        "end": 284,
+        "line": 257,
+        "name": "pack"
+      },
+      {
+        "end": 325,
+        "line": 287,
+        "name": "verify_archive_members"
+      },
+      {
+        "end": 332,
+        "line": 328,
+        "name": "portable_member"
+      },
+      {
+        "end": 375,
+        "line": 335,
+        "name": "restore_archive_members"
+      },
+      {
+        "end": 385,
+        "line": 378,
+        "name": "extract"
+      },
+      {
+        "end": 392,
+        "line": 388,
+        "name": "verify_products"
+      },
+      {
+        "end": 417,
+        "line": 395,
+        "name": "original_xctestrun"
+      },
+      {
+        "end": 429,
+        "line": 420,
+        "name": "validate_workflow_run"
+      },
+      {
+        "end": 443,
+        "line": 432,
+        "name": "validate_producer_job"
+      },
+      {
+        "end": 462,
+        "line": 446,
+        "name": "validate_artifact_metadata"
+      },
+      {
+        "end": 510,
+        "line": 465,
+        "name": "fetch"
+      }
+    ],
+    "path": "Scripts/CI/runtime27_release_handoff.py",
+    "selected": [
+      "180: def context(root):\n181:     # Explicit local monolithic execution only. Never synthesize GitHub context,\n182:     # and never recover a malformed local receipt through the legacy branch.\n183:     if os.environ.get(\"OTZARIA_LOCAL_RELEASE_CONTEXT\") or os.environ.get(\"OTZARIA_LOCAL_RELEASE_CONTEXT_SHA256\"):\n184:         local = runpy.run_path(str(Path(root) / \"Scripts/CI/verify-runtime27-release-gate.py\"))\n185:         return local[\"local_handoff_context\"](root)\n186:     if os.environ.get(\"GITHUB_EVENT_NAME\") != \"push\":\n187:         return _manual_context(root)\n188:     final_push.environment_identity(\"release\")\n189:     return final_push.release_context(root, _manual_context(root))"
+    ],
+    "sha256": "907b7604574103b0f3c09169634d2121407c57662eaf56a749b87562806e6509"
+  },
+  "nativeExecuted": false,
+  "originalArchiveReceipt": {
+    "books": [
+      [
+        1,
+        "בראשית"
+      ],
+      [
+        28,
+        "תהילים"
+      ],
+      [
+        40,
+        "משנה ברכות"
+      ],
+      [
+        103,
+        "ברכות"
+      ],
+      [
+        382,
+        "שולחן ערוך, אורח חיים"
+      ],
+      [
+        3152,
+        "דרשות הר\"ן"
+      ],
+      [
+        3163,
+        "הכוזרי"
+      ],
+      [
+        3276,
+        "חומת אנך על תהלים"
+      ],
+      [
+        3764,
+        "מסילת ישרים"
+      ],
+      [
+        3891,
+        "ספר החינוך"
+      ]
+    ],
+    "bytes": 7774478,
+    "database_sha256": "d3d9bfcc2320a987a0391ad23fa72abcf6fd1fa0f3cba95adc05096e05a9edef",
+    "kind": "OFFICIAL_FROZEN_ARCHIVE_FOR_INDEPENDENT_ORACLE_ONLY",
+    "native_installer_executed": false,
+    "observed_unix": 1795982547.8023438,
+    "schema": 0,
+    "sha256": "e9e6dedd2ceaadbe46234612c359e5bd8add00c348be8eaeba85cf029fa5c4d3",
+    "url": "https://github.com/davidpovarsky/Maktabah/releases/download/otzaria-miniTest10-v6/miniTest10-seforim.db.zst",
+    "zstd_available": true
+  },
+  "originalAudit": {
+    "additionalBoundedSectionEvidence": {
+      "bytes": 31467,
+      "relativePath": "otzaria-psalms-119-original-relationship-counts.json",
+      "sha256": "5fbb72974cad01e2b06b51ee1867d589ec59a2e48cfac6086708bf01ef663d8a"
+    },
+    "caseChecks": [
+      {
+        "allRequiredProviderFieldsVerified": true,
+        "backend": "otzaria",
+        "boundaryCount": 177,
+        "denseTargetCount": 6,
+        "denseTargetLocatorsInOriginalOrder": [
+          "otzaria|book:3764|line:220",
+          "otzaria|book:3764|line:230",
+          "otzaria|book:3764|line:235",
+          "otzaria|book:3764|line:781",
+          "otzaria|book:3764|line:797",
+          "otzaria|book:3764|line:799"
+        ],
+        "literalTailSuffix": true,
+        "literalUniqueQuote": true,
+        "longDocumentSHA256": "74e5dae9f3df1ea0fef3f6321e18ee95877d0a80db782549806076083d8320cc",
+        "longDocumentUTF16": 1622,
+        "longTargetLocator": "otzaria|book:3276|line:764",
+        "nativeExecution": false,
+        "representation": "wholeDocument",
+        "secondGroupID": "otzaria|book:103",
+        "textMode": "source"
+      },
+      {
+        "allRequiredProviderFieldsVerified": true,
+        "backend": "sefaria",
+        "boundaryCount": 31,
+        "denseTargetCount": 5,
+        "denseTargetLocatorsInOriginalOrder": [
+          "sefaria|Rashi on Genesis|ref:Rashi on Genesis 1:11:1",
+          "sefaria|Rashi on Genesis|ref:Rashi on Genesis 1:11:2",
+          "sefaria|Rashi on Genesis|ref:Rashi on Genesis 1:11:3",
+          "sefaria|Rashi on Genesis|ref:Rashi on Genesis 1:11:4",
+          "sefaria|Rashi on Genesis|ref:Rashi on Genesis 1:11:5"
+        ],
+        "literalTailSuffix": true,
+        "literalUniqueQuote": true,
+        "longDocumentSHA256": "54f799e8c429964d4185a90ecb8f5a95e525c2c56df7b9abcaaf51d262c745a2",
+        "longDocumentUTF16": 10313,
+        "longTargetLocator": "sefaria|Ramban on Genesis|ref:Ramban on Genesis 1:1:1",
+        "nativeExecution": false,
+        "representation": "laterFragment",
+        "secondGroupID": "sefaria|Sforno on Genesis",
+        "textMode": "both"
+      }
+    ],
+    "completeThreeProviderNativeOracle": false,
+    "derivationScript": {
+      "bytes": 12485,
+      "relativePath": "seal_final_original_provider_pack.py",
+      "sha256": "a080b0b244d3efb1ad40543a68245fbdfc6fd6bfd3553794805de1ee2d8f09eb"
+    },
+    "kind": "ORIGINAL_PROVIDER_FIELDS_AND_EVIDENCE_PACKAGING_ONLY",
+    "nativeExecution": false,
+    "originalEvidenceFiles": [
+      {
+        "backend": "otzaria",
+        "bytes": 7774478,
+        "originalRelativePath": "otzaria-official-miniTest10.db.zst",
+        "relativePath": "otzaria-official-miniTest10.db.zst",
+        "sha256": "e9e6dedd2ceaadbe46234612c359e5bd8add00c348be8eaeba85cf029fa5c4d3"
+      },
+      {
+        "backend": "otzaria",
+        "bytes": 1036,
+        "originalRelativePath": "otzaria-official-archive-receipt.json",
+        "relativePath": "otzaria-official-archive-receipt.json",
+        "sha256": "2f635d787bb30609e861dc3ffafe40f3d29aa9d323077a7e76112a7c13ef385c"
+      },
+      {
+        "backend": "otzaria",
+        "bytes": 2766,
+        "originalRelativePath": "otzaria-selected-source-proof.json",
+        "relativePath": "otzaria-selected-source-proof.json",
+        "sha256": "d470df5f7dea8728b364d8684bb2d81e666ebf07cf06845ed60fda6a605c65ca"
+      },
+      {
+        "backend": "otzaria",
+        "bytes": 123,
+        "originalRelativePath": "otzaria-28-2143-raw.txt",
+        "relativePath": "otzaria-28-2143-raw.txt",
+        "sha256": "9184bb13df72f2844c0e7317fdac944347b2b5ec8729e0924f5afdd533a81394"
+      },
+      {
+        "backend": "otzaria",
+        "bytes": 962,
+        "originalRelativePath": "otzaria-3276-756-raw.txt",
+        "relativePath": "otzaria-3276-756-raw.txt",
+        "sha256": "a7c8eb4ad4e50bb4a8aa8e7fd19604c3862f08a83132fc9f3d087babed81e126"
+      },
+      {
+        "backend": "otzaria",
+        "bytes": 129,
+        "originalRelativePath": "otzaria-28-2183-raw.txt",
+        "relativePath": "otzaria-28-2183-raw.txt",
+        "sha256": "50d6a4362105f044c407848f9e7b9eebccf7eb2a289203fcf5827255762fa45b"
+      },
+      {
+        "backend": "otzaria",
+        "bytes": 278,
+        "originalRelativePath": "otzaria-3276-774-raw.txt",
+        "relativePath": "otzaria-3276-774-raw.txt",
+        "sha256": "52a8dd4719413e69761359fe871476aa6b06133887cdbe5f5487f8766fe884d5"
+      },
+      {
+        "backend": "otzaria",
+        "bytes": 11761,
+        "originalRelativePath": "extended-original/otzaria-full-canonical-paragraph-scan.json",
+        "relativePath": "otzaria-full-canonical-paragraph-scan.json",
+        "sha256": "19fdd3e179afac2499c47b786191a4f50b6e2cd820d6dd981c0e91e20cc3f048"
+      },
+      {
+        "backend": "otzaria",
+        "bytes": 229923,
+        "originalRelativePath": "extended-original/otzaria-extended-selected-source-proof.json",
+        "relativePath": "otzaria-extended-selected-source-proof.json",
+        "sha256": "2180474935606bbb68f27c8d445c0db136ca5682eb48593a39427aad2812c824"
+      },
+      {
+        "backend": "sefaria",
+        "bytes": 62815,
+        "originalRelativePath": "sefaria-Genesis-1-v3.json",
+        "relativePath": "sefaria-Genesis-1-v3.json",
+        "sha256": "fd7024d35add6989c1527b567ab47f469efedbdd15887a4a2de4dfd73d34a492"
+      },
+      {
+        "backend": "sefaria",
+        "bytes": 56232,
+        "originalRelativePath": "sefaria-Rashi-on-Genesis-1-v3.json",
+        "relativePath": "sefaria-Rashi-on-Genesis-1-v3.json",
+        "sha256": "1d75bee8b84ceb9e6637285c379519efdd9d7cfe5f33b55496502c5cca93ade7"
+      },
+      {
+        "backend": "sefaria",
+        "bytes": 1285865,
+        "originalRelativePath": "sefaria-Genesis-1-related.json.gz",
+        "relativePath": "sefaria-Genesis-1-related.json.gz",
+        "sha256": "f6b6ee19f4383ebc8cf63fd1634437fe468875e29177be6cb93a8ce8dcef4acd"
+      },
+      {
+        "backend": "sefaria",
+        "bytes": 488,
+        "originalRelativePath": "sefaria-Genesis-1-related-receipt.json",
+        "relativePath": "sefaria-Genesis-1-related-receipt.json",
+        "sha256": "852415ec6a72b2c3dfbf1c5787184261cf08b87823a87488c21fad63d4cc68b1"
+      },
+      {
+        "backend": "sefaria",
+        "bytes": 12335,
+        "originalRelativePath": "sefaria-Exodus-index.json",
+        "relativePath": "sefaria-Exodus-index.json",
+        "sha256": "28e43fc9ee7541f7eed51af17a54e36598b1db59a97bd23a7338e093735e8c13"
+      },
+      {
+        "backend": "sefaria",
+        "bytes": 1793,
+        "originalRelativePath": "sefaria-selected-source-proof.json",
+        "relativePath": "sefaria-selected-source-proof.json",
+        "sha256": "b7bb370a71dfac4af43194d4aba35066dd47de5382008b493dd505d94d1490ce"
+      },
+      {
+        "backend": "sefaria",
+        "bytes": 54026,
+        "originalRelativePath": "extended-original/Sforno-on-Genesis-1-v3.json",
+        "relativePath": "Sforno-on-Genesis-1-v3.json",
+        "sha256": "16c84ee7e533fcf47b0bf9f1f5430908a05e6bee4f41dc7bd7d96eb2196fa5dd"
+      },
+      {
+        "backend": "sefaria",
+        "bytes": 394,
+        "originalRelativePath": "extended-original/Sforno-on-Genesis-1-v3.json.receipt.json",
+        "relativePath": "Sforno-on-Genesis-1-v3.json.receipt.json",
+        "sha256": "974f7f74a621f7acc023776367d751258de856d4bf8a0715ff6add9303eb9b52"
+      },
+      {
+        "backend": "sefaria",
+        "bytes": 5813,
+        "originalRelativePath": "extended-original/sefaria-extended-selected-source-proof.json",
+        "relativePath": "sefaria-extended-selected-source-proof.json",
+        "sha256": "3e753dd5dcda4c5ef4a4d6276b7bdd3305320af09f62fe6a636bb6024b04d71e"
+      },
+      {
+        "backend": "sefaria",
+        "bytes": 186770,
+        "originalRelativePath": "extended-original/Ramban-on-Genesis-1-v3.json",
+        "relativePath": "Ramban-on-Genesis-1-v3.json",
+        "sha256": "602abd2fc2aeb7d560874d5c76d2021fee06a909568f7eda430b86ea0808ad47"
+      },
+      {
+        "backend": "sefaria",
+        "bytes": 395,
+        "originalRelativePath": "extended-original/Ramban-on-Genesis-1-v3.json.receipt.json",
+        "relativePath": "Ramban-on-Genesis-1-v3.json.receipt.json",
+        "sha256": "99b1fe844dd54be057e9f34137094cd8217ad2c4628668bd05b0f2c9dbc26502"
+      },
+      {
+        "backend": "sefaria",
+        "bytes": 3424,
+        "originalRelativePath": "extended-original/paired-mode/sefaria-ramban-both-original-witness.json",
+        "relativePath": "sefaria-ramban-both-original-witness.json",
+        "sha256": "25bcc257b4b25ddef41d1ee88c8453904fec8021c5e7b25ca02ecada3268624e"
+      }
+    ],
+    "pending": [
+      "Merge the embedded provider own original runtime observations and byte-exact evidence",
+      "Run actual native UI acceptance; no prior runtime, stress or SDK qualification claimed"
+    ],
+    "retainedEvidenceFileCount": 22,
+    "sealedPartialManifest": {
+      "bytes": 73525,
+      "relativePath": "partial-original-provider-cases-extended-native.json",
+      "sha256": "16dd91e196e44a39420978b580c0e375ec14a51acc6966c1ced385aad4f0824d"
+    },
+    "sourceDraftSHA256": "3ba09fa2967dd68e1c44756d91073ab2d5e16674a066839927c8621d5627cbfb"
+  },
+  "originalSource": "46ff01884809489a7f046f8c2c6ee712da23431b",
+  "productChanged": false,
+  "providerObjects": {
+    "46ff01884809489a7f046f8c2c6ee712da23431b": {
+      "Maktabah-iOSNativeTests/StudyLayoutEmbeddedOracleTests.swift": {
+        "error": "",
+        "exit": 0,
+        "value": "5801d9f4a16f5dcb7fd9a57c85188f599ae7a153"
+      },
+      "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift": {
+        "error": "",
+        "exit": 0,
+        "value": "2a295d1d63879ef60cc8c78b3b08167b7fca90f0"
+      },
+      "Source/LibraryBackend": {
+        "error": "",
+        "exit": 0,
+        "value": "f7f426489489ac1941ae45f0791e1982b0fbf450"
+      },
+      "Source/Otzaria": {
+        "error": "",
+        "exit": 0,
+        "value": "0ee6decebc6a0ff9b9d17a27f72d6de976038a52"
+      },
+      "Source/Sefaria": {
+        "error": "",
+        "exit": 0,
+        "value": "99343006ab1377c0f753d1caff2801cea0d34213"
+      },
+      "Source/SefariaEmbedded": {
+        "error": "",
+        "exit": 0,
+        "value": "2910ee685e45b05f8533968d8b4e08282e84643b"
+      },
+      "Vendor/SefariaMobile/Upstream": {
+        "error": "",
+        "exit": 0,
+        "value": "2fd173a5a3bd32d94a9ba1222e4e32a37f6bd23c"
+      }
+    },
+    "7fb6edf920506a163f27e6a94e6b95f9ef9f3c1f": {
+      "Maktabah-iOSNativeTests/StudyLayoutEmbeddedOracleTests.swift": {
+        "error": "",
+        "exit": 0,
+        "value": "887c4868b646de768a9e9d7108161db86b3604b9"
+      },
+      "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift": {
+        "error": "",
+        "exit": 0,
+        "value": "1f8e48c75023f40642ad087b1082aa836e6437f8"
+      },
+      "Source/LibraryBackend": {
+        "error": "",
+        "exit": 0,
+        "value": "0542a25d904868dfacda8c02aba977abbad87a33"
+      },
+      "Source/Otzaria": {
+        "error": "",
+        "exit": 0,
+        "value": "87dd32ac0a72f451335b5e84ebab44a62f25b80f"
+      },
+      "Source/Sefaria": {
+        "error": "",
+        "exit": 0,
+        "value": "480a5436e2b31504d65a336a401db87820fc2425"
+      },
+      "Source/SefariaEmbedded": {
+        "error": "",
+        "exit": 0,
+        "value": "d94fc0bafa8cac414e74686fa88ca098a726163c"
+      },
+      "Vendor/SefariaMobile/Upstream": {
+        "error": "",
+        "exit": 0,
+        "value": "2fd173a5a3bd32d94a9ba1222e4e32a37f6bd23c"
+      }
+    }
+  },
+  "remaining": [
+    "Recover exact original sealer and source draft, plus upstream derivation recipe.",
+    "Derive genuine two-provider observations against frozen current provider/test objects; strict old-source guards cannot be relabelled.",
+    "Use actual admitted original same-source app/full SDK for the first Embedded observation and preserve its complete34-file/11-RPC capture, build and zero-skip evidence.",
+    "Seal/package a genuine three-provider oracle with original tools; upload to new immutable private draft asset only under release ownership.",
+    "Execute original Study22 via genuine workflow_dispatch for the exact candidate; preserve19iPad+3iPhone+observer, source/run/attempt/artifact identity and24h gates."
+  ],
+  "schema": 1,
+  "sourcePackCreated": false,
+  "status": "READ_ONLY_PROVENANCE_INTAKE_COMPLETE_DERIVATION_UNRESOLVED",
+  "workflowExcerpts": {
+    ".github/workflows/sefaria-embedded-validation.yml": {
+      "selected": "69:           - probe\n70:           - ui\n71:           - release\n72:           - toc-transport\n73:           - debug-build\n74:       study_source_asset:\n75:         description: 'Required for release: JSON descriptor of sealed genuine three-provider draft-release asset (repository, release_id, asset_id, bytes, sha256)'\n76:         required: false\n77:         type: string\n78:         default: ''\n79:       ui_diagnostic_cases:\n80:         description: Optional exact Suite/testMethod diagnostics (phone suite on iPhone, others on 11-inch); never satisfies the full matrix or Release gate\n81:         required: false\n82:         type: string\n109:     env:\n110:       # This opt-in job selects only the original successful Debug job. The\n111:       # workflow's legacy all-three selectors remain unchanged for other modes.\n112:       ORIGINAL_EDITOR_HOSTED_ROUTES: ''\n113:       ORIGINAL_EDITOR_HOSTED_ADMISSION: Scripts/CI/original-editor-hosted-debug-job-38d21777.inputs.json\n114:       EXPECTED_CHECKOUT_SHA: ${{ inputs.hq_stage2_expected_sha }}\n115:       GIT_TERMINAL_PROMPT: '0'\n116:       PYTHONDONTWRITEBYTECODE: '1'\n117:     steps:\n118:       - name: Require the same immutable manual Debug workflow and application\n119:         env:\n120:           REQUESTED_SHA: ${{ inputs.hq_stage2_expected_sha }}\n121:           REQUESTED_ROUTE: ${{ inputs.runner_route }}\n122:           REQUESTED_RUNNER: ${{ inputs.validation_runner }}\n123:           CONFLICT: ${{ inputs.run_simulator_tests || inputs.run_production_release || inputs.books_updates_check_only || inputs.ui_sdk_check_only || inputs.hq_stage2_focused || inputs.source_ref != '' || inputs.study_source_asset != '' || inputs.ui_diagnostic_cases != '' }}\n124:         run: |\n125:           [[ \"$REQUESTED_SHA\" =~ ^[a-f0-9]{40}$ && \"$REQUESTED_SHA\" == \"$GITHUB_SHA\" ]] || { echo \"::error::Debug requires the same exact workflow/application commit\"; exit 1; }\n126:           [[ \"$CONFLICT\" == false && \"$REQUESTED_ROUTE\" == standard && \"$REQUESTED_RUNNER\" == xcode-27 ]] || { echo \"::error::Debug build-only cannot combine other modes or runners\"; exit 1; }\n127:       - uses: actions/checkout@v4\n128:         id: debug_checkout\n129:         with:\n130:           ref: ${{ inputs.hq_stage2_expected_sha }}\n131:           fetch-depth: 0\n222:           fi\n223:           python3 Scripts/CI/select-runtime27-toolchain.py --github-env \"${args[@]}\"\n224:       - name: Verify exact-input reuse of the original Apple Foundation55\n225:         if: ${{ inputs.runtime27_mode == 'ui' || inputs.runtime27_mode == 'release' }}\n226:         env:\n227:           EXPECTED_CHECKOUT_SHA: ${{ inputs.hq_stage2_expected_sha }}\n228:         run: python3 Scripts/CI/reuse-sefaria-toc-apple55.py\n229:       - name: Require all 55 Sefaria transport cases on actual Apple Foundation\n230:         if: ${{ inputs.runtime27_mode == 'toc-transport' }}\n231:         env:\n232:           EXPECTED_CHECKOUT_SHA: ${{ inputs.hq_stage2_expected_sha }}\n233:         run: python3 Scripts/CI/sefaria-toc-apple55.py\n234:       - uses: actions/setup-node@v4\n235:         if: ${{ (inputs.runtime27_mode == 'ui' || inputs.runtime27_mode == 'release') }}\n236:         with:\n237:           node-version: 22\n238:       - uses: ruby/setup-ruby@v1\n239:         if: ${{ (inputs.runtime27_mode == 'ui' || inputs.runtime27_mode == 'release') }}\n240:         with:\n284:           key: ${{ steps.runtime27_cache_key.outputs.key }}\n285:           restore-keys: ${{ steps.runtime27_cache_key.outputs.prefix }}\n286:       - name: Require explicit original Study source package for release\n287:         if: ${{ inputs.runtime27_mode == 'release' }}\n288:         env:\n289:           STUDY_SOURCE_ASSET: ${{ inputs.study_source_asset }}\n290:         run: python3 Scripts/CI/study-layout-native.py check-source-descriptor --source-asset \"$STUDY_SOURCE_ASSET\"\n291:       - name: Inspect real Xcode27 tools or execute reviewed native cases\n292:         if: ${{ inputs.runtime27_mode != 'toc-transport' }}\n293:         env:\n294:           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n295:           EXPECTED_CHECKOUT_SHA: ${{ inputs.hq_stage2_expected_sha }}\n296:           RUNTIME27_MODE: ${{ inputs.runtime27_mode }}\n297:           RUNTIME27_RELEASE_STAGE: ${{ inputs.runtime27_mode == 'release' && 'build' || '' }}\n298:         run: python3 Scripts/CI/runtime27.py\n299:       - name: Build the additional original embedded observer in admitted products\n300:         if: ${{ inputs.runtime27_mode == 'release' }}\n301:         env:\n302:           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n303:           EXPECTED_CHECKOUT_SHA: ${{ inputs.hq_stage2_expected_sha }}\n304:         run: python3 Scripts/CI/study-layout-native.py build-observer --derived-data build/DerivedData\n305:       - name: Bind original Debug and prototype products for sequential Release\n306:         id: release_build_pack\n307:         if: ${{ inputs.runtime27_mode == 'release' }}\n308:         env:\n309:           EXPECTED_CHECKOUT_SHA: ${{ inputs.hq_stage2_expected_sha }}\n310:         run: python3 Scripts/CI/runtime27-release-stages.py pack-build\n311:       - name: Upload exact Release build handoff\n312:         id: release_build_upload\n313:         if: ${{ inputs.runtime27_mode == 'release' && env.RUNTIME27_HANDOFF_TRANSPORT != 'private-release-assets' && env.ORIGINAL_EDITOR_HOSTED_ROUTES == '' && env.ORIGINAL_EDITOR_HOSTED_ADMISSION == '' }}\n314:         uses: actions/upload-artifact@v4\n315:         with:\n316:           name: runtime27-release-build-handoff\n317:           path: |\n322:       - name: Privately retain the exact original Release build handoff\n323:         id: release_build_private\n324:         if: ${{ inputs.runtime27_mode == 'release' && env.RUNTIME27_HANDOFF_TRANSPORT == 'private-release-assets' }}\n325:         env:\n326:           GH_TOKEN: ${{ github.token }}\n327:           EXPECTED_CHECKOUT_SHA: ${{ inputs.hq_stage2_expected_sha }}\n328:         run: python3 Scripts/CI/runtime27-release-stages.py publish-build\n329:       - name: Retain compiler cache only after an actual matching test build\n330:         id: runtime27_cache_ready\n331:         if: ${{ always() && (inputs.runtime27_mode == 'ui' || inputs.runtime27_mode == 'release') }}\n332:         env:\n333:           EXPECTED_CHECKOUT_SHA: ${{ inputs.hq_stage2_expected_sha }}\n334:         run: |\n335:           python3 - <<'PY'\n336:           import json, os, pathlib\n337:           path = pathlib.Path('build/hq-stage2/result.json')\n338:           report = json.loads(path.read_text()) if path.is_file() else {}\n339:           ready = report.get('status') == 'SIMULATOR_BUILD_FOR_REAL_UI_PASS' and report.get('checkout_sha') == os.environ['EXPECTED_CHECKOUT_SHA']\n340:           with open(os.environ['GITHUB_OUTPUT'], 'a') as output:\n341:               output.write('ready=' + str(ready).lower() + '\\n')\n342:           PY\n343:       - uses: actions/cache/save@v4\n344:         if: ${{ always() && env.ORIGINAL_EDITOR_HOSTED_ROUTES == '' && env.ORIGINAL_EDITOR_HOSTED_ADMISSION == '' && steps.runtime27_cache_ready.outputs.ready == 'true' && steps.runtime27_build_cache.outputs.cache-hit != 'true' }}\n345:         with:\n346:           path: build/DerivedData\n347:           key: ${{ steps.runtime27_cache_key.outputs.key }}\n369: \n370:       - name: Privately retain original Release build diagnostics including failure\n371:         if: ${{ always() && inputs.runtime27_mode == 'release' && env.RUNTIME27_HANDOFF_TRANSPORT == 'private-release-assets' }}\n372:         env:\n373:           GH_TOKEN: ${{ github.token }}\n374:           EXPECTED_CHECKOUT_SHA: ${{ inputs.hq_stage2_expected_sha }}\n375:         run: python3 Scripts/CI/retain-runtime27-release-evidence.py\n376: \n377:       - name: Retain original native result bundles and visual captures separately\n378:         if: ${{ always() && inputs.runtime27_mode != 'release' && inputs.runtime27_mode != 'toc-transport' }}\n379:         uses: actions/upload-artifact@v4\n380:         with:\n381:           name: runtime27-native-captures\n382:           path: |\n405:             --original-editor-admission \"$ORIGINAL_EDITOR_HOSTED_ADMISSION\" \\\n406:             --report build/artifacts/study-toolchain-selection.json\n407:       - name: Import the unchanged original build handoff\n408:         env:\n409:           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n410:           EXPECTED_CHECKOUT_SHA: ${{ inputs.hq_stage2_expected_sha }}\n411:           BUILD_ARTIFACT: ${{ needs.runtime27.outputs.release-build-artifact }}\n412:           BUILD_ARCHIVE_SHA: ${{ needs.runtime27.outputs.release-build-archive-sha }}\n413:           BUILD_PRIVATE_RELEASE: ${{ needs.runtime27.outputs.release-build-private-release }}\n414:           BUILD_PRIVATE_INDEX: ${{ needs.runtime27.outputs.release-build-private-index }}\n415:           BUILD_PRIVATE_INDEX_SHA: ${{ needs.runtime27.outputs.release-build-private-index-sha }}\n416:         run: |\n417:           args=(--kind build --consumer native --archive-sha \"$BUILD_ARCHIVE_SHA\")\n418:           if [[ \"$RUNTIME27_HANDOFF_TRANSPORT\" == private-release-assets ]]; then\n422:           fi\n423:           python3 Scripts/CI/runtime27-release-stages.py import \"${args[@]}\"\n424:       - name: Execute the original observer and all Study cases on actual devices\n425:         env:\n426:           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n427:           EXPECTED_CHECKOUT_SHA: ${{ inputs.hq_stage2_expected_sha }}\n428:           STUDY_SOURCE_ASSET: ${{ inputs.study_source_asset }}\n429:         run: python3 Scripts/CI/study-layout-native.py run --source-asset \"$STUDY_SOURCE_ASSET\"\n430:       - name: Retain actual Study xcresults and native attachments\n431:         id: study_raw_upload\n432:         if: always()\n433:         uses: actions/upload-artifact@v4\n434:         with:\n435:           name: study-layout-native-raw\n436:           path: build/artifacts/study-layout/raw/\n437:           if-no-files-found: error\n438:           compression-level: 0\n439:       - name: Bind the actual raw artifact without inferring workflow completion\n440:         if: success()\n441:         env:\n442:           EXPECTED_CHECKOUT_SHA: ${{ inputs.hq_stage2_expected_sha }}\n443:           STUDY_RAW_ID: ${{ steps.study_raw_upload.outputs.artifact-id }}\n444:           STUDY_RAW_SHA: ${{ steps.study_raw_upload.outputs.artifact-digest }}\n445:         run: python3 Scripts/CI/study-layout-native.py seal --raw-artifact-id \"$STUDY_RAW_ID\" --raw-artifact-sha256 \"$STUDY_RAW_SHA\"\n446:       - name: Retain independently verifiable Study gate evidence including failure\n447:         if: always()\n448:         uses: actions/upload-artifact@v4\n449:         with:\n450:           name: study-layout-native-evidence\n451:           path: build/artifacts/study-layout/evidence/\n452:           if-no-files-found: error\n453: \n479:           fi\n480:           python3 Scripts/CI/select-runtime27-toolchain.py --github-env \"${args[@]}\" --report build/artifacts/runtime27/native-toolchain-selection.json\n481:       - name: Execute the complete matrix with the original Debug products\n482:         env:\n483:           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n484:           EXPECTED_CHECKOUT_SHA: ${{ inputs.hq_stage2_expected_sha }}\n485:           BUILD_ARTIFACT: ${{ needs.runtime27.outputs.release-build-artifact }}\n486:           BUILD_ARCHIVE_SHA: ${{ needs.runtime27.outputs.release-build-archive-sha }}\n487:           BUILD_PRIVATE_RELEASE: ${{ needs.runtime27.outputs.release-build-private-release }}\n488:           BUILD_PRIVATE_INDEX: ${{ needs.runtime27.outputs.release-build-private-index }}\n489:           BUILD_PRIVATE_INDEX_SHA: ${{ needs.runtime27.outputs.release-build-private-index-sha }}\n490:         run: |\n491:           args=(--build-archive-sha \"$BUILD_ARCHIVE_SHA\")\n492:           if [[ \"$RUNTIME27_HANDOFF_TRANSPORT\" == private-release-assets ]]; then\n496:           fi\n497:           python3 Scripts/CI/runtime27-release-stages.py native \"${args[@]}\"\n498:       - name: Bind complete native evidence without granting Release\n499:         id: release_native_pack\n500:         env:\n501:           EXPECTED_CHECKOUT_SHA: ${{ inputs.hq_stage2_expected_sha }}\n502:         run: python3 Scripts/CI/runtime27-release-stages.py pack-native\n503:       - name: Upload exact Release native handoff\n504:         id: release_native_upload\n505:         if: ${{ env.RUNTIME27_HANDOFF_TRANSPORT != 'private-release-assets' && env.ORIGINAL_EDITOR_HOSTED_ROUTES == '' && env.ORIGINAL_EDITOR_HOSTED_ADMISSION == '' }}\n506:         uses: actions/upload-artifact@v4\n507:         with:\n508:           name: runtime27-release-native-handoff\n509:           path: |\n514:       - name: Privately retain the exact original Release native handoff\n515:         id: release_native_private\n516:         if: ${{ env.RUNTIME27_HANDOFF_TRANSPORT == 'private-release-assets' }}\n517:         env:\n518:           GH_TOKEN: ${{ github.token }}\n519:           EXPECTED_CHECKOUT_SHA: ${{ inputs.hq_stage2_expected_sha }}\n520:         run: python3 Scripts/CI/runtime27-release-stages.py publish-native\n521:       - name: Retain partial native evidence including failure\n522:         if: ${{ always() && env.RUNTIME27_HANDOFF_TRANSPORT != 'private-release-assets' && env.ORIGINAL_EDITOR_HOSTED_ROUTES == '' && env.ORIGINAL_EDITOR_HOSTED_ADMISSION == '' }}\n523:         uses: actions/upload-artifact@v4\n524:         with:\n525:           name: runtime27-release-native-evidence\n526:           path: |\n527:             build/artifacts/\n541:           if-no-files-found: ignore\n542:       - name: Privately retain original native diagnostics and captures including failure\n543:         if: ${{ always() && env.RUNTIME27_HANDOFF_TRANSPORT == 'private-release-assets' }}\n544:         env:\n545:           GH_TOKEN: ${{ github.token }}\n546:           EXPECTED_CHECKOUT_SHA: ${{ inputs.hq_stage2_expected_sha }}\n547:         run: python3 Scripts/CI/retain-runtime27-release-evidence.py\n548: \n549:   runtime27-release-production:\n550:     name: Release production upgrade and final acceptance\n551:     needs: [runtime27, runtime27-release-native]\n552:     if: ${{ inputs.runtime27_mode == 'release' && needs.runtime27.result == 'success' && needs.runtime27-release-native.result == 'success' }}\n553:     runs-on: ${{ fromJSON(inputs.runner_route == 'study-release' && inputs.runtime27_mode == 'release' && '[\"self-hosted\",\"macOS\",\"ARM64\",\"otzaria-study-release-20261130\"]' || inputs.runner_route == 'system-integration' && '[\"self-hosted\",\"macOS\",\"ARM64\",\"otzaria-system-integration-20261130\"]' || inputs.runner_route == 'final-completion' && '[\"self-hosted\",\"macOS\",\"ARM64\",\"otzaria-release-completion-20261130\"]' || '\"xcode-27\"') }}\n554:     permissions:\n594:         if: ${{ steps.release_zayit_source_mode.outputs.rebuild == 'true' }}\n595:         uses: dtolnay/rust-toolchain@stable\n596:       - name: Run original native provisioning and same-container Release upgrade\n597:         env:\n598:           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n599:           EXPECTED_CHECKOUT_SHA: ${{ inputs.hq_stage2_expected_sha }}\n600:           BUILD_ARTIFACT: ${{ needs.runtime27.outputs.release-build-artifact }}\n601:           BUILD_ARCHIVE_SHA: ${{ needs.runtime27.outputs.release-build-archive-sha }}\n602:           NATIVE_ARTIFACT: ${{ needs.runtime27-release-native.outputs.release-native-artifact }}\n603:           NATIVE_ARCHIVE_SHA: ${{ needs.runtime27-release-native.outputs.release-native-archive-sha }}\n604:           BUILD_PRIVATE_RELEASE: ${{ needs.runtime27.outputs.release-build-private-release }}\n605:           BUILD_PRIVATE_INDEX: ${{ needs.runtime27.outputs.release-build-private-index }}\n606:           BUILD_PRIVATE_INDEX_SHA: ${{ needs.runtime27.outputs.release-build-private-index-sha }}\n607:           NATIVE_PRIVATE_RELEASE: ${{ needs.runtime27-release-native.outputs.release-native-private-release }}\n617:           fi\n618:           python3 Scripts/CI/runtime27-release-stages.py production \"${args[@]}\"\n619:       - name: Stage only the exact evidence required by the unchanged Release gate\n620:         if: ${{ env.RUNTIME27_HANDOFF_TRANSPORT == 'private-release-assets' }}\n621:         env:\n622:           EXPECTED_CHECKOUT_SHA: ${{ inputs.hq_stage2_expected_sha }}\n623:         run: python3 Scripts/CI/runtime27-release-stages.py stage-gate-evidence\n624:       - name: Upload the original Release gate metadata without private products or raw captures\n625:         if: ${{ env.RUNTIME27_HANDOFF_TRANSPORT == 'private-release-assets' }}\n626:         uses: actions/upload-artifact@v4\n627:         with:\n628:           name: runtime27-evidence\n629:           path: build/runtime27-public-gate/\n630:           if-no-files-found: error\n661:           if-no-files-found: ignore\n662:       - name: Privately retain original production diagnostics and captures including failure\n663:         if: ${{ always() && env.RUNTIME27_HANDOFF_TRANSPORT == 'private-release-assets' }}\n664:         env:\n665:           GH_TOKEN: ${{ github.token }}\n666:           EXPECTED_CHECKOUT_SHA: ${{ inputs.hq_stage2_expected_sha }}\n667:         run: python3 Scripts/CI/retain-runtime27-release-evidence.py\n668: \n669:   hq-stage2-focused:\n670:     name: Focused unsigned Maktabah-iOS (no runtime or data)\n671:     if: ${{ !inputs.books_updates_check_only && inputs.hq_stage2_focused && inputs.runtime27_mode != 'probe' && inputs.runtime27_mode != 'ui' && inputs.runtime27_mode != 'release' && inputs.runtime27_mode != 'toc-transport' && inputs.runtime27_mode != 'debug-build' }}\n672:     runs-on: ${{ inputs.validation_runner || 'xcode-27' }}\n673:     timeout-minutes: 60\n674:     steps:\n707:         if: ${{ steps.zayit_source_mode.outputs.rebuild == 'true' }}\n708:         uses: dtolnay/rust-toolchain@stable\n709:       - name: Compile exact integrated app without signing\n710:         env:\n711:           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n712:           EXPECTED_CHECKOUT_SHA: ${{ inputs.hq_stage2_expected_sha }}\n713:         run: python3 Scripts/CI/hq-stage2-focused-apple.py\n714:       - name: Upload exact focused check provenance and diagnostics\n715:         if: always()\n716:         uses: actions/upload-artifact@v4\n717:         with:\n718:           name: hq-stage2-focused-apple\n719:           path: |\n720:             build/hq-stage2/result.json"
+    },
+    "Scripts/CI/runtime27-hosted-source-inputs.py": {
+      "definitions": [
+        {
+          "end": 36,
+          "line": 35,
+          "name": "module"
+        },
+        {
+          "end": 63,
+          "line": 55,
+          "name": "core_bridge_selection"
+        },
+        {
+          "end": 83,
+          "line": 66,
+          "name": "prepared_file_observation"
+        },
+        {
+          "end": 100,
+          "line": 86,
+          "name": "original_host_image"
+        },
+        {
+          "end": 120,
+          "line": 115,
+          "name": "shared_settings_selection"
+        },
+        {
+          "end": 157,
+          "line": 123,
+          "name": "admit_shared_settings_bundle"
+        },
+        {
+          "end": 188,
+          "line": 160,
+          "name": "local_shared_settings_binding"
+        },
+        {
+          "end": 233,
+          "line": 191,
+          "name": "verify_local_release_shared_settings"
+        },
+        {
+          "end": 737,
+          "line": 236,
+          "name": "Producer"
+        },
+        {
+          "end": 769,
+          "line": 740,
+          "name": "arguments"
+        },
+        {
+          "end": 799,
+          "line": 772,
+          "name": "main"
+        },
+        {
+          "end": 270,
+          "line": 237,
+          "name": "__init__"
+        },
+        {
+          "end": 274,
+          "line": 272,
+          "name": "write"
+        },
+        {
+          "end": 305,
+          "line": 276,
+          "name": "run"
+        },
+        {
+          "end": 327,
+          "line": 307,
+          "name": "create_simulator"
+        },
+        {
+          "end": 334,
+          "line": 329,
+          "name": "actual_container"
+        },
+        {
+          "end": 362,
+          "line": 336,
+          "name": "install_production"
+        },
+        {
+          "end": 393,
+          "line": 364,
+          "name": "test"
+        },
+        {
+          "end": 412,
+          "line": 395,
+          "name": "retain_capture"
+        },
+        {
+          "end": 424,
+          "line": 414,
+          "name": "test_shared_settings"
+        },
+        {
+          "end": 441,
+          "line": 426,
+          "name": "test_local_shared_settings"
+        },
+        {
+          "end": 460,
+          "line": 443,
+          "name": "execute_shared_settings"
+        },
+        {
+          "end": 501,
+          "line": 462,
+          "name": "core_bridge_preparation_document"
+        },
+        {
+          "end": 557,
+          "line": 503,
+          "name": "admit_prepared_core_bridge_device"
+        },
+        {
+          "end": 585,
+          "line": 559,
+          "name": "execute_core_bridge"
+        },
+        {
+          "end": 701,
+          "line": 587,
+          "name": "execute"
+        },
+        {
+          "end": 707,
+          "line": 703,
+          "name": "app_entitlements"
+        },
+        {
+          "end": 719,
+          "line": 709,
+          "name": "restore_project"
+        },
+        {
+          "end": 737,
+          "line": 721,
+          "name": "finish"
+        }
+      ],
+      "selected": {
+        "270-325": "270:         self.capture_before = set()\n271: \n272:     def write(self):\n273:         self.controller.apply_metadata(self.report)\n274:         handoff.write_json(OUT / \"RESULT.json\", self.report)\n275: \n276:     def run(self, command, label, timeout, *, cleanup=False):\n277:         if self.controller.interrupted and not cleanup:\n278:             raise KeyboardInterrupt(\"Original hosted producer was interrupted\")\n279:         path = OUT / (label + \".log\")\n280:         require(not path.exists(), \"A native command log cannot replace an earlier attempt\")\n281:         record = {\"label\": label, \"command\": command, \"status\": \"RUNNING\",\n282:                   \"returncode\": None, \"timeout_seconds\": timeout,\n283:                   \"log\": path.relative_to(ROOT).as_posix()}\n284:         self.report.setdefault(\"commands\", []).append(record)\n285:         self.write()\n286:         process = None\n287:         try:\n288:             environment = module(\"hq-stage2-focused-apple.py\")[\"xcodebuild_environment\"](command, None)\n289:             with path.open(\"xb\") as log:\n290:                 process = subprocess.Popen(command, cwd=ROOT, env=environment, stdout=log,\n291:                                            stderr=subprocess.STDOUT, start_new_session=True)\n292:                 code = process.wait(timeout=timeout)\n293:         except BaseException as error:\n294:             record.update(status=\"FAIL\", error={\"type\": type(error).__name__, \"message\": str(error)})\n295:             if process is not None:\n296:                 with self.controller.cleanup_scope():\n297:                     stopped = runtime27_interruption.stop_owned_process_group(process)\n298:                     handoff.write_json(OUT / (label + \".interruption.json\"), stopped)\n299:                 record[\"returncode\"] = process.returncode\n300:             self.write()\n301:             raise\n302:         record.update(status=\"PASS\" if code == 0 else \"FAIL\", returncode=code)\n303:         self.write()\n304:         require(code == 0, \"Original native command failed: \" + label)\n305:         return path.read_text(encoding=\"utf-8\")\n306: \n307:     def create_simulator(self, context):\n308:         runtimes = json.loads(self.run([\"xcrun\", \"simctl\", \"list\", \"runtimes\", \"-j\"], \"runtimes\", 60))[\"runtimes\"]\n309:         matches = [row for row in runtimes if row.get(\"isAvailable\")\n310:                    and row[\"identifier\"] == context[\"runtime\"][\"identifier\"]]\n311:         require(len(matches) == 1, \"The exact admitted SDK-matched runtime must be available\")\n312:         runtime = matches[0]\n313:         supported = {row[\"identifier\"] for row in runtime.get(\"supportedDeviceTypes\", [])}\n314:         types = json.loads(self.run([\"xcrun\", \"simctl\", \"list\", \"devicetypes\", \"-j\"], \"device-types\", 60))[\"devicetypes\"]\n315:         candidates = sorted((row for row in types if row[\"identifier\"] in supported\n316:             and \"iPad Pro\" in row[\"name\"] and \"13-inch\" in row[\"name\"]),\n317:             key=lambda row: (\"16GB\" in row[\"identifier\"], row[\"identifier\"]))\n318:         require(candidates, \"No supported original 13-inch iPad profile\")\n319:         selected = candidates[0]\n320:         raw = self.run([\"xcrun\", \"simctl\", \"create\", \"R27 original hosted \" + uuid.uuid4().hex[:8],\n321:                        selected[\"identifier\"], runtime[\"identifier\"]], \"create-owned-device\", 90).strip()\n322:         self.udid = str(uuid.UUID(raw)).upper()\n323:         self.report[\"device\"] = {\"udid\": self.udid, \"type\": selected, \"runtime\": runtime, \"owned\": True}\n324:         self.write()\n325:         self.run([\"xcrun\", \"simctl\", \"boot\", self.udid], \"boot-owned-device\", 90)",
+        "575-630": "575:         self.admit_prepared_core_bridge_device(context, after=True)\n576:         self.report[\"sdk_after\"] = debug[\"verify_debug_sdk\"](\n577:             ROOT, self.debug_admission, OUT / \"debug-sdk-after\", after_ui=True,\n578:             before_verification=self.report[\"sdk_before\"])[2]\n579:         require(debug[\"debug_context\"](ROOT, self.debug_admission) == context\n580:                 and immutable_app_inputs(APP) == before and original_ui.read_bytes() == ui_bytes\n581:                 and debug[\"product_fingerprint\"](ROOT) == products_before,\n582:                 \"Original source/toolchain/SDK/app/UI/native products changed during Core bridge acceptance\")\n583:         self.report.update(status=\"ORIGINAL_HOSTED_CORE_BRIDGE9_PASS\", native_cases_executed=9,\n584:                            core_bridge_postchecks=\"PASS\",\n585:                            core_bridge_cases=list(CORE_BRIDGE_CASES), core_bridge_verification=evidence(receipt))\n586: \n587:     def execute(self):\n588:         debug = module(\"runtime27-debug-consumer.py\") if self.debug_admission is not None else None\n589:         context = (debug[\"debug_context\"](ROOT, self.debug_admission) if debug is not None else handoff.context(ROOT))\n590:         self.report[\"context\"] = context\n591:         require(not self.include_shared_settings or context.get(\"kind\") == \"LOCAL_MAC_EXECUTION\",\n592:                 \"The SharedSettings supplement requires genuine local Release provenance\")\n593:         build = handoff.read_json(ROOT / \"build/hq-stage2/result.json\")\n594:         require(build.get(\"status\") == \"SIMULATOR_BUILD_FOR_REAL_UI_PASS\"\n595:                 and build.get(\"checkout_sha\") == context[\"checkout_sha\"], \"Require the original successful same-source UI build\")\n596:         original_pack(PARTIAL, ROOT)\n597:         if debug is not None:\n598:             self.report[\"sdk_before\"] = debug[\"verify_debug_sdk\"](\n599:                 ROOT, self.debug_admission, OUT / \"debug-sdk-before\", context=context)[2]\n600:             projection_arguments = [\"--debug-admission\", self.debug_admission]\n601:         else:\n602:             route = build[\"original_editor_routes\"]\n603:             sdk = module(\"original_editor_sdk_routes.py\")\n604:             self.report[\"sdk_before\"] = sdk[\"verify\"](ROOT, route[\"path\"], \"Debug\", \"iphonesimulator\", APP,\n605:                                                       route_sha256=route[\"sha256\"])\n606:             projection_arguments = [\"--routes\", route[\"path\"], \"--routes-sha256\", route[\"sha256\"]]\n607:         self.run([\"codesign\", \"--verify\", \"--deep\", \"--strict\", str(APP)], \"verify-original-app-signature\", 120)\n608:         before_entitlements = self.app_entitlements(\"original-app-entitlements\")\n609:         before = immutable_app_inputs(APP)\n610:         if self.build_hosted_only:\n611:             self.report[\"hosted_immutable_before\"] = debug[\"hosted_product_fingerprint\"](ROOT)\n612:         executable = APP / plistlib.loads((APP / \"Info.plist\").read_bytes())[\"CFBundleExecutable\"]\n613:         self.report[\"original_signed_app_executable_sha256\"] = digest(executable)\n614:         original_ui = list(PRODUCTS.glob(\"Maktabah-iOS_iphonesimulator*-arm64.xctestrun\"))\n615:         require(len(original_ui) == 1, \"Require the unchanged original native UI test-run file\")\n616:         ui_bytes = original_ui[0].read_bytes()\n617:         if self.core_bridge_cases:\n618:             self.execute_core_bridge(context, debug, before, original_ui[0], ui_bytes)\n619:             return\n620:         if self.shared_settings_cases and not self.include_shared_settings:\n621:             self.execute_shared_settings(context, debug, before, original_ui[0], ui_bytes)\n622:             return\n623:         self.before_project_sha256 = digest(ROOT / \"Maktabah.xcodeproj/project.pbxproj\")\n624:         self.projected = True\n625:         self.run([sys.executable, \"Scripts/CI/original-editor-hosted-tests.py\", \"prepare\", \"--evidence\",\n626:                   str((OUT / \"project-projection\").relative_to(ROOT)), *projection_arguments],\n627:                  \"prepare-original-hosted-imports\", 900 if debug is not None else 180)\n628:         self.run([\"xcodebuild\", \"build-for-testing\", \"-workspace\", \"Maktabah.xcworkspace\", \"-scheme\", TARGET,\n629:             \"-clonedSourcePackagesDirPath\", \"build/SourcePackages\", \"-configuration\", \"Debug\",\n630:             \"-destination\", \"generic/platform=iOS Simulator\", \"-derivedDataPath\", \"build/DerivedData\","
+      }
+    },
+    "Scripts/CI/study-layout-native.py": {
+      "definitions": [
+        {
+          "end": 35,
+          "line": 34,
+          "name": "now"
+        },
+        {
+          "end": 41,
+          "line": 38,
+          "name": "write"
+        },
+        {
+          "end": 45,
+          "line": 44,
+          "name": "module"
+        },
+        {
+          "end": 49,
+          "line": 48,
+          "name": "capture"
+        },
+        {
+          "end": 61,
+          "line": 52,
+          "name": "run"
+        },
+        {
+          "end": 144,
+          "line": 64,
+          "name": "run_redacted_interaction_command"
+        },
+        {
+          "end": 215,
+          "line": 147,
+          "name": "run_original_interactions"
+        },
+        {
+          "end": 227,
+          "line": 218,
+          "name": "native_required"
+        },
+        {
+          "end": 244,
+          "line": 230,
+          "name": "original_test_runs"
+        },
+        {
+          "end": 305,
+          "line": 247,
+          "name": "build_observer"
+        },
+        {
+          "end": 359,
+          "line": 308,
+          "name": "package_inputs"
+        },
+        {
+          "end": 363,
+          "line": 362,
+          "name": "source_descriptor"
+        },
+        {
+          "end": 383,
+          "line": 366,
+          "name": "source_asset"
+        },
+        {
+          "end": 401,
+          "line": 386,
+          "name": "create_device"
+        },
+        {
+          "end": 405,
+          "line": 404,
+          "name": "container"
+        },
+        {
+          "end": 420,
+          "line": 408,
+          "name": "provision"
+        },
+        {
+          "end": 471,
+          "line": 423,
+          "name": "execute"
+        },
+        {
+          "end": 481,
+          "line": 474,
+          "name": "retain_attachments"
+        },
+        {
+          "end": 500,
+          "line": 484,
+          "name": "collect_observer"
+        },
+        {
+          "end": 597,
+          "line": 503,
+          "name": "run_feature"
+        },
+        {
+          "end": 611,
+          "line": 600,
+          "name": "seal"
+        },
+        {
+          "end": 635,
+          "line": 614,
+          "name": "main"
+        },
+        {
+          "end": 89,
+          "line": 81,
+          "name": "pump"
+        },
+        {
+          "end": 98,
+          "line": 93,
+          "name": "stop_owned"
+        }
+      ],
+      "selected": {
+        "308-355": "308: def package_inputs(args):\n309:     \"\"\"Seal existing original source bytes, without deriving expected study output.\"\"\"\n310:     source = gate.source_identity(ROOT)\n311:     oracle_path, embedded = Path(args.oracle).resolve(strict=True), Path(args.embedded).resolve(strict=True)\n312:     original = gate.verify_observation(embedded)\n313:     expected_observer_files = {\"RESULT.json\"} | {label + \"-\" + role + \".json\"\n314:         for label in gate.RPCS for role in (\"request\", \"response\", \"result\")}\n315:     gate.require({row[\"path\"] for row in gate.inventory(embedded, exclude=())} == expected_observer_files,\n316:                  \"Original embedded directory contains missing/unreviewed observation files\")\n317:     oracle = json.loads(gate.file_bytes(oracle_path.parent, oracle_path.name))\n318:     gate.require(oracle.get(\"kind\") == \"ACTUAL_PROVIDER_SOURCE_NOT_UI\" and oracle.get(\"schemaVersion\") == 1\n319:                  and len(oracle.get(\"cases\", [])) == 3\n320:                  and {c.get(\"backend\") for c in oracle[\"cases\"]} == {\"otzaria\", \"sefaria\", \"sefariaEmbedded\"},\n321:                  \"Package requires an independently completed three-provider oracle; no synthesis/defaults\")\n322:     destination = Path(args.output).resolve()\n323:     gate.require(not destination.exists(), \"Refusing to overwrite source package\")\n324:     destination.mkdir(parents=True)\n325:     for case in oracle[\"cases\"]:\n326:         for evidence in case[\"evidence\"]:\n327:             name = gate.relative(evidence[\"relativePath\"], flat=True)\n328:             raw = gate.file_bytes(oracle_path.parent, name)\n329:             gate.require(len(raw) == evidence[\"bytes\"] and gate.sha(raw) == evidence[\"sha256\"], \"Original provider evidence changed\")\n330:             target = destination / name\n331:             gate.require(not target.exists() or target.read_bytes() == raw, \"Conflicting original provider evidence basename\")\n332:             target.write_bytes(raw)\n333:     embedded_case = next(c for c in oracle[\"cases\"] if c[\"backend\"] == \"sefariaEmbedded\")\n334:     for name in [\"RESULT.json\"] + [label + \"-\" + role + \".json\" for label in gate.RPCS for role in (\"request\", \"response\", \"result\")]:\n335:         retained = \"embedded-original-\" + name\n336:         data = gate.file_bytes(embedded, name)\n337:         target = destination / retained\n338:         gate.require(not target.exists() or target.read_bytes() == data, \"Conflicting embedded original bytes\")\n339:         target.write_bytes(data)\n340:         witness = {\"relativePath\": retained, \"bytes\": len(data), \"sha256\": gate.sha(data)}\n341:         matches = [e for e in embedded_case[\"evidence\"] if e[\"relativePath\"] == retained]\n342:         gate.require(not matches or matches == [witness], \"Conflicting embedded original witness\")\n343:         if not matches:\n344:             embedded_case[\"evidence\"].append(witness)\n345:     write(destination / \"study-layout-oracle.json\", oracle)\n346:     package = {\"schema\": gate.INPUT_SCHEMA, \"kind\": \"ACTUAL_PROVIDER_SOURCE_NOT_UI\",\n347:                \"source_trees\": {p: source[\"trees\"][p] for p in (\"Source\", \"Maktabah-iOSUITests\", \"Maktabah-iOSNativeTests\")},\n348:                \"oracle\": gate.record(destination, \"study-layout-oracle.json\"), \"embedded_payloads\": original[\"payloads\"],\n349:                \"files\": gate.inventory(destination, exclude=(\"STUDY_INPUTS.json\",))}\n350:     write(destination / \"STUDY_INPUTS.json\", package)\n351:     gate.verify_input_package(destination, source)\n352:     archive = destination.with_suffix(\".zip\")\n353:     gate.require(not archive.exists(), \"Retain the existing sealed source archive\")\n354:     with zipfile.ZipFile(archive, \"x\", compression=zipfile.ZIP_DEFLATED) as zipped:\n355:         for path in sorted(destination.iterdir()):"
+      }
+    },
+    "Scripts/CI/study_layout_gate.py": {
+      "definitions": [
+        {
+          "end": 93,
+          "line": 91,
+          "name": "require"
+        },
+        {
+          "end": 97,
+          "line": 96,
+          "name": "sha"
+        },
+        {
+          "end": 101,
+          "line": 100,
+          "name": "canonical"
+        },
+        {
+          "end": 109,
+          "line": 104,
+          "name": "digest"
+        },
+        {
+          "end": 119,
+          "line": 112,
+          "name": "relative"
+        },
+        {
+          "end": 130,
+          "line": 122,
+          "name": "file_bytes"
+        },
+        {
+          "end": 134,
+          "line": 133,
+          "name": "read"
+        },
+        {
+          "end": 139,
+          "line": 137,
+          "name": "record"
+        },
+        {
+          "end": 147,
+          "line": 142,
+          "name": "checked_record"
+        },
+        {
+          "end": 160,
+          "line": 150,
+          "name": "inventory"
+        },
+        {
+          "end": 173,
+          "line": 163,
+          "name": "unchanged_source_file"
+        },
+        {
+          "end": 195,
+          "line": 176,
+          "name": "source_identity"
+        },
+        {
+          "end": 202,
+          "line": 198,
+          "name": "timestamp"
+        },
+        {
+          "end": 217,
+          "line": 205,
+          "name": "verify_run"
+        },
+        {
+          "end": 233,
+          "line": 220,
+          "name": "verify_artifact_metadata"
+        },
+        {
+          "end": 242,
+          "line": 236,
+          "name": "source_descriptor"
+        },
+        {
+          "end": 256,
+          "line": 245,
+          "name": "verify_source_asset_metadata"
+        },
+        {
+          "end": 273,
+          "line": 259,
+          "name": "verify_source_asset_binding"
+        },
+        {
+          "end": 296,
+          "line": 276,
+          "name": "extract_archive"
+        },
+        {
+          "end": 354,
+          "line": 299,
+          "name": "verify_observation"
+        },
+        {
+          "end": 386,
+          "line": 357,
+          "name": "verify_input_package"
+        },
+        {
+          "end": 401,
+          "line": 389,
+          "name": "verify_device"
+        },
+        {
+          "end": 439,
+          "line": 404,
+          "name": "attachment_bindings"
+        },
+        {
+          "end": 445,
+          "line": 442,
+          "name": "spoken_text"
+        },
+        {
+          "end": 456,
+          "line": 448,
+          "name": "spoken_phrase"
+        },
+        {
+          "end": 471,
+          "line": 459,
+          "name": "native_tab_state"
+        },
+        {
+          "end": 601,
+          "line": 474,
+          "name": "verify_study_interactions"
+        },
+        {
+          "end": 639,
+          "line": 604,
+          "name": "verify_native_case"
+        },
+        {
+          "end": 652,
+          "line": 642,
+          "name": "verify_single_log_execution"
+        },
+        {
+          "end": 756,
+          "line": 655,
+          "name": "verify_build_binding"
+        },
+        {
+          "end": 833,
+          "line": 759,
+          "name": "verify_evidence"
+        },
+        {
+          "end": 179,
+          "line": 178,
+          "name": "git"
+        },
+        {
+          "end": 526,
+          "line": 504,
+          "name": "events"
+        },
+        {
+          "end": 629,
+          "line": 612,
+          "name": "walk"
+        }
+      ],
+      "selected": {
+        "176-195": "176: def source_identity(root):\n177:     root = Path(root)\n178:     def git(*args):\n179:         return subprocess.check_output([\"git\", *args], cwd=root).decode().strip()\n180:     result = {\"checkout_sha\": git(\"rev-parse\", \"HEAD\"),\n181:               \"trees\": {p: git(\"rev-parse\", \"HEAD:\" + p) for p in SOURCE_PATHS}, \"drivers\": {}}\n182:     for name in DRIVERS:\n183:         raw = (root / name).read_bytes()\n184:         require(unchanged_source_file(root, name), \"Modified release driver: \" + name)\n185:         result[\"drivers\"][name] = sha(raw)\n186:     for folder in (\"Maktabah-iOSUITests\", \"Maktabah-iOSNativeTests\"):\n187:         # Xcode synchronized groups compile extra files as well as the named\n188:         # observer. Bind the complete Swift file set, including untracked files.\n189:         expected = sorted(p for p in git(\"ls-tree\", \"-r\", \"--name-only\", \"HEAD\", \"--\", folder).splitlines()\n190:                           if p.endswith(\".swift\"))\n191:         actual = sorted(p.relative_to(root).as_posix() for p in (root / folder).rglob(\"*.swift\"))\n192:         require(expected and actual == expected, \"Modified synchronized native/UI test file set\")\n193:         for name in expected:\n194:             require(unchanged_source_file(root, name), \"Modified native/UI test bytes: \" + name)\n195:     return result",
+        "205-217": "205: def verify_run(run, expected_sha, now=None):\n206:     require(run.get(\"status\") == \"completed\" and run.get(\"conclusion\") == \"success\",\n207:             \"Study acceptance run is not completed successfully\")\n208:     require(run.get(\"head_sha\") == expected_sha and re.fullmatch(r\"[a-f0-9]{40}\", expected_sha or \"\"),\n209:             \"Study acceptance belongs to another candidate\")\n210:     require(run.get(\"event\") == \"workflow_dispatch\" and run.get(\"path\", \"\").split(\"@\")[0] == WORKFLOW,\n211:             \"Study acceptance must use the original validation workflow\")\n212:     require(type(run.get(\"id\")) is int and run[\"id\"] > 0 and type(run.get(\"run_attempt\")) is int\n213:             and run[\"run_attempt\"] > 0, \"Missing actual workflow/run attempt\")\n214:     for key in (\"repository\", \"head_repository\"):\n215:         require(run.get(key, {}).get(\"full_name\") == REPOSITORY, \"Foreign acceptance repository\")\n216:     age = ((now or datetime.now(timezone.utc)) - timestamp(run[\"updated_at\"])).total_seconds()\n217:     require(0 <= age <= 24 * 3600, \"Stale/future Study acceptance\")"
+      }
+    }
+  }
+}
