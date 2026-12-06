@@ -1,0 +1,19 @@
+{
+  "base": "7e9909992589ce51a06dc3937a110fb9235f3a84",
+  "sourcePath": "/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/source",
+  "product": {
+    "path": "Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift",
+    "bytes": 8216,
+    "sha256": "872cad51b75241fd1aa2bd12c883206a772b72bf7b87bc0d7821226ef7aa1d22"
+  },
+  "fixture": {
+    "bytes": 27683,
+    "sha256": "8e9340c927881eb04ff57a21e33ee37d52924592ba51d9ce8f3917d61765f3f0"
+  },
+  "driver": {
+    "bytes": 26990,
+    "sha256": "4881b55bb9972aa7b632a3af240fc93c69a4502c5eadba0eca38a075708d6011"
+  },
+  "nativeExecuted": false,
+  "priorAssertionsReplayed": false
+}

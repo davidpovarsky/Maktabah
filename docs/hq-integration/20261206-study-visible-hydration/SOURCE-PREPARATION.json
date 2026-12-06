@@ -1,0 +1,31 @@
+{
+  "status": "SOURCE_READY",
+  "base": "7e9909992589ce51a06dc3937a110fb9235f3a84",
+  "path": "/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/source/Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift",
+  "beforeSHA256": "d30fdf3c6aaa0ecc3fa9ef9cd1e9a42c0681deefc43abf93a088002801683325",
+  "afterSHA256": "6b55f05ab6de33f6e750e90499583bf7f02c082c571e9bacc925543362f52c80",
+  "afterBytes": 8054,
+  "unchanged": {
+    "Request": {
+      "bytes": 163,
+      "sha256": "0939fd90c08509d830846bd93647cf30d47bbd0e0e459aa5729316a16dedcec1"
+    },
+    "Snapshot": {
+      "bytes": 192,
+      "sha256": "5b52a5a48911df0e7c4c2c1f19b30bb2d98df10c9cdd4220c201a44be12c0868"
+    },
+    "request/currentSnapshot/isCurrent": {
+      "bytes": 467,
+      "sha256": "da942d2b4fe20d6447fc223c8d577b6810f24ddb0887031a71fa89c1b1246805"
+    },
+    "fragments": {
+      "bytes": 720,
+      "sha256": "c1e3c706ef608b96a40a21d98ca7ae14f003ef2221084e7037e54521367cb6a6"
+    },
+    "referenceButton": {
+      "bytes": 531,
+      "sha256": "d0794039e7f3dffb9817062008e373a8bec22c0a9725b07b605ea9f44f3c5981"
+    }
+  },
+  "nativeExecuted": false
+}
