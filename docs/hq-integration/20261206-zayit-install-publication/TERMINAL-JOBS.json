@@ -1,0 +1,35 @@
+{
+  "preparation": {
+    "id": "job_6617c449449d",
+    "tool": "script_run",
+    "host": "host_a7a5c99a2800101b",
+    "status": "succeeded",
+    "exit_code": 0,
+    "started_at": "2026-12-06T00:48:59.389866+00:00",
+    "finished_at": "2026-12-06T00:49:01.917632+00:00",
+    "duration_s": 2.53,
+    "output": "{\"status\": \"SOURCE_READY_PRODUCT_UNCHANGED\", \"base\": \"f8e4b95d5ddf70392795aed9952f45bbbe94808d\", \"repo\": \"/Users/m1/builds/otz-integration-zayit-mutation-82e3b3e5/source\", \"productSHA256\": \"4048c159d11c89ea987ba1ac1c55dba1754b029987e65758fba16250a0ac0447\", \"guides\": {\"AGENTS.md\": {\"sha256\": \"ead4e63822204a76688fda9b32a352cbd41768c4f96ade1701a79d8eb60bc3c2\", \"unchangedFromReviewedParent\": true}, \"PROJECT_AGENT_GUIDANCE.md\": {\"sha256\": \"2c693a6e13a6c878c31bb249f40a01427e74dfc9e29d912a043f4c6dda6ed1c0\", \"unchangedFromReviewedParent\": true}}}"
+  },
+  "baseline": {
+    "id": "job_37c19419fbe3",
+    "tool": "script_run",
+    "host": "host_a7a5c99a2800101b",
+    "status": "failed",
+    "exit_code": 1,
+    "started_at": "2026-12-06T00:50:52.162075+00:00",
+    "finished_at": "2026-12-06T00:50:57.261774+00:00",
+    "duration_s": 5.1,
+    "output": "{\"exit\": 1, \"PASS\": 10, \"FAIL\": 9, \"NOT_RUN\": 0, \"compileExit\": 0, \"failedCases\": [\"selected_database_progress\", \"same_url_selection_progress\", \"selection_round_trip_progress\", \"shared_selection_revision_progress\", \"profile_id_progress\", \"profile_version_progress\", \"selected_database_typed_error\", \"profile_generic_error\", \"missing_database_error\"], \"output\": \"/Users/m1/builds/otz-integration-zayit-mutation-82e3b3e5/baseline01\", \"admission\": {\"at\": \"2026-12-06T00:50:52.514314+00:00\", \"freeBytes\": 38020071424, \"peers\": [{\"workspace\": \"/Users/m1/builds/hanlin-integration-unit-host-7d404929/source\", \"workspace_lock_key\": \"17b2758f1fa033b0e95cc583.workspace.lock\", \"project\": \"hanlin-ai\", \"profile\": \"ios27-debug-p0-native-7d404929\", \"job_key\": \"90b41f2454038356325f696d\", \"package_key\": \"9bb1f462248d2a0ee27a34da\", \"derived\": \"/Users/m1/caches/managed/derived/90b41f2454038356325f696d\", \"sources\": \"/Users/m1/caches/managed/sources/90b41f2454038356325f696d\", \"packages\": \"/Users/m1/caches/managed/packages/9bb1f462248d2a0ee27a34da\", \"state\": \"running\", \"pid\": 31101, \"started\": \"2026-12-06T00:49:20.854297+00:00\", \"estimate_incremental_bytes\": 2147483648, \"before_bytes\": 38307844096, \"ephemeral\": false, \"child_pid\": 31108}], \"ownBytes\": 536870912, \"rootCoordinatedBytes\": 67108864, \"marginBytes\": 4294967296, \"originalPlan\": {\"workspace\": \"/Users/m1/builds/otz-integration-zayit-mutation-82e3b3e5\", \"workspace_lock_key\": \"dbdea49d5b058732ae5e6d59.workspace.lock\", \"project\": \"Maktabah / Otzaria\", \"profile\": \"zayit-mutation-baseline01-82e3b3e5\", \"job_key\": \"01f3f81edd7ffdd73768d83e\", \"package_key\": \"203772003cac4b48826b7f80\", \"derived\": \"/Users/m1/caches/managed/derived/01f3f81edd7ffdd73768d83e\", \"sources\": \"/Users/m1/caches/managed/sources/01f3f81edd7ffdd73768d83e\", \"packages\": \"/Users/m1/caches/managed/packages/203772003cac4b48826b7f80\"}, \"pinned\": true}}"
+  },
+  "candidate": {
+    "id": "job_93903f6198a2",
+    "tool": "script_run",
+    "host": "host_a7a5c99a2800101b",
+    "status": "succeeded",
+    "exit_code": 0,
+    "started_at": "2026-12-06T00:52:07.647986+00:00",
+    "finished_at": "2026-12-06T00:52:11.169171+00:00",
+    "duration_s": 3.52,
+    "output": "{\"exit\": 0, \"PASS\": 19, \"FAIL\": 0, \"NOT_RUN\": 0, \"compileExit\": 0, \"failedCases\": [], \"output\": \"/Users/m1/builds/otz-integration-zayit-mutation-82e3b3e5/candidate01\", \"admission\": {\"at\": \"2026-12-06T00:52:07.809252+00:00\", \"freeBytes\": 37877018624, \"peers\": [], \"ownBytes\": 536870912, \"rootCoordinatedBytes\": 67108864, \"marginBytes\": 4294967296, \"originalPlan\": {\"workspace\": \"/Users/m1/builds/otz-integration-zayit-mutation-82e3b3e5\", \"workspace_lock_key\": \"dbdea49d5b058732ae5e6d59.workspace.lock\", \"project\": \"Maktabah / Otzaria\", \"profile\": \"zayit-mutation-candidate01-82e3b3e5\", \"job_key\": \"a3021fbc78f04de1c93140a4\", \"package_key\": \"203772003cac4b48826b7f80\", \"derived\": \"/Users/m1/caches/managed/derived/a3021fbc78f04de1c93140a4\", \"sources\": \"/Users/m1/caches/managed/sources/a3021fbc78f04de1c93140a4\", \"packages\": \"/Users/m1/caches/managed/packages/203772003cac4b48826b7f80\"}, \"pinned\": true}}"
+  }
+}
