@@ -1,0 +1,14 @@
+[
+  {
+    "assertions" : "89",
+    "failed" : "32",
+    "passed" : "8",
+    "phase" : "baseline"
+  },
+  {
+    "assertions" : "211",
+    "failed" : "0",
+    "passed" : "40",
+    "phase" : "candidate"
+  }
+]

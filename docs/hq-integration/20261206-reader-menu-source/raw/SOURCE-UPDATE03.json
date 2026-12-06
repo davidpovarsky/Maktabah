@@ -1,0 +1,25 @@
+{
+  "source": "d5d2a213e3f03e40309e27e6227468452c439bea",
+  "commands": [
+    {
+      "label": "context03-old-head",
+      "exit": 0
+    },
+    {
+      "label": "context03-clean",
+      "exit": 0
+    },
+    {
+      "label": "context03-fetch",
+      "exit": 0
+    },
+    {
+      "label": "context03-checkout",
+      "exit": 0
+    }
+  ],
+  "product_unchanged": true,
+  "oracle_unchanged": true,
+  "child_developer_dir": "/Applications/Xcode_27.2.app/Contents/Developer",
+  "utc": "2026-12-06T19:51:00.112941+00:00"
+}

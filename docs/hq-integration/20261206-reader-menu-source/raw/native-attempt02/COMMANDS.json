@@ -1,0 +1,24 @@
+[
+  {
+    "command": [
+      "/usr/bin/swift",
+      "build",
+      "--package-path",
+      "/Users/m1/builds/otz-reader-menu-source-native-e4c21e0a/evidence/native-attempt02/owned-package",
+      "--scratch-path",
+      "/Users/m1/builds/otz-reader-menu-source-native-e4c21e0a/evidence/native-attempt02/swift-build",
+      "-j",
+      "1",
+      "--triple",
+      "arm64-apple-macos15.0",
+      "-Xswiftc",
+      "-target",
+      "-Xswiftc",
+      "arm64-apple-macos15.0"
+    ],
+    "elapsed_seconds": 25.64586679195054,
+    "label": "compile",
+    "returncode": 1,
+    "started_at": "2026-12-06T19:47:34.528497+00:00"
+  }
+]

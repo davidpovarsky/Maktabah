@@ -1,0 +1,18 @@
+[
+  {
+    "command": [
+      "/usr/bin/swift",
+      "build",
+      "--package-path",
+      "/Users/m1/builds/otz-reader-menu-source-native-e4c21e0a/evidence/native-attempt01/owned-package",
+      "--scratch-path",
+      "/Users/m1/builds/otz-reader-menu-source-native-e4c21e0a/evidence/native-attempt01/swift-build",
+      "-j",
+      "1"
+    ],
+    "elapsed_seconds": 20.56409312481992,
+    "label": "compile",
+    "returncode": 1,
+    "started_at": "2026-12-06T19:44:33.680487+00:00"
+  }
+]

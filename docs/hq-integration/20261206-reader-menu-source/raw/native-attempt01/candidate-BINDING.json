@@ -1,0 +1,101 @@
+{
+  "annotation_sha256": "d77f0dbfde095de2379fddeb12fa6ab201bc750c8c390809446b5d8a8d6b80ab",
+  "declarations": [
+    {
+      "bytes": 171,
+      "exact_bytes": true,
+      "marker": "        var parent: iOSIbarotTextView {",
+      "origin": "wrapper",
+      "sha256": "c32813e5bfb17887e7c81fb0b46d484215acaf2e8a6416b47d2dbe00a0b68516"
+    },
+    {
+      "bytes": 132,
+      "exact_bytes": true,
+      "marker": "        var renderGeneration: Int = 0 {",
+      "origin": "wrapper",
+      "sha256": "8143e4227cad00239b3b9500f075915e220e09724b3034c59bad0b777339289c"
+    },
+    {
+      "bytes": 86,
+      "exact_bytes": true,
+      "marker": "        init(_ parent: iOSIbarotTextView)",
+      "origin": "wrapper",
+      "sha256": "58a4bb499b450ef3b1ab874f125f04a75ea77307b7f05b7b1359975ddf547df4"
+    },
+    {
+      "bytes": 336,
+      "exact_bytes": true,
+      "marker": "        func textViewDidChangeSelection(",
+      "origin": "wrapper",
+      "sha256": "69cf88b7ccdaf1cd9590b73337f4f388471ea928427f4fc1bb68f6b8244948d8"
+    },
+    {
+      "bytes": 1345,
+      "exact_bytes": true,
+      "marker": "        func textView(\n            _ textView: UITextView,\n            primaryActionFor",
+      "origin": "wrapper",
+      "sha256": "1b400709788be82c3393c2348cda004207effca16fe19cd23f3f2163ce63cfe2"
+    },
+    {
+      "bytes": 3650,
+      "exact_bytes": true,
+      "marker": "        func textView(\n            _ textView: UITextView,\n            editMenuForTextIn",
+      "origin": "wrapper",
+      "sha256": "91f706b64bad1ef24b44ca6249a51c004249c00bd33ddfa657bc1ebce7e537d4"
+    },
+    {
+      "bytes": 183,
+      "exact_bytes": true,
+      "marker": "        fileprivate func retireAnnotationMenu(",
+      "origin": "wrapper",
+      "sha256": "2c4c66c3a6506227c6222c9e419501498e9afdbb5545573207b32c634331acb3"
+    },
+    {
+      "bytes": 2524,
+      "exact_bytes": true,
+      "marker": "        private func captureAnnotationMenu(",
+      "origin": "wrapper",
+      "sha256": "0e76dc2e166586fda5325957d97d2682f155437efd69cab888d2d2e34dbf51bf"
+    },
+    {
+      "bytes": 285,
+      "exact_bytes": true,
+      "marker": "        private static func performAnnotationMenuAction(",
+      "origin": "wrapper",
+      "sha256": "5c81060c599436aa87f3def34e3bcaf507be15004f1b686355afe3b426ef50c6"
+    },
+    {
+      "bytes": 1167,
+      "exact_bytes": true,
+      "marker": "        private func buildExistingAnnotationMenuChildren(",
+      "origin": "wrapper",
+      "sha256": "b837dd42b8ff54d3103b88d0da76dcf48c6f88382bd7bf8730ca58c54afb2ece"
+    },
+    {
+      "bytes": 1754,
+      "exact_bytes": true,
+      "marker": "        private func buildNewAnnotationMenuChildren(",
+      "origin": "wrapper",
+      "sha256": "8032c366f9a097178e75cdf44da9aec69f6497b8274b1d3a2add2494aa515708"
+    },
+    {
+      "bytes": 111,
+      "exact_bytes": true,
+      "marker": "    override func didMoveToWindow()",
+      "origin": "wrapper",
+      "sha256": "fa86474ddce1ee5a751d551f9781a2335babbbbe79ded7da6ee90e87d900540d"
+    },
+    {
+      "bytes": 147,
+      "exact_bytes": true,
+      "marker": "        textView.invalidateAnnotationMenu = {",
+      "origin": "wrapper",
+      "sha256": "1e0a2d562ff699e261526a3a13491d859d720b2fecec8d8e2db269f99b98060d"
+    }
+  ],
+  "headless_ui_ports": true,
+  "phase": "candidate",
+  "shell_sha256": "e7ed1cd13080c8ec92d7b0f56af3b3c4a863f56e439be4e2750d4b00dfd56581",
+  "whole_original_ui_compiled": false,
+  "wrapper_sha256": "a7c5969a9e601861f4e1cf2696eb74d553031fc9b617c307ca4c03683bf5695e"
+}

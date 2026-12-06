@@ -1,0 +1,45 @@
+{
+  "status": "VERIFIED_ARCHIVE_BYTE_MODE_READBACK",
+  "source": "d5d2a213e3f03e40309e27e6227468452c439bea",
+  "result_sha256": "f8c907c10d4262e952ff6b65ef23bb64f969b0914fcce9d731f0ec123fb72f40",
+  "archive": "/Users/m1/builds/otz-reader-menu-source-native-e4c21e0a/evidence/publication01/reader-menu-native-evidence.tar.gz",
+  "archive_bytes": 6108262,
+  "archive_sha256": "f8f94328d2d309c0b9b02ff92d854a6e0e5980a664705fe26a1c58d4ca5bbf69",
+  "members": 663,
+  "payload_bytes": 30616367,
+  "source_inputs": 153,
+  "product": [
+    {
+      "path": "Source/UI/iOS/Wrappers/iOSIbarotTextView.swift",
+      "bytes": 74054,
+      "sha256": "a7c5969a9e601861f4e1cf2696eb74d553031fc9b617c307ca4c03683bf5695e"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Annotation.swift",
+      "bytes": 11640,
+      "sha256": "d77f0dbfde095de2379fddeb12fa6ab201bc750c8c390809446b5d8a8d6b80ab"
+    }
+  ],
+  "patch_sha256": "2eb0ddf314cbb0042c6413e8de5e16d401376c883a2a4b28079d638b8e618d71",
+  "summary": [
+    {
+      "assertions": "89",
+      "failed": "32",
+      "passed": "8",
+      "phase": "baseline"
+    },
+    {
+      "assertions": "211",
+      "failed": "0",
+      "passed": "40",
+      "phase": "candidate"
+    }
+  ],
+  "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0",
+  "sdk": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+  "unique_raw_evidence_removed": false,
+  "compiler_caches_removed": false,
+  "excluded_regenerable_compiler_caches_retained_in_place": true,
+  "native_leases_terminal": true,
+  "finished_at": "2026-12-06T19:53:48.063646+00:00"
+}

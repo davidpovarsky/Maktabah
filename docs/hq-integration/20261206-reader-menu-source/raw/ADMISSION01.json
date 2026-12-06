@@ -1,0 +1,21 @@
+{
+  "before_bytes": 14584819712,
+  "incremental_bytes": 1073741824,
+  "os_margin_bytes": 4294967296,
+  "required_with_live_peers": 5368709120,
+  "peers": [],
+  "load": [
+    6.291015625,
+    6.47607421875,
+    18.42529296875
+  ],
+  "source": "232297d1878eeb756578d36fdf94c9ddca84eece",
+  "actual_host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "original_storage_module_sha256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+  "route": "Original plan/lock/lease/audit functions for non-Xcode Swift component; no tool modification",
+  "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    36854.\nPages active:                                 318401.\nPages inactive:                               316957.\nPages speculative:                              1280.\nPages throttled:                                   0.\nPages wired down:                             221136.\nPages purgeable:                                3032.\n\"Translation faults\":                    50382221856.\nPages copy-on-write:                      1404168603.\nPages zero filled:                       21463624863.\nPages reactivated:                        3091845325.\nPages purged:                              172961787.\nFile-backed pages:                            386775.\nAnonymous pages:                              249863.\nPages stored in compressor:                   476578.\nPages occupied by compressor:                 120420.\nDecompressions:                           2826916968.\nCompressions:                             4113160817.\nPageins:                                  2416554774.\nPageouts:                                   10543843.\nSwapins:                                    42160548.\nSwapouts:                                   50829547.\n",
+  "memory_pressure": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 66%\n",
+  "observed_free_inactive_speculative_bytes": 5817810944,
+  "component_ram_forecast_bytes": 1073741824,
+  "native_peer_processes": ""
+}

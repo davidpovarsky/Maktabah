@@ -1,0 +1,30 @@
+{
+  "before_bytes": 14437752832,
+  "incremental_bytes": 1073741824,
+  "os_margin_bytes": 4294967296,
+  "required_with_live_peers": 5905580032,
+  "peers": [
+    {
+      "workspace": "/Users/m1/builds/otz-resume-integration-e4c21e0a",
+      "project": "otzaria",
+      "pid": 73359,
+      "child_pid": 73445,
+      "profile": "root-pane-expo-original-producer-source01",
+      "estimate_incremental_bytes": 536870912
+    }
+  ],
+  "load": [
+    6.48583984375,
+    6.341796875,
+    16.0634765625
+  ],
+  "source": "8be76fc1ef6b1c32049c17168b4289fd24a937f8",
+  "actual_host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "original_storage_module_sha256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+  "route": "Original plan/lock/lease/audit functions for non-Xcode Swift component; no tool modification",
+  "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     6501.\nPages active:                                 325912.\nPages inactive:                               324065.\nPages speculative:                              1159.\nPages throttled:                                   0.\nPages wired down:                             224326.\nPages purgeable:                                1288.\n\"Translation faults\":                    50385964195.\nPages copy-on-write:                      1404382133.\nPages zero filled:                       21465283059.\nPages reactivated:                        3092022992.\nPages purged:                              172971812.\nFile-backed pages:                            438543.\nAnonymous pages:                              212593.\nPages stored in compressor:                   509962.\nPages occupied by compressor:                 133085.\nDecompressions:                           2827043663.\nCompressions:                             4113450082.\nPageins:                                  2417452573.\nPageouts:                                   10544839.\nSwapins:                                    42161651.\nSwapouts:                                   50829547.\n",
+  "memory_pressure": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 64%\n",
+  "observed_free_inactive_speculative_bytes": 5434982400,
+  "component_ram_forecast_bytes": 1073741824,
+  "native_peer_processes": ""
+}
