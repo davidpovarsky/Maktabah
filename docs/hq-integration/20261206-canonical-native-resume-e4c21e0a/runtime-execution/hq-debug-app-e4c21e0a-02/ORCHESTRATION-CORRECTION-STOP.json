@@ -1,0 +1,10 @@
+{
+  "atUTC": "2026-12-06T16:06:38.061974+00:00",
+  "child_pid": 84638,
+  "frozen_checkout": "04ec272b5d80e7edd294b232560a0532311feaaf",
+  "owner": "/root/build_release",
+  "pid": 84635,
+  "product_or_gate_source_changed": false,
+  "reason": "Correct retained legacy supervisor orchestration to existing original Debug consumer build arguments: --derived-data build/DerivedData --simulator-data-profile miniTest10. Downstream original hosted/matrix/capture product roots require canonical path. No successful app/native acceptance exists; all source/generation receipts and partial outputs will be preserved.",
+  "signal": "SIGINT_TO_OWN_SUPERVISOR"
+}

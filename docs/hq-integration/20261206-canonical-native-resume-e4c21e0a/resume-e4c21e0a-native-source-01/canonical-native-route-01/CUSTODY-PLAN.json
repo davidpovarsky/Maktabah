@@ -1,0 +1,106 @@
+{
+  "generated_outputs": [
+    {
+      "bytes": 1101057,
+      "path": "Maktabah.xcodeproj/project.pbxproj",
+      "sha256": "e92866b713fee6f88fb3fa14a5f4a56f4d2fd752a903d6b00b6f4a912f241377",
+      "symlink": null,
+      "tracked": true
+    },
+    {
+      "bytes": 1386,
+      "path": "Source/PrivacyInfo.xcprivacy",
+      "sha256": "e6946e8876416f5a802dcad79e6c629416788175e0fa078d46accfdc73752fc5",
+      "symlink": null,
+      "tracked": true
+    },
+    {
+      "bytes": 38,
+      "path": ".xcode.env",
+      "sha256": "d443202aa7349816e4d827d25a8c749e4ce610784f26a5c08002531f24ca5dbb",
+      "symlink": null,
+      "tracked": false
+    },
+    {
+      "bytes": 67,
+      "path": ".xcode.env.local",
+      "sha256": "26fd23788fe945f37e21735e827bf6150b3b90eb7de47deae9cf2beea5889dec",
+      "symlink": null,
+      "tracked": false
+    },
+    {
+      "bytes": 862,
+      "path": "GoogleService-Info.plist",
+      "sha256": "98dd977e4800839e64ded633dd03f310ee48ce1f3332df2d3fb13e0cbd4f6924",
+      "symlink": null,
+      "tracked": false
+    },
+    {
+      "bytes": 226,
+      "path": "Maktabah.xcworkspace/contents.xcworkspacedata",
+      "sha256": "d27bfdb7fb6d0dc873c287f7c4b84c161de200fec99b9a0fb11eec850896eb3f",
+      "symlink": null,
+      "tracked": false
+    },
+    {
+      "bytes": 12856,
+      "path": "Maktabah.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "sha256": "4e8de5a5d0b45093904d0062cffbba6d72319caf61f37720e5bd2a235c7d2cd3",
+      "symlink": null,
+      "tracked": false
+    },
+    {
+      "bytes": 102488,
+      "path": "Podfile.lock",
+      "sha256": "cb3e5fb1553a2f80eb62d5be5826c2fd2b7e450cb6f649e68c0a67312870e12f",
+      "symlink": null,
+      "tracked": false
+    },
+    {
+      "bytes": 109,
+      "path": "app.json",
+      "sha256": null,
+      "symlink": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/SefariaMobile/Upstream/app.json",
+      "tracked": false
+    },
+    {
+      "bytes": 116,
+      "path": "babel.config.js",
+      "sha256": null,
+      "symlink": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/SefariaMobile/Upstream/babel.config.js",
+      "tracked": false
+    },
+    {
+      "bytes": 116,
+      "path": "metro.config.js",
+      "sha256": null,
+      "symlink": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/SefariaMobile/Upstream/metro.config.js",
+      "tracked": false
+    },
+    {
+      "bytes": 113,
+      "path": "node_modules",
+      "sha256": null,
+      "symlink": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/SefariaMobile/Upstream/node_modules",
+      "tracked": false
+    },
+    {
+      "bytes": 113,
+      "path": "package.json",
+      "sha256": null,
+      "symlink": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/SefariaMobile/Upstream/package.json",
+      "tracked": false
+    }
+  ],
+  "interrupted_result_sha256": "ed6e4c049c5ca6300dd1b9811aed6da80580ea8c36d4bf5ba3f28222df47638b",
+  "no_product_or_gate_source_changes": true,
+  "old_hq_target": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/canonical-native-route-01/failed-original-hq-e4-02",
+  "partial_compiler_cache": {
+    "acceptance": "NONE; interrupted compiler cache only, Xcode owns validity and any reuse",
+    "canonical": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/DerivedData",
+    "directory_inode": 29752340,
+    "disk_usage_kib": 3073036,
+    "previous": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/hq-stage2/DerivedData"
+  },
+  "source": "04ec272b5d80e7edd294b232560a0532311feaaf"
+}

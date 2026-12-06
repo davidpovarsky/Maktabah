@@ -1,0 +1,60 @@
+{
+  "actual_free_bytes": 19196145664,
+  "atUTC": "2026-12-06T16:02:23.804358+00:00",
+  "checkout_sha": "04ec272b5d80e7edd294b232560a0532311feaaf",
+  "compiler_or_ui_acceptance": false,
+  "foreign_live_leases": [
+    {
+      "before_bytes": 19189665792,
+      "child_pid": 6187,
+      "derived": "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de",
+      "ephemeral": false,
+      "estimate_incremental_bytes": 3221225472,
+      "job_key": "e3550f5715301b02eaed04de",
+      "package_key": "d01f5ec1f95b0485c973c839",
+      "packages": "/Users/m1/caches/managed/packages/d01f5ec1f95b0485c973c839",
+      "pid": 6185,
+      "profile": "hanlin-integrated-ios27",
+      "project": "HanlinAI",
+      "sources": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de",
+      "started": "2026-12-06T16:01:29.368065+00:00",
+      "state": "running",
+      "workspace": "/Users/m1/builds/hanlin-integration-release-7d404929/source",
+      "workspace_lock_key": "288acbbea94b2ee2a3e6bd71.workspace.lock"
+    }
+  ],
+  "original_phase_observation": {
+    "checkout_sha": "04ec272b5d80e7edd294b232560a0532311feaaf",
+    "compiler_or_ui_credit": false,
+    "elapsed_seconds": 90.046,
+    "free_bytes": 19217350656,
+    "observed_at": "2026-12-06T16:02:17.621604+00:00",
+    "phase_authorized": false,
+    "plan": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/hq-debug-app-e4c21e0a-02-capacity/0001.json",
+    "plan_sha256": "49fcca90ed216ab72d34295f975d20eadd1310e84dee71bd909e98a3278d80eb",
+    "recorded_plan_hashes": {
+      "0001.json": "49fcca90ed216ab72d34295f975d20eadd1310e84dee71bd909e98a3278d80eb"
+    },
+    "required_bytes": 15032385536,
+    "status": "PHASE_ADMISSION_WAIT"
+  },
+  "owner": "/root/build_release",
+  "plan": {
+    "checkout_sha": "04ec272b5d80e7edd294b232560a0532311feaaf",
+    "compiler_remaining_bytes": 10737418240,
+    "margin_bytes": 4294967296,
+    "other_phases": [
+      {
+        "evidence": "Actual live original mac-storage lease e3550f5715301b02eaed04de",
+        "phase": "hanlin-integrated-ios27 e3550f5715301b02eaed04de",
+        "remaining_bytes": 3221225472
+      }
+    ],
+    "phase_authorized": true,
+    "reason": "Original HQ completed pinned Pods/SPM, authenticated all seven generated host outputs, and original SDK/app-target admission; observed its compiler phase wait. Fresh actual volume and original live leases fit unchanged10GiB compiler forecast plus4GiB OS margin. No build or native acceptance is inferred.",
+    "revision": 2,
+    "schema": "otzaria.compiler-capacity-plan/1"
+  },
+  "plan_sha256": "aa3febc27e78b88c68cd5a705de60c946fe3a789a13419a0d8f0881ccedbb099",
+  "required_bytes": 18253611008
+}

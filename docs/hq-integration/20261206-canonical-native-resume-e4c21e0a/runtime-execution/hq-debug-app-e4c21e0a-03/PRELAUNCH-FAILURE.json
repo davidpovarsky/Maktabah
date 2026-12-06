@@ -1,0 +1,7 @@
+{
+  "error": "Live foreign archive-stream lease omitted job_key/profile; original supervisor eager default indexed job_key.",
+  "original_app_started": false,
+  "retry_policy": "Use actual observed lease filename; preserve exact foreign growth and unchanged10Gi compiler+4Gi margin.",
+  "source_changed": false,
+  "status": "FAILED_BEFORE_LEASE_OR_ORIGINAL_HQ"
+}

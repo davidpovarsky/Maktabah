@@ -1,0 +1,4423 @@
+{
+  "action": "Preserve complete clean resolved checkout and failed original input preparation; next original extractor/resolver recreates canonical pinned checkout.",
+  "archive_package_revision": "157676f511990756fa4cd8337c744903d4dc9ef6",
+  "archive_tar_sha256": "9326dcb5cd80169971c77abc6b063a3729927d235509bab47f4c22c5276bc8b4",
+  "archive_zip_sha256": "9c0eb8afe950b93d40ed78507da45a7050babc39945f7fa3ae47d29db1686fdd",
+  "generated_outputs": [
+    {
+      "bytes": 862,
+      "path": "GoogleService-Info.plist",
+      "sha256": "98dd977e4800839e64ded633dd03f310ee48ce1f3332df2d3fb13e0cbd4f6924",
+      "symlink": null
+    },
+    {
+      "bytes": 109,
+      "path": "app.json",
+      "sha256": null,
+      "symlink": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/SefariaMobile/Upstream/app.json"
+    },
+    {
+      "bytes": 116,
+      "path": "babel.config.js",
+      "sha256": null,
+      "symlink": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/SefariaMobile/Upstream/babel.config.js"
+    },
+    {
+      "bytes": 116,
+      "path": "metro.config.js",
+      "sha256": null,
+      "symlink": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/SefariaMobile/Upstream/metro.config.js"
+    },
+    {
+      "bytes": 113,
+      "path": "node_modules",
+      "sha256": null,
+      "symlink": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/SefariaMobile/Upstream/node_modules"
+    },
+    {
+      "bytes": 113,
+      "path": "package.json",
+      "sha256": null,
+      "symlink": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/SefariaMobile/Upstream/package.json"
+    }
+  ],
+  "mismatches": [
+    {
+      "archive_bytes": 1330,
+      "archive_sha256": "f9033d925786c49f4e0170a28b41cdcedf205090ce257628822c66f0cad1f311",
+      "current_bytes": 4842,
+      "current_sha256": "f41074b7babe3839df635087e90ba39c0a4ce5012a1f096b0b3a9209d25969b6",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/PROJECT_BOARD.md"
+    },
+    {
+      "archive_bytes": 3799,
+      "archive_sha256": "1207279b1a2a31d9fa67f28d3d30860ed893faef10791eb9db73de9ffd1a3d20",
+      "current_bytes": 5032,
+      "current_sha256": "597448f0b85b0469a9dbb366924e58df9a41aab18d31baafc9f8cb88b2b65168",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/AGENTS.md"
+    },
+    {
+      "archive_bytes": 465,
+      "archive_sha256": "c7a6673be8075366258f07217e4753f67237b2b61dbff4f7dd0bc425b94bdb19",
+      "current_bytes": 499,
+      "current_sha256": "6876a103ae385006a605aff6bde494e131b8069a8dc07265bda0a98cb39c417b",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/.git/config"
+    },
+    {
+      "archive_bytes": 41,
+      "archive_sha256": "76b0ed73b56efce2a97f2f43391e4de19dfde213e6d99923886a55756244017e",
+      "current_bytes": 41,
+      "current_sha256": "ac5c104cbae41720622937628fa53239343aa3de874243d58d7ff59c2abbadad",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/.git/HEAD"
+    },
+    {
+      "archive_bytes": 985,
+      "archive_sha256": "583e1fa26244a01b648417455b2f35c2e04839ae082847e83788adc54d1a2747",
+      "current_bytes": 4190,
+      "current_sha256": "4b45e72350de2b5afca469a2319cafbf363cdae70ccb69e9147b7995fe0297d9",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/.git/packed-refs"
+    },
+    {
+      "archive_bytes": 569,
+      "archive_sha256": "f3f49bcc4b2c5291ef6340372b9915be5509b616b72bc0ab8673bdb386b66235",
+      "current_bytes": 519,
+      "current_sha256": "16a588949f2f70d74f44a2f634d5e29e86156a998d3372277ad20766ec88cb0d",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/.git/logs/HEAD"
+    },
+    {
+      "archive_bytes": 292,
+      "archive_sha256": "753eeb3dfe617ef05d97eb0017555d30091eef8e0d77a3c11aed0a2c3d3f9629",
+      "current_bytes": 284,
+      "current_sha256": "6dd40ad5a28c776143c640c09c87f9942553cdfda7cfe5fe633a96bc43069e9d",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/.git/logs/refs/remotes/origin/HEAD"
+    },
+    {
+      "archive_bytes": 292,
+      "archive_sha256": "753eeb3dfe617ef05d97eb0017555d30091eef8e0d77a3c11aed0a2c3d3f9629",
+      "current_bytes": 284,
+      "current_sha256": "6dd40ad5a28c776143c640c09c87f9942553cdfda7cfe5fe633a96bc43069e9d",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/.git/logs/refs/heads/codex/shared-torah-inspector"
+    },
+    {
+      "archive_bytes": 106,
+      "archive_sha256": "8beb576b06c3868dec771be65e1dde89422ff1aa40991ed0f80968e5cd75cd53",
+      "current_bytes": 140,
+      "current_sha256": "f94b2730a9ff0a9ae8e770461fbb1b01b7b00481fa27dddbe64e624a54b05d37",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/.git/objects/info/alternates"
+    },
+    {
+      "archive_bytes": 12249,
+      "archive_sha256": "65460b27bc6208d9fb609e7ce1d9decfb0b44dab75ad4a2caa9caee106cd605e",
+      "current_bytes": 21488,
+      "current_sha256": "7d04e086565377e9adec95ccbe1fd2bceb0f495a9bd1e128bb792a4e461746d6",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorCore/TorahInspectorRepository.swift"
+    },
+    {
+      "archive_bytes": 19884,
+      "archive_sha256": "fb11eb2f32c5a71334204abc05034b62b82409fcc32e543affb90e38d46a506e",
+      "current_bytes": 27450,
+      "current_sha256": "33270744a32c2de375c4a40cd9d446fd1ba99b06e598985ac77f01cdd6ee2bae",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorCore/Models.swift"
+    },
+    {
+      "archive_bytes": 3339,
+      "archive_sha256": "438395825b3f3ee17215b6e22482dcbaf63fe4c054e6217b81e733295a464b04",
+      "current_bytes": 3444,
+      "current_sha256": "90173f3198133c6a746d00c9a6af9ad8cd854f5643f924d98e9095133da5bbdc",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorCore/TorahReaderScrollStateMachine.swift"
+    },
+    {
+      "archive_bytes": 3256,
+      "archive_sha256": "e17914734a7d144ae9aeba7f71da0fa2f5e0a1a5d384f9771d5390df792ba423",
+      "current_bytes": 4030,
+      "current_sha256": "1f05f048fcdb8d0e6d81d94f8ee1fd9ab7eb22dff6781d4eb82265fd06f0df64",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorCore/TorahSourceTransfer.swift"
+    },
+    {
+      "archive_bytes": 1454,
+      "archive_sha256": "0dd619aec2c99454c66549e9684eba84c242fe94e108885f89569070819fcd09",
+      "current_bytes": 3367,
+      "current_sha256": "b0af58e759b976c15959232ac30ebcc190dce3646dfb6c31912a3ba6dde16954",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorUI/TorahInspectorRoute.swift"
+    },
+    {
+      "archive_bytes": 34081,
+      "archive_sha256": "cd90dfc36cc04be0e6110245dda5e990ee973f2b9d0ccac9f533425ba0ce024c",
+      "current_bytes": 65606,
+      "current_sha256": "c7de24ebeaf42242e5103135d22c9c6f73916254786a24775e3bfbe54b0234d8",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorUI/TorahSegmentDetailView.swift"
+    },
+    {
+      "archive_bytes": 919,
+      "archive_sha256": "97b8fe9e4e5d3a7f7715bd8e2f7cbf977db05fcc8d6c5c037618f7f6f365e962",
+      "current_bytes": 1173,
+      "current_sha256": "d18af67058d664aea1bc80752fc92241017286bc408f7c044cb742add0443e12",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorUI/TorahPlatformSupport.swift"
+    },
+    {
+      "archive_bytes": 1972,
+      "archive_sha256": "0528cfe4a74d622ed3b2b6e2faeeb94d93ad236a632ac47dc49c31abe09fb09a",
+      "current_bytes": 3656,
+      "current_sha256": "3b82fb35602991e6291ca8b982ca7e213a1d517ab9c4114a3c35c408f724253e",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorUI/TorahInspectorPresentation.swift"
+    },
+    {
+      "archive_bytes": 2219,
+      "archive_sha256": "f441d8b23eabae3bebc08fd654480ba3316edd800106417d4bedf57857957e73",
+      "current_bytes": 4327,
+      "current_sha256": "87152cba2910b1af3307134cf7c186799a9fdacfdd46f00e64b6910c70733ea0",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorUI/TorahStrings.swift"
+    },
+    {
+      "archive_bytes": 11276,
+      "archive_sha256": "25ff008c3b63d9a6387aa471b79f0f3d4f74db8305e2d7f8c71299767b54c0f6",
+      "current_bytes": 24097,
+      "current_sha256": "a29ee2072317435feb3b09e1a1a94e6ffe5eeb584a7b2676951ea266304a0dd8",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorUI/TorahSourceReaderView.swift"
+    },
+    {
+      "archive_bytes": 116,
+      "archive_sha256": "983faeebe39c36050909dff37f3bd1a75f8b8fe885142b22905d9cb05db8b0fd",
+      "current_bytes": 1902,
+      "current_sha256": "b6721610c9d7cdc9d7dd8b2bd67b62250cefb8780eb04b602b9d6d58ee0a6391",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorUI/TorahInspectorAppearance.swift"
+    },
+    {
+      "archive_bytes": 12500,
+      "archive_sha256": "1fd711576d023cdc828294f3ee7ae7f49ea4500498c391a53ee39ad2e35fd57d",
+      "current_bytes": 34402,
+      "current_sha256": "bc91fefc3717476a007de9792e0a197d78fb70f4d3f6135df860f7945d01efe1",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorUI/TorahInspectorView.swift"
+    },
+    {
+      "archive_bytes": 1498,
+      "archive_sha256": "26bcd62526ae1cc2bca147168ef954d2d00b67841ff8ae0d53da483166d39468",
+      "current_bytes": 5012,
+      "current_sha256": "94db2f8719a7d763c46ace88fbfc8dedc715332ced61214f6c2980761cbb1164",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorUI/TorahInspectorHostActions.swift"
+    },
+    {
+      "archive_bytes": 1303,
+      "archive_sha256": "75dbf6800fee66491fd9cbab3dcb0855f82dbd60436bf3f1f614f0b75ca254b1",
+      "current_bytes": 4437,
+      "current_sha256": "9cd1db4d0f727fd6738f4ae0e9c60a39b228a5347751a600191314a03af68cdf",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorUI/Resources/en.lproj/Localizable.strings"
+    },
+    {
+      "archive_bytes": 1545,
+      "archive_sha256": "73046688f08c17a7629eaa63360d324164bbe79857742444912b9e87b6c427ba",
+      "current_bytes": 5514,
+      "current_sha256": "3d871f852e86f2d4aed13f0136d704125cf091367844540669cb28110693da45",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorUI/Resources/he.lproj/Localizable.strings"
+    },
+    {
+      "archive_bytes": 1793,
+      "archive_sha256": "7459c660c3e21d25515f4ca95db3022a7a6e9ef39b6594b30c011dce1fb67f5e",
+      "current_bytes": 1817,
+      "current_sha256": "2a5ef5dbe8dfc2b924e31c3a1535f96eb971c50ede4862863784452a3c0d4d2a",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/.github/workflows/ci.yml"
+    },
+    {
+      "archive_bytes": 6036,
+      "archive_sha256": "9768fd2ef39299a9e4cddd78fe0bf9b990e94abf67db91571f5613c26ef9e74e",
+      "current_bytes": 17508,
+      "current_sha256": "d57ec0049dacaedfb80119e8c91f0ed0874bfc2ab018fee83c4a36b5a6df2a98",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/Tests/TorahInspectorUITests/TorahInspectorHostActionsTests.swift"
+    },
+    {
+      "archive_bytes": 20346,
+      "archive_sha256": "d4af535b99104285871bea8bbf957177e18a4021aa4409215500d64744cc8c33",
+      "current_bytes": 27217,
+      "current_sha256": "a2ac6d0d29857f7ff1694fa709883d6a0c115a36a0eccf7f37d46b7b306b0487",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/Tests/TorahInspectorCoreTests/TorahInspectorCoreTests.swift"
+    }
+  ],
+  "no_guard_or_source_changes": true,
+  "package_inode": 29621586,
+  "package_inventory": [
+    {
+      "bytes": 192,
+      "inode": 29622116,
+      "mode": 493,
+      "path": ".agents",
+      "uid": 501
+    },
+    {
+      "bytes": 288,
+      "inode": 29622117,
+      "mode": 493,
+      "path": ".agents/agents",
+      "uid": 501
+    },
+    {
+      "bytes": 860,
+      "inode": 29622119,
+      "mode": 292,
+      "path": ".agents/agents/dana.md",
+      "sha256": "b277025f8a48899f8f3c9d1d395e1e856a46e340c6e89088ffac32bfc70a943f",
+      "uid": 501
+    },
+    {
+      "bytes": 860,
+      "inode": 29622122,
+      "mode": 292,
+      "path": ".agents/agents/eitan.md",
+      "sha256": "7b12cdef4ecfa784711c1a1935fdfcb0a854cf94f5c755097850b3fb77bc75c6",
+      "uid": 501
+    },
+    {
+      "bytes": 829,
+      "inode": 29622124,
+      "mode": 292,
+      "path": ".agents/agents/maya.md",
+      "sha256": "713d05011d938e11cb8f14cd57756a2320d4f6a437a92a6ca2df9a9339b5c040",
+      "uid": 501
+    },
+    {
+      "bytes": 838,
+      "inode": 29622125,
+      "mode": 292,
+      "path": ".agents/agents/noam.md",
+      "sha256": "482ff01dc1614065363a0832735dff1f7a8c78899ea27abe46c64a9428381d4e",
+      "uid": 501
+    },
+    {
+      "bytes": 862,
+      "inode": 29622127,
+      "mode": 292,
+      "path": ".agents/agents/roni.md",
+      "sha256": "a113a19672067a8fbd92d5816bd5fb002bf83889bbf0e3eea3b6cf26613015e4",
+      "uid": 501
+    },
+    {
+      "bytes": 840,
+      "inode": 29622128,
+      "mode": 292,
+      "path": ".agents/agents/tomer.md",
+      "sha256": "a428bfc5ce94a2cad0a7265532d479eb322fabaa3f8a967e5b54233e6f83bcba",
+      "uid": 501
+    },
+    {
+      "bytes": 829,
+      "inode": 29622129,
+      "mode": 292,
+      "path": ".agents/agents/yael.md",
+      "sha256": "03198dc571b7e1a1a01bf06ea062ef58f89d77cc9d77dc659c9b42c0ef945535",
+      "uid": 501
+    },
+    {
+      "bytes": 288,
+      "inode": 29622130,
+      "mode": 493,
+      "path": ".agents/roles",
+      "uid": 501
+    },
+    {
+      "bytes": 859,
+      "inode": 29622131,
+      "mode": 292,
+      "path": ".agents/roles/dana.md",
+      "sha256": "26bec42f8bd2fdc437506674be8ef5e168a3c37453ccbbc2845794e607598c51",
+      "uid": 501
+    },
+    {
+      "bytes": 841,
+      "inode": 29622132,
+      "mode": 292,
+      "path": ".agents/roles/eitan.md",
+      "sha256": "83a92d77319cdfe46762b35a942d242bb4a456d1930f281edb0a417432d9c3aa",
+      "uid": 501
+    },
+    {
+      "bytes": 844,
+      "inode": 29622133,
+      "mode": 292,
+      "path": ".agents/roles/maya.md",
+      "sha256": "8b325e3848297daab000d8026c563171c4ac0707e07b6597833ca6a0944c03fb",
+      "uid": 501
+    },
+    {
+      "bytes": 844,
+      "inode": 29622134,
+      "mode": 292,
+      "path": ".agents/roles/noam.md",
+      "sha256": "b2f1aec90b55ec5ff5315eb0dd65b928f2a25bb2d74c76bd7b97572c8b676aef",
+      "uid": 501
+    },
+    {
+      "bytes": 868,
+      "inode": 29622135,
+      "mode": 292,
+      "path": ".agents/roles/roni.md",
+      "sha256": "45cea319d08b9e5341cc409974cbcb738a94a9feeb255dd2da7d5b222ab5d4c1",
+      "uid": 501
+    },
+    {
+      "bytes": 837,
+      "inode": 29622136,
+      "mode": 292,
+      "path": ".agents/roles/tomer.md",
+      "sha256": "ea43aa04dc957a4a8629d1cf0f19b435ad7c4f1c7b37220989aa9652a59a960b",
+      "uid": 501
+    },
+    {
+      "bytes": 846,
+      "inode": 29622137,
+      "mode": 292,
+      "path": ".agents/roles/yael.md",
+      "sha256": "7932230330f80c495bb9fbac56f32b41249ecdfe95677b1136b120eefddaa34e",
+      "uid": 501
+    },
+    {
+      "bytes": 96,
+      "inode": 29622138,
+      "mode": 493,
+      "path": ".agents/rules",
+      "uid": 501
+    },
+    {
+      "bytes": 2053,
+      "inode": 29622139,
+      "mode": 292,
+      "path": ".agents/rules/ai-team-router.md",
+      "sha256": "c124467f7951110eb25d17a80fe7c5bcb798ba9016e112266e2f26fe8468bed4",
+      "uid": 501
+    },
+    {
+      "bytes": 96,
+      "inode": 29622140,
+      "mode": 493,
+      "path": ".agents/skills",
+      "uid": 501
+    },
+    {
+      "bytes": 96,
+      "inode": 29622141,
+      "mode": 493,
+      "path": ".agents/skills/asana-team-coordination",
+      "uid": 501
+    },
+    {
+      "bytes": 2196,
+      "inode": 29622142,
+      "mode": 292,
+      "path": ".agents/skills/asana-team-coordination/SKILL.md",
+      "sha256": "2035599425eb1874a130e80231a0bb9306b51658ea5d4919f18ca4c9647da1f4",
+      "uid": 501
+    },
+    {
+      "bytes": 96,
+      "inode": 29622143,
+      "mode": 493,
+      "path": ".codex",
+      "uid": 501
+    },
+    {
+      "bytes": 288,
+      "inode": 29622144,
+      "mode": 493,
+      "path": ".codex/agents",
+      "uid": 501
+    },
+    {
+      "bytes": 749,
+      "inode": 29622145,
+      "mode": 292,
+      "path": ".codex/agents/dana.toml",
+      "sha256": "7db051c696283cd2bac6bf7f9647dab6250a6a0526e1e00ac21f69cf2d436c2c",
+      "uid": 501
+    },
+    {
+      "bytes": 766,
+      "inode": 29622146,
+      "mode": 292,
+      "path": ".codex/agents/eitan.toml",
+      "sha256": "d046f7fff5948773c597a5b60eba6a87fc13bd5b9b18e95795fd3d27339255b8",
+      "uid": 501
+    },
+    {
+      "bytes": 707,
+      "inode": 29622147,
+      "mode": 292,
+      "path": ".codex/agents/maya.toml",
+      "sha256": "9b60c6fd34d4a2aad58f24652a4b204a1e81018ee036681d1b3e7da6cf2c3c28",
+      "uid": 501
+    },
+    {
+      "bytes": 728,
+      "inode": 29622148,
+      "mode": 292,
+      "path": ".codex/agents/noam.toml",
+      "sha256": "5e6ba26a1199030a4f8ff7a72ed57d5193104d9307e6b95355c06d7d8c8c591e",
+      "uid": 501
+    },
+    {
+      "bytes": 762,
+      "inode": 29622149,
+      "mode": 292,
+      "path": ".codex/agents/roni.toml",
+      "sha256": "23c028df6f1ff27bac18347d04047843671b5bfb999276ad31ade8610064bb9a",
+      "uid": 501
+    },
+    {
+      "bytes": 730,
+      "inode": 29622150,
+      "mode": 292,
+      "path": ".codex/agents/tomer.toml",
+      "sha256": "4ef4d1af00187b8fedf62c0fc49474b811bf3413398bd41fda2d304a987bbd3c",
+      "uid": 501
+    },
+    {
+      "bytes": 737,
+      "inode": 29622151,
+      "mode": 292,
+      "path": ".codex/agents/yael.toml",
+      "sha256": "9c2b84bdc2c0393b75ba931fe0fc70166d2f2aea9889d9d76248b86bdb186701",
+      "uid": 501
+    },
+    {
+      "bytes": 384,
+      "inode": 29621587,
+      "mode": 493,
+      "path": ".git",
+      "uid": 501
+    },
+    {
+      "bytes": 41,
+      "inode": 29622649,
+      "mode": 292,
+      "path": ".git/HEAD",
+      "sha256": "ac5c104cbae41720622937628fa53239343aa3de874243d58d7ff59c2abbadad",
+      "uid": 501
+    },
+    {
+      "bytes": 499,
+      "inode": 29622050,
+      "mode": 292,
+      "path": ".git/config",
+      "sha256": "6876a103ae385006a605aff6bde494e131b8069a8dc07265bda0a98cb39c417b",
+      "uid": 501
+    },
+    {
+      "bytes": 73,
+      "inode": 29621604,
+      "mode": 292,
+      "path": ".git/description",
+      "sha256": "85ab6c163d43a17ea9cf7788308bca1466f1b0a8d1cc92e26e9bf63da4062aee",
+      "uid": 501
+    },
+    {
+      "bytes": 512,
+      "inode": 29621605,
+      "mode": 493,
+      "path": ".git/hooks",
+      "uid": 501
+    },
+    {
+      "bytes": 478,
+      "inode": 29621622,
+      "mode": 365,
+      "path": ".git/hooks/applypatch-msg.sample",
+      "sha256": "0223497a0b8b033aa58a3a521b8629869386cf7ab0e2f101963d328aa62193f7",
+      "uid": 501
+    },
+    {
+      "bytes": 1972,
+      "inode": 29621606,
+      "mode": 365,
+      "path": ".git/hooks/commit-msg.sample",
+      "sha256": "efc1401b0e99d1ff51494d154d98b46c1e99059bcd8bf9f73cecde19fd3eb23b",
+      "uid": 501
+    },
+    {
+      "bytes": 4611,
+      "inode": 29621625,
+      "mode": 365,
+      "path": ".git/hooks/fsmonitor-watchman.sample",
+      "sha256": "9159720099ad5595b8e66645cbfd47763c1e920f46e0b50ae75e642bbec57ef0",
+      "uid": 501
+    },
+    {
+      "bytes": 189,
+      "inode": 29621632,
+      "mode": 365,
+      "path": ".git/hooks/post-update.sample",
+      "sha256": "81765af2daef323061dcbc5e61fc16481cb74b3bac9ad8a174b186523586f6c5",
+      "uid": 501
+    },
+    {
+      "bytes": 424,
+      "inode": 29621644,
+      "mode": 365,
+      "path": ".git/hooks/pre-applypatch.sample",
+      "sha256": "e15c5b469ea3e0a695bea6f2c82bcf8e62821074939ddd85b77e0007ff165475",
+      "uid": 501
+    },
+    {
+      "bytes": 1649,
+      "inode": 29621620,
+      "mode": 365,
+      "path": ".git/hooks/pre-commit.sample",
+      "sha256": "57185b7b9f05239d7ab52db045f5b89eb31348d7b2177eab214f5eb872e1971b",
+      "uid": 501
+    },
+    {
+      "bytes": 416,
+      "inode": 29621641,
+      "mode": 365,
+      "path": ".git/hooks/pre-merge-commit.sample",
+      "sha256": "d3825a70337940ebbd0a5c072984e13245920cdf8898bd225c8d27a6dfc9cb53",
+      "uid": 501
+    },
+    {
+      "bytes": 1374,
+      "inode": 29621646,
+      "mode": 365,
+      "path": ".git/hooks/pre-push.sample",
+      "sha256": "ecce9c7e04d3f5dd9d8ada81753dd1d549a9634b26770042b58dda00217d086a",
+      "uid": 501
+    },
+    {
+      "bytes": 4898,
+      "inode": 29621612,
+      "mode": 365,
+      "path": ".git/hooks/pre-rebase.sample",
+      "sha256": "4febce867790052338076f4e66cc47efb14879d18097d1d61c8261859eaaa7b3",
+      "uid": 501
+    },
+    {
+      "bytes": 544,
+      "inode": 29621626,
+      "mode": 365,
+      "path": ".git/hooks/pre-receive.sample",
+      "sha256": "a4c3d2b9c7bb3fd8d1441c31bd4ee71a595d66b44fcf49ddb310252320169989",
+      "uid": 501
+    },
+    {
+      "bytes": 1492,
+      "inode": 29621628,
+      "mode": 365,
+      "path": ".git/hooks/prepare-commit-msg.sample",
+      "sha256": "e9ddcaa4189fddd25ed97fc8c789eca7b6ca16390b2392ae3276f0c8e1aa4619",
+      "uid": 501
+    },
+    {
+      "bytes": 2783,
+      "inode": 29621650,
+      "mode": 365,
+      "path": ".git/hooks/push-to-checkout.sample",
+      "sha256": "a53d0741798b287c6dd7afa64aee473f305e65d3f49463bb9d7408ec3b12bf5f",
+      "uid": 501
+    },
+    {
+      "bytes": 2308,
+      "inode": 29621617,
+      "mode": 365,
+      "path": ".git/hooks/sendemail-validate.sample",
+      "sha256": "44ebfc923dc5466bc009602f0ecf067b9c65459abfe8868ddc49b78e6ced7a92",
+      "uid": 501
+    },
+    {
+      "bytes": 3650,
+      "inode": 29621647,
+      "mode": 365,
+      "path": ".git/hooks/update.sample",
+      "sha256": "8d5f2fa83e103cf08b57eaa67521df9194f45cbdbcb37da52ad586097a14d106",
+      "uid": 501
+    },
+    {
+      "bytes": 62392,
+      "inode": 29629885,
+      "mode": 420,
+      "path": ".git/index",
+      "sha256": "c1ed2e72072df9f83191ad913eb28b23835ef2e770d1c2ac0dbe6ee305214ba7",
+      "uid": 501
+    },
+    {
+      "bytes": 96,
+      "inode": 29621602,
+      "mode": 493,
+      "path": ".git/info",
+      "uid": 501
+    },
+    {
+      "bytes": 240,
+      "inode": 29621603,
+      "mode": 292,
+      "path": ".git/info/exclude",
+      "sha256": "6671fe83b7a07c8932ee89164d1f2793b2318058eb8b98dc5c06ee0a5a3b0ec1",
+      "uid": 501
+    },
+    {
+      "bytes": 128,
+      "inode": 29622018,
+      "mode": 493,
+      "path": ".git/logs",
+      "uid": 501
+    },
+    {
+      "bytes": 519,
+      "inode": 29622039,
+      "mode": 292,
+      "path": ".git/logs/HEAD",
+      "sha256": "16a588949f2f70d74f44a2f634d5e29e86156a998d3372277ad20766ec88cb0d",
+      "uid": 501
+    },
+    {
+      "bytes": 128,
+      "inode": 29622020,
+      "mode": 493,
+      "path": ".git/logs/refs",
+      "uid": 501
+    },
+    {
+      "bytes": 96,
+      "inode": 29622040,
+      "mode": 493,
+      "path": ".git/logs/refs/heads",
+      "uid": 501
+    },
+    {
+      "bytes": 96,
+      "inode": 29622041,
+      "mode": 493,
+      "path": ".git/logs/refs/heads/codex",
+      "uid": 501
+    },
+    {
+      "bytes": 284,
+      "inode": 29622042,
+      "mode": 292,
+      "path": ".git/logs/refs/heads/codex/shared-torah-inspector",
+      "sha256": "6dd40ad5a28c776143c640c09c87f9942553cdfda7cfe5fe633a96bc43069e9d",
+      "uid": 501
+    },
+    {
+      "bytes": 96,
+      "inode": 29622022,
+      "mode": 493,
+      "path": ".git/logs/refs/remotes",
+      "uid": 501
+    },
+    {
+      "bytes": 96,
+      "inode": 29622023,
+      "mode": 493,
+      "path": ".git/logs/refs/remotes/origin",
+      "uid": 501
+    },
+    {
+      "bytes": 284,
+      "inode": 29622024,
+      "mode": 292,
+      "path": ".git/logs/refs/remotes/origin/HEAD",
+      "sha256": "6dd40ad5a28c776143c640c09c87f9942553cdfda7cfe5fe633a96bc43069e9d",
+      "uid": 501
+    },
+    {
+      "bytes": 128,
+      "inode": 29621716,
+      "mode": 493,
+      "path": ".git/objects",
+      "uid": 501
+    },
+    {
+      "bytes": 96,
+      "inode": 29621718,
+      "mode": 493,
+      "path": ".git/objects/info",
+      "uid": 501
+    },
+    {
+      "bytes": 140,
+      "inode": 29621999,
+      "mode": 292,
+      "path": ".git/objects/info/alternates",
+      "sha256": "f94b2730a9ff0a9ae8e770461fbb1b01b7b00481fa27dddbe64e624a54b05d37",
+      "uid": 501
+    },
+    {
+      "bytes": 64,
+      "inode": 29621717,
+      "mode": 493,
+      "path": ".git/objects/pack",
+      "uid": 501
+    },
+    {
+      "bytes": 4190,
+      "inode": 29622006,
+      "mode": 292,
+      "path": ".git/packed-refs",
+      "sha256": "4b45e72350de2b5afca469a2319cafbf363cdae70ccb69e9147b7995fe0297d9",
+      "uid": 501
+    },
+    {
+      "bytes": 160,
+      "inode": 29621732,
+      "mode": 493,
+      "path": ".git/refs",
+      "uid": 501
+    },
+    {
+      "bytes": 96,
+      "inode": 29621981,
+      "mode": 493,
+      "path": ".git/refs/heads",
+      "uid": 501
+    },
+    {
+      "bytes": 96,
+      "inode": 29622036,
+      "mode": 493,
+      "path": ".git/refs/heads/codex",
+      "uid": 501
+    },
+    {
+      "bytes": 41,
+      "inode": 29622037,
+      "mode": 292,
+      "path": ".git/refs/heads/codex/shared-torah-inspector",
+      "sha256": "74fc7f36325cf4f13aef117df087f99346ec23632603dabff5cc39318edffd64",
+      "uid": 501
+    },
+    {
+      "bytes": 96,
+      "inode": 29622012,
+      "mode": 493,
+      "path": ".git/refs/remotes",
+      "uid": 501
+    },
+    {
+      "bytes": 96,
+      "inode": 29622013,
+      "mode": 493,
+      "path": ".git/refs/remotes/origin",
+      "uid": 501
+    },
+    {
+      "bytes": 54,
+      "inode": 29622015,
+      "mode": 292,
+      "path": ".git/refs/remotes/origin/HEAD",
+      "sha256": "f4457222e0a8b3e323beb5df41434e3e2de0f4fd85eebc096116e857be0bd26d",
+      "uid": 501
+    },
+    {
+      "bytes": 64,
+      "inode": 29621988,
+      "mode": 493,
+      "path": ".git/refs/tags",
+      "uid": 501
+    },
+    {
+      "bytes": 96,
+      "inode": 29622152,
+      "mode": 493,
+      "path": ".github",
+      "uid": 501
+    },
+    {
+      "bytes": 160,
+      "inode": 29622153,
+      "mode": 493,
+      "path": ".github/workflows",
+      "uid": 501
+    },
+    {
+      "bytes": 1817,
+      "inode": 29622154,
+      "mode": 292,
+      "path": ".github/workflows/ci.yml",
+      "sha256": "2a5ef5dbe8dfc2b924e31c3a1535f96eb971c50ede4862863784452a3c0d4d2a",
+      "uid": 501
+    },
+    {
+      "bytes": 1027,
+      "inode": 29622156,
+      "mode": 292,
+      "path": ".github/workflows/common-sdk-focused.yml",
+      "sha256": "fe3003027fa9f17416404d2ff04535ca37900cedff2bb6a94d789f2e1b7b3952",
+      "uid": 501
+    },
+    {
+      "bytes": 6198,
+      "inode": 29622157,
+      "mode": 292,
+      "path": ".github/workflows/ios27-side-sheet.yml",
+      "sha256": "2447c8dc171852c22b0a096e5a22d75017a80517bac2463925f22066a1da6244",
+      "uid": 501
+    },
+    {
+      "bytes": 28,
+      "inode": 29622158,
+      "mode": 292,
+      "path": ".gitignore",
+      "sha256": "0127b47d29f25aa72765aeae42b027a0ef39344d8917cebcc56ffcc8494076b3",
+      "uid": 501
+    },
+    {
+      "bytes": 96,
+      "inode": 29636918,
+      "mode": 511,
+      "path": ".swiftpm",
+      "uid": 501
+    },
+    {
+      "bytes": 64,
+      "inode": 29636919,
+      "mode": 511,
+      "path": ".swiftpm/xcode",
+      "uid": 501
+    },
+    {
+      "bytes": 5032,
+      "inode": 29622159,
+      "mode": 292,
+      "path": "AGENTS.md",
+      "sha256": "597448f0b85b0469a9dbb366924e58df9a41aab18d31baafc9f8cb88b2b65168",
+      "uid": 501
+    },
+    {
+      "bytes": 160,
+      "inode": 29622160,
+      "mode": 493,
+      "path": "Demo",
+      "uid": 501
+    },
+    {
+      "bytes": 96,
+      "inode": 29622161,
+      "mode": 493,
+      "path": "Demo/App",
+      "uid": 501
+    },
+    {
+      "bytes": 9904,
+      "inode": 29622162,
+      "mode": 292,
+      "path": "Demo/App/TorahInspectorSheetDemoApp.swift",
+      "sha256": "ceda66286722b941b8e61eb471011f79375532421cc12707bdba291a0556bb04",
+      "uid": 501
+    },
+    {
+      "bytes": 96,
+      "inode": 29622163,
+      "mode": 493,
+      "path": "Demo/UITests",
+      "uid": 501
+    },
+    {
+      "bytes": 4195,
+      "inode": 29622164,
+      "mode": 292,
+      "path": "Demo/UITests/TorahInspectorSheetDemoUITests.swift",
+      "sha256": "7e0ce07d4cb528dfdbd8d7e5f08e4e61ea0373c11d5755d1cb3181fdc490d7d6",
+      "uid": 501
+    },
+    {
+      "bytes": 1047,
+      "inode": 29622165,
+      "mode": 292,
+      "path": "Demo/project.yml",
+      "sha256": "a9673f5d4730764352892bbd0a9cdc57f3236623a67e493b6591e27e2b79cf13",
+      "uid": 501
+    },
+    {
+      "bytes": 1534,
+      "inode": 29622166,
+      "mode": 292,
+      "path": "GEMINI.md",
+      "sha256": "a52c0e41396a8484f92bb37dd5cc3ece5543610e654096e87237db8497391c9f",
+      "uid": 501
+    },
+    {
+      "bytes": 4842,
+      "inode": 29622167,
+      "mode": 292,
+      "path": "PROJECT_BOARD.md",
+      "sha256": "f41074b7babe3839df635087e90ba39c0a4ce5012a1f096b0b3a9209d25969b6",
+      "uid": 501
+    },
+    {
+      "bytes": 841,
+      "inode": 29622168,
+      "mode": 292,
+      "path": "Package.swift",
+      "sha256": "2fd7d2fda776da4ee55a50a67d6cfd8b7171f2311304a8d836fb5e4b7ad86401",
+      "uid": 501
+    },
+    {
+      "bytes": 212,
+      "inode": 29622169,
+      "mode": 292,
+      "path": "README.md",
+      "sha256": "83491191372f1c41c7bddd91b9e877a90e124ba9fa192697627ad2c551b380e4",
+      "uid": 501
+    },
+    {
+      "bytes": 128,
+      "inode": 29622170,
+      "mode": 493,
+      "path": "Sources",
+      "uid": 501
+    },
+    {
+      "bytes": 512,
+      "inode": 29622171,
+      "mode": 493,
+      "path": "Sources/TorahInspectorCore",
+      "uid": 501
+    },
+    {
+      "bytes": 27450,
+      "inode": 29622172,
+      "mode": 292,
+      "path": "Sources/TorahInspectorCore/Models.swift",
+      "sha256": "33270744a32c2de375c4a40cd9d446fd1ba99b06e598985ac77f01cdd6ee2bae",
+      "uid": 501
+    },
+    {
+      "bytes": 510,
+      "inode": 29622173,
+      "mode": 292,
+      "path": "Sources/TorahInspectorCore/ProviderProtocols.swift",
+      "sha256": "9f5f28f1d71a97831827dce5dfe2324a60460fc7760137b9527e4c3815d20273",
+      "uid": 501
+    },
+    {
+      "bytes": 7112,
+      "inode": 29622174,
+      "mode": 292,
+      "path": "Sources/TorahInspectorCore/TorahCorpusAccess.swift",
+      "sha256": "5f1f4045beafe8394a5e66c16796eb1da686f464a73cf826ab91f5e383e81eb9",
+      "uid": 501
+    },
+    {
+      "bytes": 10562,
+      "inode": 29622175,
+      "mode": 292,
+      "path": "Sources/TorahInspectorCore/TorahCorpusFileLease.swift",
+      "sha256": "5df4980acefdfe78a38bf71ba9fe118510ecb67f76c0ced0d74429fc6b916674",
+      "uid": 501
+    },
+    {
+      "bytes": 21086,
+      "inode": 29622176,
+      "mode": 292,
+      "path": "Sources/TorahInspectorCore/TorahCorpusManifestReader.swift",
+      "sha256": "183dc0c608f0bd4e6cd74841ac3f1278437f391ab1e711ad0919c85a7cb3d6e4",
+      "uid": 501
+    },
+    {
+      "bytes": 461,
+      "inode": 29622177,
+      "mode": 292,
+      "path": "Sources/TorahInspectorCore/TorahInspectorCoordinator.swift",
+      "sha256": "fccfc25ee56e165c6559aba52a1ccec39d10db6fd6a94a91c867cd38dc693116",
+      "uid": 501
+    },
+    {
+      "bytes": 21488,
+      "inode": 29622178,
+      "mode": 292,
+      "path": "Sources/TorahInspectorCore/TorahInspectorRepository.swift",
+      "sha256": "7d04e086565377e9adec95ccbe1fd2bceb0f495a9bd1e128bb792a4e461746d6",
+      "uid": 501
+    },
+    {
+      "bytes": 17551,
+      "inode": 29622179,
+      "mode": 292,
+      "path": "Sources/TorahInspectorCore/TorahProviderRegistry.swift",
+      "sha256": "4590436597ab1a6bfa9d76d665eaef087251236ce9d145b7378217e79d13faf8",
+      "uid": 501
+    },
+    {
+      "bytes": 3444,
+      "inode": 29622180,
+      "mode": 292,
+      "path": "Sources/TorahInspectorCore/TorahReaderScrollStateMachine.swift",
+      "sha256": "90173f3198133c6a746d00c9a6af9ad8cd854f5643f924d98e9095133da5bbdc",
+      "uid": 501
+    },
+    {
+      "bytes": 355,
+      "inode": 29622181,
+      "mode": 292,
+      "path": "Sources/TorahInspectorCore/TorahRelatedDocumentsAccessError.swift",
+      "sha256": "0ff22bb5a56ddff0235e7b6c5188c737b110cb2848d7e17dcaefc3ca1d6df2e6",
+      "uid": 501
+    },
+    {
+      "bytes": 6055,
+      "inode": 29622182,
+      "mode": 292,
+      "path": "Sources/TorahInspectorCore/TorahSearch.swift",
+      "sha256": "dc3af9866f5421fd0c4979dbd905142aa1da66b0c9faf8572d6cc42ca70e8b3a",
+      "uid": 501
+    },
+    {
+      "bytes": 9015,
+      "inode": 29622183,
+      "mode": 292,
+      "path": "Sources/TorahInspectorCore/TorahSourceReference.swift",
+      "sha256": "2eb31a395b85910005e3d3c208201a679b9f6596addf3e126e9a8d20d1803497",
+      "uid": 501
+    },
+    {
+      "bytes": 4030,
+      "inode": 29622184,
+      "mode": 292,
+      "path": "Sources/TorahInspectorCore/TorahSourceTransfer.swift",
+      "sha256": "1f05f048fcdb8d0e6d81d94f8ee1fd9ab7eb22dff6781d4eb82265fd06f0df64",
+      "uid": 501
+    },
+    {
+      "bytes": 2005,
+      "inode": 29622186,
+      "mode": 292,
+      "path": "Sources/TorahInspectorCore/TorahToolSelectorStateMachine.swift",
+      "sha256": "34dda44a571764ea98e43449422340ad7a00dbe4b0d43c0036d7d48ad8119729",
+      "uid": 501
+    },
+    {
+      "bytes": 672,
+      "inode": 29622189,
+      "mode": 493,
+      "path": "Sources/TorahInspectorUI",
+      "uid": 501
+    },
+    {
+      "bytes": 128,
+      "inode": 29622190,
+      "mode": 493,
+      "path": "Sources/TorahInspectorUI/Resources",
+      "uid": 501
+    },
+    {
+      "bytes": 96,
+      "inode": 29622191,
+      "mode": 493,
+      "path": "Sources/TorahInspectorUI/Resources/en.lproj",
+      "uid": 501
+    },
+    {
+      "bytes": 4437,
+      "inode": 29622192,
+      "mode": 292,
+      "path": "Sources/TorahInspectorUI/Resources/en.lproj/Localizable.strings",
+      "sha256": "9cd1db4d0f727fd6738f4ae0e9c60a39b228a5347751a600191314a03af68cdf",
+      "uid": 501
+    },
+    {
+      "bytes": 96,
+      "inode": 29622193,
+      "mode": 493,
+      "path": "Sources/TorahInspectorUI/Resources/he.lproj",
+      "uid": 501
+    },
+    {
+      "bytes": 5514,
+      "inode": 29622194,
+      "mode": 292,
+      "path": "Sources/TorahInspectorUI/Resources/he.lproj/Localizable.strings",
+      "sha256": "3d871f852e86f2d4aed13f0136d704125cf091367844540669cb28110693da45",
+      "uid": 501
+    },
+    {
+      "bytes": 1858,
+      "inode": 29622195,
+      "mode": 292,
+      "path": "Sources/TorahInspectorUI/TorahDocumentLoadLifetime.swift",
+      "sha256": "517de18756e2443d59a622b867bf56681f45adc0a24b7cbb12204f18b22c7fe7",
+      "uid": 501
+    },
+    {
+      "bytes": 8304,
+      "inode": 29622196,
+      "mode": 292,
+      "path": "Sources/TorahInspectorUI/TorahInspectorAICapability.swift",
+      "sha256": "21c26c035b2c9fc10c95a6251f2b375f31c0ec4e10bb6790f5034d57f09754ff",
+      "uid": 501
+    },
+    {
+      "bytes": 1902,
+      "inode": 29622197,
+      "mode": 292,
+      "path": "Sources/TorahInspectorUI/TorahInspectorAppearance.swift",
+      "sha256": "b6721610c9d7cdc9d7dd8b2bd67b62250cefb8780eb04b602b9d6d58ee0a6391",
+      "uid": 501
+    },
+    {
+      "bytes": 5012,
+      "inode": 29622198,
+      "mode": 292,
+      "path": "Sources/TorahInspectorUI/TorahInspectorHostActions.swift",
+      "sha256": "94db2f8719a7d763c46ace88fbfc8dedc715332ced61214f6c2980761cbb1164",
+      "uid": 501
+    },
+    {
+      "bytes": 20634,
+      "inode": 29622199,
+      "mode": 292,
+      "path": "Sources/TorahInspectorUI/TorahInspectorNavigationSurface.swift",
+      "sha256": "8ebf45c900f30ccf48fd5f6efa61a0d204f4bb08c178f1b3fa473b9307e31114",
+      "uid": 501
+    },
+    {
+      "bytes": 3656,
+      "inode": 29622200,
+      "mode": 292,
+      "path": "Sources/TorahInspectorUI/TorahInspectorPresentation.swift",
+      "sha256": "3b82fb35602991e6291ca8b982ca7e213a1d517ab9c4114a3c35c408f724253e",
+      "uid": 501
+    },
+    {
+      "bytes": 1494,
+      "inode": 29622201,
+      "mode": 292,
+      "path": "Sources/TorahInspectorUI/TorahInspectorPresentationOptions.swift",
+      "sha256": "74cd8e58df5076d3754009529f434dbfcb5aaedd40e020589d3e3d26852f843c",
+      "uid": 501
+    },
+    {
+      "bytes": 3367,
+      "inode": 29622202,
+      "mode": 292,
+      "path": "Sources/TorahInspectorUI/TorahInspectorRoute.swift",
+      "sha256": "b0af58e759b976c15959232ac30ebcc190dce3646dfb6c31912a3ba6dde16954",
+      "uid": 501
+    },
+    {
+      "bytes": 9957,
+      "inode": 29622203,
+      "mode": 292,
+      "path": "Sources/TorahInspectorUI/TorahInspectorSearchModel.swift",
+      "sha256": "b0c20729f2a6041ef4892e8ae088607380f74f4349dc900217d30c4f04136f9a",
+      "uid": 501
+    },
+    {
+      "bytes": 13890,
+      "inode": 29622204,
+      "mode": 292,
+      "path": "Sources/TorahInspectorUI/TorahInspectorSheetPresenter.swift",
+      "sha256": "17240fb77716e1435c46164f7038a5e6f5c042cec5d5e08142e4d5549d5323b4",
+      "uid": 501
+    },
+    {
+      "bytes": 9065,
+      "inode": 29622205,
+      "mode": 292,
+      "path": "Sources/TorahInspectorUI/TorahInspectorUnifiedSearch.swift",
+      "sha256": "1a5393eb38956d698ce33649c2c4cd27452ba91eea81e53068acb6ea99f6b959",
+      "uid": 501
+    },
+    {
+      "bytes": 34402,
+      "inode": 29622206,
+      "mode": 292,
+      "path": "Sources/TorahInspectorUI/TorahInspectorView.swift",
+      "sha256": "bc91fefc3717476a007de9792e0a197d78fb70f4d3f6135df860f7945d01efe1",
+      "uid": 501
+    },
+    {
+      "bytes": 2875,
+      "inode": 29622207,
+      "mode": 292,
+      "path": "Sources/TorahInspectorUI/TorahPanelLoadState.swift",
+      "sha256": "c8696cce4327712b339ae3028ced4e3c9e5e844d7631a69644371f35533044b7",
+      "uid": 501
+    },
+    {
+      "bytes": 1173,
+      "inode": 29622208,
+      "mode": 292,
+      "path": "Sources/TorahInspectorUI/TorahPlatformSupport.swift",
+      "sha256": "d18af67058d664aea1bc80752fc92241017286bc408f7c044cb742add0443e12",
+      "uid": 501
+    },
+    {
+      "bytes": 2312,
+      "inode": 29622209,
+      "mode": 292,
+      "path": "Sources/TorahInspectorUI/TorahReaderSessionState.swift",
+      "sha256": "f142c053c864f14ae43a90c81be03a96e923f603b775ecce6976c396f3f68f85",
+      "uid": 501
+    },
+    {
+      "bytes": 65606,
+      "inode": 29622210,
+      "mode": 292,
+      "path": "Sources/TorahInspectorUI/TorahSegmentDetailView.swift",
+      "sha256": "c7de24ebeaf42242e5103135d22c9c6f73916254786a24775e3bfbe54b0234d8",
+      "uid": 501
+    },
+    {
+      "bytes": 24097,
+      "inode": 29622211,
+      "mode": 292,
+      "path": "Sources/TorahInspectorUI/TorahSourceReaderView.swift",
+      "sha256": "a29ee2072317435feb3b09e1a1a94e6ffe5eeb584a7b2676951ea266304a0dd8",
+      "uid": 501
+    },
+    {
+      "bytes": 4327,
+      "inode": 29622212,
+      "mode": 292,
+      "path": "Sources/TorahInspectorUI/TorahStrings.swift",
+      "sha256": "87152cba2910b1af3307134cf7c186799a9fdacfdd46f00e64b6910c70733ea0",
+      "uid": 501
+    },
+    {
+      "bytes": 128,
+      "inode": 29622213,
+      "mode": 493,
+      "path": "Tests",
+      "uid": 501
+    },
+    {
+      "bytes": 320,
+      "inode": 29622214,
+      "mode": 493,
+      "path": "Tests/TorahInspectorCoreTests",
+      "uid": 501
+    },
+    {
+      "bytes": 5596,
+      "inode": 29622215,
+      "mode": 292,
+      "path": "Tests/TorahInspectorCoreTests/DocumentConsumerCancellationTests.swift",
+      "sha256": "828e8ff9935d3148a300a538470e19ddc96c6d334673943f9344718367b001a2",
+      "uid": 501
+    },
+    {
+      "bytes": 11161,
+      "inode": 29622216,
+      "mode": 292,
+      "path": "Tests/TorahInspectorCoreTests/RelatedDocumentsAuthorityTests.swift",
+      "sha256": "62606747bfeeca0f3ceda096f462258f5ee344839d22ecf3e4fb6ee7d0960514",
+      "uid": 501
+    },
+    {
+      "bytes": 8129,
+      "inode": 29622217,
+      "mode": 292,
+      "path": "Tests/TorahInspectorCoreTests/RelatedDocumentsRefreshTests.swift",
+      "sha256": "a2d16ada336855937f9f06850ecac9269d65ca2e7821a0fe74b4cae416812c6f",
+      "uid": 501
+    },
+    {
+      "bytes": 19685,
+      "inode": 29622218,
+      "mode": 292,
+      "path": "Tests/TorahInspectorCoreTests/TorahCorpusAccessTests.swift",
+      "sha256": "6950f42f46838428ede6f40663c185c55797e6fece58638cbc1ace950d835f86",
+      "uid": 501
+    },
+    {
+      "bytes": 8689,
+      "inode": 29622219,
+      "mode": 292,
+      "path": "Tests/TorahInspectorCoreTests/TorahCorpusFileLeaseTests.swift",
+      "sha256": "a337bf6c7462571ac2a369bf17bfe35c0457805fc95cd8b8f18561bbe057f73d",
+      "uid": 501
+    },
+    {
+      "bytes": 27217,
+      "inode": 29622220,
+      "mode": 292,
+      "path": "Tests/TorahInspectorCoreTests/TorahInspectorCoreTests.swift",
+      "sha256": "a2ac6d0d29857f7ff1694fa709883d6a0c115a36a0eccf7f37d46b7b306b0487",
+      "uid": 501
+    },
+    {
+      "bytes": 9696,
+      "inode": 29622221,
+      "mode": 292,
+      "path": "Tests/TorahInspectorCoreTests/TorahInspectorExactSourceTests.swift",
+      "sha256": "b430ad1d244755782fd79d6a34da7ce85e2f250406b71e991ccfd8669a0bccac",
+      "uid": 501
+    },
+    {
+      "bytes": 14675,
+      "inode": 29622222,
+      "mode": 292,
+      "path": "Tests/TorahInspectorCoreTests/TorahProviderRegistryTests.swift",
+      "sha256": "67efc4409c22ea9bf1e79b636e6b2e12d0b39a4dbee6246bc1d37bc4dba7507b",
+      "uid": 501
+    },
+    {
+      "bytes": 224,
+      "inode": 29622225,
+      "mode": 493,
+      "path": "Tests/TorahInspectorUITests",
+      "uid": 501
+    },
+    {
+      "bytes": 6211,
+      "inode": 29622226,
+      "mode": 292,
+      "path": "Tests/TorahInspectorUITests/TorahDocumentLoadLifetimeTests.swift",
+      "sha256": "ab57d50c8173faebe2a716ef232aae9031ef4d5a187c8e2b3b6070f87d97e36c",
+      "uid": 501
+    },
+    {
+      "bytes": 7519,
+      "inode": 29622236,
+      "mode": 292,
+      "path": "Tests/TorahInspectorUITests/TorahInspectorAICapabilityTests.swift",
+      "sha256": "40bc61109b51b95af17ee18e603b4dc414c6f94f4fcfcf71089f9ca4ef85f97b",
+      "uid": 501
+    },
+    {
+      "bytes": 17508,
+      "inode": 29622238,
+      "mode": 292,
+      "path": "Tests/TorahInspectorUITests/TorahInspectorHostActionsTests.swift",
+      "sha256": "d57ec0049dacaedfb80119e8c91f0ed0874bfc2ab018fee83c4a36b5a6df2a98",
+      "uid": 501
+    },
+    {
+      "bytes": 14689,
+      "inode": 29622241,
+      "mode": 292,
+      "path": "Tests/TorahInspectorUITests/TorahInspectorUnifiedSearchTests.swift",
+      "sha256": "52b3af9760ebca794c94876fdb7786dc31645bf610d00cc1dab7f58d6a709b5b",
+      "uid": 501
+    },
+    {
+      "bytes": 2234,
+      "inode": 29622242,
+      "mode": 292,
+      "path": "Tests/TorahInspectorUITests/TorahRelatedDocumentsAccessStateTests.swift",
+      "sha256": "99e29d7f8e4cda29d0f362930e779a02beb70ef0c1eeefbbfda4781d1e9a6a3e",
+      "uid": 501
+    },
+    {
+      "bytes": 320,
+      "inode": 29622243,
+      "mode": 493,
+      "path": "docs",
+      "uid": 501
+    },
+    {
+      "bytes": 1312,
+      "inode": 29622244,
+      "mode": 292,
+      "path": "docs/FAITHFUL_HOST_CHROME.md",
+      "sha256": "f75c46b2defbd44d2233c37c1daeae71fe2e77d901611328709e3ba99d79b303",
+      "uid": 501
+    },
+    {
+      "bytes": 3381,
+      "inode": 29622245,
+      "mode": 292,
+      "path": "docs/INSPECTOR_AI_HOSTING.md",
+      "sha256": "4c225b2dab88def71753852196ee62434bb530b9b41472ec9677ed92cdf33484",
+      "uid": 501
+    },
+    {
+      "bytes": 10663,
+      "inode": 29622246,
+      "mode": 292,
+      "path": "docs/INSPECTOR_UNIFIED_SEARCH.md",
+      "sha256": "5d2eb9b50b536a4e33ebc27f82ba4fd446e00cce1bf2cb84c1571a2fb165912b",
+      "uid": 501
+    },
+    {
+      "bytes": 4300,
+      "inode": 29622247,
+      "mode": 292,
+      "path": "docs/SHARED_CORPUS_GROUPED_PUBLICATION.md",
+      "sha256": "69e71400590de288ad8f413002aa6abcb0d50ac6bf7bafdfc29e54b54ba35134",
+      "uid": 501
+    },
+    {
+      "bytes": 288,
+      "inode": 29622248,
+      "mode": 493,
+      "path": "docs/ai-team",
+      "uid": 501
+    },
+    {
+      "bytes": 6375,
+      "inode": 29622249,
+      "mode": 292,
+      "path": "docs/ai-team/ASANA_POLICY.md",
+      "sha256": "becf71a1b99195553ad04625d63f2f985df14d9653577963865bbc99f5f01c05",
+      "uid": 501
+    },
+    {
+      "bytes": 747,
+      "inode": 29622250,
+      "mode": 292,
+      "path": "docs/ai-team/BRANCH_INTEGRATION.md",
+      "sha256": "5c5c0a126c5744dc46da2d0c24aad5abfe66d4d83859c6355ffc98f444859463",
+      "uid": 501
+    },
+    {
+      "bytes": 2134,
+      "inode": 29622251,
+      "mode": 292,
+      "path": "docs/ai-team/PLATFORMS.md",
+      "sha256": "8c1979d7447be79a2c47b4db0f69d8ebae9c66ec964ddb7a55298d6eed5ad7d7",
+      "uid": 501
+    },
+    {
+      "bytes": 2753,
+      "inode": 29622252,
+      "mode": 292,
+      "path": "docs/ai-team/PROJECT_ASSIGNMENTS.md",
+      "sha256": "926d8212b8cf5cd40f2c19ecddd1e75ed32bb16ba563d5372eef17e25e8a26bd",
+      "uid": 501
+    },
+    {
+      "bytes": 1418,
+      "inode": 29622253,
+      "mode": 292,
+      "path": "docs/ai-team/TASK_HANDOFF_TEMPLATE.md",
+      "sha256": "d1feefd401b777a64e9a35443307750ecf843943bfd44e983dd53af171f45f01",
+      "uid": 501
+    },
+    {
+      "bytes": 7008,
+      "inode": 29622254,
+      "mode": 292,
+      "path": "docs/ai-team/TEAM.md",
+      "sha256": "49628f3330e9c5b9b57584ccca65e15d72223dfadee035c57dc738a7dbf626a6",
+      "uid": 501
+    },
+    {
+      "bytes": 1828,
+      "inode": 29622255,
+      "mode": 292,
+      "path": "docs/ai-team/VALIDATION.md",
+      "sha256": "7849207c66934f090012c14a1072c8ed0bfcac4f53715c38d04ce7f03d450e93",
+      "uid": 501
+    },
+    {
+      "bytes": 96,
+      "inode": 29622256,
+      "mode": 493,
+      "path": "docs/anytype",
+      "uid": 501
+    },
+    {
+      "bytes": 96,
+      "inode": 29622257,
+      "mode": 493,
+      "path": "docs/anytype/integration-20261115",
+      "uid": 501
+    },
+    {
+      "bytes": 4999,
+      "inode": 29622258,
+      "mode": 292,
+      "path": "docs/anytype/integration-20261115/V3_SOURCE_HANDOFF.md",
+      "sha256": "3c88cee4ebdfa87928e1451e1b05b12a50386c1347a98f89b5b17d6051285c0c",
+      "uid": 501
+    },
+    {
+      "bytes": 416,
+      "inode": 29622259,
+      "mode": 493,
+      "path": "docs/unified-ai-torah-20261202",
+      "uid": 501
+    },
+    {
+      "bytes": 7156,
+      "inode": 29622260,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/CORPUS-PROVIDERS-HANDOFF.md",
+      "sha256": "e2f42c115919a1b24b8e3b3f844f7ad538771be743bb9a180f13f2e9fd9843b1",
+      "uid": 501
+    },
+    {
+      "bytes": 736,
+      "inode": 29622261,
+      "mode": 493,
+      "path": "docs/unified-ai-torah-20261202/native-bridge8",
+      "uid": 501
+    },
+    {
+      "bytes": 96,
+      "inode": 29622262,
+      "mode": 493,
+      "path": "docs/unified-ai-torah-20261202/native-bridge8/Hanlin",
+      "uid": 501
+    },
+    {
+      "bytes": 96,
+      "inode": 29622263,
+      "mode": 493,
+      "path": "docs/unified-ai-torah-20261202/native-bridge8/Hanlin/Packages",
+      "uid": 501
+    },
+    {
+      "bytes": 96,
+      "inode": 29622264,
+      "mode": 493,
+      "path": "docs/unified-ai-torah-20261202/native-bridge8/Hanlin/Packages/HanlinExternalBridge",
+      "uid": 501
+    },
+    {
+      "bytes": 1771,
+      "inode": 29622265,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-bridge8/Hanlin/Packages/HanlinExternalBridge/Package.resolved",
+      "sha256": "543da4b8e9fe589c8d071fa3599d30034cb39bd57e839ba6130f754cdad701ca",
+      "uid": 501
+    },
+    {
+      "bytes": 4825,
+      "inode": 29622266,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-bridge8/MANIFEST.json",
+      "sha256": "5d023af81d880a2e380d91c51fa9d7a1aab98d42dc54cf23866f5176550e1e92",
+      "uid": 501
+    },
+    {
+      "bytes": 4101,
+      "inode": 29622267,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-bridge8/README.md",
+      "sha256": "f24d2d6388c96eeb76cbeaebdb50139f70768d1b505d4333ad8246503fa5003f",
+      "uid": 501
+    },
+    {
+      "bytes": 617,
+      "inode": 29622268,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-bridge8/bridge-host-fixture-source-r3.json",
+      "sha256": "4447c3754e3b5588dab87ef6bd6c1eb0e763dd6919ab5f2221757694442be25c",
+      "uid": 501
+    },
+    {
+      "bytes": 118700,
+      "inode": 29622269,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-bridge8/bridge-host-native-r1-input.json",
+      "sha256": "87a9cbeb854687e5c96e18988a03b40e3bea3fd003c0bbbede66c4cad0e3074f",
+      "uid": 501
+    },
+    {
+      "bytes": 3152,
+      "inode": 29622270,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-bridge8/bridge-host-native-r1-result.json",
+      "sha256": "c598af0dfea9eaf24e56664c9f3b1a71181fa165924c3c9e99c8fbf683937822",
+      "uid": 501
+    },
+    {
+      "bytes": 118700,
+      "inode": 29622271,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-bridge8/bridge-host-native-r2-input.json",
+      "sha256": "87a9cbeb854687e5c96e18988a03b40e3bea3fd003c0bbbede66c4cad0e3074f",
+      "uid": 501
+    },
+    {
+      "bytes": 3386,
+      "inode": 29622272,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-bridge8/bridge-host-native-r2-launch.json",
+      "sha256": "1c2b6e6ee86fedc8306f70c85ff62f1c2b81d13587b8938a9501588e21ce8e95",
+      "uid": 501
+    },
+    {
+      "bytes": 4154,
+      "inode": 29622273,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-bridge8/bridge-host-native-r2-result.json",
+      "sha256": "5ddbabb5c8cdc1cbac97c8e104c710bd9c65b291e2da3f262a13902dc862c76a",
+      "uid": 501
+    },
+    {
+      "bytes": 33046,
+      "inode": 29622276,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-bridge8/bridge-host-native-r2-tests.log",
+      "sha256": "d2fcdc9cec6da8b825a0547de809b88dc778179fb53900a0ce45ffff8bb4ad33",
+      "uid": 501
+    },
+    {
+      "bytes": 118700,
+      "inode": 29622277,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-bridge8/bridge-host-native-r3-input.json",
+      "sha256": "eeca614fcce28dbcd76cfbb00a55b95d28171c80d541325567034121c544610c",
+      "uid": 501
+    },
+    {
+      "bytes": 3733,
+      "inode": 29622279,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-bridge8/bridge-host-native-r3-result.json",
+      "sha256": "b2e53f8e6a9071fc1519edb383488bb5de6e1000ec14c9213dd7d0b5a40b5fb1",
+      "uid": 501
+    },
+    {
+      "bytes": 118700,
+      "inode": 29622280,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-bridge8/bridge-host-native-r4-input.json",
+      "sha256": "eeca614fcce28dbcd76cfbb00a55b95d28171c80d541325567034121c544610c",
+      "uid": 501
+    },
+    {
+      "bytes": 3848,
+      "inode": 29622281,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-bridge8/bridge-host-native-r4-launch.json",
+      "sha256": "4f6756fa71bc84106154e5f3f8c4bc473832690fe485d98207bec12af9164adb",
+      "uid": 501
+    },
+    {
+      "bytes": 4622,
+      "inode": 29622282,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-bridge8/bridge-host-native-r4-result.json",
+      "sha256": "85bfa6ee22f019c950fe642b5f33365eb9f62d29d03884ef2deb19039f14fed6",
+      "uid": 501
+    },
+    {
+      "bytes": 2171,
+      "inode": 29622283,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-bridge8/bridge-host-native-r4-tests.log",
+      "sha256": "dbbafc15f48aa5cd2f7d3ab040db435292aee8731fe939093c3f3820b90c2168",
+      "uid": 501
+    },
+    {
+      "bytes": 1564,
+      "inode": 29622284,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-bridge8/bridge-host-source-composition-r1.json",
+      "sha256": "936f01dd59e0751c1ec599d0bbacd04c67e3872a4e5566039dd702f4a59793f8",
+      "uid": 501
+    },
+    {
+      "bytes": 7194,
+      "inode": 29622285,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-bridge8/run-bridge-host-native-r1.py",
+      "sha256": "a8b2dde074720d7096920b2caa6f787f6c56e6f7cd2dbd25eb177ec44a704360",
+      "uid": 501
+    },
+    {
+      "bytes": 7559,
+      "inode": 29622286,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-bridge8/run-bridge-host-native-r2.py",
+      "sha256": "a2cd06f0daa09efcb8473093c7a9ef0ebe1e2ab4af8628d264d69241e5deee37",
+      "uid": 501
+    },
+    {
+      "bytes": 7590,
+      "inode": 29622287,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-bridge8/run-bridge-host-native-r3.py",
+      "sha256": "bf6e1816611d744b01c24998d608b1887889c4acc7e36b6e7499c8e4e8041607",
+      "uid": 501
+    },
+    {
+      "bytes": 7595,
+      "inode": 29622288,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-bridge8/run-bridge-host-native-r4.py",
+      "sha256": "5d177ba976426b446292c9c0fba00883a844c7940bc36919f5c5cdf89293b707",
+      "uid": 501
+    },
+    {
+      "bytes": 1216,
+      "inode": 29622289,
+      "mode": 493,
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4",
+      "uid": 501
+    },
+    {
+      "bytes": 11756,
+      "inode": 29622290,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/MANIFEST.json",
+      "sha256": "98bfdab209d1a18c210c22301a524fef553b8eb687d2e8ebe40ff4b58134a334",
+      "uid": 501
+    },
+    {
+      "bytes": 5113,
+      "inode": 29622291,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/README.md",
+      "sha256": "18e652c37eca1e7d2f3a8219687fbeeaf9c3dde3cfd65e6a3e54f2695be77c2d",
+      "uid": 501
+    },
+    {
+      "bytes": 10088,
+      "inode": 29622292,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/original-core-native-r1-input.json",
+      "sha256": "3a41d86b235d65edd8fe3e8a29f4673510a824eada2c5c1403351a7065b9360d",
+      "uid": 501
+    },
+    {
+      "bytes": 2685,
+      "inode": 29622293,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/original-core-native-r1-launch.json",
+      "sha256": "41a96937998c24113b603575f472a20c750de23b8cb90df758cfcba0dd83815a",
+      "uid": 501
+    },
+    {
+      "bytes": 4064,
+      "inode": 29622294,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/original-core-native-r1-result.json",
+      "sha256": "5c8674429cc38cb1580ba8744ff9335e56c18919ff151433a8d9a87068b96f97",
+      "uid": 501
+    },
+    {
+      "bytes": 3289,
+      "inode": 29622295,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/original-core-native-r1-tests.log",
+      "sha256": "258dd7269f1a801536909f0e653fdc751cd140df865d6fb2d522912028425c3b",
+      "uid": 501
+    },
+    {
+      "bytes": 206,
+      "inode": 29622296,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-native-source-r1.json",
+      "sha256": "79ffb6af79f80e47b8e5c532848f19df13b8d195070f9c91644f9aed2631931f",
+      "uid": 501
+    },
+    {
+      "bytes": 252,
+      "inode": 29622297,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-native-source-r2.json",
+      "sha256": "7c601653265b0218fe4a042ff14ac5c71ec7934132d2dae12c48ce2561474c14",
+      "uid": 501
+    },
+    {
+      "bytes": 164,
+      "inode": 29622298,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-native-source-r3.json",
+      "sha256": "d0637989783b76227b88412d795726a117ecd121563eebc6c026ccfed61771ea",
+      "uid": 501
+    },
+    {
+      "bytes": 379,
+      "inode": 29622299,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-shared-native-r1-declared-presentation-Package.resolved",
+      "sha256": "fb7e2381a6b7dedf2e41b532c6da402583fe03412bbbfaa62e9f3b4d5e217c7b",
+      "uid": 501
+    },
+    {
+      "bytes": 379,
+      "inode": 29622300,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-shared-native-r1-final-local-Package.resolved",
+      "sha256": "fb7e2381a6b7dedf2e41b532c6da402583fe03412bbbfaa62e9f3b4d5e217c7b",
+      "uid": 501
+    },
+    {
+      "bytes": 69560,
+      "inode": 29622301,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-shared-native-r1-input.json",
+      "sha256": "dadd82d4896d20a71b6feb5b5a4c8b846e20dddffcf639c7273e90d6c680e387",
+      "uid": 501
+    },
+    {
+      "bytes": 3278,
+      "inode": 29622302,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-shared-native-r1-launch.json",
+      "sha256": "2fd1b4dc5fed9fc1975d7c90c0c85b716482025d6852c2826204560566f513de",
+      "uid": 501
+    },
+    {
+      "bytes": 4992,
+      "inode": 29622303,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-shared-native-r1-result.json",
+      "sha256": "310e9520a3df1b9a515d1d59420488895f96fec2de1c8996d667ef0f9da47d42",
+      "uid": 501
+    },
+    {
+      "bytes": 378,
+      "inode": 29622304,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-shared-native-r1-shared-provider3-Package.resolved",
+      "sha256": "32afeb63c45a786441ce2be464ca9203cf8880e768c81f5aeaeb13f8f588b0db",
+      "uid": 501
+    },
+    {
+      "bytes": 16518,
+      "inode": 29622306,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-shared-native-r1-shared-provider3.log",
+      "sha256": "edec1edbb9b98e17e88b4cd8cf748c0f9139a121b80acf276de60693073d2e74",
+      "uid": 501
+    },
+    {
+      "bytes": 379,
+      "inode": 29622308,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-shared-native-r2-declared-presentation-Package.resolved",
+      "sha256": "fb7e2381a6b7dedf2e41b532c6da402583fe03412bbbfaa62e9f3b4d5e217c7b",
+      "uid": 501
+    },
+    {
+      "bytes": 378,
+      "inode": 29622309,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-shared-native-r2-final-local-Package.resolved",
+      "sha256": "cb1ad182000e2afc5d1b2c5a54f6ae8450a6a71812516530af9d640b1c3c31ca",
+      "uid": 501
+    },
+    {
+      "bytes": 69560,
+      "inode": 29622311,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-shared-native-r2-input.json",
+      "sha256": "871ea643f44f64903f84929e6cf429c22cee0a1e87739a445211eb30dbdfac5f",
+      "uid": 501
+    },
+    {
+      "bytes": 5344,
+      "inode": 29622312,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-shared-native-r2-launch.json",
+      "sha256": "a42585b2b14ebe0dd98abcd99821374023c7797153d77e2902ad8e1c84dc60ed",
+      "uid": 501
+    },
+    {
+      "bytes": 378,
+      "inode": 29622313,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-shared-native-r2-provider-picker3-Package.resolved",
+      "sha256": "cb1ad182000e2afc5d1b2c5a54f6ae8450a6a71812516530af9d640b1c3c31ca",
+      "uid": 501
+    },
+    {
+      "bytes": 12429,
+      "inode": 29622314,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-shared-native-r2-provider-picker3.log",
+      "sha256": "49fd5cdb78f5ea88eff84b1c7381bb343abb9cdc8077f90b3c724ba0843fdcb9",
+      "uid": 501
+    },
+    {
+      "bytes": 7046,
+      "inode": 29622315,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-shared-native-r2-result.json",
+      "sha256": "813f2a048e5915f2c47393b08cffccc5c4d6895b69c5a833a3e4ebc1ef100aec",
+      "uid": 501
+    },
+    {
+      "bytes": 378,
+      "inode": 29622316,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-shared-native-r2-shared-provider3-Package.resolved",
+      "sha256": "32afeb63c45a786441ce2be464ca9203cf8880e768c81f5aeaeb13f8f588b0db",
+      "uid": 501
+    },
+    {
+      "bytes": 5927,
+      "inode": 29622317,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-shared-native-r2-shared-provider3.log",
+      "sha256": "cde7ab7f3763e6e0fcacb00f8fec72b6ec101c23477c3ddeda981878f4ee32c2",
+      "uid": 501
+    },
+    {
+      "bytes": 379,
+      "inode": 29622318,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-shared-native-r3-declared-presentation-Package.resolved",
+      "sha256": "fb7e2381a6b7dedf2e41b532c6da402583fe03412bbbfaa62e9f3b4d5e217c7b",
+      "uid": 501
+    },
+    {
+      "bytes": 378,
+      "inode": 29622319,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-shared-native-r3-final-local-Package.resolved",
+      "sha256": "cb1ad182000e2afc5d1b2c5a54f6ae8450a6a71812516530af9d640b1c3c31ca",
+      "uid": 501
+    },
+    {
+      "bytes": 69560,
+      "inode": 29622320,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-shared-native-r3-input.json",
+      "sha256": "eae10d8a8a574c8666f5612b7e135247f0797be2b5ce9bd9dc3692010834985b",
+      "uid": 501
+    },
+    {
+      "bytes": 3861,
+      "inode": 29622321,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-shared-native-r3-launch.json",
+      "sha256": "5e4efc7fc1d77d3a50d0d4a015cc1dcc2a43b19c1a54c5cb2183477ff9586107",
+      "uid": 501
+    },
+    {
+      "bytes": 378,
+      "inode": 29622322,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-shared-native-r3-provider-picker3-Package.resolved",
+      "sha256": "cb1ad182000e2afc5d1b2c5a54f6ae8450a6a71812516530af9d640b1c3c31ca",
+      "uid": 501
+    },
+    {
+      "bytes": 1374,
+      "inode": 29622323,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-shared-native-r3-provider-picker3.log",
+      "sha256": "5111c454e67ea2ab37e9b90a48612f814e3435eed3cf188d243ec2e9d12b2c01",
+      "uid": 501
+    },
+    {
+      "bytes": 5757,
+      "inode": 29622324,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/pinkha-shared-native-r3-result.json",
+      "sha256": "fd61f7834031fa292e47e68190d71f8757c25ada3c8ea35cef0fa0a688f1dcb2",
+      "uid": 501
+    },
+    {
+      "bytes": 6158,
+      "inode": 29622326,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/run-original-core-native-r1.py",
+      "sha256": "773e3fb2e96d7c524e407167d301ab5fa25f59608184540aa4f984948e4ffae0",
+      "uid": 501
+    },
+    {
+      "bytes": 8888,
+      "inode": 29622328,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/run-pinkha-shared-native-r1.py",
+      "sha256": "b0d0d1b0fe98bd1a85cd026dcad36bb4d742064c750cbd62bc41b4bc02e5af28",
+      "uid": 501
+    },
+    {
+      "bytes": 9237,
+      "inode": 29622329,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/run-pinkha-shared-native-r2.py",
+      "sha256": "fdb1f69b48ba57fcedf4502d2db559b70d1d5800015b83bb4643a4c0e3808e1b",
+      "uid": 501
+    },
+    {
+      "bytes": 9341,
+      "inode": 29622330,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-consumer6-core4/run-pinkha-shared-native-r3.py",
+      "sha256": "8a1858047d0a56e99ea34a92c44bbeb4ef4aada2dcd88f1317b68427cddd9eb0",
+      "uid": 501
+    },
+    {
+      "bytes": 544,
+      "inode": 29622331,
+      "mode": 493,
+      "path": "docs/unified-ai-torah-20261202/native-hanlin13-notebook12",
+      "uid": 501
+    },
+    {
+      "bytes": 5347,
+      "inode": 29622332,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-hanlin13-notebook12/README.md",
+      "sha256": "a527a72ac0eb01299a0598611298ef4ea9196c42ea76c3e6835cbebee4b4b0b8",
+      "uid": 501
+    },
+    {
+      "bytes": 2302,
+      "inode": 29622333,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-hanlin13-notebook12/consumer-native-proof-manifest.json",
+      "sha256": "4ed911fb4ab75081e7c08e43aa7809f1c24ffea8b9ee461fda0121eecc5fa75c",
+      "uid": 501
+    },
+    {
+      "bytes": 9088,
+      "inode": 29622335,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-hanlin13-notebook12/hanlin-canonical-generation.json",
+      "sha256": "d239df4f22e59dccf66b2cc52108fa864e6076d7a213dcc96260f4f27f712552",
+      "uid": 501
+    },
+    {
+      "bytes": 128437,
+      "inode": 29622336,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-hanlin13-notebook12/hanlin-native-r1-input.json",
+      "sha256": "08ad3a62cc0ffd0dee4d451b3d78f47900dcbba68ce0400afad8752d083b8487",
+      "uid": 501
+    },
+    {
+      "bytes": 1682,
+      "inode": 29622338,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-hanlin13-notebook12/hanlin-native-r1-result.json",
+      "sha256": "530ec5ae127ce61aa7c7de89118ccf5d4cc2d2f2178130106d4aa534f5650f20",
+      "uid": 501
+    },
+    {
+      "bytes": 14291,
+      "inode": 29622339,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-hanlin13-notebook12/hanlin-native-r1-tools.log",
+      "sha256": "8d5134adfa485827485238b96e953a38b1a280efdaa076be8fac310808ae70c8",
+      "uid": 501
+    },
+    {
+      "bytes": 91072,
+      "inode": 29622340,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-hanlin13-notebook12/notebook-native-r1-input.json",
+      "sha256": "bbb08dacd2f8de249bf41a675f45d4618f13e2a687ccea934bf533a12160cf66",
+      "uid": 501
+    },
+    {
+      "bytes": 44462,
+      "inode": 29622344,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-hanlin13-notebook12/notebook-native-r1-integration.log",
+      "sha256": "607cffb8d88afd88411a05f86fe33a461c0649197d82bd65cbe7456f24aad98c",
+      "uid": 501
+    },
+    {
+      "bytes": 1733,
+      "inode": 29622345,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-hanlin13-notebook12/notebook-native-r1-result.json",
+      "sha256": "66d1bacc769729c3d47c1fc483699aa89a3a3e3cecec9a0ab953f65ee54280e9",
+      "uid": 501
+    },
+    {
+      "bytes": 91072,
+      "inode": 29622346,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-hanlin13-notebook12/notebook-native-r2-input.json",
+      "sha256": "21d0380b63d024a62ef383d21a5c8bfec7b3cb11d71cf0a39ee67749381cee8a",
+      "uid": 501
+    },
+    {
+      "bytes": 4629,
+      "inode": 29622347,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-hanlin13-notebook12/notebook-native-r2-integration.log",
+      "sha256": "91c3f0d2a4b9c192aadf13bba1f5837c2a86e0196c96b5d4e93916ed3c03eff7",
+      "uid": 501
+    },
+    {
+      "bytes": 2349,
+      "inode": 29622348,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-hanlin13-notebook12/notebook-native-r2-result.json",
+      "sha256": "782faebaec418709c0c82de97ba2d7632f1ee7206f9585b8eacc8436e646d395",
+      "uid": 501
+    },
+    {
+      "bytes": 8419,
+      "inode": 29622349,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-hanlin13-notebook12/notebook-native-r2-workspace.log",
+      "sha256": "8ce07cf2417ae9e4bf137fcfc414f6d37394327a1fb48d77d7d4b8a4111ac8f9",
+      "uid": 501
+    },
+    {
+      "bytes": 3680,
+      "inode": 29622350,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-hanlin13-notebook12/run-consumer-native-r2.py",
+      "sha256": "38d96d4c34cd097b6adac476193da0c5824619cebcf227199e7e5f6f373c6986",
+      "uid": 501
+    },
+    {
+      "bytes": 3670,
+      "inode": 29622351,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-hanlin13-notebook12/run-consumer-native.py",
+      "sha256": "a8656fcccbc30563c19603e15653f1e958241a1f5d9d638cc0f92d1177cc12cf",
+      "uid": 501
+    },
+    {
+      "bytes": 288,
+      "inode": 29622352,
+      "mode": 493,
+      "path": "docs/unified-ai-torah-20261202/native-kit-40",
+      "uid": 501
+    },
+    {
+      "bytes": 4266,
+      "inode": 29622353,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-kit-40/README.md",
+      "sha256": "3664436c4511c6a7ef2f0a42fed2ca40b365252adb90b157347f97132d4286cc",
+      "uid": 501
+    },
+    {
+      "bytes": 286,
+      "inode": 29622355,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-kit-40/kit-native-r1-archive-result.json",
+      "sha256": "517dbda850f5e1b6a3cbb8ae17c1b35ccbd6880d941085cca916649a8d4cac4d",
+      "uid": 501
+    },
+    {
+      "bytes": 5726,
+      "inode": 29622356,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-kit-40/kit-native-r1-input.json",
+      "sha256": "33635931dd6d4cc361fff78d5318f0d0da54f80124df3de66af4673e7ab34f9c",
+      "uid": 501
+    },
+    {
+      "bytes": 758,
+      "inode": 29622357,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-kit-40/kit-native-r1-result.json",
+      "sha256": "810aa85ef10af16bb0b7120f78f16f6983d84d4054ae0ea6e69ef80e77456d7d",
+      "uid": 501
+    },
+    {
+      "bytes": 15856,
+      "inode": 29622359,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-kit-40/kit-native-r1.log",
+      "sha256": "13dbeea0a2a34ffb4e57779dc1d23d51a985575e207da470e728683ab11f8038",
+      "uid": 501
+    },
+    {
+      "bytes": 1496,
+      "inode": 29622360,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-kit-40/kit-wrapper-predispatch-failure.json",
+      "sha256": "f2a7cfff924cca8218c4162002984fe6015733cb43bff538ea1cc4b2c608b6c5",
+      "uid": 501
+    },
+    {
+      "bytes": 349,
+      "inode": 29622361,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-kit-40/swiftpm-admission.json",
+      "sha256": "26c6b602dcb94e625cb8de6bee93a211b684fd8432b7e7bb21911b35b374463c",
+      "uid": 501
+    },
+    {
+      "bytes": 480,
+      "inode": 29622362,
+      "mode": 493,
+      "path": "docs/unified-ai-torah-20261202/native-kit-source-search9",
+      "uid": 501
+    },
+    {
+      "bytes": 3663,
+      "inode": 29622363,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-kit-source-search9/README.md",
+      "sha256": "298874ef65234941f8de7f4b93ee65012136d21b31d49b4c187728ba72e7d524",
+      "uid": 501
+    },
+    {
+      "bytes": 9445,
+      "inode": 29622364,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-kit-source-search9/kit-search-native-r1-inputs.json",
+      "sha256": "305bdb766006bf82eb4c47dad143f4a6356e72753e5a760c1410d93b5ed51fc8",
+      "uid": 501
+    },
+    {
+      "bytes": 4719,
+      "inode": 29622366,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-kit-source-search9/kit-search-native-r1-launch.json",
+      "sha256": "35dc8e9768656cea9980bfaaffa7d01c5cacf2ca2ffe02ec9d8c66517a2fc074",
+      "uid": 501
+    },
+    {
+      "bytes": 3203,
+      "inode": 29622367,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-kit-source-search9/kit-search-native-r1-qualification.json",
+      "sha256": "2a1327cb7521b0a9ca3c5e3121fe09838fa495470e68ad59dc49162b99a40852",
+      "uid": 501
+    },
+    {
+      "bytes": 9381,
+      "inode": 29622368,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-kit-source-search9/kit-search-native-r1-result.json",
+      "sha256": "be83655cc9b994896f013f9e60da4dc47fbd448ba7e56d551e3e5eeed14a3b3f",
+      "uid": 501
+    },
+    {
+      "bytes": 1858,
+      "inode": 29622369,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-kit-source-search9/kit-search-native-r1-swift-testing.xml",
+      "sha256": "f95247c1a05b76b5e0967fbdae355e3841ae2f103023ffaa4b308983a631d9e7",
+      "uid": 501
+    },
+    {
+      "bytes": 8905,
+      "inode": 29622370,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-kit-source-search9/kit-search-native-r1.log",
+      "sha256": "3579d058917120752d06cd23ee5ab36c4226ea1931ea972ffae67a6953a03212",
+      "uid": 501
+    },
+    {
+      "bytes": 9294,
+      "inode": 29622371,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-kit-source-search9/kit-search-native-r1.py",
+      "sha256": "bb24ec499de00f4840671561bd944987f0f5fcc6e16dfa20d7a671d3b7879ad1",
+      "uid": 501
+    },
+    {
+      "bytes": 1745,
+      "inode": 29622372,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-kit-source-search9/kit-search-native9-manifest.json",
+      "sha256": "90a8a3ebe9437afb382f8bb0093fa7ebedc9e72961afec510d3da729e92248a8",
+      "uid": 501
+    },
+    {
+      "bytes": 1395,
+      "inode": 29622373,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-kit-source-search9/kit-search-qualification-r1-result.json",
+      "sha256": "c28a7b2d7bff0a60b86255fa57c712127300aca62e5196a86656273998bc123e",
+      "uid": 501
+    },
+    {
+      "bytes": 4823,
+      "inode": 29622374,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-kit-source-search9/kit-search-qualification-r1.py",
+      "sha256": "5734d0421c8181d341e5d796af778072997c394abd81dd2c64669d5dc0c535a3",
+      "uid": 501
+    },
+    {
+      "bytes": 11571,
+      "inode": 29622375,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-kit-source-search9/kit-search-qualification-r2.py",
+      "sha256": "353927bc6c606e1745bb0e9ce2773f110ea2aaea981d7ad86e792e5d0b46e095",
+      "uid": 501
+    },
+    {
+      "bytes": 9445,
+      "inode": 29622376,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-kit-source-search9/kit-search-source-r1.json",
+      "sha256": "305bdb766006bf82eb4c47dad143f4a6356e72753e5a760c1410d93b5ed51fc8",
+      "uid": 501
+    },
+    {
+      "bytes": 608,
+      "inode": 29622377,
+      "mode": 493,
+      "path": "docs/unified-ai-torah-20261202/native-maktabah-sefaria10",
+      "uid": 501
+    },
+    {
+      "bytes": 4065,
+      "inode": 29622378,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-maktabah-sefaria10/MANIFEST.json",
+      "sha256": "7b7ca52e817b9430474edf80a1e5a3a6d947371cff448a5f3347547fefb7d411",
+      "uid": 501
+    },
+    {
+      "bytes": 2690,
+      "inode": 29622379,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-maktabah-sefaria10/README.md",
+      "sha256": "4fe4bd5c520714f74d1228f5f3a01c4171cd810bf4b8fcfc1fe67625a7e70f4a",
+      "uid": 501
+    },
+    {
+      "bytes": 8554,
+      "inode": 29622380,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-maktabah-sefaria10/maktabah-sefaria-native-r1-driver.py",
+      "sha256": "cfe5a2c5dbd4344efe69d58310e029a235a65c713ae3f8ad53c75ede89a286ae",
+      "uid": 501
+    },
+    {
+      "bytes": 3899,
+      "inode": 29622381,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-maktabah-sefaria10/maktabah-sefaria-native-r1-launch.json",
+      "sha256": "c5d7b3b73848925a3f17a1425a4c9a7671cec76221d6a2dbe566210df9248a15",
+      "uid": 501
+    },
+    {
+      "bytes": 4752,
+      "inode": 29622382,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-maktabah-sefaria10/maktabah-sefaria-native-r1-result.json",
+      "sha256": "674d33758968deffcef3298c3b5956768ab82068aaed9aef9024d23404463bf8",
+      "uid": 501
+    },
+    {
+      "bytes": 8576,
+      "inode": 29622383,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-maktabah-sefaria10/maktabah-sefaria-native-r1-source.json",
+      "sha256": "918c9cfea540993e361728eec7c265a0035ad8f69715be59e9aa1e8f3cac3dd9",
+      "uid": 501
+    },
+    {
+      "bytes": 506,
+      "inode": 29622384,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-maktabah-sefaria10/maktabah-sefaria-native-r1-stage-result.json",
+      "sha256": "7ebde4743040bafdf1e07c658b814578f5af113c70a7bb1e24d7b1e39947b773",
+      "uid": 501
+    },
+    {
+      "bytes": 12512,
+      "inode": 29622385,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-maktabah-sefaria10/maktabah-sefaria-native-r1.log",
+      "sha256": "612fc63b6ccfb6f5a781b822f3aff1f7f50c4f01a5dbe58a793aa92c9d755adc",
+      "uid": 501
+    },
+    {
+      "bytes": 8834,
+      "inode": 29622386,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-maktabah-sefaria10/maktabah-sefaria-native-r2-driver.py",
+      "sha256": "2738188fd3f88d29ea5b44759221d6260f55f5bb755f41d75a8479bb3063ca5e",
+      "uid": 501
+    },
+    {
+      "bytes": 3144,
+      "inode": 29622387,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-maktabah-sefaria10/maktabah-sefaria-native-r2-launch.json",
+      "sha256": "9a195f7a79b3b5a134d75d5cbc8a7fdf3a43525dcff5d3b9b7b9c3db06685561",
+      "uid": 501
+    },
+    {
+      "bytes": 4324,
+      "inode": 29622388,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-maktabah-sefaria10/maktabah-sefaria-native-r2-qualification.json",
+      "sha256": "277d8772d77c9d0237cf1dfdce68b8ac286008c125d3c0312674f17b6c03290a",
+      "uid": 501
+    },
+    {
+      "bytes": 8745,
+      "inode": 29622389,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-maktabah-sefaria10/maktabah-sefaria-native-r2-qualifier-and-package.py",
+      "sha256": "cb8d00731f4e1130c594e2c080396f2f0d0901e86836591b1e9f703d064205d8",
+      "uid": 501
+    },
+    {
+      "bytes": 8554,
+      "inode": 29622390,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-maktabah-sefaria10/maktabah-sefaria-native-r2-result.json",
+      "sha256": "0a1334d9b3f1915369fd6a692b95050123fa4e6ace914361f908bdaca487fd87",
+      "uid": 501
+    },
+    {
+      "bytes": 10096,
+      "inode": 29622391,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-maktabah-sefaria10/maktabah-sefaria-native-r2-source.json",
+      "sha256": "5fa4a04a89c56f2c501d4d6224cf995fe6b8b540db466451c6dddf032e9df12a",
+      "uid": 501
+    },
+    {
+      "bytes": 506,
+      "inode": 29622392,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-maktabah-sefaria10/maktabah-sefaria-native-r2-stage-result.json",
+      "sha256": "00e40c6cead014d4a5abf1854e9d4a97e5aa92b0cb612c7c74dc14e8e3939607",
+      "uid": 501
+    },
+    {
+      "bytes": 1734,
+      "inode": 29622393,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-maktabah-sefaria10/maktabah-sefaria-native-r2-swift-testing.xml",
+      "sha256": "7c94bf5d22a0497bf684a9c68e41771b3ac4e9ad0507ae1ec293d04a3add7a39",
+      "uid": 501
+    },
+    {
+      "bytes": 4658,
+      "inode": 29622394,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-maktabah-sefaria10/maktabah-sefaria-native-r2.log",
+      "sha256": "8141ec4a4ac1351c81c43f5af00c1a7c1f31639097b3c3216aaade8ca8ed9107",
+      "uid": 501
+    },
+    {
+      "bytes": 736,
+      "inode": 29622395,
+      "mode": 493,
+      "path": "docs/unified-ai-torah-20261202/native-pinkha-source18",
+      "uid": 501
+    },
+    {
+      "bytes": 5039,
+      "inode": 29622396,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-pinkha-source18/MANIFEST.json",
+      "sha256": "800869014bf4eaa91b7b57f43aa280fd4c1628dab87f48a2105357bc6aae3471",
+      "uid": 501
+    },
+    {
+      "bytes": 3060,
+      "inode": 29622397,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-pinkha-source18/README.md",
+      "sha256": "74b9f6925fa9413a1913666068203795121cc90f9987ad2da2513c2926e1909b",
+      "uid": 501
+    },
+    {
+      "bytes": 378,
+      "inode": 29622398,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-pinkha-source18/pinkha-source-native-r1-actual-Modules_PinkhaKit_Package.resolved",
+      "sha256": "32afeb63c45a786441ce2be464ca9203cf8880e768c81f5aeaeb13f8f588b0db",
+      "uid": 501
+    },
+    {
+      "bytes": 11265,
+      "inode": 29622399,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-pinkha-source18/pinkha-source-native-r1-driver.py",
+      "sha256": "cdf2914fb6c58db42ea935b67a9a59253e90dd9f0664a13b73f0023e67e36996",
+      "uid": 501
+    },
+    {
+      "bytes": 5941,
+      "inode": 29622400,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-pinkha-source18/pinkha-source-native-r1-launch.json",
+      "sha256": "2a624e7a2afcb310a39a111cb3ba39864cc46fdfca89e4701ee6a77ed0bd1d79",
+      "uid": 501
+    },
+    {
+      "bytes": 8227,
+      "inode": 29622401,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-pinkha-source18/pinkha-source-native-r1-result.json",
+      "sha256": "d8624aee1e15f35ff6cfa2022553250d9ff9ee35fa32853241a69547e92c31bf",
+      "uid": 501
+    },
+    {
+      "bytes": 125375,
+      "inode": 29622402,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-pinkha-source18/pinkha-source-native-r1-source.json",
+      "sha256": "cac09bbc59dd8b072260582566ac99e920dd7f8cc5c22f6c3574380d2a216d2d",
+      "uid": 501
+    },
+    {
+      "bytes": 1424,
+      "inode": 29622403,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-pinkha-source18/pinkha-source-native-r1-stage-result.json",
+      "sha256": "d54f4d75370b4ac540f1cc9066f68c8f028c98b79c1d3318fc3639456432b449",
+      "uid": 501
+    },
+    {
+      "bytes": 28593,
+      "inode": 29622404,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-pinkha-source18/pinkha-source-native-r1.log",
+      "sha256": "3f421ed9716eb2bcc22e70efdd7c9849985c65119623365c4ccc1630d03e0935",
+      "uid": 501
+    },
+    {
+      "bytes": 11584,
+      "inode": 29622405,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-pinkha-source18/pinkha-source-native-r2-driver.py",
+      "sha256": "2e9d81f497a283cb23d47b28419e3e5c2e4316cd51221468c969c5547ba67269",
+      "uid": 501
+    },
+    {
+      "bytes": 7519,
+      "inode": 29622406,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-pinkha-source18/pinkha-source-native-r2-result.json",
+      "sha256": "b4fa89cc967dfb3316583b5a88f6f818f85a4c9ba36523b0faf7d56e1424434e",
+      "uid": 501
+    },
+    {
+      "bytes": 125375,
+      "inode": 29622407,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-pinkha-source18/pinkha-source-native-r2-source.json",
+      "sha256": "d4434dbea88403c6f0540851878bdf93d5f9e99fb9bfe92b6918cec03a362fce",
+      "uid": 501
+    },
+    {
+      "bytes": 492,
+      "inode": 29622408,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-pinkha-source18/pinkha-source-native-r2-stage-result.json",
+      "sha256": "dfd24d51f884a6f6820f2dc62161f920e17e6fa0cf2bd0af355b62a7f1049253",
+      "uid": 501
+    },
+    {
+      "bytes": 378,
+      "inode": 29622410,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-pinkha-source18/pinkha-source-native-r3-actual-Modules_PinkhaKit_Package.resolved",
+      "sha256": "32afeb63c45a786441ce2be464ca9203cf8880e768c81f5aeaeb13f8f588b0db",
+      "uid": 501
+    },
+    {
+      "bytes": 11760,
+      "inode": 29622411,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-pinkha-source18/pinkha-source-native-r3-driver.py",
+      "sha256": "20b344bce53b3b186edae4f95491d7af8a9a0a3040f9b6465578b2af18030cdb",
+      "uid": 501
+    },
+    {
+      "bytes": 6156,
+      "inode": 29622412,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-pinkha-source18/pinkha-source-native-r3-launch.json",
+      "sha256": "0af861d15122c94ceb2d6d7a41423e5719fe230f234ddd474aafb2d0adecf038",
+      "uid": 501
+    },
+    {
+      "bytes": 7103,
+      "inode": 29622413,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-pinkha-source18/pinkha-source-native-r3-qualification.json",
+      "sha256": "173348877c24ea0554990342108d5e78eb942c0f6aa5741c640ac5d8e62e0190",
+      "uid": 501
+    },
+    {
+      "bytes": 4334,
+      "inode": 29622414,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-pinkha-source18/pinkha-source-native-r3-qualifier.py",
+      "sha256": "c679c9775c70752ca6cbf00d9730a27753f0a1fec632ed0dfde22ff22d66fc6e",
+      "uid": 501
+    },
+    {
+      "bytes": 16629,
+      "inode": 29622415,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-pinkha-source18/pinkha-source-native-r3-result.json",
+      "sha256": "fd0b0099a4174756bb63145a6342287b271a3ceea688d0d421c244fec947bc3b",
+      "uid": 501
+    },
+    {
+      "bytes": 3199,
+      "inode": 29622416,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-pinkha-source18/pinkha-source-native-r3-swift-testing.xml",
+      "sha256": "d23d503d3cfefaafb921f3a7ef1b88f81e5a9b9d97975dc50ac21bd3b7a7af22",
+      "uid": 501
+    },
+    {
+      "bytes": 10708,
+      "inode": 29622417,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-pinkha-source18/pinkha-source-native-r3.log",
+      "sha256": "d661cf62d76c16fa14291498081490796be5ea317124a3d0014bb0a31e4c481e",
+      "uid": 501
+    },
+    {
+      "bytes": 736,
+      "inode": 29622418,
+      "mode": 493,
+      "path": "docs/unified-ai-torah-20261202/native-producer3",
+      "uid": 501
+    },
+    {
+      "bytes": 4902,
+      "inode": 29622419,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-producer3/MANIFEST.json",
+      "sha256": "9f48c29768e9cf475d64e98f5be7b6a5c36f5c1c130b513a9de167b39c273a82",
+      "uid": 501
+    },
+    {
+      "bytes": 4834,
+      "inode": 29622420,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-producer3/README.md",
+      "sha256": "336799bdde19bc63903aef31ed9dad4f80347f216d50ef646257c28ba1853ca1",
+      "uid": 501
+    },
+    {
+      "bytes": 96,
+      "inode": 29622423,
+      "mode": 493,
+      "path": "docs/unified-ai-torah-20261202/native-producer3/original-producer-native-r1",
+      "uid": 501
+    },
+    {
+      "bytes": 14797,
+      "inode": 29622424,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-producer3/original-producer-native-r1/MigrationPublicationFixture.swift",
+      "sha256": "2ee6d83fdf9b604b43428c480ba1df12321fac43fe7aab75377ffe638dc2f3de",
+      "uid": 501
+    },
+    {
+      "bytes": 948,
+      "inode": 29622421,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-producer3/original-producer-native-r1-input.json",
+      "sha256": "f7b2b9b102f8aa8145708ee259cfaa66690aa1a4cba7e7da1416027823776008",
+      "uid": 501
+    },
+    {
+      "bytes": 5043,
+      "inode": 29622422,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-producer3/original-producer-native-r1-result.json",
+      "sha256": "bee39f3de72277ade19d82d176edfd94d45cddb2f8eed2945b88c0081cd74a2a",
+      "uid": 501
+    },
+    {
+      "bytes": 96,
+      "inode": 29622429,
+      "mode": 493,
+      "path": "docs/unified-ai-torah-20261202/native-producer3/original-producer-native-r2",
+      "uid": 501
+    },
+    {
+      "bytes": 14797,
+      "inode": 29622430,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-producer3/original-producer-native-r2/MigrationPublicationFixture.swift",
+      "sha256": "2ee6d83fdf9b604b43428c480ba1df12321fac43fe7aab75377ffe638dc2f3de",
+      "uid": 501
+    },
+    {
+      "bytes": 1064,
+      "inode": 29622425,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-producer3/original-producer-native-r2-compile.log",
+      "sha256": "b5ca373b102864bcca02e5cfb1e0e117c3bd2ecab289a87fbd4f895a2a49ec6d",
+      "uid": 501
+    },
+    {
+      "bytes": 948,
+      "inode": 29622426,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-producer3/original-producer-native-r2-input.json",
+      "sha256": "f7b2b9b102f8aa8145708ee259cfaa66690aa1a4cba7e7da1416027823776008",
+      "uid": 501
+    },
+    {
+      "bytes": 5807,
+      "inode": 29622427,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-producer3/original-producer-native-r2-launch.json",
+      "sha256": "ea030e21c5a53ed23f567c8cb8a0dad2dad0ed90430de0f8ef8f260c65d6e6d5",
+      "uid": 501
+    },
+    {
+      "bytes": 6378,
+      "inode": 29622428,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-producer3/original-producer-native-r2-result.json",
+      "sha256": "5896a3c5e5c0ee3cebff06b47edba07d210c9f8908d7cf1a5f4cc0c65b8f4747",
+      "uid": 501
+    },
+    {
+      "bytes": 96,
+      "inode": 29622436,
+      "mode": 493,
+      "path": "docs/unified-ai-torah-20261202/native-producer3/original-producer-native-r3",
+      "uid": 501
+    },
+    {
+      "bytes": 14797,
+      "inode": 29622437,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-producer3/original-producer-native-r3/MigrationPublicationFixture.swift",
+      "sha256": "2ee6d83fdf9b604b43428c480ba1df12321fac43fe7aab75377ffe638dc2f3de",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "inode": 29622431,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-producer3/original-producer-native-r3-compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uid": 501
+    },
+    {
+      "bytes": 947,
+      "inode": 29622432,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-producer3/original-producer-native-r3-controls.log",
+      "sha256": "adad02ba5be7f6e4ca34e78e98cf481ce9d2fe3ee029e2936c352d604709f415",
+      "uid": 501
+    },
+    {
+      "bytes": 948,
+      "inode": 29622433,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-producer3/original-producer-native-r3-input.json",
+      "sha256": "88cdae5cacef229882a37c4dd04f3b72bed9c776dcd37d1ccc34f05e889356ef",
+      "uid": 501
+    },
+    {
+      "bytes": 5815,
+      "inode": 29622434,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-producer3/original-producer-native-r3-launch.json",
+      "sha256": "9e577ed25c3108f3c76d63fdb9d66ca843a46eeafa880027e6726837eeb63b9b",
+      "uid": 501
+    },
+    {
+      "bytes": 8120,
+      "inode": 29622435,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-producer3/original-producer-native-r3-result.json",
+      "sha256": "e67fa92b9e07c1a2dfbb737eaa51802cf3715a7dc546eb53ec6e6f53bd764da7",
+      "uid": 501
+    },
+    {
+      "bytes": 1518,
+      "inode": 29622438,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-producer3/original-producer-source-r1.json",
+      "sha256": "2acc198205b23b796105a96c40694d498e35e0d908cffba091c3960b857a4129",
+      "uid": 501
+    },
+    {
+      "bytes": 221,
+      "inode": 29622439,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-producer3/original-producer-source-r3.json",
+      "sha256": "9c80555016328da53387cd066729c21cceeee93a0bee0bb53ae2bcf5e727dc6e",
+      "uid": 501
+    },
+    {
+      "bytes": 8886,
+      "inode": 29622440,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-producer3/run-original-producer-native-r1.py",
+      "sha256": "c0fc87e4762e4984e8f84936de9d9ada383942e3fe9173f31fa94e7adbb2bf3e",
+      "uid": 501
+    },
+    {
+      "bytes": 8886,
+      "inode": 29622441,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-producer3/run-original-producer-native-r2.py",
+      "sha256": "47333361447186c90ed7e17442ac4f24d2994566660f110ef8a035c91c3ca3d5",
+      "uid": 501
+    },
+    {
+      "bytes": 8886,
+      "inode": 29622442,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-producer3/run-original-producer-native-r3.py",
+      "sha256": "80d303efd50297250cafb7903e9c783bd1867f4590d44232e7e3b275a755ccd8",
+      "uid": 501
+    },
+    {
+      "bytes": 352,
+      "inode": 29622443,
+      "mode": 493,
+      "path": "docs/unified-ai-torah-20261202/native-reader6",
+      "uid": 501
+    },
+    {
+      "bytes": 1445,
+      "inode": 29622444,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-reader6/MANIFEST.json",
+      "sha256": "b9f91d81285ec51a8a87e6027fcd9c9ee73ef999e65fd1f54cae8da330f6de6b",
+      "uid": 501
+    },
+    {
+      "bytes": 96,
+      "inode": 29622445,
+      "mode": 493,
+      "path": "docs/unified-ai-torah-20261202/native-reader6/Maktabah",
+      "uid": 501
+    },
+    {
+      "bytes": 378,
+      "inode": 29622446,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-reader6/Maktabah/Package.resolved",
+      "sha256": "f1bcadb744a6b5d9b813ab2bb6966d2304b0aae9613f6814ccfc75a6b0017fe0",
+      "uid": 501
+    },
+    {
+      "bytes": 3311,
+      "inode": 29622447,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-reader6/README.md",
+      "sha256": "9ca85afa965a1b3cd3978c0bd34e2c2f20445b04457e5cdc55f2452f13417563",
+      "uid": 501
+    },
+    {
+      "bytes": 46412,
+      "inode": 29622448,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-reader6/maktabah-native-r1-input.json",
+      "sha256": "5a545e79c285eea32f98e4efefa594d338e9154460a552f4ba8ac30d80f52dad",
+      "uid": 501
+    },
+    {
+      "bytes": 2923,
+      "inode": 29622449,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-reader6/maktabah-native-r1-result.json",
+      "sha256": "070bdd74d5b9f53bd59e102278431cfbdbfcc275a98531f3dd0ae8e14ee29418",
+      "uid": 501
+    },
+    {
+      "bytes": 4320,
+      "inode": 29622450,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-reader6/maktabah-native-r1-tests.log",
+      "sha256": "64db32dbff5db2e9b5d9679032fc4cfefda032a6f94f1879b066b80116839c33",
+      "uid": 501
+    },
+    {
+      "bytes": 516,
+      "inode": 29622451,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-reader6/maktabah-source-receipt-r2.json",
+      "sha256": "9de9e0ff6710f72fbca5911759f8ec8497cdd60bb8da6faf9d45a4bffc726413",
+      "uid": 501
+    },
+    {
+      "bytes": 4561,
+      "inode": 29622452,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-reader6/run-maktabah-native-r1.py",
+      "sha256": "f35bd339c1345da4955afade68432f3569171dc1d60824c3b06d021d99cd577d",
+      "uid": 501
+    },
+    {
+      "bytes": 2711,
+      "inode": 29622453,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-reader6/zayit-existing-binary-binding.json",
+      "sha256": "0ceaab9d4790a50c225cc8c13cb3378c9f307703ef8342eb5b880f2ac06970a9",
+      "uid": 501
+    },
+    {
+      "bytes": 1024,
+      "inode": 29622454,
+      "mode": 493,
+      "path": "docs/unified-ai-torah-20261202/native-root3-kit4-paired7",
+      "uid": 501
+    },
+    {
+      "bytes": 5792,
+      "inode": 29622455,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-root3-kit4-paired7/README.md",
+      "sha256": "962da06bf6be1ead523ae48fe67ef8274f234087dbad920f69debfe4a880d6d8",
+      "uid": 501
+    },
+    {
+      "bytes": 52310,
+      "inode": 29622456,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-root3-kit4-paired7/native-root-retirement-r1-inputs.json",
+      "sha256": "d6253375cdc5611d61850637cd058beb4d79907cd61679caafc50ecf967d8e02",
+      "uid": 501
+    },
+    {
+      "bytes": 3128,
+      "inode": 29622457,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-root3-kit4-paired7/native-root-retirement-r1-result.json",
+      "sha256": "cd31119316d4182285c29346598c8fecb91e02e3112706dd7611230175e3f437",
+      "uid": 501
+    },
+    {
+      "bytes": 52310,
+      "inode": 29622458,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-root3-kit4-paired7/native-root-retirement-r2-inputs.json",
+      "sha256": "d6253375cdc5611d61850637cd058beb4d79907cd61679caafc50ecf967d8e02",
+      "uid": 501
+    },
+    {
+      "bytes": 4261,
+      "inode": 29622459,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-root3-kit4-paired7/native-root-retirement-r2-launch.json",
+      "sha256": "dc14880e8467dfe63cf255745c619d6d338a5c5d1731863418f82952578c8e70",
+      "uid": 501
+    },
+    {
+      "bytes": 3392,
+      "inode": 29622460,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-root3-kit4-paired7/native-root-retirement-r2-qualification.json",
+      "sha256": "77edcb5066dc6ff29ab5272ad3dcb46f7277bc913f4fd6761eedd14c2e46ca11",
+      "uid": 501
+    },
+    {
+      "bytes": 4965,
+      "inode": 29622461,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-root3-kit4-paired7/native-root-retirement-r2-result.json",
+      "sha256": "bf7e76e57413d1f21f5770a3750751786c8ceb27b8efd7d5915f9feb12850a6e",
+      "uid": 501
+    },
+    {
+      "bytes": 180,
+      "inode": 29622462,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-root3-kit4-paired7/native-root-retirement-r2-swift-testing.xml",
+      "sha256": "bfa112ca6a9cd0d42df2b1bf83d551d4aeb906923d87aea5f4fa29b44d0bc54a",
+      "uid": 501
+    },
+    {
+      "bytes": 3985,
+      "inode": 29622463,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-root3-kit4-paired7/native-root-retirement-r2.log",
+      "sha256": "e2df78cf1b2362e9155aface096f7384bde4368acf0d779c17809dae0d1c9464",
+      "uid": 501
+    },
+    {
+      "bytes": 1654,
+      "inode": 29622464,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-root3-kit4-paired7/native96-plus10-audit-r1-result.json",
+      "sha256": "5faad740bb49072bc0d3cd58ca66c6859d6b09d51f6ed220f2b08b64803d059f",
+      "uid": 501
+    },
+    {
+      "bytes": 6942,
+      "inode": 29622465,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-root3-kit4-paired7/native96-plus10-audit-r1.py",
+      "sha256": "ad36893529e16095af31ba10a4778ffd3c2066dd4cd21aded9d24ed14b69e9a5",
+      "uid": 501
+    },
+    {
+      "bytes": 9462,
+      "inode": 29622466,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-root3-kit4-paired7/native96-plus10-audit-r2.py",
+      "sha256": "3ab23277f187eeeb697bffc77f0845602ba2b38f84ad37681945843b46ccf525",
+      "uid": 501
+    },
+    {
+      "bytes": 4834,
+      "inode": 29622467,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-root3-kit4-paired7/native96-plus10-incremental-manifest.json",
+      "sha256": "fa9ab254d752c175abaae2da64abe261e0a42c39bf0a11520cd82ef63a56f84c",
+      "uid": 501
+    },
+    {
+      "bytes": 2187,
+      "inode": 29622468,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-root3-kit4-paired7/native96-plus10-incremental-qualification.json",
+      "sha256": "c3154b11dc2da382382bf8bec51bb2c436e23e1f28e24698e4eaa60deb1ac577",
+      "uid": 501
+    },
+    {
+      "bytes": 8658,
+      "inode": 29622469,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-root3-kit4-paired7/paired-kit-native-r1-inputs.json",
+      "sha256": "7c1003422577f9a470b4678b74e343e467d98bda8219ea863b08c794f59d7a71",
+      "uid": 501
+    },
+    {
+      "bytes": 3259,
+      "inode": 29622470,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-root3-kit4-paired7/paired-kit-native-r1-launch.json",
+      "sha256": "e01e292fd5d4c420956897f8703bc2d46a7c529e833187298624766841a4a7bd",
+      "uid": 501
+    },
+    {
+      "bytes": 5737,
+      "inode": 29622471,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-root3-kit4-paired7/paired-kit-native-r1-result.json",
+      "sha256": "465c5e83548bd192a7a4fef160536d99ad75e8f6defb5d5ce467315acf7b3a6a",
+      "uid": 501
+    },
+    {
+      "bytes": 1012,
+      "inode": 29622472,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-root3-kit4-paired7/paired-kit-native-r1-swift-testing.xml",
+      "sha256": "bf3a789a58d33187ca47bb776dc34f8224d5edaea0c5d3774fe64caea724015b",
+      "uid": 501
+    },
+    {
+      "bytes": 7619,
+      "inode": 29622473,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-root3-kit4-paired7/paired-kit-native-r1.log",
+      "sha256": "e6db3ebd6e133d85c236063bc2e9e8fdf7f967c67cfc2f65d439fe25396c9332",
+      "uid": 501
+    },
+    {
+      "bytes": 10197,
+      "inode": 29622474,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-root3-kit4-paired7/paired-producer-native-r1-compile.log",
+      "sha256": "fd308d94891e461ca616f3e5152252c8e16a93d3b002d79a1e47484a1553e228",
+      "uid": 501
+    },
+    {
+      "bytes": 2628,
+      "inode": 29622475,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-root3-kit4-paired7/paired-producer-native-r1-input.json",
+      "sha256": "201a8ecfa167d36390a89e908d81145d39cc22c155ad3b83950c80fd3ba576da",
+      "uid": 501
+    },
+    {
+      "bytes": 10152,
+      "inode": 29622476,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-root3-kit4-paired7/paired-producer-native-r1-launch.json",
+      "sha256": "8d9b7b39c8f6604e958dc04f445bca5d6c61fedfafe82014120c82f2f7de0364",
+      "uid": 501
+    },
+    {
+      "bytes": 10721,
+      "inode": 29622477,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-root3-kit4-paired7/paired-producer-native-r1-result.json",
+      "sha256": "ac47b5c8d28e0721e50ff012fa66b39b0976ed20baa103b78e754e436d733dc5",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "inode": 29622478,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-root3-kit4-paired7/paired-producer-native-r2-compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uid": 501
+    },
+    {
+      "bytes": 1107,
+      "inode": 29622479,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-root3-kit4-paired7/paired-producer-native-r2-controls.log",
+      "sha256": "babf54410cc172c44f3d99b1064a58708d7011a4a5d1e7314fb00d024a0e454d",
+      "uid": 501
+    },
+    {
+      "bytes": 2628,
+      "inode": 29622480,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-root3-kit4-paired7/paired-producer-native-r2-input.json",
+      "sha256": "b82db3a0a77a3947dbc5ad1cc787133c79368881a93f98adbedf5fcc9e7027ba",
+      "uid": 501
+    },
+    {
+      "bytes": 10160,
+      "inode": 29622481,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-root3-kit4-paired7/paired-producer-native-r2-launch.json",
+      "sha256": "23c4496dc162342232147530885100847471ce0aa8c7aca0d243b766bbdc3fe1",
+      "uid": 501
+    },
+    {
+      "bytes": 13088,
+      "inode": 29622482,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-root3-kit4-paired7/paired-producer-native-r2-result.json",
+      "sha256": "22e9f8d48db9120c1636c156005d2bad4108a9c8cb498fa7108e8b765ed01c10",
+      "uid": 501
+    },
+    {
+      "bytes": 5519,
+      "inode": 29622483,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-root3-kit4-paired7/paired-producer-source-r1.json",
+      "sha256": "c747e7c2ff2a66e9352b592b96029b8e6be00bf58a888fce9a137a438b587c5d",
+      "uid": 501
+    },
+    {
+      "bytes": 5692,
+      "inode": 29622484,
+      "mode": 292,
+      "path": "docs/unified-ai-torah-20261202/native-root3-kit4-paired7/paired-producer-source-r2.json",
+      "sha256": "2b4fdfda138663c7e08d27f6b53429f3caa6165a1cf3127cb06b1b68f8d3f488",
+      "uid": 501
+    },
+    {
+      "bytes": 288,
+      "inode": 29622485,
+      "mode": 493,
+      "path": "docs/validation",
+      "uid": 501
+    },
+    {
+      "bytes": 320,
+      "inode": 29622486,
+      "mode": 493,
+      "path": "docs/validation/20261118-document-cancellation",
+      "uid": 501
+    },
+    {
+      "bytes": 4169,
+      "inode": 29622487,
+      "mode": 292,
+      "path": "docs/validation/20261118-document-cancellation/README.md",
+      "sha256": "46d64109df04b1268e435f07b82c43e1f020d688b34b6906c129f505cfd223a8",
+      "uid": 501
+    },
+    {
+      "bytes": 2007,
+      "inode": 29622488,
+      "mode": 292,
+      "path": "docs/validation/20261118-document-cancellation/after.json",
+      "sha256": "607ed2c717f73facddaa10d328513a8d4c536c810846758ca2af402cc10f652e",
+      "uid": 501
+    },
+    {
+      "bytes": 3878,
+      "inode": 29622489,
+      "mode": 292,
+      "path": "docs/validation/20261118-document-cancellation/after.log",
+      "sha256": "e60936b98547fcb91fe923176e1ac3abbc92abd29148f4e8022fb41d66267659",
+      "uid": 501
+    },
+    {
+      "bytes": 1679,
+      "inode": 29622490,
+      "mode": 292,
+      "path": "docs/validation/20261118-document-cancellation/baseline.json",
+      "sha256": "839acba43dcbf695dcb9e4d7efce8c33b1c76211c206ae1b724f4dada4a25b83",
+      "uid": 501
+    },
+    {
+      "bytes": 5490,
+      "inode": 29622491,
+      "mode": 292,
+      "path": "docs/validation/20261118-document-cancellation/baseline.log",
+      "sha256": "3ba2ecadf82efe2d95e5dfe6c473a4248cacdccf8db547c0cb55dc9c5b25c1c8",
+      "uid": 501
+    },
+    {
+      "bytes": 794,
+      "inode": 29622492,
+      "mode": 292,
+      "path": "docs/validation/20261118-document-cancellation/handoff.json",
+      "sha256": "169b89725394b6a1b348ec7d746b74d49133950e3c7ec7b5bcada48dc40a6f1a",
+      "uid": 501
+    },
+    {
+      "bytes": 7621,
+      "inode": 29622493,
+      "mode": 292,
+      "path": "docs/validation/20261118-document-cancellation/implementation.patch",
+      "sha256": "2f5e7d317d3a060f096ed62b595bd2dd5af9b48167e0e5ec081e7755a256aa57",
+      "uid": 501
+    },
+    {
+      "bytes": 376,
+      "inode": 29622494,
+      "mode": 292,
+      "path": "docs/validation/20261118-document-cancellation/portable-Package.swift",
+      "sha256": "71509485615c54446ab9b3e6e6982c46b449f8e643ebbbb8915838c2da5ce8d6",
+      "uid": 501
+    },
+    {
+      "bytes": 256,
+      "inode": 29622495,
+      "mode": 493,
+      "path": "docs/validation/20261118-t5-coverage-contract",
+      "uid": 501
+    },
+    {
+      "bytes": 9,
+      "inode": 29622496,
+      "mode": 292,
+      "path": "docs/validation/20261118-t5-coverage-contract/.gitattributes",
+      "sha256": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992",
+      "uid": 501
+    },
+    {
+      "bytes": 1727,
+      "inode": 29622497,
+      "mode": 292,
+      "path": "docs/validation/20261118-t5-coverage-contract/README.md",
+      "sha256": "f7bd8852d332cebe5bd0403dc9df5a7f3db8724869badbb83999dd5fb38ade56",
+      "uid": 501
+    },
+    {
+      "bytes": 13911,
+      "inode": 29622498,
+      "mode": 292,
+      "path": "docs/validation/20261118-t5-coverage-contract/kit.json",
+      "sha256": "8cb2c5e0f76abbf4a814dc866eeb2ba79a4476bb746175b0de10fe2c785f0251",
+      "uid": 501
+    },
+    {
+      "bytes": 897,
+      "inode": 29622499,
+      "mode": 292,
+      "path": "docs/validation/20261118-t5-coverage-contract/kit.log",
+      "sha256": "dc02c1cfd17af4994134a2ff06fc021d00a88c4c4f147546e295f2898a9ea0a9",
+      "uid": 501
+    },
+    {
+      "bytes": 427,
+      "inode": 29622500,
+      "mode": 292,
+      "path": "docs/validation/20261118-t5-coverage-contract/portable-Package.swift",
+      "sha256": "bc6ab9694debc14c5822c1e955f2002437239df5d9ada5eeb8eb37bcc8d8b921",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "inode": 29622501,
+      "mode": 292,
+      "path": "docs/validation/20261118-t5-coverage-contract/swift-parse.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uid": 501
+    },
+    {
+      "bytes": 224,
+      "inode": 29622502,
+      "mode": 493,
+      "path": "docs/validation/20261121-related-read-authority",
+      "uid": 501
+    },
+    {
+      "bytes": 8,
+      "inode": 29622503,
+      "mode": 292,
+      "path": "docs/validation/20261121-related-read-authority/.gitattributes",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+      "uid": 501
+    },
+    {
+      "bytes": 2957,
+      "inode": 29622504,
+      "mode": 292,
+      "path": "docs/validation/20261121-related-read-authority/MANIFEST.json",
+      "sha256": "48a566060970a8f3164dd3e524925197598a09f926e17678a9f8716d2c089363",
+      "uid": 501
+    },
+    {
+      "bytes": 3670,
+      "inode": 29622505,
+      "mode": 292,
+      "path": "docs/validation/20261121-related-read-authority/README.md",
+      "sha256": "d9e1f4ea396d0a7d7061f139f96932dee499561560e5701035b8ed196a3698fa",
+      "uid": 501
+    },
+    {
+      "bytes": 2522,
+      "inode": 29622506,
+      "mode": 292,
+      "path": "docs/validation/20261121-related-read-authority/test-profile.json",
+      "sha256": "b169deffda12644e7f4a568898fb0f19753c32af9b637829a2f2882c0e459e7b",
+      "uid": 501
+    },
+    {
+      "bytes": 192,
+      "inode": 29622507,
+      "mode": 493,
+      "path": "docs/validation/20261121-related-read-authority/windows-component",
+      "uid": 501
+    },
+    {
+      "bytes": 160,
+      "inode": 29622508,
+      "mode": 493,
+      "path": "docs/validation/20261121-related-read-authority/windows-component/attempt-1",
+      "uid": 501
+    },
+    {
+      "bytes": 4178,
+      "inode": 29622509,
+      "mode": 292,
+      "path": "docs/validation/20261121-related-read-authority/windows-component/attempt-1/execution.json",
+      "sha256": "0e46943b3505ed7bee9e405dc2d97b627a6cbc31fec6c7388eb20810a10d8899",
+      "uid": 501
+    },
+    {
+      "bytes": 3907,
+      "inode": 29622512,
+      "mode": 292,
+      "path": "docs/validation/20261121-related-read-authority/windows-component/attempt-1/source-manifest.json",
+      "sha256": "8d0eb153dd969424f6d65905b78604c1cdfe654793c8d7eb7491538d176ed369",
+      "uid": 501
+    },
+    {
+      "bytes": 13801,
+      "inode": 29622513,
+      "mode": 292,
+      "path": "docs/validation/20261121-related-read-authority/windows-component/attempt-1/test.log",
+      "sha256": "2cb5b9ffdd91353968f6631b557df8acfead6ce22ec6b05369db3edf2bce20a0",
+      "uid": 501
+    },
+    {
+      "bytes": 160,
+      "inode": 29622514,
+      "mode": 493,
+      "path": "docs/validation/20261121-related-read-authority/windows-component/attempt-2",
+      "uid": 501
+    },
+    {
+      "bytes": 4683,
+      "inode": 29622515,
+      "mode": 292,
+      "path": "docs/validation/20261121-related-read-authority/windows-component/attempt-2/execution.json",
+      "sha256": "ba09e2d60a0a1f1d654e346a58d158a08beb2ecdaa0fd83d1d958a9cb7467ee3",
+      "uid": 501
+    },
+    {
+      "bytes": 4438,
+      "inode": 29622516,
+      "mode": 292,
+      "path": "docs/validation/20261121-related-read-authority/windows-component/attempt-2/source-manifest.json",
+      "sha256": "e5c511db7f782e5be74aef6295bd4ba69aa228fbfbf5c69bbab588dc64cd61c3",
+      "uid": 501
+    },
+    {
+      "bytes": 1745,
+      "inode": 29622517,
+      "mode": 292,
+      "path": "docs/validation/20261121-related-read-authority/windows-component/attempt-2/test.log",
+      "sha256": "aeaf066f5467ffc78066097ebae0cf620d0681da06e0088de48b287b7474ae22",
+      "uid": 501
+    },
+    {
+      "bytes": 160,
+      "inode": 29622518,
+      "mode": 493,
+      "path": "docs/validation/20261121-related-read-authority/windows-component/attempt-3",
+      "uid": 501
+    },
+    {
+      "bytes": 4791,
+      "inode": 29622519,
+      "mode": 292,
+      "path": "docs/validation/20261121-related-read-authority/windows-component/attempt-3/execution.json",
+      "sha256": "f0dd76afb9199e3ee6b1c80c382678ac58fcb7087938afa762705806ca4f2388",
+      "uid": 501
+    },
+    {
+      "bytes": 4541,
+      "inode": 29622520,
+      "mode": 292,
+      "path": "docs/validation/20261121-related-read-authority/windows-component/attempt-3/source-manifest.json",
+      "sha256": "626939b4c2d76b7d7da2667d3f07408737d5cb1d13a94459727ecb2059ecdc85",
+      "uid": 501
+    },
+    {
+      "bytes": 1397,
+      "inode": 29622521,
+      "mode": 292,
+      "path": "docs/validation/20261121-related-read-authority/windows-component/attempt-3/test.log",
+      "sha256": "d00a7fbc49ce57f12082b0178eac47829063e6d56feebd7633c71d23d31bc720",
+      "uid": 501
+    },
+    {
+      "bytes": 224,
+      "inode": 29622522,
+      "mode": 493,
+      "path": "docs/validation/20261121-related-read-authority/windows-component/final",
+      "uid": 501
+    },
+    {
+      "bytes": 4954,
+      "inode": 29622523,
+      "mode": 292,
+      "path": "docs/validation/20261121-related-read-authority/windows-component/final/execution.json",
+      "sha256": "ce494421768d4573d591d69d8407cce4d8a4dd683f130de4bbf5b3fbaf91c6e0",
+      "uid": 501
+    },
+    {
+      "bytes": 327,
+      "inode": 29622524,
+      "mode": 292,
+      "path": "docs/validation/20261121-related-read-authority/windows-component/final/session-lifetime-syntax.json",
+      "sha256": "ca9d113cbae075a0b6df6ccd1dcffcbc067b07b94e39b0ef0c7a7d35dfbc6941",
+      "uid": 501
+    },
+    {
+      "bytes": 4704,
+      "inode": 29622525,
+      "mode": 292,
+      "path": "docs/validation/20261121-related-read-authority/windows-component/final/source-manifest.json",
+      "sha256": "fde2bef1d1ef08e07090ffb01eb6797d550a912513f6fbce79e8359d9a3d78a6",
+      "uid": 501
+    },
+    {
+      "bytes": 4393,
+      "inode": 29622526,
+      "mode": 292,
+      "path": "docs/validation/20261121-related-read-authority/windows-component/final/syntax.json",
+      "sha256": "32483a44b24c83e81252cd2c9f31a8984aae7b585d3258b6653c481a9bb91fbf",
+      "uid": 501
+    },
+    {
+      "bytes": 615,
+      "inode": 29622527,
+      "mode": 292,
+      "path": "docs/validation/20261121-related-read-authority/windows-component/final/test.log",
+      "sha256": "57e79308596a154cc184dbfaf4f08fb0527ce0ced3cbacfdbc3903969f179b81",
+      "uid": 501
+    },
+    {
+      "bytes": 256,
+      "inode": 29622528,
+      "mode": 493,
+      "path": "docs/validation/20261122-common-sdk",
+      "uid": 501
+    },
+    {
+      "bytes": 806,
+      "inode": 29622529,
+      "mode": 292,
+      "path": "docs/validation/20261122-common-sdk/FINAL_SEGMENT_SYNTAX.json",
+      "sha256": "39ea3dd6315a9272aa4ca5c287074858fd3c817a5b5ebd8edb9b5d9cb8afd465",
+      "uid": 501
+    },
+    {
+      "bytes": 3534,
+      "inode": 29622530,
+      "mode": 292,
+      "path": "docs/validation/20261122-common-sdk/INITIAL_SWIFT_SYNTAX_RESULT.json",
+      "sha256": "2fcc8b3217cfc7b43c3b2799b63c3dba22fd070e7c138643b728af2903bce289",
+      "uid": 501
+    },
+    {
+      "bytes": 3323,
+      "inode": 29622531,
+      "mode": 292,
+      "path": "docs/validation/20261122-common-sdk/README.md",
+      "sha256": "c8ccf86faba26ac6a16262f440c33a5a8f4a9d60b31d7197226c6e358ad3d059",
+      "uid": 501
+    },
+    {
+      "bytes": 2006,
+      "inode": 29622532,
+      "mode": 292,
+      "path": "docs/validation/20261122-common-sdk/RESOLUTION_MANIFEST.json",
+      "sha256": "e3825eb4afa9ab7e78b2a928410523d561285c73127c4c4a4166314d3dd8a2f9",
+      "uid": 501
+    },
+    {
+      "bytes": 448,
+      "inode": 29622533,
+      "mode": 493,
+      "path": "docs/validation/20261122-common-sdk/receipt-44968013856",
+      "uid": 501
+    },
+    {
+      "bytes": 8,
+      "inode": 29622534,
+      "mode": 292,
+      "path": "docs/validation/20261122-common-sdk/receipt-44968013856/.gitattributes",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+      "uid": 501
+    },
+    {
+      "bytes": 7498,
+      "inode": 29622535,
+      "mode": 292,
+      "path": "docs/validation/20261122-common-sdk/receipt-44968013856/COMMITTED_SOURCE_VERIFICATION.json",
+      "sha256": "bb11d28f33505d97229ec451c24f8a0045d518509e90b09b93e35d0bec6b818a",
+      "uid": 501
+    },
+    {
+      "bytes": 5211,
+      "inode": 29622536,
+      "mode": 292,
+      "path": "docs/validation/20261122-common-sdk/receipt-44968013856/DOWNLOAD_IDENTITY.json",
+      "sha256": "ba8f3e2e4cc35f610ff812550dfa80421d8d74ff158d111d244a886b03a63ab2",
+      "uid": 501
+    },
+    {
+      "bytes": 19159,
+      "inode": 29622537,
+      "mode": 292,
+      "path": "docs/validation/20261122-common-sdk/receipt-44968013856/INDEPENDENT_AUDIT.json",
+      "sha256": "014044d517fa1ce39aade5d94ba6168d7c90ea841bfb2c52f609b4d8c6a8ca37",
+      "uid": 501
+    },
+    {
+      "bytes": 10584,
+      "inode": 29622539,
+      "mode": 292,
+      "path": "docs/validation/20261122-common-sdk/receipt-44968013856/PARSER_REPLAY.json",
+      "sha256": "7f8586cd976a73b88850d2db99cc090e2d2bd814fba11882c29ea5c8ecc64469",
+      "uid": 501
+    },
+    {
+      "bytes": 2272,
+      "inode": 29622540,
+      "mode": 292,
+      "path": "docs/validation/20261122-common-sdk/receipt-44968013856/PUBLICATION_SCOPE.json",
+      "sha256": "fe8dc188120ecd6f8ddae34b01a50fca989d25ef45009dc5e04fc9108d923daf",
+      "uid": 501
+    },
+    {
+      "bytes": 2305,
+      "inode": 29622541,
+      "mode": 292,
+      "path": "docs/validation/20261122-common-sdk/receipt-44968013856/README.md",
+      "sha256": "cb59eab3aba47acb210ed53cf0ab261d89d56f811eda28dc96638a45afba6988",
+      "uid": 501
+    },
+    {
+      "bytes": 1475,
+      "inode": 29622542,
+      "mode": 292,
+      "path": "docs/validation/20261122-common-sdk/receipt-44968013856/TRANSFER_MANIFEST.json",
+      "sha256": "183a578d642f939f05e50a342b0a8804c1ddba1b7b9963faeb456a8b1aae11c4",
+      "uid": 501
+    },
+    {
+      "bytes": 16140,
+      "inode": 29622543,
+      "mode": 292,
+      "path": "docs/validation/20261122-common-sdk/receipt-44968013856/artifact-original.zip",
+      "sha256": "c4935cf29a0b9eeb365a806ef5b68969c9395e66cef411002c809d1847eae0cc",
+      "uid": 501
+    },
+    {
+      "bytes": 9407,
+      "inode": 29622544,
+      "mode": 292,
+      "path": "docs/validation/20261122-common-sdk/receipt-44968013856/audit_archived_execution.py",
+      "sha256": "dcebbceefab67c31d683b9c4c4e62aef2906d4c148649336dad4c4396256a6e8",
+      "uid": 501
+    },
+    {
+      "bytes": 416,
+      "inode": 29622545,
+      "mode": 493,
+      "path": "docs/validation/20261122-common-sdk/receipt-44968013856/evidence",
+      "uid": 501
+    },
+    {
+      "bytes": 967,
+      "inode": 29622546,
+      "mode": 292,
+      "path": "docs/validation/20261122-common-sdk/receipt-44968013856/evidence/command.json",
+      "sha256": "21611c00611558d578841093665939cf578ddc9967d8734b20a4021dd2e55d6e",
+      "uid": 501
+    },
+    {
+      "bytes": 50423,
+      "inode": 29622547,
+      "mode": 292,
+      "path": "docs/validation/20261122-common-sdk/receipt-44968013856/evidence/events.jsonl",
+      "sha256": "3cc33f61156e4dcfa04d9fd593d232d7232cf38557f21b88df03edf340534122",
+      "uid": 501
+    },
+    {
+      "bytes": 53,
+      "inode": 29622548,
+      "mode": 292,
+      "path": "docs/validation/20261122-common-sdk/receipt-44968013856/evidence/execution.json",
+      "sha256": "bc4786f6d0f535e6f5152935049604afa787e1490d428bdd88753c52867076c8",
+      "uid": 501
+    },
+    {
+      "bytes": 383,
+      "inode": 29622549,
+      "mode": 292,
+      "path": "docs/validation/20261122-common-sdk/receipt-44968013856/evidence/identity.json",
+      "sha256": "1eec77cb3d70851ddfeceb4af5b6dddd41e076464b75420c96c2c07af5df1ff0",
+      "uid": 501
+    },
+    {
+      "bytes": 2569,
+      "inode": 29622550,
+      "mode": 292,
+      "path": "docs/validation/20261122-common-sdk/receipt-44968013856/evidence/selection.json",
+      "sha256": "737927dce033c85217e8f118ae851587c61ff3c51ca63a286c6b734da9290e02",
+      "uid": 501
+    },
+    {
+      "bytes": 6747,
+      "inode": 29622551,
+      "mode": 292,
+      "path": "docs/validation/20261122-common-sdk/receipt-44968013856/evidence/source-after.json",
+      "sha256": "e79f8bc22abdc530425720e8233a899f9e7cd647a43f9808d76cbbd8c4fe5fc0",
+      "uid": 501
+    },
+    {
+      "bytes": 6747,
+      "inode": 29622553,
+      "mode": 292,
+      "path": "docs/validation/20261122-common-sdk/receipt-44968013856/evidence/source-before.json",
+      "sha256": "e79f8bc22abdc530425720e8233a899f9e7cd647a43f9808d76cbbd8c4fe5fc0",
+      "uid": 501
+    },
+    {
+      "bytes": 12804,
+      "inode": 29622554,
+      "mode": 292,
+      "path": "docs/validation/20261122-common-sdk/receipt-44968013856/evidence/swift-test.log",
+      "sha256": "b43e645638cbddf7395d800a6868ae9e5ac018e1ab52c563acd2b740c8ef8053",
+      "uid": 501
+    },
+    {
+      "bytes": 128,
+      "inode": 29622555,
+      "mode": 292,
+      "path": "docs/validation/20261122-common-sdk/receipt-44968013856/evidence/swift-version.log",
+      "sha256": "1b207d5b85484205225f907ee34c5c63fcf5ba15260fad7ceb129191841e9908",
+      "uid": 501
+    },
+    {
+      "bytes": 5052,
+      "inode": 29622556,
+      "mode": 292,
+      "path": "docs/validation/20261122-common-sdk/receipt-44968013856/evidence/tests-swift-testing.xml",
+      "sha256": "20cbbd0f98f6fffb47059b66d2afdeecaf02b042f555bab34c78f6085757702d",
+      "uid": 501
+    },
+    {
+      "bytes": 33,
+      "inode": 29622557,
+      "mode": 292,
+      "path": "docs/validation/20261122-common-sdk/receipt-44968013856/evidence/xcode-version.log",
+      "sha256": "ee3fe26035862d2b9653c1a570be3eca4ee5be2815f0ce99ff2d8ffa3399e4c8",
+      "uid": 501
+    },
+    {
+      "bytes": 16961,
+      "inode": 29622558,
+      "mode": 292,
+      "path": "docs/validation/20261122-common-sdk/receipt-44968013856/job-original.log",
+      "sha256": "9373488badb445a52fcaa62a96f5209cd58514d1f304f302f5423a9dcedc8df6",
+      "uid": 501
+    },
+    {
+      "bytes": 2569,
+      "inode": 29622559,
+      "mode": 292,
+      "path": "docs/validation/20261122-common-sdk/selection.json",
+      "sha256": "4173184475ec205fc3df24bbb709e34170359f94630c78ae768cd0fb14e797c8",
+      "uid": 501
+    },
+    {
+      "bytes": 288,
+      "inode": 29622560,
+      "mode": 493,
+      "path": "docs/validation/20261127-original-inspector-selection",
+      "uid": 501
+    },
+    {
+      "bytes": 7009,
+      "inode": 29622561,
+      "mode": 292,
+      "path": "docs/validation/20261127-original-inspector-selection/ORIGINAL_SOURCE_PRESERVATION.json",
+      "sha256": "9289aec9df7c040bd1a3bfe94248d4ffb4a413b4d6425b446ada19cef166ed59",
+      "uid": 501
+    },
+    {
+      "bytes": 2038,
+      "inode": 29622562,
+      "mode": 292,
+      "path": "docs/validation/20261127-original-inspector-selection/POLICY_READ.json",
+      "sha256": "89563bfe5316a5e9d165f1e0a74dfc879e35fe559518c8ac80143ed052eb09a5",
+      "uid": 501
+    },
+    {
+      "bytes": 9885,
+      "inode": 29622563,
+      "mode": 292,
+      "path": "docs/validation/20261127-original-inspector-selection/RAW_EVIDENCE_INDEX.json",
+      "sha256": "6e70f040b16a0b1a3e963407b4125b4ccac5bc6063dca0c0a9b8279fa0c61477",
+      "uid": 501
+    },
+    {
+      "bytes": 5189,
+      "inode": 29622564,
+      "mode": 292,
+      "path": "docs/validation/20261127-original-inspector-selection/README.md",
+      "sha256": "d61a6ad0ba9a31d3532db384f061df9e9d76b67a07bb79980e9b94efc6c942af",
+      "uid": 501
+    },
+    {
+      "bytes": 192,
+      "inode": 29622565,
+      "mode": 493,
+      "path": "docs/validation/20261127-original-inspector-selection/controls",
+      "uid": 501
+    },
+    {
+      "bytes": 4027,
+      "inode": 29622566,
+      "mode": 292,
+      "path": "docs/validation/20261127-original-inspector-selection/controls/KitNavigationBoundary.swift",
+      "sha256": "a972522df6597b934c77b50bea30e4db9be873c30f2896b627e19c59ef271747",
+      "uid": 501
+    },
+    {
+      "bytes": 14643,
+      "inode": 29622567,
+      "mode": 292,
+      "path": "docs/validation/20261127-original-inspector-selection/controls/KitNavigationControls.swift",
+      "sha256": "f046daeef0a509cd730c911cc2814367afde02d05225c4631d7bca89730aeb97",
+      "uid": 501
+    },
+    {
+      "bytes": 8139,
+      "inode": 29622568,
+      "mode": 292,
+      "path": "docs/validation/20261127-original-inspector-selection/controls/generate_kit_controls.py",
+      "sha256": "543af1a056802d7bbda6653c0f11eb010bd1a017185a7523357677fc4069e7f7",
+      "uid": 501
+    },
+    {
+      "bytes": 6106,
+      "inode": 29622569,
+      "mode": 292,
+      "path": "docs/validation/20261127-original-inspector-selection/controls/run_kit_controls.py",
+      "sha256": "212cafe8b9ee6da55558939b926c63edf996dfb03a3f803900ae6c29a1bda346",
+      "uid": 501
+    },
+    {
+      "bytes": 46279,
+      "inode": 29622570,
+      "mode": 292,
+      "path": "docs/validation/20261127-original-inspector-selection/original-source-controls.tar.gz",
+      "sha256": "f863871af4bef7a793dfd0f8d5b7431432f456155cd94731c4af4608ecb68f7f",
+      "uid": 501
+    },
+    {
+      "bytes": 192,
+      "inode": 29622571,
+      "mode": 493,
+      "path": "docs/validation/20261127-original-inspector-selection/provenance",
+      "uid": 501
+    },
+    {
+      "bytes": 5587,
+      "inode": 29622572,
+      "mode": 292,
+      "path": "docs/validation/20261127-original-inspector-selection/provenance/CHECKOUT_PROVENANCE.json",
+      "sha256": "5fe6069b01a446ef5e5832d332d7fc4a58cb40aaf0e02192386eb3a454736cdf",
+      "uid": 501
+    },
+    {
+      "bytes": 4817,
+      "inode": 29622573,
+      "mode": 292,
+      "path": "docs/validation/20261127-original-inspector-selection/provenance/PEER_BASE_PREEDIT_PROOF.json",
+      "sha256": "d76920e8c182046f2a8e32145720252d28559a72ea42befdf2fc62fd91a7f20a",
+      "uid": 501
+    },
+    {
+      "bytes": 16738,
+      "inode": 29622574,
+      "mode": 292,
+      "path": "docs/validation/20261127-original-inspector-selection/provenance/PEER_KIT26_PROVENANCE.json",
+      "sha256": "9d451f5bafb10254988663b144dc998ed154c672078c8e6da3156091918334d8",
+      "uid": 501
+    },
+    {
+      "bytes": 4136,
+      "inode": 29622575,
+      "mode": 292,
+      "path": "docs/validation/20261127-original-inspector-selection/provenance/PEER_KIT26_SOURCE_REVIEW.json",
+      "sha256": "31c535910d864c35b28fd60e9de139b329ad86774de11f4129c64118d14fb88a",
+      "uid": 501
+    },
+    {
+      "bytes": 416,
+      "inode": 29622576,
+      "mode": 493,
+      "path": "docs/validation/20261127-reader-document-lifetime",
+      "uid": 501
+    },
+    {
+      "bytes": 6640,
+      "inode": 29622577,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/README.md",
+      "sha256": "8baea1a7cfc6bce9d3268774c88212d86f74e0ec3b48781bb07d170816844087",
+      "uid": 501
+    },
+    {
+      "bytes": 1320,
+      "inode": 29622578,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/board-source-inverse.json",
+      "sha256": "142356163f2d7c0d3448204e50684b04fbe6e57c625e088e5832effcf708645c",
+      "uid": 501
+    },
+    {
+      "bytes": 1569,
+      "inode": 29622579,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/candidate-manifest.json",
+      "sha256": "07095eef913e46be27aa61a86e239b3439b4b8fda3664a651c333c82bce14954",
+      "uid": 501
+    },
+    {
+      "bytes": 352,
+      "inode": 29622580,
+      "mode": 493,
+      "path": "docs/validation/20261127-reader-document-lifetime/component",
+      "uid": 501
+    },
+    {
+      "bytes": 510,
+      "inode": 29622581,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/Package.swift",
+      "sha256": "3e0ee022676138e3fb2eb1f5a9bfcb7d425ca01c5820a34c65d0fdaa0d56efd9",
+      "uid": 501
+    },
+    {
+      "bytes": 96,
+      "inode": 29622582,
+      "mode": 493,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run",
+      "uid": 501
+    },
+    {
+      "bytes": 704,
+      "inode": 29622583,
+      "mode": 493,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1",
+      "uid": 501
+    },
+    {
+      "bytes": 5801,
+      "inode": 29622584,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/README.md",
+      "sha256": "9a20787e688e564564b05289761b35e87b4c61d9c67476d59235bf771bc4b14e",
+      "uid": 501
+    },
+    {
+      "bytes": 2788,
+      "inode": 29622585,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/actual-compiler-filelists-readback.json",
+      "sha256": "2dfce1989fbfd3f034e7d89703df00a505bc052a83ff374690bc50436c883542",
+      "uid": 501
+    },
+    {
+      "bytes": 2571,
+      "inode": 29622586,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/actual-readback.json",
+      "sha256": "8e3893cc22710560bbdd45bd5dda9cd407e4b8197c64ce97d0d091c575174e24",
+      "uid": 501
+    },
+    {
+      "bytes": 224,
+      "inode": 29622587,
+      "mode": 493,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/compiler-filelists",
+      "uid": 501
+    },
+    {
+      "bytes": 123,
+      "inode": 29622588,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/compiler-filelists/TorahInspectorUI.SwiftFileList",
+      "sha256": "6ad177918e46ab6031acbf9e36baec9863b2468abb223621eaa110d0238744f5",
+      "uid": 501
+    },
+    {
+      "bytes": 337,
+      "inode": 29622589,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/compiler-filelists/TorahInspectorUITests.SwiftFileList",
+      "sha256": "ad3f1981bc3cb54f25b7ee1c292b8b57454a79bc0d5b8fbc627794a7def04f6f",
+      "uid": 501
+    },
+    {
+      "bytes": 221,
+      "inode": 29622590,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/compiler-filelists/TorahInspectorUITests_test_runner.SwiftFileList",
+      "sha256": "afe7753aa58b728e89b3dd076388c03359146631e32d05aacac26c743c6024df",
+      "uid": 501
+    },
+    {
+      "bytes": 52,
+      "inode": 29622591,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/compiler-filelists/test_anchor.swift",
+      "sha256": "d2b850911ddaecacb7352eb27a226eb689951554747c610045a2337e5a910fbf",
+      "uid": 501
+    },
+    {
+      "bytes": 18972,
+      "inode": 29622592,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/compiler-filelists/test_entry_point.swift",
+      "sha256": "2bd3ed107dee6b78c0927cc9602bd81533bc11a1c1b03c36ba827a3d9b669c65",
+      "uid": 501
+    },
+    {
+      "bytes": 13093,
+      "inode": 29622593,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/independent-component-review.json",
+      "sha256": "d463e768a74f7017f7655dd27bfee5c813db8fb0e8264ca9d3a9a94ea0da8b62",
+      "uid": 501
+    },
+    {
+      "bytes": 7066,
+      "inode": 29622594,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/interfaces-inspection-output-truncation.json",
+      "sha256": "0cb178981e90bb780c01f6d373390f73ed3b47d895efa47b5776f346a0120a66",
+      "uid": 501
+    },
+    {
+      "bytes": 604,
+      "inode": 29622595,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/invocation.json",
+      "sha256": "354133589106abfba1a2e22c675d6f1ce69489abe972b957890fb58f6f8c8f90",
+      "uid": 501
+    },
+    {
+      "bytes": 13223,
+      "inode": 29622596,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/packet-manifest.json",
+      "sha256": "03894fcb42af38cee965181ac53aba90f9402e7dada8dc23b67e11cca628f025",
+      "uid": 501
+    },
+    {
+      "bytes": 100,
+      "inode": 29622597,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/process.json",
+      "sha256": "4b1f7e28c9e00347f70ce85df48000bce3afee0f5518f340d9f1f99b7800de9a",
+      "uid": 501
+    },
+    {
+      "bytes": 352,
+      "inode": 29622598,
+      "mode": 493,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/publication-preflight",
+      "uid": 501
+    },
+    {
+      "bytes": 1967,
+      "inode": 29622599,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/publication-preflight/base-commit.json",
+      "sha256": "7c4b66cbe3121c81e71bf458369b26a7ce940e6b6439a2ac14ab1c37f3c9d262",
+      "uid": 501
+    },
+    {
+      "bytes": 65245,
+      "inode": 29622600,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/publication-preflight/base-tree.json",
+      "sha256": "8d3607b91bb8037fa9d23211bfaf9795a5ca339c33c83654c88ca74a5a18217b",
+      "uid": 501
+    },
+    {
+      "bytes": 482,
+      "inode": 29622601,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/publication-preflight/default-ref.json",
+      "sha256": "bd2a3f4ae4c5ccbbade7b63315dbd1480954b7acbe96f2b727007435a8ec0546",
+      "uid": 501
+    },
+    {
+      "bytes": 2507,
+      "inode": 29622602,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/publication-preflight/default-workflow-list.json",
+      "sha256": "9aee7d18323b9ae16bdbea05433e58f8db99b4a55f5ed01c84f4115d29dcc1cc",
+      "uid": 501
+    },
+    {
+      "bytes": 10239,
+      "inode": 29622603,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/publication-preflight/packet-preparation-correction.json",
+      "sha256": "6296280192b10e57e69940d8294ca1be7dba6d78e4738494ae7a365984b2465a",
+      "uid": 501
+    },
+    {
+      "bytes": 12085,
+      "inode": 29622604,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/publication-preflight/prior-packet-manifest.invalid-gitblob.json",
+      "sha256": "2f1073726e579b48d647fa07dfa4039bd86d49b9dc7b83475d75c7a4b5167525",
+      "uid": 501
+    },
+    {
+      "bytes": 528,
+      "inode": 29622606,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/publication-preflight/prior-packet-preparation.json",
+      "sha256": "c8343a7fcba4df6a058953de3cc5885a296417d952843aaac43e33e8b5a84776",
+      "uid": 501
+    },
+    {
+      "bytes": 2225,
+      "inode": 29622607,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/publication-preflight/workflow-preflight.json",
+      "sha256": "c11526e005558ab9ea94e6f9b061d343fe44a077384559a167638d2c098b7eb1",
+      "uid": 501
+    },
+    {
+      "bytes": 224,
+      "inode": 29622608,
+      "mode": 493,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/publication-preflight/workflows",
+      "uid": 501
+    },
+    {
+      "bytes": 1817,
+      "inode": 29622609,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/publication-preflight/workflows/base-ci.yml",
+      "sha256": "2a5ef5dbe8dfc2b924e31c3a1535f96eb971c50ede4862863784452a3c0d4d2a",
+      "uid": 501
+    },
+    {
+      "bytes": 1027,
+      "inode": 29622610,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/publication-preflight/workflows/base-common-sdk-focused.yml",
+      "sha256": "fe3003027fa9f17416404d2ff04535ca37900cedff2bb6a94d789f2e1b7b3952",
+      "uid": 501
+    },
+    {
+      "bytes": 6198,
+      "inode": 29622611,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/publication-preflight/workflows/base-ios27-side-sheet.yml",
+      "sha256": "2447c8dc171852c22b0a096e5a22d75017a80517bac2463925f22066a1da6244",
+      "uid": 501
+    },
+    {
+      "bytes": 1198,
+      "inode": 29622612,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/publication-preflight/workflows/default-ci.yml",
+      "sha256": "894e14ce8b2fc57556b96991245c2a894c114861e12aed1a8357127c11e4d778",
+      "uid": 501
+    },
+    {
+      "bytes": 1223,
+      "inode": 29622613,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/publication-preflight/workflows/default-live-activity-bridge.yml",
+      "sha256": "25b526a750a0209e5ed5d57d5fbf8b4bee7d10e31cc304a814191604e175ca12",
+      "uid": 501
+    },
+    {
+      "bytes": 7318,
+      "inode": 29622614,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/receipt.json",
+      "sha256": "bdc048352dde0e89ff922ca97fc0ab37af21cce4610d16b707bcea813c86156c",
+      "uid": 501
+    },
+    {
+      "bytes": 4220,
+      "inode": 29622615,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/resource-samples.json",
+      "sha256": "3e78aa5c077941389e521e643271565c20f72cb37e5887f31507f46c7b1b75ba",
+      "uid": 501
+    },
+    {
+      "bytes": 856,
+      "inode": 29622616,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/root-first-compile-log-inspection.json",
+      "sha256": "83ffa1aa073703b5ea82b61f3d700d5f0bcc5f76fd39eece2023f704869aa999",
+      "uid": 501
+    },
+    {
+      "bytes": 5797,
+      "inode": 29622617,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/root-qualification.json",
+      "sha256": "0ee97117c10c528dc5a3e74ceb828c2e019a54abb18c6da4a563275a7db37802",
+      "uid": 501
+    },
+    {
+      "bytes": 1534,
+      "inode": 29622618,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/sentinel-job.json",
+      "sha256": "f552a35277a9011d4a5df9b8517284624c29e62dff0659285805a40984d12f80",
+      "uid": 501
+    },
+    {
+      "bytes": 474,
+      "inode": 29622619,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/source-inputs-after.json",
+      "sha256": "6a637422cc22f840cb1a3f227ed622765b563f4a98138225bb76bf9329388563",
+      "uid": 501
+    },
+    {
+      "bytes": 474,
+      "inode": 29622620,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/source-inputs-before.json",
+      "sha256": "6a637422cc22f840cb1a3f227ed622765b563f4a98138225bb76bf9329388563",
+      "uid": 501
+    },
+    {
+      "bytes": 61852,
+      "inode": 29622621,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/stderr.original.log",
+      "sha256": "6dd85809ecb7cdabc6f40fabc28894d699abc75a60ca834ab8da0517316458bf",
+      "uid": 501
+    },
+    {
+      "bytes": 3491,
+      "inode": 29622622,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/stdout.original.log",
+      "sha256": "1bd5482cfc960df1c319b13786ffcd12eb452238a9a1a69cff79cf4c2731e92f",
+      "uid": 501
+    },
+    {
+      "bytes": 76,
+      "inode": 29622623,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/actual-run/attempt1/toolchain.original.log",
+      "sha256": "59360730c588801a672c1118d5d1debc93581f6b74e6a82d5d8cbda1b4a729ce",
+      "uid": 501
+    },
+    {
+      "bytes": 3194,
+      "inode": 29622624,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/custody-correction.json",
+      "sha256": "0f01ece2d060adff6a570097f3b77e0ffa28fe0afee4302cb1e367faff98e1cd",
+      "uid": 501
+    },
+    {
+      "bytes": 1509,
+      "inode": 29622625,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/editor-controller-source-review-2e9.json",
+      "sha256": "17217798b0821d1f67744627d69ac113a0dd378bd642f017203db2adf52aa89e",
+      "uid": 501
+    },
+    {
+      "bytes": 2422,
+      "inode": 29622626,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/editor-controller-source-review-c079.json",
+      "sha256": "76b2d74472efd5037e56806229bf7ed327751d881e6a5507bb456031e7845178",
+      "uid": 501
+    },
+    {
+      "bytes": 1010,
+      "inode": 29622627,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/owned-process-provenance.json",
+      "sha256": "4c2f95a4129fdb89125458c4a3a5874c97dbbf0ed9aaa3d1b15d638ccef734b1",
+      "uid": 501
+    },
+    {
+      "bytes": 5529,
+      "inode": 29622628,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/owned_process.py",
+      "sha256": "58624c3f6eae79e5417576ba88d24fe15919681ca6ac112e14e664b9ab12b924",
+      "uid": 501
+    },
+    {
+      "bytes": 10932,
+      "inode": 29622629,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/run_component.prereview-c079.py",
+      "sha256": "c079c67d218200af5100f22a503e603c16f9daf8badc014d9dc295d45ed1ab3c",
+      "uid": 501
+    },
+    {
+      "bytes": 11622,
+      "inode": 29622630,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/component/run_component.py",
+      "sha256": "2e9d2fdd8fd83741719cfd6cb659fbd06786f392cbca854d6db78185da8dbe50",
+      "uid": 501
+    },
+    {
+      "bytes": 5755,
+      "inode": 29622631,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/interfaces-independent-review.json",
+      "sha256": "76bfdf3c758ce0f5d0a2c6ec2316082fdcbd7e6eb789ee835c8bbd7059d3db98",
+      "uid": 501
+    },
+    {
+      "bytes": 2264,
+      "inode": 29622632,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/original-source-binding.json",
+      "sha256": "fa8fd441d19b58010e595fedf1a786febd3231c985120d4f79563bba046a2717",
+      "uid": 501
+    },
+    {
+      "bytes": 57443,
+      "inode": 29622633,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/original-tree.json",
+      "sha256": "7cf1389e2ccc3c3a5e0003a9525de3950b077361a104b93e9d4c67571282721c",
+      "uid": 501
+    },
+    {
+      "bytes": 884,
+      "inode": 29622634,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/publication-api-plan.json",
+      "sha256": "6b47941915f06b6d796367505682a6ae11ba37e9dbb804cdfc4866ef753c8550",
+      "uid": 501
+    },
+    {
+      "bytes": 1951,
+      "inode": 29622635,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/publication-source-check.json",
+      "sha256": "de56971cef15356618db1874152949b24ec53061f38a02b763c632a5a862b65b",
+      "uid": 501
+    },
+    {
+      "bytes": 1374,
+      "inode": 29622636,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/publication-workflow-check.json",
+      "sha256": "930669947ae70b526c3325dfc1b35cc8bea1cb7a243b8258d775930e79c4c389",
+      "uid": 501
+    },
+    {
+      "bytes": 24464,
+      "inode": 29622637,
+      "mode": 292,
+      "path": "docs/validation/20261127-reader-document-lifetime/source-inverse.json",
+      "sha256": "e296e6206bb39a2d55ed735318531069eac0b7dabc94a168fe31a0d5d53bb5de",
+      "uid": 501
+    },
+    {
+      "bytes": 160,
+      "inode": 29622638,
+      "mode": 493,
+      "path": "docs/validation/20261129-wave3-integration-branch-audit",
+      "uid": 501
+    },
+    {
+      "bytes": 40264,
+      "inode": 29622639,
+      "mode": 292,
+      "path": "docs/validation/20261129-wave3-integration-branch-audit/branch-deltas.json",
+      "sha256": "07fd6bb3db0fe32f069b375e6b28f4fa332c5465f8aeaef05d9ab84b1ea6e315",
+      "uid": 501
+    },
+    {
+      "bytes": 4444,
+      "inode": 29622640,
+      "mode": 292,
+      "path": "docs/validation/20261129-wave3-integration-branch-audit/evidence-elements.json",
+      "sha256": "e381d1a6f57930d53825715689200b6c628ecaf6fa4f3e3c74a6244fb74cc9ab",
+      "uid": 501
+    },
+    {
+      "bytes": 16924,
+      "inode": 29622641,
+      "mode": 292,
+      "path": "docs/validation/20261129-wave3-integration-branch-audit/review.json",
+      "sha256": "ec648f14d3eb71a1e7e6ebc7469b8bedb5637b216e82b54f3e0ec0f3c0ed83a3",
+      "uid": 501
+    },
+    {
+      "bytes": 128,
+      "inode": 29622642,
+      "mode": 493,
+      "path": "scripts",
+      "uid": 501
+    },
+    {
+      "bytes": 96,
+      "inode": 29622643,
+      "mode": 493,
+      "path": "scripts/CI",
+      "uid": 501
+    },
+    {
+      "bytes": 9052,
+      "inode": 29622644,
+      "mode": 292,
+      "path": "scripts/CI/verify-common-sdk.py",
+      "sha256": "567af439615cec78dfa6a13293176537d09296f4b3c59edd2f58558723609561",
+      "uid": 501
+    },
+    {
+      "bytes": 500,
+      "inode": 29622645,
+      "mode": 365,
+      "path": "scripts/validate-project-board.sh",
+      "sha256": "ed70d2ab365275513cf0b4dbde7567fccc4edd070a2ddaf930431fe0153053fa",
+      "uid": 501
+    },
+    {
+      "bytes": 96,
+      "inode": 29622646,
+      "mode": 493,
+      "path": "tools",
+      "uid": 501
+    },
+    {
+      "bytes": 96,
+      "inode": 29622647,
+      "mode": 493,
+      "path": "tools/ai-team",
+      "uid": 501
+    },
+    {
+      "bytes": 1732,
+      "inode": 29622648,
+      "mode": 292,
+      "path": "tools/ai-team/ensure-team.ps1",
+      "sha256": "293d22ec107dcf699b1be0a25af0c7d18016e435f8a4909d13b60d75fdeaa7ad",
+      "uid": 501
+    }
+  ],
+  "readonly_checked": 83,
+  "resolved_package_revision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+  "source": "04ec272b5d80e7edd294b232560a0532311feaaf"
+}

@@ -1,0 +1,18 @@
+{
+  "actual_verified_outputs": [
+    "Maktabah.xcodeproj/project.pbxproj",
+    "Source/PrivacyInfo.xcprivacy",
+    ".xcode.env",
+    ".xcode.env.local",
+    "Maktabah.xcworkspace/contents.xcworkspacedata",
+    "Maktabah.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+    "Podfile.lock"
+  ],
+  "app_build_accepted": false,
+  "original_failed_report_sha256": "ed6e4c049c5ca6300dd1b9811aed6da80580ea8c36d4bf5ba3f28222df47638b",
+  "result": "EXACT_ORIGINAL_GENERATED_OUTPUTS_REVERIFIED_BEFORE_CUSTODY",
+  "runtime_accepted": false,
+  "schema": "otzaria.original-prepared-native-host-source/1",
+  "scope": "ORIGINAL_GENERATED_INPUTS_ONLY_NO_BUILD_OR_RUNTIME_ACCEPTANCE",
+  "source": "04ec272b5d80e7edd294b232560a0532311feaaf"
+}
