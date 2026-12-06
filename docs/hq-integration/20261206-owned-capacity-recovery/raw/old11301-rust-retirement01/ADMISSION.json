@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "owner": "/root/core_search",
+  "authorization": "Root authorized only isolated old11301 toolchain and registry if exact regenerable manifests/checksums are retained and no active/current dependency remains.",
+  "startedUTC": "2026-12-06T16:35:17.414772+00:00",
+  "removed_paths": [],
+  "unique_source_logs_ipa_or_cargo_bin_removed": false,
+  "status": "ADMITTED_REGENERABLE_OWNED_CACHE_ONLY",
+  "roots": [
+    {
+      "path": "/Users/m1/builds/otz-release-20261203/rustup/toolchains/stable-aarch64-apple-darwin",
+      "inode": 2787758,
+      "uid": 501
+    },
+    {
+      "path": "/Users/m1/builds/otz-release-20261203/cargo/registry",
+      "inode": 2937726,
+      "uid": 501
+    }
+  ],
+  "file_count": 15010,
+  "logical_bytes": 1170485094,
+  "inventory_sha256": "1c52acc700fc95b80bdbededc460026839f4628d0e90d78120169a2ad709ef8a",
+  "compressed_inventory_sha256": "0f2395da58f681c0365329d9060aa23da466ca119cb88b84d27b8ff715d5def1",
+  "toolchain_official_components": 6,
+  "registry_original_crates": 275,
+  "source_dependency_checks": [
+    {
+      "repo": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer",
+      "source": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507",
+      "pattern": "/Users/m1/builds/otz-release-20261203",
+      "exit": 1,
+      "matches": 0
+    },
+    {
+      "repo": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer",
+      "source": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507",
+      "pattern": "CARGO_HOME|RUSTUP_HOME|rustup/toolchains",
+      "exit": 1,
+      "matches": 0
+    },
+    {
+      "repo": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-package-cache-control",
+      "source": "a4a52fb9d335420b429ec29b6046d10bbaab32e3",
+      "pattern": "/Users/m1/builds/otz-release-20261203",
+      "exit": 1,
+      "matches": 0
+    },
+    {
+      "repo": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-package-cache-control",
+      "source": "a4a52fb9d335420b429ec29b6046d10bbaab32e3",
+      "pattern": "CARGO_HOME|RUSTUP_HOME|rustup/toolchains",
+      "exit": 1,
+      "matches": 0
+    }
+  ],
+  "builder_live_statement": "Current original HQ engine_rebuild_skipped and rebuild_zayit_framework=false; old Rust root absent from CARGO_HOME/RUSTUP_HOME/PATH per builder.",
+  "before_free_bytes": 21602680832
+}

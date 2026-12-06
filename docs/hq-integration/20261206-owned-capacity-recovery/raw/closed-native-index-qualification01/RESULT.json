@@ -1,0 +1,24 @@
+{
+  "status": "EXACT_ORIGINAL_PARTS_STREAM_RECONSTRUCT_ALL_7_OUTPUTS",
+  "scope": "Storage restoration byte proof only; no native/product test, no download, no materialized data copy, no removal",
+  "startedUTC": "2026-12-06T16:31:24.683108+00:00",
+  "parts": 15,
+  "packaged_bytes": 4150325346,
+  "reconstructed_bytes": 5696232697,
+  "output_files": 7,
+  "source_parts_preserved": true,
+  "existing_output_unchanged": true,
+  "removed_files": 0,
+  "retirement_eligible_large_files": [
+    "334035800b4e47d1b3640990bff95f50.fast",
+    "334035800b4e47d1b3640990bff95f50.fieldnorm",
+    "334035800b4e47d1b3640990bff95f50.idx",
+    "334035800b4e47d1b3640990bff95f50.pos",
+    "334035800b4e47d1b3640990bff95f50.store",
+    "334035800b4e47d1b3640990bff95f50.term"
+  ],
+  "observer_sha256": "f6ce8d684f0e073509868714565910353e1c972e388509cd7cd8a899c3c2b729",
+  "product_test_replayed": false,
+  "finishedUTC": "2026-12-06T16:31:38.861125+00:00",
+  "free_bytes": 15873662976
+}

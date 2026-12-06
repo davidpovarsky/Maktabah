@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "owner": "/root/core_search",
+  "authorization": "Root explicitly authorized targeted closed native index output retirement only after exact retained-part reconstruction, closed consumers, no handles and source/custody preservation.",
+  "startedUTC": "2026-12-06T16:33:42.687689+00:00",
+  "removed": [],
+  "canonical_database_or_parts_removed": false,
+  "product_tests_replayed": 0,
+  "status": "ADMITTED_EXACT_DERIVED_SEGMENTS",
+  "target_bytes": 5696229631,
+  "targets": [
+    {
+      "path": "/Users/m1/validation/otz-final01-otzaria-integration-82e3b3e5/index-owned/334035800b4e47d1b3640990bff95f50.fast",
+      "kind": "file",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "flags": 0,
+      "mtime_ns": 1796505296147646307,
+      "birthtime_ns": 1796505218816414054,
+      "nlink": 1,
+      "xattrs": {},
+      "acl": {
+        "present": false,
+        "darwin_absent_errno": 2
+      },
+      "inode": 17193472,
+      "bytes": 271243185,
+      "sha256": "5e408d70dedd689afc236c48c7635b71b86a6a194fdca4af0d8cc8d6d64627cc",
+      "allocated_bytes": 271245312
+    },
+    {
+      "path": "/Users/m1/validation/otz-final01-otzaria-integration-82e3b3e5/index-owned/334035800b4e47d1b3640990bff95f50.fieldnorm",
+      "kind": "file",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "flags": 0,
+      "mtime_ns": 1796505298759229399,
+      "birthtime_ns": 1796505296164750121,
+      "nlink": 1,
+      "xattrs": {},
+      "acl": {
+        "present": false,
+        "darwin_absent_errno": 2
+      },
+      "inode": 17217432,
+      "bytes": 31700872,
+      "sha256": "68f63cf3e3660f784243543f4b957248ce59bd9757bebc98460dc8697ea00a14",
+      "allocated_bytes": 31703040
+    },
+    {
+      "path": "/Users/m1/validation/otz-final01-otzaria-integration-82e3b3e5/index-owned/334035800b4e47d1b3640990bff95f50.idx",
+      "kind": "file",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "flags": 0,
+      "mtime_ns": 1796505346066146153,
+      "birthtime_ns": 1796505303196600903,
+      "nlink": 1,
+      "xattrs": {},
+      "acl": {
+        "present": false,
+        "darwin_absent_errno": 2
+      },
+      "inode": 17218028,
+      "bytes": 1026010837,
+      "sha256": "f9a010e5dd577061a6fb74e40c6c0f052ae7658610d7c343ddb7ea132c84894d",
+      "allocated_bytes": 1026011136
+    },
+    {
+      "path": "/Users/m1/validation/otz-final01-otzaria-integration-82e3b3e5/index-owned/334035800b4e47d1b3640990bff95f50.pos",
+      "kind": "file",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "flags": 0,
+      "mtime_ns": 1796505362950949233,
+      "birthtime_ns": 1796505346874968207,
+      "nlink": 1,
+      "xattrs": {},
+      "acl": {
+        "present": false,
+        "darwin_absent_errno": 2
+      },
+      "inode": 17303558,
+      "bytes": 921783475,
+      "sha256": "e164ff66958764aa0553ee3609b2a75cd3d5588fbdb04df60c32b11d70b81eae",
+      "allocated_bytes": 921784320
+    },
+    {
+      "path": "/Users/m1/validation/otz-final01-otzaria-integration-82e3b3e5/index-owned/334035800b4e47d1b3640990bff95f50.store",
+      "kind": "file",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "flags": 0,
+      "mtime_ns": 1796505576023646784,
+      "birthtime_ns": 1796505363270727102,
+      "nlink": 1,
+      "xattrs": {},
+      "acl": {
+        "present": false,
+        "darwin_absent_errno": 2
+      },
+      "inode": 17308482,
+      "bytes": 3389137693,
+      "sha256": "3ba2cb5092e641981bc5e8fac9ba0c1fa827500d36917d5cd2c57e5f4c10c9b2",
+      "allocated_bytes": 3389140992
+    },
+    {
+      "path": "/Users/m1/validation/otz-final01-otzaria-integration-82e3b3e5/index-owned/334035800b4e47d1b3640990bff95f50.term",
+      "kind": "file",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "flags": 0,
+      "mtime_ns": 1796505576416739893,
+      "birthtime_ns": 1796505576057211623,
+      "nlink": 1,
+      "xattrs": {},
+      "acl": {
+        "present": false,
+        "darwin_absent_errno": 2
+      },
+      "inode": 17396472,
+      "bytes": 56353569,
+      "sha256": "011f6113d5f0da4c7f01d088d9eb609ad2bacaf6757d0a29e8c54a22099d27ec",
+      "allocated_bytes": 56356864
+    }
+  ],
+  "proof": "/Users/m1/builds/otz-full-v40-reader-recovery-e4c21e0a/evidence/closed-native-index-qualification01/restoration-proof.json",
+  "proof_sha256": "855c9fa99e5e87db0ca0156210b6ac17479257507e70c8746519ceb022ca1307",
+  "metadata_sha256": "0104598ebd4e52e6454689417b1c834b05278248e9b816b5aa379df1a2946f2e",
+  "open_handles": [],
+  "before_free_bytes": 16258039808,
+  "consumer_release": {
+    "reader_study": "Only canonical seforim.db; no old index dependency. Confirmed by live owner.",
+    "build_release": "Current source/CI and upcoming real app bootstrap/Study22 have no old validation path dependency. Confirmed by live owner.",
+    "root": "Coordinated targeted phase close authorized after exact byte reconstruction."
+  }
+}

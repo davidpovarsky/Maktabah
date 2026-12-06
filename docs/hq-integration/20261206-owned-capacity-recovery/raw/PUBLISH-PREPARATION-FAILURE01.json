@@ -1,0 +1,7 @@
+{
+  "sentinel_job": "job_a28661ebc586",
+  "status": "FAILED_BEFORE_COMMIT",
+  "phase": "git add",
+  "reason": "Owned new docs path is outside sparse checkout",
+  "repair": "Use git add --sparse on exact owned docs path; source/index untouched by failed add."
+}

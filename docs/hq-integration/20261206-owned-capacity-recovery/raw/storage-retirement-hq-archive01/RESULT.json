@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "owner": "/root/core_search",
+  "authorization": "Root explicitly authorized only exact closed local HQ02 archive container; underlying source/custody remains local.",
+  "at": "2026-12-06T15:59:04.017466+00:00",
+  "path": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/archive-hq02-01/hq02-original-68023.tar.gz",
+  "bytes": 392746519,
+  "sha256": "b1e1da50101d880d08501e07c9591642a84affae1f7b7da93b71add1a86f1f93",
+  "inode": 29157287,
+  "uid": 501,
+  "blocks": 767088,
+  "remote_receipt_path": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/archive-hq02-01/retry02/stdout.log",
+  "remote_receipt_sha256": "a2e1b00f593ce0c82b0c0d57da4f53b793e18582c7bcb6707bf31b63ad239937",
+  "remote": "dev_archive_crypt:evidence/Otzaria/2026-12-06/e4c21e0a/hq02-original-68023/hq02-original-68023.tar.gz",
+  "open_handles": [],
+  "before_free_bytes": 14136971264,
+  "source_or_custody_deleted": false,
+  "status": "ONLY_VERIFIED_LOCAL_ARCHIVE_CONTAINER_RETIRED",
+  "after_free_bytes": 14530519040,
+  "path_absent": true,
+  "actual_free_delta_bytes": 393547776,
+  "underlying_failed_hq02_exists": true
+}

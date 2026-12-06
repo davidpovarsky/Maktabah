@@ -1,0 +1,15 @@
+{
+  "status": "HELD_NO_REMOVAL",
+  "hub_request_id": "hreq_0ab2bfd04c634ea0",
+  "phase": "open_handle_check",
+  "error_type": "TimeoutExpired",
+  "seconds": 8,
+  "command": [
+    "/usr/sbin/lsof",
+    "-nP",
+    "--",
+    "/Users/m1/builds/otz-integration-sdk-82e3b3e5/failed-export-sharing-20261206/E4-archive02/otz-debug02-e4-failed-export.tar.gz"
+  ],
+  "source_preserved": true,
+  "next": "Fresh exact checks with 30-second lsof timeout; no guard bypass."
+}

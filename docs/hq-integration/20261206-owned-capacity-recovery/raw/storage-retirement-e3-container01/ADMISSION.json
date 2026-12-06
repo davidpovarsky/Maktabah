@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "owner": "/root/core_search",
+  "authorization": "Root authorized only exact duplicate E3 archive container after immutable encrypted put/readback; no source-tree retirement authority.",
+  "at": "2026-12-06T16:00:55.686039+00:00",
+  "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/failed-export-sharing-20261206/E3-archive02/otz-debug02-e3-failed-export.tar.gz",
+  "bytes": 635196617,
+  "sha256": "78f7c644d270d01b6e34234df2d402a1814549816269e42ab67d7827b11577ae",
+  "inode": 21314092,
+  "uid": 501,
+  "blocks": 1240624,
+  "remote": "dev_archive_crypt:archives/otzaria/82e3b3e5/debug02-failed-exports/E3/otz-debug02-e3-failed-export.tar.gz",
+  "open_handles": [],
+  "before_free_bytes": 16417452032,
+  "source_or_failure_receipts_deleted": false,
+  "tree_restore_status": "FAIL",
+  "tree_restore_error": "('RESTORED_METADATA_DIFFERS', 9430, ['Bundles/A2UISwiftCore_BasicCatalog.bundle/Info.plist', 'Bundles/A2UISwiftCore_BasicCatalog.bundle/PluralCategories.stringsdict', 'Bundles/A2UISwiftCore_BasicCatalog.bundle/_CodeSignature/CodeDirectory', 'Bundles/A2UISwiftCore_BasicCatalog.bundle/_CodeSignature/CodeRequirements', 'Bundles/A2UISwiftCore_BasicCatalog.bundle/_CodeSignature/CodeResources', 'Bundles/Amplitude-Swift_AmplitudeSwift.bundle/Info.plist', 'Bundles/Amplitude-Swift_AmplitudeSwift.bundle/PrivacyInfo.xcprivacy', 'Bundles/Amplitude-Swift_AmplitudeSwift.bundle/_CodeSignature/CodeDirectory', 'Bundles/Amplitude-Swift_AmplitudeSwift.bundle/_CodeSignature/CodeRequirements', 'Bundles/Amplitude-Swift_AmplitudeSwift.bundle/_CodeSignature/CodeResources'])",
+  "tree_restore_success_claimed": false
+}

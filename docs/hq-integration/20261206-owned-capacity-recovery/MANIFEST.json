@@ -1,0 +1,456 @@
+{
+  "files": [
+    {
+      "path": "raw/E3-LATER-METADATA-RESTORE-RESULT.json",
+      "bytes": 1112,
+      "sha256": "b19033db2cdcebbc97ce468d8e02abd84afb647dfe3ab3c21da3096a0dc901c6"
+    },
+    {
+      "path": "raw/PUBLISH-PREPARATION-FAILURE01.json",
+      "bytes": 261,
+      "sha256": "df90bb0828ee95229bef049cf077f6f18be855ad2a73923a100f127753998d05"
+    },
+    {
+      "path": "raw/closed-docs-dedup-qualification01/CANDIDATES.json.gz",
+      "bytes": 1728418,
+      "sha256": "5f1239f1c80ae6e1aab46085ceb3a48a2773de04e784d235afe41cb05f6296b7",
+      "lossless_gzip": true,
+      "raw_bytes": 21770939,
+      "raw_sha256": "74ab7bcb60a7ee662bec83cc124ccd3335888f7a824f30e11bdcf4506b915a78"
+    },
+    {
+      "path": "raw/closed-docs-dedup-qualification01/RESULT.json",
+      "bytes": 949,
+      "sha256": "276ad4cce64758d808aeb13d7766519a7ee9e5c2d53506b9a6f324647693e780"
+    },
+    {
+      "path": "raw/closed-native-index-qualification01/PROGRESS.json",
+      "bytes": 6770,
+      "sha256": "552020b19e64879ba582ce5d8e65d3149d7775c8ef5a48bcb89e0a5915e2b6de"
+    },
+    {
+      "path": "raw/closed-native-index-qualification01/RESULT.json",
+      "bytes": 970,
+      "sha256": "1086848efd098e9e2222d8227150853b53d7764258b775ee4af6f6c547f81c2c"
+    },
+    {
+      "path": "raw/closed-native-index-qualification01/original-manifest.json",
+      "bytes": 7413,
+      "sha256": "c10824ac3cc38514b64cb59e0c588c8b56d5d86ac3213bcd56bd75048cfb2b8b"
+    },
+    {
+      "path": "raw/closed-native-index-qualification01/original-parts-restore.json",
+      "bytes": 2791,
+      "sha256": "ce6a80fe57abb734666255c39a9a549f2c6aef90cbabbde7cea2f50de880425b"
+    },
+    {
+      "path": "raw/closed-native-index-qualification01/original-retention-pin.json",
+      "bytes": 964,
+      "sha256": "c48f84d248de07dcf2a2af61f9a441ccfe58f776d1ec52fcd553d5a5337203f6"
+    },
+    {
+      "path": "raw/closed-native-index-qualification01/otzaria-lexical-0000.zst.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/closed-native-index-qualification01/otzaria-lexical-0001.zst.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/closed-native-index-qualification01/otzaria-lexical-0002.zst.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/closed-native-index-qualification01/otzaria-lexical-0003.zst.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/closed-native-index-qualification01/otzaria-lexical-0004.zst.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/closed-native-index-qualification01/otzaria-lexical-0005.zst.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/closed-native-index-qualification01/otzaria-lexical-0006.zst.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/closed-native-index-qualification01/otzaria-lexical-0007.zst.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/closed-native-index-qualification01/otzaria-lexical-0008.zst.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/closed-native-index-qualification01/otzaria-lexical-0009.zst.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/closed-native-index-qualification01/otzaria-lexical-0010.zst.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/closed-native-index-qualification01/otzaria-lexical-0011.zst.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/closed-native-index-qualification01/otzaria-lexical-0012.zst.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/closed-native-index-qualification01/otzaria-lexical-0013.zst.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/closed-native-index-qualification01/otzaria-lexical-0014.zst.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/closed-native-index-qualification01/output-full-metadata.json",
+      "bytes": 5019,
+      "sha256": "0104598ebd4e52e6454689417b1c834b05278248e9b816b5aa379df1a2946f2e"
+    },
+    {
+      "path": "raw/closed-native-index-qualification01/part-streams.json",
+      "bytes": 6400,
+      "sha256": "98a93435e9394bbc1a77fef542d76ee63ced053e6eca3cf481bf2d250831c6ba"
+    },
+    {
+      "path": "raw/closed-native-index-qualification01/qualification-driver.py",
+      "bytes": 5532,
+      "sha256": "c961c222808a2ca1924d8b9024d58ab7d0e5c5b18fd75c31ddcd405a7beb02da"
+    },
+    {
+      "path": "raw/closed-native-index-qualification01/restoration-proof.json",
+      "bytes": 2038,
+      "sha256": "855c9fa99e5e87db0ca0156210b6ac17479257507e70c8746519ceb022ca1307"
+    },
+    {
+      "path": "raw/closed-native-index-qualification01/retained-meta.json",
+      "bytes": 3066,
+      "sha256": "ae99943f567c92edaf65968dba7e6030096230b3323ec560eb87752a308b587a"
+    },
+    {
+      "path": "raw/closed-native-index-qualification01/retained-otzaria_index_meta.json",
+      "bytes": 163,
+      "sha256": "bbe206cddb5a555376701e36a1b60b14fbdb5ff91508418d64f75a3bb58dfe18"
+    },
+    {
+      "path": "raw/closed-native-index-qualification01/retained-tantivy-meta.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/closed-native-index-qualification01/retained-tantivy-writer.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/closed-native-index-qualification01/stat-witnesses.json",
+      "bytes": 6891,
+      "sha256": "8c5e428fa0a455ecf800f8c3267a9a2e70632b3b761303a93ca0f8d031acba7f"
+    },
+    {
+      "path": "raw/closed-native-index-retirement01/ADMISSION.json",
+      "bytes": 4894,
+      "sha256": "7fa50d6b6909f7b4944cf244d6c8a653976fa1245b5dc57a7e3b76841698530d"
+    },
+    {
+      "path": "raw/closed-native-index-retirement01/PROGRESS.json",
+      "bytes": 333,
+      "sha256": "e2724af4b619801f737b0a5c3e0add32c3b49150f3c0f33fa9ace11d8896b5e3"
+    },
+    {
+      "path": "raw/closed-native-index-retirement01/RESULT.json",
+      "bytes": 6016,
+      "sha256": "6abbd77e0cc613a4896f5686894af175829f034a15d0086d6db03e8eb794108c"
+    },
+    {
+      "path": "raw/closed-native-index-retirement01/lsof.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/closed-native-index-retirement01/lsof.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/closed-native-index-retirement01/retirement-driver.py",
+      "bytes": 5557,
+      "sha256": "fa61d0c6bc7e9ebfbaa3222c767c2722d0128450c4e612a779a2c83e7c04a125"
+    },
+    {
+      "path": "raw/e4-immutable-archive-retry01/COMMAND.json",
+      "bytes": 645,
+      "sha256": "8ccbc48e28475a6719f2755b02fe4fb267e79f6491ec5a9cb07117ec267108e4"
+    },
+    {
+      "path": "raw/e4-immutable-archive-retry01/PREPARATION-FAILURE01.json",
+      "bytes": 380,
+      "sha256": "e9fb473e5d61988ea7364ec018d2d4e2286c9069d02febdb3528ee6766d09ea3"
+    },
+    {
+      "path": "raw/e4-immutable-archive-retry01/RESULT.json",
+      "bytes": 491,
+      "sha256": "bca07015c72066a2f2c5b189f82aff15f98cd3c809aeeede1d1caf5f7a5ef097"
+    },
+    {
+      "path": "raw/e4-immutable-archive-retry01/START.json",
+      "bytes": 991,
+      "sha256": "a9eef656298e00d3a52a6f58dd49992df561cb0fd2a5edea3630ed044246906c"
+    },
+    {
+      "path": "raw/e4-immutable-archive-retry01/stderr.log",
+      "bytes": 2163,
+      "sha256": "0e8069fd5d62e1c6fd5d28f64aa55fc5d4582d3dcd101e8d95cc2de93936570b"
+    },
+    {
+      "path": "raw/e4-immutable-archive-retry01/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/e4-immutable-archive-retry02/COMMAND.json",
+      "bytes": 645,
+      "sha256": "8ccbc48e28475a6719f2755b02fe4fb267e79f6491ec5a9cb07117ec267108e4"
+    },
+    {
+      "path": "raw/e4-immutable-archive-retry02/PREPARATION-FAILURE01.json",
+      "bytes": 380,
+      "sha256": "e9fb473e5d61988ea7364ec018d2d4e2286c9069d02febdb3528ee6766d09ea3"
+    },
+    {
+      "path": "raw/e4-immutable-archive-retry02/RESULT.json",
+      "bytes": 1017,
+      "sha256": "d3f04a6fac4cba7e341acdd299c05b578f841047767e77a699d450040ca29daf"
+    },
+    {
+      "path": "raw/e4-immutable-archive-retry02/START.json",
+      "bytes": 1084,
+      "sha256": "85db61e32c6bab1004c059dab9659582b484d56a63328cd3bf92cf652046b27b"
+    },
+    {
+      "path": "raw/e4-immutable-archive-retry02/stderr.log",
+      "bytes": 2541,
+      "sha256": "c1dc078843298507aa51df95d0ef59efe9ae9e25f278e1e390372369e2b1bb20"
+    },
+    {
+      "path": "raw/e4-immutable-archive-retry02/stdout.log",
+      "bytes": 517,
+      "sha256": "3dc47065664a31ac9cf9c14db8bc095d2a1349c6f666298f13775e7e73a067e6"
+    },
+    {
+      "path": "raw/old11301-rust-registry-qualification02/CRATE-INVENTORY.json",
+      "bytes": 117994,
+      "sha256": "5dfcddd34a87d88aec6ca1a1429ca68cfa63ee9b36ab8e739c60077e6bbff136"
+    },
+    {
+      "path": "raw/old11301-rust-registry-qualification02/RESULT.json",
+      "bytes": 271,
+      "sha256": "baae5c6e170b1ac817e167e76134a8e86afbb81bce26b214981b1091d5ead01a"
+    },
+    {
+      "path": "raw/old11301-rust-registry-qualification02/qualification-driver.py",
+      "bytes": 3671,
+      "sha256": "a7f684edf0610fea65d409f361043c3674f0d02730293fe3b3d9036d90c105e4"
+    },
+    {
+      "path": "raw/old11301-rust-retirement-qualification01/RESULT.json",
+      "bytes": 56458,
+      "sha256": "e1b0cbd1d88be2f0e4c7fc1f6d7d29f8e89489e2191a8e0c0e9389e5e92bcaa1"
+    },
+    {
+      "path": "raw/old11301-rust-retirement-qualification01/manifests/components",
+      "bytes": 141,
+      "sha256": "198ba68fc8f5adad81d5a90828d78d06b069bc78138d1f67cf89f45cc9d271e9"
+    },
+    {
+      "path": "raw/old11301-rust-retirement-qualification01/manifests/manifest-cargo-aarch64-apple-darwin",
+      "bytes": 1532,
+      "sha256": "5b2160ec3635b8c8f3129f12cbeee078d55d882f9362313e56e9fd484febe8ba"
+    },
+    {
+      "path": "raw/old11301-rust-retirement-qualification01/manifests/manifest-rust-std-aarch64-apple-darwin",
+      "bytes": 4624,
+      "sha256": "5a73aa45cf5191ab1ef3d375d3886f43e1bf57f03066dc492cf98cbe1a790c7f"
+    },
+    {
+      "path": "raw/old11301-rust-retirement-qualification01/manifests/manifest-rust-std-aarch64-apple-ios",
+      "bytes": 4378,
+      "sha256": "6be0e0865f6ead03c43c3ef34efea36302f1379d2fb6c638327a6b333c075976"
+    },
+    {
+      "path": "raw/old11301-rust-retirement-qualification01/manifests/manifest-rust-std-aarch64-apple-ios-sim",
+      "bytes": 4610,
+      "sha256": "65843126d40b896eb5022217e4c459205dbcad85c1fe9e933d0e6fb8301a73c5"
+    },
+    {
+      "path": "raw/old11301-rust-retirement-qualification01/manifests/manifest-rust-std-x86_64-apple-ios",
+      "bytes": 4251,
+      "sha256": "f11250aa027b47a47c550c9501e0f59f7d9650ce13d04aec7a67fb6219e9ad6a"
+    },
+    {
+      "path": "raw/old11301-rust-retirement-qualification01/manifests/manifest-rustc-aarch64-apple-darwin",
+      "bytes": 1725,
+      "sha256": "d68151b75a8a0c6df91adc1add05f659c17545f0aaaeac472b4aeb76067c592c"
+    },
+    {
+      "path": "raw/old11301-rust-retirement-qualification01/manifests/multirust-channel-manifest.toml",
+      "bytes": 1028955,
+      "sha256": "b204f61c687c86eaf5940ceb0d338c8438c40e84e028d01ff0cc83c1767acb58"
+    },
+    {
+      "path": "raw/old11301-rust-retirement-qualification01/manifests/multirust-config.toml",
+      "bytes": 525,
+      "sha256": "df45ff8145aeb05c05fdb3e93acc9d8bb9eb2721b634ab2a9c0c02cd24883d47"
+    },
+    {
+      "path": "raw/old11301-rust-retirement-qualification01/manifests/settings.toml",
+      "bytes": 98,
+      "sha256": "9f6f521469a3962ba239e6911b5d1363962c991675009e379373ac8a956c7cd8"
+    },
+    {
+      "path": "raw/old11301-rust-retirement-qualification01/qualification-driver.py",
+      "bytes": 4429,
+      "sha256": "f00c4f789b3ffd232e57a929f7d94b2323b459b572dd3f229fc69abe35d9a8c3"
+    },
+    {
+      "path": "raw/old11301-rust-retirement01/ADMISSION.json",
+      "bytes": 2328,
+      "sha256": "fd614691ccabf639477c4857b61dc451cf401f6de0c673ab3dddddcec4706643"
+    },
+    {
+      "path": "raw/old11301-rust-retirement01/DELETED-CACHE-INVENTORY.json.gz",
+      "bytes": 815933,
+      "sha256": "0f2395da58f681c0365329d9060aa23da466ca119cb88b84d27b8ff715d5def1",
+      "lossless_gzip": true,
+      "raw_bytes": 5701900,
+      "raw_sha256": "1c52acc700fc95b80bdbededc460026839f4628d0e90d78120169a2ad709ef8a"
+    },
+    {
+      "path": "raw/old11301-rust-retirement01/PROGRESS.json",
+      "bytes": 179,
+      "sha256": "cacc7b3e387c731a05e83401844d026609b867ed56fdfcaa52c105aac7ed5808"
+    },
+    {
+      "path": "raw/old11301-rust-retirement01/RESULT.json",
+      "bytes": 2778,
+      "sha256": "3523877b5d1d2b7bba628134171768604a90eb485d8bda66a0c0288c35dccf86"
+    },
+    {
+      "path": "raw/old11301-rust-retirement01/registry-lsof.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/old11301-rust-retirement01/registry-lsof.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/old11301-rust-retirement01/retirement-driver.py",
+      "bytes": 7211,
+      "sha256": "c0be87e31d186367465249a555fb89b8e122efbc4e3659f3385cf1c5d6262086"
+    },
+    {
+      "path": "raw/old11301-rust-retirement01/stable-aarch64-apple-darwin-lsof.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/old11301-rust-retirement01/stable-aarch64-apple-darwin-lsof.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/storage-retirement-e3-container01/ADMISSION.json",
+      "bytes": 1636,
+      "sha256": "2eac31c0fbdd7665ac8ec715d031013fc58879a4c6ca54f8ee82964cbb2cd935"
+    },
+    {
+      "path": "raw/storage-retirement-e3-container01/PRESERVED-RESTORE-FAILURE.json",
+      "bytes": 1615,
+      "sha256": "043994e963d0b13dd2621f6f59276221eae25bbe0a464ad28eebb3cf93957a08"
+    },
+    {
+      "path": "raw/storage-retirement-e3-container01/REMOTE-GET.json",
+      "bytes": 500,
+      "sha256": "744d46a85daa84a48846614895fbaf231fdf2a4b403efe48895bce5f42316e5a"
+    },
+    {
+      "path": "raw/storage-retirement-e3-container01/REMOTE-PUT.json",
+      "bytes": 537,
+      "sha256": "b0ed4584f188557e3f59b1e06a409e68dee20a051619bea8762c60fe595122cd"
+    },
+    {
+      "path": "raw/storage-retirement-e3-container01/RESULT.json",
+      "bytes": 1794,
+      "sha256": "8976762bd77a82fcfd708d0dd969d64b72b7482369adf270b7ac8f606c83cfa8"
+    },
+    {
+      "path": "raw/storage-retirement-e4-container01/ADMISSION.json",
+      "bytes": 893,
+      "sha256": "bf1ce2943376cfa81675d8cfa6899c3d1093a919a0cc9132fa2f921ea845c225"
+    },
+    {
+      "path": "raw/storage-retirement-e4-container01/PREDELETION-HOLD01.json",
+      "bytes": 462,
+      "sha256": "7aa2de42986b5595cf83e41cb8c49df5e488d8f9d5601ae1d294c436a18aef7a"
+    },
+    {
+      "path": "raw/storage-retirement-e4-container01/REMOTE-VERIFIED.json",
+      "bytes": 517,
+      "sha256": "3dc47065664a31ac9cf9c14db8bc095d2a1349c6f666298f13775e7e73a067e6"
+    },
+    {
+      "path": "raw/storage-retirement-e4-container01/RESULT.json",
+      "bytes": 1051,
+      "sha256": "54c75e3069d6137a9b11278442b24bb13235e16ea62c5091563b012ae569f0db"
+    },
+    {
+      "path": "raw/storage-retirement-e4-container01/lsof.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/storage-retirement-e4-container01/lsof.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/storage-retirement-hq-archive01/ADMISSION.json",
+      "bytes": 982,
+      "sha256": "a22c27f9704a11e6418be4e493de60edccfec0a4ab480130390cb42de2346932"
+    },
+    {
+      "path": "raw/storage-retirement-hq-archive01/REMOTE-VERIFIED.json",
+      "bytes": 513,
+      "sha256": "a2e1b00f593ce0c82b0c0d57da4f53b793e18582c7bcb6707bf31b63ad239937"
+    },
+    {
+      "path": "raw/storage-retirement-hq-archive01/RESULT.json",
+      "bytes": 1182,
+      "sha256": "471205e06fc2182050598176be6f952cb39d2abe8b9d30c1bb37eb1bfad208f6"
+    }
+  ],
+  "scope": "Existing runtime evidence and exact scoped capacity operations; no native product tests rerun"
+}

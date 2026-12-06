@@ -1,0 +1,23 @@
+{
+  "workspace": "/Users/m1/builds/otz-full-v40-reader-recovery-e4c21e0a/evidence/e4-immutable-archive-retry02",
+  "workspace_lock_key": "538704237f3559ac811f8889.workspace.lock",
+  "project": "Maktabah / Otzaria",
+  "profile": "core-e4-exact-archive-retry-e4c21e0a",
+  "job_key": "dfe197f0adaa72293e944633",
+  "package_key": "7aadc4fd817de9d6587464a6",
+  "derived": "/Users/m1/caches/managed/derived/dfe197f0adaa72293e944633",
+  "sources": "/Users/m1/caches/managed/sources/dfe197f0adaa72293e944633",
+  "packages": "/Users/m1/caches/managed/packages/7aadc4fd817de9d6587464a6",
+  "owner": "/root/core_search",
+  "conversation_id": "conv-e4c21e0a8b8f441a9f5fa58bd29d4ce3",
+  "state": "running",
+  "pid": 16777,
+  "started": "2026-12-06T16:11:43.176397+00:00",
+  "estimate_incremental_bytes": 67108864,
+  "before_bytes": 18862874624,
+  "required_bytes": 17246978048,
+  "peer_bytes": 12884901888,
+  "observed_peer_bytes": 2147483648,
+  "explicit_app_reserve_bytes": 10737418240,
+  "operation": "Immutable upload/readback of existing closed archive only; no local copy and no removal."
+}

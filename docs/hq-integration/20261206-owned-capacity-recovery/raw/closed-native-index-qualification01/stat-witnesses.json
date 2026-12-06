@@ -1,0 +1,210 @@
+{
+  "/Users/m1/validation/otz-final01-otzaria-integration-82e3b3e5/index-owned": {
+    "inode": 17193467,
+    "device": 16777231,
+    "uid": 501,
+    "size": 384,
+    "mtime_ns": 1796505576508164778,
+    "ctime_ns": 1796505576508164778
+  },
+  "/Users/m1/validation/otz-final01-otzaria-integration-82e3b3e5/index-owned/334035800b4e47d1b3640990bff95f50.store": {
+    "inode": 17308482,
+    "device": 16777231,
+    "uid": 501,
+    "size": 3389137693,
+    "mtime_ns": 1796505576023646784,
+    "ctime_ns": 1796505576023646784
+  },
+  "/Users/m1/validation/otz-final01-otzaria-integration-82e3b3e5/index-owned/.tantivy-meta.lock": {
+    "inode": 17398442,
+    "device": 16777231,
+    "uid": 501,
+    "size": 0,
+    "mtime_ns": 1796505576487518726,
+    "ctime_ns": 1796505576487518726
+  },
+  "/Users/m1/validation/otz-final01-otzaria-integration-82e3b3e5/index-owned/otzaria_index_meta.json": {
+    "inode": 17398548,
+    "device": 16777231,
+    "uid": 501,
+    "size": 163,
+    "mtime_ns": 1796505576508223069,
+    "ctime_ns": 1796505576508223069
+  },
+  "/Users/m1/validation/otz-final01-otzaria-integration-82e3b3e5/index-owned/334035800b4e47d1b3640990bff95f50.fast": {
+    "inode": 17193472,
+    "device": 16777231,
+    "uid": 501,
+    "size": 271243185,
+    "mtime_ns": 1796505296147646307,
+    "ctime_ns": 1796505296147646307
+  },
+  "/Users/m1/validation/otz-final01-otzaria-integration-82e3b3e5/index-owned/334035800b4e47d1b3640990bff95f50.term": {
+    "inode": 17396472,
+    "device": 16777231,
+    "uid": 501,
+    "size": 56353569,
+    "mtime_ns": 1796505576416739893,
+    "ctime_ns": 1796505576416739893
+  },
+  "/Users/m1/validation/otz-final01-otzaria-integration-82e3b3e5/index-owned/.tantivy-writer.lock": {
+    "inode": 17398516,
+    "device": 16777231,
+    "uid": 501,
+    "size": 0,
+    "mtime_ns": 1796505576501244927,
+    "ctime_ns": 1796505576501244927
+  },
+  "/Users/m1/validation/otz-final01-otzaria-integration-82e3b3e5/index-owned/334035800b4e47d1b3640990bff95f50.idx": {
+    "inode": 17218028,
+    "device": 16777231,
+    "uid": 501,
+    "size": 1026010837,
+    "mtime_ns": 1796505346066146153,
+    "ctime_ns": 1796505346066146153
+  },
+  "/Users/m1/validation/otz-final01-otzaria-integration-82e3b3e5/index-owned/334035800b4e47d1b3640990bff95f50.fieldnorm": {
+    "inode": 17217432,
+    "device": 16777231,
+    "uid": 501,
+    "size": 31700872,
+    "mtime_ns": 1796505298759229399,
+    "ctime_ns": 1796505298759229399
+  },
+  "/Users/m1/validation/otz-final01-otzaria-integration-82e3b3e5/index-owned/334035800b4e47d1b3640990bff95f50.pos": {
+    "inode": 17303558,
+    "device": 16777231,
+    "uid": 501,
+    "size": 921783475,
+    "mtime_ns": 1796505362950949233,
+    "ctime_ns": 1796505362950949233
+  },
+  "/Users/m1/validation/otz-final01-otzaria-integration-82e3b3e5/index-owned/meta.json": {
+    "inode": 17398137,
+    "device": 16777231,
+    "uid": 501,
+    "size": 3066,
+    "mtime_ns": 1796505576422566539,
+    "ctime_ns": 1796505576422566539
+  },
+  "/Users/m1/validation/otz-final01-corpus-v40-20261203/otzaria-parts/otzaria-lexical-0000.zst": {
+    "inode": 4552101,
+    "device": 16777231,
+    "uid": 501,
+    "size": 77008992,
+    "mtime_ns": 1796331437397063074,
+    "ctime_ns": 1796331438643041617
+  },
+  "/Users/m1/validation/otz-final01-corpus-v40-20261203/otzaria-parts/otzaria-lexical-0001.zst": {
+    "inode": 4552102,
+    "device": 16777231,
+    "uid": 501,
+    "size": 5822300,
+    "mtime_ns": 1796331411870714944,
+    "ctime_ns": 1796331412075047545
+  },
+  "/Users/m1/validation/otz-final01-corpus-v40-20261203/otzaria-parts/otzaria-lexical-0002.zst": {
+    "inode": 4552104,
+    "device": 16777231,
+    "uid": 501,
+    "size": 395954977,
+    "mtime_ns": 1796331545326265724,
+    "ctime_ns": 1796331549188823958
+  },
+  "/Users/m1/validation/otz-final01-corpus-v40-20261203/otzaria-parts/otzaria-lexical-0003.zst": {
+    "inode": 4552214,
+    "device": 16777231,
+    "uid": 501,
+    "size": 337646553,
+    "mtime_ns": 1796331522693207490,
+    "ctime_ns": 1796331533601046495
+  },
+  "/Users/m1/validation/otz-final01-corpus-v40-20261203/otzaria-parts/otzaria-lexical-0004.zst": {
+    "inode": 4553003,
+    "device": 16777231,
+    "uid": 501,
+    "size": 478203591,
+    "mtime_ns": 1796331562787626857,
+    "ctime_ns": 1796331563896880524
+  },
+  "/Users/m1/validation/otz-final01-corpus-v40-20261203/otzaria-parts/otzaria-lexical-0005.zst": {
+    "inode": 4566025,
+    "device": 16777231,
+    "uid": 501,
+    "size": 342562300,
+    "mtime_ns": 1796331574532670326,
+    "ctime_ns": 1796331578568560881
+  },
+  "/Users/m1/validation/otz-final01-corpus-v40-20261203/otzaria-parts/otzaria-lexical-0006.zst": {
+    "inode": 4566275,
+    "device": 16777231,
+    "uid": 501,
+    "size": 394277572,
+    "mtime_ns": 1796331581392981851,
+    "ctime_ns": 1796331584344110547
+  },
+  "/Users/m1/validation/otz-final01-corpus-v40-20261203/otzaria-parts/otzaria-lexical-0007.zst": {
+    "inode": 4567094,
+    "device": 16777231,
+    "uid": 501,
+    "size": 392762100,
+    "mtime_ns": 1796331611871914008,
+    "ctime_ns": 1796331614458590721
+  },
+  "/Users/m1/validation/otz-final01-corpus-v40-20261203/otzaria-parts/otzaria-lexical-0008.zst": {
+    "inode": 4584382,
+    "device": 16777231,
+    "uid": 501,
+    "size": 392408474,
+    "mtime_ns": 1796331654586696305,
+    "ctime_ns": 1796331655840184458
+  },
+  "/Users/m1/validation/otz-final01-corpus-v40-20261203/otzaria-parts/otzaria-lexical-0009.zst": {
+    "inode": 4584804,
+    "device": 16777231,
+    "uid": 501,
+    "size": 392930681,
+    "mtime_ns": 1796331660991502344,
+    "ctime_ns": 1796331661966034392
+  },
+  "/Users/m1/validation/otz-final01-corpus-v40-20261203/otzaria-parts/otzaria-lexical-0010.zst": {
+    "inode": 4586275,
+    "device": 16777231,
+    "uid": 501,
+    "size": 393362987,
+    "mtime_ns": 1796331674106589201,
+    "ctime_ns": 1796331675177104288
+  },
+  "/Users/m1/validation/otz-final01-corpus-v40-20261203/otzaria-parts/otzaria-lexical-0011.zst": {
+    "inode": 4596168,
+    "device": 16777231,
+    "uid": 501,
+    "size": 394053768,
+    "mtime_ns": 1796331679380205247,
+    "ctime_ns": 1796331680197756386
+  },
+  "/Users/m1/validation/otz-final01-corpus-v40-20261203/otzaria-parts/otzaria-lexical-0012.zst": {
+    "inode": 4596198,
+    "device": 16777231,
+    "uid": 501,
+    "size": 123834554,
+    "mtime_ns": 1796331675627848127,
+    "ctime_ns": 1796331675845951531
+  },
+  "/Users/m1/validation/otz-final01-corpus-v40-20261203/otzaria-parts/otzaria-lexical-0013.zst": {
+    "inode": 4597393,
+    "device": 16777231,
+    "uid": 501,
+    "size": 29496006,
+    "mtime_ns": 1796331677670586687,
+    "ctime_ns": 1796331677743508432
+  },
+  "/Users/m1/validation/otz-final01-corpus-v40-20261203/otzaria-parts/otzaria-lexical-0014.zst": {
+    "inode": 4597396,
+    "device": 16777231,
+    "uid": 501,
+    "size": 491,
+    "mtime_ns": 1796331676482216513,
+    "ctime_ns": 1796331676500398574
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+    "-B",
+    "/Users/m1/.local/bin/archive-object.py",
+    "put",
+    "--category",
+    "archives",
+    "--subpath",
+    "otzaria/82e3b3e5/debug02-failed-exports/E4",
+    "--source",
+    "/Users/m1/builds/otz-integration-sdk-82e3b3e5/failed-export-sharing-20261206/E4-archive02/otz-debug02-e4-failed-export.tar.gz"
+  ],
+  "expected_sha256": "b8e3df9642d05b6c44c64b32ce3266c40032c2fa1aa5782f8c4d3fd7a93c075b",
+  "source_bytes": 635182775,
+  "old_failed_put_retained": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/failed-export-sharing-20261206/E4-archive02/RESULT.json"
+}

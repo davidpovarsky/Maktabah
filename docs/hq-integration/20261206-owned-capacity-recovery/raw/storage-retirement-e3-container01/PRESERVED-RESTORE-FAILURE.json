@@ -1,0 +1,21 @@
+{
+  "archive_bytes": 635196617,
+  "archive_sha256": "78f7c644d270d01b6e34234df2d402a1814549816269e42ab67d7827b11577ae",
+  "child_pid": 34564,
+  "error": "('RESTORED_METADATA_DIFFERS', 9430, ['Bundles/A2UISwiftCore_BasicCatalog.bundle/Info.plist', 'Bundles/A2UISwiftCore_BasicCatalog.bundle/PluralCategories.stringsdict', 'Bundles/A2UISwiftCore_BasicCatalog.bundle/_CodeSignature/CodeDirectory', 'Bundles/A2UISwiftCore_BasicCatalog.bundle/_CodeSignature/CodeRequirements', 'Bundles/A2UISwiftCore_BasicCatalog.bundle/_CodeSignature/CodeResources', 'Bundles/Amplitude-Swift_AmplitudeSwift.bundle/Info.plist', 'Bundles/Amplitude-Swift_AmplitudeSwift.bundle/PrivacyInfo.xcprivacy', 'Bundles/Amplitude-Swift_AmplitudeSwift.bundle/_CodeSignature/CodeDirectory', 'Bundles/Amplitude-Swift_AmplitudeSwift.bundle/_CodeSignature/CodeRequirements', 'Bundles/Amplitude-Swift_AmplitudeSwift.bundle/_CodeSignature/CodeResources'])",
+  "error_type": "AssertionError",
+  "finished": "2026-12-06T02:42:48.398148+00:00",
+  "free_after": 15032004608,
+  "free_before": 17849114624,
+  "growth_bytes": 3489660928,
+  "lease": "/Users/m1/.local/state/mac-storage/leases/47d20e4b86cc942f710b8259.json",
+  "peer_bytes": 0,
+  "phase": "TERMINAL",
+  "phase_at_failure": "VERIFY_FULL_METADATA_AND_BYTES",
+  "replacement_permitted": false,
+  "schema": "otzaria.failed-export-restore/1",
+  "source": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/distribution-postbuild01-partial-preserved",
+  "source_changed": false,
+  "started": "2026-12-06T02:42:18.663193+00:00",
+  "status": "FAIL"
+}
