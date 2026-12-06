@@ -1,0 +1,158 @@
+[
+  {
+    "path": "generated/HostModels.swift",
+    "sha256": "97ad0aae806e2a9962fc73614de42c9e8be557ad73f2cf6dcf044a42ea6a6b11",
+    "bytes": 9549,
+    "source": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPresentationHost.swift",
+    "sourceSHA256": "a41be47476a1be76097a16c96a04fbdec84825ef4209c7b5e5640714bc464a80",
+    "sourceExcerptSHA256": "97ad0aae806e2a9962fc73614de42c9e8be557ad73f2cf6dcf044a42ea6a6b11",
+    "verbatimExcerpt": true,
+    "boundary": "Outer iOS guard omitted for host runtime; exact model/registry/presenter prefix; no UI body in runtime."
+  },
+  {
+    "path": "generated/WholeOriginalHost.swift",
+    "sha256": "a41be47476a1be76097a16c96a04fbdec84825ef4209c7b5e5640714bc464a80",
+    "bytes": 20298,
+    "source": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPresentationHost.swift",
+    "sourceSHA256": "a41be47476a1be76097a16c96a04fbdec84825ef4209c7b5e5640714bc464a80",
+    "sourceExcerptSHA256": "a41be47476a1be76097a16c96a04fbdec84825ef4209c7b5e5640714bc464a80",
+    "verbatimExcerpt": true,
+    "boundary": "Complete original candidate file with true iOS platform guard for actual iOS27.2 SDK typecheck."
+  },
+  {
+    "path": "generated/MappingOwnership.swift",
+    "sha256": "3ddcd7aed3d3122426e73d9f9615fc46bf6c44688e1d3f390e6abfa62c5ae57e",
+    "bytes": 5865,
+    "source": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceMappingOwnership.swift",
+    "sourceSHA256": "2312adc6da96a26218e756424e5d5a363c9d8084e4dd6eba538c30093eed2f25",
+    "sourceExcerptSHA256": "3ddcd7aed3d3122426e73d9f9615fc46bf6c44688e1d3f390e6abfa62c5ae57e",
+    "verbatimExcerpt": true,
+    "boundary": "Exact original event/epoch/source/subscription/observation/target/projection; excludes unrelated navigation policy."
+  },
+  {
+    "path": "generated/OriginalViewRequest.swift",
+    "sha256": "5507fd148f2b4c995ac265d2eeb764bb5c6c4faf11d092d1a1cdff88356a6dad",
+    "bytes": 1203,
+    "source": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift",
+    "sourceSHA256": "d785f2389474bd84a096a5c06e9d5644e8ee0a04c47ce22c0743e0c7968bf527",
+    "sourceExcerptSHA256": "8a6a66337f343ced1e71c8c2b59271d53ed151313cc1adad885c4408cd8e58cf",
+    "verbatimExcerpt": true
+  },
+  {
+    "path": "generated/OriginalKinds.swift",
+    "sha256": "a908b8128292d0d27912613c7f6ab69101bc34cf89fcdd6d95ae6d01a30c1c6d",
+    "bytes": 1048,
+    "boundary": "Exact source declarations, recorded individually below."
+  },
+  {
+    "source": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPreferences.swift",
+    "sourceSHA256": "85b978b7ee67ca05146df33d4bd0e23c858dad69a66b4ec0b5d2e3c51a6fb062",
+    "sourceExcerptSHA256": "75052f3ff6e3b7d793afa8cc872223a0ece16ed17ea1d129725128e93cafc601",
+    "verbatimExcerpt": true
+  },
+  {
+    "source": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorAvailability.swift",
+    "sourceSHA256": "5f616953f5fe68b8269c574648e2d3e6e0864174b45f95b1449c0dd3fd120916",
+    "sourceExcerptSHA256": "38b24eede6f315ee58a9f6f0997d97e3e5147344390621975ea8250918370f00",
+    "verbatimExcerpt": true
+  },
+  {
+    "source": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorDraftSwitch.swift",
+    "sourceSHA256": "adab32b87db20c45cff311c959c82298bf099d2a0aea4bc58249c4781bc9919b",
+    "sourceExcerptSHA256": "50bc6175fb1a2a84c69c05cf807bcf9997f399a5718ee6fa9ded5fc18d993a14",
+    "verbatimExcerpt": true
+  },
+  {
+    "source": "Source/LibraryBackend/LibraryBackendModels.swift",
+    "sourceSHA256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+    "sourceExcerptSHA256": "3e1b68972f6f96265bc18c7960064be8d7bc3757f73d1a095d45dfb2e4f166d6",
+    "verbatimExcerpt": true
+  },
+  {
+    "path": "generated/OriginalNotebookModel.swift",
+    "sha256": "e1f4d293ffc6aea59d49d8de8f416f6bfdf8a7f8e2f3dec2a10ffceeefa1d769",
+    "bytes": 4285,
+    "source": "Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationEditorUI.swift",
+    "sourceSHA256": "fd96fb1608f8d52683727388bbc5f50cf692c66e08b8eaff6774230803b71396",
+    "sourceExcerptSHA256": "7a7fbf6b09a79ed5eb9919cee8d04676122c65d3e01fa5c4a77c6cfa981aa9e4",
+    "verbatimExcerpt": true,
+    "boundary": "Whole unchanged original host model with read-only private phase accessors; session/storage are explicit fixture ports."
+  },
+  {
+    "path": "generated/OriginalPinkhaClose.swift",
+    "sha256": "963a9b549fb1d4944ca6c09164a51288a87013c8181c4d1ffd1e35e51f9732c3",
+    "bytes": 1598,
+    "source": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift",
+    "sourceSHA256": "341564fdff16c655b15ec3cfe2e4ffdfa10f463650b2cfcda61e13c47b8805fb",
+    "boundary": "Six verbatim original close-policy/retirement declarations; remaining model fields/opening/SDK objects are explicit ports. No original SDK/native account acceptance."
+  },
+  {
+    "source": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift",
+    "sourceSHA256": "341564fdff16c655b15ec3cfe2e4ffdfa10f463650b2cfcda61e13c47b8805fb",
+    "sourceExcerptSHA256": "8302599b229fc28318645aad4fc6b1d7f248b554dcb96204b4f79d9fba14fd44",
+    "verbatimExcerpt": true,
+    "bytes": 67
+  },
+  {
+    "source": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift",
+    "sourceSHA256": "341564fdff16c655b15ec3cfe2e4ffdfa10f463650b2cfcda61e13c47b8805fb",
+    "sourceExcerptSHA256": "945986e28db2265750582870f76b5e2f49dfbf6568af5a03722916627022e284",
+    "verbatimExcerpt": true,
+    "bytes": 50
+  },
+  {
+    "source": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift",
+    "sourceSHA256": "341564fdff16c655b15ec3cfe2e4ffdfa10f463650b2cfcda61e13c47b8805fb",
+    "sourceExcerptSHA256": "8c1d641b6bc2d35990a7244cfd400d61005a2b82bc21270ed28ee4265dc4385f",
+    "verbatimExcerpt": true,
+    "bytes": 66
+  },
+  {
+    "source": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift",
+    "sourceSHA256": "341564fdff16c655b15ec3cfe2e4ffdfa10f463650b2cfcda61e13c47b8805fb",
+    "sourceExcerptSHA256": "7b00229a4d874f152848763cca3309276f321b36ceb33a7fb034b67d02e6d79e",
+    "verbatimExcerpt": true,
+    "bytes": 106
+  },
+  {
+    "source": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift",
+    "sourceSHA256": "341564fdff16c655b15ec3cfe2e4ffdfa10f463650b2cfcda61e13c47b8805fb",
+    "sourceExcerptSHA256": "159500434117a50d9068661bb027a3b64059e1d38758136f6f8e9b8d4106a894",
+    "verbatimExcerpt": true,
+    "bytes": 215
+  },
+  {
+    "source": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift",
+    "sourceSHA256": "341564fdff16c655b15ec3cfe2e4ffdfa10f463650b2cfcda61e13c47b8805fb",
+    "sourceExcerptSHA256": "ddfe581b8e8f48d4b2556044241c85d92ac98e0b0937000ba0fd8b0ed4879ee6",
+    "verbatimExcerpt": true,
+    "bytes": 384
+  },
+  {
+    "path": "generated/OriginalFactoryBindings.swift",
+    "sha256": "1f8fcd1aeceffff4aaa3748ea19128d9dd9cc82bb2788bdf414fe3f13b63c3ee",
+    "bytes": 2836,
+    "boundary": "All three complete original return expressions; original first-draft begin call retained. Earlier store/native construction remains explicit boundary."
+  },
+  {
+    "source": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift",
+    "sourceSHA256": "d785f2389474bd84a096a5c06e9d5644e8ee0a04c47ce22c0743e0c7968bf527",
+    "sourceExcerptSHA256": "2edee333dead10fb5ef4037133b610e7db1a712362cf26279a235e6160804087",
+    "verbatimExcerpt": true,
+    "bytes": 619
+  },
+  {
+    "source": "Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationEditorUI.swift",
+    "sourceSHA256": "fd96fb1608f8d52683727388bbc5f50cf692c66e08b8eaff6774230803b71396",
+    "sourceExcerptSHA256": "f34985b0c3d5f48597fed5fe1dd4c55d3a21ea7b9d05f8158bbbd23fd183f767",
+    "verbatimExcerpt": true,
+    "bytes": 760
+  },
+  {
+    "source": "Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationEditorUI.swift",
+    "sourceSHA256": "fd96fb1608f8d52683727388bbc5f50cf692c66e08b8eaff6774230803b71396",
+    "sourceExcerptSHA256": "7ebd00d3c2317817d84a1f41a1580234e4471320f18df97a1359eeb8245a52c4",
+    "verbatimExcerpt": true,
+    "bytes": 720
+  }
+]

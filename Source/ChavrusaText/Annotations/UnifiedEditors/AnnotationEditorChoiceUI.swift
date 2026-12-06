@@ -105,7 +105,12 @@ private struct AnnotationOriginalPinkhaViewFactory: AnnotationEditorViewFactory 
             annotation: request.annotation, inspected: inspected, workspace: workspace,
             requireOriginalOwner: { try request.requireCurrentOwner() })
         return try AnnotationEditorHostedPresentation(editor: editor, request: request,
-            retireUnopened: { model.retire() }, beginRetainedOpening: { model.beginRetainedOpening() }) {
+            retireUnopened: { model.retire() }, beginRetainedOpening: { model.beginRetainedOpening() },
+            canCloseOriginal: { model.canClose },
+            hasUnconfirmedOriginalSave: { model.hasUnconfirmedSave },
+            discardOriginalDraft: {
+                guard model.close(discardingChanges: true) else { throw AnnotationEditorSwitchError.busy }
+            }) {
                 AnnotationOriginalEditorProductionView(model: model,
                     retainsModelWhenHidden: request.mode != .fullScreen)
             }

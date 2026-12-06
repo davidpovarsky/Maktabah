@@ -1,0 +1,131 @@
+{
+  "Source/ChavrusaText/Annotations/UnifiedEditors/UnifiedAnnotationEditors.xcstrings": {
+    "sha256": "6d206a557cdea489a6482c3f2e2b51e496d628b67c0968fa54ff3ece4bb9e074",
+    "entries": {
+      "The note could not be closed safely.": {
+        "extractionState": "manual",
+        "localizations": {
+          "en": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "The note could not be closed safely."
+            }
+          },
+          "he": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "לא ניתן לסגור את ההערה בבטחה."
+            }
+          }
+        }
+      },
+      "The note owner is unavailable.": {
+        "extractionState": "manual",
+        "localizations": {
+          "en": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "The note owner is unavailable."
+            }
+          },
+          "he": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "הבעלות על ההערה אינה זמינה."
+            }
+          }
+        }
+      }
+    }
+  },
+  "Source/ChavrusaText/Annotations/LocalEditor/OriginalAnnotationEditor.xcstrings": {
+    "sha256": "17bb1f92f78ef07452634d52363ca137218972bb581f1a65df7135b838da4327",
+    "entries": {
+      "Keep draft open": {
+        "extractionState": "manual",
+        "localizations": {
+          "en": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "Keep draft open"
+            }
+          },
+          "he": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "השארת הטיוטה פתוחה"
+            }
+          }
+        }
+      },
+      "Discard draft": {
+        "extractionState": "manual",
+        "localizations": {
+          "en": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "Discard draft"
+            }
+          },
+          "he": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "בטל טיוטה"
+            }
+          }
+        }
+      },
+      "Discard this draft?": {
+        "extractionState": "manual",
+        "localizations": {
+          "en": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "Discard this draft?"
+            }
+          },
+          "he": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "לבטל את הטיוטה?"
+            }
+          }
+        }
+      },
+      "The saved note will stay unchanged.": {
+        "extractionState": "manual",
+        "localizations": {
+          "en": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "The saved note will stay unchanged."
+            }
+          },
+          "he": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "ההערה השמורה לא תשתנה."
+            }
+          }
+        }
+      },
+      "Saving has not been confirmed. Closing discards this draft; an earlier save may already have updated the saved note.": {
+        "extractionState": "manual",
+        "localizations": {
+          "en": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "Saving has not been confirmed. Closing discards this draft; an earlier save may already have updated the saved note."
+            }
+          },
+          "he": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "לא התקבל אישור לשמירה. סגירת העורך תבטל את הטיוטה, אך ייתכן שניסיון השמירה הקודם כבר עדכן את ההערה השמורה."
+            }
+          }
+        }
+      }
+    }
+  }
+}

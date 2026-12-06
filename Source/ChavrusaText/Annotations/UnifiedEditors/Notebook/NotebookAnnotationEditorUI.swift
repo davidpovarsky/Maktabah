@@ -55,7 +55,13 @@ struct NotebookAnnotationViewFactory: AnnotationEditorViewFactory {
                 // quick sheet disappears. This performs no storage operation.
                 try model.beginUnsaved(storage.draft)
                 return try AnnotationEditorHostedPresentation(editor: editor, request: request,
-                    retireUnopened: { model.retire() }, beginRetainedOpening: { model.beginRetainedOpening() }) {
+                    retireUnopened: { model.retire() }, beginRetainedOpening: { model.beginRetainedOpening() },
+                    canCloseOriginal: { model.canClose },
+                    hasUnconfirmedOriginalSave: {
+                        model.session.hasUnacknowledgedSave || model.session.hasUnacknowledgedCreation
+                            || model.storage.committedWithoutDelivery != nil
+                    },
+                    discardOriginalDraft: { try model.close(discardingDraft: true) }) {
                         NotebookAnnotationEditorView(model: model,
                             retainsModelWhenHidden: request.mode != .fullScreen)
                     }
@@ -74,7 +80,13 @@ struct NotebookAnnotationViewFactory: AnnotationEditorViewFactory {
             let model = NotebookAnnotationEditorPresentation(annotation: request.annotation,
                 storage: storage, lifetime: lifetime)
             return try AnnotationEditorHostedPresentation(editor: editor, request: request,
-                retireUnopened: { model.retire() }, beginRetainedOpening: { model.beginRetainedOpening() }) {
+                retireUnopened: { model.retire() }, beginRetainedOpening: { model.beginRetainedOpening() },
+                canCloseOriginal: { model.canClose },
+                hasUnconfirmedOriginalSave: {
+                    model.session.hasUnacknowledgedSave || model.session.hasUnacknowledgedCreation
+                        || model.storage.committedWithoutDelivery != nil
+                },
+                discardOriginalDraft: { try model.close(discardingDraft: true) }) {
                     NotebookAnnotationEditorView(model: model,
                         retainsModelWhenHidden: request.mode != .fullScreen)
                 }

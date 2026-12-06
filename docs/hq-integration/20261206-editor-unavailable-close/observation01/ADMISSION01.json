@@ -1,0 +1,25 @@
+{
+  "at": "2026-12-06T22:12:53.156434+00:00",
+  "before_bytes": 10928492544,
+  "incremental_bytes": 536870912,
+  "os_margin_bytes": 4294967296,
+  "required_with_live_peers": 4831838208,
+  "peers": [],
+  "load": [
+    5.04150390625,
+    21.41162109375,
+    25.06494140625
+  ],
+  "source": "e3376a4ebd1b7bcf5136145ff2307e6727d5a40b",
+  "actual_host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "original_storage_module_sha256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+  "route": "Original plan/lock/lease/audit functions for Swift component; unchanged module",
+  "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    45522.\nPages active:                                 252285.\nPages inactive:                               250364.\nPages speculative:                              3127.\nPages throttled:                                   0.\nPages wired down:                             249808.\nPages purgeable:                                3660.\n\"Translation faults\":                    50671955400.\nPages copy-on-write:                      1415304531.\nPages zero filled:                       21583511939.\nPages reactivated:                        3102151781.\nPages purged:                              173476353.\nFile-backed pages:                            240137.\nAnonymous pages:                              265639.\nPages stored in compressor:                   827827.\nPages occupied by compressor:                 213942.\nDecompressions:                           2834149931.\nCompressions:                             4124538391.\nPageins:                                  2435006969.\nPageouts:                                   10553545.\nSwapins:                                    42205856.\nSwapouts:                                   50844709.\n",
+  "memory_pressure": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 54%\n",
+  "observed_free_inactive_speculative_bytes": 4899028992,
+  "component_ram_forecast_bytes": 1073741824,
+  "process_inventory_exit": 0,
+  "process_inventory_stderr": "",
+  "actual_native_processes": [],
+  "active_compilers": []
+}

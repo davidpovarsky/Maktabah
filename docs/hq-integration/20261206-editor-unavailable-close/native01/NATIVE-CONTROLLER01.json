@@ -1,0 +1,19 @@
+{
+  "source": "88631018bd874af49ff352686c076c945d3a2c6a",
+  "returncode": 0,
+  "lease": "/Users/m1/.local/state/mac-storage/leases/55641a8e90c31f85aceaec94.json",
+  "actual_host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "owner_pid": 51684,
+  "result_path": "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/RESULT.json",
+  "finished": "2026-12-06T22:03:15.718546+00:00",
+  "status": "PASS",
+  "PASS": 46,
+  "FAIL": 0,
+  "assertions": 685,
+  "SKIP": 0,
+  "NOT_RUN": 0,
+  "elapsedSeconds": 14.26334795798175,
+  "inputFilesUnchanged": true,
+  "variants": {},
+  "result_sha256": "d344ebfbde55228f3bd590d8aa0468c1a5f0ae4ea36bb5ae2bcc0882b48c6f79"
+}

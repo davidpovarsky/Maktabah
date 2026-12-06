@@ -1,0 +1,113 @@
+{
+  "worktreePreparationFailure": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"ok\":true,\"job\":{\"id\":\"job_795edbb6ca10\",\"type\":\"job_result\",\"source\":\"script_run@host_d9371d7904a92eba\",\"severity\":\"warning\",\"tool\":\"script_run\",\"host\":\"host_d9371d7904a92eba\",\"status\":\"failed\",\"exit_code\":1,\"created_at\":1796593966.1320422,\"started_at\":\"2026-12-06T21:52:46.166608+00:00\",\"finished_at\":\"2026-12-06T21:52:48.518742+00:00\",\"duration_s\":2.35,\"error\":null,\"output_truncated\":false,\"timeout_s\":180,\"read\":false,\"notified\":{\"telegram\":null,\"resend\":null},\"notify_spec\":{},\"output\":\"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 31, in <module>\\nAssertionError: new source dirty\"}}"
+        }
+      ],
+      "structuredContent": {
+        "ok": true,
+        "job": {
+          "id": "job_795edbb6ca10",
+          "type": "job_result",
+          "source": "script_run@host_d9371d7904a92eba",
+          "severity": "warning",
+          "tool": "script_run",
+          "host": "host_d9371d7904a92eba",
+          "status": "failed",
+          "exit_code": 1,
+          "created_at": 1796593966.1320422,
+          "started_at": "2026-12-06T21:52:46.166608+00:00",
+          "finished_at": "2026-12-06T21:52:48.518742+00:00",
+          "duration_s": 2.35,
+          "error": null,
+          "output_truncated": false,
+          "timeout_s": 180,
+          "read": false,
+          "notified": {
+            "telegram": null,
+            "resend": null
+          },
+          "notify_spec": {},
+          "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 31, in <module>\nAssertionError: new source dirty"
+        }
+      },
+      "isError": false
+    }
+  },
+  "preparationPathDiagnostic": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"ok\":true,\"job\":{\"id\":\"job_379f37a8a732\",\"type\":\"job_result\",\"source\":\"script_run@host_d9371d7904a92eba\",\"severity\":\"info\",\"tool\":\"script_run\",\"host\":\"host_d9371d7904a92eba\",\"status\":\"succeeded\",\"exit_code\":0,\"created_at\":1796593989.8310182,\"started_at\":\"2026-12-06T21:53:09.858933+00:00\",\"finished_at\":\"2026-12-06T21:53:11.561253+00:00\",\"duration_s\":1.7,\"error\":null,\"output_truncated\":false,\"timeout_s\":90,\"read\":false,\"notified\":{\"telegram\":null,\"resend\":null},\"notify_spec\":{},\"output\":\"{\\\"head\\\": {\\\"exit\\\": 0, \\\"stdout\\\": \\\"32218fca0edc3e8ff7a2ae550aba4cedc330df41\\\\n\\\", \\\"stderr\\\": \\\"\\\"}, \\\"status\\\": {\\\"exit\\\": 0, \\\"stdout\\\": \\\" D docs/hq-actions-resolver/PROJECT_BOARD.md\\\\n D docs/hq-inspector/PROJECT_BOARD.md\\\\n D docs/hq-integration/wave2-20261127/reader/firstpage-guard/original/AGENTS.md\\\\n D docs/hq-integration/wave2-20261127/reader/firstpage-guard/original/PROJECT_AGENT_GUIDANCE.md\\\\n D docs/hq-integration/wave2-20261127/reader/perf-process-ownership/baseline/AGENTS.md\\\\n D docs/hq-reader/PROJECT_BOARD.md\\\\n D docs/hq-ui-inventory/wave3-annotation-editor-controls-20261127/baseline/AGENTS.md\\\\n\\\", \\\"stderr\\\": \\\"\\\"}, \\\"diffstat\\\": {\\\"exit\\\": 0, \\\"stdout\\\": \\\" docs/hq-actions-resolver/PROJECT_BOARD.md          |   7 --\\\\n docs/hq-inspector/PROJECT_BOARD.md                 |   6 --\\\\n .../reader/firstpage-guard/original/AGENTS.md      | 117 ---------------------\\\\n .../original/PROJECT_AGENT_GUIDANCE.md             |  57 ----------\\\\n .../perf-process-ownership/baseline/AGENTS.md      | 117 ---------------------\\\\n docs/hq-reader/PROJECT_BOARD.md                    |  23 ----\\\\n .../baseline/AGENTS.md                             | 117 ---------------------\\\\n 7 files changed, 444 deletions(-)\\\\n\\\", \\\"stderr\\\": \\\"\\\"}, \\\"sparse\\\": {\\\"exit\\\": 0, \\\"stdout\\\": \\\"Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPresentationHost.swift\\\\nSource/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift\\\\nSource/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationEditorUI.swift\\\\nSource/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift\\\\nAGENTS.md\\\\nPROJECT_AGENT_GUIDANCE.md\\\\nPROJECT_BOARD.md\\\\ndocs/architecture/UPSTREAM_INTEGRITY_POLICY.md\\\\n\\\", \\\"stderr\\\": \\\"\\\"}}\"}}"
+      }
+    ],
+    "structuredContent": {
+      "ok": true,
+      "job": {
+        "id": "job_379f37a8a732",
+        "type": "job_result",
+        "source": "script_run@host_d9371d7904a92eba",
+        "severity": "info",
+        "tool": "script_run",
+        "host": "host_d9371d7904a92eba",
+        "status": "succeeded",
+        "exit_code": 0,
+        "created_at": 1796593989.8310182,
+        "started_at": "2026-12-06T21:53:09.858933+00:00",
+        "finished_at": "2026-12-06T21:53:11.561253+00:00",
+        "duration_s": 1.7,
+        "error": null,
+        "output_truncated": false,
+        "timeout_s": 90,
+        "read": false,
+        "notified": {
+          "telegram": null,
+          "resend": null
+        },
+        "notify_spec": {},
+        "output": "{\"head\": {\"exit\": 0, \"stdout\": \"32218fca0edc3e8ff7a2ae550aba4cedc330df41\\n\", \"stderr\": \"\"}, \"status\": {\"exit\": 0, \"stdout\": \" D docs/hq-actions-resolver/PROJECT_BOARD.md\\n D docs/hq-inspector/PROJECT_BOARD.md\\n D docs/hq-integration/wave2-20261127/reader/firstpage-guard/original/AGENTS.md\\n D docs/hq-integration/wave2-20261127/reader/firstpage-guard/original/PROJECT_AGENT_GUIDANCE.md\\n D docs/hq-integration/wave2-20261127/reader/perf-process-ownership/baseline/AGENTS.md\\n D docs/hq-reader/PROJECT_BOARD.md\\n D docs/hq-ui-inventory/wave3-annotation-editor-controls-20261127/baseline/AGENTS.md\\n\", \"stderr\": \"\"}, \"diffstat\": {\"exit\": 0, \"stdout\": \" docs/hq-actions-resolver/PROJECT_BOARD.md          |   7 --\\n docs/hq-inspector/PROJECT_BOARD.md                 |   6 --\\n .../reader/firstpage-guard/original/AGENTS.md      | 117 ---------------------\\n .../original/PROJECT_AGENT_GUIDANCE.md             |  57 ----------\\n .../perf-process-ownership/baseline/AGENTS.md      | 117 ---------------------\\n docs/hq-reader/PROJECT_BOARD.md                    |  23 ----\\n .../baseline/AGENTS.md                             | 117 ---------------------\\n 7 files changed, 444 deletions(-)\\n\", \"stderr\": \"\"}, \"sparse\": {\"exit\": 0, \"stdout\": \"Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPresentationHost.swift\\nSource/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift\\nSource/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationEditorUI.swift\\nSource/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift\\nAGENTS.md\\nPROJECT_AGENT_GUIDANCE.md\\nPROJECT_BOARD.md\\ndocs/architecture/UPSTREAM_INTEGRITY_POLICY.md\\n\", \"stderr\": \"\"}}"
+      }
+    },
+    "isError": false
+  },
+  "literalStatusFailure": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"ok\":true,\"job\":{\"id\":\"job_59f86fb2097b\",\"type\":\"job_result\",\"source\":\"script_run@host_d9371d7904a92eba\",\"severity\":\"warning\",\"tool\":\"script_run\",\"host\":\"host_d9371d7904a92eba\",\"status\":\"failed\",\"exit_code\":1,\"created_at\":1796594075.4448256,\"started_at\":\"2026-12-06T21:54:35.479669+00:00\",\"finished_at\":\"2026-12-06T21:54:37.423565+00:00\",\"duration_s\":1.94,\"error\":null,\"output_truncated\":false,\"timeout_s\":180,\"read\":false,\"notified\":{\"telegram\":null,\"resend\":null},\"notify_spec\":{},\"output\":\"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 14, in <module>\\nAssertionError: (['D docs/hq-actions-resolver/PROJECT_BOARD.md', ' D docs/hq-inspector/PROJECT_BOARD.md', ' D docs/hq-integration/wave2-20261127/reader/firstpage-guard/original/AGENTS.md', ' D docs/hq-integration/wave2-20261127/reader/firstpage-guard/original/PROJECT_AGENT_GUIDANCE.md', ' D docs/hq-integration/wave2-20261127/reader/perf-process-ownership/baseline/AGENTS.md', ' D docs/hq-reader/PROJECT_BOARD.md', ' D docs/hq-ui-inventory/wave3-annotation-editor-controls-20261127/baseline/AGENTS.md'], ['docs/hq-actions-resolver/PROJECT_BOARD.md', 'docs/hq-inspector/PROJECT_BOARD.md', 'docs/hq-integration/wave2-20261127/reader/firstpage-guard/original/AGENTS.md', 'docs/hq-integration/wave2-20261127/reader/firstpage-guard/original/PROJECT_AGENT_GUIDANCE.md', 'docs/hq-integration/wave2-20261127/reader/perf-process-ownership/baseline/AGENTS.md', 'docs/hq-reader/PROJECT_BOARD.md', 'docs/hq-ui-inventory/wave3-annotation-editor-controls-20261127/baseline/AGENTS.md'])\"}}"
+      }
+    ],
+    "structuredContent": {
+      "ok": true,
+      "job": {
+        "id": "job_59f86fb2097b",
+        "type": "job_result",
+        "source": "script_run@host_d9371d7904a92eba",
+        "severity": "warning",
+        "tool": "script_run",
+        "host": "host_d9371d7904a92eba",
+        "status": "failed",
+        "exit_code": 1,
+        "created_at": 1796594075.4448256,
+        "started_at": "2026-12-06T21:54:35.479669+00:00",
+        "finished_at": "2026-12-06T21:54:37.423565+00:00",
+        "duration_s": 1.94,
+        "error": null,
+        "output_truncated": false,
+        "timeout_s": 180,
+        "read": false,
+        "notified": {
+          "telegram": null,
+          "resend": null
+        },
+        "notify_spec": {},
+        "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 14, in <module>\nAssertionError: (['D docs/hq-actions-resolver/PROJECT_BOARD.md', ' D docs/hq-inspector/PROJECT_BOARD.md', ' D docs/hq-integration/wave2-20261127/reader/firstpage-guard/original/AGENTS.md', ' D docs/hq-integration/wave2-20261127/reader/firstpage-guard/original/PROJECT_AGENT_GUIDANCE.md', ' D docs/hq-integration/wave2-20261127/reader/perf-process-ownership/baseline/AGENTS.md', ' D docs/hq-reader/PROJECT_BOARD.md', ' D docs/hq-ui-inventory/wave3-annotation-editor-controls-20261127/baseline/AGENTS.md'], ['docs/hq-actions-resolver/PROJECT_BOARD.md', 'docs/hq-inspector/PROJECT_BOARD.md', 'docs/hq-integration/wave2-20261127/reader/firstpage-guard/original/AGENTS.md', 'docs/hq-integration/wave2-20261127/reader/firstpage-guard/original/PROJECT_AGENT_GUIDANCE.md', 'docs/hq-integration/wave2-20261127/reader/perf-process-ownership/baseline/AGENTS.md', 'docs/hq-reader/PROJECT_BOARD.md', 'docs/hq-ui-inventory/wave3-annotation-editor-controls-20261127/baseline/AGENTS.md'])"
+      }
+    },
+    "isError": false
+  }
+}

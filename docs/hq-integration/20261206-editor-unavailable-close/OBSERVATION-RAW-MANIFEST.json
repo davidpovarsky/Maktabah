@@ -1,0 +1,394 @@
+{
+  "schema": "otzaria-native-raw-evidence/v1",
+  "source": "e3376a4ebd1b7bcf5136145ff2307e6727d5a40b",
+  "files": [
+    {
+      "path": "evidence/ADMISSION01.json",
+      "bytes": 2241,
+      "mode": 420,
+      "sha256": "d2e881801794b5698c0c8b98860669d21e80c5dec6622091255e6c83a687943f"
+    },
+    {
+      "path": "evidence/ADMITTED01.json",
+      "bytes": 343,
+      "mode": 420,
+      "sha256": "ef65d47e459e805eeea3eff5d58e8c1461f74f654196a0d3b4557af2c6bd2a63"
+    },
+    {
+      "path": "evidence/LEASE-FINAL.json",
+      "bytes": 1099,
+      "mode": 420,
+      "sha256": "fe00c654b9cd9d487ea40f95044211fff1b71fb3f80571d33df70362f060210b"
+    },
+    {
+      "path": "evidence/NATIVE-COMMAND01.json",
+      "bytes": 475,
+      "mode": 420,
+      "sha256": "b9fc7b708e5a1918519f7258eafa1f501f6dcad9f6f6a64d235bf2e85e3e3a8b"
+    },
+    {
+      "path": "evidence/NATIVE-CONTROLLER01.json",
+      "bytes": 684,
+      "mode": 420,
+      "sha256": "a70026391c4ba76dfe1a4c31279ce643e24de570c79baf372b14479081ed413f"
+    },
+    {
+      "path": "evidence/NATIVE-SUPERVISOR01.py",
+      "bytes": 7334,
+      "mode": 420,
+      "sha256": "4fb802f631ad9c7f1f1b3e4b195447845bfc7f586ec339a731041a7af3419c78"
+    },
+    {
+      "path": "evidence/PREPARATION01.json",
+      "bytes": 477,
+      "mode": 420,
+      "sha256": "7264252c6c074563f682217c3baf44e01ffe4b3d2463e9322d211160fd630776"
+    },
+    {
+      "path": "evidence/PRIOR46-LEASE-FINAL.json",
+      "bytes": 1096,
+      "mode": 420,
+      "sha256": "bc1a611660ce089e1b9654e51669494b4103ce08c8d695d690119855258de9bb"
+    },
+    {
+      "path": "evidence/native-attempt01/01.stderr",
+      "bytes": 0,
+      "mode": 420,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/native-attempt01/01.stdout",
+      "bytes": 72,
+      "mode": 420,
+      "sha256": "2c3e22a5cca1612511dbe1dc11ddb691bf5ed2571707846ac719600c329d4344"
+    },
+    {
+      "path": "evidence/native-attempt01/02.stderr",
+      "bytes": 0,
+      "mode": 420,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/native-attempt01/02.stdout",
+      "bytes": 72,
+      "mode": 420,
+      "sha256": "e4254b08109f2b3bb52e50065be1cbe890755f2e65f452f7c06929a93ada13d0"
+    },
+    {
+      "path": "evidence/native-attempt01/03.stderr",
+      "bytes": 0,
+      "mode": 420,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/native-attempt01/03.stdout",
+      "bytes": 78,
+      "mode": 420,
+      "sha256": "2ae7c09a386d1b9f3ab976d6cab517cc93e18560dd41559ce4e7fe3a05d24adb"
+    },
+    {
+      "path": "evidence/native-attempt01/04.stderr",
+      "bytes": 0,
+      "mode": 420,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/native-attempt01/04.stdout",
+      "bytes": 78,
+      "mode": 420,
+      "sha256": "33e5b1c90dac28d1fecb389978d6e1eec868e4c387d4015b3a704808c264eb00"
+    },
+    {
+      "path": "evidence/native-attempt01/05.stderr",
+      "bytes": 0,
+      "mode": 420,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/native-attempt01/05.stdout",
+      "bytes": 75,
+      "mode": 420,
+      "sha256": "003b1c1d84477d3670bdaf4507c5f31eae6f3345b780cca2f6635b131d9fac81"
+    },
+    {
+      "path": "evidence/native-attempt01/06.stderr",
+      "bytes": 0,
+      "mode": 420,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/native-attempt01/06.stdout",
+      "bytes": 79,
+      "mode": 420,
+      "sha256": "a1135406cdc2c148b319d731553bb05de19d14742884e6dbdb0161f070e77bf9"
+    },
+    {
+      "path": "evidence/native-attempt01/RESULT.json",
+      "bytes": 8765,
+      "mode": 420,
+      "sha256": "76e50f7816eeb4d4dd1fe6c72c0399bd495fd548a865d07537f41a729862a707"
+    },
+    {
+      "path": "evidence/native-attempt01/TOOLCHAIN.json",
+      "bytes": 621,
+      "mode": 420,
+      "sha256": "381927ec62ad5d38662e84f3f3b24ee8381d60c44cf64029e452cbdfa1ad43cb"
+    },
+    {
+      "path": "evidence/native-attempt01/UnavailableOwnerControls",
+      "bytes": 664088,
+      "mode": 493,
+      "sha256": "edcf675a6d0f890fd87d9f3e4609213f93bdaf03cb0fee471877b91d725045a6"
+    },
+    {
+      "path": "evidence/native-attempt01/macos-observation-compile.stderr",
+      "bytes": 0,
+      "mode": 420,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/native-attempt01/macos-observation-compile.stdout",
+      "bytes": 0,
+      "mode": 420,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/native-controller01.stderr",
+      "bytes": 30,
+      "mode": 420,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "path": "evidence/native-controller01.stdout",
+      "bytes": 1283,
+      "mode": 420,
+      "sha256": "3a49e38db9d04f6ce6d7e7f0458eef71391b48ba6ab030334b8bcaa5bcd2feae"
+    },
+    {
+      "path": "source/Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/CASES.json",
+      "bytes": 145,
+      "mode": 420,
+      "sha256": "fbdc2e9dfad9e086b13104fe47d1d9c2a288e14ede005cddb46c2291d8e8d23d"
+    },
+    {
+      "path": "source/Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/Controls.swift",
+      "bytes": 5077,
+      "mode": 420,
+      "sha256": "c6dbc0e523d93f90956dd66cc0c12edbeeec6e3ec27b13cfe63e81407240074c"
+    },
+    {
+      "path": "source/Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/EXTRACTIONS.json",
+      "bytes": 8271,
+      "mode": 420,
+      "sha256": "fdc2f3d047077e0f8d384283e0d9c416e95877f96d950d7a3a0a582fbbc9de9c"
+    },
+    {
+      "path": "source/Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/FixturePorts.swift",
+      "bytes": 7113,
+      "mode": 420,
+      "sha256": "70ba6d7ba485b59db6099ba00c88096f96f280bf77a233929e213ae40941ea77"
+    },
+    {
+      "path": "source/Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/INPUTS.json",
+      "bytes": 12972,
+      "mode": 420,
+      "sha256": "068f1ac69417969883e5b89268170df9d1130fd2ee0ae750b972fc093a967e6b"
+    },
+    {
+      "path": "source/Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/OBSERVATION-SOURCE-BINDING.json",
+      "bytes": 2403,
+      "mode": 420,
+      "sha256": "ff382befc365296193187d22e58f7e6530c24113e695f054de03a3a71f538a11"
+    },
+    {
+      "path": "source/Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/ObservationSupport.swift",
+      "bytes": 3964,
+      "mode": 420,
+      "sha256": "9afa1e1eb59d974396d6b2ac8abad32bbd287b105df039c4a2a9e49c2676397d"
+    },
+    {
+      "path": "source/Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/SOURCE-QUALIFICATION.json",
+      "bytes": 839,
+      "mode": 420,
+      "sha256": "8b3429d359a4f49b24f1c747572ce5384e6180a013cefa8645759d8c571d9b30"
+    },
+    {
+      "path": "source/Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/generated/HostModels.swift",
+      "bytes": 9549,
+      "mode": 420,
+      "sha256": "97ad0aae806e2a9962fc73614de42c9e8be557ad73f2cf6dcf044a42ea6a6b11"
+    },
+    {
+      "path": "source/Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/generated/MappingOwnership.swift",
+      "bytes": 5865,
+      "mode": 420,
+      "sha256": "3ddcd7aed3d3122426e73d9f9615fc46bf6c44688e1d3f390e6abfa62c5ae57e"
+    },
+    {
+      "path": "source/Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/generated/OriginalFactoryBindings.swift",
+      "bytes": 2836,
+      "mode": 420,
+      "sha256": "1f8fcd1aeceffff4aaa3748ea19128d9dd9cc82bb2788bdf414fe3f13b63c3ee"
+    },
+    {
+      "path": "source/Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/generated/OriginalKinds.swift",
+      "bytes": 1048,
+      "mode": 420,
+      "sha256": "a908b8128292d0d27912613c7f6ab69101bc34cf89fcdd6d95ae6d01a30c1c6d"
+    },
+    {
+      "path": "source/Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/generated/OriginalNotebookModel.swift",
+      "bytes": 4285,
+      "mode": 420,
+      "sha256": "e1f4d293ffc6aea59d49d8de8f416f6bfdf8a7f8e2f3dec2a10ffceeefa1d769"
+    },
+    {
+      "path": "source/Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/generated/OriginalPinkhaClose.swift",
+      "bytes": 2522,
+      "mode": 420,
+      "sha256": "72c5864d6817b99abbef090162448b306ee89f2e597d2771377293bdc68b10a9"
+    },
+    {
+      "path": "source/Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/generated/OriginalViewRequest.swift",
+      "bytes": 1203,
+      "mode": 420,
+      "sha256": "5507fd148f2b4c995ac265d2eeb764bb5c6c4faf11d092d1a1cdff88356a6dad"
+    },
+    {
+      "path": "source/Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/generated/WholeOriginalHost.swift",
+      "bytes": 20298,
+      "mode": 420,
+      "sha256": "a41be47476a1be76097a16c96a04fbdec84825ef4209c7b5e5640714bc464a80"
+    },
+    {
+      "path": "source/Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/original-observation-source/AnnotationOriginalEditorMount.swift",
+      "bytes": 27774,
+      "mode": 420,
+      "sha256": "3aca80c728589160eb304b755d08b72957cb048659359864fd4bb87a3ab204a2"
+    },
+    {
+      "path": "source/Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/original-observation-source/NotebookEditorSession.swift",
+      "bytes": 42424,
+      "mode": 420,
+      "sha256": "c25aab5b32d1b4a3adca3ac315a22155ca3b30f5c5efebfb1d006a3705a9c1d7"
+    },
+    {
+      "path": "source/Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/original-source/baseline/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift",
+      "bytes": 63461,
+      "mode": 420,
+      "sha256": "341564fdff16c655b15ec3cfe2e4ffdfa10f463650b2cfcda61e13c47b8805fb"
+    },
+    {
+      "path": "source/Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/original-source/baseline/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorAvailability.swift",
+      "bytes": 2116,
+      "mode": 420,
+      "sha256": "5f616953f5fe68b8269c574648e2d3e6e0864174b45f95b1449c0dd3fd120916"
+    },
+    {
+      "path": "source/Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/original-source/baseline/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift",
+      "bytes": 20418,
+      "mode": 420,
+      "sha256": "f9290216942fc13af788294174d48fb9b68ebe5f2d6e484df5353a1fa3ef5270"
+    },
+    {
+      "path": "source/Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/original-source/baseline/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorDraftSwitch.swift",
+      "bytes": 6307,
+      "mode": 420,
+      "sha256": "adab32b87db20c45cff311c959c82298bf099d2a0aea4bc58249c4781bc9919b"
+    },
+    {
+      "path": "source/Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/original-source/baseline/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPreferences.swift",
+      "bytes": 5424,
+      "mode": 420,
+      "sha256": "85b978b7ee67ca05146df33d4bd0e23c858dad69a66b4ec0b5d2e3c51a6fb062"
+    },
+    {
+      "path": "source/Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/original-source/baseline/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPresentationHost.swift",
+      "bytes": 15782,
+      "mode": 420,
+      "sha256": "3ff81da5cc00e8700bbc11b7ead28e5a5a8b2be372b02384cf60e6110d06b750"
+    },
+    {
+      "path": "source/Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/original-source/baseline/Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationEditorUI.swift",
+      "bytes": 14999,
+      "mode": 420,
+      "sha256": "ecb76cf2e851fcbb82d774fbed9b8ae2e6258c08168e64416d3ffcabd158bf44"
+    },
+    {
+      "path": "source/Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/original-source/baseline/Source/ChavrusaText/StudyWorkspace/StudyWorkspaceMappingOwnership.swift",
+      "bytes": 16626,
+      "mode": 420,
+      "sha256": "2312adc6da96a26218e756424e5d5a363c9d8084e4dd6eba538c30093eed2f25"
+    },
+    {
+      "path": "source/Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/original-source/baseline/Source/LibraryBackend/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "mode": 420,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "path": "source/Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/original-source/candidate/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift",
+      "bytes": 63461,
+      "mode": 420,
+      "sha256": "341564fdff16c655b15ec3cfe2e4ffdfa10f463650b2cfcda61e13c47b8805fb"
+    },
+    {
+      "path": "source/Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/original-source/candidate/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorAvailability.swift",
+      "bytes": 2116,
+      "mode": 420,
+      "sha256": "5f616953f5fe68b8269c574648e2d3e6e0864174b45f95b1449c0dd3fd120916"
+    },
+    {
+      "path": "source/Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/original-source/candidate/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift",
+      "bytes": 20696,
+      "mode": 420,
+      "sha256": "d785f2389474bd84a096a5c06e9d5644e8ee0a04c47ce22c0743e0c7968bf527"
+    },
+    {
+      "path": "source/Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/original-source/candidate/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorDraftSwitch.swift",
+      "bytes": 6307,
+      "mode": 420,
+      "sha256": "adab32b87db20c45cff311c959c82298bf099d2a0aea4bc58249c4781bc9919b"
+    },
+    {
+      "path": "source/Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/original-source/candidate/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPreferences.swift",
+      "bytes": 5424,
+      "mode": 420,
+      "sha256": "85b978b7ee67ca05146df33d4bd0e23c858dad69a66b4ec0b5d2e3c51a6fb062"
+    },
+    {
+      "path": "source/Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/original-source/candidate/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPresentationHost.swift",
+      "bytes": 20298,
+      "mode": 420,
+      "sha256": "a41be47476a1be76097a16c96a04fbdec84825ef4209c7b5e5640714bc464a80"
+    },
+    {
+      "path": "source/Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/original-source/candidate/Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationEditorUI.swift",
+      "bytes": 15769,
+      "mode": 420,
+      "sha256": "fd96fb1608f8d52683727388bbc5f50cf692c66e08b8eaff6774230803b71396"
+    },
+    {
+      "path": "source/Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/original-source/candidate/Source/ChavrusaText/StudyWorkspace/StudyWorkspaceMappingOwnership.swift",
+      "bytes": 16626,
+      "mode": 420,
+      "sha256": "2312adc6da96a26218e756424e5d5a363c9d8084e4dd6eba538c30093eed2f25"
+    },
+    {
+      "path": "source/Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/original-source/candidate/Source/LibraryBackend/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "mode": 420,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "path": "source/Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/run.py",
+      "bytes": 4971,
+      "mode": 420,
+      "sha256": "c557409372974a1068ff4fa57e5324c8c0e6b503a92c8d89abc3a038809049a2"
+    }
+  ],
+  "exclusions": [
+    "Only regenerated compiler module-cache; all source packets, raw logs, binary, leases and original supervisor included"
+  ],
+  "retirementEligible": false
+}
