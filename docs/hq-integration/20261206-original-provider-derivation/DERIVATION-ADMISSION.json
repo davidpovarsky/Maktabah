@@ -1,0 +1,16 @@
+{
+  "at": "2026-12-06T22:10:36.671797+00:00",
+  "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "free_bytes": 10023567360,
+  "required_bytes": 4831838208,
+  "own_incremental_bytes": 536870912,
+  "reclaimable_ram_bytes": 4984324096,
+  "required_reclaimable_ram_bytes": 1073741824,
+  "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    66810.\nPages active:                                 235158.\nPages inactive:                               217765.\nPages speculative:                             19644.\nPages throttled:                                   0.\nPages wired down:                             250534.\nPages purgeable:                                1790.\n\"Translation faults\":                    50670163891.\nPages copy-on-write:                      1415171138.\nPages zero filled:                       21582947326.\nPages reactivated:                        3102137479.\nPages purged:                              173473091.\nFile-backed pages:                            250852.\nAnonymous pages:                              221715.\nPages stored in compressor:                   856876.\nPages occupied by compressor:                 225137.\nDecompressions:                           2834119861.\nCompressions:                             4124537592.\nPageins:                                  2434978384.\nPageouts:                                   10553541.\nSwapins:                                    42205840.\nSwapouts:                                   50844709.\n",
+  "peers": [],
+  "native_before": [],
+  "compiler_before": [],
+  "actualOutputWorkspace": "/Users/m1/builds/otz-study-original-provider-derivation-native01-e4c21e0a",
+  "sourceCommit": "8e7f12845a3880c773a8245988d43c6ad681f9c8",
+  "authorization": "Root reviewed exact dfb56d runner and955bd2 ROOT-only helper and authorized genuine original derivation on8e7. Original0.5Gi output+actual peers+4GiOS/RAM1Gi guards; core compiler closed; source Git witness read-only; no foreign action, app provider, native UI or acceptance gate relaxation."
+}

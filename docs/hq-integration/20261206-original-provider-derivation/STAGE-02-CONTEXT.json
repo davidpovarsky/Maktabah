@@ -1,0 +1,40 @@
+{
+  "applicationProviderExecuted": false,
+  "environment": {
+    "assertionsEnabled": true,
+    "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "pythonExecutable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+    "pythonOptimize": 0,
+    "pythonVersion": "3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]",
+    "relocationHelper": {
+      "bytes": 9407,
+      "sha256": "955bd2dfb58386edac41ce5afdc089c833959cf7b7b3018b4e5634b7a5e01029"
+    },
+    "runner": {
+      "bytes": 14423,
+      "sha256": "dfb56d67588909fb75861142b3cd7f13752e1d4ad0c6c388cf979de8ce99df19"
+    }
+  },
+  "kind": "ORIGINAL_RECIPE_STAGE_CONTEXT",
+  "nativeUIAcceptance": false,
+  "recipe": "source-inputs/extended-original/paired-mode/derive_original_paired_mode_oracle.py",
+  "relocation": {
+    "allOtherASTNodesEqual": true,
+    "originalAssertionCount": 11,
+    "originalAssertionsSHA256": "529ab1dc641b60d105dd39e6c38e73cab63a1cd68acb06b6246c87a979627f6d",
+    "relocatedASTSHA256": "2245eba0f135a27a54765d576fa589fdedcedecc58cf295a057371277a6b5ca4",
+    "soleASTChange": {
+      "from": "/Users/m1/builds/otzaria-unified-study-release-20261129/provider-oracle",
+      "line": 9,
+      "name": "ROOT",
+      "to": "/Users/m1/builds/otz-study-original-provider-derivation-native01-e4c21e0a/provider-oracle"
+    },
+    "sourceASTSHA256": "948cb28d7f543394cbf71689265b107a330e53a9633255354109bfd2694b98af"
+  },
+  "script": {
+    "bytes": 6539,
+    "sha256": "a21d9366731c2c4dc216a405d476b93466648cd54fc88ddb1e5dee734dcdf873"
+  },
+  "startedAt": "2026-12-06T22:10:37.845693+00:00"
+}

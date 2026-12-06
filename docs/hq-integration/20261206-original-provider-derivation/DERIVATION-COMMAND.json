@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "/opt/homebrew/bin/python3.12",
+    "-B",
+    "/Users/m1/builds/otz-study-original-provider-derivation-controller01-e4c21e0a/run_original_provider_derivation.py",
+    "derive",
+    "--source-repo",
+    "/Users/m1/builds/otz-resume-integration-e4c21e0a",
+    "--source-sha",
+    "8e7f12845a3880c773a8245988d43c6ad681f9c8",
+    "--recovered",
+    "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered",
+    "--recovery-receipt",
+    "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/RESULT.json",
+    "--work-root",
+    "/Users/m1/builds/otz-study-original-provider-derivation-native01-e4c21e0a"
+  ],
+  "cwd": "/Users/m1/builds/otz-study-original-provider-derivation-controller01-e4c21e0a",
+  "source": "8e7f12845a3880c773a8245988d43c6ad681f9c8",
+  "runnerSHA256": "dfb56d67588909fb75861142b3cd7f13752e1d4ad0c6c388cf979de8ce99df19",
+  "helperSHA256": "955bd2dfb58386edac41ce5afdc089c833959cf7b7b3018b4e5634b7a5e01029",
+  "env": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONOPTIMIZE": null
+  }
+}

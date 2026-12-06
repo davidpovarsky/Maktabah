@@ -1,0 +1,222 @@
+{
+  "additionalBoundedSectionEvidence": {
+    "bytes": 31467,
+    "relativePath": "otzaria-psalms-119-original-relationship-counts.json",
+    "sha256": "5fbb72974cad01e2b06b51ee1867d589ec59a2e48cfac6086708bf01ef663d8a"
+  },
+  "caseChecks": [
+    {
+      "allRequiredProviderFieldsVerified": true,
+      "backend": "otzaria",
+      "boundaryCount": 177,
+      "denseTargetCount": 6,
+      "denseTargetLocatorsInOriginalOrder": [
+        "otzaria|book:3764|line:220",
+        "otzaria|book:3764|line:230",
+        "otzaria|book:3764|line:235",
+        "otzaria|book:3764|line:781",
+        "otzaria|book:3764|line:797",
+        "otzaria|book:3764|line:799"
+      ],
+      "literalTailSuffix": true,
+      "literalUniqueQuote": true,
+      "longDocumentSHA256": "74e5dae9f3df1ea0fef3f6321e18ee95877d0a80db782549806076083d8320cc",
+      "longDocumentUTF16": 1622,
+      "longTargetLocator": "otzaria|book:3276|line:764",
+      "nativeExecution": false,
+      "representation": "wholeDocument",
+      "secondGroupID": "otzaria|book:103",
+      "textMode": "source"
+    },
+    {
+      "allRequiredProviderFieldsVerified": true,
+      "backend": "sefaria",
+      "boundaryCount": 31,
+      "denseTargetCount": 5,
+      "denseTargetLocatorsInOriginalOrder": [
+        "sefaria|Rashi on Genesis|ref:Rashi on Genesis 1:11:1",
+        "sefaria|Rashi on Genesis|ref:Rashi on Genesis 1:11:2",
+        "sefaria|Rashi on Genesis|ref:Rashi on Genesis 1:11:3",
+        "sefaria|Rashi on Genesis|ref:Rashi on Genesis 1:11:4",
+        "sefaria|Rashi on Genesis|ref:Rashi on Genesis 1:11:5"
+      ],
+      "literalTailSuffix": true,
+      "literalUniqueQuote": true,
+      "longDocumentSHA256": "54f799e8c429964d4185a90ecb8f5a95e525c2c56df7b9abcaaf51d262c745a2",
+      "longDocumentUTF16": 10313,
+      "longTargetLocator": "sefaria|Ramban on Genesis|ref:Ramban on Genesis 1:1:1",
+      "nativeExecution": false,
+      "representation": "laterFragment",
+      "secondGroupID": "sefaria|Sforno on Genesis",
+      "textMode": "both"
+    }
+  ],
+  "completeThreeProviderNativeOracle": false,
+  "derivationScript": {
+    "bytes": 12485,
+    "relativePath": "seal_final_original_provider_pack.py",
+    "sha256": "a080b0b244d3efb1ad40543a68245fbdfc6fd6bfd3553794805de1ee2d8f09eb"
+  },
+  "kind": "ORIGINAL_PROVIDER_FIELDS_AND_EVIDENCE_PACKAGING_ONLY",
+  "nativeExecution": false,
+  "originalEvidenceFiles": [
+    {
+      "backend": "otzaria",
+      "bytes": 7774478,
+      "originalRelativePath": "otzaria-official-miniTest10.db.zst",
+      "relativePath": "otzaria-official-miniTest10.db.zst",
+      "sha256": "e9e6dedd2ceaadbe46234612c359e5bd8add00c348be8eaeba85cf029fa5c4d3"
+    },
+    {
+      "backend": "otzaria",
+      "bytes": 1036,
+      "originalRelativePath": "otzaria-official-archive-receipt.json",
+      "relativePath": "otzaria-official-archive-receipt.json",
+      "sha256": "2f635d787bb30609e861dc3ffafe40f3d29aa9d323077a7e76112a7c13ef385c"
+    },
+    {
+      "backend": "otzaria",
+      "bytes": 2766,
+      "originalRelativePath": "otzaria-selected-source-proof.json",
+      "relativePath": "otzaria-selected-source-proof.json",
+      "sha256": "d470df5f7dea8728b364d8684bb2d81e666ebf07cf06845ed60fda6a605c65ca"
+    },
+    {
+      "backend": "otzaria",
+      "bytes": 123,
+      "originalRelativePath": "otzaria-28-2143-raw.txt",
+      "relativePath": "otzaria-28-2143-raw.txt",
+      "sha256": "9184bb13df72f2844c0e7317fdac944347b2b5ec8729e0924f5afdd533a81394"
+    },
+    {
+      "backend": "otzaria",
+      "bytes": 962,
+      "originalRelativePath": "otzaria-3276-756-raw.txt",
+      "relativePath": "otzaria-3276-756-raw.txt",
+      "sha256": "a7c8eb4ad4e50bb4a8aa8e7fd19604c3862f08a83132fc9f3d087babed81e126"
+    },
+    {
+      "backend": "otzaria",
+      "bytes": 129,
+      "originalRelativePath": "otzaria-28-2183-raw.txt",
+      "relativePath": "otzaria-28-2183-raw.txt",
+      "sha256": "50d6a4362105f044c407848f9e7b9eebccf7eb2a289203fcf5827255762fa45b"
+    },
+    {
+      "backend": "otzaria",
+      "bytes": 278,
+      "originalRelativePath": "otzaria-3276-774-raw.txt",
+      "relativePath": "otzaria-3276-774-raw.txt",
+      "sha256": "52a8dd4719413e69761359fe871476aa6b06133887cdbe5f5487f8766fe884d5"
+    },
+    {
+      "backend": "otzaria",
+      "bytes": 11761,
+      "originalRelativePath": "extended-original/otzaria-full-canonical-paragraph-scan.json",
+      "relativePath": "otzaria-full-canonical-paragraph-scan.json",
+      "sha256": "19fdd3e179afac2499c47b786191a4f50b6e2cd820d6dd981c0e91e20cc3f048"
+    },
+    {
+      "backend": "otzaria",
+      "bytes": 229923,
+      "originalRelativePath": "extended-original/otzaria-extended-selected-source-proof.json",
+      "relativePath": "otzaria-extended-selected-source-proof.json",
+      "sha256": "2180474935606bbb68f27c8d445c0db136ca5682eb48593a39427aad2812c824"
+    },
+    {
+      "backend": "sefaria",
+      "bytes": 62815,
+      "originalRelativePath": "sefaria-Genesis-1-v3.json",
+      "relativePath": "sefaria-Genesis-1-v3.json",
+      "sha256": "fd7024d35add6989c1527b567ab47f469efedbdd15887a4a2de4dfd73d34a492"
+    },
+    {
+      "backend": "sefaria",
+      "bytes": 56232,
+      "originalRelativePath": "sefaria-Rashi-on-Genesis-1-v3.json",
+      "relativePath": "sefaria-Rashi-on-Genesis-1-v3.json",
+      "sha256": "1d75bee8b84ceb9e6637285c379519efdd9d7cfe5f33b55496502c5cca93ade7"
+    },
+    {
+      "backend": "sefaria",
+      "bytes": 1285865,
+      "originalRelativePath": "sefaria-Genesis-1-related.json.gz",
+      "relativePath": "sefaria-Genesis-1-related.json.gz",
+      "sha256": "f6b6ee19f4383ebc8cf63fd1634437fe468875e29177be6cb93a8ce8dcef4acd"
+    },
+    {
+      "backend": "sefaria",
+      "bytes": 488,
+      "originalRelativePath": "sefaria-Genesis-1-related-receipt.json",
+      "relativePath": "sefaria-Genesis-1-related-receipt.json",
+      "sha256": "852415ec6a72b2c3dfbf1c5787184261cf08b87823a87488c21fad63d4cc68b1"
+    },
+    {
+      "backend": "sefaria",
+      "bytes": 12335,
+      "originalRelativePath": "sefaria-Exodus-index.json",
+      "relativePath": "sefaria-Exodus-index.json",
+      "sha256": "28e43fc9ee7541f7eed51af17a54e36598b1db59a97bd23a7338e093735e8c13"
+    },
+    {
+      "backend": "sefaria",
+      "bytes": 1793,
+      "originalRelativePath": "sefaria-selected-source-proof.json",
+      "relativePath": "sefaria-selected-source-proof.json",
+      "sha256": "b7bb370a71dfac4af43194d4aba35066dd47de5382008b493dd505d94d1490ce"
+    },
+    {
+      "backend": "sefaria",
+      "bytes": 54026,
+      "originalRelativePath": "extended-original/Sforno-on-Genesis-1-v3.json",
+      "relativePath": "Sforno-on-Genesis-1-v3.json",
+      "sha256": "16c84ee7e533fcf47b0bf9f1f5430908a05e6bee4f41dc7bd7d96eb2196fa5dd"
+    },
+    {
+      "backend": "sefaria",
+      "bytes": 394,
+      "originalRelativePath": "extended-original/Sforno-on-Genesis-1-v3.json.receipt.json",
+      "relativePath": "Sforno-on-Genesis-1-v3.json.receipt.json",
+      "sha256": "974f7f74a621f7acc023776367d751258de856d4bf8a0715ff6add9303eb9b52"
+    },
+    {
+      "backend": "sefaria",
+      "bytes": 5813,
+      "originalRelativePath": "extended-original/sefaria-extended-selected-source-proof.json",
+      "relativePath": "sefaria-extended-selected-source-proof.json",
+      "sha256": "3e753dd5dcda4c5ef4a4d6276b7bdd3305320af09f62fe6a636bb6024b04d71e"
+    },
+    {
+      "backend": "sefaria",
+      "bytes": 186770,
+      "originalRelativePath": "extended-original/Ramban-on-Genesis-1-v3.json",
+      "relativePath": "Ramban-on-Genesis-1-v3.json",
+      "sha256": "602abd2fc2aeb7d560874d5c76d2021fee06a909568f7eda430b86ea0808ad47"
+    },
+    {
+      "backend": "sefaria",
+      "bytes": 395,
+      "originalRelativePath": "extended-original/Ramban-on-Genesis-1-v3.json.receipt.json",
+      "relativePath": "Ramban-on-Genesis-1-v3.json.receipt.json",
+      "sha256": "99b1fe844dd54be057e9f34137094cd8217ad2c4628668bd05b0f2c9dbc26502"
+    },
+    {
+      "backend": "sefaria",
+      "bytes": 3424,
+      "originalRelativePath": "extended-original/paired-mode/sefaria-ramban-both-original-witness.json",
+      "relativePath": "sefaria-ramban-both-original-witness.json",
+      "sha256": "25bcc257b4b25ddef41d1ee88c8453904fec8021c5e7b25ca02ecada3268624e"
+    }
+  ],
+  "pending": [
+    "Merge the embedded provider own original runtime observations and byte-exact evidence",
+    "Run actual native UI acceptance; no prior runtime, stress or SDK qualification claimed"
+  ],
+  "retainedEvidenceFileCount": 22,
+  "sealedPartialManifest": {
+    "bytes": 73525,
+    "relativePath": "partial-original-provider-cases-extended-native.json",
+    "sha256": "16dd91e196e44a39420978b580c0e375ec14a51acc6966c1ced385aad4f0824d"
+  },
+  "sourceDraftSHA256": "3ba09fa2967dd68e1c44756d91073ab2d5e16674a066839927c8621d5627cbfb"
+}
