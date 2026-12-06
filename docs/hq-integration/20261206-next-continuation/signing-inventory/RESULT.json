@@ -1,0 +1,243 @@
+{
+  "observation_only": true,
+  "cms_content_signature_checked": true,
+  "certificate_chain_or_current_revocation_not_validated": true,
+  "profiles": [
+    {
+      "file": "/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/1179f3fe-efaa-4bbc-ae0a-9139b14ced25.mobileprovision",
+      "sha256": "4df4e44a5bca6cb92b64fe262694ff263954190aa66f2052f89be770761d82f6",
+      "uuid": "1179f3fe-efaa-4bbc-ae0a-9139b14ced25",
+      "name": "ChavrusaText_App_Store",
+      "application_identifier": "NA6HPWARQ2.com.davidpovarsky.chavrusatext",
+      "team": [
+        "NA6HPWARQ2"
+      ],
+      "expiration": "2027-09-07 07:25:00",
+      "creation": "2026-09-07 18:20:59",
+      "get_task_allow": false,
+      "app_groups": [
+        "group.com.davidpovarsky.itorah",
+        "group.com.davidpovarsky.chavrusatext"
+      ],
+      "cloud_containers": [],
+      "platform": [
+        "iOS",
+        "xrOS",
+        "visionOS"
+      ],
+      "all_devices": false,
+      "provisioned_device_count": 0
+    },
+    {
+      "file": "/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/004aecc9-e4d7-4eb3-a95a-102fa94cd909.mobileprovision",
+      "sha256": "f583f9cbf89553cf99a7f9bcb9e96470b032bd06d37048ae6dc7acec13879843",
+      "uuid": "004aecc9-e4d7-4eb3-a95a-102fa94cd909",
+      "name": "Maktabah iOS SystemIntents App Store Groups 20261203",
+      "application_identifier": "NA6HPWARQ2.com.davidpovarsky.chavrusatext.SystemIntents",
+      "team": [
+        "NA6HPWARQ2"
+      ],
+      "expiration": "2027-09-07 07:25:00",
+      "creation": "2026-12-03 15:28:31",
+      "get_task_allow": false,
+      "app_groups": [
+        "group.com.itorah.shared",
+        "group.com.davidpovarsky.itorah",
+        "group.com.davidpovarsky.chavrusatext"
+      ],
+      "cloud_containers": [],
+      "platform": [
+        "iOS",
+        "xrOS",
+        "visionOS"
+      ],
+      "all_devices": false,
+      "provisioned_device_count": 0
+    },
+    {
+      "file": "/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/b8a435ad-bff8-4a9d-b43f-e96a0905d690.mobileprovision",
+      "sha256": "14276755b10f8ee2e27cfcb9ad47bd525e68c752dcdcf93de5e567706c9471f6",
+      "uuid": "b8a435ad-bff8-4a9d-b43f-e96a0905d690",
+      "name": "iTorah Integration App Store Otzaria Main 20261126 bd8bb2d3",
+      "application_identifier": "NA6HPWARQ2.com.davidpovarsky.chavrusatext",
+      "team": [
+        "NA6HPWARQ2"
+      ],
+      "expiration": "2027-09-07 07:25:00",
+      "creation": "2026-11-25 22:37:28",
+      "get_task_allow": false,
+      "app_groups": [
+        "group.com.davidpovarsky.itorah",
+        "group.com.davidpovarsky.chavrusatext",
+        "group.com.itorah.shared"
+      ],
+      "cloud_containers": [
+        "iCloud.com.davidpovarsky.chavrusatext"
+      ],
+      "platform": [
+        "iOS",
+        "xrOS",
+        "visionOS"
+      ],
+      "all_devices": false,
+      "provisioned_device_count": 0
+    },
+    {
+      "file": "/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/e6ae4a65-9f19-4411-8760-0bedae689df3.mobileprovision",
+      "sha256": "d587d7081a752ab28859c1ecb37a142aca1322f8d9f64b5f58f1817b95e5dbc8",
+      "uuid": "e6ae4a65-9f19-4411-8760-0bedae689df3",
+      "name": "Maktabah iOS SpotlightPreview App Store Groups 20261203",
+      "application_identifier": "NA6HPWARQ2.com.davidpovarsky.chavrusatext.SpotlightPreview",
+      "team": [
+        "NA6HPWARQ2"
+      ],
+      "expiration": "2027-09-07 07:25:00",
+      "creation": "2026-12-03 15:28:28",
+      "get_task_allow": false,
+      "app_groups": [
+        "group.com.itorah.shared",
+        "group.com.davidpovarsky.itorah",
+        "group.com.davidpovarsky.chavrusatext"
+      ],
+      "cloud_containers": [],
+      "platform": [
+        "iOS",
+        "xrOS",
+        "visionOS"
+      ],
+      "all_devices": false,
+      "provisioned_device_count": 0
+    },
+    {
+      "file": "/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/e21aa14f-0d07-4400-a2d3-4ab817ac1faf.mobileprovision",
+      "sha256": "e7fbe9d56ee519d6ef839342bc22fe3e1eec1dbd94907d74ef4a58e614469c70",
+      "uuid": "e21aa14f-0d07-4400-a2d3-4ab817ac1faf",
+      "name": "Maktabah iOS Action App Store Groups 20261203",
+      "application_identifier": "NA6HPWARQ2.com.davidpovarsky.chavrusatext.Action",
+      "team": [
+        "NA6HPWARQ2"
+      ],
+      "expiration": "2027-09-07 07:25:00",
+      "creation": "2026-12-03 15:24:34",
+      "get_task_allow": false,
+      "app_groups": [
+        "group.com.davidpovarsky.itorah",
+        "group.com.davidpovarsky.chavrusatext",
+        "group.com.itorah.shared"
+      ],
+      "cloud_containers": [],
+      "platform": [
+        "iOS",
+        "xrOS",
+        "visionOS"
+      ],
+      "all_devices": false,
+      "provisioned_device_count": 0
+    },
+    {
+      "file": "/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/87eac224-5fdd-4b7d-8b4d-8e44cd39fbcf.mobileprovision",
+      "sha256": "ac0f57593e65f9db6855269ea8665a7a3583955f601bec6fa705c18cee8a862c",
+      "uuid": "87eac224-5fdd-4b7d-8b4d-8e44cd39fbcf",
+      "name": "Maktabah iOS Share App Store Groups 20261203",
+      "application_identifier": "NA6HPWARQ2.com.davidpovarsky.chavrusatext.Share",
+      "team": [
+        "NA6HPWARQ2"
+      ],
+      "expiration": "2027-09-07 07:25:00",
+      "creation": "2026-12-03 15:28:25",
+      "get_task_allow": false,
+      "app_groups": [
+        "group.com.davidpovarsky.chavrusatext",
+        "group.com.itorah.shared",
+        "group.com.davidpovarsky.itorah"
+      ],
+      "cloud_containers": [],
+      "platform": [
+        "iOS",
+        "xrOS",
+        "visionOS"
+      ],
+      "all_devices": false,
+      "provisioned_device_count": 0
+    },
+    {
+      "file": "/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/4e665d33-3317-4924-85d5-7e786f6bbd07.mobileprovision",
+      "sha256": "ae8b531d912908973ba8212adf8e0dfad4c5c88c320fe4c9ae59804ffe2b2b7b",
+      "uuid": "4e665d33-3317-4924-85d5-7e786f6bbd07",
+      "name": "ChavrusaText App Store Associated Domains 20261126",
+      "application_identifier": "NA6HPWARQ2.com.davidpovarsky.chavrusatext",
+      "team": [
+        "NA6HPWARQ2"
+      ],
+      "expiration": "2027-09-07 07:25:00",
+      "creation": "2026-11-26 00:27:29",
+      "get_task_allow": false,
+      "app_groups": [
+        "group.com.davidpovarsky.itorah",
+        "group.com.davidpovarsky.chavrusatext",
+        "group.com.itorah.shared"
+      ],
+      "cloud_containers": [
+        "iCloud.com.davidpovarsky.chavrusatext"
+      ],
+      "platform": [
+        "iOS",
+        "xrOS",
+        "visionOS"
+      ],
+      "all_devices": false,
+      "provisioned_device_count": 0
+    },
+    {
+      "file": "/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/2a0464c8-9e4b-4f79-a1a0-1dff17fcded8.mobileprovision",
+      "sha256": "cdf962b4b41b0225788d0999afe97cd3991404313f105d9641b61ed8c27cb465",
+      "uuid": "2a0464c8-9e4b-4f79-a1a0-1dff17fcded8",
+      "name": "Otzaria Motion Lab Ad Hoc 20261202",
+      "application_identifier": "NA6HPWARQ2.com.itorah.otzaria.motiondemo",
+      "team": [
+        "NA6HPWARQ2"
+      ],
+      "expiration": "2027-09-07 07:25:00",
+      "creation": "2026-12-02 00:15:00",
+      "get_task_allow": false,
+      "app_groups": [],
+      "cloud_containers": [],
+      "platform": [
+        "iOS",
+        "xrOS",
+        "visionOS"
+      ],
+      "all_devices": false,
+      "provisioned_device_count": 1
+    },
+    {
+      "file": "/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/10798dc8-7501-4d09-b3d6-fe8876c6f08d.mobileprovision",
+      "sha256": "70d804f3d1d7ed613d8d3076d304f7920e31546c3972dcdc97206aa9fa05a874",
+      "uuid": "10798dc8-7501-4d09-b3d6-fe8876c6f08d",
+      "name": "MiniApps owner readback otzaria 45303145908",
+      "application_identifier": "NA6HPWARQ2.com.davidpovarsky.chavrusatext",
+      "team": [
+        "NA6HPWARQ2"
+      ],
+      "expiration": "2027-09-07 07:25:00",
+      "creation": "2026-11-24 01:34:24",
+      "get_task_allow": false,
+      "app_groups": [
+        "group.com.davidpovarsky.itorah",
+        "group.com.davidpovarsky.chavrusatext"
+      ],
+      "cloud_containers": [
+        "iCloud.com.davidpovarsky.chavrusatext"
+      ],
+      "platform": [
+        "iOS",
+        "xrOS",
+        "visionOS"
+      ],
+      "all_devices": false,
+      "provisioned_device_count": 0
+    }
+  ],
+  "decode_errors": [],
+  "no_keychain_or_profile_modified": true
+}

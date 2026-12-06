@@ -1,0 +1,34 @@
+{
+  "README.md": {
+    "bytes": 4144,
+    "sha256": "54bc57048bc404b80211348c1fe7e493eb135aa60335dbfe6f221b5bbc237ae6"
+  },
+  "cache-donors/MATCHED.json.gz": {
+    "bytes": 1553097,
+    "sha256": "5849e6b4dc235a68951a0f12f44cb9c37353d813eb1612f3fc16df4ac0140ec1"
+  },
+  "cache-donors/MISSING.json.gz": {
+    "bytes": 1920633,
+    "sha256": "068d851a6ab44d01223bce35e8dea8ec8e74cacd24c7da566578bfef750784b8"
+  },
+  "cache-donors/RESULT.json": {
+    "bytes": 3903,
+    "sha256": "ceb61d23297c3620aaf5cffc8f5d1d428121bdf9b458e4a95fc1dbf30871687b"
+  },
+  "integration01/COMMANDS.json": {
+    "bytes": 71653,
+    "sha256": "7438148c23c9d0b9381187265990c35f2967f638556a26d7b49cec29f72a7391"
+  },
+  "integration02/COMMANDS.json": {
+    "bytes": 47055,
+    "sha256": "233138957fd58babcd7937ea5f5b36270bb3835d05514808b1659ddb2355ca9a"
+  },
+  "integration02/RESULT.json": {
+    "bytes": 684,
+    "sha256": "8d3311a4da502dcc1513f95fb59b0bfd11ee6a5bd487cf450b1514fc4046244f"
+  },
+  "signing-inventory/RESULT.json": {
+    "bytes": 8464,
+    "sha256": "cc18281b6451f3a79fcc634cddabbb636dfbafba13afd3e2f571645062e22722"
+  }
+}

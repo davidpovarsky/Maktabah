@@ -1,0 +1,25 @@
+{
+  "head": "fff901cdaf29b474d30be8d1801a3ff91ebd786e",
+  "branch": "otz/continuation-next-e4c21e0a",
+  "production_delta_from_04ec": "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift",
+  "refs": [
+    [
+      "otz/resume-native-e4c21e0a",
+      "04ec272b5d80e7edd294b232560a0532311feaaf"
+    ],
+    [
+      "otz/reader-study-v40-e4c21e0a",
+      "ca2ed2d0116cfcfb0649abfc18f7b06adc90f27c"
+    ],
+    [
+      "otz/full-v40-reader-recovery-e4c21e0a",
+      "5197ea40f3708a6d0daa68565f908cf8abec3cfa"
+    ],
+    [
+      "otz/resume-native-evidence-e4c21e0a",
+      "2a205ae51ff8458be23c9ab48d15d5522d2a4777"
+    ]
+  ],
+  "published": false,
+  "app_consumer_untouched": true
+}
