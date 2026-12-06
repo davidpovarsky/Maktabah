@@ -101,14 +101,14 @@ struct LibraryStudyLinkedTexts: View {
         let repository = model.repository
         await withTaskGroup(of: Hydration.self) { group in
             var iterator = links.makeIterator()
-            func submit(_ link: LibraryStudyLink) {
+            func submit(_ link: LibraryStudyLink, into group: inout TaskGroup<Hydration>) {
                 group.addTask { @MainActor in
                     do { return .loaded(link.id, try await repository.text(for: link)) }
                     catch is CancellationError { return .cancelled }
                     catch { return .failed(link.id, error.localizedDescription) }
                 }
             }
-            for _ in 0..<min(3, links.count) { if let link = iterator.next() { submit(link) } }
+            for _ in 0..<min(3, links.count) { if let link = iterator.next() { submit(link, into: &group) } }
             while let result = await group.next() {
                 guard !Task.isCancelled, request == expected, model.isCurrent(reader) else {
                     group.cancelAll(); return
@@ -118,7 +118,7 @@ struct LibraryStudyLinkedTexts: View {
                 case .failed(let id, let error): failures[id] = error
                 case .cancelled: break
                 }
-                if let next = iterator.next() { submit(next) }
+                if let next = iterator.next() { submit(next, into: &group) }
             }
         }
     }
