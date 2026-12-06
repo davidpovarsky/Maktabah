@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+    "-B",
+    "/Users/m1/builds/otz-reader-study-e4c21e0a/source/Tests/HQ/study-layout/study_shared_hydration_checks.py",
+    "--output",
+    "/Users/m1/builds/otz-reader-study-e4c21e0a/baseline02",
+    "--source-ref",
+    "08452d5555c32108d2fe3a38910d0d52f61931d7"
+  ],
+  "cwd": "/Users/m1/builds/otz-reader-study-e4c21e0a/source",
+  "developer_dir": "/Applications/Xcode.app/Contents/Developer"
+}

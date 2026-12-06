@@ -1,0 +1,1079 @@
+{
+  "schema": "otzaria.study-shared-hydration/1",
+  "started": "2026-12-06T15:23:27.167768+00:00",
+  "head": "08452d5555c32108d2fe3a38910d0d52f61931d7",
+  "source_ref": null,
+  "production_inputs": {
+    "Source/LibraryBackend/LibraryBackendModels.swift": {
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "bytes": 32419,
+      "compiled_copy": "/Users/m1/builds/otz-reader-study-e4c21e0a/candidate01/inputs/LibraryBackendModels.swift"
+    },
+    "Source/LibraryBackend/LibraryBackendProtocols.swift": {
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d",
+      "bytes": 9146,
+      "compiled_copy": "/Users/m1/builds/otz-reader-study-e4c21e0a/candidate01/inputs/LibraryBackendProtocols.swift"
+    },
+    "Source/Sefaria/Domain/SefariaModels.swift": {
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e",
+      "bytes": 15510,
+      "compiled_copy": "/Users/m1/builds/otz-reader-study-e4c21e0a/candidate01/inputs/SefariaModels.swift"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift": {
+      "sha256": "235520d7d9d2e9926055f1bb550e87f21a68237c2fdaf28c19cd5cc2f9487d1a",
+      "bytes": 11729,
+      "compiled_copy": "/Users/m1/builds/otz-reader-study-e4c21e0a/candidate01/inputs/LibraryStudyModels.swift"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift": {
+      "sha256": "800c9b6acd26eeb07b602b62d009ec48355da0725c7fb5b153e0900bbbbc3848",
+      "bytes": 12693,
+      "compiled_copy": "/Users/m1/builds/otz-reader-study-e4c21e0a/candidate01/inputs/LibraryStudyRepository.swift"
+    }
+  },
+  "driver_sha256": "34e8fc3f6c4af403a4568bb3a01180c1760286a861812215acdcd5529c712717",
+  "product_source_rewrites": 0,
+  "app_runtime_executed": false,
+  "provider_runtime_executed": false,
+  "physical_device_executed": false,
+  "compiler": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "developer_dir": "/Applications/Xcode.app/Contents/Developer",
+  "compiles": [
+    {
+      "label": "hydration",
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "macosx",
+        "swiftc",
+        "-swift-version",
+        "6",
+        "-parse-as-library",
+        "-Xfrontend",
+        "-strict-concurrency=complete",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-reader-study-e4c21e0a/candidate01/module-cache",
+        "/Users/m1/builds/otz-reader-study-e4c21e0a/candidate01/inputs/LibraryBackendModels.swift",
+        "/Users/m1/builds/otz-reader-study-e4c21e0a/candidate01/inputs/LibraryBackendProtocols.swift",
+        "/Users/m1/builds/otz-reader-study-e4c21e0a/candidate01/inputs/SefariaModels.swift",
+        "/Users/m1/builds/otz-reader-study-e4c21e0a/candidate01/inputs/LibraryStudyModels.swift",
+        "/Users/m1/builds/otz-reader-study-e4c21e0a/candidate01/inputs/LibraryStudyRepository.swift",
+        "/Users/m1/builds/otz-reader-study-e4c21e0a/candidate01/inputs/StudySharedHydrationChecks.swift",
+        "-o",
+        "/Users/m1/builds/otz-reader-study-e4c21e0a/candidate01/hydration"
+      ],
+      "exit": 0,
+      "seconds": 4.871263,
+      "fixture_sha256": "69113da1b00b1a10c86ae7bce6a0f0d2881ec79c313edffd8af4ac23cd3bab47",
+      "fixture": "StudySharedHydrationChecks.swift",
+      "cases": [
+        "same_target_coalesces",
+        "different_links_share_target",
+        "version_backend_isolation",
+        "cancel_one_waiter",
+        "cancel_all_retry",
+        "resource_change_rejects",
+        "explicit_invalidation_rejects",
+        "shared_failure_retry",
+        "bounded_distinct_targets",
+        "queued_cancel_never_loads",
+        "noncooperative_cancel_keeps_slots",
+        "cancelled_before_entry"
+      ]
+    },
+    {
+      "label": "retained-text-cancellation",
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "macosx",
+        "swiftc",
+        "-swift-version",
+        "6",
+        "-parse-as-library",
+        "-Xfrontend",
+        "-strict-concurrency=complete",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-reader-study-e4c21e0a/candidate01/module-cache",
+        "/Users/m1/builds/otz-reader-study-e4c21e0a/candidate01/inputs/LibraryBackendModels.swift",
+        "/Users/m1/builds/otz-reader-study-e4c21e0a/candidate01/inputs/LibraryBackendProtocols.swift",
+        "/Users/m1/builds/otz-reader-study-e4c21e0a/candidate01/inputs/SefariaModels.swift",
+        "/Users/m1/builds/otz-reader-study-e4c21e0a/candidate01/inputs/LibraryStudyModels.swift",
+        "/Users/m1/builds/otz-reader-study-e4c21e0a/candidate01/inputs/LibraryStudyRepository.swift",
+        "/Users/m1/builds/otz-reader-study-e4c21e0a/candidate01/inputs/StudyRepositoryCancellationChecks.swift",
+        "-o",
+        "/Users/m1/builds/otz-reader-study-e4c21e0a/candidate01/retained-text-cancellation"
+      ],
+      "exit": 0,
+      "seconds": 2.786789,
+      "fixture_sha256": "f0ed6ec61efd2419d04ea1bba24fe2e1305d8882088a5eee7cd1ed8eeb87b75a",
+      "fixture": "StudyRepositoryCancellationChecks.swift",
+      "cases": [
+        "text_cold_cancel_validation",
+        "text_cached_cancel_validation",
+        "text_cold_valid_validation",
+        "text_cached_valid_validation",
+        "text_cold_resource_replaced",
+        "text_cached_invalidated",
+        "text_cancelled_before_entry"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "case": "same_target_coalesces",
+      "exit": 0,
+      "seconds": 0.225001,
+      "body": {
+        "app_runtime_executed": false,
+        "assertions": 5,
+        "case": "same_target_coalesces",
+        "checks": [
+          {
+            "name": "one original loader for simultaneous equal target/version",
+            "observed": "1",
+            "pass": true
+          },
+          {
+            "name": "both consumers receive identical original segments",
+            "observed": "",
+            "pass": true
+          },
+          {
+            "name": "accepted value enters original bounded cache",
+            "observed": "",
+            "pass": true
+          },
+          {
+            "name": "every caller reaches a terminal outcome",
+            "observed": "3/3",
+            "pass": true
+          },
+          {
+            "name": "every native continuation is closed",
+            "observed": "0/0",
+            "pass": true
+          }
+        ],
+        "loader_calls": 1,
+        "maximum_native_active": 1,
+        "provider_runtime_executed": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "case": "different_links_share_target",
+      "exit": 0,
+      "seconds": 0.030086,
+      "body": {
+        "app_runtime_executed": false,
+        "assertions": 5,
+        "case": "different_links_share_target",
+        "checks": [
+          {
+            "name": "one original loader for simultaneous equal target/version",
+            "observed": "1",
+            "pass": true
+          },
+          {
+            "name": "both consumers receive identical original segments",
+            "observed": "",
+            "pass": true
+          },
+          {
+            "name": "accepted value enters original bounded cache",
+            "observed": "",
+            "pass": true
+          },
+          {
+            "name": "every caller reaches a terminal outcome",
+            "observed": "3/3",
+            "pass": true
+          },
+          {
+            "name": "every native continuation is closed",
+            "observed": "0/0",
+            "pass": true
+          }
+        ],
+        "loader_calls": 1,
+        "maximum_native_active": 1,
+        "provider_runtime_executed": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "case": "version_backend_isolation",
+      "exit": 0,
+      "seconds": 0.021314,
+      "body": {
+        "app_runtime_executed": false,
+        "assertions": 5,
+        "case": "version_backend_isolation",
+        "checks": [
+          {
+            "name": "distinct versions and backends retain separate original loads",
+            "observed": "3",
+            "pass": true
+          },
+          {
+            "name": "all three exact values remain separate",
+            "observed": "",
+            "pass": true
+          },
+          {
+            "name": "version-specific cached values are retained",
+            "observed": "",
+            "pass": true
+          },
+          {
+            "name": "every caller reaches a terminal outcome",
+            "observed": "5/5",
+            "pass": true
+          },
+          {
+            "name": "every native continuation is closed",
+            "observed": "0/0",
+            "pass": true
+          }
+        ],
+        "loader_calls": 3,
+        "maximum_native_active": 3,
+        "provider_runtime_executed": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "case": "cancel_one_waiter",
+      "exit": 0,
+      "seconds": 0.018134,
+      "body": {
+        "app_runtime_executed": false,
+        "assertions": 6,
+        "case": "cancel_one_waiter",
+        "checks": [
+          {
+            "name": "cancelled consumer returns before native callback",
+            "observed": "",
+            "pass": true
+          },
+          {
+            "name": "remaining consumer keeps native request alive",
+            "observed": "[]",
+            "pass": true
+          },
+          {
+            "name": "remaining consumer succeeds",
+            "observed": "",
+            "pass": true
+          },
+          {
+            "name": "one shared native loader",
+            "observed": "1",
+            "pass": true
+          },
+          {
+            "name": "every caller reaches a terminal outcome",
+            "observed": "2/2",
+            "pass": true
+          },
+          {
+            "name": "every native continuation is closed",
+            "observed": "0/0",
+            "pass": true
+          }
+        ],
+        "loader_calls": 1,
+        "maximum_native_active": 1,
+        "provider_runtime_executed": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "case": "cancel_all_retry",
+      "exit": 0,
+      "seconds": 0.023127,
+      "body": {
+        "app_runtime_executed": false,
+        "assertions": 6,
+        "case": "cancel_all_retry",
+        "checks": [
+          {
+            "name": "both cancelled consumers return promptly",
+            "observed": "",
+            "pass": true
+          },
+          {
+            "name": "last consumer cancels the single original loader",
+            "observed": "[1]/1",
+            "pass": true
+          },
+          {
+            "name": "abandoned value never seeds cache",
+            "observed": "",
+            "pass": true
+          },
+          {
+            "name": "live retry succeeds",
+            "observed": "",
+            "pass": true
+          },
+          {
+            "name": "every caller reaches a terminal outcome",
+            "observed": "3/3",
+            "pass": true
+          },
+          {
+            "name": "every native continuation is closed",
+            "observed": "0/0",
+            "pass": true
+          }
+        ],
+        "loader_calls": 2,
+        "maximum_native_active": 1,
+        "provider_runtime_executed": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "case": "resource_change_rejects",
+      "exit": 0,
+      "seconds": 0.021517,
+      "body": {
+        "app_runtime_executed": false,
+        "assertions": 5,
+        "case": "resource_change_rejects",
+        "checks": [
+          {
+            "name": "both consumers retain original stale-request semantics",
+            "observed": "",
+            "pass": true
+          },
+          {
+            "name": "invalidated value cannot populate cache",
+            "observed": "",
+            "pass": true
+          },
+          {
+            "name": "fresh resource can reload successfully",
+            "observed": "",
+            "pass": true
+          },
+          {
+            "name": "every caller reaches a terminal outcome",
+            "observed": "3/3",
+            "pass": true
+          },
+          {
+            "name": "every native continuation is closed",
+            "observed": "0/0",
+            "pass": true
+          }
+        ],
+        "loader_calls": 2,
+        "maximum_native_active": 1,
+        "provider_runtime_executed": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "case": "explicit_invalidation_rejects",
+      "exit": 0,
+      "seconds": 0.021501,
+      "body": {
+        "app_runtime_executed": false,
+        "assertions": 5,
+        "case": "explicit_invalidation_rejects",
+        "checks": [
+          {
+            "name": "both consumers retain original stale-request semantics",
+            "observed": "",
+            "pass": true
+          },
+          {
+            "name": "invalidated value cannot populate cache",
+            "observed": "",
+            "pass": true
+          },
+          {
+            "name": "fresh resource can reload successfully",
+            "observed": "",
+            "pass": true
+          },
+          {
+            "name": "every caller reaches a terminal outcome",
+            "observed": "3/3",
+            "pass": true
+          },
+          {
+            "name": "every native continuation is closed",
+            "observed": "0/0",
+            "pass": true
+          }
+        ],
+        "loader_calls": 2,
+        "maximum_native_active": 1,
+        "provider_runtime_executed": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "case": "shared_failure_retry",
+      "exit": 0,
+      "seconds": 0.021756,
+      "body": {
+        "app_runtime_executed": false,
+        "assertions": 6,
+        "case": "shared_failure_retry",
+        "checks": [
+          {
+            "name": "failed load is shared, not duplicated",
+            "observed": "1",
+            "pass": true
+          },
+          {
+            "name": "both consumers receive the original failure",
+            "observed": "",
+            "pass": true
+          },
+          {
+            "name": "failure is not cached",
+            "observed": "",
+            "pass": true
+          },
+          {
+            "name": "retry succeeds",
+            "observed": "",
+            "pass": true
+          },
+          {
+            "name": "every caller reaches a terminal outcome",
+            "observed": "3/3",
+            "pass": true
+          },
+          {
+            "name": "every native continuation is closed",
+            "observed": "0/0",
+            "pass": true
+          }
+        ],
+        "loader_calls": 2,
+        "maximum_native_active": 1,
+        "provider_runtime_executed": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "case": "bounded_distinct_targets",
+      "exit": 0,
+      "seconds": 0.027745,
+      "body": {
+        "app_runtime_executed": false,
+        "assertions": 5,
+        "case": "bounded_distinct_targets",
+        "checks": [
+          {
+            "name": "only three original loads enter before any finish",
+            "observed": "3",
+            "pass": true
+          },
+          {
+            "name": "all twelve requested targets are delivered once",
+            "observed": "",
+            "pass": true
+          },
+          {
+            "name": "repository-wide physical concurrency stays at three",
+            "observed": "3",
+            "pass": true
+          },
+          {
+            "name": "every caller reaches a terminal outcome",
+            "observed": "12/12",
+            "pass": true
+          },
+          {
+            "name": "every native continuation is closed",
+            "observed": "0/0",
+            "pass": true
+          }
+        ],
+        "loader_calls": 12,
+        "maximum_native_active": 3,
+        "provider_runtime_executed": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "case": "queued_cancel_never_loads",
+      "exit": 0,
+      "seconds": 0.021205,
+      "body": {
+        "app_runtime_executed": false,
+        "assertions": 5,
+        "case": "queued_cancel_never_loads",
+        "checks": [
+          {
+            "name": "queued consumer cancellation returns promptly",
+            "observed": "",
+            "pass": true
+          },
+          {
+            "name": "cancelled queued request never calls native loader",
+            "observed": "3",
+            "pass": true
+          },
+          {
+            "name": "active consumers remain valid",
+            "observed": "",
+            "pass": true
+          },
+          {
+            "name": "every caller reaches a terminal outcome",
+            "observed": "4/4",
+            "pass": true
+          },
+          {
+            "name": "every native continuation is closed",
+            "observed": "0/0",
+            "pass": true
+          }
+        ],
+        "loader_calls": 3,
+        "maximum_native_active": 3,
+        "provider_runtime_executed": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "case": "noncooperative_cancel_keeps_slots",
+      "exit": 0,
+      "seconds": 0.020224,
+      "body": {
+        "app_runtime_executed": false,
+        "assertions": 6,
+        "case": "noncooperative_cancel_keeps_slots",
+        "checks": [
+          {
+            "name": "cancellation does not free a native slot before actual return",
+            "observed": "3/3",
+            "pass": true
+          },
+          {
+            "name": "new requests start after native owners finish",
+            "observed": "",
+            "pass": true
+          },
+          {
+            "name": "no oversubscription from late cancelled callbacks",
+            "observed": "3",
+            "pass": true
+          },
+          {
+            "name": "old consumers stay cancelled",
+            "observed": "",
+            "pass": true
+          },
+          {
+            "name": "every caller reaches a terminal outcome",
+            "observed": "6/6",
+            "pass": true
+          },
+          {
+            "name": "every native continuation is closed",
+            "observed": "0/0",
+            "pass": true
+          }
+        ],
+        "loader_calls": 6,
+        "maximum_native_active": 3,
+        "provider_runtime_executed": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "case": "cancelled_before_entry",
+      "exit": 0,
+      "seconds": 0.013093,
+      "body": {
+        "app_runtime_executed": false,
+        "assertions": 3,
+        "case": "cancelled_before_entry",
+        "checks": [
+          {
+            "name": "pre-cancelled caller is rejected without loading",
+            "observed": "",
+            "pass": true
+          },
+          {
+            "name": "every caller reaches a terminal outcome",
+            "observed": "1/1",
+            "pass": true
+          },
+          {
+            "name": "every native continuation is closed",
+            "observed": "0/0",
+            "pass": true
+          }
+        ],
+        "loader_calls": 0,
+        "maximum_native_active": 0,
+        "provider_runtime_executed": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "case": "text_cold_cancel_validation",
+      "exit": 0,
+      "seconds": 0.209696,
+      "body": {
+        "app_runtime_executed": false,
+        "assertions": 6,
+        "boundaries": [
+          "original initializer generation callback",
+          "explicit graph/text loader values"
+        ],
+        "case": "text_cold_cancel_validation",
+        "checks": [
+          {
+            "expected": "cancelled",
+            "name": "result respects caller lifetime and original resource/epoch guards",
+            "observed": "cancelled",
+            "pass": true
+          },
+          {
+            "expected": "1",
+            "name": "only original expected loader ran before completion",
+            "observed": "1",
+            "pass": true
+          },
+          {
+            "expected": "returned",
+            "name": "subsequent live request returns original value",
+            "observed": "returned",
+            "pass": true
+          },
+          {
+            "expected": "2",
+            "name": "cancelled miss cannot seed cache; valid cached value is preserved",
+            "observed": "2",
+            "pass": true
+          },
+          {
+            "expected": "returned/2",
+            "name": "restored value is reusable without duplicate loading",
+            "observed": "returned/2",
+            "pass": true
+          },
+          {
+            "expected": "false",
+            "name": "all deterministic continuations are closed",
+            "observed": "false",
+            "pass": true
+          }
+        ],
+        "graph_loader_calls": 0,
+        "performance_acceptance": false,
+        "provider_runtime_executed": false,
+        "resource_probe_calls": 6,
+        "status": "PASS",
+        "text_loader_calls": 2
+      }
+    },
+    {
+      "case": "text_cached_cancel_validation",
+      "exit": 0,
+      "seconds": 0.021313,
+      "body": {
+        "app_runtime_executed": false,
+        "assertions": 8,
+        "boundaries": [
+          "original initializer generation callback",
+          "explicit graph/text loader values"
+        ],
+        "case": "text_cached_cancel_validation",
+        "checks": [
+          {
+            "expected": "returned",
+            "name": "original warmup returns exact graph/text",
+            "observed": "returned",
+            "pass": true
+          },
+          {
+            "expected": "1",
+            "name": "original warmup invokes one loader",
+            "observed": "1",
+            "pass": true
+          },
+          {
+            "expected": "cancelled",
+            "name": "result respects caller lifetime and original resource/epoch guards",
+            "observed": "cancelled",
+            "pass": true
+          },
+          {
+            "expected": "1",
+            "name": "only original expected loader ran before completion",
+            "observed": "1",
+            "pass": true
+          },
+          {
+            "expected": "returned",
+            "name": "subsequent live request returns original value",
+            "observed": "returned",
+            "pass": true
+          },
+          {
+            "expected": "1",
+            "name": "cancelled miss cannot seed cache; valid cached value is preserved",
+            "observed": "1",
+            "pass": true
+          },
+          {
+            "expected": "returned/1",
+            "name": "restored value is reusable without duplicate loading",
+            "observed": "returned/1",
+            "pass": true
+          },
+          {
+            "expected": "false",
+            "name": "all deterministic continuations are closed",
+            "observed": "false",
+            "pass": true
+          }
+        ],
+        "graph_loader_calls": 0,
+        "performance_acceptance": false,
+        "provider_runtime_executed": false,
+        "resource_probe_calls": 8,
+        "status": "PASS",
+        "text_loader_calls": 1
+      }
+    },
+    {
+      "case": "text_cold_valid_validation",
+      "exit": 0,
+      "seconds": 0.014777,
+      "body": {
+        "app_runtime_executed": false,
+        "assertions": 6,
+        "boundaries": [
+          "original initializer generation callback",
+          "explicit graph/text loader values"
+        ],
+        "case": "text_cold_valid_validation",
+        "checks": [
+          {
+            "expected": "returned",
+            "name": "result respects caller lifetime and original resource/epoch guards",
+            "observed": "returned",
+            "pass": true
+          },
+          {
+            "expected": "1",
+            "name": "only original expected loader ran before completion",
+            "observed": "1",
+            "pass": true
+          },
+          {
+            "expected": "returned",
+            "name": "subsequent live request returns original value",
+            "observed": "returned",
+            "pass": true
+          },
+          {
+            "expected": "1",
+            "name": "cancelled miss cannot seed cache; valid cached value is preserved",
+            "observed": "1",
+            "pass": true
+          },
+          {
+            "expected": "returned/1",
+            "name": "restored value is reusable without duplicate loading",
+            "observed": "returned/1",
+            "pass": true
+          },
+          {
+            "expected": "false",
+            "name": "all deterministic continuations are closed",
+            "observed": "false",
+            "pass": true
+          }
+        ],
+        "graph_loader_calls": 0,
+        "performance_acceptance": false,
+        "provider_runtime_executed": false,
+        "resource_probe_calls": 6,
+        "status": "PASS",
+        "text_loader_calls": 1
+      }
+    },
+    {
+      "case": "text_cached_valid_validation",
+      "exit": 0,
+      "seconds": 0.01313,
+      "body": {
+        "app_runtime_executed": false,
+        "assertions": 8,
+        "boundaries": [
+          "original initializer generation callback",
+          "explicit graph/text loader values"
+        ],
+        "case": "text_cached_valid_validation",
+        "checks": [
+          {
+            "expected": "returned",
+            "name": "original warmup returns exact graph/text",
+            "observed": "returned",
+            "pass": true
+          },
+          {
+            "expected": "1",
+            "name": "original warmup invokes one loader",
+            "observed": "1",
+            "pass": true
+          },
+          {
+            "expected": "returned",
+            "name": "result respects caller lifetime and original resource/epoch guards",
+            "observed": "returned",
+            "pass": true
+          },
+          {
+            "expected": "1",
+            "name": "only original expected loader ran before completion",
+            "observed": "1",
+            "pass": true
+          },
+          {
+            "expected": "returned",
+            "name": "subsequent live request returns original value",
+            "observed": "returned",
+            "pass": true
+          },
+          {
+            "expected": "1",
+            "name": "cancelled miss cannot seed cache; valid cached value is preserved",
+            "observed": "1",
+            "pass": true
+          },
+          {
+            "expected": "returned/1",
+            "name": "restored value is reusable without duplicate loading",
+            "observed": "returned/1",
+            "pass": true
+          },
+          {
+            "expected": "false",
+            "name": "all deterministic continuations are closed",
+            "observed": "false",
+            "pass": true
+          }
+        ],
+        "graph_loader_calls": 0,
+        "performance_acceptance": false,
+        "provider_runtime_executed": false,
+        "resource_probe_calls": 8,
+        "status": "PASS",
+        "text_loader_calls": 1
+      }
+    },
+    {
+      "case": "text_cold_resource_replaced",
+      "exit": 0,
+      "seconds": 0.01126,
+      "body": {
+        "app_runtime_executed": false,
+        "assertions": 6,
+        "boundaries": [
+          "original initializer generation callback",
+          "explicit graph/text loader values"
+        ],
+        "case": "text_cold_resource_replaced",
+        "checks": [
+          {
+            "expected": "stale",
+            "name": "result respects caller lifetime and original resource/epoch guards",
+            "observed": "stale",
+            "pass": true
+          },
+          {
+            "expected": "1",
+            "name": "only original expected loader ran before completion",
+            "observed": "1",
+            "pass": true
+          },
+          {
+            "expected": "returned",
+            "name": "subsequent live request returns original value",
+            "observed": "returned",
+            "pass": true
+          },
+          {
+            "expected": "2",
+            "name": "cancelled miss cannot seed cache; valid cached value is preserved",
+            "observed": "2",
+            "pass": true
+          },
+          {
+            "expected": "returned/2",
+            "name": "restored value is reusable without duplicate loading",
+            "observed": "returned/2",
+            "pass": true
+          },
+          {
+            "expected": "false",
+            "name": "all deterministic continuations are closed",
+            "observed": "false",
+            "pass": true
+          }
+        ],
+        "graph_loader_calls": 0,
+        "performance_acceptance": false,
+        "provider_runtime_executed": false,
+        "resource_probe_calls": 6,
+        "status": "PASS",
+        "text_loader_calls": 2
+      }
+    },
+    {
+      "case": "text_cached_invalidated",
+      "exit": 0,
+      "seconds": 0.009579,
+      "body": {
+        "app_runtime_executed": false,
+        "assertions": 8,
+        "boundaries": [
+          "original initializer generation callback",
+          "explicit graph/text loader values"
+        ],
+        "case": "text_cached_invalidated",
+        "checks": [
+          {
+            "expected": "returned",
+            "name": "original warmup returns exact graph/text",
+            "observed": "returned",
+            "pass": true
+          },
+          {
+            "expected": "1",
+            "name": "original warmup invokes one loader",
+            "observed": "1",
+            "pass": true
+          },
+          {
+            "expected": "stale",
+            "name": "result respects caller lifetime and original resource/epoch guards",
+            "observed": "stale",
+            "pass": true
+          },
+          {
+            "expected": "1",
+            "name": "only original expected loader ran before completion",
+            "observed": "1",
+            "pass": true
+          },
+          {
+            "expected": "returned",
+            "name": "subsequent live request returns original value",
+            "observed": "returned",
+            "pass": true
+          },
+          {
+            "expected": "2",
+            "name": "cancelled miss cannot seed cache; valid cached value is preserved",
+            "observed": "2",
+            "pass": true
+          },
+          {
+            "expected": "returned/2",
+            "name": "restored value is reusable without duplicate loading",
+            "observed": "returned/2",
+            "pass": true
+          },
+          {
+            "expected": "false",
+            "name": "all deterministic continuations are closed",
+            "observed": "false",
+            "pass": true
+          }
+        ],
+        "graph_loader_calls": 0,
+        "performance_acceptance": false,
+        "provider_runtime_executed": false,
+        "resource_probe_calls": 8,
+        "status": "PASS",
+        "text_loader_calls": 2
+      }
+    },
+    {
+      "case": "text_cancelled_before_entry",
+      "exit": 0,
+      "seconds": 0.008661,
+      "body": {
+        "app_runtime_executed": false,
+        "assertions": 7,
+        "boundaries": [
+          "original initializer generation callback",
+          "explicit graph/text loader values"
+        ],
+        "case": "text_cancelled_before_entry",
+        "checks": [
+          {
+            "expected": "cancelled",
+            "name": "result respects caller lifetime and original resource/epoch guards",
+            "observed": "cancelled",
+            "pass": true
+          },
+          {
+            "expected": "0",
+            "name": "only original expected loader ran before completion",
+            "observed": "0",
+            "pass": true
+          },
+          {
+            "expected": "0",
+            "name": "cancelled entry never probes resources",
+            "observed": "0",
+            "pass": true
+          },
+          {
+            "expected": "returned",
+            "name": "subsequent live request returns original value",
+            "observed": "returned",
+            "pass": true
+          },
+          {
+            "expected": "1",
+            "name": "cancelled miss cannot seed cache; valid cached value is preserved",
+            "observed": "1",
+            "pass": true
+          },
+          {
+            "expected": "returned/1",
+            "name": "restored value is reusable without duplicate loading",
+            "observed": "returned/1",
+            "pass": true
+          },
+          {
+            "expected": "false",
+            "name": "all deterministic continuations are closed",
+            "observed": "false",
+            "pass": true
+          }
+        ],
+        "graph_loader_calls": 0,
+        "performance_acceptance": false,
+        "provider_runtime_executed": false,
+        "resource_probe_calls": 4,
+        "status": "PASS",
+        "text_loader_calls": 1
+      }
+    }
+  ],
+  "finished": "2026-12-06T15:23:35.716519+00:00",
+  "passed": 19,
+  "failed": 0,
+  "errors": 0,
+  "status": "PASS",
+  "inputs_unchanged_after": true
+}

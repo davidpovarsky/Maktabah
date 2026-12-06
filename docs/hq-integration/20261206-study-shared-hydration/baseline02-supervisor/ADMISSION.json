@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-06T15:22:34.134879+00:00",
+  "free_bytes": 94717517824,
+  "required_bytes": 10200547328,
+  "own_bytes": 536870912,
+  "peers": [
+    {
+      "workspace": "/Users/m1/builds/notebook-connection-icloud-20261206/source-native-receive-0605",
+      "job_key": "878b78a9c71f55c9494d64d2",
+      "estimate_incremental_bytes": 5368709120
+    }
+  ]
+}

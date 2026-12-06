@@ -14,6 +14,7 @@ final class LibraryStudyRepository {
     private var lastGeneration: UInt64?
     private var graphs = StudyCache<GraphKey, LibraryStudyGraph>(maximumEntries: 8, maximumCost: 2 * 1_024 * 1_024)
     private var texts = StudyCache<TextKey, [LibraryTextSegment]>(maximumEntries: 80, maximumCost: 4 * 1_024 * 1_024)
+    private let textRequests = StudyTextRequests<TextKey, [LibraryTextSegment]>(maximumConcurrent: 3)
 
     init(generation: @escaping @MainActor @Sendable () async -> UInt64,
          graphLoader: @escaping GraphLoader, textLoader: @escaping TextLoader) {
@@ -26,6 +27,7 @@ final class LibraryStudyRepository {
         epoch &+= 1
         graphs.removeAll()
         texts.removeAll()
+        textRequests.invalidate()
     }
 
     func graph(for section: LibraryTextSection, sourceVersion: LibraryTextVersionSelection? = nil) async throws -> LibraryStudyGraph {
@@ -58,7 +60,9 @@ final class LibraryStudyRepository {
             return cached
         }
         let loader = textLoader
-        let result = try await cancellable { try await loader(link, version) }
+        let lease = try await textRequests.acquire(for: key) { try await loader(link, version) }
+        defer { textRequests.release(lease) }
+        let result = lease.value
         try await validate(generation: generation, epoch: requestEpoch)
         guard !result.isEmpty else { throw LibraryBackendError.invalidResponse("Linked text has no matching segments") }
         guard result.allSatisfy({ $0.locator.backend == link.source.locator.backend && $0.locator.workKey == link.source.locator.workKey }) else {
@@ -97,7 +101,156 @@ final class LibraryStudyRepository {
         let anchors: [TextLocator]
         let sourceVersion: LibraryTextVersionSelection?
     }
-    private struct TextKey: Hashable { let targets: [TextLocator]; let version: LibraryTextVersionSelection? }
+    private struct TextKey: Hashable, Sendable { let targets: [TextLocator]; let version: LibraryTextVersionSelection? }
+}
+
+/// Coalesces visible-row loads within this reader, while keeping independent
+/// cancellation and one physical concurrency budget for the original provider.
+/// A completed value remains shared until every consumer has passed the
+/// repository's original source/epoch validation and released its lease.
+@MainActor
+private final class StudyTextRequests<Key: Hashable & Sendable, Value: Sendable> {
+    struct Lease: Sendable {
+        let key: Key
+        let requestID: UUID
+        let consumerID: UUID
+        let value: Value
+    }
+    private struct Request {
+        let id = UUID()
+        let operation: @MainActor @Sendable () async throws -> Value
+        var consumers: Set<UUID> = []
+        var waiters: [UUID: CheckedContinuation<Lease, Error>] = [:]
+        var task: Task<Void, Never>?
+        var value: Value?
+    }
+    private let maximumConcurrent: Int
+    private var requests: [Key: Request] = [:]
+    private var queue: [(key: Key, id: UUID)] = []
+    private var queueIndex = 0
+    /// Cancelled native callbacks retain their slot until actual completion.
+    private var running: Set<UUID> = []
+
+    init(maximumConcurrent: Int) { self.maximumConcurrent = max(1, maximumConcurrent) }
+
+    func acquire(for key: Key, operation: @escaping @MainActor @Sendable () async throws -> Value) async throws -> Lease {
+        try Task.checkCancellation()
+        let consumerID = UUID()
+        let lease: Lease
+        do {
+            lease = try await withTaskCancellationHandler {
+                try await withCheckedThrowingContinuation { continuation in
+                    guard !Task.isCancelled else {
+                        continuation.resume(throwing: CancellationError())
+                        return
+                    }
+                    var request: Request
+                    if let existing = requests[key] { request = existing }
+                    else {
+                        request = Request(operation: operation)
+                        queue.append((key, request.id))
+                    }
+                    request.consumers.insert(consumerID)
+                    if let value = request.value {
+                        requests[key] = request
+                        continuation.resume(returning: Lease(key: key, requestID: request.id,
+                            consumerID: consumerID, value: value))
+                    } else {
+                        request.waiters[consumerID] = continuation
+                        requests[key] = request
+                        startAvailable()
+                    }
+                }
+            } onCancel: {
+                Task { @MainActor [weak self] in self?.cancel(key: key, consumerID: consumerID) }
+            }
+        } catch {
+            try Task.checkCancellation()
+            throw error
+        }
+        // Completion and caller cancellation can race on the main actor.
+        // Never leave an already delivered, cancelled consumer holding a lease.
+        if Task.isCancelled {
+            release(lease)
+            throw CancellationError()
+        }
+        return lease
+    }
+
+    func release(_ lease: Lease) {
+        guard let request = requests[lease.key], request.id == lease.requestID else { return }
+        cancel(key: lease.key, consumerID: lease.consumerID)
+    }
+
+    func invalidate() {
+        let previous = requests
+        requests.removeAll()
+        queue.removeAll(keepingCapacity: true)
+        queueIndex = 0
+        for request in previous.values {
+            request.task?.cancel()
+            for waiter in request.waiters.values { waiter.resume(throwing: LibraryBackendError.staleRequest) }
+        }
+        // Running callbacks may ignore cancellation. Their completion owns the
+        // slot release; a fresh source cannot start extra physical loads early.
+    }
+
+    private func cancel(key: Key, consumerID: UUID) {
+        guard var request = requests[key], request.consumers.remove(consumerID) != nil else { return }
+        let waiter = request.waiters.removeValue(forKey: consumerID)
+        if request.consumers.isEmpty {
+            requests.removeValue(forKey: key)
+            request.task?.cancel()
+        } else {
+            requests[key] = request
+        }
+        waiter?.resume(throwing: CancellationError())
+        startAvailable()
+    }
+
+    private func startAvailable() {
+        while running.count < maximumConcurrent, queueIndex < queue.count {
+            let queued = queue[queueIndex]
+            queueIndex += 1
+            guard var request = requests[queued.key], request.id == queued.id,
+                  request.task == nil, request.value == nil else { continue }
+            let operation = request.operation
+            running.insert(request.id)
+            request.task = Task { @MainActor [weak self] in
+                let result: Result<Value, Error>
+                do { result = .success(try await operation()) }
+                catch { result = .failure(error) }
+                self?.complete(key: queued.key, requestID: queued.id, result: result)
+            }
+            requests[queued.key] = request
+        }
+        if queueIndex == queue.count {
+            queue.removeAll(keepingCapacity: true)
+            queueIndex = 0
+        }
+    }
+
+    private func complete(key: Key, requestID: UUID, result: Result<Value, Error>) {
+        guard running.remove(requestID) != nil else { return }
+        if var request = requests[key], request.id == requestID {
+            let waiters = request.waiters
+            request.waiters.removeAll()
+            request.task = nil
+            switch result {
+            case .success(let value):
+                request.value = value
+                requests[key] = request
+                for (consumerID, waiter) in waiters {
+                    waiter.resume(returning: Lease(key: key, requestID: requestID,
+                        consumerID: consumerID, value: value))
+                }
+            case .failure(let error):
+                requests.removeValue(forKey: key)
+                for waiter in waiters.values { waiter.resume(throwing: error) }
+            }
+        }
+        startAvailable()
+    }
 }
 
 private struct StudyCache<Key: Hashable, Value> {
