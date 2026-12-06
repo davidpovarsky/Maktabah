@@ -1,0 +1,16 @@
+{
+  "status": "PREPARED_NEW_BASELINE_ORACLE_ONLY",
+  "time": "2026-12-06T23:48:02.451934+00:00",
+  "base": "7e9909992589ce51a06dc3937a110fb9235f3a84",
+  "productUnchanged": "dd13870ae4fa1ef4e64db2a509878948b3fc6e582eb940a4b148cf7f58317eb8",
+  "fixture": {
+    "bytes": 5745,
+    "sha256": "73f476c371b1615783282d7a8355a20f314847b54089a107b9519e9a1cbbbf65"
+  },
+  "driver": {
+    "bytes": 16834,
+    "sha256": "5c26a21364a1708c80a0be6bdcd9e3da96ae8d6c29a59a50beea58823a9ebbf6"
+  },
+  "originalAssertionsUnchanged": true,
+  "nativeExecution": "NOT_RUN"
+}
