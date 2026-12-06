@@ -1,0 +1,83 @@
+{
+  "status": "COMPILER_DIAGNOSTIC_ONLY",
+  "startedAt": "2026-12-06T17:47:49.278309+00:00",
+  "sourceCommit": "9ac481ec797edec9c84ce57bf39a0ddcc5d44770",
+  "preparationSHA256": "a727d55d70e38f6c7720af3e465c52004964c072081e663177db965f550e0ea9",
+  "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk",
+  "swiftVersion": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "boundarySHA256": "5bd34c9413efbb37538a4651940fb94899607f3ac3baa359729a645762a83acf",
+  "productionInputs": {
+    "Source/LibraryBackend/LibraryBackendModels.swift": {
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "gitBlob": "99449ab86273bbf6e9f128bf0f5e64f4bafd0821"
+    },
+    "Source/LibraryBackend/LibraryBackendProtocols.swift": {
+      "bytes": 9146,
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d",
+      "gitBlob": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503"
+    },
+    "Source/Sefaria/Domain/SefariaModels.swift": {
+      "bytes": 15510,
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e",
+      "gitBlob": "db3ec99fc81e6f6f1a7be24819d1d32ee06f045c"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift": {
+      "bytes": 12633,
+      "sha256": "b72f7bcf444c84c8db9ea83df141ea6ea59bc0b71d65974834d9596c521b6dc0",
+      "gitBlob": "f5fdfa518dccf0edaa0ef0903067cf28076354c7"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift": {
+      "bytes": 12693,
+      "sha256": "800c9b6acd26eeb07b602b62d009ec48355da0725c7fb5b153e0900bbbbc3848",
+      "gitBlob": "b8a36919908d6b6ae636b17d44001f6aa81bfd3a"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyColumnPlan.swift": {
+      "bytes": 3795,
+      "sha256": "dd13870ae4fa1ef4e64db2a509878948b3fc6e582eb940a4b148cf7f58317eb8",
+      "gitBlob": "b7723d4c81e0f699dc5bb0c2b2dc4b69ee25d59b"
+    },
+    "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift": {
+      "bytes": 5935,
+      "sha256": "735480077488a64d89e6bec8559e8dfc550a31a1769dccd0bb7a088418e27811",
+      "gitBlob": "e243bf5955b3c3e0a520085100ab4429195d7917"
+    },
+    "Source/Core/TextProcessing/SourceTextIdentity.swift": {
+      "bytes": 1110,
+      "sha256": "ae0806bded0f9f6ec44a697158a2744ed59ca25ae21394b502e11eeef91c47fb",
+      "gitBlob": "1fdac52a6cf28878c6491591d63ea4a5268c0e7d"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift": {
+      "bytes": 13244,
+      "sha256": "4d1d0b45f3e1edc8bc4887eb46ccd8940f74759a869eca62b316cb8d9bb61108",
+      "gitBlob": "0fb94bff8cf5075aaf7aa2638b486e78135cc0e1"
+    }
+  },
+  "runtimeExecuted": false,
+  "nativeUIAcceptance": false,
+  "variants": {
+    "baseline": {
+      "exitCode": 1,
+      "seconds": 14.844920959,
+      "source": {
+        "bytes": 5573,
+        "sha256": "4a7332a5c5a1a2c465667fd4d8a3abb0a6fa9705811885666cc53f1f0c7118f5"
+      },
+      "errors": "/Users/m1/builds/otz-study-display-state-context02-e4c21e0a/packet/inputs/baseline/Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift:105:23: error: pattern that the region-based isolation checker does not understand how to check. Please file a bug\n103 |             var iterator = links.makeIterator()\n104 |             func submit(_ link: LibraryStudyLink) {\n105 |                 group.addTask { @MainActor in\n    |                       `- error: pattern that the region-based isolation checker does not understand how to check. Please file a bug\n106 |                     do { return .loaded(link.id, try await repository.text(for: link)) }\n107 |                     catch is CancellationError { return .cancelled }\n\n/Users/m1/builds/otz-study-display-state-context02-e4c21e0a/packet/inputs/baseline/Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift:105:23: error: pattern that the region-based isolation checker does not understand how to check. Please file a bug\n103 |             var iterator = links.makeIterator()\n104 |             func submit(_ link: LibraryStudyLink) {\n105 |                 group.addTask { @MainActor in\n    |                       `- error: pattern that the region-based isolation checker does not understand how to check. Please file a bug\n106 |                     do { return .loaded(link.id, try await repository.text(for: link)) }\n107 |                     catch is CancellationError { return .cancelled }\n",
+      "errorsSHA256": "1a772f126c3c0fb214b61ca01329db299512e3c61fd488b1b2aa5507b2148ade",
+      "originalWholeFileUnchanged": true
+    },
+    "candidate": {
+      "exitCode": 1,
+      "seconds": 14.645912125000002,
+      "source": {
+        "bytes": 6550,
+        "sha256": "aa9e4ee13d41356633b052d41dcc7a9412fe29bf262654a5d1e0cb4856e625af"
+      },
+      "errors": "/Users/m1/builds/otz-study-display-state-context02-e4c21e0a/packet/inputs/candidate/Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift:125:23: error: pattern that the region-based isolation checker does not understand how to check. Please file a bug\n123 |             var iterator = links.makeIterator()\n124 |             func submit(_ link: LibraryStudyLink) {\n125 |                 group.addTask { @MainActor in\n    |                       `- error: pattern that the region-based isolation checker does not understand how to check. Please file a bug\n126 |                     do { return .loaded(link.id, try await repository.text(for: link)) }\n127 |                     catch is CancellationError { return .cancelled }\n\n/Users/m1/builds/otz-study-display-state-context02-e4c21e0a/packet/inputs/candidate/Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift:125:23: error: pattern that the region-based isolation checker does not understand how to check. Please file a bug\n123 |             var iterator = links.makeIterator()\n124 |             func submit(_ link: LibraryStudyLink) {\n125 |                 group.addTask { @MainActor in\n    |                       `- error: pattern that the region-based isolation checker does not understand how to check. Please file a bug\n126 |                     do { return .loaded(link.id, try await repository.text(for: link)) }\n127 |                     catch is CancellationError { return .cancelled }\n",
+      "errorsSHA256": "429ba8cbf94b8b41f3f01e6540680b052ec496a0337f99601531cbdaa0a4ee05",
+      "originalWholeFileUnchanged": true
+    }
+  },
+  "finishedAt": "2026-12-06T17:48:19.792020+00:00"
+}

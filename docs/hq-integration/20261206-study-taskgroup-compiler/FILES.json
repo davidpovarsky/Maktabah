@@ -1,0 +1,62 @@
+{
+  "COMPILER-REPAIRED-ORIGINAL.swift": {
+    "bytes": 5641,
+    "sha256": "e4a3cef59973aef2962b5521d06de4204f3b941540534b317d06d5356da78834"
+  },
+  "FULL-VIEW-QUALIFIER.py": {
+    "bytes": 6196,
+    "sha256": "73ce4d3c967d68df38f6e5c2fb1ba2475149dd575d059f9f770335db6d30a55c"
+  },
+  "HANDOFF.md": {
+    "bytes": 2112,
+    "sha256": "d23d0a2db5a711289de4f17524202ba229df65fa643c3d85edc61f323088a02c"
+  },
+  "SENTINEL-JOB.json": {
+    "bytes": 6918,
+    "sha256": "d444dafdd33505d945c0eefb2ea1cfcf78c9a84241456d1d8c3debf154008892"
+  },
+  "SOURCE-PACKET.tgz": {
+    "bytes": 43741,
+    "sha256": "2f2c78bd4a3fe32f105a867eb64f27ecfc2be2737d28387c7d34a8d206ebe650"
+  },
+  "full-view-compile03/ADMISSION.json": {
+    "bytes": 1710,
+    "sha256": "a61ccebe75ab4b462507aafe2922956624ed4d8b8784391079df5aa759e03ef1"
+  },
+  "full-view-compile03/LEASE-CLOSED.json": {
+    "bytes": 870,
+    "sha256": "4933b6eb77dcc28d15a6d0c356367a8dec520e17e760aab51d64db2dc4c3d702"
+  },
+  "full-view-compile03/RESULT.json": {
+    "bytes": 6603,
+    "sha256": "104ed737c772b68361845e17b4ff31fa6b1f8db24f5ae2b6b734aff4cda78477"
+  },
+  "full-view-compile03/UICompileBoundary.swift": {
+    "bytes": 2597,
+    "sha256": "5bd34c9413efbb37538a4651940fb94899607f3ac3baa359729a645762a83acf"
+  },
+  "full-view-compile03/baseline/COMMAND.json": {
+    "bytes": 1990,
+    "sha256": "c5a8cc8374a4e9b22e010b66de6f94f9eb157b7ae13c1fd9dbb3ebe30f9d4576"
+  },
+  "full-view-compile03/baseline/compile.stderr": {
+    "bytes": 1469,
+    "sha256": "1a772f126c3c0fb214b61ca01329db299512e3c61fd488b1b2aa5507b2148ade"
+  },
+  "full-view-compile03/baseline/compile.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "full-view-compile03/candidate/COMMAND.json": {
+    "bytes": 1993,
+    "sha256": "1e0867c0258f7308a3ed1837a9aaee6d77d011ebf830039acbc9aae45cc48ba3"
+  },
+  "full-view-compile03/candidate/compile.stderr": {
+    "bytes": 1471,
+    "sha256": "429ba8cbf94b8b41f3f01e6540680b052ec496a0337f99601531cbdaa0a4ee05"
+  },
+  "full-view-compile03/candidate/compile.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

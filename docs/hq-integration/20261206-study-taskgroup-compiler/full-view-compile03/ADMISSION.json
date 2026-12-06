@@ -1,0 +1,12 @@
+{
+  "at": "2026-12-06T17:47:49.255734+00:00",
+  "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "free_bytes": 42692915200,
+  "required_bytes": 4831838208,
+  "own_incremental_bytes": 536870912,
+  "reclaimable_ram_bytes": 2881748992,
+  "required_reclaimable_ram_bytes": 1073741824,
+  "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4913.\nPages active:                                 171612.\nPages inactive:                               162432.\nPages speculative:                              8543.\nPages throttled:                                   0.\nPages wired down:                             478842.\nPages purgeable:                                2502.\n\"Translation faults\":                    50045363200.\nPages copy-on-write:                      1394749813.\nPages zero filled:                       21350818800.\nPages reactivated:                        3066800717.\nPages purged:                              170999593.\nFile-backed pages:                            165486.\nAnonymous pages:                              177101.\nPages stored in compressor:                   564011.\nPages occupied by compressor:                 188567.\nDecompressions:                           2795568415.\nCompressions:                             4071950664.\nPageins:                                  2395239416.\nPageouts:                                   10417339.\nSwapins:                                    41021931.\nSwapouts:                                   49862777.\n",
+  "peers": [],
+  "authorization": "core G4 compiler closed; original whole View compile-only diagnostic; no runtime or acceptance claim"
+}

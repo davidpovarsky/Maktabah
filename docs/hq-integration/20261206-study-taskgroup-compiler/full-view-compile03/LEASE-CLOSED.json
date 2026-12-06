@@ -1,0 +1,21 @@
+{
+  "workspace": "/Users/m1/builds/otz-study-display-state-context02-e4c21e0a",
+  "workspace_lock_key": "8f8d2c54221a3d6e6f242487.workspace.lock",
+  "project": "Maktabah / Otzaria",
+  "profile": "study-original-view-ios-compile03",
+  "job_key": "44fd16cca74d37b6976032c0",
+  "package_key": "a44df7b478a45dafce0f2c6e",
+  "derived": "/Users/m1/caches/managed/derived/44fd16cca74d37b6976032c0",
+  "sources": "/Users/m1/caches/managed/sources/44fd16cca74d37b6976032c0",
+  "packages": "/Users/m1/caches/managed/packages/a44df7b478a45dafce0f2c6e",
+  "state": "finished",
+  "pid": 8054,
+  "child_pid": null,
+  "started": "2026-12-06T17:47:49.267544+00:00",
+  "estimate_incremental_bytes": 0,
+  "before_bytes": 42692915200,
+  "command_kind": "focused-original-ios-view-compile",
+  "finished": "2026-12-06T17:48:19.794788+00:00",
+  "exit_code": 0,
+  "after_bytes": 42517516288
+}
