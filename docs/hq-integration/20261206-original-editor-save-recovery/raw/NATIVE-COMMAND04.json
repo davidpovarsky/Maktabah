@@ -1,0 +1,11 @@
+[
+  "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+  "-B",
+  "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/source/Tests/HQ/original-editor-save-recovery/run_native.py",
+  "--output",
+  "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04",
+  "--reuse-close-receipt",
+  "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/RESULT.json",
+  "--reuse-close-receipt-sha256",
+  "b28230c741e8b1fb4f93f4eb512eea343efa245655c2caf3e6105a587b5077e7"
+]

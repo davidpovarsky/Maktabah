@@ -1,0 +1,2281 @@
+{
+  "close_control_reused": {
+    "freshPass": false,
+    "native_close_controls_replayed": 0,
+    "path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/RESULT.json",
+    "scope": "exact unchanged close declarations and generated Foundation shell only",
+    "sha256": "b28230c741e8b1fb4f93f4eb512eea343efa245655c2caf3e6105a587b5077e7",
+    "source_commit": "495226c18c5756d9b6a27ded3e09482b3f3ad940"
+  },
+  "failed_attempts_preserved": [
+    "03",
+    "04"
+  ],
+  "files": [
+    {
+      "bytes": 1098,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577889767431108,
+      "name": "ADMISSION03.json",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/ADMISSION03.json",
+      "sha256": "1a9a0abf48efbb754128fbffb76875c50889614b2aefd22911c50ea8bf592cc7",
+      "uid": 501
+    },
+    {
+      "bytes": 2088,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578749525081836,
+      "name": "ADMISSION04.json",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/ADMISSION04.json",
+      "sha256": "27ed508e5794c47324e9e2d050ba942655e459ead26222cb1c5855d47a71a344",
+      "uid": 501
+    },
+    {
+      "bytes": 2088,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579435425919279,
+      "name": "ADMISSION05.json",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/ADMISSION05.json",
+      "sha256": "ca8957c96d94537893a9d4488e8131f9c8b848f5a6d8c8827d45574dcc8385b2",
+      "uid": 501
+    },
+    {
+      "bytes": 535,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577361429913859,
+      "name": "NATIVE-COMMAND.json",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/NATIVE-COMMAND.json",
+      "sha256": "fcab01a239cdad22f9f8e847e338285be08e8536b66bc89f1ef9efecb93be4c7",
+      "uid": 501
+    },
+    {
+      "bytes": 284,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577889852331333,
+      "name": "NATIVE-COMMAND03.json",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/NATIVE-COMMAND03.json",
+      "sha256": "319ede316085bff4e937fbaf93669adf73ea74103f54044441acb98b9a1166ba",
+      "uid": 501
+    },
+    {
+      "bytes": 512,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578749605563491,
+      "name": "NATIVE-COMMAND04.json",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/NATIVE-COMMAND04.json",
+      "sha256": "912de11487b5b67673b6767844e6e268b1f7290cbb158f69e457e0c0b7454bd9",
+      "uid": 501
+    },
+    {
+      "bytes": 512,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579435702077166,
+      "name": "NATIVE-COMMAND05.json",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/NATIVE-COMMAND05.json",
+      "sha256": "4b14ad5b32bf92d20c267bab9582d8eefc83628a9c5310bee6c5c676ed329b9b",
+      "uid": 501
+    },
+    {
+      "bytes": 266,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577423864804694,
+      "name": "NATIVE-CONTROLLER01.json",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/NATIVE-CONTROLLER01.json",
+      "sha256": "782380af022fbe9ceb45dca900b644f0ae0133724895e725a9689f71b2bb8385",
+      "uid": 501
+    },
+    {
+      "bytes": 587,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577946185304127,
+      "name": "NATIVE-CONTROLLER03.json",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/NATIVE-CONTROLLER03.json",
+      "sha256": "b99cbc8c0f55091752d9e393039b5eb36564affadb8cf00212bdac2aea824e0a",
+      "uid": 501
+    },
+    {
+      "bytes": 595,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578861907683657,
+      "name": "NATIVE-CONTROLLER04.json",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/NATIVE-CONTROLLER04.json",
+      "sha256": "24d76dc31537e784b5d9048341bd4e08da862704d38e49c3bdf33a35ab58d837",
+      "uid": 501
+    },
+    {
+      "bytes": 685,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579558385253041,
+      "name": "NATIVE-CONTROLLER05.json",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/NATIVE-CONTROLLER05.json",
+      "sha256": "3d4bd123fa7f81850078b7e44c90ede55501e00c38d68a06b6729fbb09016a5a",
+      "uid": 501
+    },
+    {
+      "bytes": 374,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577349435344994,
+      "name": "PRE-ADMISSION.json",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/PRE-ADMISSION.json",
+      "sha256": "865a1cc184e93efc742db8d8f26e4909031ad69636b9df05938cd9b8719b9113",
+      "uid": 501
+    },
+    {
+      "bytes": 262,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577889422091303,
+      "name": "PRE-NATIVE-FAILURE02.json",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/PRE-NATIVE-FAILURE02.json",
+      "sha256": "c41e29d61c36f357b36a413cb4caa8fb14210e8c647205d54216f247bf2bbc1e",
+      "uid": 501
+    },
+    {
+      "bytes": 1194,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577361429704651,
+      "name": "PREPARATION-COMMANDS.json",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/PREPARATION-COMMANDS.json",
+      "sha256": "1896b0ce7755a2b5a626f614909e2ec06700d6ff0a6e6e4d143582909d030c3b",
+      "uid": 501
+    },
+    {
+      "bytes": 272,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578708083178435,
+      "name": "PREPARATION04-RESOURCE-READ-FAILURE.json",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/PREPARATION04-RESOURCE-READ-FAILURE.json",
+      "sha256": "1b66f020c817d316e157f2ab11525b1aa92533234ea8b5ab836cc714ce0f5cf0",
+      "uid": 501
+    },
+    {
+      "bytes": 1884,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578708559240715,
+      "name": "PREPARED-OBSERVATION04.json",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/PREPARED-OBSERVATION04.json",
+      "sha256": "c7d924ee246aa52b5c32d1e2a480cfba5618684f887453832a29375b8889729b",
+      "uid": 501
+    },
+    {
+      "bytes": 149,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579313941692128,
+      "name": "PREPARED-SOURCE05.json",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/PREPARED-SOURCE05.json",
+      "sha256": "31652fb0edae878889489c6c538cfff1396da20798e34026b0f5f22d964d5465",
+      "uid": 501
+    },
+    {
+      "bytes": 79,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577356572769534,
+      "name": "clone.stderr",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/clone.stderr",
+      "sha256": "571053077a81e7efbcfe57f3ff875d97c59a55b3378f133cb25880a36f2f6060",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577356571083955,
+      "name": "clone.stdout",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/clone.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577360563588981,
+      "name": "head.stderr",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/head.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uid": 501
+    },
+    {
+      "bytes": 41,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577360563411940,
+      "name": "head.stdout",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/head.stdout",
+      "sha256": "60b154ced5931080602c3df0619cd48c80e3a1223f87e6a0bb0dd3f68bd9b3e6",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577360503539854,
+      "name": "materialize.stderr",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/materialize.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577360503337896,
+      "name": "materialize.stdout",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/materialize.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uid": 501
+    },
+    {
+      "bytes": 2721,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577945715727954,
+      "name": "native-attempt03/COMMANDS.json",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/COMMANDS.json",
+      "sha256": "a448b74c3e3dfca9ec5bec2a581ee608837497d7fe44afcb742f8df8c8ec4676",
+      "uid": 501
+    },
+    {
+      "bytes": 51248,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577946134231392,
+      "name": "native-attempt03/RESULT.json",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/RESULT.json",
+      "sha256": "b28230c741e8b1fb4f93f4eb512eea343efa245655c2caf3e6105a587b5077e7",
+      "uid": 501
+    },
+    {
+      "bytes": 20119,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577897927462431,
+      "name": "native-attempt03/SOURCE-INPUTS.json",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/SOURCE-INPUTS.json",
+      "sha256": "48a5a4aeacd30c0fb8638a27a20b481221e2b78048053896831b1d4179d4aff0",
+      "uid": 501
+    },
+    {
+      "bytes": 61066,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577898284659911,
+      "name": "native-attempt03/baseline-ProductionUI.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/baseline-ProductionUI.swift",
+      "sha256": "3d44dd210873b7d23f9699b4067ad9fee4ffe7adad9ce8c476dbb4b53728bf91",
+      "uid": 501
+    },
+    {
+      "bytes": 96240,
+      "gid": 20,
+      "mode": 493,
+      "mtime_ns": 1796577903250199856,
+      "name": "native-attempt03/baseline-close",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/baseline-close",
+      "sha256": "baaf3c66eb1c7b268c3a2a46d69db7eda2b8b460f3ecc2d5106310e78c9b4a01",
+      "uid": 501
+    },
+    {
+      "bytes": 1191,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577898285446534,
+      "name": "native-attempt03/baseline-close-binding.json",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/baseline-close-binding.json",
+      "sha256": "6bc510d19b043d189892bfe33382b94dfb655bf4e4ab9b81c46b8ded34ab4ed6",
+      "uid": 501
+    },
+    {
+      "bytes": 734,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577903625737411,
+      "name": "native-attempt03/baseline-close-cases.json",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/baseline-close-cases.json",
+      "sha256": "6e93ad7a5b7aa395fd792f4da1627e796d1972588237e06987a8d33153f3938f",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577903295597649,
+      "name": "native-attempt03/baseline-close-compile.log",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/baseline-close-compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uid": 501
+    },
+    {
+      "bytes": 396,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577903628076947,
+      "name": "native-attempt03/baseline-close-run.log",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/baseline-close-run.log",
+      "sha256": "e41ad3153e565ecba07038a3f4d6341659daeddfb0ee906e1a8bebcface8d538",
+      "uid": 501
+    },
+    {
+      "bytes": 4233,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577898285169160,
+      "name": "native-attempt03/baseline-close.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/baseline-close.swift",
+      "sha256": "3a43524b5ebf802df2276e535f547c15966ea6cfccd662204263649f82081457",
+      "uid": 501
+    },
+    {
+      "bytes": 63461,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577898284800077,
+      "name": "native-attempt03/candidate-ProductionUI.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/candidate-ProductionUI.swift",
+      "sha256": "341564fdff16c655b15ec3cfe2e4ffdfa10f463650b2cfcda61e13c47b8805fb",
+      "uid": 501
+    },
+    {
+      "bytes": 96640,
+      "gid": 20,
+      "mode": 493,
+      "mtime_ns": 1796577904141033709,
+      "name": "native-attempt03/candidate-close",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/candidate-close",
+      "sha256": "c33a880e599625a6694d67a3d50be3cd75c6b1129db6190ec02f4eda029fe98e",
+      "uid": 501
+    },
+    {
+      "bytes": 1575,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577903632095977,
+      "name": "native-attempt03/candidate-close-binding.json",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/candidate-close-binding.json",
+      "sha256": "3a7542f92673f14ed10307ea2f2639990fbb0c1b6f16f3d6b199154fc9efba37",
+      "uid": 501
+    },
+    {
+      "bytes": 734,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577904282708946,
+      "name": "native-attempt03/candidate-close-cases.json",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/candidate-close-cases.json",
+      "sha256": "a539b635280ccf27d46af6aa73056f577a7b2103f10a96e790b13511a36d3b3c",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577904150574724,
+      "name": "native-attempt03/candidate-close-compile.log",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/candidate-close-compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uid": 501
+    },
+    {
+      "bytes": 396,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577904283826651,
+      "name": "native-attempt03/candidate-close-run.log",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/candidate-close-run.log",
+      "sha256": "e2799978f0249995d40d156f6fd23297f40d8585c3581ab49bda3e52240344f7",
+      "uid": 501
+    },
+    {
+      "bytes": 4630,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577903631607937,
+      "name": "native-attempt03/candidate-close.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/candidate-close.swift",
+      "sha256": "f52aba83ca50156a708ee8d8621c158f68291318413d2f96661c2e999f0f3b27",
+      "uid": 501
+    },
+    {
+      "bytes": 13508,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577945714847957,
+      "name": "native-attempt03/compile.log",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/compile.log",
+      "sha256": "324354f6d591b0f9a222b47293609d9a04527258e7dcf41097351b7111b49554",
+      "uid": 501
+    },
+    {
+      "bytes": 546,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577904284660399,
+      "name": "native-attempt03/owned-package/Package.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/owned-package/Package.swift",
+      "sha256": "7024cd63cc9784525cbb04446d27907baf4193c8a166ac685a52f5d003347bfa",
+      "uid": 501
+    },
+    {
+      "bytes": 1580,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577897927614014,
+      "name": "native-attempt03/owned-package/Sources/G4SaveRecovery/Annotation.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/owned-package/Sources/G4SaveRecovery/Annotation.swift",
+      "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7",
+      "uid": 501
+    },
+    {
+      "bytes": 1589,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577897927831846,
+      "name": "native-attempt03/owned-package/Sources/G4SaveRecovery/AnnotationChangeTypes.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/owned-package/Sources/G4SaveRecovery/AnnotationChangeTypes.swift",
+      "sha256": "50b4f7de8063055ba59ca8dbf1bb626916d013485186adadfdc67dde5a9fdb1b",
+      "uid": 501
+    },
+    {
+      "bytes": 16615,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577897929272759,
+      "name": "native-attempt03/owned-package/Sources/G4SaveRecovery/AnnotationCloudEnvelope.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/owned-package/Sources/G4SaveRecovery/AnnotationCloudEnvelope.swift",
+      "sha256": "161d12a38cf5ec92608b9510c6fc2f8e5a9fb966cc2c0b5ce3f772318d8364e5",
+      "uid": 501
+    },
+    {
+      "bytes": 26893,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577897929437050,
+      "name": "native-attempt03/owned-package/Sources/G4SaveRecovery/AnnotationCloudEnvelopeCloudKit.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/owned-package/Sources/G4SaveRecovery/AnnotationCloudEnvelopeCloudKit.swift",
+      "sha256": "afca0ca1670c924e208ed05353d020ec6dda5491dede732e0192b3aa44e57c74",
+      "uid": 501
+    },
+    {
+      "bytes": 70817,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577897929344842,
+      "name": "native-attempt03/owned-package/Sources/G4SaveRecovery/AnnotationCloudEnvelopeStore.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/owned-package/Sources/G4SaveRecovery/AnnotationCloudEnvelopeStore.swift",
+      "sha256": "ea3b3fc3cd9b91c352dcc634c4580543a0f2a888ea75d230dccec0c44e720044",
+      "uid": 501
+    },
+    {
+      "bytes": 854,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577897928075012,
+      "name": "native-attempt03/owned-package/Sources/G4SaveRecovery/AnnotationCloudImportIdentity.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/owned-package/Sources/G4SaveRecovery/AnnotationCloudImportIdentity.swift",
+      "sha256": "176c9caa5780dafff2622f2e2fbf40410f66bbaab3a10bbbcfffcac80ee9c787",
+      "uid": 501
+    },
+    {
+      "bytes": 317,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577897927908096,
+      "name": "native-attempt03/owned-package/Sources/G4SaveRecovery/AnnotationEvent.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/owned-package/Sources/G4SaveRecovery/AnnotationEvent.swift",
+      "sha256": "72fb388dc624aa7981c80a23cfc6e0201b28582a19cf7d809e1f4a57e9beeeaa",
+      "uid": 501
+    },
+    {
+      "bytes": 17421,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577897928778260,
+      "name": "native-attempt03/owned-package/Sources/G4SaveRecovery/AnnotationExchangeIdentity.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/owned-package/Sources/G4SaveRecovery/AnnotationExchangeIdentity.swift",
+      "sha256": "32e9c8fcfd662c8562a1d5e0f64cbfd3bde1134651472a56d637ac4a8569760b",
+      "uid": 501
+    },
+    {
+      "bytes": 110019,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577897928682677,
+      "name": "native-attempt03/owned-package/Sources/G4SaveRecovery/AnnotationExchangeLedger.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/owned-package/Sources/G4SaveRecovery/AnnotationExchangeLedger.swift",
+      "sha256": "1398b11b5d5f3793f07aa04592698e38624d1b6674473b67305ff64cfda54621",
+      "uid": 501
+    },
+    {
+      "bytes": 3520,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577897929201343,
+      "name": "native-attempt03/owned-package/Sources/G4SaveRecovery/AnnotationLocalEditorCloudKit.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/owned-package/Sources/G4SaveRecovery/AnnotationLocalEditorCloudKit.swift",
+      "sha256": "1fbb01a3c74a45978c886a2ebce1964cadbb415602e4d1202a4b088762762925",
+      "uid": 501
+    },
+    {
+      "bytes": 17494,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577897929119468,
+      "name": "native-attempt03/owned-package/Sources/G4SaveRecovery/AnnotationLocalEditorCloudOwnership.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/owned-package/Sources/G4SaveRecovery/AnnotationLocalEditorCloudOwnership.swift",
+      "sha256": "c14a53c081c11b35acd1815d03dd1cdd6b50af93a3da8543832bdb9701e16a50",
+      "uid": 501
+    },
+    {
+      "bytes": 9791,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577897928869594,
+      "name": "native-attempt03/owned-package/Sources/G4SaveRecovery/AnnotationLocalEditorModels.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/owned-package/Sources/G4SaveRecovery/AnnotationLocalEditorModels.swift",
+      "sha256": "a23f2cacc1607ee8ffb7e76e6eab547536b3bd834d1bbbd4d4c7de871028a521",
+      "uid": 501
+    },
+    {
+      "bytes": 94272,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577897928961093,
+      "name": "native-attempt03/owned-package/Sources/G4SaveRecovery/AnnotationLocalEditorPersistence.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/owned-package/Sources/G4SaveRecovery/AnnotationLocalEditorPersistence.swift",
+      "sha256": "6292cbc042928e5d0accaa5bedcbfe441c32bf52ef8a68501af133e4a2fe1b96",
+      "uid": 501
+    },
+    {
+      "bytes": 25291,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577897929035635,
+      "name": "native-attempt03/owned-package/Sources/G4SaveRecovery/AnnotationLocalEditorSession.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/owned-package/Sources/G4SaveRecovery/AnnotationLocalEditorSession.swift",
+      "sha256": "fc234e59a2bb560170a2daabc663f0e88a1141519c34cad2f2c2dc52ea7f959b",
+      "uid": 501
+    },
+    {
+      "bytes": 4515,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577897927725763,
+      "name": "native-attempt03/owned-package/Sources/G4SaveRecovery/AnnotationNode.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/owned-package/Sources/G4SaveRecovery/AnnotationNode.swift",
+      "sha256": "c27ace715087039f77265ea395f04fe041ce80dd87a283282cd0ad5f898b124f",
+      "uid": 501
+    },
+    {
+      "bytes": 27774,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577897930024215,
+      "name": "native-attempt03/owned-package/Sources/G4SaveRecovery/AnnotationOriginalEditorMount.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/owned-package/Sources/G4SaveRecovery/AnnotationOriginalEditorMount.swift",
+      "sha256": "3aca80c728589160eb304b755d08b72957cb048659359864fd4bb87a3ab204a2",
+      "uid": 501
+    },
+    {
+      "bytes": 48666,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577897927993763,
+      "name": "native-attempt03/owned-package/Sources/G4SaveRecovery/AnnotationRepository.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/owned-package/Sources/G4SaveRecovery/AnnotationRepository.swift",
+      "sha256": "b742fb2ed7efae06fdc62c4e2a75ad7a0cca89f1c1f412bc369ec6f9b64a1d54",
+      "uid": 501
+    },
+    {
+      "bytes": 16370,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577897928159762,
+      "name": "native-attempt03/owned-package/Sources/G4SaveRecovery/AnnotationStore.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/owned-package/Sources/G4SaveRecovery/AnnotationStore.swift",
+      "sha256": "ab7bf992319ce811e0b6729e8efa0982d63eab4f16eafb941430643d73afb292",
+      "uid": 501
+    },
+    {
+      "bytes": 3504,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577897929737175,
+      "name": "native-attempt03/owned-package/Sources/G4SaveRecovery/AnnotationSyncHandler.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/owned-package/Sources/G4SaveRecovery/AnnotationSyncHandler.swift",
+      "sha256": "42f673842385504947fe5f4c798282a67920c1bd051cd67558723aa5defaea7a",
+      "uid": 501
+    },
+    {
+      "bytes": 14982,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577897929517884,
+      "name": "native-attempt03/owned-package/Sources/G4SaveRecovery/CloudKitCoreManager.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/owned-package/Sources/G4SaveRecovery/CloudKitCoreManager.swift",
+      "sha256": "76dd510a376fe8e069bac715e6d1cee0ccde7b9145c4a3b6d4ad6bf3c7968a12",
+      "uid": 501
+    },
+    {
+      "bytes": 1329,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577897929663550,
+      "name": "native-attempt03/owned-package/Sources/G4SaveRecovery/CloudKitSyncable.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/owned-package/Sources/G4SaveRecovery/CloudKitSyncable.swift",
+      "sha256": "439c932ab1686853198bb953ace1195f8acb57048b979c12d540e96d4443f69d",
+      "uid": 501
+    },
+    {
+      "bytes": 1979,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577897929585133,
+      "name": "native-attempt03/owned-package/Sources/G4SaveRecovery/CloudKitUploadDebouncer.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/owned-package/Sources/G4SaveRecovery/CloudKitUploadDebouncer.swift",
+      "sha256": "20f36acf1114f2d13c3d7edbaa1979b5bdc89aa9caeabec00b818ee4cf59f9a2",
+      "uid": 501
+    },
+    {
+      "bytes": 599,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577897929808133,
+      "name": "native-attempt03/owned-package/Sources/G4SaveRecovery/LocalAnnotationCloudBoundary.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/owned-package/Sources/G4SaveRecovery/LocalAnnotationCloudBoundary.swift",
+      "sha256": "080306f6c765208bd4e2012267eb9866181e4bc25285d7beea6578d405a771b7",
+      "uid": 501
+    },
+    {
+      "bytes": 3758,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577897929954799,
+      "name": "native-attempt03/owned-package/Sources/G4SaveRecovery/LocalAnnotationEditorBoundary.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/owned-package/Sources/G4SaveRecovery/LocalAnnotationEditorBoundary.swift",
+      "sha256": "0d5eee1b035e3b05938f72e6acb08415c2a621870dd51795a90eb83eacb16b46",
+      "uid": 501
+    },
+    {
+      "bytes": 6888,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577897930202715,
+      "name": "native-attempt03/owned-package/Sources/G4SaveRecovery/OriginalLocalFixturePrefix.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/owned-package/Sources/G4SaveRecovery/OriginalLocalFixturePrefix.swift",
+      "sha256": "8482c60a01a1b57a69f21f13ea6165f85bd4eabd7517142bb161a8dae536c037",
+      "uid": 501
+    },
+    {
+      "bytes": 29975,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577897928237220,
+      "name": "native-attempt03/owned-package/Sources/G4SaveRecovery/SQLiteDatabase.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/owned-package/Sources/G4SaveRecovery/SQLiteDatabase.swift",
+      "sha256": "f0b3cd80cebf6d0d8b48234732b21551e7422cb7c9c4b25046beb3a6e6f02171",
+      "uid": 501
+    },
+    {
+      "bytes": 26153,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577897930103799,
+      "name": "native-attempt03/owned-package/Sources/G4SaveRecovery/SaveRecoveryControls.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/owned-package/Sources/G4SaveRecovery/SaveRecoveryControls.swift",
+      "sha256": "16fcbdde197ac4a6a8fd8c017f90bcac05d4b10663256890c2db155abdac3524",
+      "uid": 501
+    },
+    {
+      "bytes": 3534,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577897928463428,
+      "name": "native-attempt03/owned-package/Sources/G4SaveRecovery/SyncPendingStore.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/owned-package/Sources/G4SaveRecovery/SyncPendingStore.swift",
+      "sha256": "ee211046bdc2e4bd8a3fc01fee9471f64b48b471b079ba5ea25a6e80de3e7f14",
+      "uid": 501
+    },
+    {
+      "bytes": 10075,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577897928584928,
+      "name": "native-attempt03/owned-package/Sources/G4SaveRecovery/TorahAnnotationEnvelope.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/owned-package/Sources/G4SaveRecovery/TorahAnnotationEnvelope.swift",
+      "sha256": "4907f35328791b0da7fa2dd85b75bc7b4162031e8c5067c461eef3b2e8260a29",
+      "uid": 501
+    },
+    {
+      "bytes": 443,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577897929885924,
+      "name": "native-attempt03/owned-package/Sources/G4SaveRecovery/UnusedZstdBoundary.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/owned-package/Sources/G4SaveRecovery/UnusedZstdBoundary.swift",
+      "sha256": "5812d8159c2c67a8a824bf49667c6701d81933bfe6b5667e9909f7284dfffab6",
+      "uid": 501
+    },
+    {
+      "bytes": 6019,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578753982383464,
+      "name": "native-attempt04/CLOSE-REUSE.json",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/CLOSE-REUSE.json",
+      "sha256": "1a2c97d2df39ec517d794e688b7381331f4eddfd35aa2ae293e6601b70e00f25",
+      "uid": 501
+    },
+    {
+      "bytes": 1426,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578859484564917,
+      "name": "native-attempt04/COMMANDS.json",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/COMMANDS.json",
+      "sha256": "892029d523d972b835425d9830f12fd966533f2565f30955dd058479e845725e",
+      "uid": 501
+    },
+    {
+      "bytes": 52747,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578861714750144,
+      "name": "native-attempt04/RESULT.json",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/RESULT.json",
+      "sha256": "5897c429f657487300ea69b2918a77061b3fb2aa64bc9cf05558812bb360e75c",
+      "uid": 501
+    },
+    {
+      "bytes": 21066,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578753929796942,
+      "name": "native-attempt04/SOURCE-INPUTS.json",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/SOURCE-INPUTS.json",
+      "sha256": "b84db5ba7abfd4033deeb5763f211c5fe66febd7068174f263d297bb869fcbca",
+      "uid": 501
+    },
+    {
+      "bytes": 61066,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578753974487361,
+      "name": "native-attempt04/baseline-ProductionUI.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/baseline-ProductionUI.swift",
+      "sha256": "3d44dd210873b7d23f9699b4067ad9fee4ffe7adad9ce8c476dbb4b53728bf91",
+      "uid": 501
+    },
+    {
+      "bytes": 1191,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578753976475147,
+      "name": "native-attempt04/baseline-close-binding.json",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/baseline-close-binding.json",
+      "sha256": "6bc510d19b043d189892bfe33382b94dfb655bf4e4ab9b81c46b8ded34ab4ed6",
+      "uid": 501
+    },
+    {
+      "bytes": 4233,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578753976103940,
+      "name": "native-attempt04/baseline-close.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/baseline-close.swift",
+      "sha256": "3a43524b5ebf802df2276e535f547c15966ea6cfccd662204263649f82081457",
+      "uid": 501
+    },
+    {
+      "bytes": 111,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578858954285494,
+      "name": "native-attempt04/binary-path.log",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/binary-path.log",
+      "sha256": "8d06eb0fbd7f82c58e1b6047ee70bf8f2398256e0f9e9878cd0a645792fb82b3",
+      "uid": 501
+    },
+    {
+      "bytes": 63461,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578753974858652,
+      "name": "native-attempt04/candidate-ProductionUI.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/candidate-ProductionUI.swift",
+      "sha256": "341564fdff16c655b15ec3cfe2e4ffdfa10f463650b2cfcda61e13c47b8805fb",
+      "uid": 501
+    },
+    {
+      "bytes": 1575,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578753980491970,
+      "name": "native-attempt04/candidate-close-binding.json",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/candidate-close-binding.json",
+      "sha256": "3a7542f92673f14ed10307ea2f2639990fbb0c1b6f16f3d6b199154fc9efba37",
+      "uid": 501
+    },
+    {
+      "bytes": 4630,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578753979728680,
+      "name": "native-attempt04/candidate-close.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/candidate-close.swift",
+      "sha256": "f52aba83ca50156a708ee8d8621c158f68291318413d2f96661c2e999f0f3b27",
+      "uid": 501
+    },
+    {
+      "bytes": 1578,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578857277026670,
+      "name": "native-attempt04/compile.log",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/compile.log",
+      "sha256": "02438f34485d6301e5a133e359179d3e555951cdec3061360ccd61e28685797c",
+      "uid": 501
+    },
+    {
+      "bytes": 8469296,
+      "gid": 20,
+      "mode": 493,
+      "mtime_ns": 1796578856959556289,
+      "name": "native-attempt04/executed-binary/G4SaveRecovery",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/swift-build/out/Products/Debug/G4SaveRecovery",
+      "sha256": "90dd2f458f7633dc78b6da8aba0a8d55b7017c842343224e08852a5b032cea54",
+      "uid": 501
+    },
+    {
+      "bytes": 546,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578753982720005,
+      "name": "native-attempt04/owned-package/Package.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/owned-package/Package.swift",
+      "sha256": "7024cd63cc9784525cbb04446d27907baf4193c8a166ac685a52f5d003347bfa",
+      "uid": 501
+    },
+    {
+      "bytes": 1580,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578753929985608,
+      "name": "native-attempt04/owned-package/Sources/G4SaveRecovery/Annotation.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/owned-package/Sources/G4SaveRecovery/Annotation.swift",
+      "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7",
+      "uid": 501
+    },
+    {
+      "bytes": 1589,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578753930198399,
+      "name": "native-attempt04/owned-package/Sources/G4SaveRecovery/AnnotationChangeTypes.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/owned-package/Sources/G4SaveRecovery/AnnotationChangeTypes.swift",
+      "sha256": "50b4f7de8063055ba59ca8dbf1bb626916d013485186adadfdc67dde5a9fdb1b",
+      "uid": 501
+    },
+    {
+      "bytes": 16615,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578753934952553,
+      "name": "native-attempt04/owned-package/Sources/G4SaveRecovery/AnnotationCloudEnvelope.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/owned-package/Sources/G4SaveRecovery/AnnotationCloudEnvelope.swift",
+      "sha256": "161d12a38cf5ec92608b9510c6fc2f8e5a9fb966cc2c0b5ce3f772318d8364e5",
+      "uid": 501
+    },
+    {
+      "bytes": 26893,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578753935210427,
+      "name": "native-attempt04/owned-package/Sources/G4SaveRecovery/AnnotationCloudEnvelopeCloudKit.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/owned-package/Sources/G4SaveRecovery/AnnotationCloudEnvelopeCloudKit.swift",
+      "sha256": "afca0ca1670c924e208ed05353d020ec6dda5491dede732e0192b3aa44e57c74",
+      "uid": 501
+    },
+    {
+      "bytes": 70817,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578753935074302,
+      "name": "native-attempt04/owned-package/Sources/G4SaveRecovery/AnnotationCloudEnvelopeStore.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/owned-package/Sources/G4SaveRecovery/AnnotationCloudEnvelopeStore.swift",
+      "sha256": "ea3b3fc3cd9b91c352dcc634c4580543a0f2a888ea75d230dccec0c44e720044",
+      "uid": 501
+    },
+    {
+      "bytes": 854,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578753930632773,
+      "name": "native-attempt04/owned-package/Sources/G4SaveRecovery/AnnotationCloudImportIdentity.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/owned-package/Sources/G4SaveRecovery/AnnotationCloudImportIdentity.swift",
+      "sha256": "176c9caa5780dafff2622f2e2fbf40410f66bbaab3a10bbbcfffcac80ee9c787",
+      "uid": 501
+    },
+    {
+      "bytes": 317,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578753930355065,
+      "name": "native-attempt04/owned-package/Sources/G4SaveRecovery/AnnotationEvent.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/owned-package/Sources/G4SaveRecovery/AnnotationEvent.swift",
+      "sha256": "72fb388dc624aa7981c80a23cfc6e0201b28582a19cf7d809e1f4a57e9beeeaa",
+      "uid": 501
+    },
+    {
+      "bytes": 17421,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578753934051805,
+      "name": "native-attempt04/owned-package/Sources/G4SaveRecovery/AnnotationExchangeIdentity.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/owned-package/Sources/G4SaveRecovery/AnnotationExchangeIdentity.swift",
+      "sha256": "32e9c8fcfd662c8562a1d5e0f64cbfd3bde1134651472a56d637ac4a8569760b",
+      "uid": 501
+    },
+    {
+      "bytes": 110019,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578753933712806,
+      "name": "native-attempt04/owned-package/Sources/G4SaveRecovery/AnnotationExchangeLedger.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/owned-package/Sources/G4SaveRecovery/AnnotationExchangeLedger.swift",
+      "sha256": "1398b11b5d5f3793f07aa04592698e38624d1b6674473b67305ff64cfda54621",
+      "uid": 501
+    },
+    {
+      "bytes": 3520,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578753934801220,
+      "name": "native-attempt04/owned-package/Sources/G4SaveRecovery/AnnotationLocalEditorCloudKit.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/owned-package/Sources/G4SaveRecovery/AnnotationLocalEditorCloudKit.swift",
+      "sha256": "1fbb01a3c74a45978c886a2ebce1964cadbb415602e4d1202a4b088762762925",
+      "uid": 501
+    },
+    {
+      "bytes": 17494,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578753934687428,
+      "name": "native-attempt04/owned-package/Sources/G4SaveRecovery/AnnotationLocalEditorCloudOwnership.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/owned-package/Sources/G4SaveRecovery/AnnotationLocalEditorCloudOwnership.swift",
+      "sha256": "c14a53c081c11b35acd1815d03dd1cdd6b50af93a3da8543832bdb9701e16a50",
+      "uid": 501
+    },
+    {
+      "bytes": 9791,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578753934293388,
+      "name": "native-attempt04/owned-package/Sources/G4SaveRecovery/AnnotationLocalEditorModels.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/owned-package/Sources/G4SaveRecovery/AnnotationLocalEditorModels.swift",
+      "sha256": "a23f2cacc1607ee8ffb7e76e6eab547536b3bd834d1bbbd4d4c7de871028a521",
+      "uid": 501
+    },
+    {
+      "bytes": 94272,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578753934409304,
+      "name": "native-attempt04/owned-package/Sources/G4SaveRecovery/AnnotationLocalEditorPersistence.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/owned-package/Sources/G4SaveRecovery/AnnotationLocalEditorPersistence.swift",
+      "sha256": "6292cbc042928e5d0accaa5bedcbfe441c32bf52ef8a68501af133e4a2fe1b96",
+      "uid": 501
+    },
+    {
+      "bytes": 25291,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578753934512221,
+      "name": "native-attempt04/owned-package/Sources/G4SaveRecovery/AnnotationLocalEditorSession.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/owned-package/Sources/G4SaveRecovery/AnnotationLocalEditorSession.swift",
+      "sha256": "fc234e59a2bb560170a2daabc663f0e88a1141519c34cad2f2c2dc52ea7f959b",
+      "uid": 501
+    },
+    {
+      "bytes": 4515,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578753930103858,
+      "name": "native-attempt04/owned-package/Sources/G4SaveRecovery/AnnotationNode.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/owned-package/Sources/G4SaveRecovery/AnnotationNode.swift",
+      "sha256": "c27ace715087039f77265ea395f04fe041ce80dd87a283282cd0ad5f898b124f",
+      "uid": 501
+    },
+    {
+      "bytes": 27774,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578753937187338,
+      "name": "native-attempt04/owned-package/Sources/G4SaveRecovery/AnnotationOriginalEditorMount.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/owned-package/Sources/G4SaveRecovery/AnnotationOriginalEditorMount.swift",
+      "sha256": "3aca80c728589160eb304b755d08b72957cb048659359864fd4bb87a3ab204a2",
+      "uid": 501
+    },
+    {
+      "bytes": 48666,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578753930527898,
+      "name": "native-attempt04/owned-package/Sources/G4SaveRecovery/AnnotationRepository.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/owned-package/Sources/G4SaveRecovery/AnnotationRepository.swift",
+      "sha256": "b742fb2ed7efae06fdc62c4e2a75ad7a0cca89f1c1f412bc369ec6f9b64a1d54",
+      "uid": 501
+    },
+    {
+      "bytes": 16370,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578753930782689,
+      "name": "native-attempt04/owned-package/Sources/G4SaveRecovery/AnnotationStore.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/owned-package/Sources/G4SaveRecovery/AnnotationStore.swift",
+      "sha256": "ab7bf992319ce811e0b6729e8efa0982d63eab4f16eafb941430643d73afb292",
+      "uid": 501
+    },
+    {
+      "bytes": 3504,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578753936259341,
+      "name": "native-attempt04/owned-package/Sources/G4SaveRecovery/AnnotationSyncHandler.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/owned-package/Sources/G4SaveRecovery/AnnotationSyncHandler.swift",
+      "sha256": "42f673842385504947fe5f4c798282a67920c1bd051cd67558723aa5defaea7a",
+      "uid": 501
+    },
+    {
+      "bytes": 14982,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578753935317927,
+      "name": "native-attempt04/owned-package/Sources/G4SaveRecovery/CloudKitCoreManager.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/owned-package/Sources/G4SaveRecovery/CloudKitCoreManager.swift",
+      "sha256": "76dd510a376fe8e069bac715e6d1cee0ccde7b9145c4a3b6d4ad6bf3c7968a12",
+      "uid": 501
+    },
+    {
+      "bytes": 1329,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578753936119674,
+      "name": "native-attempt04/owned-package/Sources/G4SaveRecovery/CloudKitSyncable.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/owned-package/Sources/G4SaveRecovery/CloudKitSyncable.swift",
+      "sha256": "439c932ab1686853198bb953ace1195f8acb57048b979c12d540e96d4443f69d",
+      "uid": 501
+    },
+    {
+      "bytes": 1979,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578753935406051,
+      "name": "native-attempt04/owned-package/Sources/G4SaveRecovery/CloudKitUploadDebouncer.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/owned-package/Sources/G4SaveRecovery/CloudKitUploadDebouncer.swift",
+      "sha256": "20f36acf1114f2d13c3d7edbaa1979b5bdc89aa9caeabec00b818ee4cf59f9a2",
+      "uid": 501
+    },
+    {
+      "bytes": 422,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578753932818892,
+      "name": "native-attempt04/owned-package/Sources/G4SaveRecovery/ITorahAppGroupIdentifiers.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/owned-package/Sources/G4SaveRecovery/ITorahAppGroupIdentifiers.swift",
+      "sha256": "22bbf13b90e8caa66ab628c3cb0ffa36697b27719bd1b1d916a372eca3063130",
+      "uid": 501
+    },
+    {
+      "bytes": 599,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578753936493007,
+      "name": "native-attempt04/owned-package/Sources/G4SaveRecovery/LocalAnnotationCloudBoundary.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/owned-package/Sources/G4SaveRecovery/LocalAnnotationCloudBoundary.swift",
+      "sha256": "080306f6c765208bd4e2012267eb9866181e4bc25285d7beea6578d405a771b7",
+      "uid": 501
+    },
+    {
+      "bytes": 3758,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578753937090089,
+      "name": "native-attempt04/owned-package/Sources/G4SaveRecovery/LocalAnnotationEditorBoundary.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/owned-package/Sources/G4SaveRecovery/LocalAnnotationEditorBoundary.swift",
+      "sha256": "0d5eee1b035e3b05938f72e6acb08415c2a621870dd51795a90eb83eacb16b46",
+      "uid": 501
+    },
+    {
+      "bytes": 2387,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578753931959894,
+      "name": "native-attempt04/owned-package/Sources/G4SaveRecovery/MaktabahUserDataEnvironment.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/owned-package/Sources/G4SaveRecovery/MaktabahUserDataEnvironment.swift",
+      "sha256": "fa4a75ab61bcd75aaef2c5505ecba39d291292050b3f847967a847773b25841a",
+      "uid": 501
+    },
+    {
+      "bytes": 3628,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578753932591018,
+      "name": "native-attempt04/owned-package/Sources/G4SaveRecovery/MaktabahUserDataFileLease.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/owned-package/Sources/G4SaveRecovery/MaktabahUserDataFileLease.swift",
+      "sha256": "91d058b7d627c06f3a0aff9f2075c78c6e687598232f57df7072f82e902cbfe6",
+      "uid": 501
+    },
+    {
+      "bytes": 14519,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578753932312018,
+      "name": "native-attempt04/owned-package/Sources/G4SaveRecovery/MaktabahUserDataStorage.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/owned-package/Sources/G4SaveRecovery/MaktabahUserDataStorage.swift",
+      "sha256": "2da9fef54b29d7db92dd30be0313774bcef6cd13cb522d49df690452aa1ccfb0",
+      "uid": 501
+    },
+    {
+      "bytes": 6888,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578753937453796,
+      "name": "native-attempt04/owned-package/Sources/G4SaveRecovery/OriginalLocalFixturePrefix.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/owned-package/Sources/G4SaveRecovery/OriginalLocalFixturePrefix.swift",
+      "sha256": "8482c60a01a1b57a69f21f13ea6165f85bd4eabd7517142bb161a8dae536c037",
+      "uid": 501
+    },
+    {
+      "bytes": 29975,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578753931261479,
+      "name": "native-attempt04/owned-package/Sources/G4SaveRecovery/SQLiteDatabase.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/owned-package/Sources/G4SaveRecovery/SQLiteDatabase.swift",
+      "sha256": "f0b3cd80cebf6d0d8b48234732b21551e7422cb7c9c4b25046beb3a6e6f02171",
+      "uid": 501
+    },
+    {
+      "bytes": 26509,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578753937313171,
+      "name": "native-attempt04/owned-package/Sources/G4SaveRecovery/SaveRecoveryControls.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/owned-package/Sources/G4SaveRecovery/SaveRecoveryControls.swift",
+      "sha256": "3c68c8fdf7b7e5d86c959b76353d13e56120a92df878267d9c35e2bf6d92e714",
+      "uid": 501
+    },
+    {
+      "bytes": 3534,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578753933177849,
+      "name": "native-attempt04/owned-package/Sources/G4SaveRecovery/SyncPendingStore.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/owned-package/Sources/G4SaveRecovery/SyncPendingStore.swift",
+      "sha256": "ee211046bdc2e4bd8a3fc01fee9471f64b48b471b079ba5ea25a6e80de3e7f14",
+      "uid": 501
+    },
+    {
+      "bytes": 10075,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578753933464349,
+      "name": "native-attempt04/owned-package/Sources/G4SaveRecovery/TorahAnnotationEnvelope.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/owned-package/Sources/G4SaveRecovery/TorahAnnotationEnvelope.swift",
+      "sha256": "4907f35328791b0da7fa2dd85b75bc7b4162031e8c5067c461eef3b2e8260a29",
+      "uid": 501
+    },
+    {
+      "bytes": 813,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578753932994016,
+      "name": "native-attempt04/owned-package/Sources/G4SaveRecovery/UnusedIdentityActivationBoundary.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/owned-package/Sources/G4SaveRecovery/UnusedIdentityActivationBoundary.swift",
+      "sha256": "69a98d7b45eba43981a27825a3ee645580d7fb32ab7a18f2619e3be38f67756a",
+      "uid": 501
+    },
+    {
+      "bytes": 443,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578753936860756,
+      "name": "native-attempt04/owned-package/Sources/G4SaveRecovery/UnusedZstdBoundary.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/owned-package/Sources/G4SaveRecovery/UnusedZstdBoundary.swift",
+      "sha256": "5812d8159c2c67a8a824bf49667c6701d81933bfe6b5667e9909f7284dfffab6",
+      "uid": 501
+    },
+    {
+      "bytes": 124,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578859484164668,
+      "name": "native-attempt04/recovery-cases.log",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/recovery-cases.log",
+      "sha256": "f172764fda64358fa62264f189ff3b01bd360ae8f654309792ec528bcc5eb2ba",
+      "uid": 501
+    },
+    {
+      "bytes": 6019,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579438244461566,
+      "name": "native-attempt05/CLOSE-REUSE.json",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/CLOSE-REUSE.json",
+      "sha256": "1a2c97d2df39ec517d794e688b7381331f4eddfd35aa2ae293e6601b70e00f25",
+      "uid": 501
+    },
+    {
+      "bytes": 1424,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579557250755076,
+      "name": "native-attempt05/COMMANDS.json",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/COMMANDS.json",
+      "sha256": "f825c202bb3a661776d0cb0bfe0fb0419f5b2a8590d51e37909815573657a2e5",
+      "uid": 501
+    },
+    {
+      "bytes": 939,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579438185755115,
+      "name": "native-attempt05/FIXTURE-ENVIRONMENT-BINDING.json",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/FIXTURE-ENVIRONMENT-BINDING.json",
+      "sha256": "f4eb2c9f6ccd3c5bd2a2f9940f3e735d5748dd794afe7e9cce36a7fb41ace7ba",
+      "uid": 501
+    },
+    {
+      "bytes": 57668,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579558313349632,
+      "name": "native-attempt05/RESULT.json",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/RESULT.json",
+      "sha256": "bb4fe9faf84833a46af00632ea8b7e6e6965a8cce278bcdaaba50360cb991d3a",
+      "uid": 501
+    },
+    {
+      "bytes": 21050,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579438166413283,
+      "name": "native-attempt05/SOURCE-INPUTS.json",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/SOURCE-INPUTS.json",
+      "sha256": "ff9f0e225964248dbf2f389e123d32a54f3b189b0dbf88d83d24a1dd3b5ec1fb",
+      "uid": 501
+    },
+    {
+      "bytes": 61066,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579438233563591,
+      "name": "native-attempt05/baseline-ProductionUI.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/baseline-ProductionUI.swift",
+      "sha256": "3d44dd210873b7d23f9699b4067ad9fee4ffe7adad9ce8c476dbb4b53728bf91",
+      "uid": 501
+    },
+    {
+      "bytes": 1191,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579438238215788,
+      "name": "native-attempt05/baseline-close-binding.json",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/baseline-close-binding.json",
+      "sha256": "6bc510d19b043d189892bfe33382b94dfb655bf4e4ab9b81c46b8ded34ab4ed6",
+      "uid": 501
+    },
+    {
+      "bytes": 4233,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579438237603373,
+      "name": "native-attempt05/baseline-close.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/baseline-close.swift",
+      "sha256": "3a43524b5ebf802df2276e535f547c15966ea6cfccd662204263649f82081457",
+      "uid": 501
+    },
+    {
+      "bytes": 111,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579556072274385,
+      "name": "native-attempt05/binary-path.log",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/binary-path.log",
+      "sha256": "c2841b94b3722f14e5eab4ca92cc521da225d47b9028cfdb12bf87c72eea0d5a",
+      "uid": 501
+    },
+    {
+      "bytes": 63461,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579438233827132,
+      "name": "native-attempt05/candidate-ProductionUI.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/candidate-ProductionUI.swift",
+      "sha256": "341564fdff16c655b15ec3cfe2e4ffdfa10f463650b2cfcda61e13c47b8805fb",
+      "uid": 501
+    },
+    {
+      "bytes": 1575,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579438241914863,
+      "name": "native-attempt05/candidate-close-binding.json",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/candidate-close-binding.json",
+      "sha256": "3a7542f92673f14ed10307ea2f2639990fbb0c1b6f16f3d6b199154fc9efba37",
+      "uid": 501
+    },
+    {
+      "bytes": 4630,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579438241549239,
+      "name": "native-attempt05/candidate-close.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/candidate-close.swift",
+      "sha256": "f52aba83ca50156a708ee8d8621c158f68291318413d2f96661c2e999f0f3b27",
+      "uid": 501
+    },
+    {
+      "bytes": 1614,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579553510112415,
+      "name": "native-attempt05/compile.log",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/compile.log",
+      "sha256": "6de824c80087abe4191831162bca83f7375755b0dd6113f56bcf08a1d55488b9",
+      "uid": 501
+    },
+    {
+      "bytes": 8459360,
+      "gid": 20,
+      "mode": 493,
+      "mtime_ns": 1796579552832948844,
+      "name": "native-attempt05/executed-binary/G4SaveRecovery",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/swift-build/out/Products/Debug/G4SaveRecovery",
+      "sha256": "2ea8fecbd550e6cedbefdbab6616db2ac8abb3a005dfee18ddd2bdf0f57816ce",
+      "uid": 501
+    },
+    {
+      "bytes": 2387,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579438178556548,
+      "name": "native-attempt05/original-MaktabahUserDataEnvironment.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/original-MaktabahUserDataEnvironment.swift",
+      "sha256": "fa4a75ab61bcd75aaef2c5505ecba39d291292050b3f847967a847773b25841a",
+      "uid": 501
+    },
+    {
+      "bytes": 1493,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579557163824620,
+      "name": "native-attempt05/owned-fixtures/CASES.json",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-fixtures/CASES.json",
+      "sha256": "6c249cd1f7288908a63e39d42cbde4cead24d9b3b41f32e05384532a4ce2511e",
+      "uid": 501
+    },
+    {
+      "bytes": 270,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579557238273898,
+      "name": "native-attempt05/owned-fixtures/SCOPED-STORAGE.json",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-fixtures/SCOPED-STORAGE.json",
+      "sha256": "1d19f9498eb7447033b601febf85cf2e1b164e44960c8d58666893384b455a03",
+      "uid": 501
+    },
+    {
+      "bytes": 73,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579557209034844,
+      "name": "native-attempt05/owned-fixtures/SUMMARY.json",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-fixtures/SUMMARY.json",
+      "sha256": "cf8f10434149d22a6faaf859eb2d86ba4e1d184caaae348e476650f177c6b92a",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 384,
+      "mtime_ns": 1796579556630054369,
+      "name": "native-attempt05/owned-fixtures/SharedUserData/connections.lock",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-fixtures/SharedUserData/connections.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uid": 501
+    },
+    {
+      "bytes": 122880,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579556708238222,
+      "name": "native-attempt05/owned-fixtures/actual-busy/Annotations.sqlite",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-fixtures/actual-busy/Annotations.sqlite",
+      "sha256": "261ad87c5f434aa03d66e823d801faf69f8df9412dfe20b2dd7392e015d2b023",
+      "uid": 501
+    },
+    {
+      "bytes": 32768,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579556635063274,
+      "name": "native-attempt05/owned-fixtures/actual-busy/Annotations.sqlite-shm",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-fixtures/actual-busy/Annotations.sqlite-shm",
+      "sha256": "9e2fcda8578d687ce8b9f9a087a0919f916950d9db7eadc778ef2c7ddcaadfe2",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579556708831179,
+      "name": "native-attempt05/owned-fixtures/actual-busy/Annotations.sqlite-wal",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-fixtures/actual-busy/Annotations.sqlite-wal",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uid": 501
+    },
+    {
+      "bytes": 49152,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579556936991627,
+      "name": "native-attempt05/owned-fixtures/cancel-capture/Annotations.sqlite",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-fixtures/cancel-capture/Annotations.sqlite",
+      "sha256": "df177118b0647bdc7b0dae0a7b6d7a32221b9e367faa338a924e7de6fb90bc84",
+      "uid": 501
+    },
+    {
+      "bytes": 32768,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579556925124864,
+      "name": "native-attempt05/owned-fixtures/cancel-capture/Annotations.sqlite-shm",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-fixtures/cancel-capture/Annotations.sqlite-shm",
+      "sha256": "57e32d8eec8b4b8b57730685176b4a1edb2d3eb321596dd3f59259b2fdb44db2",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579556937518251,
+      "name": "native-attempt05/owned-fixtures/cancel-capture/Annotations.sqlite-wal",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-fixtures/cancel-capture/Annotations.sqlite-wal",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uid": 501
+    },
+    {
+      "bytes": 49152,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579557056095464,
+      "name": "native-attempt05/owned-fixtures/cancel-retry/Annotations.sqlite",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-fixtures/cancel-retry/Annotations.sqlite",
+      "sha256": "3baf24745ecc1c6b8cfeec5912433d2bf8964111fa0eb8cba8bccf3dd09fbe2e",
+      "uid": 501
+    },
+    {
+      "bytes": 32768,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579557037787217,
+      "name": "native-attempt05/owned-fixtures/cancel-retry/Annotations.sqlite-shm",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-fixtures/cancel-retry/Annotations.sqlite-shm",
+      "sha256": "c0324f1c67992c8bfe90fb4579cf26d4cae6bc7d79a1d2406311b467ad828cad",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579557056577713,
+      "name": "native-attempt05/owned-fixtures/cancel-retry/Annotations.sqlite-wal",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-fixtures/cancel-retry/Annotations.sqlite-wal",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uid": 501
+    },
+    {
+      "bytes": 4096,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579557059776163,
+      "name": "native-attempt05/owned-fixtures/committed-without-owner/Annotations.sqlite",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-fixtures/committed-without-owner/Annotations.sqlite",
+      "sha256": "2e96884c16791c7d4bde90a6db2c9da33c2a2aab3e52088adc148c368552a423",
+      "uid": 501
+    },
+    {
+      "bytes": 32768,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579557060456203,
+      "name": "native-attempt05/owned-fixtures/committed-without-owner/Annotations.sqlite-shm",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-fixtures/committed-without-owner/Annotations.sqlite-shm",
+      "sha256": "a82cccfd7d250292dba8edea71e645fb6d5cf1e6c5bdcee08b863174a63670d6",
+      "uid": 501
+    },
+    {
+      "bytes": 243112,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579557118614479,
+      "name": "native-attempt05/owned-fixtures/committed-without-owner/Annotations.sqlite-wal",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-fixtures/committed-without-owner/Annotations.sqlite-wal",
+      "sha256": "136d6387887110593682b657bc232c679171f6ec1fea56b32959f9082f252131",
+      "uid": 501
+    },
+    {
+      "bytes": 122880,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579557033831268,
+      "name": "native-attempt05/owned-fixtures/concurrent-retry/Annotations.sqlite",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-fixtures/concurrent-retry/Annotations.sqlite",
+      "sha256": "112c4d30bec930fd582a709a52c4f081fb5e16762eb17abd6019f4831d2fbfe8",
+      "uid": 501
+    },
+    {
+      "bytes": 32768,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579556993373741,
+      "name": "native-attempt05/owned-fixtures/concurrent-retry/Annotations.sqlite-shm",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-fixtures/concurrent-retry/Annotations.sqlite-shm",
+      "sha256": "39f25a46864e8aac48d0996a9a447dd7eecae9b26276396df5237355c299e580",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579557034794349,
+      "name": "native-attempt05/owned-fixtures/concurrent-retry/Annotations.sqlite-wal",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-fixtures/concurrent-retry/Annotations.sqlite-wal",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uid": 501
+    },
+    {
+      "bytes": 122880,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579556990107707,
+      "name": "native-attempt05/owned-fixtures/late-receipt/Annotations.sqlite",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-fixtures/late-receipt/Annotations.sqlite",
+      "sha256": "897b7613bca49c4a9962bb120e6236daf546e1eb811f323d9b0eee13425f4ab6",
+      "uid": 501
+    },
+    {
+      "bytes": 32768,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579556955743498,
+      "name": "native-attempt05/owned-fixtures/late-receipt/Annotations.sqlite-shm",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-fixtures/late-receipt/Annotations.sqlite-shm",
+      "sha256": "ca246a3fe0993aad0089727aaa1aeb7a275a6fb08d1d19090e67befbb80d28fc",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579556990647122,
+      "name": "native-attempt05/owned-fixtures/late-receipt/Annotations.sqlite-wal",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-fixtures/late-receipt/Annotations.sqlite-wal",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uid": 501
+    },
+    {
+      "bytes": 122880,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579556921527873,
+      "name": "native-attempt05/owned-fixtures/repeated-failure/Annotations.sqlite",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-fixtures/repeated-failure/Annotations.sqlite",
+      "sha256": "ea4a4c6b008fa696864fc88ff2438133f9a41405d607aa5386a9ab2674a47239",
+      "uid": 501
+    },
+    {
+      "bytes": 32768,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579556876508357,
+      "name": "native-attempt05/owned-fixtures/repeated-failure/Annotations.sqlite-shm",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-fixtures/repeated-failure/Annotations.sqlite-shm",
+      "sha256": "9919e9b471fa6240b9757c3399f3124f9342afe9f3867b94d0cd77435e9b9e25",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579556921963913,
+      "name": "native-attempt05/owned-fixtures/repeated-failure/Annotations.sqlite-wal",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-fixtures/repeated-failure/Annotations.sqlite-wal",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uid": 501
+    },
+    {
+      "bytes": 49152,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579556953728878,
+      "name": "native-attempt05/owned-fixtures/retire-capture/Annotations.sqlite",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-fixtures/retire-capture/Annotations.sqlite",
+      "sha256": "30f38dd6c7a0c54b3c777f360d7b4803b9588d7e95884e6ef41863a8563f1464",
+      "uid": 501
+    },
+    {
+      "bytes": 32768,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579556940996451,
+      "name": "native-attempt05/owned-fixtures/retire-capture/Annotations.sqlite-shm",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-fixtures/retire-capture/Annotations.sqlite-shm",
+      "sha256": "d797b5ad5da86245af150b0f6a04a22166d31e95eab93811e4ec4931d2753369",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579556954174710,
+      "name": "native-attempt05/owned-fixtures/retire-capture/Annotations.sqlite-wal",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-fixtures/retire-capture/Annotations.sqlite-wal",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uid": 501
+    },
+    {
+      "bytes": 49152,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579556873818947,
+      "name": "native-attempt05/owned-fixtures/retired-owner/Annotations.sqlite",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-fixtures/retired-owner/Annotations.sqlite",
+      "sha256": "7967b360dbbcdbc0cf7b58cd30420ad9bc35482de8a8f2e1620d98a608a98dfb",
+      "uid": 501
+    },
+    {
+      "bytes": 32768,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579556860407021,
+      "name": "native-attempt05/owned-fixtures/retired-owner/Annotations.sqlite-shm",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-fixtures/retired-owner/Annotations.sqlite-shm",
+      "sha256": "7f712c8a2f1cf740d9c67ea4176d00096b5a93f0d136daea4ab67c1505f7338c",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579556874180821,
+      "name": "native-attempt05/owned-fixtures/retired-owner/Annotations.sqlite-wal",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-fixtures/retired-owner/Annotations.sqlite-wal",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uid": 501
+    },
+    {
+      "bytes": 122880,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579556858075943,
+      "name": "native-attempt05/owned-fixtures/rich-head/Annotations.sqlite",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-fixtures/rich-head/Annotations.sqlite",
+      "sha256": "ba33ccc49fb7869652fdd76927356da334cecdb6e2f08943c93db0d13d024968",
+      "uid": 501
+    },
+    {
+      "bytes": 32768,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579556805519820,
+      "name": "native-attempt05/owned-fixtures/rich-head/Annotations.sqlite-shm",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-fixtures/rich-head/Annotations.sqlite-shm",
+      "sha256": "ee7397f6483a45168501b3784070414462a6a0ebeb8cfdb477d3004178c8fa70",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579556858771358,
+      "name": "native-attempt05/owned-fixtures/rich-head/Annotations.sqlite-wal",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-fixtures/rich-head/Annotations.sqlite-wal",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uid": 501
+    },
+    {
+      "bytes": 49152,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579556801554080,
+      "name": "native-attempt05/owned-fixtures/source-conflict/Annotations.sqlite",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-fixtures/source-conflict/Annotations.sqlite",
+      "sha256": "42151964ffc48a1a38905e16ad8a3b0fe8f93d038cd55d4ab49872fdfcc3a5a7",
+      "uid": 501
+    },
+    {
+      "bytes": 32768,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579556786293033,
+      "name": "native-attempt05/owned-fixtures/source-conflict/Annotations.sqlite-shm",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-fixtures/source-conflict/Annotations.sqlite-shm",
+      "sha256": "420956129b79a3ba4226653284e5961f61858b6936b99f4cae29e4744dda7417",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579556802305245,
+      "name": "native-attempt05/owned-fixtures/source-conflict/Annotations.sqlite-wal",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-fixtures/source-conflict/Annotations.sqlite-wal",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uid": 501
+    },
+    {
+      "bytes": 122880,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579556783702039,
+      "name": "native-attempt05/owned-fixtures/uncertain-ack/Annotations.sqlite",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-fixtures/uncertain-ack/Annotations.sqlite",
+      "sha256": "ee0bddfe7886172c46b17d0bf67b161e793ad67375efc11b3e4145c3341024b0",
+      "uid": 501
+    },
+    {
+      "bytes": 32768,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579556713303460,
+      "name": "native-attempt05/owned-fixtures/uncertain-ack/Annotations.sqlite-shm",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-fixtures/uncertain-ack/Annotations.sqlite-shm",
+      "sha256": "d1c8a371a40d6518a60a58671cbd8ec66ba2ba93a28a306b123da058c498ee90",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579556784418954,
+      "name": "native-attempt05/owned-fixtures/uncertain-ack/Annotations.sqlite-wal",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-fixtures/uncertain-ack/Annotations.sqlite-wal",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uid": 501
+    },
+    {
+      "bytes": 546,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579438245033773,
+      "name": "native-attempt05/owned-package/Package.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-package/Package.swift",
+      "sha256": "7024cd63cc9784525cbb04446d27907baf4193c8a166ac685a52f5d003347bfa",
+      "uid": 501
+    },
+    {
+      "bytes": 1580,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579438166869157,
+      "name": "native-attempt05/owned-package/Sources/G4SaveRecovery/Annotation.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-package/Sources/G4SaveRecovery/Annotation.swift",
+      "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7",
+      "uid": 501
+    },
+    {
+      "bytes": 1589,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579438167344031,
+      "name": "native-attempt05/owned-package/Sources/G4SaveRecovery/AnnotationChangeTypes.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-package/Sources/G4SaveRecovery/AnnotationChangeTypes.swift",
+      "sha256": "50b4f7de8063055ba59ca8dbf1bb626916d013485186adadfdc67dde5a9fdb1b",
+      "uid": 501
+    },
+    {
+      "bytes": 16615,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579438176275636,
+      "name": "native-attempt05/owned-package/Sources/G4SaveRecovery/AnnotationCloudEnvelope.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-package/Sources/G4SaveRecovery/AnnotationCloudEnvelope.swift",
+      "sha256": "161d12a38cf5ec92608b9510c6fc2f8e5a9fb966cc2c0b5ce3f772318d8364e5",
+      "uid": 501
+    },
+    {
+      "bytes": 26893,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579438176805302,
+      "name": "native-attempt05/owned-package/Sources/G4SaveRecovery/AnnotationCloudEnvelopeCloudKit.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-package/Sources/G4SaveRecovery/AnnotationCloudEnvelopeCloudKit.swift",
+      "sha256": "afca0ca1670c924e208ed05353d020ec6dda5491dede732e0192b3aa44e57c74",
+      "uid": 501
+    },
+    {
+      "bytes": 70817,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579438176485136,
+      "name": "native-attempt05/owned-package/Sources/G4SaveRecovery/AnnotationCloudEnvelopeStore.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-package/Sources/G4SaveRecovery/AnnotationCloudEnvelopeStore.swift",
+      "sha256": "ea3b3fc3cd9b91c352dcc634c4580543a0f2a888ea75d230dccec0c44e720044",
+      "uid": 501
+    },
+    {
+      "bytes": 854,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579438168227446,
+      "name": "native-attempt05/owned-package/Sources/G4SaveRecovery/AnnotationCloudImportIdentity.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-package/Sources/G4SaveRecovery/AnnotationCloudImportIdentity.swift",
+      "sha256": "176c9caa5780dafff2622f2e2fbf40410f66bbaab3a10bbbcfffcac80ee9c787",
+      "uid": 501
+    },
+    {
+      "bytes": 317,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579438167736989,
+      "name": "native-attempt05/owned-package/Sources/G4SaveRecovery/AnnotationEvent.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-package/Sources/G4SaveRecovery/AnnotationEvent.swift",
+      "sha256": "72fb388dc624aa7981c80a23cfc6e0201b28582a19cf7d809e1f4a57e9beeeaa",
+      "uid": 501
+    },
+    {
+      "bytes": 17421,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579438172223145,
+      "name": "native-attempt05/owned-package/Sources/G4SaveRecovery/AnnotationExchangeIdentity.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-package/Sources/G4SaveRecovery/AnnotationExchangeIdentity.swift",
+      "sha256": "32e9c8fcfd662c8562a1d5e0f64cbfd3bde1134651472a56d637ac4a8569760b",
+      "uid": 501
+    },
+    {
+      "bytes": 110019,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579438171566897,
+      "name": "native-attempt05/owned-package/Sources/G4SaveRecovery/AnnotationExchangeLedger.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-package/Sources/G4SaveRecovery/AnnotationExchangeLedger.swift",
+      "sha256": "1398b11b5d5f3793f07aa04592698e38624d1b6674473b67305ff64cfda54621",
+      "uid": 501
+    },
+    {
+      "bytes": 3520,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579438175856179,
+      "name": "native-attempt05/owned-package/Sources/G4SaveRecovery/AnnotationLocalEditorCloudKit.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-package/Sources/G4SaveRecovery/AnnotationLocalEditorCloudKit.swift",
+      "sha256": "1fbb01a3c74a45978c886a2ebce1964cadbb415602e4d1202a4b088762762925",
+      "uid": 501
+    },
+    {
+      "bytes": 17494,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579438175478638,
+      "name": "native-attempt05/owned-package/Sources/G4SaveRecovery/AnnotationLocalEditorCloudOwnership.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-package/Sources/G4SaveRecovery/AnnotationLocalEditorCloudOwnership.swift",
+      "sha256": "c14a53c081c11b35acd1815d03dd1cdd6b50af93a3da8543832bdb9701e16a50",
+      "uid": 501
+    },
+    {
+      "bytes": 9791,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579438172395395,
+      "name": "native-attempt05/owned-package/Sources/G4SaveRecovery/AnnotationLocalEditorModels.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-package/Sources/G4SaveRecovery/AnnotationLocalEditorModels.swift",
+      "sha256": "a23f2cacc1607ee8ffb7e76e6eab547536b3bd834d1bbbd4d4c7de871028a521",
+      "uid": 501
+    },
+    {
+      "bytes": 94272,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579438173419434,
+      "name": "native-attempt05/owned-package/Sources/G4SaveRecovery/AnnotationLocalEditorPersistence.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-package/Sources/G4SaveRecovery/AnnotationLocalEditorPersistence.swift",
+      "sha256": "6292cbc042928e5d0accaa5bedcbfe441c32bf52ef8a68501af133e4a2fe1b96",
+      "uid": 501
+    },
+    {
+      "bytes": 25291,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579438175014639,
+      "name": "native-attempt05/owned-package/Sources/G4SaveRecovery/AnnotationLocalEditorSession.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-package/Sources/G4SaveRecovery/AnnotationLocalEditorSession.swift",
+      "sha256": "fc234e59a2bb560170a2daabc663f0e88a1141519c34cad2f2c2dc52ea7f959b",
+      "uid": 501
+    },
+    {
+      "bytes": 4515,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579438167114365,
+      "name": "native-attempt05/owned-package/Sources/G4SaveRecovery/AnnotationNode.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-package/Sources/G4SaveRecovery/AnnotationNode.swift",
+      "sha256": "c27ace715087039f77265ea395f04fe041ce80dd87a283282cd0ad5f898b124f",
+      "uid": 501
+    },
+    {
+      "bytes": 27774,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579438178339257,
+      "name": "native-attempt05/owned-package/Sources/G4SaveRecovery/AnnotationOriginalEditorMount.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-package/Sources/G4SaveRecovery/AnnotationOriginalEditorMount.swift",
+      "sha256": "3aca80c728589160eb304b755d08b72957cb048659359864fd4bb87a3ab204a2",
+      "uid": 501
+    },
+    {
+      "bytes": 48666,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579438168058738,
+      "name": "native-attempt05/owned-package/Sources/G4SaveRecovery/AnnotationRepository.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-package/Sources/G4SaveRecovery/AnnotationRepository.swift",
+      "sha256": "b742fb2ed7efae06fdc62c4e2a75ad7a0cca89f1c1f412bc369ec6f9b64a1d54",
+      "uid": 501
+    },
+    {
+      "bytes": 16370,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579438168365279,
+      "name": "native-attempt05/owned-package/Sources/G4SaveRecovery/AnnotationStore.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-package/Sources/G4SaveRecovery/AnnotationStore.swift",
+      "sha256": "ab7bf992319ce811e0b6729e8efa0982d63eab4f16eafb941430643d73afb292",
+      "uid": 501
+    },
+    {
+      "bytes": 3504,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579438177879591,
+      "name": "native-attempt05/owned-package/Sources/G4SaveRecovery/AnnotationSyncHandler.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-package/Sources/G4SaveRecovery/AnnotationSyncHandler.swift",
+      "sha256": "42f673842385504947fe5f4c798282a67920c1bd051cd67558723aa5defaea7a",
+      "uid": 501
+    },
+    {
+      "bytes": 14982,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579438177059009,
+      "name": "native-attempt05/owned-package/Sources/G4SaveRecovery/CloudKitCoreManager.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-package/Sources/G4SaveRecovery/CloudKitCoreManager.swift",
+      "sha256": "76dd510a376fe8e069bac715e6d1cee0ccde7b9145c4a3b6d4ad6bf3c7968a12",
+      "uid": 501
+    },
+    {
+      "bytes": 1329,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579438177746758,
+      "name": "native-attempt05/owned-package/Sources/G4SaveRecovery/CloudKitSyncable.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-package/Sources/G4SaveRecovery/CloudKitSyncable.swift",
+      "sha256": "439c932ab1686853198bb953ace1195f8acb57048b979c12d540e96d4443f69d",
+      "uid": 501
+    },
+    {
+      "bytes": 1979,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579438177327551,
+      "name": "native-attempt05/owned-package/Sources/G4SaveRecovery/CloudKitUploadDebouncer.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-package/Sources/G4SaveRecovery/CloudKitUploadDebouncer.swift",
+      "sha256": "20f36acf1114f2d13c3d7edbaa1979b5bdc89aa9caeabec00b818ee4cf59f9a2",
+      "uid": 501
+    },
+    {
+      "bytes": 422,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579438170184233,
+      "name": "native-attempt05/owned-package/Sources/G4SaveRecovery/ITorahAppGroupIdentifiers.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-package/Sources/G4SaveRecovery/ITorahAppGroupIdentifiers.swift",
+      "sha256": "22bbf13b90e8caa66ab628c3cb0ffa36697b27719bd1b1d916a372eca3063130",
+      "uid": 501
+    },
+    {
+      "bytes": 599,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579438178029549,
+      "name": "native-attempt05/owned-package/Sources/G4SaveRecovery/LocalAnnotationCloudBoundary.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-package/Sources/G4SaveRecovery/LocalAnnotationCloudBoundary.swift",
+      "sha256": "080306f6c765208bd4e2012267eb9866181e4bc25285d7beea6578d405a771b7",
+      "uid": 501
+    },
+    {
+      "bytes": 3758,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579438178228007,
+      "name": "native-attempt05/owned-package/Sources/G4SaveRecovery/LocalAnnotationEditorBoundary.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-package/Sources/G4SaveRecovery/LocalAnnotationEditorBoundary.swift",
+      "sha256": "0d5eee1b035e3b05938f72e6acb08415c2a621870dd51795a90eb83eacb16b46",
+      "uid": 501
+    },
+    {
+      "bytes": 3628,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579438169815026,
+      "name": "native-attempt05/owned-package/Sources/G4SaveRecovery/MaktabahUserDataFileLease.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-package/Sources/G4SaveRecovery/MaktabahUserDataFileLease.swift",
+      "sha256": "91d058b7d627c06f3a0aff9f2075c78c6e687598232f57df7072f82e902cbfe6",
+      "uid": 501
+    },
+    {
+      "bytes": 14519,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579438169323860,
+      "name": "native-attempt05/owned-package/Sources/G4SaveRecovery/MaktabahUserDataStorage.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-package/Sources/G4SaveRecovery/MaktabahUserDataStorage.swift",
+      "sha256": "2da9fef54b29d7db92dd30be0313774bcef6cd13cb522d49df690452aa1ccfb0",
+      "uid": 501
+    },
+    {
+      "bytes": 6888,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579438186510947,
+      "name": "native-attempt05/owned-package/Sources/G4SaveRecovery/OriginalLocalFixturePrefix.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-package/Sources/G4SaveRecovery/OriginalLocalFixturePrefix.swift",
+      "sha256": "8482c60a01a1b57a69f21f13ea6165f85bd4eabd7517142bb161a8dae536c037",
+      "uid": 501
+    },
+    {
+      "bytes": 1545,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579438185212241,
+      "name": "native-attempt05/owned-package/Sources/G4SaveRecovery/OwnedUserDataEnvironment.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-package/Sources/G4SaveRecovery/OwnedUserDataEnvironment.swift",
+      "sha256": "88388d9691c47c40398a7aa59cbd3d2085e8460b003e83bd2701b285e6e61db5",
+      "uid": 501
+    },
+    {
+      "bytes": 29975,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579438168654278,
+      "name": "native-attempt05/owned-package/Sources/G4SaveRecovery/SQLiteDatabase.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-package/Sources/G4SaveRecovery/SQLiteDatabase.swift",
+      "sha256": "f0b3cd80cebf6d0d8b48234732b21551e7422cb7c9c4b25046beb3a6e6f02171",
+      "uid": 501
+    },
+    {
+      "bytes": 27433,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579438178460048,
+      "name": "native-attempt05/owned-package/Sources/G4SaveRecovery/SaveRecoveryControls.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-package/Sources/G4SaveRecovery/SaveRecoveryControls.swift",
+      "sha256": "ed8c9a4590995b696a53d6f87d451b54b5a1cdbefa0ef8ef0879487fae463331",
+      "uid": 501
+    },
+    {
+      "bytes": 3534,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579438170501233,
+      "name": "native-attempt05/owned-package/Sources/G4SaveRecovery/SyncPendingStore.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-package/Sources/G4SaveRecovery/SyncPendingStore.swift",
+      "sha256": "ee211046bdc2e4bd8a3fc01fee9471f64b48b471b079ba5ea25a6e80de3e7f14",
+      "uid": 501
+    },
+    {
+      "bytes": 10075,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579438170778649,
+      "name": "native-attempt05/owned-package/Sources/G4SaveRecovery/TorahAnnotationEnvelope.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-package/Sources/G4SaveRecovery/TorahAnnotationEnvelope.swift",
+      "sha256": "4907f35328791b0da7fa2dd85b75bc7b4162031e8c5067c461eef3b2e8260a29",
+      "uid": 501
+    },
+    {
+      "bytes": 443,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579438178132965,
+      "name": "native-attempt05/owned-package/Sources/G4SaveRecovery/UnusedZstdBoundary.swift",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-package/Sources/G4SaveRecovery/UnusedZstdBoundary.swift",
+      "sha256": "5812d8159c2c67a8a824bf49667c6701d81933bfe6b5667e9909f7284dfffab6",
+      "uid": 501
+    },
+    {
+      "bytes": 903,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579557250135578,
+      "name": "native-attempt05/recovery-cases.log",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/recovery-cases.log",
+      "sha256": "6e6351b40a7614f6a7a6b938317c6f204993e074b5105735827efd1ad202fa4d",
+      "uid": 501
+    },
+    {
+      "bytes": 19771,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577373083871157,
+      "name": "native-controller01.stderr",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-controller01.stderr",
+      "sha256": "4f432774d11a271e2160cf3b4e50ab3101f3e1cfd4bc1c4cf068a7d5ff46c466",
+      "uid": 501
+    },
+    {
+      "bytes": 579,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577363718356260,
+      "name": "native-controller01.stdout",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-controller01.stdout",
+      "sha256": "a608859e6d56e3426934b781250043370b27b2155efb0698e3ce46fa3ff5ed89",
+      "uid": 501
+    },
+    {
+      "bytes": 30,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577890100435196,
+      "name": "native-controller03.stderr",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-controller03.stderr",
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e",
+      "uid": 501
+    },
+    {
+      "bytes": 171,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577946134704557,
+      "name": "native-controller03.stdout",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-controller03.stdout",
+      "sha256": "10a568af09fc632ebbe1d7eff2352e34e168780e16b65e035e9c2304544eb81a",
+      "uid": 501
+    },
+    {
+      "bytes": 30,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578750604205298,
+      "name": "native-controller04.stderr",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-controller04.stderr",
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e",
+      "uid": 501
+    },
+    {
+      "bytes": 179,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578861716135806,
+      "name": "native-controller04.stdout",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-controller04.stdout",
+      "sha256": "b2dc286b1aa63306f90148a4879858795928542933bccb38f7044993bcd87bd2",
+      "uid": 501
+    },
+    {
+      "bytes": 30,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579436839811507,
+      "name": "native-controller05.stderr",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-controller05.stderr",
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e",
+      "uid": 501
+    },
+    {
+      "bytes": 249,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579558316358208,
+      "name": "native-controller05.stdout",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-controller05.stdout",
+      "sha256": "91b0a7227d7fc5bfab639f88705048c3ac91346b38b3d472fadd5d8b79a10c02",
+      "uid": 501
+    },
+    {
+      "bytes": 5306,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796578749027744864,
+      "name": "native-supervisor04.py",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-supervisor04.py",
+      "sha256": "b7b0e2ade313c24c96ea04b3231bd227fca3055fdb91e5c4986164dcdb08cb30",
+      "uid": 501
+    },
+    {
+      "bytes": 5306,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796579433949205580,
+      "name": "native-supervisor05.py",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-supervisor05.py",
+      "sha256": "4efb12180fae6fe5d75b4b2cf0e14a9f8d295b8bd0afdd7e5b72a67b160bf756",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577361428439196,
+      "name": "status.stderr",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/status.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": 1796577361428253280,
+      "name": "status.stdout",
+      "original_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/status.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "uid": 501
+    }
+  ],
+  "kind": "closed-native-component-evidence-copy-no-retirement-authorization",
+  "native_cases": {
+    "assertions": 163,
+    "cases": 14,
+    "failed": 0,
+    "passed": 14
+  },
+  "original_live_group_store_or_file_lease_executed": false,
+  "owner": "/root/core_search",
+  "platform_group_resolver_invoked_in_failed_attempt04": true,
+  "recorded_utc": "2026-12-06T17:55:43.326387+00:00",
+  "schema": 1,
+  "scope_note": "The platform resolver ran in04; the protection guard stopped before repository/FileLease execution.05 uses only its owned namespace.",
+  "source": "c245893e091dd6bc8432008ee1ff988195a61248",
+  "source_originals_retained": true
+}

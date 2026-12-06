@@ -1,6 +1,91 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "Retry Save": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retry Save"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ניסיון שמירה נוסף"
+          }
+        }
+      }
+    },
+    "The save could not be confirmed. Your captured changes remain available while this editor stays open.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The save could not be confirmed. Your captured changes remain available while this editor stays open."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן היה לאשר את השמירה. השינויים שלך נשארים זמינים כל עוד העורך הזה פתוח."
+          }
+        }
+      }
+    },
+    "This editor can no longer save this draft. Saving has not been confirmed.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This editor can no longer save this draft. Saving has not been confirmed."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העורך הזה אינו יכול עוד לשמור את הטיוטה. לא התקבל אישור לשמירה."
+          }
+        }
+      }
+    },
+    "Keep draft open": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep draft open"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "השארת הטיוטה פתוחה"
+          }
+        }
+      }
+    },
+    "Saving has not been confirmed. Closing discards this draft; an earlier save may already have updated the saved note.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saving has not been confirmed. Closing discards this draft; an earlier save may already have updated the saved note."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא התקבל אישור לשמירה. סגירת העורך תבטל את הטיוטה, אך ייתכן שניסיון השמירה הקודם כבר עדכן את ההערה השמורה."
+          }
+        }
+      }
+    },
     "Save before opening Mini Apps?": {
       "extractionState": "manual",
       "localizations": {

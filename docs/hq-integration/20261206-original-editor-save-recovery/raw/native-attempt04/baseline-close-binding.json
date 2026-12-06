@@ -1,0 +1,20 @@
+{
+  "scope": "EXACT_PRODUCTION_CLOSE_METHODS_IN_DECLARED_FOUNDATION_UI_BOUNDARY",
+  "source_sha256": "3d44dd210873b7d23f9699b4067ad9fee4ffe7adad9ce8c476dbb4b53728bf91",
+  "shell_sha256": "3a43524b5ebf802df2276e535f547c15966ea6cfccd662204263649f82081457",
+  "candidate_api": false,
+  "exact_declarations": [
+    "    var canClose: Bool { stage != .saving }",
+    "    func close() {\n        guard canClose else { return }\n        retire()\n    }",
+    "    private func closeOriginalEditor() {\n        guard model.canClose else { return }\n        model.close()\n        #if !MAKTABAH_EXTENSION\n        if let closeRetainedPresentation { closeRetainedPresentation(); return }\n        #endif\n        dismiss()\n    }"
+  ],
+  "static_view_connections": {
+    "interactive_dismissal_is_disabled_for_unsaved_or_inflight": false,
+    "visible_close_requires_discard_even_when_save_is_disabled": false,
+    "destructive_button_passes_explicit_discard": false,
+    "uncertain_discard_does_not_promise_unchanged_saved_note": false
+  },
+  "native_ui_executed": 0,
+  "gestures_executed": 0,
+  "boundary": "Stage/mount state, retire/dismiss/window callbacks only; no rendering, SDK or database"
+}

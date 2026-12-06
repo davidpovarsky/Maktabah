@@ -1,0 +1,20 @@
+[
+  "/Users/m1/.local/bin/mac-storage",
+  "build",
+  "--workspace",
+  "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/source",
+  "--project",
+  "Maktabah / Otzaria",
+  "--profile",
+  "original-g4-save-recovery-e4c21e0a-01",
+  "--need-gib",
+  "1",
+  "--margin-gib",
+  "4",
+  "--",
+  "/usr/bin/python3",
+  "-B",
+  "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/source/Tests/HQ/original-editor-save-recovery/run_native.py",
+  "--output",
+  "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt01"
+]

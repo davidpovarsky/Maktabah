@@ -1,0 +1,18 @@
+{
+  "source": "c245893e091dd6bc8432008ee1ff988195a61248",
+  "returncode": 0,
+  "lease": "/Users/m1/.local/state/mac-storage/leases/68b2420cbc4f0686a0513423.json",
+  "actual_host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "result_path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/RESULT.json",
+  "finished": "2026-12-06T17:52:38.383293+00:00",
+  "status": "PASS_APPLE_FOUNDATION_HOST_RECOVERY_AND_EXACT_CLOSE_BOUNDARY",
+  "error": null,
+  "summary": {
+    "assertions": 163,
+    "cases": 14,
+    "failed": 0,
+    "passed": 14
+  },
+  "source_unchanged": true,
+  "result_sha256": "bb4fe9faf84833a46af00632ea8b7e6e6965a8cce278bcdaaba50360cb991d3a"
+}

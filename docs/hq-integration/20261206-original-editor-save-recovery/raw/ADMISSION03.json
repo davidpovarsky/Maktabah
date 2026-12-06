@@ -1,0 +1,33 @@
+{
+  "before_bytes": 60271497216,
+  "incremental_bytes": 1073741824,
+  "os_margin_bytes": 4294967296,
+  "required_with_live_peers": 16106127360,
+  "peers": [
+    {
+      "workspace": "/Users/m1/builds/lorvex-final-173-gesture-20261206",
+      "project": "Lorvex",
+      "pid": 89718,
+      "child_pid": 89720,
+      "profile": "ios27-final-candidate173-gesture",
+      "estimate_incremental_bytes": 8589934592
+    },
+    {
+      "workspace": "/Users/m1/builds/otz-sdk-debug-custody-e4c21e0a/archive-01",
+      "project": "otzaria",
+      "pid": 91632,
+      "child_pid": 91909,
+      "profile": "original-sdk-encrypted-custody-readback",
+      "estimate_incremental_bytes": 2147483648
+    }
+  ],
+  "load": [
+    115.28515625,
+    443.70751953125,
+    294.48974609375
+  ],
+  "source": "495226c18c5756d9b6a27ded3e09482b3f3ad940",
+  "actual_host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "original_storage_module_sha256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+  "route": "Original plan/lock/lease/audit functions for non-Xcode SwiftPM component; no tool modification"
+}

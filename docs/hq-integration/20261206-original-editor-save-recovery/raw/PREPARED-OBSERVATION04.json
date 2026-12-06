@@ -1,0 +1,29 @@
+{
+  "now": "2026-12-06T17:38:28.083202+00:00",
+  "actualhost": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "load": [
+    391.2890625,
+    532.51708984375,
+    407.3203125
+  ],
+  "vm_stat": {
+    "exit": 0,
+    "stdout": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    25835.\nPages active:                                 136214.\nPages inactive:                               124148.\nPages speculative:                             10591.\nPages throttled:                                   0.\nPages wired down:                             508105.\nPages purgeable:                                1760.\n\"Translation faults\":                    49994208902.\nPages copy-on-write:                      1393707935.\nPages zero filled:                       21334004468.\nPages reactivated:                        3059826711.\nPages purged:                              170602314.\nFile-backed pages:                            144949.\nAnonymous pages:                              126004.\nPages stored in compressor:                   634873.\nPages occupied by compressor:                 210138.\nDecompressions:                           2787725811.\nCompressions:                             4062052481.\nPageins:                                  2391427760.\nPageouts:                                   10382498.\nSwapins:                                    40701337.\nSwapouts:                                   49524643.\n",
+    "stderr": ""
+  },
+  "pressure": {
+    "exit": 0,
+    "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 29%\n",
+    "stderr": ""
+  },
+  "source": {
+    "exit": 0,
+    "stdout": "e58eda6a58c0c8d9ac412ba0b78165c39ab1fe05\n",
+    "stderr": ""
+  },
+  "git_status": {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}

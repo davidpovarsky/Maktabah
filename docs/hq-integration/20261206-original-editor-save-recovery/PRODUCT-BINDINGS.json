@@ -1,0 +1,33 @@
+{
+  "base": "b474116f4cb515190f7323c480e15d1b0ceb12cb",
+  "files": {
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorMount.swift": {
+      "baseline_bytes": 21971,
+      "baseline_git_blob": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+      "baseline_sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0",
+      "candidate_bytes": 27774,
+      "candidate_git_blob": "d5b12fd2bc35791a57d769d5b951dd3e1404a2cc",
+      "candidate_sha256": "3aca80c728589160eb304b755d08b72957cb048659359864fd4bb87a3ab204a2"
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift": {
+      "baseline_bytes": 61066,
+      "baseline_git_blob": "a1a48da768d6cab93c117ac44b23f896f0fa8a04",
+      "baseline_sha256": "3d44dd210873b7d23f9699b4067ad9fee4ffe7adad9ce8c476dbb4b53728bf91",
+      "candidate_bytes": 63461,
+      "candidate_git_blob": "6ed9c5791c8e30565cac27875528709b74a308c8",
+      "candidate_sha256": "341564fdff16c655b15ec3cfe2e4ffdfa10f463650b2cfcda61e13c47b8805fb"
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/OriginalAnnotationEditor.xcstrings": {
+      "baseline_bytes": 86369,
+      "baseline_git_blob": "a9c6555820ec0ed58bf261894eab66d9c459e66e",
+      "baseline_sha256": "69cfbde0256d332bdefc563b7f675a96e66e4644c5a595f2bed0b31e5416909f",
+      "candidate_bytes": 89167,
+      "candidate_git_blob": "19aef5d4a62559a1767bfc4e628c292b867def1f",
+      "candidate_sha256": "17bb1f92f78ef07452634d52363ca137218972bb581f1a65df7135b838da4327"
+    }
+  },
+  "patch_sha256": "af9d55fc559a1bb0d319b7906e8d79a64cf636b005793bf0796c22e83fbc5efa",
+  "product_commit": "495226c18c5756d9b6a27ded3e09482b3f3ad940",
+  "runtime_source": "c245893e091dd6bc8432008ee1ff988195a61248",
+  "sdk_or_pbx_delta": false
+}

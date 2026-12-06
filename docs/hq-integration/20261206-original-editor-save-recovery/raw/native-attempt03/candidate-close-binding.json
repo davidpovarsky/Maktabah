@@ -1,0 +1,22 @@
+{
+  "scope": "EXACT_PRODUCTION_CLOSE_METHODS_IN_DECLARED_FOUNDATION_UI_BOUNDARY",
+  "source_sha256": "341564fdff16c655b15ec3cfe2e4ffdfa10f463650b2cfcda61e13c47b8805fb",
+  "shell_sha256": "f52aba83ca50156a708ee8d8621c158f68291318413d2f96661c2e999f0f3b27",
+  "candidate_api": true,
+  "exact_declarations": [
+    "    var canClose: Bool { stage != .saving && !closed }",
+    "    var hasUnconfirmedSave: Bool { mount?.hasUnconfirmedSave == true }",
+    "    var requiresDiscardConfirmation: Bool {\n        !closed && (stage == .editing || hasUnconfirmedSave)\n    }",
+    "@discardableResult\n    func close(discardingChanges: Bool = false) -> Bool {\n        guard canClose, !requiresDiscardConfirmation || discardingChanges else { return false }\n        retire()\n        return true\n    }",
+    "    private func closeOriginalEditor(discardingChanges: Bool = false) {\n        guard model.close(discardingChanges: discardingChanges) else { return }\n        #if !MAKTABAH_EXTENSION\n        if let closeRetainedPresentation { closeRetainedPresentation(); return }\n        #endif\n        dismiss()\n    }"
+  ],
+  "static_view_connections": {
+    "interactive_dismissal_is_disabled_for_unsaved_or_inflight": true,
+    "visible_close_requires_discard_even_when_save_is_disabled": true,
+    "destructive_button_passes_explicit_discard": true,
+    "uncertain_discard_does_not_promise_unchanged_saved_note": true
+  },
+  "native_ui_executed": 0,
+  "gestures_executed": 0,
+  "boundary": "Stage/mount state, retire/dismiss/window callbacks only; no rendering, SDK or database"
+}

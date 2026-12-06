@@ -1,0 +1,57 @@
+[
+  {
+    "label": "clone",
+    "argv": [
+      "git",
+      "clone",
+      "--filter=blob:none",
+      "--depth",
+      "2",
+      "--sparse",
+      "--single-branch",
+      "--branch",
+      "otz/g4-save-recovery-e4c21e0a",
+      "https://github.com/davidpovarsky/Maktabah.git",
+      "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/source"
+    ],
+    "rc": 0
+  },
+  {
+    "label": "materialize",
+    "argv": [
+      "git",
+      "-C",
+      "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/source",
+      "sparse-checkout",
+      "set",
+      "Source/ChavrusaText/Annotations/LocalEditor",
+      "Source/Otzaria/Actions",
+      "Tests/HQ/original-editor-save-recovery",
+      "docs/hq-integration/20261206-original-editor-save-recovery"
+    ],
+    "rc": 0
+  },
+  {
+    "label": "head",
+    "argv": [
+      "git",
+      "-C",
+      "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/source",
+      "rev-parse",
+      "HEAD"
+    ],
+    "rc": 0
+  },
+  {
+    "label": "status",
+    "argv": [
+      "git",
+      "-C",
+      "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/source",
+      "status",
+      "--porcelain",
+      "--untracked-files=all"
+    ],
+    "rc": 0
+  }
+]

@@ -1,0 +1,502 @@
+diff --git a/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorMount.swift b/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorMount.swift
+index 6a625c721..d5b12fd2b 100644
+--- a/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorMount.swift
++++ b/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorMount.swift
+@@ -1,3 +1,107 @@
++import Foundation
++import SQLite3
++
++/// Owns one complete, original prepared save while the same host remains alive.
++/// Retrying never prepares a second intent, recaptures a native editor, changes
++/// a mutation ID or treats a thrown call as a durable acknowledgement.
++@MainActor
++final class AnnotationOriginalEditorSaveAttempt<Intent: Sendable, Outcome: Sendable> {
++    private(set) var retainedIntent: Intent?
++    private(set) var completedOutcome: Outcome?
++    private(set) var hasStarted = false
++    private(set) var isBusy = false
++    private var retired = false
++    private var retryableFailure = false
++
++    var canRetry: Bool {
++        !retired && !isBusy && retryableFailure && retainedIntent != nil && completedOutcome == nil
++    }
++
++    func perform(
++        preparing: () async throws -> Intent,
++        committing: (Intent) async throws -> Outcome
++    ) async throws -> Outcome {
++        guard !retired, !hasStarted else { throw AnnotationOriginalEditorSaveAttemptError.unavailable }
++        hasStarted = true
++        isBusy = true
++        defer { isBusy = false }
++        do {
++            try Task.checkCancellation()
++            let intent = try await preparing()
++            // Retain exact opaque body and source/revision/operation identity
++            // before any canonical storage attempt can suspend or throw.
++            retainedIntent = intent
++            try Task.checkCancellation()
++            guard !retired else { throw AnnotationOriginalEditorSaveAttemptError.unavailable }
++            let outcome = try await committing(intent)
++            // A real receipt remains a commit even after cancellation/retirement.
++            // There must be no throwing currentness check after this await.
++            completedOutcome = outcome
++            retryableFailure = false
++            return outcome
++        } catch {
++            recordFailure(error)
++            throw error
++        }
++    }
++
++    func retry(
++        validatingOwner: () throws -> Void,
++        committing: (Intent) async throws -> Outcome
++    ) async throws -> Outcome {
++        guard canRetry, let intent = retainedIntent else {
++            throw AnnotationOriginalEditorSaveAttemptError.unavailable
++        }
++        isBusy = true
++        retryableFailure = false
++        defer { isBusy = false }
++        do {
++            try Task.checkCancellation()
++            try validatingOwner()
++            try Task.checkCancellation()
++            guard !retired else { throw AnnotationOriginalEditorSaveAttemptError.unavailable }
++            let outcome = try await committing(intent)
++            completedOutcome = outcome
++            return outcome
++        } catch {
++            recordFailure(error)
++            throw error
++        }
++    }
++
++    /// Retirement fences future attempts without clearing captured bytes or
++    /// suppressing a receipt from an already admitted commit.
++    func retire() { retired = true }
++
++    private func recordFailure(_ error: any Error) {
++        retryableFailure = retainedIntent != nil && !retired && !Task.isCancelled
++            && AnnotationOriginalEditorSaveFailure.isRetryable(error)
++    }
++}
++
++enum AnnotationOriginalEditorSaveAttemptError: Error, Sendable, Equatable {
++    case unavailable
++}
++
++enum AnnotationOriginalEditorSaveFailure {
++    /// The original driver exposes SQLite error messages, not result codes.
++    /// Admit only exact canonical SQLite transient/storage-failure messages.
++    /// Ownership, CAS, schema, binding, corruption and unknown failures stay
++    /// terminal; an arbitrary localized error cannot enable a repeated write.
++    static func isRetryable(_ error: any Error) -> Bool {
++        guard let error = error as? SQLiteError else { return false }
++        let message: String
++        switch error {
++        case .prepareFailed(let value), .executionFailed(let value): message = value
++        case .connectionFailed, .notFound, .bindFailed: return false
++        }
++        return [SQLITE_BUSY, SQLITE_LOCKED, SQLITE_IOERR, SQLITE_FULL].contains { code in
++            guard let description = sqlite3_errstr(code) else { return false }
++            return message.utf8.elementsEqual(String(cString: description).utf8)
++        }
++    }
++}
++
+ #if os(iOS) && canImport(AnytypeOriginalEditor)
+ import Foundation
+ import UIKit
+@@ -20,10 +124,16 @@ final class AnnotationOriginalEditorMount {
+     private let source: AnnotationOriginalEditorSourceObservation
+     private let nativeOwner: NativeOwner
+     private var saveAttempted = false
++    private let saveAttempt = AnnotationOriginalEditorSaveAttempt<AnnotationLocalEditorIntent, AnnotationLocalEditorOutcome>()
+     private(set) var retainedCapture: AnytypeOriginalEditorSnapshotCapture?
+     private(set) var retainedFailureDirectory: URL?
+     private(set) var committedOutcome: AnnotationLocalEditorOutcome?
+ 
++    var hasUnconfirmedSave: Bool { saveAttempted && committedOutcome == nil }
++    var canRetrySave: Bool {
++        committedOutcome == nil && saveAttempt.canRetry && source.isCurrent && local.isCurrent
++    }
++
+     static var supportedFormats: Set<AnnotationLocalEditorBodyFormat> {
+         get throws {
+             [try AnnotationLocalEditorBodyFormat(identifier: AnytypeOriginalEditorSnapshot.format,
+@@ -146,60 +256,91 @@ final class AnnotationOriginalEditorMount {
+         }
+     }
+ 
+-    /// One concrete save attempt. No automatic recapture/retry can silently
+-    /// adopt a newer row or pretend an uncertain earlier write was rolled back.
++    /// Capture once, then keep the exact prepared save across eligible storage
++    /// failures. Native export is terminal; Retry never mounts or recaptures it.
+     func save(textPreview: String? = nil) async throws -> AnnotationLocalEditorOutcome {
+         guard !saveAttempted else { throw AnnotationLocalEditorError.busy }
+         saveAttempted = true
+         do {
+-            try source.requireCurrent()
+-            guard local.isCurrent else { throw AnnotationLocalEditorError.retired }
+-            viewController.view.isUserInteractionEnabled = false
+-            viewController.view.endEditing(true)
+-            // The SDK's actual registered-write/RPC barrier is mandatory here;
+-            // endEditing itself and optimistic UI text are not a flush receipt.
+-            let (capture, originalPreview) = try await nativeOwner.capture(
+-                maximumBodyBytes: TorahAnnotationPayloadLimits.maximumBodyBytes,
+-                qualificationPreview: textPreview
+-            )
+-            // Preserve the original archive before any later source/CAS check.
+-            retainedCapture = capture
+-            guard capture.snapshot.provenance.matchesCaptureBinding(binding) else {
+-                throw AnnotationLocalEditorError.wrongOwner
+-            }
+-            try source.requireCurrent()
+-            try Self.assertUnchanged(snapshot, try await local.read())
+-            try source.requireCurrent()
+-            let body = TorahAnnotationEnvelope.RichBody(
+-                format: AnytypeOriginalEditorSnapshot.format,
+-                formatVersion: AnytypeOriginalEditorSnapshot.formatVersion,
+-                bytes: capture.snapshot.bodyBytes
+-            )
+-            let intent = try local.prepareSave(
+-                snapshot: snapshot, mutationID: UUID(), body: body,
+-                textPreview: originalPreview, editorRevision: capture.snapshot.nativeArchiveSHA256
+-            )
+-            // The local SDK capture has already terminally retired its native
+-            // editor. Keep its source token alive through the canonical CAS.
+-            // The existing qualification host retains its original retirement.
+-            if case .existing(let host) = nativeOwner { host.retire() }
+-            let outcome = try await local.save(intent)
+-            // A committedWithoutOwnership receipt is still an actual commit.
+-            // Never throw cancellation/retirement after receiving that receipt.
+-            committedOutcome = outcome
+-            nativeOwner.retire()
+-            source.retire()
+-            local.retire()
++            let outcome = try await saveAttempt.perform(preparing: {
++                try source.requireCurrent()
++                guard local.isCurrent else { throw AnnotationLocalEditorError.retired }
++                viewController.view.isUserInteractionEnabled = false
++                viewController.view.endEditing(true)
++                // Only the SDK's registered-write/RPC barrier proves a flush.
++                let (capture, originalPreview) = try await nativeOwner.capture(
++                    maximumBodyBytes: TorahAnnotationPayloadLimits.maximumBodyBytes,
++                    qualificationPreview: textPreview
++                )
++                retainedCapture = capture
++                guard capture.snapshot.provenance.matchesCaptureBinding(binding) else {
++                    throw AnnotationLocalEditorError.wrongOwner
++                }
++                try source.requireCurrent()
++                try Self.assertUnchanged(snapshot, try await local.read())
++                try source.requireCurrent()
++                let body = TorahAnnotationEnvelope.RichBody(
++                    format: AnytypeOriginalEditorSnapshot.format,
++                    formatVersion: AnytypeOriginalEditorSnapshot.formatVersion,
++                    bytes: capture.snapshot.bodyBytes
++                )
++                return try local.prepareSave(
++                    snapshot: snapshot, mutationID: UUID(), body: body,
++                    textPreview: originalPreview, editorRevision: capture.snapshot.nativeArchiveSHA256
++                )
++            }, committing: { intent in
++                // Preserve the original qualification host's retirement. The
++                // local SDK's captured source remains alive through host CAS.
++                if case .existing(let host) = nativeOwner { host.retire() }
++                return try await local.save(intent)
++            })
++            finishSave(outcome)
+             return outcome
+         } catch {
+-            if let captureFailure = error as? AnytypeOriginalEditorSnapshotCaptureFailure {
+-                retainedFailureDirectory = captureFailure.retainedDirectoryURL
+-            }
+-            retire()
++            retainFailedSave(error)
++            throw error
++        }
++    }
++
++    /// Uses the original transaction owner and prepared mutation ID. Its own
++    /// ledger distinguishes exact durable replay from stale source/revision;
++    /// reading a new snapshot here would incorrectly replace that authority.
++    func retrySave() async throws -> AnnotationLocalEditorOutcome {
++        guard canRetrySave else { throw AnnotationLocalEditorError.retired }
++        do {
++            let outcome = try await saveAttempt.retry(validatingOwner: {
++                try source.requireCurrent()
++                guard local.isCurrent else { throw AnnotationLocalEditorError.retired }
++            }, committing: { intent in
++                try await local.save(intent)
++            })
++            finishSave(outcome)
++            return outcome
++        } catch {
++            retainFailedSave(error)
+             throw error
+         }
+     }
+ 
++    private func finishSave(_ outcome: AnnotationLocalEditorOutcome) {
++        // Both outcome cases acknowledge a real durable commit. No late
++        // cancellation/currentness check may convert this receipt to failure.
++        committedOutcome = outcome
++        retire()
++    }
++
++    private func retainFailedSave(_ error: any Error) {
++        if let failure = error as? AnytypeOriginalEditorSnapshotCaptureFailure {
++            retainedFailureDirectory = failure.retainedDirectoryURL
++        }
++        // A capture/validation failure has no prepared write to retry.
++        // Keep source authority only for an eligible storage error after a
++        // complete capture, under this SAME still-live original host owner.
++        if Task.isCancelled || !saveAttempt.canRetry || !source.isCurrent || !local.isCurrent {
++            retire()
++        }
++    }
++
+ 
+     func setMiniAppsAction(
+         _ handler: @escaping @MainActor (Result<AnytypeOriginalEditorMiniAppsContext, Error>) -> Void
+@@ -373,6 +514,7 @@ final class AnnotationOriginalEditorMount {
+ 
+ 
+     func retire() {
++        saveAttempt.retire()
+         nativeOwner.retire()
+         source.retire()
+         local.retire()
+diff --git a/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift b/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift
+index a1a48da76..6ed9c5791 100644
+--- a/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift
++++ b/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift
+@@ -582,7 +582,12 @@ final class AnnotationOriginalEditorProductionPresentation: Identifiable {
+     }
+ 
+     var canSave: Bool { stage == .editing && !closed }
+-    var canClose: Bool { stage != .saving }
++    var canClose: Bool { stage != .saving && !closed }
++    var hasUnconfirmedSave: Bool { mount?.hasUnconfirmedSave == true }
++    var canRetrySave: Bool { stage == .failed && !closed && mount?.canRetrySave == true }
++    var requiresDiscardConfirmation: Bool {
++        !closed && (stage == .editing || hasUnconfirmedSave)
++    }
+ 
+     #if !MAKTABAH_EXTENSION
+     /// Presentation preference only, bound to this live original source owner.
+@@ -673,13 +678,19 @@ final class AnnotationOriginalEditorProductionPresentation: Identifiable {
+         stage = .editing
+     }
+ 
+-    func save() {
+-        guard canSave, operation == nil, let mount else { return }
++    func save() { startSave(retrying: false) }
++
++    func retrySave() { startSave(retrying: true) }
++
++    private func startSave(retrying: Bool) {
++        guard operation == nil, let mount, retrying ? canRetrySave : canSave else { return }
+         stage = .saving
+         operation = Task { [self] in
+             defer { operation = nil }
+             do {
+-                let outcome = try await mount.save()
++                let outcome: AnnotationLocalEditorOutcome
++                if retrying { outcome = try await mount.retrySave() }
++                else { outcome = try await mount.save() }
+                 switch outcome {
+                 case .committed, .completedWithoutOwnership:
+                     if !closed { stage = .saved }
+@@ -770,9 +781,11 @@ final class AnnotationOriginalEditorProductionPresentation: Identifiable {
+         }
+     }
+ 
+-    func close() {
+-        guard canClose else { return }
++    @discardableResult
++    func close(discardingChanges: Bool = false) -> Bool {
++        guard canClose, !requiresDiscardConfirmation || discardingChanges else { return false }
+         retire()
++        return true
+     }
+ 
+     func retire() {
+@@ -841,8 +854,24 @@ struct AnnotationOriginalEditorProductionView: View {
+                             Text("The editor could not finish", tableName: "OriginalAnnotationEditor")
+                         } icon: { Image(systemName: "exclamationmark.triangle") }
+                     } description: {
+-                        Text("Close the editor and reopen the note to check the saved version.",
+-                             tableName: "OriginalAnnotationEditor")
++                        if model.canRetrySave {
++                            Text("The save could not be confirmed. Your captured changes remain available while this editor stays open.",
++                                 tableName: "OriginalAnnotationEditor")
++                        } else if model.hasUnconfirmedSave {
++                            Text("This editor can no longer save this draft. Saving has not been confirmed.",
++                                 tableName: "OriginalAnnotationEditor")
++                        } else {
++                            Text("Close the editor and reopen the note to check the saved version.",
++                                 tableName: "OriginalAnnotationEditor")
++                        }
++                    } actions: {
++                        if model.canRetrySave {
++                            Button { model.retrySave() } label: {
++                                Text("Retry Save", tableName: "OriginalAnnotationEditor")
++                            }
++                            .buttonStyle(.borderedProminent)
++                            .accessibilityIdentifier("annotation-expanded-editor-retry-save")
++                        }
+                     }
+                 case .closed:
+                     EmptyView()
+@@ -905,7 +934,7 @@ struct AnnotationOriginalEditorProductionView: View {
+                 }
+                 ToolbarItem(placement: .cancellationAction) {
+                     Button {
+-                        if model.canSave { showDiscardConfirmation = true }
++                        if model.requiresDiscardConfirmation { showDiscardConfirmation = true }
+                         else { closeOriginalEditor() }
+                     } label: {
+                         Text("Close", tableName: "OriginalAnnotationEditor")
+@@ -929,16 +958,26 @@ struct AnnotationOriginalEditorProductionView: View {
+                 Text("Discard this draft?", tableName: "OriginalAnnotationEditor"),
+                 isPresented: $showDiscardConfirmation, titleVisibility: .visible
+             ) {
+-                Button(role: .destructive) { closeOriginalEditor() } label: {
++                Button(role: .destructive) { closeOriginalEditor(discardingChanges: true) } label: {
+                     Text("Discard draft", tableName: "OriginalAnnotationEditor")
+                 }
+                 Button(role: .cancel) {} label: {
+-                    Text("Continue editing", tableName: "OriginalAnnotationEditor")
++                    if model.hasUnconfirmedSave {
++                        Text("Keep draft open", tableName: "OriginalAnnotationEditor")
++                    } else {
++                        Text("Continue editing", tableName: "OriginalAnnotationEditor")
++                    }
+                 }
+             } message: {
+-                Text("The saved note will stay unchanged.", tableName: "OriginalAnnotationEditor")
++                if model.hasUnconfirmedSave {
++                    Text("Saving has not been confirmed. Closing discards this draft; an earlier save may already have updated the saved note.",
++                         tableName: "OriginalAnnotationEditor")
++                } else {
++                    Text("The saved note will stay unchanged.", tableName: "OriginalAnnotationEditor")
++                }
+             }
+         }
++        .interactiveDismissDisabled(model.requiresDiscardConfirmation || !model.canClose)
+         .task {
+             if !retainsModelWhenHidden { await model.begin() }
+         }
+@@ -947,9 +986,8 @@ struct AnnotationOriginalEditorProductionView: View {
+         }
+     }
+ 
+-    private func closeOriginalEditor() {
+-        guard model.canClose else { return }
+-        model.close()
++    private func closeOriginalEditor(discardingChanges: Bool = false) {
++        guard model.close(discardingChanges: discardingChanges) else { return }
+         #if !MAKTABAH_EXTENSION
+         if let closeRetainedPresentation { closeRetainedPresentation(); return }
+         #endif
+diff --git a/Source/ChavrusaText/Annotations/LocalEditor/OriginalAnnotationEditor.xcstrings b/Source/ChavrusaText/Annotations/LocalEditor/OriginalAnnotationEditor.xcstrings
+index a9c655582..19aef5d4a 100644
+--- a/Source/ChavrusaText/Annotations/LocalEditor/OriginalAnnotationEditor.xcstrings
++++ b/Source/ChavrusaText/Annotations/LocalEditor/OriginalAnnotationEditor.xcstrings
+@@ -1,6 +1,91 @@
+ {
+   "sourceLanguage": "en",
+   "strings": {
++    "Retry Save": {
++      "extractionState": "manual",
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Retry Save"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "ניסיון שמירה נוסף"
++          }
++        }
++      }
++    },
++    "The save could not be confirmed. Your captured changes remain available while this editor stays open.": {
++      "extractionState": "manual",
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "The save could not be confirmed. Your captured changes remain available while this editor stays open."
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "לא ניתן היה לאשר את השמירה. השינויים שלך נשארים זמינים כל עוד העורך הזה פתוח."
++          }
++        }
++      }
++    },
++    "This editor can no longer save this draft. Saving has not been confirmed.": {
++      "extractionState": "manual",
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "This editor can no longer save this draft. Saving has not been confirmed."
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "העורך הזה אינו יכול עוד לשמור את הטיוטה. לא התקבל אישור לשמירה."
++          }
++        }
++      }
++    },
++    "Keep draft open": {
++      "extractionState": "manual",
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Keep draft open"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "השארת הטיוטה פתוחה"
++          }
++        }
++      }
++    },
++    "Saving has not been confirmed. Closing discards this draft; an earlier save may already have updated the saved note.": {
++      "extractionState": "manual",
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Saving has not been confirmed. Closing discards this draft; an earlier save may already have updated the saved note."
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "לא התקבל אישור לשמירה. סגירת העורך תבטל את הטיוטה, אך ייתכן שניסיון השמירה הקודם כבר עדכן את ההערה השמורה."
++          }
++        }
++      }
++    },
+     "Save before opening Mini Apps?": {
+       "extractionState": "manual",
+       "localizations": {

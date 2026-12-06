@@ -1,0 +1,7 @@
+{
+  "job": "job_26953983c2d7",
+  "native_executed": false,
+  "source_update_completed": "e58eda6a58c0c8d9ac412ba0b78165c39ab1fe05",
+  "error": "Resource observation /bin/ps -axo pid,ppid,rss,comm timed out after40s",
+  "preserved_at": "2026-12-06T17:38:28.080049+00:00"
+}

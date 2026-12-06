@@ -1,0 +1,20 @@
+{
+  "before_bytes": 38527537152,
+  "incremental_bytes": 1073741824,
+  "os_margin_bytes": 4294967296,
+  "required_with_live_peers": 5368709120,
+  "peers": [],
+  "load": [
+    343.3818359375,
+    573.3515625,
+    508.08056640625
+  ],
+  "source": "c245893e091dd6bc8432008ee1ff988195a61248",
+  "actual_host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "original_storage_module_sha256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+  "route": "Original plan/lock/lease/audit functions for non-Xcode SwiftPM component; no tool modification",
+  "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4583.\nPages active:                                 125774.\nPages inactive:                               115872.\nPages speculative:                              9117.\nPages throttled:                                   0.\nPages wired down:                             539926.\nPages purgeable:                                1742.\n\"Translation faults\":                    50060453829.\nPages copy-on-write:                      1395030121.\nPages zero filled:                       21355575004.\nPages reactivated:                        3069312061.\nPages purged:                              171188199.\nFile-backed pages:                            124308.\nAnonymous pages:                              126455.\nPages stored in compressor:                   658676.\nPages occupied by compressor:                 219760.\nDecompressions:                           2798122901.\nCompressions:                             4075278257.\nPageins:                                  2396362430.\nPageouts:                                   10432190.\nSwapins:                                    41095549.\nSwapouts:                                   49968605.\n",
+  "memory_pressure": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 25%\n",
+  "observed_free_inactive_speculative_bytes": 2122907648,
+  "component_ram_forecast_bytes": 629145600
+}

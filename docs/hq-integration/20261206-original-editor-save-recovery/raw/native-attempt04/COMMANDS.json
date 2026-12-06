@@ -1,0 +1,45 @@
+[
+  {
+    "command": [
+      "/usr/bin/swift",
+      "build",
+      "--package-path",
+      "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/owned-package",
+      "--scratch-path",
+      "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/swift-build",
+      "-j",
+      "1"
+    ],
+    "elapsed_seconds": 103.29456720803864,
+    "label": "compile",
+    "returncode": 0,
+    "started_at": "2026-12-06T17:39:13.982754+00:00"
+  },
+  {
+    "command": [
+      "/usr/bin/swift",
+      "build",
+      "--package-path",
+      "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/owned-package",
+      "--scratch-path",
+      "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/swift-build",
+      "-j",
+      "1",
+      "--show-bin-path"
+    ],
+    "elapsed_seconds": 1.6757049998268485,
+    "label": "binary-path",
+    "returncode": 0,
+    "started_at": "2026-12-06T17:40:57.278151+00:00"
+  },
+  {
+    "command": [
+      "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/swift-build/out/Products/Debug/G4SaveRecovery",
+      "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt04/owned-fixtures"
+    ],
+    "elapsed_seconds": 0.5207307089585811,
+    "label": "recovery-cases",
+    "returncode": -5,
+    "started_at": "2026-12-06T17:40:58.963407+00:00"
+  }
+]
