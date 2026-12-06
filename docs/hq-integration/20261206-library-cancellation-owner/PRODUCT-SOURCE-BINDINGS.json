@@ -1,0 +1,43 @@
+{
+  "at": "2026-12-06T21:10:04.583479+00:00",
+  "base": "7fb6edf920506a163f27e6a94e6b95f9ef9f3c1f",
+  "branch": "otz/library-cancellation-owner-e4c21e0a",
+  "files": [
+    {
+      "path": "Source/UI/iOS/Managers/BootstrapManager.swift",
+      "beforeSHA256": "e6f3ba69a6cb003d58bb40360eb73b591a5a1cdde6193d1df2107c5780cac187",
+      "afterSHA256": "4b3970fef94f04d6f42e99b1510017191b9f1d11ecf5eba9e33ee8898907a536",
+      "beforeBytes": 21323,
+      "afterBytes": 21573
+    },
+    {
+      "path": "Source/Otzaria/Features/Settings/OtzariaLibraryUpdateView.swift",
+      "beforeSHA256": "70dd24e1ec7c97bc2a137321805ceb2fa06235355ff4962bde8804a796e3d95a",
+      "afterSHA256": "61674914e5dd686d924c5f42727c7e3a8da9a5e381057a1e77bcb22dfc92eb28",
+      "beforeBytes": 14139,
+      "afterBytes": 14494
+    }
+  ],
+  "diffSHA256": "dd8a6c586bdf596fa2d95555119afd6ff2271b1f6ea9161943255597dbab32c1",
+  "productFiles": 2,
+  "adapterChanged": false,
+  "nativeExecuted": false,
+  "upstream": {
+    "remote": "https://github.com/bismillah-100/Maktabah",
+    "actualHEAD": "4203de5fd77beb119e5826e039be1a61325f7be0",
+    "mergeBaseUnavailableInShallowCheckout": true
+  },
+  "ownership": [
+    {
+      "path": "Source/UI/iOS/Managers/BootstrapManager.swift",
+      "class": "SHARED_INTEGRATION_SEAM",
+      "scope": "Narrow existing managed download task lifetime hook; upstream core downloader flow untouched",
+      "alternative": "Moving the owning private Task into a second coordinator would add a parallel lifetime without improving this hook"
+    },
+    {
+      "path": "Source/Otzaria/Features/Settings/OtzariaLibraryUpdateView.swift",
+      "class": "DOWNSTREAM_OWNED",
+      "scope": "Existing library update controller cancellation/progress owner"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+[
+  {
+    "name": "bootstrap_idle_cancel_preserves_foreign_database",
+    "baselineExpectedFailure": true
+  },
+  {
+    "name": "bootstrap_pre_admission_cancel_preserves_foreign_database",
+    "baselineExpectedFailure": true
+  },
+  {
+    "name": "bootstrap_pre_admission_cancel_does_not_enter_adapter",
+    "baselineExpectedFailure": true
+  },
+  {
+    "name": "bootstrap_owned_database_cancel_preserves_optional_search_owners",
+    "baselineExpectedFailure": true
+  },
+  {
+    "name": "bootstrap_idle_cancel_preserves_foreign_corpus",
+    "baselineExpectedFailure": true
+  },
+  {
+    "name": "bootstrap_terminal_failure_retires_progress",
+    "baselineExpectedFailure": true
+  },
+  {
+    "name": "bootstrap_terminal_success_retires_progress",
+    "baselineExpectedFailure": true
+  },
+  {
+    "name": "bootstrap_cancel_retires_progress",
+    "baselineExpectedFailure": false
+  },
+  {
+    "name": "bootstrap_retry_accepts_only_current_progress",
+    "baselineExpectedFailure": false
+  },
+  {
+    "name": "bootstrap_promotion_finishes_after_cancel",
+    "baselineExpectedFailure": false
+  },
+  {
+    "name": "settings_idle_cancel_preserves_foreign_database",
+    "baselineExpectedFailure": false
+  },
+  {
+    "name": "settings_pre_admission_cancel_preserves_foreign_database",
+    "baselineExpectedFailure": true
+  },
+  {
+    "name": "settings_pre_admission_cancel_does_not_acquire_resources",
+    "baselineExpectedFailure": true
+  },
+  {
+    "name": "settings_pre_admission_cancel_preserves_foreign_corpus",
+    "baselineExpectedFailure": true
+  },
+  {
+    "name": "settings_owned_database_cancel_drains_original_child",
+    "baselineExpectedFailure": false
+  },
+  {
+    "name": "settings_cancel_retires_progress_before_drain",
+    "baselineExpectedFailure": true
+  },
+  {
+    "name": "settings_retry_after_failure_rejects_old_progress",
+    "baselineExpectedFailure": true
+  },
+  {
+    "name": "settings_retry_after_cancel_rejects_old_progress",
+    "baselineExpectedFailure": true
+  },
+  {
+    "name": "settings_live_progress_is_published",
+    "baselineExpectedFailure": false
+  },
+  {
+    "name": "settings_changed_selection_rejects_before_admission",
+    "baselineExpectedFailure": false
+  },
+  {
+    "name": "settings_changed_selection_before_promotion_preserves_previous_snapshot",
+    "baselineExpectedFailure": false
+  },
+  {
+    "name": "settings_database_promotion_ignores_late_cancel",
+    "baselineExpectedFailure": false
+  },
+  {
+    "name": "settings_corpus_cancel_drains_original_child",
+    "baselineExpectedFailure": false
+  },
+  {
+    "name": "settings_corpus_promotion_ignores_late_cancel",
+    "baselineExpectedFailure": false
+  },
+  {
+    "name": "settings_terminal_completion_retires_progress",
+    "baselineExpectedFailure": false
+  }
+]

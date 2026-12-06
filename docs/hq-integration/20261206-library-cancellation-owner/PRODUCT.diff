@@ -1,0 +1,94 @@
+diff --git a/Source/Otzaria/Features/Settings/OtzariaLibraryUpdateView.swift b/Source/Otzaria/Features/Settings/OtzariaLibraryUpdateView.swift
+index 5440ae1ad..93bd03180 100644
+--- a/Source/Otzaria/Features/Settings/OtzariaLibraryUpdateView.swift
++++ b/Source/Otzaria/Features/Settings/OtzariaLibraryUpdateView.swift
+@@ -27,6 +27,7 @@ final class OtzariaLibraryUpdateController {
+     private var checkedSelection: OtzariaDatabaseAccessController.SelectionObservation?
+     private var checkedManifest: OtzariaDatabaseInstallationManifest?
+     private var installTask: Task<Void, Never>?
++    private var installProgressGeneration: UUID?
+ 
+     private init() {}
+ 
+@@ -70,9 +71,12 @@ final class OtzariaLibraryUpdateController {
+         canCancel = true
+         errorMessage = nil
+         progress = nil
++        let generation = UUID()
++        installProgressGeneration = generation
+         installTask = Task {
+             var acquiredResourceOwner = false
+             defer {
++                installProgressGeneration = nil
+                 isInstalling = false
+                 canCancel = false
+                 installTask = nil
+@@ -84,6 +88,7 @@ final class OtzariaLibraryUpdateController {
+                 }
+             }
+             do {
++                try Task.checkCancellation()
+                 try validateContext(selection: selection, manifest: manifest)
+                 let result = try await BackendCoordinator.shared.withExclusiveResourceUpdate(for: .otzaria) {
+                     acquiredResourceOwner = true
+@@ -97,7 +102,8 @@ final class OtzariaLibraryUpdateController {
+                         }
+                     ) { [weak self] update in
+                         Task { @MainActor [weak self] in
+-                            guard let self, self.isInstalling else { return }
++                            guard let self, self.isInstalling,
++                                  self.installProgressGeneration == generation else { return }
+                             self.progress = update
+                         }
+                     }
+@@ -130,8 +136,9 @@ final class OtzariaLibraryUpdateController {
+     func cancel() {
+         guard isInstalling, canCancel else { return }
+         canCancel = false
++        installProgressGeneration = nil
++        // The original adapter cancels only the child captured by this task.
+         installTask?.cancel()
+-        OtzariaBootstrapAdapter.cancelManagedDatabaseDownload()
+     }
+ 
+     private func validateContext(
+diff --git a/Source/UI/iOS/Managers/BootstrapManager.swift b/Source/UI/iOS/Managers/BootstrapManager.swift
+index d205d7c23..037615eee 100644
+--- a/Source/UI/iOS/Managers/BootstrapManager.swift
++++ b/Source/UI/iOS/Managers/BootstrapManager.swift
+@@ -182,7 +182,15 @@ final class iOSBootstrapManager {
+ 
+         managedDownloadTask = Task { [weak self] in
+             guard let self else { return }
++            defer {
++                if managedDownloadGeneration == generation {
++                    // Retire queued progress without clearing a newer attempt.
++                    managedDownloadGeneration = UUID()
++                    managedDownloadTask = nil
++                }
++            }
+             do {
++                try Task.checkCancellation()
+                 try await OtzariaBootstrapAdapter.downloadAndInstallManagedDatabase { [weak self] update in
+                     Task { @MainActor in
+                         guard let self, self.managedDownloadGeneration == generation else { return }
+@@ -225,17 +233,13 @@ final class iOSBootstrapManager {
+                 guard managedDownloadGeneration == generation else { return }
+                 presentInstallError(error)
+             }
+-            managedDownloadTask = nil
+         }
+     }
+ 
+     func cancelManagedDownload() {
+         managedDownloadGeneration = UUID()
+-        OtzariaBootstrapAdapter.cancelManagedDatabaseDownload()
+-        Task {
+-            await OtzariaSearchArtifactService.shared.cancel()
+-            await ZayitSearchArtifactService.shared.cancel()
+-        }
++        // The adapter propagates this task's cancellation to its own preparation.
++        // A different scene or optional search download has a separate owner.
+         managedDownloadTask?.cancel()
+         managedDownloadTask = nil
+         coreDownloadState.phase = .confirmation

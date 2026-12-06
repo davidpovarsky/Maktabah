@@ -27,6 +27,7 @@ final class OtzariaLibraryUpdateController {
     private var checkedSelection: OtzariaDatabaseAccessController.SelectionObservation?
     private var checkedManifest: OtzariaDatabaseInstallationManifest?
     private var installTask: Task<Void, Never>?
+    private var installProgressGeneration: UUID?
 
     private init() {}
 
@@ -70,9 +71,12 @@ final class OtzariaLibraryUpdateController {
         canCancel = true
         errorMessage = nil
         progress = nil
+        let generation = UUID()
+        installProgressGeneration = generation
         installTask = Task {
             var acquiredResourceOwner = false
             defer {
+                installProgressGeneration = nil
                 isInstalling = false
                 canCancel = false
                 installTask = nil
@@ -84,6 +88,7 @@ final class OtzariaLibraryUpdateController {
                 }
             }
             do {
+                try Task.checkCancellation()
                 try validateContext(selection: selection, manifest: manifest)
                 let result = try await BackendCoordinator.shared.withExclusiveResourceUpdate(for: .otzaria) {
                     acquiredResourceOwner = true
@@ -97,7 +102,8 @@ final class OtzariaLibraryUpdateController {
                         }
                     ) { [weak self] update in
                         Task { @MainActor [weak self] in
-                            guard let self, self.isInstalling else { return }
+                            guard let self, self.isInstalling,
+                                  self.installProgressGeneration == generation else { return }
                             self.progress = update
                         }
                     }
@@ -130,8 +136,9 @@ final class OtzariaLibraryUpdateController {
     func cancel() {
         guard isInstalling, canCancel else { return }
         canCancel = false
+        installProgressGeneration = nil
+        // The original adapter cancels only the child captured by this task.
         installTask?.cancel()
-        OtzariaBootstrapAdapter.cancelManagedDatabaseDownload()
     }
 
     private func validateContext(
