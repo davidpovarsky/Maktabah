@@ -1,0 +1,67 @@
+{
+  "status": "LOCAL_RAW_ARCHIVE_VERIFIED",
+  "archive": "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/receipt-export-01/editor-unavailable-close-native01-e4c21e0a.tar.gz",
+  "bytes": 290464,
+  "sha256": "7a59e2e59dff409edf675e3eb32cd3b6abc609d5902e2e8fe4529e2f27f5ce76",
+  "manifest": "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/receipt-export-01/NATIVE-RAW-MANIFEST.json",
+  "manifestSHA256": "b51894f9ea80e49c03a45514ac43aa907f5e69caa9944235cf27f3d15486c2a1",
+  "fileCount": 140,
+  "logicalBytes": 1185355,
+  "result": {
+    "status": "PASS",
+    "PASS": 46,
+    "FAIL": 0,
+    "assertions": 685,
+    "startedAt": "2026-12-06T22:03:01.438353+00:00",
+    "endedAt": "2026-12-06T22:03:15.701945+00:00",
+    "elapsedSeconds": 14.26334795798175,
+    "inputFilesUnchanged": true,
+    "NOT_RUN": 0,
+    "SKIP": 0
+  },
+  "commands": [
+    {
+      "phase": "ios-host-typecheck",
+      "exit": 0,
+      "elapsedSeconds": 4.775762334000319
+    },
+    {
+      "phase": "macos-runtime-compile",
+      "exit": 0,
+      "elapsedSeconds": 8.586747666122392
+    }
+  ],
+  "admitted": {
+    "source": "88631018bd874af49ff352686c076c945d3a2c6a",
+    "ownerPID": 51684,
+    "childPID": 51699,
+    "lease": "/Users/m1/.local/state/mac-storage/leases/55641a8e90c31f85aceaec94.json",
+    "started": "2026-12-06T22:02:57.970350+00:00",
+    "admission": "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/ADMISSION01.json"
+  },
+  "leaseTerminal": {
+    "state": "finished",
+    "exit_code": 0,
+    "finished": "2026-12-06T22:03:15.717876+00:00",
+    "estimate_incremental_bytes": 0,
+    "child_pid": null
+  },
+  "admission": {
+    "before_bytes": 11417518080,
+    "required_with_live_peers": 5368709120,
+    "peers": [
+      {
+        "workspace": "/Users/m1/builds/otz-resume-integration-e4c21e0a",
+        "project": "Maktabah / Otzaria",
+        "pid": 51575,
+        "child_pid": 51680,
+        "profile": "root-glog-provider-freeze01",
+        "estimate_incremental_bytes": 536870912
+      }
+    ],
+    "observed_free_inactive_speculative_bytes": 5777309696,
+    "actual_native_processes": [],
+    "active_compilers": [],
+    "process_inventory_exit": 0
+  }
+}

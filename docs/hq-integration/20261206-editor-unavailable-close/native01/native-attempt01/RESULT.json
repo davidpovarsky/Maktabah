@@ -1,0 +1,958 @@
+{
+  "schema": "otzaria-retained-editor-unavailable-close/v1",
+  "status": "PASS",
+  "startedAt": "2026-12-06T22:03:01.438353+00:00",
+  "toolchain": {
+    "compiler": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    "version": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n",
+    "macOSSDK": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+    "iOSSimulatorSDK": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk",
+    "Xcode": "Xcode 27.2\nBuild version 27B52\n",
+    "DEVELOPER_DIR": "/Applications/Xcode_27.2.app/Contents/Developer"
+  },
+  "scope": "New captured-model unavailable-close host controls; actual mapping source/registry/presenter, exact3factory returns, whole original Notebook host model and verbatim Pinkha close policy. Original SDK/store/window ports explicit; iOS whole host typecheck only, no original app/UI/signed/SDK/TestFlight acceptance.",
+  "inputManifestSHA256": "f7b3b8d7ec8de132fcb4647169c4669add8826a23af1cb9b148f491e817cbff1",
+  "commands": [
+    {
+      "phase": "ios-host-typecheck",
+      "argv": [
+        "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-typecheck",
+        "-target",
+        "arm64-apple-ios27.0-simulator",
+        "-sdk",
+        "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-warnings-as-errors",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/module-cache",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/source/Tests/HQ/unified-editors/unavailable-close/source-inputs-01/generated/OriginalKinds.swift",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/source/Tests/HQ/unified-editors/unavailable-close/source-inputs-01/generated/MappingOwnership.swift",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/source/Tests/HQ/unified-editors/unavailable-close/source-inputs-01/generated/OriginalViewRequest.swift",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/source/Tests/HQ/unified-editors/unavailable-close/source-inputs-01/generated/OriginalNotebookModel.swift",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/source/Tests/HQ/unified-editors/unavailable-close/source-inputs-01/generated/OriginalPinkhaClose.swift",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/source/Tests/HQ/unified-editors/unavailable-close/source-inputs-01/generated/OriginalFactoryBindings.swift",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/source/Tests/HQ/unified-editors/unavailable-close/source-inputs-01/FixturePorts.swift",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/source/Tests/HQ/unified-editors/unavailable-close/source-inputs-01/generated/WholeOriginalHost.swift"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 4.775762334000319
+    },
+    {
+      "phase": "macos-runtime-compile",
+      "argv": [
+        "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-target",
+        "arm64-apple-macosx14.0",
+        "-sdk",
+        "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-warnings-as-errors",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/module-cache",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/source/Tests/HQ/unified-editors/unavailable-close/source-inputs-01/generated/OriginalKinds.swift",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/source/Tests/HQ/unified-editors/unavailable-close/source-inputs-01/generated/MappingOwnership.swift",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/source/Tests/HQ/unified-editors/unavailable-close/source-inputs-01/generated/OriginalViewRequest.swift",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/source/Tests/HQ/unified-editors/unavailable-close/source-inputs-01/generated/OriginalNotebookModel.swift",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/source/Tests/HQ/unified-editors/unavailable-close/source-inputs-01/generated/OriginalPinkhaClose.swift",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/source/Tests/HQ/unified-editors/unavailable-close/source-inputs-01/generated/OriginalFactoryBindings.swift",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/source/Tests/HQ/unified-editors/unavailable-close/source-inputs-01/FixturePorts.swift",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/source/Tests/HQ/unified-editors/unavailable-close/source-inputs-01/generated/HostModels.swift",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/source/Tests/HQ/unified-editors/unavailable-close/source-inputs-01/Controls.swift",
+        "-o",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/UnavailableOwnerControls"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 8.586747666122392
+    },
+    {
+      "phase": "new-component-case",
+      "case": "pinkha|live-owner|sidebar",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/UnavailableOwnerControls",
+        "pinkha|live-owner|sidebar"
+      ],
+      "exit": 0
+    },
+    {
+      "phase": "new-component-case",
+      "case": "pinkha|hidden-discard|sidebar",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/UnavailableOwnerControls",
+        "pinkha|hidden-discard|sidebar"
+      ],
+      "exit": 0
+    },
+    {
+      "phase": "new-component-case",
+      "case": "pinkha|stale-callback-new-note|sidebar",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/UnavailableOwnerControls",
+        "pinkha|stale-callback-new-note|sidebar"
+      ],
+      "exit": 0
+    },
+    {
+      "phase": "new-component-case",
+      "case": "pinkha|live-owner|window",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/UnavailableOwnerControls",
+        "pinkha|live-owner|window"
+      ],
+      "exit": 0
+    },
+    {
+      "phase": "new-component-case",
+      "case": "pinkha|hidden-discard|window",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/UnavailableOwnerControls",
+        "pinkha|hidden-discard|window"
+      ],
+      "exit": 0
+    },
+    {
+      "phase": "new-component-case",
+      "case": "pinkha|stale-callback-new-note|window",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/UnavailableOwnerControls",
+        "pinkha|stale-callback-new-note|window"
+      ],
+      "exit": 0
+    },
+    {
+      "phase": "new-component-case",
+      "case": "pinkha|not-admitted",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/UnavailableOwnerControls",
+        "pinkha|not-admitted"
+      ],
+      "exit": 0
+    },
+    {
+      "phase": "new-component-case",
+      "case": "pinkha|aba",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/UnavailableOwnerControls",
+        "pinkha|aba"
+      ],
+      "exit": 0
+    },
+    {
+      "phase": "new-component-case",
+      "case": "pinkha|scene",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/UnavailableOwnerControls",
+        "pinkha|scene"
+      ],
+      "exit": 0
+    },
+    {
+      "phase": "new-component-case",
+      "case": "pinkha|reader",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/UnavailableOwnerControls",
+        "pinkha|reader"
+      ],
+      "exit": 0
+    },
+    {
+      "phase": "new-component-case",
+      "case": "pinkha|active-save",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/UnavailableOwnerControls",
+        "pinkha|active-save"
+      ],
+      "exit": 0
+    },
+    {
+      "phase": "new-component-case",
+      "case": "pinkha|uncertain-warning",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/UnavailableOwnerControls",
+        "pinkha|uncertain-warning"
+      ],
+      "exit": 0
+    },
+    {
+      "phase": "new-component-case",
+      "case": "notebook-saved|live-owner|sidebar",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/UnavailableOwnerControls",
+        "notebook-saved|live-owner|sidebar"
+      ],
+      "exit": 0
+    },
+    {
+      "phase": "new-component-case",
+      "case": "notebook-saved|hidden-discard|sidebar",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/UnavailableOwnerControls",
+        "notebook-saved|hidden-discard|sidebar"
+      ],
+      "exit": 0
+    },
+    {
+      "phase": "new-component-case",
+      "case": "notebook-saved|stale-callback-new-note|sidebar",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/UnavailableOwnerControls",
+        "notebook-saved|stale-callback-new-note|sidebar"
+      ],
+      "exit": 0
+    },
+    {
+      "phase": "new-component-case",
+      "case": "notebook-saved|live-owner|window",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/UnavailableOwnerControls",
+        "notebook-saved|live-owner|window"
+      ],
+      "exit": 0
+    },
+    {
+      "phase": "new-component-case",
+      "case": "notebook-saved|hidden-discard|window",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/UnavailableOwnerControls",
+        "notebook-saved|hidden-discard|window"
+      ],
+      "exit": 0
+    },
+    {
+      "phase": "new-component-case",
+      "case": "notebook-saved|stale-callback-new-note|window",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/UnavailableOwnerControls",
+        "notebook-saved|stale-callback-new-note|window"
+      ],
+      "exit": 0
+    },
+    {
+      "phase": "new-component-case",
+      "case": "notebook-saved|not-admitted",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/UnavailableOwnerControls",
+        "notebook-saved|not-admitted"
+      ],
+      "exit": 0
+    },
+    {
+      "phase": "new-component-case",
+      "case": "notebook-saved|aba",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/UnavailableOwnerControls",
+        "notebook-saved|aba"
+      ],
+      "exit": 0
+    },
+    {
+      "phase": "new-component-case",
+      "case": "notebook-saved|scene",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/UnavailableOwnerControls",
+        "notebook-saved|scene"
+      ],
+      "exit": 0
+    },
+    {
+      "phase": "new-component-case",
+      "case": "notebook-saved|reader",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/UnavailableOwnerControls",
+        "notebook-saved|reader"
+      ],
+      "exit": 0
+    },
+    {
+      "phase": "new-component-case",
+      "case": "notebook-saved|unacknowledged-save",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/UnavailableOwnerControls",
+        "notebook-saved|unacknowledged-save"
+      ],
+      "exit": 0
+    },
+    {
+      "phase": "new-component-case",
+      "case": "notebook-saved|unacknowledged-creation",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/UnavailableOwnerControls",
+        "notebook-saved|unacknowledged-creation"
+      ],
+      "exit": 0
+    },
+    {
+      "phase": "new-component-case",
+      "case": "notebook-saved|unacknowledged-both",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/UnavailableOwnerControls",
+        "notebook-saved|unacknowledged-both"
+      ],
+      "exit": 0
+    },
+    {
+      "phase": "new-component-case",
+      "case": "notebook-saved|busy",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/UnavailableOwnerControls",
+        "notebook-saved|busy"
+      ],
+      "exit": 0
+    },
+    {
+      "phase": "new-component-case",
+      "case": "notebook-saved|active-save",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/UnavailableOwnerControls",
+        "notebook-saved|active-save"
+      ],
+      "exit": 0
+    },
+    {
+      "phase": "new-component-case",
+      "case": "notebook-saved|throwing-close",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/UnavailableOwnerControls",
+        "notebook-saved|throwing-close"
+      ],
+      "exit": 0
+    },
+    {
+      "phase": "new-component-case",
+      "case": "notebook-saved|receipt-after-refusal",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/UnavailableOwnerControls",
+        "notebook-saved|receipt-after-refusal"
+      ],
+      "exit": 0
+    },
+    {
+      "phase": "new-component-case",
+      "case": "notebook-first|live-owner|sidebar",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/UnavailableOwnerControls",
+        "notebook-first|live-owner|sidebar"
+      ],
+      "exit": 0
+    },
+    {
+      "phase": "new-component-case",
+      "case": "notebook-first|hidden-discard|sidebar",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/UnavailableOwnerControls",
+        "notebook-first|hidden-discard|sidebar"
+      ],
+      "exit": 0
+    },
+    {
+      "phase": "new-component-case",
+      "case": "notebook-first|stale-callback-new-note|sidebar",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/UnavailableOwnerControls",
+        "notebook-first|stale-callback-new-note|sidebar"
+      ],
+      "exit": 0
+    },
+    {
+      "phase": "new-component-case",
+      "case": "notebook-first|live-owner|window",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/UnavailableOwnerControls",
+        "notebook-first|live-owner|window"
+      ],
+      "exit": 0
+    },
+    {
+      "phase": "new-component-case",
+      "case": "notebook-first|hidden-discard|window",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/UnavailableOwnerControls",
+        "notebook-first|hidden-discard|window"
+      ],
+      "exit": 0
+    },
+    {
+      "phase": "new-component-case",
+      "case": "notebook-first|stale-callback-new-note|window",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/UnavailableOwnerControls",
+        "notebook-first|stale-callback-new-note|window"
+      ],
+      "exit": 0
+    },
+    {
+      "phase": "new-component-case",
+      "case": "notebook-first|not-admitted",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/UnavailableOwnerControls",
+        "notebook-first|not-admitted"
+      ],
+      "exit": 0
+    },
+    {
+      "phase": "new-component-case",
+      "case": "notebook-first|aba",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/UnavailableOwnerControls",
+        "notebook-first|aba"
+      ],
+      "exit": 0
+    },
+    {
+      "phase": "new-component-case",
+      "case": "notebook-first|scene",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/UnavailableOwnerControls",
+        "notebook-first|scene"
+      ],
+      "exit": 0
+    },
+    {
+      "phase": "new-component-case",
+      "case": "notebook-first|reader",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/UnavailableOwnerControls",
+        "notebook-first|reader"
+      ],
+      "exit": 0
+    },
+    {
+      "phase": "new-component-case",
+      "case": "notebook-first|unacknowledged-save",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/UnavailableOwnerControls",
+        "notebook-first|unacknowledged-save"
+      ],
+      "exit": 0
+    },
+    {
+      "phase": "new-component-case",
+      "case": "notebook-first|unacknowledged-creation",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/UnavailableOwnerControls",
+        "notebook-first|unacknowledged-creation"
+      ],
+      "exit": 0
+    },
+    {
+      "phase": "new-component-case",
+      "case": "notebook-first|unacknowledged-both",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/UnavailableOwnerControls",
+        "notebook-first|unacknowledged-both"
+      ],
+      "exit": 0
+    },
+    {
+      "phase": "new-component-case",
+      "case": "notebook-first|busy",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/UnavailableOwnerControls",
+        "notebook-first|busy"
+      ],
+      "exit": 0
+    },
+    {
+      "phase": "new-component-case",
+      "case": "notebook-first|active-save",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/UnavailableOwnerControls",
+        "notebook-first|active-save"
+      ],
+      "exit": 0
+    },
+    {
+      "phase": "new-component-case",
+      "case": "notebook-first|throwing-close",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/UnavailableOwnerControls",
+        "notebook-first|throwing-close"
+      ],
+      "exit": 0
+    },
+    {
+      "phase": "new-component-case",
+      "case": "notebook-first|receipt-after-refusal",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-unavailable-close-native01-e4c21e0a/evidence/native-attempt01/UnavailableOwnerControls",
+        "notebook-first|receipt-after-refusal"
+      ],
+      "exit": 0
+    }
+  ],
+  "cases": [
+    {
+      "assertions": 8,
+      "case": "pinkha|live-owner|sidebar",
+      "failures": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "assertions": 18,
+      "case": "pinkha|hidden-discard|sidebar",
+      "failures": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "assertions": 15,
+      "case": "pinkha|stale-callback-new-note|sidebar",
+      "failures": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "assertions": 8,
+      "case": "pinkha|live-owner|window",
+      "failures": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "assertions": 18,
+      "case": "pinkha|hidden-discard|window",
+      "failures": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "assertions": 15,
+      "case": "pinkha|stale-callback-new-note|window",
+      "failures": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "assertions": 4,
+      "case": "pinkha|not-admitted",
+      "failures": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "assertions": 18,
+      "case": "pinkha|aba",
+      "failures": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "assertions": 18,
+      "case": "pinkha|scene",
+      "failures": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "assertions": 18,
+      "case": "pinkha|reader",
+      "failures": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "assertions": 13,
+      "case": "pinkha|active-save",
+      "failures": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "assertions": 18,
+      "case": "pinkha|uncertain-warning",
+      "failures": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "assertions": 9,
+      "case": "notebook-saved|live-owner|sidebar",
+      "failures": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "assertions": 19,
+      "case": "notebook-saved|hidden-discard|sidebar",
+      "failures": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "assertions": 17,
+      "case": "notebook-saved|stale-callback-new-note|sidebar",
+      "failures": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "assertions": 9,
+      "case": "notebook-saved|live-owner|window",
+      "failures": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "assertions": 19,
+      "case": "notebook-saved|hidden-discard|window",
+      "failures": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "assertions": 17,
+      "case": "notebook-saved|stale-callback-new-note|window",
+      "failures": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "assertions": 4,
+      "case": "notebook-saved|not-admitted",
+      "failures": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "assertions": 19,
+      "case": "notebook-saved|aba",
+      "failures": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "assertions": 19,
+      "case": "notebook-saved|scene",
+      "failures": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "assertions": 19,
+      "case": "notebook-saved|reader",
+      "failures": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "assertions": 15,
+      "case": "notebook-saved|unacknowledged-save",
+      "failures": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "assertions": 15,
+      "case": "notebook-saved|unacknowledged-creation",
+      "failures": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "assertions": 15,
+      "case": "notebook-saved|unacknowledged-both",
+      "failures": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "assertions": 15,
+      "case": "notebook-saved|busy",
+      "failures": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "assertions": 16,
+      "case": "notebook-saved|active-save",
+      "failures": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "assertions": 20,
+      "case": "notebook-saved|throwing-close",
+      "failures": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "assertions": 19,
+      "case": "notebook-saved|receipt-after-refusal",
+      "failures": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "assertions": 8,
+      "case": "notebook-first|live-owner|sidebar",
+      "failures": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "assertions": 18,
+      "case": "notebook-first|hidden-discard|sidebar",
+      "failures": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "assertions": 15,
+      "case": "notebook-first|stale-callback-new-note|sidebar",
+      "failures": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "assertions": 8,
+      "case": "notebook-first|live-owner|window",
+      "failures": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "assertions": 18,
+      "case": "notebook-first|hidden-discard|window",
+      "failures": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "assertions": 15,
+      "case": "notebook-first|stale-callback-new-note|window",
+      "failures": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "assertions": 4,
+      "case": "notebook-first|not-admitted",
+      "failures": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "assertions": 18,
+      "case": "notebook-first|aba",
+      "failures": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "assertions": 18,
+      "case": "notebook-first|scene",
+      "failures": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "assertions": 18,
+      "case": "notebook-first|reader",
+      "failures": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "assertions": 14,
+      "case": "notebook-first|unacknowledged-save",
+      "failures": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "assertions": 14,
+      "case": "notebook-first|unacknowledged-creation",
+      "failures": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "assertions": 14,
+      "case": "notebook-first|unacknowledged-both",
+      "failures": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "assertions": 14,
+      "case": "notebook-first|busy",
+      "failures": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "assertions": 15,
+      "case": "notebook-first|active-save",
+      "failures": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "assertions": 19,
+      "case": "notebook-first|throwing-close",
+      "failures": [],
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "assertions": 18,
+      "case": "notebook-first|receipt-after-refusal",
+      "failures": [],
+      "status": "PASS",
+      "exit": 0
+    }
+  ],
+  "SKIP": 0,
+  "NOT_RUN": 0,
+  "binarySHA256": "1351f5681ff5859683debfd5c1d6899ef293882c983f4514ca3ec34d379aebbc",
+  "PASS": 46,
+  "FAIL": 0,
+  "assertions": 685,
+  "inputFilesUnchanged": true,
+  "endedAt": "2026-12-06T22:03:15.701945+00:00",
+  "elapsedSeconds": 14.26334795798175
+}

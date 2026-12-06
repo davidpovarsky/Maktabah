@@ -1,0 +1,46 @@
+{
+  "actualOriginalSDK": {
+    "consumer": "cfd745723ca6ed532b6c7b39e01c34c922bb42e1",
+    "gitlink": "Vendor/NotebookEditorSDK",
+    "submoduleHEAD": "7162a75e0c8d5783959aac69b7e049fea2c61165",
+    "path": "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorSession.swift",
+    "sha256": "c25aab5b32d1b4a3adca3ac315a22155ca3b30f5c5efebfb1d006a3705a9c1d7",
+    "exactGitBlobMatchesWorktree": true
+  },
+  "NotebookObservation": "Actual @MainActor @Observable session ordinary observed isBusy/hasUnacknowledgedSave/hasUnacknowledgedCreation \u2192 whole original @Observable host canClose and saveOperation \u2192 captured closure \u2192 presentation.mayDiscardUnavailableDraft inside SwiftUI action body.",
+  "PinkhaObservation": "Mount is intentionally not Observable. Exact original @Observable host startSave sets stage.saving before awaiting mount and stage.saved/failed after return, followed by operation=nil. Captured canClose reads stage; the same action body rereads mount uncertainty after that observed stage change. No mount Observable conformance is assumed.",
+  "additionalOriginalMethodExcerpts": [
+    {
+      "selector": "var canSave: Bool",
+      "sha256": "4eefee07f4acfce476d7452c68844e9a853d8151f63eda54e01856f3817a6311",
+      "verbatim": true
+    },
+    {
+      "selector": "var canRetrySave: Bool",
+      "sha256": "067fcc117a3cee5ab61508c379dd3dca9b0ff72c9c7644fea179a327cf9cd298",
+      "verbatim": true
+    },
+    {
+      "selector": "func save()",
+      "sha256": "8b260dba21e1a61aa0136cd0d0d61b8674b4c254e68afa2a23c3ee6747608ad8",
+      "verbatim": true
+    },
+    {
+      "selector": "func retrySave()",
+      "sha256": "22782cb0a6fc0cb956a7329a64adb461c48c9415493a6b86f59ae76eaf7663ef",
+      "verbatim": true
+    },
+    {
+      "selector": "private func startSave(retrying: Bool)",
+      "sha256": "bd89fa971de631fd823360cb3d96315223a2e1081b4137317e628d4c5e33defe",
+      "verbatim": true
+    }
+  ],
+  "runtimeScope": "Only6 new withObservationTracking propagation controls, actual original save-task bodies, explicit SDK receipt ports. Not real SDK/native editor/rendering/UI interaction.",
+  "unchangedAcceptedEvidence": {
+    "source": "88631018bd874af49ff352686c076c945d3a2c6a",
+    "native46ResultSHA256": "d344ebfbde55228f3bd590d8aa0468c1a5f0ae4ea36bb5ae2bcc0882b48c6f79",
+    "accepted46Replayed": false,
+    "unchangedIOSHostRecompiled": false
+  }
+}
