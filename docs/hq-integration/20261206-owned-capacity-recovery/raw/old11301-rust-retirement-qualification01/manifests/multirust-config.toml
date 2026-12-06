@@ -1,0 +1,31 @@
+config_version = "1"
+
+[[components]]
+pkg = "rust-std"
+target = "aarch64-apple-ios"
+is_extension = false
+
+[[components]]
+pkg = "rust-std"
+target = "aarch64-apple-ios-sim"
+is_extension = false
+
+[[components]]
+pkg = "rust-std"
+target = "x86_64-apple-ios"
+is_extension = false
+
+[[components]]
+pkg = "cargo"
+target = "aarch64-apple-darwin"
+is_extension = false
+
+[[components]]
+pkg = "rust-std"
+target = "aarch64-apple-darwin"
+is_extension = false
+
+[[components]]
+pkg = "rustc"
+target = "aarch64-apple-darwin"
+is_extension = false

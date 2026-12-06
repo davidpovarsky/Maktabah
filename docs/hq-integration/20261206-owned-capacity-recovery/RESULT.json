@@ -1,0 +1,55 @@
+{
+  "status": "EXACT_AUTHORIZED_CONTAINERS_AND_REGENERABLE_CLOSED_OUTPUTS_RETIRED",
+  "atUTC": "2026-12-06T16:36:58.246919+00:00",
+  "removed_local_containers": [
+    {
+      "path": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/archive-hq02-01/hq02-original-68023.tar.gz",
+      "bytes": 392746519,
+      "sha256": "b1e1da50101d880d08501e07c9591642a84affae1f7b7da93b71add1a86f1f93",
+      "observed_free_delta_bytes": 393547776
+    },
+    {
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/failed-export-sharing-20261206/E3-archive02/otz-debug02-e3-failed-export.tar.gz",
+      "bytes": 635196617,
+      "sha256": "78f7c644d270d01b6e34234df2d402a1814549816269e42ab67d7827b11577ae",
+      "observed_free_delta_bytes": 637079552
+    },
+    {
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/failed-export-sharing-20261206/E4-archive02/otz-debug02-e4-failed-export.tar.gz",
+      "bytes": 635182775,
+      "sha256": "b8e3df9642d05b6c44c64b32ce3266c40032c2fa1aa5782f8c4d3fd7a93c075b",
+      "observed_free_delta_bytes": 635080704
+    }
+  ],
+  "sum_exact_container_bytes": 1663125911,
+  "container_observed_free_delta_bytes": 1665708032,
+  "index": {
+    "removed_files": 6,
+    "logical_bytes": 5696229631,
+    "observed_free_delta_bytes": 5696860160,
+    "original_parts": 15,
+    "whole_output_hashes_reconstructed": 7,
+    "reconstructed_bytes": 5696232697,
+    "canonical_source_preserved": true
+  },
+  "rust": {
+    "removed_paths": [
+      "/Users/m1/builds/otz-release-20261203/rustup/toolchains/stable-aarch64-apple-darwin",
+      "/Users/m1/builds/otz-release-20261203/cargo/registry"
+    ],
+    "logical_bytes": 1170485094,
+    "observed_free_delta_bytes": -5980160,
+    "physical_reclaim_claimed": false,
+    "toolchain_official_components": 6,
+    "registry_original_crates": 275
+  },
+  "all_volume_changes_concurrent": true,
+  "no_canonical_database_parts_unique_source_logs_ipa_or_current_build_removed": true,
+  "product_acceptance_runs": 0,
+  "docs_dedup": {
+    "mode": "read_only_qualification",
+    "identical_file_bytes": 705259152,
+    "exact_metadata_candidate_bytes": 523037749,
+    "physical_reclaim_unknown": true
+  }
+}

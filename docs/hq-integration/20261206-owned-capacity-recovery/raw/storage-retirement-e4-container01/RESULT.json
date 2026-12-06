@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "owner": "/root/core_search",
+  "authorization": "Root explicitly authorized only exact closed E4 container after encrypted immutable readback; source/evidence preserved.",
+  "at": "2026-12-06T16:21:21.670961+00:00",
+  "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/failed-export-sharing-20261206/E4-archive02/otz-debug02-e4-failed-export.tar.gz",
+  "source_tree_or_failure_receipts_removed": false,
+  "tree_restore_claimed": false,
+  "bytes": 635182775,
+  "sha256": "b8e3df9642d05b6c44c64b32ce3266c40032c2fa1aa5782f8c4d3fd7a93c075b",
+  "inode": 21485721,
+  "uid": 501,
+  "blocks": 1240592,
+  "remote": "dev_archive_crypt:archives/otzaria/82e3b3e5/debug02-failed-exports/E4/otz-debug02-e4-failed-export.tar.gz",
+  "remote_receipt_sha256": "3dc47065664a31ac9cf9c14db8bc095d2a1349c6f666298f13775e7e73a067e6",
+  "open_handles": [],
+  "before_free_bytes": 18514591744,
+  "status": "ONLY_VERIFIED_DUPLICATE_E4_CONTAINER_RETIRED",
+  "after_free_bytes": 19149672448,
+  "path_absent": true,
+  "actual_free_delta_bytes": 635080704
+}

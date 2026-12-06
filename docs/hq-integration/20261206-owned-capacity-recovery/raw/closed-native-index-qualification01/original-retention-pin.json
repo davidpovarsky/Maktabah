@@ -1,0 +1,13 @@
+{
+  "schema": "otzaria.core.pending-application-qualification-retention/1",
+  "createdUTC": "2026-12-05T22:59:32.818229+00:00",
+  "conversation": "conv-82e3b3e5c46a40c0b1fb8f431a3bba27",
+  "coordinator": "OTZ-INTEGRATION-RELEASE-PRO",
+  "lane": "Core / SQLite / Library / Search",
+  "path": "/Users/m1/validation/otz-final01-otzaria-integration-82e3b3e5",
+  "scope": "Owned original Otzaria production index, SQL oracle and source receipts for later application acceptance",
+  "exclusiveOwnership": "Existing owned workspace only; no ownership claim over other projects",
+  "retentionReason": "Current-source native inputs, corpus, Git donor and evidence remain required through application qualification/export and verified custody",
+  "releaseCondition": "Explicit coordinated phase close after all dependent consumers and evidence custody are accounted for; no automatic expiry",
+  "budgetLease": "Independent of a running or completed compiler budget lease"
+}

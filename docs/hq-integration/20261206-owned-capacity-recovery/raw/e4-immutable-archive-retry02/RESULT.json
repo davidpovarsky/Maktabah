@@ -1,0 +1,21 @@
+{
+  "status": "VERIFIED_IMMUTABLE_E4_CONTAINER_ONLY",
+  "source_deleted": false,
+  "tree_restore_claimed": false,
+  "source": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/failed-export-sharing-20261206/E4-archive02/otz-debug02-e4-failed-export.tar.gz",
+  "exit_code": 0,
+  "remote_receipt": {
+    "schema": 1,
+    "at": "2026-12-06T16:14:50.807605+00:00",
+    "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+    "status": "VERIFIED_OFFLOAD_OK",
+    "source": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/failed-export-sharing-20261206/E4-archive02/otz-debug02-e4-failed-export.tar.gz",
+    "remote": "dev_archive_crypt:archives/otzaria/82e3b3e5/debug02-failed-exports/E4/otz-debug02-e4-failed-export.tar.gz",
+    "bytes": 635182775,
+    "sha256": "b8e3df9642d05b6c44c64b32ce3266c40032c2fa1aa5782f8c4d3fd7a93c075b",
+    "local_deleted": false
+  },
+  "finished": "2026-12-06T16:14:50.908401+00:00",
+  "free_after": 19615154176,
+  "lease": "/Users/m1/.local/state/mac-storage/leases/dfe197f0adaa72293e944633.json"
+}

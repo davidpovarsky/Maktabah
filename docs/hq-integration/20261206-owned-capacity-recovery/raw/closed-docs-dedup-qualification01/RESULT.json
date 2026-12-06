@@ -1,0 +1,30 @@
+{
+  "candidate_count": 19149,
+  "candidate_logical_bytes": 705259152,
+  "exact_original_metadata_candidate_bytes": 523037749,
+  "exact_original_metadata_candidates": 7249,
+  "guaranteed_physical_reclaim": false,
+  "metadata_mismatch_summary": {
+    "acl": 0,
+    "bytes": 0,
+    "flags": 0,
+    "gid": 0,
+    "kind": 0,
+    "mode": 0,
+    "mtime_ns": 11900,
+    "nlink": 0,
+    "sha256": 0,
+    "uid": 0,
+    "xattrs": 0
+  },
+  "observer_sha256": "f6ce8d684f0e073509868714565910353e1c972e388509cd7cd8a899c3c2b729",
+  "same_inode_count": 0,
+  "scope": "READ_ONLY_DUPLICATE_QUALIFICATION_ONLY",
+  "seconds": 10.032191038131714,
+  "skipped": {},
+  "source": "/Users/m1/builds/otz-final05-e09-native-intake-20261203/Maktabah-d7bf-73ff",
+  "source_head": "2a763f1e47605d2e13608a604e669fae9ca4cfa7",
+  "source_mutated": false,
+  "target": "/Users/m1/builds/otz-final05-e09-native-intake-20261203/Maktabah-d7bf-73ff-python312",
+  "target_mutated": false
+}

@@ -1,0 +1,208 @@
+{
+  ".": {
+    "kind": "directory",
+    "mode": 493,
+    "uid": 501,
+    "gid": 20,
+    "flags": 0,
+    "mtime_ns": 1796505576508164778,
+    "birthtime_ns": 1796505218751831491,
+    "nlink": 12,
+    "xattrs": {},
+    "acl": {
+      "present": false,
+      "darwin_absent_errno": 2
+    },
+    "inode": 17193467
+  },
+  ".tantivy-meta.lock": {
+    "kind": "file",
+    "mode": 420,
+    "uid": 501,
+    "gid": 20,
+    "flags": 0,
+    "mtime_ns": 1796505576487518726,
+    "birthtime_ns": 1796505576487518726,
+    "nlink": 1,
+    "xattrs": {},
+    "acl": {
+      "present": false,
+      "darwin_absent_errno": 2
+    },
+    "inode": 17398442,
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "allocated_bytes": 0
+  },
+  ".tantivy-writer.lock": {
+    "kind": "file",
+    "mode": 420,
+    "uid": 501,
+    "gid": 20,
+    "flags": 0,
+    "mtime_ns": 1796505576501244927,
+    "birthtime_ns": 1796505576501244927,
+    "nlink": 1,
+    "xattrs": {},
+    "acl": {
+      "present": false,
+      "darwin_absent_errno": 2
+    },
+    "inode": 17398516,
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "allocated_bytes": 0
+  },
+  "334035800b4e47d1b3640990bff95f50.fast": {
+    "kind": "file",
+    "mode": 420,
+    "uid": 501,
+    "gid": 20,
+    "flags": 0,
+    "mtime_ns": 1796505296147646307,
+    "birthtime_ns": 1796505218816414054,
+    "nlink": 1,
+    "xattrs": {},
+    "acl": {
+      "present": false,
+      "darwin_absent_errno": 2
+    },
+    "inode": 17193472,
+    "bytes": 271243185,
+    "sha256": "5e408d70dedd689afc236c48c7635b71b86a6a194fdca4af0d8cc8d6d64627cc",
+    "allocated_bytes": 271245312
+  },
+  "334035800b4e47d1b3640990bff95f50.fieldnorm": {
+    "kind": "file",
+    "mode": 420,
+    "uid": 501,
+    "gid": 20,
+    "flags": 0,
+    "mtime_ns": 1796505298759229399,
+    "birthtime_ns": 1796505296164750121,
+    "nlink": 1,
+    "xattrs": {},
+    "acl": {
+      "present": false,
+      "darwin_absent_errno": 2
+    },
+    "inode": 17217432,
+    "bytes": 31700872,
+    "sha256": "68f63cf3e3660f784243543f4b957248ce59bd9757bebc98460dc8697ea00a14",
+    "allocated_bytes": 31703040
+  },
+  "334035800b4e47d1b3640990bff95f50.idx": {
+    "kind": "file",
+    "mode": 420,
+    "uid": 501,
+    "gid": 20,
+    "flags": 0,
+    "mtime_ns": 1796505346066146153,
+    "birthtime_ns": 1796505303196600903,
+    "nlink": 1,
+    "xattrs": {},
+    "acl": {
+      "present": false,
+      "darwin_absent_errno": 2
+    },
+    "inode": 17218028,
+    "bytes": 1026010837,
+    "sha256": "f9a010e5dd577061a6fb74e40c6c0f052ae7658610d7c343ddb7ea132c84894d",
+    "allocated_bytes": 1026011136
+  },
+  "334035800b4e47d1b3640990bff95f50.pos": {
+    "kind": "file",
+    "mode": 420,
+    "uid": 501,
+    "gid": 20,
+    "flags": 0,
+    "mtime_ns": 1796505362950949233,
+    "birthtime_ns": 1796505346874968207,
+    "nlink": 1,
+    "xattrs": {},
+    "acl": {
+      "present": false,
+      "darwin_absent_errno": 2
+    },
+    "inode": 17303558,
+    "bytes": 921783475,
+    "sha256": "e164ff66958764aa0553ee3609b2a75cd3d5588fbdb04df60c32b11d70b81eae",
+    "allocated_bytes": 921784320
+  },
+  "334035800b4e47d1b3640990bff95f50.store": {
+    "kind": "file",
+    "mode": 420,
+    "uid": 501,
+    "gid": 20,
+    "flags": 0,
+    "mtime_ns": 1796505576023646784,
+    "birthtime_ns": 1796505363270727102,
+    "nlink": 1,
+    "xattrs": {},
+    "acl": {
+      "present": false,
+      "darwin_absent_errno": 2
+    },
+    "inode": 17308482,
+    "bytes": 3389137693,
+    "sha256": "3ba2cb5092e641981bc5e8fac9ba0c1fa827500d36917d5cd2c57e5f4c10c9b2",
+    "allocated_bytes": 3389140992
+  },
+  "334035800b4e47d1b3640990bff95f50.term": {
+    "kind": "file",
+    "mode": 420,
+    "uid": 501,
+    "gid": 20,
+    "flags": 0,
+    "mtime_ns": 1796505576416739893,
+    "birthtime_ns": 1796505576057211623,
+    "nlink": 1,
+    "xattrs": {},
+    "acl": {
+      "present": false,
+      "darwin_absent_errno": 2
+    },
+    "inode": 17396472,
+    "bytes": 56353569,
+    "sha256": "011f6113d5f0da4c7f01d088d9eb609ad2bacaf6757d0a29e8c54a22099d27ec",
+    "allocated_bytes": 56356864
+  },
+  "meta.json": {
+    "kind": "file",
+    "mode": 420,
+    "uid": 501,
+    "gid": 20,
+    "flags": 0,
+    "mtime_ns": 1796505576422566539,
+    "birthtime_ns": 1796505576422295665,
+    "nlink": 1,
+    "xattrs": {},
+    "acl": {
+      "present": false,
+      "darwin_absent_errno": 2
+    },
+    "inode": 17398137,
+    "bytes": 3066,
+    "sha256": "ae99943f567c92edaf65968dba7e6030096230b3323ec560eb87752a308b587a",
+    "allocated_bytes": 4096
+  },
+  "otzaria_index_meta.json": {
+    "kind": "file",
+    "mode": 420,
+    "uid": 501,
+    "gid": 20,
+    "flags": 0,
+    "mtime_ns": 1796505576508223069,
+    "birthtime_ns": 1796505576508161444,
+    "nlink": 1,
+    "xattrs": {},
+    "acl": {
+      "present": false,
+      "darwin_absent_errno": 2
+    },
+    "inode": 17398548,
+    "bytes": 163,
+    "sha256": "bbe206cddb5a555376701e36a1b60b14fbdb5ff91508418d64f75a3bb58dfe18",
+    "allocated_bytes": 4096
+  }
+}

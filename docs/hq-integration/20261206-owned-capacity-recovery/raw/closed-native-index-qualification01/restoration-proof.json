@@ -1,0 +1,73 @@
+[
+  {
+    "path": "334035800b4e47d1b3640990bff95f50.fast",
+    "bytes": 271243185,
+    "sha256": "5e408d70dedd689afc236c48c7635b71b86a6a194fdca4af0d8cc8d6d64627cc",
+    "currentOutputMatches": true,
+    "parts": [
+      "otzaria-lexical-0000.zst"
+    ]
+  },
+  {
+    "path": "334035800b4e47d1b3640990bff95f50.fieldnorm",
+    "bytes": 31700872,
+    "sha256": "68f63cf3e3660f784243543f4b957248ce59bd9757bebc98460dc8697ea00a14",
+    "currentOutputMatches": true,
+    "parts": [
+      "otzaria-lexical-0001.zst"
+    ]
+  },
+  {
+    "path": "334035800b4e47d1b3640990bff95f50.idx",
+    "bytes": 1026010837,
+    "sha256": "f9a010e5dd577061a6fb74e40c6c0f052ae7658610d7c343ddb7ea132c84894d",
+    "currentOutputMatches": true,
+    "parts": [
+      "otzaria-lexical-0002.zst",
+      "otzaria-lexical-0003.zst"
+    ]
+  },
+  {
+    "path": "334035800b4e47d1b3640990bff95f50.pos",
+    "bytes": 921783475,
+    "sha256": "e164ff66958764aa0553ee3609b2a75cd3d5588fbdb04df60c32b11d70b81eae",
+    "currentOutputMatches": true,
+    "parts": [
+      "otzaria-lexical-0004.zst",
+      "otzaria-lexical-0005.zst"
+    ]
+  },
+  {
+    "path": "334035800b4e47d1b3640990bff95f50.store",
+    "bytes": 3389137693,
+    "sha256": "3ba2cb5092e641981bc5e8fac9ba0c1fa827500d36917d5cd2c57e5f4c10c9b2",
+    "currentOutputMatches": true,
+    "parts": [
+      "otzaria-lexical-0006.zst",
+      "otzaria-lexical-0007.zst",
+      "otzaria-lexical-0008.zst",
+      "otzaria-lexical-0009.zst",
+      "otzaria-lexical-0010.zst",
+      "otzaria-lexical-0011.zst",
+      "otzaria-lexical-0012.zst"
+    ]
+  },
+  {
+    "path": "334035800b4e47d1b3640990bff95f50.term",
+    "bytes": 56353569,
+    "sha256": "011f6113d5f0da4c7f01d088d9eb609ad2bacaf6757d0a29e8c54a22099d27ec",
+    "currentOutputMatches": true,
+    "parts": [
+      "otzaria-lexical-0013.zst"
+    ]
+  },
+  {
+    "path": "meta.json",
+    "bytes": 3066,
+    "sha256": "ae99943f567c92edaf65968dba7e6030096230b3323ec560eb87752a308b587a",
+    "currentOutputMatches": true,
+    "parts": [
+      "otzaria-lexical-0014.zst"
+    ]
+  }
+]

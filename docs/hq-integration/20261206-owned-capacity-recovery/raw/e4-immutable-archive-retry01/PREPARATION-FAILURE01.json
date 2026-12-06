@@ -1,0 +1,10 @@
+{
+  "sentinel_job": "job_cb10d9989fec",
+  "exit_code": 1,
+  "phase": "storage_plan_before_transfer",
+  "error_type": "ValueError",
+  "error": "workspace must be an existing isolated path under ~/builds",
+  "source_unchanged": true,
+  "upload_started": false,
+  "repair": "Create only owned evidence directory before unchanged storage.plan; no capacity threshold/helper change."
+}

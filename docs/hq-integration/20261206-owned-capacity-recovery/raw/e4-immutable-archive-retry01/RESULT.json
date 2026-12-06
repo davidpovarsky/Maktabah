@@ -1,0 +1,12 @@
+{
+  "status": "FAILED_OR_HELD_PRESERVING_SOURCE",
+  "source_deleted": false,
+  "tree_restore_claimed": false,
+  "source": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/failed-export-sharing-20261206/E4-archive02/otz-debug02-e4-failed-export.tar.gz",
+  "exit_code": 1,
+  "error_type": "AssertionError",
+  "error": "(2, {})",
+  "finished": "2026-12-06T16:07:10.096811+00:00",
+  "free_after": 15829192704,
+  "lease": "/Users/m1/.local/state/mac-storage/leases/532be28e180e99de9f597ec0.json"
+}
