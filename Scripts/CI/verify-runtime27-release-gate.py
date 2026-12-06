@@ -213,7 +213,7 @@ def sha256(path):
         return hashlib.file_digest(source, "sha256").hexdigest()
 
 
-def candidate_dependency_requirements():
+def candidate_dependency_requirements(prepared_report=None):
     # Read the committed lock, not a mutable/cache-generated replacement.
     path = "Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
     raw = subprocess.check_output(["git", "show", "HEAD:" + path], cwd=ROOT)
@@ -233,7 +233,8 @@ def candidate_dependency_requirements():
     else:
         require(config.get("hanlin_gitlink") == sdk_pin,
                 "Application preparation pin differs from the committed SDK Gitlink")
-        result.update(HANLIN_SOURCE["verify_application_source"](ROOT, config))
+        result.update(HANLIN_SOURCE["verify_application_source"](ROOT, config,
+            **({"prepared_report": prepared_report} if prepared_report is not None else {})))
         require(HANLIN_SOURCE["proof_pin"](result) == sdk_pin,
                 "Original application proof differs from the candidate Gitlink")
     return result
@@ -243,7 +244,8 @@ def verify_prepared_inputs(approved_path):
     approved = json.loads(approved_path.read_text())
     build = copy.deepcopy(approved["tested_build_report"])
     native = build["native_context"]
-    expected_dependencies = candidate_dependency_requirements()
+    expected_dependencies = candidate_dependency_requirements(
+        **({"prepared_report": build} if "prepared_native_host_source" in build else {}))
     require(build.get("package_pins") == expected_dependencies["package_pins"] and build.get("hanlin_sdk_source") == expected_dependencies["hanlin_sdk_source"],
             "Prepared original package sources differ from accepted UI inputs")
     require(subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip() == approved["candidate_sha"], "Candidate moved after UI gate")
@@ -526,7 +528,8 @@ def local_checked_inputs(root, context):
             "The local Release must execute its separate original SharedSettings8")
     manifest_path = local_file(root, "Scripts/CI/runtime27-release-manifest.json")
     manifest = json.loads(manifest_path.read_text())
-    dependencies = candidate_dependency_requirements()
+    prepared = local_module(root, "prepared_native_host_source.py")["successful_build_report"](root)
+    dependencies = candidate_dependency_requirements(prepared)
     trees = {name: identity["trees"][name] for name in ("Source", "Vendor", "Maktabah.xcodeproj")}
     checked = verify_artifact_evidence(Path(root) / "build", identity["checkout_sha"], manifest,
                                       sha256(manifest_path), trees, required_inputs=dependencies)

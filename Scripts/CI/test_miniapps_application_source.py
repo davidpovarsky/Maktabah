@@ -51,7 +51,7 @@ class MiniAppsApplicationSourceControls(unittest.TestCase):
         self.put_json(self.profile, self.config)
         self.put_json(self.build_inputs, self.inputs)
         graph_name = self.original["GRAPH_CONTRACT"]
-        graph = (CI / Path(graph_name).name).read_bytes()
+        graph = (CI / "fixtures/miniapps-original-unbound-graph.inputs.json").read_bytes()
         import hashlib
         self.assertEqual(hashlib.sha256(graph).hexdigest(), GRAPH_SHA256)
         target = self.root / graph_name

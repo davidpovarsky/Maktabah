@@ -81,7 +81,7 @@ def proof_pin(dependencies):
     return pin
 
 
-def verify_application_source(root, config):
+def verify_application_source(root, config, *, prepared_report=None):
     """Obtain the genuine installed observation from the original source gate."""
     root = Path(root).resolve(strict=True)
     require(source_mode(config) == "application-v1" and config == read_config(root),
@@ -90,7 +90,8 @@ def verify_application_source(root, config):
     binding = runpy.run_path(str(root / "Scripts/CI/final_integration_source.py"))
     # This unchanged source gate authenticates ancestry, input transition,
     # selected contract and the complete original check=True installed proof.
-    vendor = binding["reviewed_vendor_source_plan"](root, config)
+    vendor = (binding["reviewed_vendor_source_plan"](root, config) if prepared_report is None else
+              binding["reviewed_vendor_source_plan"](root, config, prepared_report=prepared_report))
     require(isinstance(vendor, dict) and vendor.get("hanlin_source_mode") == "application-v1"
             and isinstance(config.get("application_source_sha"), str)
             and re.fullmatch(r"[a-f0-9]{40}", config["application_source_sha"])

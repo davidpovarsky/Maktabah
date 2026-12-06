@@ -1,0 +1,12 @@
+[
+  {
+    "test": "test-runtime27-hanlin-source.py",
+    "returncode": 0,
+    "seconds": 8.1003395000007
+  },
+  {
+    "test": "test-runtime27-release-gate.py",
+    "returncode": 0,
+    "seconds": 0.26925549999577925
+  }
+]

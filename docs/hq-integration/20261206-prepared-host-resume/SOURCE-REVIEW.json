@@ -1,0 +1,23 @@
+{
+  "source": "cad204c273a0b52f948efac8ac9145da8308d830",
+  "base": "68023ff89f642094c0a8f0391b28a67bb99564f8",
+  "product_trees_unchanged": true,
+  "new_checks_passed": {
+    "runtime_hanlin_routing": 8,
+    "release_gate": 31,
+    "shared_editor_application_contracts": 27,
+    "miniapps_source_routing": 8,
+    "original_application_ownership": 19
+  },
+  "reused_checks": {
+    "prepared_host_real_git": 15,
+    "original_generated_host": 23
+  },
+  "reuse_source_equality": {
+    "Scripts/CI/prepared_native_host_source.py": true,
+    "Scripts/CI/test-prepared-native-host-source.py": true,
+    "Scripts/CI/reviewed_composed_notebook_vendor.py": true
+  },
+  "no_app_build": true,
+  "no_native_acceptance": true
+}

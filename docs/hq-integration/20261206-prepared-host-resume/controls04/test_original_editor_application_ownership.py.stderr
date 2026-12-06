@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/Scripts/CI/test_original_editor_application_ownership.py", line 12, in <module>
+    import original_editor_application_ownership as local
+  File "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/Scripts/CI/original_editor_application_ownership.py", line 22, in <module>
+    require(digest(review_path) == REVIEW_SHA256, 'Local Application ownership review changed')
+  File "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/Scripts/CI/original_editor_current_hosted_ownership.py", line 23, in require
+    raise RuntimeError(reason)
+RuntimeError: Local Application ownership review changed

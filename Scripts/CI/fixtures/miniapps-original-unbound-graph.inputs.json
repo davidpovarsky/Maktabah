@@ -1,0 +1,16 @@
+{
+  "schema": "maktabah-hanlin-original-application-package-graph-v1",
+  "bindingStatus": "PENDING_ORIGINAL_GRAPH_QUALIFICATION",
+  "runtimeAcceptance": false,
+  "candidateSource": {
+    "repository": "https://github.com/davidpovarsky/hanlin-ai.git",
+    "revision": "344773da4819770696a46225a8513d0c775aead5",
+    "tree": "284bc8362b11ead2eb23da224fa8c1c5f8f09c26"
+  },
+  "profileQualification": null,
+  "remainingBindings": [
+    "Graph metadata qualification is closed, with no physical/native acceptance: Root acceptance /mnt/development/projects/evidence/otz-pro-coordination-20261201/future-editors-integration-20261203/hanlin344-graph-qualification35/closed01/ROOT-ACCEPTANCE.json (3098 bytes; SHA256 7c97def4cb50c48386a34e54f7a4090af4d26559c20479a17ca9fef42897e3b5); original qualification in the same closed01/graph-output/GRAPH-QUALIFICATION.json (7287 bytes; SHA256 f1b8f4b64e7508ec6d5f4238a48c4791418c0c9c370b2513578a5c1181d07c43); canonical original graph SHA256 fbad1037ea3fb64be52fbc06c4c57907ca465e69bfc51c80c34af2579b065119.",
+    "The production profile/native/support contract remains unbound. The genuine graph and four captured nested descriptions do not qualify a physically installed SDK or native artifacts.",
+    "Original owner resolution of the native catalog source-input mismatch and genuine current-source prepared-support qualification remain required."
+  ]
+}

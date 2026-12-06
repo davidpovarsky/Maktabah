@@ -235,14 +235,16 @@ def verify_vendor_scope(root, source, scope):
             "reviewed_changed_paths": paths}
 
 
-def verify_reviewed_vendor(root, source, reference):
+def verify_reviewed_vendor(root, source, reference, *, prepared_host=None):
     root = Path(root).resolve(strict=True)
     system = system_vendor_module()
     composed = composed_vendor_module()
     successor = integration_release_vendor_module()
     selected = selected15_vendor_module()
     if selected["required"](root, source, globals(), successor) or reference == selected["REFERENCE"]:
-        return selected["verify_vendor"](root, source, reference, globals(), composed, system, successor)
+        gate = globals() if prepared_host is None else dict(globals(), prepared_native_host_source=prepared_host)
+        return selected["verify_vendor"](root, source, reference, gate, composed, system, successor)
+    require(prepared_host is None, "Prepared native host proof requires the explicit selected15 source route")
     if successor["required"](root, source, globals()) or reference == successor["REFERENCE"]:
         return successor["verify_vendor"](root, source, reference, globals(), composed, system)
     if (composed["requires_application_vendor"](root, source, globals())
@@ -358,7 +360,7 @@ def verify_reviewed_build_inputs(before, after, review):
             "current_common_sha256": binding["accepted_canonical_sha256"]}
 
 
-def reviewed_vendor_source_plan(root, config):
+def reviewed_vendor_source_plan(root, config, *, prepared_report=None):
     """One strict source plan used by both original preparation routes."""
     root = Path(root).resolve(strict=True)
     source = config.get("application_source_sha")
@@ -379,7 +381,8 @@ def reviewed_vendor_source_plan(root, config):
             and all(text(root, "rev-parse", "HEAD:" + path) == identity
                     for path, identity in config["application_trees"].items()),
             "Preparation is not bound to the actual application source trees")
-    review = verify_reviewed_vendor(root, source, value.get("reviewed_vendor_source"))
+    review = verify_reviewed_vendor(root, source, value.get("reviewed_vendor_source"),
+        prepared_host=(config, prepared_report) if prepared_report is not None else None)
     before = strict_json(git(root, "show", INTEGRATION_BASE + ":" + INPUTS))
     transition = verify_build_binding(before, config, value, reference["manifest"], reference["sha256"],
                                       sha(committed_bytes(root, ADDITIONS)), review)

@@ -64,7 +64,8 @@ LOCAL_RELEASE_INPUTS = [
     "Scripts/CI/original_editor_production_admission.py",
     "Scripts/CI/original-editor-application50b-debug03.inputs.json",
     "Scripts/CI/original_editor_application_ownership.py",
-    "Scripts/CI/local-application-sdk-ownership-review-f34d0ffe.json"
+    "Scripts/CI/local-application-sdk-ownership-review-f34d0ffe.json",
+    "Scripts/CI/prepared_native_host_source.py"
 ]
 
 

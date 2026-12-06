@@ -32,7 +32,7 @@ BOUND = 'BOUND_ORIGINAL_SHARED_APPLICATION_SOURCE'
 SCOPE = 'EXACT_COMPLETE_APPLICATION_PROOF_AND_ORIGINAL_SHARED_COMPILED_SOURCE'
 FIELD = 'host_application_source_contract'
 API_PATH = 'Scripts/CI/runtime27_hanlin_source.py'
-API_SHA256 = 'b22cda992ade6530853397efff097d3de2360c04e04d49ef951c70b26c11068e'
+API_SHA256 = 'a5b145e733d0e0574b9b630e43637413e5cd4e17acc48285d216c7b67b0a2331'
 PRODUCER_FIELDS = (
     'repository', 'producer_kind', 'source_sha', 'source_tree',
     'archive_sha256', 'distribution_manifest_sha256', 'qualification_sha256',
@@ -293,7 +293,8 @@ def verify_application_sources(root, admitted, report):
             and admitted['original_package_lock_sha256'] == review['originalPackageLockSHA256'],
             'Original shared compiled-source membership or ownership changed')
     api = original_api(root)
-    observed = api['verify_application_source'](root, api['read_config'](root))
+    observed = api['verify_application_source'](root, api['read_config'](root),
+        **({'prepared_report': report} if 'prepared_native_host_source' in report else {}))
     proof = observed['hanlin_sdk_source']
     application = review['application']
     require(observed['hanlin_source_mode'] == 'application-v1'
