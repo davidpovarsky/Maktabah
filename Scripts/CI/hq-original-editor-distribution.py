@@ -740,6 +740,27 @@ def app_bundle(root, path):
     return path
 
 
+def observe_application_clang(root, admitted, evidence, *, recheck=False):
+    """Require actual Xcode declarations without granting binary or UI credit."""
+    context = admitted.get("host_clang_context", {})
+    if admitted.get("shared_runtime", {}).get("hanlin_source_mode") != "application-v1":
+        require("application_shared_clang" not in context, "Application Clang proof uses another source route")
+        return None
+    require("application_shared_clang" in context, "Application lacks exact shared Clang projection")
+    helper = runpy.run_path(str(owned_path(root, "Scripts/CI/original_editor_host_clang_context.py")))
+    receipt = Path(evidence) / "application-clang-observation.json"
+    previous = read_json(receipt) if recheck else None
+    object_root = previous["object_root"] if recheck else os.environ.get("OBJROOT", "")
+    platform = previous["platform"] if recheck else os.environ.get("PLATFORM_NAME")
+    require(platform == admitted["platform"], "Application Clang observation uses another SDK platform")
+    observed = helper["observe_application_maps"](root, context, object_root, platform)
+    if recheck:
+        require(observed == previous, "Actual Application Clang inputs changed after native embedding")
+    else:
+        write(receipt, observed)
+    return observed
+
+
 def embed(root, admission_receipt, receipt_sha256, target, evidence):
     root, evidence = Path(root), Path(evidence)
     require(re.fullmatch(r"[a-f0-9]{64}", receipt_sha256) and digest(admission_receipt) == receipt_sha256,
@@ -754,6 +775,7 @@ def embed(root, admission_receipt, receipt_sha256, target, evidence):
             "Original SDK embed is restricted to its exact real Maktabah Simulator configuration")
     require_unchanged(root, admitted)
     target = app_bundle(root, target)
+    observe_application_clang(root, admitted, evidence)
     distribution = root / admitted["distribution_root"]
     receipts = []
     for kind, names in [("Frameworks", admitted["dynamic_frameworks"]), ("Bundles", admitted["resource_bundles"])]:
@@ -945,6 +967,11 @@ def prepare(root, admission_path, report, out, logged, *, variant=None, apply_pr
         source_proof = shared["verify_host_sources"](root, admitted, report)
         admitted["shared_host_sources"] = source_proof
         composition = shared["project_clang_context"](root, distribution, admitted["clang_import_context"])
+        if source_proof.get("hanlin_source_mode") == "application-v1":
+            host_clang = runpy.run_path(str(owned_path(root, "Scripts/CI/original_editor_host_clang_context.py")))
+            composition = host_clang["project_application_context"](
+                root, distribution, admitted["clang_import_context"], composition,
+                policy["identical_revisions"], source_proof)
         admitted["host_clang_context"] = composition
         admitted["shared_pod_link_route"] = shared["plan_pod_link_route"](root, source_proof, configuration=configuration)
         write(evidence / "host-clang-context.json", composition)
@@ -1133,6 +1160,7 @@ def verify_built_app(root, admitted, app, evidence, *, after_ui=False, imported_
             "new_native_execution": False, "lock_or_macro_inputs_changed": False})
     if admitted.get("schema") in {3, "otzaria.original-editor.production-admission/1"}:
         shared = runpy.run_path(str(owned_path(root, "Scripts/CI/original_editor_shared_runtime.py")))
+        observe_application_clang(root, admitted, evidence, recheck=True)
         shared["verify_app_ownership"](root, admitted, app, evidence, command, after_ui=after_ui)
     write(evidence / (prefix + "built-app-distribution-verification.json"), {"status": "EXACT_ORIGINAL_DISTRIBUTION_EMBEDDED",
           "dynamic_frameworks": admitted["dynamic_frameworks"], "resource_bundles": admitted["resource_bundles"],
