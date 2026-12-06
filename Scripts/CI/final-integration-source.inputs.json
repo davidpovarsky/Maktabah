@@ -205,6 +205,18 @@
     "reader_related_sources": "21473037fc298266c25721ec0e0fc970eab753ea",
     "reader_source_actions": "b55dc047c29fd298a2262079724dab1712f74b2b",
     "release_completion_retained_source_df87ef96": "df87ef96b941864829ce3d00084e7d0c974ff7fb",
+    "resume_20261206_04eb8a7d1799": "04eb8a7d1799236ccd5e3316e537c4c7cc4f32af",
+    "resume_20261206_3e01b81cf8d5": "3e01b81cf8d5af979d1b6999ec43753304788c68",
+    "resume_20261206_482aa198780c": "482aa198780c4c98e5e9c7eb228cb84391c6b6c0",
+    "resume_20261206_58ef0c935245": "58ef0c935245e096c6476231b2ac18944f72eb0f",
+    "resume_20261206_7d89b2c26e49": "7d89b2c26e499dcd6cb498fee10607de85826aed",
+    "resume_20261206_968a7b987929": "968a7b987929b76a876df5b0ed5c59f2737de557",
+    "resume_20261206_b6d7e15e6e59": "b6d7e15e6e594a9502c04f3cb76c198fc0949249",
+    "resume_20261206_b87628ddbfac": "b87628ddbfacf89e2efa38df3621a5105b460e39",
+    "resume_20261206_b8e7daf60dbf": "b8e7daf60dbf54bc620ca948316f1d64b7c05531",
+    "resume_20261206_ca9d177751bc": "ca9d177751bc1f40b4b3cdd1c83a7cce92939df0",
+    "resume_20261206_cad204c273a0": "cad204c273a0b52f948efac8ac9145da8308d830",
+    "resume_20261206_daa5d4cba5ef": "daa5d4cba5ef993d005b572252cb6f053c22c259",
     "reviewed_hanlin_consumer_bd6b7906": "bd6b7906ac718d6aed8d93d4e0cf137cfc8b80e4",
     "reviewed_vendor_semantics_a0e3b05d": "a0e3b05df9d914cc886b843524915c509f70a852",
     "safari_toolbar_localization": "104168712f060f0a21a78d27fcde98dc312d9527",
@@ -259,11 +271,11 @@
     "wave3_retained_user_integration_29a": "29a731e273f9a757c743c49e182fece0e8047d46",
     "wave3_system_intent_localization": "9090271b6ccd132e0e3a39951c48e758e58a57cc"
   },
-  "application_source_sha": "7e13ef67cbb276b29f52d460a73c5a7539172def",
+  "application_source_sha": "2c6baa7f7fb20444ff4ebc9b6383f6f30e6b6445",
   "application_trees": {
     "Maktabah-iOSUITests": "ccc38a5eb677a17f2f945ea2e24db48acc39428e",
     "Maktabah.xcodeproj": "5c2b8aaf884b1b4baa4285e1f8bf76e5fe0ad415",
-    "Source": "c8ff240fd35452a6e5d769b959b845307de3594e",
+    "Source": "255cc283040c371d919348710730645ffbd40504",
     "Vendor": "f28381a0ce1cd7bd84b78c675ce56c1b48ba2e53"
   },
   "hanlin_source": "50b69740252c519d46a46ec0e766b17cf25c8064",
@@ -278,18 +290,18 @@
     "docs/hq-integration/mac-execution-20261124/SHARED_SOURCE.json": "ca09fffa74dfe026d36a424acc83f0287e12ee3f2697c4a5b2b67537f707d1ea"
   },
   "previous_source_binding": {
-    "application_source_sha": "22c3c43439daacfe809480ebeca74d19ac3fa6e6",
+    "application_source_sha": "7e13ef67cbb276b29f52d460a73c5a7539172def",
     "manifest": "Scripts/CI/final-integration-source.inputs.json",
     "manifest_object": {
-      "bytes": 790771,
+      "bytes": 794061,
       "kind": "blob",
       "mode": "100644",
-      "object": "4edd9aacbae3d6325bf5848c356d7ff18f0a7546",
-      "sha256": "fb5ff6bb5677eecc6a4636e46ea3b42f893cda4353c26759c8c004c0d74f2e27"
+      "object": "ef9defbdf5fcf5e9ba3ef6e23a39fb73014f14c8",
+      "sha256": "3dfa0261f76e679815ba373a762c9b9807e1a90145c2aa5faf69c2db2be84fab"
     },
-    "manifest_source": "7e13ef67cbb276b29f52d460a73c5a7539172def",
+    "manifest_source": "2c6baa7f7fb20444ff4ebc9b6383f6f30e6b6445",
     "purpose": "Retain the complete preceding source review; no historical runtime credit.",
-    "sha256": "fb5ff6bb5677eecc6a4636e46ea3b42f893cda4353c26759c8c004c0d74f2e27"
+    "sha256": "3dfa0261f76e679815ba373a762c9b9807e1a90145c2aa5faf69c2db2be84fab"
   },
   "product_delta": [
     {
@@ -2792,6 +2804,90 @@
           "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
           "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
         },
+        "resume_20261206_04eb8a7d1799": {
+          "bytes": 21971,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+          "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+        },
+        "resume_20261206_3e01b81cf8d5": {
+          "bytes": 21971,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+          "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+        },
+        "resume_20261206_482aa198780c": {
+          "bytes": 21971,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+          "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+        },
+        "resume_20261206_58ef0c935245": {
+          "bytes": 21971,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+          "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+        },
+        "resume_20261206_7d89b2c26e49": {
+          "bytes": 21971,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+          "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+        },
+        "resume_20261206_968a7b987929": {
+          "bytes": 21971,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+          "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+        },
+        "resume_20261206_b6d7e15e6e59": {
+          "bytes": 21971,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+          "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+        },
+        "resume_20261206_b87628ddbfac": {
+          "bytes": 21971,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+          "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+        },
+        "resume_20261206_b8e7daf60dbf": {
+          "bytes": 21971,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+          "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+        },
+        "resume_20261206_ca9d177751bc": {
+          "bytes": 21971,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+          "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+        },
+        "resume_20261206_cad204c273a0": {
+          "bytes": 21971,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+          "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+        },
+        "resume_20261206_daa5d4cba5ef": {
+          "bytes": 21971,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+          "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+        },
         "reviewed_hanlin_consumer_bd6b7906": {
           "bytes": 21873,
           "kind": "blob",
@@ -3446,14 +3542,14 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 19732,
+        "bytes": 20418,
         "kind": "blob",
         "mode": "100644",
-        "object": "e6d7aa81977f359667eb201ee49c4c44c78d5d12",
-        "sha256": "1836352b5398ff385f7add606af539e652963e0254cc1ad627f5269ebfc113e9"
+        "object": "56293b709b5ffe6809b89f8e745cbab4d64da7df",
+        "sha256": "f9290216942fc13af788294174d48fb9b68ebe5f2d6e484df5353a1fa3ef5270"
       },
       "before": null,
-      "component": "integration_release_20261205_c8178a59c6b4",
+      "component": "resume_20261206_b87628ddbfac",
       "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift"
     },
     {
@@ -9311,6 +9407,90 @@
           "object": "e88cffe612ba294d9b818fbb09fc05d5b86a3991",
           "sha256": "6065e6a842016a982aec22cbf8f35600e2493ed2e1df09e379a3294ba6fe345d"
         },
+        "resume_20261206_04eb8a7d1799": {
+          "bytes": 1580,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+        },
+        "resume_20261206_3e01b81cf8d5": {
+          "bytes": 1580,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+        },
+        "resume_20261206_482aa198780c": {
+          "bytes": 1580,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+        },
+        "resume_20261206_58ef0c935245": {
+          "bytes": 1580,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+        },
+        "resume_20261206_7d89b2c26e49": {
+          "bytes": 1580,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+        },
+        "resume_20261206_968a7b987929": {
+          "bytes": 1580,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+        },
+        "resume_20261206_b6d7e15e6e59": {
+          "bytes": 1580,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+        },
+        "resume_20261206_b87628ddbfac": {
+          "bytes": 1580,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+        },
+        "resume_20261206_b8e7daf60dbf": {
+          "bytes": 1580,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+        },
+        "resume_20261206_ca9d177751bc": {
+          "bytes": 1580,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+        },
+        "resume_20261206_cad204c273a0": {
+          "bytes": 1580,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+        },
+        "resume_20261206_daa5d4cba5ef": {
+          "bytes": 1580,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+        },
         "reviewed_hanlin_consumer_bd6b7906": {
           "bytes": 6351,
           "kind": "blob",
@@ -10187,6 +10367,25 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
+        "bytes": 48042,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "adf0e7a123081b9158e4068f5f62b703251a60b2",
+        "sha256": "9881fd3c009e728259f88fa0f841ac24748f9592a197daafaa809fe61d9975b4"
+      },
+      "before": {
+        "bytes": 45333,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "a13d4b87509430a878b20c85d062e784b2dcf870",
+        "sha256": "05653a3a9e7f86bd0825f65961afe39f8e34d54e5ff137317d14504b788dfa17"
+      },
+      "component": "resume_20261206_482aa198780c",
+      "path": "Source/Features/Library/Database/LibraryDataManager.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
         "bytes": 2947,
         "kind": "blob",
         "mode": "100644",
@@ -10354,6 +10553,25 @@
       },
       "component": "integration_release_20261205_717af37d6008",
       "path": "Source/Features/Reader/Models/ReaderState.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 3841,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "d552c7b27b95966c2c80dddce63f3058924faea4",
+        "sha256": "2f3656998359feea728c7fc6085df4d56d1874349c2cea2ada234b938865d40a"
+      },
+      "before": {
+        "bytes": 2762,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "ebf6d28f50a8349fc8ada1bc0e08ad3f99725e83",
+        "sha256": "9e6028ee52ece87263b84b6ab86b5adcea7e6d1642573ca5f6b118ba94a1bd9b"
+      },
+      "component": "resume_20261206_7d89b2c26e49",
+      "path": "Source/Features/Reader/ViewModel/BookAnnotationsViewModel.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -11864,6 +12082,90 @@
           "object": "c9d99c5aadbe263cfe2ca0b14073fe8a3bcd8d14",
           "sha256": "6d753a647a46ac9f347f6305bc45b73b36d7940fa288243f3b5fe131c18d5f48"
         },
+        "resume_20261206_04eb8a7d1799": {
+          "bytes": 22382,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "02200f3d9a20bfb880509dafecf8e5d83b3427c9",
+          "sha256": "2030091772d9493172fbd97b45367217b07d8be6c37d2dbd99c5f5621867549a"
+        },
+        "resume_20261206_3e01b81cf8d5": {
+          "bytes": 22382,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "02200f3d9a20bfb880509dafecf8e5d83b3427c9",
+          "sha256": "2030091772d9493172fbd97b45367217b07d8be6c37d2dbd99c5f5621867549a"
+        },
+        "resume_20261206_482aa198780c": {
+          "bytes": 22382,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "02200f3d9a20bfb880509dafecf8e5d83b3427c9",
+          "sha256": "2030091772d9493172fbd97b45367217b07d8be6c37d2dbd99c5f5621867549a"
+        },
+        "resume_20261206_58ef0c935245": {
+          "bytes": 22382,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "02200f3d9a20bfb880509dafecf8e5d83b3427c9",
+          "sha256": "2030091772d9493172fbd97b45367217b07d8be6c37d2dbd99c5f5621867549a"
+        },
+        "resume_20261206_7d89b2c26e49": {
+          "bytes": 22382,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "02200f3d9a20bfb880509dafecf8e5d83b3427c9",
+          "sha256": "2030091772d9493172fbd97b45367217b07d8be6c37d2dbd99c5f5621867549a"
+        },
+        "resume_20261206_968a7b987929": {
+          "bytes": 22382,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "02200f3d9a20bfb880509dafecf8e5d83b3427c9",
+          "sha256": "2030091772d9493172fbd97b45367217b07d8be6c37d2dbd99c5f5621867549a"
+        },
+        "resume_20261206_b6d7e15e6e59": {
+          "bytes": 22382,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "02200f3d9a20bfb880509dafecf8e5d83b3427c9",
+          "sha256": "2030091772d9493172fbd97b45367217b07d8be6c37d2dbd99c5f5621867549a"
+        },
+        "resume_20261206_b87628ddbfac": {
+          "bytes": 22382,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "02200f3d9a20bfb880509dafecf8e5d83b3427c9",
+          "sha256": "2030091772d9493172fbd97b45367217b07d8be6c37d2dbd99c5f5621867549a"
+        },
+        "resume_20261206_b8e7daf60dbf": {
+          "bytes": 22382,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "02200f3d9a20bfb880509dafecf8e5d83b3427c9",
+          "sha256": "2030091772d9493172fbd97b45367217b07d8be6c37d2dbd99c5f5621867549a"
+        },
+        "resume_20261206_ca9d177751bc": {
+          "bytes": 22382,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "02200f3d9a20bfb880509dafecf8e5d83b3427c9",
+          "sha256": "2030091772d9493172fbd97b45367217b07d8be6c37d2dbd99c5f5621867549a"
+        },
+        "resume_20261206_cad204c273a0": {
+          "bytes": 22382,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "02200f3d9a20bfb880509dafecf8e5d83b3427c9",
+          "sha256": "2030091772d9493172fbd97b45367217b07d8be6c37d2dbd99c5f5621867549a"
+        },
+        "resume_20261206_daa5d4cba5ef": {
+          "bytes": 22382,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "02200f3d9a20bfb880509dafecf8e5d83b3427c9",
+          "sha256": "2030091772d9493172fbd97b45367217b07d8be6c37d2dbd99c5f5621867549a"
+        },
         "reviewed_hanlin_consumer_bd6b7906": {
           "bytes": 21681,
           "kind": "blob",
@@ -12664,11 +12966,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 13731,
+        "bytes": 14628,
         "kind": "blob",
         "mode": "100644",
-        "object": "1c6b30f04d90b3f883ffcfe6249de1d522d32d07",
-        "sha256": "170c63332d8c380660ba6ccf7bd5ff6e3864e1285f5bf00eedae88faafe6fa4e"
+        "object": "7ad26d8aa4b3620bb98f9a949658a3a8a9baef81",
+        "sha256": "a7d1b977d226fcc776e5bc01d0187d3b30a69eef997841245f56d7298aa439df"
       },
       "before": {
         "bytes": 10915,
@@ -12677,7 +12979,7 @@
         "object": "0dffa1139c3492834162cdddc52fb3252223eaa8",
         "sha256": "f230a31ddd977dfb3cc24cfb60d38ee0e5302d06b756ba9cc63cdbb9aa2f197c"
       },
-      "component": "system_r2_retained_original_component_a23a45e8",
+      "component": "resume_20261206_b8e7daf60dbf",
       "path": "Source/Features/Search/ViewModel/Extensions/Search+Execution.swift"
     },
     {
@@ -14411,6 +14713,90 @@
           "object": "c303ba82bb82c5596a2fa923ed77756551fc4203",
           "sha256": "3bb0953ddde8c9b3fae14c65ae05bf53c84b2335dd7a1bf0a4fccf063ddce279"
         },
+        "resume_20261206_04eb8a7d1799": {
+          "bytes": 9146,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+          "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+        },
+        "resume_20261206_3e01b81cf8d5": {
+          "bytes": 9146,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+          "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+        },
+        "resume_20261206_482aa198780c": {
+          "bytes": 9146,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+          "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+        },
+        "resume_20261206_58ef0c935245": {
+          "bytes": 9146,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+          "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+        },
+        "resume_20261206_7d89b2c26e49": {
+          "bytes": 9146,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+          "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+        },
+        "resume_20261206_968a7b987929": {
+          "bytes": 9146,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+          "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+        },
+        "resume_20261206_b6d7e15e6e59": {
+          "bytes": 9146,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+          "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+        },
+        "resume_20261206_b87628ddbfac": {
+          "bytes": 9146,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+          "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+        },
+        "resume_20261206_b8e7daf60dbf": {
+          "bytes": 9146,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+          "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+        },
+        "resume_20261206_ca9d177751bc": {
+          "bytes": 9146,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+          "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+        },
+        "resume_20261206_cad204c273a0": {
+          "bytes": 9146,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+          "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+        },
+        "resume_20261206_daa5d4cba5ef": {
+          "bytes": 9146,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+          "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+        },
         "reviewed_hanlin_consumer_bd6b7906": {
           "bytes": 7198,
           "kind": "blob",
@@ -14802,6 +15188,25 @@
       "before": null,
       "component": "integration_release_20261205_5fcb6aff9373",
       "path": "Source/LibraryBackend/LibraryCatalogCategoryIdentity.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 4065,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "ddec43a9834a6ee27c45054a71cae36c46d50f99",
+        "sha256": "2033085393d3f3482d9f74707ff237f19dcedcba316033b1bba1ff1aa15c07d6"
+      },
+      "before": {
+        "bytes": 3448,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "1c73ffaa1c35147bae60924c0811447f12f932b2",
+        "sha256": "a72820e02a483addaf982009824603661b5abb3a680a927fb448506fa1f4f8f0"
+      },
+      "component": "resume_20261206_04eb8a7d1799",
+      "path": "Source/LibraryBackend/LibraryOfflineAvailabilityController.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -16268,6 +16673,90 @@
           "object": "1c7b291b7de5e4acb6235811f340aad88a7bac59",
           "sha256": "1447bbfedb8b40cc416e4651e0c0c30360e36174c29f0167ffd6206b1f9798f7"
         },
+        "resume_20261206_04eb8a7d1799": {
+          "bytes": 15008,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "a9cfb46a318716dd67e225cb628f683a052b13b4",
+          "sha256": "a28657a242218da814f5a1825f2c8ae60405ff088836fd4baefc380e0b095052"
+        },
+        "resume_20261206_3e01b81cf8d5": {
+          "bytes": 15008,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "a9cfb46a318716dd67e225cb628f683a052b13b4",
+          "sha256": "a28657a242218da814f5a1825f2c8ae60405ff088836fd4baefc380e0b095052"
+        },
+        "resume_20261206_482aa198780c": {
+          "bytes": 15008,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "a9cfb46a318716dd67e225cb628f683a052b13b4",
+          "sha256": "a28657a242218da814f5a1825f2c8ae60405ff088836fd4baefc380e0b095052"
+        },
+        "resume_20261206_58ef0c935245": {
+          "bytes": 15008,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "a9cfb46a318716dd67e225cb628f683a052b13b4",
+          "sha256": "a28657a242218da814f5a1825f2c8ae60405ff088836fd4baefc380e0b095052"
+        },
+        "resume_20261206_7d89b2c26e49": {
+          "bytes": 15008,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "a9cfb46a318716dd67e225cb628f683a052b13b4",
+          "sha256": "a28657a242218da814f5a1825f2c8ae60405ff088836fd4baefc380e0b095052"
+        },
+        "resume_20261206_968a7b987929": {
+          "bytes": 15008,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "a9cfb46a318716dd67e225cb628f683a052b13b4",
+          "sha256": "a28657a242218da814f5a1825f2c8ae60405ff088836fd4baefc380e0b095052"
+        },
+        "resume_20261206_b6d7e15e6e59": {
+          "bytes": 15008,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "a9cfb46a318716dd67e225cb628f683a052b13b4",
+          "sha256": "a28657a242218da814f5a1825f2c8ae60405ff088836fd4baefc380e0b095052"
+        },
+        "resume_20261206_b87628ddbfac": {
+          "bytes": 15008,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "a9cfb46a318716dd67e225cb628f683a052b13b4",
+          "sha256": "a28657a242218da814f5a1825f2c8ae60405ff088836fd4baefc380e0b095052"
+        },
+        "resume_20261206_b8e7daf60dbf": {
+          "bytes": 15008,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "a9cfb46a318716dd67e225cb628f683a052b13b4",
+          "sha256": "a28657a242218da814f5a1825f2c8ae60405ff088836fd4baefc380e0b095052"
+        },
+        "resume_20261206_ca9d177751bc": {
+          "bytes": 15008,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "a9cfb46a318716dd67e225cb628f683a052b13b4",
+          "sha256": "a28657a242218da814f5a1825f2c8ae60405ff088836fd4baefc380e0b095052"
+        },
+        "resume_20261206_cad204c273a0": {
+          "bytes": 15008,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "a9cfb46a318716dd67e225cb628f683a052b13b4",
+          "sha256": "a28657a242218da814f5a1825f2c8ae60405ff088836fd4baefc380e0b095052"
+        },
+        "resume_20261206_daa5d4cba5ef": {
+          "bytes": 15008,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "a9cfb46a318716dd67e225cb628f683a052b13b4",
+          "sha256": "a28657a242218da814f5a1825f2c8ae60405ff088836fd4baefc380e0b095052"
+        },
         "reviewed_hanlin_consumer_bd6b7906": {
           "bytes": 14834,
           "kind": "blob",
@@ -16811,14 +17300,14 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 9161,
+        "bytes": 9689,
         "kind": "blob",
         "mode": "100644",
-        "object": "a6fe707c1bff264dfd62291172f28e0e267fc462",
-        "sha256": "19f5f1d641b265d81e314515295726f466590a7725849676e18e1e4e8074ef1e"
+        "object": "e86216d4dd44eb9029eb0bc6961c9ae3e284840f",
+        "sha256": "31e5179bc45ddfd4fd329885485b89629f16c92a52366a2fea617dc51eb5e354"
       },
       "before": null,
-      "component": "integration_release_20261205_aa4b3c8f4253",
+      "component": "resume_20261206_968a7b987929",
       "path": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutControls.swift"
     },
     {
@@ -16902,14 +17391,14 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 6197,
+        "bytes": 12693,
         "kind": "blob",
         "mode": "100644",
-        "object": "d6fc8dec48e5f0376e8bd135a9a583f7532b950b",
-        "sha256": "353bf67b012fa201ee6b3ad4172dbe4aaa5b88e14a3f4e0c1c2d3b27fdad283c"
+        "object": "b8a36919908d6b6ae636b17d44001f6aa81bfd3a",
+        "sha256": "800c9b6acd26eeb07b602b62d009ec48355da0725c7fb5b153e0900bbbbc3848"
       },
       "before": null,
-      "component": "otz_pro03_reader_study_library_original_9ab9261f",
+      "component": "resume_20261206_ca9d177751bc",
       "path": "Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift"
     },
     {
@@ -18140,11 +18629,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 9476,
+        "bytes": 10238,
         "kind": "blob",
         "mode": "100644",
-        "object": "505a7e594c96672431424190c583bf73c0bdbd7b",
-        "sha256": "8870b5a1b5dd756e94bb43b6fe649409829804127eb02bc93af1f112da621d14"
+        "object": "19e72eba75e24287d04eab0a8a66fbda52c15aa9",
+        "sha256": "ffdecc32e3fefae4e9bee5bd8d078160b0e7475851d8171f7dc815cfaa8fd0e8"
       },
       "before": {
         "bytes": 9207,
@@ -18153,7 +18642,7 @@
         "object": "f855a382ce1026d0cf8dca73830f21f7c649fb6a",
         "sha256": "4700a442634b99aed60ebc3a8467d6d01fbee277ece015f598e9e51ece993c72"
       },
-      "component": "otz_pro03_original_checked_library_producer_e307ddec",
+      "component": "resume_20261206_58ef0c935245",
       "path": "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactService.swift"
     },
     {
@@ -18254,11 +18743,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 33234,
+        "bytes": 35358,
         "kind": "blob",
         "mode": "100644",
-        "object": "c529dad2ae3df52da9d39255cf0169c4604fd61f",
-        "sha256": "96d58901102745b00ef364bf49d94b701542a0120100625ceecf928c38f9ea8d"
+        "object": "0ec211b9ddd000e89e0d1d650aa4e7f60a2d758e",
+        "sha256": "e7f64f2be16a152e909a855cd3e4afe1d6e60446b58bb1f9361822fa3a1e0332"
       },
       "before": {
         "bytes": 27328,
@@ -18267,7 +18756,7 @@
         "object": "491700a158ffd902b33865566cc5b3f5c3307ff2",
         "sha256": "4fdcbec75a5e0c659889cca1ac67dbd339a4c38d50b9f951e94ded3049508995"
       },
-      "component": "otz_pro03_original_checked_library_producer_e307ddec",
+      "component": "resume_20261206_58ef0c935245",
       "path": "Source/Otzaria/Search/OtzariaTextSearchViewModel.swift"
     },
     {
@@ -19164,11 +19653,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 39256,
+        "bytes": 39425,
         "kind": "blob",
         "mode": "100644",
-        "object": "7dde3a6c74f0689b1d7d3e3139255625a81d4745",
-        "sha256": "0f2542b10c1f4226f7d9b6a523650c7b6bd1294c39d73e56a1ed241606857e4f"
+        "object": "58d3ba870df6ebd2133a3d2d90ef3b624675faf6",
+        "sha256": "5bc2cb48e1f3cca5ac1a99d36860ffe6cd623d2e2fe5d8ce4a2e96f3799009c0"
       },
       "before": {
         "bytes": 39104,
@@ -19177,7 +19666,7 @@
         "object": "bda6d4571765bc2f58612cbe6aa8888f2a44fd99",
         "sha256": "f37faabf742fe6ca2b7d3a3d5c045cc38f7a520547c14e6da55d554164e99cf4"
       },
-      "component": "wave2_production_search_observation",
+      "component": "resume_20261206_58ef0c935245",
       "path": "Source/ZayitSearch/UnifiedSearchWorkspaceView.swift"
     },
     {
