@@ -89,6 +89,15 @@ class ReaderViewModel: ViewModelBase {
         }
     }
 
+    #if os(macOS)
+    /// The decoded backend book becomes current inside the original content
+    /// entry point; seed its preference without an extra book publication.
+    func restoreTOCStructureSelection(_ selection: ReaderTOCStructureSelection?, for book: BooksData) {
+        selectedTOCStructure = selection?.normalized(for: book.backendLocator)
+        tocViewModel.prepareRestoredStructureSelection(selectedTOCStructure, for: book)
+    }
+    #endif
+
     private func setTOCStructureSelection(_ selection: ReaderTOCStructureSelection?) {
         selectedTOCStructure = selection?.normalized(for: currentBook?.backendLocator)
         #if os(iOS)

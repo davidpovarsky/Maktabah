@@ -116,6 +116,7 @@ extension ReaderViewModel {
     @MainActor
     func beginMacBackendRestore(from state: ReaderState) -> MacReaderContentLoad? {
         guard state.hasContent, let book = state.currentBook else { return nil }
+        restoreTOCStructureSelection(state.selectedTOCStructure, for: book)
         return beginMacBackendContent(book: book, locator: state.currentLocator,
             initialContentID: state.currentID, versionIntent: .init(selection: state.selectedTextVersion))
     }
@@ -182,7 +183,6 @@ extension ReaderViewModel {
                 currentBook = book
             }
 
-            restoreTOCStructureSelection(state.selectedTOCStructure)
             loadTOC(book: book)
 
             if let id = state.currentID,

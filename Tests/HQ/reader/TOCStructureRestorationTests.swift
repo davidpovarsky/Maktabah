@@ -325,16 +325,17 @@ import Synchronization
 
     static func stale(_ id: BackendID) async throws {
         let g = id.rawValue + ".stale"
-        let source = activate(id), key = BackendCoordinator.key(locator(id))
-        let reader = ReaderViewModel(book: source)
-        var state = ReaderState(); state.currentBook = source; state.currentLocator = locator(id)
+        let seedBook = activate(id), key = BackendCoordinator.key(locator(id))
+        let reader = ReaderViewModel(book: seedBook)
+        var state = ReaderState(); state.currentBook = seedBook; state.currentLocator = locator(id)
         let old = try seeded(state, backend: id, key: work(id), structure: "alternate")
         let latest = try seeded(state, backend: id, key: work(id), structure: "empty")
+        let source = latest.currentBook!
         backend.holdStructures.insert(key)
-        _ = reader.restore(from: old)
+        guard reader.beginMacBackendRestore(from: old) != nil else { throw SetupError.failed("Original backend restore admission: old") }
         try await wait("First original restore held") { backend.heldStructures.values.filter { $0.key == key }.count == 1 }
         let firstID = backend.heldStructures.keys.max()!
-        _ = reader.restore(from: latest)
+        guard reader.beginMacBackendRestore(from: latest) != nil else { throw SetupError.failed("Original backend restore admission: latest") }
         try await wait("Replacement original restore held") { backend.heldStructures.values.filter { $0.key == key }.count == 2 }
         let latestID = backend.heldStructures.keys.max()!
         backend.releaseStructureRequest(latestID)
@@ -349,7 +350,7 @@ import Synchronization
         reader.currentBook = other
         var next = ReaderState(); next.currentBook = other
         next = try seeded(next, backend: id, key: work(id), structure: "alternate")
-        _ = reader.restore(from: next)
+        guard reader.beginMacBackendRestore(from: next) != nil else { throw SetupError.failed("Original backend restore admission: next") }
         try await wait("Changed original source resolves") { !reader.tocViewModel.isLoading }
         check(g, "prior work preference cannot select same-named foreign structure", reader.tocViewModel.selectedStructureID == "primary")
         check(g, "new source capture is bound to new work", has(encodedState(reader), id, "primary", other: true), red: true)
@@ -463,19 +464,23 @@ import Synchronization
                   !FileManager.default.fileExists(atPath: identity.path) else { throw SetupError.failed("Fresh owned namespaces required") }
             try LegacyIdentityRegistry.shared.activateSharedStorage(at: identity, mayMigrate: true)
             for id in BackendID.allCases {
-                try codecs(id)
-                try await coldTab(id)
-                try await workspaceCold(id)
-                try await staged(id)
-                try await retry(id, cancellation: false)
-                try await retry(id, cancellation: true)
-                for kind in ["removed", "backend-mismatch", "work-mismatch", "legacy", "empty-tree", "opaque-empty-id"] {
-                    try await fallback(id, kind: kind)
+                if CommandLine.arguments.contains("--backend-restore-only") {
+                    try await stale(id)
+                } else {
+                    try codecs(id)
+                    try await coldTab(id)
+                    try await workspaceCold(id)
+                    try await staged(id)
+                    try await retry(id, cancellation: false)
+                    try await retry(id, cancellation: true)
+                    for kind in ["removed", "backend-mismatch", "work-mismatch", "legacy", "empty-tree", "opaque-empty-id"] {
+                        try await fallback(id, kind: kind)
+                    }
+                    try await stale(id)
+                    try await migration(id)
+                    try await pendingSourceChanges(id)
+                    try await sourceChanges(id)
                 }
-                try await stale(id)
-                try await migration(id)
-                try await pendingSourceChanges(id)
-                try await sourceChanges(id)
             }
             registry = LegacyIdentityRegistry.shared.fixtureDrainAndObservePersistence()
             check("health", "original SQLite identity writer is quiescent",
