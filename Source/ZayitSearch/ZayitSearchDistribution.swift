@@ -947,16 +947,26 @@ final class ZayitSearchDataController: ObservableObject {
             state = .incompatible("Seforim DB is not installed")
             return
         }
-        func isCurrentRefresh() -> Bool {
-            !Task.isCancelled && refreshGeneration == generation && revision == packageRevision
+        func ownsCurrentRefresh() -> Bool {
+            refreshGeneration == generation && revision == packageRevision
                 && OtzariaDatabaseAccessController.shared.selectionObservation() == selection
                 && OtzariaDataProfileRegistry.activeIdentity == profile
                 && ZayitSearchExistingDatabaseProvider.currentURL == database
         }
+        func isCurrentRefresh() -> Bool {
+            !Task.isCancelled && ownsCurrentRefresh()
+        }
         guard isCurrentRefresh() else { return }
         let installed = await ZayitSearchArtifactService.shared.status(databaseURL: database)
         guard isCurrentRefresh() else { return }
-        state = discover && !installed.isReady ? .discovering : installed
+        let presentsDiscovery = discover && !installed.isReady
+        state = presentsDiscovery ? .discovering : installed
+        defer {
+            // Only retire this request's own transient; newer work stays authoritative.
+            if presentsDiscovery && Task.isCancelled && ownsCurrentRefresh() && state == .discovering {
+                state = installed
+            }
+        }
         guard discover else { return }
         do {
             let discovered = try await ZayitSearchArtifactService.shared.discover(databaseURL: database)

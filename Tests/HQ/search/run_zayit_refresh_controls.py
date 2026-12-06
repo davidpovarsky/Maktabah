@@ -11,6 +11,15 @@ CASES = (
     "shared_selection_revision_changes", "same_url_new_selection", "selection_round_trip",
     "cancelled_status", "fresh_request_after_cancel", "cancelled_discovery_error",
     "completed_removal_retires_refresh", "missing_database_retires_refresh",
+    "terminal_cancel_result_returns_missing",
+    "terminal_cancel_returns_repair",
+    "terminal_cancel_keeps_ready",
+    "terminal_cancel_superseded_keeps_discovery",
+    "terminal_cancel_keeps_install_progress",
+    "terminal_cancel_retires_old_source",
+    "terminal_cancel_retires_old_profile",
+    "terminal_cancel_after_removal",
+    "terminal_cancel_during_revalidation",
 )
 
 def sha(data):

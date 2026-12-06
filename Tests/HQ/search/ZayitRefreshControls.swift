@@ -183,7 +183,7 @@ struct ZayitRefreshControls {
             await service.useAutomaticStatus(oldReady)
             try await service.reject(discovery, .cancelled)
             await task.value
-            try observation.expect(.discovering, controller, "cancelled discovery cannot revive readiness")
+            try observation.expect(.notInstalled, controller, "cancelled latest discovery returns accepted nontransient status")
             guard await service.recordedCalls().count == 2 else {
                 throw RefreshFixtureError(description: "Cancelled discovery re-queried old database")
             }
@@ -214,6 +214,118 @@ struct ZayitRefreshControls {
             await task.value
             try observation.expect(.incompatible("Seforim DB is not installed"),
                                    controller, "missing source remains authoritative")
+        } else if name.hasPrefix("terminal_cancel_") {
+            let installed: ZayitSearchPackageState
+            if ["terminal_cancel_returns_repair", "terminal_cancel_keeps_install_progress",
+                "terminal_cancel_after_removal"].contains(name) {
+                installed = .repairRequired("fixture requires repair")
+            } else if name == "terminal_cancel_keeps_ready" {
+                installed = oldReady
+            } else {
+                installed = .notInstalled
+            }
+            let task = Task { await controller.refresh(discover: true) }
+            let initialStatus = try await nextRequest(.status)
+            try await service.reply(initialStatus, installed)
+            let discovery = try await nextRequest(.discover)
+            try observation.expect(installed.isReady ? installed : .discovering,
+                                   controller, "original installed observation before discovery")
+
+            if name == "terminal_cancel_superseded_keeps_discovery" {
+                let successor = Task { await controller.refresh(discover: true) }
+                let nextStatus = try await nextRequest(.status)
+                try await service.reply(nextStatus, .notInstalled)
+                let nextDiscovery = try await nextRequest(.discover)
+                task.cancel()
+                try await service.reply(discovery, available)
+                await task.value
+                let afterOld = controller.state
+                observation.record("cancelled old request drained", controller)
+                try await service.reply(nextDiscovery, available)
+                await successor.value
+                guard afterOld == .discovering else {
+                    throw RefreshFixtureError(description: "Old cancellation overwrote live successor discovery")
+                }
+                try observation.expect(available, controller, "successor remains authoritative")
+            } else if name == "terminal_cancel_keeps_install_progress" {
+                let updates = AsyncStream<ZayitSearchPackageState>.makeStream()
+                let subscription = controller.$state.sink { state in
+                    if case .downloading = state { updates.continuation.yield(state) }
+                }
+                defer { subscription.cancel(); updates.continuation.finish() }
+                let installation = Task { await controller.install() }
+                let request = try await nextRequest(.install)
+                let progress = ZayitSearchPackageState.downloading(completed: 3, total: 9)
+                try await service.emitProgress(request, progress)
+                let observed = try await nextValue(updates.stream, label: "original controller install progress")
+                guard observed == progress else { throw RefreshFixtureError(description: "Unexpected progress") }
+                task.cancel()
+                try await service.reply(discovery, available)
+                await task.value
+                let afterCancellation = controller.state
+                observation.record("cancelled discovery while install is active", controller)
+                try await service.completeInstall(request)
+                let validation = try await nextRequest(.status)
+                try await service.reply(validation, newReady)
+                await installation.value
+                guard afterCancellation == progress else {
+                    throw RefreshFixtureError(description: "Cancellation overwrote active install progress")
+                }
+                guard controller.revision == 1 else {
+                    throw RefreshFixtureError(description: "Original successful mutation revision was changed")
+                }
+                try observation.expect(newReady, controller, "original install refresh completed")
+            } else if name == "terminal_cancel_after_removal" {
+                let revisions = AsyncStream<UInt64>.makeStream()
+                let subscription = controller.$revision.sink { value in
+                    if value > 0 { revisions.continuation.yield(value) }
+                }
+                defer { subscription.cancel(); revisions.continuation.finish() }
+                controller.remove()
+                _ = try await nextRequest(.remove)
+                _ = try await nextValue(revisions.stream, label: "original completed removal")
+                task.cancel()
+                try await service.reply(discovery, available)
+                await task.value
+                try observation.expect(.notInstalled, controller, "completed removal survives old cancellation")
+            } else if name == "terminal_cancel_retires_old_source"
+                        || name == "terminal_cancel_retires_old_profile" {
+                if name == "terminal_cancel_retires_old_source" {
+                    OtzariaDatabaseAccessController.shared.select(databaseB)
+                } else {
+                    OtzariaDataProfileRegistry.activeIdentity = ("fixture-new-profile", 2)
+                }
+                task.cancel()
+                try await service.reply(discovery, available)
+                await task.value
+                let retiredState = controller.state
+                observation.record("retired owner did not publish an old-source status", controller)
+                // Explicit test successor, not an inferred automatic UI task.
+                let successor = Task { await controller.refresh() }
+                let currentStatus = try await nextRequest(.status)
+                try await service.reply(currentStatus, newReady)
+                await successor.value
+                guard retiredState == .discovering else {
+                    throw RefreshFixtureError(description: "Retired cancellation restored an old-source observation")
+                }
+                try observation.expect(newReady, controller, "explicit current-source successor completed")
+            } else if name == "terminal_cancel_during_revalidation" {
+                try await service.reject(discovery, .unavailable)
+                let revalidation = try await nextRequest(.status)
+                task.cancel()
+                try await service.reply(revalidation, newReady)
+                await task.value
+                try observation.expect(installed, controller, "cancelled revalidation leaves last accepted local status")
+            } else {
+                guard ["terminal_cancel_result_returns_missing", "terminal_cancel_returns_repair",
+                       "terminal_cancel_keeps_ready"].contains(name) else {
+                    throw RefreshFixtureError(description: "Unknown terminal cancellation case")
+                }
+                task.cancel()
+                try await service.reply(discovery, available)
+                await task.value
+                try observation.expect(installed, controller, "terminal cancellation has no owned discovery placeholder")
+            }
         } else {
             throw RefreshFixtureError(description: "Unknown case \(name)")
         }

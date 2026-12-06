@@ -1,0 +1,7 @@
+{
+  "reviewer": "/root/reader_system",
+  "kind": "independent source review only",
+  "productSHA256": "4048c159d11c89ea987ba1ac1c55dba1754b029987e65758fba16250a0ac0447",
+  "result": "SOURCE_CLEAR",
+  "statement": "Read actual delta. ownsCurrentRefresh separates only identity ownership from Task cancellation; isCurrentRefresh and every await boundary retain the original predicate. The synchronous defer acts only when this request presented discovering, was cancelled, still owns generation/source/profile/revision/URL, and state remains discovering. It restores the previously verified same-source status, not invented readiness. New work and installation progress are preserved. No27-test rerun and no engine/service/UI acceptance."
+}

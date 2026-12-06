@@ -55,7 +55,7 @@ actor ZayitSearchArtifactService {
     static let shared = ZayitSearchArtifactService()
     typealias Progress = @Sendable (ZayitSearchPackageState) -> Void
     struct Request: Sendable {
-        enum Kind: String, Sendable { case status, discover, remove }
+        enum Kind: String, Sendable { case status, discover, remove, install }
         let id: Int
         let kind: Kind
         let database: URL?
@@ -65,6 +65,8 @@ actor ZayitSearchArtifactService {
     private var serial = 0
     private var statusWaiters: [Int: CheckedContinuation<ZayitSearchPackageState, Never>] = [:]
     private var discoveryWaiters: [Int: CheckedContinuation<ZayitSearchPackageState, Error>] = [:]
+    private var installWaiters: [Int: CheckedContinuation<Void, Error>] = [:]
+    private var installProgress: [Int: Progress] = [:]
     private var history: [Request] = []
     private var automaticStatus: ZayitSearchPackageState?
 
@@ -109,7 +111,7 @@ actor ZayitSearchArtifactService {
                 throw RefreshFixtureError(description: "No held discovery \(request.id)")
             }
             continuation.resume(returning: state)
-        case .remove:
+        case .remove, .install:
             throw RefreshFixtureError(description: "Remove does not use a held waiter")
         }
     }
@@ -121,9 +123,27 @@ actor ZayitSearchArtifactService {
     }
     func useAutomaticStatus(_ state: ZayitSearchPackageState) { automaticStatus = state }
     func recordedCalls() -> [Request] { history }
-    func pendingCount() -> Int { statusWaiters.count + discoveryWaiters.count }
+    func pendingCount() -> Int { statusWaiters.count + discoveryWaiters.count + installWaiters.count }
     func install(databaseURL: URL, lexicalDatabaseURL: URL, progress: @escaping Progress) async throws {
-        throw RefreshFixtureError(description: "Install is outside this refresh fixture")
+        let value = request(.install, database: databaseURL)
+        try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
+            installWaiters[value.id] = continuation
+            installProgress[value.id] = progress
+            publisher.yield(value)
+        }
+    }
+    func emitProgress(_ request: Request, _ state: ZayitSearchPackageState) throws {
+        guard let progress = installProgress[request.id], installWaiters[request.id] != nil else {
+            throw RefreshFixtureError(description: "No held fixture installation")
+        }
+        progress(state)
+    }
+    func completeInstall(_ request: Request) throws {
+        guard let continuation = installWaiters.removeValue(forKey: request.id) else {
+            throw RefreshFixtureError(description: "No held installation to complete")
+        }
+        installProgress.removeValue(forKey: request.id)
+        continuation.resume()
     }
     func cancel() {}
     func remove() async throws {
