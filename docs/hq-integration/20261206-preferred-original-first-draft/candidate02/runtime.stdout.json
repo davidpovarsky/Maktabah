@@ -1,0 +1,130 @@
+{
+  "assertions" : 29,
+  "cases" : [
+    {
+      "case" : "saved Notebook keeps original scoped opening",
+      "failures" : [
+
+      ],
+      "passed" : true
+    },
+    {
+      "case" : "saved Pinkha keeps original scoped opening",
+      "failures" : [
+
+      ],
+      "passed" : true
+    },
+    {
+      "case" : "unsaved default Notebook opens original first-save route",
+      "failures" : [
+
+      ],
+      "passed" : true
+    },
+    {
+      "case" : "unsaved document-type Notebook preference opens",
+      "failures" : [
+
+      ],
+      "passed" : true
+    },
+    {
+      "case" : "local default stays in original quick editor",
+      "failures" : [
+
+      ],
+      "passed" : true
+    },
+    {
+      "case" : "unsaved Pinkha cannot pretend to support first-save",
+      "failures" : [
+
+      ],
+      "passed" : true
+    },
+    {
+      "case" : "mounted draft readiness changes original task identity",
+      "failures" : [
+
+      ],
+      "passed" : true
+    },
+    {
+      "case" : "source object switch while waiting never retargets",
+      "failures" : [
+
+      ],
+      "passed" : true
+    },
+    {
+      "case" : "profile switch while waiting never retargets",
+      "failures" : [
+
+      ],
+      "passed" : true
+    },
+    {
+      "case" : "unavailable owner and phase keep draft private",
+      "failures" : [
+
+      ],
+      "passed" : true
+    },
+    {
+      "case" : "manual unsaved open suppresses queued automatic open",
+      "failures" : [
+
+      ],
+      "passed" : true
+    },
+    {
+      "case" : "automatic unsaved rerenders cannot open twice",
+      "failures" : [
+
+      ],
+      "passed" : true
+    },
+    {
+      "case" : "manual local choice preserves current unsaved quick draft",
+      "failures" : [
+
+      ],
+      "passed" : true
+    },
+    {
+      "case" : "saved manual opening still suppresses automatic duplicate",
+      "failures" : [
+
+      ],
+      "passed" : true
+    },
+    {
+      "case" : "saved note without original scope does not impersonate new draft",
+      "failures" : [
+
+      ],
+      "passed" : true
+    },
+    {
+      "case" : "missing original factory remains unavailable",
+      "failures" : [
+
+      ],
+      "passed" : true
+    },
+    {
+      "case" : "original saved dirty draft is not flushed implicitly",
+      "failures" : [
+
+      ],
+      "passed" : true
+    }
+  ],
+  "failed" : 0,
+  "fixture_errors" : 0,
+  "native_editor_or_app_acceptance" : false,
+  "passed" : 17,
+  "scope" : "original host callback and Preferences component with explicit UI\/SDK boundaries only",
+  "total" : 17
+}

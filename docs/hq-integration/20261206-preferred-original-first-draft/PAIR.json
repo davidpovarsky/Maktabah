@@ -1,0 +1,47 @@
+{
+  "after_sha256": "f9290216942fc13af788294174d48fb9b68ebe5f2d6e484df5353a1fa3ef5270",
+  "base": "3e01b81cf8d5af979d1b6999ec43753304788c68",
+  "baseline": {
+    "assertions": 29,
+    "compile": 0,
+    "failed": 4,
+    "passed": 13,
+    "runtime": 1,
+    "total": 17
+  },
+  "before_sha256": "1836352b5398ff385f7add606af539e652963e0254cc1ad627f5269ebfc113e9",
+  "branch": "otz/integration-preferred-first-draft-82e3b3e5",
+  "candidate": {
+    "assertions": 29,
+    "compile": 0,
+    "failed": 0,
+    "passed": 17,
+    "runtime": 0,
+    "total": 17
+  },
+  "compiled_complete_original_units": [
+    "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPreferences.swift",
+    "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorAvailability.swift",
+    "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorDraftSwitch.swift"
+  ],
+  "created_utc": "2026-12-06T03:21:14.851822+00:00",
+  "driver_sha256": "eed36494f3cec4e034d5f1bb3f3ac3799bee7d1e4d921f65f1c054171ff00a01",
+  "exact_callback_source_members": [
+    "__ORIGINAL_AUTOMATIC_AND_ATTEMPT__",
+    "__ORIGINAL_AUTOMATIC_ID_TYPE__",
+    "__ORIGINAL_AUTOMATIC_TASK_ID__",
+    "__ORIGINAL_CAN_CHOOSE__",
+    "__ORIGINAL_CHOOSE__",
+    "__ORIGINAL_FACTORY_PROTOCOL__",
+    "__ORIGINAL_PREFERRED__",
+    "__ORIGINAL_PRESENTATION_MODE__",
+    "__ORIGINAL_REQUEST_GETTER__",
+    "__ORIGINAL_REQUEST__",
+    "__ORIGINAL_SHOW_ERROR__"
+  ],
+  "fixture_sha256": "6fef437c79a7de10f0215a7b19f9fafba040bd5098068a0180e38bfe8e58dbb4",
+  "full_ui_sdk_or_app_acceptance": false,
+  "peer_source_review": "CLEAR",
+  "product_path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift",
+  "sole_original_input_delta": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift"
+}

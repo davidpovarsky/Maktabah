@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+    "-B",
+    "/Users/m1/builds/otz-integration-preferred-first-draft-82e3b3e5/source/Tests/HQ/unified-editors/preferred_original_editor_opening_controls.py",
+    "--source",
+    "/Users/m1/builds/otz-integration-preferred-first-draft-82e3b3e5/source",
+    "--output",
+    "/Users/m1/builds/otz-integration-preferred-first-draft-82e3b3e5/raw/candidate02"
+  ],
+  "cwd": "/Users/m1/builds/otz-integration-preferred-first-draft-82e3b3e5/source",
+  "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer"
+}

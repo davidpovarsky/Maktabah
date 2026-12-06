@@ -1,0 +1,133 @@
+{
+  "assertions" : 29,
+  "cases" : [
+    {
+      "case" : "saved Notebook keeps original scoped opening",
+      "failures" : [
+
+      ],
+      "passed" : true
+    },
+    {
+      "case" : "saved Pinkha keeps original scoped opening",
+      "failures" : [
+
+      ],
+      "passed" : true
+    },
+    {
+      "case" : "unsaved default Notebook opens original first-save route",
+      "failures" : [
+        "new note must honor default Notebook",
+        "factory owns the one draft capture",
+        "full draft bytes reach original factory boundary"
+      ],
+      "passed" : false
+    },
+    {
+      "case" : "unsaved document-type Notebook preference opens",
+      "failures" : [
+        "type preference must reach unsaved original route"
+      ],
+      "passed" : false
+    },
+    {
+      "case" : "local default stays in original quick editor",
+      "failures" : [
+
+      ],
+      "passed" : true
+    },
+    {
+      "case" : "unsaved Pinkha cannot pretend to support first-save",
+      "failures" : [
+
+      ],
+      "passed" : true
+    },
+    {
+      "case" : "mounted draft readiness changes original task identity",
+      "failures" : [
+        "original task id must notice actual factory readiness",
+        "mounted original draft eventually opens once"
+      ],
+      "passed" : false
+    },
+    {
+      "case" : "source object switch while waiting never retargets",
+      "failures" : [
+
+      ],
+      "passed" : true
+    },
+    {
+      "case" : "profile switch while waiting never retargets",
+      "failures" : [
+
+      ],
+      "passed" : true
+    },
+    {
+      "case" : "unavailable owner and phase keep draft private",
+      "failures" : [
+
+      ],
+      "passed" : true
+    },
+    {
+      "case" : "manual unsaved open suppresses queued automatic open",
+      "failures" : [
+
+      ],
+      "passed" : true
+    },
+    {
+      "case" : "automatic unsaved rerenders cannot open twice",
+      "failures" : [
+        "one automatic attempt per original chooser"
+      ],
+      "passed" : false
+    },
+    {
+      "case" : "manual local choice preserves current unsaved quick draft",
+      "failures" : [
+
+      ],
+      "passed" : true
+    },
+    {
+      "case" : "saved manual opening still suppresses automatic duplicate",
+      "failures" : [
+
+      ],
+      "passed" : true
+    },
+    {
+      "case" : "saved note without original scope does not impersonate new draft",
+      "failures" : [
+
+      ],
+      "passed" : true
+    },
+    {
+      "case" : "missing original factory remains unavailable",
+      "failures" : [
+
+      ],
+      "passed" : true
+    },
+    {
+      "case" : "original saved dirty draft is not flushed implicitly",
+      "failures" : [
+
+      ],
+      "passed" : true
+    }
+  ],
+  "failed" : 4,
+  "fixture_errors" : 0,
+  "native_editor_or_app_acceptance" : false,
+  "passed" : 13,
+  "scope" : "original host callback and Preferences component with explicit UI\/SDK boundaries only",
+  "total" : 17
+}
