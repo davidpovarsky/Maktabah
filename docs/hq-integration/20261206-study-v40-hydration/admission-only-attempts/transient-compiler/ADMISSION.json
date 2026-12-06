@@ -1,0 +1,29 @@
+{
+  "at": "2026-12-06T16:11:56.576698+00:00",
+  "free_bytes": 18749341696,
+  "required_bytes": 7046430720,
+  "own_incremental_disk_bytes": 536870912,
+  "peers": [
+    {
+      "workspace": "/Users/m1/builds/notebook-connection-icloud-20261206/ui-source-native-receive-0605",
+      "job_key": "76f587474f26f135179853cc",
+      "estimate_incremental_bytes": 2147483648
+    },
+    {
+      "workspace": "/Users/m1/builds/otz-full-v40-reader-recovery-e4c21e0a/evidence/e4-immutable-archive-retry02",
+      "job_key": "dfe197f0adaa72293e944633",
+      "estimate_incremental_bytes": 67108864
+    },
+    {
+      "workspace": "/Users/m1/builds/pinkha-next-upload-255b921a",
+      "job_key": null,
+      "estimate_incremental_bytes": 0
+    }
+  ],
+  "ram_bytes": 17179869184,
+  "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    49938.\nPages active:                                 210333.\nPages inactive:                               223900.\nPages speculative:                              3971.\nPages throttled:                                   0.\nPages wired down:                             325933.\nPages purgeable:                                 396.\n\"Translation faults\":                    19551871801.\nPages copy-on-write:                       372964515.\nPages zero filled:                       12784268363.\nPages reactivated:                         720705868.\nPages purged:                               42120265.\nFile-backed pages:                            211625.\nAnonymous pages:                              226579.\nPages stored in compressor:                   590460.\nPages occupied by compressor:                 200973.\nDecompressions:                            770847007.\nCompressions:                             1059191486.\nPageins:                                   467406357.\nPageouts:                                    2030753.\nSwapins:                                    16908856.\nSwapouts:                                   20439013.\n",
+  "native_compiler_processes_before": [
+    "17092 16033 (swift-frontend)",
+    "17099 16033 /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend"
+  ]
+}

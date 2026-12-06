@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-06T16:10:08.551982+00:00",
+  "free_bytes": 18892251136,
+  "required_bytes": 6979321856,
+  "own_incremental_disk_bytes": 536870912,
+  "peers": [
+    {
+      "workspace": "/Users/m1/builds/notebook-connection-icloud-20261206/ui-source-native-receive-0605",
+      "job_key": "76f587474f26f135179853cc",
+      "estimate_incremental_bytes": 2147483648
+    },
+    {
+      "workspace": "/Users/m1/builds/pinkha-next-upload-255b921a",
+      "job_key": null,
+      "estimate_incremental_bytes": 0
+    }
+  ],
+  "ram_bytes": 17179869184,
+  "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4349.\nPages active:                                 232379.\nPages inactive:                               227408.\nPages speculative:                              3709.\nPages throttled:                                   0.\nPages wired down:                             344792.\nPages purgeable:                                7918.\n\"Translation faults\":                    19541609532.\nPages copy-on-write:                       372746913.\nPages zero filled:                       12778250977.\nPages reactivated:                         720574472.\nPages purged:                               42104162.\nFile-backed pages:                            161033.\nAnonymous pages:                              302463.\nPages stored in compressor:                   604044.\nPages occupied by compressor:                 202411.\nDecompressions:                            770730614.\nCompressions:                             1058926157.\nPageins:                                   467011822.\nPageouts:                                    2030572.\nSwapins:                                    16905241.\nSwapouts:                                   20439013.\n",
+  "native_compiler_processes_before": [
+    "14797 14789 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+  ]
+}

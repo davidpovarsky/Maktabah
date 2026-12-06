@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+    "-B",
+    "/Users/m1/builds/otz-reader-study-v40-e4c21e0a/source/Tests/HQ/study-layout/study_v40_hydration_checks.py",
+    "--output",
+    "/Users/m1/builds/otz-reader-study-v40-e4c21e0a/native01",
+    "--database",
+    "/Users/m1/validation/otz-final01-corpus-v40-20261203/seforim.db"
+  ],
+  "cwd": "/Users/m1/builds/otz-reader-study-v40-e4c21e0a/source",
+  "developer_dir": "/Applications/Xcode.app/Contents/Developer"
+}
