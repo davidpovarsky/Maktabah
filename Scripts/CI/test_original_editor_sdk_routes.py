@@ -108,6 +108,7 @@ class ExactTransportControls(unittest.TestCase):
             path.write_bytes(value)
             files[name] = routes.record(path)
         self.config = {'archive_path': 'build/sdk/SDK.zip', 'archive_bytes': files['build/sdk/SDK.zip']['bytes'],
+            'distribution_root': 'build/sdk/distribution',
             'archive_sha256': files['build/sdk/SDK.zip']['sha256'],
             'distribution_manifest_path': 'build/sdk/manifest.json',
             'distribution_manifest_sha256': files['build/sdk/manifest.json']['sha256'],
@@ -126,7 +127,9 @@ class ExactTransportControls(unittest.TestCase):
         return routes.stage(self.root, self.route, cache_root=self.cache)
 
     def test_fresh_transport_and_exact_reuse_preserve_owner_bytes(self):
-        self.assertFalse(self.stage()['native_build_or_runtime_qualified'])
+        staged = self.stage()
+        self.assertFalse(staged['native_build_or_runtime_qualified'])
+        self.assertFalse(staged['routes']['fixture']['cloned_verified_expansion'])
         self.assertEqual((self.root / 'build/sdk/owner.json').read_bytes(), b'fixture owner')
         self.assertEqual(self.stage()['routes']['fixture']['copied_members'], [])
 

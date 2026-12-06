@@ -1,0 +1,28 @@
+[
+  {
+    "compressed_bytes": 3490718,
+    "compressed_file": "simulator-build-for-testing.log.gz",
+    "compressed_sha256": "4e6fddf2ba886adbe14e48fda553e38002a02a5a610bdc0303b2e17de0b12cdd",
+    "full_stream_readback_verified": true,
+    "original_allocated_bytes": 117702656,
+    "original_bytes": 117700581,
+    "original_mode": 420,
+    "original_mtime_ns": 1796576075656358900,
+    "original_path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/hq-stage2/simulator-build-for-testing.log",
+    "original_removed_or_modified": false,
+    "original_sha256": "56f7e27dc30b118c990efbf81855f1a5c1922b26eea65db16b4cdca28842c2b8"
+  },
+  {
+    "compressed_bytes": 8766422,
+    "compressed_file": "failed-result.json.gz",
+    "compressed_sha256": "654659409687465ee0d2a4d165ecdc64d42bbd3a22171962e77a8d7284b53e47",
+    "full_stream_readback_verified": true,
+    "original_allocated_bytes": 48242688,
+    "original_bytes": 48242106,
+    "original_mode": 420,
+    "original_mtime_ns": 1796576077645889688,
+    "original_path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/hq-stage2/result.json",
+    "original_removed_or_modified": false,
+    "original_sha256": "1197b8259229c07739d05a2f9517840fd60f6a21e9147dd301164e594398e57f"
+  }
+]

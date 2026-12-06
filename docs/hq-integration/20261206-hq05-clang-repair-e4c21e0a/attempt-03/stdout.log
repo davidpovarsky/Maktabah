@@ -1,0 +1,4 @@
+{"test": "test_original_editor_application_clang_context.py", "exit_code": 0}
+{"test": "test_original_editor_sdk_routes.py", "exit_code": 0}
+{"test": "test_original_editor_hosted_device_signature.py", "exit_code": 0}
+{"status": "TARGETED_CONTROLS_AND_ACTUAL_DECLARATION_PROJECTION_PASS", "tests": [{"test": "test_original_editor_application_clang_context.py", "exit_code": 0}, {"test": "test_original_editor_sdk_routes.py", "exit_code": 0}, {"test": "test_original_editor_hosted_device_signature.py", "exit_code": 0}, {"exit_code": 0, "test": "test_original_editor_device_signature.py", "reuse": "EXACT_UNCHANGED_SOURCE_FROM_ATTEMPT02"}, {"exit_code": 0, "test": "original-ruby-syntax", "reuse": "EXACT_UNCHANGED_SOURCE_FROM_ATTEMPT02"}]}

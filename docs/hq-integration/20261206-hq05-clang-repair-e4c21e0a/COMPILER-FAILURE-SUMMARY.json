@@ -1,0 +1,267 @@
+{
+  "errors": [
+    {
+      "count": 1205,
+      "line": 244873,
+      "message": "redefinition of module 'HanlinExpoWorklets'",
+      "text": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/distribution/Clang/Packages/hanlin-ai-prepared/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/include/module.modulemap:1:8: error: redefinition of module 'HanlinExpoWorklets'"
+    },
+    {
+      "count": 1205,
+      "line": 244881,
+      "message": "redefinition of module 'CSystem'",
+      "text": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/distribution/Clang/Packages/swift-system/Sources/CSystem/include/module.modulemap:1:8: error: redefinition of module 'CSystem'"
+    },
+    {
+      "count": 1205,
+      "line": 244887,
+      "message": "redefinition of module 'HanlinNodeBridge'",
+      "text": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/distribution/Clang/Packages/hanlin-ai-prepared/AI_HLY/Downstream/RuntimeCore/Node/Native/module.modulemap:1:8: error: redefinition of module 'HanlinNodeBridge'"
+    },
+    {
+      "count": 1205,
+      "line": 244889,
+      "message": "redefinition of module 'HanlinPythonBridge'",
+      "text": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/distribution/Clang/Packages/hanlin-ai-prepared/AI_HLY/Downstream/RuntimeCore/Python/Native/module.modulemap:1:8: error: redefinition of module 'HanlinPythonBridge'"
+    },
+    {
+      "count": 1205,
+      "line": 244897,
+      "message": "redefinition of module 'NativeScriptEmbedder'",
+      "text": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/distribution/Clang/Packages/hanlin-ai-prepared/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include/module.modulemap:6:8: error: redefinition of module 'NativeScriptEmbedder'"
+    },
+    {
+      "count": 1205,
+      "line": 244899,
+      "message": "redefinition of module 'NativeScriptUtils'",
+      "text": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/distribution/Clang/Packages/hanlin-ai-prepared/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include/module.modulemap:11:8: error: redefinition of module 'NativeScriptUtils'"
+    },
+    {
+      "count": 1205,
+      "line": 244901,
+      "message": "redefinition of module 'UIViewNativeScript'",
+      "text": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/distribution/Clang/Packages/hanlin-ai-prepared/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include/module.modulemap:16:8: error: redefinition of module 'UIViewNativeScript'"
+    },
+    {
+      "count": 1195,
+      "line": 244867,
+      "message": "redefinition of module 'CAtomic'",
+      "text": "error: Clang dependency scanning failure: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/distribution/Clang/Packages/swift-markdown/Sources/CAtomic/include/module.modulemap:1:8: error: redefinition of module 'CAtomic'"
+    },
+    {
+      "count": 1195,
+      "line": 244869,
+      "message": "redefinition of module 'iosMath'",
+      "text": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/distribution/Clang/Packages/iosMath/iosMath/module.modulemap:5:8: error: redefinition of module 'iosMath'"
+    },
+    {
+      "count": 1195,
+      "line": 244871,
+      "message": "redefinition of module 'CYaml'",
+      "text": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/distribution/Clang/Packages/Yams/Sources/CYaml/include/module.modulemap:1:8: error: redefinition of module 'CYaml'"
+    },
+    {
+      "count": 1195,
+      "line": 244875,
+      "message": "redefinition of module 'HanlinExpoNativeAPICore'",
+      "text": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/distribution/Clang/Packages/hanlin-ai-prepared/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include/module.modulemap:1:8: error: redefinition of module 'HanlinExpoNativeAPICore'"
+    },
+    {
+      "count": 1195,
+      "line": 244877,
+      "message": "redefinition of module 'TreeSitter'",
+      "text": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/distribution/Clang/GeneratedModuleMaps/TreeSitter.modulemap:1:8: error: redefinition of module 'TreeSitter'"
+    },
+    {
+      "count": 1195,
+      "line": 244879,
+      "message": "redefinition of module 'TreeSitterBash'",
+      "text": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/distribution/Clang/GeneratedModuleMaps/TreeSitterBash.modulemap:1:8: error: redefinition of module 'TreeSitterBash'"
+    },
+    {
+      "count": 1195,
+      "line": 244883,
+      "message": "redefinition of module 'cmark_gfm'",
+      "text": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/distribution/Clang/Packages/swift-cmark/src/include/module.modulemap:1:8: error: redefinition of module 'cmark_gfm'"
+    },
+    {
+      "count": 1195,
+      "line": 244885,
+      "message": "redefinition of module 'cmark_gfm_extensions'",
+      "text": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/distribution/Clang/Packages/swift-cmark/extensions/include/module.modulemap:2:8: error: redefinition of module 'cmark_gfm_extensions'"
+    },
+    {
+      "count": 1195,
+      "line": 244891,
+      "message": "redefinition of module 'IOSSystemStreamBridge'",
+      "text": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/distribution/Clang/GeneratedModuleMaps/IOSSystemStreamBridge.modulemap:1:8: error: redefinition of module 'IOSSystemStreamBridge'"
+    },
+    {
+      "count": 1195,
+      "line": 244893,
+      "message": "redefinition of module 'CQuickJS'",
+      "text": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/distribution/Clang/GeneratedModuleMaps/CQuickJS.modulemap:1:8: error: redefinition of module 'CQuickJS'"
+    },
+    {
+      "count": 1195,
+      "line": 244895,
+      "message": "redefinition of module 'HanlinNativeScriptCoreSupport'",
+      "text": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/distribution/Clang/Packages/hanlin-ai-prepared/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include/module.modulemap:1:8: error: redefinition of module 'HanlinNativeScriptCoreSupport'"
+    },
+    {
+      "count": 1195,
+      "line": 244903,
+      "message": "redefinition of module 'HanlinNativeServicesBridge'",
+      "text": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/distribution/Clang/Packages/hanlin-ai-prepared/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include/module.modulemap:21:8: error: redefinition of module 'HanlinNativeServicesBridge'"
+    },
+    {
+      "count": 120,
+      "line": 245021,
+      "message": "redefinition of module 'HanlinNativeScriptCompatibility'",
+      "text": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/distribution/Clang/Packages/hanlin-ai-prepared/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include/module.modulemap:26:8: error: redefinition of module 'HanlinNativeScriptCompatibility'"
+    },
+    {
+      "count": 1,
+      "line": 244752,
+      "message": "Redefinition of module 'CAtomic'",
+      "text": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/distribution/Clang/Packages/swift-markdown/Sources/CAtomic/include/module.modulemap:1:8: error: Redefinition of module 'CAtomic'"
+    },
+    {
+      "count": 1,
+      "line": 244758,
+      "message": "Redefinition of module 'iosMath'",
+      "text": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/distribution/Clang/Packages/iosMath/iosMath/module.modulemap:5:8: error: Redefinition of module 'iosMath'"
+    },
+    {
+      "count": 1,
+      "line": 244764,
+      "message": "Redefinition of module 'CYaml'",
+      "text": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/distribution/Clang/Packages/Yams/Sources/CYaml/include/module.modulemap:1:8: error: Redefinition of module 'CYaml'"
+    },
+    {
+      "count": 1,
+      "line": 244770,
+      "message": "Redefinition of module 'HanlinExpoWorklets'",
+      "text": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/distribution/Clang/Packages/hanlin-ai-prepared/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/include/module.modulemap:1:8: error: Redefinition of module 'HanlinExpoWorklets'"
+    },
+    {
+      "count": 1,
+      "line": 244776,
+      "message": "Redefinition of module 'HanlinExpoNativeAPICore'",
+      "text": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/distribution/Clang/Packages/hanlin-ai-prepared/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include/module.modulemap:1:8: error: Redefinition of module 'HanlinExpoNativeAPICore'"
+    },
+    {
+      "count": 1,
+      "line": 244782,
+      "message": "Redefinition of module 'TreeSitter'",
+      "text": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/distribution/Clang/GeneratedModuleMaps/TreeSitter.modulemap:1:8: error: Redefinition of module 'TreeSitter'"
+    },
+    {
+      "count": 1,
+      "line": 244788,
+      "message": "Redefinition of module 'TreeSitterBash'",
+      "text": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/distribution/Clang/GeneratedModuleMaps/TreeSitterBash.modulemap:1:8: error: Redefinition of module 'TreeSitterBash'"
+    },
+    {
+      "count": 1,
+      "line": 244794,
+      "message": "Redefinition of module 'CSystem'",
+      "text": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/distribution/Clang/Packages/swift-system/Sources/CSystem/include/module.modulemap:1:8: error: Redefinition of module 'CSystem'"
+    },
+    {
+      "count": 1,
+      "line": 244800,
+      "message": "Redefinition of module 'cmark_gfm'",
+      "text": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/distribution/Clang/Packages/swift-cmark/src/include/module.modulemap:1:8: error: Redefinition of module 'cmark_gfm'"
+    },
+    {
+      "count": 1,
+      "line": 244806,
+      "message": "Redefinition of module 'cmark_gfm_extensions'",
+      "text": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/distribution/Clang/Packages/swift-cmark/extensions/include/module.modulemap:2:8: error: Redefinition of module 'cmark_gfm_extensions'"
+    },
+    {
+      "count": 1,
+      "line": 244812,
+      "message": "Redefinition of module 'HanlinNodeBridge'",
+      "text": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/distribution/Clang/Packages/hanlin-ai-prepared/AI_HLY/Downstream/RuntimeCore/Node/Native/module.modulemap:1:8: error: Redefinition of module 'HanlinNodeBridge'"
+    },
+    {
+      "count": 1,
+      "line": 244818,
+      "message": "Redefinition of module 'HanlinPythonBridge'",
+      "text": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/distribution/Clang/Packages/hanlin-ai-prepared/AI_HLY/Downstream/RuntimeCore/Python/Native/module.modulemap:1:8: error: Redefinition of module 'HanlinPythonBridge'"
+    },
+    {
+      "count": 1,
+      "line": 244824,
+      "message": "Redefinition of module 'IOSSystemStreamBridge'",
+      "text": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/distribution/Clang/GeneratedModuleMaps/IOSSystemStreamBridge.modulemap:1:8: error: Redefinition of module 'IOSSystemStreamBridge'"
+    },
+    {
+      "count": 1,
+      "line": 244830,
+      "message": "Redefinition of module 'CQuickJS'",
+      "text": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/distribution/Clang/GeneratedModuleMaps/CQuickJS.modulemap:1:8: error: Redefinition of module 'CQuickJS'"
+    },
+    {
+      "count": 1,
+      "line": 244836,
+      "message": "Redefinition of module 'HanlinNativeScriptCoreSupport'",
+      "text": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/distribution/Clang/Packages/hanlin-ai-prepared/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include/module.modulemap:1:8: error: Redefinition of module 'HanlinNativeScriptCoreSupport'"
+    },
+    {
+      "count": 1,
+      "line": 244842,
+      "message": "Redefinition of module 'NativeScriptEmbedder'",
+      "text": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/distribution/Clang/Packages/hanlin-ai-prepared/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include/module.modulemap:6:8: error: Redefinition of module 'NativeScriptEmbedder'"
+    },
+    {
+      "count": 1,
+      "line": 244848,
+      "message": "Redefinition of module 'NativeScriptUtils'",
+      "text": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/distribution/Clang/Packages/hanlin-ai-prepared/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include/module.modulemap:11:8: error: Redefinition of module 'NativeScriptUtils'"
+    },
+    {
+      "count": 1,
+      "line": 244854,
+      "message": "Redefinition of module 'UIViewNativeScript'",
+      "text": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/distribution/Clang/Packages/hanlin-ai-prepared/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include/module.modulemap:16:8: error: Redefinition of module 'UIViewNativeScript'"
+    },
+    {
+      "count": 1,
+      "line": 244860,
+      "message": "Redefinition of module 'HanlinNativeServicesBridge'",
+      "text": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/distribution/Clang/Packages/hanlin-ai-prepared/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include/module.modulemap:21:8: error: Redefinition of module 'HanlinNativeServicesBridge'"
+    },
+    {
+      "count": 1,
+      "line": 317458,
+      "message": "Compilation search paths unable to resolve module dependency: 'Sentry'",
+      "text": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/distribution/Frameworks/Sentry.framework/Modules/Sentry.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface:15:19: error: Compilation search paths unable to resolve module dependency: 'Sentry'"
+    },
+    {
+      "count": 1,
+      "line": 334582,
+      "message": "Compilation search paths unable to resolve module dependency: 'ExpoModulesWorklets'",
+      "text": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/DerivedData/Build/Products/Debug-iphonesimulator/ExpoModulesWorklets.framework/Modules/ExpoModulesWorklets.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface:7:19: error: Compilation search paths unable to resolve module dependency: 'ExpoModulesWorklets'"
+    },
+    {
+      "count": 1,
+      "line": 362981,
+      "message": "Unable to resolve module dependency: 'React_RCTAppDelegate'",
+      "text": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/SefariaEmbedded/Runtime/SefariaExpoLifecycleAdapter.swift:31:8: error: Unable to resolve module dependency: 'React_RCTAppDelegate'"
+    },
+    {
+      "count": 1,
+      "line": 363691,
+      "message": "Unable to resolve module dependency: 'notify'",
+      "text": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/Reading/OtzariaReaderSourcesInspectorHost.swift:10:8: error: Unable to resolve module dependency: 'notify'"
+    }
+  ],
+  "log_bytes": 117700581,
+  "observed_at": "2026-12-06T16:59:50.140616+00:00",
+  "status": "FAILED_NOT_NATIVE_ACCEPTANCE",
+  "total_error_lines": 22918,
+  "unique_errors": 43
+}

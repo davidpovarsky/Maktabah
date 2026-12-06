@@ -1,0 +1,634 @@
+{
+  "observed_utc": "2026-12-06T17:08:18.777532+00:00",
+  "source": "04ec272b5d80e7edd294b232560a0532311feaaf",
+  "scope": "READ_ONLY_DECLARATION_COMPARISON_NO_ACCEPTANCE",
+  "rows": [
+    {
+      "module": "CAtomic",
+      "package": "swift-markdown",
+      "identity": "swift-markdown",
+      "revision": "7d9a5ce307528578dfa777d505496bd5f544ad94",
+      "sdk_map": "Clang/Packages/swift-markdown/Sources/CAtomic/include/module.modulemap",
+      "host_map": "build/SourcePackages/checkouts/swift-markdown/Sources/CAtomic/include/module.modulemap",
+      "sdk_header_root": "Clang/Packages/swift-markdown/Sources/CAtomic/include",
+      "host_header_root": "build/SourcePackages/checkouts/swift-markdown/Sources/CAtomic/include",
+      "declaration_count": 2,
+      "declaration_differences": [],
+      "map_only_exact_path_relocation": true,
+      "sdk_map_sha256": "b7f9ce12a49ba51641eb1ec972d7943f1f73043633884b46ca3a5144d32aacdf",
+      "host_map_sha256": "b7f9ce12a49ba51641eb1ec972d7943f1f73043633884b46ca3a5144d32aacdf",
+      "declarations": {
+        "CAtomic.h": {
+          "sdk_sha256": "a50969310bb42f61b2a76bb9ca338401b52dd674488fc7152e013a0790f06e85",
+          "host_sha256": "a50969310bb42f61b2a76bb9ca338401b52dd674488fc7152e013a0790f06e85"
+        },
+        "module.modulemap": {
+          "sdk_sha256": "b7f9ce12a49ba51641eb1ec972d7943f1f73043633884b46ca3a5144d32aacdf",
+          "host_sha256": "b7f9ce12a49ba51641eb1ec972d7943f1f73043633884b46ca3a5144d32aacdf"
+        }
+      }
+    },
+    {
+      "module": "iosMath",
+      "package": "iosMath",
+      "identity": "iosmath",
+      "revision": "ba9ab7729b151329c54fd895a7c1859981d9484c",
+      "sdk_map": "Clang/Packages/iosMath/iosMath/module.modulemap",
+      "host_map": "build/SourcePackages/checkouts/iosMath/iosMath/module.modulemap",
+      "sdk_header_root": "Clang/Packages/iosMath/iosMath",
+      "host_header_root": "build/SourcePackages/checkouts/iosMath/iosMath",
+      "declaration_count": 20,
+      "declaration_differences": [],
+      "map_only_exact_path_relocation": true,
+      "sdk_map_sha256": "9bd42a416181360b0759eb81dd6b262ae7bf317cfda2f9fbecca9eb5a0047551",
+      "host_map_sha256": "9bd42a416181360b0759eb81dd6b262ae7bf317cfda2f9fbecca9eb5a0047551",
+      "declarations": {
+        "lib/MTMathAtomFactory.h": {
+          "sdk_sha256": "cc100f5c597ee39854d87ab8b5db2f3c1fb967fe40bb2c19db169b33c584bee4",
+          "host_sha256": "cc100f5c597ee39854d87ab8b5db2f3c1fb967fe40bb2c19db169b33c584bee4"
+        },
+        "lib/MTMathList.h": {
+          "sdk_sha256": "78154cd633a0a16cad414005e6a74f16a60670996ca3279f701505efdd04be6d",
+          "host_sha256": "78154cd633a0a16cad414005e6a74f16a60670996ca3279f701505efdd04be6d"
+        },
+        "lib/MTMathListBuilder.h": {
+          "sdk_sha256": "9daa7fc9cbfe43226ad4d57ee9cdb98d203c8658a871d1f49907c8c9f135b449",
+          "host_sha256": "9daa7fc9cbfe43226ad4d57ee9cdb98d203c8658a871d1f49907c8c9f135b449"
+        },
+        "lib/MTMathListIndex.h": {
+          "sdk_sha256": "71466537a30030711394264a3a266621e4a29ce6a5866921679de6a67c21d67a",
+          "host_sha256": "71466537a30030711394264a3a266621e4a29ce6a5866921679de6a67c21d67a"
+        },
+        "lib/MTUnicode.h": {
+          "sdk_sha256": "1d7eb409da2700f2d56d794165db3694caa92dc913f64c18de7817e52f50e72e",
+          "host_sha256": "1d7eb409da2700f2d56d794165db3694caa92dc913f64c18de7817e52f50e72e"
+        },
+        "module.modulemap": {
+          "sdk_sha256": "9bd42a416181360b0759eb81dd6b262ae7bf317cfda2f9fbecca9eb5a0047551",
+          "host_sha256": "9bd42a416181360b0759eb81dd6b262ae7bf317cfda2f9fbecca9eb5a0047551"
+        },
+        "render/MTConfig.h": {
+          "sdk_sha256": "a36211b9452564ca02e267ab6dbea12fb0050c50d14e30e1ddedbeeed6739f67",
+          "host_sha256": "a36211b9452564ca02e267ab6dbea12fb0050c50d14e30e1ddedbeeed6739f67"
+        },
+        "render/MTFont.h": {
+          "sdk_sha256": "187329210150b51fc585a880baa10181d2b1d2b9b53df23e076b9f7b656c6fd4",
+          "host_sha256": "187329210150b51fc585a880baa10181d2b1d2b9b53df23e076b9f7b656c6fd4"
+        },
+        "render/MTFontManager.h": {
+          "sdk_sha256": "5e95873076c13272d7ae1cbc162f0cec41aaecb408dae50c703572a9e7517d71",
+          "host_sha256": "5e95873076c13272d7ae1cbc162f0cec41aaecb408dae50c703572a9e7517d71"
+        },
+        "render/MTLabel.h": {
+          "sdk_sha256": "a3b5a45b810d409199b293130821926325a222a4319948e77f9b51ee30d22261",
+          "host_sha256": "a3b5a45b810d409199b293130821926325a222a4319948e77f9b51ee30d22261"
+        },
+        "render/MTMathListDisplay.h": {
+          "sdk_sha256": "d23e6d97513c8be30dbd3a4cc52503072053c3ef24d740de0eab612cf01690ba",
+          "host_sha256": "d23e6d97513c8be30dbd3a4cc52503072053c3ef24d740de0eab612cf01690ba"
+        },
+        "render/MTMathUILabel.h": {
+          "sdk_sha256": "692f751e384b10e706e1bbdfb84bcbff351044aef00fd27c6796a312cdcf3d55",
+          "host_sha256": "692f751e384b10e706e1bbdfb84bcbff351044aef00fd27c6796a312cdcf3d55"
+        },
+        "render/NSBezierPath+addLineToPoint.h": {
+          "sdk_sha256": "bdefa4f8e52b65c473c4bfa2f7f229bdb1e1d54a81c776d22fe8ac8ff67babe6",
+          "host_sha256": "bdefa4f8e52b65c473c4bfa2f7f229bdb1e1d54a81c776d22fe8ac8ff67babe6"
+        },
+        "render/NSColor+HexString.h": {
+          "sdk_sha256": "db4a8402fdd5536598858f367c5f766577683aeaae0d0823ee52b97d7c1f1d29",
+          "host_sha256": "db4a8402fdd5536598858f367c5f766577683aeaae0d0823ee52b97d7c1f1d29"
+        },
+        "render/NSView+backgroundColor.h": {
+          "sdk_sha256": "fb00361eb9e50c2fa2811a402e93e1ac1b3efca45053e583363107b6e5ba5e13",
+          "host_sha256": "fb00361eb9e50c2fa2811a402e93e1ac1b3efca45053e583363107b6e5ba5e13"
+        },
+        "render/UIColor+HexString.h": {
+          "sdk_sha256": "143d00138a9cba448aa2a3316c53cb783d99cd8fb413db8c75e7b29da65380e1",
+          "host_sha256": "143d00138a9cba448aa2a3316c53cb783d99cd8fb413db8c75e7b29da65380e1"
+        },
+        "render/internal/MTFont+Internal.h": {
+          "sdk_sha256": "034379c3489308d31773da5e8eb04bcbd51b4c341c84e3ebd145e0c309b731d7",
+          "host_sha256": "034379c3489308d31773da5e8eb04bcbd51b4c341c84e3ebd145e0c309b731d7"
+        },
+        "render/internal/MTFontMathTable.h": {
+          "sdk_sha256": "67662fa4f254e7a8b8efa14db46b809dc7c191c53ff043f66fb3b6ec6b9c2c6c",
+          "host_sha256": "67662fa4f254e7a8b8efa14db46b809dc7c191c53ff043f66fb3b6ec6b9c2c6c"
+        },
+        "render/internal/MTMathListDisplayInternal.h": {
+          "sdk_sha256": "66e59c3a22a9a668ac5823e05615a0eab2a05e38d6fd5949daf66e4fa9e32372",
+          "host_sha256": "66e59c3a22a9a668ac5823e05615a0eab2a05e38d6fd5949daf66e4fa9e32372"
+        },
+        "render/internal/MTTypesetter.h": {
+          "sdk_sha256": "57d6d25e8b9f279e61a62731aee9804d4b8480ba29359c3507daa156e41682ab",
+          "host_sha256": "57d6d25e8b9f279e61a62731aee9804d4b8480ba29359c3507daa156e41682ab"
+        }
+      }
+    },
+    {
+      "module": "CYaml",
+      "package": "Yams",
+      "identity": "yams",
+      "revision": "a27b21e0c81c5bf42049b897a62aaf387e80f279",
+      "sdk_map": "Clang/Packages/Yams/Sources/CYaml/include/module.modulemap",
+      "host_map": "build/SourcePackages/checkouts/Yams/Sources/CYaml/include/module.modulemap",
+      "sdk_header_root": "Clang/Packages/Yams/Sources/CYaml/include",
+      "host_header_root": "build/SourcePackages/checkouts/Yams/Sources/CYaml/include",
+      "declaration_count": 3,
+      "declaration_differences": [],
+      "map_only_exact_path_relocation": true,
+      "sdk_map_sha256": "6c25b6c3cf0c5529169400fb9d555e57ed3e9a91a73c41c8afea232fa8ced583",
+      "host_map_sha256": "6c25b6c3cf0c5529169400fb9d555e57ed3e9a91a73c41c8afea232fa8ced583",
+      "declarations": {
+        "CYaml.h": {
+          "sdk_sha256": "1034b7397806523b3d6a6f8a631fe66a0a881dd429312e879dbe576b8c6c7040",
+          "host_sha256": "1034b7397806523b3d6a6f8a631fe66a0a881dd429312e879dbe576b8c6c7040"
+        },
+        "module.modulemap": {
+          "sdk_sha256": "6c25b6c3cf0c5529169400fb9d555e57ed3e9a91a73c41c8afea232fa8ced583",
+          "host_sha256": "6c25b6c3cf0c5529169400fb9d555e57ed3e9a91a73c41c8afea232fa8ced583"
+        },
+        "yaml.h": {
+          "sdk_sha256": "e64f1da89c04ab728f828965a510dadd99d39778f4c48617d95cfbb9da069af8",
+          "host_sha256": "e64f1da89c04ab728f828965a510dadd99d39778f4c48617d95cfbb9da069af8"
+        }
+      }
+    },
+    {
+      "module": "HanlinExpoWorklets",
+      "package": "hanlin-ai-prepared",
+      "identity": "hanlin-ai",
+      "revision": "50b69740252c519d46a46ec0e766b17cf25c8064",
+      "sdk_map": "Clang/Packages/hanlin-ai-prepared/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/include/module.modulemap",
+      "host_map": "Vendor/HanlinSDK/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/include/module.modulemap",
+      "sdk_header_root": "Clang/Packages/hanlin-ai-prepared/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/include",
+      "host_header_root": "Vendor/HanlinSDK/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/include",
+      "declaration_count": 4,
+      "declaration_differences": [],
+      "map_only_exact_path_relocation": true,
+      "sdk_map_sha256": "0b1cd3399a2aab468065710905628fdc237189e52fcb76bc402298a60f470c5d",
+      "host_map_sha256": "0b1cd3399a2aab468065710905628fdc237189e52fcb76bc402298a60f470c5d",
+      "declarations": {
+        "HanlinExpoWorklets.h": {
+          "sdk_sha256": "7c997c3c2edff5735560b240945f02c60e8dac1a5afae6141a6cdd7c7aba773c",
+          "host_sha256": "7c997c3c2edff5735560b240945f02c60e8dac1a5afae6141a6cdd7c7aba773c"
+        },
+        "WorkletsModule.h": {
+          "sdk_sha256": "d61d15faa15ed1b5024d10e261eea705f5cba62d0fa5012c80ab812cd4617ab3",
+          "host_sha256": "d61d15faa15ed1b5024d10e261eea705f5cba62d0fa5012c80ab812cd4617ab3"
+        },
+        "module.modulemap": {
+          "sdk_sha256": "0b1cd3399a2aab468065710905628fdc237189e52fcb76bc402298a60f470c5d",
+          "host_sha256": "0b1cd3399a2aab468065710905628fdc237189e52fcb76bc402298a60f470c5d"
+        },
+        "worklets/apple/WorkletsModule.h": {
+          "sdk_sha256": "d61d15faa15ed1b5024d10e261eea705f5cba62d0fa5012c80ab812cd4617ab3",
+          "host_sha256": "d61d15faa15ed1b5024d10e261eea705f5cba62d0fa5012c80ab812cd4617ab3"
+        }
+      }
+    },
+    {
+      "module": "HanlinExpoNativeAPICore",
+      "package": "hanlin-ai-prepared",
+      "identity": "hanlin-ai",
+      "revision": "50b69740252c519d46a46ec0e766b17cf25c8064",
+      "sdk_map": "Clang/Packages/hanlin-ai-prepared/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include/module.modulemap",
+      "host_map": "Vendor/HanlinSDK/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include/module.modulemap",
+      "sdk_header_root": "Clang/Packages/hanlin-ai-prepared/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include",
+      "host_header_root": "Vendor/HanlinSDK/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include",
+      "declaration_count": 13,
+      "declaration_differences": [],
+      "map_only_exact_path_relocation": true,
+      "sdk_map_sha256": "e931085884adb534afc9c5b347be8cb97a28b34e62ef54ffc085388c0c45ee32",
+      "host_map_sha256": "e931085884adb534afc9c5b347be8cb97a28b34e62ef54ffc085388c0c45ee32",
+      "declarations": {
+        "HanlinExpoDependencyProvider.h": {
+          "sdk_sha256": "e9a1336ae0503f9320c5f4f248f4ccef581d806b5eb54c869cfd49dd9681bb91",
+          "host_sha256": "e9a1336ae0503f9320c5f4f248f4ccef581d806b5eb54c869cfd49dd9681bb91"
+        },
+        "HanlinExpoNativeAPICore.h": {
+          "sdk_sha256": "3976129fb7dce3ed5287203f5d7145dece50dd59480fcbae44609457874edd57",
+          "host_sha256": "3976129fb7dce3ed5287203f5d7145dece50dd59480fcbae44609457874edd57"
+        },
+        "HanlinExpoNativeAPIGate.h": {
+          "sdk_sha256": "5de9a8692962be0f0bd8d7f86b80d48f655af40c09b593b0ddc418a68f083274",
+          "host_sha256": "5de9a8692962be0f0bd8d7f86b80d48f655af40c09b593b0ddc418a68f083274"
+        },
+        "HanlinExpoRuntimeScheduler.h": {
+          "sdk_sha256": "8a53f2ddb606c4514ca1305356003ede050472b495d973a4d9b5eeb7ee4c0e78",
+          "host_sha256": "8a53f2ddb606c4514ca1305356003ede050472b495d973a4d9b5eeb7ee4c0e78"
+        },
+        "NativeScriptUIKitHost.h": {
+          "sdk_sha256": "9b84b3751fc9dbfb34ec139293ca1c8f4b59e091497801772a34d1dcc5649787",
+          "host_sha256": "9b84b3751fc9dbfb34ec139293ca1c8f4b59e091497801772a34d1dcc5649787"
+        },
+        "NativeScriptUIView.h": {
+          "sdk_sha256": "f02f8d6705e86ab6fad7b929b239aed468c26726491ce482663e993deaf4ebfc",
+          "host_sha256": "f02f8d6705e86ab6fad7b929b239aed468c26726491ce482663e993deaf4ebfc"
+        },
+        "module.modulemap": {
+          "sdk_sha256": "e931085884adb534afc9c5b347be8cb97a28b34e62ef54ffc085388c0c45ee32",
+          "host_sha256": "e931085884adb534afc9c5b347be8cb97a28b34e62ef54ffc085388c0c45ee32"
+        },
+        "react/renderer/components/NativeScriptNativeApiSpec/ComponentDescriptors.h": {
+          "sdk_sha256": "7338848fa83784b565ac558270691cd2008929ebd41ba327eb18209a0ab7a45a",
+          "host_sha256": "7338848fa83784b565ac558270691cd2008929ebd41ba327eb18209a0ab7a45a"
+        },
+        "react/renderer/components/NativeScriptNativeApiSpec/EventEmitters.h": {
+          "sdk_sha256": "5f14a0139a8c52e14eb13dfe55e8958ee7154205ed1d79cc18f15573def6891b",
+          "host_sha256": "5f14a0139a8c52e14eb13dfe55e8958ee7154205ed1d79cc18f15573def6891b"
+        },
+        "react/renderer/components/NativeScriptNativeApiSpec/Props.h": {
+          "sdk_sha256": "2663e7d470a3ac936f1e99f27a8a987f923aeef6f16b91e24ac0cf8bbc5126bf",
+          "host_sha256": "2663e7d470a3ac936f1e99f27a8a987f923aeef6f16b91e24ac0cf8bbc5126bf"
+        },
+        "react/renderer/components/NativeScriptNativeApiSpec/RCTComponentViewHelpers.h": {
+          "sdk_sha256": "d2a5211b3b3092f3bceee00e4894905848e56acc4b8f0740cfe6554ce36a3a63",
+          "host_sha256": "d2a5211b3b3092f3bceee00e4894905848e56acc4b8f0740cfe6554ce36a3a63"
+        },
+        "react/renderer/components/NativeScriptNativeApiSpec/ShadowNodes.h": {
+          "sdk_sha256": "de3003ad7b76d39b5a209e88df0fe8e8b33c49985851b8c26f9ddbad70983905",
+          "host_sha256": "de3003ad7b76d39b5a209e88df0fe8e8b33c49985851b8c26f9ddbad70983905"
+        },
+        "react/renderer/components/NativeScriptNativeApiSpec/States.h": {
+          "sdk_sha256": "a8ebc75c2c4f27f1cc8e11f3168e0e956622a580c04f1e05b176a3b6b0bc7ec7",
+          "host_sha256": "a8ebc75c2c4f27f1cc8e11f3168e0e956622a580c04f1e05b176a3b6b0bc7ec7"
+        }
+      }
+    },
+    {
+      "module": "TreeSitter",
+      "package": "tree-sitter",
+      "identity": "tree-sitter",
+      "revision": "da6fe9beb4f7f67beb75914ca8e0d48ae48d6406",
+      "sdk_map": "Clang/GeneratedModuleMaps/TreeSitter.modulemap",
+      "host_map": "build/DerivedData/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/TreeSitter.modulemap",
+      "sdk_header_root": "Clang/Packages/tree-sitter/lib/include",
+      "host_header_root": "build/SourcePackages/checkouts/tree-sitter/lib/include",
+      "declaration_count": 1,
+      "declaration_differences": [],
+      "map_only_exact_path_relocation": true,
+      "sdk_map_sha256": "c6f584766e04767708b70c865554a4a39b548bfa6a5871b518642d120ef6ff7c",
+      "host_map_sha256": "c60d0a32c5859c0721c5ff63c8cec9cffe862dafae097d11756b9601d5682d21",
+      "declarations": {
+        "tree_sitter/api.h": {
+          "sdk_sha256": "937c5389713f99318ac7adbdb3a95e9976bbd211e35e37ed5df878f29aa86c30",
+          "host_sha256": "937c5389713f99318ac7adbdb3a95e9976bbd211e35e37ed5df878f29aa86c30"
+        }
+      }
+    },
+    {
+      "module": "TreeSitterBash",
+      "package": "tree-sitter-bash",
+      "identity": "tree-sitter-bash",
+      "revision": "a06c2e4415e9bc0346c6b86d401879ffb44058f7",
+      "sdk_map": "Clang/GeneratedModuleMaps/TreeSitterBash.modulemap",
+      "host_map": "build/DerivedData/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/TreeSitterBash.modulemap",
+      "sdk_header_root": "Clang/Packages/tree-sitter-bash/bindings/swift",
+      "host_header_root": "build/SourcePackages/checkouts/tree-sitter-bash/bindings/swift",
+      "declaration_count": 1,
+      "declaration_differences": [],
+      "map_only_exact_path_relocation": true,
+      "sdk_map_sha256": "e5c161d139328bd1b3ea125c5277df3df6fb98f6a6f7678f8f0656ca8ad53b43",
+      "host_map_sha256": "24b2ed83e992e035470fc29eb1b57a8a22350f8afd4acb6bf8943ff015412c64",
+      "declarations": {
+        "TreeSitterBash/bash.h": {
+          "sdk_sha256": "44704e34a3a119bca9ef28dba6d18643927e9f5ef6e90d44f4a5a87046231caf",
+          "host_sha256": "44704e34a3a119bca9ef28dba6d18643927e9f5ef6e90d44f4a5a87046231caf"
+        }
+      }
+    },
+    {
+      "module": "CSystem",
+      "package": "swift-system",
+      "identity": "swift-system",
+      "revision": "c8a44d836fe7913603e246acab7c528c2e780168",
+      "sdk_map": "Clang/Packages/swift-system/Sources/CSystem/include/module.modulemap",
+      "host_map": "build/SourcePackages/checkouts/swift-system/Sources/CSystem/include/module.modulemap",
+      "sdk_header_root": "Clang/Packages/swift-system/Sources/CSystem/include",
+      "host_header_root": "build/SourcePackages/checkouts/swift-system/Sources/CSystem/include",
+      "declaration_count": 4,
+      "declaration_differences": [],
+      "map_only_exact_path_relocation": true,
+      "sdk_map_sha256": "199a51e81abe77bb2f021ce784babbd80466b2107c778698bea1e5626b758cb9",
+      "host_map_sha256": "199a51e81abe77bb2f021ce784babbd80466b2107c778698bea1e5626b758cb9",
+      "declarations": {
+        "CSystemLinux.h": {
+          "sdk_sha256": "9a5142a138e4d336eac9eb618f7e2b90170f0869e24bb17ff06d7436c8278fba",
+          "host_sha256": "9a5142a138e4d336eac9eb618f7e2b90170f0869e24bb17ff06d7436c8278fba"
+        },
+        "CSystemWASI.h": {
+          "sdk_sha256": "5e4e6e5cdf19a41dc7b067bfb6a06ab67d4985314d3d4c63676b13d19d155ab7",
+          "host_sha256": "5e4e6e5cdf19a41dc7b067bfb6a06ab67d4985314d3d4c63676b13d19d155ab7"
+        },
+        "CSystemWindows.h": {
+          "sdk_sha256": "1a6d9c03bf58db3dd8977bab8a1d009753d7fabf85b3c0e100e895c63663a97c",
+          "host_sha256": "1a6d9c03bf58db3dd8977bab8a1d009753d7fabf85b3c0e100e895c63663a97c"
+        },
+        "module.modulemap": {
+          "sdk_sha256": "199a51e81abe77bb2f021ce784babbd80466b2107c778698bea1e5626b758cb9",
+          "host_sha256": "199a51e81abe77bb2f021ce784babbd80466b2107c778698bea1e5626b758cb9"
+        }
+      }
+    },
+    {
+      "module": "cmark_gfm",
+      "package": "swift-cmark",
+      "identity": "swift-cmark",
+      "revision": "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+      "sdk_map": "Clang/Packages/swift-cmark/src/include/module.modulemap",
+      "host_map": "build/SourcePackages/checkouts/swift-cmark/src/include/module.modulemap",
+      "sdk_header_root": "Clang/Packages/swift-cmark/src/include",
+      "host_header_root": "build/SourcePackages/checkouts/swift-cmark/src/include",
+      "declaration_count": 25,
+      "declaration_differences": [],
+      "map_only_exact_path_relocation": true,
+      "sdk_map_sha256": "e25a87a8953740a62b1413544f8f465e09e919d85cf3e06aeda7d7a2b456652b",
+      "host_map_sha256": "e25a87a8953740a62b1413544f8f465e09e919d85cf3e06aeda7d7a2b456652b",
+      "declarations": {
+        "buffer.h": {
+          "sdk_sha256": "3686f08a83fe00e0e1038eeb7bd4b1d290f17d2d00acfc898243311213a5156f",
+          "host_sha256": "3686f08a83fe00e0e1038eeb7bd4b1d290f17d2d00acfc898243311213a5156f"
+        },
+        "chunk.h": {
+          "sdk_sha256": "f9d917447677c5d260c54214cfff40e8808be31b5a6f8874dd7a04ae14a97c03",
+          "host_sha256": "f9d917447677c5d260c54214cfff40e8808be31b5a6f8874dd7a04ae14a97c03"
+        },
+        "cmark-gfm-extension_api.h": {
+          "sdk_sha256": "3a69f68d60a1e14ba003c8a4f9dd32025b53e4c5aaf7279da06f386020c0a47f",
+          "host_sha256": "3a69f68d60a1e14ba003c8a4f9dd32025b53e4c5aaf7279da06f386020c0a47f"
+        },
+        "cmark-gfm.h": {
+          "sdk_sha256": "c061df42192328cdd57a1dcd93a7495ef78f18b3a087ed8b39b5a39bfccb2711",
+          "host_sha256": "c061df42192328cdd57a1dcd93a7495ef78f18b3a087ed8b39b5a39bfccb2711"
+        },
+        "cmark-gfm_config.h": {
+          "sdk_sha256": "cf7855cdf55b4f073e1b42bddcd5fb20f49033ddd63bfaf27228928d583f8318",
+          "host_sha256": "cf7855cdf55b4f073e1b42bddcd5fb20f49033ddd63bfaf27228928d583f8318"
+        },
+        "cmark-gfm_version.h": {
+          "sdk_sha256": "64d3fcaa338ce0767ee1782f5229b49906e10ef81a5c02aa6299581b3c8a550b",
+          "host_sha256": "64d3fcaa338ce0767ee1782f5229b49906e10ef81a5c02aa6299581b3c8a550b"
+        },
+        "cmark_ctype.h": {
+          "sdk_sha256": "8e2147baf68432d63f01c9e7ad17e096254ec4de4cd660bc713ddb393859819b",
+          "host_sha256": "8e2147baf68432d63f01c9e7ad17e096254ec4de4cd660bc713ddb393859819b"
+        },
+        "export.h": {
+          "sdk_sha256": "7d4d3bd057b27f1423379d85abf9a2b3f34d86a8515d92881199dc1b1d0716be",
+          "host_sha256": "7d4d3bd057b27f1423379d85abf9a2b3f34d86a8515d92881199dc1b1d0716be"
+        },
+        "footnotes.h": {
+          "sdk_sha256": "cd3137246058d58b3325969f96472b8e3c39ae2de93e0b07fddfb22bad952401",
+          "host_sha256": "cd3137246058d58b3325969f96472b8e3c39ae2de93e0b07fddfb22bad952401"
+        },
+        "houdini.h": {
+          "sdk_sha256": "b349fa2ece6692bc6c767a89d18bb0d92a2ac1739a0dcb6ed1361e6c9f29b376",
+          "host_sha256": "b349fa2ece6692bc6c767a89d18bb0d92a2ac1739a0dcb6ed1361e6c9f29b376"
+        },
+        "html.h": {
+          "sdk_sha256": "a08818883616ed43aff04f2b6b2cd9a5632a16056952a080ac7b62d0e0afbf06",
+          "host_sha256": "a08818883616ed43aff04f2b6b2cd9a5632a16056952a080ac7b62d0e0afbf06"
+        },
+        "inlines.h": {
+          "sdk_sha256": "3e0c50c30528806792d3fbbfc347291a9aa61bc17dc8c9a3c2e7d2cb28f82718",
+          "host_sha256": "3e0c50c30528806792d3fbbfc347291a9aa61bc17dc8c9a3c2e7d2cb28f82718"
+        },
+        "iterator.h": {
+          "sdk_sha256": "1d5918515c8988f40d2cc36b922cf642b5fcbd6fc6ff5318fdcfab7ed3d1068b",
+          "host_sha256": "1d5918515c8988f40d2cc36b922cf642b5fcbd6fc6ff5318fdcfab7ed3d1068b"
+        },
+        "map.h": {
+          "sdk_sha256": "5dbbada38f11efd95bf1da887b87a1e067eaf4e1bcd8df6e7f6fd1642fe46010",
+          "host_sha256": "5dbbada38f11efd95bf1da887b87a1e067eaf4e1bcd8df6e7f6fd1642fe46010"
+        },
+        "module.modulemap": {
+          "sdk_sha256": "e25a87a8953740a62b1413544f8f465e09e919d85cf3e06aeda7d7a2b456652b",
+          "host_sha256": "e25a87a8953740a62b1413544f8f465e09e919d85cf3e06aeda7d7a2b456652b"
+        },
+        "mutex.h": {
+          "sdk_sha256": "0749f23b1bd3149cd72bad3b9504aa5d6947ed9dd96a578643634852f2697cbc",
+          "host_sha256": "0749f23b1bd3149cd72bad3b9504aa5d6947ed9dd96a578643634852f2697cbc"
+        },
+        "node.h": {
+          "sdk_sha256": "b29753bf772fae23afd5cc13f1a09e109a87f38961a4f972ce65422e4c29ea39",
+          "host_sha256": "b29753bf772fae23afd5cc13f1a09e109a87f38961a4f972ce65422e4c29ea39"
+        },
+        "parser.h": {
+          "sdk_sha256": "32c0ce4a0de51426bfb0a29d87a6dc37caeb97d7ae0dff64e7f72b4016c21ec4",
+          "host_sha256": "32c0ce4a0de51426bfb0a29d87a6dc37caeb97d7ae0dff64e7f72b4016c21ec4"
+        },
+        "plugin.h": {
+          "sdk_sha256": "b85a2ab01ec3901fb0f3f476f92278bf5636345c33a9d426df38e745380910ce",
+          "host_sha256": "b85a2ab01ec3901fb0f3f476f92278bf5636345c33a9d426df38e745380910ce"
+        },
+        "references.h": {
+          "sdk_sha256": "1509b3f8a9c83a04b8d154daa10be33356c99aea943e115e51e08396f26680c1",
+          "host_sha256": "1509b3f8a9c83a04b8d154daa10be33356c99aea943e115e51e08396f26680c1"
+        },
+        "registry.h": {
+          "sdk_sha256": "11ca96b42f74da9df9df6af07948858aabb7be85e2fa1e636b47aa6fd342152f",
+          "host_sha256": "11ca96b42f74da9df9df6af07948858aabb7be85e2fa1e636b47aa6fd342152f"
+        },
+        "render.h": {
+          "sdk_sha256": "7567a60ca76dac77af1dfd6ece062e63c31f80ca4c1f2675e03f9de052582f54",
+          "host_sha256": "7567a60ca76dac77af1dfd6ece062e63c31f80ca4c1f2675e03f9de052582f54"
+        },
+        "scanners.h": {
+          "sdk_sha256": "c0cc707d1c3c0daaa78f79fa0ed47c625b25f6e6e9004f09be6d8979472bd630",
+          "host_sha256": "c0cc707d1c3c0daaa78f79fa0ed47c625b25f6e6e9004f09be6d8979472bd630"
+        },
+        "syntax_extension.h": {
+          "sdk_sha256": "f5af7704c60d7892857c6cbcfb8339d79c614fd8064070de2e0fb24089cbb69e",
+          "host_sha256": "f5af7704c60d7892857c6cbcfb8339d79c614fd8064070de2e0fb24089cbb69e"
+        },
+        "utf8.h": {
+          "sdk_sha256": "34aa29b8756685437dd330ba8cbea4df97cce70bac9254bdbde093361dacc291",
+          "host_sha256": "34aa29b8756685437dd330ba8cbea4df97cce70bac9254bdbde093361dacc291"
+        }
+      }
+    },
+    {
+      "module": "cmark_gfm_extensions",
+      "package": "swift-cmark",
+      "identity": "swift-cmark",
+      "revision": "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+      "sdk_map": "Clang/Packages/swift-cmark/extensions/include/module.modulemap",
+      "host_map": "build/SourcePackages/checkouts/swift-cmark/extensions/include/module.modulemap",
+      "sdk_header_root": "Clang/Packages/swift-cmark/extensions/include",
+      "host_header_root": "build/SourcePackages/checkouts/swift-cmark/extensions/include",
+      "declaration_count": 2,
+      "declaration_differences": [],
+      "map_only_exact_path_relocation": true,
+      "sdk_map_sha256": "2c1d19b86ce2d20b82a12b70713399e2332ee47c277f6e98831d9385516617b7",
+      "host_map_sha256": "2c1d19b86ce2d20b82a12b70713399e2332ee47c277f6e98831d9385516617b7",
+      "declarations": {
+        "cmark-gfm-core-extensions.h": {
+          "sdk_sha256": "f80353e8c81df01c15eb6e3e27c7beb66763350443fb93862909680eaf12cd09",
+          "host_sha256": "f80353e8c81df01c15eb6e3e27c7beb66763350443fb93862909680eaf12cd09"
+        },
+        "module.modulemap": {
+          "sdk_sha256": "2c1d19b86ce2d20b82a12b70713399e2332ee47c277f6e98831d9385516617b7",
+          "host_sha256": "2c1d19b86ce2d20b82a12b70713399e2332ee47c277f6e98831d9385516617b7"
+        }
+      }
+    },
+    {
+      "module": "HanlinNodeBridge",
+      "package": "hanlin-ai-prepared",
+      "identity": "hanlin-ai",
+      "revision": "50b69740252c519d46a46ec0e766b17cf25c8064",
+      "sdk_map": "Clang/Packages/hanlin-ai-prepared/AI_HLY/Downstream/RuntimeCore/Node/Native/module.modulemap",
+      "host_map": "Vendor/HanlinSDK/AI_HLY/Downstream/RuntimeCore/Node/Native/module.modulemap",
+      "sdk_header_root": "Clang/Packages/hanlin-ai-prepared/AI_HLY/Downstream/RuntimeCore/Node/Native",
+      "host_header_root": "Vendor/HanlinSDK/AI_HLY/Downstream/RuntimeCore/Node/Native",
+      "declaration_count": 2,
+      "declaration_differences": [],
+      "map_only_exact_path_relocation": true,
+      "sdk_map_sha256": "f878c686cb989382864aae92d0a5fb7a05d960a1dc397d24543975730e0703ef",
+      "host_map_sha256": "f878c686cb989382864aae92d0a5fb7a05d960a1dc397d24543975730e0703ef",
+      "declarations": {
+        "NodeRunner.h": {
+          "sdk_sha256": "f6ae805d989dbd8f633360efc4482c936a0ebc4e0a14180934540c1ab23fa876",
+          "host_sha256": "f6ae805d989dbd8f633360efc4482c936a0ebc4e0a14180934540c1ab23fa876"
+        },
+        "module.modulemap": {
+          "sdk_sha256": "f878c686cb989382864aae92d0a5fb7a05d960a1dc397d24543975730e0703ef",
+          "host_sha256": "f878c686cb989382864aae92d0a5fb7a05d960a1dc397d24543975730e0703ef"
+        }
+      }
+    },
+    {
+      "module": "HanlinPythonBridge",
+      "package": "hanlin-ai-prepared",
+      "identity": "hanlin-ai",
+      "revision": "50b69740252c519d46a46ec0e766b17cf25c8064",
+      "sdk_map": "Clang/Packages/hanlin-ai-prepared/AI_HLY/Downstream/RuntimeCore/Python/Native/module.modulemap",
+      "host_map": "Vendor/HanlinSDK/AI_HLY/Downstream/RuntimeCore/Python/Native/module.modulemap",
+      "sdk_header_root": "Clang/Packages/hanlin-ai-prepared/AI_HLY/Downstream/RuntimeCore/Python/Native",
+      "host_header_root": "Vendor/HanlinSDK/AI_HLY/Downstream/RuntimeCore/Python/Native",
+      "declaration_count": 5,
+      "declaration_differences": [],
+      "map_only_exact_path_relocation": true,
+      "sdk_map_sha256": "26c03436ebbde22abd026a83320eab8f8e45e08dff98febaafb0987e867c7e96",
+      "host_map_sha256": "26c03436ebbde22abd026a83320eab8f8e45e08dff98febaafb0987e867c7e96",
+      "declarations": {
+        "PythonAppleContext.hpp": {
+          "sdk_sha256": "75dacb990c25c2aa23a0926cc13cdae4a756d1ae320ac291a96cd2b0b7649974",
+          "host_sha256": "75dacb990c25c2aa23a0926cc13cdae4a756d1ae320ac291a96cd2b0b7649974"
+        },
+        "PythonCancellationContext.hpp": {
+          "sdk_sha256": "e562f3cb7fdbb07f5ef4ef16557ec658188946b4a372c26d556cae9556c1606b",
+          "host_sha256": "e562f3cb7fdbb07f5ef4ef16557ec658188946b4a372c26d556cae9556c1606b"
+        },
+        "PythonRuntimeBridge.h": {
+          "sdk_sha256": "4675f42ad062c3a2e745dd138e8021dd51c5ae1e9a9b7164e15925d648ce9e68",
+          "host_sha256": "4675f42ad062c3a2e745dd138e8021dd51c5ae1e9a9b7164e15925d648ce9e68"
+        },
+        "PythonThreadOwnership.hpp": {
+          "sdk_sha256": "fc864768c5c112da197372845ccc8fb274b9bcd7a77bbec08875c63977c46857",
+          "host_sha256": "fc864768c5c112da197372845ccc8fb274b9bcd7a77bbec08875c63977c46857"
+        },
+        "module.modulemap": {
+          "sdk_sha256": "26c03436ebbde22abd026a83320eab8f8e45e08dff98febaafb0987e867c7e96",
+          "host_sha256": "26c03436ebbde22abd026a83320eab8f8e45e08dff98febaafb0987e867c7e96"
+        }
+      }
+    },
+    {
+      "module": "IOSSystemStreamBridge",
+      "package": "hanlin-ai-prepared",
+      "identity": "hanlin-ai",
+      "revision": "50b69740252c519d46a46ec0e766b17cf25c8064",
+      "sdk_map": "Clang/GeneratedModuleMaps/IOSSystemStreamBridge.modulemap",
+      "host_map": "build/DerivedData/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/IOSSystemStreamBridge.modulemap",
+      "sdk_header_root": "Clang/Packages/hanlin-ai-prepared/Packages/IOSSystemLite/Sources/IOSSystemStreamBridge/include",
+      "host_header_root": "Vendor/HanlinSDK/Packages/IOSSystemLite/Sources/IOSSystemStreamBridge/include",
+      "declaration_count": 1,
+      "declaration_differences": [],
+      "map_only_exact_path_relocation": true,
+      "sdk_map_sha256": "ebe06c01d38677d50a3173e022b3af93f6001f06ca3d79d1b31bd6db171c5a86",
+      "host_map_sha256": "14b768ed2f7c79fc7df318c58b2a7a3d76cfd39968abd7932b70b0fb3246a629",
+      "declarations": {
+        "IOSSystemStreamBridge.h": {
+          "sdk_sha256": "fc06fbddf9070f43c6a4d3626cec546ba87d6aa803493588a47b03447f39d025",
+          "host_sha256": "fc06fbddf9070f43c6a4d3626cec546ba87d6aa803493588a47b03447f39d025"
+        }
+      }
+    },
+    {
+      "module": "CQuickJS",
+      "package": "hanlin-ai-prepared",
+      "identity": "hanlin-ai",
+      "revision": "50b69740252c519d46a46ec0e766b17cf25c8064",
+      "sdk_map": "Clang/GeneratedModuleMaps/CQuickJS.modulemap",
+      "host_map": "build/DerivedData/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/CQuickJS.modulemap",
+      "sdk_header_root": "Clang/Packages/hanlin-ai-prepared/Packages/HanlinQuickJS/Sources/CQuickJS/include",
+      "host_header_root": "Vendor/HanlinSDK/Packages/HanlinQuickJS/Sources/CQuickJS/include",
+      "declaration_count": 2,
+      "declaration_differences": [],
+      "map_only_exact_path_relocation": true,
+      "sdk_map_sha256": "a4e47b2c952f4aef60586ea993b166014d98354b352dce05e6f32ecbc7f91c51",
+      "host_map_sha256": "8652ae5ceb044a84a70bcf566955a924e4c8ebc4c0d879fb5610309f5be57d91",
+      "declarations": {
+        "HanlinQuickJS.h": {
+          "sdk_sha256": "37a6b08627856d7fa82a5fb799ffb0036a8a120d04c3a8bbceb643918901d76d",
+          "host_sha256": "37a6b08627856d7fa82a5fb799ffb0036a8a120d04c3a8bbceb643918901d76d"
+        },
+        "quickjs.h": {
+          "sdk_sha256": "5194a612cd058f37c00b06855c83ce90c03f82c624990fdf6b3912757461241e",
+          "host_sha256": "5194a612cd058f37c00b06855c83ce90c03f82c624990fdf6b3912757461241e"
+        }
+      }
+    },
+    {
+      "module": "HanlinNativeScriptCoreSupport",
+      "package": "hanlin-ai-prepared",
+      "identity": "hanlin-ai",
+      "revision": "50b69740252c519d46a46ec0e766b17cf25c8064",
+      "sdk_map": "Clang/Packages/hanlin-ai-prepared/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include/module.modulemap",
+      "host_map": "Vendor/HanlinSDK/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include/module.modulemap",
+      "sdk_header_root": "Clang/Packages/hanlin-ai-prepared/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include",
+      "host_header_root": "Vendor/HanlinSDK/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include",
+      "declaration_count": 8,
+      "declaration_differences": [],
+      "map_only_exact_path_relocation": true,
+      "sdk_map_sha256": "e901e084a8d88e9502d7877a0dbcb56404ecc360b28904f2ef5a31c1b0f597c5",
+      "host_map_sha256": "e901e084a8d88e9502d7877a0dbcb56404ecc360b28904f2ef5a31c1b0f597c5",
+      "declarations": {
+        "HanlinNativeScriptCompatibility.h": {
+          "sdk_sha256": "c5672b9ea3fc8743609387cc3de397afebb45a45d8db25c154afe0d639447405",
+          "host_sha256": "c5672b9ea3fc8743609387cc3de397afebb45a45d8db25c154afe0d639447405"
+        },
+        "HanlinNativeScriptCoreSupport.h": {
+          "sdk_sha256": "550adc1b0798fa56847f2de31fad5cfa1a2dbde8fa6f5f8acdafca45087a66e8",
+          "host_sha256": "550adc1b0798fa56847f2de31fad5cfa1a2dbde8fa6f5f8acdafca45087a66e8"
+        },
+        "HanlinNativeScriptWindowFactory.h": {
+          "sdk_sha256": "c69237216c64e263f0ab6a9397cb9ed358e124651a42ae411f60d71d3f381037",
+          "host_sha256": "c69237216c64e263f0ab6a9397cb9ed358e124651a42ae411f60d71d3f381037"
+        },
+        "HanlinNativeServicesBridge.h": {
+          "sdk_sha256": "c2e8a138628dfd568a30dcaf0b2fd899347b6065354c86350db7d3f36f4c0b19",
+          "host_sha256": "c2e8a138628dfd568a30dcaf0b2fd899347b6065354c86350db7d3f36f4c0b19"
+        },
+        "NativeScriptEmbedder.h": {
+          "sdk_sha256": "75fa859618650c515e4efa604a3b7c5d6f2a73b91894382919dad94dffa0bdb2",
+          "host_sha256": "75fa859618650c515e4efa604a3b7c5d6f2a73b91894382919dad94dffa0bdb2"
+        },
+        "NativeScriptUtils.h": {
+          "sdk_sha256": "27ab7cc7a64aa70fca8345aa8a32d421e1bc65e86b461d99ff4896f6a7fc0db2",
+          "host_sha256": "27ab7cc7a64aa70fca8345aa8a32d421e1bc65e86b461d99ff4896f6a7fc0db2"
+        },
+        "UIView+NativeScript.h": {
+          "sdk_sha256": "8653239bb22dfcad31d21649c509292c74ad0ff08e03186a99acbd72d8887a03",
+          "host_sha256": "8653239bb22dfcad31d21649c509292c74ad0ff08e03186a99acbd72d8887a03"
+        },
+        "module.modulemap": {
+          "sdk_sha256": "e901e084a8d88e9502d7877a0dbcb56404ecc360b28904f2ef5a31c1b0f597c5",
+          "host_sha256": "e901e084a8d88e9502d7877a0dbcb56404ecc360b28904f2ef5a31c1b0f597c5"
+        }
+      }
+    }
+  ]
+}

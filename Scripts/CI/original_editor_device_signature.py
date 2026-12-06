@@ -481,6 +481,7 @@ def embed(root, admission_receipt, receipt_sha256, target, evidence):
     identity, team = signing_environment(admitted, os.environ)
     pods, host_sha = host_pods_and_checkout(root)
     host_products = host_products_context(root, target, os.environ, pods, host_sha)
+    sdk["observe_application_clang"](root, admitted, evidence)
     receipts = []
     for index, name in enumerate(admitted["dynamic_frameworks"]):
         source, destination = distribution / "Frameworks" / name, target / "Frameworks" / name
@@ -540,6 +541,7 @@ def verify(root, admission_receipt, receipt_sha256, target, evidence, *, expecte
     pods, host_sha = host_pods_and_checkout(root)
     host_products = verify_host_products(root, embedding.get("host_build_products"), pods,
                                         host_sha, embedding["target"])
+    sdk["observe_application_clang"](root, admitted, evidence, recheck=True)
     prefix = "after-archive-" if after_archive else "built-"
     rows = []
     require([row["name"] for row in embedding["frameworks"]] == admitted["dynamic_frameworks"], "Device framework receipt list changed")

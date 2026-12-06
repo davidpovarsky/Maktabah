@@ -1,0 +1,31 @@
+{
+  "actual_free_bytes": 20854800384,
+  "actual_process": "  PID  PPID  PGID ELAPSED COMMAND\n43042 27370 27370   04:53 /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild build-for-testing -workspace Maktabah.xcworkspace -scheme Maktabah-iOS -clonedSourcePackagesDirPath build/SourcePackages -configuration Debug -destination generic/platform=iOS Simulator -derivedDataPath /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/DerivedData -disableAutomaticPackageResolution -jobs 2 -showBuildTimingSummary CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=YES CODE_SIGN_IDENTITY=- ARCHS=arm64 ONLY_ACTIVE_ARCH=YES ENABLE_USER_SCRIPT_SANDBOXING=NO RCT_NO_LAUNCH_PACKAGER=1 SKIP_BUNDLING=1 FAIL_ON_MISSING_BUNDLE=1 OTZARIA_DEFAULT_DATA_PROFILE=miniTest10\n",
+  "archive": false,
+  "build_success": false,
+  "compile_log": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/hq-stage2/simulator-build-for-testing.log",
+  "derived_data": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/DerivedData",
+  "distribution": false,
+  "observed_at": "2026-12-06T16:37:27.989042+00:00",
+  "original_compiler_capacity": {
+    "checkout_sha": "04ec272b5d80e7edd294b232560a0532311feaaf",
+    "compiler_or_ui_credit": false,
+    "elapsed_seconds": 15.011,
+    "free_bytes": 16621895680,
+    "observed_at": "2026-12-06T16:32:34.568961+00:00",
+    "phase_authorized": true,
+    "plan": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/hq-debug-app-e4c21e0a-05-capacity/0002.json",
+    "plan_sha256": "babbf5e56f05ff4c15e99847c2533fc77fcf14c57890e3cef236550092dafc98",
+    "recorded_plan_hashes": {
+      "0001.json": "434869e1e4d7967cf638cbcb06d0b1fb3595ffc7519f58b1e980f377e4668191",
+      "0002.json": "babbf5e56f05ff4c15e99847c2533fc77fcf14c57890e3cef236550092dafc98"
+    },
+    "required_bytes": 15032385536,
+    "status": "CAPACITY_PASS"
+  },
+  "runtime_acceptance": false,
+  "source": "04ec272b5d80e7edd294b232560a0532311feaaf",
+  "source_or_acceptance_gate_changed": false,
+  "source_packages": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/SourcePackages",
+  "status": "ORIGINAL_FULL_APP_BUILD_RUNNING_NOT_ACCEPTED"
+}

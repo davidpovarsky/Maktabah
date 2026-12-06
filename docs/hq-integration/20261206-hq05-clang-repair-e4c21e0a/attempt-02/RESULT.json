@@ -1,0 +1,155 @@
+{
+  "actual_generated_maps": {
+    "context_sha256": "ce06b5b994ac5169aa0ddd05847ef81de0010ce56ff900980009a842d297c626",
+    "generated_map_count": 4,
+    "maps": [
+      {
+        "header_declarations": 2,
+        "module": "CAtomic",
+        "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/SourcePackages/checkouts/swift-markdown/Sources/CAtomic/include/module.modulemap",
+        "sha256": "b7f9ce12a49ba51641eb1ec972d7943f1f73043633884b46ca3a5144d32aacdf",
+        "xcode_generated": false
+      },
+      {
+        "header_declarations": 20,
+        "module": "iosMath",
+        "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/SourcePackages/checkouts/iosMath/iosMath/module.modulemap",
+        "sha256": "9bd42a416181360b0759eb81dd6b262ae7bf317cfda2f9fbecca9eb5a0047551",
+        "xcode_generated": false
+      },
+      {
+        "header_declarations": 3,
+        "module": "CYaml",
+        "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/SourcePackages/checkouts/Yams/Sources/CYaml/include/module.modulemap",
+        "sha256": "6c25b6c3cf0c5529169400fb9d555e57ed3e9a91a73c41c8afea232fa8ced583",
+        "xcode_generated": false
+      },
+      {
+        "header_declarations": 4,
+        "module": "HanlinExpoWorklets",
+        "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/HanlinSDK/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/include/module.modulemap",
+        "sha256": "0b1cd3399a2aab468065710905628fdc237189e52fcb76bc402298a60f470c5d",
+        "xcode_generated": false
+      },
+      {
+        "header_declarations": 13,
+        "module": "HanlinExpoNativeAPICore",
+        "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/HanlinSDK/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include/module.modulemap",
+        "sha256": "e931085884adb534afc9c5b347be8cb97a28b34e62ef54ffc085388c0c45ee32",
+        "xcode_generated": false
+      },
+      {
+        "header_declarations": 1,
+        "module": "TreeSitter",
+        "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/DerivedData/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/TreeSitter.modulemap",
+        "sha256": "c60d0a32c5859c0721c5ff63c8cec9cffe862dafae097d11756b9601d5682d21",
+        "xcode_generated": true
+      },
+      {
+        "header_declarations": 1,
+        "module": "TreeSitterBash",
+        "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/DerivedData/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/TreeSitterBash.modulemap",
+        "sha256": "24b2ed83e992e035470fc29eb1b57a8a22350f8afd4acb6bf8943ff015412c64",
+        "xcode_generated": true
+      },
+      {
+        "header_declarations": 4,
+        "module": "CSystem",
+        "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/SourcePackages/checkouts/swift-system/Sources/CSystem/include/module.modulemap",
+        "sha256": "199a51e81abe77bb2f021ce784babbd80466b2107c778698bea1e5626b758cb9",
+        "xcode_generated": false
+      },
+      {
+        "header_declarations": 25,
+        "module": "cmark_gfm",
+        "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/SourcePackages/checkouts/swift-cmark/src/include/module.modulemap",
+        "sha256": "e25a87a8953740a62b1413544f8f465e09e919d85cf3e06aeda7d7a2b456652b",
+        "xcode_generated": false
+      },
+      {
+        "header_declarations": 2,
+        "module": "cmark_gfm_extensions",
+        "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/SourcePackages/checkouts/swift-cmark/extensions/include/module.modulemap",
+        "sha256": "2c1d19b86ce2d20b82a12b70713399e2332ee47c277f6e98831d9385516617b7",
+        "xcode_generated": false
+      },
+      {
+        "header_declarations": 2,
+        "module": "HanlinNodeBridge",
+        "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/HanlinSDK/AI_HLY/Downstream/RuntimeCore/Node/Native/module.modulemap",
+        "sha256": "f878c686cb989382864aae92d0a5fb7a05d960a1dc397d24543975730e0703ef",
+        "xcode_generated": false
+      },
+      {
+        "header_declarations": 5,
+        "module": "HanlinPythonBridge",
+        "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/HanlinSDK/AI_HLY/Downstream/RuntimeCore/Python/Native/module.modulemap",
+        "sha256": "26c03436ebbde22abd026a83320eab8f8e45e08dff98febaafb0987e867c7e96",
+        "xcode_generated": false
+      },
+      {
+        "header_declarations": 1,
+        "module": "IOSSystemStreamBridge",
+        "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/DerivedData/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/IOSSystemStreamBridge.modulemap",
+        "sha256": "14b768ed2f7c79fc7df318c58b2a7a3d76cfd39968abd7932b70b0fb3246a629",
+        "xcode_generated": true
+      },
+      {
+        "header_declarations": 2,
+        "module": "CQuickJS",
+        "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/DerivedData/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/CQuickJS.modulemap",
+        "sha256": "8652ae5ceb044a84a70bcf566955a924e4c8ebc4c0d879fb5610309f5be57d91",
+        "xcode_generated": true
+      },
+      {
+        "header_declarations": 8,
+        "module": "HanlinNativeScriptCoreSupport",
+        "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/HanlinSDK/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include/module.modulemap",
+        "sha256": "e901e084a8d88e9502d7877a0dbcb56404ecc360b28904f2ef5a31c1b0f597c5",
+        "xcode_generated": false
+      }
+    ],
+    "native_or_runtime_acceptance": false,
+    "object_root": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/DerivedData/Build/Intermediates.noindex",
+    "platform": "iphonesimulator",
+    "schema": "otzaria.application-clang-observation/1",
+    "single_implementation_verification_required": true,
+    "status": "ACTUAL_XCODE_MAPS_AND_ORIGINAL_DECLARATIONS_MATCH"
+  },
+  "finished": "2026-12-06T17:16:22.627949+00:00",
+  "modified_sources": {
+    "Scripts/CI/hq-original-editor-app-target.rb": "2f691b65c9850c95c2b726c43447a57ac748852bcfa157deea66494fc8723a48",
+    "Scripts/CI/hq-original-editor-distribution.py": "18fd17f97c9e9b8a60628a2431755299a45c79441e623834b364434b879f91fe",
+    "Scripts/CI/original_editor_device_signature.py": "0481db07c76fd2b0b46e1e1d0309a0ec2515817de99d22689e15f5a3a0df16c3",
+    "Scripts/CI/original_editor_host_clang_context.py": "a66b20c2083f5de31657c163a7c3b80281ead276c58793efd6fe565e2167ef44"
+  },
+  "scope": "SOURCE_DECLARATIONS_AND_FOCUSED_COMPILER_ONLY_NOT_APP_OR_RUNTIME_ACCEPTANCE",
+  "source_sha_before_edit": "acf71d49cfb783bc424b575a59bbcde4c1867ba1",
+  "status": "TARGETED_CONTROL_FAILURE",
+  "tests": [
+    {
+      "exit_code": 1,
+      "test": "test_original_editor_application_clang_context.py"
+    },
+    {
+      "exit_code": 2,
+      "test": "test_shared_host_product_scope.py"
+    },
+    {
+      "exit_code": 1,
+      "test": "test_original_editor_sdk_routes.py"
+    },
+    {
+      "exit_code": 0,
+      "test": "test_original_editor_device_signature.py"
+    },
+    {
+      "exit_code": 1,
+      "test": "test_original_editor_hosted_device_signature.py"
+    },
+    {
+      "exit_code": 0,
+      "test": "original-ruby-syntax"
+    }
+  ]
+}

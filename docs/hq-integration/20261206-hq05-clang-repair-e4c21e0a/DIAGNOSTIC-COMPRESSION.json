@@ -1,0 +1,13 @@
+{
+  "free_after_bytes": 7521468416,
+  "free_before_bytes": 7359496192,
+  "full_stream_readback_matched": true,
+  "gzip_bytes": 3476227,
+  "gzip_path": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-e4c21e0a-05/COMPILER-FAILURE-DIAGNOSTICS.json.gz",
+  "gzip_sha256": "9779316fbeb79d9189549b714f5ba5988b9c249114ea08c5791bf722180ddd40",
+  "operation": "Lossless compression of own newly derived repetitive diagnostic only",
+  "original_compiler_log_changed": false,
+  "uncompressed_bytes": 165513474,
+  "uncompressed_path": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-e4c21e0a-05/COMPILER-FAILURE-DIAGNOSTICS.json",
+  "uncompressed_sha256": "8c1c69ad67d7e1ef2dc83ef5dd58079993df630b14a63b66e7e2ac70cef1f51f"
+}

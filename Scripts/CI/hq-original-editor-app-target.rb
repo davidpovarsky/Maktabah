@@ -219,13 +219,34 @@ def configure_sdk_variant(config, plan, before, shared, suffix = '')
     raise 'Wrong original Clang module-map closure' unless maps.is_a?(Array) && (shared ? (1..128).include?(maps.length) : maps.length == 19) && maps.uniq == maps && maps.all? { |path| safe_path.call(path) && path.start_with?('Clang/') && path.end_with?('.modulemap') }
     raise 'Wrong original Clang header-root closure' unless headers.is_a?(Array) && (shared ? (1..256).include?(headers.length) : headers.length == 19) && headers.uniq == headers && headers.all? { |path| safe_path.call(path) && (path == 'Include' || path.start_with?('Clang/Packages/')) }
     import_root = root
+    generated_maps = []
     if plan.key?('host_clang_context')
       host = plan.fetch('host_clang_context')
       raise 'Unbound host Clang context' unless host.fetch('producer_identity') == context.fetch('producer_identity')
       raise 'Unresolved host Clang runtime collision' unless host.fetch('status') == 'HOST_CLANG_CONTEXT_COMPOSED' && host.fetch('runtime_collisions') == []
       maps, headers = host.fetch('module_maps'), host.fetch('header_search_paths')
-      raise 'Wrong host Clang module closure' unless maps.is_a?(Array) && maps.length == context.fetch('module_maps').length && maps.uniq == maps && maps.all? { |path| safe_path.call(path) && (path.start_with?('build/') || (shared && path.start_with?('Pods/Headers/Public/'))) && path.end_with?('.modulemap') }
-      raise 'Wrong host Clang header closure' unless headers.is_a?(Array) && headers.length == context.fetch('header_search_paths').length && headers.uniq == headers && headers.all? { |path| safe_path.call(path) && (path.start_with?('build/') || (shared && path.start_with?('Pods/Headers/Public/'))) }
+      application_maps, application_headers = [], []
+      if host.key?('application_shared_clang')
+        application = host.fetch('application_shared_clang')
+        rows = application.fetch('rows')
+        raise 'Unbound Application Clang ownership table' unless shared &&
+          application.fetch('schema') == 'otzaria.application-shared-clang/1' &&
+          application.fetch('map_count') == 32 && application.fetch('header_root_count') == 33 &&
+          application.fetch('actual_generated_map_observation_required') == true &&
+          application.fetch('existing_single_implementation_symbol_checks_required') == true &&
+          rows.is_a?(Array) && rows.length == 15
+        application_maps = rows.map { |row| row.fetch('host_map') }
+        application_headers = rows.map { |row| row.fetch('host_header_root') }
+        generated_maps = rows.select { |row| row.fetch('xcode_generated') }.map { |row| row.fetch('host_map') }
+        expected_generated = ['TreeSitter', 'TreeSitterBash', 'IOSSystemStreamBridge', 'CQuickJS'].map do |name|
+          '$(OBJROOT)/GeneratedModuleMaps-$(PLATFORM_NAME)/' + name + '.modulemap'
+        end
+        raise 'Unreviewed Xcode generated Application map' unless generated_maps == expected_generated &&
+          application_maps.uniq == application_maps && application_headers.uniq == application_headers &&
+          (application_maps - maps).empty? && (application_headers - headers).empty?
+      end
+      raise 'Wrong host Clang module closure' unless maps.is_a?(Array) && maps.length == context.fetch('module_maps').length && maps.uniq == maps && maps.all? { |path| generated_maps.include?(path) || (safe_path.call(path) && (path.start_with?('build/') || (shared && path.start_with?('Pods/Headers/Public/')) || (application_maps.include?(path) && path.start_with?('Vendor/HanlinSDK/'))) && path.end_with?('.modulemap')) }
+      raise 'Wrong host Clang header closure' unless headers.is_a?(Array) && headers.length == context.fetch('header_search_paths').length && headers.uniq == headers && headers.all? { |path| safe_path.call(path) && (path.start_with?('build/') || (shared && path.start_with?('Pods/Headers/Public/')) || (application_headers.include?(path) && path.start_with?('Vendor/HanlinSDK/'))) }
       import_root = '$(SRCROOT)'
     end
     search_paths.delete('HEADER_SEARCH_PATHS')
@@ -240,7 +261,10 @@ def configure_sdk_variant(config, plan, before, shared, suffix = '')
     old_swift_flags = ['$(inherited)'] if old_swift_flags.nil? || old_swift_flags == '$(inherited)'
     # Every module-map argument needs its own -Xcc; individual-token deduplication
     # would silently pass later arguments to the wrong compiler frontend.
-    settings['OTHER_SWIFT_FLAGS' + suffix] = old_swift_flags.dup + maps.flat_map { |path| ['-Xcc', '-fmodule-map-file=' + import_root + '/' + path] }
+    settings['OTHER_SWIFT_FLAGS' + suffix] = old_swift_flags.dup + maps.flat_map do |path|
+      canonical = generated_maps.include?(path) ? path : import_root + '/' + path
+      ['-Xcc', '-fmodule-map-file=' + canonical]
+    end
   end
   search_paths.each { |key, directory| append_variant_settings(settings, key, suffix, [root + directory]) }
   # A repeated -framework flag is semantically significant. Preserve the exact

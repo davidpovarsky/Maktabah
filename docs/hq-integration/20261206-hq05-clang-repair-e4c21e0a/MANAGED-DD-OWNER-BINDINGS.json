@@ -1,0 +1,164 @@
+{
+  "all_three_foreign_preserved": true,
+  "free_bytes": 2769813504,
+  "no_retirement_proposed": true,
+  "observed_utc": "2026-12-06T17:29:45.566292+00:00",
+  "rows": [
+    {
+      "actual_git": {
+        "branch": {
+          "exit_code": 0,
+          "value": "hanlin/workspace-share-owner-native-20261206-8c41bf36"
+        },
+        "dirty": {
+          "exit_code": 0,
+          "value": {
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "tracked_dirty_count": 0
+          }
+        },
+        "head": {
+          "exit_code": 0,
+          "value": "e751bc12644d8dcdf62c310ec9b0ec4b2df4fc69"
+        }
+      },
+      "classification": "FOREIGN_HANLIN_PROJECT_PRESERVE",
+      "cleanup_authorized_or_performed": false,
+      "current_command_path_matches": [],
+      "derived_stat": {
+        "device": 16777231,
+        "inode": 19224418,
+        "mode": 16832
+      },
+      "key": "90b41f2454038356325f696d",
+      "lease": {
+        "after_bytes": 17205628928,
+        "before_bytes": 18838679552,
+        "child_pid": 86459,
+        "derived": "/Users/m1/caches/managed/derived/90b41f2454038356325f696d",
+        "ephemeral": false,
+        "estimate_incremental_bytes": 3221225472,
+        "exit_code": 65,
+        "finished": "2026-12-06T15:51:30.304717+00:00",
+        "job_key": "90b41f2454038356325f696d",
+        "package_key": "2e21e6418ad6a40d0f02fba1",
+        "packages": "/Users/m1/caches/managed/packages/2e21e6418ad6a40d0f02fba1",
+        "pid": 85994,
+        "profile": "ios27-debug-p0-native-7d404929",
+        "project": "hanlin-ai",
+        "sources": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d",
+        "started": "2026-12-06T15:49:50.006652+00:00",
+        "state": "finished",
+        "workspace": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source",
+        "workspace_lock_key": "17b2758f1fa033b0e95cc583.workspace.lock"
+      },
+      "lease_path": "/Users/m1/.local/state/mac-storage/leases/90b41f2454038356325f696d.json",
+      "lease_sha256": "bde9259c59c0d989412ac602923c2c0cc2f16ed42fd6be3f2b625553499bc900",
+      "recursive_open_handle_audit_performed": false
+    },
+    {
+      "actual_git": {
+        "branch": {
+          "exit_code": 0,
+          "value": "hanlin/miniapps-mac2-release-20261206-8c41bf36"
+        },
+        "dirty": {
+          "exit_code": 0,
+          "value": {
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "tracked_dirty_count": 0
+          }
+        },
+        "head": {
+          "exit_code": 0,
+          "value": "00d65457f05be6bdf08fd94ecbf5440fd7bc5508"
+        }
+      },
+      "classification": "FOREIGN_HANLIN_PROJECT_PRESERVE",
+      "cleanup_authorized_or_performed": false,
+      "current_command_path_matches": [],
+      "derived_stat": {
+        "device": 16777231,
+        "inode": 23140357,
+        "mode": 16877
+      },
+      "key": "2161a5230c399ca602d47aa6",
+      "lease": {
+        "after_bytes": 9649233920,
+        "before_bytes": 22542163968,
+        "child_pid": 53137,
+        "derived": "/Users/m1/caches/managed/derived/2161a5230c399ca602d47aa6",
+        "ephemeral": false,
+        "estimate_incremental_bytes": 12884901888,
+        "exit_code": 0,
+        "finished": "2026-12-06T16:54:55.804290+00:00",
+        "job_key": "2161a5230c399ca602d47aa6",
+        "package_key": "12141d4ec001fff2f420eb88",
+        "packages": "/Users/m1/caches/managed/packages/12141d4ec001fff2f420eb88",
+        "pid": 53132,
+        "profile": "ios27.2-miniapps-native",
+        "project": "HanlinMiniApps",
+        "sources": "/Users/m1/caches/managed/sources/2161a5230c399ca602d47aa6",
+        "started": "2026-12-06T16:41:46.804876+00:00",
+        "state": "finished",
+        "workspace": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/source",
+        "workspace_lock_key": "4ea2051dd05c608a53531aca.workspace.lock"
+      },
+      "lease_path": "/Users/m1/.local/state/mac-storage/leases/2161a5230c399ca602d47aa6.json",
+      "lease_sha256": "6b765a77e4e4ab336502a91aa70ef29d3d502d165e14cf570bf7a6d57b94e7a3",
+      "recursive_open_handle_audit_performed": false
+    },
+    {
+      "actual_git": {
+        "branch": {
+          "exit_code": 0,
+          "value": "hanlin/integration-release-20261205-7d404929"
+        },
+        "dirty": {
+          "exit_code": 0,
+          "value": {
+            "sha256": "62f0b79897964b1febc4cd57e3d032dda823cb929a1b0bc39e22e4ffe470a31b",
+            "tracked_dirty_count": 3
+          }
+        },
+        "head": {
+          "exit_code": 0,
+          "value": "d02febb3d1321e33a8e4edab650698ae1928c906"
+        }
+      },
+      "classification": "FOREIGN_HANLIN_PROJECT_PRESERVE",
+      "cleanup_authorized_or_performed": false,
+      "current_command_path_matches": [],
+      "derived_stat": {
+        "device": 16777231,
+        "inode": 25142203,
+        "mode": 16877
+      },
+      "key": "e3550f5715301b02eaed04de",
+      "lease": {
+        "after_bytes": 6849753088,
+        "before_bytes": 7666397184,
+        "child_pid": 72141,
+        "derived": "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de",
+        "ephemeral": false,
+        "estimate_incremental_bytes": 3221225472,
+        "exit_code": 0,
+        "finished": "2026-12-06T17:19:28.443194+00:00",
+        "job_key": "e3550f5715301b02eaed04de",
+        "package_key": "d01f5ec1f95b0485c973c839",
+        "packages": "/Users/m1/caches/managed/packages/d01f5ec1f95b0485c973c839",
+        "pid": 72139,
+        "profile": "hanlin-integrated-ios27",
+        "project": "HanlinAI",
+        "sources": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de",
+        "started": "2026-12-06T17:12:06.735897+00:00",
+        "state": "finished",
+        "workspace": "/Users/m1/builds/hanlin-integration-release-7d404929/source",
+        "workspace_lock_key": "288acbbea94b2ee2a3e6bd71.workspace.lock"
+      },
+      "lease_path": "/Users/m1/.local/state/mac-storage/leases/e3550f5715301b02eaed04de.json",
+      "lease_sha256": "b075d806e9493e7b2ee56ca5662e43f1786248c265dacabdc1d20758a7ae50ce",
+      "recursive_open_handle_audit_performed": false
+    }
+  ]
+}
