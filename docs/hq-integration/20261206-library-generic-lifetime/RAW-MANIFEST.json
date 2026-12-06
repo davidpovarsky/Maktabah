@@ -1,0 +1,570 @@
+{
+  "path": "RAW.tar.gz",
+  "bytes": 1210688,
+  "sha256": "966a17b9671b9370833e0cc7869a47072bbd196c141fc5938f6d6000eb4fb6de",
+  "members": 112,
+  "exactReadback": true,
+  "files": [
+    {
+      "name": "preparation/ADMISSION.json",
+      "bytes": 1899,
+      "sha256": "9218c80d1ac3e399b84cff4d313fd9ab1845c16a91d941705157028585d066a6"
+    },
+    {
+      "name": "preparation/CLOSED-LEASE.json",
+      "bytes": 880,
+      "sha256": "1590925dee9837334cb9c87218b1e52c74e0c8c3ff4f973a22c56eb83e4da4fc"
+    },
+    {
+      "name": "preparation/COMMANDS.json",
+      "bytes": 1407,
+      "sha256": "50ff69e0cf5dbff2d525f7edebc6e31a127c713eeb1ea24a8305f73819a91c04"
+    },
+    {
+      "name": "preparation/RESULT.json",
+      "bytes": 4056,
+      "sha256": "8038a159ddcef5a8fef2f2abcfd5b35d37c648a44993f5bc2469f91c2a5a57f7"
+    },
+    {
+      "name": "preparation/checkout.stderr",
+      "bytes": 77,
+      "sha256": "bc9687d5a73c369c8fca2cc64cf004ff21e3963e02ffa89f7681a45a7385b081"
+    },
+    {
+      "name": "preparation/checkout.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/fetch.stderr",
+      "bytes": 123,
+      "sha256": "4b00e228d35d8800e674b1f47ed9c12c97c61521978ee155bc49a38be83fd958"
+    },
+    {
+      "name": "preparation/fetch.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/filter.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/filter.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/head.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/head.stdout",
+      "bytes": 41,
+      "sha256": "d073de39c3adede3d7aad9e075a63b7c016e597aa3d8b3d6fc23329a505a4b3d"
+    },
+    {
+      "name": "preparation/init.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/init.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/origin.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/origin.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/promisor.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/promisor.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/sparse-init.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/sparse-init.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/sparse-set.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/sparse-set.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/status.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/status.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/supervisor.py",
+      "bytes": 4706,
+      "sha256": "cc13c81e52b9e779865950ec19bf15fcb44a3f123a0d6febe4236887267ae369"
+    },
+    {
+      "name": "baseline01/COMMAND.json",
+      "bytes": 794,
+      "sha256": "45fe75fdfe631a43b21bc141a0a1f728a44bc87d282c62328afef65b5d8eaebd"
+    },
+    {
+      "name": "baseline01/INPUTS.json",
+      "bytes": 8190,
+      "sha256": "2336995dfc83c8697b6b53de546a2e76a79ce51f8fe13f7d9483a6960453a344"
+    },
+    {
+      "name": "baseline01/compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "baseline01/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "baseline01/controls",
+      "bytes": 1273304,
+      "sha256": "8d7d2cfa7385998949d44b006b4973b57578a90f47c4435803a4c37de5f70f6b"
+    },
+    {
+      "name": "baseline01/original-inputs/BackendCoordinator.swift",
+      "bytes": 39930,
+      "sha256": "1edb32c791991cf8756a16bbc2876f01a96e6aa680bbef3d09d04bf3c4065250"
+    },
+    {
+      "name": "baseline01/original-inputs/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "name": "baseline01/original-inputs/LibraryDataManager.swift",
+      "bytes": 47964,
+      "sha256": "047687d9a927aa96307ad11ffaa79c461fc2567c35ff0525e69a160377639ef0"
+    },
+    {
+      "name": "baseline01/original-inputs/LibraryViewModel.swift",
+      "bytes": 11914,
+      "sha256": "70a31e00e7d9b6a37fb6fd64ed58f6588d4d4eed04834f9b465b06593e937560"
+    },
+    {
+      "name": "baseline01/original-inputs/MaktabahBackendAdapter.swift",
+      "bytes": 15008,
+      "sha256": "a28657a242218da814f5a1825f2c8ae60405ff088836fd4baefc380e0b095052"
+    },
+    {
+      "name": "baseline01/original-inputs/ObserversLibrary.swift",
+      "bytes": 3614,
+      "sha256": "ae79ca191e498df036717dc318b1dc62a168c9edc1abac78957d75446dc60b2c"
+    },
+    {
+      "name": "baseline01/sources/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "name": "baseline01/sources/LibraryGenericLifetimeControls.swift",
+      "bytes": 11761,
+      "sha256": "84f9d2c0e75225fdd08bf06fe73e2a5177c17affa78c60b18bb745e89031cbcd"
+    },
+    {
+      "name": "baseline01/sources/OriginalLibraryGenericLifetime.swift",
+      "bytes": 21769,
+      "sha256": "d2230eae501fbcfbbafdde1995f8b1108863a9d411189a7677407cd79129eeb5"
+    },
+    {
+      "name": "baseline01/swift-version.txt",
+      "bytes": 128,
+      "sha256": "1b207d5b85484205225f907ee34c5c63fcf5ba15260fad7ceb129191841e9908"
+    },
+    {
+      "name": "baseline01-supervisor/ADMISSION.json",
+      "bytes": 762,
+      "sha256": "0693d70e8bc600d6ac5926df96c9879938a15932e1450654737421c19d3868af"
+    },
+    {
+      "name": "baseline01-supervisor/CLOSED-LEASE.json",
+      "bytes": 902,
+      "sha256": "b75dbc7bc30926913e249a42fcd5a71d9f91495e7c328487a0e5068b60f868a8"
+    },
+    {
+      "name": "baseline01-supervisor/COMMAND.json",
+      "bytes": 580,
+      "sha256": "7fe5a10bcc665c1cb8257edf10de0726eee054ff987ada4b6ec3e1bd3ee59c5e"
+    },
+    {
+      "name": "baseline01-supervisor/RESULT.json",
+      "bytes": 254,
+      "sha256": "e9cd50fe1b61efc88ba0ef7a16ff340ca9de2494729c4e88824b17bf5bc3a823"
+    },
+    {
+      "name": "baseline01-supervisor/TEST-PREPARATION-STATUS.txt",
+      "bytes": 165,
+      "sha256": "29d28a72e1c79356b7e98c466a195f1a9042c70f18c0886d37050d86d0d28e90"
+    },
+    {
+      "name": "baseline01-supervisor/stderr",
+      "bytes": 1683,
+      "sha256": "b9790c7489c8ef7c006e99f9595757ccd2819f76c46b1a98b077dcd900e41125"
+    },
+    {
+      "name": "baseline01-supervisor/stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "baseline01-supervisor/supervisor.py",
+      "bytes": 37110,
+      "sha256": "ca7e589658621dc96888034b943103a78281bfda830b7798d1cb2fbc4e637e72"
+    },
+    {
+      "name": "baseline02/COMMAND.json",
+      "bytes": 794,
+      "sha256": "72093c89b54ef89e4af03a831ba65d899b5f8501949ccbc5483c6543b7b8c296"
+    },
+    {
+      "name": "baseline02/INPUTS.json",
+      "bytes": 8855,
+      "sha256": "fdb0ef584f74093ff8ca128e02f344be371f52e14eef08e2383fae4850caa41c"
+    },
+    {
+      "name": "baseline02/RESULT.json",
+      "bytes": 21546,
+      "sha256": "f0b26b585221ab965785d7952aa9419021e594afb5446625678349cdb18e18d1"
+    },
+    {
+      "name": "baseline02/compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "baseline02/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "baseline02/controls",
+      "bytes": 1277544,
+      "sha256": "384b533010fc4adc7832fa9f4141b62cacebc01127bc7c75c9448fe197180d98"
+    },
+    {
+      "name": "baseline02/driver.py",
+      "bytes": 11600,
+      "sha256": "b9e07825f6f6eaf3713ddefd330e0357866af0b1334e6d4910c3748a14c4feb4"
+    },
+    {
+      "name": "baseline02/original-inputs/BackendCoordinator.swift",
+      "bytes": 39930,
+      "sha256": "1edb32c791991cf8756a16bbc2876f01a96e6aa680bbef3d09d04bf3c4065250"
+    },
+    {
+      "name": "baseline02/original-inputs/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "name": "baseline02/original-inputs/LibraryDataManager.swift",
+      "bytes": 47964,
+      "sha256": "047687d9a927aa96307ad11ffaa79c461fc2567c35ff0525e69a160377639ef0"
+    },
+    {
+      "name": "baseline02/original-inputs/LibraryViewModel.swift",
+      "bytes": 11914,
+      "sha256": "70a31e00e7d9b6a37fb6fd64ed58f6588d4d4eed04834f9b465b06593e937560"
+    },
+    {
+      "name": "baseline02/original-inputs/MaktabahBackendAdapter.swift",
+      "bytes": 15008,
+      "sha256": "a28657a242218da814f5a1825f2c8ae60405ff088836fd4baefc380e0b095052"
+    },
+    {
+      "name": "baseline02/original-inputs/ObserversLibrary.swift",
+      "bytes": 3614,
+      "sha256": "ae79ca191e498df036717dc318b1dc62a168c9edc1abac78957d75446dc60b2c"
+    },
+    {
+      "name": "baseline02/run.stderr",
+      "bytes": 743,
+      "sha256": "25710bdcfdbeceda1c4e82b45079474f2a7c872e27940cf2c2a756d3eeeced78"
+    },
+    {
+      "name": "baseline02/run.stdout",
+      "bytes": 11523,
+      "sha256": "a8296adc5c263bcba1c59cff2b1c54cf94c26ecaffb0edbd778d6d821e852b38"
+    },
+    {
+      "name": "baseline02/sources/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "name": "baseline02/sources/LibraryGenericLifetimeControls.swift",
+      "bytes": 11859,
+      "sha256": "3ed5565b3f3034ab4ae3207c6ed17d2170cc0ddd180826bec62e4ce368d9425f"
+    },
+    {
+      "name": "baseline02/sources/OriginalLibraryGenericLifetime.swift",
+      "bytes": 21909,
+      "sha256": "41eb0937dea51e15fcb22b260deb9960aa16e78ff77541dbeaac345e22b98cde"
+    },
+    {
+      "name": "baseline02/swift-version.txt",
+      "bytes": 128,
+      "sha256": "1b207d5b85484205225f907ee34c5c63fcf5ba15260fad7ceb129191841e9908"
+    },
+    {
+      "name": "baseline02-supervisor/ADMISSION.json",
+      "bytes": 762,
+      "sha256": "80d714e359012ae910d56aa089843fc328c5ff71136fab433d0fa696a9a9269d"
+    },
+    {
+      "name": "baseline02-supervisor/CLOSED-LEASE.json",
+      "bytes": 902,
+      "sha256": "dfcc4d642da2ad10fc48f14f8f3437f86e201165563fb8018eba3cdab979a029"
+    },
+    {
+      "name": "baseline02-supervisor/COMMAND.json",
+      "bytes": 580,
+      "sha256": "041664588114821bb2bf663bf795a2b3b2d575fbedb9956ebc90071c27f43cb4"
+    },
+    {
+      "name": "baseline02-supervisor/RESULT.json",
+      "bytes": 23503,
+      "sha256": "c8ea97803f460c7742a6fe795ef9d2ae8572ce19454e890ceeb88922415303bd"
+    },
+    {
+      "name": "baseline02-supervisor/TEST-PREPARATION-STATUS.txt",
+      "bytes": 165,
+      "sha256": "29d28a72e1c79356b7e98c466a195f1a9042c70f18c0886d37050d86d0d28e90"
+    },
+    {
+      "name": "baseline02-supervisor/fixture-before/LibraryGenericLifetimeControls.swift",
+      "bytes": 11761,
+      "sha256": "84f9d2c0e75225fdd08bf06fe73e2a5177c17affa78c60b18bb745e89031cbcd"
+    },
+    {
+      "name": "baseline02-supervisor/fixture-before/LibraryGenericLifetimeFixtures.swift",
+      "bytes": 8949,
+      "sha256": "96721857811c680351d0625fcf8fdd05406c99fc003715cd30c776bfd4051ac8"
+    },
+    {
+      "name": "baseline02-supervisor/fixture-before/LibraryGenericLifetimeTests.py",
+      "bytes": 10067,
+      "sha256": "069c627e53cf52657d2609d0493b4f9fc5f85c5e7142d456554f29398b46b1fb"
+    },
+    {
+      "name": "baseline02-supervisor/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "baseline02-supervisor/stdout",
+      "bytes": 108,
+      "sha256": "244ad2d550caabe095eeed2765c21a770f11cbe2e328b7bdc8152f9e4f122e96"
+    },
+    {
+      "name": "baseline02-supervisor/supervisor.py",
+      "bytes": 39140,
+      "sha256": "f8520d0a124eb9af09f9eb5a151444e0a6750adf8985f474af6e8754668d564d"
+    },
+    {
+      "name": "candidate01/COMMAND.json",
+      "bytes": 798,
+      "sha256": "68e9bdc56cd95d9951e6d125f37c77c29d6397e1a5fed0bf0eb56bc4d9922154"
+    },
+    {
+      "name": "candidate01/INPUTS.json",
+      "bytes": 8856,
+      "sha256": "69b0fe9424a622f1e84069db54e06df67293b7f532ea1afa476e2cf8911a0fe7"
+    },
+    {
+      "name": "candidate01/RESULT.json",
+      "bytes": 24413,
+      "sha256": "d13e3c25eb2d1639110ad4955d7ad1d48588b8b69d2d616ab91f588cb7e51bc1"
+    },
+    {
+      "name": "candidate01/compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "candidate01/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "candidate01/controls",
+      "bytes": 1277544,
+      "sha256": "92aba8fb27310062040e07e5a87ff2c6a63c05e05400ccdcc021e96290c43743"
+    },
+    {
+      "name": "candidate01/driver.py",
+      "bytes": 11600,
+      "sha256": "b9e07825f6f6eaf3713ddefd330e0357866af0b1334e6d4910c3748a14c4feb4"
+    },
+    {
+      "name": "candidate01/original-inputs/BackendCoordinator.swift",
+      "bytes": 39930,
+      "sha256": "1edb32c791991cf8756a16bbc2876f01a96e6aa680bbef3d09d04bf3c4065250"
+    },
+    {
+      "name": "candidate01/original-inputs/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "name": "candidate01/original-inputs/LibraryDataManager.swift",
+      "bytes": 48042,
+      "sha256": "9881fd3c009e728259f88fa0f841ac24748f9592a197daafaa809fe61d9975b4"
+    },
+    {
+      "name": "candidate01/original-inputs/LibraryViewModel.swift",
+      "bytes": 11914,
+      "sha256": "70a31e00e7d9b6a37fb6fd64ed58f6588d4d4eed04834f9b465b06593e937560"
+    },
+    {
+      "name": "candidate01/original-inputs/MaktabahBackendAdapter.swift",
+      "bytes": 15008,
+      "sha256": "a28657a242218da814f5a1825f2c8ae60405ff088836fd4baefc380e0b095052"
+    },
+    {
+      "name": "candidate01/original-inputs/ObserversLibrary.swift",
+      "bytes": 3614,
+      "sha256": "ae79ca191e498df036717dc318b1dc62a168c9edc1abac78957d75446dc60b2c"
+    },
+    {
+      "name": "candidate01/run.stderr",
+      "bytes": 743,
+      "sha256": "25710bdcfdbeceda1c4e82b45079474f2a7c872e27940cf2c2a756d3eeeced78"
+    },
+    {
+      "name": "candidate01/run.stdout",
+      "bytes": 12435,
+      "sha256": "e7c42d10b1e78eefb79f46cdf76add627522714d21469bb905087666c580bf49"
+    },
+    {
+      "name": "candidate01/sources/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "name": "candidate01/sources/LibraryGenericLifetimeControls.swift",
+      "bytes": 11859,
+      "sha256": "3ed5565b3f3034ab4ae3207c6ed17d2170cc0ddd180826bec62e4ce368d9425f"
+    },
+    {
+      "name": "candidate01/sources/OriginalLibraryGenericLifetime.swift",
+      "bytes": 21987,
+      "sha256": "d99bef3ae35a5efaf0a420c156746ff6fb194c6e2479d0446eab7b0b2d33d192"
+    },
+    {
+      "name": "candidate01/swift-version.txt",
+      "bytes": 128,
+      "sha256": "1b207d5b85484205225f907ee34c5c63fcf5ba15260fad7ceb129191841e9908"
+    },
+    {
+      "name": "candidate01-supervisor/ADMISSION.json",
+      "bytes": 763,
+      "sha256": "e87e7f46e65ff5b8b37bdc043291f4f824e5287542960a626bc539f49b201344"
+    },
+    {
+      "name": "candidate01-supervisor/CLOSED-LEASE.json",
+      "bytes": 904,
+      "sha256": "0b1d45e18704269d308c5b7ba3b5072815eb7e5b30ac707867715f75214010d5"
+    },
+    {
+      "name": "candidate01-supervisor/COMMAND.json",
+      "bytes": 581,
+      "sha256": "c649d027f80f4ecb44429b3f62f17b5e557327f1bb90f5481b0ee5e9e0f7dcf8"
+    },
+    {
+      "name": "candidate01-supervisor/RESULT.json",
+      "bytes": 26688,
+      "sha256": "cb2c14551527d44394985f51bb21f7123eb916cbcd14efa074e5f50532ed36ba"
+    },
+    {
+      "name": "candidate01-supervisor/TEST-PREPARATION-STATUS.txt",
+      "bytes": 226,
+      "sha256": "55a6c2e81d1a7b324829e33c80981deeb3943c8566527cc0f7db10ed9e09afd0"
+    },
+    {
+      "name": "candidate01-supervisor/product-before.swift",
+      "bytes": 47964,
+      "sha256": "047687d9a927aa96307ad11ffaa79c461fc2567c35ff0525e69a160377639ef0"
+    },
+    {
+      "name": "candidate01-supervisor/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "candidate01-supervisor/stdout",
+      "bytes": 109,
+      "sha256": "918a167f63276838887a61151380fa643a63c6b4181b0f1733aed1423584315e"
+    },
+    {
+      "name": "candidate01-supervisor/supervisor.py",
+      "bytes": 42918,
+      "sha256": "5055a6f1ae0e51fb641b8b28f14d2190e4d47a2dcc23d479aa30e4c2db0ae58f"
+    },
+    {
+      "name": "test-source/LibraryGenericLifetimeFixtures.swift",
+      "bytes": 9037,
+      "sha256": "ae951d96df336fc7ca551b1227ed608dddcf692214aeb4fd823b7d809850fffb"
+    },
+    {
+      "name": "test-source/LibraryGenericLifetimeControls.swift",
+      "bytes": 11859,
+      "sha256": "3ed5565b3f3034ab4ae3207c6ed17d2170cc0ddd180826bec62e4ce368d9425f"
+    },
+    {
+      "name": "test-source/LibraryGenericLifetimeTests.py",
+      "bytes": 11600,
+      "sha256": "b9e07825f6f6eaf3713ddefd330e0357866af0b1334e6d4910c3748a14c4feb4"
+    },
+    {
+      "name": "candidate-source-delta/PRODUCT-INVERSE.json",
+      "bytes": 504,
+      "sha256": "7a915156e558c57b17d645c54dcf24e93cd3af2244381ca2b754da1fd615fe80"
+    },
+    {
+      "name": "candidate-source-delta/PRODUCT.patch.gz",
+      "bytes": 559,
+      "sha256": "c4715615bc071d63f2751099e3f00a640f804dd8c2d998fea81dfbe3662136f5"
+    },
+    {
+      "name": "candidate-source-delta/PRODUCT-PATCH-ENCODING.json",
+      "bytes": 262,
+      "sha256": "3881cfda98e9fac850f39f1bee94566031867cc7e5415d0b05f149b34188c6e5"
+    }
+  ],
+  "excluded": "Owned module-cache and publication command receipts remain pinned on Mac; all qualification sources, binaries and receipts are included"
+}

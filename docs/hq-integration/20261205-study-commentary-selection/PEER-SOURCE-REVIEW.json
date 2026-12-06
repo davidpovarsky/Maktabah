@@ -1,0 +1,15 @@
+{
+  "status": "SOURCE_REVIEW_CLEAR",
+  "reviewer": "core_search",
+  "product_sha256": "ae078d4c989e7c474167f5a3ca343884a1c305fa92670fbf43ec271a6a03aebe",
+  "base": "483885b1b40b3df03bec6737dc675bf810025520",
+  "findings": [
+    "Host selected groups equals original model.selectedGroupIDs(preferences), without slicing",
+    "Controller key binds original locator/content/mode/exact bytes/backend generation/edition/tokens/readiness",
+    "isCurrent also checks exact source bytes",
+    "Capture and four guards run synchronously before unchanged original setter",
+    "Getter, left/right/all behavior and scroll logic preserved"
+  ],
+  "tests_run_by_reviewer": 0,
+  "native_credit_added": false
+}

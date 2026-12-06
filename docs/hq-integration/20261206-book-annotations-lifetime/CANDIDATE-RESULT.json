@@ -1,0 +1,309 @@
+{
+  "source_head": "b87628ddbfacf89e2efa38df3621a5105b460e39",
+  "source_ref": null,
+  "product_path": "Source/Features/Reader/ViewModel/BookAnnotationsViewModel.swift",
+  "product_sha256": "2f3656998359feea728c7fc6085df4d56d1874349c2cea2ada234b938865d40a",
+  "original_inputs": [
+    {
+      "path": "Source/Features/Reader/ViewModel/BookAnnotationsViewModel.swift",
+      "bytes": 3841,
+      "sha256": "2f3656998359feea728c7fc6085df4d56d1874349c2cea2ada234b938865d40a"
+    },
+    {
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorModels.swift",
+      "bytes": 9791,
+      "sha256": "a23f2cacc1607ee8ffb7e76e6eab547536b3bd834d1bbbd4d4c7de871028a521"
+    },
+    {
+      "path": "Source/Features/Annotations/Database/AnnotationRepository.swift",
+      "bytes": 48666,
+      "sha256": "b742fb2ed7efae06fdc62c4e2a75ad7a0cca89f1c1f412bc369ec6f9b64a1d54"
+    }
+  ],
+  "fixture_sha256": "60c6bd4a48a51b994dd5adb57bf03233d83cb99768ac987fb87485d2806cab8d",
+  "driver_sha256": "89215873bc0a57da6a2dfc00241eee02776455e1d56f14e0c1055a770169a712",
+  "original_fragments": {
+    "captureLocalEditorConnection": "89d6ece3414542e5f55cb7a4dd2e00286bb05a9d94a61ac7ba30c0b53155c096",
+    "AnnotationLocalEditorLifetime": "cb9eaf0301e8cc5e08d499351a5da317d1d4db21dd0e94af401b151ea43c44a0",
+    "AnnotationLocalEditorConnection": "675144aab71403fc5f2c701acc6b93f1e7fbbadbc24ba583de4445e4d657f6d9"
+  },
+  "controlled_boundaries": "Annotation data, Store/tree reads, and SQLite installation; complete original list class, lifetime and capture method compiled verbatim.",
+  "claims": {
+    "sqlite": false,
+    "editor_sdk": false,
+    "app_ui": false
+  },
+  "started": "2026-12-06T03:43:48.934191+00:00",
+  "compile_exit": 0,
+  "cases": [
+    {
+      "assertions": 6,
+      "case": "current-store",
+      "failures": [],
+      "fixture_error": "",
+      "status": "PASS",
+      "store_reads": 1,
+      "tree_reads": 0,
+      "exit_code": 0
+    },
+    {
+      "assertions": 4,
+      "case": "current-empty",
+      "failures": [],
+      "fixture_error": "",
+      "status": "PASS",
+      "store_reads": 1,
+      "tree_reads": 0,
+      "exit_code": 0
+    },
+    {
+      "assertions": 4,
+      "case": "tree-route",
+      "failures": [],
+      "fixture_error": "",
+      "status": "PASS",
+      "store_reads": 0,
+      "tree_reads": 1,
+      "exit_code": 0
+    },
+    {
+      "assertions": 4,
+      "case": "tree-miss-fallback",
+      "failures": [],
+      "fixture_error": "",
+      "status": "PASS",
+      "store_reads": 1,
+      "tree_reads": 1,
+      "exit_code": 0
+    },
+    {
+      "assertions": 6,
+      "case": "reverse-same",
+      "failures": [],
+      "fixture_error": "",
+      "status": "PASS",
+      "store_reads": 2,
+      "tree_reads": 0,
+      "exit_code": 0
+    },
+    {
+      "assertions": 6,
+      "case": "reverse-empty-new",
+      "failures": [],
+      "fixture_error": "",
+      "status": "PASS",
+      "store_reads": 2,
+      "tree_reads": 0,
+      "exit_code": 0
+    },
+    {
+      "assertions": 6,
+      "case": "reverse-empty-old",
+      "failures": [],
+      "fixture_error": "",
+      "status": "PASS",
+      "store_reads": 2,
+      "tree_reads": 0,
+      "exit_code": 0
+    },
+    {
+      "assertions": 6,
+      "case": "reverse-tree",
+      "failures": [],
+      "fixture_error": "",
+      "status": "PASS",
+      "store_reads": 0,
+      "tree_reads": 2,
+      "exit_code": 0
+    },
+    {
+      "assertions": 6,
+      "case": "reverse-different",
+      "failures": [],
+      "fixture_error": "",
+      "status": "PASS",
+      "store_reads": 2,
+      "tree_reads": 0,
+      "exit_code": 0
+    },
+    {
+      "assertions": 5,
+      "case": "cancel-before-entry",
+      "failures": [],
+      "fixture_error": "",
+      "status": "PASS",
+      "store_reads": 0,
+      "tree_reads": 0,
+      "exit_code": 0
+    },
+    {
+      "assertions": 4,
+      "case": "cancel-during",
+      "failures": [],
+      "fixture_error": "",
+      "status": "PASS",
+      "store_reads": 1,
+      "tree_reads": 0,
+      "exit_code": 0
+    },
+    {
+      "assertions": 3,
+      "case": "cancel-current-refresh-preserves",
+      "failures": [],
+      "fixture_error": "",
+      "status": "PASS",
+      "store_reads": 1,
+      "tree_reads": 0,
+      "exit_code": 0
+    },
+    {
+      "assertions": 3,
+      "case": "cancelled-new-does-not-revive-old",
+      "failures": [],
+      "fixture_error": "",
+      "status": "PASS",
+      "store_reads": 2,
+      "tree_reads": 0,
+      "exit_code": 0
+    },
+    {
+      "assertions": 4,
+      "case": "cancelled-entry-does-not-retire-live",
+      "failures": [],
+      "fixture_error": "",
+      "status": "PASS",
+      "store_reads": 1,
+      "tree_reads": 0,
+      "exit_code": 0
+    },
+    {
+      "assertions": 4,
+      "case": "book-change",
+      "failures": [],
+      "fixture_error": "",
+      "status": "PASS",
+      "store_reads": 1,
+      "tree_reads": 0,
+      "exit_code": 0
+    },
+    {
+      "assertions": 4,
+      "case": "book-aba",
+      "failures": [],
+      "fixture_error": "",
+      "status": "PASS",
+      "store_reads": 1,
+      "tree_reads": 0,
+      "exit_code": 0
+    },
+    {
+      "assertions": 4,
+      "case": "book-change-clears-old",
+      "failures": [],
+      "fixture_error": "",
+      "status": "PASS",
+      "store_reads": 1,
+      "tree_reads": 0,
+      "exit_code": 0
+    },
+    {
+      "assertions": 3,
+      "case": "same-book-assignment-preserves",
+      "failures": [],
+      "fixture_error": "",
+      "status": "PASS",
+      "store_reads": 1,
+      "tree_reads": 0,
+      "exit_code": 0
+    },
+    {
+      "assertions": 3,
+      "case": "owner-replaced",
+      "failures": [],
+      "fixture_error": "",
+      "status": "PASS",
+      "store_reads": 1,
+      "tree_reads": 0,
+      "exit_code": 0
+    },
+    {
+      "assertions": 3,
+      "case": "owner-retired",
+      "failures": [],
+      "fixture_error": "",
+      "status": "PASS",
+      "store_reads": 1,
+      "tree_reads": 0,
+      "exit_code": 0
+    },
+    {
+      "assertions": 3,
+      "case": "owner-disconnected",
+      "failures": [],
+      "fixture_error": "",
+      "status": "PASS",
+      "store_reads": 1,
+      "tree_reads": 0,
+      "exit_code": 0
+    },
+    {
+      "assertions": 3,
+      "case": "owner-same-path-reopened",
+      "failures": [],
+      "fixture_error": "",
+      "status": "PASS",
+      "store_reads": 1,
+      "tree_reads": 0,
+      "exit_code": 0
+    },
+    {
+      "assertions": 4,
+      "case": "disconnected-cached-tree",
+      "failures": [],
+      "fixture_error": "",
+      "status": "PASS",
+      "store_reads": 0,
+      "tree_reads": 0,
+      "exit_code": 0
+    },
+    {
+      "assertions": 3,
+      "case": "owner-new-current",
+      "failures": [],
+      "fixture_error": "",
+      "status": "PASS",
+      "store_reads": 1,
+      "tree_reads": 0,
+      "exit_code": 0
+    },
+    {
+      "assertions": 5,
+      "case": "filter-current-query",
+      "failures": [],
+      "fixture_error": "",
+      "status": "PASS",
+      "store_reads": 1,
+      "tree_reads": 0,
+      "exit_code": 0
+    },
+    {
+      "assertions": 4,
+      "case": "event-reload",
+      "failures": [],
+      "fixture_error": "",
+      "status": "PASS",
+      "store_reads": 1,
+      "tree_reads": 0,
+      "exit_code": 0
+    }
+  ],
+  "binary_sha256": "c7f4fcd4ec899525fe53541854b69286136862db31f72e2cb6c26dfd39cc0a59",
+  "passed": 26,
+  "fixture_errors": 0,
+  "assertions": 110,
+  "failed": 0,
+  "status": "PASS",
+  "finished": "2026-12-06T03:43:54.152849+00:00",
+  "elapsed_seconds": 5.218527499993797,
+  "tests_run": 26
+}

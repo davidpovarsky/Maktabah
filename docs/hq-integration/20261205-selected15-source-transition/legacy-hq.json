@@ -1,0 +1,24 @@
+{
+  "source": "049c1088600f2a57e7cb40e54e3e9abe4a03fdcf",
+  "command": [
+    "/opt/homebrew/bin/python3.12",
+    "Scripts/CI/test-hq-hanlin-application-profile.py",
+    "HQApplicationProfile.test_managed_application_uses_original_verify_only_for_both_checks",
+    "HQApplicationProfile.test_prepared_reuse_and_final_checks_have_distinct_original_cli_outputs",
+    "HQApplicationProfile.test_absent_or_unmanaged_installation_refuses_without_external_command",
+    "HQApplicationProfile.test_contract_only_receipt_is_not_installed_acceptance",
+    "HQApplicationProfile.test_truncated_or_wrong_profile_receipts_are_rejected",
+    "HQApplicationProfile.test_returned_proof_must_equal_original_marker",
+    "HQApplicationProfile.test_original_installation_receipt_bytes_must_match",
+    "HQApplicationProfile.test_changed_after_inventory_does_not_replace_before_proof",
+    "HQApplicationProfile.test_legacy_prepared_proof_cannot_be_promoted_to_application",
+    "HQApplicationProfile.test_unknown_mode_or_wrong_pin_refuses_before_external_command",
+    "HQApplicationProfile.test_legacy_default_and_explicit_packages_keep_original_arguments_and_proof",
+    "HQApplicationProfile.test_original_command_failure_never_publishes_source_proof"
+  ],
+  "exit": 0,
+  "duration_seconds": 3.594,
+  "log_sha256": "d713cc725a8329a6c306d9dc7d8b4d50493b222961c987c0bf54159b58ee6cfd",
+  "after_status": "",
+  "scope": "Original focused legacy format/receipt controls; positive installations remain labelled doubles, no native acceptance"
+}

@@ -32,13 +32,19 @@ struct LibraryStudyCommentaryPane: View {
         model.displayedBlocks(groups: groupIDs)
     }
     private var selection: Binding<String> {
-        Binding(get: {
+        let sourceKey = model.requestKey
+        return Binding(get: {
             switch side {
             case .right: return rightGroup ?? ""
             case .left, .all:
                 return preferences.leftGroupID.flatMap { selectedGroups.contains($0) ? $0 : nil } ?? ""
             }
         }, set: { value in
+            // A menu callback belongs to the source and choices that presented it.
+            guard model.requestKey == sourceKey,
+                  model.isCurrent(reader),
+                  model.selectedGroupIDs(preferences) == selectedGroups,
+                  value.isEmpty || selectedGroups.contains(value) else { return }
             var next = preferences
             switch side {
             case .right: next.rightGroupID = value.isEmpty ? nil : value

@@ -1,0 +1,31 @@
+{
+  "buildInfo" : {
+    "adapterVersion" : "0.1.0",
+    "defaultGenerationOrder" : 5,
+    "engineVersion" : "0.1.0",
+    "indexSchemaVersion" : 4,
+    "resourceHashes" : {
+      "Vendor\/OtzariaSearchEngine\/Resources\/Acronyms.json" : "cb101c9feb87394b133098bf569bd9af167babce0f83ab3b151e2599c665389f",
+      "Vendor\/OtzariaSearchEngine\/Resources\/dictionary.json" : "cc3d02655bd3f5a8f7581cf71623cf60b3cd6ee821686cebf149f755272e9a69"
+    },
+    "semanticEnabled" : false,
+    "semanticSidecarRevision" : "e836ea6cac05e695efdb03ef227e78cd1a624149",
+    "syncedAt" : "2026-11-20T01:36:23Z",
+    "upstreamBranch" : "codex\/otzaria-exact-occurrences-20261120",
+    "upstreamCommit" : "d5d59d1269bdf87fb0a6901cf31941726a0c699b",
+    "upstreamRepository" : "davidpovarsky\/otzaria_search_engine"
+  },
+  "cancellationScope" : "cooperative before and after synchronous native calls",
+  "checks" : {
+    "cancelled_search_throws_cancellation" : true,
+    "exact_upstream_d5" : true,
+    "lexical_only_build_declared" : true
+  },
+  "kind" : "original Swift bridge -> original C ABI -> pinned d5 Rust\/Tantivy lexical engine",
+  "mode" : "probe",
+  "pages" : [
+
+  ],
+  "passed" : true,
+  "semanticEmbedding" : "excluded; original --no-default-features lexical build"
+}

@@ -1,0 +1,96 @@
+{
+  "atUTC": "2026-12-05T19:33:13.811568+00:00",
+  "status": "ORIGINAL_SELECTED15_INSTALL_AND_CHECK_PASS",
+  "consumer": {
+    "atUTC": "2026-12-05T19:31:09.280223+00:00",
+    "consumerHead": "26e05a0b1919f033d4c620aec26a0cb29098fe26",
+    "consumerBranch": "otz/integration-sdk15-consumer-82e3b3e5",
+    "consumerRoot": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer",
+    "sdkRevision": "50b69740252c519d46a46ec0e766b17cf25c8064",
+    "sdkTree": "7d0e745996965a4adb1e2a0cab49ab79d3b7f820",
+    "contractSHA256": "982407501c642641a5cba81903634694d1f31854dd586821ff944af3d39d0e01",
+    "helperSHA256": "b69f3515e4ef47e9e83294d9e83f571cb9e1f60b9d9f69d83298f0a05c29f0a0",
+    "nativeCatalogSHA256": "0c0f9d6b9c20f173b9256dfe7fd1c70333d54ff50c52bb22a3248a29edceaea4",
+    "oldContractsSHA256": {
+      "hanlin-application-source.inputs.json": "70b9e94c108645bf8a647b8cf23099b46dc4bb544327c56ca93d84cd2c06d422",
+      "hanlin-application-package-graph.inputs.json": "cc0156ad7b8f4f92b7b6b0d3e0b59abc23b9b7e7263d3dc97ea91c605bc8745a"
+    },
+    "status": "BOUND_READY_FOR_ORIGINAL_INSTALLATION",
+    "freeBytes": 10244063232
+  },
+  "commands": [
+    {
+      "name": "contract-only",
+      "argv": [
+        "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Scripts/CI/prepare-hanlin-sdk.py",
+        "--sha",
+        "50b69740252c519d46a46ec0e766b17cf25c8064",
+        "--mode",
+        "application-v1",
+        "--application-contract",
+        "package-graph-sdk15-v1",
+        "--source-repository",
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/canonical-sdk/source",
+        "--contract-only",
+        "--output",
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-consumer-custody/SOURCE-CONTRACT.json"
+      ],
+      "startUTC": "2026-12-05T19:31:12.683179+00:00",
+      "endUTC": "2026-12-05T19:31:13.364863+00:00",
+      "exit": 0
+    },
+    {
+      "name": "install",
+      "argv": [
+        "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Scripts/CI/prepare-hanlin-sdk.py",
+        "--sha",
+        "50b69740252c519d46a46ec0e766b17cf25c8064",
+        "--mode",
+        "application-v1",
+        "--application-contract",
+        "package-graph-sdk15-v1",
+        "--source-repository",
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/canonical-sdk/source",
+        "--native-cache",
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-native-cache",
+        "--source-cache",
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/canonical-sdk/source",
+        "--output",
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-consumer-custody/INSTALL-INVENTORY.json"
+      ],
+      "startUTC": "2026-12-05T19:31:13.365139+00:00",
+      "endUTC": "2026-12-05T19:33:04.667647+00:00",
+      "exit": 0
+    },
+    {
+      "name": "check",
+      "argv": [
+        "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Scripts/CI/prepare-hanlin-sdk.py",
+        "--sha",
+        "50b69740252c519d46a46ec0e766b17cf25c8064",
+        "--mode",
+        "application-v1",
+        "--application-contract",
+        "package-graph-sdk15-v1",
+        "--source-repository",
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/canonical-sdk/source",
+        "--verify-only",
+        "--output",
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-consumer-custody/CHECK-INVENTORY.json"
+      ],
+      "startUTC": "2026-12-05T19:33:04.668191+00:00",
+      "endUTC": "2026-12-05T19:33:13.809076+00:00",
+      "exit": 0
+    }
+  ],
+  "inventorySHA256": "a189e3cd9ce64f865b8fdee2fdd425cbecf2e95caa2d6e0acdb8bcedeacdb239",
+  "physicalSDK": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/HanlinSDK",
+  "nativeCache": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-native-cache",
+  "sourceCache": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/canonical-sdk/source",
+  "gitStatus": "m Vendor/HanlinSDK",
+  "freeBytes": 7351009280,
+  "scope": "Original physical source/native installation; not application/native25/runtime acceptance."
+}

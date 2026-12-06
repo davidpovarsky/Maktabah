@@ -1,0 +1,94 @@
+{
+  "schema": "otzaria.integration-release-checkpoint/1",
+  "observedAt": "2026-12-05T18:21:00Z",
+  "project": "1219602719070493",
+  "candidateBranch": "otz/integration-release-20261205-82e3b3e5",
+  "sourceFreeze": "95c4e64ebbeefd2bf30fc6f3eb607d48cfb35f38",
+  "baseIntegration": "2a2193d3d0d004499e6385fd795b111ae68e867a",
+  "appAcceptance": false,
+  "testFlightNewBuild": false,
+  "lastVerifiedTestFlight": {
+    "version": "1.0.0",
+    "build": "11301",
+    "state": "VALID"
+  },
+  "inventory": {
+    "directTasks": 138,
+    "directOpen": 118,
+    "recursiveUniqueTasks": 216,
+    "recursiveOpen": 190,
+    "remoteHeads": 688,
+    "ancestorHeads": 373
+  },
+  "milestones": {
+    "sqlite": {
+      "commit": "0ad8867cf79416d2c8fcf84a55506adc03d296e3",
+      "currentNativeValueTests": {
+        "pass": 17,
+        "fail": 0
+      }
+    },
+    "reader": {
+      "commit": "0961b57ebd1b11814476fbe611b3274f8c3714a3",
+      "matchedPrior": {
+        "pass": 322,
+        "fail": 0,
+        "setup": 11,
+        "matchedInputs": 32
+      }
+    },
+    "hanlinStop": {
+      "originalCommit": "23be8fa109855b2c65bdd5ac48f3f6752a284b95",
+      "nativeTests": {
+        "pass": 5,
+        "fail": 0
+      },
+      "sdk": "3aeb0fd6fbe13fe101665626a38efb8191318c16"
+    },
+    "otzariaEngine": {
+      "nativeOccurrenceTests": {
+        "pass": 22,
+        "fail": 0,
+        "filtered": 12
+      },
+      "archiveSHA256": "70f6c6d17018d70549d3bcb0b2024f14a0651de273129eafa6c0245cd2739ab5"
+    },
+    "zayitEngine": {
+      "rust": {
+        "pass": 9,
+        "fail": 0,
+        "ignored": 1
+      },
+      "fixtureNative": {
+        "pass": 26,
+        "fail": 0
+      },
+      "archiveSHA256": "5eaba3c468e7b14a779bc1501119da858312ca4e82264436861bec5bcc9a23b8"
+    },
+    "combinedEngineAdmission": {
+      "actualSourceFiles": 39,
+      "frameworkFiles": 12,
+      "receiptSHA256": "c2ab7eada7dfe54db97c0d5466de8afadc531060c4ff9273640d343bc5a68485"
+    },
+    "library": {
+      "scope": "FULL_V40_ORIGINAL_SERVICE_PASS",
+      "receiptSHA256": "0112f84a838fe287b67386e4a486d467aac95d401023489e48eef909c0a645d0",
+      "books": 8259,
+      "wallSeconds": 48.144,
+      "signedAppAcceptance": false
+    },
+    "signing": {
+      "readyProfiles": 5,
+      "appGroupsPerProfile": 3,
+      "actualArchive": false
+    }
+  },
+  "pending": [
+    "original SDK production_runtimes25 on Xcode27.2 (attempt01 SDK mismatch retained)",
+    "one coordinated immutable original SDK publication and source/catalog/lock cohort",
+    "actual full application build and source-matching native/UI acceptance",
+    "signed Archive/IPA and actual ASC processing/internal group availability",
+    "further project waves; no completion inferred from component milestones"
+  ],
+  "observedIntegrationHead": "37c8532f9f663182fe89cf99fbbdc55c0f7c25b0"
+}

@@ -1,0 +1,653 @@
+{
+  "scope": "Original LibraryDataManager ownership regression with async data boundaries; no SQL/provider/app acceptance.",
+  "sourceHEAD": "b8e7daf60dbf54bc620ca948316f1d64b7c05531",
+  "baseline": "b8e7daf60dbf54bc620ca948316f1d64b7c05531",
+  "compileExit": 0,
+  "productSHA256": "05653a3a9e7f86bd0825f65961afe39f8e34d54e5ff137317d14504b788dfa17",
+  "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "PASS": 7,
+  "FAIL": 9,
+  "SKIP": 0,
+  "NOT_RUN": 0,
+  "runExit": 0,
+  "binarySHA256": "837611b092506bc86ef59d01deae3063ab1728fc902b747fbf2caa27047a5aff",
+  "runtime": {
+    "cases": [
+      {
+        "case": "current_native_catalog_and_metadata",
+        "coordinatorBackend": "otzaria",
+        "coordinatorGeneration": 101,
+        "expectedBackend": "otzaria",
+        "expectedBooks": {
+          "101": "native-A"
+        },
+        "expectedFilenames": {
+          "101": "native-A.zst"
+        },
+        "expectedLoaded": true,
+        "failures": [],
+        "genericCalls": 0,
+        "heldAwaits": 0,
+        "metadataCalls": 1,
+        "nativeFetchCalls": 1,
+        "state": {
+          "archivesBuilt": false,
+          "backend": "otzaria",
+          "backendGeneration": 101,
+          "books": {
+            "101": "native-A"
+          },
+          "categoryIDs": [
+            1101
+          ],
+          "filenames": {
+            "101": "native-A.zst"
+          },
+          "loaded": true,
+          "loadGeneration": 1,
+          "loading": false,
+          "rootIDs": [
+            1101
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "case": "current_legacy_catalog",
+        "coordinatorBackend": "sefaria",
+        "coordinatorGeneration": 102,
+        "expectedBackend": "sefaria",
+        "expectedBooks": {
+          "101": "generic-current"
+        },
+        "expectedFilenames": {
+          "101": ""
+        },
+        "expectedLoaded": true,
+        "failures": [],
+        "genericCalls": 1,
+        "heldAwaits": 0,
+        "metadataCalls": 0,
+        "nativeFetchCalls": 0,
+        "state": {
+          "archivesBuilt": true,
+          "backend": "sefaria",
+          "backendGeneration": 102,
+          "books": {
+            "101": "generic-current"
+          },
+          "categoryIDs": [
+            1101
+          ],
+          "filenames": {
+            "101": ""
+          },
+          "loaded": true,
+          "loadGeneration": 1,
+          "loading": false,
+          "rootIDs": [
+            1101
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "case": "current_embedded_catalog",
+        "coordinatorBackend": "sefariaEmbedded",
+        "coordinatorGeneration": 103,
+        "expectedBackend": "sefariaEmbedded",
+        "expectedBooks": {
+          "101": "generic-current"
+        },
+        "expectedFilenames": {
+          "101": ""
+        },
+        "expectedLoaded": true,
+        "failures": [],
+        "genericCalls": 1,
+        "heldAwaits": 0,
+        "metadataCalls": 0,
+        "nativeFetchCalls": 0,
+        "state": {
+          "archivesBuilt": true,
+          "backend": "sefariaEmbedded",
+          "backendGeneration": 103,
+          "books": {
+            "101": "generic-current"
+          },
+          "categoryIDs": [
+            1101
+          ],
+          "filenames": {
+            "101": ""
+          },
+          "loaded": true,
+          "loadGeneration": 1,
+          "loading": false,
+          "rootIDs": [
+            1101
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "case": "current_native_loaded_catalog_reused",
+        "coordinatorBackend": "otzaria",
+        "coordinatorGeneration": 104,
+        "expectedBackend": "otzaria",
+        "expectedBooks": {
+          "101": "native-A"
+        },
+        "expectedFilenames": {
+          "101": "native-A.zst"
+        },
+        "expectedLoaded": true,
+        "failures": [],
+        "genericCalls": 0,
+        "heldAwaits": 0,
+        "metadataCalls": 1,
+        "nativeFetchCalls": 1,
+        "state": {
+          "archivesBuilt": false,
+          "backend": "otzaria",
+          "backendGeneration": 104,
+          "books": {
+            "101": "native-A"
+          },
+          "categoryIDs": [
+            1101
+          ],
+          "filenames": {
+            "101": "native-A.zst"
+          },
+          "loaded": true,
+          "loadGeneration": 1,
+          "loading": false,
+          "rootIDs": [
+            1101
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "case": "reset_before_native_fetch_returns",
+        "coordinatorBackend": "otzaria",
+        "coordinatorGeneration": 105,
+        "expectedBackend": "nil",
+        "expectedBooks": {},
+        "expectedFilenames": {},
+        "expectedLoaded": false,
+        "failures": [
+          "old native catalog replaced current books",
+          "retired metadata changed current books",
+          "old native catalog replaced current hierarchy",
+          "retired load changed isDataLoaded",
+          "loaded source generation is stale"
+        ],
+        "genericCalls": 0,
+        "heldAwaits": 0,
+        "metadataCalls": 1,
+        "nativeFetchCalls": 1,
+        "state": {
+          "archivesBuilt": false,
+          "books": {
+            "101": "native-A"
+          },
+          "categoryIDs": [
+            1101
+          ],
+          "filenames": {
+            "101": "native-A.zst"
+          },
+          "loaded": true,
+          "loadGeneration": 2,
+          "loading": false,
+          "rootIDs": [
+            1101
+          ]
+        },
+        "status": "FAIL"
+      },
+      {
+        "case": "new_legacy_survives_old_native_fetch",
+        "coordinatorBackend": "sefaria",
+        "coordinatorGeneration": 107,
+        "expectedBackend": "sefaria",
+        "expectedBooks": {
+          "101": "generic-current"
+        },
+        "expectedFilenames": {
+          "101": ""
+        },
+        "expectedLoaded": true,
+        "failures": [
+          "old native catalog replaced current books",
+          "retired metadata changed current books",
+          "newly accepted catalog/metadata did not survive old completion"
+        ],
+        "genericCalls": 1,
+        "heldAwaits": 0,
+        "metadataCalls": 1,
+        "nativeFetchCalls": 1,
+        "state": {
+          "archivesBuilt": true,
+          "backend": "sefaria",
+          "backendGeneration": 107,
+          "books": {
+            "101": "native-A"
+          },
+          "categoryIDs": [
+            1101
+          ],
+          "filenames": {
+            "101": "native-A.zst"
+          },
+          "loaded": true,
+          "loadGeneration": 4,
+          "loading": false,
+          "rootIDs": [
+            1101
+          ]
+        },
+        "status": "FAIL"
+      },
+      {
+        "case": "new_embedded_survives_old_native_fetch",
+        "coordinatorBackend": "sefariaEmbedded",
+        "coordinatorGeneration": 109,
+        "expectedBackend": "sefariaEmbedded",
+        "expectedBooks": {
+          "101": "generic-current"
+        },
+        "expectedFilenames": {
+          "101": ""
+        },
+        "expectedLoaded": true,
+        "failures": [
+          "old native catalog replaced current books",
+          "retired metadata changed current books",
+          "newly accepted catalog/metadata did not survive old completion"
+        ],
+        "genericCalls": 1,
+        "heldAwaits": 0,
+        "metadataCalls": 1,
+        "nativeFetchCalls": 1,
+        "state": {
+          "archivesBuilt": true,
+          "backend": "sefariaEmbedded",
+          "backendGeneration": 109,
+          "books": {
+            "101": "native-A"
+          },
+          "categoryIDs": [
+            1101
+          ],
+          "filenames": {
+            "101": "native-A.zst"
+          },
+          "loaded": true,
+          "loadGeneration": 4,
+          "loading": false,
+          "rootIDs": [
+            1101
+          ]
+        },
+        "status": "FAIL"
+      },
+      {
+        "case": "same_source_reload_survives_old_fetch",
+        "coordinatorBackend": "otzaria",
+        "coordinatorGeneration": 110,
+        "expectedBackend": "otzaria",
+        "expectedBooks": {
+          "101": "native-B"
+        },
+        "expectedFilenames": {
+          "101": "native-B.zst"
+        },
+        "expectedLoaded": true,
+        "failures": [
+          "old native catalog replaced current books",
+          "retired metadata changed current books",
+          "newly accepted catalog/metadata did not survive old completion"
+        ],
+        "genericCalls": 0,
+        "heldAwaits": 0,
+        "metadataCalls": 2,
+        "nativeFetchCalls": 2,
+        "state": {
+          "archivesBuilt": false,
+          "backend": "otzaria",
+          "backendGeneration": 110,
+          "books": {
+            "101": "native-A"
+          },
+          "categoryIDs": [
+            1101
+          ],
+          "filenames": {
+            "101": "native-A.zst"
+          },
+          "loaded": true,
+          "loadGeneration": 3,
+          "loading": false,
+          "rootIDs": [
+            1101
+          ]
+        },
+        "status": "FAIL"
+      },
+      {
+        "case": "cancelled_waiter_preserves_shared_native_owner",
+        "coordinatorBackend": "otzaria",
+        "coordinatorGeneration": 111,
+        "expectedBackend": "otzaria",
+        "expectedBooks": {
+          "101": "native-A"
+        },
+        "expectedFilenames": {
+          "101": "native-A.zst"
+        },
+        "expectedLoaded": true,
+        "failures": [],
+        "genericCalls": 0,
+        "heldAwaits": 0,
+        "metadataCalls": 1,
+        "nativeFetchCalls": 1,
+        "state": {
+          "archivesBuilt": false,
+          "backend": "otzaria",
+          "backendGeneration": 111,
+          "books": {
+            "101": "native-A"
+          },
+          "categoryIDs": [
+            1101
+          ],
+          "filenames": {
+            "101": "native-A.zst"
+          },
+          "loaded": true,
+          "loadGeneration": 1,
+          "loading": false,
+          "rootIDs": [
+            1101
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "case": "reset_before_native_metadata_returns",
+        "coordinatorBackend": "otzaria",
+        "coordinatorGeneration": 112,
+        "expectedBackend": "nil",
+        "expectedBooks": {},
+        "expectedFilenames": {},
+        "expectedLoaded": false,
+        "failures": [
+          "retired load changed isDataLoaded",
+          "loaded source generation is stale"
+        ],
+        "genericCalls": 0,
+        "heldAwaits": 0,
+        "metadataCalls": 1,
+        "nativeFetchCalls": 1,
+        "state": {
+          "archivesBuilt": false,
+          "books": {},
+          "categoryIDs": [],
+          "filenames": {},
+          "loaded": true,
+          "loadGeneration": 2,
+          "loading": false,
+          "rootIDs": []
+        },
+        "status": "FAIL"
+      },
+      {
+        "case": "new_generic_survives_old_native_metadata",
+        "coordinatorBackend": "sefaria",
+        "coordinatorGeneration": 114,
+        "expectedBackend": "sefaria",
+        "expectedBooks": {
+          "101": "generic-current"
+        },
+        "expectedFilenames": {
+          "101": ""
+        },
+        "expectedLoaded": true,
+        "failures": [
+          "retired metadata changed current books",
+          "newly accepted catalog/metadata did not survive old completion"
+        ],
+        "genericCalls": 1,
+        "heldAwaits": 0,
+        "metadataCalls": 1,
+        "nativeFetchCalls": 1,
+        "state": {
+          "archivesBuilt": true,
+          "backend": "sefaria",
+          "backendGeneration": 114,
+          "books": {
+            "101": "generic-current"
+          },
+          "categoryIDs": [
+            1101
+          ],
+          "filenames": {
+            "101": "native-A.zst"
+          },
+          "loaded": true,
+          "loadGeneration": 4,
+          "loading": false,
+          "rootIDs": [
+            1101
+          ]
+        },
+        "status": "FAIL"
+      },
+      {
+        "case": "same_source_reload_survives_old_metadata",
+        "coordinatorBackend": "otzaria",
+        "coordinatorGeneration": 115,
+        "expectedBackend": "otzaria",
+        "expectedBooks": {
+          "101": "native-B"
+        },
+        "expectedFilenames": {
+          "101": "native-B.zst"
+        },
+        "expectedLoaded": true,
+        "failures": [
+          "retired metadata changed current books",
+          "newly accepted catalog/metadata did not survive old completion"
+        ],
+        "genericCalls": 0,
+        "heldAwaits": 0,
+        "metadataCalls": 2,
+        "nativeFetchCalls": 2,
+        "state": {
+          "archivesBuilt": false,
+          "backend": "otzaria",
+          "backendGeneration": 115,
+          "books": {
+            "101": "native-B"
+          },
+          "categoryIDs": [
+            1101
+          ],
+          "filenames": {
+            "101": "native-A.zst"
+          },
+          "loaded": true,
+          "loadGeneration": 3,
+          "loading": false,
+          "rootIDs": [
+            1101
+          ]
+        },
+        "status": "FAIL"
+      },
+      {
+        "case": "backend_publication_before_old_fetch_and_before_observer",
+        "coordinatorBackend": "sefaria",
+        "coordinatorGeneration": 117,
+        "expectedBackend": "nil",
+        "expectedBooks": {},
+        "expectedFilenames": {},
+        "expectedLoaded": false,
+        "failures": [
+          "old native catalog replaced current books",
+          "retired metadata changed current books",
+          "old native catalog replaced current hierarchy",
+          "retired load changed isDataLoaded",
+          "loaded backend identity differs from valid owner",
+          "loaded source generation is stale"
+        ],
+        "genericCalls": 0,
+        "heldAwaits": 0,
+        "metadataCalls": 1,
+        "nativeFetchCalls": 1,
+        "state": {
+          "archivesBuilt": false,
+          "backend": "otzaria",
+          "backendGeneration": 116,
+          "books": {
+            "101": "native-A"
+          },
+          "categoryIDs": [
+            1101
+          ],
+          "filenames": {
+            "101": "native-A.zst"
+          },
+          "loaded": true,
+          "loadGeneration": 1,
+          "loading": false,
+          "rootIDs": [
+            1101
+          ]
+        },
+        "status": "FAIL"
+      },
+      {
+        "case": "same_backend_resource_generation_before_old_metadata",
+        "coordinatorBackend": "otzaria",
+        "coordinatorGeneration": 119,
+        "expectedBackend": "nil",
+        "expectedBooks": {
+          "101": "native-A"
+        },
+        "expectedFilenames": {
+          "101": ""
+        },
+        "expectedLoaded": false,
+        "failures": [
+          "retired metadata changed current books",
+          "retired load changed isDataLoaded",
+          "loaded backend identity differs from valid owner",
+          "loaded source generation is stale"
+        ],
+        "genericCalls": 0,
+        "heldAwaits": 0,
+        "metadataCalls": 1,
+        "nativeFetchCalls": 1,
+        "state": {
+          "archivesBuilt": false,
+          "backend": "otzaria",
+          "backendGeneration": 118,
+          "books": {
+            "101": "native-A"
+          },
+          "categoryIDs": [
+            1101
+          ],
+          "filenames": {
+            "101": "native-A.zst"
+          },
+          "loaded": true,
+          "loadGeneration": 1,
+          "loading": false,
+          "rootIDs": [
+            1101
+          ]
+        },
+        "status": "FAIL"
+      },
+      {
+        "case": "current_native_fetch_failure_stays_unloaded",
+        "coordinatorBackend": "otzaria",
+        "coordinatorGeneration": 121,
+        "expectedBackend": "otzaria",
+        "expectedBooks": {},
+        "expectedFilenames": {},
+        "expectedLoaded": false,
+        "failures": [],
+        "genericCalls": 0,
+        "heldAwaits": 0,
+        "metadataCalls": 0,
+        "nativeFetchCalls": 1,
+        "state": {
+          "archivesBuilt": false,
+          "backend": "otzaria",
+          "backendGeneration": 121,
+          "books": {},
+          "categoryIDs": [],
+          "filenames": {},
+          "loaded": false,
+          "loadGeneration": 1,
+          "loading": false,
+          "rootIDs": []
+        },
+        "status": "PASS"
+      },
+      {
+        "case": "current_metadata_failure_remains_best_effort",
+        "coordinatorBackend": "otzaria",
+        "coordinatorGeneration": 122,
+        "expectedBackend": "otzaria",
+        "expectedBooks": {
+          "101": "native-A"
+        },
+        "expectedFilenames": {
+          "101": ""
+        },
+        "expectedLoaded": true,
+        "failures": [],
+        "genericCalls": 0,
+        "heldAwaits": 0,
+        "metadataCalls": 1,
+        "nativeFetchCalls": 1,
+        "state": {
+          "archivesBuilt": false,
+          "backend": "otzaria",
+          "backendGeneration": 122,
+          "books": {
+            "101": "native-A"
+          },
+          "categoryIDs": [
+            1101
+          ],
+          "filenames": {
+            "101": ""
+          },
+          "loaded": true,
+          "loadGeneration": 1,
+          "loading": false,
+          "rootIDs": [
+            1101
+          ]
+        },
+        "status": "PASS"
+      }
+    ],
+    "FAIL": 9,
+    "NOT_RUN": 0,
+    "PASS": 7,
+    "scope": "Original LibraryDataManager lifecycle/state with explicit async native/generic/metadata boundaries",
+    "SKIP": 0,
+    "SQLProviderOrAppAcceptance": false
+  },
+  "elapsedSeconds": 3.8081230420211796,
+  "exitCode": 1
+}

@@ -1,0 +1,19 @@
+test_actual_committed_api_retains_editor_contract (__main__.CommittedApplicationAPIControls.test_actual_committed_api_retains_editor_contract) ... ERROR
+
+======================================================================
+ERROR: test_actual_committed_api_retains_editor_contract (__main__.CommittedApplicationAPIControls.test_actual_committed_api_retains_editor_contract)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Scripts/CI/test_shared_editor_hanlin_application_source.py", line 492, in test_actual_committed_api_retains_editor_contract
+    api = self.reader.original_api(SOURCE)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Scripts/CI/original_editor_hanlin_application_source.py", line 66, in original_api
+    require(hashlib.sha256(raw).hexdigest() == API_SHA256
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Scripts/CI/original_editor_hanlin_application_source.py", line 34, in require
+    raise RuntimeError(reason)
+RuntimeError: Original application consumer differs from its reviewed committed bytes
+
+----------------------------------------------------------------------
+Ran 1 test in 0.078s
+
+FAILED (errors=1)

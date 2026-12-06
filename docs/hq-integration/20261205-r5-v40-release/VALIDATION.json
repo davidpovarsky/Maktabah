@@ -1,0 +1,53 @@
+{
+  "status": "ORIGINAL_INVOCATION_SOURCE_CHECK_PASS",
+  "timeUTC": "2026-12-05T19:40:49.569679+00:00",
+  "host": "Scaleway Mac1",
+  "python": "3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "base": "2251fa9af33be3d688d0ce489606dd217ffbf153",
+  "originalCanonicalConstant": {
+    "module": "Scripts/CI/runtime27_hosted_inputs.py",
+    "name": "V40_RELEASE",
+    "value": 455390662
+  },
+  "releaseInvocation": [
+    "/opt/homebrew/opt/python@3.12/bin/python3.12",
+    "Scripts/CI/prepare-faithful-ipad-fixtures.py",
+    "--profile",
+    "production",
+    "--release-id",
+    "455390662"
+  ],
+  "hostedInvocation": [
+    "/opt/homebrew/opt/python@3.12/bin/python3.12",
+    "Scripts/CI/prepare-faithful-ipad-fixtures.py",
+    "--profile",
+    "production",
+    "--release-id",
+    "455390662"
+  ],
+  "actualOriginalArgumentParserResult": {
+    "profile": "production",
+    "release_id": 455390662,
+    "artifact_label": null
+  },
+  "syntaxValidated": [
+    "run-faithful-production-release.py",
+    "runtime27-hosted-source-inputs.py",
+    "runtime27_hosted_inputs.py",
+    "prepare-faithful-ipad-fixtures.py",
+    "original_editor_device_signature.py"
+  ],
+  "sourceLevelOnly": true,
+  "installerWasExecuted": false,
+  "applicationAcceptance": "NOT_RUN",
+  "earlierPreparationError": {
+    "command": [
+      "git",
+      "sparse-checkout",
+      "add",
+      "--no-cone"
+    ],
+    "exit": 129,
+    "reason": "Existing Git add subcommand does not accept --no-cone; corrected with existing non-cone mode and --stdin; no product fallback or gate change."
+  }
+}

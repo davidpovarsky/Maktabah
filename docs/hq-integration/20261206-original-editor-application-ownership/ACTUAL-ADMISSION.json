@@ -1,0 +1,82 @@
+{
+  "app_contract": {
+    "admission_sha256": "b25bec49e5c45480c112aa6f7a3afdb153b09d09e6f6936f3aef45b2fd670c68",
+    "app_acceptance_granted": false,
+    "compiled_control_sha256": "eb219c6f8c2e4c23ab099f8174d8bac1e8fca5f80d0750d55313a76cdc589fa0",
+    "dependency_module_owners": {
+      "Logging": "Logging_35C93DA702091ECE_PackageProduct"
+    },
+    "direct_host_link_products": [
+      "HanlinHostContracts",
+      "HanlinAgentCore",
+      "HanlinChatCore",
+      "HanlinScriptUI",
+      "HanlinChatUI",
+      "HanlinPresentationKit",
+      "HanlinRichUI",
+      "HanlinPlatformContracts",
+      "FloatingPanel",
+      "TorahInspectorCore",
+      "TorahInspectorUI",
+      "ZIPFoundation"
+    ],
+    "implementation_modules": [
+      "AI_Hanlin",
+      "HanlinHostContracts",
+      "HanlinAgentCore",
+      "HanlinChatCore",
+      "HanlinScriptUI",
+      "HanlinChatUI",
+      "HanlinPresentationKit",
+      "HanlinRichUI",
+      "HanlinPlatformContracts",
+      "FloatingPanel",
+      "TorahInspectorCore",
+      "TorahInspectorUI",
+      "ZIPFoundation"
+    ],
+    "logging_profile_sha256": "82e1ac4730178d68fafcd1e6563ac4b5579f3ab2e3251c6650749dfea9671a30",
+    "ownership_sha256": "69db4f73776ee7a14dbb2e648427f01a34eb527d89627e51a6527c397fae1b17",
+    "postbuild_execution_sha256": "4a53b7f6392667e63e09cfc2767251f2fdd471f510d1069138fd3d29868b8122",
+    "producer_identity": {
+      "run_attempt": "1",
+      "run_id": "local-b8279783-2661-4e9a-a366-035cfaf4ca9f",
+      "source_sha": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507"
+    },
+    "qualification_sha256": "dd0a210540d3056170c30f07aa524012e5e906cad64ed98f1bc580ef9fd4198c",
+    "schema": "otzaria.local-application-ownership-source-binding/1",
+    "source_contract": {
+      "path": "Scripts/CI/original-editor-hanlin-application-source.inputs.json",
+      "sha256": "fe37968dd0620e240b4e730db67002a77f7d75daf41254c17597d125495e037e"
+    },
+    "source_review_sha256": "7edf829b41c7de98abca9a87bc951927efb121a8dfe41f08f431a8ca542b8266",
+    "source_tree": "86c43fdb81a52a80eaaaf8ab2a089be20943cdb2"
+  },
+  "consumer_source_and_status_unchanged": true,
+  "distribution_admission_sha256": "d76bb4c6ac37e1e51a10a922d908cbff2f2177cd82049447727ac51103e23ed0",
+  "elapsed_seconds": 11.23,
+  "native_app_builds": 0,
+  "producer_repack": false,
+  "provider_calls": [
+    {
+      "after": {
+        "direct_links": 12,
+        "implementation_modules": 13,
+        "logging_owner": "Logging_35C93DA702091ECE_PackageProduct",
+        "native_stageb_qualified": false,
+        "status": "PASS"
+      },
+      "before": {
+        "error": "Current hosted ownership requires its explicit reviewed selector",
+        "status": "REJECTED"
+      },
+      "candidate_provider_source": "2c938cb035fb240bd437396c428194b3d5363e7f04c4b5fbd3d5dde658afc523",
+      "original_provider_source": "c4052b2d0af6bee867cf7d57f37319d289a38915990749c18231a126796f42bb"
+    }
+  ],
+  "scope": "SOURCE_COMPONENT_TEST_ONLY_NOT_ROOT_SOURCE_FREEZE_OR_APP_ACCEPTANCE",
+  "sdk": "27.2",
+  "sdk_builds": 0,
+  "status": "PASS_ORIGINAL_READ_ONLY_ADMISSION_WITH_CANDIDATE_PROVIDER_DISPATCH",
+  "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0"
+}

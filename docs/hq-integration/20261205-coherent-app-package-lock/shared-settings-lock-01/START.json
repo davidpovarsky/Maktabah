@@ -1,0 +1,52 @@
+{
+  "workspace": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer",
+  "workspace_lock_key": "eda1ccc650b6b0d341cafcaf.workspace.lock",
+  "project": "Maktabah / Otzaria",
+  "profile": "otz-shared-settings-lock-01-82e3b3e5",
+  "job_key": "b4334f964497c8326bb3ce0c",
+  "package_key": "30c38d1a4a1bfd4448ad284a",
+  "derived": "/Users/m1/caches/managed/derived/b4334f964497c8326bb3ce0c",
+  "sources": "/Users/m1/caches/managed/sources/b4334f964497c8326bb3ce0c",
+  "packages": "/Users/m1/caches/managed/packages/30c38d1a4a1bfd4448ad284a",
+  "state": "running",
+  "pid": 69391,
+  "started": "2026-12-05T21:28:02.709918+00:00",
+  "command_kind": "strict-original-package-resolution-no-native-compiler",
+  "estimate_incremental_bytes": 2147483648,
+  "before_bytes": 70200946688,
+  "required_bytes": 26843545600,
+  "foreign": [
+    {
+      "job": "90b41f2454038356325f696d",
+      "workspace": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source",
+      "bytes": 8589934592
+    },
+    {
+      "job": "e3550f5715301b02eaed04de",
+      "workspace": "/Users/m1/builds/hanlin-integration-release-7d404929/source",
+      "bytes": 3221225472
+    }
+  ],
+  "additionalDeclaredPeerAllowanceBytes": 8589934592,
+  "baseSHA": "cc0ee73f6163735a2be2ccdb22c277a6ba80145f",
+  "branch": "otz/integration-sharedsettings-lock-82e3b3e5",
+  "argv": [
+    "/Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild",
+    "-resolvePackageDependencies",
+    "-workspace",
+    "Maktabah.xcworkspace",
+    "-scheme",
+    "Maktabah-iOS",
+    "-clonedSourcePackagesDirPath",
+    "build/SourcePackages",
+    "-onlyUsePackageVersionsFromResolvedFile"
+  ],
+  "oldPins": 26,
+  "newPins": 27,
+  "onlyAddedIdentity": "settings-ios",
+  "exactOriginalRevision": "43824c32b71f11fa0f4052f57c745a78d3030baa",
+  "originalLockSHA256": "cadcaa0950380800a5309fdfaa2581ce0a503b3b6717246890cde6332e5e5e25",
+  "reviewedLockSHA256": "d47cbb935457cd758c3cad76356857957b201461ce692c4fdf3b1102e552c286",
+  "noNativeAcceptance": true,
+  "testflightUploaded": false
+}

@@ -1,0 +1,21 @@
+{
+  "workspace": "/Users/m1/builds/otz-integration-search-start-lifetime-82e3b3e5",
+  "workspace_lock_key": "20e2493dba12ac9664a3127e.workspace.lock",
+  "project": "Maktabah / Otzaria",
+  "profile": "search-start-lifetime-baseline01-82e3b3e5",
+  "job_key": "04c4931d85d542326e4154c5",
+  "package_key": "31781691409c645f721e152a",
+  "derived": "/Users/m1/caches/managed/derived/04c4931d85d542326e4154c5",
+  "sources": "/Users/m1/caches/managed/sources/04c4931d85d542326e4154c5",
+  "packages": "/Users/m1/caches/managed/packages/31781691409c645f721e152a",
+  "state": "finished",
+  "pid": 79760,
+  "started": "2026-12-06T01:53:33.903705+00:00",
+  "estimate_incremental_bytes": 0,
+  "command_kind": "swift-original-search-start-lifetime-baseline",
+  "before_bytes": 16647598080,
+  "child_pid": 79763,
+  "ended": "2026-12-06T01:53:39.608796+00:00",
+  "exit_code": 1,
+  "after_bytes": 16613830656
+}

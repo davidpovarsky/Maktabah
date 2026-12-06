@@ -1,0 +1,82 @@
+{
+  "exit_code": 0,
+  "error": null,
+  "duration_seconds": 30.899,
+  "completed_at": "2026-12-05T18:17:01.013079+00:00",
+  "source_input_count": 27,
+  "kit_input_count": 48,
+  "changed_during_run": {
+    "source": [],
+    "kit": []
+  },
+  "log_sha256": "3770aad348fdd4509d59d8588f975e56297d61af640253e3496ada4fbf4adce9",
+  "xml": [
+    {
+      "path": "tests-swift-testing.xml",
+      "sha256": "7ef6c1d9c07053df40e7ab27bce1d0c18d934e4636150e3149dcd3dbda29c747",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "case_names": [
+        "strictNoFillPreservesOriginalProjectionAndIdentity()"
+      ]
+    }
+  ],
+  "full_app_acceptance": false,
+  "workspace_state": {
+    "object": {
+      "artifacts": [],
+      "dependencies": [
+        {
+          "basedOn": null,
+          "packageRef": {
+            "identity": "source",
+            "kind": "fileSystem",
+            "location": "/Users/m1/builds/torah-kit-reader-viewport-20261203/source",
+            "name": "TorahInspectorKit"
+          },
+          "state": {
+            "name": "fileSystem",
+            "path": "/Users/m1/builds/torah-kit-reader-viewport-20261203/source"
+          },
+          "subpath": "source"
+        },
+        {
+          "basedOn": null,
+          "packageRef": {
+            "identity": "zstd",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/facebook/zstd.git",
+            "name": "zstd"
+          },
+          "state": {
+            "checkoutState": {
+              "revision": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+              "version": "1.5.7"
+            },
+            "name": "sourceControlCheckout"
+          },
+          "subpath": "zstd"
+        }
+      ],
+      "prebuilts": []
+    },
+    "version": 7
+  },
+  "package_resolved": {
+    "originHash": "bf1cddbc04fa4e1b803ab22c15be52fc4db805424f18910b29589ca303ab152b",
+    "pins": [
+      {
+        "identity": "zstd",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/facebook/zstd.git",
+        "state": {
+          "revision": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+          "version": "1.5.7"
+        }
+      }
+    ],
+    "version": 3
+  }
+}

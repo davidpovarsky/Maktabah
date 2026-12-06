@@ -1,0 +1,12 @@
+{
+  "reviewer": "/root/core_search",
+  "scope": "READ_ONLY_SOURCE_REVIEW_NO_NATIVE_CREDIT",
+  "base": "5cbd1584c100b6bfdb0133347cf5cf1e5bc177a8",
+  "status": "SOURCE_REVIEW_CLEAR",
+  "hashes": {
+    "local": "914e6a02c64dc372b464f9420dfe0e14b74200856cb81cd9e4cd61e8af8c4e39",
+    "production": "2942427cbe057e106841a92aa3196e3f399450ee9fb3765e65010b3d5122a0e7",
+    "prepare": "64a3605391a544911e24f4f57983ac1c5ac386fce5f5027451dedd45f72d3b62"
+  },
+  "finding": "Compiled owner/C9 remain separate from continuation UUID and exact45c2/56-file source. Native02 cannot fall back by removing both fields. Release only carries nested Debug provenance with a distinct UUID. Packer requires actual execution and qualification COMPLETE before live original verification; hashes and receipt are checked before/after. Actual post01 FAIL is not accepted."
+}

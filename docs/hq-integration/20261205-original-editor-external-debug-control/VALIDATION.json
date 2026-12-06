@@ -1,0 +1,73 @@
+{
+  "base": "0431e750b82eff32208c7c9ad2790a30c3059d7d",
+  "baseline": {
+    "failed": 5,
+    "passed": 1,
+    "result": {
+      "command": [
+        "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_original_editor_external_debug_control"
+      ],
+      "cwd": "/Users/m1/builds/otz-integration-editor-debug-control-82e3b3e5/source/Scripts/CI",
+      "elapsed_seconds": 0.6578074999999999,
+      "native_tests": 0,
+      "returncode": 1,
+      "scope": "EXECUTED_SYNTHETIC_PROVENANCE_CONTROLS_ONLY",
+      "stderr_sha256": "ff6ecd5b64afc03b35a71a40244a5a5a0d79e67a36df00bb29e1f16b6d28805a"
+    },
+    "tests": 6
+  },
+  "branch": "otz/integration-editor-debug-control-82e3b3e5",
+  "candidate": {
+    "failed": 0,
+    "new_controller_controls": 22,
+    "passed": 63,
+    "prior_controls": 41,
+    "result": {
+      "TMPDIR": "/Users/m1/builds/otz-integration-editor-debug-control-82e3b3e5/control-tmp",
+      "command": [
+        "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_original_editor_external_debug_control",
+        "test_original_editor_archived_application_admission",
+        "test_original_editor_local_admission",
+        "test_original_editor_donor_admission"
+      ],
+      "cwd": "/Users/m1/builds/otz-integration-editor-debug-control-82e3b3e5/source/Scripts/CI",
+      "elapsed_seconds": 0.725143417,
+      "native_tests": 0,
+      "returncode": 0,
+      "scope": "EXECUTED_SYNTHETIC_PROVENANCE_CONTROLS_ONLY",
+      "stderr_sha256": "edc05356cfeb1fd4e7c92d963498b649bd2f03445dc12af175817631c0fb1add"
+    },
+    "tests": 63
+  },
+  "controller": {
+    "actual_head": "9e26543d5fc567e84508e2897d367bffc1e4ff05",
+    "actual_tree": "4249b50f5e20761b5e9066cbb3ce9b84589618f6",
+    "file_count": 39,
+    "file_map_sha256": "fe7885078636198f1941204239dd0c80263271140599ae49655bacb2ae0dbe3a",
+    "observation_sha256": "8fb3b41b207cdb5dcfa3469b78f73d7c2d75c34b56849906c212a905ce1d3b80",
+    "remote_ref": "9e26543d5fc567e84508e2897d367bffc1e4ff05\trefs/heads/otz/original-editor-application50b-release-controls-82e3b3e5"
+  },
+  "host": "Mac2",
+  "native_tests": 0,
+  "schema": "otzaria.external-debug-controller-consumer-validation/1",
+  "sdk_packet_packaged": false,
+  "signed_release_qualified": false,
+  "simulator_executed": false,
+  "status": "SOURCE_CONTROLS_PASS_NATIVE_SDK_AND_APP_NOT_ACCEPTED",
+  "updated_runtime_inputs": [
+    "Scripts/CI/prepare-local-original-editor-input.py",
+    "Scripts/CI/original_editor_local_admission.py",
+    "Scripts/CI/original_editor_production_admission.py"
+  ],
+  "workspace": "/Users/m1/builds/otz-integration-editor-debug-control-82e3b3e5/source"
+}

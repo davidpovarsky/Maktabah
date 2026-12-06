@@ -1,0 +1,9 @@
+{
+  "file": "PRODUCT.patch.gz",
+  "encoding": "gzip of exact original Git unified diff; no whitespace rewriting",
+  "plainSHA256": "a9082ac7813dc0268af3cf1f3e06d5c6eea1bbaeca32f4cd83f05f10ebb55022",
+  "plainBytes": 2077,
+  "gzipSHA256": "133f84a981e124684f48738cc5607b287fc6ab02d2b97d64089bcb3fd269373d",
+  "gzipBytes": 731,
+  "exactReadback": true
+}

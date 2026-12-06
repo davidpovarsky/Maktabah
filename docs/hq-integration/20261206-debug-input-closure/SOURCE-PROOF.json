@@ -1,0 +1,35 @@
+{
+  "after_count": 13,
+  "all_guards_and_functions_unchanged": true,
+  "app_acceptance": false,
+  "before_count": 10,
+  "before_source": "0bb00f5c21c5855dd3ebce75ffa63bf06c715dd0",
+  "collector_after_sha256": "e6dd4583e09ab174840a086fccba79d96285f73beb7e7d65fd1369fe736d48b7",
+  "collector_before_sha256": "65fbcc79e1e4d1e75577a8ac2d6b0ac7a1286a4ed4518a6eef30becfa0bb1894",
+  "historical_addition_source": "07a2969051c013e34b15c2e8834d581ad14550ad",
+  "native_tests_run": 0,
+  "new_inputs": [
+    {
+      "blob": "735e3ad8f3530cea6d7cd0b6076f7a80c369bef6",
+      "bytes": 28765,
+      "path": "Scripts/CI/prepare-local-original-editor-input.py",
+      "sha256": "64a3605391a544911e24f4f57983ac1c5ac386fce5f5027451dedd45f72d3b62"
+    },
+    {
+      "blob": "bec081b5113d9e04da7f62d066f8d1d3ba72bb62",
+      "bytes": 77591,
+      "path": "Scripts/CI/original_editor_local_admission.py",
+      "sha256": "0782d8ff9aecd1e165f3f5178ec9c01e3bf9d2adff047f3698f893871ff85162"
+    },
+    {
+      "blob": "afe2ed784edec8b90b51347c376a71b818544bd7",
+      "bytes": 13027,
+      "path": "Scripts/CI/original_editor_production_admission.py",
+      "sha256": "2942427cbe057e106841a92aa3196e3f399450ee9fb3765e65010b3d5122a0e7"
+    }
+  ],
+  "schema": "otzaria.original-debug-execution-input-closure/1",
+  "scope": "Exact three existing helper names from original collector addition; absent Release contract paths intentionally not adopted",
+  "source_preparer": "PENDING exact source freeze and original full verifier",
+  "whole_file_inverse_exact": true
+}

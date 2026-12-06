@@ -1,0 +1,34 @@
+{
+  "path": "Source/Features/Search/ViewModel/Extensions/Search+Execution.swift",
+  "beforeSHA256": "170c63332d8c380660ba6ccf7bd5ff6e3864e1285f5bf00eedae88faafe6fa4e",
+  "afterSHA256": "a7d1b977d226fcc776e5bc01d0187d3b30a69eef997841245f56d7298aa439df",
+  "beforeBytes": 13731,
+  "afterBytes": 14628,
+  "method": "func startSearch() async",
+  "outsideMethodBytes": 8627,
+  "outsideMethodSHA256": "65da5136149993114d148de2ec2757c08ba58d70b6fd7d8d2b9e3c9d89f14528",
+  "wholeFileInverse": true,
+  "controllerSHA256": "410cccf80635ab1f04436d8b033c68bf98ca95c86c88cec9cff885f02620665f",
+  "edits": [
+    {
+      "before": "    func startSearch() async {\n        if query.isEmpty { return }\n",
+      "after": "    func startSearch() async {\n        guard !Task.isCancelled else { return }\n        if query.isEmpty { return }\n\n        // Actor prechecks may return after stopSearch or a source replacement.\n        // That retired starter must not acquire a new search generation.\n        let startGeneration = backendSearchGeneration\n        let startBackend = BackendCoordinator.shared.activeBackendID\n        let startBackendGeneration = BackendCoordinator.shared.generation\n        func isCurrentStart() -> Bool {\n            !Task.isCancelled\n                && backendSearchGeneration == startGeneration\n                && BackendCoordinator.shared.activeBackendID == startBackend\n                && BackendCoordinator.shared.generation == startBackendGeneration\n        }\n"
+    },
+    {
+      "before": "        let enginePaused = await searchEngine.currentlyPaused()\n",
+      "after": "        let enginePaused = await searchEngine.currentlyPaused()\n        guard isCurrentStart() else { return }\n"
+    },
+    {
+      "before": "            await searchEngine.resume()\n",
+      "after": "            await searchEngine.resume()\n            guard isCurrentStart() else { return }\n"
+    },
+    {
+      "before": "        let engineRunning = await searchEngine.isRunning()\n",
+      "after": "        let engineRunning = await searchEngine.isRunning()\n        guard isCurrentStart() else { return }\n"
+    },
+    {
+      "before": "            await searchEngine.pause()\n",
+      "after": "            await searchEngine.pause()\n            guard isCurrentStart() else { return }\n"
+    }
+  ]
+}

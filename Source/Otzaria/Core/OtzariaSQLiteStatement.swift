@@ -31,7 +31,11 @@ final class OtzariaSQLiteStatement {
     }
 
     func bind(_ value: String, at index: Int32) throws {
-        let result = sqlite3_bind_text(statement, index, value, -1, otzariaSQLiteTransient)
+        let byteCount = sqlite3_uint64(value.utf8.count)
+        let result = value.withCString { pointer in
+            sqlite3_bind_text64(statement, index, pointer, byteCount,
+                                otzariaSQLiteTransient, UInt8(SQLITE_UTF8))
+        }
         guard result == SQLITE_OK else {
             throw OtzariaSQLiteError.bindFailed(message: otzariaSQLiteMessage(database), code: result)
         }
@@ -59,12 +63,21 @@ final class OtzariaSQLiteStatement {
 
     func columnString(_ index: Int32) -> String? {
         guard let pointer = sqlite3_column_text(statement, index) else { return nil }
-        return String(cString: UnsafeRawPointer(pointer).assumingMemoryBound(to: CChar.self))
+        let bytes = UnsafeBufferPointer(start: pointer, count: Int(sqlite3_column_bytes(statement, index)))
+        return String(decoding: bytes, as: UTF8.self)
     }
 
     func columnData(_ index: Int32) -> Data? {
-        guard let pointer = sqlite3_column_blob(statement, index) else { return nil }
-        return Data(bytes: pointer, count: Int(sqlite3_column_bytes(statement, index)))
+        guard sqlite3_column_type(statement, index) != SQLITE_NULL else { return nil }
+        let pointer = sqlite3_column_blob(statement, index)
+        let byteCount = Int(sqlite3_column_bytes(statement, index))
+        // SQLite also returns a nil pointer for a zero-length BLOB.
+        if byteCount == 0 {
+            guard sqlite3_errcode(database) != SQLITE_NOMEM else { return nil }
+            return Data()
+        }
+        guard let pointer else { return nil }
+        return Data(bytes: pointer, count: byteCount)
     }
 
     func columnType(_ index: Int32) -> Int32 {

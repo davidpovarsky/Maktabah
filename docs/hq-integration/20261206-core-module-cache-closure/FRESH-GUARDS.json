@@ -1,0 +1,199 @@
+{
+  "allWorkspaceLocksHeld": true,
+  "at": "2026-12-06T03:34:32.702516+00:00",
+  "automaticCleanerAdmission": false,
+  "explicitManualPhaseClose": true,
+  "guards": [
+    {
+      "busy": false,
+      "path": "/Users/m1/builds/otz-integration-library-catalog-lifetime-82e3b3e5/module-cache",
+      "pinnedRetained": true,
+      "protected": false,
+      "treeUnchanged": true,
+      "underBuild": true
+    },
+    {
+      "busy": false,
+      "path": "/Users/m1/builds/otz-integration-library-generic-lifetime-82e3b3e5/module-cache",
+      "pinnedRetained": true,
+      "protected": false,
+      "treeUnchanged": true,
+      "underBuild": true
+    },
+    {
+      "busy": false,
+      "path": "/Users/m1/builds/otz-integration-offline-availability-lifetime-82e3b3e5/module-cache",
+      "pinnedRetained": true,
+      "protected": false,
+      "treeUnchanged": true,
+      "underBuild": true
+    },
+    {
+      "busy": false,
+      "path": "/Users/m1/builds/otz-integration-search-book-scope-82e3b3e5/module-cache",
+      "pinnedRetained": true,
+      "protected": false,
+      "treeUnchanged": true,
+      "underBuild": true
+    },
+    {
+      "busy": false,
+      "path": "/Users/m1/builds/otz-integration-search-start-lifetime-82e3b3e5/module-cache",
+      "pinnedRetained": true,
+      "protected": false,
+      "treeUnchanged": true,
+      "underBuild": true
+    },
+    {
+      "busy": false,
+      "path": "/Users/m1/builds/otz-integration-search-cleanup-82e3b3e5/candidate/module-cache",
+      "pinnedRetained": true,
+      "protected": false,
+      "treeUnchanged": true,
+      "underBuild": true
+    },
+    {
+      "busy": false,
+      "path": "/Users/m1/builds/otz-integration-search-cleanup-82e3b3e5/baseline02/module-cache",
+      "pinnedRetained": true,
+      "protected": false,
+      "treeUnchanged": true,
+      "underBuild": true
+    },
+    {
+      "busy": false,
+      "path": "/Users/m1/builds/otz-integration-search-cleanup-82e3b3e5/baseline/module-cache",
+      "pinnedRetained": true,
+      "protected": false,
+      "treeUnchanged": true,
+      "underBuild": true
+    },
+    {
+      "busy": false,
+      "path": "/Users/m1/builds/otz-integration-library-recovery-owner-82e3b3e5/candidate/module-cache",
+      "pinnedRetained": true,
+      "protected": false,
+      "treeUnchanged": true,
+      "underBuild": true
+    },
+    {
+      "busy": false,
+      "path": "/Users/m1/builds/otz-integration-library-recovery-owner-82e3b3e5/baseline/module-cache",
+      "pinnedRetained": true,
+      "protected": false,
+      "treeUnchanged": true,
+      "underBuild": true
+    },
+    {
+      "busy": false,
+      "path": "/Users/m1/builds/otz-integration-bootstrap-profile-counts-82e3b3e5/candidate/module-cache",
+      "pinnedRetained": true,
+      "protected": false,
+      "treeUnchanged": true,
+      "underBuild": true
+    },
+    {
+      "busy": false,
+      "path": "/Users/m1/builds/otz-integration-bootstrap-profile-counts-82e3b3e5/baseline/module-cache",
+      "pinnedRetained": true,
+      "protected": false,
+      "treeUnchanged": true,
+      "underBuild": true
+    },
+    {
+      "busy": false,
+      "path": "/Users/m1/builds/otz-integration-bootstrap-profile-counts-82e3b3e5/baseline-foundation/module-cache",
+      "pinnedRetained": true,
+      "protected": false,
+      "treeUnchanged": true,
+      "underBuild": true
+    },
+    {
+      "busy": false,
+      "path": "/Users/m1/builds/otz-integration-zayit-cancel-82e3b3e5/candidate01/module-cache",
+      "pinnedRetained": true,
+      "protected": false,
+      "treeUnchanged": true,
+      "underBuild": true
+    },
+    {
+      "busy": false,
+      "path": "/Users/m1/builds/otz-integration-zayit-cancel-82e3b3e5/baseline01/module-cache",
+      "pinnedRetained": true,
+      "protected": false,
+      "treeUnchanged": true,
+      "underBuild": true
+    },
+    {
+      "busy": false,
+      "path": "/Users/m1/builds/otz-integration-zayit-mutation-82e3b3e5/candidate01/module-cache",
+      "pinnedRetained": true,
+      "protected": false,
+      "treeUnchanged": true,
+      "underBuild": true
+    },
+    {
+      "busy": false,
+      "path": "/Users/m1/builds/otz-integration-zayit-mutation-82e3b3e5/baseline01/module-cache",
+      "pinnedRetained": true,
+      "protected": false,
+      "treeUnchanged": true,
+      "underBuild": true
+    },
+    {
+      "busy": false,
+      "path": "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/candidate01/module-cache",
+      "pinnedRetained": true,
+      "protected": false,
+      "treeUnchanged": true,
+      "underBuild": true
+    },
+    {
+      "busy": false,
+      "path": "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/baseline02/module-cache",
+      "pinnedRetained": true,
+      "protected": false,
+      "treeUnchanged": true,
+      "underBuild": true
+    },
+    {
+      "busy": false,
+      "path": "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/baseline03/module-cache",
+      "pinnedRetained": true,
+      "protected": false,
+      "treeUnchanged": true,
+      "underBuild": true
+    },
+    {
+      "busy": false,
+      "path": "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/baseline01/module-cache",
+      "pinnedRetained": true,
+      "protected": false,
+      "treeUnchanged": true,
+      "underBuild": true
+    }
+  ],
+  "liveLeases": [
+    {
+      "before_bytes": 8521166848,
+      "command_kind": "manual-closed-swift-module-cache-retirement",
+      "derived": "/Users/m1/caches/managed/derived/e0d56942c635da2cd116f738",
+      "estimate_incremental_bytes": 67108864,
+      "job_key": "e0d56942c635da2cd116f738",
+      "package_key": "0ae6ee5dd9e3b44b1b58c183",
+      "packages": "/Users/m1/caches/managed/packages/0ae6ee5dd9e3b44b1b58c183",
+      "pid": 80696,
+      "profile": "core-completed-module-cache-closure01-82e3b3e5",
+      "project": "Maktabah / Otzaria",
+      "sources": "/Users/m1/caches/managed/sources/e0d56942c635da2cd116f738",
+      "started": "2026-12-06T03:34:29.302981+00:00",
+      "state": "running",
+      "workspace": "/Users/m1/builds/otz-integration-core-cache-closure-82e3b3e5",
+      "workspace_lock_key": "27b7bdd9c741eab10647dfd3.workspace.lock"
+    }
+  ],
+  "snapshotSHA256": {
+    "openFiles": "2025843c3ca7a675ee69ce6be2a83df4427a5bbc85434a1ff6505a2066dab93d",
+    "processArgs": "a47d184f12874cf1f36f623937d5996fa4fbe597d612c0e2d0e147bf440a4e85"
+  }
+}

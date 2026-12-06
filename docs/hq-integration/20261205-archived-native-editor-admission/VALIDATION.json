@@ -1,0 +1,37 @@
+{
+  "Scripts/CI/original_editor_local_admission.py": {
+    "bytes": 49775,
+    "sha256": "8303bbefd4dd720ad173b97a006c7e5043c4ee16b90faa46e7e482041bd3f912"
+  },
+  "Scripts/CI/original_editor_production_admission.py": {
+    "bytes": 12598,
+    "sha256": "55e580a47e31485ac530b36ad97b5750b5b2184c76ce452a5abff0a5166b9701"
+  },
+  "Scripts/CI/prepare-local-original-editor-input.py": {
+    "bytes": 23243,
+    "sha256": "5ca7036ebaf6b3479f68c20479da0cb915dff76e8e064f8f5b7c68942f9c9c3c"
+  },
+  "Scripts/CI/test_original_editor_archived_application_admission.py": {
+    "bytes": 21096,
+    "sha256": "94c3f0fe5fdd6eaa50eccb5334157ec33d067449cc84aad1a0b61d0e60f6b5eb"
+  },
+  "Tests/HQ/archived-native-component-04e0.json": {
+    "bytes": 8294,
+    "sha256": "61bbbba15e2645a261066a21633e9ecd2bd6539d9eae4559798ee87734d3d8f3"
+  },
+  "validation": {
+    "actual_abi_receipt_sha256": "51de8053cd3ae2e0376a4a9f33f7c271e12a9e5f6ae5f1edd4cca2dbdb8dd45f",
+    "actual_source": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507",
+    "archive_packaging": "NOT_RUN_PENDING_ACTUAL_DEBUG_COMPLETE",
+    "failed": 0,
+    "framework_compilations": 0,
+    "native_tests": 0,
+    "new_transport_controls": 21,
+    "old_native_run": "46259857756",
+    "old_native_source": "04e0ab2c916542597a40f3a84669cee7fc44d529",
+    "passed": 41,
+    "simulators": 0,
+    "source_before_receipt_sha256": "2476b5f69825aee950cfebf7e63af56d6659b1368f29da3bbf57b58f28e4fec9",
+    "unchanged_local_donor_controls": 20
+  }
+}

@@ -1,0 +1,405 @@
+{
+  "path": "RAW.tar.gz",
+  "bytes": 731117,
+  "sha256": "820f541b5b09a75f39653d36ce5e801b3aa0a235a293b42c1a66056586294153",
+  "members": 79,
+  "exactReadback": true,
+  "files": [
+    {
+      "name": "preparation/ADMISSION.json",
+      "bytes": 1591,
+      "sha256": "fed75fe44048f557b0b6bffe17265bff39b8dff9a232defb56f382dd3d2abbe9"
+    },
+    {
+      "name": "preparation/CLOSED-LEASE.json",
+      "bytes": 871,
+      "sha256": "1baea3487d8008254ba8861ae289ff845a121b76fc0ac1891cd3b785fab9a5db"
+    },
+    {
+      "name": "preparation/COMMANDS.json",
+      "bytes": 1407,
+      "sha256": "ddb053760f7e8a19459024f2206b4d6102f9d0cdf8e9185982a12dc6b9ea6d96"
+    },
+    {
+      "name": "preparation/RESULT.json",
+      "bytes": 4056,
+      "sha256": "2fd27835f52160b996ab92b0fe7ac19fc2ef0ec66a49f342ab5ea08e6f3c2589"
+    },
+    {
+      "name": "preparation/checkout.stderr",
+      "bytes": 77,
+      "sha256": "b53980359db407bec8a2a61d71aec25562c63e2ebd5a8c0745442dcffe211a93"
+    },
+    {
+      "name": "preparation/checkout.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/fetch.stderr",
+      "bytes": 123,
+      "sha256": "08df295f9eb8489ce98bef92e9dd2e651f21fafdfe38738668f484ff5d9b0b86"
+    },
+    {
+      "name": "preparation/fetch.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/filter.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/filter.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/head.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/head.stdout",
+      "bytes": 41,
+      "sha256": "a1be0807da43aa5b836c1c8eae76c110e6b8158894a45afca332dc86543f5c71"
+    },
+    {
+      "name": "preparation/init.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/init.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/origin.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/origin.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/promisor.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/promisor.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/sparse-init.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/sparse-init.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/sparse-set.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/sparse-set.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/status.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/status.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/supervisor.py",
+      "bytes": 4687,
+      "sha256": "b670954263e3f69c8a3085d972d9453fb2d8057b1df6c19e5f7de124daf01141"
+    },
+    {
+      "name": "baseline01/COMMAND.json",
+      "bytes": 794,
+      "sha256": "daebc1e1496ecdecb24b9f22da028bafca680f227d7cb2046e9408b301180105"
+    },
+    {
+      "name": "baseline01/INPUTS.json",
+      "bytes": 7351,
+      "sha256": "24329f580fd48855e46b5aa600faa60e167107326a0e7374476bcba00baf84ab"
+    },
+    {
+      "name": "baseline01/RESULT.json",
+      "bytes": 17725,
+      "sha256": "5c16e6e3550786794cf2866b61d95a72dd17856e06394460f3e4d41f6590e369"
+    },
+    {
+      "name": "baseline01/compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "baseline01/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "baseline01/controls",
+      "bytes": 1207336,
+      "sha256": "837611b092506bc86ef59d01deae3063ab1728fc902b747fbf2caa27047a5aff"
+    },
+    {
+      "name": "baseline01/original-inputs/BackendCoordinator.swift",
+      "bytes": 39930,
+      "sha256": "1edb32c791991cf8756a16bbc2876f01a96e6aa680bbef3d09d04bf3c4065250"
+    },
+    {
+      "name": "baseline01/original-inputs/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "name": "baseline01/original-inputs/LibraryDataManager.swift",
+      "bytes": 45333,
+      "sha256": "05653a3a9e7f86bd0825f65961afe39f8e34d54e5ff137317d14504b788dfa17"
+    },
+    {
+      "name": "baseline01/original-inputs/LibraryViewModel.swift",
+      "bytes": 11914,
+      "sha256": "70a31e00e7d9b6a37fb6fd64ed58f6588d4d4eed04834f9b465b06593e937560"
+    },
+    {
+      "name": "baseline01/original-inputs/ObserversLibrary.swift",
+      "bytes": 3614,
+      "sha256": "ae79ca191e498df036717dc318b1dc62a168c9edc1abac78957d75446dc60b2c"
+    },
+    {
+      "name": "baseline01/run.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "baseline01/run.stdout",
+      "bytes": 10220,
+      "sha256": "4a2da35b3d1f0316efb77ddd605d5d4647cd555d55607ce9a6a25b80df2490c7"
+    },
+    {
+      "name": "baseline01/sources/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "name": "baseline01/sources/LibraryCatalogLifetimeControls.swift",
+      "bytes": 12908,
+      "sha256": "fff913f9ef48b78c9d9fcf90d9c04ec9031aea65657c30c9acfe1390d80bf043"
+    },
+    {
+      "name": "baseline01/sources/OriginalLibraryCatalogLifetime.swift",
+      "bytes": 16849,
+      "sha256": "1e6e4c5f842cce42082576d7cab96ddf771630ea79007b6092a7f6455cef90bb"
+    },
+    {
+      "name": "baseline01/swift-version.txt",
+      "bytes": 128,
+      "sha256": "1b207d5b85484205225f907ee34c5c63fcf5ba15260fad7ceb129191841e9908"
+    },
+    {
+      "name": "baseline01-supervisor/ADMISSION.json",
+      "bytes": 1574,
+      "sha256": "1dacee85ba71023dd8260fa9e691e0b42f7d7ce1887869c37de4d052076ee757"
+    },
+    {
+      "name": "baseline01-supervisor/CLOSED-LEASE.json",
+      "bytes": 900,
+      "sha256": "66e9a2bcc951edb68f210de310195361c61e5977a0119e9d0322a4cbc31293e5"
+    },
+    {
+      "name": "baseline01-supervisor/COMMAND.json",
+      "bytes": 580,
+      "sha256": "a58f8cba026fab7ac32664ea701b0904b10570ebaf44fb7d136579d049afe25c"
+    },
+    {
+      "name": "baseline01-supervisor/RESULT.json",
+      "bytes": 19280,
+      "sha256": "4f87daf9ceda3078813cd9854dcf8a815832b54b53057bb182c12876f7860b69"
+    },
+    {
+      "name": "baseline01-supervisor/TEST-PREPARATION-STATUS.txt",
+      "bytes": 165,
+      "sha256": "31f9a99cf69741f744a63d94040759007169e67d7e2f9e23cd6b488f23134b4f"
+    },
+    {
+      "name": "baseline01-supervisor/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "baseline01-supervisor/stdout",
+      "bytes": 108,
+      "sha256": "492d4ca1e82725f1d3f7881fa2b76212923b899c01f5e7a564282114e1d30f8c"
+    },
+    {
+      "name": "baseline01-supervisor/supervisor.py",
+      "bytes": 35169,
+      "sha256": "573df12283287585314691da2642e0f603ec9a752e36e05993f50f2c1f122ea7"
+    },
+    {
+      "name": "candidate01/COMMAND.json",
+      "bytes": 798,
+      "sha256": "07e89c9559b4731ccabe678d2f1ea40fc80bfc7ac84952590fb63ac1bbb220f0"
+    },
+    {
+      "name": "candidate01/INPUTS.json",
+      "bytes": 7354,
+      "sha256": "93290694ae8525d53de1937c0441eb4fbfdf7335373376d5b3f06ed381007a55"
+    },
+    {
+      "name": "candidate01/RESULT.json",
+      "bytes": 15515,
+      "sha256": "b3f052010f29690e3eaedb0c636efe8f92e88a910dc23fdc60cb39ac4724b74c"
+    },
+    {
+      "name": "candidate01/compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "candidate01/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "candidate01/controls",
+      "bytes": 1212792,
+      "sha256": "b35138bf3026e1e8f4fe025efe283610d2133fc6cc6489a73832edf541aa7d29"
+    },
+    {
+      "name": "candidate01/original-inputs/BackendCoordinator.swift",
+      "bytes": 39930,
+      "sha256": "1edb32c791991cf8756a16bbc2876f01a96e6aa680bbef3d09d04bf3c4065250"
+    },
+    {
+      "name": "candidate01/original-inputs/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "name": "candidate01/original-inputs/LibraryDataManager.swift",
+      "bytes": 47964,
+      "sha256": "047687d9a927aa96307ad11ffaa79c461fc2567c35ff0525e69a160377639ef0"
+    },
+    {
+      "name": "candidate01/original-inputs/LibraryViewModel.swift",
+      "bytes": 11914,
+      "sha256": "70a31e00e7d9b6a37fb6fd64ed58f6588d4d4eed04834f9b465b06593e937560"
+    },
+    {
+      "name": "candidate01/original-inputs/ObserversLibrary.swift",
+      "bytes": 3614,
+      "sha256": "ae79ca191e498df036717dc318b1dc62a168c9edc1abac78957d75446dc60b2c"
+    },
+    {
+      "name": "candidate01/run.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "candidate01/run.stdout",
+      "bytes": 8660,
+      "sha256": "4f856f50f07917f41446a0fe1d27202fbb19b4931503d56e2c7ac9c383514b2f"
+    },
+    {
+      "name": "candidate01/sources/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "name": "candidate01/sources/LibraryCatalogLifetimeControls.swift",
+      "bytes": 12908,
+      "sha256": "fff913f9ef48b78c9d9fcf90d9c04ec9031aea65657c30c9acfe1390d80bf043"
+    },
+    {
+      "name": "candidate01/sources/OriginalLibraryCatalogLifetime.swift",
+      "bytes": 19480,
+      "sha256": "918f79b9c52d9b660304cc1a221fe0cb69cd58ba6a2a664de3ab19e979dc8611"
+    },
+    {
+      "name": "candidate01/swift-version.txt",
+      "bytes": 128,
+      "sha256": "1b207d5b85484205225f907ee34c5c63fcf5ba15260fad7ceb129191841e9908"
+    },
+    {
+      "name": "candidate01-supervisor/ADMISSION.json",
+      "bytes": 1575,
+      "sha256": "04242d3b5df8ed77f1b1e477f1caab67b00e964b077b38a3c15218f07f9a5acf"
+    },
+    {
+      "name": "candidate01-supervisor/CLOSED-LEASE.json",
+      "bytes": 903,
+      "sha256": "3fb32fa0ae56982bc42f8a6d971b4d09831953e58c27e8cb9af7b147a392eca8"
+    },
+    {
+      "name": "candidate01-supervisor/COMMAND.json",
+      "bytes": 581,
+      "sha256": "adfdca0ee86789d8d192c96a0496eb0fc472241d3a3e85dfc880ecbae8bf53a7"
+    },
+    {
+      "name": "candidate01-supervisor/PRODUCT-INVERSE.json",
+      "bytes": 7600,
+      "sha256": "ee443fdfb03c7a4bd86c0f0a57919cd61db6b12b39ee6ac8ae5fe193e1c22326"
+    },
+    {
+      "name": "candidate01-supervisor/PRODUCT.patch",
+      "bytes": 6683,
+      "sha256": "6bbd7b1bd576549f0a39264cacb6a2a45b455085796a254a28b343ebd9a51700"
+    },
+    {
+      "name": "candidate01-supervisor/RESULT.json",
+      "bytes": 16954,
+      "sha256": "722c1981efad0095834c0d77ecd0b7e3cf9c7279407bc31b741b33f7090795d9"
+    },
+    {
+      "name": "candidate01-supervisor/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "candidate01-supervisor/stdout",
+      "bytes": 108,
+      "sha256": "907bb8b48b6e907318d0517b35a05c2b31fb7674e63a7cae18202397a17d389d"
+    },
+    {
+      "name": "candidate01-supervisor/supervisor.py",
+      "bytes": 11407,
+      "sha256": "1743d6390b8c436dbf1d386219a12d468949d26a5fe3ffac7df4ec04db863752"
+    },
+    {
+      "name": "test-source/LibraryCatalogLifetimeFixtures.swift",
+      "bytes": 6660,
+      "sha256": "85987dccc6a3ba460ff6752605c7da0400a1b09a6db20cff3883611b0903470b"
+    },
+    {
+      "name": "test-source/LibraryCatalogLifetimeControls.swift",
+      "bytes": 12908,
+      "sha256": "fff913f9ef48b78c9d9fcf90d9c04ec9031aea65657c30c9acfe1390d80bf043"
+    },
+    {
+      "name": "test-source/LibraryCatalogLifetimeTests.py",
+      "bytes": 9279,
+      "sha256": "15746d5e438db3ff96ec66d5a036c5f7b6ebfb580b1fe82268e93d5dccba92cf"
+    }
+  ],
+  "excluded": "Owned module-cache retained on pinned Mac; no source/binary/receipt excluded"
+}

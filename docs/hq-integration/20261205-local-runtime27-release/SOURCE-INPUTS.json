@@ -1,0 +1,27 @@
+{
+  "codeCommit": "b328cb865c9cbd4293b7cd6b63de51502099525f",
+  "paths": {
+    "Scripts/CI/runtime27.py": {
+      "git_blob": "3c1de5b99be2e192be18743f1d462f39f21e07a6",
+      "sha256": "af8c20a986826f7e602626d6afd3b658141d3d9c303041f13f7c07af0746332f"
+    },
+    "Scripts/CI/runtime27-release.py": {
+      "git_blob": "4384f5ef36b18f89725738631b95e5cec68cf7aa",
+      "sha256": "19bc0772c07ba2d3702b0e9eddbc21968f16eacda0f5d20f8618cae150c35d2a"
+    },
+    "Scripts/CI/runtime27_release_handoff.py": {
+      "git_blob": "33a96a0f3abe8167ec834689bca54481febe3b66",
+      "sha256": "907b7604574103b0f3c09169634d2121407c57662eaf56a749b87562806e6509"
+    },
+    "Scripts/CI/verify-runtime27-release-gate.py": {
+      "git_blob": "8698d96877f3f337d60de6fa4909d045bfab2afd",
+      "sha256": "f02645ad9393a96aaa3feb11822f7e8aaea16b19a2fc914f4cfee8131112a353"
+    },
+    "Scripts/CI/test-runtime27-local-release.py": {
+      "git_blob": "c020933e5980e78c2bacab953e611982bd603958",
+      "sha256": "1280b5bc13ac4cfd2887e0704238a5f36d2c8bb8bfcf830eefc569c0b53dcca5"
+    }
+  },
+  "productSourceChanged": false,
+  "sdkContractChanged": false
+}

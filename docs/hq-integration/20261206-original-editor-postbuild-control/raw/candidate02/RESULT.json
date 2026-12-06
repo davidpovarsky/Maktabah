@@ -1,0 +1,41 @@
+{
+  "utc": "2026-12-06T00:54:16.003179+00:00",
+  "commands": [
+    {
+      "label": "same-six",
+      "argv": [
+        "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+        "-B",
+        "/Users/m1/builds/otz-integration-editor-postbuild-82e3b3e5/baseline/postbuild_rejection_baseline.py",
+        "/Users/m1/builds/otz-integration-editor-postbuild-82e3b3e5/source"
+      ],
+      "returncode": 0,
+      "seconds": 0.09998212499999999,
+      "tests": 6,
+      "stdout_sha256": "b44be57aceaf845e5e3a90c3cdabef8d69d5d268d11e1944daed83b80307f3bb",
+      "stderr_sha256": "a9cd818dc6f977e287b61736ba5b7ea7255e0f1cd6f64d456de9a9007045803c"
+    },
+    {
+      "label": "current-and-legacy",
+      "argv": [
+        "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "test_original_editor_postbuild_control",
+        "test_original_editor_external_debug_control",
+        "test_original_editor_archived_application_admission",
+        "test_original_editor_local_admission"
+      ],
+      "returncode": 0,
+      "seconds": 0.678281292,
+      "tests": 66,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "1bfcfd7a4ebec6b8780d8cd0e20839d0969ed7f7068a3c6eb4efcc578282bcb0"
+    }
+  ],
+  "fixture_sha256": "6188b08f8972e360e5755c5ace2f12fbbc4451c48d48eee9a46881773a32e589",
+  "production_source_unchanged_since_candidate01": true,
+  "native_builds": 0,
+  "native_acceptance": false
+}

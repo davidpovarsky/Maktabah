@@ -1,0 +1,286 @@
+   Compiling libc v0.2.189
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.24
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.11
+   Compiling cfg-if v1.0.4
+   Compiling memchr v2.8.3
+   Compiling pkg-config v0.3.34
+   Compiling serde_core v1.0.229
+   Compiling version_check v0.9.5
+   Compiling equivalent v1.0.2
+   Compiling allocator-api2 v0.2.21
+   Compiling serde v1.0.229
+   Compiling foldhash v0.2.0
+   Compiling once_cell v1.21.4
+   Compiling hashbrown v0.16.1
+   Compiling generic-array v0.14.7
+   Compiling zerocopy v0.8.56
+   Compiling regex-syntax v0.8.11
+   Compiling rle-decode-fast v1.0.3
+   Compiling zstd-safe v7.2.4
+   Compiling ahash v0.8.12
+   Compiling crossbeam-utils v0.8.22
+   Compiling smallvec v1.15.2
+   Compiling futures-sink v0.3.34
+   Compiling zmij v1.0.23
+   Compiling typenum v1.20.1
+   Compiling jobserver v0.1.35
+   Compiling futures-core v0.3.34
+   Compiling pin-project-lite v0.2.17
+   Compiling syn v3.0.3
+   Compiling syn v2.0.119
+   Compiling cc v1.4.3
+   Compiling futures-channel v0.3.34
+   Compiling futures-task v0.3.34
+   Compiling dary_heap v0.3.9
+   Compiling crunchy v0.2.4
+   Compiling crc32fast v1.5.0
+   Compiling serde_json v1.0.151
+   Compiling siphasher v1.0.3
+   Compiling byteorder v1.5.0
+   Compiling slab v0.4.12
+   Compiling futures-io v0.3.34
+   Compiling adler32 v1.2.0
+   Compiling no_std_io2 v0.9.4
+   Compiling aho-corasick v1.1.5
+   Compiling powerfmt v0.2.0
+   Compiling zstd-sys v2.0.16+zstd.1.5.7
+   Compiling deranged v0.5.8
+   Compiling stable_deref_trait v1.2.1
+   Compiling strsim v0.11.1
+   Compiling num-conv v0.2.2
+   Compiling autocfg v1.5.1
+   Compiling crossbeam-epoch v0.9.20
+   Compiling ident_case v1.0.1
+   Compiling itoa v1.0.18
+   Compiling rustversion v1.0.23
+   Compiling time-core v0.1.9
+   Compiling log v0.4.33
+   Compiling regex-automata v0.4.18
+   Compiling num-traits v0.2.19
+   Compiling time v0.3.55
+   Compiling ownedbytes v0.9.0
+   Compiling libflate_lz77 v2.3.0
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling rustix v1.1.4
+   Compiling either v1.17.0
+   Compiling getrandom v0.4.3
+   Compiling serde_derive v1.0.229
+   Compiling futures-macro v0.3.34
+   Compiling hashbrown v0.14.5
+   Compiling darling_core v0.23.0
+   Compiling async-trait v0.1.92
+   Compiling object v0.37.3
+   Compiling futures-util v0.3.34
+   Compiling prettyplease v0.2.37
+   Compiling bitflags v2.13.1
+   Compiling typeid v1.0.3
+   Compiling crossbeam-deque v0.8.7
+   Compiling parking_lot_core v0.9.12
+   Compiling regex v1.13.1
+   Compiling digest v0.10.7
+   Compiling bitpacking v0.9.3
+   Compiling libflate v2.3.1
+   Compiling darling_macro v0.23.0
+   Compiling phf_shared v0.13.1
+   Compiling proc-macro-error-attr3 v3.1.0
+   Compiling errno v0.3.14
+   Compiling adler2 v2.0.1
+   Compiling utf8-ranges v1.0.5
+   Compiling vcpkg v0.2.15
+   Compiling erased-serde v0.4.10
+   Compiling rayon-core v1.13.0
+   Compiling anyhow v1.0.104
+   Compiling scopeguard v1.2.0
+   Compiling fastrand v2.5.0
+   Compiling gimli v0.32.3
+   Compiling phf_generator v0.13.1
+   Compiling tantivy-common v0.11.0
+   Compiling lock_api v0.4.14
+   Compiling tantivy-fst v0.5.0 (/Users/m1/builds/otz-integration-release-82e3b3e5/source/Vendor/OtzariaSearchEngine/Checkout/otzaria_search_engine/rust/vendor/tantivy-fst)
+   Compiling libsqlite3-sys v0.30.1
+   Compiling proc-macro-error3 v3.1.0
+   Compiling miniz_oxide v0.8.9
+   Compiling darling v0.23.0
+   Compiling tantivy-bitpacker v0.10.0
+   Compiling itertools v0.14.0
+   Compiling dart-sys v4.1.5
+   Compiling oslog v0.2.0
+   Compiling typetag v0.2.23
+   Compiling addr2line v0.25.1
+   Compiling murmurhash32 v0.3.1
+   Compiling portable-atomic v1.15.0
+   Compiling rustc-demangle v0.1.28
+   Compiling minimal-lexical v0.2.1
+   Compiling build-target v0.4.0
+   Compiling utf8parse v0.2.2
+   Compiling thiserror v2.0.20
+   Compiling anstyle-parse v1.0.0
+   Compiling nom v7.1.3
+   Compiling flutter_rust_bridge v2.12.0
+   Compiling tantivy-stacker v0.7.0
+   Compiling bon-macros v3.9.3
+   Compiling dashmap v5.5.3
+   Compiling ordered-float v5.3.0
+   Compiling phf_codegen v0.13.1
+   Compiling backtrace v0.3.76
+   Compiling futures-executor v0.3.34
+   Compiling md-5 v0.10.6
+   Compiling thiserror-impl v2.0.20
+   Compiling typetag-impl v0.2.23
+   Compiling num_cpus v1.17.0
+   Compiling anstyle-query v1.1.5
+   Compiling fastdivide v0.4.2
+   Compiling hex v0.4.3
+   Compiling atomic v0.5.3
+   Compiling downcast-rs v2.0.2
+   Compiling is_terminal_polyfill v1.70.2
+   Compiling inventory v0.3.24
+   Compiling rustc-hash v2.1.3
+   Compiling colorchoice v1.0.5
+   Compiling anstyle v1.0.14
+   Compiling fnv v1.0.7
+   Compiling foldhash v0.1.5
+   Compiling jiff-core v0.1.0
+   Compiling hashbrown v0.15.5
+   Compiling anstream v1.0.0
+   Compiling tantivy-query-grammar v0.26.0
+   Compiling tempfile v3.27.0
+   Compiling jiff v0.2.35
+   Compiling allo-isolate v0.1.27
+   Compiling flutter_rust_bridge_macros v2.12.0
+   Compiling threadpool v1.8.1
+   Compiling phf v0.13.1
+   Compiling futures v0.3.34
+   Compiling jieba-macros v0.10.3
+   Compiling rayon v1.12.0
+   Compiling bon v3.9.3
+   Compiling fs4 v0.13.1
+   Compiling uuid v1.24.1
+   Compiling sketches-ddsketch v0.4.1
+   Compiling rust-stemmers v1.2.0
+   Compiling tantivy-tokenizer-api v0.7.0
+   Compiling arc-swap v1.9.2
+   Compiling env_filter v2.0.0
+   Compiling hashlink v0.9.1
+   Compiling delegate-attr v0.3.1
+   Compiling measure_time v0.9.0
+   Compiling crossbeam-channel v0.5.16
+   Compiling tokio v1.53.1
+   Compiling cpufeatures v0.2.17
+   Compiling memmap2 v0.9.11
+   Compiling cedarwood v0.5.0
+   Compiling lru v0.16.4
+   Compiling census v0.4.2
+   Compiling levenshtein_automata v0.2.1
+   Compiling base64 v0.22.1
+   Compiling fallible-iterator v0.3.0
+   Compiling bytecount v0.6.9
+   Compiling lz4_flex v0.13.1
+   Compiling datasketches v0.2.0
+   Compiling htmlescape v0.3.1
+   Compiling lazy_static v1.5.0
+   Compiling oneshot v0.1.13
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling env_logger v0.11.11
+   Compiling sha2 v0.10.9
+   Compiling otzaria_search_engine_ios v0.1.0 (/Users/m1/builds/otz-integration-release-82e3b3e5/source/Vendor/OtzariaSearchEngine/ios_bridge)
+   Compiling rusqlite v0.32.1
+   Compiling lru v0.12.5
+   Compiling unicode-segmentation v1.13.3
+   Compiling zstd v0.13.3
+   Compiling include-flate-compress v0.3.4
+   Compiling include-flate-codegen v0.3.4
+   Compiling tantivy-sstable v0.7.0
+   Compiling include-flate v0.3.4
+   Compiling tantivy-columnar v0.7.0
+   Compiling jieba-rs v0.10.3
+   Compiling tantivy v0.26.1
+   Compiling search_engine v0.1.0 (/Users/m1/builds/otz-integration-release-82e3b3e5/source/Vendor/OtzariaSearchEngine/Checkout/otzaria_search_engine/rust)
+warning: use of deprecated method `std::sync::atomic::Atomic::<usize>::fetch_update`: renamed to `try_update` for consistency
+   --> src/exact_occurrences.rs:106:14
+    |
+106 |             .fetch_update(Ordering::AcqRel, Ordering::Acquire, |count| {
+    |              ^^^^^^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+help: replace the use of the deprecated method
+    |
+106 -             .fetch_update(Ordering::AcqRel, Ordering::Acquire, |count| {
+106 +             .try_update(Ordering::AcqRel, Ordering::Acquire, |count| {
+    |
+
+warning: `otzaria_search_engine_ios` (lib test) generated 1 warning (run `cargo fix --lib -p otzaria_search_engine_ios --tests` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 28.94s
+     Running unittests src/lib.rs (target/debug/build/otzaria_search_engine_ios/084cc18ef8eed52c/out/otzaria_search_engine_ios-084cc18ef8eed52c)
+
+running 22 tests
+test exact_occurrences::tests::ffi_cancel_finishes_while_actual_engine_mutex_remains_held ... [2026-12-05T17:34:49Z INFO  search_engine::api::search_engine] add_text_book 'occurrence fixture 1': 1 docs, 13 bytes in 455.792µs (prepare 231.5µs, enqueue 111.583µs)
+[2026-12-05T17:34:49Z INFO  search_engine::api::search_engine] commit: 50.555375ms (reader reload 487.292µs)
+ok
+test exact_occurrences::tests::ffi_concurrent_duplicate_execute_cannot_start_a_second_count ... [2026-12-05T17:34:49Z INFO  search_engine::api::search_engine] add_text_book 'occurrence fixture 1': 1 docs, 13 bytes in 43.292µs (prepare 11.042µs, enqueue 14.875µs)
+[2026-12-05T17:34:49Z INFO  search_engine::api::search_engine] commit: 45.727625ms (reader reload 435.292µs)
+ok
+test exact_occurrences::tests::ffi_counts_two_positions_separately_from_one_matching_document ... [2026-12-05T17:34:49Z INFO  search_engine::api::search_engine] add_text_book 'occurrence fixture 1': 1 docs, 13 bytes in 52.583µs (prepare 14.541µs, enqueue 21.542µs)
+[2026-12-05T17:34:49Z INFO  search_engine::api::search_engine] commit: 52.652625ms (reader reload 457.833µs)
+ok
+test exact_occurrences::tests::ffi_deadline_finishes_while_actual_engine_mutex_remains_held ... [2026-12-05T17:34:49Z INFO  search_engine::api::search_engine] add_text_book 'occurrence fixture 1': 1 docs, 13 bytes in 42.459µs (prepare 10.5µs, enqueue 15.833µs)
+[2026-12-05T17:34:49Z INFO  search_engine::api::search_engine] commit: 73.429209ms (reader reload 602.584µs)
+ok
+test exact_occurrences::tests::ffi_excludes_actual_deleted_postings_and_returns_delete_snapshot ... [2026-12-05T17:34:49Z INFO  search_engine::api::search_engine] add_text_book 'occurrence fixture 1': 1 docs, 20 bytes in 71.5µs (prepare 23.5µs, enqueue 28.833µs)
+[2026-12-05T17:34:49Z INFO  search_engine::api::search_engine] add_text_book 'occurrence fixture 2': 1 docs, 6 bytes in 26.292µs (prepare 4.333µs, enqueue 14.333µs)
+[2026-12-05T17:34:50Z INFO  search_engine::api::search_engine] commit: 225.281375ms (reader reload 2.518459ms)
+[2026-12-05T17:34:50Z INFO  search_engine::api::search_engine] optimize: 2 → 1 segments in 191.713791ms
+[2026-12-05T17:34:50Z INFO  search_engine::api::search_engine] commit: 49.085292ms (reader reload 1.028ms)
+ok
+test exact_occurrences::tests::ffi_keeps_original_book_and_facet_scope_dimensions ... [2026-12-05T17:34:50Z INFO  search_engine::api::search_engine] add_text_book 'occurrence fixture 1': 1 docs, 13 bytes in 185.083µs (prepare 67.042µs, enqueue 61.625µs)
+[2026-12-05T17:34:50Z INFO  search_engine::api::search_engine] add_text_book 'occurrence fixture 2': 1 docs, 6 bytes in 90.417µs (prepare 45.916µs, enqueue 21.875µs)
+[2026-12-05T17:34:50Z INFO  search_engine::api::search_engine] add_text_book 'occurrence fixture 3': 1 docs, 20 bytes in 79.709µs (prepare 20.417µs, enqueue 26.833µs)
+[2026-12-05T17:34:50Z INFO  search_engine::api::search_engine] commit: 369.829459ms (reader reload 3.222875ms)
+ok
+test exact_occurrences::tests::ffi_null_and_poisoned_engine_fail_without_scalar ... [2026-12-05T17:34:50Z INFO  search_engine::api::search_engine] add_text_book 'occurrence fixture 1': 1 docs, 13 bytes in 197.625µs (prepare 56.291µs, enqueue 85.708µs)
+[2026-12-05T17:34:51Z INFO  search_engine::api::search_engine] commit: 96.002584ms (reader reload 1.934375ms)
+ok
+test exact_occurrences::tests::ffi_panics_stay_inside_the_new_boundary_without_numeric_success ... [2026-12-05T17:34:51Z INFO  search_engine::api::search_engine] add_text_book 'occurrence fixture 1': 1 docs, 13 bytes in 190.208µs (prepare 54.625µs, enqueue 69.666µs)
+[2026-12-05T17:34:51Z INFO  search_engine::api::search_engine] commit: 186.311834ms (reader reload 1.689625ms)
+ok
+test exact_occurrences::tests::ffi_post_count_cancellation_discards_already_serialized_success ... [2026-12-05T17:34:51Z INFO  search_engine::api::search_engine] add_text_book 'occurrence fixture 1': 1 docs, 13 bytes in 194.333µs (prepare 54.792µs, enqueue 68.625µs)
+[2026-12-05T17:34:51Z INFO  search_engine::api::search_engine] commit: 178.5745ms (reader reload 1.903083ms)
+ok
+test exact_occurrences::tests::ffi_post_count_deadline_discards_already_serialized_success ... [2026-12-05T17:34:51Z INFO  search_engine::api::search_engine] add_text_book 'occurrence fixture 1': 1 docs, 13 bytes in 186.291µs (prepare 55.25µs, enqueue 66.375µs)
+[2026-12-05T17:34:51Z INFO  search_engine::api::search_engine] commit: 171.337375ms (reader reload 2.530666ms)
+ok
+test exact_occurrences::tests::ffi_preserves_all_budget_failures_without_partial_numeric_value ... [2026-12-05T17:34:52Z INFO  search_engine::api::search_engine] add_text_book 'occurrence fixture 1': 1 docs, 13 bytes in 66.375µs (prepare 21.5µs, enqueue 25.917µs)
+[2026-12-05T17:34:52Z INFO  search_engine::api::search_engine] commit: 110.625792ms (reader reload 631.625µs)
+ok
+test exact_occurrences::tests::ffi_registry_capacity_is_strict_and_released_capacity_recovers ... ok
+test exact_occurrences::tests::ffi_rejects_overflowing_or_excessive_control_limits ... ok
+test exact_occurrences::tests::ffi_rejects_unsupported_modes_options_and_multiple_analyzed_tokens ... [2026-12-05T17:34:52Z INFO  search_engine::api::search_engine] add_text_book 'occurrence fixture 1': 1 docs, 13 bytes in 52.875µs (prepare 13.292µs, enqueue 23.041µs)
+[2026-12-05T17:34:52Z INFO  search_engine::api::search_engine] commit: 129.993334ms (reader reload 1.544125ms)
+ok
+test exact_occurrences::tests::ffi_release_after_serialization_cancels_the_still_owned_call ... [2026-12-05T17:34:52Z INFO  search_engine::api::search_engine] add_text_book 'occurrence fixture 1': 1 docs, 13 bytes in 410.834µs (prepare 57.125µs, enqueue 71.375µs)
+[2026-12-05T17:34:53Z INFO  search_engine::api::search_engine] commit: 171.368125ms (reader reload 1.536375ms)
+ok
+test exact_occurrences::tests::ffi_release_cancels_retained_inflight_arc_without_dereferencing_freed_memory ... [2026-12-05T17:34:53Z INFO  search_engine::api::search_engine] add_text_book 'occurrence fixture 1': 1 docs, 13 bytes in 91.917µs (prepare 27.083µs, enqueue 34.292µs)
+[2026-12-05T17:34:53Z INFO  search_engine::api::search_engine] commit: 186.324625ms (reader reload 81.7375ms)
+ok
+test exact_occurrences::tests::ffi_released_inflight_request_keeps_capacity_until_final_arc_drop ... [2026-12-05T17:34:53Z INFO  search_engine::api::search_engine] add_text_book 'occurrence fixture 1': 1 docs, 13 bytes in 156.291µs (prepare 37.75µs, enqueue 60µs)
+[2026-12-05T17:34:53Z INFO  search_engine::api::search_engine] commit: 108.473208ms (reader reload 1.344792ms)
+ok
+test exact_occurrences::tests::ffi_request_deadline_includes_time_before_execute ... [2026-12-05T17:34:53Z INFO  search_engine::api::search_engine] add_text_book 'occurrence fixture 1': 1 docs, 13 bytes in 97.125µs (prepare 27.5µs, enqueue 36.833µs)
+[2026-12-05T17:34:53Z INFO  search_engine::api::search_engine] commit: 180.2935ms (reader reload 1.661959ms)
+ok
+test exact_occurrences::tests::ffi_request_tokens_are_one_use_and_release_is_idempotently_safe ... [2026-12-05T17:34:53Z INFO  search_engine::api::search_engine] add_text_book 'occurrence fixture 1': 1 docs, 13 bytes in 229.334µs (prepare 65.916µs, enqueue 73.416µs)
+[2026-12-05T17:34:54Z INFO  search_engine::api::search_engine] commit: 175.169666ms (reader reload 1.291709ms)
+ok
+test exact_occurrences::tests::ffi_uses_original_hebrew_analyzer_and_exact_zero ... [2026-12-05T17:34:54Z INFO  search_engine::api::search_engine] add_text_book 'occurrence fixture 1': 1 docs, 28 bytes in 114.792µs (prepare 43.625µs, enqueue 46µs)
+[2026-12-05T17:34:54Z INFO  search_engine::api::search_engine] commit: 155.545083ms (reader reload 1.994709ms)
+ok
+test exact_occurrences::tests::ffi_validates_json_utf8_length_and_input_bounds_before_index_work ... ok
+test exact_occurrences::tests::token_allocator_never_wraps_or_reuses_exhausted_ids ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 5.14s
+

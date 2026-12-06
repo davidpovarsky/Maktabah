@@ -1,0 +1,16 @@
+{
+  "source": "/Users/m1/builds/otz-integration-study-wave2-82e3b3e5-mac2/source/Source/LibraryBackend/StudyLayout/LibraryStudyCommentaryPane.swift",
+  "source_sha256": "ae078d4c989e7c474167f5a3ca343884a1c305fa92670fbf43ec271a6a03aebe",
+  "group_properties_sha256": "3ced0400d2137a56f7f8cc21b80821e785e94177f3d95432f2047cdaad0c8d96",
+  "binding_property_sha256": "636fb4a23cbaf83f306f487e3afbdff1ccbf576bb28df549a7970cf38cab1325",
+  "generated_sha256": "d44ce0ffbf0cbdbd9758e2187c7c58c55f923141441e6aa76499a63c9da340af",
+  "native_framework": "SwiftUI.Binding",
+  "boundary_doubles": [
+    "reader preferences",
+    "pane target lookup",
+    "original source readiness and current group selection"
+  ],
+  "native_execution": false,
+  "rendered_picker_execution": false,
+  "full_application_acceptance": false
+}

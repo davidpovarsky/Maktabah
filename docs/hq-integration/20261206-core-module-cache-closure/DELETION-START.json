@@ -1,0 +1,27 @@
+{
+  "at": "2026-12-06T03:34:32.706695+00:00",
+  "freeBytes": 8517828608,
+  "targets": [
+    "/Users/m1/builds/otz-integration-bootstrap-profile-counts-82e3b3e5/baseline/module-cache",
+    "/Users/m1/builds/otz-integration-bootstrap-profile-counts-82e3b3e5/baseline-foundation/module-cache",
+    "/Users/m1/builds/otz-integration-bootstrap-profile-counts-82e3b3e5/candidate/module-cache",
+    "/Users/m1/builds/otz-integration-library-catalog-lifetime-82e3b3e5/module-cache",
+    "/Users/m1/builds/otz-integration-library-generic-lifetime-82e3b3e5/module-cache",
+    "/Users/m1/builds/otz-integration-library-recovery-owner-82e3b3e5/baseline/module-cache",
+    "/Users/m1/builds/otz-integration-library-recovery-owner-82e3b3e5/candidate/module-cache",
+    "/Users/m1/builds/otz-integration-offline-availability-lifetime-82e3b3e5/module-cache",
+    "/Users/m1/builds/otz-integration-search-book-scope-82e3b3e5/module-cache",
+    "/Users/m1/builds/otz-integration-search-cleanup-82e3b3e5/baseline/module-cache",
+    "/Users/m1/builds/otz-integration-search-cleanup-82e3b3e5/baseline02/module-cache",
+    "/Users/m1/builds/otz-integration-search-cleanup-82e3b3e5/candidate/module-cache",
+    "/Users/m1/builds/otz-integration-search-start-lifetime-82e3b3e5/module-cache",
+    "/Users/m1/builds/otz-integration-zayit-cancel-82e3b3e5/baseline01/module-cache",
+    "/Users/m1/builds/otz-integration-zayit-cancel-82e3b3e5/candidate01/module-cache",
+    "/Users/m1/builds/otz-integration-zayit-mutation-82e3b3e5/baseline01/module-cache",
+    "/Users/m1/builds/otz-integration-zayit-mutation-82e3b3e5/candidate01/module-cache",
+    "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/baseline01/module-cache",
+    "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/baseline02/module-cache",
+    "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/baseline03/module-cache",
+    "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/candidate01/module-cache"
+  ]
+}

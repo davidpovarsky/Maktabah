@@ -1,0 +1,71 @@
+{
+  "start": "2026-12-05T17:37:40.958369+00:00",
+  "source": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk3aeb-graph-source",
+  "products": [
+    "HanlinAgentCore",
+    "HanlinApplication",
+    "HanlinChatCore",
+    "HanlinChatUI",
+    "HanlinExternalBridge",
+    "HanlinExternalBridgeUI",
+    "HanlinHostContracts",
+    "HanlinMiniAppsBridge",
+    "HanlinMiniAppsPicker",
+    "HanlinPlatformContracts",
+    "HanlinPresentationKit",
+    "HanlinRichUI",
+    "HanlinScriptExtensions",
+    "HanlinScriptUI",
+    "HanlinTorahTools"
+  ],
+  "operations": [
+    {
+      "name": "generator",
+      "command": [
+        "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk3aeb-graph-source/Scripts/SDK/generate_manifest.py",
+        "--products",
+        "HanlinAgentCore",
+        "HanlinApplication",
+        "HanlinChatCore",
+        "HanlinChatUI",
+        "HanlinExternalBridge",
+        "HanlinExternalBridgeUI",
+        "HanlinHostContracts",
+        "HanlinMiniAppsBridge",
+        "HanlinMiniAppsPicker",
+        "HanlinPlatformContracts",
+        "HanlinPresentationKit",
+        "HanlinRichUI",
+        "HanlinScriptExtensions",
+        "HanlinScriptUI",
+        "HanlinTorahTools"
+      ],
+      "start": "2026-12-05T17:37:41.076655+00:00",
+      "exit": 0,
+      "end": "2026-12-05T17:37:46.684115+00:00"
+    },
+    {
+      "name": "dump-package",
+      "command": [
+        "swift",
+        "package",
+        "--package-path",
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk3aeb-graph-source",
+        "dump-package"
+      ],
+      "start": "2026-12-05T17:37:46.684177+00:00",
+      "exit": 0,
+      "end": "2026-12-05T17:37:47.684949+00:00"
+    }
+  ],
+  "status": "GENERATED_ORIGINAL_SELECTED15",
+  "sourceRevision": "3aeb0fd6fbe13fe101665626a38efb8191318c16",
+  "sourceTree": "291cac54235cbf4bd54efa231f1f2978935f917a",
+  "generatedSHA256": {
+    "Package.swift": "edd64f685959e30f862a200011814cf45858c196c0e8c9ac2fe7f0146f6cb939",
+    "docs/agent-sdk/unified-package-manifest.json": "92c16f5da155183a5cae9ab2ab6ec88528763fa708d5669092427b7dbc12e0ff"
+  },
+  "gitStatus": " M Package.swift\n M docs/agent-sdk/unified-package-manifest.json\n",
+  "end": "2026-12-05T17:37:47.754055+00:00"
+}

@@ -227,7 +227,8 @@ struct AnnotationEditorChoiceRow: View {
         .task(id: IdentityRefresh(profileID: profileID, recordID: annotation.ckRecordId, ready: isReady)) {
             refreshScope()
         }
-        .task(id: AutomaticOpen(scope: scope, editor: preferred, ready: isReady)) {
+        .task(id: AutomaticOpen(scope: scope, editor: preferred, ready: isReady,
+                                available: canChoose(preferred))) {
             openPreferredSavedEditorIfReady()
         }
     }
@@ -274,6 +275,10 @@ struct AnnotationEditorChoiceRow: View {
             if rememberForNote, let scope {
                 do { try preferences.setEditor(editor, for: scope); message = nil }
                 catch { showPreferenceError() }
+            } else if rememberForNote, annotation.id == nil {
+                // A manual quick-editor choice wins over a queued default.
+                // This is only chooser state, never a saved-note preference.
+                automaticAttempt = attemptID(for: preferred, scope: nil)
             }
             return
         }
@@ -294,7 +299,7 @@ struct AnnotationEditorChoiceRow: View {
             }
             // Publishing a manual preference also changes the task identity.
             // Mark this exact attempt first so that task cannot present twice.
-            if let scope { automaticAttempt = attemptID(for: editor, scope: scope) }
+            automaticAttempt = attemptID(for: editor, scope: scope)
             if rememberForNote, let scope { try preferences.setEditor(editor, for: scope) }
             message = nil
             if presentation.mode == .fullScreen {
@@ -337,15 +342,21 @@ struct AnnotationEditorChoiceRow: View {
     }
 
     private func openPreferredSavedEditorIfReady() {
-        guard isReady, let scope, preferred != .local else { return }
-        let attempt = attemptID(for: preferred, scope: scope)
+        guard isReady, preferred != .local, canChoose(preferred),
+              let attempt = attemptID(for: preferred, scope: scope) else { return }
         guard automaticAttempt != attempt else { return }
         automaticAttempt = attempt
         choose(preferred, rememberForNote: false)
     }
 
-    private func attemptID(for editor: AnnotationEditorKind, scope: AnnotationEditorPreferenceScope) -> String {
-        scope.profileID.uuidString + "/" + scope.documentID + "/" + editor.rawValue
+    private func attemptID(for editor: AnnotationEditorKind, scope: AnnotationEditorPreferenceScope?) -> String? {
+        if let scope {
+            return scope.profileID.uuidString + "/" + scope.documentID + "/" + editor.rawValue
+        }
+        guard annotation.id == nil else { return nil }
+        // First-Save identity still belongs to the original factory. This key
+        // only deduplicates openings during this captured chooser's lifetime.
+        return "unsaved/" + editor.rawValue
     }
 
     private func showPreferenceError() {
@@ -362,6 +373,7 @@ struct AnnotationEditorChoiceRow: View {
         let scope: AnnotationEditorPreferenceScope?
         let editor: AnnotationEditorKind
         let ready: Bool
+        let available: Bool
     }
 }
 

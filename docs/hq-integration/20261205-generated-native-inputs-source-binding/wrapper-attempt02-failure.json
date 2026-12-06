@@ -1,0 +1,9 @@
+{
+  "atUTC": "2026-12-05T20:55:32.504227+00:00",
+  "job": "job_07c1d1e2d540",
+  "exit_code": 1,
+  "phase": "BEFORE_PLAN_LOCK_OR_CONSUMER_MUTATION",
+  "error": "ModuleNotFoundError: storage_pressure_v4",
+  "correction": "Add original mac-storage module directory to sys.path before loading the original module; no original tool change",
+  "originalPreparerStarted": false
+}

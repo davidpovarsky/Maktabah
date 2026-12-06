@@ -1,0 +1,101 @@
+[
+  {
+    "clean": true,
+    "head": "e468313908d4f7ef9178fdd7afef1bbed2a07b08",
+    "publishedQualificationAncestors": [
+      "0c610183666d03bcad57acffd90123da9cbf04de"
+    ],
+    "repo": "/Users/m1/builds/otz-integration-bootstrap-profile-counts-82e3b3e5/source",
+    "workspace": "/Users/m1/builds/otz-integration-bootstrap-profile-counts-82e3b3e5"
+  },
+  {
+    "clean": true,
+    "head": "daa5d4cba5ef993d005b572252cb6f053c22c259",
+    "publishedQualificationAncestors": [
+      "daa5d4cba5ef993d005b572252cb6f053c22c259"
+    ],
+    "repo": "/Users/m1/builds/otz-integration-library-catalog-lifetime-82e3b3e5/source",
+    "workspace": "/Users/m1/builds/otz-integration-library-catalog-lifetime-82e3b3e5"
+  },
+  {
+    "clean": true,
+    "head": "482aa198780c4c98e5e9c7eb228cb84391c6b6c0",
+    "publishedQualificationAncestors": [
+      "482aa198780c4c98e5e9c7eb228cb84391c6b6c0"
+    ],
+    "repo": "/Users/m1/builds/otz-integration-library-generic-lifetime-82e3b3e5/source",
+    "workspace": "/Users/m1/builds/otz-integration-library-generic-lifetime-82e3b3e5"
+  },
+  {
+    "clean": true,
+    "head": "1dcae379b4c79f2e385a570968bea8855519f1b8",
+    "publishedQualificationAncestors": [
+      "d6fe80677d852a59cb0801de1442b7b192987d1e"
+    ],
+    "repo": "/Users/m1/builds/otz-integration-library-recovery-owner-82e3b3e5/source-remote",
+    "workspace": "/Users/m1/builds/otz-integration-library-recovery-owner-82e3b3e5"
+  },
+  {
+    "clean": true,
+    "head": "04eb8a7d1799236ccd5e3316e537c4c7cc4f32af",
+    "publishedQualificationAncestors": [
+      "04eb8a7d1799236ccd5e3316e537c4c7cc4f32af"
+    ],
+    "repo": "/Users/m1/builds/otz-integration-offline-availability-lifetime-82e3b3e5/source",
+    "workspace": "/Users/m1/builds/otz-integration-offline-availability-lifetime-82e3b3e5"
+  },
+  {
+    "clean": true,
+    "head": "6be5c87f502a281db208c244492b1310fe5772a4",
+    "publishedQualificationAncestors": [
+      "6be5c87f502a281db208c244492b1310fe5772a4"
+    ],
+    "repo": "/Users/m1/builds/otz-integration-search-book-scope-82e3b3e5/source",
+    "workspace": "/Users/m1/builds/otz-integration-search-book-scope-82e3b3e5"
+  },
+  {
+    "clean": true,
+    "head": "196249bde20f61c8f570686937b7d178883420bc",
+    "publishedQualificationAncestors": [
+      "196249bde20f61c8f570686937b7d178883420bc"
+    ],
+    "repo": "/Users/m1/builds/otz-integration-search-cleanup-82e3b3e5/source",
+    "workspace": "/Users/m1/builds/otz-integration-search-cleanup-82e3b3e5"
+  },
+  {
+    "clean": true,
+    "head": "b8e7daf60dbf54bc620ca948316f1d64b7c05531",
+    "publishedQualificationAncestors": [
+      "b8e7daf60dbf54bc620ca948316f1d64b7c05531"
+    ],
+    "repo": "/Users/m1/builds/otz-integration-search-start-lifetime-82e3b3e5/source",
+    "workspace": "/Users/m1/builds/otz-integration-search-start-lifetime-82e3b3e5"
+  },
+  {
+    "clean": true,
+    "head": "f8e4b95d5ddf70392795aed9952f45bbbe94808d",
+    "publishedQualificationAncestors": [
+      "f8e4b95d5ddf70392795aed9952f45bbbe94808d"
+    ],
+    "repo": "/Users/m1/builds/otz-integration-zayit-cancel-82e3b3e5/source",
+    "workspace": "/Users/m1/builds/otz-integration-zayit-cancel-82e3b3e5"
+  },
+  {
+    "clean": true,
+    "head": "4164e16320d9f244875f19dc7652a43c97d86309",
+    "publishedQualificationAncestors": [
+      "4164e16320d9f244875f19dc7652a43c97d86309"
+    ],
+    "repo": "/Users/m1/builds/otz-integration-zayit-mutation-82e3b3e5/source",
+    "workspace": "/Users/m1/builds/otz-integration-zayit-mutation-82e3b3e5"
+  },
+  {
+    "clean": true,
+    "head": "e24d00f298d2f0e9968ee868307a6e5d0b3fc3ad",
+    "publishedQualificationAncestors": [
+      "e24d00f298d2f0e9968ee868307a6e5d0b3fc3ad"
+    ],
+    "repo": "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/source",
+    "workspace": "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5"
+  }
+]

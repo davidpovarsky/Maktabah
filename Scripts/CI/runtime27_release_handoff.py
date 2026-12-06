@@ -7,6 +7,7 @@ from pathlib import Path, PurePosixPath
 import plistlib
 import posixpath
 import re
+import runpy
 import stat
 import subprocess
 import tarfile
@@ -177,6 +178,11 @@ def _manual_context(root):
 
 
 def context(root):
+    # Explicit local monolithic execution only. Never synthesize GitHub context,
+    # and never recover a malformed local receipt through the legacy branch.
+    if os.environ.get("OTZARIA_LOCAL_RELEASE_CONTEXT") or os.environ.get("OTZARIA_LOCAL_RELEASE_CONTEXT_SHA256"):
+        local = runpy.run_path(str(Path(root) / "Scripts/CI/verify-runtime27-release-gate.py"))
+        return local["local_handoff_context"](root)
     if os.environ.get("GITHUB_EVENT_NAME") != "push":
         return _manual_context(root)
     final_push.environment_identity("release")

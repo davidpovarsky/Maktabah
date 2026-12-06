@@ -1,0 +1,5 @@
+{
+  "reviewer": "/root",
+  "finding": "Parent e24 cancelled_discovery_error expected discovering after termination; real shared SearchDataView has no automatic successor.",
+  "authorization": "Separate narrow successor on e24: restore only prior verified local status while the cancelled request still owns its own transient in the same generation/source/profile/revision; preserve install progress and newer results. Keep old18/18 fencing-only and correct test contract explicitly; no engine/v40/UI/consumer changes."
+}

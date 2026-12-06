@@ -1,0 +1,334 @@
+{
+  "head": "04eb8a7d1799236ccd5e3316e537c4c7cc4f32af",
+  "baseline": "04eb8a7d1799236ccd5e3316e537c4c7cc4f32af",
+  "scope": "Original managed-install entrypoint and service owner; explicit physical-operation, bookmark and engine boundaries.",
+  "providerInstallerEngineOrAppAcceptance": false,
+  "originalServiceSingleOwnerAndCancellationWrapper": true,
+  "fixtureFilesystemRole": "Fresh tiny non-SQLite files, read only by original currentFingerprint",
+  "sourceSelectionBoundary": "Original in-memory publication and observed selection; picker/security scope/bookmark/SQL admission not run",
+  "compiledProductScope": "Complete original installManagedArtifactAndWait and its original readiness helper/fields only",
+  "inputs": [
+    {
+      "path": "Source/Otzaria/Search/OtzariaTextSearchViewModel.swift",
+      "bytes": 34297,
+      "sha256": "b7ffeb85ebcb013c4e2a1bfebdc953a9de23cfd8092095ce330cf3dae43e2781",
+      "baselineSHA256": "96d58901102745b00ef364bf49d94b701542a0120100625ceecf928c38f9ea8d",
+      "identicalToBaseline": false
+    },
+    {
+      "path": "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactService.swift",
+      "bytes": 9476,
+      "sha256": "8870b5a1b5dd756e94bb43b6fe649409829804127eb02bc93af1f112da621d14",
+      "baselineSHA256": "8870b5a1b5dd756e94bb43b6fe649409829804127eb02bc93af1f112da621d14",
+      "identicalToBaseline": true
+    },
+    {
+      "path": "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactManifest.swift",
+      "bytes": 8049,
+      "sha256": "bd0615f1375b4d5be8b25ce35259a3d35b454638737f91c870c24e0134a48062",
+      "baselineSHA256": "bd0615f1375b4d5be8b25ce35259a3d35b454638737f91c870c24e0134a48062",
+      "identicalToBaseline": true
+    },
+    {
+      "path": "Source/Otzaria/Search/OtzariaSearchModels.swift",
+      "bytes": 18733,
+      "sha256": "e75225c23668dc0470b8d350cf50c9231a999e606a25db283f4e002055b151c9",
+      "baselineSHA256": "e75225c23668dc0470b8d350cf50c9231a999e606a25db283f4e002055b151c9",
+      "identicalToBaseline": true
+    },
+    {
+      "path": "Source/Otzaria/Core/OtzariaDatabaseAccessController.swift",
+      "bytes": 17462,
+      "sha256": "22e1d816a0fbbf8b54742ab699b6c13df3f5582e009f22427dcd3ed07d5a16ea",
+      "baselineSHA256": "22e1d816a0fbbf8b54742ab699b6c13df3f5582e009f22427dcd3ed07d5a16ea",
+      "identicalToBaseline": true
+    },
+    {
+      "path": "Source/Otzaria/App/OtzariaAppContainer.swift",
+      "bytes": 51946,
+      "sha256": "e3d154fa6f62f20639b7f9cb06418212404cd0962c55c1049daecba9db171e3b",
+      "baselineSHA256": "e3d154fa6f62f20639b7f9cb06418212404cd0962c55c1049daecba9db171e3b",
+      "identicalToBaseline": true
+    },
+    {
+      "path": "Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift",
+      "bytes": 2720,
+      "sha256": "b2dcb938d724eb01619e95d14a915f55de069da4b09ac007c15da92ecdd6d84d",
+      "baselineSHA256": "b2dcb938d724eb01619e95d14a915f55de069da4b09ac007c15da92ecdd6d84d",
+      "identicalToBaseline": true
+    },
+    {
+      "path": "Source/Otzaria/Search/OtzariaSearchIndexManager.swift",
+      "bytes": 31993,
+      "sha256": "42d133b5c922fcc286dc1a40a3050d8fbd9641f8f37ca411398c9f540958277f",
+      "baselineSHA256": "42d133b5c922fcc286dc1a40a3050d8fbd9641f8f37ca411398c9f540958277f",
+      "identicalToBaseline": true
+    },
+    {
+      "path": "Source/ZayitSearch/UnifiedSearchWorkspaceView.swift",
+      "bytes": 39256,
+      "sha256": "0f2542b10c1f4226f7d9b6a523650c7b6bd1294c39d73e56a1ed241606857e4f",
+      "baselineSHA256": "0f2542b10c1f4226f7d9b6a523650c7b6bd1294c39d73e56a1ed241606857e4f",
+      "identicalToBaseline": true
+    }
+  ],
+  "excerpts": [
+    {
+      "path": "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactService.swift",
+      "label": "struct OtzariaSearchArtifactProgress:",
+      "bytes": 237,
+      "sha256": "01895559bb05ca5a67d0a3b2a52ddf7ed46eee756e548585e2b5179faa9492e0",
+      "line": 166,
+      "verbatim": true
+    },
+    {
+      "path": "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactManifest.swift",
+      "label": "enum OtzariaSearchArtifactError:",
+      "bytes": 4853,
+      "sha256": "e6e4f6e5b8233772d3d5bd820d158e0ccf552c8878cccb0d8ffd5f92ffbe0b82",
+      "line": 94,
+      "verbatim": true
+    },
+    {
+      "path": "Source/Otzaria/Search/OtzariaSearchModels.swift",
+      "label": "struct OtzariaIndexFingerprint:",
+      "bytes": 157,
+      "sha256": "20dacfd99086b97c10ff8c5856061c99f146feff16063ce7dfe76914c95738ca",
+      "line": 387,
+      "verbatim": true
+    },
+    {
+      "path": "Source/Otzaria/Search/OtzariaSearchModels.swift",
+      "label": "enum OtzariaSearchIndexStatus:",
+      "bytes": 2815,
+      "sha256": "950e9d60fe9fbb455460776f826bb99735d3d28e9c35bec46f78cd58a8f8f47f",
+      "line": 482,
+      "verbatim": true
+    },
+    {
+      "path": "Source/Otzaria/Core/OtzariaDatabaseAccessController.swift",
+      "label": "enum Source:",
+      "bytes": 103,
+      "sha256": "b5c7032367bd85ea5466f89d4d9f0d4b0bb26c2f28e1253a1231f8a0a112244f",
+      "line": 7,
+      "verbatim": true
+    },
+    {
+      "path": "Source/Otzaria/Core/OtzariaDatabaseAccessController.swift",
+      "label": "struct SelectionObservation:",
+      "bytes": 188,
+      "sha256": "aee9092838e686dd226a1a80fae3c717b6eef14e631588e599a6710079ca06a6",
+      "line": 35,
+      "verbatim": true
+    },
+    {
+      "path": "Source/Otzaria/Core/OtzariaDatabaseAccessController.swift",
+      "label": "var currentURL:",
+      "bytes": 55,
+      "sha256": "dca0ab48a765b2f44c54bdd299fd4b33a4e1a089cd93714372174138c74c612f",
+      "line": 51,
+      "verbatim": true
+    },
+    {
+      "path": "Source/Otzaria/Core/OtzariaDatabaseAccessController.swift",
+      "label": "var source:",
+      "bytes": 57,
+      "sha256": "03a5cda5aeaaf882b98e38bf09204861e17247ee376a8e0c88ad3cc676ed72bc",
+      "line": 52,
+      "verbatim": true
+    },
+    {
+      "path": "Source/Otzaria/Core/OtzariaDatabaseAccessController.swift",
+      "label": "func selectionObservation(",
+      "bytes": 454,
+      "sha256": "fc40f817d0356f56e3320a4b7692a98959e7816880396c519194cad80b635c16",
+      "line": 54,
+      "verbatim": true
+    },
+    {
+      "path": "Source/Otzaria/Core/OtzariaDatabaseAccessController.swift",
+      "label": "private func publishSelection(",
+      "bytes": 343,
+      "sha256": "eade423e9599faade3ef4ddfb7cc950ca1b754f4fb33637205485a6413a2b5c3",
+      "line": 62,
+      "verbatim": true
+    },
+    {
+      "path": "Source/Otzaria/App/OtzariaAppContainer.swift",
+      "label": "var databasePath:",
+      "bytes": 67,
+      "sha256": "21fe19aed4c5e54559dbe24b4b0d5a4d603ae095083d3a8182078ec88e193407",
+      "line": 415,
+      "verbatim": true
+    },
+    {
+      "path": "Source/Otzaria/App/OtzariaAppContainer.swift",
+      "label": "var databaseURL:",
+      "bytes": 57,
+      "sha256": "40086060f2fe59a3decb557abbc7dafbe5c10b7955ed7e4902376493ce25cd34",
+      "line": 417,
+      "verbatim": true
+    },
+    {
+      "path": "Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift",
+      "label": "static let productionID",
+      "bytes": 42,
+      "sha256": "5b996cb5cba53af0394acf61bfb486daba111d8771bf7bb9fdc2e4fd30d340c0",
+      "line": 4,
+      "verbatim": true
+    },
+    {
+      "path": "Source/Otzaria/Search/OtzariaSearchIndexManager.swift",
+      "label": "func currentFingerprint(",
+      "bytes": 473,
+      "sha256": "a3a786242501163d9cb04a123beb70bacb7308eff51f66ef83dda1480fecfc8a",
+      "line": 46,
+      "verbatim": true
+    },
+    {
+      "path": "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactService.swift",
+      "label": "typealias ProgressHandler",
+      "bytes": 81,
+      "sha256": "1b250cb88f8c3816e84ae182ee40a8c658e896e60eaf60abb91a16fd458b31ef",
+      "line": 6,
+      "verbatim": true
+    },
+    {
+      "path": "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactService.swift",
+      "label": "func install(",
+      "bytes": 1267,
+      "sha256": "400a4dfe90f90691947a86a5c83e0bec2d8bfc16991e1384948c4a229ae91f0e",
+      "line": 43,
+      "verbatim": true
+    },
+    {
+      "path": "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactService.swift",
+      "label": "func cancel(",
+      "bytes": 61,
+      "sha256": "3bc188c90748951814d5805612ff3446224b51bb0edf89081a3bdd30279ea23d",
+      "line": 132,
+      "verbatim": true
+    },
+    {
+      "path": "Source/Otzaria/Search/OtzariaTextSearchViewModel.swift",
+      "label": "@Published var isIndexing",
+      "bytes": 37,
+      "sha256": "6bd380fedec61834b685381a6751220d1bb1f1c5e5f1c70abfa1142d6d6878bd",
+      "line": 30,
+      "verbatim": true
+    },
+    {
+      "path": "Source/Otzaria/Search/OtzariaTextSearchViewModel.swift",
+      "label": "@Published var isInstallingArtifact",
+      "bytes": 47,
+      "sha256": "80abce9e3e944f12c430fe0e15f29d87f4a7dda7ccb4903aa3ba8556a65dfb9c",
+      "line": 31,
+      "verbatim": true
+    },
+    {
+      "path": "Source/Otzaria/Search/OtzariaTextSearchViewModel.swift",
+      "label": "@Published var status:",
+      "bytes": 66,
+      "sha256": "84e3cc0b0c162d80266ee65670d0a746a375ea84b2d84742b00ea3dddb03424a",
+      "line": 35,
+      "verbatim": true
+    },
+    {
+      "path": "Source/Otzaria/Search/OtzariaTextSearchViewModel.swift",
+      "label": "@Published var errorMessage:",
+      "bytes": 40,
+      "sha256": "54f1c8cfb91fd7d5c4f961a168a206b6b84222631b9e6506bfe6203b0e48ad56",
+      "line": 36,
+      "verbatim": true
+    },
+    {
+      "path": "Source/Otzaria/Search/OtzariaTextSearchViewModel.swift",
+      "label": "@Published var indexStatusDetail:",
+      "bytes": 45,
+      "sha256": "4f2784d1c21ec220e16b67c192b4bb10173e441b3a028298405073fa7aa7322b",
+      "line": 37,
+      "verbatim": true
+    },
+    {
+      "path": "Source/Otzaria/Search/OtzariaTextSearchViewModel.swift",
+      "label": "private let repository =",
+      "bytes": 66,
+      "sha256": "70a8ccc0d96232e5c2de52c866c69cc3b4e1f5909263fc4417e92ba29b6cebbf",
+      "line": 52,
+      "verbatim": true
+    },
+    {
+      "path": "Source/Otzaria/Search/OtzariaTextSearchViewModel.swift",
+      "label": "private let artifactService =",
+      "bytes": 69,
+      "sha256": "0698a40694fb43b29115c46607d91fa9b4ec66cd540731f7f4dcfdcefb1568dd",
+      "line": 54,
+      "verbatim": true
+    },
+    {
+      "path": "Source/Otzaria/Search/OtzariaTextSearchViewModel.swift",
+      "label": "private var searchGeneration:",
+      "bytes": 41,
+      "sha256": "bf1cd24aa82d1aaf06a23e395bc16c996ab4c789f0a863026933a633ab468276",
+      "line": 56,
+      "verbatim": true
+    },
+    {
+      "path": "Source/Otzaria/Search/OtzariaTextSearchViewModel.swift",
+      "label": "private var statusGeneration =",
+      "bytes": 36,
+      "sha256": "0b739ae4d5c9cc702b9f343c5a6cba35d2008758fc2458f282f65a4f77c3107e",
+      "line": 73,
+      "verbatim": true
+    },
+    {
+      "path": "Source/Otzaria/Search/OtzariaTextSearchViewModel.swift",
+      "label": "var isReady:",
+      "bytes": 98,
+      "sha256": "45e371c1d13ea169b80cefe27b3e93ba1def466fd4dfcad30a3de564ac3bf59e",
+      "line": 42,
+      "verbatim": true
+    },
+    {
+      "path": "Source/Otzaria/Search/OtzariaTextSearchViewModel.swift",
+      "label": "func invalidateSourceReadiness(",
+      "bytes": 212,
+      "sha256": "0fc9423a99c77ebd0a257d2e8a6a1853fb3984251d7c251b74cfec0745090fe5",
+      "line": 77,
+      "verbatim": true
+    },
+    {
+      "path": "Source/Otzaria/Search/OtzariaTextSearchViewModel.swift",
+      "label": "func installManagedArtifactAndWait(",
+      "bytes": 2748,
+      "sha256": "66d074311d6b85737839aa30fc32362475d83705eb20543927a82b4d1cd664b1",
+      "line": 396,
+      "verbatim": true
+    },
+    {
+      "path": "Source/ZayitSearch/UnifiedSearchWorkspaceView.swift",
+      "label": "Original SearchDataView actual install/repair/remove caller",
+      "bytes": 7491,
+      "sha256": "508b543da5b9e58ea9e0a4313c547aa42ed71105ea1095e636a87e398c052c5d",
+      "line": 557,
+      "verbatim": true
+    }
+  ],
+  "originalBridgeSource": "Source/Otzaria/App/OtzariaAppContainer.swift",
+  "excludedBridgeFixture": "Source/ChavrusaText/SystemIntegration/Background/Verification/ProviderSDKBoundary.swift",
+  "tests": [
+    {
+      "path": "Tests/HQ/library/OtzariaManagedInstallOwnerFixtures.swift",
+      "bytes": 7439,
+      "sha256": "75aa723cc68ddfb1b6759a7db52cb88f108efa895ba467e9a45ae25d33782d52"
+    },
+    {
+      "path": "Tests/HQ/library/OtzariaManagedInstallOwnerControls.swift",
+      "bytes": 15824,
+      "sha256": "a8df8d44dbce98c97fc629295f4fd556631f0979d626f3559bce73746d6b2bff"
+    }
+  ],
+  "generatedBoundarySHA256": "5176c77e4533aa05bf562c4438ca9a1894eded9d3249e87916208a6276bfb21b",
+  "methodSHA256": "66d074311d6b85737839aa30fc32362475d83705eb20543927a82b4d1cd664b1",
+  "driverSHA256": "7e3dde16b469e6a62fb083a15213fd2607c708166c7df5621535c78590b5b527"
+}

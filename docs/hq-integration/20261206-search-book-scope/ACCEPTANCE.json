@@ -1,0 +1,48 @@
+{
+  "baseline": {
+    "sourceHEAD": "4164e16320d9f244875f19dc7652a43c97d86309",
+    "baseline": "4164e16320d9f244875f19dc7652a43c97d86309",
+    "controllerSHA256": "3e0bcd3bc621f4e92a32344dcc5268e3e42188871fc4262fd56fae22f1d870f7",
+    "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+    "compileExit": 0,
+    "runExit": 0,
+    "PASS": 10,
+    "FAIL": 14,
+    "NOT_RUN": 0,
+    "binarySHA256": "30325c4160d3b25e8709476ccd5f279b5fbef7a62da8cb5dc14e09b7412562d3",
+    "elapsedSeconds": 6.872315750020789,
+    "exitCode": 1
+  },
+  "candidate": {
+    "sourceHEAD": "4164e16320d9f244875f19dc7652a43c97d86309",
+    "baseline": "4164e16320d9f244875f19dc7652a43c97d86309",
+    "controllerSHA256": "410cccf80635ab1f04436d8b033c68bf98ca95c86c88cec9cff885f02620665f",
+    "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+    "compileExit": 0,
+    "runExit": 0,
+    "PASS": 24,
+    "FAIL": 0,
+    "NOT_RUN": 0,
+    "binarySHA256": "c8a54f50f511cee48ac975d212e6683e584a8bc32840edb25670976cb6109dbe",
+    "elapsedSeconds": 18.36835804101429,
+    "exitCode": 0
+  },
+  "failedBaselineCases": [
+    "legacy_warm_negative_work_is_scoped",
+    "embedded_warm_negative_work_is_scoped",
+    "legacy_cold_canonical_positive_never_broadens",
+    "embedded_cold_canonical_positive_never_broadens",
+    "otzaria_missing_book_must_not_select_content_id",
+    "foreign_unresolvable_positive_content_id_is_refused",
+    "legacy_result_cannot_dispatch_on_embedded",
+    "legacy_result_cannot_dispatch_on_otzaria",
+    "otzaria_result_cannot_dispatch_on_legacy",
+    "changed_backend_generation_before_action_is_refused",
+    "changed_source_before_action_is_refused",
+    "changed_query_before_action_is_refused",
+    "cancelled_results_before_action_are_refused",
+    "invalidated_results_before_action_are_refused"
+  ],
+  "noFixtureCompileFailures": true,
+  "nativeEngineOrAppAcceptance": false
+}

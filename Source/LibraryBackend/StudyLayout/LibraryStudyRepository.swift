@@ -78,7 +78,9 @@ final class LibraryStudyRepository {
 
     private func validate(generation: UInt64, epoch requestEpoch: UInt64) async throws {
         try Task.checkCancellation()
-        guard await resourceGeneration() == generation, epoch == requestEpoch else { throw LibraryBackendError.staleRequest }
+        let currentGeneration = await resourceGeneration()
+        try Task.checkCancellation()
+        guard currentGeneration == generation, epoch == requestEpoch else { throw LibraryBackendError.staleRequest }
     }
 
     private func cancellable<T: Sendable>(_ operation: @escaping @MainActor @Sendable () async throws -> T) async throws -> T {

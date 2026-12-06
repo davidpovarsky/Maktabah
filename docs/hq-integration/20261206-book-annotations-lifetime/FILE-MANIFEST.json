@@ -1,0 +1,80 @@
+{
+  "base": "b87628ddbfacf89e2efa38df3621a5105b460e39",
+  "files": [
+    {
+      "path": "Source/Features/Reader/ViewModel/BookAnnotationsViewModel.swift",
+      "bytes": 3841,
+      "sha256": "2f3656998359feea728c7fc6085df4d56d1874349c2cea2ada234b938865d40a"
+    },
+    {
+      "path": "Tests/HQ/unified-editors/BookAnnotationsLifetimeControls.swift",
+      "bytes": 17279,
+      "sha256": "60c6bd4a48a51b994dd5adb57bf03233d83cb99768ac987fb87485d2806cab8d"
+    },
+    {
+      "path": "Tests/HQ/unified-editors/book_annotations_lifetime_controls.py",
+      "bytes": 7425,
+      "sha256": "89215873bc0a57da6a2dfc00241eee02776455e1d56f14e0c1055a770169a712"
+    },
+    {
+      "path": "docs/hq-integration/20261206-book-annotations-lifetime/BASELINE-RESULT.json",
+      "bytes": 9370,
+      "sha256": "0c9a306405ede74542e82f8818f80f9a017830f58eb0fcb06f8c74c4f2a24c60"
+    },
+    {
+      "path": "docs/hq-integration/20261206-book-annotations-lifetime/CANDIDATE-RESULT.json",
+      "bytes": 7591,
+      "sha256": "5eb0ac2dd10a13694d197763b791bb99076d7b613121a5be5dd35e02c597c281"
+    },
+    {
+      "path": "docs/hq-integration/20261206-book-annotations-lifetime/HANDOFF.md",
+      "bytes": 6710,
+      "sha256": "1f0d91a36b3ba9e75b6adb4df171cac2dc1c92ea609679a6e7a90f1175081c83"
+    },
+    {
+      "path": "docs/hq-integration/20261206-book-annotations-lifetime/PAIR.json",
+      "bytes": 1085,
+      "sha256": "ba665b6ccda1068012216d054b274d1876bd27cba64b89b43cc25ca1ccbf7f15"
+    },
+    {
+      "path": "docs/hq-integration/20261206-book-annotations-lifetime/PATCH-TRANSPORT.json",
+      "bytes": 441,
+      "sha256": "77e2b2e3404edd93880121c250b515a0d9169bafe95532d9232f8271f2c2891d"
+    },
+    {
+      "path": "docs/hq-integration/20261206-book-annotations-lifetime/PEER-SOURCE-REVIEW.json",
+      "bytes": 884,
+      "sha256": "4fb748c63a97896faa9a77a8e895ba033724b4f5cec27c7907cc15fc1f8bd312"
+    },
+    {
+      "path": "docs/hq-integration/20261206-book-annotations-lifetime/PRODUCT-INVERSE.json",
+      "bytes": 2547,
+      "sha256": "b078a7b7b16cbe68d9b702bbc6d14d0f21ec7f069d2f8d65501a796e2b5dcfde"
+    },
+    {
+      "path": "docs/hq-integration/20261206-book-annotations-lifetime/PRODUCT.patch.gz",
+      "bytes": 899,
+      "sha256": "36b49e8816e04b94e5dc3bd5fd90e093557cd9f81cb6eba624a0c23e62f6fcda"
+    },
+    {
+      "path": "docs/hq-integration/20261206-book-annotations-lifetime/RAW-ARCHIVE.json",
+      "bytes": 142,
+      "sha256": "f37972d5385a0abde8cbfd67a7e59fa0cf33b01fbd5794fd973946171dce8fa8"
+    },
+    {
+      "path": "docs/hq-integration/20261206-book-annotations-lifetime/RAW-MANIFEST.json",
+      "bytes": 27306,
+      "sha256": "7432a680de591179abc9bdad89d4752d73c35ee551eae0d9fcca33ab4ee8564a"
+    },
+    {
+      "path": "docs/hq-integration/20261206-book-annotations-lifetime/RAW.tar.gz",
+      "bytes": 327046,
+      "sha256": "ce8d6cd077aaaea2759839a906b4b302ea7ed940c3b427cda98db7f646ac671c"
+    },
+    {
+      "path": "docs/hq-integration/20261206-book-annotations-lifetime/SOURCE-PREPARATION.json",
+      "bytes": 1983,
+      "sha256": "65698ba2617b4e7ee05bf794b664fe351c6bc60c1bbb195a5b68dc3789bc6960"
+    }
+  ]
+}

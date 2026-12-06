@@ -1,0 +1,2757 @@
+{
+  "observedAt": "2026-12-05T18:07:55.954994+00:00",
+  "heads": [
+    {
+      "sha": "bdeb71d0f5a3840750b7cf2bff2c1dc600034ac9",
+      "ref": "refs/heads/agent/team-orchestration-20261018"
+    },
+    {
+      "sha": "0f2f72bdfad365f0bae64d89803f1cb0a5af7edf",
+      "ref": "refs/heads/backup/main-before-upstream-reset-20260707"
+    },
+    {
+      "sha": "9f47758fe1b84cf35b77f8aed228ccedfc3b8e8b",
+      "ref": "refs/heads/backup/otzaria-clean-pinned-build-ok-before-main-sync-20260707"
+    },
+    {
+      "sha": "7c90e6287e3978973ef322955788b1c1d3ba5d9e",
+      "ref": "refs/heads/backup/otzaria-reader-ui-units-logs-20260630-before-reorg"
+    },
+    {
+      "sha": "1ea2632ad7757db1b950af46aec1b5f3c6707c03",
+      "ref": "refs/heads/codex/itorah-shared-accounts-20261130"
+    },
+    {
+      "sha": "6fd4f6ebc6593614ea372414509bb2fd762ca50a",
+      "ref": "refs/heads/codex/local-backup-20261109/codex/shared-torah-inspector"
+    },
+    {
+      "sha": "5a91fff4482785b67982b21a38ede4b63381c5ae",
+      "ref": "refs/heads/codex/maktabah-miniapps-donor-abi-20261125"
+    },
+    {
+      "sha": "c38dee98976cc2d1a50b9962511d720c12dbcdc4",
+      "ref": "refs/heads/codex/mini-test10-data-profile"
+    },
+    {
+      "sha": "8647817d330576e4c6841c0e35b8b75356e4f6d3",
+      "ref": "refs/heads/codex/mini-test10-wip-snapshot-2026-09-05"
+    },
+    {
+      "sha": "b4499cb8e764588bb650e14655d163f5821f3325",
+      "ref": "refs/heads/codex/otz-pro02-integration-20261201"
+    },
+    {
+      "sha": "03287c697df6c64ec10d0fc36db6df7533c2b871",
+      "ref": "refs/heads/codex/otzaria-acceptance-reconciliation-20261120"
+    },
+    {
+      "sha": "58b32dc24b480007b98027af11ce637aff37cb00",
+      "ref": "refs/heads/codex/otzaria-actioncore-platform-20261120"
+    },
+    {
+      "sha": "f17d06856fbe2258d17cd6db20052af4801e4486",
+      "ref": "refs/heads/codex/otzaria-actions-completion-20261120"
+    },
+    {
+      "sha": "bfc7f5a6aa849ab7e9a892cf63c693a8f49ac8a1",
+      "ref": "refs/heads/codex/otzaria-actions-native-20261120"
+    },
+    {
+      "sha": "f3bdcde904cc3cc7c1364598e97ca5cfcd296c71",
+      "ref": "refs/heads/codex/otzaria-annotation-cloud-component-20261129"
+    },
+    {
+      "sha": "b511249f5a75337b328325e8c5e83c2b78030a7a",
+      "ref": "refs/heads/codex/otzaria-annotation-core194-combined-apple-20261120"
+    },
+    {
+      "sha": "52585e91a591c35f7e3e62a495fedb02def2f7de",
+      "ref": "refs/heads/codex/otzaria-annotation-core194-combined-apple-v2-20261120"
+    },
+    {
+      "sha": "da20cace0519d7a3e0aaca6e7cd14d51b5a3d210",
+      "ref": "refs/heads/codex/otzaria-annotation-core194-combined-apple-v3-20261120"
+    },
+    {
+      "sha": "d65c35c3dc9a7f98bc1972d555a53c7d81db138f",
+      "ref": "refs/heads/codex/otzaria-annotation-disconnect-apple-reviewed-20261120"
+    },
+    {
+      "sha": "a3bd12da51a57215eb4564101400627ce17ca75e",
+      "ref": "refs/heads/codex/otzaria-annotation-disconnect-apple-v2-reviewed-20261120"
+    },
+    {
+      "sha": "72281b9d9066a1cbdbaf656dd22288553e83a9d4",
+      "ref": "refs/heads/codex/otzaria-annotation-disconnect-apple-v3-reviewed-20261120"
+    },
+    {
+      "sha": "5bf1ddfc4a4b04dede8e8bdcaecabf3a7a5dddcd",
+      "ref": "refs/heads/codex/otzaria-annotation-disconnect-apple-v4-reviewed-20261120"
+    },
+    {
+      "sha": "7b2b7ff553cc3bb33131feafb50c5a51722df37d",
+      "ref": "refs/heads/codex/otzaria-annotation-exchange-20261120"
+    },
+    {
+      "sha": "f6e45db67802662a334d6ca42a37ff133baf6328",
+      "ref": "refs/heads/codex/otzaria-annotation-identity-20261125"
+    },
+    {
+      "sha": "0cdb968f2c1330e7235c22304ca982b532a78a60",
+      "ref": "refs/heads/codex/otzaria-annotation-native-ledger-20261122"
+    },
+    {
+      "sha": "2a5518565c1fe4ee0a486696df0142699c766d01",
+      "ref": "refs/heads/codex/otzaria-annotation-payload-budget-20261123"
+    },
+    {
+      "sha": "e6a4ea10a6b2c9be0b520055f492f877b84da68b",
+      "ref": "refs/heads/codex/otzaria-annotation-sync-completion-20261129"
+    },
+    {
+      "sha": "a6f63ca939dfef366a378146344470b9d3eeb7ff",
+      "ref": "refs/heads/codex/otzaria-anytype-host-environment-20261126"
+    },
+    {
+      "sha": "11b33c8f002b15820c54d4ae6a400b4d732e719c",
+      "ref": "refs/heads/codex/otzaria-anytype-sqlite-backfill-scale-20261126"
+    },
+    {
+      "sha": "48dccaed366ff8f11e0ea160cbcd8daaa8d5e121",
+      "ref": "refs/heads/codex/otzaria-apple55-native116-gates-20261120"
+    },
+    {
+      "sha": "4d1bab7d93908e118860e32b9b804ab0fafe88d2",
+      "ref": "refs/heads/codex/otzaria-cache-budget-20261120"
+    },
+    {
+      "sha": "06613ffcff6d53985318341f9d8adc3246df7fd5",
+      "ref": "refs/heads/codex/otzaria-canonical-sdk-20261123"
+    },
+    {
+      "sha": "0b670d7df96b1cff82d4aa84ee8fcd64fdbf06a9",
+      "ref": "refs/heads/codex/otzaria-catalog-authors-20261126"
+    },
+    {
+      "sha": "7b0ec73c13a8e3a9d59521042ee9d122bceee6e2",
+      "ref": "refs/heads/codex/otzaria-close-drain-20261128"
+    },
+    {
+      "sha": "385fffafb5b014f0777b3100151b5b6d0e75eed9",
+      "ref": "refs/heads/codex/otzaria-cloud-import-identity-apple-20261122"
+    },
+    {
+      "sha": "0d7528f4f9b354d0686e065f9041a9bec6539bf2",
+      "ref": "refs/heads/codex/otzaria-cloud48-44792622640-evidence-20261120"
+    },
+    {
+      "sha": "a826e66ab2710f1d3c05342da5b39b79e8c30c44",
+      "ref": "refs/heads/codex/otzaria-cold-search-core-apple-20261120"
+    },
+    {
+      "sha": "798d31869e8ad4160aa30b0e6dc8d552701c40ec",
+      "ref": "refs/heads/codex/otzaria-cold-search-core-apple-v2-20261120"
+    },
+    {
+      "sha": "3e42ad493d6013d350b8d74eac81418904bfd6df",
+      "ref": "refs/heads/codex/otzaria-cold-search-core-results-20261120"
+    },
+    {
+      "sha": "3ef8f6c410074a633dda5c33121d429ccf543ef3",
+      "ref": "refs/heads/codex/otzaria-cold-search-ownership-apple-20261120"
+    },
+    {
+      "sha": "96f2b8a34259032c9328d972b8eacbdc94121e81",
+      "ref": "refs/heads/codex/otzaria-cold-search-ownership-v2-20261120"
+    },
+    {
+      "sha": "8ad0dd4e0ca69d347ef0a4c200189665941b751d",
+      "ref": "refs/heads/codex/otzaria-cold-search-ownership-v3-20261120"
+    },
+    {
+      "sha": "f6196938235adb21b75c6dac56bd488ebae62c2d",
+      "ref": "refs/heads/codex/otzaria-complete-phases-20261117"
+    },
+    {
+      "sha": "5c108887f142779a84ef114cd85e50fb1eaceb8b",
+      "ref": "refs/heads/codex/otzaria-completion-20261120"
+    },
+    {
+      "sha": "34d06949e7fedbda6e0d256a769b3d0b8659c211",
+      "ref": "refs/heads/codex/otzaria-completion-20261121"
+    },
+    {
+      "sha": "1969b2065469b55e38e42cbb838a469ffa6a80f7",
+      "ref": "refs/heads/codex/otzaria-completion-20261122"
+    },
+    {
+      "sha": "64112a15b9fd1fb63d54b21b5d60cfc8bc96ba0b",
+      "ref": "refs/heads/codex/otzaria-completion-consent-native-20261122"
+    },
+    {
+      "sha": "3bb181f4d3ca1bde9f1ce43de40d1f3658d821c5",
+      "ref": "refs/heads/codex/otzaria-completion-focused-native-20261121"
+    },
+    {
+      "sha": "c107c8ac600de6bbe6d92571fbbbdc6349cd143a",
+      "ref": "refs/heads/codex/otzaria-completion-focused-native-20261122"
+    },
+    {
+      "sha": "b6839cf60c967e03c9faf03846e03faeef78171d",
+      "ref": "refs/heads/codex/otzaria-composer-source-binding-20261124"
+    },
+    {
+      "sha": "da040e8deeae1df50193bd7b79af2b658736ff79",
+      "ref": "refs/heads/codex/otzaria-continuation-evidence-20261122"
+    },
+    {
+      "sha": "15348c5fa40a9d98c0ac8c3569e0379022036232",
+      "ref": "refs/heads/codex/otzaria-core-final-20261126"
+    },
+    {
+      "sha": "e5324481239818d429891c5f5d32cc2d69dd6f72",
+      "ref": "refs/heads/codex/otzaria-cross-app-stage-a-20261120"
+    },
+    {
+      "sha": "5759acf8ee3908cd6e92e04776498e54fb4da2fb",
+      "ref": "refs/heads/codex/otzaria-current-original-hanlin-20261126"
+    },
+    {
+      "sha": "b7244960fe85962cd1b0af08d0b7c603e5251b2c",
+      "ref": "refs/heads/codex/otzaria-d5-prebuilt-binding-20261120"
+    },
+    {
+      "sha": "a85e35846804cfef26e1449c57671c319773140d",
+      "ref": "refs/heads/codex/otzaria-darwin-notify-sdk-probe-20261123"
+    },
+    {
+      "sha": "0b1f9bff9ca0834181088fedbc4dc53dfa4f7a67",
+      "ref": "refs/heads/codex/otzaria-device-signature-20261124"
+    },
+    {
+      "sha": "6b330a2964adf30932cfb7e86fc984068c7c5d10",
+      "ref": "refs/heads/codex/otzaria-editor-empty-note-20261125"
+    },
+    {
+      "sha": "9e1804fb6b8ed1b97a18ebfc83a293fb7b751109",
+      "ref": "refs/heads/codex/otzaria-exact-same-owner-debug-admission-20261126"
+    },
+    {
+      "sha": "a4c9b53e5cbeffd46b21c7950b1f388e01762648",
+      "ref": "refs/heads/codex/otzaria-feature-off-20261120"
+    },
+    {
+      "sha": "83e7e6db234117e43a5b025c0cf923aecedfaa4a",
+      "ref": "refs/heads/codex/otzaria-final-composition-20261123"
+    },
+    {
+      "sha": "d7eb402a6558040d47edabe6ed2b5da0b5d04f27",
+      "ref": "refs/heads/codex/otzaria-final-delivery-20261125"
+    },
+    {
+      "sha": "0d6bb8a9b594bf1efd48d7f23577f8d714c41e5a",
+      "ref": "refs/heads/codex/otzaria-final-native116-20261120"
+    },
+    {
+      "sha": "847d18356e81affc95f817c0eebaf002d66e976e",
+      "ref": "refs/heads/codex/otzaria-final-next-20261126"
+    },
+    {
+      "sha": "d7eb402a6558040d47edabe6ed2b5da0b5d04f27",
+      "ref": "refs/heads/codex/otzaria-final-release114-20261120"
+    },
+    {
+      "sha": "16a75012f7499f17ad6d68b228d077542879268d",
+      "ref": "refs/heads/codex/otzaria-final-sdk-admission-20261124"
+    },
+    {
+      "sha": "8136f2b50ea0acacc98e52bd172c73506dfa7746",
+      "ref": "refs/heads/codex/otzaria-full-v32-release-selection-20261123"
+    },
+    {
+      "sha": "fca92176d48017ee0cd22831a1ae31f40958eed9",
+      "ref": "refs/heads/codex/otzaria-global-search-native-20261115"
+    },
+    {
+      "sha": "0436775d85893225005f29baf0aa3a20d7b88317",
+      "ref": "refs/heads/codex/otzaria-global-search-swift6-fix-20261115"
+    },
+    {
+      "sha": "e34ee7b30c7c000e0416b76b3e757b22bc121169",
+      "ref": "refs/heads/codex/otzaria-global-tab-ownership-native-20261120"
+    },
+    {
+      "sha": "0b0c442067a2857703d30e642d5b9e990b13e24f",
+      "ref": "refs/heads/codex/otzaria-global-tab-ownership-native-v2-20261120"
+    },
+    {
+      "sha": "d75e3f7bd5924e5ed0400cf9d97eabb9f43855be",
+      "ref": "refs/heads/codex/otzaria-groups-100-native-20261120"
+    },
+    {
+      "sha": "9f315877abe254d2e3a04a811865af1149faa2cb",
+      "ref": "refs/heads/codex/otzaria-groups100-performance-20261120"
+    },
+    {
+      "sha": "aa506ae2461792243589b106825243560074474a",
+      "ref": "refs/heads/codex/otzaria-guided-tours-20261126"
+    },
+    {
+      "sha": "1f13428f9bcc991ce37cddaba32f36085d4d7296",
+      "ref": "refs/heads/codex/otzaria-guided-tours-research-20261120"
+    },
+    {
+      "sha": "1edbe819e5716b97af0b3919737f03d3ee7790ec",
+      "ref": "refs/heads/codex/otzaria-hanlin-api12-20261120"
+    },
+    {
+      "sha": "34d06949e7fedbda6e0d256a769b3d0b8659c211",
+      "ref": "refs/heads/codex/otzaria-hanlin-app-group-20261121"
+    },
+    {
+      "sha": "d3da55417a30e9a06b0255e2d0b561955034b260",
+      "ref": "refs/heads/codex/otzaria-hanlin-composer-inset-20261124"
+    },
+    {
+      "sha": "89119902ff3ed4382a529a91e73669ce42085043",
+      "ref": "refs/heads/codex/otzaria-hanlin-consent-native-20261120"
+    },
+    {
+      "sha": "e90feda1ed411b98ebc4a55f1d6df0b089a6f305",
+      "ref": "refs/heads/codex/otzaria-hanlin-consent-sdk-20261120"
+    },
+    {
+      "sha": "7be3af6b977823fb02e64859ab10e79c4eef410f",
+      "ref": "refs/heads/codex/otzaria-hanlin-consumer-20261119"
+    },
+    {
+      "sha": "f423a0d51c5a2d9bd87a533c48b57f9e395ac168",
+      "ref": "refs/heads/codex/otzaria-hanlin-consumer-sdk-f423a0d5"
+    },
+    {
+      "sha": "4d18b8a38670ff3c72b4e0df6c003210c10546e7",
+      "ref": "refs/heads/codex/otzaria-hanlin-current-original-picker-20261126"
+    },
+    {
+      "sha": "997bc6872fed666daef8f720ddd1f847647be80c",
+      "ref": "refs/heads/codex/otzaria-hanlin-fresh-read-diagnostic-20261122"
+    },
+    {
+      "sha": "cad3742628a37ad4f9eaa3cdbd522d70cb6d0bd1",
+      "ref": "refs/heads/codex/otzaria-hanlin-fresh-read-keyboard-evidence-20261122"
+    },
+    {
+      "sha": "cad3742628a37ad4f9eaa3cdbd522d70cb6d0bd1",
+      "ref": "refs/heads/codex/otzaria-hanlin-fresh-read-keyboard-native-20261122"
+    },
+    {
+      "sha": "e7f4098e9282d58b965cc6a886b79f74ff940117",
+      "ref": "refs/heads/codex/otzaria-hanlin-host-20261123"
+    },
+    {
+      "sha": "9533a8017adadecf770b19811e72b495f32e90f7",
+      "ref": "refs/heads/codex/otzaria-hanlin-live-20261121"
+    },
+    {
+      "sha": "96c5b1b60c15a9a0cf1c4356f9822c64d9864c86",
+      "ref": "refs/heads/codex/otzaria-hanlin-live-consent-20261123"
+    },
+    {
+      "sha": "1d334366edc373e75c156be472868485730c6a4e",
+      "ref": "refs/heads/codex/otzaria-hanlin-live-diagnostic-20261124"
+    },
+    {
+      "sha": "8626a2e02dc05085febdbd8bdf413c32a4ee82a0",
+      "ref": "refs/heads/codex/otzaria-hanlin-live-retry-20261126"
+    },
+    {
+      "sha": "c17bf254b4c75f27878ab70747c88aec60945738",
+      "ref": "refs/heads/codex/otzaria-hanlin-live-source-20261126"
+    },
+    {
+      "sha": "fdb78a44778c318b277506f0b09ba91c3b678e91",
+      "ref": "refs/heads/codex/otzaria-hanlin-live11-20261123"
+    },
+    {
+      "sha": "d4b1825bd5645f4949e4b57e48a73022c3b7cba1",
+      "ref": "refs/heads/codex/otzaria-hanlin-live11-diagnosis-20261123"
+    },
+    {
+      "sha": "9bee6104e2938767b4e4e1047c56da8991d621fb",
+      "ref": "refs/heads/codex/otzaria-hanlin-live12-20261123"
+    },
+    {
+      "sha": "aa7741b16d00fbee8dea8ff67a25cf1cc7c0a9e3",
+      "ref": "refs/heads/codex/otzaria-hanlin-live13-20261123"
+    },
+    {
+      "sha": "5a40fe9c25e8dd6cfaef71c2f51e34d0adbd796e",
+      "ref": "refs/heads/codex/otzaria-hanlin-native-completion-20261119"
+    },
+    {
+      "sha": "a258e4f148aea802f6e78d9aa1f2cb21ae237f4f",
+      "ref": "refs/heads/codex/otzaria-hanlin-native-history-close-20261126"
+    },
+    {
+      "sha": "e9f415e966a170bb362a80b3fcbdc990b69163e1",
+      "ref": "refs/heads/codex/otzaria-hanlin-original-live-reachability-20261126"
+    },
+    {
+      "sha": "0ccf999c9f042e21a531f5e82cfc27e4b0c63577",
+      "ref": "refs/heads/codex/otzaria-hanlin-original-source-footer-20261126"
+    },
+    {
+      "sha": "b16c157f09c60599527bf67b6dc17e4ab68fd46b",
+      "ref": "refs/heads/codex/otzaria-hanlin-python-dependency-20261122"
+    },
+    {
+      "sha": "02e5f66a872f7e6f4df09ff2b99a610615c37738",
+      "ref": "refs/heads/codex/otzaria-hanlin-read-actions-20261120"
+    },
+    {
+      "sha": "de4d365f6eb1b8530da88fa3df2c9c76686d323c",
+      "ref": "refs/heads/codex/otzaria-hanlin-read-tools-20261126"
+    },
+    {
+      "sha": "7c2e19df87151f1d17629f4b1e0758c0d7ec416b",
+      "ref": "refs/heads/codex/otzaria-hanlin-source-handoff-diagnostics-20261126"
+    },
+    {
+      "sha": "0123b569d489984ade291b5c065eb5fe6500dec6",
+      "ref": "refs/heads/codex/otzaria-hanlin-stream-continuation-20261123"
+    },
+    {
+      "sha": "73cbc16722ea33f3600ba19f1ca35dbd1a4d9812",
+      "ref": "refs/heads/codex/otzaria-hanlin-thought-signature-continuation-20261123"
+    },
+    {
+      "sha": "fd7fc6688c9b5128498f01ed5bef922b116e397b",
+      "ref": "refs/heads/codex/otzaria-hanlin-thought-signature-live-20261123"
+    },
+    {
+      "sha": "89538ec8bd3e4c2a9c77f3957c071b4b362861d1",
+      "ref": "refs/heads/codex/otzaria-history-isolation-20261120"
+    },
+    {
+      "sha": "4ab24383b0f7363edeb569b284b71521a48196b8",
+      "ref": "refs/heads/codex/otzaria-history-submit-20261120"
+    },
+    {
+      "sha": "1ef959fc3d04de77d9abffbe7931bbf7eac0550f",
+      "ref": "refs/heads/codex/otzaria-host-import-join-20261123"
+    },
+    {
+      "sha": "df3b894cef2c8ea3dd50ccb31394635aa8fe4077",
+      "ref": "refs/heads/codex/otzaria-index-read-compatibility-20261120"
+    },
+    {
+      "sha": "8457e48f585bc1c74f686088db7ab6b6cd87d46f",
+      "ref": "refs/heads/codex/otzaria-inspector-binding-20261120"
+    },
+    {
+      "sha": "f6156008f1095986fefe3b619dd5936df0d72aa5",
+      "ref": "refs/heads/codex/otzaria-inspector-completion-20261128"
+    },
+    {
+      "sha": "2f74d05b1cf75597b3a38fa64d0939b45caa44c2",
+      "ref": "refs/heads/codex/otzaria-inspector-harness-20261120"
+    },
+    {
+      "sha": "8969734ffd1406c15ceeba968cbd8a008c680484",
+      "ref": "refs/heads/codex/otzaria-inspector-trimmed-headings-20261120"
+    },
+    {
+      "sha": "573f4ac6cf0a0c1f22a011ff0477119eea6ff112",
+      "ref": "refs/heads/codex/otzaria-integrated-native-20261119"
+    },
+    {
+      "sha": "08f50a5646b7669d15f8c53cb13c84ac504a02bd",
+      "ref": "refs/heads/codex/otzaria-integrated-normal-editor-20261124"
+    },
+    {
+      "sha": "2a197282bfdf475655d13feee81c3cf5cf6cecac",
+      "ref": "refs/heads/codex/otzaria-integration-20261115"
+    },
+    {
+      "sha": "29a731e273f9a757c743c49e182fece0e8047d46",
+      "ref": "refs/heads/codex/otzaria-integration-verified-sdks-20261126"
+    },
+    {
+      "sha": "298c5e7ef9a9d8b609d024f9d104ed8e6399af71",
+      "ref": "refs/heads/codex/otzaria-intent-background-20261120"
+    },
+    {
+      "sha": "127ee9eddc2a9aea05c45ccf41420bb0cdd47705",
+      "ref": "refs/heads/codex/otzaria-ios-build-hanlin-20261120"
+    },
+    {
+      "sha": "e9050ad8998a070c92c73a881b0d7deb6e216e88",
+      "ref": "refs/heads/codex/otzaria-ios-reviewed-20261120"
+    },
+    {
+      "sha": "6bacd6097be8f21cdc37e10653b94b5428897404",
+      "ref": "refs/heads/codex/otzaria-ipad-document-strip-20261126"
+    },
+    {
+      "sha": "bce0fee51c813fe2b830d87d61b1c7943f0344f4",
+      "ref": "refs/heads/codex/otzaria-keyboard-global-focused-native-20261120"
+    },
+    {
+      "sha": "5a79a0ec9c150b91381c5e91462d6d9805371f1d",
+      "ref": "refs/heads/codex/otzaria-keyboard-two-native-retry-20261120"
+    },
+    {
+      "sha": "4310c29728de5bbba2dc6584642c6934d554e213",
+      "ref": "refs/heads/codex/otzaria-latest-multipart-20261123"
+    },
+    {
+      "sha": "3184f2bc4c4fd80924495c64c74c535321eb0d6a",
+      "ref": "refs/heads/codex/otzaria-latest-shared-hanlin-a35694f7-20261126"
+    },
+    {
+      "sha": "387ddd7551d9ab15c36df7f75798e5f79fc62864",
+      "ref": "refs/heads/codex/otzaria-library-acceptance-20261125"
+    },
+    {
+      "sha": "c581e8898e572f452a8ffb605f07a692ee0e7505",
+      "ref": "refs/heads/codex/otzaria-library-morph-20261123"
+    },
+    {
+      "sha": "4ba8fabb0131d8b1db2335ef05d2c1efc61c1ee4",
+      "ref": "refs/heads/codex/otzaria-library-query-apple-20261129"
+    },
+    {
+      "sha": "0fe26c3c5bfbe8675e063777371dbeca6685cf4a",
+      "ref": "refs/heads/codex/otzaria-local-annotation-apple-v2-result-20261120"
+    },
+    {
+      "sha": "452a04c2b05150694d8120ed465afb48da190af3",
+      "ref": "refs/heads/codex/otzaria-local-annotation-cloud-apple-reviewed-20261120"
+    },
+    {
+      "sha": "0ccd6feda67814c1e8b30be64fad81123e9e9370",
+      "ref": "refs/heads/codex/otzaria-local-annotation-cloud-observer-20261120"
+    },
+    {
+      "sha": "214017b376c442b3d475ef0df9f3164a3d4e65d4",
+      "ref": "refs/heads/codex/otzaria-local-annotation-cloudkit-owner-20261120"
+    },
+    {
+      "sha": "b19d30d9db402ef267e0d3afcc4dece0be013f24",
+      "ref": "refs/heads/codex/otzaria-local-annotation-editor-20261120"
+    },
+    {
+      "sha": "f765893e332cce08c18b00185ac8ee04be1d4677",
+      "ref": "refs/heads/codex/otzaria-local-annotation-editor-apple-ci-20261120"
+    },
+    {
+      "sha": "19db1fa70516a3918509a94c75bfc31d379687a1",
+      "ref": "refs/heads/codex/otzaria-local-annotation-editor-apple-ci-v2-20261120"
+    },
+    {
+      "sha": "1bde04bfbabbf1b1df714668785b580c9141a3b8",
+      "ref": "refs/heads/codex/otzaria-local-annotation-editor-apple-reviewed-20261120"
+    },
+    {
+      "sha": "421944748f0638b651f771333ab97b620546773b",
+      "ref": "refs/heads/codex/otzaria-local-annotation-editor-apple-reviewed-v2-20261120"
+    },
+    {
+      "sha": "539a45c1744512da600835115dace02d9ae7ac23",
+      "ref": "refs/heads/codex/otzaria-local-native-attempt-20261123"
+    },
+    {
+      "sha": "c7e1c8d1924166a2de9069e8ce4319204152b3bb",
+      "ref": "refs/heads/codex/otzaria-local-verified-release-sdk-inputs-20261126"
+    },
+    {
+      "sha": "b51d9a4b95f1a92bd4032c4d805a3852567c14d6",
+      "ref": "refs/heads/codex/otzaria-mac-execution-report-20261124"
+    },
+    {
+      "sha": "119c7384180c9dbac5883b65672ee59851f21d70",
+      "ref": "refs/heads/codex/otzaria-mac-final-integration-20261124"
+    },
+    {
+      "sha": "9c14da550ca334eebe2b2fce5735c01b4b9d1a3c",
+      "ref": "refs/heads/codex/otzaria-mac-prepared-inputs-20261124"
+    },
+    {
+      "sha": "7d439c6e236fac1a3f8004375d61201da8e6d024",
+      "ref": "refs/heads/codex/otzaria-mac-source-union-20261124"
+    },
+    {
+      "sha": "bd8bb2d3a0244d1005c2e0eaf1d17901e3b87ade",
+      "ref": "refs/heads/codex/otzaria-miniapps-bridge-20261123"
+    },
+    {
+      "sha": "35af41493ebfb0e46be23b5d18ca0da946ffa86d",
+      "ref": "refs/heads/codex/otzaria-miniapps-cold-native-annotations-evidence-20261126"
+    },
+    {
+      "sha": "e9bc4a7d3db2a614b99ae2f1bccb09188dfbd191",
+      "ref": "refs/heads/codex/otzaria-miniapps-compact-reader-editor-20261126"
+    },
+    {
+      "sha": "82918d66df460f08ae00e3a8b8b8786e30baba4e",
+      "ref": "refs/heads/codex/otzaria-miniapps-curated-code-intake-20261126"
+    },
+    {
+      "sha": "dfd9812b0e6c1a92e4eed7a1f380c29919662031",
+      "ref": "refs/heads/codex/otzaria-miniapps-final-20261125"
+    },
+    {
+      "sha": "421c9f0090e80ee54abca0e65e1a4347b49d0626",
+      "ref": "refs/heads/codex/otzaria-miniapps-ipad-toolbar-20261126"
+    },
+    {
+      "sha": "d8a83720eeacd09ff204e518ba4d17ac06926559",
+      "ref": "refs/heads/codex/otzaria-miniapps-native-picker-and-body-evidence-20261126"
+    },
+    {
+      "sha": "e5123c6766dcf530b2c99a145d4ea17de84c71f4",
+      "ref": "refs/heads/codex/otzaria-miniapps-native-picker-gestures-20261126"
+    },
+    {
+      "sha": "9509a31f3c6f6cb2ac9e09a06b6456349cf06229",
+      "ref": "refs/heads/codex/otzaria-miniapps-observe-committed-return-20261126"
+    },
+    {
+      "sha": "50caaf82d922c0ecc26642d98f9d4ab9c4aa4dbb",
+      "ref": "refs/heads/codex/otzaria-miniapps-original-cold-launch-baseline-20261126"
+    },
+    {
+      "sha": "d03c28e6208ddd93b0101760785d589aaed91a00",
+      "ref": "refs/heads/codex/otzaria-miniapps-original-durable-receipt-verifier-20261126"
+    },
+    {
+      "sha": "54aecbf305e72d91351ff6cc7191654940ac9d04",
+      "ref": "refs/heads/codex/otzaria-miniapps-original-full-row-20261126"
+    },
+    {
+      "sha": "9794cd2da8c089b14653d01a327a6727b3614424",
+      "ref": "refs/heads/codex/otzaria-miniapps-original-picker-reopen-20261126"
+    },
+    {
+      "sha": "3c15e96710c15f93340e5848bbb11c8e3833736a",
+      "ref": "refs/heads/codex/otzaria-miniapps-original-publication-owner-20261126"
+    },
+    {
+      "sha": "37bf0408cb5651449dbf4d00f35ec4bb84ad54aa",
+      "ref": "refs/heads/codex/otzaria-miniapps-reader-annotations-sheet-owner-20261126"
+    },
+    {
+      "sha": "a540762478940a2d920c504a03e413ea710a4df1",
+      "ref": "refs/heads/codex/otzaria-miniapps-rich-retained-database-20261126"
+    },
+    {
+      "sha": "2ad6e1d6bf61807e57d8a8133b3c46505d90b40e",
+      "ref": "refs/heads/codex/otzaria-miniapps-workflow-registration-20261130-root6718"
+    },
+    {
+      "sha": "573e4dc004dd61ba3d8f1ed8a42901ba1f3e956f",
+      "ref": "refs/heads/codex/otzaria-multipart-manifest-stream-20261123"
+    },
+    {
+      "sha": "7323950cb2bf70dd87d25137c0dc490e7e959f01",
+      "ref": "refs/heads/codex/otzaria-native-backfill-20261125"
+    },
+    {
+      "sha": "df1d27a2b1a706987b290e026ce8f97afcb2421c",
+      "ref": "refs/heads/codex/otzaria-native-backfill-batch-consumer-20261125"
+    },
+    {
+      "sha": "fe6bcf31f7d1df7aa39946df83228ccfe89784d6",
+      "ref": "refs/heads/codex/otzaria-native-batch-tests-20261125"
+    },
+    {
+      "sha": "493717696eea48446a096381ecc154628962dedd",
+      "ref": "refs/heads/codex/otzaria-native-binding-integration-20261115"
+    },
+    {
+      "sha": "8a608308a76b03f8888b20f0243ce2825e0bf857",
+      "ref": "refs/heads/codex/otzaria-native-consent-wrapper-20261122"
+    },
+    {
+      "sha": "19b68b8b0085a3e44e519835194398486273aaa4",
+      "ref": "refs/heads/codex/otzaria-native-core-repairs-20261120"
+    },
+    {
+      "sha": "37d6abb085497ae81fbbc182b6ffdd3424e28031",
+      "ref": "refs/heads/codex/otzaria-native-creation-apple-evidence-20261122"
+    },
+    {
+      "sha": "d2c63c336f8c07602871283c26bfb89468d97901",
+      "ref": "refs/heads/codex/otzaria-native-creation-fence-apple-20261122"
+    },
+    {
+      "sha": "c729c8aec506a83f930b7b46a9be7d5d529bcdee",
+      "ref": "refs/heads/codex/otzaria-native-followup-20261122"
+    },
+    {
+      "sha": "08a9eeaa64e05fe1cc3e0936a2193cb0f8977d8c",
+      "ref": "refs/heads/codex/otzaria-native-four-wrapper-20261122"
+    },
+    {
+      "sha": "96d5955622de38828bd55db954c570a991311bb9",
+      "ref": "refs/heads/codex/otzaria-native-identity-commit-audit-20261122"
+    },
+    {
+      "sha": "fa32d4d3bb08bf72f6e2cae58860f464252b6a5f",
+      "ref": "refs/heads/codex/otzaria-native-note-commentary-20261120"
+    },
+    {
+      "sha": "6591bba49d2b5a28d02b763c4360406843fce4cf",
+      "ref": "refs/heads/codex/otzaria-native-package-cache-20261122"
+    },
+    {
+      "sha": "a6e0344372b4232be5952f0250df4002958abc02",
+      "ref": "refs/heads/codex/otzaria-native-receive-20261125"
+    },
+    {
+      "sha": "e80cd5f2c27993351533f1be9d0890dfaa82cb42",
+      "ref": "refs/heads/codex/otzaria-native-release-final-20261120"
+    },
+    {
+      "sha": "dca30f2fa7bd8d85340f5a99db9b3a8d7033a825",
+      "ref": "refs/heads/codex/otzaria-native-release-repairs-20261120"
+    },
+    {
+      "sha": "8acda64fe8b0e328718cb48320d6815ae2673eba",
+      "ref": "refs/heads/codex/otzaria-native-repair-20261120"
+    },
+    {
+      "sha": "6030087e27f75b26d9a9bb144ba9ba71eaddadc5",
+      "ref": "refs/heads/codex/otzaria-native-repair12-20261120"
+    },
+    {
+      "sha": "691303216bba9c89c08e33bc2865832ecdc98a4a",
+      "ref": "refs/heads/codex/otzaria-native-revision-tests-20261125"
+    },
+    {
+      "sha": "4fee5615914e0987c98f0b999e48f4f9ef49eab0",
+      "ref": "refs/heads/codex/otzaria-native-search-repairs-20261120"
+    },
+    {
+      "sha": "82c1bc16e49b76fd1e8cb16b5be9e0d643db8b57",
+      "ref": "refs/heads/codex/otzaria-native-share-20261125"
+    },
+    {
+      "sha": "3bb181f4d3ca1bde9f1ce43de40d1f3658d821c5",
+      "ref": "refs/heads/codex/otzaria-native-six-repair-20261121"
+    },
+    {
+      "sha": "973612a92c9f6d12384bdc2764ac76682e7effb6",
+      "ref": "refs/heads/codex/otzaria-native-study-sheet-capture-evidence-20261120"
+    },
+    {
+      "sha": "a1d11a78152f9d6826c90646fcd72cf7711f12ff",
+      "ref": "refs/heads/codex/otzaria-native-study-sheet-native-20261120"
+    },
+    {
+      "sha": "085a721308589ddb3b48e0fc2ccb68701e442d5e",
+      "ref": "refs/heads/codex/otzaria-native-study-sheet-native-v2-20261120"
+    },
+    {
+      "sha": "29a731e273f9a757c743c49e182fece0e8047d46",
+      "ref": "refs/heads/codex/otzaria-native-toc-english-precondition-20261126"
+    },
+    {
+      "sha": "9642de60734f931b383c4653a928b42642415508",
+      "ref": "refs/heads/codex/otzaria-native-wait-overhead-20261120"
+    },
+    {
+      "sha": "b2bddd3af48bcbf1f9f9c4e49f46adb65fd7aa75",
+      "ref": "refs/heads/codex/otzaria-native-window-geometry-20261120"
+    },
+    {
+      "sha": "01793f320f1047f008e02a5a0aa1a693732ffdb1",
+      "ref": "refs/heads/codex/otzaria-native-window-inspector-20261120"
+    },
+    {
+      "sha": "ea843da10a263acb30a46f7d5f57e197e841a78e",
+      "ref": "refs/heads/codex/otzaria-native-window-system-toolbar-20261126"
+    },
+    {
+      "sha": "f0bbf9f06b3609d68c72626e5a4dd2c4aee2f99e",
+      "ref": "refs/heads/codex/otzaria-native38-release-repairs-20261120"
+    },
+    {
+      "sha": "269d0216e435fab837bd69e9867e7b4fd8723b71",
+      "ref": "refs/heads/codex/otzaria-native88-harness-repairs-20261120"
+    },
+    {
+      "sha": "d8cc18f80e905c66d73963951efac53b43a12080",
+      "ref": "refs/heads/codex/otzaria-native88-repair13-20261120"
+    },
+    {
+      "sha": "d749a2222ff06ae723d14bb174ead19331004e91",
+      "ref": "refs/heads/codex/otzaria-native98-commentary-evidence-20261120"
+    },
+    {
+      "sha": "59a0e0aacaa454f2947ea7672e4bd0cf1653d9cd",
+      "ref": "refs/heads/codex/otzaria-native98-foundation-signature-20261120"
+    },
+    {
+      "sha": "ee6494c39ce621e3371e3ce2866b28832ea68a78",
+      "ref": "refs/heads/codex/otzaria-native98-groups-snapshot-20261120"
+    },
+    {
+      "sha": "b371edc6a8709c727c43401fffcc4ad00b06de70",
+      "ref": "refs/heads/codex/otzaria-native98-hanlin-consent-20261120"
+    },
+    {
+      "sha": "8d42b1c8a03b8344ed70f0cd3e46a7ec1d01c1b9",
+      "ref": "refs/heads/codex/otzaria-native98-hanlin-label-20261120"
+    },
+    {
+      "sha": "e23e8fde506c80187e87a19a390ddb3317b663b6",
+      "ref": "refs/heads/codex/otzaria-native98-history-diagnostics-20261120"
+    },
+    {
+      "sha": "21b064fbc98f0840918517b934f3f4bf0f71a9c4",
+      "ref": "refs/heads/codex/otzaria-native98-index-metadata-20261120"
+    },
+    {
+      "sha": "421af5c303b09c13811ff5a687404fa3db1765c6",
+      "ref": "refs/heads/codex/otzaria-native98-observed-summary-20261120"
+    },
+    {
+      "sha": "0a493e0a362e88405fabe7a08ff60fb51820496f",
+      "ref": "refs/heads/codex/otzaria-native98-profile-value-20261120"
+    },
+    {
+      "sha": "b60eff47058a108abcb08e8d7c8cebf18df76b2f",
+      "ref": "refs/heads/codex/otzaria-native98-raw-supplement-20261120"
+    },
+    {
+      "sha": "e9050ad8998a070c92c73a881b0d7deb6e216e88",
+      "ref": "refs/heads/codex/otzaria-native98-reviewed-20261120"
+    },
+    {
+      "sha": "60a57972acb28739ec738565083bf17fb7503028",
+      "ref": "refs/heads/codex/otzaria-native98-signature-refreeze-20261120"
+    },
+    {
+      "sha": "60a57972acb28739ec738565083bf17fb7503028",
+      "ref": "refs/heads/codex/otzaria-native98-signature-reviewed-20261120"
+    },
+    {
+      "sha": "cff0a5fd58333b071b5e19a77d32c470e92accc9",
+      "ref": "refs/heads/codex/otzaria-navigation-metadata-20261126"
+    },
+    {
+      "sha": "14d0e9397cd93abcede268f4bc977d79b3d3507f",
+      "ref": "refs/heads/codex/otzaria-normal-ios-dependencies-20261120"
+    },
+    {
+      "sha": "2baffab597c5728d168b65e0b40ae2c1b120df4a",
+      "ref": "refs/heads/codex/otzaria-normal-ios-raw-capture-20261120"
+    },
+    {
+      "sha": "563f554934fcc7f765f98d82df76b6769d44b2c1",
+      "ref": "refs/heads/codex/otzaria-normalios-toolchain-20261120"
+    },
+    {
+      "sha": "94ec1da5ca33083934c9748210692afd4f167b7b",
+      "ref": "refs/heads/codex/otzaria-note-editor-lifecycle-20261120"
+    },
+    {
+      "sha": "15e611bdfc3f3d58fdb9910b7628353b1bd14d6a",
+      "ref": "refs/heads/codex/otzaria-note-form-witness-20261126"
+    },
+    {
+      "sha": "0686c12f8960f3cd5be9c420c1cd8e377aca2198",
+      "ref": "refs/heads/codex/otzaria-notes-draft-20261120"
+    },
+    {
+      "sha": "c7b66dfe09ef917bd6b6fd235522a918d6e0ec47",
+      "ref": "refs/heads/codex/otzaria-occurrence-app-20261120"
+    },
+    {
+      "sha": "982793cbdc14aa910a8b164ab1a4956b7d8e775f",
+      "ref": "refs/heads/codex/otzaria-occurrence-app-tests-20261120"
+    },
+    {
+      "sha": "7a70fd92cab453f3964e61ee5f62e1ea47593ea9",
+      "ref": "refs/heads/codex/otzaria-occurrence-bridge-20261120"
+    },
+    {
+      "sha": "f7c110da7f35a1043c1ad6da777cb89fa6d07460",
+      "ref": "refs/heads/codex/otzaria-occurrence-compile-20261120"
+    },
+    {
+      "sha": "fede7b70d4b26da93823b8bbaef1ffa1cce443e8",
+      "ref": "refs/heads/codex/otzaria-occurrence-core-20261120"
+    },
+    {
+      "sha": "99f7927e4da72f2463417f5c2de2c4d20c6aa168",
+      "ref": "refs/heads/codex/otzaria-occurrence-framework-20261120"
+    },
+    {
+      "sha": "28af486f73f3473daf5a5dfb399e495ab43993ad",
+      "ref": "refs/heads/codex/otzaria-offline-package-cancellation-20261126"
+    },
+    {
+      "sha": "76a6848c40d660c2b1214daadd9573043bea3a5a",
+      "ref": "refs/heads/codex/otzaria-offline-package-observation-20261126"
+    },
+    {
+      "sha": "c4b2bfeeeefba779e8c1ac23f301b853ddcf66f0",
+      "ref": "refs/heads/codex/otzaria-oracle-completion-20261123"
+    },
+    {
+      "sha": "813fbe79c1b325ee21a8c2be78bb86577f44bf6c",
+      "ref": "refs/heads/codex/otzaria-original-editor-consumer-draft-20261121"
+    },
+    {
+      "sha": "c838f470b1576b0c2ccc970f597d4f59f1bfc0ea",
+      "ref": "refs/heads/codex/otzaria-original-editor-lifecycle-20261122"
+    },
+    {
+      "sha": "b09c95f3eee6aa3b8fe363cfac76a89025c15abe",
+      "ref": "refs/heads/codex/otzaria-original-editor-schema2-reviewed-20261122"
+    },
+    {
+      "sha": "9e7eeebaceae5943ac4b67207e11cbddaffc1b18",
+      "ref": "refs/heads/codex/otzaria-original-editor-selector-schema2-20261122"
+    },
+    {
+      "sha": "00b30baa97fe14c0ba5be550e7a72cf64e768951",
+      "ref": "refs/heads/codex/otzaria-original-editor-stageb-20261123"
+    },
+    {
+      "sha": "174c94fd74d19630cd2dce50dc9f1922bbfa41f0",
+      "ref": "refs/heads/codex/otzaria-original-embedded-package-status-20261126"
+    },
+    {
+      "sha": "b056b02c2005111b73c0b401b166f3d2e45a9eb6",
+      "ref": "refs/heads/codex/otzaria-original-network-fixture-20261126"
+    },
+    {
+      "sha": "364a8fc6cca4501f7bbfec5f33056640c6686147",
+      "ref": "refs/heads/codex/otzaria-original-owner-exclusive-sqlite-20261122"
+    },
+    {
+      "sha": "8894bd50ba7cc6529ecd36a053c1682b492869cf",
+      "ref": "refs/heads/codex/otzaria-original-owner-sqlite-controls-20261122"
+    },
+    {
+      "sha": "5baed21aa74ad2deb523b7c81145277afe6bccf4",
+      "ref": "refs/heads/codex/otzaria-original-speech-270-20261129"
+    },
+    {
+      "sha": "8bcf64b839b30a9e27a5683380fce8fdfa86f9f7",
+      "ref": "refs/heads/codex/otzaria-original-sqlite-existing-fixture-20261126"
+    },
+    {
+      "sha": "f3009c4c72829e0e628b0af20f4372fec55fbdf8",
+      "ref": "refs/heads/codex/otzaria-original-sqlite-resume-20261126"
+    },
+    {
+      "sha": "2cc7f2697694b4a624672346e120db1b7363c173",
+      "ref": "refs/heads/codex/otzaria-original-sqlite-verified-continuation-20261126"
+    },
+    {
+      "sha": "80344306c6e9a5745a10f04b40214f05c739ee67",
+      "ref": "refs/heads/codex/otzaria-overview-single-book-fixture-20261120"
+    },
+    {
+      "sha": "d7eb402a6558040d47edabe6ed2b5da0b5d04f27",
+      "ref": "refs/heads/codex/otzaria-owner-release-20261126"
+    },
+    {
+      "sha": "3a877e95fd6c1e8d7fd9f6b18cbcb305d2f4c0da",
+      "ref": "refs/heads/codex/otzaria-palette-escape-diagnostics-20261120"
+    },
+    {
+      "sha": "597f14a3a804fac9068825e00dbd1ef7c2c29811",
+      "ref": "refs/heads/codex/otzaria-perf02-completion-20261120"
+    },
+    {
+      "sha": "4065feef11bd5a8997ea34364516468105778688",
+      "ref": "refs/heads/codex/otzaria-phase1-consolidated-20261116"
+    },
+    {
+      "sha": "83bc48f7b27e41d5580124a974d78bfad6ace50c",
+      "ref": "refs/heads/codex/otzaria-phase2-apple88-20261120"
+    },
+    {
+      "sha": "fe4df7c39aec242d00046bc454c81963ba4285a0",
+      "ref": "refs/heads/codex/otzaria-phase3-native88-20261120"
+    },
+    {
+      "sha": "fe4df7c39aec242d00046bc454c81963ba4285a0",
+      "ref": "refs/heads/codex/otzaria-phase3-release-20261120"
+    },
+    {
+      "sha": "9cc346601bdb3fdda34c2c6ac59894f71dc9ea49",
+      "ref": "refs/heads/codex/otzaria-phase3-release-sourcefix-20261120"
+    },
+    {
+      "sha": "fe4df7c39aec242d00046bc454c81963ba4285a0",
+      "ref": "refs/heads/codex/otzaria-phase3-sdk-20261120"
+    },
+    {
+      "sha": "3a777e77bbe297b652f96e9f63803f25db2973e2",
+      "ref": "refs/heads/codex/otzaria-phase3-sdk-sqlitefix-20261120"
+    },
+    {
+      "sha": "6c35242598cf878f3e37f6f7d2fd58dd2a831459",
+      "ref": "refs/heads/codex/otzaria-phone-reader-navigation-20261126"
+    },
+    {
+      "sha": "e069d17c04c6acefd74bd74b902a1d92e7078a58",
+      "ref": "refs/heads/codex/otzaria-production-annotation-host-20261124"
+    },
+    {
+      "sha": "b07f229e85fe894722566ad9444de31d0ba4490f",
+      "ref": "refs/heads/codex/otzaria-qualified-native92-20261120"
+    },
+    {
+      "sha": "359524dc789788f5377b856304ca602930ff61e7",
+      "ref": "refs/heads/codex/otzaria-qualified-read-candidate-20261120"
+    },
+    {
+      "sha": "b07f229e85fe894722566ad9444de31d0ba4490f",
+      "ref": "refs/heads/codex/otzaria-qualified-release96-20261120"
+    },
+    {
+      "sha": "b07f229e85fe894722566ad9444de31d0ba4490f",
+      "ref": "refs/heads/codex/otzaria-qualified-sdk-20261120"
+    },
+    {
+      "sha": "b07f229e85fe894722566ad9444de31d0ba4490f",
+      "ref": "refs/heads/codex/otzaria-qualified-v32-d5-20261120"
+    },
+    {
+      "sha": "a9b6d4cd389251e7c6e45e985494bb0ca9e9b51c",
+      "ref": "refs/heads/codex/otzaria-r27-escape-dispatch-20261115"
+    },
+    {
+      "sha": "3306e4f6cc7b391713bed601776cc54ccb4530cf",
+      "ref": "refs/heads/codex/otzaria-r6-source-preparation-evidence-20261130"
+    },
+    {
+      "sha": "fab50c9e26fe60d6eb009b34cfa23781d3bb363c",
+      "ref": "refs/heads/codex/otzaria-reader-groups-full-v32-20261123"
+    },
+    {
+      "sha": "d5d7928fed2b0a6324d07c5595af10413ac58f8e",
+      "ref": "refs/heads/codex/otzaria-reader-inspector-focused-native-20261120"
+    },
+    {
+      "sha": "8bb0ab7e87895a85265132188ede021cef3a08ae",
+      "ref": "refs/heads/codex/otzaria-reader-inspector-focused-native-v2-20261120"
+    },
+    {
+      "sha": "a1cdbb59a55b47a767fe261325c7a97ecf8045eb",
+      "ref": "refs/heads/codex/otzaria-reader-inspector-focused-native-v3-20261120"
+    },
+    {
+      "sha": "04d02571919d932a71609225a0819d35bd9af5b4",
+      "ref": "refs/heads/codex/otzaria-reader-perf-20261123"
+    },
+    {
+      "sha": "482b8ac3ef2935ee1127da529e5d0848efb0e2f1",
+      "ref": "refs/heads/codex/otzaria-reader-profile-followup-20261123"
+    },
+    {
+      "sha": "b85a72e409855ffdc6bed1dcef60bbf5b233cf6d",
+      "ref": "refs/heads/codex/otzaria-reader-profile-native-20261123"
+    },
+    {
+      "sha": "451b4e9ac0dce1484a71576c8eb5758f930f10b4",
+      "ref": "refs/heads/codex/otzaria-reader-related-refs-topics-20261126"
+    },
+    {
+      "sha": "21473037fc298266c25721ec0e0fc970eab753ea",
+      "ref": "refs/heads/codex/otzaria-reader-related-sources-20261126"
+    },
+    {
+      "sha": "fab50c9e26fe60d6eb009b34cfa23781d3bb363c",
+      "ref": "refs/heads/codex/otzaria-reader-remaining-four-20261123"
+    },
+    {
+      "sha": "823fa496304369675f7505b93fd5bef27376d135",
+      "ref": "refs/heads/codex/otzaria-reader-versions-20261126"
+    },
+    {
+      "sha": "7b588ff7e485866729fb40de020b75c325ad1d5b",
+      "ref": "refs/heads/codex/otzaria-reduce-motion-original-switch-20261120"
+    },
+    {
+      "sha": "d1da43ebe5dde0ab4f375cf67bb455c41a97026b",
+      "ref": "refs/heads/codex/otzaria-release-completion-20261129"
+    },
+    {
+      "sha": "d6e1f95354d96e0bafb0d16d7b39e8f2645acd7c",
+      "ref": "refs/heads/codex/otzaria-release-hanlin-intake-20261126"
+    },
+    {
+      "sha": "836fd2affd7ad5c69808bfbf1e665d289ed1e2fe",
+      "ref": "refs/heads/codex/otzaria-release-library-admission-20261120"
+    },
+    {
+      "sha": "ea60a522b553a4dfe3077c698b674666ea211879",
+      "ref": "refs/heads/codex/otzaria-release-push-consumer-20261122"
+    },
+    {
+      "sha": "1ff0917ac0b874e0904f91eff5d93103bd1b53ea",
+      "ref": "refs/heads/codex/otzaria-release-stage-split-20261120"
+    },
+    {
+      "sha": "4ce1a92911a7c4a175d11629cc88902a53da7ac3",
+      "ref": "refs/heads/codex/otzaria-release-ui-selectors-20261120"
+    },
+    {
+      "sha": "f9084816d63dcbf7a2e7878cc698241ea230c0b2",
+      "ref": "refs/heads/codex/otzaria-release8401-setup-20261120"
+    },
+    {
+      "sha": "6339dfd55001b4be7073d6a1cfbc01183002eceb",
+      "ref": "refs/heads/codex/otzaria-release96-capture-evidence-20261120"
+    },
+    {
+      "sha": "e9050ad8998a070c92c73a881b0d7deb6e216e88",
+      "ref": "refs/heads/codex/otzaria-release96-reviewed-20261120"
+    },
+    {
+      "sha": "60a57972acb28739ec738565083bf17fb7503028",
+      "ref": "refs/heads/codex/otzaria-release96-signature-reviewed-20261120"
+    },
+    {
+      "sha": "9293d4c57b429eeefb04a38d084561bd140eb69a",
+      "ref": "refs/heads/codex/otzaria-routing-repair12-20261120"
+    },
+    {
+      "sha": "3b2619bfe9392d26ea3b3be344430b1b48e7dba5",
+      "ref": "refs/heads/codex/otzaria-runtime27-20261115"
+    },
+    {
+      "sha": "20bbba26a061369ccdb326af90e4896966d7c6c4",
+      "ref": "refs/heads/codex/otzaria-sdk-final-routes-20261124"
+    },
+    {
+      "sha": "fc95b2eb2c594f5d152f61a16c54162964cf1bfa",
+      "ref": "refs/heads/codex/otzaria-sdk-route-verification-20261124"
+    },
+    {
+      "sha": "d5d94921751a7c94232cdc39714555b6f1db2eb5",
+      "ref": "refs/heads/codex/otzaria-sdk-stageb-mac-20261124"
+    },
+    {
+      "sha": "671e2f39608c1195fc282147d003bc7e577269d6",
+      "ref": "refs/heads/codex/otzaria-search-continuation-20261127"
+    },
+    {
+      "sha": "34bb1dae3675d7b2093f767437e1f2fd2a5289d8",
+      "ref": "refs/heads/codex/otzaria-search-data-native-20261120"
+    },
+    {
+      "sha": "80c3c148d396bc70ffe5ffefb49d698764692fea",
+      "ref": "refs/heads/codex/otzaria-search-openresults-20261120"
+    },
+    {
+      "sha": "b97eb61dcfecfe42510b2fa857c7b9a5b549f733",
+      "ref": "refs/heads/codex/otzaria-search-upgrade-clean"
+    },
+    {
+      "sha": "ce56baedf0fec15f61a117e5649e8c6865781120",
+      "ref": "refs/heads/codex/otzaria-sefaria-apple55-reviewed-20261120"
+    },
+    {
+      "sha": "48ec98784f28a08fc7f4f0811f6dd7784148de77",
+      "ref": "refs/heads/codex/otzaria-sefaria-l10n-20261120"
+    },
+    {
+      "sha": "13a07c8bcabc008b6c25fecc84ce13de63cea3da",
+      "ref": "refs/heads/codex/otzaria-sefaria-native-acceptance-20261120"
+    },
+    {
+      "sha": "41c4caf6629bdb7765fd334a4a274736e80b1756",
+      "ref": "refs/heads/codex/otzaria-semantic-app-intent-20261120"
+    },
+    {
+      "sha": "3bc062fed639d0213dfb30c87cb35bd71ac80bcb",
+      "ref": "refs/heads/codex/otzaria-semantic-compound-20261120"
+    },
+    {
+      "sha": "22e5cdc06691c27df87e2a0b5e7c365f9b6d6ef5",
+      "ref": "refs/heads/codex/otzaria-semantic-native-20261120"
+    },
+    {
+      "sha": "6b9bc5663605f66aeadc2cfcb2dbe7d84fc94045",
+      "ref": "refs/heads/codex/otzaria-service23-qualified-evidence-20261128"
+    },
+    {
+      "sha": "3ffddbfe5b2f9adc2744349074b460c5c465fac5",
+      "ref": "refs/heads/codex/otzaria-shared-candidate-20261126"
+    },
+    {
+      "sha": "e2fc893ede23072da491a44e2061d520e518d412",
+      "ref": "refs/heads/codex/otzaria-shared-engines-20261126"
+    },
+    {
+      "sha": "d72026d90cb854f134efa029319d531925cf180c",
+      "ref": "refs/heads/codex/otzaria-shared-native-host-retry-20261126"
+    },
+    {
+      "sha": "c7c84cbeede57cf082ef0fbea7ac3d6d14aa0175",
+      "ref": "refs/heads/codex/otzaria-shared-next-20261126"
+    },
+    {
+      "sha": "131366472aa02da4bc3d99a783fba69a4f40175c",
+      "ref": "refs/heads/codex/otzaria-source-named-semantic-reference-20261126"
+    },
+    {
+      "sha": "151060023534e3ce81bd3e54566359ceb35c851c",
+      "ref": "refs/heads/codex/otzaria-speech-runtime-diagnosis-20261126"
+    },
+    {
+      "sha": "00b08f688eb9e348221cddfb118e6c9380cca4ab",
+      "ref": "refs/heads/codex/otzaria-sqlite-async-fixture-20261120"
+    },
+    {
+      "sha": "75ea6c2fbd605623159d87a2a8dc026a432a3b75",
+      "ref": "refs/heads/codex/otzaria-stageb-clang-context-reviewed-20261122"
+    },
+    {
+      "sha": "2da49a642161ad15aee32d230ae666dfe22181bb",
+      "ref": "refs/heads/codex/otzaria-stageb-consumer-ready-20261122"
+    },
+    {
+      "sha": "bc76e0a22e145a261b27f2574a75a9eb715f4b9b",
+      "ref": "refs/heads/codex/otzaria-stageb-host-context-20261123"
+    },
+    {
+      "sha": "cdc8cbb3b0fa9ea428b0367d764fe82ac6c5899a",
+      "ref": "refs/heads/codex/otzaria-stageb-source-reviewed-20261122"
+    },
+    {
+      "sha": "a2fd638fe2256e8e0cb8e127f17e48e55f9dee42",
+      "ref": "refs/heads/codex/otzaria-team-validation-waxqv0pw-20261122"
+    },
+    {
+      "sha": "46c702b90eef81a27ef4cd5ba80b2b1db320db05",
+      "ref": "refs/heads/codex/otzaria-toc-visibility-20261120"
+    },
+    {
+      "sha": "f75d7d36af0015cc18681b673561fde15c87b963",
+      "ref": "refs/heads/codex/otzaria-ui-final-20261126"
+    },
+    {
+      "sha": "0b3def76cdfa5b48ec183c2b886f0e0a7f98c7ee",
+      "ref": "refs/heads/codex/otzaria-ui-navigation-20261115"
+    },
+    {
+      "sha": "86e817f6c9b9f3d8726832280c6ee9916bfcf7ad",
+      "ref": "refs/heads/codex/otzaria-ui-sdk-intermediate-20261120"
+    },
+    {
+      "sha": "867ade5c8a649ea3e84e07b3b0b5705dcb29daec",
+      "ref": "refs/heads/codex/otzaria-ui-surface-reconciliation-20261120"
+    },
+    {
+      "sha": "89634930e47ed3a9f331d8db1dae78d5889fdd82",
+      "ref": "refs/heads/codex/otzaria-updates-20261115"
+    },
+    {
+      "sha": "ce39223a54719a4700180d7a0101186c3466a454",
+      "ref": "refs/heads/codex/otzaria-url-ack-diagnostics-20261120"
+    },
+    {
+      "sha": "89b301c0a2671782aa63487f183507c28ceb7308",
+      "ref": "refs/heads/codex/otzaria-v32-containerfix-20261120"
+    },
+    {
+      "sha": "1da5532834315d6aebe3402751a3bf0682753c9f",
+      "ref": "refs/heads/codex/otzaria-v32-continuation-20261121"
+    },
+    {
+      "sha": "418f3cfdbe469d3be30fde99fcaa7387d140a52a",
+      "ref": "refs/heads/codex/otzaria-v32-d5-evidence-gate-20261120"
+    },
+    {
+      "sha": "508d15149b5c1ba0d9949279755ba286fd57a138",
+      "ref": "refs/heads/codex/otzaria-v32-native-20261119"
+    },
+    {
+      "sha": "8c80145242320f54fa18dc02260d12cbe5715c9c",
+      "ref": "refs/heads/codex/otzaria-v32-occurrence-probe-20261120"
+    },
+    {
+      "sha": "8bb13b9ee27abbf9aad92285d8851cd2772de929",
+      "ref": "refs/heads/codex/otzaria-v32-resume-repair-20261120"
+    },
+    {
+      "sha": "0b4dd7946a45231a66ce5a7f2416ba4f367342b6",
+      "ref": "refs/heads/codex/otzaria-v40-download-resume-verified-20261126"
+    },
+    {
+      "sha": "f0585dfa119f763b35a5cd4bc3ae6ce21980ce2f",
+      "ref": "refs/heads/codex/otzaria-v40-workflow-registration-20261130-wave3-2aa423c"
+    },
+    {
+      "sha": "13e40d1daa4a53799c94cd8ed5170f1343b9b1e8",
+      "ref": "refs/heads/codex/otzaria-wave-native-coherent-20261115"
+    },
+    {
+      "sha": "178bf8e6697df7aa3d2d1b16092f4e35b4ca1462",
+      "ref": "refs/heads/codex/otzaria-wave1-anytype-linked-sync-20261127"
+    },
+    {
+      "sha": "147e025494aa8ce0bb8e81c612409e4d50af3ccf",
+      "ref": "refs/heads/codex/otzaria-wave1-anytype-peer-20261127"
+    },
+    {
+      "sha": "a0234064feeb2a70376e7b0eccc5ca0c91a6e251",
+      "ref": "refs/heads/codex/otzaria-wave1-hanlin-20261127"
+    },
+    {
+      "sha": "186cc69f64ef56cda47b857e6d2cf139d136e0b1",
+      "ref": "refs/heads/codex/otzaria-wave1-hanlin-capability-host-20261127"
+    },
+    {
+      "sha": "4e057e453bc837f54e176f8160a3bc7446bac9ad",
+      "ref": "refs/heads/codex/otzaria-wave1-miniapps-20261127"
+    },
+    {
+      "sha": "beee9af23a5b1b12ed0a91cdca6b8118ff506a22",
+      "ref": "refs/heads/codex/otzaria-wave1-miniapps-intake-20261129"
+    },
+    {
+      "sha": "2c23de7138c002cfa4476c40303d4d6973b4b6d5",
+      "ref": "refs/heads/codex/otzaria-wave2-core-20261127"
+    },
+    {
+      "sha": "b5f52c446a5eba31273b6e3ee61d53ba022244d5",
+      "ref": "refs/heads/codex/otzaria-wave2-firstpage-guard-20261127"
+    },
+    {
+      "sha": "f000c095cea53945eba3859eb8a25c0f60906970",
+      "ref": "refs/heads/codex/otzaria-wave2-library-20261127"
+    },
+    {
+      "sha": "113ab9b1a2921b791c0453a0b6af78537290b447",
+      "ref": "refs/heads/codex/otzaria-wave2-perf-process-ownership-20261127"
+    },
+    {
+      "sha": "a1e12fd377c0909df535c96d1a61f54bef5001a7",
+      "ref": "refs/heads/codex/otzaria-wave2-reader-20261127"
+    },
+    {
+      "sha": "326806331b0aad54c4ff45806a9a852dde650751",
+      "ref": "refs/heads/codex/otzaria-wave2-search-20261127"
+    },
+    {
+      "sha": "4faee4cfcf38b6a5aa83cb5ac3b746542e1b5fac",
+      "ref": "refs/heads/codex/otzaria-wave2-search-page-ledger-20261127"
+    },
+    {
+      "sha": "e89280de166e429de0fafd653e1e6e2334cfb539",
+      "ref": "refs/heads/codex/otzaria-wave3-abi-restoration-evidence-20261127"
+    },
+    {
+      "sha": "2fb86a871331791f2d95ad3938c58939223cd89d",
+      "ref": "refs/heads/codex/otzaria-wave3-active-phone-tab-20261127"
+    },
+    {
+      "sha": "929f5fc2b4f0e7d60c15e3bef829ecf7807e38ef",
+      "ref": "refs/heads/codex/otzaria-wave3-ad6-preservation-20261127"
+    },
+    {
+      "sha": "748d67b95e7253a649d99cb12b84880b4f9fa54b",
+      "ref": "refs/heads/codex/otzaria-wave3-annotation-current-bindings-20261127"
+    },
+    {
+      "sha": "f8fbcf66943527367db807c964ab6265129ef804",
+      "ref": "refs/heads/codex/otzaria-wave3-annotation-editor-controls-20261127"
+    },
+    {
+      "sha": "2914be3e5ad4c2d857a962d526b5e2c6ec8dde32",
+      "ref": "refs/heads/codex/otzaria-wave3-annotation-expansion-20261127"
+    },
+    {
+      "sha": "d2a9d19fdecd57636cbb3896b2e96f33c1a72acd",
+      "ref": "refs/heads/codex/otzaria-wave3-annotation-expansion-caller-20261127"
+    },
+    {
+      "sha": "0608d4309526539fd4d31ee45bf9deccf7556921",
+      "ref": "refs/heads/codex/otzaria-wave3-annotation-native-20261127"
+    },
+    {
+      "sha": "fd1407823dc346ea800cfba20523b56b98de8f08",
+      "ref": "refs/heads/codex/otzaria-wave3-annotation-selection-20261127"
+    },
+    {
+      "sha": "0bde9f30516ae47696c50ae13fecf48327c83f18",
+      "ref": "refs/heads/codex/otzaria-wave3-closed-native-preservation-20261127"
+    },
+    {
+      "sha": "d7b4d0978fe1bfc5d79bb377a2691b789db08741",
+      "ref": "refs/heads/codex/otzaria-wave3-cold-initial-content-20261127"
+    },
+    {
+      "sha": "49e334a96cdd336e331650ad755e607908256e84",
+      "ref": "refs/heads/codex/otzaria-wave3-component-layout-20261127"
+    },
+    {
+      "sha": "822455216a75174b8067db03a60e9e85420ca901",
+      "ref": "refs/heads/codex/otzaria-wave3-component-lifetime-20261127"
+    },
+    {
+      "sha": "03636797574b61cbae745b6591a6152949dc44d7",
+      "ref": "refs/heads/codex/otzaria-wave3-feature-intents-20261127"
+    },
+    {
+      "sha": "dcd8f369c5493f783449a1dffe1e827a409b3d7a",
+      "ref": "refs/heads/codex/otzaria-wave3-final-owner-preflight-20261127"
+    },
+    {
+      "sha": "5e56069cf46cd3e5476c9bcc6891c102932899ea",
+      "ref": "refs/heads/codex/otzaria-wave3-five-scope-and-review-proofs-20261127"
+    },
+    {
+      "sha": "3f4b62a83fcd0665a12801d60d2a0b713e643497",
+      "ref": "refs/heads/codex/otzaria-wave3-fresh-sdk-preservation-20261127"
+    },
+    {
+      "sha": "40847b8494cae95acaeb7d03ec5cdc6dbd2347bb",
+      "ref": "refs/heads/codex/otzaria-wave3-group-parent-selection-20261127"
+    },
+    {
+      "sha": "8223dab6d0031027fb08998a5043bc97228ff983",
+      "ref": "refs/heads/codex/otzaria-wave3-hidden-active-phone-group-20261127"
+    },
+    {
+      "sha": "aaa4ebc36d28254a635d9157c61376909f6e4321",
+      "ref": "refs/heads/codex/otzaria-wave3-hidden-active-phone-group-native-20261127"
+    },
+    {
+      "sha": "87315a4c16198220ac181181477606d03ad7e79a",
+      "ref": "refs/heads/codex/otzaria-wave3-hidden-phone-reader-native-20261127"
+    },
+    {
+      "sha": "f26f928fd697a5d26ff35c8156c271f0565a5ccb",
+      "ref": "refs/heads/codex/otzaria-wave3-history-record-intake-review-20261127"
+    },
+    {
+      "sha": "4732d4b2b83e3cfba1ba383f9d3600a0a4badb0f",
+      "ref": "refs/heads/codex/otzaria-wave3-history-records-20261127"
+    },
+    {
+      "sha": "1bf7b23269de1543daba7dcabbc22aeb0fc999a1",
+      "ref": "refs/heads/codex/otzaria-wave3-inspector-repository-identity-20261127"
+    },
+    {
+      "sha": "f6156008f1095986fefe3b619dd5936df0d72aa5",
+      "ref": "refs/heads/codex/otzaria-wave3-integration-20261127"
+    },
+    {
+      "sha": "d9e299787302a7c6ac6475120ada760de80781ba",
+      "ref": "refs/heads/codex/otzaria-wave3-library-retained-marker-20261127"
+    },
+    {
+      "sha": "f191bcab419954e74741b542e239095a5b41ecc3",
+      "ref": "refs/heads/codex/otzaria-wave3-linked-consent-20261127"
+    },
+    {
+      "sha": "66b94947b6f6c3e1e68732b0ac70144eb322f96a",
+      "ref": "refs/heads/codex/otzaria-wave3-miniapps-ci-guards-20261127"
+    },
+    {
+      "sha": "e751ee7f3a751d78fb817daa8d0c31411a883244",
+      "ref": "refs/heads/codex/otzaria-wave3-owned-capacity-20261127"
+    },
+    {
+      "sha": "e769a8671b120c8ae0811c987fb303cde1cd6d10",
+      "ref": "refs/heads/codex/otzaria-wave3-owner-review-20261127"
+    },
+    {
+      "sha": "50c6a0c4f0d411288d82c2af665803b462ae2d72",
+      "ref": "refs/heads/codex/otzaria-wave3-paired-controller-20261127"
+    },
+    {
+      "sha": "fce87492e2cfec2c01aced4364e43687b7deb165",
+      "ref": "refs/heads/codex/otzaria-wave3-paired-production-swift-20261127"
+    },
+    {
+      "sha": "a80cea2256235d824bb7c17efc289a0c1aecc250",
+      "ref": "refs/heads/codex/otzaria-wave3-parent-routing-20261127"
+    },
+    {
+      "sha": "0f04ea3834ca7ce9cfa2e252f343788fc72e5394",
+      "ref": "refs/heads/codex/otzaria-wave3-phone-routing-20261127"
+    },
+    {
+      "sha": "657ecb1fdeadb97703f35c490bb175e8e526ed83",
+      "ref": "refs/heads/codex/otzaria-wave3-phone-toc-20261127"
+    },
+    {
+      "sha": "5ee4094fdb9f05cbf935a5029790b1f6cf359fdd",
+      "ref": "refs/heads/codex/otzaria-wave3-profile-group-native-20261127"
+    },
+    {
+      "sha": "2966054d46a2610b7a4fe53eb8ac1323710f25ae",
+      "ref": "refs/heads/codex/otzaria-wave3-profile-group-selection-rootfs-20261127"
+    },
+    {
+      "sha": "a4ed8f199091f00f7ade3c51ae93badefa5ba487",
+      "ref": "refs/heads/codex/otzaria-wave3-public-search-entry-20261127"
+    },
+    {
+      "sha": "589f8bc4721c66ed74955a28cdc064dac54d009f",
+      "ref": "refs/heads/codex/otzaria-wave3-qualified-preservation-20261127"
+    },
+    {
+      "sha": "ebd10f0b3299a93c7c292832bc6c2e56112efb2a",
+      "ref": "refs/heads/codex/otzaria-wave3-reader-object-identity-20261127"
+    },
+    {
+      "sha": "fe4db3f9c88658af0cd43be256574bd6005aca2d",
+      "ref": "refs/heads/codex/otzaria-wave3-reader-tab-intent-20261127"
+    },
+    {
+      "sha": "62b3792a3dfa23be79b2470f52aa74223e768628",
+      "ref": "refs/heads/codex/otzaria-wave3-reader-tab-native-20261127"
+    },
+    {
+      "sha": "ebb2d7e637f795c883be991ccc90b4b52c2e7f36",
+      "ref": "refs/heads/codex/otzaria-wave3-release-preflight-20261127"
+    },
+    {
+      "sha": "924056aca97ab3b0206069e78070d5d30fa44262",
+      "ref": "refs/heads/codex/otzaria-wave3-requirements-reconciliation-20261127"
+    },
+    {
+      "sha": "6eb250e863877fb9ae49c52cf860a50c6ffbb360",
+      "ref": "refs/heads/codex/otzaria-wave3-rn-semantic-targets-20261127"
+    },
+    {
+      "sha": "1b6d6408413afe2b8731d80f6424c69fe6c36741",
+      "ref": "refs/heads/codex/otzaria-wave3-runner-capacity-readonly-20261127"
+    },
+    {
+      "sha": "3103dfd8d8883cccc9b93854ee2100131fce2ad0",
+      "ref": "refs/heads/codex/otzaria-wave3-saved-results-native-20261127"
+    },
+    {
+      "sha": "1dd19d4bffe143f85c14568f155d51e4d88ae868",
+      "ref": "refs/heads/codex/otzaria-wave3-saved-results-reveal-20261127"
+    },
+    {
+      "sha": "b16d3c305be3d54706f032b11cac442d6075d7ad",
+      "ref": "refs/heads/codex/otzaria-wave3-sdk-compiler-failure-20261127"
+    },
+    {
+      "sha": "1b9a917b5d129a98767e3e284edae55256d1d891",
+      "ref": "refs/heads/codex/otzaria-wave3-sdk-pasteboard-cutover-20261127"
+    },
+    {
+      "sha": "ff4d8809e3314aedf74ce09fe74a62c4fc1ca636",
+      "ref": "refs/heads/codex/otzaria-wave3-search-continuation-native-20261127"
+    },
+    {
+      "sha": "f8d9be6c045e29116b358999f9619183f7294e99",
+      "ref": "refs/heads/codex/otzaria-wave3-search-focus-20261127"
+    },
+    {
+      "sha": "e23ab988dbc3b20cc22463d83fd9e2529009ad75",
+      "ref": "refs/heads/codex/otzaria-wave3-search-loading-reentry-20261127"
+    },
+    {
+      "sha": "4f619cc45eb36c5c880c474d7360605908d2c258",
+      "ref": "refs/heads/codex/otzaria-wave3-search-results-intent-20261127"
+    },
+    {
+      "sha": "8b5381ad1b1c4ff254b5db17ca1b8e34fd8e3129",
+      "ref": "refs/heads/codex/otzaria-wave3-sefaria-late-reply-20261127"
+    },
+    {
+      "sha": "c1574234dde8a82e702d103331d9be15fb24f8cc",
+      "ref": "refs/heads/codex/otzaria-wave3-sefaria-native-surface-20261127"
+    },
+    {
+      "sha": "04dd3accdd3b3509d11f2d02549334115e78c371",
+      "ref": "refs/heads/codex/otzaria-wave3-sefaria-routing-20261127"
+    },
+    {
+      "sha": "82e74fe2f338d8f66fbbd28d56549ea006f203d5",
+      "ref": "refs/heads/codex/otzaria-wave3-session-pair-preservation-20261127"
+    },
+    {
+      "sha": "24f880be8355f88cb7884468f7d9170b022d1ad4",
+      "ref": "refs/heads/codex/otzaria-wave3-settings-bindings-20261127"
+    },
+    {
+      "sha": "94e5b08c012f538393af5153783768df61376508",
+      "ref": "refs/heads/codex/otzaria-wave3-toc-library-bindings-20261127"
+    },
+    {
+      "sha": "28fc012929c53210758c9af12bb0cd25c69a9faa",
+      "ref": "refs/heads/codex/otzaria-wave3-toc-source-binding-20261127"
+    },
+    {
+      "sha": "9ef049ea2a6caf3a374b9a3d0deb55bdb4687609",
+      "ref": "refs/heads/codex/otzaria-wave3-two-apps-review-20261127"
+    },
+    {
+      "sha": "a0831844953b6766d849e52debe383f9e4c8c0a0",
+      "ref": "refs/heads/codex/otzaria-wave3-ui-contracts-20261127"
+    },
+    {
+      "sha": "a7be0e1fbe915a385c698acaef50b34cbc4b0986",
+      "ref": "refs/heads/codex/otzaria-wave3-vendor-admission-20261127"
+    },
+    {
+      "sha": "b07c5b0f1c92fb94f57be17302f733962504528b",
+      "ref": "refs/heads/codex/otzaria-wave3-viewer-parent-20261127"
+    },
+    {
+      "sha": "d9ca34d90ca339ad63f06876edeef04ba632fa04",
+      "ref": "refs/heads/codex/prototype-embedded-ai-social-chat-20260724"
+    },
+    {
+      "sha": "838edb86351fb9ca336204c230f2b78ff941a7c0",
+      "ref": "refs/heads/codex/search-data-unification-parity"
+    },
+    {
+      "sha": "f29770ab007980f5199bdc19830c7a2931ea2f26",
+      "ref": "refs/heads/codex/sefaria-native-hybrid-backend"
+    },
+    {
+      "sha": "6cfc8cad78c2d06dd80c15b1f407af3efb657d6c",
+      "ref": "refs/heads/codex/shared-torah-inspector-maktabah"
+    },
+    {
+      "sha": "a9464a35f42e5cf57d3c5c8289a714efd06fe82c",
+      "ref": "refs/heads/codex/swift-playgrounds-shared-ui-poc"
+    },
+    {
+      "sha": "cfda7f576b19c4507597c1bd48f36747b3627e81",
+      "ref": "refs/heads/codex/system-existing-signing-20261130"
+    },
+    {
+      "sha": "cfda7f576b19c4507597c1bd48f36747b3627e81",
+      "ref": "refs/heads/codex/system-integration-20261130"
+    },
+    {
+      "sha": "0911723478210574abb80c6ca106161511bb83c4",
+      "ref": "refs/heads/codex/system-menu-acceptance-20261130"
+    },
+    {
+      "sha": "14f4b42a14f2301d22ed827aa8f670f120013839",
+      "ref": "refs/heads/codex/system-menu-toc-acceptance-20261130"
+    },
+    {
+      "sha": "bec107c6a8eb6397b9c4c6bed601e49f50a54232",
+      "ref": "refs/heads/codex/system-menus-20261130"
+    },
+    {
+      "sha": "0f561a50af3c66b25b29e943f8f43c6ade7feb20",
+      "ref": "refs/heads/codex/system-native-closure-20261130"
+    },
+    {
+      "sha": "3bfb9e3bc1f6e6bc6d9a8e94d250e844426ad960",
+      "ref": "refs/heads/codex/system-native-proof-r4-20261130"
+    },
+    {
+      "sha": "c5363852b4a1baa13b35aa615f95bf0eaf9df911",
+      "ref": "refs/heads/codex/system-native-proof-r5-20261130"
+    },
+    {
+      "sha": "227a90556304a626aed5b39ec30fc33a4cea1f11",
+      "ref": "refs/heads/codex/system-notes-20261130"
+    },
+    {
+      "sha": "9a24cc99b9c65f786e6c34264f800c2d2e30960e",
+      "ref": "refs/heads/codex/system-phase-source-binding-20261130"
+    },
+    {
+      "sha": "6cddd5c8969021770368b3ed60571edb03271c28",
+      "ref": "refs/heads/codex/system-private-evidence-20261130"
+    },
+    {
+      "sha": "ab294766f71ebf13b56d002eb2d39ed22459db55",
+      "ref": "refs/heads/codex/system-query-targets-20261130"
+    },
+    {
+      "sha": "42ff934aa2ce461d89c273963d4ee05ff784cf81",
+      "ref": "refs/heads/codex/system-r1-dedicated-sdk-intake-20261201"
+    },
+    {
+      "sha": "099c0a3aa033758f22891c92efccd4b3871e02c2",
+      "ref": "refs/heads/codex/system-r1-hosted-signing-review-20261201"
+    },
+    {
+      "sha": "aaf6c204e75893f0b27b3059f6664ff61578ea79",
+      "ref": "refs/heads/codex/system-r1-sdk-intake-6f5-20261130"
+    },
+    {
+      "sha": "33f8fdfec4e1a61d828b674881d83f3b7ca16739",
+      "ref": "refs/heads/codex/system-r2-compile-20261130"
+    },
+    {
+      "sha": "b2ff833ca319cad876789c8bcef42bfbb19229d3",
+      "ref": "refs/heads/codex/system-release-inputs-20261130"
+    },
+    {
+      "sha": "f603a97f941b507cc4799ea655eb95bff00fcdf9",
+      "ref": "refs/heads/codex/system-release-refreeze-reviewed-20261130"
+    },
+    {
+      "sha": "4df21771b3a5c9d59565b1cbb0742d784b2b6862",
+      "ref": "refs/heads/codex/system-runtime-20261130"
+    },
+    {
+      "sha": "5ab3eec257cc957f8b186061d7028a5e4f924609",
+      "ref": "refs/heads/codex/system-runtime-gates-20261130"
+    },
+    {
+      "sha": "d3e535798c76539a0ae5d47db2290e7353d4a291",
+      "ref": "refs/heads/codex/system-runtime-receipt-20261130"
+    },
+    {
+      "sha": "4f72f06b1123616f90f1e8592db3d7e85885e995",
+      "ref": "refs/heads/codex/system-sdk-runner-route-review-20261130"
+    },
+    {
+      "sha": "0ae8500cdf3d22adfef1909e69c6f82827f0e606",
+      "ref": "refs/heads/codex/system-sdk-xcode-path-alignment-20261130"
+    },
+    {
+      "sha": "5b7ca14049633d807c0bcdc5b670ed582f217e5a",
+      "ref": "refs/heads/codex/system-search-identity-20261130"
+    },
+    {
+      "sha": "fe074854fbfca030d400a4f91cae5bf3c1aba5ba",
+      "ref": "refs/heads/codex/system-share-20261130"
+    },
+    {
+      "sha": "5ae87000e0ba59a143c6b48882af051aa3d55ee5",
+      "ref": "refs/heads/codex/system-shortcuts-localization-20261130"
+    },
+    {
+      "sha": "6f90a569ef10b76d9ecebd45c21d3a61824552bd",
+      "ref": "refs/heads/codex/system-shortcuts-localization-r5-20261130"
+    },
+    {
+      "sha": "a7af7041f3b249aa5eeb3928d5eda42d08815376",
+      "ref": "refs/heads/codex/system-signing-profiles-20261130"
+    },
+    {
+      "sha": "beeca182279fa7eb068786ca17e04fbf0f4ee24b",
+      "ref": "refs/heads/codex/system-spotlight-20261130"
+    },
+    {
+      "sha": "b00fa97b83b4173bad697d151a48ab30f874f18f",
+      "ref": "refs/heads/codex/system-spotlight-routing-20261130"
+    },
+    {
+      "sha": "99e8ba876ecffd19572bec81935d4fcbec2b0543",
+      "ref": "refs/heads/codex/system-stage2-20261130"
+    },
+    {
+      "sha": "8d58be78e452bb5953c722ac2751358638fd55e8",
+      "ref": "refs/heads/codex/system-stage3-20261130"
+    },
+    {
+      "sha": "7ddeae47e00f1b7759a3e854288035799b6ab404",
+      "ref": "refs/heads/codex/system-stage4-20261130"
+    },
+    {
+      "sha": "278f948e508b2d94e7e73fa10b93f19b32d66ce9",
+      "ref": "refs/heads/codex/system-stage5-20261130"
+    },
+    {
+      "sha": "6b1a7b9431325e0c00cc04763011596723a04d96",
+      "ref": "refs/heads/codex/system-stage6-20261130"
+    },
+    {
+      "sha": "5ff6d123f498d896edeef7f96d4c2bf90a1c586a",
+      "ref": "refs/heads/codex/system-storage-custody-20261130"
+    },
+    {
+      "sha": "6b1a7b9431325e0c00cc04763011596723a04d96",
+      "ref": "refs/heads/codex/system-surfaces-20261130"
+    },
+    {
+      "sha": "e0a6d2f7212164cabb0f12d0e58bbe47f7fd8109",
+      "ref": "refs/heads/codex/system-targets-20261130"
+    },
+    {
+      "sha": "7e61e2da80640e59ad2efaeeec85e1924a14543f",
+      "ref": "refs/heads/codex/system-text-cancellation-20261130"
+    },
+    {
+      "sha": "c30d85cd0e0693a1506044abbad4c4caff2ec3b3",
+      "ref": "refs/heads/codex/system-user-data-refresh-20261130"
+    },
+    {
+      "sha": "1a09043c5f9d9b6042315e1b6f029b37e7dee1a8",
+      "ref": "refs/heads/codex/system-vendor-admission-20261130"
+    },
+    {
+      "sha": "5603cc2dde42eb95e3cff1a9f079d0e0867501d2",
+      "ref": "refs/heads/codex/system-workflow-deadline-20261130"
+    },
+    {
+      "sha": "ead9a7621cb8ef721ac5eaed1af0e13a7ed193ad",
+      "ref": "refs/heads/codex/unified-production-mini-data-profiles"
+    },
+    {
+      "sha": "e4982e89c08ac558dea43d34b2ff733715e50916",
+      "ref": "refs/heads/codex/unified-study-layouts-20261129"
+    },
+    {
+      "sha": "6d3a288580bf0b954379f197c547892589b18bec",
+      "ref": "refs/heads/codex/upstream-main-sync-2026-09-04"
+    },
+    {
+      "sha": "3d3c3500971c5d1bea1260972079cf6a357caa0f",
+      "ref": "refs/heads/codex/upstream-main-sync-2026-09-04-mergework"
+    },
+    {
+      "sha": "8f63513264bff4a7084398872a44369278efb4c9",
+      "ref": "refs/heads/codex/upstream-main-sync-2026-09-04-resolved"
+    },
+    {
+      "sha": "c695897f9975adee3a64f6e7684f377283e06c02",
+      "ref": "refs/heads/codex02/otzaria-annotation-acceptance-fixture-20261203"
+    },
+    {
+      "sha": "dbbfa697e9e98761f32131395f8d4c400e57254e",
+      "ref": "refs/heads/demo/native-sheet-lab-ipa-20261119"
+    },
+    {
+      "sha": "0fb345999ded39a2d68e91e348d449bd06b2408c",
+      "ref": "refs/heads/dev"
+    },
+    {
+      "sha": "e50e2d804422334d9a737555730a56098fc5560f",
+      "ref": "refs/heads/diagnostic/disable-otzaria-inspector-cache-build-20260708"
+    },
+    {
+      "sha": "d3638ca587c99022ce3cade466cdae27b2ce4ad9",
+      "ref": "refs/heads/docs/unified-ai-torah-20261201"
+    },
+    {
+      "sha": "3bb9691a644be38d37210a321b913ae91cbac798",
+      "ref": "refs/heads/experiment/crest-reader-playground"
+    },
+    {
+      "sha": "b5e07d88b5401800736221608f9d0f5e6597cd49",
+      "ref": "refs/heads/experiment/embedded-ai-social-chat-ui-20260724"
+    },
+    {
+      "sha": "905439c9b41144ab34e7071e067ec09bc474d4f3",
+      "ref": "refs/heads/experiment/ipad-ui-10601-strict-repair"
+    },
+    {
+      "sha": "df2a21941afa46da716387fce9de620865d2a151",
+      "ref": "refs/heads/experiment/ipad-ui-9401-native-sidebar-toc-fix"
+    },
+    {
+      "sha": "8632dd3165c9dabdee62931f0e011f542b4bc815",
+      "ref": "refs/heads/experiment/ipad-ui-exact-9401-restore"
+    },
+    {
+      "sha": "f393dc43659ac2e771d25fd570b89d4eb2cfa76f",
+      "ref": "refs/heads/experiment/ipad-ui-faithful-from-9401"
+    },
+    {
+      "sha": "eb4dd40387a12d140627854a7d4107ea49546f94",
+      "ref": "refs/heads/experiment/otzaria-sources-navigation-split-detail-20260708"
+    },
+    {
+      "sha": "59b01fa2d604facbcc3b3b1075a6283e7f1115db",
+      "ref": "refs/heads/experiment/sefaria-mobile-original-embedded-20261029"
+    },
+    {
+      "sha": "8c98a1892ceac732165cadd82e273e4dc801c2d5",
+      "ref": "refs/heads/feat/torah-photo-study-bridge"
+    },
+    {
+      "sha": "349a021321322ade0a1f16700bf8c1e44192f49c",
+      "ref": "refs/heads/fix/build-8601-ipad-backend-toc-otzaria-index-20261027"
+    },
+    {
+      "sha": "b22733e540b2975f0482267803ae13e85b4bdfcb",
+      "ref": "refs/heads/fix/ipad-manual-sidebar-toggle-keep-inspector-cache-20260708"
+    },
+    {
+      "sha": "f078dd7cc4ca86d3e346d53a323a92d40fdbb396",
+      "ref": "refs/heads/fix/ipad-sidebar-inspector-placement-20260708"
+    },
+    {
+      "sha": "65ecf2972821e13047b21c9ce04fe6141ca9387f",
+      "ref": "refs/heads/fix/maktabah-search-detail-unification"
+    },
+    {
+      "sha": "7576f667a27a16525bd2bc793df121beeed76d0b",
+      "ref": "refs/heads/integration/pro03-unified-documents-20261201"
+    },
+    {
+      "sha": "850b9e473ed90dbd2ca4871950353afbeab04893",
+      "ref": "refs/heads/integration/sefaria-otzaria-20261108"
+    },
+    {
+      "sha": "baed775aa8b79704a7d2e2db22e48107d8f4b0d9",
+      "ref": "refs/heads/main"
+    },
+    {
+      "sha": "012cc7fbb18a6a9a6a851cea96a14b242c6cce18",
+      "ref": "refs/heads/otsaria-phase1"
+    },
+    {
+      "sha": "9290e1a22ead3b82951fc02eb4ad6ebeaf7776e0",
+      "ref": "refs/heads/otz/completion-annotation-batch-tag-indices-20261204"
+    },
+    {
+      "sha": "080f1e5e0edc677f6f86f66242744a6c254c7c64",
+      "ref": "refs/heads/otz/completion-annotation-book-identity-20261204"
+    },
+    {
+      "sha": "c8053e79758a02d5c331bec9435b7308f25561c6",
+      "ref": "refs/heads/otz/completion-annotation-date-buckets-20261204"
+    },
+    {
+      "sha": "e87586bc7b6df115d8d48110ad0f52358b6722d7",
+      "ref": "refs/heads/otz/completion-annotation-delete-label-20261204"
+    },
+    {
+      "sha": "9006b96386b10247cc96e47c5105749c07960024",
+      "ref": "refs/heads/otz/completion-annotation-hebrew-restore-20261204"
+    },
+    {
+      "sha": "b877e225b37f9f83234034e4e575fa81f88f3e2b",
+      "ref": "refs/heads/otz/completion-annotation-list-delete-error-20261204"
+    },
+    {
+      "sha": "b1c3754e92ac0c219730c9d916382f707e9d9113",
+      "ref": "refs/heads/otz/completion-annotation-location-labels-20261204"
+    },
+    {
+      "sha": "70c8f6b6414f9a3dbfccaf130312d28516b6cdc4",
+      "ref": "refs/heads/otz/completion-annotation-normalized-range-20261204"
+    },
+    {
+      "sha": "8a05506fdbab7313ce14effd931dbb36623b34c5",
+      "ref": "refs/heads/otz/completion-annotation-rtf-selection-20261204"
+    },
+    {
+      "sha": "606ee767b02970d7393731039a3b1e193ffa6526",
+      "ref": "refs/heads/otz/completion-annotation-rtf-title-20261204"
+    },
+    {
+      "sha": "12f21842b636b1cc1dc0a27425cd75fc5c133127",
+      "ref": "refs/heads/otz/completion-annotation-sort-20261204"
+    },
+    {
+      "sha": "237b1f843a836a203d775e1da5d33f6e04cd273d",
+      "ref": "refs/heads/otz/completion-annotation-swipe-context-20261204"
+    },
+    {
+      "sha": "2771832dcdd46a9f3df57be1aaba951af5c9fa33",
+      "ref": "refs/heads/otz/completion-annotation-tag-delete-indices-20261204"
+    },
+    {
+      "sha": "610487b13bf1f84c4ba35c29b36e724acf039962",
+      "ref": "refs/heads/otz/completion-annotation-tag-selection-20261204"
+    },
+    {
+      "sha": "e63b259e8e6c7dcd26de52054cb4a58971e906e6",
+      "ref": "refs/heads/otz/completion-annotation-untagged-update-20261204"
+    },
+    {
+      "sha": "39aedef515ae4008a0791d8e0035b1fb347f894e",
+      "ref": "refs/heads/otz/completion-anyword-help-he-20261204"
+    },
+    {
+      "sha": "7481e7bf1f69eafd42cf63c8bdcfcd37fe02ce76",
+      "ref": "refs/heads/otz/completion-artifact-workspace-identity-20261204"
+    },
+    {
+      "sha": "9abdf30199d13198fc6ae4b2abeefffb4a8b7b8f",
+      "ref": "refs/heads/otz/completion-copy-canonical-source-20261204"
+    },
+    {
+      "sha": "c6bd1973a6744b176fc3deee255aec679512bcc0",
+      "ref": "refs/heads/otz/completion-core-search-20261204"
+    },
+    {
+      "sha": "56ee5e22e3d2811c474f7ad712937390f724f930",
+      "ref": "refs/heads/otz/completion-documents-native-20261204"
+    },
+    {
+      "sha": "68b675dfa44442359c161ce76d53c9c34f84a184",
+      "ref": "refs/heads/otz/completion-editor-preference-types-20261204"
+    },
+    {
+      "sha": "9c6045b67455788bacb994488fc95bf724868e92",
+      "ref": "refs/heads/otz/completion-folder-picker-scope-20261204"
+    },
+    {
+      "sha": "25286ed218e0e1c2a03088589574bfbd5e583f53",
+      "ref": "refs/heads/otz/completion-heading-boundary-20261204"
+    },
+    {
+      "sha": "1d3dc9de99999cd6a48e2127b35fdc9964bcafcb",
+      "ref": "refs/heads/otz/completion-hebrew-punctuation-20261204"
+    },
+    {
+      "sha": "be1af1f4d5bfeab493305f144a61481575054575",
+      "ref": "refs/heads/otz/completion-history-missing-book-20261204"
+    },
+    {
+      "sha": "d8d5a8d7a03ff5ed32101d7ced2002f7ff34b13b",
+      "ref": "refs/heads/otz/completion-html-linebreaks-20261204"
+    },
+    {
+      "sha": "9649a160124dbad6f23556cd3bded0f7e2348ae4",
+      "ref": "refs/heads/otz/completion-ios-empty-session-20261204"
+    },
+    {
+      "sha": "c058e8dad687b067f66992d38de1fcd73084a2c7",
+      "ref": "refs/heads/otz/completion-ios-session-schema-20261204"
+    },
+    {
+      "sha": "7cb56a1b6224d8ca6f33e7b287491f43d869a664",
+      "ref": "refs/heads/otz/completion-library-author-pagination-20261204"
+    },
+    {
+      "sha": "8b8453dac97e72a3082c11ddc7a47e362e9b6f88",
+      "ref": "refs/heads/otz/completion-miniapps-20261204"
+    },
+    {
+      "sha": "106320d73c368dc45bcc627172fc5cf0d21755a3",
+      "ref": "refs/heads/otz/completion-notebook-delivery-message-20261204"
+    },
+    {
+      "sha": "1c3a2138bdb17c92120e4bf05ad96cf146f4c54a",
+      "ref": "refs/heads/otz/completion-notebook-receipt-20261204"
+    },
+    {
+      "sha": "3612f66ea008ad3d501f3a5b4e528492b99a9913",
+      "ref": "refs/heads/otz/completion-palette-count-localization-20261204"
+    },
+    {
+      "sha": "ce26346994c742197408bf8d1c62cda39cd2f052",
+      "ref": "refs/heads/otz/completion-palette-current-action-20261204"
+    },
+    {
+      "sha": "1e08e011696ec17c81a6502bb6f5adfd8e83b6e6",
+      "ref": "refs/heads/otz/completion-palette-recents-refresh-20261204"
+    },
+    {
+      "sha": "cd21858df36d984462ab8da1b90f8da347f814c9",
+      "ref": "refs/heads/otz/completion-palette-unicode-fold-20261204"
+    },
+    {
+      "sha": "629357d18b12aeb651359b1c82d5ea8133498123",
+      "ref": "refs/heads/otz/completion-reader-book-annotation-delete-20261204"
+    },
+    {
+      "sha": "003ee502faf70c894b0d151ec87c5c35a85d2f15",
+      "ref": "refs/heads/otz/completion-reader-citation-localization-20261204"
+    },
+    {
+      "sha": "f7b86d14670302764dbead30b235a1b9ff0c2ca3",
+      "ref": "refs/heads/otz/completion-reader-jump-source-integrity-20261204"
+    },
+    {
+      "sha": "0e953c1e1dbf27406d796cbdb2ef720366758bc1",
+      "ref": "refs/heads/otz/completion-reader-legacy-selective-cleanup-20261204"
+    },
+    {
+      "sha": "531e68d1d42b7a13e73fe580d2d79531099afe8e",
+      "ref": "refs/heads/otz/completion-reader-migration-20261204"
+    },
+    {
+      "sha": "45ff12ef75d9a0e0854e70e857ebc62fdcab9e38",
+      "ref": "refs/heads/otz/completion-reader-navigation-debounce-20261204"
+    },
+    {
+      "sha": "67e512e0c9508bc9046cf0a044d613f87bde0d3e",
+      "ref": "refs/heads/otz/completion-reader-navigation-limits-20261204"
+    },
+    {
+      "sha": "83176c5b89c5084583c180fdfc0b743d6e01f0dd",
+      "ref": "refs/heads/otz/completion-reader-selection-20261204"
+    },
+    {
+      "sha": "2eab63c32885848dd286d7350b9daa20ce49a3b2",
+      "ref": "refs/heads/otz/completion-reader-selection-state-20261204"
+    },
+    {
+      "sha": "70a7fb59517c8070c404a50db3162f2d7f48739e",
+      "ref": "refs/heads/otz/completion-reader-toc-filter-refresh-20261204"
+    },
+    {
+      "sha": "d865363850f9ed44bccb7b1f3a4a6e6e0b78751b",
+      "ref": "refs/heads/otz/completion-reader-ui-20261204"
+    },
+    {
+      "sha": "1d564fa3ded6b0f89e8d5791ef2d06bd1a05bb12",
+      "ref": "refs/heads/otz/completion-result-writer-errors-20261204"
+    },
+    {
+      "sha": "b4df2fae5dc42099fba45fb465da11e360cdd093",
+      "ref": "refs/heads/otz/completion-result-writer-query-20261204"
+    },
+    {
+      "sha": "8e3660927a35c45ccf1cccb0bb368bfeba038c50",
+      "ref": "refs/heads/otz/completion-search-buffer-cancellation-20261204"
+    },
+    {
+      "sha": "d04d0e1caeb1423b6b99c141228352bacebbccdf",
+      "ref": "refs/heads/otz/completion-search-cache-io-20261204"
+    },
+    {
+      "sha": "247719649f9683ace0475a214d82355aa750725a",
+      "ref": "refs/heads/otz/completion-search-copy-source-20261204"
+    },
+    {
+      "sha": "9268ac91817da20da93dd4b0ee0fb822e380b63c",
+      "ref": "refs/heads/otz/completion-search-discovery-cancel-20261204"
+    },
+    {
+      "sha": "8af29b3dfb6358dd87cece0ca273f004459d8f5b",
+      "ref": "refs/heads/otz/completion-search-download-cancel-20261204"
+    },
+    {
+      "sha": "b69178f0c552814481cfa43abe65e737fe786ed3",
+      "ref": "refs/heads/otz/completion-search-download-progress-20261204"
+    },
+    {
+      "sha": "ae7077013c6e3806a270c46d132cbf409027968f",
+      "ref": "refs/heads/otz/completion-search-field-click-20261204"
+    },
+    {
+      "sha": "7f537d69fe962360d4e1cb09a42d8469c303e3e5",
+      "ref": "refs/heads/otz/completion-search-filter-modal-lifetime-20261204"
+    },
+    {
+      "sha": "7613229863afff7befd514aa47afcdc9a0f83fca",
+      "ref": "refs/heads/otz/completion-search-filter-refresh-20261204"
+    },
+    {
+      "sha": "c6329ad5c6f0faade5f42dd0b7d8fa068e699eaf",
+      "ref": "refs/heads/otz/completion-search-filter-visibility-20261204"
+    },
+    {
+      "sha": "12eb2896a842da732d2d2450ce9a6facf3e12d04",
+      "ref": "refs/heads/otz/completion-search-result-location-labels-20261204"
+    },
+    {
+      "sha": "3d9a1747827f22e45ff375a06b17e37382d5a64d",
+      "ref": "refs/heads/otz/completion-search-title-filter-case-20261204"
+    },
+    {
+      "sha": "e163a620a931d7972dd8cfefde06e398dd3874a7",
+      "ref": "refs/heads/otz/completion-search-toolbar-save-availability-20261204"
+    },
+    {
+      "sha": "24ec29ec41e2c97be065d4fde0de93801042a1fc",
+      "ref": "refs/heads/otz/completion-session-restore-retry-20261204"
+    },
+    {
+      "sha": "a43296783f5778e41c95c2c6aa9f6040c9c7105d",
+      "ref": "refs/heads/otz/completion-session-save-retry-20261204"
+    },
+    {
+      "sha": "5a64f636199f61645871192dedfe6497425d8c9f",
+      "ref": "refs/heads/otz/completion-settings-collision-continuation-20261204"
+    },
+    {
+      "sha": "53323b050426031c45645bd04a31b4fc88124e92",
+      "ref": "refs/heads/otz/completion-snippet-entities-20261204"
+    },
+    {
+      "sha": "24b144740acd9f2a2ff394fcea950e9a14544d41",
+      "ref": "refs/heads/otz/completion-spotlight-identity-20261204"
+    },
+    {
+      "sha": "eeb0ac5c2a380883dd324dacd9d483203e3b0c85",
+      "ref": "refs/heads/otz/completion-study-context-20261204"
+    },
+    {
+      "sha": "aa4b3c8f4253728d023f755a53c28168edc7b79e",
+      "ref": "refs/heads/otz/completion-study-defaults-20261204"
+    },
+    {
+      "sha": "8446a57f6ebb37370ece4d486cab720e4bac9641",
+      "ref": "refs/heads/otz/completion-toc-error-recovery-20261204"
+    },
+    {
+      "sha": "cae561e1e85b01f4ed27cd63befdcad959a77339",
+      "ref": "refs/heads/otz/completion-toc-structure-selection-20261204"
+    },
+    {
+      "sha": "9a8006f61f2f367b01a56bcba4c95f710b64a0b4",
+      "ref": "refs/heads/otz/completion-user-font-delete-20261204"
+    },
+    {
+      "sha": "3d7405c20460bea45002114d1a4007ea1530a64e",
+      "ref": "refs/heads/otz/completion-user-fonts-20261204"
+    },
+    {
+      "sha": "0df187b03e5ff68ff499122a6b9d0ba16943e67a",
+      "ref": "refs/heads/otz/completion-workspace-order-20261204"
+    },
+    {
+      "sha": "81dbb63dafda1f9176976dc1c457d9b6e3199c85",
+      "ref": "refs/heads/otz/completion-workspace-schema-20261204"
+    },
+    {
+      "sha": "2ef84cd2c489d43ee4654afe64b726a2fffa884c",
+      "ref": "refs/heads/otz/completion-zayit-capacity-20261204"
+    },
+    {
+      "sha": "c53c183464bd644783ce6b261eafaa651fa3e523",
+      "ref": "refs/heads/otz/completion-zayit-help-wording-20261204"
+    },
+    {
+      "sha": "0019ec8c88ca9b57213eb1bdfacdd87b96fad6e3",
+      "ref": "refs/heads/otz/final02-reader-study-native-20261203"
+    },
+    {
+      "sha": "279e662bc414868c6a6deef3685decd69a579d40",
+      "ref": "refs/heads/otz/final03-native-20261203"
+    },
+    {
+      "sha": "1c1438f8e26e2ffd63eb2631f6f70b3fef204d80",
+      "ref": "refs/heads/otz/final03-sharedsettings-registration-20261203"
+    },
+    {
+      "sha": "21d0f4ff6f5067d1b29fc1e5945008d9ae266b03",
+      "ref": "refs/heads/otz/final04-documents-20261203"
+    },
+    {
+      "sha": "e975b82be120bfc99127b217d78233aa4803fac3",
+      "ref": "refs/heads/otz/final04-editors-integrated-20261203"
+    },
+    {
+      "sha": "4494a5ce2649ae93cf1fb855eb317ccb3539a76e",
+      "ref": "refs/heads/otz/final04-forward-documents-20261203"
+    },
+    {
+      "sha": "ccc9638a809fc983e5bf07e2efaca211924c2eb9",
+      "ref": "refs/heads/otz/final04-main-storage-closure-20261203"
+    },
+    {
+      "sha": "2cc4ad80d3060ff9484c00ed1e36d5247d82c472",
+      "ref": "refs/heads/otz/final04-notebook-entry-followup-20261203"
+    },
+    {
+      "sha": "32a5828dd730c82a85a632b5c675381c5f48f3ef",
+      "ref": "refs/heads/otz/final04-unified-membership-20261203"
+    },
+    {
+      "sha": "ea149225b99acb1e98d9cb28763c04eee3675a46",
+      "ref": "refs/heads/otz/final05-binding9-evidence-20261203"
+    },
+    {
+      "sha": "695fc6e96ebc4f2aefc6887c4a7f80e4c87730b6",
+      "ref": "refs/heads/otz/final05-binding9-r6-source-identity-20261203"
+    },
+    {
+      "sha": "8d8461ce971f6c3c2ca4ea8067cfd209fd5e6aa4",
+      "ref": "refs/heads/otz/final05-current-reader73ff-20261203"
+    },
+    {
+      "sha": "8669bc8d669d3112dbac759a28d646f9d0375ba3",
+      "ref": "refs/heads/otz/final05-e09-component-reuse-20261203"
+    },
+    {
+      "sha": "6c06eb041d0f21a9ca6db1c328fdd427917a96ff",
+      "ref": "refs/heads/otz/final05-editor-delete-errors-20261204"
+    },
+    {
+      "sha": "0fc184a31f6b79a3c20c590bf3ca203a688c0dc8",
+      "ref": "refs/heads/otz/final05-editor-hanlin-preparation-20261203"
+    },
+    {
+      "sha": "82c87d1123218cc9e6473cecab2854155457545c",
+      "ref": "refs/heads/otz/final05-guided-navigation-20261203"
+    },
+    {
+      "sha": "9ec89ddf17ce42d95cb20e429d24ef128c3c6b3e",
+      "ref": "refs/heads/otz/final05-hanlin-binding9-ci-20261203"
+    },
+    {
+      "sha": "1c71de8b425ca329d4fb7427b927b4317e25ef77",
+      "ref": "refs/heads/otz/final05-hanlin-torah13-ci-20261203"
+    },
+    {
+      "sha": "4af276150ce3f3e9680fdc9b98db855e5b1e340c",
+      "ref": "refs/heads/otz/final05-host-read-and-revocation-20261203"
+    },
+    {
+      "sha": "23be8fa109855b2c65bdd5ac48f3f6752a284b95",
+      "ref": "refs/heads/otz/final05-host-stop-20261204"
+    },
+    {
+      "sha": "137c833e938c23bc0c98531d3ed45f768a781b86",
+      "ref": "refs/heads/otz/final05-host-surface-20261203"
+    },
+    {
+      "sha": "a948e4072a5c94e3e527b48e3b3956f4c72b0eff",
+      "ref": "refs/heads/otz/final05-ios-workflow-contract-20261204"
+    },
+    {
+      "sha": "691bfd85aec6c758ebe2a4d44f70da96a74d1638",
+      "ref": "refs/heads/otz/final05-matching-apple-toolchain-20261203"
+    },
+    {
+      "sha": "6eb24145efd9dd92bf45a2ad763c2e766090cfac",
+      "ref": "refs/heads/otz/final05-miniapps-byte-identity-20261203"
+    },
+    {
+      "sha": "7457461df8b2bccbf9841bb6ba06692924f373b2",
+      "ref": "refs/heads/otz/final05-miniapps-restore-20261203"
+    },
+    {
+      "sha": "cdae6e99cdb4b0655d2ca0862e15d89c1c6ba8da",
+      "ref": "refs/heads/otz/final05-miniapps-result-lifetime-20261204"
+    },
+    {
+      "sha": "ef10f13bf9ee79724a8a4e15d35ae64c2a14241f",
+      "ref": "refs/heads/otz/final05-original-guide-native-admission-20261203"
+    },
+    {
+      "sha": "96c95da01def9205c5c62d7e3b4a0e49e2b43f84",
+      "ref": "refs/heads/otz/final05-original-model-catalog-20261203"
+    },
+    {
+      "sha": "ebf4e87073a8c2a56be911ea3fa2629dac64e268",
+      "ref": "refs/heads/otz/final05-original-model-catalog-hebrew-20261203"
+    },
+    {
+      "sha": "0d106732907ce51eb0e8384af37c419ebb029e0b",
+      "ref": "refs/heads/otz/final05-original-openui-continuation-20261203"
+    },
+    {
+      "sha": "8fc60dd557273dcd8350b81ddff173e8f7e2a98e",
+      "ref": "refs/heads/otz/final05-original-sdk-ci-20261203"
+    },
+    {
+      "sha": "7539de1797502052f16d76c7a84998c842af87a9",
+      "ref": "refs/heads/otz/final05-reader-source-and-capabilities-20261203"
+    },
+    {
+      "sha": "362241ac5a40a9bf3ae0c15bc2363fb1b4e7a6a2",
+      "ref": "refs/heads/otz/final05-sdk-e09-intake-20261203"
+    },
+    {
+      "sha": "e88a235cbdc1922b6f1e0df6d9c64d444427130a",
+      "ref": "refs/heads/otz/final05-sdk73ff-install-proof-20261204"
+    },
+    {
+      "sha": "4014f00e0d5507fb7765665383dfff10a6d670ca",
+      "ref": "refs/heads/otz/final05-sdk73ff-original-intake-20261203"
+    },
+    {
+      "sha": "8a4be1173ad45526b9c22b182bbd462b149d69fe",
+      "ref": "refs/heads/otz/final05-shared-settings-20261203"
+    },
+    {
+      "sha": "2465ba29c166ddfb7b73e1a19222485e0c423cc5",
+      "ref": "refs/heads/otz/final05-shared8-selection-20261204"
+    },
+    {
+      "sha": "fae490e267e3087b7484217854b928a4a250cd72",
+      "ref": "refs/heads/otz/final05-text-only-provider-hebrew-20261203"
+    },
+    {
+      "sha": "f049d26bc9f1f3ecb10edb11d4fed7a3b7d5c872",
+      "ref": "refs/heads/otz/final05-torah13-evidence-20261203"
+    },
+    {
+      "sha": "bc4869491cd9dc163794afd5bfde654c7ee19f88",
+      "ref": "refs/heads/otz/integration-engine-reuse-82e3b3e5"
+    },
+    {
+      "sha": "7818066f75780e3d8a7faba0113b8eca9b2c2b8e",
+      "ref": "refs/heads/otz/integration-pr58-evidence-20261205-82e3b3e5"
+    },
+    {
+      "sha": "0961b57ebd1b11814476fbe611b3274f8c3714a3",
+      "ref": "refs/heads/otz/integration-reader-update-82e3b3e5"
+    },
+    {
+      "sha": "a8671c22eeaa54d391b95893aefa41603a6e5d1b",
+      "ref": "refs/heads/otz/integration-release-20261205-82e3b3e5"
+    },
+    {
+      "sha": "1b8a814672e84c76afc72a2b77d6e332af3db1c2",
+      "ref": "refs/heads/otz/integration-search-state-82e3b3e5"
+    },
+    {
+      "sha": "9391650cc558fbd43ff981e4ca758f39329f6e60",
+      "ref": "refs/heads/otz/integration-source-binding-82e3b3e5"
+    },
+    {
+      "sha": "0ad8867cf79416d2c8fcf84a55506adc03d296e3",
+      "ref": "refs/heads/otz/integration-sqlite-values-82e3b3e5"
+    },
+    {
+      "sha": "c908ff2c24f0b78e2317949f293da373f472e2cd",
+      "ref": "refs/heads/otz/pro01-action-identity-20261201"
+    },
+    {
+      "sha": "e82a38e9ed20ccf36fc9de1f09bcbb4edd7f5ecc",
+      "ref": "refs/heads/otz/pro01-action-section-contract-20261202"
+    },
+    {
+      "sha": "2ec12cbaec40f5531380ba71b6c8a309636d8931",
+      "ref": "refs/heads/otz/pro01-background-reading-20261202"
+    },
+    {
+      "sha": "9c8448add1c5aedda55ad0f637c4f0a2a4244f40",
+      "ref": "refs/heads/otz/pro01-hanlin-note-producer-20261201"
+    },
+    {
+      "sha": "1cd50ae9d684698abc3725729f53cbb128cf0c4d",
+      "ref": "refs/heads/otz/pro01-menu-acceptance-20261201"
+    },
+    {
+      "sha": "8a7db9c91a7b1766dea1f69b75353683fbd6f6a8",
+      "ref": "refs/heads/otz/pro01-menu-public-invocation-20261202"
+    },
+    {
+      "sha": "300976d514c886681fdb4ee405b0058c0e5ade47",
+      "ref": "refs/heads/otz/pro01-original-public-witness-20261202"
+    },
+    {
+      "sha": "a706db906e12a64791ecb7c0b7ae2dfe996819f1",
+      "ref": "refs/heads/otz/pro01-original-public-witness-policy-20261202"
+    },
+    {
+      "sha": "1fa47775ae3e423f677bc2969e9f882bada2af64",
+      "ref": "refs/heads/otz/pro01-original-stage-graph-20261201"
+    },
+    {
+      "sha": "40273e6e9ea3666349cc3d28b2db4820cd13d6bd",
+      "ref": "refs/heads/otz/pro01-otzaria-public-identity-20261202"
+    },
+    {
+      "sha": "5053e3c90b31f357d431ce563b986ed65c2bfa8e",
+      "ref": "refs/heads/otz/pro01-r2-read-actions-20261201"
+    },
+    {
+      "sha": "690ac89c00c18bd7c8f8aa234ae398035b592b4b",
+      "ref": "refs/heads/otz/pro01-r2-source-20261201"
+    },
+    {
+      "sha": "efccd32cbbb87e993f7e7d5d81ea61a7549016d2",
+      "ref": "refs/heads/otz/pro01-r3-read-share-acceptance-20261201"
+    },
+    {
+      "sha": "b58f194eb1273cd72bcbde6c4229deb4d8292887",
+      "ref": "refs/heads/otz/pro01-r3-read-share-target-20261201"
+    },
+    {
+      "sha": "cf72ccf6c07b5425a06ee909279b90a24c90b0af",
+      "ref": "refs/heads/otz/pro01-r3-source-20261201"
+    },
+    {
+      "sha": "989b22117c736f58b8fd28ce3a335a8e1e965901",
+      "ref": "refs/heads/otz/pro01-r4-source-20261201"
+    },
+    {
+      "sha": "c0d0dde898d3d107d7c14a27520b6628d49759d0",
+      "ref": "refs/heads/otz/pro01-r5-original-api-audit-20261201"
+    },
+    {
+      "sha": "bf04f32c77ec102c91e6b29be6e945971d101137",
+      "ref": "refs/heads/otz/pro01-r5-share-copy-20261201"
+    },
+    {
+      "sha": "c337e4ce3934b99293ee9949a6b867062f69354f",
+      "ref": "refs/heads/otz/pro01-r5-source-20261201"
+    },
+    {
+      "sha": "cf1557d2e4a6a5509a0b5ad17c324709058ea6b2",
+      "ref": "refs/heads/otz/pro01-r6-source-20261201"
+    },
+    {
+      "sha": "da50fcaf4f42e9006e70b810b24b4b594a34e730",
+      "ref": "refs/heads/otz/pro01-read-share-selection-20261202"
+    },
+    {
+      "sha": "5144daa17ffe117ea046648a33ee60faed67d0fe",
+      "ref": "refs/heads/otz/pro01-safari-input-20261201"
+    },
+    {
+      "sha": "fb504b0d00db2a9bb56a9467fb5b6898994c2ded",
+      "ref": "refs/heads/otz/pro01-sdk-recovery-helpers-20261201"
+    },
+    {
+      "sha": "d60377d77f86053b0281f22620d196d0e6b87025",
+      "ref": "refs/heads/otz/pro01-sdk-sentinel-transport-20261201"
+    },
+    {
+      "sha": "cb7250e031b52bdce1659483dc1839caf9ba4c66",
+      "ref": "refs/heads/otz/pro01-share-cancellation-20261201"
+    },
+    {
+      "sha": "ce1eb89dd6d233c80dabaa962082c0eb09148f0a",
+      "ref": "refs/heads/otz/pro01-share-principal-admission-20261201"
+    },
+    {
+      "sha": "0cf84851f062f0d689a718665907fa5419ee7f5a",
+      "ref": "refs/heads/otz/pro01-spotlight-empty-catalog-20261201"
+    },
+    {
+      "sha": "1797f7d56183f23fe547af6aba5c331508c038e7",
+      "ref": "refs/heads/otz/pro01-spotlight-public-invocation-20261202"
+    },
+    {
+      "sha": "7da04c7494e440e66c3dfe7292be4e3403b781ca",
+      "ref": "refs/heads/otz/pro01-system-menus-20261201"
+    },
+    {
+      "sha": "01660f612e88fa2725d52b9b6b5b23937c9a2ba2",
+      "ref": "refs/heads/otz/pro03-debug-hosted-ci-20261202"
+    },
+    {
+      "sha": "4a6c6b83a0a878025dfe192ff6fc628ee36cdf92",
+      "ref": "refs/heads/otz/pro03-debug-hosted-ci-repair-20261202"
+    },
+    {
+      "sha": "be6005e59dbeaf25bfd6f943e3909fde30bd99af",
+      "ref": "refs/heads/otz/pro03-debug-input-capture-20261202"
+    },
+    {
+      "sha": "3384369d7d7f3dc894a6d6315a8376b60cfe47b8",
+      "ref": "refs/heads/otz/pro03-debug-mirror-20261201"
+    },
+    {
+      "sha": "2a7ff567ef6425065455798a7513d0ef9366047c",
+      "ref": "refs/heads/otz/pro03-debug-original-import-20261202"
+    },
+    {
+      "sha": "a615cdb7b1244a8d399a68d2fda4ce77172141f9",
+      "ref": "refs/heads/otz/pro03-debug-sdk-20261201"
+    },
+    {
+      "sha": "b80356a6efc65e5238313f4e476ea4c23d85b516",
+      "ref": "refs/heads/otz/pro03-debug-sqlite-fix-20261202"
+    },
+    {
+      "sha": "60a4abac0ffe27cba45ad45ab139e6869f2afa76",
+      "ref": "refs/heads/otz/pro03-hanlin-20261201"
+    },
+    {
+      "sha": "2a2193d3d0d004499e6385fd795b111ae68e867a",
+      "ref": "refs/heads/otz/pro03-hanlin-application99-20261203"
+    },
+    {
+      "sha": "918fb34d8ff31722ae1d3ac1c8e341f99b327bde",
+      "ref": "refs/heads/otz/pro03-hanlin-full-composition-20261202"
+    },
+    {
+      "sha": "192aa18fc3962da26025ae7161547e5c6962ee73",
+      "ref": "refs/heads/otz/pro03-hanlin-live-continuation-20261202"
+    },
+    {
+      "sha": "d2a67f49747e398d8ee3da8c71cd4508781c85a1",
+      "ref": "refs/heads/otz/pro03-hanlin-menu-next-20261202"
+    },
+    {
+      "sha": "d92d0c6c83c5f0e8b87026f93a7d346300354ba2",
+      "ref": "refs/heads/otz/pro03-hanlin73-source-contracts-20261204"
+    },
+    {
+      "sha": "258139ef27789c9166807f4c531087d1861dc2bf",
+      "ref": "refs/heads/otz/pro03-inspector-manifest-admission-20261204"
+    },
+    {
+      "sha": "610ba295d5a6a805064f56142bb3bc8bfe223619",
+      "ref": "refs/heads/otz/pro03-integration-20261201"
+    },
+    {
+      "sha": "0d3d1a995269a5541611e3d8041b2e6308b2f8ec",
+      "ref": "refs/heads/otz/pro03-main-signing-selection-20261202"
+    },
+    {
+      "sha": "4dd46914504f50446cf7f40cc92ce3fd83a981bd",
+      "ref": "refs/heads/otz/pro03-miniapps-20261201"
+    },
+    {
+      "sha": "c7d5cbcef9201c0dfed5d6399b09089d37bb503a",
+      "ref": "refs/heads/otz/pro03-next-r2-20261201"
+    },
+    {
+      "sha": "2dc567bf57e4824f8b63e6cccf942330c1719548",
+      "ref": "refs/heads/otz/pro03-next-r3-20261202"
+    },
+    {
+      "sha": "e56eddb0c30531535799ac0841ddd3bb1ee86ebd",
+      "ref": "refs/heads/otz/pro03-notebook-firstsave-membership-20261203"
+    },
+    {
+      "sha": "3d4c6e160230d1a18320802bd514177881296976",
+      "ref": "refs/heads/otz/pro03-original-editor-cxx-probe-20261202"
+    },
+    {
+      "sha": "1a1066922e0cbae66e93056538ec3ccaaea081da",
+      "ref": "refs/heads/otz/pro03-original-sdk-xattr-20261202"
+    },
+    {
+      "sha": "9531a6d3796401af9104e42ae9d4cf209258f38f",
+      "ref": "refs/heads/otz/pro03-pr15-current-proposal-20261204"
+    },
+    {
+      "sha": "4b40fe0a8b6d795bc501d2b0270b6ff4f3cba128",
+      "ref": "refs/heads/otz/pro03-reader-chapter-memoization-20261203"
+    },
+    {
+      "sha": "5cd89fbe64714424b05a04b1c5719eeab763f15c",
+      "ref": "refs/heads/otz/pro03-release-20261201"
+    },
+    {
+      "sha": "f67d8f32eed70daeaa16c68c7eb60d718e10a9a4",
+      "ref": "refs/heads/otz/pro03-sqlite-lifetime-fix-20261202"
+    },
+    {
+      "sha": "94dcd0cffeeecbaa8f6cd980e6a86ec6b94ec979",
+      "ref": "refs/heads/otzaria-log-fix-20260628"
+    },
+    {
+      "sha": "87eac2f62534affb8f1c071a379ebbe8e333d88e",
+      "ref": "refs/heads/otzaria-reader-ui-units-logs-20260630"
+    },
+    {
+      "sha": "ae9333674db2a1c6d7206b06f40e2d5f88c368f0",
+      "ref": "refs/heads/otzaria/codex02-retained-editor-20261203"
+    },
+    {
+      "sha": "fd0e2a35f565cf2880a21366563b4331850b92fc",
+      "ref": "refs/heads/otzaria/pro03-editor-presentation-20261201"
+    },
+    {
+      "sha": "7fb7a62ab11d36c831074eacca79a41cd9ac1a24",
+      "ref": "refs/heads/otzaria/pro03-first-save-20261201"
+    },
+    {
+      "sha": "d6dd4bd6ad5e0ad381cd99dd11fcf1ebc4436b2e",
+      "ref": "refs/heads/otzaria/pro03-study-receiver-20261201"
+    },
+    {
+      "sha": "3114f2e0510961b53d87801fc6aaa7e5d4292ec5",
+      "ref": "refs/heads/otzaria/pro03-unified-documents-consumer-20261201"
+    },
+    {
+      "sha": "9a64a5323b50c323f1df6465a4f2118b46ed4b7a",
+      "ref": "refs/heads/otzaria/reorganized-adapter-20260707"
+    },
+    {
+      "sha": "665def4ff943240b97a1b3b2197f5f812dbb5476",
+      "ref": "refs/heads/pro02/maktabah-sefaria-exact-20261202"
+    },
+    {
+      "sha": "541e120f0371385bc4e4f2eaa93915d22740b980",
+      "ref": "refs/heads/pro02/maktabah-torah-20261202"
+    },
+    {
+      "sha": "9b8c35c5ce73c0919bb1e18da02b2a58bc05121f",
+      "ref": "refs/heads/pro02/otz-paired-generation-20261202"
+    },
+    {
+      "sha": "655b5fe42e7c45edda3cdb829ac91db2e8d3b947",
+      "ref": "refs/heads/pro02/otz-producer-adoption-20261202"
+    },
+    {
+      "sha": "77ca88169e5d1e365737a12d6754f033e3a2e340",
+      "ref": "refs/heads/pro03/maktabah-coherent-hanlin-contract-20261202"
+    },
+    {
+      "sha": "a45445e377318ac2f6e9dbda624d1cd86c9a3fc9",
+      "ref": "refs/heads/rc/maktabah-batch-b-xcode27-20261025"
+    },
+    {
+      "sha": "32b599302f1f58639dfded56563f05d530b1101a",
+      "ref": "refs/heads/refactor/otzaria-layer-cleanup-pinned-engine-20260707"
+    },
+    {
+      "sha": "6d26b28f007765abc369e8f8664328c3a45226e1",
+      "ref": "refs/heads/release/otzaria-reader-11201-20261203"
+    },
+    {
+      "sha": "ff4e8e32fe52ece0a14125fa967757c295409f00",
+      "ref": "refs/heads/repair/shared-library-core-20260915"
+    },
+    {
+      "sha": "257c7357bf0d4e276f1d275ca242be97907306f1",
+      "ref": "refs/heads/safe-otzaria-before-reorg-20260707"
+    },
+    {
+      "sha": "a0f9f0547e28ac89a42fce5019888222c21390cd",
+      "ref": "refs/heads/source/otzaria-actual-notify-module-20261123"
+    },
+    {
+      "sha": "b965e741815f9033151ee45f58d744d028ba1bc2",
+      "ref": "refs/heads/source/otzaria-full-v32-darwin-notify-20261123"
+    },
+    {
+      "sha": "89996e576d12bc6894a65c0e5c21c0d184e16188",
+      "ref": "refs/heads/source/otzaria-groups100-point-interaction-20261123"
+    },
+    {
+      "sha": "869f6a5a5eedbc94484467fe1c92f2802f497cda",
+      "ref": "refs/heads/source/otzaria-hanlin-cold-search-20261123"
+    },
+    {
+      "sha": "efd7250b8fa8f0556683af6b50733aeccb149b61",
+      "ref": "refs/heads/source/otzaria-library-ax-rtl-20261123"
+    },
+    {
+      "sha": "9533a8017adadecf770b19811e72b495f32e90f7",
+      "ref": "refs/heads/source/otzaria-live-shutdown-20261122"
+    },
+    {
+      "sha": "46321de8f26255aa1543eed69f908f93d306c6c0",
+      "ref": "refs/heads/source/otzaria-reader-full-v32-observation-20261123"
+    },
+    {
+      "sha": "8682786e1ce776ccb0ebe6281f0e338ff67eef09",
+      "ref": "refs/heads/source/otzaria-reader-perf-product-20261123"
+    },
+    {
+      "sha": "cd1e4991253d7be0ff436e9ff51805d3539d33de",
+      "ref": "refs/heads/source/otzaria-reader-profile-followup-20261123"
+    },
+    {
+      "sha": "2ef81ac195c002863486e473dad95f336f3e1675",
+      "ref": "refs/heads/source/otzaria-reader4-mainactor-entry-20261123"
+    },
+    {
+      "sha": "838d62d8086f9609429b3d62eef10b8a0cba8fca",
+      "ref": "refs/heads/source/otzaria-three-cohort-compiler-results-20261123"
+    },
+    {
+      "sha": "8deb94916af93c73978cda937a9460cc6da6085f",
+      "ref": "refs/heads/sync/main-into-otzaria-pinned-20260707"
+    },
+    {
+      "sha": "c8defbf812d34dd22ea1b7b63b1a356c0e96fa8f",
+      "ref": "refs/heads/sync/upstream-v42-full-integration"
+    },
+    {
+      "sha": "9cb10ca055d9c1fd5e724fa54f61cd89aa9261d8",
+      "ref": "refs/heads/upstream/main-2026-09-04"
+    },
+    {
+      "sha": "a45445e377318ac2f6e9dbda624d1cd86c9a3fc9",
+      "ref": "refs/heads/validation/maktabah-batch-b-xcode27-20261025"
+    },
+    {
+      "sha": "81d348918f177b7c45d7ab434cfc107a898d219b",
+      "ref": "refs/heads/validation/maktabah-build-8401-repair-production-20261025"
+    }
+  ]
+}

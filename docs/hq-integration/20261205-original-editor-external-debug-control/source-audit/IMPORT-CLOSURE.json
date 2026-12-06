@@ -1,0 +1,804 @@
+{
+  "ancestors": [
+    {
+      "alias_ancestors": [],
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-release-control",
+      "resolved": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-release-control"
+    },
+    {
+      "alias_ancestors": [],
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer",
+      "resolved": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer"
+    },
+    {
+      "alias_ancestors": [],
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-release-control/Tools/OriginalEditor/ApplicationRelease",
+      "resolved": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-release-control/Tools/OriginalEditor/ApplicationRelease"
+    },
+    {
+      "alias_ancestors": [],
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/Tools/OriginalEditor",
+      "resolved": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/Tools/OriginalEditor"
+    },
+    {
+      "alias_ancestors": [],
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/Tools/OriginalEditor/SharedRuntime",
+      "resolved": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/Tools/OriginalEditor/SharedRuntime"
+    },
+    {
+      "alias_ancestors": [],
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/Tools/Hanlin",
+      "resolved": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/Tools/Hanlin"
+    },
+    {
+      "alias_ancestors": [],
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/Tools/OriginalEditor/DeviceRelease",
+      "resolved": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/Tools/OriginalEditor/DeviceRelease"
+    }
+  ],
+  "records": [
+    {
+      "bytes": 21262,
+      "imports": [
+        "copy",
+        "hashlib",
+        "json",
+        "pathlib",
+        "plistlib",
+        "shutil",
+        "subprocess",
+        "sys",
+        "tempfile",
+        "unittest",
+        "framework_profile",
+        "framework_products",
+        "pbx_source",
+        "run_framework_acceptance",
+        "clang_control_fixtures"
+      ],
+      "module": "test_framework",
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/Tools/OriginalEditor/test_framework.py",
+      "real": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/Tools/OriginalEditor/test_framework.py",
+      "sha256": "e703003c53e21ecbc701d9633ce0afedef666865a3147ea2f4d46ce5546052a5",
+      "top": [
+        {
+          "kind": "Assign",
+          "line": 19,
+          "source": "ROOT = HERE.parents[1]"
+        },
+        {
+          "kind": "Assign",
+          "line": 20,
+          "source": "BASELINE = (HERE / 'original_project.pbxproj').read_bytes()"
+        },
+        {
+          "kind": "Assign",
+          "line": 21,
+          "source": "CANDIDATE = (ROOT / 'Anytype.xcodeproj/project.pbxproj').read_bytes()"
+        },
+        {
+          "kind": "Assign",
+          "line": 22,
+          "source": "PROFILE = read_manifest()"
+        },
+        {
+          "kind": "If",
+          "line": 376,
+          "source": "if __name__ == '__main__':\n    unittest.main(verbosity=2)"
+        }
+      ]
+    },
+    {
+      "bytes": 32739,
+      "imports": [
+        "hashlib",
+        "json",
+        "math",
+        "os",
+        "pathlib",
+        "plistlib",
+        "re",
+        "shutil",
+        "stat",
+        "sys",
+        "xml.etree.ElementTree",
+        "urllib.parse",
+        "framework_profile",
+        "clang_product_closure",
+        "pbx_source",
+        "product_inventory"
+      ],
+      "module": "application_framework_products",
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-release-control/Tools/OriginalEditor/ApplicationRelease/application_framework_products.py",
+      "real": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-release-control/Tools/OriginalEditor/ApplicationRelease/application_framework_products.py",
+      "sha256": "6228f21496166c9d9a30fbb9c11e01af94b7e5335aa6832088fb28164d97f71d",
+      "top": []
+    },
+    {
+      "bytes": 6969,
+      "imports": [
+        "pathlib",
+        "hashlib",
+        "json",
+        "subprocess"
+      ],
+      "module": "application_debug_cache",
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-release-control/Tools/OriginalEditor/ApplicationRelease/application_debug_cache.py",
+      "real": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-release-control/Tools/OriginalEditor/ApplicationRelease/application_debug_cache.py",
+      "sha256": "2438f24a8ac3ef223a45759ad847d5ca1e60ade3a8bda7448ce44721d2a2fb4e",
+      "top": [
+        {
+          "kind": "Assign",
+          "line": 8,
+          "source": "SOURCE='f34d0ffecf613c1219ac5bab00ae2bde2ca03507'"
+        },
+        {
+          "kind": "Assign",
+          "line": 9,
+          "source": "SCHEMA='otzaria.original-editor.application-debug-control/1'"
+        }
+      ]
+    },
+    {
+      "bytes": 23864,
+      "imports": [
+        "hashlib",
+        "json",
+        "os",
+        "pathlib",
+        "re",
+        "subprocess",
+        "pbx_source",
+        "generated_import_source",
+        "local_execution"
+      ],
+      "module": "framework_profile",
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/Tools/OriginalEditor/framework_profile.py",
+      "real": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/Tools/OriginalEditor/framework_profile.py",
+      "sha256": "6e95cefb4f88e4e2ca7df1dd0201cad46b7e83069b5966aa535145761e128aff",
+      "top": [
+        {
+          "kind": "Assign",
+          "line": 13,
+          "source": "BRANCH = 'codex/otzaria-original-editor-complete-framework-20261123'"
+        },
+        {
+          "kind": "Assign",
+          "line": 14,
+          "source": "REPOSITORY = 'davidpovarsky/anytype-swift'"
+        },
+        {
+          "kind": "Assign",
+          "line": 15,
+          "source": "TARGET = 'AnytypeOriginalEditor'"
+        },
+        {
+          "kind": "Assign",
+          "line": 16,
+          "source": "APP_TARGET = '0303ECFA22D8EDAA005C552B'"
+        },
+        {
+          "kind": "Assign",
+          "line": 17,
+          "source": "SOURCE_GROUP = '3D69B4E82CAEA9CB003F5A91'"
+        },
+        {
+          "kind": "Assign",
+          "line": 18,
+          "source": "HERE = Path(__file__).resolve().parent"
+        },
+        {
+          "kind": "Assign",
+          "line": 96,
+          "source": "ASSISTANT_CAPABILITY_ROUTE = {\n    \"package_id\": \"656317E261FEB6E8F0B504E0\",\n    \"product_id\": \"66C53E67789D89F6AEA6AD38\",\n    \"build_file_id\": \"1FB69AB809D9F78201546380\",\n    \"framework_phase_id\": \"F4E9B92EDBC5AFFFB8F097CC\",\n    \"target_id\": \"83B785D0C457FE3CCBAB196E\",\n    \"package_path\": \"Dependencies/Hanlin\",\n    \"product_name\": \"HanlinAssistantCapabilities\",\n}"
+        }
+      ]
+    },
+    {
+      "bytes": 32387,
+      "imports": [
+        "hashlib",
+        "json",
+        "math",
+        "os",
+        "pathlib",
+        "plistlib",
+        "re",
+        "shutil",
+        "stat",
+        "sys",
+        "xml.etree.ElementTree",
+        "urllib.parse",
+        "framework_profile",
+        "clang_product_closure",
+        "pbx_source",
+        "product_inventory"
+      ],
+      "module": "framework_products",
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/Tools/OriginalEditor/framework_products.py",
+      "real": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/Tools/OriginalEditor/framework_products.py",
+      "sha256": "8dc9ffa797323ae69ee00bc22953442df582641e7fd2237712e944962264b1de",
+      "top": []
+    },
+    {
+      "bytes": 4635,
+      "imports": [
+        "json",
+        "re"
+      ],
+      "module": "pbx_source",
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/Tools/OriginalEditor/pbx_source.py",
+      "real": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/Tools/OriginalEditor/pbx_source.py",
+      "sha256": "113436ddb2837c9d0c65a650dbde8fe18461c0421a94f6830f60f55961332055",
+      "top": [
+        {
+          "kind": "Assign",
+          "line": 15,
+          "source": "TOKEN = re.compile(r'\\s+|//[^\\n]*|/\\*.*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|[{}()=;,]|[^\\s{}()=;,]+', re.S)"
+        }
+      ]
+    },
+    {
+      "bytes": 47632,
+      "imports": [
+        "argparse",
+        "datetime",
+        "hashlib",
+        "json",
+        "os",
+        "pathlib",
+        "platform",
+        "plistlib",
+        "re",
+        "shutil",
+        "shlex",
+        "signal",
+        "subprocess",
+        "sys",
+        "time",
+        "uuid",
+        "clang_product_closure",
+        "framework_profile",
+        "framework_products",
+        "amplitude_simulator_signing",
+        "anycrypto_simulator_signing",
+        "observed_package_simulator_signing",
+        "pbx_source",
+        "framework_install_names",
+        "consumer_failure_capture",
+        "framework_consumer_retention",
+        "local_execution"
+      ],
+      "module": "run_framework_acceptance",
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/Tools/OriginalEditor/run_framework_acceptance.py",
+      "real": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/Tools/OriginalEditor/run_framework_acceptance.py",
+      "sha256": "51944452de1d5fa6ca6d6fc9a9f89097ab7c15445763d2b2d7251a198d21b8b4",
+      "top": [
+        {
+          "kind": "If",
+          "line": 707,
+          "source": "if __name__ == '__main__':\n    raise SystemExit(main())"
+        }
+      ]
+    },
+    {
+      "bytes": 2080,
+      "imports": [
+        "json",
+        "pathlib",
+        "clang_product_closure",
+        "framework_profile"
+      ],
+      "module": "clang_control_fixtures",
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/Tools/OriginalEditor/clang_control_fixtures.py",
+      "real": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/Tools/OriginalEditor/clang_control_fixtures.py",
+      "sha256": "691af430fd19309f5de603bb1a2e2e9186f2502ebf4ac712cf1afee854dada2f",
+      "top": []
+    },
+    {
+      "bytes": 25766,
+      "imports": [
+        "hashlib",
+        "json",
+        "os",
+        "pathlib",
+        "posixpath",
+        "re",
+        "stat",
+        "subprocess",
+        "framework_profile",
+        "pbx_source",
+        "product_inventory"
+      ],
+      "module": "clang_product_closure",
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/Tools/OriginalEditor/clang_product_closure.py",
+      "real": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/Tools/OriginalEditor/clang_product_closure.py",
+      "sha256": "059da9673a29e77b8ce281952409dc0e067b1d461401381f2309cab3957641b1",
+      "top": [
+        {
+          "kind": "Assign",
+          "line": 14,
+          "source": "MANIFEST = 'SourceProvenance/ClangImportContext.json'"
+        },
+        {
+          "kind": "Assign",
+          "line": 15,
+          "source": "HEADER_SUFFIXES = {'.h', '.hh', '.hpp', '.hxx', '.inc', '.def', '.ipp', '.tpp'}"
+        },
+        {
+          "kind": "Assign",
+          "line": 16,
+          "source": "TRANSLATION_SUFFIXES = {'.c', '.cc', '.cpp', '.cxx', '.m', '.mm', '.swift', '.s'}"
+        },
+        {
+          "kind": "Assign",
+          "line": 17,
+          "source": "PATH_TOKEN = re.compile(r'(?:[A-Za-z0-9_.+-]+/)*[A-Za-z0-9_.+-]+')"
+        },
+        {
+          "kind": "Assign",
+          "line": 18,
+          "source": "DIRECTIVE = re.compile(\n    rb'(?P<prefix>\\b(?:(?:private|textual|exclude)[ \\t]+)*'\n    rb'(?:umbrella(?:[ \\t]+header)?|header)[ \\t]+)\"(?P<path>[^\"\\r\\n]+)\"')"
+        }
+      ]
+    },
+    {
+      "bytes": 659,
+      "imports": [
+        "pathlib",
+        "stat",
+        "framework_profile",
+        "pbx_source"
+      ],
+      "module": "product_inventory",
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/Tools/OriginalEditor/product_inventory.py",
+      "real": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/Tools/OriginalEditor/product_inventory.py",
+      "sha256": "6511e13546ffb02ea8b1d18bf401648663de73fbbc0a6849b84412b1b4d1bbfc",
+      "top": []
+    },
+    {
+      "bytes": 12770,
+      "imports": [
+        "hashlib",
+        "json",
+        "pathlib",
+        "subprocess"
+      ],
+      "module": "generated_import_source",
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/Tools/OriginalEditor/generated_import_source.py",
+      "real": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/Tools/OriginalEditor/generated_import_source.py",
+      "sha256": "d6dce2d12b290f37cd1819c707fe649f7e2c4ccdaa9f9e5914b8d2b434dddbb6",
+      "top": [
+        {
+          "kind": "Assign",
+          "line": 7,
+          "source": "COMPLETE = \"4fd99f19b0ec361ba84ac4b2822cae10c6818f99\""
+        },
+        {
+          "kind": "Assign",
+          "line": 8,
+          "source": "PREIMAGE = \"7ea121d46a48e00cbcb02e91621c75947c57f6a4\""
+        },
+        {
+          "kind": "Assign",
+          "line": 9,
+          "source": "ORIGINAL = \"997e285617d57b31c4205976f01019819fa29a03\""
+        },
+        {
+          "kind": "Assign",
+          "line": 10,
+          "source": "POSTIMAGE = \"81115fe82b4ffbedd49ca69a573d85acafa67650\""
+        },
+        {
+          "kind": "Assign",
+          "line": 11,
+          "source": "LOCAL_ANNOTATION_BASE = \"bc36e8ecd803c0c4f9c856ed9a5384e074432952\""
+        },
+        {
+          "kind": "Assign",
+          "line": 12,
+          "source": "LOCAL_ANNOTATION_SOURCE = \"cbe25cb467f989a1d40ed564d833616346a7d9b6\""
+        },
+        {
+          "kind": "Assign",
+          "line": 13,
+          "source": "LOCAL_ANNOTATION_FILES = (\n    \"Modules/Services/Sources/Services/Auth/AuthMiddleService+OriginalLocalAnnotation.swift\",\n    \"OriginalEditorFramework/AnytypeOriginalEditorLocalAnnotation.swift\",\n    \"OriginalEditorFramework/OriginalEditorLocalAnnotationJournal.swift\",\n    \"OriginalEditorFramework/OriginalEditorLocalAnnotationMaterialization.swift\",\n    \"OriginalEditorFramework/OriginalEditorLocalAnnotationNativeBody.swift\",\n    \"OriginalEditorFramework/OriginalEditorLocalAnnotationRuntime.swift\",\n)"
+        },
+        {
+          "kind": "Assign",
+          "line": 21,
+          "source": "SCOPES = (\n    \"Modules/ProtobufMessages/Sources/Protocol\",\n    \"Modules/ProtobufMessages/Sources/Generated/CommandsInvocation\",\n    \"Modules/ProtobufMessages/Sources/Generated/service+invocation.swift\",\n    \"Modules/ProtobufMessages/Sources/Loc/Generated/Error+Localization.swift\",\n    \"Modules/Services/Sources/Generated/BundledPropertyKey.swift\",\n    \"Modules/Services/Sources/Generated/BundledPropertiesValueProvider.swift\",\n    \"Modules/Services/Sources/Generated/BundledPropertyKey+SystemKeys.swift\",\n    \"Modules/Services/Sources/Generated/BundledPropertyKey+internalKeys.swift\",\n    \"Modules/Services/Sources/Generated/ObjectTypeUniqueKey+Bundled.swift\",\n    \"Dependencies/Middleware/protobuf\",\n    \"Dependencies/Middleware/genmodels\",\n    \"Dependencies/Middleware/json\",\n)"
+        },
+        {
+          "kind": "Assign",
+          "line": 35,
+          "source": "DOCUMENTS = {\n    \"source_adoption\": \"Tools/OriginalEditor/GeneratedImport/SOURCE_ADOPTION.json\",\n    \"generated_index\": \"Tools/OriginalEditor/GeneratedImport/GENERATED_OUTPUT_INDEX.json\",\n    \"generation_handoff\": \"Tools/OriginalEditor/GeneratedImport/ACTUAL_GENERATED_UNION_HANDOFF.json\",\n}"
+        },
+        {
+          "kind": "Assign",
+          "line": 40,
+          "source": "PRODUCTS = (\"Anytype/Sources\", \"Anytype/Resources\", \"Modules\",\n            \"OriginalEditorFramework\", \"Dependencies/Middleware\")"
+        }
+      ]
+    },
+    {
+      "bytes": 4395,
+      "imports": [
+        "hashlib",
+        "json",
+        "os",
+        "pathlib",
+        "platform",
+        "re",
+        "subprocess",
+        "uuid"
+      ],
+      "module": "local_execution",
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/Tools/OriginalEditor/local_execution.py",
+      "real": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/Tools/OriginalEditor/local_execution.py",
+      "sha256": "cdc94d827dcb5351315f824baeb5c4f376ff7262dc0421bb0173efb59049924f",
+      "top": [
+        {
+          "kind": "Assign",
+          "line": 15,
+          "source": "SCHEMA = 'otzaria.original-editor.local-execution/1'"
+        },
+        {
+          "kind": "Assign",
+          "line": 16,
+          "source": "REPOSITORY = 'davidpovarsky/anytype-swift'"
+        },
+        {
+          "kind": "Assign",
+          "line": 17,
+          "source": "LOCAL_BRANCH = 'codex/otzaria-annotation-sdk-requalification-20261125'"
+        },
+        {
+          "kind": "Assign",
+          "line": 18,
+          "source": "LOCAL_BRANCHES = (LOCAL_BRANCH, 'codex/anytype-original-miniapps-facade-20261125',\n                  'codex/anytype-original-sdk-collections13-20261125',\n                  'codex/anytype-wave1-sdk-admission-20261127')"
+        }
+      ]
+    },
+    {
+      "bytes": 24140,
+      "imports": [
+        "hashlib",
+        "json",
+        "plistlib",
+        "platform",
+        "pathlib",
+        "shutil",
+        "stat",
+        "struct",
+        "sys",
+        "framework_products",
+        "framework_profile",
+        "pbx_source"
+      ],
+      "module": "amplitude_simulator_signing",
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/Tools/OriginalEditor/amplitude_simulator_signing.py",
+      "real": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/Tools/OriginalEditor/amplitude_simulator_signing.py",
+      "sha256": "ea222037b349d6266ea6a7a8fba43e155b0eefb4afa9295bf2508e11837744f9",
+      "top": [
+        {
+          "kind": "Assign",
+          "line": 21,
+          "source": "HERE = Path(__file__).resolve().parent"
+        },
+        {
+          "kind": "Assign",
+          "line": 22,
+          "source": "PROFILE = HERE / 'amplitude_simulator_signing.json'"
+        },
+        {
+          "kind": "Assign",
+          "line": 23,
+          "source": "NAME = 'AmplitudeCore.framework'"
+        },
+        {
+          "kind": "Assign",
+          "line": 24,
+          "source": "EXECUTABLE = 'AmplitudeCore'"
+        },
+        {
+          "kind": "Assign",
+          "line": 25,
+          "source": "MISSING = {\n    'Modules/AmplitudeCore.swiftmodule/arm64-apple-ios-simulator.swiftmodule',\n    'Modules/AmplitudeCore.swiftmodule/x86_64-apple-ios-simulator.swiftmodule',\n}"
+        },
+        {
+          "kind": "Assign",
+          "line": 29,
+          "source": "ARCHITECTURES = [(0x01000007, 3, 14, 12, 292784),\n                 (0x0100000c, 0, 14, 14, 307792)]"
+        }
+      ]
+    },
+    {
+      "bytes": 17727,
+      "imports": [
+        "hashlib",
+        "json",
+        "pathlib",
+        "platform",
+        "plistlib",
+        "struct",
+        "subprocess",
+        "amplitude_simulator_signing",
+        "framework_products",
+        "pbx_source"
+      ],
+      "module": "anycrypto_simulator_signing",
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/Tools/OriginalEditor/anycrypto_simulator_signing.py",
+      "real": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/Tools/OriginalEditor/anycrypto_simulator_signing.py",
+      "sha256": "87e2df111acb96df222761e0e5449cdcb8095903859eecaf76e2fb15c1be0a49",
+      "top": [
+        {
+          "kind": "Assign",
+          "line": 20,
+          "source": "EXECUTABLE = 'AnyCryptoSwift_4B7B7B8889D5B5C4_PackageProduct'"
+        },
+        {
+          "kind": "Assign",
+          "line": 21,
+          "source": "NAME = EXECUTABLE + '.framework'"
+        },
+        {
+          "kind": "Assign",
+          "line": 22,
+          "source": "REVISION = '0d7429888f8ec60d1730341ff1122d5ddf0ff1ab'"
+        },
+        {
+          "kind": "Assign",
+          "line": 23,
+          "source": "SEAL = '_CodeSignature/CodeResources'"
+        }
+      ]
+    },
+    {
+      "bytes": 13456,
+      "imports": [
+        "hashlib",
+        "json",
+        "pathlib",
+        "platform",
+        "plistlib",
+        "struct",
+        "subprocess",
+        "amplitude_simulator_signing",
+        "anycrypto_simulator_signing",
+        "framework_products",
+        "pbx_source"
+      ],
+      "module": "observed_package_simulator_signing",
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/Tools/OriginalEditor/observed_package_simulator_signing.py",
+      "real": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/Tools/OriginalEditor/observed_package_simulator_signing.py",
+      "sha256": "c0f1e505a0a95c5122706866a4921c3fac6fb8fcf861805fa15810228501e581",
+      "top": [
+        {
+          "kind": "Assign",
+          "line": 22,
+          "source": "OBSERVED_RUN = '44946489804'"
+        },
+        {
+          "kind": "Assign",
+          "line": 23,
+          "source": "OBSERVED_SOURCE = '4ba0c82d22948a414aaf70873b69de9771fbd252'"
+        },
+        {
+          "kind": "Assign",
+          "line": 24,
+          "source": "OBSERVED_ARTIFACT_SHA256 = '1a45863adb5c3d45bfcc290536bda759fa3842b25f3888bf14c7b0d1a681243b'"
+        },
+        {
+          "kind": "Assign",
+          "line": 25,
+          "source": "PROFILES = {\n    'AppTarget_-256A0C750C206F_PackageProduct.framework': {\n        'label': 'app-target', 'identifier': 'apptarget.AppTarget',\n        'module': 'Modules/AppTarget', 'tree': 'd5aaab9b2e9f4cf07bb5c0003b733ff91ecd0691'},\n    'BigInt_175F1397B99A03_PackageProduct.framework': {\n        'label': 'bigint', 'identifier': 'bigint.BigInt', 'package': 'bigint',\n        'revision': 'd013a2b66ee468aade6da1f26c6d55cb6cd2e9ad'},\n    'Crypto_17A3B1FFC41E47_PackageProduct.framework': {\n        'label': 'crypto', 'identifier': 'swift-crypto.Crypto', 'package': 'swift-crypto',\n        'revision': 'e8d6eba1fef23ae5b359c46b03f7d94be2f41fed',\n        'resource_bundle': 'swift-crypto_Crypto.bundle',\n        'privacy_sha256': '42fb8a30dd8d7ba0900e1bf17fe64ed8c12cfdb8a9c791ab6b4e1eceb0f299c0'},\n    'Factory_32A9B87E1196645F_PackageProduct.framework': {\n        'label': 'factory', 'identifier': 'factory.Factory', 'package': 'factory',\n        'revision': '8ca11a7bd1ede031e8e6d7a912bb116e2e43961b'},\n    'NotificationsCore_5AD5AD79262EBF4_PackageProduct.framework': {\n        'label': 'notifications-core', 'identifier': 'notificationscore.NotificationsCore',\n        'module': 'Modules/NotificationsCore', 'tree': 'ac0029fe20559cf289045213fe0d37bcc776bd4c'},\n    'SwiftProtobuf_7CEE9AB92C12BC6B_PackageProduct.framework': {\n        'label': 'swift-protobuf', 'identifier': 'swift-protobuf.SwiftPr"
+        },
+        {
+          "kind": "Assign",
+          "line": 49,
+          "source": "RESOURCE_FILES = {'Info.plist', 'PrivacyInfo.xcprivacy', '_CodeSignature/CodeDirectory',\n                  '_CodeSignature/CodeRequirements', '_CodeSignature/CodeResources',\n                  '_CodeSignature/CodeSignature'}"
+        }
+      ]
+    },
+    {
+      "bytes": 8845,
+      "imports": [
+        "hashlib",
+        "os",
+        "pathlib",
+        "plistlib",
+        "stat",
+        "struct"
+      ],
+      "module": "framework_install_names",
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/Tools/OriginalEditor/framework_install_names.py",
+      "real": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/Tools/OriginalEditor/framework_install_names.py",
+      "sha256": "a5555c17dd7609558577a622e4df25424e9dea16d01e7f354600e62a21b483f9",
+      "top": [
+        {
+          "kind": "Assign",
+          "line": 14,
+          "source": "TARGET = 'AnytypeOriginalEditor'"
+        },
+        {
+          "kind": "Assign",
+          "line": 15,
+          "source": "INSTALL_NAME = '@rpath/' + TARGET + '.framework/' + TARGET"
+        },
+        {
+          "kind": "Assign",
+          "line": 16,
+          "source": "CONSUMER = 'OriginalEditorConsumer'"
+        },
+        {
+          "kind": "Assign",
+          "line": 17,
+          "source": "DEBUG_NAME = '@rpath/' + CONSUMER + '.debug.dylib'"
+        },
+        {
+          "kind": "Assign",
+          "line": 18,
+          "source": "LOAD = 0xC"
+        },
+        {
+          "kind": "Assign",
+          "line": 19,
+          "source": "IDENTITY = 0xD"
+        },
+        {
+          "kind": "Assign",
+          "line": 20,
+          "source": "RPATH = 0x8000001C"
+        },
+        {
+          "kind": "Assign",
+          "line": 21,
+          "source": "BUILD_VERSION = 0x32"
+        },
+        {
+          "kind": "Assign",
+          "line": 22,
+          "source": "DYLIB_COMMANDS = {LOAD, IDENTITY, 0x80000018, 0x8000001F, 0x80000023, 0x20}"
+        },
+        {
+          "kind": "Assign",
+          "line": 23,
+          "source": "MAX_LOAD_BYTES = 1024 * 1024"
+        }
+      ]
+    },
+    {
+      "bytes": 17136,
+      "imports": [
+        "datetime",
+        "hashlib",
+        "json",
+        "os",
+        "pathlib",
+        "plistlib",
+        "re",
+        "stat",
+        "sys",
+        "time",
+        "uuid"
+      ],
+      "module": "consumer_failure_capture",
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/Tools/OriginalEditor/consumer_failure_capture.py",
+      "real": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/Tools/OriginalEditor/consumer_failure_capture.py",
+      "sha256": "25e789e19f15b62bc2fa48d3ea94d8fff4ea2b64d04c3483f47fbec8d4a48568",
+      "top": [
+        {
+          "kind": "Assign",
+          "line": 19,
+          "source": "BUNDLE_ID = 'org.otzaria.acceptance.original-editor'"
+        },
+        {
+          "kind": "Assign",
+          "line": 20,
+          "source": "EXECUTABLE = 'OriginalEditorConsumer'"
+        },
+        {
+          "kind": "Assign",
+          "line": 21,
+          "source": "MAX_REPORT_BYTES = 2 * 1024 * 1024"
+        },
+        {
+          "kind": "Assign",
+          "line": 22,
+          "source": "MAX_OUTPUT_BYTES = 8 * 1024 * 1024"
+        },
+        {
+          "kind": "Assign",
+          "line": 23,
+          "source": "MAX_REPORTS = 8"
+        },
+        {
+          "kind": "Assign",
+          "line": 24,
+          "source": "MAX_DIRECTORY_ENTRIES = 2048"
+        },
+        {
+          "kind": "Assign",
+          "line": 25,
+          "source": "MAX_ATTEMPT_SECONDS = 120"
+        },
+        {
+          "kind": "If",
+          "line": 285,
+          "source": "if __name__ == '__main__':\n    require(len(sys.argv) == 3 and sys.argv[1] == '--capture-failure', 'Unexpected capture invocation')\n    observed = collect_failure(sys.argv[2])\n    print(json.dumps({'status': observed['status'], 'captured_report_count': observed['captured_report_count'], 'runtime_authority': False}))"
+        }
+      ]
+    },
+    {
+      "bytes": 4865,
+      "imports": [
+        "hashlib",
+        "json",
+        "os",
+        "pathlib",
+        "re",
+        "time",
+        "framework_profile",
+        "product_inventory",
+        "runtime_continuation_observation",
+        "local_execution"
+      ],
+      "module": "framework_consumer_retention",
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/Tools/OriginalEditor/framework_consumer_retention.py",
+      "real": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/Tools/OriginalEditor/framework_consumer_retention.py",
+      "sha256": "f2da91deab5cec05ff298476fb778150f4b132beb077219dddfb0955b104a937",
+      "top": []
+    },
+    {
+      "bytes": 14117,
+      "imports": [
+        "hashlib",
+        "json",
+        "os",
+        "pathlib",
+        "plistlib",
+        "stat",
+        "time",
+        "uuid",
+        "zipfile",
+        "product_inventory",
+        "runtime_continuation_process"
+      ],
+      "module": "runtime_continuation_observation",
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/Tools/OriginalEditor/runtime_continuation_observation.py",
+      "real": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/Tools/OriginalEditor/runtime_continuation_observation.py",
+      "sha256": "6bc82f3a5676ffe5b0c00228ec5b7a6c630beb7b599a308b07c4787885391170",
+      "top": [
+        {
+          "kind": "Assign",
+          "line": 19,
+          "source": "ENVIRONMENT_KEYS = ('PATH', 'HOME', 'TMPDIR', 'LANG', 'LC_ALL', 'DEVELOPER_DIR',\n                    'USER', 'LOGNAME', 'SHELL', '__CF_USER_TEXT_ENCODING')"
+        },
+        {
+          "kind": "Assign",
+          "line": 21,
+          "source": "DIAGNOSTIC_STAGES = {'before-boot', 'after-boot', 'after-runtime-failure', 'before-cleanup', 'after-cleanup'}"
+        }
+      ]
+    },
+    {
+      "bytes": 7495,
+      "imports": [
+        "hashlib",
+        "json",
+        "os",
+        "pathlib",
+        "signal",
+        "subprocess",
+        "time"
+      ],
+      "module": "runtime_continuation_process",
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/Tools/OriginalEditor/runtime_continuation_process.py",
+      "real": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/Tools/OriginalEditor/runtime_continuation_process.py",
+      "sha256": "d55f83a6eb3f3334356087813743dce773ec74b7c07695f2184d77c4a07d212f",
+      "top": []
+    }
+  ],
+  "remaining": []
+}

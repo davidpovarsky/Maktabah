@@ -1,0 +1,121 @@
+{
+  "path": "RAW.tar.gz",
+  "bytes": 456999,
+  "sha256": "dd2bfedaff84ee9b5aad0f189168a789f0f35ea1843b4ddb5e99e5e5b01dbb0b",
+  "members": 22,
+  "exactReadback": true,
+  "files": [
+    {
+      "name": "closure01/ADMISSION.json",
+      "bytes": 761,
+      "sha256": "8f95ecf4cbd7e670bb120e8c02aeb585f7f43e3f79a68bdccedf0fa4a898935b"
+    },
+    {
+      "name": "closure01/CACHE-INVENTORY-BEFORE.json",
+      "bytes": 236843,
+      "sha256": "c738d3d4e534ab5db898543620b12053c38c67ca6fe5fb0b3c410a340cc393f3"
+    },
+    {
+      "name": "closure01/CLOSED-LEASE.json",
+      "bytes": 869,
+      "sha256": "22192472cf97579c2f265c3d2216e6bdf74ccc3f3a5d55c599b2753d6189c01d"
+    },
+    {
+      "name": "closure01/DELETION-START.json",
+      "bytes": 1972,
+      "sha256": "a69acbee67a606b2b08901ce14f93eb86477ee02c14c9b6ad1506d2a5f7a55df"
+    },
+    {
+      "name": "closure01/FRESH-GUARDS.json",
+      "bytes": 6355,
+      "sha256": "1bf9bced379ae94ec6ac0703a76d63666b4c0c11c514734107621f286ae8b6f0"
+    },
+    {
+      "name": "closure01/OWNER-AUTHORIZATION.json",
+      "bytes": 815,
+      "sha256": "2ae029cddde32795a9c0f4f4744077e2347fecd7e00257c8323778655c4ea640"
+    },
+    {
+      "name": "closure01/REMOVED.json",
+      "bytes": 5662,
+      "sha256": "d96c336f7210e6e5e775b4e9d8ab1f3ed2534b2d13fd747d3866184883fda772"
+    },
+    {
+      "name": "closure01/RESTORE-COMMANDS.json",
+      "bytes": 34395,
+      "sha256": "6f06bd352dcaf539b38ac477fe2480795d7f090ae5ca813e7042cccddba46720"
+    },
+    {
+      "name": "closure01/RESULT.json",
+      "bytes": 4669,
+      "sha256": "abc003a885084627db9257d2c69624c45ada009cc6d4e3692185223a962bb561"
+    },
+    {
+      "name": "closure01/RETAINED-AFTER.json",
+      "bytes": 1508814,
+      "sha256": "dee380b5f98b3c229c50e3147fc52130cea33df138e40f8a350d5b1f99e9fa98"
+    },
+    {
+      "name": "closure01/RETAINED-BEFORE.json",
+      "bytes": 1508814,
+      "sha256": "dee380b5f98b3c229c50e3147fc52130cea33df138e40f8a350d5b1f99e9fa98"
+    },
+    {
+      "name": "closure01/SOURCE-IDENTITIES.json",
+      "bytes": 3826,
+      "sha256": "100ad807dc7a2669d34170fdb395f91d1f4ea1f5698f443bc981ba198fe12e08"
+    },
+    {
+      "name": "closure01/WORKSPACE-LOCKS.json",
+      "bytes": 6377,
+      "sha256": "f856200fa4ea04da5011d7338f21a2ea7228cd39ac8906acf39854e185246ff5"
+    },
+    {
+      "name": "closure01/supervisor.py",
+      "bytes": 18405,
+      "sha256": "5a6f792cc01c8f221923ed741755f69fb19819065f759697cc85c5554dd83730"
+    },
+    {
+      "name": "publication01/ADMISSION.json",
+      "bytes": 1658,
+      "sha256": "71635ad33fa7486cc82a29b5863cd8449b01ab5640f9ff9ead24a533448fd9e5"
+    },
+    {
+      "name": "publication01/CLOSED-LEASE.json",
+      "bytes": 901,
+      "sha256": "bbd4cd9e9d66d8939db67df0077e38477345d2d250dbfd9ceeb85d072daefbc6"
+    },
+    {
+      "name": "publication01/COMMANDS.json",
+      "bytes": 596,
+      "sha256": "82567679aab57cc50806797a353ea04d148409f57f3a18eb1d7f9b7d8e9732cb"
+    },
+    {
+      "name": "publication01/clone.stderr",
+      "bytes": 556,
+      "sha256": "586b13f7d700dfcb030db6e438fa47973a6026def15bb123bcfef38db9019613"
+    },
+    {
+      "name": "publication01/clone.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "publication01/donor-head.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "publication01/donor-head.stdout",
+      "bytes": 41,
+      "sha256": "5025a6541a0714e58af5784faee4eecd2e8f567a547f09a98dcc00e865ff316b"
+    },
+    {
+      "name": "publication01/supervisor.py",
+      "bytes": 10096,
+      "sha256": "18cedf92a76b4832864a45aaae32378450ae5ade5e5db3e06447c7626970d509"
+    }
+  ],
+  "containsCachePayload": false,
+  "productAcceptanceAdded": false
+}

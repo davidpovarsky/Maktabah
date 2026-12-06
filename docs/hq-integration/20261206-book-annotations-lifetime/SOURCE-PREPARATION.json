@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "source": "/Users/m1/builds/otz-integration-book-annotations-lifetime-82e3b3e5/source",
+  "branch": "otz/integration-book-annotations-lifetime-82e3b3e5",
+  "base": "b87628ddbfacf89e2efa38df3621a5105b460e39",
+  "product_sha256": "9e6028ee52ece87263b84b6ab86b5adcea7e6d1642573ca5f6b118ba94a1bd9b",
+  "input_files": [
+    {
+      "path": "Source/Features/Reader/ViewModel/BookAnnotationsViewModel.swift",
+      "sha256": "9e6028ee52ece87263b84b6ab86b5adcea7e6d1642573ca5f6b118ba94a1bd9b",
+      "bytes": 2762
+    },
+    {
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorModels.swift",
+      "sha256": "a23f2cacc1607ee8ffb7e76e6eab547536b3bd834d1bbbd4d4c7de871028a521",
+      "bytes": 9791
+    },
+    {
+      "path": "Source/Features/Annotations/Database/AnnotationRepository.swift",
+      "sha256": "b742fb2ed7efae06fdc62c4e2a75ad7a0cca89f1c1f412bc369ec6f9b64a1d54",
+      "bytes": 48666
+    },
+    {
+      "path": "Source/Features/Annotations/Database/AnnotationStore.swift",
+      "sha256": "ab7bf992319ce811e0b6729e8efa0982d63eab4f16eafb941430643d73afb292",
+      "bytes": 16370
+    },
+    {
+      "path": "Source/Features/Annotations/Database/AnnotationTreeBuilder.swift",
+      "sha256": "d669cbad3c2bd336d1d376bdf5a27242f1b1b0f56d094d7132621a4c5d54dac6",
+      "bytes": 35785
+    },
+    {
+      "path": "Source/Features/Reader/iOS/Toolbar/iOSBookAnnotationsView.swift",
+      "sha256": "f0878d299b29ffe6590fa29e9160ae583bcf80d18a5a981250b484e6711434de",
+      "bytes": 6601
+    },
+    {
+      "path": "Source/Features/Reader/iOS/iOSReaderView.swift",
+      "sha256": "21e82827702b9be37ef6d288b731b7b9aea209ed86bddff646e488703c4c2be4",
+      "bytes": 14993
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+      "sha256": "3dc1669b3e1c3380ab01c4c302ada16924fa58e9b3472043157d08b2ab3288ca",
+      "bytes": 19073
+    }
+  ],
+  "git_status": "",
+  "time": "2026-12-06T03:36:08.136117+00:00"
+}

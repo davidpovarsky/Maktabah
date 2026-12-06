@@ -244,8 +244,12 @@ def reviewed_vendor_source_plan(config):
     return module["reviewed_vendor_source_plan"](ROOT, config)
 
 
-def preflight(config):
+def preflight(config, local_engine_directory=None):
     validate_framework_bindings(config)
+    local_module = (runpy.run_path(str(ROOT / "Scripts/CI/local_engine_artifacts.py"))
+                    if local_engine_directory else None)
+    local_plan = (local_module["source_plan"](ROOT, config, local_engine_directory)
+                  if local_module else None)
     reviewed_vendor = reviewed_vendor_source_plan(config)
     result = {"checkout_sha": capture("git", "rev-parse", "HEAD"), "application_source_sha": config["application_source_sha"],
               "validator_sha256": digest(Path(__file__)), "inputs_sha256": digest(INPUTS),
@@ -272,7 +276,11 @@ def preflight(config):
         elif path != "Vendor/ZayitSearchPort/Rust":
             require(capture("git", "rev-parse", "HEAD:" + path) == expected_tree,
                     "Unreviewed prebuilt engine source drift: " + path)
-    result["zayit_framework"] = zayit_build_plan(config)
+    if local_plan is not None:
+        result["local_engine_artifacts"] = local_plan
+        result["zayit_framework"] = local_module["zayit_plan"](ROOT, local_plan)
+    else:
+        result["zayit_framework"] = zayit_build_plan(config)
     require(capture("git", "rev-parse", "HEAD:Vendor/HanlinSDK") == config["hanlin_gitlink"], "Hanlin SDK pin drift")
     result["hanlin_gitlink"] = config["hanlin_gitlink"]
     require(capture("git", "rev-parse", "HEAD:Vendor/SefariaMobile/Upstream") == config["sefaria_gitlink"], "Sefaria pin drift")
@@ -327,12 +335,10 @@ def prepare_original_hanlin(config, report, *, verify_only=False, audit_context=
                     and vendor.get("application_source_sha") == config["application_source_sha"],
                     "HQ application review differs from its authenticated source preflight")
             binding = runpy.run_path(str(ROOT / "Scripts/CI/final_integration_source.py"))
-            composed = binding["composed_vendor_module"]()
-            review = composed["load_application_review"](ROOT, {
-                "manifest": vendor.get("manifest"),
-                "sha256": vendor.get("manifest_sha256")}, binding)
-            reviewed_application = review["application"]
-            selection = composed["application_contract_selection"](reviewed_application, binding)
+            selected_review = binding["application_review_selection"](ROOT, {
+                "manifest": vendor.get("manifest"), "sha256": vendor.get("manifest_sha256")})
+            reviewed_application = selected_review["application"]
+            selection = selected_review["selection"]
             verifier = reviewed_application["verifier"]
             require(verifier["path"] == "Scripts/CI/hanlin_application_source.py"
                     and hashlib.sha256(binding["committed_bytes"](
@@ -340,7 +346,7 @@ def prepare_original_hanlin(config, report, *, verify_only=False, audit_context=
                     "HQ original application verifier differs from its reviewed binding")
         application = runpy.run_path(str(ROOT / "Scripts/CI/hanlin_application_source.py"))
         if reviewed_application is not None:
-            selected_path = application["CONTRACT"] if selection == "source-v1" else application["GRAPH_CONTRACT"]
+            selected_path = application[selected_review["contract_key"]]
             require(reviewed_application["contract"]["path"] == selected_path,
                     "HQ application contract path differs from its reviewed selection")
         contract, contract_raw = application["selected_application_contract"](ROOT, selection)
@@ -468,6 +474,11 @@ def restore(config, report):
     report["artifact_inputs"] = []
     metadata_cache = {}
     for item in config["artifacts"]:
+        if report.get("local_engine_artifacts") and item["name"] in FRAMEWORK_ARTIFACTS:
+            local = runpy.run_path(str(ROOT / "Scripts/CI/local_engine_artifacts.py"))
+            report["artifact_inputs"].append(
+                local["admit_one"](ROOT, report["local_engine_artifacts"], item["name"]))
+            continue
         producer = (framework_metadata(config, item, cache, metadata_cache)
                     if item["name"] in FRAMEWORK_ARTIFACTS else None)
         archive = cache / (str(item["id"]) + ".zip")
@@ -602,6 +613,9 @@ def rebuild_matching_zayit_framework(report):
 
 
 def verify_selected_zayit_files(report):
+    if report.get("local_engine_artifacts"):
+        local = runpy.run_path(str(ROOT / "Scripts/CI/local_engine_artifacts.py"))
+        local["verify_selected"](ROOT, report["local_engine_artifacts"])
     for name, expected in report["zayit_framework"].get("built_files_sha256", {}).items():
         require(digest(ROOT / name) == expected, "Selected Zayit framework changed before/after app link: " + name)
 
@@ -1193,12 +1207,16 @@ def main():
     ap.add_argument("--prepared-inputs-manifest",
                     help="Exact local capture from an actual successful prior app/UI-runner build")
     ap.add_argument("--prepared-inputs-sha256", help="Reviewed SHA256 of that immutable capture")
+    ap.add_argument("--local-engine-artifacts",
+                    help="Directory with exact original Mac-built engine archives; installed frameworks must match")
     ap.add_argument("--compiler-capacity-plans",
                     help="Append-only measured phase budgets; wait before the unchanged compiler command")
     args = ap.parse_args()
     require(not args.compiler_capacity_plans or
             (args.build_for_testing and not args.preflight_only and not args.prepare_inputs_only),
             "Compiler capacity wait requires the actual native build route")
+    require(not (args.local_engine_artifacts and args.prepared_inputs_manifest),
+            "Local component artifacts cannot reuse a prior whole-app preparation receipt")
     require(bool(args.prepared_inputs_manifest) == bool(args.prepared_inputs_sha256),
             "Prepared input reuse requires both the capture and its reviewed SHA256")
     require(not (args.original_editor_routes and args.original_editor_admission),
@@ -1223,7 +1241,8 @@ def main():
         require(not args.preparation_evidence_dir, "Preparation evidence requires input-only mode")
     config = json.loads(INPUTS.read_text())
     if args.preflight_only:
-        print(json.dumps(preflight(config), indent=2))
+        print(json.dumps(preflight(config, args.local_engine_artifacts)
+                         if args.local_engine_artifacts else preflight(config), indent=2))
         return 0
     OUT.mkdir(parents=True, exist_ok=True)
     report = dict(status="FAILED", scope="ONE_UNSIGNED_REAL_IOS_APP_BUILD", device="NOT_RUN", runtime="NOT_RUN",
@@ -1231,7 +1250,8 @@ def main():
     if args.build_for_testing:
         report.update(scope="SIMULATOR_BUILD_FOR_REAL_UI", signing="SIMULATOR_AD_HOC_ONLY")
     try:
-        report.update(preflight(config))
+        report.update(preflight(config, args.local_engine_artifacts)
+                      if args.local_engine_artifacts else preflight(config))
         if args.build_for_testing:
             verify_zayit_test_metadata(report)
         require(sys.platform == "darwin", "Actual Apple check requires macOS/Xcode")

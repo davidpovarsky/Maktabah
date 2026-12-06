@@ -1,0 +1,585 @@
+{
+  "path": "RAW.tar.gz",
+  "bytes": 1360974,
+  "sha256": "678aacd3333dc7dcbd2777cf21899e19e40374be1338b9ced7678b37d5295d74",
+  "members": 115,
+  "exactReadback": true,
+  "files": [
+    {
+      "name": "preparation/ADMISSION.json",
+      "bytes": 2492,
+      "sha256": "84ee247c2a1d215fbea883f78533df483793ab9e73baa68e6733d4193a7bcc83"
+    },
+    {
+      "name": "preparation/CLOSED-LEASE.json",
+      "bytes": 865,
+      "sha256": "597d3c39c96b9dadb9c4eaf5886b3800a5a4cc8e1dbcf2aaa235d02dfc3c2929"
+    },
+    {
+      "name": "preparation/COMMANDS.json",
+      "bytes": 1404,
+      "sha256": "e322c240051f812e87c36fd2282a6ba3f01275e70db649fd0c962d63b6543830"
+    },
+    {
+      "name": "preparation/RESULT.json",
+      "bytes": 7202,
+      "sha256": "8e5bea99367503b47bac9a07dc90304a1771f9c00e90ab376039dda75b82d3cd"
+    },
+    {
+      "name": "preparation/checkout.stderr",
+      "bytes": 74,
+      "sha256": "0c27a3b8030cc078aaffe76d4917bb85395b9a66563126383377949e7ad67fc5"
+    },
+    {
+      "name": "preparation/checkout.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/fetch.stderr",
+      "bytes": 123,
+      "sha256": "54568dce03629f078ca04b5bf0cef472c4dc4dd4d0f5c96984f38a5e50e3cda6"
+    },
+    {
+      "name": "preparation/fetch.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/filter.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/filter.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/head.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/head.stdout",
+      "bytes": 41,
+      "sha256": "fdb10bf18435b5d4c2f4ec0694db89aa314fb0b166f3197c675772dfc1b49ee2"
+    },
+    {
+      "name": "preparation/init.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/init.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/origin.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/origin.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/promisor.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/promisor.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/sparse-init.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/sparse-init.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/sparse-set.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/sparse-set.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/status.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/status.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/supervisor.py",
+      "bytes": 5585,
+      "sha256": "93d91f44eeeb5e6d02d486e44c6a3d18347cb06eba3ab8cbb5d73f67c5eac0c9"
+    },
+    {
+      "name": "baseline01/COMMAND.json",
+      "bytes": 1454,
+      "sha256": "f70ba41c135eb7969a810910ea74f6d15dd261d47a408c681b7a333e39138a22"
+    },
+    {
+      "name": "baseline01/INPUTS.json",
+      "bytes": 16364,
+      "sha256": "dbd2318701a78ea3bd1a32a6d4d91ac9858c025dad04fc812d5d35ece37bbbd9"
+    },
+    {
+      "name": "baseline01/RESULT.json",
+      "bytes": 17985,
+      "sha256": "3b992cf3658f53e73ddb32a8593ab7e3153a98c1da3515ea55dabadb79aec133"
+    },
+    {
+      "name": "baseline01/compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "baseline01/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "baseline01/controls",
+      "bytes": 2378584,
+      "sha256": "cf8efa4f9cfcfa41e6666899c6441ba3c21012d8a1725796f920586ccf29d321"
+    },
+    {
+      "name": "baseline01/original-inputs/BackendCoordinator.swift",
+      "bytes": 39930,
+      "sha256": "1edb32c791991cf8756a16bbc2876f01a96e6aa680bbef3d09d04bf3c4065250"
+    },
+    {
+      "name": "baseline01/original-inputs/GlobalSearchSessionPresentation.swift",
+      "bytes": 4855,
+      "sha256": "d5a016f50fcce1091485d104b17a08bc2e6c4cbbaa662bd67f9e6d783f3339da"
+    },
+    {
+      "name": "baseline01/original-inputs/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "name": "baseline01/original-inputs/LibraryBackendProtocols.swift",
+      "bytes": 9146,
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+    },
+    {
+      "name": "baseline01/original-inputs/MaktabahBackendAdapter.swift",
+      "bytes": 15008,
+      "sha256": "a28657a242218da814f5a1825f2c8ae60405ff088836fd4baefc380e0b095052"
+    },
+    {
+      "name": "baseline01/original-inputs/OriginalSearchPageLedger.swift",
+      "bytes": 9858,
+      "sha256": "b3b81fa58bf651d41d4acddb2488473ea5192a1b20e3adb9783d9ea0c489146d"
+    },
+    {
+      "name": "baseline01/original-inputs/OtzariaSearchMode.swift",
+      "bytes": 738,
+      "sha256": "4d6b3340b0ae26b5a7367038eaab6675a40bac58b989cbe6b1e145e956ac8876"
+    },
+    {
+      "name": "baseline01/original-inputs/OtzariaSearchModels.swift",
+      "bytes": 18733,
+      "sha256": "e75225c23668dc0470b8d350cf50c9231a999e606a25db283f4e002055b151c9"
+    },
+    {
+      "name": "baseline01/original-inputs/PauseController.swift",
+      "bytes": 855,
+      "sha256": "3c6a0358c16379da1f0c778825b0d176086de4f58953d7bca6eebbed44e894cd"
+    },
+    {
+      "name": "baseline01/original-inputs/Search+Execution.swift",
+      "bytes": 13731,
+      "sha256": "170c63332d8c380660ba6ccf7bd5ff6e3864e1285f5bf00eedae88faafe6fa4e"
+    },
+    {
+      "name": "baseline01/original-inputs/Search+Observers.swift",
+      "bytes": 2403,
+      "sha256": "bc26d24c27aff4160a2df7805d05af872a6dfb5e89fb11cdd046e55b3cea3f3b"
+    },
+    {
+      "name": "baseline01/original-inputs/SearchEngine.swift",
+      "bytes": 4610,
+      "sha256": "d034d8efb5c7354e31e71227e00636a9728296ec82ce2185eda66072286e865f"
+    },
+    {
+      "name": "baseline01/original-inputs/SearchMode.swift",
+      "bytes": 729,
+      "sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e"
+    },
+    {
+      "name": "baseline01/original-inputs/SearchViewModel.swift",
+      "bytes": 5237,
+      "sha256": "5a4814d73b7620e566a24d85d1c72634b68470290fdbdfd58f01e67476083bcd"
+    },
+    {
+      "name": "baseline01/original-inputs/UnifiedSearchScope.swift",
+      "bytes": 383,
+      "sha256": "cab28b0ad32261adaa4ba0f40fdfa7f3ea54432ff820d218a3938e7c1f46eeb1"
+    },
+    {
+      "name": "baseline01/original-inputs/UnifiedSearchSessionController.swift",
+      "bytes": 40008,
+      "sha256": "410cccf80635ab1f04436d8b033c68bf98ca95c86c88cec9cff885f02620665f"
+    },
+    {
+      "name": "baseline01/original-inputs/iOSNavigationManager.swift",
+      "bytes": 57096,
+      "sha256": "bb56d3e2b8e471e57d4951b58bccb27c82d0afc749568e84399cc25d16c83003"
+    },
+    {
+      "name": "baseline01/run.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "baseline01/run.stdout",
+      "bytes": 9943,
+      "sha256": "c83e966391bee0396fae59f418cb5801a6253df4bf69329f1beaac7c4b9d686d"
+    },
+    {
+      "name": "baseline01/sources/GlobalSearchStartLifetimeControls.swift",
+      "bytes": 10398,
+      "sha256": "a50065ade8159f197e834f9d21bfc16853ad498575dfd347ae19ef3f95f88cb6"
+    },
+    {
+      "name": "baseline01/sources/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "name": "baseline01/sources/LibraryBackendProtocols.swift",
+      "bytes": 9146,
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+    },
+    {
+      "name": "baseline01/sources/OriginalSearchPageLedger.swift",
+      "bytes": 9858,
+      "sha256": "b3b81fa58bf651d41d4acddb2488473ea5192a1b20e3adb9783d9ea0c489146d"
+    },
+    {
+      "name": "baseline01/sources/OriginalStartLifetime.swift",
+      "bytes": 31442,
+      "sha256": "5fc54a5852fe9c0419308dc8557a0cdabd76070e1b934cd190e26efbfaa06523"
+    },
+    {
+      "name": "baseline01/sources/OtzariaSearchMode.swift",
+      "bytes": 738,
+      "sha256": "4d6b3340b0ae26b5a7367038eaab6675a40bac58b989cbe6b1e145e956ac8876"
+    },
+    {
+      "name": "baseline01/sources/OtzariaSearchModels.swift",
+      "bytes": 18733,
+      "sha256": "e75225c23668dc0470b8d350cf50c9231a999e606a25db283f4e002055b151c9"
+    },
+    {
+      "name": "baseline01/sources/SearchMode.swift",
+      "bytes": 729,
+      "sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e"
+    },
+    {
+      "name": "baseline01/sources/UnifiedSearchScope.swift",
+      "bytes": 383,
+      "sha256": "cab28b0ad32261adaa4ba0f40fdfa7f3ea54432ff820d218a3938e7c1f46eeb1"
+    },
+    {
+      "name": "baseline01/swift-version.txt",
+      "bytes": 128,
+      "sha256": "1b207d5b85484205225f907ee34c5c63fcf5ba15260fad7ceb129191841e9908"
+    },
+    {
+      "name": "baseline01-supervisor/ADMISSION.json",
+      "bytes": 756,
+      "sha256": "5a6de496e30e5ec76431890da1e585d809dfc6f160b4d7974f95b04af0218ed9"
+    },
+    {
+      "name": "baseline01-supervisor/CLOSED-LEASE.json",
+      "bytes": 893,
+      "sha256": "ee590a33180ee9948cc26232c157efeaed9458ae0cd4253209cafcfad34c5148"
+    },
+    {
+      "name": "baseline01-supervisor/COMMAND.json",
+      "bytes": 680,
+      "sha256": "1d62e88bb8429b399545c3d1e87768b3a368c244fc182af92ed3b937318af007"
+    },
+    {
+      "name": "baseline01-supervisor/RESULT.json",
+      "bytes": 19478,
+      "sha256": "35a6bc7381ae7a866a1793a9b16d8a0aa6996919a9bf1b19a9b63bd281fc56bd"
+    },
+    {
+      "name": "baseline01-supervisor/TEST-PREPARATION-STATUS.txt",
+      "bytes": 171,
+      "sha256": "be6b43fdf74f57dfb00ab0b99588afc9b4338919f2f71ad6c8a0e4c8e25274a8"
+    },
+    {
+      "name": "baseline01-supervisor/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "baseline01-supervisor/stdout",
+      "bytes": 107,
+      "sha256": "77161ce598e6711f82ebf5fa19690ffcff44987428efb16dc6bd86eb2dfc0a52"
+    },
+    {
+      "name": "baseline01-supervisor/supervisor.py",
+      "bytes": 40522,
+      "sha256": "fb246574d34ec4e14b40439d6625b505a4ee829f101e436610c226d5c54c2c4e"
+    },
+    {
+      "name": "candidate01/COMMAND.json",
+      "bytes": 1464,
+      "sha256": "a2c5fe73212f7d2291886387f052e6591d3605a35fc95d12df41a9255ae94dc5"
+    },
+    {
+      "name": "candidate01/INPUTS.json",
+      "bytes": 16365,
+      "sha256": "ec706d45ea0c611dec3ec448fc798d6914482cb473db204c93d98ec68ea76139"
+    },
+    {
+      "name": "candidate01/RESULT.json",
+      "bytes": 11460,
+      "sha256": "6d206a467ff69a827e197a6c8e2a5551c9ca2b6e4d7bcc20830f3bf21b29a13d"
+    },
+    {
+      "name": "candidate01/compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "candidate01/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "candidate01/controls",
+      "bytes": 2378664,
+      "sha256": "dce79e834ec97faee06ed0d9f4bdb7c5155a57c2295b1928e85084bdeee37e3a"
+    },
+    {
+      "name": "candidate01/original-inputs/BackendCoordinator.swift",
+      "bytes": 39930,
+      "sha256": "1edb32c791991cf8756a16bbc2876f01a96e6aa680bbef3d09d04bf3c4065250"
+    },
+    {
+      "name": "candidate01/original-inputs/GlobalSearchSessionPresentation.swift",
+      "bytes": 4855,
+      "sha256": "d5a016f50fcce1091485d104b17a08bc2e6c4cbbaa662bd67f9e6d783f3339da"
+    },
+    {
+      "name": "candidate01/original-inputs/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "name": "candidate01/original-inputs/LibraryBackendProtocols.swift",
+      "bytes": 9146,
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+    },
+    {
+      "name": "candidate01/original-inputs/MaktabahBackendAdapter.swift",
+      "bytes": 15008,
+      "sha256": "a28657a242218da814f5a1825f2c8ae60405ff088836fd4baefc380e0b095052"
+    },
+    {
+      "name": "candidate01/original-inputs/OriginalSearchPageLedger.swift",
+      "bytes": 9858,
+      "sha256": "b3b81fa58bf651d41d4acddb2488473ea5192a1b20e3adb9783d9ea0c489146d"
+    },
+    {
+      "name": "candidate01/original-inputs/OtzariaSearchMode.swift",
+      "bytes": 738,
+      "sha256": "4d6b3340b0ae26b5a7367038eaab6675a40bac58b989cbe6b1e145e956ac8876"
+    },
+    {
+      "name": "candidate01/original-inputs/OtzariaSearchModels.swift",
+      "bytes": 18733,
+      "sha256": "e75225c23668dc0470b8d350cf50c9231a999e606a25db283f4e002055b151c9"
+    },
+    {
+      "name": "candidate01/original-inputs/PauseController.swift",
+      "bytes": 855,
+      "sha256": "3c6a0358c16379da1f0c778825b0d176086de4f58953d7bca6eebbed44e894cd"
+    },
+    {
+      "name": "candidate01/original-inputs/Search+Execution.swift",
+      "bytes": 14628,
+      "sha256": "a7d1b977d226fcc776e5bc01d0187d3b30a69eef997841245f56d7298aa439df"
+    },
+    {
+      "name": "candidate01/original-inputs/Search+Observers.swift",
+      "bytes": 2403,
+      "sha256": "bc26d24c27aff4160a2df7805d05af872a6dfb5e89fb11cdd046e55b3cea3f3b"
+    },
+    {
+      "name": "candidate01/original-inputs/SearchEngine.swift",
+      "bytes": 4610,
+      "sha256": "d034d8efb5c7354e31e71227e00636a9728296ec82ce2185eda66072286e865f"
+    },
+    {
+      "name": "candidate01/original-inputs/SearchMode.swift",
+      "bytes": 729,
+      "sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e"
+    },
+    {
+      "name": "candidate01/original-inputs/SearchViewModel.swift",
+      "bytes": 5237,
+      "sha256": "5a4814d73b7620e566a24d85d1c72634b68470290fdbdfd58f01e67476083bcd"
+    },
+    {
+      "name": "candidate01/original-inputs/UnifiedSearchScope.swift",
+      "bytes": 383,
+      "sha256": "cab28b0ad32261adaa4ba0f40fdfa7f3ea54432ff820d218a3938e7c1f46eeb1"
+    },
+    {
+      "name": "candidate01/original-inputs/UnifiedSearchSessionController.swift",
+      "bytes": 40008,
+      "sha256": "410cccf80635ab1f04436d8b033c68bf98ca95c86c88cec9cff885f02620665f"
+    },
+    {
+      "name": "candidate01/original-inputs/iOSNavigationManager.swift",
+      "bytes": 57096,
+      "sha256": "bb56d3e2b8e471e57d4951b58bccb27c82d0afc749568e84399cc25d16c83003"
+    },
+    {
+      "name": "candidate01/run.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "candidate01/run.stdout",
+      "bytes": 6347,
+      "sha256": "8be358060972b27a3738272f6668a6b89268cd2aa60957c8377702c8e5d6dc56"
+    },
+    {
+      "name": "candidate01/sources/GlobalSearchStartLifetimeControls.swift",
+      "bytes": 10398,
+      "sha256": "a50065ade8159f197e834f9d21bfc16853ad498575dfd347ae19ef3f95f88cb6"
+    },
+    {
+      "name": "candidate01/sources/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "name": "candidate01/sources/LibraryBackendProtocols.swift",
+      "bytes": 9146,
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+    },
+    {
+      "name": "candidate01/sources/OriginalSearchPageLedger.swift",
+      "bytes": 9858,
+      "sha256": "b3b81fa58bf651d41d4acddb2488473ea5192a1b20e3adb9783d9ea0c489146d"
+    },
+    {
+      "name": "candidate01/sources/OriginalStartLifetime.swift",
+      "bytes": 32339,
+      "sha256": "8658d9c172f3c44aad305e761f28f6ebfed1ef8a908a5f7fe54b5cf7893fb843"
+    },
+    {
+      "name": "candidate01/sources/OtzariaSearchMode.swift",
+      "bytes": 738,
+      "sha256": "4d6b3340b0ae26b5a7367038eaab6675a40bac58b989cbe6b1e145e956ac8876"
+    },
+    {
+      "name": "candidate01/sources/OtzariaSearchModels.swift",
+      "bytes": 18733,
+      "sha256": "e75225c23668dc0470b8d350cf50c9231a999e606a25db283f4e002055b151c9"
+    },
+    {
+      "name": "candidate01/sources/SearchMode.swift",
+      "bytes": 729,
+      "sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e"
+    },
+    {
+      "name": "candidate01/sources/UnifiedSearchScope.swift",
+      "bytes": 383,
+      "sha256": "cab28b0ad32261adaa4ba0f40fdfa7f3ea54432ff820d218a3938e7c1f46eeb1"
+    },
+    {
+      "name": "candidate01/swift-version.txt",
+      "bytes": 128,
+      "sha256": "1b207d5b85484205225f907ee34c5c63fcf5ba15260fad7ceb129191841e9908"
+    },
+    {
+      "name": "candidate01-supervisor/ADMISSION.json",
+      "bytes": 757,
+      "sha256": "9fbab7a83049837705482151e04fb86daf234d5c97280e906266c5e69421f45a"
+    },
+    {
+      "name": "candidate01-supervisor/CLOSED-LEASE.json",
+      "bytes": 894,
+      "sha256": "e4c2034440cabe43e30c1d5dd957c985f2454a3e4040cce940106d2748179be4"
+    },
+    {
+      "name": "candidate01-supervisor/COMMAND.json",
+      "bytes": 681,
+      "sha256": "614cb498b90880269ba6b786cc5a1eb085133d43bf84141421842fdb0ce0234a"
+    },
+    {
+      "name": "candidate01-supervisor/PRODUCT-INVERSE.json",
+      "bytes": 2318,
+      "sha256": "65eb06012a80aab9650867b3e1e1bd649cbaeb4399f339d3c17e2018636d0e37"
+    },
+    {
+      "name": "candidate01-supervisor/PRODUCT.patch",
+      "bytes": 1780,
+      "sha256": "2058474a9ce753c901a83bdab26d711729c9d932255f815beabb68001b125c7f"
+    },
+    {
+      "name": "candidate01-supervisor/RESULT.json",
+      "bytes": 12533,
+      "sha256": "f84817f493012432dd675ec86aad85eb871f66f2d6dabbd2b86663d05d455c19"
+    },
+    {
+      "name": "candidate01-supervisor/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "candidate01-supervisor/stdout",
+      "bytes": 108,
+      "sha256": "be857a55a16102976b915ff24daf7caffb277a9b0b0c0942962503a5c926ccd7"
+    },
+    {
+      "name": "candidate01-supervisor/supervisor.py",
+      "bytes": 5812,
+      "sha256": "11182b97f8c8399010500e4db5e998b9bdbcf4d6d65f3cb1e0478d02840963a1"
+    },
+    {
+      "name": "test-source/GlobalSearchStartLifetimeFixtures.swift",
+      "bytes": 11543,
+      "sha256": "836f678a5c3f6edc12f8f0a7cf3a699836a4f512165c47348cb76703d6cada7e"
+    },
+    {
+      "name": "test-source/GlobalSearchStartLifetimeControls.swift",
+      "bytes": 10398,
+      "sha256": "a50065ade8159f197e834f9d21bfc16853ad498575dfd347ae19ef3f95f88cb6"
+    },
+    {
+      "name": "test-source/GlobalSearchStartLifetimeTests.py",
+      "bytes": 11699,
+      "sha256": "aeb2e7200444353db3936e144167dc9569727852ff1d8aa638700958bce909a8"
+    }
+  ],
+  "excluded": "Owned module-cache retained on pinned Mac; no source/binary/receipt excluded"
+}

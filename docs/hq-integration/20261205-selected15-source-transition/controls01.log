@@ -1,0 +1,24 @@
+test_another_vendor_path_cannot_be_included (__main__.Selected15SourceControls.test_another_vendor_path_cannot_be_included) ... ok
+test_current99_source_cannot_be_relabelled_as_prepared15 (__main__.Selected15SourceControls.test_current99_source_cannot_be_relabelled_as_prepared15) ... ok
+test_exact_new_reference_is_required (__main__.Selected15SourceControls.test_exact_new_reference_is_required) ... ok
+test_explicit_proof_format_does_not_infer_selector_or_accept_native_claim (__main__.Selected15SourceControls.test_explicit_proof_format_does_not_infer_selector_or_accept_native_claim) ... ok
+test_historical_review_bytes_and_predicates_are_preserved (__main__.Selected15SourceControls.test_historical_review_bytes_and_predicates_are_preserved) ... ok
+test_hq_reaches_original_pending15_reader_before_cli (__main__.Selected15SourceControls.test_hq_reaches_original_pending15_reader_before_cli) ... ok
+test_live99_gitlink_does_not_activate_new_cohort (__main__.Selected15SourceControls.test_live99_gitlink_does_not_activate_new_cohort) ... ok
+test_missing_qualification_handoff_refuses (__main__.Selected15SourceControls.test_missing_qualification_handoff_refuses) ... ok
+test_native_acceptance_claim_refuses (__main__.Selected15SourceControls.test_native_acceptance_claim_refuses) ... ok
+test_old99_review_selection_is_unchanged_without_installation_credit (__main__.Selected15SourceControls.test_old99_review_selection_is_unchanged_without_installation_credit) ... ok
+test_old_composed_review_selection_is_unchanged (__main__.Selected15SourceControls.test_old_composed_review_selection_is_unchanged) ... ok
+test_old_contract_path_cannot_be_used_for15 (__main__.Selected15SourceControls.test_old_contract_path_cannot_be_used_for15) ... ok
+test_original_selected15_pending_reader_remains_authoritative (__main__.Selected15SourceControls.test_original_selected15_pending_reader_remains_authoritative) ... ok
+test_original_verifier_cannot_be_substituted (__main__.Selected15SourceControls.test_original_verifier_cannot_be_substituted) ... ok
+test_public_selector_cannot_activate_pending_new_review (__main__.Selected15SourceControls.test_public_selector_cannot_activate_pending_new_review) ... ok
+test_real_changed_gitlink_requires_new_review_and_refuses_downgrade (__main__.Selected15SourceControls.test_real_changed_gitlink_requires_new_review_and_refuses_downgrade) ... ok
+test_real_committed_pending_review_refuses_before_source_or_installation (__main__.Selected15SourceControls.test_real_committed_pending_review_refuses_before_source_or_installation) ... ok
+test_required_script_extensions_export_cannot_be_removed (__main__.Selected15SourceControls.test_required_script_extensions_export_cannot_be_removed) ... ok
+test_selected14_cannot_be_substituted (__main__.Selected15SourceControls.test_selected14_cannot_be_substituted) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 1.243s
+
+OK

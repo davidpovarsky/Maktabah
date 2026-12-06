@@ -1,0 +1,47 @@
+{
+  "schema": "otzaria.current-task-source-provenance/1",
+  "status": "PROVENANCE_REVIEW_COMPLETE_HISTORICAL_AUDIT_REMAINS_FAILED",
+  "source": "4a0db382b456a682131f24ac9856e3ea68dafa9e",
+  "productSource": "95c4e64ebbeefd2bf30fc6f3eb607d48cfb35f38",
+  "previousReviewedSource": "8b60682ca9ad568484c77c59470c82bd3fec372a",
+  "actualMaintainedUpstream": "4203de5fd77beb119e5826e039be1a61325f7be0",
+  "historicalGuardUpstream": "a0ed0df908a6cb38bc459d4baaeb400f447b2fc4",
+  "historicalBaseline": "157729471b649a023a81f923be33fb7bfa6e41c9",
+  "historicalGuardStatus": "FAIL",
+  "protectedPathCount": 120,
+  "existingAuthenticAttestations": 44,
+  "historicalRecordsRequiringCurrentDisposition": 76,
+  "historicalViolationCounts": {
+    "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION": 35,
+    "PROTECTED_NAMESPACE_POLLUTION": 4,
+    "UNAUTHORIZED_UPSTREAM_MODIFICATION": 37
+  },
+  "sourceEvidenceCounts": {
+    "REVIEWED_PROFILE_INPUT_CHANGE": 1,
+    "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW": 52,
+    "UNCHANGED_INHERITED_SOURCE": 23
+  },
+  "unsupportedProtectedAdditionCount": 4,
+  "canonicalFullScopePreviewCreated": false,
+  "canonicalPreparerExit": 1,
+  "canonicalPreparerReason": "Original generator explicitly rejects protected additions/deletions",
+  "applicationTrees": {
+    "Source": "d5c00bd2d3facc7b89312532aa3298d320dee6b3",
+    "Vendor": "fa455e014acb93f6ce5b2b5ea52417a77bfa3c29",
+    "Maktabah.xcodeproj": "9de26f7e2801c3c0a0a31ef9934e3d98408f6a28",
+    "Maktabah-iOSUITests": "ccc38a5eb677a17f2f945ea2e24db48acc39428e"
+  },
+  "applicationTreesMatchReviewedProduct95": true,
+  "signaturesCreated": 0,
+  "privateIdentityAccessed": false,
+  "signerMainExecuted": false,
+  "registryModified": false,
+  "policyModified": false,
+  "verifierModified": false,
+  "sourceModified": false,
+  "runtimeAcceptanceTransferred": false,
+  "legacySignatureGateWaivedOrReportedPass": false,
+  "platformAccessControlRejectionObserved": false,
+  "currentExecutionAuthority": "Current user instruction and standing AGENTS owner authorization; release owner determines applicability to original Mac production route. This report grants no release acceptance.",
+  "at": 1796497663.115416
+}

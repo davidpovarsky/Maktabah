@@ -1,0 +1,87 @@
+{
+  "compiled_complete_original_units": [
+    "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPreferences.swift",
+    "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorAvailability.swift",
+    "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorDraftSwitch.swift"
+  ],
+  "exact_original_members": {
+    "__ORIGINAL_AUTOMATIC_AND_ATTEMPT__": {
+      "bytes": 858,
+      "sha256": "9695f82e659bd33349d4dee00e8c32adca699ba2f6b8a4b1b9cf4a4b4d5f15ac"
+    },
+    "__ORIGINAL_AUTOMATIC_ID_TYPE__": {
+      "bytes": 195,
+      "sha256": "af4aa1184c782705fef63eac17420e3ee5e5d9a9d7f4832afcd17197a74ff120"
+    },
+    "__ORIGINAL_AUTOMATIC_TASK_ID__": {
+      "bytes": 127,
+      "sha256": "8abc0b5b3509818882a52b6e7a88113d9e8252b1a2bc14503bb481bef06e1e10"
+    },
+    "__ORIGINAL_CAN_CHOOSE__": {
+      "bytes": 439,
+      "sha256": "a0d04e71a56ad437df718fbff8f577099a2191df3f8568319c9cb2b60b60cbe6"
+    },
+    "__ORIGINAL_CHOOSE__": {
+      "bytes": 3121,
+      "sha256": "ffeecf4927a4c9e1caa5c6abc91660b1f87f5d319d18a7e204af7629716e26bb"
+    },
+    "__ORIGINAL_FACTORY_PROTOCOL__": {
+      "bytes": 378,
+      "sha256": "1ac00ed2867185bcdffeb1128750586cdf26eb70c25f27c581482b25c6ea30ca"
+    },
+    "__ORIGINAL_PREFERRED__": {
+      "bytes": 115,
+      "sha256": "1fcae22ccbc7373545d87d291db91f2e9f29d193e8bf67e27fa6c1a69f6af0c8"
+    },
+    "__ORIGINAL_PRESENTATION_MODE__": {
+      "bytes": 455,
+      "sha256": "51e60096bb7dcd3c52a2f91cf6765661b704430e7820753cd0ac69f580af234c"
+    },
+    "__ORIGINAL_REQUEST_GETTER__": {
+      "bytes": 320,
+      "sha256": "5e6bd0111dd28b64dde383cbbd68b184481579f77ff77ca32b6882d481a18cc2"
+    },
+    "__ORIGINAL_REQUEST__": {
+      "bytes": 1187,
+      "sha256": "8a6a66337f343ced1e71c8c2b59271d53ed151313cc1adad885c4408cd8e58cf"
+    },
+    "__ORIGINAL_SHOW_ERROR__": {
+      "bytes": 187,
+      "sha256": "0b972a0eaacfc1904d6475505f3b2eeaca39dd0c5ea57848e027c5f0ad3aacfc"
+    }
+  },
+  "fixture_sha256": "6fef437c79a7de10f0215a7b19f9fafba040bd5098068a0180e38bfe8e58dbb4",
+  "generated_sha256": "26f992c0d0e1ab99989111f54427537efd2468920c84a554ad697c5f8202944f",
+  "head": "3e01b81cf8d5af979d1b6999ec43753304788c68",
+  "inputs": {
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorSession.swift": {
+      "bytes": 25291,
+      "sha256": "fc234e59a2bb560170a2daabc663f0e88a1141519c34cad2f2c2dc52ea7f959b"
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift": {
+      "bytes": 61066,
+      "sha256": "3d44dd210873b7d23f9699b4067ad9fee4ffe7adad9ce8c476dbb4b53728bf91"
+    },
+    "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorAvailability.swift": {
+      "bytes": 2116,
+      "sha256": "5f616953f5fe68b8269c574648e2d3e6e0864174b45f95b1449c0dd3fd120916"
+    },
+    "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift": {
+      "bytes": 20418,
+      "sha256": "f9290216942fc13af788294174d48fb9b68ebe5f2d6e484df5353a1fa3ef5270"
+    },
+    "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorDraftSwitch.swift": {
+      "bytes": 6307,
+      "sha256": "adab32b87db20c45cff311c959c82298bf099d2a0aea4bc58249c4781bc9919b"
+    },
+    "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPreferences.swift": {
+      "bytes": 5424,
+      "sha256": "85b978b7ee67ca05146df33d4bd0e23c858dad69a66b4ec0b5d2e3c51a6fb062"
+    },
+    "Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationEditorUI.swift": {
+      "bytes": 14999,
+      "sha256": "ecb76cf2e851fcbb82d774fbed9b8ae2e6258c08168e64416d3ffcabd158bf44"
+    }
+  },
+  "source_ref": "WORKTREE"
+}

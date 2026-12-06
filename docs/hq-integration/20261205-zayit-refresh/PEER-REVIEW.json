@@ -1,0 +1,7 @@
+{
+  "reviewer": "/root/reader_system",
+  "kind": "independent source review only",
+  "productSHA256": "7031aa7e756a28e545b98237447ab5d8fa9308e7574a5e2ab5ea5ba2f4a86a3b",
+  "result": "SOURCE_CLEAR",
+  "statement": "Read the actual diff and refresh/install/remove/cancel. Request generation is captured before the first await; selection/profile/revision/URL are checked before and after status, after discover, before fallback and after revalidation. Original offline policy is preserved: only renewed ready status restores readiness after discovery failure, otherwise the same original errors remain. Revision still belongs to successful mutation; install/remove/cancel are outside the delta. No18-test rerun, service, UI or application acceptance claimed."
+}

@@ -6,7 +6,10 @@ import uuid
 
 import original_editor_saved_body_abi as saved_body_abi
 from original_editor_local_admission import (FILES_MINIAPPS_CONTRACT, restore_archive,
-                                             validate_abi_adapter, validate_public_contract)
+                                             validate_abi_adapter, validate_public_contract,
+                                             ARCHIVED_APPLICATION_SCHEMA, ARCHIVED_APPLICATION_ROLES,
+                                             validate_archived_application_abi,
+                                             validate_release_debug_control_binding)
 
 INPUT_SCHEMA = 'otzaria.original-editor.production-input/1'
 ADMISSION_SCHEMA = 'otzaria.original-editor.production-admission/1'
@@ -26,6 +29,8 @@ def validate_configuration(config):
             and config.get('repository') == REPOSITORY and config.get('configuration') == 'Release'
             and config.get('platform') in {'iphoneos', 'iphonesimulator'}
             and config.get('architectures') == ['arm64'], 'Wrong original Release SDK contract')
+    require('postbuild_execution' not in config,
+            'Release requires nested Debug post-build provenance, not a direct continuation')
     identity = config.get('run_id', '')
     require(isinstance(identity, str) and identity.startswith('local-')
             and str(uuid.UUID(identity[6:])) == identity[6:]
@@ -41,10 +46,12 @@ def validate_configuration(config):
         require(re.fullmatch(r'[a-f0-9]{64}', config.get(name, '')), 'Unfinalized Release digest: ' + name)
     require(type(config.get('archive_bytes')) is int and config['archive_bytes'] > 0,
             'Release archive size is absent')
-    require(config.get('abi_provenance') in (None, saved_body_abi.SCHEMA),
+    require(config.get('abi_provenance') in (None, saved_body_abi.SCHEMA, ARCHIVED_APPLICATION_SCHEMA),
             'Unsupported original Release ABI provenance route')
     rows = config.get('local_receipts', {})
-    require(set(rows) == ROLES, 'Release execution and original ABI provenance are incomplete')
+    roles = ROLES | (ARCHIVED_APPLICATION_ROLES
+                     if config.get('abi_provenance') == ARCHIVED_APPLICATION_SCHEMA else set())
+    require(set(rows) == roles, 'Release execution and original ABI provenance are incomplete')
     for name, row in rows.items():
         require(set(row) == {'path', 'bytes', 'sha256'} and type(row['bytes']) is int and row['bytes'] > 0
                 and re.fullmatch(r'[a-f0-9]{64}', row['sha256'])
@@ -116,8 +123,18 @@ def validate_provenance(root, config, qualification, api):
     saved_body_route = config.get('abi_provenance') == saved_body_abi.SCHEMA
     require((abi.get('schema') == saved_body_abi.SCHEMA) == saved_body_route,
             'Saved-body ABI requires its explicit Release provenance route')
-    saved_body_proof = None
-    if saved_body_route:
+    saved_body_proof = archived_proof = None
+    archived_route = config.get('abi_provenance') == ARCHIVED_APPLICATION_SCHEMA
+    require((abi.get('schema') == ARCHIVED_APPLICATION_SCHEMA) == archived_route,
+            'Archived original ABI requires its explicit Release provenance route')
+    if archived_route:
+        require(config['run_id'] != original['execution_id']
+                and config['local_execution_sha256'] != original_identity['local_execution_sha256'],
+                'Release must retain its separate compiler execution from the Debug ABI owner')
+        archived_proof = validate_archived_application_abi(
+            values, config, qualification.get('heart', {}), abi_before,
+            source_before_role='abi_source_before')
+    elif saved_body_route:
         require(contract == FILES_MINIAPPS_CONTRACT, 'Saved-body Release requires the exact complete files contract')
         saved_body_proof = saved_body_abi.validate(
             config['source_sha'], config['native_source_tree'], abi,
@@ -152,13 +169,16 @@ def validate_provenance(root, config, qualification, api):
     else:
         require(observations == [] and qualification.get('device_runtime') == 'NOT_RUN',
                 'A device compiler result cannot claim physical-device execution')
+    debug_control_proof = validate_release_debug_control_binding(config, qualification, abi_before)
     return {'producer_kind': 'local-mac', 'local_execution_sha256': config['local_execution_sha256'],
             'local_receipts': config['local_receipts'], 'control_sha': config['control_sha'],
             'native_source_tree': config['native_source_tree'], 'configuration': 'Release',
             'platform': config['platform'], 'architectures': ['arm64'],
             'qualification_sha256': config['qualification_sha256'],
             'signing_team_id': config.get('signing_team_id'), 'native_stageb_qualified': False,
+            **({'debug_controller_provenance': debug_control_proof} if debug_control_proof else {}),
             **({'saved_body_abi_provenance': saved_body_proof} if saved_body_proof else {}),
+            **({'archived_native_component_provenance': archived_proof} if archived_proof else {}),
             **({'public_host_contract_sha256': contract} if contract else {})}
 
 

@@ -1,0 +1,54 @@
+{
+  "plan": {
+    "workspace": "/Users/m1/builds/otz-integration-preferred-first-draft-82e3b3e5",
+    "workspace_lock_key": "7c461a9d5b0c864313a70eab.workspace.lock",
+    "project": "Maktabah / Otzaria",
+    "profile": "preferred-first-draft-baseline01-82e3b3e5",
+    "job_key": "d0a56b1f21fb6c65bc827da2",
+    "package_key": "291b5d0ccbcfdb868dbb08cb",
+    "derived": "/Users/m1/caches/managed/derived/d0a56b1f21fb6c65bc827da2",
+    "sources": "/Users/m1/caches/managed/sources/d0a56b1f21fb6c65bc827da2",
+    "packages": "/Users/m1/caches/managed/packages/291b5d0ccbcfdb868dbb08cb"
+  },
+  "free_bytes": 8745844736,
+  "required_bytes": 8187281408,
+  "own_bytes": 536870912,
+  "peers": [
+    {
+      "workspace": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer",
+      "workspace_lock_key": "eda1ccc650b6b0d341cafcaf.workspace.lock",
+      "project": "Maktabah / Otzaria",
+      "profile": "original-source-binding-7e13-02-82e3b3e5",
+      "job_key": "7c7c77c0eca13d81cc5fac65",
+      "package_key": "48ee06f528151465ab830c41",
+      "derived": "/Users/m1/caches/managed/derived/7c7c77c0eca13d81cc5fac65",
+      "sources": "/Users/m1/caches/managed/sources/7c7c77c0eca13d81cc5fac65",
+      "packages": "/Users/m1/caches/managed/packages/48ee06f528151465ab830c41",
+      "state": "running",
+      "pid": 45107,
+      "child_pid": 45179,
+      "started": 1796526174.09604,
+      "estimate_incremental_bytes": 134217728,
+      "phase": "original-source-preparer"
+    },
+    {
+      "workspace": "/Users/m1/builds/hanlin-integration-release-7d404929/source",
+      "workspace_lock_key": "288acbbea94b2ee2a3e6bd71.workspace.lock",
+      "project": "HanlinAI",
+      "profile": "hanlin-integrated-ios27",
+      "job_key": "e3550f5715301b02eaed04de",
+      "package_key": "d01f5ec1f95b0485c973c839",
+      "derived": "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de",
+      "sources": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de",
+      "packages": "/Users/m1/caches/managed/packages/d01f5ec1f95b0485c973c839",
+      "state": "running",
+      "pid": 52176,
+      "started": "2026-12-06T03:06:15.874224+00:00",
+      "estimate_incremental_bytes": 3221225472,
+      "before_bytes": 9437360128,
+      "ephemeral": false,
+      "child_pid": 52202
+    }
+  ],
+  "time": "2026-12-06T03:07:54.249069+00:00"
+}

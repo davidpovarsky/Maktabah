@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Scripts/CI/hq-stage2-focused-apple.py", line 1360, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Scripts/CI/hq-stage2-focused-apple.py", line 1245, in main
+    if args.local_engine_artifacts else preflight(config), indent=2))
+                                        ^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Scripts/CI/hq-stage2-focused-apple.py", line 283, in preflight
+    result["zayit_framework"] = zayit_build_plan(config)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Scripts/CI/hq-stage2-focused-apple.py", line 230, in zayit_build_plan
+    require(not compiled, "Changed Zayit production source requires a matching rebuilt framework")
+  File "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Scripts/CI/hq-stage2-focused-apple.py", line 47, in require
+    raise RuntimeError(message)
+RuntimeError: Changed Zayit production source requires a matching rebuilt framework

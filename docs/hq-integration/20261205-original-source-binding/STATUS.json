@@ -1,0 +1,53 @@
+{
+  "app_acceptance": false,
+  "consumer_implementation_source": "d655ee33be6c8826934660ae40daf844851f3c4a",
+  "environment": {
+    "GIT_ATTR_NOSYSTEM": "1",
+    "consumer_tests": "/opt/homebrew/bin/python3.12",
+    "original_preparer": "/usr/bin/python3",
+    "source_and_git_host": "Scaleway Mac1"
+  },
+  "existing_consumer_controls": {
+    "baseline_reproduced": true,
+    "errors": [
+      "HQ pending graph fixture now reads bound e09 contract then refuses pin mismatch",
+      "Runtime pending graph fixture now reads bound e09 contract then refuses profile mismatch"
+    ],
+    "passed": 24,
+    "test_bytes_changed": false
+  },
+  "native_acceptance": false,
+  "new_controls": {
+    "failed": 0,
+    "passed": 22,
+    "source": "4fe965df9d72bf5b0843084a26c47c7b6c2f6833"
+  },
+  "original_metadata_updated": false,
+  "prior_source_checks": {
+    "native_test_paths": 3,
+    "new_original_component_commits": 109,
+    "notebook_tracked_files_verified": 1004,
+    "product_paths": 205,
+    "vendor_changed_leaves": 3,
+    "vendor_preserved_leaves": 215
+  },
+  "product_source": "95c4e64ebbeefd2bf30fc6f3eb607d48cfb35f38",
+  "project_blob": "e3f6d34ee6aa9f4f2a39ef54bf42a3b8fcd27723",
+  "release_acceptance": false,
+  "remaining_blocker": {
+    "observed_exception": "FileNotFoundError",
+    "path": "Vendor/HanlinSDK/.hanlin-sdk/maktabah-application-source.json",
+    "required_transition": "Authentic original selected15/full cohort, generated manifest plus original installation/native receipt, exact SDK commit/tree, new explicit source review and root pin transition; current closed99 review is immutable",
+    "sdk_source": "99cee455f07354153d12e5213e0be68b5bfc37ca",
+    "selected_contract": "source-v1",
+    "selection_completeness": "Current original source-v1 exports14; PBX requires HanlinScriptExtensions, absent from that selection",
+    "stage": "Unchanged original_application_observation/hanlin_application_source regular_bytes",
+    "successor_owner": "sdk_documents and root"
+  },
+  "review_sha256": "26804da29ef3bdd325cdb90e2d0830c0db1e177e15351d52a8a4c6f3f5ab3fa6",
+  "review_source": "4fe965df9d72bf5b0843084a26c47c7b6c2f6833",
+  "schema": "otzaria.original-source-binding-handoff/1",
+  "source_tree": "d5c00bd2d3facc7b89312532aa3298d320dee6b3",
+  "state": "CLOSED_VENDOR_SUCCESSOR_IMPLEMENTED_ORIGINAL_SDK_INSTALLATION_BLOCKED",
+  "vendor_tree": "fa455e014acb93f6ce5b2b5ea52417a77bfa3c29"
+}

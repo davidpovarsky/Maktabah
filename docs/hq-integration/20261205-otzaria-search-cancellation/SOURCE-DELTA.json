@@ -1,0 +1,9 @@
+{
+  "path": "Source/Otzaria/Search/OtzariaSearchEngineBridge.swift",
+  "beforeSHA256": "51ba13a30cf33d7a3c274531a44f2a3eb8098c42614e7ffd5a306e714b805c5e",
+  "afterSHA256": "eeb647f4568672862a1f6c3cd803ce409ca6a9fb4a23e8be2d137d0618a4be03",
+  "old": "    func search(_ request: OtzariaSearchRequest) throws -> OtzariaSearchPage {\n        try callJSON(operation: \"search\", payload: request, c_search)\n    }\n",
+  "new": "    func search(_ request: OtzariaSearchRequest) throws -> OtzariaSearchPage {\n        try Task.checkCancellation()\n        let page: OtzariaSearchPage = try callJSON(operation: \"search\", payload: request, c_search)\n        // Native search is synchronous; do not publish a page cancelled while it ran.\n        try Task.checkCancellation()\n        return page\n    }\n",
+  "sharedCallAndWritesUnchanged": true,
+  "internalNativeInterruptionAdded": false
+}

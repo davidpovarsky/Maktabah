@@ -1,0 +1,16 @@
+{
+  "ok": false,
+  "interpreter": "python3",
+  "sudo": false,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "python3",
+    "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_e224b0ab14f445838ae0091895b431f9/script.py"
+  ],
+  "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_e224b0ab14f445838ae0091895b431f9/script.py\", line 8, in <module>\n    spec=importlib.util.spec_from_file_location('otz_reader_storage','/Users/m1/.local/share/mac-storage/mac_storage.py');m=importlib.util.module_from_spec(spec);sys.modules[spec.name]=m;spec.loader.exec_module(m);m.init()\n  File \"<frozen importlib._bootstrap_external>\", line 850, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 228, in _call_with_frames_removed\n  File \"/Users/m1/.local/share/mac-storage/mac_storage.py\", line 3, in <module>\n    import storage_pressure_v4 as pressure_v4\nModuleNotFoundError: No module named 'storage_pressure_v4'",
+  "duration": 0.73,
+  "returncode": 1,
+  "_notice": "You have 78 unread SentinelX notification(s) (job results and/or announcements). Call notifications_check to read them.",
+  "hub_request_id": "hreq_8084e4ecbacd4bb4"
+}

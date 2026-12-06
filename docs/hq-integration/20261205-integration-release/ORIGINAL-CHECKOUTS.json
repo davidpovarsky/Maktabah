@@ -1,0 +1,33 @@
+{
+  "startedAt": "2026-12-05T18:12:03.231260+00:00",
+  "finishedAt": "2026-12-05T18:12:10.072868+00:00",
+  "command": [
+    "git",
+    "submodule",
+    "update",
+    "--init",
+    "--filter=blob:none",
+    "--",
+    "Vendor/NotebookEditorSDK",
+    "Vendor/SefariaMobile/Upstream"
+  ],
+  "returncode": 0,
+  "freeBefore": 20386242560,
+  "freeAfter": 20095737856,
+  "components": [
+    {
+      "path": "Vendor/NotebookEditorSDK",
+      "source": "7162a75e0c8d5783959aac69b7e049fea2c61165",
+      "tree": "5431998c1ad020232accb2876abb85f509e99679",
+      "origin": "https://github.com/davidpovarsky/notebook-hebrew.git",
+      "trackedFiles": 1004
+    },
+    {
+      "path": "Vendor/SefariaMobile/Upstream",
+      "source": "2fd173a5a3bd32d94a9ba1222e4e32a37f6bd23c",
+      "tree": "e08f29d798466432274c499c6e1acd95f68f3e1a",
+      "origin": "https://github.com/Sefaria/Sefaria-Mobile.git",
+      "trackedFiles": 807
+    }
+  ]
+}

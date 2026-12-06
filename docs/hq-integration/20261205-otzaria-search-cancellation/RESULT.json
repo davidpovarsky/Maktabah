@@ -1,0 +1,54 @@
+{
+  "status": "ORIGINAL_SWIFT_SEARCH_CANCELLATION_REPAIRED",
+  "sourceBase": "cc0ee73f6163735a2be2ccdb22c277a6ba80145f",
+  "startedUTC": "2026-12-05T21:38:49.233982+00:00",
+  "completedUTC": "2026-12-05T21:40:17.173628+00:00",
+  "seconds": 87.93750595801976,
+  "before": {
+    "passed": 4,
+    "total": 7,
+    "sourceSHA256": "51ba13a30cf33d7a3c274531a44f2a3eb8098c42614e7ffd5a306e714b805c5e",
+    "resultSHA256": "17dc3e96f820e73ed17c1f162c499888a4a7e3a4fb24c9a4ca8d533c8d345106"
+  },
+  "after": {
+    "passed": 7,
+    "total": 7,
+    "sourceSHA256": "eeb647f4568672862a1f6c3cd803ce409ca6a9fb4a23e8be2d137d0618a4be03",
+    "resultSHA256": "0e29bd83db1917aed368bd6458f78f69b751889b0cee29d8db38b69967285c9b"
+  },
+  "originalV40Probe": {
+    "passed": 3,
+    "total": 3,
+    "reportSHA256": "f31d2a078e56232487818d543781edf88e7c91a010ff76bb7d34a95f8a605ce4"
+  },
+  "nativeLibrarySHA256": "72e01529ee4a65bdf772baee4d438d7a42ed0591b03d5e77f50eebdcd6623311",
+  "newGateSHA256": "5cbc35039048f4561dd0571a0804f4476aa1d000042b727b6a87468e5fc7ed65",
+  "originalFixtureSHA256": "13d6f15c1d7cb39501c653c09679033b22a458c4a43b2561a7006a2a19ec10d8",
+  "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "developerDirectory": "/Applications/Xcode.app/Contents/Developer",
+  "binaries": {
+    "OtzariaBridgeNativeTests": {
+      "bytes": 79540200,
+      "sha256": "a3686dc703de3db8040bc4945e44af7d0ca7938f0a2bc5d4db0dd4c979352fa3"
+    },
+    "cancellation-before": {
+      "bytes": 79532608,
+      "sha256": "ad1333addce474fe0853a5eb0c0c7a46a574e328f6f3562ddf2a769dc9cae38c"
+    },
+    "cancellation-after": {
+      "bytes": 79532608,
+      "sha256": "73a2a0003439b41d013253700c795d4201789a8d9292fbee07595f473eba34da"
+    }
+  },
+  "full32ChecksRerun": false,
+  "initial32of33FailurePreserved": true,
+  "rustRebuilt": false,
+  "appQualification": false,
+  "nativeInterruptionClaimed": false,
+  "postNativeTimingMeasured": false,
+  "freeBytes": 57037828096,
+  "retainedFixturePaths": [
+    "/var/folders/1f/wqsrnvhj13bgqwn0l2m11lcr0000gn/T/otzaria-occurrence-swift-906D61F2-188C-4759-BAAC-BE5EF27E4E7B",
+    "/var/folders/1f/wqsrnvhj13bgqwn0l2m11lcr0000gn/T/otzaria-occurrence-swift-D9620953-4F34-48B8-AA19-289826C7B724"
+  ]
+}

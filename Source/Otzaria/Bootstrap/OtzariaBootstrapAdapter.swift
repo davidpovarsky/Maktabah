@@ -8,6 +8,9 @@ enum OtzariaBootstrapAdapter {
     static func restoreForAppLaunch() async throws -> Bool {
         // A second scene must not recover/finalize another scene's live commit.
         if installationInProgress { return OtzariaMaktabahBridge.shared.isEnabled }
+        // Keep the original owner through detached recovery and activation.
+        installationInProgress = true
+        defer { installationInProgress = false }
         let storage = try OtzariaDatabaseStorage()
         let installer = OtzariaDatabaseInstaller()
         // Ambiguous interrupted promotion may require a full SQLite scan. Keep

@@ -1,0 +1,103 @@
+[
+  {
+    "path": "Source/Core/Collections/Array+Chunked.swift",
+    "classification": "INHERITED_EXTRACTION_OF_ORIGINAL_UPSTREAM_HELPERS",
+    "introductionCommit": "657fa4b701243d0a92de552622fc18b286eb0fe0",
+    "introductionParent": "724d1f939dfc7749b0bafe4d50b79a6e8e0319ad",
+    "unchangedSinceIntroduction": true,
+    "unchangedSincePreviousSource": true,
+    "originalSourcePath": "Source/Core/Configuration/ReusableFunc.swift",
+    "originalParentBlobEqualsMaintainedUpstream": true,
+    "maintainedUpstream": "4203de5fd77beb119e5826e039be1a61325f7be0",
+    "verbatimChecks": [
+      {
+        "declaration": "extension Array {",
+        "verbatimBlockSHA256": "20ae7b0947e2ad05022df660f5321c0307124e489ba61f42527b0aaf63ca1e43"
+      }
+    ],
+    "scope": "Original helper bodies moved into shared source files; new file paths are not files copied whole from maintained upstream"
+  },
+  {
+    "path": "Source/Core/Configuration/ReusableFunc+Alerts.swift",
+    "classification": "INHERITED_EXTRACTION_OF_ORIGINAL_UPSTREAM_HELPERS",
+    "introductionCommit": "657fa4b701243d0a92de552622fc18b286eb0fe0",
+    "introductionParent": "724d1f939dfc7749b0bafe4d50b79a6e8e0319ad",
+    "unchangedSinceIntroduction": true,
+    "unchangedSincePreviousSource": true,
+    "originalSourcePath": "Source/Core/Configuration/ReusableFunc.swift",
+    "originalParentBlobEqualsMaintainedUpstream": true,
+    "maintainedUpstream": "4203de5fd77beb119e5826e039be1a61325f7be0",
+    "verbatimChecks": [
+      {
+        "declaration": "nonisolated static func showAlert(title: String, message: String, style: NSAlert.Style = .warning)",
+        "verbatimBlockSHA256": "b846fd53b52818d37e00037623454401e6199a4c198a2f197ca57fc35c83e331"
+      },
+      {
+        "declaration": "nonisolated static func showAlert(title: String, message: String)",
+        "verbatimBlockSHA256": "63dbb7a9569851739bfe19ae8629770ad129c87fefd2ae9cd28a47e5136f54f9"
+      },
+      {
+        "declaration": "static func getTopViewController()",
+        "verbatimBlockSHA256": "b21a7b5b8869f08eed34d95d4dd7c475168ce98cbc537286139f2f741c817c03"
+      }
+    ],
+    "scope": "Original helper bodies moved into shared source files; new file paths are not files copied whole from maintained upstream"
+  },
+  {
+    "path": "Source/Core/TextProcessing/String+ArabicDigits.swift",
+    "classification": "INHERITED_EXTRACTION_OF_ORIGINAL_UPSTREAM_HELPERS",
+    "introductionCommit": "657fa4b701243d0a92de552622fc18b286eb0fe0",
+    "introductionParent": "724d1f939dfc7749b0bafe4d50b79a6e8e0319ad",
+    "unchangedSinceIntroduction": true,
+    "unchangedSincePreviousSource": true,
+    "originalSourcePath": "Source/Core/TextProcessing/String+Arabic.swift",
+    "originalParentBlobEqualsMaintainedUpstream": true,
+    "maintainedUpstream": "4203de5fd77beb119e5826e039be1a61325f7be0",
+    "verbatimChecks": [
+      {
+        "declaration": "func convertToArabicDigits(isMultilingual: Bool = false)",
+        "verbatimBlockSHA256": "a97f7f3007be0bc3bdede2c0ca9f162d01f43c5567def022b5b6ae2c8b7c225d"
+      },
+      {
+        "declaration": "private func convertToArabicDigitsDirect()",
+        "verbatimBlockSHA256": "6d0a36e171bda92c7cc4a2754b0444db234a9936253f997964a37d1126923291"
+      },
+      {
+        "declaration": "private func convertToArabicDigitsMultilingual()",
+        "verbatimBlockSHA256": "57315445a9661ea97ca4f9a8007bd2db9a3e096d07b7fffd36f2d9948e1603dc"
+      },
+      {
+        "declaration": "func toArabicDigit()",
+        "verbatimBlockSHA256": "ea9b00798717b230b610c5235c6956737fda09b96cf1960dd927e34d5df953f5"
+      },
+      {
+        "declaration": "private static let arabicDigits",
+        "verbatimLineSHA256": "f15e9559fb9b5583e53f56cb9e7d12fcb07bed29b76408e45b925b918cee792e"
+      }
+    ],
+    "scope": "Original helper bodies moved into shared source files; new file paths are not files copied whole from maintained upstream"
+  },
+  {
+    "path": "Source/Core/TextProcessing/SourceTextIdentity.swift",
+    "classification": "EXTRACTION_OF_EXISTING_ORIGINAL_COMPONENT_SOURCE_IDENTITY",
+    "introductionCommit": "338b328a06f2caaa0b36c40ee88d305523bf634e",
+    "introductionParent": "39b4a1f033fa41127fb84cc8aea9e8ebbd016433",
+    "unchangedSinceIntroduction": true,
+    "previousSourceAbsent": true,
+    "originalSourcePath": "Source/Core/TextProcessing/StringExt.swift",
+    "verbatimEnumSHA256": "a5f25df90b3dc6cd6daab933f9b2a8f387dd0586af339ee1d449030c76a12cc2",
+    "reviewedComponent": {
+      "commit": "338b328a06f2caaa0b36c40ee88d305523bf634e",
+      "component": "integration_release_20261205_338b328a06f2",
+      "matches_original_component": true,
+      "patch": {
+        "bytes": 1454,
+        "sha256": "8048e6c421c34ecaa25c18ed56d39182411be9cbb8e6105c8cf004d5836c5b5d"
+      },
+      "path": "Source/Core/TextProcessing/SourceTextIdentity.swift",
+      "subject": "Share original source identity through one pure file across native targets"
+    },
+    "maintainedUpstreamFileAbsent": true,
+    "scope": "Original existing exact-byte identity enum moved from StringExt into one pure shared file for native targets; no duplicate identity implementation created"
+  }
+]

@@ -89,20 +89,21 @@ final class LibraryDataManager: Sendable {
             let newTask = Task { [self] in
                 do {
                     if let generic = try await MaktabahBackendAdapter.loadLibraryIfNeeded() {
-                        let contextIsCurrent = await MainActor.run {
-                            BackendCoordinator.shared.activeBackendID == requestedBackend
-                                && BackendCoordinator.shared.generation == requestedBackendGeneration
-                        }
-                        state.withLock { s in
-                            guard contextIsCurrent, s.loadGeneration == loadGeneration else { return }
-                            s.allRootCategories = generic.roots
-                            s.categoryMap = Self.categoryMapPreservingFirstOccurrence(generic.roots)
-                            s.booksById = generic.books
-                            s.archives = [:]
-                            s.archivesBuiltFromFullData = true
-                            s.isDataLoaded = true
-                            s.loadedBackendID = requestedBackend
-                            s.loadedBackendGeneration = requestedBackendGeneration
+                        await MainActor.run {
+                            guard !Task.isCancelled,
+                                  BackendCoordinator.shared.activeBackendID == requestedBackend,
+                                  BackendCoordinator.shared.generation == requestedBackendGeneration else { return }
+                            state.withLock { s in
+                                guard s.loadGeneration == loadGeneration else { return }
+                                s.allRootCategories = generic.roots
+                                s.categoryMap = Self.categoryMapPreservingFirstOccurrence(generic.roots)
+                                s.booksById = generic.books
+                                s.archives = [:]
+                                s.archivesBuiltFromFullData = true
+                                s.isDataLoaded = true
+                                s.loadedBackendID = requestedBackend
+                                s.loadedBackendGeneration = requestedBackendGeneration
+                            }
                         }
                         state.withLock { s in
                             if s.loadGeneration == loadGeneration {
@@ -113,14 +114,24 @@ final class LibraryDataManager: Sendable {
                         }
                         return
                     }
-                    await performDataLoad()
-                    state.withLock { s in
-                        guard s.loadGeneration == loadGeneration else { return }
-                        s.loadedBackendID = requestedBackend
-                        s.loadedBackendGeneration = requestedBackendGeneration
-                        s.loadingTask = nil
-                        s.loadingBackendID = nil
-                        s.loadingBackendGeneration = nil
+                    await performDataLoad(
+                        loadGeneration: loadGeneration, requestedBackend: requestedBackend,
+                        requestedBackendGeneration: requestedBackendGeneration
+                    )
+                    await MainActor.run {
+                        state.withLock { s in
+                            guard s.loadGeneration == loadGeneration else { return }
+                            if nativeLoadSourceIsCurrent(
+                                requestedBackend: requestedBackend,
+                                requestedBackendGeneration: requestedBackendGeneration
+                            ) {
+                                s.loadedBackendID = requestedBackend
+                                s.loadedBackendGeneration = requestedBackendGeneration
+                            }
+                            s.loadingTask = nil
+                            s.loadingBackendID = nil
+                            s.loadingBackendGeneration = nil
+                        }
                     }
                 } catch {
                     Logger.library.error("Error loading library: \(error.localizedDescription, privacy: .public)")
@@ -181,20 +192,45 @@ final class LibraryDataManager: Sendable {
         )
     }
 
-    private nonisolated func performDataLoad() async {
+    private nonisolated func performDataLoad(
+        loadGeneration: UInt64,
+        requestedBackend: BackendID,
+        requestedBackendGeneration: UInt64
+    ) async {
         do {
             let results = try await fetchDatabaseCategoriesAndBooks()
-            state.withLock { state in
-                state.allRootCategories = results.rootCategories
-                state.categoryMap = results.categoryMap
-                state.booksById = results.booksById
+            let published = await MainActor.run {
+                guard nativeLoadSourceIsCurrent(
+                    requestedBackend: requestedBackend,
+                    requestedBackendGeneration: requestedBackendGeneration
+                ) else { return false }
+                return state.withLock { state in
+                    guard state.loadGeneration == loadGeneration else { return false }
+                    state.allRootCategories = results.rootCategories
+                    state.categoryMap = results.categoryMap
+                    state.booksById = results.booksById
+                    return true
+                }
             }
+            guard published else { return }
 
-            await applyBundleDownloadMetadataIfNeeded()
+            await applyBundleDownloadMetadataIfNeeded(
+                loadGeneration: loadGeneration, requestedBackend: requestedBackend,
+                requestedBackendGeneration: requestedBackendGeneration
+            )
 
-            state.withLock { state in
-                state.isDataLoaded = true
+            let completed = await MainActor.run {
+                guard nativeLoadSourceIsCurrent(
+                    requestedBackend: requestedBackend,
+                    requestedBackendGeneration: requestedBackendGeneration
+                ) else { return false }
+                return state.withLock { state in
+                    guard state.loadGeneration == loadGeneration else { return false }
+                    state.isDataLoaded = true
+                    return true
+                }
             }
+            guard completed else { return }
 
             Task.detached(priority: .background) {
                 IntegrationCache.shared.buildAllIfNeeded()
@@ -202,6 +238,16 @@ final class LibraryDataManager: Sendable {
         } catch {
             Logger.library.error("Error loading data: \(error.localizedDescription, privacy: .public)")
         }
+    }
+
+    @MainActor
+    private func nativeLoadSourceIsCurrent(
+        requestedBackend: BackendID,
+        requestedBackendGeneration: UInt64
+    ) -> Bool {
+        !Task.isCancelled
+            && BackendCoordinator.shared.activeBackendID == requestedBackend
+            && BackendCoordinator.shared.generation == requestedBackendGeneration
     }
 
     // MARK: - Helpers for loading data
@@ -247,7 +293,11 @@ final class LibraryDataManager: Sendable {
         return localBooksById
     }
 
-    private func applyBundleDownloadMetadataIfNeeded() async {
+    private func applyBundleDownloadMetadataIfNeeded(
+        loadGeneration: UInt64,
+        requestedBackend: BackendID,
+        requestedBackendGeneration: UInt64
+    ) async {
         guard AppConfig.isUsingBundleMode,
               let indexURL = AppConfig.bookIndexURL else { return }
 
@@ -257,11 +307,18 @@ final class LibraryDataManager: Sendable {
                 urlSession: URLSession.shared
             )
 
-            state.withLock { state in
-                for (bookId, entry) in entries {
-                    guard let book = state.booksById[bookId] else { continue }
-                    book.downloadFilename = entry.filename
-                    book.compressedDownloadSize = entry.sizeZst
+            await MainActor.run {
+                guard nativeLoadSourceIsCurrent(
+                    requestedBackend: requestedBackend,
+                    requestedBackendGeneration: requestedBackendGeneration
+                ) else { return }
+                state.withLock { state in
+                    guard state.loadGeneration == loadGeneration else { return }
+                    for (bookId, entry) in entries {
+                        guard let book = state.booksById[bookId] else { continue }
+                        book.downloadFilename = entry.filename
+                        book.compressedDownloadSize = entry.sizeZst
+                    }
                 }
             }
         } catch {

@@ -1,0 +1,63 @@
+{
+  "observedAt": "2026-12-05 19:04:56 UTC",
+  "sourceBeforeCheckpoint": "db15c1f7aee730664e99bfee75669ab939cc0648",
+  "productFreeze": "95c4e64ebbeefd2bf30fc6f3eb607d48cfb35f38",
+  "state": "COMPONENT_ACCEPTANCE_APP_RELEASE_PENDING",
+  "nativeComponents": {
+    "libraryV40": "PASS",
+    "zayitProduction26": "PASS",
+    "zayitThreeHebrewQueryFilterPairs": "PASS",
+    "sqliteValues17": "PASS",
+    "originalHanlinStop5": "PASS",
+    "currentStrictProvider1": "PASS",
+    "otzariaOccurrence22": "PASS",
+    "otzariaProductionV40": "NOT_RUN_CAPACITY_QUEUED",
+    "originalReader322AndSetup11": "REUSED_ONLY_AFTER_ALL_32_INPUTS_MATCHED",
+    "originalSefaria10Methods25Invocations": "REUSED_ONLY_AFTER_ALL_28_INPUTS_MATCHED"
+  },
+  "sdk": {
+    "source": "306d1970e77b19778716bca3b2c06ac1f368d6f9",
+    "preparedArtifact": 15812850452,
+    "preparedCatalog": "76e3621b8e15bb50a9c4266306a374b8d0fd536dabd848f6773486ebbc95ce02",
+    "native20": "ZIP_SLICE_APPLE_SIGNATURE_VERIFIED_NOT_PUBLISHED",
+    "native25": "NOT_RUN",
+    "latestBuildForTesting": "FAILED_EXIT65",
+    "hostContractsModule": "ACTUALLY_COMPILED_AFTER_ORIGINAL_PBX_REPAIR",
+    "remaining": "Original standalone target source membership/host boundary closure; all failures retained"
+  },
+  "release": {
+    "fullApp": "NOT_BUILT",
+    "archive": "NOT_BUILT",
+    "ipa": "NOT_BUILT",
+    "uploaded": false,
+    "lastConfirmed": {
+      "version": "1.0.0",
+      "build": "11301",
+      "processingState": "VALID"
+    },
+    "requiredNativeRoute": "Original136 UI cases+2 Safari oracles+R5 system/provider gates; explicit Mac provenance implementation in progress"
+  },
+  "ownership": {
+    "appArchiveUpload": "OTZ-INTEGRATION-RELEASE-PRO",
+    "sharedHanlinActiveProducer": "PRESERVED",
+    "boundedPrepared20Publication": "RESERVED_PENDING_ORIGINAL_QUALIFICATION_NO_UPLOAD"
+  },
+  "sourceAuthorization": {
+    "currentTaskAndStandingOwnerAuthorization": "APPLIES_TO_NECESSARY_TASK_CHANGES",
+    "historicalGitHubEd25519Audit": {
+      "status": "FAILED",
+      "validExistingRecords": 44,
+      "staleOrUnsupportedRecords": 76,
+      "protectedPaths": 120
+    },
+    "historicalVerifierPolicyRegistry": "UNCHANGED_NOT_RELABELLED_PASS",
+    "originalMacLocalRoute": "Does not invoke the GitHub-only per-hunk approval wrapper; full current-source provenance and technical acceptance remain required",
+    "currentSourceProvenance": "24 inherited paths and4 protected additions under exact review"
+  },
+  "project": {
+    "direct": 138,
+    "directOpen": 118,
+    "recursive": 216,
+    "recursiveOpen": 190
+  }
+}

@@ -1,0 +1,170 @@
+[
+  {
+    "allocatedBytes": 31039488,
+    "at": "2026-12-06T03:34:32.713840+00:00",
+    "freeAfter": 8548851712,
+    "freeBefore": 8517824512,
+    "freeDelta": 31027200,
+    "path": "/Users/m1/builds/otz-integration-library-catalog-lifetime-82e3b3e5/module-cache"
+  },
+  {
+    "allocatedBytes": 31039488,
+    "at": "2026-12-06T03:34:32.727122+00:00",
+    "freeAfter": 8579829760,
+    "freeBefore": 8548847616,
+    "freeDelta": 30982144,
+    "path": "/Users/m1/builds/otz-integration-library-generic-lifetime-82e3b3e5/module-cache"
+  },
+  {
+    "allocatedBytes": 30629888,
+    "at": "2026-12-06T03:34:32.738648+00:00",
+    "freeAfter": 8610451456,
+    "freeBefore": 8579829760,
+    "freeDelta": 30621696,
+    "path": "/Users/m1/builds/otz-integration-offline-availability-lifetime-82e3b3e5/module-cache"
+  },
+  {
+    "allocatedBytes": 30621696,
+    "at": "2026-12-06T03:34:32.747267+00:00",
+    "freeAfter": 8641077248,
+    "freeBefore": 8610451456,
+    "freeDelta": 30625792,
+    "path": "/Users/m1/builds/otz-integration-search-book-scope-82e3b3e5/module-cache"
+  },
+  {
+    "allocatedBytes": 30625792,
+    "at": "2026-12-06T03:34:32.756649+00:00",
+    "freeAfter": 8671715328,
+    "freeBefore": 8641077248,
+    "freeDelta": 30638080,
+    "path": "/Users/m1/builds/otz-integration-search-start-lifetime-82e3b3e5/module-cache"
+  },
+  {
+    "allocatedBytes": 30625792,
+    "at": "2026-12-06T03:34:32.767112+00:00",
+    "freeAfter": 8702144512,
+    "freeBefore": 8671715328,
+    "freeDelta": 30429184,
+    "path": "/Users/m1/builds/otz-integration-search-cleanup-82e3b3e5/candidate/module-cache"
+  },
+  {
+    "allocatedBytes": 30625792,
+    "at": "2026-12-06T03:34:32.775455+00:00",
+    "freeAfter": 8732635136,
+    "freeBefore": 8702152704,
+    "freeDelta": 30482432,
+    "path": "/Users/m1/builds/otz-integration-search-cleanup-82e3b3e5/baseline02/module-cache"
+  },
+  {
+    "allocatedBytes": 30625792,
+    "at": "2026-12-06T03:34:32.786098+00:00",
+    "freeAfter": 8763191296,
+    "freeBefore": 8732631040,
+    "freeDelta": 30560256,
+    "path": "/Users/m1/builds/otz-integration-search-cleanup-82e3b3e5/baseline/module-cache"
+  },
+  {
+    "allocatedBytes": 30629888,
+    "at": "2026-12-06T03:34:32.794132+00:00",
+    "freeAfter": 8793825280,
+    "freeBefore": 8763191296,
+    "freeDelta": 30633984,
+    "path": "/Users/m1/builds/otz-integration-library-recovery-owner-82e3b3e5/candidate/module-cache"
+  },
+  {
+    "allocatedBytes": 30629888,
+    "at": "2026-12-06T03:34:32.816809+00:00",
+    "freeAfter": 8826531840,
+    "freeBefore": 8793825280,
+    "freeDelta": 32706560,
+    "path": "/Users/m1/builds/otz-integration-library-recovery-owner-82e3b3e5/baseline/module-cache"
+  },
+  {
+    "allocatedBytes": 30633984,
+    "at": "2026-12-06T03:34:32.823758+00:00",
+    "freeAfter": 8857174016,
+    "freeBefore": 8826527744,
+    "freeDelta": 30646272,
+    "path": "/Users/m1/builds/otz-integration-bootstrap-profile-counts-82e3b3e5/candidate/module-cache"
+  },
+  {
+    "allocatedBytes": 30633984,
+    "at": "2026-12-06T03:34:32.829892+00:00",
+    "freeAfter": 8887795712,
+    "freeBefore": 8857174016,
+    "freeDelta": 30621696,
+    "path": "/Users/m1/builds/otz-integration-bootstrap-profile-counts-82e3b3e5/baseline/module-cache"
+  },
+  {
+    "allocatedBytes": 30642176,
+    "at": "2026-12-06T03:34:32.835700+00:00",
+    "freeAfter": 8918433792,
+    "freeBefore": 8887795712,
+    "freeDelta": 30638080,
+    "path": "/Users/m1/builds/otz-integration-bootstrap-profile-counts-82e3b3e5/baseline-foundation/module-cache"
+  },
+  {
+    "allocatedBytes": 31133696,
+    "at": "2026-12-06T03:34:32.845308+00:00",
+    "freeAfter": 8949559296,
+    "freeBefore": 8918433792,
+    "freeDelta": 31125504,
+    "path": "/Users/m1/builds/otz-integration-zayit-cancel-82e3b3e5/candidate01/module-cache"
+  },
+  {
+    "allocatedBytes": 31133696,
+    "at": "2026-12-06T03:34:32.853594+00:00",
+    "freeAfter": 8980664320,
+    "freeBefore": 8949567488,
+    "freeDelta": 31096832,
+    "path": "/Users/m1/builds/otz-integration-zayit-cancel-82e3b3e5/baseline01/module-cache"
+  },
+  {
+    "allocatedBytes": 31133696,
+    "at": "2026-12-06T03:34:32.861407+00:00",
+    "freeAfter": 9011793920,
+    "freeBefore": 8980664320,
+    "freeDelta": 31129600,
+    "path": "/Users/m1/builds/otz-integration-zayit-mutation-82e3b3e5/candidate01/module-cache"
+  },
+  {
+    "allocatedBytes": 31133696,
+    "at": "2026-12-06T03:34:32.867373+00:00",
+    "freeAfter": 9042927616,
+    "freeBefore": 9011789824,
+    "freeDelta": 31137792,
+    "path": "/Users/m1/builds/otz-integration-zayit-mutation-82e3b3e5/baseline01/module-cache"
+  },
+  {
+    "allocatedBytes": 31133696,
+    "at": "2026-12-06T03:34:32.912675+00:00",
+    "freeAfter": 9074339840,
+    "freeBefore": 9042927616,
+    "freeDelta": 31412224,
+    "path": "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/candidate01/module-cache"
+  },
+  {
+    "allocatedBytes": 31133696,
+    "at": "2026-12-06T03:34:32.919427+00:00",
+    "freeAfter": 9105383424,
+    "freeBefore": 9074335744,
+    "freeDelta": 31047680,
+    "path": "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/baseline02/module-cache"
+  },
+  {
+    "allocatedBytes": 31133696,
+    "at": "2026-12-06T03:34:32.925467+00:00",
+    "freeAfter": 9136521216,
+    "freeBefore": 9105391616,
+    "freeDelta": 31129600,
+    "path": "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/baseline03/module-cache"
+  },
+  {
+    "allocatedBytes": 31133696,
+    "at": "2026-12-06T03:34:32.931990+00:00",
+    "freeAfter": 9167630336,
+    "freeBefore": 9136521216,
+    "freeDelta": 31109120,
+    "path": "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/baseline01/module-cache"
+  }
+]

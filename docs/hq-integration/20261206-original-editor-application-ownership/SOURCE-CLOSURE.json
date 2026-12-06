@@ -1,0 +1,43 @@
+{
+  "application_acceptance": false,
+  "base": "590935cb1b42ef2710b1c74f4108d1e691c2ff11",
+  "branch": "otz/integration-editor-application-ownership-82e3b3e5",
+  "changed_existing_execution_inputs": [
+    "Scripts/CI/original_editor_shared_runtime.py"
+  ],
+  "new_execution_inputs": [
+    "Scripts/CI/original_editor_application_ownership.py",
+    "Scripts/CI/local-application-sdk-ownership-review-f34d0ffe.json"
+  ],
+  "product_changes": 0,
+  "sdk_repack": false,
+  "source_files": {
+    "Scripts/CI/fixtures/local-application-ownership-f34/QUALIFICATION.json.gz": {
+      "bytes": 2653996,
+      "sha256": "a3dc83f3d55db485cd180157da07f3d129290a7b9dbedd240fdc24e0a66c1e93"
+    },
+    "Scripts/CI/local-application-sdk-ownership-review-f34d0ffe.json": {
+      "bytes": 4489,
+      "sha256": "7edf829b41c7de98abca9a87bc951927efb121a8dfe41f08f431a8ca542b8266"
+    },
+    "Scripts/CI/original_editor_application_ownership.py": {
+      "bytes": 14317,
+      "sha256": "1d13bb169b600b8cbfc96b6f649c252efc8624ef3fdbe738e5f19bb2d1ecfac8"
+    },
+    "Scripts/CI/original_editor_shared_runtime.py": {
+      "bytes": 31693,
+      "sha256": "2c938cb035fb240bd437396c428194b3d5363e7f04c4b5fbd3d5dde658afc523"
+    },
+    "Scripts/CI/test_original_editor_application_ownership.py": {
+      "bytes": 12243,
+      "sha256": "139756b1e2984a90c11f5d9967bd4ccf702793cb0691c2cc52b08247eed63bb7"
+    }
+  },
+  "unchanged_original_guards": {
+    "Scripts/CI/original_editor_current_hosted_ownership.py": "5618cedec8a74a251bcf1de9ba6f47d479c0c42717eda1a7218ed5988762aec5",
+    "Scripts/CI/original_editor_hanlin_application_source.py": "5f3d98e93ed3378d733cffa0c823c57cf029be8ae3e9a9ed18927e7eb3a9e242",
+    "Scripts/CI/original_editor_local_admission.py": "0782d8ff9aecd1e165f3f5178ec9c01e3bf9d2adff047f3698f893871ff85162",
+    "Scripts/CI/original_editor_production_admission.py": "2942427cbe057e106841a92aa3196e3f399450ee9fb3765e65010b3d5122a0e7",
+    "Scripts/CI/prepare-local-original-editor-input.py": "64a3605391a544911e24f4f57983ac1c5ac386fce5f5027451dedd45f72d3b62"
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "archive_bytes": 274309,
+  "archive_sha256": "de5872d7d76e100dcc738efc8b7fea9a6ce128a44004bc75512ba7d02a84f97e",
+  "entries": [
+    {
+      "bytes": 21644,
+      "path": "raw/baseline01/ExactOriginalCallbacks.swift",
+      "sha256": "e2d28e91c482f41af284a3e8d2e952c92a6a687f0bc59cf62ca25bfa43e30219"
+    },
+    {
+      "bytes": 3260,
+      "path": "raw/baseline01/RESULT.json",
+      "sha256": "35cc3e9a2635b5e0992c1035446e4ff6fe6212382cd7e12a3cae48a85481fbee"
+    },
+    {
+      "bytes": 3653,
+      "path": "raw/baseline01/SOURCE.json",
+      "sha256": "fef13dc1c37d4a221a9ad2986c3ab70d3f57ccb58b4a7670c08fb5b939a39c2c"
+    },
+    {
+      "bytes": 920,
+      "path": "raw/baseline01/compile-command.json",
+      "sha256": "31e8abd33358a7951908a39407dc891cdce2ae29230ad2e6722717b55ea25427"
+    },
+    {
+      "bytes": 0,
+      "path": "raw/baseline01/compile.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "raw/baseline01/compile.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2116,
+      "path": "raw/baseline01/inputs/AnnotationEditorAvailability.swift",
+      "sha256": "5f616953f5fe68b8269c574648e2d3e6e0864174b45f95b1449c0dd3fd120916"
+    },
+    {
+      "bytes": 6307,
+      "path": "raw/baseline01/inputs/AnnotationEditorDraftSwitch.swift",
+      "sha256": "adab32b87db20c45cff311c959c82298bf099d2a0aea4bc58249c4781bc9919b"
+    },
+    {
+      "bytes": 5424,
+      "path": "raw/baseline01/inputs/AnnotationEditorPreferences.swift",
+      "sha256": "85b978b7ee67ca05146df33d4bd0e23c858dad69a66b4ec0b5d2e3c51a6fb062"
+    },
+    {
+      "bytes": 445648,
+      "path": "raw/baseline01/preferred-original-editor-controls",
+      "sha256": "d77ef9dd06e2ee61fb34739e5e554048b57b8e4f313f77ba85a0519c07e1f221"
+    },
+    {
+      "bytes": 0,
+      "path": "raw/baseline01/runtime.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2942,
+      "path": "raw/baseline01/runtime.stdout.json",
+      "sha256": "bfafc2aadbb77beb254a612c8b059b7b420ede8022308562101b2217341d276c"
+    },
+    {
+      "bytes": 22395,
+      "path": "raw/candidate02/ExactOriginalCallbacks.swift",
+      "sha256": "26f992c0d0e1ab99989111f54427537efd2468920c84a554ad697c5f8202944f"
+    },
+    {
+      "bytes": 2820,
+      "path": "raw/candidate02/RESULT.json",
+      "sha256": "e6a1004b694b5c934b0838afda696337b5827ec1a26c47cc022e280e91d59744"
+    },
+    {
+      "bytes": 3654,
+      "path": "raw/candidate02/SOURCE.json",
+      "sha256": "f5b809ae105ab3cefa502dcbc2a429f8b60e4f7e47831f4ca06049b451537025"
+    },
+    {
+      "bytes": 926,
+      "path": "raw/candidate02/compile-command.json",
+      "sha256": "9280798a260f93445d7773c3f12e3f4451de17319ef986be66823a91287298b1"
+    },
+    {
+      "bytes": 0,
+      "path": "raw/candidate02/compile.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "raw/candidate02/compile.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2116,
+      "path": "raw/candidate02/inputs/AnnotationEditorAvailability.swift",
+      "sha256": "5f616953f5fe68b8269c574648e2d3e6e0864174b45f95b1449c0dd3fd120916"
+    },
+    {
+      "bytes": 6307,
+      "path": "raw/candidate02/inputs/AnnotationEditorDraftSwitch.swift",
+      "sha256": "adab32b87db20c45cff311c959c82298bf099d2a0aea4bc58249c4781bc9919b"
+    },
+    {
+      "bytes": 5424,
+      "path": "raw/candidate02/inputs/AnnotationEditorPreferences.swift",
+      "sha256": "85b978b7ee67ca05146df33d4bd0e23c858dad69a66b4ec0b5d2e3c51a6fb062"
+    },
+    {
+      "bytes": 445760,
+      "path": "raw/candidate02/preferred-original-editor-controls",
+      "sha256": "5e5cb64107314a12c2b7107cecac05425dba1dce854c5e4cb7493f6144f609b1"
+    },
+    {
+      "bytes": 0,
+      "path": "raw/candidate02/runtime.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2556,
+      "path": "raw/candidate02/runtime.stdout.json",
+      "sha256": "48a1fdd0ddeba37b526ae26b1f9fa36dcaefac3f40dbe2f4353fe7206c4c7dd8"
+    },
+    {
+      "bytes": 2342,
+      "path": "baseline01-supervisor/ADMISSION.json",
+      "sha256": "0c1dfffeb203143576659d94622e363456ff6260cb9f0019404adf4bd6a1aca2"
+    },
+    {
+      "bytes": 873,
+      "path": "baseline01-supervisor/STATUS.json",
+      "sha256": "f20d1b8bf6a9879f64f55116570804eda604af04583b84c8695502c8312d31ec"
+    },
+    {
+      "bytes": 579,
+      "path": "baseline01-supervisor/command.json",
+      "sha256": "94670d2003ad330bbb135e58f6f2a607ec57fa98c0c739e079885ab88083d1c0"
+    },
+    {
+      "bytes": 0,
+      "path": "baseline01-supervisor/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2448,
+      "path": "baseline01-supervisor/stdout.log",
+      "sha256": "5b3927bef4de6d8a8bf96693da5b1b66fe2fd0f1100530af8bb39b68f18824e6"
+    },
+    {
+      "bytes": 2343,
+      "path": "candidate01-supervisor/ADMISSION.json",
+      "sha256": "0a62f09e618078511d4b59bb348ba454fdac9c87be6ab746bf35210d241eff7e"
+    },
+    {
+      "bytes": 737,
+      "path": "candidate02-supervisor/ADMISSION.json",
+      "sha256": "6ae1d766af6b49972ef0a1823344e81ae1a289388166660d310ea0e3a8a38de3"
+    },
+    {
+      "bytes": 3079,
+      "path": "candidate02-supervisor/PRODUCT-INVERSE.json",
+      "sha256": "5184d00a996bf2af96cb2975e33c58ee46af896ea3d6301023918b02559b7bc1"
+    },
+    {
+      "bytes": 874,
+      "path": "candidate02-supervisor/STATUS.json",
+      "sha256": "8f899f9786e228e6d8414eedb7b4ec19639c3b3201db53472cc0535b5c787fae"
+    },
+    {
+      "bytes": 580,
+      "path": "candidate02-supervisor/command.json",
+      "sha256": "0b78636eb3f1d9685e7cba5fab8fd97df0ffeed1eed9d197f15e8ee21cc0ea63"
+    },
+    {
+      "bytes": 0,
+      "path": "candidate02-supervisor/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2118,
+      "path": "candidate02-supervisor/stdout.log",
+      "sha256": "fe54c22108331e0cb5fbadd37a1f2ee1e03f052e19af60328727485b3b52433b"
+    }
+  ],
+  "excluded": "regenerable module-cache directories only; all executable/source/log/receipt files retained",
+  "physical_root": "/Users/m1/builds/otz-integration-preferred-first-draft-82e3b3e5"
+}

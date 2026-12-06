@@ -1,0 +1,154 @@
+{
+  "at": "2026-12-05T22:59:32.822688+00:00",
+  "host": "Mac2",
+  "operations": "O_EXCL original markers only; no source/artifact mutation, heavy hash, cleanup or service action",
+  "results": [
+    {
+      "path": "/Users/m1/validation/otz-final01-corpus-v40-20261203",
+      "beforePinned": false,
+      "afterPinned": true,
+      "markers": [
+        {
+          "path": "/Users/m1/validation/otz-final01-corpus-v40-20261203/.storage-pin",
+          "state": "CREATED_EXCLUSIVE",
+          "bytes": 995,
+          "sha256": "cb82e98fd1c3d3ed8b4a15e470376437973d67f6974cf7201a851f02d63d7c62",
+          "mtime_ns": 1796511572816524800
+        },
+        {
+          "path": "/Users/m1/validation/otz-final01-corpus-v40-20261203/.fleet-preserve",
+          "state": "CREATED_EXCLUSIVE",
+          "bytes": 995,
+          "sha256": "cb82e98fd1c3d3ed8b4a15e470376437973d67f6974cf7201a851f02d63d7c62",
+          "mtime_ns": 1796511572816695600
+        }
+      ]
+    },
+    {
+      "path": "/Users/m1/validation/otz-final01-library-integration-82e3b3e5",
+      "beforePinned": false,
+      "afterPinned": true,
+      "markers": [
+        {
+          "path": "/Users/m1/validation/otz-final01-library-integration-82e3b3e5/.storage-pin",
+          "state": "CREATED_EXCLUSIVE",
+          "bytes": 960,
+          "sha256": "a98f2b092e3f6a30669ff2c659f14132c5d5af4bfeb3ce882e1c9333681a369d",
+          "mtime_ns": 1796511572817581800
+        },
+        {
+          "path": "/Users/m1/validation/otz-final01-library-integration-82e3b3e5/.fleet-preserve",
+          "state": "CREATED_EXCLUSIVE",
+          "bytes": 960,
+          "sha256": "a98f2b092e3f6a30669ff2c659f14132c5d5af4bfeb3ce882e1c9333681a369d",
+          "mtime_ns": 1796511572817872400
+        }
+      ]
+    },
+    {
+      "path": "/Users/m1/validation/otz-final01-otzaria-integration-82e3b3e5",
+      "beforePinned": false,
+      "afterPinned": true,
+      "markers": [
+        {
+          "path": "/Users/m1/validation/otz-final01-otzaria-integration-82e3b3e5/.storage-pin",
+          "state": "CREATED_EXCLUSIVE",
+          "bytes": 964,
+          "sha256": "c48f84d248de07dcf2a2af61f9a441ccfe58f776d1ec52fcd553d5a5337203f6",
+          "mtime_ns": 1796511572818641400
+        },
+        {
+          "path": "/Users/m1/validation/otz-final01-otzaria-integration-82e3b3e5/.fleet-preserve",
+          "state": "CREATED_EXCLUSIVE",
+          "bytes": 964,
+          "sha256": "c48f84d248de07dcf2a2af61f9a441ccfe58f776d1ec52fcd553d5a5337203f6",
+          "mtime_ns": 1796511572818780400
+        }
+      ]
+    },
+    {
+      "path": "/Users/m1/validation/otz-final01-search-integration-82e3b3e5",
+      "beforePinned": false,
+      "afterPinned": true,
+      "markers": [
+        {
+          "path": "/Users/m1/validation/otz-final01-search-integration-82e3b3e5/.storage-pin",
+          "state": "CREATED_EXCLUSIVE",
+          "bytes": 982,
+          "sha256": "5e092250f6025530bd4d31dbc4117f87e967b868ebaaf48b4c727a680a03d55c",
+          "mtime_ns": 1796511572819377700
+        },
+        {
+          "path": "/Users/m1/validation/otz-final01-search-integration-82e3b3e5/.fleet-preserve",
+          "state": "CREATED_EXCLUSIVE",
+          "bytes": 982,
+          "sha256": "5e092250f6025530bd4d31dbc4117f87e967b868ebaaf48b4c727a680a03d55c",
+          "mtime_ns": 1796511572819648000
+        }
+      ]
+    },
+    {
+      "path": "/Users/m1/builds/otz-integration-otzaria-production-82e3b3e5",
+      "beforePinned": false,
+      "afterPinned": true,
+      "markers": [
+        {
+          "path": "/Users/m1/builds/otz-integration-otzaria-production-82e3b3e5/.storage-pin",
+          "state": "CREATED_EXCLUSIVE",
+          "bytes": 959,
+          "sha256": "b0c43e0cce468363881f8c793cf35c113dd6f73c357b50e376105c57f469345c",
+          "mtime_ns": 1796511572820353000
+        },
+        {
+          "path": "/Users/m1/builds/otz-integration-otzaria-production-82e3b3e5/.fleet-preserve",
+          "state": "CREATED_EXCLUSIVE",
+          "bytes": 959,
+          "sha256": "b0c43e0cce468363881f8c793cf35c113dd6f73c357b50e376105c57f469345c",
+          "mtime_ns": 1796511572820477000
+        }
+      ]
+    },
+    {
+      "path": "/Users/m1/builds/otz-integration-otzaria-cancellation-82e3b3e5",
+      "beforePinned": false,
+      "afterPinned": true,
+      "markers": [
+        {
+          "path": "/Users/m1/builds/otz-integration-otzaria-cancellation-82e3b3e5/.storage-pin",
+          "state": "CREATED_EXCLUSIVE",
+          "bytes": 947,
+          "sha256": "d6dd7b4fb93042ba2592ee24ca6d8cf9f94e34e5a08f9ab693a0806a348f531f",
+          "mtime_ns": 1796511572821442800
+        },
+        {
+          "path": "/Users/m1/builds/otz-integration-otzaria-cancellation-82e3b3e5/.fleet-preserve",
+          "state": "CREATED_EXCLUSIVE",
+          "bytes": 947,
+          "sha256": "d6dd7b4fb93042ba2592ee24ca6d8cf9f94e34e5a08f9ab693a0806a348f531f",
+          "mtime_ns": 1796511572821565700
+        }
+      ]
+    },
+    {
+      "path": "/Users/m1/builds/otz-integration-bootstrap-profile-counts-82e3b3e5",
+      "beforePinned": false,
+      "afterPinned": true,
+      "markers": [
+        {
+          "path": "/Users/m1/builds/otz-integration-bootstrap-profile-counts-82e3b3e5/.storage-pin",
+          "state": "CREATED_EXCLUSIVE",
+          "bytes": 966,
+          "sha256": "ebe7755091183a0c90d04b022e4f9cba72da8a63dad983aa0054e4a7fce11fc7",
+          "mtime_ns": 1796511572822289700
+        },
+        {
+          "path": "/Users/m1/builds/otz-integration-bootstrap-profile-counts-82e3b3e5/.fleet-preserve",
+          "state": "CREATED_EXCLUSIVE",
+          "bytes": 966,
+          "sha256": "ebe7755091183a0c90d04b022e4f9cba72da8a63dad983aa0054e4a7fce11fc7",
+          "mtime_ns": 1796511572822461400
+        }
+      ]
+    }
+  ]
+}

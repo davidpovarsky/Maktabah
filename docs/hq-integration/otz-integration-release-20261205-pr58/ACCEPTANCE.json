@@ -1,0 +1,84 @@
+{
+  "observed_at": "2026-12-05T17:14:21.996834+00:00",
+  "status": "PASS_ACTUAL_ORIGINAL_TURN_STOP",
+  "exit_code": 0,
+  "source_sha": "23be8fa109855b2c65bdd5ac48f3f6752a284b95",
+  "sdk_sha": "3aeb0fd6fbe13fe101665626a38efb8191318c16",
+  "command": [
+    "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+    "test",
+    "--scratch-path",
+    "/Users/m1/builds/otz-integration-sdk-82e3b3e5/swiftpm-green01",
+    "-j",
+    "1",
+    "-Xswiftc",
+    "-strict-concurrency=complete",
+    "--disable-automatic-resolution",
+    "--filter",
+    "OtzariaHanlinTurnStopTests"
+  ],
+  "passed": [
+    "testExplicitCloseDuringStopStillInvalidatesTheOriginalSession",
+    "testStopJoinsOneOriginalWorkerAndRejectsEarlyNextTurn",
+    "testStopPreservesUUIDAndRejectsLateOldStream",
+    "testStopRetainsAdmissionUntilTheOriginalHostJoinFinishes",
+    "testUncertainOriginalReceiptRetainsTheFailedStop"
+  ],
+  "expected": [
+    "testExplicitCloseDuringStopStillInvalidatesTheOriginalSession",
+    "testStopJoinsOneOriginalWorkerAndRejectsEarlyNextTurn",
+    "testStopPreservesUUIDAndRejectsLateOldStream",
+    "testStopRetainsAdmissionUntilTheOriginalHostJoinFinishes",
+    "testUncertainOriginalReceiptRetainsTheFailedStop"
+  ],
+  "selections": [
+    "OtzariaHanlinTurnStopTests"
+  ],
+  "warnings": 2901,
+  "swift_process_exit_code": 0,
+  "test_verification": {
+    "suites": [
+      {
+        "suite": "OtzariaHanlinTurnStopTests",
+        "selection": "OtzariaHanlinTurnStopTests",
+        "expected": [
+          "testStopPreservesUUIDAndRejectsLateOldStream",
+          "testStopJoinsOneOriginalWorkerAndRejectsEarlyNextTurn",
+          "testStopRetainsAdmissionUntilTheOriginalHostJoinFinishes",
+          "testExplicitCloseDuringStopStillInvalidatesTheOriginalSession",
+          "testUncertainOriginalReceiptRetainsTheFailedStop"
+        ],
+        "passed": [
+          "testStopPreservesUUIDAndRejectsLateOldStream",
+          "testStopJoinsOneOriginalWorkerAndRejectsEarlyNextTurn",
+          "testStopRetainsAdmissionUntilTheOriginalHostJoinFinishes",
+          "testExplicitCloseDuringStopStillInvalidatesTheOriginalSession",
+          "testUncertainOriginalReceiptRetainsTheFailedStop"
+        ],
+        "failed": [],
+        "missing": [],
+        "status": "EXECUTED_PASS"
+      }
+    ],
+    "status": "EXECUTED_PASS"
+  },
+  "xctest_verifier_sha256": "6a955fea0df8bb0b98ec140dc09c209608497dee7a6d83a5cfacd74bfb8298b7",
+  "swift_log_sha256": "85101e3811120faa856de02f64c8844a3a06a2c51f46d7ad4d2641bbfcce1789",
+  "native_ui_executed": 0,
+  "physical_protection_verified": false,
+  "provider_executed": true,
+  "provider_scope": "Original SDK test provider fixtures only; no network/model service",
+  "original_source_unchanged": true,
+  "legacy_stop_control": null,
+  "boundary": "Complete downstream reusable Stop declaration with full unchanged original AgentSDK/Platform packages and original provider/host/store fixtures. Actual cancellation, native-worker test barrier and canonical receipt behavior only. Legacy RED executes the exact prior consumer cancellation action, not the whole iOS owner. No UIKit, UI navigation, remote provider, unified SDK ABI or full-app typecheck proof.",
+  "input_row_count": 709,
+  "original_sdk_input_count": 705,
+  "complete_result": {
+    "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/evidence/green03/RESULT.json",
+    "sha256": "e00456bed7a1d3a7c1ab0dfdfbd9bf1d0a8e713bc3d5d55932ea5d06a78fc2d9"
+  },
+  "complete_inputs": {
+    "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/evidence/green03/inputs.json",
+    "sha256": "6cdc2c9a9bc0dcc03dd663d31be3f043b02126124540c4fbc8a542f6311e1a96"
+  }
+}

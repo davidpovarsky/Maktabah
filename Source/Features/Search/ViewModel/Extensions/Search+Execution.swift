@@ -117,18 +117,35 @@ extension SearchViewModel {
     }
 
     func startSearch() async {
+        guard !Task.isCancelled else { return }
         if query.isEmpty { return }
 
+        // Actor prechecks may return after stopSearch or a source replacement.
+        // That retired starter must not acquire a new search generation.
+        let startGeneration = backendSearchGeneration
+        let startBackend = BackendCoordinator.shared.activeBackendID
+        let startBackendGeneration = BackendCoordinator.shared.generation
+        func isCurrentStart() -> Bool {
+            !Task.isCancelled
+                && backendSearchGeneration == startGeneration
+                && BackendCoordinator.shared.activeBackendID == startBackend
+                && BackendCoordinator.shared.generation == startBackendGeneration
+        }
+
         let enginePaused = await searchEngine.currentlyPaused()
+        guard isCurrentStart() else { return }
         if enginePaused || isPaused {
             await searchEngine.resume()
+            guard isCurrentStart() else { return }
             isPaused = false
             return
         }
 
         let engineRunning = await searchEngine.isRunning()
+        guard isCurrentStart() else { return }
         if engineRunning || isSearching {
             await searchEngine.pause()
+            guard isCurrentStart() else { return }
             isPaused = true
             return
         }

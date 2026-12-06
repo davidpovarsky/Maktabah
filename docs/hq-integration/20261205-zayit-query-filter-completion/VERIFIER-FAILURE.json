@@ -1,0 +1,11 @@
+{
+  "status": "VERIFIER_FAILED",
+  "nativeReportStatus": "ORIGINAL_V40_QUERY_FILTER_COMPLETION_PASS",
+  "nativeExitCode": null,
+  "error": "sqlite3.OperationalError: no such column: b.filePath",
+  "cause": "Wrapper SQL assumed optional book.filePath instead of using the original helper schema projection",
+  "nativeReportSHA256": "d6cea8ed3000743ea106f870b25e3776c8d1b369e24d81f6bc3bb23d17228b59",
+  "nativeLogSHA256": "3481d581fb28339eaf5179b02599855ed480ae4d7de6f89ceebaaee4fd144cd0",
+  "executionToolJob": "script_job_bb812459cf494959b14c216443278b52",
+  "correction": "Use original PRAGMA-selected stable-key/reference projections; preserve attempt01; rerun only four calls to retain full terminal receipt"
+}

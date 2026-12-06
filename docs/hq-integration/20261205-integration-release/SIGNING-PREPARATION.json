@@ -1,0 +1,33 @@
+{
+  "archiveProduced": false,
+  "createdAt": "2026-12-05T18:02:17.245588+00:00",
+  "extensions": 4,
+  "identity": {
+    "keychain": "/Users/m1/Library/Keychains/apple-signing.keychain-db",
+    "notAfter": "Sep  7 07:25:00 2027 GMT",
+    "serial": "45A1A073D2122E727826B624D069DD06",
+    "sha1": "644940FCF25D1730DBD1BF7596AEBA7229E2B8FD",
+    "subject": "C=IL,O=David Povarsky,OU=NA6HPWARQ2,CN=Apple Distribution: David Povarsky (NA6HPWARQ2),UID=NA6HPWARQ2"
+  },
+  "mainProfile": {
+    "applicationIdentifier": "NA6HPWARQ2.com.davidpovarsky.chavrusatext",
+    "certificateSHA1": "644940FCF25D1730DBD1BF7596AEBA7229E2B8FD",
+    "disposition": "reused-installed",
+    "expirationDate": "2027-09-07T07:25:00+00:00",
+    "groups": [
+      "group.com.davidpovarsky.chavrusatext",
+      "group.com.davidpovarsky.itorah",
+      "group.com.itorah.shared"
+    ],
+    "name": "ChavrusaText App Store Associated Domains 20261126",
+    "sourcePath": "/Users/m1/Library/Developer/Xcode/UserData/Provisioning Profiles/4e665d33-3317-4924-85d5-7e786f6bbd07.mobileprovision",
+    "sourceSHA256": "ae8b531d912908973ba8212adf8e0dfad4c5c88c320fe4c9ae59804ffe2b2b7b",
+    "team": "NA6HPWARQ2",
+    "uuid": "4e665d33-3317-4924-85d5-7e786f6bbd07"
+  },
+  "method": "unchanged original existing_ios_signing + system_signing_policy functions on actual installed profiles",
+  "profilesCreated": false,
+  "signedAppAcceptance": false,
+  "source": "363ecb9ac960140fb756f760d9350a6e9ef33d77",
+  "status": "PROFILE_AND_EXPORT_PREPARATION_PASS"
+}

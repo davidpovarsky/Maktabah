@@ -1,0 +1,414 @@
+{
+  "scope": "Native original search lifetime boundary regression; no engine, database, app or UI acceptance.",
+  "sourceHEAD": "6be5c87f502a281db208c244492b1310fe5772a4",
+  "baseline": "6be5c87f502a281db208c244492b1310fe5772a4",
+  "compileExit": 0,
+  "controllerSHA256": "410cccf80635ab1f04436d8b033c68bf98ca95c86c88cec9cff885f02620665f",
+  "executionSHA256": "a7d1b977d226fcc776e5bc01d0187d3b30a69eef997841245f56d7298aa439df",
+  "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "PASS": 14,
+  "FAIL": 0,
+  "SKIP": 0,
+  "NOT_RUN": 0,
+  "runExit": 0,
+  "binarySHA256": "dce79e834ec97faee06ed0d9f4bdb7c5155a57c2295b1928e85084bdeee37e3a",
+  "runtime": {
+    "cases": [
+      {
+        "case": "current_legacy_success",
+        "engine": {
+          "calls": {
+            "currentlyPaused": 1,
+            "isRunning": 1
+          },
+          "enteredHold": false,
+          "pendingHold": false,
+          "stops": 1
+        },
+        "expectedQueries": [
+          "current"
+        ],
+        "failures": [],
+        "generationAfter": 2,
+        "generationAtRetirement": "not-retired",
+        "isPaused": false,
+        "isSearching": false,
+        "ledgerCommitted": true,
+        "originalBackendObserverDelivered": false,
+        "providerCalls": [
+          {
+            "backend": "sefaria",
+            "request": {
+              "filters": [],
+              "limit": 100,
+              "offset": 0,
+              "options": {
+                "matchMode": "exact",
+                "reverseSort": false,
+                "searchMode": "phrase",
+                "sortOrder": "relevance",
+                "wordDistance": 0
+              },
+              "query": "current",
+              "scopeWorkKeys": []
+            },
+            "wasCancelled": false
+          }
+        ],
+        "results": [
+          "current"
+        ],
+        "status": "PASS"
+      },
+      {
+        "case": "current_embedded_success",
+        "engine": {
+          "calls": {
+            "currentlyPaused": 1,
+            "isRunning": 1
+          },
+          "enteredHold": false,
+          "pendingHold": false,
+          "stops": 1
+        },
+        "expectedQueries": [
+          "current"
+        ],
+        "failures": [],
+        "generationAfter": 2,
+        "generationAtRetirement": "not-retired",
+        "isPaused": false,
+        "isSearching": false,
+        "ledgerCommitted": true,
+        "originalBackendObserverDelivered": false,
+        "providerCalls": [
+          {
+            "backend": "sefariaEmbedded",
+            "request": {
+              "filters": [],
+              "limit": 100,
+              "offset": 0,
+              "options": {
+                "matchMode": "exact",
+                "reverseSort": false,
+                "searchMode": "phrase",
+                "sortOrder": "relevance",
+                "wordDistance": 0
+              },
+              "query": "current",
+              "scopeWorkKeys": []
+            },
+            "wasCancelled": false
+          }
+        ],
+        "results": [
+          "current"
+        ],
+        "status": "PASS"
+      },
+      {
+        "case": "current_paused_resume",
+        "engine": {
+          "calls": {
+            "currentlyPaused": 1,
+            "resume": 1
+          },
+          "enteredHold": false,
+          "pendingHold": false,
+          "stops": 0
+        },
+        "expectedQueries": [],
+        "failures": [],
+        "generationAfter": 0,
+        "generationAtRetirement": "not-retired",
+        "isPaused": false,
+        "isSearching": false,
+        "ledgerCommitted": false,
+        "originalBackendObserverDelivered": false,
+        "providerCalls": [],
+        "results": [],
+        "status": "PASS"
+      },
+      {
+        "case": "current_running_pause",
+        "engine": {
+          "calls": {
+            "currentlyPaused": 1,
+            "isRunning": 1,
+            "pause": 1
+          },
+          "enteredHold": false,
+          "pendingHold": false,
+          "stops": 0
+        },
+        "expectedQueries": [],
+        "failures": [],
+        "generationAfter": 0,
+        "generationAtRetirement": "not-retired",
+        "isPaused": true,
+        "isSearching": false,
+        "ledgerCommitted": false,
+        "originalBackendObserverDelivered": false,
+        "providerCalls": [],
+        "results": [],
+        "status": "PASS"
+      },
+      {
+        "case": "global_cancel_before_queued_entry",
+        "engine": {
+          "calls": {},
+          "enteredHold": false,
+          "pendingHold": false,
+          "stops": 2
+        },
+        "expectedQueries": [],
+        "failures": [],
+        "generationAfter": 2,
+        "generationAtRetirement": "2",
+        "isPaused": false,
+        "isSearching": false,
+        "ledgerCommitted": false,
+        "originalBackendObserverDelivered": false,
+        "providerCalls": [],
+        "results": [],
+        "status": "PASS"
+      },
+      {
+        "case": "global_cancel_at_paused_precheck",
+        "engine": {
+          "calls": {
+            "currentlyPaused": 1
+          },
+          "enteredHold": true,
+          "pendingHold": false,
+          "stops": 2
+        },
+        "expectedQueries": [],
+        "failures": [],
+        "generationAfter": 2,
+        "generationAtRetirement": "2",
+        "isPaused": false,
+        "isSearching": false,
+        "ledgerCommitted": false,
+        "originalBackendObserverDelivered": false,
+        "providerCalls": [],
+        "results": [],
+        "status": "PASS"
+      },
+      {
+        "case": "global_cancel_at_running_precheck",
+        "engine": {
+          "calls": {
+            "currentlyPaused": 1,
+            "isRunning": 1
+          },
+          "enteredHold": true,
+          "pendingHold": false,
+          "stops": 2
+        },
+        "expectedQueries": [],
+        "failures": [],
+        "generationAfter": 2,
+        "generationAtRetirement": "2",
+        "isPaused": false,
+        "isSearching": false,
+        "ledgerCommitted": false,
+        "originalBackendObserverDelivered": false,
+        "providerCalls": [],
+        "results": [],
+        "status": "PASS"
+      },
+      {
+        "case": "cancel_during_resume_await",
+        "engine": {
+          "calls": {
+            "currentlyPaused": 1,
+            "resume": 1
+          },
+          "enteredHold": true,
+          "pendingHold": false,
+          "stops": 1
+        },
+        "expectedQueries": [],
+        "failures": [],
+        "generationAfter": 1,
+        "generationAtRetirement": "1",
+        "isPaused": false,
+        "isSearching": false,
+        "ledgerCommitted": false,
+        "originalBackendObserverDelivered": false,
+        "providerCalls": [],
+        "results": [],
+        "status": "PASS"
+      },
+      {
+        "case": "cancel_during_pause_await",
+        "engine": {
+          "calls": {
+            "currentlyPaused": 1,
+            "isRunning": 1,
+            "pause": 1
+          },
+          "enteredHold": true,
+          "pendingHold": false,
+          "stops": 1
+        },
+        "expectedQueries": [],
+        "failures": [],
+        "generationAfter": 1,
+        "generationAtRetirement": "1",
+        "isPaused": false,
+        "isSearching": false,
+        "ledgerCommitted": false,
+        "originalBackendObserverDelivered": false,
+        "providerCalls": [],
+        "results": [],
+        "status": "PASS"
+      },
+      {
+        "case": "stop_without_parent_cancel_at_paused_precheck",
+        "engine": {
+          "calls": {
+            "currentlyPaused": 1
+          },
+          "enteredHold": true,
+          "pendingHold": false,
+          "stops": 1
+        },
+        "expectedQueries": [],
+        "failures": [],
+        "generationAfter": 1,
+        "generationAtRetirement": "1",
+        "isPaused": false,
+        "isSearching": false,
+        "ledgerCommitted": false,
+        "originalBackendObserverDelivered": false,
+        "providerCalls": [],
+        "results": [],
+        "status": "PASS"
+      },
+      {
+        "case": "legacy_to_embedded_original_caller_at_paused_precheck",
+        "engine": {
+          "calls": {
+            "currentlyPaused": 1
+          },
+          "enteredHold": true,
+          "pendingHold": false,
+          "stops": 4
+        },
+        "expectedQueries": [],
+        "failures": [],
+        "generationAfter": 4,
+        "generationAtRetirement": "4",
+        "isPaused": false,
+        "isSearching": false,
+        "ledgerCommitted": false,
+        "originalBackendObserverDelivered": true,
+        "providerCalls": [],
+        "results": [],
+        "status": "PASS"
+      },
+      {
+        "case": "embedded_to_legacy_original_caller_at_running_precheck",
+        "engine": {
+          "calls": {
+            "currentlyPaused": 1,
+            "isRunning": 1
+          },
+          "enteredHold": true,
+          "pendingHold": false,
+          "stops": 4
+        },
+        "expectedQueries": [],
+        "failures": [],
+        "generationAfter": 4,
+        "generationAtRetirement": "4",
+        "isPaused": false,
+        "isSearching": false,
+        "ledgerCommitted": false,
+        "originalBackendObserverDelivered": true,
+        "providerCalls": [],
+        "results": [],
+        "status": "PASS"
+      },
+      {
+        "case": "global_clear_at_running_precheck",
+        "engine": {
+          "calls": {
+            "currentlyPaused": 1,
+            "isRunning": 1
+          },
+          "enteredHold": true,
+          "pendingHold": false,
+          "stops": 3
+        },
+        "expectedQueries": [],
+        "failures": [],
+        "generationAfter": 3,
+        "generationAtRetirement": "3",
+        "isPaused": false,
+        "isSearching": false,
+        "ledgerCommitted": false,
+        "originalBackendObserverDelivered": false,
+        "providerCalls": [],
+        "results": [],
+        "status": "PASS"
+      },
+      {
+        "case": "replacement_completed_before_retired_precheck_returns",
+        "engine": {
+          "calls": {
+            "currentlyPaused": 2,
+            "isRunning": 1
+          },
+          "enteredHold": true,
+          "pendingHold": false,
+          "stops": 2
+        },
+        "expectedQueries": [
+          "replacement"
+        ],
+        "failures": [],
+        "generationAfter": 3,
+        "generationAtRetirement": "3",
+        "isPaused": false,
+        "isSearching": false,
+        "ledgerCommitted": true,
+        "originalBackendObserverDelivered": false,
+        "providerCalls": [
+          {
+            "backend": "sefaria",
+            "request": {
+              "filters": [],
+              "limit": 100,
+              "offset": 0,
+              "options": {
+                "matchMode": "exact",
+                "reverseSort": false,
+                "searchMode": "phrase",
+                "sortOrder": "relevance",
+                "wordDistance": 0
+              },
+              "query": "replacement",
+              "scopeWorkKeys": []
+            },
+            "wasCancelled": false
+          }
+        ],
+        "results": [
+          "replacement"
+        ],
+        "status": "PASS"
+      }
+    ],
+    "engineAppUIOrDatabaseAcceptance": false,
+    "FAIL": 0,
+    "NOT_RUN": 0,
+    "PASS": 14,
+    "scope": "Original search lifecycle methods with held actor-precheck and recording provider boundaries",
+    "SKIP": 0
+  },
+  "elapsedSeconds": 3.832510957989143,
+  "exitCode": 0
+}

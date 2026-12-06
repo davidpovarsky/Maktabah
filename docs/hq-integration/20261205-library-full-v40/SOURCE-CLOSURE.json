@@ -1,0 +1,71 @@
+{
+  "head": "5a207a7daabf9fe69b1fa9fc657f30819540d450",
+  "priorBase": "1642d47a25b9ea34d6743b71fad3f046654dcbc4",
+  "sourceCount": 31,
+  "unchangedInputCount": 27,
+  "changedInputs": {
+    "Source/Core/Database/SQLiteDatabase.swift": {
+      "before": {
+        "bytes": 29903,
+        "sha256": "9db707eb4b41d187adcc668fe50f69f59d830eb9209bf9ad04b28a5b9813254c"
+      },
+      "after": {
+        "bytes": 29975,
+        "sha256": "f0b3cd80cebf6d0d8b48234732b21551e7422cb7c9c4b25046beb3a6e6f02171"
+      }
+    },
+    "Source/Otzaria/Core/String+OtzariaText.swift": {
+      "before": {
+        "bytes": 5243,
+        "sha256": "f751ac5b16bac42d3a937ab8b40d7fc0b6876b55182934eaae6fbf146b00fda1"
+      },
+      "after": {
+        "bytes": 5538,
+        "sha256": "47f4e35dedab7f2ac5e6a761fe40c3bb0aac8fcd07310c24fdb81ffa0f0bda0d"
+      }
+    },
+    "Source/Otzaria/Storage/ITorahSharedContainer.swift": {
+      "before": {
+        "bytes": 114294,
+        "sha256": "93f5f24a7e3da04ed20cd01476f281dc5cab451e67774b28ed92e2339a009efd"
+      },
+      "after": {
+        "bytes": 114324,
+        "sha256": "d337c4da68078dacf0ca155fd0ab89925694d9e43fdb363ff1e5e31e44be3aa7"
+      }
+    },
+    "Source/Otzaria/Storage/ITorahAppGroupIdentifiers.swift": {
+      "before": null,
+      "after": {
+        "bytes": 422,
+        "sha256": "22bbf13b90e8caa66ab628c3cb0ffa36697b27719bd1b1d916a372eca3063130"
+      }
+    },
+    "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactPolicy.swift": {
+      "before": {
+        "bytes": 16767,
+        "sha256": "4aa3f23b6d620005e35168e6f6e8914012246fed455d80eeb265346b695d22f9"
+      },
+      "after": {
+        "bytes": 17085,
+        "sha256": "f2f8a4b752c79a08a178ca1783247537f4561fe7e2615a9b1873fe192f252c9d"
+      }
+    },
+    "Source/ZayitSearch/ZayitInstallCapacityPolicy.swift": {
+      "before": {
+        "bytes": 633,
+        "sha256": "05c0aceaf896097a057bcecd9f80e8fefd516b1b3ad0dc6c7de3e482bf725668"
+      },
+      "after": {
+        "bytes": 868,
+        "sha256": "535fb599fe27b2b39520b27f26f277be42b17ccba3bc7a7ade41f5cdb321f469"
+      }
+    }
+  },
+  "gateSHA256": "9fb92b6a9f77ee4a9a96e896fb8a32958b1212d5b8c52eb1dc594e4f75a373c7",
+  "runnerSHA256": "1ceac6a80794d52f538cd6b38dd1cb3cfa1421232143bde130c645a3b2e7aff5",
+  "additionalOriginalInput": "Source/Otzaria/Storage/ITorahAppGroupIdentifiers.swift",
+  "additionalInputReason": "Current ITorahSharedContainer refers to the factored original identifiers; include original file instead of duplicating constants",
+  "freeBytes": 18283044864,
+  "runtime": "NOT_RUN; canonical corpus absent on Mac1; original gate preserved"
+}

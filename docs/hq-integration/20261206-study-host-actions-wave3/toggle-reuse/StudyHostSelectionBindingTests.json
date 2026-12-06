@@ -1,0 +1,23 @@
+{
+  "binding_sha256": "f2d4985f7c1f2dedf20ed8244327decbb184036c8fc14f87daa5f92d61578b11",
+  "boundary_doubles": [
+    "Reader preference storage and write count",
+    "original source readiness predicate"
+  ],
+  "case_count": 12,
+  "controller": "/Users/m1/builds/otz-integration-study-actions-wave3-82e3b3e5/source/Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift",
+  "controller_sha256": "4d1d0b45f3e1edc8bc4887eb46ccd8940f74759a869eca62b316cb8d9bb61108",
+  "execution_at_export": "NOT_RUN",
+  "extraction_shape": "verbatim-original-inline-binding-with-test-only-function-signature",
+  "full_application_acceptance": false,
+  "generated_sha256": "1f04ca12ea3a1343fc22ae7f3c55a3227a4bf1666a1b7ff45506d19dfadd74fd",
+  "native_framework": "SwiftUI.Binding",
+  "original_group_sha256": "e951af9e2117f0ce781d75a36e143a720b35f71e15f42052ad6e7bbaed90ac82",
+  "original_host_properties_sha256": "1e7f394b052c57b8d9a9e654815e3a04d693b72ae0d66b662562cce7f2b2f30b",
+  "original_selected_method_sha256": "8f553032d912181295299136d0c946d7a68d81f4ad59b2757db85745d83decbf",
+  "provider_acceptance": false,
+  "rendered_menu_acceptance": false,
+  "source": "/Users/m1/builds/otz-integration-study-actions-wave3-82e3b3e5/source/Source/LibraryBackend/StudyLayout/LibraryStudyReaderHost.swift",
+  "source_sha256": "47b1a0d665b34363092c1f1c5bc6b73807462b77a70def45072ed6008674c500",
+  "tests_sha256": "0c68d09218a9dcb12e73288d266dbbb8cd108e2973fbee85542425214c5d6ff5"
+}

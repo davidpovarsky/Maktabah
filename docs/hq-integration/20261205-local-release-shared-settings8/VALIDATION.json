@@ -1,0 +1,43 @@
+{
+  "scope": "SYNTHETIC SOURCE/CUSTODY CONTROLS; NO NATIVE/SDK/SIGNING ACCEPTANCE",
+  "counts": {
+    "newLocalSharedSettings": 10,
+    "originalStandalone": 9,
+    "originalLocalProvenance": 30,
+    "total": 49
+  },
+  "nativeTestsExecuted": 0,
+  "controls": [
+    {
+      "name": "test_runtime27_shared_settings_local_release.py",
+      "exitCode": 0,
+      "seconds": 0.973849541,
+      "logSHA256": "9e92ffcb6bc4c01ae52ea0d3e367aed6751ae598f7912e56dde33f2ee839bee5"
+    },
+    {
+      "name": "test_runtime27_shared_settings_selection.py",
+      "exitCode": 0,
+      "seconds": 0.875400708,
+      "logSHA256": "b27392c6bba6e3b953bf5264d767fab6d1f689a1859aaab69838efac1f435578"
+    },
+    {
+      "name": "test-runtime27-local-release.py",
+      "exitCode": 0,
+      "seconds": 4.39067175,
+      "logSHA256": "8273edd938ae4b66820abce8de571e7b0ad4011c268295ff52f86e2356af9da4",
+      "materializedOriginalFolders": [
+        "Source/Features/Annotations/Models"
+      ]
+    }
+  ],
+  "originalEightSwiftSHA256": "6fc89b4cc47d5721ef3722b964e08d48c353dd8228be9f0f6b6cd8ceb9b01954",
+  "executionInputPaths": [
+    "Scripts/CI/runtime27.py",
+    "Scripts/CI/runtime27-hosted-source-inputs.py",
+    "Scripts/CI/verify-runtime27-release-gate.py"
+  ],
+  "extraSimulatorCount": 0,
+  "extraBuildCount": 0,
+  "extraCorpusInstallCount": 0,
+  "localHostedBudgetSeconds": 8100
+}

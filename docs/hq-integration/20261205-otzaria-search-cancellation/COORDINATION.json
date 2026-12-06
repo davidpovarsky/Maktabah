@@ -1,0 +1,25 @@
+{
+  "kind": "agent-recorded-execution-coordination-note",
+  "Mac1Errors": [
+    {
+      "request": "hreq_8be44b3ade0f4d5e",
+      "operation": "script_run",
+      "error": "[Errno 35] Resource temporarily unavailable"
+    },
+    {
+      "request": "hreq_11fa5d9ebfa14396",
+      "operation": "script_run bounded retry",
+      "error": "[Errno 35] Resource temporarily unavailable"
+    },
+    {
+      "request": "hreq_911ce2144b8d4910",
+      "operation": "direct edit execution after staging",
+      "error": "[Errno 35] Resource temporarily unavailable"
+    }
+  ],
+  "Mac1OriginalBranchBase": "cc0ee73f6163735a2be2ccdb22c277a6ba80145f",
+  "Mac1PendingEvidencePreserved": "/Users/m1/builds/otz-integration-owner-review-82e3b3e5/source/docs/hq-integration/20261205-otzaria-v40-native",
+  "functionsRuntimeReset": "Subsequent exact-path inspection proved no Mac2 supervisor/workspace/lease before actual job_0ddf0ac44e6e was launched. No duplicate compiler was started.",
+  "actualAuthorityHost": "Mac2",
+  "notRawSentinelOutput": true
+}

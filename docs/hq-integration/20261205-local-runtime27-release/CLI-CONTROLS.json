@@ -1,0 +1,23 @@
+{
+  "nativeAcceptance": "NOT_RUN",
+  "controls": [
+    {
+      "control": "missing-original-receipt",
+      "exit": 1,
+      "expected": 1,
+      "logSHA256": "a210359dbaac5ed9922b97957b6b303058617ac4e9d79746dedec22d3d9da8ff"
+    },
+    {
+      "control": "no-mixed-github-local",
+      "exit": 1,
+      "expected": 1,
+      "logSHA256": "c88b380d4806a8f4ea8bc004dbd4ff43b0f15efc12499f4b847c06e79296093c"
+    },
+    {
+      "control": "no-sealed-output",
+      "exit": 2,
+      "expected": 2,
+      "logSHA256": "ecac7be3f233081880548169e35b751cee67a4d60963e7d0c33b37f58d655504"
+    }
+  ]
+}

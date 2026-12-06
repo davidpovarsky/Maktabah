@@ -1,0 +1,25 @@
+{
+  "scope": "READ_ONLY_SOURCE_REVIEW_NO_NATIVE_ACCEPTANCE",
+  "status": "TWO_CONCRETE_FIXES_REQUIRED_BEFORE_CONTINUATION",
+  "compiledSource": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507",
+  "compiledControl": "9e26543d5fc567e84508e2897d367bffc1e4ff05",
+  "reviewedInputSHA256": "be8bea7354f05793759ce78dcb73b539bbe518b54020e21cf67c14554a1c27ab",
+  "reviewedRunnerSHA256": "b0789ab7250106ead93d25a87171a9382b94c4619a0c8c3424ccb97a112433f7",
+  "findings": [
+    {
+      "id": "EVIDENCE_WRITE_BEFORE_ADMISSION",
+      "finding": "Rejected --evidence equal or aliased to E2 still reaches finally writes. Require fresh physical E3 admission before mkdir/try/finally, with actual CLI preservation controls."
+    },
+    {
+      "id": "ORIGINAL_COMPILED_PRODUCT_IDENTITY",
+      "finding": "Original partial export is verified and preserved, but fresh export from DerivedData must also equal the anchored native02 7949-file distribution before any Clang/signing changes."
+    }
+  ],
+  "positiveSourceFindings": {
+    "inverseGitProofs": 6,
+    "originalClangDeclarations": 35,
+    "originalClangBytes": 105533,
+    "newNativeBuilds": 0,
+    "originalABIValidatorsChanged": 0
+  }
+}

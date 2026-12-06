@@ -1,0 +1,52 @@
+test_actual_original_swift_declarations_are_required (__main__.SharedSettingsSelection.test_actual_original_swift_declarations_are_required) ... ok
+test_changed_raw_native_receipt_is_rejected (__main__.SharedSettingsSelection.test_changed_raw_native_receipt_is_rejected) ... ok
+test_default_does_not_execute_any_supplement (__main__.SharedSettingsSelection.test_default_does_not_execute_any_supplement) ... ok
+test_explicit_original_driver_selection_routes_shared_settings_only (__main__.SharedSettingsSelection.test_explicit_original_driver_selection_routes_shared_settings_only) ... ok
+test_explicit_selection_uses_original_test_and_raw_zero_skip_verifier (__main__.SharedSettingsSelection.test_explicit_selection_uses_original_test_and_raw_zero_skip_verifier) ... ERROR
+test_missing_or_additional_executed_cases_are_rejected (__main__.SharedSettingsSelection.test_missing_or_additional_executed_cases_are_rejected) ... ok
+test_other_operations_cannot_borrow_shared_settings_selection (__main__.SharedSettingsSelection.test_other_operations_cannot_borrow_shared_settings_selection) ... ok
+test_same_compiled_bundle_reuse_is_bound_without_requiring_menu_replay (__main__.SharedSettingsSelection.test_same_compiled_bundle_reuse_is_bound_without_requiring_menu_replay) ... 
+  test_same_compiled_bundle_reuse_is_bound_without_requiring_menu_replay (__main__.SharedSettingsSelection.test_same_compiled_bundle_reuse_is_bound_without_requiring_menu_replay) (mutation=None) ... ERROR
+test_skipped_original_native_case_is_rejected (__main__.SharedSettingsSelection.test_skipped_original_native_case_is_rejected) ... ok
+
+======================================================================
+ERROR: test_explicit_selection_uses_original_test_and_raw_zero_skip_verifier (__main__.SharedSettingsSelection.test_explicit_selection_uses_original_test_and_raw_zero_skip_verifier)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Scripts/CI/test_runtime27_shared_settings_selection.py", line 110, in test_explicit_selection_uses_original_test_and_raw_zero_skip_verifier
+    producer.test_shared_settings(original)
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Scripts/CI/runtime27-hosted-source-inputs.py", line 418, in test_shared_settings
+    observed = module("verify-hosted-native-xctest.py")["verify_receipt"](receipt)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Scripts/CI/verify-hosted-native-xctest.py", line 112, in verify_receipt
+    raw = {key: read_input(path.parent, value) for key, value in inputs.items()}
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Scripts/CI/verify-hosted-native-xctest.py", line 96, in read_input
+    require(path.is_file() and not path.is_symlink()
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Scripts/CI/verify-hosted-native-xctest.py", line 19, in require
+    raise ValueError(message)
+ValueError: Missing, linked or oversized hosted evidence
+
+======================================================================
+ERROR: test_same_compiled_bundle_reuse_is_bound_without_requiring_menu_replay (__main__.SharedSettingsSelection.test_same_compiled_bundle_reuse_is_bound_without_requiring_menu_replay) (mutation=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Scripts/CI/test_runtime27_shared_settings_selection.py", line 176, in test_same_compiled_bundle_reuse_is_bound_without_requiring_menu_replay
+    accepted = HOSTED["admit_shared_settings_bundle"](root, context, app_inputs, native)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Scripts/CI/runtime27-hosted-source-inputs.py", line 141, in admit_shared_settings_bundle
+    require(result.get("hosted_build_receipt") == evidence(receipt_path),
+                                                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Scripts/CI/study_layout_source_contract.py", line 63, in evidence
+    raw = bounded_bytes(path)
+          ^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Scripts/CI/study_layout_source_contract.py", line 46, in bounded_bytes
+    require(path.is_file() and not path.is_symlink()
+  File "/Users/m1/builds/otz-integration-editor-api-82e3b3e5/Scripts/CI/study_layout_source_contract.py", line 37, in require
+    raise ValueError(message)
+ValueError: Missing, linked or oversized original source input: /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/tmpvznawc5q/build/artifacts/runtime27-hosted/hosted-build-receipt.json
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.638s
+
+FAILED (errors=2)

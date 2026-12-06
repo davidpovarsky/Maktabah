@@ -1,0 +1,7 @@
+{
+  "message": "SOURCE REVIEW CLEAR על31e5179bc45ddfd4fd329885485b89629f16c92a52366a2fea617dc51eb5e354 שקראתי בפועל מול הדלתה. קראתי גם getter studyLayoutWorkIdentity וה־store המקוריfda781: work key הוא backend+workKey, category key הוא backend+categoryID, ללא section. שני guards מתאימים לאותם מפתחות, category מוסיף זהות ספר נוכחית, וכל save/status המקוריים נשמרו ללא await ביןבדיקה לכתיבה. שינויsection באותו ספר נשאר מותר כבחוזה המקורי. אין לי הרצת15 או קבלתSwiftUI נוספת; זו ביקורת שני callbacks בלבד.",
+  "reviewer": "/root/core_search",
+  "scope": "Two original callbacks only; no test rerun or additional native credit",
+  "source_sha256": "31e5179bc45ddfd4fd329885485b89629f16c92a52366a2fea617dc51eb5e354",
+  "status": "SOURCE_REVIEW_CLEAR"
+}

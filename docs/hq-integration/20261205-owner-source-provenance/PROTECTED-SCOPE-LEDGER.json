@@ -1,0 +1,3930 @@
+[
+  {
+    "path": ".gitignore",
+    "historicalGuardType": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "22db52e5ee89e8caffbefd10930bcf84871b146f",
+      "mode": "100755",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "19cd970ee96145a5e6edf952864e823cff7b363a",
+      "mode": "100755",
+      "kind": "blob",
+      "bytes": 2512,
+      "sha256": "a4864d1db70ec21d2edb68fe007cceba197cee8637d1466b504961bc5256e0dd"
+    },
+    "previousReviewedSource": {
+      "object": "13e0283e18450fefd77f87532412f30be5a3124b",
+      "mode": "100755",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "7f1d4811bda7066094dacdffed4dffc5520bda7b",
+      "mode": "100755",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/001-source.patch",
+      "bytes": 494,
+      "sha256": "3cd951d1af9939ee28680ee57d514cabcc6e3636b3bb8894537a664c813ca8ab"
+    },
+    "existingRegistryIdentity": {
+      "patchID": "OWNER_PATCH_001",
+      "status": "APPROVED",
+      "approvedBlob": "13e0283e18450fefd77f87532412f30be5a3124b",
+      "approvedPatchDigest": "dadd1cc991e603b5aeb7c8cc0f9b201c2140cf836d9b960d1d65e462093b5908"
+    },
+    "sourceEvidence": {
+      "kind": "REVIEWED_PROFILE_INPUT_CHANGE",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "field": "profile_input_additions",
+      "reason": "Ignore the original managed Hanlin SDK checkout; no runtime source behavior changes",
+      "previousDeltaFile": "patches/current-gitignore.patch",
+      "previousDeltaSHA256": "b146b9e3b971cb57fe56fe74b3d81a634abccfb62133095a5780369d14b221b3"
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false,
+    "maintainedUpstreamDelta": {
+      "path": "patches/maintained-upstream/001-source.patch",
+      "bytes": 1302,
+      "sha256": "58ae1a666f18128df82235d44b60a481fbc570beb6ffef12ba934a36c6c51204"
+    }
+  },
+  {
+    "path": "Maktabah.xcodeproj/project.pbxproj",
+    "historicalGuardType": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "8a332467292ba7a0198be11966fa7147c0edcc42",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "e3f6d34ee6aa9f4f2a39ef54bf42a3b8fcd27723",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 1057857,
+      "sha256": "7ab0767a5a351e6bcbfa3e03afd0d40ca5f0e49d11e291597b0b08675159694b"
+    },
+    "previousReviewedSource": {
+      "object": "b0ed7c8fbaa91b7ce0fdfacf0ab72e4895d3f2b5",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "9b3c071035faaddc259200520cde61378b1f278a",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/002-source.patch",
+      "bytes": 601781,
+      "sha256": "c2fb4828de4c0e712b528a3d6e0e61babb32827e782a4ca1368e8badf02bdfc1"
+    },
+    "existingRegistryIdentity": {
+      "patchID": "OWNER_PATCH_003",
+      "status": "APPROVED",
+      "approvedBlob": "6b2aec7fd37f6614ae373e588c6e0ad928a41d42",
+      "approvedPatchDigest": "947a3f2319229f2f02563e48eaef8f0bbf5ecb5d7ee66758b3c4ae8cb254fbf8"
+    },
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_9531a6d37964",
+      "commit": "9531a6d3796401af9104e42ae9d4cf209258f38f",
+      "subject": "Integrate original Inspector cohort on current source",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from 9531a6d3796401af9104e42ae9d4cf209258f38f: Integrate original Inspector cohort on current source. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+    "historicalGuardType": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "e8026c340ee56e905d803f0ec7407bd425486a94",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "9b7e05f911f11a8f0ddc906197fe3ec9b69346aa",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 6786,
+      "sha256": "cadcaa0950380800a5309fdfaa2581ce0a503b3b6717246890cde6332e5e5e25"
+    },
+    "previousReviewedSource": {
+      "object": "c7cb0a9769c8d70ca224b3a7291e787a42b1e1e7",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "405a95c1e7f4684a4118410f068467fe1814d44c",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/003-source.patch",
+      "bytes": 8076,
+      "sha256": "d1f021cb29e8bc0bfe531ccb50f170b707496fa30d63f1338b36b437ee68f0ea"
+    },
+    "existingRegistryIdentity": {
+      "patchID": "OWNER_PATCH_004",
+      "status": "APPROVED",
+      "approvedBlob": "634774a154d4dc0e6bc75f20b09e31d4273fa001",
+      "approvedPatchDigest": "5b9af8e3df559639b1dd3d362d3ba7baeaf454f8378f4b8836fffdec33c63ded"
+    },
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_9531a6d37964",
+      "commit": "9531a6d3796401af9104e42ae9d4cf209258f38f",
+      "subject": "Integrate original Inspector cohort on current source",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from 9531a6d3796401af9104e42ae9d4cf209258f38f: Integrate original Inspector cohort on current source. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/Core/Collections/Array+Chunked.swift",
+    "historicalGuardType": "PROTECTED_NAMESPACE_POLLUTION",
+    "statusFromHistoricalBaseline": "A",
+    "base": null,
+    "head": {
+      "object": "38c69e03f863999fa937609fb0c478ddb38be953",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 324,
+      "sha256": "71ec900a2f4f008158bc7d7b6391177bb6eb7012be2e76417704d4c240ab9213"
+    },
+    "previousReviewedSource": {
+      "object": "38c69e03f863999fa937609fb0c478ddb38be953",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": null,
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/004-source.patch",
+      "bytes": 628,
+      "sha256": "98fdd4499f021e7a5a5a7ec5ab409b2a9c9ed072d0beb47dfbba0b9b723b4922"
+    },
+    "existingRegistryIdentity": null,
+    "sourceEvidence": {
+      "kind": "UNCHANGED_INHERITED_SOURCE",
+      "previousSource": "8b60682ca9ad568484c77c59470c82bd3fec372a",
+      "blobEqualToPreviousSource": true,
+      "lastObservedHistoryCommit": "657fa4b701243d0a92de552622fc18b286eb0fe0",
+      "parents": [
+        "724d1f939dfc7749b0bafe4d50b79a6e8e0319ad"
+      ],
+      "subject": "Separate original annotation dependencies for component acceptance",
+      "historyCommitBlobVerified": true,
+      "scope": "Exact inherited provenance; does not transfer runtime acceptance or create a signed approval"
+    },
+    "historicalGeneratorSupportsChangeType": false,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false,
+    "maintainedUpstreamDelta": {
+      "path": "patches/maintained-upstream/004-source.patch",
+      "bytes": 628,
+      "sha256": "98fdd4499f021e7a5a5a7ec5ab409b2a9c9ed072d0beb47dfbba0b9b723b4922"
+    }
+  },
+  {
+    "path": "Source/Core/Configuration/AppConfig.swift",
+    "historicalGuardType": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "bc1029dfe8b08a5acbe9e4a131da19fb10f98c94",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "3b2493803dc08048d06146c9505c164fba23e14a",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 26215,
+      "sha256": "76eb7485cab2bea3d1e9e3888db7c6d5f0d17d4f3f5330d98cfb0026b8a40204"
+    },
+    "previousReviewedSource": {
+      "object": "3b2493803dc08048d06146c9505c164fba23e14a",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "4201d7895533d6b66cc4719909e1bcc55dd1d2ee",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/005-source.patch",
+      "bytes": 5335,
+      "sha256": "a25d62884c14139246f68caa729a76a5b46df655f180b1c5e81f7fb7236ce9df"
+    },
+    "existingRegistryIdentity": null,
+    "sourceEvidence": {
+      "kind": "UNCHANGED_INHERITED_SOURCE",
+      "previousSource": "8b60682ca9ad568484c77c59470c82bd3fec372a",
+      "blobEqualToPreviousSource": true,
+      "lastObservedHistoryCommit": "fcaae55fd886c10c1b30a3f5d6cc5ae2ffb05ab4",
+      "parents": [
+        "2e36931377df594ee6dc619025480c66d4a0c31c"
+      ],
+      "subject": "Share original user-data storage safely with native extensions",
+      "historyCommitBlobVerified": true,
+      "scope": "Exact inherited provenance; does not transfer runtime acceptance or create a signed approval"
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false,
+    "maintainedUpstreamDelta": {
+      "path": "patches/maintained-upstream/005-source.patch",
+      "bytes": 6656,
+      "sha256": "bf0efcca578711d9c909cb9be48bf11fda74cfb5643d8d4662fcd5966fe5c0e5"
+    }
+  },
+  {
+    "path": "Source/Core/Configuration/ReusableFunc+Alerts.swift",
+    "historicalGuardType": "PROTECTED_NAMESPACE_POLLUTION",
+    "statusFromHistoricalBaseline": "A",
+    "base": null,
+    "head": {
+      "object": "b14e63eff8865b03d44f56e55165dbc148f572be",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 1536,
+      "sha256": "d1de2b91325e373239ef74be6f61ea731e92f8d8734b9433aa4eb2da4c2b1aa9"
+    },
+    "previousReviewedSource": {
+      "object": "b14e63eff8865b03d44f56e55165dbc148f572be",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": null,
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/006-source.patch",
+      "bytes": 1899,
+      "sha256": "ba94f730c5c7cd14fb648c3eca0d3c8653b03507f3a7e7d9149df4d874ee73eb"
+    },
+    "existingRegistryIdentity": null,
+    "sourceEvidence": {
+      "kind": "UNCHANGED_INHERITED_SOURCE",
+      "previousSource": "8b60682ca9ad568484c77c59470c82bd3fec372a",
+      "blobEqualToPreviousSource": true,
+      "lastObservedHistoryCommit": "657fa4b701243d0a92de552622fc18b286eb0fe0",
+      "parents": [
+        "724d1f939dfc7749b0bafe4d50b79a6e8e0319ad"
+      ],
+      "subject": "Separate original annotation dependencies for component acceptance",
+      "historyCommitBlobVerified": true,
+      "scope": "Exact inherited provenance; does not transfer runtime acceptance or create a signed approval"
+    },
+    "historicalGeneratorSupportsChangeType": false,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false,
+    "maintainedUpstreamDelta": {
+      "path": "patches/maintained-upstream/006-source.patch",
+      "bytes": 1899,
+      "sha256": "ba94f730c5c7cd14fb648c3eca0d3c8653b03507f3a7e7d9149df4d874ee73eb"
+    }
+  },
+  {
+    "path": "Source/Core/Configuration/ReusableFunc.swift",
+    "historicalGuardType": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "9804cb1132925d130b9045a062ca99d46e907260",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "90e00238d741449411c28b840df71b9202eea5aa",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 13366,
+      "sha256": "3def2955693e56cd370ae3b84ec65a27bd7f720f695f7f9c15fd75ece382ef2f"
+    },
+    "previousReviewedSource": {
+      "object": "90e00238d741449411c28b840df71b9202eea5aa",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "9804cb1132925d130b9045a062ca99d46e907260",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/007-source.patch",
+      "bytes": 2475,
+      "sha256": "63479e3f2356e1bea968b063ce4c33d225a326edc9082da7bcb4e8a6701d4844"
+    },
+    "existingRegistryIdentity": null,
+    "sourceEvidence": {
+      "kind": "UNCHANGED_INHERITED_SOURCE",
+      "previousSource": "8b60682ca9ad568484c77c59470c82bd3fec372a",
+      "blobEqualToPreviousSource": true,
+      "lastObservedHistoryCommit": "657fa4b701243d0a92de552622fc18b286eb0fe0",
+      "parents": [
+        "724d1f939dfc7749b0bafe4d50b79a6e8e0319ad"
+      ],
+      "subject": "Separate original annotation dependencies for component acceptance",
+      "historyCommitBlobVerified": true,
+      "scope": "Exact inherited provenance; does not transfer runtime acceptance or create a signed approval"
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false,
+    "maintainedUpstreamDelta": {
+      "path": "patches/maintained-upstream/007-source.patch",
+      "bytes": 2475,
+      "sha256": "63479e3f2356e1bea968b063ce4c33d225a326edc9082da7bcb4e8a6701d4844"
+    }
+  },
+  {
+    "path": "Source/Core/Configuration/SettingsActions.swift",
+    "historicalGuardType": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "60eac2518895493b0a12b8c19612945f9ad4dd72",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "48b6553575af5b6761a1a06a2716a6dc4aab17fd",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 15251,
+      "sha256": "90c2c44f4dce958c7ead585dd0bb6a57d349a386ec0f16d3b399c2c2da1dd27c"
+    },
+    "previousReviewedSource": {
+      "object": "3ab957d5e76a9075693251318df51369057c37ac",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "4f801ba6bff05e76263e055700fce768b9538b7a",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/008-source.patch",
+      "bytes": 2767,
+      "sha256": "4a253d13b646cff0d388cadc258978f4dcdb22e75178b203ecf7588e30da579e"
+    },
+    "existingRegistryIdentity": null,
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_9c6045b67455",
+      "commit": "9c6045b67455788bacb994488fc95bf724868e92",
+      "subject": "fix: balance original folder picker access and scope retry validation",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from 9c6045b67455788bacb994488fc95bf724868e92: fix: balance original folder picker access and scope retry validation. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/Core/Database/SQLiteDatabase.swift",
+    "historicalGuardType": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "47d6739b80fbf94e7ae1a4dc14744ee6d07aed1f",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "7bd1fc49843361b0da4a925b4a09463440f48501",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 29975,
+      "sha256": "f0b3cd80cebf6d0d8b48234732b21551e7422cb7c9c4b25046beb3a6e6f02171"
+    },
+    "previousReviewedSource": {
+      "object": "9b34db6fce7e047d06b3e6ecff7d5eb580594fee",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "3cf9f96fb23bd7259df5be7256c97314ac776aa1",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/009-source.patch",
+      "bytes": 21884,
+      "sha256": "13f82d8e3a9be729c7c206de79151895d5093347e7b3ed0afed4902d2718e319"
+    },
+    "existingRegistryIdentity": {
+      "patchID": "OWNER_PATCH_006",
+      "status": "APPROVED",
+      "approvedBlob": "78b84bd9f41177a4a4139cd7f7ff3d46269b548c",
+      "approvedPatchDigest": "e96ec955516eacb6e604b859a7a50d1352f94c273e59f1111ea1977e595115e0"
+    },
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_6b7dbd172c19",
+      "commit": "6b7dbd172c19ae09167de2b5f574da235ba0ff83",
+      "subject": "Keep managed bridge and search handles inside original Core reads",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from 6b7dbd172c19ae09167de2b5f574da235ba0ff83: Keep managed bridge and search handles inside original Core reads. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/Core/TextProcessing/ArabicTextRenderer.swift",
+    "historicalGuardType": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "40412e8c32d30930a085b46e78f3575f7a1da693",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "8f2f8cc6031666b307268ee7f41dc4506945a8f8",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 22375,
+      "sha256": "081490bb73a937166d746e5bdf6ad4314f08427b696f285cd7abb5521474ed0f"
+    },
+    "previousReviewedSource": {
+      "object": "40412e8c32d30930a085b46e78f3575f7a1da693",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "13fe4e629104a73f23a1bbdce6335b6751bf0215",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/010-source.patch",
+      "bytes": 902,
+      "sha256": "f9515549d65fc8672a83068777bc0ac6373c685637ab1c3d692b5a8bd8557d73"
+    },
+    "existingRegistryIdentity": null,
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_4dc90ecdeae8",
+      "commit": "4dc90ecdeae8a6556fa5e4575b41bd5a45eac398",
+      "subject": "Bind both original rendering caches to fast exact source identity",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from 4dc90ecdeae8a6556fa5e4575b41bd5a45eac398: Bind both original rendering caches to fast exact source identity. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/Core/TextProcessing/ReaderStateManager.swift",
+    "historicalGuardType": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "435ea4d1764c0c43e38fbc9c6c74f8ba12ded50d",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "b064f6287028f95fff243ccb5d9017f5a1049bd9",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 7816,
+      "sha256": "c31e730edf90f4390041905465245b19f1903cfe529656bac776cb0fdbba18d0"
+    },
+    "previousReviewedSource": {
+      "object": "435ea4d1764c0c43e38fbc9c6c74f8ba12ded50d",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "76794f70016604665b3cff17dcf105fb55d64fea",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/011-source.patch",
+      "bytes": 2107,
+      "sha256": "730a75aab213b5d2ec7f7b3ff5c2cafea49e6e3202b8b502c25ff4c71c1e3a2c"
+    },
+    "existingRegistryIdentity": null,
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_0e953c1e1dbf",
+      "commit": "0e953c1e1dbf27406d796cbdb2ef720366758bc1",
+      "subject": "fix(reader): retain undecoded legacy state during migration",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from 0e953c1e1dbf27406d796cbdb2ef720366758bc1: fix(reader): retain undecoded legacy state during migration. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/Core/TextProcessing/SourceTextIdentity.swift",
+    "historicalGuardType": "PROTECTED_NAMESPACE_POLLUTION",
+    "statusFromHistoricalBaseline": "A",
+    "base": null,
+    "head": {
+      "object": "1fdac52a6cf28878c6491591d63ea4a5268c0e7d",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 1110,
+      "sha256": "ae0806bded0f9f6ec44a697158a2744ed59ca25ae21394b502e11eeef91c47fb"
+    },
+    "previousReviewedSource": null,
+    "maintainedUpstreamAtSamePath": null,
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/012-source.patch",
+      "bytes": 1454,
+      "sha256": "8048e6c421c34ecaa25c18ed56d39182411be9cbb8e6105c8cf004d5836c5b5d"
+    },
+    "existingRegistryIdentity": null,
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_338b328a06f2",
+      "commit": "338b328a06f2caaa0b36c40ee88d305523bf634e",
+      "subject": "Share original source identity through one pure file across native targets",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from 338b328a06f2caaa0b36c40ee88d305523bf634e: Share original source identity through one pure file across native targets. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": false,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false,
+    "maintainedUpstreamDelta": {
+      "path": "patches/maintained-upstream/012-source.patch",
+      "bytes": 1454,
+      "sha256": "8048e6c421c34ecaa25c18ed56d39182411be9cbb8e6105c8cf004d5836c5b5d"
+    }
+  },
+  {
+    "path": "Source/Core/TextProcessing/String+Arabic.swift",
+    "historicalGuardType": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "fe53891934e35365933489dbe8b08b68c6979918",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "ba55408aea3d36c1b181d6de05cca449d924afc5",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 12083,
+      "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9"
+    },
+    "previousReviewedSource": {
+      "object": "ba55408aea3d36c1b181d6de05cca449d924afc5",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "fe53891934e35365933489dbe8b08b68c6979918",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/013-source.patch",
+      "bytes": 3493,
+      "sha256": "8a9b6ed7e5358a7e804cb9086b7cc6384175f0674d8f9acaa33e06c55ff0adf8"
+    },
+    "existingRegistryIdentity": null,
+    "sourceEvidence": {
+      "kind": "UNCHANGED_INHERITED_SOURCE",
+      "previousSource": "8b60682ca9ad568484c77c59470c82bd3fec372a",
+      "blobEqualToPreviousSource": true,
+      "lastObservedHistoryCommit": "657fa4b701243d0a92de552622fc18b286eb0fe0",
+      "parents": [
+        "724d1f939dfc7749b0bafe4d50b79a6e8e0319ad"
+      ],
+      "subject": "Separate original annotation dependencies for component acceptance",
+      "historyCommitBlobVerified": true,
+      "scope": "Exact inherited provenance; does not transfer runtime acceptance or create a signed approval"
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false,
+    "maintainedUpstreamDelta": {
+      "path": "patches/maintained-upstream/013-source.patch",
+      "bytes": 3493,
+      "sha256": "8a9b6ed7e5358a7e804cb9086b7cc6384175f0674d8f9acaa33e06c55ff0adf8"
+    }
+  },
+  {
+    "path": "Source/Core/TextProcessing/String+ArabicDigits.swift",
+    "historicalGuardType": "PROTECTED_NAMESPACE_POLLUTION",
+    "statusFromHistoricalBaseline": "A",
+    "base": null,
+    "head": {
+      "object": "5c5330f4b64a55e29a8d05ad200e1945653706d6",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 2395,
+      "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363"
+    },
+    "previousReviewedSource": {
+      "object": "5c5330f4b64a55e29a8d05ad200e1945653706d6",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": null,
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/014-source.patch",
+      "bytes": 2788,
+      "sha256": "24eb550c342833583f145bbfe73befc965c8329d865e5a7ed9b705157f3d67e9"
+    },
+    "existingRegistryIdentity": null,
+    "sourceEvidence": {
+      "kind": "UNCHANGED_INHERITED_SOURCE",
+      "previousSource": "8b60682ca9ad568484c77c59470c82bd3fec372a",
+      "blobEqualToPreviousSource": true,
+      "lastObservedHistoryCommit": "657fa4b701243d0a92de552622fc18b286eb0fe0",
+      "parents": [
+        "724d1f939dfc7749b0bafe4d50b79a6e8e0319ad"
+      ],
+      "subject": "Separate original annotation dependencies for component acceptance",
+      "historyCommitBlobVerified": true,
+      "scope": "Exact inherited provenance; does not transfer runtime acceptance or create a signed approval"
+    },
+    "historicalGeneratorSupportsChangeType": false,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false,
+    "maintainedUpstreamDelta": {
+      "path": "patches/maintained-upstream/014-source.patch",
+      "bytes": 2788,
+      "sha256": "24eb550c342833583f145bbfe73befc965c8329d865e5a7ed9b705157f3d67e9"
+    }
+  },
+  {
+    "path": "Source/Core/TextProcessing/TextViewState.swift",
+    "historicalGuardType": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "5ac71716d2ac203d91f1b903472eb03f0a3a0847",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "96afb9c805fd4ba0d58499fc9f071ede10a16a24",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 10296,
+      "sha256": "2a83bcb89837b905fcbe1cd651344a449dc3cda920e963d2057cbdc201ff4e5f"
+    },
+    "previousReviewedSource": {
+      "object": "96afb9c805fd4ba0d58499fc9f071ede10a16a24",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "c614225115db2657496f2832670d01b43fbef05c",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/015-source.patch",
+      "bytes": 1650,
+      "sha256": "3a5eb126717a3d66d4313040a33e123f0789d4ce489e45a04062c469ef8c17f6"
+    },
+    "existingRegistryIdentity": null,
+    "sourceEvidence": {
+      "kind": "UNCHANGED_INHERITED_SOURCE",
+      "previousSource": "8b60682ca9ad568484c77c59470c82bd3fec372a",
+      "blobEqualToPreviousSource": true,
+      "lastObservedHistoryCommit": "ed46fc1fc1312fa13b61183d05f7e78ec17e9aea",
+      "parents": [
+        "c6b309edd8ad3bd3ce3c238007bc7ef9a3ad43fd"
+      ],
+      "subject": "Integrate native background intent host and original shared presentation",
+      "historyCommitBlobVerified": true,
+      "scope": "Exact inherited provenance; does not transfer runtime acceptance or create a signed approval"
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false,
+    "maintainedUpstreamDelta": {
+      "path": "patches/maintained-upstream/015-source.patch",
+      "bytes": 2742,
+      "sha256": "da664d348407009d499edfb2afdbec12d95b56457d4b1132f2d46f827f3bcd01"
+    }
+  },
+  {
+    "path": "Source/Features/Annotations/Database/AnnotationRepository.swift",
+    "historicalGuardType": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "52d19c0a7042ac81ca9194b52c21e13a17bd640a",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "a3362911b39972eeb08dc317df8f9361e200eb68",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 48666,
+      "sha256": "b742fb2ed7efae06fdc62c4e2a75ad7a0cca89f1c1f412bc369ec6f9b64a1d54"
+    },
+    "previousReviewedSource": {
+      "object": "c203709f6e627d58b32ce0ee56bce12b68e6fd48",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "cdcd41de11f352310459362d841a9d2da70cf91f",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/016-source.patch",
+      "bytes": 18693,
+      "sha256": "1ab0e9bd6aac226f63f558e4e79a7be44c4c7d25a982aa28aaffda8ba7fc5398"
+    },
+    "existingRegistryIdentity": {
+      "patchID": "OWNER_PATCH_007",
+      "status": "APPROVED",
+      "approvedBlob": "bc315c39c35c6ff834a8e1abf550f72a343484c6",
+      "approvedPatchDigest": "b22842a0bf13512678a0207d560d117b24615c6c66e6aa66869b9e9ce6013448"
+    },
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_73b9c580f353",
+      "commit": "73b9c580f353c5df31b4856cba57f7db7f86c331",
+      "subject": "Restore original captured annotation connection for background writes",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from 73b9c580f353c5df31b4856cba57f7db7f86c331: Restore original captured annotation connection for background writes. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/Features/Annotations/Database/AnnotationStore.swift",
+    "historicalGuardType": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "aed5ca06c5839a1169ac0e41b02967d028047df6",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "8f3445c38848c85d99d86428d0a4055ad01374d1",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 16370,
+      "sha256": "ab7bf992319ce811e0b6729e8efa0982d63eab4f16eafb941430643d73afb292"
+    },
+    "previousReviewedSource": {
+      "object": "53b8fdaa80ee6b5be21467fcdfe07fba1444a8a5",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "d7d484d9a2b63fc7e22c7833bde9f67e6247edda",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/017-source.patch",
+      "bytes": 5786,
+      "sha256": "35d1aea824a310259272ab83305a419943c83bd60fed80f9215e694ef1500466"
+    },
+    "existingRegistryIdentity": {
+      "patchID": "OWNER_PATCH_058",
+      "status": "APPROVED",
+      "approvedBlob": "aed9c2ab87eaa5360a19f76693b66172a34c8a86",
+      "approvedPatchDigest": "957a3ebe599f435cdbd4f4c1cf85feb16c44b8c0cf5f36305ec74263b1a55ead"
+    },
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_03cdb96d3c8d",
+      "commit": "03cdb96d3c8d84e0bc32965b0483b2f94fd9a1d2",
+      "subject": "Retain original annotation extension boundaries around app-only services",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from 03cdb96d3c8d84e0bc32965b0483b2f94fd9a1d2: Retain original annotation extension boundaries around app-only services. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/Features/Annotations/Database/AnnotationTreeBuilder.swift",
+    "historicalGuardType": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "5948dbf920edf2d95c619f3addc276b9945281b9",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "c7db9127d996d33afe65cb452169eb8f556e4c71",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 35785,
+      "sha256": "d669cbad3c2bd336d1d376bdf5a27242f1b1b0f56d094d7132621a4c5d54dac6"
+    },
+    "previousReviewedSource": {
+      "object": "6d40f617d58f70fda0028b6469ac5a8768f142a9",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "31f5c790d16021169fa7b5e3a8d25750d1f2d810",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/018-source.patch",
+      "bytes": 5945,
+      "sha256": "48d1a8ff5d44a3fcd5b7ee029eb7570cef2ca9134ff27717f22dc0bd2436b3db"
+    },
+    "existingRegistryIdentity": {
+      "patchID": "OWNER_PATCH_052",
+      "status": "APPROVED",
+      "approvedBlob": "6d40f617d58f70fda0028b6469ac5a8768f142a9",
+      "approvedPatchDigest": "e71882308da133a99937923e8fa4d4f531cb9a09b31b18a16ec4b922318b6c35"
+    },
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_9290e1a22ead",
+      "commit": "9290e1a22ead3b82951fc02eb4ad6ebeaf7776e0",
+      "subject": "Fix original indices when batch tag updates remove multiple groups",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from 9290e1a22ead3b82951fc02eb4ad6ebeaf7776e0: Fix original indices when batch tag updates remove multiple groups. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/Features/Annotations/Models/Annotation.swift",
+    "historicalGuardType": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "e88cffe612ba294d9b818fbb09fc05d5b86a3991",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 1580,
+      "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+    },
+    "previousReviewedSource": {
+      "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "55aa1ed07060840ccd9c8b7f404c822ceb1eff4f",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/019-source.patch",
+      "bytes": 5541,
+      "sha256": "08e124031d010ee6772db0c12fa7e83af46b787cb5a2a955072e5a6eaf5c01d3"
+    },
+    "existingRegistryIdentity": null,
+    "sourceEvidence": {
+      "kind": "UNCHANGED_INHERITED_SOURCE",
+      "previousSource": "8b60682ca9ad568484c77c59470c82bd3fec372a",
+      "blobEqualToPreviousSource": true,
+      "lastObservedHistoryCommit": "3926e7f89db7d4f840c7a5edfcbb7f8ea6207216",
+      "parents": [
+        "f14bc210f2dd72b86f9714e74f8f3f9913cd1027",
+        "57f2adb6323992c14fb56fa9b149eca4cac3d548"
+      ],
+      "subject": "Merge original editor sources into full application graph",
+      "historyCommitBlobVerified": true,
+      "scope": "Exact inherited provenance; does not transfer runtime acceptance or create a signed approval"
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false,
+    "maintainedUpstreamDelta": {
+      "path": "patches/maintained-upstream/019-source.patch",
+      "bytes": 1331,
+      "sha256": "3726c46a9674182d423ac034424c9fc7f6c4d60b42c99258703f7ce77bf44f2d"
+    }
+  },
+  {
+    "path": "Source/Features/Annotations/Models/Annotation.xcstrings",
+    "historicalGuardType": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "238e8bb2a3e2a676fb59e2af888a96e8c93553ff",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "cd0b43c1a0264b3692c09f10ec33e2c0a5611244",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 22965,
+      "sha256": "1dfe01236dca2623e014985336eb27bea9cacc2962fdb26c98218887ffd3a049"
+    },
+    "previousReviewedSource": {
+      "object": "238e8bb2a3e2a676fb59e2af888a96e8c93553ff",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "f90776c162611cbd9925cdfe6329e1d4e4aa0a59",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/020-source.patch",
+      "bytes": 12801,
+      "sha256": "dd5e606d0e724e306d7486442d1cfbc2fc2b82fac2f0f6929009efe8a62f2db8"
+    },
+    "existingRegistryIdentity": null,
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_9006b96386b1",
+      "commit": "9006b96386b10247cc96e47c5105749c07960024",
+      "subject": "Restore original Hebrew Annotation catalog entries",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from 9006b96386b10247cc96e47c5105749c07960024: Restore original Hebrew Annotation catalog entries. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/Features/Annotations/Models/AnnotationNode.swift",
+    "historicalGuardType": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "aefdacf6d13ea0c13d6fde3ed0b160421006290a",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "68216fa61ff01cb6aff9a0ddf7216b21c7156b23",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 4515,
+      "sha256": "c27ace715087039f77265ea395f04fe041ce80dd87a283282cd0ad5f898b124f"
+    },
+    "previousReviewedSource": {
+      "object": "aefdacf6d13ea0c13d6fde3ed0b160421006290a",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "8a73444dcc02de6325c7c08b30051a7e99c8d60b",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/021-source.patch",
+      "bytes": 2095,
+      "sha256": "816cb9388099edc2c9adf92d84e3ad858599cc2dc706490c57bb5ad219658791"
+    },
+    "existingRegistryIdentity": null,
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_080f1e5e0edc",
+      "commit": "080f1e5e0edc677f6f86f66242744a6c254c7c64",
+      "subject": "Preserve annotation book group identity through original producers and filters",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from 080f1e5e0edc677f6f86f66242744a6c254c7c64: Preserve annotation book group identity through original producers and filters. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/Features/Annotations/ViewModel/AnnotationTreeFilter.swift",
+    "historicalGuardType": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "c2df1198f416b41155f2b05895490be430d6e298",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "b76a76dce052ceacbd5bae30973ae38c75071df5",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 7329,
+      "sha256": "eff47178cbeb33e309be5f9f25767dddbc845e94d86339f77e7f8215f0b52c0d"
+    },
+    "previousReviewedSource": {
+      "object": "c2df1198f416b41155f2b05895490be430d6e298",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "b76a76dce052ceacbd5bae30973ae38c75071df5",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [
+      "Source/Features/Annotations/ViewModel/AnnotationTreeFilter.swift"
+    ],
+    "historicalPatch": {
+      "path": "patches/historical-scope/022-source.patch",
+      "bytes": 1450,
+      "sha256": "9473ab02a97d78fe69e46e0684cdcb5af6400c265c6203edab8909be35df235a"
+    },
+    "existingRegistryIdentity": null,
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_080f1e5e0edc",
+      "commit": "080f1e5e0edc677f6f86f66242744a6c254c7c64",
+      "subject": "Preserve annotation book group identity through original producers and filters",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from 080f1e5e0edc677f6f86f66242744a6c254c7c64: Preserve annotation book group identity through original producers and filters. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/Features/Annotations/ViewModel/AnnotationViewModel.swift",
+    "historicalGuardType": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "ad70d6812af01a157a58c1836befd2d3253a39ec",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "d872f253289346bce87079359ed1c7dece77ff8b",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 12197,
+      "sha256": "d798201565959f6007e7b36085ed520ec1de9248a6b39d807dbcee0d9f1e7d72"
+    },
+    "previousReviewedSource": {
+      "object": "a003acaf45da207adb9bf51bbd7101b58cd5747b",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "c2f283d535a5308387509ba55e7e27fc30801c88",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/023-source.patch",
+      "bytes": 5400,
+      "sha256": "0198d78a6d7dac51e19c917777e8109d4b5129e3a184793e69fc76856b894ba0"
+    },
+    "existingRegistryIdentity": {
+      "patchID": "OWNER_PATCH_059",
+      "status": "APPROVED",
+      "approvedBlob": "a003acaf45da207adb9bf51bbd7101b58cd5747b",
+      "approvedPatchDigest": "ed00d9e634c74c6e9eb0e9095d5fd76ed0b612c6236f1f5bb49f01d25aa2b295"
+    },
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_080f1e5e0edc",
+      "commit": "080f1e5e0edc677f6f86f66242744a6c254c7c64",
+      "subject": "Preserve annotation book group identity through original producers and filters",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from 080f1e5e0edc677f6f86f66242744a6c254c7c64: Preserve annotation book group identity through original producers and filters. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/Features/Annotations/iOS/AnnotationListView.swift",
+    "historicalGuardType": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "3d38295b67ebc0ab087e80e74cf7c61f39835e26",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "aad927e8c62af4226ef51fd0ea5fd99a5df0cc31",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 17402,
+      "sha256": "72e02138a26222aa44297cf750341ad8b8e065b1ee3846f62161901f257b8067"
+    },
+    "previousReviewedSource": {
+      "object": "7e236fa815c8451f9ff6d9743b5ea2a8f777e884",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "5a208c8a41944e2b91d046a5afbc124c6007e6b9",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/024-source.patch",
+      "bytes": 11771,
+      "sha256": "4ad4e9c398bf33aaed4f032e25d3957df565a0edf6527f8e5a6efaac18873f46"
+    },
+    "existingRegistryIdentity": {
+      "patchID": "OWNER_PATCH_008",
+      "status": "APPROVED",
+      "approvedBlob": "7e236fa815c8451f9ff6d9743b5ea2a8f777e884",
+      "approvedPatchDigest": "5df8079db0acd9d67b69d42c89a2499d33035b5271aad9eb762d880eba4eef38"
+    },
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_b877e225b37f",
+      "commit": "b877e225b37f9f83234034e4e575fa81f88f3e2b",
+      "subject": "fix(annotations): propagate saved-editor deletion errors",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from b877e225b37f9f83234034e4e575fa81f88f3e2b: fix(annotations): propagate saved-editor deletion errors. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/Features/Annotations/macOS/AnVC+Share.swift",
+    "historicalGuardType": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "d4f627265b36e47506ffbfc58d654e16a5ff3ff4",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "41a580b69688da7f81e489cb1a4d474c92af2850",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 7774,
+      "sha256": "f890df2d9e015c41a960cc9c131f5345f7d842b01acb5203493d8cba9db6b64a"
+    },
+    "previousReviewedSource": {
+      "object": "d4f627265b36e47506ffbfc58d654e16a5ff3ff4",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "d4f627265b36e47506ffbfc58d654e16a5ff3ff4",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/025-source.patch",
+      "bytes": 1711,
+      "sha256": "7a5f52fd23c480349a03b70cb032e5e222c5728754a273dc8a685d068f816dd0"
+    },
+    "existingRegistryIdentity": null,
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_8a05506fdbab",
+      "commit": "8a05506fdbab7313ce14effd931dbb36623b34c5",
+      "subject": "Preserve original annotation RTF selection across the save dialog",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from 8a05506fdbab7313ce14effd931dbb36623b34c5: Preserve original annotation RTF selection across the save dialog. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationRTFExporter.swift",
+    "historicalGuardType": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "a74c9ded9b86bc6c8c06cf0bbe49398acf545017",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "073b5ba558af651b1929a3ffe17970284d520248",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 5173,
+      "sha256": "19de11c2e4d3b6369af042969b88e4a6c0caf79adad16181927052a019ec4702"
+    },
+    "previousReviewedSource": {
+      "object": "a74c9ded9b86bc6c8c06cf0bbe49398acf545017",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "a74c9ded9b86bc6c8c06cf0bbe49398acf545017",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/026-source.patch",
+      "bytes": 1039,
+      "sha256": "84428b3f7995b8f4e45fdc91018732c6adf66d89a499c823cce2f9f6f22ce27b"
+    },
+    "existingRegistryIdentity": null,
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_606ee767b029",
+      "commit": "606ee767b02970d7393731039a3b1e193ffa6526",
+      "subject": "Fix original annotation RTF export book titles",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from 606ee767b02970d7393731039a3b1e193ffa6526: Fix original annotation RTF export book titles. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationRowHeightCalculator.swift",
+    "historicalGuardType": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "68c5ff05dc7e5f983ea0bb2f843a1b73bbec5bfa",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "b1dfb8cfb8a31f142b18dbc47aa402637c8b1a01",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 3543,
+      "sha256": "4e7bea050aab151b67ca03a4447482e7a15f193cc8cfc42244b5272249bf073a"
+    },
+    "previousReviewedSource": {
+      "object": "68c5ff05dc7e5f983ea0bb2f843a1b73bbec5bfa",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "72f0777a5c84c40d5c7ff3136307059f2a2e2b98",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/027-source.patch",
+      "bytes": 1011,
+      "sha256": "2a5ccce21e4f471193045d013a45bab080533e9c6f54737f07cb4a033e34810e"
+    },
+    "existingRegistryIdentity": null,
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_b1c3754e92ac",
+      "commit": "b1c3754e92ac0c219730c9d916382f707e9d9113",
+      "subject": "Localize annotation source part and page labels",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from b1c3754e92ac0c219730c9d916382f707e9d9113: Localize annotation source part and page labels. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationTagVC.swift",
+    "historicalGuardType": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "04a88bad464cdddf4a9342e09cac5c2c4e86abb1",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "cb2cf6d5e63f7817674d8288fdbddce11608cf45",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 14483,
+      "sha256": "9fc3baef82e9215cfd9e255632e2efcfcac5362dad688527cfb399eff2479a16"
+    },
+    "previousReviewedSource": {
+      "object": "04a88bad464cdddf4a9342e09cac5c2c4e86abb1",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "04a88bad464cdddf4a9342e09cac5c2c4e86abb1",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/028-source.patch",
+      "bytes": 1285,
+      "sha256": "6a8570ddd2e7155b04e54611093e1458cb02fb07d6c97b75f832ec568d828207"
+    },
+    "existingRegistryIdentity": null,
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_610487b13bf1",
+      "commit": "610487b13bf1f84c4ba35c29b36e724acf039962",
+      "subject": "Fix original annotation tag picker multi-selection",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from 610487b13bf1f84c4ba35c29b36e724acf039962: Fix original annotation tag picker multi-selection. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDelegate.swift",
+    "historicalGuardType": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "d4fdbc54ecb6f9f7c5b286bdf3111f37399a033c",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "654d65cf4b278faa203aba7ccda3469117f7c170",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 6928,
+      "sha256": "cae7a843ca52db9b52f9c4e87352287e655c027254c89fc9a13db745feaee3b7"
+    },
+    "previousReviewedSource": {
+      "object": "d4fdbc54ecb6f9f7c5b286bdf3111f37399a033c",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "b6cb824c9f60ce418a6d8c74936c2fe6f82ccf9f",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/029-source.patch",
+      "bytes": 1266,
+      "sha256": "cf16ad4c725d1b5318817d17d660454e44b020f9b311fe61ccd5fe21110339f1"
+    },
+    "existingRegistryIdentity": null,
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_237b1f843a83",
+      "commit": "237b1f843a836a203d775e1da5d33f6e04cd273d",
+      "subject": "Fix annotation swipe deletion menu context",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from 237b1f843a836a203d775e1da5d33f6e04cd273d: Fix annotation swipe deletion menu context. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/Features/Bookmarks/Database/ResultsHandler.swift",
+    "historicalGuardType": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "6aa0be08a5a2166463f39df642d97f9671c88697",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "f5a26b865c6fa1f9cb9ab9636d0ec908a74b6a6c",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 12697,
+      "sha256": "42b2f11fe75132873283edd8d078691fb7942d65a68794a64392f41e26276d5b"
+    },
+    "previousReviewedSource": {
+      "object": "f5a26b865c6fa1f9cb9ab9636d0ec908a74b6a6c",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "6aa0be08a5a2166463f39df642d97f9671c88697",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/030-source.patch",
+      "bytes": 1550,
+      "sha256": "adab262e108bda65779fec033176649414b4396afffe714232718369f4a5ccf1"
+    },
+    "existingRegistryIdentity": null,
+    "sourceEvidence": {
+      "kind": "UNCHANGED_INHERITED_SOURCE",
+      "previousSource": "8b60682ca9ad568484c77c59470c82bd3fec372a",
+      "blobEqualToPreviousSource": true,
+      "lastObservedHistoryCommit": "fcaae55fd886c10c1b30a3f5d6cc5ae2ffb05ab4",
+      "parents": [
+        "2e36931377df594ee6dc619025480c66d4a0c31c"
+      ],
+      "subject": "Share original user-data storage safely with native extensions",
+      "historyCommitBlobVerified": true,
+      "scope": "Exact inherited provenance; does not transfer runtime acceptance or create a signed approval"
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false,
+    "maintainedUpstreamDelta": {
+      "path": "patches/maintained-upstream/030-source.patch",
+      "bytes": 1550,
+      "sha256": "adab262e108bda65779fec033176649414b4396afffe714232718369f4a5ccf1"
+    }
+  },
+  {
+    "path": "Source/Features/Bookmarks/iOS/iOSResultWriterView.swift",
+    "historicalGuardType": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "4d5f9f9821d85af239bcba6f5be32eda9da5fe1a",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "c8c8c1b32d2301963d87f38fffece8e3e431caaf",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 3602,
+      "sha256": "fef7e09834218c7ddd13cfd069911b944a047694784f86d5c1933e5cc4cf7ce5"
+    },
+    "previousReviewedSource": {
+      "object": "4d5f9f9821d85af239bcba6f5be32eda9da5fe1a",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "4d5f9f9821d85af239bcba6f5be32eda9da5fe1a",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/031-source.patch",
+      "bytes": 954,
+      "sha256": "566c25c0c6e7d303571e114637bdeab5ec3e6d8a08f31e8566e21416cbbee5ca"
+    },
+    "existingRegistryIdentity": null,
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_1d564fa3ded6",
+      "commit": "1d564fa3ded6b0f89e8d5791ef2d06bd1a05bb12",
+      "subject": "Localize saved-result error messages",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from 1d564fa3ded6b0f89e8d5791ef2d06bd1a05bb12: Localize saved-result error messages. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/Features/Bookmarks/macOS/ResultWriter.swift",
+    "historicalGuardType": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "5b380caddddad2ef2dcf658472e7333b44214fd3",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "2382aa695a7fb4a293979d99a3a67f47cd32e756",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 4939,
+      "sha256": "4c48eae5e1d82f51884ed76fe867797aa83d5b9e9af716ffd6045b807351b93d"
+    },
+    "previousReviewedSource": {
+      "object": "5b380caddddad2ef2dcf658472e7333b44214fd3",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "5b380caddddad2ef2dcf658472e7333b44214fd3",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/032-source.patch",
+      "bytes": 587,
+      "sha256": "49a58df23f3a541039e7580fec532ce501702132f556ee951d57c4a961b5a20d"
+    },
+    "existingRegistryIdentity": null,
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_b4df2fae5dc4",
+      "commit": "b4df2fae5dc42099fba45fb465da11e360cdd093",
+      "subject": "Fix saved search writer query snapshot",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from b4df2fae5dc42099fba45fb465da11e360cdd093: Fix saved search writer query snapshot. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/Features/History/Database/HistoryDatabaseManager.swift",
+    "historicalGuardType": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "85562d39c9bb9156c313200ffaa163a58c0754cc",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "9a81ee066a5776861bc8e8adef6279c37d638516",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 14158,
+      "sha256": "9432fc626186e5d8f6f8e40f87ff0d6e9d9df2eacdfe65d5ab4517ed2a457ef6"
+    },
+    "previousReviewedSource": {
+      "object": "9a81ee066a5776861bc8e8adef6279c37d638516",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "7547e731d4d048291de1d2fb8092a8b5219b9133",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/033-source.patch",
+      "bytes": 4013,
+      "sha256": "9a50b3980e7abe35e4585cbe2d6447aac682d4a07ea2f246da603a4c01743957"
+    },
+    "existingRegistryIdentity": null,
+    "sourceEvidence": {
+      "kind": "UNCHANGED_INHERITED_SOURCE",
+      "previousSource": "8b60682ca9ad568484c77c59470c82bd3fec372a",
+      "blobEqualToPreviousSource": true,
+      "lastObservedHistoryCommit": "fcaae55fd886c10c1b30a3f5d6cc5ae2ffb05ab4",
+      "parents": [
+        "2e36931377df594ee6dc619025480c66d4a0c31c"
+      ],
+      "subject": "Share original user-data storage safely with native extensions",
+      "historyCommitBlobVerified": true,
+      "scope": "Exact inherited provenance; does not transfer runtime acceptance or create a signed approval"
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false,
+    "maintainedUpstreamDelta": {
+      "path": "patches/maintained-upstream/033-source.patch",
+      "bytes": 5145,
+      "sha256": "99a5c93723390f07fd701d27e2c3edd37157fb910cd18e7c7184e1d99188fcda"
+    }
+  },
+  {
+    "path": "Source/Features/History/ViewModel/Extensions/History+Core.swift",
+    "historicalGuardType": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "c4efe95bd0992fada6036cc2f6d78955023df5f4",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "a617b1334cfaebab087b43178874cf49597b6509",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 6920,
+      "sha256": "506fe3b6df53924d83793988b4be4390a75eac40882fa252ae80f341ec14a161"
+    },
+    "previousReviewedSource": {
+      "object": "c4efe95bd0992fada6036cc2f6d78955023df5f4",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "5c7680317043bffd34341eee35c935df5a0f078d",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/034-source.patch",
+      "bytes": 680,
+      "sha256": "f246ef4c12df50ef7ddbfc1bcd0e4d1d4cc2f419a6a27cb4dd22e5e6cbb1504e"
+    },
+    "existingRegistryIdentity": null,
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_be1af1f4d5bf",
+      "commit": "be1af1f4d5bfeab493305f144a61481575054575",
+      "subject": "Fix missing-book history position retry",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from be1af1f4d5bfeab493305f144a61481575054575: Fix missing-book history position retry. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/Features/Library/Models/CategoryData.swift",
+    "historicalGuardType": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "acf5caeac1b0dd994b049e614e0a2d1193a26d34",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "ccdac775144ea14ec7be1787e167de1a48515f3a",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 2947,
+      "sha256": "7ad846a822fd869e49656b2ea072329c786fc36b6147e76e46a67b5003da53e0"
+    },
+    "previousReviewedSource": {
+      "object": "ccdac775144ea14ec7be1787e167de1a48515f3a",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "97f90535c0805d9bd433f8529468ce5fafe8640d",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/035-source.patch",
+      "bytes": 1324,
+      "sha256": "b0a9d48351c644b3d287921ef14a52f97c15716afcab6a7a2e62cf489ec2c988"
+    },
+    "existingRegistryIdentity": {
+      "patchID": "OWNER_PATCH_070",
+      "status": "APPROVED",
+      "approvedBlob": "8d279dd7dec755cbc28016d2a141f70840b1613b",
+      "approvedPatchDigest": "7c7d2d59186571fa994badd7756af03ae82cfe1452051d0d45e0f7e46b4642c4"
+    },
+    "sourceEvidence": {
+      "kind": "UNCHANGED_INHERITED_SOURCE",
+      "previousSource": "8b60682ca9ad568484c77c59470c82bd3fec372a",
+      "blobEqualToPreviousSource": true,
+      "lastObservedHistoryCommit": "f932748706100a23e1646b457e29e83fe74dcb50",
+      "parents": [
+        "fcaae55fd886c10c1b30a3f5d6cc5ae2ffb05ab4"
+      ],
+      "subject": "Share original Embedded corpus and preserve focused background passages",
+      "historyCommitBlobVerified": true,
+      "scope": "Exact inherited provenance; does not transfer runtime acceptance or create a signed approval"
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false,
+    "maintainedUpstreamDelta": {
+      "path": "patches/maintained-upstream/035-source.patch",
+      "bytes": 2021,
+      "sha256": "b94cbc7853bece89015a60c982499846e521d277d0563cba40ee40642a5270e7"
+    }
+  },
+  {
+    "path": "Source/Features/Library/ViewModel/Extensions/PaginationLibrary.swift",
+    "historicalGuardType": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "0b2056566effabfef572f4ae1a56b6db36a12343",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "398cec1fcd9a39f9268ddff22b0472270e4ae262",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 1306,
+      "sha256": "8ac55be439c3a0a11e4a96926f8f092ee527db036859d32ec363129dc9c3686d"
+    },
+    "previousReviewedSource": {
+      "object": "0b2056566effabfef572f4ae1a56b6db36a12343",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "0b2056566effabfef572f4ae1a56b6db36a12343",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/036-source.patch",
+      "bytes": 946,
+      "sha256": "e47d955e91968db1a93e581c510c4af4098df84b5892bff67b13d995732841fa"
+    },
+    "existingRegistryIdentity": null,
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_7cb56a1b6224",
+      "commit": "7cb56a1b6224d8ca6f33e7b287491f43d869a664",
+      "subject": "Fix downloaded author search pagination while preserving flat lists",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from 7cb56a1b6224d8ca6f33e7b287491f43d869a664: Fix downloaded author search pagination while preserving flat lists. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/Features/Reader/Models/OpenBookOptions.swift",
+    "historicalGuardType": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "3c37955bbce56d60a2e107dd73a7e75a0ef883bc",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "e78fd9453aab6bb2777707dfbfe65bcc4714359e",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 1369,
+      "sha256": "cb3e605c15b862ce71034d991549c974e210096fb9bf9509f351fec09ebf8e51"
+    },
+    "previousReviewedSource": {
+      "object": "e78fd9453aab6bb2777707dfbfe65bcc4714359e",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "53664077051c430a763602afc4fcb57755a0b308",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/037-source.patch",
+      "bytes": 1216,
+      "sha256": "183b9f871dc769e36c91cb7ba0946fbe21b7a91e07b5119deb6556f2e27b0d46"
+    },
+    "existingRegistryIdentity": null,
+    "sourceEvidence": {
+      "kind": "UNCHANGED_INHERITED_SOURCE",
+      "previousSource": "8b60682ca9ad568484c77c59470c82bd3fec372a",
+      "blobEqualToPreviousSource": true,
+      "lastObservedHistoryCommit": "7418804067d5b8824e4d7d4b9fdcd54c51a76804",
+      "parents": [
+        "2b12e74c0886ec939f812652ec38699ed3a73004"
+      ],
+      "subject": "fix(reader): preserve selected editions across iOS reading sessions",
+      "historyCommitBlobVerified": true,
+      "scope": "Exact inherited provenance; does not transfer runtime acceptance or create a signed approval"
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false,
+    "maintainedUpstreamDelta": {
+      "path": "patches/maintained-upstream/037-source.patch",
+      "bytes": 1666,
+      "sha256": "b7b2dcdab0c9de088726cc2fe491366a9a8ba5bd4f5457408d215c30fd71ee6c"
+    }
+  },
+  {
+    "path": "Source/Features/Reader/Models/ReaderState.swift",
+    "historicalGuardType": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "d479ce82e470a3e98dc04899718eafb3e1e93f28",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "28d9192f69ff75a9ef2219415d06066503d18f84",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 7528,
+      "sha256": "e1a4bd511863093f54187fa83f78a2907ec495d208a9b4808b54ca6f77d63887"
+    },
+    "previousReviewedSource": {
+      "object": "fe975ab7c800265e637f0c12447ab2aa8a347874",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "46d9689481bacfb83718c1c5345522c99d1db9a6",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/038-source.patch",
+      "bytes": 4946,
+      "sha256": "bace72aa649cbb45b833ca6484d42331ceaba9ecfbd45bba2418175c41a17b00"
+    },
+    "existingRegistryIdentity": {
+      "patchID": "OWNER_PATCH_074",
+      "status": "APPROVED",
+      "approvedBlob": "df8ac7f92f7a4cd79bf33b9196c302dc89f71c3f",
+      "approvedPatchDigest": "41d7544d95dbedf358ca5887dd71a0babcbbded4f636c0d95ae3c9c2541b86b9"
+    },
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_717af37d6008",
+      "commit": "717af37d6008109ee02f573cab7f99e76842d9cf",
+      "subject": "Restore original selection equality in reader session snapshots",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from 717af37d6008109ee02f573cab7f99e76842d9cf: Restore original selection equality in reader session snapshots. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/Features/Reader/ViewModel/BookTOCViewModel.swift",
+    "historicalGuardType": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "173bfe8a68fd2c6b46967f58e863fcd1e7db77f2",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "93b4327a1b8cf22c65e369aac866894ec4678d33",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 14471,
+      "sha256": "cd4db06eb4b27c05bdfd262650ea2210b7a510e46c102086e60793f39e744706"
+    },
+    "previousReviewedSource": {
+      "object": "06ded3529656a0ff88c827df811c106245e5de58",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "79f8c25e3290fe3c593cbbfa8cb87bdffe84185b",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/039-source.patch",
+      "bytes": 11573,
+      "sha256": "967dae4bf94585180544764f434c7e140de351c6362ea7f5ab258fa13c40d444"
+    },
+    "existingRegistryIdentity": {
+      "patchID": "OWNER_PATCH_017",
+      "status": "APPROVED",
+      "approvedBlob": "cefdba7518894946196c7678a8f108e9e3bc19ae",
+      "approvedPatchDigest": "56ce55811f160d8712d37fa6adcca0cd8ced8c04f3851d13fbb7d8ef49493f84"
+    },
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_8446a57f6ebb",
+      "commit": "8446a57f6ebb37370ece4d486cab720e4bac9641",
+      "subject": "fix(reader): clear TOC failure after structure recovery",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from 8446a57f6ebb37370ece4d486cab720e4bac9641: fix(reader): clear TOC failure after structure recovery. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Citation.swift",
+    "historicalGuardType": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "7be95f29d3c8388159d7ea2b625e37fa78c59e43",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "97c07e4a9bbef0dc174d488b0c1ef48dbeaa29fb",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 3048,
+      "sha256": "6a296369db0a6d8d487f32df65cd2d7c9e69c591691a56c0cd1a682145373987"
+    },
+    "previousReviewedSource": {
+      "object": "7be95f29d3c8388159d7ea2b625e37fa78c59e43",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "7be95f29d3c8388159d7ea2b625e37fa78c59e43",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/040-source.patch",
+      "bytes": 1041,
+      "sha256": "cfebdbd62fdaeebf719ebe1116e6884bb56f93c4f57ddfe0d250e8c0ea1012a6"
+    },
+    "existingRegistryIdentity": null,
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_003ee502faf7",
+      "commit": "003ee502faf70c894b0d151ec87c5c35a85d2f15",
+      "subject": "fix(reader): localize original citation page and part labels",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from 003ee502faf70c894b0d151ec87c5c35a85d2f15: fix(reader): localize original citation page and part labels. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift",
+    "historicalGuardType": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "11caf78e533c0a88b8ee2d9d0472165371da6676",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "02200f3d9a20bfb880509dafecf8e5d83b3427c9",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 22382,
+      "sha256": "2030091772d9493172fbd97b45367217b07d8be6c37d2dbd99c5f5621867549a"
+    },
+    "previousReviewedSource": {
+      "object": "02200f3d9a20bfb880509dafecf8e5d83b3427c9",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "27ab4f6bbaab57b6f9632b83248e9206afb6faf7",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/041-source.patch",
+      "bytes": 26939,
+      "sha256": "ca8a1b73dadd083fc3bb37cf4dcc56066dda44bcd89047f04cc4960e6bd6ce10"
+    },
+    "existingRegistryIdentity": {
+      "patchID": "OWNER_PATCH_018",
+      "status": "APPROVED",
+      "approvedBlob": "c9d99c5aadbe263cfe2ca0b14073fe8a3bcd8d14",
+      "approvedPatchDigest": "4aea8552bebdb514648bb5a37421ca0f433effd1fc68ee6d0a037f1337155d8e"
+    },
+    "sourceEvidence": {
+      "kind": "UNCHANGED_INHERITED_SOURCE",
+      "previousSource": "8b60682ca9ad568484c77c59470c82bd3fec372a",
+      "blobEqualToPreviousSource": true,
+      "lastObservedHistoryCommit": "4e7262920401d3cc8766b116f854404f45bf0f63",
+      "parents": [
+        "0d35c46ecc4d2da19b2e66b0f94f8810da52b084",
+        "b4499cb8e764588bb650e14655d163f5821f3325"
+      ],
+      "subject": "Integrate original Reader lifecycle and Library recovery handoff",
+      "historyCommitBlobVerified": true,
+      "scope": "Exact inherited provenance; does not transfer runtime acceptance or create a signed approval"
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false,
+    "maintainedUpstreamDelta": {
+      "path": "patches/maintained-upstream/041-source.patch",
+      "bytes": 23229,
+      "sha256": "52358bf3c0b4cef0b4f9de8a9fab14de06b68b4ebd18dc302b1e32721b727808"
+    }
+  },
+  {
+    "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Navigation.swift",
+    "historicalGuardType": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "8584cc718dbb7888a1cde7e24fcf61b957100898",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "a036a4bc9b64fab2a097b01e61d567536fc8450a",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 8433,
+      "sha256": "d605ecd8bda986e1b399366c3437a61dd95db101f2f12b50620ea7c3c6d776a9"
+    },
+    "previousReviewedSource": {
+      "object": "dff3cecf5510770a9cd0aff8c55b0040b69cf528",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "09644d0b222d74f90505fedba323899d2734c086",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/042-source.patch",
+      "bytes": 9221,
+      "sha256": "9b5d2ab9517f9229ecb8409dba1df317e2f824af47446e129ca42b5267fe944c"
+    },
+    "existingRegistryIdentity": {
+      "patchID": "OWNER_PATCH_019",
+      "status": "APPROVED",
+      "approvedBlob": "dff3cecf5510770a9cd0aff8c55b0040b69cf528",
+      "approvedPatchDigest": "74dcef59f1d7d8387462c6b981958af9a5cf707d03b911d10417bf18a3370723"
+    },
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_f7b86d146703",
+      "commit": "f7b86d14670302764dbead30b235a1b9ff0c2ca3",
+      "subject": "Guard reader jump publication against source changes",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from f7b86d14670302764dbead30b235a1b9ff0c2ca3: Guard reader jump publication against source changes. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/Features/Reader/ViewModel/Extensions/Reader+iOS.swift",
+    "historicalGuardType": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "ba2a051005cfdef04c33dd6e800295453dc47449",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "7a31128648b069bcdc0723fb4f34bfc253f34e73",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 3985,
+      "sha256": "1b884808738ff14381997db9549e729665a2ba46330c44ce0f473a851c4e9ab8"
+    },
+    "previousReviewedSource": {
+      "object": "df2727371a0cf697dc65a4ced8f89fc75737adb9",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "bf5126a55a6d2928ae76f0965b905f95eb62a868",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/043-source.patch",
+      "bytes": 2878,
+      "sha256": "9f1c7ccd14049d7774cac74e3ed90acac1e0beeb9c1dc1c378518787eda2fbf1"
+    },
+    "existingRegistryIdentity": {
+      "patchID": "OWNER_PATCH_020",
+      "status": "APPROVED",
+      "approvedBlob": "1b1d4b0520eae69000ed5af4fec24b552f33ca04",
+      "approvedPatchDigest": "7a3526f4d4fa9f8f4ef3c2c158940ccd78e6ff168d643d843454a9b5ca861e7a"
+    },
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_2c47dd751068",
+      "commit": "2c47dd7510689abf16c5930830aecb2d99ffe369",
+      "subject": "Fix reader search and table-of-contents focus dispatch",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from 2c47dd7510689abf16c5930830aecb2d99ffe369: Fix reader search and table-of-contents focus dispatch. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift",
+    "historicalGuardType": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "54e37c4745f8fe1ca334978b3351f235d48710d7",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "a1b2e1795d70a90f7e4db1c2de0293c51271f668",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 11932,
+      "sha256": "18370ba16f7a0fda9615b3c17fd17e8ddc213bbfe6173d6722287151caabfa3c"
+    },
+    "previousReviewedSource": {
+      "object": "a1b2e1795d70a90f7e4db1c2de0293c51271f668",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "54e37c4745f8fe1ca334978b3351f235d48710d7",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/044-source.patch",
+      "bytes": 8318,
+      "sha256": "a2f1515cec459b14b26482bfd3ac3b6eb4b8067fc614dbaf94247f6e29b52ca1"
+    },
+    "existingRegistryIdentity": null,
+    "sourceEvidence": {
+      "kind": "UNCHANGED_INHERITED_SOURCE",
+      "previousSource": "8b60682ca9ad568484c77c59470c82bd3fec372a",
+      "blobEqualToPreviousSource": true,
+      "lastObservedHistoryCommit": "9aca10eb80315dfe4013268f0a96c44466e89e90",
+      "parents": [
+        "9ab9261f5f145eec7f1c510fa74e9076f766ca3d"
+      ],
+      "subject": "Fix macOS Reader edition ownership and queued native presentation",
+      "historyCommitBlobVerified": true,
+      "scope": "Exact inherited provenance; does not transfer runtime acceptance or create a signed approval"
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false,
+    "maintainedUpstreamDelta": {
+      "path": "patches/maintained-upstream/044-source.patch",
+      "bytes": 8318,
+      "sha256": "a2f1515cec459b14b26482bfd3ac3b6eb4b8067fc614dbaf94247f6e29b52ca1"
+    }
+  },
+  {
+    "path": "Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+    "historicalGuardType": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "7ab42dbf00653317dbaaa266385729353b99d323",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "f86231edd46cab8e210b31cf78af98559b13a572",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 19073,
+      "sha256": "3dc1669b3e1c3380ab01c4c302ada16924fa58e9b3472043157d08b2ab3288ca"
+    },
+    "previousReviewedSource": {
+      "object": "f86231edd46cab8e210b31cf78af98559b13a572",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "089bc66f0207526526ca17a159145c1149818e27",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/045-source.patch",
+      "bytes": 13550,
+      "sha256": "537a72542a0ff7257c0ab451ae050cec227dc8439c551d5c6e3ba9441355c9eb"
+    },
+    "existingRegistryIdentity": {
+      "patchID": "OWNER_PATCH_021",
+      "status": "APPROVED",
+      "approvedBlob": "1d7a9d8ca2c4a835ad4af684c7e2eb133450a891",
+      "approvedPatchDigest": "53060a7ab91042c15a853d44fd9a081507058c7ba41eea749bb1f0fe425f30f6"
+    },
+    "sourceEvidence": {
+      "kind": "UNCHANGED_INHERITED_SOURCE",
+      "previousSource": "8b60682ca9ad568484c77c59470c82bd3fec372a",
+      "blobEqualToPreviousSource": true,
+      "lastObservedHistoryCommit": "9aca10eb80315dfe4013268f0a96c44466e89e90",
+      "parents": [
+        "9ab9261f5f145eec7f1c510fa74e9076f766ca3d"
+      ],
+      "subject": "Fix macOS Reader edition ownership and queued native presentation",
+      "historyCommitBlobVerified": true,
+      "scope": "Exact inherited provenance; does not transfer runtime acceptance or create a signed approval"
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false,
+    "maintainedUpstreamDelta": {
+      "path": "patches/maintained-upstream/045-source.patch",
+      "bytes": 18678,
+      "sha256": "1c71b35f15608a2781cc5afefa464f6ef7f2f49d231fbffc2a6363f899d3f8b9"
+    }
+  },
+  {
+    "path": "Source/Features/Reader/iOS/Toolbar/iOSBookAnnotationsView.swift",
+    "historicalGuardType": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "a485fa8df7f5b8f6cfa567cf3f895b07957b6de5",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "3f3398c3993e02b4f72d20295cac99e786460919",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 6601,
+      "sha256": "f0878d299b29ffe6590fa29e9160ae583bcf80d18a5a981250b484e6711434de"
+    },
+    "previousReviewedSource": {
+      "object": "6fa2cad8f09553a16293fa630c7346691cadab93",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "9861442e422cacca59f1e181a43448c425427c9d",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/046-source.patch",
+      "bytes": 3323,
+      "sha256": "486fef4953fad62d5e4eaec5cfa5442c8ce707704334b76030fcea6c478ff1cd"
+    },
+    "existingRegistryIdentity": {
+      "patchID": "OWNER_PATCH_024",
+      "status": "APPROVED",
+      "approvedBlob": "1c01ba601e16b4d4a05198b6d6f1fdb40dc15b28",
+      "approvedPatchDigest": "c14e25c5b99362ae0c1d2e057e28d7cba41dd1302afd71e4e104f6f2a952aaf7"
+    },
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_629357d18b12",
+      "commit": "629357d18b12aeb651359b1c82d5ea8133498123",
+      "subject": "Fix book annotation editor deletion error propagation",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from 629357d18b12aeb651359b1c82d5ea8133498123: Fix book annotation editor deletion error propagation. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/Features/Reader/iOS/Toolbar/iOSTOCView.swift",
+    "historicalGuardType": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "6920c2e41f163b04cebb05eb0a0bc58deacd2ad4",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "dbf15ba68287a4139a945ed9365c7772b78baea1",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 15586,
+      "sha256": "7455e58aeb706d3a7b97b257c5b2a644c8e179c4aa35c2c7d467a9e139cc56f0"
+    },
+    "previousReviewedSource": {
+      "object": "5fec784c52e0e94ef42786c62ffc8e903bd0afcb",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "823c616083095ea89a2c5d90cc88ee58cfe64c57",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/047-source.patch",
+      "bytes": 14944,
+      "sha256": "5def571d71771e289c0ccde9d322fb7e7c4f42b1aa719324054aafd0c09045d2"
+    },
+    "existingRegistryIdentity": {
+      "patchID": "OWNER_PATCH_028",
+      "status": "APPROVED",
+      "approvedBlob": "5fec784c52e0e94ef42786c62ffc8e903bd0afcb",
+      "approvedPatchDigest": "b554ba8cd8f5b8474816b03db9822b4bedd3e8b272e92e8a8c218f43ba00b467"
+    },
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_cae561e1e85b",
+      "commit": "cae561e1e85b01f4ed27cd63befdcad959a77339",
+      "subject": "Refresh original TOC selection when structure nodes are rebuilt",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from cae561e1e85b01f4ed27cd63befdcad959a77339: Refresh original TOC selection when structure nodes are rebuilt. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/Features/Reader/iOS/ViewOptionsView.swift",
+    "historicalGuardType": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "38e7aac91d54b9aa60a02307eea6a16921f7a6c5",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "e401991c500a1986eb50b131f51fac73a91e8231",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 8801,
+      "sha256": "3f6285bff69998a99f95c3cf059f25dca0077e30d53670230722649e09efa931"
+    },
+    "previousReviewedSource": {
+      "object": "8c2588b5e415e6e1540370ed0edc62fc2623a09f",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "bc634525dcd5542a9191f6ea41658de6ddc502b1",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/048-source.patch",
+      "bytes": 3626,
+      "sha256": "ee6fcd89df77ed2986c864f4aad9d0fe1ea04a58202c9f6c3868a0ed6b396546"
+    },
+    "existingRegistryIdentity": {
+      "patchID": "OWNER_PATCH_076",
+      "status": "APPROVED",
+      "approvedBlob": "8c2588b5e415e6e1540370ed0edc62fc2623a09f",
+      "approvedPatchDigest": "fb314de4c56355ae0fc081186ab67a1c987d3a0b44472afa25f1468b8bf00449"
+    },
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_9a8006f61f2f",
+      "commit": "9a8006f61f2f367b01a56bcba4c95f710b64a0b4",
+      "subject": "Preserve custom fonts and reader choice when deletion fails",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from 9a8006f61f2f367b01a56bcba4c95f710b64a0b4: Preserve custom fonts and reader choice when deletion fails. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/Features/Reader/iOS/iOSAnnotationEditorSheet.swift",
+    "historicalGuardType": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "6770977ce0d4594884dd0ceca61864b341545ee4",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "b28126300a341e908b81cb850db54b034a735a23",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 31901,
+      "sha256": "cdd9c5740a5bb0798f5982dd0b86a3759ac1546c47e73436e7e19922cecb0803"
+    },
+    "previousReviewedSource": {
+      "object": "f07e4a55cba3cde1af732daa96a090d1c562faf0",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "c58c004eabbaa62b8abab636377b00eaec398b32",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/049-source.patch",
+      "bytes": 26215,
+      "sha256": "bdbee6b8993e4a2c64e34f0f53b50d6512d415e8e4dafbce91183e443238e7fb"
+    },
+    "existingRegistryIdentity": {
+      "patchID": "OWNER_PATCH_029",
+      "status": "APPROVED",
+      "approvedBlob": "17253985fea692d4fcd6ea217cb2377b458de3e3",
+      "approvedPatchDigest": "906397427ae0ecb29fb2bb8f86cb99de014fe51c90a1064aac9c19f3d9ec72d7"
+    },
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_bb960c94e2fa",
+      "commit": "bb960c94e2fa62fed413e47a04230093f56ce5e3",
+      "subject": "fix(editor): surface original lower-form deletion errors",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from bb960c94e2fa62fed413e47a04230093f56ce5e3: fix(editor): surface original lower-form deletion errors. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/Features/Reader/iOS/iOSReaderView.swift",
+    "historicalGuardType": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "3da6586c02412b4b66a072bf9c14342639a6a61c",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "fceee48da97172b13e4b822df41e17cdfb83fc4a",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 14993,
+      "sha256": "21e82827702b9be37ef6d288b731b7b9aea209ed86bddff646e488703c4c2be4"
+    },
+    "previousReviewedSource": {
+      "object": "5b83efc38d16b7aa4418a6c5bceec680887e4b1a",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "e7c8ddd1fcd9092ac3537afa7b53330631150ed8",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/050-source.patch",
+      "bytes": 7096,
+      "sha256": "9ef2d10ec1d98b91692f1677469a66a5242ed33d4351c3cf9c93d040e6fc7ad8"
+    },
+    "existingRegistryIdentity": {
+      "patchID": "OWNER_PATCH_030",
+      "status": "APPROVED",
+      "approvedBlob": "5b83efc38d16b7aa4418a6c5bceec680887e4b1a",
+      "approvedPatchDigest": "910f3a7842531c4c7616a6dc0cfa39ce60253b052641e882a5f59bb04b0b1324"
+    },
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_0961b57ebd1b",
+      "commit": "0961b57ebd1b11814476fbe611b3274f8c3714a3",
+      "subject": "Fix saved-book annotation updates through original persistence paths",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from 0961b57ebd1b11814476fbe611b3274f8c3714a3: Fix saved-book annotation updates through original persistence paths. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/Features/Reader/iOS/iOSReaderWorkspaceView.swift",
+    "historicalGuardType": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "1a136ebdd29f8a4c46bbf59bc4b2a5a2bdf6d4f0",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "004d37ceaf9885eb7065bb14eac193ebe8aac275",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 52589,
+      "sha256": "f606e0687c9d7a26d4d982bfc80be2ca4bb5801c821eab610283954682c5a6e2"
+    },
+    "previousReviewedSource": {
+      "object": "30acf466560bc27f7934a20a2c0c194f046dedef",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": null,
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/051-source.patch",
+      "bytes": 44467,
+      "sha256": "56c10583431ffd29644dcbd54421bd661161b346161ddbf1268dfe88062f7184"
+    },
+    "existingRegistryIdentity": {
+      "patchID": "OWNER_PATCH_031",
+      "status": "APPROVED",
+      "approvedBlob": "9ca7b13c718fbcaa38e4ee448ecde4460d29496e",
+      "approvedPatchDigest": "b324e71fbc5aafdcc7fa90560591697f681bcfdda53d1a61fdcb62244c175851"
+    },
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_9531a6d37964",
+      "commit": "9531a6d3796401af9104e42ae9d4cf209258f38f",
+      "subject": "Integrate original Inspector cohort on current source",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from 9531a6d3796401af9104e42ae9d4cf209258f38f: Integrate original Inspector cohort on current source. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/Features/Reader/macOS/IbarotTextVC.swift",
+    "historicalGuardType": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "1cedad4692e09221c95cadc87587a4e07e6c4091",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "a04ed7c989f2696a7cd9feba4bae4ed9fc44744b",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 30521,
+      "sha256": "47f74b3788f6c3230fb5104c87d902be357116b3a01c3d6b2b989be6f3301510"
+    },
+    "previousReviewedSource": {
+      "object": "a04ed7c989f2696a7cd9feba4bae4ed9fc44744b",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "b6e65109c0d231c73f8799ea5327ff7128ddbef2",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/052-source.patch",
+      "bytes": 11198,
+      "sha256": "8d7be1ff274c4bb5b9fc81b881113a22d67fcf83c0c9995aa9399207421f18e4"
+    },
+    "existingRegistryIdentity": null,
+    "sourceEvidence": {
+      "kind": "UNCHANGED_INHERITED_SOURCE",
+      "previousSource": "8b60682ca9ad568484c77c59470c82bd3fec372a",
+      "blobEqualToPreviousSource": true,
+      "lastObservedHistoryCommit": "9aca10eb80315dfe4013268f0a96c44466e89e90",
+      "parents": [
+        "9ab9261f5f145eec7f1c510fa74e9076f766ca3d"
+      ],
+      "subject": "Fix macOS Reader edition ownership and queued native presentation",
+      "historyCommitBlobVerified": true,
+      "scope": "Exact inherited provenance; does not transfer runtime acceptance or create a signed approval"
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false,
+    "maintainedUpstreamDelta": {
+      "path": "patches/maintained-upstream/052-source.patch",
+      "bytes": 13427,
+      "sha256": "7c1a47c3a1f4fa32b89cb2208ad961fa1a679cf0bb64871db1bb2479a4aa687e"
+    }
+  },
+  {
+    "path": "Source/Features/Reader/macOS/Navigation.swift",
+    "historicalGuardType": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "9ba1136184f18daa008962f131cc9a52beea3255",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "b98d2b6ba04626c534c5f7b24108ddf2ff8a4bc0",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 3431,
+      "sha256": "b3ff28711a720e1c85c7ca3995c1513ac416fa4433e3e1ca69c5627ae8e8a202"
+    },
+    "previousReviewedSource": {
+      "object": "9ba1136184f18daa008962f131cc9a52beea3255",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "9ba1136184f18daa008962f131cc9a52beea3255",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/053-source.patch",
+      "bytes": 1297,
+      "sha256": "3c84d6de8c351ef73bf396cf216cc671ca0c87a10205953b8eee53ee2cd0d3da"
+    },
+    "existingRegistryIdentity": null,
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_45ff12ef75d9",
+      "commit": "45ff12ef75d9a0e0854e70e857ebc62fdcab9e38",
+      "subject": "fix(reader): cancel abandoned navigation slider requests",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from 45ff12ef75d9a0e0854e70e857ebc62fdcab9e38: fix(reader): cancel abandoned navigation slider requests. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/Features/Reader/macOS/SidebarVC.swift",
+    "historicalGuardType": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "2190ed8e2dd342be75219b6aec9cbdc6bb48e401",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "9763bb6c7b7803f52dd5221b469f3df32f8f3981",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 11314,
+      "sha256": "59f79dd84a68ac185334c13156d105808d12f21f395256394e1cc535ce79068b"
+    },
+    "previousReviewedSource": {
+      "object": "2190ed8e2dd342be75219b6aec9cbdc6bb48e401",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "2190ed8e2dd342be75219b6aec9cbdc6bb48e401",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/054-source.patch",
+      "bytes": 589,
+      "sha256": "aab8424bb7c59a8c18ee20a13cea4849698f7be549db460610a0be210bc831f5"
+    },
+    "existingRegistryIdentity": null,
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_70a7fb59517c",
+      "commit": "70a7fb59517c8070c404a50db3162f2d7f48739e",
+      "subject": "Fix active reader TOC filtering after source replacement",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from 70a7fb59517c8070c404a50db3162f2d7f48739e: Fix active reader TOC filtering after source replacement. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/Features/Search/Models/CopyableResult.swift",
+    "historicalGuardType": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "fcd8e53a09eb2a5c0bc9c51352576c8b7ef7b110",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "e8c98af739dc2ac30c3e94af1c5c78ff527e1658",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 2964,
+      "sha256": "16d76f7ef7c4fea674cdd8c09d56857fbecb10a7307027c3a127fe704f059b36"
+    },
+    "previousReviewedSource": {
+      "object": "fcd8e53a09eb2a5c0bc9c51352576c8b7ef7b110",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "23a3e0d0e990bc9d8390b906f4c754f68a652992",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/055-source.patch",
+      "bytes": 920,
+      "sha256": "f9dde3f3d18732368dafab6edd4bd50de9f41845637edd5a55a68ebed77fa32a"
+    },
+    "existingRegistryIdentity": null,
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_9abdf30199d1",
+      "commit": "9abdf30199d13198fc6ae4b2abeefffb4a8b7b8f",
+      "subject": "Preserve canonical source references in generic result copying",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from 9abdf30199d13198fc6ae4b2abeefffb4a8b7b8f: Preserve canonical source references in generic result copying. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/Features/Search/Models/SearchResultBuffer.swift",
+    "historicalGuardType": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "e764570d667d393b60b4427fce1663c0567a899e",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "0e60443c34eb743ba265a513db2752c60263b029",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 2812,
+      "sha256": "a03774efd73700c42ec967c6a6f7c83bf361199dfc2eae825290a1f78b67fa76"
+    },
+    "previousReviewedSource": {
+      "object": "e764570d667d393b60b4427fce1663c0567a899e",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "e764570d667d393b60b4427fce1663c0567a899e",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/056-source.patch",
+      "bytes": 1450,
+      "sha256": "69c54b9e1e9c2728541ba1463f4f68c69e39be23d4ed548b7e4d4c3d729e1537"
+    },
+    "existingRegistryIdentity": null,
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_8e3660927a35",
+      "commit": "8e3660927a35c45ccf1cccb0bb368bfeba038c50",
+      "subject": "Fix cancelled search buffer timers draining replacement batches",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from 8e3660927a35c45ccf1cccb0bb368bfeba038c50: Fix cancelled search buffer timers draining replacement batches. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/Features/Search/ViewModel/Extensions/Search+Execution.swift",
+    "historicalGuardType": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "43b7466bfc59bbdc30ee9dca7f9f0276bbb9e4d9",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "1c6b30f04d90b3f883ffcfe6249de1d522d32d07",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 13731,
+      "sha256": "170c63332d8c380660ba6ccf7bd5ff6e3864e1285f5bf00eedae88faafe6fa4e"
+    },
+    "previousReviewedSource": {
+      "object": "1c6b30f04d90b3f883ffcfe6249de1d522d32d07",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "553a799d1f872c657de3342f72531d4b50e09aa7",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/057-source.patch",
+      "bytes": 9077,
+      "sha256": "80fdb6f9e16aae77696ee72a090dd042a30ebbbe541f99179740dad74df8349e"
+    },
+    "existingRegistryIdentity": {
+      "patchID": "OWNER_PATCH_033",
+      "status": "APPROVED",
+      "approvedBlob": "e73621623ecf79e2166a9020677e2cef64ef15db",
+      "approvedPatchDigest": "6b39d83e7cefd16fcf34569c1cb1f5312765a462c8c380006ef941d1615f7239"
+    },
+    "sourceEvidence": {
+      "kind": "UNCHANGED_INHERITED_SOURCE",
+      "previousSource": "8b60682ca9ad568484c77c59470c82bd3fec372a",
+      "blobEqualToPreviousSource": true,
+      "lastObservedHistoryCommit": "fcaae55fd886c10c1b30a3f5d6cc5ae2ffb05ab4",
+      "parents": [
+        "2e36931377df594ee6dc619025480c66d4a0c31c"
+      ],
+      "subject": "Share original user-data storage safely with native extensions",
+      "historyCommitBlobVerified": true,
+      "scope": "Exact inherited provenance; does not transfer runtime acceptance or create a signed approval"
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false,
+    "maintainedUpstreamDelta": {
+      "path": "patches/maintained-upstream/057-source.patch",
+      "bytes": 10223,
+      "sha256": "54dc58d01e92769a7d488afd41090a51b72f683a373b2bfbe524c09dbaa421f2"
+    }
+  },
+  {
+    "path": "Source/Features/Search/ViewModel/SearchHitResolver.swift",
+    "historicalGuardType": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "16b2706f4f4a2e38303eb0635f041c67adbd88ed",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "9cf2a6f85b9c9bfd235a6d9816b877383abacfb0",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 6303,
+      "sha256": "55182790db953b65202ef541627a36c9165dc62c3a4ca7a70bfdbb0a34a16a93"
+    },
+    "previousReviewedSource": {
+      "object": "9cf2a6f85b9c9bfd235a6d9816b877383abacfb0",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "16b2706f4f4a2e38303eb0635f041c67adbd88ed",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/058-source.patch",
+      "bytes": 6446,
+      "sha256": "2a1a63a2fe94df5af9fc082c5853b2319656fc1cca05a9b3076481a7e903bf4e"
+    },
+    "existingRegistryIdentity": null,
+    "sourceEvidence": {
+      "kind": "UNCHANGED_INHERITED_SOURCE",
+      "previousSource": "8b60682ca9ad568484c77c59470c82bd3fec372a",
+      "blobEqualToPreviousSource": true,
+      "lastObservedHistoryCommit": "e671155e2dfc43d0b2b14bd816bc030910833e68",
+      "parents": [
+        "e4982e89c08ac558dea43d34b2ff733715e50916"
+      ],
+      "subject": "fix(search): bind snippet tasks to full request identity",
+      "historyCommitBlobVerified": true,
+      "scope": "Exact inherited provenance; does not transfer runtime acceptance or create a signed approval"
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false,
+    "maintainedUpstreamDelta": {
+      "path": "patches/maintained-upstream/058-source.patch",
+      "bytes": 6446,
+      "sha256": "2a1a63a2fe94df5af9fc082c5853b2319656fc1cca05a9b3076481a7e903bf4e"
+    }
+  },
+  {
+    "path": "Source/Features/Search/iOS/SearchComponents.swift",
+    "historicalGuardType": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "f2d54d4ecb370af011054fa1dfe65a8350d1575f",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "3c0da17d1b09adac827b35859940fcfbdc575b77",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 37388,
+      "sha256": "85620f580f9370645008a1d495c9bcd0cfe43a7f21070c0809f3420e47fc4a35"
+    },
+    "previousReviewedSource": {
+      "object": "505eb9ff52842307b8b800a0cd207e151e6416bf",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "06246b43616fc0d5827c990b28e9769b9ebc5295",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/059-source.patch",
+      "bytes": 4231,
+      "sha256": "a9765f7f6d4821d0bf6e5f0def4a6e8694ad6231ea583c48b2c1f7a3af31e205"
+    },
+    "existingRegistryIdentity": {
+      "patchID": "OWNER_PATCH_035",
+      "status": "APPROVED",
+      "approvedBlob": "505eb9ff52842307b8b800a0cd207e151e6416bf",
+      "approvedPatchDigest": "078d81333a16c48af7f5614ea275e70873e1ba84f9f9f4f62db8c7d95c3a758f"
+    },
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_e163a620a931",
+      "commit": "e163a620a931d7972dd8cfefde06e398dd3874a7",
+      "subject": "fix(search): hide Save Results when no action is connected",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from e163a620a931d7972dd8cfefde06e398dd3874a7: fix(search): hide Save Results when no action is connected. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/Features/Search/iOS/SearchResultsListView.swift",
+    "historicalGuardType": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "1354ba65a888ad38683e1f39bf57a13a81034046",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "d4fa7b1a930a02047cc6b94e9a522a863166e7dd",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 24773,
+      "sha256": "21b5827d4b9983053329a01377bc1d2f4dff8c3d4fcc0b85118ffbc7ace0f195"
+    },
+    "previousReviewedSource": {
+      "object": "ffafc7945e802eb44e22bb9606eb024637bbdb7c",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "1ae742e7c369a5797db7c08ed22c36d63bfbe4d5",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/060-source.patch",
+      "bytes": 19826,
+      "sha256": "b26e798ffa2e1fb6569865b8b3a10fd148e644204d7df9a28e6768faadf01a97"
+    },
+    "existingRegistryIdentity": {
+      "patchID": "OWNER_PATCH_037",
+      "status": "APPROVED",
+      "approvedBlob": "f1ae6a7839ee8915b78757f8b0fe1637612b86eb",
+      "approvedPatchDigest": "8473487ababd2dabc70d630bba6f0ea840c53f4e393b0d4b1a983acc5839cce7"
+    },
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_12eb2896a842",
+      "commit": "12eb2896a842da732d2d2450ce9a6facf3e12d04",
+      "subject": "Localize legacy search result location labels",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from 12eb2896a842da732d2d2450ce9a6facf3e12d04: Localize legacy search result location labels. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/Features/Search/iOS/iOSSearchFilterViewController.swift",
+    "historicalGuardType": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "ad057e54c475dd7bbe5134c2e83f4ef47b484d80",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "2c50511983cfc4661f18c1575b5221e4a00f4f84",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 14928,
+      "sha256": "58f7b72a83212b8a5baa922f9012fcdba044586ae767078d7647d2c32cda5b9a"
+    },
+    "previousReviewedSource": {
+      "object": "88159e1ce914ed5b081e72223d3fe85b4896c11c",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "13653841d4b2eb7715fc5cfeef66cb159ba9cecf",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/061-source.patch",
+      "bytes": 5801,
+      "sha256": "4c6d589c30fcacf8689ed707549276a908f45d0b67315a52f0c156ce1c5f8749"
+    },
+    "existingRegistryIdentity": {
+      "patchID": "OWNER_PATCH_038",
+      "status": "APPROVED",
+      "approvedBlob": "88159e1ce914ed5b081e72223d3fe85b4896c11c",
+      "approvedPatchDigest": "3c37334ba416305536dd8eb5684397bbaa2b66f2fe4545aae35c8572ab2722ad"
+    },
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_7613229863af",
+      "commit": "7613229863afff7befd514aa47afcdc9a0f83fca",
+      "subject": "Fix search sidebar refresh after external selection changes",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from 7613229863afff7befd514aa47afcdc9a0f83fca: Fix search sidebar refresh after external selection changes. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/Features/Search/macOS/OptionSearchPopover.swift",
+    "historicalGuardType": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "8863c422cb024fe9968d4f6a56d5fb697dfd2176",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "06a19ef3757254b5d779c078aa595579ee86008a",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 2499,
+      "sha256": "1cf25ba8fee6065ce2e35ec513fa6d53eb68034c45a61e7f3dd8677765021e09"
+    },
+    "previousReviewedSource": {
+      "object": "06a19ef3757254b5d779c078aa595579ee86008a",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "8863c422cb024fe9968d4f6a56d5fb697dfd2176",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/062-source.patch",
+      "bytes": 1592,
+      "sha256": "dd8760e9d38349566441d0fb931393a777481754c4daed67a6024f7053410fd0"
+    },
+    "existingRegistryIdentity": null,
+    "sourceEvidence": {
+      "kind": "UNCHANGED_INHERITED_SOURCE",
+      "previousSource": "8b60682ca9ad568484c77c59470c82bd3fec372a",
+      "blobEqualToPreviousSource": true,
+      "lastObservedHistoryCommit": "9aca10eb80315dfe4013268f0a96c44466e89e90",
+      "parents": [
+        "9ab9261f5f145eec7f1c510fa74e9076f766ca3d"
+      ],
+      "subject": "Fix macOS Reader edition ownership and queued native presentation",
+      "historyCommitBlobVerified": true,
+      "scope": "Exact inherited provenance; does not transfer runtime acceptance or create a signed approval"
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false,
+    "maintainedUpstreamDelta": {
+      "path": "patches/maintained-upstream/062-source.patch",
+      "bytes": 1592,
+      "sha256": "dd8760e9d38349566441d0fb931393a777481754c4daed67a6024f7053410fd0"
+    }
+  },
+  {
+    "path": "Source/Features/Search/macOS/OptionSearchVC.swift",
+    "historicalGuardType": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "2d2a5651b8030872c4494a1a72e0ef64ac5254fe",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "aaf0f4561d2875f7eafcdbea888e2a944c7d74d2",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 28083,
+      "sha256": "1980c02d174f4e2b6a6e3286d6c8b528eec9b1bd5d147f08f5bdf7a73dde6bc7"
+    },
+    "previousReviewedSource": {
+      "object": "aaf0f4561d2875f7eafcdbea888e2a944c7d74d2",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "240c7a3437c6ed58fbb4e32520536721fb56ca2a",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/063-source.patch",
+      "bytes": 5017,
+      "sha256": "c4191c9c4d6a323667a35f82b8481943b6d410e3146bad149f832f0d23ccd52c"
+    },
+    "existingRegistryIdentity": null,
+    "sourceEvidence": {
+      "kind": "UNCHANGED_INHERITED_SOURCE",
+      "previousSource": "8b60682ca9ad568484c77c59470c82bd3fec372a",
+      "blobEqualToPreviousSource": true,
+      "lastObservedHistoryCommit": "9aca10eb80315dfe4013268f0a96c44466e89e90",
+      "parents": [
+        "9ab9261f5f145eec7f1c510fa74e9076f766ca3d"
+      ],
+      "subject": "Fix macOS Reader edition ownership and queued native presentation",
+      "historyCommitBlobVerified": true,
+      "scope": "Exact inherited provenance; does not transfer runtime acceptance or create a signed approval"
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false,
+    "maintainedUpstreamDelta": {
+      "path": "patches/maintained-upstream/063-source.patch",
+      "bytes": 5215,
+      "sha256": "fee8ca13d388ce2466baea1237d8a38ba28d0f7febbb278ad7fe1bc59c8e45bd"
+    }
+  },
+  {
+    "path": "Source/Features/Setting/SettingsView.swift",
+    "historicalGuardType": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "47aa588f3ca41fffb303e823e44958b2627e8df1",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "46e66a4bb39aec5c3ba8b63a0680c6ec5aab6a00",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 22494,
+      "sha256": "34083a3deb9dab9e54a4979bc2a2933627e1ff83a522170f2e97a8dd959a48bd"
+    },
+    "previousReviewedSource": {
+      "object": "46e66a4bb39aec5c3ba8b63a0680c6ec5aab6a00",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "96b116fe791d46a4c940e5ad3f0c5a21420de020",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/064-source.patch",
+      "bytes": 11011,
+      "sha256": "c7030e855314241f2287ae7a15dbec3a1278b00c948c9b8336112dbdf6109450"
+    },
+    "existingRegistryIdentity": {
+      "patchID": "OWNER_PATCH_039",
+      "status": "APPROVED",
+      "approvedBlob": "6de6dc461eb148525e001c7e2ddcf9ba3581b14c",
+      "approvedPatchDigest": "8b86c34a7b986f42d1755b5f30337cc09fd035b31275d5a3928ea48fd15f4aee"
+    },
+    "sourceEvidence": {
+      "kind": "UNCHANGED_INHERITED_SOURCE",
+      "previousSource": "8b60682ca9ad568484c77c59470c82bd3fec372a",
+      "blobEqualToPreviousSource": true,
+      "lastObservedHistoryCommit": "60287d6df0ae8fcceb65b3e4481d9d981e7285fc",
+      "parents": [
+        "cfda7f576b19c4507597c1bd48f36747b3627e81"
+      ],
+      "subject": "Add scoped native editor preferences and lossless draft handoff host",
+      "historyCommitBlobVerified": true,
+      "scope": "Exact inherited provenance; does not transfer runtime acceptance or create a signed approval"
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false,
+    "maintainedUpstreamDelta": {
+      "path": "patches/maintained-upstream/064-source.patch",
+      "bytes": 14360,
+      "sha256": "a2c4d4b5bad621f0059d19d419643628059d75e62b727e491af6951075ce65ae"
+    }
+  },
+  {
+    "path": "Source/Features/Setting/SettingsViewModel.swift",
+    "historicalGuardType": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "a058564182673e70a7e885dedfd7510c0fbf5ccc",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "272d29869d5c64ad8a1077183b621354145d831c",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 11036,
+      "sha256": "edaee06185ec277aa981be0f84505f2f7c9398bd1fc0be96b3a0b047af1b1ddc"
+    },
+    "previousReviewedSource": {
+      "object": "a058564182673e70a7e885dedfd7510c0fbf5ccc",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "a058564182673e70a7e885dedfd7510c0fbf5ccc",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/065-source.patch",
+      "bytes": 2871,
+      "sha256": "21b18f83358a36c1c89ef763a12096197d0983d746518b8c8db4ba31a258b70d"
+    },
+    "existingRegistryIdentity": null,
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_5a64f636199f",
+      "commit": "5a64f636199f61645871192dedfe6497425d8c9f",
+      "subject": "Preserve Settings completion through annotation folder collision",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from 5a64f636199f61645871192dedfe6497425d8c9f: Preserve Settings completion through annotation folder collision. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/Localizable.xcstrings",
+    "historicalGuardType": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "2be61f6ca2a3975aaf89eddec24e5808e27e0085",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "3c1da6042c181c286e80c660ccedcaab1211aaf3",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 429774,
+      "sha256": "c2d60447237306440274314406c9299af5ff7ce7754f182804169d2ea3e42853"
+    },
+    "previousReviewedSource": {
+      "object": "db4c980546fbb25111a7240bb1174d73386aa416",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "bbc0c3eff843f58c9cea0ac30aa76c2a9ffcf710",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/066-source.patch",
+      "bytes": 608322,
+      "sha256": "cc6009de57c8ea281911b079a9d797ec18d9e6ae74ee3f6317dc0a5f703bd303"
+    },
+    "existingRegistryIdentity": {
+      "patchID": "OWNER_PATCH_040",
+      "status": "APPROVED",
+      "approvedBlob": "61fe4e5f53a2c019dca6050e46f442399d241048",
+      "approvedPatchDigest": "7bda1bf0044580fd2802e597898433a74f2771aacd59ae7de5e35f74033a12de"
+    },
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_3612f66ea008",
+      "commit": "3612f66ea008ad3d501f3a5b4e528492b99a9913",
+      "subject": "fix(command-palette): localize command counts in all supported languages",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from 3612f66ea008ad3d501f3a5b4e528492b99a9913: fix(command-palette): localize command counts in all supported languages. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/UI/iOS/MaktabahApp.swift",
+    "historicalGuardType": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "4328c412cb7a88704884fe29b75db04987f404d3",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "111bdf70a298cc2f4b0ee264f2581a21aa4ba536",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 17782,
+      "sha256": "42a725687972dcbc08ab7eba22ae6fea681b3abdd13405776d879124871220e5"
+    },
+    "previousReviewedSource": {
+      "object": "cb7c27c0e454aa9a45d3ea92bca427512fffb431",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "bf4e4e5d9106635604243e00d2abadd53c5f1205",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/067-source.patch",
+      "bytes": 13248,
+      "sha256": "71e46debbad348256c317e2cfa54a4ae17752ca3875899f11ad5580117143ceb"
+    },
+    "existingRegistryIdentity": {
+      "patchID": "OWNER_PATCH_041",
+      "status": "APPROVED",
+      "approvedBlob": "e31beffea5b2f693eada17c631c3223c70fccef7",
+      "approvedPatchDigest": "152338d24452c677c2d21bf524744a0b13863d0106ccc640961f3c8edd92dfaf"
+    },
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_d099ac908c06",
+      "commit": "d099ac908c06b6413fa03acb18727456777f05c5",
+      "subject": "Restore original four-extension target graph on current shared engines",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from d099ac908c06b6413fa03acb18727456777f05c5: Restore original four-extension target graph on current shared engines. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/UI/iOS/Managers/UserFontManager.swift",
+    "historicalGuardType": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "5caad31a8720681a60165ce1fbc86599de6e0056",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "33ec3fdf43edd0d0ef89c0ab3e853dd582f2f26f",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 10500,
+      "sha256": "93ed765fa21e029268f51ce348a059b7e579c6c2bf1b12bca9194b58f300a095"
+    },
+    "previousReviewedSource": {
+      "object": "5caad31a8720681a60165ce1fbc86599de6e0056",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "5caad31a8720681a60165ce1fbc86599de6e0056",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/068-source.patch",
+      "bytes": 11702,
+      "sha256": "adcc8413b76590bb4cbb766053bf9712d04bc6eb75578a25b96bbcefff44f56f"
+    },
+    "existingRegistryIdentity": null,
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_9a8006f61f2f",
+      "commit": "9a8006f61f2f367b01a56bcba4c95f710b64a0b4",
+      "subject": "Preserve custom fonts and reader choice when deletion fails",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from 9a8006f61f2f367b01a56bcba4c95f710b64a0b4: Preserve custom fonts and reader choice when deletion fails. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/UI/iOS/Managers/iOSNavigationManager.swift",
+    "historicalGuardType": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "32046c0b2c468fa4e7b312b1474b582c751da1aa",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "3a5be6b98b45fa8dd5c1a294a6c5b93729b2b648",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 57096,
+      "sha256": "bb56d3e2b8e471e57d4951b58bccb27c82d0afc749568e84399cc25d16c83003"
+    },
+    "previousReviewedSource": {
+      "object": "3a5be6b98b45fa8dd5c1a294a6c5b93729b2b648",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "1f18b94eb518e265924d3f8cc2548a35f877a153",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/069-source.patch",
+      "bytes": 32149,
+      "sha256": "3a41d5f8937a339484a85f9f3d575f803f774999bca0b76839b2bc0ed701dafd"
+    },
+    "existingRegistryIdentity": {
+      "patchID": "OWNER_PATCH_043",
+      "status": "APPROVED",
+      "approvedBlob": "120516355b2de96c2ba36a533bc566405db44b44",
+      "approvedPatchDigest": "6612dee2202e098a4a61540fa203cf9b3c3547b1a6ca67d63b42f3b9e8a17429"
+    },
+    "sourceEvidence": {
+      "kind": "UNCHANGED_INHERITED_SOURCE",
+      "previousSource": "8b60682ca9ad568484c77c59470c82bd3fec372a",
+      "blobEqualToPreviousSource": true,
+      "lastObservedHistoryCommit": "7418804067d5b8824e4d7d4b9fdcd54c51a76804",
+      "parents": [
+        "2b12e74c0886ec939f812652ec38699ed3a73004"
+      ],
+      "subject": "fix(reader): preserve selected editions across iOS reading sessions",
+      "historyCommitBlobVerified": true,
+      "scope": "Exact inherited provenance; does not transfer runtime acceptance or create a signed approval"
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false,
+    "maintainedUpstreamDelta": {
+      "path": "patches/maintained-upstream/069-source.patch",
+      "bytes": 50600,
+      "sha256": "70f4823d550a3ae972f406f58d253e72a0c03047314c5475c97a4818989d7954"
+    }
+  },
+  {
+    "path": "Source/UI/iOS/Managers/iOSReaderSessionManager.swift",
+    "historicalGuardType": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "217bbb011c09173f292f738375b7b63f0aa5e4b5",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "bbde100cf271260421a8641caf6c32b7690e92a3",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 7276,
+      "sha256": "146a3238aadf26e506353be14e841cf577f25053be327395850bbdfa83c11123"
+    },
+    "previousReviewedSource": {
+      "object": "08d95eeebf110dc9cc046d0c0425c4e8f454d039",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": null,
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/070-source.patch",
+      "bytes": 7880,
+      "sha256": "717b72bbee3ed8eb921d93004dac21de12f1936fcf50e6ae7b6d1b29c429609c"
+    },
+    "existingRegistryIdentity": {
+      "patchID": "OWNER_PATCH_044",
+      "status": "APPROVED",
+      "approvedBlob": "4f4bd2003ec8237995198eba6bf4eb078af9d21c",
+      "approvedPatchDigest": "ae2eeba441eaee6b093442553bf613fe329a3d542653600756f75147acb61921"
+    },
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_c058e8dad687",
+      "commit": "c058e8dad687b067f66992d38de1fcd73084a2c7",
+      "subject": "Preserve newer iOS reader sessions before load and serial writes",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from c058e8dad687b067f66992d38de1fcd73084a2c7: Preserve newer iOS reader sessions before load and serial writes. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/UI/iOS/Views/iOSMainView.swift",
+    "historicalGuardType": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "14475c6a8454321809810e35d50ba9dbab5dbb3b",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "643e5db68386846cd3ac208f4534f98dbeffa45f",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 35540,
+      "sha256": "21a5e56a8633f3bde9560fafb9992403222e85e3de018f08db5f5444aba3f224"
+    },
+    "previousReviewedSource": {
+      "object": "97c6b4c35949dc80c79e28ca2f0792c19fa4a9ed",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "ec4d54c3eeb2272a79d8be3bbe843d943368d222",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/071-source.patch",
+      "bytes": 18089,
+      "sha256": "c7b9229e4cb46fadd987ef4315f3c2323c5057c62e088ad4b0526ba8f785d163"
+    },
+    "existingRegistryIdentity": {
+      "patchID": "OWNER_PATCH_047",
+      "status": "APPROVED",
+      "approvedBlob": "752835667b8e5a7e534e9181412c39c263d0fa36",
+      "approvedPatchDigest": "b87effed75675eca07a64d0b94a73b59d42ba5aa54db7079b4129446abfa4084"
+    },
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_555b1aeb707c",
+      "commit": "555b1aeb707c16a2f4422da6d18df44f0259c472",
+      "subject": "Activate original Spotlight library integration",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from 555b1aeb707c16a2f4422da6d18df44f0259c472: Activate original Spotlight library integration. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/UI/iOS/Wrappers/iOSIbarotTextView.swift",
+    "historicalGuardType": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "fa5430a8ee65318f65fbcdfd0e5d5f68a0f4b912",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "69b164ab3e38863f8ff13b3002f1a9cf2651e1b6",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 68477,
+      "sha256": "d2f51a51d04fef64bac9267905434acddcf5c47d95d55bdb436963827a065a96"
+    },
+    "previousReviewedSource": {
+      "object": "273d47c792eef5150c64a9342ef6d18786f36741",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "273c0d145b1b76b1bd506b61d827c4ed8764d6fe",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/072-source.patch",
+      "bytes": 25528,
+      "sha256": "22e29dadc2670f669f63af2c6866ff5b22f710c9b2b80d7ec5d1cd4ea120f00c"
+    },
+    "existingRegistryIdentity": {
+      "patchID": "OWNER_PATCH_050",
+      "status": "APPROVED",
+      "approvedBlob": "273d47c792eef5150c64a9342ef6d18786f36741",
+      "approvedPatchDigest": "5be27fe3c7eb877a784968e377dc7028cf515605263b32339faf68d0e3476828"
+    },
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_05a7e80f3e38",
+      "commit": "05a7e80f3e386f15d063ed3e934b93186bbf4558",
+      "subject": "Merge current Reader Study corrections and original Guide Debug admission",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from 05a7e80f3e386f15d063ed3e934b93186bbf4558: Merge current Reader Study corrections and original Guide Debug admission. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/UI/macOS/Add-On View/SearchField/DSFSearchField.swift",
+    "historicalGuardType": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "144b81dfda92fabbdec7798f4e25294940b7e5f9",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "59317683e15359c5e65dad215c8fc5e238998b46",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 9470,
+      "sha256": "3b3eb0d9fd8278f2c2e48cb9f8e6e997418b488a55a03c9ca3f9bd3bf2abdad9"
+    },
+    "previousReviewedSource": {
+      "object": "144b81dfda92fabbdec7798f4e25294940b7e5f9",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "144b81dfda92fabbdec7798f4e25294940b7e5f9",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/073-source.patch",
+      "bytes": 790,
+      "sha256": "7ee90b78fa02d395330d140e361ef869955d8196d56968c4b6b845a016ce93d1"
+    },
+    "existingRegistryIdentity": null,
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_ae7077013c6e",
+      "commit": "ae7077013c6e3806a270c46d132cbf409027968f",
+      "subject": "fix(search): forward ordinary macOS search-field mouse events",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from ae7077013c6e3806a270c46d132cbf409027968f: fix(search): forward ordinary macOS search-field mouse events. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/UI/macOS/AppDelegate.swift",
+    "historicalGuardType": "UNAUTHORIZED_UPSTREAM_MODIFICATION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "eb4f546d5f4f34641750eb988c55d55475f85327",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "09937add1fca60a0c16e3cb9f16a267a4051d06e",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 31553,
+      "sha256": "fa7d9fcc47e8a441b60daa41cb853bc174e93716b764d4797ef752dd33409e63"
+    },
+    "previousReviewedSource": {
+      "object": "eb4f546d5f4f34641750eb988c55d55475f85327",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "d3bb7137947b6bc35d1a1ff8a153421a3682a7a2",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/074-source.patch",
+      "bytes": 1087,
+      "sha256": "562b2c832f3eb7866a216bed63694d58b0d85a73d84799ad3c8e0c10c5fe5625"
+    },
+    "existingRegistryIdentity": null,
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_24ec29ec41e2",
+      "commit": "24ec29ec41e2c97be065d4fde0de93801042a1fc",
+      "subject": "Keep restored reader sessions eligible for a durable save retry",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from 24ec29ec41e2c97be065d4fde0de93801042a1fc: Keep restored reader sessions eligible for a durable save retry. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  },
+  {
+    "path": "Source/UI/macOS/TextView/IbarotTextView.swift",
+    "historicalGuardType": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "7017cf0eec928c0669e06bd34b35c8458cc814f6",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "fd1184f06d075654c4bfb1ab0eda6bdbf71b0a1e",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 56004,
+      "sha256": "da393ec0874b6615a2f01d784d33e1ce4542357fb75087a2537db76e742f9ed3"
+    },
+    "previousReviewedSource": {
+      "object": "fd1184f06d075654c4bfb1ab0eda6bdbf71b0a1e",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "f280079e4bc4b35c4c4fcc87fe361ef74bb0d3d7",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/075-source.patch",
+      "bytes": 32387,
+      "sha256": "2e477d88d2f00890eb1900c9687258653bd128f2644ef6e09b70dab929442188"
+    },
+    "existingRegistryIdentity": {
+      "patchID": "OWNER_PATCH_054",
+      "status": "APPROVED",
+      "approvedBlob": "e3b24ec57d2dac598aa794fd63f22c28dd57bb82",
+      "approvedPatchDigest": "c926a4a555de043b6d424d3eb3e135c5509c126ce8f79560b313f13f767208dc"
+    },
+    "sourceEvidence": {
+      "kind": "UNCHANGED_INHERITED_SOURCE",
+      "previousSource": "8b60682ca9ad568484c77c59470c82bd3fec372a",
+      "blobEqualToPreviousSource": true,
+      "lastObservedHistoryCommit": "9aca10eb80315dfe4013268f0a96c44466e89e90",
+      "parents": [
+        "9ab9261f5f145eec7f1c510fa74e9076f766ca3d"
+      ],
+      "subject": "Fix macOS Reader edition ownership and queued native presentation",
+      "historyCommitBlobVerified": true,
+      "scope": "Exact inherited provenance; does not transfer runtime acceptance or create a signed approval"
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false,
+    "maintainedUpstreamDelta": {
+      "path": "patches/maintained-upstream/075-source.patch",
+      "bytes": 40783,
+      "sha256": "a126edaff244aca33b50ba4bc21681666f6ac294a8dedf3af91bda92c075fc7d"
+    }
+  },
+  {
+    "path": "Source/iOS-Info.plist",
+    "historicalGuardType": "UNAPPROVED_HUNK_DIFFERS_FROM_EXCEPTION",
+    "statusFromHistoricalBaseline": "M",
+    "base": {
+      "object": "6359948ac3c6adb449216a51f7eea2e624a61af1",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "head": {
+      "object": "613f9583bea91a0db48dfd449b09a2d94b455d5d",
+      "mode": "100644",
+      "kind": "blob",
+      "bytes": 1619,
+      "sha256": "060aa17f552f77d1893aeb7f1c5e6b04c08b748debb283a7416c8f57f43a5d9c"
+    },
+    "previousReviewedSource": {
+      "object": "2f8df58bafd1f291e3f8301f6ca88110fe70c5fd",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "maintainedUpstreamAtSamePath": {
+      "object": "8134c807cd51b8fce6792dd391b77306f0627199",
+      "mode": "100644",
+      "kind": "blob"
+    },
+    "exactMaintainedUpstreamMatchesAtAnyPath": [],
+    "historicalPatch": {
+      "path": "patches/historical-scope/076-source.patch",
+      "bytes": 1263,
+      "sha256": "369c5177080bf0b9b8a5f91a134f49eaf993c7cc3791b5646c887c3bb643f980"
+    },
+    "existingRegistryIdentity": {
+      "patchID": "OWNER_PATCH_051",
+      "status": "APPROVED",
+      "approvedBlob": "9fb969d36d812ccca1bf905d46cbe6b849c60792",
+      "approvedPatchDigest": "7920c08cd13f40b10f369355b88153926bf60cdbda5d3da4f0d050ff51dc23a2"
+    },
+    "sourceEvidence": {
+      "kind": "MATCHED_EXISTING_ORIGINAL_COMPONENT_REVIEW",
+      "component": "integration_release_20261205_d2a8b7fd7429",
+      "commit": "d2a8b7fd7429e1e116bdb0a12cb3b63d80a8c350",
+      "subject": "Integrate original shared-account picker into current Hanlin connection form",
+      "reviewPath": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+      "provenancePath": "docs/hq-integration/20261205-original-source-binding/PRODUCT-PROVENANCE.json",
+      "afterBlobVerified": true,
+      "afterBytesSHA256Verified": true,
+      "reviewReason": "Retain the exact original component object from d2a8b7fd7429e1e116bdb0a12cb3b63d80a8c350: Integrate original shared-account picker into current Hanlin connection form. Source identity review only; no historical runtime credit is transferred."
+    },
+    "historicalGeneratorSupportsChangeType": true,
+    "signedApprovalCreated": false,
+    "runtimeAcceptanceTransferred": false
+  }
+]

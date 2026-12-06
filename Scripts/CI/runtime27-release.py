@@ -211,8 +211,16 @@ def run(report, run_logged, controller):
     if run_logged([sys.executable, "Scripts/CI/run-faithful-ipad-matrix.py"],
                   "release-native-matrix-driver.log", 12600, interrupt_controller=controller):
         raise RuntimeError("The complete native matrix failed; production Release and distribution remain blocked")
+    # Same original phase budget already used by the staged producer. This adds
+    # only orchestration time; all genuine XCTest deadlines/assertions remain.
+    production_budget = 7200
+    if (root / "Source/ChavrusaText/SystemIntegration/Targets/targets.json").is_file():
+        additional = runpy.run_path(str(root / "Tests/HQ/system-integration/runtime/runtime_policy.py"))["orchestration_budget"](root)
+        production_budget += additional["additionalSeconds"]
+        report["system_surface_orchestration_budget"] = additional
+    report["production_driver_budget_seconds"] = production_budget
     if run_logged([sys.executable, "Scripts/CI/run-faithful-production-release.py"],
-                  "release-production-driver.log", 7200, interrupt_controller=controller):
+                  "release-production-driver.log", production_budget, interrupt_controller=controller):
         raise RuntimeError("The genuine full-corpus Release UI gate failed or did not execute")
     build = reverify_original_inputs(root, report, out / "after-release-inputs")
     return complete_release(root, report, manifest, manifest_sha, build)

@@ -1,0 +1,68 @@
+{
+  "fetched_missing_blobs": [
+    "0a5d2c844bb47738590bfc07c50d448d1fc6fc9b",
+    "20f2da1b251bf796399257a5a03be23d14c99f24",
+    "2ee15ed4a1b65a2a47976aae6e40b89d02d00343",
+    "2ee4ba894d61065f9bf33a988f7506335e0a384f",
+    "323928d03321c06994560d5c9bc44b6997d1a745",
+    "62a8d564a24352037d2ef26e22385cd74bc6a8e1",
+    "70cb45c0ca9cee64039a4b81dd3809f577071ce7",
+    "7ebd5ad3bdc8b073d01616800406783887de3e27",
+    "8c656335238598ccdc154df42979b995b0b7b5f3",
+    "8d134827f1bc7f63c196e3781209b0f889b0847c",
+    "a6d8d0d159ac74cb0948ce12ad1cc14e4169710c",
+    "b6de9e4bb08ee512bf75dd07aa02ea33822e0e99",
+    "c2e1413388c4f30acdb155a020a0a937b7306b0f",
+    "d37aca66489afb5b1268fe183b5adc17aa120535",
+    "e06994f58e3e68376fe785fdcd875d5c4508b6ad",
+    "e5de21268c550a1575396b9b78dfb0e6cda57086",
+    "ffd9399a9528c64173727f6bfc20b7e7f2a731f9"
+  ],
+  "input_manifests": [
+    {
+      "path": "Scripts/CI/reviewed-composed-hanlin99-vendor.inputs.json",
+      "sha256": "77039dc0a917dacf88fe11ed9dc30ce87376507033a693eef19188f62946f5a0"
+    },
+    {
+      "path": "Scripts/CI/reviewed-composed-notebook-vendor.inputs.json",
+      "sha256": "29af695275aeeb9bbf31cfd328cf50fb62757a267e5428bfb07bef4496c69026"
+    },
+    {
+      "path": "Scripts/CI/reviewed-hanlin-consumer.inputs.json",
+      "sha256": "eca4bbc2ded98f8524c979f14ad7dd9e714292e357768f44fe63bbe470525f34"
+    },
+    {
+      "path": "Scripts/CI/reviewed-integration-release-vendor.inputs.json",
+      "sha256": "1ae26528beb123a65f7874d11d254d24632ad656c250a15cc90707cfad922f6c"
+    },
+    {
+      "path": "Scripts/CI/reviewed-local-engine-artifacts.inputs.json",
+      "sha256": "d9a63ce9c1be1c6a11ca88ec72eebf307cd045a95fe71331f4d117f10f409801"
+    },
+    {
+      "path": "Scripts/CI/reviewed-notebook-editor.inputs.json",
+      "sha256": "832438e4c9203ebcde15527f21fc47b48754eb000fc5c8187335da06e4b79182"
+    },
+    {
+      "path": "Scripts/CI/reviewed-selected15-vendor.inputs.json",
+      "sha256": "6a723e2b8a57935b9311268c67b666f8a728ab820c80b0fe614ea73706a37bf0"
+    },
+    {
+      "path": "Scripts/CI/reviewed-system-vendor.inputs.json",
+      "sha256": "8b98c1c363b7e4baf1d0676bd6f6de41345232d15ef2fb554fe357679694af07"
+    },
+    {
+      "path": "Scripts/CI/reviewed-vendor-semantics.inputs.json",
+      "sha256": "8423dae0002cce697d48a1a11d43fdae0a2a06f5c143420a56247fae8ed4e208"
+    },
+    {
+      "path": "Scripts/CI/reviewed-vendor-source.inputs.json",
+      "sha256": "43e166c8b19e6bd5fdba5395246e31b2a089db4ed9f39c510b91e8188830db32"
+    }
+  ],
+  "notebook_object_verified_in_original_submodule": "77da01acd4d37eb49bd0f7d1f0564127a38be10e",
+  "schema": "otzaria.selected15-original-vendor-history-readback/1",
+  "source_blobs": 110,
+  "source_changed": false,
+  "verification_exit": 0
+}

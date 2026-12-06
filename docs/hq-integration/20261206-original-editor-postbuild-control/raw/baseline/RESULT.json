@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+    "-B",
+    "/Users/m1/builds/otz-integration-editor-postbuild-82e3b3e5/baseline/postbuild_rejection_baseline.py",
+    "/Users/m1/builds/otz-integration-editor-postbuild-82e3b3e5/source"
+  ],
+  "returncode": 1,
+  "seconds": 0.13745975000000005,
+  "source_head": "5cbd1584c100b6bfdb0133347cf5cf1e5bc177a8",
+  "case_sha256": "2d8084b807007b0c1f78dc7d67aad73435d95de8f51020331451d761aa139b7b",
+  "summary": {
+    "tests": 6,
+    "failures": 6,
+    "errors": 0,
+    "native_tests": 0,
+    "fixture": "SYNTHETIC_METADATA_ONLY"
+  },
+  "native_builds": 0,
+  "stdout_sha256": "0e90e2c0efab287de744c728abcef35a851394e89f1004425226d22da5dbb209",
+  "stderr_sha256": "d8d9453845b1abef502fd4c590829693227bcf8c77f6f65688035ef50f173330"
+}

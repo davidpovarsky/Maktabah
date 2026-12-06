@@ -1,0 +1,22 @@
+{
+  "added_input": {
+    "after": "100644 blob c98f7eeab650ced2804cee0d577d74d336d08872\tScripts/CI/original-editor-application50b-debug03.inputs.json",
+    "before": "",
+    "bytes": 7159364,
+    "path": "Scripts/CI/original-editor-application50b-debug03.inputs.json",
+    "sha256": "b25bec49e5c45480c112aa6f7a3afdb153b09d09e6f6936f3aef45b2fd670c68"
+  },
+  "after_count": 14,
+  "all_guards_and_functions_unchanged": true,
+  "application_acceptance": false,
+  "before_count": 13,
+  "before_source": "5c0c198c534ce8c6f6786b387987c83ae62ab247",
+  "collector_after_sha256": "c1c2ca176466f41ef5a558d7d11149bef488db895633cea811630facb7af42d5",
+  "collector_before_sha256": "e6dd4583e09ab174840a086fccba79d96285f73beb7e7d65fd1369fe736d48b7",
+  "full_file_inverse_exact": true,
+  "genuine_packet_commit": "dff946eaa807e1d2eca11c746e0d8991e0f9115d",
+  "independent_source_review": "reader_system: exact original raw candidate plus actual source_tree and two original shared_runtime annotations; complete producer/N3 provenance retained",
+  "merge_commit": "f556a51c16d461501e550498c78ea63ce2344573",
+  "native_replays": 0,
+  "schema": "otzaria.original-debug-execution-input-closure/1"
+}

@@ -1,0 +1,35 @@
+{
+  "application_source_sha": "13831d9751a5b48d2b203a9e8f7819bd63b5744b",
+  "argv": [
+    "/opt/homebrew/bin/python3.12",
+    "Scripts/CI/hq-stage2-focused-apple.py",
+    "--preflight-only"
+  ],
+  "checkout_sha": "772c532abbfae2538a994670dca1f2bd732f02c1",
+  "cwd": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer",
+  "elapsed_seconds": 50.72,
+  "environment": {
+    "DEVELOPER_DIR": "/Applications/Xcode_27.2.app/Contents/Developer",
+    "EXPECTED_CHECKOUT_SHA": "772c532abbfae2538a994670dca1f2bd732f02c1",
+    "GIT_ATTR_NOSYSTEM": "1"
+  },
+  "exit": 1,
+  "finished": "2026-12-05T20:07:27.273845+00:00",
+  "native_ui_executed": 0,
+  "outputs": [
+    {
+      "bytes": 0,
+      "file": "original-hq-preflight.stdout.json",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1259,
+      "file": "original-hq-preflight.stderr.log",
+      "sha256": "2d858740e3a5d8e5980357827905b527a448b519f7c43fb73f3ab01b9cd847a7"
+    }
+  ],
+  "schema": "otzaria.sdk15-original-hq-source-preflight-execution/1",
+  "started": "2026-12-05T20:06:36.553784+00:00",
+  "status": " M Vendor/HanlinSDK\n",
+  "testflight_uploaded": false
+}

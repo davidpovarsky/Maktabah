@@ -1,0 +1,58 @@
+{
+  "actual_otzaria_new_helper_check": "Pending root standalone check after branch intake; original producer verification already passed and exact receipts retained",
+  "actual_zayit_archive_and_framework_verified": true,
+  "app_acceptance": false,
+  "baseline_engine_producer": "99f7927e4da72f2463417f5c2de2c4d20c6aa168",
+  "controls": {
+    "environment_note": "Two original suites need canonical TMPDIR on macOS; original /var alias failure is preserved in controls01, final controls02 pass without test/source edits",
+    "final_errors": 0,
+    "new_passed": 15,
+    "original_archive_cache_passed": 12,
+    "original_release_stages_passed": 26,
+    "original_zayit_passed": 8
+  },
+  "driver": {
+    "path": "Scripts/CI/hq-stage2-focused-apple.py",
+    "sha256": "5be9fc4c45a6202b92f24563a10401e746a01840828caa2adef59ce0c89400d1"
+  },
+  "full_app_blocker": "Original SDK installation/new coherent selected15 cohort and final source metadata preparation remain independent mandatory gates",
+  "implementation_source": "64b1cad9fdc29bd7e101e5d931cafb22288de72a",
+  "module": {
+    "path": "Scripts/CI/local_engine_artifacts.py",
+    "sha256": "ca2d231538b2084181491c9f18480961c34a05761d2129b7cad40ff347a1600b"
+  },
+  "native_build_executed": false,
+  "original_prepared_input_module_unchanged": true,
+  "preserved_original_functions_sha256": {
+    "prepare_original_hanlin": "4e6cd312f99dfa1da2a4392b0c5231e4d4b272c2edeaa7af9eef9eb05b29730c",
+    "rebuild_matching_zayit_framework": "39ea69d313dff3ce512d0ea66528d352bdec8df6cd4e00c0ea26117b88bda213",
+    "validate_framework_bindings": "b54caa6d8066befb1e42720b7affd4227e2cf882751af24b82f6202cbafed4da",
+    "validate_framework_metadata": "7ac4d4a591b0c3e83e5763b514e7e1c0477465633cb4e643c41dc8467ed0b049",
+    "zayit_build_plan": "118dc4c1cb58fdd7fbebffeee7a0e32ff08a0d585a12c3c908d54b069ac8dd18"
+  },
+  "product_source": "95c4e64ebbeefd2bf30fc6f3eb607d48cfb35f38",
+  "profile_input_paths_to_include_for_new_cohort": [
+    "Scripts/CI/local_engine_artifacts.py",
+    "Scripts/CI/reviewed-local-engine-artifacts.inputs.json",
+    "docs/hq-integration/20261205-original-engine-reuse/producers/otz/ARCHIVE-MANIFEST.json",
+    "docs/hq-integration/20261205-original-engine-reuse/producers/otz/FRAMEWORK.json",
+    "docs/hq-integration/20261205-original-engine-reuse/producers/otz/INPUTS.json",
+    "docs/hq-integration/20261205-original-engine-reuse/producers/otz/STATUS.json",
+    "docs/hq-integration/20261205-original-engine-reuse/producers/otz/native-occurrence-tests.log",
+    "docs/hq-integration/20261205-original-engine-reuse/producers/otz/original-framework-verify.log",
+    "docs/hq-integration/20261205-original-engine-reuse/producers/otz/original-xcframework.log",
+    "docs/hq-integration/20261205-original-engine-reuse/producers/zayit/artifact-manifest.json",
+    "docs/hq-integration/20261205-original-engine-reuse/producers/zayit/original-ios-xcframework-r3.log",
+    "docs/hq-integration/20261205-original-engine-reuse/producers/zayit/original-swift-native-r2.log",
+    "docs/hq-integration/20261205-original-engine-reuse/producers/zayit/rust-component-tests.log",
+    "docs/hq-integration/20261205-original-engine-reuse/producers/zayit/verify-xcframework-r3.log"
+  ],
+  "release_acceptance": false,
+  "review": {
+    "path": "Scripts/CI/reviewed-local-engine-artifacts.inputs.json",
+    "sha256": "d9a63ce9c1be1c6a11ca88ec72eebf307cd045a95fe71331f4d117f10f409801"
+  },
+  "root_archive_directory": "/Users/m1/builds/otz-integration-release-82e3b3e5/local-engine-artifacts",
+  "schema": "otzaria.original-local-engine-reuse-handoff/1",
+  "scope": "Exact source-qualified original Mac engine artifacts only; all app and SDK gates remain mandatory"
+}

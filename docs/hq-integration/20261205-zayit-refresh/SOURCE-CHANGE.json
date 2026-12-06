@@ -1,0 +1,20 @@
+{
+  "path": "Source/ZayitSearch/ZayitSearchDistribution.swift",
+  "parent": "196249bde20f61c8f570686937b7d178883420bc",
+  "beforeSHA256": "37c74b909d72a3f1f152535fbddfa48f8bcb3859e233b197aa8777f596f1f777",
+  "afterSHA256": "7031aa7e756a28e545b98237447ab5d8fa9308e7574a5e2ab5ea5ba2f4a86a3b",
+  "beforeBytes": 48214,
+  "afterBytes": 49351,
+  "startByte": 45434,
+  "originalMethodBytes": 1332,
+  "newMethodBytes": 2469,
+  "wholeFileInverse": true,
+  "causalBaseline": "baseline03/RESULT.json",
+  "actualBaseline": {
+    "PASS": 5,
+    "FAIL": 13,
+    "NOT_RUN": 0
+  },
+  "scope": "Original refresh only; new private request generation plus original selection/profile/package revision and cancellation fences. All install/remove/cancel/service/validation/storage code byte-identical.",
+  "candidateTests": "NOT_RUN"
+}

@@ -1,0 +1,72 @@
+{
+  "original_git_show_hydration": [
+    {
+      "object": "0a5d2c844bb47738590bfc07c50d448d1fc6fc9b",
+      "bytes": 24141,
+      "source": "5abf96f6ea7c9961bfe807d140cafffdfd9b1eb4",
+      "path": "Vendor/SefariaMobile/Integration/JS/chavrusaRPCFacade.js"
+    },
+    {
+      "object": "5faa35d1e28431c40937b26840cb97127ba82dc4",
+      "bytes": 20711,
+      "source": "08f50a5646b7669d15f8c53cb13c84ac504a02bd",
+      "path": "Vendor/SefariaMobile/Integration/JS/chavrusaRPCFacade.js"
+    },
+    {
+      "object": "62a8d564a24352037d2ef26e22385cd74bc6a8e1",
+      "bytes": 8050,
+      "source": "24cd9291dbc87d799c22a41f0bc73a82c6415bfa",
+      "path": "Vendor/SefariaMobile/Integration/iOS/ChavrusaSefariaBridgeModule.swift"
+    },
+    {
+      "object": "c2e1413388c4f30acdb155a020a0a937b7306b0f",
+      "bytes": 851,
+      "source": "5abf96f6ea7c9961bfe807d140cafffdfd9b1eb4",
+      "path": "Vendor/SefariaMobile/Integration/iOS/ChavrusaSefariaBridgeModule.m"
+    },
+    {
+      "object": "cac6a68cfbcf7c652f60a25889e2f8625b4e8f82",
+      "bytes": 5809,
+      "source": "5abf96f6ea7c9961bfe807d140cafffdfd9b1eb4",
+      "path": "Vendor/SefariaMobile/Integration/JS/ChavrusaRoot.js"
+    },
+    {
+      "object": "d37aca66489afb5b1268fe183b5adc17aa120535",
+      "bytes": 3557,
+      "source": "24cd9291dbc87d799c22a41f0bc73a82c6415bfa",
+      "path": "Vendor/SefariaMobile/Integration/JS/ChavrusaVisibleSurface.js"
+    },
+    {
+      "object": "db369aaf2b896b759660705524a5c0d9fcf1dc3e",
+      "bytes": 23528,
+      "source": "24cd9291dbc87d799c22a41f0bc73a82c6415bfa",
+      "path": "Vendor/SefariaMobile/Integration/JS/chavrusaRPCFacade.js"
+    },
+    {
+      "object": "e06994f58e3e68376fe785fdcd875d5c4508b6ad",
+      "bytes": 6556,
+      "source": "24cd9291dbc87d799c22a41f0bc73a82c6415bfa",
+      "path": "Vendor/SefariaMobile/Integration/JS/ChavrusaVisibleSurfaceRegistry.js"
+    },
+    {
+      "object": "e5de21268c550a1575396b9b78dfb0e6cda57086",
+      "bytes": 8465,
+      "source": "5abf96f6ea7c9961bfe807d140cafffdfd9b1eb4",
+      "path": "Vendor/SefariaMobile/Integration/iOS/ChavrusaSefariaBridgeModule.swift"
+    }
+  ],
+  "required_vendor_blobs": 213,
+  "historical_sources": [
+    "d3da55417a30e9a06b0255e2d0b561955034b260",
+    "08f50a5646b7669d15f8c53cb13c84ac504a02bd",
+    "24cd9291dbc87d799c22a41f0bc73a82c6415bfa",
+    "a0e3b05df9d914cc886b843524915c509f70a852",
+    "bd6b7906ac718d6aed8d93d4e0cf137cfc8b80e4",
+    "6f7a7915a5795d15df4895913ea10af27a310cd3",
+    "33f8fdfec4e1a61d828b674881d83f3b7ca16739",
+    "5abf96f6ea7c9961bfe807d140cafffdfd9b1eb4",
+    "f14bc210f2dd72b86f9714e74f8f3f9913cd1027",
+    "4a4523ada4e4991149e535d5abf6a7eecbfd844f"
+  ],
+  "environment": "normal authenticated promisor fetch; no source modifications"
+}

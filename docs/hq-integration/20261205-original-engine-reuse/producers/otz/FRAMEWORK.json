@@ -1,0 +1,28 @@
+{
+  "source": "95c4e64ebbeefd2bf30fc6f3eb607d48cfb35f38",
+  "upstream": "d5d59d1269bdf87fb0a6901cf31941726a0c699b",
+  "path": "/Users/m1/builds/otz-integration-release-82e3b3e5/source/Vendor/OtzariaSearchEngine/OtzariaSearchEngine.xcframework",
+  "files": {
+    "Info.plist": {
+      "bytes": 1328,
+      "sha256": "5f6e991af75d377ca3c9319c7813de32f8ce9129b04ae51118bf2b1ab763b50d"
+    },
+    "ios-arm64/Headers/otzaria_search_engine.h": {
+      "bytes": 4474,
+      "sha256": "e18b589a0dbd616edb8908ed68c8fbcbb847b6501c8a879ecddcde0b6d2871de"
+    },
+    "ios-arm64/libotzaria_search_engine_ios.a": {
+      "bytes": 67836776,
+      "sha256": "eb0e0b0d526a3f6c1e75162ba559feb942b9f70ac3624500890b9546370c5eff"
+    },
+    "ios-arm64_x86_64-simulator/Headers/otzaria_search_engine.h": {
+      "bytes": 4474,
+      "sha256": "e18b589a0dbd616edb8908ed68c8fbcbb847b6501c8a879ecddcde0b6d2871de"
+    },
+    "ios-arm64_x86_64-simulator/libotzaria_search_engine_ios.a": {
+      "bytes": 134043992,
+      "sha256": "91d73acd91a7241b68ced797e90c08a12db6a0f4d8b3de17f48f7ab1f5a80542"
+    }
+  },
+  "tracked_inputs_unchanged": true
+}

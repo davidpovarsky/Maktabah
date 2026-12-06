@@ -1,0 +1,644 @@
+{
+  "variant": "baseline",
+  "baseline": "3c948a5e35c9f4f1f3567a36093dc487b6c9a18b",
+  "controllerSHA256": "5510458c0ee1d932dadd960faaee915b66aa614b261b88c6d1179f8f8553f6c8",
+  "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "scope": "Execute original openResult and source-configuration methods on the real Swift task runtime.\n\nLibrary reads, source activation and navigation are explicit in-memory boundaries.\nThe original result, locator, version, mode and resolver code is compiled as-is.\nThis does not qualify a database, engine, native Reader or application UI.\n",
+  "compileExit": 0,
+  "runtime": {
+    "actualSwiftTaskScheduling": true,
+    "checks": [
+      {
+        "actualError": "",
+        "actualLookups": [
+          [
+            701
+          ],
+          [
+            701
+          ]
+        ],
+        "actualNavigationCalls": 1,
+        "actualQueries": [
+          "בראשית"
+        ],
+        "actualZayitIDs": [],
+        "expectedLookups": [
+          [
+            701
+          ],
+          [
+            701
+          ]
+        ],
+        "expectedNavigationCalls": 1,
+        "name": "current_otzaria_fallback_preserves_selection",
+        "originalTaskCompleted": true,
+        "passed": true
+      },
+      {
+        "actualError": "",
+        "actualLookups": [
+          [
+            701
+          ],
+          [
+            701
+          ]
+        ],
+        "actualNavigationCalls": 1,
+        "actualQueries": [
+          "בראשית"
+        ],
+        "actualZayitIDs": [],
+        "expectedLookups": [
+          [
+            701
+          ],
+          [
+            701
+          ]
+        ],
+        "expectedNavigationCalls": 1,
+        "name": "current_legacy_table_preserves_original_content_id",
+        "originalTaskCompleted": true,
+        "passed": true
+      },
+      {
+        "actualError": "",
+        "actualLookups": [
+          [
+            701
+          ],
+          [
+            701
+          ]
+        ],
+        "actualNavigationCalls": 1,
+        "actualQueries": [
+          "בראשית"
+        ],
+        "actualZayitIDs": [],
+        "expectedLookups": [
+          [
+            701
+          ],
+          [
+            701
+          ]
+        ],
+        "expectedNavigationCalls": 1,
+        "name": "current_numeric_table_preserves_original_content_id",
+        "originalTaskCompleted": true,
+        "passed": true
+      },
+      {
+        "actualError": "",
+        "actualLookups": [],
+        "actualNavigationCalls": 0,
+        "actualQueries": [],
+        "actualZayitIDs": [],
+        "expectedLookups": [],
+        "expectedNavigationCalls": 0,
+        "name": "unparseable_table_keeps_original_no_navigation",
+        "originalTaskCompleted": true,
+        "passed": true
+      },
+      {
+        "actualError": "",
+        "actualLookups": [
+          [
+            701
+          ],
+          [
+            701
+          ]
+        ],
+        "actualNavigationCalls": 0,
+        "actualQueries": [],
+        "actualZayitIDs": [],
+        "expectedLookups": [
+          [
+            701
+          ],
+          [
+            701
+          ]
+        ],
+        "expectedNavigationCalls": 0,
+        "name": "missing_book_keeps_original_no_navigation",
+        "originalTaskCompleted": true,
+        "passed": true
+      },
+      {
+        "actualError": "",
+        "actualLookups": [],
+        "actualNavigationCalls": 0,
+        "actualQueries": [],
+        "actualZayitIDs": [],
+        "expectedLookups": [],
+        "expectedNavigationCalls": 0,
+        "name": "cancelled_at_selection_is_rejected",
+        "originalTaskCompleted": true,
+        "passed": true
+      },
+      {
+        "actualError": "",
+        "actualLookups": [],
+        "actualNavigationCalls": 0,
+        "actualQueries": [],
+        "actualZayitIDs": [],
+        "expectedLookups": [],
+        "expectedNavigationCalls": 0,
+        "name": "dirty_at_selection_is_rejected",
+        "originalTaskCompleted": true,
+        "passed": true
+      },
+      {
+        "actualError": "",
+        "actualLookups": [
+          [
+            701
+          ],
+          [
+            701
+          ]
+        ],
+        "actualNavigationCalls": 1,
+        "actualQueries": [
+          "בראשית"
+        ],
+        "actualZayitIDs": [],
+        "expectedLookups": [
+          [
+            701
+          ]
+        ],
+        "expectedNavigationCalls": 0,
+        "name": "new_generation_rejects_queued_selection_before_lookup",
+        "originalTaskCompleted": true,
+        "passed": false
+      },
+      {
+        "actualError": "",
+        "actualLookups": [
+          [
+            701
+          ],
+          [
+            701
+          ]
+        ],
+        "actualNavigationCalls": 1,
+        "actualQueries": [
+          "בראשית"
+        ],
+        "actualZayitIDs": [],
+        "expectedLookups": [
+          [
+            701
+          ]
+        ],
+        "expectedNavigationCalls": 0,
+        "name": "reset_rejects_queued_selection_even_without_submitted_configuration",
+        "originalTaskCompleted": true,
+        "passed": false
+      },
+      {
+        "actualError": "",
+        "actualLookups": [
+          [
+            701
+          ],
+          [
+            701
+          ]
+        ],
+        "actualNavigationCalls": 1,
+        "actualQueries": [
+          "אברהם"
+        ],
+        "actualZayitIDs": [],
+        "expectedLookups": [
+          [
+            701
+          ]
+        ],
+        "expectedNavigationCalls": 0,
+        "name": "changed_query_rejects_queued_selection_before_view_observation",
+        "originalTaskCompleted": true,
+        "passed": false
+      },
+      {
+        "actualError": "",
+        "actualLookups": [
+          [
+            701
+          ],
+          [
+            701
+          ]
+        ],
+        "actualNavigationCalls": 1,
+        "actualQueries": [
+          "בראשית"
+        ],
+        "actualZayitIDs": [],
+        "expectedLookups": [
+          [
+            701
+          ]
+        ],
+        "expectedNavigationCalls": 0,
+        "name": "changed_books_reject_queued_selection",
+        "originalTaskCompleted": true,
+        "passed": false
+      },
+      {
+        "actualError": "",
+        "actualLookups": [
+          [
+            701
+          ],
+          [
+            701
+          ]
+        ],
+        "actualNavigationCalls": 1,
+        "actualQueries": [
+          "בראשית"
+        ],
+        "actualZayitIDs": [],
+        "expectedLookups": [
+          [
+            701
+          ]
+        ],
+        "expectedNavigationCalls": 0,
+        "name": "changed_mode_rejects_queued_selection",
+        "originalTaskCompleted": true,
+        "passed": false
+      },
+      {
+        "actualError": "",
+        "actualLookups": [
+          [
+            701
+          ],
+          [
+            701
+          ]
+        ],
+        "actualNavigationCalls": 1,
+        "actualQueries": [
+          "בראשית"
+        ],
+        "actualZayitIDs": [],
+        "expectedLookups": [
+          [
+            701
+          ]
+        ],
+        "expectedNavigationCalls": 0,
+        "name": "changed_advanced_option_rejects_queued_selection",
+        "originalTaskCompleted": true,
+        "passed": false
+      },
+      {
+        "actualError": "",
+        "actualLookups": [
+          [
+            701
+          ],
+          [
+            701
+          ]
+        ],
+        "actualNavigationCalls": 1,
+        "actualQueries": [
+          "בראשית"
+        ],
+        "actualZayitIDs": [],
+        "expectedLookups": [
+          [
+            701
+          ]
+        ],
+        "expectedNavigationCalls": 0,
+        "name": "changed_backend_rejects_queued_selection",
+        "originalTaskCompleted": true,
+        "passed": false
+      },
+      {
+        "actualError": "",
+        "actualLookups": [
+          [
+            701
+          ],
+          [
+            701
+          ]
+        ],
+        "actualNavigationCalls": 1,
+        "actualQueries": [
+          "בראשית"
+        ],
+        "actualZayitIDs": [],
+        "expectedLookups": [
+          [
+            701
+          ]
+        ],
+        "expectedNavigationCalls": 0,
+        "name": "changed_backend_generation_rejects_queued_selection",
+        "originalTaskCompleted": true,
+        "passed": false
+      },
+      {
+        "actualError": "",
+        "actualLookups": [
+          [
+            701
+          ],
+          [
+            701
+          ]
+        ],
+        "actualNavigationCalls": 1,
+        "actualQueries": [
+          "בראשית"
+        ],
+        "actualZayitIDs": [],
+        "expectedLookups": [
+          [
+            701
+          ]
+        ],
+        "expectedNavigationCalls": 0,
+        "name": "changed_profile_rejects_queued_selection",
+        "originalTaskCompleted": true,
+        "passed": false
+      },
+      {
+        "actualError": "",
+        "actualLookups": [
+          [
+            701
+          ],
+          [
+            701
+          ]
+        ],
+        "actualNavigationCalls": 1,
+        "actualQueries": [
+          "בראשית"
+        ],
+        "actualZayitIDs": [],
+        "expectedLookups": [
+          [
+            701
+          ]
+        ],
+        "expectedNavigationCalls": 0,
+        "name": "cancelled_while_queued_is_rejected",
+        "originalTaskCompleted": true,
+        "passed": false
+      },
+      {
+        "actualError": "",
+        "actualLookups": [
+          [
+            701
+          ],
+          [
+            701
+          ]
+        ],
+        "actualNavigationCalls": 1,
+        "actualQueries": [
+          "בראשית"
+        ],
+        "actualZayitIDs": [],
+        "expectedLookups": [
+          [
+            701
+          ]
+        ],
+        "expectedNavigationCalls": 0,
+        "name": "invalidated_then_restored_inputs_do_not_revive_selection",
+        "originalTaskCompleted": true,
+        "passed": false
+      },
+      {
+        "actualError": "",
+        "actualLookups": [
+          [
+            701
+          ],
+          [
+            701
+          ]
+        ],
+        "actualNavigationCalls": 1,
+        "actualQueries": [
+          "בראשית"
+        ],
+        "actualZayitIDs": [],
+        "expectedLookups": [
+          [
+            701
+          ],
+          [
+            701
+          ]
+        ],
+        "expectedNavigationCalls": 1,
+        "name": "equivalent_trimmed_query_keeps_exact_selected_query",
+        "originalTaskCompleted": true,
+        "passed": false
+      },
+      {
+        "actualError": "",
+        "actualLookups": [
+          [
+            701
+          ],
+          [
+            701
+          ]
+        ],
+        "actualNavigationCalls": 1,
+        "actualQueries": [
+          "בראשית"
+        ],
+        "actualZayitIDs": [],
+        "expectedLookups": [
+          [
+            701
+          ],
+          [
+            701
+          ]
+        ],
+        "expectedNavigationCalls": 1,
+        "name": "loaded_result_filter_does_not_invalidate_navigation",
+        "originalTaskCompleted": true,
+        "passed": true
+      },
+      {
+        "actualError": "",
+        "actualLookups": [
+          [
+            701
+          ],
+          [
+            701
+          ]
+        ],
+        "actualNavigationCalls": 1,
+        "actualQueries": [
+          "בראשית"
+        ],
+        "actualZayitIDs": [],
+        "expectedLookups": [
+          [
+            701
+          ],
+          [
+            701
+          ]
+        ],
+        "expectedNavigationCalls": 0,
+        "name": "profile_change_during_lookup_is_rechecked_before_navigation",
+        "originalTaskCompleted": true,
+        "passed": false
+      },
+      {
+        "actualError": "",
+        "actualLookups": [
+          [
+            701
+          ],
+          [
+            701
+          ]
+        ],
+        "actualNavigationCalls": 1,
+        "actualQueries": [
+          "בראשית"
+        ],
+        "actualZayitIDs": [],
+        "expectedLookups": [
+          [
+            701
+          ],
+          [
+            701
+          ]
+        ],
+        "expectedNavigationCalls": 0,
+        "name": "backend_change_during_lookup_is_rechecked_before_navigation",
+        "originalTaskCompleted": true,
+        "passed": false
+      },
+      {
+        "actualError": "",
+        "actualLookups": [
+          [
+            701
+          ]
+        ],
+        "actualNavigationCalls": 1,
+        "actualQueries": [
+          "בראשית"
+        ],
+        "actualZayitIDs": [],
+        "expectedLookups": [
+          [
+            701
+          ]
+        ],
+        "expectedNavigationCalls": 1,
+        "name": "immediate_resolved_result_keeps_original_navigation",
+        "originalTaskCompleted": true,
+        "passed": true
+      },
+      {
+        "actualError": "",
+        "actualLookups": [
+          [
+            701
+          ]
+        ],
+        "actualNavigationCalls": 1,
+        "actualQueries": [
+          "בראשית"
+        ],
+        "actualZayitIDs": [],
+        "expectedLookups": [
+          [
+            701
+          ]
+        ],
+        "expectedNavigationCalls": 1,
+        "name": "immediate_locator_and_edition_keep_original_registry_route",
+        "originalTaskCompleted": true,
+        "passed": true
+      },
+      {
+        "actualError": "The data couldn’t be written because it isn’t in the correct format.",
+        "actualLookups": [
+          [
+            701
+          ]
+        ],
+        "actualNavigationCalls": 0,
+        "actualQueries": [],
+        "actualZayitIDs": [],
+        "expectedLookups": [
+          [
+            701
+          ]
+        ],
+        "expectedNavigationCalls": 0,
+        "name": "immediate_registry_error_keeps_original_error_route",
+        "originalTaskCompleted": true,
+        "passed": true
+      },
+      {
+        "actualError": "",
+        "actualLookups": [],
+        "actualNavigationCalls": 0,
+        "actualQueries": [],
+        "actualZayitIDs": [
+          "source-hit"
+        ],
+        "expectedLookups": [],
+        "expectedNavigationCalls": 0,
+        "name": "zayit_current_hit_keeps_original_adapter",
+        "originalTaskCompleted": true,
+        "passed": true
+      },
+      {
+        "actualError": "תוצאת זית אינה שייכת לחיפוש הנוכחי. יש לחפש שוב.",
+        "actualLookups": [],
+        "actualNavigationCalls": 0,
+        "actualQueries": [],
+        "actualZayitIDs": [],
+        "expectedLookups": [],
+        "expectedNavigationCalls": 0,
+        "name": "zayit_stale_hit_keeps_original_rejection",
+        "originalTaskCompleted": true,
+        "passed": true
+      }
+    ],
+    "nativeReaderDatabaseEngineOrUIExecuted": false,
+    "passed": 13,
+    "scope": "original global-search navigation lifecycle with explicit in-memory library/navigation boundaries",
+    "total": 27
+  },
+  "runExit": 1,
+  "binarySHA256": "d966d65dd6510874bc27f5f5b8d489fa1e95fe0d75436843cd7de56ee278ac5c",
+  "elapsedSeconds": 5.87790154106915,
+  "exitCode": 1
+}

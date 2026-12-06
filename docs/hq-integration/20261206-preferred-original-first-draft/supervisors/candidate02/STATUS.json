@@ -1,0 +1,21 @@
+{
+  "workspace": "/Users/m1/builds/otz-integration-preferred-first-draft-82e3b3e5",
+  "workspace_lock_key": "7c461a9d5b0c864313a70eab.workspace.lock",
+  "project": "Maktabah / Otzaria",
+  "profile": "preferred-first-draft-candidate02-82e3b3e5",
+  "job_key": "a9dbb8acfe30b1723e7a95ce",
+  "package_key": "291b5d0ccbcfdb868dbb08cb",
+  "derived": "/Users/m1/caches/managed/derived/a9dbb8acfe30b1723e7a95ce",
+  "sources": "/Users/m1/caches/managed/sources/a9dbb8acfe30b1723e7a95ce",
+  "packages": "/Users/m1/caches/managed/packages/291b5d0ccbcfdb868dbb08cb",
+  "state": "finished",
+  "pid": 73061,
+  "started": "2026-12-06T03:17:48.360274+00:00",
+  "estimate_incremental_bytes": 0,
+  "before_bytes": 6630707200,
+  "command_kind": "focused-swift-regression",
+  "child_pid": 73066,
+  "exit_code": 0,
+  "finished": "2026-12-06T03:17:52.407792+00:00",
+  "after_bytes": 6598627328
+}

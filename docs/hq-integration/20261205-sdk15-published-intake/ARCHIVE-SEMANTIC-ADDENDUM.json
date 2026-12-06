@@ -1,0 +1,22 @@
+{
+  "frameworkPropertyLists": [
+    {
+      "allOtherPropertyListFieldsUnchanged": true,
+      "equalAfterAvailableLibrariesOrdering": true,
+      "rawPropertyListEqual": false,
+      "target": "ExpoUI"
+    },
+    {
+      "allOtherPropertyListFieldsUnchanged": true,
+      "equalAfterAvailableLibrariesOrdering": true,
+      "rawPropertyListEqual": false,
+      "target": "ExpoAsset"
+    }
+  ],
+  "originalTypeDeclarationDelta": "--- original-published/original-api.d.ts\n+++ current-prepared/original-api.d.ts\n@@ -330,3 +330,5 @@\n   keyboard: {insertText(text: string): void; deleteBackward(): void; adjustTextPosition(offset: number): void; nextInputMode(): void};\n   notification: {openApp(): void; dismiss(): void};\n };\n+\n+declare namespace JSX { interface GlobalProperties { actionParameters?: ScriptWidgetJSON; } }\n",
+  "runtimeImplementationChanged": false,
+  "schema": "otz-native-comparison-semantic-addendum-v1",
+  "scope": "Property-list order and original declaration-only delta; full runtime acceptance remains separate.",
+  "status": "PASS",
+  "typeDeltaBytes": 95
+}

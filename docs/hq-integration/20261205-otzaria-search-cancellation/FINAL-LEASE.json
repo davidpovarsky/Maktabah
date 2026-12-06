@@ -1,0 +1,39 @@
+{
+  "workspace": "/Users/m1/builds/otz-integration-otzaria-cancellation-82e3b3e5",
+  "workspace_lock_key": "1f22f3ca16e2c0fe7917becc.workspace.lock",
+  "project": "Maktabah / Otzaria",
+  "profile": "original-swift-search-cancellation-82e3b3e5",
+  "job_key": "aa05dfa213ff170dff4edf04",
+  "package_key": "934d7d9c9c49d11bb5774627",
+  "derived": "/Users/m1/builds/otz-integration-otzaria-cancellation-82e3b3e5/evidence",
+  "sources": "/Users/m1/builds/otz-integration-otzaria-cancellation-82e3b3e5/source",
+  "packages": "/Users/m1/builds/otz-integration-otzaria-cancellation-82e3b3e5/native-library",
+  "state": "finished",
+  "pid": 88599,
+  "started": "2026-12-05T21:38:49.233982+00:00",
+  "estimate_incremental_bytes": 0,
+  "before_bytes": 60054646784,
+  "ephemeral": false,
+  "command_kind": "swiftc-original-native-cancellation-regression",
+  "phase": "git-diff",
+  "original_storage_plan": {
+    "workspace": "/Users/m1/builds/otz-integration-otzaria-cancellation-82e3b3e5",
+    "workspace_lock_key": "1f22f3ca16e2c0fe7917becc.workspace.lock",
+    "project": "Maktabah / Otzaria",
+    "profile": "original-swift-search-cancellation-82e3b3e5",
+    "job_key": "aa05dfa213ff170dff4edf04",
+    "package_key": "934d7d9c9c49d11bb5774627",
+    "derived": "/Users/m1/caches/managed/derived/aa05dfa213ff170dff4edf04",
+    "sources": "/Users/m1/caches/managed/sources/aa05dfa213ff170dff4edf04",
+    "packages": "/Users/m1/caches/managed/packages/934d7d9c9c49d11bb5774627"
+  },
+  "command": [
+    "git",
+    "diff",
+    "--",
+    "Source/Otzaria/Search/OtzariaSearchEngineBridge.swift"
+  ],
+  "finished": "2026-12-05T21:40:17.564414+00:00",
+  "exit_code": 0,
+  "after_bytes": 57037811712
+}

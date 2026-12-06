@@ -1,0 +1,19 @@
+{
+  "admission": "Scripts/CI/original-editor-debug-saved-body-75a98ba.inputs.json",
+  "admission_sha256": "75b7d58e94c1ef77ac6c50277278a4ebaa39ffd24bb3b6199ac29b5efdcd5e98",
+  "api": "Scripts/CI/original_editor_hanlin_application_source.py",
+  "api_sha256": "922738e24abfd2b70f28c049630d6fe4c8ae2a9d7a0f244b8af44f2d0e4452cd",
+  "checked_at": "2026-12-05T20:09:15.743044+00:00",
+  "checkout_sha": "772c532abbfae2538a994670dca1f2bd732f02c1",
+  "error": "Original application consumer differs from its reviewed committed bytes",
+  "exception": "RuntimeError",
+  "host_hanlin": "50b69740252c519d46a46ec0e766b17cf25c8064",
+  "host_mode": "application-v1",
+  "native_build_started": false,
+  "producer_hanlin": "9565a9e4775901a4cee6f0402d7fd2978fab6612",
+  "producer_mode": "packages-v1",
+  "schema": "otzaria.original-editor-next-gate-observation/1",
+  "source_modified": false,
+  "status": "BLOCKED_ORIGINAL_EDITOR_HANDOFF",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_018cbd9a32bb4899b879b6f53285fb47/script.py\", line 7, in <module>\n    try:status={'status':'PREFLIGHT_RETURNED','result':runpy.run_path(str(r/module))['preflight'](r,config)}\n                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Scripts/CI/original_editor_hanlin_application_source.py\", line 146, in preflight\n    api = original_api(root)\n          ^^^^^^^^^^^^^^^^^^\n  File \"/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Scripts/CI/original_editor_hanlin_application_source.py\", line 66, in original_api\n    require(hashlib.sha256(raw).hexdigest() == API_SHA256\n  File \"/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Scripts/CI/original_editor_hanlin_application_source.py\", line 34, in require\n    raise RuntimeError(reason)\nRuntimeError: Original application consumer differs from its reviewed committed bytes\n"
+}

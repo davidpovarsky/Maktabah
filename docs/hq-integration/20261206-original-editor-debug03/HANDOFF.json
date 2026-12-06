@@ -1,0 +1,56 @@
+{
+  "appAcceptance": false,
+  "applicationContract": {
+    "path": "Scripts/CI/original-editor-hanlin-application-source.inputs.json",
+    "preimageSHA256": "6ee662a02a5bd8d09151e1353217bf6d9a1e478840e4bdd65b9a240faa0a9002",
+    "sha256": "fe37968dd0620e240b4e730db67002a77f7d75daf41254c17597d125495e037e"
+  },
+  "applicationProofSHA256": "52db7335fd11ca88fc4d41a55a9d066c2c99a94bf0ae2dbfe388992c7226b34b",
+  "archive": {
+    "bytes": 641559125,
+    "path": "build/original-editor-application50b-debug03/framework.zip",
+    "sha256": "2aa4fc08a95fe10522dd743b285566f6f647fb06884728d486d9175106069be0"
+  },
+  "compiledController": "9e26543d5fc567e84508e2897d367bffc1e4ff05",
+  "compiledOwner": "local-b8279783-2661-4e9a-a366-035cfaf4ca9f",
+  "hostInventoryEntryCount": 27532,
+  "hostRegularFileCount": 24437,
+  "nativeScope": "DEBUG_SIMULATOR_EXTERNAL_CONSUMER_AND_EN_HE_ONLY",
+  "originalPackageLockSHA256": "d3010d548a4bbffc77331a50bf33ce48bfa20f05b04c9caef1b75fea94e04d97",
+  "originalQualificationSHA256": "486bc837dc9f2370df807b590c4309af95fe5531db220b66fc5d62ed807a6fa8",
+  "originalSourceProofPath": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/initial-original-input-preparation-02/hanlin-sdk-inputs.json",
+  "originalSourceProofRawSHA256": "a189e3cd9ce64f865b8fdee2fdd425cbecf2e95caa2d6e0acdb8bcedeacdb239",
+  "packetRelativePath": "build/original-editor-application50b-debug03",
+  "postbuildController": "fb546887bedfcd80b20733fae6aeb1e004f4189c",
+  "postbuildExecution": "local-de2abf21-7a23-4f75-9e08-c4281c67f7e3",
+  "producerFileCount": 24437,
+  "producerOwnershipCanonicalSHA256": "69db4f73776ee7a14dbb2e648427f01a34eb527d89627e51a6527c397fae1b17",
+  "producerSource": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507",
+  "producerTree": "86c43fdb81a52a80eaaaf8ab2a089be20943cdb2",
+  "qualificationSHA256": "dd0a210540d3056170c30f07aa524012e5e906cad64ed98f1bc580ef9fd4198c",
+  "qualifiedOwnershipSHA256": "e4af4ff9d8d80a4cfdcf97d44663cce5311200c1f52f32d0f659a7fb8f8dfbda",
+  "rawCandidate": {
+    "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-packet-host/build/original-editor-application50b-debug03/admission-candidate.json",
+    "sha256": "dc24e8a3a7cbfd308fd6c11d593c5988190af603f66b77ccbfcd34e65af470ae"
+  },
+  "releaseDevice": "NOT_BUILT",
+  "releaseSimulator": "NOT_BUILT",
+  "reviewedAdmission": {
+    "path": "Scripts/CI/original-editor-application50b-debug03.inputs.json",
+    "sha256": "b25bec49e5c45480c112aa6f7a3afdb153b09d09e6f6936f3aef45b2fd670c68"
+  },
+  "reviewedCopyDelta": {
+    "addedSharedAnnotations": {
+      "hanlin_source_mode": "application-v1",
+      "host_application_source_contract": {
+        "path": "Scripts/CI/original-editor-hanlin-application-source.inputs.json",
+        "sha256": "fe37968dd0620e240b4e730db67002a77f7d75daf41254c17597d125495e037e"
+      }
+    },
+    "addedSourceTree": "86c43fdb81a52a80eaaaf8ab2a089be20943cdb2",
+    "allOtherValuesUnchanged": true
+  },
+  "schema": "otzaria.original-debug-application-binding-handoff/1",
+  "sourceMismatches": 0,
+  "sourceOnlyBinding": true
+}

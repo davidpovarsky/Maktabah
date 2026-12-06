@@ -1,0 +1,53 @@
+[
+  {
+    "argv": [
+      "git",
+      "config",
+      "remote.origin.promisor",
+      "true"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "config",
+      "remote.origin.partialCloneFilter",
+      "blob:none"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "cat-file",
+      "-e",
+      "40dc57f69e92cd4f9906243f2b4c4cd14d2080c8"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "blob": "40dc57f69e92cd4f9906243f2b4c4cd14d2080c8",
+    "bytes": 26709,
+    "git_blob_verified": true,
+    "scope": "STANDARD_PROMISOR_MATERIALIZATION_IN_OWN_SPARSE_CLONE"
+  },
+  {
+    "argv": [
+      "gh",
+      "api",
+      "repos/bismillah-100/Maktabah/git/trees/4203de5fd77beb119e5826e039be1a61325f7be0?recursive=1",
+      "--jq",
+      "{sha,truncated,affected_paths:[.tree[]|select(.path==\"Source/LibraryBackend/StudyLayout/LibraryStudyCommentaryPane.swift\" or .path==\"Tests/HQ/study-layout/export_study_pane_binding_tests.py\")]}"
+    ],
+    "returncode": 0,
+    "stdout": "{\"affected_paths\":[],\"sha\":\"4203de5fd77beb119e5826e039be1a61325f7be0\",\"truncated\":false}",
+    "stderr": ""
+  }
+]

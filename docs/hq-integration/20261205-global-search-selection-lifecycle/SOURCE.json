@@ -1,0 +1,10 @@
+{
+  "parent": "3c948a5e35c9f4f1f3567a36093dc487b6c9a18b",
+  "branch": "otz/integration-search-wave2-82e3b3e5",
+  "upstreamHEAD": "4203de5fd77beb119e5826e039be1a61325f7be0",
+  "upstreamPathRows": [],
+  "downstreamPath": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+  "sourceSHA256": "5510458c0ee1d932dadd960faaee915b66aa614b261b88c6d1179f8f8553f6c8",
+  "classification": "DOWNSTREAM_OWNED search coordinator / SHARED_INTEGRATION_SEAM for reader routing",
+  "status": ""
+}

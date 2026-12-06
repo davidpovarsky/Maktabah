@@ -1,0 +1,15 @@
+{
+  "source": "049c1088600f2a57e7cb40e54e3e9abe4a03fdcf",
+  "command": [
+    "/opt/homebrew/bin/python3.12",
+    "Scripts/CI/test-runtime27-hanlin-source.py",
+    "HanlinConsumerRoutingControls.test_application_artifact_pin_preserves_whole_proof_and_acceptance",
+    "HanlinConsumerRoutingControls.test_prepared_application_pin_keeps_post_preparation_guards",
+    "HanlinConsumerRoutingControls.test_unknown_modes_schemas_and_synthetic_sha_have_no_fallback"
+  ],
+  "exit": 0,
+  "duration_seconds": 0.488,
+  "log_sha256": "d8d4ecb2460c6b121f1582719c8a39a616efad7d8ec1152bbcd9bf4894b7db6a",
+  "after_status": "",
+  "scope": "Original focused legacy format/receipt controls; positive installations remain labelled doubles, no native acceptance"
+}

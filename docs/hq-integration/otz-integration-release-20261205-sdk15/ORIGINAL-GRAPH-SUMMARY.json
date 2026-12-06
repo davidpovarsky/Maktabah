@@ -1,0 +1,42 @@
+{
+  "end": "2026-12-05T17:39:57.712643+00:00",
+  "generatedManifestSHA256": "37919ae643554e6b2fbbc46f9b6b6fa661091e19de7d575be6723829fcf729f1",
+  "graphSHA256": "a96303d76c194a075adf75f6e18da67baa03518df6857d54d62570cfa9251c4a",
+  "installerSHA256": "783e10837e4203056b0505104fae75d2debb77fc793ae4a538a419bb6a321076",
+  "originalAPIs": [
+    "selected_package_graph",
+    "verify_package_closure",
+    "source_patterns"
+  ],
+  "originalDescriptionSHA256": "b0f3f2f3032d75913bd96aed5412a9bb582e84c6e904720e93acb0adf849f10c",
+  "rootDescriptionSHA256": "e7e1efc824c08e3d6cc3a049fd7b65febb3b364cee2d85c85303881457f1cc33",
+  "selectedProducts": [
+    "HanlinAgentCore",
+    "HanlinApplication",
+    "HanlinChatCore",
+    "HanlinChatUI",
+    "HanlinExternalBridge",
+    "HanlinExternalBridgeUI",
+    "HanlinHostContracts",
+    "HanlinMiniAppsBridge",
+    "HanlinMiniAppsPicker",
+    "HanlinPlatformContracts",
+    "HanlinPresentationKit",
+    "HanlinRichUI",
+    "HanlinScriptExtensions",
+    "HanlinScriptUI",
+    "HanlinTorahTools"
+  ],
+  "sourceRevision": "3aeb0fd6fbe13fe101665626a38efb8191318c16",
+  "sourceRoot": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk3aeb-graph-source",
+  "sourceTree": "291cac54235cbf4bd54efa231f1f2978935f917a",
+  "start": "2026-12-05T17:39:54.549900+00:00",
+  "status": "QUALIFIED_ORIGINAL_SELECTED_PACKAGE_GRAPH",
+  "rawReceiptSHA256": "cd7a65419bca15a6c7edeb7ca1d5366995918ab8d3ac171a7d281939035a2e49",
+  "counts": {
+    "binaryTargets": 23,
+    "filesystemPackages": 4,
+    "sourcePaths": 70,
+    "targetOwners": 87
+  }
+}

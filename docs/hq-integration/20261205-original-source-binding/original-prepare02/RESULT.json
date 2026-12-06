@@ -1,0 +1,27 @@
+{
+  "schema": "otzaria.original-source-preparation-attempt/1",
+  "source": "4fe965df9d72bf5b0843084a26c47c7b6c2f6833",
+  "product_source": "95c4e64ebbeefd2bf30fc6f3eb607d48cfb35f38",
+  "started_at": "2026-12-05T17:35:06.660331+00:00",
+  "elapsed_seconds": 7.204746916,
+  "command": [
+    "/usr/bin/python3",
+    "Scripts/CI/prepare-system-phase-source.py",
+    "--root",
+    "/Users/m1/builds/otz-integration-binding-82e3b3e5",
+    "--review",
+    "/Users/m1/builds/otz-integration-binding-82e3b3e5/build/source-binding-intake-82e3b3e5/REVIEW.json",
+    "--review-sha256",
+    "26804da29ef3bdd325cdb90e2d0830c0db1e177e15351d52a8a4c6f3f5ab3fa6"
+  ],
+  "environment": {
+    "GIT_ATTR_NOSYSTEM": "1"
+  },
+  "review_sha256": "26804da29ef3bdd325cdb90e2d0830c0db1e177e15351d52a8a4c6f3f5ab3fa6",
+  "exit": 1,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "cc63b9543c137c8d7c9a1ebdb3f9fbc9255b6e669904c43d7dbabd7ae72c04f6",
+  "status_after": "",
+  "native_execution": false,
+  "metadata_emitted": false
+}

@@ -1,0 +1,15 @@
+{
+  "ok": false,
+  "interpreter": "python3",
+  "sudo": false,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "python3",
+    "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_abcbd6cafb0341e594aaaf907e881e17/script.py"
+  ],
+  "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_abcbd6cafb0341e594aaaf907e881e17/script.py\", line 30, in <module>\n    subprocess.run(['git','-C',str(root),'sparse-checkout','add','--no-cone','/Tests/HQ/archived-native-component-04e0.json','/Tests/HQ/original-editor-postbuild-provenance-45c2.json'],check=True,capture_output=True,text=True,timeout=20)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 528, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['git', '-C', '/Users/m1/builds/otz-integration-editor-postbuild-82e3b3e5/source', 'sparse-checkout', 'add', '--no-cone', '/Tests/HQ/archived-native-component-04e0.json', '/Tests/HQ/original-editor-postbuild-provenance-45c2.json']' returned non-zero exit status 129.",
+  "duration": 0.27,
+  "returncode": 1,
+  "hub_request_id": "hreq_86015772b0084770"
+}

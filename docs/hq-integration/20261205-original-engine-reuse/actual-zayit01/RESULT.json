@@ -1,0 +1,60 @@
+{
+  "source": "64b1cad9fdc29bd7e101e5d931cafb22288de72a",
+  "exit": 0,
+  "stdout_sha256": "6ab8fa52d7d04e70c210649509e8defaddb2bee85ce5486e369935b109a46a78",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "actual_data": {
+    "source": "64b1cad9fdc29bd7e101e5d931cafb22288de72a",
+    "module_sha256": "ca2d231538b2084181491c9f18480961c34a05761d2129b7cad40ff347a1600b",
+    "archive": {
+      "bytes": 123811840,
+      "sha256": "5eaba3c468e7b14a779bc1501119da858312ca4e82264436861bec5bcc9a23b8"
+    },
+    "installed_framework": {
+      "framework_files": {
+        "Info.plist": {
+          "bytes": 1312,
+          "sha256": "7ba1ef00316a26af92c556e8319fda3d4f5a4c58694da30da8c23e48ad7f661e"
+        },
+        "ios-arm64/Headers/maktabah_zayit_search.h": {
+          "bytes": 423,
+          "sha256": "e2708de44e7f6cb43d656b1fe7824a6febf6729a19e6a0789311930b528acbba"
+        },
+        "ios-arm64/Headers/module.modulemap": {
+          "bytes": 76,
+          "sha256": "9252228d2eb2c9da13c844c6be454ace057648d096af763d72913c7ce77d06ac"
+        },
+        "ios-arm64/libmaktabah_zayit_search.a": {
+          "bytes": 41494136,
+          "sha256": "369c58fc6fc49b484884e6fee6ae475201b5159ccd8f9605de10c87022bb64af"
+        },
+        "ios-arm64_x86_64-simulator/Headers/maktabah_zayit_search.h": {
+          "bytes": 423,
+          "sha256": "e2708de44e7f6cb43d656b1fe7824a6febf6729a19e6a0789311930b528acbba"
+        },
+        "ios-arm64_x86_64-simulator/Headers/module.modulemap": {
+          "bytes": 76,
+          "sha256": "9252228d2eb2c9da13c844c6be454ace057648d096af763d72913c7ce77d06ac"
+        },
+        "ios-arm64_x86_64-simulator/libmaktabah_zayit_search.a": {
+          "bytes": 82292400,
+          "sha256": "1bdee206184c7eb31fb0c6cf59901b22cafee0664d73717972307854943018ee"
+        }
+      },
+      "architectures": {
+        "ios-arm64": [
+          "arm64"
+        ],
+        "ios-arm64_x86_64-simulator": [
+          "arm64",
+          "x86_64"
+        ]
+      }
+    },
+    "new_native_build": false,
+    "app_acceptance": false,
+    "scope": "ACTUAL_ORIGINAL_ZAYIT_BYTES_AND_ARCHITECTURES_VERIFIED_BY_NEW_ADMISSION_HELPERS"
+  },
+  "stderr": "",
+  "native_build_executed": false
+}

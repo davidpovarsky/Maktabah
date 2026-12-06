@@ -1,0 +1,68 @@
+{
+  "reason": "V8 JSON numeric transport rounded nanosecond integers; restore direct Python parsing of exact original source bytes",
+  "actual_receipt_sha256": "4ab6220bbae7ff2fd22154b0bf24d19e95c5c70b85f9313f50e4b486643171b0",
+  "affected_graph_timestamps": [
+    {
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeOriginalEditor.build/DerivedSources/OriginalEditorSymbolGraphs/AnytypeOriginalEditor.symbols.json",
+      "previous_mtime_ns": 1796514580904519700,
+      "actual_mtime_ns": 1796514580904519621
+    },
+    {
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeOriginalEditor.build/DerivedSources/OriginalEditorSymbolGraphs/AnytypeOriginalEditor@Cache.symbols.json",
+      "previous_mtime_ns": 1796514580931466800,
+      "actual_mtime_ns": 1796514580931466844
+    },
+    {
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeOriginalEditor.build/DerivedSources/OriginalEditorSymbolGraphs/AnytypeOriginalEditor@Combine.symbols.json",
+      "previous_mtime_ns": 1796514580906597400,
+      "actual_mtime_ns": 1796514580906597407
+    },
+    {
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeOriginalEditor.build/DerivedSources/OriginalEditorSymbolGraphs/AnytypeOriginalEditor@CoreFoundation.symbols.json",
+      "previous_mtime_ns": 1796514580932811000,
+      "actual_mtime_ns": 1796514580932811007
+    },
+    {
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeOriginalEditor.build/DerivedSources/OriginalEditorSymbolGraphs/AnytypeOriginalEditor@Foundation.symbols.json",
+      "previous_mtime_ns": 1796514580934220500,
+      "actual_mtime_ns": 1796514580934220420
+    },
+    {
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeOriginalEditor.build/DerivedSources/OriginalEditorSymbolGraphs/AnytypeOriginalEditor@ProtobufMessages.symbols.json",
+      "previous_mtime_ns": 1796514580917048000,
+      "actual_mtime_ns": 1796514580917048089
+    },
+    {
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeOriginalEditor.build/DerivedSources/OriginalEditorSymbolGraphs/AnytypeOriginalEditor@SecureService.symbols.json",
+      "previous_mtime_ns": 1796514580930587100,
+      "actual_mtime_ns": 1796514580930587221
+    },
+    {
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeOriginalEditor.build/DerivedSources/OriginalEditorSymbolGraphs/AnytypeOriginalEditor@Services.symbols.json",
+      "previous_mtime_ns": 1796514580908867800,
+      "actual_mtime_ns": 1796514580908867943
+    },
+    {
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeOriginalEditor.build/DerivedSources/OriginalEditorSymbolGraphs/AnytypeOriginalEditor@SwiftUI.symbols.json",
+      "previous_mtime_ns": 1796514580931218700,
+      "actual_mtime_ns": 1796514580931218678
+    },
+    {
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeOriginalEditor.build/DerivedSources/OriginalEditorSymbolGraphs/AnytypeOriginalEditor@SwiftUICore.symbols.json",
+      "previous_mtime_ns": 1796514580915721200,
+      "actual_mtime_ns": 1796514580915721259
+    },
+    {
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeOriginalEditor.build/DerivedSources/OriginalEditorSymbolGraphs/AnytypeOriginalEditor@UIKit.symbols.json",
+      "previous_mtime_ns": 1796514580929987600,
+      "actual_mtime_ns": 1796514580929987514
+    },
+    {
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeOriginalEditor.build/Objects-normal/arm64/AnytypeOriginalEditor.swiftmodule",
+      "previous_mtime_ns": 1796514577701793300,
+      "actual_mtime_ns": 1796514577701793237
+    }
+  ],
+  "production_source_modified": false,
+  "temporary_directory_fix": "Set explicit physical TMPDIR beneath owned candidate02; preserve original alias-rejection guards and old test bodies"
+}

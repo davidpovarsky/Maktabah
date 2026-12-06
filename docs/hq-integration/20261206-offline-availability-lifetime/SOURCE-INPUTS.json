@@ -1,0 +1,29 @@
+{
+  "parent": "482aa198780c4c98e5e9c7eb228cb84391c6b6c0",
+  "sources": [
+    {
+      "path": "Source/LibraryBackend/LibraryOfflineAvailabilityController.swift",
+      "bytes": 4065,
+      "sha256": "2033085393d3f3482d9f74707ff237f19dcedcba316033b1bba1ff1aa15c07d6"
+    },
+    {
+      "path": "Tests/HQ/library/LibraryOfflineAvailabilityLifetimeFixtures.swift",
+      "bytes": 3714,
+      "sha256": "773e9161e9bd7f669a0bd87b067039b395a879232e52fb455a7ac51db7bdc995"
+    },
+    {
+      "path": "Tests/HQ/library/LibraryOfflineAvailabilityLifetimeControls.swift",
+      "bytes": 12268,
+      "sha256": "9df8771832e345ee2268a4ea3ea764c6cf2b74f4107e7ef51797c02d2c490e41"
+    },
+    {
+      "path": "Tests/HQ/library/LibraryOfflineAvailabilityLifetimeTests.py",
+      "bytes": 10817,
+      "sha256": "1496cb07c66653b4b418afbdfae3f46ab0024aff1956ec6ffdc8fa29685cf143"
+    }
+  ],
+  "baselineInputsIdenticalExceptProduct": true,
+  "driverAndTestsIdentical": true,
+  "wholeProductVerbatimPrefix": true,
+  "providerDatabaseUIOrAppAcceptance": false
+}

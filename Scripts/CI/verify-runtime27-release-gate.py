@@ -272,15 +272,383 @@ def verify_prepared_inputs(approved_path):
             "hanlin_sdk_sha": HANLIN_SOURCE["proof_pin"](expected_dependencies)}
 
 
+
+LOCAL_CONTEXT_PATH = "build/artifacts/runtime27/local-release-context.json"
+LOCAL_PROVENANCE_PATH = "build/artifacts/runtime27/local-release-provenance.json"
+LOCAL_CONTEXT_SCHEMA = "otzaria.runtime27-local-context/1"
+LOCAL_RELEASE_SCHEMA = "otzaria.runtime27-local-complete-release/1"
+LOCAL_EVIDENCE_ROOTS = ("build/artifacts", "build/hq-stage2", "build/study-layout-source-oracle")
+LOCAL_PRODUCT_ROOTS = (
+    "build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app",
+    "build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah-iOSUITests-Runner.app",
+    "build/ReleaseDerivedData/Build/Products/Release-iphonesimulator/Maktabah.app",
+    "build/ReleaseDerivedData/Build/Products/Release-iphonesimulator/Maktabah-iOSUITests-Runner.app",
+    "build/SafariPrototypeReference/DerivedData/Build/Products/Debug-iphonesimulator/SafariPrototypeReference.app",
+)
+LOCAL_CONTEXT_ENV = "OTZARIA_LOCAL_RELEASE_CONTEXT"
+LOCAL_CONTEXT_DIGEST_ENV = "OTZARIA_LOCAL_RELEASE_CONTEXT_SHA256"
+
+
+def local_module(root, name):
+    return runpy.run_path(str(Path(root) / "Scripts/CI" / name))
+
+
+def local_file(root, relative):
+    """Only an exact regular owned file; no parent alias or external evidence."""
+    root = Path(root).resolve()
+    value = PurePosixPath(relative)
+    require(isinstance(relative, str) and value.as_posix() == relative and relative
+            and not value.is_absolute() and ".." not in value.parts
+            and "." not in relative.split("/") and "\\" not in relative, "Unsafe local Release path")
+    path = root / value
+    require(path.resolve() == path and path.is_file() and not path.is_symlink(),
+            "Missing or aliased local Release input: " + relative)
+    return path
+
+
+def local_record(root, relative):
+    path = local_file(root, relative)
+    return {"path": relative, "bytes": path.stat().st_size, "sha256": sha256(path)}
+
+
+def local_identity(root, expected_sha, runtime_id):
+    """Observe the execution Mac/source/toolchain; never manufacture CI identity."""
+    import plistlib
+    root = Path(root).resolve()
+    require(sys.platform == "darwin", "Local Release requires the actual execution Mac")
+    require(Path.cwd().resolve() == root, "Execute the original local Release from its exact checkout")
+    require(not os.environ.get("GITHUB_RUN_ID") and not os.environ.get("GITHUB_RUN_ATTEMPT")
+            and os.environ.get("GITHUB_ACTIONS") != "true",
+            "Local Release cannot replace or impersonate a GitHub Actions run")
+    require(re.fullmatch(r"[a-f0-9]{40}", expected_sha or ""), "Missing exact local Release SHA")
+    def capture(*command):
+        return subprocess.check_output(command, cwd=root, text=True, timeout=120).strip()
+    require(capture("git", "rev-parse", "HEAD") == expected_sha, "Local Release checkout moved")
+    require(runtime_id, "Local Release requires an explicitly selected runtime")
+    selected = [row for row in json.loads(capture("xcrun", "simctl", "list", "runtimes", "-j"))["runtimes"]
+                if row.get("identifier") == runtime_id and row.get("isAvailable")]
+    require(len(selected) == 1, "The actual local Release runtime is unavailable")
+    runtime = selected[0]
+    sdk = capture("xcrun", "--sdk", "iphonesimulator", "--show-sdk-version")
+    require(sdk.split(".")[0] == "27" and runtime["version"].split(".")[:2] == sdk.split(".")[:2]
+            and (runtime.get("buildversion") or runtime.get("buildVersion")),
+            "Local Release requires the original SDK-matched OS27 runtime")
+    platform = plistlib.loads(subprocess.check_output(
+        ["ioreg", "-a", "-r", "-d", "1", "-c", "IOPlatformExpertDevice"], cwd=root, timeout=120))
+    machine = platform[0].get("IOPlatformUUID") if platform else None
+    require(isinstance(machine, str) and machine, "Missing actual execution Mac identity")
+    handoff = local_module(root, "runtime27_release_handoff.py")
+    return {
+        "kind": "LOCAL_MAC_EXECUTION", "repository": "davidpovarsky/Maktabah",
+        "checkout_sha": expected_sha, "checkout_path": str(root),
+        "machine_sha256": hashlib.sha256(machine.encode()).hexdigest(), "uid": os.getuid(),
+        "macos_build": capture("sw_vers", "-buildVersion"),
+        "trees": {path: capture("git", "rev-parse", "HEAD:" + path)
+                  for path in ["Source", "Vendor", "Maktabah.xcodeproj", "Maktabah-iOSUITests"]},
+        "release_manifest_sha256": sha256(local_file(root, "Scripts/CI/runtime27-release-manifest.json")),
+        "inputs_sha256": sha256(local_file(root, "Scripts/CI/hq-stage2-focused-apple.inputs.json")),
+        "reviewed_driver_inputs": handoff["reviewed_driver_inputs"](root),
+        "xcode": capture("xcodebuild", "-version"),
+        "swift_compiler": capture("xcrun", "swiftc", "--version").splitlines()[0],
+        "sdk": sdk, "runtime": {"identifier": runtime_id, "version": runtime["version"],
+                              "build": runtime.get("buildversion") or runtime.get("buildVersion")},
+    }
+
+
+def local_write_new(path, value):
+    path = Path(path).absolute()
+    require(path.parent.resolve() == path.parent, "Local receipt output may not use an aliased parent")
+    require(not path.is_symlink() and not path.exists(), "Preserve the previous local Release receipt")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("x", encoding="utf-8") as output:
+        output.write(json.dumps(value, sort_keys=True, indent=2) + "\n")
+        output.flush()
+        os.fsync(output.fileno())
+
+
+def begin_local_release(root):
+    import uuid
+    root = Path(root).resolve()
+    require(os.environ.get("RUNTIME27_MODE") == "release" and not os.environ.get("RUNTIME27_RELEASE_STAGE"),
+            "Local provenance requires the complete original Release, never a partial build")
+    require(not os.environ.get(LOCAL_CONTEXT_ENV) and not os.environ.get(LOCAL_CONTEXT_DIGEST_ENV),
+            "A local Release execution must create its own fresh context")
+    for relative in (LOCAL_CONTEXT_PATH, LOCAL_PROVENANCE_PATH, "build/artifacts/runtime27/result.json"):
+        require(not (root / relative).exists() and not (root / relative).is_symlink(),
+                "Preserve previous Release results before starting a new local execution")
+    identity = local_identity(root, os.environ.get("EXPECTED_CHECKOUT_SHA"),
+                              os.environ.get("FAITHFUL_RUNTIME27_IDENTIFIER"))
+    value = {"schema": LOCAL_CONTEXT_SCHEMA, "status": "LOCAL_MAC_RELEASE_STARTED",
+             "execution_id": str(uuid.uuid4()), "producer_pid": os.getpid(),
+             "started_at": datetime.now(timezone.utc).isoformat(), "identity": identity}
+    local_write_new(root / LOCAL_CONTEXT_PATH, value)
+    record = local_record(root, LOCAL_CONTEXT_PATH)
+    os.environ[LOCAL_CONTEXT_ENV] = str(root / LOCAL_CONTEXT_PATH)
+    os.environ[LOCAL_CONTEXT_DIGEST_ENV] = record["sha256"]
+    return record
+
+
+def read_local_release_context(root, *, expected_record=None):
+    root = Path(root).resolve()
+    record = local_record(root, LOCAL_CONTEXT_PATH)
+    if expected_record is None:
+        require(os.environ.get(LOCAL_CONTEXT_ENV) == str(root / LOCAL_CONTEXT_PATH)
+                and os.environ.get(LOCAL_CONTEXT_DIGEST_ENV) == record["sha256"],
+                "Explicit local Release context path/digest is missing or changed")
+    else:
+        require(record == expected_record, "Local execution context was substituted")
+    value = json.loads(local_file(root, LOCAL_CONTEXT_PATH).read_text())
+    require(value.get("schema") == LOCAL_CONTEXT_SCHEMA and value.get("status") == "LOCAL_MAC_RELEASE_STARTED"
+            and re.fullmatch(r"[a-f0-9-]{36}", value.get("execution_id", ""))
+            and type(value.get("producer_pid")) is int and value["producer_pid"] > 0,
+            "Invalid original local execution context")
+    identity = value["identity"]
+    require(identity == local_identity(root, identity["checkout_sha"], identity["runtime"]["identifier"]),
+            "Local source, driver, Mac or toolchain changed")
+    return value
+
+
+def local_handoff_context(root):
+    """Hosted producer only: no staged artifact import and no GitHub run fields."""
+    context = read_local_release_context(root)
+    return {**context["identity"], "local_execution_id": context["execution_id"],
+            "local_context": local_record(Path(root), LOCAL_CONTEXT_PATH)}
+
+
+def local_inventory(root, *, products=False):
+    """Bind every actual artifact/product byte; reuse the original member verifier."""
+    root = Path(root).resolve()
+    handoff = local_module(root, "runtime27_release_handoff.py")
+    bases = LOCAL_PRODUCT_ROOTS if products else LOCAL_EVIDENCE_ROOTS
+    paths = [root / name for name in bases]
+    if products:
+        for name in ("build/DerivedData/Build/Products", "build/ReleaseDerivedData/Build/Products"):
+            candidates = sorted((root / name).glob("*.xctestrun"))
+            require(candidates, "Missing actual Xcode-generated test-run products")
+            paths.extend(candidates)
+    allowed = tuple(bases) + tuple(path.relative_to(root).as_posix() for path in paths)
+    def validate(name):
+        value = PurePosixPath(name)
+        require(value.as_posix() == name and not value.is_absolute() and ".." not in value.parts
+                and "." not in name.split("/") and "\\" not in name
+                and any(name == base or name.startswith(base + "/") for base in allowed),
+                "Local inventory member leaves its exact evidence/product root")
+        return value
+    found = {}
+    for path in paths:
+        require(path.exists() and not path.is_symlink() and path.resolve() == path,
+                "Missing or aliased local evidence/product root: " + str(path))
+        for entry in [path] + (sorted(path.rglob("*")) if path.is_dir() else []):
+            name = entry.relative_to(root).as_posix()
+            if not products and name == LOCAL_PROVENANCE_PATH:
+                continue  # The externally pinned envelope cannot hash itself.
+            require(products or not entry.is_symlink(), "Local raw evidence may not use aliases")
+            row = handoff["member_record"](root, entry, path_validator=validate)
+            if row["kind"] == "file" and not products:
+                row["mtime_ns"] = entry.stat().st_mtime_ns
+            found[name] = row
+    for name, row in found.items():
+        if row["kind"] == "symlink":
+            resolved = handoff["resolve_carried_link"](name, found)
+            base = next(base for base in bases if name.startswith(base + "/"))
+            require(resolved.startswith(base + "/"), "Product alias leaves its immutable bundle")
+    return [found[name] for name in sorted(found)]
+
+
+def local_binary_fingerprints(root, result):
+    """The six original Debug/Release binaries must still be physically present."""
+    import plistlib
+    root = Path(root).resolve()
+    production = json.loads(local_file(root, "build/artifacts/production-release-acceptance.json").read_text())
+    found = {}
+    require(all(row.get("configuration") == ("Release" if row.get("data_profile") == "production" else "Debug")
+                for row in result["configurations"]), "Native configuration cannot relabel its actual binary kind")
+    for configuration, report in (("Debug", result), ("Release", production)):
+        data = "DerivedData" if configuration == "Debug" else "ReleaseDerivedData"
+        base = f"build/{data}/Build/Products/{configuration}-iphonesimulator/"
+        names = [base + "Maktabah.app", base + "Maktabah-iOSUITests-Runner.app",
+                 base + "Maktabah-iOSUITests-Runner.app/PlugIns/Maktabah-iOSUITests.xctest"]
+        actual = {}
+        for name in names:
+            info = plistlib.loads(local_file(root, name + "/Info.plist").read_bytes())
+            executable = info.get("CFBundleExecutable", "")
+            require(isinstance(executable, str) and executable and "/" not in executable and executable not in {".", ".."},
+                    "Invalid actual product executable")
+            actual[name] = sha256(local_file(root, name + "/" + executable))
+        require(report.get("built_binary_sha256") == actual,
+                "Actual Debug/Release binaries differ from those used by the original UI producer")
+        for name in names[:2]:
+            subprocess.run(["codesign", "--verify", "--deep", "--strict", str(root / name)],
+                           cwd=root, check=True, capture_output=True, timeout=180)
+        for configuration_result in result["configurations"]:
+            if configuration_result["configuration"] == configuration:
+                require(configuration_result["app_binary_sha256"] == actual[names[0]]
+                        and configuration_result["test_binary_sha256"] == actual[names[2]],
+                        "A native configuration used different actual app/test binaries")
+        found.update(actual)
+    return found
+
+
+def local_release_freshness(root, context, completed, result):
+    started = datetime.fromisoformat(context["started_at"])
+    require(started.tzinfo is not None and completed.tzinfo is not None and started <= completed,
+            "Invalid local execution time interval")
+    paths = {"build/artifacts/runtime27/result.json", "build/hq-stage2/result.json",
+             "build/artifacts/runtime27-hosted/RESULT.json"}
+    for config in result["configurations"]:
+        paths.update("build/" + config[key] for key in ("summary_path", "tests_path", "log_path", "data_evidence_path"))
+    if (Path(root) / "Source/ChavrusaText/SystemIntegration/Targets/targets.json").is_file():
+        paths.add("build/artifacts/system-surfaces/RESULT.json")
+    for name in paths:
+        modified = local_file(root, name).stat().st_mtime
+        require(started.timestamp() - 1 <= modified <= completed.timestamp() + 1,
+                "A local execution cannot reuse pre-existing or future native results: " + name)
+
+
+def local_checked_inputs(root, context):
+    result = json.loads(local_file(root, "build/artifacts/runtime27/result.json").read_text())
+    require(not result.get("error") and not result.get("interrupted")
+            and result.get("local_execution_context") == local_record(root, LOCAL_CONTEXT_PATH),
+            "Local complete Release did not finish with its own context")
+    identity = context["identity"]
+    hosted = json.loads(local_file(root, "build/artifacts/runtime27-hosted/RESULT.json").read_text())
+    require(hosted.get("status") == "ORIGINAL_HOSTED_MENUS_AND_SOURCE_INPUTS_PASS"
+            and hosted.get("context") == {**identity, "local_execution_id": context["execution_id"],
+                                          "local_context": local_record(root, LOCAL_CONTEXT_PATH)}
+            and hosted.get("native_ui_acceptance") is False and hosted.get("full_release_acceptance") is False,
+            "The original hosted predecessor did not complete in this exact local execution")
+    shared_settings = local_module(root, "runtime27-hosted-source-inputs.py")["verify_local_release_shared_settings"](
+        root, hosted["context"])
+    require(shared_settings.get("executed_total") == 8
+            and shared_settings.get("source_sha") == identity["checkout_sha"]
+            and shared_settings.get("native_ui_acceptance") is False
+            and shared_settings.get("signed_keychain_acceptance") is False,
+            "The local Release must execute its separate original SharedSettings8")
+    manifest_path = local_file(root, "Scripts/CI/runtime27-release-manifest.json")
+    manifest = json.loads(manifest_path.read_text())
+    dependencies = candidate_dependency_requirements()
+    trees = {name: identity["trees"][name] for name in ("Source", "Vendor", "Maktabah.xcodeproj")}
+    checked = verify_artifact_evidence(Path(root) / "build", identity["checkout_sha"], manifest,
+                                      sha256(manifest_path), trees, required_inputs=dependencies)
+    require(checked["required_ui_passed"] == sum(len(row["required_ui_cases"]) for row in manifest["configurations"])
+            and checked["separate_oracle_executed"] == sum(len(row.get("required_oracle_cases", []))
+                                                         for row in manifest["configurations"]),
+            "Local Release must execute every original UI case and separate oracle")
+    return result, manifest, dependencies, {**checked, "shared_settings": shared_settings}
+
+
+def local_actual_source_check(root, context):
+    """Reuse the original pre-signing source/toolchain auditor without CI identity."""
+    with tempfile.TemporaryDirectory(prefix="runtime27-local-source-", dir=Path(root) / "build") as directory:
+        approved = Path(directory) / "approved-inputs.json"
+        local_write_new(approved, {"candidate_sha": context["identity"]["checkout_sha"],
+            "tested_sha": context["identity"]["checkout_sha"],
+            "tested_build_report": json.loads(local_file(root, "build/hq-stage2/result.json").read_text())})
+        return verify_prepared_inputs(approved)
+
+
+def seal_local_release(root):
+    """Called only by the full original runtime producer after its final result."""
+    root = Path(root).resolve()
+    context = read_local_release_context(root)
+    result, manifest, dependencies, checked = local_checked_inputs(root, context)
+    binaries = local_binary_fingerprints(root, result)
+    products = local_inventory(root, products=True)
+    evidence = local_inventory(root)
+    completed = datetime.now(timezone.utc)
+    local_release_freshness(root, context, completed, result)
+    receipt = {"schema": LOCAL_RELEASE_SCHEMA, "status": "LOCAL_COMPLETE_RELEASE_EXECUTED_PASS",
+               "producer": "Scripts/CI/runtime27.py", "stage": "complete_release",
+               "context": local_record(root, LOCAL_CONTEXT_PATH), "execution_id": context["execution_id"],
+               "checkout_sha": context["identity"]["checkout_sha"], "completed_at": completed.isoformat(),
+               "required_inputs": dependencies, "verified": checked,
+               "built_binary_sha256": binaries, "products": products, "evidence": evidence,
+               "distribution_started": False, "distribution_authorization": "NOT_GRANTED_BY_UI_PROVENANCE"}
+    # A producer/consumer race or source edit cannot be hidden during hashing.
+    require(read_local_release_context(root) == context, "Local context changed while sealing")
+    receipt["prepared_source_verification"] = local_actual_source_check(root, context)
+    local_write_new(root / LOCAL_PROVENANCE_PATH, receipt)
+    return local_record(root, LOCAL_PROVENANCE_PATH)
+
+
+def verify_local_release(root, provenance, provenance_sha256, expected_sha, *, now=None):
+    root = Path(root).resolve()
+    require(Path(provenance).absolute() == root / LOCAL_PROVENANCE_PATH,
+            "Local Release requires its original in-place producer envelope")
+    require(re.fullmatch(r"[a-f0-9]{64}", provenance_sha256 or ""), "Pin the actual local provenance digest")
+    require(sha256(local_file(root, LOCAL_PROVENANCE_PATH)) == provenance_sha256,
+            "Local provenance envelope digest changed")
+    receipt = json.loads(local_file(root, LOCAL_PROVENANCE_PATH).read_text())
+    require(receipt.get("schema") == LOCAL_RELEASE_SCHEMA
+            and receipt.get("status") == "LOCAL_COMPLETE_RELEASE_EXECUTED_PASS"
+            and receipt.get("producer") == "Scripts/CI/runtime27.py" and receipt.get("stage") == "complete_release"
+            and receipt.get("distribution_started") is False
+            and receipt.get("distribution_authorization") == "NOT_GRANTED_BY_UI_PROVENANCE",
+            "Only original complete local Release execution can qualify")
+    require(receipt.get("checkout_sha") == expected_sha, "Local Release requires exactly the tested candidate SHA")
+    context = read_local_release_context(root, expected_record=receipt["context"])
+    require(context["identity"]["checkout_sha"] == expected_sha
+            and context["execution_id"] == receipt["execution_id"], "Local execution identity mismatch")
+    completed = datetime.fromisoformat(receipt["completed_at"])
+    require(completed.tzinfo is not None, "Missing actual local completion timezone")
+    manifest = json.loads(local_file(root, "Scripts/CI/runtime27-release-manifest.json").read_text())
+    age = ((now or datetime.now(timezone.utc)) - completed).total_seconds()
+    require(0 <= age <= manifest["max_age_hours"] * 3600, "Stale/future local acceptance result")
+    require(local_inventory(root) == receipt["evidence"], "Local raw acceptance artifact changed or disappeared")
+    require(local_inventory(root, products=True) == receipt["products"], "Actual local product byte inventory changed")
+    result, manifest, dependencies, checked = local_checked_inputs(root, context)
+    require(dependencies == receipt["required_inputs"] and checked == receipt["verified"],
+            "Local source/dependency or full original acceptance requirements changed")
+    require(local_binary_fingerprints(root, result) == receipt["built_binary_sha256"],
+            "Local actual tested binaries changed")
+    local_release_freshness(root, context, completed, result)
+    require(local_actual_source_check(root, context) == receipt["prepared_source_verification"],
+            "Actual source/toolchain no longer matches the complete local Release")
+    return {"status": "RELEASE_UI_GATE_PASS", "provenance_kind": "LOCAL_MAC_COMPLETE_RELEASE",
+            "checkout_sha": expected_sha, "tested_checkout_sha": expected_sha, **checked,
+            "local_provenance_sha256": provenance_sha256, "execution_id": context["execution_id"],
+            "local_evidence_files": sum(row["kind"] == "file" for row in receipt["evidence"]),
+            "local_product_files": sum(row["kind"] == "file" for row in receipt["products"]),
+            "distribution_authorization": "NOT_GRANTED_BY_UI_PROVENANCE"}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run")
+    parser.add_argument("--local-provenance", type=Path)
+    parser.add_argument("--local-provenance-sha256")
     parser.add_argument("--expected-sha")
     parser.add_argument("--check-prepared-inputs", type=Path)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
+    if args.local_provenance and any(args.out.resolve().is_relative_to((ROOT / base).resolve())
+                                     for base in LOCAL_EVIDENCE_ROOTS + LOCAL_PRODUCT_ROOTS):
+        parser.error("Keep gate outputs outside the sealed acceptance evidence/products")
     report = {"status": "FAIL", "distribution_started": False}
     try:
+        require(not (args.run and args.local_provenance), "Choose one explicit GitHub or local Release provenance")
+        require(bool(args.local_provenance) == bool(args.local_provenance_sha256),
+                "Local provenance path and digest must be supplied together")
+        require(not (args.check_prepared_inputs and args.local_provenance),
+                "Prepared-input inspection cannot grant local full Release acceptance")
+        if args.local_provenance:
+            verified = verify_local_release(ROOT, args.local_provenance, args.local_provenance_sha256,
+                                            args.expected_sha)
+            build = json.loads(local_file(ROOT, "build/hq-stage2/result.json").read_text())
+            lock = local_file(ROOT, "build/hq-stage2/resolved-Podfile.lock")
+            require(sha256(lock) == build["native_context"]["pod_lock_sha256"],
+                    "Local UI Podfile.lock bytes missing/mismatched")
+            candidate_lock = ROOT / "Podfile.lock"
+            require(not candidate_lock.is_symlink()
+                    and (not candidate_lock.exists() or sha256(candidate_lock) == sha256(lock)),
+                    "Current native lock differs from actual local UI")
+            shutil.copyfile(lock, candidate_lock)
+            local_write_new(args.out.parent / "runtime27-approved-inputs.json", {
+                "candidate_sha": args.expected_sha, "tested_sha": args.expected_sha,
+                "tested_build_report": build, "provenance_kind": "LOCAL_MAC_COMPLETE_RELEASE",
+                "local_provenance_sha256": args.local_provenance_sha256})
+            report.update(verified)
+            return 0
         if args.check_prepared_inputs:
             report.update(verify_prepared_inputs(args.check_prepared_inputs))
             return 0

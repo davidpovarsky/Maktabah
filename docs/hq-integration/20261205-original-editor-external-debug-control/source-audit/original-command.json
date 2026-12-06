@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "test_application_lib_duplicates",
+    "test_application_node_duplicates",
+    "test_application_debug_cache"
+  ],
+  "returncode": 0,
+  "source_control": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-release-control/Tools/OriginalEditor/ApplicationRelease",
+  "producer_source": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507",
+  "native_apple_tests": 0
+}

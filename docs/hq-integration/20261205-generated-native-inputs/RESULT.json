@@ -1,0 +1,85 @@
+{
+  "atUTC": "2026-12-05T20:47:36.488908+00:00",
+  "schema": "otzaria.original-generated-native-input-guard-fix/1",
+  "status": "FOCUSED_FIX_VERIFIED_FULL_SOURCE_REBIND_REQUIRED",
+  "sourceBase": "6f8f7c482159f3996cd26760a85e87cbac80e5b2",
+  "helperSHA256": "c3bbf57f667844b87ddee2d743241d808458c647c6c6989d40c7d0c8a529c1de",
+  "tests": {
+    "realGitHostStatus": 23,
+    "originalComposedRouting": 6,
+    "originalHQProfile": 18,
+    "totalPass": 47
+  },
+  "actualConsumer": {
+    "original": "EXPECTED_FAILURE_REPRODUCED",
+    "corrected": "PASS",
+    "mutated": false
+  },
+  "productSourceUnchanged": true,
+  "nativeAppAcceptance": false,
+  "originalPreparationRemainsFailed": true,
+  "testflightUploaded": false,
+  "files": [
+    {
+      "path": "focused-controls-attempt01.log.gz",
+      "originalBytes": 6136,
+      "originalSHA256": "360a5ab6db2723d2e87a1ba3c7e34be3e8ecf413f5605695c811de7aeba75065",
+      "bytes": 1040,
+      "sha256": "79c22edc1e61e05f185b630e48187fa02e8e8a16cf537379bb3657b80a79eefc"
+    },
+    {
+      "path": "focused-controls-attempt02.log.gz",
+      "originalBytes": 2781,
+      "originalSHA256": "36488c7a6dd46da9fb2c5808f71e1fab5b00cc8fada4d84e18be1b07ba6f88a6",
+      "bytes": 504,
+      "sha256": "4a1e6adb3067cf4fcf88c5d0e683de675a7625e17bc39192b3e6ba1a143f1c1e"
+    },
+    {
+      "path": "existing-controls-1.log.gz",
+      "originalBytes": 104,
+      "originalSHA256": "bfbc056a35d4f8e02168daee35a768fb736497f3a5ffd2892af4bf0955385137",
+      "bytes": 54,
+      "sha256": "c71b762cd6e57219e0e67863507ca09600ee79b5e5f058e9d4a713077bd9677f"
+    },
+    {
+      "path": "existing-controls-2.log.gz",
+      "originalBytes": 13089,
+      "originalSHA256": "192920937e392d49c568f11389f5d233e4417dc1775f5043e30541f091a8518f",
+      "bytes": 1870,
+      "sha256": "f0d3bad641a699edbd0a0aa9a1787f45243cfa3333411a607090c600f0493de5"
+    },
+    {
+      "path": "existing-controls-2-attempt02.log.gz",
+      "originalBytes": 21010,
+      "originalSHA256": "48075b1b98da7df4148c417fffd0bd51a505862d6e06fec65c50cca862db61a6",
+      "bytes": 1587,
+      "sha256": "3dc6117b375315660b07746d18c3774bb1d23bdddff44d82903a1428ed7dbb26"
+    },
+    {
+      "path": "existing-controls-2-attempt03.log.gz",
+      "originalBytes": 19972,
+      "originalSHA256": "d6e03c39112d9a023380e26b661a71645b9b5eeb9b0a458d949a6479f623c77e",
+      "bytes": 1224,
+      "sha256": "e114ef649e5bab873217041efd21a86adf1e513b47417ba2a17daa363eecdfcd"
+    },
+    {
+      "path": "actual-consumer-regression.json",
+      "originalBytes": 998,
+      "originalSHA256": "603bcbfb8807730a9a15663ec654bc5e349e558a965868ee4c1a9f00750eabe4",
+      "bytes": 998,
+      "sha256": "603bcbfb8807730a9a15663ec654bc5e349e558a965868ee4c1a9f00750eabe4"
+    },
+    {
+      "path": "legacy-test-fixture-diagnosis.json",
+      "originalBytes": 366,
+      "originalSHA256": "9ceb99cd7f82ed72b3bb45ad9cb63e1f8a49b17a28f821c2bb1087b60aaaf98f",
+      "bytes": 366,
+      "sha256": "9ceb99cd7f82ed72b3bb45ad9cb63e1f8a49b17a28f821c2bb1087b60aaaf98f"
+    },
+    {
+      "path": "original-input-preparation.json",
+      "bytes": 1636,
+      "sha256": "955e39ba64042a8043e0a40caf002550aab1c5766d00243874e8457d4da07342"
+    }
+  ]
+}

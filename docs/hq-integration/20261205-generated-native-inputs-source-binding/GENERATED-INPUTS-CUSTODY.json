@@ -1,0 +1,43 @@
+{
+  "atUTC": "2026-12-05T20:55:54.180174+00:00",
+  "scope": "Only six exact outputs from failed original preparation were moved, not deleted",
+  "originalSourceAndNpmModulesPreserved": true,
+  "items": [
+    {
+      "path": "GoogleService-Info.plist",
+      "target": null,
+      "sha256": "98dd977e4800839e64ded633dd03f310ee48ce1f3332df2d3fb13e0cbd4f6924",
+      "bytes": 862
+    },
+    {
+      "path": "app.json",
+      "target": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/SefariaMobile/Upstream/app.json",
+      "sha256": null,
+      "bytes": 109
+    },
+    {
+      "path": "babel.config.js",
+      "target": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/SefariaMobile/Upstream/babel.config.js",
+      "sha256": null,
+      "bytes": 116
+    },
+    {
+      "path": "metro.config.js",
+      "target": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/SefariaMobile/Upstream/metro.config.js",
+      "sha256": null,
+      "bytes": 116
+    },
+    {
+      "path": "node_modules",
+      "target": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/SefariaMobile/Upstream/node_modules",
+      "sha256": null,
+      "bytes": 113
+    },
+    {
+      "path": "package.json",
+      "target": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/SefariaMobile/Upstream/package.json",
+      "sha256": null,
+      "bytes": 113
+    }
+  ]
+}

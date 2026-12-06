@@ -1,0 +1,33 @@
+{
+  "atUTC": "2026-12-05T19:39:03.558091+00:00",
+  "rows": [
+    {
+      "path": "Vendor/NotebookEditorSDK",
+      "requiredCommit": "7162a75e0c8d5783959aac69b7e049fea2c61165",
+      "originalSource": "/Users/m1/builds/otz-integration-release-82e3b3e5/source/Vendor/NotebookEditorSDK",
+      "sourceExists": true,
+      "trackedBytes": 121963940,
+      "trackedFiles": 1004,
+      "status": "EXACT_ORIGINAL_GIT_SOURCE_MATERIALIZED",
+      "head": "7162a75e0c8d5783959aac69b7e049fea2c61165",
+      "tree": "5431998c1ad020232accb2876abb85f509e99679",
+      "gitStatus": "",
+      "remote": "https://github.com/davidpovarsky/notebook-hebrew.git"
+    },
+    {
+      "path": "Vendor/SefariaMobile/Upstream",
+      "requiredCommit": "2fd173a5a3bd32d94a9ba1222e4e32a37f6bd23c",
+      "originalSource": "/Users/m1/builds/otz-integration-release-82e3b3e5/source/Vendor/SefariaMobile/Upstream",
+      "sourceExists": true,
+      "trackedBytes": 34426213,
+      "trackedFiles": 807,
+      "status": "EXACT_ORIGINAL_GIT_SOURCE_MATERIALIZED",
+      "head": "2fd173a5a3bd32d94a9ba1222e4e32a37f6bd23c",
+      "tree": "e08f29d798466432274c499c6e1acd95f68f3e1a",
+      "gitStatus": "",
+      "remote": "https://github.com/Sefaria/Sefaria-Mobile.git"
+    }
+  ],
+  "freeBytes": 10539429888,
+  "scope": "Original committed source materialization only; no implementation change, generator, editor or build."
+}

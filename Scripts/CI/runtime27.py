@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """R27 tool probe and integration into the existing native UI execution path."""
+import argparse
 import contextlib
 import hashlib
 import json
@@ -190,7 +191,42 @@ def collect_cases(report, contract):
         "".join("<tr>" + "".join("<td>" + html.escape(row[key]) + "</td>" for key in ["device", "case_id", "actual", "expected"]) + "</tr>" for row in outcomes) + "</table>")
 
 
+def runtime_arguments(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--local-engine-artifacts", type=Path)
+    parser.add_argument("--local-release", action="store_true",
+                        help="Bind a complete original Release to its actual execution Mac; never a partial stage")
+    args = parser.parse_args(argv)
+    if args.local_release and (os.environ.get("RUNTIME27_MODE") != "release"
+                               or os.environ.get("RUNTIME27_RELEASE_STAGE")):
+        parser.error("--local-release requires RUNTIME27_MODE=release and no partial Release stage")
+    if args.local_engine_artifacts:
+        if os.environ.get("RUNTIME27_MODE") not in {"ui", "release"}:
+            parser.error("--local-engine-artifacts requires an actual UI/Release build")
+        value = args.local_engine_artifacts.absolute()
+        if value.resolve() != value or not value.is_dir():
+            parser.error("--local-engine-artifacts must name its actual existing directory")
+        args.local_engine_artifacts = value
+    return args
+
+
+def original_build_command(local_engine_artifacts=None):
+    command = [sys.executable, "Scripts/CI/hq-stage2-focused-apple.py", "--build-for-testing",
+               "--derived-data", "build/DerivedData", "--original-editor-routes"]
+    if local_engine_artifacts is not None:
+        command.extend(["--local-engine-artifacts", str(local_engine_artifacts)])
+    return command
+
+
+def original_hosted_command(local_release=False):
+    command = [sys.executable, "Scripts/CI/runtime27-hosted-source-inputs.py"]
+    if local_release:
+        command.append("--include-shared-settings")
+    return command
+
+
 def main():
+    args = runtime_arguments()
     OUT.mkdir(parents=True, exist_ok=True)
     report = {"status": "FAIL", "executed_ui_pass": 0, "executed_ui_fail": 0,
               "mode": os.environ.get("RUNTIME27_MODE"), "idb": "NOT_USED_XCUITEST_DRIVER",
@@ -200,6 +236,9 @@ def main():
         if sys.platform != "darwin":
             raise RuntimeError("R27 execution requires real macOS/Xcode")
         controller.install()
+        if args.local_release:
+            local_gate = runpy.run_path(str(ROOT / "Scripts/CI/verify-runtime27-release-gate.py"))
+            report["local_execution_context"] = local_gate["begin_local_release"](ROOT)
         report["checkout_sha"] = capture(["git", "rev-parse", "HEAD"], "checkout.txt").strip()
         if report["checkout_sha"] != os.environ.get("EXPECTED_CHECKOUT_SHA"):
             raise RuntimeError("Unexpected checkout")
@@ -331,14 +370,17 @@ def main():
                           "hid-prepare.log", 360, interrupt_controller=controller):
                 raise RuntimeError("Isolated native HID tool preflight failed; comparison UI NOT_RUN")
             report["idb"] = "PINNED_JOB_LOCAL_HID_COMPARISON_ORIGINAL_XCTEST_CASE_RETAINED"
-        if run_logged([sys.executable, "Scripts/CI/hq-stage2-focused-apple.py", "--build-for-testing", "--derived-data", "build/DerivedData", "--original-editor-routes"],
+        if run_logged(original_build_command(args.local_engine_artifacts),
                       "build-for-testing-driver.log", 4200, interrupt_controller=controller):
             raise RuntimeError("Real app/test build failed; UI cases NOT_RUN")
         if report["mode"] == "release":
             # Finish the genuine hosted plug-in/signature before freezing the
             # original executable fingerprints and exact-products handoff.
-            if run_logged([sys.executable, "Scripts/CI/runtime27-hosted-source-inputs.py"],
-                          "original-hosted-source-inputs.log", 7200, interrupt_controller=controller):
+            # The same hosted build/device executes eight existing account tests.
+            # Keep their original 600s test + 300s verification bounds separate.
+            if run_logged(original_hosted_command(args.local_release),
+                          "original-hosted-source-inputs.log", 8100 if args.local_release else 7200,
+                          interrupt_controller=controller):
                 raise RuntimeError("Original hosted menus/source capture failed; UI matrix NOT_RUN")
         products = ROOT / "build/DerivedData/Build/Products/Debug-iphonesimulator"
         binaries = {}
@@ -402,6 +444,16 @@ def main():
                 try:
                     controller.apply_metadata(report)
                     (OUT / "result.json").write_text(json.dumps(report, indent=2) + "\n")
+                    if args.local_release and report.get("status") == "EXECUTED_PASS":
+                        try:
+                            provenance = local_gate["seal_local_release"](ROOT)
+                            print(json.dumps({"local_complete_release_provenance": provenance}))
+                        except (ValueError, KeyError, OSError, RuntimeError, subprocess.SubprocessError) as error:
+                            report.update(status="FAIL", full_release_acceptance=False,
+                                          local_provenance_error=str(error))
+                            (OUT / "result.json").write_text(json.dumps(report, indent=2) + "\n")
+                            print(str(error), file=sys.stderr)
+                            return 1
                     print(json.dumps({key: report.get(key) for key in ("status", "checkout_sha", "sdk", "error")}, indent=2))
                 finally:
                     controller.restore()

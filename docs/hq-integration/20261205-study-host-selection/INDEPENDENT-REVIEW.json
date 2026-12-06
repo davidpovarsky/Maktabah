@@ -1,0 +1,14 @@
+{
+  "findings": [
+    "requestKey captured when Binding is constructed",
+    "All three guards precede any preference write",
+    "preferences/selected remain live getters; other same-source choices survive",
+    "Original getter and six setter statements unchanged"
+  ],
+  "followup": "Separately verify retained Move Earlier/Later index and Default/Clear actions before changing them",
+  "method": "Read-only exact product diff and surrounding host context",
+  "reviewer": "/root/core_search",
+  "scope": "No rerun of 12 tests; no additional native/UI credit",
+  "source_sha256": "8862e3f57c36bf645a4c65348837f25117005ec47da908b80ab40a423df3f589",
+  "status": "SOURCE_REVIEW_CLEAR"
+}

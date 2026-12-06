@@ -1,0 +1,72 @@
+{
+  "functions": {
+    "prepare-local-original-editor-input.py": {
+      "unchanged": [
+        "exact_producer_path",
+        "collect_donor_receipts",
+        "collect_fresh_receipts",
+        "local_execution_receipt"
+      ],
+      "changed": [
+        "prepare"
+      ],
+      "added": [
+        "collect_archived_application_receipts"
+      ]
+    },
+    "original_editor_local_admission.py": {
+      "unchanged": [
+        "donor_policy_scope",
+        "validate_fresh_abi",
+        "require",
+        "read_receipts",
+        "validate_abi_adapter",
+        "validate_public_contract",
+        "validate_donor_abi",
+        "restore_archive",
+        "restore"
+      ],
+      "changed": [
+        "validate_configuration",
+        "validate_provenance"
+      ],
+      "added": [
+        "validate_archived_application_abi"
+      ]
+    },
+    "original_editor_production_admission.py": {
+      "unchanged": [
+        "require",
+        "read_receipts",
+        "restore"
+      ],
+      "changed": [
+        "validate_configuration",
+        "validate_provenance"
+      ],
+      "added": []
+    }
+  },
+  "guards": {
+    "prepare-local-original-editor-input.py": {
+      "original_count": 30,
+      "current_count": 35,
+      "removed_or_extended": []
+    },
+    "original_editor_local_admission.py": {
+      "original_count": 60,
+      "current_count": 70,
+      "removed_or_extended": [
+        "Call(func=Name(id='require', ctx=Load()), args=[Compare(left=Name(id='provenance', ctx=Load()), ops=[In()], comparators=[Tuple(elts=[Constant(value=None), Name(id='DONOR_SCHEMA', ctx=Load()), Name(id='FRESH_SCHEMA', ctx=Load()), Attribute(value=Name(id='saved_body_abi', ctx=Load()), attr='SCHEMA', ctx=Load())], ctx=Load())]), Constant(value='Unsupported local ABI provenance route')], keywords=[])"
+      ]
+    },
+    "original_editor_production_admission.py": {
+      "original_count": 23,
+      "current_count": 25,
+      "removed_or_extended": [
+        "Call(func=Name(id='require', ctx=Load()), args=[Compare(left=Call(func=Attribute(value=Name(id='config', ctx=Load()), attr='get', ctx=Load()), args=[Constant(value='abi_provenance')], keywords=[]), ops=[In()], comparators=[Tuple(elts=[Constant(value=None), Attribute(value=Name(id='saved_body_abi', ctx=Load()), attr='SCHEMA', ctx=Load())], ctx=Load())]), Constant(value='Unsupported original Release ABI provenance route')], keywords=[])",
+        "Call(func=Name(id='require', ctx=Load()), args=[Compare(left=Call(func=Name(id='set', ctx=Load()), args=[Name(id='rows', ctx=Load())], keywords=[]), ops=[Eq()], comparators=[Name(id='ROLES', ctx=Load())]), Constant(value='Release execution and original ABI provenance are incomplete')], keywords=[])"
+      ]
+    }
+  }
+}

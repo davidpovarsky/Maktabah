@@ -1,0 +1,105 @@
+{
+  "schema": "otzaria.selected15-source-transition-controls/1",
+  "status": "CLOSED_PENDING_ORIGINAL_PUBLISHED_COHORT",
+  "source": "049c1088600f2a57e7cb40e54e3e9abe4a03fdcf",
+  "sdk_consumer_api_component": "4d0a808607dd2aa433f80bb96d8d70fb0661e1be",
+  "source_tree": "d5c00bd2d3facc7b89312532aa3298d320dee6b3",
+  "vendor_tree": "fa455e014acb93f6ce5b2b5ea52417a77bfa3c29",
+  "product_changes": [],
+  "sdk_pin_changed": false,
+  "original_preparer_changed": false,
+  "controls": {
+    "new_source_and_consumer": 19,
+    "original_hq_format_receipts": 12,
+    "original_runtime_format_receipts": 3,
+    "total": 34,
+    "failures": 0,
+    "skips": 0
+  },
+  "input_identities": {
+    "Scripts/CI/reviewed_selected15_vendor.py": {
+      "sha256": "8eedd6518dee7f032fcde33c4fd85cc8068c748bd918836440d18cec1100a3f4",
+      "bytes": 20691,
+      "git_blob": "af49ce7f9a3ba86a1bfbf0000de8a18b6ccdadcf"
+    },
+    "Scripts/CI/reviewed-selected15-vendor.inputs.json": {
+      "sha256": "de3fbffbbed2d7e4768990f44ac0af61fbe11e7fafae9b31e5113a0691c68b4d",
+      "bytes": 429,
+      "git_blob": "8bf563d8686795f8fb69802cd51ac327cf94d11e"
+    },
+    "Scripts/CI/final_integration_source.py": {
+      "sha256": "12f2d49c45b03ee29574c829c4030c0e77b02860697ad49a5770579720be3bf8",
+      "bytes": 72983,
+      "git_blob": "7731e2399f23e9d5635391bf93e81acf4f73dc71"
+    },
+    "Scripts/CI/hq-stage2-focused-apple.py": {
+      "sha256": "4bb62056b1cc680e1ed5098b818f2f33611c9be72725f7e3eb7288297e485e2c",
+      "bytes": 88021,
+      "git_blob": "7ea203d8ff124a924a338c4e25ebbe42b55fe8f9"
+    },
+    "Scripts/CI/runtime27_hanlin_source.py": {
+      "sha256": "b22cda992ade6530853397efff097d3de2360c04e04d49ef951c70b26c11068e",
+      "bytes": 6766,
+      "git_blob": "8c05e89f3c56622b0db73c2eefccd1e6b778f0d6"
+    },
+    "Scripts/CI/original_editor_hanlin_application_source.py": {
+      "sha256": "922738e24abfd2b70f28c049630d6fe4c8ae2a9d7a0f244b8af44f2d0e4452cd",
+      "bytes": 17321,
+      "git_blob": "6827e7815bc3aabc7bb8522355451bdfecc3bbec"
+    },
+    "Scripts/CI/hanlin_application_source.py": {
+      "sha256": "b69f3515e4ef47e9e83294d9e83f571cb9e1f60b9d9f69d83298f0a05c29f0a0",
+      "bytes": 56496,
+      "git_blob": "7d20bc01ffe511f12b7db427fb52ddfddf87323a"
+    },
+    "Scripts/CI/prepare-hanlin-sdk.py": {
+      "sha256": "e5189fe2b61b63ebcc74edf9ccafb90018571d1cf60aec4267d084c3fc71563d",
+      "bytes": 6283,
+      "git_blob": "9152dcbd73a6806e87579ec1ec18b7a0d44b7ab5"
+    },
+    "Scripts/CI/hanlin-application-sdk15.inputs.json": {
+      "sha256": "3d3f3c9825b5b1eacd371b348f0451f5a457188aa6fbc4503a9470c2027383db",
+      "bytes": 241807,
+      "git_blob": "2bcb273c7e1cf2e9b047ade8ed6491a0a81570f3"
+    },
+    "Scripts/CI/hanlin-application-source.inputs.json": {
+      "sha256": "70b9e94c108645bf8a647b8cf23099b46dc4bb544327c56ca93d84cd2c06d422",
+      "bytes": 190781,
+      "git_blob": "9fd3fb4275405d47345c4e38eb1510d81339726c"
+    },
+    "Scripts/CI/hanlin-application-package-graph.inputs.json": {
+      "sha256": "cc0156ad7b8f4f92b7b6b0d3e0b59abc23b9b7e7263d3dc97ea91c605bc8745a",
+      "bytes": 244981,
+      "git_blob": "355226c84398824db9e21ba6deaa9dc960f3ce7f"
+    },
+    "tools/test-selected15-vendor.py": {
+      "sha256": "f60954073042f83de0a024f7ca1981bf5304688c80072e282da1ff397c7c48d5",
+      "bytes": 13933,
+      "git_blob": "ed0debc3f017ce125ba62f04b5d7e4f0409d09b7"
+    },
+    "Scripts/CI/test-hq-hanlin-application-profile.py": {
+      "sha256": "be8f6dd0ea16d7341c3fe5a755da8c0b41cab1c409411d29b7eb5719e92c8014",
+      "bytes": 27566,
+      "git_blob": "f29aaa2dc67d462b454088a62ce6fe979337e713"
+    },
+    "Scripts/CI/test-runtime27-hanlin-source.py": {
+      "sha256": "c5ae8e4aa58c619e0c84c5090bd5e47edcd4cfa04910987ed41e45ed4977d719",
+      "bytes": 18287,
+      "git_blob": "be8dba9bef85a3a3ab3b4c5eef388a276f75b8de"
+    }
+  },
+  "installation_executed": false,
+  "full_app_acceptance": false,
+  "pending": [
+    "Canonical original published native catalog and exact SDK source commit.",
+    "Root-owned SDK gitlink source freeze and exact completed qualification handoff.",
+    "Bound new review followed by the original complete installer/source gate and unchanged source preparer.",
+    "Actual application/native/reader UI/build/signing/release gates."
+  ],
+  "original_preparer_probe": {
+    "source": "39dec68a2fae511d02c3f31d861636ae722f3cbc",
+    "status": "EXPECTED_ORIGINAL_PENDING_COHORT_REFUSAL",
+    "metadata_emitted": false,
+    "input_review_sha256": "dff7e88d654839c15ffbe88ec49cc027f70485a3fefae30798fccb23ffbed30c"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-06T01:53:33.903364+00:00",
+  "freeBytes": 16647598080,
+  "peers": [],
+  "ownBytes": 536870912,
+  "marginBytes": 4294967296,
+  "originalPlan": {
+    "workspace": "/Users/m1/builds/otz-integration-search-start-lifetime-82e3b3e5",
+    "workspace_lock_key": "20e2493dba12ac9664a3127e.workspace.lock",
+    "project": "Maktabah / Otzaria",
+    "profile": "search-start-lifetime-baseline01-82e3b3e5",
+    "job_key": "04c4931d85d542326e4154c5",
+    "package_key": "31781691409c645f721e152a",
+    "derived": "/Users/m1/caches/managed/derived/04c4931d85d542326e4154c5",
+    "sources": "/Users/m1/caches/managed/sources/04c4931d85d542326e4154c5",
+    "packages": "/Users/m1/caches/managed/packages/31781691409c645f721e152a"
+  },
+  "pinned": true
+}

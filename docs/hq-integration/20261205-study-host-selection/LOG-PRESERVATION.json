@@ -1,0 +1,20 @@
+[
+  {
+    "archive_path": "baseline01/compiler.log.gz",
+    "original_sha256": "1b207d5b85484205225f907ee34c5c63fcf5ba15260fad7ceb129191841e9908",
+    "path": "baseline01/compiler.log",
+    "reason": "Original compiler output contains a trailing space. Preserve byte-exactly as a compressed evidence file instead of altering it or weakening diff checks."
+  },
+  {
+    "archive_path": "baseline02/compiler.log.gz",
+    "original_sha256": "1b207d5b85484205225f907ee34c5c63fcf5ba15260fad7ceb129191841e9908",
+    "path": "baseline02/compiler.log",
+    "reason": "Original compiler output contains a trailing space. Preserve byte-exactly as a compressed evidence file instead of altering it or weakening diff checks."
+  },
+  {
+    "archive_path": "candidate/compiler.log.gz",
+    "original_sha256": "1b207d5b85484205225f907ee34c5c63fcf5ba15260fad7ceb129191841e9908",
+    "path": "candidate/compiler.log",
+    "reason": "Original compiler output contains a trailing space. Preserve byte-exactly as a compressed evidence file instead of altering it or weakening diff checks."
+  }
+]

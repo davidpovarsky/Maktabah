@@ -1,0 +1,98 @@
+warning: 'candidate': found 1 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /Users/m1/builds/otz-integration-study-wave2-82e3b3e5-mac2/build/study-selection/candidate/swift-test.log
+Building for debugging...
+[Planning deferred tasks]
+[12 / 36]
+[26 / 37]
+[26 / 91]
+[28 / 111]
+[30 / 111]
+[31 / 111]
+[32 / 111]
+[33 / 111]
+[34 / 111]
+[35 / 111]
+[37 / 111]
+[39 / 111]
+[41 / 111]
+[42 / 111]
+[43 / 111]
+[44 / 111]
+[45 / 111]
+[46 / 111]
+[47 / 111]
+[48 / 111]
+[49 / 111]
+[50 / 111]
+[51 / 111]
+[53 / 111]
+[54 / 111]
+[56 / 111]
+[57 / 111]
+[58 / 111]
+[59 / 111]
+[60 / 111]
+[61 / 111]
+[63 / 111]
+[64 / 111]
+[65 / 111]
+[67 / 111]
+[69 / 111]
+[70 / 111]
+[71 / 111]
+[72 / 111]
+[73 / 111]
+[75 / 111]
+[77 / 111]
+[80 / 111]
+[81 / 111]
+[82 / 111]
+[84 / 111]
+[85 / 111]
+[87 / 111]
+[89 / 111]
+[91 / 111]
+[94 / 111]
+[96 / 111]
+[97 / 111]
+[99 / 111] OriginalStudyPaneBindingTests-product
+[101 / 111] OriginalStudyPaneBindingTests-product
+[107 / 111] AllIncludingTests
+[108 / 111] AllIncludingTests
+[111 / 111] OriginalStudyPaneBindingTests-product
+Build complete! (49,99 secs)
+Test Suite 'Selected tests' started at 2026-12-05 23:29:06.949.
+Test Suite 'OriginalStudyPaneBindingTests.xctest' started at 2026-12-05 23:29:06.960.
+Test Suite 'StudyPaneBindingTests' started at 2026-12-05 23:29:06.960.
+Test Case '-[OriginalStudyPaneBindingTests.StudyPaneBindingTests testChoosingAutomaticPersistsTheUsersExplicitReset]' started.
+Test Case '-[OriginalStudyPaneBindingTests.StudyPaneBindingTests testChoosingAutomaticPersistsTheUsersExplicitReset]' passed (0.005 seconds).
+Test Case '-[OriginalStudyPaneBindingTests.StudyPaneBindingTests testChoosingCommentaryUpdatesOnlyItsOwnSideAndFollowsTheRealAnchor]' started.
+Test Case '-[OriginalStudyPaneBindingTests.StudyPaneBindingTests testChoosingCommentaryUpdatesOnlyItsOwnSideAndFollowsTheRealAnchor]' passed (0.000 seconds).
+Test Case '-[OriginalStudyPaneBindingTests.StudyPaneBindingTests testCurrentMenuCannotWriteWhileTheOriginalSourceIsNotCurrent]' started.
+Test Case '-[OriginalStudyPaneBindingTests.StudyPaneBindingTests testCurrentMenuCannotWriteWhileTheOriginalSourceIsNotCurrent]' passed (0.000 seconds).
+Test Case '-[OriginalStudyPaneBindingTests.StudyPaneBindingTests testDeselectionAndReappearanceKeepTheTabChoice]' started.
+Test Case '-[OriginalStudyPaneBindingTests.StudyPaneBindingTests testDeselectionAndReappearanceKeepTheTabChoice]' passed (0.000 seconds).
+Test Case '-[OriginalStudyPaneBindingTests.StudyPaneBindingTests testFreshMenuAfterSourceChangeRetainsValidSelectionSemantics]' started.
+Test Case '-[OriginalStudyPaneBindingTests.StudyPaneBindingTests testFreshMenuAfterSourceChangeRetainsValidSelectionSemantics]' passed (0.000 seconds).
+Test Case '-[OriginalStudyPaneBindingTests.StudyPaneBindingTests testMissingLeftSelectionUsesAutomaticWithoutErasingSavedPreference]' started.
+Test Case '-[OriginalStudyPaneBindingTests.StudyPaneBindingTests testMissingLeftSelectionUsesAutomaticWithoutErasingSavedPreference]' passed (0.001 seconds).
+Test Case '-[OriginalStudyPaneBindingTests.StudyPaneBindingTests testMissingParallelSelectionUsesAllSelectedWithoutErasingSavedPreference]' started.
+Test Case '-[OriginalStudyPaneBindingTests.StudyPaneBindingTests testMissingParallelSelectionUsesAllSelectedWithoutErasingSavedPreference]' passed (0.001 seconds).
+Test Case '-[OriginalStudyPaneBindingTests.StudyPaneBindingTests testNoAvailableGroupsUsesExistingEmptyTagAndPreservesTheChoice]' started.
+Test Case '-[OriginalStudyPaneBindingTests.StudyPaneBindingTests testNoAvailableGroupsUsesExistingEmptyTagAndPreservesTheChoice]' passed (0.000 seconds).
+Test Case '-[OriginalStudyPaneBindingTests.StudyPaneBindingTests testOldGroupMenuCannotWriteAfterAvailableSelectionChanges]' started.
+Test Case '-[OriginalStudyPaneBindingTests.StudyPaneBindingTests testOldGroupMenuCannotWriteAfterAvailableSelectionChanges]' passed (0.000 seconds).
+Test Case '-[OriginalStudyPaneBindingTests.StudyPaneBindingTests testOldMenuCannotWriteAfterTheSourceRequestChanges]' started.
+Test Case '-[OriginalStudyPaneBindingTests.StudyPaneBindingTests testOldMenuCannotWriteAfterTheSourceRequestChanges]' passed (0.000 seconds).
+Test Case '-[OriginalStudyPaneBindingTests.StudyPaneBindingTests testRightPaneRetainsItsAvailableFallbackAndExplicitChoice]' started.
+Test Case '-[OriginalStudyPaneBindingTests.StudyPaneBindingTests testRightPaneRetainsItsAvailableFallbackAndExplicitChoice]' passed (0.000 seconds).
+Test Case '-[OriginalStudyPaneBindingTests.StudyPaneBindingTests testUnavailableCallbackCannotReplaceTheSavedCommentary]' started.
+Test Case '-[OriginalStudyPaneBindingTests.StudyPaneBindingTests testUnavailableCallbackCannotReplaceTheSavedCommentary]' passed (0.000 seconds).
+Test Case '-[OriginalStudyPaneBindingTests.StudyPaneBindingTests testValidExplicitAndDefaultValuesRetainTheirExistingSemantics]' started.
+Test Case '-[OriginalStudyPaneBindingTests.StudyPaneBindingTests testValidExplicitAndDefaultValuesRetainTheirExistingSemantics]' passed (0.000 seconds).
+Test Suite 'StudyPaneBindingTests' passed at 2026-12-05 23:29:06.971.
+	 Executed 13 tests, with 0 failures (0 unexpected) in 0.009 (0.011) seconds
+Test Suite 'OriginalStudyPaneBindingTests.xctest' passed at 2026-12-05 23:29:06.971.
+	 Executed 13 tests, with 0 failures (0 unexpected) in 0.009 (0.011) seconds
+Test Suite 'Selected tests' passed at 2026-12-05 23:29:06.971.
+	 Executed 13 tests, with 0 failures (0 unexpected) in 0.009 (0.022) seconds

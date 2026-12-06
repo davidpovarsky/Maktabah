@@ -1,0 +1,51 @@
+{
+  "parent": "0c610183666d03bcad57acffd90123da9cbf04de",
+  "product": {
+    "path": "Source/Otzaria/Bootstrap/OtzariaBootstrapAdapter.swift",
+    "beforeSHA256": "e0230dad1b2346ab1b172794a1f729ac6a6a1f6ff732f478739948e7dae088e4",
+    "afterSHA256": "423a59d047c224cb7b3c0aa1335d919bb6b5d976a660400500c82918591dc72d",
+    "deltaLinesAdded": 3,
+    "exactInverse": true
+  },
+  "compiledInputsBefore": [
+    {
+      "path": "/Users/m1/builds/otz-integration-library-recovery-owner-82e3b3e5/source-remote/Source/Otzaria/Bootstrap/OtzariaBootstrapAdapter.swift",
+      "bytes": 12870,
+      "sha256": "e0230dad1b2346ab1b172794a1f729ac6a6a1f6ff732f478739948e7dae088e4"
+    },
+    {
+      "path": "/Users/m1/builds/otz-integration-library-recovery-owner-82e3b3e5/source-remote/Tests/HQ/updates/BootstrapRestoreOwnershipFixtures.swift",
+      "bytes": 9638,
+      "sha256": "84d0e8d7c8485b3fd80117a0c1ba00cb019310e8578dc9eb471d3a27200c5afb"
+    },
+    {
+      "path": "/Users/m1/builds/otz-integration-library-recovery-owner-82e3b3e5/source-remote/Tests/HQ/updates/BootstrapRestoreOwnershipControls.swift",
+      "bytes": 9997,
+      "sha256": "322aa5b92c4527a109217dd2dd0f9248def846e09e03d8f7a8ebdeaf09d364c8"
+    }
+  ],
+  "compiledInputsAfter": [
+    {
+      "path": "/Users/m1/builds/otz-integration-library-recovery-owner-82e3b3e5/source-remote/Source/Otzaria/Bootstrap/OtzariaBootstrapAdapter.swift",
+      "bytes": 13034,
+      "sha256": "423a59d047c224cb7b3c0aa1335d919bb6b5d976a660400500c82918591dc72d"
+    },
+    {
+      "path": "/Users/m1/builds/otz-integration-library-recovery-owner-82e3b3e5/source-remote/Tests/HQ/updates/BootstrapRestoreOwnershipFixtures.swift",
+      "bytes": 9638,
+      "sha256": "84d0e8d7c8485b3fd80117a0c1ba00cb019310e8578dc9eb471d3a27200c5afb"
+    },
+    {
+      "path": "/Users/m1/builds/otz-integration-library-recovery-owner-82e3b3e5/source-remote/Tests/HQ/updates/BootstrapRestoreOwnershipControls.swift",
+      "bytes": 9997,
+      "sha256": "322aa5b92c4527a109217dd2dd0f9248def846e09e03d8f7a8ebdeaf09d364c8"
+    }
+  ],
+  "reviewedOriginalHelper": {
+    "path": "Source/Otzaria/App/OtzariaAppContainer.swift",
+    "sha256": "e3d154fa6f62f20639b7f9cb06418212404cd0962c55c1049daecba9db171e3b",
+    "compiledByControls": false,
+    "adapterReferences": 0
+  },
+  "boundary": "Original whole adapter only; explicit service/recovery/bridge boundary doubles. Not SQL or app acceptance."
+}

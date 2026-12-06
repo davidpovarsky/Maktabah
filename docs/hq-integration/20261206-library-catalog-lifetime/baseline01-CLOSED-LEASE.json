@@ -1,0 +1,21 @@
+{
+  "workspace": "/Users/m1/builds/otz-integration-library-catalog-lifetime-82e3b3e5",
+  "workspace_lock_key": "82371dbc42f05b1c7c963494.workspace.lock",
+  "project": "Maktabah / Otzaria",
+  "profile": "library-catalog-lifetime-baseline01-82e3b3e5",
+  "job_key": "1061f39acccde9e12bb5dbe3",
+  "package_key": "6f8b6de26578b64b25998c42",
+  "derived": "/Users/m1/caches/managed/derived/1061f39acccde9e12bb5dbe3",
+  "sources": "/Users/m1/caches/managed/sources/1061f39acccde9e12bb5dbe3",
+  "packages": "/Users/m1/caches/managed/packages/6f8b6de26578b64b25998c42",
+  "state": "finished",
+  "pid": 8594,
+  "started": "2026-12-06T02:10:45.510389+00:00",
+  "estimate_incremental_bytes": 0,
+  "command_kind": "swift-original-library-catalog-lifetime-baseline",
+  "before_bytes": 26777333760,
+  "child_pid": 8597,
+  "ended": "2026-12-06T02:10:49.780023+00:00",
+  "exit_code": 1,
+  "after_bytes": 26745896960
+}

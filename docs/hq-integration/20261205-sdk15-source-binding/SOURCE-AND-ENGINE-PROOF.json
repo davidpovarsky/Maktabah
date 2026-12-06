@@ -1,0 +1,241 @@
+{
+  "application_source_sha": "13831d9751a5b48d2b203a9e8f7819bd63b5744b",
+  "editor_next_gate": {
+    "admission": "Scripts/CI/original-editor-debug-saved-body-75a98ba.inputs.json",
+    "admission_sha256": "75b7d58e94c1ef77ac6c50277278a4ebaa39ffd24bb3b6199ac29b5efdcd5e98",
+    "api": "Scripts/CI/original_editor_hanlin_application_source.py",
+    "api_sha256": "922738e24abfd2b70f28c049630d6fe4c8ae2a9d7a0f244b8af44f2d0e4452cd",
+    "checked_at": "2026-12-05T20:09:15.743044+00:00",
+    "checkout_sha": "772c532abbfae2538a994670dca1f2bd732f02c1",
+    "error": "Original application consumer differs from its reviewed committed bytes",
+    "exception": "RuntimeError",
+    "host_hanlin": "50b69740252c519d46a46ec0e766b17cf25c8064",
+    "host_mode": "application-v1",
+    "native_build_started": false,
+    "producer_hanlin": "9565a9e4775901a4cee6f0402d7fd2978fab6612",
+    "producer_mode": "packages-v1",
+    "schema": "otzaria.original-editor-next-gate-observation/1",
+    "source_modified": false,
+    "status": "BLOCKED_ORIGINAL_EDITOR_HANDOFF",
+    "traceback": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_018cbd9a32bb4899b879b6f53285fb47/script.py\", line 7, in <module>\n    try:status={'status':'PREFLIGHT_RETURNED','result':runpy.run_path(str(r/module))['preflight'](r,config)}\n                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Scripts/CI/original_editor_hanlin_application_source.py\", line 146, in preflight\n    api = original_api(root)\n          ^^^^^^^^^^^^^^^^^^\n  File \"/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Scripts/CI/original_editor_hanlin_application_source.py\", line 66, in original_api\n    require(hashlib.sha256(raw).hexdigest() == API_SHA256\n  File \"/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Scripts/CI/original_editor_hanlin_application_source.py\", line 34, in require\n    raise RuntimeError(reason)\nRuntimeError: Original application consumer differs from its reviewed committed bytes\n"
+  },
+  "local_engine_artifacts": {
+    "app_acceptance": false,
+    "app_build_required": true,
+    "artifacts": {
+      "ios-build-otzaria-xcframework": {
+        "architectures": {
+          "ios-arm64": [
+            "arm64"
+          ],
+          "ios-arm64_x86_64-simulator": [
+            "arm64",
+            "x86_64"
+          ]
+        },
+        "archive": "/Users/m1/builds/otz-integration-release-82e3b3e5/local-engine-artifacts/OtzariaSearchEngine.xcframework.tar",
+        "bytes": 201912320,
+        "framework_files": {
+          "Info.plist": {
+            "bytes": 1328,
+            "sha256": "5f6e991af75d377ca3c9319c7813de32f8ce9129b04ae51118bf2b1ab763b50d"
+          },
+          "ios-arm64/Headers/otzaria_search_engine.h": {
+            "bytes": 4474,
+            "sha256": "e18b589a0dbd616edb8908ed68c8fbcbb847b6501c8a879ecddcde0b6d2871de"
+          },
+          "ios-arm64/libotzaria_search_engine_ios.a": {
+            "bytes": 67836776,
+            "sha256": "eb0e0b0d526a3f6c1e75162ba559feb942b9f70ac3624500890b9546370c5eff"
+          },
+          "ios-arm64_x86_64-simulator/Headers/otzaria_search_engine.h": {
+            "bytes": 4474,
+            "sha256": "e18b589a0dbd616edb8908ed68c8fbcbb847b6501c8a879ecddcde0b6d2871de"
+          },
+          "ios-arm64_x86_64-simulator/libotzaria_search_engine_ios.a": {
+            "bytes": 134043992,
+            "sha256": "91d73acd91a7241b68ced797e90c08a12db6a0f4d8b3de17f48f7ab1f5a80542"
+          }
+        },
+        "sha256": "70f6c6d17018d70549d3bcb0b2024f14a0651de273129eafa6c0245cd2739ab5"
+      },
+      "ios-build-zayit-xcframework": {
+        "architectures": {
+          "ios-arm64": [
+            "arm64"
+          ],
+          "ios-arm64_x86_64-simulator": [
+            "arm64",
+            "x86_64"
+          ]
+        },
+        "archive": "/Users/m1/builds/otz-integration-release-82e3b3e5/local-engine-artifacts/MaktabahZayitSearch.xcframework.tar",
+        "bytes": 123811840,
+        "framework_files": {
+          "Info.plist": {
+            "bytes": 1312,
+            "sha256": "7ba1ef00316a26af92c556e8319fda3d4f5a4c58694da30da8c23e48ad7f661e"
+          },
+          "ios-arm64/Headers/maktabah_zayit_search.h": {
+            "bytes": 423,
+            "sha256": "e2708de44e7f6cb43d656b1fe7824a6febf6729a19e6a0789311930b528acbba"
+          },
+          "ios-arm64/Headers/module.modulemap": {
+            "bytes": 76,
+            "sha256": "9252228d2eb2c9da13c844c6be454ace057648d096af763d72913c7ce77d06ac"
+          },
+          "ios-arm64/libmaktabah_zayit_search.a": {
+            "bytes": 41494136,
+            "sha256": "369c58fc6fc49b484884e6fee6ae475201b5159ccd8f9605de10c87022bb64af"
+          },
+          "ios-arm64_x86_64-simulator/Headers/maktabah_zayit_search.h": {
+            "bytes": 423,
+            "sha256": "e2708de44e7f6cb43d656b1fe7824a6febf6729a19e6a0789311930b528acbba"
+          },
+          "ios-arm64_x86_64-simulator/Headers/module.modulemap": {
+            "bytes": 76,
+            "sha256": "9252228d2eb2c9da13c844c6be454ace057648d096af763d72913c7ce77d06ac"
+          },
+          "ios-arm64_x86_64-simulator/libmaktabah_zayit_search.a": {
+            "bytes": 82292400,
+            "sha256": "1bdee206184c7eb31fb0c6cf59901b22cafee0664d73717972307854943018ee"
+          }
+        },
+        "sha256": "5eaba3c468e7b14a779bc1501119da858312ca4e82264436861bec5bcc9a23b8"
+      }
+    },
+    "directory": "/Users/m1/builds/otz-integration-release-82e3b3e5/local-engine-artifacts",
+    "engine_rebuild_skipped": true,
+    "prior_app_receipt": null,
+    "review": "Scripts/CI/reviewed-local-engine-artifacts.inputs.json",
+    "review_sha256": "d9a63ce9c1be1c6a11ca88ec72eebf307cd045a95fe71331f4d117f10f409801",
+    "scope": "EXACT_ORIGINAL_MAC_ENGINE_ARTIFACTS_ONLY_NO_APP_ACCEPTANCE",
+    "source": {
+      "app_acceptance": false,
+      "current_checkout": "772c532abbfae2538a994670dca1f2bd732f02c1",
+      "native_acceptance": false,
+      "original_engine_producer": "99f7927e4da72f2463417f5c2de2c4d20c6aa168",
+      "otzaria_exact_test_additions": 78,
+      "otzaria_preserved_entries": 43,
+      "physical_inputs_verified": 39,
+      "qualified_source": "95c4e64ebbeefd2bf30fc6f3eb607d48cfb35f38",
+      "zayit_original_packaged_modulemap": {
+        "identity": {
+          "blob": "d94fa286c22015ccda383be0015364073aef61ea",
+          "bytes": 76,
+          "kind": "blob",
+          "mode": "100644",
+          "sha256": "9252228d2eb2c9da13c844c6be454ace057648d096af763d72913c7ce77d06ac"
+        },
+        "path": "Vendor/ZayitSearchPort/Rust/include/module.modulemap",
+        "source": "8f52d792be1ee86bea003ccdb7e9593b7f54fb2b"
+      },
+      "zayit_preserved_entries": 18
+    }
+  },
+  "manifest_sha256": "d9dd5a295a54afda03ae6a7039b3f761592a78f3ce7ab805739e07bf75e9953b",
+  "native_build_executed": false,
+  "native_ui_executed": 0,
+  "original_hq_local_preflight": {
+    "application_source_sha": "13831d9751a5b48d2b203a9e8f7819bd63b5744b",
+    "argv": [
+      "/opt/homebrew/bin/python3.12",
+      "Scripts/CI/hq-stage2-focused-apple.py",
+      "--preflight-only",
+      "--local-engine-artifacts",
+      "/Users/m1/builds/otz-integration-release-82e3b3e5/local-engine-artifacts"
+    ],
+    "checkout_sha": "772c532abbfae2538a994670dca1f2bd732f02c1",
+    "cwd": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer",
+    "elapsed_seconds": 59.986,
+    "environment": {
+      "DEVELOPER_DIR": "/Applications/Xcode_27.2.app/Contents/Developer",
+      "EXPECTED_CHECKOUT_SHA": "772c532abbfae2538a994670dca1f2bd732f02c1",
+      "GIT_ATTR_NOSYSTEM": "1"
+    },
+    "exit": 0,
+    "finished": "2026-12-05T20:17:45.750962+00:00",
+    "native_build_executed": false,
+    "native_ui_executed": 0,
+    "outputs": [
+      {
+        "bytes": 8851671,
+        "file": "original-hq-local-preflight.stdout.json",
+        "sha256": "69e654836bc04c6cb9d2c2c14bef5bc30caa8491a208bcb0632d7398e7a134d8"
+      },
+      {
+        "bytes": 0,
+        "file": "original-hq-local-preflight.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "schema": "otzaria.sdk15-original-hq-local-preflight-execution/1",
+    "started": "2026-12-05T20:16:45.764840+00:00",
+    "status": " M Vendor/HanlinSDK\n",
+    "testflight_uploaded": false
+  },
+  "original_source_verifier": {
+    "arguments": [
+      "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer",
+      "Scripts/CI/final-integration-source.inputs.json",
+      "d9dd5a295a54afda03ae6a7039b3f761592a78f3ce7ab805739e07bf75e9953b"
+    ],
+    "checkout_sha": "772c532abbfae2538a994670dca1f2bd732f02c1",
+    "cwd": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer",
+    "elapsed_seconds": 279.663,
+    "exit": 0,
+    "finished": "2026-12-05T20:15:42.077060+00:00",
+    "function": "verify",
+    "module": "Scripts/CI/final_integration_source.py",
+    "module_sha256": "12f2d49c45b03ee29574c829c4030c0e77b02860697ad49a5770579720be3bf8",
+    "native_build_executed": false,
+    "output_bytes": 8880787,
+    "output_sha256": "b6a648b473e88ed1a6ca9770e6f87b32da850e97027a6d9b617feb70ec15477a",
+    "schema": "otzaria.original-final-source-verifier-execution/1",
+    "started": "2026-12-05T20:11:02.410420+00:00",
+    "status": "ORIGINAL_SOURCE_VERIFIER_RETURNED",
+    "status_after": " M Vendor/HanlinSDK\n",
+    "summary": {
+      "additional_product_objects_verified": 634,
+      "native_stageb_qualified": false,
+      "new_native_build_required": true,
+      "new_runtime_acceptance_required": true
+    },
+    "testflight_uploaded": false
+  },
+  "physical_consumer": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer",
+  "schema": "otzaria.original-sdk15-source-and-local-engine-proof/1",
+  "source_and_execution_input_changes_after_test": false,
+  "status": "ORIGINAL_SOURCE_AND_LOCAL_ENGINE_PREFLIGHT_PASS",
+  "tested_checkout_sha": "772c532abbfae2538a994670dca1f2bd732f02c1",
+  "testflight_uploaded": false,
+  "zayit_framework": {
+    "baseline_producer_sha": "99f7927e4da72f2463417f5c2de2c4d20c6aa168",
+    "build_script": "Vendor/ZayitSearchPort/Scripts/build-ios-xcframework.sh",
+    "built_files_sha256": {
+      "Vendor/ZayitSearchPort/build/MaktabahZayitSearch.xcframework/Info.plist": "7ba1ef00316a26af92c556e8319fda3d4f5a4c58694da30da8c23e48ad7f661e",
+      "Vendor/ZayitSearchPort/build/MaktabahZayitSearch.xcframework/ios-arm64/Headers/maktabah_zayit_search.h": "e2708de44e7f6cb43d656b1fe7824a6febf6729a19e6a0789311930b528acbba",
+      "Vendor/ZayitSearchPort/build/MaktabahZayitSearch.xcframework/ios-arm64/Headers/module.modulemap": "9252228d2eb2c9da13c844c6be454ace057648d096af763d72913c7ce77d06ac",
+      "Vendor/ZayitSearchPort/build/MaktabahZayitSearch.xcframework/ios-arm64/libmaktabah_zayit_search.a": "369c58fc6fc49b484884e6fee6ae475201b5159ccd8f9605de10c87022bb64af",
+      "Vendor/ZayitSearchPort/build/MaktabahZayitSearch.xcframework/ios-arm64_x86_64-simulator/Headers/maktabah_zayit_search.h": "e2708de44e7f6cb43d656b1fe7824a6febf6729a19e6a0789311930b528acbba",
+      "Vendor/ZayitSearchPort/build/MaktabahZayitSearch.xcframework/ios-arm64_x86_64-simulator/Headers/module.modulemap": "9252228d2eb2c9da13c844c6be454ace057648d096af763d72913c7ce77d06ac",
+      "Vendor/ZayitSearchPort/build/MaktabahZayitSearch.xcframework/ios-arm64_x86_64-simulator/libmaktabah_zayit_search.a": "1bdee206184c7eb31fb0c6cf59901b22cafee0664d73717972307854943018ee"
+    },
+    "mode": "SOURCE_QUALIFIED_LOCAL_NATIVE_FRAMEWORK",
+    "packaging_change": {
+      "identity": {
+        "blob": "d94fa286c22015ccda383be0015364073aef61ea",
+        "bytes": 76,
+        "kind": "blob",
+        "mode": "100644",
+        "sha256": "9252228d2eb2c9da13c844c6be454ace057648d096af763d72913c7ce77d06ac"
+      },
+      "path": "Vendor/ZayitSearchPort/Rust/include/module.modulemap",
+      "source": "8f52d792be1ee86bea003ccdb7e9593b7f54fb2b"
+    },
+    "retained_archive": "/Users/m1/builds/otz-integration-release-82e3b3e5/local-engine-artifacts/MaktabahZayitSearch.xcframework.tar",
+    "retained_archive_sha256": "5eaba3c468e7b14a779bc1501119da858312ca4e82264436861bec5bcc9a23b8",
+    "source_tree": "5a031677b37d05f6777942f9f5b4bcd8322ac047",
+    "status": "ORIGINAL_MAC_BUILD_COMPONENT_ONLY_NOT_APP_ACCEPTANCE"
+  }
+}

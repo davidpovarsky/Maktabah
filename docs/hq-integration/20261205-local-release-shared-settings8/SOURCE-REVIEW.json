@@ -1,0 +1,42 @@
+{
+  "scope": "SOURCE AND SYNTHETIC CONTROLS ONLY; NO NATIVE ACCEPTANCE",
+  "productionFiles": [
+    {
+      "path": "Scripts/CI/runtime27-hosted-source-inputs.py",
+      "beforeSHA256": "6d6841b8d4a173bf83e778a64cc96b0368705bef7a3df65f9b0f33c2d593e10a",
+      "afterSHA256": "3f9c3e0ea999b5078d0f1ef23e7cfad384879f4d865c45abf66cef47e050a207"
+    },
+    {
+      "path": "Scripts/CI/verify-runtime27-release-gate.py",
+      "beforeSHA256": "f02645ad9393a96aaa3feb11822f7e8aaea16b19a2fc914f4cfee8131112a353",
+      "afterSHA256": "e6ee4be61ede1d3470717de02bf784030bc400e4c2e5c0263ca20ef050159551"
+    },
+    {
+      "path": "Scripts/CI/runtime27.py",
+      "beforeSHA256": "af8c20a986826f7e602626d6afd3b658141d3d9c303041f13f7c07af0746332f",
+      "afterSHA256": "8ad87d0b028202905efef7f325859031c29ca97e19e4504cbc6afd3d03941455"
+    }
+  ],
+  "unchangedOriginalFunctions": {
+    "Scripts/CI/runtime27-hosted-source-inputs.py:admit_shared_settings_bundle": "780720324d6d6d6f89dd0b56b8b05ebb03a47f90ef14ede58834958a7c822014",
+    "Scripts/CI/runtime27-hosted-source-inputs.py:test_shared_settings": "2603cc21946e495e7ef34ea6d111ed101ed04e393f404f64dc3934be8e84dd4c",
+    "Scripts/CI/runtime27-hosted-source-inputs.py:execute_shared_settings": "82a02397d7209052c22b58522419b21bedf7ddd56bcfccea002238440b6cc064",
+    "Scripts/CI/runtime27-hosted-source-inputs.py:test": "3d78ce8d3f3a03d23288c87994008a08727017b958700ba3fa4d368300f730f7",
+    "Scripts/CI/runtime27-hosted-source-inputs.py:finish": "e9674d88053f85cb9b0855a3c262f9be1890a308057a8999b71776d847111219",
+    "Scripts/CI/verify-runtime27-release-gate.py:verify": "0dcbb4905c56bf8b0ad7711290ffcfc3fbab37559656495a5c03dc5844e18db2",
+    "Scripts/CI/verify-runtime27-release-gate.py:verify_artifact_evidence": "c1c8cb9a40430e64b00b572fdb75e676698284d574fdd566208a5abe06c508a5",
+    "Scripts/CI/verify-runtime27-release-gate.py:main": "955b378c2caf513a38dc4e13f5615890c4d2f45f41539fc7198620d6df83fccc",
+    "Scripts/CI/verify-runtime27-release-gate.py:verify_prepared_inputs": "739e64f8cd74565c14ba53fae77531ecad829f212ee2e24968fa5e335fe258d7",
+    "Scripts/CI/runtime27_release_handoff.py:_manual_context": "d01a067eef22b9afc8603389c55c27ad658021912a96476e6ff78ef24c3e92da",
+    "Scripts/CI/runtime27_release_handoff.py:context": "a811a132c5ca7c5a950371e4e3ec23526fa51d7f60bcde72d10be0521a030b33"
+  },
+  "noProductDelta": true,
+  "diffCheckExitCode": 0,
+  "diffCheckScope": "All staged code/docs except one immutable raw failure transcript; exact diagnostic retained.",
+  "retainedRawTranscriptFormatting": {
+    "path": "docs/hq-integration/20261205-local-release-shared-settings8/test_runtime27_shared_settings_selection.py.log",
+    "line": 8,
+    "diagnostic": "Original unittest subtest line trailing space; bytes unmodified",
+    "sha256": "8cb67eb6ebeb090d2bef4d87c424499e1637e58e903d942d552f37e2fe0127bc"
+  }
+}

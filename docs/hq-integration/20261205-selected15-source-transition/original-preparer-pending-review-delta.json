@@ -1,0 +1,15 @@
+{
+  "base_path": "docs/hq-integration/20261205-original-source-binding/REVIEW.json",
+  "base_sha256": "26804da29ef3bdd325cdb90e2d0830c0db1e177e15351d52a8a4c6f3f5ab3fa6",
+  "base_source": "39dec68a2fae511d02c3f31d861636ae722f3cbc",
+  "encoding": "json.dumps(value, sort_keys=True, indent=2) + newline; ensure_ascii=True",
+  "result_sha256": "dff7e88d654839c15ffbe88ec49cc027f70485a3fefae30798fccb23ffbed30c",
+  "scope": "Negative original-preparer dispatch only; source/vendor/native admission is not claimed",
+  "updates": {
+    "application_source_sha": "39dec68a2fae511d02c3f31d861636ae722f3cbc",
+    "reviewed_vendor_source": {
+      "manifest": "Scripts/CI/reviewed-selected15-vendor.inputs.json",
+      "sha256": "de3fbffbbed2d7e4768990f44ac0af61fbe11e7fafae9b31e5113a0691c68b4d"
+    }
+  }
+}

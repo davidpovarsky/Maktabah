@@ -414,17 +414,73 @@ def verify_application_tree(root, source, head, review, prior, gate, system):
     return physical, notebook, gitmodules_sha256
 
 
+def verify_generated_react_inputs(root, gate):
+    """Recognize only the exact outputs of prepare_react_sources.
+
+    These paths are build inputs, never an exception for changed source. Their
+    targets and copied bytes are rechecked on every source-status observation.
+    """
+    root = Path(root).resolve(strict=True)
+    names = ("package.json", "app.json", "metro.config.js", "babel.config.js")
+    generated = ("GoogleService-Info.plist", "node_modules", *names)
+    present = [(root / name).exists() or (root / name).is_symlink()
+               for name in generated]
+    if not any(present):
+        return set()
+    require, git = gate["require"], gate["git"]
+    require(all(present), "Original generated React inputs are incomplete")
+    vendor = root / "Vendor/SefariaMobile/Upstream"
+    require(all(path.is_dir() and not path.is_symlink()
+                for path in (root / "Vendor", vendor.parent, vendor)),
+            "Original React source directory is missing or aliased")
+    revision = git(root, "rev-parse", "HEAD:Vendor/SefariaMobile/Upstream").strip()
+    require(git(vendor, "rev-parse", "HEAD").strip() == revision,
+            "Generated React inputs use a different original gitlink")
+    for name in (*names, "package-lock.json"):
+        target = vendor / name
+        require(target.is_file() and not target.is_symlink()
+                and target.read_bytes() == git(vendor, "show", "HEAD:" + name),
+                "Generated React source or npm lock changed: " + name)
+    targets = [(root / name, vendor / name) for name in names]
+    targets += [(root / "node_modules", vendor / "node_modules"),
+                (root.parent / "node_modules", vendor / "node_modules")]
+    require((vendor / "node_modules").is_dir()
+            and not (vendor / "node_modules").is_symlink(),
+            "Original installed React modules are missing or aliased")
+    for link, target in targets:
+        require(link.is_symlink() and os.readlink(link) == str(target)
+                and link.resolve(strict=True) == target.resolve(strict=True),
+                "Generated React input has a different target: " + str(link))
+    source = root / "Source/GoogleService-Info.plist"
+    require(source.is_file() and not source.is_symlink()
+            and source.read_bytes() == git(root, "show", "HEAD:Source/GoogleService-Info.plist"),
+            "Original Google services source changed")
+    for copied in (root / "GoogleService-Info.plist",
+                   vendor / "ios/GoogleService-Info.plist"):
+        require(copied.is_file() and not copied.is_symlink()
+                and copied.read_bytes() == source.read_bytes(),
+                "Generated Google services copy differs from original source")
+    return {b"?? " + name.encode("utf-8") for name in generated}
+
+
 def application_host_status(root, gate):
-    """No staged or unrelated work is admitted by an installed SDK exception."""
+    """Reject unrelated changes; verify every exact native-preparer output."""
     require = gate["require"]
     require(not gate["git"](root, "diff", "--cached", "--name-only", "-z", "HEAD"),
             "Staged host changes are not managed Hanlin source")
     raw = gate["git"](root, "status", "--porcelain=v1", "-z",
                       "--untracked-files=all", "--ignore-submodules=none")
-    require(raw in (b"", b" M Vendor/HanlinSDK\0"),
-            "Only the original managed Hanlin worktree indication is allowed")
-    return raw.decode("utf-8")
-
+    generated = verify_generated_react_inputs(root, gate)
+    require(not raw or raw.endswith(b"\0"), "Malformed original host status")
+    rows = raw.split(b"\0")[:-1] if raw else []
+    require(len(rows) == len(set(rows))
+            and set(rows) <= generated | {b" M Vendor/HanlinSDK"},
+            "Only original managed Hanlin and verified React build inputs are allowed")
+    # Preserve the original source-status identity before/after preparation.
+    # Every removed entry was independently verified above, including entries
+    # ignored by local Git configuration; no ignore rules are added or changed.
+    original = b"\0".join(row for row in rows if row not in generated)
+    return (original + b"\0" if original else b"").decode("utf-8")
 
 def original_application_observation(root, review, gate):
     """Run the unchanged original installation/inventory check, without install."""

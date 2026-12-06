@@ -4,6 +4,13 @@ import Foundation
 // request/hit/page models. Engine/install/DB boundaries are explicit doubles.
 // No actual native bridge, installed data or Apple SDK acceptance is implied.
 struct Report {
+    var profileID = "miniTest10"
+    var profileVersion = 6
+    var actualSHA256: String? = "d3d9bfcc2320a987a0391ad23fa72abcf6fd1fa0f3cba95adc05096e05a9edef"
+    var bookCount = 10
+    var lineCount = 18_879
+    var expectedOtzariaIndexDocuments: UInt64?
+    var otzariaArtifactIdentity: String?
     var otzariaIndexDocuments: UInt64 = 0
     var otzariaSearchResults: UInt64 = 0
     var zayitArtifactIdentity: String?
@@ -18,7 +25,7 @@ struct OtzariaSearchRequest {
 struct FixtureOtzariaPage { let totalCount: UInt64 }
 @MainActor final class OtzariaSearchEngineBridge {
     init(indexURL: URL) throws {}
-    func documentCount() throws -> UInt64 { FixtureState.otzariaCountCalls += 1; return 18_879 }
+    func documentCount() throws -> UInt64 { FixtureState.otzariaCountCalls += 1; return BootstrapProfileFixtureState.actualDocumentCount }
     func search(_ request: OtzariaSearchRequest) throws -> FixtureOtzariaPage {
         FixtureState.otzariaSearchCalls += 1
         return .init(totalCount: 88)
@@ -28,6 +35,11 @@ struct FixtureOtzariaPage { let totalCount: UInt64 }
 @MainActor final class OtzariaSearchIndexManager {
     static let shared = OtzariaSearchIndexManager()
     func indexURL(for path: String) -> URL { URL(fileURLWithPath: "/explicit-fixture-otzaria-index") }
+    func validateCurrentIndexSource(databasePath: String) throws -> FixtureOtzariaManifest? {
+        BootstrapProfileFixtureState.sourceChecks += 1
+        if BootstrapProfileFixtureState.rejectsSource { throw FixtureFailure.expected }
+        return BootstrapProfileFixtureState.manifest
+    }
 }
 struct ZayitSearchArtifactStorage {
     let finalIndex = URL(fileURLWithPath: "/explicit-fixture-zayit-index")
@@ -95,6 +107,54 @@ enum Scenario: CaseIterable {
         return .init(hits: hits, totalHits: total, isLastPage: last)
     }
 }
+
+
+// Explicit source-admission and lock boundaries for the original bootstrap method.
+// They do not validate a real installed index or implement storage locking.
+struct FixtureOtzariaManifest: Sendable {
+    struct SourceDatabase: Sendable {
+        var databaseSHA256: String
+        var bookCount: Int
+        var documentCount: UInt64
+    }
+    struct LexicalArtifact: Sendable { var documentCount: UInt64 }
+    var effectiveProfileID: String
+    var effectiveProfileVersion: Int
+    var artifactIdentity: String
+    var sourceDatabase: SourceDatabase
+    var lexicalArtifact: LexicalArtifact
+
+    static let mini = Self(
+        effectiveProfileID: "miniTest10", effectiveProfileVersion: 6,
+        artifactIdentity: "explicit-fixture-otzaria-manifest",
+        sourceDatabase: .init(
+            databaseSHA256: "d3d9bfcc2320a987a0391ad23fa72abcf6fd1fa0f3cba95adc05096e05a9edef",
+            bookCount: 10, documentCount: 18_879),
+        lexicalArtifact: .init(documentCount: 18_879))
+}
+@MainActor enum BootstrapProfileFixtureState {
+    static var manifest: FixtureOtzariaManifest? = .mini
+    static var rejectsSource = false
+    static var actualDocumentCount: UInt64 = 18_879
+    static var activeProfileID = "miniTest10"
+    static var activeProfileVersion = 6
+    static var sourceChecks = 0
+    static var lockNames: [String] = []
+}
+enum OtzariaDataProfileRegistry {
+    static let productionID = "production"
+    static let miniTest10ID = "miniTest10"
+    @MainActor static var activeIdentity: (id: String, version: Int) {
+        (BootstrapProfileFixtureState.activeProfileID, BootstrapProfileFixtureState.activeProfileVersion)
+    }
+}
+@MainActor enum ITorahStorageLock {
+    static func withLock<T>(name: String, _ operation: () throws -> T) rethrows -> T {
+        BootstrapProfileFixtureState.lockNames.append(name)
+        return try operation()
+    }
+}
+enum OtzariaSearchError: Error { case invalidEngineResponse(String) }
 
 @main struct BootstrapSearchAcceptanceFixtures {
     @MainActor static func main() async throws {

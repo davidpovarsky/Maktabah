@@ -1,0 +1,61 @@
+{
+  "additional_selector": {
+    "package-graph-sdk15-v1": "maktabah-hanlin-original-application-package-graph-v1"
+  },
+  "changed_function": "verify_application_source",
+  "consumer_implementation_delta": "EXACT_API_SHA256_REBIND_ONLY",
+  "consumer_sha256": "f502a1ec47cf95cfa11e4a83ae7ece9ef7a8f3a304d4b786116db57dafa594cb",
+  "existing_selectors_unchanged": {
+    "package-graph-v1": "maktabah-hanlin-original-application-package-graph-v1",
+    "source-v1": "maktabah-hanlin-original-application-source-v1"
+  },
+  "native_or_producer_acceptance": false,
+  "production_contracts_unchanged": [
+    {
+      "path": "Scripts/CI/original-editor-hanlin-application-source.inputs.json",
+      "sha256": "6ee662a02a5bd8d09151e1353217bf6d9a1e478840e4bdd65b9a240faa0a9002"
+    },
+    {
+      "path": "Scripts/CI/runtime27-original-editor-routes.inputs.json",
+      "sha256": "d158eb9e35a5f54ea19950eb1cbcf15af1b4fca723ae6d987e047e68f5030db5"
+    },
+    {
+      "path": "Scripts/CI/original-editor-debug-saved-body-75a98ba.inputs.json",
+      "sha256": "75b7d58e94c1ef77ac6c50277278a4ebaa39ffd24bb3b6199ac29b5efdcd5e98"
+    },
+    {
+      "path": "Scripts/CI/original-editor-release-simulator-saved-body-75a98ba.inputs.json",
+      "sha256": "f86bf3312aa305e44128e34578312de71ea00d026f8e7888f9c10e37b94911a0"
+    },
+    {
+      "path": "Scripts/CI/original-editor-release-device-saved-body-75a98ba.inputs.json",
+      "sha256": "4996e3b586afa929c7a0461dcb70c4d78d9613dc3d040b23f16406e5b83ad33f"
+    }
+  ],
+  "proof_return_fields_unchanged": true,
+  "schema": "otzaria.reviewed-editor-application-api-compatibility/1",
+  "source_comparison": {
+    "current_commit": "6f8f7c482159f3996cd26760a85e87cbac80e5b2",
+    "current_sha256": "b22cda992ade6530853397efff097d3de2360c04e04d49ef951c70b26c11068e",
+    "diff_sha256": "2ebbb70c5e0be28f58880109a20b39bd0b411dda7a08ed96b01ee405379bf496",
+    "original_commit": "e40b56b7917657d5fdef562045077f4bda1f3226",
+    "original_sha256": "5902235cdd0ec04e3df8afd27057878b29ffdc05b2717ed1e4956c5d36212829",
+    "path": "Scripts/CI/runtime27_hanlin_source.py"
+  },
+  "unchanged_function_bodies": [
+    "require",
+    "committed_bytes",
+    "read_config",
+    "source_mode",
+    "proof_pin"
+  ],
+  "unchanged_function_signatures": [
+    "committed_bytes",
+    "proof_pin",
+    "read_config",
+    "require",
+    "source_mode",
+    "verify_application_source"
+  ],
+  "unchanged_require_predicates": 8
+}

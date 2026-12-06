@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "/opt/homebrew/bin/python3.12",
+    "Scripts/CI/test_shared_editor_hanlin_application_source.py"
+  ],
+  "consumer_sha256": "f502a1ec47cf95cfa11e4a83ae7ece9ef7a8f3a304d4b786116db57dafa594cb",
+  "elapsed_seconds": 0.664,
+  "exit": 0,
+  "native_build_executed": false,
+  "schema": "otzaria.editor-api-reviewed-binding-controls/1",
+  "stderr_bytes": 2619,
+  "stderr_sha256": "014bda2c0b5893db68661ca988fe03f2322b3d06c26bf6b5475e88e20387ea16",
+  "tests_sha256": "d6efd0dcc0384482d2e29124991714568ea2bfa03b1cd11db27e25b77e46fc00"
+}

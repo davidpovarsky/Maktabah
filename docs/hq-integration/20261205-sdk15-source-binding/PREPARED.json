@@ -1,0 +1,74 @@
+{
+  "application_source_sha": "13831d9751a5b48d2b203a9e8f7819bd63b5744b",
+  "complete_product_delta_count": 634,
+  "execution": {
+    "argv": [
+      "/opt/homebrew/bin/python3.12",
+      "Scripts/CI/prepare-system-phase-source.py",
+      "--root",
+      "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer",
+      "--review",
+      "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/selected15-source-binding/REVIEW.json",
+      "--review-sha256",
+      "0c1c730de8c81c124b3832547d53520b6c612cee21a8465fd5c7104f0295f1bd"
+    ],
+    "attempt": 2,
+    "cwd": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer",
+    "elapsed_seconds": 302.568,
+    "exit": 0,
+    "finished": "2026-12-05T20:05:28.154949+00:00",
+    "log_bytes": 224,
+    "log_sha256": "42b13303256878bef8a14b7eff9f98b6bc4d0927cb972787b93d2570753abaa2",
+    "native_ui_executed": 0,
+    "review_sha256": "0c1c730de8c81c124b3832547d53520b6c612cee21a8465fd5c7104f0295f1bd",
+    "schema": "otzaria.selected15-original-source-preparation-execution/1",
+    "source": "13831d9751a5b48d2b203a9e8f7819bd63b5744b",
+    "started": "2026-12-05T20:00:25.587646+00:00",
+    "status": " M Scripts/CI/final-integration-source.inputs.json\n M Scripts/CI/hq-stage2-focused-apple.inputs.json\n M Scripts/CI/hq-stage2-otzaria-test-additions.json\n M Scripts/CI/reader-full-v32-ui-observation.inputs.json\n M Scripts/CI/reader-full-v40-ui-observation.inputs.json\n M Vendor/HanlinSDK\n?? Tests/HQ/system-integration/release/phase-source/r5-prepared.json\n",
+    "testflight_uploaded": false
+  },
+  "full_app_native_acceptance": false,
+  "original_preparer_sha256": "a3c915da3018aff281fb30c1cd3df3737f0ffdcdd0ba49de326c681af340c821",
+  "outputs": [
+    {
+      "bytes": 845621,
+      "path": "Scripts/CI/final-integration-source.inputs.json",
+      "sha256": "d9dd5a295a54afda03ae6a7039b3f761592a78f3ce7ab805739e07bf75e9953b"
+    },
+    {
+      "bytes": 5359,
+      "path": "Scripts/CI/hq-stage2-focused-apple.inputs.json",
+      "sha256": "05f2a204446c39ec04c151a30a06909b61dfae12848bf5101a82f7033e237bb0"
+    },
+    {
+      "bytes": 34495,
+      "path": "Scripts/CI/hq-stage2-otzaria-test-additions.json",
+      "sha256": "b9d4230ab1c283c82441a1ffdba5fd8c64b3d10a2fb3864efd69d647c598362c"
+    },
+    {
+      "bytes": 33208,
+      "path": "Scripts/CI/reader-full-v32-ui-observation.inputs.json",
+      "sha256": "616669d522ae815c37af5e67f970b8387720b63fafe8c974b375fb69a4634e32"
+    },
+    {
+      "bytes": 37654,
+      "path": "Scripts/CI/reader-full-v40-ui-observation.inputs.json",
+      "sha256": "172d5106f710ff071f851874d0fe9e8c5464a729b0ea014ffcf4b9b35e2b6452"
+    },
+    {
+      "bytes": 219874,
+      "path": "Tests/HQ/system-integration/release/phase-source/r5-prepared.json",
+      "sha256": "ffa4d2e748d6117cbf4edda6eec2dbaed30d716d5549714c0fe1a8dc4464b56f"
+    }
+  ],
+  "physical_consumer": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer",
+  "profile_counts": {
+    "Scripts/CI/reader-full-v32-ui-observation.inputs.json": 146,
+    "Scripts/CI/reader-full-v40-ui-observation.inputs.json": 168
+  },
+  "release_gate_next": "original HQ --preflight-only, then root original complete Release pipeline",
+  "schema": "otzaria.sdk15-original-source-binding-prepared/1",
+  "sdk_revision": "50b69740252c519d46a46ec0e766b17cf25c8064",
+  "selected15_contract_sha256": "982407501c642641a5cba81903634694d1f31854dd586821ff944af3d39d0e01",
+  "status": "SOURCE_BOUND_NATIVE_NOT_RUN"
+}
