@@ -1,0 +1,275 @@
+{
+  "checks" : [
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "otzaria.failure-retry",
+      "name" : "original failure state preserved",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "otzaria.failure-retry",
+      "name" : "failed or cancelled load remains retryable",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "otzaria.failure-retry",
+      "name" : "retry restores original loaded state",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "otzaria.cancel-retry",
+      "name" : "original failure state preserved",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "otzaria.cancel-retry",
+      "name" : "failed or cancelled load remains retryable",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "otzaria.cancel-retry",
+      "name" : "retry restores original loaded state",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefaria.failure-retry",
+      "name" : "original failure state preserved",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefaria.failure-retry",
+      "name" : "failed or cancelled load remains retryable",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefaria.failure-retry",
+      "name" : "retry restores original loaded state",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefaria.cancel-retry",
+      "name" : "original failure state preserved",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefaria.cancel-retry",
+      "name" : "failed or cancelled load remains retryable",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefaria.cancel-retry",
+      "name" : "retry restores original loaded state",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefariaEmbedded.failure-retry",
+      "name" : "original failure state preserved",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefariaEmbedded.failure-retry",
+      "name" : "failed or cancelled load remains retryable",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefariaEmbedded.failure-retry",
+      "name" : "retry restores original loaded state",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefariaEmbedded.cancel-retry",
+      "name" : "original failure state preserved",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefariaEmbedded.cancel-retry",
+      "name" : "failed or cancelled load remains retryable",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefariaEmbedded.cancel-retry",
+      "name" : "retry restores original loaded state",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "registry",
+      "name" : "original shared SQLite storage is active and quiescent",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "provider",
+      "name" : "all controlled original requests completed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "registry",
+      "name" : "no original user defaults fallback",
+      "passed" : true
+    }
+  ],
+  "navigationRequests" : [
+    "otzaria|book:701",
+    "otzaria|book:701",
+    "sefaria|Genesis",
+    "sefaria|Genesis",
+    "sefariaEmbedded|Genesis",
+    "sefariaEmbedded|Genesis"
+  ],
+  "pendingNavigation" : 0,
+  "pendingStructures" : 0,
+  "qualification" : "Original TOC owner, content extension, navigation methods, request coordinator and SQLite identity registry. Explicit provider\/render\/reader carrier boundaries; no app, mounted UI or live provider acceptance.",
+  "registry" : {
+    "mutation" : 0,
+    "persisted" : 0,
+    "scheduled" : false,
+    "sharedStorageActive" : true
+  },
+  "sectionRequests" : [
+    {
+      "backend" : "otzaria",
+      "position" : {
+        "integer" : 10,
+        "kind" : "legacyLine"
+      },
+      "workKey" : "book:701"
+    },
+    {
+      "backend" : "otzaria",
+      "position" : {
+        "integer" : 20,
+        "kind" : "legacyLine"
+      },
+      "workKey" : "book:701"
+    },
+    {
+      "backend" : "otzaria",
+      "position" : {
+        "integer" : 10,
+        "kind" : "legacyLine"
+      },
+      "workKey" : "book:701"
+    },
+    {
+      "backend" : "otzaria",
+      "position" : {
+        "integer" : 20,
+        "kind" : "legacyLine"
+      },
+      "workKey" : "book:701"
+    },
+    {
+      "backend" : "sefaria",
+      "position" : {
+        "kind" : "canonicalRef",
+        "string" : "Genesis 1"
+      },
+      "workKey" : "Genesis"
+    },
+    {
+      "backend" : "sefaria",
+      "position" : {
+        "kind" : "canonicalRef",
+        "string" : "Genesis 2"
+      },
+      "workKey" : "Genesis"
+    },
+    {
+      "backend" : "sefaria",
+      "position" : {
+        "kind" : "canonicalRef",
+        "string" : "Genesis 1"
+      },
+      "workKey" : "Genesis"
+    },
+    {
+      "backend" : "sefaria",
+      "position" : {
+        "kind" : "canonicalRef",
+        "string" : "Genesis 2"
+      },
+      "workKey" : "Genesis"
+    },
+    {
+      "backend" : "sefariaEmbedded",
+      "position" : {
+        "kind" : "canonicalRef",
+        "string" : "Genesis 1"
+      },
+      "workKey" : "Genesis"
+    },
+    {
+      "backend" : "sefariaEmbedded",
+      "position" : {
+        "kind" : "canonicalRef",
+        "string" : "Genesis 2"
+      },
+      "workKey" : "Genesis"
+    },
+    {
+      "backend" : "sefariaEmbedded",
+      "position" : {
+        "kind" : "canonicalRef",
+        "string" : "Genesis 1"
+      },
+      "workKey" : "Genesis"
+    },
+    {
+      "backend" : "sefariaEmbedded",
+      "position" : {
+        "kind" : "canonicalRef",
+        "string" : "Genesis 2"
+      },
+      "workKey" : "Genesis"
+    }
+  ],
+  "setupErrors" : [
+
+  ],
+  "sqliteVersion" : "3.54.0",
+  "structureRequests" : [
+    "otzaria|book:701",
+    "otzaria|book:701",
+    "otzaria|book:701",
+    "otzaria|book:701",
+    "otzaria|book:701",
+    "otzaria|book:701",
+    "otzaria|book:701",
+    "otzaria|book:701",
+    "sefaria|Genesis",
+    "sefaria|Genesis",
+    "sefaria|Genesis",
+    "sefaria|Genesis",
+    "sefaria|Genesis",
+    "sefaria|Genesis",
+    "sefaria|Genesis",
+    "sefaria|Genesis",
+    "sefariaEmbedded|Genesis",
+    "sefariaEmbedded|Genesis",
+    "sefariaEmbedded|Genesis",
+    "sefariaEmbedded|Genesis",
+    "sefariaEmbedded|Genesis",
+    "sefariaEmbedded|Genesis",
+    "sefariaEmbedded|Genesis",
+    "sefariaEmbedded|Genesis"
+  ]
+}

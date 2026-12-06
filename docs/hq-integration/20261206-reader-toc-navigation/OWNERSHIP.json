@@ -1,0 +1,34 @@
+{
+  "mac2": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": false,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "python3",
+      "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_e5f0cc0b604445a9a0a276389403d7c1/script.py"
+    ],
+    "output": "{\"at\": 1796585584.081277, \"host\": \"b9c3396a-d75c-4700-870e-9cb7387c97ae\", \"worktrees\": {\"exit\": 0, \"out\": \"worktree /Users/m1/builds/otz-reader-study-v40-e4c21e0a/source\\nHEAD 3580b6842a4a3caa6fa7e6e6e2b7b208507246ee\\nbranch refs/heads/otz/reader-study-display-state-e4c21e0a\\n\\nworktree /Users/m1/builds/otz-reader-study-host-e4c21e0a/source\\nHEAD 20ad470a24e50d522dc579a2a0a6f518915cefe3\\nbranch refs/heads/otz/reader-study-host-publication-e4c21e0a\\n\\nworktree /Users/m1/builds/otz-reader-study-pane-authority-e4c21e0a/source\\nHEAD 52bc1cb3217b0bf8bc231be38c4237257cc6980f\\nbranch refs/heads/otz/reader-study-pane-authority-e4c21e0a\\n\\nworktree /Users/m1/builds/otz-reader-study-publication-e4c21e0a/source\\nHEAD 5526b2aa08a31c628f108bec62f61b40f0ada3ed\\nbranch refs/heads/otz/reader-study-display-publication-e4c21e0a\\n\\nworktree /Users/m1/builds/otz-reader-study-sendable-e4c21e0a/source\\nHEAD 8e4b660cdf7af4ed3b4b0bcd03e83244f974f2d6\\nbranch refs/heads/otz/reader-study-sendable-compiler-e4c21e0a\\n\\nworktree /Users/m1/builds/otz-reader-study-taskgroup-e4c21e0a/source\\nHEAD 2c73521f671035294549f47f63d43639b6bd304a\\nbranch refs/heads/otz/reader-study-taskgroup-compiler-e4c21e0a\\n\\n\", \"err\": \"\"}, \"ownStatus\": {\"exit\": 0, \"out\": \"\", \"err\": \"\"}, \"sourceOwnership\": [{\"path\": \"/Users/m1/builds/otz-integration-release-82e3b3e5/source\", \"head\": {\"exit\": 0, \"out\": \"08452d5555c32108d2fe3a38910d0d52f61931d7\\n\", \"err\": \"\"}, \"pathsStatus\": {\"exit\": 0, \"out\": \"\", \"err\": \"\"}}, {\"path\": \"/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source\", \"head\": {\"exit\": 0, \"out\": \"72a11731c222f971bcaab29d75892924459401a9\\n\", \"err\": \"\"}, \"pathsStatus\": {\"exit\": 0, \"out\": \"\", \"err\": \"\"}}], \"processes\": {\"exit\": 0, \"out\": \"55241 55153       00:14 /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/AI_HLY_iphonesimulator27.2-arm64.xctestrun -destination platform=iOS Simulator,id=9D381D16-9EF5-4A3E-BB0F-561EEE003F1D -resultBundlePath /Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-product-gaps-e751bc12/test-product-gaps/AppP0Schemas.xcresult -parallel-testing-enabled NO -test-timeouts-enabled YES -maximum-test-execution-time-allowance 300 -only-testing:AI_HLYTests/HanlinWorkspacePreviewOwnershipTests/originalPreviewCleanupRemovesItsOwnDirectoryAndKeepsASibling() -only-testing:AI_HLYTests/HanlinWorkspacePreviewOwnershipTests/replacedPreviewDirectoryCannotBecomeCleanupAuthority() -only-testing:AI_HLYTests/HanlinWorkspacePreviewOwnershipTests/replacementPreviewSymlinkCannotBeRetiredByTheOldCopy() -only-testing:AI_HLYTests/HanlinRichDocumentMountedInputTests/originalDocumentCommitEndsMarkedNativeInputBeforeItsSnapshot() -only-testing:AI_HLYTests/HanlinRichDocumentMountedInputTests/originalEmptyEditorRegistersItsOwnNativeHost() -only-testing:AI_HLYTests/HanlinRichDocumentMountedInputTests/mountedControllerCannotDismissASeparateMountedWindowEditor() -only-testing:AI_HLYTests/HanlinRichDocumentMountedInputTests/unmountedControllerCannotDismissAnotherOriginalHostEditor() -only-testing:AI_HLYTests/HanlinRichDocumentMountedInputTests/detachedDocumentCannotDismissAnEditorInItsFormerWindow() -only-testing:AI_HLYTests/HanlinAppAgentSessionOwnerTests/failedChildDrainKeepsApparentlyEmptyPreparationRowAndRemainsObservable() -only-testing:AI_HLYTests/HanlinAskTemporaryConversationTests/publicReturnOnlyUsesTheOriginalSavedDefaultAndTypedValue() -derivedDataPath /Users/m1/caches/managed/derived/90b41f2454038356325f696d -clonedSourcePackagesDirPath /Users/m1/caches/managed/sources/90b41f2454038356325f696d -packageCachePath /Users/m1/caches/managed/packages/2e21e6418ad6a40d0f02fba1\", \"err\": \"\"}}",
+    "duration": 24.07,
+    "returncode": 0,
+    "_notice": "You have 30 unread SentinelX notification(s) (job results and/or announcements). Call notifications_check to read them."
+  },
+  "mac1": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_e4e5e1d17e8840788cc6c9488769c531/script.py",
+      "import pathlib,subprocess,json,os,time\nr='/Users/m1/builds'\nout={'at':time.time(),'host':os.uname().nodename,'ownWorkspaces':[p.name for p in pathlib.Path(r).glob('otz-study-*')],'processes':[]}\np=subprocess.run(['ps','-axo','pid,ppid,etime,command'],capture_output=True,text=True)\nout['processes']=[x for x in p.stdout.splitlines() if any(t in x for t in ['otz-study','otz-g5','otz-xcode272','swift-frontend','swiftc','xcodebuild']) and 'script.py' not in x][:50]\nprint(json.dumps(out))\n"
+    ],
+    "output": "{\"at\": 1796585607.2638059, \"host\": \"109bcd84-6a7a-475f-9c53-0cf427912d04\", \"ownWorkspaces\": [\"otz-study-clang-delta-e4c21e0a\", \"otz-study-pane-authority-native01-e4c21e0a\", \"otz-study-display-state-verified04-e4c21e0a\", \"otz-study-display-state-verified05-e4c21e0a\", \"otz-study-display-state-e4c21e0a\", \"otz-study-host-publication-native02-e4c21e0a\", \"otz-study-snapshot-integration-e4c21e0a-01\", \"otz-study-host-publication-native01-e4c21e0a\", \"otz-study-display-state-context02-e4c21e0a\"], \"processes\": []}",
+    "duration": 1.63,
+    "returncode": 0
+  },
+  "reservation": "Root reserved exactly BookTOCViewModel, Reader+Content and lazy TOC initialization in ReaderViewModel; core annotation and build_release full app paths excluded."
+}

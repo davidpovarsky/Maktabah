@@ -1,0 +1,350 @@
+{
+  "files": {
+    "native01/NATIVE-SUPERVISOR.py": {
+      "bytes": 4797,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/NATIVE-SUPERVISOR.py",
+      "sha256": "f2153f331a3709ec89ec913b6530e63b23f60b8abddc2d358992faa265fae1ec"
+    },
+    "native01/PACKET.json": {
+      "bytes": 352,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/PACKET.json",
+      "sha256": "62baa8add733a16de8d817ad1e111bbf7127396965edd968282c41673e9cafa9"
+    },
+    "native01/SOURCE-PACKET.tgz": {
+      "bytes": 223670,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/SOURCE-PACKET.tgz",
+      "sha256": "f76c81bcba1d25d09d5e21668abe2a212a785e5818c990731db982fced6e4675"
+    },
+    "native01/native01/PREPARATION.json": {
+      "bytes": 53288,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/native01/PREPARATION.json",
+      "sha256": "251be07b3479b300fdf9177d66f322d69e3fb7206eff86d1146adf10deb14d37"
+    },
+    "native01/native01/RESULT.json": {
+      "bytes": 5331,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/native01/RESULT.json",
+      "sha256": "f3a9b9e96762690111d3020a0ea39414f587feacb1af86c82d3e9b6c6a6594ef"
+    },
+    "native01/native01/baseline/compile.stderr": {
+      "bytes": 3915,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/native01/baseline/compile.stderr",
+      "sha256": "18e2a49a54a5871dd669836458d36452d7454422e6e8fb41747a8d665c700a3f"
+    },
+    "native01/native01/baseline/compile.stdout": {
+      "bytes": 0,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/native01/baseline/compile.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native01/supervisor01/ADMISSION.json": {
+      "bytes": 2714,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/supervisor01/ADMISSION.json",
+      "sha256": "8e82aaec20da83eaf7e284cda49903b35bd9021be96e656787eccc0b81151ce6"
+    },
+    "native01/supervisor01/COMMAND.json": {
+      "bytes": 897,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/supervisor01/COMMAND.json",
+      "sha256": "9e7b8d8e90f3fac5044600377a398e1570d6e41de527652cc4e2fbd087471634"
+    },
+    "native01/supervisor01/LEASE-CLOSED.json": {
+      "bytes": 853,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/supervisor01/LEASE-CLOSED.json",
+      "sha256": "0d627e853d9a0cc52644f8e6ecbada1788919e487dc9c3f694e4a139d3a26bd4"
+    },
+    "native01/supervisor01/RESULT.json": {
+      "bytes": 373,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/supervisor01/RESULT.json",
+      "sha256": "6995891ef0bcef7c5ebd735601a4fca6f98cfa8cd60e63bc7bc1641013b405c7"
+    },
+    "native01/supervisor01/stderr.log": {
+      "bytes": 30,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/supervisor01/stderr.log",
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    "native01/supervisor01/stdout.log": {
+      "bytes": 143,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/supervisor01/stdout.log",
+      "sha256": "61cb541f0482b76a681a8f19b3e5dadf6cc3cc636337f714c190d299491ccdb0"
+    },
+    "native02/NATIVE-SUPERVISOR.py": {
+      "bytes": 4797,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/NATIVE-SUPERVISOR.py",
+      "sha256": "d8cfb0e632c232c35ea8baaa2a02ff0cc89ece034096b5fa3b1e540adc5f2e6a"
+    },
+    "native02/PACKET.json": {
+      "bytes": 379,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/PACKET.json",
+      "sha256": "dcd19de922619901d22877ce578ea0b5f843239be3cd59abee91f502cd84e69b"
+    },
+    "native02/SOURCE-PACKET.tgz": {
+      "bytes": 223596,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/SOURCE-PACKET.tgz",
+      "sha256": "d4a978d47e075749dd917ce7a759b8e87dc66dbbfccd0d33bd6c1f52a734bde2"
+    },
+    "native02/native02/PREPARATION.json": {
+      "bytes": 53288,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/native02/PREPARATION.json",
+      "sha256": "d429a67655ad059fcd4eaa5fb52163a62a5d889103e2e42fa36d71b61ac4a32b"
+    },
+    "native02/native02/RESULT.json": {
+      "bytes": 6953,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/native02/RESULT.json",
+      "sha256": "f9117c208c4efb0f90df865fb4719be4eae7dc169cb429b4083f285844c49b1d"
+    },
+    "native02/native02/baseline/OBSERVATION.json": {
+      "bytes": 53959,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/native02/baseline/OBSERVATION.json",
+      "sha256": "411a3c05c4dd63f95820c781ad177f866b50e566fd3da270383f01e3a98459ae"
+    },
+    "native02/native02/baseline/compile.stderr": {
+      "bytes": 0,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/native02/baseline/compile.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native02/native02/baseline/compile.stdout": {
+      "bytes": 0,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/native02/baseline/compile.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native02/native02/baseline/fixture/identity.sqlite": {
+      "bytes": 4096,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/native02/baseline/fixture/identity.sqlite",
+      "sha256": "2e96884c16791c7d4bde90a6db2c9da33c2a2aab3e52088adc148c368552a423"
+    },
+    "native02/native02/baseline/fixture/identity.sqlite-shm": {
+      "bytes": 32768,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/native02/baseline/fixture/identity.sqlite-shm",
+      "sha256": "b60b6e3e2dbfb9d06073344f713fbd03271eee67ba5fc6ae132f4ce713a66e21"
+    },
+    "native02/native02/baseline/fixture/identity.sqlite-wal": {
+      "bytes": 243112,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/native02/baseline/fixture/identity.sqlite-wal",
+      "sha256": "b4add2bc65f8f65e1a110c1c6786adaa82f78ae25ee4cd31bcdcf64dededcc93"
+    },
+    "native02/native02/baseline/runtime.stderr": {
+      "bytes": 0,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/native02/baseline/runtime.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native02/native02/baseline/runtime.stdout": {
+      "bytes": 7139,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/native02/baseline/runtime.stdout",
+      "sha256": "b1f2724342b6c877ccdfce8b193e52f5bc361bfa8cf0ca9f91d8ea7805933ac9"
+    },
+    "native02/native02/baseline/toc-navigation-controls": {
+      "bytes": 2447576,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/native02/baseline/toc-navigation-controls",
+      "sha256": "7dfb78990e11d3221ecf84b61aff7546abd3e9a8fe5b9866125cd62eb5e9bc21"
+    },
+    "native02/supervisor01/ADMISSION.json": {
+      "bytes": 1965,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/supervisor01/ADMISSION.json",
+      "sha256": "60356054d0898770b12bc46934ed73003d7201fc3d4d8c34f2e0f2b2fcaf4d07"
+    },
+    "native02/supervisor01/COMMAND.json": {
+      "bytes": 897,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/supervisor01/COMMAND.json",
+      "sha256": "2027b95a179e815c9acfeb840b22d9fd7ee1923ab65e7624ae558cad8aa8c519"
+    },
+    "native02/supervisor01/LEASE-CLOSED.json": {
+      "bytes": 853,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/supervisor01/LEASE-CLOSED.json",
+      "sha256": "da68ea16ef3b1c67779bf785e86ff263196d7f313e4fac5f0429a20973de1d37"
+    },
+    "native02/supervisor01/RESULT.json": {
+      "bytes": 855,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/supervisor01/RESULT.json",
+      "sha256": "6c078d14d1b30cf422649652fdc55f31387e7940f22a6729c6959c3740fd8dad"
+    },
+    "native02/supervisor01/stderr.log": {
+      "bytes": 30,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/supervisor01/stderr.log",
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    "native02/supervisor01/stdout.log": {
+      "bytes": 624,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/supervisor01/stdout.log",
+      "sha256": "a4408aea095c18de08257dfd00f5030a8e41c0348c1b42002d614f7a1fd9c1eb"
+    },
+    "native03/NATIVE-SUPERVISOR.py": {
+      "bytes": 4902,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/NATIVE-SUPERVISOR.py",
+      "sha256": "a4e10dbb45daba93cde6575d7308656b737d823cb4e92dda855d1f45744d4e4e"
+    },
+    "native03/PACKET.json": {
+      "bytes": 379,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/PACKET.json",
+      "sha256": "5cdfa280666ce81b54b56902287c554139b3f87ef0456aed2a3376b19160efb3"
+    },
+    "native03/SOURCE-PACKET.tgz": {
+      "bytes": 225624,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/SOURCE-PACKET.tgz",
+      "sha256": "553ac333e4db1e70786093b9293412ad821e6d12437a14c29600ad598b11dca0"
+    },
+    "native03/native03/PREPARATION.json": {
+      "bytes": 53288,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/native03/PREPARATION.json",
+      "sha256": "199244f01c7ce5b92cc32371f455d878ea493b4b9921c63ab208b9f79484ac47"
+    },
+    "native03/native03/RESULT.json": {
+      "bytes": 46840,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/native03/RESULT.json",
+      "sha256": "faa913163c06cf793c21236718e1ca321ac5f3a8ef7d14e437578d3fb1804506"
+    },
+    "native03/native03/REUSED-BASELINE.json": {
+      "bytes": 21805,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/native03/REUSED-BASELINE.json",
+      "sha256": "2e0e0f3cf1667be4304e53abe3f180b648991909c9f48974606d2a26e96f8ecb"
+    },
+    "native03/native03/baseline/COMBINED-BASELINE.json": {
+      "bytes": 38041,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/native03/baseline/COMBINED-BASELINE.json",
+      "sha256": "fa20126c5170bfc804681b362e6ea580c201e6997d459528376d1864fa0d4b73"
+    },
+    "native03/native03/baseline/OBSERVATION.json": {
+      "bytes": 6965,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/native03/baseline/OBSERVATION.json",
+      "sha256": "437ce7f543e98e2f7bfc8643c0b1ab14b6ed7f578fbdd2307f342a0a50a9c5ab"
+    },
+    "native03/native03/baseline/compile.stderr": {
+      "bytes": 0,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/native03/baseline/compile.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native03/native03/baseline/compile.stdout": {
+      "bytes": 0,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/native03/baseline/compile.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native03/native03/baseline/fixture/identity.sqlite": {
+      "bytes": 4096,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/native03/baseline/fixture/identity.sqlite",
+      "sha256": "2e96884c16791c7d4bde90a6db2c9da33c2a2aab3e52088adc148c368552a423"
+    },
+    "native03/native03/baseline/fixture/identity.sqlite-shm": {
+      "bytes": 32768,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/native03/baseline/fixture/identity.sqlite-shm",
+      "sha256": "1ebd046a102ad2cf1ceb982cf836b41cbf78055af37c62bd907ae6a0692567cb"
+    },
+    "native03/native03/baseline/fixture/identity.sqlite-wal": {
+      "bytes": 131872,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/native03/baseline/fixture/identity.sqlite-wal",
+      "sha256": "6de127d00e821fb1aac0e7006364cdddecc0fcd364de765ad787dcb3408cff9f"
+    },
+    "native03/native03/baseline/runtime.stderr": {
+      "bytes": 0,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/native03/baseline/runtime.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native03/native03/baseline/runtime.stdout": {
+      "bytes": 33,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/native03/baseline/runtime.stdout",
+      "sha256": "10b46842594ef1929764e421bd8fa5bf1c521490eea1efbb263e76c458f75bd9"
+    },
+    "native03/native03/baseline/toc-navigation-controls": {
+      "bytes": 2465032,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/native03/baseline/toc-navigation-controls",
+      "sha256": "7b005e38853eaae19f7521970a6ea11f631447ad62654c236677181729e0e2bd"
+    },
+    "native03/native03/candidate/OBSERVATION.json": {
+      "bytes": 52375,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/native03/candidate/OBSERVATION.json",
+      "sha256": "bf380a4eddcf58969c5047b053003253c772ffe2608a37f8c2947bb0a25f5e12"
+    },
+    "native03/native03/candidate/compile.stderr": {
+      "bytes": 0,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/native03/candidate/compile.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native03/native03/candidate/compile.stdout": {
+      "bytes": 0,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/native03/candidate/compile.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native03/native03/candidate/fixture/identity.sqlite": {
+      "bytes": 4096,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/native03/candidate/fixture/identity.sqlite",
+      "sha256": "2e96884c16791c7d4bde90a6db2c9da33c2a2aab3e52088adc148c368552a423"
+    },
+    "native03/native03/candidate/fixture/identity.sqlite-shm": {
+      "bytes": 32768,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/native03/candidate/fixture/identity.sqlite-shm",
+      "sha256": "9ba5e067fa28b75794eb220d1a44250668be4372dbe0fec5d4f60bb3280b361a"
+    },
+    "native03/native03/candidate/fixture/identity.sqlite-wal": {
+      "bytes": 243112,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/native03/candidate/fixture/identity.sqlite-wal",
+      "sha256": "f52d8a6a26b733e5afd6cb5e8c51902482d89c226b83290dd7e196b408e06e3a"
+    },
+    "native03/native03/candidate/runtime.stderr": {
+      "bytes": 0,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/native03/candidate/runtime.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native03/native03/candidate/runtime.stdout": {
+      "bytes": 34,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/native03/candidate/runtime.stdout",
+      "sha256": "c74be582484830ac1deb5de25e7883ed921184cb6e323f66a68885a58eb4f15e"
+    },
+    "native03/native03/candidate/toc-navigation-controls": {
+      "bytes": 2491368,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/native03/candidate/toc-navigation-controls",
+      "sha256": "08f888d20b5047bf750d7073600cb3eef03d7e2300e02cddae00f03a8c28b40b"
+    },
+    "native03/native03/lifecycle/compile.stderr": {
+      "bytes": 0,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/native03/lifecycle/compile.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native03/native03/lifecycle/compile.stdout": {
+      "bytes": 0,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/native03/lifecycle/compile.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native03/native03/lifecycle/original-lifecycle-controls": {
+      "bytes": 433672,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/native03/lifecycle/original-lifecycle-controls",
+      "sha256": "ea3abdbf0f268a3e5b5bc1aa5ee580647f76b2eb023a63e6fa47084dea6c6e0e"
+    },
+    "native03/native03/lifecycle/runtime.stderr": {
+      "bytes": 0,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/native03/lifecycle/runtime.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native03/native03/lifecycle/runtime.stdout": {
+      "bytes": 2148,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/native03/lifecycle/runtime.stdout",
+      "sha256": "6d06ffab48ab7ebda937f43ab6d1c745a3f65f9186844b9caa0e36bbece015e1"
+    },
+    "native03/supervisor01/ADMISSION.json": {
+      "bytes": 1965,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/supervisor01/ADMISSION.json",
+      "sha256": "7083b580aae189d80062c3080f96472c79c9c01f9a64472c04ecce2b9937dae2"
+    },
+    "native03/supervisor01/COMMAND.json": {
+      "bytes": 991,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/supervisor01/COMMAND.json",
+      "sha256": "4d09ac6532b0a73cd9fd1cfd0d8eda31f60252c85f7a4fbe0cecf01ee2155184"
+    },
+    "native03/supervisor01/LEASE-CLOSED.json": {
+      "bytes": 853,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/supervisor01/LEASE-CLOSED.json",
+      "sha256": "3d132aa8bcd7aa1441442835544de3586ab264b2e492d17a479464329d432abb"
+    },
+    "native03/supervisor01/RESULT.json": {
+      "bytes": 591,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/supervisor01/RESULT.json",
+      "sha256": "598d88caa054d6f2b50271325d7202bc2f741cbc0dda5ecaacffca23fb51b309"
+    },
+    "native03/supervisor01/stderr.log": {
+      "bytes": 30,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/supervisor01/stderr.log",
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    "native03/supervisor01/stdout.log": {
+      "bytes": 330,
+      "origin": "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/supervisor01/stdout.log",
+      "sha256": "cd2036740df685ae403201bb630ddec5adf30bc154e8f8b08aa1bf47266e9bd5"
+    }
+  },
+  "scope": "Exact raw original input packets, native binaries, disposable identity databases, commands, logs, failed attempts, observations and terminal original resource leases; excludes reproducible compiler module cache."
+}

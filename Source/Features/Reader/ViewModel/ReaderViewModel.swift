@@ -272,10 +272,22 @@ class ReaderViewModel: ViewModelBase {
     // MARK: - Computed Properties
 
     @ObservationIgnored
-    lazy var tocViewModel: BookTOCViewModel = .init(connFactory: { [weak self] in
-        guard let self else { return BookConnection() }
-        return bookConnectionMutex.withLock { $0 }
-    })
+    lazy var tocViewModel: BookTOCViewModel = {
+        let model = BookTOCViewModel(connFactory: { [weak self] in
+            guard let self else { return BookConnection() }
+            return bookConnectionMutex.withLock { $0 }
+        })
+        model.onStructureChanged = { [weak self, weak model] items in
+            guard let self, let model, let book = self.currentBook,
+                  let locator = book.backendLocator,
+                  model.hasCurrentNavigationStructure(for: book) else { return }
+            // A retained default-navigation response cannot replace the
+            // structure the original TOC owner has just selected.
+            _ = self.contentLoadCoordinator.beginNavigationItemsRequest(for: locator.workKey)
+            self.navigationItems = items
+        }
+        return model
+    }()
 
     @ObservationIgnored
     var bookConnection: BookConnection {

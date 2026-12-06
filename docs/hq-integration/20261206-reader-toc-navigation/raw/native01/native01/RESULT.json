@@ -1,0 +1,75 @@
+{
+  "error": "baseline native compilation failed",
+  "finishedAt": "2026-12-06T19:55:53.106122+00:00",
+  "nativeUIExecuted": false,
+  "preparationSHA256": "251be07b3479b300fdf9177d66f322d69e3fb7206eff86d1146adf10deb14d37",
+  "scope": "Complete original BookTOCViewModel, Reader+Content, original request coordinator, SQLite identity registry, model/parser/string sources; exact original reader ownership/publication/lazy TOC/slider/page/TOC-selection declarations. Explicit provider, render, legacy-connection and remaining Reader carrier fields. No live provider, mounted UI, full application or release acceptance.",
+  "sourceHead": "18ba7c44d91dd105090342c385ce94dbccea856a",
+  "startedAt": "2026-12-06T19:55:47.217450+00:00",
+  "status": "FAIL",
+  "toolchain": {
+    "DEVELOPER_DIR": "/Applications/Xcode_27.2.app/Contents/Developer",
+    "SDKROOT": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+    "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n",
+    "xcode": "Xcode 27.2\nBuild version 27B52\n"
+  },
+  "variants": {
+    "baseline": {
+      "compile": {
+        "argv": [
+          "/usr/bin/xcrun",
+          "swiftc",
+          "-j",
+          "1",
+          "-swift-version",
+          "6",
+          "-strict-concurrency=complete",
+          "-warnings-as-errors",
+          "-parse-as-library",
+          "-module-cache-path",
+          "/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/native01/module-cache",
+          "/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/packet/inputs/baseline/00-BookTOCViewModel.swift",
+          "/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/packet/inputs/baseline/01-TOCNode.swift",
+          "/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/packet/inputs/baseline/02-TOC.swift",
+          "/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/packet/inputs/baseline/03-LibraryBackendModels.swift",
+          "/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/packet/inputs/baseline/04-LegacyIdentityRegistry.swift",
+          "/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/packet/inputs/baseline/05-SefariaModels.swift",
+          "/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/packet/inputs/baseline/06-TOCReadingLocationTracker.swift",
+          "/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/packet/inputs/baseline/07-BooksData.swift",
+          "/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/packet/inputs/baseline/08-StringInterner.swift",
+          "/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/packet/inputs/baseline/09-String+Arabic.swift",
+          "/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/packet/inputs/baseline/10-String+ArabicDigits.swift",
+          "/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/packet/inputs/baseline/11-String+TextCleaning.swift",
+          "/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/packet/inputs/baseline/12-AppLogger.swift",
+          "/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/packet/inputs/baseline/13-LegacyIdentitySharedDatabase.swift",
+          "/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/packet/inputs/baseline/14-SQLiteDatabase.swift",
+          "/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/packet/inputs/baseline/15-MaktabahUserDataFileLease.swift",
+          "/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/packet/inputs/baseline/16-LibraryBackendProtocols.swift",
+          "/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/packet/inputs/baseline/17-ReaderInitialContentRequest.swift",
+          "/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/packet/inputs/baseline/18-ReaderContentLoadCoordinator.swift",
+          "/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/packet/inputs/baseline/19-ReaderDestinationResolver.swift",
+          "/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/packet/inputs/baseline/20-ReaderBackendPagingCoordinator.swift",
+          "/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/packet/inputs/baseline/21-BookContent.swift",
+          "/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/packet/inputs/baseline/22-Reader+Content.swift",
+          "/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/packet/inputs/baseline/Controls.swift",
+          "/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/packet/inputs/baseline/OriginalNavigation.swift",
+          "/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/packet/inputs/baseline/OriginalTOCSelection.swift",
+          "/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/packet/inputs/baseline/OriginalViewModelState.swift",
+          "/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/packet/inputs/baseline/ReaderBoundary.swift",
+          "-o",
+          "/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/native01/baseline/toc-navigation-controls"
+        ],
+        "exitCode": 1,
+        "seconds": 4.757756291888654,
+        "stderr": {
+          "bytes": 3915,
+          "sha256": "18e2a49a54a5871dd669836458d36452d7454422e6e8fb41747a8d665c700a3f"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "error": "Original baseline differs from preregistered oracle: {'unexpected': [('otzaria.cancel-retry', 'original failure state preserved'), ('otzaria.failure-retry', 'original failure state preserved'), ('sefaria.cancel-retry', 'original failure state preserved'), ('sefaria.failure-retry', 'original failure state preserved'), ('sefariaEmbedded.cancel-retry', 'original failure state preserved'), ('sefariaEmbedded.failure-retry', 'original failure state preserved')], 'missing': []}",
+  "finishedAt": "2026-12-06T20:00:32.820991+00:00",
+  "nativeUIExecuted": false,
+  "preparationSHA256": "d429a67655ad059fcd4eaa5fb52163a62a5d889103e2e42fa36d71b61ac4a32b",
+  "scope": "Complete original BookTOCViewModel, Reader+Content, original request coordinator, SQLite identity registry, model/parser/string sources; exact original reader ownership/publication/lazy TOC/slider/page/TOC-selection declarations. Explicit provider, render, legacy-connection and remaining Reader carrier fields. No live provider, mounted UI, full application or release acceptance.",
+  "sourceHead": "46474e06f683ba1f99b77bf1d350d540ee29581c",
+  "startedAt": "2026-12-06T20:00:19.685212+00:00",
+  "status": "FAIL",
+  "toolchain": {
+    "DEVELOPER_DIR": "/Applications/Xcode_27.2.app/Contents/Developer",
+    "SDKROOT": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+    "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n",
+    "xcode": "Xcode 27.2\nBuild version 27B52\n"
+  },
+  "variants": {
+    "baseline": {
+      "binary": {
+        "bytes": 2447576,
+        "sha256": "7dfb78990e11d3221ecf84b61aff7546abd3e9a8fe5b9866125cd62eb5e9bc21"
+      },
+      "checks": {
+        "failed": 102,
+        "passed": 117,
+        "total": 219
+      },
+      "compile": {
+        "argv": [
+          "/usr/bin/xcrun",
+          "swiftc",
+          "-j",
+          "1",
+          "-swift-version",
+          "6",
+          "-strict-concurrency=complete",
+          "-warnings-as-errors",
+          "-parse-as-library",
+          "-module-cache-path",
+          "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/native02/module-cache",
+          "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/packet/inputs/baseline/00-BookTOCViewModel.swift",
+          "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/packet/inputs/baseline/01-TOCNode.swift",
+          "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/packet/inputs/baseline/02-TOC.swift",
+          "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/packet/inputs/baseline/03-LibraryBackendModels.swift",
+          "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/packet/inputs/baseline/04-LegacyIdentityRegistry.swift",
+          "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/packet/inputs/baseline/05-SefariaModels.swift",
+          "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/packet/inputs/baseline/06-TOCReadingLocationTracker.swift",
+          "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/packet/inputs/baseline/07-BooksData.swift",
+          "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/packet/inputs/baseline/08-StringInterner.swift",
+          "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/packet/inputs/baseline/09-String+Arabic.swift",
+          "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/packet/inputs/baseline/10-String+ArabicDigits.swift",
+          "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/packet/inputs/baseline/11-String+TextCleaning.swift",
+          "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/packet/inputs/baseline/12-AppLogger.swift",
+          "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/packet/inputs/baseline/13-LegacyIdentitySharedDatabase.swift",
+          "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/packet/inputs/baseline/14-SQLiteDatabase.swift",
+          "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/packet/inputs/baseline/15-MaktabahUserDataFileLease.swift",
+          "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/packet/inputs/baseline/16-LibraryBackendProtocols.swift",
+          "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/packet/inputs/baseline/17-ReaderInitialContentRequest.swift",
+          "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/packet/inputs/baseline/18-ReaderContentLoadCoordinator.swift",
+          "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/packet/inputs/baseline/19-ReaderDestinationResolver.swift",
+          "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/packet/inputs/baseline/20-ReaderBackendPagingCoordinator.swift",
+          "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/packet/inputs/baseline/21-BookContent.swift",
+          "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/packet/inputs/baseline/22-Reader+Content.swift",
+          "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/packet/inputs/baseline/Controls.swift",
+          "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/packet/inputs/baseline/OriginalNavigation.swift",
+          "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/packet/inputs/baseline/OriginalTOCSelection.swift",
+          "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/packet/inputs/baseline/OriginalViewModelState.swift",
+          "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/packet/inputs/baseline/ReaderBoundary.swift",
+          "-o",
+          "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/native02/baseline/toc-navigation-controls"
+        ],
+        "exitCode": 0,
+        "seconds": 10.74987595807761,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "observation": {
+        "bytes": 53959,
+        "sha256": "411a3c05c4dd63f95820c781ad177f866b50e566fd3da270383f01e3a98459ae"
+      },
+      "registrySuite": "org.otzaria.component.toc.continuity.37d261c80d0b4cfe9ba856be109095c1",
+      "run": {
+        "argv": [
+          "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/native02/baseline/toc-navigation-controls",
+          "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/native02/baseline/OBSERVATION.json",
+          "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/native02/baseline/fixture/identity.sqlite"
+        ],
+        "exitCode": 1,
+        "seconds": 2.138049124972895,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 7139,
+          "sha256": "b1f2724342b6c877ccdfce8b193e52f5bc361bfa8cf0ca9f91d8ea7805933ac9"
+        }
+      }
+    }
+  }
+}

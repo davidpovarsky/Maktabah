@@ -1,0 +1,32 @@
+{
+  "at": "2026-12-06T19:55:47.159962+00:00",
+  "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "free_bytes": 13904465920,
+  "required_bytes": 5368709120,
+  "own_incremental_bytes": 536870912,
+  "reclaimable_ram_bytes": 5512347648,
+  "required_reclaimable_ram_bytes": 1073741824,
+  "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4958.\nPages active:                                 320694.\nPages inactive:                               330685.\nPages speculative:                               804.\nPages throttled:                                   0.\nPages wired down:                             228055.\nPages purgeable:                                2485.\n\"Translation faults\":                    50398424347.\nPages copy-on-write:                      1405158730.\nPages zero filled:                       21471081594.\nPages reactivated:                        3092154666.\nPages purged:                              172988263.\nFile-backed pages:                            381645.\nAnonymous pages:                              270538.\nPages stored in compressor:                   504217.\nPages occupied by compressor:                 129852.\nDecompressions:                           2827175723.\nCompressions:                             4113648119.\nPageins:                                  2417930083.\nPageouts:                                   10544843.\nSwapins:                                    42162053.\nSwapouts:                                   50829547.\n",
+  "peers": [
+    {
+      "workspace": "/Users/m1/builds/otz-resume-integration-e4c21e0a",
+      "workspace_lock_key": "08e8d21747517590aa3919a5.workspace.lock",
+      "project": "otzaria",
+      "profile": "xcode272-custody-evidence-git-checkpoint01",
+      "job_key": "796403e5a77b275cedfb866a",
+      "package_key": "2cadd0cc78fbd3a50a86d687",
+      "derived": "/Users/m1/caches/managed/derived/796403e5a77b275cedfb866a",
+      "sources": "/Users/m1/caches/managed/sources/796403e5a77b275cedfb866a",
+      "packages": "/Users/m1/caches/managed/packages/2cadd0cc78fbd3a50a86d687",
+      "state": "running",
+      "pid": 77693,
+      "started": "2026-12-06T19:55:43.588559+00:00",
+      "estimate_incremental_bytes": 536870912,
+      "ephemeral": false
+    }
+  ],
+  "native_before": [],
+  "compiler_before": [],
+  "authorization": "Root authorized original TOC/navigation delta component under explicit Xcode27.2; core annotation native03 closed 19:51:47; current actual leases and OS4Gi/RAM1Gi retained; no foreign action or global Xcode switch; full app remains build_release",
+  "sourceCommit": "18ba7c44d91dd105090342c385ce94dbccea856a"
+}

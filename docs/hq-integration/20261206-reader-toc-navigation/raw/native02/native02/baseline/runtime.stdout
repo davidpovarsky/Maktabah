@@ -1,0 +1,103 @@
+117 PASS / 102 FAIL; 0 setup errors
+FAIL otzaria.ordinary: alternate reaches original slider items
+FAIL otzaria.ordinary.next: synchronous selected structure retained
+FAIL otzaria.ordinary.next: synchronous original nodes retained
+FAIL otzaria.ordinary.next: selected structure remains after content
+FAIL otzaria.ordinary.next: original node identity remains after content
+FAIL otzaria.ordinary.next: original slider remains alternate
+FAIL otzaria.ordinary.next: no replacement TOC request
+FAIL otzaria.ordinary.previous: synchronous selected structure retained
+FAIL otzaria.ordinary.previous: synchronous original nodes retained
+FAIL otzaria.ordinary.previous: selected structure remains after content
+FAIL otzaria.ordinary.previous: original node identity remains after content
+FAIL otzaria.ordinary.previous: original slider remains alternate
+FAIL otzaria.ordinary.previous: no replacement TOC request
+FAIL otzaria.ordinary.slider: synchronous selected structure retained
+FAIL otzaria.ordinary.slider: synchronous original nodes retained
+FAIL otzaria.ordinary.slider: selected structure remains after content
+FAIL otzaria.ordinary.slider: original node identity remains after content
+FAIL otzaria.ordinary.slider: original slider remains alternate
+FAIL otzaria.ordinary.slider: no replacement TOC request
+FAIL otzaria.ordinary.slider: original navigation destination
+FAIL otzaria.ordinary.toc: TOC action preserves the chosen structure
+FAIL otzaria.ordinary.toc: TOC action preserves alternate navigation
+FAIL otzaria.empty: explicit empty structure clears slider
+FAIL otzaria.empty: empty structure retained during section navigation
+FAIL otzaria.empty: empty original navigation remains empty
+FAIL otzaria.inflight: same owner keeps the in-flight original TOC
+FAIL otzaria.inflight: only one held TOC remains
+FAIL otzaria.late-alternate: late original default cannot replace chosen items
+FAIL otzaria.late-empty: late original default cannot replace chosen items
+FAIL otzaria.initial-default: late original default cannot replace chosen items
+FAIL otzaria.initial-default: late original default cannot reset the chosen tree
+FAIL otzaria.source: changed work publishes its own navigation
+FAIL otzaria.failure-retry: original failure state preserved
+FAIL otzaria.cancel-retry: original failure state preserved
+FAIL sefaria.ordinary: alternate reaches original slider items
+FAIL sefaria.ordinary.next: synchronous selected structure retained
+FAIL sefaria.ordinary.next: synchronous original nodes retained
+FAIL sefaria.ordinary.next: selected structure remains after content
+FAIL sefaria.ordinary.next: original node identity remains after content
+FAIL sefaria.ordinary.next: original slider remains alternate
+FAIL sefaria.ordinary.next: no replacement TOC request
+FAIL sefaria.ordinary.previous: synchronous selected structure retained
+FAIL sefaria.ordinary.previous: synchronous original nodes retained
+FAIL sefaria.ordinary.previous: selected structure remains after content
+FAIL sefaria.ordinary.previous: original node identity remains after content
+FAIL sefaria.ordinary.previous: original slider remains alternate
+FAIL sefaria.ordinary.previous: no replacement TOC request
+FAIL sefaria.ordinary.slider: synchronous selected structure retained
+FAIL sefaria.ordinary.slider: synchronous original nodes retained
+FAIL sefaria.ordinary.slider: selected structure remains after content
+FAIL sefaria.ordinary.slider: original node identity remains after content
+FAIL sefaria.ordinary.slider: original slider remains alternate
+FAIL sefaria.ordinary.slider: no replacement TOC request
+FAIL sefaria.ordinary.slider: original navigation destination
+FAIL sefaria.ordinary.toc: TOC action preserves the chosen structure
+FAIL sefaria.ordinary.toc: TOC action preserves alternate navigation
+FAIL sefaria.empty: explicit empty structure clears slider
+FAIL sefaria.empty: empty structure retained during section navigation
+FAIL sefaria.empty: empty original navigation remains empty
+FAIL sefaria.inflight: same owner keeps the in-flight original TOC
+FAIL sefaria.inflight: only one held TOC remains
+FAIL sefaria.late-alternate: late original default cannot replace chosen items
+FAIL sefaria.late-empty: late original default cannot replace chosen items
+FAIL sefaria.initial-default: late original default cannot replace chosen items
+FAIL sefaria.initial-default: late original default cannot reset the chosen tree
+FAIL sefaria.source: changed work publishes its own navigation
+FAIL sefaria.failure-retry: original failure state preserved
+FAIL sefaria.cancel-retry: original failure state preserved
+FAIL sefariaEmbedded.ordinary: alternate reaches original slider items
+FAIL sefariaEmbedded.ordinary.next: synchronous selected structure retained
+FAIL sefariaEmbedded.ordinary.next: synchronous original nodes retained
+FAIL sefariaEmbedded.ordinary.next: selected structure remains after content
+FAIL sefariaEmbedded.ordinary.next: original node identity remains after content
+FAIL sefariaEmbedded.ordinary.next: original slider remains alternate
+FAIL sefariaEmbedded.ordinary.next: no replacement TOC request
+FAIL sefariaEmbedded.ordinary.previous: synchronous selected structure retained
+FAIL sefariaEmbedded.ordinary.previous: synchronous original nodes retained
+FAIL sefariaEmbedded.ordinary.previous: selected structure remains after content
+FAIL sefariaEmbedded.ordinary.previous: original node identity remains after content
+FAIL sefariaEmbedded.ordinary.previous: original slider remains alternate
+FAIL sefariaEmbedded.ordinary.previous: no replacement TOC request
+FAIL sefariaEmbedded.ordinary.slider: synchronous selected structure retained
+FAIL sefariaEmbedded.ordinary.slider: synchronous original nodes retained
+FAIL sefariaEmbedded.ordinary.slider: selected structure remains after content
+FAIL sefariaEmbedded.ordinary.slider: original node identity remains after content
+FAIL sefariaEmbedded.ordinary.slider: original slider remains alternate
+FAIL sefariaEmbedded.ordinary.slider: no replacement TOC request
+FAIL sefariaEmbedded.ordinary.slider: original navigation destination
+FAIL sefariaEmbedded.ordinary.toc: TOC action preserves the chosen structure
+FAIL sefariaEmbedded.ordinary.toc: TOC action preserves alternate navigation
+FAIL sefariaEmbedded.empty: explicit empty structure clears slider
+FAIL sefariaEmbedded.empty: empty structure retained during section navigation
+FAIL sefariaEmbedded.empty: empty original navigation remains empty
+FAIL sefariaEmbedded.inflight: same owner keeps the in-flight original TOC
+FAIL sefariaEmbedded.inflight: only one held TOC remains
+FAIL sefariaEmbedded.late-alternate: late original default cannot replace chosen items
+FAIL sefariaEmbedded.late-empty: late original default cannot replace chosen items
+FAIL sefariaEmbedded.initial-default: late original default cannot replace chosen items
+FAIL sefariaEmbedded.initial-default: late original default cannot reset the chosen tree
+FAIL sefariaEmbedded.source: changed work publishes its own navigation
+FAIL sefariaEmbedded.failure-retry: original failure state preserved
+FAIL sefariaEmbedded.cancel-retry: original failure state preserved

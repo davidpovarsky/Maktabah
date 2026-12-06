@@ -59,6 +59,40 @@ class BookTOCViewModel {
     private var loadingTask: Task<Void, Never>?
     private var loadGeneration: UInt64 = 0
 
+    private struct BackendSource: Equatable {
+        let locator: TextLocator
+        let activeBackend: BackendID
+        let generation: UInt64
+    }
+    @ObservationIgnored private weak var sourceBook: BooksData?
+    private var backendSource: BackendSource?
+
+    /// Ordinary section navigation keeps this owner's selected structure and
+    /// original node identities. Retry/reload still uses loadTOC directly.
+    func ensureTOC(book: BooksData) {
+        if isCurrentBackendTOC(for: book) {
+            if loadingStatus == .loaded || (loadingStatus == .loading && isLoading) { return }
+        }
+        loadTOC(book: book)
+    }
+
+    private func isCurrentBackendSource(for book: BooksData) -> Bool {
+        guard sourceBook === book, let locator = book.backendLocator else { return false }
+        return backendSource == BackendSource(locator: locator,
+            activeBackend: BackendCoordinator.shared.activeBackendID,
+            generation: BackendCoordinator.shared.generation)
+    }
+
+    func isCurrentBackendTOC(for book: BooksData) -> Bool {
+        book.backendLocator?.backend == BackendCoordinator.shared.activeBackendID
+            && isCurrentBackendSource(for: book)
+    }
+
+    func hasCurrentNavigationStructure(for book: BooksData) -> Bool {
+        isCurrentBackendTOC(for: book) && loadingStatus == .loaded
+            && navigationStructures.contains { $0.id == selectedStructureID }
+    }
+
     init(connFactory: @escaping @Sendable () -> BookConnection) {
         tocLoader = TOCLoaderRefCount(connFactory: connFactory)
     }
@@ -67,6 +101,11 @@ class BookTOCViewModel {
         loadingTask?.cancel()
         loadGeneration &+= 1
         let generation = loadGeneration
+        sourceBook = book
+        backendSource = book.backendLocator.map {
+            BackendSource(locator: $0, activeBackend: BackendCoordinator.shared.activeBackendID,
+                generation: BackendCoordinator.shared.generation)
+        }
         loadFailure = nil
         isLoading = true
         loadingStatus = .loading
@@ -81,6 +120,7 @@ class BookTOCViewModel {
                 guard let self, !Task.isCancelled, self.loadGeneration == generation else { return }
                 self.onTOCLoadingStateChanged?(true)
                 defer { self.finishLoading(generation: generation) }
+                guard self.isCurrentBackendSource(for: book) else { return }
                 do {
                     let work = LibraryWork(
                         locator: locator,
@@ -91,7 +131,8 @@ class BookTOCViewModel {
                     )
                     let structures = try await BackendCoordinator.shared.navigationStructures(for: work)
                     try Task.checkCancellation()
-                    guard self.loadGeneration == generation else { return }
+                    guard self.loadGeneration == generation,
+                          self.isCurrentBackendSource(for: book) else { return }
                     self.navigationStructures = structures
                     let activeStructure = structures.first
                     self.selectedStructureID = activeStructure?.id ?? ""
@@ -102,7 +143,8 @@ class BookTOCViewModel {
                         nodes = try await BackendCoordinator.shared.tableOfContents(for: work)
                     }
                     try Task.checkCancellation()
-                    guard self.loadGeneration == generation else { return }
+                    guard self.loadGeneration == generation,
+                          self.isCurrentBackendSource(for: book) else { return }
                     func convert(_ item: LibraryTOCNode, level: Int) throws -> TOCNode {
                         let id = try LegacyIdentityRegistry.shared.id(for: item.locator)
                         let node = TOCNode(backendTitle: item.title, level: level, sub: 0, id: id)
@@ -117,14 +159,15 @@ class BookTOCViewModel {
                     self.tocRanges = allNodes.map { TOCRange(start: $0.id, end: $0.id, node: $0) }
                     self.nodeIdCache = Self.buildNodeIdCache(allNodes)
                     let items = self.flatNavigationItems(for: self.selectedStructureID)
-                    if !items.isEmpty {
+                    if activeStructure != nil {
                         self.onStructureChanged?(items)
                     }
                     self.onTOCLoaded?(tree)
                 } catch is CancellationError {
                     return
                 } catch {
-                    guard !Task.isCancelled, self.loadGeneration == generation else { return }
+                    guard !Task.isCancelled, self.loadGeneration == generation,
+                          self.isCurrentBackendSource(for: book) else { return }
                     let failure: LoadFailure
                     if case LibraryBackendError.unavailableOffline = error {
                         failure = .unavailableOffline
@@ -361,6 +404,8 @@ class BookTOCViewModel {
     }
 
     func cleanUp() {
+        sourceBook = nil
+        backendSource = nil
         loadGeneration &+= 1
         loadingTask?.cancel()
         loadingTask = nil

@@ -1,0 +1,62 @@
+/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/packet/inputs/baseline/03-LibraryBackendModels.swift:464:23: error: 'LibraryReaderRenderModel' is ambiguous for type lookup in this context
+452 | /// Immutable reader payload that keeps semantic identity alongside the legacy
+453 | /// plain string consumed by Maktabah's existing text view.
+454 | struct LibraryReaderRenderModel: Codable, Hashable, Sendable {
+    |        `- note: found this candidate
+455 |     let text: String
+456 |     let mode: LibraryReaderTextMode
+    :
+462 |     nonisolated static func prepare(
+463 |         section: LibraryTextSection, preferredMode: LibraryReaderTextMode
+464 |     ) async throws -> LibraryReaderRenderModel {
+    |                       `- error: 'LibraryReaderRenderModel' is ambiguous for type lookup in this context
+465 |         try Task.checkCancellation()
+466 |         let task = Task.detached(priority: .userInitiated) {
+
+/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/packet/inputs/baseline/ReaderBoundary.swift:140:8: note: found this candidate
+138 |     }
+139 | }
+140 | struct LibraryReaderRenderModel: Sendable { let body: String }
+    |        `- note: found this candidate
+141 | @MainActor enum MaktabahBackendAdapter {
+142 |     static func preparedRenderModel(from section: LibraryTextSection) async throws -> LibraryReaderRenderModel {
+
+/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/packet/inputs/baseline/03-LibraryBackendModels.swift:454:8: error: invalid redeclaration of 'LibraryReaderRenderModel'
+452 | /// Immutable reader payload that keeps semantic identity alongside the legacy
+453 | /// plain string consumed by Maktabah's existing text view.
+454 | struct LibraryReaderRenderModel: Codable, Hashable, Sendable {
+    |        `- error: invalid redeclaration of 'LibraryReaderRenderModel'
+455 |     let text: String
+456 |     let mode: LibraryReaderTextMode
+
+/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/packet/inputs/baseline/03-LibraryBackendModels.swift:468:53: error: extra arguments at positions #1, #2, #3 in call
+466 |         let task = Task.detached(priority: .userInitiated) {
+467 |             try Task.checkCancellation()
+468 |             let model = try LibraryReaderRenderModel(
+    |                                                     `- error: extra arguments at positions #1, #2, #3 in call
+469 |                 section: section, preferredMode: preferredMode, checkCancellation: Task.checkCancellation
+470 |             )
+
+/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/packet/inputs/baseline/ReaderBoundary.swift:140:8: note: 'init(body:)' declared here
+138 |     }
+139 | }
+140 | struct LibraryReaderRenderModel: Sendable { let body: String }
+    |        `- note: 'init(body:)' declared here
+141 | @MainActor enum MaktabahBackendAdapter {
+142 |     static func preparedRenderModel(from section: LibraryTextSection) async throws -> LibraryReaderRenderModel {
+
+/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/packet/inputs/baseline/03-LibraryBackendModels.swift:469:17: error: missing argument for parameter 'body' in call
+467 |             try Task.checkCancellation()
+468 |             let model = try LibraryReaderRenderModel(
+469 |                 section: section, preferredMode: preferredMode, checkCancellation: Task.checkCancellation
+    |                 `- error: missing argument for parameter 'body' in call
+470 |             )
+471 |             try Task.checkCancellation()
+
+/Users/m1/builds/otz-toc-navigation-native01-e4c21e0a/packet/inputs/baseline/ReaderBoundary.swift:140:8: note: 'init(body:)' declared here
+138 |     }
+139 | }
+140 | struct LibraryReaderRenderModel: Sendable { let body: String }
+    |        `- note: 'init(body:)' declared here
+141 | @MainActor enum MaktabahBackendAdapter {
+142 |     static func preparedRenderModel(from section: LibraryTextSection) async throws -> LibraryReaderRenderModel {

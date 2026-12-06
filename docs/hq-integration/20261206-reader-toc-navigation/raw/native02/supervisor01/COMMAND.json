@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+    "-B",
+    "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/packet/inputs/source/Tests/HQ/reader/TOCNavigationContinuityControls.py",
+    "execute",
+    "--packet",
+    "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/packet",
+    "--output",
+    "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/native02",
+    "--preparation-sha256",
+    "d429a67655ad059fcd4eaa5fb52163a62a5d889103e2e42fa36d71b61ac4a32b"
+  ],
+  "cwd": "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/packet",
+  "env": {
+    "DEVELOPER_DIR": "/Applications/Xcode_27.2.app/Contents/Developer",
+    "SDKROOT": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+    "TMPDIR": "/Users/m1/builds/otz-toc-navigation-native02-e4c21e0a/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  }
+}

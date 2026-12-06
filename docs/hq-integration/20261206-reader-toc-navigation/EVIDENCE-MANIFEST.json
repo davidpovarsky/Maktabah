@@ -1,0 +1,254 @@
+{
+  "files": {
+    "HANDOFF.md": {
+      "bytes": 9961,
+      "sha256": "9959343b3ec35a7749b852a51f68b9ecadac06d931fd4fd0da468891cf1d69b5"
+    },
+    "OWNERSHIP.json": {
+      "bytes": 5911,
+      "sha256": "ebc7379be3bb13c47748f4298a29bd7a5700140cdd285939fb01e912a77795da"
+    },
+    "PRODUCT.diff": {
+      "bytes": 11095,
+      "sha256": "3547b07927bb86e46f5cee1a0a84d3602e4c5a71fdb38e89ff26118789353d47"
+    },
+    "RAW-EVIDENCE.tgz": {
+      "bytes": 3032110,
+      "sha256": "6a71ae93552101640ec0e5d4acc732f6f63f13dec1ac157ed53bbfcb8a78e798"
+    },
+    "RAW-MANIFEST.json": {
+      "bytes": 18406,
+      "sha256": "3014704804e5d5a5cef22a4e02fdb1cf28afb681b8fef5c12d8359bbb5ee33ee"
+    },
+    "REQUIREMENTS.json": {
+      "bytes": 19166,
+      "sha256": "a5e56ac574e9734750656ee5ea8b00295f97002a07561f478c57bb6555d319fe"
+    },
+    "SOURCE-COMMIT.json": {
+      "bytes": 269,
+      "sha256": "18a45ea338d43bd8a6e8a4d2a34c81516fc140d5a4de911f16655d45e34416e0"
+    },
+    "SOURCE-INTAKE.json": {
+      "bytes": 109767,
+      "sha256": "a16f36c6375ca8b7f01875aabd49386dee5ec8d43818039ffe7450a43706c688"
+    },
+    "raw/native01/NATIVE-SUPERVISOR.py": {
+      "bytes": 4797,
+      "sha256": "f2153f331a3709ec89ec913b6530e63b23f60b8abddc2d358992faa265fae1ec"
+    },
+    "raw/native01/PACKET.json": {
+      "bytes": 352,
+      "sha256": "62baa8add733a16de8d817ad1e111bbf7127396965edd968282c41673e9cafa9"
+    },
+    "raw/native01/native01/PREPARATION.json": {
+      "bytes": 53288,
+      "sha256": "251be07b3479b300fdf9177d66f322d69e3fb7206eff86d1146adf10deb14d37"
+    },
+    "raw/native01/native01/RESULT.json": {
+      "bytes": 5331,
+      "sha256": "f3a9b9e96762690111d3020a0ea39414f587feacb1af86c82d3e9b6c6a6594ef"
+    },
+    "raw/native01/native01/baseline/compile.stderr": {
+      "bytes": 3915,
+      "sha256": "18e2a49a54a5871dd669836458d36452d7454422e6e8fb41747a8d665c700a3f"
+    },
+    "raw/native01/native01/baseline/compile.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "raw/native01/supervisor01/ADMISSION.json": {
+      "bytes": 2714,
+      "sha256": "8e82aaec20da83eaf7e284cda49903b35bd9021be96e656787eccc0b81151ce6"
+    },
+    "raw/native01/supervisor01/COMMAND.json": {
+      "bytes": 897,
+      "sha256": "9e7b8d8e90f3fac5044600377a398e1570d6e41de527652cc4e2fbd087471634"
+    },
+    "raw/native01/supervisor01/LEASE-CLOSED.json": {
+      "bytes": 853,
+      "sha256": "0d627e853d9a0cc52644f8e6ecbada1788919e487dc9c3f694e4a139d3a26bd4"
+    },
+    "raw/native01/supervisor01/RESULT.json": {
+      "bytes": 373,
+      "sha256": "6995891ef0bcef7c5ebd735601a4fca6f98cfa8cd60e63bc7bc1641013b405c7"
+    },
+    "raw/native01/supervisor01/stderr.log": {
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    "raw/native01/supervisor01/stdout.log": {
+      "bytes": 143,
+      "sha256": "61cb541f0482b76a681a8f19b3e5dadf6cc3cc636337f714c190d299491ccdb0"
+    },
+    "raw/native02/NATIVE-SUPERVISOR.py": {
+      "bytes": 4797,
+      "sha256": "d8cfb0e632c232c35ea8baaa2a02ff0cc89ece034096b5fa3b1e540adc5f2e6a"
+    },
+    "raw/native02/PACKET.json": {
+      "bytes": 379,
+      "sha256": "dcd19de922619901d22877ce578ea0b5f843239be3cd59abee91f502cd84e69b"
+    },
+    "raw/native02/native02/PREPARATION.json": {
+      "bytes": 53288,
+      "sha256": "d429a67655ad059fcd4eaa5fb52163a62a5d889103e2e42fa36d71b61ac4a32b"
+    },
+    "raw/native02/native02/RESULT.json": {
+      "bytes": 6953,
+      "sha256": "f9117c208c4efb0f90df865fb4719be4eae7dc169cb429b4083f285844c49b1d"
+    },
+    "raw/native02/native02/baseline/OBSERVATION.json": {
+      "bytes": 53959,
+      "sha256": "411a3c05c4dd63f95820c781ad177f866b50e566fd3da270383f01e3a98459ae"
+    },
+    "raw/native02/native02/baseline/compile.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "raw/native02/native02/baseline/compile.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "raw/native02/native02/baseline/runtime.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "raw/native02/native02/baseline/runtime.stdout": {
+      "bytes": 7139,
+      "sha256": "b1f2724342b6c877ccdfce8b193e52f5bc361bfa8cf0ca9f91d8ea7805933ac9"
+    },
+    "raw/native02/supervisor01/ADMISSION.json": {
+      "bytes": 1965,
+      "sha256": "60356054d0898770b12bc46934ed73003d7201fc3d4d8c34f2e0f2b2fcaf4d07"
+    },
+    "raw/native02/supervisor01/COMMAND.json": {
+      "bytes": 897,
+      "sha256": "2027b95a179e815c9acfeb840b22d9fd7ee1923ab65e7624ae558cad8aa8c519"
+    },
+    "raw/native02/supervisor01/LEASE-CLOSED.json": {
+      "bytes": 853,
+      "sha256": "da68ea16ef3b1c67779bf785e86ff263196d7f313e4fac5f0429a20973de1d37"
+    },
+    "raw/native02/supervisor01/RESULT.json": {
+      "bytes": 855,
+      "sha256": "6c078d14d1b30cf422649652fdc55f31387e7940f22a6729c6959c3740fd8dad"
+    },
+    "raw/native02/supervisor01/stderr.log": {
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    "raw/native02/supervisor01/stdout.log": {
+      "bytes": 624,
+      "sha256": "a4408aea095c18de08257dfd00f5030a8e41c0348c1b42002d614f7a1fd9c1eb"
+    },
+    "raw/native03/NATIVE-SUPERVISOR.py": {
+      "bytes": 4902,
+      "sha256": "a4e10dbb45daba93cde6575d7308656b737d823cb4e92dda855d1f45744d4e4e"
+    },
+    "raw/native03/PACKET.json": {
+      "bytes": 379,
+      "sha256": "5cdfa280666ce81b54b56902287c554139b3f87ef0456aed2a3376b19160efb3"
+    },
+    "raw/native03/native03/PREPARATION.json": {
+      "bytes": 53288,
+      "sha256": "199244f01c7ce5b92cc32371f455d878ea493b4b9921c63ab208b9f79484ac47"
+    },
+    "raw/native03/native03/RESULT.json": {
+      "bytes": 46840,
+      "sha256": "faa913163c06cf793c21236718e1ca321ac5f3a8ef7d14e437578d3fb1804506"
+    },
+    "raw/native03/native03/REUSED-BASELINE.json": {
+      "bytes": 21805,
+      "sha256": "2e0e0f3cf1667be4304e53abe3f180b648991909c9f48974606d2a26e96f8ecb"
+    },
+    "raw/native03/native03/baseline/COMBINED-BASELINE.json": {
+      "bytes": 38041,
+      "sha256": "fa20126c5170bfc804681b362e6ea580c201e6997d459528376d1864fa0d4b73"
+    },
+    "raw/native03/native03/baseline/OBSERVATION.json": {
+      "bytes": 6965,
+      "sha256": "437ce7f543e98e2f7bfc8643c0b1ab14b6ed7f578fbdd2307f342a0a50a9c5ab"
+    },
+    "raw/native03/native03/baseline/compile.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "raw/native03/native03/baseline/compile.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "raw/native03/native03/baseline/runtime.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "raw/native03/native03/baseline/runtime.stdout": {
+      "bytes": 33,
+      "sha256": "10b46842594ef1929764e421bd8fa5bf1c521490eea1efbb263e76c458f75bd9"
+    },
+    "raw/native03/native03/candidate/OBSERVATION.json": {
+      "bytes": 52375,
+      "sha256": "bf380a4eddcf58969c5047b053003253c772ffe2608a37f8c2947bb0a25f5e12"
+    },
+    "raw/native03/native03/candidate/compile.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "raw/native03/native03/candidate/compile.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "raw/native03/native03/candidate/runtime.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "raw/native03/native03/candidate/runtime.stdout": {
+      "bytes": 34,
+      "sha256": "c74be582484830ac1deb5de25e7883ed921184cb6e323f66a68885a58eb4f15e"
+    },
+    "raw/native03/native03/lifecycle/compile.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "raw/native03/native03/lifecycle/compile.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "raw/native03/native03/lifecycle/runtime.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "raw/native03/native03/lifecycle/runtime.stdout": {
+      "bytes": 2148,
+      "sha256": "6d06ffab48ab7ebda937f43ab6d1c745a3f65f9186844b9caa0e36bbece015e1"
+    },
+    "raw/native03/supervisor01/ADMISSION.json": {
+      "bytes": 1965,
+      "sha256": "7083b580aae189d80062c3080f96472c79c9c01f9a64472c04ecce2b9937dae2"
+    },
+    "raw/native03/supervisor01/COMMAND.json": {
+      "bytes": 991,
+      "sha256": "4d09ac6532b0a73cd9fd1cfd0d8eda31f60252c85f7a4fbe0cecf01ee2155184"
+    },
+    "raw/native03/supervisor01/LEASE-CLOSED.json": {
+      "bytes": 853,
+      "sha256": "3d132aa8bcd7aa1441442835544de3586ab264b2e492d17a479464329d432abb"
+    },
+    "raw/native03/supervisor01/RESULT.json": {
+      "bytes": 591,
+      "sha256": "598d88caa054d6f2b50271325d7202bc2f741cbc0dda5ecaacffca23fb51b309"
+    },
+    "raw/native03/supervisor01/stderr.log": {
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    "raw/native03/supervisor01/stdout.log": {
+      "bytes": 330,
+      "sha256": "cd2036740df685ae403201bb630ddec5adf30bc154e8f8b08aa1bf47266e9bd5"
+    }
+  },
+  "productSHA256": {
+    "Source/Features/Reader/ViewModel/BookTOCViewModel.swift": "f23544927cc280322765ffcb1ee632c5bb6e632e8c3ec5fa35656f0428a84deb",
+    "Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift": "3b1d2471ee009f58d462e7a0377701b6e33921610b01b289ece322630fd76458",
+    "Source/Features/Reader/ViewModel/ReaderViewModel.swift": "7cd89e2e14541b17df487fd4daa94a59a7223a803931ee0cc397656832e21710"
+  },
+  "sourceHead": "16cac4f6b50fa6b489799ad4c4c3d65ae5af6b16"
+}

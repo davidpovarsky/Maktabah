@@ -1,0 +1,1 @@
+{"status": "PASS", "error": null, "variants": {"baseline": {"compile": 0, "checks": {"total": 219, "passed": 123, "failed": 96, "executed": 21, "reused": 198}}, "candidate": {"compile": 0, "checks": {"total": 219, "passed": 219, "failed": 0, "executed": 219, "reused": 0}}}, "lifecycle": {"total": 34, "passed": 34, "failed": 0}}

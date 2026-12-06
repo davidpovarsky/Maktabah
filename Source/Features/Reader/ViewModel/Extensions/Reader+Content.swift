@@ -69,7 +69,7 @@ extension ReaderViewModel {
                             continuing initialRequest: ReaderInitialContentRequest? = nil) {
         guard let book = currentBook,
               let request = claimContentRequest(initialRequest, input: .initial(initialContentId), book: book) else { return }
-        loadTOC(book: book)
+        tocViewModel.ensureTOC(book: book)
         guard contentRequestIsCurrent(request, book: book) else { return }
         if let locator = book.backendLocator {
             loadBackendInitialContent(book: book, locator: locator, initialContentId: initialContentId, request: request)
@@ -170,10 +170,14 @@ extension ReaderViewModel {
                     description: nil
                 )
                 do {
+                    let navGen = self.contentLoadCoordinator.beginNavigationItemsRequest(for: locator.workKey)
                     let items = try await BackendCoordinator.shared.navigationItems(for: work)
                     guard !Task.isCancelled, self.contentRequestIsCurrent(request, book: book) else { return }
-                    self.navigationItems = items
-                    guard self.contentRequestIsCurrent(request, book: book) else { return }
+                    if self.contentLoadCoordinator.isNavigationItemsRequestActive(generation: navGen, workKey: locator.workKey),
+                       !self.tocViewModel.hasCurrentNavigationStructure(for: book) {
+                        self.navigationItems = items
+                        guard self.contentRequestIsCurrent(request, book: book) else { return }
+                    }
                     target = try LibraryReadingUnitPolicy.resolve(target, navigationItems: items)
                 } catch is CancellationError {
                     request.invalidate()
@@ -226,7 +230,7 @@ extension ReaderViewModel {
                             continuing initialRequest: ReaderInitialContentRequest? = nil) {
         guard let book = currentBook,
               let request = claimContentRequest(initialRequest, input: .locator(locator), book: book) else { return }
-        loadTOC(book: book)
+        tocViewModel.ensureTOC(book: book)
         guard contentRequestIsCurrent(request, book: book) else { return }
         let focus = currentDestination?.sectionLocator == locator ? currentDestination?.focusLocator : nil
         guard contentLoadCoordinator.beginInitialContentHandoff(request,
@@ -236,7 +240,7 @@ extension ReaderViewModel {
 
     private func loadBackendContentInternal(locator: TextLocator, focusLocator: TextLocator?,
                                             request: ReaderInitialContentRequest, book: BooksData) {
-        loadTOC(book: book)
+        tocViewModel.ensureTOC(book: book)
         guard contentRequestIsCurrent(request, book: book) else { return }
         let resolved = ReaderDestinationResolver.resolve(locator: locator)
         let effectiveSection = resolved.sectionLocator
@@ -299,7 +303,8 @@ extension ReaderViewModel {
                 guard self.contentRequestIsCurrent(request, book: book) else { return }
                 self.state = .loaded
                 guard self.contentRequestIsCurrent(request, book: book) else { return }
-                if let workLocator = self.currentBook?.backendLocator, self.navigationItems.isEmpty {
+                if let workLocator = self.currentBook?.backendLocator, self.navigationItems.isEmpty,
+                   !self.tocViewModel.hasCurrentNavigationStructure(for: book) {
                     let work = LibraryWork(
                         locator: workLocator,
                         title: workLocator.workKey,

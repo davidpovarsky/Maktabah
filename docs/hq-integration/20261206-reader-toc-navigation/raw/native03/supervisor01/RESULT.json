@@ -1,0 +1,8 @@
+{
+  "exitCode": 0,
+  "seconds": 24.832075999999997,
+  "finishedAt": "2026-12-06T20:10:49.369499+00:00",
+  "leaseJobKey": "58f35c430bdb5b983221fc9e",
+  "stdout": "{\"status\": \"PASS\", \"error\": null, \"variants\": {\"baseline\": {\"compile\": 0, \"checks\": {\"total\": 219, \"passed\": 123, \"failed\": 96, \"executed\": 21, \"reused\": 198}}, \"candidate\": {\"compile\": 0, \"checks\": {\"total\": 219, \"passed\": 219, \"failed\": 0, \"executed\": 219, \"reused\": 0}}}, \"lifecycle\": {\"total\": 34, \"passed\": 34, \"failed\": 0}}\n",
+  "stderr": "swift-driver version: 1.168.6 "
+}
