@@ -1,0 +1,3 @@
+error: compilation involves pch was enabled in precompiled file '/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native02/glog.pcm' but is currently disabled
+error: precompiled file '/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native02/glog.pcm' cannot be loaded due to a configuration mismatch with the current compilation [-Wmodule-file-config-mismatch]
+2 errors generated.

@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/ruby@3.3/bin/ruby",
+    "-c",
+    "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/Scripts/CI/glog-textual-headers.rb"
+  ],
+  "cwd": "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source",
+  "exit_code": 0,
+  "stderr": "",
+  "stdout": "Syntax OK\n"
+}

@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.12/bin/python3.12",
+    "-B",
+    "Scripts/CI/test-prepared-native-host-source.py",
+    "PreparedControls.test_glog_modulemap_producer_identity_is_required",
+    "-v"
+  ],
+  "cwd": "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source",
+  "elapsed_seconds": 0.3145,
+  "exit_code": 1,
+  "stderr_bytes": 1045,
+  "stderr_sha256": "2ae70427a466417ec0812826260a595b4224c5053bb751769390eec871583538"
+}

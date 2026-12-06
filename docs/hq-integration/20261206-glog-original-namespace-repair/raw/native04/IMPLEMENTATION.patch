@@ -1,0 +1,69 @@
+diff --git a/Podfile b/Podfile
+index 710efa235..314212a9c 100644
+--- a/Podfile
++++ b/Podfile
+@@ -1,4 +1,5 @@
+ require_relative 'Scripts/CI/system-extension-pods'
++require_relative 'Scripts/CI/glog-textual-headers'
+ 
+ ENV['RCT_NEW_ARCH_ENABLED'] = '1'
+ 
+diff --git a/Scripts/CI/prepared_native_host_source.py b/Scripts/CI/prepared_native_host_source.py
+index e381b50b3..a47cfa383 100644
+--- a/Scripts/CI/prepared_native_host_source.py
++++ b/Scripts/CI/prepared_native_host_source.py
+@@ -34,6 +34,7 @@ REACT_GENERATORS = {
+     "node_modules/react-native/scripts/cocoapods/utils.rb": "fbfc6134fcd70219565865d3bd3f3d16cd523e39fb34cc4da3fe2a9d83880f5f",
+ }
+ PRODUCERS = (HQ, "Scripts/CI/original_expo_provider_generation.py",
++             "Scripts/CI/glog-textual-headers.rb",
+              "Scripts/CI/hq-original-editor-distribution.py",
+              "Scripts/CI/hq-original-editor-ruby-context.rb", "Scripts/CI/hq-original-editor-app-target.rb",
+              "Podfile", LOCK, INPUTS)
+diff --git a/Scripts/CI/reviewed_selected15_vendor.py b/Scripts/CI/reviewed_selected15_vendor.py
+index d0586792d..3a0f629e5 100644
+--- a/Scripts/CI/reviewed_selected15_vendor.py
++++ b/Scripts/CI/reviewed_selected15_vendor.py
+@@ -66,7 +66,8 @@ LOCAL_RELEASE_INPUTS = [
+     "Scripts/CI/original_editor_application_ownership.py",
+     "Scripts/CI/local-application-sdk-ownership-review-f34d0ffe.json",
+     "Scripts/CI/prepared_native_host_source.py",
+-    "Scripts/CI/original_expo_provider_generation.py"
++    "Scripts/CI/original_expo_provider_generation.py",
++    "Scripts/CI/glog-textual-headers.rb"
+ ]
+ 
+ 
+diff --git a/Scripts/CI/test-prepared-native-host-source.py b/Scripts/CI/test-prepared-native-host-source.py
+index 4f5e8506f..56eb43fd9 100644
+--- a/Scripts/CI/test-prepared-native-host-source.py
++++ b/Scripts/CI/test-prepared-native-host-source.py
+@@ -245,6 +245,28 @@ class PreparedControls(unittest.TestCase):
+     def verify(self):
+         return H.verify(self.f.root, self.f.config, self.f.report)
+ 
++    def test_glog_modulemap_producer_identity_is_required(self):
++        import ast
++        name = "Scripts/CI/glog-textual-headers.rb"
++        self.assertIn(name, H.PRODUCERS)
++        module = ast.parse((CI / "reviewed_selected15_vendor.py").read_text())
++        local_inputs = next(ast.literal_eval(node.value) for node in module.body
++            if isinstance(node, ast.Assign) and any(isinstance(target, ast.Name)
++                and target.id == "LOCAL_RELEASE_INPUTS" for target in node.targets))
++        self.assertIn(name, local_inputs)
++        self.capture()
++        self.verify()
++        path = self.f.root / name
++        raw = path.read_bytes()
++        path.write_bytes(raw + b"\n# changed producer\n")
++        with self.assertRaisesRegex(RuntimeError, "Prepared producer source changed"):
++            self.verify()
++        path.write_bytes(raw)
++        path.unlink()
++        with self.assertRaisesRegex(RuntimeError, "Missing or aliased original prepared input"):
++            self.verify()
++        path.write_bytes(raw)
++
+     def test_exact_original_outputs_and_failed_parent_stay_source_only(self):
+         self.capture()
+         self.assertEqual(self.verify(), {(" M " if p in H.TRACKED else "?? ") + p for p in H.OUTPUTS})

@@ -1,0 +1,8 @@
+module glog {
+  umbrella header "glog-umbrella.h"
+  textual header "glog/log_severity.h"
+  textual header "glog/vlog_is_on.h"
+
+  export *
+  module * { export * }
+}

@@ -1,0 +1,30 @@
+{
+  "actual_native_process_count": 0,
+  "at": "2026-12-06T21:06:07.519931+00:00",
+  "free_bytes": 16388775936,
+  "native_processes": [],
+  "original_preparation_required_bytes": 9730785280,
+  "peers": [
+    {
+      "child_pid": null,
+      "derived": "/Users/m1/caches/managed/derived/83b6965ea8d2d5e09ec09045",
+      "estimate_incremental_bytes": 67108864,
+      "job_key": "83b6965ea8d2d5e09ec09045",
+      "maximum_wait_seconds": 1800,
+      "owner": "/root/build_release",
+      "package_key": "19a4667f91e0d4af9bdf725f",
+      "packages": "/Users/m1/caches/managed/packages/19a4667f91e0d4af9bdf725f",
+      "pid": 47850,
+      "profile": "otz-hq09-admission-watcher-e4c21e0a",
+      "project": "Maktabah / Otzaria",
+      "scope": "Metadata-only finite admission watcher; no native/compiler reservation yet",
+      "source": "cfd745723ca6ed532b6c7b39e01c34c922bb42e1",
+      "sources": "/Users/m1/caches/managed/sources/83b6965ea8d2d5e09ec09045",
+      "started": "2026-12-06T21:06:07.416006+00:00",
+      "state": "running",
+      "workspace": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-e4c21e0a-09",
+      "workspace_lock_key": "adb88c1ab26803aad5e60f48.workspace.lock"
+    }
+  ],
+  "state": "READY_FOR_ORIGINAL_INITIAL_ADMISSION"
+}
