@@ -1,0 +1,24 @@
+{
+  "commit": "e1154ab20c717fd6cc435880330c45c0fb6deb4d",
+  "sourceRoot": "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source",
+  "files": [
+    {
+      "path": "Scripts/CI/original_editor_host_clang_context.py",
+      "gitBlob": "3af6851c6206401ee3dbab3cd516e50705f15364",
+      "sha256": "8dafc39ae158970edb1c03c2e62c3d8b6419c9b12bac17628517af7edaa320fb",
+      "bytes": 21892
+    },
+    {
+      "path": "Scripts/CI/original_editor_clang_imports.py",
+      "gitBlob": "53f6f334d2d0678da698f2d4668b4ee83820fa24",
+      "sha256": "1d2030869cb809e8ec04bc2738debc480f5c8b46daa38fe338267d3cd4d6f579",
+      "bytes": 9420
+    },
+    {
+      "path": "Scripts/CI/test_original_editor_application_clang_context.py",
+      "gitBlob": "5ce70e43ccc39f50e85d1fddf5a764c423466a0a",
+      "sha256": "950600ac9180fb904c94dcae8706c5e0b9bbd27bc425ccdcdb5377ad60fd242f",
+      "bytes": 16146
+    }
+  ]
+}

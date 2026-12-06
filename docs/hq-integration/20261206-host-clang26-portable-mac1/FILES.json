@@ -1,0 +1,38 @@
+{
+  "ADMISSION.json": {
+    "bytes": 4501,
+    "sha256": "409b601c0f80705ee38ca613cfc384c7a6f82ef3b0420ed85611d6275937e29a"
+  },
+  "COMMAND.json": {
+    "bytes": 473,
+    "sha256": "0bb42d350b31b3eb329ef8baa284fa3f7694324dbeed9e9f78f9daa89fe4062b"
+  },
+  "HANDOFF.md": {
+    "bytes": 1366,
+    "sha256": "5cdcb7bfec7423cfb3063c0e5422fc82442eee7831b7f0674f74d59370199782"
+  },
+  "LEASE-CLOSED.json": {
+    "bytes": 855,
+    "sha256": "f1531f36f3dafac57397e7034bb44bfd2aeb2a877d4be67e65d5bb7bb6cc5f08"
+  },
+  "RESULT.json": {
+    "bytes": 4315,
+    "sha256": "c7aeb38e8ceb39dae522123f923ea40d19c21e77f04041358decbbba643a473e"
+  },
+  "SENTINEL-JOB.json": {
+    "bytes": 4928,
+    "sha256": "520d1a063b52be44e96aa609027a85d98db24404de2778263e6fbfcf72940e03"
+  },
+  "SOURCE.json": {
+    "bytes": 901,
+    "sha256": "bf03962e58f6eaf8893bda2cdd489180d362a861cb16d0f500183920c2826d71"
+  },
+  "stderr.log": {
+    "bytes": 3865,
+    "sha256": "485acd376070d6982a5efbb88192773c57e1c56183729b8c4c4467bc169ae6b8"
+  },
+  "stdout.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
