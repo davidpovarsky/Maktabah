@@ -1,0 +1,31 @@
+{
+  "actual_native": [
+    {
+      "cwd": "p55241\nfcwd\nn/Users/m1/builds/hanlin-integration-unit-host-7d404929/source\n",
+      "process": "55241 55153 /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild"
+    }
+  ],
+  "at": "2026-12-06T19:33:41.465424+00:00",
+  "free_bytes": 17171963904,
+  "peers": [
+    {
+      "before_bytes": 17916747776,
+      "child_pid": 55241,
+      "derived": "/Users/m1/caches/managed/derived/90b41f2454038356325f696d",
+      "ephemeral": false,
+      "estimate_incremental_bytes": 3221225472,
+      "job_key": "90b41f2454038356325f696d",
+      "package_key": "2e21e6418ad6a40d0f02fba1",
+      "packages": "/Users/m1/caches/managed/packages/2e21e6418ad6a40d0f02fba1",
+      "pid": 55153,
+      "profile": "ios27-debug-p0-native-7d404929",
+      "project": "hanlin-ai",
+      "sources": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d",
+      "started": "2026-12-06T19:33:08.411215+00:00",
+      "state": "running",
+      "workspace": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source",
+      "workspace_lock_key": "17b2758f1fa033b0e95cc583.workspace.lock"
+    }
+  ],
+  "required_bytes": 7583301632
+}

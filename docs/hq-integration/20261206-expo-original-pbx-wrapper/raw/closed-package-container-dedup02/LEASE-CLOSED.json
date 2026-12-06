@@ -1,0 +1,22 @@
+{
+  "child_pid": null,
+  "deletion_allowed": false,
+  "derived": "/Users/m1/caches/managed/derived/90224aeecf3d908954cffed9",
+  "estimate_incremental_bytes": 0,
+  "exit_code": 1,
+  "finished": "2026-12-06T19:39:52.583096+00:00",
+  "free_after": 15256391680,
+  "job_key": "90224aeecf3d908954cffed9",
+  "native_build_or_test": false,
+  "owner": "/root/build_release",
+  "package_key": "612f0c86f4f3f899f6ff97df",
+  "packages": "/Users/m1/caches/managed/packages/612f0c86f4f3f899f6ff97df",
+  "pid": 58197,
+  "profile": "otz-six-closed-package-container-qualification-e4c21e0a-02",
+  "project": "Maktabah / Otzaria",
+  "sources": "/Users/m1/caches/managed/sources/90224aeecf3d908954cffed9",
+  "started": "2026-12-06T19:39:52.580149+00:00",
+  "state": "finished",
+  "workspace": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01",
+  "workspace_lock_key": "1be4c3bee1de5c0c18e77fd5.workspace.lock"
+}

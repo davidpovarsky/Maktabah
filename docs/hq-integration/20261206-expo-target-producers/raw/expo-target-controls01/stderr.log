@@ -1,0 +1,31 @@
+test_actual_six_target_input_and_five_plus_one_output_distinction (__main__.OriginalTargetProviderTests.test_actual_six_target_input_and_five_plus_one_output_distinction) ... ok
+test_added_entitlement_method_rejected (__main__.OriginalTargetProviderTests.test_added_entitlement_method_rejected) ... ok
+test_aliased_provider_rejected (__main__.OriginalTargetProviderTests.test_aliased_provider_rejected) ... ok
+test_all_bootstrap_registries_changed_rejected (__main__.OriginalTargetProviderTests.test_all_bootstrap_registries_changed_rejected) ... ok
+test_changed_before_registry_witness_rejected (__main__.OriginalTargetProviderTests.test_changed_before_registry_witness_rejected) ... ok
+test_changed_pbx_input_after_capture_rejected (__main__.OriginalTargetProviderTests.test_changed_pbx_input_after_capture_rejected) ... ok
+test_changed_registry_after_capture_rejected (__main__.OriginalTargetProviderTests.test_changed_registry_after_capture_rejected) ... ok
+test_changed_registry_from_original_producer_rejected (__main__.OriginalTargetProviderTests.test_changed_registry_from_original_producer_rejected) ... ok
+test_changed_script_after_capture_rejected (__main__.OriginalTargetProviderTests.test_changed_script_after_capture_rejected) ... ok
+test_changed_tracked_entitlement_rejected (__main__.OriginalTargetProviderTests.test_changed_tracked_entitlement_rejected) ... ok
+test_cross_assigned_main_entitlement_source_rejected (__main__.OriginalTargetProviderTests.test_cross_assigned_main_entitlement_source_rejected) ... ok
+test_cross_target_writer_rejected (__main__.OriginalTargetProviderTests.test_cross_target_writer_rejected) ... ok
+test_duplicate_target_rejected (__main__.OriginalTargetProviderTests.test_duplicate_target_rejected) ... ok
+test_entitlement_group_order_drift_rejected (__main__.OriginalTargetProviderTests.test_entitlement_group_order_drift_rejected) ... ok
+test_failed_original_script_rejected (__main__.OriginalTargetProviderTests.test_failed_original_script_rejected) ... ok
+test_foreign_source_witness_rejected (__main__.OriginalTargetProviderTests.test_foreign_source_witness_rejected) ... ok
+test_generation_after_sources_rejected (__main__.OriginalTargetProviderTests.test_generation_after_sources_rejected) ... ok
+test_identical_original_regeneration_bytes_remain_admitted (__main__.OriginalTargetProviderTests.test_identical_original_regeneration_bytes_remain_admitted) ... ok
+test_missing_generation_target_witness_rejected (__main__.OriginalTargetProviderTests.test_missing_generation_target_witness_rejected) ... ok
+test_missing_provider_rejected (__main__.OriginalTargetProviderTests.test_missing_provider_rejected) ... ok
+test_missing_target_rejected_before_execution (__main__.OriginalTargetProviderTests.test_missing_target_rejected_before_execution) ... ok
+test_native_test_nonempty_entitlement_rejected (__main__.OriginalTargetProviderTests.test_native_test_nonempty_entitlement_rejected) ... ok
+test_native_test_receives_no_invented_entitlement (__main__.OriginalTargetProviderTests.test_native_test_receives_no_invented_entitlement) ... ok
+test_script_mutation_during_execution_rejected (__main__.OriginalTargetProviderTests.test_script_mutation_during_execution_rejected) ... ok
+test_wrong_original_command_target_rejected (__main__.OriginalTargetProviderTests.test_wrong_original_command_target_rejected) ... ok
+test_wrong_provider_entitlement_literal_rejected (__main__.OriginalTargetProviderTests.test_wrong_provider_entitlement_literal_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 4.068s
+
+OK

@@ -650,7 +650,7 @@ def prepare_react_sources(config, report):
 
 
 
-def observe_generated_expo_providers(report):
+def observe_generated_expo_providers(report, *, generate=False):
     """Bind each original Expo provider to exactly one actual native target."""
     project = ROOT / "Maktabah.xcodeproj/project.pbxproj"
     graph = json.loads(capture("plutil", "-convert", "json", "-o", "-", str(project)))
@@ -789,9 +789,19 @@ def observe_generated_expo_providers(report):
             and len(members) == len(permitted)
             and {ROOT / member["path"] for member in members} == actual_paths,
             "Every original app, NativeTests and declared system host must retain its exact Expo provider")
-    require(len({member["sha256"] for member in members
-                 if member["target"] in original_hosts}) == 1,
-            "The hosted native test provider differs from the app provider")
+    generation = runpy.run_path(str(ROOT / "Scripts/CI/original_expo_provider_generation.py"))
+    if generate:
+        witness = generation["prepare"](
+            ROOT, graph, members, source,
+            lambda command, label, environment: logged(command, label, report, env=environment))
+        witness_path = OUT / "generated-expo-provider-generation.json"
+        require(not witness_path.exists(), "Retain the previous original Expo generation witness")
+        witness_path.write_text(json.dumps(witness, indent=2, sort_keys=True) + "\n")
+        report["native_context"]["expo_provider_generation"] = {
+            "path": str(witness_path), "sha256": digest(witness_path)}
+        for member in members:
+            member["sha256"] = digest(ROOT / member["path"])
+    verify_generated_expo_provider_witness(report, {"targets": members})
     policy["validate_plan"](system_plan)
     require(frozen_source(policy_relative) == policy_raw
             and frozen_source(manifest_relative) == manifest_raw,
@@ -819,6 +829,21 @@ def observe_generated_expo_providers(report):
         "path": str(write_path), "sha256": digest(write_path)}
 
 
+def verify_generated_expo_provider_witness(report, membership):
+    native = report["native_context"]
+    reference = native.get("expo_provider_generation")
+    require(isinstance(reference, dict), "Missing original target-bound Expo generation witness")
+    path = Path(reference["path"])
+    require(path.is_file() and not path.is_symlink() and path.resolve() == path
+            and path.is_relative_to(ROOT / "build")
+            and digest(path) == reference["sha256"], "Original Expo generation witness changed")
+    graph = json.loads(capture("plutil", "-convert", "json", "-o", "-",
+                               str(ROOT / "Maktabah.xcodeproj/project.pbxproj")))
+    generation = runpy.run_path(str(ROOT / "Scripts/CI/original_expo_provider_generation.py"))
+    return generation["verify"](ROOT, graph, membership["targets"],
+                                report["application_source_sha"], json.loads(path.read_bytes()))
+
+
 def install_real_pods(report, original_editor=False):
     ruby_module = ruby_context = None
     if original_editor:
@@ -829,10 +854,10 @@ def install_real_pods(report, original_editor=False):
     if ruby_context:
         report["native_context"]["original_editor_pod_ruby_context"] = ruby_module["admit_pod_ruby_context"](
             ROOT, ruby_context, pod_exit)
-    observe_installed_pods(report)
+    observe_installed_pods(report, generate_expo=True)
 
 
-def observe_installed_pods(report):
+def observe_installed_pods(report, *, generate_expo=False):
     require((ROOT / "Maktabah.xcworkspace/contents.xcworkspacedata").is_file(), "Real Pods workspace missing")
     require((ROOT / "Pods/Headers/Public/React-Core/React/RCTBridgeModule.h").is_file()
             or any(p.is_file() for p in (ROOT / "Pods").rglob("RCTBridgeModule.h")), "Real React header was not restored")
@@ -840,7 +865,7 @@ def observe_installed_pods(report):
     report["native_context"]["generated_project_sha256"] = digest(ROOT / "Maktabah.xcodeproj/project.pbxproj")
     shutil.copyfile(ROOT / "Maktabah.xcodeproj/project.pbxproj", OUT / "generated-Maktabah-project.pbxproj")
     report["native_context"]["workspace_sha256"] = digest(ROOT / "Maktabah.xcworkspace/contents.xcworkspacedata")
-    observe_generated_expo_providers(report)
+    observe_generated_expo_providers(report, generate=generate_expo)
     (OUT / "generated-pods-project.diff").write_text(capture("git", "diff", "--", "Maktabah.xcodeproj/project.pbxproj") + "\n")
     shutil.copyfile(ROOT / "Podfile.lock", OUT / "resolved-Podfile.lock")
     # The generated workspace has its own SwiftPM lock location. Restore the

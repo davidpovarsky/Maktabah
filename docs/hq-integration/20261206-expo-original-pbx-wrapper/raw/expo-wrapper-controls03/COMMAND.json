@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.12/bin/python3.12",
+    "-B",
+    "Scripts/CI/test_original_expo_provider_generation.py",
+    "OriginalTargetProviderTests.test_exact_pbx_login_wrapper_and_working_directory_bound",
+    "OriginalTargetProviderTests.test_captured_login_wrapper_change_rejected",
+    "OriginalTargetProviderTests.test_captured_working_directory_change_rejected",
+    "OriginalTargetProviderTests.test_captured_pods_environment_change_rejected",
+    "OriginalTargetProviderTests.test_original_login_wrapper_input_change_rejected"
+  ],
+  "cwd": "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source",
+  "scope": "source guards only"
+}

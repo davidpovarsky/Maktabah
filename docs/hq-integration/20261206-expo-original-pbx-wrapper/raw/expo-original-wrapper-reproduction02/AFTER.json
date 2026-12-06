@@ -1,0 +1,485 @@
+{
+  "at": "2026-12-06T19:44:42.684921+00:00",
+  "contracts": [
+    {
+      "argv": [
+        "with_node",
+        "--no-warnings",
+        "--eval",
+        "require('expo/bin/autolinking')",
+        "expo-modules-autolinking",
+        "generate-modules-provider",
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/SefariaMobile/Upstream",
+        "--target",
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Pods/Target Support Files/Pods-Maktabah-iOS/ExpoModulesProvider.swift",
+        "--entitlement",
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/ChavrusaText-iOS.entitlements",
+        "--app-root",
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/SefariaMobile/Upstream",
+        "--platform",
+        "apple",
+        "--packages",
+        "@react-native-google-signin/google-signin",
+        "expo",
+        "expo-asset",
+        "expo-constants",
+        "expo-file-system",
+        "expo-font",
+        "expo-keep-awake"
+      ],
+      "configuration_list": "F305776C2FA46222005732C6",
+      "configurations": [
+        {
+          "entitlements": "Source/ChavrusaText-iOS.entitlements",
+          "id": "F305776D2FA46222005732C6",
+          "name": "Debug"
+        },
+        {
+          "entitlements": "Source/ChavrusaText-iOS.entitlements",
+          "id": "F305776E2FA46222005732C6",
+          "name": "Release"
+        }
+      ],
+      "entitlement_source": {
+        "path": "Source/ChavrusaText-iOS.entitlements",
+        "sha256": "1c2949b379d5e52eaa84121ecb4cf04bfbc6797e51147d4b68917085f84de166"
+      },
+      "generator": {
+        "path": "Vendor/SefariaMobile/Upstream/node_modules/expo-modules-autolinking/build/platforms/apple/apple.js",
+        "sha256": "ad8961ad119d21b7d45a8a7ff54fc262e9cc8947c64fe7d1673750d22b95192e"
+      },
+      "packages": [
+        "@react-native-google-signin/google-signin",
+        "expo",
+        "expo-asset",
+        "expo-constants",
+        "expo-file-system",
+        "expo-font",
+        "expo-keep-awake"
+      ],
+      "phase_id": "7238A0EAC5A49B0A5B6D2DAE",
+      "phase_invocation": [
+        "/bin/sh",
+        "-c",
+        "# This script configures Expo modules and generates the modules provider file.\nbash -l -c \"./Pods/Target\\ Support\\ Files/Pods-Maktabah-iOS/expo-configure-project.sh\"\n"
+      ],
+      "phase_sha256": "dff603830f2af30f02e685cf2fd9efd72a7d14347628ae33a2d8c4324fbabeca",
+      "prelude_sha256": "2d20a0a8a2f91e3d1cd9df15130c7bbd94397632eb3d1a53d5b1f64d1348721a",
+      "prescribed_entitlements": {
+        "appGroups": [
+          "group.com.davidpovarsky.chavrusatext",
+          "group.com.davidpovarsky.itorah",
+          "group.com.itorah.shared"
+        ]
+      },
+      "provider_path": "Pods/Target Support Files/Pods-Maktabah-iOS/ExpoModulesProvider.swift",
+      "script_path": "Pods/Target Support Files/Pods-Maktabah-iOS/expo-configure-project.sh",
+      "script_sha256": "1042ac8a46fdcd763e4ab1bb104911cc717603e6d834f87558328c82dc6afcd0",
+      "target": "Maktabah-iOS",
+      "target_id": "F30576DD2FA46222005732C6"
+    },
+    {
+      "argv": [
+        "with_node",
+        "--no-warnings",
+        "--eval",
+        "require('expo/bin/autolinking')",
+        "expo-modules-autolinking",
+        "generate-modules-provider",
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/SefariaMobile/Upstream",
+        "--target",
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Pods/Target Support Files/Pods-Maktabah-iOSNativeTests/ExpoModulesProvider.swift",
+        "--app-root",
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/SefariaMobile/Upstream",
+        "--platform",
+        "apple",
+        "--packages",
+        "@react-native-google-signin/google-signin",
+        "expo",
+        "expo-asset",
+        "expo-constants",
+        "expo-file-system",
+        "expo-font",
+        "expo-keep-awake"
+      ],
+      "configuration_list": "EBD4D979230621127E6D45EC",
+      "configurations": [
+        {
+          "entitlements": null,
+          "id": "F47AEF17D4EACBE870FB9727",
+          "name": "Debug"
+        },
+        {
+          "entitlements": null,
+          "id": "576AEAC83488884DEEAEE06A",
+          "name": "Release"
+        }
+      ],
+      "entitlement_source": null,
+      "generator": {
+        "path": "Vendor/SefariaMobile/Upstream/node_modules/expo-modules-autolinking/build/platforms/apple/apple.js",
+        "sha256": "ad8961ad119d21b7d45a8a7ff54fc262e9cc8947c64fe7d1673750d22b95192e"
+      },
+      "packages": [
+        "@react-native-google-signin/google-signin",
+        "expo",
+        "expo-asset",
+        "expo-constants",
+        "expo-file-system",
+        "expo-font",
+        "expo-keep-awake"
+      ],
+      "phase_id": "90C10C94375C229B6C159916",
+      "phase_invocation": [
+        "/bin/sh",
+        "-c",
+        "# This script configures Expo modules and generates the modules provider file.\nbash -l -c \"./Pods/Target\\ Support\\ Files/Pods-Maktabah-iOSNativeTests/expo-configure-project.sh\"\n"
+      ],
+      "phase_sha256": "a54318ccecbeda6e6da8c293e326100ee66e10de88766539b0b7a7f499962277",
+      "prelude_sha256": "2d20a0a8a2f91e3d1cd9df15130c7bbd94397632eb3d1a53d5b1f64d1348721a",
+      "prescribed_entitlements": {},
+      "provider_path": "Pods/Target Support Files/Pods-Maktabah-iOSNativeTests/ExpoModulesProvider.swift",
+      "script_path": "Pods/Target Support Files/Pods-Maktabah-iOSNativeTests/expo-configure-project.sh",
+      "script_sha256": "380e0b94df62e83c21b7d2a417a99ea0d0a74db78077626b6e8e639be9a73995",
+      "target": "Maktabah-iOSNativeTests",
+      "target_id": "9A7A8DF8CEC43F196DDCD80A"
+    },
+    {
+      "argv": [
+        "with_node",
+        "--no-warnings",
+        "--eval",
+        "require('expo/bin/autolinking')",
+        "expo-modules-autolinking",
+        "generate-modules-provider",
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/SefariaMobile/Upstream",
+        "--target",
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Pods/Target Support Files/Pods-Maktabah-iOS-MaktabahAction/ExpoModulesProvider.swift",
+        "--entitlement",
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
+        "--app-root",
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/SefariaMobile/Upstream",
+        "--platform",
+        "apple",
+        "--packages",
+        "@react-native-google-signin/google-signin",
+        "expo",
+        "expo-asset",
+        "expo-constants",
+        "expo-file-system",
+        "expo-font",
+        "expo-keep-awake"
+      ],
+      "configuration_list": "01771CCF45B80DB3B05FA817",
+      "configurations": [
+        {
+          "entitlements": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
+          "id": "D89AF72AF33204AAD640E90F",
+          "name": "Debug"
+        },
+        {
+          "entitlements": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
+          "id": "BD8680CA01AE1421EEABB2AD",
+          "name": "Release"
+        }
+      ],
+      "entitlement_source": {
+        "path": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
+        "sha256": "12e8abd8c0cd7b8412775f6c97e8b8324526a496cefdc9ff37904e719de8720f"
+      },
+      "generator": {
+        "path": "Vendor/SefariaMobile/Upstream/node_modules/expo-modules-autolinking/build/platforms/apple/apple.js",
+        "sha256": "ad8961ad119d21b7d45a8a7ff54fc262e9cc8947c64fe7d1673750d22b95192e"
+      },
+      "packages": [
+        "@react-native-google-signin/google-signin",
+        "expo",
+        "expo-asset",
+        "expo-constants",
+        "expo-file-system",
+        "expo-font",
+        "expo-keep-awake"
+      ],
+      "phase_id": "00562693D1C35C226E916F47",
+      "phase_invocation": [
+        "/bin/sh",
+        "-c",
+        "# This script configures Expo modules and generates the modules provider file.\nbash -l -c \"./Pods/Target\\ Support\\ Files/Pods-Maktabah-iOS-MaktabahAction/expo-configure-project.sh\"\n"
+      ],
+      "phase_sha256": "f3fc3fcfc08212f230f28d1da58656f41bd3b8712aad02feb647adb6f329bf84",
+      "prelude_sha256": "2d20a0a8a2f91e3d1cd9df15130c7bbd94397632eb3d1a53d5b1f64d1348721a",
+      "prescribed_entitlements": {
+        "appGroups": [
+          "group.com.davidpovarsky.chavrusatext",
+          "group.com.davidpovarsky.itorah",
+          "group.com.itorah.shared"
+        ]
+      },
+      "provider_path": "Pods/Target Support Files/Pods-Maktabah-iOS-MaktabahAction/ExpoModulesProvider.swift",
+      "script_path": "Pods/Target Support Files/Pods-Maktabah-iOS-MaktabahAction/expo-configure-project.sh",
+      "script_sha256": "f5200484bec3c6844d207e64065366f5947630ce8f303e06bdb5ba41456bbf68",
+      "target": "MaktabahAction",
+      "target_id": "E7DB4E266EA0A730A28AF4DD"
+    },
+    {
+      "argv": [
+        "with_node",
+        "--no-warnings",
+        "--eval",
+        "require('expo/bin/autolinking')",
+        "expo-modules-autolinking",
+        "generate-modules-provider",
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/SefariaMobile/Upstream",
+        "--target",
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Pods/Target Support Files/Pods-Maktabah-iOS-MaktabahShare/ExpoModulesProvider.swift",
+        "--entitlement",
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
+        "--app-root",
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/SefariaMobile/Upstream",
+        "--platform",
+        "apple",
+        "--packages",
+        "@react-native-google-signin/google-signin",
+        "expo",
+        "expo-asset",
+        "expo-constants",
+        "expo-file-system",
+        "expo-font",
+        "expo-keep-awake"
+      ],
+      "configuration_list": "7DA5E63BE570242B4C963AD6",
+      "configurations": [
+        {
+          "entitlements": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
+          "id": "FBF9F6E8E88037145DE0A56A",
+          "name": "Debug"
+        },
+        {
+          "entitlements": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
+          "id": "574395EDDEA24286A86E2977",
+          "name": "Release"
+        }
+      ],
+      "entitlement_source": {
+        "path": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
+        "sha256": "12e8abd8c0cd7b8412775f6c97e8b8324526a496cefdc9ff37904e719de8720f"
+      },
+      "generator": {
+        "path": "Vendor/SefariaMobile/Upstream/node_modules/expo-modules-autolinking/build/platforms/apple/apple.js",
+        "sha256": "ad8961ad119d21b7d45a8a7ff54fc262e9cc8947c64fe7d1673750d22b95192e"
+      },
+      "packages": [
+        "@react-native-google-signin/google-signin",
+        "expo",
+        "expo-asset",
+        "expo-constants",
+        "expo-file-system",
+        "expo-font",
+        "expo-keep-awake"
+      ],
+      "phase_id": "144B2B6E6DBB033A024DF3B8",
+      "phase_invocation": [
+        "/bin/sh",
+        "-c",
+        "# This script configures Expo modules and generates the modules provider file.\nbash -l -c \"./Pods/Target\\ Support\\ Files/Pods-Maktabah-iOS-MaktabahShare/expo-configure-project.sh\"\n"
+      ],
+      "phase_sha256": "820803324c5f1063d991f8e17ffd414b7ecd94f2925acd97492ae6d6a48eabee",
+      "prelude_sha256": "2d20a0a8a2f91e3d1cd9df15130c7bbd94397632eb3d1a53d5b1f64d1348721a",
+      "prescribed_entitlements": {
+        "appGroups": [
+          "group.com.davidpovarsky.chavrusatext",
+          "group.com.davidpovarsky.itorah",
+          "group.com.itorah.shared"
+        ]
+      },
+      "provider_path": "Pods/Target Support Files/Pods-Maktabah-iOS-MaktabahShare/ExpoModulesProvider.swift",
+      "script_path": "Pods/Target Support Files/Pods-Maktabah-iOS-MaktabahShare/expo-configure-project.sh",
+      "script_sha256": "0ab2e1c2d79684f8078ad255aac1b902d9d4d13833074f59cf2ed9fe794df5aa",
+      "target": "MaktabahShare",
+      "target_id": "FA8F239DCEBD598462DDE4FA"
+    },
+    {
+      "argv": [
+        "with_node",
+        "--no-warnings",
+        "--eval",
+        "require('expo/bin/autolinking')",
+        "expo-modules-autolinking",
+        "generate-modules-provider",
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/SefariaMobile/Upstream",
+        "--target",
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Pods/Target Support Files/Pods-Maktabah-iOS-MaktabahSpotlightPreview/ExpoModulesProvider.swift",
+        "--entitlement",
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
+        "--app-root",
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/SefariaMobile/Upstream",
+        "--platform",
+        "apple",
+        "--packages",
+        "@react-native-google-signin/google-signin",
+        "expo",
+        "expo-asset",
+        "expo-constants",
+        "expo-file-system",
+        "expo-font",
+        "expo-keep-awake"
+      ],
+      "configuration_list": "63CA90AD1EF641E107BD4F1F",
+      "configurations": [
+        {
+          "entitlements": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
+          "id": "55B84ABBBD222A7676CC9D4B",
+          "name": "Debug"
+        },
+        {
+          "entitlements": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
+          "id": "CF78E22778DCA4F547AAE03F",
+          "name": "Release"
+        }
+      ],
+      "entitlement_source": {
+        "path": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
+        "sha256": "12e8abd8c0cd7b8412775f6c97e8b8324526a496cefdc9ff37904e719de8720f"
+      },
+      "generator": {
+        "path": "Vendor/SefariaMobile/Upstream/node_modules/expo-modules-autolinking/build/platforms/apple/apple.js",
+        "sha256": "ad8961ad119d21b7d45a8a7ff54fc262e9cc8947c64fe7d1673750d22b95192e"
+      },
+      "packages": [
+        "@react-native-google-signin/google-signin",
+        "expo",
+        "expo-asset",
+        "expo-constants",
+        "expo-file-system",
+        "expo-font",
+        "expo-keep-awake"
+      ],
+      "phase_id": "35743752DB1905C82068526A",
+      "phase_invocation": [
+        "/bin/sh",
+        "-c",
+        "# This script configures Expo modules and generates the modules provider file.\nbash -l -c \"./Pods/Target\\ Support\\ Files/Pods-Maktabah-iOS-MaktabahSpotlightPreview/expo-configure-project.sh\"\n"
+      ],
+      "phase_sha256": "d1ec524e69c85b2fa539d021b9091bb3ad98505c57010eb7dcd284849215178a",
+      "prelude_sha256": "2d20a0a8a2f91e3d1cd9df15130c7bbd94397632eb3d1a53d5b1f64d1348721a",
+      "prescribed_entitlements": {
+        "appGroups": [
+          "group.com.davidpovarsky.chavrusatext",
+          "group.com.davidpovarsky.itorah",
+          "group.com.itorah.shared"
+        ]
+      },
+      "provider_path": "Pods/Target Support Files/Pods-Maktabah-iOS-MaktabahSpotlightPreview/ExpoModulesProvider.swift",
+      "script_path": "Pods/Target Support Files/Pods-Maktabah-iOS-MaktabahSpotlightPreview/expo-configure-project.sh",
+      "script_sha256": "9e54433ba245285c1c7e887a2cd277f56460203a6ecfbc8ddc150212104d42c5",
+      "target": "MaktabahSpotlightPreview",
+      "target_id": "F6ECDC9818CEE264FFF08A88"
+    },
+    {
+      "argv": [
+        "with_node",
+        "--no-warnings",
+        "--eval",
+        "require('expo/bin/autolinking')",
+        "expo-modules-autolinking",
+        "generate-modules-provider",
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/SefariaMobile/Upstream",
+        "--target",
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Pods/Target Support Files/Pods-Maktabah-iOS-MaktabahSystemIntents/ExpoModulesProvider.swift",
+        "--entitlement",
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
+        "--app-root",
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/SefariaMobile/Upstream",
+        "--platform",
+        "apple",
+        "--packages",
+        "@react-native-google-signin/google-signin",
+        "expo",
+        "expo-asset",
+        "expo-constants",
+        "expo-file-system",
+        "expo-font",
+        "expo-keep-awake"
+      ],
+      "configuration_list": "28E2B9927F51ED1116AC0050",
+      "configurations": [
+        {
+          "entitlements": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
+          "id": "040F503473332C6AAB396A64",
+          "name": "Debug"
+        },
+        {
+          "entitlements": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
+          "id": "B1B38979FA0A87686CC43981",
+          "name": "Release"
+        }
+      ],
+      "entitlement_source": {
+        "path": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
+        "sha256": "12e8abd8c0cd7b8412775f6c97e8b8324526a496cefdc9ff37904e719de8720f"
+      },
+      "generator": {
+        "path": "Vendor/SefariaMobile/Upstream/node_modules/expo-modules-autolinking/build/platforms/apple/apple.js",
+        "sha256": "ad8961ad119d21b7d45a8a7ff54fc262e9cc8947c64fe7d1673750d22b95192e"
+      },
+      "packages": [
+        "@react-native-google-signin/google-signin",
+        "expo",
+        "expo-asset",
+        "expo-constants",
+        "expo-file-system",
+        "expo-font",
+        "expo-keep-awake"
+      ],
+      "phase_id": "24B7719AC35B64B045FF0BA0",
+      "phase_invocation": [
+        "/bin/sh",
+        "-c",
+        "# This script configures Expo modules and generates the modules provider file.\nbash -l -c \"./Pods/Target\\ Support\\ Files/Pods-Maktabah-iOS-MaktabahSystemIntents/expo-configure-project.sh\"\n"
+      ],
+      "phase_sha256": "f0cd19cf3c9ac74ab51e0b98c6af7624e5950df1e0af6438df73047936a46f1a",
+      "prelude_sha256": "2d20a0a8a2f91e3d1cd9df15130c7bbd94397632eb3d1a53d5b1f64d1348721a",
+      "prescribed_entitlements": {
+        "appGroups": [
+          "group.com.davidpovarsky.chavrusatext",
+          "group.com.davidpovarsky.itorah",
+          "group.com.itorah.shared"
+        ]
+      },
+      "provider_path": "Pods/Target Support Files/Pods-Maktabah-iOS-MaktabahSystemIntents/ExpoModulesProvider.swift",
+      "script_path": "Pods/Target Support Files/Pods-Maktabah-iOS-MaktabahSystemIntents/expo-configure-project.sh",
+      "script_sha256": "abf58da4a511d56b9cb85e68e5e49389ac5d782c4a4b0e97d25aca060b1ca281",
+      "target": "MaktabahSystemIntents",
+      "target_id": "2D2AA56E77D91C1C5D1DBB8D"
+    }
+  ],
+  "full_native_or_fresh_preparation_acceptance": false,
+  "old_raw_source_gate_still_expected_to_reject": true,
+  "outputs": {
+    "Pods/Target Support Files/Pods-Maktabah-iOS-MaktabahAction/ExpoModulesProvider.swift": {
+      "base64": "LyoqCiAqIEF1dG9tYXRpY2FsbHkgZ2VuZXJhdGVkIGJ5IGV4cG8tbW9kdWxlcy1hdXRvbGlua2luZy4KICoKICogVGhpcyBhdXRvZ2VuZXJhdGVkIGNsYXNzIHByb3ZpZGVzIGEgbGlzdCBvZiBjbGFzc2VzIG9mIG5hdGl2ZSBFeHBvIG1vZHVsZXMsCiAqIGJ1dCBvbmx5IHRoZXNlIHRoYXQgYXJlIHdyaXR0ZW4gaW4gU3dpZnQgYW5kIHVzZSB0aGUgbmV3IEFQSSBmb3IgY3JlYXRpbmcgRXhwbyBtb2R1bGVzLgogKi8KCmltcG9ydCBFeHBvTW9kdWxlc0NvcmUKaW1wb3J0IEV4cG9BZGFwdGVyR29vZ2xlU2lnbkluCmltcG9ydCBFeHBvCmltcG9ydCBFeHBvQXNzZXQKaW1wb3J0IEVYQ29uc3RhbnRzCmltcG9ydCBFeHBvRmlsZVN5c3RlbQppbXBvcnQgRXhwb0ZvbnQKaW1wb3J0IEV4cG9LZWVwQXdha2UKCkBvYmpjKEV4cG9Nb2R1bGVzUHJvdmlkZXIpCnB1YmxpYyBjbGFzcyBFeHBvTW9kdWxlc1Byb3ZpZGVyOiBNb2R1bGVzUHJvdmlkZXIgewogIHB1YmxpYyBvdmVycmlkZSBmdW5jIGdldE1vZHVsZUNsYXNzZXMoKSAtPiBbQW55TW9kdWxlLlR5cGVdIHsKICAgIHJldHVybiBbCiAgICAgIEV4cG9GZXRjaE1vZHVsZS5zZWxmLAogICAgICBBc3NldE1vZHVsZS5zZWxmLAogICAgICBDb25zdGFudHNNb2R1bGUuc2VsZiwKICAgICAgRmlsZVN5c3RlbU1vZHVsZS5zZWxmLAogICAgICBGaWxlU3lzdGVtTGVnYWN5TW9kdWxlLnNlbGYsCiAgICAgIEZvbnRMb2FkZXJNb2R1bGUuc2VsZiwKICAgICAgRm9udFV0aWxzTW9kdWxlLnNlbGYsCiAgICAgIEtlZXBBd2FrZU1vZHVsZS5zZWxmCiAgICBdCiAgfQoKICBwdWJsaWMgb3ZlcnJpZGUgZnVuYyBnZXRBcHBEZWxlZ2F0ZVN1YnNjcmliZXJzKCkgLT4gW0V4cG9BcHBEZWxlZ2F0ZVN1YnNjcmliZXIuVHlwZV0gewogICAgcmV0dXJuIFsKICAgICAgR29vZ2xlU2lnbkluQXBwRGVsZWdhdGUuc2VsZiwKICAgICAgRmlsZVN5c3RlbUJhY2tncm91bmRTZXNzaW9uSGFuZGxlci5zZWxmCiAgICBdCiAgfQoKICBwdWJsaWMgb3ZlcnJpZGUgZnVuYyBnZXRSZWFjdERlbGVnYXRlSGFuZGxlcnMoKSAtPiBbRXhwb1JlYWN0RGVsZWdhdGVIYW5kbGVyVHVwbGVUeXBlXSB7CiAgICByZXR1cm4gWwogICAgXQogIH0KCiAgcHVibGljIG92ZXJyaWRlIGZ1bmMgZ2V0QXBwQ29kZVNpZ25FbnRpdGxlbWVudHMoKSAtPiBBcHBDb2RlU2lnbkVudGl0bGVtZW50cyB7CiAgICByZXR1cm4gQXBwQ29kZVNpZ25FbnRpdGxlbWVudHMuZnJvbShqc29uOiAjInsiYXBwR3JvdXBzIjpbImdyb3VwLmNvbS5kYXZpZHBvdmFyc2t5LmNoYXZydXNhdGV4dCIsImdyb3VwLmNvbS5kYXZpZHBvdmFyc2t5Lml0b3JhaCIsImdyb3VwLmNvbS5pdG9yYWguc2hhcmVkIl19IiMpCiAgfQp9Cg==",
+      "sha256": "326a45b4573b4e56e4572da2e5451a03054d456ed3532a0329eed95025466887"
+    },
+    "Pods/Target Support Files/Pods-Maktabah-iOS-MaktabahShare/ExpoModulesProvider.swift": {
+      "base64": "LyoqCiAqIEF1dG9tYXRpY2FsbHkgZ2VuZXJhdGVkIGJ5IGV4cG8tbW9kdWxlcy1hdXRvbGlua2luZy4KICoKICogVGhpcyBhdXRvZ2VuZXJhdGVkIGNsYXNzIHByb3ZpZGVzIGEgbGlzdCBvZiBjbGFzc2VzIG9mIG5hdGl2ZSBFeHBvIG1vZHVsZXMsCiAqIGJ1dCBvbmx5IHRoZXNlIHRoYXQgYXJlIHdyaXR0ZW4gaW4gU3dpZnQgYW5kIHVzZSB0aGUgbmV3IEFQSSBmb3IgY3JlYXRpbmcgRXhwbyBtb2R1bGVzLgogKi8KCmltcG9ydCBFeHBvTW9kdWxlc0NvcmUKaW1wb3J0IEV4cG9BZGFwdGVyR29vZ2xlU2lnbkluCmltcG9ydCBFeHBvCmltcG9ydCBFeHBvQXNzZXQKaW1wb3J0IEVYQ29uc3RhbnRzCmltcG9ydCBFeHBvRmlsZVN5c3RlbQppbXBvcnQgRXhwb0ZvbnQKaW1wb3J0IEV4cG9LZWVwQXdha2UKCkBvYmpjKEV4cG9Nb2R1bGVzUHJvdmlkZXIpCnB1YmxpYyBjbGFzcyBFeHBvTW9kdWxlc1Byb3ZpZGVyOiBNb2R1bGVzUHJvdmlkZXIgewogIHB1YmxpYyBvdmVycmlkZSBmdW5jIGdldE1vZHVsZUNsYXNzZXMoKSAtPiBbQW55TW9kdWxlLlR5cGVdIHsKICAgIHJldHVybiBbCiAgICAgIEV4cG9GZXRjaE1vZHVsZS5zZWxmLAogICAgICBBc3NldE1vZHVsZS5zZWxmLAogICAgICBDb25zdGFudHNNb2R1bGUuc2VsZiwKICAgICAgRmlsZVN5c3RlbU1vZHVsZS5zZWxmLAogICAgICBGaWxlU3lzdGVtTGVnYWN5TW9kdWxlLnNlbGYsCiAgICAgIEZvbnRMb2FkZXJNb2R1bGUuc2VsZiwKICAgICAgRm9udFV0aWxzTW9kdWxlLnNlbGYsCiAgICAgIEtlZXBBd2FrZU1vZHVsZS5zZWxmCiAgICBdCiAgfQoKICBwdWJsaWMgb3ZlcnJpZGUgZnVuYyBnZXRBcHBEZWxlZ2F0ZVN1YnNjcmliZXJzKCkgLT4gW0V4cG9BcHBEZWxlZ2F0ZVN1YnNjcmliZXIuVHlwZV0gewogICAgcmV0dXJuIFsKICAgICAgR29vZ2xlU2lnbkluQXBwRGVsZWdhdGUuc2VsZiwKICAgICAgRmlsZVN5c3RlbUJhY2tncm91bmRTZXNzaW9uSGFuZGxlci5zZWxmCiAgICBdCiAgfQoKICBwdWJsaWMgb3ZlcnJpZGUgZnVuYyBnZXRSZWFjdERlbGVnYXRlSGFuZGxlcnMoKSAtPiBbRXhwb1JlYWN0RGVsZWdhdGVIYW5kbGVyVHVwbGVUeXBlXSB7CiAgICByZXR1cm4gWwogICAgXQogIH0KCiAgcHVibGljIG92ZXJyaWRlIGZ1bmMgZ2V0QXBwQ29kZVNpZ25FbnRpdGxlbWVudHMoKSAtPiBBcHBDb2RlU2lnbkVudGl0bGVtZW50cyB7CiAgICByZXR1cm4gQXBwQ29kZVNpZ25FbnRpdGxlbWVudHMuZnJvbShqc29uOiAjInsiYXBwR3JvdXBzIjpbImdyb3VwLmNvbS5kYXZpZHBvdmFyc2t5LmNoYXZydXNhdGV4dCIsImdyb3VwLmNvbS5kYXZpZHBvdmFyc2t5Lml0b3JhaCIsImdyb3VwLmNvbS5pdG9yYWguc2hhcmVkIl19IiMpCiAgfQp9Cg==",
+      "sha256": "326a45b4573b4e56e4572da2e5451a03054d456ed3532a0329eed95025466887"
+    },
+    "Pods/Target Support Files/Pods-Maktabah-iOS-MaktabahSpotlightPreview/ExpoModulesProvider.swift": {
+      "base64": "LyoqCiAqIEF1dG9tYXRpY2FsbHkgZ2VuZXJhdGVkIGJ5IGV4cG8tbW9kdWxlcy1hdXRvbGlua2luZy4KICoKICogVGhpcyBhdXRvZ2VuZXJhdGVkIGNsYXNzIHByb3ZpZGVzIGEgbGlzdCBvZiBjbGFzc2VzIG9mIG5hdGl2ZSBFeHBvIG1vZHVsZXMsCiAqIGJ1dCBvbmx5IHRoZXNlIHRoYXQgYXJlIHdyaXR0ZW4gaW4gU3dpZnQgYW5kIHVzZSB0aGUgbmV3IEFQSSBmb3IgY3JlYXRpbmcgRXhwbyBtb2R1bGVzLgogKi8KCmltcG9ydCBFeHBvTW9kdWxlc0NvcmUKaW1wb3J0IEV4cG9BZGFwdGVyR29vZ2xlU2lnbkluCmltcG9ydCBFeHBvCmltcG9ydCBFeHBvQXNzZXQKaW1wb3J0IEVYQ29uc3RhbnRzCmltcG9ydCBFeHBvRmlsZVN5c3RlbQppbXBvcnQgRXhwb0ZvbnQKaW1wb3J0IEV4cG9LZWVwQXdha2UKCkBvYmpjKEV4cG9Nb2R1bGVzUHJvdmlkZXIpCnB1YmxpYyBjbGFzcyBFeHBvTW9kdWxlc1Byb3ZpZGVyOiBNb2R1bGVzUHJvdmlkZXIgewogIHB1YmxpYyBvdmVycmlkZSBmdW5jIGdldE1vZHVsZUNsYXNzZXMoKSAtPiBbQW55TW9kdWxlLlR5cGVdIHsKICAgIHJldHVybiBbCiAgICAgIEV4cG9GZXRjaE1vZHVsZS5zZWxmLAogICAgICBBc3NldE1vZHVsZS5zZWxmLAogICAgICBDb25zdGFudHNNb2R1bGUuc2VsZiwKICAgICAgRmlsZVN5c3RlbU1vZHVsZS5zZWxmLAogICAgICBGaWxlU3lzdGVtTGVnYWN5TW9kdWxlLnNlbGYsCiAgICAgIEZvbnRMb2FkZXJNb2R1bGUuc2VsZiwKICAgICAgRm9udFV0aWxzTW9kdWxlLnNlbGYsCiAgICAgIEtlZXBBd2FrZU1vZHVsZS5zZWxmCiAgICBdCiAgfQoKICBwdWJsaWMgb3ZlcnJpZGUgZnVuYyBnZXRBcHBEZWxlZ2F0ZVN1YnNjcmliZXJzKCkgLT4gW0V4cG9BcHBEZWxlZ2F0ZVN1YnNjcmliZXIuVHlwZV0gewogICAgcmV0dXJuIFsKICAgICAgR29vZ2xlU2lnbkluQXBwRGVsZWdhdGUuc2VsZiwKICAgICAgRmlsZVN5c3RlbUJhY2tncm91bmRTZXNzaW9uSGFuZGxlci5zZWxmCiAgICBdCiAgfQoKICBwdWJsaWMgb3ZlcnJpZGUgZnVuYyBnZXRSZWFjdERlbGVnYXRlSGFuZGxlcnMoKSAtPiBbRXhwb1JlYWN0RGVsZWdhdGVIYW5kbGVyVHVwbGVUeXBlXSB7CiAgICByZXR1cm4gWwogICAgXQogIH0KCiAgcHVibGljIG92ZXJyaWRlIGZ1bmMgZ2V0QXBwQ29kZVNpZ25FbnRpdGxlbWVudHMoKSAtPiBBcHBDb2RlU2lnbkVudGl0bGVtZW50cyB7CiAgICByZXR1cm4gQXBwQ29kZVNpZ25FbnRpdGxlbWVudHMuZnJvbShqc29uOiAjInsiYXBwR3JvdXBzIjpbImdyb3VwLmNvbS5kYXZpZHBvdmFyc2t5LmNoYXZydXNhdGV4dCIsImdyb3VwLmNvbS5kYXZpZHBvdmFyc2t5Lml0b3JhaCIsImdyb3VwLmNvbS5pdG9yYWguc2hhcmVkIl19IiMpCiAgfQp9Cg==",
+      "sha256": "326a45b4573b4e56e4572da2e5451a03054d456ed3532a0329eed95025466887"
+    },
+    "Pods/Target Support Files/Pods-Maktabah-iOS-MaktabahSystemIntents/ExpoModulesProvider.swift": {
+      "base64": "LyoqCiAqIEF1dG9tYXRpY2FsbHkgZ2VuZXJhdGVkIGJ5IGV4cG8tbW9kdWxlcy1hdXRvbGlua2luZy4KICoKICogVGhpcyBhdXRvZ2VuZXJhdGVkIGNsYXNzIHByb3ZpZGVzIGEgbGlzdCBvZiBjbGFzc2VzIG9mIG5hdGl2ZSBFeHBvIG1vZHVsZXMsCiAqIGJ1dCBvbmx5IHRoZXNlIHRoYXQgYXJlIHdyaXR0ZW4gaW4gU3dpZnQgYW5kIHVzZSB0aGUgbmV3IEFQSSBmb3IgY3JlYXRpbmcgRXhwbyBtb2R1bGVzLgogKi8KCmltcG9ydCBFeHBvTW9kdWxlc0NvcmUKaW1wb3J0IEV4cG9BZGFwdGVyR29vZ2xlU2lnbkluCmltcG9ydCBFeHBvCmltcG9ydCBFeHBvQXNzZXQKaW1wb3J0IEVYQ29uc3RhbnRzCmltcG9ydCBFeHBvRmlsZVN5c3RlbQppbXBvcnQgRXhwb0ZvbnQKaW1wb3J0IEV4cG9LZWVwQXdha2UKCkBvYmpjKEV4cG9Nb2R1bGVzUHJvdmlkZXIpCnB1YmxpYyBjbGFzcyBFeHBvTW9kdWxlc1Byb3ZpZGVyOiBNb2R1bGVzUHJvdmlkZXIgewogIHB1YmxpYyBvdmVycmlkZSBmdW5jIGdldE1vZHVsZUNsYXNzZXMoKSAtPiBbQW55TW9kdWxlLlR5cGVdIHsKICAgIHJldHVybiBbCiAgICAgIEV4cG9GZXRjaE1vZHVsZS5zZWxmLAogICAgICBBc3NldE1vZHVsZS5zZWxmLAogICAgICBDb25zdGFudHNNb2R1bGUuc2VsZiwKICAgICAgRmlsZVN5c3RlbU1vZHVsZS5zZWxmLAogICAgICBGaWxlU3lzdGVtTGVnYWN5TW9kdWxlLnNlbGYsCiAgICAgIEZvbnRMb2FkZXJNb2R1bGUuc2VsZiwKICAgICAgRm9udFV0aWxzTW9kdWxlLnNlbGYsCiAgICAgIEtlZXBBd2FrZU1vZHVsZS5zZWxmCiAgICBdCiAgfQoKICBwdWJsaWMgb3ZlcnJpZGUgZnVuYyBnZXRBcHBEZWxlZ2F0ZVN1YnNjcmliZXJzKCkgLT4gW0V4cG9BcHBEZWxlZ2F0ZVN1YnNjcmliZXIuVHlwZV0gewogICAgcmV0dXJuIFsKICAgICAgR29vZ2xlU2lnbkluQXBwRGVsZWdhdGUuc2VsZiwKICAgICAgRmlsZVN5c3RlbUJhY2tncm91bmRTZXNzaW9uSGFuZGxlci5zZWxmCiAgICBdCiAgfQoKICBwdWJsaWMgb3ZlcnJpZGUgZnVuYyBnZXRSZWFjdERlbGVnYXRlSGFuZGxlcnMoKSAtPiBbRXhwb1JlYWN0RGVsZWdhdGVIYW5kbGVyVHVwbGVUeXBlXSB7CiAgICByZXR1cm4gWwogICAgXQogIH0KCiAgcHVibGljIG92ZXJyaWRlIGZ1bmMgZ2V0QXBwQ29kZVNpZ25FbnRpdGxlbWVudHMoKSAtPiBBcHBDb2RlU2lnbkVudGl0bGVtZW50cyB7CiAgICByZXR1cm4gQXBwQ29kZVNpZ25FbnRpdGxlbWVudHMuZnJvbShqc29uOiAjInsiYXBwR3JvdXBzIjpbImdyb3VwLmNvbS5kYXZpZHBvdmFyc2t5LmNoYXZydXNhdGV4dCIsImdyb3VwLmNvbS5kYXZpZHBvdmFyc2t5Lml0b3JhaCIsImdyb3VwLmNvbS5pdG9yYWguc2hhcmVkIl19IiMpCiAgfQp9Cg==",
+      "sha256": "326a45b4573b4e56e4572da2e5451a03054d456ed3532a0329eed95025466887"
+    },
+    "Pods/Target Support Files/Pods-Maktabah-iOS/ExpoModulesProvider.swift": {
+      "base64": "LyoqCiAqIEF1dG9tYXRpY2FsbHkgZ2VuZXJhdGVkIGJ5IGV4cG8tbW9kdWxlcy1hdXRvbGlua2luZy4KICoKICogVGhpcyBhdXRvZ2VuZXJhdGVkIGNsYXNzIHByb3ZpZGVzIGEgbGlzdCBvZiBjbGFzc2VzIG9mIG5hdGl2ZSBFeHBvIG1vZHVsZXMsCiAqIGJ1dCBvbmx5IHRoZXNlIHRoYXQgYXJlIHdyaXR0ZW4gaW4gU3dpZnQgYW5kIHVzZSB0aGUgbmV3IEFQSSBmb3IgY3JlYXRpbmcgRXhwbyBtb2R1bGVzLgogKi8KCmltcG9ydCBFeHBvTW9kdWxlc0NvcmUKaW1wb3J0IEV4cG9BZGFwdGVyR29vZ2xlU2lnbkluCmltcG9ydCBFeHBvCmltcG9ydCBFeHBvQXNzZXQKaW1wb3J0IEVYQ29uc3RhbnRzCmltcG9ydCBFeHBvRmlsZVN5c3RlbQppbXBvcnQgRXhwb0ZvbnQKaW1wb3J0IEV4cG9LZWVwQXdha2UKCkBvYmpjKEV4cG9Nb2R1bGVzUHJvdmlkZXIpCnB1YmxpYyBjbGFzcyBFeHBvTW9kdWxlc1Byb3ZpZGVyOiBNb2R1bGVzUHJvdmlkZXIgewogIHB1YmxpYyBvdmVycmlkZSBmdW5jIGdldE1vZHVsZUNsYXNzZXMoKSAtPiBbQW55TW9kdWxlLlR5cGVdIHsKICAgIHJldHVybiBbCiAgICAgIEV4cG9GZXRjaE1vZHVsZS5zZWxmLAogICAgICBBc3NldE1vZHVsZS5zZWxmLAogICAgICBDb25zdGFudHNNb2R1bGUuc2VsZiwKICAgICAgRmlsZVN5c3RlbU1vZHVsZS5zZWxmLAogICAgICBGaWxlU3lzdGVtTGVnYWN5TW9kdWxlLnNlbGYsCiAgICAgIEZvbnRMb2FkZXJNb2R1bGUuc2VsZiwKICAgICAgRm9udFV0aWxzTW9kdWxlLnNlbGYsCiAgICAgIEtlZXBBd2FrZU1vZHVsZS5zZWxmCiAgICBdCiAgfQoKICBwdWJsaWMgb3ZlcnJpZGUgZnVuYyBnZXRBcHBEZWxlZ2F0ZVN1YnNjcmliZXJzKCkgLT4gW0V4cG9BcHBEZWxlZ2F0ZVN1YnNjcmliZXIuVHlwZV0gewogICAgcmV0dXJuIFsKICAgICAgR29vZ2xlU2lnbkluQXBwRGVsZWdhdGUuc2VsZiwKICAgICAgRmlsZVN5c3RlbUJhY2tncm91bmRTZXNzaW9uSGFuZGxlci5zZWxmCiAgICBdCiAgfQoKICBwdWJsaWMgb3ZlcnJpZGUgZnVuYyBnZXRSZWFjdERlbGVnYXRlSGFuZGxlcnMoKSAtPiBbRXhwb1JlYWN0RGVsZWdhdGVIYW5kbGVyVHVwbGVUeXBlXSB7CiAgICByZXR1cm4gWwogICAgXQogIH0KCiAgcHVibGljIG92ZXJyaWRlIGZ1bmMgZ2V0QXBwQ29kZVNpZ25FbnRpdGxlbWVudHMoKSAtPiBBcHBDb2RlU2lnbkVudGl0bGVtZW50cyB7CiAgICByZXR1cm4gQXBwQ29kZVNpZ25FbnRpdGxlbWVudHMuZnJvbShqc29uOiAjInsiYXBwR3JvdXBzIjpbImdyb3VwLmNvbS5kYXZpZHBvdmFyc2t5LmNoYXZydXNhdGV4dCIsImdyb3VwLmNvbS5kYXZpZHBvdmFyc2t5Lml0b3JhaCIsImdyb3VwLmNvbS5pdG9yYWguc2hhcmVkIl19IiMpCiAgfQp9Cg==",
+      "sha256": "326a45b4573b4e56e4572da2e5451a03054d456ed3532a0329eed95025466887"
+    },
+    "Pods/Target Support Files/Pods-Maktabah-iOSNativeTests/ExpoModulesProvider.swift": {
+      "base64": "LyoqCiAqIEF1dG9tYXRpY2FsbHkgZ2VuZXJhdGVkIGJ5IGV4cG8tbW9kdWxlcy1hdXRvbGlua2luZy4KICoKICogVGhpcyBhdXRvZ2VuZXJhdGVkIGNsYXNzIHByb3ZpZGVzIGEgbGlzdCBvZiBjbGFzc2VzIG9mIG5hdGl2ZSBFeHBvIG1vZHVsZXMsCiAqIGJ1dCBvbmx5IHRoZXNlIHRoYXQgYXJlIHdyaXR0ZW4gaW4gU3dpZnQgYW5kIHVzZSB0aGUgbmV3IEFQSSBmb3IgY3JlYXRpbmcgRXhwbyBtb2R1bGVzLgogKi8KCmltcG9ydCBFeHBvTW9kdWxlc0NvcmUKaW1wb3J0IEV4cG9BZGFwdGVyR29vZ2xlU2lnbkluCmltcG9ydCBFeHBvCmltcG9ydCBFeHBvQXNzZXQKaW1wb3J0IEVYQ29uc3RhbnRzCmltcG9ydCBFeHBvRmlsZVN5c3RlbQppbXBvcnQgRXhwb0ZvbnQKaW1wb3J0IEV4cG9LZWVwQXdha2UKCkBvYmpjKEV4cG9Nb2R1bGVzUHJvdmlkZXIpCnB1YmxpYyBjbGFzcyBFeHBvTW9kdWxlc1Byb3ZpZGVyOiBNb2R1bGVzUHJvdmlkZXIgewogIHB1YmxpYyBvdmVycmlkZSBmdW5jIGdldE1vZHVsZUNsYXNzZXMoKSAtPiBbQW55TW9kdWxlLlR5cGVdIHsKICAgIHJldHVybiBbCiAgICAgIEV4cG9GZXRjaE1vZHVsZS5zZWxmLAogICAgICBBc3NldE1vZHVsZS5zZWxmLAogICAgICBDb25zdGFudHNNb2R1bGUuc2VsZiwKICAgICAgRmlsZVN5c3RlbU1vZHVsZS5zZWxmLAogICAgICBGaWxlU3lzdGVtTGVnYWN5TW9kdWxlLnNlbGYsCiAgICAgIEZvbnRMb2FkZXJNb2R1bGUuc2VsZiwKICAgICAgRm9udFV0aWxzTW9kdWxlLnNlbGYsCiAgICAgIEtlZXBBd2FrZU1vZHVsZS5zZWxmCiAgICBdCiAgfQoKICBwdWJsaWMgb3ZlcnJpZGUgZnVuYyBnZXRBcHBEZWxlZ2F0ZVN1YnNjcmliZXJzKCkgLT4gW0V4cG9BcHBEZWxlZ2F0ZVN1YnNjcmliZXIuVHlwZV0gewogICAgcmV0dXJuIFsKICAgICAgR29vZ2xlU2lnbkluQXBwRGVsZWdhdGUuc2VsZiwKICAgICAgRmlsZVN5c3RlbUJhY2tncm91bmRTZXNzaW9uSGFuZGxlci5zZWxmCiAgICBdCiAgfQoKICBwdWJsaWMgb3ZlcnJpZGUgZnVuYyBnZXRSZWFjdERlbGVnYXRlSGFuZGxlcnMoKSAtPiBbRXhwb1JlYWN0RGVsZWdhdGVIYW5kbGVyVHVwbGVUeXBlXSB7CiAgICByZXR1cm4gWwogICAgXQogIH0KCiAgcHVibGljIG92ZXJyaWRlIGZ1bmMgZ2V0QXBwQ29kZVNpZ25FbnRpdGxlbWVudHMoKSAtPiBBcHBDb2RlU2lnbkVudGl0bGVtZW50cyB7CiAgICByZXR1cm4gQXBwQ29kZVNpZ25FbnRpdGxlbWVudHMuZnJvbShqc29uOiAjInt9IiMpCiAgfQp9Cg==",
+      "sha256": "c6ec625de1af66d390d35bfb43e4d69508597cfa246f3c939428c77295b017e1"
+    }
+  },
+  "scope": "Exact six original PBX shellPath/script login wrappers reproduce actual post-Xcode target bytes; historical Pod bootstrap and old failed receipts retained unchanged"
+}

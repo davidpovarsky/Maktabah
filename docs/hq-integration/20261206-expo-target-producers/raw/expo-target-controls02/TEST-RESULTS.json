@@ -1,0 +1,10 @@
+[
+  {
+    "exit_code": 0,
+    "test": "Scripts/CI/test_original_expo_provider_generation.py"
+  },
+  {
+    "exit_code": 0,
+    "test": "Scripts/CI/test-prepared-native-host-source.py"
+  }
+]

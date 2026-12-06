@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Real-Git prepared-source controls; tiny producer/package fixtures, no app claim."""
+import base64
 import copy
 import hashlib
 import importlib.util
@@ -23,6 +24,8 @@ HQ = runpy.run_path(str(CI / "hq-stage2-focused-apple.py"))
 SDK = runpy.run_path(str(CI / "hq-original-editor-distribution.py"))
 COMPOSED = runpy.run_path(str(CI / "reviewed_composed_notebook_vendor.py"))
 REAL_RUN = runpy.run_path
+EXPO_PACKET = json.loads((CI / "fixtures/original-expo-provider-generation.json").read_bytes())
+EXPO = runpy.run_path(str(CI / "original_expo_provider_generation.py"))
 
 
 def sha(raw):
@@ -45,6 +48,13 @@ class Fixture:
             "NSPrivacyAccessedAPITypes": [{"NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategoryUserDefaults",
                                           "NSPrivacyAccessedAPITypeReasons": ["CA92.1"]}]}
         self.put(H.PRIVACY, plistlib.dumps(self.original_privacy))
+        self.expo_graph = copy.deepcopy(EXPO_PACKET["graph"])
+        self.expo_members = copy.deepcopy(EXPO_PACKET["members"])
+        for name, encoded in EXPO_PACKET["files_base64"].items():
+            raw = base64.b64decode(encoded).replace(EXPO_PACKET["original_root"].encode(), str(self.root).encode())
+            self.put(name, raw)
+        for member in self.expo_members:
+            self.put(member["path"], base64.b64decode(EXPO_PACKET["pod_provider_base64"]))
         self.init(self.root / H.REACT_ROOT)
         self.put(H.REACT_ROOT + "/.gitignore", "node_modules/\n")
         self.put(H.REACT_ROOT + "/package-lock.json", '{"lockfileVersion":3}\n')
@@ -74,7 +84,7 @@ class Fixture:
                                   for name in ("Source", "Vendor", "Maktabah.xcodeproj")}}
         self.put(H.INPUTS, json.dumps(self.config) + "\n")
         self.head = self.commit(self.root)
-        self.put(H.PROJECT, "// original CocoaPods generated project fixture\n")
+        self.put(H.PROJECT, plistlib.dumps(self.expo_graph))
         current_privacy = copy.deepcopy(self.original_privacy)
         current_privacy["NSPrivacyAccessedAPITypes"][0]["NSPrivacyAccessedAPITypeReasons"].append("1C8F.1")
         self.put(H.PRIVACY, plistlib.dumps(current_privacy))
@@ -106,15 +116,28 @@ class Fixture:
             self.generators[name] = sha(raw)
         ruby = self.ruby()
         project_sha = self.rec(H.PROJECT)["sha256"]
-        expo_path = "Pods/Target Support Files/Fixture/ExpoModulesProvider.swift"
-        self.put(expo_path, "// original generated provider fixture\n")
-        expo = {"status": "EXACT_ORIGINAL_EXPO_PROVIDER_TARGET_MEMBERSHIP", "project_sha256": project_sha}
+        def original_expo_fixture(command, label, environment):
+            member = next(m for m in self.expo_members
+                          if label == "expo-provider-" + m["target"] + ".log")
+            target = self.expo_graph["objects"][member["target_id"]]
+            phase = next(self.expo_graph["objects"][key] for key in target["buildPhases"]
+                         if self.expo_graph["objects"][key].get("name") == "[Expo] Configure project")
+            assert command == [phase["shellPath"], "-c", phase["shellScript"]]
+            self.put(member["path"], base64.b64decode(EXPO_PACKET["post_xcode_providers_base64"][member["target"]]))
+            return 0
+        expo_generation = EXPO["prepare"](self.root, self.expo_graph, self.expo_members, source, original_expo_fixture)
+        expo = {"status": "EXACT_ORIGINAL_EXPO_PROVIDER_TARGET_MEMBERSHIP",
+                "project_sha256": project_sha, "targets": self.expo_members}
         self.put("build/hq-stage2/generated-expo-provider-membership.json", json.dumps(expo) + "\n")
+        self.put("build/hq-stage2/generated-expo-provider-generation.json", json.dumps(expo_generation) + "\n")
         native = {"gitlink": self.react, "npm_lock_sha256": self.rec(H.REACT_ROOT + "/package-lock.json")["sha256"],
             "podfile_sha256": self.rec("Podfile")["sha256"], "node": "v-fixture", "cocoapods": "1.17.0", "ruby": "fixture",
             "original_editor_pod_ruby_context": ruby, "pod_lock_sha256": self.rec("Podfile.lock")["sha256"],
             "generated_project_sha256": project_sha, "workspace_sha256": self.rec(H.WORKSPACE)["sha256"],
-            "generated_expo_providers": [{"path": expo_path, "sha256": self.rec(expo_path)["sha256"]}],
+            "generated_expo_providers": [{"path": m["path"], "sha256": self.rec(m["path"])["sha256"]}
+                                         for m in self.expo_members],
+            "expo_provider_generation": {"path": str(self.evidence / "generated-expo-provider-generation.json"),
+                "sha256": self.rec("build/hq-stage2/generated-expo-provider-generation.json")["sha256"]},
             "expo_provider_membership": {"path": str(self.evidence / "generated-expo-provider-membership.json"),
                 "sha256": self.rec("build/hq-stage2/generated-expo-provider-membership.json")["sha256"]},
             "staged_workspace_package_lock_sha256": sha(lock_raw)}
@@ -207,7 +230,7 @@ class PreparedControls(unittest.TestCase):
         self.generators.start()
         def original_modules(root, name):
             H.committed(root, name)
-            return HQ if name == H.HQ else SDK
+            return REAL_RUN(str(root / name)) if name == H.HQ else SDK
         self.modules = patch.object(H, "module", side_effect=original_modules)
         self.modules.start()
 
@@ -332,7 +355,12 @@ class PreparedControls(unittest.TestCase):
     def test_original_editor_project_transition_is_exact(self):
         self.capture()
         before = self.f.rec(H.PROJECT)["sha256"]
-        after_raw = b"// original editor fixture configured only app target\n"
+        after_graph = copy.deepcopy(self.f.expo_graph)
+        member = next(m for m in self.f.expo_members if m["target"] == "Maktabah-iOS")
+        target = after_graph["objects"][member["target_id"]]
+        configuration = after_graph["objects"][target["buildConfigurationList"]]["buildConfigurations"][0]
+        after_graph["objects"][configuration]["buildSettings"]["FRAMEWORK_SEARCH_PATHS"] = "$(inherited) fixture"
+        after_raw = plistlib.dumps(after_graph)
         after = sha(after_raw); self.f.put(H.PROJECT, after_raw)
         admission = {"source_sha": "f" * 40, "admission_path": "Scripts/CI/fixture.json"}
         prefix = "build/hq-stage2/original-editor/"
@@ -371,6 +399,20 @@ class PreparedControls(unittest.TestCase):
             H.capture(self.f.root, self.f.config, self.f.report, "build/hq-stage2")
         self.assertEqual(self.f.report, before)
 
+
+
+    def test_missing_expo_generation_proof_rejected(self):
+        self.f.report["native_context"].pop("expo_provider_generation")
+        with self.assertRaisesRegex(RuntimeError, "Expo target generation"):
+            H.capture(self.f.root, self.f.config, self.f.report, "build/hq-stage2")
+
+    def test_target_provider_bytes_remain_strict_after_capture(self):
+        self.capture()
+        member = self.f.expo_members[0]
+        path = self.f.root / member["path"]
+        path.write_bytes(path.read_bytes() + b"//changed")
+        with self.assertRaisesRegex(RuntimeError, "provider changed after capture"):
+            self.verify()
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

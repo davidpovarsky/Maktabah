@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.12/bin/python3.12",
+    "-B",
+    "Scripts/CI/test_original_expo_provider_generation.py"
+  ],
+  "cwd": "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source",
+  "scope": "source guards only"
+}
