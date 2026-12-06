@@ -1,0 +1,32 @@
+{
+  "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift",
+  "before_sha256": "1836352b5398ff385f7add606af539e652963e0254cc1ad627f5269ebfc113e9",
+  "after_sha256": "f9290216942fc13af788294174d48fb9b68ebe5f2d6e484df5353a1fa3ef5270",
+  "exact_inverse": true,
+  "edits": [
+    {
+      "before": ".task(id: AutomaticOpen(scope: scope, editor: preferred, ready: isReady)) {",
+      "after": ".task(id: AutomaticOpen(scope: scope, editor: preferred, ready: isReady,\n                                available: canChoose(preferred))) {"
+    },
+    {
+      "before": "            if rememberForNote, let scope {\n                do { try preferences.setEditor(editor, for: scope); message = nil }\n                catch { showPreferenceError() }\n            }\n            return",
+      "after": "            if rememberForNote, let scope {\n                do { try preferences.setEditor(editor, for: scope); message = nil }\n                catch { showPreferenceError() }\n            } else if rememberForNote, annotation.id == nil {\n                // A manual quick-editor choice wins over a queued default.\n                // This is only chooser state, never a saved-note preference.\n                automaticAttempt = attemptID(for: preferred, scope: nil)\n            }\n            return"
+    },
+    {
+      "before": "            if let scope { automaticAttempt = attemptID(for: editor, scope: scope) }",
+      "after": "            automaticAttempt = attemptID(for: editor, scope: scope)"
+    },
+    {
+      "before": "        guard isReady, let scope, preferred != .local else { return }\n        let attempt = attemptID(for: preferred, scope: scope)",
+      "after": "        guard isReady, preferred != .local, canChoose(preferred),\n              let attempt = attemptID(for: preferred, scope: scope) else { return }"
+    },
+    {
+      "before": "    private func attemptID(for editor: AnnotationEditorKind, scope: AnnotationEditorPreferenceScope) -> String {\n        scope.profileID.uuidString + \"/\" + scope.documentID + \"/\" + editor.rawValue\n    }",
+      "after": "    private func attemptID(for editor: AnnotationEditorKind, scope: AnnotationEditorPreferenceScope?) -> String? {\n        if let scope {\n            return scope.profileID.uuidString + \"/\" + scope.documentID + \"/\" + editor.rawValue\n        }\n        guard annotation.id == nil else { return nil }\n        // First-Save identity still belongs to the original factory. This key\n        // only deduplicates openings during this captured chooser's lifetime.\n        return \"unsaved/\" + editor.rawValue\n    }"
+    },
+    {
+      "before": "    private struct AutomaticOpen: Hashable {\n        let scope: AnnotationEditorPreferenceScope?\n        let editor: AnnotationEditorKind\n        let ready: Bool\n    }",
+      "after": "    private struct AutomaticOpen: Hashable {\n        let scope: AnnotationEditorPreferenceScope?\n        let editor: AnnotationEditorKind\n        let ready: Bool\n        let available: Bool\n    }"
+    }
+  ]
+}
