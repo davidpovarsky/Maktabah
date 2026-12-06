@@ -152,6 +152,7 @@ extension ReaderViewModel {
         state.edit {
             $0.currentBook = currentBook
             $0.selectedTextVersion = selectedTextVersion
+            $0.selectedTOCStructure = selectedTOCStructure?.normalized(for: currentBook?.backendLocator)
             $0.currentLocator = currentBook?.backendLocator == nil ? nil
                 : (currentDestination?.focusLocator ?? currentDestination?.sectionLocator
                     ?? backendSection?.locator ?? currentBook?.backendLocator)
@@ -181,7 +182,8 @@ extension ReaderViewModel {
                 currentBook = book
             }
 
-            loadTOC(book: book)
+            restoreTOCStructureSelection(state.selectedTOCStructure)
+            loadTOC(book: book, restoring: selectedTOCStructure)
 
             if let id = state.currentID,
                let content = bookConnection.getContent(bkid: String(book.id), contentId: id)

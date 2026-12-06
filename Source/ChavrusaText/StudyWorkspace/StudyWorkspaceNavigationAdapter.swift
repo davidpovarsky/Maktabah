@@ -990,7 +990,7 @@ final class StudyWorkspaceNavigationAdapter {
             } else {
                 tab.viewModel.loadInitialContent(initialContentId: document.session.contentId, continuing: initialRequest)
             }
-            tab.viewModel.loadTOC(book: tab.book)
+            tab.viewModel.loadTOC(book: tab.book, restoring: tab.viewModel.selectedTOCStructure)
             if let reservation = owner {
                 do { try reservation.didLoadOriginal(tab: tab); try validateNativeGroupSelection(reservation) }
                 catch { reservation.recordPublicationFailure(error); invalidateNativeGroupSelection(reservation); return }
@@ -1151,7 +1151,8 @@ final class StudyWorkspaceNavigationAdapter {
                 sidebarScrollPosition: state.sidebarScrollPosition, isSidebarCollapsed: state.isSidebarCollapsed,
                 searchText: vm.searchText, searchModeRaw: vm.searchMode?.rawValue, nearDistance: vm.nearDistance,
                 highlightTerms: vm.highlightTerms, studyLayout: state.studyLayout,
-                selectedTextVersion: vm.selectedTextVersion))
+                selectedTextVersion: vm.selectedTextVersion,
+                selectedTOCStructure: vm.selectedTOCStructure?.normalized(for: tab.book.backendLocator)))
         }
     }
 
@@ -1168,6 +1169,7 @@ final class StudyWorkspaceNavigationAdapter {
         }
         let vm = ReaderViewModel(book: book)
         vm.applyTextVersion(.init(selection: state.selectedTextVersion))
+        vm.restoreTOCStructureSelection(state.selectedTOCStructure)
         vm.recordHistory = false
         vm.readerState.scrollPosition = state.scrollPosition
         vm.readerState.selectedRange = state.selectedRange

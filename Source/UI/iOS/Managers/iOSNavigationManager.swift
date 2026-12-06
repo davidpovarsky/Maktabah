@@ -987,6 +987,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
                         highlightTerms: tabSession.highlightTerms,
                         studyLayout: tabSession.studyLayout,
                         selectedTextVersion: tabSession.selectedTextVersion,
+                        selectedTOCStructure: tabSession.selectedTOCStructure,
                         retainedBook: resolvedBook
                     ))
                 }
@@ -1032,6 +1033,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
 
                 let viewModel = ReaderViewModel(book: book)
                 viewModel.applyTextVersion(.init(selection: staged.selectedTextVersion))
+                viewModel.restoreTOCStructureSelection(staged.selectedTOCStructure)
                 viewModel.recordHistory = false
                 viewModel.needsScrollRestore = true
                 if let pos = staged.scrollPosition { viewModel.readerState.scrollPosition = pos }
@@ -1052,7 +1054,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
                 } else {
                     viewModel.loadInitialContent(initialContentId: nil)
                 }
-                viewModel.loadTOC(book: book)
+                viewModel.loadTOC(book: book, restoring: viewModel.selectedTOCStructure)
 
                 restoredTabs.append(ReaderTab(
                     id: staged.id,
@@ -1160,7 +1162,8 @@ class iOSNavigationManager: BackendSwitchParticipant {
                 nearDistance: vm.nearDistance,
                 highlightTerms: vm.highlightTerms,
                 studyLayout: state.studyLayout,
-                selectedTextVersion: vm.selectedTextVersion
+                selectedTextVersion: vm.selectedTextVersion,
+                selectedTOCStructure: vm.selectedTOCStructure?.normalized(for: tab.book.backendLocator)
             )
         }
     }
@@ -1188,6 +1191,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
 
             let viewModel = ReaderViewModel(book: validBook)
             viewModel.applyTextVersion(.init(selection: tabSession.selectedTextVersion))
+            viewModel.restoreTOCStructureSelection(tabSession.selectedTOCStructure)
             viewModel.recordHistory = false
             viewModel.needsScrollRestore = true
             if let pos = tabSession.scrollPosition {
@@ -1226,7 +1230,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
             } else {
                 viewModel.loadInitialContent(initialContentId: nil)
             }
-            viewModel.loadTOC(book: validBook)
+            viewModel.loadTOC(book: validBook, restoring: viewModel.selectedTOCStructure)
 
             let tab = ReaderTab(
                 id: tabSession.id,

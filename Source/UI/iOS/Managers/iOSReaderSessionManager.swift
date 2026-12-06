@@ -164,7 +164,8 @@ final class iOSReaderSessionManager: @unchecked Sendable {
             nearDistance: legacyState.searchNearDistance,
             highlightTerms: nil,
             studyLayout: legacyState.studyLayout,
-            selectedTextVersion: legacyState.selectedTextVersion
+            selectedTextVersion: legacyState.selectedTextVersion,
+            selectedTOCStructure: legacyState.selectedTOCStructure
         )
 
         return iOSReaderSession(
