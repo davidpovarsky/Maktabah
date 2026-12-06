@@ -1,0 +1,18 @@
+{
+  "exit_code": 0,
+  "finished": "2026-12-06T16:57:07.360395+00:00",
+  "job_key": "c0be4312068d228f223db827",
+  "command": [
+    "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+    "-B",
+    "/Users/m1/builds/otz-reader-study-v40-e4c21e0a/source/Tests/HQ/study-layout/study_text_capabilities_checks.py",
+    "--prepare-only",
+    "--output",
+    "/Users/m1/builds/otz-reader-study-v40-e4c21e0a/capabilities01",
+    "--reused-native",
+    "/Users/m1/builds/otz-reader-study-v40-e4c21e0a/native01"
+  ],
+  "stdout": "{\"status\": \"PREPARED_NOT_EXECUTED\", \"output\": \"/Users/m1/builds/otz-reader-study-v40-e4c21e0a/capabilities01\", \"source\": {\"bytes\": 36265, \"sha256\": \"e2a89bc65899236562cf7c9fea37b4ea0cfcbd05bf25de8cc5254b6846b1bdbd\"}, \"completeRequests\": 2415, \"nativeExecution\": false}\n",
+  "stderr": "",
+  "nativeExecution": false
+}
