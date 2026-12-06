@@ -165,6 +165,7 @@ let package = Package(name: "ReaderAnnotationMenu", platforms: [.macOS(.v15)],
         else:
             swift = shutil.which("swift")
             if not swift: raise RuntimeError("Existing Swift required")
+            report["developer_dir"] = os.environ.get("DEVELOPER_DIR")
             report["swift"] = subprocess.check_output([swift, "--version"], text=True).strip()
             report["sdk"] = subprocess.check_output(["xcrun", "--sdk", "macosx", "--show-sdk-path"], text=True).strip()
             report["component_target"] = "arm64-apple-macos15.0"

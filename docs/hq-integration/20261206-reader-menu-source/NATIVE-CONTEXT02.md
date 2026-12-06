@@ -1,0 +1,5 @@
+# Second native context failure — preserved
+
+The explicit macOS15 context compiled the unchanged complete ActionCore and UIRouting packages. The subsequent headless UIKit port failed because its CGRect convenience initializer requires an explicit CoreGraphics overlay import in this Foundation-only fixture. No product source or runtime assertion executed or changed. Original failure: source8be76fc1ef6b1c32049c17168b4289fd24a937f8, Mac1 leasee40c73d0edf3f5969e490497, owner73416, finished2026-12-06T19:48:00UTC, RESULT SHA256626b382fc73db5c8d7367460b88b499dcfd40db40568e9be4105b167f1993dc7. Complete compile log/source remain in native-attempt02, lease terminal/estimate0/childnull.
+
+Only the explicit headless port gains import CoreGraphics, equivalent to the geometry overlay provided by the original UIKit environment. All forty cases, exact original declarations, product and original dependency manifests stay unchanged. The next admitted execution uses the independently verified installed Xcode27.2 through its child DEVELOPER_DIR only; no global toolchain selection changes, no transfer of original27.0 results to27.2, and no native iOS UI claim.
