@@ -1,0 +1,1988 @@
+{
+  "scope": "Whole original Otzaria VM / Apple Combine pagination source-binding component pair.\n\nOriginal repository, FFI/index, installer, database, app and UI are explicit\ncontrolled ports. Prior engine150 and legacy updater suites are not replayed.\n",
+  "source": "c1f9b4d8a1b9dd408515f594c007a461c9cda6a0",
+  "baseline": "ef56aa2107fa8c240929a89f9aa036d3f4750b14",
+  "status": "PASS",
+  "runs": {
+    "baseline": {
+      "compile": {
+        "exit": 0,
+        "seconds": 8.975484333001077
+      },
+      "binarySHA256": "31c8c3dfab60c4a6599d14e248c6d3fdc80630891a51f6d4d8e41ec35254a667",
+      "runtime": {
+        "exit": 0,
+        "seconds": 0.2696864160243422
+      },
+      "cases": [
+        {
+          "checks": [
+            {
+              "message": "first page is accepted before the continuation",
+              "passed": true
+            },
+            {
+              "message": "actual original ledger records first-page acceptance",
+              "passed": true
+            },
+            {
+              "message": "same-source pages preserve original stable IDs",
+              "passed": true
+            },
+            {
+              "message": "original per-hit metadata stays attached",
+              "passed": true
+            },
+            {
+              "message": "original ledger and consumed cursor advance from the raw page",
+              "passed": true
+            },
+            {
+              "message": "original page header, readiness and continuation remain intact",
+              "passed": true
+            },
+            {
+              "message": "all exact tasks/gates are drained",
+              "passed": true
+            }
+          ],
+          "id": "same_source_continuation",
+          "passed": true
+        },
+        {
+          "checks": [
+            {
+              "message": "first page is accepted before the continuation",
+              "passed": true
+            },
+            {
+              "message": "actual original ledger records first-page acceptance",
+              "passed": true
+            },
+            {
+              "message": "raw consumed count, not displayed rows, selects the next offset",
+              "passed": true
+            },
+            {
+              "message": "deduplication keeps stable rows without rewinding raw consumption",
+              "passed": true
+            },
+            {
+              "message": "terminal original page retains its raw/mapped counts",
+              "passed": true
+            },
+            {
+              "message": "all exact tasks/gates are drained",
+              "passed": true
+            }
+          ],
+          "id": "consumed_offset_survives_dedup",
+          "passed": true
+        },
+        {
+          "checks": [
+            {
+              "message": "first page is accepted before the continuation",
+              "passed": true
+            },
+            {
+              "message": "actual original ledger records first-page acceptance",
+              "passed": true
+            },
+            {
+              "message": "retired source must be rejected before a new repository query",
+              "passed": false
+            },
+            {
+              "message": "fingerprint_replaced_between_pages: old rows are cleared",
+              "passed": false
+            },
+            {
+              "message": "fingerprint_replaced_between_pages: no mixed page or cursor survives",
+              "passed": false
+            },
+            {
+              "message": "fingerprint_replaced_between_pages: original loading flags retire",
+              "passed": false
+            },
+            {
+              "message": "fingerprint_replaced_between_pages: original unavailable readiness is observable",
+              "passed": false
+            },
+            {
+              "message": "fingerprint_replaced_between_pages: mismatch is not an accepted empty page",
+              "passed": false
+            },
+            {
+              "message": "all exact tasks/gates are drained",
+              "passed": true
+            }
+          ],
+          "id": "fingerprint_replaced_between_pages",
+          "passed": false
+        },
+        {
+          "checks": [
+            {
+              "message": "first page is accepted before the continuation",
+              "passed": true
+            },
+            {
+              "message": "actual original ledger records first-page acceptance",
+              "passed": true
+            },
+            {
+              "message": "retired source must be rejected before a new repository query",
+              "passed": false
+            },
+            {
+              "message": "revision_changed_same_bytes: old rows are cleared",
+              "passed": false
+            },
+            {
+              "message": "revision_changed_same_bytes: no mixed page or cursor survives",
+              "passed": false
+            },
+            {
+              "message": "revision_changed_same_bytes: original loading flags retire",
+              "passed": false
+            },
+            {
+              "message": "revision_changed_same_bytes: original unavailable readiness is observable",
+              "passed": false
+            },
+            {
+              "message": "revision_changed_same_bytes: mismatch is not an accepted empty page",
+              "passed": false
+            },
+            {
+              "message": "all exact tasks/gates are drained",
+              "passed": true
+            }
+          ],
+          "id": "revision_changed_same_bytes",
+          "passed": false
+        },
+        {
+          "checks": [
+            {
+              "message": "first page is accepted before the continuation",
+              "passed": true
+            },
+            {
+              "message": "actual original ledger records first-page acceptance",
+              "passed": true
+            },
+            {
+              "message": "ABA has equal final bytes and a different original repository revision",
+              "passed": true
+            },
+            {
+              "message": "retired source must be rejected before a new repository query",
+              "passed": false
+            },
+            {
+              "message": "a_b_a_original_revision: old rows are cleared",
+              "passed": false
+            },
+            {
+              "message": "a_b_a_original_revision: no mixed page or cursor survives",
+              "passed": false
+            },
+            {
+              "message": "a_b_a_original_revision: original loading flags retire",
+              "passed": false
+            },
+            {
+              "message": "a_b_a_original_revision: original unavailable readiness is observable",
+              "passed": false
+            },
+            {
+              "message": "a_b_a_original_revision: mismatch is not an accepted empty page",
+              "passed": false
+            },
+            {
+              "message": "all exact tasks/gates are drained",
+              "passed": true
+            }
+          ],
+          "id": "a_b_a_original_revision",
+          "passed": false
+        },
+        {
+          "checks": [
+            {
+              "message": "first page is accepted before the continuation",
+              "passed": true
+            },
+            {
+              "message": "actual original ledger records first-page acceptance",
+              "passed": true
+            },
+            {
+              "message": "retired source must be rejected before a new repository query",
+              "passed": false
+            },
+            {
+              "message": "unavailable_witness_before_page: old rows are cleared",
+              "passed": true
+            },
+            {
+              "message": "unavailable_witness_before_page: no mixed page or cursor survives",
+              "passed": true
+            },
+            {
+              "message": "unavailable_witness_before_page: original loading flags retire",
+              "passed": true
+            },
+            {
+              "message": "unavailable_witness_before_page: original unavailable readiness is observable",
+              "passed": true
+            },
+            {
+              "message": "unavailable_witness_before_page: mismatch is not an accepted empty page",
+              "passed": true
+            },
+            {
+              "message": "all exact tasks/gates are drained",
+              "passed": true
+            }
+          ],
+          "id": "unavailable_witness_before_page",
+          "passed": false
+        },
+        {
+          "checks": [
+            {
+              "message": "first page is accepted before the continuation",
+              "passed": true
+            },
+            {
+              "message": "actual original ledger records first-page acceptance",
+              "passed": true
+            },
+            {
+              "message": "second page accepted against the same first source",
+              "passed": true
+            },
+            {
+              "message": "a later page never refreshes the original accepted source pin",
+              "passed": false
+            },
+            {
+              "message": "third_page_keeps_initial_source: old rows are cleared",
+              "passed": false
+            },
+            {
+              "message": "third_page_keeps_initial_source: no mixed page or cursor survives",
+              "passed": false
+            },
+            {
+              "message": "third_page_keeps_initial_source: original loading flags retire",
+              "passed": false
+            },
+            {
+              "message": "third_page_keeps_initial_source: original unavailable readiness is observable",
+              "passed": false
+            },
+            {
+              "message": "third_page_keeps_initial_source: mismatch is not an accepted empty page",
+              "passed": false
+            },
+            {
+              "message": "all exact tasks/gates are drained",
+              "passed": true
+            }
+          ],
+          "id": "third_page_keeps_initial_source",
+          "passed": false
+        },
+        {
+          "checks": [
+            {
+              "message": "first page is accepted before the continuation",
+              "passed": true
+            },
+            {
+              "message": "actual original ledger records first-page acceptance",
+              "passed": true
+            },
+            {
+              "message": "original same-source error retains accepted rows",
+              "passed": true
+            },
+            {
+              "message": "failed page preserves original consumed offset and retry availability",
+              "passed": true
+            },
+            {
+              "message": "original ledger records the failed attempt",
+              "passed": true
+            },
+            {
+              "message": "retry clears original visible page error immediately",
+              "passed": true
+            },
+            {
+              "message": "same-source retry uses the exact original consumed offset",
+              "passed": true
+            },
+            {
+              "message": "same-source retry still publishes its original page",
+              "passed": true
+            },
+            {
+              "message": "all exact tasks/gates are drained",
+              "passed": true
+            }
+          ],
+          "id": "same_source_failure_then_retry",
+          "passed": true
+        },
+        {
+          "checks": [
+            {
+              "message": "first page is accepted before the continuation",
+              "passed": true
+            },
+            {
+              "message": "actual original ledger records first-page acceptance",
+              "passed": true
+            },
+            {
+              "message": "original same-source error retains accepted rows",
+              "passed": true
+            },
+            {
+              "message": "failed page preserves original consumed offset and retry availability",
+              "passed": true
+            },
+            {
+              "message": "original ledger records the failed attempt",
+              "passed": true
+            },
+            {
+              "message": "retry never rebinds a source after an unsuccessful page",
+              "passed": false
+            },
+            {
+              "message": "failure_then_source_replaced: old rows are cleared",
+              "passed": false
+            },
+            {
+              "message": "failure_then_source_replaced: no mixed page or cursor survives",
+              "passed": false
+            },
+            {
+              "message": "failure_then_source_replaced: original loading flags retire",
+              "passed": false
+            },
+            {
+              "message": "failure_then_source_replaced: original unavailable readiness is observable",
+              "passed": false
+            },
+            {
+              "message": "failure_then_source_replaced: mismatch is not an accepted empty page",
+              "passed": false
+            },
+            {
+              "message": "all exact tasks/gates are drained",
+              "passed": true
+            }
+          ],
+          "id": "failure_then_source_replaced",
+          "passed": false
+        },
+        {
+          "checks": [
+            {
+              "message": "first page is accepted before the continuation",
+              "passed": true
+            },
+            {
+              "message": "actual original ledger records first-page acceptance",
+              "passed": true
+            },
+            {
+              "message": "original same-source error retains accepted rows",
+              "passed": true
+            },
+            {
+              "message": "failed page preserves original consumed offset and retry availability",
+              "passed": true
+            },
+            {
+              "message": "original ledger records the failed attempt",
+              "passed": true
+            },
+            {
+              "message": "retry never rebinds a source after an unsuccessful page",
+              "passed": false
+            },
+            {
+              "message": "failure_then_aba: old rows are cleared",
+              "passed": false
+            },
+            {
+              "message": "failure_then_aba: no mixed page or cursor survives",
+              "passed": false
+            },
+            {
+              "message": "failure_then_aba: original loading flags retire",
+              "passed": false
+            },
+            {
+              "message": "failure_then_aba: original unavailable readiness is observable",
+              "passed": false
+            },
+            {
+              "message": "failure_then_aba: mismatch is not an accepted empty page",
+              "passed": false
+            },
+            {
+              "message": "all exact tasks/gates are drained",
+              "passed": true
+            }
+          ],
+          "id": "failure_then_aba",
+          "passed": false
+        },
+        {
+          "checks": [
+            {
+              "message": "first page is accepted before the continuation",
+              "passed": true
+            },
+            {
+              "message": "actual original ledger records first-page acceptance",
+              "passed": true
+            },
+            {
+              "message": "the controlled query actually began before replacement",
+              "passed": true
+            },
+            {
+              "message": "replacement_during_query: old rows are cleared",
+              "passed": true
+            },
+            {
+              "message": "replacement_during_query: no mixed page or cursor survives",
+              "passed": true
+            },
+            {
+              "message": "replacement_during_query: original loading flags retire",
+              "passed": true
+            },
+            {
+              "message": "replacement_during_query: original unavailable readiness is observable",
+              "passed": true
+            },
+            {
+              "message": "replacement_during_query: mismatch is not an accepted empty page",
+              "passed": true
+            },
+            {
+              "message": "all exact tasks/gates are drained",
+              "passed": true
+            }
+          ],
+          "id": "replacement_during_query",
+          "passed": true
+        },
+        {
+          "checks": [
+            {
+              "message": "first page is accepted before the continuation",
+              "passed": true
+            },
+            {
+              "message": "actual original ledger records first-page acceptance",
+              "passed": true
+            },
+            {
+              "message": "the controlled query actually began before replacement",
+              "passed": true
+            },
+            {
+              "message": "revision_during_query: old rows are cleared",
+              "passed": true
+            },
+            {
+              "message": "revision_during_query: no mixed page or cursor survives",
+              "passed": true
+            },
+            {
+              "message": "revision_during_query: original loading flags retire",
+              "passed": true
+            },
+            {
+              "message": "revision_during_query: original unavailable readiness is observable",
+              "passed": true
+            },
+            {
+              "message": "revision_during_query: mismatch is not an accepted empty page",
+              "passed": true
+            },
+            {
+              "message": "all exact tasks/gates are drained",
+              "passed": true
+            }
+          ],
+          "id": "revision_during_query",
+          "passed": true
+        },
+        {
+          "checks": [
+            {
+              "message": "first page is accepted before the continuation",
+              "passed": true
+            },
+            {
+              "message": "actual original ledger records first-page acceptance",
+              "passed": true
+            },
+            {
+              "message": "replacement_during_mapping: old rows are cleared",
+              "passed": true
+            },
+            {
+              "message": "replacement_during_mapping: no mixed page or cursor survives",
+              "passed": true
+            },
+            {
+              "message": "replacement_during_mapping: original loading flags retire",
+              "passed": true
+            },
+            {
+              "message": "replacement_during_mapping: original unavailable readiness is observable",
+              "passed": true
+            },
+            {
+              "message": "replacement_during_mapping: mismatch is not an accepted empty page",
+              "passed": true
+            },
+            {
+              "message": "all exact tasks/gates are drained",
+              "passed": true
+            }
+          ],
+          "id": "replacement_during_mapping",
+          "passed": true
+        },
+        {
+          "checks": [
+            {
+              "message": "first page is accepted before the continuation",
+              "passed": true
+            },
+            {
+              "message": "actual original ledger records first-page acceptance",
+              "passed": true
+            },
+            {
+              "message": "source changed after the captured admission read, so final publication must reject",
+              "passed": true
+            },
+            {
+              "message": "source_changes_after_witness_read: old rows are cleared",
+              "passed": true
+            },
+            {
+              "message": "source_changes_after_witness_read: no mixed page or cursor survives",
+              "passed": true
+            },
+            {
+              "message": "source_changes_after_witness_read: original loading flags retire",
+              "passed": true
+            },
+            {
+              "message": "source_changes_after_witness_read: original unavailable readiness is observable",
+              "passed": true
+            },
+            {
+              "message": "source_changes_after_witness_read: mismatch is not an accepted empty page",
+              "passed": true
+            },
+            {
+              "message": "all exact tasks/gates are drained",
+              "passed": true
+            }
+          ],
+          "id": "source_changes_after_witness_read",
+          "passed": true
+        },
+        {
+          "checks": [
+            {
+              "message": "first page is accepted before the continuation",
+              "passed": true
+            },
+            {
+              "message": "actual original ledger records first-page acceptance",
+              "passed": true
+            },
+            {
+              "message": "cancelled old success cannot clear a newer accepted source",
+              "passed": true
+            },
+            {
+              "message": "replacement search owns its own accepted source and continuation cursor",
+              "passed": true
+            },
+            {
+              "message": "all exact tasks/gates are drained",
+              "passed": true
+            }
+          ],
+          "id": "old_page_cannot_clear_replacement_search",
+          "passed": true
+        },
+        {
+          "checks": [
+            {
+              "message": "first page is accepted before the continuation",
+              "passed": true
+            },
+            {
+              "message": "actual original ledger records first-page acceptance",
+              "passed": true
+            },
+            {
+              "message": "old pre-query rejection does not clear a newer generation",
+              "passed": true
+            },
+            {
+              "message": "newer search retains its actual visible state",
+              "passed": true
+            },
+            {
+              "message": "all exact tasks/gates are drained",
+              "passed": true
+            }
+          ],
+          "id": "old_rejection_cannot_clear_new_search",
+          "passed": true
+        },
+        {
+          "checks": [
+            {
+              "message": "first page is accepted before the continuation",
+              "passed": true
+            },
+            {
+              "message": "actual original ledger records first-page acceptance",
+              "passed": true
+            },
+            {
+              "message": "explicit new search can establish a new first-page source",
+              "passed": true
+            },
+            {
+              "message": "a new source starts at zero and owns its own offset",
+              "passed": true
+            },
+            {
+              "message": "all exact tasks/gates are drained",
+              "passed": true
+            }
+          ],
+          "id": "new_search_rebinds_new_source",
+          "passed": true
+        },
+        {
+          "checks": [
+            {
+              "message": "first page is accepted before the continuation",
+              "passed": true
+            },
+            {
+              "message": "actual original ledger records first-page acceptance",
+              "passed": true
+            },
+            {
+              "message": "clear permits no continuation of the retired source",
+              "passed": true
+            },
+            {
+              "message": "new accepted page after clear replaces the old source pin",
+              "passed": true
+            },
+            {
+              "message": "all exact tasks/gates are drained",
+              "passed": true
+            }
+          ],
+          "id": "clear_removes_previous_source_pin",
+          "passed": true
+        },
+        {
+          "checks": [
+            {
+              "message": "original conversion-count failure prevents first-page acceptance",
+              "passed": true
+            },
+            {
+              "message": "failed first-page storage grants no continuation",
+              "passed": true
+            },
+            {
+              "message": "only a later successful first-page store binds the next source",
+              "passed": true
+            },
+            {
+              "message": "all exact tasks/gates are drained",
+              "passed": true
+            }
+          ],
+          "id": "first_page_conversion_failure_never_binds",
+          "passed": true
+        },
+        {
+          "checks": [
+            {
+              "message": "first_page_unavailable_source_never_binds: old rows are cleared",
+              "passed": true
+            },
+            {
+              "message": "first_page_unavailable_source_never_binds: no mixed page or cursor survives",
+              "passed": true
+            },
+            {
+              "message": "first_page_unavailable_source_never_binds: original loading flags retire",
+              "passed": true
+            },
+            {
+              "message": "first_page_unavailable_source_never_binds: original unavailable readiness is observable",
+              "passed": true
+            },
+            {
+              "message": "first_page_unavailable_source_never_binds: mismatch is not an accepted empty page",
+              "passed": true
+            },
+            {
+              "message": "nil original fingerprint never grants pagination",
+              "passed": true
+            },
+            {
+              "message": "all exact tasks/gates are drained",
+              "passed": true
+            }
+          ],
+          "id": "first_page_unavailable_source_never_binds",
+          "passed": true
+        },
+        {
+          "checks": [
+            {
+              "message": "first_page_replaced_before_acceptance: old rows are cleared",
+              "passed": true
+            },
+            {
+              "message": "first_page_replaced_before_acceptance: no mixed page or cursor survives",
+              "passed": true
+            },
+            {
+              "message": "first_page_replaced_before_acceptance: original loading flags retire",
+              "passed": true
+            },
+            {
+              "message": "first_page_replaced_before_acceptance: original unavailable readiness is observable",
+              "passed": true
+            },
+            {
+              "message": "first_page_replaced_before_acceptance: mismatch is not an accepted empty page",
+              "passed": true
+            },
+            {
+              "message": "rejected first page cannot authorize continuation",
+              "passed": true
+            },
+            {
+              "message": "all exact tasks/gates are drained",
+              "passed": true
+            }
+          ],
+          "id": "first_page_replaced_before_acceptance",
+          "passed": true
+        },
+        {
+          "checks": [
+            {
+              "message": "first page is accepted before the continuation",
+              "passed": true
+            },
+            {
+              "message": "actual original ledger records first-page acceptance",
+              "passed": true
+            },
+            {
+              "message": "path: old rows are cleared",
+              "passed": true
+            },
+            {
+              "message": "path: no mixed page or cursor survives",
+              "passed": true
+            },
+            {
+              "message": "path: original loading flags retire",
+              "passed": true
+            },
+            {
+              "message": "path: original unavailable readiness is observable",
+              "passed": true
+            },
+            {
+              "message": "path: mismatch is not an accepted empty page",
+              "passed": true
+            },
+            {
+              "message": "first page is accepted before the continuation",
+              "passed": true
+            },
+            {
+              "message": "actual original ledger records first-page acceptance",
+              "passed": true
+            },
+            {
+              "message": "profile: old rows are cleared",
+              "passed": true
+            },
+            {
+              "message": "profile: no mixed page or cursor survives",
+              "passed": true
+            },
+            {
+              "message": "profile: original loading flags retire",
+              "passed": true
+            },
+            {
+              "message": "profile: original unavailable readiness is observable",
+              "passed": true
+            },
+            {
+              "message": "profile: mismatch is not an accepted empty page",
+              "passed": true
+            },
+            {
+              "message": "first page is accepted before the continuation",
+              "passed": true
+            },
+            {
+              "message": "actual original ledger records first-page acceptance",
+              "passed": true
+            },
+            {
+              "message": "backend: old rows are cleared",
+              "passed": true
+            },
+            {
+              "message": "backend: no mixed page or cursor survives",
+              "passed": true
+            },
+            {
+              "message": "backend: original loading flags retire",
+              "passed": true
+            },
+            {
+              "message": "backend: original unavailable readiness is observable",
+              "passed": true
+            },
+            {
+              "message": "backend: mismatch is not an accepted empty page",
+              "passed": true
+            },
+            {
+              "message": "all exact tasks/gates are drained",
+              "passed": true
+            }
+          ],
+          "id": "selection_and_backend_revoke_pending_page",
+          "passed": true
+        },
+        {
+          "checks": [
+            {
+              "message": "first page is accepted before the continuation",
+              "passed": true
+            },
+            {
+              "message": "actual original ledger records first-page acceptance",
+              "passed": true
+            },
+            {
+              "message": "actual original refresh path invalidates the repository revision without changing final bytes",
+              "passed": true
+            },
+            {
+              "message": "a readiness refresh cannot silently rebind a continuation",
+              "passed": false
+            },
+            {
+              "message": "readiness_refresh_retires_continuation: old rows are cleared",
+              "passed": false
+            },
+            {
+              "message": "readiness_refresh_retires_continuation: no mixed page or cursor survives",
+              "passed": false
+            },
+            {
+              "message": "readiness_refresh_retires_continuation: original loading flags retire",
+              "passed": false
+            },
+            {
+              "message": "readiness_refresh_retires_continuation: original unavailable readiness is observable",
+              "passed": false
+            },
+            {
+              "message": "readiness_refresh_retires_continuation: mismatch is not an accepted empty page",
+              "passed": false
+            },
+            {
+              "message": "all exact tasks/gates are drained",
+              "passed": true
+            }
+          ],
+          "id": "readiness_refresh_retires_continuation",
+          "passed": false
+        },
+        {
+          "checks": [
+            {
+              "message": "continuation retains the original submitted query and book scope",
+              "passed": true
+            },
+            {
+              "message": "original Hebrew options survive source binding",
+              "passed": true
+            },
+            {
+              "message": "configuration ledger bytes remain original while only the consumed offset advances",
+              "passed": true
+            },
+            {
+              "message": "all exact tasks/gates are drained",
+              "passed": true
+            }
+          ],
+          "id": "original_query_configuration_is_retained",
+          "passed": true
+        }
+      ],
+      "passed": 16,
+      "failed": 8,
+      "assertions": 202,
+      "matchesFixedOracle": true
+    },
+    "candidate": {
+      "compile": {
+        "exit": 0,
+        "seconds": 5.368545292178169
+      },
+      "binarySHA256": "f7cd63938fee1b6593fa15c898a14417fab156959e0b4549866ccb357be8b64c",
+      "runtime": {
+        "exit": 0,
+        "seconds": 0.20474558300338686
+      },
+      "cases": [
+        {
+          "checks": [
+            {
+              "message": "first page is accepted before the continuation",
+              "passed": true
+            },
+            {
+              "message": "actual original ledger records first-page acceptance",
+              "passed": true
+            },
+            {
+              "message": "same-source pages preserve original stable IDs",
+              "passed": true
+            },
+            {
+              "message": "original per-hit metadata stays attached",
+              "passed": true
+            },
+            {
+              "message": "original ledger and consumed cursor advance from the raw page",
+              "passed": true
+            },
+            {
+              "message": "original page header, readiness and continuation remain intact",
+              "passed": true
+            },
+            {
+              "message": "all exact tasks/gates are drained",
+              "passed": true
+            }
+          ],
+          "id": "same_source_continuation",
+          "passed": true
+        },
+        {
+          "checks": [
+            {
+              "message": "first page is accepted before the continuation",
+              "passed": true
+            },
+            {
+              "message": "actual original ledger records first-page acceptance",
+              "passed": true
+            },
+            {
+              "message": "raw consumed count, not displayed rows, selects the next offset",
+              "passed": true
+            },
+            {
+              "message": "deduplication keeps stable rows without rewinding raw consumption",
+              "passed": true
+            },
+            {
+              "message": "terminal original page retains its raw/mapped counts",
+              "passed": true
+            },
+            {
+              "message": "all exact tasks/gates are drained",
+              "passed": true
+            }
+          ],
+          "id": "consumed_offset_survives_dedup",
+          "passed": true
+        },
+        {
+          "checks": [
+            {
+              "message": "first page is accepted before the continuation",
+              "passed": true
+            },
+            {
+              "message": "actual original ledger records first-page acceptance",
+              "passed": true
+            },
+            {
+              "message": "retired source must be rejected before a new repository query",
+              "passed": true
+            },
+            {
+              "message": "fingerprint_replaced_between_pages: old rows are cleared",
+              "passed": true
+            },
+            {
+              "message": "fingerprint_replaced_between_pages: no mixed page or cursor survives",
+              "passed": true
+            },
+            {
+              "message": "fingerprint_replaced_between_pages: original loading flags retire",
+              "passed": true
+            },
+            {
+              "message": "fingerprint_replaced_between_pages: original unavailable readiness is observable",
+              "passed": true
+            },
+            {
+              "message": "fingerprint_replaced_between_pages: mismatch is not an accepted empty page",
+              "passed": true
+            },
+            {
+              "message": "all exact tasks/gates are drained",
+              "passed": true
+            }
+          ],
+          "id": "fingerprint_replaced_between_pages",
+          "passed": true
+        },
+        {
+          "checks": [
+            {
+              "message": "first page is accepted before the continuation",
+              "passed": true
+            },
+            {
+              "message": "actual original ledger records first-page acceptance",
+              "passed": true
+            },
+            {
+              "message": "retired source must be rejected before a new repository query",
+              "passed": true
+            },
+            {
+              "message": "revision_changed_same_bytes: old rows are cleared",
+              "passed": true
+            },
+            {
+              "message": "revision_changed_same_bytes: no mixed page or cursor survives",
+              "passed": true
+            },
+            {
+              "message": "revision_changed_same_bytes: original loading flags retire",
+              "passed": true
+            },
+            {
+              "message": "revision_changed_same_bytes: original unavailable readiness is observable",
+              "passed": true
+            },
+            {
+              "message": "revision_changed_same_bytes: mismatch is not an accepted empty page",
+              "passed": true
+            },
+            {
+              "message": "all exact tasks/gates are drained",
+              "passed": true
+            }
+          ],
+          "id": "revision_changed_same_bytes",
+          "passed": true
+        },
+        {
+          "checks": [
+            {
+              "message": "first page is accepted before the continuation",
+              "passed": true
+            },
+            {
+              "message": "actual original ledger records first-page acceptance",
+              "passed": true
+            },
+            {
+              "message": "ABA has equal final bytes and a different original repository revision",
+              "passed": true
+            },
+            {
+              "message": "retired source must be rejected before a new repository query",
+              "passed": true
+            },
+            {
+              "message": "a_b_a_original_revision: old rows are cleared",
+              "passed": true
+            },
+            {
+              "message": "a_b_a_original_revision: no mixed page or cursor survives",
+              "passed": true
+            },
+            {
+              "message": "a_b_a_original_revision: original loading flags retire",
+              "passed": true
+            },
+            {
+              "message": "a_b_a_original_revision: original unavailable readiness is observable",
+              "passed": true
+            },
+            {
+              "message": "a_b_a_original_revision: mismatch is not an accepted empty page",
+              "passed": true
+            },
+            {
+              "message": "all exact tasks/gates are drained",
+              "passed": true
+            }
+          ],
+          "id": "a_b_a_original_revision",
+          "passed": true
+        },
+        {
+          "checks": [
+            {
+              "message": "first page is accepted before the continuation",
+              "passed": true
+            },
+            {
+              "message": "actual original ledger records first-page acceptance",
+              "passed": true
+            },
+            {
+              "message": "retired source must be rejected before a new repository query",
+              "passed": true
+            },
+            {
+              "message": "unavailable_witness_before_page: old rows are cleared",
+              "passed": true
+            },
+            {
+              "message": "unavailable_witness_before_page: no mixed page or cursor survives",
+              "passed": true
+            },
+            {
+              "message": "unavailable_witness_before_page: original loading flags retire",
+              "passed": true
+            },
+            {
+              "message": "unavailable_witness_before_page: original unavailable readiness is observable",
+              "passed": true
+            },
+            {
+              "message": "unavailable_witness_before_page: mismatch is not an accepted empty page",
+              "passed": true
+            },
+            {
+              "message": "all exact tasks/gates are drained",
+              "passed": true
+            }
+          ],
+          "id": "unavailable_witness_before_page",
+          "passed": true
+        },
+        {
+          "checks": [
+            {
+              "message": "first page is accepted before the continuation",
+              "passed": true
+            },
+            {
+              "message": "actual original ledger records first-page acceptance",
+              "passed": true
+            },
+            {
+              "message": "second page accepted against the same first source",
+              "passed": true
+            },
+            {
+              "message": "a later page never refreshes the original accepted source pin",
+              "passed": true
+            },
+            {
+              "message": "third_page_keeps_initial_source: old rows are cleared",
+              "passed": true
+            },
+            {
+              "message": "third_page_keeps_initial_source: no mixed page or cursor survives",
+              "passed": true
+            },
+            {
+              "message": "third_page_keeps_initial_source: original loading flags retire",
+              "passed": true
+            },
+            {
+              "message": "third_page_keeps_initial_source: original unavailable readiness is observable",
+              "passed": true
+            },
+            {
+              "message": "third_page_keeps_initial_source: mismatch is not an accepted empty page",
+              "passed": true
+            },
+            {
+              "message": "all exact tasks/gates are drained",
+              "passed": true
+            }
+          ],
+          "id": "third_page_keeps_initial_source",
+          "passed": true
+        },
+        {
+          "checks": [
+            {
+              "message": "first page is accepted before the continuation",
+              "passed": true
+            },
+            {
+              "message": "actual original ledger records first-page acceptance",
+              "passed": true
+            },
+            {
+              "message": "original same-source error retains accepted rows",
+              "passed": true
+            },
+            {
+              "message": "failed page preserves original consumed offset and retry availability",
+              "passed": true
+            },
+            {
+              "message": "original ledger records the failed attempt",
+              "passed": true
+            },
+            {
+              "message": "retry clears original visible page error immediately",
+              "passed": true
+            },
+            {
+              "message": "same-source retry uses the exact original consumed offset",
+              "passed": true
+            },
+            {
+              "message": "same-source retry still publishes its original page",
+              "passed": true
+            },
+            {
+              "message": "all exact tasks/gates are drained",
+              "passed": true
+            }
+          ],
+          "id": "same_source_failure_then_retry",
+          "passed": true
+        },
+        {
+          "checks": [
+            {
+              "message": "first page is accepted before the continuation",
+              "passed": true
+            },
+            {
+              "message": "actual original ledger records first-page acceptance",
+              "passed": true
+            },
+            {
+              "message": "original same-source error retains accepted rows",
+              "passed": true
+            },
+            {
+              "message": "failed page preserves original consumed offset and retry availability",
+              "passed": true
+            },
+            {
+              "message": "original ledger records the failed attempt",
+              "passed": true
+            },
+            {
+              "message": "retry never rebinds a source after an unsuccessful page",
+              "passed": true
+            },
+            {
+              "message": "failure_then_source_replaced: old rows are cleared",
+              "passed": true
+            },
+            {
+              "message": "failure_then_source_replaced: no mixed page or cursor survives",
+              "passed": true
+            },
+            {
+              "message": "failure_then_source_replaced: original loading flags retire",
+              "passed": true
+            },
+            {
+              "message": "failure_then_source_replaced: original unavailable readiness is observable",
+              "passed": true
+            },
+            {
+              "message": "failure_then_source_replaced: mismatch is not an accepted empty page",
+              "passed": true
+            },
+            {
+              "message": "all exact tasks/gates are drained",
+              "passed": true
+            }
+          ],
+          "id": "failure_then_source_replaced",
+          "passed": true
+        },
+        {
+          "checks": [
+            {
+              "message": "first page is accepted before the continuation",
+              "passed": true
+            },
+            {
+              "message": "actual original ledger records first-page acceptance",
+              "passed": true
+            },
+            {
+              "message": "original same-source error retains accepted rows",
+              "passed": true
+            },
+            {
+              "message": "failed page preserves original consumed offset and retry availability",
+              "passed": true
+            },
+            {
+              "message": "original ledger records the failed attempt",
+              "passed": true
+            },
+            {
+              "message": "retry never rebinds a source after an unsuccessful page",
+              "passed": true
+            },
+            {
+              "message": "failure_then_aba: old rows are cleared",
+              "passed": true
+            },
+            {
+              "message": "failure_then_aba: no mixed page or cursor survives",
+              "passed": true
+            },
+            {
+              "message": "failure_then_aba: original loading flags retire",
+              "passed": true
+            },
+            {
+              "message": "failure_then_aba: original unavailable readiness is observable",
+              "passed": true
+            },
+            {
+              "message": "failure_then_aba: mismatch is not an accepted empty page",
+              "passed": true
+            },
+            {
+              "message": "all exact tasks/gates are drained",
+              "passed": true
+            }
+          ],
+          "id": "failure_then_aba",
+          "passed": true
+        },
+        {
+          "checks": [
+            {
+              "message": "first page is accepted before the continuation",
+              "passed": true
+            },
+            {
+              "message": "actual original ledger records first-page acceptance",
+              "passed": true
+            },
+            {
+              "message": "the controlled query actually began before replacement",
+              "passed": true
+            },
+            {
+              "message": "replacement_during_query: old rows are cleared",
+              "passed": true
+            },
+            {
+              "message": "replacement_during_query: no mixed page or cursor survives",
+              "passed": true
+            },
+            {
+              "message": "replacement_during_query: original loading flags retire",
+              "passed": true
+            },
+            {
+              "message": "replacement_during_query: original unavailable readiness is observable",
+              "passed": true
+            },
+            {
+              "message": "replacement_during_query: mismatch is not an accepted empty page",
+              "passed": true
+            },
+            {
+              "message": "all exact tasks/gates are drained",
+              "passed": true
+            }
+          ],
+          "id": "replacement_during_query",
+          "passed": true
+        },
+        {
+          "checks": [
+            {
+              "message": "first page is accepted before the continuation",
+              "passed": true
+            },
+            {
+              "message": "actual original ledger records first-page acceptance",
+              "passed": true
+            },
+            {
+              "message": "the controlled query actually began before replacement",
+              "passed": true
+            },
+            {
+              "message": "revision_during_query: old rows are cleared",
+              "passed": true
+            },
+            {
+              "message": "revision_during_query: no mixed page or cursor survives",
+              "passed": true
+            },
+            {
+              "message": "revision_during_query: original loading flags retire",
+              "passed": true
+            },
+            {
+              "message": "revision_during_query: original unavailable readiness is observable",
+              "passed": true
+            },
+            {
+              "message": "revision_during_query: mismatch is not an accepted empty page",
+              "passed": true
+            },
+            {
+              "message": "all exact tasks/gates are drained",
+              "passed": true
+            }
+          ],
+          "id": "revision_during_query",
+          "passed": true
+        },
+        {
+          "checks": [
+            {
+              "message": "first page is accepted before the continuation",
+              "passed": true
+            },
+            {
+              "message": "actual original ledger records first-page acceptance",
+              "passed": true
+            },
+            {
+              "message": "replacement_during_mapping: old rows are cleared",
+              "passed": true
+            },
+            {
+              "message": "replacement_during_mapping: no mixed page or cursor survives",
+              "passed": true
+            },
+            {
+              "message": "replacement_during_mapping: original loading flags retire",
+              "passed": true
+            },
+            {
+              "message": "replacement_during_mapping: original unavailable readiness is observable",
+              "passed": true
+            },
+            {
+              "message": "replacement_during_mapping: mismatch is not an accepted empty page",
+              "passed": true
+            },
+            {
+              "message": "all exact tasks/gates are drained",
+              "passed": true
+            }
+          ],
+          "id": "replacement_during_mapping",
+          "passed": true
+        },
+        {
+          "checks": [
+            {
+              "message": "first page is accepted before the continuation",
+              "passed": true
+            },
+            {
+              "message": "actual original ledger records first-page acceptance",
+              "passed": true
+            },
+            {
+              "message": "source changed after the captured admission read, so final publication must reject",
+              "passed": true
+            },
+            {
+              "message": "source_changes_after_witness_read: old rows are cleared",
+              "passed": true
+            },
+            {
+              "message": "source_changes_after_witness_read: no mixed page or cursor survives",
+              "passed": true
+            },
+            {
+              "message": "source_changes_after_witness_read: original loading flags retire",
+              "passed": true
+            },
+            {
+              "message": "source_changes_after_witness_read: original unavailable readiness is observable",
+              "passed": true
+            },
+            {
+              "message": "source_changes_after_witness_read: mismatch is not an accepted empty page",
+              "passed": true
+            },
+            {
+              "message": "all exact tasks/gates are drained",
+              "passed": true
+            }
+          ],
+          "id": "source_changes_after_witness_read",
+          "passed": true
+        },
+        {
+          "checks": [
+            {
+              "message": "first page is accepted before the continuation",
+              "passed": true
+            },
+            {
+              "message": "actual original ledger records first-page acceptance",
+              "passed": true
+            },
+            {
+              "message": "cancelled old success cannot clear a newer accepted source",
+              "passed": true
+            },
+            {
+              "message": "replacement search owns its own accepted source and continuation cursor",
+              "passed": true
+            },
+            {
+              "message": "all exact tasks/gates are drained",
+              "passed": true
+            }
+          ],
+          "id": "old_page_cannot_clear_replacement_search",
+          "passed": true
+        },
+        {
+          "checks": [
+            {
+              "message": "first page is accepted before the continuation",
+              "passed": true
+            },
+            {
+              "message": "actual original ledger records first-page acceptance",
+              "passed": true
+            },
+            {
+              "message": "old pre-query rejection does not clear a newer generation",
+              "passed": true
+            },
+            {
+              "message": "newer search retains its actual visible state",
+              "passed": true
+            },
+            {
+              "message": "all exact tasks/gates are drained",
+              "passed": true
+            }
+          ],
+          "id": "old_rejection_cannot_clear_new_search",
+          "passed": true
+        },
+        {
+          "checks": [
+            {
+              "message": "first page is accepted before the continuation",
+              "passed": true
+            },
+            {
+              "message": "actual original ledger records first-page acceptance",
+              "passed": true
+            },
+            {
+              "message": "explicit new search can establish a new first-page source",
+              "passed": true
+            },
+            {
+              "message": "a new source starts at zero and owns its own offset",
+              "passed": true
+            },
+            {
+              "message": "all exact tasks/gates are drained",
+              "passed": true
+            }
+          ],
+          "id": "new_search_rebinds_new_source",
+          "passed": true
+        },
+        {
+          "checks": [
+            {
+              "message": "first page is accepted before the continuation",
+              "passed": true
+            },
+            {
+              "message": "actual original ledger records first-page acceptance",
+              "passed": true
+            },
+            {
+              "message": "clear permits no continuation of the retired source",
+              "passed": true
+            },
+            {
+              "message": "new accepted page after clear replaces the old source pin",
+              "passed": true
+            },
+            {
+              "message": "all exact tasks/gates are drained",
+              "passed": true
+            }
+          ],
+          "id": "clear_removes_previous_source_pin",
+          "passed": true
+        },
+        {
+          "checks": [
+            {
+              "message": "original conversion-count failure prevents first-page acceptance",
+              "passed": true
+            },
+            {
+              "message": "failed first-page storage grants no continuation",
+              "passed": true
+            },
+            {
+              "message": "only a later successful first-page store binds the next source",
+              "passed": true
+            },
+            {
+              "message": "all exact tasks/gates are drained",
+              "passed": true
+            }
+          ],
+          "id": "first_page_conversion_failure_never_binds",
+          "passed": true
+        },
+        {
+          "checks": [
+            {
+              "message": "first_page_unavailable_source_never_binds: old rows are cleared",
+              "passed": true
+            },
+            {
+              "message": "first_page_unavailable_source_never_binds: no mixed page or cursor survives",
+              "passed": true
+            },
+            {
+              "message": "first_page_unavailable_source_never_binds: original loading flags retire",
+              "passed": true
+            },
+            {
+              "message": "first_page_unavailable_source_never_binds: original unavailable readiness is observable",
+              "passed": true
+            },
+            {
+              "message": "first_page_unavailable_source_never_binds: mismatch is not an accepted empty page",
+              "passed": true
+            },
+            {
+              "message": "nil original fingerprint never grants pagination",
+              "passed": true
+            },
+            {
+              "message": "all exact tasks/gates are drained",
+              "passed": true
+            }
+          ],
+          "id": "first_page_unavailable_source_never_binds",
+          "passed": true
+        },
+        {
+          "checks": [
+            {
+              "message": "first_page_replaced_before_acceptance: old rows are cleared",
+              "passed": true
+            },
+            {
+              "message": "first_page_replaced_before_acceptance: no mixed page or cursor survives",
+              "passed": true
+            },
+            {
+              "message": "first_page_replaced_before_acceptance: original loading flags retire",
+              "passed": true
+            },
+            {
+              "message": "first_page_replaced_before_acceptance: original unavailable readiness is observable",
+              "passed": true
+            },
+            {
+              "message": "first_page_replaced_before_acceptance: mismatch is not an accepted empty page",
+              "passed": true
+            },
+            {
+              "message": "rejected first page cannot authorize continuation",
+              "passed": true
+            },
+            {
+              "message": "all exact tasks/gates are drained",
+              "passed": true
+            }
+          ],
+          "id": "first_page_replaced_before_acceptance",
+          "passed": true
+        },
+        {
+          "checks": [
+            {
+              "message": "first page is accepted before the continuation",
+              "passed": true
+            },
+            {
+              "message": "actual original ledger records first-page acceptance",
+              "passed": true
+            },
+            {
+              "message": "path: old rows are cleared",
+              "passed": true
+            },
+            {
+              "message": "path: no mixed page or cursor survives",
+              "passed": true
+            },
+            {
+              "message": "path: original loading flags retire",
+              "passed": true
+            },
+            {
+              "message": "path: original unavailable readiness is observable",
+              "passed": true
+            },
+            {
+              "message": "path: mismatch is not an accepted empty page",
+              "passed": true
+            },
+            {
+              "message": "first page is accepted before the continuation",
+              "passed": true
+            },
+            {
+              "message": "actual original ledger records first-page acceptance",
+              "passed": true
+            },
+            {
+              "message": "profile: old rows are cleared",
+              "passed": true
+            },
+            {
+              "message": "profile: no mixed page or cursor survives",
+              "passed": true
+            },
+            {
+              "message": "profile: original loading flags retire",
+              "passed": true
+            },
+            {
+              "message": "profile: original unavailable readiness is observable",
+              "passed": true
+            },
+            {
+              "message": "profile: mismatch is not an accepted empty page",
+              "passed": true
+            },
+            {
+              "message": "first page is accepted before the continuation",
+              "passed": true
+            },
+            {
+              "message": "actual original ledger records first-page acceptance",
+              "passed": true
+            },
+            {
+              "message": "backend: old rows are cleared",
+              "passed": true
+            },
+            {
+              "message": "backend: no mixed page or cursor survives",
+              "passed": true
+            },
+            {
+              "message": "backend: original loading flags retire",
+              "passed": true
+            },
+            {
+              "message": "backend: original unavailable readiness is observable",
+              "passed": true
+            },
+            {
+              "message": "backend: mismatch is not an accepted empty page",
+              "passed": true
+            },
+            {
+              "message": "all exact tasks/gates are drained",
+              "passed": true
+            }
+          ],
+          "id": "selection_and_backend_revoke_pending_page",
+          "passed": true
+        },
+        {
+          "checks": [
+            {
+              "message": "first page is accepted before the continuation",
+              "passed": true
+            },
+            {
+              "message": "actual original ledger records first-page acceptance",
+              "passed": true
+            },
+            {
+              "message": "actual original refresh path invalidates the repository revision without changing final bytes",
+              "passed": true
+            },
+            {
+              "message": "a readiness refresh cannot silently rebind a continuation",
+              "passed": true
+            },
+            {
+              "message": "readiness_refresh_retires_continuation: old rows are cleared",
+              "passed": true
+            },
+            {
+              "message": "readiness_refresh_retires_continuation: no mixed page or cursor survives",
+              "passed": true
+            },
+            {
+              "message": "readiness_refresh_retires_continuation: original loading flags retire",
+              "passed": true
+            },
+            {
+              "message": "readiness_refresh_retires_continuation: original unavailable readiness is observable",
+              "passed": true
+            },
+            {
+              "message": "readiness_refresh_retires_continuation: mismatch is not an accepted empty page",
+              "passed": true
+            },
+            {
+              "message": "all exact tasks/gates are drained",
+              "passed": true
+            }
+          ],
+          "id": "readiness_refresh_retires_continuation",
+          "passed": true
+        },
+        {
+          "checks": [
+            {
+              "message": "continuation retains the original submitted query and book scope",
+              "passed": true
+            },
+            {
+              "message": "original Hebrew options survive source binding",
+              "passed": true
+            },
+            {
+              "message": "configuration ledger bytes remain original while only the consumed offset advances",
+              "passed": true
+            },
+            {
+              "message": "all exact tasks/gates are drained",
+              "passed": true
+            }
+          ],
+          "id": "original_query_configuration_is_retained",
+          "passed": true
+        }
+      ],
+      "passed": 24,
+      "failed": 0,
+      "assertions": 202,
+      "matchesFixedOracle": true
+    }
+  },
+  "source_unchanged": true,
+  "fullApplicationAccepted": false,
+  "originalRepositoryExecuted": false,
+  "inputManifestSHA256": "3521c52293ea75717b5482b1af5e60f174400ce18807e19a6f7e28d1d370d64b",
+  "sourceInputsBefore": {
+    "CASES.json": "f0d2611284a313ca6d851f59d563a96ad15c904d6568d444fe232afe60f3c5c2",
+    "Controls.swift": "494af0306e72d319f275329f1459308e09649055c8c23c80cb636aa01aa05794",
+    "INPUTS.json": "3521c52293ea75717b5482b1af5e60f174400ce18807e19a6f7e28d1d370d64b",
+    "Ports.swift": "5d501fbfc1a1d2f1a094735b7d95359144ab981a03f5c89d1daa56d68693a12c",
+    "TaskAccess.swift": "03240deb3c7d6b2e13322c97f7f018eb99b9bfb2877721fc4a911985f7540310",
+    "baseline/Controls.swift": "494af0306e72d319f275329f1459308e09649055c8c23c80cb636aa01aa05794",
+    "baseline/LibraryBackendModels.swift": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+    "baseline/OriginalSearchPageLedger.swift": "b3b81fa58bf651d41d4acddb2488473ea5192a1b20e3adb9783d9ea0c489146d",
+    "baseline/OtzariaSearchMode.swift": "4d6b3340b0ae26b5a7367038eaab6675a40bac58b989cbe6b1e145e956ac8876",
+    "baseline/OtzariaSearchModels.swift": "e75225c23668dc0470b8d350cf50c9231a999e606a25db283f4e002055b151c9",
+    "baseline/OtzariaTextSearchViewModel.swift": "2f1f83d0d7b3fae3720b7d86c642726f8cd0044782a4f6e1dc09ee25f9fb6eac",
+    "baseline/Ports.swift": "5d501fbfc1a1d2f1a094735b7d95359144ab981a03f5c89d1daa56d68693a12c",
+    "baseline/SearchResultItem.swift": "e02caaa7753be730298eb16c9597cf6620ac4186fb5e454d68c225087627f544",
+    "candidate/Controls.swift": "494af0306e72d319f275329f1459308e09649055c8c23c80cb636aa01aa05794",
+    "candidate/LibraryBackendModels.swift": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+    "candidate/OriginalSearchPageLedger.swift": "b3b81fa58bf651d41d4acddb2488473ea5192a1b20e3adb9783d9ea0c489146d",
+    "candidate/OtzariaSearchMode.swift": "4d6b3340b0ae26b5a7367038eaab6675a40bac58b989cbe6b1e145e956ac8876",
+    "candidate/OtzariaSearchModels.swift": "e75225c23668dc0470b8d350cf50c9231a999e606a25db283f4e002055b151c9",
+    "candidate/OtzariaTextSearchViewModel.swift": "37e267f53d4f51d1075e3317b2d11a1ed8bda37f9019a603e14f396dd53494ed",
+    "candidate/Ports.swift": "5d501fbfc1a1d2f1a094735b7d95359144ab981a03f5c89d1daa56d68693a12c",
+    "candidate/SearchResultItem.swift": "e02caaa7753be730298eb16c9597cf6620ac4186fb5e454d68c225087627f544",
+    "original-inputs/Source/ChavrusaText/SearchContinuation/OriginalSearchPageLedger.swift": "b3b81fa58bf651d41d4acddb2488473ea5192a1b20e3adb9783d9ea0c489146d",
+    "original-inputs/Source/Features/Search/Models/SearchResultItem.swift": "e02caaa7753be730298eb16c9597cf6620ac4186fb5e454d68c225087627f544",
+    "original-inputs/Source/LibraryBackend/LibraryBackendModels.swift": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+    "original-inputs/Source/Otzaria/Search/OtzariaSearchMode.swift": "4d6b3340b0ae26b5a7367038eaab6675a40bac58b989cbe6b1e145e956ac8876",
+    "original-inputs/Source/Otzaria/Search/OtzariaSearchModels.swift": "e75225c23668dc0470b8d350cf50c9231a999e606a25db283f4e002055b151c9",
+    "original-inputs/Source/Otzaria/Search/OtzariaTantivySearchRepository.swift": "fd47449a9c62a2395991d95817bb6bf2cf47b8d17f552347143774209a0e897d",
+    "original-inputs/Source/Otzaria/Search/OtzariaTextSearchViewModel.swift": "ffa889ae7f570b58506d51633ed526fd4f26b069efda185b40a2c51b43d2f3b3",
+    "original-inputs/baseline-OtzariaTextSearchViewModel.swift": "e7f64f2be16a152e909a855cd3e4afe1d6e60446b58bb1f9361822fa3a1e0332",
+    "run_native.py": "2f1f014bb2af362b426cc6d493462b86ccf49a3e2c5f7dfe1766c8889e3df9c7"
+  },
+  "toolchain": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0",
+  "sdk": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+  "developerDir": "/Applications/Xcode_27.2.app/Contents/Developer",
+  "sourceInputCount": 30,
+  "elapsedSeconds": 17.960554832825437,
+  "finishedUTC": "2026-12-06T20:24:43.840927+00:00"
+}

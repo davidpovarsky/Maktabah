@@ -1,0 +1,15 @@
+{
+  "source": "c1f9b4d8a1b9dd408515f594c007a461c9cda6a0",
+  "archive": "/Users/m1/builds/otz-search-page-source-e4c21e0a/evidence/native-evidence-incoming01.tar.gz",
+  "archive_bytes": 1506169,
+  "archive_sha256": "9caacdb174610baf047cc959afd43157bbf78da9e4345bea84e6873f7262cbc9",
+  "readback_root": "/Users/m1/builds/otz-search-page-source-e4c21e0a/evidence/native-readback01",
+  "indexed_files": 117,
+  "indexed_bytes": 6359432,
+  "verified": "All indexed bytes+mode PASS",
+  "utc": "2026-12-06T20:34:21.546970+00:00",
+  "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "before_free_bytes": 9706008576,
+  "after_free_bytes": 9695322112,
+  "transport": "Existing pinned GCP SSH relay; no artifact persisted on Linux"
+}

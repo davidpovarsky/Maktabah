@@ -1,0 +1,129 @@
+[
+  {
+    "label": "git-init",
+    "argv": [
+      "git",
+      "init"
+    ],
+    "exit": 0
+  },
+  {
+    "label": "origin",
+    "argv": [
+      "git",
+      "remote",
+      "add",
+      "origin",
+      "https://github.com/davidpovarsky/Maktabah.git"
+    ],
+    "exit": 0
+  },
+  {
+    "label": "promisor",
+    "argv": [
+      "git",
+      "config",
+      "remote.origin.promisor",
+      "true"
+    ],
+    "exit": 0
+  },
+  {
+    "label": "filter",
+    "argv": [
+      "git",
+      "config",
+      "remote.origin.partialclonefilter",
+      "blob:none"
+    ],
+    "exit": 0
+  },
+  {
+    "label": "fetch-source",
+    "argv": [
+      "git",
+      "fetch",
+      "--depth=1",
+      "--filter=blob:none",
+      "--no-tags",
+      "origin",
+      "c1f9b4d8a1b9dd408515f594c007a461c9cda6a0"
+    ],
+    "exit": 0
+  },
+  {
+    "label": "sparse-init",
+    "argv": [
+      "git",
+      "sparse-checkout",
+      "init",
+      "--no-cone"
+    ],
+    "exit": 0
+  },
+  {
+    "label": "sparse-set",
+    "argv": [
+      "git",
+      "sparse-checkout",
+      "set",
+      "--no-cone",
+      "--stdin"
+    ],
+    "exit": 0
+  },
+  {
+    "label": "checkout",
+    "argv": [
+      "git",
+      "checkout",
+      "--detach",
+      "c1f9b4d8a1b9dd408515f594c007a461c9cda6a0"
+    ],
+    "exit": 0
+  },
+  {
+    "label": "fetch-base",
+    "argv": [
+      "git",
+      "fetch",
+      "--depth=1",
+      "--filter=blob:none",
+      "--no-tags",
+      "origin",
+      "ef56aa2107fa8c240929a89f9aa036d3f4750b14"
+    ],
+    "exit": 0
+  },
+  {
+    "label": "status",
+    "argv": [
+      "git",
+      "status",
+      "--porcelain",
+      "--untracked-files=all"
+    ],
+    "exit": 0
+  },
+  {
+    "label": "head",
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0
+  },
+  {
+    "label": "prepare-inputs",
+    "argv": [
+      "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+      "-B",
+      "/Users/m1/builds/otz-search-page-source-native-e4c21e0a/source/Tests/HQ/otzaria-page-source/run_native.py",
+      "--prepare-only",
+      "--output",
+      "/Users/m1/builds/otz-search-page-source-native-e4c21e0a/evidence/prepared01"
+    ],
+    "exit": 0
+  }
+]

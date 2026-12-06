@@ -1,0 +1,108 @@
+[
+  {
+    "argv": [
+      "diff",
+      "--check"
+    ],
+    "exit": 0,
+    "out": "",
+    "error": ""
+  },
+  {
+    "argv": [
+      "add",
+      "Source/Otzaria/Search/OtzariaTextSearchViewModel.swift"
+    ],
+    "exit": 0,
+    "out": "",
+    "error": ""
+  },
+  {
+    "argv": [
+      "commit",
+      "-m",
+      "fix(search): pin continuation to the accepted original index source [skip ci]"
+    ],
+    "exit": 0,
+    "out": "[otz/search-page-source-e4c21e0a 0e175a249] fix(search): pin continuation to the accepted original index source [skip ci]\n 1 file changed, 28 insertions(+), 7 deletions(-)\n",
+    "error": ""
+  },
+  {
+    "argv": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "out": "0e175a249f9eebf6a91ca6de41ac3e78c1c63284\n",
+    "error": ""
+  },
+  {
+    "argv": [
+      "add",
+      "Tests/HQ/otzaria-page-source",
+      "docs/hq-integration/20261206-otzaria-page-source"
+    ],
+    "exit": 0,
+    "out": "",
+    "error": ""
+  },
+  {
+    "argv": [
+      "diff",
+      "--cached",
+      "--check"
+    ],
+    "exit": 0,
+    "out": "",
+    "error": ""
+  },
+  {
+    "argv": [
+      "commit",
+      "-m",
+      "test(search): prepare original page-source ownership controls [skip ci]"
+    ],
+    "exit": 0,
+    "out": "[otz/search-page-source-e4c21e0a c1f9b4d8a] test(search): prepare original page-source ownership controls [skip ci]\n 13 files changed, 2270 insertions(+)\n create mode 100644 Tests/HQ/otzaria-page-source/CASES.json\n create mode 100644 Tests/HQ/otzaria-page-source/Controls.swift\n create mode 100644 Tests/HQ/otzaria-page-source/Ports.swift\n create mode 100644 Tests/HQ/otzaria-page-source/TaskAccess.swift\n create mode 100644 Tests/HQ/otzaria-page-source/run_native.py\n create mode 100644 docs/hq-integration/20261206-otzaria-page-source/EXACT-GIT-RECOVERY.json\n create mode 100644 docs/hq-integration/20261206-otzaria-page-source/OWNERSHIP.json\n create mode 100644 docs/hq-integration/20261206-otzaria-page-source/PRODUCT-BINDING.json\n create mode 100644 docs/hq-integration/20261206-otzaria-page-source/PRODUCT.diff.json\n create mode 100644 docs/hq-integration/20261206-otzaria-page-source/PROVENANCE-INTAKE.json\n create mode 100644 docs/hq-integration/20261206-otzaria-page-source/PROVENANCE.json\n create mode 100644 docs/hq-integration/20261206-otzaria-page-source/README.md\n create mode 100644 docs/hq-integration/20261206-otzaria-page-source/SETUP-COMMANDS.json\n",
+    "error": ""
+  },
+  {
+    "argv": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "out": "c1f9b4d8a1b9dd408515f594c007a461c9cda6a0\n",
+    "error": ""
+  },
+  {
+    "argv": [
+      "push",
+      "-u",
+      "origin",
+      "otz/search-page-source-e4c21e0a"
+    ],
+    "exit": 0,
+    "out": "branch 'otz/search-page-source-e4c21e0a' set up to track 'origin/otz/search-page-source-e4c21e0a'.\n",
+    "error": "remote: \nremote: Create a pull request for 'otz/search-page-source-e4c21e0a' on GitHub by visiting:        \nremote:      https://github.com/davidpovarsky/Maktabah/pull/new/otz/search-page-source-e4c21e0a        \nremote: \nTo https://github.com/davidpovarsky/Maktabah.git\n * [new branch]          otz/search-page-source-e4c21e0a -> otz/search-page-source-e4c21e0a\n"
+  },
+  {
+    "argv": [
+      "status",
+      "--porcelain"
+    ],
+    "exit": 0,
+    "out": "",
+    "error": ""
+  },
+  {
+    "argv": [
+      "ls-remote",
+      "origin",
+      "refs/heads/otz/search-page-source-e4c21e0a"
+    ],
+    "exit": 0,
+    "out": "c1f9b4d8a1b9dd408515f594c007a461c9cda6a0\trefs/heads/otz/search-page-source-e4c21e0a\n",
+    "error": ""
+  }
+]

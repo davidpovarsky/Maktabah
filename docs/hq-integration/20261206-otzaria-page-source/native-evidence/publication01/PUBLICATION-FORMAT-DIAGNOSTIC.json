@@ -1,0 +1,18 @@
+{
+  "default_sha256": "e877528f93487a8448e38adeeb084a27228cf74dbc752d5457bf9a2a17076722",
+  "explicit9_sha256": "09c801ca9b190ad0ad3b000e9146785d218bb71c2f36a746f8c1fdacb477cfd3",
+  "default_firstlines": [
+    "diff --git a/Source/Otzaria/Search/OtzariaTextSearchViewModel.swift b/Source/Otzaria/Search/OtzariaTextSearchViewModel.swift",
+    "index 0ec211b..adadbc9 100644",
+    "--- a/Source/Otzaria/Search/OtzariaTextSearchViewModel.swift",
+    "+++ b/Source/Otzaria/Search/OtzariaTextSearchViewModel.swift"
+  ],
+  "explicit_firstlines": [
+    "diff --git a/Source/Otzaria/Search/OtzariaTextSearchViewModel.swift b/Source/Otzaria/Search/OtzariaTextSearchViewModel.swift",
+    "index 0ec211b9d..adadbc96b 100644",
+    "--- a/Source/Otzaria/Search/OtzariaTextSearchViewModel.swift",
+    "+++ b/Source/Otzaria/Search/OtzariaTextSearchViewModel.swift"
+  ],
+  "only_index_abbreviation_changed": true,
+  "native_result_unchanged": "9162b6c0ae4a206620fd849e163561337ae3ee2321aaff56b20503d96515ddce"
+}

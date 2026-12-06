@@ -1,0 +1,7 @@
+{
+  "originalPath": "native-attempt01/inputs/TaskAccess.swift",
+  "encoding": "UTF-8",
+  "bytes": 322,
+  "sha256": "03240deb3c7d6b2e13322c97f7f018eb99b9bfb2877721fc4a911985f7540310",
+  "text": "\n\n// Test-only same-file accessors. No production body or access level is rewritten.\nextension OtzariaTextSearchViewModel {\n    var fixtureCurrentTask: Task<Void, Never>? { currentTask }\n    var fixturePaginationTask: Task<Void, Never>? { paginationTask }\n    var fixtureConsumedCount: Int { resultStore.consumedCount }\n}\n"
+}

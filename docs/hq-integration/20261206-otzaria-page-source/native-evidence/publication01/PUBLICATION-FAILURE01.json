@@ -1,0 +1,24 @@
+{
+  "id": "job_68cdcc68e6eb",
+  "type": "job_result",
+  "source": "script_run@host_d9371d7904a92eba",
+  "severity": "warning",
+  "tool": "script_run",
+  "host": "host_d9371d7904a92eba",
+  "status": "failed",
+  "exit_code": 1,
+  "created_at": 1796588977.5973122,
+  "started_at": "2026-12-06T20:29:37.670135+00:00",
+  "finished_at": "2026-12-06T20:29:39.317320+00:00",
+  "duration_s": 1.65,
+  "error": null,
+  "output_truncated": false,
+  "timeout_s": 150,
+  "read": false,
+  "notified": {
+    "telegram": null,
+    "resend": null
+  },
+  "notify_spec": {},
+  "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 14, in <module>\nAssertionError"
+}
