@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "baseline": {
+    "passed": 8,
+    "total": 26,
+    "assertions": 110,
+    "result_sha256": "0c9a306405ede74542e82f8818f80f9a017830f58eb0fcb06f8c74c4f2a24c60",
+    "finished": "2026-12-06T03:41:12.343856+00:00"
+  },
+  "candidate": {
+    "passed": 26,
+    "total": 26,
+    "assertions": 110,
+    "result_sha256": "5eb0ac2dd10a13694d197763b791bb99076d7b613121a5be5dd35e02c597c281",
+    "finished": "2026-12-06T03:43:54.152849+00:00"
+  },
+  "fixture_sha256": "60c6bd4a48a51b994dd5adb57bf03233d83cb99768ac987fb87485d2806cab8d",
+  "driver_sha256": "89215873bc0a57da6a2dfc00241eee02776455e1d56f14e0c1055a770169a712",
+  "original_fragments": {
+    "captureLocalEditorConnection": "89d6ece3414542e5f55cb7a4dd2e00286bb05a9d94a61ac7ba30c0b53155c096",
+    "AnnotationLocalEditorLifetime": "cb9eaf0301e8cc5e08d499351a5da317d1d4db21dd0e94af401b151ea43c44a0",
+    "AnnotationLocalEditorConnection": "675144aab71403fc5f2c701acc6b93f1e7fbbadbc24ba583de4445e4d657f6d9"
+  },
+  "cases_identical": true,
+  "same_non_product_inputs": true,
+  "native_app_or_sdk_acceptance": false
+}

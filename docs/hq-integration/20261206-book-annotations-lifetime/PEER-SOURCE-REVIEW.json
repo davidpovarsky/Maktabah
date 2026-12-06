@@ -1,0 +1,8 @@
+{
+  "reviewer": "OTZ Core/Search worker",
+  "scope": "source only; no rerun or new native acceptance",
+  "status": "SOURCE_REVIEW_CLEAR",
+  "product_sha256": "2f3656998359feea728c7fc6085df4d56d1874349c2cea2ada234b938865d40a",
+  "review": "Read the whole VM plus actual Repository b742fb2e and Store ab7bf992. Store.repository is immutable; setup/connect/disconnect retire the original lifetime. captureLocalEditorConnection reads handle/lifetime under the existing lock without opening or migrating. Generation/book/cancel/connection checks fence the returned read before unchanged publication/filter statements. didSet clears only a changed book.",
+  "limits": "Returned-read fencing only. This does not prove atomic publication against repository retirement concurrent with the last check, nor change queued observer-task admission. No Store/SQLite/editor SDK/app UI acceptance."
+}

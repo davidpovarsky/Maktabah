@@ -11,13 +11,24 @@ import Observation
 
 @Observable @MainActor
 final class BookAnnotationsViewModel {
-    var bookId: Int?
+    var bookId: Int? {
+        didSet {
+            guard oldValue != bookId else { return }
+            loadGeneration &+= 1
+            bookAnnotations = []
+            filteredAnnotations = []
+            scrollPositionId = nil
+            hasLoaded = false
+        }
+    }
     var bookAnnotations: [Annotation] = []
     var filteredAnnotations: [Annotation] = []
     var scrollPositionId: Int64?
     private(set) var hasLoaded: Bool = false
 
     private var searchDebounceTask: Task<Void, Never>?
+    @ObservationIgnored
+    private var loadGeneration: UInt64 = 0
 
     var searchText: String = "" {
         didSet {
@@ -56,7 +67,12 @@ final class BookAnnotationsViewModel {
     }
 
     func loadBookAnnotations(bookId: Int) async {
+        guard !Task.isCancelled else { return }
         self.bookId = bookId
+        loadGeneration &+= 1
+        let generation = loadGeneration
+        let repository = AnnotationStore.shared.repository
+        guard let connection = try? repository.captureLocalEditorConnection() else { return }
         let anns: [Annotation] = await Task.detached(priority: .userInitiated) {
             if let bookNode = AnnotationTreeBuilder.shared.currentRootNode()?.children.first(where: {
                 $0.kind == .book && $0.children.first?.annotation?.bkId == bookId
@@ -67,6 +83,13 @@ final class BookAnnotationsViewModel {
             }
         }.value
 
+        // A read belongs to its original request and annotation connection,
+        // even if the same book or database path has since been reopened.
+        guard !Task.isCancelled, loadGeneration == generation, self.bookId == bookId,
+              connection.lifetime.isCurrent,
+              let current = try? repository.captureLocalEditorConnection(),
+              current.database === connection.database,
+              current.lifetime === connection.lifetime else { return }
         self.bookAnnotations = anns
         self.filterAnnotations(with: self.searchText)
         self.hasLoaded = true
