@@ -1,0 +1,17 @@
+{
+  "base": "7fb6edf920506a163f27e6a94e6b95f9ef9f3c1f",
+  "source": "158866492d2fc9776edbb36b8c6d48fdeffb8160",
+  "path": "Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift",
+  "methods": {
+    "legacyRestore": {
+      "bytes": 968,
+      "sha256": "097564911541cdf3a171956cbaba0b37f3819d71447596fa2726d35eae7dba18",
+      "exact": true
+    },
+    "beginMacBackendContent": {
+      "bytes": 1004,
+      "sha256": "d44f715e1b148311637ba40616623b39a3171be69c36a615d3d48d7b562d7573",
+      "exact": true
+    }
+  }
+}

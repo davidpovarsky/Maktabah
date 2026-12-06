@@ -1,0 +1,140 @@
+{
+  "source": "6a7349b4e671995c228b528a79a1e642ca6752c5",
+  "files": [
+    {
+      "path": "ACTUAL-MAC-RESTORE-CALLERS.json",
+      "bytes": 613,
+      "sha256": "69449581420ec4e92d6476359229796b77f00323a31017b166181d3d6976ddcd"
+    },
+    {
+      "path": "ACTUAL-MAC-RESTORE-ROUTE.json",
+      "bytes": 6301,
+      "sha256": "7f51933b505e091078a313789a1bad7894375a50f8a363f081e65e01d543d482"
+    },
+    {
+      "path": "ARCHIVE-MANIFEST.json",
+      "bytes": 118104,
+      "sha256": "4be9ec478578d3fc6889e150794c97abba5b4321dcb83021499b31b8adebee6c"
+    },
+    {
+      "path": "ARCHIVE-TRANSPORT.json",
+      "bytes": 831,
+      "sha256": "bfb8696f20d8a9c01a63560c7531c3491e9dbfe1156018b11d564a50c4312ef5"
+    },
+    {
+      "path": "ASANA-REQUIREMENT.json",
+      "bytes": 6181,
+      "sha256": "f7f5b9cc20b3b7112454883c6b00bf7bb1c155afb2d75dae9e6e52710b8d098d"
+    },
+    {
+      "path": "CLOSURE-WITNESS.json",
+      "bytes": 422,
+      "sha256": "ba9a870a3dad07b40f82d703f756c696e9524078612be09ef0b87e0c5472131e"
+    },
+    {
+      "path": "HANDOFF.md",
+      "bytes": 9317,
+      "sha256": "83ebf22fdf349b48c763b58da8d76f225adc8ed841470a2ac3e7653a8fdeb570"
+    },
+    {
+      "path": "LEASE-CLOSED.json",
+      "bytes": 855,
+      "sha256": "a2e4cbad721ec21168d1dda39139d19d36e8aa04b89672d261f3944e4f967c1a"
+    },
+    {
+      "path": "NATIVE02-ORIGINAL-FAILED.json",
+      "bytes": 30946,
+      "sha256": "18499e1a554db6b665006fc48806ff9844e0d79364ce9abf82b5fb67862f61c3"
+    },
+    {
+      "path": "NATIVE03-ADMISSION.json",
+      "bytes": 1947,
+      "sha256": "b7c5f225d1e5e40c3e07e226f2bce370204798a5a1fcc2ba4648457e06b22ed9"
+    },
+    {
+      "path": "NATIVE03-COMMAND.json",
+      "bytes": 1001,
+      "sha256": "f1cc592bb253fc881831bfa4e8c39009e4b5ed8ee3a638488a20633525494a74"
+    },
+    {
+      "path": "OBSERVATION-baseline.json",
+      "bytes": 4720,
+      "sha256": "ab16977ad39e8c0db3fd4b5c3723b809966276495a604c64c9c9408457b787fc"
+    },
+    {
+      "path": "OBSERVATION-candidate.json",
+      "bytes": 4708,
+      "sha256": "0476a40c1b75e20b5d99caa8b5b1edd1367b90ecc9ec3f68dd5a31bbf9937f1a"
+    },
+    {
+      "path": "PLATFORM-MEMBERSHIP.json",
+      "bytes": 2645,
+      "sha256": "4fb245f17f94fdf14f5ef60cbf52bd7683ae86665c4a8e0e5341881b4eb74d10"
+    },
+    {
+      "path": "PREPARATION.json",
+      "bytes": 87737,
+      "sha256": "f4e2e662d2e3e14a1edb40a973da96fe64ec8b0ec778da0eee22fcc1a2a6c72b"
+    },
+    {
+      "path": "PRODUCT-SOURCE.json",
+      "bytes": 2440,
+      "sha256": "2bae157115311533448f2c635e451bc273faeacaae8a2292e7f61c41cfc3fc2e"
+    },
+    {
+      "path": "PRODUCT.diff.gz",
+      "bytes": 4397,
+      "sha256": "b3e25538c158699c82631a5fda4f14c99f90fae5882dca9303fff23fb131c860"
+    },
+    {
+      "path": "PRODUCT.diff.json",
+      "bytes": 20410,
+      "sha256": "ffead2a6f2ed2857cbd6654bc9d4924fefbd9c0f843acb5ff469daa3079740ac"
+    },
+    {
+      "path": "PUBLISH-FORMAT-CORRECTION.json",
+      "bytes": 404,
+      "sha256": "00057e50a380783f51564984b56f7825f09d937f56c79e8117a8e588cebf8be5"
+    },
+    {
+      "path": "RAW-EVIDENCE.tgz",
+      "bytes": 7361210,
+      "sha256": "94f307fd387f398361d3af150f8c6e27697f50c9d76af6781f2df2eabe862a7a"
+    },
+    {
+      "path": "RESULT.json",
+      "bytes": 27811,
+      "sha256": "2f2337068b539eae63e3c1585b81a82492bc894499fce982ddfd2e58638d53a9"
+    },
+    {
+      "path": "SENTINEL-NATIVE01.json",
+      "bytes": 1038,
+      "sha256": "b3d20ffd0ca42093f2fef887d94edbe0ee273dd1e4c19f8e6b17958c597380d5"
+    },
+    {
+      "path": "SENTINEL-NATIVE02.json",
+      "bytes": 2320,
+      "sha256": "5be46e998ab92fd54f4773bd07a2526a486ed8e003cfae1baf73160e4ae787b2"
+    },
+    {
+      "path": "SENTINEL-NATIVE03.json",
+      "bytes": 1769,
+      "sha256": "51bdb319263691b65960a75bc9988e3af847f869020076afadb69bdc81c0cc0b"
+    },
+    {
+      "path": "SOURCE-BOUND-REUSE.json",
+      "bytes": 9850,
+      "sha256": "5c06478de044ed087064130108fedb9be9a4df89a2727d07501690b36f5daaa4"
+    },
+    {
+      "path": "SOURCE-SCOPED-COVERAGE-baseline.json",
+      "bytes": 89624,
+      "sha256": "5795fd0475448f67c4fe7b30bfbb7dbc3ad9cf95090902b271c031a1fe25324c"
+    },
+    {
+      "path": "SOURCE-SCOPED-COVERAGE-candidate.json",
+      "bytes": 89489,
+      "sha256": "047e3f612caa6582ad45aebff983176f720db43526ac585e0d855da88a5081fa"
+    }
+  ]
+}

@@ -67,6 +67,27 @@ class BookTOCViewModel {
     @ObservationIgnored private weak var sourceBook: BooksData?
     private var backendSource: BackendSource?
 
+    private struct RestoredStructureSelection {
+        let id = UUID()
+        let locator: TextLocator
+        let selection: ReaderTOCStructureSelection
+    }
+    @ObservationIgnored private weak var restorationBook: BooksData?
+    private var pendingRestoration: RestoredStructureSelection?
+
+    /// Seed only an explicit durable restore, before its first automatic load.
+    /// Group hydration may precede the target backend's commit; the existing
+    /// load generation and provider response still authorize publication.
+    func prepareRestoredStructureSelection(_ selection: ReaderTOCStructureSelection?, for book: BooksData) {
+        guard let locator = book.backendLocator, let selection = selection?.normalized(for: locator) else {
+            restorationBook = nil
+            pendingRestoration = nil
+            return
+        }
+        restorationBook = book
+        pendingRestoration = .init(locator: locator, selection: selection)
+    }
+
     /// Ordinary section navigation keeps this owner's selected structure and
     /// original node identities. Retry/reload still uses loadTOC directly.
     func ensureTOC(book: BooksData) {
@@ -98,6 +119,14 @@ class BookTOCViewModel {
     }
 
     func loadTOC(book: BooksData) {
+        let restoredStructure: RestoredStructureSelection?
+        if restorationBook === book, pendingRestoration?.locator == book.backendLocator {
+            restoredStructure = pendingRestoration
+        } else {
+            restoredStructure = nil
+            restorationBook = nil
+            pendingRestoration = nil
+        }
         loadingTask?.cancel()
         loadGeneration &+= 1
         let generation = loadGeneration
@@ -134,7 +163,7 @@ class BookTOCViewModel {
                     guard self.loadGeneration == generation,
                           self.isCurrentBackendSource(for: book) else { return }
                     self.navigationStructures = structures
-                    let activeStructure = structures.first
+                    let activeStructure = structures.first { $0.id == restoredStructure?.selection.structureID } ?? structures.first
                     self.selectedStructureID = activeStructure?.id ?? ""
                     let nodes: [LibraryTOCNode]
                     if let activeNodes = activeStructure?.nodes {
@@ -153,6 +182,10 @@ class BookTOCViewModel {
                         return node
                     }
                     let tree = try nodes.map { try convert($0, level: 1) }
+                    if let restoredStructure, self.pendingRestoration?.id == restoredStructure.id {
+                        self.restorationBook = nil
+                        self.pendingRestoration = nil
+                    }
                     self.tocNodes = tree
                     self.loadingStatus = .loaded
                     let allNodes = Self.flattenNodes(tree)
@@ -406,6 +439,8 @@ class BookTOCViewModel {
     func cleanUp() {
         sourceBook = nil
         backendSource = nil
+        restorationBook = nil
+        pendingRestoration = nil
         loadGeneration &+= 1
         loadingTask?.cancel()
         loadingTask = nil

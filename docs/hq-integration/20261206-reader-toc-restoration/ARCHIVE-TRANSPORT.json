@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_6151c1e9e5b8",
+    "type": "job_result",
+    "source": "script_run@host_d9371d7904a92eba",
+    "severity": "info",
+    "tool": "script_run",
+    "host": "host_d9371d7904a92eba",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": 1796591937.6894188,
+    "started_at": "2026-12-06T21:18:57.720897+00:00",
+    "finished_at": "2026-12-06T21:19:02.856453+00:00",
+    "duration_s": 5.14,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 90,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"path\": \"/Users/m1/builds/otz-reader-toc-restoration-e4c21e0a/RAW-EVIDENCE.tgz\", \"bytes\": 7361210, \"sha256\": \"94f307fd387f398361d3af150f8c6e27697f50c9d76af6781f2df2eabe862a7a\"}"
+  }
+}

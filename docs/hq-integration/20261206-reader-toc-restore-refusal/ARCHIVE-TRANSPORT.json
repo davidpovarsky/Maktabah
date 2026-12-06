@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_607c50e38ed8",
+    "type": "job_result",
+    "source": "script_run@host_d9371d7904a92eba",
+    "severity": "info",
+    "tool": "script_run",
+    "host": "host_d9371d7904a92eba",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": 1796593054.9664085,
+    "started_at": "2026-12-06T21:37:34.994065+00:00",
+    "finished_at": "2026-12-06T21:37:39.828846+00:00",
+    "duration_s": 4.83,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 80,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"path\": \"/Users/m1/builds/otz-reader-toc-restoration-e4c21e0a/RAW-REFUSAL-EVIDENCE.tgz\", \"bytes\": 2775328, \"sha256\": \"7b329974fb780d17ab1004f79418dcaebf27f3a7e6beb0ad437da58a3745ac32\"}"
+  }
+}

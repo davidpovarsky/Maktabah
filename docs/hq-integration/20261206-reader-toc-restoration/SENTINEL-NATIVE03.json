@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_7a96ad86df72",
+    "type": "job_result",
+    "source": "script_run@host_d9371d7904a92eba",
+    "severity": "info",
+    "tool": "script_run",
+    "host": "host_d9371d7904a92eba",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": 1796591544.4340158,
+    "started_at": "2026-12-06T21:12:24.466087+00:00",
+    "finished_at": "2026-12-06T21:13:03.036713+00:00",
+    "duration_s": 38.57,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 420,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"sshExit\": 0, \"stdout\": \"{\\\"phase\\\": \\\"started\\\", \\\"pid\\\": 30304, \\\"child\\\": 30316, \\\"lease\\\": \\\"fd8beccb230350116f7ade57\\\", \\\"at\\\": \\\"2026-12-06T21:12:26.282279+00:00\\\"}\\n{\\\"exitCode\\\": 0, \\\"seconds\\\": 36.678504125, \\\"finishedAt\\\": \\\"2026-12-06T21:13:02.958821+00:00\\\", \\\"leaseJobKey\\\": \\\"fd8beccb230350116f7ade57\\\", \\\"stdout\\\": \\\"{\\\\\\\"status\\\\\\\": \\\\\\\"PASS\\\\\\\", \\\\\\\"error\\\\\\\": null, \\\\\\\"variants\\\\\\\": {\\\\\\\"baseline\\\\\\\": {\\\\\\\"compile\\\\\\\": 0, \\\\\\\"freshChecks\\\\\\\": {\\\\\\\"total\\\\\\\": 21, \\\\\\\"passed\\\\\\\": 9, \\\\\\\"failed\\\\\\\": 12}, \\\\\\\"retainedUnaffected\\\\\\\": {\\\\\\\"passed\\\\\\\": 147, \\\\\\\"failed\\\\\\\": 123}}, \\\\\\\"candidate\\\\\\\": {\\\\\\\"compile\\\\\\\": 0, \\\\\\\"freshChecks\\\\\\\": {\\\\\\\"total\\\\\\\": 21, \\\\\\\"passed\\\\\\\": 21, \\\\\\\"failed\\\\\\\": 0}, \\\\\\\"retainedUnaffected\\\\\\\": {\\\\\\\"passed\\\\\\\": 270, \\\\\\\"failed\\\\\\\": 0}}}}\\\\n\\\", \\\"stderr\\\": \\\"swift-driver version: 1.168.6 \\\"}\\n\", \"stderr\": \"\"}"
+  }
+}

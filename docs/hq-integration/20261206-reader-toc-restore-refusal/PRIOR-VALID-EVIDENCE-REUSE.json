@@ -1,0 +1,18 @@
+{
+  "noSingle384FreshRunClaimed": true,
+  "originalArchiveSHA256": "94f307fd387f398361d3af150f8c6e27697f50c9d76af6781f2df2eabe862a7a",
+  "originalFailed02RemainsFailed": true,
+  "originalResultSHA256": "2f2337068b539eae63e3c1585b81a82492bc894499fce982ddfd2e58638d53a9",
+  "originalSource": "6a7349b4e671995c228b528a79a1e642ca6752c5",
+  "originalValidFixture": {
+    "bytes": 34444,
+    "sha256": "8c01f60b16003bba218f250e804684c220a806af9426d80e83d3d8a00c0f52c5"
+  },
+  "sourceDelta": {
+    "bytes": 175,
+    "sha256": "b8f9258b73e8c6948977bf74e27b7740c6b729b293a20fdb308446a2d5007f80"
+  },
+  "sourceQualification": "Only the exact existing pre-adoption nil-backend/optional-locator predicate moves ahead of seeding in restore; all original valid-route inputs already satisfy that same predicate. Original content entry, legacy restore, provider/state/TOC implementations and prior predicates are byte-identical.",
+  "unaffected270RetainedWithoutReplay": true,
+  "validRouteFresh21RetainedWithoutReplay": true
+}

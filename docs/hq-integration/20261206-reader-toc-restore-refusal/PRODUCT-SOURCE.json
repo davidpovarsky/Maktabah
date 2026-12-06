@@ -1,0 +1,75 @@
+{
+  "base": "7fb6edf920506a163f27e6a94e6b95f9ef9f3c1f",
+  "source": "158866492d2fc9776edbb36b8c6d48fdeffb8160",
+  "files": [
+    {
+      "path": "Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift",
+      "bytes": 7881,
+      "sha256": "354b3ccbbf11db94d9ce528a062113a9f1cef4a1f5840cce26df70875749da6b"
+    },
+    {
+      "path": "Source/ChavrusaText/ReaderHost/ChavrusaReaderHost.swift",
+      "bytes": 22346,
+      "sha256": "cbcc2b173d467ea4b42e163c94dd8c4ea6c5d7f814e26511ac9c2ad32a9472a7"
+    },
+    {
+      "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceModels.swift",
+      "bytes": 7731,
+      "sha256": "d4ea9de8be673e83f1b50017a33947259d545d441d0eebac715f9b976c122887"
+    },
+    {
+      "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift",
+      "bytes": 85561,
+      "sha256": "95dba7ae71b73f30a2f54a1113a89270e78f6dac266cc3eb34fec8a3bd0af86e"
+    },
+    {
+      "path": "Source/Features/Reader/Models/ReaderState.swift",
+      "bytes": 7803,
+      "sha256": "97e1c88b8bd8083be9d24be5c716cbcb78d7247b51fc2d83caa58d5d5adc7456"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/BookTOCViewModel.swift",
+      "bytes": 18138,
+      "sha256": "ac787bb0c178712c8ccc0d4f20c7197c7ca7e8bb1f2a6625a8ee526a3c79a18a"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift",
+      "bytes": 12288,
+      "sha256": "2e67a42d6c24154239f95b758dd5b68fab6f48fceaaedff84c7f217f2e4aa589"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+      "bytes": 21211,
+      "sha256": "2d3096ebf5965c72cbdfb2ebda8405140df9ead28f853db3594cdce1245c00dd"
+    },
+    {
+      "path": "Source/LibraryBackend/BackendCoordinator.swift",
+      "bytes": 40192,
+      "sha256": "65710ceeb2b0c1e51af222848903530c4066c46c71bfbfab36ba5be6ee0fb919"
+    },
+    {
+      "path": "Source/UI/iOS/Managers/iOSNavigationManager.swift",
+      "bytes": 57448,
+      "sha256": "614a7aa7c23a4b28e3d8197910bcbc5d27afbbeb59249ec5a5f85a328d607d00"
+    },
+    {
+      "path": "Source/UI/iOS/Managers/iOSReaderSessionManager.swift",
+      "bytes": 7344,
+      "sha256": "76edad50b8a384ecd0cdd3223232edebe51dddc259aa58983c3052cdd7e85482"
+    }
+  ],
+  "diffs": {
+    "PRODUCT": {
+      "base": "7fb6edf920506a163f27e6a94e6b95f9ef9f3c1f",
+      "source": "158866492d2fc9776edbb36b8c6d48fdeffb8160",
+      "bytes": 20061,
+      "sha256": "fd98193fe5e87f9d9dee828154094d807edcd4c08a3e29f5996dc387f0a248ff"
+    },
+    "REFUSAL-DELTA": {
+      "base": "f751b9ad09e3ad338f26aca6f5515fe3ff91c980",
+      "source": "158866492d2fc9776edbb36b8c6d48fdeffb8160",
+      "bytes": 988,
+      "sha256": "ea0b751b71c78c4810a67f0ed201f00619273405a4b32530ec64733a7a395f3e"
+    }
+  }
+}

@@ -27,7 +27,7 @@ struct ReaderDocumentTab: Codable, Equatable, Identifiable, Sendable {
             selectedRange: s.selectedRange, expandedNodeIDs: s.expandedNodeIDs, sidebarScrollPosition: s.sidebarScrollPosition,
             isSidebarCollapsed: s.isSidebarCollapsed, searchText: s.searchText, searchModeRaw: s.searchModeRaw,
             nearDistance: s.nearDistance, highlightTerms: s.highlightTerms, studyLayout: s.studyLayout,
-            selectedTextVersion: s.selectedTextVersion))
+            selectedTextVersion: s.selectedTextVersion, selectedTOCStructure: s.selectedTOCStructure))
     }
 }
 

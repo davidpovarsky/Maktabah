@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+    "-B",
+    "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet/source/Tests/HQ/reader/TOCStructureRestoreRefusalControls.py",
+    "execute",
+    "--packet",
+    "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet",
+    "--output",
+    "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/native04",
+    "--preparation-sha256",
+    "d7c229543a1b7a127e6b9ec26b100b13fcdcac5d5b71686fe07aefed52b28276"
+  ],
+  "cwd": "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/packet",
+  "env": {
+    "DEVELOPER_DIR": "/Applications/Xcode_27.2.app/Contents/Developer",
+    "SDKROOT": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+    "TMPDIR": "/Users/m1/builds/otz-toc-restoration-refusal-native04-e4c21e0a/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  }
+}

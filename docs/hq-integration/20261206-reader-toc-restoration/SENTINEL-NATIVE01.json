@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_658d09b71d81",
+    "type": "job_result",
+    "source": "script_run@host_d9371d7904a92eba",
+    "severity": "warning",
+    "tool": "script_run",
+    "host": "host_d9371d7904a92eba",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": 1796590229.1161807,
+    "started_at": "2026-12-06T20:50:29.146144+00:00",
+    "finished_at": "2026-12-06T20:50:31.043684+00:00",
+    "duration_s": 1.9,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 420,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"sshExit\": 1, \"stdout\": \"\", \"stderr\": \"Traceback (most recent call last):\\n  File \\\"/Users/m1/builds/otz-toc-restoration-native01-e4c21e0a/supervisor.py\\\", line 23, in <module>\\n    assert not compilers,'A live compiler requires actual coordination before this bounded component'\\nAssertionError: A live compiler requires actual coordination before this bounded component\\n\"}"
+  }
+}
