@@ -1,0 +1,12 @@
+{
+  "exact_declarations": [
+    "    static var isExtension: Bool {\n        #if MAKTABAH_EXTENSION\n        true\n        #else\n        false\n        #endif\n    }",
+    "    static func connectionLifetime(for databaseURL: URL) throws -> (any Sendable)? {\n        guard let storage else {\n            if isExtension { throw MaktabahUserDataStorageError.notPrepared }\n            return nil\n        }\n        return try storage.connectionLease(for: databaseURL, extensionProcess: isExtension)\n    }"
+  ],
+  "generated_sha256": "88388d9691c47c40398a7aa59cbd3d2085e8460b003e83bd2701b285e6e61db5",
+  "platform_group_lookup_executed": false,
+  "scope": "OWNED_GROUP_LOCATION_BOUNDARY_WITH_EXACT_ORIGINAL_CONNECTION_ADMISSION",
+  "signed_app_group_acceptance_claimed": false,
+  "source_sha256": "fa4a75ab61bcd75aaef2c5505ecba39d291292050b3f847967a847773b25841a",
+  "storage_and_file_lease": "unchanged complete original source files"
+}

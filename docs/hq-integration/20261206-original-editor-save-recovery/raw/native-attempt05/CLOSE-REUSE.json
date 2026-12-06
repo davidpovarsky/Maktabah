@@ -1,0 +1,138 @@
+{
+  "close_shells": {
+    "baseline": {
+      "binary_sha256": "baaf3c66eb1c7b268c3a2a46d69db7eda2b8b460f3ecc2d5106310e78c9b4a01",
+      "binding": {
+        "boundary": "Stage/mount state, retire/dismiss/window callbacks only; no rendering, SDK or database",
+        "candidate_api": false,
+        "exact_declarations": [
+          "    var canClose: Bool { stage != .saving }",
+          "    func close() {\n        guard canClose else { return }\n        retire()\n    }",
+          "    private func closeOriginalEditor() {\n        guard model.canClose else { return }\n        model.close()\n        #if !MAKTABAH_EXTENSION\n        if let closeRetainedPresentation { closeRetainedPresentation(); return }\n        #endif\n        dismiss()\n    }"
+        ],
+        "gestures_executed": 0,
+        "native_ui_executed": 0,
+        "scope": "EXACT_PRODUCTION_CLOSE_METHODS_IN_DECLARED_FOUNDATION_UI_BOUNDARY",
+        "shell_sha256": "3a43524b5ebf802df2276e535f547c15966ea6cfccd662204263649f82081457",
+        "source_sha256": "3d44dd210873b7d23f9699b4067ad9fee4ffe7adad9ce8c476dbb4b53728bf91",
+        "static_view_connections": {
+          "destructive_button_passes_explicit_discard": false,
+          "interactive_dismissal_is_disabled_for_unsaved_or_inflight": false,
+          "uncertain_discard_does_not_promise_unchanged_saved_note": false,
+          "visible_close_requires_discard_even_when_save_is_disabled": false
+        }
+      },
+      "cases": [
+        {
+          "name": "failed_save_programmatic_close_requires_explicit_discard",
+          "status": "FAIL"
+        },
+        {
+          "name": "editing_programmatic_close_requires_explicit_discard",
+          "status": "FAIL"
+        },
+        {
+          "name": "inflight_save_cannot_be_discarded",
+          "status": "PASS"
+        },
+        {
+          "name": "confirmed_saved_note_can_close",
+          "status": "PASS"
+        },
+        {
+          "name": "failed_open_without_draft_can_close",
+          "status": "PASS"
+        },
+        {
+          "name": "explicit_discard_closes_failed_draft",
+          "status": "PASS"
+        },
+        {
+          "name": "retained_window_callback_is_not_released_without_discard",
+          "status": "FAIL"
+        },
+        {
+          "name": "explicit_discard_releases_original_retained_window",
+          "status": "PASS"
+        }
+      ],
+      "failed": 3,
+      "freshPass": false,
+      "passed": 5,
+      "reused_from": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/RESULT.json",
+      "source_revalidated": true
+    },
+    "candidate": {
+      "binary_sha256": "c33a880e599625a6694d67a3d50be3cd75c6b1129db6190ec02f4eda029fe98e",
+      "binding": {
+        "boundary": "Stage/mount state, retire/dismiss/window callbacks only; no rendering, SDK or database",
+        "candidate_api": true,
+        "exact_declarations": [
+          "    var canClose: Bool { stage != .saving && !closed }",
+          "    var hasUnconfirmedSave: Bool { mount?.hasUnconfirmedSave == true }",
+          "    var requiresDiscardConfirmation: Bool {\n        !closed && (stage == .editing || hasUnconfirmedSave)\n    }",
+          "@discardableResult\n    func close(discardingChanges: Bool = false) -> Bool {\n        guard canClose, !requiresDiscardConfirmation || discardingChanges else { return false }\n        retire()\n        return true\n    }",
+          "    private func closeOriginalEditor(discardingChanges: Bool = false) {\n        guard model.close(discardingChanges: discardingChanges) else { return }\n        #if !MAKTABAH_EXTENSION\n        if let closeRetainedPresentation { closeRetainedPresentation(); return }\n        #endif\n        dismiss()\n    }"
+        ],
+        "gestures_executed": 0,
+        "native_ui_executed": 0,
+        "scope": "EXACT_PRODUCTION_CLOSE_METHODS_IN_DECLARED_FOUNDATION_UI_BOUNDARY",
+        "shell_sha256": "f52aba83ca50156a708ee8d8621c158f68291318413d2f96661c2e999f0f3b27",
+        "source_sha256": "341564fdff16c655b15ec3cfe2e4ffdfa10f463650b2cfcda61e13c47b8805fb",
+        "static_view_connections": {
+          "destructive_button_passes_explicit_discard": true,
+          "interactive_dismissal_is_disabled_for_unsaved_or_inflight": true,
+          "uncertain_discard_does_not_promise_unchanged_saved_note": true,
+          "visible_close_requires_discard_even_when_save_is_disabled": true
+        }
+      },
+      "cases": [
+        {
+          "name": "failed_save_programmatic_close_requires_explicit_discard",
+          "status": "PASS"
+        },
+        {
+          "name": "editing_programmatic_close_requires_explicit_discard",
+          "status": "PASS"
+        },
+        {
+          "name": "inflight_save_cannot_be_discarded",
+          "status": "PASS"
+        },
+        {
+          "name": "confirmed_saved_note_can_close",
+          "status": "PASS"
+        },
+        {
+          "name": "failed_open_without_draft_can_close",
+          "status": "PASS"
+        },
+        {
+          "name": "explicit_discard_closes_failed_draft",
+          "status": "PASS"
+        },
+        {
+          "name": "retained_window_callback_is_not_released_without_discard",
+          "status": "PASS"
+        },
+        {
+          "name": "explicit_discard_releases_original_retained_window",
+          "status": "PASS"
+        }
+      ],
+      "failed": 0,
+      "freshPass": false,
+      "passed": 8,
+      "reused_from": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/RESULT.json",
+      "source_revalidated": true
+    }
+  },
+  "receipt": {
+    "freshPass": false,
+    "native_close_controls_replayed": 0,
+    "path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/RESULT.json",
+    "scope": "exact unchanged close declarations and generated Foundation shell only",
+    "sha256": "b28230c741e8b1fb4f93f4eb512eea343efa245655c2caf3e6105a587b5077e7",
+    "source_commit": "495226c18c5756d9b6a27ded3e09482b3f3ad940"
+  }
+}

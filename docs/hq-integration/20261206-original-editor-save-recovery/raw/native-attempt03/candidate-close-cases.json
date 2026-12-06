@@ -1,0 +1,34 @@
+[
+  {
+    "name" : "failed_save_programmatic_close_requires_explicit_discard",
+    "status" : "PASS"
+  },
+  {
+    "name" : "editing_programmatic_close_requires_explicit_discard",
+    "status" : "PASS"
+  },
+  {
+    "name" : "inflight_save_cannot_be_discarded",
+    "status" : "PASS"
+  },
+  {
+    "name" : "confirmed_saved_note_can_close",
+    "status" : "PASS"
+  },
+  {
+    "name" : "failed_open_without_draft_can_close",
+    "status" : "PASS"
+  },
+  {
+    "name" : "explicit_discard_closes_failed_draft",
+    "status" : "PASS"
+  },
+  {
+    "name" : "retained_window_callback_is_not_released_without_discard",
+    "status" : "PASS"
+  },
+  {
+    "name" : "explicit_discard_releases_original_retained_window",
+    "status" : "PASS"
+  }
+]

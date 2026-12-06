@@ -1,0 +1,118 @@
+{
+  "actual_summary": {
+    "assertions": 163,
+    "cases": 14,
+    "failed": 0,
+    "passed": 14
+  },
+  "cases": [
+    {
+      "name": "actual_sqlite_busy_retains_one_capture_and_retries_original_intent",
+      "status": "PASS"
+    },
+    {
+      "name": "uncertain_ack_replays_actual_durable_commit_without_duplicate_version",
+      "status": "PASS"
+    },
+    {
+      "name": "same_source_conflict_stops_retry_and_preserves_current_saved_note",
+      "status": "PASS"
+    },
+    {
+      "name": "newer_rich_head_is_never_rebased_by_retry",
+      "status": "PASS"
+    },
+    {
+      "name": "retired_original_owner_cannot_adopt_fresh_session_for_retry",
+      "status": "PASS"
+    },
+    {
+      "name": "repeated_transient_failures_keep_one_prepared_intent",
+      "status": "PASS"
+    },
+    {
+      "name": "incomplete_capture_has_no_retry_or_canonical_write",
+      "status": "PASS"
+    },
+    {
+      "name": "cancellation_after_capture_retains_exact_bytes_without_write",
+      "status": "PASS"
+    },
+    {
+      "name": "retirement_while_capture_suspends_retains_late_capture_without_commit",
+      "status": "PASS"
+    },
+    {
+      "name": "late_real_receipt_wins_after_cancellation_and_retirement",
+      "status": "PASS"
+    },
+    {
+      "name": "overlapping_retry_calls_dispatch_one_original_write",
+      "status": "PASS"
+    },
+    {
+      "name": "retry_classifier_accepts_only_exact_supported_sqlite_storage_errors",
+      "status": "PASS"
+    },
+    {
+      "name": "cancelled_retry_does_not_dispatch_retained_intent",
+      "status": "PASS"
+    },
+    {
+      "name": "actual_completed_without_ownership_is_success_and_never_retryable",
+      "status": "PASS"
+    }
+  ],
+  "close_checks_reused": {
+    "freshPass": false,
+    "native_close_controls_replayed": 0,
+    "path": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt03/RESULT.json",
+    "scope": "exact unchanged close declarations and generated Foundation shell only",
+    "sha256": "b28230c741e8b1fb4f93f4eb512eea343efa245655c2caf3e6105a587b5077e7",
+    "source_commit": "495226c18c5756d9b6a27ded3e09482b3f3ad940"
+  },
+  "durable_draft_or_live_editor_switch_complete": false,
+  "full_app27_2_acceptance": false,
+  "native05_result_sha256": "bb4fe9faf84833a46af00632ea8b7e6e6965a8cce278bcdaaba50360cb991d3a",
+  "native_sdk_capture_executed": 0,
+  "native_source": "c245893e091dd6bc8432008ee1ff988195a61248",
+  "native_ui_executed": 0,
+  "original43cases_replayed": 0,
+  "scoped_storage": {
+    "live_platform_group_resolved": false,
+    "original_file_lease_created": true,
+    "owned_shared_root": "/Users/m1/builds/otz-g4-save-recovery-native-e4c21e0a/evidence/native-attempt05/owned-fixtures/SharedUserData",
+    "signed_app_group_acceptance": false
+  },
+  "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+  "signed_appgroup_acceptance": false,
+  "source_inputs": {
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorMount.swift": {
+      "baseline_bytes": 21971,
+      "baseline_git_blob": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+      "baseline_sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0",
+      "candidate_bytes": 27774,
+      "candidate_git_blob": "d5b12fd2bc35791a57d769d5b951dd3e1404a2cc",
+      "candidate_sha256": "3aca80c728589160eb304b755d08b72957cb048659359864fd4bb87a3ab204a2"
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift": {
+      "baseline_bytes": 61066,
+      "baseline_git_blob": "a1a48da768d6cab93c117ac44b23f896f0fa8a04",
+      "baseline_sha256": "3d44dd210873b7d23f9699b4067ad9fee4ffe7adad9ce8c476dbb4b53728bf91",
+      "candidate_bytes": 63461,
+      "candidate_git_blob": "6ed9c5791c8e30565cac27875528709b74a308c8",
+      "candidate_sha256": "341564fdff16c655b15ec3cfe2e4ffdfa10f463650b2cfcda61e13c47b8805fb"
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/OriginalAnnotationEditor.xcstrings": {
+      "baseline_bytes": 86369,
+      "baseline_git_blob": "a9c6555820ec0ed58bf261894eab66d9c459e66e",
+      "baseline_sha256": "69cfbde0256d332bdefc563b7f675a96e66e4644c5a595f2bed0b31e5416909f",
+      "candidate_bytes": 89167,
+      "candidate_git_blob": "19aef5d4a62559a1767bfc4e628c292b867def1f",
+      "candidate_sha256": "17bb1f92f78ef07452634d52363ca137218972bb581f1a65df7135b838da4327"
+    }
+  },
+  "source_unchanged": true,
+  "status": "PASS_NEW_FOUNDATION_RECOVERY_WITH_REUSED_EXACT_CLOSE_BOUNDARY",
+  "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0"
+}
