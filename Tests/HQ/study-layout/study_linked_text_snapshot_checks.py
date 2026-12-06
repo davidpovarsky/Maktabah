@@ -46,6 +46,7 @@ BOUNDARIES = {
     ],
     "explicitBoundaries": [
         "SwiftUI View value copied as a MainActor struct; State wrappers represented by one shared reference storage per view identity",
+        "actual SwiftUI.View protocol supplies the original preconcurrency MainActor isolation context; its EmptyView body is unused",
         "SwiftUI layout and AnnotatedText rendering omitted; original body state predicates and annotation authorization closure are executed",
         "reader properties and controller publication scheduling are boundary objects; original controller identity predicates execute unchanged",
         "provider completions are controlled callbacks injected through the original LibraryStudyRepository; no real-provider acceptance",
@@ -189,7 +190,9 @@ def export_view(source, manifests):
                                  "annotation authorization", manifests)
     retry = exact_expression(source, r"\)\) \{ (retry \+= 1) \}", "retry action", manifests)
     return """import Foundation
-@MainActor struct LinkedTextsBoundary {
+import SwiftUI
+struct LinkedTextsBoundary: View {
+    var body: some View { EmptyView() }
     let links: [LibraryStudyLink]
     let model: LibraryStudyLayoutController
     let reader: ReaderViewModel

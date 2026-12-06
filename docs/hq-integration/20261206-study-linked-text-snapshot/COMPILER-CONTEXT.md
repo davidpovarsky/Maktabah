@@ -1,0 +1,7 @@
+# Original compiler context qualification
+
+The initial portable harness already preserved the original View as a value struct and the nonmutating State setter behavior over shared storage. Its original hydrate was extracted verbatim. On Mac1 it failed before runtime at the unchanged nested submit/addTask pattern with the Swift region-based isolation checker diagnostic. The complete failed attempt is retained separately.
+
+The actual frozen app driver uses Swift language mode 6, no default-isolation override and no strict-concurrency override. Its Clang failure occurred before whole-app Swift semantic acceptance, so no previous app acceptance is asserted. The own-index-bound original PBX project has SHA256 7ab0767a5a351e6bcbfa3e03afd0d40ca5f0e49d11e291597b0b08675159694b and Git blob e3f6d34ee6aa9f4f2a39ef54bf42a3b8fcd27723; project Debug and Release use Swift 6.0. The unrelated legacy MaktabahTests Swift 5 setting is not applicable.
+
+Read-only inspection of the actual Mac1 SDK found the View protocol declared @preconcurrency @MainActor in SwiftUICore.swiftinterface. Preparation 02 therefore uses the actual SwiftUI.View conformance for the boundary struct, with an unused EmptyView body. It retains the same nonmutating state-storage behavior and the exact original hydrate bytes. Product source, fixture assertions and original acceptance flags are unchanged. No rendered SwiftUI/UIKit, app, provider or Study22 acceptance is claimed.
