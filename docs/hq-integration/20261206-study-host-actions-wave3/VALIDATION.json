@@ -1,0 +1,20 @@
+{
+  "base": "5cbd1584c100b6bfdb0133347cf5cf1e5bc177a8",
+  "baseline_assertion_failures": 25,
+  "baseline_cases": 12,
+  "baseline_failed": 7,
+  "baseline_passed": 5,
+  "candidate_assertions": 48,
+  "candidate_cases": 12,
+  "candidate_passed": 12,
+  "existing_toggle_native_replayed": 0,
+  "full_application_acceptance": false,
+  "independent_review": "SOURCE_REVIEW_CLEAR",
+  "native_scope": "NATIVE_ORIGINAL_SWIFT_CALLBACK_COMPONENT_ONLY",
+  "release_scope": "NEXT_WAVE_PROTECTED_BRANCH",
+  "rendered_menu": false,
+  "source_hashes": {
+    "Source/LibraryBackend/StudyLayout/LibraryStudyReaderHost.swift": "47b1a0d665b34363092c1f1c5bc6b73807462b77a70def45072ed6008674c500",
+    "Tests/HQ/study-layout/export_study_host_action_tests.py": "3ecfad4e85186a8ced6662f60bc6d8c61b6ecb24a869583cac0ac887a2756ed0"
+  }
+}

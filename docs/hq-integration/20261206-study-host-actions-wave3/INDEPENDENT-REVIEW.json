@@ -1,0 +1,13 @@
+{
+  "observations": [
+    "All four callbacks capture requestKey",
+    "Default/Clear guard source/current before unchanged assignments",
+    "Move resolves ID in live selected groups before boundary and swap",
+    "Original selectedGroupIDs filters current available groups; isCurrent checks key and exact text bytes",
+    "First-candidate Toggle absent from diff"
+  ],
+  "reviewer": "/root/core_search",
+  "scope": "Read-only source review; no native/UI rerun or credit",
+  "source_sha256": "47b1a0d665b34363092c1f1c5bc6b73807462b77a70def45072ed6008674c500",
+  "status": "SOURCE_REVIEW_CLEAR"
+}
