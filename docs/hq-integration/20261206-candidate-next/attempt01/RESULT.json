@@ -1,0 +1,15 @@
+{
+  "base": "b474116f4cb515190f7323c480e15d1b0ceb12cb",
+  "error": "AssertionError(['Source/Otzaria/Reading/OtzariaLineSourcesService.swift', 'Tests/HQ/study-layout/StudyTextCapabilitiesChecks.swift', 'Tests/HQ/study-layout/study_text_capabilities_checks.py'])",
+  "finished": "2026-12-06T17:27:26.679028+00:00",
+  "free_after": 58467082240,
+  "free_before": 58529452032,
+  "growth_budget_bytes": 1073741824,
+  "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "lease": "/Users/m1/.local/state/mac-storage/leases/9c8770c98eb2a246f739cac4.json",
+  "native_tests_rerun": false,
+  "peer_bytes": 8589934592,
+  "root": "/Users/m1/builds/otz-resume-integration-e4c21e0a",
+  "started": "2026-12-06T17:27:12.882546+00:00",
+  "status": "FAILED_OR_HELD_PRESERVED"
+}

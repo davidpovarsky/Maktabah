@@ -1,0 +1,106 @@
+[
+  {
+    "args": [
+      "git",
+      "-C",
+      "/Users/m1/builds/otz-resume-integration-e4c21e0a",
+      "status",
+      "--porcelain=v1"
+    ],
+    "returncode": 0,
+    "stderr_file": "01.stderr",
+    "stdout_file": "01.stdout"
+  },
+  {
+    "args": [
+      "git",
+      "-C",
+      "/Users/m1/builds/otz-resume-integration-e4c21e0a",
+      "branch",
+      "--show-current"
+    ],
+    "returncode": 0,
+    "stderr_file": "02.stderr",
+    "stdout_file": "02.stdout"
+  },
+  {
+    "args": [
+      "git",
+      "-C",
+      "/Users/m1/builds/otz-resume-integration-e4c21e0a",
+      "merge-base",
+      "--is-ancestor",
+      "b474116f4cb515190f7323c480e15d1b0ceb12cb",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stderr_file": "03.stderr",
+    "stdout_file": "03.stdout"
+  },
+  {
+    "args": [
+      "git",
+      "-C",
+      "/Users/m1/builds/otz-resume-integration-e4c21e0a",
+      "merge-base",
+      "--is-ancestor",
+      "1e9a950f83a04713496b15ff50b7a1798975c17c",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stderr_file": "04.stderr",
+    "stdout_file": "04.stdout"
+  },
+  {
+    "args": [
+      "git",
+      "-C",
+      "/Users/m1/builds/otz-resume-integration-e4c21e0a",
+      "merge-base",
+      "--is-ancestor",
+      "8261090d525d36c2a1776ca82ae2ba5a2fcd943d",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stderr_file": "05.stderr",
+    "stdout_file": "05.stdout"
+  },
+  {
+    "args": [
+      "git",
+      "-C",
+      "/Users/m1/builds/otz-resume-integration-e4c21e0a",
+      "diff",
+      "--name-only",
+      "b474116f4cb515190f7323c480e15d1b0ceb12cb",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stderr_file": "06.stderr",
+    "stdout_file": "06.stdout"
+  },
+  {
+    "args": [
+      "git",
+      "-C",
+      "/Users/m1/builds/otz-resume-integration-e4c21e0a",
+      "status",
+      "--porcelain=v1"
+    ],
+    "returncode": 0,
+    "stderr_file": "07.stderr",
+    "stdout_file": "07.stdout"
+  },
+  {
+    "args": [
+      "git",
+      "-C",
+      "/Users/m1/builds/otz-resume-integration-e4c21e0a",
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stderr_file": "08.stderr",
+    "stdout_file": "08.stdout"
+  }
+]

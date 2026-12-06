@@ -1,0 +1,105 @@
+Merge made by the 'ort' strategy.
+ .../Reading/OtzariaLineSourcesService.swift        | 164 +++++-
+ .../study-layout/StudyTextCapabilitiesChecks.swift | 408 ++++++++++++++
+ .../study-layout/study_text_capabilities_checks.py | 366 +++++++++++++
+ .../ARTIFACTS.json                                 |  22 +
+ .../20261206-study-text-capabilities/FILES.json    |  44 ++
+ .../20261206-study-text-capabilities/HANDOFF.md    | 126 +++++
+ .../PREPARATION.json                               | 229 ++++++++
+ .../PREPARATION.md                                 |  85 +++
+ .../20261206-study-text-capabilities/PRODUCT.diff  | 187 +++++++
+ .../QUERY-DISTRIBUTION.json                        |  38 ++
+ .../RESULTS-FILES.json                             | 198 +++++++
+ .../complete-target-inputs.json.gz                 | Bin 0 -> 180895 bytes
+ .../native-results/RESULT.json                     | 583 +++++++++++++++++++++
+ .../native-results/baseline/BENCH-SQL-0.json       |   1 +
+ .../native-results/baseline/BENCH-SQL-1.json       |   1 +
+ .../native-results/baseline/BENCH-SQL-2.json       |   1 +
+ .../native-results/baseline/OBSERVATION.json       |   1 +
+ .../native-results/baseline/TEXT-PROOF.json.gz     | Bin 0 -> 175630 bytes
+ .../baseline/baseline-compile.stderr               |   0
+ .../baseline/baseline-compile.stdout               |   0
+ .../native-results/baseline/baseline-native.stderr |  18 +
+ .../native-results/baseline/baseline-native.stdout |   1 +
+ .../native-results/candidate/BENCH-SQL-0.json      |   1 +
+ .../native-results/candidate/BENCH-SQL-1.json      |   1 +
+ .../native-results/candidate/BENCH-SQL-2.json      |   1 +
+ .../native-results/candidate/OBSERVATION.json      |   1 +
+ .../native-results/candidate/TEXT-PROOF.json.gz    | Bin 0 -> 175630 bytes
+ .../candidate/candidate-compile.stderr             |   0
+ .../candidate/candidate-compile.stdout             |   0
+ .../candidate/candidate-native.stderr              |  18 +
+ .../candidate/candidate-native.stdout              |   1 +
+ .../native-results/command-1.json                  |  38 ++
+ .../native-results/command-2.json                  |  54 ++
+ .../native-results/command-3.json                  |  13 +
+ .../native-results/command-4.json                  |  54 ++
+ .../native-results/command-5.json                  |  13 +
+ .../native-results/compile-core.stderr             |   0
+ .../native-results/compile-core.stdout             |   0
+ .../native-supervision/ADMISSION.json              |  15 +
+ .../native-supervision/COMMAND.json                |  13 +
+ .../native-supervision/LEASE-CLOSED.json           |  21 +
+ .../native-supervision/RESULT.json                 |  22 +
+ .../native-supervision/stderr.log                  |   1 +
+ .../native-supervision/stdout.log                  |   1 +
+ .../native-supervision/supervisor.py               |  60 +++
+ .../sentinel-native-job.json                       |  36 ++
+ .../source-preparation/ADMISSION.json              |   8 +
+ .../source-preparation/LEASE-CLOSED.json           |  21 +
+ .../source-preparation/RESULT.json                 |  18 +
+ .../source-preparation/stderr.log                  |   0
+ .../source-preparation/stdout.log                  |   1 +
+ .../source-preparation/supervisor.py               |  31 ++
+ 52 files changed, 2915 insertions(+), 1 deletion(-)
+ create mode 100644 Tests/HQ/study-layout/StudyTextCapabilitiesChecks.swift
+ create mode 100644 Tests/HQ/study-layout/study_text_capabilities_checks.py
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/ARTIFACTS.json
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/FILES.json
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/HANDOFF.md
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/PREPARATION.json
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/PREPARATION.md
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/PRODUCT.diff
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/QUERY-DISTRIBUTION.json
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/RESULTS-FILES.json
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/complete-target-inputs.json.gz
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/native-results/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/native-results/baseline/BENCH-SQL-0.json
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/native-results/baseline/BENCH-SQL-1.json
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/native-results/baseline/BENCH-SQL-2.json
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/native-results/baseline/OBSERVATION.json
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/native-results/baseline/TEXT-PROOF.json.gz
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/native-results/baseline/baseline-compile.stderr
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/native-results/baseline/baseline-compile.stdout
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/native-results/baseline/baseline-native.stderr
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/native-results/baseline/baseline-native.stdout
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/native-results/candidate/BENCH-SQL-0.json
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/native-results/candidate/BENCH-SQL-1.json
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/native-results/candidate/BENCH-SQL-2.json
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/native-results/candidate/OBSERVATION.json
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/native-results/candidate/TEXT-PROOF.json.gz
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/native-results/candidate/candidate-compile.stderr
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/native-results/candidate/candidate-compile.stdout
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/native-results/candidate/candidate-native.stderr
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/native-results/candidate/candidate-native.stdout
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/native-results/command-1.json
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/native-results/command-2.json
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/native-results/command-3.json
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/native-results/command-4.json
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/native-results/command-5.json
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/native-results/compile-core.stderr
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/native-results/compile-core.stdout
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/native-supervision/ADMISSION.json
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/native-supervision/COMMAND.json
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/native-supervision/LEASE-CLOSED.json
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/native-supervision/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/native-supervision/stderr.log
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/native-supervision/stdout.log
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/native-supervision/supervisor.py
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/sentinel-native-job.json
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/source-preparation/ADMISSION.json
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/source-preparation/LEASE-CLOSED.json
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/source-preparation/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/source-preparation/stderr.log
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/source-preparation/stdout.log
+ create mode 100644 docs/hq-integration/20261206-study-text-capabilities/source-preparation/supervisor.py

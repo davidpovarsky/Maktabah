@@ -1,0 +1,186 @@
+Merge made by the 'ort' strategy.
+ .../20261206-owned-capacity-recovery/HANDOFF.md    |    29 +
+ .../20261206-owned-capacity-recovery/MANIFEST.json |   456 +
+ .../20261206-owned-capacity-recovery/RESULT.json   |    55 +
+ .../raw/E3-LATER-METADATA-RESTORE-RESULT.json      |    22 +
+ .../raw/PUBLISH-PREPARATION-FAILURE01.json         |     7 +
+ .../CANDIDATES.json.gz                             |   Bin 0 -> 1728418 bytes
+ .../closed-docs-dedup-qualification01/RESULT.json  |    30 +
+ .../PROGRESS.json                                  |   170 +
+ .../RESULT.json                                    |    24 +
+ .../original-manifest.json                         |   192 +
+ .../original-parts-restore.json                    |    86 +
+ .../original-retention-pin.json                    |    13 +
+ .../otzaria-lexical-0000.zst.stderr.log            |     0
+ .../otzaria-lexical-0001.zst.stderr.log            |     0
+ .../otzaria-lexical-0002.zst.stderr.log            |     0
+ .../otzaria-lexical-0003.zst.stderr.log            |     0
+ .../otzaria-lexical-0004.zst.stderr.log            |     0
+ .../otzaria-lexical-0005.zst.stderr.log            |     0
+ .../otzaria-lexical-0006.zst.stderr.log            |     0
+ .../otzaria-lexical-0007.zst.stderr.log            |     0
+ .../otzaria-lexical-0008.zst.stderr.log            |     0
+ .../otzaria-lexical-0009.zst.stderr.log            |     0
+ .../otzaria-lexical-0010.zst.stderr.log            |     0
+ .../otzaria-lexical-0011.zst.stderr.log            |     0
+ .../otzaria-lexical-0012.zst.stderr.log            |     0
+ .../otzaria-lexical-0013.zst.stderr.log            |     0
+ .../otzaria-lexical-0014.zst.stderr.log            |     0
+ .../output-full-metadata.json                      |   208 +
+ .../part-streams.json                              |   167 +
+ .../qualification-driver.py                        |    65 +
+ .../restoration-proof.json                         |    73 +
+ .../retained-meta.json                             |   163 +
+ .../retained-otzaria_index_meta.json               |     7 +
+ .../retained-tantivy-meta.lock                     |     0
+ .../retained-tantivy-writer.lock                   |     0
+ .../stat-witnesses.json                            |   210 +
+ .../ADMISSION.json                                 |   143 +
+ .../closed-native-index-retirement01/PROGRESS.json |    11 +
+ .../closed-native-index-retirement01/RESULT.json   |   172 +
+ .../closed-native-index-retirement01/lsof.stderr   |     0
+ .../closed-native-index-retirement01/lsof.stdout   |     0
+ .../retirement-driver.py                           |    51 +
+ .../raw/e4-immutable-archive-retry01/COMMAND.json  |    17 +
+ .../PREPARATION-FAILURE01.json                     |    10 +
+ .../raw/e4-immutable-archive-retry01/RESULT.json   |    12 +
+ .../raw/e4-immutable-archive-retry01/START.json    |    21 +
+ .../raw/e4-immutable-archive-retry01/stderr.log    |    31 +
+ .../raw/e4-immutable-archive-retry01/stdout.log    |     0
+ .../raw/e4-immutable-archive-retry02/COMMAND.json  |    17 +
+ .../PREPARATION-FAILURE01.json                     |    10 +
+ .../raw/e4-immutable-archive-retry02/RESULT.json   |    21 +
+ .../raw/e4-immutable-archive-retry02/START.json    |    23 +
+ .../raw/e4-immutable-archive-retry02/stderr.log    |    59 +
+ .../raw/e4-immutable-archive-retry02/stdout.log    |     1 +
+ .../CRATE-INVENTORY.json                           |  3027 ++
+ .../RESULT.json                                    |     9 +
+ .../qualification-driver.py                        |    55 +
+ .../RESULT.json                                    |  1232 +
+ .../manifests/components                           |     5 +
+ .../manifests/manifest-cargo-aarch64-apple-darwin  |    44 +
+ .../manifest-rust-std-aarch64-apple-darwin         |    59 +
+ .../manifests/manifest-rust-std-aarch64-apple-ios  |    58 +
+ .../manifest-rust-std-aarch64-apple-ios-sim        |    58 +
+ .../manifests/manifest-rust-std-x86_64-apple-ios   |    57 +
+ .../manifests/manifest-rustc-aarch64-apple-darwin  |    43 +
+ .../manifests/multirust-channel-manifest.toml      | 34373 +++++++++++++++++++
+ .../manifests/multirust-config.toml                |    31 +
+ .../manifests/settings.toml                        |     5 +
+ .../qualification-driver.py                        |    61 +
+ .../raw/old11301-rust-retirement01/ADMISSION.json  |    59 +
+ .../DELETED-CACHE-INVENTORY.json.gz                |   Bin 0 -> 815933 bytes
+ .../raw/old11301-rust-retirement01/PROGRESS.json   |     6 +
+ .../raw/old11301-rust-retirement01/RESULT.json     |    72 +
+ .../registry-lsof.stderr                           |     0
+ .../registry-lsof.stdout                           |     0
+ .../retirement-driver.py                           |    84 +
+ .../stable-aarch64-apple-darwin-lsof.stderr        |     0
+ .../stable-aarch64-apple-darwin-lsof.stdout        |     0
+ .../ADMISSION.json                                 |    19 +
+ .../PRESERVED-RESTORE-FAILURE.json                 |    21 +
+ .../REMOTE-GET.json                                |    10 +
+ .../REMOTE-PUT.json                                |    11 +
+ .../storage-retirement-e3-container01/RESULT.json  |    23 +
+ .../ADMISSION.json                                 |    18 +
+ .../PREDELETION-HOLD01.json                        |    15 +
+ .../REMOTE-VERIFIED.json                           |     1 +
+ .../storage-retirement-e4-container01/RESULT.json  |    22 +
+ .../storage-retirement-e4-container01/lsof.stderr  |     0
+ .../storage-retirement-e4-container01/lsof.stdout  |     0
+ .../storage-retirement-hq-archive01/ADMISSION.json |    18 +
+ .../REMOTE-VERIFIED.json                           |     1 +
+ .../storage-retirement-hq-archive01/RESULT.json    |    23 +
+ 92 files changed, 42096 insertions(+)
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/HANDOFF.md
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/MANIFEST.json
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/E3-LATER-METADATA-RESTORE-RESULT.json
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/PUBLISH-PREPARATION-FAILURE01.json
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/closed-docs-dedup-qualification01/CANDIDATES.json.gz
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/closed-docs-dedup-qualification01/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/closed-native-index-qualification01/PROGRESS.json
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/closed-native-index-qualification01/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/closed-native-index-qualification01/original-manifest.json
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/closed-native-index-qualification01/original-parts-restore.json
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/closed-native-index-qualification01/original-retention-pin.json
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/closed-native-index-qualification01/otzaria-lexical-0000.zst.stderr.log
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/closed-native-index-qualification01/otzaria-lexical-0001.zst.stderr.log
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/closed-native-index-qualification01/otzaria-lexical-0002.zst.stderr.log
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/closed-native-index-qualification01/otzaria-lexical-0003.zst.stderr.log
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/closed-native-index-qualification01/otzaria-lexical-0004.zst.stderr.log
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/closed-native-index-qualification01/otzaria-lexical-0005.zst.stderr.log
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/closed-native-index-qualification01/otzaria-lexical-0006.zst.stderr.log
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/closed-native-index-qualification01/otzaria-lexical-0007.zst.stderr.log
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/closed-native-index-qualification01/otzaria-lexical-0008.zst.stderr.log
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/closed-native-index-qualification01/otzaria-lexical-0009.zst.stderr.log
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/closed-native-index-qualification01/otzaria-lexical-0010.zst.stderr.log
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/closed-native-index-qualification01/otzaria-lexical-0011.zst.stderr.log
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/closed-native-index-qualification01/otzaria-lexical-0012.zst.stderr.log
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/closed-native-index-qualification01/otzaria-lexical-0013.zst.stderr.log
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/closed-native-index-qualification01/otzaria-lexical-0014.zst.stderr.log
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/closed-native-index-qualification01/output-full-metadata.json
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/closed-native-index-qualification01/part-streams.json
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/closed-native-index-qualification01/qualification-driver.py
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/closed-native-index-qualification01/restoration-proof.json
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/closed-native-index-qualification01/retained-meta.json
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/closed-native-index-qualification01/retained-otzaria_index_meta.json
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/closed-native-index-qualification01/retained-tantivy-meta.lock
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/closed-native-index-qualification01/retained-tantivy-writer.lock
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/closed-native-index-qualification01/stat-witnesses.json
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/closed-native-index-retirement01/ADMISSION.json
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/closed-native-index-retirement01/PROGRESS.json
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/closed-native-index-retirement01/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/closed-native-index-retirement01/lsof.stderr
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/closed-native-index-retirement01/lsof.stdout
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/closed-native-index-retirement01/retirement-driver.py
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/e4-immutable-archive-retry01/COMMAND.json
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/e4-immutable-archive-retry01/PREPARATION-FAILURE01.json
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/e4-immutable-archive-retry01/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/e4-immutable-archive-retry01/START.json
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/e4-immutable-archive-retry01/stderr.log
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/e4-immutable-archive-retry01/stdout.log
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/e4-immutable-archive-retry02/COMMAND.json
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/e4-immutable-archive-retry02/PREPARATION-FAILURE01.json
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/e4-immutable-archive-retry02/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/e4-immutable-archive-retry02/START.json
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/e4-immutable-archive-retry02/stderr.log
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/e4-immutable-archive-retry02/stdout.log
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/old11301-rust-registry-qualification02/CRATE-INVENTORY.json
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/old11301-rust-registry-qualification02/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/old11301-rust-registry-qualification02/qualification-driver.py
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/old11301-rust-retirement-qualification01/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/old11301-rust-retirement-qualification01/manifests/components
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/old11301-rust-retirement-qualification01/manifests/manifest-cargo-aarch64-apple-darwin
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/old11301-rust-retirement-qualification01/manifests/manifest-rust-std-aarch64-apple-darwin
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/old11301-rust-retirement-qualification01/manifests/manifest-rust-std-aarch64-apple-ios
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/old11301-rust-retirement-qualification01/manifests/manifest-rust-std-aarch64-apple-ios-sim
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/old11301-rust-retirement-qualification01/manifests/manifest-rust-std-x86_64-apple-ios
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/old11301-rust-retirement-qualification01/manifests/manifest-rustc-aarch64-apple-darwin
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/old11301-rust-retirement-qualification01/manifests/multirust-channel-manifest.toml
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/old11301-rust-retirement-qualification01/manifests/multirust-config.toml
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/old11301-rust-retirement-qualification01/manifests/settings.toml
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/old11301-rust-retirement-qualification01/qualification-driver.py
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/old11301-rust-retirement01/ADMISSION.json
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/old11301-rust-retirement01/DELETED-CACHE-INVENTORY.json.gz
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/old11301-rust-retirement01/PROGRESS.json
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/old11301-rust-retirement01/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/old11301-rust-retirement01/registry-lsof.stderr
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/old11301-rust-retirement01/registry-lsof.stdout
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/old11301-rust-retirement01/retirement-driver.py
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/old11301-rust-retirement01/stable-aarch64-apple-darwin-lsof.stderr
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/old11301-rust-retirement01/stable-aarch64-apple-darwin-lsof.stdout
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/storage-retirement-e3-container01/ADMISSION.json
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/storage-retirement-e3-container01/PRESERVED-RESTORE-FAILURE.json
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/storage-retirement-e3-container01/REMOTE-GET.json
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/storage-retirement-e3-container01/REMOTE-PUT.json
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/storage-retirement-e3-container01/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/storage-retirement-e4-container01/ADMISSION.json
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/storage-retirement-e4-container01/PREDELETION-HOLD01.json
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/storage-retirement-e4-container01/REMOTE-VERIFIED.json
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/storage-retirement-e4-container01/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/storage-retirement-e4-container01/lsof.stderr
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/storage-retirement-e4-container01/lsof.stdout
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/storage-retirement-hq-archive01/ADMISSION.json
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/storage-retirement-hq-archive01/REMOTE-VERIFIED.json
+ create mode 100644 docs/hq-integration/20261206-owned-capacity-recovery/raw/storage-retirement-hq-archive01/RESULT.json
