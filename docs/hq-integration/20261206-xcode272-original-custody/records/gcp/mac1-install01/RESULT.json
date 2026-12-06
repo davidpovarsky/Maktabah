@@ -1,0 +1,10 @@
+{
+  "status": "FAILED_OR_HELD_PRESERVED",
+  "started": "2026-12-06T19:00:24.159482+00:00",
+  "remote": "/Users/m1/builds/otz-xcode272-install-e4c21e0a-01",
+  "receiver_sha256": "4fde77786f399722280f6adb7ba6505f20702081021d9ad799601a062a87114d",
+  "archive_sha256": "1771deb085dcb886093cc7c3d86efb9767816321bb72d303b3f653c3af03f797",
+  "transport_only": true,
+  "error": "BrokenPipeError(32, 'Broken pipe')",
+  "finished": "2026-12-06T19:01:53.610102+00:00"
+}

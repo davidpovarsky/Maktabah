@@ -1,0 +1,28 @@
+{
+  "admission": {
+    "at": "2026-12-06T19:00:25.897984+00:00",
+    "cold_native_requires_later_16Gi_forecast": true,
+    "compiler_frontends": [],
+    "copy_growth": 6442450944,
+    "foreign_ui_test_planning_allowance": 4294967296,
+    "free": 26744287232,
+    "future_native_floor": 10737418240,
+    "os_margin": 4294967296,
+    "peers": [],
+    "preparation_requires_separate_full_12Gi_plus_cold_native_and_OS": true,
+    "required": 25769803776
+  },
+  "cold_native_forecast_bytes": 17179869184,
+  "copy_future_reservation_floor_bytes": 10737418240,
+  "error": "RuntimeError(['Free space fell below preserved OS/future/peer floor'])",
+  "finished": "2026-12-06T19:01:53.445291+00:00",
+  "free_after": 25456156672,
+  "free_before": 26744287232,
+  "global_xcode_select_changed": false,
+  "lease": "/Users/m1/.local/state/mac-storage/leases/187fa65720ce4c2a628cb853.json",
+  "native_build": false,
+  "staging_parent": "/Applications/.otz-xcode272-stage-e4c21e0a-01",
+  "started": "2026-12-06T19:00:25.615121+00:00",
+  "status": "FAILED_OR_HELD_PRESERVED",
+  "target": "/Applications/Xcode_27.2.app"
+}

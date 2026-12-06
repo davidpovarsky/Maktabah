@@ -1,0 +1,21 @@
+{
+  "status": "CPIO_COMPLETE_SAFE_PATHS_AND_SOURCE_MEMBERS_VERIFIED",
+  "at": "2026-12-06T18:56:46.901609+00:00",
+  "archive_sha256": "1771deb085dcb886093cc7c3d86efb9767816321bb72d303b3f653c3af03f797",
+  "archive_bytes": 3254883418,
+  "source_manifest_sha256": "f2da69f071c49c52f6c8a9887ae5185c7287aa473391fa1b0caf7a364b201f17",
+  "entries": 167193,
+  "files": 126027,
+  "symlinks": 11204,
+  "payload_bytes": 10348922356,
+  "source_nodes": 167192,
+  "extra_appledouble_members": 0,
+  "missing_source_nodes": 0,
+  "first_root": ".",
+  "bundle_prefix": "Xcode_27.2.app",
+  "wrapper_directories": [
+    "."
+  ],
+  "prior_attempt": "01 compared wrapper-prefixed names without stripping the observed --keepParent bundle prefix; failed before extraction",
+  "destination_restored": false
+}

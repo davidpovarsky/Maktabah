@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-06T19:01:53.437063+00:00",
+  "free": 25456160768,
+  "issues": [
+    "Free space fell below preserved OS/future/peer floor"
+  ],
+  "phase": "extracting",
+  "preserved_floor": 27917287424,
+  "received_bytes": 944766976,
+  "staging_allocated_bytes": 1225207808
+}

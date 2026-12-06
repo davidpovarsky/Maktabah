@@ -1,0 +1,34 @@
+{
+  "archive_bytes": 3254883418,
+  "archive_format": "original ditto gzip CPIO",
+  "archive_sha256": "1771deb085dcb886093cc7c3d86efb9767816321bb72d303b3f653c3af03f797",
+  "copied_complete_bundle": true,
+  "destination_restored": false,
+  "finished": "2026-12-06T18:46:45.377824+00:00",
+  "free_after": 8776601600,
+  "free_before": 7955533824,
+  "growth_budget_bytes": 134217728,
+  "lease": "/Users/m1/.local/state/mac-storage/leases/d0800e1802418ab2dbbf521e.json",
+  "native_build": false,
+  "peer_bytes": 0,
+  "source": "/Applications/Xcode_27.2.app",
+  "source_after": {
+    "allocated_file_bytes": 4336721920,
+    "files": 126027,
+    "logical_bytes": 10348704014,
+    "nodes": 167192,
+    "sha256": "f2da69f071c49c52f6c8a9887ae5185c7287aa473391fa1b0caf7a364b201f17"
+  },
+  "source_before": {
+    "allocated_file_bytes": 4336721920,
+    "files": 126027,
+    "logical_bytes": 10348704014,
+    "nodes": 167192,
+    "sha256": "f2da69f071c49c52f6c8a9887ae5185c7287aa473391fa1b0caf7a364b201f17"
+  },
+  "source_host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "source_modified": false,
+  "started": "2026-12-06T18:34:27.222371+00:00",
+  "status": "ORIGINAL_BUNDLE_ARCHIVE_STREAMED_AND_SOURCE_UNCHANGED",
+  "xcode_version": "Xcode 27.2\nBuild version 27B52"
+}

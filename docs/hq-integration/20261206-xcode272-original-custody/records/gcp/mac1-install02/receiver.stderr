@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-xcode272-install-e4c21e0a-02/run.py", line 97, in <module>
+    assert actual=={x["path"] for x in expected},("DESTINATION_PATH_SET_MISMATCH",len(actual),len(expected))
+AssertionError: ('DESTINATION_PATH_SET_MISMATCH', 176607, 167192)

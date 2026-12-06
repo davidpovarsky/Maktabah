@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_a394e483b763439d9513c40e599c6d4d/script.py", line 31, in <module>
+    assert key in expected and expected[key]["kind"]=="symlink" and expected[key]["target"]==data,key
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Xcode_27.2.app/Contents/Developer/usr/bin/g++
