@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.12/bin/python3.12",
+    "-B",
+    "/Users/m1/.local/bin/archive-object.py",
+    "get",
+    "--remote",
+    "dev_archive_crypt:evidence/Otzaria/2026-12-06/e4c21e0a/hq02-original-68023/hq02-original-68023.tar.gz",
+    "--sha256",
+    "b1e1da50101d880d08501e07c9591642a84affae1f7b7da93b71add1a86f1f93",
+    "--dest",
+    "/Users/m1/builds/otz-pinned-sourcepackages-custody-e4c21e0a-01/readback-hq02.tar.gz"
+  ],
+  "helper_sha256": "349ddeef7939daec47d3685c2537b807cbff24de835ea2d31182d5f70b58defe",
+  "known_archive_bytes": 392746519,
+  "timeout_seconds": 300
+}

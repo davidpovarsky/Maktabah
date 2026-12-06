@@ -1,0 +1,186 @@
+{
+  "proofs": [
+    {
+      "actual_metadata": {
+        "acl_entries": [],
+        "birthtime_ns": 1796528681396876800,
+        "bytes": 229319680,
+        "flags": 0,
+        "gid": 20,
+        "mode": 420,
+        "mtime_ns": 1796528681514315500,
+        "uid": 501,
+        "xattr_names": []
+      },
+      "at": "2026-12-06T21:04:39.489483+00:00",
+      "expected_metadata": {
+        "acl_entries": [],
+        "birthtime_ns": 1796528681396876800,
+        "bytes": 229319680,
+        "flags": 0,
+        "gid": 20,
+        "mode": 420,
+        "mtime_ns": 1796528681514315500,
+        "uid": 501,
+        "xattr_names": []
+      },
+      "full_bytes_verified": 229319680,
+      "metadata_equal": true,
+      "original_path": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/failed-original-hq02/inputs/SourcePackages.tar",
+      "restored_payload": "/Users/m1/builds/otz-pinned-sourcepackages-custody-e4c21e0a-01/restored/SourcePackages.tar",
+      "sha256": "9326dcb5cd80169971c77abc6b063a3729927d235509bab47f4c22c5276bc8b4"
+    },
+    {
+      "actual_metadata": {
+        "acl_entries": [],
+        "birthtime_ns": 1796572321747042800,
+        "bytes": 229319680,
+        "flags": 0,
+        "gid": 20,
+        "mode": 420,
+        "mtime_ns": 1796572321852835600,
+        "uid": 501,
+        "xattr_names": []
+      },
+      "at": "2026-12-06T21:04:39.604646+00:00",
+      "expected_metadata": {
+        "acl_entries": [],
+        "birthtime_ns": 1796572321747042800,
+        "bytes": 229319680,
+        "flags": 0,
+        "gid": 20,
+        "mode": 420,
+        "mtime_ns": 1796572321852835600,
+        "uid": 501,
+        "xattr_names": []
+      },
+      "full_bytes_verified": 229319680,
+      "metadata_equal": true,
+      "original_path": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/canonical-native-route-01/failed-original-hq-e4-02/inputs/SourcePackages.tar",
+      "restored_payload": "/Users/m1/builds/otz-pinned-sourcepackages-custody-e4c21e0a-01/restored/SourcePackages.tar",
+      "sha256": "9326dcb5cd80169971c77abc6b063a3729927d235509bab47f4c22c5276bc8b4"
+    },
+    {
+      "actual_metadata": {
+        "acl_entries": [],
+        "birthtime_ns": 1796574022238224100,
+        "bytes": 229319680,
+        "flags": 0,
+        "gid": 20,
+        "mode": 420,
+        "mtime_ns": 1796574022474302000,
+        "uid": 501,
+        "xattr_names": []
+      },
+      "at": "2026-12-06T21:04:39.720409+00:00",
+      "expected_metadata": {
+        "acl_entries": [],
+        "birthtime_ns": 1796574022238224100,
+        "bytes": 229319680,
+        "flags": 0,
+        "gid": 20,
+        "mode": 420,
+        "mtime_ns": 1796574022474302000,
+        "uid": 501,
+        "xattr_names": []
+      },
+      "full_bytes_verified": 229319680,
+      "metadata_equal": true,
+      "original_path": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/original-package-recovery-01/failed-original-hq-e4-04/inputs/SourcePackages.tar",
+      "restored_payload": "/Users/m1/builds/otz-pinned-sourcepackages-custody-e4c21e0a-01/restored/SourcePackages.tar",
+      "sha256": "9326dcb5cd80169971c77abc6b063a3729927d235509bab47f4c22c5276bc8b4"
+    },
+    {
+      "actual_metadata": {
+        "acl_entries": [],
+        "birthtime_ns": 1796498931817805000,
+        "bytes": 229319830,
+        "flags": 0,
+        "gid": 20,
+        "mode": 420,
+        "mtime_ns": 1796498947949732400,
+        "uid": 501,
+        "xattr_names": []
+      },
+      "at": "2026-12-06T21:04:39.834581+00:00",
+      "expected_metadata": {
+        "acl_entries": [],
+        "birthtime_ns": 1796498931817805000,
+        "bytes": 229319830,
+        "flags": 0,
+        "gid": 20,
+        "mode": 420,
+        "mtime_ns": 1796498947949732400,
+        "uid": 501,
+        "xattr_names": []
+      },
+      "full_bytes_verified": 229319830,
+      "metadata_equal": true,
+      "original_path": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/failed-original-hq02/inputs/12763481138.zip",
+      "restored_payload": "/Users/m1/builds/otz-pinned-sourcepackages-custody-e4c21e0a-01/restored/12763481138.zip",
+      "sha256": "9c0eb8afe950b93d40ed78507da45a7050babc39945f7fa3ae47d29db1686fdd"
+    },
+    {
+      "actual_metadata": {
+        "acl_entries": [],
+        "birthtime_ns": 1796572321593228300,
+        "bytes": 229319830,
+        "flags": 0,
+        "gid": 20,
+        "mode": 420,
+        "mtime_ns": 1796572321640837400,
+        "uid": 501,
+        "xattr_names": []
+      },
+      "at": "2026-12-06T21:04:39.948812+00:00",
+      "expected_metadata": {
+        "acl_entries": [],
+        "birthtime_ns": 1796572321593228300,
+        "bytes": 229319830,
+        "flags": 0,
+        "gid": 20,
+        "mode": 420,
+        "mtime_ns": 1796572321640837400,
+        "uid": 501,
+        "xattr_names": []
+      },
+      "full_bytes_verified": 229319830,
+      "metadata_equal": true,
+      "original_path": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/canonical-native-route-01/failed-original-hq-e4-02/inputs/12763481138.zip",
+      "restored_payload": "/Users/m1/builds/otz-pinned-sourcepackages-custody-e4c21e0a-01/restored/12763481138.zip",
+      "sha256": "9c0eb8afe950b93d40ed78507da45a7050babc39945f7fa3ae47d29db1686fdd"
+    },
+    {
+      "actual_metadata": {
+        "acl_entries": [],
+        "birthtime_ns": 1796574021999693000,
+        "bytes": 229319830,
+        "flags": 0,
+        "gid": 20,
+        "mode": 420,
+        "mtime_ns": 1796574022078175500,
+        "uid": 501,
+        "xattr_names": []
+      },
+      "at": "2026-12-06T21:04:40.062358+00:00",
+      "expected_metadata": {
+        "acl_entries": [],
+        "birthtime_ns": 1796574021999693000,
+        "bytes": 229319830,
+        "flags": 0,
+        "gid": 20,
+        "mode": 420,
+        "mtime_ns": 1796574022078175500,
+        "uid": 501,
+        "xattr_names": []
+      },
+      "full_bytes_verified": 229319830,
+      "metadata_equal": true,
+      "original_path": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/original-package-recovery-01/failed-original-hq-e4-04/inputs/12763481138.zip",
+      "restored_payload": "/Users/m1/builds/otz-pinned-sourcepackages-custody-e4c21e0a-01/restored/12763481138.zip",
+      "sha256": "9c0eb8afe950b93d40ed78507da45a7050babc39945f7fa3ae47d29db1686fdd"
+    }
+  ],
+  "sequential_two_payload_restore_of_all_six_metadata_records": true,
+  "source_files_modified": false
+}

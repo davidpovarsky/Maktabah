@@ -1,0 +1,21 @@
+{
+  "archive_helper_sha256": "349ddeef7939daec47d3685c2537b807cbff24de835ea2d31182d5f70b58defe",
+  "child_pid": null,
+  "derived": "/Users/m1/caches/managed/derived/3f71f38489dd06bf1d48118c",
+  "estimate_incremental_bytes": 1073741824,
+  "job_key": "3f71f38489dd06bf1d48118c",
+  "owner": "/root/build_release",
+  "package_key": "f68c9eb433c1710cccb5e160",
+  "packages": "/Users/m1/caches/managed/packages/f68c9eb433c1710cccb5e160",
+  "pid": 24302,
+  "profile": "otz-pinned-sourcepackages-custody-readback-e4c21e0a-01",
+  "project": "Maktabah / Otzaria",
+  "retirement_authorized": false,
+  "scope": "Read-only six pinned source containers on Mac2; new Mac1 restoration only; no retirement, native build/test or source mutation",
+  "source_sha256": "8cfdc1bae0d8702c03fd69bf9267d612328f8f6baab4c258974e8822a679c887",
+  "sources": "/Users/m1/caches/managed/sources/3f71f38489dd06bf1d48118c",
+  "started": "2026-12-06T21:04:18.285275+00:00",
+  "state": "running",
+  "workspace": "/Users/m1/builds/otz-pinned-sourcepackages-custody-e4c21e0a-01",
+  "workspace_lock_key": "5af66089b165205639338197.workspace.lock"
+}

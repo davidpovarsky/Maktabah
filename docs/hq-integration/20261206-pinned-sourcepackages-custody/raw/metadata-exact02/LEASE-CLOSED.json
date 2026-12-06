@@ -1,0 +1,23 @@
+{
+  "child_pid": null,
+  "derived": "/Users/m1/caches/managed/derived/c02e13e0186c6dfd89362f3b",
+  "estimate_incremental_bytes": 0,
+  "exit_code": 0,
+  "finished": "2026-12-06T21:09:17.745255+00:00",
+  "free_after": 34709430272,
+  "job_key": "c02e13e0186c6dfd89362f3b",
+  "owner": "/root/build_release",
+  "package_key": "b4c8557025ff2744c46373a3",
+  "packages": "/Users/m1/caches/managed/packages/b4c8557025ff2744c46373a3",
+  "pid": 29398,
+  "profile": "otz-pinned-sourcepackages-exact-metadata-e4c21e0a-02",
+  "project": "Maktabah / Otzaria",
+  "raw_source_sha256": "66d2fe915bb180d4c620990fe7792bb7f74532e0fc6ca71c1b856cef0679278f",
+  "retirement_authorized": false,
+  "scope": "Correct exact-nanosecond receipt transport and restore metadata only; reuse genuine archive and complete payload/member evidence",
+  "sources": "/Users/m1/caches/managed/sources/c02e13e0186c6dfd89362f3b",
+  "started": "2026-12-06T21:09:17.281398+00:00",
+  "state": "finished",
+  "workspace": "/Users/m1/builds/otz-pinned-sourcepackages-custody-e4c21e0a-01/metadata-exact02",
+  "workspace_lock_key": "f475e7f1e116cbb0d5ea8cd8.workspace.lock"
+}

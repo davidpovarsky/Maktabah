@@ -1,0 +1,285 @@
+{
+  "raw_original_integer_bytes_preserved": true,
+  "records": [
+    {
+      "compression": null,
+      "original_bytes": 12379,
+      "original_sha256": "8cfdc1bae0d8702c03fd69bf9267d612328f8f6baab4c258974e8822a679c887",
+      "published_bytes": 12379,
+      "published_path": "raw/attempt01/SOURCE.json",
+      "published_sha256": "8cfdc1bae0d8702c03fd69bf9267d612328f8f6baab4c258974e8822a679c887",
+      "source": "/Users/m1/builds/otz-pinned-sourcepackages-custody-e4c21e0a-01/SOURCE.json"
+    },
+    {
+      "compression": null,
+      "original_bytes": 5600,
+      "original_sha256": "771a2c91d2adff9dbd3d904cf83e515061ad25229fa0938bc0c098a54d7d9b47",
+      "published_bytes": 5600,
+      "published_path": "raw/attempt01/observe-original-source-readonly.py",
+      "published_sha256": "771a2c91d2adff9dbd3d904cf83e515061ad25229fa0938bc0c098a54d7d9b47",
+      "source": "/Users/m1/builds/otz-pinned-sourcepackages-custody-e4c21e0a-01/observe-original-source-readonly.py"
+    },
+    {
+      "compression": null,
+      "original_bytes": 10785,
+      "original_sha256": "631bcdaea871945909a04da7215809ca863987aaabdf8b3efb44df2f2eeb2959",
+      "published_bytes": 10785,
+      "published_path": "raw/attempt01/qualify-pinned-custody.py",
+      "published_sha256": "631bcdaea871945909a04da7215809ca863987aaabdf8b3efb44df2f2eeb2959",
+      "source": "/Users/m1/builds/otz-pinned-sourcepackages-custody-e4c21e0a-01/qualify-pinned-custody.py"
+    },
+    {
+      "compression": null,
+      "original_bytes": 404,
+      "original_sha256": "bca8fe7dc7b4633e3ab8df08ba72e751f54b8dac97ed1ad3db233a6d57f3e8eb",
+      "published_bytes": 404,
+      "published_path": "raw/attempt01/ADMISSION.json",
+      "published_sha256": "bca8fe7dc7b4633e3ab8df08ba72e751f54b8dac97ed1ad3db233a6d57f3e8eb",
+      "source": "/Users/m1/builds/otz-pinned-sourcepackages-custody-e4c21e0a-01/ADMISSION.json"
+    },
+    {
+      "compression": null,
+      "original_bytes": 1110,
+      "original_sha256": "cde680d4a54878897ced37c55db614231dba2a4b7728f888e30724ecc7b93d90",
+      "published_bytes": 1110,
+      "published_path": "raw/attempt01/START.json",
+      "published_sha256": "cde680d4a54878897ced37c55db614231dba2a4b7728f888e30724ecc7b93d90",
+      "source": "/Users/m1/builds/otz-pinned-sourcepackages-custody-e4c21e0a-01/START.json"
+    },
+    {
+      "compression": null,
+      "original_bytes": 605,
+      "original_sha256": "3358c988ec0ec71f523794425e5f670dce7a7ab22e027abceffebbcd38fc8b7c",
+      "published_bytes": 605,
+      "published_path": "raw/attempt01/ARCHIVE-GET-COMMAND.json",
+      "published_sha256": "3358c988ec0ec71f523794425e5f670dce7a7ab22e027abceffebbcd38fc8b7c",
+      "source": "/Users/m1/builds/otz-pinned-sourcepackages-custody-e4c21e0a-01/ARCHIVE-GET-COMMAND.json"
+    },
+    {
+      "compression": null,
+      "original_bytes": 452,
+      "original_sha256": "28a4b0ee5e667f02846c66c8194c21c85ae29dee266cebf007bc4a4c894ba536",
+      "published_bytes": 452,
+      "published_path": "raw/attempt01/archive-get.stdout",
+      "published_sha256": "28a4b0ee5e667f02846c66c8194c21c85ae29dee266cebf007bc4a4c894ba536",
+      "source": "/Users/m1/builds/otz-pinned-sourcepackages-custody-e4c21e0a-01/archive-get.stdout"
+    },
+    {
+      "compression": null,
+      "original_bytes": 263,
+      "original_sha256": "505dfe2050d5498d539af4c6483d6c03dde3a3ae790b22ae21c8f4ad72b616c3",
+      "published_bytes": 263,
+      "published_path": "raw/attempt01/archive-get.stderr",
+      "published_sha256": "505dfe2050d5498d539af4c6483d6c03dde3a3ae790b22ae21c8f4ad72b616c3",
+      "source": "/Users/m1/builds/otz-pinned-sourcepackages-custody-e4c21e0a-01/archive-get.stderr"
+    },
+    {
+      "compression": null,
+      "original_bytes": 759,
+      "original_sha256": "ebfda70a913a65ab26b2e31e470015375215e1630c7e60b00c0113f95bee1a5e",
+      "published_bytes": 759,
+      "published_path": "raw/attempt01/OUTER-ARCHIVE-MEMBERS.json",
+      "published_sha256": "ebfda70a913a65ab26b2e31e470015375215e1630c7e60b00c0113f95bee1a5e",
+      "source": "/Users/m1/builds/otz-pinned-sourcepackages-custody-e4c21e0a-01/OUTER-ARCHIVE-MEMBERS.json"
+    },
+    {
+      "compression": null,
+      "original_bytes": 416,
+      "original_sha256": "ee2ac85bc223b6667203e00e76258ad3b1caf8d5c384d2c00ede17724eafd6b5",
+      "published_bytes": 416,
+      "published_path": "raw/attempt01/ZIP-MEMBERSHIP.json",
+      "published_sha256": "ee2ac85bc223b6667203e00e76258ad3b1caf8d5c384d2c00ede17724eafd6b5",
+      "source": "/Users/m1/builds/otz-pinned-sourcepackages-custody-e4c21e0a-01/ZIP-MEMBERSHIP.json"
+    },
+    {
+      "compression": "gzip-lossless",
+      "original_bytes": 953584,
+      "original_sha256": "4f7472ff89655312254d3fc7e4d3f621c2f1eebbe1abb8f23b910bf0533ab32e",
+      "published_bytes": 112634,
+      "published_path": "raw/attempt01/TAR-MEMBERSHIP.json.gz",
+      "published_sha256": "77fe4d43e184601d606b595d28da922f7d0c36f5a074f812e563abf59ef52b2d",
+      "source": "/Users/m1/builds/otz-pinned-sourcepackages-custody-e4c21e0a-01/TAR-MEMBERSHIP.json"
+    },
+    {
+      "compression": null,
+      "original_bytes": 6581,
+      "original_sha256": "641816e9691b3ddc6c4f24daf94c976d82ca0f9cc0ca9120f22518a7a22e0ed7",
+      "published_bytes": 6581,
+      "published_path": "raw/attempt01/DARWIN-METADATA-RESTORE.json",
+      "published_sha256": "641816e9691b3ddc6c4f24daf94c976d82ca0f9cc0ca9120f22518a7a22e0ed7",
+      "source": "/Users/m1/builds/otz-pinned-sourcepackages-custody-e4c21e0a-01/DARWIN-METADATA-RESTORE.json"
+    },
+    {
+      "compression": null,
+      "original_bytes": 1445,
+      "original_sha256": "e75412fa08f76fa71fe676c767cde58d793be82201452c6789b3bf7cdb0b51f1",
+      "published_bytes": 1445,
+      "published_path": "raw/attempt01/RESULT.json",
+      "published_sha256": "e75412fa08f76fa71fe676c767cde58d793be82201452c6789b3bf7cdb0b51f1",
+      "source": "/Users/m1/builds/otz-pinned-sourcepackages-custody-e4c21e0a-01/RESULT.json"
+    },
+    {
+      "compression": null,
+      "original_bytes": 1199,
+      "original_sha256": "1888d30b46e16b55713f9578720c92b001e4657e5325af0aac996f564deb8c6a",
+      "published_bytes": 1199,
+      "published_path": "raw/attempt01/LEASE-CLOSED.json",
+      "published_sha256": "1888d30b46e16b55713f9578720c92b001e4657e5325af0aac996f564deb8c6a",
+      "source": "/Users/m1/builds/otz-pinned-sourcepackages-custody-e4c21e0a-01/LEASE-CLOSED.json"
+    },
+    {
+      "compression": null,
+      "original_bytes": 1258,
+      "original_sha256": "923c42234dbc1e6240b54e0387c04ae893c24295f124335a15e4720919f4cbb5",
+      "published_bytes": 1258,
+      "published_path": "raw/attempt01/supervisor.stdout.log",
+      "published_sha256": "923c42234dbc1e6240b54e0387c04ae893c24295f124335a15e4720919f4cbb5",
+      "source": "/Users/m1/builds/otz-pinned-sourcepackages-custody-e4c21e0a-01/supervisor.stdout.log"
+    },
+    {
+      "compression": null,
+      "original_bytes": 10382,
+      "original_sha256": "66d2fe915bb180d4c620990fe7792bb7f74532e0fc6ca71c1b856cef0679278f",
+      "published_bytes": 10382,
+      "published_path": "raw/metadata-exact02/SOURCE.json",
+      "published_sha256": "66d2fe915bb180d4c620990fe7792bb7f74532e0fc6ca71c1b856cef0679278f",
+      "source": "/Users/m1/builds/otz-pinned-sourcepackages-custody-e4c21e0a-01/metadata-exact02/SOURCE.json"
+    },
+    {
+      "compression": null,
+      "original_bytes": 3325,
+      "original_sha256": "af805b0e8b18d2e7241b0281b7043acd6aea2cb89917ccee7d8cd3df8db95262",
+      "published_bytes": 3325,
+      "published_path": "raw/metadata-exact02/MAC2-FINAL-SOURCE.json",
+      "published_sha256": "af805b0e8b18d2e7241b0281b7043acd6aea2cb89917ccee7d8cd3df8db95262",
+      "source": "/Users/m1/builds/otz-pinned-sourcepackages-custody-e4c21e0a-01/metadata-exact02/MAC2-FINAL-SOURCE.json"
+    },
+    {
+      "compression": null,
+      "original_bytes": 358,
+      "original_sha256": "175fdf3379c4726dbf28c5c489f8adbfb194b1c90b1b6a67c0acc8641712dd9a",
+      "published_bytes": 358,
+      "published_path": "raw/metadata-exact02/attempt01-final-equality-failure.log",
+      "published_sha256": "175fdf3379c4726dbf28c5c489f8adbfb194b1c90b1b6a67c0acc8641712dd9a",
+      "source": "/Users/m1/builds/otz-pinned-sourcepackages-custody-e4c21e0a-01/metadata-exact02/attempt01-final-equality-failure.log"
+    },
+    {
+      "compression": null,
+      "original_bytes": 5203,
+      "original_sha256": "3fda5b92fb4d9200f4dfc2ac79657c087829b1a9cd9d5f1e71550f4a3337b17b",
+      "published_bytes": 5203,
+      "published_path": "raw/metadata-exact02/attempt01-final-delta.json",
+      "published_sha256": "3fda5b92fb4d9200f4dfc2ac79657c087829b1a9cd9d5f1e71550f4a3337b17b",
+      "source": "/Users/m1/builds/otz-pinned-sourcepackages-custody-e4c21e0a-01/metadata-exact02/attempt01-final-delta.json"
+    },
+    {
+      "compression": null,
+      "original_bytes": 5600,
+      "original_sha256": "771a2c91d2adff9dbd3d904cf83e515061ad25229fa0938bc0c098a54d7d9b47",
+      "published_bytes": 5600,
+      "published_path": "raw/metadata-exact02/observe-original-source-readonly.py",
+      "published_sha256": "771a2c91d2adff9dbd3d904cf83e515061ad25229fa0938bc0c098a54d7d9b47",
+      "source": "/Users/m1/builds/otz-pinned-sourcepackages-custody-e4c21e0a-01/metadata-exact02/observe-original-source-readonly.py"
+    },
+    {
+      "compression": null,
+      "original_bytes": 14895,
+      "original_sha256": "f20878135b2133b99143f4f00748da05c6685ee3f3490d47d3c752ceffca56a8",
+      "published_bytes": 14895,
+      "published_path": "raw/metadata-exact02/verify-exact-original-source.py",
+      "published_sha256": "f20878135b2133b99143f4f00748da05c6685ee3f3490d47d3c752ceffca56a8",
+      "source": "/Users/m1/builds/otz-pinned-sourcepackages-custody-e4c21e0a-01/metadata-exact02/verify-exact-original-source.py"
+    },
+    {
+      "compression": null,
+      "original_bytes": 8350,
+      "original_sha256": "4d88729728c143c1c870ff0b17b1bd7ede769e2a1cc5df986dc824e78c8b5c49",
+      "published_bytes": 8350,
+      "published_path": "raw/metadata-exact02/restore-exact-metadata.py",
+      "published_sha256": "4d88729728c143c1c870ff0b17b1bd7ede769e2a1cc5df986dc824e78c8b5c49",
+      "source": "/Users/m1/builds/otz-pinned-sourcepackages-custody-e4c21e0a-01/metadata-exact02/restore-exact-metadata.py"
+    },
+    {
+      "compression": null,
+      "original_bytes": 181,
+      "original_sha256": "5f102bf7dbb9e4233fdff55490b31e4de66b25a3bc032da04db3da8a88bec541",
+      "published_bytes": 181,
+      "published_path": "raw/metadata-exact02/ADMISSION.json",
+      "published_sha256": "5f102bf7dbb9e4233fdff55490b31e4de66b25a3bc032da04db3da8a88bec541",
+      "source": "/Users/m1/builds/otz-pinned-sourcepackages-custody-e4c21e0a-01/metadata-exact02/ADMISSION.json"
+    },
+    {
+      "compression": null,
+      "original_bytes": 1034,
+      "original_sha256": "d0632a0178deaf23dacd2b5695cfdd1c3c435dd52995ef04a5d12cbdb4d9074a",
+      "published_bytes": 1034,
+      "published_path": "raw/metadata-exact02/START.json",
+      "published_sha256": "d0632a0178deaf23dacd2b5695cfdd1c3c435dd52995ef04a5d12cbdb4d9074a",
+      "source": "/Users/m1/builds/otz-pinned-sourcepackages-custody-e4c21e0a-01/metadata-exact02/START.json"
+    },
+    {
+      "compression": null,
+      "original_bytes": 6804,
+      "original_sha256": "a894d1d2f01fc5e61e28ce037e33ec28ffeafd393d49a5fd411954917b94968f",
+      "published_bytes": 6804,
+      "published_path": "raw/metadata-exact02/PRECISION-FAILURE-DIAGNOSIS.json",
+      "published_sha256": "a894d1d2f01fc5e61e28ce037e33ec28ffeafd393d49a5fd411954917b94968f",
+      "source": "/Users/m1/builds/otz-pinned-sourcepackages-custody-e4c21e0a-01/metadata-exact02/PRECISION-FAILURE-DIAGNOSIS.json"
+    },
+    {
+      "compression": null,
+      "original_bytes": 6404,
+      "original_sha256": "33ea52086687547520350cdb17a5fff8ca1f0dacc20df4342a94a59e55de03d9",
+      "published_bytes": 6404,
+      "published_path": "raw/metadata-exact02/EXACT-DARWIN-METADATA-RESTORE.json",
+      "published_sha256": "33ea52086687547520350cdb17a5fff8ca1f0dacc20df4342a94a59e55de03d9",
+      "source": "/Users/m1/builds/otz-pinned-sourcepackages-custody-e4c21e0a-01/metadata-exact02/EXACT-DARWIN-METADATA-RESTORE.json"
+    },
+    {
+      "compression": null,
+      "original_bytes": 1602,
+      "original_sha256": "c8d75d3f499fd79346fe97cbbab9f7ef8b40e9a581cbc302774b7cb4fb4a4b0f",
+      "published_bytes": 1602,
+      "published_path": "raw/metadata-exact02/RESULT.json",
+      "published_sha256": "c8d75d3f499fd79346fe97cbbab9f7ef8b40e9a581cbc302774b7cb4fb4a4b0f",
+      "source": "/Users/m1/builds/otz-pinned-sourcepackages-custody-e4c21e0a-01/metadata-exact02/RESULT.json"
+    },
+    {
+      "compression": null,
+      "original_bytes": 1125,
+      "original_sha256": "35601e9a3ee4574b9c61efc376ab024c156e766f2d0ab40e763ce467b960fa32",
+      "published_bytes": 1125,
+      "published_path": "raw/metadata-exact02/LEASE-CLOSED.json",
+      "published_sha256": "35601e9a3ee4574b9c61efc376ab024c156e766f2d0ab40e763ce467b960fa32",
+      "source": "/Users/m1/builds/otz-pinned-sourcepackages-custody-e4c21e0a-01/metadata-exact02/LEASE-CLOSED.json"
+    },
+    {
+      "compression": null,
+      "original_bytes": 1081,
+      "original_sha256": "8afc5a9398f6851ae066af0d68b0b87a46a5fbb837f6cffd4b93b3b167126624",
+      "published_bytes": 1081,
+      "published_path": "raw/metadata-exact02/supervisor.stdout.log",
+      "published_sha256": "8afc5a9398f6851ae066af0d68b0b87a46a5fbb837f6cffd4b93b3b167126624",
+      "source": "/Users/m1/builds/otz-pinned-sourcepackages-custody-e4c21e0a-01/metadata-exact02/supervisor.stdout.log"
+    },
+    {
+      "compression": null,
+      "original_bytes": 614,
+      "original_sha256": "184c45da60cf9e62e875f86dd3f052fe373499a46602fc14e356b372a057c3dc",
+      "published_bytes": 614,
+      "published_path": "raw/publication/SETUP-FAILURE01.log",
+      "published_sha256": "184c45da60cf9e62e875f86dd3f052fe373499a46602fc14e356b372a057c3dc",
+      "source": "/Users/m1/builds/otz-pinned-sourcepackages-custody-e4c21e0a-01/publication02/SETUP-FAILURE01.log"
+    },
+    {
+      "compression": null,
+      "original_bytes": 10986,
+      "original_sha256": "b70c3ad0014cad441030afd0be73c9925a4226f5739b5951920b3a7c6746e81a",
+      "published_bytes": 10986,
+      "published_path": "raw/publication/pack-custody-evidence.py",
+      "published_sha256": "b70c3ad0014cad441030afd0be73c9925a4226f5739b5951920b3a7c6746e81a",
+      "source": "/Users/m1/builds/otz-pinned-sourcepackages-custody-e4c21e0a-01/publication02/pack-custody-evidence.py"
+    }
+  ],
+  "retirement_authorized": false
+}

@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_2fdc9785413a4a4eb44dacf533b2a028/script.py", line 42, in <module>
+    assert observed==row["identity"] and m==row["metadata"],"Source observation identity or complete metadata changed"
+AssertionError: Source observation identity or complete metadata changed

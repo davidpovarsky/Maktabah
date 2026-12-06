@@ -1,0 +1,29 @@
+{
+  "attempt01_precision_failure_preserved": true,
+  "current_exact_retirement_eligibility_not_granted": true,
+  "files": 6,
+  "final_mac2_identity_receipt_sha256": "af805b0e8b18d2e7241b0281b7043acd6aea2cb89917ccee7d8cd3df8db95262",
+  "finished": "2026-12-06T21:09:17.744714+00:00",
+  "metadata_receipt_sha256": "33ea52086687547520350cdb17a5fff8ca1f0dacc20df4342a94a59e55de03d9",
+  "metadata_variants": 6,
+  "native_credit": false,
+  "prior_archive_receipt": {
+    "at": "2026-12-06T21:04:35.809097+00:00",
+    "bytes": 392746519,
+    "destination": "/Users/m1/builds/otz-pinned-sourcepackages-custody-e4c21e0a-01/readback-hq02.tar.gz",
+    "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "remote": "dev_archive_crypt:evidence/Otzaria/2026-12-06/e4c21e0a/hq02-original-68023/hq02-original-68023.tar.gz",
+    "schema": 1,
+    "sha256": "b1e1da50101d880d08501e07c9591642a84affae1f7b7da93b71add1a86f1f93",
+    "status": "VERIFIED_RESTORE_OK"
+  },
+  "prior_closed_lease_sha256": "1888d30b46e16b55713f9578720c92b001e4657e5325af0aac996f564deb8c6a",
+  "prior_result_sha256": "e75412fa08f76fa71fe676c767cde58d793be82201452c6789b3bf7cdb0b51f1",
+  "raw_source_sha256": "66d2fe915bb180d4c620990fe7792bb7f74532e0fc6ca71c1b856cef0679278f",
+  "retirement_authorized": false,
+  "source_mutations": 0,
+  "source_pin_preserved_verbatim": true,
+  "status": "SIX_PINNED_CONTAINERS_EXACT_BYTES_AND_DARWIN_METADATA_RESTORABLE",
+  "tar_membership_sha256": "4f7472ff89655312254d3fc7e4d3f621c2f1eebbe1abb8f23b910bf0533ab32e",
+  "zip_membership_sha256": "ee2ac85bc223b6667203e00e76258ad3b1caf8d5c384d2c00ede17724eafd6b5"
+}

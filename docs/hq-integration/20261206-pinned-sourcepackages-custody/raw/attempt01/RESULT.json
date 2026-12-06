@@ -1,0 +1,28 @@
+{
+  "actual_fresh_mac2_final_identity_check_required_before_any_later_decision": true,
+  "archive_receipt": {
+    "at": "2026-12-06T21:04:35.809097+00:00",
+    "bytes": 392746519,
+    "destination": "/Users/m1/builds/otz-pinned-sourcepackages-custody-e4c21e0a-01/readback-hq02.tar.gz",
+    "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "remote": "dev_archive_crypt:evidence/Otzaria/2026-12-06/e4c21e0a/hq02-original-68023/hq02-original-68023.tar.gz",
+    "schema": 1,
+    "sha256": "b1e1da50101d880d08501e07c9591642a84affae1f7b7da93b71add1a86f1f93",
+    "status": "VERIFIED_RESTORE_OK"
+  },
+  "archive_sha256": "b1e1da50101d880d08501e07c9591642a84affae1f7b7da93b71add1a86f1f93",
+  "darwin_metadata_restore_sha256": "641816e9691b3ddc6c4f24daf94c976d82ca0f9cc0ca9120f22518a7a22e0ed7",
+  "files": 6,
+  "finished": "2026-12-06T21:04:40.063213+00:00",
+  "logical_bytes": 1375918530,
+  "native_credit": false,
+  "retirement_authorized": false,
+  "source_mutations": 0,
+  "source_pin_preserved_verbatim": true,
+  "source_receipt_sha256": "8cfdc1bae0d8702c03fd69bf9267d612328f8f6baab4c258974e8822a679c887",
+  "status": "SIX_PINNED_CONTAINERS_FULL_BYTES_AND_DARWIN_METADATA_RESTORABLE",
+  "tar_member_count": 2842,
+  "tar_membership_sha256": "4f7472ff89655312254d3fc7e4d3f621c2f1eebbe1abb8f23b910bf0533ab32e",
+  "tar_regular_payload_bytes": 227285756,
+  "zip_membership_sha256": "ee2ac85bc223b6667203e00e76258ad3b1caf8d5c384d2c00ede17724eafd6b5"
+}

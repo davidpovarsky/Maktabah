@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-06T21:04:18.297681+00:00",
+  "free_bytes": 28107272192,
+  "locks": [
+    "/Users/m1/.local/state/mac-storage/maintenance.lock",
+    "/Users/m1/caches/.scaleway-cache-maintenance.lock",
+    "/Users/m1/.local/state/mac-storage/locks/5af66089b165205639338197.workspace.lock"
+  ],
+  "os_margin_bytes": 4294967296,
+  "own_bytes": 1073741824,
+  "peers": [],
+  "required_bytes": 5368709120
+}

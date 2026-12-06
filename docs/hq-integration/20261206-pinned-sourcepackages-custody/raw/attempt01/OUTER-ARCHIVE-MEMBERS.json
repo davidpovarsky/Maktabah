@@ -1,0 +1,26 @@
+{
+  "archive_sha256": "b1e1da50101d880d08501e07c9591642a84affae1f7b7da93b71add1a86f1f93",
+  "selected": {
+    "12763481138.zip": {
+      "gid": 20,
+      "member": "failed-original-hq02/inputs/12763481138.zip",
+      "mode": 420,
+      "mtime": 1796498947,
+      "pax_headers": {},
+      "sha256": "9c0eb8afe950b93d40ed78507da45a7050babc39945f7fa3ae47d29db1686fdd",
+      "size": 229319830,
+      "uid": 501
+    },
+    "SourcePackages.tar": {
+      "gid": 20,
+      "member": "failed-original-hq02/inputs/SourcePackages.tar",
+      "mode": 420,
+      "mtime": 1796528681,
+      "pax_headers": {},
+      "sha256": "9326dcb5cd80169971c77abc6b063a3729927d235509bab47f4c22c5276bc8b4",
+      "size": 229319680,
+      "uid": 501
+    }
+  },
+  "total_members": 235
+}

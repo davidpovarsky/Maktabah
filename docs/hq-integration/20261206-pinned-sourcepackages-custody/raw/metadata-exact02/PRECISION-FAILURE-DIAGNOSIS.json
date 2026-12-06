@@ -1,0 +1,201 @@
+{
+  "cause": "Original Python stdout preserves integer nanoseconds; intermediary JavaScript JSON.parse/JSON.stringify rounded them. This continuation transports the original stdout bytes as an opaque string.",
+  "differences": [
+    {
+      "difference": 124,
+      "original_exact_integer": 1796528681514315624,
+      "path": "/records/0/identity/ctime_ns",
+      "rounded_attempt01_integer": 1796528681514315500
+    },
+    {
+      "difference": 124,
+      "original_exact_integer": 1796528681514315624,
+      "path": "/records/0/identity/mtime_ns",
+      "rounded_attempt01_integer": 1796528681514315500
+    },
+    {
+      "difference": 32,
+      "original_exact_integer": 1796528681396876832,
+      "path": "/records/0/metadata/birthtime_ns",
+      "rounded_attempt01_integer": 1796528681396876800
+    },
+    {
+      "difference": 124,
+      "original_exact_integer": 1796528681514315624,
+      "path": "/records/0/metadata/mtime_ns",
+      "rounded_attempt01_integer": 1796528681514315500
+    },
+    {
+      "difference": 67,
+      "original_exact_integer": 1796572321852835667,
+      "path": "/records/1/identity/ctime_ns",
+      "rounded_attempt01_integer": 1796572321852835600
+    },
+    {
+      "difference": 67,
+      "original_exact_integer": 1796572321852835667,
+      "path": "/records/1/identity/mtime_ns",
+      "rounded_attempt01_integer": 1796572321852835600
+    },
+    {
+      "difference": -29,
+      "original_exact_integer": 1796572321747042771,
+      "path": "/records/1/metadata/birthtime_ns",
+      "rounded_attempt01_integer": 1796572321747042800
+    },
+    {
+      "difference": 67,
+      "original_exact_integer": 1796572321852835667,
+      "path": "/records/1/metadata/mtime_ns",
+      "rounded_attempt01_integer": 1796572321852835600
+    },
+    {
+      "difference": -133,
+      "original_exact_integer": 1796574022474301867,
+      "path": "/records/2/identity/ctime_ns",
+      "rounded_attempt01_integer": 1796574022474302000
+    },
+    {
+      "difference": -133,
+      "original_exact_integer": 1796574022474301867,
+      "path": "/records/2/identity/mtime_ns",
+      "rounded_attempt01_integer": 1796574022474302000
+    },
+    {
+      "difference": -86,
+      "original_exact_integer": 1796574022238224014,
+      "path": "/records/2/metadata/birthtime_ns",
+      "rounded_attempt01_integer": 1796574022238224100
+    },
+    {
+      "difference": -133,
+      "original_exact_integer": 1796574022474301867,
+      "path": "/records/2/metadata/mtime_ns",
+      "rounded_attempt01_integer": 1796574022474302000
+    },
+    {
+      "difference": 80,
+      "original_exact_integer": 1796540392737564780,
+      "path": "/records/3/identity/ctime_ns",
+      "rounded_attempt01_integer": 1796540392737564700
+    },
+    {
+      "difference": -139,
+      "original_exact_integer": 1796498947949732261,
+      "path": "/records/3/identity/mtime_ns",
+      "rounded_attempt01_integer": 1796498947949732400
+    },
+    {
+      "difference": 30,
+      "original_exact_integer": 1796498931817805030,
+      "path": "/records/3/metadata/birthtime_ns",
+      "rounded_attempt01_integer": 1796498931817805000
+    },
+    {
+      "difference": -139,
+      "original_exact_integer": 1796498947949732261,
+      "path": "/records/3/metadata/mtime_ns",
+      "rounded_attempt01_integer": 1796498947949732400
+    },
+    {
+      "difference": -81,
+      "original_exact_integer": 1796572321640880919,
+      "path": "/records/4/identity/ctime_ns",
+      "rounded_attempt01_integer": 1796572321640881000
+    },
+    {
+      "difference": -23,
+      "original_exact_integer": 1796572321640837377,
+      "path": "/records/4/identity/mtime_ns",
+      "rounded_attempt01_integer": 1796572321640837400
+    },
+    {
+      "difference": 33,
+      "original_exact_integer": 1796572321593228333,
+      "path": "/records/4/metadata/birthtime_ns",
+      "rounded_attempt01_integer": 1796572321593228300
+    },
+    {
+      "difference": -23,
+      "original_exact_integer": 1796572321640837377,
+      "path": "/records/4/metadata/mtime_ns",
+      "rounded_attempt01_integer": 1796572321640837400
+    },
+    {
+      "difference": 8,
+      "original_exact_integer": 1796574022078259008,
+      "path": "/records/5/identity/ctime_ns",
+      "rounded_attempt01_integer": 1796574022078259000
+    },
+    {
+      "difference": 50,
+      "original_exact_integer": 1796574022078175550,
+      "path": "/records/5/identity/mtime_ns",
+      "rounded_attempt01_integer": 1796574022078175500
+    },
+    {
+      "difference": 84,
+      "original_exact_integer": 1796574021999693084,
+      "path": "/records/5/metadata/birthtime_ns",
+      "rounded_attempt01_integer": 1796574021999693000
+    },
+    {
+      "difference": 50,
+      "original_exact_integer": 1796574022078175550,
+      "path": "/records/5/metadata/mtime_ns",
+      "rounded_attempt01_integer": 1796574022078175500
+    },
+    {
+      "difference": -44,
+      "original_exact_integer": 1796589491954590656,
+      "path": "/retained_original_pair/0/identity/ctime_ns",
+      "rounded_attempt01_integer": 1796589491954590700
+    },
+    {
+      "difference": -44,
+      "original_exact_integer": 1796589491954590656,
+      "path": "/retained_original_pair/0/identity/mtime_ns",
+      "rounded_attempt01_integer": 1796589491954590700
+    },
+    {
+      "difference": -66,
+      "original_exact_integer": 1796589491835526634,
+      "path": "/retained_original_pair/0/metadata/birthtime_ns",
+      "rounded_attempt01_integer": 1796589491835526700
+    },
+    {
+      "difference": -44,
+      "original_exact_integer": 1796589491954590656,
+      "path": "/retained_original_pair/0/metadata/mtime_ns",
+      "rounded_attempt01_integer": 1796589491954590700
+    },
+    {
+      "difference": 78,
+      "original_exact_integer": 1796589491720359478,
+      "path": "/retained_original_pair/1/identity/ctime_ns",
+      "rounded_attempt01_integer": 1796589491720359400
+    },
+    {
+      "difference": 111,
+      "original_exact_integer": 1796589491720309311,
+      "path": "/retained_original_pair/1/identity/mtime_ns",
+      "rounded_attempt01_integer": 1796589491720309200
+    },
+    {
+      "difference": -148,
+      "original_exact_integer": 1796589491679151752,
+      "path": "/retained_original_pair/1/metadata/birthtime_ns",
+      "rounded_attempt01_integer": 1796589491679151900
+    },
+    {
+      "difference": 111,
+      "original_exact_integer": 1796589491720309311,
+      "path": "/retained_original_pair/1/metadata/mtime_ns",
+      "rounded_attempt01_integer": 1796589491720309200
+    }
+  ],
+  "exact_original_source_sha256": "66d2fe915bb180d4c620990fe7792bb7f74532e0fc6ca71c1b856cef0679278f",
+  "prior_metadata_complete_claim_superseded": true,
+  "prior_source_sha256": "8cfdc1bae0d8702c03fd69bf9267d612328f8f6baab4c258974e8822a679c887",
+  "source_files_unchanged": true
+}
