@@ -1,0 +1,42 @@
+{
+  "NATIVE-SUPERVISOR.py": {
+    "bytes": 9076,
+    "sha256": "002c57f9d189b28aa8d18f8f5ebb9c74bb65319208c9e40ebc58b6dd71637b82"
+  },
+  "SENTINEL-JOB.json": {
+    "bytes": 756,
+    "sha256": "987aee6ba21278bc25750373126a95de98ca738a6f11a17eab5c584a7645ae2e"
+  },
+  "SOURCE-PACKET.tgz": {
+    "bytes": 43780,
+    "sha256": "500210b3796f90d2766259e0470ba8edee253fcb391e5e188086d2a8d7b3eb3d"
+  },
+  "ios-original-view04/RESULT.json": {
+    "bytes": 3515,
+    "sha256": "71159a6a289f2a6c24bfdc95a83d73a049d88c077f6564c5a4e6945d45c6f710"
+  },
+  "ios-original-view04/UICompileBoundary.swift": {
+    "bytes": 2597,
+    "sha256": "5bd34c9413efbb37538a4651940fb94899607f3ac3baa359729a645762a83acf"
+  },
+  "ios-original-view04/baseline/COMMAND.json": {
+    "bytes": 2002,
+    "sha256": "416595c2b8787d1079d584565f8fdb8ef14c0e6a033cd062fab0a4ff5a70e5a7"
+  },
+  "ios-original-view04/baseline/compile.stderr": {
+    "bytes": 1551,
+    "sha256": "92056a5709d68bb3f9beb3fc6fac81dd32084d232cca2be3c24fc2d2480f8024"
+  },
+  "ios-original-view04/baseline/compile.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "supervisor04/ADMISSION.json": {
+    "bytes": 2127,
+    "sha256": "b632f1c468472d71d2f140cf362f38309ef3d3aa9a74512da3721d710947da3e"
+  },
+  "supervisor04/LEASE-CLOSED.json": {
+    "bytes": 861,
+    "sha256": "e37c2995f9d50c5822dd7954333a0ee0c71bd04628bd0b25e97c320feedbbf7b"
+  }
+}

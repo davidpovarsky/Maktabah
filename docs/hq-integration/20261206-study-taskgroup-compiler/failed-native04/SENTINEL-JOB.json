@@ -1,0 +1,24 @@
+{
+  "id": "job_c2645fa58fae",
+  "type": "job_result",
+  "source": "script_run@host_d9371d7904a92eba",
+  "severity": "warning",
+  "tool": "script_run",
+  "host": "host_d9371d7904a92eba",
+  "status": "failed",
+  "exit_code": 1,
+  "created_at": 1796579921.4865885,
+  "started_at": "2026-12-06T17:58:41.517652+00:00",
+  "finished_at": "2026-12-06T17:59:05.956534+00:00",
+  "duration_s": 24.44,
+  "error": null,
+  "output_truncated": false,
+  "timeout_s": 650,
+  "read": false,
+  "notified": {
+    "telegram": null,
+    "resend": null
+  },
+  "notify_spec": {},
+  "output": "swift-driver version: 1.168.6 Traceback (most recent call last):\n  File \"<stdin>\", line 65, in <module>\nAssertionError: baseline original whole-file iOS27.0 compiler repair failed"
+}

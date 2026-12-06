@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-06T17:58:44.823944+00:00",
+  "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "free_bytes": 35390734336,
+  "required_bytes": 4831838208,
+  "own_incremental_bytes": 536870912,
+  "reclaimable_ram_bytes": 2245378048,
+  "required_reclaimable_ram_bytes": 1073741824,
+  "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4026.\nPages active:                                 134112.\nPages inactive:                               120537.\nPages speculative:                             12484.\nPages throttled:                                   0.\nPages wired down:                             494392.\nPages purgeable:                                   0.\n\"Translation faults\":                    50100176480.\nPages copy-on-write:                      1395729899.\nPages zero filled:                       21366076802.\nPages reactivated:                        3076041690.\nPages purged:                              171767962.\nFile-backed pages:                            122766.\nAnonymous pages:                              144367.\nPages stored in compressor:                   784899.\nPages occupied by compressor:                 249402.\nDecompressions:                           2806445917.\nCompressions:                             4085109582.\nPageins:                                  2400107180.\nPageouts:                                   10473548.\nSwapins:                                    41466279.\nSwapouts:                                   50291670.\n",
+  "peers": [],
+  "native_before": [
+    "13919  5285 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild",
+    "14080 86320 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild",
+    "14153  7587 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+  ],
+  "authorization": "root Mac1 bounded Foundation pair approved; core G4 native05 closed17:52:38; builder original dependency staging only; exact27.2 app acceptance remains separate; foreign workers preserved",
+  "sourceCommit": "3580b6842a4a3caa6fa7e6e6e2b7b208507246ee"
+}
