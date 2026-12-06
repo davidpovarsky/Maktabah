@@ -1,9 +1,9 @@
 {
-  "application_source_sha": "7e13ef67cbb276b29f52d460a73c5a7539172def",
+  "application_source_sha": "2c6baa7f7fb20444ff4ebc9b6383f6f30e6b6445",
   "application_trees": {
     "Maktabah-iOSUITests": "ccc38a5eb677a17f2f945ea2e24db48acc39428e",
     "Maktabah.xcodeproj": "5c2b8aaf884b1b4baa4285e1f8bf76e5fe0ad415",
-    "Source": "c8ff240fd35452a6e5d769b959b845307de3594e",
+    "Source": "255cc283040c371d919348710730645ffbd40504",
     "Vendor": "f28381a0ce1cd7bd84b78c675ce56c1b48ba2e53"
   },
   "catalog_compiled_sources": [
@@ -189,7 +189,8 @@
     "Scripts/CI/original_editor_production_admission.py",
     "Scripts/CI/original-editor-application50b-debug03.inputs.json",
     "Scripts/CI/original_editor_application_ownership.py",
-    "Scripts/CI/local-application-sdk-ownership-review-f34d0ffe.json"
+    "Scripts/CI/local-application-sdk-ownership-review-f34d0ffe.json",
+    "Scripts/CI/prepared_native_host_source.py"
   ],
   "input_sha256": {
     ".github/workflows/otzaria-reader-groups-full-v32.yml": "5a2725cdd632a182669719cd0410a8d120a4fd9168882a73041e5a7d8312723c",
@@ -204,7 +205,7 @@
     "Scripts/CI/hanlin-application-source.inputs.json": "70b9e94c108645bf8a647b8cf23099b46dc4bb544327c56ca93d84cd2c06d422",
     "Scripts/CI/hanlin_application_source.py": "b69f3515e4ef47e9e83294d9e83f571cb9e1f60b9d9f69d83298f0a05c29f0a0",
     "Scripts/CI/hq-original-editor-distribution.py": "245e6f4f4db2d51d73694cfae64a8f2e51efdd5d5fe58c8279ec994f2a453d37",
-    "Scripts/CI/hq-stage2-focused-apple.inputs.json": "acda0ad00b9e345a1d82c53fd9a2163025217879c84e7d931263fe3d20b5eb6f",
+    "Scripts/CI/hq-stage2-focused-apple.inputs.json": "5c73eb852e87e36d265a98639187681f46cfdb7e6108e4d8acd242d10e5a7c07",
     "Scripts/CI/hq-stage2-focused-apple.py": "73a4bc57d8779e3217608150056d6b10cbee4026684102ddf99b99fc1b063e4a",
     "Scripts/CI/library-morph-focused-native.inputs.json": "2e61c9a97a7cb3862fdf1c716575541d322b3ca0d0dbe381da43f32ca4071e4d",
     "Scripts/CI/library-morph-focused-native.py": "13d9c4dbb24591b6406e6a3da5c0d619c5785c726d894182383d899ce9373fc3",
@@ -231,6 +232,7 @@
     "Scripts/CI/prepare-local-original-editor-input.py": "64a3605391a544911e24f4f57983ac1c5ac386fce5f5027451dedd45f72d3b62",
     "Scripts/CI/prepare-pinned-sharp-libvips.py": "37a279a3ab6e1bf7ece3d92c657a8c4f5e1fcb9e5007564b4aef0408f0eee764",
     "Scripts/CI/prepare_hanlin_source_composition.py": "fd0e85621c4a3f37b93dad92be6489f1af60a500e73f4882c8bba7e820fea0cb",
+    "Scripts/CI/prepared_native_host_source.py": "95e3c9e6854d87492cbaba468c1e93ab1d57b90c0d248848c75cfbf5535e2bd6",
     "Scripts/CI/reader-full-v32-ui-observation.py": "75e1f2a609d1807c481fd8a28110940e68d8c9e97a2eb0092750db2107765d49",
     "Scripts/CI/reader-groups100-focused-native.inputs.json": "da0298893d193c57cebcf2e798c6a45f494e72aa17c4cc8db677f0ab91989914",
     "Scripts/CI/reader-groups100-focused-native.py": "6c0402fcd55617d3250adad84290c08c22dacddab7775c7620de8e1b0c363186",
