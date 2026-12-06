@@ -202,7 +202,7 @@ __ORIGINAL_PUBLISHER__
     var currentHeRef: String?
     var currentID: Int?
     var recordHistory = false
-    @ObservationIgnored nonisolated let bookConnectionMutex = Mutex(BookConnection())
+    nonisolated let bookConnectionMutex = Mutex(BookConnection())
     var bookConnection: BookConnection { bookConnectionMutex.withLock { $0 } }
     let historyVM = HistoryBoundary()
     var contentPayload = ContentRenderPayload(text: "")

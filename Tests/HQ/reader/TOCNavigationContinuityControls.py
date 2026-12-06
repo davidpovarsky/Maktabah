@@ -148,6 +148,8 @@ def prepare(args):
     after = before + "\n    var activeBackendID: BackendID = .sefaria\n    var generation: UInt64 = 1"
     require(support.count(before) == 1, "Original coordinator boundary")
     support = support.replace(before, after) + "\ntypealias BackendID = TextLocator.Backend\n"
+    require(support.count("func id(for locator: TextLocator) -> Int {") == 1, "Original identity boundary")
+    support = support.replace("func id(for locator: TextLocator) -> Int {", "func id(for locator: TextLocator) throws -> Int {")
     (life / "Support.swift").write_text(support)
     (life / "Checks.swift").write_bytes(raw[LIFE_TESTS])
     for path in [MODEL, "Source/Features/Reader/Models/TOCNode.swift"]:
