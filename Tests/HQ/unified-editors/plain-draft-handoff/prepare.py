@@ -70,7 +70,7 @@ def main():
         "struct AnnotationLocalEditorSnapshot:","enum AnnotationLocalEditorNoteWritePolicy:",
         "struct AnnotationLocalEditorIntent:","struct AnnotationLocalEditorCommitted:",
         "enum AnnotationLocalEditorOutcome:"])
-    models+="\n\n"+excerpt("candidate","Source/LibraryBackend/LibraryBackendModels.swift","enum LibraryBackendID:")
+    models+="\n\n"+excerpt("candidate","Source/LibraryBackend/LibraryBackendModels.swift","enum BackendID:")
     write("common/OriginalModels.swift","import Foundation\n"+models+"\n")
     src=source("candidate",ui+"Notebook/NotebookAnnotationStorage.swift")
     start=src.index("/// One host presentation");end=src.index("// MARK: - Original unsaved draft")
