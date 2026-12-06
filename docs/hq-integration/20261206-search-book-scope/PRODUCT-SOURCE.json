@@ -1,0 +1,35 @@
+{
+  "status": "ORIGINAL_SINGLE_METHOD_CHANGED",
+  "parent": "4164e16320d9f244875f19dc7652a43c97d86309",
+  "path": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+  "beforeSHA256": "3e0bcd3bc621f4e92a32344dcc5268e3e42188871fc4262fd56fae22f1d870f7",
+  "afterSHA256": "410cccf80635ab1f04436d8b033c68bf98ca95c86c88cec9cff885f02620665f",
+  "beforeBytes": 39839,
+  "afterBytes": 40008,
+  "oldMethodSHA256": "0ce9eaf935c8e009802ac8871d4d8098b839902622c4dc3ccdcbad8af08e8cec",
+  "newMethodSHA256": "7aab96d21673cc817ff4abea971da32e3561ee94f4ee74333ad3f59a62d06875",
+  "wholeFileInverse": true,
+  "outsideEditBytes": 38967,
+  "trackedChanges": [
+    "Source/ZayitSearch/UnifiedSearchSessionController.swift"
+  ],
+  "tests": [
+    {
+      "path": "Tests/HQ/search/GlobalSearchBookScopeFixtures.swift",
+      "sha256": "6fec55429cf3c22a674a3b2afc4bb44f7726d97f6ac2f1d3ef7346642b7907ed",
+      "bytes": 6735
+    },
+    {
+      "path": "Tests/HQ/search/GlobalSearchBookScopeControls.swift",
+      "sha256": "364af50950f71131550a3dca6e222de7f2487dc0b9d26499765629e1f4dec72e",
+      "bytes": 11754
+    },
+    {
+      "path": "Tests/HQ/search/GlobalSearchBookScopeTests.py",
+      "sha256": "220ac08e7b59327ab4741fa1b1ea31f13258588c9488393f7b1f0f63643de82f",
+      "bytes": 10980
+    }
+  ],
+  "coldCatalogPolicy": "Safe refusal; no generic scope-mapping expansion",
+  "authorization": "Root approved exact searchInBook-only delta after original native10PASS14FAIL baseline; no engine/resolver/ViewModel mutation"
+}

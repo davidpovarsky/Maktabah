@@ -152,18 +152,20 @@ struct LibraryStudyReaderHost<Original: View>: View {
                         Menu(text("Commentary Order", "סדר המפרשים")) {
                             ForEach(Array(selected.enumerated()), id: \.element) { index, id in
                                 Menu(model.groups.first(where: { $0.id == id })?.title ?? id) {
-                                    Button(text("Move Earlier", "הקדמה בסדר")) { moveGroup(at: index, by: -1) }
+                                    Button(text("Move Earlier", "הקדמה בסדר")) { [sourceKey = model.requestKey] in moveGroup(id, by: -1, sourceKey: sourceKey) }
                                         .disabled(index == 0)
-                                    Button(text("Move Later", "דחייה בסדר")) { moveGroup(at: index, by: 1) }
+                                    Button(text("Move Later", "דחייה בסדר")) { [sourceKey = model.requestKey] in moveGroup(id, by: 1, sourceKey: sourceKey) }
                                         .disabled(index == selected.count - 1)
                                 }
                             }
                         }
                     }
-                    Button(text("Default Commentaries", "מפרשי ברירת המחדל")) {
+                    Button(text("Default Commentaries", "מפרשי ברירת המחדל")) { [sourceKey = model.requestKey] in
+                        guard model.requestKey == sourceKey, model.isCurrent(viewModel) else { return }
                         var next = preferences; next.selectedGroupIDs = nil; viewModel.studyLayoutPreferences = next
                     }
-                    Button(text("Clear Selection", "ניקוי הבחירה")) {
+                    Button(text("Clear Selection", "ניקוי הבחירה")) { [sourceKey = model.requestKey] in
+                        guard model.requestKey == sourceKey, model.isCurrent(viewModel) else { return }
                         var next = preferences; next.selectedGroupIDs = []; viewModel.studyLayoutPreferences = next
                     }
                 }
@@ -187,9 +189,10 @@ struct LibraryStudyReaderHost<Original: View>: View {
     }
 
     private func reload() { model.retry(); retry += 1 }
-    private func moveGroup(at index: Int, by delta: Int) {
+    private func moveGroup(_ id: String, by delta: Int, sourceKey: String) {
+        guard model.requestKey == sourceKey, model.isCurrent(viewModel) else { return }
         var groups = selected
-        guard groups.indices.contains(index), groups.indices.contains(index + delta) else { return }
+        guard let index = groups.firstIndex(of: id), groups.indices.contains(index + delta) else { return }
         groups.swapAt(index, index + delta)
         var next = preferences; next.selectedGroupIDs = groups; viewModel.studyLayoutPreferences = next
     }

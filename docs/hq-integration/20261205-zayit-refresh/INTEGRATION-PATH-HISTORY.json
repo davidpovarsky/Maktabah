@@ -1,0 +1,22 @@
+{
+  "requestedSource": "196249bde20f61c8f570686937b7d178883420bc",
+  "history": [
+    {
+      "sha": "791fb5cea2bb2086ec4e076090019c103deffc72",
+      "message": "Integrate original paired library generation publisher\n\nTake the exact 16 postimages from original Maktabah 9b8c35c5ce73c0919bb1e18da02b2a58bc05121f (5ec3953a6c35750f91f1fe9588221ce0b41264f8, 9b8c35c5ce73c0919bb1e18da02b2a58bc05121f).\nPreserve the current hosted Debug candidate on its separate branch. Original source review is complete; matching reader/Kit and actual native application acceptance remain open."
+    },
+    {
+      "sha": "e307ddec1dca0f4cceb0dc19c56895bd9b8f09ff",
+      "message": "Integrate original checked library and search publication\n\nAdopt the original PRO-02 checked writer and Zayit publication journal\nfrom d520/e245 with the published 655b two-call Apple flock correction.\nRetain the exact original storage and source-profile contracts.\n\nOriginal native source-bound evidence: three constructed publication\ncontrols passed at 655b on Apple Swift 6.4. No test rerun, whole-App,\nproduction corpus, two-reader or device acceptance is inferred.\nCurrent 2dc App carrier and SDK pins remain unchanged."
+    },
+    {
+      "sha": "21c757eca78c6ea01d9dced23dec088bec1f016d",
+      "message": "fix(search): bind cached indexes to the installed library [skip ci]"
+    },
+    {
+      "sha": "bade340598db1e4d440a99613f68d5dc6abc8e5a",
+      "message": "fix(search): preserve local readiness and scale native book filter [skip ci]\n\n(cherry picked from commit 4449813af3db0cc43d2802c30b9d73ce0459d26d)"
+    }
+  ],
+  "defaultBranchHistoryIsNotIntegrationHistory": true
+}

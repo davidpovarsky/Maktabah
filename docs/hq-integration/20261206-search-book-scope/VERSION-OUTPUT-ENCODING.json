@@ -1,0 +1,26 @@
+{
+  "reason": "Preserve actual native swift --version trailing whitespace while satisfying unchanged Git whitespace gate",
+  "encoding": "gzip, no byte edits",
+  "files": [
+    {
+      "originalFile": "baseline01-swift-version.txt",
+      "encodedFile": "baseline01-swift-version.txt.gz",
+      "originalSHA256": "1b207d5b85484205225f907ee34c5c63fcf5ba15260fad7ceb129191841e9908",
+      "originalBytes": 128,
+      "gzipSHA256": "d1f7c89587e4d568a6787e2cae28a566b40a66bfd2e88c020f85744973688e8e",
+      "gzipBytes": 123,
+      "exactReadback": true,
+      "alsoRetainedInOriginalRawArchive": true
+    },
+    {
+      "originalFile": "candidate01-swift-version.txt",
+      "encodedFile": "candidate01-swift-version.txt.gz",
+      "originalSHA256": "1b207d5b85484205225f907ee34c5c63fcf5ba15260fad7ceb129191841e9908",
+      "originalBytes": 128,
+      "gzipSHA256": "d1f7c89587e4d568a6787e2cae28a566b40a66bfd2e88c020f85744973688e8e",
+      "gzipBytes": 123,
+      "exactReadback": true,
+      "alsoRetainedInOriginalRawArchive": true
+    }
+  ]
+}

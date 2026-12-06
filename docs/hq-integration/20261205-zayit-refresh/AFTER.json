@@ -1,0 +1,532 @@
+{
+  "status": "PASS",
+  "compileExit": 0,
+  "PASS": 18,
+  "FAIL": 0,
+  "NOT_RUN": 0,
+  "SKIP": 0,
+  "cases": [
+    {
+      "calls": [
+        {
+          "database": "/fixture/database-A.db",
+          "id": "1",
+          "kind": "status"
+        }
+      ],
+      "case": "status_success",
+      "observations": [
+        {
+          "at": "installed ready",
+          "revision": "0",
+          "state": "ready(ZayitRefreshControls.ZayitSearchArtifactManifest(manifestSchemaVersion: 1, profileID: nil, profileVersion: nil, artifactIdentity: \"fixture-NEW\", component: \"fixture\", version: \"fixture-1\", requiredDatabase: ZayitRefreshControls.ZayitSearchArtifactManifest.RequiredDatabase(releaseTag: \"fixture-v1\", compressedAssetSHA256: \"fixture\", canonicalSHA256: \"fixture\", bytes: 1), engine: ZayitRefreshControls.ZayitSearchArtifactManifest.Engine(indexSchemaVersion: 2, builderVersion: \"fixture\", builderCommit: \"fixture\", upstreamCommit: \"fixture\", tantivyVersion: \"fixture\"), counts: ZayitRefreshControls.ZayitSearchArtifactManifest.Counts(books: 1, lines: 1, documents: 1, splitLines: 0), stableBookIdentity: ZayitRefreshControls.ZayitSearchArtifactManifest.StableBookIdentity(field: \"fixture\", fallback: \"fixture\"), sharedLexicalDatabase: ZayitRefreshControls.ZayitSearchArtifactManifest.SharedLexicalDatabase(version: \"fixture\", sha256: \"fixture\", bytes: 1), extractedBytes: 1, packagedBytes: 1, parts: []))"
+        }
+      ],
+      "pendingContinuations": 0,
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "calls": [
+        {
+          "database": "/fixture/database-A.db",
+          "id": "1",
+          "kind": "status"
+        },
+        {
+          "database": "/fixture/database-A.db",
+          "id": "2",
+          "kind": "discover"
+        }
+      ],
+      "case": "discovery_success",
+      "observations": [
+        {
+          "at": "discovery began",
+          "revision": "0",
+          "state": "discovering"
+        },
+        {
+          "at": "compatible package",
+          "revision": "0",
+          "state": "available(downloadBytes: 7, installedBytes: 11)"
+        }
+      ],
+      "pendingContinuations": 0,
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "calls": [
+        {
+          "database": "/fixture/database-A.db",
+          "id": "1",
+          "kind": "status"
+        },
+        {
+          "database": "/fixture/database-A.db",
+          "id": "2",
+          "kind": "discover"
+        },
+        {
+          "database": "/fixture/database-A.db",
+          "id": "3",
+          "kind": "status"
+        }
+      ],
+      "case": "offline_ready_fallback",
+      "observations": [
+        {
+          "at": "revalidated offline readiness",
+          "revision": "0",
+          "state": "ready(ZayitRefreshControls.ZayitSearchArtifactManifest(manifestSchemaVersion: 1, profileID: nil, profileVersion: nil, artifactIdentity: \"fixture-NEW\", component: \"fixture\", version: \"fixture-1\", requiredDatabase: ZayitRefreshControls.ZayitSearchArtifactManifest.RequiredDatabase(releaseTag: \"fixture-v1\", compressedAssetSHA256: \"fixture\", canonicalSHA256: \"fixture\", bytes: 1), engine: ZayitRefreshControls.ZayitSearchArtifactManifest.Engine(indexSchemaVersion: 2, builderVersion: \"fixture\", builderCommit: \"fixture\", upstreamCommit: \"fixture\", tantivyVersion: \"fixture\"), counts: ZayitRefreshControls.ZayitSearchArtifactManifest.Counts(books: 1, lines: 1, documents: 1, splitLines: 0), stableBookIdentity: ZayitRefreshControls.ZayitSearchArtifactManifest.StableBookIdentity(field: \"fixture\", fallback: \"fixture\"), sharedLexicalDatabase: ZayitRefreshControls.ZayitSearchArtifactManifest.SharedLexicalDatabase(version: \"fixture\", sha256: \"fixture\", bytes: 1), extractedBytes: 1, packagedBytes: 1, parts: []))"
+        }
+      ],
+      "pendingContinuations": 0,
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "calls": [
+        {
+          "database": "/fixture/database-A.db",
+          "id": "1",
+          "kind": "status"
+        },
+        {
+          "database": "/fixture/database-A.db",
+          "id": "2",
+          "kind": "discover"
+        },
+        {
+          "database": "/fixture/database-A.db",
+          "id": "3",
+          "kind": "status"
+        }
+      ],
+      "case": "unavailable_error",
+      "observations": [
+        {
+          "at": "unavailable remains incompatible",
+          "revision": "0",
+          "state": "incompatible(\"\u05d0\u05d9\u05df \u05e2\u05d3\u05d9\u05d9\u05df \u05d7\u05d1\u05d9\u05dc\u05d4 \u05ea\u05d5\u05d0\u05de\u05ea \u05dc\u05d2\u05e8\u05e1\u05ea \u05de\u05e1\u05d3 \u05d6\u05d5\")"
+        }
+      ],
+      "pendingContinuations": 0,
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "calls": [
+        {
+          "database": "/fixture/database-A.db",
+          "id": "1",
+          "kind": "status"
+        },
+        {
+          "database": "/fixture/database-A.db",
+          "id": "2",
+          "kind": "discover"
+        },
+        {
+          "database": "/fixture/database-A.db",
+          "id": "3",
+          "kind": "status"
+        }
+      ],
+      "case": "generic_error",
+      "observations": [
+        {
+          "at": "genuine discovery failure",
+          "revision": "0",
+          "state": "failed(\"The Zayit download failed (HTTP 503).\")"
+        }
+      ],
+      "pendingContinuations": 0,
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "calls": [
+        {
+          "database": "/fixture/database-A.db",
+          "id": "1",
+          "kind": "status"
+        },
+        {
+          "database": "/fixture/database-A.db",
+          "id": "2",
+          "kind": "status"
+        }
+      ],
+      "case": "newer_status_wins",
+      "observations": [
+        {
+          "at": "new status completed",
+          "revision": "0",
+          "state": "ready(ZayitRefreshControls.ZayitSearchArtifactManifest(manifestSchemaVersion: 1, profileID: nil, profileVersion: nil, artifactIdentity: \"fixture-NEW\", component: \"fixture\", version: \"fixture-1\", requiredDatabase: ZayitRefreshControls.ZayitSearchArtifactManifest.RequiredDatabase(releaseTag: \"fixture-v1\", compressedAssetSHA256: \"fixture\", canonicalSHA256: \"fixture\", bytes: 1), engine: ZayitRefreshControls.ZayitSearchArtifactManifest.Engine(indexSchemaVersion: 2, builderVersion: \"fixture\", builderCommit: \"fixture\", upstreamCommit: \"fixture\", tantivyVersion: \"fixture\"), counts: ZayitRefreshControls.ZayitSearchArtifactManifest.Counts(books: 1, lines: 1, documents: 1, splitLines: 0), stableBookIdentity: ZayitRefreshControls.ZayitSearchArtifactManifest.StableBookIdentity(field: \"fixture\", fallback: \"fixture\"), sharedLexicalDatabase: ZayitRefreshControls.ZayitSearchArtifactManifest.SharedLexicalDatabase(version: \"fixture\", sha256: \"fixture\", bytes: 1), extractedBytes: 1, packagedBytes: 1, parts: []))"
+        },
+        {
+          "at": "older status retired",
+          "revision": "0",
+          "state": "ready(ZayitRefreshControls.ZayitSearchArtifactManifest(manifestSchemaVersion: 1, profileID: nil, profileVersion: nil, artifactIdentity: \"fixture-NEW\", component: \"fixture\", version: \"fixture-1\", requiredDatabase: ZayitRefreshControls.ZayitSearchArtifactManifest.RequiredDatabase(releaseTag: \"fixture-v1\", compressedAssetSHA256: \"fixture\", canonicalSHA256: \"fixture\", bytes: 1), engine: ZayitRefreshControls.ZayitSearchArtifactManifest.Engine(indexSchemaVersion: 2, builderVersion: \"fixture\", builderCommit: \"fixture\", upstreamCommit: \"fixture\", tantivyVersion: \"fixture\"), counts: ZayitRefreshControls.ZayitSearchArtifactManifest.Counts(books: 1, lines: 1, documents: 1, splitLines: 0), stableBookIdentity: ZayitRefreshControls.ZayitSearchArtifactManifest.StableBookIdentity(field: \"fixture\", fallback: \"fixture\"), sharedLexicalDatabase: ZayitRefreshControls.ZayitSearchArtifactManifest.SharedLexicalDatabase(version: \"fixture\", sha256: \"fixture\", bytes: 1), extractedBytes: 1, packagedBytes: 1, parts: []))"
+        }
+      ],
+      "pendingContinuations": 0,
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "calls": [
+        {
+          "database": "/fixture/database-A.db",
+          "id": "1",
+          "kind": "status"
+        },
+        {
+          "database": "/fixture/database-A.db",
+          "id": "2",
+          "kind": "discover"
+        },
+        {
+          "database": "/fixture/database-A.db",
+          "id": "3",
+          "kind": "status"
+        }
+      ],
+      "case": "newer_discovery_wins",
+      "observations": [
+        {
+          "at": "new status completed",
+          "revision": "0",
+          "state": "ready(ZayitRefreshControls.ZayitSearchArtifactManifest(manifestSchemaVersion: 1, profileID: nil, profileVersion: nil, artifactIdentity: \"fixture-NEW\", component: \"fixture\", version: \"fixture-1\", requiredDatabase: ZayitRefreshControls.ZayitSearchArtifactManifest.RequiredDatabase(releaseTag: \"fixture-v1\", compressedAssetSHA256: \"fixture\", canonicalSHA256: \"fixture\", bytes: 1), engine: ZayitRefreshControls.ZayitSearchArtifactManifest.Engine(indexSchemaVersion: 2, builderVersion: \"fixture\", builderCommit: \"fixture\", upstreamCommit: \"fixture\", tantivyVersion: \"fixture\"), counts: ZayitRefreshControls.ZayitSearchArtifactManifest.Counts(books: 1, lines: 1, documents: 1, splitLines: 0), stableBookIdentity: ZayitRefreshControls.ZayitSearchArtifactManifest.StableBookIdentity(field: \"fixture\", fallback: \"fixture\"), sharedLexicalDatabase: ZayitRefreshControls.ZayitSearchArtifactManifest.SharedLexicalDatabase(version: \"fixture\", sha256: \"fixture\", bytes: 1), extractedBytes: 1, packagedBytes: 1, parts: []))"
+        },
+        {
+          "at": "older discovery retired",
+          "revision": "0",
+          "state": "ready(ZayitRefreshControls.ZayitSearchArtifactManifest(manifestSchemaVersion: 1, profileID: nil, profileVersion: nil, artifactIdentity: \"fixture-NEW\", component: \"fixture\", version: \"fixture-1\", requiredDatabase: ZayitRefreshControls.ZayitSearchArtifactManifest.RequiredDatabase(releaseTag: \"fixture-v1\", compressedAssetSHA256: \"fixture\", canonicalSHA256: \"fixture\", bytes: 1), engine: ZayitRefreshControls.ZayitSearchArtifactManifest.Engine(indexSchemaVersion: 2, builderVersion: \"fixture\", builderCommit: \"fixture\", upstreamCommit: \"fixture\", tantivyVersion: \"fixture\"), counts: ZayitRefreshControls.ZayitSearchArtifactManifest.Counts(books: 1, lines: 1, documents: 1, splitLines: 0), stableBookIdentity: ZayitRefreshControls.ZayitSearchArtifactManifest.StableBookIdentity(field: \"fixture\", fallback: \"fixture\"), sharedLexicalDatabase: ZayitRefreshControls.ZayitSearchArtifactManifest.SharedLexicalDatabase(version: \"fixture\", sha256: \"fixture\", bytes: 1), extractedBytes: 1, packagedBytes: 1, parts: []))"
+        }
+      ],
+      "pendingContinuations": 0,
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "calls": [
+        {
+          "database": "/fixture/database-A.db",
+          "id": "1",
+          "kind": "status"
+        },
+        {
+          "database": "/fixture/database-A.db",
+          "id": "2",
+          "kind": "discover"
+        },
+        {
+          "database": "/fixture/database-A.db",
+          "id": "3",
+          "kind": "status"
+        }
+      ],
+      "case": "superseded_error_skips_fallback",
+      "observations": [
+        {
+          "at": "new status completed",
+          "revision": "0",
+          "state": "ready(ZayitRefreshControls.ZayitSearchArtifactManifest(manifestSchemaVersion: 1, profileID: nil, profileVersion: nil, artifactIdentity: \"fixture-NEW\", component: \"fixture\", version: \"fixture-1\", requiredDatabase: ZayitRefreshControls.ZayitSearchArtifactManifest.RequiredDatabase(releaseTag: \"fixture-v1\", compressedAssetSHA256: \"fixture\", canonicalSHA256: \"fixture\", bytes: 1), engine: ZayitRefreshControls.ZayitSearchArtifactManifest.Engine(indexSchemaVersion: 2, builderVersion: \"fixture\", builderCommit: \"fixture\", upstreamCommit: \"fixture\", tantivyVersion: \"fixture\"), counts: ZayitRefreshControls.ZayitSearchArtifactManifest.Counts(books: 1, lines: 1, documents: 1, splitLines: 0), stableBookIdentity: ZayitRefreshControls.ZayitSearchArtifactManifest.StableBookIdentity(field: \"fixture\", fallback: \"fixture\"), sharedLexicalDatabase: ZayitRefreshControls.ZayitSearchArtifactManifest.SharedLexicalDatabase(version: \"fixture\", sha256: \"fixture\", bytes: 1), extractedBytes: 1, packagedBytes: 1, parts: []))"
+        },
+        {
+          "at": "older discovery retired",
+          "revision": "0",
+          "state": "ready(ZayitRefreshControls.ZayitSearchArtifactManifest(manifestSchemaVersion: 1, profileID: nil, profileVersion: nil, artifactIdentity: \"fixture-NEW\", component: \"fixture\", version: \"fixture-1\", requiredDatabase: ZayitRefreshControls.ZayitSearchArtifactManifest.RequiredDatabase(releaseTag: \"fixture-v1\", compressedAssetSHA256: \"fixture\", canonicalSHA256: \"fixture\", bytes: 1), engine: ZayitRefreshControls.ZayitSearchArtifactManifest.Engine(indexSchemaVersion: 2, builderVersion: \"fixture\", builderCommit: \"fixture\", upstreamCommit: \"fixture\", tantivyVersion: \"fixture\"), counts: ZayitRefreshControls.ZayitSearchArtifactManifest.Counts(books: 1, lines: 1, documents: 1, splitLines: 0), stableBookIdentity: ZayitRefreshControls.ZayitSearchArtifactManifest.StableBookIdentity(field: \"fixture\", fallback: \"fixture\"), sharedLexicalDatabase: ZayitRefreshControls.ZayitSearchArtifactManifest.SharedLexicalDatabase(version: \"fixture\", sha256: \"fixture\", bytes: 1), extractedBytes: 1, packagedBytes: 1, parts: []))"
+        }
+      ],
+      "pendingContinuations": 0,
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "calls": [
+        {
+          "database": "/fixture/database-A.db",
+          "id": "1",
+          "kind": "status"
+        }
+      ],
+      "case": "selected_database_changes",
+      "observations": [
+        {
+          "at": "retired source cannot publish readiness",
+          "revision": "0",
+          "state": "notInstalled"
+        }
+      ],
+      "pendingContinuations": 0,
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "calls": [
+        {
+          "database": "/fixture/database-A.db",
+          "id": "1",
+          "kind": "status"
+        }
+      ],
+      "case": "profile_changes",
+      "observations": [
+        {
+          "at": "retired source cannot publish readiness",
+          "revision": "0",
+          "state": "notInstalled"
+        }
+      ],
+      "pendingContinuations": 0,
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "calls": [
+        {
+          "database": "/fixture/database-A.db",
+          "id": "1",
+          "kind": "status"
+        }
+      ],
+      "case": "shared_selection_revision_changes",
+      "observations": [
+        {
+          "at": "retired source cannot publish readiness",
+          "revision": "0",
+          "state": "notInstalled"
+        }
+      ],
+      "pendingContinuations": 0,
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "calls": [
+        {
+          "database": "/fixture/database-A.db",
+          "id": "1",
+          "kind": "status"
+        },
+        {
+          "database": "/fixture/database-A.db",
+          "id": "2",
+          "kind": "discover"
+        }
+      ],
+      "case": "same_url_new_selection",
+      "observations": [
+        {
+          "at": "same path does not revive old selection",
+          "revision": "0",
+          "state": "discovering"
+        }
+      ],
+      "pendingContinuations": 0,
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "calls": [
+        {
+          "database": "/fixture/database-A.db",
+          "id": "1",
+          "kind": "status"
+        },
+        {
+          "database": "/fixture/database-A.db",
+          "id": "2",
+          "kind": "discover"
+        }
+      ],
+      "case": "selection_round_trip",
+      "observations": [
+        {
+          "at": "same path does not revive old selection",
+          "revision": "0",
+          "state": "discovering"
+        }
+      ],
+      "pendingContinuations": 0,
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "calls": [
+        {
+          "database": "/fixture/database-A.db",
+          "id": "1",
+          "kind": "status"
+        }
+      ],
+      "case": "cancelled_status",
+      "observations": [
+        {
+          "at": "cancelled status retired",
+          "revision": "0",
+          "state": "notInstalled"
+        }
+      ],
+      "pendingContinuations": 0,
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "calls": [
+        {
+          "database": "/fixture/database-A.db",
+          "id": "1",
+          "kind": "status"
+        },
+        {
+          "database": "/fixture/database-A.db",
+          "id": "2",
+          "kind": "status"
+        }
+      ],
+      "case": "fresh_request_after_cancel",
+      "observations": [
+        {
+          "at": "cancelled status retired",
+          "revision": "0",
+          "state": "notInstalled"
+        },
+        {
+          "at": "new independent request remains usable",
+          "revision": "0",
+          "state": "ready(ZayitRefreshControls.ZayitSearchArtifactManifest(manifestSchemaVersion: 1, profileID: nil, profileVersion: nil, artifactIdentity: \"fixture-NEW\", component: \"fixture\", version: \"fixture-1\", requiredDatabase: ZayitRefreshControls.ZayitSearchArtifactManifest.RequiredDatabase(releaseTag: \"fixture-v1\", compressedAssetSHA256: \"fixture\", canonicalSHA256: \"fixture\", bytes: 1), engine: ZayitRefreshControls.ZayitSearchArtifactManifest.Engine(indexSchemaVersion: 2, builderVersion: \"fixture\", builderCommit: \"fixture\", upstreamCommit: \"fixture\", tantivyVersion: \"fixture\"), counts: ZayitRefreshControls.ZayitSearchArtifactManifest.Counts(books: 1, lines: 1, documents: 1, splitLines: 0), stableBookIdentity: ZayitRefreshControls.ZayitSearchArtifactManifest.StableBookIdentity(field: \"fixture\", fallback: \"fixture\"), sharedLexicalDatabase: ZayitRefreshControls.ZayitSearchArtifactManifest.SharedLexicalDatabase(version: \"fixture\", sha256: \"fixture\", bytes: 1), extractedBytes: 1, packagedBytes: 1, parts: []))"
+        }
+      ],
+      "pendingContinuations": 0,
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "calls": [
+        {
+          "database": "/fixture/database-A.db",
+          "id": "1",
+          "kind": "status"
+        },
+        {
+          "database": "/fixture/database-A.db",
+          "id": "2",
+          "kind": "discover"
+        }
+      ],
+      "case": "cancelled_discovery_error",
+      "observations": [
+        {
+          "at": "cancelled discovery cannot revive readiness",
+          "revision": "0",
+          "state": "discovering"
+        }
+      ],
+      "pendingContinuations": 0,
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "calls": [
+        {
+          "database": "/fixture/database-A.db",
+          "id": "1",
+          "kind": "status"
+        },
+        {
+          "database": "/fixture/database-A.db",
+          "id": "2",
+          "kind": "discover"
+        },
+        {
+          "database": "nil",
+          "id": "3",
+          "kind": "remove"
+        }
+      ],
+      "case": "completed_removal_retires_refresh",
+      "observations": [
+        {
+          "at": "original remove completed",
+          "revision": "1",
+          "state": "notInstalled"
+        },
+        {
+          "at": "refresh predating removal is retired",
+          "revision": "1",
+          "state": "notInstalled"
+        }
+      ],
+      "pendingContinuations": 0,
+      "status": "PASS",
+      "exit": 0
+    },
+    {
+      "calls": [
+        {
+          "database": "/fixture/database-A.db",
+          "id": "1",
+          "kind": "status"
+        }
+      ],
+      "case": "missing_database_retires_refresh",
+      "observations": [
+        {
+          "at": "missing source remains authoritative",
+          "revision": "0",
+          "state": "incompatible(\"Seforim DB is not installed\")"
+        }
+      ],
+      "pendingContinuations": 0,
+      "status": "PASS",
+      "exit": 0
+    }
+  ],
+  "elapsedSeconds": 3.02068883398897,
+  "sourceInputs": [
+    {
+      "path": "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/source/Source/ZayitSearch/ZayitSearchDistribution.swift",
+      "bytes": 49351,
+      "sha256": "7031aa7e756a28e545b98237447ab5d8fa9308e7574a5e2ab5ea5ba2f4a86a3b"
+    },
+    {
+      "path": "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/source/Tests/HQ/search/ZayitRefreshFixtures.swift",
+      "bytes": 7560,
+      "sha256": "68f46f45c977f49a4ef9e74c088a9e4ebe6e18cb89cc8aadb12a37b92bee3980"
+    },
+    {
+      "path": "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/source/Tests/HQ/search/ZayitRefreshControls.swift",
+      "bytes": 12113,
+      "sha256": "c57c081830359763b128429111fa41943c91b7c59c125fcda40c2487da2c36fa"
+    },
+    {
+      "path": "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/source/Tests/HQ/search/run_zayit_refresh_controls.py",
+      "bytes": 6479,
+      "sha256": "f7cca09b601f766d83df177fa97c09c30e9c0a948ab634fc5b18332375a58539"
+    }
+  ],
+  "compiler": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "extraction": {
+    "productSHA256": "7031aa7e756a28e545b98237447ab5d8fa9308e7574a5e2ab5ea5ba2f4a86a3b",
+    "generatedSHA256": "b839d29b25c88e3a441d24634834016f85dba0a19e3725a974dedcc825158892",
+    "prefix": {
+      "startByte": 0,
+      "endByte": 4515,
+      "sha256": "75d75c0bca97611fe784d282414e0bfdd86da1f3f7b5a3aabea5bc8430b92c94"
+    },
+    "completeController": {
+      "startByte": 45088,
+      "endByte": 49351,
+      "sha256": "18b425fa5289a4d4262c12e92fc69e00baef6052f7ff6643d1fea08d139aa5d2"
+    },
+    "onlyAddedCompilerInput": "import Combine\\n",
+    "notCompiled": "Artifact validation, storage, network/install service. Explicit boundary fixtures replace those dependencies."
+  },
+  "binarySHA256": "e5ca9a1a35efcc7db8a9459d49e7f6996ca89d1e93003eb0f726936ae1480c48",
+  "scope": "Exact complete original controller and package state/manifest/errors; native Combine, MainActor and Tasks. Explicit service, selected-source and profile boundaries. No actual network, SQLite, package filesystem, Rust, UI or application acceptance."
+}

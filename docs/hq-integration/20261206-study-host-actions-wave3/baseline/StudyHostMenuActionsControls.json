@@ -1,0 +1,28 @@
+{
+  "boundary_doubles": [
+    "Reader preference state/write counting",
+    "original current-source predicate"
+  ],
+  "case_bodies_sha256": "e10ec252df4954062172633235a905e1bfeefb0ad3d37794b86288ce2049a5b4",
+  "case_count": 12,
+  "controller": "/Users/m1/builds/otz-integration-study-actions-wave3-82e3b3e5/source/Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift",
+  "controller_sha256": "4d1d0b45f3e1edc8bc4887eb46ccd8940f74759a869eca62b316cb8d9bb61108",
+  "execution_at_export": "NOT_RUN",
+  "fragment_sha256": {
+    "__CLEAR__": "9d493b8d11facc4d04c67b2e3ac361f8c7bad8a293c33086d62ca756892eb2ae",
+    "__DEFAULT__": "a717d4a7a7b04fc10d337ac186ce45566ffddca84974df67206a95b8ad193954",
+    "__EARLIER__": "e6f83ca01198d5b768daa33fc24155d4f4fe02c87f910d470cbc6a0c8f09bccd",
+    "__GROUP__": "e951af9e2117f0ce781d75a36e143a720b35f71e15f42052ad6e7bbaed90ac82",
+    "__LATER__": "4a68dd16a15c080af489c0466d27f5a5de56d327397208f921267ba81cdf46c8",
+    "__MOVE__": "334c3d7733de4a91298246ee8768c617e2f4f7001ece94639475bab31e9be286",
+    "__PROPERTIES__": "1e7f394b052c57b8d9a9e654815e3a04d693b72ae0d66b662562cce7f2b2f30b",
+    "__SELECTED__": "8f553032d912181295299136d0c946d7a68d81f4ad59b2757db85745d83decbf"
+  },
+  "full_application_acceptance": false,
+  "generated_sha256": "776d5af5654d4421a0b2f7b9fb0ad74aa7064d9a41665cb287bbe5d81d3042f9",
+  "original_actions_copied_verbatim": 4,
+  "rendered_menu": false,
+  "scope": "NATIVE_ORIGINAL_SWIFT_CALLBACK_COMPONENT_ONLY",
+  "source": "/Users/m1/builds/otz-integration-study-actions-wave3-82e3b3e5/source/Source/LibraryBackend/StudyLayout/LibraryStudyReaderHost.swift",
+  "source_sha256": "8862e3f57c36bf645a4c65348837f25117005ec47da908b80ab40a423df3f589"
+}

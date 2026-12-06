@@ -1,0 +1,5 @@
+{
+  "archive": "PRODUCT.diff.gz",
+  "original_sha256": "787909c3349c94cf6c5717cb0daabf071bed3d679f2dd351a0f6dc35a50125fe",
+  "reason": "Git patch context blank line contains its required single-space prefix. Keep original patch byte-exact in gzip; no product or diff-check relaxation."
+}
