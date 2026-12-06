@@ -29,6 +29,8 @@ def validate_configuration(config):
             and config.get('repository') == REPOSITORY and config.get('configuration') == 'Release'
             and config.get('platform') in {'iphoneos', 'iphonesimulator'}
             and config.get('architectures') == ['arm64'], 'Wrong original Release SDK contract')
+    require('postbuild_execution' not in config,
+            'Release requires nested Debug post-build provenance, not a direct continuation')
     identity = config.get('run_id', '')
     require(isinstance(identity, str) and identity.startswith('local-')
             and str(uuid.UUID(identity[6:])) == identity[6:]

@@ -1,0 +1,19 @@
+{
+  "controller_observation": "def controller_observation(root):\n    root = Path(root).resolve(strict=True)\n    from adaptation_control import verify\n    verify(root)\n    require(not git(root, 'diff', '--name-only', 'HEAD'), 'Controller has uncommitted changes')\n    changed = git(root, 'diff', '--name-only', SOURCE, 'HEAD').splitlines()\n    require(changed and all(p.startswith(CONTROL_PREFIX) for p in changed),\n            'External controller must change only its isolated DeviceRelease files')\n    files = git(root, 'ls-files', '--', CONTROL_PREFIX).splitlines()\n    require(files and not git(root, 'ls-files', '--others', '--', CONTROL_PREFIX),\n            'Untracked external controller inputs')\n    observed = {}\n    for name in files:\n        path = root / name\n        raw = path.read_bytes()\n        require(path.is_file() and not path.is_symlink()\n                and git(root, 'hash-object', '--', name) == git(root, 'rev-parse', 'HEAD:' + name),\n                'External controller differs from its committed source')\n        observed[name] = {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}\n    return {'sha': git(root, 'rev-parse', 'HEAD'), 'tree': git(root, 'rev-parse', 'HEAD^{tree}'),\n            'root': str(root), 'files': observed}",
+  "prefix": "\"\"\"Separate provenance for Release builds of an already qualified SDK source.\n\nThe old source/ABI owner is retained verbatim. A new Release identity describes\nonly this external controller and the actual new compiler invocation.\n\"\"\"\nfrom datetime import datetime, timezone\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport platform\nimport re\nimport subprocess\nimport sys\nimport uuid\n\nSOURCE = 'f34d0ffecf613c1219ac5bab00ae2bde2ca03507'\nREPOSITORY = 'davidpovarsky/anytype-swift'\nSCHEMA = 'otzaria.original-editor.release-execution/1'\nCONFIGURATION = 'Release-Anytype'\nSIMULATOR_PASS = 'ACTUAL_ORIGINAL_FRAMEWORK_EXTERNAL_IMPORT_LINK_RESOURCES_PASS'\nDEVICE_PASS = 'ACTUAL_ORIGINAL_RELEASE_DEVICE_BUILD_LINK_API_PLATFORM_PASS'\nCONTROL_PREFIX = 'Tools/OriginalEditor/ApplicationRelease/'\n\n\ndef require(value, message):\n    if not value:\n        raise RuntimeError(message)\n\n\ndef digest(path):\n    path = Path(path)\n    require(path.is_file() and not path.is_symlink(), 'Missing or aliased receipt/control file')\n    return hashlib.sha256(path.read_bytes()).hexdigest()\n",
+  "anchor_identity": {
+    "sha256": "f8652e90b6102cf44c3c47c68121075b9c9c9dc587cc24be6b9d660ff3a43999",
+    "canonical_sha256": "ac571803dc226843ceb6a17954d99f71650b6dc86fcad43be2cb64caf3885075",
+    "original_files": 47,
+    "graphs": 12
+  },
+  "source_identity": {
+    "tree": "86c43fdb81a52a80eaaaf8ab2a089be20943cdb2",
+    "host": {
+      "architecture": "arm64",
+      "hostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+      "system": "Darwin"
+    },
+    "local_descriptor": "a3c6c4a744b680a2705b59bc0157632ac3ad01e0b1e5ce360ac01f6983bce4c2"
+  }
+}

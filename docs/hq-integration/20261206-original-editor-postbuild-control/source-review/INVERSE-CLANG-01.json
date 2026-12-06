@@ -1,0 +1,166 @@
+{
+  "utc": "2026-12-06T00:20:50.375839+00:00",
+  "inverse": {
+    "collect_application_compiler_symbolgraphs.py": {
+      "actual_sha256": "ab57b45655d9afb0ef2f3dff8ba541f86e0006f392187f367c23c2f46acf0efe",
+      "manifest_sha256": "ab57b45655d9afb0ef2f3dff8ba541f86e0006f392187f367c23c2f46acf0efe",
+      "inverse_equals_git": true,
+      "original_sha256": "a52a93e2367ad01c39aa47466578f62711184772962d6b526c9a61323c6d6132",
+      "original_recorded": "a52a93e2367ad01c39aa47466578f62711184772962d6b526c9a61323c6d6132",
+      "edit_count": 1
+    },
+    "application_framework_consumer_retention.py": {
+      "actual_sha256": "f3cec74c2aaae8ab66403638dc9aa6ff8bcef0b4881660c9beec8694404735eb",
+      "manifest_sha256": "f3cec74c2aaae8ab66403638dc9aa6ff8bcef0b4881660c9beec8694404735eb",
+      "inverse_equals_git": true,
+      "original_sha256": "939e6786d5aa24c5de1eca4e1ebf9b76ceee9892c328276bf3d1cbfe23cbcd47",
+      "original_recorded": "939e6786d5aa24c5de1eca4e1ebf9b76ceee9892c328276bf3d1cbfe23cbcd47",
+      "edit_count": 2
+    },
+    "application_consumer_failure_capture.py": {
+      "actual_sha256": "8f4c5d0c4c8c51c79c5bb97a10657d5d6efcd31520110c81b538c1857934538c",
+      "manifest_sha256": "8f4c5d0c4c8c51c79c5bb97a10657d5d6efcd31520110c81b538c1857934538c",
+      "inverse_equals_git": true,
+      "original_sha256": "25e789e19f15b62bc2fa48d3ea94d8fff4ea2b64d04c3483f47fbec8d4a48568",
+      "original_recorded": "25e789e19f15b62bc2fa48d3ea94d8fff4ea2b64d04c3483f47fbec8d4a48568",
+      "edit_count": 1
+    },
+    "application_hanlin_clang.py": {
+      "actual_sha256": "2e75828f5d14750e0a22a17372c25d1b099cb27f9327ee5a625c314b8d78df00",
+      "manifest_sha256": "2e75828f5d14750e0a22a17372c25d1b099cb27f9327ee5a625c314b8d78df00",
+      "inverse_equals_git": true,
+      "original_sha256": "5285b2e4078bce7ee8d1d1bd8b28ff257b31e2a46da82ad3cec4cda0ebc9a040",
+      "original_recorded": "5285b2e4078bce7ee8d1d1bd8b28ff257b31e2a46da82ad3cec4cda0ebc9a040",
+      "edit_count": 13
+    },
+    "application_clang_product_closure.py": {
+      "actual_sha256": "875f92f96290d78d3b1709e92a651aaf503a69b4e332ff8a5b74a535ac434f91",
+      "manifest_sha256": "875f92f96290d78d3b1709e92a651aaf503a69b4e332ff8a5b74a535ac434f91",
+      "inverse_equals_git": true,
+      "original_sha256": "7721c199299885f4fa82a7afe84e00d11c521308eac57b8a7abf8e10f207e75d",
+      "original_recorded": "7721c199299885f4fa82a7afe84e00d11c521308eac57b8a7abf8e10f207e75d",
+      "edit_count": 1
+    },
+    "release_clang.py": {
+      "actual_sha256": "47f9464d8403f68534a1365f752a392c25270879357d702be1f1d49d7b16d602",
+      "manifest_sha256": "47f9464d8403f68534a1365f752a392c25270879357d702be1f1d49d7b16d602",
+      "inverse_equals_git": true,
+      "original_sha256": "9d0eaa2a37385dff6bd25fa0a59c899633982d4c90b44693f14da6e14c6d97ef",
+      "original_recorded": "9d0eaa2a37385dff6bd25fa0a59c899633982d4c90b44693f14da6e14c6d97ef",
+      "edit_count": 1
+    }
+  },
+  "clang_manifest": {
+    "compiled_input": {
+      "build_stdout_sha256": "cacfeb48223ca186e451ce7185153c2843b9c72b7a55b2379e813c9ccdf47259",
+      "compiler_line_sha256": "027fdfdc319f3bd318838e2c86af1fb969d1135d29cc50862c543358f8c9befb",
+      "execution": "local-b8279783-2661-4e9a-a366-035cfaf4ca9f",
+      "source": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507"
+    },
+    "consumer_or_native_qualification": false,
+    "export_prefix": "Clang/Packages/hanlin-ai-prepared",
+    "header_search_paths": [
+      "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/include",
+      "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include",
+      "AI_HLY/Downstream/RuntimeCore/Node/Native",
+      "AI_HLY/Downstream/RuntimeCore/Python/Native",
+      "Packages/IOSSystemLite/Sources/IOSSystemStreamBridge/include",
+      "Packages/HanlinQuickJS/Sources/CQuickJS/include",
+      "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include"
+    ],
+    "headers": [
+      "AI_HLY/Downstream/RuntimeCore/Node/Native/NodeRunner.h",
+      "AI_HLY/Downstream/RuntimeCore/Python/Native/PythonAppleContext.hpp",
+      "AI_HLY/Downstream/RuntimeCore/Python/Native/PythonCancellationContext.hpp",
+      "AI_HLY/Downstream/RuntimeCore/Python/Native/PythonRuntimeBridge.h",
+      "AI_HLY/Downstream/RuntimeCore/Python/Native/PythonThreadOwnership.hpp",
+      "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include/HanlinExpoDependencyProvider.h",
+      "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include/HanlinExpoNativeAPICore.h",
+      "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include/HanlinExpoNativeAPIGate.h",
+      "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include/HanlinExpoRuntimeScheduler.h",
+      "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include/NativeScriptUIKitHost.h",
+      "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include/NativeScriptUIView.h",
+      "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include/react/renderer/components/NativeScriptNativeApiSpec/ComponentDescriptors.h",
+      "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include/react/renderer/components/NativeScriptNativeApiSpec/EventEmitters.h",
+      "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include/react/renderer/components/NativeScriptNativeApiSpec/Props.h",
+      "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include/react/renderer/components/NativeScriptNativeApiSpec/RCTComponentViewHelpers.h",
+      "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include/react/renderer/components/NativeScriptNativeApiSpec/ShadowNodes.h",
+      "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include/react/renderer/components/NativeScriptNativeApiSpec/States.h",
+      "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/include/HanlinExpoWorklets.h",
+      "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/include/WorkletsModule.h",
+      "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/include/worklets/apple/WorkletsModule.h",
+      "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include/HanlinNativeScriptCompatibility.h",
+      "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include/HanlinNativeScriptCoreSupport.h",
+      "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include/HanlinNativeScriptWindowFactory.h",
+      "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include/HanlinNativeServicesBridge.h",
+      "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include/NativeScriptEmbedder.h",
+      "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include/NativeScriptUtils.h",
+      "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include/UIView+NativeScript.h",
+      "Packages/HanlinQuickJS/Sources/CQuickJS/include/HanlinQuickJS.h",
+      "Packages/HanlinQuickJS/Sources/CQuickJS/include/quickjs.h",
+      "Packages/IOSSystemLite/Sources/IOSSystemStreamBridge/include/IOSSystemStreamBridge.h"
+    ],
+    "implementation_translation_units_exported_or_added": false,
+    "module_maps": [
+      "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/include/module.modulemap",
+      "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include/module.modulemap",
+      "AI_HLY/Downstream/RuntimeCore/Node/Native/module.modulemap",
+      "AI_HLY/Downstream/RuntimeCore/Python/Native/module.modulemap",
+      "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include/module.modulemap"
+    ],
+    "original_application_source_contract_sha256": "982407501c642641a5cba81903634694d1f31854dd586821ff944af3d39d0e01",
+    "original_native_catalog_sha256": "0c0f9d6b9c20f173b9256dfe7fd1c70333d54ff50c52bb22a3248a29edceaea4",
+    "revision": "50b69740252c519d46a46ec0e766b17cf25c8064",
+    "schema": "otzaria.original-application-hanlin-clang-source/1",
+    "source_kind": "PINNED_GIT_PREPARED_LOCAL_HANLIN_DECLARATIONS",
+    "tree": "7d0e745996965a4adb1e2a0cab49ab79d3b7f820"
+  },
+  "clang_manifest_sha256": "ea9e555141845c87a1dad611794504fc94af0786f6becc902525c15d4f2c2844",
+  "clang_declarations": {
+    "count": 35,
+    "bytes": 105533,
+    "all_exact": true,
+    "failures": []
+  },
+  "source_binding_fields": {
+    "hanlin_source": "50b69740252c519d46a46ec0e766b17cf25c8064",
+    "application_sdk": {
+      "completePhysicalInventoryEntries": 27532,
+      "completePhysicalInventorySHA256": "3eedd5e3ccbf9ee7804e2b98a4e82bb2f9d470dc36d081c2af8f4ac74ffb6995",
+      "hostRelativePath": "Dependencies/Hanlin",
+      "mode": "application-v1",
+      "newNativeOrEditorAcceptance": false,
+      "originalApplicationProofSHA256": "a189e3cd9ce64f865b8fdee2fdd425cbecf2e95caa2d6e0acdb8bcedeacdb239",
+      "originalInstallationSHA256": "a126bb1f764fc77a83bd3c2a317beaea0b5ecdd4ba6015cecb651cbb1fef6ee1",
+      "originalNativeInstallationSHA256": "8f0a9b2e8ccc67420ce08d2d55b421e02e2312b0dc514a7d376c9107bcab1ee6",
+      "products": [
+        "HanlinAgentCore",
+        "HanlinApplication",
+        "HanlinChatCore",
+        "HanlinChatUI",
+        "HanlinExternalBridge",
+        "HanlinExternalBridgeUI",
+        "HanlinHostContracts",
+        "HanlinMiniAppsBridge",
+        "HanlinMiniAppsPicker",
+        "HanlinPlatformContracts",
+        "HanlinPresentationKit",
+        "HanlinRichUI",
+        "HanlinScriptExtensions",
+        "HanlinScriptUI",
+        "HanlinTorahTools"
+      ],
+      "regularFileCount": 24437,
+      "sourceContractSHA256": "982407501c642641a5cba81903634694d1f31854dd586821ff944af3d39d0e01",
+      "sourceValidator": {
+        "commit": "46775a7be1c81e3f73591af127dbf13e58ac8fae",
+        "path": "Scripts/CI/hanlin_application_source.py",
+        "repository": "davidpovarsky/Maktabah",
+        "sha256": "b69f3515e4ef47e9e83294d9e83f571cb9e1f60b9d9f69d83298f0a05c29f0a0"
+      }
+    },
+    "native_catalog": "0c0f9d6b9c20f173b9256dfe7fd1c70333d54ff50c52bb22a3248a29edceaea4",
+    "source_sha": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507",
+    "run_id": "local-b8279783-2661-4e9a-a366-035cfaf4ca9f"
+  }
+}
