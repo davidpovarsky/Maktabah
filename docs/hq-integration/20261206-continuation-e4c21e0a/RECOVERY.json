@@ -1,0 +1,29 @@
+{
+  "state": "SOURCE_INTEGRATED_WITH_REUSED_COMPONENT_EVIDENCE",
+  "base": "08452d5555c32108d2fe3a38910d0d52f61931d7",
+  "source_merge": "91916743c6059daa4f0f62be6252f1f754842327",
+  "accepted_component": "58ef0c935245e096c6476231b2ac18944f72eb0f",
+  "product_files": [
+    {
+      "path": "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactService.swift",
+      "git_blob": "19e72eba75e24287d04eab0a8a66fbda52c15aa9",
+      "sha256": "ffdecc32e3fefae4e9bee5bd8d078160b0e7475851d8171f7dc815cfaa8fd0e8"
+    },
+    {
+      "path": "Source/Otzaria/Search/OtzariaTextSearchViewModel.swift",
+      "git_blob": "0ec211b9ddd000e89e0d1d650aa4e7f60a2d758e",
+      "sha256": "e7f64f2be16a152e909a855cd3e4afe1d6e60446b58bb1f9361822fa3a1e0332"
+    },
+    {
+      "path": "Source/ZayitSearch/UnifiedSearchWorkspaceView.swift",
+      "git_blob": "58d3ba870df6ebd2133a3d2d90ef3b624675faf6",
+      "sha256": "5bc2cb48e1f3cca5ac1a99d36860ffe6cd623d2e2fe5d8ce4a2e96f3799009c0"
+    }
+  ],
+  "result_sha256": "8d873dc3fef444c3ff29a136aaa0878133e047fe415f93036c9a722b7cdca909",
+  "result_scope": "Original native component 9+2 cases; no full app or signed AppGroup acceptance",
+  "reused": true,
+  "new_runtime_tests": 0,
+  "preserved_original_source": true,
+  "conversation_id": "conv-e4c21e0a8b8f441a9f5fa58bd29d4ce3"
+}
