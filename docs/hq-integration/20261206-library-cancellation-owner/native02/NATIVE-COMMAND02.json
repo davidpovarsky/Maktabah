@@ -1,0 +1,9 @@
+[
+  "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+  "-B",
+  "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs-capture02/run_cancellation_owner.py",
+  "--inputs",
+  "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs-capture02",
+  "--output",
+  "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02"
+]

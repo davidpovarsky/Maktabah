@@ -1,0 +1,18 @@
+/Users/m1/builds/otz-library-cancellation-native-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs/baseline/OtzariaLibraryUpdateView.swift:98:31: error: 'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]
+ 71 |         errorMessage = nil
+ 72 |         progress = nil
+ 73 |         installTask = Task {
+    |                            |- note: 'self' implicitly strongly captured here
+    |                            `- note: add 'self' as a capture list item to silence
+ 74 |             var acquiredResourceOwner = false
+ 75 |             defer {
+    :
+ 96 |                             self.canCancel = false
+ 97 |                         }
+ 98 |                     ) { [weak self] update in
+    |                               |- error: 'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]
+    |                               `- note: explicitly assign the capture list item to silence
+ 99 |                         Task { @MainActor [weak self] in
+100 |                             guard let self, self.isInstalling else { return }
+
+[#ImplicitStrongCapture]: <https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture>

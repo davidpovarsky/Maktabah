@@ -1,0 +1,3450 @@
+{
+  "schema": "otzaria-cancellation-owner-native-custody/v1",
+  "created": "2026-12-06T21:30:23.095421+00:00",
+  "source": "64daba70ea9b14379c894b020c792c9e81d6be2e",
+  "raw7fbFailure": "d90a51dfd60e9494ea6a0a4f10fa2722cdca120e",
+  "baselineCompilerRepair": "f181145e1076df676da8a9b03d7267f41a14fcf9",
+  "files": [
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native-e4c21e0a/evidence/ADMISSION01.json",
+      "member": "native01/evidence/ADMISSION01.json",
+      "bytes": 2415,
+      "sha256": "984dbcb4a20549d0e2dc4cd28cc94cb3bc4bce011a73ec0047438fead34bee07",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592209818697378
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native-e4c21e0a/evidence/ADMITTED01.json",
+      "member": "native01/evidence/ADMITTED01.json",
+      "bytes": 338,
+      "sha256": "4b8400cc55544fe5d961870f5fb36cbddc33e91ce50719fead5f4dab209f2db1",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592209877897607
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native-e4c21e0a/evidence/CLOSED-LEASE01.json",
+      "member": "native01/evidence/CLOSED-LEASE01.json",
+      "bytes": 1078,
+      "sha256": "df7b0d3eb04bc70d925f1720bdb08c909ac5f0474da6c0f10d2ae85308b1b783",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592623029775628
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native-e4c21e0a/evidence/NATIVE-COMMAND01.json",
+      "member": "native01/evidence/NATIVE-COMMAND01.json",
+      "bytes": 449,
+      "sha256": "4ed2a24f1b32b6c52174dc4771514308a4a5a68291573ad5aae0e72fe809ab7c",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592209875769364
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native-e4c21e0a/evidence/NATIVE-CONTROLLER01.json",
+      "member": "native01/evidence/NATIVE-CONTROLLER01.json",
+      "bytes": 709,
+      "sha256": "67a7baf6aa51f20e41b46c4c9283cafcf6b219f8d9128628e105b04a8d87e4cb",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592215777717084
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native-e4c21e0a/evidence/PREPARATION01.json",
+      "member": "native01/evidence/PREPARATION01.json",
+      "bytes": 444,
+      "sha256": "f099bd703a763db9727133fcf547e244387867f29603f6c2e4e371be004aac87",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592153683592561
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native-e4c21e0a/evidence/TERMINAL-PROCESSES01.json",
+      "member": "native01/evidence/TERMINAL-PROCESSES01.json",
+      "bytes": 101,
+      "sha256": "af163ecd5ddab6ea372846cd4917e29a82a5b3223dd3a2d5fe59e37f69ae133d",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592623033910823
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native-e4c21e0a/evidence/native-attempt01/RESULT.json",
+      "member": "native01/evidence/native-attempt01/RESULT.json",
+      "bytes": 3462,
+      "sha256": "2f9e10b60979ef78d8b848e867105b023fb48cdafd1c7eb3f4eaf100a3ca8ea7",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592215726517705
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native-e4c21e0a/evidence/native-attempt01/TOOLCHAIN.json",
+      "member": "native01/evidence/native-attempt01/TOOLCHAIN.json",
+      "bytes": 470,
+      "sha256": "802a2701359986750550874e4d0fd2b7a18ddad5c0e25760790a9e6596d13c90",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592210943896030
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native-e4c21e0a/evidence/native-attempt01/baseline/compile.stderr",
+      "member": "native01/evidence/native-attempt01/baseline/compile.stderr",
+      "bytes": 1311,
+      "sha256": "6cc6c86693c4ff27df6f969eb8d65785a918fdc92a3e211c1a2047ad56d99a88",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592215725122584
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native-e4c21e0a/evidence/native-attempt01/baseline/compile.stdout",
+      "member": "native01/evidence/native-attempt01/baseline/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592215724967626
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native-e4c21e0a/evidence/native-controller01.stderr",
+      "member": "native01/evidence/native-controller01.stderr",
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592210386458916
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native-e4c21e0a/evidence/native-controller01.stdout",
+      "member": "native01/evidence/native-controller01.stdout",
+      "bytes": 234,
+      "sha256": "f0b942774219197eac5067d99aa1dcdfe9bb534c1b71b107060a79757f6259e0",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592215726699370
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native-e4c21e0a/evidence/supervisor01.py",
+      "member": "native01/evidence/supervisor01.py",
+      "bytes": 7288,
+      "sha256": "d556eed4f3b93b5849b96128b3a5f58e3a31da2d3db49af14ff72dd8df9d04fc",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592209446953552
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs/CASES.json",
+      "member": "native01/source-inputs/CASES.json",
+      "bytes": 2758,
+      "sha256": "201ef4a5594f97d9f8f4aa558ab304a926bffc422e4a2a8c89c0dfa5ba5bbadc",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592145328792926
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs/INPUTS.json",
+      "member": "native01/source-inputs/INPUTS.json",
+      "bytes": 9723,
+      "sha256": "be258fb089f8feacf3d1f43b631964ffda1e21d924c3672089b926ecabd5b2e6",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592145753807667
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs/baseline/BootstrapManager.swift",
+      "member": "native01/source-inputs/baseline/BootstrapManager.swift",
+      "bytes": 21518,
+      "sha256": "a2afd7ea764e30978b56ae61dc0357d4eb236883c993ff06292477eaa219a8e8",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592146173330590
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs/baseline/OtzariaLibraryUpdateView.swift",
+      "member": "native01/source-inputs/baseline/OtzariaLibraryUpdateView.swift",
+      "bytes": 14337,
+      "sha256": "623e880f9422897fe39a915bd42c1b1997881811da0d3fd2309b88c07db44ad4",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592146573440367
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs/candidate/BootstrapManager.swift",
+      "member": "native01/source-inputs/candidate/BootstrapManager.swift",
+      "bytes": 21768,
+      "sha256": "64b0aa34e1164803285ef3fdb0fd7434eedf3a3e8d2950d4c1eb4779dfba647e",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592147006911622
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs/candidate/OtzariaLibraryUpdateView.swift",
+      "member": "native01/source-inputs/candidate/OtzariaLibraryUpdateView.swift",
+      "bytes": 14692,
+      "sha256": "891be8c0a769be0da16296dff664c2cd5086d2b6159dce0c9bf472fe0f876d2c",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592147417547324
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs/common/CancellationOwnerControls.swift",
+      "member": "native01/source-inputs/common/CancellationOwnerControls.swift",
+      "bytes": 26442,
+      "sha256": "f795b1fe78795431a7fe857cdbadc34b83ddf4d0e4f06829d8c53ab56d43dc0f",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592147417788032
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs/common/CancellationOwnerFixtures.swift",
+      "member": "native01/source-inputs/common/CancellationOwnerFixtures.swift",
+      "bytes": 20487,
+      "sha256": "dd3c633cf4dc3102135add17894f6dd26ad69081dba52c3c42ea4024786b9c77",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592147827161696
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs/common/OriginalStateModels.swift",
+      "member": "native01/source-inputs/common/OriginalStateModels.swift",
+      "bytes": 1122,
+      "sha256": "8397ef8f9cb88d5dd675903e8fc5b5ac314bedf4503d4413698a1261aa9da918",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592148222667946
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs/common/OtzariaBootstrapAdapter.swift",
+      "member": "native01/source-inputs/common/OtzariaBootstrapAdapter.swift",
+      "bytes": 13034,
+      "sha256": "423a59d047c224cb7b3c0aa1335d919bb6b5d976a660400500c82918591dc72d",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592148223112320
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs/common/OtzariaDatabaseDownloadModels.swift",
+      "member": "native01/source-inputs/common/OtzariaDatabaseDownloadModels.swift",
+      "bytes": 17491,
+      "sha256": "bce1f3d267684384b1235a3d23b05cdcddad2ac9ea0029d55f536f9063192d9f",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592148223303361
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs/common/OtzariaLibraryUpdatePolicy.swift",
+      "member": "native01/source-inputs/common/OtzariaLibraryUpdatePolicy.swift",
+      "bytes": 4136,
+      "sha256": "70ae95a11fe93a1c87c1c732822e864f9b07895c3fb39873074eb6e723b8c11d",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592148223456235
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs/original-source/Source/Core/Database/CoreDatabaseDownloader.swift",
+      "member": "native01/source-inputs/original-source/Source/Core/Database/CoreDatabaseDownloader.swift",
+      "bytes": 20267,
+      "sha256": "259b3c4526515eefd1f3df410cb365962846554c6f6f053376443ca344627f0c",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592148629196703
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs/original-source/Source/LibraryBackend/BackendCoordinator.swift",
+      "member": "native01/source-inputs/original-source/Source/LibraryBackend/BackendCoordinator.swift",
+      "bytes": 39930,
+      "sha256": "1edb32c791991cf8756a16bbc2876f01a96e6aa680bbef3d09d04bf3c4065250",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592149031355849
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs/original-source/Source/LibraryBackend/LibraryBackendModels.swift",
+      "member": "native01/source-inputs/original-source/Source/LibraryBackend/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592149031772930
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs/original-source/Source/Otzaria/Bootstrap/OtzariaBootstrapAdapter.swift",
+      "member": "native01/source-inputs/original-source/Source/Otzaria/Bootstrap/OtzariaBootstrapAdapter.swift",
+      "bytes": 13034,
+      "sha256": "423a59d047c224cb7b3c0aa1335d919bb6b5d976a660400500c82918591dc72d",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592149032201929
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs/original-source/Source/Otzaria/Bootstrap/OtzariaDatabaseBootstrapService.swift",
+      "member": "native01/source-inputs/original-source/Source/Otzaria/Bootstrap/OtzariaDatabaseBootstrapService.swift",
+      "bytes": 11600,
+      "sha256": "1a5e4afbb177c51d8653294c80cf2c405ae31207acb446d225fc344215e26167",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592149465019769
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs/original-source/Source/Otzaria/Bootstrap/OtzariaDatabaseDownloadModels.swift",
+      "member": "native01/source-inputs/original-source/Source/Otzaria/Bootstrap/OtzariaDatabaseDownloadModels.swift",
+      "bytes": 17491,
+      "sha256": "bce1f3d267684384b1235a3d23b05cdcddad2ac9ea0029d55f536f9063192d9f",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592149465187102
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs/original-source/Source/Otzaria/Bootstrap/OtzariaLibraryUpdatePolicy.swift",
+      "member": "native01/source-inputs/original-source/Source/Otzaria/Bootstrap/OtzariaLibraryUpdatePolicy.swift",
+      "bytes": 4136,
+      "sha256": "70ae95a11fe93a1c87c1c732822e864f9b07895c3fb39873074eb6e723b8c11d",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592149465366685
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs/original-source/Source/Otzaria/Features/Settings/OtzariaLibraryUpdateView.swift",
+      "member": "native01/source-inputs/original-source/Source/Otzaria/Features/Settings/OtzariaLibraryUpdateView.swift",
+      "bytes": 14139,
+      "sha256": "70dd24e1ec7c97bc2a137321805ceb2fa06235355ff4962bde8804a796e3d95a",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592149866817666
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs/original-source/Source/UI/iOS/Managers/BootstrapManager.swift",
+      "member": "native01/source-inputs/original-source/Source/UI/iOS/Managers/BootstrapManager.swift",
+      "bytes": 21323,
+      "sha256": "e6f3ba69a6cb003d58bb40360eb73b591a5a1cdde6193d1df2107c5780cac187",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592150295861476
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs/run_cancellation_owner.py",
+      "member": "native01/source-inputs/run_cancellation_owner.py",
+      "bytes": 5303,
+      "sha256": "04588c6816b0c513cb01bf2842c18945340abc0c83e45b8d274c6ec83e4f08e8",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592150296000476
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/ADMISSION02.json",
+      "member": "native02/evidence/ADMISSION02.json",
+      "bytes": 2678,
+      "sha256": "624126dc5efb9498978ffbb5c1a4bae544214e6d36d7817e5a491b7e44e443c0",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592439293505425
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/ADMITTED02.json",
+      "member": "native02/evidence/ADMITTED02.json",
+      "bytes": 340,
+      "sha256": "2472d79b61be65f54948f340a3a5f0b7b8d5b6d63fc54e7da75f5c9f052b9afa",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592439339490988
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/CLOSED-LEASE02.json",
+      "member": "native02/evidence/CLOSED-LEASE02.json",
+      "bytes": 1082,
+      "sha256": "b76eb17327b9fdf0109740f28cd57a4bdf84fb2ed65d19f924fdc81291d7eaf2",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592623043984083
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/NATIVE-COMMAND02.json",
+      "member": "native02/evidence/NATIVE-COMMAND02.json",
+      "bytes": 475,
+      "sha256": "e330f36707784e0399441deb1a40a5bf7f42b0c3a8f1a421a8fcc7f92653c644",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592439337652452
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/NATIVE-CONTROLLER02.json",
+      "member": "native02/evidence/NATIVE-CONTROLLER02.json",
+      "bytes": 1089,
+      "sha256": "1af320be22f932f4f939aca4b5c7ff84a0f6d546a5a4318c8a2e881ab4e34908",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455550938830
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/PREPARATION01.json",
+      "member": "native02/evidence/PREPARATION01.json",
+      "bytes": 446,
+      "sha256": "0e61e3c490b1225cbf71b7f94338a3d9610aedf9c7b69a25e34742c8a4c931a5",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592426830301069
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/RESULT-CLASSIFICATION02.json",
+      "member": "native02/evidence/RESULT-CLASSIFICATION02.json",
+      "bytes": 8938,
+      "sha256": "c430f290f18a849e3b21f6ef081c3ef51121cc6f839692d410338a7ed31c192a",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592590578738615
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/TERMINAL-PROCESSES02.json",
+      "member": "native02/evidence/TERMINAL-PROCESSES02.json",
+      "bytes": 101,
+      "sha256": "7cb9e108f51271554ffe70527d5448235d2da002890a0cbeaaba6aa310b04825",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592623047125781
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/RESULT.json",
+      "member": "native02/evidence/native-attempt02/RESULT.json",
+      "bytes": 88334,
+      "sha256": "d019e5c1e657f039db173f0169df3540aa7a349225e56e5b036ad3e678a4ab4c",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455483663168
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/TOOLCHAIN.json",
+      "member": "native02/evidence/native-attempt02/TOOLCHAIN.json",
+      "bytes": 470,
+      "sha256": "802a2701359986750550874e4d0fd2b7a18ddad5c0e25760790a9e6596d13c90",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592440126621834
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/CancellationOwnerControls",
+      "member": "native02/evidence/native-attempt02/baseline/CancellationOwnerControls",
+      "bytes": 1325816,
+      "sha256": "6f406f644dafaad44ca8622c813a6f1376dee9d641c08355be4822d151c81d1a",
+      "mode": 493,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592448604128788
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/bootstrap_cancel_retires_progress.stderr",
+      "member": "native02/evidence/native-attempt02/baseline/bootstrap_cancel_retires_progress.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449419807209
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/bootstrap_cancel_retires_progress.stdout",
+      "member": "native02/evidence/native-attempt02/baseline/bootstrap_cancel_retires_progress.stdout",
+      "bytes": 463,
+      "sha256": "927df5b4e98a1e7da1c11ae2649b3bce543a37e964166d74bbf831cdaffefb1b",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449419703210
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/bootstrap_idle_cancel_preserves_foreign_corpus.stderr",
+      "member": "native02/evidence/native-attempt02/baseline/bootstrap_idle_cancel_preserves_foreign_corpus.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449179722260
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/bootstrap_idle_cancel_preserves_foreign_corpus.stdout",
+      "member": "native02/evidence/native-attempt02/baseline/bootstrap_idle_cancel_preserves_foreign_corpus.stdout",
+      "bytes": 735,
+      "sha256": "acce73cf62854831f770c9473b4eddeb75159a03df4b5eb74340c4d3ddb07b61",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449179657427
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/bootstrap_idle_cancel_preserves_foreign_database.stderr",
+      "member": "native02/evidence/native-attempt02/baseline/bootstrap_idle_cancel_preserves_foreign_database.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592448959359748
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/bootstrap_idle_cancel_preserves_foreign_database.stdout",
+      "member": "native02/evidence/native-attempt02/baseline/bootstrap_idle_cancel_preserves_foreign_database.stdout",
+      "bytes": 716,
+      "sha256": "c31986dd5fa3d537e88a152a98d633141245da3f31e4a578962f3604da2d9e77",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592448959019416
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/bootstrap_owned_database_cancel_preserves_optional_search_owners.stderr",
+      "member": "native02/evidence/native-attempt02/baseline/bootstrap_owned_database_cancel_preserves_optional_search_owners.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449128189131
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/bootstrap_owned_database_cancel_preserves_optional_search_owners.stdout",
+      "member": "native02/evidence/native-attempt02/baseline/bootstrap_owned_database_cancel_preserves_optional_search_owners.stdout",
+      "bytes": 591,
+      "sha256": "24575f1cc31b41c6557f9ddd6212706969f5fda57af076424198a3f3bf1948b4",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449128125548
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/bootstrap_pre_admission_cancel_does_not_enter_adapter.stderr",
+      "member": "native02/evidence/native-attempt02/baseline/bootstrap_pre_admission_cancel_does_not_enter_adapter.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449071107437
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/bootstrap_pre_admission_cancel_does_not_enter_adapter.stdout",
+      "member": "native02/evidence/native-attempt02/baseline/bootstrap_pre_admission_cancel_does_not_enter_adapter.stdout",
+      "bytes": 497,
+      "sha256": "65db7c9d211960186092b8bb292d835f56c1f51a22b053ce03a9313f2a2053dd",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449071023395
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/bootstrap_pre_admission_cancel_preserves_foreign_database.stderr",
+      "member": "native02/evidence/native-attempt02/baseline/bootstrap_pre_admission_cancel_preserves_foreign_database.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449037649626
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/bootstrap_pre_admission_cancel_preserves_foreign_database.stdout",
+      "member": "native02/evidence/native-attempt02/baseline/bootstrap_pre_admission_cancel_preserves_foreign_database.stdout",
+      "bytes": 725,
+      "sha256": "d420920c0846f72ad0d40daa5becd92c1b086e52ebf753da35e9b943882f54b7",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449037542001
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/bootstrap_promotion_finishes_after_cancel.stderr",
+      "member": "native02/evidence/native-attempt02/baseline/bootstrap_promotion_finishes_after_cancel.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449504098443
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/bootstrap_promotion_finishes_after_cancel.stdout",
+      "member": "native02/evidence/native-attempt02/baseline/bootstrap_promotion_finishes_after_cancel.stdout",
+      "bytes": 574,
+      "sha256": "9620238ed08ed1fce193867729bc332130208d2e921a05d3c12247e181b0600d",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449504056068
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/bootstrap_retry_accepts_only_current_progress.stderr",
+      "member": "native02/evidence/native-attempt02/baseline/bootstrap_retry_accepts_only_current_progress.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449484991461
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/bootstrap_retry_accepts_only_current_progress.stdout",
+      "member": "native02/evidence/native-attempt02/baseline/bootstrap_retry_accepts_only_current_progress.stdout",
+      "bytes": 527,
+      "sha256": "870d96c848df386f15d7f6627c364b6391b8bf7e48b71f91d74c910c16305d96",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449484935837
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/bootstrap_terminal_failure_retires_progress.stderr",
+      "member": "native02/evidence/native-attempt02/baseline/bootstrap_terminal_failure_retires_progress.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449263491537
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/bootstrap_terminal_failure_retires_progress.stdout",
+      "member": "native02/evidence/native-attempt02/baseline/bootstrap_terminal_failure_retires_progress.stdout",
+      "bytes": 468,
+      "sha256": "3bad4d103ac3231d2e63108a5354ae78941e8b439a5730c6e25936da0dcd5e7b",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449263408537
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/bootstrap_terminal_success_retires_progress.stderr",
+      "member": "native02/evidence/native-attempt02/baseline/bootstrap_terminal_success_retires_progress.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449354485041
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/bootstrap_terminal_success_retires_progress.stdout",
+      "member": "native02/evidence/native-attempt02/baseline/bootstrap_terminal_success_retires_progress.stdout",
+      "bytes": 643,
+      "sha256": "cd7d216c643f2dd5028d42c7f0fdf2998ff19abe53358707edbcff25751dcd8b",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449354382666
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/bootstrap_cancel_retires_progress/lexical.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/bootstrap_cancel_retires_progress/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449378815756
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/bootstrap_cancel_retires_progress/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/baseline/cases/bootstrap_cancel_retires_progress/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "f0868ff2d6a1a5540ae68827fed79faef931736ff5dbc6e65de985f5a9e84ff7",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449378669798
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/bootstrap_cancel_retires_progress/seforim.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/bootstrap_cancel_retires_progress/seforim.db",
+      "bytes": 16,
+      "sha256": "0bf6f8b4c7e7ace728d89c68764854d5ff65b58e31d0c2618e5dc35e70a39a75",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449377978758
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/bootstrap_idle_cancel_preserves_foreign_corpus/lexical.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/bootstrap_idle_cancel_preserves_foreign_corpus/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449145315827
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/bootstrap_idle_cancel_preserves_foreign_corpus/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/baseline/cases/bootstrap_idle_cancel_preserves_foreign_corpus/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "e3bf05bd619bf54f562bdd1f2d0d310af8bc267221803fa3dd0dbe7cf9065f43",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449145182036
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/bootstrap_idle_cancel_preserves_foreign_corpus/seforim.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/bootstrap_idle_cancel_preserves_foreign_corpus/seforim.db",
+      "bytes": 16,
+      "sha256": "0bf6f8b4c7e7ace728d89c68764854d5ff65b58e31d0c2618e5dc35e70a39a75",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449144669204
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/bootstrap_idle_cancel_preserves_foreign_database/lexical.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/bootstrap_idle_cancel_preserves_foreign_database/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592448906566791
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/bootstrap_idle_cancel_preserves_foreign_database/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/baseline/cases/bootstrap_idle_cancel_preserves_foreign_database/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "9c76d6661205a1c2f18b01bd7a9e93719e1f47acadc5b40b7bb8f4b0a875c084",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592448906237333
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/bootstrap_idle_cancel_preserves_foreign_database/seforim.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/bootstrap_idle_cancel_preserves_foreign_database/seforim.db",
+      "bytes": 16,
+      "sha256": "0bf6f8b4c7e7ace728d89c68764854d5ff65b58e31d0c2618e5dc35e70a39a75",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592448903862382
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/bootstrap_owned_database_cancel_preserves_optional_search_owners/lexical.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/bootstrap_owned_database_cancel_preserves_optional_search_owners/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449088937755
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/bootstrap_owned_database_cancel_preserves_optional_search_owners/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/baseline/cases/bootstrap_owned_database_cancel_preserves_optional_search_owners/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "aedd4a0f0bc2a60b8496b117d59dc759d14590fa8f7aad8bb3854cfde10fdb7c",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449088824339
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/bootstrap_owned_database_cancel_preserves_optional_search_owners/seforim.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/bootstrap_owned_database_cancel_preserves_optional_search_owners/seforim.db",
+      "bytes": 16,
+      "sha256": "0bf6f8b4c7e7ace728d89c68764854d5ff65b58e31d0c2618e5dc35e70a39a75",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449088310091
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/bootstrap_pre_admission_cancel_does_not_enter_adapter/lexical.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/bootstrap_pre_admission_cancel_does_not_enter_adapter/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449065339663
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/bootstrap_pre_admission_cancel_does_not_enter_adapter/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/baseline/cases/bootstrap_pre_admission_cancel_does_not_enter_adapter/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "dda71462f6ec8f58bb0660216aee036020bf5abd651a9c19403275bec9cfbdcf",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449065157081
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/bootstrap_pre_admission_cancel_does_not_enter_adapter/seforim.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/bootstrap_pre_admission_cancel_does_not_enter_adapter/seforim.db",
+      "bytes": 16,
+      "sha256": "0bf6f8b4c7e7ace728d89c68764854d5ff65b58e31d0c2618e5dc35e70a39a75",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449064297083
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/bootstrap_pre_admission_cancel_preserves_foreign_database/lexical.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/bootstrap_pre_admission_cancel_preserves_foreign_database/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592448994105930
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/bootstrap_pre_admission_cancel_preserves_foreign_database/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/baseline/cases/bootstrap_pre_admission_cancel_preserves_foreign_database/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "b00ef6d73231cd554967f947c79941e5fb059015f73115a2f372f62821d789b5",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592448993923431
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/bootstrap_pre_admission_cancel_preserves_foreign_database/seforim.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/bootstrap_pre_admission_cancel_preserves_foreign_database/seforim.db",
+      "bytes": 16,
+      "sha256": "0bf6f8b4c7e7ace728d89c68764854d5ff65b58e31d0c2618e5dc35e70a39a75",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592448992954684
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/bootstrap_promotion_finishes_after_cancel/lexical.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/bootstrap_promotion_finishes_after_cancel/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449498706918
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/bootstrap_promotion_finishes_after_cancel/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/baseline/cases/bootstrap_promotion_finishes_after_cancel/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "9da15537ebd278edd7554078fe13974fa31c27a44423948e3fcc42e4a56ba15a",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449503122738
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/bootstrap_promotion_finishes_after_cancel/seforim.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/bootstrap_promotion_finishes_after_cancel/seforim.db",
+      "bytes": 16,
+      "sha256": "ab14c52c7c67347827bcade42ec8b7469027573349849f360cd8024b1cc4f0e2",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449503027863
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/bootstrap_promotion_finishes_after_cancel/staged-0.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/bootstrap_promotion_finishes_after_cancel/staged-0.db",
+      "bytes": 16,
+      "sha256": "ab14c52c7c67347827bcade42ec8b7469027573349849f360cd8024b1cc4f0e2",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449501120286
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/bootstrap_retry_accepts_only_current_progress/lexical.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/bootstrap_retry_accepts_only_current_progress/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449441411266
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/bootstrap_retry_accepts_only_current_progress/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/baseline/cases/bootstrap_retry_accepts_only_current_progress/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "cffb370ea96c23b5d641bbd32752aeaad7f676104d5ade6f2111c4fcf00bb90e",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449441258142
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/bootstrap_retry_accepts_only_current_progress/seforim.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/bootstrap_retry_accepts_only_current_progress/seforim.db",
+      "bytes": 16,
+      "sha256": "0bf6f8b4c7e7ace728d89c68764854d5ff65b58e31d0c2618e5dc35e70a39a75",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449440576602
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/bootstrap_terminal_failure_retires_progress/lexical.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/bootstrap_terminal_failure_retires_progress/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449196345874
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/bootstrap_terminal_failure_retires_progress/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/baseline/cases/bootstrap_terminal_failure_retires_progress/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "6db5720ae1788960db0627e9171cf4ab8f58388713970f5773404ac97f3e0c05",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449196230000
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/bootstrap_terminal_failure_retires_progress/seforim.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/bootstrap_terminal_failure_retires_progress/seforim.db",
+      "bytes": 16,
+      "sha256": "0bf6f8b4c7e7ace728d89c68764854d5ff65b58e31d0c2618e5dc35e70a39a75",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449195708085
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/bootstrap_terminal_success_retires_progress/lexical.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/bootstrap_terminal_success_retires_progress/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449282281811
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/bootstrap_terminal_success_retires_progress/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/baseline/cases/bootstrap_terminal_success_retires_progress/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "9c24f0a2d7ebd2ebc19c1e1692b4f1b5bd0a213c969e28d689a72a6f72032291",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449285269135
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/bootstrap_terminal_success_retires_progress/seforim.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/bootstrap_terminal_success_retires_progress/seforim.db",
+      "bytes": 16,
+      "sha256": "ab14c52c7c67347827bcade42ec8b7469027573349849f360cd8024b1cc4f0e2",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449285143010
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/bootstrap_terminal_success_retires_progress/staged-0.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/bootstrap_terminal_success_retires_progress/staged-0.db",
+      "bytes": 16,
+      "sha256": "ab14c52c7c67347827bcade42ec8b7469027573349849f360cd8024b1cc4f0e2",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449284992386
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_cancel_retires_progress_before_drain/lexical.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_cancel_retires_progress_before_drain/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449729003816
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_cancel_retires_progress_before_drain/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_cancel_retires_progress_before_drain/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "673ac9d614361e5ac7f6fe19cc58b97c1701f12a1d5bbc36751c5b453ecd8036",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449728899691
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_cancel_retires_progress_before_drain/seforim.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_cancel_retires_progress_before_drain/seforim.db",
+      "bytes": 16,
+      "sha256": "0bf6f8b4c7e7ace728d89c68764854d5ff65b58e31d0c2618e5dc35e70a39a75",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449728451776
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_changed_selection_before_promotion_preserves_previous_snapshot/lexical.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_changed_selection_before_promotion_preserves_previous_snapshot/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449935009998
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_changed_selection_before_promotion_preserves_previous_snapshot/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_changed_selection_before_promotion_preserves_previous_snapshot/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "d5d3bef09f5655743f3d8156f9c86d0fb530f96de197ab023edcf99adc7eec2c",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449934898915
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_changed_selection_before_promotion_preserves_previous_snapshot/seforim.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_changed_selection_before_promotion_preserves_previous_snapshot/seforim.db",
+      "bytes": 16,
+      "sha256": "0bf6f8b4c7e7ace728d89c68764854d5ff65b58e31d0c2618e5dc35e70a39a75",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449934487791
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_changed_selection_rejects_before_admission/lexical.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_changed_selection_rejects_before_admission/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449918800549
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_changed_selection_rejects_before_admission/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_changed_selection_rejects_before_admission/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "68c4a79dbf6b2dffeed5b24a06362a077a42680c650ca36fd38e688f4ea38ba6",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449918712508
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_changed_selection_rejects_before_admission/seforim.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_changed_selection_rejects_before_admission/seforim.db",
+      "bytes": 16,
+      "sha256": "0bf6f8b4c7e7ace728d89c68764854d5ff65b58e31d0c2618e5dc35e70a39a75",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449918329051
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_corpus_cancel_drains_original_child/lexical.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_corpus_cancel_drains_original_child/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449971788048
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_corpus_cancel_drains_original_child/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_corpus_cancel_drains_original_child/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "9ad18445a0ddf63a76c7ec5ddb015087f301ef2aae17908a8701162723c9195c",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449971686007
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_corpus_cancel_drains_original_child/seforim.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_corpus_cancel_drains_original_child/seforim.db",
+      "bytes": 16,
+      "sha256": "0bf6f8b4c7e7ace728d89c68764854d5ff65b58e31d0c2618e5dc35e70a39a75",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449971302175
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_corpus_promotion_ignores_late_cancel/lexical.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_corpus_promotion_ignores_late_cancel/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449990181240
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_corpus_promotion_ignores_late_cancel/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_corpus_promotion_ignores_late_cancel/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "92c65320aa775e6eed4c85c1937c401b9c6682d83b12b3e3c9718c732dd89a37",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449993329647
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_corpus_promotion_ignores_late_cancel/seforim.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_corpus_promotion_ignores_late_cancel/seforim.db",
+      "bytes": 16,
+      "sha256": "ab14c52c7c67347827bcade42ec8b7469027573349849f360cd8024b1cc4f0e2",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449993241731
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_corpus_promotion_ignores_late_cancel/staged-0.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_corpus_promotion_ignores_late_cancel/staged-0.db",
+      "bytes": 16,
+      "sha256": "ab14c52c7c67347827bcade42ec8b7469027573349849f360cd8024b1cc4f0e2",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449991400570
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_database_promotion_ignores_late_cancel/lexical.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_database_promotion_ignores_late_cancel/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449953571856
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_database_promotion_ignores_late_cancel/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_database_promotion_ignores_late_cancel/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "f032e9d94abff5f042edef6de52206d4112edb069833f2b32d00497bd22db72e",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449956684971
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_database_promotion_ignores_late_cancel/seforim.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_database_promotion_ignores_late_cancel/seforim.db",
+      "bytes": 16,
+      "sha256": "ab14c52c7c67347827bcade42ec8b7469027573349849f360cd8024b1cc4f0e2",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449956601638
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_database_promotion_ignores_late_cancel/staged-0.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_database_promotion_ignores_late_cancel/staged-0.db",
+      "bytes": 16,
+      "sha256": "ab14c52c7c67347827bcade42ec8b7469027573349849f360cd8024b1cc4f0e2",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449954733144
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_idle_cancel_preserves_foreign_database/lexical.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_idle_cancel_preserves_foreign_database/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449517143735
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_idle_cancel_preserves_foreign_database/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_idle_cancel_preserves_foreign_database/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "c894d27f8c9a5b7fb4b7ac426ddf20e73d26d4f2070474aa82555ac8a482f271",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449550267505
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_idle_cancel_preserves_foreign_database/seforim.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_idle_cancel_preserves_foreign_database/seforim.db",
+      "bytes": 16,
+      "sha256": "ab14c52c7c67347827bcade42ec8b7469027573349849f360cd8024b1cc4f0e2",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449550159756
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_idle_cancel_preserves_foreign_database/staged-0.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_idle_cancel_preserves_foreign_database/staged-0.db",
+      "bytes": 16,
+      "sha256": "ab14c52c7c67347827bcade42ec8b7469027573349849f360cd8024b1cc4f0e2",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449550029381
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_live_progress_is_published/lexical.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_live_progress_is_published/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449898106990
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_live_progress_is_published/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_live_progress_is_published/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "fd07093ad51897fd62a8067eea6d926059fb5e9d90c000a90555770a0c0eefdd",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449898003032
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_live_progress_is_published/seforim.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_live_progress_is_published/seforim.db",
+      "bytes": 16,
+      "sha256": "0bf6f8b4c7e7ace728d89c68764854d5ff65b58e31d0c2618e5dc35e70a39a75",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449897531825
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_owned_database_cancel_drains_original_child/lexical.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_owned_database_cancel_drains_original_child/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449705888597
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_owned_database_cancel_drains_original_child/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_owned_database_cancel_drains_original_child/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "9a027e5d411ea6e55c8ca594acb0af215f5435ea3caaae7bc6804d1fe09ac621",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449705769806
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_owned_database_cancel_drains_original_child/seforim.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_owned_database_cancel_drains_original_child/seforim.db",
+      "bytes": 16,
+      "sha256": "0bf6f8b4c7e7ace728d89c68764854d5ff65b58e31d0c2618e5dc35e70a39a75",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449705275974
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_pre_admission_cancel_does_not_acquire_resources/lexical.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_pre_admission_cancel_does_not_acquire_resources/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449625145811
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_pre_admission_cancel_does_not_acquire_resources/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_pre_admission_cancel_does_not_acquire_resources/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "5e868345095befa10156bb742b02e6444dd3a90d007a1b1d6e6fdbbcda3079b4",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449625005603
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_pre_admission_cancel_does_not_acquire_resources/seforim.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_pre_admission_cancel_does_not_acquire_resources/seforim.db",
+      "bytes": 16,
+      "sha256": "0bf6f8b4c7e7ace728d89c68764854d5ff65b58e31d0c2618e5dc35e70a39a75",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449624403105
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_pre_admission_cancel_preserves_foreign_corpus/lexical.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_pre_admission_cancel_preserves_foreign_corpus/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449646557243
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_pre_admission_cancel_preserves_foreign_corpus/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_pre_admission_cancel_preserves_foreign_corpus/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "8b41a2b6aabe06edf946f2f0cf87f15805ffd21581002a8ce0b383dee22094b2",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449646452577
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_pre_admission_cancel_preserves_foreign_corpus/seforim.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_pre_admission_cancel_preserves_foreign_corpus/seforim.db",
+      "bytes": 16,
+      "sha256": "0bf6f8b4c7e7ace728d89c68764854d5ff65b58e31d0c2618e5dc35e70a39a75",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449645988537
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_pre_admission_cancel_preserves_foreign_database/lexical.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_pre_admission_cancel_preserves_foreign_database/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449566388204
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_pre_admission_cancel_preserves_foreign_database/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_pre_admission_cancel_preserves_foreign_database/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "3b14f6902fbe3f0e391a9cc7eb7235fb955f2c20eff9e84a3f19c7659f1f5c9f",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449566294913
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_pre_admission_cancel_preserves_foreign_database/seforim.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_pre_admission_cancel_preserves_foreign_database/seforim.db",
+      "bytes": 16,
+      "sha256": "0bf6f8b4c7e7ace728d89c68764854d5ff65b58e31d0c2618e5dc35e70a39a75",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449565835123
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_retry_after_cancel_rejects_old_progress/lexical.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_retry_after_cancel_rejects_old_progress/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449846018071
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_retry_after_cancel_rejects_old_progress/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_retry_after_cancel_rejects_old_progress/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "44ad02abb35ca44d4c91ea1fa73e983f49a0338605b15b28c0f7387c1f62ae68",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449845912405
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_retry_after_cancel_rejects_old_progress/seforim.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_retry_after_cancel_rejects_old_progress/seforim.db",
+      "bytes": 16,
+      "sha256": "0bf6f8b4c7e7ace728d89c68764854d5ff65b58e31d0c2618e5dc35e70a39a75",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449845481531
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_retry_after_failure_rejects_old_progress/lexical.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_retry_after_failure_rejects_old_progress/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449787036132
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_retry_after_failure_rejects_old_progress/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_retry_after_failure_rejects_old_progress/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "695bf45214ccc00f1fb56b42aac473938900822156db5f54981d1e1dda96411d",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449786935050
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_retry_after_failure_rejects_old_progress/seforim.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_retry_after_failure_rejects_old_progress/seforim.db",
+      "bytes": 16,
+      "sha256": "0bf6f8b4c7e7ace728d89c68764854d5ff65b58e31d0c2618e5dc35e70a39a75",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449786488968
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_terminal_completion_retires_progress/lexical.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_terminal_completion_retires_progress/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592450008610265
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_terminal_completion_retires_progress/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_terminal_completion_retires_progress/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "979775ec07229f67a4cb4e091d7cbc0ff2a69e03ed48f85b2de0eb9d4296641b",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592450010071886
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_terminal_completion_retires_progress/seforim.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_terminal_completion_retires_progress/seforim.db",
+      "bytes": 16,
+      "sha256": "ab14c52c7c67347827bcade42ec8b7469027573349849f360cd8024b1cc4f0e2",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592450009973678
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_terminal_completion_retires_progress/staged-0.db",
+      "member": "native02/evidence/native-attempt02/baseline/cases/settings_terminal_completion_retires_progress/staged-0.db",
+      "bytes": 16,
+      "sha256": "ab14c52c7c67347827bcade42ec8b7469027573349849f360cd8024b1cc4f0e2",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592450009767345
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/compile.stderr",
+      "member": "native02/evidence/native-attempt02/baseline/compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592448617939911
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/compile.stdout",
+      "member": "native02/evidence/native-attempt02/baseline/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592448617849828
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/settings_cancel_retires_progress_before_drain.stderr",
+      "member": "native02/evidence/native-attempt02/baseline/settings_cancel_retires_progress_before_drain.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449772526137
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/settings_cancel_retires_progress_before_drain.stdout",
+      "member": "native02/evidence/native-attempt02/baseline/settings_cancel_retires_progress_before_drain.stdout",
+      "bytes": 518,
+      "sha256": "eb8a57948d98c6d480ab5b88dc1173de5a7a65dbdb9e4caa7d146fa3485640d4",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449772468762
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/settings_changed_selection_before_promotion_preserves_previous_snapshot.stderr",
+      "member": "native02/evidence/native-attempt02/baseline/settings_changed_selection_before_promotion_preserves_previous_snapshot.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449941042229
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/settings_changed_selection_before_promotion_preserves_previous_snapshot.stdout",
+      "member": "native02/evidence/native-attempt02/baseline/settings_changed_selection_before_promotion_preserves_previous_snapshot.stdout",
+      "bytes": 490,
+      "sha256": "c983aca5d4dafc2cd2e0d8dac29632fa0c0982c8349d690594f2db5a277121eb",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449940997354
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/settings_changed_selection_rejects_before_admission.stderr",
+      "member": "native02/evidence/native-attempt02/baseline/settings_changed_selection_rejects_before_admission.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449922482746
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/settings_changed_selection_rejects_before_admission.stdout",
+      "member": "native02/evidence/native-attempt02/baseline/settings_changed_selection_rejects_before_admission.stdout",
+      "bytes": 383,
+      "sha256": "dcec5f1e963cf9df13be26349706a58dcc62338007ad4fcd03068c6df2379302",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449922438871
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/settings_corpus_cancel_drains_original_child.stderr",
+      "member": "native02/evidence/native-attempt02/baseline/settings_corpus_cancel_drains_original_child.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449977528197
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/settings_corpus_cancel_drains_original_child.stdout",
+      "member": "native02/evidence/native-attempt02/baseline/settings_corpus_cancel_drains_original_child.stdout",
+      "bytes": 522,
+      "sha256": "106e8253d1baa90e47b6420f2347df1e1c04b543607ee61305d7a3ba24d1d27a",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449977483197
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/settings_corpus_promotion_ignores_late_cancel.stderr",
+      "member": "native02/evidence/native-attempt02/baseline/settings_corpus_promotion_ignores_late_cancel.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449996221346
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/settings_corpus_promotion_ignores_late_cancel.stdout",
+      "member": "native02/evidence/native-attempt02/baseline/settings_corpus_promotion_ignores_late_cancel.stdout",
+      "bytes": 574,
+      "sha256": "82beb36a02c42c6e4f0e6abb6d560e977bef6721aaa45da935d9034a63ffae4b",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449996180055
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/settings_database_promotion_ignores_late_cancel.stderr",
+      "member": "native02/evidence/native-attempt02/baseline/settings_database_promotion_ignores_late_cancel.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449959365629
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/settings_database_promotion_ignores_late_cancel.stdout",
+      "member": "native02/evidence/native-attempt02/baseline/settings_database_promotion_ignores_late_cancel.stdout",
+      "bytes": 544,
+      "sha256": "9119ccde75cb07ce31a991ff79feecf8e51d8e809feb7c9927f790badc0dee52",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449959317629
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/settings_idle_cancel_preserves_foreign_database.stderr",
+      "member": "native02/evidence/native-attempt02/baseline/settings_idle_cancel_preserves_foreign_database.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449553236371
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/settings_idle_cancel_preserves_foreign_database.stdout",
+      "member": "native02/evidence/native-attempt02/baseline/settings_idle_cancel_preserves_foreign_database.stdout",
+      "bytes": 545,
+      "sha256": "7f4801cafced8886e7ed2b9fd8844775c8d6f4af4821f4d4a1419cc06897ecb2",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449553181746
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/settings_live_progress_is_published.stderr",
+      "member": "native02/evidence/native-attempt02/baseline/settings_live_progress_is_published.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449906026215
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/settings_live_progress_is_published.stdout",
+      "member": "native02/evidence/native-attempt02/baseline/settings_live_progress_is_published.stdout",
+      "bytes": 454,
+      "sha256": "3216b787122e5f38f5064ad68edfc6a90e12e7b124f985a929caacfeac54223f",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449905977673
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/settings_owned_database_cancel_drains_original_child.stderr",
+      "member": "native02/evidence/native-attempt02/baseline/settings_owned_database_cancel_drains_original_child.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449714608945
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/settings_owned_database_cancel_drains_original_child.stdout",
+      "member": "native02/evidence/native-attempt02/baseline/settings_owned_database_cancel_drains_original_child.stdout",
+      "bytes": 472,
+      "sha256": "2527b7002179448913341cf99f99af0753f9d107773b77cac2638b2659274c56",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449714552570
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/settings_pre_admission_cancel_does_not_acquire_resources.stderr",
+      "member": "native02/evidence/native-attempt02/baseline/settings_pre_admission_cancel_does_not_acquire_resources.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449630689668
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/settings_pre_admission_cancel_does_not_acquire_resources.stdout",
+      "member": "native02/evidence/native-attempt02/baseline/settings_pre_admission_cancel_does_not_acquire_resources.stdout",
+      "bytes": 597,
+      "sha256": "3c524a02903046c06a9c8a2498cf23a2a1950f99321572b1b6aaccfa8aa55b88",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449630620460
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/settings_pre_admission_cancel_preserves_foreign_corpus.stderr",
+      "member": "native02/evidence/native-attempt02/baseline/settings_pre_admission_cancel_preserves_foreign_corpus.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449688635985
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/settings_pre_admission_cancel_preserves_foreign_corpus.stdout",
+      "member": "native02/evidence/native-attempt02/baseline/settings_pre_admission_cancel_preserves_foreign_corpus.stdout",
+      "bytes": 732,
+      "sha256": "87131618494da52c2427bebc92c560d8085445d03384baae19f0f189222bdb13",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449688570735
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/settings_pre_admission_cancel_preserves_foreign_database.stderr",
+      "member": "native02/evidence/native-attempt02/baseline/settings_pre_admission_cancel_preserves_foreign_database.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449607816574
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/settings_pre_admission_cancel_preserves_foreign_database.stdout",
+      "member": "native02/evidence/native-attempt02/baseline/settings_pre_admission_cancel_preserves_foreign_database.stdout",
+      "bytes": 656,
+      "sha256": "5d0ec0a7670964888b3f220984690bfc6f2c0d33266688e3c0374a65f9d4db6b",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449607744449
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/settings_retry_after_cancel_rejects_old_progress.stderr",
+      "member": "native02/evidence/native-attempt02/baseline/settings_retry_after_cancel_rejects_old_progress.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449882970913
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/settings_retry_after_cancel_rejects_old_progress.stdout",
+      "member": "native02/evidence/native-attempt02/baseline/settings_retry_after_cancel_rejects_old_progress.stdout",
+      "bytes": 625,
+      "sha256": "26c0c103baf7ffde73fea5629dbf31f51324d35cca499b77df9a7e1f06786bcc",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449882906704
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/settings_retry_after_failure_rejects_old_progress.stderr",
+      "member": "native02/evidence/native-attempt02/baseline/settings_retry_after_failure_rejects_old_progress.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449831843116
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/settings_retry_after_failure_rejects_old_progress.stdout",
+      "member": "native02/evidence/native-attempt02/baseline/settings_retry_after_failure_rejects_old_progress.stdout",
+      "bytes": 607,
+      "sha256": "804e64b2243651cb5c085e7f5e57fae5e5d20211a9c831d3b2b9a8d0b70a8c8a",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592449831785324
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/settings_terminal_completion_retires_progress.stderr",
+      "member": "native02/evidence/native-attempt02/baseline/settings_terminal_completion_retires_progress.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592450084205485
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/settings_terminal_completion_retires_progress.stdout",
+      "member": "native02/evidence/native-attempt02/baseline/settings_terminal_completion_retires_progress.stdout",
+      "bytes": 541,
+      "sha256": "93f5ee54450f399b3f92b82a4b08b9fcba240a70905e5fb89c54a0e3361af5d0",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592450084128777
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/CancellationOwnerControls",
+      "member": "native02/evidence/native-attempt02/candidate/CancellationOwnerControls",
+      "bytes": 1344632,
+      "sha256": "b94d219d9107346e580a943e54ce87929603b754bd4e7ecc3eabc6dab9b84479",
+      "mode": 493,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454123851674
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/bootstrap_cancel_retires_progress.stderr",
+      "member": "native02/evidence/native-attempt02/candidate/bootstrap_cancel_retires_progress.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454812009958
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/bootstrap_cancel_retires_progress.stdout",
+      "member": "native02/evidence/native-attempt02/candidate/bootstrap_cancel_retires_progress.stdout",
+      "bytes": 419,
+      "sha256": "30817013052c98167585acff0866dc0d3a04b1d8905cf89d1e41c04f6bd60eb1",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454811931291
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/bootstrap_idle_cancel_preserves_foreign_corpus.stderr",
+      "member": "native02/evidence/native-attempt02/candidate/bootstrap_idle_cancel_preserves_foreign_corpus.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454565467986
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/bootstrap_idle_cancel_preserves_foreign_corpus.stdout",
+      "member": "native02/evidence/native-attempt02/candidate/bootstrap_idle_cancel_preserves_foreign_corpus.stdout",
+      "bytes": 559,
+      "sha256": "344dd8c94a95626fab1b112d5de1a6c0d20239679ff7cac9478816a3c47328c5",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454565399778
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/bootstrap_idle_cancel_preserves_foreign_database.stderr",
+      "member": "native02/evidence/native-attempt02/candidate/bootstrap_idle_cancel_preserves_foreign_database.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454354493028
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/bootstrap_idle_cancel_preserves_foreign_database.stdout",
+      "member": "native02/evidence/native-attempt02/candidate/bootstrap_idle_cancel_preserves_foreign_database.stdout",
+      "bytes": 529,
+      "sha256": "d5129bccc17d95b184cc7f85a39a694c814ee1e1664e1f3743d14bd5cbad42ea",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454354178779
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/bootstrap_owned_database_cancel_preserves_optional_search_owners.stderr",
+      "member": "native02/evidence/native-attempt02/candidate/bootstrap_owned_database_cancel_preserves_optional_search_owners.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454512135197
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/bootstrap_owned_database_cancel_preserves_optional_search_owners.stdout",
+      "member": "native02/evidence/native-attempt02/candidate/bootstrap_owned_database_cancel_preserves_optional_search_owners.stdout",
+      "bytes": 450,
+      "sha256": "9214a33bdea36050e7eed3f18960d414aa89fd80eca8201cdd5de0ef61f9c047",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454512069489
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/bootstrap_pre_admission_cancel_does_not_enter_adapter.stderr",
+      "member": "native02/evidence/native-attempt02/candidate/bootstrap_pre_admission_cancel_does_not_enter_adapter.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454455370960
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/bootstrap_pre_admission_cancel_does_not_enter_adapter.stdout",
+      "member": "native02/evidence/native-attempt02/candidate/bootstrap_pre_admission_cancel_does_not_enter_adapter.stdout",
+      "bytes": 369,
+      "sha256": "244e0dc966778944318acb644921064fcb41fc0ed8063e96ac84748233967808",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454455312710
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/bootstrap_pre_admission_cancel_preserves_foreign_database.stderr",
+      "member": "native02/evidence/native-attempt02/candidate/bootstrap_pre_admission_cancel_preserves_foreign_database.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454427738797
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/bootstrap_pre_admission_cancel_preserves_foreign_database.stdout",
+      "member": "native02/evidence/native-attempt02/candidate/bootstrap_pre_admission_cancel_preserves_foreign_database.stdout",
+      "bytes": 538,
+      "sha256": "b5755929d3d8de6095b9bfad65ec786f895684796b297e802169c05db7c6073c",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454427636005
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/bootstrap_promotion_finishes_after_cancel.stderr",
+      "member": "native02/evidence/native-attempt02/candidate/bootstrap_promotion_finishes_after_cancel.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454904114292
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/bootstrap_promotion_finishes_after_cancel.stdout",
+      "member": "native02/evidence/native-attempt02/candidate/bootstrap_promotion_finishes_after_cancel.stdout",
+      "bytes": 530,
+      "sha256": "bc3b104d2b4f9a9697bc876bb177127fb3ac77cc9cb05f54aa687e5b2da4c542",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454904057959
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/bootstrap_retry_accepts_only_current_progress.stderr",
+      "member": "native02/evidence/native-attempt02/candidate/bootstrap_retry_accepts_only_current_progress.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454877566584
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/bootstrap_retry_accepts_only_current_progress.stdout",
+      "member": "native02/evidence/native-attempt02/candidate/bootstrap_retry_accepts_only_current_progress.stdout",
+      "bytes": 483,
+      "sha256": "f819c6921040e18f4b8fdfca3572265e909c216607f1f7188288c4db2c04fcd2",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454877482459
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/bootstrap_terminal_failure_retires_progress.stderr",
+      "member": "native02/evidence/native-attempt02/candidate/bootstrap_terminal_failure_retires_progress.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454651360216
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/bootstrap_terminal_failure_retires_progress.stdout",
+      "member": "native02/evidence/native-attempt02/candidate/bootstrap_terminal_failure_retires_progress.stdout",
+      "bytes": 410,
+      "sha256": "2762c23c53145629c7ef483d1957469d468ff539d17ee1fe5fb82e32e0d207fd",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454651278174
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/bootstrap_terminal_success_retires_progress.stderr",
+      "member": "native02/evidence/native-attempt02/candidate/bootstrap_terminal_success_retires_progress.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454746375124
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/bootstrap_terminal_success_retires_progress.stdout",
+      "member": "native02/evidence/native-attempt02/candidate/bootstrap_terminal_success_retires_progress.stdout",
+      "bytes": 585,
+      "sha256": "07d19cb88b66fe80853717cb1f29c6b94f15d7094022816ec2c17aff484fccb6",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454746272916
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/bootstrap_cancel_retires_progress/lexical.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/bootstrap_cancel_retires_progress/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454770172465
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/bootstrap_cancel_retires_progress/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/candidate/cases/bootstrap_cancel_retires_progress/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "f2ebb23919569a691bf580f4fa0e4b279f539213af9fe0406fe2f21e059862d2",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454770032841
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/bootstrap_cancel_retires_progress/seforim.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/bootstrap_cancel_retires_progress/seforim.db",
+      "bytes": 16,
+      "sha256": "0bf6f8b4c7e7ace728d89c68764854d5ff65b58e31d0c2618e5dc35e70a39a75",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454769372968
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/bootstrap_idle_cancel_preserves_foreign_corpus/lexical.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/bootstrap_idle_cancel_preserves_foreign_corpus/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454529452850
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/bootstrap_idle_cancel_preserves_foreign_corpus/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/candidate/cases/bootstrap_idle_cancel_preserves_foreign_corpus/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "498398366c672f1125c6219a4bf3d582c516435ddb21de1bdaf1c3e80ad00ecc",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454561430916
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/bootstrap_idle_cancel_preserves_foreign_corpus/seforim.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/bootstrap_idle_cancel_preserves_foreign_corpus/seforim.db",
+      "bytes": 16,
+      "sha256": "ab14c52c7c67347827bcade42ec8b7469027573349849f360cd8024b1cc4f0e2",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454561291708
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/bootstrap_idle_cancel_preserves_foreign_corpus/staged-0.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/bootstrap_idle_cancel_preserves_foreign_corpus/staged-0.db",
+      "bytes": 16,
+      "sha256": "ab14c52c7c67347827bcade42ec8b7469027573349849f360cd8024b1cc4f0e2",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454529804974
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/bootstrap_idle_cancel_preserves_foreign_database/lexical.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/bootstrap_idle_cancel_preserves_foreign_database/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454303608564
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/bootstrap_idle_cancel_preserves_foreign_database/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/candidate/cases/bootstrap_idle_cancel_preserves_foreign_database/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "f7c070e0c9316e0dfc1299231efd11ec480c99e2d2d5b03af8caa5531fa657a6",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454342370150
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/bootstrap_idle_cancel_preserves_foreign_database/seforim.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/bootstrap_idle_cancel_preserves_foreign_database/seforim.db",
+      "bytes": 16,
+      "sha256": "ab14c52c7c67347827bcade42ec8b7469027573349849f360cd8024b1cc4f0e2",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454341902610
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/bootstrap_idle_cancel_preserves_foreign_database/staged-0.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/bootstrap_idle_cancel_preserves_foreign_database/staged-0.db",
+      "bytes": 16,
+      "sha256": "ab14c52c7c67347827bcade42ec8b7469027573349849f360cd8024b1cc4f0e2",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454341173112
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/bootstrap_owned_database_cancel_preserves_optional_search_owners/lexical.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/bootstrap_owned_database_cancel_preserves_optional_search_owners/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454471425950
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/bootstrap_owned_database_cancel_preserves_optional_search_owners/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/candidate/cases/bootstrap_owned_database_cancel_preserves_optional_search_owners/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "b7e486ab839ad46f7b9a48717562efd345a60a12509adfa288acb240f324aec4",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454471306826
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/bootstrap_owned_database_cancel_preserves_optional_search_owners/seforim.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/bootstrap_owned_database_cancel_preserves_optional_search_owners/seforim.db",
+      "bytes": 16,
+      "sha256": "0bf6f8b4c7e7ace728d89c68764854d5ff65b58e31d0c2618e5dc35e70a39a75",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454470820119
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/bootstrap_pre_admission_cancel_does_not_enter_adapter/lexical.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/bootstrap_pre_admission_cancel_does_not_enter_adapter/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454451345264
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/bootstrap_pre_admission_cancel_does_not_enter_adapter/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/candidate/cases/bootstrap_pre_admission_cancel_does_not_enter_adapter/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "8bf86bd6c30cfd08cb8a84ea22378025e574622813b09168ae35e4f73ef8672c",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454451215014
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/bootstrap_pre_admission_cancel_does_not_enter_adapter/seforim.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/bootstrap_pre_admission_cancel_does_not_enter_adapter/seforim.db",
+      "bytes": 16,
+      "sha256": "0bf6f8b4c7e7ace728d89c68764854d5ff65b58e31d0c2618e5dc35e70a39a75",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454450619975
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/bootstrap_pre_admission_cancel_preserves_foreign_database/lexical.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/bootstrap_pre_admission_cancel_preserves_foreign_database/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454383805769
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/bootstrap_pre_admission_cancel_preserves_foreign_database/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/candidate/cases/bootstrap_pre_admission_cancel_preserves_foreign_database/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "1392caba7eb9bc70cd93354e9ea2880de571ff6a28e1016459a79127fcfa3d28",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454425539429
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/bootstrap_pre_admission_cancel_preserves_foreign_database/seforim.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/bootstrap_pre_admission_cancel_preserves_foreign_database/seforim.db",
+      "bytes": 16,
+      "sha256": "ab14c52c7c67347827bcade42ec8b7469027573349849f360cd8024b1cc4f0e2",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454425334846
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/bootstrap_pre_admission_cancel_preserves_foreign_database/staged-0.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/bootstrap_pre_admission_cancel_preserves_foreign_database/staged-0.db",
+      "bytes": 16,
+      "sha256": "ab14c52c7c67347827bcade42ec8b7469027573349849f360cd8024b1cc4f0e2",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454425052305
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/bootstrap_promotion_finishes_after_cancel/lexical.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/bootstrap_promotion_finishes_after_cancel/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454898009311
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/bootstrap_promotion_finishes_after_cancel/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/candidate/cases/bootstrap_promotion_finishes_after_cancel/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "b045cd252278526becfc2258af04716ff1b77f026820a8ca49c2b297f1e21d3e",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454902877962
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/bootstrap_promotion_finishes_after_cancel/seforim.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/bootstrap_promotion_finishes_after_cancel/seforim.db",
+      "bytes": 16,
+      "sha256": "ab14c52c7c67347827bcade42ec8b7469027573349849f360cd8024b1cc4f0e2",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454902750421
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/bootstrap_promotion_finishes_after_cancel/staged-0.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/bootstrap_promotion_finishes_after_cancel/staged-0.db",
+      "bytes": 16,
+      "sha256": "ab14c52c7c67347827bcade42ec8b7469027573349849f360cd8024b1cc4f0e2",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454900848260
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/bootstrap_retry_accepts_only_current_progress/lexical.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/bootstrap_retry_accepts_only_current_progress/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454833523723
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/bootstrap_retry_accepts_only_current_progress/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/candidate/cases/bootstrap_retry_accepts_only_current_progress/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "5ebdfb0af3cd9bcd006cbb7e4e7d7caaddc6388f0cb8f71f0d4202861a4a199a",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454833390224
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/bootstrap_retry_accepts_only_current_progress/seforim.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/bootstrap_retry_accepts_only_current_progress/seforim.db",
+      "bytes": 16,
+      "sha256": "0bf6f8b4c7e7ace728d89c68764854d5ff65b58e31d0c2618e5dc35e70a39a75",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454832813309
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/bootstrap_terminal_failure_retires_progress/lexical.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/bootstrap_terminal_failure_retires_progress/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454582513058
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/bootstrap_terminal_failure_retires_progress/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/candidate/cases/bootstrap_terminal_failure_retires_progress/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "59fe3ff3e9b5d4531cde2237b60514c163df92aa207f147eb193a60eb0573dae",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454582391725
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/bootstrap_terminal_failure_retires_progress/seforim.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/bootstrap_terminal_failure_retires_progress/seforim.db",
+      "bytes": 16,
+      "sha256": "0bf6f8b4c7e7ace728d89c68764854d5ff65b58e31d0c2618e5dc35e70a39a75",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454581913393
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/bootstrap_terminal_success_retires_progress/lexical.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/bootstrap_terminal_success_retires_progress/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454671263569
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/bootstrap_terminal_success_retires_progress/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/candidate/cases/bootstrap_terminal_success_retires_progress/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "9e38642dd50082acfb000f3c5ac9402e8540d5f13220549a66d2861d5d77829b",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454674128310
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/bootstrap_terminal_success_retires_progress/seforim.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/bootstrap_terminal_success_retires_progress/seforim.db",
+      "bytes": 16,
+      "sha256": "ab14c52c7c67347827bcade42ec8b7469027573349849f360cd8024b1cc4f0e2",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454674021811
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/bootstrap_terminal_success_retires_progress/staged-0.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/bootstrap_terminal_success_retires_progress/staged-0.db",
+      "bytes": 16,
+      "sha256": "ab14c52c7c67347827bcade42ec8b7469027573349849f360cd8024b1cc4f0e2",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454673897228
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_cancel_retires_progress_before_drain/lexical.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_cancel_retires_progress_before_drain/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455128884248
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_cancel_retires_progress_before_drain/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_cancel_retires_progress_before_drain/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "cae5a2173a6947e7836a0c8c8ee65516b862327b3c0fe74c2c4b898cd1332a49",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455128787956
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_cancel_retires_progress_before_drain/seforim.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_cancel_retires_progress_before_drain/seforim.db",
+      "bytes": 16,
+      "sha256": "0bf6f8b4c7e7ace728d89c68764854d5ff65b58e31d0c2618e5dc35e70a39a75",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455128399749
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_changed_selection_before_promotion_preserves_previous_snapshot/lexical.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_changed_selection_before_promotion_preserves_previous_snapshot/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455328298409
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_changed_selection_before_promotion_preserves_previous_snapshot/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_changed_selection_before_promotion_preserves_previous_snapshot/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "0f8a1836840ef104466223b59a275f5b5af201bd2885352907acd9503e64ae91",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455328197743
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_changed_selection_before_promotion_preserves_previous_snapshot/seforim.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_changed_selection_before_promotion_preserves_previous_snapshot/seforim.db",
+      "bytes": 16,
+      "sha256": "0bf6f8b4c7e7ace728d89c68764854d5ff65b58e31d0c2618e5dc35e70a39a75",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455327817327
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_changed_selection_rejects_before_admission/lexical.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_changed_selection_rejects_before_admission/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455311910002
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_changed_selection_rejects_before_admission/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_changed_selection_rejects_before_admission/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "edc7754f8c92d14aef35665fd41bbb7fd8410f824cbd355ab5d8bbf65b6260c7",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455311806461
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_changed_selection_rejects_before_admission/seforim.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_changed_selection_rejects_before_admission/seforim.db",
+      "bytes": 16,
+      "sha256": "0bf6f8b4c7e7ace728d89c68764854d5ff65b58e31d0c2618e5dc35e70a39a75",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455311413754
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_corpus_cancel_drains_original_child/lexical.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_corpus_cancel_drains_original_child/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455365362000
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_corpus_cancel_drains_original_child/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_corpus_cancel_drains_original_child/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "bb09a28e4e11c6aa3376341cd8afc21814ad5e935bcbe070f155414ddf1af6c0",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455365264625
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_corpus_cancel_drains_original_child/seforim.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_corpus_cancel_drains_original_child/seforim.db",
+      "bytes": 16,
+      "sha256": "0bf6f8b4c7e7ace728d89c68764854d5ff65b58e31d0c2618e5dc35e70a39a75",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455364868835
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_corpus_promotion_ignores_late_cancel/lexical.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_corpus_promotion_ignores_late_cancel/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455383920150
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_corpus_promotion_ignores_late_cancel/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_corpus_promotion_ignores_late_cancel/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "db3ee115b4fe13d3873471249508bf5e27887b6e0d46b3f0db43ac21ce165f19",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455387075015
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_corpus_promotion_ignores_late_cancel/seforim.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_corpus_promotion_ignores_late_cancel/seforim.db",
+      "bytes": 16,
+      "sha256": "ab14c52c7c67347827bcade42ec8b7469027573349849f360cd8024b1cc4f0e2",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455386979015
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_corpus_promotion_ignores_late_cancel/staged-0.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_corpus_promotion_ignores_late_cancel/staged-0.db",
+      "bytes": 16,
+      "sha256": "ab14c52c7c67347827bcade42ec8b7469027573349849f360cd8024b1cc4f0e2",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455385141937
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_database_promotion_ignores_late_cancel/lexical.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_database_promotion_ignores_late_cancel/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455346905350
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_database_promotion_ignores_late_cancel/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_database_promotion_ignores_late_cancel/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "a469d975cdca35166b92672e7d9f75c10e471402b8d5298bb9b8439f147e5f93",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455350045507
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_database_promotion_ignores_late_cancel/seforim.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_database_promotion_ignores_late_cancel/seforim.db",
+      "bytes": 16,
+      "sha256": "ab14c52c7c67347827bcade42ec8b7469027573349849f360cd8024b1cc4f0e2",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455349962965
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_database_promotion_ignores_late_cancel/staged-0.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_database_promotion_ignores_late_cancel/staged-0.db",
+      "bytes": 16,
+      "sha256": "ab14c52c7c67347827bcade42ec8b7469027573349849f360cd8024b1cc4f0e2",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455348115304
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_idle_cancel_preserves_foreign_database/lexical.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_idle_cancel_preserves_foreign_database/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454920350949
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_idle_cancel_preserves_foreign_database/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_idle_cancel_preserves_foreign_database/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "b098ceb9d98f95ca7a7429ba84d75bf6d7317f19848c9ac937e77553745aa0c1",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454957471831
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_idle_cancel_preserves_foreign_database/seforim.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_idle_cancel_preserves_foreign_database/seforim.db",
+      "bytes": 16,
+      "sha256": "ab14c52c7c67347827bcade42ec8b7469027573349849f360cd8024b1cc4f0e2",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454957326707
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_idle_cancel_preserves_foreign_database/staged-0.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_idle_cancel_preserves_foreign_database/staged-0.db",
+      "bytes": 16,
+      "sha256": "ab14c52c7c67347827bcade42ec8b7469027573349849f360cd8024b1cc4f0e2",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454957171582
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_live_progress_is_published/lexical.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_live_progress_is_published/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455291320609
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_live_progress_is_published/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_live_progress_is_published/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "4c6ba3647b057f5fa4d2af582dca77a4cbf932582e9662ad8110805a876a5364",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455290985485
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_live_progress_is_published/seforim.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_live_progress_is_published/seforim.db",
+      "bytes": 16,
+      "sha256": "0bf6f8b4c7e7ace728d89c68764854d5ff65b58e31d0c2618e5dc35e70a39a75",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455290586861
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_owned_database_cancel_drains_original_child/lexical.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_owned_database_cancel_drains_original_child/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455108519437
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_owned_database_cancel_drains_original_child/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_owned_database_cancel_drains_original_child/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "e5b05166d2e36b9e18ef7dcd38f052883002788c40e8c588e2f392b8312f6707",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455108420896
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_owned_database_cancel_drains_original_child/seforim.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_owned_database_cancel_drains_original_child/seforim.db",
+      "bytes": 16,
+      "sha256": "0bf6f8b4c7e7ace728d89c68764854d5ff65b58e31d0c2618e5dc35e70a39a75",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455108035897
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_pre_admission_cancel_does_not_acquire_resources/lexical.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_pre_admission_cancel_does_not_acquire_resources/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455035830792
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_pre_admission_cancel_does_not_acquire_resources/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_pre_admission_cancel_does_not_acquire_resources/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "0ff3204feaac182c4d7d1c713f1288ee0dd9fc191f97b07f4d3b00d9dbb66ce5",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455035722334
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_pre_admission_cancel_does_not_acquire_resources/seforim.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_pre_admission_cancel_does_not_acquire_resources/seforim.db",
+      "bytes": 16,
+      "sha256": "0bf6f8b4c7e7ace728d89c68764854d5ff65b58e31d0c2618e5dc35e70a39a75",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455035261419
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_pre_admission_cancel_preserves_foreign_corpus/lexical.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_pre_admission_cancel_preserves_foreign_corpus/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455053358820
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_pre_admission_cancel_preserves_foreign_corpus/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_pre_admission_cancel_preserves_foreign_corpus/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "ab59fc523ada55e1b7bc9f9257cbd342f17a2f3e0c112582f870811791e6fb53",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455091812115
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_pre_admission_cancel_preserves_foreign_corpus/seforim.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_pre_admission_cancel_preserves_foreign_corpus/seforim.db",
+      "bytes": 16,
+      "sha256": "ab14c52c7c67347827bcade42ec8b7469027573349849f360cd8024b1cc4f0e2",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455091699490
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_pre_admission_cancel_preserves_foreign_corpus/staged-0.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_pre_admission_cancel_preserves_foreign_corpus/staged-0.db",
+      "bytes": 16,
+      "sha256": "ab14c52c7c67347827bcade42ec8b7469027573349849f360cd8024b1cc4f0e2",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455054446608
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_pre_admission_cancel_preserves_foreign_database/lexical.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_pre_admission_cancel_preserves_foreign_database/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454977498393
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_pre_admission_cancel_preserves_foreign_database/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_pre_admission_cancel_preserves_foreign_database/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "a8a6e5df9720c7ae835694118c959c38e1e2a96e9c75a293f12b1bf17e75b138",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455015848188
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_pre_admission_cancel_preserves_foreign_database/seforim.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_pre_admission_cancel_preserves_foreign_database/seforim.db",
+      "bytes": 16,
+      "sha256": "ab14c52c7c67347827bcade42ec8b7469027573349849f360cd8024b1cc4f0e2",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455015716397
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_pre_admission_cancel_preserves_foreign_database/staged-0.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_pre_admission_cancel_preserves_foreign_database/staged-0.db",
+      "bytes": 16,
+      "sha256": "ab14c52c7c67347827bcade42ec8b7469027573349849f360cd8024b1cc4f0e2",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455015546564
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_retry_after_cancel_rejects_old_progress/lexical.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_retry_after_cancel_rejects_old_progress/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455240719561
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_retry_after_cancel_rejects_old_progress/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_retry_after_cancel_rejects_old_progress/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "7a13ffe69a24dc5b5380445fd25cfd8abc456dc9be845c055f2a2e734ba5cb7d",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455240620811
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_retry_after_cancel_rejects_old_progress/seforim.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_retry_after_cancel_rejects_old_progress/seforim.db",
+      "bytes": 16,
+      "sha256": "0bf6f8b4c7e7ace728d89c68764854d5ff65b58e31d0c2618e5dc35e70a39a75",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455240200562
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_retry_after_failure_rejects_old_progress/lexical.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_retry_after_failure_rejects_old_progress/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455185783943
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_retry_after_failure_rejects_old_progress/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_retry_after_failure_rejects_old_progress/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "5e5523c701cacd7e1d1f3592c8d91374eaccd46579cd8d9814157b0bd295d118",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455185692610
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_retry_after_failure_rejects_old_progress/seforim.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_retry_after_failure_rejects_old_progress/seforim.db",
+      "bytes": 16,
+      "sha256": "0bf6f8b4c7e7ace728d89c68764854d5ff65b58e31d0c2618e5dc35e70a39a75",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455185284319
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_terminal_completion_retires_progress/lexical.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_terminal_completion_retires_progress/lexical.db",
+      "bytes": 3,
+      "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455404457210
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_terminal_completion_retires_progress/seforim-installation.json",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_terminal_completion_retires_progress/seforim-installation.json",
+      "bytes": 303,
+      "sha256": "b6a8c309b4f09cc1befbf2d6e3fb0e41f6bbbea0f61060592ea7b14a25f43ae0",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455405939372
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_terminal_completion_retires_progress/seforim.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_terminal_completion_retires_progress/seforim.db",
+      "bytes": 16,
+      "sha256": "ab14c52c7c67347827bcade42ec8b7469027573349849f360cd8024b1cc4f0e2",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455405854080
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_terminal_completion_retires_progress/staged-0.db",
+      "member": "native02/evidence/native-attempt02/candidate/cases/settings_terminal_completion_retires_progress/staged-0.db",
+      "bytes": 16,
+      "sha256": "ab14c52c7c67347827bcade42ec8b7469027573349849f360cd8024b1cc4f0e2",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455405652664
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/compile.stderr",
+      "member": "native02/evidence/native-attempt02/candidate/compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454130553987
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/compile.stdout",
+      "member": "native02/evidence/native-attempt02/candidate/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454130459320
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/settings_cancel_retires_progress_before_drain.stderr",
+      "member": "native02/evidence/native-attempt02/candidate/settings_cancel_retires_progress_before_drain.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455172225027
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/settings_cancel_retires_progress_before_drain.stdout",
+      "member": "native02/evidence/native-attempt02/candidate/settings_cancel_retires_progress_before_drain.stdout",
+      "bytes": 465,
+      "sha256": "5b56693ad621eebfa2cf2eaedae77c545a57676f99329afce87209c91dfcede1",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455172169402
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/settings_changed_selection_before_promotion_preserves_previous_snapshot.stderr",
+      "member": "native02/evidence/native-attempt02/candidate/settings_changed_selection_before_promotion_preserves_previous_snapshot.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455334368765
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/settings_changed_selection_before_promotion_preserves_previous_snapshot.stdout",
+      "member": "native02/evidence/native-attempt02/candidate/settings_changed_selection_before_promotion_preserves_previous_snapshot.stdout",
+      "bytes": 490,
+      "sha256": "c983aca5d4dafc2cd2e0d8dac29632fa0c0982c8349d690594f2db5a277121eb",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455334323640
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/settings_changed_selection_rejects_before_admission.stderr",
+      "member": "native02/evidence/native-attempt02/candidate/settings_changed_selection_rejects_before_admission.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455315632699
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/settings_changed_selection_rejects_before_admission.stdout",
+      "member": "native02/evidence/native-attempt02/candidate/settings_changed_selection_rejects_before_admission.stdout",
+      "bytes": 383,
+      "sha256": "dcec5f1e963cf9df13be26349706a58dcc62338007ad4fcd03068c6df2379302",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455315587532
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/settings_corpus_cancel_drains_original_child.stderr",
+      "member": "native02/evidence/native-attempt02/candidate/settings_corpus_cancel_drains_original_child.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455371140690
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/settings_corpus_cancel_drains_original_child.stdout",
+      "member": "native02/evidence/native-attempt02/candidate/settings_corpus_cancel_drains_original_child.stdout",
+      "bytes": 522,
+      "sha256": "106e8253d1baa90e47b6420f2347df1e1c04b543607ee61305d7a3ba24d1d27a",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455371095773
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/settings_corpus_promotion_ignores_late_cancel.stderr",
+      "member": "native02/evidence/native-attempt02/candidate/settings_corpus_promotion_ignores_late_cancel.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455391586709
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/settings_corpus_promotion_ignores_late_cancel.stdout",
+      "member": "native02/evidence/native-attempt02/candidate/settings_corpus_promotion_ignores_late_cancel.stdout",
+      "bytes": 574,
+      "sha256": "82beb36a02c42c6e4f0e6abb6d560e977bef6721aaa45da935d9034a63ffae4b",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455391543792
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/settings_database_promotion_ignores_late_cancel.stderr",
+      "member": "native02/evidence/native-attempt02/candidate/settings_database_promotion_ignores_late_cancel.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455352638207
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/settings_database_promotion_ignores_late_cancel.stdout",
+      "member": "native02/evidence/native-attempt02/candidate/settings_database_promotion_ignores_late_cancel.stdout",
+      "bytes": 544,
+      "sha256": "9119ccde75cb07ce31a991ff79feecf8e51d8e809feb7c9927f790badc0dee52",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455352594207
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/settings_idle_cancel_preserves_foreign_database.stderr",
+      "member": "native02/evidence/native-attempt02/candidate/settings_idle_cancel_preserves_foreign_database.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454961093195
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/settings_idle_cancel_preserves_foreign_database.stdout",
+      "member": "native02/evidence/native-attempt02/candidate/settings_idle_cancel_preserves_foreign_database.stdout",
+      "bytes": 545,
+      "sha256": "7f4801cafced8886e7ed2b9fd8844775c8d6f4af4821f4d4a1419cc06897ecb2",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592454961026695
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/settings_live_progress_is_published.stderr",
+      "member": "native02/evidence/native-attempt02/candidate/settings_live_progress_is_published.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455299025251
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/settings_live_progress_is_published.stdout",
+      "member": "native02/evidence/native-attempt02/candidate/settings_live_progress_is_published.stdout",
+      "bytes": 454,
+      "sha256": "3216b787122e5f38f5064ad68edfc6a90e12e7b124f985a929caacfeac54223f",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455298981251
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/settings_owned_database_cancel_drains_original_child.stderr",
+      "member": "native02/evidence/native-attempt02/candidate/settings_owned_database_cancel_drains_original_child.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455116226871
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/settings_owned_database_cancel_drains_original_child.stdout",
+      "member": "native02/evidence/native-attempt02/candidate/settings_owned_database_cancel_drains_original_child.stdout",
+      "bytes": 472,
+      "sha256": "2527b7002179448913341cf99f99af0753f9d107773b77cac2638b2659274c56",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455116182996
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/settings_pre_admission_cancel_does_not_acquire_resources.stderr",
+      "member": "native02/evidence/native-attempt02/candidate/settings_pre_admission_cancel_does_not_acquire_resources.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455039928987
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/settings_pre_admission_cancel_does_not_acquire_resources.stdout",
+      "member": "native02/evidence/native-attempt02/candidate/settings_pre_admission_cancel_does_not_acquire_resources.stdout",
+      "bytes": 388,
+      "sha256": "fa98b91a3e28ac330650a2a6f91e3ed0a6d5f51e27aec2c1b6faf36936593f57",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455039878862
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/settings_pre_admission_cancel_preserves_foreign_corpus.stderr",
+      "member": "native02/evidence/native-attempt02/candidate/settings_pre_admission_cancel_preserves_foreign_corpus.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455094836980
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/settings_pre_admission_cancel_preserves_foreign_corpus.stdout",
+      "member": "native02/evidence/native-attempt02/candidate/settings_pre_admission_cancel_preserves_foreign_corpus.stdout",
+      "bytes": 584,
+      "sha256": "fa70909d2aa01ae6c770d3a182f222dd20e9becb4fceeaaaf8c288123cdcd6d0",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455094783731
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/settings_pre_admission_cancel_preserves_foreign_database.stderr",
+      "member": "native02/evidence/native-attempt02/candidate/settings_pre_admission_cancel_preserves_foreign_database.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455019431927
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/settings_pre_admission_cancel_preserves_foreign_database.stdout",
+      "member": "native02/evidence/native-attempt02/candidate/settings_pre_admission_cancel_preserves_foreign_database.stdout",
+      "bytes": 554,
+      "sha256": "3b15c5e4ba95f6a6d325162c65663017b7b7cc116e4633f27b2f15df72378058",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455019369760
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/settings_retry_after_cancel_rejects_old_progress.stderr",
+      "member": "native02/evidence/native-attempt02/candidate/settings_retry_after_cancel_rejects_old_progress.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455277147154
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/settings_retry_after_cancel_rejects_old_progress.stdout",
+      "member": "native02/evidence/native-attempt02/candidate/settings_retry_after_cancel_rejects_old_progress.stdout",
+      "bytes": 554,
+      "sha256": "4bba235c7dbd5abe96a2693f1257a70148684ef7af169586ac632bb2c16c1e58",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455277089571
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/settings_retry_after_failure_rejects_old_progress.stderr",
+      "member": "native02/evidence/native-attempt02/candidate/settings_retry_after_failure_rejects_old_progress.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455226771313
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/settings_retry_after_failure_rejects_old_progress.stdout",
+      "member": "native02/evidence/native-attempt02/candidate/settings_retry_after_failure_rejects_old_progress.stdout",
+      "bytes": 536,
+      "sha256": "4d88f2874116ec430e65fd2b4eba06d48f8982f68c62c3f62c8363022e38e13a",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455226719355
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/settings_terminal_completion_retires_progress.stderr",
+      "member": "native02/evidence/native-attempt02/candidate/settings_terminal_completion_retires_progress.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455479249890
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/settings_terminal_completion_retires_progress.stdout",
+      "member": "native02/evidence/native-attempt02/candidate/settings_terminal_completion_retires_progress.stdout",
+      "bytes": 541,
+      "sha256": "93f5ee54450f399b3f92b82a4b08b9fcba240a70905e5fb89c54a0e3361af5d0",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455479180723
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-controller02.stderr",
+      "member": "native02/evidence/native-controller02.stderr",
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592439792581348
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-controller02.stdout",
+      "member": "native02/evidence/native-controller02.stdout",
+      "bytes": 542,
+      "sha256": "952ed36352e555d46847fa31a0235a7d37bb57fec890f68a2f78a22df4887f74",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592455483906625
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/supervisor02.py",
+      "member": "native02/evidence/supervisor02.py",
+      "bytes": 7300,
+      "sha256": "b231b2a5d09ffcd4ca2212a0d734fd288cf8a50edfdeadcf4f3eb1d64970c9e9",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592439092033854
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs-capture02/CASES.json",
+      "member": "native02/source-inputs/CASES.json",
+      "bytes": 2758,
+      "sha256": "201ef4a5594f97d9f8f4aa558ab304a926bffc422e4a2a8c89c0dfa5ba5bbadc",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592421527317914
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs-capture02/INPUTS.json",
+      "member": "native02/source-inputs/INPUTS.json",
+      "bytes": 9723,
+      "sha256": "2641912f3943fee1a1f69eab23b0a29b970a639b749295cd862c09d0d41a1542",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592421941298648
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs-capture02/baseline/BootstrapManager.swift",
+      "member": "native02/source-inputs/baseline/BootstrapManager.swift",
+      "bytes": 21518,
+      "sha256": "a2afd7ea764e30978b56ae61dc0357d4eb236883c993ff06292477eaa219a8e8",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592421941687396
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs-capture02/baseline/OtzariaLibraryUpdateView.swift",
+      "member": "native02/source-inputs/baseline/OtzariaLibraryUpdateView.swift",
+      "bytes": 14347,
+      "sha256": "08a247be293fe6f9ee5ef1250641bb0d83c0690f1378fadd64b9656b6f4a4135",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592422356019378
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs-capture02/candidate/BootstrapManager.swift",
+      "member": "native02/source-inputs/candidate/BootstrapManager.swift",
+      "bytes": 21768,
+      "sha256": "64b0aa34e1164803285ef3fdb0fd7434eedf3a3e8d2950d4c1eb4779dfba647e",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592422356417627
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs-capture02/candidate/OtzariaLibraryUpdateView.swift",
+      "member": "native02/source-inputs/candidate/OtzariaLibraryUpdateView.swift",
+      "bytes": 14702,
+      "sha256": "a25ef654da957089dda2ec374dc3cf9dbc244dd955efc2b79733f2692bacdd2e",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592422767011038
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs-capture02/common/CancellationOwnerControls.swift",
+      "member": "native02/source-inputs/common/CancellationOwnerControls.swift",
+      "bytes": 26442,
+      "sha256": "f795b1fe78795431a7fe857cdbadc34b83ddf4d0e4f06829d8c53ab56d43dc0f",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592422767260454
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs-capture02/common/CancellationOwnerFixtures.swift",
+      "member": "native02/source-inputs/common/CancellationOwnerFixtures.swift",
+      "bytes": 20487,
+      "sha256": "dd3c633cf4dc3102135add17894f6dd26ad69081dba52c3c42ea4024786b9c77",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592422767813077
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs-capture02/common/OriginalStateModels.swift",
+      "member": "native02/source-inputs/common/OriginalStateModels.swift",
+      "bytes": 1122,
+      "sha256": "8397ef8f9cb88d5dd675903e8fc5b5ac314bedf4503d4413698a1261aa9da918",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592422768110993
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs-capture02/common/OtzariaBootstrapAdapter.swift",
+      "member": "native02/source-inputs/common/OtzariaBootstrapAdapter.swift",
+      "bytes": 13034,
+      "sha256": "423a59d047c224cb7b3c0aa1335d919bb6b5d976a660400500c82918591dc72d",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592422768266909
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs-capture02/common/OtzariaDatabaseDownloadModels.swift",
+      "member": "native02/source-inputs/common/OtzariaDatabaseDownloadModels.swift",
+      "bytes": 17491,
+      "sha256": "bce1f3d267684384b1235a3d23b05cdcddad2ac9ea0029d55f536f9063192d9f",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592422768387784
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs-capture02/common/OtzariaLibraryUpdatePolicy.swift",
+      "member": "native02/source-inputs/common/OtzariaLibraryUpdatePolicy.swift",
+      "bytes": 4136,
+      "sha256": "70ae95a11fe93a1c87c1c732822e864f9b07895c3fb39873074eb6e723b8c11d",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592422768494825
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs-capture02/original-source/Source/Core/Database/CoreDatabaseDownloader.swift",
+      "member": "native02/source-inputs/original-source/Source/Core/Database/CoreDatabaseDownloader.swift",
+      "bytes": 20267,
+      "sha256": "259b3c4526515eefd1f3df410cb365962846554c6f6f053376443ca344627f0c",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592422769161406
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs-capture02/original-source/Source/LibraryBackend/BackendCoordinator.swift",
+      "member": "native02/source-inputs/original-source/Source/LibraryBackend/BackendCoordinator.swift",
+      "bytes": 39930,
+      "sha256": "1edb32c791991cf8756a16bbc2876f01a96e6aa680bbef3d09d04bf3c4065250",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592422769589530
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs-capture02/original-source/Source/LibraryBackend/LibraryBackendModels.swift",
+      "member": "native02/source-inputs/original-source/Source/LibraryBackend/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592422769878279
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs-capture02/original-source/Source/Otzaria/Bootstrap/OtzariaBootstrapAdapter.swift",
+      "member": "native02/source-inputs/original-source/Source/Otzaria/Bootstrap/OtzariaBootstrapAdapter.swift",
+      "bytes": 13034,
+      "sha256": "423a59d047c224cb7b3c0aa1335d919bb6b5d976a660400500c82918591dc72d",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592422770096695
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs-capture02/original-source/Source/Otzaria/Bootstrap/OtzariaDatabaseBootstrapService.swift",
+      "member": "native02/source-inputs/original-source/Source/Otzaria/Bootstrap/OtzariaDatabaseBootstrapService.swift",
+      "bytes": 11600,
+      "sha256": "1a5e4afbb177c51d8653294c80cf2c405ae31207acb446d225fc344215e26167",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592422770313652
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs-capture02/original-source/Source/Otzaria/Bootstrap/OtzariaDatabaseDownloadModels.swift",
+      "member": "native02/source-inputs/original-source/Source/Otzaria/Bootstrap/OtzariaDatabaseDownloadModels.swift",
+      "bytes": 17491,
+      "sha256": "bce1f3d267684384b1235a3d23b05cdcddad2ac9ea0029d55f536f9063192d9f",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592422770436777
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs-capture02/original-source/Source/Otzaria/Bootstrap/OtzariaLibraryUpdatePolicy.swift",
+      "member": "native02/source-inputs/original-source/Source/Otzaria/Bootstrap/OtzariaLibraryUpdatePolicy.swift",
+      "bytes": 4136,
+      "sha256": "70ae95a11fe93a1c87c1c732822e864f9b07895c3fb39873074eb6e723b8c11d",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592422770615610
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs-capture02/original-source/Source/Otzaria/Features/Settings/OtzariaLibraryUpdateView.swift",
+      "member": "native02/source-inputs/original-source/Source/Otzaria/Features/Settings/OtzariaLibraryUpdateView.swift",
+      "bytes": 14149,
+      "sha256": "0409a8efe96fc001a879030cbf23cfd0dd74a1b18f8adc08c02c7b6f752fa4e1",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592423225104173
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs-capture02/original-source/Source/UI/iOS/Managers/BootstrapManager.swift",
+      "member": "native02/source-inputs/original-source/Source/UI/iOS/Managers/BootstrapManager.swift",
+      "bytes": 21323,
+      "sha256": "e6f3ba69a6cb003d58bb40360eb73b591a5a1cdde6193d1df2107c5780cac187",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592423225929754
+    },
+    {
+      "source": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs-capture02/run_cancellation_owner.py",
+      "member": "native02/source-inputs/run_cancellation_owner.py",
+      "bytes": 5303,
+      "sha256": "04588c6816b0c513cb01bf2842c18945340abc0c83e45b8d274c6ec83e4f08e8",
+      "mode": 420,
+      "uid": 501,
+      "gid": 20,
+      "mtimeNs": 1796592423226418127
+    }
+  ],
+  "excludes": "Regenerable Swift module caches only; original failed inputs, logs, exact commands, all case files and both successful binaries retained."
+}

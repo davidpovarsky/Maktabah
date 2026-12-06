@@ -1,0 +1,1739 @@
+{
+  "schema": "otzaria-cancellation-owner-result/v1",
+  "status": "PASS",
+  "startedAt": "2026-12-06T21:27:20.126711+00:00",
+  "inputManifestSHA256": "2641912f3943fee1a1f69eab23b0a29b970a639b749295cd862c09d0d41a1542",
+  "toolchain": {
+    "compiler": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    "version": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n",
+    "sdk": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+    "xcode": "Xcode 27.2\nBuild version 27B52\n",
+    "DEVELOPER_DIR": "/Applications/Xcode_27.2.app/Contents/Developer"
+  },
+  "variants": {
+    "baseline": {
+      "compileExit": 0,
+      "cases": [
+        {
+          "assertions": 8,
+          "case": "bootstrap_idle_cancel_preserves_foreign_database",
+          "events": [
+            "corpus.recover",
+            "prepare.enter.0",
+            "prepare.cancel.0",
+            "otzaria.globalCancel",
+            "zayit.globalCancel",
+            "prepare.exit.0",
+            "foreign.error"
+          ],
+          "failures": [
+            "foreign database child was not cancelled",
+            "unowned Otzaria search cancellation was not called",
+            "unowned Zayit cancellation was not called",
+            "foreign original adapter completes normally",
+            "foreign database is finalized once"
+          ],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "FAIL",
+          "exit": 1,
+          "expectedStatus": "FAIL",
+          "matchesExpectation": true
+        },
+        {
+          "assertions": 8,
+          "case": "bootstrap_pre_admission_cancel_preserves_foreign_database",
+          "events": [
+            "corpus.recover",
+            "prepare.enter.0",
+            "prepare.cancel.0",
+            "otzaria.globalCancel",
+            "zayit.globalCancel",
+            "prepare.exit.0",
+            "foreign.error"
+          ],
+          "failures": [
+            "foreign database child was not cancelled",
+            "unowned Otzaria search cancellation was not called",
+            "unowned Zayit cancellation was not called",
+            "foreign original adapter completes normally",
+            "foreign database is finalized once"
+          ],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "FAIL",
+          "exit": 1,
+          "expectedStatus": "FAIL",
+          "matchesExpectation": true
+        },
+        {
+          "assertions": 7,
+          "case": "bootstrap_pre_admission_cancel_does_not_enter_adapter",
+          "events": [
+            "otzaria.globalCancel",
+            "corpus.recover",
+            "zayit.globalCancel"
+          ],
+          "failures": [
+            "cancelled-before-start task never enters original adapter recovery"
+          ],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "FAIL",
+          "exit": 1,
+          "expectedStatus": "FAIL",
+          "matchesExpectation": true
+        },
+        {
+          "assertions": 7,
+          "case": "bootstrap_owned_database_cancel_preserves_optional_search_owners",
+          "events": [
+            "corpus.recover",
+            "prepare.enter.0",
+            "prepare.cancel.0",
+            "prepare.exit.0",
+            "otzaria.globalCancel",
+            "zayit.globalCancel"
+          ],
+          "failures": [
+            "independent Otzaria artifact owner is untouched",
+            "independent Zayit artifact owner is untouched"
+          ],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "FAIL",
+          "exit": 1,
+          "expectedStatus": "FAIL",
+          "matchesExpectation": true
+        },
+        {
+          "assertions": 6,
+          "case": "bootstrap_idle_cancel_preserves_foreign_corpus",
+          "events": [
+            "corpus.recover",
+            "prepare.enter.0",
+            "prepare.exit.0",
+            "corpus.capture",
+            "index.enter",
+            "index.cancel",
+            "otzaria.globalCancel",
+            "zayit.globalCancel",
+            "index.exit",
+            "service.discard",
+            "foreign.error"
+          ],
+          "failures": [
+            "foreign captured corpus child was not cancelled",
+            "foreign original paired adapter completes normally",
+            "foreign paired publication completes once",
+            "foreign prepared DB is not discarded"
+          ],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "FAIL",
+          "exit": 1,
+          "expectedStatus": "FAIL",
+          "matchesExpectation": true
+        },
+        {
+          "assertions": 5,
+          "case": "bootstrap_terminal_failure_retires_progress",
+          "events": [
+            "corpus.recover",
+            "prepare.enter.0",
+            "prepare.exit.0"
+          ],
+          "failures": [
+            "terminal owner's queued progress cannot rewrite UI state"
+          ],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "FAIL",
+          "exit": 1,
+          "expectedStatus": "FAIL",
+          "matchesExpectation": true
+        },
+        {
+          "assertions": 6,
+          "case": "bootstrap_terminal_success_retires_progress",
+          "events": [
+            "corpus.recover",
+            "prepare.enter.0",
+            "prepare.exit.0",
+            "bridge.reset",
+            "search.close",
+            "promote.enter",
+            "promote.exit",
+            "bridge.activate",
+            "service.finish",
+            "backend.commit",
+            "welcome.suppress",
+            "library.reset",
+            "dictionary.refresh",
+            "log"
+          ],
+          "failures": [
+            "terminal owner's queued progress cannot rewrite UI state"
+          ],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "FAIL",
+          "exit": 1,
+          "expectedStatus": "FAIL",
+          "matchesExpectation": true
+        },
+        {
+          "assertions": 4,
+          "case": "bootstrap_cancel_retires_progress",
+          "events": [
+            "corpus.recover",
+            "prepare.enter.0",
+            "prepare.cancel.0",
+            "otzaria.globalCancel",
+            "zayit.globalCancel",
+            "prepare.exit.0"
+          ],
+          "failures": [],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "PASS",
+          "exit": 0,
+          "expectedStatus": "PASS",
+          "matchesExpectation": true
+        },
+        {
+          "assertions": 5,
+          "case": "bootstrap_retry_accepts_only_current_progress",
+          "events": [
+            "corpus.recover",
+            "prepare.enter.0",
+            "prepare.exit.0",
+            "corpus.recover",
+            "prepare.enter.1",
+            "prepare.cancel.1",
+            "prepare.exit.1",
+            "otzaria.globalCancel",
+            "zayit.globalCancel"
+          ],
+          "failures": [],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "PASS",
+          "exit": 0,
+          "expectedStatus": "PASS",
+          "matchesExpectation": true
+        },
+        {
+          "assertions": 9,
+          "case": "bootstrap_promotion_finishes_after_cancel",
+          "events": [
+            "corpus.recover",
+            "prepare.enter.0",
+            "prepare.exit.0",
+            "bridge.reset",
+            "search.close",
+            "promote.enter",
+            "promote.parentCancelled",
+            "otzaria.globalCancel",
+            "zayit.globalCancel",
+            "promote.exit",
+            "bridge.activate",
+            "service.finish"
+          ],
+          "failures": [],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "PASS",
+          "exit": 0,
+          "expectedStatus": "PASS",
+          "matchesExpectation": true
+        },
+        {
+          "assertions": 7,
+          "case": "settings_idle_cancel_preserves_foreign_database",
+          "events": [
+            "release.lookup",
+            "corpus.recover",
+            "prepare.enter.0",
+            "prepare.exit.0",
+            "bridge.reset",
+            "search.close",
+            "promote.enter",
+            "promote.exit",
+            "bridge.activate",
+            "service.finish",
+            "foreign.success"
+          ],
+          "failures": [],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "PASS",
+          "exit": 0,
+          "expectedStatus": "PASS",
+          "matchesExpectation": true
+        },
+        {
+          "assertions": 7,
+          "case": "settings_pre_admission_cancel_preserves_foreign_database",
+          "events": [
+            "release.lookup",
+            "corpus.recover",
+            "prepare.enter.0",
+            "prepare.cancel.0",
+            "library.reset",
+            "prepare.exit.0",
+            "foreign.error"
+          ],
+          "failures": [
+            "foreign original preparation is not cancelled by Settings",
+            "foreign database owner finishes normally",
+            "unadmitted or idle Settings does not take resource ownership"
+          ],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "FAIL",
+          "exit": 1,
+          "expectedStatus": "FAIL",
+          "matchesExpectation": true
+        },
+        {
+          "assertions": 9,
+          "case": "settings_pre_admission_cancel_does_not_acquire_resources",
+          "events": [
+            "release.lookup",
+            "corpus.recover",
+            "library.reset"
+          ],
+          "failures": [
+            "pre-admission cancellation does not invalidate readers",
+            "pre-admission cancellation does not enter adapter recovery",
+            "unacquired resource owner does not notify/reset readers"
+          ],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "FAIL",
+          "exit": 1,
+          "expectedStatus": "FAIL",
+          "matchesExpectation": true
+        },
+        {
+          "assertions": 8,
+          "case": "settings_pre_admission_cancel_preserves_foreign_corpus",
+          "events": [
+            "release.lookup",
+            "corpus.recover",
+            "prepare.enter.0",
+            "prepare.exit.0",
+            "corpus.capture",
+            "index.enter",
+            "index.cancel",
+            "library.reset",
+            "index.exit",
+            "service.discard",
+            "foreign.error"
+          ],
+          "failures": [
+            "foreign captured corpus child was not cancelled",
+            "foreign original paired adapter completes normally",
+            "foreign paired publication completes once",
+            "foreign prepared DB is not discarded"
+          ],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "FAIL",
+          "exit": 1,
+          "expectedStatus": "FAIL",
+          "matchesExpectation": true
+        },
+        {
+          "assertions": 10,
+          "case": "settings_owned_database_cancel_drains_original_child",
+          "events": [
+            "release.lookup",
+            "corpus.recover",
+            "prepare.enter.0",
+            "prepare.cancel.0",
+            "prepare.exit.0",
+            "library.reset"
+          ],
+          "failures": [],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "PASS",
+          "exit": 0,
+          "expectedStatus": "PASS",
+          "matchesExpectation": true
+        },
+        {
+          "assertions": 12,
+          "case": "settings_cancel_retires_progress_before_drain",
+          "events": [
+            "release.lookup",
+            "corpus.recover",
+            "prepare.enter.0",
+            "prepare.cancel.0",
+            "prepare.exit.0",
+            "library.reset"
+          ],
+          "failures": [
+            "cancelled progress cannot rewrite draining owner UI"
+          ],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "FAIL",
+          "exit": 1,
+          "expectedStatus": "FAIL",
+          "matchesExpectation": true
+        },
+        {
+          "assertions": 8,
+          "case": "settings_retry_after_failure_rejects_old_progress",
+          "events": [
+            "release.lookup",
+            "corpus.recover",
+            "prepare.enter.0",
+            "prepare.exit.0",
+            "library.reset",
+            "corpus.recover",
+            "prepare.enter.1",
+            "prepare.cancel.1",
+            "prepare.exit.1",
+            "library.reset"
+          ],
+          "failures": [
+            "retired callback cannot target a new install using isInstalling alone"
+          ],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "FAIL",
+          "exit": 1,
+          "expectedStatus": "FAIL",
+          "matchesExpectation": true
+        },
+        {
+          "assertions": 8,
+          "case": "settings_retry_after_cancel_rejects_old_progress",
+          "events": [
+            "release.lookup",
+            "corpus.recover",
+            "prepare.enter.0",
+            "prepare.cancel.0",
+            "prepare.exit.0",
+            "library.reset",
+            "corpus.recover",
+            "prepare.enter.1",
+            "prepare.cancel.1",
+            "prepare.exit.1",
+            "library.reset"
+          ],
+          "failures": [
+            "retired callback cannot target a new install using isInstalling alone"
+          ],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "FAIL",
+          "exit": 1,
+          "expectedStatus": "FAIL",
+          "matchesExpectation": true
+        },
+        {
+          "assertions": 6,
+          "case": "settings_live_progress_is_published",
+          "events": [
+            "release.lookup",
+            "corpus.recover",
+            "prepare.enter.0",
+            "prepare.cancel.0",
+            "prepare.exit.0",
+            "library.reset"
+          ],
+          "failures": [],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "PASS",
+          "exit": 0,
+          "expectedStatus": "PASS",
+          "matchesExpectation": true
+        },
+        {
+          "assertions": 9,
+          "case": "settings_changed_selection_rejects_before_admission",
+          "events": [
+            "release.lookup"
+          ],
+          "failures": [],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "PASS",
+          "exit": 0,
+          "expectedStatus": "PASS",
+          "matchesExpectation": true
+        },
+        {
+          "assertions": 10,
+          "case": "settings_changed_selection_before_promotion_preserves_previous_snapshot",
+          "events": [
+            "release.lookup",
+            "corpus.recover",
+            "prepare.enter.0",
+            "prepare.exit.0",
+            "service.discard",
+            "library.reset"
+          ],
+          "failures": [],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "PASS",
+          "exit": 0,
+          "expectedStatus": "PASS",
+          "matchesExpectation": true
+        },
+        {
+          "assertions": 13,
+          "case": "settings_database_promotion_ignores_late_cancel",
+          "events": [
+            "release.lookup",
+            "corpus.recover",
+            "prepare.enter.0",
+            "prepare.exit.0",
+            "bridge.reset",
+            "search.close",
+            "promote.enter",
+            "promote.exit",
+            "bridge.activate",
+            "service.finish",
+            "library.reset"
+          ],
+          "failures": [],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "PASS",
+          "exit": 0,
+          "expectedStatus": "PASS",
+          "matchesExpectation": true
+        },
+        {
+          "assertions": 11,
+          "case": "settings_corpus_cancel_drains_original_child",
+          "events": [
+            "release.lookup",
+            "corpus.recover",
+            "prepare.enter.0",
+            "prepare.exit.0",
+            "corpus.capture",
+            "index.enter",
+            "index.cancel",
+            "index.exit",
+            "service.discard",
+            "library.reset"
+          ],
+          "failures": [],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "PASS",
+          "exit": 0,
+          "expectedStatus": "PASS",
+          "matchesExpectation": true
+        },
+        {
+          "assertions": 13,
+          "case": "settings_corpus_promotion_ignores_late_cancel",
+          "events": [
+            "release.lookup",
+            "corpus.recover",
+            "prepare.enter.0",
+            "prepare.exit.0",
+            "corpus.capture",
+            "index.enter",
+            "index.exit",
+            "search.close",
+            "corpus.publish.enter",
+            "corpus.publish.exit",
+            "service.finish-corpus",
+            "library.reset"
+          ],
+          "failures": [],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "PASS",
+          "exit": 0,
+          "expectedStatus": "PASS",
+          "matchesExpectation": true
+        },
+        {
+          "assertions": 7,
+          "case": "settings_terminal_completion_retires_progress",
+          "events": [
+            "release.lookup",
+            "corpus.recover",
+            "prepare.enter.0",
+            "prepare.exit.0",
+            "bridge.reset",
+            "search.close",
+            "promote.enter",
+            "promote.exit",
+            "bridge.activate",
+            "service.finish",
+            "library.reset"
+          ],
+          "failures": [],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "PASS",
+          "exit": 0,
+          "expectedStatus": "PASS",
+          "matchesExpectation": true
+        }
+      ],
+      "binarySHA256": "6f406f644dafaad44ca8622c813a6f1376dee9d641c08355be4822d151c81d1a",
+      "PASS": 12,
+      "FAIL": 13,
+      "assertions": 203,
+      "expectationsMatch": true
+    },
+    "candidate": {
+      "compileExit": 0,
+      "cases": [
+        {
+          "assertions": 8,
+          "case": "bootstrap_idle_cancel_preserves_foreign_database",
+          "events": [
+            "corpus.recover",
+            "prepare.enter.0",
+            "prepare.exit.0",
+            "bridge.reset",
+            "search.close",
+            "promote.enter",
+            "promote.exit",
+            "bridge.activate",
+            "service.finish",
+            "foreign.success"
+          ],
+          "failures": [],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "PASS",
+          "exit": 0,
+          "expectedStatus": "PASS",
+          "matchesExpectation": true
+        },
+        {
+          "assertions": 8,
+          "case": "bootstrap_pre_admission_cancel_preserves_foreign_database",
+          "events": [
+            "corpus.recover",
+            "prepare.enter.0",
+            "prepare.exit.0",
+            "bridge.reset",
+            "search.close",
+            "promote.enter",
+            "promote.exit",
+            "bridge.activate",
+            "service.finish",
+            "foreign.success"
+          ],
+          "failures": [],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "PASS",
+          "exit": 0,
+          "expectedStatus": "PASS",
+          "matchesExpectation": true
+        },
+        {
+          "assertions": 7,
+          "case": "bootstrap_pre_admission_cancel_does_not_enter_adapter",
+          "events": [],
+          "failures": [],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "PASS",
+          "exit": 0,
+          "expectedStatus": "PASS",
+          "matchesExpectation": true
+        },
+        {
+          "assertions": 7,
+          "case": "bootstrap_owned_database_cancel_preserves_optional_search_owners",
+          "events": [
+            "corpus.recover",
+            "prepare.enter.0",
+            "prepare.cancel.0",
+            "prepare.exit.0"
+          ],
+          "failures": [],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "PASS",
+          "exit": 0,
+          "expectedStatus": "PASS",
+          "matchesExpectation": true
+        },
+        {
+          "assertions": 6,
+          "case": "bootstrap_idle_cancel_preserves_foreign_corpus",
+          "events": [
+            "corpus.recover",
+            "prepare.enter.0",
+            "prepare.exit.0",
+            "corpus.capture",
+            "index.enter",
+            "index.exit",
+            "search.close",
+            "corpus.publish.enter",
+            "corpus.publish.exit",
+            "service.finish-corpus",
+            "foreign.success"
+          ],
+          "failures": [],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "PASS",
+          "exit": 0,
+          "expectedStatus": "PASS",
+          "matchesExpectation": true
+        },
+        {
+          "assertions": 5,
+          "case": "bootstrap_terminal_failure_retires_progress",
+          "events": [
+            "corpus.recover",
+            "prepare.enter.0",
+            "prepare.exit.0"
+          ],
+          "failures": [],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "PASS",
+          "exit": 0,
+          "expectedStatus": "PASS",
+          "matchesExpectation": true
+        },
+        {
+          "assertions": 6,
+          "case": "bootstrap_terminal_success_retires_progress",
+          "events": [
+            "corpus.recover",
+            "prepare.enter.0",
+            "prepare.exit.0",
+            "bridge.reset",
+            "search.close",
+            "promote.enter",
+            "promote.exit",
+            "bridge.activate",
+            "service.finish",
+            "backend.commit",
+            "welcome.suppress",
+            "library.reset",
+            "dictionary.refresh",
+            "log"
+          ],
+          "failures": [],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "PASS",
+          "exit": 0,
+          "expectedStatus": "PASS",
+          "matchesExpectation": true
+        },
+        {
+          "assertions": 4,
+          "case": "bootstrap_cancel_retires_progress",
+          "events": [
+            "corpus.recover",
+            "prepare.enter.0",
+            "prepare.cancel.0",
+            "prepare.exit.0"
+          ],
+          "failures": [],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "PASS",
+          "exit": 0,
+          "expectedStatus": "PASS",
+          "matchesExpectation": true
+        },
+        {
+          "assertions": 5,
+          "case": "bootstrap_retry_accepts_only_current_progress",
+          "events": [
+            "corpus.recover",
+            "prepare.enter.0",
+            "prepare.exit.0",
+            "corpus.recover",
+            "prepare.enter.1",
+            "prepare.cancel.1",
+            "prepare.exit.1"
+          ],
+          "failures": [],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "PASS",
+          "exit": 0,
+          "expectedStatus": "PASS",
+          "matchesExpectation": true
+        },
+        {
+          "assertions": 9,
+          "case": "bootstrap_promotion_finishes_after_cancel",
+          "events": [
+            "corpus.recover",
+            "prepare.enter.0",
+            "prepare.exit.0",
+            "bridge.reset",
+            "search.close",
+            "promote.enter",
+            "promote.parentCancelled",
+            "promote.exit",
+            "bridge.activate",
+            "service.finish"
+          ],
+          "failures": [],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "PASS",
+          "exit": 0,
+          "expectedStatus": "PASS",
+          "matchesExpectation": true
+        },
+        {
+          "assertions": 7,
+          "case": "settings_idle_cancel_preserves_foreign_database",
+          "events": [
+            "release.lookup",
+            "corpus.recover",
+            "prepare.enter.0",
+            "prepare.exit.0",
+            "bridge.reset",
+            "search.close",
+            "promote.enter",
+            "promote.exit",
+            "bridge.activate",
+            "service.finish",
+            "foreign.success"
+          ],
+          "failures": [],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "PASS",
+          "exit": 0,
+          "expectedStatus": "PASS",
+          "matchesExpectation": true
+        },
+        {
+          "assertions": 7,
+          "case": "settings_pre_admission_cancel_preserves_foreign_database",
+          "events": [
+            "release.lookup",
+            "corpus.recover",
+            "prepare.enter.0",
+            "prepare.exit.0",
+            "bridge.reset",
+            "search.close",
+            "promote.enter",
+            "promote.exit",
+            "bridge.activate",
+            "service.finish",
+            "foreign.success"
+          ],
+          "failures": [],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "PASS",
+          "exit": 0,
+          "expectedStatus": "PASS",
+          "matchesExpectation": true
+        },
+        {
+          "assertions": 9,
+          "case": "settings_pre_admission_cancel_does_not_acquire_resources",
+          "events": [
+            "release.lookup"
+          ],
+          "failures": [],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "PASS",
+          "exit": 0,
+          "expectedStatus": "PASS",
+          "matchesExpectation": true
+        },
+        {
+          "assertions": 8,
+          "case": "settings_pre_admission_cancel_preserves_foreign_corpus",
+          "events": [
+            "release.lookup",
+            "corpus.recover",
+            "prepare.enter.0",
+            "prepare.exit.0",
+            "corpus.capture",
+            "index.enter",
+            "index.exit",
+            "search.close",
+            "corpus.publish.enter",
+            "corpus.publish.exit",
+            "service.finish-corpus",
+            "foreign.success"
+          ],
+          "failures": [],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "PASS",
+          "exit": 0,
+          "expectedStatus": "PASS",
+          "matchesExpectation": true
+        },
+        {
+          "assertions": 10,
+          "case": "settings_owned_database_cancel_drains_original_child",
+          "events": [
+            "release.lookup",
+            "corpus.recover",
+            "prepare.enter.0",
+            "prepare.cancel.0",
+            "prepare.exit.0",
+            "library.reset"
+          ],
+          "failures": [],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "PASS",
+          "exit": 0,
+          "expectedStatus": "PASS",
+          "matchesExpectation": true
+        },
+        {
+          "assertions": 12,
+          "case": "settings_cancel_retires_progress_before_drain",
+          "events": [
+            "release.lookup",
+            "corpus.recover",
+            "prepare.enter.0",
+            "prepare.cancel.0",
+            "prepare.exit.0",
+            "library.reset"
+          ],
+          "failures": [],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "PASS",
+          "exit": 0,
+          "expectedStatus": "PASS",
+          "matchesExpectation": true
+        },
+        {
+          "assertions": 8,
+          "case": "settings_retry_after_failure_rejects_old_progress",
+          "events": [
+            "release.lookup",
+            "corpus.recover",
+            "prepare.enter.0",
+            "prepare.exit.0",
+            "library.reset",
+            "corpus.recover",
+            "prepare.enter.1",
+            "prepare.cancel.1",
+            "prepare.exit.1",
+            "library.reset"
+          ],
+          "failures": [],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "PASS",
+          "exit": 0,
+          "expectedStatus": "PASS",
+          "matchesExpectation": true
+        },
+        {
+          "assertions": 8,
+          "case": "settings_retry_after_cancel_rejects_old_progress",
+          "events": [
+            "release.lookup",
+            "corpus.recover",
+            "prepare.enter.0",
+            "prepare.cancel.0",
+            "prepare.exit.0",
+            "library.reset",
+            "corpus.recover",
+            "prepare.enter.1",
+            "prepare.cancel.1",
+            "prepare.exit.1",
+            "library.reset"
+          ],
+          "failures": [],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "PASS",
+          "exit": 0,
+          "expectedStatus": "PASS",
+          "matchesExpectation": true
+        },
+        {
+          "assertions": 6,
+          "case": "settings_live_progress_is_published",
+          "events": [
+            "release.lookup",
+            "corpus.recover",
+            "prepare.enter.0",
+            "prepare.cancel.0",
+            "prepare.exit.0",
+            "library.reset"
+          ],
+          "failures": [],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "PASS",
+          "exit": 0,
+          "expectedStatus": "PASS",
+          "matchesExpectation": true
+        },
+        {
+          "assertions": 9,
+          "case": "settings_changed_selection_rejects_before_admission",
+          "events": [
+            "release.lookup"
+          ],
+          "failures": [],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "PASS",
+          "exit": 0,
+          "expectedStatus": "PASS",
+          "matchesExpectation": true
+        },
+        {
+          "assertions": 10,
+          "case": "settings_changed_selection_before_promotion_preserves_previous_snapshot",
+          "events": [
+            "release.lookup",
+            "corpus.recover",
+            "prepare.enter.0",
+            "prepare.exit.0",
+            "service.discard",
+            "library.reset"
+          ],
+          "failures": [],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "PASS",
+          "exit": 0,
+          "expectedStatus": "PASS",
+          "matchesExpectation": true
+        },
+        {
+          "assertions": 13,
+          "case": "settings_database_promotion_ignores_late_cancel",
+          "events": [
+            "release.lookup",
+            "corpus.recover",
+            "prepare.enter.0",
+            "prepare.exit.0",
+            "bridge.reset",
+            "search.close",
+            "promote.enter",
+            "promote.exit",
+            "bridge.activate",
+            "service.finish",
+            "library.reset"
+          ],
+          "failures": [],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "PASS",
+          "exit": 0,
+          "expectedStatus": "PASS",
+          "matchesExpectation": true
+        },
+        {
+          "assertions": 11,
+          "case": "settings_corpus_cancel_drains_original_child",
+          "events": [
+            "release.lookup",
+            "corpus.recover",
+            "prepare.enter.0",
+            "prepare.exit.0",
+            "corpus.capture",
+            "index.enter",
+            "index.cancel",
+            "index.exit",
+            "service.discard",
+            "library.reset"
+          ],
+          "failures": [],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "PASS",
+          "exit": 0,
+          "expectedStatus": "PASS",
+          "matchesExpectation": true
+        },
+        {
+          "assertions": 13,
+          "case": "settings_corpus_promotion_ignores_late_cancel",
+          "events": [
+            "release.lookup",
+            "corpus.recover",
+            "prepare.enter.0",
+            "prepare.exit.0",
+            "corpus.capture",
+            "index.enter",
+            "index.exit",
+            "search.close",
+            "corpus.publish.enter",
+            "corpus.publish.exit",
+            "service.finish-corpus",
+            "library.reset"
+          ],
+          "failures": [],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "PASS",
+          "exit": 0,
+          "expectedStatus": "PASS",
+          "matchesExpectation": true
+        },
+        {
+          "assertions": 7,
+          "case": "settings_terminal_completion_retires_progress",
+          "events": [
+            "release.lookup",
+            "corpus.recover",
+            "prepare.enter.0",
+            "prepare.exit.0",
+            "bridge.reset",
+            "search.close",
+            "promote.enter",
+            "promote.exit",
+            "bridge.activate",
+            "service.finish",
+            "library.reset"
+          ],
+          "failures": [],
+          "scope": "Whole original Bootstrap/Settings owners and original adapter; real Swift tasks, SwiftUI/Observation types and original manifest/update policy. Explicit storage/network/engine/coordinator-host boundaries.",
+          "scopedTasksDrained": true,
+          "status": "PASS",
+          "exit": 0,
+          "expectedStatus": "PASS",
+          "matchesExpectation": true
+        }
+      ],
+      "binarySHA256": "b94d219d9107346e580a943e54ce87929603b754bd4e7ecc3eabc6dab9b84479",
+      "PASS": 25,
+      "FAIL": 0,
+      "assertions": 203,
+      "expectationsMatch": true
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-target",
+        "arm64-apple-macosx14.0",
+        "-sdk",
+        "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-warnings-as-errors",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/module-cache",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs-capture02/baseline/BootstrapManager.swift",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs-capture02/baseline/OtzariaLibraryUpdateView.swift",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs-capture02/common/CancellationOwnerControls.swift",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs-capture02/common/CancellationOwnerFixtures.swift",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs-capture02/common/OriginalStateModels.swift",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs-capture02/common/OtzariaBootstrapAdapter.swift",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs-capture02/common/OtzariaDatabaseDownloadModels.swift",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs-capture02/common/OtzariaLibraryUpdatePolicy.swift",
+        "-o",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/CancellationOwnerControls"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 8.4908370829653
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/CancellationOwnerControls",
+        "bootstrap_idle_cancel_preserves_foreign_database",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/bootstrap_idle_cancel_preserves_foreign_database"
+      ],
+      "exit": 1
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/CancellationOwnerControls",
+        "bootstrap_pre_admission_cancel_preserves_foreign_database",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/bootstrap_pre_admission_cancel_preserves_foreign_database"
+      ],
+      "exit": 1
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/CancellationOwnerControls",
+        "bootstrap_pre_admission_cancel_does_not_enter_adapter",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/bootstrap_pre_admission_cancel_does_not_enter_adapter"
+      ],
+      "exit": 1
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/CancellationOwnerControls",
+        "bootstrap_owned_database_cancel_preserves_optional_search_owners",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/bootstrap_owned_database_cancel_preserves_optional_search_owners"
+      ],
+      "exit": 1
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/CancellationOwnerControls",
+        "bootstrap_idle_cancel_preserves_foreign_corpus",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/bootstrap_idle_cancel_preserves_foreign_corpus"
+      ],
+      "exit": 1
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/CancellationOwnerControls",
+        "bootstrap_terminal_failure_retires_progress",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/bootstrap_terminal_failure_retires_progress"
+      ],
+      "exit": 1
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/CancellationOwnerControls",
+        "bootstrap_terminal_success_retires_progress",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/bootstrap_terminal_success_retires_progress"
+      ],
+      "exit": 1
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/CancellationOwnerControls",
+        "bootstrap_cancel_retires_progress",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/bootstrap_cancel_retires_progress"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/CancellationOwnerControls",
+        "bootstrap_retry_accepts_only_current_progress",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/bootstrap_retry_accepts_only_current_progress"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/CancellationOwnerControls",
+        "bootstrap_promotion_finishes_after_cancel",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/bootstrap_promotion_finishes_after_cancel"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/CancellationOwnerControls",
+        "settings_idle_cancel_preserves_foreign_database",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_idle_cancel_preserves_foreign_database"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/CancellationOwnerControls",
+        "settings_pre_admission_cancel_preserves_foreign_database",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_pre_admission_cancel_preserves_foreign_database"
+      ],
+      "exit": 1
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/CancellationOwnerControls",
+        "settings_pre_admission_cancel_does_not_acquire_resources",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_pre_admission_cancel_does_not_acquire_resources"
+      ],
+      "exit": 1
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/CancellationOwnerControls",
+        "settings_pre_admission_cancel_preserves_foreign_corpus",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_pre_admission_cancel_preserves_foreign_corpus"
+      ],
+      "exit": 1
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/CancellationOwnerControls",
+        "settings_owned_database_cancel_drains_original_child",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_owned_database_cancel_drains_original_child"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/CancellationOwnerControls",
+        "settings_cancel_retires_progress_before_drain",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_cancel_retires_progress_before_drain"
+      ],
+      "exit": 1
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/CancellationOwnerControls",
+        "settings_retry_after_failure_rejects_old_progress",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_retry_after_failure_rejects_old_progress"
+      ],
+      "exit": 1
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/CancellationOwnerControls",
+        "settings_retry_after_cancel_rejects_old_progress",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_retry_after_cancel_rejects_old_progress"
+      ],
+      "exit": 1
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/CancellationOwnerControls",
+        "settings_live_progress_is_published",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_live_progress_is_published"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/CancellationOwnerControls",
+        "settings_changed_selection_rejects_before_admission",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_changed_selection_rejects_before_admission"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/CancellationOwnerControls",
+        "settings_changed_selection_before_promotion_preserves_previous_snapshot",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_changed_selection_before_promotion_preserves_previous_snapshot"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/CancellationOwnerControls",
+        "settings_database_promotion_ignores_late_cancel",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_database_promotion_ignores_late_cancel"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/CancellationOwnerControls",
+        "settings_corpus_cancel_drains_original_child",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_corpus_cancel_drains_original_child"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/CancellationOwnerControls",
+        "settings_corpus_promotion_ignores_late_cancel",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_corpus_promotion_ignores_late_cancel"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/CancellationOwnerControls",
+        "settings_terminal_completion_retires_progress",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/baseline/cases/settings_terminal_completion_retires_progress"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-target",
+        "arm64-apple-macosx14.0",
+        "-sdk",
+        "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-warnings-as-errors",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/module-cache",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs-capture02/candidate/BootstrapManager.swift",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs-capture02/candidate/OtzariaLibraryUpdateView.swift",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs-capture02/common/CancellationOwnerControls.swift",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs-capture02/common/CancellationOwnerFixtures.swift",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs-capture02/common/OriginalStateModels.swift",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs-capture02/common/OtzariaBootstrapAdapter.swift",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs-capture02/common/OtzariaDatabaseDownloadModels.swift",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs-capture02/common/OtzariaLibraryUpdatePolicy.swift",
+        "-o",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/CancellationOwnerControls"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 4.04451295803301
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/CancellationOwnerControls",
+        "bootstrap_idle_cancel_preserves_foreign_database",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/bootstrap_idle_cancel_preserves_foreign_database"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/CancellationOwnerControls",
+        "bootstrap_pre_admission_cancel_preserves_foreign_database",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/bootstrap_pre_admission_cancel_preserves_foreign_database"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/CancellationOwnerControls",
+        "bootstrap_pre_admission_cancel_does_not_enter_adapter",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/bootstrap_pre_admission_cancel_does_not_enter_adapter"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/CancellationOwnerControls",
+        "bootstrap_owned_database_cancel_preserves_optional_search_owners",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/bootstrap_owned_database_cancel_preserves_optional_search_owners"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/CancellationOwnerControls",
+        "bootstrap_idle_cancel_preserves_foreign_corpus",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/bootstrap_idle_cancel_preserves_foreign_corpus"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/CancellationOwnerControls",
+        "bootstrap_terminal_failure_retires_progress",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/bootstrap_terminal_failure_retires_progress"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/CancellationOwnerControls",
+        "bootstrap_terminal_success_retires_progress",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/bootstrap_terminal_success_retires_progress"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/CancellationOwnerControls",
+        "bootstrap_cancel_retires_progress",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/bootstrap_cancel_retires_progress"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/CancellationOwnerControls",
+        "bootstrap_retry_accepts_only_current_progress",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/bootstrap_retry_accepts_only_current_progress"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/CancellationOwnerControls",
+        "bootstrap_promotion_finishes_after_cancel",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/bootstrap_promotion_finishes_after_cancel"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/CancellationOwnerControls",
+        "settings_idle_cancel_preserves_foreign_database",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_idle_cancel_preserves_foreign_database"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/CancellationOwnerControls",
+        "settings_pre_admission_cancel_preserves_foreign_database",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_pre_admission_cancel_preserves_foreign_database"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/CancellationOwnerControls",
+        "settings_pre_admission_cancel_does_not_acquire_resources",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_pre_admission_cancel_does_not_acquire_resources"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/CancellationOwnerControls",
+        "settings_pre_admission_cancel_preserves_foreign_corpus",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_pre_admission_cancel_preserves_foreign_corpus"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/CancellationOwnerControls",
+        "settings_owned_database_cancel_drains_original_child",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_owned_database_cancel_drains_original_child"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/CancellationOwnerControls",
+        "settings_cancel_retires_progress_before_drain",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_cancel_retires_progress_before_drain"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/CancellationOwnerControls",
+        "settings_retry_after_failure_rejects_old_progress",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_retry_after_failure_rejects_old_progress"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/CancellationOwnerControls",
+        "settings_retry_after_cancel_rejects_old_progress",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_retry_after_cancel_rejects_old_progress"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/CancellationOwnerControls",
+        "settings_live_progress_is_published",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_live_progress_is_published"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/CancellationOwnerControls",
+        "settings_changed_selection_rejects_before_admission",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_changed_selection_rejects_before_admission"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/CancellationOwnerControls",
+        "settings_changed_selection_before_promotion_preserves_previous_snapshot",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_changed_selection_before_promotion_preserves_previous_snapshot"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/CancellationOwnerControls",
+        "settings_database_promotion_ignores_late_cancel",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_database_promotion_ignores_late_cancel"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/CancellationOwnerControls",
+        "settings_corpus_cancel_drains_original_child",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_corpus_cancel_drains_original_child"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/CancellationOwnerControls",
+        "settings_corpus_promotion_ignores_late_cancel",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_corpus_promotion_ignores_late_cancel"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/CancellationOwnerControls",
+        "settings_terminal_completion_retires_progress",
+        "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/candidate/cases/settings_terminal_completion_retires_progress"
+      ],
+      "exit": 0
+    }
+  ],
+  "scope": "Whole Bootstrap and Settings files, unchanged original adapter/models/policy; exact original Core progress/BackendID/exclusive-resource/Preparation declarations. Explicit network/storage/engine and remaining app-host ports. macOS SwiftUI/Observation compilation; no iOS navigation/UI, database, installer, native engine or full-app acceptance.",
+  "endedAt": "2026-12-06T21:27:35.482747+00:00",
+  "elapsedSeconds": 15.355849750107154,
+  "inputFilesUnchanged": true,
+  "NOT_RUN": 0,
+  "SKIP": 0
+}

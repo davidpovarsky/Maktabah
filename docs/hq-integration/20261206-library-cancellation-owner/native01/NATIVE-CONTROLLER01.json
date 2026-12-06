@@ -1,0 +1,20 @@
+{
+  "source": "d90a51dfd60e9494ea6a0a4f10fa2722cdca120e",
+  "returncode": 1,
+  "lease": "/Users/m1/.local/state/mac-storage/leases/406f09c3770ab962fbcbdfc7.json",
+  "actual_host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "owner_pid": 35868,
+  "result_path": "/Users/m1/builds/otz-library-cancellation-native-e4c21e0a/evidence/native-attempt01/RESULT.json",
+  "finished": "2026-12-06T21:23:35.777430+00:00",
+  "status": "COMPILE_FAILED",
+  "NOT_RUN": 50,
+  "elapsedSeconds": 4.782164332922548,
+  "inputFilesUnchanged": true,
+  "variants": {
+    "baseline": {
+      "compileExit": 1,
+      "binarySHA256": null
+    }
+  },
+  "result_sha256": "2f9e10b60979ef78d8b848e867105b023fb48cdafd1c7eb3f4eaf100a3ca8ea7"
+}
