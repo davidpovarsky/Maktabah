@@ -393,7 +393,15 @@ POSTBUILD_SIGNING_CONTROL = {
     'predecessor_sha256': '943705caa7adc4003e35ff19588fcba0e377b7b4d38dc9aab1cd45d6577f94c2',
     'predecessor_body_sha256': '34c29b184770efaa2d23172a4a3bb112dd82b872b07805b0a8b4ec9d09d6e1bb',
 }
-# These four published review logs are genuinely empty. The entire 75-file
+POSTBUILD_NATIVE_SEALS_EXECUTION = 'local-de2abf21-7a23-4f75-9e08-c4281c67f7e3'
+POSTBUILD_NATIVE_SEALS_CONTROL = {
+    'sha': 'fb546887bedfcd80b20733fae6aeb1e004f4189c',
+    'tree': '48330bff012ccd3a51f87cbc367db7aac8f03b01',
+    'files_sha256': 'aa9796e1f06e876561329cf4f34bca69a0ff5032e160099cae64fd650eb2e088',
+    'predecessor_sha256': 'ba4a4e04e2169d0a1a2a3daff799a1d121b7cf585485167985ae794665a1bb65',
+    'predecessor_body_sha256': 'a8cbab9437b68647c0930e60c472586bb02db6a75fa43ae7f0f8f8968298fc86',
+}
+# These four published review logs are genuinely empty. Each complete controller
 # map remains hash-bound; no empty source member or legacy relaxation is allowed.
 POSTBUILD_SIGNING_EMPTY_LOGS = {
     'Tools/OriginalEditor/ApplicationRelease/SIGNING_SOURCE_REVIEW/actual-predecessor.stderr.log',
@@ -431,26 +439,32 @@ def postbuild_time(value):
 
 def validate_postbuild_predecessor(value):
     previous = value['predecessor']
-    name = 'Tools/OriginalEditor/ApplicationRelease/postbuild01-closed-inputs.json'
+    native_seals = value['controller']['sha'] == POSTBUILD_NATIVE_SEALS_CONTROL['sha']
+    control = POSTBUILD_NATIVE_SEALS_CONTROL if native_seals else POSTBUILD_SIGNING_CONTROL
+    prior_control = POSTBUILD_SIGNING_CONTROL if native_seals else POSTBUILD_CONTROL
+    prior_execution = POSTBUILD_SIGNING_EXECUTION if native_seals else POSTBUILD_PREDECESSOR_EXECUTION
+    filename = 'postbuild02-closed-inputs.json' if native_seals else 'postbuild01-closed-inputs.json'
+    name = 'Tools/OriginalEditor/ApplicationRelease/' + filename
     require(type(previous) is dict
-            and postbuild_json_digest(previous) == POSTBUILD_SIGNING_CONTROL['predecessor_body_sha256']
+            and postbuild_json_digest(previous) == control['predecessor_body_sha256']
             and value['controller']['files'].get(name, {}).get('sha256')
-                == POSTBUILD_SIGNING_CONTROL['predecessor_sha256'],
+                == control['predecessor_sha256'],
             'Post-build predecessor raw source or complete evidence body changed')
     require(previous['schema'] == 'otzaria.original-editor.closed-postbuild-predecessor/1'
             and previous['source_sha'] == value['source_sha']
             and previous['compiled_owner'] == value['compiled_owner']
             and previous['compiled_control'] == value['compiled_control']
             and previous['original_inputs_sha256'] == value['anchor_sha256']
-            and previous['controller']['sha'] == POSTBUILD_CONTROL['sha']
-            and previous['controller']['tree'] == POSTBUILD_CONTROL['tree']
-            and postbuild_json_digest(previous['controller']['files']) == POSTBUILD_CONTROL['files_sha256']
+            and previous['controller']['sha'] == prior_control['sha']
+            and previous['controller']['tree'] == prior_control['tree']
+            and postbuild_json_digest(previous['controller']['files']) == prior_control['files_sha256']
             and previous['controller']['root'] != value['controller']['root']
-            and previous['execution_id'] == POSTBUILD_PREDECESSOR_EXECUTION
+            and previous['execution_id'] == prior_execution
             and previous['execution_id'] != value['execution_id']
             and previous['status'] == 'FAIL'
             and previous['phase'] == 'CONTINUATION_ORIGINAL_COMPILED_OUTPUTS'
-            and previous['error'] == 'Aliased native source input'
+            and previous['error'] == ('Actual command failed: framework-signature-34' if native_seals
+                                      else 'Aliased native source input')
             and previous['external_consumer_build'] == 'NOT_RUN'
             and previous['verified_runtime_observations'] == []
             and type(previous['new_framework_builds']) is int and previous['new_framework_builds'] == 0
@@ -463,18 +477,43 @@ def validate_postbuild_predecessor(value):
                                    value['original_inputs']['original_evidence'])
             and previous['source_before_sha256'] == previous['source_after_sha256']
                 == 'cf0e241d0721cf5c8ff1820729277834411dbb841f22c6a48302c802e5b94863'
-            and len(previous['original_files']) == 2925
-            and len(previous['partial_export_files']) == 9475,
+            and len(previous['original_files']) == (3933 if native_seals else 2925)
+            and len(previous['partial_export_files']) == (9477 if native_seals else 9475),
             'Post-build predecessor source, raw evidence or preserved partial export changed')
     delta = postbuild_time(value['started_at']) - datetime.fromisoformat('1970-01-01T00:00:00+00:00')
     started_ns = (delta.days * 86400 + delta.seconds) * 1000000000 + delta.microseconds * 1000
     require(started_ns >= previous['original_files'][str(prior / 'execution.json')]['mtime_ns'],
             'Post-build successor predates the closed predecessor execution')
-    return {'execution_id': previous['execution_id'], 'controller_sha': previous['controller']['sha'],
+    proof = {'execution_id': previous['execution_id'], 'controller_sha': previous['controller']['sha'],
+            'raw_sha256': control['predecessor_sha256'],
+            'body_sha256': control['predecessor_body_sha256'],
+            'status': 'FAIL', 'original_failure_preserved': True,
+            'new_framework_builds': 0, 'native_stageb_qualified': False}
+
+    if native_seals:
+        earlier = previous['previous_predecessor']
+        earlier_name = 'Tools/OriginalEditor/ApplicationRelease/postbuild01-closed-inputs.json'
+        require(postbuild_json_digest(earlier) == POSTBUILD_SIGNING_CONTROL['predecessor_body_sha256']
+                and value['controller']['files'][earlier_name]['sha256']
+                    == POSTBUILD_SIGNING_CONTROL['predecessor_sha256']
+                and earlier['controller']['sha'] == POSTBUILD_CONTROL['sha']
+                and earlier['execution_id'] == POSTBUILD_PREDECESSOR_EXECUTION
+                and earlier['execution_id'] not in (value['execution_id'], previous['execution_id'])
+                and earlier['compiled_owner'] == value['compiled_owner']
+                and earlier['compiled_control'] == value['compiled_control']
+                and earlier['root'] == value['root'] and earlier['work_root'] == value['work_root']
+                and earlier['evidence_root'] not in (value['evidence_root'], previous['evidence_root'])
+                and earlier['status'] == 'FAIL'
+                and earlier['external_consumer_build'] == 'NOT_RUN'
+                and earlier['verified_runtime_observations'] == [],
+                'Native-seal continuation lost or replaced its earlier closed failure')
+        proof['earlier_predecessor_provenance'] = {
+            'execution_id': earlier['execution_id'], 'controller_sha': earlier['controller']['sha'],
             'raw_sha256': POSTBUILD_SIGNING_CONTROL['predecessor_sha256'],
             'body_sha256': POSTBUILD_SIGNING_CONTROL['predecessor_body_sha256'],
             'status': 'FAIL', 'original_failure_preserved': True,
             'new_framework_builds': 0, 'native_stageb_qualified': False}
+    return proof
 
 
 def validate_postbuild_execution(value, before, compiled):
@@ -485,8 +524,10 @@ def validate_postbuild_execution(value, before, compiled):
     require(type(value) is dict and type(value.get('controller')) is dict,
             'Post-build provenance lacks its explicit controller')
     signing = value['controller'].get('sha') == POSTBUILD_SIGNING_CONTROL['sha']
-    control = POSTBUILD_SIGNING_CONTROL if signing else POSTBUILD_CONTROL
-    if signing:
+    native_seals = value['controller'].get('sha') == POSTBUILD_NATIVE_SEALS_CONTROL['sha']
+    control = (POSTBUILD_NATIVE_SEALS_CONTROL if native_seals else
+               POSTBUILD_SIGNING_CONTROL if signing else POSTBUILD_CONTROL)
+    if signing or native_seals:
         keys.add('predecessor')
     require(set(value) == keys and value['schema'] == POSTBUILD_SCHEMA
             and value['source_sha'] == before.get('head_sha') == ARCHIVED_APPLICATION_SOURCE
@@ -513,8 +554,10 @@ def validate_postbuild_execution(value, before, compiled):
             and re.fullmatch(r'local-[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}', execution)
             and str(uuid.UUID(execution[6:])) == execution[6:]
             and execution != identity['run_id']
-            and ((signing and execution == POSTBUILD_SIGNING_EXECUTION)
-                 or (not signing and execution != POSTBUILD_SIGNING_EXECUTION)),
+            and ((native_seals and execution == POSTBUILD_NATIVE_SEALS_EXECUTION)
+                 or (signing and execution == POSTBUILD_SIGNING_EXECUTION)
+                 or (not signing and not native_seals
+                     and execution not in {POSTBUILD_SIGNING_EXECUTION, POSTBUILD_NATIVE_SEALS_EXECUTION})),
             'Post-build continuation must have its own canonical execution UUID')
     controller = value['controller']
     require(type(controller) is dict and set(controller) == {'sha', 'tree', 'root', 'files'}
@@ -523,14 +566,14 @@ def validate_postbuild_execution(value, before, compiled):
             'Unreviewed post-build controller Git identity')
     control_root = postbuild_path(controller['root'], 'controller')
     files = controller['files']
-    require(type(files) is dict and len(files) == (75 if signing else 56),
+    require(type(files) is dict and len(files) == (90 if native_seals else 75 if signing else 56),
             'Incomplete post-build controller file map')
     for name, row in files.items():
         require(isinstance(name, str) and name.startswith('Tools/OriginalEditor/ApplicationRelease/')
                 and str(Path(name)) == name and '..' not in Path(name).parts
                 and type(row) is dict and set(row) == {'bytes', 'sha256'}
                 and type(row['bytes']) is int
-                and (row['bytes'] > 0 or (signing and name in POSTBUILD_SIGNING_EMPTY_LOGS
+                and (row['bytes'] > 0 or ((signing or native_seals) and name in POSTBUILD_SIGNING_EMPTY_LOGS
                     and row['bytes'] == 0
                     and row['sha256'] == 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'))
                 and isinstance(row['sha256'], str) and re.fullmatch(r'[a-f0-9]{64}', row['sha256']),
@@ -571,7 +614,7 @@ def validate_postbuild_execution(value, before, compiled):
                 '--import-abi-sha256': anchor['original_files'][str(origin / 'original-native-adoption.json')]['sha256']}
     require(dict(zip(names, argv[4::2])) == expected,
             'Post-build invocation changed its original source, ABI or execution inputs')
-    predecessor = validate_postbuild_predecessor(value) if signing else None
+    predecessor = validate_postbuild_predecessor(value) if signing or native_seals else None
     proof = {'controller_sha': controller['sha'], 'controller_tree': controller['tree'],
             'file_map_sha256': control['files_sha256'], 'files': len(files),
             'execution_id': execution, 'compiled_execution_id': identity['run_id'],
@@ -654,7 +697,10 @@ def validate_release_debug_control_binding(config, qualification, before):
         continuation = validate_postbuild_execution(value[post], before, observation)
         owners = {value[post]['execution_id']}
         if 'predecessor_provenance' in continuation:
-            owners.add(continuation['predecessor_provenance']['execution_id'])
+            previous = continuation['predecessor_provenance']
+            owners.add(previous['execution_id'])
+            if 'earlier_predecessor_provenance' in previous:
+                owners.add(previous['earlier_predecessor_provenance']['execution_id'])
         require(config['run_id'] not in owners,
                 'Release compiler cannot borrow the post-build continuation UUID')
         proof = {**proof, 'postbuild_provenance': continuation}
