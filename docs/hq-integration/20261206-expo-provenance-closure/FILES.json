@@ -1,0 +1,66 @@
+{
+  "ADMISSION.json": {
+    "bytes": 1264,
+    "sha256": "688515ba0fd98ba802c19a0fdcef419f4ca8d7b4cc8b405b3cb81135e4dab486"
+  },
+  "CUSTODY-PLAN.json": {
+    "bytes": 5712,
+    "sha256": "c4fd8d37486297074193b4106233ff1a9e9ef7b3d6bb625b130a4dd820cd88aa"
+  },
+  "CUSTODY-READY.json": {
+    "bytes": 643,
+    "sha256": "3f9edc6634da29c5fc277f5933d974c1887b8862f74ad2d851b48c4e5c2eece1"
+  },
+  "EXACT-DECLARATION.patch": {
+    "bytes": 631,
+    "sha256": "a83cc5dc654f16ac842adf3555d18028553f83ed78a8a7faaf4c6d2aad4fc976"
+  },
+  "FAILURE.json": {
+    "bytes": 142,
+    "sha256": "2e82c48c2208a16d600f82f7e3bcf8b3527a54840ed5f068de75c7eba4026a01"
+  },
+  "HANDOFF.md": {
+    "bytes": 2157,
+    "sha256": "08d15d92274c70a4b9572635469836673c12cb82563e6af3d48ad4f93d697f82"
+  },
+  "HISTORICAL-AUTHENTICATION-STATE.json": {
+    "bytes": 532,
+    "sha256": "fb228b2b2f42588d22d77d0271723302d4a6879939b10373bb758b2ae4034b63"
+  },
+  "ORIGINAL-AUTHENTICATION-FAILURE.log": {
+    "bytes": 1531,
+    "sha256": "520859983b569da109b553f1e52077a968b60fe3d0d4638a5364617987265f35"
+  },
+  "RESULT.json": {
+    "bytes": 1144,
+    "sha256": "9a90d1059a355c5aa9a50ac7036810b18c04c6ec92c8587159ba5ef298330920"
+  },
+  "REVIEW-ef56.json": {
+    "bytes": 19680,
+    "sha256": "4f16851bb0deef3da4d85376b6c02424e3c11891437d28f6caee99104bfc47a1"
+  },
+  "START.json": {
+    "bytes": 967,
+    "sha256": "291486ccb32158258d4de407cd3293f6076b35059e475486876df383278a1052"
+  },
+  "fetch-final-frozen-source.log": {
+    "bytes": 127,
+    "sha256": "4c0d71535b064a5f188d7b8e42e6dbdfad34977213c15173cd82806ea869f00d"
+  },
+  "original-source-preparation-supervisor.py": {
+    "bytes": 11410,
+    "sha256": "e9b69e436c297cfcf1bc78f9e5239215e9e11d47296f265030ee903f0932f41e"
+  },
+  "original-source-preparer.log": {
+    "bytes": 878,
+    "sha256": "90b55653db82cd5f20362d4050bb5e4b311bcdde90e5f11875f2f4a743bbacf4"
+  },
+  "source-preparation-supervisor.log": {
+    "bytes": 1721,
+    "sha256": "401a0cfd80574c1813e8a2af85628e893b5e7af0135888a8baa03deb6b470897"
+  },
+  "switch-final-frozen-source.log": {
+    "bytes": 78,
+    "sha256": "16222141939242a209ce9fbac3200f379715d75bcc37f975a8d12063d52442e7"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "generated_files": 13,
+  "new_source_not_yet_prepared": true,
+  "old_result_sha256": "1197b8259229c07739d05a2f9517840fd60f6a21e9147dd301164e594398e57f",
+  "physical": {
+    "acceptance": "None. Original failed cache retained for Xcode's normal validity checks only.",
+    "derived_data_inode": 29752340,
+    "derived_data_path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/DerivedData",
+    "hq_inode": 30057982,
+    "pods_inode": 29436674,
+    "source_pin_sha256": "c7961a346bec7ac9fe9694d7c49f3823b69c873ec3898bdc10760daf10522526"
+  },
+  "status": "FAILED_ORIGINAL_OUTPUTS_PRESERVED_WITH_SAME_INODES"
+}

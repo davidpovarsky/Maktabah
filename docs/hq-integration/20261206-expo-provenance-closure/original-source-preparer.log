@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Scripts/CI/prepare-system-phase-source.py", line 293, in <module>
+    main()
+  File "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Scripts/CI/prepare-system-phase-source.py", line 289, in main
+    Preparation(args.root, args.review, args.review_sha256).prepare()
+  File "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Scripts/CI/prepare-system-phase-source.py", line 239, in prepare
+    require(self.review["profile_input_additions"] == provenance,
+  File "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Scripts/CI/prepare-system-phase-source.py", line 39, in require
+    raise ValueError(message)
+ValueError: Explicitly review the original dispatcher and additional Vendor admission inputs

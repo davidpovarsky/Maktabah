@@ -1,0 +1,362 @@
+{
+  "application_source_sha": "ef56aa2107fa8c240929a89f9aa036d3f4750b14",
+  "application_trees": {
+    "Maktabah-iOSUITests": "ccc38a5eb677a17f2f945ea2e24db48acc39428e",
+    "Maktabah.xcodeproj": "5c2b8aaf884b1b4baa4285e1f8bf76e5fe0ad415",
+    "Source": "b1f03ca2dc4b71e042c398c988f58b64aa227628",
+    "Vendor": "f28381a0ce1cd7bd84b78c675ce56c1b48ba2e53"
+  },
+  "build_input_updates": {},
+  "native_test_tree": "bb8420e67326bad074ed81c3b68e58322a13f976",
+  "new_components": {
+    "resume_next_20261206_20ad470a24e5": "20ad470a24e50d522dc579a2a0a6f518915cefe3",
+    "resume_next_20261206_331346378989": "331346378989aed25a982c8a64b91199811ba7c4",
+    "resume_next_20261206_495226c18c57": "495226c18c5756d9b6a27ded3e09482b3f3ad940",
+    "resume_next_20261206_52bc1cb3217b": "52bc1cb3217b0bf8bc231be38c4237257cc6980f",
+    "resume_next_20261206_540c3fa4cf52": "540c3fa4cf52f0a4b0964032f8f1c0a3dce618b8",
+    "resume_next_20261206_c40a081ccfcf": "c40a081ccfcf0790d0adf3fa6d65a7189495447e",
+    "resume_next_20261206_dc8d72b013f2": "dc8d72b013f2205c5438eaa526620f00f16eb26e",
+    "resume_next_20261206_e1154ab20c71": "e1154ab20c717fd6cc435880330c45c0fb6deb4d",
+    "resume_next_20261206_e8d2d2e4e9f3": "e8d2d2e4e9f34ba407125e6626b6d7ed7ef643e0"
+  },
+  "phase": "R5",
+  "previous_manifest_sha256": "77a8c7ae9302e9dfecbd48e9d3df485082ec753fc56c84b9f088ea7ae74766d3",
+  "profile_input_additions": [
+    "Scripts/CI/final_integration_source.py",
+    "Scripts/CI/reviewed_system_vendor.py",
+    "Scripts/CI/reviewed-system-vendor.inputs.json",
+    "Scripts/CI/reviewed_integration_release_vendor.py",
+    "Scripts/CI/reviewed-integration-release-vendor.inputs.json",
+    "Scripts/CI/reviewed_composed_notebook_vendor.py",
+    "Scripts/CI/reviewed-composed-hanlin99-vendor.inputs.json",
+    "Scripts/CI/reviewed-composed-notebook-vendor.inputs.json",
+    "Scripts/CI/reviewed-notebook-editor.inputs.json",
+    "Scripts/CI/hanlin_application_source.py",
+    "Scripts/CI/hanlin-application-source.inputs.json",
+    ".gitignore",
+    "docs/hq-integration/notebook-sdk-intake-20261203/INTAKE.json",
+    "Scripts/CI/reviewed_selected15_vendor.py",
+    "Scripts/CI/reviewed-selected15-vendor.inputs.json",
+    "Scripts/CI/hanlin-application-sdk15.inputs.json",
+    "Scripts/CI/runtime27_hanlin_source.py",
+    "Scripts/CI/original_editor_hanlin_application_source.py",
+    "Scripts/CI/local_engine_artifacts.py",
+    "Scripts/CI/reviewed-local-engine-artifacts.inputs.json",
+    "docs/hq-integration/20261205-original-engine-reuse/producers/otz/ARCHIVE-MANIFEST.json",
+    "docs/hq-integration/20261205-original-engine-reuse/producers/otz/FRAMEWORK.json",
+    "docs/hq-integration/20261205-original-engine-reuse/producers/otz/INPUTS.json",
+    "docs/hq-integration/20261205-original-engine-reuse/producers/otz/STATUS.json",
+    "docs/hq-integration/20261205-original-engine-reuse/producers/otz/native-occurrence-tests.log",
+    "docs/hq-integration/20261205-original-engine-reuse/producers/otz/original-framework-verify.log",
+    "docs/hq-integration/20261205-original-engine-reuse/producers/otz/original-xcframework.log",
+    "docs/hq-integration/20261205-original-engine-reuse/producers/zayit/artifact-manifest.json",
+    "docs/hq-integration/20261205-original-engine-reuse/producers/zayit/original-ios-xcframework-r3.log",
+    "docs/hq-integration/20261205-original-engine-reuse/producers/zayit/original-swift-native-r2.log",
+    "docs/hq-integration/20261205-original-engine-reuse/producers/zayit/rust-component-tests.log",
+    "docs/hq-integration/20261205-original-engine-reuse/producers/zayit/verify-xcframework-r3.log",
+    "Scripts/CI/runtime27.py",
+    "Scripts/CI/runtime27-release.py",
+    "Scripts/CI/runtime27-release-manifest.json",
+    "Scripts/CI/runtime27_release_handoff.py",
+    "Scripts/CI/verify-runtime27-release-gate.py",
+    "Scripts/CI/runtime27-hosted-source-inputs.py",
+    "Scripts/CI/run-faithful-ipad-matrix.py",
+    "Scripts/CI/run-faithful-production-release.py",
+    "Scripts/CI/verify-hosted-native-xctest.py",
+    "Scripts/CI/test-runtime27-local-release.py",
+    "Scripts/CI/prepare-local-original-editor-input.py",
+    "Scripts/CI/original_editor_local_admission.py",
+    "Scripts/CI/original_editor_production_admission.py",
+    "Scripts/CI/original-editor-application50b-debug03.inputs.json",
+    "Scripts/CI/original_editor_application_ownership.py",
+    "Scripts/CI/local-application-sdk-ownership-review-f34d0ffe.json",
+    "Scripts/CI/prepared_native_host_source.py",
+    "Scripts/CI/original_expo_provider_generation.py",
+    "docs/hq-integration/20261205-local-runtime27-release/CLI-CONTROLS.json",
+    "docs/hq-integration/20261205-local-runtime27-release/HANDOFF.md",
+    "docs/hq-integration/20261205-local-runtime27-release/SOURCE-INPUTS.json",
+    "docs/hq-integration/20261205-local-runtime27-release/VALIDATION.json",
+    "docs/hq-integration/20261205-local-runtime27-release/local-controls.log",
+    "docs/hq-integration/20261205-local-runtime27-release/original-handoff-controls.log",
+    "docs/hq-integration/20261205-owner-source-provenance/ADDED-PATH-ORIGINS.json",
+    "docs/hq-integration/20261205-owner-source-provenance/EVIDENCE-MANIFEST.json",
+    "docs/hq-integration/20261205-owner-source-provenance/HANDOFF.md",
+    "docs/hq-integration/20261205-owner-source-provenance/INPUTS.json",
+    "docs/hq-integration/20261205-owner-source-provenance/PACKET.json",
+    "docs/hq-integration/20261205-owner-source-provenance/PROTECTED-SCOPE-LEDGER.json",
+    "docs/hq-integration/20261205-owner-source-provenance/RAW-EVIDENCE.tar.gz",
+    "docs/hq-integration/20261205-owner-source-provenance/SCOPE.md",
+    "docs/hq-integration/20261205-owner-source-provenance/STATUS.json",
+    "docs/hq-integration/20261205-r5-host-sdk/EXACT-DELTA.patch.gz",
+    "docs/hq-integration/20261205-r5-host-sdk/HANDOFF.md",
+    "docs/hq-integration/20261205-r5-host-sdk/ORIGINAL-PRECEDENT.patch.gz",
+    "docs/hq-integration/20261205-r5-host-sdk/VALIDATION.json",
+    "docs/hq-integration/20261205-r5-v40-release/EXACT-DELTA.patch",
+    "docs/hq-integration/20261205-r5-v40-release/HANDOFF.md",
+    "docs/hq-integration/20261205-r5-v40-release/OFFICIAL-RELEASES.json",
+    "docs/hq-integration/20261205-r5-v40-release/SOURCE-INPUTS.json",
+    "docs/hq-integration/20261205-r5-v40-release/VALIDATION.json",
+    "docs/hq-integration/20261205-sdk15-published-intake/ARCHIVE-ENTRY-COMPARISON.json",
+    "docs/hq-integration/20261205-sdk15-published-intake/ARCHIVE-SEMANTIC-ADDENDUM.json",
+    "docs/hq-integration/20261205-sdk15-published-intake/CANONICAL-SDK-RESULT.json",
+    "docs/hq-integration/20261205-sdk15-published-intake/CHECK-RESULT.json",
+    "docs/hq-integration/20261205-sdk15-published-intake/GENERATOR-RESULT.json",
+    "docs/hq-integration/20261205-sdk15-published-intake/GRAPH-RESULT.json",
+    "docs/hq-integration/20261205-sdk15-published-intake/INSTALL-INVENTORY.json",
+    "docs/hq-integration/20261205-sdk15-published-intake/INSTALL-RESULT.json",
+    "docs/hq-integration/20261205-sdk15-published-intake/ORIGINAL-VENDOR-MATERIALIZATION.json",
+    "docs/hq-integration/20261205-sdk15-published-intake/PUBLISH-RESULT.json",
+    "docs/hq-integration/20261205-sdk15-published-intake/README.md",
+    "docs/hq-integration/20261205-sdk15-published-intake/SOURCE-CONTRACT.json",
+    "docs/hq-integration/20261205-sdk15-published-intake/WIDGET-SUPPORT-QUALIFICATION.json"
+  ],
+  "project_review_scope": "Exact source review for final ef56aa2107fa8c240929a89f9aa036d3f4750b14, preserving every previously accepted component from the retained 2c6 manifest. Twelve current product objects adopt exact G4/G5 original editor ownership, Study graph/cache/linked-text publication and accepted four-file pane-authority components. Previous Study Host20ad attribution remains in accepted history; the four final pane objects are exactly52bc. Canonical Xcode project, Vendor, UI/native test trees, SDK/engine/corpus identities and original selectors remain unchanged. Final331346 Expo repair preserves exact original PBX login wrappers, real target entitlements, pinned original generator/packages, all non-entitlement bytes and strict complete postcapture SHA guards. It adds only the exact new helper at its original profile provenance position. Prior48 source controls plus5 incremental wrapper controls and six actual original wrapper executions are individually scoped; they are not full application or native/UI acceptance. The original source preparer and full source verifier must execute for this exact source before original Pods/Expo/full warm Mac2 native gates. Retained DerivedData has no acceptance credit. Original warm10GiB compiler plus4GiB OS and actual peers remain required; the cold Mac1 route is not selected.",
+  "reviewed_native_test_delta": [],
+  "reviewed_product_delta": [
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 27774,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "d5b12fd2bc35791a57d769d5b951dd3e1404a2cc",
+        "sha256": "3aca80c728589160eb304b755d08b72957cb048659359864fd4bb87a3ab204a2"
+      },
+      "before": {
+        "bytes": 21971,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
+        "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+      },
+      "component": "resume_next_20261206_495226c18c57",
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorMount.swift",
+      "reason": "Retain original editor mount and same-intent draft save recovery ownership."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 63461,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "6ed9c5791c8e30565cac27875528709b74a308c8",
+        "sha256": "341564fdff16c655b15ec3cfe2e4ffdfa10f463650b2cfcda61e13c47b8805fb"
+      },
+      "before": {
+        "bytes": 61066,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "a1a48da768d6cab93c117ac44b23f896f0fa8a04",
+        "sha256": "3d44dd210873b7d23f9699b4067ad9fee4ffe7adad9ce8c476dbb4b53728bf91"
+      },
+      "component": "resume_next_20261206_495226c18c57",
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift",
+      "reason": "Expose original same-intent save recovery in the retained editor lifecycle."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 45456,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "21beca09a47c181539175204e4981fcbb6363889",
+        "sha256": "b26448a6bfc1689a48bd488312a01b2a676bbaff8b090b180d529b44f686f939"
+      },
+      "before": {
+        "bytes": 45438,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "51e4e337c1b4ac9c9d5d423f8dadc0b65929e85d",
+        "sha256": "2124b7be36712da10a6b680e5013cc3ee2d9e96e7fed76a9721064d32746512e"
+      },
+      "component": "resume_next_20261206_c40a081ccfcf",
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReceive.swift",
+      "reason": "Preserve original editor receive/revision ownership through filesystem preparation, with exact accepted G5 source and isolated original controls."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 32750,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "6e2125016677f9ab6fe6e066f2a21160f6e7cd47",
+        "sha256": "9edcd10731432ab1121debe4192f9897479d4a71c85f31ad25def0a4d0df8d82"
+      },
+      "before": {
+        "bytes": 31156,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "d7d903bda0c4447276f132b769c02df2b1b85d43",
+        "sha256": "a52c25f882af4151e4e7021101ddd2c6a7fff50a068303847ce479d1380f7a82"
+      },
+      "component": "resume_next_20261206_c40a081ccfcf",
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorRevision.swift",
+      "reason": "Preserve original editor receive/revision ownership through filesystem preparation, with exact accepted G5 source and isolated original controls."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 89167,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "19aef5d4a62559a1767bfc4e628c292b867def1f",
+        "sha256": "17bb1f92f78ef07452634d52363ca137218972bb581f1a65df7135b838da4327"
+      },
+      "before": {
+        "bytes": 86369,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "a9c6555820ec0ed58bf261894eab66d9c459e66e",
+        "sha256": "69cfbde0256d332bdefc563b7f675a96e66e4644c5a595f2bed0b31e5416909f"
+      },
+      "component": "resume_next_20261206_495226c18c57",
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/OriginalAnnotationEditor.xcstrings",
+      "reason": "Preserve original English/Hebrew recovery labels for the original save flow."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 5894,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "2f22833d789570cc2a8daa5903aa71c4fb3f4b21",
+        "sha256": "d53dcf9df599beafc0718ef517e781bd9296113438f281b81e124832db741d0e"
+      },
+      "before": {
+        "bytes": 5140,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "a22f474cf12a3ce239530c6a0a57013072a03729",
+        "sha256": "1e0d8baa80de007cbfbae9b068edb90e0f949bf0b5454c6833348bce036731bb"
+      },
+      "component": "resume_next_20261206_52bc1cb3217b",
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyColumns.swift",
+      "reason": "Preserve original Study pane authority and source/target selection through the accepted four-file component; retain original geometry, 110pt thresholds and provider flow. Original focused447 checks remain scoped, not full native/UI acceptance."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 6408,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "53f9eec23168594a6f3a066cee4f79abe496c407",
+        "sha256": "5612428ebfb757e37382d582c48fb519a5c83de8480a3a78795bb7f1efa085d8"
+      },
+      "before": {
+        "bytes": 6232,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "fcc39fdf177a11d98fdd0cf4962ed670291a07d5",
+        "sha256": "ae078d4c989e7c474167f5a3ca343884a1c305fa92670fbf43ec271a6a03aebe"
+      },
+      "component": "resume_next_20261206_52bc1cb3217b",
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyCommentaryPane.swift",
+      "reason": "Preserve original Study pane authority and source/target selection through the accepted four-file component; retain original geometry, 110pt thresholds and provider flow. Original focused447 checks remain scoped, not full native/UI acceptance."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 6560,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "8933f28dabbe4f29a6ac87acd1647879624f7394",
+        "sha256": "d30fdf3c6aaa0ecc3fa9ef9cd1e9a42c0681deefc43abf93a088002801683325"
+      },
+      "before": {
+        "bytes": 5573,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "9703b3db602b98d5ccedf48fbb9a18dc6f184f7f",
+        "sha256": "4a7332a5c5a1a2c465667fd4d8a3abb0a6fa9705811885666cc53f1f0c7118f5"
+      },
+      "component": "resume_next_20261206_dc8d72b013f2",
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift",
+      "reason": "Adopt the original Study linked-text snapshot publication while preserving request order, cancellation, per-book limits and original main-actor scheduling; the exact complete file is qualified with Swift6.4.2 and iOS Simulator SDK27.2. The one-line @Sendable annotation resolves the retained original compiler diagnostic."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 12633,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "f5fdfa518dccf0edaa0ef0903067cf28076354c7",
+        "sha256": "b72f7bcf444c84c8db9ea83df141ea6ea59bc0b71d65974834d9596c521b6dc0"
+      },
+      "before": {
+        "bytes": 11729,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "9bed146b664942d428c8f178f9e854d95b096dc4",
+        "sha256": "235520d7d9d2e9926055f1bb550e87f21a68237c2fdaf28c19cd5cc2f9487d1a"
+      },
+      "component": "resume_next_20261206_540c3fa4cf52",
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift",
+      "reason": "Reuse original anchor-coverage decoding across the unchanged complete Study graph."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 12660,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "ea5059a9f045b22d6f45981855fb2ff17b1511af",
+        "sha256": "e1e56550cdfb47ffa1e79269557f5baf4c8fdb8bf194df0f04d94f1d6a983e59"
+      },
+      "before": {
+        "bytes": 11186,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "c7558c05fbda326de55587ac983c52b4374a602a",
+        "sha256": "47b1a0d665b34363092c1f1c5bc6b73807462b77a70def45072ed6008674c500"
+      },
+      "component": "resume_next_20261206_52bc1cb3217b",
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyReaderHost.swift",
+      "reason": "Preserve original Study pane authority and source/target selection through the accepted four-file component; retain original geometry, 110pt thresholds and provider flow. Original focused447 checks remain scoped, not full native/UI acceptance."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 8081,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "6f8387a1efc79a788b75ec099a1f8a8cfb687f76",
+        "sha256": "3dc0e8bfe2a4f18efe59ce8e22e2731156dd6e992bb3666eabe6ea3eb45a26c6"
+      },
+      "before": {
+        "bytes": 7596,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "7261a7072313e37cd4acfc071ea92dc5d22442ff",
+        "sha256": "c1ad2e2ea13b578857749fee885b45b2136ef446ae995fbde6d863f79bc2a483"
+      },
+      "component": "resume_next_20261206_52bc1cb3217b",
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudySourcePane.swift",
+      "reason": "Preserve original Study pane authority and source/target selection through the accepted four-file component; retain original geometry, 110pt thresholds and provider flow. Original focused447 checks remain scoped, not full native/UI acceptance."
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 36265,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "2c7675e77551e79adb3dbfaa0299b98991490ceb",
+        "sha256": "e2a89bc65899236562cf7c9fea37b4ea0cfcbd05bf25de8cc5254b6846b1bdbd"
+      },
+      "before": {
+        "bytes": 29152,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "901959a884e787e718ca7bb8d919bc8cb0a264d3",
+        "sha256": "3b28decbdc582787d6f5b5a9c313e99bb997e9854f96adbf8e005b6d73b0a361"
+      },
+      "component": "resume_next_20261206_e8d2d2e4e9f3",
+      "path": "Source/Otzaria/Reading/OtzariaLineSourcesService.swift",
+      "reason": "Cache original text-capability discovery per live read-only SQLite connection while preserving complete returned text."
+    }
+  ],
+  "reviewed_vendor_source": {
+    "manifest": "Scripts/CI/reviewed-selected15-vendor.inputs.json",
+    "sha256": "6a723e2b8a57935b9311268c67b666f8a728ab820c80b0fe614ea73706a37bf0"
+  },
+  "schema": "otzaria.system-phase-source-review/1"
+}

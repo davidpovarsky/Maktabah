@@ -1,0 +1,9 @@
+{
+  "actual_original_wrapper_result_sha256": "314cb6613deb9c96691ab4a9c4c6df57daa1b9cfc6e2185e17bf336d664f4b42",
+  "error": "Original generated Expo source changed",
+  "next_action": "Preserve failed original outputs unchanged; use fresh actual resolver on reviewed final source.",
+  "not_relabelled_accepted": true,
+  "old_result_sha256": "1197b8259229c07739d05a2f9517840fd60f6a21e9147dd301164e594398e57f",
+  "source": "04ec272b5d80e7edd294b232560a0532311feaaf",
+  "status": "ORIGINAL_GATE_REJECTED_PRESERVED_FAILED_PREPARATION"
+}

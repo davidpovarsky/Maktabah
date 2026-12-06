@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-06T19:55:55.743992+00:00",
+  "current_source_only_bytes": 67108864,
+  "free_bytes": 18297823232,
+  "future_compiler_admitted": false,
+  "future_compiler_forecast_bytes": 10737418240,
+  "original_contract": "Original source-preparation-02 uses separate64MiB +4GiB OS +actual peers; no native/compiler launch is part of this phase.",
+  "os_margin_bytes": 4294967296,
+  "peers": [
+    {
+      "before_bytes": 20444028928,
+      "child_pid": 77139,
+      "derived": "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de",
+      "ephemeral": false,
+      "estimate_incremental_bytes": 3221225472,
+      "job_key": "e3550f5715301b02eaed04de",
+      "package_key": "d01f5ec1f95b0485c973c839",
+      "packages": "/Users/m1/caches/managed/packages/d01f5ec1f95b0485c973c839",
+      "pid": 75502,
+      "profile": "hanlin-integrated-ios27",
+      "project": "HanlinAI",
+      "sources": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de",
+      "started": "2026-12-06T19:53:19.839655+00:00",
+      "state": "running",
+      "workspace": "/Users/m1/builds/hanlin-integration-release-7d404929/source",
+      "workspace_lock_key": "288acbbea94b2ee2a3e6bd71.workspace.lock"
+    }
+  ],
+  "process_references": [],
+  "required_bytes": 7583301632
+}
