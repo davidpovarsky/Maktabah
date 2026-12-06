@@ -1,0 +1,32 @@
+{
+  "at": "2026-12-06T18:15:41.903911+00:00",
+  "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "developerDir": "/Applications/Xcode.app/Contents/Developer",
+  "swiftVersion": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "uname": "Darwin 109bcd84-6a7a-475f-9c53-0cf427912d04 27.0.0 Darwin Kernel Version 27.0.0: Tue Aug 11 21:20:40 PDT 2026; root:xnu-13432.1.9~1/RELEASE_ARM64_T6020 arm64",
+  "scope": {
+    "scope": "portable native exact-source Study LinkedTexts display-state/context regression",
+    "verbatim": [
+      "whole production Foundation files listed in productionInputs",
+      "LinkedTexts Request, Hydration, Fragment, request, fragments and hydrate",
+      "candidate Snapshot, currentSnapshot and isCurrent",
+      "original body failure/loading/fragment expressions and sourceIsCurrent closure",
+      "controller key, exact-byte sourceFingerprint, isCurrent and retry"
+    ],
+    "explicitBoundaries": [
+      "SwiftUI View value copied as a MainActor struct; State wrappers represented by one shared reference storage per view identity",
+      "actual SwiftUI.View protocol supplies the original preconcurrency MainActor isolation context; its EmptyView body is unused",
+      "SwiftUI layout and AnnotatedText rendering omitted; original body state predicates and annotation authorization closure are executed",
+      "reader properties and controller publication scheduling are boundary objects; original controller identity predicates execute unchanged",
+      "provider completions are controlled callbacks injected through the original LibraryStudyRepository; no real-provider acceptance"
+    ],
+    "notAccepted": [
+      "SwiftUI/UIKit rendering",
+      "native iOS application",
+      "SDK route",
+      "Study22",
+      "device",
+      "TestFlight"
+    ]
+  }
+}

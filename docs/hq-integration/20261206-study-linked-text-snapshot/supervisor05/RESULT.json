@@ -1,0 +1,8 @@
+{
+  "exitCode": 0,
+  "seconds": 12.40792725,
+  "finishedAt": "2026-12-06T18:15:54.229097+00:00",
+  "leaseJobKey": "44dce7de91face865803e9ff",
+  "stdout": "{\"status\": \"PASS_PORTABLE_EXACT_SOURCE_STUDY_DISPLAY_SNAPSHOT\", \"result\": \"/Users/m1/builds/otz-study-display-state-verified05-e4c21e0a/native05/RESULT.json\", \"variants\": {\"baseline\": {\"total\": 568, \"passed\": 391, \"failed\": 177, \"loaderCalls\": 111, \"pending\": 0}, \"candidate\": {\"total\": 568, \"passed\": 568, \"failed\": 0, \"loaderCalls\": 108, \"pending\": 0}}, \"error\": null}\n",
+  "stderr": "swift-driver version: 1.168.6 "
+}

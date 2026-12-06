@@ -1,0 +1,394 @@
+{
+  "schemaVersion": 1,
+  "preparedAt": "2026-12-06T18:13:32.143234+00:00",
+  "sourceHead": "dc8d72b013f2205c5438eaa526620f00f16eb26e",
+  "sourceBranch": "otz/reader-study-display-publication-e4c21e0a",
+  "baselineCommit": "8e4b660cdf7af4ed3b4b0bcd03e83244f974f2d6",
+  "baseline": {
+    "bytes": 5583,
+    "sha256": "59d43b9076f764793f52b31223bc116a9e455bfb1f887cf9b9975a8f60549938"
+  },
+  "candidate": {
+    "bytes": 6560,
+    "sha256": "d30fdf3c6aaa0ecc3fa9ef9cd1e9a42c0681deefc43abf93a088002801683325"
+  },
+  "productionInputs": {
+    "Source/LibraryBackend/LibraryBackendModels.swift": {
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "gitBlob": "99449ab86273bbf6e9f128bf0f5e64f4bafd0821"
+    },
+    "Source/LibraryBackend/LibraryBackendProtocols.swift": {
+      "bytes": 9146,
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d",
+      "gitBlob": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503"
+    },
+    "Source/Sefaria/Domain/SefariaModels.swift": {
+      "bytes": 15510,
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e",
+      "gitBlob": "db3ec99fc81e6f6f1a7be24819d1d32ee06f045c"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift": {
+      "bytes": 12633,
+      "sha256": "b72f7bcf444c84c8db9ea83df141ea6ea59bc0b71d65974834d9596c521b6dc0",
+      "gitBlob": "f5fdfa518dccf0edaa0ef0903067cf28076354c7"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift": {
+      "bytes": 12693,
+      "sha256": "800c9b6acd26eeb07b602b62d009ec48355da0725c7fb5b153e0900bbbbc3848",
+      "gitBlob": "b8a36919908d6b6ae636b17d44001f6aa81bfd3a"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyColumnPlan.swift": {
+      "bytes": 3795,
+      "sha256": "dd13870ae4fa1ef4e64db2a509878948b3fc6e582eb940a4b148cf7f58317eb8",
+      "gitBlob": "b7723d4c81e0f699dc5bb0c2b2dc4b69ee25d59b"
+    },
+    "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift": {
+      "bytes": 5935,
+      "sha256": "735480077488a64d89e6bec8559e8dfc550a31a1769dccd0bb7a088418e27811",
+      "gitBlob": "e243bf5955b3c3e0a520085100ab4429195d7917"
+    },
+    "Source/Core/TextProcessing/SourceTextIdentity.swift": {
+      "bytes": 1110,
+      "sha256": "ae0806bded0f9f6ec44a697158a2744ed59ca25ae21394b502e11eeef91c47fb",
+      "gitBlob": "1fdac52a6cf28878c6491591d63ea4a5268c0e7d"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift": {
+      "bytes": 13244,
+      "sha256": "4d1d0b45f3e1edc8bc4887eb46ccd8940f74759a869eca62b316cb8d9bb61108",
+      "gitBlob": "0fb94bff8cf5075aaf7aa2638b486e78135cc0e1"
+    }
+  },
+  "fixture": {
+    "bytes": 23535,
+    "sha256": "22aeba996c26ea6e7ae0be59ab9efd57142ec465e5b30cc2c70a335f64372adf"
+  },
+  "driver": {
+    "bytes": 21992,
+    "sha256": "4b0ea593de66be7da3a4a77c75124c1a2ff901d35a93366475da41c5613a1070"
+  },
+  "exports": {
+    "baseline": {
+      "controllerExport": {
+        "bytes": 2422,
+        "sha256": "94ee8d6bc4a33b989e9db95f06c0feb374cc749a590990f4560048b565e344a9"
+      },
+      "viewExport": {
+        "bytes": 5193,
+        "sha256": "0fdcca5ee4d7e008e97ba3cb00bdaf04010f3b1b067cbefece781d31e7987d44"
+      },
+      "verbatimRanges": [
+        {
+          "originalFile": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift",
+          "marker": "    static func key(for reader:",
+          "startUTF8": 1278,
+          "endUTF8": 2390,
+          "bytes": 1112,
+          "sha256": "4e34aeb574f2a506ed941c7330c6f5c3a87b73cff432fa9efb7dfdadbe7a8072"
+        },
+        {
+          "originalFile": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift",
+          "marker": "    private static func sourceFingerprint(",
+          "startUTF8": 2630,
+          "endUTF8": 3079,
+          "bytes": 449,
+          "sha256": "d4313117feb86aa00129b67fa79923c1371bbf3c32ec13693b809250a678239f"
+        },
+        {
+          "originalFile": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift",
+          "marker": "    func isCurrent(_ reader:",
+          "startUTF8": 3081,
+          "endUTF8": 3254,
+          "bytes": 173,
+          "sha256": "b043c4927cdd389acd34948d515dba9bf05bcb60b778db4af6292d6b53a760e7"
+        },
+        {
+          "originalFile": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift",
+          "marker": "    func retry()",
+          "startUTF8": 13173,
+          "endUTF8": 13234,
+          "bytes": 61,
+          "sha256": "014f2c273c33dd2813bc204890232d9203a79f2c181099c05b832afaa05c5664"
+        },
+        {
+          "originalFile": "Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift",
+          "marker": "    private struct Request:",
+          "startUTF8": 394,
+          "endUTF8": 556,
+          "bytes": 162,
+          "sha256": "b4bc32db371ca2853bfb263baab1ccfa9780b9f76a4b0ccaf960116a8354a391"
+        },
+        {
+          "originalFile": "Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift",
+          "marker": "    private enum Hydration:",
+          "startUTF8": 557,
+          "endUTF8": 710,
+          "bytes": 153,
+          "sha256": "4d1bceb320eedbe2d5cb8aea9c31c8363ad6a76f9ec93c094edfa1d413bffcb5"
+        },
+        {
+          "originalFile": "Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift",
+          "marker": "    private struct Fragment:",
+          "startUTF8": 711,
+          "endUTF8": 976,
+          "bytes": 265,
+          "sha256": "7058291bd41dcf3fdc85a2a3e226e932a920b90a94617b6c9f28b88434b1c0e1"
+        },
+        {
+          "originalFile": "Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift",
+          "marker": "    private var request:",
+          "startUTF8": 978,
+          "endUTF8": 1134,
+          "bytes": 156,
+          "sha256": "c9d748ae77cce9cfb91403804633db50505d6f26448e1ba2e3c835baeebb96cd"
+        },
+        {
+          "originalFile": "Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift",
+          "marker": "    private func fragments(",
+          "startUTF8": 1136,
+          "endUTF8": 1837,
+          "bytes": 701,
+          "sha256": "1ae0230c48dace246c40bf2a0990cc19b70283381dcfd6c915065f1d35cb3c9e"
+        },
+        {
+          "originalFile": "Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift",
+          "marker": "    @MainActor\n    private func hydrate()",
+          "startUTF8": 4297,
+          "endUTF8": 5573,
+          "bytes": 1276,
+          "sha256": "37a19c5e482d05d85e379893fc9fb277b221241bdc0fc7da0caa36ae761ad67f"
+        },
+        {
+          "originalFile": "Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift",
+          "bodyExpression": "failure",
+          "startUTF8": 1981,
+          "endUTF8": 1998,
+          "bytes": 17,
+          "sha256": "0b45c4a419479b1c4b9777fa6fbf5c1b2ef696eafa21164511b676782d037f38"
+        },
+        {
+          "originalFile": "Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift",
+          "bodyExpression": "loading",
+          "startUTF8": 2427,
+          "endUTF8": 2449,
+          "bytes": 22,
+          "sha256": "fc2bbc218a5499caffc96468580de5ceb6630fd76c85ac3b35f0624f5779d68c"
+        },
+        {
+          "originalFile": "Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift",
+          "bodyExpression": "fragments",
+          "startUTF8": 2694,
+          "endUTF8": 2709,
+          "bytes": 15,
+          "sha256": "77eaf114cd181892c0df619a6204acc749329a03a8de13a4a9d4b4fcf59c49ab"
+        },
+        {
+          "originalFile": "Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift",
+          "bodyExpression": "annotation authorization",
+          "startUTF8": 3469,
+          "endUTF8": 3496,
+          "bytes": 27,
+          "sha256": "e611284f2a8510790e9f068ac709ca20a6e14e9d041ae35124a9288add3b818b"
+        },
+        {
+          "originalFile": "Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift",
+          "bodyExpression": "retry action",
+          "startUTF8": 2295,
+          "endUTF8": 2305,
+          "bytes": 10,
+          "sha256": "0af1d7df093ca6e37cbf5b635a28d1b921cbf7b6b32f232bb5bccba580f94f1d"
+        }
+      ]
+    },
+    "candidate": {
+      "controllerExport": {
+        "bytes": 2422,
+        "sha256": "94ee8d6bc4a33b989e9db95f06c0feb374cc749a590990f4560048b565e344a9"
+      },
+      "viewExport": {
+        "bytes": 5776,
+        "sha256": "361141392ebe4026e4cf8ead9ac466b90f9db88be125a360b8c7be19027e6948"
+      },
+      "verbatimRanges": [
+        {
+          "originalFile": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift",
+          "marker": "    static func key(for reader:",
+          "startUTF8": 1278,
+          "endUTF8": 2390,
+          "bytes": 1112,
+          "sha256": "4e34aeb574f2a506ed941c7330c6f5c3a87b73cff432fa9efb7dfdadbe7a8072"
+        },
+        {
+          "originalFile": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift",
+          "marker": "    private static func sourceFingerprint(",
+          "startUTF8": 2630,
+          "endUTF8": 3079,
+          "bytes": 449,
+          "sha256": "d4313117feb86aa00129b67fa79923c1371bbf3c32ec13693b809250a678239f"
+        },
+        {
+          "originalFile": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift",
+          "marker": "    func isCurrent(_ reader:",
+          "startUTF8": 3081,
+          "endUTF8": 3254,
+          "bytes": 173,
+          "sha256": "b043c4927cdd389acd34948d515dba9bf05bcb60b778db4af6292d6b53a760e7"
+        },
+        {
+          "originalFile": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift",
+          "marker": "    func retry()",
+          "startUTF8": 13173,
+          "endUTF8": 13234,
+          "bytes": 61,
+          "sha256": "014f2c273c33dd2813bc204890232d9203a79f2c181099c05b832afaa05c5664"
+        },
+        {
+          "originalFile": "Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift",
+          "marker": "    private struct Request:",
+          "startUTF8": 313,
+          "endUTF8": 475,
+          "bytes": 162,
+          "sha256": "b4bc32db371ca2853bfb263baab1ccfa9780b9f76a4b0ccaf960116a8354a391"
+        },
+        {
+          "originalFile": "Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift",
+          "marker": "    private enum Hydration:",
+          "startUTF8": 829,
+          "endUTF8": 982,
+          "bytes": 153,
+          "sha256": "4d1bceb320eedbe2d5cb8aea9c31c8363ad6a76f9ec93c094edfa1d413bffcb5"
+        },
+        {
+          "originalFile": "Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift",
+          "marker": "    private struct Fragment:",
+          "startUTF8": 983,
+          "endUTF8": 1248,
+          "bytes": 265,
+          "sha256": "7058291bd41dcf3fdc85a2a3e226e932a920b90a94617b6c9f28b88434b1c0e1"
+        },
+        {
+          "originalFile": "Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift",
+          "marker": "    private var request:",
+          "startUTF8": 1250,
+          "endUTF8": 1406,
+          "bytes": 156,
+          "sha256": "c9d748ae77cce9cfb91403804633db50505d6f26448e1ba2e3c835baeebb96cd"
+        },
+        {
+          "originalFile": "Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift",
+          "marker": "    private struct Snapshot {",
+          "startUTF8": 637,
+          "endUTF8": 827,
+          "bytes": 190,
+          "sha256": "9257432cac4d8c231ef2472149b7ef50b793a246b8ad6393802476b403add68c"
+        },
+        {
+          "originalFile": "Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift",
+          "marker": "    private var currentSnapshot:",
+          "startUTF8": 1408,
+          "endUTF8": 1550,
+          "bytes": 142,
+          "sha256": "a03f98708877f93f53ecdb747f09309cbacd457b7f535aa73e0208e304e9f4c3"
+        },
+        {
+          "originalFile": "Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift",
+          "marker": "    private func isCurrent(_ snapshot:",
+          "startUTF8": 1552,
+          "endUTF8": 1715,
+          "bytes": 163,
+          "sha256": "fb4603c726e838c9a9ea43889cf53a3631d4163f87badd72558ba4f0a68950c3"
+        },
+        {
+          "originalFile": "Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift",
+          "marker": "    private func fragments(",
+          "startUTF8": 1717,
+          "endUTF8": 2435,
+          "bytes": 718,
+          "sha256": "d15c64050edce5480ba18e45a448006ccceede4cbefc56c7c2ed081289afd857"
+        },
+        {
+          "originalFile": "Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift",
+          "marker": "    @MainActor\n    private func hydrate()",
+          "startUTF8": 5086,
+          "endUTF8": 6550,
+          "bytes": 1464,
+          "sha256": "539d2e83c2867acf616ae6a70d3ad8680eb0f99fbcba61bce83dd7bdcd6b3a49"
+        },
+        {
+          "originalFile": "Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift",
+          "bodyExpression": "accepted snapshot",
+          "startUTF8": 2551,
+          "endUTF8": 2581,
+          "bytes": 30,
+          "sha256": "47dabb4dea12fb3276437b1c5cc0fc865cc8ae867a9cca4d67467c7de18310a7"
+        },
+        {
+          "originalFile": "Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift",
+          "bodyExpression": "failure",
+          "startUTF8": 2698,
+          "endUTF8": 2725,
+          "bytes": 27,
+          "sha256": "ef86f94f21436db83c7c29b424125b80d93bde2a13b2aaa7831782615e465383"
+        },
+        {
+          "originalFile": "Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift",
+          "bodyExpression": "loading",
+          "startUTF8": 3154,
+          "endUTF8": 3186,
+          "bytes": 32,
+          "sha256": "8be4f8c39c83bf4f90acd9cd7944ee4a16a2e091665f792eb5009a5e07d9649e"
+        },
+        {
+          "originalFile": "Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift",
+          "bodyExpression": "fragments",
+          "startUTF8": 3431,
+          "endUTF8": 3489,
+          "bytes": 58,
+          "sha256": "a4553442698d6bab711ab5109fea7e04c9fdd83dba22c20a98ea5854309460e5"
+        },
+        {
+          "originalFile": "Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift",
+          "bodyExpression": "annotation authorization",
+          "startUTF8": 4249,
+          "endUTF8": 4285,
+          "bytes": 36,
+          "sha256": "3e2b6b7d35924750c176a2494db645ec1497c1aee3dfea99c69f459e1a11b5a7"
+        },
+        {
+          "originalFile": "Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift",
+          "bodyExpression": "retry action",
+          "startUTF8": 3022,
+          "endUTF8": 3032,
+          "bytes": 10,
+          "sha256": "0af1d7df093ca6e37cbf5b635a28d1b921cbf7b6b32f232bb5bccba580f94f1d"
+        }
+      ]
+    }
+  },
+  "boundaries": {
+    "scope": "portable native exact-source Study LinkedTexts display-state/context regression",
+    "verbatim": [
+      "whole production Foundation files listed in productionInputs",
+      "LinkedTexts Request, Hydration, Fragment, request, fragments and hydrate",
+      "candidate Snapshot, currentSnapshot and isCurrent",
+      "original body failure/loading/fragment expressions and sourceIsCurrent closure",
+      "controller key, exact-byte sourceFingerprint, isCurrent and retry"
+    ],
+    "explicitBoundaries": [
+      "SwiftUI View value copied as a MainActor struct; State wrappers represented by one shared reference storage per view identity",
+      "actual SwiftUI.View protocol supplies the original preconcurrency MainActor isolation context; its EmptyView body is unused",
+      "SwiftUI layout and AnnotatedText rendering omitted; original body state predicates and annotation authorization closure are executed",
+      "reader properties and controller publication scheduling are boundary objects; original controller identity predicates execute unchanged",
+      "provider completions are controlled callbacks injected through the original LibraryStudyRepository; no real-provider acceptance"
+    ],
+    "notAccepted": [
+      "SwiftUI/UIKit rendering",
+      "native iOS application",
+      "SDK route",
+      "Study22",
+      "device",
+      "TestFlight"
+    ]
+  },
+  "nativeExecuted": false
+}

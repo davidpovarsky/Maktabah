@@ -1,0 +1,3426 @@
+{
+  "checks" : [
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/retained\/initial empty",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/retained\/original text path",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/retained\/current annotation permitted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/retained\/original long paragraph fragmentation",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/retained\/exact original provider locator and whole document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/retained\/all original UTF16 paragraphs reconstruct document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/retained\/original annotation selection and document offsets",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/retained\/same request recomputation retains text and authorization",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/retained\/recomputation does not reload provider",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-provider\/original controller key changes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/transition-provider\/hide obsolete text before controller publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-provider\/old annotation rejected before controller publication",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-provider\/new original controller identity accepted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/transition-provider\/hide obsolete text after controller publication before hydrate",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/transition-provider\/old annotation remains rejected after publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-provider\/fresh\/original text path",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-provider\/fresh\/current annotation permitted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-provider\/fresh\/original long paragraph fragmentation",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-provider\/fresh\/exact original provider locator and whole document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-provider\/fresh\/all original UTF16 paragraphs reconstruct document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-provider\/fresh\/original annotation selection and document offsets",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/transition-provider\/old annotation remains rejected after fresh result",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-work\/original controller key changes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/transition-work\/hide obsolete text before controller publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-work\/old annotation rejected before controller publication",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-work\/new original controller identity accepted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/transition-work\/hide obsolete text after controller publication before hydrate",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/transition-work\/old annotation remains rejected after publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-work\/fresh\/original text path",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-work\/fresh\/current annotation permitted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-work\/fresh\/original long paragraph fragmentation",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-work\/fresh\/exact original provider locator and whole document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-work\/fresh\/all original UTF16 paragraphs reconstruct document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-work\/fresh\/original annotation selection and document offsets",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/transition-work\/old annotation remains rejected after fresh result",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-unit\/original controller key changes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/transition-unit\/hide obsolete text before controller publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-unit\/old annotation rejected before controller publication",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-unit\/new original controller identity accepted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/transition-unit\/hide obsolete text after controller publication before hydrate",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/transition-unit\/old annotation remains rejected after publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-unit\/fresh\/original text path",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-unit\/fresh\/current annotation permitted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-unit\/fresh\/original long paragraph fragmentation",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-unit\/fresh\/exact original provider locator and whole document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-unit\/fresh\/all original UTF16 paragraphs reconstruct document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-unit\/fresh\/original annotation selection and document offsets",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/transition-unit\/old annotation remains rejected after fresh result",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-edition\/original controller key changes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/transition-edition\/hide obsolete text before controller publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-edition\/old annotation rejected before controller publication",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-edition\/new original controller identity accepted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/transition-edition\/hide obsolete text after controller publication before hydrate",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/transition-edition\/old annotation remains rejected after publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-edition\/fresh\/original text path",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-edition\/fresh\/current annotation permitted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-edition\/fresh\/original long paragraph fragmentation",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-edition\/fresh\/exact original provider locator and whole document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-edition\/fresh\/all original UTF16 paragraphs reconstruct document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-edition\/fresh\/original annotation selection and document offsets",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/transition-edition\/old annotation remains rejected after fresh result",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-translation\/original controller key changes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/transition-translation\/hide obsolete text before controller publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-translation\/old annotation rejected before controller publication",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-translation\/new original controller identity accepted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/transition-translation\/hide obsolete text after controller publication before hydrate",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/transition-translation\/old annotation remains rejected after publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-translation\/fresh\/original text path",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-translation\/fresh\/current annotation permitted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-translation\/fresh\/original long paragraph fragmentation",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-translation\/fresh\/exact original provider locator and whole document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-translation\/fresh\/all original UTF16 paragraphs reconstruct document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-translation\/fresh\/original annotation selection and document offsets",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/transition-translation\/old annotation remains rejected after fresh result",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-both\/original controller key changes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/transition-both\/hide obsolete text before controller publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-both\/old annotation rejected before controller publication",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-both\/new original controller identity accepted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/transition-both\/hide obsolete text after controller publication before hydrate",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/transition-both\/old annotation remains rejected after publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-both\/fresh\/original text path",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-both\/fresh\/current annotation permitted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-both\/fresh\/original long paragraph fragmentation",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-both\/fresh\/exact original provider locator and whole document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-both\/fresh\/all original UTF16 paragraphs reconstruct document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-both\/fresh\/original annotation selection and document offsets",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/transition-both\/old annotation remains rejected after fresh result",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-exact-source-bytes\/canonically equal primary source has distinct bytes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-exact-source-bytes\/original controller key changes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/transition-exact-source-bytes\/hide obsolete text before controller publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-exact-source-bytes\/old annotation rejected before controller publication",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-exact-source-bytes\/new original controller identity accepted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/transition-exact-source-bytes\/hide obsolete text after controller publication before hydrate",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/transition-exact-source-bytes\/old annotation remains rejected after publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-exact-source-bytes\/fresh\/original text path",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-exact-source-bytes\/fresh\/current annotation permitted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-exact-source-bytes\/fresh\/original long paragraph fragmentation",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-exact-source-bytes\/fresh\/exact original provider locator and whole document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-exact-source-bytes\/fresh\/all original UTF16 paragraphs reconstruct document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-exact-source-bytes\/fresh\/original annotation selection and document offsets",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/transition-exact-source-bytes\/old annotation remains rejected after fresh result",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-current-token\/original controller key changes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/transition-current-token\/hide obsolete text before controller publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-current-token\/old annotation rejected before controller publication",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-current-token\/new original controller identity accepted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/transition-current-token\/hide obsolete text after controller publication before hydrate",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/transition-current-token\/old annotation remains rejected after publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-current-token\/fresh\/original text path",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-current-token\/fresh\/current annotation permitted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-current-token\/fresh\/original long paragraph fragmentation",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-current-token\/fresh\/exact original provider locator and whole document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-current-token\/fresh\/all original UTF16 paragraphs reconstruct document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-current-token\/fresh\/original annotation selection and document offsets",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/transition-current-token\/old annotation remains rejected after fresh result",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-published-token\/original controller key changes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/transition-published-token\/hide obsolete text before controller publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-published-token\/old annotation rejected before controller publication",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-published-token\/new original controller identity accepted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/transition-published-token\/hide obsolete text after controller publication before hydrate",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/transition-published-token\/old annotation remains rejected after publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-published-token\/fresh\/original text path",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-published-token\/fresh\/current annotation permitted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-published-token\/fresh\/original long paragraph fragmentation",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-published-token\/fresh\/exact original provider locator and whole document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-published-token\/fresh\/all original UTF16 paragraphs reconstruct document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-published-token\/fresh\/original annotation selection and document offsets",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/transition-published-token\/old annotation remains rejected after fresh result",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-readiness\/original controller key changes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/transition-readiness\/hide obsolete text before controller publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-readiness\/old annotation rejected before controller publication",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-readiness\/new original controller identity accepted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/transition-readiness\/hide obsolete text after controller publication before hydrate",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/transition-readiness\/old annotation remains rejected after publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-error\/original controller key changes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/transition-error\/hide obsolete text before controller publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-error\/old annotation rejected before controller publication",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-error\/new original controller identity accepted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/transition-error\/hide obsolete text after controller publication before hydrate",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/transition-error\/old annotation remains rejected after publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-generation\/original controller key changes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/transition-generation\/hide obsolete text before controller publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-generation\/old annotation rejected before controller publication",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-generation\/new original controller identity accepted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/transition-generation\/hide obsolete text after controller publication before hydrate",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/transition-generation\/old annotation remains rejected after publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-generation\/fresh\/original text path",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-generation\/fresh\/current annotation permitted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-generation\/fresh\/original long paragraph fragmentation",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-generation\/fresh\/exact original provider locator and whole document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-generation\/fresh\/all original UTF16 paragraphs reconstruct document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/transition-generation\/fresh\/original annotation selection and document offsets",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/transition-generation\/old annotation remains rejected after fresh result",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/retry\/retry synchronously hides obsolete loaded text",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/retry\/retry immediately retires old annotation",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/retry\/current failure stays visible without stale text",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/retry\/failed retry cannot authorize old text",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/retry\/old failure hidden before publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/retry\/old failure hidden after publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/retry\/recovered\/original text path",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/retry\/recovered\/current annotation permitted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/retry\/recovered\/original long paragraph fragmentation",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/retry\/recovered\/exact original provider locator and whole document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/retry\/recovered\/all original UTF16 paragraphs reconstruct document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/retry\/recovered\/original annotation selection and document offsets",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/retry\/successful retry cannot resurrect old annotation",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/same-request-new-publication\/exact Request equality is retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/same-request-new-publication\/fresh local publication starts empty",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/same-request-new-publication\/old annotation rejected by new UUID despite identical Request",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/same-request-new-publication\/fresh\/original text path",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/same-request-new-publication\/fresh\/current annotation permitted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/same-request-new-publication\/fresh\/original long paragraph fragmentation",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/same-request-new-publication\/fresh\/exact original provider locator and whole document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/same-request-new-publication\/fresh\/all original UTF16 paragraphs reconstruct document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/same-request-new-publication\/fresh\/original annotation selection and document offsets",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/same-request-new-publication\/old UUID stays unauthorized after fresh completion",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/same-request-new-publication\/overlapping tasks have identical Request",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/same-request-new-publication\/late same-request old task cannot overwrite new UUID",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/same-request-new-publication\/latest annotation remains authorized",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/cancel-retire\/already cancelled task does not clear accepted state",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/cancel-retire\/already cancelled task never invokes provider",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/cancel-retire\/original controller retry retires annotation",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/cancel-retire\/retired model hides text",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/cancel-retire\/retired model cannot republish or start a provider",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/cancel-retire\/failed replacement after retirement leaves old annotation retired",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/cancelled-late\/cancelled native callback cannot overwrite accepted replacement",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/cancelled-late\/actual repository replaces canceled physical request",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/row-isolation\/retry retires only owned row",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/row-isolation\/other row remains visible and annotatable",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/row-isolation\/owned retry reuses original repository cache without global invalidation",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/retained\/initial empty",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/retained\/original text path",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/retained\/current annotation permitted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/retained\/original long paragraph fragmentation",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/retained\/exact original provider locator and whole document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/retained\/all original UTF16 paragraphs reconstruct document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/retained\/original annotation selection and document offsets",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/retained\/same request recomputation retains text and authorization",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/retained\/recomputation does not reload provider",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-provider\/original controller key changes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/transition-provider\/hide obsolete text before controller publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-provider\/old annotation rejected before controller publication",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-provider\/new original controller identity accepted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/transition-provider\/hide obsolete text after controller publication before hydrate",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/transition-provider\/old annotation remains rejected after publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-provider\/fresh\/original text path",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-provider\/fresh\/current annotation permitted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-provider\/fresh\/original long paragraph fragmentation",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-provider\/fresh\/exact original provider locator and whole document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-provider\/fresh\/all original UTF16 paragraphs reconstruct document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-provider\/fresh\/original annotation selection and document offsets",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/transition-provider\/old annotation remains rejected after fresh result",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-work\/original controller key changes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/transition-work\/hide obsolete text before controller publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-work\/old annotation rejected before controller publication",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-work\/new original controller identity accepted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/transition-work\/hide obsolete text after controller publication before hydrate",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/transition-work\/old annotation remains rejected after publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-work\/fresh\/original text path",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-work\/fresh\/current annotation permitted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-work\/fresh\/original long paragraph fragmentation",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-work\/fresh\/exact original provider locator and whole document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-work\/fresh\/all original UTF16 paragraphs reconstruct document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-work\/fresh\/original annotation selection and document offsets",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/transition-work\/old annotation remains rejected after fresh result",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-unit\/original controller key changes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/transition-unit\/hide obsolete text before controller publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-unit\/old annotation rejected before controller publication",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-unit\/new original controller identity accepted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/transition-unit\/hide obsolete text after controller publication before hydrate",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/transition-unit\/old annotation remains rejected after publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-unit\/fresh\/original text path",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-unit\/fresh\/current annotation permitted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-unit\/fresh\/original long paragraph fragmentation",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-unit\/fresh\/exact original provider locator and whole document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-unit\/fresh\/all original UTF16 paragraphs reconstruct document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-unit\/fresh\/original annotation selection and document offsets",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/transition-unit\/old annotation remains rejected after fresh result",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-edition\/original controller key changes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/transition-edition\/hide obsolete text before controller publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-edition\/old annotation rejected before controller publication",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-edition\/new original controller identity accepted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/transition-edition\/hide obsolete text after controller publication before hydrate",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/transition-edition\/old annotation remains rejected after publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-edition\/fresh\/original text path",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-edition\/fresh\/current annotation permitted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-edition\/fresh\/original long paragraph fragmentation",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-edition\/fresh\/exact original provider locator and whole document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-edition\/fresh\/all original UTF16 paragraphs reconstruct document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-edition\/fresh\/original annotation selection and document offsets",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/transition-edition\/old annotation remains rejected after fresh result",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-translation\/original controller key changes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/transition-translation\/hide obsolete text before controller publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-translation\/old annotation rejected before controller publication",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-translation\/new original controller identity accepted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/transition-translation\/hide obsolete text after controller publication before hydrate",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/transition-translation\/old annotation remains rejected after publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-translation\/fresh\/original text path",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-translation\/fresh\/current annotation permitted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-translation\/fresh\/original long paragraph fragmentation",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-translation\/fresh\/exact original provider locator and whole document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-translation\/fresh\/all original UTF16 paragraphs reconstruct document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-translation\/fresh\/original annotation selection and document offsets",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/transition-translation\/old annotation remains rejected after fresh result",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-both\/original controller key changes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/transition-both\/hide obsolete text before controller publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-both\/old annotation rejected before controller publication",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-both\/new original controller identity accepted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/transition-both\/hide obsolete text after controller publication before hydrate",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/transition-both\/old annotation remains rejected after publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-both\/fresh\/original text path",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-both\/fresh\/current annotation permitted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-both\/fresh\/original long paragraph fragmentation",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-both\/fresh\/exact original provider locator and whole document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-both\/fresh\/all original UTF16 paragraphs reconstruct document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-both\/fresh\/original annotation selection and document offsets",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/transition-both\/old annotation remains rejected after fresh result",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-exact-source-bytes\/canonically equal primary source has distinct bytes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-exact-source-bytes\/original controller key changes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/transition-exact-source-bytes\/hide obsolete text before controller publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-exact-source-bytes\/old annotation rejected before controller publication",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-exact-source-bytes\/new original controller identity accepted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/transition-exact-source-bytes\/hide obsolete text after controller publication before hydrate",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/transition-exact-source-bytes\/old annotation remains rejected after publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-exact-source-bytes\/fresh\/original text path",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-exact-source-bytes\/fresh\/current annotation permitted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-exact-source-bytes\/fresh\/original long paragraph fragmentation",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-exact-source-bytes\/fresh\/exact original provider locator and whole document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-exact-source-bytes\/fresh\/all original UTF16 paragraphs reconstruct document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-exact-source-bytes\/fresh\/original annotation selection and document offsets",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/transition-exact-source-bytes\/old annotation remains rejected after fresh result",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-current-token\/original controller key changes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/transition-current-token\/hide obsolete text before controller publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-current-token\/old annotation rejected before controller publication",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-current-token\/new original controller identity accepted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/transition-current-token\/hide obsolete text after controller publication before hydrate",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/transition-current-token\/old annotation remains rejected after publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-current-token\/fresh\/original text path",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-current-token\/fresh\/current annotation permitted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-current-token\/fresh\/original long paragraph fragmentation",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-current-token\/fresh\/exact original provider locator and whole document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-current-token\/fresh\/all original UTF16 paragraphs reconstruct document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-current-token\/fresh\/original annotation selection and document offsets",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/transition-current-token\/old annotation remains rejected after fresh result",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-published-token\/original controller key changes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/transition-published-token\/hide obsolete text before controller publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-published-token\/old annotation rejected before controller publication",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-published-token\/new original controller identity accepted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/transition-published-token\/hide obsolete text after controller publication before hydrate",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/transition-published-token\/old annotation remains rejected after publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-published-token\/fresh\/original text path",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-published-token\/fresh\/current annotation permitted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-published-token\/fresh\/original long paragraph fragmentation",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-published-token\/fresh\/exact original provider locator and whole document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-published-token\/fresh\/all original UTF16 paragraphs reconstruct document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-published-token\/fresh\/original annotation selection and document offsets",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/transition-published-token\/old annotation remains rejected after fresh result",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-readiness\/original controller key changes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/transition-readiness\/hide obsolete text before controller publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-readiness\/old annotation rejected before controller publication",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-readiness\/new original controller identity accepted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/transition-readiness\/hide obsolete text after controller publication before hydrate",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/transition-readiness\/old annotation remains rejected after publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-error\/original controller key changes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/transition-error\/hide obsolete text before controller publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-error\/old annotation rejected before controller publication",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-error\/new original controller identity accepted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/transition-error\/hide obsolete text after controller publication before hydrate",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/transition-error\/old annotation remains rejected after publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-generation\/original controller key changes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/transition-generation\/hide obsolete text before controller publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-generation\/old annotation rejected before controller publication",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-generation\/new original controller identity accepted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/transition-generation\/hide obsolete text after controller publication before hydrate",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/transition-generation\/old annotation remains rejected after publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-generation\/fresh\/original text path",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-generation\/fresh\/current annotation permitted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-generation\/fresh\/original long paragraph fragmentation",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-generation\/fresh\/exact original provider locator and whole document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-generation\/fresh\/all original UTF16 paragraphs reconstruct document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/transition-generation\/fresh\/original annotation selection and document offsets",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/transition-generation\/old annotation remains rejected after fresh result",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/retry\/retry synchronously hides obsolete loaded text",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/retry\/retry immediately retires old annotation",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/retry\/current failure stays visible without stale text",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/retry\/failed retry cannot authorize old text",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/retry\/old failure hidden before publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/retry\/old failure hidden after publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/retry\/recovered\/original text path",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/retry\/recovered\/current annotation permitted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/retry\/recovered\/original long paragraph fragmentation",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/retry\/recovered\/exact original provider locator and whole document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/retry\/recovered\/all original UTF16 paragraphs reconstruct document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/retry\/recovered\/original annotation selection and document offsets",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/retry\/successful retry cannot resurrect old annotation",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/same-request-new-publication\/exact Request equality is retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/same-request-new-publication\/fresh local publication starts empty",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/same-request-new-publication\/old annotation rejected by new UUID despite identical Request",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/same-request-new-publication\/fresh\/original text path",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/same-request-new-publication\/fresh\/current annotation permitted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/same-request-new-publication\/fresh\/original long paragraph fragmentation",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/same-request-new-publication\/fresh\/exact original provider locator and whole document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/same-request-new-publication\/fresh\/all original UTF16 paragraphs reconstruct document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/same-request-new-publication\/fresh\/original annotation selection and document offsets",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/same-request-new-publication\/old UUID stays unauthorized after fresh completion",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/same-request-new-publication\/overlapping tasks have identical Request",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/same-request-new-publication\/late same-request old task cannot overwrite new UUID",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/same-request-new-publication\/latest annotation remains authorized",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/cancel-retire\/already cancelled task does not clear accepted state",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/cancel-retire\/already cancelled task never invokes provider",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/cancel-retire\/original controller retry retires annotation",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/cancel-retire\/retired model hides text",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/cancel-retire\/retired model cannot republish or start a provider",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/cancel-retire\/failed replacement after retirement leaves old annotation retired",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/cancelled-late\/cancelled native callback cannot overwrite accepted replacement",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/cancelled-late\/actual repository replaces canceled physical request",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/row-isolation\/retry retires only owned row",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/row-isolation\/other row remains visible and annotatable",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/row-isolation\/owned retry reuses original repository cache without global invalidation",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/retained\/initial empty",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/retained\/original text path",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/retained\/current annotation permitted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/retained\/original long paragraph fragmentation",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/retained\/exact original provider locator and whole document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/retained\/all original UTF16 paragraphs reconstruct document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/retained\/original annotation selection and document offsets",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/retained\/same request recomputation retains text and authorization",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/retained\/recomputation does not reload provider",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-provider\/original controller key changes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/transition-provider\/hide obsolete text before controller publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-provider\/old annotation rejected before controller publication",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-provider\/new original controller identity accepted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/transition-provider\/hide obsolete text after controller publication before hydrate",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/transition-provider\/old annotation remains rejected after publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-provider\/fresh\/original text path",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-provider\/fresh\/current annotation permitted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-provider\/fresh\/original long paragraph fragmentation",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-provider\/fresh\/exact original provider locator and whole document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-provider\/fresh\/all original UTF16 paragraphs reconstruct document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-provider\/fresh\/original annotation selection and document offsets",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/transition-provider\/old annotation remains rejected after fresh result",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-work\/original controller key changes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/transition-work\/hide obsolete text before controller publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-work\/old annotation rejected before controller publication",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-work\/new original controller identity accepted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/transition-work\/hide obsolete text after controller publication before hydrate",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/transition-work\/old annotation remains rejected after publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-work\/fresh\/original text path",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-work\/fresh\/current annotation permitted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-work\/fresh\/original long paragraph fragmentation",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-work\/fresh\/exact original provider locator and whole document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-work\/fresh\/all original UTF16 paragraphs reconstruct document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-work\/fresh\/original annotation selection and document offsets",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/transition-work\/old annotation remains rejected after fresh result",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-unit\/original controller key changes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/transition-unit\/hide obsolete text before controller publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-unit\/old annotation rejected before controller publication",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-unit\/new original controller identity accepted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/transition-unit\/hide obsolete text after controller publication before hydrate",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/transition-unit\/old annotation remains rejected after publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-unit\/fresh\/original text path",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-unit\/fresh\/current annotation permitted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-unit\/fresh\/original long paragraph fragmentation",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-unit\/fresh\/exact original provider locator and whole document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-unit\/fresh\/all original UTF16 paragraphs reconstruct document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-unit\/fresh\/original annotation selection and document offsets",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/transition-unit\/old annotation remains rejected after fresh result",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-edition\/original controller key changes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/transition-edition\/hide obsolete text before controller publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-edition\/old annotation rejected before controller publication",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-edition\/new original controller identity accepted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/transition-edition\/hide obsolete text after controller publication before hydrate",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/transition-edition\/old annotation remains rejected after publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-edition\/fresh\/original text path",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-edition\/fresh\/current annotation permitted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-edition\/fresh\/original long paragraph fragmentation",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-edition\/fresh\/exact original provider locator and whole document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-edition\/fresh\/all original UTF16 paragraphs reconstruct document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-edition\/fresh\/original annotation selection and document offsets",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/transition-edition\/old annotation remains rejected after fresh result",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-translation\/original controller key changes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/transition-translation\/hide obsolete text before controller publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-translation\/old annotation rejected before controller publication",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-translation\/new original controller identity accepted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/transition-translation\/hide obsolete text after controller publication before hydrate",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/transition-translation\/old annotation remains rejected after publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-translation\/fresh\/original text path",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-translation\/fresh\/current annotation permitted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-translation\/fresh\/original long paragraph fragmentation",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-translation\/fresh\/exact original provider locator and whole document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-translation\/fresh\/all original UTF16 paragraphs reconstruct document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-translation\/fresh\/original annotation selection and document offsets",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/transition-translation\/old annotation remains rejected after fresh result",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-both\/original controller key changes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/transition-both\/hide obsolete text before controller publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-both\/old annotation rejected before controller publication",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-both\/new original controller identity accepted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/transition-both\/hide obsolete text after controller publication before hydrate",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/transition-both\/old annotation remains rejected after publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-both\/fresh\/original text path",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-both\/fresh\/current annotation permitted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-both\/fresh\/original long paragraph fragmentation",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-both\/fresh\/exact original provider locator and whole document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-both\/fresh\/all original UTF16 paragraphs reconstruct document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-both\/fresh\/original annotation selection and document offsets",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/transition-both\/old annotation remains rejected after fresh result",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-exact-source-bytes\/canonically equal primary source has distinct bytes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-exact-source-bytes\/original controller key changes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/transition-exact-source-bytes\/hide obsolete text before controller publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-exact-source-bytes\/old annotation rejected before controller publication",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-exact-source-bytes\/new original controller identity accepted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/transition-exact-source-bytes\/hide obsolete text after controller publication before hydrate",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/transition-exact-source-bytes\/old annotation remains rejected after publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-exact-source-bytes\/fresh\/original text path",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-exact-source-bytes\/fresh\/current annotation permitted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-exact-source-bytes\/fresh\/original long paragraph fragmentation",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-exact-source-bytes\/fresh\/exact original provider locator and whole document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-exact-source-bytes\/fresh\/all original UTF16 paragraphs reconstruct document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-exact-source-bytes\/fresh\/original annotation selection and document offsets",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/transition-exact-source-bytes\/old annotation remains rejected after fresh result",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-current-token\/original controller key changes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/transition-current-token\/hide obsolete text before controller publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-current-token\/old annotation rejected before controller publication",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-current-token\/new original controller identity accepted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/transition-current-token\/hide obsolete text after controller publication before hydrate",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/transition-current-token\/old annotation remains rejected after publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-current-token\/fresh\/original text path",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-current-token\/fresh\/current annotation permitted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-current-token\/fresh\/original long paragraph fragmentation",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-current-token\/fresh\/exact original provider locator and whole document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-current-token\/fresh\/all original UTF16 paragraphs reconstruct document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-current-token\/fresh\/original annotation selection and document offsets",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/transition-current-token\/old annotation remains rejected after fresh result",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-published-token\/original controller key changes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/transition-published-token\/hide obsolete text before controller publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-published-token\/old annotation rejected before controller publication",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-published-token\/new original controller identity accepted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/transition-published-token\/hide obsolete text after controller publication before hydrate",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/transition-published-token\/old annotation remains rejected after publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-published-token\/fresh\/original text path",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-published-token\/fresh\/current annotation permitted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-published-token\/fresh\/original long paragraph fragmentation",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-published-token\/fresh\/exact original provider locator and whole document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-published-token\/fresh\/all original UTF16 paragraphs reconstruct document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-published-token\/fresh\/original annotation selection and document offsets",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/transition-published-token\/old annotation remains rejected after fresh result",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-readiness\/original controller key changes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/transition-readiness\/hide obsolete text before controller publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-readiness\/old annotation rejected before controller publication",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-readiness\/new original controller identity accepted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/transition-readiness\/hide obsolete text after controller publication before hydrate",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/transition-readiness\/old annotation remains rejected after publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-error\/original controller key changes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/transition-error\/hide obsolete text before controller publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-error\/old annotation rejected before controller publication",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-error\/new original controller identity accepted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/transition-error\/hide obsolete text after controller publication before hydrate",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/transition-error\/old annotation remains rejected after publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-generation\/original controller key changes",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/transition-generation\/hide obsolete text before controller publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-generation\/old annotation rejected before controller publication",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-generation\/new original controller identity accepted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/transition-generation\/hide obsolete text after controller publication before hydrate",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/transition-generation\/old annotation remains rejected after publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-generation\/fresh\/original text path",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-generation\/fresh\/current annotation permitted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-generation\/fresh\/original long paragraph fragmentation",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-generation\/fresh\/exact original provider locator and whole document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-generation\/fresh\/all original UTF16 paragraphs reconstruct document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/transition-generation\/fresh\/original annotation selection and document offsets",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/transition-generation\/old annotation remains rejected after fresh result",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/retry\/retry synchronously hides obsolete loaded text",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/retry\/retry immediately retires old annotation",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/retry\/current failure stays visible without stale text",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/retry\/failed retry cannot authorize old text",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/retry\/old failure hidden before publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/retry\/old failure hidden after publication",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/retry\/recovered\/original text path",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/retry\/recovered\/current annotation permitted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/retry\/recovered\/original long paragraph fragmentation",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/retry\/recovered\/exact original provider locator and whole document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/retry\/recovered\/all original UTF16 paragraphs reconstruct document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/retry\/recovered\/original annotation selection and document offsets",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/retry\/successful retry cannot resurrect old annotation",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/same-request-new-publication\/exact Request equality is retained",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/same-request-new-publication\/fresh local publication starts empty",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/same-request-new-publication\/old annotation rejected by new UUID despite identical Request",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/same-request-new-publication\/fresh\/original text path",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/same-request-new-publication\/fresh\/current annotation permitted",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/same-request-new-publication\/fresh\/original long paragraph fragmentation",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/same-request-new-publication\/fresh\/exact original provider locator and whole document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/same-request-new-publication\/fresh\/all original UTF16 paragraphs reconstruct document",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/same-request-new-publication\/fresh\/original annotation selection and document offsets",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/same-request-new-publication\/old UUID stays unauthorized after fresh completion",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/same-request-new-publication\/overlapping tasks have identical Request",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/same-request-new-publication\/late same-request old task cannot overwrite new UUID",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/same-request-new-publication\/latest annotation remains authorized",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/cancel-retire\/already cancelled task does not clear accepted state",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/cancel-retire\/already cancelled task never invokes provider",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/cancel-retire\/original controller retry retires annotation",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/cancel-retire\/retired model hides text",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/cancel-retire\/retired model cannot republish or start a provider",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/cancel-retire\/failed replacement after retirement leaves old annotation retired",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/cancelled-late\/cancelled native callback cannot overwrite accepted replacement",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/cancelled-late\/actual repository replaces canceled physical request",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/row-isolation\/retry retires only owned row",
+      "passed" : false
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/row-isolation\/other row remains visible and annotatable",
+      "passed" : true
+    },
+    {
+      "detail" : "",
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/row-isolation\/owned retry reuses original repository cache without global invalidation",
+      "passed" : true
+    },
+    {
+      "detail" : "pending=0",
+      "expectedBaselineFailure" : false,
+      "name" : "all controlled original-loader callbacks released",
+      "passed" : true
+    }
+  ],
+  "failed" : 177,
+  "loaderCalls" : 111,
+  "nativeUIExecuted" : false,
+  "originalProviderExecuted" : false,
+  "passed" : 391,
+  "pendingProviderCallbacks" : 0,
+  "providers" : [
+    "otzaria",
+    "sefaria",
+    "sefariaEmbedded"
+  ],
+  "schemaVersion" : 1,
+  "scope" : "portable exact-source LinkedTexts state\/context component; explicit reader and provider scheduling boundaries",
+  "total" : 568
+}

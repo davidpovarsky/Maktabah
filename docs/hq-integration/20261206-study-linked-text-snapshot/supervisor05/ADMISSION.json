@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-06T18:15:41.807570+00:00",
+  "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "free_bytes": 25219944448,
+  "required_bytes": 4831838208,
+  "own_incremental_bytes": 536870912,
+  "reclaimable_ram_bytes": 3029221376,
+  "required_reclaimable_ram_bytes": 1073741824,
+  "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     3919.\nPages active:                                 194803.\nPages inactive:                               174636.\nPages speculative:                              6334.\nPages throttled:                                   0.\nPages wired down:                             443982.\nPages purgeable:                                6255.\n\"Translation faults\":                    50158736722.\nPages copy-on-write:                      1397131465.\nPages zero filled:                       21382888960.\nPages reactivated:                        3081741024.\nPages purged:                              172227113.\nFile-backed pages:                            119868.\nAnonymous pages:                              255905.\nPages stored in compressor:                   562415.\nPages occupied by compressor:                 191370.\nDecompressions:                           2815415156.\nCompressions:                             4096489879.\nPageins:                                  2405594697.\nPageouts:                                   10515976.\nSwapins:                                    41718169.\nSwapouts:                                   50592564.\n",
+  "peers": [],
+  "native_before": [
+    "21665  5285 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild",
+    "21823  7587 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+  ],
+  "authorization": "root bounded Mac1 component authorization; core G4 finished with no new compiler; Lorvex physical-device test-without-building runs remain untouched; no simulator/UI activity; exact27.2 whole-file gate is builder-owned",
+  "sourceCommit": "dc8d72b013f2205c5438eaa526620f00f16eb26e"
+}
