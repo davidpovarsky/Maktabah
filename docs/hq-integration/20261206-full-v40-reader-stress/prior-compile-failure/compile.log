@@ -1,0 +1,13 @@
+/Users/m1/builds/Maktabah-fa1d8c51-final01-reader/Tests/HQ/reader/FullSourceReaderStress.swift:319:30: error: instance method 'wait' is unavailable from asynchronous contexts; Await a Task handle instead
+317 |             let preStart = DispatchSemaphore(value: 0)
+318 |             let preCancelled = Task.detached { () throws -> Bool in
+319 |                 _ = preStart.wait(timeout: .now() + 10)
+    |                              `- error: instance method 'wait' is unavailable from asynchronous contexts; Await a Task handle instead
+320 |                 return try shared.reader.readingUnit(bookId: 28, containingLineIndex: 0, mode: .line) != nil
+321 |             }
+
+Dispatch.DispatchSemaphore.wait:2:13: note: 'wait(timeout:)' declared here
+1 | class DispatchSemaphore {
+2 | public func wait(timeout: DispatchTime) -> DispatchTimeoutResult}
+  |             `- note: 'wait(timeout:)' declared here
+3 | 

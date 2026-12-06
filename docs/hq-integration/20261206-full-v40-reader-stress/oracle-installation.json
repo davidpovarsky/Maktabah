@@ -1,0 +1,78 @@
+{
+  "version": "1",
+  "pip_version": "26.2.2",
+  "install": [
+    {
+      "download_info": {
+        "url": "https://files.pythonhosted.org/packages/aa/1c/d920d64b22f8dd028a8b90e2d756e431a5d86194caa78e3819c7bf53b4b3/zstandard-0.25.0-cp312-cp312-macosx_11_0_arm64.whl",
+        "archive_info": {
+          "hashes": {
+            "sha256": "913cbd31a400febff93b564a23e17c3ed2d56c064006f54efec210d586171c00"
+          },
+          "hash": "sha256=913cbd31a400febff93b564a23e17c3ed2d56c064006f54efec210d586171c00"
+        }
+      },
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": true,
+      "metadata": {
+        "metadata_version": "2.4",
+        "name": "zstandard",
+        "version": "0.25.0",
+        "dynamic": [
+          "license-file"
+        ],
+        "summary": "Zstandard bindings for Python",
+        "description": "================\npython-zstandard\n================\n\n| |ci-test| |ci-wheel| |ci-typing| |ci-sdist| |ci-anaconda| |ci-sphinx|\n\nThis project provides Python bindings for interfacing with the\n`Zstandard <http://www.zstd.net>`_ compression library. A C extension\nand CFFI interface are provided.\n\nThe primary goal of the project is to provide a rich interface to the\nunderlying C API through a Pythonic interface while not sacrificing\nperformance. This means exposing most of the features and flexibility\nof the C API while not sacrificing usability or safety that Python provides.\n\nThe canonical home for this project is\nhttps://github.com/indygreg/python-zstandard.\n\nFor usage documentation, see https://python-zstandard.readthedocs.org/.\n\n.. |ci-test| image:: https://github.com/indygreg/python-zstandard/workflows/.github/workflows/test.yml/badge.svg\n     :target: https://github.com/indygreg/python-zstandard/blob/main/.github/workflows/test.yml\n\n.. |ci-wheel| image:: https://github.com/indygreg/python-zstandard/workflows/.github/workflows/wheel.yml/badge.svg\n     :target: https://github.com/indygreg/python-zstandard/blob/main/.github/workflows/wheel.yml\n\n.. |ci-typing| image:: https://github.com/indygreg/python-zstandard/workflows/.github/workflows/typing.yml/badge.svg\n     :target: https://github.com/indygreg/python-zstandard/blob/main/.github/workflows/typing.yml\n\n.. |ci-sdist| image:: https://github.com/indygreg/python-zstandard/workflows/.github/workflows/sdist.yml/badge.svg\n     :target: https://github.com/indygreg/python-zstandard/blob/main/.github/workflows/sdist.yml\n\n.. |ci-anaconda| image:: https://github.com/indygreg/python-zstandard/workflows/.github/workflows/anaconda.yml/badge.svg\n     :target: https://github.com/indygreg/python-zstandard/blob/main/.github/workflows/anaconda.yml\n\n.. |ci-sphinx| image:: https://github.com/indygreg/python-zstandard/workflows/.github/workflows/sphinx.yml/badge.svg\n     :target: https://github.com/indygreg/python-zstandard/blob/main/.github/workflows/sphinx.yml\n",
+        "description_content_type": "text/x-rst",
+        "keywords": [
+          "zstandard",
+          "zstd",
+          "compression"
+        ],
+        "author_email": "Gregory Szorc <gregory.szorc@gmail.com>",
+        "license_expression": "BSD-3-Clause",
+        "license_file": [
+          "LICENSE"
+        ],
+        "classifier": [
+          "Development Status :: 5 - Production/Stable",
+          "Intended Audience :: Developers",
+          "Programming Language :: C",
+          "Programming Language :: Python :: 3.9",
+          "Programming Language :: Python :: 3.10",
+          "Programming Language :: Python :: 3.11",
+          "Programming Language :: Python :: 3.12",
+          "Programming Language :: Python :: 3.13",
+          "Programming Language :: Python :: 3.14",
+          "Programming Language :: Python :: Free Threading :: 1 - Unstable"
+        ],
+        "requires_dist": [
+          "cffi~=1.17; (platform_python_implementation != \"PyPy\" and python_version < \"3.14\") and extra == \"cffi\"",
+          "cffi>=2.0.0b; (platform_python_implementation != \"PyPy\" and python_version >= \"3.14\") and extra == \"cffi\""
+        ],
+        "requires_python": ">=3.9",
+        "project_url": [
+          "Homepage, https://github.com/indygreg/python-zstandard",
+          "Documentation, https://python-zstandard.readthedocs.io/en/latest/"
+        ],
+        "provides_extra": [
+          "cffi"
+        ]
+      }
+    }
+  ],
+  "environment": {
+    "implementation_name": "cpython",
+    "implementation_version": "3.12.16",
+    "os_name": "posix",
+    "platform_machine": "arm64",
+    "platform_release": "27.0.0",
+    "platform_system": "Darwin",
+    "platform_version": "Darwin Kernel Version 27.0.0: Tue Aug 11 21:20:40 PDT 2026; root:xnu-13432.1.9~1/RELEASE_ARM64_T6020",
+    "python_full_version": "3.12.16",
+    "platform_python_implementation": "CPython",
+    "python_version": "3.12",
+    "sys_platform": "darwin"
+  }
+}

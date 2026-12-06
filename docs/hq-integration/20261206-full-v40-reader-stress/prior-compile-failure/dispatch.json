@@ -1,0 +1,25 @@
+{
+  "command": [
+    "/Users/m1/builds/Maktabah-e7abe50a-final01-reader/.venv/bin/python",
+    "/Users/m1/builds/Maktabah-fa1d8c51-final01-reader/tools/hq-full-source-reader.py",
+    "--database",
+    "/Users/m1/validation/otz-final01-corpus-v40-20261203/seforim.db",
+    "--profile",
+    "full-v40",
+    "--zstd-library",
+    "/opt/homebrew/lib/libzstd.dylib",
+    "--source-receipt",
+    "/Users/m1/builds/Maktabah-fa1d8c51-final01-reader/SOURCE-EXPORT.json",
+    "--optimization",
+    "speed",
+    "--compile-timeout",
+    "600",
+    "--log-stages",
+    "--artifacts-dir",
+    "/Users/m1/validation/otz-final01-reader-20261203/full-v40-stress-r1",
+    "--stress-only"
+  ],
+  "source_sha": "fa1d8c5157d8b279e46e148a3481ef3d6638e55c",
+  "free_bytes": 221868474368,
+  "started_epoch": 1796331977.496182
+}
