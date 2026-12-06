@@ -172,6 +172,79 @@ def command(argv, folder, name, env, timeout):
     (folder / (name + ".stderr")).write_bytes(stderr)
     return {"argv": argv, "exitCode": code, "seconds": time.monotonic() - start,
             "stdout": witness(stdout), "stderr": witness(stderr)}
+
+REUSE_RESULT_SHA = "f9117c208c4efb0f90df865fb4719be4eae7dc169cb429b4083f285844c49b1d"
+REUSE_OBSERVATION_SHA = "411a3c05c4dd63f95820c781ad177f866b50e566fd3da270383f01e3a98459ae"
+REUSE_PREPARATION_SHA = "d429a67655ad059fcd4eaa5fb52163a62a5d889103e2e42fa36d71b61ac4a32b"
+def qualified_baseline_reuse(path, packet, prep, toolchain):
+    path = path.resolve(strict=True)
+    old_packet = path.parent / "packet"
+    result_raw = (path / "RESULT.json").read_bytes()
+    observation_raw = (path / "baseline/OBSERVATION.json").read_bytes()
+    old_prep_raw = (old_packet / "PREPARATION.json").read_bytes()
+    require(sha(result_raw) == REUSE_RESULT_SHA and sha(observation_raw) == REUSE_OBSERVATION_SHA
+            and sha(old_prep_raw) == REUSE_PREPARATION_SHA, "Retained native02 identities changed")
+    result, observation, old = json.loads(result_raw), json.loads(observation_raw), json.loads(old_prep_raw)
+    require(result["status"] == "FAIL" and result["preparationSHA256"] == REUSE_PREPARATION_SHA
+            and result["sourceHead"] == "46474e06f683ba1f99b77bf1d350d540ee29581c"
+            and result["variants"]["baseline"]["compile"]["exitCode"] == 0
+            and result["variants"]["baseline"]["run"]["exitCode"] == 1,
+            "Original native02 outcome must remain failed")
+    require(result["toolchain"] == toolchain, "Changed compiler/SDK cannot reuse native02")
+    closed = json.loads((path.parent / "supervisor01/LEASE-CLOSED.json").read_text())
+    require(closed["state"] == "finished" and closed["estimate_incremental_bytes"] == 0
+            and closed["child_pid"] is None, "Retained native02 must be closed")
+    for name, expected in old["packetFiles"].items():
+        require(witness((old_packet / name).read_bytes()) == expected, "Retained input changed " + name)
+    for variant in ["baseline", "candidate"]:
+        for name, expected in old["generated"][variant].items():
+            if name != "Controls.swift":
+                require(prep["generated"][variant][name] == expected, "Non-control source changed " + name)
+    old_fixture = (old_packet / "inputs/source" / FIXTURE).read_text()
+    new_fixture = (packet / "inputs/source" / FIXTURE).read_text()
+    require(old_fixture[:old_fixture.index("    static func ordinary(")] ==
+            new_fixture[:new_fixture.index("    static func ordinary(")], "Shared control setup changed")
+    retained_functions = ["ordinary", "empty", "inFlight", "lateDefault", "sourceChanges", "staleCompletion"]
+    for name in retained_functions:
+        require(member(old_fixture, "    static func " + name + "(") ==
+                member(new_fixture, "    static func " + name + "("), "Retained assertion function changed " + name)
+    old_retry = member(old_fixture, "    static func failedRetry(")
+    new_retry = member(new_fixture, "    static func failedRetry(")
+    assertion_start = '        check(g, "original failure state preserved"'
+    require(old_retry[old_retry.index(assertion_start):] == new_retry[new_retry.index(assertion_start):],
+            "Original retry predicates changed")
+    old_health = between(old_fixture, "            registry = LegacyIdentityRegistry.shared.fixtureDrainAndObservePersistence()",
+                         "        } catch { setupErrors.append")
+    new_health = between(new_fixture, "            registry = LegacyIdentityRegistry.shared.fixtureDrainAndObservePersistence()",
+                         "        } catch { setupErrors.append")
+    require(old_health == new_health, "Original three fixture health predicates changed")
+    checks = observation["checks"]
+    key = lambda c: (c["group"], c["name"])
+    changed = lambda c: c["group"].endswith((".failure-retry", ".cancel-retry"))
+    health = lambda c: c["group"] in ("registry", "provider")
+    retained = [c for c in checks if not changed(c) and not health(c)]
+    refresh = [c for c in checks if changed(c) or health(c)]
+    unexpected = {key(c) for c in checks if not c["passed"] and not c["expectedBaselineFailure"]}
+    exact_setup_failures = {(backend + suffix, "original failure state preserved")
+                            for backend in ["otzaria", "sefaria", "sefariaEmbedded"]
+                            for suffix in [".failure-retry", ".cancel-retry"]}
+    require(len(checks) == 219 and len(retained) == 198 and len(refresh) == 21
+            and len({key(c) for c in checks}) == 219 and unexpected == exact_setup_failures,
+            "Original assertion ID accounting differs")
+    require(not observation["setupErrors"] and observation["pendingStructures"] == observation["pendingNavigation"] == 0,
+            "Original provider/SQLite boundary was incomplete")
+    require(all(c["passed"] != c["expectedBaselineFailure"] for c in retained)
+            and sum(c["expectedBaselineFailure"] for c in retained) == 96,
+            "Retained original assertions are not qualified")
+    return {"checks": checks, "retained": retained, "refreshIDs": {key(c) for c in refresh},
+            "receipt": {"originalResultSHA256": REUSE_RESULT_SHA, "originalObservationSHA256": REUSE_OBSERVATION_SHA,
+                        "originalPreparationSHA256": REUSE_PREPARATION_SHA, "originalStatus": "FAIL",
+                        "reusedAssertionIDs": [list(key(c)) for c in retained],
+                        "rerunOriginalAssertionIDs": [list(key(c)) for c in refresh],
+                        "counts": {"reused": 198, "changedSetup": 18, "sameHealthIDs": 3, "combined": 219},
+                        "retainedFunctions": {n: witness(member(old_fixture, "    static func " + n + "(").encode())
+                                              for n in retained_functions}}}
+
 def execute(args):
     packet, out = args.packet.resolve(), args.output.resolve()
     require(not out.exists(), "Native evidence must be a new attempt")
@@ -192,6 +265,10 @@ def execute(args):
                             "SDKROOT": env["SDKROOT"], "DEVELOPER_DIR": env.get("DEVELOPER_DIR")}}
     try:
         names = flags = None
+        reuse = qualified_baseline_reuse(args.reuse_baseline, packet, prep, result["toolchain"]) if args.reuse_baseline else None
+        if reuse:
+            result["baselineReuse"] = reuse["receipt"]
+            write_json(out / "REUSED-BASELINE.json", reuse["receipt"])
         for variant in ["baseline", "candidate"]:
             folder = out / variant; folder.mkdir()
             executable = folder / "toc-navigation-controls"
@@ -207,24 +284,38 @@ def execute(args):
             suite = "org.otzaria.component.toc.continuity." + uuid.uuid4().hex
             run_env = dict(env, OTZ_TOC_CONTINUITY_SUITE=suite)
             observation = folder / "OBSERVATION.json"
-            item["run"] = command([str(executable), str(observation), str(fixture / "identity.sqlite")],
-                                   folder, "runtime", run_env, 70)
+            runtime_argv = [str(executable), str(observation), str(fixture / "identity.sqlite")]
+            if variant == "baseline" and reuse: runtime_argv.append("--retry-only")
+            item["run"] = command(runtime_argv, folder, "runtime", run_env, 70)
             item["registrySuite"] = suite
             require(observation.is_file(), "Original controls did not retain observation")
             report_raw = observation.read_bytes(); report = json.loads(report_raw)
             checks = report["checks"]
             item["observation"] = witness(report_raw)
+            executed_count = len(checks)
+            item["executedChecks"] = {"total": len(checks), "passed": sum(c["passed"] for c in checks),
+                                      "failed": sum(not c["passed"] for c in checks)}
+            if variant == "baseline" and reuse:
+                key = lambda c: (c["group"], c["name"])
+                fresh = {key(c): c for c in checks}
+                require(len(checks) == len(fresh) == 21 and set(fresh) == reuse["refreshIDs"]
+                        and all(c["passed"] and not c["expectedBaselineFailure"] for c in checks)
+                        and item["run"]["exitCode"] == 0, "Changed setup and original health controls failed")
+                checks = [fresh.get(key(c), c) for c in reuse["checks"]]
+                write_json(folder / "COMBINED-BASELINE.json", {"checks": checks, "executed": 21, "reused": 198,
+                           "originalResultSHA256": REUSE_RESULT_SHA, "freshObservationSHA256": sha(report_raw)})
             item["checks"] = {"total": len(checks), "passed": sum(c["passed"] for c in checks),
-                              "failed": sum(not c["passed"] for c in checks)}
+                              "failed": sum(not c["passed"] for c in checks), "executed": executed_count,
+                              "reused": len(checks) - executed_count}
             require(not report["setupErrors"] and report["pendingStructures"] == report["pendingNavigation"] == 0,
                     "Native setup or pending original request failure: " + repr(report["setupErrors"]))
             current_names = [(c["group"], c["name"]) for c in checks]
             current_flags = [c["expectedBaselineFailure"] for c in checks]
-            require(len(current_names) == len(set(current_names)) and len(current_names) >= 200, "Incomplete original controls")
+            require(len(current_names) == len(set(current_names)) and len(current_names) == 219, "Incomplete original controls")
             failed = {current_names[i] for i, c in enumerate(checks) if not c["passed"]}
             expected = {current_names[i] for i, c in enumerate(checks) if c["expectedBaselineFailure"]}
             if variant == "baseline":
-                require(item["run"]["exitCode"] == 1 and expected and failed == expected,
+                require(item["run"]["exitCode"] == (0 if reuse else 1) and expected and failed == expected,
                         "Original baseline differs from preregistered oracle: " + repr({"unexpected": sorted(failed - expected), "missing": sorted(expected - failed)}))
                 names, flags = current_names, current_flags
                 result["expectedBaselineFailures"] = sorted(expected)
@@ -262,7 +353,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
     p = sub.add_parser("prepare"); p.add_argument("--repo", type=Path, required=True); p.add_argument("--output", type=Path, required=True)
-    e = sub.add_parser("execute"); e.add_argument("--packet", type=Path, required=True); e.add_argument("--output", type=Path, required=True); e.add_argument("--preparation-sha256", required=True)
+    e = sub.add_parser("execute"); e.add_argument("--packet", type=Path, required=True); e.add_argument("--output", type=Path, required=True); e.add_argument("--preparation-sha256", required=True); e.add_argument("--reuse-baseline", type=Path)
     args = parser.parse_args()
     if args.action == "prepare": prepare(args); return 0
     return execute(args)

@@ -238,9 +238,11 @@ import SQLite3
         let g = id.rawValue + (cancel ? ".cancel-retry" : ".failure-retry")
         let reader = fresh(id)
         let key = BackendCoordinator.key(locator(id, 1))
-        backend.failNext[key] = cancel ? .cancellation : .offline
         reader.loadInitialContent()
         try await loaded(reader)
+        backend.failNext[key] = cancel ? .cancellation : .offline
+        reader.loadTOC(book: reader.currentBook!)
+        try await wait("Original explicit failed TOC load finishes") { !reader.tocViewModel.isLoading }
         check(g, "original failure state preserved", cancel ? reader.tocViewModel.loadingStatus == .loading : reader.tocViewModel.loadingStatus == .failed(.unavailableOffline))
         let before = backend.structuresCount(key)
         reader.loadBackendContent(locator(id, 2)); try await loaded(reader)
@@ -275,16 +277,21 @@ import SQLite3
                   !FileManager.default.fileExists(atPath: database.path) else { throw SetupError.failed("Fresh owned registry required") }
             try LegacyIdentityRegistry.shared.activateSharedStorage(at: database, mayMigrate: true)
             for id in BackendID.allCases {
-                try await ordinary(id)
-                try await empty(id)
-                try await inFlight(id)
-                try await lateDefault(id, empty: false, initial: false)
-                try await lateDefault(id, empty: true, initial: false)
-                try await lateDefault(id, empty: false, initial: true)
-                try await sourceChanges(id)
-                try await failedRetry(id, cancel: false)
-                try await failedRetry(id, cancel: true)
-                try await staleCompletion(id)
+                if CommandLine.arguments.contains("--retry-only") {
+                    try await failedRetry(id, cancel: false)
+                    try await failedRetry(id, cancel: true)
+                } else {
+                    try await ordinary(id)
+                    try await empty(id)
+                    try await inFlight(id)
+                    try await lateDefault(id, empty: false, initial: false)
+                    try await lateDefault(id, empty: true, initial: false)
+                    try await lateDefault(id, empty: false, initial: true)
+                    try await sourceChanges(id)
+                    try await failedRetry(id, cancel: false)
+                    try await failedRetry(id, cancel: true)
+                    try await staleCompletion(id)
+                }
             }
             registry = LegacyIdentityRegistry.shared.fixtureDrainAndObservePersistence()
             check("registry", "original shared SQLite storage is active and quiescent", registry?.sharedStorageActive == true && registry?.isQuiescent == true)
