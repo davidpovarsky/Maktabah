@@ -1,0 +1,50 @@
+[
+  {
+    "bytes": 5043,
+    "path": "coordinate-original-compiler-capacity.py",
+    "sha256": "efff19307e900c75dc9a2ebf8a9e841809fcd3c43fb5474c3ead93bd4783b2db",
+    "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-e4c21e0a-05/coordinate-original-compiler-capacity.py"
+  },
+  {
+    "bytes": 323,
+    "path": "COMPILER-COORDINATOR-START.json",
+    "sha256": "e003cc193ac91a07ac2a65c2227bd3152fd1d3a4fb480444d2d3d77f848b3097",
+    "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-e4c21e0a-05/COMPILER-COORDINATOR-START.json"
+  },
+  {
+    "bytes": 1210,
+    "path": "COMPILER-COORDINATOR-OBSERVATION.json",
+    "sha256": "86aa4095f1826f13a7f725909e4615e033acbef2b7e261612dec113a6fcab09a",
+    "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-e4c21e0a-05/COMPILER-COORDINATOR-OBSERVATION.json"
+  },
+  {
+    "bytes": 1529,
+    "path": "COMPILER-COORDINATOR-RESULT.json",
+    "sha256": "06393534d08e8826ff9ac537af98ee39cceee792821271cc05adf280b549a01e",
+    "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-e4c21e0a-05/COMPILER-COORDINATOR-RESULT.json"
+  },
+  {
+    "bytes": 246,
+    "path": "compiler-coordinator.stdout.log",
+    "sha256": "9241bd48d6bede9c1d8868cc36444ddd180399808359c71dd221c704dc0a1387",
+    "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-e4c21e0a-05/compiler-coordinator.stdout.log"
+  },
+  {
+    "bytes": 677,
+    "path": "0001.json",
+    "sha256": "434869e1e4d7967cf638cbcb06d0b1fb3595ffc7519f58b1e980f377e4668191",
+    "source": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/hq-debug-app-e4c21e0a-05-capacity/0001.json"
+  },
+  {
+    "bytes": 552,
+    "path": "0002.json",
+    "sha256": "babbf5e56f05ff4c15e99847c2533fc77fcf14c57890e3cef236550092dafc98",
+    "source": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/hq-debug-app-e4c21e0a-05-capacity/0002.json"
+  },
+  {
+    "bytes": 1294,
+    "path": "compiler-capacity-observations.jsonl",
+    "sha256": "d130e300abae17068366c7ebd5c9dde0dcb9685fd2ab2588234f3426260dc9aa",
+    "source": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/hq-stage2/compiler-capacity-observations.jsonl"
+  }
+]

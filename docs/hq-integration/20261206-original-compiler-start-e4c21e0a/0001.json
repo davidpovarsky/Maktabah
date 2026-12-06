@@ -1,0 +1,16 @@
+{
+  "checkout_sha": "04ec272b5d80e7edd294b232560a0532311feaaf",
+  "compiler_remaining_bytes": 10737418240,
+  "margin_bytes": 4294967296,
+  "other_phases": [
+    {
+      "evidence": "Live original mac-storage lease 76f587474f26f135179853cc",
+      "phase": "iOS-Connection-QA",
+      "remaining_bytes": 2147483648
+    }
+  ],
+  "phase_authorized": false,
+  "reason": "Initial preparation only. The original compiler gate remains held until root rechecks actual preparation, free bytes and peer leases. Compiler forecast retains original measured8.05GB SDK outputs plus additional app/UI/native module headroom.",
+  "revision": 1,
+  "schema": "otzaria.compiler-capacity-plan/1"
+}

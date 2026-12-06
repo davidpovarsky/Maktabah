@@ -1,0 +1,31 @@
+{
+  "acceptance_gates_changed": false,
+  "actual_free_bytes": 16082657280,
+  "compiler_remaining_bytes": 10737418240,
+  "foreign_leases": [],
+  "hq_pid": 27370,
+  "margin_bytes": 4294967296,
+  "observed_at": "2026-12-06T16:32:27.558890+00:00",
+  "observer_pid": 41960,
+  "original_capacity_observation": {
+    "checkout_sha": "04ec272b5d80e7edd294b232560a0532311feaaf",
+    "compiler_or_ui_credit": false,
+    "elapsed_seconds": 0.0,
+    "free_bytes": 15813570560,
+    "observed_at": "2026-12-06T16:32:19.558017+00:00",
+    "phase_authorized": false,
+    "plan": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/hq-debug-app-e4c21e0a-05-capacity/0001.json",
+    "plan_sha256": "434869e1e4d7967cf638cbcb06d0b1fb3595ffc7519f58b1e980f377e4668191",
+    "recorded_plan_hashes": {
+      "0001.json": "434869e1e4d7967cf638cbcb06d0b1fb3595ffc7519f58b1e980f377e4668191"
+    },
+    "required_bytes": 17179869184,
+    "status": "PHASE_ADMISSION_WAIT"
+  },
+  "owner": "/root/build_release",
+  "required_bytes": 15032385536,
+  "source": "04ec272b5d80e7edd294b232560a0532311feaaf",
+  "started": "2026-12-06T16:30:57.385731+00:00",
+  "state": "ACTUAL_CAPACITY_READY",
+  "supervisor_pid": 27367
+}

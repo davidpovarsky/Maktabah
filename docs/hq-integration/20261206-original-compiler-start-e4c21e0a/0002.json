@@ -1,0 +1,10 @@
+{
+  "checkout_sha": "04ec272b5d80e7edd294b232560a0532311feaaf",
+  "compiler_remaining_bytes": 10737418240,
+  "margin_bytes": 4294967296,
+  "other_phases": [],
+  "phase_authorized": true,
+  "reason": "Original input preparation reached its unchanged compiler wait. Same-source owner27367/HQ27370 is live; fresh actual capacity includes unchanged10GiB compiler forecast,4GiB OS margin,and every observed live peer forecast. Original compiler performs its own fresh actual-byte recheck.",
+  "revision": 2,
+  "schema": "otzaria.compiler-capacity-plan/1"
+}
