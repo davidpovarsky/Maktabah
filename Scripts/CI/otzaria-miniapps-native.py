@@ -171,7 +171,13 @@ def miniapps_source_admission(config, inputs):
         api = runpy.run_path(str(ROOT / "Scripts/CI/runtime27_hanlin_source.py"))
         require(json.loads(api["committed_bytes"](ROOT, selected)) == config,
                 "Application MiniApps producer profile changed after selection")
-        proof = api["verify_application_source"](ROOT, inputs)
+        prepared = None
+        build_path = ROOT / "build/hq-stage2/result.json"
+        if build_path.is_file() and "prepared_native_host_source" in json.loads(build_path.read_bytes()):
+            prepared_api = runpy.run_path(str(ROOT / "Scripts/CI/prepared_native_host_source.py"))
+            prepared = prepared_api["successful_build_report"](ROOT)
+        proof = api["verify_application_source"](ROOT, inputs,
+            **({"prepared_report": prepared} if prepared is not None else {}))
         require(api["proof_pin"](proof) == consumer,
                 "Original application proof differs from the MiniApps consumer pin")
         return proof

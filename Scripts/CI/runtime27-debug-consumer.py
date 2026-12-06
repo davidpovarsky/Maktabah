@@ -1232,7 +1232,8 @@ def preflight_imported_original_sources(root, origin, evidence):
                 consumer = module(root, "runtime27_hanlin_source.py")
                 require(consumer["APPLICATION_IMPLEMENTATIONS"] == implementation_names[2:],
                         "Original application verifier implementation closure differs")
-                actual = consumer["verify_application_source"](root, config)
+                actual = consumer["verify_application_source"](root, config,
+                    **({"prepared_report": build} if "prepared_native_host_source" in build else {}))
                 require(consumer["proof_pin"](actual) == config["hanlin_gitlink"],
                         "Original application proof differs from the committed pin")
                 actual_hanlin = actual["hanlin_sdk_source"]

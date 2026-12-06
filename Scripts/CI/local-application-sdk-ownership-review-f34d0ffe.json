@@ -1,12 +1,12 @@
 {
   "admission": {
     "bytes": 7159364,
-    "canonical_sha256": "cce07c1b95d866975c1f220df60fe3baa8c2e674637401cc22cc07467c8a8cc0",
+    "canonical_sha256": "f511bb6ec9100ac5dd0d8a2e85bf4b1670800be2ede66d3afbcb9e09cede19e9",
     "path": "Scripts/CI/original-editor-application50b-debug03.inputs.json",
-    "sha256": "b25bec49e5c45480c112aa6f7a3afdb153b09d09e6f6936f3aef45b2fd670c68"
+    "sha256": "7faf1e90de35290158024edd351b035220e0d49ada4bc2e4635f0b2b41e2ee3a"
   },
   "app_acceptance": false,
-  "application_consumer_helper_sha256": "5f3d98e93ed3378d733cffa0c823c57cf029be8ae3e9a9ed18927e7eb3a9e242",
+  "application_consumer_helper_sha256": "53fee0356c53db9798abec4a641e5dca56b00f41f3a90337618f6e39137d014f",
   "configuration": {
     "archive_sha256": "2aa4fc08a95fe10522dd743b285566f6f647fb06884728d486d9175106069be0",
     "configuration": "Debug",
@@ -100,6 +100,6 @@
   "scope": "EXACT_LOCAL_DEBUG_APPLICATION_COHORT_ONLY_NO_APP_ACCEPTANCE",
   "source_contract": {
     "path": "Scripts/CI/original-editor-hanlin-application-source.inputs.json",
-    "sha256": "fe37968dd0620e240b4e730db67002a77f7d75daf41254c17597d125495e037e"
+    "sha256": "0f49a6ca35353f4cbcafb2a301aa5266e917c0ae93b4dd2efbadf65c7f544389"
   }
 }

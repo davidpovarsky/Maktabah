@@ -1288,6 +1288,9 @@ def main():
         verify_actual_sources(report)
         verify_selected_zayit_files(report)
         authorize_pinned_equatable_macro(report)
+        if config.get("hanlin_source_mode") == "application-v1" and (args.original_editor_admission or args.original_editor_routes):
+            prepared_host = runpy.run_path(str(ROOT / "Scripts/CI/prepared_native_host_source.py"))
+            report[prepared_host["FIELD"]] = prepared_host["capture"](ROOT, config, report, OUT.relative_to(ROOT).as_posix())
         original_editor = None
         if args.original_editor_routes:
             route_module = runpy.run_path(str(ROOT / "Scripts/CI/original_editor_sdk_routes.py"))

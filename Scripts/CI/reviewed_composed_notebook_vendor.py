@@ -471,6 +471,16 @@ def application_host_status(root, gate):
     raw = gate["git"](root, "status", "--porcelain=v1", "-z",
                       "--untracked-files=all", "--ignore-submodules=none")
     generated = verify_generated_react_inputs(root, gate)
+    prepared = gate.get("prepared_native_host_source")
+    if prepared is not None:
+        require(type(prepared) is tuple and len(prepared) == 2,
+                "Prepared native source requires its explicit configuration/report")
+        name = "Scripts/CI/prepared_native_host_source.py"
+        prepared_raw = gate["committed_bytes"](root, name)
+        module = runpy.run_path(str(root / name))
+        generated.update(row.encode() for row in module["verify"](root, prepared[0], prepared[1]))
+        require(gate["committed_bytes"](root, name) == prepared_raw,
+                "Prepared native source verifier changed during admission")
     require(not raw or raw.endswith(b"\0"), "Malformed original host status")
     rows = raw.split(b"\0")[:-1] if raw else []
     require(len(rows) == len(set(rows))

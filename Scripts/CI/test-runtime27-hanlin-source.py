@@ -51,12 +51,12 @@ class HanlinConsumerRoutingControls(unittest.TestCase):
 
     @contextlib.contextmanager
     def application(self, selection="source-v1", *, graph_protocol=False,
-                    marker_drift=False, after_observation=None):
+                    marker_drift=False, after_observation=None, pending_graph=False):
         """Real Git/reader/marker boundaries; upstream admission is a double."""
         f = self.original_case(hq_fixtures.HQApplicationProfile)
         try:
             with f.reviewed_routing_fixture(selection, graph_protocol=graph_protocol,
-                                             marker_drift=marker_drift) as values:
+                                             marker_drift=marker_drift, pending_graph=pending_graph) as values:
                 proof, inspection, legacy, graph = values
                 for path in adapter.APPLICATION_IMPLEMENTATIONS:
                     f.write(path, (HERE / Path(path).name).read_bytes())
@@ -168,7 +168,7 @@ class HanlinConsumerRoutingControls(unittest.TestCase):
                                                     check=True, application_contract=selection)
 
     def test_original_pending_graph_refuses_before_installed_check(self):
-        with self.application("package-graph-v1") as (f, _, inspection, legacy, graph), \
+        with self.application("package-graph-v1", pending_graph=True) as (f, _, inspection, legacy, graph), \
                 mock.patch.dict(gate["candidate_dependency_requirements"].__globals__, ROOT=f.root):
             with self.assertRaisesRegex(ValueError, "contract is unbound"):
                 gate["candidate_dependency_requirements"]()
