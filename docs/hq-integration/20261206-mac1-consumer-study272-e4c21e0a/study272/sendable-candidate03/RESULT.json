@@ -1,0 +1,21 @@
+{
+  "app_acceptance": false,
+  "baseline_receipt_sha256": "220874fc4309874b342edde1db2ce6a8ba653a18c16be6242e7411bdc4235660",
+  "baseline_replayed": false,
+  "boundary_sha256": "5bd34c9413efbb37538a4651940fb94899607f3ac3baa359729a645762a83acf",
+  "exit_code": 0,
+  "finished": "2026-12-06T18:15:40.228764+00:00",
+  "native_ui_acceptance": false,
+  "runtime_executed": false,
+  "sdk": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk",
+  "seconds": 4.634209749987349,
+  "source_commit": "8e4b660cdf7af4ed3b4b0bcd03e83244f974f2d6",
+  "source_sha256": "59d43b9076f764793f52b31223bc116a9e455bfb1f887cf9b9975a8f60549938",
+  "status": "CANDIDATE_WHOLE_FILE_COMPILES",
+  "stderr": "clang: warning: using sysroot for 'macOS 27.0' but targeting 'arm64-apple-ios27.0.0-simulator' [-Wincompatible-sysroot]\n",
+  "stderr_sha256": "2ee56c18850e1a073477efac3672630521915c2f40bd06ccc9b8e16a4a0de869",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0",
+  "target": "arm64-apple-ios27.0-simulator",
+  "xcode": "Xcode 27.2\nBuild version 27B52"
+}

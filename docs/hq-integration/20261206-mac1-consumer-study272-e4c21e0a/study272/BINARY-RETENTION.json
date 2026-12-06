@@ -1,0 +1,38 @@
+[
+  {
+    "compressed_bytes": 486434,
+    "compressed_sha256": "4a8f811514a0641d408541adb696be32e2a84cfe33943fe1ad5261a237044511",
+    "full_byte_readback": true,
+    "original_bytes": 1861128,
+    "original_mode": 493,
+    "original_mtime_ns": 1796580940191711395,
+    "original_retained": true,
+    "original_sha256": "d5708fbb4e894134f17f84493f2754642db93c3ff33de682c428c785b4012b6c",
+    "path": "study272/sendable-candidate03/libOriginalStudyView.dylib.gz",
+    "source": "/Users/m1/builds/otz-study-xcode272-e4c21e0a/sendable-candidate03/libOriginalStudyView.dylib"
+  },
+  {
+    "compressed_bytes": 491369,
+    "compressed_sha256": "31bddd7257fe35725aca56ada0af917e16bedb00e3bf5ba7a44a4c4db2299a7b",
+    "full_byte_readback": true,
+    "original_bytes": 1867400,
+    "original_mode": 493,
+    "original_mtime_ns": 1796581902486643748,
+    "original_retained": true,
+    "original_sha256": "371f77f58526bff7a08b4e27330c143619639fbdffd2e1278f2aa3ec6b2af1e3",
+    "path": "study272/sdkroot-candidates05/snapshot/libOriginalStudyView.dylib.gz",
+    "source": "/Users/m1/builds/otz-study-xcode272-e4c21e0a/sdkroot-candidates05/snapshot/libOriginalStudyView.dylib"
+  },
+  {
+    "compressed_bytes": 486428,
+    "compressed_sha256": "ffdb7261867d42fc22a75bfd92d03ea277a68974f2e91630256775d52da34b9a",
+    "full_byte_readback": true,
+    "original_bytes": 1861128,
+    "original_mode": 493,
+    "original_mtime_ns": 1796581897211651883,
+    "original_retained": true,
+    "original_sha256": "560531e8af42869c9fbffccb5e8ef48e8c04cbfdccb840c53f0611ebc1793c5d",
+    "path": "study272/sdkroot-candidates05/sendable/libOriginalStudyView.dylib.gz",
+    "source": "/Users/m1/builds/otz-study-xcode272-e4c21e0a/sdkroot-candidates05/sendable/libOriginalStudyView.dylib"
+  }
+]
