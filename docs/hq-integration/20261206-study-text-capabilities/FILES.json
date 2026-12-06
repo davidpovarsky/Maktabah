@@ -1,0 +1,44 @@
+{
+  "PREPARATION.json": {
+    "bytes": 8880,
+    "sha256": "73ce42e9deafd2b66c6c7dfdb760d4d00ac50fd32e2fef5fb5e28787724bc8f1"
+  },
+  "PREPARATION.md": {
+    "bytes": 8866,
+    "sha256": "a9d04e61a731d645f91a8acd66d0fd078ebf02eec4325b95ef877a0a2a0e4fc6"
+  },
+  "PRODUCT.diff": {
+    "bytes": 8563,
+    "sha256": "c24a1916fea39c7bae6dc14ead8dd8a8e47a70fbe46388b539f9af2b32ae8004"
+  },
+  "complete-target-inputs.json.gz": {
+    "bytes": 180895,
+    "sha256": "96dcf7dd60723a791d4fbda6d3a846ce169471141b8c0f1458c9dfe9e81eabe8",
+    "original_bytes": 1426709,
+    "original_sha256": "fda09c517dc14bf2fb0f74538cce1d021dc4298312b717b7c6216ac54ce8da6e"
+  },
+  "source-preparation/ADMISSION.json": {
+    "bytes": 192,
+    "sha256": "2349d83166b50fb416a6a66f1070379ff7b0b787d681b0f931251ee03f009487"
+  },
+  "source-preparation/LEASE-CLOSED.json": {
+    "bytes": 845,
+    "sha256": "f17dcb2515923bfdd9704b53ff6899cf94e36d6e8506837352bb9709fcd6871a"
+  },
+  "source-preparation/RESULT.json": {
+    "bytes": 858,
+    "sha256": "e132ad3a265ed62efb6da9ce0ffa262a05d1a116d1252ac20602ddf36cacc5b5"
+  },
+  "source-preparation/stderr.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "source-preparation/stdout.log": {
+    "bytes": 269,
+    "sha256": "c1974e3f178f649bae4c06a7fe0d8ed27168e497bfa878cf78201f5fb56fe2de"
+  },
+  "source-preparation/supervisor.py": {
+    "bytes": 3133,
+    "sha256": "33f754f118c2060ed017836adf58ba98787f55b6679188cb687d840f360b0f80"
+  }
+}

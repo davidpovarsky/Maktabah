@@ -1,0 +1,21 @@
+{
+  "workspace": "/Users/m1/builds/otz-reader-study-v40-e4c21e0a",
+  "workspace_lock_key": "7e7c5ce058a8a533a004ca69.workspace.lock",
+  "project": "Maktabah / Otzaria",
+  "profile": "study-capabilities-native01",
+  "job_key": "fca56b0fb0b8cf6535fe8f62",
+  "package_key": "384d69c3783a8200f73dbe5c",
+  "derived": "/Users/m1/caches/managed/derived/fca56b0fb0b8cf6535fe8f62",
+  "sources": "/Users/m1/caches/managed/sources/fca56b0fb0b8cf6535fe8f62",
+  "packages": "/Users/m1/caches/managed/packages/384d69c3783a8200f73dbe5c",
+  "state": "finished",
+  "pid": 67770,
+  "child_pid": null,
+  "started": "2026-12-06T17:00:06.140304+00:00",
+  "estimate_incremental_bytes": 0,
+  "before_bytes": 7520899072,
+  "command_kind": "focused-swift-regression",
+  "exit_code": 0,
+  "finished": "2026-12-06T17:01:11.311313+00:00",
+  "after_bytes": 7474798592
+}

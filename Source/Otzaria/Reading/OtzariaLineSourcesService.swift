@@ -1,4 +1,5 @@
 import Foundation
+import SQLite3
 import TorahInspectorCore
 
 /// A relationship occurrence retains the precise side and source row that
@@ -8,6 +9,167 @@ struct OtzariaAnchoredLinkedSource: Sendable {
     let linkedLineIndices: [Int]
     let currentBookIsBaseBook: Bool
     let source: OtzariaLinkedSource
+}
+
+/// A capability snapshot belongs to one live SQLite connection with read-only main.
+/// Values retain no database handle/lease and no mutable ZSTD decoder. Version
+/// reads and reconstruction stay outside this short metadata-cache lock.
+private final class OtzariaStudyTextCapabilitiesCache: @unchecked Sendable {
+    static let shared = OtzariaStudyTextCapabilitiesCache()
+
+    private struct Cookie: Equatable {
+        let schemaVersion: Int
+        let dataVersion: Int
+        let temporarySchemaVersion: Int
+        let connectionChanges: Int64
+    }
+    private final class Entry {
+        weak var database: SQLiteDatabase?
+        let connection: OpaquePointer
+        let cookie: Cookie
+        var value: OtzariaDatabaseCapabilities?
+        var cost = 0
+
+        init(database: SQLiteDatabase, cookie: Cookie) {
+            self.database = database
+            connection = database.dbPointer
+            self.cookie = cookie
+        }
+
+        func matches(_ database: SQLiteDatabase, cookie: Cookie) -> Bool {
+            self.database === database && connection == database.dbPointer && self.cookie == cookie
+        }
+    }
+
+    private let lock = NSLock()
+    private var entries: [ObjectIdentifier: Entry] = [:]
+    private var order: [ObjectIdentifier] = []
+    private var totalCost = 0
+    private let maximumEntries = 4
+    private let maximumCost = 1_024 * 1_024
+
+    func value(for database: SQLiteDatabase) throws -> OtzariaDatabaseCapabilities {
+        try Task.checkCancellation()
+        // Mutable connection owners keep their existing uncached behavior.
+        guard sqlite3_db_readonly(database.dbPointer, "main") == 1 else {
+            return try OtzariaDatabaseCapabilities(database: database)
+        }
+        let key = ObjectIdentifier(database)
+        for _ in 0..<2 {
+            try Task.checkCancellation()
+            let before = try cookie(in: database)
+            let (entry, cached) = lock.withLock {
+                for expired in Array(entries.keys) where entries[expired]?.database == nil {
+                    remove(expired)
+                }
+                let entry: Entry
+                if let existing = entries[key], existing.matches(database, cookie: before) {
+                    entry = existing
+                } else {
+                    remove(key)
+                    entry = Entry(database: database, cookie: before)
+                    entries[key] = entry
+                }
+                order.removeAll { $0 == key }
+                order.append(key)
+                trim()
+                return (entry, entry.value)
+            }
+            do {
+                try Task.checkCancellation()
+                if let cached {
+                    let after = try cookie(in: database)
+                    try Task.checkCancellation()
+                    guard before == after else {
+                        discard(entry, key: key, onlyIfEmpty: false)
+                        continue
+                    }
+                    return cached
+                }
+                let value = try OtzariaDatabaseCapabilities(database: database)
+                try Task.checkCancellation()
+                let after = try cookie(in: database)
+                guard before == after else {
+                    discard(entry, key: key, onlyIfEmpty: false)
+                    continue
+                }
+                let cost = Self.retainedCost(value)
+                let published = try lock.withLock { () throws -> OtzariaDatabaseCapabilities? in
+                    try Task.checkCancellation()
+                    guard let current = entries[key] else { return value }
+                    // A later connection snapshot owns its own entry. A cold
+                    // concurrent builder cannot publish over that snapshot.
+                    guard current === entry else {
+                        return current.matches(database, cookie: before) ? (current.value ?? value) : nil
+                    }
+                    guard current.matches(database, cookie: after) else { return nil }
+                    if let cached = current.value { return cached }
+                    guard cost <= maximumCost else {
+                        remove(key)
+                        return value
+                    }
+                    current.value = value
+                    current.cost = cost
+                    totalCost += cost
+                    trim()
+                    return value
+                }
+                if let published { return published }
+            } catch {
+                discard(entry, key: key, onlyIfEmpty: true)
+                throw error
+            }
+        }
+        // Match the original bridge policy for a source changed during a read.
+        throw CancellationError()
+    }
+
+    private func cookie(in database: SQLiteDatabase) throws -> Cookie {
+        try Task.checkCancellation()
+        let schemaRows = try database.fetch(query: "PRAGMA main.schema_version") { $0.int(at: 0) }
+        let dataRows = try database.fetch(query: "PRAGMA main.data_version") { $0.int(at: 0) }
+        // The original initializer uses unqualified table_xinfo and metadata
+        // reads. A read-only main database can still have writable TEMP tables.
+        let temporaryRows = try database.fetch(query: "PRAGMA temp.schema_version") { $0.int(at: 0) }
+        try Task.checkCancellation()
+        guard let schema = schemaRows.first, let data = dataRows.first,
+              let temporary = temporaryRows.first else {
+            throw SQLiteError.executionFailed("Could not read the original SQLite connection version.")
+        }
+        return Cookie(schemaVersion: schema, dataVersion: data,
+            temporarySchemaVersion: temporary, connectionChanges: sqlite3_total_changes64(database.dbPointer))
+    }
+
+    private func discard(_ entry: Entry, key: ObjectIdentifier, onlyIfEmpty: Bool) {
+        lock.withLock {
+            guard entries[key] === entry, !onlyIfEmpty || entry.value == nil else { return }
+            remove(key)
+        }
+    }
+
+    /// These helpers are called only while holding the metadata-cache lock.
+    private func remove(_ key: ObjectIdentifier) {
+        if let removed = entries.removeValue(forKey: key) { totalCost -= removed.cost }
+        order.removeAll { $0 == key }
+    }
+
+    private func trim() {
+        while (entries.count > maximumEntries || totalCost > maximumCost), let first = order.first {
+            remove(first)
+        }
+    }
+
+    private static func retainedCost(_ value: OtzariaDatabaseCapabilities) -> Int {
+        func strings(_ values: Set<String>) -> Int {
+            values.reduce(0) { $0 + $1.utf8.count + 64 }
+        }
+        func metadata(_ values: [String: String]) -> Int {
+            values.reduce(0) { $0 + $1.key.utf8.count + $1.value.utf8.count + 96 }
+        }
+        return strings(value.tables) + strings(value.indexes)
+            + value.columns.reduce(0) { $0 + $1.key.utf8.count + strings($1.value) + 96 }
+            + metadata(value.schemaMetadata) + metadata(value.databaseMetadata)
+    }
 }
 
 extension OtzariaMaktabahBridge {
@@ -358,7 +520,7 @@ extension OtzariaMaktabahBridge {
         let indexes = Array(Set(lineIndices)).sorted()
         guard !indexes.isEmpty else { return [] }
         return try withDatabase { db in
-            let capabilities = try OtzariaDatabaseCapabilities(database: db)
+            let capabilities = try OtzariaStudyTextCapabilitiesCache.shared.value(for: db)
             let projection = OtzariaLineContentCompatibility.projection(capabilities: capabilities,
                 lineAlias: "l", contentAlias: "lc")
             let decoder = try OtzariaLineContentDecoder(database: db, capabilities: capabilities)

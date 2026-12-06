@@ -1,0 +1,38 @@
+{
+  "baseline": {
+    "classes": {
+      "schema_inventory": 2415,
+      "table_xinfo": 94185,
+      "user_version": 2415,
+      "metadata_exists": 4830,
+      "metadata_values": 2415,
+      "version_cookies": 0,
+      "study_text": 2415,
+      "decoder_dictionary": 2415,
+      "other": 0
+    },
+    "otherSQL": {},
+    "binary": {
+      "bytes": 1812848,
+      "sha256": "9cd0fd145da636116d6743da4ae205418d97af519a8a5bf99cc0227af06748be"
+    }
+  },
+  "candidate": {
+    "classes": {
+      "schema_inventory": 1,
+      "table_xinfo": 39,
+      "user_version": 1,
+      "metadata_exists": 2,
+      "metadata_values": 1,
+      "version_cookies": 14490,
+      "study_text": 2415,
+      "decoder_dictionary": 2415,
+      "other": 0
+    },
+    "otherSQL": {},
+    "binary": {
+      "bytes": 1822384,
+      "sha256": "1f7e754820bb9660e51071c193ff101c6c0107eab4d66294880d78b948d1a72f"
+    }
+  }
+}
