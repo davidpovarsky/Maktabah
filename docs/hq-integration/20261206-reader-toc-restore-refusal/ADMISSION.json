@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-06T21:34:55.897584+00:00",
+  "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "free_bytes": 20875808768,
+  "required_bytes": 4831838208,
+  "own_incremental_bytes": 536870912,
+  "reclaimable_ram_bytes": 5233524736,
+  "required_reclaimable_ram_bytes": 1073741824,
+  "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                   100994.\nPages active:                                 219301.\nPages inactive:                               193688.\nPages speculative:                             24747.\nPages throttled:                                   0.\nPages wired down:                             249682.\nPages purgeable:                                2218.\n\"Translation faults\":                    50621573866.\nPages copy-on-write:                      1413053449.\nPages zero filled:                       21564181385.\nPages reactivated:                        3100534479.\nPages purged:                              173354259.\nFile-backed pages:                            257507.\nAnonymous pages:                              180229.\nPages stored in compressor:                   854126.\nPages occupied by compressor:                 226636.\nDecompressions:                           2833050829.\nCompressions:                             4122745081.\nPageins:                                  2432464537.\nPageouts:                                   10550382.\nSwapins:                                    42205220.\nSwapouts:                                   50844709.\n",
+  "peers": [],
+  "native_before": [],
+  "compiler_before": [],
+  "authorization": "Root authorized exact original pre-adoption restore refusal component; core confirms no live or queued compiler; actual peer leases plus OS4Gi/RAM1Gi and bounded0.5Gi forecast retained; no foreign action/global Xcode switch/full-app claim",
+  "sourceCommit": "158866492d2fc9776edbb36b8c6d48fdeffb8160"
+}

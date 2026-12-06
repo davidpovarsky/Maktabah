@@ -1,0 +1,330 @@
+{
+  "exactChangedPredicates": [
+    {
+      "bytes": 137,
+      "sha256": "a22303c9be914f9def7f315b68044ff46d197527843a58351db908bed0e2a57f"
+    },
+    {
+      "bytes": 122,
+      "sha256": "80678e24a13c213aae93d296ab5ba61621d423b69973ed9e8cc07d5c5d58a3df"
+    },
+    {
+      "bytes": 140,
+      "sha256": "9c9626692de518cd68527de5f1791f2fb59e39838b35701e6fa9c5d5a245e952"
+    },
+    {
+      "bytes": 208,
+      "sha256": "15cac67185460fc91204902a153533e647d33072465e10c80d32e0f58b12ba46"
+    },
+    {
+      "bytes": 138,
+      "sha256": "6dba357939b704c0adb9129eac209fd0cc4002fe81e55a3ec7c1d77c6b01699e"
+    },
+    {
+      "bytes": 125,
+      "sha256": "01bb513441b860f3837fe709b18130208d86102382d80b1a3921ea19386f8757"
+    }
+  ],
+  "freshBackendRouteControlsPerVariant": 18,
+  "freshHealthControlsPerVariant": 3,
+  "original18LegacyRouteExecutionsRejected": true,
+  "priorPreparationSHA256": "6ef80fb078a28b6ed45bb5a442a9135caef9dcbf79194bdad46fa0b50e7daed4",
+  "priorResultSHA256": "18499e1a554db6b665006fc48806ff9844e0d79364ce9abf82b5fb67862f61c3",
+  "priorResultStatus": "FAIL retained unchanged",
+  "retainedUnaffectedControlsPerVariant": 270,
+  "source": "ce222e517e05c66a97872de1133631675d603458",
+  "unaffectedFunctions": {
+    "activate": {
+      "bytes": 378,
+      "sha256": "a7d7ecd00f1ea186c088edb75f3e46c3cb4132f705dfd92e19fe6e838129501d"
+    },
+    "book": {
+      "bytes": 248,
+      "sha256": "153fef18213d228294388d19c213177fd4db0ddcda10e4763a7512c87d0cd5d5"
+    },
+    "captured": {
+      "bytes": 322,
+      "sha256": "ccb01b001274e11e842533fae3b667c2ebcadd6a38e661d0868b18b239b865b1"
+    },
+    "check": {
+      "bytes": 383,
+      "sha256": "c0e1beca2db937cccdef9fa9ada510484ec7f0f77555a6835d600e91f5b72c1d"
+    },
+    "codecs": {
+      "bytes": 2520,
+      "sha256": "7eaf7dc08af4001fb86155fab27041006ead1da6fb28c83401d243c9e4f1a48d"
+    },
+    "coldTab": {
+      "bytes": 2883,
+      "sha256": "d50b5a731e1d47970e9b7908c4dc6d077edc2beb035e0fc33324837e7fbb8d5a"
+    },
+    "configure": {
+      "bytes": 1025,
+      "sha256": "6d36ce13210f78a946b1aa5cf4736aaad5c5cfcf9c60cca0c03a88b2fbf28c53"
+    },
+    "encodedState": {
+      "bytes": 154,
+      "sha256": "c44071fa4a48eb8f7fa541e356a217c835c03870759185d4afe3504cf2fc2d34"
+    },
+    "fallback": {
+      "bytes": 2391,
+      "sha256": "3f6c384dfc369ae8a9500376e40652365475a988eab627dea8cda24d24c63124"
+    },
+    "fresh": {
+      "bytes": 227,
+      "sha256": "a28c9e96dcd7c6bb0886c3a00573890d008449b2d32c011db2ac0087901cc0f8"
+    },
+    "items": {
+      "bytes": 294,
+      "sha256": "d5b67990fe01268c5eed6fd6289cc306cfe35dd01b48c754a14b3964f2045319"
+    },
+    "loaded": {
+      "bytes": 243,
+      "sha256": "f104a831a5014bb5588e7135a2ced21053aaeac29d2981af37ca4b5537df7f4f"
+    },
+    "locator": {
+      "bytes": 286,
+      "sha256": "354138ffe308cce91e79c0fcc660c0b6d9e6b10e10e7e83853ebb19f5aeb2c47"
+    },
+    "migration": {
+      "bytes": 2018,
+      "sha256": "5a856de8474f985a0f417ef30bd6d66237a2ca9c9175490bb387904844089801"
+    },
+    "pendingSourceChanges": {
+      "bytes": 1288,
+      "sha256": "a7b3d35fec191f7e1cab1efa2b494d6d350b4edc81013a465cd2458727f842e6"
+    },
+    "retry": {
+      "bytes": 1553,
+      "sha256": "14a5615a97dfd867bc54eab04ed614765264adbed873e68d32871ef0372f5b19"
+    },
+    "roots": {
+      "bytes": 128,
+      "sha256": "61f2724fda76be7429d3915f0fa674b257b337fab568be0c76e5b8f6cfc674cd"
+    },
+    "session": {
+      "bytes": 209,
+      "sha256": "1a18e81fbc09d8f8e65408054d0d83301d65020ff64813e4b81246bde68f835c"
+    },
+    "sessionTab": {
+      "bytes": 1037,
+      "sha256": "e923f8c4cee0e78d32fbf356859d85aacb6fab567895941a3de84647da0b30d1"
+    },
+    "settle": {
+      "bytes": 139,
+      "sha256": "e49d20a3d5752365d0dae9714c8c483ac75c5aec5a8c480efe2af936fe73aad7"
+    },
+    "sourceChanges": {
+      "bytes": 2674,
+      "sha256": "b4d061c2abac46b414eec4bcfaf68d673fe9d5fe5295860bd03fb0aee57f2763"
+    },
+    "staged": {
+      "bytes": 1195,
+      "sha256": "ad2fbc131b7dbe8683ac10c6491bb30d147e428ee0801ca1de533bffaa321bf5"
+    },
+    "wait": {
+      "bytes": 270,
+      "sha256": "4df48e91fa6483f60da5879c72f4c07162de170c68edc479eb26223a5026a67d"
+    },
+    "work": {
+      "bytes": 168,
+      "sha256": "bf0cf8ef2bd25f226e5205d781f95700bd63835a3521f3f3af2fcbc11845cda5"
+    },
+    "workspaceCold": {
+      "bytes": 4079,
+      "sha256": "e5887795ec409d4a9431a1d11b20a99b3a1ca883b7d82e3c5abc8c5243c20b16"
+    }
+  },
+  "variants": {
+    "baseline": {
+      "healthIDsReexecuted": [
+        [
+          "health",
+          "original SQLite identity writer is quiescent"
+        ],
+        [
+          "health",
+          "all controlled provider continuations retired"
+        ],
+        [
+          "health",
+          "real identity store did not fall back to defaults"
+        ]
+      ],
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "rejectedRouteIDs": [
+        [
+          "otzaria.stale",
+          "latest equal-source restore wins before old completion"
+        ],
+        [
+          "otzaria.stale",
+          "original macOS state capture saves latest selection"
+        ],
+        [
+          "otzaria.stale",
+          "late cancelled generation cannot overwrite current choice"
+        ],
+        [
+          "otzaria.stale",
+          "late old completion preserves current source and loaded state"
+        ],
+        [
+          "otzaria.stale",
+          "prior work preference cannot select same-named foreign structure"
+        ],
+        [
+          "otzaria.stale",
+          "new source capture is bound to new work"
+        ],
+        [
+          "sefaria.stale",
+          "latest equal-source restore wins before old completion"
+        ],
+        [
+          "sefaria.stale",
+          "original macOS state capture saves latest selection"
+        ],
+        [
+          "sefaria.stale",
+          "late cancelled generation cannot overwrite current choice"
+        ],
+        [
+          "sefaria.stale",
+          "late old completion preserves current source and loaded state"
+        ],
+        [
+          "sefaria.stale",
+          "prior work preference cannot select same-named foreign structure"
+        ],
+        [
+          "sefaria.stale",
+          "new source capture is bound to new work"
+        ],
+        [
+          "sefariaEmbedded.stale",
+          "latest equal-source restore wins before old completion"
+        ],
+        [
+          "sefariaEmbedded.stale",
+          "original macOS state capture saves latest selection"
+        ],
+        [
+          "sefariaEmbedded.stale",
+          "late cancelled generation cannot overwrite current choice"
+        ],
+        [
+          "sefariaEmbedded.stale",
+          "late old completion preserves current source and loaded state"
+        ],
+        [
+          "sefariaEmbedded.stale",
+          "prior work preference cannot select same-named foreign structure"
+        ],
+        [
+          "sefariaEmbedded.stale",
+          "new source capture is bound to new work"
+        ]
+      ],
+      "retained270": {
+        "failed": 123,
+        "passed": 147
+      }
+    },
+    "candidate": {
+      "healthIDsReexecuted": [
+        [
+          "health",
+          "original SQLite identity writer is quiescent"
+        ],
+        [
+          "health",
+          "all controlled provider continuations retired"
+        ],
+        [
+          "health",
+          "real identity store did not fall back to defaults"
+        ]
+      ],
+      "observationSHA256": "c4723d4e681a6f32781f77e6ce5a40c2212aeca4db127c63a75b05c7a8d6ca3a",
+      "rejectedRouteIDs": [
+        [
+          "otzaria.stale",
+          "latest equal-source restore wins before old completion"
+        ],
+        [
+          "otzaria.stale",
+          "original macOS state capture saves latest selection"
+        ],
+        [
+          "otzaria.stale",
+          "late cancelled generation cannot overwrite current choice"
+        ],
+        [
+          "otzaria.stale",
+          "late old completion preserves current source and loaded state"
+        ],
+        [
+          "otzaria.stale",
+          "prior work preference cannot select same-named foreign structure"
+        ],
+        [
+          "otzaria.stale",
+          "new source capture is bound to new work"
+        ],
+        [
+          "sefaria.stale",
+          "latest equal-source restore wins before old completion"
+        ],
+        [
+          "sefaria.stale",
+          "original macOS state capture saves latest selection"
+        ],
+        [
+          "sefaria.stale",
+          "late cancelled generation cannot overwrite current choice"
+        ],
+        [
+          "sefaria.stale",
+          "late old completion preserves current source and loaded state"
+        ],
+        [
+          "sefaria.stale",
+          "prior work preference cannot select same-named foreign structure"
+        ],
+        [
+          "sefaria.stale",
+          "new source capture is bound to new work"
+        ],
+        [
+          "sefariaEmbedded.stale",
+          "latest equal-source restore wins before old completion"
+        ],
+        [
+          "sefariaEmbedded.stale",
+          "original macOS state capture saves latest selection"
+        ],
+        [
+          "sefariaEmbedded.stale",
+          "late cancelled generation cannot overwrite current choice"
+        ],
+        [
+          "sefariaEmbedded.stale",
+          "late old completion preserves current source and loaded state"
+        ],
+        [
+          "sefariaEmbedded.stale",
+          "prior work preference cannot select same-named foreign structure"
+        ],
+        [
+          "sefariaEmbedded.stale",
+          "new source capture is bound to new work"
+        ]
+      ],
+      "retained270": {
+        "failed": 0,
+        "passed": 270
+      }
+    }
+  }
+}

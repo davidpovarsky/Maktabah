@@ -1,0 +1,42 @@
+{
+  "at": "2026-12-06T21:27:19.217067+00:00",
+  "before_bytes": 25977266176,
+  "incremental_bytes": 536870912,
+  "os_margin_bytes": 4294967296,
+  "required_with_live_peers": 4966055936,
+  "peers": [
+    {
+      "workspace": "/Users/m1/builds/otz-resume-integration-e4c21e0a",
+      "project": "Maktabah / Otzaria",
+      "pid": 37172,
+      "child_pid": 37253,
+      "profile": "custody-provider-docs01",
+      "estimate_incremental_bytes": 134217728
+    }
+  ],
+  "load": [
+    100.7763671875,
+    76.2568359375,
+    55.060546875
+  ],
+  "source": "64daba70ea9b14379c894b020c792c9e81d6be2e",
+  "actual_host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "original_storage_module_sha256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+  "route": "Original plan/lock/lease/audit functions for Swift component; unchanged module",
+  "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                   132640.\nPages active:                                 171972.\nPages inactive:                               195558.\nPages speculative:                             14589.\nPages throttled:                                   0.\nPages wired down:                             247609.\nPages purgeable:                                2285.\n\"Translation faults\":                    50612583606.\nPages copy-on-write:                      1412578019.\nPages zero filled:                       21561549774.\nPages reactivated:                        3100345045.\nPages purged:                              173333392.\nFile-backed pages:                            220255.\nAnonymous pages:                              161864.\nPages stored in compressor:                   916315.\nPages occupied by compressor:                 252680.\nDecompressions:                           2832895919.\nCompressions:                             4122534555.\nPageins:                                  2431463033.\nPageouts:                                   10550284.\nSwapins:                                    42204877.\nSwapouts:                                   50844709.\n",
+  "memory_pressure": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 50%\n",
+  "observed_free_inactive_speculative_bytes": 5616222208,
+  "component_ram_forecast_bytes": 1073741824,
+  "process_inventory_exit": 0,
+  "process_inventory_stderr": "",
+  "actual_native_processes": [
+    {
+      "pid": 34713,
+      "ppid": 34711,
+      "pcpu": "0.0",
+      "rssKiB": 54736,
+      "comm": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+    }
+  ],
+  "active_compilers": []
+}

@@ -1,0 +1,833 @@
+{
+  "files": [
+    {
+      "lossless_gzip": false,
+      "original_bytes": 275,
+      "original_sha256": "56e03d9135f95c87eb2539edbc60a8700c497494af068688c613d2a01995229c",
+      "published": "raw/native01/ADMISSION.json",
+      "published_bytes": 275,
+      "published_sha256": "56e03d9135f95c87eb2539edbc60a8700c497494af068688c613d2a01995229c",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native01/ADMISSION.json"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 1244,
+      "original_sha256": "a6fa5768e683b454980b34d22e67e0703d435697699074859c68803fdb889dad",
+      "published": "raw/native01/FAILURE.json",
+      "published_bytes": 1244,
+      "published_sha256": "a6fa5768e683b454980b34d22e67e0703d435697699074859c68803fdb889dad",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native01/FAILURE.json"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 1026,
+      "original_sha256": "f08c6e1c8827912d5b931cbabb06c79bd22a9b188e6ebfbc5a5f127e59975f8d",
+      "published": "raw/native01/LEASE-CLOSED.json",
+      "published_bytes": 1026,
+      "published_sha256": "f08c6e1c8827912d5b931cbabb06c79bd22a9b188e6ebfbc5a5f127e59975f8d",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native01/LEASE-CLOSED.json"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 904,
+      "original_sha256": "8eed859165fdce892616e771cfb8c3471892194a7bc1fca289aded6c74223999",
+      "published": "raw/native01/RUNNING.json",
+      "published_bytes": 904,
+      "published_sha256": "8eed859165fdce892616e771cfb8c3471892194a7bc1fca289aded6c74223999",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native01/RUNNING.json"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 275,
+      "original_sha256": "eece78349127d6a9acb1b9f0c73a5c594ab18c44a29401c36e6b392273dd1ecc",
+      "published": "raw/native02/ADMISSION.json",
+      "published_bytes": 275,
+      "published_sha256": "eece78349127d6a9acb1b9f0c73a5c594ab18c44a29401c36e6b392273dd1ecc",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native02/ADMISSION.json"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 934,
+      "original_sha256": "be79b30f487c2b563d532d01491b895618930b9a5c24ec354064cf9f06f7d3bb",
+      "published": "raw/native02/CANDIDATE-SOURCE.json",
+      "published_bytes": 934,
+      "published_sha256": "be79b30f487c2b563d532d01491b895618930b9a5c24ec354064cf9f06f7d3bb",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native02/CANDIDATE-SOURCE.json"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 1257,
+      "original_sha256": "6bf3aa7042924097b85a1c5c70812471ca95bb6e595eb10e941c621f91ff1f89",
+      "published": "raw/native02/FAILURE.json",
+      "published_bytes": 1257,
+      "published_sha256": "6bf3aa7042924097b85a1c5c70812471ca95bb6e595eb10e941c621f91ff1f89",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native02/FAILURE.json"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 2577,
+      "original_sha256": "ed468a2945d7318e2e8dae8437274bf46997e6c61e705ecb91f9e4384b3f20fa",
+      "published": "raw/native02/GENERATOR-COMMAND.json",
+      "published_bytes": 2577,
+      "published_sha256": "ed468a2945d7318e2e8dae8437274bf46997e6c61e705ecb91f9e4384b3f20fa",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native02/GENERATOR-COMMAND.json"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 1028,
+      "original_sha256": "f32aca682ae171262a38834df4da6b175357fd863897c0a6d1068767a1c2c774",
+      "published": "raw/native02/LEASE-CLOSED.json",
+      "published_bytes": 1028,
+      "published_sha256": "f32aca682ae171262a38834df4da6b175357fd863897c0a6d1068767a1c2c774",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native02/LEASE-CLOSED.json"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 9970,
+      "original_sha256": "2a3c6aa8d5c59d6164c3f7ecffce43994aae42068c1239dc138343af277fa820",
+      "published": "raw/native02/NAMESPACE-COMMAND.json",
+      "published_bytes": 9970,
+      "published_sha256": "2a3c6aa8d5c59d6164c3f7ecffce43994aae42068c1239dc138343af277fa820",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native02/NAMESPACE-COMMAND.json"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 484,
+      "original_sha256": "89f207ef9265ed57ff21939a85028a71ef657367db279e7e05b54cf876850482",
+      "published": "raw/native02/NAMESPACE-PROBE.mm",
+      "published_bytes": 484,
+      "published_sha256": "89f207ef9265ed57ff21939a85028a71ef657367db279e7e05b54cf876850482",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native02/NAMESPACE-PROBE.mm"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 9908,
+      "original_sha256": "6a554fea1cc3769a0c6e3e94822cc450403779156e88dc74f11b364097ff09b0",
+      "published": "raw/native02/NAMESPACE-RESULT.json",
+      "published_bytes": 9908,
+      "published_sha256": "6a554fea1cc3769a0c6e3e94822cc450403779156e88dc74f11b364097ff09b0",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native02/NAMESPACE-RESULT.json"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 374,
+      "original_sha256": "5f08ec9a97e4c8223226198f6e759c6750c60e920ff925aa310a5f9ed4c25ab6",
+      "published": "raw/native02/NAMESPACE.stderr.log",
+      "published_bytes": 374,
+      "published_sha256": "5f08ec9a97e4c8223226198f6e759c6750c60e920ff925aa310a5f9ed4c25ab6",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native02/NAMESPACE.stderr.log"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published": "raw/native02/NAMESPACE.stdout.log",
+      "published_bytes": 0,
+      "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native02/NAMESPACE.stdout.log"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 17300,
+      "original_sha256": "b0f036c58d8424ea6a894f9a9183fcb2055814c6762b0ddfdef35c159e9f1a42",
+      "published": "raw/native02/ORIGINAL-FAILURE.json",
+      "published_bytes": 17300,
+      "published_sha256": "b0f036c58d8424ea6a894f9a9183fcb2055814c6762b0ddfdef35c159e9f1a42",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native02/ORIGINAL-FAILURE.json"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 14175,
+      "original_sha256": "58851fc3bf660041e6c42dcbece1b9bf0a01de62a28eba27b5bd08c6ec717a3c",
+      "published": "raw/native02/PCM-COMMAND.json",
+      "published_bytes": 14175,
+      "published_sha256": "58851fc3bf660041e6c42dcbece1b9bf0a01de62a28eba27b5bd08c6ec717a3c",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native02/PCM-COMMAND.json"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 13114,
+      "original_sha256": "9e6c3ba539ffd221d6ff4cfbaef67afc5b35507da040bd34cd107266c7775772",
+      "published": "raw/native02/PCM-RESULT.json",
+      "published_bytes": 13114,
+      "published_sha256": "9e6c3ba539ffd221d6ff4cfbaef67afc5b35507da040bd34cd107266c7775772",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native02/PCM-RESULT.json"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published": "raw/native02/PCM.stderr.log",
+      "published_bytes": 0,
+      "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native02/PCM.stderr.log"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published": "raw/native02/PCM.stdout.log",
+      "published_bytes": 0,
+      "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native02/PCM.stdout.log"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 317,
+      "original_sha256": "2b8e86c587a223449c10e27bc8b35f1d5b318cf482af7a333dc0d8a091991f6b",
+      "published": "raw/native02/RUBY-SYNTAX.json",
+      "published_bytes": 317,
+      "published_sha256": "2b8e86c587a223449c10e27bc8b35f1d5b318cf482af7a333dc0d8a091991f6b",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native02/RUBY-SYNTAX.json"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 904,
+      "original_sha256": "b2e48cd0d2b5b476e8962d2c37ee441a2b692032a5e150c4afb17d022e69e29e",
+      "published": "raw/native02/RUNNING.json",
+      "published_bytes": 904,
+      "published_sha256": "b2e48cd0d2b5b476e8962d2c37ee441a2b692032a5e150c4afb17d022e69e29e",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native02/RUNNING.json"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 3376,
+      "original_sha256": "4d208e76bfd345e6b198ccb24a864bc11bb3a151d13964caeb4fb9fcd81feeb6",
+      "published": "raw/native02/candidate-headers/glog/log_severity.h",
+      "published_bytes": 3376,
+      "published_sha256": "4d208e76bfd345e6b198ccb24a864bc11bb3a151d13964caeb4fb9fcd81feeb6",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native02/candidate-headers/glog/log_severity.h"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 65821,
+      "original_sha256": "1944e35b4e6cbfcff30a6bb529eac8afd0fc6fafff669d1ea6b7acf58715b5f8",
+      "published": "raw/native02/candidate-headers/glog/logging.h",
+      "published_bytes": 65821,
+      "published_sha256": "1944e35b4e6cbfcff30a6bb529eac8afd0fc6fafff669d1ea6b7acf58715b5f8",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native02/candidate-headers/glog/logging.h"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 6937,
+      "original_sha256": "6b3983c4060871e11b8d07d6be67dc98e1a531f7140dbdb827a1e4064cc9397e",
+      "published": "raw/native02/candidate-headers/glog/raw_logging.h",
+      "published_bytes": 6937,
+      "published_sha256": "6b3983c4060871e11b8d07d6be67dc98e1a531f7140dbdb827a1e4064cc9397e",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native02/candidate-headers/glog/raw_logging.h"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 7856,
+      "original_sha256": "89e50e53b13c55ac22b80aa042e1a165667173fa9c3cc76f247f727f0199bdda",
+      "published": "raw/native02/candidate-headers/glog/stl_logging.h",
+      "published_bytes": 7856,
+      "published_sha256": "89e50e53b13c55ac22b80aa042e1a165667173fa9c3cc76f247f727f0199bdda",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native02/candidate-headers/glog/stl_logging.h"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 6038,
+      "original_sha256": "92a505b7cb93e0b0eccaf766564123eafccea5c122f7ca2f5f50bbfb95e01c7a",
+      "published": "raw/native02/candidate-headers/glog/vlog_is_on.h",
+      "published_bytes": 6038,
+      "published_sha256": "92a505b7cb93e0b0eccaf766564123eafccea5c122f7ca2f5f50bbfb95e01c7a",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native02/candidate-headers/glog/vlog_is_on.h"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 441,
+      "original_sha256": "ec5f84da444f2ce213a7d20e5169f7e0193a3af2a5191673f4c4c341c59f6482",
+      "published": "raw/native02/candidate-headers/glog-umbrella.h",
+      "published_bytes": 441,
+      "published_sha256": "ec5f84da444f2ce213a7d20e5169f7e0193a3af2a5191673f4c4c341c59f6482",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native02/candidate-headers/glog-umbrella.h"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 164,
+      "original_sha256": "76cfa2c989e9cf17c3d3a140c6d00f00f883c6fb76cc59433cc2cec8ac4f85aa",
+      "published": "raw/native02/candidate-headers/glog.modulemap",
+      "published_bytes": 164,
+      "published_sha256": "76cfa2c989e9cf17c3d3a140c6d00f00f883c6fb76cc59433cc2cec8ac4f85aa",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native02/candidate-headers/glog.modulemap"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 2461,
+      "original_sha256": "a80853e3a4ffa86b1e40bcc022c51b8e06b99a9627c81b7663b54004e8d9e22b",
+      "published": "raw/native02/generator/GENERATOR-RESULT.json",
+      "published_bytes": 2461,
+      "published_sha256": "a80853e3a4ffa86b1e40bcc022c51b8e06b99a9627c81b7663b54004e8d9e22b",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native02/generator/GENERATOR-RESULT.json"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 164,
+      "original_sha256": "76cfa2c989e9cf17c3d3a140c6d00f00f883c6fb76cc59433cc2cec8ac4f85aa",
+      "published": "raw/native02/generator/candidate.modulemap",
+      "published_bytes": 164,
+      "published_sha256": "76cfa2c989e9cf17c3d3a140c6d00f00f883c6fb76cc59433cc2cec8ac4f85aa",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native02/generator/candidate.modulemap"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 88,
+      "original_sha256": "9e2d2fbdb79709f7701779584d989129b0137fdd60a6bbef9ec6754d43361743",
+      "published": "raw/native02/generator/original.modulemap",
+      "published_bytes": 88,
+      "published_sha256": "9e2d2fbdb79709f7701779584d989129b0137fdd60a6bbef9ec6754d43361743",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native02/generator/original.modulemap"
+    },
+    {
+      "lossless_gzip": true,
+      "original_bytes": 1549568,
+      "original_sha256": "ac1c9d27e1c53cd1f0527cb69db4b8152ea67823aaa44cd7a6bcd682d070012d",
+      "published": "raw/native02/glog.pcm.gz",
+      "published_bytes": 628297,
+      "published_sha256": "dfdc70f17f79a496608ea20e0a4f5435e5bbf8402847e369da20a28a6a8c737b",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native02/glog.pcm"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 4137,
+      "original_sha256": "362c1f20cc8862d7203ba152bbcc655861cecce0029bae4e38e3f80d1479d1f6",
+      "published": "raw/native02/source-inputs/Pods/Local Podspecs/glog.podspec.json",
+      "published_bytes": 4137,
+      "published_sha256": "362c1f20cc8862d7203ba152bbcc655861cecce0029bae4e38e3f80d1479d1f6",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native02/source-inputs/Pods/Local Podspecs/glog.podspec.json"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 441,
+      "original_sha256": "ec5f84da444f2ce213a7d20e5169f7e0193a3af2a5191673f4c4c341c59f6482",
+      "published": "raw/native02/source-inputs/Pods/Target Support Files/glog/glog-umbrella.h",
+      "published_bytes": 441,
+      "published_sha256": "ec5f84da444f2ce213a7d20e5169f7e0193a3af2a5191673f4c4c341c59f6482",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native02/source-inputs/Pods/Target Support Files/glog/glog-umbrella.h"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 88,
+      "original_sha256": "9e2d2fbdb79709f7701779584d989129b0137fdd60a6bbef9ec6754d43361743",
+      "published": "raw/native02/source-inputs/Pods/Target Support Files/glog/glog.modulemap",
+      "published_bytes": 88,
+      "published_sha256": "9e2d2fbdb79709f7701779584d989129b0137fdd60a6bbef9ec6754d43361743",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native02/source-inputs/Pods/Target Support Files/glog/glog.modulemap"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 3376,
+      "original_sha256": "4d208e76bfd345e6b198ccb24a864bc11bb3a151d13964caeb4fb9fcd81feeb6",
+      "published": "raw/native02/source-inputs/Pods/glog/src/glog/log_severity.h",
+      "published_bytes": 3376,
+      "published_sha256": "4d208e76bfd345e6b198ccb24a864bc11bb3a151d13964caeb4fb9fcd81feeb6",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native02/source-inputs/Pods/glog/src/glog/log_severity.h"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 65821,
+      "original_sha256": "1944e35b4e6cbfcff30a6bb529eac8afd0fc6fafff669d1ea6b7acf58715b5f8",
+      "published": "raw/native02/source-inputs/Pods/glog/src/glog/logging.h",
+      "published_bytes": 65821,
+      "published_sha256": "1944e35b4e6cbfcff30a6bb529eac8afd0fc6fafff669d1ea6b7acf58715b5f8",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native02/source-inputs/Pods/glog/src/glog/logging.h"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 6937,
+      "original_sha256": "6b3983c4060871e11b8d07d6be67dc98e1a531f7140dbdb827a1e4064cc9397e",
+      "published": "raw/native02/source-inputs/Pods/glog/src/glog/raw_logging.h",
+      "published_bytes": 6937,
+      "published_sha256": "6b3983c4060871e11b8d07d6be67dc98e1a531f7140dbdb827a1e4064cc9397e",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native02/source-inputs/Pods/glog/src/glog/raw_logging.h"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 7856,
+      "original_sha256": "89e50e53b13c55ac22b80aa042e1a165667173fa9c3cc76f247f727f0199bdda",
+      "published": "raw/native02/source-inputs/Pods/glog/src/glog/stl_logging.h",
+      "published_bytes": 7856,
+      "published_sha256": "89e50e53b13c55ac22b80aa042e1a165667173fa9c3cc76f247f727f0199bdda",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native02/source-inputs/Pods/glog/src/glog/stl_logging.h"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 6038,
+      "original_sha256": "92a505b7cb93e0b0eccaf766564123eafccea5c122f7ca2f5f50bbfb95e01c7a",
+      "published": "raw/native02/source-inputs/Pods/glog/src/glog/vlog_is_on.h",
+      "published_bytes": 6038,
+      "published_sha256": "92a505b7cb93e0b0eccaf766564123eafccea5c122f7ca2f5f50bbfb95e01c7a",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native02/source-inputs/Pods/glog/src/glog/vlog_is_on.h"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 2924,
+      "original_sha256": "710ca5c73b626067b69a2e24a75681cb830d32fb5e2bf7938b55009da13c97b4",
+      "published": "raw/native02/source-inputs/Vendor/SefariaMobile/Upstream/node_modules/react-native/scripts/ios-configure-glog.sh",
+      "published_bytes": 2924,
+      "published_sha256": "710ca5c73b626067b69a2e24a75681cb830d32fb5e2bf7938b55009da13c97b4",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native02/source-inputs/Vendor/SefariaMobile/Upstream/node_modules/react-native/scripts/ios-configure-glog.sh"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 1720,
+      "original_sha256": "e3cc7c91f410be121dd1cdb9609ac3af2cd7aaaea084ab9606de3f686eda2533",
+      "published": "raw/native02/source-inputs/Vendor/SefariaMobile/Upstream/node_modules/react-native/third-party-podspecs/glog.podspec",
+      "published_bytes": 1720,
+      "published_sha256": "e3cc7c91f410be121dd1cdb9609ac3af2cd7aaaea084ab9606de3f686eda2533",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native02/source-inputs/Vendor/SefariaMobile/Upstream/node_modules/react-native/third-party-podspecs/glog.podspec"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 278,
+      "original_sha256": "e2b3bec4ec22c57f7efb44ba3b9293570f80897313cd21ae4ca7157941f4d672",
+      "published": "raw/native03/ADMISSION.json",
+      "published_bytes": 278,
+      "published_sha256": "e2b3bec4ec22c57f7efb44ba3b9293570f80897313cd21ae4ca7157941f4d672",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native03/ADMISSION.json"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 2535,
+      "original_sha256": "47ac8e8985a5dd78e558521d1be081003c0bfbae1843b493146f4bcdad0fc86b",
+      "published": "raw/native03/FAILURE.json",
+      "published_bytes": 2535,
+      "published_sha256": "47ac8e8985a5dd78e558521d1be081003c0bfbae1843b493146f4bcdad0fc86b",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native03/FAILURE.json"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 997,
+      "original_sha256": "452d8dff24f4cc7eef49fe04393d65348a8fab7ef16beb772ea0e5b87622f29c",
+      "published": "raw/native03/LEASE-CLOSED.json",
+      "published_bytes": 997,
+      "published_sha256": "452d8dff24f4cc7eef49fe04393d65348a8fab7ef16beb772ea0e5b87622f29c",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native03/LEASE-CLOSED.json"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 454,
+      "original_sha256": "93d4419f706afb50c74a6391547745a1d63d911aa336e54027a6b1c49b548a3a",
+      "published": "raw/native03/PREPARED-IDENTITY-RESULT.json",
+      "published_bytes": 454,
+      "published_sha256": "93d4419f706afb50c74a6391547745a1d63d911aa336e54027a6b1c49b548a3a",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native03/PREPARED-IDENTITY-RESULT.json"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 1045,
+      "original_sha256": "2ae70427a466417ec0812826260a595b4224c5053bb751769390eec871583538",
+      "published": "raw/native03/PREPARED-IDENTITY.stderr.log",
+      "published_bytes": 1045,
+      "published_sha256": "2ae70427a466417ec0812826260a595b4224c5053bb751769390eec871583538",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native03/PREPARED-IDENTITY.stderr.log"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published": "raw/native03/PREPARED-IDENTITY.stdout.log",
+      "published_bytes": 0,
+      "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native03/PREPARED-IDENTITY.stdout.log"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 873,
+      "original_sha256": "95abe621edeca993b2c0d65c4f66b00a7bc9dc25f0925e9328ac29ea4c402890",
+      "published": "raw/native03/RUNNING.json",
+      "published_bytes": 873,
+      "published_sha256": "95abe621edeca993b2c0d65c4f66b00a7bc9dc25f0925e9328ac29ea4c402890",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native03/RUNNING.json"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 278,
+      "original_sha256": "de2ed9ffa8af478506c2234cbacde2e13226d1cfd1d9ef4fd494204440f601e4",
+      "published": "raw/native04/ADMISSION.json",
+      "published_bytes": 278,
+      "published_sha256": "de2ed9ffa8af478506c2234cbacde2e13226d1cfd1d9ef4fd494204440f601e4",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native04/ADMISSION.json"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 76960,
+      "original_sha256": "efbbe26bc998581b7077b3febd620b1e76156e770f9f2cadfa87c71d67a4efe3",
+      "published": "raw/native04/GlogNamespaceProbe.pcm",
+      "published_bytes": 76960,
+      "published_sha256": "efbbe26bc998581b7077b3febd620b1e76156e770f9f2cadfa87c71d67a4efe3",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native04/GlogNamespaceProbe.pcm"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 3264,
+      "original_sha256": "400d9a0b36360eec636a666a397e1c0e5f8d98e8f4e60e0ad017ee42c933187a",
+      "published": "raw/native04/IMPLEMENTATION.patch",
+      "published_bytes": 3264,
+      "published_sha256": "400d9a0b36360eec636a666a397e1c0e5f8d98e8f4e60e0ad017ee42c933187a",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native04/IMPLEMENTATION.patch"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 997,
+      "original_sha256": "0527690d55f4afea07caade0c8025c8cf9aefabd76e5a346092bf0ec24f80e76",
+      "published": "raw/native04/LEASE-CLOSED.json",
+      "published_bytes": 997,
+      "published_sha256": "0527690d55f4afea07caade0c8025c8cf9aefabd76e5a346092bf0ec24f80e76",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native04/LEASE-CLOSED.json"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 14582,
+      "original_sha256": "00aa825f96096f1b69550e789874110b4ce7e7a73fb2d05c166b02a1a84db796",
+      "published": "raw/native04/NAMESPACE-COMMAND.json",
+      "published_bytes": 14582,
+      "published_sha256": "00aa825f96096f1b69550e789874110b4ce7e7a73fb2d05c166b02a1a84db796",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native04/NAMESPACE-COMMAND.json"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 484,
+      "original_sha256": "89f207ef9265ed57ff21939a85028a71ef657367db279e7e05b54cf876850482",
+      "published": "raw/native04/NAMESPACE-PROBE.mm",
+      "published_bytes": 484,
+      "published_sha256": "89f207ef9265ed57ff21939a85028a71ef657367db279e7e05b54cf876850482",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native04/NAMESPACE-PROBE.mm"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 13433,
+      "original_sha256": "469e8fb158a9aebfd400dab7d1979d7309163fd54562f0e59a64760e96616a64",
+      "published": "raw/native04/NAMESPACE-RESULT.json",
+      "published_bytes": 13433,
+      "published_sha256": "469e8fb158a9aebfd400dab7d1979d7309163fd54562f0e59a64760e96616a64",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native04/NAMESPACE-RESULT.json"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published": "raw/native04/NAMESPACE.stderr.log",
+      "published_bytes": 0,
+      "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native04/NAMESPACE.stderr.log"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published": "raw/native04/NAMESPACE.stdout.log",
+      "published_bytes": 0,
+      "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native04/NAMESPACE.stdout.log"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 453,
+      "original_sha256": "3c83b18029193ac6151bc1e2970130dc2f019a92b3bb691b86117f3f7baa8bdc",
+      "published": "raw/native04/PREPARED-IDENTITY-RESULT.json",
+      "published_bytes": 453,
+      "published_sha256": "3c83b18029193ac6151bc1e2970130dc2f019a92b3bb691b86117f3f7baa8bdc",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native04/PREPARED-IDENTITY-RESULT.json"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 232,
+      "original_sha256": "f8f0a8369ae60b9003d966ed3f6652bf384847c744fd416d92e64dacccc6d592",
+      "published": "raw/native04/PREPARED-IDENTITY.stderr.log",
+      "published_bytes": 232,
+      "published_sha256": "f8f0a8369ae60b9003d966ed3f6652bf384847c744fd416d92e64dacccc6d592",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native04/PREPARED-IDENTITY.stderr.log"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published": "raw/native04/PREPARED-IDENTITY.stdout.log",
+      "published_bytes": 0,
+      "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native04/PREPARED-IDENTITY.stdout.log"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 17065,
+      "original_sha256": "8749438c571d2e6976a0f8471712d0389dee96a19a64891464076cb9c401c3f4",
+      "published": "raw/native04/RESULT.json",
+      "published_bytes": 17065,
+      "published_sha256": "8749438c571d2e6976a0f8471712d0389dee96a19a64891464076cb9c401c3f4",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native04/RESULT.json"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 873,
+      "original_sha256": "26927eca639b9c308158db15c70bbb092dd8445df4b65ba87ab05ae00c955845",
+      "published": "raw/native04/RUNNING.json",
+      "published_bytes": 873,
+      "published_sha256": "26927eca639b9c308158db15c70bbb092dd8445df4b65ba87ab05ae00c955845",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native04/RUNNING.json"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 300,
+      "original_sha256": "86e3538e24f27c78a4f47b2ac0669187bc6f708b3e1e6f1f474f80abe90d0a0b",
+      "published": "raw/native04/SPARSE-FIXTURE.json",
+      "published_bytes": 300,
+      "published_sha256": "86e3538e24f27c78a4f47b2ac0669187bc6f708b3e1e6f1f474f80abe90d0a0b",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native04/SPARSE-FIXTURE.json"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 71,
+      "original_sha256": "a756369a3032b1d7541e9b54797e58c9c4f439450956266c26f21da48a014852",
+      "published": "raw/native04/namespace-probe.modulemap",
+      "published_bytes": 71,
+      "published_sha256": "a756369a3032b1d7541e9b54797e58c9c4f439450956266c26f21da48a014852",
+      "source": "/Users/m1/builds/otz-glog-modulemap-e4c21e0a/native04/namespace-probe.modulemap"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 1250,
+      "original_sha256": "ffa5633c1b82b9594fb7f498ff87f0bd638a92a1be86f7852dff2a9e3fa27d41",
+      "published": "raw/hq09-run/COMPILER-COORDINATOR-OBSERVATION.json",
+      "published_bytes": 1250,
+      "published_sha256": "ffa5633c1b82b9594fb7f498ff87f0bd638a92a1be86f7852dff2a9e3fa27d41",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-e4c21e0a-09/COMPILER-COORDINATOR-OBSERVATION.json"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 1569,
+      "original_sha256": "82d51993b70ad1e10c7e41880095e7abbe8c39312769233ec09c363c1976ade4",
+      "published": "raw/hq09-run/COMPILER-COORDINATOR-RESULT.json",
+      "published_bytes": 1569,
+      "published_sha256": "82d51993b70ad1e10c7e41880095e7abbe8c39312769233ec09c363c1976ade4",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-e4c21e0a-09/COMPILER-COORDINATOR-RESULT.json"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 323,
+      "original_sha256": "7840445a42342d6fc8c2605c9ded76dd6fe3f19b33e5b8614cbb521ccfeed93b",
+      "published": "raw/hq09-run/COMPILER-COORDINATOR-START.json",
+      "published_bytes": 323,
+      "published_sha256": "7840445a42342d6fc8c2605c9ded76dd6fe3f19b33e5b8614cbb521ccfeed93b",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-e4c21e0a-09/COMPILER-COORDINATOR-START.json"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 5105,
+      "original_sha256": "9335920fd38a0b580b1bcd6ec4242918029aa22ba169d8c7334a71424fef0afc",
+      "published": "raw/hq09-run/CONTINUATION-20261206T213247Z.json",
+      "published_bytes": 5105,
+      "published_sha256": "9335920fd38a0b580b1bcd6ec4242918029aa22ba169d8c7334a71424fef0afc",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-e4c21e0a-09/CONTINUATION-20261206T213247Z.json"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 3092,
+      "original_sha256": "79224ff36114c6acabefbc6d04c14273131ba5a4935c384aeb54f83ceb6a28b0",
+      "published": "raw/hq09-run/INITIAL-CAPACITY.json",
+      "published_bytes": 3092,
+      "published_sha256": "79224ff36114c6acabefbc6d04c14273131ba5a4935c384aeb54f83ceb6a28b0",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-e4c21e0a-09/INITIAL-CAPACITY.json"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 270,
+      "original_sha256": "3bce01d26a8858ff2ee76e001ebf64b3ca6f4c53d12a13f674b7b73983937673",
+      "published": "raw/hq09-run/INITIAL-LAUNCH-OBSERVATION.json",
+      "published_bytes": 270,
+      "published_sha256": "3bce01d26a8858ff2ee76e001ebf64b3ca6f4c53d12a13f674b7b73983937673",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-e4c21e0a-09/INITIAL-LAUNCH-OBSERVATION.json"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 2111,
+      "original_sha256": "25fe172fbcc33b9c5525defd613841ce45c2579618756183c62be74a7c7b964a",
+      "published": "raw/hq09-run/RUNNING.json",
+      "published_bytes": 2111,
+      "published_sha256": "25fe172fbcc33b9c5525defd613841ce45c2579618756183c62be74a7c7b964a",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-e4c21e0a-09/RUNNING.json"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 1348,
+      "original_sha256": "946780631e0ce5cf5300d001de411974f93cd3b70c83118b7a3b47348e6c8d1d",
+      "published": "raw/hq09-run/SPEC.json",
+      "published_bytes": 1348,
+      "published_sha256": "946780631e0ce5cf5300d001de411974f93cd3b70c83118b7a3b47348e6c8d1d",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-e4c21e0a-09/SPEC.json"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 2834,
+      "original_sha256": "0523e355d6abefc2a53b885a57dde918bf28799058dc547785607185beecf463",
+      "published": "raw/hq09-run/SUPERVISOR-RESULT.json",
+      "published_bytes": 2834,
+      "published_sha256": "0523e355d6abefc2a53b885a57dde918bf28799058dc547785607185beecf463",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-e4c21e0a-09/SUPERVISOR-RESULT.json"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 181,
+      "original_sha256": "c3bf8dd4fccd7289dd0ecd9801314ae4fa81e5138b87a4261efccbecc9b1e7e3",
+      "published": "raw/hq09-run/WATCHER-ADMISSION.json",
+      "published_bytes": 181,
+      "published_sha256": "c3bf8dd4fccd7289dd0ecd9801314ae4fa81e5138b87a4261efccbecc9b1e7e3",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-e4c21e0a-09/WATCHER-ADMISSION.json"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 2374,
+      "original_sha256": "b28291120da4bc78b041c84f93cdf9aac6bd410278f8ce4e4e1d2208e9e6fdee",
+      "published": "raw/hq09-run/WATCHER-LAUNCH.json",
+      "published_bytes": 2374,
+      "published_sha256": "b28291120da4bc78b041c84f93cdf9aac6bd410278f8ce4e4e1d2208e9e6fdee",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-e4c21e0a-09/WATCHER-LAUNCH.json"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 1279,
+      "original_sha256": "b069cf321adad82a1a026521483e64a07b28763948377cbd475380d9ccc4ea88",
+      "published": "raw/hq09-run/WATCHER-OBSERVATION.json",
+      "published_bytes": 1279,
+      "published_sha256": "b069cf321adad82a1a026521483e64a07b28763948377cbd475380d9ccc4ea88",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-e4c21e0a-09/WATCHER-OBSERVATION.json"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 183,
+      "original_sha256": "f30e3ab0b54d987031e2597be16f4e4b0d045696373c172c0a377f4f72891438",
+      "published": "raw/hq09-run/WATCHER-OBSERVATIONS.jsonl",
+      "published_bytes": 183,
+      "published_sha256": "f30e3ab0b54d987031e2597be16f4e4b0d045696373c172c0a377f4f72891438",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-e4c21e0a-09/WATCHER-OBSERVATIONS.jsonl"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 1325,
+      "original_sha256": "1abe89105021b323f45536a2d1c6a405184bf5542350036359725c30b2eeed59",
+      "published": "raw/hq09-run/WATCHER-RESULT.json",
+      "published_bytes": 1325,
+      "published_sha256": "1abe89105021b323f45536a2d1c6a405184bf5542350036359725c30b2eeed59",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-e4c21e0a-09/WATCHER-RESULT.json"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 939,
+      "original_sha256": "8224f9b266cfd9e5ab9355cb182c428e85070ad264f3d7d10cae8b898d71328e",
+      "published": "raw/hq09-run/WATCHER-START.json",
+      "published_bytes": 939,
+      "published_sha256": "8224f9b266cfd9e5ab9355cb182c428e85070ad264f3d7d10cae8b898d71328e",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-e4c21e0a-09/WATCHER-START.json"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 6386,
+      "original_sha256": "bdb69ad0cc2fb2d1a853e8b76b961b50b20f99ffa3b4e7269eed798bbc589ce5",
+      "published": "raw/hq09-run/coordinate-original-compiler-capacity.py",
+      "published_bytes": 6386,
+      "published_sha256": "bdb69ad0cc2fb2d1a853e8b76b961b50b20f99ffa3b4e7269eed798bbc589ce5",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-e4c21e0a-09/coordinate-original-compiler-capacity.py"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 6494,
+      "original_sha256": "04cb1cbee85a2360a7a8a7394b0b251c4222062ce02897778a8a9d714b813326",
+      "published": "raw/hq09-run/coordinator-template.py",
+      "published_bytes": 6494,
+      "published_sha256": "04cb1cbee85a2360a7a8a7394b0b251c4222062ce02897778a8a9d714b813326",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-e4c21e0a-09/coordinator-template.py"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 246,
+      "original_sha256": "3d87677499b3388d1051e8382d29bbdbf8412b53cf8748803c889e0ec3523a66",
+      "published": "raw/hq09-run/coordinator.stdout.log",
+      "published_bytes": 246,
+      "published_sha256": "3d87677499b3388d1051e8382d29bbdbf8412b53cf8748803c889e0ec3523a66",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-e4c21e0a-09/coordinator.stdout.log"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 48445,
+      "original_sha256": "b2477df4b0b5e0a4c1409800509a5f23408117b702324fb5c2abea7873f5f59c",
+      "published": "raw/hq09-run/hq.stdout.log",
+      "published_bytes": 48445,
+      "published_sha256": "b2477df4b0b5e0a4c1409800509a5f23408117b702324fb5c2abea7873f5f59c",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-e4c21e0a-09/hq.stdout.log"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 8467,
+      "original_sha256": "908f3c37cbc4a6b15cd6365fbca71ed8d79421d04737053d62783f51a5d205df",
+      "published": "raw/hq09-run/supervise-original-hq-debug-app.py",
+      "published_bytes": 8467,
+      "published_sha256": "908f3c37cbc4a6b15cd6365fbca71ed8d79421d04737053d62783f51a5d205df",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-e4c21e0a-09/supervise-original-hq-debug-app.py"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published": "raw/hq09-run/supervisor.stdout.log",
+      "published_bytes": 0,
+      "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-e4c21e0a-09/supervisor.stdout.log"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 5963,
+      "original_sha256": "7bb14a8c05f8f4f994beadd3434f2fdf5f76f4fdbe3e4066c3d260daaba2b41e",
+      "published": "raw/hq09-run/wait-for-original-preparation-capacity.py",
+      "published_bytes": 5963,
+      "published_sha256": "7bb14a8c05f8f4f994beadd3434f2fdf5f76f4fdbe3e4066c3d260daaba2b41e",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-e4c21e0a-09/wait-for-original-preparation-capacity.py"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 1269,
+      "original_sha256": "d820c5cc93ab962a620b30426b065d729fc321ce519e75b9056977447ffae369",
+      "published": "raw/hq09-run/watcher.stdout.log",
+      "published_bytes": 1269,
+      "published_sha256": "d820c5cc93ab962a620b30426b065d729fc321ce519e75b9056977447ffae369",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-e4c21e0a-09/watcher.stdout.log"
+    },
+    {
+      "lossless_gzip": true,
+      "original_bytes": 48278249,
+      "original_sha256": "820e3f35cfa25e71b4a0da58833e43ee9b4b8cf4f3ec8b76a7736d4b8ac0bc3f",
+      "published": "raw/hq09/result.json.gz",
+      "published_bytes": 8603225,
+      "published_sha256": "350aae824857e059f3d57d628ee22c903bb981c227a2404924508cae3227305d",
+      "source": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/hq-stage2/result.json"
+    },
+    {
+      "lossless_gzip": true,
+      "original_bytes": 22440632,
+      "original_sha256": "625f4a190ed4ddb61731d4e39c5cb572ed7bfee96cba6771f39eed0a9ed99195",
+      "published": "raw/hq09/simulator-build-for-testing.log.gz",
+      "published_bytes": 1071849,
+      "published_sha256": "097695836e52b8ef4c018cb4e3c166565534948841418c13dd400a5d02d9fe91",
+      "source": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/hq-stage2/simulator-build-for-testing.log"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 1296,
+      "original_sha256": "b37f46561e2518004a45b8a64a5b2080c6a2b420df4f77f6db373c0bb8a09bc0",
+      "published": "raw/hq09/compiler-capacity-observations.jsonl",
+      "published_bytes": 1296,
+      "published_sha256": "b37f46561e2518004a45b8a64a5b2080c6a2b420df4f77f6db373c0bb8a09bc0",
+      "source": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/hq-stage2/compiler-capacity-observations.jsonl"
+    },
+    {
+      "lossless_gzip": false,
+      "original_bytes": 2534,
+      "original_sha256": "43c71f4acc3a3d6dafc134307bf98b18327f05c44d83eabf95d03252eacf74b5",
+      "published": "raw/original-cocoapods-module_map.rb",
+      "published_bytes": 2534,
+      "published_sha256": "43c71f4acc3a3d6dafc134307bf98b18327f05c44d83eabf95d03252eacf74b5",
+      "source": "/opt/homebrew/lib/ruby/gems/3.3.0/gems/cocoapods-1.17.0/lib/cocoapods/generator/module_map.rb"
+    }
+  ],
+  "schema": "otzaria.lossless-original-evidence-files/1"
+}

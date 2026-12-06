@@ -1,0 +1,12 @@
+{
+  "status": "ONE_LINE_COMPILER_BASELINE_PUBLISHED",
+  "head": "f181145e1076df676da8a9b03d7267f41a14fcf9",
+  "base": "7fb6edf920506a163f27e6a94e6b95f9ef9f3c1f",
+  "branch": "otz/library-capture-baseline-e4c21e0a",
+  "worktree": "/Users/m1/builds/otz-library-capture-baseline-e4c21e0a/source",
+  "path": "Source/Otzaria/Features/Settings/OtzariaLibraryUpdateView.swift",
+  "beforeSHA256": "70dd24e1ec7c97bc2a137321805ceb2fa06235355ff4962bde8804a796e3d95a",
+  "afterSHA256": "0409a8efe96fc001a879030cbf23cfd0dd74a1b18f8adc08c02c7b6f752fa4e1",
+  "diff": "diff --git a/Source/Otzaria/Features/Settings/OtzariaLibraryUpdateView.swift b/Source/Otzaria/Features/Settings/OtzariaLibraryUpdateView.swift\nindex 5440ae1ad..203287147 100644\n--- a/Source/Otzaria/Features/Settings/OtzariaLibraryUpdateView.swift\n+++ b/Source/Otzaria/Features/Settings/OtzariaLibraryUpdateView.swift\n@@ -70,7 +70,7 @@ final class OtzariaLibraryUpdateController {\n         canCancel = true\n         errorMessage = nil\n         progress = nil\n-        installTask = Task {\n+        installTask = Task { [self] in\n             var acquiredResourceOwner = false\n             defer {\n                 isInstalling = false\n",
+  "meaning": "Explicit strong capture matches the existing implicit strong owner; raw7fb compile failure retained; no runtime assertion or compiler flag changed"
+}

@@ -1,0 +1,10 @@
+{
+  "priorJob": "job_dabf093d0be4",
+  "priorStatus": "failed before commit; git diff --cached --check rejected raw patch blank context whitespace",
+  "rawPatch": {
+    "encoding": "UTF-8; exact git diff bytes",
+    "bytes": 19884,
+    "sha256": "59432305f00b98e8a4d105922e34412b8a71a167cc63dd950f9849ba68e3629b"
+  },
+  "correction": "lossless JSON and gzip only; no source/test/evidence normalization"
+}

@@ -1,0 +1,751 @@
+{
+  "nativeSource": "64daba70ea9b14379c894b020c792c9e81d6be2e",
+  "archiveStatusCorrection": "c414a3ddb28ef924180db0ec02b7142a4d9613bf",
+  "files": [
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/CAPTURE-BASELINE.json",
+      "bytes": 1367,
+      "sha256": "72e812a2c3523e27a004ac073e27e8ebbf9fe9d53c153633006a49e568d940ab"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/COMPILER-BASELINE.md",
+      "bytes": 4356,
+      "sha256": "18eced6128a78a51b3a694b9074d4396030c47eab2f32f2763850dc83f70edc9"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/ENCRYPTED-ARCHIVE-STATUS.json",
+      "bytes": 1140,
+      "sha256": "ebbb76952273ed285403991f9252a1681c780913ded079daec179b9728472b70"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/HANDOFF.md",
+      "bytes": 6530,
+      "sha256": "359d82f49c7aa9bc69a471ddb07df90ae90af61bd87c234efcae9528024e70c3"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/NATIVE-RAW-EVIDENCE.tar.gz",
+      "bytes": 928697,
+      "sha256": "e3a8d385667540a5083a0e0fb5eaf04c3ce41cb8c353cf3aa0e9b94425f5aae5"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/NATIVE-RAW-MANIFEST.json",
+      "bytes": 172700,
+      "sha256": "4fbfdf1ecb8684c4d0d53dbdf3fccaae5a3e52bfa0c0fcabfa8d5ba1e62cf5ca"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/OWNERSHIP.json",
+      "bytes": 62550,
+      "sha256": "c3a65272ec84908925ba843bfb8fb678b2d3723d07c7420b25a698ab0ccec142"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/PREPARATION-01-FAILED.json",
+      "bytes": 726,
+      "sha256": "99fc6e7e62f640b472595d03466ee449fb6d14b852e277664bb0a6103351eebe"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/PREPARATION.md",
+      "bytes": 4768,
+      "sha256": "dfc38fbc89b81f74d11a8e1fd3c3bf0005eab41d16563ad67d7f788f68e986e7"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/PRODUCT-SOURCE-BINDINGS.json",
+      "bytes": 1888,
+      "sha256": "606678e6dd97f97b515eb3a71c1640c031ab5aba20c55e585d16f53639a8e929"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/PRODUCT.diff",
+      "bytes": 4405,
+      "sha256": "ac445abc66d5b426b455c14f4c730670bc9f36d6147f38456804fa48fd18097c"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/SOURCE-BASE.json",
+      "bytes": 267,
+      "sha256": "5486fe7026993582fa6893d3786fade8102888b9c13659453320a99a50e52dd2"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/TRANSPORT-RESTORE.json",
+      "bytes": 581,
+      "sha256": "a2830c47240d866b0d3939df37662b1036ee2cde66227430c88e942f51dc59d4"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/UPSTREAM-PROVENANCE.json",
+      "bytes": 7179,
+      "sha256": "d79a45fc9df3b306e79851befa8f6dbbd9b000f3d37ec0b223c280f34194965c"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native01/ADMISSION01.json",
+      "bytes": 2415,
+      "sha256": "984dbcb4a20549d0e2dc4cd28cc94cb3bc4bce011a73ec0047438fead34bee07"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native01/ADMITTED01.json",
+      "bytes": 338,
+      "sha256": "4b8400cc55544fe5d961870f5fb36cbddc33e91ce50719fead5f4dab209f2db1"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native01/CLOSED-LEASE01.json",
+      "bytes": 1078,
+      "sha256": "df7b0d3eb04bc70d925f1720bdb08c909ac5f0474da6c0f10d2ae85308b1b783"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native01/NATIVE-COMMAND01.json",
+      "bytes": 449,
+      "sha256": "4ed2a24f1b32b6c52174dc4771514308a4a5a68291573ad5aae0e72fe809ab7c"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native01/NATIVE-CONTROLLER01.json",
+      "bytes": 709,
+      "sha256": "67a7baf6aa51f20e41b46c4c9283cafcf6b219f8d9128628e105b04a8d87e4cb"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native01/PREPARATION01.json",
+      "bytes": 444,
+      "sha256": "f099bd703a763db9727133fcf547e244387867f29603f6c2e4e371be004aac87"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native01/TERMINAL-PROCESSES01.json",
+      "bytes": 101,
+      "sha256": "af163ecd5ddab6ea372846cd4917e29a82a5b3223dd3a2d5fe59e37f69ae133d"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native01/native-attempt01/RESULT.json",
+      "bytes": 3462,
+      "sha256": "2f9e10b60979ef78d8b848e867105b023fb48cdafd1c7eb3f4eaf100a3ca8ea7"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native01/native-attempt01/TOOLCHAIN.json",
+      "bytes": 470,
+      "sha256": "802a2701359986750550874e4d0fd2b7a18ddad5c0e25760790a9e6596d13c90"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native01/native-attempt01/baseline/compile.stderr",
+      "bytes": 1311,
+      "sha256": "6cc6c86693c4ff27df6f969eb8d65785a918fdc92a3e211c1a2047ad56d99a88"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native01/native-attempt01/baseline/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native01/native-controller01.stderr",
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native01/native-controller01.stdout",
+      "bytes": 234,
+      "sha256": "f0b942774219197eac5067d99aa1dcdfe9bb534c1b71b107060a79757f6259e0"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native01/supervisor01.py",
+      "bytes": 7288,
+      "sha256": "d556eed4f3b93b5849b96128b3a5f58e3a31da2d3db49af14ff72dd8df9d04fc"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native01-raw7fb/ADMISSION01.json",
+      "bytes": 2415,
+      "sha256": "984dbcb4a20549d0e2dc4cd28cc94cb3bc4bce011a73ec0047438fead34bee07"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native01-raw7fb/ADMITTED01.json",
+      "bytes": 338,
+      "sha256": "4b8400cc55544fe5d961870f5fb36cbddc33e91ce50719fead5f4dab209f2db1"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native01-raw7fb/RESULT.json",
+      "bytes": 3462,
+      "sha256": "2f9e10b60979ef78d8b848e867105b023fb48cdafd1c7eb3f4eaf100a3ca8ea7"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native01-raw7fb/compile.stderr",
+      "bytes": 1311,
+      "sha256": "6cc6c86693c4ff27df6f969eb8d65785a918fdc92a3e211c1a2047ad56d99a88"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/ADMISSION02.json",
+      "bytes": 2678,
+      "sha256": "624126dc5efb9498978ffbb5c1a4bae544214e6d36d7817e5a491b7e44e443c0"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/ADMITTED02.json",
+      "bytes": 340,
+      "sha256": "2472d79b61be65f54948f340a3a5f0b7b8d5b6d63fc54e7da75f5c9f052b9afa"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/CLOSED-LEASE02.json",
+      "bytes": 1082,
+      "sha256": "b76eb17327b9fdf0109740f28cd57a4bdf84fb2ed65d19f924fdc81291d7eaf2"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/NATIVE-COMMAND02.json",
+      "bytes": 475,
+      "sha256": "e330f36707784e0399441deb1a40a5bf7f42b0c3a8f1a421a8fcc7f92653c644"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/NATIVE-CONTROLLER02.json",
+      "bytes": 1089,
+      "sha256": "1af320be22f932f4f939aca4b5c7ff84a0f6d546a5a4318c8a2e881ab4e34908"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/PREPARATION01.json",
+      "bytes": 446,
+      "sha256": "0e61e3c490b1225cbf71b7f94338a3d9610aedf9c7b69a25e34742c8a4c931a5"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/RESULT-CLASSIFICATION02.json",
+      "bytes": 8938,
+      "sha256": "c430f290f18a849e3b21f6ef081c3ef51121cc6f839692d410338a7ed31c192a"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/TERMINAL-PROCESSES02.json",
+      "bytes": 101,
+      "sha256": "7cb9e108f51271554ffe70527d5448235d2da002890a0cbeaaba6aa310b04825"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/RESULT.json",
+      "bytes": 88334,
+      "sha256": "d019e5c1e657f039db173f0169df3540aa7a349225e56e5b036ad3e678a4ab4c"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/TOOLCHAIN.json",
+      "bytes": 470,
+      "sha256": "802a2701359986750550874e4d0fd2b7a18ddad5c0e25760790a9e6596d13c90"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/bootstrap_cancel_retires_progress.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/bootstrap_cancel_retires_progress.stdout",
+      "bytes": 463,
+      "sha256": "927df5b4e98a1e7da1c11ae2649b3bce543a37e964166d74bbf831cdaffefb1b"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/bootstrap_idle_cancel_preserves_foreign_corpus.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/bootstrap_idle_cancel_preserves_foreign_corpus.stdout",
+      "bytes": 735,
+      "sha256": "acce73cf62854831f770c9473b4eddeb75159a03df4b5eb74340c4d3ddb07b61"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/bootstrap_idle_cancel_preserves_foreign_database.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/bootstrap_idle_cancel_preserves_foreign_database.stdout",
+      "bytes": 716,
+      "sha256": "c31986dd5fa3d537e88a152a98d633141245da3f31e4a578962f3604da2d9e77"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/bootstrap_owned_database_cancel_preserves_optional_search_owners.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/bootstrap_owned_database_cancel_preserves_optional_search_owners.stdout",
+      "bytes": 591,
+      "sha256": "24575f1cc31b41c6557f9ddd6212706969f5fda57af076424198a3f3bf1948b4"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/bootstrap_pre_admission_cancel_does_not_enter_adapter.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/bootstrap_pre_admission_cancel_does_not_enter_adapter.stdout",
+      "bytes": 497,
+      "sha256": "65db7c9d211960186092b8bb292d835f56c1f51a22b053ce03a9313f2a2053dd"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/bootstrap_pre_admission_cancel_preserves_foreign_database.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/bootstrap_pre_admission_cancel_preserves_foreign_database.stdout",
+      "bytes": 725,
+      "sha256": "d420920c0846f72ad0d40daa5becd92c1b086e52ebf753da35e9b943882f54b7"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/bootstrap_promotion_finishes_after_cancel.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/bootstrap_promotion_finishes_after_cancel.stdout",
+      "bytes": 574,
+      "sha256": "9620238ed08ed1fce193867729bc332130208d2e921a05d3c12247e181b0600d"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/bootstrap_retry_accepts_only_current_progress.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/bootstrap_retry_accepts_only_current_progress.stdout",
+      "bytes": 527,
+      "sha256": "870d96c848df386f15d7f6627c364b6391b8bf7e48b71f91d74c910c16305d96"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/bootstrap_terminal_failure_retires_progress.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/bootstrap_terminal_failure_retires_progress.stdout",
+      "bytes": 468,
+      "sha256": "3bad4d103ac3231d2e63108a5354ae78941e8b439a5730c6e25936da0dcd5e7b"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/bootstrap_terminal_success_retires_progress.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/bootstrap_terminal_success_retires_progress.stdout",
+      "bytes": 643,
+      "sha256": "cd7d216c643f2dd5028d42c7f0fdf2998ff19abe53358707edbcff25751dcd8b"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_cancel_retires_progress_before_drain.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_cancel_retires_progress_before_drain.stdout",
+      "bytes": 518,
+      "sha256": "eb8a57948d98c6d480ab5b88dc1173de5a7a65dbdb9e4caa7d146fa3485640d4"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_changed_selection_before_promotion_preserves_previous_snapshot.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_changed_selection_before_promotion_preserves_previous_snapshot.stdout",
+      "bytes": 490,
+      "sha256": "c983aca5d4dafc2cd2e0d8dac29632fa0c0982c8349d690594f2db5a277121eb"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_changed_selection_rejects_before_admission.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_changed_selection_rejects_before_admission.stdout",
+      "bytes": 383,
+      "sha256": "dcec5f1e963cf9df13be26349706a58dcc62338007ad4fcd03068c6df2379302"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_corpus_cancel_drains_original_child.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_corpus_cancel_drains_original_child.stdout",
+      "bytes": 522,
+      "sha256": "106e8253d1baa90e47b6420f2347df1e1c04b543607ee61305d7a3ba24d1d27a"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_corpus_promotion_ignores_late_cancel.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_corpus_promotion_ignores_late_cancel.stdout",
+      "bytes": 574,
+      "sha256": "82beb36a02c42c6e4f0e6abb6d560e977bef6721aaa45da935d9034a63ffae4b"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_database_promotion_ignores_late_cancel.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_database_promotion_ignores_late_cancel.stdout",
+      "bytes": 544,
+      "sha256": "9119ccde75cb07ce31a991ff79feecf8e51d8e809feb7c9927f790badc0dee52"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_idle_cancel_preserves_foreign_database.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_idle_cancel_preserves_foreign_database.stdout",
+      "bytes": 545,
+      "sha256": "7f4801cafced8886e7ed2b9fd8844775c8d6f4af4821f4d4a1419cc06897ecb2"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_live_progress_is_published.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_live_progress_is_published.stdout",
+      "bytes": 454,
+      "sha256": "3216b787122e5f38f5064ad68edfc6a90e12e7b124f985a929caacfeac54223f"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_owned_database_cancel_drains_original_child.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_owned_database_cancel_drains_original_child.stdout",
+      "bytes": 472,
+      "sha256": "2527b7002179448913341cf99f99af0753f9d107773b77cac2638b2659274c56"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_pre_admission_cancel_does_not_acquire_resources.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_pre_admission_cancel_does_not_acquire_resources.stdout",
+      "bytes": 597,
+      "sha256": "3c524a02903046c06a9c8a2498cf23a2a1950f99321572b1b6aaccfa8aa55b88"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_pre_admission_cancel_preserves_foreign_corpus.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_pre_admission_cancel_preserves_foreign_corpus.stdout",
+      "bytes": 732,
+      "sha256": "87131618494da52c2427bebc92c560d8085445d03384baae19f0f189222bdb13"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_pre_admission_cancel_preserves_foreign_database.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_pre_admission_cancel_preserves_foreign_database.stdout",
+      "bytes": 656,
+      "sha256": "5d0ec0a7670964888b3f220984690bfc6f2c0d33266688e3c0374a65f9d4db6b"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_retry_after_cancel_rejects_old_progress.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_retry_after_cancel_rejects_old_progress.stdout",
+      "bytes": 625,
+      "sha256": "26c0c103baf7ffde73fea5629dbf31f51324d35cca499b77df9a7e1f06786bcc"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_retry_after_failure_rejects_old_progress.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_retry_after_failure_rejects_old_progress.stdout",
+      "bytes": 607,
+      "sha256": "804e64b2243651cb5c085e7f5e57fae5e5d20211a9c831d3b2b9a8d0b70a8c8a"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_terminal_completion_retires_progress.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_terminal_completion_retires_progress.stdout",
+      "bytes": 541,
+      "sha256": "93f5ee54450f399b3f92b82a4b08b9fcba240a70905e5fb89c54a0e3361af5d0"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/bootstrap_cancel_retires_progress.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/bootstrap_cancel_retires_progress.stdout",
+      "bytes": 419,
+      "sha256": "30817013052c98167585acff0866dc0d3a04b1d8905cf89d1e41c04f6bd60eb1"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/bootstrap_idle_cancel_preserves_foreign_corpus.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/bootstrap_idle_cancel_preserves_foreign_corpus.stdout",
+      "bytes": 559,
+      "sha256": "344dd8c94a95626fab1b112d5de1a6c0d20239679ff7cac9478816a3c47328c5"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/bootstrap_idle_cancel_preserves_foreign_database.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/bootstrap_idle_cancel_preserves_foreign_database.stdout",
+      "bytes": 529,
+      "sha256": "d5129bccc17d95b184cc7f85a39a694c814ee1e1664e1f3743d14bd5cbad42ea"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/bootstrap_owned_database_cancel_preserves_optional_search_owners.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/bootstrap_owned_database_cancel_preserves_optional_search_owners.stdout",
+      "bytes": 450,
+      "sha256": "9214a33bdea36050e7eed3f18960d414aa89fd80eca8201cdd5de0ef61f9c047"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/bootstrap_pre_admission_cancel_does_not_enter_adapter.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/bootstrap_pre_admission_cancel_does_not_enter_adapter.stdout",
+      "bytes": 369,
+      "sha256": "244e0dc966778944318acb644921064fcb41fc0ed8063e96ac84748233967808"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/bootstrap_pre_admission_cancel_preserves_foreign_database.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/bootstrap_pre_admission_cancel_preserves_foreign_database.stdout",
+      "bytes": 538,
+      "sha256": "b5755929d3d8de6095b9bfad65ec786f895684796b297e802169c05db7c6073c"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/bootstrap_promotion_finishes_after_cancel.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/bootstrap_promotion_finishes_after_cancel.stdout",
+      "bytes": 530,
+      "sha256": "bc3b104d2b4f9a9697bc876bb177127fb3ac77cc9cb05f54aa687e5b2da4c542"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/bootstrap_retry_accepts_only_current_progress.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/bootstrap_retry_accepts_only_current_progress.stdout",
+      "bytes": 483,
+      "sha256": "f819c6921040e18f4b8fdfca3572265e909c216607f1f7188288c4db2c04fcd2"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/bootstrap_terminal_failure_retires_progress.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/bootstrap_terminal_failure_retires_progress.stdout",
+      "bytes": 410,
+      "sha256": "2762c23c53145629c7ef483d1957469d468ff539d17ee1fe5fb82e32e0d207fd"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/bootstrap_terminal_success_retires_progress.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/bootstrap_terminal_success_retires_progress.stdout",
+      "bytes": 585,
+      "sha256": "07d19cb88b66fe80853717cb1f29c6b94f15d7094022816ec2c17aff484fccb6"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_cancel_retires_progress_before_drain.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_cancel_retires_progress_before_drain.stdout",
+      "bytes": 465,
+      "sha256": "5b56693ad621eebfa2cf2eaedae77c545a57676f99329afce87209c91dfcede1"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_changed_selection_before_promotion_preserves_previous_snapshot.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_changed_selection_before_promotion_preserves_previous_snapshot.stdout",
+      "bytes": 490,
+      "sha256": "c983aca5d4dafc2cd2e0d8dac29632fa0c0982c8349d690594f2db5a277121eb"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_changed_selection_rejects_before_admission.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_changed_selection_rejects_before_admission.stdout",
+      "bytes": 383,
+      "sha256": "dcec5f1e963cf9df13be26349706a58dcc62338007ad4fcd03068c6df2379302"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_corpus_cancel_drains_original_child.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_corpus_cancel_drains_original_child.stdout",
+      "bytes": 522,
+      "sha256": "106e8253d1baa90e47b6420f2347df1e1c04b543607ee61305d7a3ba24d1d27a"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_corpus_promotion_ignores_late_cancel.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_corpus_promotion_ignores_late_cancel.stdout",
+      "bytes": 574,
+      "sha256": "82beb36a02c42c6e4f0e6abb6d560e977bef6721aaa45da935d9034a63ffae4b"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_database_promotion_ignores_late_cancel.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_database_promotion_ignores_late_cancel.stdout",
+      "bytes": 544,
+      "sha256": "9119ccde75cb07ce31a991ff79feecf8e51d8e809feb7c9927f790badc0dee52"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_idle_cancel_preserves_foreign_database.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_idle_cancel_preserves_foreign_database.stdout",
+      "bytes": 545,
+      "sha256": "7f4801cafced8886e7ed2b9fd8844775c8d6f4af4821f4d4a1419cc06897ecb2"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_live_progress_is_published.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_live_progress_is_published.stdout",
+      "bytes": 454,
+      "sha256": "3216b787122e5f38f5064ad68edfc6a90e12e7b124f985a929caacfeac54223f"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_owned_database_cancel_drains_original_child.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_owned_database_cancel_drains_original_child.stdout",
+      "bytes": 472,
+      "sha256": "2527b7002179448913341cf99f99af0753f9d107773b77cac2638b2659274c56"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_pre_admission_cancel_does_not_acquire_resources.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_pre_admission_cancel_does_not_acquire_resources.stdout",
+      "bytes": 388,
+      "sha256": "fa98b91a3e28ac330650a2a6f91e3ed0a6d5f51e27aec2c1b6faf36936593f57"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_pre_admission_cancel_preserves_foreign_corpus.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_pre_admission_cancel_preserves_foreign_corpus.stdout",
+      "bytes": 584,
+      "sha256": "fa70909d2aa01ae6c770d3a182f222dd20e9becb4fceeaaaf8c288123cdcd6d0"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_pre_admission_cancel_preserves_foreign_database.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_pre_admission_cancel_preserves_foreign_database.stdout",
+      "bytes": 554,
+      "sha256": "3b15c5e4ba95f6a6d325162c65663017b7b7cc116e4633f27b2f15df72378058"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_retry_after_cancel_rejects_old_progress.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_retry_after_cancel_rejects_old_progress.stdout",
+      "bytes": 554,
+      "sha256": "4bba235c7dbd5abe96a2693f1257a70148684ef7af169586ac632bb2c16c1e58"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_retry_after_failure_rejects_old_progress.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_retry_after_failure_rejects_old_progress.stdout",
+      "bytes": 536,
+      "sha256": "4d88f2874116ec430e65fd2b4eba06d48f8982f68c62c3f62c8363022e38e13a"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_terminal_completion_retires_progress.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_terminal_completion_retires_progress.stdout",
+      "bytes": 541,
+      "sha256": "93f5ee54450f399b3f92b82a4b08b9fcba240a70905e5fb89c54a0e3361af5d0"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-controller02.stderr",
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/native-controller02.stdout",
+      "bytes": 542,
+      "sha256": "952ed36352e555d46847fa31a0235a7d37bb57fec890f68a2f78a22df4887f74"
+    },
+    {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/native02/supervisor02.py",
+      "bytes": 7300,
+      "sha256": "b231b2a5d09ffcd4ca2212a0d734fd288cf8a50edfdeadcf4f3eb1d64970c9e9"
+    }
+  ]
+}

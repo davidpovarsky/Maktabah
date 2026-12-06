@@ -1,0 +1,153 @@
+[
+  {
+    "args": [
+      "status",
+      "--porcelain=v1"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "branch",
+      "--show-current"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "ls-remote",
+      "--heads",
+      "origin",
+      "refs/heads/otz/continuation-product-next-e4c21e0a"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "ls-remote",
+      "--heads",
+      "origin",
+      "refs/heads/otz/continuation-next-e4c21e0a"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "fetch",
+      "--no-tags",
+      "origin",
+      "18630a44821aaf95ecb1a130d56abf6eec4c8793"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "merge-base",
+      "--is-ancestor",
+      "7fb6edf920506a163f27e6a94e6b95f9ef9f3c1f",
+      "18630a44821aaf95ecb1a130d56abf6eec4c8793"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "diff",
+      "--name-only",
+      "7fb6edf920506a163f27e6a94e6b95f9ef9f3c1f",
+      "18630a44821aaf95ecb1a130d56abf6eec4c8793"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "merge",
+      "--no-ff",
+      "--no-edit",
+      "18630a44821aaf95ecb1a130d56abf6eec4c8793",
+      "-m",
+      "Preserve installation cancellation ownership and progress lifetime"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "fetch",
+      "--no-tags",
+      "origin",
+      "2a4cd730955f33c6e2ab73434ecda07152a4d404"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "merge-base",
+      "--is-ancestor",
+      "7fb6edf920506a163f27e6a94e6b95f9ef9f3c1f",
+      "2a4cd730955f33c6e2ab73434ecda07152a4d404"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "diff",
+      "--name-only",
+      "7fb6edf920506a163f27e6a94e6b95f9ef9f3c1f",
+      "2a4cd730955f33c6e2ab73434ecda07152a4d404"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "merge",
+      "--no-ff",
+      "--no-edit",
+      "2a4cd730955f33c6e2ab73434ecda07152a4d404",
+      "-m",
+      "Restore durable reader TOC selection through original session owners"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "diff",
+      "--name-only",
+      "32218fca0edc3e8ff7a2ae550aba4cedc330df41",
+      "HEAD"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "diff",
+      "--check",
+      "32218fca0edc3e8ff7a2ae550aba4cedc330df41",
+      "HEAD",
+      "--",
+      "Source",
+      "Scripts",
+      "Tests"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "status",
+      "--porcelain=v1"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0
+  }
+]

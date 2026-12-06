@@ -29,6 +29,7 @@ struct ReaderState: Codable {
 
     // Sidebar/TOC State
     var expandedNodeIDs: [Int] = [] // IDs of expanded items
+    var selectedTOCStructure: ReaderTOCStructureSelection?
     var sidebarScrollPosition: CGPoint? // Scroll position of outline view
 
     /// Khusus untuk Author mode - menentukan apa yang ditampilkan
@@ -94,7 +95,7 @@ struct ReaderState: Codable {
     enum CodingKeys: String, CodingKey {
         case currentBook, currentLocator, currentPage, currentID, currentPart, currentRowi
         case selectedTextVersion
-        case isSidebarCollapsed, expandedNodeIDs, sidebarScrollPosition
+        case isSidebarCollapsed, expandedNodeIDs, sidebarScrollPosition, selectedTOCStructure
         case authorDisplayMode, scrollPosition, selectedRange, studyLayout
         case authorTarjamahResults, authorRowiMode, authorSearchQuery
         case searchResults, searchQuery, searchModeRaw, searchNearDistance
@@ -111,6 +112,7 @@ struct ReaderState: Codable {
         currentRowi = try container.decodeIfPresent(Rowi.self, forKey: .currentRowi)
         isSidebarCollapsed = try container.decodeIfPresent(Bool.self, forKey: .isSidebarCollapsed) ?? false
         expandedNodeIDs = try container.decodeIfPresent([Int].self, forKey: .expandedNodeIDs) ?? []
+        selectedTOCStructure = try container.decodeIfPresent(ReaderTOCStructureSelection.self, forKey: .selectedTOCStructure)
         sidebarScrollPosition = try container.decodeIfPresent(CGPoint.self, forKey: .sidebarScrollPosition)
         authorDisplayMode = try container.decodeIfPresent(AuthorDisplayMode.self, forKey: .authorDisplayMode)
         scrollPosition = try container.decodeIfPresent(CGPoint.self, forKey: .scrollPosition)
@@ -155,6 +157,7 @@ extension ReaderState: Equatable {
             && lhs.selectedRange == rhs.selectedRange
             && lhs.studyLayout == rhs.studyLayout
             && lhs.sidebarScrollPosition == rhs.sidebarScrollPosition
+            && lhs.selectedTOCStructure == rhs.selectedTOCStructure
     }
 }
 

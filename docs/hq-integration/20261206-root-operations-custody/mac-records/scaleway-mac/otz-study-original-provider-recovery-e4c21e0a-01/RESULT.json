@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "status": "PASS_ORIGINAL_RAW_INPUT_RECOVERED",
+  "started": "2026-12-06T21:09:59.317722+00:00",
+  "freeBefore": 34708393984,
+  "peers": 0,
+  "growth": 67108864,
+  "lease": "/Users/m1/.local/state/mac-storage/leases/03247e5b58510bc1ef99cb58.json",
+  "sourceURL": "https://github.com/davidpovarsky/Maktabah/releases/download/otzaria-miniTest10-v6/miniTest10-seforim.db.zst",
+  "scope": "recover exact originally published two-provider oracle input, no new provider pack, native test or installed corpus",
+  "release": {
+    "id": 410332048,
+    "tag_name": "otzaria-miniTest10-v6",
+    "created_at": "2026-10-12T07:30:09Z",
+    "published_at": "2026-10-12T07:46:59Z",
+    "draft": false,
+    "prerelease": false,
+    "target_commitish": "fc191523906b08fc57b0a19b29d1c8fef9f2a129"
+  },
+  "asset": {
+    "id": 633067694,
+    "name": "miniTest10-seforim.db.zst",
+    "size": 7774478,
+    "digest": "sha256:e9e6dedd2ceaadbe46234612c359e5bd8add00c348be8eaeba85cf029fa5c4d3",
+    "created_at": "2026-10-12T07:46:55Z",
+    "updated_at": "2026-10-12T07:46:56Z",
+    "content_type": "application/octet-stream",
+    "browser_download_url": "https://github.com/davidpovarsky/Maktabah/releases/download/otzaria-miniTest10-v6/miniTest10-seforim.db.zst"
+  },
+  "compressed": {
+    "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/inputs/otzaria-official-miniTest10.db.zst",
+    "bytes": 7774478,
+    "sha256": "e9e6dedd2ceaadbe46234612c359e5bd8add00c348be8eaeba85cf029fa5c4d3"
+  },
+  "originalDatabase": {
+    "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/inputs/otzaria-official-miniTest10.db",
+    "bytes": 15470592,
+    "sha256": "d3d9bfcc2320a987a0391ad23fa72abcf6fd1fa0f3cba95adc05096e05a9edef"
+  },
+  "ended": "2026-12-06T21:10:00.626961+00:00",
+  "freeAfter": 34685042688
+}

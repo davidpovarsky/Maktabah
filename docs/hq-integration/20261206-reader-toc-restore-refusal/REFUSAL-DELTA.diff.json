@@ -1,0 +1,7 @@
+{
+  "base": "f751b9ad09e3ad338f26aca6f5515fe3ff91c980",
+  "source": "158866492d2fc9776edbb36b8c6d48fdeffb8160",
+  "bytes": 988,
+  "sha256": "ea0b751b71c78c4810a67f0ed201f00619273405a4b32530ec64733a7a395f3e",
+  "diff": "diff --git a/Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift b/Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift\nindex a82574473..e98dbbc63 100644\n--- a/Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift\n+++ b/Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift\n@@ -116,6 +116,8 @@ extension ReaderViewModel {\n     @MainActor\n     func beginMacBackendRestore(from state: ReaderState) -> MacReaderContentLoad? {\n         guard state.hasContent, let book = state.currentBook else { return nil }\n+        guard let work = book.backendLocator,\n+              state.currentLocator.map({ $0.backend == work.backend && $0.workKey == work.workKey }) ?? true else { return nil }\n         restoreTOCStructureSelection(state.selectedTOCStructure, for: book)\n         return beginMacBackendContent(book: book, locator: state.currentLocator,\n             initialContentID: state.currentID, versionIntent: .init(selection: state.selectedTextVersion))\n"
+}

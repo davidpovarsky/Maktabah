@@ -1,0 +1,245 @@
+{
+  "schema": "otzaria-cancellation-owner-inputs/v1",
+  "base": "f181145e1076df676da8a9b03d7267f41a14fcf9",
+  "candidateCheckoutBaseAtPreparation": "d90a51dfd60e9494ea6a0a4f10fa2722cdca120e",
+  "sourceBindings": [
+    {
+      "path": "Source/UI/iOS/Managers/BootstrapManager.swift",
+      "base": "f181145e1076df676da8a9b03d7267f41a14fcf9",
+      "bytes": 21323,
+      "sha256": "e6f3ba69a6cb003d58bb40360eb73b591a5a1cdde6193d1df2107c5780cac187"
+    },
+    {
+      "path": "Source/Otzaria/Features/Settings/OtzariaLibraryUpdateView.swift",
+      "base": "f181145e1076df676da8a9b03d7267f41a14fcf9",
+      "bytes": 14149,
+      "sha256": "0409a8efe96fc001a879030cbf23cfd0dd74a1b18f8adc08c02c7b6f752fa4e1"
+    },
+    {
+      "path": "Source/Otzaria/Bootstrap/OtzariaBootstrapAdapter.swift",
+      "base": "f181145e1076df676da8a9b03d7267f41a14fcf9",
+      "bytes": 13034,
+      "sha256": "423a59d047c224cb7b3c0aa1335d919bb6b5d976a660400500c82918591dc72d"
+    },
+    {
+      "path": "Source/Otzaria/Bootstrap/OtzariaDatabaseDownloadModels.swift",
+      "base": "f181145e1076df676da8a9b03d7267f41a14fcf9",
+      "bytes": 17491,
+      "sha256": "bce1f3d267684384b1235a3d23b05cdcddad2ac9ea0029d55f536f9063192d9f"
+    },
+    {
+      "path": "Source/Otzaria/Bootstrap/OtzariaLibraryUpdatePolicy.swift",
+      "base": "f181145e1076df676da8a9b03d7267f41a14fcf9",
+      "bytes": 4136,
+      "sha256": "70ae95a11fe93a1c87c1c732822e864f9b07895c3fb39873074eb6e723b8c11d"
+    },
+    {
+      "path": "Source/Core/Database/CoreDatabaseDownloader.swift",
+      "base": "f181145e1076df676da8a9b03d7267f41a14fcf9",
+      "bytes": 20267,
+      "sha256": "259b3c4526515eefd1f3df410cb365962846554c6f6f053376443ca344627f0c"
+    },
+    {
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "base": "f181145e1076df676da8a9b03d7267f41a14fcf9",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "path": "Source/LibraryBackend/BackendCoordinator.swift",
+      "base": "f181145e1076df676da8a9b03d7267f41a14fcf9",
+      "bytes": 39930,
+      "sha256": "1edb32c791991cf8756a16bbc2876f01a96e6aa680bbef3d09d04bf3c4065250"
+    },
+    {
+      "path": "Source/Otzaria/Bootstrap/OtzariaDatabaseBootstrapService.swift",
+      "base": "f181145e1076df676da8a9b03d7267f41a14fcf9",
+      "bytes": 11600,
+      "sha256": "1a5e4afbb177c51d8653294c80cf2c405ae31207acb446d225fc344215e26167"
+    },
+    {
+      "path": "Source/UI/iOS/Managers/BootstrapManager.swift",
+      "variant": "baseline",
+      "originalBytes": 21323,
+      "originalSHA256": "e6f3ba69a6cb003d58bb40360eb73b591a5a1cdde6193d1df2107c5780cac187",
+      "testAppendBytes": 195,
+      "compiledSHA256": "a2afd7ea764e30978b56ae61dc0357d4eb236883c993ff06292477eaa219a8e8"
+    },
+    {
+      "path": "Source/Otzaria/Features/Settings/OtzariaLibraryUpdateView.swift",
+      "variant": "baseline",
+      "originalBytes": 14149,
+      "originalSHA256": "0409a8efe96fc001a879030cbf23cfd0dd74a1b18f8adc08c02c7b6f752fa4e1",
+      "testAppendBytes": 198,
+      "compiledSHA256": "08a247be293fe6f9ee5ef1250641bb0d83c0690f1378fadd64b9656b6f4a4135"
+    },
+    {
+      "path": "Source/UI/iOS/Managers/BootstrapManager.swift",
+      "variant": "candidate",
+      "originalBytes": 21573,
+      "originalSHA256": "4b3970fef94f04d6f42e99b1510017191b9f1d11ecf5eba9e33ee8898907a536",
+      "testAppendBytes": 195,
+      "compiledSHA256": "64b0aa34e1164803285ef3fdb0fd7434eedf3a3e8d2950d4c1eb4779dfba647e"
+    },
+    {
+      "path": "Source/Otzaria/Features/Settings/OtzariaLibraryUpdateView.swift",
+      "variant": "candidate",
+      "originalBytes": 14504,
+      "originalSHA256": "c74c2d2ab01321f0bbfcb2fefe61a07b370637ab50a7fa782c537e5648d61a41",
+      "testAppendBytes": 198,
+      "compiledSHA256": "a25ef654da957089dda2ec374dc3cf9dbc244dd955efc2b79733f2692bacdd2e"
+    }
+  ],
+  "sources": {
+    "baseline": [
+      "baseline/BootstrapManager.swift",
+      "baseline/OtzariaLibraryUpdateView.swift",
+      "common/CancellationOwnerControls.swift",
+      "common/CancellationOwnerFixtures.swift",
+      "common/OriginalStateModels.swift",
+      "common/OtzariaBootstrapAdapter.swift",
+      "common/OtzariaDatabaseDownloadModels.swift",
+      "common/OtzariaLibraryUpdatePolicy.swift"
+    ],
+    "candidate": [
+      "candidate/BootstrapManager.swift",
+      "candidate/OtzariaLibraryUpdateView.swift",
+      "common/CancellationOwnerControls.swift",
+      "common/CancellationOwnerFixtures.swift",
+      "common/OriginalStateModels.swift",
+      "common/OtzariaBootstrapAdapter.swift",
+      "common/OtzariaDatabaseDownloadModels.swift",
+      "common/OtzariaLibraryUpdatePolicy.swift"
+    ]
+  },
+  "files": [
+    {
+      "path": "CASES.json",
+      "bytes": 2758,
+      "sha256": "201ef4a5594f97d9f8f4aa558ab304a926bffc422e4a2a8c89c0dfa5ba5bbadc"
+    },
+    {
+      "path": "baseline/BootstrapManager.swift",
+      "bytes": 21518,
+      "sha256": "a2afd7ea764e30978b56ae61dc0357d4eb236883c993ff06292477eaa219a8e8"
+    },
+    {
+      "path": "baseline/OtzariaLibraryUpdateView.swift",
+      "bytes": 14347,
+      "sha256": "08a247be293fe6f9ee5ef1250641bb0d83c0690f1378fadd64b9656b6f4a4135"
+    },
+    {
+      "path": "candidate/BootstrapManager.swift",
+      "bytes": 21768,
+      "sha256": "64b0aa34e1164803285ef3fdb0fd7434eedf3a3e8d2950d4c1eb4779dfba647e"
+    },
+    {
+      "path": "candidate/OtzariaLibraryUpdateView.swift",
+      "bytes": 14702,
+      "sha256": "a25ef654da957089dda2ec374dc3cf9dbc244dd955efc2b79733f2692bacdd2e"
+    },
+    {
+      "path": "common/CancellationOwnerControls.swift",
+      "bytes": 26442,
+      "sha256": "f795b1fe78795431a7fe857cdbadc34b83ddf4d0e4f06829d8c53ab56d43dc0f"
+    },
+    {
+      "path": "common/CancellationOwnerFixtures.swift",
+      "bytes": 20487,
+      "sha256": "dd3c633cf4dc3102135add17894f6dd26ad69081dba52c3c42ea4024786b9c77"
+    },
+    {
+      "path": "common/OriginalStateModels.swift",
+      "bytes": 1122,
+      "sha256": "8397ef8f9cb88d5dd675903e8fc5b5ac314bedf4503d4413698a1261aa9da918"
+    },
+    {
+      "path": "common/OtzariaBootstrapAdapter.swift",
+      "bytes": 13034,
+      "sha256": "423a59d047c224cb7b3c0aa1335d919bb6b5d976a660400500c82918591dc72d"
+    },
+    {
+      "path": "common/OtzariaDatabaseDownloadModels.swift",
+      "bytes": 17491,
+      "sha256": "bce1f3d267684384b1235a3d23b05cdcddad2ac9ea0029d55f536f9063192d9f"
+    },
+    {
+      "path": "common/OtzariaLibraryUpdatePolicy.swift",
+      "bytes": 4136,
+      "sha256": "70ae95a11fe93a1c87c1c732822e864f9b07895c3fb39873074eb6e723b8c11d"
+    },
+    {
+      "path": "original-source/Source/Core/Database/CoreDatabaseDownloader.swift",
+      "bytes": 20267,
+      "sha256": "259b3c4526515eefd1f3df410cb365962846554c6f6f053376443ca344627f0c"
+    },
+    {
+      "path": "original-source/Source/LibraryBackend/BackendCoordinator.swift",
+      "bytes": 39930,
+      "sha256": "1edb32c791991cf8756a16bbc2876f01a96e6aa680bbef3d09d04bf3c4065250"
+    },
+    {
+      "path": "original-source/Source/LibraryBackend/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "path": "original-source/Source/Otzaria/Bootstrap/OtzariaBootstrapAdapter.swift",
+      "bytes": 13034,
+      "sha256": "423a59d047c224cb7b3c0aa1335d919bb6b5d976a660400500c82918591dc72d"
+    },
+    {
+      "path": "original-source/Source/Otzaria/Bootstrap/OtzariaDatabaseBootstrapService.swift",
+      "bytes": 11600,
+      "sha256": "1a5e4afbb177c51d8653294c80cf2c405ae31207acb446d225fc344215e26167"
+    },
+    {
+      "path": "original-source/Source/Otzaria/Bootstrap/OtzariaDatabaseDownloadModels.swift",
+      "bytes": 17491,
+      "sha256": "bce1f3d267684384b1235a3d23b05cdcddad2ac9ea0029d55f536f9063192d9f"
+    },
+    {
+      "path": "original-source/Source/Otzaria/Bootstrap/OtzariaLibraryUpdatePolicy.swift",
+      "bytes": 4136,
+      "sha256": "70ae95a11fe93a1c87c1c732822e864f9b07895c3fb39873074eb6e723b8c11d"
+    },
+    {
+      "path": "original-source/Source/Otzaria/Features/Settings/OtzariaLibraryUpdateView.swift",
+      "bytes": 14149,
+      "sha256": "0409a8efe96fc001a879030cbf23cfd0dd74a1b18f8adc08c02c7b6f752fa4e1"
+    },
+    {
+      "path": "original-source/Source/UI/iOS/Managers/BootstrapManager.swift",
+      "bytes": 21323,
+      "sha256": "e6f3ba69a6cb003d58bb40360eb73b591a5a1cdde6193d1df2107c5780cac187"
+    },
+    {
+      "path": "run_cancellation_owner.py",
+      "bytes": 5303,
+      "sha256": "04588c6816b0c513cb01bf2842c18945340abc0c83e45b8d274c6ec83e4f08e8"
+    }
+  ],
+  "excerpts": [
+    {
+      "source": "Source/Core/Database/CoreDatabaseDownloader.swift",
+      "sha256": "bf09fa84c9205c34df3e3b27f385f314f66a5f00d9ff4664d71dec8053a20359",
+      "bytes": 491
+    },
+    {
+      "source": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "sha256": "3e1b68972f6f96265bc18c7960064be8d7bc3757f73d1a095d45dfb2e4f166d6",
+      "bytes": 595
+    },
+    {
+      "source": "Source/LibraryBackend/BackendCoordinator.swift",
+      "sha256": "0098fc3ea01679da095f77fd3185788640036165f81511c2ce8562012517886e",
+      "bytes": 877
+    },
+    {
+      "source": "Source/Otzaria/Bootstrap/OtzariaDatabaseBootstrapService.swift",
+      "sha256": "39c2cf123d5a9765e24319e1c01fa146d07fa71461c0f028b772f482c8916a79",
+      "bytes": 313
+    }
+  ],
+  "scope": "Whole Bootstrap and Settings files, unchanged original adapter/models/policy; exact original Core progress/BackendID/exclusive-resource/Preparation declarations. Explicit network/storage/engine and remaining app-host ports. macOS SwiftUI/Observation compilation; no iOS navigation/UI, database, installer, native engine or full-app acceptance."
+}

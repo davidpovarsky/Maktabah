@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-06T21:23:29.731528+00:00",
+  "before_bytes": 27266678784,
+  "incremental_bytes": 536870912,
+  "os_margin_bytes": 4294967296,
+  "required_with_live_peers": 4831838208,
+  "peers": [],
+  "load": [
+    53.6796875,
+    63.8642578125,
+    46.90380859375
+  ],
+  "source": "d90a51dfd60e9494ea6a0a4f10fa2722cdca120e",
+  "actual_host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "original_storage_module_sha256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+  "route": "Original plan/lock/lease/audit functions for Swift component; unchanged module",
+  "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4276.\nPages active:                                 261646.\nPages inactive:                               260135.\nPages speculative:                               636.\nPages throttled:                                   0.\nPages wired down:                             249789.\nPages purgeable:                                2200.\n\"Translation faults\":                    50604350985.\nPages copy-on-write:                      1412322103.\nPages zero filled:                       21558434154.\nPages reactivated:                        3099868050.\nPages purged:                              173302379.\nFile-backed pages:                            322733.\nAnonymous pages:                              199684.\nPages stored in compressor:                   885878.\nPages occupied by compressor:                 238566.\nDecompressions:                           2832501065.\nCompressions:                             4121855667.\nPageins:                                  2430563067.\nPageouts:                                   10547799.\nSwapins:                                    42204827.\nSwapouts:                                   50844709.\n",
+  "memory_pressure": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 51%\n",
+  "observed_free_inactive_speculative_bytes": 4342530048,
+  "component_ram_forecast_bytes": 1073741824,
+  "process_inventory_exit": 0,
+  "process_inventory_stderr": "",
+  "actual_native_processes": [
+    {
+      "pid": 34713,
+      "ppid": 34711,
+      "pcpu": "0.0",
+      "rssKiB": 79584,
+      "comm": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+    }
+  ],
+  "active_compilers": []
+}

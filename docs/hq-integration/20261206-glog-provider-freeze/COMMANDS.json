@@ -1,0 +1,166 @@
+[
+  {
+    "args": [
+      "status",
+      "--porcelain=v1"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "branch",
+      "--show-current"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "ls-remote",
+      "--heads",
+      "origin",
+      "refs/heads/otz/continuation-product-next-e4c21e0a"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "ls-remote",
+      "--heads",
+      "origin",
+      "refs/heads/otz/continuation-next-e4c21e0a"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "fetch",
+      "--no-tags",
+      "origin",
+      "84622a499d6192de66be9367668fb7a15b54a6bf",
+      "476daec6ba558160b638f8fe7a01cd3c67aa62a0"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "ada59518923d9bf5e2878104ab01b8ffed0972bf^"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "diff",
+      "--name-only",
+      "ada59518923d9bf5e2878104ab01b8ffed0972bf^",
+      "ada59518923d9bf5e2878104ab01b8ffed0972bf"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "diff",
+      "--name-only",
+      "3321f85be0f24728ef4d20667e591efc1c6192b4^",
+      "3321f85be0f24728ef4d20667e591efc1c6192b4"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "diff",
+      "--name-only",
+      "84622a499d6192de66be9367668fb7a15b54a6bf^",
+      "84622a499d6192de66be9367668fb7a15b54a6bf"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "diff",
+      "--name-only",
+      "18630a44821aaf95ecb1a130d56abf6eec4c8793",
+      "476daec6ba558160b638f8fe7a01cd3c67aa62a0"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "cherry-pick",
+      "-x",
+      "ada59518923d9bf5e2878104ab01b8ffed0972bf"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "cherry-pick",
+      "-x",
+      "3321f85be0f24728ef4d20667e591efc1c6192b4"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "cherry-pick",
+      "-x",
+      "84622a499d6192de66be9367668fb7a15b54a6bf"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "merge",
+      "--no-ff",
+      "--no-edit",
+      "476daec6ba558160b638f8fe7a01cd3c67aa62a0",
+      "-m",
+      "Preserve final cancellation archive-upload limitation and complete raw proof"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "diff",
+      "--name-only",
+      "18dc77317e7b40f8ffdbc53cf20658907390cd9b",
+      "HEAD"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "diff",
+      "--check",
+      "18dc77317e7b40f8ffdbc53cf20658907390cd9b",
+      "HEAD",
+      "--",
+      "Podfile",
+      "Source",
+      "Scripts",
+      "Tests"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "status",
+      "--porcelain=v1"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "baseline": "38f90968eb4962ae39b1a01b672c8ad9f87e65cc",
+  "consumer": "cfd745723ca6ed532b6c7b39e01c34c922bb42e1",
+  "files": {
+    "Podfile": {
+      "bytes": 4392,
+      "sha256": "76df2328289aceaf79848f6c04787a2922653fef7853df408e3933d3a8639018"
+    },
+    "Scripts/CI/glog-textual-headers.rb": {
+      "bytes": 3664,
+      "sha256": "ed41e4f5d1c25e822e5e2cc892d28e0ea3a9fe5b9493a2e4c4036167259ccdc0"
+    },
+    "Scripts/CI/prepared_native_host_source.py": {
+      "bytes": 21818,
+      "sha256": "c506a6038048967fb0b1071c1dcf093c015282b8d8651c36c6bb469b65832906"
+    },
+    "Scripts/CI/reviewed_selected15_vendor.py": {
+      "bytes": 21895,
+      "sha256": "6c7689b2ac01e66ba3537e34cd7aa2b44f305d8d3e2e6fe39302cfef65826ce1"
+    },
+    "Scripts/CI/test-glog-textual-headers.rb": {
+      "bytes": 5784,
+      "sha256": "e3e436c0bb772f984babe648f3bb1d535b4c724661632e6b5b7e6bdc6ea23e6b"
+    }
+  },
+  "native_acceptance": false
+}

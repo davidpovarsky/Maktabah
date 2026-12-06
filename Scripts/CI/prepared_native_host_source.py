@@ -34,6 +34,7 @@ REACT_GENERATORS = {
     "node_modules/react-native/scripts/cocoapods/utils.rb": "fbfc6134fcd70219565865d3bd3f3d16cd523e39fb34cc4da3fe2a9d83880f5f",
 }
 PRODUCERS = (HQ, "Scripts/CI/original_expo_provider_generation.py",
+             "Scripts/CI/glog-textual-headers.rb",
              "Scripts/CI/hq-original-editor-distribution.py",
              "Scripts/CI/hq-original-editor-ruby-context.rb", "Scripts/CI/hq-original-editor-app-target.rb",
              "Podfile", LOCK, INPUTS)

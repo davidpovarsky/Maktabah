@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_849e04843b05",
+    "type": "job_result",
+    "source": "script_run@host_d9371d7904a92eba",
+    "severity": "warning",
+    "tool": "script_run",
+    "host": "host_d9371d7904a92eba",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": 1796590701.1287742,
+    "started_at": "2026-12-06T20:58:21.160630+00:00",
+    "finished_at": "2026-12-06T20:59:00.667691+00:00",
+    "duration_s": 39.51,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 420,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"sshExit\": 1, \"stdout\": \"{\\\"phase\\\": \\\"started\\\", \\\"pid\\\": 18071, \\\"child\\\": 18104, \\\"lease\\\": \\\"1ddf63571ee36faf6e9c0b46\\\", \\\"at\\\": \\\"2026-12-06T20:58:22.918354+00:00\\\"}\\n{\\\"exitCode\\\": 1, \\\"seconds\\\": 37.666267000000005, \\\"finishedAt\\\": \\\"2026-12-06T20:59:00.581005+00:00\\\", \\\"leaseJobKey\\\": \\\"1ddf63571ee36faf6e9c0b46\\\", \\\"stdout\\\": \\\"{\\\\\\\"status\\\\\\\": \\\\\\\"FAIL\\\\\\\", \\\\\\\"error\\\\\\\": \\\\\\\"Candidate original restoration checks failed: [('otzaria.stale', 'late cancelled generation cannot overwrite current choice'), ('otzaria.stale', 'latest equal-source restore wins before old completion'), ('otzaria.stale', 'new source capture is bound to new work'), ('sefaria.stale', 'late cancelled generation cannot overwrite current choice'), ('sefaria.stale', 'latest equal-source restore wins before old completion'), ('sefaria.stale', 'new source capture is bound to new work'), ('sefariaEmbedded.stale', 'late cancelled generation cannot overwrite current choice'), ('sefariaEmbedded.stale', 'latest equal-source restore wins before old completion'), ('sefariaEmbedded.stale', 'new source capture is bound to new work')]\\\\\\\", \\\\\\\"variants\\\\\\\": {\\\\\\\"baseline\\\\\\\": {\\\\\\\"compile\\\\\\\": 0, \\\\\\\"checks\\\\\\\": {\\\\\\\"total\\\\\\\": 291, \\\\\\\"passed\\\\\\\": 156, \\\\\\\"failed\\\\\\\": 135}}, \\\\\\\"candidate\\\\\\\": {\\\\\\\"compile\\\\\\\": 0, \\\\\\\"checks\\\\\\\": {\\\\\\\"total\\\\\\\": 291, \\\\\\\"passed\\\\\\\": 282, \\\\\\\"failed\\\\\\\": 9}}}}\\\\n\\\", \\\"stderr\\\": \\\"swift-driver version: 1.168.6 \\\"}\\n\", \"stderr\": \"\"}"
+  }
+}

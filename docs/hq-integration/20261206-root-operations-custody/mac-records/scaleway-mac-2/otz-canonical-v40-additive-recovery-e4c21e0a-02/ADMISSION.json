@@ -1,0 +1,338 @@
+{
+  "canonical_metadata": {
+    ".fleet-preserve": {
+      "identity": {
+        "allocated_bytes": 4096,
+        "birth_raw_base64": "VJcUawAAAADpMa0wAAAAAA==",
+        "ctime_ns": "1796511572816695498",
+        "dev": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "ino": 18775767,
+        "mode": 33152,
+        "mtime_ns": "1796511572816695498",
+        "nlink": 1,
+        "size": 995,
+        "uid": 501
+      },
+      "sha256": "cb82e98fd1c3d3ed8b4a15e470376437973d67f6974cf7201a851f02d63d7c62"
+    },
+    ".storage-pin": {
+      "identity": {
+        "allocated_bytes": 4096,
+        "birth_raw_base64": "VJcUawAAAAD0hKcwAAAAAA==",
+        "ctime_ns": "1796511572816524749",
+        "dev": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "ino": 18775766,
+        "mode": 33152,
+        "mtime_ns": "1796511572816524749",
+        "nlink": 1,
+        "size": 995,
+        "uid": 501
+      },
+      "sha256": "cb82e98fd1c3d3ed8b4a15e470376437973d67f6974cf7201a851f02d63d7c62"
+    },
+    "CORPUS-RESTORE-PROGRESS.json": {
+      "identity": {
+        "allocated_bytes": 4096,
+        "birth_raw_base64": "xNMRawAAAADc0HIrAAAAAA==",
+        "ctime_ns": "1796330436729459233",
+        "dev": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "ino": 4212853,
+        "mode": 33188,
+        "mtime_ns": "1796330436729459233",
+        "nlink": 1,
+        "size": 483,
+        "uid": 501
+      },
+      "sha256": "f8014748927b4512bf1f2e2baf3b2a8826dfc439cb9b9cc994da5c32a91a1683"
+    },
+    "FULLV40-RESTORE.json": {
+      "identity": {
+        "allocated_bytes": 4096,
+        "birth_raw_base64": "/tURawAAAACLpF85AAAAAA==",
+        "ctime_ns": "1796331006965463512",
+        "dev": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "ino": 4415044,
+        "mode": 33188,
+        "mtime_ns": "1796331006965463512",
+        "nlink": 1,
+        "size": 842,
+        "uid": 501
+      },
+      "sha256": "5d5327162b0fc773a270d5f2f1f0f5d3cb36f9ff3524225dfb31a0def99580cf"
+    },
+    "OTZARIA-PARTS-RESTORE-FAILURE.json": {
+      "identity": {
+        "allocated_bytes": 4096,
+        "birth_raw_base64": "N9cRawAAAAAhCsQWAAAAAA==",
+        "ctime_ns": "1796331319382240817",
+        "dev": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "ino": 4524466,
+        "mode": 33188,
+        "mtime_ns": "1796331319382240817",
+        "nlink": 1,
+        "size": 328,
+        "uid": 501
+      },
+      "sha256": "653b186913dedc8fb7d40030be3f1db62d7be819b4b7db5c12bb7a360e08c44a"
+    },
+    "OTZARIA-PARTS-RESTORE.json": {
+      "identity": {
+        "allocated_bytes": 4096,
+        "birth_raw_base64": "oNgRawAAAABx8+YiAAAAAA==",
+        "ctime_ns": "1796331680585901111",
+        "dev": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "ino": 4597433,
+        "mode": 33188,
+        "mtime_ns": "1796331680585901111",
+        "nlink": 1,
+        "size": 2791,
+        "uid": 501
+      },
+      "sha256": "ce6a80fe57abb734666255c39a9a549f2c6aef90cbabbde7cea2f50de880425b"
+    },
+    "OTZARIA-RESTORE-PROGRESS.json": {
+      "identity": {
+        "allocated_bytes": 4096,
+        "birth_raw_base64": "r9cRawAAAAB1xSEuAAAAAA==",
+        "ctime_ns": "1796331680585115572",
+        "dev": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "ino": 4552878,
+        "mode": 33188,
+        "mtime_ns": "1796331680585115572",
+        "nlink": 1,
+        "size": 2691,
+        "uid": 501
+      },
+      "sha256": "dafde874482cdad63a26d27b2d161fa8c503b1cff68e92d08666a807fc64b8fb"
+    },
+    "ZAYIT-PARTS-RESTORE.json": {
+      "identity": {
+        "allocated_bytes": 12288,
+        "birth_raw_base64": "NdQRawAAAACCHDwuAAAAAA==",
+        "ctime_ns": "1796330549894476076",
+        "dev": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "ino": 4271319,
+        "mode": 33188,
+        "mtime_ns": "1796330549894476076",
+        "nlink": 1,
+        "size": 12079,
+        "uid": 501
+      },
+      "sha256": "d5e41047a7d79a8ac6173aa836bc765ab7972f181050d22f73be9650373885f0"
+    },
+    "ZAYIT-RESTORE-PROGRESS.json": {
+      "identity": {
+        "allocated_bytes": 12288,
+        "birth_raw_base64": "otMRawAAAADvli4uAAAAAA==",
+        "ctime_ns": "1796330476495742650",
+        "dev": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "ino": 4211382,
+        "mode": 33188,
+        "mtime_ns": "1796330476495742650",
+        "nlink": 1,
+        "size": 11891,
+        "uid": 501
+      },
+      "sha256": "e177c92a010044d39ad82b014e9b1fb79bb0f70828d88823c83e8f00c95d3ade"
+    },
+    "corpus-manifest.json": {
+      "identity": {
+        "allocated_bytes": 4096,
+        "birth_raw_base64": "AdMRawAAAAAMDWgVAAAAAA==",
+        "ctime_ns": "1796330241418094380",
+        "dev": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "ino": 4191542,
+        "mode": 33188,
+        "mtime_ns": "1796330241359724827",
+        "nlink": 1,
+        "size": 589,
+        "uid": 501
+      },
+      "sha256": "ab51577bad2f457e24ab5f28082ba830597951ab5738a39652dec821e1dff2e3"
+    },
+    "decompress.stderr": {
+      "identity": {
+        "allocated_bytes": 0,
+        "birth_raw_base64": "xNMRawAAAACT0CQsAAAAAA==",
+        "ctime_ns": "1796330436740610195",
+        "dev": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "ino": 4212855,
+        "mode": 33188,
+        "mtime_ns": "1796330436740610195",
+        "nlink": 1,
+        "size": 0,
+        "uid": 501
+      },
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "otzaria-search-manifest.json": {
+      "identity": {
+        "allocated_bytes": 8192,
+        "birth_raw_base64": "NtcRawAAAAC7lSU6AAAAAA==",
+        "ctime_ns": "1796331319110002528",
+        "dev": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "ino": 4524326,
+        "mode": 33188,
+        "mtime_ns": "1796331318992543842",
+        "nlink": 1,
+        "size": 7413,
+        "uid": 501
+      },
+      "sha256": "c10824ac3cc38514b64cb59e0c588c8b56d5d86ac3213bcd56bd75048cfb2b8b"
+    },
+    "restore-original-otzaria-parts-r2.py": {
+      "identity": {
+        "allocated_bytes": 4096,
+        "birth_raw_base64": "j9cRawAAAABl+DEmAAAAAA==",
+        "ctime_ns": "1796331407641339268",
+        "dev": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "ino": 4551994,
+        "mode": 33188,
+        "mtime_ns": "1796331407641339268",
+        "nlink": 1,
+        "size": 3594,
+        "uid": 501
+      },
+      "sha256": "b6e5075a027a26e09157c4763f18699e731447c307f18e41ca47fe35bd25c3d6"
+    },
+    "restore-original-otzaria-parts.py": {
+      "identity": {
+        "allocated_bytes": 4096,
+        "birth_raw_base64": "N9cRawAAAACOFmgOAAAAAA==",
+        "ctime_ns": "1796331319242091624",
+        "dev": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "ino": 4524424,
+        "mode": 33188,
+        "mtime_ns": "1796331319242091624",
+        "nlink": 1,
+        "size": 3490,
+        "uid": 501
+      },
+      "sha256": "cba64cd75e7e41c536f8495a8354eb84e894d35c423982a440cfd0dc9a4248c4"
+    },
+    "restore-original-v40.py": {
+      "identity": {
+        "allocated_bytes": 4096,
+        "birth_raw_base64": "YdMRawAAAADx34cPAAAAAA==",
+        "ctime_ns": "1796330337260670096",
+        "dev": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "ino": 4207717,
+        "mode": 33188,
+        "mtime_ns": "1796330337260670096",
+        "nlink": 1,
+        "size": 4042,
+        "uid": 501
+      },
+      "sha256": "45a5d20793dcdd8181b145299fe80397426fa5acf1df95386c6d29f646fedb9c"
+    },
+    "restore-original-zayit-parts.py": {
+      "identity": {
+        "allocated_bytes": 4096,
+        "birth_raw_base64": "odMRawAAAABimzo0AAAAAA==",
+        "ctime_ns": "1796330401876491556",
+        "dev": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "ino": 4211305,
+        "mode": 33188,
+        "mtime_ns": "1796330401876491556",
+        "nlink": 1,
+        "size": 3591,
+        "uid": 501
+      },
+      "sha256": "10ab1932c2543d0242aaef9a997cecb21ce6b98c97242e882eccde3f6efa768c"
+    },
+    "zayit-search-manifest.json": {
+      "identity": {
+        "allocated_bytes": 28672,
+        "birth_raw_base64": "Y9MRawAAAAAYRX4pAAAAAA==",
+        "ctime_ns": "1796330339723215655",
+        "dev": 16777231,
+        "flags": 0,
+        "gid": 20,
+        "ino": 4207848,
+        "mode": 33188,
+        "mtime_ns": "1796330339697097452",
+        "nlink": 1,
+        "size": 25766,
+        "uid": 501
+      },
+      "sha256": "577176375f735af240d8a1e84f0a1ad23bf18018ae4c0f716e8acb142d8d8691"
+    }
+  },
+  "free": 9232900096,
+  "growth": 67108864,
+  "peers": [],
+  "plan": {
+    "derived": "/Users/m1/caches/managed/derived/4df582ec5e952ebee92a5233",
+    "job_key": "4df582ec5e952ebee92a5233",
+    "package_key": "f9e3c09644b90871380928f9",
+    "packages": "/Users/m1/caches/managed/packages/f9e3c09644b90871380928f9",
+    "profile": "canonical-v40-additive-cow02",
+    "project": "Maktabah / Otzaria",
+    "sources": "/Users/m1/caches/managed/sources/4df582ec5e952ebee92a5233",
+    "workspace": "/Users/m1/builds/otz-canonical-v40-additive-recovery-e4c21e0a-02",
+    "workspace_lock_key": "e6e29832022bf1a165230048.workspace.lock"
+  },
+  "reserved": 0,
+  "second_copy_before": {
+    "allocated_bytes": 4355063808,
+    "birth_raw_base64": "xNMRawAAAADreyMsAAAAAA==",
+    "ctime_ns": "1796544582874863627",
+    "dev": 16777231,
+    "flags": 0,
+    "gid": 20,
+    "ino": 24823185,
+    "mode": 33188,
+    "mtime_ns": "1796330448886124263",
+    "nlink": 1,
+    "size": 4355063808,
+    "uid": 501
+  },
+  "source_acl": [],
+  "source_before": {
+    "allocated_bytes": 4355063808,
+    "birth_raw_base64": "xNMRawAAAADreyMsAAAAAA==",
+    "ctime_ns": "1796332301151265653",
+    "dev": 16777231,
+    "flags": 0,
+    "gid": 20,
+    "ino": 4766352,
+    "mode": 33188,
+    "mtime_ns": "1796330448886124263",
+    "nlink": 1,
+    "size": 4355063808,
+    "uid": 501
+  },
+  "source_xattrs": ""
+}

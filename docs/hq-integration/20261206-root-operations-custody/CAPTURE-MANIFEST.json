@@ -1,0 +1,969 @@
+{
+  "binary_artifacts_excluded": "Original4.433GB archive and recovered raw input binaries remain at their verified source locators; this packet preserves metadata, original policies, controllers and results.",
+  "gcp_transport_files": [
+    {
+      "bytes": 6915,
+      "packet_path": "gcp-transport/compiler-retirement01/mac1.jsonl",
+      "sha256": "e6c773d268545ab2b7a5ed6fc68997413abe68894f8cb217d5c936a7b5562af6",
+      "source": "/mnt/development/otzaria/e4c21e0a/compiler-retirement01/mac1.jsonl"
+    },
+    {
+      "bytes": 0,
+      "packet_path": "gcp-transport/compiler-retirement01/mac1.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/development/otzaria/e4c21e0a/compiler-retirement01/mac1.stderr"
+    },
+    {
+      "bytes": 1796,
+      "packet_path": "gcp-transport/compiler-retirement01/run.py",
+      "sha256": "83657ec80c11feaa7ff03e4fdc8d5e76b21a8df1e21839c4d3b672f7b0eb8e94",
+      "source": "/mnt/development/otzaria/e4c21e0a/compiler-retirement01/run.py"
+    },
+    {
+      "bytes": 887,
+      "packet_path": "gcp-transport/sim-identical-cache-dryrun01/read.py",
+      "sha256": "636edfe39c34cf2f2b3b88be5b564c83421474d9a0e32a487ab8e9971b4d858f",
+      "source": "/mnt/development/otzaria/e4c21e0a/sim-identical-cache-dryrun01/read.py"
+    },
+    {
+      "bytes": 9765,
+      "packet_path": "gcp-transport/sim-identical-cache-dryrun01/scaleway-mac-2.jsonl",
+      "sha256": "a539c184ea0e5f7016ca9236cec467b43b2b3e14b58aadeabc0420cfba2d5cc3",
+      "source": "/mnt/development/otzaria/e4c21e0a/sim-identical-cache-dryrun01/scaleway-mac-2.jsonl"
+    },
+    {
+      "bytes": 0,
+      "packet_path": "gcp-transport/sim-identical-cache-dryrun01/scaleway-mac-2.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/development/otzaria/e4c21e0a/sim-identical-cache-dryrun01/scaleway-mac-2.stderr"
+    },
+    {
+      "bytes": 11717,
+      "packet_path": "gcp-transport/sim-identical-cache-dryrun01/scaleway-mac.jsonl",
+      "sha256": "29134e1aeb82f732f18208ee8658564688b2754978b44dd1f0c289714b13eef4",
+      "source": "/mnt/development/otzaria/e4c21e0a/sim-identical-cache-dryrun01/scaleway-mac.jsonl"
+    },
+    {
+      "bytes": 0,
+      "packet_path": "gcp-transport/sim-identical-cache-dryrun01/scaleway-mac.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/development/otzaria/e4c21e0a/sim-identical-cache-dryrun01/scaleway-mac.stderr"
+    },
+    {
+      "bytes": 1750,
+      "packet_path": "gcp-transport/sim-identical-cache-cow01/run.py",
+      "sha256": "23291c6813a2037ef6ca53e75d74d850b5e3ae20e61ca4a024a54c4cc2f6a593",
+      "source": "/mnt/development/otzaria/e4c21e0a/sim-identical-cache-cow01/run.py"
+    },
+    {
+      "bytes": 138511,
+      "packet_path": "gcp-transport/sim-identical-cache-cow01/scaleway-mac-2.jsonl",
+      "sha256": "f45923a3e7a25bcc038f3dfa3650c717cd3b1259107737b076b05fb2136c13bb",
+      "source": "/mnt/development/otzaria/e4c21e0a/sim-identical-cache-cow01/scaleway-mac-2.jsonl"
+    },
+    {
+      "bytes": 0,
+      "packet_path": "gcp-transport/sim-identical-cache-cow01/scaleway-mac-2.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/development/otzaria/e4c21e0a/sim-identical-cache-cow01/scaleway-mac-2.stderr"
+    },
+    {
+      "bytes": 168749,
+      "packet_path": "gcp-transport/sim-identical-cache-cow01/scaleway-mac.jsonl",
+      "sha256": "fc3c16efdf1187742ac0ce1d97586d20e9d4a33d6a2b4059b1c2ccd1f9b0d96b",
+      "source": "/mnt/development/otzaria/e4c21e0a/sim-identical-cache-cow01/scaleway-mac.jsonl"
+    },
+    {
+      "bytes": 0,
+      "packet_path": "gcp-transport/sim-identical-cache-cow01/scaleway-mac.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/development/otzaria/e4c21e0a/sim-identical-cache-cow01/scaleway-mac.stderr"
+    },
+    {
+      "bytes": 1750,
+      "packet_path": "gcp-transport/sim-identical-cache-cow02/run.py",
+      "sha256": "670c40a5f29706d3e5df857b4dd8e24c5bfceb4d68f0f5386af85fcf815404c7",
+      "source": "/mnt/development/otzaria/e4c21e0a/sim-identical-cache-cow02/run.py"
+    },
+    {
+      "bytes": 797,
+      "packet_path": "gcp-transport/sim-identical-cache-cow02/scaleway-mac-2.jsonl",
+      "sha256": "4399483e9496ae0561fbf91a0960d996de188f993cc0f139a4deb5aab39b6801",
+      "source": "/mnt/development/otzaria/e4c21e0a/sim-identical-cache-cow02/scaleway-mac-2.jsonl"
+    },
+    {
+      "bytes": 0,
+      "packet_path": "gcp-transport/sim-identical-cache-cow02/scaleway-mac-2.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/development/otzaria/e4c21e0a/sim-identical-cache-cow02/scaleway-mac-2.stderr"
+    },
+    {
+      "bytes": 140055,
+      "packet_path": "gcp-transport/sim-identical-cache-cow02/scaleway-mac.jsonl",
+      "sha256": "b021a819ccb17024f4fa62b6b4eecdddc586d96c45c9f87c0310a625e94c9519",
+      "source": "/mnt/development/otzaria/e4c21e0a/sim-identical-cache-cow02/scaleway-mac.jsonl"
+    },
+    {
+      "bytes": 0,
+      "packet_path": "gcp-transport/sim-identical-cache-cow02/scaleway-mac.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/development/otzaria/e4c21e0a/sim-identical-cache-cow02/scaleway-mac.stderr"
+    },
+    {
+      "bytes": 1750,
+      "packet_path": "gcp-transport/sim-identical-cache-cow03/run.py",
+      "sha256": "5693d7d3fc30c1e7df4333aebfc35702ea475bf0ccb460c907dda597ca048fb9",
+      "source": "/mnt/development/otzaria/e4c21e0a/sim-identical-cache-cow03/run.py"
+    },
+    {
+      "bytes": 36102,
+      "packet_path": "gcp-transport/sim-identical-cache-cow03/scaleway-mac-2.jsonl",
+      "sha256": "8d57f780e81ce8a419b1f24c7a4f4a844332bdb17456cb0d4a16abea24680251",
+      "source": "/mnt/development/otzaria/e4c21e0a/sim-identical-cache-cow03/scaleway-mac-2.jsonl"
+    },
+    {
+      "bytes": 0,
+      "packet_path": "gcp-transport/sim-identical-cache-cow03/scaleway-mac-2.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/development/otzaria/e4c21e0a/sim-identical-cache-cow03/scaleway-mac-2.stderr"
+    },
+    {
+      "bytes": 1750,
+      "packet_path": "gcp-transport/sim-identical-cache-cow04/run.py",
+      "sha256": "88798a0b8e18351294580b7ba6e062fe24bce4da930f157370b2eda0a31c4b1a",
+      "source": "/mnt/development/otzaria/e4c21e0a/sim-identical-cache-cow04/run.py"
+    },
+    {
+      "bytes": 797,
+      "packet_path": "gcp-transport/sim-identical-cache-cow04/scaleway-mac-2.jsonl",
+      "sha256": "f8ed692f3a643511a2ba28ed9a771b12313df39886d3c8358457351f098baeae",
+      "source": "/mnt/development/otzaria/e4c21e0a/sim-identical-cache-cow04/scaleway-mac-2.jsonl"
+    },
+    {
+      "bytes": 0,
+      "packet_path": "gcp-transport/sim-identical-cache-cow04/scaleway-mac-2.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/development/otzaria/e4c21e0a/sim-identical-cache-cow04/scaleway-mac-2.stderr"
+    },
+    {
+      "bytes": 4269,
+      "packet_path": "gcp-transport/study-original-raw-input01/run.py",
+      "sha256": "1fea4e6cd8625b4612dcadf07b0c8b3050a2ad29ea778e35210aad902ecd9d9f",
+      "source": "/mnt/development/otzaria/e4c21e0a/study-original-raw-input01/run.py"
+    },
+    {
+      "bytes": 0,
+      "packet_path": "gcp-transport/study-original-raw-input01/stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/development/otzaria/e4c21e0a/study-original-raw-input01/stderr"
+    },
+    {
+      "bytes": 1707,
+      "packet_path": "gcp-transport/study-original-raw-input01/stdout.jsonl",
+      "sha256": "2e54cba6aec45c0beaf198c4a11e91e250fb47a1977fc46ba1547be36c8c5500",
+      "source": "/mnt/development/otzaria/e4c21e0a/study-original-raw-input01/stdout.jsonl"
+    },
+    {
+      "bytes": 3236,
+      "packet_path": "gcp-transport/study-archive-metadata01/run.py",
+      "sha256": "6c0552386fb656bc433822f9fbe4ab2de8cb46a2ca89d58ae7ae89318cca8344",
+      "source": "/mnt/development/otzaria/e4c21e0a/study-archive-metadata01/run.py"
+    },
+    {
+      "bytes": 0,
+      "packet_path": "gcp-transport/study-archive-metadata01/stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/development/otzaria/e4c21e0a/study-archive-metadata01/stderr"
+    },
+    {
+      "bytes": 6950,
+      "packet_path": "gcp-transport/study-archive-metadata01/stdout.jsonl",
+      "sha256": "a9dbc68daaac15b42904d52f5009877afe2e3269ac0c7998d2c49844ddadd504",
+      "source": "/mnt/development/otzaria/e4c21e0a/study-archive-metadata01/stdout.jsonl"
+    },
+    {
+      "bytes": 5350,
+      "packet_path": "gcp-transport/study-original-sealer01/run.py",
+      "sha256": "b0a9362f1202726539b811e1242cc2a93310b82a7fc3210b304da00dc1a77d9d",
+      "source": "/mnt/development/otzaria/e4c21e0a/study-original-sealer01/run.py"
+    },
+    {
+      "bytes": 0,
+      "packet_path": "gcp-transport/study-original-sealer01/stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/development/otzaria/e4c21e0a/study-original-sealer01/stderr"
+    },
+    {
+      "bytes": 1041,
+      "packet_path": "gcp-transport/study-original-sealer01/stdout.jsonl",
+      "sha256": "4011af265f36e7c3993f7e053adf21d923b62f8c432dd5e580c067ed6b658158",
+      "source": "/mnt/development/otzaria/e4c21e0a/study-original-sealer01/stdout.jsonl"
+    },
+    {
+      "bytes": 5337,
+      "packet_path": "gcp-transport/study-original-sealer02/run.py",
+      "sha256": "95b0ccaf927967228eb2a12ff731111aa00df5b34d07d5791cce56cda9f9f12e",
+      "source": "/mnt/development/otzaria/e4c21e0a/study-original-sealer02/run.py"
+    },
+    {
+      "bytes": 0,
+      "packet_path": "gcp-transport/study-original-sealer02/stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/development/otzaria/e4c21e0a/study-original-sealer02/stderr"
+    },
+    {
+      "bytes": 1554,
+      "packet_path": "gcp-transport/study-original-sealer02/stdout.jsonl",
+      "sha256": "52082455ed0e4dde809a1fae8bafcf6fbb2cca56a88a977e33e26e4b166519fa",
+      "source": "/mnt/development/otzaria/e4c21e0a/study-original-sealer02/stdout.jsonl"
+    },
+    {
+      "bytes": 7365,
+      "packet_path": "gcp-transport/canonical-v40-additive-recovery01/run.py",
+      "sha256": "8f012d2d673d50b252cc2e8ad4b5fc8a0c1219201d64606ab6dc9616c5d1b255",
+      "source": "/mnt/development/otzaria/e4c21e0a/canonical-v40-additive-recovery01/run.py"
+    },
+    {
+      "bytes": 357,
+      "packet_path": "gcp-transport/canonical-v40-additive-recovery01/stderr",
+      "sha256": "9e891601589f7f7d600303c170f5bf2d4dcffa558e5836129c60382429e92143",
+      "source": "/mnt/development/otzaria/e4c21e0a/canonical-v40-additive-recovery01/stderr"
+    },
+    {
+      "bytes": 0,
+      "packet_path": "gcp-transport/canonical-v40-additive-recovery01/stdout.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/development/otzaria/e4c21e0a/canonical-v40-additive-recovery01/stdout.jsonl"
+    },
+    {
+      "bytes": 7363,
+      "packet_path": "gcp-transport/canonical-v40-additive-recovery02/run.py",
+      "sha256": "ef5593705142423b25dec85bff38c14aead297ac46581610fc760863d8f70970",
+      "source": "/mnt/development/otzaria/e4c21e0a/canonical-v40-additive-recovery02/run.py"
+    },
+    {
+      "bytes": 0,
+      "packet_path": "gcp-transport/canonical-v40-additive-recovery02/stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/development/otzaria/e4c21e0a/canonical-v40-additive-recovery02/stderr"
+    },
+    {
+      "bytes": 1311,
+      "packet_path": "gcp-transport/canonical-v40-additive-recovery02/stdout.jsonl",
+      "sha256": "b0ad487e9f60ed932cf5714f657e561bf4ac432cf344370f9ee76c86cf409519",
+      "source": "/mnt/development/otzaria/e4c21e0a/canonical-v40-additive-recovery02/stdout.jsonl"
+    },
+    {
+      "bytes": 7445,
+      "packet_path": "gcp-transport/r03-next-integration01/run.py",
+      "sha256": "44bb2124ad95f72db99ebedd4b10b5106cc2ae2a13d055c017a1b9b0b0508df6",
+      "source": "/mnt/development/otzaria/e4c21e0a/r03-next-integration01/run.py"
+    },
+    {
+      "bytes": 0,
+      "packet_path": "gcp-transport/r03-next-integration01/stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/development/otzaria/e4c21e0a/r03-next-integration01/stderr"
+    },
+    {
+      "bytes": 990,
+      "packet_path": "gcp-transport/r03-next-integration01/stdout.jsonl",
+      "sha256": "69a2fc70c696d1c27e11a3fe0670ce2e5de2f76feab46328cb04756d9dd08e63",
+      "source": "/mnt/development/otzaria/e4c21e0a/r03-next-integration01/stdout.jsonl"
+    },
+    {
+      "bytes": 9263,
+      "packet_path": "gcp-transport/custody-provider-publication01/run.py",
+      "sha256": "cd51c25e5c12d520fe32cae76d50496ca408ee0d2467befc364f8bc828f09fca",
+      "source": "/mnt/development/otzaria/e4c21e0a/custody-provider-publication01/run.py"
+    },
+    {
+      "bytes": 0,
+      "packet_path": "gcp-transport/custody-provider-publication01/stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/development/otzaria/e4c21e0a/custody-provider-publication01/stderr"
+    },
+    {
+      "bytes": 703,
+      "packet_path": "gcp-transport/custody-provider-publication01/stdout.jsonl",
+      "sha256": "5f89fa6d499ad92b430932e37582a480b618628bb1c9e4752295dede3f9dd7d8",
+      "source": "/mnt/development/otzaria/e4c21e0a/custody-provider-publication01/stdout.jsonl"
+    },
+    {
+      "bytes": 11221,
+      "packet_path": "gcp-transport/toc-cancellation-integration01/run.py",
+      "sha256": "0e4ac0197ff65ddef36f788984212cdc85ca065eeacf991d5e5757403ea4c27d",
+      "source": "/mnt/development/otzaria/e4c21e0a/toc-cancellation-integration01/run.py"
+    },
+    {
+      "bytes": 0,
+      "packet_path": "gcp-transport/toc-cancellation-integration01/stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/development/otzaria/e4c21e0a/toc-cancellation-integration01/stderr"
+    },
+    {
+      "bytes": 907,
+      "packet_path": "gcp-transport/toc-cancellation-integration01/stdout.jsonl",
+      "sha256": "aa8c77c32ed7bea12a3815c5600df9530b2c7d450c350c8e54a6366c9b7ad994",
+      "source": "/mnt/development/otzaria/e4c21e0a/toc-cancellation-integration01/stdout.jsonl"
+    }
+  ],
+  "kind": "root-operation-raw-record-custody",
+  "mac_captures": [
+    {
+      "bytes": 7302470,
+      "entries": [
+        {
+          "bytes": 12061,
+          "packet_path": "mac-records/scaleway-mac/otz-capacity-compiler-retirement-e4c21e0a-01/storage_pressure_v4.py",
+          "path": "storage_pressure_v4.py",
+          "root": "/Users/m1/builds/otz-capacity-compiler-retirement-e4c21e0a-01",
+          "sha256": "565313b2f060b9babb3b12528442630b5a887da15b1304d6a50d13617fb1ca1c",
+          "source_identity": {
+            "ctime_ns": "1796590618491320302",
+            "gid": 20,
+            "ino": 124486830,
+            "mode": 33188,
+            "mtime_ns": "1796590618491320302",
+            "size": 12061,
+            "uid": 501
+          }
+        },
+        {
+          "bytes": 7991,
+          "packet_path": "mac-records/scaleway-mac/otz-capacity-compiler-retirement-e4c21e0a-01/RESULT.json",
+          "path": "RESULT.json",
+          "root": "/Users/m1/builds/otz-capacity-compiler-retirement-e4c21e0a-01",
+          "sha256": "37d09643dcab5712412351f82efb39967e8ab7770b5e09cf4617ce7fae1e77de",
+          "source_identity": {
+            "ctime_ns": "1796590673321788658",
+            "gid": 20,
+            "ino": 124489394,
+            "mode": 33188,
+            "mtime_ns": "1796590673321788658",
+            "size": 7991,
+            "uid": 501
+          }
+        },
+        {
+          "bytes": 33379,
+          "packet_path": "mac-records/scaleway-mac/otz-capacity-compiler-retirement-e4c21e0a-01/mac_storage.py",
+          "path": "mac_storage.py",
+          "root": "/Users/m1/builds/otz-capacity-compiler-retirement-e4c21e0a-01",
+          "sha256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+          "source_identity": {
+            "ctime_ns": "1796590618490136096",
+            "gid": 20,
+            "ino": 124486829,
+            "mode": 33188,
+            "mtime_ns": "1796590618490136096",
+            "size": 33379,
+            "uid": 501
+          }
+        },
+        {
+          "bytes": 2374,
+          "packet_path": "mac-records/scaleway-mac/otz-capacity-compiler-retirement-e4c21e0a-01/RETIREMENT-V4.1.md",
+          "path": "RETIREMENT-V4.1.md",
+          "root": "/Users/m1/builds/otz-capacity-compiler-retirement-e4c21e0a-01",
+          "sha256": "4c2a56a2a5ce501daf364488a25439e511399c6fa59aee8ebd4b5dadd071cfcd",
+          "source_identity": {
+            "ctime_ns": "1796590618492032300",
+            "gid": 20,
+            "ino": 124486831,
+            "mode": 33188,
+            "mtime_ns": "1796590618492032300",
+            "size": 2374,
+            "uid": 501
+          }
+        },
+        {
+          "bytes": 178041,
+          "packet_path": "mac-records/scaleway-mac/otz-capacity-sim-cow-e4c21e0a-01/RESULT.json",
+          "path": "RESULT.json",
+          "root": "/Users/m1/builds/otz-capacity-sim-cow-e4c21e0a-01",
+          "sha256": "98e874d4bd645d1a433408ce551907aacc8351c74027f849dfb94c00ad8d12d2",
+          "source_identity": {
+            "ctime_ns": "1796591030169457011",
+            "gid": 20,
+            "ino": 124497331,
+            "mode": 33188,
+            "mtime_ns": "1796591030169457011",
+            "size": 178041,
+            "uid": 501
+          }
+        },
+        {
+          "bytes": 33379,
+          "packet_path": "mac-records/scaleway-mac/otz-capacity-sim-cow-e4c21e0a-01/installed-mac-storage.py",
+          "path": "installed-mac-storage.py",
+          "root": "/Users/m1/builds/otz-capacity-sim-cow-e4c21e0a-01",
+          "sha256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+          "source_identity": {
+            "ctime_ns": "1796590900621357838",
+            "gid": 20,
+            "ino": 124494608,
+            "mode": 33188,
+            "mtime_ns": "1796590900621357838",
+            "size": 33379,
+            "uid": 501
+          }
+        },
+        {
+          "bytes": 149347,
+          "packet_path": "mac-records/scaleway-mac/otz-capacity-sim-cow-e4c21e0a-02/RESULT.json",
+          "path": "RESULT.json",
+          "root": "/Users/m1/builds/otz-capacity-sim-cow-e4c21e0a-02",
+          "sha256": "b3dc578890863bb67d57f2afe2016ae7132b5ee5ce3e6aa02fcd9efaef9d808f",
+          "source_identity": {
+            "ctime_ns": "1796591327236200056",
+            "gid": 20,
+            "ino": 124512322,
+            "mode": 33188,
+            "mtime_ns": "1796591327236200056",
+            "size": 149347,
+            "uid": 501
+          }
+        },
+        {
+          "bytes": 33379,
+          "packet_path": "mac-records/scaleway-mac/otz-capacity-sim-cow-e4c21e0a-02/installed-mac-storage.py",
+          "path": "installed-mac-storage.py",
+          "root": "/Users/m1/builds/otz-capacity-sim-cow-e4c21e0a-02",
+          "sha256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+          "source_identity": {
+            "ctime_ns": "1796591210462731490",
+            "gid": 20,
+            "ino": 124510075,
+            "mode": 33188,
+            "mtime_ns": "1796591210462731490",
+            "size": 33379,
+            "uid": 501
+          }
+        },
+        {
+          "bytes": 1839,
+          "packet_path": "mac-records/scaleway-mac/otz-study-original-provider-recovery-e4c21e0a-01/RESULT.json",
+          "path": "RESULT.json",
+          "root": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01",
+          "sha256": "3cbcabbd2040d4c8e776c5c0a572550f6c34fce7c26d46717758a380e7673636",
+          "source_identity": {
+            "ctime_ns": "1796591400627178857",
+            "gid": 20,
+            "ino": 124515505,
+            "mode": 33188,
+            "mtime_ns": "1796591400627178857",
+            "size": 1839,
+            "uid": 501
+          }
+        },
+        {
+          "bytes": 0,
+          "packet_path": "mac-records/scaleway-mac/otz-study-original-provider-recovery-e4c21e0a-01/zstd.stderr",
+          "path": "zstd.stderr",
+          "root": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "source_identity": {
+            "ctime_ns": "1796591400566149674",
+            "gid": 20,
+            "ino": 124515501,
+            "mode": 33188,
+            "mtime_ns": "1796591400566149674",
+            "size": 0,
+            "uid": 501
+          }
+        },
+        {
+          "bytes": 0,
+          "packet_path": "mac-records/scaleway-mac/otz-study-original-provider-recovery-e4c21e0a-01/release-query.stderr",
+          "path": "release-query.stderr",
+          "root": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "source_identity": {
+            "ctime_ns": "1796591399818392792",
+            "gid": 20,
+            "ino": 124515494,
+            "mode": 33188,
+            "mtime_ns": "1796591399818392792",
+            "size": 0,
+            "uid": 501
+          }
+        },
+        {
+          "bytes": 0,
+          "packet_path": "mac-records/scaleway-mac/otz-study-original-provider-recovery-e4c21e0a-01/download.stderr",
+          "path": "download.stderr",
+          "root": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "source_identity": {
+            "ctime_ns": "1796591399820206661",
+            "gid": 20,
+            "ino": 124515497,
+            "mode": 33188,
+            "mtime_ns": "1796591399820206661",
+            "size": 0,
+            "uid": 501
+          }
+        },
+        {
+          "bytes": 743,
+          "packet_path": "mac-records/scaleway-mac/otz-study-original-provider-recovery-e4c21e0a-01/ORIGINAL-RELEASE-LOCATOR.json",
+          "path": "ORIGINAL-RELEASE-LOCATOR.json",
+          "root": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01",
+          "sha256": "130f9d4f56e953a7705cb0dd90a104e6ccf6ce8ed5c862612fae81bfafee0df8",
+          "source_identity": {
+            "ctime_ns": "1796591399819727705",
+            "gid": 20,
+            "ino": 124515495,
+            "mode": 33188,
+            "mtime_ns": "1796591399819727705",
+            "size": 743,
+            "uid": 501
+          }
+        },
+        {
+          "bytes": 576,
+          "packet_path": "mac-records/scaleway-mac/otz-study-original-provider-recovery-e4c21e0a-01/archive-discovery01/otzaria-unified-study-release-20261129.tar.zst.offload-phase2-x20.json.helper.stdout",
+          "path": "archive-discovery01/otzaria-unified-study-release-20261129.tar.zst.offload-phase2-x20.json.helper.stdout",
+          "root": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01",
+          "sha256": "c0119f470db5f97bbd2f6002dc39264b1db9f515420c52b8f85b3f81ba4f3ff3",
+          "source_identity": {
+            "ctime_ns": "1796591625141806720",
+            "gid": 20,
+            "ino": 124523863,
+            "mode": 33188,
+            "mtime_ns": "1796591625141806720",
+            "size": 576,
+            "uid": 501
+          }
+        },
+        {
+          "bytes": 263,
+          "packet_path": "mac-records/scaleway-mac/otz-study-original-provider-recovery-e4c21e0a-01/archive-discovery01/otzaria-unified-study-release-20261129.tar.zst.manifest.txt.helper.stderr",
+          "path": "archive-discovery01/otzaria-unified-study-release-20261129.tar.zst.manifest.txt.helper.stderr",
+          "root": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01",
+          "sha256": "6180df5a10350901633e7e1bfbfa785c1f26073f7137c982ef2dbe9a0b146cb3",
+          "source_identity": {
+            "ctime_ns": "1796591625361057694",
+            "gid": 20,
+            "ino": 124523959,
+            "mode": 33188,
+            "mtime_ns": "1796591625361057694",
+            "size": 263,
+            "uid": 501
+          }
+        },
+        {
+          "bytes": 7644,
+          "packet_path": "mac-records/scaleway-mac/otz-study-original-provider-recovery-e4c21e0a-01/archive-discovery01/RESULT.json",
+          "path": "archive-discovery01/RESULT.json",
+          "root": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01",
+          "sha256": "597c9883e25e479131e4f5c886ca66794d110deaf15a6dcf94206f8e57be1be8",
+          "source_identity": {
+            "ctime_ns": "1796591629694305954",
+            "gid": 20,
+            "ino": 124524019,
+            "mode": 33188,
+            "mtime_ns": "1796591629694305954",
+            "size": 7644,
+            "uid": 501
+          }
+        },
+        {
+          "bytes": 558,
+          "packet_path": "mac-records/scaleway-mac/otz-study-original-provider-recovery-e4c21e0a-01/archive-discovery01/otzaria-unified-study-release-20261129.tar.zst.manifest.txt.helper.stdout",
+          "path": "archive-discovery01/otzaria-unified-study-release-20261129.tar.zst.manifest.txt.helper.stdout",
+          "root": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01",
+          "sha256": "f9294c6f4bedb60a46b0ab769c147266ef1dd139cfa511cf4b29721b1c9c72be",
+          "source_identity": {
+            "ctime_ns": "1796591629560932833",
+            "gid": 20,
+            "ino": 124523958,
+            "mode": 33188,
+            "mtime_ns": "1796591629560932833",
+            "size": 558,
+            "uid": 501
+          }
+        },
+        {
+          "bytes": 886,
+          "packet_path": "mac-records/scaleway-mac/otz-study-original-provider-recovery-e4c21e0a-01/archive-discovery01/otzaria-unified-study-release-20261129.tar.zst.offload-phase2-x20.json",
+          "path": "archive-discovery01/otzaria-unified-study-release-20261129.tar.zst.offload-phase2-x20.json",
+          "root": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01",
+          "sha256": "0bbf92404b32716bf68a6cd4581f42e98453a3bf8c09f71a2f96a085d5d80747",
+          "source_identity": {
+            "ctime_ns": "1796591625141964136",
+            "gid": 20,
+            "ino": 124523954,
+            "mode": 33188,
+            "mtime_ns": "1796185544460000000",
+            "size": 886,
+            "uid": 501
+          }
+        },
+        {
+          "bytes": 263,
+          "packet_path": "mac-records/scaleway-mac/otz-study-original-provider-recovery-e4c21e0a-01/archive-discovery01/otzaria-unified-study-release-20261129.tar.zst.offload-phase2-x20.json.helper.stderr",
+          "path": "archive-discovery01/otzaria-unified-study-release-20261129.tar.zst.offload-phase2-x20.json.helper.stderr",
+          "root": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01",
+          "sha256": "957bad55bd5b435eaa0e05c69404a6cc3c26bccb2c32c105d184f6992edfb2d4",
+          "source_identity": {
+            "ctime_ns": "1796591621242336965",
+            "gid": 20,
+            "ino": 124523864,
+            "mode": 33188,
+            "mtime_ns": "1796591621242336965",
+            "size": 263,
+            "uid": 501
+          }
+        },
+        {
+          "bytes": 6800827,
+          "packet_path": "mac-records/scaleway-mac/otz-study-original-provider-recovery-e4c21e0a-01/archive-discovery01/otzaria-unified-study-release-20261129.tar.zst.manifest.txt",
+          "path": "archive-discovery01/otzaria-unified-study-release-20261129.tar.zst.manifest.txt",
+          "root": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01",
+          "sha256": "848adcb7cdbe7e01edcd0e009b3dba57828232f8e6e06e4ac5bdbf918b146f1e",
+          "source_identity": {
+            "ctime_ns": "1796591629561037499",
+            "gid": 20,
+            "ino": 124524002,
+            "mode": 33188,
+            "mtime_ns": "1796183989169000000",
+            "size": 6800827,
+            "uid": 501
+          }
+        },
+        {
+          "bytes": 35516,
+          "packet_path": "mac-records/scaleway-mac/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/RESULT.json",
+          "path": "archive-extract02/RESULT.json",
+          "root": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01",
+          "sha256": "5f6a760f73d0dc78b5267313c09a4af7c0248f71d5a4a839bb5faf6b5a1217c1",
+          "source_identity": {
+            "ctime_ns": "1796592378639225226",
+            "gid": 20,
+            "ino": 124564812,
+            "mode": 33188,
+            "mtime_ns": "1796592378639225226",
+            "size": 35516,
+            "uid": 501
+          }
+        },
+        {
+          "bytes": 0,
+          "packet_path": "mac-records/scaleway-mac/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/zstd-reader.stderr",
+          "path": "archive-extract02/zstd-reader.stderr",
+          "root": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "source_identity": {
+            "ctime_ns": "1796592369023112704",
+            "gid": 20,
+            "ino": 124564580,
+            "mode": 33188,
+            "mtime_ns": "1796592369023112704",
+            "size": 0,
+            "uid": 501
+          }
+        },
+        {
+          "bytes": 973,
+          "packet_path": "mac-records/scaleway-mac/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/PROGRESS.json",
+          "path": "archive-extract02/PROGRESS.json",
+          "root": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01",
+          "sha256": "f4063f01fdcbe7fa4f5191b2cfdbc5c474c8b75c7b27ab2d2597f9ebf371feb8",
+          "source_identity": {
+            "ctime_ns": "1796592368997456493",
+            "gid": 20,
+            "ino": 124564578,
+            "mode": 33188,
+            "mtime_ns": "1796592368997456493",
+            "size": 973,
+            "uid": 501
+          }
+        },
+        {
+          "bytes": 1051,
+          "packet_path": "mac-records/scaleway-mac/otz-study-original-provider-recovery-e4c21e0a-01/archive-full01/RESULT.json",
+          "path": "archive-full01/RESULT.json",
+          "root": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01",
+          "sha256": "e13cdd6964e3d0e25e25ce1a49d2fb919ef8b9b0c2dd094e471d4ae5d13539d4",
+          "source_identity": {
+            "ctime_ns": "1796592000313110336",
+            "gid": 20,
+            "ino": 124550826,
+            "mode": 33188,
+            "mtime_ns": "1796592000313110336",
+            "size": 1051,
+            "uid": 501
+          }
+        },
+        {
+          "bytes": 488,
+          "packet_path": "mac-records/scaleway-mac/otz-study-original-provider-recovery-e4c21e0a-01/archive-full01/archive-get.stdout",
+          "path": "archive-full01/archive-get.stdout",
+          "root": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01",
+          "sha256": "a326443615f6188ae6e30ab4fed75ff4c88148f59ac8ad0a2cf39bb6f1efac7d",
+          "source_identity": {
+            "ctime_ns": "1796591997368962683",
+            "gid": 20,
+            "ino": 124536159,
+            "mode": 33188,
+            "mtime_ns": "1796591997368962683",
+            "size": 488,
+            "uid": 501
+          }
+        },
+        {
+          "bytes": 263,
+          "packet_path": "mac-records/scaleway-mac/otz-study-original-provider-recovery-e4c21e0a-01/archive-full01/archive-get.stderr",
+          "path": "archive-full01/archive-get.stderr",
+          "root": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01",
+          "sha256": "7a74690e42da645137040b10a981d04d255cfa2425a3f03fe42eb8bd18447aa6",
+          "source_identity": {
+            "ctime_ns": "1796591810409296419",
+            "gid": 20,
+            "ino": 124536160,
+            "mode": 33188,
+            "mtime_ns": "1796591810409296419",
+            "size": 263,
+            "uid": 501
+          }
+        },
+        {
+          "bytes": 0,
+          "packet_path": "mac-records/scaleway-mac/otz-study-original-provider-recovery-e4c21e0a-01/archive-full01/zstd-reader.stderr",
+          "path": "archive-full01/zstd-reader.stderr",
+          "root": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "source_identity": {
+            "ctime_ns": "1796591999804934317",
+            "gid": 20,
+            "ino": 124550816,
+            "mode": 33188,
+            "mtime_ns": "1796591999804934317",
+            "size": 0,
+            "uid": 501
+          }
+        },
+        {
+          "bytes": 629,
+          "packet_path": "mac-records/scaleway-mac/otz-study-original-provider-recovery-e4c21e0a-01/archive-full01/PROGRESS.json",
+          "path": "archive-full01/PROGRESS.json",
+          "root": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01",
+          "sha256": "fc70b55a1f2ac8dd6ea7429e2087142012ff3b77b6c2313b40f8ee6be508749a",
+          "source_identity": {
+            "ctime_ns": "1796591999791667609",
+            "gid": 20,
+            "ino": 124550814,
+            "mode": 33188,
+            "mtime_ns": "1796591999791667609",
+            "size": 629,
+            "uid": 501
+          }
+        }
+      ],
+      "files": 28,
+      "host": "scaleway-mac"
+    },
+    {
+      "bytes": 334124,
+      "entries": [
+        {
+          "bytes": 147803,
+          "packet_path": "mac-records/scaleway-mac-2/otz-capacity-sim-cow-e4c21e0a-01/RESULT.json",
+          "path": "RESULT.json",
+          "root": "/Users/m1/builds/otz-capacity-sim-cow-e4c21e0a-01",
+          "sha256": "3d920975362941f8cdb05f6c6422d5c1727bec9c9e8c2b520f4a9abbd3a528ee",
+          "source_identity": {
+            "ctime_ns": "1796591020373932535",
+            "gid": 20,
+            "ino": 32188494,
+            "mode": 33188,
+            "mtime_ns": "1796591020373932535",
+            "size": 147803,
+            "uid": 501
+          }
+        },
+        {
+          "bytes": 33379,
+          "packet_path": "mac-records/scaleway-mac-2/otz-capacity-sim-cow-e4c21e0a-01/installed-mac-storage.py",
+          "path": "installed-mac-storage.py",
+          "root": "/Users/m1/builds/otz-capacity-sim-cow-e4c21e0a-01",
+          "sha256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+          "source_identity": {
+            "ctime_ns": "1796590900665926403",
+            "gid": 20,
+            "ino": 32169429,
+            "mode": 33188,
+            "mtime_ns": "1796590900665926403",
+            "size": 33379,
+            "uid": 501
+          }
+        },
+        {
+          "bytes": 663,
+          "packet_path": "mac-records/scaleway-mac-2/otz-capacity-sim-cow-e4c21e0a-02/RESULT.json",
+          "path": "RESULT.json",
+          "root": "/Users/m1/builds/otz-capacity-sim-cow-e4c21e0a-02",
+          "sha256": "d826b03d1a4730886413e857b9c5fe578f25645a9f18e47b1d52cbdb685e6eff",
+          "source_identity": {
+            "ctime_ns": "1796591210313894042",
+            "gid": 20,
+            "ino": 32222973,
+            "mode": 33188,
+            "mtime_ns": "1796591210313894042",
+            "size": 663,
+            "uid": 501
+          }
+        },
+        {
+          "bytes": 33379,
+          "packet_path": "mac-records/scaleway-mac-2/otz-capacity-sim-cow-e4c21e0a-02/installed-mac-storage.py",
+          "path": "installed-mac-storage.py",
+          "root": "/Users/m1/builds/otz-capacity-sim-cow-e4c21e0a-02",
+          "sha256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+          "source_identity": {
+            "ctime_ns": "1796591210313461460",
+            "gid": 20,
+            "ino": 32222972,
+            "mode": 33188,
+            "mtime_ns": "1796591210313461460",
+            "size": 33379,
+            "uid": 501
+          }
+        },
+        {
+          "bytes": 38686,
+          "packet_path": "mac-records/scaleway-mac-2/otz-capacity-sim-cow-e4c21e0a-03/RESULT.json",
+          "path": "RESULT.json",
+          "root": "/Users/m1/builds/otz-capacity-sim-cow-e4c21e0a-03",
+          "sha256": "68038fa45b0e95f12ade60a6b21d52f6099913a67de6693c534d8b26ec3e0f5e",
+          "source_identity": {
+            "ctime_ns": "1796591835067942278",
+            "gid": 20,
+            "ino": 32552301,
+            "mode": 33188,
+            "mtime_ns": "1796591835067942278",
+            "size": 38686,
+            "uid": 501
+          }
+        },
+        {
+          "bytes": 33379,
+          "packet_path": "mac-records/scaleway-mac-2/otz-capacity-sim-cow-e4c21e0a-03/installed-mac-storage.py",
+          "path": "installed-mac-storage.py",
+          "root": "/Users/m1/builds/otz-capacity-sim-cow-e4c21e0a-03",
+          "sha256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+          "source_identity": {
+            "ctime_ns": "1796591754830817110",
+            "gid": 20,
+            "ino": 32550567,
+            "mode": 33188,
+            "mtime_ns": "1796591754830817110",
+            "size": 33379,
+            "uid": 501
+          }
+        },
+        {
+          "bytes": 663,
+          "packet_path": "mac-records/scaleway-mac-2/otz-capacity-sim-cow-e4c21e0a-04/RESULT.json",
+          "path": "RESULT.json",
+          "root": "/Users/m1/builds/otz-capacity-sim-cow-e4c21e0a-04",
+          "sha256": "0db5b3fa64653a676526c8adec4dd3fbdd80354df10042c35e3b183ebddecc70",
+          "source_identity": {
+            "ctime_ns": "1796591918575450748",
+            "gid": 20,
+            "ino": 32556986,
+            "mode": 33188,
+            "mtime_ns": "1796591918575450748",
+            "size": 663,
+            "uid": 501
+          }
+        },
+        {
+          "bytes": 33379,
+          "packet_path": "mac-records/scaleway-mac-2/otz-capacity-sim-cow-e4c21e0a-04/installed-mac-storage.py",
+          "path": "installed-mac-storage.py",
+          "root": "/Users/m1/builds/otz-capacity-sim-cow-e4c21e0a-04",
+          "sha256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+          "source_identity": {
+            "ctime_ns": "1796591918574997458",
+            "gid": 20,
+            "ino": 32556985,
+            "mode": 33188,
+            "mtime_ns": "1796591918574997458",
+            "size": 33379,
+            "uid": 501
+          }
+        },
+        {
+          "bytes": 0,
+          "packet_path": "mac-records/scaleway-mac-2/otz-canonical-v40-additive-recovery-e4c21e0a-02/source-lsof.stdout",
+          "path": "source-lsof.stdout",
+          "root": "/Users/m1/builds/otz-canonical-v40-additive-recovery-e4c21e0a-02",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "source_identity": {
+            "ctime_ns": "1796593956367489147",
+            "gid": 20,
+            "ino": 32688559,
+            "mode": 33188,
+            "mtime_ns": "1796593956367489147",
+            "size": 0,
+            "uid": 501
+          }
+        },
+        {
+          "bytes": 2870,
+          "packet_path": "mac-records/scaleway-mac-2/otz-canonical-v40-additive-recovery-e4c21e0a-02/RESULT.json",
+          "path": "RESULT.json",
+          "root": "/Users/m1/builds/otz-canonical-v40-additive-recovery-e4c21e0a-02",
+          "sha256": "aefcf2ba833d66dcf949055ab0b14c99aae92632e1fe0d2284fee79fa75c1509",
+          "source_identity": {
+            "ctime_ns": "1796593962649480371",
+            "gid": 20,
+            "ino": 32688585,
+            "mode": 33188,
+            "mtime_ns": "1796593962649480371",
+            "size": 2870,
+            "uid": 501
+          }
+        },
+        {
+          "bytes": 0,
+          "packet_path": "mac-records/scaleway-mac-2/otz-canonical-v40-additive-recovery-e4c21e0a-02/source-lsof.stderr",
+          "path": "source-lsof.stderr",
+          "root": "/Users/m1/builds/otz-canonical-v40-additive-recovery-e4c21e0a-02",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "source_identity": {
+            "ctime_ns": "1796593956367636230",
+            "gid": 20,
+            "ino": 32688560,
+            "mode": 33188,
+            "mtime_ns": "1796593956367636230",
+            "size": 0,
+            "uid": 501
+          }
+        },
+        {
+          "bytes": 9923,
+          "packet_path": "mac-records/scaleway-mac-2/otz-canonical-v40-additive-recovery-e4c21e0a-02/ADMISSION.json",
+          "path": "ADMISSION.json",
+          "root": "/Users/m1/builds/otz-canonical-v40-additive-recovery-e4c21e0a-02",
+          "sha256": "6e9264b0c6117b6e8edf702359c15735798e6c45bd37c06e32b33de0145b73c3",
+          "source_identity": {
+            "ctime_ns": "1796593956199958811",
+            "gid": 20,
+            "ino": 32688558,
+            "mode": 33188,
+            "mtime_ns": "1796593956199958811",
+            "size": 9923,
+            "uid": 501
+          }
+        }
+      ],
+      "files": 12,
+      "host": "scaleway-mac-2"
+    }
+  ],
+  "native_tests_replayed": false
+}

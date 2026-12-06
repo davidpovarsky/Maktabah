@@ -1,0 +1,16 @@
+{
+  "ok": false,
+  "interpreter": "python3",
+  "sudo": false,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "python3",
+    "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_4a71790d7f7a4333a036f34044022167/script.py"
+  ],
+  "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_4a71790d7f7a4333a036f34044022167/script.py\", line 21, in <module>\n    assert git(\"status\",\"--porcelain\",cwd=repo).strip()==\"\"\nAssertionError",
+  "duration": 0.7,
+  "returncode": 1,
+  "_notice": "You have 27 unread SentinelX notification(s) (job results and/or announcements). Call notifications_check to read them.",
+  "hub_request_id": "hreq_8f449208f2da4fce"
+}

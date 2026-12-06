@@ -78,6 +78,32 @@ class ReaderViewModel: ViewModelBase {
         #endif
     }
     var navigationItems: [LibraryNavigationItem] = []
+    private(set) var selectedTOCStructure: ReaderTOCStructureSelection?
+
+    /// Install the saved preference before any initial content/TOC task starts.
+    /// Actual structure availability is resolved by the original TOC owner.
+    func restoreTOCStructureSelection(_ selection: ReaderTOCStructureSelection?) {
+        setTOCStructureSelection(selection)
+        if let book = currentBook {
+            tocViewModel.prepareRestoredStructureSelection(selectedTOCStructure, for: book)
+        }
+    }
+
+    #if os(macOS)
+    /// The decoded backend book becomes current inside the original content
+    /// entry point; seed its preference without an extra book publication.
+    func restoreTOCStructureSelection(_ selection: ReaderTOCStructureSelection?, for book: BooksData) {
+        selectedTOCStructure = selection?.normalized(for: book.backendLocator)
+        tocViewModel.prepareRestoredStructureSelection(selectedTOCStructure, for: book)
+    }
+    #endif
+
+    private func setTOCStructureSelection(_ selection: ReaderTOCStructureSelection?) {
+        selectedTOCStructure = selection?.normalized(for: currentBook?.backendLocator)
+        #if os(iOS)
+        readerState.selectedTOCStructure = selectedTOCStructure
+        #endif
+    }
     var backendRenderModel: LibraryReaderRenderModel?
     var selectedSegmentLocator: TextLocator?
     var otzariaSelectedLineAnchor: OtzariaLineAnchor?
@@ -285,6 +311,9 @@ class ReaderViewModel: ViewModelBase {
             // structure the original TOC owner has just selected.
             _ = self.contentLoadCoordinator.beginNavigationItemsRequest(for: locator.workKey)
             self.navigationItems = items
+            guard self.currentBook === book, model.hasCurrentNavigationStructure(for: book) else { return }
+            self.setTOCStructureSelection(.init(backend: locator.backend, workKey: locator.workKey,
+                structureID: model.selectedStructureID))
         }
         return model
     }()
