@@ -1,0 +1,106 @@
+[
+  {
+    "args": [
+      "status",
+      "--porcelain=v1"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "branch",
+      "--show-current"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "ls-remote",
+      "--heads",
+      "origin",
+      "refs/heads/otz/continuation-product-next-e4c21e0a"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "ls-remote",
+      "--heads",
+      "origin",
+      "refs/heads/otz/continuation-next-e4c21e0a"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "fetch",
+      "--no-tags",
+      "origin",
+      "7d6d90b05233501fc383d131d8948ead92b0c02d"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "fetch",
+      "--no-tags",
+      "origin",
+      "03d6e4fb1b8026d0495069958972b5e28944222a"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "fetch",
+      "--no-tags",
+      "origin",
+      "8c36c6c2595a1d5370d22431e21500b75435c5e2"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "merge-base",
+      "--is-ancestor",
+      "23e7ac72b6aead003ca5e6301ae67a17f5826763",
+      "7d6d90b05233501fc383d131d8948ead92b0c02d"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "diff",
+      "--name-only",
+      "23e7ac72b6aead003ca5e6301ae67a17f5826763",
+      "7d6d90b05233501fc383d131d8948ead92b0c02d"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "merge",
+      "--no-ff",
+      "--no-edit",
+      "7d6d90b05233501fc383d131d8948ead92b0c02d",
+      "-m",
+      "Preserve original editor proof bytes in lossless fixture packaging"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "diff",
+      "--name-only",
+      "18dc77317e7b40f8ffdbc53cf20658907390cd9b",
+      "03d6e4fb1b8026d0495069958972b5e28944222a"
+    ],
+    "returncode": 0
+  }
+]

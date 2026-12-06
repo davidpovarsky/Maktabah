@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "<stdin>", line 43, in <module>
+  File "<stdin>", line 25, in run
+AssertionError: {'args': ['diff', '--check', '8e7f12845a3880c773a8245988d43c6ad681f9c8', 'HEAD', '--', 'Source', 'Scripts', 'Tests'], 'stderr': ''}

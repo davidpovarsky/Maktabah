@@ -1,0 +1,265 @@
+[
+  {
+    "args": [
+      "status",
+      "--porcelain=v1"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "branch",
+      "--show-current"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "ls-remote",
+      "--heads",
+      "origin",
+      "refs/heads/otz/continuation-product-next-e4c21e0a"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "ls-remote",
+      "--heads",
+      "origin",
+      "refs/heads/otz/continuation-next-e4c21e0a"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "cat-file",
+      "-e",
+      "7d6d90b05233501fc383d131d8948ead92b0c02d^{commit}"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "cat-file",
+      "-e",
+      "03d6e4fb1b8026d0495069958972b5e28944222a^{commit}"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "cat-file",
+      "-e",
+      "8c36c6c2595a1d5370d22431e21500b75435c5e2^{commit}"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "merge-base",
+      "--is-ancestor",
+      "23e7ac72b6aead003ca5e6301ae67a17f5826763",
+      "7d6d90b05233501fc383d131d8948ead92b0c02d"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "diff",
+      "--name-only",
+      "23e7ac72b6aead003ca5e6301ae67a17f5826763",
+      "7d6d90b05233501fc383d131d8948ead92b0c02d"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "merge-base",
+      "--is-ancestor",
+      "7d6d90b05233501fc383d131d8948ead92b0c02d",
+      "HEAD"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "diff",
+      "--name-only",
+      "18dc77317e7b40f8ffdbc53cf20658907390cd9b",
+      "03d6e4fb1b8026d0495069958972b5e28944222a"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "merge",
+      "--no-ff",
+      "--no-edit",
+      "03d6e4fb1b8026d0495069958972b5e28944222a",
+      "-m",
+      "Admit the independently rederived original Study provider pack with exact source-bound proof"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "diff-tree",
+      "--no-commit-id",
+      "--name-only",
+      "-r",
+      "15e21f9990656108f754bbf381ab201b1d9ae6ae"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "diff-tree",
+      "--no-commit-id",
+      "--name-only",
+      "-r",
+      "8c36c6c2595a1d5370d22431e21500b75435c5e2"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "cherry-pick",
+      "15e21f9990656108f754bbf381ab201b1d9ae6ae",
+      "8c36c6c2595a1d5370d22431e21500b75435c5e2"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "HEAD:Maktabah-iOSNativeTests/StudyLayoutEmbeddedOracleTests.swift"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "8e7f12845a3880c773a8245988d43c6ad681f9c8:Maktabah-iOSNativeTests/StudyLayoutEmbeddedOracleTests.swift"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "HEAD:Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "8e7f12845a3880c773a8245988d43c6ad681f9c8:Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "HEAD:Source/LibraryBackend"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "8e7f12845a3880c773a8245988d43c6ad681f9c8:Source/LibraryBackend"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "HEAD:Source/Otzaria"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "8e7f12845a3880c773a8245988d43c6ad681f9c8:Source/Otzaria"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "HEAD:Source/Sefaria"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "8e7f12845a3880c773a8245988d43c6ad681f9c8:Source/Sefaria"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "HEAD:Source/SefariaEmbedded"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "8e7f12845a3880c773a8245988d43c6ad681f9c8:Source/SefariaEmbedded"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "HEAD:Vendor/SefariaMobile/Upstream"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "8e7f12845a3880c773a8245988d43c6ad681f9c8:Vendor/SefariaMobile/Upstream"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "diff",
+      "--check",
+      "8e7f12845a3880c773a8245988d43c6ad681f9c8",
+      "HEAD",
+      "--",
+      "Source",
+      "Scripts",
+      "Tests"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "status",
+      "--porcelain=v1"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0
+  }
+]

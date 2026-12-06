@@ -1,0 +1,172 @@
+{
+  "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "started": "2026-12-06T22:32:06.872130+00:00",
+  "mode": "original_pack_products_dedup_apply",
+  "scope": "unchanged original pack/products categories; byte-identical COW only; six-hour stable regular files; original protected/pin/busy/cache-owner checks; full hashes and exact metadata; no file-content or path deletion",
+  "before": 7548203008,
+  "events": [
+    {
+      "action": "clone-identical",
+      "category": "pack",
+      "path": "/Users/m1/caches/managed/sources/5ff674f4b8e81d76e6d4f54e/repositories/iosMath-9bb9de1d/objects/pack/pack-ae0999f2d7640d1a4c72381ca26f9e036da5e1ff.pack",
+      "canonical": "/Users/m1/caches/managed/sources/958bd3fd2d8d6771d99650c5/repositories/iosMath-9bb9de1d/objects/pack/pack-ae0999f2d7640d1a4c72381ca26f9e036da5e1ff.pack",
+      "sha256": "4b0fe0e20de80b1885b0714d0e7ec5719652ba358daac22926e4305974a6a0ba",
+      "bytes": 44054850,
+      "free_delta": -20480
+    },
+    {
+      "action": "clone-identical",
+      "category": "pack",
+      "path": "/Users/m1/caches/managed/packages/448bbbe6ee394456660ae5d1/repositories/iosMath-9bb9de1d/objects/pack/pack-ae0999f2d7640d1a4c72381ca26f9e036da5e1ff.pack",
+      "canonical": "/Users/m1/caches/managed/sources/958bd3fd2d8d6771d99650c5/repositories/iosMath-9bb9de1d/objects/pack/pack-ae0999f2d7640d1a4c72381ca26f9e036da5e1ff.pack",
+      "sha256": "4b0fe0e20de80b1885b0714d0e7ec5719652ba358daac22926e4305974a6a0ba",
+      "bytes": 44054850,
+      "free_delta": 44036096
+    },
+    {
+      "action": "clone-identical",
+      "category": "pack",
+      "path": "/Users/m1/caches/managed/sources/76f587474f26f135179853cc/repositories/beautiful-mermaid-swift-b33dfee2/objects/pack/pack-b0785e4e3c9cae6f08424008506d6414dedd0ce5.pack",
+      "canonical": "/Users/m1/Library/Caches/org.swift.swiftpm/repositories/beautiful-mermaid-swift-b33dfee2/objects/pack/pack-b0785e4e3c9cae6f08424008506d6414dedd0ce5.pack",
+      "sha256": "6f787c9da96969e9f452a0c6d9131383c17be45a3cc2092e2df642d84e3eb636",
+      "bytes": 8328182,
+      "free_delta": -28672
+    },
+    {
+      "action": "clone-identical",
+      "category": "pack",
+      "path": "/Users/m1/caches/managed/sources/ec086e94a99637d353a0f3cc/repositories/beautiful-mermaid-swift-b33dfee2/objects/pack/pack-b0785e4e3c9cae6f08424008506d6414dedd0ce5.pack",
+      "canonical": "/Users/m1/Library/Caches/org.swift.swiftpm/repositories/beautiful-mermaid-swift-b33dfee2/objects/pack/pack-b0785e4e3c9cae6f08424008506d6414dedd0ce5.pack",
+      "sha256": "6f787c9da96969e9f452a0c6d9131383c17be45a3cc2092e2df642d84e3eb636",
+      "bytes": 8328182,
+      "free_delta": -20480
+    },
+    {
+      "action": "clone-identical",
+      "category": "pack",
+      "path": "/Users/m1/caches/managed/sources/1b57cf8ec25da4fcd136ded8/repositories/beautiful-mermaid-swift-b33dfee2/objects/pack/pack-b0785e4e3c9cae6f08424008506d6414dedd0ce5.pack",
+      "canonical": "/Users/m1/Library/Caches/org.swift.swiftpm/repositories/beautiful-mermaid-swift-b33dfee2/objects/pack/pack-b0785e4e3c9cae6f08424008506d6414dedd0ce5.pack",
+      "sha256": "6f787c9da96969e9f452a0c6d9131383c17be45a3cc2092e2df642d84e3eb636",
+      "bytes": 8328182,
+      "free_delta": -12288
+    },
+    {
+      "action": "clone-identical",
+      "category": "pack",
+      "path": "/Users/m1/caches/managed/packages/e4c44e89da17f9cad0611c51/repositories/beautiful-mermaid-swift-b33dfee2/objects/pack/pack-b0785e4e3c9cae6f08424008506d6414dedd0ce5.pack",
+      "canonical": "/Users/m1/Library/Caches/org.swift.swiftpm/repositories/beautiful-mermaid-swift-b33dfee2/objects/pack/pack-b0785e4e3c9cae6f08424008506d6414dedd0ce5.pack",
+      "sha256": "6f787c9da96969e9f452a0c6d9131383c17be45a3cc2092e2df642d84e3eb636",
+      "bytes": 8328182,
+      "free_delta": 8318976
+    },
+    {
+      "action": "clone-identical",
+      "category": "pack",
+      "path": "/Users/m1/caches/managed/packages/448bbbe6ee394456660ae5d1/repositories/swift-syntax-e1f983d3/objects/pack/pack-a3c38716de9e3f01f83fb9e0a667cac8523a8cde.pack",
+      "canonical": "/Users/m1/caches/managed/sources/5ff674f4b8e81d76e6d4f54e/repositories/swift-syntax-e1f983d3/objects/pack/pack-a3c38716de9e3f01f83fb9e0a667cac8523a8cde.pack",
+      "sha256": "ff7137b0657cc18fbaad71528d497f055c9eb0a606045a8309f0a75c330a8eae",
+      "bytes": 38891768,
+      "free_delta": -16384
+    },
+    {
+      "action": "clone-identical",
+      "category": "pack",
+      "path": "/Users/m1/caches/managed/packages/448bbbe6ee394456660ae5d1/repositories/hanlin-streaming-markdown-73b721f8/objects/pack/pack-e9501481ef2c2c885909230105f8855e30143c93.pack",
+      "canonical": "/Users/m1/caches/managed/sources/5ff674f4b8e81d76e6d4f54e/repositories/hanlin-streaming-markdown-73b721f8/objects/pack/pack-e9501481ef2c2c885909230105f8855e30143c93.pack",
+      "sha256": "640ba510b2536efed91ee85c3fcb25fe64973a7d5005ea0b2342b9f3b17ccaea",
+      "bytes": 35115150,
+      "free_delta": -16384
+    },
+    {
+      "action": "clone-identical",
+      "category": "pack",
+      "path": "/Users/m1/caches/managed/sources/ec086e94a99637d353a0f3cc/repositories/SwiftMath-843ed1ef/objects/pack/pack-ea71d860feb7fff6559126022b6186e2afc65c09.pack",
+      "canonical": "/Users/m1/caches/managed/sources/76f587474f26f135179853cc/repositories/SwiftMath-843ed1ef/objects/pack/pack-ea71d860feb7fff6559126022b6186e2afc65c09.pack",
+      "sha256": "65939888c764462f43a9e4712d23fd506058e22167856e04794f85ce3519015f",
+      "bytes": 6792972,
+      "free_delta": -4096
+    },
+    {
+      "action": "clone-identical",
+      "category": "pack",
+      "path": "/Users/m1/caches/managed/sources/1b57cf8ec25da4fcd136ded8/repositories/SwiftMath-843ed1ef/objects/pack/pack-ea71d860feb7fff6559126022b6186e2afc65c09.pack",
+      "canonical": "/Users/m1/caches/managed/sources/76f587474f26f135179853cc/repositories/SwiftMath-843ed1ef/objects/pack/pack-ea71d860feb7fff6559126022b6186e2afc65c09.pack",
+      "sha256": "65939888c764462f43a9e4712d23fd506058e22167856e04794f85ce3519015f",
+      "bytes": 6792972,
+      "free_delta": -8192
+    },
+    {
+      "action": "clone-identical",
+      "category": "pack",
+      "path": "/Users/m1/caches/managed/packages/e4c44e89da17f9cad0611c51/repositories/SwiftMath-843ed1ef/objects/pack/pack-ea71d860feb7fff6559126022b6186e2afc65c09.pack",
+      "canonical": "/Users/m1/caches/managed/sources/76f587474f26f135179853cc/repositories/SwiftMath-843ed1ef/objects/pack/pack-ea71d860feb7fff6559126022b6186e2afc65c09.pack",
+      "sha256": "65939888c764462f43a9e4712d23fd506058e22167856e04794f85ce3519015f",
+      "bytes": 6792972,
+      "free_delta": -28672
+    },
+    {
+      "action": "clone-identical",
+      "category": "pack",
+      "path": "/Users/m1/caches/managed/packages/448bbbe6ee394456660ae5d1/repositories/swift-cmark-8e53c1c0/objects/pack/pack-e1c1a65c8acbfb0c90a9e38c58ca42d270b911a6.pack",
+      "canonical": "/Users/m1/caches/managed/sources/5ff674f4b8e81d76e6d4f54e/repositories/swift-cmark-8e53c1c0/objects/pack/pack-e1c1a65c8acbfb0c90a9e38c58ca42d270b911a6.pack",
+      "sha256": "912bb1eb44784909237bc0ba4a1a5acca4da2ffea772ec33847104307825e994",
+      "bytes": 6285124,
+      "free_delta": -16384
+    }
+  ],
+  "policySHA256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+  "phases": [
+    {
+      "category": "pack",
+      "before": 7541227520,
+      "started": "2026-12-06T22:32:36.988972+00:00",
+      "result": {
+        "category": "pack",
+        "files": 12,
+        "logical_bytes": 222093386,
+        "skipped_errors": 0,
+        "inventory": {
+          "directories_scanned": 214486,
+          "directories_pending": 84403,
+          "indexed_files": 394,
+          "generation": 31,
+          "complete": false
+        }
+      },
+      "after": 7583039488,
+      "ended": "2026-12-06T22:33:46.956146+00:00",
+      "events": 12
+    },
+    {
+      "category": "products",
+      "before": 7583027200,
+      "started": "2026-12-06T22:33:46.956825+00:00",
+      "result": {
+        "category": "products",
+        "files": 0,
+        "logical_bytes": 0,
+        "skipped_errors": 0,
+        "inventory": {
+          "directories_scanned": 71850,
+          "directories_pending": 0,
+          "indexed_files": 285,
+          "generation": 43,
+          "complete": true
+        }
+      },
+      "after": 7577796608,
+      "ended": "2026-12-06T22:34:17.571813+00:00",
+      "events": 0
+    }
+  ],
+  "lockWaits": [
+    {
+      "path": "/Users/m1/.local/state/mac-storage/maintenance.lock",
+      "seconds": 30.11586525
+    },
+    {
+      "path": "/Users/m1/caches/.scaleway-cache-maintenance.lock",
+      "seconds": 2.2083000001060782e-05
+    }
+  ]
+}

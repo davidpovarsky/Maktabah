@@ -1,0 +1,475 @@
+Merge made by the 'ort' strategy.
+ .../UnifiedEditors/AnnotationEditorChoiceUI.swift  |    7 +-
+ .../AnnotationEditorPresentationHost.swift         |  111 +-
+ .../Notebook/NotebookAnnotationEditorUI.swift      |   16 +-
+ .../unified-editors/unavailable-close/CASES.json   |   48 +
+ .../unavailable-close/Controls.swift               |  221 ++
+ .../unavailable-close/FixturePorts.swift           |  145 ++
+ .../observation-inputs-01/CASES.json               |    8 +
+ .../observation-inputs-01/Controls.swift           |   92 +
+ .../observation-inputs-01/EXTRACTIONS.json         |  158 ++
+ .../observation-inputs-01/FixturePorts.swift       |  164 ++
+ .../observation-inputs-01/INPUTS.json              |  322 +++
+ .../OBSERVATION-SOURCE-BINDING.json                |   46 +
+ .../observation-inputs-01/ObservationSupport.swift |   81 +
+ .../SOURCE-QUALIFICATION.json                      |   17 +
+ .../generated/HostModels.swift                     |  216 ++
+ .../generated/MappingOwnership.swift               |  138 ++
+ .../generated/OriginalFactoryBindings.swift        |   45 +
+ .../generated/OriginalKinds.swift                  |   34 +
+ .../generated/OriginalNotebookModel.swift          |  109 +
+ .../generated/OriginalPinkhaClose.swift            |   65 +
+ .../generated/OriginalViewRequest.swift            |   26 +
+ .../generated/WholeOriginalHost.swift              |  444 ++++
+ .../AnnotationOriginalEditorMount.swift            |  596 +++++
+ .../NotebookEditorSession.swift                    |  788 ++++++
+ .../AnnotationOriginalEditorProductionUI.swift     | 1316 ++++++++++
+ .../AnnotationEditorAvailability.swift             |   53 +
+ .../UnifiedEditors/AnnotationEditorChoiceUI.swift  |  428 ++++
+ .../AnnotationEditorDraftSwitch.swift              |  147 ++
+ .../AnnotationEditorPreferences.swift              |  134 +
+ .../AnnotationEditorPresentationHost.swift         |  361 +++
+ .../Notebook/NotebookAnnotationEditorUI.swift      |  317 +++
+ .../StudyWorkspaceMappingOwnership.swift           |  318 +++
+ .../LibraryBackend/LibraryBackendModels.swift      |  913 +++++++
+ .../AnnotationOriginalEditorProductionUI.swift     | 1316 ++++++++++
+ .../AnnotationEditorAvailability.swift             |   53 +
+ .../UnifiedEditors/AnnotationEditorChoiceUI.swift  |  433 ++++
+ .../AnnotationEditorDraftSwitch.swift              |  147 ++
+ .../AnnotationEditorPreferences.swift              |  134 +
+ .../AnnotationEditorPresentationHost.swift         |  444 ++++
+ .../Notebook/NotebookAnnotationEditorUI.swift      |  329 +++
+ .../StudyWorkspaceMappingOwnership.swift           |  318 +++
+ .../LibraryBackend/LibraryBackendModels.swift      |  913 +++++++
+ .../unavailable-close/observation-inputs-01/run.py |   67 +
+ Tests/HQ/unified-editors/unavailable-close/run.py  |   71 +
+ .../unavailable-close/source-inputs-01/CASES.json  |   48 +
+ .../source-inputs-01/Controls.swift                |  221 ++
+ .../source-inputs-01/EXTRACTIONS.json              |  158 ++
+ .../source-inputs-01/FixturePorts.swift            |  145 ++
+ .../unavailable-close/source-inputs-01/INPUTS.json |  299 +++
+ .../source-inputs-01/SOURCE-QUALIFICATION.json     |   17 +
+ .../source-inputs-01/generated/HostModels.swift    |  216 ++
+ .../generated/MappingOwnership.swift               |  138 ++
+ .../generated/OriginalFactoryBindings.swift        |   45 +
+ .../source-inputs-01/generated/OriginalKinds.swift |   34 +
+ .../generated/OriginalNotebookModel.swift          |  109 +
+ .../generated/OriginalPinkhaClose.swift            |   43 +
+ .../generated/OriginalViewRequest.swift            |   26 +
+ .../generated/WholeOriginalHost.swift              |  444 ++++
+ .../AnnotationOriginalEditorProductionUI.swift     | 1316 ++++++++++
+ .../AnnotationEditorAvailability.swift             |   53 +
+ .../UnifiedEditors/AnnotationEditorChoiceUI.swift  |  428 ++++
+ .../AnnotationEditorDraftSwitch.swift              |  147 ++
+ .../AnnotationEditorPreferences.swift              |  134 +
+ .../AnnotationEditorPresentationHost.swift         |  361 +++
+ .../Notebook/NotebookAnnotationEditorUI.swift      |  317 +++
+ .../StudyWorkspaceMappingOwnership.swift           |  318 +++
+ .../LibraryBackend/LibraryBackendModels.swift      |  913 +++++++
+ .../AnnotationOriginalEditorProductionUI.swift     | 1316 ++++++++++
+ .../AnnotationEditorAvailability.swift             |   53 +
+ .../UnifiedEditors/AnnotationEditorChoiceUI.swift  |  433 ++++
+ .../AnnotationEditorDraftSwitch.swift              |  147 ++
+ .../AnnotationEditorPreferences.swift              |  134 +
+ .../AnnotationEditorPresentationHost.swift         |  444 ++++
+ .../Notebook/NotebookAnnotationEditorUI.swift      |  329 +++
+ .../StudyWorkspaceMappingOwnership.swift           |  318 +++
+ .../LibraryBackend/LibraryBackendModels.swift      |  913 +++++++
+ .../unavailable-close/source-inputs-01/run.py      |   71 +
+ .../FINAL-PROOF-MANIFEST.json                      |  813 +++++++
+ .../20261206-editor-unavailable-close/HANDOFF.md   |   92 +
+ .../LOCALIZATION-REVIEW.json                       |  131 +
+ .../NATIVE-LOCAL-READBACK.json                     |   67 +
+ .../NATIVE-RAW-EVIDENCE.tar.gz                     |  Bin 0 -> 290464 bytes
+ .../NATIVE-RAW-MANIFEST.json                       |  850 +++++++
+ .../NATIVE-TRANSPORT-READBACK.json                 |   10 +
+ .../OBSERVATION-LOCAL-READBACK.json                |   58 +
+ .../OBSERVATION-RAW-EVIDENCE.tar.gz                |  Bin 0 -> 291803 bytes
+ .../OBSERVATION-RAW-MANIFEST.json                  |  394 +++
+ .../OBSERVATION-SOURCE-BINDING.json                |   46 +
+ .../OBSERVATION-TRANSPORT-READBACK.json            |   10 +
+ .../OWNERSHIP-INTAKE.json                          | 2567 ++++++++++++++++++++
+ .../PREPARATION-FAILURES.json                      |  113 +
+ .../20261206-editor-unavailable-close/PRODUCT.diff |  220 ++
+ .../20261206-editor-unavailable-close/README.md    |   25 +
+ .../SOURCE-PREPARATION.json                        |   25 +
+ .../UPSTREAM-PROVENANCE.json                       |   14 +
+ .../native01/ADMISSION01.json                      |   34 +
+ .../native01/ADMITTED01.json                       |    8 +
+ .../native01/NATIVE-COMMAND01.json                 |    9 +
+ .../native01/NATIVE-CONTROLLER01.json              |   19 +
+ .../native01/NATIVE-SUPERVISOR01.py                |  106 +
+ .../native01/PREPARATION01.json                    |   12 +
+ .../native01/native-attempt01/01.stderr            |    0
+ .../native01/native-attempt01/01.stdout            |    1 +
+ .../native01/native-attempt01/02.stderr            |    0
+ .../native01/native-attempt01/02.stdout            |    1 +
+ .../native01/native-attempt01/03.stderr            |    0
+ .../native01/native-attempt01/03.stdout            |    1 +
+ .../native01/native-attempt01/04.stderr            |    0
+ .../native01/native-attempt01/04.stdout            |    1 +
+ .../native01/native-attempt01/05.stderr            |    0
+ .../native01/native-attempt01/05.stdout            |    1 +
+ .../native01/native-attempt01/06.stderr            |    0
+ .../native01/native-attempt01/06.stdout            |    1 +
+ .../native01/native-attempt01/07.stderr            |    0
+ .../native01/native-attempt01/07.stdout            |    1 +
+ .../native01/native-attempt01/08.stderr            |    0
+ .../native01/native-attempt01/08.stdout            |    1 +
+ .../native01/native-attempt01/09.stderr            |    0
+ .../native01/native-attempt01/09.stdout            |    1 +
+ .../native01/native-attempt01/10.stderr            |    0
+ .../native01/native-attempt01/10.stdout            |    1 +
+ .../native01/native-attempt01/11.stderr            |    0
+ .../native01/native-attempt01/11.stdout            |    1 +
+ .../native01/native-attempt01/12.stderr            |    0
+ .../native01/native-attempt01/12.stdout            |    1 +
+ .../native01/native-attempt01/13.stderr            |    0
+ .../native01/native-attempt01/13.stdout            |    1 +
+ .../native01/native-attempt01/14.stderr            |    0
+ .../native01/native-attempt01/14.stdout            |    1 +
+ .../native01/native-attempt01/15.stderr            |    0
+ .../native01/native-attempt01/15.stdout            |    1 +
+ .../native01/native-attempt01/16.stderr            |    0
+ .../native01/native-attempt01/16.stdout            |    1 +
+ .../native01/native-attempt01/17.stderr            |    0
+ .../native01/native-attempt01/17.stdout            |    1 +
+ .../native01/native-attempt01/18.stderr            |    0
+ .../native01/native-attempt01/18.stdout            |    1 +
+ .../native01/native-attempt01/19.stderr            |    0
+ .../native01/native-attempt01/19.stdout            |    1 +
+ .../native01/native-attempt01/20.stderr            |    0
+ .../native01/native-attempt01/20.stdout            |    1 +
+ .../native01/native-attempt01/21.stderr            |    0
+ .../native01/native-attempt01/21.stdout            |    1 +
+ .../native01/native-attempt01/22.stderr            |    0
+ .../native01/native-attempt01/22.stdout            |    1 +
+ .../native01/native-attempt01/23.stderr            |    0
+ .../native01/native-attempt01/23.stdout            |    1 +
+ .../native01/native-attempt01/24.stderr            |    0
+ .../native01/native-attempt01/24.stdout            |    1 +
+ .../native01/native-attempt01/25.stderr            |    0
+ .../native01/native-attempt01/25.stdout            |    1 +
+ .../native01/native-attempt01/26.stderr            |    0
+ .../native01/native-attempt01/26.stdout            |    1 +
+ .../native01/native-attempt01/27.stderr            |    0
+ .../native01/native-attempt01/27.stdout            |    1 +
+ .../native01/native-attempt01/28.stderr            |    0
+ .../native01/native-attempt01/28.stdout            |    1 +
+ .../native01/native-attempt01/29.stderr            |    0
+ .../native01/native-attempt01/29.stdout            |    1 +
+ .../native01/native-attempt01/30.stderr            |    0
+ .../native01/native-attempt01/30.stdout            |    1 +
+ .../native01/native-attempt01/31.stderr            |    0
+ .../native01/native-attempt01/31.stdout            |    1 +
+ .../native01/native-attempt01/32.stderr            |    0
+ .../native01/native-attempt01/32.stdout            |    1 +
+ .../native01/native-attempt01/33.stderr            |    0
+ .../native01/native-attempt01/33.stdout            |    1 +
+ .../native01/native-attempt01/34.stderr            |    0
+ .../native01/native-attempt01/34.stdout            |    1 +
+ .../native01/native-attempt01/35.stderr            |    0
+ .../native01/native-attempt01/35.stdout            |    1 +
+ .../native01/native-attempt01/36.stderr            |    0
+ .../native01/native-attempt01/36.stdout            |    1 +
+ .../native01/native-attempt01/37.stderr            |    0
+ .../native01/native-attempt01/37.stdout            |    1 +
+ .../native01/native-attempt01/38.stderr            |    0
+ .../native01/native-attempt01/38.stdout            |    1 +
+ .../native01/native-attempt01/39.stderr            |    0
+ .../native01/native-attempt01/39.stdout            |    1 +
+ .../native01/native-attempt01/40.stderr            |    0
+ .../native01/native-attempt01/40.stdout            |    1 +
+ .../native01/native-attempt01/41.stderr            |    0
+ .../native01/native-attempt01/41.stdout            |    1 +
+ .../native01/native-attempt01/42.stderr            |    0
+ .../native01/native-attempt01/42.stdout            |    1 +
+ .../native01/native-attempt01/43.stderr            |    0
+ .../native01/native-attempt01/43.stdout            |    1 +
+ .../native01/native-attempt01/44.stderr            |    0
+ .../native01/native-attempt01/44.stdout            |    1 +
+ .../native01/native-attempt01/45.stderr            |    0
+ .../native01/native-attempt01/45.stdout            |    1 +
+ .../native01/native-attempt01/46.stderr            |    0
+ .../native01/native-attempt01/46.stdout            |    1 +
+ .../native01/native-attempt01/RESULT.json          |  958 ++++++++
+ .../native01/native-attempt01/TOOLCHAIN.json       |    8 +
+ .../native-attempt01/ios-host-typecheck.stderr     |    0
+ .../native-attempt01/ios-host-typecheck.stdout     |    0
+ .../native-attempt01/macos-runtime-compile.stderr  |    0
+ .../native-attempt01/macos-runtime-compile.stdout  |    0
+ .../native01/native-controller01.stderr            |    1 +
+ .../native01/native-controller01.stdout            |    1 +
+ .../observation01/ADMISSION01.json                 |   25 +
+ .../observation01/ADMITTED01.json                  |    8 +
+ .../observation01/LEASE-FINAL.json                 |    1 +
+ .../observation01/NATIVE-COMMAND01.json            |    9 +
+ .../observation01/NATIVE-CONTROLLER01.json         |   19 +
+ .../observation01/NATIVE-SUPERVISOR01.py           |  106 +
+ .../observation01/PREPARATION01.json               |   12 +
+ .../observation01/PRIOR46-LEASE-FINAL.json         |    1 +
+ .../observation01/native-attempt01/01.stderr       |    0
+ .../observation01/native-attempt01/01.stdout       |    1 +
+ .../observation01/native-attempt01/02.stderr       |    0
+ .../observation01/native-attempt01/02.stdout       |    1 +
+ .../observation01/native-attempt01/03.stderr       |    0
+ .../observation01/native-attempt01/03.stdout       |    1 +
+ .../observation01/native-attempt01/04.stderr       |    0
+ .../observation01/native-attempt01/04.stdout       |    1 +
+ .../observation01/native-attempt01/05.stderr       |    0
+ .../observation01/native-attempt01/05.stdout       |    1 +
+ .../observation01/native-attempt01/06.stderr       |    0
+ .../observation01/native-attempt01/06.stdout       |    1 +
+ .../observation01/native-attempt01/RESULT.json     |  172 ++
+ .../observation01/native-attempt01/TOOLCHAIN.json  |    8 +
+ .../macos-observation-compile.stderr               |    0
+ .../macos-observation-compile.stdout               |    0
+ .../observation01/native-controller01.stderr       |    1 +
+ .../observation01/native-controller01.stdout       |    1 +
+ .../procedures/mac1_prepare_01.py                  |   29 +
+ .../procedures/native_supervisor_01.py             |  106 +
+ .../procedures/observation_mac1_prepare.py         |   29 +
+ .../procedures/observation_pack.py                 |   35 +
+ .../procedures/observation_packet_preparation.py   |  108 +
+ .../procedures/observation_supervisor.py           |  106 +
+ .../procedures/observation_transport.py            |    7 +
+ .../procedures/packet_preparation_01.py            |  155 ++
+ .../procedures/product_preparation_02.py           |   45 +
+ .../procedures/raw_pack_01.py                      |   32 +
+ .../procedures/raw_transport_01.py                 |    8 +
+ 238 files changed, 29846 insertions(+), 17 deletions(-)
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/CASES.json
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/Controls.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/FixturePorts.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/CASES.json
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/Controls.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/EXTRACTIONS.json
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/FixturePorts.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/INPUTS.json
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/OBSERVATION-SOURCE-BINDING.json
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/ObservationSupport.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/SOURCE-QUALIFICATION.json
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/generated/HostModels.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/generated/MappingOwnership.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/generated/OriginalFactoryBindings.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/generated/OriginalKinds.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/generated/OriginalNotebookModel.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/generated/OriginalPinkhaClose.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/generated/OriginalViewRequest.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/generated/WholeOriginalHost.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/original-observation-source/AnnotationOriginalEditorMount.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/original-observation-source/NotebookEditorSession.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/original-source/baseline/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/original-source/baseline/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorAvailability.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/original-source/baseline/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/original-source/baseline/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorDraftSwitch.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/original-source/baseline/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPreferences.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/original-source/baseline/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPresentationHost.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/original-source/baseline/Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationEditorUI.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/original-source/baseline/Source/ChavrusaText/StudyWorkspace/StudyWorkspaceMappingOwnership.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/original-source/baseline/Source/LibraryBackend/LibraryBackendModels.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/original-source/candidate/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/original-source/candidate/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorAvailability.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/original-source/candidate/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/original-source/candidate/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorDraftSwitch.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/original-source/candidate/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPreferences.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/original-source/candidate/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPresentationHost.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/original-source/candidate/Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationEditorUI.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/original-source/candidate/Source/ChavrusaText/StudyWorkspace/StudyWorkspaceMappingOwnership.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/original-source/candidate/Source/LibraryBackend/LibraryBackendModels.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/run.py
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/run.py
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/source-inputs-01/CASES.json
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/source-inputs-01/Controls.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/source-inputs-01/EXTRACTIONS.json
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/source-inputs-01/FixturePorts.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/source-inputs-01/INPUTS.json
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/source-inputs-01/SOURCE-QUALIFICATION.json
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/source-inputs-01/generated/HostModels.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/source-inputs-01/generated/MappingOwnership.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/source-inputs-01/generated/OriginalFactoryBindings.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/source-inputs-01/generated/OriginalKinds.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/source-inputs-01/generated/OriginalNotebookModel.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/source-inputs-01/generated/OriginalPinkhaClose.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/source-inputs-01/generated/OriginalViewRequest.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/source-inputs-01/generated/WholeOriginalHost.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/source-inputs-01/original-source/baseline/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/source-inputs-01/original-source/baseline/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorAvailability.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/source-inputs-01/original-source/baseline/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/source-inputs-01/original-source/baseline/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorDraftSwitch.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/source-inputs-01/original-source/baseline/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPreferences.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/source-inputs-01/original-source/baseline/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPresentationHost.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/source-inputs-01/original-source/baseline/Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationEditorUI.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/source-inputs-01/original-source/baseline/Source/ChavrusaText/StudyWorkspace/StudyWorkspaceMappingOwnership.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/source-inputs-01/original-source/baseline/Source/LibraryBackend/LibraryBackendModels.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/source-inputs-01/original-source/candidate/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/source-inputs-01/original-source/candidate/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorAvailability.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/source-inputs-01/original-source/candidate/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/source-inputs-01/original-source/candidate/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorDraftSwitch.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/source-inputs-01/original-source/candidate/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPreferences.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/source-inputs-01/original-source/candidate/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPresentationHost.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/source-inputs-01/original-source/candidate/Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationEditorUI.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/source-inputs-01/original-source/candidate/Source/ChavrusaText/StudyWorkspace/StudyWorkspaceMappingOwnership.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/source-inputs-01/original-source/candidate/Source/LibraryBackend/LibraryBackendModels.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/source-inputs-01/run.py
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/FINAL-PROOF-MANIFEST.json
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/HANDOFF.md
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/LOCALIZATION-REVIEW.json
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/NATIVE-LOCAL-READBACK.json
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/NATIVE-RAW-EVIDENCE.tar.gz
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/NATIVE-RAW-MANIFEST.json
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/NATIVE-TRANSPORT-READBACK.json
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/OBSERVATION-LOCAL-READBACK.json
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/OBSERVATION-RAW-EVIDENCE.tar.gz
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/OBSERVATION-RAW-MANIFEST.json
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/OBSERVATION-SOURCE-BINDING.json
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/OBSERVATION-TRANSPORT-READBACK.json
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/OWNERSHIP-INTAKE.json
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/PREPARATION-FAILURES.json
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/PRODUCT.diff
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/README.md
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/SOURCE-PREPARATION.json
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/UPSTREAM-PROVENANCE.json
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/ADMISSION01.json
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/ADMITTED01.json
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/NATIVE-COMMAND01.json
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/NATIVE-CONTROLLER01.json
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/NATIVE-SUPERVISOR01.py
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/PREPARATION01.json
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/01.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/01.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/02.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/02.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/03.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/03.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/04.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/04.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/05.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/05.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/06.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/06.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/07.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/07.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/08.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/08.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/09.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/09.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/10.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/10.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/11.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/11.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/12.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/12.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/13.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/13.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/14.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/14.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/15.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/15.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/16.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/16.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/17.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/17.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/18.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/18.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/19.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/19.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/20.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/20.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/21.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/21.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/22.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/22.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/23.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/23.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/24.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/24.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/25.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/25.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/26.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/26.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/27.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/27.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/28.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/28.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/29.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/29.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/30.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/30.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/31.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/31.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/32.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/32.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/33.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/33.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/34.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/34.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/35.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/35.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/36.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/36.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/37.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/37.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/38.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/38.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/39.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/39.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/40.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/40.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/41.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/41.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/42.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/42.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/43.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/43.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/44.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/44.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/45.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/45.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/46.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/46.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/TOOLCHAIN.json
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/ios-host-typecheck.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/ios-host-typecheck.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/macos-runtime-compile.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/macos-runtime-compile.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-controller01.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/native01/native-controller01.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/observation01/ADMISSION01.json
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/observation01/ADMITTED01.json
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/observation01/LEASE-FINAL.json
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/observation01/NATIVE-COMMAND01.json
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/observation01/NATIVE-CONTROLLER01.json
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/observation01/NATIVE-SUPERVISOR01.py
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/observation01/PREPARATION01.json
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/observation01/PRIOR46-LEASE-FINAL.json
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/observation01/native-attempt01/01.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/observation01/native-attempt01/01.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/observation01/native-attempt01/02.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/observation01/native-attempt01/02.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/observation01/native-attempt01/03.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/observation01/native-attempt01/03.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/observation01/native-attempt01/04.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/observation01/native-attempt01/04.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/observation01/native-attempt01/05.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/observation01/native-attempt01/05.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/observation01/native-attempt01/06.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/observation01/native-attempt01/06.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/observation01/native-attempt01/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/observation01/native-attempt01/TOOLCHAIN.json
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/observation01/native-attempt01/macos-observation-compile.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/observation01/native-attempt01/macos-observation-compile.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/observation01/native-controller01.stderr
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/observation01/native-controller01.stdout
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/procedures/mac1_prepare_01.py
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/procedures/native_supervisor_01.py
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/procedures/observation_mac1_prepare.py
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/procedures/observation_pack.py
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/procedures/observation_packet_preparation.py
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/procedures/observation_supervisor.py
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/procedures/observation_transport.py
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/procedures/packet_preparation_01.py
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/procedures/product_preparation_02.py
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/procedures/raw_pack_01.py
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/procedures/raw_transport_01.py

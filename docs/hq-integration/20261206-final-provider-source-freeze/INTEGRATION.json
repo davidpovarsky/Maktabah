@@ -1,0 +1,164 @@
+{
+  "accepted_hashes": {
+    "Podfile": "76df2328289aceaf79848f6c04787a2922653fef7853df408e3933d3a8639018",
+    "Scripts/CI/glog-textual-headers.rb": "ed41e4f5d1c25e822e5e2cc892d28e0ea3a9fe5b9493a2e4c4036167259ccdc0",
+    "Scripts/CI/prepared_native_host_source.py": "c506a6038048967fb0b1071c1dcf093c015282b8d8651c36c6bb469b65832906",
+    "Scripts/CI/reviewed_selected15_vendor.py": "0ebc8d4b4169ecdfca6b6f397262fc1e330e299e936bc7ff81133980600201c8",
+    "Scripts/CI/test-glog-textual-headers.rb": "e3e436c0bb772f984babe648f3bb1d535b4c724661632e6b5b7e6bdc6ea23e6b",
+    "Scripts/CI/test-prepared-native-host-source.py": "841a036889cf56be274f025ef623393c81435b80acfbae394d692b74883a8e08",
+    "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift": "d785f2389474bd84a096a5c06e9d5644e8ee0a04c47ce22c0743e0c7968bf527",
+    "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPresentationHost.swift": "a41be47476a1be76097a16c96a04fbdec84825ef4209c7b5e5640714bc464a80",
+    "Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationEditorUI.swift": "fd96fb1608f8d52683727388bbc5f50cf692c66e08b8eaff6774230803b71396",
+    "Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift": "354b3ccbbf11db94d9ce528a062113a9f1cef4a1f5840cce26df70875749da6b",
+    "Source/ChavrusaText/ReaderHost/ChavrusaReaderHost.swift": "cbcc2b173d467ea4b42e163c94dd8c4ea6c5d7f814e26511ac9c2ad32a9472a7",
+    "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceModels.swift": "d4ea9de8be673e83f1b50017a33947259d545d441d0eebac715f9b976c122887",
+    "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift": "95dba7ae71b73f30a2f54a1113a89270e78f6dac266cc3eb34fec8a3bd0af86e",
+    "Source/Features/Reader/Models/ReaderState.swift": "97e1c88b8bd8083be9d24be5c716cbcb78d7247b51fc2d83caa58d5d5adc7456",
+    "Source/Features/Reader/ViewModel/BookTOCViewModel.swift": "ac787bb0c178712c8ccc0d4f20c7197c7ca7e8bb1f2a6625a8ee526a3c79a18a",
+    "Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift": "3b1d2471ee009f58d462e7a0377701b6e33921610b01b289ece322630fd76458",
+    "Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift": "2e67a42d6c24154239f95b758dd5b68fab6f48fceaaedff84c7f217f2e4aa589",
+    "Source/Features/Reader/ViewModel/ReaderViewModel.swift": "2d3096ebf5965c72cbdfb2ebda8405140df9ead28f853db3594cdce1245c00dd",
+    "Source/LibraryBackend/BackendCoordinator.swift": "65710ceeb2b0c1e51af222848903530c4066c46c71bfbfab36ba5be6ee0fb919",
+    "Source/Otzaria/Features/Settings/OtzariaLibraryUpdateView.swift": "c74c2d2ab01321f0bbfcb2fefe61a07b370637ab50a7fa782c537e5648d61a41",
+    "Source/Otzaria/Search/OtzariaTextSearchViewModel.swift": "ffa889ae7f570b58506d51633ed526fd4f26b069efda185b40a2c51b43d2f3b3",
+    "Source/UI/iOS/Managers/BootstrapManager.swift": "4b3970fef94f04d6f42e99b1510017191b9f1d11ecf5eba9e33ee8898907a536",
+    "Source/UI/iOS/Managers/iOSNavigationManager.swift": "614a7aa7c23a4b28e3d8197910bcbc5d27afbbeb59249ec5a5f85a328d607d00",
+    "Source/UI/iOS/Managers/iOSReaderSessionManager.swift": "76edad50b8a384ecd0cdd3223232edebe51dddc259aa58983c3052cdd7e85482"
+  },
+  "actual_derivation_source": "8e7f12845a3880c773a8245988d43c6ad681f9c8",
+  "base": "8e7f12845a3880c773a8245988d43c6ad681f9c8",
+  "declaration": "15e21f9990656108f754bbf381ab201b1d9ae6ae",
+  "declaration_proof": "8c36c6c2595a1d5370d22431e21500b75435c5e2",
+  "derivation_closure": {
+    "Scripts/CI/study-original-provider-derivation.inputs.json": {
+      "bytes": 4663,
+      "sha256": "5cf4bb1d351d73579bcd4170c290756d21dbd18a4a12d1811eae55cd78ada48c"
+    },
+    "Scripts/CI/study_layout_original_derivation.py": {
+      "bytes": 16926,
+      "sha256": "e1ec45c1bda6778c160fabf3c8b77c077422930610079850499dcd0c19466262"
+    },
+    "Scripts/CI/study_layout_source_contract.py": {
+      "bytes": 9765,
+      "sha256": "3adb3849edabfe12b852979c427cac5dfbd992b1070981a76019aa528c7a9413"
+    },
+    "Tests/HQ/study-layout/original-provider-derivation/ORIGINAL-CUSTODY.json": {
+      "bytes": 1737,
+      "sha256": "f1c02ccea5b4a5fe7f37c82aff51d6f91a944d8a60508aaa3161f5498a1525f2"
+    },
+    "Tests/HQ/study-layout/original-provider-derivation/prepare_original_recipe_review.py": {
+      "bytes": 9407,
+      "sha256": "955bd2dfb58386edac41ce5afdc089c833959cf7b7b3018b4e5634b7a5e01029"
+    },
+    "Tests/HQ/study-layout/original-provider-derivation/recipes/source-inputs/extended-final-flat-46ff0188/seal_final_original_provider_pack.py": {
+      "bytes": 12485,
+      "sha256": "a080b0b244d3efb1ad40543a68245fbdfc6fd6bfd3553794805de1ee2d8f09eb"
+    },
+    "Tests/HQ/study-layout/original-provider-derivation/recipes/source-inputs/extended-original/derive_original_extended_oracle.py": {
+      "bytes": 17226,
+      "sha256": "d0510c18818e6f2208937b00dac7c132f337979ce1f76851b31f69acb36396e7"
+    },
+    "Tests/HQ/study-layout/original-provider-derivation/recipes/source-inputs/extended-original/paired-mode/derive_original_paired_mode_oracle.py": {
+      "bytes": 6539,
+      "sha256": "a21d9366731c2c4dc216a405d476b93466648cd54fc88ddb1e5dee734dcdf873"
+    },
+    "Tests/HQ/study-layout/original-provider-derivation/run_original_provider_derivation.py": {
+      "bytes": 14423,
+      "sha256": "dfb56d67588909fb75861142b3cd7f13752e1d4ad0c6c388cf979de8ce99df19"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/DERIVATION-ADMISSION.json": {
+      "bytes": 2115,
+      "sha256": "15bbc16f7402395dfe9cba0f9ac71ad20a9554bd5902b7700722098bfc0a6eed"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/DERIVATION-COMMAND.json": {
+      "bytes": 1091,
+      "sha256": "6dae4e3d294437b2f4577ab447cba065ca5e76c544be2dc8c1bc4b0ac044dc2e"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/DERIVATION-LEASE-CLOSED.json": {
+      "bytes": 1010,
+      "sha256": "8b40b763ea452b56c9a64a5a2ebb071022d395cd3601df08c097ab5fa669fca1"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/DERIVATION-RESULT.json": {
+      "bytes": 35501,
+      "sha256": "5dfe6ac9ceebefe3d5972c1eae4f514600c4446380572ff87a69b1cb5bd513bb"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/ORIGINAL-CUSTODY-RECOVERY.json": {
+      "bytes": 35516,
+      "sha256": "5f6a760f73d0dc78b5267313c09a4af7c0248f71d5a4a839bb5faf6b5a1217c1"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/ORIGINAL-SEALER-AUDIT.json": {
+      "bytes": 8780,
+      "sha256": "fb7b698e301568a623361e908214b0efae279f1997d31436da162c2fd1e3602b"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/RAW-INPUT-APPLICABILITY.json": {
+      "bytes": 54664,
+      "sha256": "2f4ca887a237e37e39447f8ed47833e9295385f8a6d5dc949eb1a1b927124913"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/RECIPE-REVIEW.json": {
+      "bytes": 11852,
+      "sha256": "6432631f552be33e288fa0c57fb7836e97defb42c96414be8a11a8789590dada"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/SOURCE-CONTRACT-AUDIT.json": {
+      "bytes": 17794,
+      "sha256": "7aaf5121a73b2b1cac7b2b896094ca98cf8ff304d7b676c7cc249cd0be567bc6"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/STAGE-01-CONTEXT.json": {
+      "bytes": 1673,
+      "sha256": "7cc62f2ca5c585dfccf337c9042996cc8dedcca70c646a799a7d53bff2f8518a"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/STAGE-01-STDERR.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/STAGE-01-STDOUT.json": {
+      "bytes": 472,
+      "sha256": "9a26713d5d36bcabc2ed5d8df35a99d6f0502eca7382390b283129e984736d48"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/STAGE-02-CONTEXT.json": {
+      "bytes": 1686,
+      "sha256": "651348fac0f15c978996a8b5f0efb0cbb2f97078717eaf6d67664135b3ef14ca"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/STAGE-02-STDERR.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/STAGE-02-STDOUT.json": {
+      "bytes": 706,
+      "sha256": "7ba5f74dea7670a31d3ce0eb9d27b4a02e05e54553ef00fdfe91b152d7e4a914"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/STAGE-03-CONTEXT.json": {
+      "bytes": 1686,
+      "sha256": "b3934e7b8599fc37fca2870b759c9f5f2af993a609e7a7c3bdf974c1da9f9094"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/STAGE-03-STDERR.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/STAGE-03-STDOUT.json": {
+      "bytes": 2707,
+      "sha256": "0103e284def785ab853eb257f4e4026ca9868a104ebaa6da81247f005fa06cdf"
+    }
+  },
+  "derivation_relabelled": false,
+  "editor_packaging": "7d6d90b05233501fc383d131d8948ead92b0c02d",
+  "editor_proof": "23e7ac72b6aead003ca5e6301ae67a17f5826763",
+  "free_before": 15498043392,
+  "growth_bytes": 536870912,
+  "lease": "/Users/m1/.local/state/mac-storage/leases/5cb02418afc908d4d492e2e8.json",
+  "peer_bytes": 0,
+  "provider_objects": {
+    "Maktabah-iOSNativeTests/StudyLayoutEmbeddedOracleTests.swift": "887c4868b646de768a9e9d7108161db86b3604b9",
+    "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift": "1f8e48c75023f40642ad087b1082aa836e6437f8",
+    "Source/LibraryBackend": "0ee4f5993efb2725459be7d0ceffef8e9b9ec3d0",
+    "Source/Otzaria": "14cec6c840817f411edb1a862c3ed1bf16617cee",
+    "Source/Sefaria": "480a5436e2b31504d65a336a401db87820fc2425",
+    "Source/SefariaEmbedded": "d94fc0bafa8cac414e74686fa88ca098a726163c",
+    "Vendor/SefariaMobile/Upstream": "2fd173a5a3bd32d94a9ba1222e4e32a37f6bd23c"
+  },
+  "reader_intake": "03d6e4fb1b8026d0495069958972b5e28944222a",
+  "source_merge_head": "7f61da35ec2202b10a10a6afacd807e949f98445",
+  "started": "2026-12-06T22:52:54.933495+00:00",
+  "starting_local_merge": "b097b8e87f5bc4e57a6122a9d5b2e028614b7ea5",
+  "status": "SOURCE_INTEGRATED",
+  "tests_replayed": false
+}

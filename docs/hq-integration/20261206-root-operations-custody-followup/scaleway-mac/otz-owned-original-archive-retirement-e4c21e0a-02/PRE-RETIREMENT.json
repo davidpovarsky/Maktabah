@@ -1,0 +1,1425 @@
+{
+  "archive_identity": {
+    "allocated_bytes": 4433121280,
+    "ctime_ns": "1796591997369056100",
+    "dev": 16777232,
+    "flags": 0,
+    "gid": 20,
+    "ino": 124536490,
+    "mode": 33188,
+    "mtime_ns": "1796130769022000000",
+    "nlink": 1,
+    "size": 4433119550,
+    "uid": 501
+  },
+  "archive_sha256": "0f32327615302fa46d357205a4df246a2c2fdd344851ac9035dcf06c48ced156",
+  "authenticated_readback_and_selective_recovery_receipt_sha256": "5f6a760f73d0dc78b5267313c09a4af7c0248f71d5a4a839bb5faf6b5a1217c1",
+  "encrypted_original": "dev_archive_crypt:archives/cleanup-20261201-x20/phase2/development-server/c4895877438253d72939aa1d.archive",
+  "exact_operation": "unlink only this owned downloaded full archive cache; leave all recovered files/receipts and remote original unchanged",
+  "selected_preserved_files": [
+    {
+      "bytes": 278,
+      "identity": {
+        "allocated_bytes": 4096,
+        "ctime_ns": "1796592369698174070",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564585,
+        "mode": 33188,
+        "mtime_ns": "1796592369698121529",
+        "nlink": 1,
+        "size": 278,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/official-miniTest10/3276-774.txt",
+      "sha256": "52a8dd4719413e69761359fe871476aa6b06133887cdbe5f5487f8766fe884d5"
+    },
+    {
+      "bytes": 1036,
+      "identity": {
+        "allocated_bytes": 4096,
+        "ctime_ns": "1796592369698396653",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564586,
+        "mode": 33188,
+        "mtime_ns": "1796592369698365986",
+        "nlink": 1,
+        "size": 1036,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/official-miniTest10/official-archive-receipt.json",
+      "sha256": "2f635d787bb30609e861dc3ffafe40f3d29aa9d323077a7e76112a7c13ef385c"
+    },
+    {
+      "bytes": 268,
+      "identity": {
+        "allocated_bytes": 4096,
+        "ctime_ns": "1796592369698539444",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564587,
+        "mode": 33188,
+        "mtime_ns": "1796592369698515027",
+        "nlink": 1,
+        "size": 268,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/official-miniTest10/3276-756.zst",
+      "sha256": "5486c5112e4d9d147f55ae68e0c682a1711b1a7b4fe7231bb8bb1fbf01837d6d"
+    },
+    {
+      "bytes": 2766,
+      "identity": {
+        "allocated_bytes": 4096,
+        "ctime_ns": "1796592369698733319",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564588,
+        "mode": 33188,
+        "mtime_ns": "1796592369698711277",
+        "nlink": 1,
+        "size": 2766,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/official-miniTest10/selected-source-proof.json",
+      "sha256": "d470df5f7dea8728b364d8684bb2d81e666ebf07cf06845ed60fda6a605c65ca"
+    },
+    {
+      "bytes": 63,
+      "identity": {
+        "allocated_bytes": 4096,
+        "ctime_ns": "1796592369698954360",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564589,
+        "mode": 33188,
+        "mtime_ns": "1796592369698860943",
+        "nlink": 1,
+        "size": 63,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/official-miniTest10/28-2143.zst",
+      "sha256": "b2ff29edb0fecdd161c8b44a957d5df44ab6a3a34198e8e1ccc3828fea8827c8"
+    },
+    {
+      "bytes": 71,
+      "identity": {
+        "allocated_bytes": 4096,
+        "ctime_ns": "1796592369699257025",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564590,
+        "mode": 33188,
+        "mtime_ns": "1796592369699222734",
+        "nlink": 1,
+        "size": 71,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/official-miniTest10/28-2183.zst",
+      "sha256": "f3f7716f9b152732829c150cef3e241588fbceaa3fe4358af59d1b8b0366202d"
+    },
+    {
+      "bytes": 123,
+      "identity": {
+        "allocated_bytes": 4096,
+        "ctime_ns": "1796592369699544316",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564591,
+        "mode": 33188,
+        "mtime_ns": "1796592369699507066",
+        "nlink": 1,
+        "size": 123,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/official-miniTest10/28-2143.txt",
+      "sha256": "9184bb13df72f2844c0e7317fdac944347b2b5ec8729e0924f5afdd533a81394"
+    },
+    {
+      "bytes": 129,
+      "identity": {
+        "allocated_bytes": 4096,
+        "ctime_ns": "1796592369699756732",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564592,
+        "mode": 33188,
+        "mtime_ns": "1796592369699730774",
+        "nlink": 1,
+        "size": 129,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/official-miniTest10/28-2183.txt",
+      "sha256": "50d6a4362105f044c407848f9e7b9eebccf7eb2a289203fcf5827255762fa45b"
+    },
+    {
+      "bytes": 15470592,
+      "identity": {
+        "allocated_bytes": 15470592,
+        "ctime_ns": "1796592369721775246",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564593,
+        "mode": 33188,
+        "mtime_ns": "1796592369721411872",
+        "nlink": 1,
+        "size": 15470592,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/official-miniTest10/miniTest10-seforim.db",
+      "sha256": "d3d9bfcc2320a987a0391ad23fa72abcf6fd1fa0f3cba95adc05096e05a9edef"
+    },
+    {
+      "bytes": 2097152,
+      "identity": {
+        "allocated_bytes": 2097152,
+        "ctime_ns": "1796592369725859858",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564594,
+        "mode": 33188,
+        "mtime_ns": "1796592369725471192",
+        "nlink": 1,
+        "size": 2097152,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/official-miniTest10/original-zstd-dictionary.bin",
+      "sha256": "7b08b7c3534c9f9cd0e8f18414b4326aeeb64cfd574cc0f12d83b6f92bd6a396"
+    },
+    {
+      "bytes": 962,
+      "identity": {
+        "allocated_bytes": 4096,
+        "ctime_ns": "1796592369726182690",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564595,
+        "mode": 33188,
+        "mtime_ns": "1796592369726140190",
+        "nlink": 1,
+        "size": 962,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/official-miniTest10/3276-756.txt",
+      "sha256": "a7c8eb4ad4e50bb4a8aa8e7fd19604c3862f08a83132fc9f3d087babed81e126"
+    },
+    {
+      "bytes": 98,
+      "identity": {
+        "allocated_bytes": 4096,
+        "ctime_ns": "1796592369726365939",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564596,
+        "mode": 33188,
+        "mtime_ns": "1796592369726335856",
+        "nlink": 1,
+        "size": 98,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/official-miniTest10/3276-774.zst",
+      "sha256": "6ee22b307b7b744ff17d5c50a6b17c0d83dbafafbbe390605776ac638b18fea9"
+    },
+    {
+      "bytes": 7774478,
+      "identity": {
+        "allocated_bytes": 7778304,
+        "ctime_ns": "1796592369737681112",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564597,
+        "mode": 33188,
+        "mtime_ns": "1796592369737195114",
+        "nlink": 1,
+        "size": 7774478,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/official-miniTest10/miniTest10-seforim.db.zst",
+      "sha256": "e9e6dedd2ceaadbe46234612c359e5bd8add00c348be8eaeba85cf029fa5c4d3"
+    },
+    {
+      "bytes": 1285865,
+      "identity": {
+        "allocated_bytes": 1286144,
+        "ctime_ns": "1796592369739539981",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564599,
+        "mode": 33188,
+        "mtime_ns": "1796592369739433398",
+        "nlink": 1,
+        "size": 1285865,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/sefaria-Genesis-1-related.json.gz",
+      "sha256": "f6b6ee19f4383ebc8cf63fd1634437fe468875e29177be6cb93a8ce8dcef4acd"
+    },
+    {
+      "bytes": 13040,
+      "identity": {
+        "allocated_bytes": 16384,
+        "ctime_ns": "1796592369739882147",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564600,
+        "mode": 33188,
+        "mtime_ns": "1796592369739855230",
+        "nlink": 1,
+        "size": 13040,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/partial-original-provider-cases.json",
+      "sha256": "0e94a2d7ab723d3f82e82b94b9f285ba6f143345657f7beb89d2c66ab662b575"
+    },
+    {
+      "bytes": 129,
+      "identity": {
+        "allocated_bytes": 4096,
+        "ctime_ns": "1796592369740032771",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564601,
+        "mode": 33188,
+        "mtime_ns": "1796592369740011313",
+        "nlink": 1,
+        "size": 129,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/otzaria-28-2183-raw.txt",
+      "sha256": "50d6a4362105f044c407848f9e7b9eebccf7eb2a289203fcf5827255762fa45b"
+    },
+    {
+      "bytes": 7774478,
+      "identity": {
+        "allocated_bytes": 7778304,
+        "ctime_ns": "1796592369752643232",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564602,
+        "mode": 33188,
+        "mtime_ns": "1796592369751289944",
+        "nlink": 1,
+        "size": 7774478,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/otzaria-official-miniTest10.db.zst",
+      "sha256": "e9e6dedd2ceaadbe46234612c359e5bd8add00c348be8eaeba85cf029fa5c4d3"
+    },
+    {
+      "bytes": 123,
+      "identity": {
+        "allocated_bytes": 4096,
+        "ctime_ns": "1796592369752890981",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564603,
+        "mode": 33188,
+        "mtime_ns": "1796592369752864606",
+        "nlink": 1,
+        "size": 123,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/otzaria-28-2143-raw.txt",
+      "sha256": "9184bb13df72f2844c0e7317fdac944347b2b5ec8729e0924f5afdd533a81394"
+    },
+    {
+      "bytes": 1793,
+      "identity": {
+        "allocated_bytes": 4096,
+        "ctime_ns": "1796592369753056105",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564604,
+        "mode": 33188,
+        "mtime_ns": "1796592369753033855",
+        "nlink": 1,
+        "size": 1793,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/sefaria-selected-source-proof.json",
+      "sha256": "b7bb370a71dfac4af43194d4aba35066dd47de5382008b493dd505d94d1490ce"
+    },
+    {
+      "bytes": 278,
+      "identity": {
+        "allocated_bytes": 4096,
+        "ctime_ns": "1796592369753195605",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564605,
+        "mode": 33188,
+        "mtime_ns": "1796592369753174605",
+        "nlink": 1,
+        "size": 278,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/otzaria-3276-774-raw.txt",
+      "sha256": "52a8dd4719413e69761359fe871476aa6b06133887cdbe5f5487f8766fe884d5"
+    },
+    {
+      "bytes": 56232,
+      "identity": {
+        "allocated_bytes": 57344,
+        "ctime_ns": "1796592369753450687",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564606,
+        "mode": 33188,
+        "mtime_ns": "1796592369753413479",
+        "nlink": 1,
+        "size": 56232,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/sefaria-Rashi-on-Genesis-1-v3.json",
+      "sha256": "1d75bee8b84ceb9e6637285c379519efdd9d7cfe5f33b55496502c5cca93ade7"
+    },
+    {
+      "bytes": 73180,
+      "identity": {
+        "allocated_bytes": 73728,
+        "ctime_ns": "1796592369753914227",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564607,
+        "mode": 33188,
+        "mtime_ns": "1796592369753884227",
+        "nlink": 1,
+        "size": 73180,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/partial-original-provider-cases-extended-paired.json",
+      "sha256": "3ba09fa2967dd68e1c44756d91073ab2d5e16674a066839927c8621d5627cbfb"
+    },
+    {
+      "bytes": 488,
+      "identity": {
+        "allocated_bytes": 4096,
+        "ctime_ns": "1796592369754624475",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564608,
+        "mode": 33188,
+        "mtime_ns": "1796592369754593309",
+        "nlink": 1,
+        "size": 488,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/sefaria-Genesis-1-related-receipt.json",
+      "sha256": "852415ec6a72b2c3dfbf1c5787184261cf08b87823a87488c21fad63d4cc68b1"
+    },
+    {
+      "bytes": 962,
+      "identity": {
+        "allocated_bytes": 4096,
+        "ctime_ns": "1796592369754815058",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564609,
+        "mode": 33188,
+        "mtime_ns": "1796592369754786641",
+        "nlink": 1,
+        "size": 962,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/otzaria-3276-756-raw.txt",
+      "sha256": "a7c8eb4ad4e50bb4a8aa8e7fd19604c3862f08a83132fc9f3d087babed81e126"
+    },
+    {
+      "bytes": 2766,
+      "identity": {
+        "allocated_bytes": 4096,
+        "ctime_ns": "1796592369755095140",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564610,
+        "mode": 33188,
+        "mtime_ns": "1796592369755070099",
+        "nlink": 1,
+        "size": 2766,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/otzaria-selected-source-proof.json",
+      "sha256": "d470df5f7dea8728b364d8684bb2d81e666ebf07cf06845ed60fda6a605c65ca"
+    },
+    {
+      "bytes": 1036,
+      "identity": {
+        "allocated_bytes": 4096,
+        "ctime_ns": "1796592369755631472",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564611,
+        "mode": 33188,
+        "mtime_ns": "1796592369755608347",
+        "nlink": 1,
+        "size": 1036,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/otzaria-official-archive-receipt.json",
+      "sha256": "2f635d787bb30609e861dc3ffafe40f3d29aa9d323077a7e76112a7c13ef385c"
+    },
+    {
+      "bytes": 12335,
+      "identity": {
+        "allocated_bytes": 16384,
+        "ctime_ns": "1796592369755955054",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564612,
+        "mode": 33188,
+        "mtime_ns": "1796592369755924221",
+        "nlink": 1,
+        "size": 12335,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/sefaria-Exodus-index.json",
+      "sha256": "28e43fc9ee7541f7eed51af17a54e36598b1db59a97bd23a7338e093735e8c13"
+    },
+    {
+      "bytes": 62815,
+      "identity": {
+        "allocated_bytes": 65536,
+        "ctime_ns": "1796592369756195012",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564613,
+        "mode": 33188,
+        "mtime_ns": "1796592369756156720",
+        "nlink": 1,
+        "size": 62815,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/sefaria-Genesis-1-v3.json",
+      "sha256": "fd7024d35add6989c1527b567ab47f469efedbdd15887a4a2de4dfd73d34a492"
+    },
+    {
+      "bytes": 17226,
+      "identity": {
+        "allocated_bytes": 20480,
+        "ctime_ns": "1796592369756427803",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564615,
+        "mode": 33188,
+        "mtime_ns": "1796592369756402553",
+        "nlink": 1,
+        "size": 17226,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/extended-original/derive_original_extended_oracle.py",
+      "sha256": "d0510c18818e6f2208937b00dac7c132f337979ce1f76851b31f69acb36396e7"
+    },
+    {
+      "bytes": 229923,
+      "identity": {
+        "allocated_bytes": 233472,
+        "ctime_ns": "1796592369756865635",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564616,
+        "mode": 33188,
+        "mtime_ns": "1796592369756819635",
+        "nlink": 1,
+        "size": 229923,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/extended-original/otzaria-extended-selected-source-proof.json",
+      "sha256": "2180474935606bbb68f27c8d445c0db136ca5682eb48593a39427aad2812c824"
+    },
+    {
+      "bytes": 51214,
+      "identity": {
+        "allocated_bytes": 53248,
+        "ctime_ns": "1796592369757077926",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564617,
+        "mode": 33188,
+        "mtime_ns": "1796592369757052301",
+        "nlink": 1,
+        "size": 51214,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/extended-original/partial-original-provider-cases-extended.json",
+      "sha256": "309b471cc4967611a4abdb19e0a521b28840dd9312958e0141b02f800ddc2aab"
+    },
+    {
+      "bytes": 58133,
+      "identity": {
+        "allocated_bytes": 61440,
+        "ctime_ns": "1796592369757498716",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564618,
+        "mode": 33188,
+        "mtime_ns": "1796592369757404925",
+        "nlink": 1,
+        "size": 58133,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/extended-original/Ibn-Ezra-on-Genesis-1-v3.json",
+      "sha256": "b1ec9b64868aa82d409afe347cf97b5616f53636a7544e2798c78677d94439c1"
+    },
+    {
+      "bytes": 11761,
+      "identity": {
+        "allocated_bytes": 12288,
+        "ctime_ns": "1796592369757669341",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564619,
+        "mode": 33188,
+        "mtime_ns": "1796592369757646591",
+        "nlink": 1,
+        "size": 11761,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/extended-original/otzaria-full-canonical-paragraph-scan.json",
+      "sha256": "19fdd3e179afac2499c47b786191a4f50b6e2cd820d6dd981c0e91e20cc3f048"
+    },
+    {
+      "bytes": 394,
+      "identity": {
+        "allocated_bytes": 4096,
+        "ctime_ns": "1796592369757808340",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564620,
+        "mode": 33188,
+        "mtime_ns": "1796592369757786340",
+        "nlink": 1,
+        "size": 394,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/extended-original/Sforno-on-Genesis-1-v3.json.receipt.json",
+      "sha256": "974f7f74a621f7acc023776367d751258de856d4bf8a0715ff6add9303eb9b52"
+    },
+    {
+      "bytes": 398,
+      "identity": {
+        "allocated_bytes": 4096,
+        "ctime_ns": "1796592369758106214",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564621,
+        "mode": 33188,
+        "mtime_ns": "1796592369758076673",
+        "nlink": 1,
+        "size": 398,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/extended-original/Ibn-Ezra-on-Genesis-1-v3.json.receipt.json",
+      "sha256": "ec7e05b7883151aa7d5ac62926c805fc3389442b00e39c5f6e6a55a660affc4b"
+    },
+    {
+      "bytes": 5813,
+      "identity": {
+        "allocated_bytes": 8192,
+        "ctime_ns": "1796592369758300755",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564622,
+        "mode": 33188,
+        "mtime_ns": "1796592369758262839",
+        "nlink": 1,
+        "size": 5813,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/extended-original/sefaria-extended-selected-source-proof.json",
+      "sha256": "3e753dd5dcda4c5ef4a4d6276b7bdd3305320af09f62fe6a636bb6024b04d71e"
+    },
+    {
+      "bytes": 4654,
+      "identity": {
+        "allocated_bytes": 8192,
+        "ctime_ns": "1796592369758454296",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564623,
+        "mode": 33188,
+        "mtime_ns": "1796592369758433088",
+        "nlink": 1,
+        "size": 4654,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/extended-original/otzaria-original-order-witness.json",
+      "sha256": "635ede9af182e75fdc07dd837dba18ce2f802fb197d52208c8c336df7060f7e3"
+    },
+    {
+      "bytes": 54026,
+      "identity": {
+        "allocated_bytes": 57344,
+        "ctime_ns": "1796592369758638962",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564624,
+        "mode": 33188,
+        "mtime_ns": "1796592369758617421",
+        "nlink": 1,
+        "size": 54026,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/extended-original/Sforno-on-Genesis-1-v3.json",
+      "sha256": "16c84ee7e533fcf47b0bf9f1f5430908a05e6bee4f41dc7bd7d96eb2196fa5dd"
+    },
+    {
+      "bytes": 395,
+      "identity": {
+        "allocated_bytes": 4096,
+        "ctime_ns": "1796592369758788837",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564625,
+        "mode": 33188,
+        "mtime_ns": "1796592369758768712",
+        "nlink": 1,
+        "size": 395,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/extended-original/Ramban-on-Genesis-1-v3.json.receipt.json",
+      "sha256": "99b1fe844dd54be057e9f34137094cd8217ad2c4628668bd05b0f2c9dbc26502"
+    },
+    {
+      "bytes": 23424,
+      "identity": {
+        "allocated_bytes": 24576,
+        "ctime_ns": "1796592369758970503",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564626,
+        "mode": 33188,
+        "mtime_ns": "1796592369758948045",
+        "nlink": 1,
+        "size": 23424,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/extended-original/otzaria-all-real-paragraph-scan.json",
+      "sha256": "d012afa3f0d3a4aa129aed7c2dd985f385be21b0d4848484d74e129170536183"
+    },
+    {
+      "bytes": 114,
+      "identity": {
+        "allocated_bytes": 4096,
+        "ctime_ns": "1796592369759142669",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564627,
+        "mode": 33188,
+        "mtime_ns": "1796592369759111253",
+        "nlink": 1,
+        "size": 114,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/extended-original/otzaria-real-multiparagraph-candidates.json",
+      "sha256": "a77d27df6a3429ee603e6c95f9b53ff6b94fe13b4c3861b1d2db0dba35bdb432"
+    },
+    {
+      "bytes": 186770,
+      "identity": {
+        "allocated_bytes": 188416,
+        "ctime_ns": "1796592369759470293",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564628,
+        "mode": 33188,
+        "mtime_ns": "1796592369759426502",
+        "nlink": 1,
+        "size": 186770,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/extended-original/Ramban-on-Genesis-1-v3.json",
+      "sha256": "602abd2fc2aeb7d560874d5c76d2021fee06a909568f7eda430b86ea0808ad47"
+    },
+    {
+      "bytes": 23521,
+      "identity": {
+        "allocated_bytes": 24576,
+        "ctime_ns": "1796592369759694126",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564630,
+        "mode": 33188,
+        "mtime_ns": "1796592369759671918",
+        "nlink": 1,
+        "size": 23521,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/extended-original/capacity-46ff0188/otzaria-original-largest-readable-unit-capacity.json",
+      "sha256": "d615184e5bf04a7bd91c38d67b2b4ac6b87ba38e8d5dd6d2fb44cbd51b0af449"
+    },
+    {
+      "bytes": 15206,
+      "identity": {
+        "allocated_bytes": 16384,
+        "ctime_ns": "1796592369760307749",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564631,
+        "mode": 33188,
+        "mtime_ns": "1796592369760265082",
+        "nlink": 1,
+        "size": 15206,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/extended-original/capacity-46ff0188/aggregate_original_otzaria_unit_capacity.py",
+      "sha256": "a86ffc845768b64481ed541fdce7dbe2edd52c04b5fe2ba47d14576b9319e090"
+    },
+    {
+      "bytes": 6539,
+      "identity": {
+        "allocated_bytes": 8192,
+        "ctime_ns": "1796592369760533373",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564633,
+        "mode": 33188,
+        "mtime_ns": "1796592369760509957",
+        "nlink": 1,
+        "size": 6539,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/extended-original/paired-mode/derive_original_paired_mode_oracle.py",
+      "sha256": "a21d9366731c2c4dc216a405d476b93466648cd54fc88ddb1e5dee734dcdf873"
+    },
+    {
+      "bytes": 73180,
+      "identity": {
+        "allocated_bytes": 73728,
+        "ctime_ns": "1796592369760779372",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564634,
+        "mode": 33188,
+        "mtime_ns": "1796592369760755289",
+        "nlink": 1,
+        "size": 73180,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/extended-original/paired-mode/partial-original-provider-cases-extended-paired.json",
+      "sha256": "3ba09fa2967dd68e1c44756d91073ab2d5e16674a066839927c8621d5627cbfb"
+    },
+    {
+      "bytes": 3424,
+      "identity": {
+        "allocated_bytes": 4096,
+        "ctime_ns": "1796592369760940455",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564635,
+        "mode": 33188,
+        "mtime_ns": "1796592369760913080",
+        "nlink": 1,
+        "size": 3424,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/extended-original/paired-mode/sefaria-ramban-both-original-witness.json",
+      "sha256": "25bcc257b4b25ddef41d1ee88c8453904fec8021c5e7b25ca02ecada3268624e"
+    },
+    {
+      "bytes": 1285865,
+      "identity": {
+        "allocated_bytes": 1286144,
+        "ctime_ns": "1796592369762689575",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564637,
+        "mode": 33188,
+        "mtime_ns": "1796592369762599992",
+        "nlink": 1,
+        "size": 1285865,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/extended-final-flat-46ff0188/sefaria-Genesis-1-related.json.gz",
+      "sha256": "f6b6ee19f4383ebc8cf63fd1634437fe468875e29177be6cb93a8ce8dcef4acd"
+    },
+    {
+      "bytes": 229923,
+      "identity": {
+        "allocated_bytes": 233472,
+        "ctime_ns": "1796592369763158948",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564638,
+        "mode": 33188,
+        "mtime_ns": "1796592369763101948",
+        "nlink": 1,
+        "size": 229923,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/extended-final-flat-46ff0188/otzaria-extended-selected-source-proof.json",
+      "sha256": "2180474935606bbb68f27c8d445c0db136ca5682eb48593a39427aad2812c824"
+    },
+    {
+      "bytes": 8780,
+      "identity": {
+        "allocated_bytes": 12288,
+        "ctime_ns": "1796592369763345573",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564639,
+        "mode": 33188,
+        "mtime_ns": "1796592369763311698",
+        "nlink": 1,
+        "size": 8780,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/extended-final-flat-46ff0188/original-provider-pack-audit.json",
+      "sha256": "fb7b698e301568a623361e908214b0efae279f1997d31436da162c2fd1e3602b"
+    },
+    {
+      "bytes": 11761,
+      "identity": {
+        "allocated_bytes": 12288,
+        "ctime_ns": "1796592369763525322",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564640,
+        "mode": 33188,
+        "mtime_ns": "1796592369763501364",
+        "nlink": 1,
+        "size": 11761,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/extended-final-flat-46ff0188/otzaria-full-canonical-paragraph-scan.json",
+      "sha256": "19fdd3e179afac2499c47b786191a4f50b6e2cd820d6dd981c0e91e20cc3f048"
+    },
+    {
+      "bytes": 394,
+      "identity": {
+        "allocated_bytes": 4096,
+        "ctime_ns": "1796592369763669447",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564641,
+        "mode": 33188,
+        "mtime_ns": "1796592369763649072",
+        "nlink": 1,
+        "size": 394,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/extended-final-flat-46ff0188/Sforno-on-Genesis-1-v3.json.receipt.json",
+      "sha256": "974f7f74a621f7acc023776367d751258de856d4bf8a0715ff6add9303eb9b52"
+    },
+    {
+      "bytes": 129,
+      "identity": {
+        "allocated_bytes": 4096,
+        "ctime_ns": "1796592369763828363",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564642,
+        "mode": 33188,
+        "mtime_ns": "1796592369763806821",
+        "nlink": 1,
+        "size": 129,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/extended-final-flat-46ff0188/otzaria-28-2183-raw.txt",
+      "sha256": "50d6a4362105f044c407848f9e7b9eebccf7eb2a289203fcf5827255762fa45b"
+    },
+    {
+      "bytes": 7774478,
+      "identity": {
+        "allocated_bytes": 7778304,
+        "ctime_ns": "1796592369774137455",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564643,
+        "mode": 33188,
+        "mtime_ns": "1796592369773293749",
+        "nlink": 1,
+        "size": 7774478,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/extended-final-flat-46ff0188/otzaria-official-miniTest10.db.zst",
+      "sha256": "e9e6dedd2ceaadbe46234612c359e5bd8add00c348be8eaeba85cf029fa5c4d3"
+    },
+    {
+      "bytes": 123,
+      "identity": {
+        "allocated_bytes": 4096,
+        "ctime_ns": "1796592369774389829",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564644,
+        "mode": 33188,
+        "mtime_ns": "1796592369774363038",
+        "nlink": 1,
+        "size": 123,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/extended-final-flat-46ff0188/otzaria-28-2143-raw.txt",
+      "sha256": "9184bb13df72f2844c0e7317fdac944347b2b5ec8729e0924f5afdd533a81394"
+    },
+    {
+      "bytes": 5813,
+      "identity": {
+        "allocated_bytes": 8192,
+        "ctime_ns": "1796592369774571995",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564645,
+        "mode": 33188,
+        "mtime_ns": "1796592369774546412",
+        "nlink": 1,
+        "size": 5813,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/extended-final-flat-46ff0188/sefaria-extended-selected-source-proof.json",
+      "sha256": "3e753dd5dcda4c5ef4a4d6276b7bdd3305320af09f62fe6a636bb6024b04d71e"
+    },
+    {
+      "bytes": 1793,
+      "identity": {
+        "allocated_bytes": 4096,
+        "ctime_ns": "1796592369774716662",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564646,
+        "mode": 33188,
+        "mtime_ns": "1796592369774695245",
+        "nlink": 1,
+        "size": 1793,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/extended-final-flat-46ff0188/sefaria-selected-source-proof.json",
+      "sha256": "b7bb370a71dfac4af43194d4aba35066dd47de5382008b493dd505d94d1490ce"
+    },
+    {
+      "bytes": 54026,
+      "identity": {
+        "allocated_bytes": 57344,
+        "ctime_ns": "1796592369774913828",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564647,
+        "mode": 33188,
+        "mtime_ns": "1796592369774890036",
+        "nlink": 1,
+        "size": 54026,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/extended-final-flat-46ff0188/Sforno-on-Genesis-1-v3.json",
+      "sha256": "16c84ee7e533fcf47b0bf9f1f5430908a05e6bee4f41dc7bd7d96eb2196fa5dd"
+    },
+    {
+      "bytes": 395,
+      "identity": {
+        "allocated_bytes": 4096,
+        "ctime_ns": "1796592369775059952",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564648,
+        "mode": 33188,
+        "mtime_ns": "1796592369775041036",
+        "nlink": 1,
+        "size": 395,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/extended-final-flat-46ff0188/Ramban-on-Genesis-1-v3.json.receipt.json",
+      "sha256": "99b1fe844dd54be057e9f34137094cd8217ad2c4628668bd05b0f2c9dbc26502"
+    },
+    {
+      "bytes": 278,
+      "identity": {
+        "allocated_bytes": 4096,
+        "ctime_ns": "1796592369775189910",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564649,
+        "mode": 33188,
+        "mtime_ns": "1796592369775171244",
+        "nlink": 1,
+        "size": 278,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/extended-final-flat-46ff0188/otzaria-3276-774-raw.txt",
+      "sha256": "52a8dd4719413e69761359fe871476aa6b06133887cdbe5f5487f8766fe884d5"
+    },
+    {
+      "bytes": 56232,
+      "identity": {
+        "allocated_bytes": 57344,
+        "ctime_ns": "1796592369775367701",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564650,
+        "mode": 33188,
+        "mtime_ns": "1796592369775345410",
+        "nlink": 1,
+        "size": 56232,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/extended-final-flat-46ff0188/sefaria-Rashi-on-Genesis-1-v3.json",
+      "sha256": "1d75bee8b84ceb9e6637285c379519efdd9d7cfe5f33b55496502c5cca93ade7"
+    },
+    {
+      "bytes": 488,
+      "identity": {
+        "allocated_bytes": 4096,
+        "ctime_ns": "1796592369775502951",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564651,
+        "mode": 33188,
+        "mtime_ns": "1796592369775483492",
+        "nlink": 1,
+        "size": 488,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/extended-final-flat-46ff0188/sefaria-Genesis-1-related-receipt.json",
+      "sha256": "852415ec6a72b2c3dfbf1c5787184261cf08b87823a87488c21fad63d4cc68b1"
+    },
+    {
+      "bytes": 962,
+      "identity": {
+        "allocated_bytes": 4096,
+        "ctime_ns": "1796592369775637742",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564652,
+        "mode": 33188,
+        "mtime_ns": "1796592369775619325",
+        "nlink": 1,
+        "size": 962,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/extended-final-flat-46ff0188/otzaria-3276-756-raw.txt",
+      "sha256": "a7c8eb4ad4e50bb4a8aa8e7fd19604c3862f08a83132fc9f3d087babed81e126"
+    },
+    {
+      "bytes": 31467,
+      "identity": {
+        "allocated_bytes": 32768,
+        "ctime_ns": "1796592369775802533",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564653,
+        "mode": 33188,
+        "mtime_ns": "1796592369775780575",
+        "nlink": 1,
+        "size": 31467,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/extended-final-flat-46ff0188/otzaria-psalms-119-original-relationship-counts.json",
+      "sha256": "5fbb72974cad01e2b06b51ee1867d589ec59a2e48cfac6086708bf01ef663d8a"
+    },
+    {
+      "bytes": 2766,
+      "identity": {
+        "allocated_bytes": 4096,
+        "ctime_ns": "1796592369775942116",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564654,
+        "mode": 33188,
+        "mtime_ns": "1796592369775922324",
+        "nlink": 1,
+        "size": 2766,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/extended-final-flat-46ff0188/otzaria-selected-source-proof.json",
+      "sha256": "d470df5f7dea8728b364d8684bb2d81e666ebf07cf06845ed60fda6a605c65ca"
+    },
+    {
+      "bytes": 12485,
+      "identity": {
+        "allocated_bytes": 16384,
+        "ctime_ns": "1796592369777022738",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564655,
+        "mode": 33188,
+        "mtime_ns": "1796592369776859155",
+        "nlink": 1,
+        "size": 12485,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/extended-final-flat-46ff0188/seal_final_original_provider_pack.py",
+      "sha256": "a080b0b244d3efb1ad40543a68245fbdfc6fd6bfd3553794805de1ee2d8f09eb"
+    },
+    {
+      "bytes": 1036,
+      "identity": {
+        "allocated_bytes": 4096,
+        "ctime_ns": "1796592369777220320",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564656,
+        "mode": 33188,
+        "mtime_ns": "1796592369777192529",
+        "nlink": 1,
+        "size": 1036,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/extended-final-flat-46ff0188/otzaria-official-archive-receipt.json",
+      "sha256": "2f635d787bb30609e861dc3ffafe40f3d29aa9d323077a7e76112a7c13ef385c"
+    },
+    {
+      "bytes": 186770,
+      "identity": {
+        "allocated_bytes": 188416,
+        "ctime_ns": "1796592369777572361",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564657,
+        "mode": 33188,
+        "mtime_ns": "1796592369777516736",
+        "nlink": 1,
+        "size": 186770,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/extended-final-flat-46ff0188/Ramban-on-Genesis-1-v3.json",
+      "sha256": "602abd2fc2aeb7d560874d5c76d2021fee06a909568f7eda430b86ea0808ad47"
+    },
+    {
+      "bytes": 12335,
+      "identity": {
+        "allocated_bytes": 16384,
+        "ctime_ns": "1796592369777826735",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564658,
+        "mode": 33188,
+        "mtime_ns": "1796592369777801193",
+        "nlink": 1,
+        "size": 12335,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/extended-final-flat-46ff0188/sefaria-Exodus-index.json",
+      "sha256": "28e43fc9ee7541f7eed51af17a54e36598b1db59a97bd23a7338e093735e8c13"
+    },
+    {
+      "bytes": 62815,
+      "identity": {
+        "allocated_bytes": 65536,
+        "ctime_ns": "1796592369778009776",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564659,
+        "mode": 33188,
+        "mtime_ns": "1796592369777985735",
+        "nlink": 1,
+        "size": 62815,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/extended-final-flat-46ff0188/sefaria-Genesis-1-v3.json",
+      "sha256": "fd7024d35add6989c1527b567ab47f469efedbdd15887a4a2de4dfd73d34a492"
+    },
+    {
+      "bytes": 73525,
+      "identity": {
+        "allocated_bytes": 73728,
+        "ctime_ns": "1796592369778215192",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564660,
+        "mode": 33188,
+        "mtime_ns": "1796592369778190901",
+        "nlink": 1,
+        "size": 73525,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/extended-final-flat-46ff0188/partial-original-provider-cases-extended-native.json",
+      "sha256": "16dd91e196e44a39420978b580c0e375ec14a51acc6966c1ced385aad4f0824d"
+    },
+    {
+      "bytes": 3424,
+      "identity": {
+        "allocated_bytes": 4096,
+        "ctime_ns": "1796592369778355109",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564661,
+        "mode": 33188,
+        "mtime_ns": "1796592369778332900",
+        "nlink": 1,
+        "size": 3424,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/source-inputs/extended-final-flat-46ff0188/sefaria-ramban-both-original-witness.json",
+      "sha256": "25bcc257b4b25ddef41d1ee88c8453904fec8021c5e7b25ca02ecada3268624e"
+    },
+    {
+      "bytes": 488,
+      "identity": {
+        "allocated_bytes": 4096,
+        "ctime_ns": "1796592369778531900",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564663,
+        "mode": 33188,
+        "mtime_ns": "1796592369778511108",
+        "nlink": 1,
+        "size": 488,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/sefaria-legacy/Genesis-1-related-receipt.json",
+      "sha256": "852415ec6a72b2c3dfbf1c5787184261cf08b87823a87488c21fad63d4cc68b1"
+    },
+    {
+      "bytes": 1793,
+      "identity": {
+        "allocated_bytes": 4096,
+        "ctime_ns": "1796592369778661066",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564664,
+        "mode": 33188,
+        "mtime_ns": "1796592369778640024",
+        "nlink": 1,
+        "size": 1793,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/sefaria-legacy/selected-source-proof.json",
+      "sha256": "b7bb370a71dfac4af43194d4aba35066dd47de5382008b493dd505d94d1490ce"
+    },
+    {
+      "bytes": 1285865,
+      "identity": {
+        "allocated_bytes": 1286144,
+        "ctime_ns": "1796592369780262102",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564665,
+        "mode": 33188,
+        "mtime_ns": "1796592369780161186",
+        "nlink": 1,
+        "size": 1285865,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/sefaria-legacy/Genesis-1-related.json.gz",
+      "sha256": "f6b6ee19f4383ebc8cf63fd1634437fe468875e29177be6cb93a8ce8dcef4acd"
+    },
+    {
+      "bytes": 56232,
+      "identity": {
+        "allocated_bytes": 57344,
+        "ctime_ns": "1796592369780532393",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564666,
+        "mode": 33188,
+        "mtime_ns": "1796592369780501518",
+        "nlink": 1,
+        "size": 56232,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/sefaria-legacy/Rashi-on-Genesis-1-v3.json",
+      "sha256": "1d75bee8b84ceb9e6637285c379519efdd9d7cfe5f33b55496502c5cca93ade7"
+    },
+    {
+      "bytes": 62815,
+      "identity": {
+        "allocated_bytes": 65536,
+        "ctime_ns": "1796592369780758893",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564667,
+        "mode": 33188,
+        "mtime_ns": "1796592369780732559",
+        "nlink": 1,
+        "size": 62815,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/sefaria-legacy/Genesis-1-v3.json",
+      "sha256": "fd7024d35add6989c1527b567ab47f469efedbdd15887a4a2de4dfd73d34a492"
+    },
+    {
+      "bytes": 12335,
+      "identity": {
+        "allocated_bytes": 16384,
+        "ctime_ns": "1796592369781012725",
+        "dev": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "ino": 124564668,
+        "mode": 33188,
+        "mtime_ns": "1796592369780989600",
+        "nlink": 1,
+        "size": 12335,
+        "uid": 501
+      },
+      "path": "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered/sefaria-legacy/Exodus-index.json",
+      "sha256": "28e43fc9ee7541f7eed51af17a54e36598b1db59a97bd23a7338e093735e8c13"
+    }
+  ]
+}

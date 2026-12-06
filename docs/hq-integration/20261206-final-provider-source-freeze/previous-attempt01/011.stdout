@@ -1,0 +1,26 @@
+Merge made by the 'ort' strategy.
+ .../generated/HostModels.swift                     | 216 ---------------------
+ .../generated/HostModels.swift.gz                  | Bin 0 -> 2669 bytes
+ .../generated/MappingOwnership.swift               | 138 -------------
+ .../generated/MappingOwnership.swift.gz            | Bin 0 -> 1823 bytes
+ .../source-inputs-01/generated/HostModels.swift    | 216 ---------------------
+ .../source-inputs-01/generated/HostModels.swift.gz | Bin 0 -> 2669 bytes
+ .../generated/MappingOwnership.swift               | 138 -------------
+ .../generated/MappingOwnership.swift.gz            | Bin 0 -> 1823 bytes
+ .../unavailable-close/unpack-inputs.py             |  84 ++++++++
+ .../LOSSLESS-SOURCE-PACKAGING-STAGING-FAILURE.txt  |  31 +++
+ .../LOSSLESS-SOURCE-PACKAGING.json                 | 102 ++++++++++
+ .../LOSSLESS-SOURCE-PACKAGING.md                   |  10 +
+ 12 files changed, 227 insertions(+), 708 deletions(-)
+ delete mode 100644 Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/generated/HostModels.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/generated/HostModels.swift.gz
+ delete mode 100644 Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/generated/MappingOwnership.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/generated/MappingOwnership.swift.gz
+ delete mode 100644 Tests/HQ/unified-editors/unavailable-close/source-inputs-01/generated/HostModels.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/source-inputs-01/generated/HostModels.swift.gz
+ delete mode 100644 Tests/HQ/unified-editors/unavailable-close/source-inputs-01/generated/MappingOwnership.swift
+ create mode 100644 Tests/HQ/unified-editors/unavailable-close/source-inputs-01/generated/MappingOwnership.swift.gz
+ create mode 100755 Tests/HQ/unified-editors/unavailable-close/unpack-inputs.py
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/LOSSLESS-SOURCE-PACKAGING-STAGING-FAILURE.txt
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/LOSSLESS-SOURCE-PACKAGING.json
+ create mode 100644 docs/hq-integration/20261206-editor-unavailable-close/LOSSLESS-SOURCE-PACKAGING.md

@@ -1,0 +1,190 @@
+[
+  {
+    "args": [
+      "status",
+      "--porcelain=v1"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "branch",
+      "--show-current"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "ls-remote",
+      "--heads",
+      "origin",
+      "refs/heads/otz/continuation-product-next-e4c21e0a"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "ls-remote",
+      "--heads",
+      "origin",
+      "refs/heads/otz/continuation-next-e4c21e0a"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "fetch",
+      "--no-tags",
+      "origin",
+      "23e7ac72b6aead003ca5e6301ae67a17f5826763"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "diff",
+      "--name-only",
+      "32218fca0edc3e8ff7a2ae550aba4cedc330df41",
+      "23e7ac72b6aead003ca5e6301ae67a17f5826763"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "merge",
+      "--no-ff",
+      "--no-edit",
+      "23e7ac72b6aead003ca5e6301ae67a17f5826763",
+      "-m",
+      "Release unavailable retained editors through their captured original close contracts"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "diff",
+      "--name-only",
+      "8e7f12845a3880c773a8245988d43c6ad681f9c8",
+      "HEAD"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "HEAD:Maktabah-iOSNativeTests/StudyLayoutEmbeddedOracleTests.swift"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "8e7f12845a3880c773a8245988d43c6ad681f9c8:Maktabah-iOSNativeTests/StudyLayoutEmbeddedOracleTests.swift"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "HEAD:Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "8e7f12845a3880c773a8245988d43c6ad681f9c8:Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "HEAD:Source/LibraryBackend"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "8e7f12845a3880c773a8245988d43c6ad681f9c8:Source/LibraryBackend"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "HEAD:Source/Otzaria"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "8e7f12845a3880c773a8245988d43c6ad681f9c8:Source/Otzaria"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "HEAD:Source/Sefaria"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "8e7f12845a3880c773a8245988d43c6ad681f9c8:Source/Sefaria"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "HEAD:Source/SefariaEmbedded"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "8e7f12845a3880c773a8245988d43c6ad681f9c8:Source/SefariaEmbedded"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "HEAD:Vendor/SefariaMobile/Upstream"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "8e7f12845a3880c773a8245988d43c6ad681f9c8:Vendor/SefariaMobile/Upstream"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "diff",
+      "--check",
+      "8e7f12845a3880c773a8245988d43c6ad681f9c8",
+      "HEAD",
+      "--",
+      "Source",
+      "Scripts",
+      "Tests"
+    ],
+    "returncode": 2
+  }
+]

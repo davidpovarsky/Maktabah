@@ -1,0 +1,10 @@
+# Later original operations custody
+These are terminal operation records following the21:53 root packet. They preserve successful, failed and HOLD attempts without relabelling results. Byte/hash copies support durable review; no full filesystem metadata restore is claimed for this receipt package.
+
+The root-owned local4,433,119,550-byte original-study archive download was retired22:27:49 only after exact full SHA verification, original authenticated recovery receipts, all78 recovered file hashes, closed-reader acknowledgement, absence of pins/open handles and exact inode recheck. The encrypted remote original and78 recovered files remain. Actual free-space increase was4,432,961,536 bytes. This supersedes the earlier local-cache-presence observation only from the actual retirement time; historical evidence remains unchanged.
+
+Original simulator and pack/products/download dedup policies were unchanged. Net free-space measurements may include concurrent host activity and are not claimed as exact attributed savings. Failed/HOLD attempts performed no successful mutation. Mac2 compiler retirement correctly refused noncanonical/missing foreign lease records; no foreign lease repair, pin release or cache deletion occurred.
+
+The root editor-close merge62e5ebe03743fe7ffe48c66bf42d437801606be3 preserved all accepted product hashes and7provider/test objects. Its original publication attempt stopped on four extra EOF blank lines in immutable generated test snapshots, before push. The merge and complete failed receipt were preserved; no check was bypassed and no native/component proof was replayed. A separate proof-only lossless packaging correction is handled by its owner.
+
+Original5Gi preparation,10Gi native,24Gi SDKRelease forecasts plus4Gi system/peers remain unchanged. All fullapp/SDKRelease/StudyUI/signing/upload/group acceptance gates remain open.11301 is the last verified TestFlight build. Active pack03 and cache inventory02 are excluded here and require their own later terminal receipts.

@@ -1,0 +1,16 @@
+{
+  "base": "8e7f12845a3880c773a8245988d43c6ad681f9c8",
+  "derivation_relabelled": false,
+  "derivation_source": "8e7f12845a3880c773a8245988d43c6ad681f9c8",
+  "error": "AssertionError({'args': ['diff', '--check', '8e7f12845a3880c773a8245988d43c6ad681f9c8', 'HEAD', '--', 'Source', 'Scripts', 'Tests'], 'stderr': ''})",
+  "finished": "2026-12-06T22:33:50.352930+00:00",
+  "free_after": 17388519424,
+  "free_before": 17394876416,
+  "growth_bytes": 536870912,
+  "incoming": "23e7ac72b6aead003ca5e6301ae67a17f5826763",
+  "lease": "/Users/m1/.local/state/mac-storage/leases/f7346f37d98cfbe12da7600c.json",
+  "native_tests_replayed": false,
+  "peer_bytes": 0,
+  "started": "2026-12-06T22:33:45.741358+00:00",
+  "status": "FAILED_PRESERVED"
+}

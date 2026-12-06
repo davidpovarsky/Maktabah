@@ -1,0 +1,1104 @@
+{
+  "absent_owned_attempts": [
+    {
+      "path": "/Users/m1/builds/otz-owned-original-archive-retirement-e4c21e0a-01",
+      "reason": "Attempt01 failed source-allocation admission before creating its Mac evidence directory; complete GCP controller/stderr preserved. The initial packet02 capture itself stopped on this expected absence and is retained."
+    }
+  ],
+  "captured_at": "2026-12-06T22:49:01.410138+00:00",
+  "host_files": [
+    {
+      "bytes": 106588,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796594266499766936",
+      "packet_path": "scaleway-mac/otz-capacity-sim-cow-e4c21e0a-03/RESULT.json",
+      "relative": "otz-capacity-sim-cow-e4c21e0a-03/RESULT.json",
+      "sha256": "aec9135c9677104a619d51b7b8d137f4f4e579c1a2fbc6d109af2359be85d209",
+      "source": "/Users/m1/builds/otz-capacity-sim-cow-e4c21e0a-03/RESULT.json",
+      "uid": 501
+    },
+    {
+      "bytes": 33379,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796594126384823316",
+      "packet_path": "scaleway-mac/otz-capacity-sim-cow-e4c21e0a-03/installed-mac-storage.py",
+      "relative": "otz-capacity-sim-cow-e4c21e0a-03/installed-mac-storage.py",
+      "sha256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+      "source": "/Users/m1/builds/otz-capacity-sim-cow-e4c21e0a-03/installed-mac-storage.py",
+      "uid": 501
+    },
+    {
+      "bytes": 2150,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796594568372818603",
+      "packet_path": "scaleway-mac/otz-capacity-pack-products-cow-e4c21e0a-01/PROGRESS.json",
+      "relative": "otz-capacity-pack-products-cow-e4c21e0a-01/PROGRESS.json",
+      "sha256": "84f27c0ee24a38cb8c1a7ace87c3c66b0e6c3dc239ae8b87ca2a0bf12771fa16",
+      "source": "/Users/m1/builds/otz-capacity-pack-products-cow-e4c21e0a-01/PROGRESS.json",
+      "uid": 501
+    },
+    {
+      "bytes": 2277,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796594568372992102",
+      "packet_path": "scaleway-mac/otz-capacity-pack-products-cow-e4c21e0a-01/RESULT.json",
+      "relative": "otz-capacity-pack-products-cow-e4c21e0a-01/RESULT.json",
+      "sha256": "8830cd5fa6071a3a48396176907480dbf4ea23fde22257e03751b302ea86304f",
+      "source": "/Users/m1/builds/otz-capacity-pack-products-cow-e4c21e0a-01/RESULT.json",
+      "uid": 501
+    },
+    {
+      "bytes": 33379,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796594492499665469",
+      "packet_path": "scaleway-mac/otz-capacity-pack-products-cow-e4c21e0a-01/installed-mac-storage.py",
+      "relative": "otz-capacity-pack-products-cow-e4c21e0a-01/installed-mac-storage.py",
+      "sha256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+      "source": "/Users/m1/builds/otz-capacity-pack-products-cow-e4c21e0a-01/installed-mac-storage.py",
+      "uid": 501
+    },
+    {
+      "bytes": 1314,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796595382084784501",
+      "packet_path": "scaleway-mac/otz-capacity-download-cow-e4c21e0a-01/RESULT.json",
+      "relative": "otz-capacity-download-cow-e4c21e0a-01/RESULT.json",
+      "sha256": "7f118e4355ccae2339f668e7007446e6d8e768903d07eccf52254894ab6ee427",
+      "source": "/Users/m1/builds/otz-capacity-download-cow-e4c21e0a-01/RESULT.json",
+      "uid": 501
+    },
+    {
+      "bytes": 2374,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796595381341586638",
+      "packet_path": "scaleway-mac/otz-capacity-download-cow-e4c21e0a-01/RETIREMENT-V4.1.md",
+      "relative": "otz-capacity-download-cow-e4c21e0a-01/RETIREMENT-V4.1.md",
+      "sha256": "4c2a56a2a5ce501daf364488a25439e511399c6fa59aee8ebd4b5dadd071cfcd",
+      "source": "/Users/m1/builds/otz-capacity-download-cow-e4c21e0a-01/RETIREMENT-V4.1.md",
+      "uid": 501
+    },
+    {
+      "bytes": 33379,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796595381341197930",
+      "packet_path": "scaleway-mac/otz-capacity-download-cow-e4c21e0a-01/mac_storage.py",
+      "relative": "otz-capacity-download-cow-e4c21e0a-01/mac_storage.py",
+      "sha256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+      "source": "/Users/m1/builds/otz-capacity-download-cow-e4c21e0a-01/mac_storage.py",
+      "uid": 501
+    },
+    {
+      "bytes": 12061,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796595381341336597",
+      "packet_path": "scaleway-mac/otz-capacity-download-cow-e4c21e0a-01/storage_pressure_v4.py",
+      "relative": "otz-capacity-download-cow-e4c21e0a-01/storage_pressure_v4.py",
+      "sha256": "565313b2f060b9babb3b12528442630b5a887da15b1304d6a50d13617fb1ca1c",
+      "source": "/Users/m1/builds/otz-capacity-download-cow-e4c21e0a-01/storage_pressure_v4.py",
+      "uid": 501
+    },
+    {
+      "bytes": 48693,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596069453797841",
+      "packet_path": "scaleway-mac/otz-owned-original-archive-retirement-e4c21e0a-02/PRE-RETIREMENT.json",
+      "relative": "otz-owned-original-archive-retirement-e4c21e0a-02/PRE-RETIREMENT.json",
+      "sha256": "f9081e46841b8d143f12ab037235a9dc05a61d8e7378d1e31d99b1df5e0bbc71",
+      "source": "/Users/m1/builds/otz-owned-original-archive-retirement-e4c21e0a-02/PRE-RETIREMENT.json",
+      "uid": 501
+    },
+    {
+      "bytes": 1627,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596069676611564",
+      "packet_path": "scaleway-mac/otz-owned-original-archive-retirement-e4c21e0a-02/RESULT.json",
+      "relative": "otz-owned-original-archive-retirement-e4c21e0a-02/RESULT.json",
+      "sha256": "0834ef5085199f49b4d7d4ffe017b6c7afadd49c1de9402aecddda2c76aef9bb",
+      "source": "/Users/m1/builds/otz-owned-original-archive-retirement-e4c21e0a-02/RESULT.json",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596069452515219",
+      "packet_path": "scaleway-mac/otz-owned-original-archive-retirement-e4c21e0a-02/archive-lsof.stderr",
+      "relative": "otz-owned-original-archive-retirement-e4c21e0a-02/archive-lsof.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/otz-owned-original-archive-retirement-e4c21e0a-02/archive-lsof.stderr",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596069452361678",
+      "packet_path": "scaleway-mac/otz-owned-original-archive-retirement-e4c21e0a-02/archive-lsof.stdout",
+      "relative": "otz-owned-original-archive-retirement-e4c21e0a-02/archive-lsof.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/otz-owned-original-archive-retirement-e4c21e0a-02/archive-lsof.stdout",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596425741444600",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/001.stderr",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/001.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/001.stderr",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596425741395433",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/001.stdout",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/001.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/001.stdout",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596425999756585",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/002.stderr",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/002.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/002.stderr",
+      "uid": 501
+    },
+    {
+      "bytes": 41,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596426012299644",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/002.stdout",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/002.stdout",
+      "sha256": "4e97361e39156ff5c6e0d3fa42cef3abc7263827b4408c6ec38622c5de2d90e6",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/002.stdout",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596426013547975",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/003.stderr",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/003.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/003.stderr",
+      "uid": 501
+    },
+    {
+      "bytes": 39,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596426023085581",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/003.stdout",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/003.stdout",
+      "sha256": "5706b5f76462ddaa2684d7020276bb6bbb293186204e1fb859ad2bb9e09799ff",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/003.stdout",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596426026408157",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/004.stderr",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/004.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/004.stderr",
+      "uid": 501
+    },
+    {
+      "bytes": 91,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596426434757928",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/004.stdout",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/004.stdout",
+      "sha256": "ecb693077d10687a464d331e7e563fba55e0f6cf08750cd12189fd2371a77069",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/004.stdout",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596426471504022",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/005.stderr",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/005.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/005.stderr",
+      "uid": 501
+    },
+    {
+      "bytes": 83,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596426837825667",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/005.stdout",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/005.stdout",
+      "sha256": "c9618e8132c70d610469296308ec276d44fbb28916f5335f8e66a3d182a248da",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/005.stdout",
+      "uid": 501
+    },
+    {
+      "bytes": 127,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596427421073298",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/006.stderr",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/006.stderr",
+      "sha256": "288c6f6a7fbcbfad2fb8176442a1f67ee29bf220b497a234b85806ebeb4f6037",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/006.stderr",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596426845118778",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/006.stdout",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/006.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/006.stdout",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596427475116566",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/007.stderr",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/007.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/007.stderr",
+      "uid": 501
+    },
+    {
+      "bytes": 23990,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596427489468704",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/007.stdout",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/007.stdout",
+      "sha256": "a03198781c8213082bf255da999bb6d869b34f0856fb662c3eb3c290abbefeba",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/007.stdout",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596428758374677",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/008.stderr",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/008.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/008.stderr",
+      "uid": 501
+    },
+    {
+      "bytes": 43140,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596429496732375",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/008.stdout",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/008.stdout",
+      "sha256": "c6f52ee7f5229ec4ddbd631c377606d87a4029963e810e432752a3e666abd139",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/008.stdout",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596429551931056",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/009.stderr",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/009.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/009.stderr",
+      "uid": 501
+    },
+    {
+      "bytes": 23990,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596429567397609",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/009.stdout",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/009.stdout",
+      "sha256": "a03198781c8213082bf255da999bb6d869b34f0856fb662c3eb3c290abbefeba",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/009.stdout",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596430017249505",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/010.stderr",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/010.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/010.stderr",
+      "uid": 501
+    },
+    {
+      "bytes": 41,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596430030721603",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/010.stdout",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/010.stdout",
+      "sha256": "18fd24feab18e057572c71af8d002ee4308f597b17a204e3aeaed24b104a3009",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/010.stdout",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596430037233590",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/011.stderr",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/011.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/011.stderr",
+      "uid": 501
+    },
+    {
+      "bytes": 41,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596430049953690",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/011.stdout",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/011.stdout",
+      "sha256": "18fd24feab18e057572c71af8d002ee4308f597b17a204e3aeaed24b104a3009",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/011.stdout",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596430061310375",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/012.stderr",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/012.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/012.stderr",
+      "uid": 501
+    },
+    {
+      "bytes": 41,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596430074179975",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/012.stdout",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/012.stdout",
+      "sha256": "331d443040a05730b8178a13b218a1f5195d133c386500a2cad7981221769290",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/012.stdout",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596430086320409",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/013.stderr",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/013.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/013.stderr",
+      "uid": 501
+    },
+    {
+      "bytes": 41,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596430098872300",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/013.stdout",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/013.stdout",
+      "sha256": "331d443040a05730b8178a13b218a1f5195d133c386500a2cad7981221769290",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/013.stdout",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596430110549902",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/014.stderr",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/014.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/014.stderr",
+      "uid": 501
+    },
+    {
+      "bytes": 41,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596430123513793",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/014.stdout",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/014.stdout",
+      "sha256": "109b46caaa07b3b729725851991e418eb4fbe8a852b3d40d01f5ae158e635a79",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/014.stdout",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596430129565239",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/015.stderr",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/015.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/015.stderr",
+      "uid": 501
+    },
+    {
+      "bytes": 41,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596430142306256",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/015.stdout",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/015.stdout",
+      "sha256": "109b46caaa07b3b729725851991e418eb4fbe8a852b3d40d01f5ae158e635a79",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/015.stdout",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596430151434237",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/016.stderr",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/016.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/016.stderr",
+      "uid": 501
+    },
+    {
+      "bytes": 41,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596430164265920",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/016.stdout",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/016.stdout",
+      "sha256": "abf6a497bdd1678a693091cfe52f416e395adbbfaea54c8989e128c3a5ff0af8",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/016.stdout",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596430174400150",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/017.stderr",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/017.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/017.stderr",
+      "uid": 501
+    },
+    {
+      "bytes": 41,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596430187062583",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/017.stdout",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/017.stdout",
+      "sha256": "abf6a497bdd1678a693091cfe52f416e395adbbfaea54c8989e128c3a5ff0af8",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/017.stdout",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596430197440521",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/018.stderr",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/018.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/018.stderr",
+      "uid": 501
+    },
+    {
+      "bytes": 41,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596430210141412",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/018.stdout",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/018.stdout",
+      "sha256": "ed91d772f1d73c10b2c4eaf82ed7d8bb7ddc10faa5adbb15a28bfb9dadb35216",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/018.stdout",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596430219681227",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/019.stderr",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/019.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/019.stderr",
+      "uid": 501
+    },
+    {
+      "bytes": 41,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596430232055410",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/019.stdout",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/019.stdout",
+      "sha256": "ed91d772f1d73c10b2c4eaf82ed7d8bb7ddc10faa5adbb15a28bfb9dadb35216",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/019.stdout",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596430241796807",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/020.stderr",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/020.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/020.stderr",
+      "uid": 501
+    },
+    {
+      "bytes": 41,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596430254533490",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/020.stdout",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/020.stdout",
+      "sha256": "555c97ff8ec862c185e0c20f87b117456719be653b800f812f85b2632768f5f0",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/020.stdout",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596430265010969",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/021.stderr",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/021.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/021.stderr",
+      "uid": 501
+    },
+    {
+      "bytes": 41,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596430277590111",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/021.stdout",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/021.stdout",
+      "sha256": "555c97ff8ec862c185e0c20f87b117456719be653b800f812f85b2632768f5f0",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/021.stdout",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596430286367219",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/022.stderr",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/022.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/022.stderr",
+      "uid": 501
+    },
+    {
+      "bytes": 41,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596430298805986",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/022.stdout",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/022.stdout",
+      "sha256": "5bcb84ca67e3937855e89ca040f1990d6bf9a27edfbf72ae74d3f3e2e3131b6b",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/022.stdout",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596430310465629",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/023.stderr",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/023.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/023.stderr",
+      "uid": 501
+    },
+    {
+      "bytes": 41,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596430322788813",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/023.stdout",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/023.stdout",
+      "sha256": "5bcb84ca67e3937855e89ca040f1990d6bf9a27edfbf72ae74d3f3e2e3131b6b",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/023.stdout",
+      "uid": 501
+    },
+    {
+      "bytes": 0,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596430330896422",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/024.stderr",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/024.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/024.stderr",
+      "uid": 501
+    },
+    {
+      "bytes": 482,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596430351421882",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/024.stdout",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/024.stdout",
+      "sha256": "4d3f13eebf599b7b0f531561098511fa74316448db269cc8d33d77777fb25889",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/024.stdout",
+      "uid": 501
+    },
+    {
+      "bytes": 3354,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596430352857796",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/COMMANDS.json",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/COMMANDS.json",
+      "sha256": "e87b7704972f4818a1d4fa7f504228f061f5db5a3431f795479fda99b9743790",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/COMMANDS.json",
+      "uid": 501
+    },
+    {
+      "bytes": 736,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596430353031212",
+      "packet_path": "scaleway-mac/otz-editor-close-integration-e4c21e0a-01/RESULT.json",
+      "relative": "otz-editor-close-integration-e4c21e0a-01/RESULT.json",
+      "sha256": "8f08a810d5efc33b89f3f6a5f24ecccf93eff5f4b0cb0d7e9658e53bff843662",
+      "source": "/Users/m1/builds/otz-editor-close-integration-e4c21e0a-01/RESULT.json",
+      "uid": 501
+    },
+    {
+      "bytes": 922,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796594139500819866",
+      "packet_path": "scaleway-mac-2/otz-capacity-sim-cow-e4c21e0a-05/RESULT.json",
+      "relative": "otz-capacity-sim-cow-e4c21e0a-05/RESULT.json",
+      "sha256": "6c12a5232049cf301c5129852303d9c8d7162c127af808fb170a8efccf7337a9",
+      "source": "/Users/m1/builds/otz-capacity-sim-cow-e4c21e0a-05/RESULT.json",
+      "uid": 501
+    },
+    {
+      "bytes": 33379,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796594126299334670",
+      "packet_path": "scaleway-mac-2/otz-capacity-sim-cow-e4c21e0a-05/installed-mac-storage.py",
+      "relative": "otz-capacity-sim-cow-e4c21e0a-05/installed-mac-storage.py",
+      "sha256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+      "source": "/Users/m1/builds/otz-capacity-sim-cow-e4c21e0a-05/installed-mac-storage.py",
+      "uid": 501
+    },
+    {
+      "bytes": 661,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796594492435065085",
+      "packet_path": "scaleway-mac-2/otz-capacity-pack-products-cow-e4c21e0a-01/RESULT.json",
+      "relative": "otz-capacity-pack-products-cow-e4c21e0a-01/RESULT.json",
+      "sha256": "a52d74ac26d6b5bc0fd02e089864b8862eeb21654a95febb5dfdb8091c262a7b",
+      "source": "/Users/m1/builds/otz-capacity-pack-products-cow-e4c21e0a-01/RESULT.json",
+      "uid": 501
+    },
+    {
+      "bytes": 33379,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796594492434625211",
+      "packet_path": "scaleway-mac-2/otz-capacity-pack-products-cow-e4c21e0a-01/installed-mac-storage.py",
+      "relative": "otz-capacity-pack-products-cow-e4c21e0a-01/installed-mac-storage.py",
+      "sha256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+      "source": "/Users/m1/builds/otz-capacity-pack-products-cow-e4c21e0a-01/installed-mac-storage.py",
+      "uid": 501
+    },
+    {
+      "bytes": 8657,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596457572118571",
+      "packet_path": "scaleway-mac-2/otz-capacity-pack-products-cow-e4c21e0a-02/PROGRESS.json",
+      "relative": "otz-capacity-pack-products-cow-e4c21e0a-02/PROGRESS.json",
+      "sha256": "df0bd84e7d9dee03ab2ab6bbe7abf225ca9fc9a8f64c133f22ffe406bb3ae8c0",
+      "source": "/Users/m1/builds/otz-capacity-pack-products-cow-e4c21e0a-02/PROGRESS.json",
+      "uid": 501
+    },
+    {
+      "bytes": 8783,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596457572477195",
+      "packet_path": "scaleway-mac-2/otz-capacity-pack-products-cow-e4c21e0a-02/RESULT.json",
+      "relative": "otz-capacity-pack-products-cow-e4c21e0a-02/RESULT.json",
+      "sha256": "8014eb1d95d7353db0495c589d4bf0b6dd9e28a8df0edf4592820967ed10664f",
+      "source": "/Users/m1/builds/otz-capacity-pack-products-cow-e4c21e0a-02/RESULT.json",
+      "uid": 501
+    },
+    {
+      "bytes": 33379,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796596326872093999",
+      "packet_path": "scaleway-mac-2/otz-capacity-pack-products-cow-e4c21e0a-02/installed-mac-storage.py",
+      "relative": "otz-capacity-pack-products-cow-e4c21e0a-02/installed-mac-storage.py",
+      "sha256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+      "source": "/Users/m1/builds/otz-capacity-pack-products-cow-e4c21e0a-02/installed-mac-storage.py",
+      "uid": 501
+    },
+    {
+      "bytes": 1085,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796595426354465856",
+      "packet_path": "scaleway-mac-2/otz-capacity-download-cow-e4c21e0a-01/RESULT.json",
+      "relative": "otz-capacity-download-cow-e4c21e0a-01/RESULT.json",
+      "sha256": "ec9e3697ab08bdee2e8ab6829749a7c8b5ba19275b11c8988635557b71d35fcd",
+      "source": "/Users/m1/builds/otz-capacity-download-cow-e4c21e0a-01/RESULT.json",
+      "uid": 501
+    },
+    {
+      "bytes": 2374,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796595381348380514",
+      "packet_path": "scaleway-mac-2/otz-capacity-download-cow-e4c21e0a-01/RETIREMENT-V4.1.md",
+      "relative": "otz-capacity-download-cow-e4c21e0a-01/RETIREMENT-V4.1.md",
+      "sha256": "4c2a56a2a5ce501daf364488a25439e511399c6fa59aee8ebd4b5dadd071cfcd",
+      "source": "/Users/m1/builds/otz-capacity-download-cow-e4c21e0a-01/RETIREMENT-V4.1.md",
+      "uid": 501
+    },
+    {
+      "bytes": 33379,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796595381348065932",
+      "packet_path": "scaleway-mac-2/otz-capacity-download-cow-e4c21e0a-01/mac_storage.py",
+      "relative": "otz-capacity-download-cow-e4c21e0a-01/mac_storage.py",
+      "sha256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+      "source": "/Users/m1/builds/otz-capacity-download-cow-e4c21e0a-01/mac_storage.py",
+      "uid": 501
+    },
+    {
+      "bytes": 12258,
+      "gid": 20,
+      "mode": 420,
+      "mtime_ns": "1796595381348256431",
+      "packet_path": "scaleway-mac-2/otz-capacity-download-cow-e4c21e0a-01/storage_pressure_v4.py",
+      "relative": "otz-capacity-download-cow-e4c21e0a-01/storage_pressure_v4.py",
+      "sha256": "6444822d29833c700ef25d8cc73c9afc474d589a6b66851bee5d1f237f3218c3",
+      "source": "/Users/m1/builds/otz-capacity-download-cow-e4c21e0a-01/storage_pressure_v4.py",
+      "uid": 501
+    }
+  ],
+  "scope": "Immutable terminal operation evidence through22:44UTC; original policies unchanged; active pack03 and new cache inventory excluded",
+  "transport_files": [
+    {
+      "bytes": 1750,
+      "packet_path": "gcp-transport/sim-identical-cache-cow05/scaleway-mac-2-run.py",
+      "sha256": "e13a9d8b940786660dfcf9878b3dbfc53528be59cf856118b4fcc9bee49bb17e",
+      "source": "/mnt/development/otzaria/e4c21e0a/sim-identical-cache-cow05/scaleway-mac-2-run.py"
+    },
+    {
+      "bytes": 994,
+      "packet_path": "gcp-transport/sim-identical-cache-cow05/scaleway-mac-2.jsonl",
+      "sha256": "9e95fb2f4a418eef9880aa131eebffd8965edcc76442433300ab67eb2e364bf2",
+      "source": "/mnt/development/otzaria/e4c21e0a/sim-identical-cache-cow05/scaleway-mac-2.jsonl"
+    },
+    {
+      "bytes": 0,
+      "packet_path": "gcp-transport/sim-identical-cache-cow05/scaleway-mac-2.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/development/otzaria/e4c21e0a/sim-identical-cache-cow05/scaleway-mac-2.stderr"
+    },
+    {
+      "bytes": 1750,
+      "packet_path": "gcp-transport/sim-identical-cache-cow05/scaleway-mac-run.py",
+      "sha256": "5693d7d3fc30c1e7df4333aebfc35702ea475bf0ccb460c907dda597ca048fb9",
+      "source": "/mnt/development/otzaria/e4c21e0a/sim-identical-cache-cow05/scaleway-mac-run.py"
+    },
+    {
+      "bytes": 99584,
+      "packet_path": "gcp-transport/sim-identical-cache-cow05/scaleway-mac.jsonl",
+      "sha256": "b57267ac51af9a6b721621264aa34c0744712844d158abe5b6dccdc50816943a",
+      "source": "/mnt/development/otzaria/e4c21e0a/sim-identical-cache-cow05/scaleway-mac.jsonl"
+    },
+    {
+      "bytes": 0,
+      "packet_path": "gcp-transport/sim-identical-cache-cow05/scaleway-mac.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/development/otzaria/e4c21e0a/sim-identical-cache-cow05/scaleway-mac.stderr"
+    },
+    {
+      "bytes": 2181,
+      "packet_path": "gcp-transport/pack-products-identical-cache-cow01/run.py",
+      "sha256": "c2b2b00dc8e5736ce1d6d040824798f580bf8925b64d79035a61bc4382e24b15",
+      "source": "/mnt/development/otzaria/e4c21e0a/pack-products-identical-cache-cow01/run.py"
+    },
+    {
+      "bytes": 803,
+      "packet_path": "gcp-transport/pack-products-identical-cache-cow01/scaleway-mac-2.jsonl",
+      "sha256": "40fe5d973f1574306e7d6cded1c288d83514198f07f6c9adc2602147c023126d",
+      "source": "/mnt/development/otzaria/e4c21e0a/pack-products-identical-cache-cow01/scaleway-mac-2.jsonl"
+    },
+    {
+      "bytes": 0,
+      "packet_path": "gcp-transport/pack-products-identical-cache-cow01/scaleway-mac-2.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/development/otzaria/e4c21e0a/pack-products-identical-cache-cow01/scaleway-mac-2.stderr"
+    },
+    {
+      "bytes": 2039,
+      "packet_path": "gcp-transport/pack-products-identical-cache-cow01/scaleway-mac.jsonl",
+      "sha256": "b5c3ccdb5ff759bcc3c55cd159ef37a90d1ce8f0315fd49a0572307c3a798cdf",
+      "source": "/mnt/development/otzaria/e4c21e0a/pack-products-identical-cache-cow01/scaleway-mac.jsonl"
+    },
+    {
+      "bytes": 0,
+      "packet_path": "gcp-transport/pack-products-identical-cache-cow01/scaleway-mac.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/development/otzaria/e4c21e0a/pack-products-identical-cache-cow01/scaleway-mac.stderr"
+    },
+    {
+      "bytes": 2582,
+      "packet_path": "gcp-transport/mac2-pack-products-identical-cache-cow02/run.py",
+      "sha256": "59d78042c4ab44dfd3a3b4ba2a5f563d90cd94fb9f28d252865ee5d9d0d65ed1",
+      "source": "/mnt/development/otzaria/e4c21e0a/mac2-pack-products-identical-cache-cow02/run.py"
+    },
+    {
+      "bytes": 0,
+      "packet_path": "gcp-transport/mac2-pack-products-identical-cache-cow02/stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/development/otzaria/e4c21e0a/mac2-pack-products-identical-cache-cow02/stderr"
+    },
+    {
+      "bytes": 7923,
+      "packet_path": "gcp-transport/mac2-pack-products-identical-cache-cow02/stdout.jsonl",
+      "sha256": "370c668e8d15b2c5664ffcd6a67bf5e59a0f283ae7b810420b79b53f797dcd53",
+      "source": "/mnt/development/otzaria/e4c21e0a/mac2-pack-products-identical-cache-cow02/stdout.jsonl"
+    },
+    {
+      "bytes": 2086,
+      "packet_path": "gcp-transport/mac2-compiler-retirement01/run.py",
+      "sha256": "87e8516e0363795a0b9e3caa6d2357f1ce450c8ddfd57295cd8cfd5bdc1fe9ef",
+      "source": "/mnt/development/otzaria/e4c21e0a/mac2-compiler-retirement01/run.py"
+    },
+    {
+      "bytes": 88,
+      "packet_path": "gcp-transport/mac2-compiler-retirement01/stderr",
+      "sha256": "e0d9d3195371114369f8765b5def811d8f14635e9ccee87f725914291e6d6b51",
+      "source": "/mnt/development/otzaria/e4c21e0a/mac2-compiler-retirement01/stderr"
+    },
+    {
+      "bytes": 0,
+      "packet_path": "gcp-transport/mac2-compiler-retirement01/stdout.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/development/otzaria/e4c21e0a/mac2-compiler-retirement01/stdout.jsonl"
+    },
+    {
+      "bytes": 2086,
+      "packet_path": "gcp-transport/mac2-compiler-retirement02/run.py",
+      "sha256": "de6965ebf92ce9a70b66088e1c8e8139d6096725acf80749b257ddff1d8d60bf",
+      "source": "/mnt/development/otzaria/e4c21e0a/mac2-compiler-retirement02/run.py"
+    },
+    {
+      "bytes": 0,
+      "packet_path": "gcp-transport/mac2-compiler-retirement02/stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/development/otzaria/e4c21e0a/mac2-compiler-retirement02/stderr"
+    },
+    {
+      "bytes": 1038,
+      "packet_path": "gcp-transport/mac2-compiler-retirement02/stdout.jsonl",
+      "sha256": "aa8b4d4ba16f79f919f4bbf938965b1bb4afd2aa52e47e2211d49fc3265b4491",
+      "source": "/mnt/development/otzaria/e4c21e0a/mac2-compiler-retirement02/stdout.jsonl"
+    },
+    {
+      "bytes": 2487,
+      "packet_path": "gcp-transport/mac2-compiler-retirement03/run.py",
+      "sha256": "e8ac06cc6671d4858dd88e6eeb16ea1348cc82cb86997128e60661096a63c539",
+      "source": "/mnt/development/otzaria/e4c21e0a/mac2-compiler-retirement03/run.py"
+    },
+    {
+      "bytes": 0,
+      "packet_path": "gcp-transport/mac2-compiler-retirement03/stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/development/otzaria/e4c21e0a/mac2-compiler-retirement03/stderr"
+    },
+    {
+      "bytes": 1382,
+      "packet_path": "gcp-transport/mac2-compiler-retirement03/stdout.jsonl",
+      "sha256": "de6c5470eebf3f5d960abac9d104f1e655b06b178b0367eba7c5dd9d5c1b9f2d",
+      "source": "/mnt/development/otzaria/e4c21e0a/mac2-compiler-retirement03/stdout.jsonl"
+    },
+    {
+      "bytes": 1023,
+      "packet_path": "gcp-transport/mac2-capacity-lease-diagnostic01/read.py",
+      "sha256": "f55caf018fc93c649a2fd8185685f96d153d1934bc5f8864664b44d6c3477676",
+      "source": "/mnt/development/otzaria/e4c21e0a/mac2-capacity-lease-diagnostic01/read.py"
+    },
+    {
+      "bytes": 0,
+      "packet_path": "gcp-transport/mac2-capacity-lease-diagnostic01/stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/development/otzaria/e4c21e0a/mac2-capacity-lease-diagnostic01/stderr"
+    },
+    {
+      "bytes": 16554,
+      "packet_path": "gcp-transport/mac2-capacity-lease-diagnostic01/stdout.jsonl",
+      "sha256": "25583fb7558ba72d6781e73d609107c118281143d61bea543792e520bafeaee6",
+      "source": "/mnt/development/otzaria/e4c21e0a/mac2-capacity-lease-diagnostic01/stdout.jsonl"
+    },
+    {
+      "bytes": 2690,
+      "packet_path": "gcp-transport/download-identical-cache-cow01/run.py",
+      "sha256": "3072702e00072339980fac656921099b7627d0d1f29cbe897e373880a344c85d",
+      "source": "/mnt/development/otzaria/e4c21e0a/download-identical-cache-cow01/run.py"
+    },
+    {
+      "bytes": 1140,
+      "packet_path": "gcp-transport/download-identical-cache-cow01/scaleway-mac-2.jsonl",
+      "sha256": "5a6e96008a9c21959f0ef130e6093ab5fbe1b7a3d43573229776b00b040579a9",
+      "source": "/mnt/development/otzaria/e4c21e0a/download-identical-cache-cow01/scaleway-mac-2.jsonl"
+    },
+    {
+      "bytes": 0,
+      "packet_path": "gcp-transport/download-identical-cache-cow01/scaleway-mac-2.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/development/otzaria/e4c21e0a/download-identical-cache-cow01/scaleway-mac-2.stderr"
+    },
+    {
+      "bytes": 1303,
+      "packet_path": "gcp-transport/download-identical-cache-cow01/scaleway-mac.jsonl",
+      "sha256": "563bc3ee602f6f774697cd0e33f2790664a32baea1d704a5e7b0944052fe4376",
+      "source": "/mnt/development/otzaria/e4c21e0a/download-identical-cache-cow01/scaleway-mac.jsonl"
+    },
+    {
+      "bytes": 0,
+      "packet_path": "gcp-transport/download-identical-cache-cow01/scaleway-mac.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/development/otzaria/e4c21e0a/download-identical-cache-cow01/scaleway-mac.stderr"
+    },
+    {
+      "bytes": 5566,
+      "packet_path": "gcp-transport/owned-original-archive-retirement01/run.py",
+      "sha256": "f07289c209d8d8f5e63a7ec54fe483724e87a4109d5639975055dbfba3918845",
+      "source": "/mnt/development/otzaria/e4c21e0a/owned-original-archive-retirement01/run.py"
+    },
+    {
+      "bytes": 142,
+      "packet_path": "gcp-transport/owned-original-archive-retirement01/stderr",
+      "sha256": "d8dc6c87e6614238e9f941d3baeca47895f746202590f98017eed99f46757f45",
+      "source": "/mnt/development/otzaria/e4c21e0a/owned-original-archive-retirement01/stderr"
+    },
+    {
+      "bytes": 0,
+      "packet_path": "gcp-transport/owned-original-archive-retirement01/stdout.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/development/otzaria/e4c21e0a/owned-original-archive-retirement01/stdout.jsonl"
+    },
+    {
+      "bytes": 5952,
+      "packet_path": "gcp-transport/owned-original-archive-retirement02/run.py",
+      "sha256": "b4085bef5f9683e792ac5bad1911aac560eff8bb566cb0559876d3540b19339e",
+      "source": "/mnt/development/otzaria/e4c21e0a/owned-original-archive-retirement02/run.py"
+    },
+    {
+      "bytes": 0,
+      "packet_path": "gcp-transport/owned-original-archive-retirement02/stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/development/otzaria/e4c21e0a/owned-original-archive-retirement02/stderr"
+    },
+    {
+      "bytes": 1758,
+      "packet_path": "gcp-transport/owned-original-archive-retirement02/stdout.jsonl",
+      "sha256": "07f0fd01a22fc64d2dc7ac501fdd12b7ad448c66e7450018242533201fa9b3a3",
+      "source": "/mnt/development/otzaria/e4c21e0a/owned-original-archive-retirement02/stdout.jsonl"
+    },
+    {
+      "bytes": 11143,
+      "packet_path": "gcp-transport/editor-close-integration01/run.py",
+      "sha256": "bf8d1e0d0a20dc3689319d3df26d519810a6a703ee28982ccc997cd6d79c2379",
+      "source": "/mnt/development/otzaria/e4c21e0a/editor-close-integration01/run.py"
+    },
+    {
+      "bytes": 256,
+      "packet_path": "gcp-transport/editor-close-integration01/stderr",
+      "sha256": "3b496588110b1818d9a4f5612b311ac288fd640084403840cc9efd3350b69ba9",
+      "source": "/mnt/development/otzaria/e4c21e0a/editor-close-integration01/stderr"
+    },
+    {
+      "bytes": 0,
+      "packet_path": "gcp-transport/editor-close-integration01/stdout.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/development/otzaria/e4c21e0a/editor-close-integration01/stdout.jsonl"
+    },
+    {
+      "bytes": 383,
+      "packet_path": "gcp-transport/reader-final-intake-root-review01/run.py",
+      "sha256": "eda6866f425fbfb9deeb6e4ff74616025fd7d45af4c166bdc9886fc8d7657add",
+      "source": "/mnt/development/otzaria/e4c21e0a/reader-final-intake-root-review01/run.py"
+    },
+    {
+      "bytes": 0,
+      "packet_path": "gcp-transport/reader-final-intake-root-review01/stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/development/otzaria/e4c21e0a/reader-final-intake-root-review01/stderr"
+    },
+    {
+      "bytes": 16997,
+      "packet_path": "gcp-transport/reader-final-intake-root-review01/stdout.json",
+      "sha256": "2474a12bff45073f330920d4cf1552a1f9589a48a7fa060f68b7b451c75edd6e",
+      "source": "/mnt/development/otzaria/e4c21e0a/reader-final-intake-root-review01/stdout.json"
+    },
+    {
+      "bytes": 856,
+      "packet_path": "gcp-transport/mac2-shared-cache-capacity-inventory01/run.py",
+      "sha256": "a8c5767c10f230f4df90513f1a6c187208491e60c87284fb24969580486e90a7",
+      "source": "/mnt/development/otzaria/e4c21e0a/mac2-shared-cache-capacity-inventory01/run.py"
+    },
+    {
+      "bytes": 1032,
+      "packet_path": "gcp-transport/mac2-shared-cache-capacity-inventory01/stderr",
+      "sha256": "ed75aee8499ebc1d071336ee65e404a872d74e5ab6939cf750ebdd066f0b9120",
+      "source": "/mnt/development/otzaria/e4c21e0a/mac2-shared-cache-capacity-inventory01/stderr"
+    },
+    {
+      "bytes": 0,
+      "packet_path": "gcp-transport/mac2-shared-cache-capacity-inventory01/stdout.json",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/development/otzaria/e4c21e0a/mac2-shared-cache-capacity-inventory01/stdout.json"
+    }
+  ]
+}

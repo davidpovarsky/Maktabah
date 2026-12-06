@@ -1,0 +1,40 @@
+[otz/continuation-product-next-e4c21e0a a89b1cfe4] Bind complete original Study derivation inputs to application source preparation
+ Date: Sun Dec 6 23:19:58 2026 +0100
+ 1 file changed, 29 insertions(+), 1 deletion(-)
+[otz/continuation-product-next-e4c21e0a 7f61da35e] Preserve exact original Study intake source closure and115-input proof [skip ci]
+ Date: Sun Dec 6 23:30:25 2026 +0100
+ 34 files changed, 1669 insertions(+)
+ create mode 100644 docs/hq-integration/20261206-study-derivation-input-closure/FILES.json
+ create mode 100644 docs/hq-integration/20261206-study-derivation-input-closure/HANDOFF.md
+ create mode 100644 docs/hq-integration/20261206-study-derivation-input-closure/RAW-ENCODINGS.json
+ create mode 100644 docs/hq-integration/20261206-study-derivation-input-closure/SOURCE.json
+ create mode 100644 docs/hq-integration/20261206-study-derivation-input-closure/procedures/closure01.py
+ create mode 100644 docs/hq-integration/20261206-study-derivation-input-closure/procedures/closure02.py
+ create mode 100644 docs/hq-integration/20261206-study-derivation-input-closure/procedures/closure03.py
+ create mode 100644 docs/hq-integration/20261206-study-derivation-input-closure/procedures/declaration01.py
+ create mode 100644 docs/hq-integration/20261206-study-derivation-input-closure/raw/closure01/ADMISSION.json
+ create mode 100644 docs/hq-integration/20261206-study-derivation-input-closure/raw/closure01/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-study-derivation-input-closure/raw/closure02/ADMISSION.json
+ create mode 100644 docs/hq-integration/20261206-study-derivation-input-closure/raw/closure02/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-study-derivation-input-closure/raw/closure02/START.json
+ create mode 100644 docs/hq-integration/20261206-study-derivation-input-closure/raw/closure03/ADMISSION.json
+ create mode 100644 docs/hq-integration/20261206-study-derivation-input-closure/raw/closure03/CLOSURE.json
+ create mode 100644 docs/hq-integration/20261206-study-derivation-input-closure/raw/closure03/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-study-derivation-input-closure/raw/closure03/START.json
+ create mode 100644 docs/hq-integration/20261206-study-derivation-input-closure/raw/declaration01/ADMISSION.json
+ create mode 100644 docs/hq-integration/20261206-study-derivation-input-closure/raw/declaration01/DECLARATION-PROOF.json
+ create mode 100644 docs/hq-integration/20261206-study-derivation-input-closure/raw/declaration01/IMPLEMENTATION.patch.gz
+ create mode 100644 docs/hq-integration/20261206-study-derivation-input-closure/raw/declaration01/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-study-derivation-input-closure/raw/declaration01/START.json
+ create mode 100644 docs/hq-integration/20261206-study-derivation-input-closure/raw/publication01/ADMISSION.json
+ create mode 100644 docs/hq-integration/20261206-study-derivation-input-closure/raw/publication01/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-study-derivation-input-closure/raw/publication01/START.json
+ create mode 100644 docs/hq-integration/20261206-study-derivation-input-closure/sentinel/closure01.json
+ create mode 100644 docs/hq-integration/20261206-study-derivation-input-closure/sentinel/closure01.stdout-stderr.log
+ create mode 100644 docs/hq-integration/20261206-study-derivation-input-closure/sentinel/closure02.json
+ create mode 100644 docs/hq-integration/20261206-study-derivation-input-closure/sentinel/closure02.stdout-stderr.log
+ create mode 100644 docs/hq-integration/20261206-study-derivation-input-closure/sentinel/closure03.json
+ create mode 100644 docs/hq-integration/20261206-study-derivation-input-closure/sentinel/closure03.stdout-stderr.log
+ create mode 100644 docs/hq-integration/20261206-study-derivation-input-closure/sentinel/declaration01.json
+ create mode 100644 docs/hq-integration/20261206-study-derivation-input-closure/sentinel/declaration01.stdout-stderr.log.gz
+ create mode 100644 docs/hq-integration/20261206-study-derivation-input-closure/sentinel/publication01.json
