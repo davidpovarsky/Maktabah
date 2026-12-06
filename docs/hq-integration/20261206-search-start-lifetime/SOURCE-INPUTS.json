@@ -1,0 +1,29 @@
+{
+  "parent": "6be5c87f502a281db208c244492b1310fe5772a4",
+  "controllerUnchanged": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+  "controllerSHA256": "410cccf80635ab1f04436d8b033c68bf98ca95c86c88cec9cff885f02620665f",
+  "sources": [
+    {
+      "path": "Source/Features/Search/ViewModel/Extensions/Search+Execution.swift",
+      "bytes": 14628,
+      "sha256": "a7d1b977d226fcc776e5bc01d0187d3b30a69eef997841245f56d7298aa439df"
+    },
+    {
+      "path": "Tests/HQ/search/GlobalSearchStartLifetimeFixtures.swift",
+      "bytes": 11543,
+      "sha256": "836f678a5c3f6edc12f8f0a7cf3a699836a4f512165c47348cb76703d6cada7e"
+    },
+    {
+      "path": "Tests/HQ/search/GlobalSearchStartLifetimeControls.swift",
+      "bytes": 10398,
+      "sha256": "a50065ade8159f197e834f9d21bfc16853ad498575dfd347ae19ef3f95f88cb6"
+    },
+    {
+      "path": "Tests/HQ/search/GlobalSearchStartLifetimeTests.py",
+      "bytes": 11699,
+      "sha256": "aeb2e7200444353db3936e144167dc9569727852ff1d8aa638700958bce909a8"
+    }
+  ],
+  "baselineInputsIdenticalExceptProduct": true,
+  "driverAndTestsIdentical": true
+}
