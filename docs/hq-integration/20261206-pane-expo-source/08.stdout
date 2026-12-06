@@ -1,0 +1,191 @@
+Merge made by the 'ort' strategy.
+ .../original-expo-provider-generation.json         | 3769 ++++++++++++++++++++
+ Scripts/CI/hq-stage2-focused-apple.py              |   39 +-
+ Scripts/CI/original_expo_provider_generation.py    |  216 ++
+ Scripts/CI/prepared_native_host_source.py          |   10 +-
+ Scripts/CI/test-prepared-native-host-source.py     |   56 +-
+ .../CI/test_original_expo_provider_generation.py   |  289 ++
+ .../20261206-expo-original-pbx-wrapper/FILES.json  |  146 +
+ .../20261206-expo-original-pbx-wrapper/HANDOFF.md  |   17 +
+ .../IMPLEMENTATION.patch                           |  127 +
+ .../closed-package-container-dedup02/FAILURE.json  |    6 +
+ .../LEASE-CLOSED.json                              |   22 +
+ ...-original-wrapper-reproduction02-supervisor.log |    7 +
+ .../raw/expo-original-wrapper-reproduction02.py    |   65 +
+ .../ADMISSION.json                                 |   31 +
+ .../AFTER.json                                     |  485 +++
+ .../BEFORE.json                                    |  521 +++
+ .../COMMANDS.json                                  |   92 +
+ .../Maktabah-iOS-stderr.log                        |    0
+ .../Maktabah-iOS-stdout.log                        |    1 +
+ .../Maktabah-iOSNativeTests-stderr.log             |    0
+ .../Maktabah-iOSNativeTests-stdout.log             |    1 +
+ .../MaktabahAction-stderr.log                      |    0
+ .../MaktabahAction-stdout.log                      |    1 +
+ .../MaktabahShare-stderr.log                       |    0
+ .../MaktabahShare-stdout.log                       |    1 +
+ .../MaktabahSpotlightPreview-stderr.log            |    0
+ .../MaktabahSpotlightPreview-stdout.log            |    1 +
+ .../MaktabahSystemIntents-stderr.log               |    0
+ .../MaktabahSystemIntents-stdout.log               |    1 +
+ .../RESULT.json                                    |   22 +
+ .../raw/expo-wrapper-controls03/ADMISSION.json     |    7 +
+ .../raw/expo-wrapper-controls03/COMMAND.json       |   14 +
+ .../raw/expo-wrapper-controls03/INPUTS.json        |    8 +
+ .../raw/expo-wrapper-controls03/RESULT.json        |   21 +
+ .../expo-wrapper-controls03/failed-test-source.py  |  289 ++
+ .../raw/expo-wrapper-controls03/stderr.log         |   18 +
+ .../raw/expo-wrapper-controls03/stdout.log         |    0
+ .../raw/expo-wrapper-controls04/ADMISSION.json     |   26 +
+ .../raw/expo-wrapper-controls04/COMMAND.json       |   14 +
+ .../raw/expo-wrapper-controls04/INPUTS.json        |    8 +
+ .../raw/expo-wrapper-controls04/RESULT.json        |   21 +
+ .../raw/expo-wrapper-controls04/stderr.log         |   10 +
+ .../raw/expo-wrapper-controls04/stdout.log         |    0
+ .../20261206-expo-target-producers/FILES.json      |  206 ++
+ .../20261206-expo-target-producers/HANDOFF.md      |   42 +
+ .../original-expo-provider-generation.json         | 3763 +++++++++++++++++++
+ .../Scripts/CI/hq-stage2-focused-apple.py          | 1388 +++++++
+ .../CI/original_expo_provider_generation.py        |  197 +
+ .../Scripts/CI/prepared_native_host_source.py      |  379 ++
+ .../CI/test_original_expo_provider_generation.py   |  218 ++
+ ...original-producer-reproduction01-supervisor.log |    7 +
+ .../raw/expo-original-producer-reproduction01.py   |   63 +
+ .../ADMISSION.json                                 |   31 +
+ .../AFTER.json                                     |  455 +++
+ .../BEFORE.json                                    |  481 +++
+ .../COMMANDS.json                                  |   86 +
+ .../Maktabah-iOS-stderr.log                        |    0
+ .../Maktabah-iOS-stdout.log                        |    1 +
+ .../Maktabah-iOSNativeTests-stderr.log             |    0
+ .../Maktabah-iOSNativeTests-stdout.log             |    1 +
+ .../MaktabahAction-stderr.log                      |    0
+ .../MaktabahAction-stdout.log                      |    1 +
+ .../MaktabahShare-stderr.log                       |    0
+ .../MaktabahShare-stdout.log                       |    1 +
+ .../MaktabahSpotlightPreview-stderr.log            |    0
+ .../MaktabahSpotlightPreview-stdout.log            |    1 +
+ .../MaktabahSystemIntents-stderr.log               |    0
+ .../MaktabahSystemIntents-stdout.log               |    1 +
+ .../RESULT.json                                    |   22 +
+ .../raw/expo-repair-review01/CONTRACT.md           |   11 +
+ .../raw/expo-repair-review01/FILES.json            |   26 +
+ .../raw/expo-repair-review01/IMPLEMENTATION.patch  |  700 ++++
+ .../raw/expo-target-controls01/ADMISSION.json      |    7 +
+ .../raw/expo-target-controls01/COMMAND.json        |    9 +
+ .../raw/expo-target-controls01/INPUTS.json         |    7 +
+ .../raw/expo-target-controls01/RESULT.json         |   21 +
+ .../raw/expo-target-controls01/stderr.log          |   31 +
+ .../raw/expo-target-controls01/stdout.log          |    0
+ .../raw/expo-target-controls02-supervisor.log      |    3 +
+ .../raw/expo-target-controls02.py                  |   33 +
+ .../raw/expo-target-controls02/ADMISSION.json      |    7 +
+ .../raw/expo-target-controls02/INPUTS.json         |    8 +
+ .../raw/expo-target-controls02/RESULT.json         |   21 +
+ .../raw/expo-target-controls02/TEST-RESULTS.json   |   10 +
+ .../prepared-integration-COMMAND.json              |    9 +
+ .../prepared-integration-stderr.log                |   22 +
+ .../prepared-integration-stdout.log                |    0
+ .../target-controls-COMMAND.json                   |    9 +
+ .../target-controls-stderr.log                     |   36 +
+ .../target-controls-stdout.log                     |    0
+ .../raw/warm-original-resume06.log                 |   16 +
+ .../raw/warm-resume06/ADMISSION.json               |   10 +
+ .../raw/warm-resume06/ERROR.json                   |    5 +
+ .../raw/warm-resume06/OLD-HQ-HANDLES.json          |    5 +
+ .../raw/warm-resume06/START.json                   |   21 +
+ .../raw/warm-resume06/SUPERVISOR-RESULT.json       |   25 +
+ 96 files changed, 14743 insertions(+), 15 deletions(-)
+ create mode 100644 Scripts/CI/fixtures/original-expo-provider-generation.json
+ create mode 100644 Scripts/CI/original_expo_provider_generation.py
+ create mode 100644 Scripts/CI/test_original_expo_provider_generation.py
+ create mode 100644 docs/hq-integration/20261206-expo-original-pbx-wrapper/FILES.json
+ create mode 100644 docs/hq-integration/20261206-expo-original-pbx-wrapper/HANDOFF.md
+ create mode 100644 docs/hq-integration/20261206-expo-original-pbx-wrapper/IMPLEMENTATION.patch
+ create mode 100644 docs/hq-integration/20261206-expo-original-pbx-wrapper/raw/closed-package-container-dedup02/FAILURE.json
+ create mode 100644 docs/hq-integration/20261206-expo-original-pbx-wrapper/raw/closed-package-container-dedup02/LEASE-CLOSED.json
+ create mode 100644 docs/hq-integration/20261206-expo-original-pbx-wrapper/raw/expo-original-wrapper-reproduction02-supervisor.log
+ create mode 100644 docs/hq-integration/20261206-expo-original-pbx-wrapper/raw/expo-original-wrapper-reproduction02.py
+ create mode 100644 docs/hq-integration/20261206-expo-original-pbx-wrapper/raw/expo-original-wrapper-reproduction02/ADMISSION.json
+ create mode 100644 docs/hq-integration/20261206-expo-original-pbx-wrapper/raw/expo-original-wrapper-reproduction02/AFTER.json
+ create mode 100644 docs/hq-integration/20261206-expo-original-pbx-wrapper/raw/expo-original-wrapper-reproduction02/BEFORE.json
+ create mode 100644 docs/hq-integration/20261206-expo-original-pbx-wrapper/raw/expo-original-wrapper-reproduction02/COMMANDS.json
+ create mode 100644 docs/hq-integration/20261206-expo-original-pbx-wrapper/raw/expo-original-wrapper-reproduction02/Maktabah-iOS-stderr.log
+ create mode 100644 docs/hq-integration/20261206-expo-original-pbx-wrapper/raw/expo-original-wrapper-reproduction02/Maktabah-iOS-stdout.log
+ create mode 100644 docs/hq-integration/20261206-expo-original-pbx-wrapper/raw/expo-original-wrapper-reproduction02/Maktabah-iOSNativeTests-stderr.log
+ create mode 100644 docs/hq-integration/20261206-expo-original-pbx-wrapper/raw/expo-original-wrapper-reproduction02/Maktabah-iOSNativeTests-stdout.log
+ create mode 100644 docs/hq-integration/20261206-expo-original-pbx-wrapper/raw/expo-original-wrapper-reproduction02/MaktabahAction-stderr.log
+ create mode 100644 docs/hq-integration/20261206-expo-original-pbx-wrapper/raw/expo-original-wrapper-reproduction02/MaktabahAction-stdout.log
+ create mode 100644 docs/hq-integration/20261206-expo-original-pbx-wrapper/raw/expo-original-wrapper-reproduction02/MaktabahShare-stderr.log
+ create mode 100644 docs/hq-integration/20261206-expo-original-pbx-wrapper/raw/expo-original-wrapper-reproduction02/MaktabahShare-stdout.log
+ create mode 100644 docs/hq-integration/20261206-expo-original-pbx-wrapper/raw/expo-original-wrapper-reproduction02/MaktabahSpotlightPreview-stderr.log
+ create mode 100644 docs/hq-integration/20261206-expo-original-pbx-wrapper/raw/expo-original-wrapper-reproduction02/MaktabahSpotlightPreview-stdout.log
+ create mode 100644 docs/hq-integration/20261206-expo-original-pbx-wrapper/raw/expo-original-wrapper-reproduction02/MaktabahSystemIntents-stderr.log
+ create mode 100644 docs/hq-integration/20261206-expo-original-pbx-wrapper/raw/expo-original-wrapper-reproduction02/MaktabahSystemIntents-stdout.log
+ create mode 100644 docs/hq-integration/20261206-expo-original-pbx-wrapper/raw/expo-original-wrapper-reproduction02/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-expo-original-pbx-wrapper/raw/expo-wrapper-controls03/ADMISSION.json
+ create mode 100644 docs/hq-integration/20261206-expo-original-pbx-wrapper/raw/expo-wrapper-controls03/COMMAND.json
+ create mode 100644 docs/hq-integration/20261206-expo-original-pbx-wrapper/raw/expo-wrapper-controls03/INPUTS.json
+ create mode 100644 docs/hq-integration/20261206-expo-original-pbx-wrapper/raw/expo-wrapper-controls03/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-expo-original-pbx-wrapper/raw/expo-wrapper-controls03/failed-test-source.py
+ create mode 100644 docs/hq-integration/20261206-expo-original-pbx-wrapper/raw/expo-wrapper-controls03/stderr.log
+ create mode 100644 docs/hq-integration/20261206-expo-original-pbx-wrapper/raw/expo-wrapper-controls03/stdout.log
+ create mode 100644 docs/hq-integration/20261206-expo-original-pbx-wrapper/raw/expo-wrapper-controls04/ADMISSION.json
+ create mode 100644 docs/hq-integration/20261206-expo-original-pbx-wrapper/raw/expo-wrapper-controls04/COMMAND.json
+ create mode 100644 docs/hq-integration/20261206-expo-original-pbx-wrapper/raw/expo-wrapper-controls04/INPUTS.json
+ create mode 100644 docs/hq-integration/20261206-expo-original-pbx-wrapper/raw/expo-wrapper-controls04/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-expo-original-pbx-wrapper/raw/expo-wrapper-controls04/stderr.log
+ create mode 100644 docs/hq-integration/20261206-expo-original-pbx-wrapper/raw/expo-wrapper-controls04/stdout.log
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/FILES.json
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/HANDOFF.md
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/controls01-inputs/Scripts/CI/fixtures/original-expo-provider-generation.json
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/controls01-inputs/Scripts/CI/hq-stage2-focused-apple.py
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/controls01-inputs/Scripts/CI/original_expo_provider_generation.py
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/controls01-inputs/Scripts/CI/prepared_native_host_source.py
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/controls01-inputs/Scripts/CI/test_original_expo_provider_generation.py
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/expo-original-producer-reproduction01-supervisor.log
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/expo-original-producer-reproduction01.py
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/expo-original-producer-reproduction01/ADMISSION.json
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/expo-original-producer-reproduction01/AFTER.json
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/expo-original-producer-reproduction01/BEFORE.json
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/expo-original-producer-reproduction01/COMMANDS.json
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/expo-original-producer-reproduction01/Maktabah-iOS-stderr.log
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/expo-original-producer-reproduction01/Maktabah-iOS-stdout.log
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/expo-original-producer-reproduction01/Maktabah-iOSNativeTests-stderr.log
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/expo-original-producer-reproduction01/Maktabah-iOSNativeTests-stdout.log
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/expo-original-producer-reproduction01/MaktabahAction-stderr.log
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/expo-original-producer-reproduction01/MaktabahAction-stdout.log
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/expo-original-producer-reproduction01/MaktabahShare-stderr.log
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/expo-original-producer-reproduction01/MaktabahShare-stdout.log
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/expo-original-producer-reproduction01/MaktabahSpotlightPreview-stderr.log
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/expo-original-producer-reproduction01/MaktabahSpotlightPreview-stdout.log
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/expo-original-producer-reproduction01/MaktabahSystemIntents-stderr.log
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/expo-original-producer-reproduction01/MaktabahSystemIntents-stdout.log
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/expo-original-producer-reproduction01/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/expo-repair-review01/CONTRACT.md
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/expo-repair-review01/FILES.json
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/expo-repair-review01/IMPLEMENTATION.patch
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/expo-target-controls01/ADMISSION.json
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/expo-target-controls01/COMMAND.json
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/expo-target-controls01/INPUTS.json
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/expo-target-controls01/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/expo-target-controls01/stderr.log
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/expo-target-controls01/stdout.log
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/expo-target-controls02-supervisor.log
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/expo-target-controls02.py
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/expo-target-controls02/ADMISSION.json
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/expo-target-controls02/INPUTS.json
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/expo-target-controls02/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/expo-target-controls02/TEST-RESULTS.json
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/expo-target-controls02/prepared-integration-COMMAND.json
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/expo-target-controls02/prepared-integration-stderr.log
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/expo-target-controls02/prepared-integration-stdout.log
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/expo-target-controls02/target-controls-COMMAND.json
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/expo-target-controls02/target-controls-stderr.log
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/expo-target-controls02/target-controls-stdout.log
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/warm-original-resume06.log
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/warm-resume06/ADMISSION.json
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/warm-resume06/ERROR.json
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/warm-resume06/OLD-HQ-HANDLES.json
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/warm-resume06/START.json
+ create mode 100644 docs/hq-integration/20261206-expo-target-producers/raw/warm-resume06/SUPERVISOR-RESULT.json

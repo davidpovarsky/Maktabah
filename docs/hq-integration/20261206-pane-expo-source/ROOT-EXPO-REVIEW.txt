@@ -1,0 +1,268 @@
+Scripts/CI/fixtures/original-expo-provider-generation.json
+Scripts/CI/hq-stage2-focused-apple.py
+Scripts/CI/original_expo_provider_generation.py
+Scripts/CI/prepared_native_host_source.py
+Scripts/CI/test-prepared-native-host-source.py
+Scripts/CI/test_original_expo_provider_generation.py
+docs/hq-integration/20261206-expo-target-producers/FILES.json
+docs/hq-integration/20261206-expo-target-producers/HANDOFF.md
+docs/hq-integration/20261206-expo-target-producers/raw/controls01-inputs/Scripts/CI/fixtures/original-expo-provider-generation.json
+docs/hq-integration/20261206-expo-target-producers/raw/controls01-inputs/Scripts/CI/hq-stage2-focused-apple.py
+docs/hq-integration/20261206-expo-target-producers/raw/controls01-inputs/Scripts/CI/original_expo_provider_generation.py
+docs/hq-integration/20261206-expo-target-producers/raw/controls01-inputs/Scripts/CI/prepared_native_host_source.py
+docs/hq-integration/20261206-expo-target-producers/raw/controls01-inputs/Scripts/CI/test_original_expo_provider_generation.py
+docs/hq-integration/20261206-expo-target-producers/raw/expo-original-producer-reproduction01-supervisor.log
+docs/hq-integration/20261206-expo-target-producers/raw/expo-original-producer-reproduction01.py
+docs/hq-integration/20261206-expo-target-producers/raw/expo-original-producer-reproduction01/ADMISSION.json
+docs/hq-integration/20261206-expo-target-producers/raw/expo-original-producer-reproduction01/AFTER.json
+docs/hq-integration/20261206-expo-target-producers/raw/expo-original-producer-reproduction01/BEFORE.json
+docs/hq-integration/20261206-expo-target-producers/raw/expo-original-producer-reproduction01/COMMANDS.json
+docs/hq-integration/20261206-expo-target-producers/raw/expo-original-producer-reproduction01/Maktabah-iOS-stderr.log
+docs/hq-integration/20261206-expo-target-producers/raw/expo-original-producer-reproduction01/Maktabah-iOS-stdout.log
+docs/hq-integration/20261206-expo-target-producers/raw/expo-original-producer-reproduction01/Maktabah-iOSNativeTests-stderr.log
+docs/hq-integration/20261206-expo-target-producers/raw/expo-original-producer-reproduction01/Maktabah-iOSNativeTests-stdout.log
+docs/hq-integration/20261206-expo-target-producers/raw/expo-original-producer-reproduction01/MaktabahAction-stderr.log
+docs/hq-integration/20261206-expo-target-producers/raw/expo-original-producer-reproduction01/MaktabahAction-stdout.log
+docs/hq-integration/20261206-expo-target-producers/raw/expo-original-producer-reproduction01/MaktabahShare-stderr.log
+docs/hq-integration/20261206-expo-target-producers/raw/expo-original-producer-reproduction01/MaktabahShare-stdout.log
+docs/hq-integration/20261206-expo-target-producers/raw/expo-original-producer-reproduction01/MaktabahSpotlightPreview-stderr.log
+docs/hq-integration/20261206-expo-target-producers/raw/expo-original-producer-reproduction01/MaktabahSpotlightPreview-stdout.log
+docs/hq-integration/20261206-expo-target-producers/raw/expo-original-producer-reproduction01/MaktabahSystemIntents-stderr.log
+docs/hq-integration/20261206-expo-target-producers/raw/expo-original-producer-reproduction01/MaktabahSystemIntents-stdout.log
+docs/hq-integration/20261206-expo-target-producers/raw/expo-original-producer-reproduction01/RESULT.json
+docs/hq-integration/20261206-expo-target-producers/raw/expo-repair-review01/CONTRACT.md
+docs/hq-integration/20261206-expo-target-producers/raw/expo-repair-review01/FILES.json
+docs/hq-integration/20261206-expo-target-producers/raw/expo-repair-review01/IMPLEMENTATION.patch
+docs/hq-integration/20261206-expo-target-producers/raw/expo-target-controls01/ADMISSION.json
+docs/hq-integration/20261206-expo-target-producers/raw/expo-target-controls01/COMMAND.json
+docs/hq-integration/20261206-expo-target-producers/raw/expo-target-controls01/INPUTS.json
+docs/hq-integration/20261206-expo-target-producers/raw/expo-target-controls01/RESULT.json
+docs/hq-integration/20261206-expo-target-producers/raw/expo-target-controls01/stderr.log
+docs/hq-integration/20261206-expo-target-producers/raw/expo-target-controls01/stdout.log
+docs/hq-integration/20261206-expo-target-producers/raw/expo-target-controls02-supervisor.log
+docs/hq-integration/20261206-expo-target-producers/raw/expo-target-controls02.py
+docs/hq-integration/20261206-expo-target-producers/raw/expo-target-controls02/ADMISSION.json
+docs/hq-integration/20261206-expo-target-producers/raw/expo-target-controls02/INPUTS.json
+docs/hq-integration/20261206-expo-target-producers/raw/expo-target-controls02/RESULT.json
+docs/hq-integration/20261206-expo-target-producers/raw/expo-target-controls02/TEST-RESULTS.json
+docs/hq-integration/20261206-expo-target-producers/raw/expo-target-controls02/prepared-integration-COMMAND.json
+docs/hq-integration/20261206-expo-target-producers/raw/expo-target-controls02/prepared-integration-stderr.log
+docs/hq-integration/20261206-expo-target-producers/raw/expo-target-controls02/prepared-integration-stdout.log
+docs/hq-integration/20261206-expo-target-producers/raw/expo-target-controls02/target-controls-COMMAND.json
+docs/hq-integration/20261206-expo-target-producers/raw/expo-target-controls02/target-controls-stderr.log
+docs/hq-integration/20261206-expo-target-producers/raw/expo-target-controls02/target-controls-stdout.log
+docs/hq-integration/20261206-expo-target-producers/raw/warm-original-resume06.log
+docs/hq-integration/20261206-expo-target-producers/raw/warm-resume06/ADMISSION.json
+docs/hq-integration/20261206-expo-target-producers/raw/warm-resume06/ERROR.json
+docs/hq-integration/20261206-expo-target-producers/raw/warm-resume06/OLD-HQ-HANDLES.json
+docs/hq-integration/20261206-expo-target-producers/raw/warm-resume06/START.json
+docs/hq-integration/20261206-expo-target-producers/raw/warm-resume06/SUPERVISOR-RESULT.json
+
+46:     require(type(prescribed) is dict and set(prescribed).issubset({"appGroups"}),
+47:             "Unsupported prescribed Expo entitlement")
+48:     require(raw.count(PREFIX) == 1, "Missing or duplicated original Expo entitlement method")
+49:     start = raw.index(PREFIX) + len(PREFIX)
+50:     end = raw.find(SUFFIX, start)
+51:     require(end >= start, "Malformed original Expo entitlement method")
+52:     literal = raw[start:end]
+53:     require(literal == json.dumps(prescribed, ensure_ascii=False, separators=(",", ":")).encode(),
+54:             "Expo entitlement literal differs from its actual target source")
+55:     # Every other byte, including imports, module list, handlers and method
+56:     # boundaries, is retained in the equality check.
+57:     return raw[:start] + b"{}" + raw[end:]
+58: 
+59: def inputs(root, graph, member, source):
+60:     root = Path(root).resolve(strict=True)
+61:     objects = graph["objects"]
+62:     target = objects[member["target_id"]]
+63:     require(target.get("isa") == "PBXNativeTarget" and target.get("name") == member["target"]
+64:             and member["target"] in TARGETS, "Original Expo target identity changed")
+65:     configurations = []
+66:     for key in objects[target["buildConfigurationList"]]["buildConfigurations"]:
+67:         item = objects[key]
+68:         configurations.append({"id": key, "name": item["name"],
+69:                                "entitlements": item["buildSettings"].get("CODE_SIGN_ENTITLEMENTS")})
+70:     configurations.sort(key=lambda row: row["name"])
+71:     require(len(configurations) == 2 and [row["name"] for row in configurations] == ["Debug", "Release"]
+72:             and configurations[0]["entitlements"] == configurations[1]["entitlements"],
+73:             "Original Expo target configuration inputs differ")
+74:     entitlement = configurations[0]["entitlements"]
+75:     require(entitlement is None if member["target"] == "Maktabah-iOSNativeTests" else isinstance(entitlement, str),
+76:             "Original Expo target entitlement assignment changed")
+77:     expected_path = ("Source/ChavrusaText-iOS.entitlements" if member["target"] == "Maktabah-iOS"
+78:                      else "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements")
+79:     prescribed, source_input = {}, None
+80:     if entitlement is not None:
+81:         require(entitlement == expected_path, "Expo entitlement belongs to another native target")
+82:         path = owned(root, entitlement)
+83:         frozen = subprocess.check_output(["git", "show", source + ":" + entitlement], cwd=root)
+84:         require(path.read_bytes() == frozen, "Tracked original Expo entitlement source changed")
+85:         value = plistlib.loads(frozen)
+86:         groups = value.get("com.apple.security.application-groups")
+87:         require(isinstance(groups, list) and groups and all(isinstance(x, str) and x for x in groups)
+88:                 and len(set(groups)) == len(groups), "Original Expo App Groups source is invalid")
+89:         prescribed = {"appGroups": groups}
+90:         source_input = {"path": entitlement, "sha256": digest(frozen)}
+91:     provider = owned(root, member["path"])
+92:     script_relative = str(PurePosixPath(member["path"]).parent / "expo-configure-project.sh")
+93:     script = owned(root, script_relative)
+94:     raw = script.read_bytes()
+115:                 and objects[key].get("name") == "[Expo] Configure project"]
+116:     require(len(selected) == 1 and member["phase_id"] in phases
+117:             and phases.index(selected[0]) < phases.index(member["phase_id"]),
+118:             "Original Expo producer must precede its exact target source")
+119:     phase = objects[selected[0]]
+120:     shell = '# This script configures Expo modules and generates the modules provider file.\n' + \
+121:             'bash -l -c "./' + script_relative.replace(" ", "\\ ") + '"\n'
+122:     require(phase.get("shellPath") == "/bin/sh" and phase.get("shellScript") == shell
+123:             and phase.get("outputPaths") == ["$(SRCROOT)/" + member["path"]]
+124:             and "$(SRCROOT)/" + script_relative in phase.get("inputPaths", [])
+125:             and (entitlement is None or "$(SRCROOT)/" + entitlement in phase.get("inputPaths", [])),
+126:             "Original Expo PBX producer command or inputs changed")
+127:     return {"target": member["target"], "target_id": member["target_id"], "provider_path": member["path"],
+128:             "configuration_list": target["buildConfigurationList"], "configurations": configurations,
+179:     return result
+180: 
+181: def verify(root, graph, members, source, witness):
+182:     root = Path(root).resolve(strict=True)
+183:     validate_members(members)
+184:     require(witness.get("schema") == SCHEMA and witness.get("application_source_sha") == source,
+185:             "Original Expo witness belongs to another source")
+186:     rows = witness.get("targets", [])
+187:     require(len(rows) == len(members) and {r.get("target") for r in rows} == TARGETS,
+188:             "Original Expo witness lost a target")
+189:     by_name = {r["target"]: r for r in rows}
+190:     full = {}
+191:     for member in members:
+192:         row = by_name[member["target"]]
+193:         actual = inputs(root, graph, member, source)
+194:         require(all(row.get(k) == v for k, v in actual.items()), "Original Expo captured producer/input changed")
+195:         require(row.get("exit_code") == 0
+196:                 and row.get("invocation") == ["/bin/bash", str(root / actual["script_path"])]
+197:                 and row.get("environment") == {"PODS_ROOT": str(root / "Pods"), "SRCROOT": str(root)}
+198:                 and row.get("log") == "expo-provider-" + member["target"] + ".log",
+199:                 "Original Expo producer execution witness differs")
+200:         raw = owned(root, member["path"]).read_bytes()
+201:         require(digest(raw) == row.get("after_sha256"), "Original Expo complete provider changed after capture")
+202:         projected = registry_bytes(raw, actual["prescribed_entitlements"])
+203:         require(base64.b64decode(row.get("before_base64", ""), validate=True) == projected
+204:                 and base64.b64decode(row.get("after_base64", ""), validate=True) == raw,
+205:                 "Original Expo complete captured output bytes differ")
+206:         require(digest(projected) == row.get("registry_sha256") == witness.get("registry_sha256")
+207:                 and row.get("before_sha256") == digest(projected),
+208:                 "Original Expo complete non-entitlement registry changed")
+209:         full[member["path"]] = digest(raw)
+210:     require(len({r["prelude_sha256"] for r in rows}) == 1
+211:             and len({json.dumps(r["packages"]) for r in rows}) == 1,
+212:             "Original Expo cross-target producer identity changed")
+213:     return full
+diff --git a/Scripts/CI/original_expo_provider_generation.py b/Scripts/CI/original_expo_provider_generation.py
+index 68fcfc468..16d0b20f3 100644
+--- a/Scripts/CI/original_expo_provider_generation.py
++++ b/Scripts/CI/original_expo_provider_generation.py
+@@ -127,6 +127,7 @@ def inputs(root, graph, member, source):
+     return {"target": member["target"], "target_id": member["target_id"], "provider_path": member["path"],
+             "configuration_list": target["buildConfigurationList"], "configurations": configurations,
+             "phase_id": selected[0], "phase_sha256": digest(json.dumps(phase, sort_keys=True).encode()),
++            "phase_invocation": [phase["shellPath"], "-c", phase["shellScript"]],
+             "script_path": script_relative, "script_sha256": digest(raw), "prelude_sha256": digest(prelude),
+             "argv": argv, "packages": packages,
+             "generator": {"path": GENERATOR, "sha256": GENERATOR_SHA256},
+@@ -157,7 +158,7 @@ def prepare(root, graph, members, source, invoke):
+     environment = {"PODS_ROOT": str(root / "Pods"), "SRCROOT": str(root)}
+     for member, contract in zip(members, contracts):
+         current = {m["path"]: digest(owned(root, m["path"]).read_bytes()) for m in members}
+-        command = ["/bin/bash", str(root / contract["script_path"])]
++        command = contract["phase_invocation"]
+         label = "expo-provider-" + member["target"] + ".log"
+         require(invoke(command, label, {**os.environ, **environment}) == 0,
+                 "Original Expo target producer failed")
+@@ -173,7 +174,8 @@ def prepare(root, graph, members, source, invoke):
+                      "before_base64": base64.b64encode(before[member["path"]]).decode(),
+                      "after_sha256": digest(raw), "after_base64": base64.b64encode(raw).decode(),
+                      "registry_sha256": registry,
+-                     "invocation": command, "environment": environment, "log": label, "exit_code": 0})
++                     "invocation": command, "working_directory": str(root),
++                     "environment": environment, "log": label, "exit_code": 0})
+     result = {"schema": SCHEMA, "application_source_sha": source, "registry_sha256": registry, "targets": rows}
+     verify(root, graph, members, source, result)
+     return result
+@@ -193,7 +195,8 @@ def verify(root, graph, members, source, witness):
+         actual = inputs(root, graph, member, source)
+         require(all(row.get(k) == v for k, v in actual.items()), "Original Expo captured producer/input changed")
+         require(row.get("exit_code") == 0
+-                and row.get("invocation") == ["/bin/bash", str(root / actual["script_path"])]
++                and row.get("invocation") == actual["phase_invocation"]
++                and row.get("working_directory") == str(root)
+                 and row.get("environment") == {"PODS_ROOT": str(root / "Pods"), "SRCROOT": str(root)}
+                 and row.get("log") == "expo-provider-" + member["target"] + ".log",
+                 "Original Expo producer execution witness differs")
+diff --git a/Scripts/CI/test_original_expo_provider_generation.py b/Scripts/CI/test_original_expo_provider_generation.py
+index 12937d195..a923e0d84 100644
+--- a/Scripts/CI/test_original_expo_provider_generation.py
++++ b/Scripts/CI/test_original_expo_provider_generation.py
+@@ -46,9 +46,13 @@ class OriginalTargetProviderTests(unittest.TestCase):
+     def invoke(self, command, label, environment):
+         self.calls.append((command, label))
+         names = [m["target"] for m in self.members
+-                 if command[1] == str((self.root / m["path"]).parent / "expo-configure-project.sh")]
++                 if label == "expo-provider-" + m["target"] + ".log"]
+         self.assertEqual(len(names), 1)
+         name = names[0]
++        target = self.graph["objects"][self.by_name[name]["target_id"]]
++        phase = next(self.graph["objects"][key] for key in target["buildPhases"]
++                     if self.graph["objects"][key].get("name") == "[Expo] Configure project")
++        self.assertEqual(command, [phase["shellPath"], "-c", phase["shellScript"]])
+         (self.root / self.by_name[name]["path"]).write_bytes(self.outputs[name])
+         return 0
+ 
+@@ -190,7 +194,8 @@ class OriginalTargetProviderTests(unittest.TestCase):
+     def test_script_mutation_during_execution_rejected(self):
+         def bad(command, label, env):
+             rc = self.invoke(command, label, env)
+-            path = Path(command[1])
++            name = next(m["target"] for m in self.members if label == "expo-provider-" + m["target"] + ".log")
++            path = (self.root / self.by_name[name]["path"]).parent / "expo-configure-project.sh"
+             path.write_bytes(path.read_bytes() + b"\n")
+             return rc
+         self.reject(lambda: self.prepare(bad))
+@@ -246,5 +251,39 @@ class OriginalTargetProviderTests(unittest.TestCase):
+         witness["targets"][0]["after_base64"] = base64.b64encode(b"changed").decode()
+         self.reject(lambda: self.verify(witness))
+ 
++
++    def test_exact_pbx_login_wrapper_and_working_directory_bound(self):
++        witness = self.prepare()
++        self.assertEqual(len(self.verify(witness)), 6)
++        for row in witness["targets"]:
++            phase = self.graph["objects"][row["phase_id"]]
++            self.assertEqual(row["invocation"], ["/bin/sh", "-c", phase["shellScript"]])
++            self.assertIn('bash -l -c "./Pods/Target\\ Support\\ Files/', phase["shellScript"])
++            self.assertEqual(row["working_directory"], str(self.root))
++
++    def test_captured_login_wrapper_change_rejected(self):
++        witness = self.prepare()
++        witness["targets"][0]["invocation"][0] = "/bin/bash"
++        self.reject(lambda: self.verify(witness))
++
++    def test_captured_working_directory_change_rejected(self):
++        witness = self.prepare()
++        witness["targets"][0]["working_directory"] = str(self.root / "foreign")
++        self.reject(lambda: self.verify(witness))
++
++    def test_captured_pods_environment_change_rejected(self):
++        witness = self.prepare()
++        witness["targets"][0]["environment"]["PODS_ROOT"] = str(self.root / "foreign")
++        self.reject(lambda: self.verify(witness))
++
++    def test_original_login_wrapper_input_change_rejected(self):
++        member = self.by_name["Maktabah-iOS"]
++        target = self.graph["objects"][member["target_id"]]
++        phase = next(self.graph["objects"][key] for key in target["buildPhases"]
++                     if self.graph["objects"][key].get("name") == "[Expo] Configure project")
++        phase["shellScript"] = phase["shellScript"].replace("bash -l -c", "bash -c")
++        self.reject(self.prepare)
++        self.assertEqual(self.calls, [])
++
+ if __name__ == "__main__":
+     unittest.main(verbosity=2)

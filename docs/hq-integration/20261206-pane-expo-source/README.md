@@ -1,0 +1,11 @@
+# Reviewed original Study panes and Expo target producers
+
+This candidate integrates accepted pane authority52bc1cb3 and final original Expo producer proof33134637 onto72a11731. Root checked all four Source and six CI/fixture blobs against the producer bindings. No Vendor/Pods/PBX/entitlement source, SDK pin or application acceptance target changes.
+
+The original Study panes retain the existing host loadKey authority for source/commentary controls, selectors and scrolling. Pull navigation captures authority at gesture start, retires on source changes and preserves native geometry/thresholds. Matched original component controls passed447/447; the baseline retained180 expected failures. Original Host633, selection/menu24 and selector13 predicates were reused by their evidence, not replayed. These component results do not assert rendered iOS acceptance.
+
+HQ05 originally ran each real Expo PBX producer. Five targets consequently contain the three tracked App Groups while NativeTests has no entitlement input. The old unconditional whole-provider equality falsely rejected this legitimate5+1 output. The new observer executes the exact original /bin/sh phase including its bash login wrapper and original cwd/PODS_ROOT/SRCROOT. It pins the actual script prelude, seven package arguments and original autolinking generator. Every target's JSON literal must equal its tracked immutable source entitlement. All other provider bytes remain strictly identical. Complete captured output bytes, target IDs, source SHA, command, phase, scripts and inputs remain immutable after capture.
+
+Evidence includes31 target/negative controls plus17 existing prepared-source integration controls, then only five newly required exact-wrapper/context controls. Six actual original PBX wrapper executions reproduced all existing target output bytes. Earlier assertion/fixture failures are retained. No existing test was weakened, no stale provider was substituted, and the old failed HQ report is not relabeled successful.
+
+The new candidate requires fresh original preparation followed by unchanged native full-app, hosted UI, Study22, Release, signing, upload and real TestFlight group validation.11301 remains the latest actually verified TestFlight build at publication. Original79-pin/47-SDK qualification is inherited only as its original input evidence.

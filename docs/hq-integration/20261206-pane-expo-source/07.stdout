@@ -1,0 +1,63 @@
+Merge made by the 'ort' strategy.
+ .../StudyLayout/LibraryStudyColumns.swift          |   25 +-
+ .../StudyLayout/LibraryStudyCommentaryPane.swift   |   10 +-
+ .../StudyLayout/LibraryStudyReaderHost.swift       |    8 +-
+ .../StudyLayout/LibraryStudySourcePane.swift       |   28 +-
+ .../HQ/study-layout/StudyPaneAuthorityChecks.swift |  274 +++
+ .../export_study_pane_binding_tests.py             |    3 +
+ .../HQ/study-layout/study_pane_authority_checks.py |  413 ++++
+ .../CALLER-OWNERSHIP.json                          |   61 +
+ .../EVIDENCE-MANIFEST.json                         |  177 ++
+ .../20261206-study-pane-authority/HANDOFF.md       |  155 ++
+ .../20261206-study-pane-authority/PREPARATION.json |  646 ++++++
+ .../REQUIREMENTS.json                              |   84 +
+ .../SOURCE-COMMIT.json                             |    4 +
+ .../SOURCE-PACKET.tgz                              |  Bin 0 -> 93474 bytes
+ .../20261206-study-pane-authority/SUPERVISOR.py    |   49 +
+ .../native01/PREPARATION.json                      |  646 ++++++
+ .../native01/RESULT.json                           |  359 ++++
+ .../native01/baseline/OBSERVATION.json             | 2246 ++++++++++++++++++++
+ .../native01/baseline/compile.stderr               |    0
+ .../native01/baseline/compile.stdout               |    0
+ .../native01/baseline/run.stderr                   |    0
+ .../native01/baseline/run.stdout                   |  447 ++++
+ .../native01/candidate/OBSERVATION.json            | 2246 ++++++++++++++++++++
+ .../native01/candidate/compile.stderr              |    0
+ .../native01/candidate/compile.stdout              |    0
+ .../native01/candidate/run.stderr                  |    0
+ .../native01/candidate/run.stdout                  |  447 ++++
+ .../supervisor01/ADMISSION.json                    |   35 +
+ .../supervisor01/COMMAND.json                      |   21 +
+ .../supervisor01/LEASE-CLOSED.json                 |   21 +
+ .../supervisor01/RESULT.json                       |    8 +
+ .../supervisor01/stderr.log                        |    1 +
+ .../supervisor01/stdout.log                        |    1 +
+ 33 files changed, 8396 insertions(+), 19 deletions(-)
+ create mode 100644 Tests/HQ/study-layout/StudyPaneAuthorityChecks.swift
+ create mode 100644 Tests/HQ/study-layout/study_pane_authority_checks.py
+ create mode 100644 docs/hq-integration/20261206-study-pane-authority/CALLER-OWNERSHIP.json
+ create mode 100644 docs/hq-integration/20261206-study-pane-authority/EVIDENCE-MANIFEST.json
+ create mode 100644 docs/hq-integration/20261206-study-pane-authority/HANDOFF.md
+ create mode 100644 docs/hq-integration/20261206-study-pane-authority/PREPARATION.json
+ create mode 100644 docs/hq-integration/20261206-study-pane-authority/REQUIREMENTS.json
+ create mode 100644 docs/hq-integration/20261206-study-pane-authority/SOURCE-COMMIT.json
+ create mode 100644 docs/hq-integration/20261206-study-pane-authority/SOURCE-PACKET.tgz
+ create mode 100644 docs/hq-integration/20261206-study-pane-authority/SUPERVISOR.py
+ create mode 100644 docs/hq-integration/20261206-study-pane-authority/native01/PREPARATION.json
+ create mode 100644 docs/hq-integration/20261206-study-pane-authority/native01/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-study-pane-authority/native01/baseline/OBSERVATION.json
+ create mode 100644 docs/hq-integration/20261206-study-pane-authority/native01/baseline/compile.stderr
+ create mode 100644 docs/hq-integration/20261206-study-pane-authority/native01/baseline/compile.stdout
+ create mode 100644 docs/hq-integration/20261206-study-pane-authority/native01/baseline/run.stderr
+ create mode 100644 docs/hq-integration/20261206-study-pane-authority/native01/baseline/run.stdout
+ create mode 100644 docs/hq-integration/20261206-study-pane-authority/native01/candidate/OBSERVATION.json
+ create mode 100644 docs/hq-integration/20261206-study-pane-authority/native01/candidate/compile.stderr
+ create mode 100644 docs/hq-integration/20261206-study-pane-authority/native01/candidate/compile.stdout
+ create mode 100644 docs/hq-integration/20261206-study-pane-authority/native01/candidate/run.stderr
+ create mode 100644 docs/hq-integration/20261206-study-pane-authority/native01/candidate/run.stdout
+ create mode 100644 docs/hq-integration/20261206-study-pane-authority/supervisor01/ADMISSION.json
+ create mode 100644 docs/hq-integration/20261206-study-pane-authority/supervisor01/COMMAND.json
+ create mode 100644 docs/hq-integration/20261206-study-pane-authority/supervisor01/LEASE-CLOSED.json
+ create mode 100644 docs/hq-integration/20261206-study-pane-authority/supervisor01/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-study-pane-authority/supervisor01/stderr.log
+ create mode 100644 docs/hq-integration/20261206-study-pane-authority/supervisor01/stdout.log
