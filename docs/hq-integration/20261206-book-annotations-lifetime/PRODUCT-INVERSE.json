@@ -1,0 +1,34 @@
+{
+  "base": "b87628ddbfacf89e2efa38df3621a5105b460e39",
+  "path": "Source/Features/Reader/ViewModel/BookAnnotationsViewModel.swift",
+  "before_sha256": "9e6028ee52ece87263b84b6ab86b5adcea7e6d1642573ca5f6b118ba94a1bd9b",
+  "after_sha256": "2f3656998359feea728c7fc6085df4d56d1874349c2cea2ada234b938865d40a",
+  "inverse_sha256": "9e6028ee52ece87263b84b6ab86b5adcea7e6d1642573ca5f6b118ba94a1bd9b",
+  "replacements": [
+    {
+      "before": "    var bookId: Int?\n",
+      "after": "    var bookId: Int? {\n        didSet {\n            guard oldValue != bookId else { return }\n            loadGeneration &+= 1\n            bookAnnotations = []\n            filteredAnnotations = []\n            scrollPositionId = nil\n            hasLoaded = false\n        }\n    }\n"
+    },
+    {
+      "before": "    private var searchDebounceTask: Task<Void, Never>?\n",
+      "after": "    private var searchDebounceTask: Task<Void, Never>?\n    @ObservationIgnored\n    private var loadGeneration: UInt64 = 0\n"
+    },
+    {
+      "before": "    func loadBookAnnotations(bookId: Int) async {\n        self.bookId = bookId\n        let anns: [Annotation] = await Task.detached(priority: .userInitiated) {\n",
+      "after": "    func loadBookAnnotations(bookId: Int) async {\n        guard !Task.isCancelled else { return }\n        self.bookId = bookId\n        loadGeneration &+= 1\n        let generation = loadGeneration\n        let repository = AnnotationStore.shared.repository\n        guard let connection = try? repository.captureLocalEditorConnection() else { return }\n        let anns: [Annotation] = await Task.detached(priority: .userInitiated) {\n"
+    },
+    {
+      "before": "        }.value\n\n        self.bookAnnotations = anns\n",
+      "after": "        }.value\n\n        // A read belongs to its original request and annotation connection,\n        // even if the same book or database path has since been reopened.\n        guard !Task.isCancelled, loadGeneration == generation, self.bookId == bookId,\n              connection.lifetime.isCurrent,\n              let current = try? repository.captureLocalEditorConnection(),\n              current.database === connection.database,\n              current.lifetime === connection.lifetime else { return }\n        self.bookAnnotations = anns\n"
+    }
+  ],
+  "outside_replacements_byte_identical": true,
+  "baseline": {
+    "passed": 8,
+    "total": 26,
+    "assertions": 110,
+    "fixture_errors": 0
+  },
+  "time": "2026-12-06T03:42:46.189375+00:00",
+  "native_candidate": "NOT_RUN"
+}

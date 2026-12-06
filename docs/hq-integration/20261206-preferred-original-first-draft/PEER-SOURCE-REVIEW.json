@@ -1,0 +1,6 @@
+{
+  "reviewer": "/root/core_search",
+  "scope": "SOURCE_ONLY_NO_NATIVE_RERUN",
+  "source_sha256": "f9290216942fc13af788294174d48fb9b68ebe5f2d6e484df5353a1fa3ef5270",
+  "text": "SOURCE REVIEW CLEAR על f9290216942fc13af788294174d48fb9b68ebe5f2d6e484df5353a1fa3ef5270 שקראתי בפועל עם הקובץ המלא. AutomaticOpen כעת מתעורר גם משינוי זמינות factory, וה־callback עובר דרך canChoose המקורי (owner/storage/factory/mode). scope=nil מאפשר dedup רק ל־annotation.id=nil; המפתח 'unsaved/editor' נשאר @State של chooser ואינו נכתב כהעדפת מסמך או First-Save ID. manualLocal דוחה את default הממתין, ופתיחה ידנית מוצלחת מסמנת אותו attempt לפני הצגה. requireCurrentOwner, dirty-draft guard, captureFirstSaveDraft וה־presentation/abandon נשארו ללא שינוי. לא הרצתי17/29 או UI/SDK; זו סקירת דלתת callback בלבד."
+}

@@ -1,0 +1,38 @@
+{
+  "at": "2026-12-06T02:10:45.509847+00:00",
+  "freeBytes": 26777333760,
+  "peers": [
+    {
+      "workspace": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source",
+      "workspace_lock_key": "17b2758f1fa033b0e95cc583.workspace.lock",
+      "project": "hanlin-ai",
+      "profile": "ios27-debug-p0-native-7d404929",
+      "job_key": "90b41f2454038356325f696d",
+      "package_key": "9bb1f462248d2a0ee27a34da",
+      "derived": "/Users/m1/caches/managed/derived/90b41f2454038356325f696d",
+      "sources": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d",
+      "packages": "/Users/m1/caches/managed/packages/9bb1f462248d2a0ee27a34da",
+      "state": "running",
+      "pid": 5045,
+      "started": "2026-12-06T02:09:35.328191+00:00",
+      "estimate_incremental_bytes": 2147483648,
+      "before_bytes": 27067691008,
+      "ephemeral": false,
+      "child_pid": 5065
+    }
+  ],
+  "ownBytes": 536870912,
+  "marginBytes": 4294967296,
+  "originalPlan": {
+    "workspace": "/Users/m1/builds/otz-integration-library-catalog-lifetime-82e3b3e5",
+    "workspace_lock_key": "82371dbc42f05b1c7c963494.workspace.lock",
+    "project": "Maktabah / Otzaria",
+    "profile": "library-catalog-lifetime-baseline01-82e3b3e5",
+    "job_key": "1061f39acccde9e12bb5dbe3",
+    "package_key": "6f8b6de26578b64b25998c42",
+    "derived": "/Users/m1/caches/managed/derived/1061f39acccde9e12bb5dbe3",
+    "sources": "/Users/m1/caches/managed/sources/1061f39acccde9e12bb5dbe3",
+    "packages": "/Users/m1/caches/managed/packages/6f8b6de26578b64b25998c42"
+  },
+  "pinned": true
+}

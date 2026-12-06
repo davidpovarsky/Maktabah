@@ -1,0 +1,18 @@
+{
+  "status": "SOURCE_REVIEW_CLEAR",
+  "reviewer": "/root/reader_system",
+  "productSHA256": "b7ffeb85ebcb013c4e2a1bfebdc953a9de23cfd8092095ce330cf3dae43e2781",
+  "scope": "Read actual sole-method delta and lifetime callers; no independent test execution or provider/installer/UI/App acceptance",
+  "findings": [
+    "busy guard precedes statusGeneration and every local owner flag",
+    "Original MainActor and refreshStatus prevent refresh while local owner is active",
+    "Original SelectionObservation/profile/path captured before await; progress checks generation/source/active flag",
+    "Successful original repository.invalidate remains before current-UI guard",
+    "defer releases only the call that entered; retired UI clears only while that generation still owns it"
+  ],
+  "limitations": [
+    "rebuildIndex/installPrebuilt remain separate historical entrypoints; no new cross-entry interleaving acceptance",
+    "No rerun of 17 cases /183assertions"
+  ],
+  "recordedUTC": "2026-12-06T03:28:25.571347+00:00"
+}

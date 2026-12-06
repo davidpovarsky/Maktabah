@@ -1,0 +1,549 @@
+[
+  {
+    "argv": [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-swift-version",
+      "6",
+      "-strict-concurrency=complete",
+      "-warnings-as-errors",
+      "-parse-as-library",
+      "-module-cache-path",
+      "/Users/m1/builds/otz-integration-library-catalog-lifetime-82e3b3e5/module-cache",
+      "/Users/m1/builds/otz-integration-library-catalog-lifetime-82e3b3e5/candidate01/sources/LibraryBackendModels.swift",
+      "/Users/m1/builds/otz-integration-library-catalog-lifetime-82e3b3e5/candidate01/sources/LibraryCatalogLifetimeControls.swift",
+      "/Users/m1/builds/otz-integration-library-catalog-lifetime-82e3b3e5/candidate01/sources/OriginalLibraryCatalogLifetime.swift",
+      "-o",
+      "/Users/m1/builds/otz-integration-library-catalog-lifetime-82e3b3e5/candidate01/controls"
+    ],
+    "cachePath": "/Users/m1/builds/otz-integration-library-catalog-lifetime-82e3b3e5/module-cache",
+    "commandPath": "/Users/m1/builds/otz-integration-library-catalog-lifetime-82e3b3e5/candidate01/COMMAND.json",
+    "commandSHA256": "07e89c9559b4731ccabe678d2f1ea40fc80bfc7ac84952590fb63ac1bbb220f0",
+    "environmentOverride": {
+      "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer"
+    },
+    "restorationMode": "The original compiler command regenerates this cache from preserved original source/SDK. No replay is requested or executed.",
+    "retainedOutputPath": "/Users/m1/builds/otz-integration-library-catalog-lifetime-82e3b3e5/candidate01/controls"
+  },
+  {
+    "argv": [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-swift-version",
+      "6",
+      "-strict-concurrency=complete",
+      "-warnings-as-errors",
+      "-parse-as-library",
+      "-module-cache-path",
+      "/Users/m1/builds/otz-integration-library-generic-lifetime-82e3b3e5/module-cache",
+      "/Users/m1/builds/otz-integration-library-generic-lifetime-82e3b3e5/candidate01/sources/LibraryBackendModels.swift",
+      "/Users/m1/builds/otz-integration-library-generic-lifetime-82e3b3e5/candidate01/sources/LibraryGenericLifetimeControls.swift",
+      "/Users/m1/builds/otz-integration-library-generic-lifetime-82e3b3e5/candidate01/sources/OriginalLibraryGenericLifetime.swift",
+      "-o",
+      "/Users/m1/builds/otz-integration-library-generic-lifetime-82e3b3e5/candidate01/controls"
+    ],
+    "cachePath": "/Users/m1/builds/otz-integration-library-generic-lifetime-82e3b3e5/module-cache",
+    "commandPath": "/Users/m1/builds/otz-integration-library-generic-lifetime-82e3b3e5/candidate01/COMMAND.json",
+    "commandSHA256": "68e9bdc56cd95d9951e6d125f37c77c29d6397e1a5fed0bf0eb56bc4d9922154",
+    "environmentOverride": {
+      "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer"
+    },
+    "restorationMode": "The original compiler command regenerates this cache from preserved original source/SDK. No replay is requested or executed.",
+    "retainedOutputPath": "/Users/m1/builds/otz-integration-library-generic-lifetime-82e3b3e5/candidate01/controls"
+  },
+  {
+    "argv": [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-swift-version",
+      "6",
+      "-strict-concurrency=complete",
+      "-warnings-as-errors",
+      "-parse-as-library",
+      "-module-cache-path",
+      "/Users/m1/builds/otz-integration-offline-availability-lifetime-82e3b3e5/module-cache",
+      "/Users/m1/builds/otz-integration-offline-availability-lifetime-82e3b3e5/candidate01/sources/LibraryBackendModels.swift",
+      "/Users/m1/builds/otz-integration-offline-availability-lifetime-82e3b3e5/candidate01/sources/LibraryOfflineAvailabilityLifetimeControls.swift",
+      "/Users/m1/builds/otz-integration-offline-availability-lifetime-82e3b3e5/candidate01/sources/OfflineAvailabilityBoundaries.swift",
+      "/Users/m1/builds/otz-integration-offline-availability-lifetime-82e3b3e5/candidate01/sources/OriginalLibraryOfflineAvailabilityController.swift",
+      "-o",
+      "/Users/m1/builds/otz-integration-offline-availability-lifetime-82e3b3e5/candidate01/controls"
+    ],
+    "cachePath": "/Users/m1/builds/otz-integration-offline-availability-lifetime-82e3b3e5/module-cache",
+    "commandPath": "/Users/m1/builds/otz-integration-offline-availability-lifetime-82e3b3e5/candidate01/COMMAND.json",
+    "commandSHA256": "f1c1bfaaad0e66d3d4759557f4cde46b9f6c42cfc0a261dff2f6c91210d7836a",
+    "environmentOverride": {
+      "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer"
+    },
+    "restorationMode": "The original compiler command regenerates this cache from preserved original source/SDK. No replay is requested or executed.",
+    "retainedOutputPath": "/Users/m1/builds/otz-integration-offline-availability-lifetime-82e3b3e5/candidate01/controls"
+  },
+  {
+    "argv": [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-swift-version",
+      "6",
+      "-strict-concurrency=complete",
+      "-warnings-as-errors",
+      "-parse-as-library",
+      "-module-cache-path",
+      "/Users/m1/builds/otz-integration-search-book-scope-82e3b3e5/module-cache",
+      "/Users/m1/builds/otz-integration-search-book-scope-82e3b3e5/candidate01/sources/BooksData.swift",
+      "/Users/m1/builds/otz-integration-search-book-scope-82e3b3e5/candidate01/sources/GlobalSearchBookScopeControls.swift",
+      "/Users/m1/builds/otz-integration-search-book-scope-82e3b3e5/candidate01/sources/LegacyIdentityRegistry.swift",
+      "/Users/m1/builds/otz-integration-search-book-scope-82e3b3e5/candidate01/sources/LibraryBackendModels.swift",
+      "/Users/m1/builds/otz-integration-search-book-scope-82e3b3e5/candidate01/sources/LibraryBackendProtocols.swift",
+      "/Users/m1/builds/otz-integration-search-book-scope-82e3b3e5/candidate01/sources/OriginalSefariaRef.swift",
+      "/Users/m1/builds/otz-integration-search-book-scope-82e3b3e5/candidate01/sources/OtzariaSearchMode.swift",
+      "/Users/m1/builds/otz-integration-search-book-scope-82e3b3e5/candidate01/sources/OtzariaSearchModels.swift",
+      "/Users/m1/builds/otz-integration-search-book-scope-82e3b3e5/candidate01/sources/OtzariaSearchResultResolver.swift",
+      "/Users/m1/builds/otz-integration-search-book-scope-82e3b3e5/candidate01/sources/ReaderDestinationResolver.swift",
+      "/Users/m1/builds/otz-integration-search-book-scope-82e3b3e5/candidate01/sources/ScopeFixture.swift",
+      "/Users/m1/builds/otz-integration-search-book-scope-82e3b3e5/candidate01/sources/SearchMode.swift",
+      "/Users/m1/builds/otz-integration-search-book-scope-82e3b3e5/candidate01/sources/SearchResultItem.swift",
+      "/Users/m1/builds/otz-integration-search-book-scope-82e3b3e5/candidate01/sources/UnifiedSearchScope.swift",
+      "-o",
+      "/Users/m1/builds/otz-integration-search-book-scope-82e3b3e5/candidate01/controls"
+    ],
+    "cachePath": "/Users/m1/builds/otz-integration-search-book-scope-82e3b3e5/module-cache",
+    "commandPath": "/Users/m1/builds/otz-integration-search-book-scope-82e3b3e5/candidate01/COMMAND.json",
+    "commandSHA256": "ebafd2f8eeb96e83a43269735b6dd6c62a7fe67bc2ecb12016806ec69598617a",
+    "environmentOverride": {
+      "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer"
+    },
+    "restorationMode": "The original compiler command regenerates this cache from preserved original source/SDK. No replay is requested or executed.",
+    "retainedOutputPath": "/Users/m1/builds/otz-integration-search-book-scope-82e3b3e5/candidate01/controls"
+  },
+  {
+    "argv": [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-swift-version",
+      "6",
+      "-strict-concurrency=complete",
+      "-warnings-as-errors",
+      "-parse-as-library",
+      "-module-cache-path",
+      "/Users/m1/builds/otz-integration-search-start-lifetime-82e3b3e5/module-cache",
+      "/Users/m1/builds/otz-integration-search-start-lifetime-82e3b3e5/candidate01/sources/GlobalSearchStartLifetimeControls.swift",
+      "/Users/m1/builds/otz-integration-search-start-lifetime-82e3b3e5/candidate01/sources/LibraryBackendModels.swift",
+      "/Users/m1/builds/otz-integration-search-start-lifetime-82e3b3e5/candidate01/sources/LibraryBackendProtocols.swift",
+      "/Users/m1/builds/otz-integration-search-start-lifetime-82e3b3e5/candidate01/sources/OriginalSearchPageLedger.swift",
+      "/Users/m1/builds/otz-integration-search-start-lifetime-82e3b3e5/candidate01/sources/OriginalStartLifetime.swift",
+      "/Users/m1/builds/otz-integration-search-start-lifetime-82e3b3e5/candidate01/sources/OtzariaSearchMode.swift",
+      "/Users/m1/builds/otz-integration-search-start-lifetime-82e3b3e5/candidate01/sources/OtzariaSearchModels.swift",
+      "/Users/m1/builds/otz-integration-search-start-lifetime-82e3b3e5/candidate01/sources/SearchMode.swift",
+      "/Users/m1/builds/otz-integration-search-start-lifetime-82e3b3e5/candidate01/sources/UnifiedSearchScope.swift",
+      "-o",
+      "/Users/m1/builds/otz-integration-search-start-lifetime-82e3b3e5/candidate01/controls"
+    ],
+    "cachePath": "/Users/m1/builds/otz-integration-search-start-lifetime-82e3b3e5/module-cache",
+    "commandPath": "/Users/m1/builds/otz-integration-search-start-lifetime-82e3b3e5/candidate01/COMMAND.json",
+    "commandSHA256": "a2c5fe73212f7d2291886387f052e6591d3605a35fc95d12df41a9255ae94dc5",
+    "environmentOverride": {
+      "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer"
+    },
+    "restorationMode": "The original compiler command regenerates this cache from preserved original source/SDK. No replay is requested or executed.",
+    "retainedOutputPath": "/Users/m1/builds/otz-integration-search-start-lifetime-82e3b3e5/candidate01/controls"
+  },
+  {
+    "argv": [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-swift-version",
+      "6",
+      "-strict-concurrency=complete",
+      "-warnings-as-errors",
+      "-parse-as-library",
+      "-module-cache-path",
+      "/Users/m1/builds/otz-integration-search-cleanup-82e3b3e5/candidate/module-cache",
+      "/Users/m1/builds/otz-integration-search-cleanup-82e3b3e5/source/Tests/HQ/search/ArtifactCleanupFixtures.swift",
+      "/Users/m1/builds/otz-integration-search-cleanup-82e3b3e5/candidate/OriginalInstallerWithControls.swift",
+      "-o",
+      "/Users/m1/builds/otz-integration-search-cleanup-82e3b3e5/candidate/ArtifactCleanupControls"
+    ],
+    "cachePath": "/Users/m1/builds/otz-integration-search-cleanup-82e3b3e5/candidate/module-cache",
+    "commandPath": "/Users/m1/builds/otz-integration-search-cleanup-82e3b3e5/candidate/COMMANDS.json",
+    "commandSHA256": "8e4636b967de6406d9488bd2aedc81954811fb87230c99e307011b7a555c7757",
+    "environmentOverride": {
+      "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer"
+    },
+    "restorationMode": "The original compiler command regenerates this cache from preserved original source/SDK. No replay is requested or executed.",
+    "retainedOutputPath": "/Users/m1/builds/otz-integration-search-cleanup-82e3b3e5/candidate/ArtifactCleanupControls"
+  },
+  {
+    "argv": [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-swift-version",
+      "6",
+      "-strict-concurrency=complete",
+      "-warnings-as-errors",
+      "-parse-as-library",
+      "-module-cache-path",
+      "/Users/m1/builds/otz-integration-search-cleanup-82e3b3e5/baseline02/module-cache",
+      "/Users/m1/builds/otz-integration-search-cleanup-82e3b3e5/source/Tests/HQ/search/ArtifactCleanupFixtures.swift",
+      "/Users/m1/builds/otz-integration-search-cleanup-82e3b3e5/baseline02/OriginalInstallerWithControls.swift",
+      "-o",
+      "/Users/m1/builds/otz-integration-search-cleanup-82e3b3e5/baseline02/ArtifactCleanupControls"
+    ],
+    "cachePath": "/Users/m1/builds/otz-integration-search-cleanup-82e3b3e5/baseline02/module-cache",
+    "commandPath": "/Users/m1/builds/otz-integration-search-cleanup-82e3b3e5/baseline02/COMMANDS.json",
+    "commandSHA256": "0786f0823bdc02b5a98274cab4d9d0588eeb85b69e4242b45e7fff9cc1f48315",
+    "environmentOverride": {
+      "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer"
+    },
+    "restorationMode": "The original compiler command regenerates this cache from preserved original source/SDK. No replay is requested or executed.",
+    "retainedOutputPath": "/Users/m1/builds/otz-integration-search-cleanup-82e3b3e5/baseline02/ArtifactCleanupControls"
+  },
+  {
+    "argv": [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-swift-version",
+      "6",
+      "-strict-concurrency=complete",
+      "-warnings-as-errors",
+      "-parse-as-library",
+      "-module-cache-path",
+      "/Users/m1/builds/otz-integration-search-cleanup-82e3b3e5/baseline/module-cache",
+      "/Users/m1/builds/otz-integration-search-cleanup-82e3b3e5/source/Tests/HQ/search/ArtifactCleanupFixtures.swift",
+      "/Users/m1/builds/otz-integration-search-cleanup-82e3b3e5/baseline/OriginalInstallerWithControls.swift",
+      "-o",
+      "/Users/m1/builds/otz-integration-search-cleanup-82e3b3e5/baseline/ArtifactCleanupControls"
+    ],
+    "cachePath": "/Users/m1/builds/otz-integration-search-cleanup-82e3b3e5/baseline/module-cache",
+    "commandPath": "/Users/m1/builds/otz-integration-search-cleanup-82e3b3e5/baseline/COMMANDS.json",
+    "commandSHA256": "50b91d66eda3700e903dcc7faf31ecf05f5c1667a6a292c80a45034d397e7b3a",
+    "environmentOverride": {
+      "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer"
+    },
+    "restorationMode": "The original compiler command regenerates this cache from preserved original source/SDK. No replay is requested or executed.",
+    "retainedOutputPath": "/Users/m1/builds/otz-integration-search-cleanup-82e3b3e5/baseline/ArtifactCleanupControls"
+  },
+  {
+    "argv": [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-swift-version",
+      "6",
+      "-strict-concurrency=complete",
+      "-warnings-as-errors",
+      "-module-cache-path",
+      "/Users/m1/builds/otz-integration-library-recovery-owner-82e3b3e5/candidate/module-cache",
+      "/Users/m1/builds/otz-integration-library-recovery-owner-82e3b3e5/source-remote/Source/Otzaria/Bootstrap/OtzariaBootstrapAdapter.swift",
+      "/Users/m1/builds/otz-integration-library-recovery-owner-82e3b3e5/source-remote/Tests/HQ/updates/BootstrapRestoreOwnershipFixtures.swift",
+      "/Users/m1/builds/otz-integration-library-recovery-owner-82e3b3e5/source-remote/Tests/HQ/updates/BootstrapRestoreOwnershipControls.swift",
+      "-o",
+      "/Users/m1/builds/otz-integration-library-recovery-owner-82e3b3e5/candidate/BootstrapRestoreOwnershipControls"
+    ],
+    "cachePath": "/Users/m1/builds/otz-integration-library-recovery-owner-82e3b3e5/candidate/module-cache",
+    "commandPath": "/Users/m1/builds/otz-integration-library-recovery-owner-82e3b3e5/candidate/COMMANDS.json",
+    "commandSHA256": "f4e6859caa9fb24ec0a7475dc07401ccc656295faf857a606b0f0f49328eeccf",
+    "environmentOverride": {
+      "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer"
+    },
+    "restorationMode": "The original compiler command regenerates this cache from preserved original source/SDK. No replay is requested or executed.",
+    "retainedOutputPath": "/Users/m1/builds/otz-integration-library-recovery-owner-82e3b3e5/candidate/BootstrapRestoreOwnershipControls"
+  },
+  {
+    "argv": [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-swift-version",
+      "6",
+      "-strict-concurrency=complete",
+      "-warnings-as-errors",
+      "-module-cache-path",
+      "/Users/m1/builds/otz-integration-library-recovery-owner-82e3b3e5/baseline/module-cache",
+      "/Users/m1/builds/otz-integration-library-recovery-owner-82e3b3e5/source-remote/Source/Otzaria/Bootstrap/OtzariaBootstrapAdapter.swift",
+      "/Users/m1/builds/otz-integration-library-recovery-owner-82e3b3e5/source-remote/Tests/HQ/updates/BootstrapRestoreOwnershipFixtures.swift",
+      "/Users/m1/builds/otz-integration-library-recovery-owner-82e3b3e5/source-remote/Tests/HQ/updates/BootstrapRestoreOwnershipControls.swift",
+      "-o",
+      "/Users/m1/builds/otz-integration-library-recovery-owner-82e3b3e5/baseline/BootstrapRestoreOwnershipControls"
+    ],
+    "cachePath": "/Users/m1/builds/otz-integration-library-recovery-owner-82e3b3e5/baseline/module-cache",
+    "commandPath": "/Users/m1/builds/otz-integration-library-recovery-owner-82e3b3e5/baseline/COMMANDS.json",
+    "commandSHA256": "921778d485b85561bbf40d5339bd070cdce47f643dabcac4d46e3a6ecd88900c",
+    "environmentOverride": {
+      "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer"
+    },
+    "restorationMode": "The original compiler command regenerates this cache from preserved original source/SDK. No replay is requested or executed.",
+    "retainedOutputPath": "/Users/m1/builds/otz-integration-library-recovery-owner-82e3b3e5/baseline/BootstrapRestoreOwnershipControls"
+  },
+  {
+    "argv": [
+      "xcrun",
+      "swiftc",
+      "-swift-version",
+      "6",
+      "-strict-concurrency=complete",
+      "-warnings-as-errors",
+      "-parse-as-library",
+      "-module-cache-path",
+      "/Users/m1/builds/otz-integration-bootstrap-profile-counts-82e3b3e5/candidate/module-cache",
+      "/Users/m1/builds/otz-integration-bootstrap-profile-counts-82e3b3e5/candidate/OriginalZayitSearchModels.swift",
+      "/Users/m1/builds/otz-integration-bootstrap-profile-counts-82e3b3e5/candidate/OriginalArtifactManifest.swift",
+      "/Users/m1/builds/otz-integration-bootstrap-profile-counts-82e3b3e5/candidate/OriginalBootstrapMethods.swift",
+      "/Users/m1/builds/otz-integration-bootstrap-profile-counts-82e3b3e5/candidate/FixtureBoundaries.swift",
+      "/Users/m1/builds/otz-integration-bootstrap-profile-counts-82e3b3e5/candidate/ProfileCountCases.swift",
+      "-o",
+      "/Users/m1/builds/otz-integration-bootstrap-profile-counts-82e3b3e5/candidate/bootstrap-profile-counts"
+    ],
+    "cachePath": "/Users/m1/builds/otz-integration-bootstrap-profile-counts-82e3b3e5/candidate/module-cache",
+    "commandPath": "/Users/m1/builds/otz-integration-bootstrap-profile-counts-82e3b3e5/candidate/COMMANDS.json",
+    "commandSHA256": "2b4f56ec590dad1aacfb83634fbff7aa240234b26fde05b45141a097e990a9f7",
+    "environmentOverride": {
+      "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer"
+    },
+    "restorationMode": "The original compiler command regenerates this cache from preserved original source/SDK. No replay is requested or executed.",
+    "retainedOutputPath": "/Users/m1/builds/otz-integration-bootstrap-profile-counts-82e3b3e5/candidate/bootstrap-profile-counts"
+  },
+  {
+    "argv": [
+      "xcrun",
+      "swiftc",
+      "-swift-version",
+      "6",
+      "-strict-concurrency=complete",
+      "-warnings-as-errors",
+      "-parse-as-library",
+      "-module-cache-path",
+      "/Users/m1/builds/otz-integration-bootstrap-profile-counts-82e3b3e5/baseline/module-cache",
+      "/Users/m1/builds/otz-integration-bootstrap-profile-counts-82e3b3e5/baseline/OriginalZayitSearchModels.swift",
+      "/Users/m1/builds/otz-integration-bootstrap-profile-counts-82e3b3e5/baseline/OriginalArtifactManifest.swift",
+      "/Users/m1/builds/otz-integration-bootstrap-profile-counts-82e3b3e5/baseline/OriginalBootstrapMethods.swift",
+      "/Users/m1/builds/otz-integration-bootstrap-profile-counts-82e3b3e5/baseline/FixtureBoundaries.swift",
+      "/Users/m1/builds/otz-integration-bootstrap-profile-counts-82e3b3e5/baseline/ProfileCountCases.swift",
+      "-o",
+      "/Users/m1/builds/otz-integration-bootstrap-profile-counts-82e3b3e5/baseline/bootstrap-profile-counts"
+    ],
+    "cachePath": "/Users/m1/builds/otz-integration-bootstrap-profile-counts-82e3b3e5/baseline/module-cache",
+    "commandPath": "/Users/m1/builds/otz-integration-bootstrap-profile-counts-82e3b3e5/baseline/COMMANDS.json",
+    "commandSHA256": "f2d1649f5b8cd694f57ddf36b3d8ec3b3fd4006d60ebacfc9a39310a180553b3",
+    "environmentOverride": {
+      "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer"
+    },
+    "restorationMode": "The original compiler command regenerates this cache from preserved original source/SDK. No replay is requested or executed.",
+    "retainedOutputPath": "/Users/m1/builds/otz-integration-bootstrap-profile-counts-82e3b3e5/baseline/bootstrap-profile-counts"
+  },
+  {
+    "argv": [
+      "xcrun",
+      "swiftc",
+      "-swift-version",
+      "6",
+      "-strict-concurrency=complete",
+      "-warnings-as-errors",
+      "-parse-as-library",
+      "-module-cache-path",
+      "/Users/m1/builds/otz-integration-bootstrap-profile-counts-82e3b3e5/baseline-foundation/module-cache",
+      "/Users/m1/builds/otz-integration-bootstrap-profile-counts-82e3b3e5/baseline-foundation/OriginalZayitSearchModels.swift",
+      "/Users/m1/builds/otz-integration-bootstrap-profile-counts-82e3b3e5/baseline-foundation/OriginalArtifactManifest.swift",
+      "/Users/m1/builds/otz-integration-bootstrap-profile-counts-82e3b3e5/baseline-foundation/OriginalBootstrapMethods.swift",
+      "/Users/m1/builds/otz-integration-bootstrap-profile-counts-82e3b3e5/baseline-foundation/FixtureBoundaries.swift",
+      "/Users/m1/builds/otz-integration-bootstrap-profile-counts-82e3b3e5/baseline-foundation/ProfileCountCases.swift",
+      "-o",
+      "/Users/m1/builds/otz-integration-bootstrap-profile-counts-82e3b3e5/baseline-foundation/bootstrap-profile-counts"
+    ],
+    "cachePath": "/Users/m1/builds/otz-integration-bootstrap-profile-counts-82e3b3e5/baseline-foundation/module-cache",
+    "commandPath": "/Users/m1/builds/otz-integration-bootstrap-profile-counts-82e3b3e5/baseline-foundation/COMMANDS.json",
+    "commandSHA256": "c4f24a0cc039c36a5d868581102e5aecbbbb4bf923046e8e6e7b5c779b6991a4",
+    "environmentOverride": {
+      "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer"
+    },
+    "restorationMode": "The original compiler command regenerates this cache from preserved original source/SDK. No replay is requested or executed.",
+    "retainedOutputPath": "/Users/m1/builds/otz-integration-bootstrap-profile-counts-82e3b3e5/baseline-foundation/bootstrap-profile-counts"
+  },
+  {
+    "argv": [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-swift-version",
+      "6",
+      "-strict-concurrency=complete",
+      "-warnings-as-errors",
+      "-parse-as-library",
+      "-module-cache-path",
+      "/Users/m1/builds/otz-integration-zayit-cancel-82e3b3e5/candidate01/module-cache",
+      "/Users/m1/builds/otz-integration-zayit-cancel-82e3b3e5/source/Tests/HQ/search/ZayitRefreshFixtures.swift",
+      "/Users/m1/builds/otz-integration-zayit-cancel-82e3b3e5/candidate01/OriginalZayitController.swift",
+      "/Users/m1/builds/otz-integration-zayit-cancel-82e3b3e5/source/Tests/HQ/search/ZayitRefreshControls.swift",
+      "-o",
+      "/Users/m1/builds/otz-integration-zayit-cancel-82e3b3e5/candidate01/ZayitRefreshControls"
+    ],
+    "cachePath": "/Users/m1/builds/otz-integration-zayit-cancel-82e3b3e5/candidate01/module-cache",
+    "commandPath": "/Users/m1/builds/otz-integration-zayit-cancel-82e3b3e5/candidate01/COMMANDS.json",
+    "commandSHA256": "18259ef2c01419c351555e6f02e84f3ede314cb71ab1c1684811fda709fbccb9",
+    "environmentOverride": {
+      "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer"
+    },
+    "restorationMode": "The original compiler command regenerates this cache from preserved original source/SDK. No replay is requested or executed.",
+    "retainedOutputPath": "/Users/m1/builds/otz-integration-zayit-cancel-82e3b3e5/candidate01/ZayitRefreshControls"
+  },
+  {
+    "argv": [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-swift-version",
+      "6",
+      "-strict-concurrency=complete",
+      "-warnings-as-errors",
+      "-parse-as-library",
+      "-module-cache-path",
+      "/Users/m1/builds/otz-integration-zayit-cancel-82e3b3e5/baseline01/module-cache",
+      "/Users/m1/builds/otz-integration-zayit-cancel-82e3b3e5/source/Tests/HQ/search/ZayitRefreshFixtures.swift",
+      "/Users/m1/builds/otz-integration-zayit-cancel-82e3b3e5/baseline01/OriginalZayitController.swift",
+      "/Users/m1/builds/otz-integration-zayit-cancel-82e3b3e5/source/Tests/HQ/search/ZayitRefreshControls.swift",
+      "-o",
+      "/Users/m1/builds/otz-integration-zayit-cancel-82e3b3e5/baseline01/ZayitRefreshControls"
+    ],
+    "cachePath": "/Users/m1/builds/otz-integration-zayit-cancel-82e3b3e5/baseline01/module-cache",
+    "commandPath": "/Users/m1/builds/otz-integration-zayit-cancel-82e3b3e5/baseline01/COMMANDS.json",
+    "commandSHA256": "19471a49a41fc34db3c7b9e11918f47fb29e16ca21beeb6191a2c54d406f45b0",
+    "environmentOverride": {
+      "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer"
+    },
+    "restorationMode": "The original compiler command regenerates this cache from preserved original source/SDK. No replay is requested or executed.",
+    "retainedOutputPath": "/Users/m1/builds/otz-integration-zayit-cancel-82e3b3e5/baseline01/ZayitRefreshControls"
+  },
+  {
+    "argv": [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-swift-version",
+      "6",
+      "-strict-concurrency=complete",
+      "-warnings-as-errors",
+      "-parse-as-library",
+      "-module-cache-path",
+      "/Users/m1/builds/otz-integration-zayit-mutation-82e3b3e5/candidate01/module-cache",
+      "/Users/m1/builds/otz-integration-zayit-mutation-82e3b3e5/candidate01/ExplicitInstallBoundaries.swift",
+      "/Users/m1/builds/otz-integration-zayit-mutation-82e3b3e5/candidate01/OriginalZayitController.swift",
+      "/Users/m1/builds/otz-integration-zayit-mutation-82e3b3e5/source/Tests/HQ/search/ZayitInstallPublicationControls.swift",
+      "-o",
+      "/Users/m1/builds/otz-integration-zayit-mutation-82e3b3e5/candidate01/ZayitInstallPublicationControls"
+    ],
+    "cachePath": "/Users/m1/builds/otz-integration-zayit-mutation-82e3b3e5/candidate01/module-cache",
+    "commandPath": "/Users/m1/builds/otz-integration-zayit-mutation-82e3b3e5/candidate01/COMMANDS.json",
+    "commandSHA256": "b84511af52342bcad1898044cc345b1b5270e8be0c37ae619da831dfa626968d",
+    "environmentOverride": {
+      "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer"
+    },
+    "restorationMode": "The original compiler command regenerates this cache from preserved original source/SDK. No replay is requested or executed.",
+    "retainedOutputPath": "/Users/m1/builds/otz-integration-zayit-mutation-82e3b3e5/candidate01/ZayitInstallPublicationControls"
+  },
+  {
+    "argv": [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-swift-version",
+      "6",
+      "-strict-concurrency=complete",
+      "-warnings-as-errors",
+      "-parse-as-library",
+      "-module-cache-path",
+      "/Users/m1/builds/otz-integration-zayit-mutation-82e3b3e5/baseline01/module-cache",
+      "/Users/m1/builds/otz-integration-zayit-mutation-82e3b3e5/baseline01/ExplicitInstallBoundaries.swift",
+      "/Users/m1/builds/otz-integration-zayit-mutation-82e3b3e5/baseline01/OriginalZayitController.swift",
+      "/Users/m1/builds/otz-integration-zayit-mutation-82e3b3e5/source/Tests/HQ/search/ZayitInstallPublicationControls.swift",
+      "-o",
+      "/Users/m1/builds/otz-integration-zayit-mutation-82e3b3e5/baseline01/ZayitInstallPublicationControls"
+    ],
+    "cachePath": "/Users/m1/builds/otz-integration-zayit-mutation-82e3b3e5/baseline01/module-cache",
+    "commandPath": "/Users/m1/builds/otz-integration-zayit-mutation-82e3b3e5/baseline01/COMMANDS.json",
+    "commandSHA256": "8a2497e730ebae4bc297d514b3fe09e0a1408b25dcc69ef164ef3d108005b40d",
+    "environmentOverride": {
+      "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer"
+    },
+    "restorationMode": "The original compiler command regenerates this cache from preserved original source/SDK. No replay is requested or executed.",
+    "retainedOutputPath": "/Users/m1/builds/otz-integration-zayit-mutation-82e3b3e5/baseline01/ZayitInstallPublicationControls"
+  },
+  {
+    "argv": [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-swift-version",
+      "6",
+      "-strict-concurrency=complete",
+      "-warnings-as-errors",
+      "-parse-as-library",
+      "-module-cache-path",
+      "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/candidate01/module-cache",
+      "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/source/Tests/HQ/search/ZayitRefreshFixtures.swift",
+      "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/candidate01/OriginalZayitController.swift",
+      "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/source/Tests/HQ/search/ZayitRefreshControls.swift",
+      "-o",
+      "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/candidate01/ZayitRefreshControls"
+    ],
+    "cachePath": "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/candidate01/module-cache",
+    "commandPath": "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/candidate01/COMMANDS.json",
+    "commandSHA256": "09f3d1a98aad426f5fa0ca44044210f4f1ff967fa7bdd14319182fb03a26bcb3",
+    "environmentOverride": {
+      "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer"
+    },
+    "restorationMode": "The original compiler command regenerates this cache from preserved original source/SDK. No replay is requested or executed.",
+    "retainedOutputPath": "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/candidate01/ZayitRefreshControls"
+  },
+  {
+    "argv": [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-swift-version",
+      "6",
+      "-strict-concurrency=complete",
+      "-warnings-as-errors",
+      "-parse-as-library",
+      "-module-cache-path",
+      "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/baseline02/module-cache",
+      "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/source/Tests/HQ/search/ZayitRefreshFixtures.swift",
+      "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/baseline02/OriginalZayitController.swift",
+      "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/source/Tests/HQ/search/ZayitRefreshControls.swift",
+      "-o",
+      "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/baseline02/ZayitRefreshControls"
+    ],
+    "cachePath": "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/baseline02/module-cache",
+    "commandPath": "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/baseline02/COMMANDS.json",
+    "commandSHA256": "1902519fe6cbb339ef1bd44561e165e4b9f77dde6c08c5a52ceace90750b597c",
+    "environmentOverride": {
+      "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer"
+    },
+    "restorationMode": "The original compiler command regenerates this cache from preserved original source/SDK. No replay is requested or executed.",
+    "retainedOutputPath": "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/baseline02/ZayitRefreshControls"
+  },
+  {
+    "argv": [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-swift-version",
+      "6",
+      "-strict-concurrency=complete",
+      "-warnings-as-errors",
+      "-parse-as-library",
+      "-module-cache-path",
+      "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/baseline03/module-cache",
+      "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/source/Tests/HQ/search/ZayitRefreshFixtures.swift",
+      "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/baseline03/OriginalZayitController.swift",
+      "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/source/Tests/HQ/search/ZayitRefreshControls.swift",
+      "-o",
+      "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/baseline03/ZayitRefreshControls"
+    ],
+    "cachePath": "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/baseline03/module-cache",
+    "commandPath": "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/baseline03/COMMANDS.json",
+    "commandSHA256": "f33fc17d1374b325578e0c9829c91cc25c76bf910ff4d35881f699f093276316",
+    "environmentOverride": {
+      "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer"
+    },
+    "restorationMode": "The original compiler command regenerates this cache from preserved original source/SDK. No replay is requested or executed.",
+    "retainedOutputPath": "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/baseline03/ZayitRefreshControls"
+  },
+  {
+    "argv": [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-swift-version",
+      "6",
+      "-strict-concurrency=complete",
+      "-warnings-as-errors",
+      "-parse-as-library",
+      "-module-cache-path",
+      "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/baseline01/module-cache",
+      "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/source/Tests/HQ/search/ZayitRefreshFixtures.swift",
+      "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/baseline01/OriginalZayitController.swift",
+      "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/source/Tests/HQ/search/ZayitRefreshControls.swift",
+      "-o",
+      "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/baseline01/ZayitRefreshControls"
+    ],
+    "cachePath": "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/baseline01/module-cache",
+    "commandPath": "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/baseline01/COMMANDS.json",
+    "commandSHA256": "18e5e2c13116d429f166cdf153c1d9112ee60da96ceced55f38f3a70aa65f999",
+    "environmentOverride": {
+      "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer"
+    },
+    "restorationMode": "The original compiler command regenerates this cache from preserved original source/SDK. No replay is requested or executed.",
+    "retainedOutputPath": "/Users/m1/builds/otz-integration-zayit-refresh-82e3b3e5/baseline01/ZayitRefreshControls"
+  }
+]

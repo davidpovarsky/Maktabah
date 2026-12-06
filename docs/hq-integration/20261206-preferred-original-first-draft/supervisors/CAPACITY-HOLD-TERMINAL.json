@@ -1,0 +1,24 @@
+{
+  "created_at": 1796526540.5851166,
+  "duration_s": 0.53,
+  "error": null,
+  "exit_code": 1,
+  "finished_at": "2026-12-06T03:09:01.165981+00:00",
+  "host": "host_a7a5c99a2800101b",
+  "id": "job_d05c03a1a7d5",
+  "notified": {
+    "resend": null,
+    "telegram": null
+  },
+  "notify_spec": {},
+  "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_66752685577f4ed2ab293f124327cff8/reader_preferred_first_draft_candidate01.py\", line 13, in <module>\n    assert free>=required,('insufficient original storage',free,required)\nAssertionError: ('insufficient original storage', 7619756032, 8187281408)",
+  "output_truncated": false,
+  "read": false,
+  "severity": "warning",
+  "source": "script_run@host_a7a5c99a2800101b",
+  "started_at": "2026-12-06T03:09:00.639787+00:00",
+  "status": "failed",
+  "timeout_s": 600,
+  "tool": "script_run",
+  "type": "job_result"
+}

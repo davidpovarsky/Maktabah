@@ -36,6 +36,7 @@ final class LibraryOfflineAvailabilityController {
     private(set) var backendID: BackendID?
     private(set) var installedWorkKeys: Set<String> = []
     private var refreshTask: Task<Void, Never>?
+    private var refreshGeneration: UInt64 = 0
     nonisolated private let snapshot = Snapshot()
 
     private init() {}
@@ -49,13 +50,17 @@ final class LibraryOfflineAvailabilityController {
     }
 
     func refresh() async {
+        refreshGeneration &+= 1
+        let generation = refreshGeneration
         refreshTask?.cancel()
         refreshTask = nil
-        await performRefresh()
+        await performRefresh(generation: generation)
     }
 
-    private func performRefresh() async {
+    private func performRefresh(generation: UInt64) async {
+        guard !Task.isCancelled, refreshGeneration == generation else { return }
         let expectedBackend = BackendCoordinator.shared.activeBackendID
+        let expectedBackendGeneration = BackendCoordinator.shared.generation
         guard let provider = BackendCoordinator.shared.offlineWorkProvider() else {
             backendID = expectedBackend
             installedWorkKeys = []
@@ -64,7 +69,9 @@ final class LibraryOfflineAvailabilityController {
             return
         }
         let keys = await provider.installedWorkKeys()
-        guard !Task.isCancelled, expectedBackend == BackendCoordinator.shared.activeBackendID else { return }
+        guard !Task.isCancelled, refreshGeneration == generation,
+              expectedBackend == BackendCoordinator.shared.activeBackendID,
+              expectedBackendGeneration == BackendCoordinator.shared.generation else { return }
         backendID = expectedBackend
         installedWorkKeys = keys
         snapshot.update(backendID: expectedBackend, installedWorkKeys: keys, supportsWorkOfflineManagement: true)
@@ -72,10 +79,14 @@ final class LibraryOfflineAvailabilityController {
     }
 
     func scheduleRefresh() {
+        refreshGeneration &+= 1
+        let generation = refreshGeneration
         refreshTask?.cancel()
         refreshTask = Task { [weak self] in
-            await self?.performRefresh()
-            self?.refreshTask = nil
+            await self?.performRefresh(generation: generation)
+            if self?.refreshGeneration == generation {
+                self?.refreshTask = nil
+            }
         }
     }
 

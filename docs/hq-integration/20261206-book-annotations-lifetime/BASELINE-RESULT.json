@@ -1,0 +1,356 @@
+{
+  "source_head": "b87628ddbfacf89e2efa38df3621a5105b460e39",
+  "source_ref": "b87628ddbfacf89e2efa38df3621a5105b460e39",
+  "product_path": "Source/Features/Reader/ViewModel/BookAnnotationsViewModel.swift",
+  "product_sha256": "9e6028ee52ece87263b84b6ab86b5adcea7e6d1642573ca5f6b118ba94a1bd9b",
+  "original_inputs": [
+    {
+      "path": "Source/Features/Reader/ViewModel/BookAnnotationsViewModel.swift",
+      "bytes": 2762,
+      "sha256": "9e6028ee52ece87263b84b6ab86b5adcea7e6d1642573ca5f6b118ba94a1bd9b"
+    },
+    {
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorModels.swift",
+      "bytes": 9791,
+      "sha256": "a23f2cacc1607ee8ffb7e76e6eab547536b3bd834d1bbbd4d4c7de871028a521"
+    },
+    {
+      "path": "Source/Features/Annotations/Database/AnnotationRepository.swift",
+      "bytes": 48666,
+      "sha256": "b742fb2ed7efae06fdc62c4e2a75ad7a0cca89f1c1f412bc369ec6f9b64a1d54"
+    }
+  ],
+  "fixture_sha256": "60c6bd4a48a51b994dd5adb57bf03233d83cb99768ac987fb87485d2806cab8d",
+  "driver_sha256": "89215873bc0a57da6a2dfc00241eee02776455e1d56f14e0c1055a770169a712",
+  "original_fragments": {
+    "captureLocalEditorConnection": "89d6ece3414542e5f55cb7a4dd2e00286bb05a9d94a61ac7ba30c0b53155c096",
+    "AnnotationLocalEditorLifetime": "cb9eaf0301e8cc5e08d499351a5da317d1d4db21dd0e94af401b151ea43c44a0",
+    "AnnotationLocalEditorConnection": "675144aab71403fc5f2c701acc6b93f1e7fbbadbc24ba583de4445e4d657f6d9"
+  },
+  "controlled_boundaries": "Annotation data, Store/tree reads, and SQLite installation; complete original list class, lifetime and capture method compiled verbatim.",
+  "claims": {
+    "sqlite": false,
+    "editor_sdk": false,
+    "app_ui": false
+  },
+  "started": "2026-12-06T03:41:07.315801+00:00",
+  "compile_exit": 0,
+  "cases": [
+    {
+      "assertions": 6,
+      "case": "current-store",
+      "failures": [],
+      "fixture_error": "",
+      "status": "PASS",
+      "store_reads": 1,
+      "tree_reads": 0,
+      "exit_code": 0
+    },
+    {
+      "assertions": 4,
+      "case": "current-empty",
+      "failures": [],
+      "fixture_error": "",
+      "status": "PASS",
+      "store_reads": 1,
+      "tree_reads": 0,
+      "exit_code": 0
+    },
+    {
+      "assertions": 4,
+      "case": "tree-route",
+      "failures": [],
+      "fixture_error": "",
+      "status": "PASS",
+      "store_reads": 0,
+      "tree_reads": 1,
+      "exit_code": 0
+    },
+    {
+      "assertions": 4,
+      "case": "tree-miss-fallback",
+      "failures": [],
+      "fixture_error": "",
+      "status": "PASS",
+      "store_reads": 1,
+      "tree_reads": 1,
+      "exit_code": 0
+    },
+    {
+      "assertions": 6,
+      "case": "reverse-same",
+      "failures": [
+        "older completion cannot replace newest result",
+        "older completion cannot replace filtered projection"
+      ],
+      "fixture_error": "",
+      "status": "FAIL",
+      "store_reads": 2,
+      "tree_reads": 0,
+      "exit_code": 1
+    },
+    {
+      "assertions": 6,
+      "case": "reverse-empty-new",
+      "failures": [
+        "older completion cannot replace newest result",
+        "older completion cannot replace filtered projection"
+      ],
+      "fixture_error": "",
+      "status": "FAIL",
+      "store_reads": 2,
+      "tree_reads": 0,
+      "exit_code": 1
+    },
+    {
+      "assertions": 6,
+      "case": "reverse-empty-old",
+      "failures": [
+        "older completion cannot replace newest result",
+        "older completion cannot replace filtered projection"
+      ],
+      "fixture_error": "",
+      "status": "FAIL",
+      "store_reads": 2,
+      "tree_reads": 0,
+      "exit_code": 1
+    },
+    {
+      "assertions": 6,
+      "case": "reverse-tree",
+      "failures": [
+        "older completion cannot replace newest result",
+        "older completion cannot replace filtered projection"
+      ],
+      "fixture_error": "",
+      "status": "FAIL",
+      "store_reads": 0,
+      "tree_reads": 2,
+      "exit_code": 1
+    },
+    {
+      "assertions": 6,
+      "case": "reverse-different",
+      "failures": [
+        "older completion cannot replace newest result",
+        "older completion cannot replace filtered projection"
+      ],
+      "fixture_error": "",
+      "status": "FAIL",
+      "store_reads": 2,
+      "tree_reads": 0,
+      "exit_code": 1
+    },
+    {
+      "assertions": 5,
+      "case": "cancel-before-entry",
+      "failures": [
+        "cancelled request does not fetch",
+        "cancelled request does not claim book",
+        "cancelled request does not publish"
+      ],
+      "fixture_error": "",
+      "status": "FAIL",
+      "store_reads": 1,
+      "tree_reads": 0,
+      "exit_code": 1
+    },
+    {
+      "assertions": 4,
+      "case": "cancel-during",
+      "failures": [
+        "cancelled completion is not accepted",
+        "cancelled rows suppressed"
+      ],
+      "fixture_error": "",
+      "status": "FAIL",
+      "store_reads": 1,
+      "tree_reads": 0,
+      "exit_code": 1
+    },
+    {
+      "assertions": 3,
+      "case": "cancel-current-refresh-preserves",
+      "failures": [
+        "accepted rows survive cancelled same-book refresh"
+      ],
+      "fixture_error": "",
+      "status": "FAIL",
+      "store_reads": 1,
+      "tree_reads": 0,
+      "exit_code": 1
+    },
+    {
+      "assertions": 3,
+      "case": "cancelled-new-does-not-revive-old",
+      "failures": [
+        "cancelled newest read does not reinstate superseded rows"
+      ],
+      "fixture_error": "",
+      "status": "FAIL",
+      "store_reads": 2,
+      "tree_reads": 0,
+      "exit_code": 1
+    },
+    {
+      "assertions": 4,
+      "case": "cancelled-entry-does-not-retire-live",
+      "failures": [
+        "unentered cancellation leaves live owner intact",
+        "cancelled second request did not fetch"
+      ],
+      "fixture_error": "",
+      "status": "FAIL",
+      "store_reads": 2,
+      "tree_reads": 0,
+      "exit_code": 1
+    },
+    {
+      "assertions": 4,
+      "case": "book-change",
+      "failures": [
+        "retired book request cannot publish"
+      ],
+      "fixture_error": "",
+      "status": "FAIL",
+      "store_reads": 1,
+      "tree_reads": 0,
+      "exit_code": 1
+    },
+    {
+      "assertions": 4,
+      "case": "book-aba",
+      "failures": [
+        "retired book request cannot publish"
+      ],
+      "fixture_error": "",
+      "status": "FAIL",
+      "store_reads": 1,
+      "tree_reads": 0,
+      "exit_code": 1
+    },
+    {
+      "assertions": 4,
+      "case": "book-change-clears-old",
+      "failures": [
+        "new book does not display previous book rows",
+        "new book has no old load/scroll claim"
+      ],
+      "fixture_error": "",
+      "status": "FAIL",
+      "store_reads": 1,
+      "tree_reads": 0,
+      "exit_code": 1
+    },
+    {
+      "assertions": 3,
+      "case": "same-book-assignment-preserves",
+      "failures": [],
+      "fixture_error": "",
+      "status": "PASS",
+      "store_reads": 1,
+      "tree_reads": 0,
+      "exit_code": 0
+    },
+    {
+      "assertions": 3,
+      "case": "owner-replaced",
+      "failures": [
+        "old original connection lifetime cannot publish"
+      ],
+      "fixture_error": "",
+      "status": "FAIL",
+      "store_reads": 1,
+      "tree_reads": 0,
+      "exit_code": 1
+    },
+    {
+      "assertions": 3,
+      "case": "owner-retired",
+      "failures": [
+        "old original connection lifetime cannot publish"
+      ],
+      "fixture_error": "",
+      "status": "FAIL",
+      "store_reads": 1,
+      "tree_reads": 0,
+      "exit_code": 1
+    },
+    {
+      "assertions": 3,
+      "case": "owner-disconnected",
+      "failures": [
+        "old original connection lifetime cannot publish"
+      ],
+      "fixture_error": "",
+      "status": "FAIL",
+      "store_reads": 1,
+      "tree_reads": 0,
+      "exit_code": 1
+    },
+    {
+      "assertions": 3,
+      "case": "owner-same-path-reopened",
+      "failures": [
+        "old original connection lifetime cannot publish"
+      ],
+      "fixture_error": "",
+      "status": "FAIL",
+      "store_reads": 1,
+      "tree_reads": 0,
+      "exit_code": 1
+    },
+    {
+      "assertions": 4,
+      "case": "disconnected-cached-tree",
+      "failures": [
+        "cached tree is not current disconnected-store ownership",
+        "no read admitted without original connection"
+      ],
+      "fixture_error": "",
+      "status": "FAIL",
+      "store_reads": 0,
+      "tree_reads": 1,
+      "exit_code": 1
+    },
+    {
+      "assertions": 3,
+      "case": "owner-new-current",
+      "failures": [],
+      "fixture_error": "",
+      "status": "PASS",
+      "store_reads": 1,
+      "tree_reads": 0,
+      "exit_code": 0
+    },
+    {
+      "assertions": 5,
+      "case": "filter-current-query",
+      "failures": [],
+      "fixture_error": "",
+      "status": "PASS",
+      "store_reads": 1,
+      "tree_reads": 0,
+      "exit_code": 0
+    },
+    {
+      "assertions": 4,
+      "case": "event-reload",
+      "failures": [],
+      "fixture_error": "",
+      "status": "PASS",
+      "store_reads": 1,
+      "tree_reads": 0,
+      "exit_code": 0
+    }
+  ],
+  "binary_sha256": "143839ab400c7ae96f18345943c757dd1a47df50334a340b96f9bbd59b060f51",
+  "passed": 8,
+  "fixture_errors": 0,
+  "assertions": 110,
+  "failed": 18,
+  "status": "COMPONENT_FAILURE",
+  "finished": "2026-12-06T03:41:12.343856+00:00",
+  "elapsed_seconds": 5.027930082986131,
+  "tests_run": 26
+}

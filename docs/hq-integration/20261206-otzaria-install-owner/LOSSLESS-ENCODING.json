@@ -1,0 +1,29 @@
+{
+  "reason": "Retain exact raw compiler version whitespace and unified-diff context under unchanged Git whitespace gate",
+  "files": [
+    {
+      "encodedFile": "baseline01-swift-version.txt.gz",
+      "originalPath": "/Users/m1/builds/otz-integration-otzaria-install-owner-82e3b3e5/baseline01/swift-version.txt",
+      "originalBytes": 128,
+      "originalSHA256": "1b207d5b85484205225f907ee34c5c63fcf5ba15260fad7ceb129191841e9908",
+      "gzipSHA256": "d1f7c89587e4d568a6787e2cae28a566b40a66bfd2e88c020f85744973688e8e",
+      "exactReadback": true
+    },
+    {
+      "encodedFile": "candidate01-swift-version.txt.gz",
+      "originalPath": "/Users/m1/builds/otz-integration-otzaria-install-owner-82e3b3e5/candidate01/swift-version.txt",
+      "originalBytes": 128,
+      "originalSHA256": "1b207d5b85484205225f907ee34c5c63fcf5ba15260fad7ceb129191841e9908",
+      "gzipSHA256": "d1f7c89587e4d568a6787e2cae28a566b40a66bfd2e88c020f85744973688e8e",
+      "exactReadback": true
+    },
+    {
+      "encodedFile": "PRODUCT.patch.gz",
+      "originalPath": "/Users/m1/builds/otz-integration-otzaria-install-owner-82e3b3e5/publication01/product-diff.stdout",
+      "originalBytes": 3027,
+      "originalSHA256": "4885790a571e8540b5704290955a961b7d2b2e35492c63605c6c1d7de9c37a70",
+      "gzipSHA256": "c289b147d9d2d828d64d7b9099b62cda7b3ed3c1f4dbc15cfeead92174fccdd6",
+      "exactReadback": true
+    }
+  ]
+}

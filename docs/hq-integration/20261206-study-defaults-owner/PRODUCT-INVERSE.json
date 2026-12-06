@@ -1,0 +1,18 @@
+{
+  "after_sha256": "31e5179bc45ddfd4fd329885485b89629f16c92a52366a2fea617dc51eb5e354",
+  "before_sha256": "19f5f1d641b265d81e314515295726f466590a7725849676e18e1e4e8074ef1e",
+  "diff_sha256": "38abb0667f6ff74991805c9762935534b2ef1569acdb1489dff45c06f68f8a26",
+  "full_inverse_exact": true,
+  "path": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutControls.swift",
+  "scope": "Only original work/category Save Defaults callback admission",
+  "steps": [
+    {
+      "after": "                    Button(text(\"For This Book\", \"לספר הזה\")) {\n                        guard let current = viewModel.studyLayoutWorkIdentity,\n                              current.backend == work.backend,\n                              current.workKey == work.workKey else { return }\n",
+      "before": "                    Button(text(\"For This Book\", \"לספר הזה\")) {\n"
+    },
+    {
+      "after": "                        Button(text(\"Layout and Size for This Category\", \"פריסה וגודל לקטגוריה הזאת\")) {\n                            guard let current = viewModel.studyLayoutWorkIdentity,\n                                  current.backend == work.backend,\n                                  current.workKey == work.workKey,\n                                  viewModel.currentBook?.catId == category else { return }\n",
+      "before": "                        Button(text(\"Layout and Size for This Category\", \"פריסה וגודל לקטגוריה הזאת\")) {\n"
+    }
+  ]
+}

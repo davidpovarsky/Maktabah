@@ -1,0 +1,35 @@
+{
+  "parent": "daa5d4cba5ef993d005b572252cb6f053c22c259",
+  "sources": [
+    {
+      "path": "Source/Features/Library/Database/LibraryDataManager.swift",
+      "bytes": 48042,
+      "sha256": "9881fd3c009e728259f88fa0f841ac24748f9592a197daafaa809fe61d9975b4"
+    },
+    {
+      "path": "Tests/HQ/library/LibraryGenericLifetimeFixtures.swift",
+      "bytes": 9037,
+      "sha256": "ae951d96df336fc7ca551b1227ed608dddcf692214aeb4fd823b7d809850fffb"
+    },
+    {
+      "path": "Tests/HQ/library/LibraryGenericLifetimeControls.swift",
+      "bytes": 11859,
+      "sha256": "3ed5565b3f3034ab4ae3207c6ed17d2170cc0ddd180826bec62e4ce368d9425f"
+    },
+    {
+      "path": "Tests/HQ/library/LibraryGenericLifetimeTests.py",
+      "bytes": 11600,
+      "sha256": "b9e07825f6f6eaf3713ddefd330e0357866af0b1334e6d4910c3748a14c4feb4"
+    }
+  ],
+  "baselineInputsIdenticalExceptProduct": true,
+  "driverAndTestsIdentical": true,
+  "testOnlySchedulingAdaptation": {
+    "original": "let newTask = Task { [self] in",
+    "compiled": "let newTask = Task(executorPreference: FixtureExecutorContext.current) { [self] in",
+    "occurrences": 1,
+    "reason": "SE-0417 explicitly excludes unstructured Task from preference inheritance. Only its test executor is selected; the original closure body, cancellation, state and await boundaries are unchanged.",
+    "productionSourceEdited": false,
+    "reference": "https://github.com/swiftlang/swift-evolution/blob/main/proposals/0417-task-executor-preference.md"
+  }
+}

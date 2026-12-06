@@ -1,0 +1,21 @@
+{
+  "workspace": "/Users/m1/builds/otz-integration-otzaria-install-owner-82e3b3e5",
+  "workspace_lock_key": "a0c47a267ee0e538a4c53330.workspace.lock",
+  "project": "Maktabah / Otzaria",
+  "profile": "otzaria-install-owner-candidate01-82e3b3e5",
+  "job_key": "d1d181361c2f915fda168226",
+  "package_key": "87cd9b18f774bd748979974e",
+  "derived": "/Users/m1/caches/managed/derived/d1d181361c2f915fda168226",
+  "sources": "/Users/m1/caches/managed/sources/d1d181361c2f915fda168226",
+  "packages": "/Users/m1/caches/managed/packages/87cd9b18f774bd748979974e",
+  "state": "finished",
+  "pid": 76525,
+  "started": "2026-12-06T03:25:48.215256+00:00",
+  "estimate_incremental_bytes": 0,
+  "command_kind": "swift-original-otzaria-managed-install-owner-candidate",
+  "before_bytes": 8525303808,
+  "child_pid": 76531,
+  "ended": "2026-12-06T03:25:50.777392+00:00",
+  "exit_code": 0,
+  "after_bytes": 8533884928
+}

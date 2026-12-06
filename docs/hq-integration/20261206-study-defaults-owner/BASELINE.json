@@ -1,0 +1,285 @@
+{
+  "assertions": 89,
+  "cases": [
+    {
+      "allowed": true,
+      "assertions": 7,
+      "case": "work_current",
+      "failures": [],
+      "returncode": 0,
+      "scope": "ORIGINAL_CALLBACK_AND_FOUNDATION_STORE_WITH_EXPLICIT_READER_PRESENTATION_BOUNDARY",
+      "status": "PASS",
+      "stored_bytes_after": 412,
+      "stored_bytes_before": 404,
+      "stored_data_unchanged": false,
+      "suite": "OTZStudyDefaultsOwner.c0d90c58-2ac5-4551-a23d-3f8025a5277d"
+    },
+    {
+      "allowed": true,
+      "assertions": 7,
+      "case": "work_latest_preferences",
+      "failures": [],
+      "returncode": 0,
+      "scope": "ORIGINAL_CALLBACK_AND_FOUNDATION_STORE_WITH_EXPLICIT_READER_PRESENTATION_BOUNDARY",
+      "status": "PASS",
+      "stored_bytes_after": 415,
+      "stored_bytes_before": 403,
+      "stored_data_unchanged": false,
+      "suite": "OTZStudyDefaultsOwner.a4759a62-0f95-41ab-9ee4-ed16e5a1b053"
+    },
+    {
+      "allowed": true,
+      "assertions": 7,
+      "case": "work_same_work_new_section",
+      "failures": [],
+      "returncode": 0,
+      "scope": "ORIGINAL_CALLBACK_AND_FOUNDATION_STORE_WITH_EXPLICIT_READER_PRESENTATION_BOUNDARY",
+      "status": "PASS",
+      "stored_bytes_after": 411,
+      "stored_bytes_before": 404,
+      "stored_data_unchanged": false,
+      "suite": "OTZStudyDefaultsOwner.6ba23fba-b90d-42c9-8a5c-376dc2d11f9f"
+    },
+    {
+      "allowed": true,
+      "assertions": 7,
+      "case": "work_same_work_new_category",
+      "failures": [],
+      "returncode": 0,
+      "scope": "ORIGINAL_CALLBACK_AND_FOUNDATION_STORE_WITH_EXPLICIT_READER_PRESENTATION_BOUNDARY",
+      "status": "PASS",
+      "stored_bytes_after": 412,
+      "stored_bytes_before": 404,
+      "stored_data_unchanged": false,
+      "suite": "OTZStudyDefaultsOwner.bf1e5e1a-74d5-4524-b11a-aae234aac9b4"
+    },
+    {
+      "allowed": false,
+      "assertions": 5,
+      "case": "work_changed_work",
+      "failures": [
+        "Retired callback must preserve the entire original stored data",
+        "Old owner preset must not receive the new reader's values",
+        "Foreign commentary identities must not enter the old owner's preset",
+        "Rejected callback must not publish success"
+      ],
+      "returncode": 1,
+      "scope": "ORIGINAL_CALLBACK_AND_FOUNDATION_STORE_WITH_EXPLICIT_READER_PRESENTATION_BOUNDARY",
+      "status": "FAIL",
+      "stored_bytes_after": 425,
+      "stored_bytes_before": 404,
+      "stored_data_unchanged": false,
+      "suite": "OTZStudyDefaultsOwner.d3384adf-d22f-4cf9-872a-f811e30d336e"
+    },
+    {
+      "allowed": false,
+      "assertions": 5,
+      "case": "work_changed_backend",
+      "failures": [
+        "Retired callback must preserve the entire original stored data",
+        "Old owner preset must not receive the new reader's values",
+        "Foreign commentary identities must not enter the old owner's preset",
+        "Rejected callback must not publish success"
+      ],
+      "returncode": 1,
+      "scope": "ORIGINAL_CALLBACK_AND_FOUNDATION_STORE_WITH_EXPLICIT_READER_PRESENTATION_BOUNDARY",
+      "status": "FAIL",
+      "stored_bytes_after": 429,
+      "stored_bytes_before": 404,
+      "stored_data_unchanged": false,
+      "suite": "OTZStudyDefaultsOwner.e7774a7d-0dac-416a-ad9c-563e0ddce20c"
+    },
+    {
+      "allowed": false,
+      "assertions": 5,
+      "case": "work_missing_identity",
+      "failures": [
+        "Retired callback must preserve the entire original stored data",
+        "Old owner preset must not receive the new reader's values",
+        "Foreign commentary identities must not enter the old owner's preset",
+        "Rejected callback must not publish success"
+      ],
+      "returncode": 1,
+      "scope": "ORIGINAL_CALLBACK_AND_FOUNDATION_STORE_WITH_EXPLICIT_READER_PRESENTATION_BOUNDARY",
+      "status": "FAIL",
+      "stored_bytes_after": 377,
+      "stored_bytes_before": 403,
+      "stored_data_unchanged": false,
+      "suite": "OTZStudyDefaultsOwner.799da137-5137-43d2-b92e-d31631135ab1"
+    },
+    {
+      "allowed": true,
+      "assertions": 7,
+      "case": "category_current",
+      "failures": [],
+      "returncode": 0,
+      "scope": "ORIGINAL_CALLBACK_AND_FOUNDATION_STORE_WITH_EXPLICIT_READER_PRESENTATION_BOUNDARY",
+      "status": "PASS",
+      "stored_bytes_after": 378,
+      "stored_bytes_before": 373,
+      "stored_data_unchanged": false,
+      "suite": "OTZStudyDefaultsOwner.32c3679d-cb32-466b-a401-8593b32c74a3"
+    },
+    {
+      "allowed": true,
+      "assertions": 7,
+      "case": "category_latest_preferences",
+      "failures": [],
+      "returncode": 0,
+      "scope": "ORIGINAL_CALLBACK_AND_FOUNDATION_STORE_WITH_EXPLICIT_READER_PRESENTATION_BOUNDARY",
+      "status": "PASS",
+      "stored_bytes_after": 380,
+      "stored_bytes_before": 373,
+      "stored_data_unchanged": false,
+      "suite": "OTZStudyDefaultsOwner.d3322a62-5dc7-4323-9ad9-7386ec2b94be"
+    },
+    {
+      "allowed": true,
+      "assertions": 7,
+      "case": "category_same_work_new_section",
+      "failures": [],
+      "returncode": 0,
+      "scope": "ORIGINAL_CALLBACK_AND_FOUNDATION_STORE_WITH_EXPLICIT_READER_PRESENTATION_BOUNDARY",
+      "status": "PASS",
+      "stored_bytes_after": 378,
+      "stored_bytes_before": 373,
+      "stored_data_unchanged": false,
+      "suite": "OTZStudyDefaultsOwner.71ff94bf-56c0-4753-8d7a-64cf3d1eaf3f"
+    },
+    {
+      "allowed": false,
+      "assertions": 5,
+      "case": "category_changed_work",
+      "failures": [
+        "Retired callback must preserve the entire original stored data",
+        "Old owner preset must not receive the new reader's values",
+        "Rejected callback must not publish success"
+      ],
+      "returncode": 1,
+      "scope": "ORIGINAL_CALLBACK_AND_FOUNDATION_STORE_WITH_EXPLICIT_READER_PRESENTATION_BOUNDARY",
+      "status": "FAIL",
+      "stored_bytes_after": 380,
+      "stored_bytes_before": 372,
+      "stored_data_unchanged": false,
+      "suite": "OTZStudyDefaultsOwner.a8a9059b-a6eb-4947-a1f0-8c94f1435ecb"
+    },
+    {
+      "allowed": false,
+      "assertions": 5,
+      "case": "category_changed_backend",
+      "failures": [
+        "Retired callback must preserve the entire original stored data",
+        "Old owner preset must not receive the new reader's values",
+        "Rejected callback must not publish success"
+      ],
+      "returncode": 1,
+      "scope": "ORIGINAL_CALLBACK_AND_FOUNDATION_STORE_WITH_EXPLICIT_READER_PRESENTATION_BOUNDARY",
+      "status": "FAIL",
+      "stored_bytes_after": 380,
+      "stored_bytes_before": 373,
+      "stored_data_unchanged": false,
+      "suite": "OTZStudyDefaultsOwner.79d49db0-a5ee-44f9-a769-4e7e1243f6f3"
+    },
+    {
+      "allowed": false,
+      "assertions": 5,
+      "case": "category_changed_category",
+      "failures": [
+        "Retired callback must preserve the entire original stored data",
+        "Old owner preset must not receive the new reader's values",
+        "Rejected callback must not publish success"
+      ],
+      "returncode": 1,
+      "scope": "ORIGINAL_CALLBACK_AND_FOUNDATION_STORE_WITH_EXPLICIT_READER_PRESENTATION_BOUNDARY",
+      "status": "FAIL",
+      "stored_bytes_after": 379,
+      "stored_bytes_before": 373,
+      "stored_data_unchanged": false,
+      "suite": "OTZStudyDefaultsOwner.22bc27e2-edbd-4208-b9e3-a5e9fc27266c"
+    },
+    {
+      "allowed": false,
+      "assertions": 5,
+      "case": "category_missing_identity",
+      "failures": [
+        "Retired callback must preserve the entire original stored data",
+        "Old owner preset must not receive the new reader's values",
+        "Rejected callback must not publish success"
+      ],
+      "returncode": 1,
+      "scope": "ORIGINAL_CALLBACK_AND_FOUNDATION_STORE_WITH_EXPLICIT_READER_PRESENTATION_BOUNDARY",
+      "status": "FAIL",
+      "stored_bytes_after": 380,
+      "stored_bytes_before": 373,
+      "stored_data_unchanged": false,
+      "suite": "OTZStudyDefaultsOwner.366e2f28-d4e2-4d57-b107-63ad2f591998"
+    },
+    {
+      "allowed": false,
+      "assertions": 5,
+      "case": "category_missing_category",
+      "failures": [
+        "Retired callback must preserve the entire original stored data",
+        "Old owner preset must not receive the new reader's values",
+        "Rejected callback must not publish success"
+      ],
+      "returncode": 1,
+      "scope": "ORIGINAL_CALLBACK_AND_FOUNDATION_STORE_WITH_EXPLICIT_READER_PRESENTATION_BOUNDARY",
+      "status": "FAIL",
+      "stored_bytes_after": 380,
+      "stored_bytes_before": 373,
+      "stored_data_unchanged": false,
+      "suite": "OTZStudyDefaultsOwner.dd65b7cf-6dc7-4086-af1a-1bb72f7cb77a"
+    }
+  ],
+  "compile_returncode": 0,
+  "failed": 8,
+  "native_app": "NOT_RUN",
+  "passed": 7,
+  "source": {
+    "boundary": [
+      "Reader state",
+      "Book category",
+      "Localized status presentation"
+    ],
+    "fixture_sha256": "962dcc305befcb3de02f1382a5d3facb38c48a982e672d054b171c5ced00b923",
+    "generated_sha256": {
+      "CanonicalIdentity.swift": "1ca4d899f307e59d46b3aad96b723038630155d5c4beb5ba632f281a1e73680d",
+      "OriginalCallbackControls.swift": "e0cc762fce9ffc4f6091b3f30de8534437a99ba88919fde2ab41697efef489c9",
+      "OriginalPreferences.swift": "2586e85a4c1ccca46f6a51f5a2bf9a08c4bfacb6891a20d51c3869d38acc1d7c"
+    },
+    "identity_prefix_sha256": "1ca4d899f307e59d46b3aad96b723038630155d5c4beb5ba632f281a1e73680d",
+    "isolated_store_seam": {
+      "inverse_exact": true,
+      "methods_changed": 0,
+      "original": "    static let shared = LibraryStudyLayoutDefaults()",
+      "original_constructor": "init(defaults:storageKey:)",
+      "replacement": "    static let shared = LibraryStudyLayoutDefaults(defaults: TestDefaultsBoundary.defaults, storageKey: TestDefaultsBoundary.storageKey)"
+    },
+    "native_app": "NOT_RUN",
+    "original_callback_sha256": {
+      "category": "396e0d8738623de1bfb573aa1ccca6fecbdb4d41a948c05c63ddb796662fd904",
+      "work": "fc94f729432aaf45975ed4e436d9d6fcb3b76f2a90cabed767c0f35feb2aa6c9"
+    },
+    "scope": "ORIGINAL_CALLBACKS_AND_FOUNDATION_DEFAULTS_NO_SWIFTUI_APP_ACCEPTANCE",
+    "source_ref": "6e57f099156152d4387a77b18dc11e83387b4a53",
+    "sources": {
+      "Source/LibraryBackend/LibraryBackendModels.swift": {
+        "bytes": 32419,
+        "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+      },
+      "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutControls.swift": {
+        "bytes": 9161,
+        "sha256": "19f5f1d641b265d81e314515295726f466590a7725849676e18e1e4e8074ef1e"
+      },
+      "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutPreferences.swift": {
+        "bytes": 11604,
+        "sha256": "fda7814f5743128c0cbe8efe803f7398272b0e489f96378ae2a13987982ff894"
+      }
+    },
+    "swiftui_rendering": "NOT_RUN"
+  },
+  "status": "FAIL",
+  "swiftui_rendering": "NOT_RUN",
+  "total": 15
+}

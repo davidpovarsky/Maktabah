@@ -1,0 +1,155 @@
+{
+  "head": "482aa198780c4c98e5e9c7eb228cb84391c6b6c0",
+  "baseline": "482aa198780c4c98e5e9c7eb228cb84391c6b6c0",
+  "inputs": [
+    {
+      "path": "Source/LibraryBackend/LibraryOfflineAvailabilityController.swift",
+      "bytes": 3448,
+      "sha256": "a72820e02a483addaf982009824603661b5abb3a680a927fb448506fa1f4f8f0",
+      "baselineSHA256": "a72820e02a483addaf982009824603661b5abb3a680a927fb448506fa1f4f8f0",
+      "identicalToBaseline": true,
+      "compiled": true
+    },
+    {
+      "path": "Source/LibraryBackend/LibraryBackendProtocols.swift",
+      "bytes": 9146,
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d",
+      "baselineSHA256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d",
+      "identicalToBaseline": true,
+      "compiled": true
+    },
+    {
+      "path": "Source/LibraryBackend/BackendCoordinator.swift",
+      "bytes": 39930,
+      "sha256": "1edb32c791991cf8756a16bbc2876f01a96e6aa680bbef3d09d04bf3c4065250",
+      "baselineSHA256": "1edb32c791991cf8756a16bbc2876f01a96e6aa680bbef3d09d04bf3c4065250",
+      "identicalToBaseline": true,
+      "compiled": true
+    },
+    {
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "baselineSHA256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "identicalToBaseline": true,
+      "compiled": true
+    },
+    {
+      "path": "Source/Features/Library/ViewModel/LibraryViewModel.swift",
+      "bytes": 11914,
+      "sha256": "70a31e00e7d9b6a37fb6fd64ed58f6588d4d4eed04834f9b465b06593e937560",
+      "baselineSHA256": "70a31e00e7d9b6a37fb6fd64ed58f6588d4d4eed04834f9b465b06593e937560",
+      "identicalToBaseline": true,
+      "compiled": false
+    },
+    {
+      "path": "Source/Features/Library/ViewModel/Extensions/BulkActionLibrary.swift",
+      "bytes": 8147,
+      "sha256": "64fe6cb31e6868efd42d86efb29c71affbe72e4442c83cabec3e66f934c8f952",
+      "baselineSHA256": "64fe6cb31e6868efd42d86efb29c71affbe72e4442c83cabec3e66f934c8f952",
+      "identicalToBaseline": true,
+      "compiled": false
+    },
+    {
+      "path": "Source/Features/Library/ViewModel/Extensions/ObserversLibrary.swift",
+      "bytes": 3614,
+      "sha256": "ae79ca191e498df036717dc318b1dc62a168c9edc1abac78957d75446dc60b2c",
+      "baselineSHA256": "ae79ca191e498df036717dc318b1dc62a168c9edc1abac78957d75446dc60b2c",
+      "identicalToBaseline": true,
+      "compiled": false
+    },
+    {
+      "path": "Source/LibraryBackend/OfflineLibraryManagementView.swift",
+      "bytes": 6121,
+      "sha256": "4f3263f18091b82f2be1b261fe6a8b6750c1e19d4e303f6452ddf91516f91cea",
+      "baselineSHA256": "4f3263f18091b82f2be1b261fe6a8b6750c1e19d4e303f6452ddf91516f91cea",
+      "identicalToBaseline": true,
+      "compiled": false
+    },
+    {
+      "path": "Source/Sefaria/Downloads/SefariaPackageManager.swift",
+      "bytes": 18271,
+      "sha256": "4a38e9a674add3e9f56735cbe6d8477a801246a4fcf3faa22276ff7f0b0f74e5",
+      "baselineSHA256": "4a38e9a674add3e9f56735cbe6d8477a801246a4fcf3faa22276ff7f0b0f74e5",
+      "identicalToBaseline": true,
+      "compiled": false
+    },
+    {
+      "path": "Source/SefariaEmbedded/Adapters/SefariaEmbeddedDownloadAdapter.swift",
+      "bytes": 10672,
+      "sha256": "65f4cde45819405e5e69644ac40c2d4772894d6a3784875f504c0ac17d6f484e",
+      "baselineSHA256": "65f4cde45819405e5e69644ac40c2d4772894d6a3784875f504c0ac17d6f484e",
+      "identicalToBaseline": true,
+      "compiled": false
+    }
+  ],
+  "excerpts": [
+    {
+      "path": "Source/LibraryBackend/LibraryBackendProtocols.swift",
+      "label": "original OfflineWorkProviding protocol",
+      "bytes": 319,
+      "sha256": "aa1c4779eec95c3a90f762340ab57fbc906e0648acbca983978b53914ce0d3d3",
+      "line": 133,
+      "verbatim": true
+    },
+    {
+      "path": "Source/LibraryBackend/LibraryBackendProtocols.swift",
+      "label": "original OfflineInstallProgress value",
+      "bytes": 246,
+      "sha256": "1aeaacf0aa6594b3769537c5db6c47001fcdba6e9faa7b520f14a01c7109c3d1",
+      "line": 211,
+      "verbatim": true
+    },
+    {
+      "path": "Source/LibraryBackend/BackendCoordinator.swift",
+      "label": "original backend publication",
+      "occurrences": 2,
+      "verbatim": true,
+      "bytes": 160,
+      "sha256": "aa8e1307b26574cdb9b8241036718d55ae4bc4df965b589f87439533166cbcd7"
+    },
+    {
+      "path": "Source/LibraryBackend/BackendCoordinator.swift",
+      "label": "struct ResourceWitness:",
+      "bytes": 772,
+      "sha256": "94dfc824c45eeac45f2048c98a69793899bbc79c347bdb00bf6adcaae4f0938f",
+      "line": 270,
+      "verbatim": true
+    },
+    {
+      "path": "Source/LibraryBackend/BackendCoordinator.swift",
+      "label": "func observeResourceWitness(",
+      "bytes": 412,
+      "sha256": "b5a5aa745d56d99d1fdaf2823a880412ad5700dfb7bde2294c3311a3c2a8522f",
+      "line": 292,
+      "verbatim": true
+    }
+  ],
+  "scope": "Whole original offline availability controller with controlled provider returns; no provider/DB/UI/app acceptance.",
+  "ProviderDatabaseUIOrAppAcceptance": false,
+  "boundaries": [
+    "original-protocol provider await return",
+    "coordinator registration container"
+  ],
+  "testOnlyFactoryAndObservation": "\nextension LibraryOfflineAvailabilityController {\n    // Test-only private construction/observation; no production method is replaced.\n    static func ownedFixture() -> LibraryOfflineAvailabilityController { .init() }\n    func fixtureScheduledTask() -> Task<Void, Never>? { refreshTask }\n    struct FixtureSnapshot: Codable, Sendable, Equatable {\n        let backend: String?\n        let keys: [String]\n        let supports: Bool\n        let installedA: Bool\n        let installedB: Bool\n        let installedC: Bool\n    }\n    func fixtureSnapshot() -> FixtureSnapshot {\n        let current = BackendCoordinator.shared.activeBackendID\n        return .init(backend: backendID?.rawValue, keys: installedWorkKeys.sorted(),\n                     supports: supportsWorkOfflineManagement,\n                     installedA: isInstalled(workKey: \"A\", backendID: current),\n                     installedB: isInstalled(workKey: \"B\", backendID: current),\n                     installedC: isInstalled(workKey: \"C\", backendID: current))\n    }\n}\n",
+  "compiledProduct": {
+    "wholeProductVerbatimPrefix": true,
+    "productBytes": 3448,
+    "productSHA256": "a72820e02a483addaf982009824603661b5abb3a680a927fb448506fa1f4f8f0",
+    "generatedSHA256": "425982e7add9d5fc598f7041dfc159646546528047e1e07838f565bb875acbbd"
+  },
+  "tests": [
+    {
+      "path": "Tests/HQ/library/LibraryOfflineAvailabilityLifetimeFixtures.swift",
+      "bytes": 3714,
+      "sha256": "773e9161e9bd7f669a0bd87b067039b395a879232e52fb455a7ac51db7bdc995"
+    },
+    {
+      "path": "Tests/HQ/library/LibraryOfflineAvailabilityLifetimeControls.swift",
+      "bytes": 12268,
+      "sha256": "9df8771832e345ee2268a4ea3ea764c6cf2b74f4107e7ef51797c02d2c490e41"
+    }
+  ],
+  "generatedBoundarySHA256": "f51c4ac2e8d91efd7818e151d131d63084fac1539c957a2434a08ce00d39aec8",
+  "driverSHA256": "1496cb07c66653b4b418afbdfae3f46ab0024aff1956ec6ffdc8fa29685cf143"
+}

@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-06T03:34:29.302633+00:00",
+  "freeBytes": 8521166848,
+  "requiredBytes": 4362076160,
+  "ownBytes": 67108864,
+  "marginBytes": 4294967296,
+  "peers": [],
+  "plan": {
+    "workspace": "/Users/m1/builds/otz-integration-core-cache-closure-82e3b3e5",
+    "workspace_lock_key": "27b7bdd9c741eab10647dfd3.workspace.lock",
+    "project": "Maktabah / Otzaria",
+    "profile": "core-completed-module-cache-closure01-82e3b3e5",
+    "job_key": "e0d56942c635da2cd116f738",
+    "package_key": "0ae6ee5dd9e3b44b1b58c183",
+    "derived": "/Users/m1/caches/managed/derived/e0d56942c635da2cd116f738",
+    "sources": "/Users/m1/caches/managed/sources/e0d56942c635da2cd116f738",
+    "packages": "/Users/m1/caches/managed/packages/0ae6ee5dd9e3b44b1b58c183"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "xcrun",
+    "swiftc",
+    "-parse-as-library",
+    "-swift-version",
+    "6",
+    "-module-cache-path",
+    "/Users/m1/builds/otz-integration-preferred-first-draft-82e3b3e5/raw/baseline01/module-cache",
+    "/Users/m1/builds/otz-integration-preferred-first-draft-82e3b3e5/raw/baseline01/inputs/AnnotationEditorPreferences.swift",
+    "/Users/m1/builds/otz-integration-preferred-first-draft-82e3b3e5/raw/baseline01/inputs/AnnotationEditorAvailability.swift",
+    "/Users/m1/builds/otz-integration-preferred-first-draft-82e3b3e5/raw/baseline01/inputs/AnnotationEditorDraftSwitch.swift",
+    "/Users/m1/builds/otz-integration-preferred-first-draft-82e3b3e5/raw/baseline01/ExactOriginalCallbacks.swift",
+    "-o",
+    "/Users/m1/builds/otz-integration-preferred-first-draft-82e3b3e5/raw/baseline01/preferred-original-editor-controls"
+  ],
+  "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer"
+}

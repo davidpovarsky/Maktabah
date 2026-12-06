@@ -1,0 +1,12 @@
+{
+  "stage": "publication metadata only",
+  "exit": 2,
+  "stdout": "docs/hq-integration/20261206-study-repository-cancellation/PRODUCT.patch:6: trailing whitespace.\n+ \ndocs/hq-integration/20261206-study-repository-cancellation/PRODUCT.patch:14: trailing whitespace.\n+ \n",
+  "reason": "Git whitespace check flags blank context lines of an embedded exact patch, not product/test whitespace.",
+  "resolution": "Preserve raw patch bytes in protected base and gzip artifact; no gate relaxation or source change.",
+  "original_patch_sha256": "c44641f8deebf3daa9a0ebfef635cef4f09ce940f2782d6ed83b2be1aed94a57",
+  "gzip_sha256": "8c2e87957b26573639c89dc3fbdb51a1ec7547bad607c04021c934e75fe8b4d0",
+  "exact_decompression_equal": true,
+  "original_failure_script": "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_18bb59e0878f4f0d8943d12a821ef475/reader_study_repository_publish01.py",
+  "native_tests_replayed": false
+}

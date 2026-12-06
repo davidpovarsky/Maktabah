@@ -1,0 +1,29 @@
+{
+  "parent": "04eb8a7d1799236ccd5e3316e537c4c7cc4f32af",
+  "sources": [
+    {
+      "path": "Source/Otzaria/Search/OtzariaTextSearchViewModel.swift",
+      "bytes": 34297,
+      "sha256": "b7ffeb85ebcb013c4e2a1bfebdc953a9de23cfd8092095ce330cf3dae43e2781"
+    },
+    {
+      "path": "Tests/HQ/library/OtzariaManagedInstallOwnerFixtures.swift",
+      "bytes": 7439,
+      "sha256": "75aa723cc68ddfb1b6759a7db52cb88f108efa895ba467e9a45ae25d33782d52"
+    },
+    {
+      "path": "Tests/HQ/library/OtzariaManagedInstallOwnerControls.swift",
+      "bytes": 15824,
+      "sha256": "a8df8d44dbce98c97fc629295f4fd556631f0979d626f3559bce73746d6b2bff"
+    },
+    {
+      "path": "Tests/HQ/library/OtzariaManagedInstallOwnerTests.py",
+      "bytes": 11882,
+      "sha256": "7e3dde16b469e6a62fb083a15213fd2607c708166c7df5621535c78590b5b527"
+    }
+  ],
+  "baselineInputsIdenticalExceptProduct": true,
+  "driverAndTestsIdentical": true,
+  "compiledOriginalServiceAndVMEntrypointOnly": true,
+  "providerDatabaseUIOrAppAcceptance": false
+}
