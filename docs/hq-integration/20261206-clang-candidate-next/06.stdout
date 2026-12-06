@@ -1,0 +1,13 @@
+[otz/continuation-next-e4c21e0a aa6f7adc5] test(hq): retain original 26-control portable Clang receipt from Mac1
+ Date: Sun Dec 6 18:33:53 2026 +0100
+ 10 files changed, 248 insertions(+)
+ create mode 100644 docs/hq-integration/20261206-host-clang26-portable-mac1/ADMISSION.json
+ create mode 100644 docs/hq-integration/20261206-host-clang26-portable-mac1/COMMAND.json
+ create mode 100644 docs/hq-integration/20261206-host-clang26-portable-mac1/FILES.json
+ create mode 100644 docs/hq-integration/20261206-host-clang26-portable-mac1/HANDOFF.md
+ create mode 100644 docs/hq-integration/20261206-host-clang26-portable-mac1/LEASE-CLOSED.json
+ create mode 100644 docs/hq-integration/20261206-host-clang26-portable-mac1/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-host-clang26-portable-mac1/SENTINEL-JOB.json
+ create mode 100644 docs/hq-integration/20261206-host-clang26-portable-mac1/SOURCE.json
+ create mode 100644 docs/hq-integration/20261206-host-clang26-portable-mac1/stderr.log
+ create mode 100644 docs/hq-integration/20261206-host-clang26-portable-mac1/stdout.log

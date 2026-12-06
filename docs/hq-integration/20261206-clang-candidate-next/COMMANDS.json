@@ -1,0 +1,75 @@
+[
+  {
+    "args": [
+      "status",
+      "--porcelain=v1"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "branch",
+      "--show-current"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "diff-tree",
+      "--no-commit-id",
+      "--name-only",
+      "-r",
+      "239377b362dd8bfa2947c950485ba8acbd18b69e"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "merge",
+      "--no-ff",
+      "--no-edit",
+      "85cc79d272f24dd4484a2b767f8748e5c3e84776",
+      "-m",
+      "Integrate verified original Application Clang ownership repair"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "cherry-pick",
+      "-x",
+      "239377b362dd8bfa2947c950485ba8acbd18b69e"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "diff",
+      "--name-only",
+      "f016fdc12f5bbfa334018937d24830e47434eb32",
+      "HEAD"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "status",
+      "--porcelain=v1"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0
+  }
+]
