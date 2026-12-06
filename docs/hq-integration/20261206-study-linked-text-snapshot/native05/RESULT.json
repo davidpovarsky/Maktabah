@@ -1,0 +1,419 @@
+{
+  "startedAt": "2026-12-06T18:15:42.494500+00:00",
+  "status": "PASS_PORTABLE_EXACT_SOURCE_STUDY_DISPLAY_SNAPSHOT",
+  "preparationSHA256": "729d8bcb315513a34b310cfe377a1659d5241d22f65e8b734fd89c941fc6c5e8",
+  "environment": {
+    "at": "2026-12-06T18:15:41.903911+00:00",
+    "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "developerDir": "/Applications/Xcode.app/Contents/Developer",
+    "swiftVersion": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+    "uname": "Darwin 109bcd84-6a7a-475f-9c53-0cf427912d04 27.0.0 Darwin Kernel Version 27.0.0: Tue Aug 11 21:20:40 PDT 2026; root:xnu-13432.1.9~1/RELEASE_ARM64_T6020 arm64",
+    "scope": {
+      "scope": "portable native exact-source Study LinkedTexts display-state/context regression",
+      "verbatim": [
+        "whole production Foundation files listed in productionInputs",
+        "LinkedTexts Request, Hydration, Fragment, request, fragments and hydrate",
+        "candidate Snapshot, currentSnapshot and isCurrent",
+        "original body failure/loading/fragment expressions and sourceIsCurrent closure",
+        "controller key, exact-byte sourceFingerprint, isCurrent and retry"
+      ],
+      "explicitBoundaries": [
+        "SwiftUI View value copied as a MainActor struct; State wrappers represented by one shared reference storage per view identity",
+        "actual SwiftUI.View protocol supplies the original preconcurrency MainActor isolation context; its EmptyView body is unused",
+        "SwiftUI layout and AnnotatedText rendering omitted; original body state predicates and annotation authorization closure are executed",
+        "reader properties and controller publication scheduling are boundary objects; original controller identity predicates execute unchanged",
+        "provider completions are controlled callbacks injected through the original LibraryStudyRepository; no real-provider acceptance"
+      ],
+      "notAccepted": [
+        "SwiftUI/UIKit rendering",
+        "native iOS application",
+        "SDK route",
+        "Study22",
+        "device",
+        "TestFlight"
+      ]
+    }
+  },
+  "productionInputs": {
+    "Source/LibraryBackend/LibraryBackendModels.swift": {
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "gitBlob": "99449ab86273bbf6e9f128bf0f5e64f4bafd0821"
+    },
+    "Source/LibraryBackend/LibraryBackendProtocols.swift": {
+      "bytes": 9146,
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d",
+      "gitBlob": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503"
+    },
+    "Source/Sefaria/Domain/SefariaModels.swift": {
+      "bytes": 15510,
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e",
+      "gitBlob": "db3ec99fc81e6f6f1a7be24819d1d32ee06f045c"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift": {
+      "bytes": 12633,
+      "sha256": "b72f7bcf444c84c8db9ea83df141ea6ea59bc0b71d65974834d9596c521b6dc0",
+      "gitBlob": "f5fdfa518dccf0edaa0ef0903067cf28076354c7"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift": {
+      "bytes": 12693,
+      "sha256": "800c9b6acd26eeb07b602b62d009ec48355da0725c7fb5b153e0900bbbbc3848",
+      "gitBlob": "b8a36919908d6b6ae636b17d44001f6aa81bfd3a"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyColumnPlan.swift": {
+      "bytes": 3795,
+      "sha256": "dd13870ae4fa1ef4e64db2a509878948b3fc6e582eb940a4b148cf7f58317eb8",
+      "gitBlob": "b7723d4c81e0f699dc5bb0c2b2dc4b69ee25d59b"
+    },
+    "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift": {
+      "bytes": 5935,
+      "sha256": "735480077488a64d89e6bec8559e8dfc550a31a1769dccd0bb7a088418e27811",
+      "gitBlob": "e243bf5955b3c3e0a520085100ab4429195d7917"
+    },
+    "Source/Core/TextProcessing/SourceTextIdentity.swift": {
+      "bytes": 1110,
+      "sha256": "ae0806bded0f9f6ec44a697158a2744ed59ca25ae21394b502e11eeef91c47fb",
+      "gitBlob": "1fdac52a6cf28878c6491591d63ea4a5268c0e7d"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift": {
+      "bytes": 13244,
+      "sha256": "4d1d0b45f3e1edc8bc4887eb46ccd8940f74759a869eca62b316cb8d9bb61108",
+      "gitBlob": "0fb94bff8cf5075aaf7aa2638b486e78135cc0e1"
+    }
+  },
+  "baseline": {
+    "bytes": 5583,
+    "sha256": "59d43b9076f764793f52b31223bc116a9e455bfb1f887cf9b9975a8f60549938"
+  },
+  "candidate": {
+    "bytes": 6560,
+    "sha256": "d30fdf3c6aaa0ecc3fa9ef9cd1e9a42c0681deefc43abf93a088002801683325"
+  },
+  "fixture": {
+    "bytes": 23535,
+    "sha256": "22aeba996c26ea6e7ae0be59ab9efd57142ec465e5b30cc2c70a335f64372adf"
+  },
+  "nativeUIExecuted": false,
+  "originalProviderExecuted": false,
+  "variants": {
+    "baseline": {
+      "compile": {
+        "argv": [
+          "/usr/bin/xcrun",
+          "swiftc",
+          "-swift-version",
+          "6",
+          "-parse-as-library",
+          "-Xfrontend",
+          "-strict-concurrency=complete",
+          "/Users/m1/builds/otz-study-display-state-verified05-e4c21e0a/packet/inputs/Source/LibraryBackend/LibraryBackendModels.swift",
+          "/Users/m1/builds/otz-study-display-state-verified05-e4c21e0a/packet/inputs/Source/LibraryBackend/LibraryBackendProtocols.swift",
+          "/Users/m1/builds/otz-study-display-state-verified05-e4c21e0a/packet/inputs/Source/Sefaria/Domain/SefariaModels.swift",
+          "/Users/m1/builds/otz-study-display-state-verified05-e4c21e0a/packet/inputs/Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift",
+          "/Users/m1/builds/otz-study-display-state-verified05-e4c21e0a/packet/inputs/Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift",
+          "/Users/m1/builds/otz-study-display-state-verified05-e4c21e0a/packet/inputs/Source/LibraryBackend/StudyLayout/LibraryStudyColumnPlan.swift",
+          "/Users/m1/builds/otz-study-display-state-verified05-e4c21e0a/packet/inputs/Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift",
+          "/Users/m1/builds/otz-study-display-state-verified05-e4c21e0a/packet/inputs/Source/Core/TextProcessing/SourceTextIdentity.swift",
+          "/Users/m1/builds/otz-study-display-state-verified05-e4c21e0a/packet/inputs/baseline/OriginalControllerIdentity.swift",
+          "/Users/m1/builds/otz-study-display-state-verified05-e4c21e0a/packet/inputs/baseline/OriginalLinkedTextsBoundary.swift",
+          "/Users/m1/builds/otz-study-display-state-verified05-e4c21e0a/packet/inputs/Tests/HQ/study-layout/StudyLinkedTextSnapshotChecks.swift",
+          "-o",
+          "/Users/m1/builds/otz-study-display-state-verified05-e4c21e0a/native05/baseline/study-linked-text-snapshot"
+        ],
+        "cwd": "/Users/m1/builds/otz-study-display-state-verified05-e4c21e0a/native05/baseline",
+        "exitCode": 0,
+        "seconds": 6.399797833990306,
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "binary": {
+        "bytes": 1781720,
+        "sha256": "a0f8bae1ec89c9034d9e123e2ef660f0b100a3150a891f981d65f24be007962f"
+      },
+      "run": {
+        "argv": [
+          "/Users/m1/builds/otz-study-display-state-verified05-e4c21e0a/native05/baseline/study-linked-text-snapshot",
+          "/Users/m1/builds/otz-study-display-state-verified05-e4c21e0a/native05/baseline/OBSERVATION.json"
+        ],
+        "cwd": "/Users/m1/builds/otz-study-display-state-verified05-e4c21e0a/native05/baseline",
+        "exitCode": 0,
+        "seconds": 0.43790612486191094,
+        "stdout": {
+          "bytes": 46771,
+          "sha256": "da6c7945aad5257e8d87ec536241fd167301e90ad91ead7b7ba1f9e445c346a6"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "observation": {
+        "bytes": 111033,
+        "sha256": "b3991a999f2cfda599e2b80de21440b04c78cd9b7392d7e77ac511825512e61b"
+      },
+      "checks": {
+        "total": 568,
+        "passed": 391,
+        "failed": 177,
+        "loaderCalls": 111,
+        "pending": 0
+      }
+    },
+    "candidate": {
+      "compile": {
+        "argv": [
+          "/usr/bin/xcrun",
+          "swiftc",
+          "-swift-version",
+          "6",
+          "-parse-as-library",
+          "-Xfrontend",
+          "-strict-concurrency=complete",
+          "/Users/m1/builds/otz-study-display-state-verified05-e4c21e0a/packet/inputs/Source/LibraryBackend/LibraryBackendModels.swift",
+          "/Users/m1/builds/otz-study-display-state-verified05-e4c21e0a/packet/inputs/Source/LibraryBackend/LibraryBackendProtocols.swift",
+          "/Users/m1/builds/otz-study-display-state-verified05-e4c21e0a/packet/inputs/Source/Sefaria/Domain/SefariaModels.swift",
+          "/Users/m1/builds/otz-study-display-state-verified05-e4c21e0a/packet/inputs/Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift",
+          "/Users/m1/builds/otz-study-display-state-verified05-e4c21e0a/packet/inputs/Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift",
+          "/Users/m1/builds/otz-study-display-state-verified05-e4c21e0a/packet/inputs/Source/LibraryBackend/StudyLayout/LibraryStudyColumnPlan.swift",
+          "/Users/m1/builds/otz-study-display-state-verified05-e4c21e0a/packet/inputs/Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift",
+          "/Users/m1/builds/otz-study-display-state-verified05-e4c21e0a/packet/inputs/Source/Core/TextProcessing/SourceTextIdentity.swift",
+          "/Users/m1/builds/otz-study-display-state-verified05-e4c21e0a/packet/inputs/candidate/OriginalControllerIdentity.swift",
+          "/Users/m1/builds/otz-study-display-state-verified05-e4c21e0a/packet/inputs/candidate/OriginalLinkedTextsBoundary.swift",
+          "/Users/m1/builds/otz-study-display-state-verified05-e4c21e0a/packet/inputs/Tests/HQ/study-layout/StudyLinkedTextSnapshotChecks.swift",
+          "-o",
+          "/Users/m1/builds/otz-study-display-state-verified05-e4c21e0a/native05/candidate/study-linked-text-snapshot"
+        ],
+        "cwd": "/Users/m1/builds/otz-study-display-state-verified05-e4c21e0a/native05/candidate",
+        "exitCode": 0,
+        "seconds": 4.57298120809719,
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "binary": {
+        "bytes": 1803704,
+        "sha256": "8d4c641efb055d8e8cf4ad042426bcba0e6757e976fb3b6bf0c91dfb187e2920"
+      },
+      "run": {
+        "argv": [
+          "/Users/m1/builds/otz-study-display-state-verified05-e4c21e0a/native05/candidate/study-linked-text-snapshot",
+          "/Users/m1/builds/otz-study-display-state-verified05-e4c21e0a/native05/candidate/OBSERVATION.json"
+        ],
+        "cwd": "/Users/m1/builds/otz-study-display-state-verified05-e4c21e0a/native05/candidate",
+        "exitCode": 0,
+        "seconds": 0.254420124925673,
+        "stdout": {
+          "bytes": 46771,
+          "sha256": "49c239ccb2e6017ece11e8322051b335ebdba4755a0af38393901256b21326cb"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "observation": {
+        "bytes": 110854,
+        "sha256": "6f75f353a701f40d354bbdd87711badf2f1b02f49e8a967932f42e36803ffcf3"
+      },
+      "checks": {
+        "total": 568,
+        "passed": 568,
+        "failed": 0,
+        "loaderCalls": 108,
+        "pending": 0
+      }
+    }
+  },
+  "expectedBaselineFailures": [
+    "otzaria/cancel-retire/already cancelled task does not clear accepted state",
+    "otzaria/cancel-retire/failed replacement after retirement leaves old annotation retired",
+    "otzaria/cancel-retire/retired model cannot republish or start a provider",
+    "otzaria/retry/failed retry cannot authorize old text",
+    "otzaria/retry/old failure hidden after publication",
+    "otzaria/retry/old failure hidden before publication",
+    "otzaria/retry/retry immediately retires old annotation",
+    "otzaria/retry/retry synchronously hides obsolete loaded text",
+    "otzaria/retry/successful retry cannot resurrect old annotation",
+    "otzaria/row-isolation/retry retires only owned row",
+    "otzaria/same-request-new-publication/late same-request old task cannot overwrite new UUID",
+    "otzaria/same-request-new-publication/old UUID stays unauthorized after fresh completion",
+    "otzaria/same-request-new-publication/old annotation rejected by new UUID despite identical Request",
+    "otzaria/transition-both/hide obsolete text after controller publication before hydrate",
+    "otzaria/transition-both/hide obsolete text before controller publication",
+    "otzaria/transition-both/old annotation remains rejected after fresh result",
+    "otzaria/transition-both/old annotation remains rejected after publication",
+    "otzaria/transition-current-token/hide obsolete text after controller publication before hydrate",
+    "otzaria/transition-current-token/hide obsolete text before controller publication",
+    "otzaria/transition-current-token/old annotation remains rejected after fresh result",
+    "otzaria/transition-current-token/old annotation remains rejected after publication",
+    "otzaria/transition-edition/hide obsolete text after controller publication before hydrate",
+    "otzaria/transition-edition/hide obsolete text before controller publication",
+    "otzaria/transition-edition/old annotation remains rejected after fresh result",
+    "otzaria/transition-edition/old annotation remains rejected after publication",
+    "otzaria/transition-error/hide obsolete text after controller publication before hydrate",
+    "otzaria/transition-error/hide obsolete text before controller publication",
+    "otzaria/transition-error/old annotation remains rejected after publication",
+    "otzaria/transition-exact-source-bytes/hide obsolete text after controller publication before hydrate",
+    "otzaria/transition-exact-source-bytes/hide obsolete text before controller publication",
+    "otzaria/transition-exact-source-bytes/old annotation remains rejected after fresh result",
+    "otzaria/transition-exact-source-bytes/old annotation remains rejected after publication",
+    "otzaria/transition-generation/hide obsolete text after controller publication before hydrate",
+    "otzaria/transition-generation/hide obsolete text before controller publication",
+    "otzaria/transition-generation/old annotation remains rejected after fresh result",
+    "otzaria/transition-generation/old annotation remains rejected after publication",
+    "otzaria/transition-provider/hide obsolete text after controller publication before hydrate",
+    "otzaria/transition-provider/hide obsolete text before controller publication",
+    "otzaria/transition-provider/old annotation remains rejected after fresh result",
+    "otzaria/transition-provider/old annotation remains rejected after publication",
+    "otzaria/transition-published-token/hide obsolete text after controller publication before hydrate",
+    "otzaria/transition-published-token/hide obsolete text before controller publication",
+    "otzaria/transition-published-token/old annotation remains rejected after fresh result",
+    "otzaria/transition-published-token/old annotation remains rejected after publication",
+    "otzaria/transition-readiness/hide obsolete text after controller publication before hydrate",
+    "otzaria/transition-readiness/hide obsolete text before controller publication",
+    "otzaria/transition-readiness/old annotation remains rejected after publication",
+    "otzaria/transition-translation/hide obsolete text after controller publication before hydrate",
+    "otzaria/transition-translation/hide obsolete text before controller publication",
+    "otzaria/transition-translation/old annotation remains rejected after fresh result",
+    "otzaria/transition-translation/old annotation remains rejected after publication",
+    "otzaria/transition-unit/hide obsolete text after controller publication before hydrate",
+    "otzaria/transition-unit/hide obsolete text before controller publication",
+    "otzaria/transition-unit/old annotation remains rejected after fresh result",
+    "otzaria/transition-unit/old annotation remains rejected after publication",
+    "otzaria/transition-work/hide obsolete text after controller publication before hydrate",
+    "otzaria/transition-work/hide obsolete text before controller publication",
+    "otzaria/transition-work/old annotation remains rejected after fresh result",
+    "otzaria/transition-work/old annotation remains rejected after publication",
+    "sefaria/cancel-retire/already cancelled task does not clear accepted state",
+    "sefaria/cancel-retire/failed replacement after retirement leaves old annotation retired",
+    "sefaria/cancel-retire/retired model cannot republish or start a provider",
+    "sefaria/retry/failed retry cannot authorize old text",
+    "sefaria/retry/old failure hidden after publication",
+    "sefaria/retry/old failure hidden before publication",
+    "sefaria/retry/retry immediately retires old annotation",
+    "sefaria/retry/retry synchronously hides obsolete loaded text",
+    "sefaria/retry/successful retry cannot resurrect old annotation",
+    "sefaria/row-isolation/retry retires only owned row",
+    "sefaria/same-request-new-publication/late same-request old task cannot overwrite new UUID",
+    "sefaria/same-request-new-publication/old UUID stays unauthorized after fresh completion",
+    "sefaria/same-request-new-publication/old annotation rejected by new UUID despite identical Request",
+    "sefaria/transition-both/hide obsolete text after controller publication before hydrate",
+    "sefaria/transition-both/hide obsolete text before controller publication",
+    "sefaria/transition-both/old annotation remains rejected after fresh result",
+    "sefaria/transition-both/old annotation remains rejected after publication",
+    "sefaria/transition-current-token/hide obsolete text after controller publication before hydrate",
+    "sefaria/transition-current-token/hide obsolete text before controller publication",
+    "sefaria/transition-current-token/old annotation remains rejected after fresh result",
+    "sefaria/transition-current-token/old annotation remains rejected after publication",
+    "sefaria/transition-edition/hide obsolete text after controller publication before hydrate",
+    "sefaria/transition-edition/hide obsolete text before controller publication",
+    "sefaria/transition-edition/old annotation remains rejected after fresh result",
+    "sefaria/transition-edition/old annotation remains rejected after publication",
+    "sefaria/transition-error/hide obsolete text after controller publication before hydrate",
+    "sefaria/transition-error/hide obsolete text before controller publication",
+    "sefaria/transition-error/old annotation remains rejected after publication",
+    "sefaria/transition-exact-source-bytes/hide obsolete text after controller publication before hydrate",
+    "sefaria/transition-exact-source-bytes/hide obsolete text before controller publication",
+    "sefaria/transition-exact-source-bytes/old annotation remains rejected after fresh result",
+    "sefaria/transition-exact-source-bytes/old annotation remains rejected after publication",
+    "sefaria/transition-generation/hide obsolete text after controller publication before hydrate",
+    "sefaria/transition-generation/hide obsolete text before controller publication",
+    "sefaria/transition-generation/old annotation remains rejected after fresh result",
+    "sefaria/transition-generation/old annotation remains rejected after publication",
+    "sefaria/transition-provider/hide obsolete text after controller publication before hydrate",
+    "sefaria/transition-provider/hide obsolete text before controller publication",
+    "sefaria/transition-provider/old annotation remains rejected after fresh result",
+    "sefaria/transition-provider/old annotation remains rejected after publication",
+    "sefaria/transition-published-token/hide obsolete text after controller publication before hydrate",
+    "sefaria/transition-published-token/hide obsolete text before controller publication",
+    "sefaria/transition-published-token/old annotation remains rejected after fresh result",
+    "sefaria/transition-published-token/old annotation remains rejected after publication",
+    "sefaria/transition-readiness/hide obsolete text after controller publication before hydrate",
+    "sefaria/transition-readiness/hide obsolete text before controller publication",
+    "sefaria/transition-readiness/old annotation remains rejected after publication",
+    "sefaria/transition-translation/hide obsolete text after controller publication before hydrate",
+    "sefaria/transition-translation/hide obsolete text before controller publication",
+    "sefaria/transition-translation/old annotation remains rejected after fresh result",
+    "sefaria/transition-translation/old annotation remains rejected after publication",
+    "sefaria/transition-unit/hide obsolete text after controller publication before hydrate",
+    "sefaria/transition-unit/hide obsolete text before controller publication",
+    "sefaria/transition-unit/old annotation remains rejected after fresh result",
+    "sefaria/transition-unit/old annotation remains rejected after publication",
+    "sefaria/transition-work/hide obsolete text after controller publication before hydrate",
+    "sefaria/transition-work/hide obsolete text before controller publication",
+    "sefaria/transition-work/old annotation remains rejected after fresh result",
+    "sefaria/transition-work/old annotation remains rejected after publication",
+    "sefariaEmbedded/cancel-retire/already cancelled task does not clear accepted state",
+    "sefariaEmbedded/cancel-retire/failed replacement after retirement leaves old annotation retired",
+    "sefariaEmbedded/cancel-retire/retired model cannot republish or start a provider",
+    "sefariaEmbedded/retry/failed retry cannot authorize old text",
+    "sefariaEmbedded/retry/old failure hidden after publication",
+    "sefariaEmbedded/retry/old failure hidden before publication",
+    "sefariaEmbedded/retry/retry immediately retires old annotation",
+    "sefariaEmbedded/retry/retry synchronously hides obsolete loaded text",
+    "sefariaEmbedded/retry/successful retry cannot resurrect old annotation",
+    "sefariaEmbedded/row-isolation/retry retires only owned row",
+    "sefariaEmbedded/same-request-new-publication/late same-request old task cannot overwrite new UUID",
+    "sefariaEmbedded/same-request-new-publication/old UUID stays unauthorized after fresh completion",
+    "sefariaEmbedded/same-request-new-publication/old annotation rejected by new UUID despite identical Request",
+    "sefariaEmbedded/transition-both/hide obsolete text after controller publication before hydrate",
+    "sefariaEmbedded/transition-both/hide obsolete text before controller publication",
+    "sefariaEmbedded/transition-both/old annotation remains rejected after fresh result",
+    "sefariaEmbedded/transition-both/old annotation remains rejected after publication",
+    "sefariaEmbedded/transition-current-token/hide obsolete text after controller publication before hydrate",
+    "sefariaEmbedded/transition-current-token/hide obsolete text before controller publication",
+    "sefariaEmbedded/transition-current-token/old annotation remains rejected after fresh result",
+    "sefariaEmbedded/transition-current-token/old annotation remains rejected after publication",
+    "sefariaEmbedded/transition-edition/hide obsolete text after controller publication before hydrate",
+    "sefariaEmbedded/transition-edition/hide obsolete text before controller publication",
+    "sefariaEmbedded/transition-edition/old annotation remains rejected after fresh result",
+    "sefariaEmbedded/transition-edition/old annotation remains rejected after publication",
+    "sefariaEmbedded/transition-error/hide obsolete text after controller publication before hydrate",
+    "sefariaEmbedded/transition-error/hide obsolete text before controller publication",
+    "sefariaEmbedded/transition-error/old annotation remains rejected after publication",
+    "sefariaEmbedded/transition-exact-source-bytes/hide obsolete text after controller publication before hydrate",
+    "sefariaEmbedded/transition-exact-source-bytes/hide obsolete text before controller publication",
+    "sefariaEmbedded/transition-exact-source-bytes/old annotation remains rejected after fresh result",
+    "sefariaEmbedded/transition-exact-source-bytes/old annotation remains rejected after publication",
+    "sefariaEmbedded/transition-generation/hide obsolete text after controller publication before hydrate",
+    "sefariaEmbedded/transition-generation/hide obsolete text before controller publication",
+    "sefariaEmbedded/transition-generation/old annotation remains rejected after fresh result",
+    "sefariaEmbedded/transition-generation/old annotation remains rejected after publication",
+    "sefariaEmbedded/transition-provider/hide obsolete text after controller publication before hydrate",
+    "sefariaEmbedded/transition-provider/hide obsolete text before controller publication",
+    "sefariaEmbedded/transition-provider/old annotation remains rejected after fresh result",
+    "sefariaEmbedded/transition-provider/old annotation remains rejected after publication",
+    "sefariaEmbedded/transition-published-token/hide obsolete text after controller publication before hydrate",
+    "sefariaEmbedded/transition-published-token/hide obsolete text before controller publication",
+    "sefariaEmbedded/transition-published-token/old annotation remains rejected after fresh result",
+    "sefariaEmbedded/transition-published-token/old annotation remains rejected after publication",
+    "sefariaEmbedded/transition-readiness/hide obsolete text after controller publication before hydrate",
+    "sefariaEmbedded/transition-readiness/hide obsolete text before controller publication",
+    "sefariaEmbedded/transition-readiness/old annotation remains rejected after publication",
+    "sefariaEmbedded/transition-translation/hide obsolete text after controller publication before hydrate",
+    "sefariaEmbedded/transition-translation/hide obsolete text before controller publication",
+    "sefariaEmbedded/transition-translation/old annotation remains rejected after fresh result",
+    "sefariaEmbedded/transition-translation/old annotation remains rejected after publication",
+    "sefariaEmbedded/transition-unit/hide obsolete text after controller publication before hydrate",
+    "sefariaEmbedded/transition-unit/hide obsolete text before controller publication",
+    "sefariaEmbedded/transition-unit/old annotation remains rejected after fresh result",
+    "sefariaEmbedded/transition-unit/old annotation remains rejected after publication",
+    "sefariaEmbedded/transition-work/hide obsolete text after controller publication before hydrate",
+    "sefariaEmbedded/transition-work/hide obsolete text before controller publication",
+    "sefariaEmbedded/transition-work/old annotation remains rejected after fresh result",
+    "sefariaEmbedded/transition-work/old annotation remains rejected after publication"
+  ],
+  "productionInputsUnchangedAfter": true,
+  "finishedAt": "2026-12-06T18:15:54.167572+00:00"
+}

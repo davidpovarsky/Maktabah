@@ -1,0 +1,24 @@
+{
+  "id": "job_980f3311108d",
+  "type": "job_result",
+  "source": "script_run@host_d9371d7904a92eba",
+  "severity": "info",
+  "tool": "script_run",
+  "host": "host_d9371d7904a92eba",
+  "status": "succeeded",
+  "exit_code": 0,
+  "created_at": 1796580939.419018,
+  "started_at": "2026-12-06T18:15:39.450102+00:00",
+  "finished_at": "2026-12-06T18:15:54.320199+00:00",
+  "duration_s": 14.87,
+  "error": null,
+  "output_truncated": false,
+  "timeout_s": 360,
+  "read": false,
+  "notified": {
+    "telegram": null,
+    "resend": null
+  },
+  "notify_spec": {},
+  "output": "{\"phase\": \"started\", \"pid\": 22778, \"child\": 22791, \"lease\": \"44dce7de91face865803e9ff\", \"at\": \"2026-12-06T18:15:41.823723+00:00\"}\n{\"exitCode\": 0, \"seconds\": 12.40792725, \"finishedAt\": \"2026-12-06T18:15:54.229097+00:00\", \"leaseJobKey\": \"44dce7de91face865803e9ff\", \"stdout\": \"{\\\"status\\\": \\\"PASS_PORTABLE_EXACT_SOURCE_STUDY_DISPLAY_SNAPSHOT\\\", \\\"result\\\": \\\"/Users/m1/builds/otz-study-display-state-verified05-e4c21e0a/native05/RESULT.json\\\", \\\"variants\\\": {\\\"baseline\\\": {\\\"total\\\": 568, \\\"passed\\\": 391, \\\"failed\\\": 177, \\\"loaderCalls\\\": 111, \\\"pending\\\": 0}, \\\"candidate\\\": {\\\"total\\\": 568, \\\"passed\\\": 568, \\\"failed\\\": 0, \\\"loaderCalls\\\": 108, \\\"pending\\\": 0}}, \\\"error\\\": null}\\n\", \"stderr\": \"swift-driver version: 1.168.6 \"}"
+}

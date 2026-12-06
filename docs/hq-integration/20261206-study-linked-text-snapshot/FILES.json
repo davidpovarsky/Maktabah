@@ -1,0 +1,98 @@
+{
+  "HANDOFF.md": {
+    "bytes": 8303,
+    "sha256": "a20a0fbeb89a69a85ae4520c9b4cd90307f71afcd53913447aedce57b30b9ac5"
+  },
+  "NATIVE-SUPERVISOR.py": {
+    "bytes": 5878,
+    "sha256": "6b6fd81718e72e38dd6735c7222989fbff4aab82b0a71cca181f30d12c1f4926"
+  },
+  "SENTINEL-JOB.json": {
+    "bytes": 1410,
+    "sha256": "819c6dccc6cb90d7f85b9a93701512b3b2509f8a1d1596edd7e7dab25bf86899"
+  },
+  "SOURCE-PACKET.tgz": {
+    "bytes": 43694,
+    "sha256": "c14ba24d4bbcc301b67a1886d350bd218eacb3bbf9bbc4bd9f1ce60f42c2fa2d"
+  },
+  "SOURCE-PREPARATION-05-REFUSAL.json": {
+    "bytes": 8750,
+    "sha256": "528c6a1b1e516496d2342e1cec94cf0550b766bcb0677e0363d46d90680c6fe2"
+  },
+  "native05/ENVIRONMENT.json": {
+    "bytes": 1860,
+    "sha256": "02612f9fd482cf86a69090b600de950ddb3f1e334d25cdfcac66cac599555af2"
+  },
+  "native05/PREPARATION.json": {
+    "bytes": 16369,
+    "sha256": "729d8bcb315513a34b310cfe377a1659d5241d22f65e8b734fd89c941fc6c5e8"
+  },
+  "native05/RESULT.json": {
+    "bytes": 27800,
+    "sha256": "f514b65f21306336e043eb678b65aa4afa8d522d12b8918e794cdbd5abe313e7"
+  },
+  "native05/baseline/OBSERVATION.json": {
+    "bytes": 111033,
+    "sha256": "b3991a999f2cfda599e2b80de21440b04c78cd9b7392d7e77ac511825512e61b"
+  },
+  "native05/baseline/compile.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "native05/baseline/compile.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "native05/baseline/run.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "native05/baseline/run.stdout": {
+    "bytes": 46771,
+    "sha256": "da6c7945aad5257e8d87ec536241fd167301e90ad91ead7b7ba1f9e445c346a6"
+  },
+  "native05/candidate/OBSERVATION.json": {
+    "bytes": 110854,
+    "sha256": "6f75f353a701f40d354bbdd87711badf2f1b02f49e8a967932f42e36803ffcf3"
+  },
+  "native05/candidate/compile.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "native05/candidate/compile.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "native05/candidate/run.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "native05/candidate/run.stdout": {
+    "bytes": 46771,
+    "sha256": "49c239ccb2e6017ece11e8322051b335ebdba4755a0af38393901256b21326cb"
+  },
+  "supervisor05/ADMISSION.json": {
+    "bytes": 2077,
+    "sha256": "843da628d7d6167a182db9bdd26089cddacb2b50708cb40d023d8415b3b96547"
+  },
+  "supervisor05/COMMAND.json": {
+    "bytes": 802,
+    "sha256": "3376323c0385d4019f987d708fa3cbfb3677b80836c501f3899f5ba163f0edff"
+  },
+  "supervisor05/LEASE-CLOSED.json": {
+    "bytes": 861,
+    "sha256": "bca30589407cda937d5e0b2692a37aab2832916ecb356901476a439dfcd23129"
+  },
+  "supervisor05/RESULT.json": {
+    "bytes": 613,
+    "sha256": "6f68dd44df8a099ec993cd9b09274ae4ec895b50c5b0dbaa83ebb01782d04b3f"
+  },
+  "supervisor05/stderr.log": {
+    "bytes": 30,
+    "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+  },
+  "supervisor05/stdout.log": {
+    "bytes": 371,
+    "sha256": "62bfb8066964591595f68d367e4213cd52006762e3c2a5a5bc6a5de6286280a1"
+  }
+}

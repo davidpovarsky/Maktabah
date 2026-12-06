@@ -1,0 +1,568 @@
+PASS otzaria/retained/initial empty
+PASS otzaria/retained/original text path
+PASS otzaria/retained/current annotation permitted
+PASS otzaria/retained/original long paragraph fragmentation
+PASS otzaria/retained/exact original provider locator and whole document
+PASS otzaria/retained/all original UTF16 paragraphs reconstruct document
+PASS otzaria/retained/original annotation selection and document offsets
+PASS otzaria/retained/same request recomputation retains text and authorization
+PASS otzaria/retained/recomputation does not reload provider
+PASS otzaria/transition-provider/original controller key changes
+FAIL otzaria/transition-provider/hide obsolete text before controller publication
+PASS otzaria/transition-provider/old annotation rejected before controller publication
+PASS otzaria/transition-provider/new original controller identity accepted
+FAIL otzaria/transition-provider/hide obsolete text after controller publication before hydrate
+FAIL otzaria/transition-provider/old annotation remains rejected after publication
+PASS otzaria/transition-provider/fresh/original text path
+PASS otzaria/transition-provider/fresh/current annotation permitted
+PASS otzaria/transition-provider/fresh/original long paragraph fragmentation
+PASS otzaria/transition-provider/fresh/exact original provider locator and whole document
+PASS otzaria/transition-provider/fresh/all original UTF16 paragraphs reconstruct document
+PASS otzaria/transition-provider/fresh/original annotation selection and document offsets
+FAIL otzaria/transition-provider/old annotation remains rejected after fresh result
+PASS otzaria/transition-work/original controller key changes
+FAIL otzaria/transition-work/hide obsolete text before controller publication
+PASS otzaria/transition-work/old annotation rejected before controller publication
+PASS otzaria/transition-work/new original controller identity accepted
+FAIL otzaria/transition-work/hide obsolete text after controller publication before hydrate
+FAIL otzaria/transition-work/old annotation remains rejected after publication
+PASS otzaria/transition-work/fresh/original text path
+PASS otzaria/transition-work/fresh/current annotation permitted
+PASS otzaria/transition-work/fresh/original long paragraph fragmentation
+PASS otzaria/transition-work/fresh/exact original provider locator and whole document
+PASS otzaria/transition-work/fresh/all original UTF16 paragraphs reconstruct document
+PASS otzaria/transition-work/fresh/original annotation selection and document offsets
+FAIL otzaria/transition-work/old annotation remains rejected after fresh result
+PASS otzaria/transition-unit/original controller key changes
+FAIL otzaria/transition-unit/hide obsolete text before controller publication
+PASS otzaria/transition-unit/old annotation rejected before controller publication
+PASS otzaria/transition-unit/new original controller identity accepted
+FAIL otzaria/transition-unit/hide obsolete text after controller publication before hydrate
+FAIL otzaria/transition-unit/old annotation remains rejected after publication
+PASS otzaria/transition-unit/fresh/original text path
+PASS otzaria/transition-unit/fresh/current annotation permitted
+PASS otzaria/transition-unit/fresh/original long paragraph fragmentation
+PASS otzaria/transition-unit/fresh/exact original provider locator and whole document
+PASS otzaria/transition-unit/fresh/all original UTF16 paragraphs reconstruct document
+PASS otzaria/transition-unit/fresh/original annotation selection and document offsets
+FAIL otzaria/transition-unit/old annotation remains rejected after fresh result
+PASS otzaria/transition-edition/original controller key changes
+FAIL otzaria/transition-edition/hide obsolete text before controller publication
+PASS otzaria/transition-edition/old annotation rejected before controller publication
+PASS otzaria/transition-edition/new original controller identity accepted
+FAIL otzaria/transition-edition/hide obsolete text after controller publication before hydrate
+FAIL otzaria/transition-edition/old annotation remains rejected after publication
+PASS otzaria/transition-edition/fresh/original text path
+PASS otzaria/transition-edition/fresh/current annotation permitted
+PASS otzaria/transition-edition/fresh/original long paragraph fragmentation
+PASS otzaria/transition-edition/fresh/exact original provider locator and whole document
+PASS otzaria/transition-edition/fresh/all original UTF16 paragraphs reconstruct document
+PASS otzaria/transition-edition/fresh/original annotation selection and document offsets
+FAIL otzaria/transition-edition/old annotation remains rejected after fresh result
+PASS otzaria/transition-translation/original controller key changes
+FAIL otzaria/transition-translation/hide obsolete text before controller publication
+PASS otzaria/transition-translation/old annotation rejected before controller publication
+PASS otzaria/transition-translation/new original controller identity accepted
+FAIL otzaria/transition-translation/hide obsolete text after controller publication before hydrate
+FAIL otzaria/transition-translation/old annotation remains rejected after publication
+PASS otzaria/transition-translation/fresh/original text path
+PASS otzaria/transition-translation/fresh/current annotation permitted
+PASS otzaria/transition-translation/fresh/original long paragraph fragmentation
+PASS otzaria/transition-translation/fresh/exact original provider locator and whole document
+PASS otzaria/transition-translation/fresh/all original UTF16 paragraphs reconstruct document
+PASS otzaria/transition-translation/fresh/original annotation selection and document offsets
+FAIL otzaria/transition-translation/old annotation remains rejected after fresh result
+PASS otzaria/transition-both/original controller key changes
+FAIL otzaria/transition-both/hide obsolete text before controller publication
+PASS otzaria/transition-both/old annotation rejected before controller publication
+PASS otzaria/transition-both/new original controller identity accepted
+FAIL otzaria/transition-both/hide obsolete text after controller publication before hydrate
+FAIL otzaria/transition-both/old annotation remains rejected after publication
+PASS otzaria/transition-both/fresh/original text path
+PASS otzaria/transition-both/fresh/current annotation permitted
+PASS otzaria/transition-both/fresh/original long paragraph fragmentation
+PASS otzaria/transition-both/fresh/exact original provider locator and whole document
+PASS otzaria/transition-both/fresh/all original UTF16 paragraphs reconstruct document
+PASS otzaria/transition-both/fresh/original annotation selection and document offsets
+FAIL otzaria/transition-both/old annotation remains rejected after fresh result
+PASS otzaria/transition-exact-source-bytes/canonically equal primary source has distinct bytes
+PASS otzaria/transition-exact-source-bytes/original controller key changes
+FAIL otzaria/transition-exact-source-bytes/hide obsolete text before controller publication
+PASS otzaria/transition-exact-source-bytes/old annotation rejected before controller publication
+PASS otzaria/transition-exact-source-bytes/new original controller identity accepted
+FAIL otzaria/transition-exact-source-bytes/hide obsolete text after controller publication before hydrate
+FAIL otzaria/transition-exact-source-bytes/old annotation remains rejected after publication
+PASS otzaria/transition-exact-source-bytes/fresh/original text path
+PASS otzaria/transition-exact-source-bytes/fresh/current annotation permitted
+PASS otzaria/transition-exact-source-bytes/fresh/original long paragraph fragmentation
+PASS otzaria/transition-exact-source-bytes/fresh/exact original provider locator and whole document
+PASS otzaria/transition-exact-source-bytes/fresh/all original UTF16 paragraphs reconstruct document
+PASS otzaria/transition-exact-source-bytes/fresh/original annotation selection and document offsets
+FAIL otzaria/transition-exact-source-bytes/old annotation remains rejected after fresh result
+PASS otzaria/transition-current-token/original controller key changes
+FAIL otzaria/transition-current-token/hide obsolete text before controller publication
+PASS otzaria/transition-current-token/old annotation rejected before controller publication
+PASS otzaria/transition-current-token/new original controller identity accepted
+FAIL otzaria/transition-current-token/hide obsolete text after controller publication before hydrate
+FAIL otzaria/transition-current-token/old annotation remains rejected after publication
+PASS otzaria/transition-current-token/fresh/original text path
+PASS otzaria/transition-current-token/fresh/current annotation permitted
+PASS otzaria/transition-current-token/fresh/original long paragraph fragmentation
+PASS otzaria/transition-current-token/fresh/exact original provider locator and whole document
+PASS otzaria/transition-current-token/fresh/all original UTF16 paragraphs reconstruct document
+PASS otzaria/transition-current-token/fresh/original annotation selection and document offsets
+FAIL otzaria/transition-current-token/old annotation remains rejected after fresh result
+PASS otzaria/transition-published-token/original controller key changes
+FAIL otzaria/transition-published-token/hide obsolete text before controller publication
+PASS otzaria/transition-published-token/old annotation rejected before controller publication
+PASS otzaria/transition-published-token/new original controller identity accepted
+FAIL otzaria/transition-published-token/hide obsolete text after controller publication before hydrate
+FAIL otzaria/transition-published-token/old annotation remains rejected after publication
+PASS otzaria/transition-published-token/fresh/original text path
+PASS otzaria/transition-published-token/fresh/current annotation permitted
+PASS otzaria/transition-published-token/fresh/original long paragraph fragmentation
+PASS otzaria/transition-published-token/fresh/exact original provider locator and whole document
+PASS otzaria/transition-published-token/fresh/all original UTF16 paragraphs reconstruct document
+PASS otzaria/transition-published-token/fresh/original annotation selection and document offsets
+FAIL otzaria/transition-published-token/old annotation remains rejected after fresh result
+PASS otzaria/transition-readiness/original controller key changes
+FAIL otzaria/transition-readiness/hide obsolete text before controller publication
+PASS otzaria/transition-readiness/old annotation rejected before controller publication
+PASS otzaria/transition-readiness/new original controller identity accepted
+FAIL otzaria/transition-readiness/hide obsolete text after controller publication before hydrate
+FAIL otzaria/transition-readiness/old annotation remains rejected after publication
+PASS otzaria/transition-error/original controller key changes
+FAIL otzaria/transition-error/hide obsolete text before controller publication
+PASS otzaria/transition-error/old annotation rejected before controller publication
+PASS otzaria/transition-error/new original controller identity accepted
+FAIL otzaria/transition-error/hide obsolete text after controller publication before hydrate
+FAIL otzaria/transition-error/old annotation remains rejected after publication
+PASS otzaria/transition-generation/original controller key changes
+FAIL otzaria/transition-generation/hide obsolete text before controller publication
+PASS otzaria/transition-generation/old annotation rejected before controller publication
+PASS otzaria/transition-generation/new original controller identity accepted
+FAIL otzaria/transition-generation/hide obsolete text after controller publication before hydrate
+FAIL otzaria/transition-generation/old annotation remains rejected after publication
+PASS otzaria/transition-generation/fresh/original text path
+PASS otzaria/transition-generation/fresh/current annotation permitted
+PASS otzaria/transition-generation/fresh/original long paragraph fragmentation
+PASS otzaria/transition-generation/fresh/exact original provider locator and whole document
+PASS otzaria/transition-generation/fresh/all original UTF16 paragraphs reconstruct document
+PASS otzaria/transition-generation/fresh/original annotation selection and document offsets
+FAIL otzaria/transition-generation/old annotation remains rejected after fresh result
+FAIL otzaria/retry/retry synchronously hides obsolete loaded text
+FAIL otzaria/retry/retry immediately retires old annotation
+PASS otzaria/retry/current failure stays visible without stale text
+FAIL otzaria/retry/failed retry cannot authorize old text
+FAIL otzaria/retry/old failure hidden before publication
+FAIL otzaria/retry/old failure hidden after publication
+PASS otzaria/retry/recovered/original text path
+PASS otzaria/retry/recovered/current annotation permitted
+PASS otzaria/retry/recovered/original long paragraph fragmentation
+PASS otzaria/retry/recovered/exact original provider locator and whole document
+PASS otzaria/retry/recovered/all original UTF16 paragraphs reconstruct document
+PASS otzaria/retry/recovered/original annotation selection and document offsets
+FAIL otzaria/retry/successful retry cannot resurrect old annotation
+PASS otzaria/same-request-new-publication/exact Request equality is retained
+PASS otzaria/same-request-new-publication/fresh local publication starts empty
+FAIL otzaria/same-request-new-publication/old annotation rejected by new UUID despite identical Request
+PASS otzaria/same-request-new-publication/fresh/original text path
+PASS otzaria/same-request-new-publication/fresh/current annotation permitted
+PASS otzaria/same-request-new-publication/fresh/original long paragraph fragmentation
+PASS otzaria/same-request-new-publication/fresh/exact original provider locator and whole document
+PASS otzaria/same-request-new-publication/fresh/all original UTF16 paragraphs reconstruct document
+PASS otzaria/same-request-new-publication/fresh/original annotation selection and document offsets
+FAIL otzaria/same-request-new-publication/old UUID stays unauthorized after fresh completion
+PASS otzaria/same-request-new-publication/overlapping tasks have identical Request
+FAIL otzaria/same-request-new-publication/late same-request old task cannot overwrite new UUID
+PASS otzaria/same-request-new-publication/latest annotation remains authorized
+FAIL otzaria/cancel-retire/already cancelled task does not clear accepted state
+PASS otzaria/cancel-retire/already cancelled task never invokes provider
+PASS otzaria/cancel-retire/original controller retry retires annotation
+PASS otzaria/cancel-retire/retired model hides text
+FAIL otzaria/cancel-retire/retired model cannot republish or start a provider
+FAIL otzaria/cancel-retire/failed replacement after retirement leaves old annotation retired
+PASS otzaria/cancelled-late/cancelled native callback cannot overwrite accepted replacement
+PASS otzaria/cancelled-late/actual repository replaces canceled physical request
+FAIL otzaria/row-isolation/retry retires only owned row
+PASS otzaria/row-isolation/other row remains visible and annotatable
+PASS otzaria/row-isolation/owned retry reuses original repository cache without global invalidation
+PASS sefaria/retained/initial empty
+PASS sefaria/retained/original text path
+PASS sefaria/retained/current annotation permitted
+PASS sefaria/retained/original long paragraph fragmentation
+PASS sefaria/retained/exact original provider locator and whole document
+PASS sefaria/retained/all original UTF16 paragraphs reconstruct document
+PASS sefaria/retained/original annotation selection and document offsets
+PASS sefaria/retained/same request recomputation retains text and authorization
+PASS sefaria/retained/recomputation does not reload provider
+PASS sefaria/transition-provider/original controller key changes
+FAIL sefaria/transition-provider/hide obsolete text before controller publication
+PASS sefaria/transition-provider/old annotation rejected before controller publication
+PASS sefaria/transition-provider/new original controller identity accepted
+FAIL sefaria/transition-provider/hide obsolete text after controller publication before hydrate
+FAIL sefaria/transition-provider/old annotation remains rejected after publication
+PASS sefaria/transition-provider/fresh/original text path
+PASS sefaria/transition-provider/fresh/current annotation permitted
+PASS sefaria/transition-provider/fresh/original long paragraph fragmentation
+PASS sefaria/transition-provider/fresh/exact original provider locator and whole document
+PASS sefaria/transition-provider/fresh/all original UTF16 paragraphs reconstruct document
+PASS sefaria/transition-provider/fresh/original annotation selection and document offsets
+FAIL sefaria/transition-provider/old annotation remains rejected after fresh result
+PASS sefaria/transition-work/original controller key changes
+FAIL sefaria/transition-work/hide obsolete text before controller publication
+PASS sefaria/transition-work/old annotation rejected before controller publication
+PASS sefaria/transition-work/new original controller identity accepted
+FAIL sefaria/transition-work/hide obsolete text after controller publication before hydrate
+FAIL sefaria/transition-work/old annotation remains rejected after publication
+PASS sefaria/transition-work/fresh/original text path
+PASS sefaria/transition-work/fresh/current annotation permitted
+PASS sefaria/transition-work/fresh/original long paragraph fragmentation
+PASS sefaria/transition-work/fresh/exact original provider locator and whole document
+PASS sefaria/transition-work/fresh/all original UTF16 paragraphs reconstruct document
+PASS sefaria/transition-work/fresh/original annotation selection and document offsets
+FAIL sefaria/transition-work/old annotation remains rejected after fresh result
+PASS sefaria/transition-unit/original controller key changes
+FAIL sefaria/transition-unit/hide obsolete text before controller publication
+PASS sefaria/transition-unit/old annotation rejected before controller publication
+PASS sefaria/transition-unit/new original controller identity accepted
+FAIL sefaria/transition-unit/hide obsolete text after controller publication before hydrate
+FAIL sefaria/transition-unit/old annotation remains rejected after publication
+PASS sefaria/transition-unit/fresh/original text path
+PASS sefaria/transition-unit/fresh/current annotation permitted
+PASS sefaria/transition-unit/fresh/original long paragraph fragmentation
+PASS sefaria/transition-unit/fresh/exact original provider locator and whole document
+PASS sefaria/transition-unit/fresh/all original UTF16 paragraphs reconstruct document
+PASS sefaria/transition-unit/fresh/original annotation selection and document offsets
+FAIL sefaria/transition-unit/old annotation remains rejected after fresh result
+PASS sefaria/transition-edition/original controller key changes
+FAIL sefaria/transition-edition/hide obsolete text before controller publication
+PASS sefaria/transition-edition/old annotation rejected before controller publication
+PASS sefaria/transition-edition/new original controller identity accepted
+FAIL sefaria/transition-edition/hide obsolete text after controller publication before hydrate
+FAIL sefaria/transition-edition/old annotation remains rejected after publication
+PASS sefaria/transition-edition/fresh/original text path
+PASS sefaria/transition-edition/fresh/current annotation permitted
+PASS sefaria/transition-edition/fresh/original long paragraph fragmentation
+PASS sefaria/transition-edition/fresh/exact original provider locator and whole document
+PASS sefaria/transition-edition/fresh/all original UTF16 paragraphs reconstruct document
+PASS sefaria/transition-edition/fresh/original annotation selection and document offsets
+FAIL sefaria/transition-edition/old annotation remains rejected after fresh result
+PASS sefaria/transition-translation/original controller key changes
+FAIL sefaria/transition-translation/hide obsolete text before controller publication
+PASS sefaria/transition-translation/old annotation rejected before controller publication
+PASS sefaria/transition-translation/new original controller identity accepted
+FAIL sefaria/transition-translation/hide obsolete text after controller publication before hydrate
+FAIL sefaria/transition-translation/old annotation remains rejected after publication
+PASS sefaria/transition-translation/fresh/original text path
+PASS sefaria/transition-translation/fresh/current annotation permitted
+PASS sefaria/transition-translation/fresh/original long paragraph fragmentation
+PASS sefaria/transition-translation/fresh/exact original provider locator and whole document
+PASS sefaria/transition-translation/fresh/all original UTF16 paragraphs reconstruct document
+PASS sefaria/transition-translation/fresh/original annotation selection and document offsets
+FAIL sefaria/transition-translation/old annotation remains rejected after fresh result
+PASS sefaria/transition-both/original controller key changes
+FAIL sefaria/transition-both/hide obsolete text before controller publication
+PASS sefaria/transition-both/old annotation rejected before controller publication
+PASS sefaria/transition-both/new original controller identity accepted
+FAIL sefaria/transition-both/hide obsolete text after controller publication before hydrate
+FAIL sefaria/transition-both/old annotation remains rejected after publication
+PASS sefaria/transition-both/fresh/original text path
+PASS sefaria/transition-both/fresh/current annotation permitted
+PASS sefaria/transition-both/fresh/original long paragraph fragmentation
+PASS sefaria/transition-both/fresh/exact original provider locator and whole document
+PASS sefaria/transition-both/fresh/all original UTF16 paragraphs reconstruct document
+PASS sefaria/transition-both/fresh/original annotation selection and document offsets
+FAIL sefaria/transition-both/old annotation remains rejected after fresh result
+PASS sefaria/transition-exact-source-bytes/canonically equal primary source has distinct bytes
+PASS sefaria/transition-exact-source-bytes/original controller key changes
+FAIL sefaria/transition-exact-source-bytes/hide obsolete text before controller publication
+PASS sefaria/transition-exact-source-bytes/old annotation rejected before controller publication
+PASS sefaria/transition-exact-source-bytes/new original controller identity accepted
+FAIL sefaria/transition-exact-source-bytes/hide obsolete text after controller publication before hydrate
+FAIL sefaria/transition-exact-source-bytes/old annotation remains rejected after publication
+PASS sefaria/transition-exact-source-bytes/fresh/original text path
+PASS sefaria/transition-exact-source-bytes/fresh/current annotation permitted
+PASS sefaria/transition-exact-source-bytes/fresh/original long paragraph fragmentation
+PASS sefaria/transition-exact-source-bytes/fresh/exact original provider locator and whole document
+PASS sefaria/transition-exact-source-bytes/fresh/all original UTF16 paragraphs reconstruct document
+PASS sefaria/transition-exact-source-bytes/fresh/original annotation selection and document offsets
+FAIL sefaria/transition-exact-source-bytes/old annotation remains rejected after fresh result
+PASS sefaria/transition-current-token/original controller key changes
+FAIL sefaria/transition-current-token/hide obsolete text before controller publication
+PASS sefaria/transition-current-token/old annotation rejected before controller publication
+PASS sefaria/transition-current-token/new original controller identity accepted
+FAIL sefaria/transition-current-token/hide obsolete text after controller publication before hydrate
+FAIL sefaria/transition-current-token/old annotation remains rejected after publication
+PASS sefaria/transition-current-token/fresh/original text path
+PASS sefaria/transition-current-token/fresh/current annotation permitted
+PASS sefaria/transition-current-token/fresh/original long paragraph fragmentation
+PASS sefaria/transition-current-token/fresh/exact original provider locator and whole document
+PASS sefaria/transition-current-token/fresh/all original UTF16 paragraphs reconstruct document
+PASS sefaria/transition-current-token/fresh/original annotation selection and document offsets
+FAIL sefaria/transition-current-token/old annotation remains rejected after fresh result
+PASS sefaria/transition-published-token/original controller key changes
+FAIL sefaria/transition-published-token/hide obsolete text before controller publication
+PASS sefaria/transition-published-token/old annotation rejected before controller publication
+PASS sefaria/transition-published-token/new original controller identity accepted
+FAIL sefaria/transition-published-token/hide obsolete text after controller publication before hydrate
+FAIL sefaria/transition-published-token/old annotation remains rejected after publication
+PASS sefaria/transition-published-token/fresh/original text path
+PASS sefaria/transition-published-token/fresh/current annotation permitted
+PASS sefaria/transition-published-token/fresh/original long paragraph fragmentation
+PASS sefaria/transition-published-token/fresh/exact original provider locator and whole document
+PASS sefaria/transition-published-token/fresh/all original UTF16 paragraphs reconstruct document
+PASS sefaria/transition-published-token/fresh/original annotation selection and document offsets
+FAIL sefaria/transition-published-token/old annotation remains rejected after fresh result
+PASS sefaria/transition-readiness/original controller key changes
+FAIL sefaria/transition-readiness/hide obsolete text before controller publication
+PASS sefaria/transition-readiness/old annotation rejected before controller publication
+PASS sefaria/transition-readiness/new original controller identity accepted
+FAIL sefaria/transition-readiness/hide obsolete text after controller publication before hydrate
+FAIL sefaria/transition-readiness/old annotation remains rejected after publication
+PASS sefaria/transition-error/original controller key changes
+FAIL sefaria/transition-error/hide obsolete text before controller publication
+PASS sefaria/transition-error/old annotation rejected before controller publication
+PASS sefaria/transition-error/new original controller identity accepted
+FAIL sefaria/transition-error/hide obsolete text after controller publication before hydrate
+FAIL sefaria/transition-error/old annotation remains rejected after publication
+PASS sefaria/transition-generation/original controller key changes
+FAIL sefaria/transition-generation/hide obsolete text before controller publication
+PASS sefaria/transition-generation/old annotation rejected before controller publication
+PASS sefaria/transition-generation/new original controller identity accepted
+FAIL sefaria/transition-generation/hide obsolete text after controller publication before hydrate
+FAIL sefaria/transition-generation/old annotation remains rejected after publication
+PASS sefaria/transition-generation/fresh/original text path
+PASS sefaria/transition-generation/fresh/current annotation permitted
+PASS sefaria/transition-generation/fresh/original long paragraph fragmentation
+PASS sefaria/transition-generation/fresh/exact original provider locator and whole document
+PASS sefaria/transition-generation/fresh/all original UTF16 paragraphs reconstruct document
+PASS sefaria/transition-generation/fresh/original annotation selection and document offsets
+FAIL sefaria/transition-generation/old annotation remains rejected after fresh result
+FAIL sefaria/retry/retry synchronously hides obsolete loaded text
+FAIL sefaria/retry/retry immediately retires old annotation
+PASS sefaria/retry/current failure stays visible without stale text
+FAIL sefaria/retry/failed retry cannot authorize old text
+FAIL sefaria/retry/old failure hidden before publication
+FAIL sefaria/retry/old failure hidden after publication
+PASS sefaria/retry/recovered/original text path
+PASS sefaria/retry/recovered/current annotation permitted
+PASS sefaria/retry/recovered/original long paragraph fragmentation
+PASS sefaria/retry/recovered/exact original provider locator and whole document
+PASS sefaria/retry/recovered/all original UTF16 paragraphs reconstruct document
+PASS sefaria/retry/recovered/original annotation selection and document offsets
+FAIL sefaria/retry/successful retry cannot resurrect old annotation
+PASS sefaria/same-request-new-publication/exact Request equality is retained
+PASS sefaria/same-request-new-publication/fresh local publication starts empty
+FAIL sefaria/same-request-new-publication/old annotation rejected by new UUID despite identical Request
+PASS sefaria/same-request-new-publication/fresh/original text path
+PASS sefaria/same-request-new-publication/fresh/current annotation permitted
+PASS sefaria/same-request-new-publication/fresh/original long paragraph fragmentation
+PASS sefaria/same-request-new-publication/fresh/exact original provider locator and whole document
+PASS sefaria/same-request-new-publication/fresh/all original UTF16 paragraphs reconstruct document
+PASS sefaria/same-request-new-publication/fresh/original annotation selection and document offsets
+FAIL sefaria/same-request-new-publication/old UUID stays unauthorized after fresh completion
+PASS sefaria/same-request-new-publication/overlapping tasks have identical Request
+FAIL sefaria/same-request-new-publication/late same-request old task cannot overwrite new UUID
+PASS sefaria/same-request-new-publication/latest annotation remains authorized
+FAIL sefaria/cancel-retire/already cancelled task does not clear accepted state
+PASS sefaria/cancel-retire/already cancelled task never invokes provider
+PASS sefaria/cancel-retire/original controller retry retires annotation
+PASS sefaria/cancel-retire/retired model hides text
+FAIL sefaria/cancel-retire/retired model cannot republish or start a provider
+FAIL sefaria/cancel-retire/failed replacement after retirement leaves old annotation retired
+PASS sefaria/cancelled-late/cancelled native callback cannot overwrite accepted replacement
+PASS sefaria/cancelled-late/actual repository replaces canceled physical request
+FAIL sefaria/row-isolation/retry retires only owned row
+PASS sefaria/row-isolation/other row remains visible and annotatable
+PASS sefaria/row-isolation/owned retry reuses original repository cache without global invalidation
+PASS sefariaEmbedded/retained/initial empty
+PASS sefariaEmbedded/retained/original text path
+PASS sefariaEmbedded/retained/current annotation permitted
+PASS sefariaEmbedded/retained/original long paragraph fragmentation
+PASS sefariaEmbedded/retained/exact original provider locator and whole document
+PASS sefariaEmbedded/retained/all original UTF16 paragraphs reconstruct document
+PASS sefariaEmbedded/retained/original annotation selection and document offsets
+PASS sefariaEmbedded/retained/same request recomputation retains text and authorization
+PASS sefariaEmbedded/retained/recomputation does not reload provider
+PASS sefariaEmbedded/transition-provider/original controller key changes
+FAIL sefariaEmbedded/transition-provider/hide obsolete text before controller publication
+PASS sefariaEmbedded/transition-provider/old annotation rejected before controller publication
+PASS sefariaEmbedded/transition-provider/new original controller identity accepted
+FAIL sefariaEmbedded/transition-provider/hide obsolete text after controller publication before hydrate
+FAIL sefariaEmbedded/transition-provider/old annotation remains rejected after publication
+PASS sefariaEmbedded/transition-provider/fresh/original text path
+PASS sefariaEmbedded/transition-provider/fresh/current annotation permitted
+PASS sefariaEmbedded/transition-provider/fresh/original long paragraph fragmentation
+PASS sefariaEmbedded/transition-provider/fresh/exact original provider locator and whole document
+PASS sefariaEmbedded/transition-provider/fresh/all original UTF16 paragraphs reconstruct document
+PASS sefariaEmbedded/transition-provider/fresh/original annotation selection and document offsets
+FAIL sefariaEmbedded/transition-provider/old annotation remains rejected after fresh result
+PASS sefariaEmbedded/transition-work/original controller key changes
+FAIL sefariaEmbedded/transition-work/hide obsolete text before controller publication
+PASS sefariaEmbedded/transition-work/old annotation rejected before controller publication
+PASS sefariaEmbedded/transition-work/new original controller identity accepted
+FAIL sefariaEmbedded/transition-work/hide obsolete text after controller publication before hydrate
+FAIL sefariaEmbedded/transition-work/old annotation remains rejected after publication
+PASS sefariaEmbedded/transition-work/fresh/original text path
+PASS sefariaEmbedded/transition-work/fresh/current annotation permitted
+PASS sefariaEmbedded/transition-work/fresh/original long paragraph fragmentation
+PASS sefariaEmbedded/transition-work/fresh/exact original provider locator and whole document
+PASS sefariaEmbedded/transition-work/fresh/all original UTF16 paragraphs reconstruct document
+PASS sefariaEmbedded/transition-work/fresh/original annotation selection and document offsets
+FAIL sefariaEmbedded/transition-work/old annotation remains rejected after fresh result
+PASS sefariaEmbedded/transition-unit/original controller key changes
+FAIL sefariaEmbedded/transition-unit/hide obsolete text before controller publication
+PASS sefariaEmbedded/transition-unit/old annotation rejected before controller publication
+PASS sefariaEmbedded/transition-unit/new original controller identity accepted
+FAIL sefariaEmbedded/transition-unit/hide obsolete text after controller publication before hydrate
+FAIL sefariaEmbedded/transition-unit/old annotation remains rejected after publication
+PASS sefariaEmbedded/transition-unit/fresh/original text path
+PASS sefariaEmbedded/transition-unit/fresh/current annotation permitted
+PASS sefariaEmbedded/transition-unit/fresh/original long paragraph fragmentation
+PASS sefariaEmbedded/transition-unit/fresh/exact original provider locator and whole document
+PASS sefariaEmbedded/transition-unit/fresh/all original UTF16 paragraphs reconstruct document
+PASS sefariaEmbedded/transition-unit/fresh/original annotation selection and document offsets
+FAIL sefariaEmbedded/transition-unit/old annotation remains rejected after fresh result
+PASS sefariaEmbedded/transition-edition/original controller key changes
+FAIL sefariaEmbedded/transition-edition/hide obsolete text before controller publication
+PASS sefariaEmbedded/transition-edition/old annotation rejected before controller publication
+PASS sefariaEmbedded/transition-edition/new original controller identity accepted
+FAIL sefariaEmbedded/transition-edition/hide obsolete text after controller publication before hydrate
+FAIL sefariaEmbedded/transition-edition/old annotation remains rejected after publication
+PASS sefariaEmbedded/transition-edition/fresh/original text path
+PASS sefariaEmbedded/transition-edition/fresh/current annotation permitted
+PASS sefariaEmbedded/transition-edition/fresh/original long paragraph fragmentation
+PASS sefariaEmbedded/transition-edition/fresh/exact original provider locator and whole document
+PASS sefariaEmbedded/transition-edition/fresh/all original UTF16 paragraphs reconstruct document
+PASS sefariaEmbedded/transition-edition/fresh/original annotation selection and document offsets
+FAIL sefariaEmbedded/transition-edition/old annotation remains rejected after fresh result
+PASS sefariaEmbedded/transition-translation/original controller key changes
+FAIL sefariaEmbedded/transition-translation/hide obsolete text before controller publication
+PASS sefariaEmbedded/transition-translation/old annotation rejected before controller publication
+PASS sefariaEmbedded/transition-translation/new original controller identity accepted
+FAIL sefariaEmbedded/transition-translation/hide obsolete text after controller publication before hydrate
+FAIL sefariaEmbedded/transition-translation/old annotation remains rejected after publication
+PASS sefariaEmbedded/transition-translation/fresh/original text path
+PASS sefariaEmbedded/transition-translation/fresh/current annotation permitted
+PASS sefariaEmbedded/transition-translation/fresh/original long paragraph fragmentation
+PASS sefariaEmbedded/transition-translation/fresh/exact original provider locator and whole document
+PASS sefariaEmbedded/transition-translation/fresh/all original UTF16 paragraphs reconstruct document
+PASS sefariaEmbedded/transition-translation/fresh/original annotation selection and document offsets
+FAIL sefariaEmbedded/transition-translation/old annotation remains rejected after fresh result
+PASS sefariaEmbedded/transition-both/original controller key changes
+FAIL sefariaEmbedded/transition-both/hide obsolete text before controller publication
+PASS sefariaEmbedded/transition-both/old annotation rejected before controller publication
+PASS sefariaEmbedded/transition-both/new original controller identity accepted
+FAIL sefariaEmbedded/transition-both/hide obsolete text after controller publication before hydrate
+FAIL sefariaEmbedded/transition-both/old annotation remains rejected after publication
+PASS sefariaEmbedded/transition-both/fresh/original text path
+PASS sefariaEmbedded/transition-both/fresh/current annotation permitted
+PASS sefariaEmbedded/transition-both/fresh/original long paragraph fragmentation
+PASS sefariaEmbedded/transition-both/fresh/exact original provider locator and whole document
+PASS sefariaEmbedded/transition-both/fresh/all original UTF16 paragraphs reconstruct document
+PASS sefariaEmbedded/transition-both/fresh/original annotation selection and document offsets
+FAIL sefariaEmbedded/transition-both/old annotation remains rejected after fresh result
+PASS sefariaEmbedded/transition-exact-source-bytes/canonically equal primary source has distinct bytes
+PASS sefariaEmbedded/transition-exact-source-bytes/original controller key changes
+FAIL sefariaEmbedded/transition-exact-source-bytes/hide obsolete text before controller publication
+PASS sefariaEmbedded/transition-exact-source-bytes/old annotation rejected before controller publication
+PASS sefariaEmbedded/transition-exact-source-bytes/new original controller identity accepted
+FAIL sefariaEmbedded/transition-exact-source-bytes/hide obsolete text after controller publication before hydrate
+FAIL sefariaEmbedded/transition-exact-source-bytes/old annotation remains rejected after publication
+PASS sefariaEmbedded/transition-exact-source-bytes/fresh/original text path
+PASS sefariaEmbedded/transition-exact-source-bytes/fresh/current annotation permitted
+PASS sefariaEmbedded/transition-exact-source-bytes/fresh/original long paragraph fragmentation
+PASS sefariaEmbedded/transition-exact-source-bytes/fresh/exact original provider locator and whole document
+PASS sefariaEmbedded/transition-exact-source-bytes/fresh/all original UTF16 paragraphs reconstruct document
+PASS sefariaEmbedded/transition-exact-source-bytes/fresh/original annotation selection and document offsets
+FAIL sefariaEmbedded/transition-exact-source-bytes/old annotation remains rejected after fresh result
+PASS sefariaEmbedded/transition-current-token/original controller key changes
+FAIL sefariaEmbedded/transition-current-token/hide obsolete text before controller publication
+PASS sefariaEmbedded/transition-current-token/old annotation rejected before controller publication
+PASS sefariaEmbedded/transition-current-token/new original controller identity accepted
+FAIL sefariaEmbedded/transition-current-token/hide obsolete text after controller publication before hydrate
+FAIL sefariaEmbedded/transition-current-token/old annotation remains rejected after publication
+PASS sefariaEmbedded/transition-current-token/fresh/original text path
+PASS sefariaEmbedded/transition-current-token/fresh/current annotation permitted
+PASS sefariaEmbedded/transition-current-token/fresh/original long paragraph fragmentation
+PASS sefariaEmbedded/transition-current-token/fresh/exact original provider locator and whole document
+PASS sefariaEmbedded/transition-current-token/fresh/all original UTF16 paragraphs reconstruct document
+PASS sefariaEmbedded/transition-current-token/fresh/original annotation selection and document offsets
+FAIL sefariaEmbedded/transition-current-token/old annotation remains rejected after fresh result
+PASS sefariaEmbedded/transition-published-token/original controller key changes
+FAIL sefariaEmbedded/transition-published-token/hide obsolete text before controller publication
+PASS sefariaEmbedded/transition-published-token/old annotation rejected before controller publication
+PASS sefariaEmbedded/transition-published-token/new original controller identity accepted
+FAIL sefariaEmbedded/transition-published-token/hide obsolete text after controller publication before hydrate
+FAIL sefariaEmbedded/transition-published-token/old annotation remains rejected after publication
+PASS sefariaEmbedded/transition-published-token/fresh/original text path
+PASS sefariaEmbedded/transition-published-token/fresh/current annotation permitted
+PASS sefariaEmbedded/transition-published-token/fresh/original long paragraph fragmentation
+PASS sefariaEmbedded/transition-published-token/fresh/exact original provider locator and whole document
+PASS sefariaEmbedded/transition-published-token/fresh/all original UTF16 paragraphs reconstruct document
+PASS sefariaEmbedded/transition-published-token/fresh/original annotation selection and document offsets
+FAIL sefariaEmbedded/transition-published-token/old annotation remains rejected after fresh result
+PASS sefariaEmbedded/transition-readiness/original controller key changes
+FAIL sefariaEmbedded/transition-readiness/hide obsolete text before controller publication
+PASS sefariaEmbedded/transition-readiness/old annotation rejected before controller publication
+PASS sefariaEmbedded/transition-readiness/new original controller identity accepted
+FAIL sefariaEmbedded/transition-readiness/hide obsolete text after controller publication before hydrate
+FAIL sefariaEmbedded/transition-readiness/old annotation remains rejected after publication
+PASS sefariaEmbedded/transition-error/original controller key changes
+FAIL sefariaEmbedded/transition-error/hide obsolete text before controller publication
+PASS sefariaEmbedded/transition-error/old annotation rejected before controller publication
+PASS sefariaEmbedded/transition-error/new original controller identity accepted
+FAIL sefariaEmbedded/transition-error/hide obsolete text after controller publication before hydrate
+FAIL sefariaEmbedded/transition-error/old annotation remains rejected after publication
+PASS sefariaEmbedded/transition-generation/original controller key changes
+FAIL sefariaEmbedded/transition-generation/hide obsolete text before controller publication
+PASS sefariaEmbedded/transition-generation/old annotation rejected before controller publication
+PASS sefariaEmbedded/transition-generation/new original controller identity accepted
+FAIL sefariaEmbedded/transition-generation/hide obsolete text after controller publication before hydrate
+FAIL sefariaEmbedded/transition-generation/old annotation remains rejected after publication
+PASS sefariaEmbedded/transition-generation/fresh/original text path
+PASS sefariaEmbedded/transition-generation/fresh/current annotation permitted
+PASS sefariaEmbedded/transition-generation/fresh/original long paragraph fragmentation
+PASS sefariaEmbedded/transition-generation/fresh/exact original provider locator and whole document
+PASS sefariaEmbedded/transition-generation/fresh/all original UTF16 paragraphs reconstruct document
+PASS sefariaEmbedded/transition-generation/fresh/original annotation selection and document offsets
+FAIL sefariaEmbedded/transition-generation/old annotation remains rejected after fresh result
+FAIL sefariaEmbedded/retry/retry synchronously hides obsolete loaded text
+FAIL sefariaEmbedded/retry/retry immediately retires old annotation
+PASS sefariaEmbedded/retry/current failure stays visible without stale text
+FAIL sefariaEmbedded/retry/failed retry cannot authorize old text
+FAIL sefariaEmbedded/retry/old failure hidden before publication
+FAIL sefariaEmbedded/retry/old failure hidden after publication
+PASS sefariaEmbedded/retry/recovered/original text path
+PASS sefariaEmbedded/retry/recovered/current annotation permitted
+PASS sefariaEmbedded/retry/recovered/original long paragraph fragmentation
+PASS sefariaEmbedded/retry/recovered/exact original provider locator and whole document
+PASS sefariaEmbedded/retry/recovered/all original UTF16 paragraphs reconstruct document
+PASS sefariaEmbedded/retry/recovered/original annotation selection and document offsets
+FAIL sefariaEmbedded/retry/successful retry cannot resurrect old annotation
+PASS sefariaEmbedded/same-request-new-publication/exact Request equality is retained
+PASS sefariaEmbedded/same-request-new-publication/fresh local publication starts empty
+FAIL sefariaEmbedded/same-request-new-publication/old annotation rejected by new UUID despite identical Request
+PASS sefariaEmbedded/same-request-new-publication/fresh/original text path
+PASS sefariaEmbedded/same-request-new-publication/fresh/current annotation permitted
+PASS sefariaEmbedded/same-request-new-publication/fresh/original long paragraph fragmentation
+PASS sefariaEmbedded/same-request-new-publication/fresh/exact original provider locator and whole document
+PASS sefariaEmbedded/same-request-new-publication/fresh/all original UTF16 paragraphs reconstruct document
+PASS sefariaEmbedded/same-request-new-publication/fresh/original annotation selection and document offsets
+FAIL sefariaEmbedded/same-request-new-publication/old UUID stays unauthorized after fresh completion
+PASS sefariaEmbedded/same-request-new-publication/overlapping tasks have identical Request
+FAIL sefariaEmbedded/same-request-new-publication/late same-request old task cannot overwrite new UUID
+PASS sefariaEmbedded/same-request-new-publication/latest annotation remains authorized
+FAIL sefariaEmbedded/cancel-retire/already cancelled task does not clear accepted state
+PASS sefariaEmbedded/cancel-retire/already cancelled task never invokes provider
+PASS sefariaEmbedded/cancel-retire/original controller retry retires annotation
+PASS sefariaEmbedded/cancel-retire/retired model hides text
+FAIL sefariaEmbedded/cancel-retire/retired model cannot republish or start a provider
+FAIL sefariaEmbedded/cancel-retire/failed replacement after retirement leaves old annotation retired
+PASS sefariaEmbedded/cancelled-late/cancelled native callback cannot overwrite accepted replacement
+PASS sefariaEmbedded/cancelled-late/actual repository replaces canceled physical request
+FAIL sefariaEmbedded/row-isolation/retry retires only owned row
+PASS sefariaEmbedded/row-isolation/other row remains visible and annotatable
+PASS sefariaEmbedded/row-isolation/owned retry reuses original repository cache without global invalidation
+PASS all controlled original-loader callbacks released

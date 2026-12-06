@@ -7,8 +7,7 @@ struct LibraryStudyLinkedTexts: View {
     let reader: ReaderViewModel
     let columns: Int
     let onOpen: (TextLocator) -> Void
-    @State private var loaded: [String: [LibraryTextSegment]] = [:]
-    @State private var failures: [String: String] = [:]
+    @State private var snapshot: Snapshot?
     @State private var retry = 0
 
     private struct Request: Hashable {
@@ -17,6 +16,15 @@ struct LibraryStudyLinkedTexts: View {
         let mode: LibraryReaderTextMode
         let retry: Int
     }
+    /// Loaded bodies and errors belong to this exact local request publication.
+    /// A fresh task gets a new identity even if its semantic Request is equal.
+    private struct Snapshot {
+        let id = UUID()
+        let request: Request
+        var loaded: [String: [LibraryTextSegment]] = [:]
+        var failures: [String: String] = [:]
+    }
+
     private enum Hydration: Sendable {
         case loaded(String, [LibraryTextSegment])
         case failed(String, String)
@@ -33,8 +41,17 @@ struct LibraryStudyLinkedTexts: View {
         Request(source: model.requestKey, links: links.map(\.id), mode: reader.currentReaderTextMode, retry: retry)
     }
 
-    private func fragments(_ link: LibraryStudyLink) -> [Fragment] {
-        (loaded[link.id] ?? []).flatMap { segment in
+    private var currentSnapshot: Snapshot? {
+        guard let snapshot, isCurrent(snapshot) else { return nil }
+        return snapshot
+    }
+
+    private func isCurrent(_ snapshot: Snapshot) -> Bool {
+        self.snapshot?.id == snapshot.id && snapshot.request == request && model.isCurrent(reader)
+    }
+
+    private func fragments(_ link: LibraryStudyLink, segments: [LibraryTextSegment]) -> [Fragment] {
+        segments.flatMap { segment in
             let text = LibraryPresentationPolicy.text(source: segment.sourceText,
                 translation: segment.translation, mode: reader.currentReaderTextMode)
             return LibraryStudyParagraphs.ranges(in: text).enumerated().map { index, range in
@@ -46,22 +63,24 @@ struct LibraryStudyLinkedTexts: View {
     }
 
     var body: some View {
+        // Validate once per body, before creating any text/annotation context.
+        let accepted = currentSnapshot
         LibraryStudyColumns(count: columns) {
             ForEach(links) { link in
-                if let failure = failures[link.id] {
+                if let failure = accepted?.failures[link.id] {
                     VStack(alignment: .leading, spacing: 8) {
                         referenceButton(link)
                         Text(failure).font(.caption).foregroundStyle(.secondary)
                         Button(StudyWorkspaceText(locale: .current)("Retry", "ניסיון נוסף")) { retry += 1 }
                     }
                     .accessibilityIdentifier("study-commentary-error")
-                } else if loaded[link.id] == nil {
+                } else if accepted?.loaded[link.id] == nil {
                     VStack(alignment: .leading, spacing: 8) {
                         referenceButton(link)
                         ProgressView().controlSize(.small)
                     }
                 } else {
-                    ForEach(fragments(link)) { fragment in
+                    ForEach(fragments(link, segments: accepted?.loaded[link.id] ?? [])) { fragment in
                         VStack(alignment: .leading, spacing: 6) {
                             HStack(alignment: .firstTextBaseline) {
                                 referenceButton(link)
@@ -72,7 +91,7 @@ struct LibraryStudyLinkedTexts: View {
                             }
                             LibraryStudyAnnotatedText(context: fragment.context, reader: reader,
                                 fontSize: CGFloat(reader.studyLayoutPreferences.commentaryFontSize),
-                                sourceIsCurrent: { model.isCurrent(reader) }, onTap: nil)
+                                sourceIsCurrent: { accepted.map(isCurrent) ?? false }, onTap: nil)
                         }
                         .accessibilityIdentifier("study-commentary-\(fragment.context.locator.persistenceKey)")
                     }
@@ -95,14 +114,15 @@ struct LibraryStudyLinkedTexts: View {
 
     @MainActor
     private func hydrate() async {
+        guard !Task.isCancelled, model.isCurrent(reader) else { return }
         let expected = request
-        loaded = [:]
-        failures = [:]
+        let publication = Snapshot(request: expected)
+        snapshot = publication
         let repository = model.repository
         await withTaskGroup(of: Hydration.self) { group in
             var iterator = links.makeIterator()
             func submit(_ link: LibraryStudyLink) {
-                group.addTask { @MainActor in
+                group.addTask { @Sendable @MainActor in
                     do { return .loaded(link.id, try await repository.text(for: link)) }
                     catch is CancellationError { return .cancelled }
                     catch { return .failed(link.id, error.localizedDescription) }
@@ -110,12 +130,13 @@ struct LibraryStudyLinkedTexts: View {
             }
             for _ in 0..<min(3, links.count) { if let link = iterator.next() { submit(link) } }
             while let result = await group.next() {
-                guard !Task.isCancelled, request == expected, model.isCurrent(reader) else {
+                guard !Task.isCancelled, request == expected, model.isCurrent(reader),
+                      snapshot?.id == publication.id else {
                     group.cancelAll(); return
                 }
                 switch result {
-                case .loaded(let id, let text): loaded[id] = text
-                case .failed(let id, let error): failures[id] = error
+                case .loaded(let id, let text): snapshot?.loaded[id] = text
+                case .failed(let id, let error): snapshot?.failures[id] = error
                 case .cancelled: break
                 }
                 if let next = iterator.next() { submit(next) }
