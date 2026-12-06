@@ -1,0 +1,10 @@
+{
+  "reviewer": "/root/reader_system",
+  "scope": "Source review only of three native LibraryDataManager blocks; no sixteen-case/native/SQL/provider/app rerun",
+  "productSHA256": "047687d9a927aa96307ad11ffaa79c461fc2567c35ff0525e69a160377639ef0",
+  "reviewedAgainst": "b8e7daf60dbf54bc620ca948316f1d64b7c05531",
+  "verdict": "SOURCE REVIEW CLEAR",
+  "findings": "Actual catalog, metadata and isDataLoaded publications check backend/generation in the same MainActor turn and loadGeneration under the original Mutex. No await intervenes. The private predicate reads only Task/coordinator, so final cleanup calling it under the Mutex cannot recursively lock. Cleanup only releases the captured current epoch; reset/reload advance it before original cancellation. Generic branch, fetch and locks unchanged.",
+  "limitations": "Review covers only the native delta. No claim that every historical generic-provider lifecycle is closed, and no SQL/provider/app acceptance.",
+  "recordedUTC": "2026-12-06T02:15:52.243597+00:00"
+}

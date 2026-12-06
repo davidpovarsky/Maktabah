@@ -1,0 +1,27 @@
+{
+  "parent": "b8e7daf60dbf54bc620ca948316f1d64b7c05531",
+  "sources": [
+    {
+      "path": "Source/Features/Library/Database/LibraryDataManager.swift",
+      "bytes": 47964,
+      "sha256": "047687d9a927aa96307ad11ffaa79c461fc2567c35ff0525e69a160377639ef0"
+    },
+    {
+      "path": "Tests/HQ/library/LibraryCatalogLifetimeFixtures.swift",
+      "bytes": 6660,
+      "sha256": "85987dccc6a3ba460ff6752605c7da0400a1b09a6db20cff3883611b0903470b"
+    },
+    {
+      "path": "Tests/HQ/library/LibraryCatalogLifetimeControls.swift",
+      "bytes": 12908,
+      "sha256": "fff913f9ef48b78c9d9fcf90d9c04ec9031aea65657c30c9acfe1390d80bf043"
+    },
+    {
+      "path": "Tests/HQ/library/LibraryCatalogLifetimeTests.py",
+      "bytes": 9279,
+      "sha256": "15746d5e438db3ff96ec66d5a036c5f7b6ebfb580b1fe82268e93d5dccba92cf"
+    }
+  ],
+  "baselineInputsIdenticalExceptProduct": true,
+  "driverAndTestsIdentical": true
+}
