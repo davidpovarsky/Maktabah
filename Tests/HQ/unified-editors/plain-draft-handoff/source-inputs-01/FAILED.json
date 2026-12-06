@@ -1,0 +1,6 @@
+{
+  "status": "PARTIAL_PREPARATION_FAILED",
+  "product": "2124e4a3b994c5ab4e0f71f2b61c9babb249fe8f",
+  "failure": "Sparse working tree did not materialize unchanged LibraryBackendModels.swift; preserved all partial exact input bytes. No compiler or runtime executed.",
+  "nativeRun": false
+}

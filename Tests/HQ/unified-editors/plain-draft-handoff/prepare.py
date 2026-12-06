@@ -25,8 +25,14 @@ def main():
         if k not in sources:
             if variant=="baseline":
                 data=subprocess.check_output(["/usr/bin/git","show",a.baseline+":"+path],cwd=root)
-            elif variant=="candidate":data=(root/path).read_bytes()
-            else:data=(sdk/path).read_bytes()
+            elif variant=="candidate":
+                data=subprocess.check_output(["/usr/bin/git","show","HEAD:"+path],cwd=root)
+                if (root/path).exists():assert (root/path).read_bytes()==data,path
+            else:
+                pin="7162a75e0c8d5783959aac69b7e049fea2c61165"
+                assert subprocess.check_output(["/usr/bin/git","rev-parse","HEAD"],cwd=sdk,text=True).strip()==pin
+                data=subprocess.check_output(["/usr/bin/git","show",pin+":"+path],cwd=sdk)
+                assert (sdk/path).read_bytes()==data,path
             sources[k]=data.decode()
             write("original-source/"+variant+"/"+path,data)
         return sources[k]
