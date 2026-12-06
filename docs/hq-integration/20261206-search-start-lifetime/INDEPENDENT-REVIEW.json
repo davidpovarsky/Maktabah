@@ -1,0 +1,10 @@
+{
+  "reviewer": "/root/reader_system",
+  "scope": "Independent source review only; no 14-case/native rerun",
+  "productSHA256": "a7d1b977d226fcc776e5bc01d0187d3b30a69eef997841245f56d7298aa439df",
+  "verdict": "SOURCE REVIEW CLEAR",
+  "reviewedAgainst": "6be5c87f502a281db208c244492b1310fe5772a4",
+  "findings": "Read actual delta and original ViewModelBase/BackendCoordinator @MainActor. Snapshot, predicate and subsequent state writes are synchronous on the same actor. All four await returns are fenced before state or dispatch. Original stopSearch advances backendSearchGeneration, preventing an old starter from acquiring a fresh generation. Remaining method and services unchanged.",
+  "limitation": "Does not retroactively cancel an already-entered pause/resume actor operation; no engine, UI, full app or native-test acceptance added.",
+  "recordedUTC": "2026-12-06T01:57:17.300294+00:00"
+}
